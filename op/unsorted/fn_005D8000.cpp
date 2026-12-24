@@ -17,3 +17,16 @@ int fn_005d8e6f_owner::fn_005d8e6f()
 {
 	return m_0;
 }
+
+#include "Common/Thread/Thread.h"
+
+// MATCH-ONLY: serves 0x005d8ec8, the tInterlockedScalar<bool> deleting destructor; the
+// explicit specialization gives the claim a destructor definition in this unit.
+// FUNCTION: STARFLEETOP 0x005d8ec8
+template<>
+tInterlockedScalar< bool >::~tInterlockedScalar()
+{
+}
+
+// MATCH-ONLY: the explicit instantiation makes this unit emit it.
+template class tInterlockedScalar< bool >;

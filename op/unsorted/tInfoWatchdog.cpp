@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tInfoWatchdog.cpp
 // Functions: 0x005d266a to 0x005d275b, 4 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: only the destructor is declared; the rest of the class is not recovered.
+class tInfoWatchdog
+{
+public:
+	virtual ~tInfoWatchdog();
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tInfoWatchdog* scalar_deleting_destructor( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x005d2734
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+tInfoWatchdog* tInfoWatchdog::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tInfoWatchdog::~tInfoWatchdog();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}

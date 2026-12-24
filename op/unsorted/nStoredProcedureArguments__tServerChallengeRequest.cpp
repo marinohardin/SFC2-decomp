@@ -5,19 +5,19 @@
 
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tAddress.h"
-
+#include "unsorted/tServerChallengeRequest.h"
 namespace nStoredProcedureArguments
 {
 
-	// HYPOTHESIS: only the constructor is declared; RTTI names the class.
-	class tServerChallengeRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tServerChallengeRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
-		virtual ~tServerChallengeRequest();
-		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-		tServerChallengeRequest* scalar_deleting_destructor( unsigned char flags );
-	};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055f836
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
