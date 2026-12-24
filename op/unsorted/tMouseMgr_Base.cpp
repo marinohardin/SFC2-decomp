@@ -1,12 +1,12 @@
 // tMouseMgr_Base: base class of the game's mouse managers.
 // Original source file unknown; functions grouped by class (op/UNITS.tsv).
 
-class tMouseMgr_Base {
-public:
-    tMouseMgr_Base();
-    virtual ~tMouseMgr_Base();
-    tMouseMgr_Base *scalar_deleting_destructor(unsigned char flags);
-};
+// The class is in unsorted/tMouseMgr_Base.h; empty lines keep the line numbers.
+#include "unsorted/tMouseMgr_Base.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040bd69
 inline tMouseMgr_Base::~tMouseMgr_Base()
@@ -32,26 +32,26 @@ tMouseMgr_Base *tMouseMgr_Base::scalar_deleting_destructor(unsigned char flags)
 
 
 
-class tMouseMgr_Ex : public tMouseMgr_Base {
-public:
-    // tMouseMgr_Ex::tTimer (RTTI): the mouse manager's timer response, which
-    // forwards the timer event to the manager that owns it.
-    class tTimer : public tTimerResponse {
-    public:
-        void fn_0040bd8d();
-        tMouseMgr_Ex *m_owner; // +8
-    };
+// The class is in unsorted/tMouseMgr_Ex.h; empty lines keep the line numbers.
+#include "unsorted/tMouseMgr_Ex.h"
 
-    ~tMouseMgr_Ex();
-    // The SDK's symbols: mDone is virtual, mAsync protected (the timer is a friend).
-    virtual void mDone();
-protected:
-    friend class tTimer;
-    void mAsync();
-public:
-    unsigned char m_4[0x10]; // HYPOTHESIS: fields +4..+0x13, not touched here
-    tAtomicLock m_lock;      // +0x14
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The destructor calls mDone, then destroys the tAtomicLock member at +0x14; the original
 // inlines ~tMouseMgr_Base here.

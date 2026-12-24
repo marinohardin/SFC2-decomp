@@ -3114,7 +3114,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004589a0,362,FUN_004589a0,,,default,,,,0,,function,
 00458b0c,3522,tNetMsg_Header::~tNetMsg_Header,,undefined4 __thiscall ~tNetMsg_Header(tNetMsg_Header * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004598ce,6,tNetMsg_kSetPlayerShipID::vfunction1,,undefined * __thiscall vfunction1(tNetMsg_kSetPlayerShipID * this),rtti-class-recovery,,,,0,,function,
-004598d4,105,tNetMsg::~tNetMsg,,undefined4 * __thiscall ~tNetMsg(tNetMsg * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+004598d4,105,tNetMsg_kCreateShipFromSpec::tNetMsg_kCreateShipFromSpec,,,rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0045993d,195,FUN_0045993d,,,default,,,,0,,function,
 00459a00,6,tNetMsg_kSetGameSpeed::vfunction1,,undefined * __thiscall vfunction1(tNetMsg_kSetGameSpeed * this),rtti-class-recovery,,,,0,,function,
 00459a06,6,tNetMsg_kSetTurningAndFiringSpeed::vfunction1,,undefined * __thiscall vfunction1(tNetMsg_kSetTurningAndFiringSpeed * this),rtti-class-recovery,,,,0,,function,
@@ -3317,7 +3317,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00461450,28,"tMemberCallback<tState_Namespace_CampaignSelector::tState_CampaignSelector,tServerListAquisition::tServerInfo_const&>::scalar_deleting_destructor",,"tMemberCallback<tState_Namespace_CampaignSelector::tState_CampaignSelector,tServerListAquisition::tServerInfo_const&> * __thiscall scalar_deleting_destructor(tMemberCallback<tState_Namespace_CampaignSelector::tState_CampaignSelector,tServerListAquisition::tServerInfo_const&> * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 0046146c,73,FUN_0046146c,,,default,,,,0,,function,
 004614b5,30,FUN_004614b5,,,default,,,,0,,function,
-004614d3,85,tDateAndTime::tDateAndTime,,"tDateAndTime * __thiscall tDateAndTime(tDateAndTime * this, int param_1)",rtti-class-recovery,,,,0,,function,
+004614d3,85,tDateAndTime::FUN_004614d3,,,rtti-class-recovery,,,,0,,function,
 00461528,713,tCampaignInfo::tCampaignInfo,,tCampaignInfo * __thiscall tCampaignInfo(tCampaignInfo * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004617f1,28,tCampaignInfo::scalar_deleting_destructor,,"tCampaignInfo * __thiscall scalar_deleting_destructor(tCampaignInfo * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 0046180d,104,FUN_0046180d,,,default,,,,0,,function,
@@ -8553,9 +8553,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0053080e,447,tNetMsg::~tNetMsg,,void __thiscall ~tNetMsg(tNetMsg * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005309cd,67,FUN_005309cd,,,default,,,,0,,function,
 00530a10,136,FUN_00530a10,,,default,,,,0,,function,eh-prolog-joined
-00530a98,72,tNetMsg_kScriptPrimitive::~tNetMsg_kScriptPrimitive,,"void __thiscall ~tNetMsg_kScriptPrimitive(tNetMsg_kScriptPrimitive * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
-00530ae0,72,tNetMsg_kScriptPrimitive::~tNetMsg_kScriptPrimitive,,"void __thiscall ~tNetMsg_kScriptPrimitive(tNetMsg_kScriptPrimitive * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
-00530b28,72,tNetMsg_kScriptPrimitive::~tNetMsg_kScriptPrimitive,,"void __thiscall ~tNetMsg_kScriptPrimitive(tNetMsg_kScriptPrimitive * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
+00530a98,72,tNetMsg_kScriptPrimitive::FUN_00530a98,,,rtti-class-recovery,,,,0,,function,
+00530ae0,72,tNetMsg_kScriptPrimitive::FUN_00530ae0,,,rtti-class-recovery,,,,0,,function,
+00530b28,72,tNetMsg_kScriptPrimitive::FUN_00530b28,,,rtti-class-recovery,,,,0,,function,
 00530b70,6,FUN_00530b70,,,default,,,,0,,function,
 00530b76,119,FUN_00530b76,,,default,,,,0,,function,eh-prolog-joined
 00530bed,22,FUN_00530bed,,,default,,,,0,,function,
@@ -9099,7 +9099,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0054193c,84,tServCharacter::tShipCache::vfunction2,,"void __thiscall vfunction2(tShipCache * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 00541990,84,tServCharacter::tShipCache::vfunction3,,"void __thiscall vfunction3(tShipCache * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 005419e4,9,FUN_005419e4,,,default,,,,0,,function,
-005419ed,45,nDatabase::tID::tID,,"void __thiscall tID(tID * this, undefined4 * param_1)",rtti-class-recovery,,,,0,,function,
+005419ed,45,nDatabase::tID::FUN_005419ed,,,rtti-class-recovery,,,,0,,function,
 00541a1a,10,FUN_00541a1a,,,default,,,,0,,function,
 00541a2e,29,FUN_00541a2e,,,default,,,,0,,function,
 00541a4b,12,FUN_00541a4b,,,default,,,,0,,function,
@@ -9795,7 +9795,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00551231,143,FUN_00551231,,,default,,,,0,,function,eh-prolog-joined
 005512c0,90,nStoredProcedureArguments::tPushMatchedMission::tResponse::vfunction2,,void __thiscall vfunction2(tResponse * this),rtti-class-recovery,,,,0,,function,
 0055131a,131,nStoredProcedureArguments::tPushMatchedMission::tResponse::vfunction3,,void __thiscall vfunction3(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-0055139d,45,nDatabase::tID::tID,,"void __thiscall tID(tID * this, undefined4 * param_1)",rtti-class-recovery,,,,0,,function,
+0055139d,45,nDatabase::tID::FUN_0055139d,,,rtti-class-recovery,,,,0,,function,
 005513ca,52,FUN_005513ca,,,default,,,,0,,function,
 0055141f,89,nStoredProcedureArguments::tReadyToPlayRequest::tResponse::tResponse,,tResponse * __thiscall tResponse(tResponse * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00551478,28,nStoredProcedureArguments::tReadyToPlayRequest::tResponse::scalar_deleting_destructor,,"tResponse * __thiscall scalar_deleting_destructor(tResponse * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -10070,7 +10070,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005563dd,195,nStoredProcedureArguments::tBidRequest::tBidRequest,,tBidRequest * __thiscall tBidRequest(tBidRequest * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005564a0,90,nStoredProcedureArguments::tBidRequest::vfunction2,,"void __thiscall vfunction2(tBidRequest * this, int param_1)",rtti-class-recovery,,,,0,,function,
 005564fa,88,nStoredProcedureArguments::tBidRequest::vfunction3,,"void __thiscall vfunction3(tBidRequest * this, int param_1)",rtti-class-recovery,,,,0,,function,
-00556552,45,nDatabase::tID::tID,,"void __thiscall tID(tID * this, undefined4 * param_1)",rtti-class-recovery,,,,0,,function,
+00556552,45,nDatabase::tID::FUN_00556552,,,rtti-class-recovery,,,,0,,function,
 0055657f,4,FUN_0055657f,,,default,,,,0,,function,
 00556583,4,FUN_00556583,,,default,,,,0,,function,
 00556587,4,FUN_00556587,,,default,,,,0,,function,
@@ -10153,7 +10153,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00558526,67,FUN_00558526,,,default,,,,0,,function,
 00558569,56,FUN_00558569,,,default,,,,0,,function,
 005585a1,45,FUN_005585a1,,,default,,,,0,,function,eh-prolog-joined
-005585ce,83,nDatabase::tID::tID,,tID * __thiscall tID(tID * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+005585ce,83,nDatabase::tID::FUN_005585ce,,,rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00558621,53,FUN_00558621,,,default,,,,0,,function,eh-prolog-joined
 00558656,131,FUN_00558656,,,default,,,,0,,function,eh-prolog-joined
 005586d9,20,FUN_005586d9,,,default,,,,0,,function,
@@ -10207,7 +10207,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00559302,143,nStoredProcedureArguments::tKillShipsRequest::tKillShipsRequest,,tKillShipsRequest * __thiscall tKillShipsRequest(tKillShipsRequest * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00559391,43,nStoredProcedureArguments::tKillShipsRequest::vfunction2,,"void __thiscall vfunction2(tKillShipsRequest * this, int param_1)",rtti-class-recovery,,,,0,,function,
 005593bc,43,nStoredProcedureArguments::tKillShipsRequest::vfunction3,,"void __thiscall vfunction3(tKillShipsRequest * this, int param_1)",rtti-class-recovery,,,,0,,function,
-005593e7,45,nDatabase::tID::tID,,"void __thiscall tID(tID * this, undefined4 * param_1)",rtti-class-recovery,,,,0,,function,
+005593e7,45,nDatabase::tID::FUN_005593e7,,,rtti-class-recovery,,,,0,,function,
 00559435,20,nStoredProcedureArguments::tRepairShipsRequest::tRepairShipsResponse::tRepairShipsResponse,,tRepairShipsResponse * __thiscall tRepairShipsResponse(tRepairShipsResponse * this),rtti-class-recovery,,,,0,,function,
 00559449,100,nStoredProcedureArguments::tRepairShipsRequest::tRepairShipsRequest,,tRepairShipsRequest * __thiscall tRepairShipsRequest(tRepairShipsRequest * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005594ad,28,nStoredProcedureArguments::tRepairShipsRequest::scalar_deleting_destructor,,"tRepairShipsRequest * __thiscall scalar_deleting_destructor(tRepairShipsRequest * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -10308,7 +10308,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0055be5b,45,FUN_0055be5b,,,default,,,,0,,function,eh-prolog-joined
 0055be88,45,FUN_0055be88,,,default,,,,0,,function,eh-prolog-joined
 0055beb5,110,nDatabase::tID::tID,,tID * __thiscall tID(tID * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-0055bf23,83,nDatabase::tID::tID,,tID * __thiscall tID(tID * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+0055bf23,83,nDatabase::tID::FUN_0055bf23,,,rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0055bf76,22,FUN_0055bf76,,,default,,,,0,,function,
 0055bf8c,53,FUN_0055bf8c,,,default,,,,0,,function,eh-prolog-joined
 0055bfc1,120,FUN_0055bfc1,,,default,,,,0,,function,eh-prolog-joined
@@ -10316,7 +10316,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0055c0bc,20,FUN_0055c0bc,,,default,,,,0,,function,
 0055c0d0,110,nDatabase::tID::tID,,tID * __thiscall tID(tID * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0055c13e,20,FUN_0055c13e,,,default,,,,0,,function,
-0055c152,82,nDatabase::tID::tID,,tID * __thiscall tID(tID * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+0055c152,82,nDatabase::tID::FUN_0055c152,,,rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0055c1a4,165,FUN_0055c1a4,,,default,,,,0,,function,
 0055c249,165,FUN_0055c249,,,default,,,,0,,function,
 0055c2ee,330,FUN_0055c2ee,,,default,,,,0,,function,
@@ -11232,7 +11232,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0057ac66,12,FUN_0057ac66,,,default,,,,0,,function,
 0057ac72,12,FUN_0057ac72,,,default,,,,0,,function,
 0057ac7e,12,FUN_0057ac7e,,,default,,,,0,,function,
-0057ac8a,148,"tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncMissionProcedures::tClearMissionSetting,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Mission\AsynchMissionProcedures\AsyncMissionProcedures_ClearMissionSetting.cpp,assert-path,,0,,function,eh-prolog-joined
+0057ac8a,148,nAsyncMissionProcedures::tClearMissionSetting::tClearMissionSetting,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Mission\AsynchMissionProcedures\AsyncMissionProcedures_ClearMissionSetting.cpp,assert-path,,0,,function,eh-prolog-joined
 0057ad1e,28,nAsyncMissionProcedures::tClearMissionSetting::scalar_deleting_destructor,,"tClearMissionSetting * __thiscall scalar_deleting_destructor(tClearMissionSetting * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 0057ad3a,11,nAsyncMissionProcedures::tClearMissionSetting::~tClearMissionSetting,,void __thiscall ~tClearMissionSetting(tClearMissionSetting * this),rtti-class-recovery,,,,0,,function,
 0057ad45,352,FUN_0057ad45,,,default,,,,0,,function,eh-prolog-joined
@@ -11852,7 +11852,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005969e7,317,FUN_005969e7,,,default,,,,0,,function,eh-prolog-joined
 00596b24,257,FUN_00596b24,,,default,,,,0,,function,eh-prolog-joined
 00596c25,170,FUN_00596c25,,,default,,,,0,,function,eh-prolog-joined
-00596cf0,249,"tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncCharacterProcedures::tKillCharacters,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Character\AsyncCharacterProcedures\AsyncCharacterProcedures_KillCharacters.cpp,assert-path,,0,,function,eh-prolog-joined
+00596cf0,249,nAsyncCharacterProcedures::tKillCharacters::tKillCharacters,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Character\AsyncCharacterProcedures\AsyncCharacterProcedures_KillCharacters.cpp,assert-path,,0,,function,eh-prolog-joined
 00596de9,28,nAsyncCharacterProcedures::tKillCharacters::scalar_deleting_destructor,,"tKillCharacters * __thiscall scalar_deleting_destructor(tKillCharacters * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 00596e05,83,nAsyncCharacterProcedures::tKillCharacters::~tKillCharacters,,void __thiscall ~tKillCharacters(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00596e58,235,FUN_00596e58,,,default,,,,0,,function,eh-prolog-joined
@@ -12369,7 +12369,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005ab9f4,12,FUN_005ab9f4,,,default,,,,0,,function,
 005aba00,12,FUN_005aba00,,,default,,,,0,,function,
 005aba0c,12,FUN_005aba0c,,,default,,,,0,,function,
-005aba18,148,"tMemberCallback<nAsyncMapProcedures::tGetEmpireStatus,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetEmpireStatus,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncMapProcedures::tGetEmpireStatus,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncMapProcedures::tGetEmpireStatus,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncMapProcedures::tGetEmpireStatus,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_GetEmpireStatus.cpp,assert-path,,0,,function,eh-prolog-joined
+005aba18,148,nAsyncMapProcedures::tGetEmpireStatus::tGetEmpireStatus,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_GetEmpireStatus.cpp,assert-path,,0,,function,eh-prolog-joined
 005abaac,28,nAsyncMapProcedures::tGetEmpireStatus::scalar_deleting_destructor,,"tGetEmpireStatus * __thiscall scalar_deleting_destructor(tGetEmpireStatus * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005abac8,11,nAsyncMapProcedures::tGetEmpireStatus::~tGetEmpireStatus,,void __thiscall ~tGetEmpireStatus(tGetEmpireStatus * this),rtti-class-recovery,,,,0,,function,
 005abad3,229,FUN_005abad3,,,default,,,,0,,function,eh-prolog-joined
@@ -12386,7 +12386,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005ac10c,28,nAsyncMapProcedures::tGetNearestBase::scalar_deleting_destructor,,"tGetNearestBase * __thiscall scalar_deleting_destructor(tGetNearestBase * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005ac128,83,nAsyncMapProcedures::tGetNearestBase::~tGetNearestBase,,void __thiscall ~tGetNearestBase(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005ac17b,232,FUN_005ac17b,,,default,,,,0,,function,eh-prolog-joined
-005ac284,148,"tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncMapProcedures::tGetPoliticalTension,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_GetPoliticalTension.cpp,assert-path,,0,,function,eh-prolog-joined
+005ac284,148,nAsyncMapProcedures::tGetPoliticalTension::tGetPoliticalTension,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_GetPoliticalTension.cpp,assert-path,,0,,function,eh-prolog-joined
 005ac318,28,nAsyncMapProcedures::tGetPoliticalTension::scalar_deleting_destructor,,"tGetPoliticalTension * __thiscall scalar_deleting_destructor(tGetPoliticalTension * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005ac334,11,nAsyncMapProcedures::tGetPoliticalTension::~tGetPoliticalTension,,void __thiscall ~tGetPoliticalTension(tGetPoliticalTension * this),rtti-class-recovery,,,,0,,function,
 005ac33f,242,FUN_005ac33f,,,default,,,,0,,function,eh-prolog-joined
@@ -12399,7 +12399,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005ac6d0,81,nAsyncMapProcedures::tGetPoliticalTensionMatrixForUpdate::~tGetPoliticalTensionMatrixForUpdate,,void __thiscall ~tGetPoliticalTensionMatrixForUpdate(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005ac721,154,FUN_005ac721,,,default,,,,0,,function,eh-prolog-joined
 005ac7bb,187,FUN_005ac7bb,,,default,,,,0,,function,eh-prolog-joined
-005ac897,148,"tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncMapProcedures::tGetStartLocation,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_GetStartLocation.cpp,assert-path,,0,,function,eh-prolog-joined
+005ac897,148,nAsyncMapProcedures::tGetStartLocation::tGetStartLocation,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_GetStartLocation.cpp,assert-path,,0,,function,eh-prolog-joined
 005ac92b,28,nAsyncMapProcedures::tGetStartLocation::scalar_deleting_destructor,,"tGetStartLocation * __thiscall scalar_deleting_destructor(tGetStartLocation * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005ac947,11,nAsyncMapProcedures::tGetStartLocation::~tGetStartLocation,,void __thiscall ~tGetStartLocation(tGetStartLocation * this),rtti-class-recovery,,,,0,,function,
 005ac952,252,FUN_005ac952,,,default,,,,0,,function,eh-prolog-joined
@@ -12538,7 +12538,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005b331a,51,nException::tInvalidAccess::tInvalidAccess,,"tInvalidAccess * __thiscall tInvalidAccess(tInvalidAccess * this, int param_1)",rtti-class-recovery,,,,0,,function,
 005b334d,28,nException::tOutOfBounds::scalar_deleting_destructor,,"tInvalidAccess * __thiscall scalar_deleting_destructor(tOutOfBounds * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005b3369,273,FUN_005b3369,,,default,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_RequestMapSize.cpp,assert-path,,0,,function,eh-prolog-joined
-005b349b,148,"tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncMapProcedures::tRequestTerrainAtHex,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_RequestTerrainAtHex.cpp,assert-path,,0,,function,eh-prolog-joined
+005b349b,148,nAsyncMapProcedures::tRequestTerrainAtHex::tRequestTerrainAtHex,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Map\AsyncMapProcedures\AsyncMapProcedures_RequestTerrainAtHex.cpp,assert-path,,0,,function,eh-prolog-joined
 005b352f,28,nAsyncMapProcedures::tRequestTerrainAtHex::scalar_deleting_destructor,,"tRequestTerrainAtHex * __thiscall scalar_deleting_destructor(tRequestTerrainAtHex * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005b354b,11,nAsyncMapProcedures::tRequestTerrainAtHex::~tRequestTerrainAtHex,,void __thiscall ~tRequestTerrainAtHex(tRequestTerrainAtHex * this),rtti-class-recovery,,,,0,,function,
 005b3556,394,FUN_005b3556,,,default,,,,0,,function,eh-prolog-joined
@@ -12997,7 +12997,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005c5a21,66,nAsyncTimeProcedures::tInitialize::~tInitialize,,void __thiscall ~tInitialize(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005c5a63,137,FUN_005c5a63,,,default,,,,0,,function,eh-prolog-joined
 005c5aec,167,FUN_005c5aec,,,default,,,,0,,function,eh-prolog-joined
-005c5bb4,148,"tMemberCallback<nAsyncTimeProcedures::tRegisterForTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncTimeProcedures::tRegisterForTurnBreak,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncTimeProcedures::tRegisterForTurnBreak,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncTimeProcedures::tRegisterForTurnBreak,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncTimeProcedures::tRegisterForTurnBreak,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Time\AsyncTimeProcedures\AsyncTimeProcedures_RegisterForTurnBreak.cpp,assert-path,,0,,function,eh-prolog-joined
+005c5bb4,148,nAsyncTimeProcedures::tRegisterForTurnBreak::tRegisterForTurnBreak,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Meta\Servers\Time\AsyncTimeProcedures\AsyncTimeProcedures_RegisterForTurnBreak.cpp,assert-path,,0,,function,eh-prolog-joined
 005c5c48,28,nAsyncTimeProcedures::tRegisterForTurnBreak::scalar_deleting_destructor,,"tRegisterForTurnBreak * __thiscall scalar_deleting_destructor(tRegisterForTurnBreak * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005c5c64,11,nAsyncTimeProcedures::tRegisterForTurnBreak::~tRegisterForTurnBreak,,void __thiscall ~tRegisterForTurnBreak(tRegisterForTurnBreak * this),rtti-class-recovery,,,,0,,function,
 005c5c6f,315,FUN_005c5c6f,,,default,,,,0,,function,eh-prolog-joined
@@ -13420,7 +13420,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005d1575,28,nAsyncInfoProcedures::tRequestInfo::scalar_deleting_destructor,,"tRequestInfo * __thiscall scalar_deleting_destructor(tRequestInfo * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005d1591,11,nAsyncInfoProcedures::tRequestInfo::~tRequestInfo,,void __thiscall ~tRequestInfo(tRequestInfo * this),rtti-class-recovery,,,,0,,function,
 005d159c,145,FUN_005d159c,,,default,,,,0,,function,eh-prolog-joined
-005d162d,176,nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::tCampaignInfoResponse,,void __thiscall tCampaignInfoResponse(tCampaignInfoResponse * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+005d162d,176,nStoredProcedureArguments::tCampaignInfoRequest::tCampaignInfoResponse::FUN_005d162d,,,rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005d16fe,351,FUN_005d16fe,,,default,,,,0,,function,eh-prolog-joined
 005d185d,28,tInfoCtlrS::scalar_deleting_destructor,,"tInfoCtlrS * __thiscall scalar_deleting_destructor(tInfoCtlrS * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 005d1879,200,tInfoCtlrS::~tInfoCtlrS,,void __thiscall ~tInfoCtlrS(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
@@ -15102,7 +15102,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00601b28,11,nAsyncClientPlayerListProcedures::tCharacterLoggedOn::~tCharacterLoggedOn,,void __thiscall ~tCharacterLoggedOn(tCharacterLoggedOn * this),rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientPlayerList\AsyncClientPlayerListProcedures\AsyncClientPlayerListProcedures_CharacterLoggedOn.cpp,neighbour,,0,,function,
 00601b33,374,FUN_00601b33,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientPlayerList\AsyncClientPlayerListProcedures\AsyncClientPlayerListProcedures_CharacterLoggedOn.cpp,assert-path,,0,,function,eh-prolog-joined
 00601ca9,136,FUN_00601ca9,,,default,,,,0,,function,eh-prolog-joined
-00601d69,148,"tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncClientPlayerListProcedures::tCharacterReceived,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientPlayerList\AsyncClientPlayerListProcedures\AsyncClientPlayerListProcedures_CharacterReceived.cpp,assert-path,,0,,function,eh-prolog-joined
+00601d69,148,nAsyncClientPlayerListProcedures::tCharacterReceived::tCharacterReceived,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientPlayerList\AsyncClientPlayerListProcedures\AsyncClientPlayerListProcedures_CharacterReceived.cpp,assert-path,,0,,function,eh-prolog-joined
 00601dfd,28,nAsyncClientPlayerListProcedures::tCharacterReceived::scalar_deleting_destructor,,"tCharacterReceived * __thiscall scalar_deleting_destructor(tCharacterReceived * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 00601e19,11,nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived,,void __thiscall ~tCharacterReceived(tCharacterReceived * this),rtti-class-recovery,,,,0,,function,
 00601e24,172,FUN_00601e24,,,default,,,,0,,function,eh-prolog-joined
@@ -15174,7 +15174,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006044c8,28,tMetaClientPlayerListPanelCreator::scalar_deleting_destructor,,"tMetaClientPlayerListPanelCreator * __thiscall scalar_deleting_destructor(tMetaClientPlayerListPanelCreator * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 006044e4,11,tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator,,void __thiscall ~tMetaClientPlayerListPanelCreator(tMetaClientPlayerListPanelCreator * this),rtti-class-recovery,,,,0,,function,
 006044ef,53,tMetaClientPlayerListPanelCreator::vfunction3,,void __thiscall vfunction3(tMetaClientPlayerListPanelCreator * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-0060455c,193,"tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>",,"tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*> * __thiscall tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*>(tMemberCallback<nAsyncClientHelpListProcedures::tGetEmpireInfo,nDataStore::tBuffer_const*> * this)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientHelpList\AsyncClientHelpListProcedures\AsyncClientHelpListProcedures_GetEmpireInfo.cpp,assert-path,,0,,function,eh-prolog-joined
+0060455c,193,nAsyncClientHelpListProcedures::tGetEmpireInfo::tGetEmpireInfo,,,rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientHelpList\AsyncClientHelpListProcedures\AsyncClientHelpListProcedures_GetEmpireInfo.cpp,assert-path,,0,,function,eh-prolog-joined
 0060461d,28,nAsyncClientHelpListProcedures::tGetEmpireInfo::scalar_deleting_destructor,,"tGetEmpireInfo * __thiscall scalar_deleting_destructor(tGetEmpireInfo * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 00604639,11,nAsyncClientHelpListProcedures::tGetEmpireInfo::~tGetEmpireInfo,,void __thiscall ~tGetEmpireInfo(tGetEmpireInfo * this),rtti-class-recovery,,,,0,,function,
 00604644,288,FUN_00604644,,,default,,,,0,,function,eh-prolog-joined
@@ -15518,17 +15518,17 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0060e817,237,FUN_0060e817,,,default,,,,0,,function,
 0060e904,184,FUN_0060e904,,,default,,,,0,,function,
 0060e9bc,62,FUN_0060e9bc,,,default,,,,0,,function,
-0060e9fa,104,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
-0060ea62,104,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
+0060e9fa,104,kNetMsg_CreatePhysicalEntity::FUN_0060e9fa,,,rtti-class-recovery,,,,0,,function,
+0060ea62,104,kNetMsg_CreatePhysicalEntity::FUN_0060ea62,,,rtti-class-recovery,,,,0,,function,
 0060eaca,190,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
 0060eb88,130,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060ec0a,122,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060ec84,122,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060ecfe,122,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060ed78,122,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060edf2,122,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060ee6c,122,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
-0060eee6,104,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
+0060ec0a,122,kNetMsg_CreatePhysicalEntity::FUN_0060ec0a,,,rtti-class-recovery,,,,0,,function,
+0060ec84,122,kNetMsg_CreatePhysicalEntity::FUN_0060ec84,,,rtti-class-recovery,,,,0,,function,
+0060ecfe,122,kNetMsg_CreatePhysicalEntity::FUN_0060ecfe,,,rtti-class-recovery,,,,0,,function,
+0060ed78,122,kNetMsg_CreatePhysicalEntity::FUN_0060ed78,,,rtti-class-recovery,,,,0,,function,
+0060edf2,122,kNetMsg_CreatePhysicalEntity::FUN_0060edf2,,,rtti-class-recovery,,,,0,,function,
+0060ee6c,122,kNetMsg_CreatePhysicalEntity::FUN_0060ee6c,,,rtti-class-recovery,,,,0,,function,
+0060eee6,104,kNetMsg_CreatePhysicalEntity::FUN_0060eee6,,,rtti-class-recovery,,,,0,,function,
 0060ef4e,78,FUN_0060ef4e,,,default,,,,0,,function,
 0060ef9c,31,FUN_0060ef9c,,,default,,,,0,,function,
 0060efbb,452,FUN_0060efbb,,,default,,,,0,,function,eh-prolog-joined;split-joined
@@ -17537,7 +17537,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006791a0,33,FUN_006791a0,,,default,,,,0,,function,
 006791d0,56,FUN_006791d0,,,default,,,,0,,function,sdk-fid-multi
 00679210,244,FUN_00679210,,,default,,,,0,,function,
-00679310,136,"std::_Tree<char,std::pair<char_const_,std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::map<char,std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::less<char>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::_Kfn,std::less<char>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::_Copy",?_Copy@?$_Tree@DU?$pair@$$CBDV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@DV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@D@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@D@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAU_Node@12@PAU312@0@Z,"_Node * __thiscall _Copy(_Tree<char,std::pair<char_const_,std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::map<char,std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::less<char>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::_Kfn,std::less<char>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_> * this, _Node * param_1, _Node * param_2)",sdk-fid,,,,1,stl,function,sdk-fid
+00679310,136,FUN_00679310,,,default,,,,1,stl,function,
 006793a0,4,tControlAsset::vfunction4,,int __thiscall vfunction4(tControlAsset * this),rtti-class-recovery,,,,0,,function,
 006793b0,30,tControlAsset::scalar_deleting_destructor,,"tControlAsset * __thiscall scalar_deleting_destructor(tControlAsset * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 006793d0,253,tButtonAsset::tButtonAsset,,tButtonAsset * __thiscall tButtonAsset(tButtonAsset * this),rtti-class-recovery,,,,0,,function,
@@ -21013,8 +21013,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00724940,611,nSwitch::tProxyObjectDirectory::vfunction14_for_tDataHandler,,void __thiscall vfunction14_for_tDataHandler(tProxyObjectDirectory * this),rtti-class-recovery,,,,0,,function,
 00724bb0,434,nSwitch::tProxyObjectDirectory::vfunction34_for_tDataHandler,,void __thiscall vfunction34_for_tDataHandler(tProxyObjectDirectory * this),rtti-class-recovery,,,,0,,function,
 00724d70,577,nSwitch::tProxyObjectDirectory::vfunction33_for_tDataHandler,,void __thiscall vfunction33_for_tDataHandler(tProxyObjectDirectory * this),rtti-class-recovery,,,,0,,function,
-00724fc0,434,nSwitch::tFindUniqueName::tResponse::tResponse,,"void __thiscall tResponse(tResponse * this, int param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
-00725180,434,nSwitch::tUniqueNameReplaced::tUniqueNameReplaced,,"void __thiscall tUniqueNameReplaced(tUniqueNameReplaced * this, int param_1)",rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
+00724fc0,434,nSwitch::tFindUniqueName::tResponse::FUN_00724fc0,,,rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
+00725180,434,nSwitch::tUniqueNameReplaced::FUN_00725180,,,rtti-class-recovery,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 00725340,351,FUN_00725340,,,default,..\Common\DataStore\DataStoreInput.cpp,assert-path,,0,,function,
 007254a0,70,nSwitch::tProxyObjectDirectory::vfunction6_for_tDataHandler,,"void __thiscall vfunction6_for_tDataHandler(tProxyObjectDirectory * this, int param_1)",rtti-class-recovery,,,,0,,function,
 00725500,10,FUN_00725500,,,default,,,,0,,function,

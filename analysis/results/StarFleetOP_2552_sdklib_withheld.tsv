@@ -1,5 +1,8 @@
 file	address	name	tier	score	reason	claimed_functions
 data	007b8f38	??_7tSWView3D@@6B@	data	0.938	claim	0x0069f3b0
+fuzzy	0052132e	??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ	exact	1.0	wrong-placement	
+fuzzy	00679310	?_Copy@?$_Tree@DU?$pair@$$CBDV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@DV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@D@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@D@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAU_Node@12@PAU312@0@Z	masked	0.8	wrong-placement	
+fuzzy	0067d030	?gSetFileCallback@tFile@@SAXPAVtFileCallback@@@Z	exact	1.0	wrong-placement	
 fuzzy	0069cda0	?TraceErrorD3D@@YAXJPADH@Z	exact	1.0	claim	0x006a8930
 fuzzy	0069d3e0	?mGetDirectDraw@tD3DViewMgr@@IAEPAUIDirectDraw4@@XZ	exact	1.0	claim	0x006a8930
 fuzzy	006a11f0	??8tGLPixFmt@@QBEEABV0@@Z	exact	1.0	claim	0x006a8930

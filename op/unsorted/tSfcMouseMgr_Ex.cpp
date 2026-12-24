@@ -3,11 +3,11 @@
 
 #include "unsorted/tSfcMouseMgr.h"
 
-class tSfcMouseMgr_Ex : public tSfcMouseMgr {
-public:
-    virtual ~tSfcMouseMgr_Ex();
-    virtual void vfunction2();
-};
+// The class is in unsorted/tSfcMouseMgr_Ex.h; empty lines keep the line numbers.
+#include "unsorted/tSfcMouseMgr_Ex.h"
+
+
+
 
 // MATCH-ONLY: the destructor of tSfcMouseMgr_Ex is not claimed; only its scalar deleting destructor (0x0040be17) is exact.
 // FUNCTION: STARFLEETOP 0x0040be17

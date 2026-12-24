@@ -6,11 +6,11 @@
 #include <new>
 
 // HYPOTHESIS: tRulerBreak derives from tHTMLLine and adds nothing its destructor has to release.
-class tHTMLLine
-{
-public:
-	virtual ~tHTMLLine();
-};
+// The class is in unsorted/tHTMLLine.h; empty lines keep the line numbers.
+#include "unsorted/tHTMLLine.h"
+
+
+
 
 class tRulerBreak : public tHTMLLine
 {
