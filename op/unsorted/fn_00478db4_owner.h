@@ -12,6 +12,7 @@
 class fn_00478db4_owner
 {
 public:
+	bool fn_00478507();
 	void fn_00478db4();
 	std::string fn_00478def(const std::string &arg);
 	std::string fn_00478e2a(const std::string &arg);

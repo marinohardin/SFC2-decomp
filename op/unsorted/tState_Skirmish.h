@@ -90,6 +90,10 @@ public:
 	void fn_0048224d();
 	void fn_0048232a();
 	void fn_00482351();
+	void fn_00482435();
+	void fn_0048249b( int team );
+	void fn_00482688();
+	void fn_004826c4();
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
@@ -117,7 +121,10 @@ public:
 	// and the second at 0x1138.
 	fn_0047f7ab_VectorAndWord	field_0x1124;
 	fn_0047f7ab_VectorAndWord	field_0x1138;
-	char			fUnknown_114c[0x8];
+	char			fUnknown_114c[0x5];
+	// HYPOTHESIS: flags; bit 1 asks 0x00482688 to have the connector restore its saved ships.
+	unsigned char	field_0x1151;
+	char			fUnknown_1152[0x2];
 	// HYPOTHESIS: an object the destructor deletes through its virtual destructor.
 	void *			field_0x1154;
 	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x40 bytes); the rest up to the next member is not recovered.
@@ -125,14 +132,24 @@ public:
 	char			fUnknown_1198[0x4];
 	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
 	std::vector< tPlayingTeamInfo >	field_0x119c;
-	char			fUnknown_11ac[0x54];
+	// HYPOTHESIS: the team whose ships the controls show (0x0048249b).
+	int				field_0x11ac;
+	// HYPOTHESIS: per computer team, as field_0x1200; 0x00482435 gives each to its control.
+	int				field_0x11b0[5];
+	int				field_0x11c4[5];
+	int				field_0x11d8[5];
+	int				field_0x11ec[5];
 	// HYPOTHESIS: per computer team (team index less one); 0x0047ff4e sets the first to 0 and the
 	// second to 1, and 0x004804c5 reads the first as the number of ships less one.
 	int				field_0x1200[5];
 	int				field_0x1214[5];
 	// The object 0x0046b650 initializes (0x4c bytes at least).
 	fn_0046b650_Object	field_0x1228;
-	char			fUnknown_1274[0x28];
+	char			fUnknown_1274[0x18];
+	// HYPOTHESIS: 0x00482688 copies the second to the first.
+	long			field_0x128c;
+	long			field_0x1290;
+	char			fUnknown_1294[0x8];
 	unsigned char	field_0x129c;
 	char			fUnknown_129d[0xb];
 	// HYPOTHESIS: the team index 0x004807e7 is given.

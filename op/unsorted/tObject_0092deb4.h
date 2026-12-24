@@ -35,7 +35,7 @@ public:
 	virtual int vfunction9();
 	// HYPOTHESIS: argument types unknown; tNetControl passes a value and two zeros.
 	virtual void vfunction10(int a, int b, int c);
-	virtual void vfunction11();
+	virtual int vfunction11(int aID);	// HYPOTHESIS: 0x0045b6ec takes a negative result as "not listed".
 	virtual void vfunction12();
 	virtual int vfunction13(int index); // HYPOTHESIS: returns a ship's ID for an index; 0x0051c2a0 passes 0 and 1.
 	// HYPOTHESIS: returns an index for an entity ID; 0x00423a6a passes it to slot 82.
@@ -163,6 +163,7 @@ public:
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.
 	tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > > fn_004d16b2();
+	void fn_004d16ec();
 };
 
 extern tObject_0092deb4 *gObject_0092deb4;

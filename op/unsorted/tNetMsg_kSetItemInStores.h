@@ -21,8 +21,8 @@ struct tNetMsg_kSetItemInStores: public tNetMsg
 		long field_0x4;
 		long field_0x8;
 	};
-	void fn_0044282e( long a, long b, Data *data, int c );
-	void fn_004428a8( Data *data, int b );
+	void fn_0044282e( long a, long b, Data *data, bool c );
+	void fn_004428a8( Data *data, bool b );
 	// HYPOTHESIS: the local path of fn_00442079, as fn_004429a1 is of tNetMsg_kAddItemToStores::fn_00441ff0.
 	void fn_00442a2d( long a, long b, long c );
 

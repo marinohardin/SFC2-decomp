@@ -20,6 +20,8 @@ public:
 	bool fn_0045884c();	// HYPOTHESIS: the application's start-up calls it on g_0090bf18
 	void fn_00458928();	// shuts the game's objects down
 	void fn_0045a720();
+	void fn_0045a3f7();
+	void fn_00458b0c();
 	void fn_0045a76a();	// HYPOTHESIS: the application's heartbeat calls it on g_0090bf18
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.
 	void fn_0045b76b( unsigned char a );

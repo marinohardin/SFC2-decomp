@@ -110,6 +110,8 @@ public:
 	void fn_00472161();
 	void fn_0047328b();
 	void fn_0047339f();
+	// HYPOTHESIS: collects the ship names in use; no caller is known.
+	void fn_004731cb();
 	void fn_00470d4c();
 
 	int field_0c;

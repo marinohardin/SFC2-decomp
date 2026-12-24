@@ -4,6 +4,8 @@
 #ifndef tractor_h
 #define tractor_h 1
 
+#include "Tiger/tvectormath.h"
+
 // HYPOTHESIS: the list's element class; its destructor is reached through the thunk at
 // 0x004555f9.
 class tObject_0045565f
@@ -14,6 +16,8 @@ public:
 	tObject_0045565f(int aIndex) throw();
 	~tObject_0045565f();
 	void fn_0045565f();
+	// HYPOTHESIS: says whether the ID is among the item's entities.
+	bool fn_004555fe(int aID);
 	// HYPOTHESIS: 0x004589a0 passes the frame's time to every item that has entities.
 	void fn_004556aa(float aElapsed);
 
@@ -22,9 +26,8 @@ public:
 	int field_0x4;
 	int field_0x8;
 	int field_0xc;
-	int field_0x10;
-	int field_0x14;
-	int field_0x18;
+	// HYPOTHESIS: a point, set to zero by the constructor.
+	tPoint3 field_0x10;
 };
 
 typedef char tObject_0045565f_size_is_0x1c[ sizeof( tObject_0045565f ) == 0x1c ? 1 : -1 ];

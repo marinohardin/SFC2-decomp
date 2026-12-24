@@ -11,6 +11,8 @@
 class tListBox_Chat : public tListBox_Base
 {
 public:
+	// HYPOTHESIS: inline; the factories in unsorted/fn_004BE000.cpp expand it.
+	tListBox_Chat() { vfunction50( true ); }
 	virtual void vfunction66();
 };
 

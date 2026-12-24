@@ -49,6 +49,8 @@ public:
 	bool fn_0047b0db();
 	bool fn_0047b144();
 	bool fn_0047b167();
+	void fn_0047aff7( int aSeconds );	// HYPOTHESIS: the argument is the countdown at +0x1200.
+	void fn_0047b07e();
 	void fn_0047b260();
 
 	// HYPOTHESIS: a flag; vfunction6 calls the object's method only while it is clear.
@@ -71,11 +73,14 @@ public:
 	char m_119d[0x11a4 - 0x119d];
 	tValueI<tString> field_11a4;
 	std::string field_11e4;
-	char m_11f4[0x11fc - 0x11f4];
+	// HYPOTHESIS: two times in milliseconds: the countdown's start and its last step.
+	int32u field_11f4;
+	int32u field_11f8;
 	bool field_11fc;
 	bool field_11fd;
 	bool field_11fe;
-	char m_11ff[0x1204 - 0x11ff];
+	char m_11ff[0x1200 - 0x11ff];
+	int field_1200;	// HYPOTHESIS: the seconds left on the countdown.
 	std::string field_1204;
 	// HYPOTHESIS: the time, in seconds, after which 0x0047a512 looks at the network again.
 	double field_1218;

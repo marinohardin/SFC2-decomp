@@ -7,8 +7,23 @@
 #include <map>
 #include "unsorted/tObject_00479331.h"
 #include "unsorted/fn_0047935a_tree.h"
+#include "unsorted/tState_PersonalCampaignSetup.h"
+#include "unsorted/fn_004D3143.h"
 
 extern "C" int atexit(void (*func)(void));
+
+namespace tState_Namespace_Race
+{
+
+// FUNCTION: STARFLEETOP 0x00479234
+void tState_PersonalCampaignSetup::fn_00479234()
+{
+	field_138 = false;
+	fn_004d32c4( field_0c.c_str() );
+	field_0c = "";
+}
+
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.
 void fn_00479327();

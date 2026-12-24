@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string.h>
+
 #include "unsorted/fn_004b550b_owner.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_0046aa46_view.h"
@@ -19,6 +21,27 @@ inline tNotifier::tNotifier()
 
 inline tValueBase::tValueBase()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004b4018
+void fn_004b4018( const char *name, bool is64 )
+{
+	int at = strlen( name ) - 3;
+	if( at >= 0 )
+	{
+		// The callers' string literals are patched in place.
+		char *s = (char *)name;
+		if( is64 )
+		{
+			s[at] = '6';
+			s[at + 1] = '4';
+		}
+		else
+		{
+			s[at] = '8';
+			s[at + 1] = '0';
+		}
+	}
 }
 
 // HYPOTHESIS: the analysis named this for the value constructors it inlines; it constructs the

@@ -169,6 +169,10 @@ public:
     // stores the entry's value into the first free slot whose name it finds, then drops it.
     void fn_0044ec9a(float param_1);
     void fn_0044f071(float param_1);
+    // HYPOTHESIS: the class, from its use of this; clears entry param_1 of field_138 and
+    // field_3a8 for the ship of ID param_2.
+    void fn_0044f39b(int param_1, int param_2);
+    void fn_0044f412(class tEntityShip* ship);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
     // HYPOTHESIS: 0x0044fa4c to 0x0044fafb have no class in the symbol table; their offsets

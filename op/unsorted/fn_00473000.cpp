@@ -36,6 +36,15 @@ int __stdcall FUN_0047301e(int param_1)
 #include "unsorted/tNetMsg_kSetPlayerReady.h"
 #include "unsorted/tNetMsg_kSetPlayerTag.h"
 #include "unsorted/tNetMsg_kSetPlayerTeam.h"
+#include "unsorted/C_004729a6.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00424d28_class.h"
+#include "unsorted/fn_00534f60_owner.h"
+#include "unsorted/tSetupScript.h"
+
+class tEntityMgr;
+extern tEntityMgr g_008e1060;
+long __fastcall fn_005e8efa( void* self );
 
 using namespace tState_Namespace_Multiplayer;
 
@@ -45,6 +54,27 @@ void fn_004d3340( const char *pszName );
 char *__stdcall fn_00473194( tState_Multiplayer *param_1 );
 
 long fn_004d33a8( long arg1, long arg2 );
+
+extern fn_0040a621_List g_008949a0;
+class tStrMgrCore;
+extern tStrMgrCore g_008f5118;
+long __fastcall fn_005c7fb3( char* param_1 );
+
+// HYPOTHESIS: true when the ship type of this name exists and its level is one the game allows.
+// FUNCTION: STARFLEETOP 0x00473049
+char tState_Multiplayer::fn_00473049( void *entry )
+{
+	bool allowed = false;
+	tShipSpecs specs;
+	bool found = g_008949a0.fn_0040a621( (const char *)entry, &specs );
+	if ( found )
+	{
+		long level = specs.m_5e0;
+		if ( level <= fn_005c7fb3( (char *)&gObject_0090b730 ) )
+			allowed = true;
+	}
+	return allowed;
+}
 
 // HYPOTHESIS: the ready buttons are the controls from 0x10008 on.
 // FUNCTION: STARFLEETOP 0x004730ba
@@ -98,6 +128,32 @@ int tState_Multiplayer::FUN_0047316a( tState_Multiplayer *param_1 )
 	return count;
 }
 
+// HYPOTHESIS: gathers the ships' names already in use, this player's and every team's, in the
+// list of strings at 0x008f5118.
+// FUNCTION: STARFLEETOP 0x004731cb
+void tState_Multiplayer::fn_004731cb()
+{
+	fn_00424d28_class &names = *reinterpret_cast<fn_00424d28_class *>( &g_008f5118 );
+	names.fn_00424d28();
+	C_004729a6_ship *ships = (C_004729a6_ship *)field_1fa4_entries;
+	int i;
+	for ( i = 0; i < 6; i++ )
+	{
+		if ( ships[i].m_30.mStrLen() > 0 )
+			names.fn_00424d37( ships[i].m_30 );
+	}
+	std::vector<C_004729a6 *> &teams = fn_0060cac6_teams( gObject_0090b730.m_08 );
+	for ( unsigned int team = 0; team < teams.size(); team++ )
+	{
+		C_004729a6 *entry = teams[team];
+		for ( i = 0; i < 6; i++ )
+		{
+			if ( entry->m_40[i].m_30.mStrLen() > 0 )
+				names.fn_00424d37( entry->m_40[i].m_30 );
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0047328b
 void tState_Multiplayer::fn_0047328b()
 {
@@ -108,8 +164,9 @@ void tState_Multiplayer::fn_0047328b()
 	int count = gObject_0092deb4->vfunction9();
 	for ( int i = 0; i < count; i++ )
 	{
-		gObject_0092deb4->vfunction10( i, 0, 0 );
+		gObject_0092deb4->vfunction10( fn_005e8efa( &g_008e1060 ) + i, i, 1 );
 	}
+	( (tSetupScript &)g_00c2f468 ).fn_00534fc1( 0, true, 5 );
 }
 
 long fn_004d338b( long arg1 );

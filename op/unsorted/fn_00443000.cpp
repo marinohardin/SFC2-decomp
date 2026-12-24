@@ -4,6 +4,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 extern tEntityMgr g_008e1060;
+#include <stdlib.h>
 
 // HYPOTHESIS: the symbol table gives 0x00443299 no class; it reads an entity ID at 0x4 as the
 // message classes around it do.
@@ -51,4 +52,123 @@ void fn_00443299_Object::fn_00443299( int a )
 	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f( field_0x4 );
 	if( ship )
 		ship->field_ad4->vfunction144( 0, a, 0, 7, -1 );
+}
+
+// HYPOTHESIS: the symbol table gives 0x004432c7 and 0x00443333 no class; they read an entity ID
+// at 0x4 as 0x00443299 does, and the entity found is a ship.
+class fn_004432c7_Object
+{
+public:
+	void fn_004432c7( float a );
+	int fn_00443333( int a, bool b );
+
+	char field_0x0[0x4];
+	int field_0x4;
+};
+
+// FUNCTION: STARFLEETOP 0x004432c7
+void fn_004432c7_Object::fn_004432c7( float a )
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f( field_0x4 );
+	if( ship )
+	{
+		if( a < 1.0f )
+			ship->vfunction5();
+		else
+		{
+			// The original reads the value once, so the loop never ends if it is entered.
+			float value = ship->vfunction24();
+			while( value > a )
+				ship->field_ad4->vfunction144( 0, 10, 0, 7, -1 );
+			ship->field_ad4->vfunction149( a );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00443333
+int fn_004432c7_Object::fn_00443333( int a, bool b )
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f( field_0x4 );
+	if( ship && a >= 0 )
+	{
+		tIndividualShipSystem *system = ship->field_ad4->vfunction56()[a];
+		if( system )
+		{
+			if( b )
+				return system->vfunction10();
+			else
+				return system->vfunction9();
+		}
+	}
+	return 0;
+}
+
+// HYPOTHESIS: an element of the table below: a value and whether it has been handed out.
+struct fn_004433a9_entry
+{
+	int field_0x0;
+	int field_0x4;
+};
+
+// HYPOTHESIS: the symbol table gives 0x004433a9, 0x00443430 and 0x0044347d no class; all three
+// use an array of entry pointers at 0x0 and its count at 0x4, and 0x004433a9 returns this.
+class fn_004433a9_Object
+{
+public:
+	fn_004433a9_Object( int count, int *values );
+	int fn_00443430();
+	int fn_0044347d();
+
+	fn_004433a9_entry **field_0x0;
+	int field_0x4;
+};
+
+// FUNCTION: STARFLEETOP 0x004433a9
+fn_004433a9_Object::fn_004433a9_Object( int count, int *values )
+{
+	field_0x0 = new fn_004433a9_entry *[count];
+	int i;
+	for( i = 0; i < count; i++ )
+		field_0x0[i] = new fn_004433a9_entry;
+	if( values )
+	{
+		for( i = 0; i < count; i++ )
+		{
+			field_0x0[i]->field_0x0 = values[i];
+			field_0x0[i]->field_0x4 = 0;
+		}
+	}
+	field_0x4 = count;
+}
+
+// FUNCTION: STARFLEETOP 0x00443430
+int fn_004433a9_Object::fn_00443430()
+{
+	int i;
+	for( i = 0; i < field_0x4; i++ )
+		if( field_0x0[i]->field_0x4 == 0 )
+			break;
+	if( i == field_0x4 )
+		return -1;
+	do
+		i = rand() % field_0x4;
+	while( field_0x0[i]->field_0x4 != 0 );
+	int value = field_0x0[i]->field_0x0;
+	field_0x0[i]->field_0x4 = 1;
+	return value;
+}
+
+// FUNCTION: STARFLEETOP 0x0044347d
+int fn_004433a9_Object::fn_0044347d()
+{
+	int i;
+	for( i = 0; i < field_0x4; i++ )
+		if( field_0x0[i]->field_0x4 != 0 )
+			break;
+	if( i == field_0x4 )
+		return -1;
+	do
+		i = rand() % field_0x4;
+	while( field_0x0[i]->field_0x4 == 0 );
+	return field_0x0[i]->field_0x0;
 }

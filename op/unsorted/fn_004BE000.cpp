@@ -27,6 +27,19 @@ void fn_004be0d0( void )
 	}
 }
 
+// HYPOTHESIS: this and 0x004be1ca, 0x004be67d and 0x004be6e2 each make a chat list box of one class.
+// FUNCTION: STARFLEETOP 0x004be165
+tListBox_Base *fn_004be165( void )
+{
+	return new tListBox_BigChat;
+}
+
+// FUNCTION: STARFLEETOP 0x004be1ca
+tListBox_Base *fn_004be1ca( void )
+{
+	return new tListBox_BigChat_Session;
+}
+
 // FUNCTION: STARFLEETOP 0x004be23f
 int tListBox_Base::fn_004be23f()
 {
@@ -76,4 +89,29 @@ void fn_004be461( void )
 		if ( list )
 			list->vfunction51();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004be4df
+int fn_004be4df( void )
+{
+	int id = fn_00675ec0( tString( "chatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			return list->fn_004be23f();
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004be67d
+tListBox_Base *fn_004be67d( void )
+{
+	return new tListBox_Chat;
+}
+
+// FUNCTION: STARFLEETOP 0x004be6e2
+tListBox_Base *fn_004be6e2( void )
+{
+	return new tListBox_Chat_Session;
 }

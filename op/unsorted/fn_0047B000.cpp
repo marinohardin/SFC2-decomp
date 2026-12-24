@@ -1,6 +1,62 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0047B000.cpp
 // Functions: 0x0047b07e to 0x0047b2dc, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Tiger/tstring.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kSetGameSpeed.h"
+#include "unsorted/tState_ContCampaign.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_00534f60_owner.h"
+#include "unsorted/fn_005ee1f6_owner.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tSetupScript.h"
+#include "unsorted/tWinClockGlobal.h"
+
+tMatchedMission *fn_005edc3b();
+void fn_004d353e( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x0047b07e
+void tState_RunCampaign::fn_0047b07e()
+{
+	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
+	tVisObject *timer = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) "BriefingMultiMeta", (long) "CountdownTimer" );
+	if ( timer )
+		timer->vfunction24( tString( field_1204 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0047b0db
+bool tState_RunCampaign::fn_0047b0db()
+{
+	int32u now = tWinClockGlobal::Instance()->GetCurrentSystemTime();
+	int elapsed = now - field_11f4;
+	if ( (int)( now - field_11f8 ) > 1000 )
+	{
+		fn_0047aff7( --field_1200 );
+		fn_0047b07e();
+		field_11f8 = now;
+	}
+	reinterpret_cast<fn_005ee1f6_owner *>( fn_005edc3b() )->fn_005ee872();
+	return elapsed > 120000;
+}
+
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter, so the call goes through the by-value type.
+typedef tMatchedMission (fn_00427145_Owner::*fn_0047b1ec_byValue)();
+
+// FUNCTION: STARFLEETOP 0x0047b1ec
+void tState_RunCampaign::fn_0047b1ec()
+{
+	( (tSetupScript &)g_00c2f468 ).fn_00534fc1(
+		( reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_0047b1ec_byValue>( &fn_00427145_Owner::fn_00427145 ) )().field_1c.c_str(),
+		true, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0047b260
+void tState_RunCampaign::fn_0047b260()
+{
+	tNetMsg_kSetGameSpeed msg;
+	msg.fSpeed = (long)( reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_0047b1ec_byValue>( &fn_00427145_Owner::fn_00427145 ) )().field_12c;
+	gNetControl.mQueueMsg( &msg, 0x1f, -1, 0.0 );
+}

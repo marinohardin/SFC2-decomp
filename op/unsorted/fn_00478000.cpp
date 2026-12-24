@@ -12,6 +12,9 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tState_PersonalCampaignSetup.h"
+#include "unsorted/fn_00478db4_owner.h"
+
+void fn_00460175();
 
 namespace tState_Namespace_CampaignSelector
 {
@@ -76,6 +79,24 @@ void fn_00478485()
 	delete fn_004d35bf( g_0079f470, false );
 }
 
+}
+
+// FUNCTION: STARFLEETOP 0x00478507
+bool fn_00478db4_owner::fn_00478507()
+{
+	c_0046aa10_message msg;
+	while ( fn_0046aa10( &msg ) )
+	{
+		if ( msg.id == 0x10007 )
+		{
+			m_13c = 0;
+			fn_00479149();
+			// MATCH-ONLY: 0x00460175 reads no `this`, but the original passes it in ecx.
+			( (void (__fastcall *)( void * ))::fn_00460175 )( this );
+			return true;
+		}
+	}
+	return false;
 }
 
 #include "unsorted/tValueBase.h"
