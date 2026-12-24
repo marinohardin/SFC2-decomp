@@ -15,6 +15,8 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tStoresState.h"
 
 class tShip;
 
@@ -117,6 +119,10 @@ namespace nStoredProcedureArguments
 		};
 
 		tTransactionUpdateStoresRequest();
+		// HYPOTHESIS: 0x0055ad34 (ret 0x18) and 0x0055ae3b (ret 0x20) hand their first two arguments
+		// to the base constructor and copy the rest into the members in order; names not recovered.
+		tTransactionUpdateStoresRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const std::vector<nDatabase::tID>& param_4, const std::map< nDatabase::tID, std::string >& param_5, const std::map< nDatabase::tID, tStoresState >& param_6 );
+		tTransactionUpdateStoresRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const std::vector<nDatabase::tID>& param_4, const std::map< nDatabase::tID, std::string >& param_5, const std::map< nDatabase::tID, tStoresState >& param_6, const std::map< std::string, float >& param_7, const tCurrentTime& param_8 );
 		virtual ~tTransactionUpdateStoresRequest();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -128,12 +134,19 @@ namespace nStoredProcedureArguments
 		const std::vector<nDatabase::tID>& fn_005596e9() const;
 		c_005c7f7c* fn_0058b243();
 
-		std::vector<nDatabase::tID> m_18;
-		nDatabase::tID m_28;
-		// HYPOTHESIS: the name, stores and rate tables (tShipNames, tStoresStates,
-		// tStoresItemRates view this object) fill the rest.
-		char m_38[0xa4 - 0x38];
+		nDatabase::tID m_18;
+		std::vector<nDatabase::tID> m_28;
+		// HYPOTHESIS: the name, stores and rate tables, which tShipNames, tStoresStates and
+		// tStoresItemRates view. The first two are keyed by the ship's ID, as 0x00569c83 looks them
+		// up. The third has the type the symbol table gives its _Init (0x00485818), although
+		// 0x00569c83 finds a stores item rates object in it by ship ID.
+		std::map< nDatabase::tID, std::string > m_38;
+		std::map< nDatabase::tID, tStoresState > m_4c;
+		std::map< std::string, float > m_60;
+		tCurrentTime m_74;
 	};
+
+	typedef char tTransactionUpdateStoresRequest_size_is_0xa4[ sizeof( tTransactionUpdateStoresRequest ) == 0xa4 ? 1 : -1 ];
 
 };
 
