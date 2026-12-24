@@ -5,6 +5,8 @@
 #include "unsorted/tMetaClientCreator.h"
 #include "unsorted/tMetaClientPanel.h"
 
+namespace nSwitch { class tAsyncProcedure; }
+
 // The class name is the exe's RTTI; the constructor is at 0x006052b6, the destructor at
 // 0x006053ac and the 0x160 size is the operator new argument of the creator's slot 3.
 // HYPOTHESIS: derives from tMetaClientPanel, whose destructor its destructor calls last.
@@ -15,6 +17,11 @@ class tMetaClientHelpListPanel : public tMetaClientPanel
 public:
     tMetaClientHelpListPanel();
     virtual ~tMetaClientHelpListPanel();
+
+    // Slot 4 (0x00605466).
+    virtual void fn_slot4( void );
+    // HYPOTHESIS: the argument's type, from the callback slot 4 passes.
+    void fn_00605508( nSwitch::tAsyncProcedure** result );
 
 protected:
     int8u field_d8[0x140 - 0xd8];

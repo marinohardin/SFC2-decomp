@@ -8,6 +8,7 @@
 #include "unsorted/fn_005bc1d5_tree.h"
 
 #include <map>
+#include <vector>
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -66,6 +67,17 @@ void fn_005bc161_tree::FUN_005bbccb()
 	::operator delete(_Nil);
 	_Nil = 0;
 }
+
+// HYPOTHESIS: the element type is not known; the placeholder takes this function's address.
+class fn_005bbd03_elem;
+
+// MATCH-ONLY: the library's vector assign for a pointer vector, written out so that it has source
+// lines in this unit.
+// FUNCTION: STARFLEETOP 0x005bbd03
+template<> void std::vector<fn_005bbd03_elem *>::assign( size_type _N, const value_type &_X ) { if ( size() < _N ) insert( end(), _N - size(), _X ); else if ( _N < size() ) erase( begin() + _N, end() ); }
+
+// MATCH-ONLY: never read; taking the address makes VC6 emit the function above.
+void (std::vector<fn_005bbd03_elem *>::*fn_005bbd03_use)( std::vector<fn_005bbd03_elem *>::size_type, fn_005bbd03_elem * const & ) = &std::vector<fn_005bbd03_elem *>::assign;
 
 // FUNCTION: STARFLEETOP 0x005bbe0a
 void fn_005bc1d5_tree::FUN_005bbe0a()

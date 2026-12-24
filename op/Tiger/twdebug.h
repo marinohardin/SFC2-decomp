@@ -18,7 +18,7 @@ public:
 	class	tDbgTarget
 	{
 	public:
-		virtual			~tDbgTarget	( void )	{}
+		virtual			~tDbgTarget	( void );
 		virtual	void	mPuts		( const char *str ) = 0;
 	};
 
@@ -57,6 +57,13 @@ protected:
 	int32u		fUnk58;												// +0x58
 	iTruth		fUnk5c;												// +0x5c
 };
+
+// MATCH-ONLY: the class's own empty inline destructor, written out of the class so that the
+// deleting destructor can carry its claim.
+// FUNCTION: STARFLEETOP 0x0062aa10
+inline twDebugPart::tDbgTarget::~tDbgTarget( void )
+{
+}
 
 // The last member ends at +0x60.
 typedef char twDebugPart_size_is_0x60[ sizeof( twDebugPart ) == 0x60 ? 1 : -1 ];
