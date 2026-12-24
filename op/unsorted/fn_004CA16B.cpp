@@ -2,6 +2,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 
 #include "unsorted/tFlashButton.h"
+#include "unsorted/tTallyButton.h"
 
 // FUNCTION: STARFLEETOP 0x004ca16b
 void tFlashButton::vfunction43( tPoint pt )
@@ -23,4 +24,11 @@ void tFlashButton::vfunction30()
 	tObjBase::vfunction30();
 	if ( fn_004ca1e5( &field_140, &image, field_70, true ) )
 		fn_006849d0( image );
+}
+
+// HYPOTHESIS: a factory for tTallyButton; the symbol table gives it no name.
+// FUNCTION: STARFLEETOP 0x004ca305
+tTallyButton *fn_004ca305()
+{
+	return new tTallyButton;
 }

@@ -8,11 +8,12 @@
 #include "unsorted/tVarImageBtn.h"	// tSystemButton
 
 // HYPOTHESIS: no members of its own: tHitNRunBtn's constructor (0x004d6a84) runs tSystemButton's
-// (0x004d503e) directly, so tRepairBtn's is inline and stores nothing. The argument's type is
-// taken as int.
+// (0x004d503e) directly, so tRepairBtn's is inline; its store of field_184 is seen in the factory
+// 0x004d6978 (tHitNRunBtn's own store replaces it). vfunction48's argument is taken as int.
 class tRepairBtn : public tSystemButton
 {
 public:
+	tRepairBtn() { field_184 = 3; }	// stored after the vftables
 	// 0x004d69e1 (slot 47): calls tVarImageBtn's slot 47 (0x004d4de4) with the argument.
 	virtual void vfunction48( int arg );
 };

@@ -18,6 +18,8 @@ public:
 	// HYPOTHESIS: inline in tTallyGroup's constructor (0x004bf2f8), which stores field_110 before
 	// the vftables, as a base constructor's member initializer does.
 	tSFCRadio( int aMax ) : field_110( aMax ) {}
+	// Inline in the factory 0x004bef4d, which stores field_110 after the vftables.
+	tSFCRadio() { field_110 = 99999; }
 
 	// 0x004bf0e0, in the vftable: on a press (message type 9) of another button than the one at
 	// +0x104 it calls fn_004bf1d1; on a press of that one it asks the button's tFlasher part (a

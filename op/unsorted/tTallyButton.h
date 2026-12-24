@@ -8,11 +8,12 @@
 #include "unsorted/tValueBtn.h"
 
 // The destructor is the 5-byte jump 0x004c8eee to tValueBtn's (0x004c18a1, which the analysis
-// names tTallyButton's). HYPOTHESIS: object size 0x180 (one flag past tValueBtn); the
-// constructor is not identified.
+// names tTallyButton's). Object size 0x180: the factory 0x004ca305 allocates it, and the
+// constructor is inline there.
 class tTallyButton : public tValueBtn
 {
 public:
+	tTallyButton() { field_17c = true; }	// stored after the vftables
 	virtual ~tTallyButton();	// 0x004c8eee; the deleting form is 0x004ca357
 	// 0x004ca390 (ret 4): tObjBase's slot 7 (0x0067d040) with the area unless field_17c is set.
 	virtual void vfunction8( const tRect *area );
