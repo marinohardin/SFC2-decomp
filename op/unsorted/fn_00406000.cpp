@@ -1,4 +1,5 @@
 #include <locale>
+#include "unsorted/fn_00405f77_assign.h"
 
 // FUNCTION: STARFLEETOP 0x00406003
 std::string& std::string::append(const std::string& _X, size_type _P, size_type _M)

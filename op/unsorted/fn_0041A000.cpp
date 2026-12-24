@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 
 // FUNCTION: STARFLEETOP 0x0041a581
 std::ofstream::~ofstream()

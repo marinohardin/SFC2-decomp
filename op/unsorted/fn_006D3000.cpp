@@ -247,14 +247,14 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d3290(const value_type& _V)
 
 // HYPOTHESIS: the library's single-element tree erase (<xtree>); the original's key and compare are
 // not shown by it.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// MATCH-ONLY: a member of a derived class so that only this unit emits a copy, as 0x006d2e00.
 // HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
 // sibling's two children the original falls into the rotation (0x006d3671) and jumps to the
 // recolouring it shares with the other side (0x006d371c); VC6 places the whole rotation after the
 // loop here. A goto from the first side into the second side's recolouring, after the test plain or
 // negated, leaves that order as it is and changes the registers of the whole function.
 // FUNCTION: STARFLEETOP 0x006d34a0
-template<> fn_006d34a0_tree::iterator fn_006d34a0_tree::erase( iterator _P )
+fn_006d34a0_Tree::iterator fn_006d34a0_Tree::fn_006d34a0( iterator _P )
 {
 	_Nodeptr _X;
 	_Nodeptr _Y = ( _P++ )._Mynode();
@@ -397,7 +397,7 @@ fn_006d3880_Tree::iterator fn_006d3880_Tree::fn_006d3880( iterator _F, iterator 
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_006d34a0_Tree *)this )->fn_006d34a0( _F++ );
 		return ( _F );
 	}
 	else

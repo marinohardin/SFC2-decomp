@@ -20,7 +20,7 @@ tPlayingTeamInfo::tPlayingTeamInfo()
 }
 
 // FUNCTION: STARFLEETOP 0x0053e638
-tPlayingTeamInfo::~tPlayingTeamInfo()
+inline tPlayingTeamInfo::~tPlayingTeamInfo()
 {
 }
 

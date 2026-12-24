@@ -11,6 +11,7 @@
 // compares two of them by the ids at +0x4 and +0x54 and the value at +0x4c, and assigns one
 // through 0x005e4942; the other bytes are not recovered.
 struct fn_005ea9ce_elem {
+	fn_005ea9ce_elem( const fn_005ea9ce_elem& other );	// STARFLEETOP 0x005e4cd5
 	fn_005ea9ce_elem& operator=( const fn_005ea9ce_elem& other );
 
 	char m_00[0x4];

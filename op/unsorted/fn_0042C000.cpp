@@ -823,16 +823,16 @@ template<> void std::vector< tServCharacter::tShipCache >::reserve( size_type _N
 		_Last = _S + size();
 		_First = _S; }
 }
-
+#include "unsorted/fn_0056edfe_owner.h"
 // The game's out-of-line copy of the SDK's Delete for the wrapper of 0x0042c6da.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c6da.
+// MATCH-ONLY: a specialization, as for 0x0042c6da; the vector's 0x4c-byte elements are destroyed by 0x0056edfe.
 // FUNCTION: STARFLEETOP 0x0042cc05
 template<> void tSingleAccessWrapper<std::vector<int> >::Delete()
 {
 	fPointerOptex.Enter();
 	if( fpPointer )
 	{
-		delete fpPointer;
+		delete (fn_0042cc05_vector*)fpPointer;
 		fpPointer = NULL;
 	}
 	fPointerOptex.Leave();
@@ -852,7 +852,7 @@ std::string g_008f5330 = "@";
 // FUNCTION: STARFLEETOP 0x0042ccc7
 std::string g_008f5318 = "@@";
 
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 
 #include "Common/Settings.h"
 

@@ -8,19 +8,19 @@
 #include "Common/BaseTypes.h"
 #include "unsorted/fn_005717f7_vector.h"
 
-// MATCH-ONLY: the original's linker folded the vector destructors into 0x00571a7a, which is claimed
-// as fn_005717f7_vector's. tBuffer's byte vector is this type here, so that 0x005d6617 destroys it
-// under that name; everything else is the library's vector.
-class fn_005d6617_bytes : public fn_005717f7_vector
-{
-public:
-	std::vector<byte>& bytes() { return *(std::vector<byte>*)this; }
-	const std::vector<byte>& bytes() const { return *(const std::vector<byte>*)this; }
-	byte* end() { return bytes().end(); }
-	void insert( byte* where, const byte* first, const byte* last ) { bytes().insert( where, first, last ); }
-	void push_back( byte data ) { bytes().push_back( data ); }
-	int32u size() const { return bytes().size(); }
-};
+#include "unsorted/fn_005d6617_bytes.h"
+
+
+
+
+
+
+
+
+
+
+
+
 #define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ

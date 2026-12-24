@@ -13,7 +13,7 @@ char *fn_00462fd2()
 	return &g_0090d340;
 }
 
-#include "unsorted/fn_00462fd8_elem.h"
+#include "unsorted/tShipStrength.h"
 
 
 
@@ -22,11 +22,11 @@ char *fn_00462fd2()
 
 
 
-
-// The game's out-of-line copy of the library's vector copy constructor (<vector>) for that element.
+// The game's out-of-line copy of the library's vector copy constructor (<vector>) for tShipStrength,
+// whose copy constructor (0x00535833) its _Construct (0x00463354) calls; 0x00529b9e copies such a vector.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00462fd8
-template<> std::vector< fn_00462fd8_elem >::vector( const std::vector< fn_00462fd8_elem >& _X )
+template<> std::vector< tShipStrength >::vector( const std::vector< tShipStrength >& _X )
 	: allocator( _X.allocator )
 {
 	_First = allocator.allocate( _X.size(), (void *)0 );
@@ -34,8 +34,8 @@ template<> std::vector< fn_00462fd8_elem >::vector( const std::vector< fn_00462f
 	_End = _Last;
 }
 
-// MATCH-ONLY: makes the unit emit the specialization above; the caller of the original is not recovered.
-std::vector< fn_00462fd8_elem > fn_00462fd8_user( const std::vector< fn_00462fd8_elem >& v )
+// MATCH-ONLY: makes the unit emit the specialization above.
+std::vector< tShipStrength > fn_00462fd8_user( const std::vector< tShipStrength >& v )
 {
 	return v;
 }

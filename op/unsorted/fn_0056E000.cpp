@@ -55,26 +55,26 @@ inline tOptex::tGuard::~tGuard()
 
 
 
-// HYPOTHESIS: a vector's _Tidy for an element of 0x4c bytes with a virtual destructor, as
-// 0x0056ad13; the table's name (vector<int>'s destructor) cannot hold such an element.
-class fn_0056edfe_elem
-{
-public:
-	virtual ~fn_0056edfe_elem();
+#include "unsorted/fn_0056edfe_owner.h"
 
-	char	pad04[0x48];
-};
 
-class fn_0056edfe_owner
-{
-public:
-	void fn_0056edfe();
 
-	int			m_00;
-	fn_0056edfe_elem*	m_04;
-	fn_0056edfe_elem*	m_08;
-	fn_0056edfe_elem*	m_0c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0056edfe
 void fn_0056edfe_owner::fn_0056edfe()

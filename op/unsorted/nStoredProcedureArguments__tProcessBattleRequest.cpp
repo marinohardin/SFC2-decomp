@@ -8,6 +8,7 @@
 // Profile:   game-release (harness/units.json)
 
 #define DATASTORE_OUT_OF_LINE_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy (0x00428313)
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"

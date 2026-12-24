@@ -20,6 +20,12 @@ class tBaseException : public std::exception
 public:
 	tBaseException() throw();
 	tBaseException( const char* pDescription, const char* pFile = NULL, int32 lineNumber = -1 ) throw();
+#ifdef EXCEPTION_OUT_OF_LINE_BASE_COPY
+	// MATCH-ONLY: the compiler's implicit copy constructor, declared for the units that name it only
+	// in the tables of what they throw; the one copy the game kept is 0x004283d4
+	// (unsorted/nException__tBaseException.cpp).
+	tBaseException( const tBaseException& other );
+#endif
 	virtual ~tBaseException() throw();
 
 	virtual void ReportHeader( const char* caughtDescription = NULL ) throw();

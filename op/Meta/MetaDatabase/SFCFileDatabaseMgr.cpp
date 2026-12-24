@@ -1,7 +1,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 
 // MATCH-ONLY: VC6 emits both append instances here. Keep their definitions identical to
 // unsorted/fn_00406000.cpp and unsorted/fn_0040D63F.cpp so every copy matches the original.

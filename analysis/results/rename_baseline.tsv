@@ -330,3 +330,31 @@ address	base symbol	new symbol
 # The library's list node allocator for a 0xc-byte node (two links and a dword): tShuttleBaySystem's
 # constructor (0x0044e236) builds its std::list<int> with it.
 0x0052090a	?fn_0052090a@@YGPAHPAH0@Z	?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@12@PAU312@0@Z
+# The class each factory builds is the RTTI's; the constructor it calls (0x005880fb, 0x0058784e, 0x005a6af5,
+# 0x005a648e, 0x005f1b49, 0x005f1821, 0x005f19cb) is claimed on it. The unit-local stand-ins are gone.
+0x0058de0c	?fn_0058de0c@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tInitialize@nAsyncShipProcedures@@@Z	?fn_0058de0c@fn_0058dda5_owner@@QAEXPAPAVtInitialize@nAsyncShipProcedures@@@Z
+0x0058ded7	?fn_0058ded7@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tGetShips@nAsyncShipProcedures@@@Z	?fn_0058ded7@fn_0058dda5_owner@@QAEXPAPAVtGetShips@nAsyncShipProcedures@@@Z
+0x005a7e55	?fn_005a7e55@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tInitialize@nAsyncEconomyProcedures@@@Z	?fn_005a7e55@fn_005a7e55_owner@@QAEXPAPAVtInitialize@nAsyncEconomyProcedures@@@Z
+0x005a7f87	?fn_005a7f87@fn_005a7e55_owner@@QAEXPAPAVtAsyncEconomyProcedure_tBidRequest@nAsyncEconomyProcedures@@@Z	?fn_005a7f87@fn_005a7e55_owner@@QAEXPAPAVtBidRequest@nAsyncEconomyProcedures@@@Z
+0x005f222a	?fn_005f222a@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tGetShipsResponse@@@Z	?fn_005f222a@fn_005f222a_owner@@QAEXPAPAVtGetShipsResponse@nAsyncClientShipProcedures@@@Z
+0x005f228e	?fn_005f228e@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tBidResponse@@@Z	?fn_005f228e@fn_005f222a_owner@@QAEXPAPAVtBidResponse@nAsyncClientShipProcedures@@@Z
+0x005f22f2	?fn_005f22f2@fn_005f222a_owner@@QAEXPAPAVtMemberCallback_tCharacterChanged@@@Z	?fn_005f22f2@fn_005f222a_owner@@QAEXPAPAVtCharacterChanged@nAsyncClientShipProcedures@@@Z
+# 0x0058642c and 0x005865dd build nAsyncMissionProcedures' tInitialize and tForfeitCharacter, the RTTI classes whose
+# constructors (0x0057bbb4, 0x0057aec6) they call.
+0x0058642c	?fn_0058642c@fn_0058642c_owner@@QAEXPAPAVfn_0057bbb4_callback@@@Z	?fn_0058642c@fn_0058642c_owner@@QAEXPAPAVtInitialize@nAsyncMissionProcedures@@@Z
+0x005865dd	?fn_005865dd@fn_0058642c_owner@@QAEXPAPAVfn_0057aec6_callback@@@Z	?fn_005865dd@fn_0058642c_owner@@QAEXPAPAVtForfeitCharacter@nAsyncMissionProcedures@@@Z
+# ParseTabData's slot 1 (0x0050dfa3), which this one overrides, returns the byte slot 2 answered.
+0x0050e6a6	?vfunction1@ParseSFCSoundTable@@UAEXPBD@Z	?vfunction1@ParseSFCSoundTable@@UAEDPBD@Z
+# The parameter is the class whose copy constructor (0x006cf290) builds the member; the second constructor
+# (0x005d77d2) builds the same member with it.
+0x005d7616	??0tWONInterSwitchConnection@@QAE@ABUfn_005d7616_param@@@Z	??0tWONInterSwitchConnection@@QAE@ABVfn_006cf290_object@@@Z
+# Their caller 0x005df3bc loads the news controller into ecx and pushes a pointer.
+0x005ddcbb	?fn_005ddcbb@@YGXH@Z	?fn_005ddcbb@tMetaClientNewsCtlrC@@QAEXPAJ@Z
+0x005ddd1d	?fn_005ddd1d@@YGXH@Z	?fn_005ddd1d@tMetaClientNewsCtlrC@@QAEXPAJ@Z
+0x005ddd7e	?fn_005ddd7e@@YGXH@Z	?fn_005ddd7e@tMetaClientNewsCtlrC@@QAEXPAJ@Z
+# The vector's element is tShipStrength: the _Construct 0x00463354 calls its copy constructor (0x00535833), and
+# tStrength's copy constructor (0x00529b9e) copies its vector of them with this function.
+0x00462fd8	??0?$vector@Vfn_00462fd8_elem@@V?$allocator@Vfn_00462fd8_elem@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VtShipStrength@@V?$allocator@VtShipStrength@@@std@@@std@@QAE@ABV01@@Z
+# The body is the library's basic_filebuf<char>::open; the file stream constructor 0x004033ab calls it on its
+# buffer and is exact only under that name.
+0x00404230	?fn_00404230@fn_00404230_Obj@@QAEPAV1@KK@Z	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z

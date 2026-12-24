@@ -8,6 +8,8 @@
 #include <vector>
 #include <map>
 #include "Common/Thread/SingleAccessWrapper.h"
+#define FN_0058CBA9_INLINE_INSERTS
+#include "unsorted/fn_0058cba9_insert.h"
 
 inline tOptex::tGuard::~tGuard()
 {

@@ -18,14 +18,14 @@ namespace nAsyncShipProcedures
 
 
 
-	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tInitialize (ctor 0x005880fb); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tAsyncShipProcedure_tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncShipProcedure_tInitialize( void* relay );
+};
+#include "unsorted/nAsyncShipProcedures__tInitialize.h"
+namespace nAsyncShipProcedures
+{
 
-		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 
 };
 #include "unsorted/nAsyncShipProcedures__tCreateShips.h"
@@ -56,14 +56,14 @@ namespace nAsyncShipProcedures
 
 
 
-	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tGetShips (ctor 0x0058784e); the real name is declared in another unit. HYPOTHESIS: the constructor takes no argument; only the size the owner allocates is known.
-	class tAsyncShipProcedure_tGetShips : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncShipProcedure_tGetShips();
+};
+#include "unsorted/nAsyncShipProcedures__tGetShips.h"
+namespace nAsyncShipProcedures
+{
 
-		unsigned char field_44[ 0x6c - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 };
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
@@ -123,10 +123,10 @@ void fn_0058dda5_owner::fn_0058dda5( nAsyncShipProcedures::tTurnBreak** out )
 }
 
 // FUNCTION: STARFLEETOP 0x0058de0c
-void fn_0058dda5_owner::fn_0058de0c( nAsyncShipProcedures::tAsyncShipProcedure_tInitialize** out )
+void fn_0058dda5_owner::fn_0058de0c( nAsyncShipProcedures::tInitialize** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tInitialize( this );
+	*out = new nAsyncShipProcedures::tInitialize( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058de70
@@ -137,10 +137,10 @@ void fn_0058dda5_owner::fn_0058de70( nAsyncShipProcedures::tCreateShips** out )
 }
 
 // FUNCTION: STARFLEETOP 0x0058ded7
-void fn_0058dda5_owner::fn_0058ded7( nAsyncShipProcedures::tAsyncShipProcedure_tGetShips** out )
+void fn_0058dda5_owner::fn_0058ded7( nAsyncShipProcedures::tGetShips** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tGetShips();
+	*out = new nAsyncShipProcedures::tGetShips();
 }
 
 // FUNCTION: STARFLEETOP 0x0058df36

@@ -8,7 +8,7 @@
 #include "unsorted/tNetMsg_kKillEntity.h"
 #include <string.h>
 #include <stdlib.h>
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0040ce21.h"
