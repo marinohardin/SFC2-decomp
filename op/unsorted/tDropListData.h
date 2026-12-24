@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "unsorted/fn_004bcd69_class.h"
 #include "unsorted/tValueBase.h"
 
 class tString;
@@ -32,7 +33,8 @@ public:
 	tValue();
 	virtual void vfunction2( tListData param_1 );
 
-	tListData m18;
+	// MATCH-ONLY: a tListData; its constructor (0x004bcd69) is claimed under this other name.
+	fn_004bcd69_class m18;
 };
 
 // HYPOTHESIS: it derives directly from tValue<tListData>, whose constructor it calls.
