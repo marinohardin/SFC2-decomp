@@ -32,6 +32,13 @@ private:
     int fn_00580146( std::string name );
     // HYPOTHESIS: a character's score for a team's place; 0 when it cannot take it.
     int fn_00580722( tServCharacter* character, const tTeamInfo* team );
+    // HYPOTHESIS: the highest score on each mission's teams, -1 once a team holds a negative one.
+    void fn_005809c7( std::vector<int>& scores );
+    // HYPOTHESIS: the first parameter's type; the function does not read it.
+    void fn_00580a5d( int param_1, std::vector<int>& scores );
+    // HYPOTHESIS: a character's score for a team by the ships it has; the two flags are the
+    // mission's bits 0x20 and 0x40.
+    int fn_00580bd2( tServCharacter* character, std::vector<tTeamInfo>::iterator& team, bool param_3, bool param_4 );
 
     void* field_04;
     tMissionMatcherCtlrS* field_08;
