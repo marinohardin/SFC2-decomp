@@ -31,7 +31,6 @@ public:
 	tSfcApp3d();
 	virtual ~tSfcApp3d();
 	void vfunction12();
-	void fn_0040ab7e();
 	void fn_0040acb6();
 	virtual bool vfunction21(tApplication *);
 	// HYPOTHESIS: the per-frame update; the base slot it overrides is not established.

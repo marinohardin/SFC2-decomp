@@ -223,21 +223,12 @@ tSfcApp3d::~tSfcApp3d()
 {
 }
 
-// HYPOTHESIS: the code at 0x0040ab74 (its exception-frame setup and body) is rebuilt as
-// tSfcApp3d::fn_0040ab7e, which claims 0x0040ab74. This empty definition is not the original; it stays
-// until that code moves here, because a caller or a vtable needs it.
-void tSfcApp3d::vfunction12()
-{
-}
-
-// The body of tSfcApp3d::vfunction12 (the recorded row starts right after the
-// exception-handling prolog at 0x0040ab74, so it cannot be claimed as that function here).
-// It is written in full so the whole routine exists once in source: each try block of the
+// The whole routine: each try block of the
 // original is a shutdown step that must not stop the ones after it. The recorded 143 bytes are
 // the first two try blocks; the rest (0x0040ac19..0x0040ad35) follows them in the original.
 // HYPOTHESIS: the order and grouping of the steps follow the original's state numbering.
 // FUNCTION: STARFLEETOP 0x0040ab74
-void tSfcApp3d::fn_0040ab7e()
+void tSfcApp3d::vfunction12()
 {
 	try {
 		g_008f5b98.fn_004316cf();
@@ -302,10 +293,10 @@ void tSfcApp3d::fn_0040ab7e()
 }
 
 // The recorded 37 bytes are not a function of their own: they are the third and fourth try
-// blocks of tSfcApp3d::vfunction12 (EH states 4 and 6, written in fn_0040ab7e above), reached
+// blocks of tSfcApp3d::vfunction12 (EH states 4 and 6, written in vfunction12 above), reached
 // by falling through from the catch continuation of the second block. The row is written as
 // those two steps so it scores; the try blocks and the frame belong to the enclosing routine.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into fn_0040ab7e.
+// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
 // FUNCTION: STARFLEETOP 0x0040ac19
 void fn_0040ac19()
 {
@@ -320,10 +311,10 @@ void fn_0040ac19()
 }
 
 // The recorded 46 bytes are not a function of their own: they are the fifth and sixth try
-// blocks of tSfcApp3d::vfunction12 (EH states 8 and 10, written in fn_0040ab7e above), reached
+// blocks of tSfcApp3d::vfunction12 (EH states 8 and 10, written in vfunction12 above), reached
 // by falling through from the catch continuation of the fourth block. The row is written as
 // those two steps so it scores; the try blocks and the frame belong to the enclosing routine.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into fn_0040ab7e.
+// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
 // FUNCTION: STARFLEETOP 0x0040ac4a
 void fn_0040ac4a()
 {
@@ -340,10 +331,10 @@ void fn_0040ac4a()
 }
 
 // The recorded 38 bytes are not a function of their own: they are the seventh and eighth try
-// blocks of tSfcApp3d::vfunction12 (written in fn_0040ab7e above), reached by falling through
+// blocks of tSfcApp3d::vfunction12 (written in vfunction12 above), reached by falling through
 // from the catch continuation of the sixth block. The row is written as those two steps so it
 // scores; the try blocks and the frame belong to the enclosing routine.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into fn_0040ab7e.
+// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
 // FUNCTION: STARFLEETOP 0x0040ac84
 void fn_0040ac84()
 {
@@ -358,10 +349,10 @@ void fn_0040ac84()
 }
 
 // The recorded 32 bytes are not a function of their own: they are the ninth and tenth try
-// blocks of tSfcApp3d::vfunction12 (EH states 0x10 and 0x12, written in fn_0040ab7e above),
+// blocks of tSfcApp3d::vfunction12 (EH states 0x10 and 0x12, written in vfunction12 above),
 // reached by falling through from the catch continuation of the eighth block; `this` is read
 // back from the enclosing frame. The row is written as those two steps so it scores.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into fn_0040ab7e.
+// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
 // FUNCTION: STARFLEETOP 0x0040acb6
 void tSfcApp3d::fn_0040acb6()
 {
@@ -376,11 +367,11 @@ void tSfcApp3d::fn_0040acb6()
 }
 
 // The recorded 36 bytes are not a function of their own: they are the thirteenth and last try
-// block of tSfcApp3d::vfunction12 (EH state 0x18, written in fn_0040ab7e above), reached by
+// block of tSfcApp3d::vfunction12 (EH state 0x18, written in vfunction12 above), reached by
 // falling through from the catch continuation of the twelfth block, followed by the routine's
 // epilogue (the saved ebx, esi and edi and the exception frame belong to the enclosing routine).
 // The row is written as that one step so it scores.
-// HYPOTHESIS: when the analysis rows are merged, this row disappears into fn_0040ab7e.
+// HYPOTHESIS: when the analysis rows are merged, this row disappears into vfunction12.
 // FUNCTION: STARFLEETOP 0x0040ad0b
 void fn_0040ad0b()
 {
