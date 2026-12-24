@@ -40,6 +40,39 @@ fn_0048589c_Lock::fn_0048589c_Lock()
 #include "unsorted/fn_00486000_value.h"
 #include "unsorted/tHexPoint.h"
 
+#include "Common/Thread/SingleAccessWrapper.h"
+
+// The game's out-of-line copies of the SDK's Delete, for a wrapped std::map<std::string, double> and
+// std::map<std::string, float> (their _Tree destructors are 0x004859bc and 0x00485d47).
+// MATCH-ONLY: written as specializations so the bodies sit in this unit; with inline expansion off,
+// the map's destructor is called, as the original calls it. Depth 1 expands delete itself but not
+// the destructor under it.
+#pragma inline_depth(1)
+// FUNCTION: STARFLEETOP 0x004858f3
+template<> void tSingleAccessWrapper<std::map<std::string, double> >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x00485924
+template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+#pragma inline_depth()
+
 // The increment of the tree of std::map<std::pair<int, int>, tHexPoint> (0x00485d0b).
 typedef std::map<std::pair<int, int>, tHexPoint>::_Imp fn_00485d0b_tree;
 template<> void fn_00485d0b_tree::iterator::_Inc();

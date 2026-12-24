@@ -64,3 +64,17 @@ void tMetaClientHelpListPanel::fn_slot4()
     tOptex::tGuard guard( &field_b8 );
     fn_0071b620( 2,new tMemberCallback<tMetaClientHelpListPanel,nSwitch::tAsyncProcedure**>( this, &tMetaClientHelpListPanel::fn_00605508 ) );
 }
+
+struct fn_0060810e_entry;
+
+// HYPOTHESIS: a global optex guards the table answered below; the original's names are not known.
+extern tOptex g_00c3a2a0;
+extern fn_0060810e_entry g_0087b250;
+
+// FUNCTION: STARFLEETOP 0x006054cd
+fn_0060810e_entry* fn_006054cd()
+{
+    tOptex::tGuard guard( &g_00c3a2a0 );
+
+    return &g_0087b250;
+}

@@ -250,7 +250,7 @@ public:
 	tPath	mFirst( void );
 	tPath	mNext( tPath path );
 };
-
+// FUNCTION: STARFLEETOP 0x00636040
 inline tPathIterator::tPathIterator( const tPathIterator &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: twIORequest::mProcessRequest (STARFLEETOP 0x006340b0) calls the first virtual

@@ -13,6 +13,59 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. The original sets no unwind state before
+// the guard's release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+class fn_005a3003_owner;
+
+// HYPOTHESIS: the 0x48-byte object built by fn_005a3003 is unnamed; its constructor takes the owner.
+class fn_005a3003_object
+{
+public:
+	fn_005a3003_object( fn_005a3003_owner *owner );
+
+	char	m_pad[0x48];
+};
+
+// HYPOTHESIS: the owner is unknown; it holds an optex at +0xb8 and passes itself on.
+class fn_005a3003_owner
+{
+public:
+	void fn_005a3003( fn_005a3003_object **out );
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+};
+
+// FUNCTION: STARFLEETOP 0x005a3003
+void fn_005a3003_owner::fn_005a3003( fn_005a3003_object **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+	*out = new fn_005a3003_object( this );
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
 class fn_005a325d_owner
 {
