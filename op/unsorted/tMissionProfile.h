@@ -111,6 +111,9 @@ public:
 	tMissionProfile();
 	// 0x0054014a copies the base, then each member in order.
 	tMissionProfile( const tMissionProfile& source );
+	// HYPOTHESIS: the compiler's implicit one in the original (0x005400e7); declared so that it can
+	// carry its address.
+	tMissionProfile& operator=( const tMissionProfile& source );
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

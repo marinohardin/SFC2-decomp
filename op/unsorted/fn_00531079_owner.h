@@ -4,31 +4,7 @@
 #ifndef fn_00531079_owner_h
 #define fn_00531079_owner_h 1
 
-// HYPOTHESIS: an interface known only by the two slots called here.
-class fn_00531079_target
-{
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5(int, int, int, int);
-	virtual void v6(int);
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12(int, int);
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual void v18(int);
-	virtual void v19(int);
-};
+#include "unsorted/fn_00531079_target.h"
 
 // HYPOTHESIS: an owner whose first member points at that interface; the class is unknown.
 class fn_00531079_owner

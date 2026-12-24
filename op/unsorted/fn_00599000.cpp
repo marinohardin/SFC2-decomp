@@ -168,7 +168,7 @@ void tCharacterCtlrS::fn_0059942a( std::vector<tServCharacter>& characters )
 	guard.Leave();
 }
 
-// FUNCTION: STARFLEETOP 0x00599aa1??1fn_00599aa1_entry@@QAE@XZ
+// FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
 
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
 // HYPOTHESIS: the original most likely returns the iterator by value: it reads the node before the

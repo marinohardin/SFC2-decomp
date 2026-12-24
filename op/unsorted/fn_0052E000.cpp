@@ -290,7 +290,7 @@ int fn_0052e3a5_owner::fn_0052e41e(const char *aName)
 		((fn_00531079_target *)m_00)->v0();
 		gObject_0096ed60.fn_0052be58();
 		m_5c.fn_00529e49(((fn_00531079_target *)m_00)->v10());
-		*(std::string *)m_5c.m_04 = m_30.mCharStr();
+		m_5c.m_04 = m_30.mCharStr();
 		bool ready = ((fn_00531079_target *)m_00)->v11(g_007b04f0);
 		if (!ready) {
 			result = 3;

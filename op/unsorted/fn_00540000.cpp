@@ -29,23 +29,21 @@ template<> inline void _Construct( tServCharacter* _P, const tServCharacter& _V 
 
 #include "unsorted/fn_0053f491_elem.h"
 
-// The member-by-member assignment of the 0x74-byte element (a mission profile).
+// The member-by-member assignment of the mission profile, a 0x74-byte element.
 // HYPOTHESIS: the compiler's implicit one in the original.
 // MATCH-ONLY: written out so that it has a definition to carry its address.
 // FUNCTION: STARFLEETOP 0x005400e7
-fn_0053f491_elem &fn_0053f491_elem::operator=( const fn_0053f491_elem &other )
+tMissionProfile& tMissionProfile::operator=( const tMissionProfile& source )
 {
-	tMissionProfile* dest = (tMissionProfile*)this;
-	const tMissionProfile* source = (const tMissionProfile*)&other;
-	(nDataStore::tStreamable&)*this = other;
-	dest->field_0c = source->field_0c;
-	dest->field_40 = source->field_40;
-	dest->field_50 = source->field_50;
-	dest->field_54 = source->field_54;
-	dest->field_64 = source->field_64;
-	dest->field_68 = source->field_68;
-	dest->field_6c = source->field_6c;
-	dest->field_70 = source->field_70;
+	(nDataStore::tStreamable&)*this = source;
+	field_0c = source.field_0c;
+	field_40 = source.field_40;
+	field_50 = source.field_50;
+	field_54 = source.field_54;
+	field_64 = source.field_64;
+	field_68 = source.field_68;
+	field_6c = source.field_6c;
+	field_70 = source.field_70;
 	return *this;
 }
 
