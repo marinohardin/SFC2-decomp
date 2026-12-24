@@ -27,6 +27,9 @@ template<> inline void _Construct( tServCharacter* _P, const tServCharacter& _V 
 }
 };
 
+// Defined at its address below; the assignment that follows calls it.
+template<> std::vector< tTeamInfo >& std::vector< tTeamInfo >::operator=( const std::vector< tTeamInfo >& _X );
+
 // The member-by-member assignment of a mission entry: the base, then each member in order.
 // MATCH-ONLY: written out so that it has a definition to carry its address; the original's was
 // presumably the compiler's implicit one.
@@ -63,6 +66,52 @@ void fn_005402b2_use( const std::vector< tTeamInfo >& v )
 	std::vector< tTeamInfo > copy( v );
 }
 #pragma inline_depth()
+
+#include "unsorted/fn_0053db91_insert.h"
+
+// MATCH-ONLY: the library's std::copy for teams, assigning through the name the tree gives
+// 0x0053de56.
+namespace std
+{
+template<> inline tTeamInfo* copy( const tTeamInfo* _F, const tTeamInfo* _L, tTeamInfo* _X )
+{
+	for( ; _F != _L; ++_X, ++_F )
+		fn_00571e33_assign( _X, *_F );
+	return _X;
+}
+};
+
+// MATCH-ONLY: the library's vector assignment for teams, written out as the instance's explicit
+// specialization, as for 0x00551f45.
+// FUNCTION: STARFLEETOP 0x0054031d
+template<>
+std::vector< tTeamInfo >& std::vector< tTeamInfo >::operator=( const std::vector< tTeamInfo >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
 
 #include "unsorted/fn_0053f491_elem.h"
 
