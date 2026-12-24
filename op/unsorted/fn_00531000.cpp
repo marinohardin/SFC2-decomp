@@ -117,6 +117,77 @@ void fn_00531079_owner::fn_005310a9(int a1)
 	m_0->v6(a1);
 }
 
+#include "unsorted/C_0052a2b5.h"
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_0052cd0f_owner.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
+
+C_0060e11e *fn_0060e11e();
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0052C000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: the briefing: a text of the player's team record, chosen by a number the player's
+// object gives. In a text that starts with '>', a1 picks the part before the '<', otherwise the one
+// after it. The code tests only the low byte of a1, so it is likely a bool; its caller 0x0052cd0f
+// passes an int. The record's strings at +0x64 are known only from this use.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x005310b7
+int fn_0052cd0f_elem::fn_005310b7(int a1)
+{
+	tString text("There is no briefing.");
+	C_0060e11e *script = fn_0060e11e();
+
+	if (script)
+	{
+		C_0052a2b5 *record;
+		int team;
+		switch (script->m_44)
+		{
+		case 0:
+		case 1:
+			team = ((fn_0042a480_object &)*(tAccessPointer<int, int> &)gObject_0092deb4->fn_004d16b2()).FUN_0042ada1();
+			record = script->fn_0052a2b5(team);
+			text = ((std::string *)record->m_64)[
+				((fn_0042a480_object &)*(tAccessPointer<int, int> &)gObject_0092deb4->fn_004d16b2()).FUN_0042aa2b()];
+			break;
+		default:
+			record = script->fn_0052a2b5(0);
+			text = ((std::string *)record->m_64)[gObject_0092deb4->vfunction39()];
+			break;
+		}
+		if (text.mStrLen() > 1 && text[0] == '>')
+		{
+			int end = text.find("<", 0);
+			if (end > 1)
+			{
+				tString part;
+				if ((char)a1)
+				{
+					part = text.substr(1, end - 1);
+				}
+				else
+				{
+					end++;
+					part = text.substr(end, text.mStrLen() - end);
+				}
+				text = part;
+			}
+		}
+	}
+	return (int)m_198->fn_0052ce67(&text);
+}
+
 #include "unsorted/fn_00529e49_owner.h"
 
 
