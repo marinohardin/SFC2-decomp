@@ -4,6 +4,30 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/t2DMapControl.h"
+#include "unsorted/tEntity_Astral_Edge_O_Space.h"
+
+extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x004cea3a
+bool t2DMapControl::fn_004cea3a( tPoint *pt, tPoint3 *pos )
+{
+	bool inside = vfunction36( pt->x, pt->y );
+	if ( inside )
+	{
+		tEntity *entity = g_008e1060.mGetPlayersControledEntity();
+		if ( entity )
+		{
+			tPoint3 center = entity->fCurrPos;
+			float scale = field_150 / ( field_3C.y - field_34.bottom );
+			pos->y = ( pt->y - field_3C.y ) * scale + center.y;
+			pos->x = ( field_3C.x - pt->x ) * scale + center.x;
+			pos->z = 0.0f;
+		}
+		else
+			return false;
+	}
+	return inside;
+}
 
 // FUNCTION: STARFLEETOP 0x004cead2
 bool t2DMapControl::fn_004cead2( tPoint3 *pos, tPoint *pt )
@@ -41,5 +65,65 @@ void t2DMapControl::fn_004ceb50( int n )
 	case 3:
 		field_150 = 1000.0f;
 		break;
+	}
+}
+
+// Places the four border images: where each edge of the map crosses the control, then moved
+// along by the corner that is in view.
+// FUNCTION: STARFLEETOP 0x004cebc2
+void t2DMapControl::fn_004cebc2()
+{
+	tPoint3 pos;
+	tPoint pt;
+
+	pos = g_008e08a8;
+	pos.x = field_154;
+	if ( fn_004cead2( &pos, &pt ) )
+		field_404[ 0 ] = pt;
+
+	pos = g_008e08a8;
+	pos.y = field_158;
+	if ( fn_004cead2( &pos, &pt ) )
+		field_404[ 1 ] = pt;
+
+	pos = g_008e08b8;
+	pos.x = field_154;
+	if ( fn_004cead2( &pos, &pt ) )
+		field_404[ 2 ] = pt;
+
+	pos = g_008e08b8;
+	pos.y = field_158;
+	if ( fn_004cead2( &pos, &pt ) )
+		field_404[ 3 ] = pt;
+
+	pos = g_008e08a8;
+	if ( fn_004cead2( &pos, &pt ) )
+	{
+		field_404[ 0 ].x += pt.x - field_34.left;
+		field_404[ 1 ].y += pt.y - field_34.top;
+		return;
+	}
+
+	pos.y = g_008e08b8.y;
+	if ( fn_004cead2( &pos, &pt ) )
+	{
+		field_404[ 1 ].y += pt.y - field_34.bottom;
+		field_404[ 2 ].x += pt.x - field_34.left;
+		return;
+	}
+
+	pos = g_008e08b8;
+	if ( fn_004cead2( &pos, &pt ) )
+	{
+		field_404[ 2 ].x += pt.x - field_34.right;
+		field_404[ 3 ].y += pt.y - field_34.bottom;
+		return;
+	}
+
+	pos.y = g_008e08a8.y;
+	if ( fn_004cead2( &pos, &pt ) )
+	{
+		field_404[ 3 ].y += pt.y - field_34.top;
+		field_404[ 0 ].x += pt.x - field_34.right;
 	}
 }

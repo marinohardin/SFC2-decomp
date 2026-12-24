@@ -52,6 +52,8 @@ public:
 	// Turns a position on the map into a point of the screen, and tests it with slot 36.
 	bool fn_004cead2( tPoint3 *pos, tPoint *pt );
 	void fn_004ceb50( int n );
+	// Places the four border images, the first four of field_404.
+	void fn_004cebc2();
 	// Called by t2DMapPanel::vfunction4.
 	void fn_004cedb0();
 };
