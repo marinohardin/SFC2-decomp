@@ -30,6 +30,10 @@ private:
     void fn_00580266(int index);
     bool fn_005802a7(int index, int preferred);
     int fn_00580146( std::string name );
+    // HYPOTHESIS: 0x005816bc is a member by its address alone; it does not use this. 0x00581813 is
+    // one by the members it reads: the controller at +0x08 and the vector of missions at +0x10.
+    int fn_005816bc( int32 terrain, int32 flags );
+    void fn_00581813( const tServCharacter& character, std::vector<int>& scores );
 
     void* field_04;
     tMissionMatcherCtlrS* field_08;

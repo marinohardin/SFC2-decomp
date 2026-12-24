@@ -5,6 +5,7 @@
 #define tMissionMatcherCtlrS_h 1
 
 #include <list>
+#include <string>
 #include <vector>
 
 #include "Common/Object.h"
@@ -36,6 +37,9 @@ public:
     // HYPOTHESIS: the parameters' types; the initialize procedure (0x0057be8d) passes a number and
     // its relay.
     void fn_00582be3(int param_1, tMissionMatcherRelayS* relay);
+    // HYPOTHESIS: the settings' string (0x00585ccc) is handed over by value; it adds the mission
+    // files' records to field_1e4.
+    void fn_00582dfd(std::string path);
     // Fills missions with one entry for each element of field_1e4.
     void fn_00583110(std::vector<tMissionProfile::tMissionInfo>& missions);
 

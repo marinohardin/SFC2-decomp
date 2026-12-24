@@ -886,13 +886,13 @@ int fn_00585c60_owner::fn_00585cb1()
 	return value;
 }
 
-// HYPOTHESIS: a locked accessor returning a std::string member by value.
-class fn_00585ccc_owner {
-public:
-	std::string fn_00585ccc();
-	tOptex fAccess;
-	std::string fText;
-};
+#include "unsorted/fn_00585ccc_owner.h"
+// The class is in unsorted/fn_00585ccc_owner.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585ccc
 std::string fn_00585ccc_owner::fn_00585ccc()
@@ -1387,14 +1387,14 @@ int fn_00585fc6_owner::fn_00585fc6()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x9c; its name is not known.
-class fn_00585fe1_owner {
-public:
-	int fn_00585fe1();
-	tOptex fAccess;
-	char fn_00585fe1_pad0[0x9c - sizeof(tOptex)];
-	int fValue;
-};
+#include "unsorted/fn_00585fe1_owner.h"
+// The class is in unsorted/fn_00585fe1_owner.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585fe1
 int fn_00585fe1_owner::fn_00585fe1()
@@ -1405,14 +1405,14 @@ int fn_00585fe1_owner::fn_00585fe1()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0xa0; its name is not known.
-class fn_00585ffc_owner {
-public:
-	int fn_00585ffc();
-	tOptex fAccess;
-	char fn_00585ffc_pad0[0xa0 - sizeof(tOptex)];
-	int fValue;
-};
+#include "unsorted/fn_00585ffc_owner.h"
+// The class is in unsorted/fn_00585ffc_owner.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585ffc
 int fn_00585ffc_owner::fn_00585ffc()

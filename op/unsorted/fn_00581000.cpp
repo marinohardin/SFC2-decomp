@@ -3,7 +3,76 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
 #include <vector>
+
+#include "Common/Thread/AccessPointer.h"
+#include "Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_00585fe1_owner.h"
+#include "unsorted/fn_00585ffc_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// Counts the kinds of terrain that both the hex and the location's object flags name; the pairs of
+// bits are those tTaskPrepareMatchedMission::fn_005822ae translates.
+// FUNCTION: STARFLEETOP 0x005816bc
+int tTaskDetermineMissionList::fn_005816bc( int32 terrain, int32 flags )
+{
+	int matches = 0;
+	if( ( terrain & 0x00000fc0 ) && ( flags & 0x01 ) )
+		++matches;
+	if( ( terrain & 0x01000000 ) && ( flags & 0x10 ) )
+		++matches;
+	if( ( terrain & 0x02000000 ) && ( flags & 0x08 ) )
+		++matches;
+	if( ( terrain & 0x0000003f ) && ( flags & 0x20 ) )
+		++matches;
+	if( ( terrain & 0x0003f000 ) && ( flags & 0x02 ) )
+		++matches;
+	if( ( terrain & 0x00fc0000 ) && ( flags & 0x04 ) )
+		++matches;
+	if( ( terrain & 0x03ffffff ) && ( flags & 0x3f ) )
+		++matches;
+	if( ( terrain == 0 || ( terrain & 0x04000000 ) ) && ( ( flags & 0x3f ) || flags == 0 ) )
+		++matches;
+	return matches;
+}
+
+// Scores each mission by how recently the character played it: the names in the character's list
+// lower the score, the first ones most.
+// HYPOTHESIS: the list's elements are strings, by the 0x10 step and the compare.
+// MATCH-ONLY: the casts name the classes the settings' and the character's functions are claimed on,
+// and the folded operator* (0x00604259) and Done (0x005f4352) by their one symbol.
+// FUNCTION: STARFLEETOP 0x00581813
+void tTaskDetermineMissionList::fn_00581813( const tServCharacter& character, std::vector<int>& scores )
+{
+	int tracked = ( (fn_00585ffc_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585ffc();
+	int index = 0;
+	for( std::vector<tMissionProfile::tMissionInfo>::iterator it = field_10.begin(); it != field_10.end(); ++it )
+	{
+		int score = ( (fn_00585fe1_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585fe1();
+		int played = 0;
+		fn_0042c709_ptr names = ( (const fn_005430ad_owner&)character ).fn_005434dd();
+		// The original calls 0x00585ffc on every pass and drops the result.
+		for( std::vector<std::string>::const_iterator name = ( (const std::vector<std::string>&)*(tAccessPointer<int, int>&)names ).begin();
+			played < ( (fn_00585ffc_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585ffc(),
+			name != ( (const std::vector<std::string>&)*(tAccessPointer<int, int>&)names ).end();
+			++played, ++name )
+		{
+			if( it->field_0c->field_14.compare( *name ) == 0 )
+			{
+				if( it->field_0c->field_7c > played )
+					score = 0;
+				else
+					score -= ( (fn_00585fe1_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585fe1() * ( tracked - played ) / tracked;
+			}
+		}
+		( (tAccessPointer_0060422e&)names ).Done();
+		scores[index] = score;
+		++index;
+	}
+}
 
 // HYPOTHESIS: the element type is not known; the placeholder takes this function's address.
 class fn_0058195b_elem;
