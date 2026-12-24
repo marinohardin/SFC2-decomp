@@ -14,11 +14,26 @@ extern "C" int atexit(void (*func)(void));
 
 struct fn_00572ac3_elem;
 
+template<> tAllocatedClass* tClassAllocator<tPoliticalTensionMatrix>::mAllocate();
+
 // FUNCTION: STARFLEETOP 0x0053c136
 template<>
 tClassAllocator<tPoliticalTensionMatrix>::tClassAllocator()
 {
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tPoliticalTensionMatrix ), this );
+}
+
+// MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0053c172
+template<>
+tAllocatedClass* tClassAllocator<tPoliticalTensionMatrix>::mAllocate()
+{
+	tPoliticalTensionMatrix* pClass = new tPoliticalTensionMatrix();
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
 }
 
 #include "Common/DataStore/DataStoreOutput.h"

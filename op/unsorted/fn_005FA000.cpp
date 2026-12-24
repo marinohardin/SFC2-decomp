@@ -3,8 +3,45 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <string>
+#include <vector>
+#include "Common/Thread/Optex.h"
 #include "unsorted/tBattles.h"
 #include "unsorted/tEntityControlShip.h"
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// The assignment of this vector (0x0055d344) is in unsorted/fn_0055D344.cpp.
+#include "unsorted/fn_0055d86e_elem.h"
+
+template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::operator=( const std::vector< fn_0055d86e_elem >& _X );
+
+// HYPOTHESIS: the owner is unknown; the optex at +0x16c guards the vector at +0x58.
+class fn_005fa55e_owner
+{
+public:
+	void fn_005fa55e( const std::vector< fn_0055d86e_elem >& value );
+
+	char	pad00[0x58];
+	std::vector< fn_0055d86e_elem >	m_58;
+	char	pad68[0x104];
+	tOptex	m_16c;
+};
+
+// FUNCTION: STARFLEETOP 0x005fa55e
+void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& value )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	m_58 = value;
+
+	guard.Leave();
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005fa6c4_owner

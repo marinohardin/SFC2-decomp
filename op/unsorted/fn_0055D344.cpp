@@ -20,20 +20,20 @@ public:
 	int	m_8;
 };
 
-// HYPOTHESIS: the element of the vectors below; 0x2c bytes, with a virtual destructor, assigned by
-// 0x0055d656 and copy-constructed by 0x0055d609. Its name is not known.
-struct fn_0055d86e_elem
-{
-	virtual ~fn_0055d86e_elem();
-	void fn_0055d656(const fn_0055d86e_elem&);
-	// MATCH-ONLY: the library's copy assigns through this.
-	fn_0055d86e_elem& operator=(const fn_0055d86e_elem& other)
-	{
-		fn_0055d656(other);
-		return *this;
-	}
-	char pad04[0x28];
-};
+// The element of the vectors below; empty lines keep the line numbers.
+#include "unsorted/fn_0055d86e_elem.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the channel's copy construction 0x0055d609, declared on that stand-in element.
 void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
