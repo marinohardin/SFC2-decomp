@@ -27,6 +27,36 @@ void tValueIntStat::fn_004cf32d( float param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004cf379
+tWeaponStat::tWeaponStat()
+{
+	m00 = -1;
+	m04 = 0xd;
+	m08 = 0;
+	m09 = false;
+	m0c = 0;
+	m24 = 1.0f;
+	m28 = 1;
+	m2c = 1.0f;
+	m30 = 0;
+	m34 = 0;
+	for ( int i = 0; i < 10; i++ )
+	{
+		m38[i] = 0;
+		if ( i < 5 )
+			m10[i] = 0.0f;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf3c4 ??0tValueWeaponStat@@QAE@XZ
+
+// MATCH-ONLY: never called; an array of the class makes the compiler emit its implicit
+// constructor (0x004cf3c4) out of line.
+tValueWeaponStat *fn_004cf3c4_emit()
+{
+	return new tValueWeaponStat[2];
+}
+
 // FUNCTION: STARFLEETOP 0x004cf3fa
 void tValueWeaponStat::fn_004cf3fa( char param_1 )
 {
@@ -54,6 +84,18 @@ void tValueWeaponStat::fn_004cf42a( long param_1 )
 	{
 		m18.m0c = param_1;
 		fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf442
+void tValueWeaponStat::fn_004cf442( long param_1, float param_2 )
+{
+	if ( param_2 != m18.m10[param_1] )
+	{
+		float old = m18.m10[param_1];
+		m18.m10[param_1] = param_2;
+		if ( old + 1e-05f <= m18.m10[param_1] || old - 1e-05f >= m18.m10[param_1] )
+			fn_006712c0( 3, 0 );
 	}
 }
 
@@ -111,6 +153,16 @@ void tValueWeaponStat::fn_004cf55c( long param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004cf574
+void tValueWeaponStat::fn_004cf574( long param_1, long param_2 )
+{
+	if ( param_2 != m18.m38[param_1] )
+	{
+		m18.m38[param_1] = param_2;
+		fn_006712c0( 3, 0 );
+	}
+}
+
 // HYPOTHESIS: the weapon and capture stats use this address and 0x004cf5ac for the same two
 // setters, and the drop lists this one; which class's copy the original kept is not known.
 // FUNCTION: STARFLEETOP 0x004cf594
@@ -143,4 +195,11 @@ void tValueCaptureStat::fn_004cf5c4( float param_1 )
 		if ( old + 1e-05f <= m18.m08 || old - 1e-05f >= m18.m08 )
 			fn_006712c0( 3, 0 );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf610
+void tValueWeaponStat::vfunction2( tWeaponStat param_1 )
+{
+	m18 = param_1;
+	fn_006712c0( 3, 0 );
 }

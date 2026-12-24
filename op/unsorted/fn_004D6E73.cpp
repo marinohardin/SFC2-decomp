@@ -2,6 +2,32 @@
 // Evidence:  marker (an object start the exe shows)
 
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_004d703f_Array.h"
+
+// HYPOTHESIS: one 16-byte record of the table; a new one has three zeros after its value.
+struct fn_004d6f22_Record
+{
+    fn_004d6f22_Record() : m04(0.0f), m08(0.0f), m0c(0.0f) {}
+
+    float m00;
+    float m04;
+    float m08;
+    float m0c;
+};
+
+// FUNCTION: STARFLEETOP 0x004d6f22
+void fn_004e2895_field148_type::fn_004d6f22(const void* table, unsigned char count)
+{
+    if (field_00 + count < 50) {
+        for (int i = 0; i < count; i++) {
+            fn_004d6f22_Record record;
+            record.m00 = ((const float*)table)[i];
+            *(fn_004d6f22_Record*)field_04[field_00] = record;
+            field_00++;
+        }
+        ((fn_004d703f_Array*)this)->fn_004d703f();
+    }
+}
 
 // HYPOTHESIS: the object holds a bank count in its first byte and 16-byte records from
 // offset 4; the value goes to offset 8 of a record.
