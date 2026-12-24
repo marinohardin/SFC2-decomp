@@ -184,6 +184,9 @@ public:
     // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x33; takes one off field_c4's value, or
     // sets field_4d4 to try again while the ship is too fast.
     bool fn_004507b2();
+    // HYPOTHESIS: the class; adds field_f4, field_104 and field_e8 back to field_a0, clears them
+    // and returns what they carried to the ship's stores, marines and first drone rack.
+    void fn_004509ac();
 
     int field_7c;
     // HYPOTHESIS: a list of owned objects; the destructor (0x0044e844) destroys it with the
