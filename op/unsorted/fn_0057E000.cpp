@@ -67,6 +67,78 @@ int * fn_0057e167_owner::fn_0057e167()
 	return &m_1ac;
 }
 
+#include <vector>
+
+// HYPOTHESIS: the out-of-line element copy construction 0x005501ee (the library's _Construct); the
+// element type its other caller uses is declared in unsorted/fn_00550000.cpp.
+struct fn_00550092_elem;
+void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src );
+
+#include "unsorted/fn_005505f1_Record.h"
+
+// HYPOTHESIS: the element of the vector assigned below: 0x20 bytes with a virtual destructor first
+// in its vtable, as the assignment strides and destroys; its real type is not known. It is likely
+// fn_00550092_elem, whose copy construction it shares.
+struct fn_0057e338_elem
+{
+	virtual ~fn_0057e338_elem();
+	// MATCH-ONLY: the original assigns the element through 0x005505f1, which the casts name.
+	fn_0057e338_elem& operator=( const fn_0057e338_elem& other )
+	{
+		((fn_005505f1_Record*)this)->fn_005505f1( (const fn_005505f1_Record*)&other );
+		return *this;
+	}
+
+	char	pad04[0x1c];
+};
+
+namespace std
+{
+// MATCH-ONLY: names the out-of-line copy 0x005501ee as this element's _Construct.
+template<> inline void _Construct( fn_0057e338_elem* _P, const fn_0057e338_elem& _V )
+{
+	fn_005501ee( (fn_00550092_elem*)_P, *(const fn_00550092_elem*)&_V );
+}
+};
+
+// MATCH-ONLY: the library's vector assignment for this element type, written out as the
+// instance's explicit specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x0057e338
+template<>
+std::vector< fn_0057e338_elem >& std::vector< fn_0057e338_elem >::operator=( const std::vector< fn_0057e338_elem >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the assignment above out of line.
+void fn_0057e338_use( std::vector< fn_0057e338_elem >& a, const std::vector< fn_0057e338_elem >& b )
+{
+	a = b;
+}
+
 // HYPOTHESIS: the analysis names 0x0057e517 and 0x0057e577 slots of
 // tMemberCallback<nAsyncMissionProcedures::tMatchCharacter,nSwitch::tAddress::tStatusChangeInfo>;
 // fn_0057e517_owner stands in for tMatchCharacter and fn_0057a96e_info for tStatusChangeInfo.
