@@ -8,8 +8,20 @@
 #include "unsorted/tEntity_Mine.h"
 #include "unsorted/tEntity_Transporter.h"
 #include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
 
 extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x004182a8
+bool tEngineeringOfficerSystem::fn_004182a8()
+{
+	if (field_b0 > 0)
+	{
+		field_b4.vfunction3((float)--field_b0);
+		return true;
+	}
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x004182dd
 void tEntityShip::fn_004182dd(int aType, tID aMineID, tPoint3 aPoint, int param_4)

@@ -1,6 +1,8 @@
-//	fn_0040a6c3_owner.h
-#if !defined( fn_0040a6c3_owner_h )
-#define fn_0040a6c3_owner_h
+//	fn_0040a6c3_owner.h: the object whose member at +0x10 0x0040a6c3 sets.
+// Evidence:  calls (original name and file unknown)
+
+#ifndef fn_0040a6c3_owner_h
+#define fn_0040a6c3_owner_h 1
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0040a6c3_owner
@@ -12,4 +14,4 @@ public:
 	int	m_10;
 };
 
-#endif
+#endif // fn_0040a6c3_owner_h

@@ -17,11 +17,12 @@ tPoint2* fn_00412146()
 {
 	if (g_00c7c120.field_20 != g_0083c314)
 	{
-		g_0083c314 = g_00c7c120.field_20;
 		// MATCH-ONLY: one tPoint3 for the three temporaries; it gives the original's stack slots.
 		tPoint3 v;
 		// HYPOTHESIS: adding 1.5 * 2^23 leaves the rounded integer in the float's low bits.
-		v.y = g_00c7c120.fn_inline_30() * 682.0 + kFloatToInt;
+		double turn = g_00c7c120.field_30 * 682.0;
+		g_0083c314 = g_00c7c120.field_20;
+		v.y = turn + kFloatToInt;
 		tAngle angle = *(int*)&v.y;
 
 		v.z = Sine(angle);

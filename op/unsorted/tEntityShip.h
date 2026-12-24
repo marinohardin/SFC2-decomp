@@ -236,7 +236,8 @@ public:
 	virtual void vfunction17(bool param_1);
 	// HYPOTHESIS: takes two values; 0x004168cc forwards its two arguments.
 	virtual void vfunction18(int param_1, int param_2);
-	virtual void vfunction19();
+	// HYPOTHESIS: takes an entity ID; 0x004168ff passes the ship's target.
+	virtual void vfunction19(int param_1);
 	// HYPOTHESIS: a yes/no question; 0x004168e2 forwards its argument and the fleet entry's
 	// 0x004c3a36 reads the result.
 	virtual unsigned char vfunction20(int param_1);
@@ -435,6 +436,15 @@ public:
 	bool fn_00419c87();
 	void fn_00419818(const tPoint3 &aPoint);
 	void fn_00419873(short param_1, short param_2, short param_3);
+	// HYPOTHESIS: a member of this class: it moves the three values at 0x948 towards their targets
+	// and adds what each moved to the angle given.
+	void fn_00417582(short *param_1, short *param_2, short *param_3, float param_4);
+	// HYPOTHESIS: a member of this class (it uses the values at 0x948 and 0xa28 and the object at
+	// 0xad4): it advances three phases by their rates and sets the wobble angles at 0x92a.
+	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
+	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.
+	// It lays a mine at the point, and beams it out when the last argument is set.
+	void fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTransport);
 	void fn_004198e0();
 	void fn_0041994b();
 	void fn_004199f4();
@@ -455,7 +465,8 @@ public:
 	// HYPOTHESIS: an integer 0x00512404 (tAIFusionOfficer's slot 12) compares for two ships.
 	int fn_00414f41();
 	tPoint3 fn_00415479();
-	void fn_0041553a(tPoint3 *aPoint, char *aFlag);
+	// HYPOTHESIS: returns aPoint (the original leaves it in eax on both paths).
+	tPoint3 *fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
 	void fn_00415628(int param_1, int param_2);
 	void fn_0041563f(int param_1);
@@ -558,7 +569,10 @@ public:
 	void *field_a1c;
 	void *field_a20;
 	void *field_a24;
-	float field_a28[6];
+	// HYPOTHESIS: the strength of the wobble on each axis: the target (0 or 1), then the present
+	// value, which 0x004177cb moves towards it.
+	float field_a28[3];
+	float field_a34[3];
 	int field_a40;
 	// HYPOTHESIS: an object of 0x20e0 bytes, built by 0x004287d9 with this entity.
 	fn_004288d1_Object *field_a44;

@@ -25,6 +25,7 @@ public:
 
 
 
+
 // FUNCTION: STARFLEETOP 0x0040a6c3
 void fn_0040a6c3_owner::fn_0040a6c3(int a1)
 {

@@ -55,6 +55,8 @@ public:
     // officer, with the states of its four check buttons and with 0 or 1.
     void fn_0043b1eb(char param_1, char param_2, char param_3, char param_4);
     void fn_0043b326(int param_1);
+    // HYPOTHESIS: a member of this class: 0x004168ff calls it on the officer with the target's ID.
+    void fn_0043afb6(int param_1);
 
     std::vector<fn_0043ace5_Object *> field_b0;
     long field_c0;

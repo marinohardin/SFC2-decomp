@@ -12,7 +12,8 @@ class tFighterSpecMgr
 public:
     tFighterSpecMgr();
     virtual ~tFighterSpecMgr();
-    void fn_00401ff6();
+    bool fn_00401ff6();
+    void fn_00402501(std::string& s);
 
     long m04;
     long m08;

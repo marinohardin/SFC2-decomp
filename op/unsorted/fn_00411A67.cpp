@@ -5,6 +5,7 @@
 
 #include "unsorted/tEntity_Astral_Edge_O_Space.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tApp3dBase.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -88,5 +89,63 @@ void tEntity_Astral_Edge_O_Space::vfunction4(tObject_00413ac3_arg *aObject)
 	{
 		g_008e0910 = this;
 		g_008e08a8 = fCurrPos;
+	}
+}
+
+// Draws the edge between two corners: a quad as long as the edge and 40.6 high, coloured by how
+// near the edge is.
+// FUNCTION: STARFLEETOP 0x00411cf3
+void tEntity_Astral_Edge_O_Space::fn_00411cf3(tObject_00413ac3_arg *aObject, tPoint3 *param_2, tPoint3 *param_3)
+{
+	tView3D *view = (tView3D *)aObject;	// HYPOTHESIS: the argument is the 3D view (the slots called are tView3D's)
+	tPoint3 dir = *param_2 - *param_3;
+	float length = dir.mLength();
+	if (length != 0.0f)
+	{
+		dir *= 1.0f / length;
+		static tPoint3 up(0.0f, 0.0f, 1.0f);
+		tPoint3 side = up % dir;
+
+		tMatrix model;
+		tMtx4x4 &mtx = model.mGetMtx4x4();
+		mtx[0][0] = dir.x;
+		mtx[0][1] = side.x;
+		mtx[0][2] = up.x;
+		mtx[0][3] = param_3->x;
+		mtx[1][0] = dir.y;
+		mtx[1][1] = side.y;
+		mtx[1][2] = up.y;
+		mtx[1][3] = param_3->y;
+		mtx[2][0] = dir.z;
+		mtx[2][1] = side.z;
+		mtx[2][2] = up.z;
+		mtx[2][3] = param_3->z;
+		mtx[3][0] = 0.0f;
+		mtx[3][1] = 0.0f;
+		mtx[3][2] = 0.0f;
+		mtx[3][3] = 1.0f;
+		view->mSetModelMtx(model);
+
+		if (view->mBeginPrimitive((ePrimitiveType)7))
+		{
+			view->mPrimitiveTexID(0);
+			switch (field_0x1bd)
+			{
+			default:
+				view->mVtxColor(0.5f, 0.0f, 0.0f);
+				break;
+			case 2:
+				view->mVtxColor(0.44f, 0.33f, 0.0f);
+				break;
+			case 1:
+				view->mVtxColor(0.0f, 0.5f, 0.0f);
+				break;
+			}
+			view->mVtxCoord(0.0f, -20.3f, -1.0f);
+			view->mVtxCoord(0.0f, 20.3f, -1.0f);
+			view->mVtxCoord(length, 20.3f, -1.0f);
+			view->mVtxCoord(length, -20.3f, -1.0f);
+			view->mEndPrimitive();
+		}
 	}
 }

@@ -19,8 +19,12 @@ public:
 	// 0x00407a31: finds a file by name in a directory next to the program's and loads the
 	// specifications from it (0x0045884c passes "assets/specs" and "shiplist.txt").
 	void fn_00407a31( char *dirName, char *fileName );
-	// HYPOTHESIS: loads a specification file and returns how many it holds.
+	// Loads a specification file; the result is the complement of the running value of field_0x18.
 	long fn_004085c2( char *path );
+	// 0x0040849b: reads a file into a new buffer ended with a zero; size gets the buffer's length.
+	char *fn_0040849b( char *path, int *size );
+	// 0x004083c7: 0x004085c2 passes its own object, which this does not use.
+	char *fn_004083c7( char *dst, char *src, int size, int *remaining, char separator );
 
 	long field_0x10;
 	long field_0x14;

@@ -31,6 +31,11 @@ public:
     tFighterSpec();
     tFighterSpec(const tFighterSpec&);
     virtual ~tFighterSpec();
+    tFighterSpec& operator=(const tFighterSpec&);
+    int fn_00401bf1(const std::string &name);
+    int fn_00401c13(const std::string &name);
+    int fn_00401c35(const std::string &name);
+    bool fn_00401d61(const std::string& text);
 
     long m04;
     std::string m08;
