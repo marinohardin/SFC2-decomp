@@ -1,6 +1,50 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tCharacterRequest.cpp
 // Functions: 0x005557ba to 0x00555b7a, 8 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/fn_0042a480_object.h"
+
+// HYPOTHESIS: field_18 is a tClientCharacter; the members called on it are still declared on
+// fn_0042a480_object, a second declaration of that class, hence the casts.
+
+// FUNCTION: STARFLEETOP 0x0055586b
+nStoredProcedureArguments::tCharacterRequest::tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, int param_6, bool param_7 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_110( param_5 )
+{
+	fn_0042a480_object& character = reinterpret_cast< fn_0042a480_object& >( field_18 );
+	character.FUN_0042a535( param_3 );
+	character.FUN_0042a5ad( param_4 );
+	character.FUN_0042a5ff( param_6 );
+	character.FUN_0042a6fc( param_7 );
+	character.FUN_0042a66b( -1 );
+	character.FUN_0042a4f7( "" );
+}
+
+// FUNCTION: STARFLEETOP 0x0055596a
+nStoredProcedureArguments::tCharacterRequest::tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, const std::string& param_6 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_110( param_5 )
+{
+	fn_0042a480_object& character = reinterpret_cast< fn_0042a480_object& >( field_18 );
+	character.FUN_0042a535( param_3 );
+	character.FUN_0042a5ad( param_4 );
+	character.FUN_0042a5ff( 0 );
+	character.FUN_0042a6fc( false );
+	character.FUN_0042a66b( -1 );
+	character.FUN_0042a4f7( param_6 );
+}
+
+// FUNCTION: STARFLEETOP 0x00555a64
+nStoredProcedureArguments::tCharacterRequest::tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, int param_5, bool param_6, int param_7 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+	fn_0042a480_object& character = reinterpret_cast< fn_0042a480_object& >( field_18 );
+	character.FUN_0042a535( param_3 );
+	character.FUN_0042a5ad( param_4 );
+	character.FUN_0042a5ff( param_5 );
+	character.FUN_0042a6fc( param_6 );
+	character.FUN_0042a66b( param_7 );
+	character.FUN_0042a4f7( "" );
+}
