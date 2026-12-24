@@ -6,6 +6,8 @@
 #if !defined( tNotifierAgent_h )
 #define tNotifierAgent_h
 
+#include <vector>
+
 #include "Common/BaseTypes.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/SmartPtr.h"
@@ -22,6 +24,8 @@ namespace nSwitch
 };
 
 class tNotify;
+// HYPOTHESIS: the 0x160-byte objects 0x005cbdd3 takes a list of; the class is not identified.
+class fn_005cbdd3_object;
 
 class tNotifierAgent
 {
@@ -59,6 +63,11 @@ public:
 	void fn_005cbec3( const nDatabase::tID& id );
 	void fn_005cbf12( const nDatabase::tID& id );
 	void fn_005cbf61( const nDatabase::tID& id );
+	void fn_005cbabd( const nDatabase::tID& id );
+	// HYPOTHESIS: members too, by their use of this: each hands every ID of a list to one of the
+	// functions above.
+	void fn_005cbdd3( const std::vector< fn_005cbdd3_object >& list );
+	void fn_005cbe50( const std::vector< nDatabase::tID >& ids );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotifyEvent.
 	void fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotify.
