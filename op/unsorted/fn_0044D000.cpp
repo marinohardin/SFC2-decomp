@@ -1,7 +1,10 @@
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tBaseWeapon.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/fn_00510a85_object.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "Tiger/tcrandsequence.h"
 #include <stdio.h>
 
 extern char g_0090b4c5;
@@ -128,4 +131,136 @@ void tShipSystemsExt::fn_0044d38c( int param_1 )
 			g_p0096d5d8->fn_00510a85( message );
 		}
 	}
+}
+
+// Picks the phaser that takes a hit: one with the highest priority or, on every third hit, the
+// lowest, at random among equals.
+// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6.
+// FUNCTION: STARFLEETOP 0x0044d50b
+char tShipSystemsExt::fn_0044d50b( short param_1, char param_2 )
+{
+	char result = 0;
+	m954++;
+	m958++;
+	int chosen = 0;
+	int count = 0;
+	int best = 0;
+	if( m954 == 3 )
+		best = 1000;
+
+	FILE* file = 0;
+	if( g_0090b4c5 )
+		file = fopen( "DACWeaponHit.txt", "a+" );
+
+	int i;
+	for( i = 0x3b; i <= 0x49; i++ )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+		if( weapon != 0 && weapon->vfunction56() > 0 && weapon->vfunction131( param_1 ) == true && !weapon->vfunction97() )
+		{
+			int priority = weapon->field_cc < 0 ? 1 : weapon->field_cc;
+			if( weapon->vfunction134() )
+				priority--;
+			if( file )
+			{
+				fprintf( file, "----------------------------\n" );
+				fprintf( file, "Priority: %i\n", priority );
+			}
+			if( m954 == 3 )
+			{
+				if( priority < best )
+				{
+					best = priority;
+					chosen = i;
+				}
+			}
+			else
+			{
+				if( ( weapon->field_cc < 0 ? 1 : weapon->field_cc ) > best )
+				{
+					best = priority;
+					chosen = i;
+				}
+			}
+		}
+	}
+
+	if( chosen == 0 )
+	{
+		m954--;
+		if( file )
+		{
+			fprintf( file, "No phaser available for hit\n" );
+			fclose( file );
+		}
+		return 0;
+	}
+
+	if( m954 == 3 )
+		m954 = 0;
+
+	if( file )
+	{
+		fprintf( file, "----------------------------\n" );
+		fprintf( file, "Originally chosen phaser: #%i\n", chosen );
+		fprintf( file, "Priority: %i\n", best );
+	}
+
+	for( i = 0x3b; i <= 0x49; i++ )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+		if( weapon != 0 && weapon->vfunction56() > 0 && weapon->vfunction131( param_1 ) == true && !weapon->vfunction97() )
+		{
+			int priority = weapon->field_cc < 0 ? 1 : weapon->field_cc;
+			if( weapon->vfunction134() )
+				priority--;
+			if( priority == best )
+				count++;
+		}
+	}
+
+	if( file )
+		fprintf( file, "Number of equal priority phasers (random factor): %i\n", count );
+
+	int pick = ((tCRandomSequence*)g_0090be9c)->mGetRandomInteger( count ) + 1;
+	count = 0;
+
+	if( file )
+		fprintf( file, "Randomly chose phaser: #%i\n", pick );
+
+	for( i = 0x3b; i <= 0x49; i++ )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+		if( weapon != 0 && weapon->vfunction56() > 0 && weapon->vfunction131( param_1 ) == true && !weapon->vfunction97() )
+		{
+			int priority = weapon->field_cc < 0 ? 1 : weapon->field_cc;
+			if( weapon->vfunction134() )
+				priority--;
+			if( priority == best )
+				count++;
+			if( count == pick )
+			{
+				chosen = i;
+				i = 0x4a;
+			}
+		}
+	}
+
+	if( file )
+	{
+		fprintf( file, "Final phaser hardpoint chosen: #%i\n", chosen );
+		fprintf( file, "---------------------------\n\n" );
+		fclose( file );
+	}
+
+	if( chosen >= 0x3b )
+	{
+		tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[chosen] );
+		if( weapon != 0 && weapon->vfunction56() > 0 && weapon->vfunction131( param_1 ) == true && !weapon->vfunction97() )
+		{
+			weapon->vfunction53( param_2 );
+			result = 1;
+		}
+	}
+	return result;
 }

@@ -278,6 +278,9 @@ public:
     // 0x0044d38c reads m6ac and sets ma04 to ma09. HYPOTHESIS: the argument is one bit of a mask
     // of six ship systems; the voice message for one at level 0 is queued once.
     void fn_0044d38c( int param_1 );
+    // HYPOTHESIS: damages one phaser (slots 0x3b to 0x49) whose slot 131 accepts param_1 and
+    // returns 1, or 0 when there is none. 0x0044c35d calls it.
+    char fn_0044d50b( short param_1, char param_2 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
