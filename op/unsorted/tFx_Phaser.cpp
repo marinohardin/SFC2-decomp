@@ -6,6 +6,14 @@
 #include "unsorted/tFx_Phaser.h"
 #include "unsorted/tApp3dBase.h"
 
+// FUNCTION: STARFLEETOP 0x004ffe06
+tFx_Phaser::tFx_Phaser( tBmpSurf *bmp )
+{
+	field_40 = *(tPoint3 *)bmp;
+	field_38 = 0.0f;
+	field_3c = 1.0f;
+}
+
 // HYPOTHESIS: argument and return types; one dword is passed through, and both functions
 // pop it themselves.
 void __stdcall fn_004ffe39( void *arg );

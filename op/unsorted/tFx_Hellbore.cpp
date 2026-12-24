@@ -12,6 +12,15 @@ extern int g_0092f60c;	// a texture id (the view's mPrimitiveTexID takes it)
 // HYPOTHESIS: the two points are a place and a direction.
 void fn_004f6fe9(const tMatrix &camera, tView3D *view, tPoint3 position, tPoint3 direction);
 
+extern float g_009346b4;
+
+// FUNCTION: STARFLEETOP 0x004f6e89
+tFx_Hellbore::tFx_Hellbore()
+{
+	field_0e = 0;
+	field_10 = g_009346b4;
+}
+
 // FUNCTION: STARFLEETOP 0x004f6ef6
 // FUNCTION: STARFLEETOP 0x004f6f12
 tFx_Hellbore::~tFx_Hellbore()

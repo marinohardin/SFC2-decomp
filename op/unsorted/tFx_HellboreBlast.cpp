@@ -45,6 +45,18 @@ tFx_HellboreBlast::tFx_HellboreBlast(float a, long id, tPoint3 position, float s
 // The implicit destructor, which the compiler emits in this unit: a claim by symbol, with no body.
 // FUNCTION: STARFLEETOP 0x004f78e6 ??1tFx_HellboreBlast@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x004f7925
+void tFx_HellboreBlast::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
+{
+	vfunction5();
+	field_28 = p;
+	field_34 = p2;
+	field_40 = a;
+	tPoint3 line = field_28 - field_34;
+	float length = line.mLength();
+	field_10 = length > field_44 ? length : field_44;
+}
+
 // FUNCTION: STARFLEETOP 0x004f798e
 void tFx_HellboreBlast::fn_004f798e(tView3D *view, float angle, float t)
 {

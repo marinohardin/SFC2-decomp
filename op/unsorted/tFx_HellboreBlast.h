@@ -17,6 +17,7 @@ public:
 	// HYPOTHESIS: the blast's length, the target's ID, the point hit and a value added to the radius.
 	tFx_HellboreBlast(float a, long id, tPoint3 position, float size);
 	virtual void vfunction2(void *a);
+	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
 	// HYPOTHESIS: a member of this class (it lies between the class's other functions).
 	void fn_004f798e(tView3D *view, float angle, float t);
