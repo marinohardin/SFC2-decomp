@@ -14,6 +14,8 @@ public:
 	virtual int vfunction136(char param_1);
 	// HYPOTHESIS: returns the damage of a shot, zero for a miss; 0x004da4b6 calls it on this.
 	int fn_004da331();
+	// HYPOTHESIS: the damage at a range step, as tFusionCannon's 0x004df26c.
+	int fn_004da651(int step, float range);
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004da4b6(float param_1);
 	virtual int vfunction133();
