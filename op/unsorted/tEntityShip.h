@@ -438,6 +438,9 @@ public:
 	// HYPOTHESIS: a member of this class (it uses the values at 0x948 and 0xa28 and the object at
 	// 0xad4): it advances three phases by their rates and sets the wobble angles at 0x92a.
 	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
+	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.
+	// It lays a mine at the point, and beams it out when the last argument is set.
+	void fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTransport);
 	void fn_004198e0();
 	void fn_0041994b();
 	void fn_004199f4();

@@ -3,7 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tEntity_Mine.h"
+#include "unsorted/tEntity_Transporter.h"
+#include "unsorted/tObject_0040ce21.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: turns three angles by the ship's rates (30 steps to the unit of time), up to their
 // targets. The first block stores its target in the second value, as the original does.
@@ -164,4 +170,35 @@ void tEntity::fn_00417d3f(const tPoint3 &aPoint)
 {
 	fLastPos = fCurrPos;
 	fCurrPos = aPoint;
+}
+
+// FUNCTION: STARFLEETOP 0x00417d69
+void tEntityShip::fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTransport)
+{
+	if (aTransport)
+	{
+		tEntity_Transporter *transporter = new tEntity_Transporter(fn_00754a9b(), aPoint);
+		if (transporter)
+		{
+			static tObject_0040ce21 marker("Transporting Mine!");
+			transporter->fID = g_008e1060.mGetNextPlayerID();
+			transporter->fn_0041089e(&fCurrPos);
+			tID id = fID;	// HYPOTHESIS: a local; the original loads the ID before the call's vftable
+			g_0084b47c->vfunction7(0x34, id);
+			g_008e1060.mAddEntity(transporter);
+		}
+	}
+	tEntity_Mine *mine = new tEntity_Mine;
+	if (mine)
+	{
+		static tObject_0040ce21 marker("Mining!");
+		mine->fID = aMineID;
+		mine->fn_0041089e(&aPoint);
+		mine->fn_00412981(fID);
+		mine->fn_00412999(aType);
+		mine->fn_004129e2();
+		g_0084b47c->vfunction7(0x30, fID);
+		g_008e1060.mAddEntity(mine);
+		fn_00419e4a(6);
+	}
 }
