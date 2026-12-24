@@ -21,10 +21,11 @@ int fn_005d8e6f_owner::fn_005d8e6f()
 #include "Common/Thread/Thread.h"
 
 // MATCH-ONLY: serves 0x005d8ec8, the tInterlockedScalar<bool> deleting destructor; the
-// explicit specialization gives the claim a destructor definition in this unit.
+// explicit specialization gives the claim a destructor definition in this unit. It is inline, as
+// the template's own is, so that every unit's copy is of one kind.
 // FUNCTION: STARFLEETOP 0x005d8ec8
 template<>
-tInterlockedScalar< bool >::~tInterlockedScalar()
+inline tInterlockedScalar< bool >::~tInterlockedScalar()
 {
 }
 
