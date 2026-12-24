@@ -1,5 +1,5 @@
-//	fn_00403d05_String.h: the class 0x00403d05 is claimed on.
-// Evidence:  calls (original name and file unknown)
+//	fn_00403d05_String.h: the stand-in class of std::string::find(const char*, pos, n), 0x00403d05.
+// Evidence:  calls (original file unknown)
 
 #ifndef fn_00403d05_String_h
 #define fn_00403d05_String_h 1

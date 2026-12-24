@@ -15,6 +15,12 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_00432f3b_owner.h"
+
+C_0060e11e *fn_0060e11e();
+void fn_004d32ef( long arg1, long arg2, long arg3 );
 
 // HYPOTHESIS: six pairs of control names and two value names.
 extern const char *g_00849238[];
@@ -66,6 +72,8 @@ public:
 	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();
 	void fn_00474222();
+	// HYPOTHESIS: takes the index of an entry of the object 0x0060e11e returns.
+	void fn_004747b7( int index );
 	// HYPOTHESIS: the parameter's type; 0x00473e87 passes 0 and 1.
 	void fn_00474887( bool arg );
 	void fn_00474e22();
@@ -296,6 +304,55 @@ void tState_IPandIPX::vfunction15( c_0046aa10_message *param_1 )
 		fn_004d3774(0x1000d);
 		break;
 	}
+}
+
+// The byte cleared at +0x14 is fHost, as in 0x00473e87.
+// FUNCTION: STARFLEETOP 0x00474222
+void tState_IPandIPX::fn_00474222()
+{
+	static tObject_0040ce21 marker("I'm not the host!!");
+
+	tString address( field_0x90 );
+	if (address.mStrLen() <= 0)
+	{
+		fn_00474db0( "SessionError", 2 );
+		return;
+	}
+	tString text = field_0x10;
+	((fn_00432f3b_owner &) gNetControl).fn_00432f3b( address.mCharStr( 0 ), text.mCharStr( 0 ) );
+	int result = gNetControl.fn_00431c7f();
+	if (result == 1)
+	{
+		gNetControl.fn_00431bf8();
+		fn_00474db0( "JoinStatus", 1 );
+		return;
+	}
+	if (result == 2)
+	{
+		gNetControl.fn_00431bf8();
+		fn_00474db0( "JoinStatus", 9 );
+		return;
+	}
+	((tEntityMgr &) gObject_008e1060).mSetPlayerNumber( gNetControl.fn_00431c79() );
+	gObject_008e1060.fField00[0x14] = 0;
+	fn_00469e0c( g_00849210 );
+}
+
+// FUNCTION: STARFLEETOP 0x004747b7
+void tState_IPandIPX::fn_004747b7( int index )
+{
+	C_00472518 &settings = gObject_0090b730.fn_0060c97e();
+	settings.m_04 = index;
+	gObject_0090b730.fn_0060c883( settings );
+	C_0060e11e *object = fn_0060e11e();
+	if (!object)
+		return;
+	tRect area;
+	fn_004d32ef( (long)"cMultiplayerMapArea", (long)&area, (long)field_0xcc );
+	area.mOffset( field_0x128, field_0x12c );
+	tPoint center( (area.left + area.right) / 2, (area.top + area.bottom) / 2 );
+	field_0x0d0.fn_0046b6df( &area, (int)&center, (int)&object->m_90[index] );
+	field_0x0d0.fn_0046b800( 1 );
 }
 
 // HYPOTHESIS: 0x00474887 builds one list entry by calling this once per column.

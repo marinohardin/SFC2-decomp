@@ -186,8 +186,10 @@ int __stdcall fn_00481bf2( int id );
 // HYPOTHESIS: __stdcall; the original leaves its two arguments to the callee (no cleanup after the call).
 bool __stdcall fn_00481a1c( int a, int b );
 
-// HYPOTHESIS: fn_004d3331 returns a found flag and slot 39 returns an int; the shared headers declare both void.
-// MATCH-ONLY: the calls go through casts until those headers are corrected.
+// HYPOTHESIS: fn_004d3331 returns a found flag; the shared header declares it void.
+// MATCH-ONLY: the call goes through a cast until that header is corrected.
+// MATCH-ONLY: the original loads ecx with this before both helpers, as for members; their claimed
+// symbols are free __stdcall functions, so they are called through member pointers.
 // FUNCTION: STARFLEETOP 0x004819a4
 void tState_Skirmish::fn_004819a4()
 {
@@ -196,10 +198,11 @@ void tState_Skirmish::fn_004819a4()
 		fn_004d31ed( field_0x1118, 0, g_0084a8a0, 0x280, 0x1e0 );
 	for (int id = 0x1001c; id <= 0x1001f; id++)
 	{
-		int a = fn_00481bf2( id );
-		int (tObject_0092deb4::*f)( int ) = (int (tObject_0092deb4::*)( int ))&tObject_0092deb4::vfunction39;
-		int b = (gObject_0092deb4->*f)( a );
-		fn_004d34c5( id, !fn_00481a1c( b, a ) );
+		union { int (__stdcall *fn)( int ); int (tState_Skirmish::*member)( int ); } a;
+		union { bool (__stdcall *fn)( int, int ); bool (tState_Skirmish::*member)( int, int ); } b;
+		a.fn = fn_00481bf2;
+		b.fn = fn_00481a1c;
+		fn_004d34c5( id, !(this->*b.member)( gObject_0092deb4->vfunction39(), (this->*a.member)( id ) ) );
 	}
 }
 

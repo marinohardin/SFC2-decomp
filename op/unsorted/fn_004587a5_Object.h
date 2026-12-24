@@ -19,6 +19,9 @@ public:
 	void fn_0045a580();
 	void fn_0045b7ad( const char *aName );
 	void fn_0045b97d();
+	// HYPOTHESIS: 0x0047c021 calls these two on g_0090bf18.
+	void fn_0045a51a();
+	void fn_0045a837( const char *aMap, const char *aScript, int a );
 	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );
 	char m00;
 	char m01;

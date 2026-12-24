@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "unsorted/fn_005d9b26_object.h"
 #include "unsorted/tGameState.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/tObject_0090b730.h"
@@ -13,11 +14,18 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tState_Namespace_LoadSave__tState_Load.h"
+
+// "StarfleetCommand2", defined in unsorted/fn_00484000.cpp.
+extern std::string g_009155f8;
 
 // HYPOTHESIS: the two names the function at 0x0048415d hands on (the control's and the error
 // dialog's).
 extern char *g_0084b4b8;
 extern char *g_0084b4bc;
+// HYPOTHESIS: the control names and the value name the function at 0x00484102 registers.
+extern char *g_0084b490[2][2];
+extern char *g_0084b4c0;
 
 // Two control ID/name pairs followed by 0x7fffffff and a null pointer.
 extern char g_0084b4a0[];
@@ -85,6 +93,19 @@ char *tState_Namespace_Startup::tState_Startup::vfunction13()
     return "startup";
 }
 
+// FUNCTION: STARFLEETOP 0x00484102
+void tState_Namespace_Startup::tState_Startup::fn_00484102()
+{
+    if (!m_5c)
+    {
+        m_5c = true;
+        for (int i = 0; i < 2; i++)
+            fn_004d35e3(g_0084b490[i][0], g_0084b490[i][1], 0);
+        fn_004d35ac(&field_1c, g_0084b4c0);
+        fn_004d31ed(g_0084b4b8, 1, 0, 640, 480);
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0048415d
 void tState_Namespace_Startup::tState_Startup::fn_0048415d()
 {
@@ -117,6 +138,23 @@ bool tState_Namespace_Startup::tState_Startup::vfunction2()
     return true;
 }
 
+// FUNCTION: STARFLEETOP 0x004842eb
+void tState_Namespace_Startup::tState_Startup::fn_004842eb()
+{
+    if (m_5c)
+    {
+        m_5c = false;
+        for (int i = 0; i < 2; i++)
+            fn_004d35fa(g_0084b490[i][1]);
+        fn_004d35bf(g_0084b4c0, false);
+        if (m_5d)
+            fn_004d32c4(g_0084b4bc);
+        else
+            fn_004d32c4(g_0084b4b8);
+        m_5d = false;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00484340
 bool tState_Namespace_Startup::tState_Startup::vfunction4()
 {
@@ -137,6 +175,37 @@ bool tState_Namespace_Startup::tState_Startup::vfunction4()
     fn_004d35bf("VersionStringShadow", true);
     fn_0060d7c6();
     return true;
+}
+
+// HYPOTHESIS: checks the key typed into field_1c and stores it when it is good.
+// FUNCTION: STARFLEETOP 0x00484447
+bool tState_Namespace_Startup::tState_Startup::fn_00484447()
+{
+    fn_005d9b26_object key(g_009155f8);
+    tString text = field_1c;
+    text.mToUpper();
+    key.fn_005d9bb8(text.mCharStr());
+    if (key.m14)
+    {
+        // HYPOTHESIS: the original passes 2, which is not one of the HKEY constants.
+        key.fn_005d9f33((HKEY)2);
+        return true;
+    }
+    return false;
+}
+
+// The destructor is the compiler's own: the class declares none.
+// FUNCTION: STARFLEETOP 0x0048452c ??1fn_005d9b26_object@@QAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00484567
+bool tState_Namespace_Startup::tState_Startup::fn_00484567()
+{
+    fn_005d9b26_object key(g_009155f8);
+    bool found = false;
+    key.fn_005d9ffe((HKEY)2);
+    if (key.m14)
+        found = true;
+    return found;
 }
 
 // FUNCTION: STARFLEETOP 0x004845b3
@@ -214,6 +283,13 @@ void tState_Namespace_Startup::tState_Startup::vfunction3()
             fn_00484102();
         }
     }
+}
+
+// The linker shares this body with tState_Load's slot 14: its vtable holds the same address.
+// FUNCTION: STARFLEETOP 0x00484799
+void tState_Namespace_LoadSave::tState_Load::vfunction15(c_0046aa10_message *param_1)
+{
+    param_1->id = param_1->m_04 != 0x103 ? 0x105 : 0x102;
 }
 
 // FUNCTION: STARFLEETOP 0x004847b8

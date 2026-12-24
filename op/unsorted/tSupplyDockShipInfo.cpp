@@ -3,6 +3,7 @@
 
 #include "unsorted/tSupplyDockShipInfo.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004d27fa_owner.h"
 
 void fn_004d3306( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
@@ -10,9 +11,7 @@ long fn_004d33a8( long arg1, long arg2 );
 // HYPOTHESIS: per-ship names indexed by the ship index, as in the constructor (0x00487784).
 extern const char *g_0084bb1c[3];
 
-// Unclaimed: 0x00487be4. The code below compiles to its bytes, but its call at 0x00487c5c reaches
-// 0x0045275f, the body the linker shares between vectors, under the name of the fighter list's
-// destructor, and nothing the harness can check on its own shows that name there.
+// FUNCTION: STARFLEETOP 0x00487be4
 tSupplyDockShipInfo::~tSupplyDockShipInfo()
 {
 	fn_00487d9b( 0 );
@@ -99,6 +98,21 @@ long tSupplyDockShipInfo::fn_00487df0()
 	return m1bc;
 }
 
+// HYPOTHESIS: the constructor's per-ship text names (four per ship) and the two per-ship globals
+// passed to slot 0; their types are not known.
+extern void *g_0084bc00[12];
+extern void *g_0084bb34[3];
+extern void *g_0084bb40[3];
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m1bc and m174 uses.
+// FUNCTION: STARFLEETOP 0x00487df7
+void tSupplyDockShipInfo::fn_00487df7( long arg1 )
+{
+	m1bc = arg1;
+	((fn_004d27fa_owner *)&m08)->fn_004d288f( (const char *)g_0084bc00[m174 * 4 + 2] )->fn_004d25af( arg1 );
+	vfunction1( g_0084bb34[m174], m1bc > 0 );
+}
+
 // HYPOTHESIS: a member of tSupplyDockShipInfo from the m220 use and its place in the class's address range; the symbol table names no class.
 // FUNCTION: STARFLEETOP 0x00487e45
 long tSupplyDockShipInfo::fn_00487e45()
@@ -110,6 +124,16 @@ long tSupplyDockShipInfo::fn_00487e45()
 void tSupplyDockShipInfo::fn_00487e4c( long arg1 )
 {
 	fn_00487e64( arg1, fn_00487e45() );
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m220 use. The first argument is handed to
+// slot 0 as its flag without a test, so it is read as a bool.
+// FUNCTION: STARFLEETOP 0x00487e64
+void tSupplyDockShipInfo::fn_00487e64( long arg1, long arg2 )
+{
+	m220 = arg2;
+	vfunction1( g_0084bb40[m174], (bool &)arg1 );
+	((fn_004d27fa_owner *)&m08)->fn_004d288f( (const char *)g_0084bc00[m174 * 4 + 3] )->fn_004d25af( fn_00487e45() );
 }
 
 // HYPOTHESIS: 0x00487eb6 constructs the string result from the value at +0x190.

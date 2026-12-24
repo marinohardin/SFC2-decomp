@@ -7,10 +7,19 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tApplication.h"
 
+void fn_004d3e88();
+void fn_0060d757();
 void *fn_0046a755();
 void fn_0046aa58();
+int fn_0046abb9();
 void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: the endings of the screen's name, for a display 640 wide and for any other.
+extern const char g_0084c368[];
+extern const char g_0084c360[];
 
 namespace tState_Namespace_Upsell
 {
@@ -22,18 +31,47 @@ class tState_Upsell : public tGameState
 {
 public:
 	tState_Upsell();
+	virtual bool vfunction2();	// slot 1
 	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();
 	virtual void vfunction15(c_0046aa10_message *param_1);
 	// HYPOTHESIS: a member of this state (it takes this in ecx and lies among its functions);
-	// when it returns false the state quits.
+	// it shows the next screen, and when it returns false the state quits.
 	bool fn_004894ad();
 
-	char field_0c[4];
+	int field_0c;	// the number of the screen shown
 	double field_10;	// the tick of the last count
 	int field_18;	// the count, taken down once a second
 	tString field_1c;
 };
+
+// FUNCTION: STARFLEETOP 0x0048939b
+bool tState_Upsell::vfunction2()
+{
+	fn_0060d757();
+	if (g_p008cc580->vfunction5("UI", "SkipUpsell", 1))
+	{
+		fn_0046aa58();
+		fn_004d3e88();
+	}
+	else
+	{
+		field_0c = 0;
+		field_1c = "";
+		if (!fn_004894ad())
+			fn_0046aa58();
+	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004893ef
+bool tState_Upsell::vfunction4()
+{
+	fn_004d3306((long)field_1c.mCharStr());
+	fn_004d3e88();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x00489408
 void tState_Upsell::vfunction3()
@@ -69,6 +107,24 @@ void tState_Upsell::vfunction3()
 			return;
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004894ad
+bool tState_Upsell::fn_004894ad()
+{
+	field_10 = static_cast<tFrameTimer *>(fn_0046a755())->mGetTick();
+	field_18 = 120;
+	if (field_1c.mStrLen() > 0)
+		fn_004d3306((long)field_1c.mCharStr());
+
+	field_0c++;
+	field_1c = "Upsell";
+	field_1c.mAppendInt32s(field_0c, 1);
+	if (fn_0046abb9() == 640)
+		field_1c += g_0084c368;
+	else
+		field_1c += g_0084c360;
+	return fn_004d31ed(field_1c.mCharStr(), 1, 0, 640, 480);
 }
 
 // FUNCTION: STARFLEETOP 0x00489540

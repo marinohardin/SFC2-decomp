@@ -35,4 +35,19 @@ public:
 // HYPOTHESIS: 0x20, the end of the last member the stream functions reach.
 typedef char tStoresState_tFighterInfo_size_is_0x20[ sizeof( tStoresState::tFighterInfo ) == 0x20 ? 1 : -1 ];
 
+#include <vector>
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// Defined in unsorted/fn_0045275F.cpp (0x0045275f).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+
+// MATCH-ONLY: the original's is the library's own destructor. Its body is the one at 0x0045275f,
+// which the linker shares between vectors of 0x20-byte elements with a virtual destructor and
+// which is claimed under the political tension vector's name; the cast calls it by that name.
+typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector > fn_0045275f_type;
+template<> inline std::vector< tStoresState::tFighterInfo >::~vector()
+{
+	( (fn_0045275f_type *)this )->fn_0045275f_type::~fn_0045275f_type();
+}
+
 #endif	// tStoresState__tFighterInfo_h

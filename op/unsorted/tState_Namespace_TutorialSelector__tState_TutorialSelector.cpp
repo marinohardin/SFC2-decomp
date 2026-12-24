@@ -22,7 +22,10 @@
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tSetupScript.h"
 #include "unsorted/tVisObject.h"
-
+#include "unsorted/fn_00488e86_owner.h"
+#include "unsorted/fn_00571a58_owner.h"
+#include "unsorted/tState_TutorialSelector.h"
+class tObject;
 void fn_0060d7c6();
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
 bool fn_004d31b2( long arg1, long arg2 );
@@ -30,6 +33,8 @@ void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
 void fn_0048843b();
+
+void __stdcall fn_00488e97( int a, int b );
 
 // HYPOTHESIS: eleven name/group pairs, with group pointers from 0x0084c1e4 at stride eight.
 extern const char *g_0084c1e0[11][2];
@@ -56,6 +61,13 @@ extern bool g_00915c44;
 class fn_00534f60_owner;
 extern fn_00534f60_owner g_00c2f468;
 
+// HYPOTHESIS: walks the missions of one kind: returns the one after the given one, or the first for 0,
+// as 0x0060e061 does with one more argument.
+void *fn_0060e006( int kind, void *previous );
+// The library's sort of the entries between the two pointers (0x004890d1); the last argument is the
+// library's null pointer to the element type.
+inline void fn_004890d1( fn_0048870a_entry *first, fn_0048870a_entry *last, fn_0048870a_entry *type ) { std::_Sort_0( first, last, type ); }
+
 char fn_0046a713();
 void fn_006071c8();
 // HYPOTHESIS: returns the object 0x006071c8 is called on.
@@ -68,39 +80,7 @@ extern tString g_00915908[];
 namespace tState_Namespace_TutorialSelector
 {
 
-// HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here are
-// declared. It declares no destructor: the original's (0x00488290) stores no vftable of its own.
-class tState_TutorialSelector : public tGameState
-{
-public:
-	tState_TutorialSelector();
-	virtual bool vfunction2();
-	virtual void vfunction3();
-	virtual bool vfunction4();
-	virtual char *vfunction13();
-	void fn_00488323();
-	// HYPOTHESIS: a member; 0x004885eb calls it on the state.
-	void fn_0048870a();
-	// HYPOTHESIS: a member; vfunction3 calls it on the state.
-	void fn_00488c53();
-
-	// HYPOTHESIS: the members' types are the ones their constructors and destructors show; the
-	// word at +0x60 is not touched by the functions recovered here.
-	fn_005717f7_vector field_0c;
-	tValueI<tString> field_1c;
-	long field_5c;
-	long field_60;
-	tString field_64;
-	bool field_8c;
-	void *field_90;
-	c_00468677_source *field_94;
-	c_00468677_source *field_98;
-	c_00468677_source *field_9c;
-	fn_005717f7_vector field_a0;
-	bool field_b0;
-	// The constructor stores the tValue<long> vtable (0x0079955c) at +0xb4.
-	tValue<long> field_b4;
-};
+// The class is in unsorted/tState_TutorialSelector.h.
 
 // FUNCTION: STARFLEETOP 0x004881bd
 tState_TutorialSelector::tState_TutorialSelector()
@@ -188,6 +168,26 @@ bool tState_TutorialSelector::vfunction2()
 	return true;
 }
 
+// HYPOTHESIS: a member of this class from the offsets it uses; the symbol table names none.
+// FUNCTION: STARFLEETOP 0x00488653
+void tState_TutorialSelector::fn_00488653()
+{
+	if ( field_94 )
+		field_94->vfunction50();
+	if ( field_98 )
+		field_98->vfunction50();
+	if ( field_9c )
+		field_9c->vfunction50();
+	// MATCH-ONLY: the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	std::vector< tObject * > &objects = *(std::vector< tObject * > *)&field_a0;
+	objects.erase( objects.begin(), objects.end() );
+	// MATCH-ONLY: the original loads the vector into ecx for the call to 0x00488e97, whose symbol is a free function's.
+	union { void (__stdcall *plain)( int, int ); void (fn_005717f7_vector::*member)( int, int ); } erase;
+	erase.plain = fn_00488e97;
+	fn_005717f7_vector &entries = field_0c;
+	(entries.*erase.member)( (int)entries.m_first, (int)entries.m_last );
+}
+
 }
 
 // HYPOTHESIS: __stdcall free function. The original pops its one argument and never reads
@@ -219,6 +219,62 @@ void __stdcall fn_004886e0(unsigned long flags, tString &name)
 
 namespace tState_Namespace_TutorialSelector
 {
+
+// FUNCTION: STARFLEETOP 0x0048870a
+void tState_TutorialSelector::fn_0048870a()
+{
+	tString unused;
+	fn_00488653();
+
+	fn_0048870a_mission *mission = 0;
+	fn_0048870a_entry added;
+	while ( ( mission = (fn_0048870a_mission *)fn_0060e006( 2, mission ) ) != 0 )
+	{
+		added.m_00 = mission;
+		added.m_04 = mission->m_80;
+		( (fn_00488e86_owner *)&field_0c )->fn_00488e86( (int)&added );
+	}
+	std::vector< fn_0048870a_entry > &entries = *(std::vector< fn_0048870a_entry > *)&field_0c;
+	fn_004890d1( entries.begin(), entries.end(), 0 );
+
+	for ( std::vector< fn_0048870a_entry >::iterator it = entries.begin(); it != entries.end(); ++it )
+	{
+		fn_0048870a_entry entry = *it;
+		fn_0048870a_mission *shown = entry.m_00;
+		( (fn_00571a58_owner *)&field_a0 )->fn_00571a69( (int)&shown );
+
+		tString title( shown->m_14.c_str() );
+		field_94->vfunction54( title, -1, 0, -1 );
+
+		tString race;
+		// MATCH-ONLY: the original loads this into ecx for the call to 0x004886e0, which ignores it.
+		union { void (__stdcall *plain)( unsigned long, tString & ); void (tState_TutorialSelector::*member)( unsigned long, tString & ); } name;
+		name.plain = fn_004886e0;
+		(this->*name.member)( shown->m_48, race );
+		field_98->vfunction54( race, -1, 0, -1 );
+
+		tString number( "" );
+		number.mAppendInt32s( shown->m_6c, 1 );
+		field_9c->vfunction54( number, -1, 0, -1 );
+	}
+
+	if ( (unsigned int)field_94->vfunction44() > 0 )
+	{
+		field_94->vfunction69( 0 );
+		field_98->vfunction69( 0 );
+		field_9c->vfunction69( 0 );
+		{
+			// MATCH-ONLY: as in vfunction3, this goes into ecx for the call to 0x004886b0.
+			union { int (__stdcall *plain)( const tString & ); int (tState_TutorialSelector::*member)( const tString & ); } find;
+			find.plain = fn_004886b0;
+			field_b4 = (this->*find.member)( *field_98->vfunction68() ) + 1;
+		}
+		field_94->vfunction67( 1, 0 );
+		field_98->vfunction67( 1, 0 );
+		field_9c->vfunction67( 1, 0 );
+	}
+	fn_00488c53();
+}
 
 // FUNCTION: STARFLEETOP 0x00488934
 bool tState_TutorialSelector::vfunction4()

@@ -26,16 +26,16 @@ public:
 
 #include "unsorted/tCurrentTime.h"
 
-// HYPOTHESIS: the owner is unknown; it returns a copy of the clock position at +0x20.
-class fn_0058b4b8_owner
-{
-public:
-	tCurrentTime fn_0058b4b8();
-	void fn_0058b484( tCurrentTime value );
+#include "unsorted/fn_0058b4b8_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char			pad00[0x20];
-	tCurrentTime	m_20;
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the class is not known; only what its destructor destroys is declared.
 class fn_0058b434_owner

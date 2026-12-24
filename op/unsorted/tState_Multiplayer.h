@@ -83,8 +83,14 @@ public:
 	// HYPOTHESIS: handles the connection events; true when there is nothing left to wait for.
 	bool fn_004734c7();
 	void fn_00470e13();
+	// HYPOTHESIS: takes the number of the control that was used, and opens the vessel library.
+	void fn_004715c5( int param_1 );
 	void fn_004716c1();
+	// HYPOTHESIS: goes back to the screen before this one; false when there is none.
+	bool fn_004717da();
 	void fn_004718a2();
+	// HYPOTHESIS: takes what 0x0047301e makes of a control's number.
+	void fn_00472f2e( int param_1 );
 	void fn_00471be3();
 	void fn_00471e9f();
 	void fn_00471f15();

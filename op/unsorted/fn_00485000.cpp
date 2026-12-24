@@ -5,6 +5,36 @@
 
 #include "Common/Thread/Optex.h"
 
+#include <map>
+#include <string>
+
+#include "unsorted/tState_SupplyDock.h"
+
+// Defined below.
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init();
+
+namespace tState_Namespace_SupplyDock
+{
+
+// FUNCTION: STARFLEETOP 0x0048565e
+void tState_SupplyDock::fn_0048565e()
+{
+	if (!m_0c)
+	{
+		m_7c = 0;
+		((tSingleAccessWrapper<std::map<std::string, double> > *)&m_80)->SetPointer(new std::map<std::string, double>);
+		((tSingleAccessWrapper<std::map<std::string, float> > *)&m_98)->SetPointer(new std::map<std::string, float>);
+		m_78 = 0;
+		m_0c = true;
+	}
+	m_10 = new tSupplyDockShipInfo *[3];
+	for (int i = 0; i < 3; i++)
+		m_10[i] = 0;
+	fn_0048573d();
+}
+
+}
+
 // HYPOTHESIS: the type of this global is unknown.
 extern char g_00915668;
 
@@ -54,17 +84,17 @@ template<> tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessW
 	Delete();
 }
 
-// HYPOTHESIS: a locked value; no name for the class is recovered. tState_SupplyDock holds two
-// members with a tOptex at +0x4.
-class fn_0048589c_Lock
-{
-public:
-	fn_0048589c_Lock();
+#include "unsorted/fn_0048589c_Lock.h"
 
-	// HYPOTHESIS: the member's type and meaning are not recovered.
-	long m00;
-	tOptex m04;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048589c
 fn_0048589c_Lock::fn_0048589c_Lock()

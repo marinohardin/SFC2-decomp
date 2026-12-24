@@ -18,9 +18,11 @@ public:
     int m_44;
     char m_48[0x88 - 0x48];
     int m_88;
-    // HYPOTHESIS: a std::vector of 0x2c-byte elements (0x00462b0d walks it), left as bytes so
-    // that this header does not need <vector>.
-    char m_8c[0x9c - 0x8c];
+    // HYPOTHESIS: a std::vector of 0x2c-byte elements at +0x8c (0x00462b0d walks it), left as
+    // plain members so that this header does not need <vector>; 0x004747b7 indexes its first.
+    char m_8c[4];
+    char (*m_90)[0x2c];
+    char m_94[0x9c - 0x94];
 };
 
 #endif // C_0060e11e_h

@@ -24,7 +24,7 @@ public:
 	// body at 0x00450dc1
 	tDamageState();
 	tDamageState( const tDamageState& source );
-	virtual	~tDamageState();
+	// No destructor is declared: 0x00485137 and 0x00590044 destroy one with ~tStreamable alone.
 
 	// vftable 0x0079e0e0 slots 1 and 2 (0x00450efe, 0x00450f94).
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;

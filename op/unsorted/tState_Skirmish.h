@@ -46,12 +46,22 @@ public:
 	long				fWord;
 };
 
-// HYPOTHESIS: the class of the object at 0x1154; only its methods 0x00482eef and 0x00482fc8 are known.
+class tString;
+class tShipSystemMask;
+class fn_0058b4b8_owner;
+
+// HYPOTHESIS: the class of the object at 0x1154; only the methods declared here are known.
 class fn_00482eef_Object
 {
 public:
 	long fn_00482eef( int a, int b );
 	long fn_00482fc8( int a );
+	// HYPOTHESIS: 0x004817ef passes a team and the low byte of a ship's index; -1 is no value.
+	long fn_00482ebb( int a, char b );
+	// HYPOTHESIS: the name, the presence and the system mask of a team's ship (0x004802f4).
+	tString fn_00482e71( int a, int b );
+	bool fn_00482f23( int a, int b );
+	tShipSystemMask fn_00482f85( int a, int b );
 };
 
 class tState_Skirmish : public tGameState
@@ -74,11 +84,19 @@ public:
 	// HYPOTHESIS: a method of the class of the object at 0x1154 (unknown); declared here until it is known.
 	void fn_00482ed3( int a, int b, int c );
 	void fn_0047ffe0();
+	// HYPOTHESIS: handles a control's id; the four after it are called on this object.
+	void fn_004817ef( int id );
+	void fn_00481aef( long race, long kind );
+	void fn_0048224d();
+	void fn_0048232a();
+	void fn_00482351();
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
 	void fn_004804c5( tPlayingTeamInfo *team, int index );
 	void fn_00480677( class C_0060e11e *param_1 );
+	// HYPOTHESIS: a method of this class: it uses field_0x1154 and calls 0x00480abf on the object.
+	void fn_004807e7( int team );
 	// HYPOTHESIS: a method of this class, by its place between 0x00480677 and 0x00480ba3; the body
 	// does not use the object.
 	void fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 );
@@ -107,11 +125,20 @@ public:
 	char			fUnknown_1198[0x4];
 	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
 	std::vector< tPlayingTeamInfo >	field_0x119c;
-	char			fUnknown_11ac[0xd0 - 0x3c - 0x8 - 0x10];
+	char			fUnknown_11ac[0x54];
+	// HYPOTHESIS: per computer team (team index less one); 0x0047ff4e sets the first to 0 and the
+	// second to 1, and 0x004804c5 reads the first as the number of ships less one.
+	int				field_0x1200[5];
+	int				field_0x1214[5];
 	// The object 0x0046b650 initializes (0x4c bytes at least).
 	fn_0046b650_Object	field_0x1228;
 	char			fUnknown_1274[0x28];
 	unsigned char	field_0x129c;
+	char			fUnknown_129d[0xb];
+	// HYPOTHESIS: the team index 0x004807e7 is given.
+	int				field_0x12a8;
+	// HYPOTHESIS: the object that builds ships and holds the clock (0x004804c5).
+	fn_0058b4b8_owner *	field_0x12ac;
 };
 
 #endif	// tState_Skirmish_h
