@@ -42,6 +42,19 @@ public:
 	int m_count;
 };
 
+#include "unsorted/fn_005717f7_vector.h"
+
+// The default constructor closure of the vector: VC6 generates it, with no source line, and hands
+// it to the vector constructor iterator for an array of vectors (0x00521149, 0x00521c58,
+// 0x00521cfb).
+// FUNCTION: STARFLEETOP 0x0052132e ??_Ffn_005717f7_vector@@QAEXXZ
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x0052132e, which nothing else in this unit uses.
+fn_005717f7_vector* fn_0052132e_emitter()
+{
+	return new fn_005717f7_vector[2];
+}
+
 // FUNCTION: STARFLEETOP 0x00521450
 int tAIEntryOwner::fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b)
 {

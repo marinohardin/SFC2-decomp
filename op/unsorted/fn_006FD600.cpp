@@ -3,12 +3,25 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/Exceptions/BaseException.h"
 #include "Common/Thread/Optex.h"
 
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+namespace nException
+{
+
+// The linker shares this body with nDatabase::tID::GetObjectID (both return the field at +0x0c).
+// FUNCTION: STARFLEETOP 0x006fd600
+const char* tBaseException::GetFile() throw()
+{
+	return fpFileName;
+}
+
+};
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

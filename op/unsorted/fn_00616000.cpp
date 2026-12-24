@@ -8,7 +8,7 @@
 #include <map>
 
 #include "unsorted/tNetControl.h"
-
+#include "unsorted/Integer.h"
 // HYPOTHESIS: the thrown type and its context argument are unknown; the owner class is unknown.
 // The context's constructor (0x00619a20) zeroes three longs and a byte.
 class fn_00619a20_Context
@@ -244,7 +244,7 @@ struct fn_00616d30_Data
 {
 	long fA;
 	char fB;
-	c_004329af_entry fC;
+	CryptoPP::Integer fC;
 	long fD;
 	long fE;
 	char fF[6];

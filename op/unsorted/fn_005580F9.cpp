@@ -2,7 +2,7 @@
 
 // The tree and the iterator called below are in unsorted/fn_005584ee_Tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_005584ee_Tree.h"
-
+#include "unsorted/fn_00558621_Pair.h"
 
 
 
@@ -65,6 +65,13 @@ fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator las
 		m_head->right = m_head;
 		return iterator( m_head->left );
 	}
+}
+
+// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
+// FUNCTION: STARFLEETOP 0x005585ce
+fn_00558621_Pair::fn_00558621_Pair(const fn_00558621_Pair& other)
+	: first(other.first), second(other.second)
+{
 }
 
 // HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8,

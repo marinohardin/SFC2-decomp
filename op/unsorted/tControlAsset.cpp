@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tAsset.h"
+#include <map>
 
 // HYPOTHESIS: the body is empty and the members clean up themselves. The original destroys a
 // vector of 0x30-byte entries, a tree and a tString inside field_60; c_00678500 is still
@@ -24,6 +25,11 @@ namespace std
 template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );
 };
 
+// The library map whose names are used for the folded _Inc and single erase.
+typedef std::_Tree< tString, std::pair< const tString, int >, std::map< tString, int, less_ss >::_Kfn, less_ss, std::allocator< int > > fn_00684120_tree;
+template<> void fn_00684120_tree::iterator::_Inc();
+template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
+
 struct fn_00678ea0_tree
 {
 	typedef std::pair< const tString, int > value_type;
@@ -42,14 +48,16 @@ struct fn_00678ea0_tree
 	{
 	public:
 		iterator( node* n ) : m_node( n ) {}
-		void fn_00684840();
+		// MATCH-ONLY: the folded _Inc, by the library map's name.
+		void fn_00684840() { ( (fn_00684120_tree::iterator*)this )->_Inc(); }
 		iterator operator++( int ) { iterator tmp = *this; fn_00684840(); return tmp; }
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
 	};
 
 	iterator erase( iterator first, iterator last );
-	iterator erase( iterator where );
+	// MATCH-ONLY: the folded single erase, by the library map's name.
+	void erase( iterator where ) { ( (fn_00684120_tree*)this )->erase( (const fn_00684120_tree::iterator&)where ); }
 	void fn_00679210( const fn_00678ea0_tree& x );
 	// MATCH-ONLY: the library's inline _Buynode, _Copy, _Min and _Max; the out-of-line copy of
 	// _Copy is 0x00679310.
@@ -61,22 +69,7 @@ struct fn_00678ea0_tree
 		n->isnil = 0;
 		return n;
 	}
-	node* fn_00679310( node* root, node* where )
-	{
-		node* newroot = m_nil;
-		if( !root->isnil )
-		{
-			node* n = _Buynode( where, root->color );
-			std::_Construct( &n->value, root->value );
-			n->left = m_nil;
-			n->right = m_nil;
-			if( newroot == m_nil )
-				newroot = n;
-			n->left = fn_00679310( root->left, n );
-			n->right = fn_00679310( root->right, n );
-		}
-		return newroot;
-	}
+	node* fn_00679310( node* root, node* where );
 	static node* _Min( node* p )
 	{
 		while( !p->left->isnil )
@@ -217,4 +210,22 @@ void fn_00678ea0_tree::fn_00679210( const fn_00678ea0_tree& x )
 		m_head->left = m_head;
 		m_head->right = m_head;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00679310
+inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* where )
+{
+	node* newroot = m_nil;
+	if( !root->isnil )
+	{
+		node* n = _Buynode( where, root->color );
+		std::_Construct( &n->value, root->value );
+		n->left = m_nil;
+		n->right = m_nil;
+		if( newroot == m_nil )
+			newroot = n;
+		n->left = fn_00679310( root->left, n );
+		n->right = fn_00679310( root->right, n );
+	}
+	return newroot;
 }
