@@ -5,18 +5,13 @@
 
 #include "unsorted/nSwitch__tUniqueNameReplaced.h"
 
-namespace nSwitch
-{
-
 // FUNCTION: STARFLEETOP 0x00723090
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
-tUniqueNameReplaced* tUniqueNameReplaced::scalar_deleting_destructor( unsigned char flags )
+nSwitch::tUniqueNameReplaced* nSwitch::tUniqueNameReplaced::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tUniqueNameReplaced::~tUniqueNameReplaced();
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
 }
-
-};

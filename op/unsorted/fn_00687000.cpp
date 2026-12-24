@@ -4,7 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define TACTIONUSER_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: this unit holds the out-of-line copy
-#define TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: and tVisNotifiee's
+#define TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR __declspec(dllexport)	// MATCH-ONLY: and tVisNotifiee's
 #include "unsorted/tActionUser.h"
 #include "unsorted/tPushBtnBase.h"
 

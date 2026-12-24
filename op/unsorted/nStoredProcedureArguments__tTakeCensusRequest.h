@@ -27,18 +27,21 @@ namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch:
         virtual void StreamIn(nDataStore::tInput& input);
 
         // Name from the exe's RTTI. HYPOTHESIS: no member of its own, as 0x005b40e8 builds it.
-        class tTakeCensusRequestResponse : public nSwitch::tResponse
-        {
-        public:
-            tTakeCensusRequestResponse() : nSwitch::tResponse(0) {}
-            // MATCH-ONLY: the scalar deleting destructor, written out as a member.
-            tTakeCensusRequestResponse* scalar_deleting_destructor( unsigned char flags );
-        };
+        class tTakeCensusRequestResponse;
 
     private:
         // HYPOTHESIS: signedness; probably the constructor's third and fourth arguments.
         int16 field_18;
         int16 field_1a;
+    };
+}
+
+namespace nStoredProcedureArguments { class tTakeCensusRequest::tTakeCensusRequestResponse : public nSwitch::tResponse
+    {
+    public:
+        tTakeCensusRequestResponse() : nSwitch::tResponse(0) {}
+        // MATCH-ONLY: the scalar deleting destructor, written out as a member.
+        tTakeCensusRequestResponse* scalar_deleting_destructor( unsigned char flags );
     };
 }
 

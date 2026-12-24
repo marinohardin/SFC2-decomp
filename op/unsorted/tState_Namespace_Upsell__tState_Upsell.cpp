@@ -31,7 +31,12 @@ tState_Namespace_Upsell::tState_Upsell g_00915c48;
 // vftable.
 // FUNCTION: STARFLEETOP 0x00489588 ??1tState_Upsell@tState_Namespace_Upsell@@UAE@XZ
 
-// FUNCTION: STARFLEETOP 0x004895bd
-tState_Namespace_Upsell::tState_Upsell::tState_Upsell()
+namespace tState_Namespace_Upsell
 {
+
+// FUNCTION: STARFLEETOP 0x004895bd
+tState_Upsell::tState_Upsell()
+{
+}
+
 }

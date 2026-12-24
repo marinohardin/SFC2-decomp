@@ -6,8 +6,11 @@
 #include <new>
 #include "unsorted/nSwitch__tUniqueName.h"
 
+namespace nSwitch
+{
+
 // FUNCTION: STARFLEETOP 0x00714f10
-void* nSwitch::tUniqueName::scalar_deleting_destructor(unsigned char flags)
+void* tUniqueName::scalar_deleting_destructor(unsigned char flags)
 {
 	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
 	// harness annotates a function by definition and cannot name the generated one.
@@ -15,4 +18,6 @@ void* nSwitch::tUniqueName::scalar_deleting_destructor(unsigned char flags)
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
 }

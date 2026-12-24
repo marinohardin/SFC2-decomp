@@ -5,13 +5,18 @@
 
 #include "unsorted/nStoredProcedureArguments__tLogonInformationRequest.h"
 
+namespace nStoredProcedureArguments
+{
+
 // FUNCTION: STARFLEETOP 0x0054bd0c
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
-nStoredProcedureArguments::tLogonInformationRequest* nStoredProcedureArguments::tLogonInformationRequest::scalar_deleting_destructor( unsigned char flags )
+tLogonInformationRequest* tLogonInformationRequest::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tLogonInformationRequest::~tLogonInformationRequest();
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
 }

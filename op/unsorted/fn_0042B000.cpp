@@ -175,7 +175,7 @@ struct fn_0042ba7f_node
 };
 
 // FUNCTION: STARFLEETOP 0x0042ba7f
-void tObject_0042ade3::fn_0042ba7f( void* node )
+void tObject_0042ade3::fn_0042ba7f( void *node )
 {
 	for ( fn_0042ba7f_node* y = (fn_0042ba7f_node*) node; node != m_08; node = y )
 	{

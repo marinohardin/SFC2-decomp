@@ -5,10 +5,8 @@
 
 #include "unsorted/nAsyncMissionProcedures__tTurnBreak.h"
 
-using namespace nAsyncMissionProcedures;
-
 // FUNCTION: STARFLEETOP 0x0057e732
 // FUNCTION: STARFLEETOP 0x0057e74e
-tTurnBreak::~tTurnBreak()
+nAsyncMissionProcedures::tTurnBreak::~tTurnBreak()
 {
 }

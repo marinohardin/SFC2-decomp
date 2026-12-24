@@ -4,11 +4,16 @@
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/tPreparedMissions.h"
 
+namespace nStoredProcedureArguments
+{
+
 // FUNCTION: STARFLEETOP 0x00553e9c
-void nStoredProcedureArguments::tGetCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
+void tGetCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
 {
 	tRequestWithResponse::StreamOut( output );
 	fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_18 ) << field_28;
+}
+
 }
 
 // MATCH-ONLY: the vector teardown written out; VC6 /O1 leaves std::vector's destructor out of

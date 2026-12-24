@@ -5,10 +5,8 @@
 
 #include "unsorted/nAsyncDatabaseProcedure__tCloseBids.h"
 
-using namespace nAsyncDatabaseProcedure;
-
 // FUNCTION: STARFLEETOP 0x0056a9ae
 // FUNCTION: STARFLEETOP 0x0056a9ca
-tCloseBids::~tCloseBids()
+nAsyncDatabaseProcedure::tCloseBids::~tCloseBids()
 {
 }

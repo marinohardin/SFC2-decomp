@@ -17,10 +17,8 @@ namespace nStoredProcedureArguments { class tDisplayCampaignEvent : public nData
 	};
 }
 
-using namespace nStoredProcedureArguments;
-
 // FUNCTION: STARFLEETOP 0x00550759
-tDisplayCampaignEvent::tDisplayCampaignEvent( long field0C, long field10 )
+nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent( long field0C, long field10 )
 	: nDataStore::tStreamable( 0 )
 {
 	fField0C = field0C;

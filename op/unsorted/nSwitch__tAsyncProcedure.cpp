@@ -6,8 +6,11 @@
 #include <new>
 #include "Switch/AsyncProcedure.h"
 
+namespace nSwitch
+{
+
 // FUNCTION: STARFLEETOP 0x00718780
-void* nSwitch::tAsyncProcedure::scalar_deleting_destructor(unsigned char flags)
+void* tAsyncProcedure::scalar_deleting_destructor(unsigned char flags)
 {
 	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
 	// harness annotates a function by definition and cannot name the generated one.
@@ -15,4 +18,6 @@ void* nSwitch::tAsyncProcedure::scalar_deleting_destructor(unsigned char flags)
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
 }

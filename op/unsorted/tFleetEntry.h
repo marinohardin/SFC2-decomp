@@ -27,7 +27,7 @@ class tVisNotifiee : public tNotifiee
 {
 public:
 #ifdef TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: the unit of the copy at 0x00687010
-	__declspec(dllexport) tVisNotifiee();	// defined inline there: inlined and also emitted
+	TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR tVisNotifiee();	// defined inline there: inlined and also emitted
 #else
 	tVisNotifiee() {}
 #endif

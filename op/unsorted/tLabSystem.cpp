@@ -5,11 +5,11 @@
 
 #include "unsorted/tLabSystem.h"
 
-// FUNCTION: STARFLEETOP 0x00444ce3
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
 // destructor to stack it on, so it is written out as a member. The original calls the base's
 // out-of-line destructor, so the inline one is not expanded here.
 #pragma inline_depth( 0 )
+// FUNCTION: STARFLEETOP 0x00444ce3
 tLabSystem* tLabSystem::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tRepairableShipSystem::~tRepairableShipSystem();

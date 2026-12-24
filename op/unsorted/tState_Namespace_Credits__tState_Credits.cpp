@@ -31,7 +31,12 @@ tState_Namespace_Credits::tState_Credits g_0090d2b0;
 // vftable.
 // FUNCTION: STARFLEETOP 0x00461b9b ??1tState_Credits@tState_Namespace_Credits@@UAE@XZ
 
-// FUNCTION: STARFLEETOP 0x00461bd0
-tState_Namespace_Credits::tState_Credits::tState_Credits()
+namespace tState_Namespace_Credits
 {
+
+// FUNCTION: STARFLEETOP 0x00461bd0
+tState_Credits::tState_Credits()
+{
+}
+
 }

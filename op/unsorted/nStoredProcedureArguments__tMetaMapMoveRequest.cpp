@@ -5,8 +5,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
 
+namespace nStoredProcedureArguments
+{
+
 // FUNCTION: STARFLEETOP 0x0054def0
-nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveRequest()
+tMetaMapMoveRequest::tMetaMapMoveRequest()
 {
 }
 
@@ -14,6 +17,8 @@ nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveRequest()
 // destructor does, and the header declares one.
 // FUNCTION: STARFLEETOP 0x0054df33
 // FUNCTION: STARFLEETOP 0x0054df4f
-nStoredProcedureArguments::tMetaMapMoveRequest::~tMetaMapMoveRequest()
+tMetaMapMoveRequest::~tMetaMapMoveRequest()
 {
+}
+
 }

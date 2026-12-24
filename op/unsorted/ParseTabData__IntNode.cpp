@@ -5,11 +5,11 @@
 
 #include "unsorted/ParseSFCSoundTable.h"
 
-// FUNCTION: STARFLEETOP 0x0050e1bb
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
 // destructor to stack it on, so it is written out as a member. The original calls the base's
 // destructor out of line, so the inline one is not expanded here.
 #pragma inline_depth( 0 )
+// FUNCTION: STARFLEETOP 0x0050e1bb
 ParseTabData::IntNode* ParseTabData::IntNode::scalar_deleting_destructor( unsigned char flags )
 {
 	this->RowColNode::~RowColNode();

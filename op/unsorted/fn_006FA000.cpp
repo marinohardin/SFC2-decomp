@@ -44,8 +44,13 @@ void fn_006fa390()
 // FUNCTION: STARFLEETOP 0x006fa3c0
 fn_0074d8ad_Object g_00c7f880;
 
+namespace nDatabase
+{
+
 // FUNCTION: STARFLEETOP 0x006fa410
-nDatabase::tID::tID( int32u objectID )
+tID::tID( int32u objectID )
 {
 	fObjectID = objectID;
+}
+
 }

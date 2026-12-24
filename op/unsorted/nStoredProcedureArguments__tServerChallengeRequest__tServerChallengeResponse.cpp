@@ -14,12 +14,10 @@ public:
 	tServerChallengeResponse* scalar_deleting_destructor( unsigned char flags );
 };
 
-using namespace nStoredProcedureArguments;
-
 // FUNCTION: STARFLEETOP 0x005cf70b
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
-tServerChallengeRequest::tServerChallengeResponse* tServerChallengeRequest::tServerChallengeResponse::scalar_deleting_destructor( unsigned char flags )
+nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse* nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tServerChallengeResponse::~tServerChallengeResponse();
 	if( flags & 1 )

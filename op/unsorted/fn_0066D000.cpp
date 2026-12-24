@@ -5,8 +5,11 @@
 
 #include "unsorted/tBasicFileCRTNamespace__tBasicFileCRT.h"
 
+namespace tBasicFileCRTNamespace
+{
+
 // FUNCTION: STARFLEETOP 0x0066d590
-void* tBasicFileCRTNamespace::tBasicFileCRT::scalar_deleting_destructor(unsigned char flags)
+void* tBasicFileCRT::scalar_deleting_destructor(unsigned char flags)
 {
 	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
 	// harness annotates a function by definition and cannot name the generated one.
@@ -14,4 +17,6 @@ void* tBasicFileCRTNamespace::tBasicFileCRT::scalar_deleting_destructor(unsigned
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
 }
