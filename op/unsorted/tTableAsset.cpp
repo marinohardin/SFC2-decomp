@@ -12,15 +12,15 @@ tTableAsset::tTableAsset()
 	field_68 = 0;
 }
 
-#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls this inline destructor
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
+// HYPOTHESIS: the callee 0x00689740 is the class's implicit destructor: it repeats tAsset's own
+// (0x00677ca0) and stores no vtable of its own.
 // FUNCTION: STARFLEETOP 0x00689720
 tTableAsset *tTableAsset::scalar_deleting_destructor( unsigned char flags )
 {
-	this->tAsset::~tAsset();
+	this->tTableAsset::~tTableAsset();
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
 }
-#pragma inline_depth()
