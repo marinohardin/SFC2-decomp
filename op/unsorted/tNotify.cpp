@@ -21,6 +21,7 @@
 #include "Common/DynamicAllocator.h"
 #include "unsorted/fn_00573a8a_Object.h"
 #include "unsorted/fn_0053f5ad_owner.h"
+#include "unsorted/fn_00715ac0_object.h"
 
 #include <sstream>
 
@@ -58,6 +59,22 @@ tNotify::tNotify()
 // FUNCTION: STARFLEETOP 0x00547687
 tNotify::~tNotify()
 {
+}
+
+// HYPOTHESIS: the parameter is the other tNotify; it is a long because the caller at 0x005cc8a2
+// passes one.
+// FUNCTION: STARFLEETOP 0x005476c9
+char tNotify::fn_005476c9( long other )
+{
+	const tNotify* pOther = (const tNotify*)other;
+	if( field_48 == pOther->field_48 && field_4c == pOther->field_4c && field_50 == pOther->field_50
+		&& ((fn_00715ac0_object*)&field_54)->fn_00715ac0( (long)&pOther->field_54 )
+		&& *(const int32u*)( (const byte*)&field_54 + 0x30 )
+			== *(const int32u*)( (const byte*)&pOther->field_54 + 0x30 ) )
+	{
+		return 1;
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00547712

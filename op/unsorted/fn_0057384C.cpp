@@ -8,6 +8,20 @@
 #include <stdio.h>
 
 #include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
+#include "Common/MemberCallback.h"
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
 
 // FUNCTION: STARFLEETOP 0x00573a8a
 void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5)
@@ -65,4 +79,18 @@ void fn_004bd431();
 void fn_00573c25()
 {
 	atexit(fn_004bd431);
+}
+
+namespace nAsyncDatabaseProcedure
+{
+
+// The symbol table names this address after the callback; the body is the constructor.
+// FUNCTION: STARFLEETOP 0x00573c31
+tGetCampaignInfo::tGetCampaignInfo( tAsyncDatabase* pDB, int32 param_2 )
+	: tAsyncDatabaseProcedure( pDB ), field_48( param_2 )
+{
+	fn_00718f10( 0x40, new tMemberCallback<tGetCampaignInfo,const nDataStore::tBuffer*>( this, fn_00573cc3 ) );
+	fn_00719050();
+}
+
 }

@@ -22,6 +22,10 @@ public:
 	tNotify( const tNotify& copy );							// STARFLEETOP 0x0055ed0f
 	virtual ~tNotify();										// STARFLEETOP 0x00547687
 
+	// HYPOTHESIS: compares the category, event, extra ID, name and data ID, as an operator==
+	// would; the symbol table gives 0x005476c9 no name.
+	char fn_005476c9( long other );							// STARFLEETOP 0x005476c9
+
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;	// 0x00547712
 	virtual	void StreamIn( nDataStore::tInput& input );				// 0x00547769
 

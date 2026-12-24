@@ -33,6 +33,17 @@ fn_00559047_Node* fn_00559047_Tree::fn_00559047(fn_00559047_Node* x, fn_00559047
 	return root;
 }
 
+#include <utility>
+
+// HYPOTHESIS: the library's construct() of a (tID, double) tree value; the callers in
+// fn_00558F02.cpp and fn_0055973A.cpp declare it with untyped pointers.
+// FUNCTION: STARFLEETOP 0x005590cb
+void fn_005590cb(void* dest, const void* src)
+{
+	typedef std::pair<const nDatabase::tID, double> value_type;
+	new (dest) value_type(*(const value_type*)src);
+}
+
 #include "unsorted/fn_0055a5dd_Pair.h"
 
 // HYPOTHESIS: the library allocator's construct() instantiation for fn_0055a5dd_Pair. Its callers

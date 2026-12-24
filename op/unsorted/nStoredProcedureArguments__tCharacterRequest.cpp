@@ -12,6 +12,12 @@
 // HYPOTHESIS: field_18 is a tClientCharacter; the members called on it are still declared on
 // fn_0042a480_object, a second declaration of that class, hence the casts.
 
+// FUNCTION: STARFLEETOP 0x005557ba
+nStoredProcedureArguments::tCharacterRequest::tCharacterRequest()
+	: field_110()
+{
+}
+
 // The compiler's own destructor: it stores no vftable and has no source line.
 // FUNCTION: STARFLEETOP 0x00555824 ??1tCharacterRequest@nStoredProcedureArguments@@UAE@XZ
 
