@@ -11,7 +11,7 @@
 #include "dmp3d/common/stream_basicfile.h"
 #include "unsorted/tMyApp.h"
 
-void fn_00435c0f();
+int fn_00435c0f();
 void fn_004014e1( HWND window, const char *text );
 
 // HYPOTHESIS: differs only past the compared range: 0x0040c5d5 (xor al, al and the epilogue, 17

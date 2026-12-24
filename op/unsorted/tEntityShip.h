@@ -251,7 +251,7 @@ public:
 	virtual tObject_00416d41_bounds *vfunction34();
 	virtual void vfunction35(); virtual void vfunction36(); virtual void vfunction37();
 	virtual void vfunction38(); virtual void vfunction39(); virtual void vfunction40();
-	virtual void vfunction41(); virtual void vfunction42(); virtual void vfunction43();
+	virtual void vfunction41(); virtual void vfunction42(); virtual bool vfunction43();
 	virtual void vfunction44(); virtual void vfunction45(); virtual void vfunction46();
 	virtual void vfunction47(); virtual void vfunction48(); virtual void vfunction49();
 	virtual void vfunction50(); virtual void vfunction51(); virtual void vfunction52();

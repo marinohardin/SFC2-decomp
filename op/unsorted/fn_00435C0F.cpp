@@ -4,6 +4,34 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tFSCookiePart.h"
+#include "Tiger/twCoopThreadPart.h"
+#include "unsorted/tChannelGroupManagerPart.h"
+#include "unsorted/fn_00435af6_Object.h"
+
+extern fn_00435af6_Object g_008ff168;
+extern tChannelGroupManagerPart g_00903b40;
+extern twCoopThreadPart g_00903d90;
+// HYPOTHESIS: globals no unit defines yet; only their addresses are used here, so their types
+// are not known.
+extern char g_008ff110;
+extern char g_008ff178;
+extern char g_00901700;
+extern char g_00903b70;
+extern char g_00903ba8;
+extern char g_00905a30;
+extern char g_00905a70;
+extern char g_00905ad8;
+extern char g_00905b00;
+
+// HYPOTHESIS: the sum of twelve globals' addresses, whose result tMyApp::vfunction2 ignores.
+// FUNCTION: STARFLEETOP 0x00435c0f
+int fn_00435c0f()
+{
+	// MATCH-ONLY: written last first, as VC6 adds the addresses in the reverse order.
+	return (int)&g_00905b00 + (int)&g_00905ad8 + (int)&g_008ff110 + (int)&g_00905a70
+		+ (int)&g_00905a30 + (int)&g_00903d90 + (int)&g_00903ba8 + (int)&g_00901700
+		+ (int)&g_00903b70 + (int)&g_00903b40 + (int)&g_008ff178 + (int)&g_008ff168;
+}
 
 // FUNCTION: STARFLEETOP 0x00435c66
 template <>
