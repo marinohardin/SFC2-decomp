@@ -43,6 +43,13 @@ public:
 	// from the message's vtable.
 	void fn_00479f71( std::stringstream *aText );
 	void fn_0047ad51();
+	// HYPOTHESIS: 0x0047a961 calls each on its own `this`; the first three return a flag (tested in
+	// al). The symbol table calls 0x0047b260 tNetMsg_kSetGameSpeed::~tNetMsg_kSetGameSpeed, from the
+	// message's vtable.
+	bool fn_0047b0db();
+	bool fn_0047b144();
+	bool fn_0047b167();
+	void fn_0047b260();
 
 	// HYPOTHESIS: a flag; vfunction6 calls the object's method only while it is clear.
 	bool field_1128;
@@ -72,6 +79,8 @@ public:
 	std::string field_1204;
 	// HYPOTHESIS: the time, in seconds, after which 0x0047a512 looks at the network again.
 	double field_1218;
+	// HYPOTHESIS: the same for 0x0047a6de.
+	double field_1220;
 };
 
 // The constructor (0x0047b2e1) calls tState_RunCampaign's and stores its own vtable.
