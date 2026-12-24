@@ -213,7 +213,8 @@ class fn_0084b47c_type
 {
 public:
     virtual void vfunction1();
-    virtual void vfunction2();
+    // Slot 1; tState_Startup (0x00484340) passes it what tApplication::fn_0069aa00 returns.
+    virtual void vfunction2(int window);
     virtual void vfunction3();
     virtual void vfunction4();
     virtual void vfunction5();
@@ -231,6 +232,21 @@ public:
     // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
+    virtual void vfunction16();
+    // Slots 16, 18, 23 and 27; tState_Startup (0x00484340) passes them the "Sound" settings
+    // GlobalVolume, VoiceVolume, MusicVolume and MaxChannels.
+    virtual void vfunction17(int volume);
+    virtual void vfunction18();
+    virtual void vfunction19(int volume);
+    virtual void vfunction20();
+    virtual void vfunction21();
+    virtual void vfunction22();
+    virtual void vfunction23();
+    virtual void vfunction24(int volume);
+    virtual void vfunction25();
+    virtual void vfunction26();
+    virtual void vfunction27();
+    virtual void vfunction28(int channels);
 };
 extern fn_0084b47c_type* g_0084b47c;
 
