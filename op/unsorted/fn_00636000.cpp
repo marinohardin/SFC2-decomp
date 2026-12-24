@@ -43,7 +43,7 @@ template<> void fn_00684120_tree::_Erase( _Nodeptr root )
 	{
 		_Erase( _Right( next ) );
 		next = _Left( next );
-		( (std::pair<const tString, int> *)&_Value( root ) )->~pair();
+		_Destval( &_Value( root ) );
 		operator delete( root );
 	}
 }

@@ -78,7 +78,7 @@ template<> std::map<int, int>::_Pairib std::map<int, int>::insert( const value_t
 typedef std::map<int, int>::_Imp fn_005fb1e5_tree;
 struct fn_0060ac82_owner { fn_005fb1e5_tree::iterator fn_0060ac82( fn_005fb1e5_tree::iterator _P ); };
 // FUNCTION: STARFLEETOP 0x005fb1e5
-template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::iterator std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::erase( iterator _F, iterator _L )
+template<> inline std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::iterator std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::erase( iterator _F, iterator _L )
 {
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{

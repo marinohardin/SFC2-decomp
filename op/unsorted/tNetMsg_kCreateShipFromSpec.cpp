@@ -6,6 +6,14 @@
 #include "unsorted/tNetMsg_kCreateShipFromSpec.h"
 
 // FUNCTION: STARFLEETOP 0x0044f8fa
-tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec()
+inline tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec()
 {
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the inline destructor above.
+#pragma inline_depth( 0 )
+void fn_emit_0044f8fa( tNetMsg_kCreateShipFromSpec* message )
+{
+	message->~tNetMsg_kCreateShipFromSpec();
+}
+#pragma inline_depth()

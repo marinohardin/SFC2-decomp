@@ -18,9 +18,9 @@ extern tPlasmaR_Creator g_0092f0f0;
 // FUNCTION: STARFLEETOP 0x004e988b
 int fn_004e988b()
 {
-	int sum = (int)g_0092f0c0 + (int)g_0092f0c8 + (int)g_0092f0d0 + (int)g_0092f0d8
-		+ (int)g_0092f0e0 + (int)g_0092f0e8;
-	return sum + (int)&g_0092f0f0;
+	// MATCH-ONLY: with the class object among them VC6 adds the operands up from the last to the first.
+	return (int)&g_0092f0f0 + (int)g_0092f0e8 + (int)g_0092f0e0 + (int)g_0092f0d8
+		+ (int)g_0092f0d0 + (int)g_0092f0c8 + (int)g_0092f0c0;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
