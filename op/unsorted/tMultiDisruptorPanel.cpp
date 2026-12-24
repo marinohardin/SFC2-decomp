@@ -15,11 +15,34 @@ public:
 	virtual tBaseWeapon* vfunction9( int param_1 );	// 0x00493abe
 };
 
+// HYPOTHESIS: points at "A6_DISRUPTOR", the panel's name.
+extern const char *g_0084d168;
 
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00493a24
+void tMultiDisruptorPanel::vfunction8()
+{
+	int mode = 0;
+	field_08 = g_0084d168;
+	tBaseWeapon *pWeapon = vfunction9( 0 );
+	if ( pWeapon != 0 )
+	{
+		if ( pWeapon->vfunction64() )
+			mode = pWeapon->vfunction66() == 1 ? 3 : 2;
+		else
+			mode = 1;
+	}
+	while ( ( pWeapon = vfunction9( (int)pWeapon ) ) != 0 && mode > 0 )
+	{
+		int other;
+		if ( pWeapon->vfunction64() )
+			other = pWeapon->vfunction66() == 1 ? 3 : 2;
+		else
+			other = 1;
+		if ( mode != other )
+			mode = 0;
+	}
+	fn_004d3564( "A6_DISRUPTOR", "DisruptRadio", mode );
+}
 
 // FUNCTION: STARFLEETOP 0x00493abe
 tBaseWeapon* tMultiDisruptorPanel::vfunction9( int param_1 )
