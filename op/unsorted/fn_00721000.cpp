@@ -70,6 +70,9 @@ void fn_00721760_Tree::fn_00721760(fn_00721760_Node* node)
 // stay calls because the compiler stops expanding there, which needs all the bodies in view.
 // MATCH-ONLY: the SDK declares no throw(); the operator delete in the body would otherwise keep
 // the unwind state store before the member's destructor.
+// MATCH-ONLY: optimized for size, so that the copies VC6 emits here are the exe's own
+// (0x004296c8, 0x00429785, 0x004297fa). The functions that expand them keep the unit's flags.
+#pragma optimize( "s", on )
 inline tOptex::~tOptex() throw()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
@@ -213,6 +216,7 @@ inline void tOptex::Leave()
 		}
 	}
 }
+#pragma optimize( "", on )
 
 template< typename tPtrType >
 inline void tSingleAccessWrapper<tPtrType>::Delete()

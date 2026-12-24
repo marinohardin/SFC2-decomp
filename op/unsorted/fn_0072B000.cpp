@@ -468,6 +468,9 @@ void fn_0072be90_Iterator::fn_0072be90()
 
 // The SDK's inline tOptex members, as in unsorted/fn_0072C000.cpp; Optex.h declares them only. The
 // wrapper destructor below expands all three.
+// MATCH-ONLY: optimized for size, so that the copies VC6 emits here are the exe's own
+// (0x004296c8, 0x00429785, 0x004297fa). The functions that expand them keep the unit's flags.
+#pragma optimize( "s", on )
 inline tOptex::~tOptex()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
@@ -542,6 +545,7 @@ inline void tOptex::Leave()
 		}
 	}
 }
+#pragma optimize( "", on )
 
 template< typename tPtrType >
 inline void tSingleAccessWrapper<tPtrType>::Delete()
