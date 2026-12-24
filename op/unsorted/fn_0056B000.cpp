@@ -27,6 +27,13 @@ int fn_0056babd_owner::fn_0056babd(int a1)
 
 void fn_0056bda8(tAuctionItem* _P, const tAuctionItem& _V);
 
+// MATCH-ONLY: never called; makes VC6 emit the item's implicit assignment (0x005560f7) before
+// this unit defines std::string::npos, whose value a later copy would fold.
+void fn_005560f7_use( tAuctionItem* to, const tAuctionItem* from )
+{
+	*to = *from;
+}
+
 // MATCH-ONLY: the original's construct() for this element is fn_0056bda8; the library's _Construct
 // forwards to it.
 namespace std { template<> inline void _Construct( tAuctionItem* _P, const tAuctionItem& _V ) { fn_0056bda8( _P, _V ); } }

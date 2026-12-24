@@ -1,3 +1,4 @@
+#include "unsorted/fn_00406003_append.h"
 #include "unsorted/tMetaClientNewsCtlrC.h"
 
 long __fastcall fn_005c7fb3(char* param_1);

@@ -262,8 +262,8 @@ void fn_004602b2_class::fn_00460610()
 
 #include "unsorted/tCampaignInfo.h"
 
-// MATCH-ONLY: declared before its first use, as an explicit specialization must be; defined at 0x0046090a.
-template<> inline std::vector<std::string> &std::vector<std::string>::operator=(const std::vector<std::string> &_X);
+#include "unsorted/fn_0046090a_assign.h"
+
 //
 //
 //
@@ -459,37 +459,37 @@ tCampaignInfo &tCampaignInfo::operator=(const tCampaignInfo &other)
 // FUNCTION: STARFLEETOP 0x004608ea
 tState_Namespace_CampaignSelector::tState_CampaignSelector g_0090d158;
 
-// MATCH-ONLY: the library's vector assignment for strings, written out so that the claim has a line
-// of its own; fn_emit_0046090a makes this unit emit it.
-// FUNCTION: STARFLEETOP 0x0046090a
-template<>
-inline std::vector<std::string> &std::vector<std::string>::operator=(const std::vector<std::string> &_X)
-{
-    if (this == &_X)
-        ;
-    else if (_X.size() <= size())
-    {
-        iterator _S = copy(_X.begin(), _X.end(), _First);
-        _Destroy(_S, _Last);
-        _Last = _First + _X.size();
-    }
-    else if (_X.size() <= capacity())
-    {
-        const_iterator _S = _X.begin() + size();
-        copy(_X.begin(), _S, _First);
-        _Ucopy(_S, _X.end(), _Last);
-        _Last = _First + _X.size();
-    }
-    else
-    {
-        _Destroy(_First, _Last);
-        allocator.deallocate(_First, _End - _First);
-        _First = allocator.allocate(_X.size(), (void *)0);
-        _Last = _Ucopy(_X.begin(), _X.end(), _First);
-        _End = _Last;
-    }
-    return (*this);
-}
+// The library's vector assignment for strings (0x0046090a) is in unsorted/fn_0046090a_assign.h.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: exists only to make this unit emit the assignment above out of line; not a function of
 // the original.

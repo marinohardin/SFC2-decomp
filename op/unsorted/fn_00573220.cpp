@@ -3,12 +3,23 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_0046090a_assign.h"
 #include "unsorted/tNewsStory.h"
 #include <vector>
 
-// MATCH-ONLY: defined in unsorted/fn_00460000.cpp (0x0046090a); declared so that this unit does not
-// emit the library's own copy, which differs.
-template<> std::vector<std::string>& std::vector<std::string>::operator=( const std::vector<std::string>& _X );
+
+// MATCH-ONLY: never called. The first makes this unit use std::string::npos before the second makes
+// VC6 emit the assignment (0x0046090a), whose copy would otherwise fold the value.
+void fn_0046090a_npos( std::string* to, const std::string* from )
+{
+	*to = *from;
+}
+#pragma inline_depth( 0 )
+void fn_0046090a_use( std::vector< std::string >* to, const std::vector< std::string >* from )
+{
+	*to = *from;
+}
+#pragma inline_depth()
 
 // The library's vector destructor for news stories (0x80-byte elements destroyed through their
 // virtual destructor); the news procedures fill such vectors.
