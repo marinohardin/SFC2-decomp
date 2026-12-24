@@ -20,6 +20,14 @@
 
 
 
+
+
+
+
+
+
+
+
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
 template< typename tnResult >
