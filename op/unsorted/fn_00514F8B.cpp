@@ -29,16 +29,16 @@ fn_00514f8b_owner *fn_00514f8b_owner::fn_00514f8b(const fn_00514f8b_owner *sourc
 	return this;
 }
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence. The word arrays at +0x48,
-// +0x4c and +0x50 are indexed by the argument.
-class fn_00514fc8_owner
-{
-public:
-	float fn_00514fc8(int index);
+// The class is in unsorted/fn_00514fc8_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00514fc8_owner.h"
 
-	char pad00[0x48];
-	int m_48[7];
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00514fc8
 float fn_00514fc8_owner::fn_00514fc8(int index)

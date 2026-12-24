@@ -1,26 +1,26 @@
 #include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
 
-// HYPOTHESIS: a file that forwards to two files; only the members the matched functions use
-// are declared, and the member names are unknown.
-class tBasicFileMirror : public tBasicFile
-{
-public:
-	virtual unsigned char	mIsOpen( void );
-	virtual unsigned char	mClose( void );
-	virtual unsigned char	mEOF( void );
-	virtual unsigned long	mRead( void *buffer, unsigned long size );
-	virtual unsigned long	mWrite( const void *buffer, unsigned long size );
-	virtual unsigned long	mFilePos( void );
-	virtual unsigned long	mFileSize( void );
-	virtual unsigned char	mSeekSet( long position );
-	virtual unsigned char	mSeekCur( long offset );
-	virtual unsigned char	mSeekEnd( long offset );
+// The class is in unsorted/tBasicFileMirror.h; empty lines keep the line numbers.
+#include "unsorted/tBasicFileMirror.h"
 
-private:
-	tBasicFile				*field_4;
-	tBasicFile				*field_8;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005105f9
 unsigned char tBasicFileMirror::mIsOpen( void )

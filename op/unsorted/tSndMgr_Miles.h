@@ -32,6 +32,10 @@ public:
 	char fn_0050bcf6( long param_1 );
 	// HYPOTHESIS: the stored size of an id (vfunction36 subtracts it from field_c after a removal).
 	long fn_0050bd4a( long param_1 );
+	// HYPOTHESIS: the held file of an id, or 0; fn_00510470 plays a sound from it.
+	tBasicFile *fn_0050bd71( long param_1 );
+	// HYPOTHESIS: a new file to hold an id's data, or 0; fn_00510470 passes 0 second.
+	tBasicFile *fn_0050bdc4( long param_1, long param_2 );
 
 	char pad_0000[0xc];
 	// HYPOTHESIS: a byte total and an entry count that vfunction37 lowers after a removal.
@@ -103,14 +107,16 @@ struct fn_0050eea7_sample
 	volatile HSAMPLE field_0;
 	char pad_4[0x4];
 	// HYPOTHESIS: the sound id and the table entry vfunction29 plays.
-	long field_8;
+	// HYPOTHESIS: the id is volatile, as fn_00510470 moves nothing across its reads.
+	volatile long field_8;
 	long field_c;
 	volatile char field_10;	// vfunction30 rereads it after its store
 	char pad_11[3];
 	// HYPOTHESIS: three Miles locked buffers, freed with AIL_mem_free_lock.
 	void *field_14;
 	// HYPOTHESIS: the size and file offset of the data in its zip, and the play handle.
-	unsigned long field_18;
+	// HYPOTHESIS: the size is volatile, as field_8.
+	volatile unsigned long field_18;
 	long field_1c;
 	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (fn_0050ffb1).
 	void *field_20[2];
@@ -128,7 +134,8 @@ struct fn_0050eea7_sample
 	volatile char field_3c;
 	char pad_3d[0x3];
 	tBasicFile *field_40;
-	char field_44;
+	// HYPOTHESIS: volatile, as fn_00510470 reads it only after forming the channel's address.
+	volatile char field_44;
 	char pad_45[0x3];
 	tBasicFile *field_48;
 	tBasicFile *field_4c;
