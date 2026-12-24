@@ -10,6 +10,7 @@
 #include "Common/Callback.h"
 #include "Switch/AsyncProcedure.h"
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_0057a5be_object.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tMetaMapHex.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
@@ -33,13 +34,13 @@ private:
 	tServCharacter field_4c;
 	std::string field_1ac;
 	// HYPOTHESIS: the callback the constructor allocates (12 bytes); the destructor deletes it
-	// through its vtable. The argument type is not declared here.
-	void* field_1bc;
+	// through its vtable. The symbol table's tMemberCallback names the argument type.
+	tCallback<nSwitch::tAddress::tStatusChangeInfo>* field_1bc;
 	tSmartPtr<nSwitch::tAddress> field_1c0;
 	int32 field_1c4;	// -1 when no callback is registered with the address
 	tPoliticalTensionMatrix field_1c8;
 	// HYPOTHESIS: a library container (0x0054dc7e allocates its head, 0x0057a5be destroys it).
-	char field_228[0x10];
+	fn_0057a5be_object field_228;
 	tMetaMapHex field_238;
 	// HYPOTHESIS: not set by the constructor; the ID after it is built at +0x310.
 	char field_308[0x8];

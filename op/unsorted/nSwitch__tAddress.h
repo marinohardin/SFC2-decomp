@@ -34,6 +34,9 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717a90, called on the address a response holds before it is written
 		// and after it is read; its meaning is not recovered.
 		bool fn_00717a90();
+		// HYPOTHESIS: 0x00717d90, called with the number tMatchCharacter keeps for its status
+		// callback when that callback is given up (0x0057c246); the return type is a guess.
+		void fn_00717d90( int32 param_1 );
 
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that
