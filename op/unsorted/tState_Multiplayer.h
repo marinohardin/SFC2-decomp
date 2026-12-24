@@ -11,6 +11,19 @@
 #include "unsorted/tShipUI.h"
 #include "unsorted/fn_005717f7_vector.h"
 
+// HYPOTHESIS: the element of tState_Multiplayer's field_1fa4, 0x5c bytes; the constructor and the
+// destructor are the two functions the vector iterators are given. Its members are not laid out.
+class fn_0047296f_entry
+{
+public:
+	// body at 0x0047292b
+	fn_0047296f_entry();
+	// body at 0x0047296f
+	~fn_0047296f_entry();
+
+	char m00[0x5c];
+};
+
 namespace tState_Namespace_Multiplayer
 {
 
@@ -27,7 +40,8 @@ class tState_Multiplayer : public tGameState
 {
 public:
 	tState_Multiplayer();
-	virtual ~tState_Multiplayer();
+	// No destructor is declared: the original's (0x00473a04) stores no vtable, so it is the
+	// compiler's own.
 
 	// 0x0046ed6a (slot 1)
 	virtual bool vfunction2();
@@ -119,7 +133,11 @@ public:
 	double field_1f98;
 	char field_1fa0[4];
 	// Six elements of 0x5c bytes, built with 0x0047292b and destroyed with 0x0047296f.
-	char field_1fa4[6 * 0x5c];
+	fn_0047296f_entry field_1fa4_entries[6];
+	// MATCH-ONLY: the same array read as bytes, as 0x00470d4c does; the destructor (0x00473a04)
+	// needs the element type above. Not a member of its own: it takes no space.
+	char *get_field_1fa4() { return field_1fa4_entries[0].m00; }
+	__declspec( property( get = get_field_1fa4 ) ) char *field_1fa4;
 	int field_21cc;
 	int field_21d0;
 	tString field_21d4;
