@@ -108,7 +108,7 @@ public:
     virtual int vfunction91();
     virtual int vfunction92();
     virtual int vfunction93();
-    virtual void vfunction94();
+    virtual int vfunction94();
     virtual int vfunction95();
     virtual int vfunction96();
     virtual int vfunction97();

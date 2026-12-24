@@ -22,6 +22,9 @@ public:
 	virtual float vfunction74(float param_1, float param_2);
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
 	virtual int vfunction82();
+	// HYPOTHESIS: a member of this class (it lies directly before slot 38, takes one float too and
+	// reads the ship's systems at +0x2c); repairs the ship's six shields.
+	void fn_00438cea(float param_1);
 	// HYPOTHESIS: a member of this class (it lies between its slots 38 and 73, and 0x0048b92a calls
 	// it on what slot 70 of the ship's systems returns); a yes/no question.
 	bool fn_00438f74();
