@@ -12,6 +12,35 @@
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_0053440f_object.h"
 #include "unsorted/fn_005de28c_Vector.h"
+#include "unsorted/tShadowBase.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/c_004bdd0d_Object.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/nAsyncClientNewsProcedures__tInitialize.h"
+#include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
+#include "Common/MemberCallback.h"
+
+long __fastcall fn_005c7fb3(char* param_1);
+long __fastcall fn_005c7fb7(tCurrentTime* param_1);
+void fn_005dddd1();
+void fn_005de667( tNewsStory** range[2], const tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* >& callback );
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::~tMemberCallback<tnMemberClass,tnResult>()
+{}
+
+template< typename tParam, typename tClass >
+tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) );
+
+// The specialization is defined in unsorted/fn_005DE000.cpp.
+template<>
+tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* > CreateCallback( tMetaClientNewsCtlrC* object, void (tMetaClientNewsCtlrC::*func)( tNewsStory* result ) );
 
 extern char g_00c38458;    // "ASCIICharacterSet"
 // The strings are defined in unsorted/fn_005DD000.cpp and unsorted/fn_005DCB96.cpp.
@@ -82,6 +111,13 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+// MATCH-ONLY: builds the pair 0x005de667 takes while the callback's temporary is alive.
+inline void fn_005de667_range( fn_005717f7_vector& stories, const tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* >& callback )
+{
+	tNewsStory** range[2] = { (tNewsStory**)stories.m_first, (tNewsStory**)stories.m_last };
+	fn_005de667( range, callback );
+}
+
 // FUNCTION: STARFLEETOP 0x005dd3e8
 void tMetaClientNewsCtlrC::fn_005dd3e8( const tNewsStory& story )
 {
@@ -121,6 +157,26 @@ bool tMetaClientNewsCtlrC::fn_005dd4bb()
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x005dd538
+void tMetaClientNewsCtlrC::fn_005dd538()
+{
+	tOptex::tGuard guard( &fOptex );
+
+	g_004bd805_Object.fn_004bdd67();
+	fn_005de667_range( fStories, CreateCallback( this, &tMetaClientNewsCtlrC::fn_005dddf4 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x005dd5a9
+void fn_005dd5a9_class::fn_005dd5a9()
+{
+	// MATCH-ONLY: the caller's placeholder stands for the news controller.
+	tMetaClientNewsCtlrC* ctlr = (tMetaClientNewsCtlrC*)this;
+	tOptex::tGuard guard( &ctlr->fOptex );
+
+	ctlr->fn_005dd45c( ctlr->fStories );
+	((tMetaClientNewsPanel*)ctlr->fRelay)->fn_005df230();
+}
+
 // FUNCTION: STARFLEETOP 0x005dd5f6
 const std::string& fn_005dd5f6()
 {
@@ -131,6 +187,19 @@ const std::string& fn_005dd5f6()
 const std::string& fn_005dd60a()
 {
 	return g_00c38458 ? g_00c389b0 : g_00c38a38;
+}
+
+// HYPOTHESIS: the original calls 0x005dddd1 and returns; this build ends in a jump to it.
+// FUNCTION: STARFLEETOP 0x005dd92c
+void tMetaClientNewsCtlrC::fn_005dd92c()
+{
+	for (void** i = fSubscriptions.m_first; i != fSubscriptions.m_last; ++i)
+		delete (fn_005dd986_owner*)*i;
+	fn_005e30ac_images( fSubscriptions ).clear();
+	fn_00607d61()->fn_0060a672();
+	((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	// MATCH-ONLY: the original passes this to 0x005dddd1, which is claimed as a free function.
+	((void (__fastcall*)( tMetaClientNewsCtlrC* ))fn_005dddd1)( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005dd986
@@ -144,6 +213,37 @@ fn_005dd986_owner::~fn_005dd986_owner()
 void fn_005dda1c_owner::fn_005dda1c()
 {
 	fn_005dda37(*(const int*)((const char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e() + 0x18));
+}
+
+// FUNCTION: STARFLEETOP 0x005ddb4f
+void tMetaClientNewsCtlrC::fn_005ddb4f( int param_1 )
+{
+	tSubscription* subscription = dynamic_cast< tSubscription* >( (tMenuItem*)fSubscriptions.m_first[param_1 + 3] );
+	switch (fn_005c7fb3( (char*)subscription ))
+	{
+	case 1:
+		((tObject_0090b730*)subscription)->fn_0060ca94( 0 );
+		fn_005dd991();
+		break;
+	case 0:
+		((tObject_0090b730*)subscription)->fn_0060ca94( 1 );
+		fn_005dd991();
+		break;
+	}
+	fn_005dd538();
+	fn_005ddc0c();
+}
+
+// FUNCTION: STARFLEETOP 0x005ddbac
+bool tMetaClientNewsCtlrC::fn_005ddbac( tNewsStory* story )
+{
+	for (void** i = fSubscriptions.m_first; i != fSubscriptions.m_last; ++i)
+	{
+		tSubscription* subscription = dynamic_cast< tSubscription* >( (tMenuItem*)*i );
+		if (subscription && fn_005c7fb7( (tCurrentTime*)subscription ) == story->fn_0054744c())
+			return fn_005c7fb3( (char*)subscription ) ? false : true;
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005ddcb5
@@ -161,6 +261,17 @@ void tMetaClientNewsCtlrC::fn_005ddcbb( long* param_1 )
 	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
 	((fn_004cf594_class*)(views + 0x58))->fn_004c2288();
+}
+
+// FUNCTION: STARFLEETOP 0x005ddcde
+void tMetaClientNewsCtlrC::fn_005ddcde( long* param_1 )
+{
+	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
+	((tValueIntStat*)views)->fn_004cf594( param_1[1] );
+	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
+	((fn_004cf594_class*)(views + 0x58))->fn_004c2288();
+	// MATCH-ONLY: 0x005dda37 is declared on the unnamed class of 0x005dda1c.
+	((fn_005dda1c_owner*)this)->fn_005dda37( *(const int*)(views + 0x18) );
 }
 
 // FUNCTION: STARFLEETOP 0x005ddd1d

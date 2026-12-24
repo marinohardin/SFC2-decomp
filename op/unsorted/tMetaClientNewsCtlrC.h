@@ -68,15 +68,24 @@ public:
 	void fn_005ddd3f( long* param_1 );
 	void fn_005ddd7e( long* param_1 );
 	void fn_005ddda0( long* param_1 );
+	// HYPOTHESIS: members of this class by their use of its subscriptions at +0x4c; the
+	// parameters' meanings are not known.
+	void fn_005ddb4f( int param_1 );
+	bool fn_005ddbac( tNewsStory* story );
 
 	// tMetaClientNewsPanel's slot 19 (0x005df35f) calls the protected fn_005dd92c on its
 	// controller at +0xd8.
 	friend class tMetaClientNewsPanel;
+	// HYPOTHESIS: 0x005dd5a9 is claimed on the placeholder its caller declares.
+	friend class fn_005dd5a9_class;
 
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );
 	void fn_005dd92c();
 	void fn_005dd538();
+	void fn_005dd991();
+	void fn_005ddc0c();
+	void fn_005dddf4( tNewsStory* story );
 	// HYPOTHESIS: queues a copy of the story, which fn_005dd4bb later moves to the stories.
 	void fn_005dd3e8( const tNewsStory& story );
 
