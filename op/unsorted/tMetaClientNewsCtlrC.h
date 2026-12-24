@@ -5,6 +5,7 @@
 // HYPOTHESIS: bases are left out until a function needs them; the class is single
 // inheritance so that a pointer to its members is the 4 bytes the code passes.
 
+#include <string>
 #include <vector>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005717f7_vector.h"
@@ -26,6 +27,8 @@ public:
 		// HYPOTHESIS: the parameter types; the constructor only passes them to its members.
 		tMenuItem( eType type, const char* label );
 		virtual ~tMenuItem();
+		// HYPOTHESIS: 0x005ddfb4 returns a copy of a string at +0x08; its name is not known.
+		std::string fn_005ddfb4();
 
 	protected:
 		// HYPOTHESIS: the members. The derived class's constructor shows only that the base ends

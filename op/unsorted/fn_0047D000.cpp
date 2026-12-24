@@ -328,6 +328,25 @@ tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen *fn_0047dd62(
 #include <vector>
 #include "unsorted/tCampaignInfo.h"
 
+// MATCH-ONLY: the library's destructor of this vector, written out so that the claim has a line of
+// its own; inline, so that other units may emit their own copy.
+// FUNCTION: STARFLEETOP 0x0047dd68
+template<>
+inline std::vector<tCampaignInfo>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes this unit emit the destructor above.
+#pragma inline_depth( 0 )
+void fn_0047dd68_use( std::vector<tCampaignInfo> *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0047ddb1

@@ -7,6 +7,13 @@
 #include "unsorted/tVertGauge.h"
 
 // HYPOTHESIS: the return type; the object pointer is left in eax on both paths.
+// FUNCTION: STARFLEETOP 0x004c3dc9
+tGauge *fn_004c3dc9()
+{
+	return new tGauge;
+}
+
+// HYPOTHESIS: the return type; the object pointer is left in eax on both paths.
 // FUNCTION: STARFLEETOP 0x004c3dfe
 tVertGauge *fn_004c3dfe()
 {
