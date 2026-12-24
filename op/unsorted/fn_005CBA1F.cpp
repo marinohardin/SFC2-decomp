@@ -69,3 +69,59 @@ void tNotifierAgent::fn_005cbc97( const nDatabase::tID& id )
 	tNotifyEvent event( 0, 8, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
 	fn_005cc7a9( event );
 }
+
+// FUNCTION: STARFLEETOP 0x005cbce6
+void tNotifierAgent::fn_005cbce6( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 2, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbd35
+void tNotifierAgent::fn_005cbd35( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 3, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbd84
+void tNotifierAgent::fn_005cbd84( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 9, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbe01
+void tNotifierAgent::fn_005cbe01( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 10, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbe74
+void tNotifierAgent::fn_005cbe74( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 11, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbec3
+void tNotifierAgent::fn_005cbec3( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 12, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbf12
+void tNotifierAgent::fn_005cbf12( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 13, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
+
+// FUNCTION: STARFLEETOP 0x005cbf61
+void tNotifierAgent::fn_005cbf61( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 0, 14, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}

@@ -51,6 +51,14 @@ public:
 	void fn_005cbb5b( const nDatabase::tID& id );
 	void fn_005cbbf9( const nDatabase::tID& id );
 	void fn_005cbc97( const nDatabase::tID& id );
+	void fn_005cbce6( const nDatabase::tID& id );
+	void fn_005cbd35( const nDatabase::tID& id );
+	void fn_005cbd84( const nDatabase::tID& id );
+	void fn_005cbe01( const nDatabase::tID& id );
+	void fn_005cbe74( const nDatabase::tID& id );
+	void fn_005cbec3( const nDatabase::tID& id );
+	void fn_005cbf12( const nDatabase::tID& id );
+	void fn_005cbf61( const nDatabase::tID& id );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotifyEvent.
 	void fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotify.
