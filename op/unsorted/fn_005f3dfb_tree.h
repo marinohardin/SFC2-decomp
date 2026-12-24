@@ -44,6 +44,8 @@ public:
 	// HYPOTHESIS: the find (0x005f3dba) and lower bound (0x005f428d) of a tree with the same key offset.
 	fn_005f3dfb_iterator fn_005f3dba(const nDatabase::tID& key);
 	fn_005f3dfb_node* fn_005f428d(const nDatabase::tID& key) const;
+	// HYPOTHESIS: the same find, compiled for another tree with the same key offset.
+	fn_005f3dfb_iterator fn_0055b3e1(const nDatabase::tID& key);
 	void fn_00556fd0(fn_005f3dfb_node* x);
 	void fn_00558526(fn_005f3dfb_node* x);
 	char m_00[4];

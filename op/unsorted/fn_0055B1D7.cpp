@@ -79,6 +79,7 @@
 
 
 #include "unsorted/fn_0053aab4_copy.h"
+#include "unsorted/fn_005f3dfb_tree.h"
 
 // FUNCTION: STARFLEETOP 0x0055b1d7
 void fn_0055b247_tree::fn_0055b1d7()
@@ -204,6 +205,13 @@ struct fn_0055bf76_value
 };
 
 #include "unsorted/fn_0055dd78_erase.h"
+
+// FUNCTION: STARFLEETOP 0x0055b3e1
+fn_005f3dfb_iterator fn_005f3dfb_tree::fn_0055b3e1(const nDatabase::tID& key)
+{
+	fn_005f3dfb_iterator p(fn_005f428d(key));
+	return (p.node == end().node || key < p.node->value ? end() : p);
+}
 
 // HYPOTHESIS: the _Copy of another such tree.
 struct fn_0055baf2_Node

@@ -5,6 +5,7 @@
 #ifndef tCharacterScore_h
 #define tCharacterScore_h 1
 
+#include <vector>
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 
@@ -17,6 +18,8 @@ class tCharacterScore : public nDataStore::tStreamable
 {
 public:
 	tCharacterScore( const tCharacterScore& other );
+	// 0x0053e510; the vector assignment (0x0053e336) calls it out of line.
+	tCharacterScore& operator=( const tCharacterScore& other );
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
@@ -26,5 +29,9 @@ public:
 };
 
 typedef char tCharacterScore_size_is_0x20[sizeof(tCharacterScore) == 0x20 ? 1 : -1];
+
+// Defined in unsorted/fn_0053E000.cpp (0x0053e336).
+template<>
+std::vector< tCharacterScore >& std::vector< tCharacterScore >::operator=( const std::vector< tCharacterScore >& _X );
 
 #endif	// tCharacterScore_h

@@ -61,6 +61,44 @@ std::vector< tCharacterScore > fn_0053e2ce_use( const std::vector< tCharacterSco
 	return x;
 }
 
+// MATCH-ONLY: the library's vector assignment for tCharacterScore, written out as the
+// instance's explicit specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x0053e336
+template<>
+std::vector< tCharacterScore >& std::vector< tCharacterScore >::operator=( const std::vector< tCharacterScore >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the assignment above out of line.
+void fn_0053e336_use( std::vector< tCharacterScore >& a, const std::vector< tCharacterScore >& b )
+{
+	a = b;
+}
+
 // The library's std::_Construct for tCharacterScore, which the copy constructor above calls.
 namespace std
 {
