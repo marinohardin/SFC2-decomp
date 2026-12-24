@@ -10,30 +10,30 @@
 // HYPOTHESIS: free function on the object at +0x04, as in unsorted/tPresence.cpp.
 void fn_006b9e20( void* object );
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence. The optex
-// at +0x3c and the object at +0x04 match tPresence's layout.
-class fn_005da821_owner
-{
-public:
-	bool fn_005da7ae();
-	bool fn_005da7cd();
-	bool fn_005da7f7();
-	char fn_005da821();
-	void fn_005da96b();
-	void fn_005dabfa( const std::string& value );
-	void fn_005dad2e( void* unused, const long* value );
-	void fn_005dad5f( void* unused, const long* value );
+// The class is in its header, for unsorted/fn_005D5000.cpp; empty lines keep the line numbers.
+#include "unsorted/fn_005da821_owner.h"
 
-	char	pad00[0x04];
-	char	m_04[8];
-	char	pad0c[0x30];
-	tOptex	m_3c;
-	bool	m_50;
-	bool	m_51;
-	bool	m_52;
-	char	m_53;
-	std::string	m_54;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005da7ae
 bool fn_005da821_owner::fn_005da7ae()

@@ -226,7 +226,7 @@ fn_005d6b60_tree::~fn_005d6b60_tree()
 // The destructor 0x005d5482 is named for this instance of the template by the exe's RTTI.
 #include "Common/Thread/Thread.h"
 
-namespace WONAPI { enum WONStatus {}; }
+#include "unsorted/WONAPI__WONStatus.h"
 
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
 class fn_005d6b1f_object

@@ -403,13 +403,13 @@ tRef_006e15b0 tObject_006e3240::FUN_006e3570()
 	return new tObject_006e15b0(data, length, true);
 }
 
-// HYPOTHESIS: the element type of the list FUN_006e3640 frees; its destructor
-// is at 0x005d6a66.
-class tObject_005d6a66
-{
-public:
-	~tObject_005d6a66();
-};
+// The element type of the list FUN_006e3640 frees; empty lines keep the line numbers.
+#include "unsorted/tObject_005d6a66.h"
+
+
+
+
+
 
 // HYPOTHESIS: FUN_006e3640 is VC6's std::list destructor inlined into the
 // destructor of a class whose first member is the list.

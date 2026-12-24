@@ -8,6 +8,35 @@
 #include "unsorted/tShip.h"
 #include "unsorted/fn_00460b73_class.h"
 #include "unsorted/fn_005d6617_owner.h"
+#include "unsorted/fn_005da821_owner.h"
+
+// The SDK's inline destructor, which Optex.h declares only; the calls go to the game's copy
+// (0x004296c8). MATCH-ONLY: throw() keeps the unwind state that 0x005d5482 does not store.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
 
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
@@ -17,10 +46,38 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
-// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
-// release, so the compiler knew Leave cannot throw; here that takes the throw().
-inline void tOptex::Leave() throw()
+// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
+#include "unsorted/fn_005d4ee3_class.h"
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
+// tInterlockedType destructor in 0x005d5482 is expanded for field_144 and field_124 and stays a
+// call for the other six statuses, as in the original; what used that budget is not recovered.
+inline int fn_005d5482_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// The first function here to release a guard: the compiler has not compiled Leave yet and stores
+// the unwind state ahead of the release, which the functions below do not.
+// This is 0x005d5482, byte for byte, left unclaimed: 0x005d6b1f (unsorted/fn_005D6000.cpp) calls
+// that address as the destructor of tInterlockedType<WONAPI::WONStatus>, which is 0x005d6ee6, and
+// the claim needs that call to name this class first.
+fn_005d4ee3_class::~fn_005d4ee3_class()
+{
+	tOptex::tGuard guard( this );
+	fn_005d5870();
+	fn_005d5482_budget( (const int*)this );
+	fn_005d5482_budget( (const int*)this );
+	fn_005d5482_budget( (const int*)this );
+	fn_005d5482_budget( (const int*)this );
+	fn_005d5482_budget( (const int*)this );
+	fn_005d5482_budget( (const int*)this );
+}
+
+// Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
+// unsorted/tClientCharacter.cpp. Compiled for the destructor above, it is known not to throw, so
+// the guards below are released with no unwind state set first, as in the original.
+inline void tOptex::Leave()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
 		if (fUseCriticalSections)
@@ -45,16 +102,6 @@ public:
 	char		pad0[0x64 - sizeof(tOptex)];
 	int			field_64;
 };
-
-// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
-#include "unsorted/fn_005d4ee3_class.h"
-
-
-
-
-
-
-
 
 // HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
 extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
@@ -123,6 +170,32 @@ void fn_005d4ee3_class::fn_005d5870()
 void tShip::fn_005d58e4( int a1 )
 {
 	field_0x5c = a1;
+}
+
+// The statuses are viewed as fn_005d6ef7_object for the store, as in 0x005d5a0f below.
+// FUNCTION: STARFLEETOP 0x005d58ee
+int fn_005d4ee3_class::fn_005d58ee( const std::string& a1, const std::string& a2, const std::string& a3,
+	std::wstring a4, fn_0046de28_object& a5, int a6 )
+{
+	tOptex::tGuard guard( this );
+	field_1a8 = new fn_005da821_owner;
+	field_1a8->fn_005da825( a1, a2, a3 );
+	( (fn_005d6ef7_object*)&field_084 )->fn_005d6ef7( 100000 );
+	return (int)&field_084;
+}
+
+// FUNCTION: STARFLEETOP 0x005d5984
+int fn_005d4ee3_class::fn_005d5984()
+{
+	tOptex::tGuard guard( this );
+	( (fn_005d6ef7_object*)&field_0c4 )->fn_005d6ef7( 0 );
+	( (fn_005d6ef7_object*)&field_084 )->fn_005d6ef7( 100004 );
+	( (fn_005d6ef7_object*)&field_0a4 )->fn_005d6ef7( 100004 );
+	if( field_1a8 )
+		field_1a8->fn_005da96b();
+	delete field_1a8;
+	field_1a8 = 0;
+	return (int)&field_0c4;
 }
 
 // FUNCTION: STARFLEETOP 0x005d5a0f
