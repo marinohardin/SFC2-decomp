@@ -17,7 +17,7 @@ public:
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
-	void fn_004fed98(class tView3D *view);	// HYPOTHESIS: the return type (slot 1 ignores it)
+	void fn_004fed98(tView3D *view);	// HYPOTHESIS: the return type (slot 1 ignores it)
 
 	tPoint3	field_20;
 	float	field_2c;
