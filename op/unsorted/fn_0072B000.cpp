@@ -38,29 +38,29 @@ void fn_0072b510_Tree::fn_0072b510(fn_0072b510_Node* node)
     }
 }
 
-// HYPOTHESIS: the value the call at 0x0072a340 destroys; its class is not known.
-struct fn_0072a340_Value
-{
-    void fn_0072a340();
-};
+#include "unsorted/fn_0072bba0_Tree.h"
 
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-struct fn_0072bba0_Node
-{
-    fn_0072bba0_Node* left;
-    fn_0072bba0_Node* parent;
-    fn_0072bba0_Node* right;
-    fn_0072a340_Value value;
-};
 
-class fn_0072bba0_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_0072bba0_Node* field_8;
-    void fn_0072bba0(fn_0072bba0_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0072bba0
 void fn_0072bba0_Tree::fn_0072bba0(fn_0072bba0_Node* node)
