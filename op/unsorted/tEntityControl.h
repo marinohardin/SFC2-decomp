@@ -20,7 +20,7 @@ public:
     // Slots 2 to 5 are pure: this class's vftable holds _purecall (0x00737f86) in them.
     virtual void fn_004088d6() = 0;
     virtual void fn_00436663() = 0;
-    virtual void fn_0043666d() = 0;
+    virtual int fn_0043666d() = 0;	// returns the int at +0xc (tEntityControlShip's m_0c)
     virtual void fn_00407d08() = 0;
 
     // The controlled entity, stored by the constructor.

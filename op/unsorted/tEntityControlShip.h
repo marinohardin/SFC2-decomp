@@ -208,7 +208,7 @@ public:
     // Slots 2 to 5, pure in tEntityControl: bodies the linker folded with other classes'.
     virtual void fn_004088d6();
     virtual void fn_00436663();
-    virtual void fn_0043666d();
+    virtual int fn_0043666d();
     virtual void fn_00407d08();
     // Virtuals in the order of the vtable at 0x00797f68, from slot 6.
     virtual void fn_00421db6();
