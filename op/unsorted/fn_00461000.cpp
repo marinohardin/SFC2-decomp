@@ -78,6 +78,38 @@ tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::
 	return 	tMemberCallback< tClass, tParam >( object, func );
 }
 
+// MATCH-ONLY: the append the operator calls, written as the unit that claims it (0x00406003) does.
+#include "unsorted/fn_00406003_append.h"
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw(): the original keeps no
+// unwind state for the temporary's destruction in the operator below.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// The library's operator+ of two strings.
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit
+// and the copies other units compile from the header still link beside it.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00461358
+template<> inline string __cdecl operator+( const string& _L, const string& _R )
+{
+	// MATCH-ONLY: the exe passes the literal -1 where this library header's default is npos.
+	return string( _L ).append( _R, 0, (size_t)-1 );
+}
+}
+
+// MATCH-ONLY: a reference, so that VC6 emits the function above.
+std::string (__cdecl *g_fn_00461358)( const std::string&, const std::string& ) = &std::operator+;
+
 #include <new>
 #include "unsorted/fn_0045e63a_record.h"
 

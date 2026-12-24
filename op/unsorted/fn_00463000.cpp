@@ -25,15 +25,15 @@ int fn_00463046_owner::fn_00463046(int a1)
 #include "unsorted/fn_00462fd8_elem.h"
 #include "unsorted/tShipStrength.h"
 
-// HYPOTHESIS: the queue of 0x0045e01d with its value count after the first index; 0x0046305c is
-// its push_back, a copy of 0x005f7a6a. The class and the value's type are not identified.
-class fn_0046305c_object : public fn_0045e01d_object
-{
-public:
-	void fn_0046305c( const int& value );
+#include "unsorted/fn_0046305c_object.h"
+// The class is in unsorted/fn_0046305c_object.h; empty lines keep the line numbers.
 
-	unsigned int field_10; // HYPOTHESIS: the number of values
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0046305c
 void fn_0046305c_object::fn_0046305c( const int& value )
