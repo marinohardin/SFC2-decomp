@@ -24,7 +24,6 @@ public:
 	void fn_0048edf6();
 	// Called by vfunction4: one for each of the panel's two forms.
 	void fn_0048e372();
-	void fn_0048ea58();
 
 	// HYPOTHESIS: member types; only the offsets and widths are shown by the constructor.
 	int m_08;

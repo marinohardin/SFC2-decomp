@@ -63,7 +63,6 @@ public:
 	void fn_004b4482();
 	bool fn_004b52fe();
 	void fn_004b54e2();
-	void fn_004b5513();
 	void fn_004b5623();
 	void fn_004b5737();
 	void fn_004b6248();

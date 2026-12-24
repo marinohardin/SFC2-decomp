@@ -92,7 +92,8 @@ public:
 	void fn_00472ba9( int param_1 );
 	// HYPOTHESIS: fills an entry of the six from the ship field_e64 shows; no caller is known.
 	void fn_00472d0e( char *entry, unsigned int i );
-	// HYPOTHESIS: shows the vessel library for a ship class (kept at +0xd90); no caller is known.
+	// HYPOTHESIS: shows the vessel library for a ship class (kept at +0xd90); 0x0047301e
+	// passes what it makes of a control's number.
 	void fn_00472f2e( int param_1 );
 	void fn_00470e13();
 	// HYPOTHESIS: takes the number of the control that was used, and opens the vessel library.
@@ -101,8 +102,6 @@ public:
 	// HYPOTHESIS: goes back to the screen before this one; false when there is none.
 	bool fn_004717da();
 	void fn_004718a2();
-	// HYPOTHESIS: takes what 0x0047301e makes of a control's number.
-	void fn_00472f2e( int param_1 );
 	void fn_00471be3();
 	void fn_00471e9f();
 	void fn_00471f15();

@@ -196,12 +196,10 @@ public:
 	// HYPOTHESIS: members, as slot 1 (0x004ab0f1) loads this before calling them.
 	void fn_004af80d();
 	void fn_004bc7d7(c_0046aa10_message *msg);
-	void fn_004ad814( int param_1 );
+	void fn_004ad814( int param_1 );	// 0x004b54e2 passes its field_4ac
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004ada57();
-	// HYPOTHESIS: a member: 0x004b54e2 loads the object and passes it field_4ac.
-	void fn_004ad814(int param_1);
 	// HYPOTHESIS: members, as slot 5 (0x004b66a8) loads this before calling them; the first
 	// argument is the surface that slot is given, the second one a setting it reads.
 	void fn_004b69d7(tGLSurface *surface);
