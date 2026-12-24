@@ -50,6 +50,8 @@ public:
 	bool fn_0051c76f(int param_1, int param_2);
 	// HYPOTHESIS: makes the captain of the ship with the ID one of this admiral's.
 	void fn_0051c5f2(int aID);
+	// HYPOTHESIS: takes the captain with the ID from this admiral, with the requests it queued.
+	bool fn_0051c668(int aID);
 	// HYPOTHESIS: gives the captain the value for the ship with the ID (0x0051c76f passes 1).
 	bool fn_0051c6fc(int aID, int aValue);
 	// HYPOTHESIS: chooses a target for the captain with the ID and returns it, its ID first.

@@ -44,6 +44,37 @@ void tAIAdmiral::fn_0051c5f2(int aID)
 	captain->fn_0051e33f(&command);
 }
 
+// HYPOTHESIS: the list at +0xb8 holds the captains' requests by value (0x0051c2a0), the one at
+// +0x8c the captains' IDs (0x0051c5f2).
+// FUNCTION: STARFLEETOP 0x0051c668
+bool tAIAdmiral::fn_0051c668(int aID)
+{
+	tAICaptain *captain = (tAICaptain *)fn_0051c257(aID);
+	if (captain)
+		captain->fn_0051e275(-1);
+
+	std::list<tObject_0051c280_arg> &requests = *(std::list<tObject_0051c280_arg> *)&m_listb8;
+	std::list<tObject_0051c280_arg>::iterator request = requests.begin();
+	while (request != requests.end())
+	{
+		if ((*request).field_0x8 == aID)
+			request = requests.erase(request);
+		else
+			++request;
+	}
+
+	std::list<int> &captains = *(std::list<int> *)&m_list8c;
+	for (std::list<int>::iterator it = captains.begin(); it != captains.end(); ++it)
+	{
+		if (*it == aID)
+		{
+			captains.erase(it);
+			return true;
+		}
+	}
+	return false;
+}
+
 // HYPOTHESIS: the vector at +0x98 holds entries as the captains' vector at +0x3a34 does.
 // FUNCTION: STARFLEETOP 0x0051c6fc
 bool tAIAdmiral::fn_0051c6fc(int aID, int aValue)
