@@ -217,6 +217,13 @@ void tBattles::fn_005481ab( const tMissionCompleteResults& value )
 	m_208 = value;
 }
 
+// MATCH-ONLY: declared only; the element's _Construct is a specialization in
+// unsorted/fn_0053D000.cpp (0x0053d1bd).
+namespace std
+{
+template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V );
+}
+
 // MATCH-ONLY: the library's assignment of the vector at 0x20 of tMissionCompleteResults,
 // emitted in this unit because tMissionCompleteResults::operator= above uses it. The original
 // is the template in the library header; it is written out here, line for line, so that it
