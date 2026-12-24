@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
+#include <set>
 
 // HYPOTHESIS: the class is not known; this is its scalar deleting destructor, written as a member.
 class fn_006e9b10_object
@@ -12,6 +13,179 @@ public:
 	void *fn_006e9b10( unsigned int flags );
 	void fn_006e9290();
 };
+
+// HYPOTHESIS: a tree iterator's increment (_Inc); the nil flag is at +0x29 and the tree's value
+// is not known.
+struct fn_006e9ac0_node
+{
+	fn_006e9ac0_node* _Left;
+	fn_006e9ac0_node* _Parent;
+	fn_006e9ac0_node* _Right;
+	char value[0x1d];
+	char _Isnil;
+};
+
+class fn_006e9ac0_owner
+{
+public:
+	void fn_006e9ac0();
+	fn_006e9ac0_node* _Ptr;
+};
+
+// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x1c bytes), whose
+// destructor is 0x006e9290.
+class fn_006e96a0_elem
+{
+public:
+	~fn_006e96a0_elem() { ((fn_006e9b10_object*)this)->fn_006e9290(); }
+	bool operator<( const fn_006e96a0_elem & other ) const { return m_0 < other.m_0; }
+
+	int	m_0;
+	char	m_4[0x18];
+};
+
+// MATCH-ONLY: the iterator's increment is claimed at 0x006e9ac0 under another name; this only
+// passes the call in 0x006e96a0 on to it.
+template<> inline void std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator::_Inc()
+{
+	((fn_006e9ac0_owner*)this)->fn_006e9ac0();
+}
+
+// HYPOTHESIS: the library's single-element tree erase (<xtree>), for the tree of that value.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
+// children the original falls into the rotation (0x006e9871) and jumps to the recolouring it shares
+// with the other side (0x006e991c); VC6 places the rotation after the loop's end here. The same
+// source is exact at 0x00712f90.
+// FUNCTION: STARFLEETOP 0x006e96a0
+template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase( iterator _P )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		while ( _X != _Root() && _Color( _X ) == _Black )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
+				}
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
+				}
+			}
+		_Color( _X ) = _Black;
+	}
+	_Destval( &_Value( _Y ) );
+	_Freenode( _Y );
+	--_Size;
+	return ( _P );
+}
 
 // HYPOTHESIS: a std::map tree's _Erase(node): the links are at +0 and +8, the value at +0xc and the
 // nil node at +8 of the tree. Its class is not known.
@@ -42,24 +216,6 @@ void fn_006e9a80_Tree::fn_006e9a80(fn_006e9a80_Node* node)
 		operator delete(node);
 	}
 }
-
-// HYPOTHESIS: a tree iterator's increment (_Inc); the nil flag is at +0x29 and the tree's value
-// is not known.
-struct fn_006e9ac0_node
-{
-	fn_006e9ac0_node* _Left;
-	fn_006e9ac0_node* _Parent;
-	fn_006e9ac0_node* _Right;
-	char value[0x1d];
-	char _Isnil;
-};
-
-class fn_006e9ac0_owner
-{
-public:
-	void fn_006e9ac0();
-	fn_006e9ac0_node* _Ptr;
-};
 
 // FUNCTION: STARFLEETOP 0x006e9ac0
 void fn_006e9ac0_owner::fn_006e9ac0()
