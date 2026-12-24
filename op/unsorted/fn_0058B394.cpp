@@ -47,6 +47,14 @@ public:
 	std::vector< tFighterSpecEntry >	field_10;
 	fn_0058b434_member					field_20;
 	tMetaSpecLoader::tMetaSpecSettings	field_50;
+
+	// HYPOTHESIS: 0x0058b4d3 is taken as this class's because the two characters it reads, at
+	// +0x275 and +0x276, lie right behind field_50, which ends at +0x274.
+	void fn_0058b4d3( std::string& text );
+
+	char	field_274;
+	char	field_275;	// the character that may not stand twice in a row
+	char	field_276;	// the character put between two of them
 };
 
 // FUNCTION: STARFLEETOP 0x0058b434
@@ -65,4 +73,33 @@ void fn_0058b4b8_owner::fn_0058b484( tCurrentTime value )
 tCurrentTime fn_0058b4b8_owner::fn_0058b4b8()
 {
 	return m_20;
+}
+
+// FUNCTION: STARFLEETOP 0x0058b4d3
+void fn_0058b434_owner::fn_0058b4d3( std::string& text )
+{
+	text.reserve( text.capacity() * 2 );
+
+	std::string::iterator i = text.begin();
+	bool repeated = false;
+
+	while( i != text.end() )
+	{
+		if( *i == field_275 )
+		{
+			if( repeated )
+			{
+				text.insert( i, field_276 );
+				i++;
+				if( i == text.end() )
+					break;
+			}
+			else
+				repeated = true;
+		}
+		else
+			repeated = false;
+
+		i++;
+	}
 }

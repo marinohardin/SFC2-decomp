@@ -20,7 +20,8 @@ struct fn_00572ac3_elem;
 // Defined in unsorted/fn_00427382.cpp (0x004277ae), in unsorted/fn_0053B000.cpp (0x0053bc67) and
 // below (0x0053c444).
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::~vector();
-template<> std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_elem >::erase( iterator first, iterator last );
+template<> void std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::reserve( size_type _N );
+template<> std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_elem >::erase(iterator first, iterator last );
 template<> void std::vector< fn_0053bf12_elem >::reserve( size_type _N );
 
 template<> tAllocatedClass* tClassAllocator<tPoliticalTensionMatrix>::mAllocate();
@@ -136,6 +137,29 @@ void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src )
 {
 	new ( (void*)dst ) tPoliticalTensionMatrix::tPoliticalTensionVector(
 		*(const tPoliticalTensionMatrix::tPoliticalTensionVector*)&src );
+}
+
+namespace std
+{
+// Defined in unsorted/fn_00427382.cpp (0x00427a53).
+void _Construct( tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension *_P, const tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension& _V );
+};
+
+// The library's vector::reserve for the political tensions.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053c384
+template<> void std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
 }
 
 #include "unsorted/fn_0053bf12_elem.h"

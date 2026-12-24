@@ -22,6 +22,7 @@ public:
 	void GetList( const std::string& name, std::vector< long >* values, std::vector< std::string >* strings );
 	void GetList( const std::string& name, std::vector< float >* values, std::vector< std::string >* strings );
 	void GetValue( const std::string& name, std::string* value );
+	void GetValue( const std::string& name, float* value );
 
 private:
 	// HYPOTHESIS: member names; the types and offsets are the constructor's and destructor's.
