@@ -3,7 +3,7 @@
 //	Names from the exe's RTTI: the request (.?AVtGetNotifies@nStoredProcedureArguments@@, base
 //	nSwitch::tRequestWithResponse, vftable 0x007b1dd4, constructor 0x0055eadd, destructor
 //	0x0055eb0b) and its nested response (base nSwitch::tResponse, vftable 0x007b1dc4,
-//	constructor 0x0055ea6c, destructor 0x0055ea2c). The request is declared nowhere else, so
+//	constructor 0x0055ea61, destructor 0x0055ea2c). The request is declared nowhere else, so
 //	it is declared here with its nested class.
 //
 #if !defined( nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse_h )

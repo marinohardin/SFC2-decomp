@@ -41,7 +41,7 @@ char *tStandardTacticalSubState::vfunction4()
 	return "Standard";
 }
 
-// MATCH-ONLY: unclaimed constructor (0x004bc9d1) so the compiler emits the vtable and the deleting destructor.
+// MATCH-ONLY: unclaimed constructor (0x004bc9c7) so the compiler emits the vtable and the deleting destructor.
 tStandardTacticalSubState::tStandardTacticalSubState()
 {
 }

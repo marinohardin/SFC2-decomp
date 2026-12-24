@@ -1,5 +1,5 @@
 // Unit:      unsorted/fn_0043583D.cpp
-// Functions: 0x0043583d to 0x00435915, 8 in op/UNITS.tsv
+// Functions: 0x0043583d to 0x0043590b, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
