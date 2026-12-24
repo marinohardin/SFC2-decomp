@@ -10,14 +10,13 @@
 
 // HYPOTHESIS: an element of the array at +0x1ac, 0x60 bytes; its real name is not recovered. The
 // implicit constructor (0x0043acb4, 30 bytes) and destructor (0x0043acd2, 19 bytes) have the sizes
-// of one array construction and destruction each, and two tStrings fit. Whether the strings start
-// at +0x4 or +0x8 is not known.
+// of one array construction and destruction each, and two tStrings fit. 0x0043b0b6 sets one of the
+// strings, the value that goes with it in field_54, and its bit in field_5c.
 struct fn_0043acb4_Object
 {
     long field_00;
-    long field_04;
-    tString field_08[2];
-    long field_58;
+    tString field_04[2];
+    long field_54[2];
     long field_5c;
 };
 
@@ -61,6 +60,9 @@ public:
     fn_0043acb4_Object *fn_0043af3f(long param_1);
     fn_0043acb4_Object *fn_0043af72(long param_1);
     void fn_0043afb6(long param_1);
+    // HYPOTHESIS: a member of this class: sets a text of the id's entry (param_2) and its value; a
+    // negative index takes the first free text, unless a used one already has the value.
+    void fn_0043b0b6(long param_1, long param_2, long param_3, const tString &param_4);
     void fn_0043b14b(long param_1);
 
     std::vector<fn_0043ace5_Object *> field_b0;

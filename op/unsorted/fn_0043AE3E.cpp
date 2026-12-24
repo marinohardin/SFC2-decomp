@@ -8,6 +8,10 @@
 // The entry type the symbol table names for the folded push_back of pointer vectors (0x00534e70).
 class fn_00534461_entry;
 
+// Defined in fn_0043D000.cpp (0x0043d344).
+template<>
+tValueI<tString>::operator tString();
+
 // MATCH-ONLY: the push_back (0x00534e70) and the erase (0x00603dee) that 0x0043ae3e calls are the
 // folded ones of the pointer vectors, which the symbol table names for these element types.
 inline std::vector<fn_00534461_entry *> &fn_0043ae3e_entries(std::vector<fn_0043ace5_Object *> &v)
@@ -78,4 +82,30 @@ fn_0043acb4_Object *tCommunicationsOfficerSystem::fn_0043af72(long param_1)
         }
     }
     return entry;
+}
+
+// FUNCTION: STARFLEETOP 0x0043afb6
+void tCommunicationsOfficerSystem::fn_0043afb6(long param_1)
+{
+    field_188 = 0;
+    field_1a8 = param_1;
+    fn_0043acb4_Object *entry = fn_0043af3f(param_1);
+    if (entry)
+    {
+        field_104 = entry->field_04[0];
+        field_144 = entry->field_04[1];
+        field_188 = entry->field_5c;
+    }
+    field_184 = 0;
+    if (field_188)
+    {
+        field_184 = 1;
+        if (field_188 == 3)
+            field_184 = 2;
+        if (field_188 == 2)
+        {
+            tString text = field_144;
+            field_104 = text;
+        }
+    }
 }
