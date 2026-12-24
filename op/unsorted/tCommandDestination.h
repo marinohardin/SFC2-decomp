@@ -12,6 +12,8 @@ class tCommandDestination
 {
 public:
 	tCommandDestination(tObject_00412f08 dest, bool param_2, int param_3);
+	tCommandDestination(const tCommandDestination& other);
+	int fn_00524343();
 	char m_pad00[0x20];
 };
 

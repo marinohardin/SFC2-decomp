@@ -5,6 +5,7 @@
 
 #include <string>
 #include "unsorted/fn_0055fe12_value.h"
+#include "unsorted/fn_005f762d_object.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
 
@@ -100,6 +101,22 @@ fn_005d0e0c_tree::iterator fn_005d0e0c_tree::fn_005d0e0c(iterator first, iterato
 		m_head->left = m_head;
 		m_head->right = m_head;
 		return begin();
+	}
+}
+
+// HYPOTHESIS: the tree's recursive erase; the node's value, at +0xc, is destroyed as a pair of a
+// string and an int (0x005f762d).
+// MATCH-ONLY: fn_005f762d_object stands for that pair, whose implicit destructor VC6 would
+// otherwise expand or call in another form.
+// FUNCTION: STARFLEETOP 0x005d0f7f
+void fn_005d0e0c_tree::fn_005d0f7f(fn_005d0e0c_node* n)
+{
+	for (fn_005d0e0c_node* p = n; p != m_nil; n = p)
+	{
+		fn_005d0f7f(p->right);
+		p = p->left;
+		((fn_005f762d_object*)(n + 1))->~fn_005f762d_object();
+		::operator delete(n);
 	}
 }
 

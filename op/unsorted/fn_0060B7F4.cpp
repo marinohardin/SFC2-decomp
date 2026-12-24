@@ -5,6 +5,7 @@
 
 #include <new>
 #include "unsorted/fn_0060b5e6_Object.h"
+#include "unsorted/fn_0052aa9b_value.h"
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0060be49.
 struct fn_0060be49_elem
@@ -19,6 +20,8 @@ void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V);
 struct fn_0060b887_node
 {
 	fn_0060b887_node* m_left;
+	fn_0060b887_node* m_parent;
+	fn_0060b887_node* m_right;
 };
 
 struct fn_0060b887_iterator
@@ -32,6 +35,7 @@ class fn_0060b887_tree
 {
 public:
 	~fn_0060b887_tree();
+	void fn_0060bca0(fn_0060b887_node* n);
 	fn_0060b887_iterator fn_0060b926(fn_0060b887_iterator first, fn_0060b887_iterator last);
 	fn_0060b887_iterator begin() { return fn_0060b887_iterator(m_head->m_left); }
 	fn_0060b887_iterator end() { return fn_0060b887_iterator(m_head); }
@@ -65,6 +69,21 @@ fn_0060b5e6_Object::~fn_0060b5e6_Object()
 {
 	if (field_0)
 		delete reinterpret_cast<fn_0060b661_object*>(field_4);
+}
+
+// HYPOTHESIS: that tree's recursive erase; the node's value, at +0xc, is destroyed as an
+// nChat::tChannelSeed (0x005c8c2f).
+// MATCH-ONLY: fn_0052aa9b_value stands for that class, as in unsorted/fn_0052A000.cpp.
+// FUNCTION: STARFLEETOP 0x0060bca0
+void fn_0060b887_tree::fn_0060bca0(fn_0060b887_node* n)
+{
+	for (fn_0060b887_node* p = n; p != m_nil; n = p)
+	{
+		fn_0060bca0(p->m_right);
+		p = p->m_left;
+		((fn_0052aa9b_value*)(n + 1))->~fn_0052aa9b_value();
+		::operator delete(n);
+	}
 }
 
 // HYPOTHESIS: the unique-key tree's _Insert, as 0x005d0fb7 and 0x005fb867, for a 4-byte key; the

@@ -32,8 +32,8 @@ tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector( const
 }
 
 // 0x0042743e is tPoliticalTensionVector's implicit destructor: the original declares none, and
-// the compiler-generated one stores no vtable. It has no source line of its own, so it is not
-// written here.
+// the compiler-generated one stores no vtable. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x0042743e ??1tPoliticalTensionVector@tPoliticalTensionMatrix@@UAE@XZ
 //
 //
 //

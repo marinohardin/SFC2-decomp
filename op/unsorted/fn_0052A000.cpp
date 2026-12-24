@@ -250,13 +250,13 @@ struct fn_0052aa9b_node
 	fn_0052aa9b_node*	right;
 };
 
-// MATCH-ONLY: a stand-in for nChat::tChannelSeed's implicit destructor (0x005c8c2f), which this unit
-// would otherwise inline or emit in another form than the original's.
-class fn_0052aa9b_value
-{
-public:
-	~fn_0052aa9b_value();
-};
+#include "unsorted/fn_0052aa9b_value.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052aa9b
 template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X )

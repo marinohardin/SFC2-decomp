@@ -49,6 +49,32 @@ struct fn_005c72c4_tree
 	_Pairib fn_005c72c4(const fn_00715c00_key &_V);
 };
 
+#include "unsorted/nSwitch__tUniqueName.h"
+
+// HYPOTHESIS: the member at +0x30, by its destructor's address only.
+class fn_005c6e0f_object
+{
+public:
+	~fn_005c6e0f_object();
+};
+
+// HYPOTHESIS: a tUniqueName that adds one member with a destructor.
+class fn_005c7214_object : public nSwitch::tUniqueName
+{
+public:
+	fn_005c6e0f_object field_30;
+};
+
+// The implicit destructor: the original's stores no vtable.
+// FUNCTION: STARFLEETOP 0x005c7214 ??1fn_005c7214_object@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the
+// original.
+void fn_emit_005c7214(fn_005c7214_object* p)
+{
+	p->fn_005c7214_object::~fn_005c7214_object();
+}
+
 // FUNCTION: STARFLEETOP 0x005c72c4
 fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_V)
 {

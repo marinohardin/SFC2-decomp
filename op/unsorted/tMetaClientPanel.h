@@ -23,6 +23,8 @@ class tMetaClientPanel : public tRelay
 public:
 	tMetaClientPanel();								// STARFLEETOP 0x0060757e
 	virtual ~tMetaClientPanel();					// STARFLEETOP 0x006075e2
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tMetaClientPanel* scalar_deleting_destructor( unsigned char flags );
 
 	// Slot 3 is 0x005eff00, a body the linker shares with tMissionRelayC.
 	virtual bool	fn_slot3( void );
