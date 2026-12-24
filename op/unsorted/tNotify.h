@@ -31,13 +31,14 @@ public:
 	// reads the byte at +0x4c, 0x00547a24 returns the address of +0x54, 0x00547a28 reads the
 	// word at +0x84), if they are this class's; the size by the query 0x0056fefb, which steps
 	// back one element of a vector of them. The destructor 0x00547687 destroys a
-	// nSwitch::tUniqueName at +0x54, which runs to the end of the object (size 0x34).
+	// nSwitch::tUniqueName at +0x54, of 0x30 bytes.
 	// StreamOut (0x00547712) writes +0x48 and +0x50 as int32u, +0x4c as a byte, +0x54 as a
 	// stream object and the word at +0x84 as int32u.
 	int32u	field_48;
 	int8u	field_4c;
 	int32u	field_50;
 	nSwitch::tUniqueName	field_54;
+	int32u	field_84;
 };
 
 typedef char tNotify_size_is_0x88[sizeof(tNotify) == 0x88 ? 1 : -1];

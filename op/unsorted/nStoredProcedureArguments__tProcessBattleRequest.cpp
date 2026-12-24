@@ -7,22 +7,22 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/tHexPoint.h"
+#include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"
+// The classes are in unsorted/nStoredProcedureArguments__tProcessBattleRequest.h; empty lines keep the line numbers.
 
-// One line, so tools/manifest.py qualifies the class with its namespace.
-namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tProcessBattleRequest();
-		virtual ~tProcessBattleRequest();
 
-	protected:
-		// HYPOTHESIS: a map position, from the tHexPoint destroyed at +0x18.
-		tHexPoint field_18;
-	};
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054e782
 nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequest()

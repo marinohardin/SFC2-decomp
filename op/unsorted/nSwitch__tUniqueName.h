@@ -2,10 +2,9 @@
 //
 //	Name from the exe's RTTI (.?AVtUniqueName@nSwitch@@), a tStreamable. The constructor is
 //	0x00714da0 (no argument; it precedes the scalar deleting destructor 0x00714f10).
-//	HYPOTHESIS: size 0x34, from the request that holds one at +0x18 in the map initialize
-//	procedure's stack frame. The constructor builds 0x30 bytes at +0x7c of nSwitch::tDataHandler,
-//	whose next member is at +0xac, and at +0x54 of tNotify, whose word at +0x84 0x00547a28 reads,
-//	so the class is probably 0x30 bytes and that request has a word of its own after it.
+//	Size 0x30: nSwitch::tUniqueNameReplaced streams one at +0xc and a tAddress at +0x3c
+//	(0x0072ea70), nSwitch::tDataHandler builds one at +0x7c before its member at +0xac, and
+//	tNotify holds one at +0x54 before its word at +0x84.
 //
 #if !defined( nSwitch__tUniqueName_h )
 #define nSwitch__tUniqueName_h
@@ -28,11 +27,11 @@ namespace nSwitch
 
 	protected:
 		// HYPOTHESIS: members not recovered.
-		int8u field_0c[0x28];
+		int8u field_0c[0x24];
 	};
 
 };
 
-typedef char nSwitch_tUniqueName_size_is_0x34[ sizeof( nSwitch::tUniqueName ) == 0x34 ? 1 : -1 ];
+typedef char nSwitch_tUniqueName_size_is_0x30[ sizeof( nSwitch::tUniqueName ) == 0x30 ? 1 : -1 ];
 
 #endif

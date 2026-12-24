@@ -43,10 +43,10 @@ public:
 	// The destructor destroys a std::string at +0x34 and calls ~tUniqueName on +0x44. Slot 4 logs
 	// field_44.
 	// HYPOTHESIS: slot 3 and slot 4 use a pointer at +0x74 (an nSwitch::tDataHandler, whose slot 0
-	// takes a pointer to a bool). It lies inside field_44 as long as tUniqueName is declared 0x34
-	// bytes, which its header doubts.
+	// takes a pointer to a bool).
 	std::string				field_34;
 	nSwitch::tUniqueName	field_44;
+	void*					field_74;
 };
 
 typedef char tServerWatchdog_size_is_0x78[sizeof(tServerWatchdog) == 0x78 ? 1 : -1];

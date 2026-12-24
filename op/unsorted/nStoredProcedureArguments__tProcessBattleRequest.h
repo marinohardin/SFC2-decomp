@@ -1,0 +1,48 @@
+//	nStoredProcedureArguments__tProcessBattleRequest.h
+//
+//	Names from the exe's RTTI: the request and its response.
+//
+#if !defined( nStoredProcedureArguments__tProcessBattleRequest_h )
+#define nStoredProcedureArguments__tProcessBattleRequest_h
+
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tHexPoint.h"
+
+// One line, so tools/manifest.py qualifies the class with its namespace.
+namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwitch::tRequestWithResponse
+	{
+	public:
+		class tProcessBattleRequestResponse;
+
+		tProcessBattleRequest();
+		virtual ~tProcessBattleRequest();
+
+	protected:
+		// HYPOTHESIS: a map position, from the tHexPoint destroyed at +0x18.
+		tHexPoint field_18;
+	};
+
+}
+
+// HYPOTHESIS: 0x2c, the end of the last member; no allocation confirms it.
+typedef char nStoredProcedureArguments_tProcessBattleRequest_size_is_0x2c[ sizeof( nStoredProcedureArguments::tProcessBattleRequest ) == 0x2c ? 1 : -1 ];
+
+// Vftable 0x007b3888. The callbacks 0x0059d9a9 and 0x005aeb78 build one on the stack inline and
+// destroy it through the base's destructor. The stream functions are shared with the response of
+// tKillPreparedMission (0x0055f7f5, 0x0055f801).
+namespace nStoredProcedureArguments { class tProcessBattleRequest::tProcessBattleRequestResponse : public nSwitch::tResponse
+	{
+	public:
+		// HYPOTHESIS: inline, passing 0 to the base.
+		tProcessBattleRequestResponse() : nSwitch::tResponse( 0 ) {}
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
+	};
+
+}
+
+// HYPOTHESIS: 0x10, the base's size: no member of its own is known.
+typedef char nStoredProcedureArguments_tProcessBattleRequest_tProcessBattleRequestResponse_size_is_0x10[ sizeof( nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequestResponse ) == 0x10 ? 1 : -1 ];
+
+#endif

@@ -44,6 +44,7 @@ namespace nStoredProcedureArguments
 
 	protected:
 		nSwitch::tUniqueName field_18;
+		int32 field_48;	// HYPOTHESIS: the constructor's last argument.
 	};
 
 };
