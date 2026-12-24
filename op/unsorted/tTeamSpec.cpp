@@ -3,24 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/tStrength.h"
-
-#include <string>
-
-// HYPOTHESIS: only the members the destructor destroys are known; the gaps between them hold
-// data with no destructor. The 18 strings' destructor is folded with others of the same code.
-class tTeamSpec
-{
-public:
-	virtual ~tTeamSpec(); // 0x00529c13
-
-	std::string field_0x4;
-	char field_0x14[0x14];
-	tStrength field_0x28;
-	char field_0x4c[0x8];
-	std::string field_0x54;
-	std::string field_0x64[18];
-};
+#include "unsorted/tTeamSpec.h"
 
 // FUNCTION: STARFLEETOP 0x00529b9e ??0tStrength@@QAE@ABV0@@Z
 

@@ -28,7 +28,8 @@ public:
 	char	pad28[0x2c - 0x28];
 };
 
-// Defined in unsorted/fn_0052A000.cpp; declared here so that it stays a call.
+// Defined in unsorted/fn_0052A000.cpp; declared here so that they stay calls.
 template<> std::vector<fn_0052a343_elem>::~vector();
+template<> std::vector<fn_0052a343_elem> & std::vector<fn_0052a343_elem>::operator=( const std::vector<fn_0052a343_elem> & _X );
 
 #endif

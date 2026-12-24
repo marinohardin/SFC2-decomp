@@ -19,140 +19,22 @@
 
 
 
-// HYPOTHESIS: a tree's copy of a subtree (the library's _Copy) for an 8-byte value; the tree's
-// types are not known. The nil node is at +0x8.
-struct fn_0052a966_value
-{
-	int	first;
-	int	second;
-};
-
-struct fn_0052a966_node
-{
-	fn_0052a966_node*	left;
-	fn_0052a966_node*	parent;
-	fn_0052a966_node*	right;
-	fn_0052a966_value	value;
-	char	color;
-	char	isnil;
-};
-
-class fn_0052a966_tree
-{
-public:
-	fn_0052a966_node* fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent );
-	void fn_0052a5e8( const fn_0052a966_tree& other );
-	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
-	static fn_0052a966_node* _Min( fn_0052a966_node* p ) { while( !p->left->isnil ) p = p->left; return p; }
-	static fn_0052a966_node* _Max( fn_0052a966_node* p ) { while( !p->right->isnil ) p = p->right; return p; }
-	fn_0052a966_node*& _Root() const { return m_head->parent; }
-	fn_0052a966_node*& _Lmost() const { return m_head->left; }
-	fn_0052a966_node*& _Rmost() const { return m_head->right; }
-
-	char	m_00[4];
-	fn_0052a966_node*	m_head;
-	fn_0052a966_node*	m_nil;
-	char	m_0c[4];
-	int	m_size;
-};
-
-// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
-// known, only the node's size and the offsets of the value, the colour and the nil flag.
-struct fn_0052aa1a_Node
-{
-	fn_0052aa1a_Node* m00_left;
-	fn_0052aa1a_Node* m04_parent;
-	fn_0052aa1a_Node* m08_right;
-	char m0c_value[0x14];
-	char m20_color;
-	char m21_isnil;
-};
-
-class fn_0052aa1a_Tree
-{
-public:
-	fn_0052aa1a_Node* fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent);
-
-	char m00_pad[0x8];
-	fn_0052aa1a_Node* m08_head;
-};
-
-// HYPOTHESIS: the tree whose copy of another's nodes calls 0x0052aa1a; laid out as 0x0052a5e8's.
-class fn_0052a6be_tree
-{
-public:
-	void fn_0052a6be( const fn_0052a6be_tree& other );
-	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
-	static fn_0052aa1a_Node* _Min( fn_0052aa1a_Node* p ) { while( !p->m00_left->m21_isnil ) p = p->m00_left; return p; }
-	static fn_0052aa1a_Node* _Max( fn_0052aa1a_Node* p ) { while( !p->m08_right->m21_isnil ) p = p->m08_right; return p; }
-	fn_0052aa1a_Node*& _Root() const { return m_head->m04_parent; }
-	fn_0052aa1a_Node*& _Lmost() const { return m_head->m00_left; }
-	fn_0052aa1a_Node*& _Rmost() const { return m_head->m08_right; }
-
-	char	m_00[4];
-	fn_0052aa1a_Node*	m_head;
-	fn_0052aa1a_Node*	m_nil;
-	char	m_0c[4];
-	int	m_size;
-};
-
-#include "unsorted/fn_00424ea9_map.h"
-#include "unsorted/fn_005fb14e_tree.h"
-
-// MATCH-ONLY: opens the string map's protected _Init (0x0055fd14) to the copy below.
-struct fn_0052a11f_access : fn_0055dd78_tree
-{
-	void fn_Init() { _Init(); }
-};
-
-// HYPOTHESIS: two trees one after the other, as tObject_00529e0f's two sets; the library's copy
-// constructors written out, since their callees are claimed under other classes.
-struct fn_0052a11f_first
-{
-	fn_0052a11f_first( const fn_0052a11f_first& other )
-		: fAllocator( other.fAllocator ), fCompare( other.fCompare ), fMulti( other.fMulti )
-	{
-		((fn_0042511e_tree*)this)->fn_0042511e();
-		((fn_0052a966_tree*)this)->fn_0052a5e8( *(const fn_0052a966_tree*)&other );
-	}
-	~fn_0052a11f_first() { ((fn_00424ea9_map*)this)->fn_00424ea9(); }
-
-	std::allocator<int>	fAllocator;
-	std::less<int>	fCompare;
-	char	fPad[0xa];
-	bool	fMulti;
-	int	fSize;
-};
-
-struct fn_0052a11f_second
-{
-	fn_0052a11f_second( const fn_0052a11f_second& other )
-		: fAllocator( other.fAllocator ), fCompare( other.fCompare ), fMulti( other.fMulti )
-	{
-		((fn_0052a11f_access*)this)->fn_Init();
-		((fn_0052a6be_tree*)this)->fn_0052a6be( *(const fn_0052a6be_tree*)&other );
-	}
-
-	std::allocator<int>	fAllocator;
-	std::less<int>	fCompare;
-	char	fPad[0xa];
-	bool	fMulti;
-	int	fSize;
-};
-
-class fn_0052a11f_object
-{
-public:
-	fn_0052a11f_object( const fn_0052a11f_object& other );
-
-	fn_0052a11f_first	m_00;
-	fn_0052a11f_second	m_14;
-};
+#include "unsorted/fn_0052a11f_object.h"
+#include "unsorted/tTeamSpec.h"
 
 // FUNCTION: STARFLEETOP 0x0052a11f
 fn_0052a11f_object::fn_0052a11f_object( const fn_0052a11f_object& other )
 	: m_00( other.m_00 ), m_14( other.m_14 )
 {
+}
+
+// The compiler's own copy constructor.
+// FUNCTION: STARFLEETOP 0x0052a18f ??0tTeamSpec@@QAE@ABV0@@Z
+
+// MATCH-ONLY: never called; it makes the compiler emit tTeamSpec's copy constructor (0x0052a18f).
+void fn_0052a18f_emit( const tTeamSpec& other )
+{
+	tTeamSpec copy( other );
 }
 
 // FUNCTION: STARFLEETOP 0x0052a2a7
@@ -309,20 +191,20 @@ struct fn_0052a93d_elem
 	int	field_00[3];
 };
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052a550_owner
-{
-public:
-	int fn_0052a550(int a1, int a2);
-	int fn_0052a93d(int, int);
-	int fn_0052a720(int, int, int);
-	// MATCH-ONLY: the library vector's inline end(), which loads the end before the push.
-	int end() const { return m_8; }
+#include "unsorted/fn_0052a550_owner.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-	char	pad00[0x4];
-	int	m_4;
-	int	m_8;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052a550
 int fn_0052a550_owner::fn_0052a550(int a1, int a2)

@@ -25,13 +25,13 @@ public:
 	int	m_44;
 	int	m_48;
 	tMetaLocationSpec	m_4c;
-	char	m_64[0x88 - 0x64];
+	int	m_64[9];
 	int	m_88;
 	std::vector<fn_0052a343_elem>	m_8c;
 	tObject_00529e0f	m_9c;
-	std::vector<fn_0052a343_elem>	m_c4;
+	fn_005717f7_vector	m_c4;
 	int	m_d4;
-	fn_00529e49_item	*m_d8[20];
+	tTeamSpec	*m_d8[20];
 	int	m_128;
 	int	m_12c;
 };

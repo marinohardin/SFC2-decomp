@@ -10,16 +10,11 @@
 #include "unsorted/tMetaLocationSpec.h"
 #include "unsorted/fn_0052a343_elem.h"
 #include "unsorted/tObject_00529e0f.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/tTeamSpec.h"
 
 // HYPOTHESIS: the class's name is unknown. tSecurityPanel's 0x0048d2b4 builds one on its stack
 // (0x130 bytes), hands it to 0x0052ce47, which passes it on to 0x00531306, and destroys it.
-// HYPOTHESIS: an object the record owns and deletes; only its virtual destructor is known.
-class fn_00529e49_item
-{
-public:
-	virtual ~fn_00529e49_item();
-};
-
 class fn_00529e49_owner
 {
 public:
@@ -36,14 +31,25 @@ public:
 	int	m_44;
 	int	m_48;
 	tMetaLocationSpec	m_4c;
-	char	m_64[0x88 - 0x64];	// not set by the constructor
+	// HYPOTHESIS: words the constructor does not set and 0x00529f6c copies one by one.
+	int	m_64;
+	int	m_68;
+	int	m_6c;
+	int	m_70;
+	int	m_74;
+	int	m_78;
+	int	m_7c;
+	int	m_80;
+	int	m_84;
 	int	m_88;
-	// HYPOTHESIS: the element types of the two vectors are not proven.
+	// HYPOTHESIS: the element type is not proven.
 	std::vector<fn_0052a343_elem>	m_8c;
 	tObject_00529e0f	m_9c;
-	std::vector<fn_0052a343_elem>	m_c4;
+	// HYPOTHESIS: a vector of plain 0xc-byte elements (0x0052a93d erases them); its destructor is
+	// the folded 0x00571a7a, so it is declared as that claim's type.
+	fn_005717f7_vector	m_c4;
 	int	m_d4;	// HYPOTHESIS: flags; 0x0048d2b4 tests 0x10
-	fn_00529e49_item	*m_d8[20];
+	tTeamSpec	*m_d8[20];
 	int	m_128;	// HYPOTHESIS: the number of items
 	int	m_12c;
 };

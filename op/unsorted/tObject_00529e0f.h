@@ -15,12 +15,17 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::~_Tree();
 template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X );
 
+class fn_0052a11f_object;
+
 // HYPOTHESIS: two sets, one after the other; the class is not known.
 class tObject_00529e0f
 {
 public:
 	tObject_00529e0f();	// 0x00531932
 	~tObject_00529e0f();
+	// HYPOTHESIS: the assignment, by value; the argument has the type the claim of the copy
+	// constructor 0x0052a11f carries, and the return type is not known.
+	void fn_005320b3( fn_0052a11f_object other );
 
 	std::set<fn_0052a2d3_elem> m_00;
 	std::set<fn_0052a30b_elem> m_14;
