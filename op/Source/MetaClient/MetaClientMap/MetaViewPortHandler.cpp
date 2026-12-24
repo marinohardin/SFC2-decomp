@@ -815,7 +815,107 @@ void tMetaClientMapPanel::fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, i
 	}
 }
 
-#line 819 "MetaViewPortHandler.cpp"
+#include "unsorted/fn_005e89fd_layout.h"
+long __fastcall fn_005c7fb7( class tCurrentTime* param_1 );
+int fn_005e4a3c();
+int fn_005e4a4d();
+
+// HYPOTHESIS: the hex under a point of the screen, or (-1, -1): x is the address of the point, y is
+// not used and arg is the address of a hex that receives the one found, or 0.
+// FUNCTION: STARFLEETOP 0x005e7925
+tHexPoint tMetaClientMapPanel::fn_005e7925( long x, long y, int arg )
+{
+	tOptex::tGuard guard( &field_dc );
+	tHexPoint result;
+	const tPoint* point = (const tPoint*) x;
+
+	// MATCH-ONLY: the original loads the queue into ecx for these two calls; both are claimed as free
+	// functions, which ignore it.
+	union tOrigin
+	{
+		int (*plain)();
+		int (tMetaClientMapQueue::*member)();
+	};
+	tOrigin left;
+	tOrigin top;
+	left.plain = fn_005e4a3c;
+	top.plain = fn_005e4a4d;
+	if( point->x < ( field_fc.*left.member )() || point->y < ( field_fc.*top.member )()
+		|| point->x > ( field_fc.*left.member )() + 521 || point->y > ( field_fc.*top.member )() + 341 )
+		return result;
+
+	// MATCH-ONLY: the casts reach the layout's folded getters under the symbols the table has.
+	tMetaClientMapQueue* layout = (tMetaClientMapQueue*) &field_fc.field_24;
+	int height = ::fn_005e8efa( layout );
+	int width = layout->fn_005e8efe();
+	int half = layout->fn_0055f269();
+	int side = ( (const tHexPoint*) layout )->fn_005e8f21();
+	int columns = fn_005e5dde();
+	int rows = fn_005e5e01();
+	tHexPoint corner( field_fc.fn_0058c2e1() );
+	tPoint cell;
+	cell.x = corner.fn_0055f269() * width + point->x - fn_005c7fb7( (tCurrentTime*) layout );
+	cell.y = corner.fn_005e8f21() * height + point->y - ( (fn_005e89fd_layout*) layout )->fn_005e8f29();
+	if( cell.x < 0 || cell.y < 0 || cell.x > columns * width + side * 2 || cell.y > rows * height + half )
+		return result;
+
+	result.fn_005b6b75( ( cell.x - side ) / width );
+	bool odd = ( result.fn_0055f269() & 1 ) != 0;
+	if( odd )
+		cell.y -= half;
+	if( cell.y >= 0 && cell.y <= rows * height )
+	{
+		result.fn_005b6b81( cell.y / height );
+		int dx = cell.x - result.fn_0055f269() * width;
+		int dy = cell.y - result.fn_005e8f21() * height;
+		int edge = side * 2;
+		float slope = (float) half / (float) edge;
+		if( dx < edge )
+		{
+			if( dy < half - dx * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() - 1 );
+				if( !odd )
+					result.fn_005b6b81( result.fn_005e8f21() - 1 );
+			}
+			else if( dy > half + dx * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() - 1 );
+				if( odd )
+					result.fn_005b6b81( result.fn_005e8f21() + 1 );
+			}
+		}
+		else if( dx > edge * 3 )
+		{
+			if( dy < half + ( dx - edge * 4 ) * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() + 1 );
+				if( !odd )
+					result.fn_005b6b81( result.fn_005e8f21() - 1 );
+			}
+			else if( dy > half - ( dx - edge * 4 ) * slope )
+			{
+				result.fn_005b6b75( result.fn_0055f269() + 1 );
+				if( odd )
+					result.fn_005b6b81( result.fn_005e8f21() + 1 );
+			}
+		}
+
+		if( arg != 0 )
+		{
+			tSingleAccessWrapper< std::vector< tMetaMapNormalHex > >::iPtr hexes = field_144.Lock();
+			int index = result.fn_005e8f21() * field_190 + result.fn_0055f269();
+			if( index > -1 && index < ( *hexes ).size() )
+				( (tMetaMapNormalHex*) arg )->fn_005e7cf6( *(const tMetaMapNormalHex*) ( (fn_005e8fd2_vector*) &*hexes )->fn_005e8fd2( index ) );
+			hexes.Done();
+		}
+	}
+	else
+		result.fn_005b6b62( -1, -1 );
+	return result;
+}
+
+#line 919 "MetaViewPortHandler.cpp"
 // HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
 // which the class's two shorts do not give in an implicit one.
 // FUNCTION: STARFLEETOP 0x005e7d1d
