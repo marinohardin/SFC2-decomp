@@ -32,8 +32,8 @@ public:
 	// vtable 0x007982bc: slots 1 and 2 override tStreamable's pure stream functions.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;	// slot 1, 0x00451fce
 	virtual void StreamIn( nDataStore::tInput& input );			// slot 2, 0x00452202
-	// HYPOTHESIS: slot 3 (0x00452381); its signature is not known.
-	virtual void vfunction4();									// slot 3
+	// Returns in al whether the counts are in range and any of them is not zero.
+	virtual bool vfunction4();								// slot 3
 
 	void fn_004525bb();
 	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor

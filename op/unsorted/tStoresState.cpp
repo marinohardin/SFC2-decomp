@@ -122,3 +122,37 @@ void tStoresState::StreamIn( nDataStore::tInput& input )
 		input >> m18c[i] >> m1cc[i];
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00452381
+bool tStoresState::vfunction4()
+{
+	long total = mf0 + mf1 + mf2 + mf3 + mf4 + mf5 + mf6 + mf7 + mf8 + mf9 + mfa + mfb;
+
+	if( mf1 < mf2 || mf1 < mf0
+		|| mf4 < mf5 || mf4 < mf3
+		|| mf7 < mf8 || mf7 < mf6
+		|| mfa < mfb || mfa < mf9 )
+	{
+		return false;
+	}
+
+	if( mf1 < 0 || mf1 > 1000 || mf2 < 0 || mf2 > 1000 || mf0 < 0 || mf0 > 1000
+		|| mf4 < 0 || mf4 > 1000 || mf5 < 0 || mf5 > 1000 || mf3 < 0 || mf3 > 1000
+		|| mf7 < 0 || mf7 > 1000 || mf8 < 0 || mf8 > 1000 || mf6 < 0 || mf6 > 1000
+		|| mfa < 0 || mfa > 1000 || mfb < 0 || mfb > 1000 || mf9 < 0 || mf9 > 1000 )
+	{
+		return false;
+	}
+
+	for( long i = 0; i < 3; i++ )
+	{
+		if( m10c[i] < m10f[i] || m10c[i] < m112[i] )
+		{
+			return false;
+		}
+
+		total += m10c[i] + m10f[i] + m112[i];
+	}
+
+	return total != 0;
+}
