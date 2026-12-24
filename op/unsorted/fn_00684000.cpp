@@ -34,3 +34,21 @@ void fn_00684500_Tree::fn_00684500(fn_00684500_Node* node)
         operator delete(node);
     }
 }
+
+// HYPOTHESIS: the class is unknown; it holds a std::pair<const tString, int> at +0.
+class fn_006848e0_object
+{
+public:
+	std::pair<const tString, int> value;
+	fn_006848e0_object *fn_006848e0( unsigned char flags );
+};
+
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
+// FUNCTION: STARFLEETOP 0x006848e0
+fn_006848e0_object *fn_006848e0_object::fn_006848e0( unsigned char flags )
+{
+	value.~pair();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
+}

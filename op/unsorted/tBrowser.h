@@ -15,6 +15,8 @@ class tBrowser : public tVisObject
 public:
 	tBrowser();	// 0x0068af90
 	virtual ~tBrowser();	// 0x0068b050
+	// MATCH-ONLY: the deleting destructor, written out in its unit.
+	tBrowser *scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction24( const tString &s );	// 0x004c5744: assigns the string to field_68
 
 	unsigned char field_64[ 0x68 - 0x64 ];
