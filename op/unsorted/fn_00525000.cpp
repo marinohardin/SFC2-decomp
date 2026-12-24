@@ -415,6 +415,39 @@ void fn_005253d7_owner::fn_005253d7(int a1, int a2)
 	m_2c = a2;
 }
 
+int* __stdcall fn_00525bac(int* a, int* b);
+int* __stdcall fn_00525c0b(int* a, int* b);
+
+// HYPOTHESIS: the element of the list 0x00525b71 inserts into; 0x1c bytes copied as plain dwords.
+// The members are not recovered.
+struct fn_00525b71_elem
+{
+	int field_00[7];
+};
+
+// HYPOTHESIS: as above, for the list of 0x00525bd0; 0x18 bytes.
+struct fn_00525bd0_elem
+{
+	int field_00[6];
+};
+
+// MATCH-ONLY: the library's single-element insert, the header's body written out as a
+// specialization so that it has source lines in this unit and calls 0x00525bac by its name.
+// FUNCTION: STARFLEETOP 0x00525b71
+template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::insert( iterator _P, const fn_00525b71_elem& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Acc::_Prev( _S ) = (_Nodeptr)fn_00525bac( (int*)_S, (int*)_Acc::_Prev( _S ) );
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+std::list<fn_00525b71_elem>::iterator (std::list<fn_00525b71_elem>::*g_fn_00525b71)( std::list<fn_00525b71_elem>::iterator, const fn_00525b71_elem& ) = &std::list<fn_00525b71_elem>::insert;
+
 // HYPOTHESIS: a list-node allocator (both links default to the node itself); the rest of the
 // 0x24-byte node is left unset. Pointer-sized words stand in for the node type.
 // FUNCTION: STARFLEETOP 0x00525bac
@@ -425,6 +458,22 @@ int* __stdcall fn_00525bac(int* a, int* b)
 	node[1] = (int)(b ? b : node);
 	return node;
 }
+
+// MATCH-ONLY: as 0x00525b71; it calls 0x00525c0b.
+// FUNCTION: STARFLEETOP 0x00525bd0
+template<> std::list<fn_00525bd0_elem>::iterator std::list<fn_00525bd0_elem>::insert( iterator _P, const fn_00525bd0_elem& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Acc::_Prev( _S ) = (_Nodeptr)fn_00525c0b( (int*)_S, (int*)_Acc::_Prev( _S ) );
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+std::list<fn_00525bd0_elem>::iterator (std::list<fn_00525bd0_elem>::*g_fn_00525bd0)( std::list<fn_00525bd0_elem>::iterator, const fn_00525bd0_elem& ) = &std::list<fn_00525bd0_elem>::insert;
 
 // HYPOTHESIS: as 0x00525bac, for a 0x20-byte node.
 // FUNCTION: STARFLEETOP 0x00525c0b
