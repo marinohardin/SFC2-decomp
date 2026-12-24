@@ -54,32 +54,32 @@ public:
 	virtual void vfunction1();
 };
 
-// HYPOTHESIS: the object at 0x0084b47c.
-class fn_0084b47c_object
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual bool vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10(int aKind);
-	virtual void vfunction11(int aKind);
-	virtual void vfunction12();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void vfunction15();
-	virtual void vfunction16();
-	virtual void vfunction17();
-	virtual void vfunction18();
-	virtual void vfunction19(int a);
-	virtual void vfunction20(double a, int b);
-};
+// The class of the object at 0x0084b47c is in unsorted/fn_0084b47c_object.h; empty lines keep the
+// line numbers.
+#include "unsorted/fn_0084b47c_object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the view the result of 0x0046aa46 points at; slot 16 sets a rectangle.
 class fn_0046aa46_view

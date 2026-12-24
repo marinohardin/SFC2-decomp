@@ -30,11 +30,9 @@ class tArea7Schematic : public tSchematicPanel
 public:
 	tArea7Schematic( long param_1 );
 	virtual ~tArea7Schematic();
-	virtual void vfunction2( int *param_1 );
+	virtual void vfunction2( c_0046aa10_message *msg );
 	virtual void vfunction3();
 
-	// HYPOTHESIS: what the shadow ship's slot 6 returned at the last refresh.
-	long m_15c;
 	double m_160;	// HYPOTHESIS: the time of the next update
 };
 typedef char tArea7Schematic_size_is_0x168[ sizeof( tArea7Schematic ) == 0x168 ? 1 : -1 ];
@@ -42,8 +40,8 @@ typedef char tArea7Schematic_size_is_0x168[ sizeof( tArea7Schematic ) == 0x168 ?
 // FUNCTION: STARFLEETOP 0x004a65a7
 tArea7Schematic::tArea7Schematic( long param_1 ) : m_160( 0.0 )
 {
-	m_p118 = fn_004a6fd8( 1 );
-	m_p118->vfunction8();
+	m_118 = fn_004a6fd8( 1 );
+	m_118->vfunction8();
 	m_psz14 = g_0084fc74;
 	m_15c = 0;
 	m_psz18 = g_0084fc78;
@@ -52,7 +50,7 @@ tArea7Schematic::tArea7Schematic( long param_1 ) : m_160( 0.0 )
 	m_psz5c = 0;
 	m_10 = param_1;
 	fn_004d3592( (long) &m_11c, (long) g_0084fc74 );
-	m_11c.fn_00671880( m_p118 );
+	m_11c.fn_00671880( m_118 );
 	vfunction4();
 }
 
@@ -79,8 +77,8 @@ void tArea7Schematic::vfunction3()
 
 	if (g_008e1060.mGetPlayersControledEntity())
 	{
-		m_p118->vfunction12();
-		if (m_p118->vfunction4() != m_04 || m_p118->vfunction5() != m_08 || m_15c != m_p118->vfunction7())
+		m_118->vfunction12();
+		if (m_118->vfunction4() != m_04 || m_118->vfunction5() != m_08 || m_15c != m_118->vfunction7())
 			vfunction7();
 	}
 }

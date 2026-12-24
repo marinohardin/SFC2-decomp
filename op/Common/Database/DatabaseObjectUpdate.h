@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "Common/DataStore/DataStoreBuffer.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 
@@ -43,9 +44,11 @@ public:
 
 protected:
 //Fields
-	// HYPOTHESIS: the object is 0x38 bytes (0x0056dfad holds one in a 0x38-byte frame slot);
-	// its fields are not known.
-	char fPad_0c[0x38 - 0x0c];
+	// HYPOTHESIS: the types come from the copy constructor (0x0054d61d), which stores the
+	// vftables of tID and tBuffer; the original names are not known.
+	tID field_0c;
+	int32u field_1c;
+	nDataStore::tBuffer field_20;
 };
 
 };

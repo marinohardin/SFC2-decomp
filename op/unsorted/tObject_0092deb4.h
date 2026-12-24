@@ -55,7 +55,7 @@ public:
 	// HYPOTHESIS: returns an int that tPhaserXBank's 0x004e5958 tests for zero.
 	virtual int vfunction27();
 	virtual void vfunction28();
-	virtual void vfunction29();
+	virtual bool vfunction29();	// HYPOTHESIS: returns a flag (0x0047b31b tests al)
 	virtual void vfunction30();
 	virtual void vfunction31();
 	virtual void vfunction32(int a);
@@ -139,7 +139,7 @@ public:
 	virtual void vfunction102();
 	virtual void vfunction103();
 	virtual void vfunction104();
-	virtual void vfunction105();
+	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result
 	// HYPOTHESIS: 0x0060c1c7 passes the sum of two prestige values.
 	virtual void vfunction106(int n);
 	virtual void vfunction107();

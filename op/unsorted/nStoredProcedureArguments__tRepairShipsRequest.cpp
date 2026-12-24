@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/RepairShipsRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 namespace nStoredProcedureArguments
 {
@@ -17,6 +18,23 @@ tRepairShipsRequest* tRepairShipsRequest::scalar_deleting_destructor( unsigned c
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x005594c9
+tRepairShipsRequest::tRepairShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const std::vector<nDatabase::tID>& param_4 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	  m_18( param_3 ),
+	  m_28( param_4 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0055956e
+tRepairShipsRequest::tRepairShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const std::vector<nDatabase::tID>& param_4, const std::map< std::string, double >& param_5 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	  m_18( param_3 ),
+	  m_28( param_4 ),
+	  m_38( param_5 )
+{
 }
 
 }

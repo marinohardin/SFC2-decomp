@@ -79,6 +79,9 @@ public:
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
 	void fn_004804c5( tPlayingTeamInfo *team, int index );
 	void fn_00480677( class C_0060e11e *param_1 );
+	// HYPOTHESIS: a method of this class, by its place between 0x00480677 and 0x00480ba3; the body
+	// does not use the object.
+	void fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 );
 
 	// HYPOTHESIS: 0x0c is the first word after tGameState's, not used in the bodies recovered; 0x10 is
 	// the argument the helper at 0x004817ef gives the global manager's slot at +0x98.

@@ -28,15 +28,8 @@ fn_005ed4ad_object *tPanelMgr::fn_0060a500()
 	return 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060a597_owner
-{
-public:
-	int fn_0060a597();
+#include "unsorted/fn_0060a597_owner.h"
 
-	char	pad00[0x22c];
-	int	m_22c;
-};
 
 // FUNCTION: STARFLEETOP 0x0060a597
 int fn_0060a597_owner::fn_0060a597()

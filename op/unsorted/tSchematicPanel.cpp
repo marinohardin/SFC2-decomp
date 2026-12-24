@@ -50,7 +50,7 @@ void tSchematicPanel::vfunction4()
 		fn_004d3232((long) m_psz58, (long) m_1c, m_10, 0, 0);
 		fn_004d3331(m_psz58);
 	}
-	if (m_p118)
+	if (m_118)
 	{
 		if (!m_114)
 		{
@@ -71,17 +71,17 @@ void tSchematicPanel::vfunction4()
 				if (radio)
 				{
 					radio->vfunction41(2);
-					m_p118->vfunction20(0);
+					m_118->vfunction20(0);
 				}
 			}
 			if (group)
 			{
-				m_p118->vfunction9((long) group);
+				m_118->vfunction9((long) group);
 				((tVisGroup*) group)->fn_0067d6a0(0);
 				((tVisGroup*) group)->vfunction41((long) m_psz14);
 				fn_004d3ef7_object* object = fn_004d3232((long) m_d8, (long) m_1c, (long) parent, 0, 0);
 				group = dynamic_cast<tVarButtonGroup*>((tVisObject*) object);
-				m_p118->vfunction10((long) group);
+				m_118->vfunction10((long) group);
 				if (group)
 				{
 					((tVisGroup*) group)->fn_0067d6a0(0);
@@ -91,7 +91,7 @@ void tSchematicPanel::vfunction4()
 			if (parent)
 			{
 				group = dynamic_cast<tVarButtonGroup*>((tVisObject*) parent);
-				m_p118->vfunction11((long) group);
+				m_118->vfunction11((long) group);
 				if (group)
 				{
 					((tVisGroup*) group)->fn_0067d6a0(0);
@@ -141,11 +141,11 @@ void tSchematicPanel::fn_004a6069( const char* text )
 // FUNCTION: STARFLEETOP 0x004a6095
 void tSchematicPanel::vfunction7()
 {
-	if (!m_p118)
+	if (!m_118)
 		return;
 	vfunction5();
 	m_0c = 1;
-	long index = m_p118->vfunction4();
+	long index = m_118->vfunction4();
 	if (index >= 0 && index < 44)
 	{
 		m_04 = index;
@@ -165,11 +165,11 @@ void tSchematicPanel::vfunction7()
 			clib::strcpy(m_60, "HORIZONTALS_");
 			clib::strcpy(m_9c, "HULL_");
 			clib::strcpy(m_d8, "WEAPONS_");
-			char* object = (char*) m_p118->vfunction7();
+			char* object = (char*) m_118->vfunction7();
 			if (object)
 			{
 				char name[52];
-				m_08 = m_p118->vfunction5();
+				m_08 = m_118->vfunction5();
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_60, (long) name);
 				fn_007364c0(m_60, name);
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_9c, (long) name);

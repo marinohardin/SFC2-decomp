@@ -23,18 +23,22 @@
 // else yet; their functions belong to unsorted/nStoredProcedureArguments__tCharacterRequest.cpp
 // and unsorted/nStoredProcedureArguments__tCharacterRequest__tCharacterResponse.cpp. Names from
 // the exe's RTTI.
-namespace nStoredProcedureArguments
-{
+// The request opens on its namespace's line and the response in a block, each as its unit
+// defines its members: tools/manifest.py compares the two as text.
 
-	// HYPOTHESIS: derived from tRequestWithResponse like the other stored procedure requests;
-	// 0x120 bytes, the distance from tLogOnCharacter's request to its response.
-	class tCharacterRequest : public nSwitch::tRequestWithResponse
+// HYPOTHESIS: derived from tRequestWithResponse like the other stored procedure requests;
+// 0x120 bytes, the distance from tLogOnCharacter's request to its response.
+namespace nStoredProcedureArguments { class tCharacterRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		class tCharacterResponse;
 
 		// 0x005557ba
 		tCharacterRequest();
+		// 0x0055586b, 0x0055596a and 0x00555a64. The parameters' meanings are not recovered.
+		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, int param_6, bool param_7 );
+		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, const std::string& param_6 );
+		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, int param_5, bool param_6, int param_7 );
 		// 0x00555824; tLogOnCharacter's destructor calls it out of line.
 		virtual ~tCharacterRequest();
 
@@ -44,8 +48,15 @@ namespace nStoredProcedureArguments
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		int8u field_18[0x120 - 0x18];
+		// The constructors build a tClientCharacter (0x004292ab) here and a string at +0x110.
+		tClientCharacter	field_18;
+		std::string	field_110;
 	};
+
+};
+
+namespace nStoredProcedureArguments
+{
 
 	class tCharacterRequest::tCharacterResponse : public nSwitch::tResponse
 	{

@@ -56,6 +56,7 @@ public:
 	// HYPOTHESIS: hands the event to this machine's own mission script.
 	void fn_0052c8c8(tShipSystemsInfo *aInfo);
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
+	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
 	tString &fn_0052cd2f();

@@ -22,13 +22,12 @@ struct fn_005ea9ce_elem {
 };
 
 // HYPOTHESIS: the predicate handed by value to 0x005ea9ce, with its test at 0x005e4db9, its
-// constructor from an element at 0x005e4cc3, its copy constructor at 0x005e4cd5 and its
-// destructor at 0x005e0d50 (in the metamap viewport unit); 0x005e62c4 passes a 0x64-byte copy,
-// so it holds an element. Neither type is identified yet.
+// constructor from an element at 0x005e4cc3 and its destructor at 0x005e0d50 (in the metamap
+// viewport unit); 0x005e62c4 passes a 0x64-byte copy, so it holds an element. Its copy
+// constructor is the implicit one: 0x005e62c4 calls the element's (0x005e4cd5) in its place.
 class fn_005ea9ce_pred {
 public:
 	fn_005ea9ce_pred( const fn_005ea9ce_elem& elem );
-	fn_005ea9ce_pred( const fn_005ea9ce_pred& other );
 	~fn_005ea9ce_pred();
 	bool operator()( const fn_005ea9ce_elem& elem );
 

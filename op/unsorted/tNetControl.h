@@ -120,7 +120,8 @@ public:
 	int fn_004324ab();	// HYPOTHESIS: 0x0060cb1b passes the result as the player number
 	void fn_00431821();
 	bool fn_0043268d();	// HYPOTHESIS: returns a flag (tested in al)
-	void fn_00432f5a();
+	const char *fn_00432f5a();	// HYPOTHESIS: 0x00461c67 builds a tString from the result
+	void fn_00431bf8();	// HYPOTHESIS: 0x00461c67 calls it unless fn_004326a4 returns 3 or 4
 	void fn_00431917();
 	void fn_004319c0();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
 	void fn_00433d8a();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
@@ -163,11 +164,10 @@ public:
 	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
-	void fn_00433f3e();	// 0x0046ed6a calls it with gNetControl in ecx and no arguments
+	void fn_00433f3e();	// 0x0046ed6a and 0x0045bed7 call it with gNetControl in ecx and no arguments
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
 	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown
-	void fn_00433f3e();	// 0x0045bed7 calls it with gNetControl in ecx and no arguments
 	// HYPOTHESIS: argument types from the pushes of 0x0045bed7 only; the first is a c_str().
 	void fn_004343b4( const char *a, const char *b, int c );
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
@@ -178,6 +178,7 @@ public:
 	void fn_0043454b( const tString &s );	// HYPOTHESIS: sets field_8D08 and then field_8D04
 	void fn_0043452d();
 	void fn_0043453c();
+	bool fn_00434439( const char *name );	// HYPOTHESIS: takes a recording's file name; returns a flag
 	bool fn_00434568();
 	bool fn_0043456f();	// HYPOTHESIS: returns a flag (tested in al)
 	bool fn_00434576();	// HYPOTHESIS: returns a flag

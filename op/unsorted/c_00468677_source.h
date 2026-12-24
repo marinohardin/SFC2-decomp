@@ -83,7 +83,8 @@ public:
 	// HYPOTHESIS: takes a flag and a source; tState_NetSetup::fn_00476d52 passes 1 and a setting.
 	virtual void vfunction67(int flag, void *source);
 	virtual tString *vfunction68();
-	virtual void vfunction69();
+	// HYPOTHESIS: selects the entry with the index; tState_TutorialSelector passes slot 70's.
+	virtual void vfunction69(int index);
 	// HYPOTHESIS: returns the index of the selected entry.
 	virtual int vfunction70();
 };

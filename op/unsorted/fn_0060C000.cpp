@@ -27,33 +27,33 @@ public:
 // FUNCTION: STARFLEETOP 0x0060c159
 std::auto_ptr<C_00c3a7c0> g_00c3a7c0;
 
-class C_0060c486;
+// C_00c3a80c, the pointer to it and C_0060c1c7 are declared in unsorted/C_00c3a80c.h; empty lines
+// keep the line numbers.
+#include "unsorted/C_00c3a80c.h"
 
-// HYPOTHESIS: the object the pointer at 0x00c3a80c holds; 0x0060c720 takes a line of text.
-class C_00c3a80c
-{
-public:
-    C_00c3a80c();
-    ~C_00c3a80c();
-    void fn_0060c68a(int entry);
-    void fn_0060c6d5(int entry);
-    void fn_0060c720(tString &text);
-    void fn_0060c486(C_0060c486 *owner);
-    void fn_0060c51d(bool debriefing);
-    C_0060c486 *fn_0060c675(C_0060c486 *next, C_0060c486 *node);
-    void fn_0060c76b(tString &text);
-    // HYPOTHESIS: five owners the destructor frees through 0x0060c486.
-    C_0060c486 *m_00;
-    C_0060c486 *m_04;
-    C_0060c486 *m_08;
-    C_0060c486 *m_0c;
-    C_0060c486 *m_10;
-    // HYPOTHESIS: the links of the list headed at 0x00c3a810.
-    C_00c3a80c *m_14;
-    C_00c3a80c *m_18;
-};
 
-extern C_00c3a80c *g_00c3a80c;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern C_00c3a80c *g_00c3a810;
 
 // HYPOTHESIS: text lookups by key; 0x004cbdae also substitutes a value. Signatures unknown.
@@ -76,13 +76,13 @@ C_0060e11e *fn_0060e11e();
 
 #include "unsorted/fn_004D3143.h"
 
-// HYPOTHESIS: the class of 0x0060c1c7 and 0x0060c3e1; its name is unknown.
-class C_0060c1c7
-{
-public:
-    void fn_0060c1c7();
-    void fn_0060c3e1(int entry);
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060c1c7
 // HYPOTHESIS: reports the end of a mission: prestige, mission time, then every entry.

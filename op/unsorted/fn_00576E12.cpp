@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Database/FileDatabaseMgr.h"
+#include "unsorted/tSFCFileDatabaseMgr.h"
 
 typedef nDatabase::tFileDatabaseMgr::tDatabaseInfo fn_00576edb_elem;
 
@@ -53,6 +54,19 @@ struct fn_00576edb_vector
 	// HYPOTHESIS: insert(_P, _M, _X).
 	void fn_00576edb(fn_00576edb_elem *_P, unsigned int _M, const fn_00576edb_elem &_X);
 };
+
+// The override in vtable slot 10 of tSFCFileDatabaseMgr: a save without version information gets
+// a default version.
+// FUNCTION: STARFLEETOP 0x00576e19
+std::string tSFCFileDatabaseMgr::GetVersionInfo(const std::string& path)
+{
+	std::string version = tFileDatabaseMgr::GetVersionInfo(path);
+
+	if (version.empty())
+		return "2.0.0.2";
+
+	return version;
+}
 
 // HYPOTHESIS: the STL vector's insert(_P, _M, _X).
 // FUNCTION: STARFLEETOP 0x00576edb

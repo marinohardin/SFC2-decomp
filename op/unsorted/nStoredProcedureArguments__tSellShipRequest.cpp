@@ -27,6 +27,18 @@ tSellShipRequest::tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, i
 	*reinterpret_cast<int32*>( m_18 ) = -1;
 }
 
+// FUNCTION: STARFLEETOP 0x00559f6e
+tSellShipRequest::tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4, const std::map< std::string, double >& param_5, const std::map< std::string, double >& param_6, const std::map< std::string, float >& param_7 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	  field_18( -1 ),
+	  m_1c( param_3 ),
+	  m_2c( param_4 ),
+	  m_3c( param_5 ),
+	  m_50( param_6 ),
+	  m_64( param_7 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055a089
 void tSellShipRequest::StreamOut( nDataStore::tOutput& output ) const
 {

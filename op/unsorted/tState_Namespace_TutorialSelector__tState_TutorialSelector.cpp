@@ -8,7 +8,24 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tState_Tactical.h"
+#include "Tiger/tcrandsequence.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0047da06_slots.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tSetupScript.h"
+#include "unsorted/tVisObject.h"
 
+void fn_0060d7c6();
+// Defined in fn_004D3143.cpp; its header does not declare it yet.
+bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
@@ -17,8 +34,32 @@ void fn_0048843b();
 // HYPOTHESIS: eleven name/group pairs, with group pointers from 0x0084c1e4 at stride eight.
 extern const char *g_0084c1e0[11][2];
 
+// HYPOTHESIS: two globals whose addresses are passed to fn_004d31ed and fn_004d31b2; their types
+// are not known.
+extern char g_0084c1a8[];
+extern char g_0084c1c0[];
+
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
+
+// The names of the exit dialog ("CC_A3_ExitGame") and of three states the selector leads to
+// ("VesselLibrary", "Credits" and "FilmRoom").
+extern const char *g_0084c248;
+extern const char *g_0084c260;
+extern const char *g_0084c264;
+extern const char *g_0084c26c;
+
+extern bool g_00915c44;
+
+// HYPOTHESIS: the object is a tSetupScript, whose fn_00534fc1 vfunction3 calls on it;
+// fn_005EE000.cpp declares it with this class.
+class fn_00534f60_owner;
+extern fn_00534f60_owner g_00c2f468;
+
+char fn_0046a713();
+void fn_006071c8();
+// HYPOTHESIS: returns the object 0x006071c8 is called on.
+void *fn_00607150();
 
 // HYPOTHESIS: a table of strings from 0x00915908 up to 0x00915c50, the end address of the
 // loop in fn_004886b0.
@@ -27,19 +68,51 @@ extern tString g_00915908[];
 namespace tState_Namespace_TutorialSelector
 {
 
-// HYPOTHESIS: derives from tGameState, as the other states do; only the slot recovered here is
-// declared.
+// HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here are
+// declared. It declares no destructor: the original's (0x00488290) stores no vftable of its own.
 class tState_TutorialSelector : public tGameState
 {
 public:
+	tState_TutorialSelector();
+	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 	void fn_00488323();
+	// HYPOTHESIS: a member; 0x004885eb calls it on the state.
+	void fn_0048870a();
+	// HYPOTHESIS: a member; vfunction3 calls it on the state.
+	void fn_00488c53();
 
-	char field_0c[0xb4 - 0x0c];
+	// HYPOTHESIS: the members' types are the ones their constructors and destructors show; the
+	// word at +0x60 is not touched by the functions recovered here.
+	fn_005717f7_vector field_0c;
+	tValueI<tString> field_1c;
+	long field_5c;
+	long field_60;
+	tString field_64;
+	bool field_8c;
+	void *field_90;
+	c_00468677_source *field_94;
+	c_00468677_source *field_98;
+	c_00468677_source *field_9c;
+	fn_005717f7_vector field_a0;
+	bool field_b0;
 	// The constructor stores the tValue<long> vtable (0x0079955c) at +0xb4.
 	tValue<long> field_b4;
 };
+
+// FUNCTION: STARFLEETOP 0x004881bd
+tState_TutorialSelector::tState_TutorialSelector()
+{
+	field_90 = 0;
+	field_94 = 0;
+	field_98 = 0;
+	field_9c = 0;
+}
+
+// The destructor is the compiler's own: the class declares none.
+// FUNCTION: STARFLEETOP 0x00488290 ??1tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0048831d
 char *tState_TutorialSelector::vfunction13()
@@ -73,6 +146,48 @@ void fn_0048843b()
 	delete fn_004d35bf( "TutorialDetailsTitle", false );
 	delete fn_004d35bf( "TutorialDetails", false );
 	fn_004d35bf( "RaceLogo", false );
+}
+
+namespace tState_Namespace_TutorialSelector
+{
+
+// FUNCTION: STARFLEETOP 0x004884b0
+bool tState_TutorialSelector::vfunction2()
+{
+	field_5c = 500000;
+	field_b0 = false;
+	fn_0060d7c6();
+	fn_00488323();
+	// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6.
+	((tCRandomSequence *)g_0090be9c)->mSetSeed( (int32u)g_00c7c120.mGetTick() );
+	g_00898c24->vfunction9( "arrow" );
+	fn_004d31ed( vfunction13(), 1, g_0084c1a8, 640, 480 );
+	fn_004d31b2( (long)"TutorialList", (long)g_0084c1c0 );
+
+	tString version( gObject_0090b730.fn_0060ca77() );
+	fn_004d3179( "VersionString", version );
+	field_8c = false;
+	field_64 = "";
+	field_94 = fn_004d3446( 0x10005 );
+	field_98 = fn_004d3446( 0x10006 );
+	field_9c = fn_004d3446( 0x10007 );
+	if ( field_94 )
+		field_94->vfunction67( 1, 0 );
+	if ( field_98 )
+		field_98->vfunction67( 1, 0 );
+	if ( field_9c )
+		field_9c->vfunction67( 1, 0 );
+	fn_0048870a();
+
+	gObject_0092deb4->vfunction86();
+	gObject_0092deb4->vfunction109();
+	int count = gObject_0092deb4->vfunction9();
+	while ( count > 0 )
+		gObject_0092deb4->vfunction15( --count );
+	gObject_0090b730.fn_0060cac6();
+	return true;
+}
+
 }
 
 // HYPOTHESIS: __stdcall free function. The original pops its one argument and never reads
@@ -112,6 +227,109 @@ bool tState_TutorialSelector::vfunction4()
 	fn_004d3306( (long) "TutorialList" );
 	fn_004d32c4( vfunction13() );
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00488959
+void tState_TutorialSelector::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	if ( g_00915c44 )
+		g_00915c44 = false;
+
+	while ( fn_0046aa10( &msg ) )
+	{
+		if ( field_b0 )
+		{
+			switch ( msg.id )
+			{
+			case 0x1000e:
+				{
+					static tObject_0040ce21 marker( "I gave up!" );
+					fn_004d32c4( g_0084c248 );
+					fn_00469e0c( "Upsell" );
+				}
+				return;
+			case 0x1000f:
+				field_b0 = false;
+				fn_004d32c4( g_0084c248 );
+				break;
+			}
+		}
+		else
+		{
+			switch ( msg.id )
+			{
+			case 0x202:
+				// HYPOTHESIS: the message's second word is the list that sent it.
+				if ( (c_00468677_source *)msg.m_04 == field_94 )
+				{
+					field_98->vfunction69( field_94->vfunction70() );
+					field_9c->vfunction69( field_94->vfunction70() );
+				}
+				else if ( (c_00468677_source *)msg.m_04 == field_98 )
+				{
+					field_94->vfunction69( field_98->vfunction70() );
+					field_9c->vfunction69( field_98->vfunction70() );
+				}
+				else if ( (c_00468677_source *)msg.m_04 == field_9c )
+				{
+					field_94->vfunction69( field_9c->vfunction70() );
+					field_98->vfunction69( field_9c->vfunction70() );
+				}
+				( (tVisObject *)field_94 )->fn_0045f4c2();
+				( (tVisObject *)field_98 )->fn_0045f4c2();
+				( (tVisObject *)field_9c )->fn_0045f4c2();
+				{
+					// MATCH-ONLY: the original loads this into ecx for the call to 0x004886b0, which ignores it.
+					union { int (__stdcall *plain)( const tString & ); int (tState_TutorialSelector::*member)( const tString & ); } find;
+					find.plain = fn_004886b0;
+					field_b4 = (this->*find.member)( *field_98->vfunction68() ) + 1;
+				}
+				fn_00488c53();
+				break;
+			case 0x102:
+				fn_004d31ed( g_0084c248, 0, 0, 640, 480 );
+				field_b0 = true;
+				break;
+			case 0x10002:
+				// MATCH-ONLY: the cast passes the object in ecx to the symbol the table names.
+				( (void (__fastcall *)( void * ))fn_006071c8 )( fn_00607150() );
+				return;
+			case 0x10000:
+				gNetControl.fn_00433c46();
+				fn_0046a713();
+				return;
+			case 0x1000a:
+				fn_00469e0c( g_0084c264 );
+				return;
+			case 0x10001:
+			case 0x10010:
+				{
+					reinterpret_cast<fn_0047da06_slots *>( gObject_0092deb4 )->vfunction38( field_b4.m18 - 1 );
+					tString *name = field_94->vfunction68();
+					if ( name )
+					{
+						gObject_0090b730.fn_0060ca42( 3 );
+						gObject_0092deb4->vfunction114( 1 );
+						( (tSetupScript &)g_00c2f468 ).fn_00534fc1( name->mCharStr(), true, 2 );
+						return;
+					}
+				}
+				break;
+			case 0x1000c:
+				fn_00469e0c( g_0084c260 );
+				break;
+			case 0x1000b:
+				fn_00469e0c( "HotKeys" );
+				break;
+			case 0x1000d:
+				gObject_0092deb4->vfunction6( 0 );
+				fn_00469e0c( g_0084c26c );
+				return;
+			}
+		}
+	}
 }
 
 }

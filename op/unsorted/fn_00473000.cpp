@@ -256,6 +256,9 @@ long __stdcall FUN_00473792( long param_1 )
 // FUNCTION: STARFLEETOP 0x004737bd
 tState_Namespace_Multiplayer::tState_Multiplayer g_tState_Multiplayer;
 
+// The destructor is the compiler's own; the global above makes VC6 emit it.
+// FUNCTION: STARFLEETOP 0x00473a04 ??1tState_Multiplayer@tState_Namespace_Multiplayer@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00473c34
 void* __stdcall FUN_00473c34()
 {

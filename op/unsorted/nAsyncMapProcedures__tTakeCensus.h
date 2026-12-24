@@ -24,6 +24,7 @@ namespace nAsyncMapProcedures { class tTakeCensus : public nSwitch::tAsyncProced
 public:
 	virtual ~tTakeCensus();
 	virtual void vfunction5();
+	void fn_005b3d32( int value, int count );
 	void fn_005b4142();
 
 protected:

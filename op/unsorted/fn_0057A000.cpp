@@ -215,16 +215,16 @@ public:
     int field_48;
 };
 
-class fn_0057a66b_vector {
-public:
-    void fn_0057a66b();
-    fn_0057a66b_value *fn_0057a6af(fn_0057a66b_value *first, fn_0057a66b_value *last);
+#include "unsorted/fn_0057a66b_vector.h"
+// The class is in unsorted/fn_0057a66b_vector.h; empty lines keep the line numbers.
 
-    int field_0;
-    fn_0057a66b_value *field_4;
-    fn_0057a66b_value *field_8;
-    fn_0057a66b_value *field_c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a66b
 void fn_0057a66b_vector::fn_0057a66b()

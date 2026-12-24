@@ -71,6 +71,9 @@ class tState_ContCampaign : public tState_RunCampaign
 {
 public:
 	tState_ContCampaign();
+	virtual bool vfunction2();
+	virtual void vfunction3();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
 };
 

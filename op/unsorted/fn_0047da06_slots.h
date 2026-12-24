@@ -1,11 +1,11 @@
-//	fn_0047da06_slots.h: a view of the object at 0x0092deb4, by the slots 0x0047da06 calls.
+//	fn_0047da06_slots.h: a view of the slots of the object at 0x0092deb4.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_0047da06_slots_h
 #define fn_0047da06_slots_h 1
 
 // HYPOTHESIS: slots 26 and 38 of the object at 0x0092deb4 take one argument here; tObject_0092deb4.h
-// declares them without any, so this unit calls them through its own view of the slots.
+// declares them without any, so the units that pass one call them through this view of the slots.
 class fn_0047da06_slots
 {
 public:

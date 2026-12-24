@@ -22,6 +22,8 @@ public:
 	// HYPOTHESIS: 0x00559e7f (ret 0x10) hands its first two arguments to the base constructor
 	// 0x00716370 and copies the two tIDs into +0x1c and +0x2c; names not recovered.
 	tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4 );
+	// HYPOTHESIS: 0x00559f6e (ret 0x1c) also copies three maps into +0x3c, +0x50 and +0x64.
+	tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4, const std::map< std::string, double >& param_5, const std::map< std::string, double >& param_6, const std::map< std::string, float >& param_7 );
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
@@ -30,10 +32,14 @@ public:
 	// of the character's ships.
 	const nDatabase::tID& fn_0055e613() const;
 
-	// HYPOTHESIS: the constructor 0x00559d66 leaves +0x18 alone; fn_0055e613 reads the tID
-	// after it as m_18 + 4. 0x00559e7f sets it to -1 before it copies the tIDs, so it is
-	// likely a 32-bit member initialized in the list.
-	char m_18[4];
+	// HYPOTHESIS: a 32-bit member: the constructor 0x00559d66 leaves it alone, 0x00559e7f and
+	// 0x00559f6e set it to -1 before they copy the tIDs.
+	// MATCH-ONLY: the byte view is for the functions that read it as m_18.
+	union
+	{
+		int32 field_18;
+		char m_18[4];
+	};
 	nDatabase::tID m_1c;
 	nDatabase::tID m_2c;
 	// HYPOTHESIS: three rate maps (0x0055a13a, 0x0055a18e and 0x0055a1e2 read them); the

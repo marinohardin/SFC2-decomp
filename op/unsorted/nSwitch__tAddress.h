@@ -34,17 +34,13 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717a90, called on the address a response holds before it is written
 		// and after it is read; its meaning is not recovered.
 		bool fn_00717a90();
-		// HYPOTHESIS: 0x00717d90, called with the number tMatchCharacter keeps for its status
-		// callback when that callback is given up (0x0057c246); the return type is a guess.
-		void fn_00717d90( int32 param_1 );
-
 		// HYPOTHESIS: 0x00717300 and 0x00717440 return what the directory's log lines print as
 		// the address's SwitchID and ObjectID.
 		int fn_00717300();
 		int fn_00717440();
-		// HYPOTHESIS: the character controller's destructor (0x00598d0d) calls it with the value it
-		// keeps beside each address; the parameter's type and the meaning are not recovered.
-		void fn_00717d90( void* param_1 );
+		// HYPOTHESIS: 0x00717d90, called with the number a procedure keeps for the callback it
+		// registered with the address (-1 for none), when the procedure is destroyed.
+		void fn_00717d90( int32 param_1 );
 
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that

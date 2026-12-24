@@ -17,7 +17,7 @@ struct fn_00599aa1_entry
 	// HYPOTHESIS: the character controller's destructor (0x00598d0d) copies the smart pointer
 	// and calls 0x00717d90 on its object with the dword behind it.
 	tSmartPtr<nSwitch::tAddress> m00;
-	void *m04;
+	int32 m04;
 };
 
 // HYPOTHESIS: a balanced tree laid out like fn_005bc161_tree (unsorted/fn_005BC000.cpp): a head
