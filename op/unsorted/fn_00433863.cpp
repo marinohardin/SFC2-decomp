@@ -8,8 +8,36 @@
 #include "unsorted/c_0043127f_node.h"
 #include "unsorted/tNetMsg_kSessionChat.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_00571a58_owner.h"
 
 extern int g_008f5b84;	// HYPOTHESIS: the local player's id
+
+// HYPOTHESIS: the six bytes an entry of tNetControl's list at field_8CF0 holds, by the two
+// stores of its constructor; fn_00433685 compares the first four with a player's address.
+class c_004338d7
+{
+public:
+	c_004338d7();
+
+	char m_0[4];
+	char m_4[2];
+};
+
+// FUNCTION: STARFLEETOP 0x0043386b
+void tNetControl::fn_0043386b( int aPlayer )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	c_004338d7 *address = new c_004338d7;
+	memcpy( address, player->field_95, 4 );
+	((fn_00571a58_owner *)&field_8CF0)->fn_00571a69( (int)&address );
+}
+
+// FUNCTION: STARFLEETOP 0x004338d7
+c_004338d7::c_004338d7()
+{
+	memset( m_0, 0, 4 );
+	memset( m_4, 0, 2 );
+}
 
 // HYPOTHESIS: 0x30 is the command kSessionChat; field_74 is the player's team and field_4 the name.
 // FUNCTION: STARFLEETOP 0x004338f8

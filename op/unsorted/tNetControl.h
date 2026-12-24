@@ -10,6 +10,8 @@
 
 class c_0043127f_node;
 class c_0043127f_src;
+class c_00432e26;
+struct fn_004309ad_Object;
 class fn_0060f640_str;
 struct tNetMsg;
 struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
@@ -52,8 +54,9 @@ public:
 	virtual void fn_vtbl_24();
 	virtual void fn_vtbl_28();
 	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
-	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, int c, int d, int e );
-	virtual void fn_vtbl_30();
+	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, short c, int d, int e );
+	// HYPOTHESIS: argument types from fn_00433dde's pushes only.
+	virtual void fn_vtbl_30( int a, c_00432e26 *b );
 	virtual void fn_vtbl_34();
 	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
 	virtual int fn_vtbl_3C();
@@ -162,6 +165,11 @@ public:
 	// the flag is set). The symbol table calls this tNetMsg::~tNetMsg, from the message's vtable.
 	void fn_0043386b( int aPlayer );	// 0x00473302 calls it before it rejects the player
 	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
+	bool fn_0043301a();	// HYPOTHESIS: says whether every player's field_6C is set
+	void fn_00433114( int aPlayer, int aValue1, int aValue2 );	// HYPOTHESIS: argument types unknown
+	void fn_0043363a( int aPlayer, unsigned char aValue );	// HYPOTHESIS: argument type unknown
+	void fn_00433ca0( fn_004309ad_Object *aSettings, int a );	// HYPOTHESIS: argument types unknown
+	bool fn_00433dde();	// HYPOTHESIS: returns a flag (kept in bl)
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
 	void fn_00433f3e();	// 0x0046ed6a and 0x0045bed7 call it with gNetControl in ecx and no arguments
