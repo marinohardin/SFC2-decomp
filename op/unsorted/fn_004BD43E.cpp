@@ -107,8 +107,8 @@ tListBox_News *fn_004bd778( void )
 }
 
 // HYPOTHESIS: makes a news session list box.
-// Unclaimed: it starts at 0x004bd7c4; the analysis splits it at 0x004bd7ce (a boundary error).
-tListBox_News_Session *fn_004bd7ce( void )
+// FUNCTION: STARFLEETOP 0x004bd7c4
+tListBox_News_Session *fn_004bd7c4( void )
 {
 	return new tListBox_News_Session;
 }
