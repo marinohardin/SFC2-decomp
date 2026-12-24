@@ -1297,14 +1297,14 @@ int fn_00585f3f_owner::fn_00585f3f()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x88; its name is not known.
-class fn_00585f5a_owner {
-public:
-	int fn_00585f5a();
-	tOptex fAccess;
-	char fn_00585f5a_pad0[0x88 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585f5a_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585f5a_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585f5a
 int fn_00585f5a_owner::fn_00585f5a()
@@ -1315,14 +1315,14 @@ int fn_00585f5a_owner::fn_00585f5a()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x8c; its name is not known.
-class fn_00585f75_owner {
-public:
-	int fn_00585f75();
-	tOptex fAccess;
-	char fn_00585f75_pad0[0x8c - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585f75_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585f75_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585f75
 int fn_00585f75_owner::fn_00585f75()
@@ -1333,14 +1333,14 @@ int fn_00585f75_owner::fn_00585f75()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x90; its name is not known.
-class fn_00585f90_owner {
-public:
-	int fn_00585f90();
-	tOptex fAccess;
-	char fn_00585f90_pad0[0x90 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585f90_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585f90_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585f90
 int fn_00585f90_owner::fn_00585f90()
@@ -1351,14 +1351,14 @@ int fn_00585f90_owner::fn_00585f90()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x94; its name is not known.
-class fn_00585fab_owner {
-public:
-	int fn_00585fab();
-	tOptex fAccess;
-	char fn_00585fab_pad0[0x94 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585fab_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585fab_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585fab
 int fn_00585fab_owner::fn_00585fab()
@@ -1369,14 +1369,14 @@ int fn_00585fab_owner::fn_00585fab()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a 32-bit value at +0x98; its name is not known.
-class fn_00585fc6_owner {
-public:
-	int fn_00585fc6();
-	tOptex fAccess;
-	char fn_00585fc6_pad0[0x98 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585fc6_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585fc6_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585fc6
 int fn_00585fc6_owner::fn_00585fc6()

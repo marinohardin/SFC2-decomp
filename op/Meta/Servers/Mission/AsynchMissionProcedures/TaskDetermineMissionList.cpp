@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <vector>
 
+// It brings windows.h in before tDateAndTime, whose GetCurrentTime its macro renames.
+#include "Common/Thread/Optex.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Object.h"
 #include "unsorted/fn_0053db91_insert.h"
@@ -21,6 +23,7 @@
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0057e159_owner.h"
+#include "unsorted/fn_0057e160_owner.h"
 #include "unsorted/fn_00582ccb_owner.h"
 #include "unsorted/fn_00585e26_owner.h"
 #include "unsorted/fn_00585e3e_owner.h"
@@ -30,11 +33,27 @@
 #include "unsorted/fn_00585e9e_owner.h"
 #include "unsorted/fn_00585eb6_owner.h"
 #include "unsorted/fn_00585ece_owner.h"
+#include "unsorted/fn_00585f5a_owner.h"
+#include "unsorted/fn_00585f75_owner.h"
+#include "unsorted/fn_00585f90_owner.h"
+#include "unsorted/fn_00585fab_owner.h"
+#include "unsorted/fn_00585fc6_owner.h"
 #include "unsorted/fn_00586017_owner.h"
 #include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/nAsyncMissionProcedures__tMatchCharacter.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tClientCharacter.h"
 #include "unsorted/tMetaMapControl.h"
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// Defined in unsorted/fn_00540000.cpp (0x005405eb).
+template<> void std::vector< tMissionProfile >::push_back( const tMissionProfile& _X );
+
+// Defined in unsorted/fn_0057FA67.cpp.
+extern std::string g_00c38790;
 
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
@@ -202,6 +221,27 @@ int tTaskDetermineMissionList::fn_0057ff9c()
     return index;
 }
 
+// HYPOTHESIS: the starbase construction mission, for a character whose fleet can build one (0x00543294)
+// in a hex its own empire holds; -2 in any other hex. The hex's values at 0 and 1 are read as
+// integers, as TaskPrepareMatchedMission.cpp does; the casts name the classes the functions are
+// claimed on.
+// FUNCTION: STARFLEETOP 0x00580077
+int tTaskDetermineMissionList::fn_00580077()
+{
+    int index = -1;
+    if( ( (const fn_005430ad_owner*)&( (tMetaMapNormalHex*)field_0c )->fn_005e488e() )->fn_00543294() )
+    {
+        int empire = *(const int32*)&( (tMetaMapHex*)( (fn_0057e160_owner*)field_0c )->fn_0057e160() )->fn_0053a2fc().find( 0 )->second;
+        int cartel = *(const int32*)&( (tMetaMapHex*)( (fn_0057e160_owner*)field_0c )->fn_0057e160() )->fn_0053a2fc().find( 1 )->second;
+        int race = ( (fn_005430ad_owner*)&( (tMetaMapNormalHex*)field_0c )->fn_005e488e() )->fn_005434a3();
+        if( empire != race && cartel != race )
+            index = -2;
+        else
+            index = fn_00580146( g_00c38790 );
+    }
+    return index;
+}
+
 // FUNCTION: STARFLEETOP 0x00580146
 int tTaskDetermineMissionList::fn_00580146( std::string name )
 {
@@ -219,6 +259,21 @@ int tTaskDetermineMissionList::fn_00580146( std::string name )
 // Defined in unsorted/fn_00581000.cpp (0x005819ba).
 template<> std::vector< fn_0053f491_elem >::iterator std::vector< fn_0053f491_elem >::erase( iterator _P );
 
+// HYPOTHESIS: adds an empty profile to the character's prepared missions. field_04 is the
+// tPreparedMissions the accessors at 0x0053f25c belong to, whose elements are tMissionProfiles.
+// FUNCTION: STARFLEETOP 0x005801a4
+void tTaskDetermineMissionList::fn_005801a4()
+{
+    tMissionProfile profile;
+    profile.field_6c = 0;
+    profile.field_70 = ( (fn_0057e159_owner*)field_0c )->fn_0057e159();
+    profile.field_40 = tDateAndTime::GetCurrentTime();
+    profile.field_64 = ( (fn_0053f25c_owner*)field_04 )->fn_0053f273();
+    profile.field_68 = ( (fn_0053f25c_owner*)field_04 )->fn_0053f27a();
+    profile.field_54.push_back( ( (tPreparedMissions*)field_04 )->GetCharacterID() );
+    ( (std::vector< tMissionProfile >*)( (fn_0053f25c_owner*)field_04 )->fn_0053f25c() )->push_back( profile );
+}
+
 // HYPOTHESIS: field_04 is the class of the accessors at 0x0053f25c.
 // FUNCTION: STARFLEETOP 0x00580266
 void tTaskDetermineMissionList::fn_00580266( int index )
@@ -233,4 +288,108 @@ void tTaskDetermineMissionList::fn_00580266( int index )
             break;
         }
     }
+}
+
+// HYPOTHESIS: how well a character suits a team: the high half of field_14 is the relation the
+// team asks for, field_18 the races it takes, and the character's race's tension with the
+// matched character's own is weighed against the settings' two limits. The casts name the classes
+// the functions are claimed on.
+// FUNCTION: STARFLEETOP 0x00580722
+int tTaskDetermineMissionList::fn_00580722( tServCharacter* character, const tTeamInfo* team )
+{
+    const char* const sourcePath = "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskDetermineMissionList.cpp";
+    if( team->field_60.field_0x10 == 2 || team->field_60.field_0x10 == 0 )
+        return 0;
+
+    int ownRace = ( (fn_005430ad_owner*)&( (tMetaMapNormalHex*)field_0c )->fn_005e488e() )->fn_005434a3();
+    int race = ( (fn_005430ad_owner*)character )->fn_005434a3();
+    int32u relation = team->field_14 & 0xffff0000;
+    if( !( team->field_18 & ( 1 << race ) ) && race != 23 )
+        return 0;
+
+    std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::iterator tensions;
+    ( (nAsyncMissionProcedures::tMatchCharacter*)field_0c )->fn_0057e070( tensions );
+    float tension = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_005860c0();
+    float lowest = 1.0f;
+    if( race < 16 )
+    {
+        std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator i = tensions->field_0x10.begin();
+        bool found = false;
+        for( ; i != tensions->field_0x10.end(); ++i )
+        {
+            if( i->field_0x14 < lowest )
+                lowest = i->field_0x14;
+            if( i->field_0xc == race )
+            {
+                tension = i->field_0x14;
+                found = true;
+            }
+        }
+        if( !found )
+        {
+            nException::tValidationFailed failed( "found", sourcePath, 614 );
+            failed.ReportException();
+        }
+    }
+
+    float low = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_0058609e();
+    float high = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_005860c0();
+    bool excluded = race == 16 || race == 17;
+    int score = ( (fn_00585f5a_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f5a();
+    switch( relation )
+    {
+    case 0x10000:
+        if( race != ownRace )
+            score = 0;
+        if( excluded )
+            score = 0;
+        break;
+    case 0x20000:
+        if( tension < high )
+            score = ( (fn_00585f75_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f75();
+        if( tension < low )
+            score = 0;
+        break;
+    case 0x30000:
+        if( tension < high )
+            score = ( (fn_00585f75_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f75();
+        if( tension != 1.0 )
+            score = ( (fn_00585fab_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585fab();
+        if( tension < low )
+            score = 0;
+        break;
+    case 0x40000:
+        if( tension > low )
+            score = ( (fn_00585f90_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585f90();
+        if( tension > high )
+            score = 0;
+        if( excluded )
+            score = 0;
+        break;
+    case 0x50000:
+        if( tension < low && tension != lowest )
+            score = ( (fn_00585fc6_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585fc6();
+        if( tension < high )
+            score = 0;
+        if( excluded )
+            score = 0;
+        break;
+    case 0x60000:
+        if( excluded )
+            score = 0;
+        break;
+    case 0x70000:
+        if( race == ownRace )
+            score = 0;
+        if( excluded )
+            score = 0;
+        break;
+    default:
+        {
+            nException::tValidationFailed failed( "false", sourcePath, 760 );
+            failed.ReportException();
+        }
+        break;
+    }
+    return score;
 }

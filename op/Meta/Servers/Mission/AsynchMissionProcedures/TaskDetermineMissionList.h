@@ -30,6 +30,8 @@ private:
     void fn_00580266(int index);
     bool fn_005802a7(int index, int preferred);
     int fn_00580146( std::string name );
+    // HYPOTHESIS: a character's score for a team's place; 0 when it cannot take it.
+    int fn_00580722( tServCharacter* character, const tTeamInfo* team );
 
     void* field_04;
     tMissionMatcherCtlrS* field_08;
