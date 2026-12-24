@@ -17,6 +17,8 @@ class fn_005daf4f_object
 {
 public:
 	fn_005daf4f_object();
+	// HYPOTHESIS: 0x0045f500 calls it on the object the state holds at +0xe8.
+	void fn_005db155();
 
 	char field_00[0x60];
 };

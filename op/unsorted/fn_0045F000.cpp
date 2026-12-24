@@ -10,6 +10,8 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_0046018d_class.h"
 #include "unsorted/fn_004602b2_class.h"
+#include "unsorted/fn_005d4ee3_class.h"
+#include "unsorted/tListBox_Select.h"
 
 // HYPOTHESIS: three pairs of a control name and its group, then two value names, as in
 // tState_GameBrowser's tables.
@@ -40,6 +42,47 @@ void tState_CampaignSelector::fn_0045f264()
 	fn_004d35ac( new tValueI<tString>, g_008440e8[0] );
 	fn_004d35ac( new tValueI<tString>, g_008440e8[1] );
 }
+
+}
+
+// Undoes what 0x0045f264 registers: the groups of the three controls and the three values.
+// FUNCTION: STARFLEETOP 0x0045f368
+void fn_0045f368()
+{
+	for (const char **p = g_008440d0 + 1; (int)p < (int)(g_008440d0 + 7); p += 2)
+		fn_004d35fa( *p );
+
+	delete fn_004d35bf( "VersionString", false );
+	delete fn_004d35bf( g_008440e8[0], false );
+	delete fn_004d35bf( g_008440e8[1], false );
+}
+
+// HYPOTHESIS: the class is not known; it keeps two list boxes on the same selection. Only the
+// members these functions use are declared.
+class fn_0045f3d2_owner
+{
+public:
+	void fn_0045f3d2( tListBox_Select *sender );
+	void fn_0045f486( int index );
+	void fn_0045f8bf();
+
+	char	field_00[0x10];
+	tListBox_Select *field_10;
+	tListBox_Select *field_14;
+	int field_18;
+};
+
+// FUNCTION: STARFLEETOP 0x0045f3d2
+void fn_0045f3d2_owner::fn_0045f3d2( tListBox_Select *sender )
+{
+	tListBox_Select *box;
+	if ( sender == (box = field_10) || sender == (box = field_14) )
+		field_18 = box->vfunction71();
+	fn_0045f486( field_18 );
+}
+
+namespace tState_Namespace_CampaignSelector
+{
 
 // Takes the waiting messages up to 0x1000f (the "ExitYesNo" control), then closes the question and
 // switches two controls back on. False when that message has not come.
@@ -74,6 +117,16 @@ bool tState_CampaignSelector::fn_0045f400()
 
 }
 
+// FUNCTION: STARFLEETOP 0x0045f486
+void fn_0045f3d2_owner::fn_0045f486( int index )
+{
+	field_10->vfunction70( index );
+	field_14->vfunction70( index );
+	field_10->fn_0045f4c2();
+	field_14->fn_0045f4c2();
+	fn_0045f8bf();
+}
+
 // Hands the object's rectangle to its parent when it has one and the rectangle is not empty.
 // HYPOTHESIS: a member of tVisObject. The address sits in tVarButtonGroup's vftable, but
 // tListBox_Base, tScrollBar and tMetaMapControl call it directly on themselves, so it belongs
@@ -83,6 +136,28 @@ void tVisObject::fn_0045f4c2()
 {
 	if ( field_0C && !field_34.mIsEmpty() )
 		field_0C->vfunction32( &field_34 );
+}
+
+namespace tState_Namespace_CampaignSelector
+{
+
+// FUNCTION: STARFLEETOP 0x0045f500
+void tState_CampaignSelector::fn_0045f500()
+{
+	// MATCH-ONLY: 0x004d269b ignores the object the original loads into ecx for it, and is
+	// claimed as a plain function.
+	union { bool ( __stdcall *plain )( int, int, char ); bool ( fn_004d2636_object::*member )( int, int, char ); } enable;
+	enable.plain = ::fn_004d269b;
+
+	m_a4 = 1;
+	m_ec.clear();
+	m_a8 = false;
+	m_e8->fn_005db155();
+	m_fc = fn_005d5643()->fn_005d5a0f();
+	( m_2c.*enable.member )( (int)g_00844118, (int)g_00844128, false );
+	( m_2c.*enable.member )( (int)g_00844118, (int)g_00844130, false );
+}
+
 }
 
 // HYPOTHESIS: what creator.vfunction2 makes; only the slot of its virtual destructor (10) is known.

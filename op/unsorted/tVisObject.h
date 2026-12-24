@@ -90,10 +90,7 @@ struct tRect
 	// (0x004c84d7) calls it.
 	unsigned char mPointInside( int x, int y ) const;
 
-	inline unsigned char mIsEmpty( void ) const
-	{
-		return ( ( left >= right ) || ( top >= bottom ) );
-	};
+	unsigned char mIsEmpty( void ) const;
 
 	inline int mWidth( void ) const
 	{
@@ -107,6 +104,12 @@ struct tRect
 		return( ht >= 0 ? ht : 0 );
 	};
 };
+
+// FUNCTION: STARFLEETOP 0x0045f4e6
+inline unsigned char tRect::mIsEmpty( void ) const
+{
+	return ( ( left >= right ) || ( top >= bottom ) );
+}
 
 #endif	// tbasic_tRect_h
 
