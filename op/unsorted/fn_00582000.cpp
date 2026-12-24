@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include <algorithm>
 #include <vector>
 
 // HYPOTHESIS: an entry of 0x18 bytes, of which only the bit number at +0x0c is used.
@@ -67,6 +68,28 @@ bool fn_00582908_object::fn_00582908()
 	m00.Leave();
 	return result;
 }
+
+// The library's random_shuffle helper (<algorithm>) over one-byte elements.
+// HYPOTHESIS: the element is taken to be char; no caller shows its type.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00582926
+template<> void _Random_shuffle( char* _F, char* _L, int* )
+{
+	const int _RBITS = 15;
+	const int _RMAX = (1U << _RBITS) - 1;
+	char* _Next = _F;
+	for (unsigned long _X = 2; ++_Next != _L; ++_X)
+	{
+		unsigned long _Rm = _RMAX;
+		unsigned long _Rn = rand() & _RMAX;
+		for (; _Rm < _X && _Rm != ~0UL; _Rm = _Rm << _RBITS | _RMAX)
+			_Rn = _Rn << _RBITS | _RMAX;
+		iter_swap(_Next, _F + int(_Rn % _X));
+	}
+}
+};
 
 extern "C" int atexit(void (*func)(void));
 

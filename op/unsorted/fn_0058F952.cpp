@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_005c427c_Owner.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -24,6 +25,15 @@ public:
 	char	pad18[0x8];
 	float	m_20;
 };
+
+// FUNCTION: STARFLEETOP 0x0058f952
+void fn_005c427c_Owner::fn_0058f952()
+{
+	tOptex::tGuard guard( &m04 );
+
+	FUN_005c427c();
+	fn_0058f99e();
+}
 
 // FUNCTION: STARFLEETOP 0x0058fb4d
 float fn_0058fb4d_owner::fn_0058fb4d()

@@ -14,6 +14,12 @@ public:
 	void FUN_005c427c();
 	void FUN_005c23dc();
 	void FUN_005c2394();
+	// HYPOTHESIS: the two pairs below may belong to classes derived from this one; each takes
+	// the optex, calls FUN_005c427c and then its second function on the same object.
+	void fn_0058f952();
+	void fn_0058f99e();
+	void fn_0059b8c6();
+	void fn_0059b90e();
 
 	int		m00;
 	tOptex	m04;
