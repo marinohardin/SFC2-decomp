@@ -5,8 +5,32 @@
 
 #include <vector>
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/fn_00483387_owner.h"
 #include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/fn_0053cab7_elem.h"
+
+namespace nDataStore
+{
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053cab7
+template<> tOutput& operator<<( tOutput& output, const std::vector< fn_0053cab7_elem >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< fn_0053cab7_elem >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+}
 
 // HYPOTHESIS: stands for the vector's out-of-line members, whose class is not recovered.
 class fn_0053cb10_owner

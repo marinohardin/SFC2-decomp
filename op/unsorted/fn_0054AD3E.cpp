@@ -5,6 +5,29 @@
 
 #include <vector>
 #include "unsorted/tMetaMapHex.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+namespace nDataStore
+{
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054ad5b
+template<> tOutput& operator<<( tOutput& output, const std::vector< tMetaMapHex >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tMetaMapHex >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+}
 
 void fn_0054b24c(tMetaMapHex* _P, const tMetaMapHex& _V);
 

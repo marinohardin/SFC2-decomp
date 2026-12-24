@@ -5,8 +5,32 @@
 
 #include <vector>
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/fn_00463046_owner.h"
 #include "unsorted/tShipStrength.h"
+
+namespace nDataStore
+{
+
+// HYPOTHESIS: the element is tShipStrength, as for the input operator at 0x00535d1b.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00535cc2
+template<> tOutput& operator<<( tOutput& output, const std::vector< tShipStrength >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tShipStrength >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00535a23_owner

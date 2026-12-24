@@ -7,6 +7,7 @@
 #include "unsorted/tMissionCompleteResults.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tTeamMissionCompleteResults.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0053cf1f_owner
@@ -20,6 +21,24 @@ public:
 	char	pad00[0x8];
 	int	m_8;
 };
+
+// HYPOTHESIS: the output operator of the same vector; the element is passed to the tStreamable
+// operator unadjusted.
+// FUNCTION: STARFLEETOP 0x0053cd72
+nDataStore::tOutput& fn_0053cd72( nDataStore::tOutput& output, const std::vector< tObject_0053d20b >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tObject_0053d20b >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *(const nDataStore::tStreamable*)i;
+	}
+
+	return output;
+}
 
 // HYPOTHESIS: the elements are tTeamMissionCompleteResults, which the constructor and destructor
 // show; the vector's symbol keeps the placeholder element tObject_0053d20b.

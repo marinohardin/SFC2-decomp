@@ -12,7 +12,7 @@
 
 // HYPOTHESIS: the element class of the vector at +0x9c, as 0x0053cab7 is declared so far; the
 // copy constructor (0x00427160) points to tPlayingTeamInfo.
-class fn_0053cab7_elem;
+#include "unsorted/fn_0053cab7_elem.h"
 
 namespace nDataStore
 {
