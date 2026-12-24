@@ -23,7 +23,7 @@ class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOT
 #include "unsorted/fn_0056ef05_owner.h"
 bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC.cpp
 #include "unsorted/fn_005430ad_owner.h"
-//
+#include "unsorted/fn_004859f4_tree.h"	// the increment of the map vfunction62 walks
 //
 //
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
@@ -897,4 +897,50 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction59( tShip* ship )
 #line 1152
 	validate( ship );
 	fDatabase->UnLock( ship );
+}
+#line 902
+// The three functions below follow the one above in the exe and use the same instances of the
+// character query's vector members as 0x0056c7c0, which only one unit can define.
+// HYPOTHESIS: the queries' accessors are tServCharacter's; they are claimed on
+// fn_005430ad_owner, the placeholder class unsorted/fn_00543000.cpp gives the same record, so
+// their addresses are cast.
+typedef nDatabase::tMemberEval<tServCharacter, std::string, std::equal_to<std::string> > fn_0056e792_eval;
+typedef nDatabase::tMemberEval<tServCharacter, tHexPoint, std::equal_to<tHexPoint> > fn_0056e93f_eval;
+
+// FUNCTION: STARFLEETOP 0x0056e792
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction60( std::string value, std::vector<tServCharacter>* characters )
+{
+	nDatabase::tQuery<tServCharacter> query;
+	fn_0056e792_eval eval( (fn_0056e792_eval::iAccessor)&fn_005430ad_owner::fn_005433a7, value );
+	query.AddEval( &eval );
+	fDatabase->fn_0056f19b( query, characters );
+}
+
+// FUNCTION: STARFLEETOP 0x0056e86e
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction61( std::string value, std::vector<tServCharacter>* characters )
+{
+	nDatabase::tQuery<tServCharacter> query;
+	fn_0056e792_eval eval( (fn_0056e792_eval::iAccessor)&fn_005430ad_owner::fn_00543459, value );
+	query.AddEval( &eval );
+	fDatabase->fn_0056f19b( query, characters );
+}
+
+// FUNCTION: STARFLEETOP 0x0056e93f
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction62( const std::map<std::pair<int, int>, tHexPoint>& points, std::vector<tServCharacter>* characters )
+{
+	std::vector<nDatabase::tEval<tServCharacter>*> evals;
+	nDatabase::tQuery<tServCharacter> query( nDatabase::tQuery<tServCharacter>::kOr );
+	for( std::map<std::pair<int, int>, tHexPoint>::const_iterator point = points.begin(); point != points.end(); point++ )
+	{
+		fn_0056e93f_eval* eval = new fn_0056e93f_eval( (fn_0056e93f_eval::iAccessor)&fn_005430ad_owner::fn_005434b1, (*point).second );
+		evals.push_back( eval );
+		query.AddEval( eval );
+	}
+
+	fDatabase->fn_0056f19b( query, characters );
+
+	for( std::vector<nDatabase::tEval<tServCharacter>*>::iterator i = evals.begin(); i != evals.end(); i++ )
+	{
+		delete *i;
+	}
 }

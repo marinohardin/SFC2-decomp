@@ -10,7 +10,7 @@
 
 #pragma once
 
-#include <set>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -150,10 +150,10 @@ namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle : public tAsyncDa
 		// queries tQuery<tServCharacter> (vftable 0x007b2a78) through fn_0056f19b on fDatabase.
 		virtual void vfunction60( std::string value, std::vector<tServCharacter>* characters );
 		virtual void vfunction61( std::string value, std::vector<tServCharacter>* characters );
-		// HYPOTHESIS: 0x0056e93f walks a tree of tHexPoint values (node +8 copied into a
-		// tHexPoint; the iterator increment is folded with a std::map's) and queries characters
-		// (ret 8). A std::set is the simplest container that fits.
-		virtual void vfunction62( const std::set<tHexPoint>& points, std::vector<tServCharacter>* characters );
+		// 0x0056e93f walks a map of hexes by their two coordinates (its increment is 0x00485d0b;
+		// the tHexPoint is at +8 of the value) and queries the characters at any of them (ret 8).
+		// HYPOTHESIS: the map is passed by constant reference.
+		virtual void vfunction62( const std::map<std::pair<int, int>, tHexPoint>& points, std::vector<tServCharacter>* characters );
 		// HYPOTHESIS: 0x0056ea61 takes one pointer (ret 4), reads five of its fields into a
 		// tQuery<tNotify> and returns whether the query found any 0x88-byte tNotify.
 		virtual bool vfunction63( tNotify* notify );
