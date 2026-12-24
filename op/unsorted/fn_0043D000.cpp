@@ -79,14 +79,14 @@ char fn_0043d2e8_owner::fn_0043d2e8()
 // FUNCTION: STARFLEETOP 0x0043d2ef ??0?$tValueI@VtString@@@@QAE@XZ
 
 
-// MATCH-ONLY: with inline expansion off, makes this unit emit the constructor above. Not a
-// function of the original.
-#pragma inline_depth( 0 )
-void fn_emit_tValueI_tString()
+// MATCH-ONLY: never called; an array of the class makes the compiler emit the constructor above.
+// Not a function of the original.
+
+
+tValueI<tString> *fn_emit_tValueI_tString()
 {
-	tValueI<tString> value;
+	return new tValueI<tString>[2];
 }
-#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0043d344
 template<>

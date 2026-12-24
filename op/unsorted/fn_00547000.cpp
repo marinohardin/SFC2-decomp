@@ -28,6 +28,20 @@ void tNewsStory::fn_0054715e( long field0C, long field10 )
 #include <vector>
 
 #include "Common/Log/LogStream.h"
+
+// MATCH-ONLY: the append operator+ uses, written as the unit that claims it (0x0040ed42) writes it.
+template<> inline std::string& std::string::append( const char* _S, size_type _M )
+{
+	if (npos - _Len <= _M)
+		_Xlen();
+	size_type _N;
+	if (0 < _M && _Grow(_N = _Len + _M))
+	{
+		std::char_traits<char>::copy(_Ptr + _Len, _S, _M);
+		_Eos(_N);
+	}
+	return (*this);
+}
 #include "Common/Settings.h"
 #include "unsorted/fn_00402d77_Obj.h"
 

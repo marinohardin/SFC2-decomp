@@ -25,14 +25,14 @@ inline tOptex::tGuard::~tGuard()
 }
 
 #include "unsorted/fn_005c75f8_Object.h"
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the member's class under a name of its own: this unit expands the destructor with an
+// unwind state 0x005c753e does not have, and VC6 emits what it expands.
+struct fn_005c664b_member
+{
+	~fn_005c664b_member() { ( (fn_005c75f8_Object*)this )->fn_005c75f8(); }
+	void*	field_00;
+	tOptex	field_04;
+};
 
 
 
@@ -71,7 +71,7 @@ protected:
 	// +0x100: ended by ~tStreamable alone, 0x30 bytes.
 	// HYPOTHESIS: the clock's current time.
 	tCurrentTime	field_100;
-	fn_005c75f8_Object	field_130;
+	fn_005c664b_member	field_130;
 	// +0x148: ended by the empty body at 0x005d80e0.
 	// HYPOTHESIS: the class of tMapRelayS's last member, which ends with the same shared body.
 	fn_005c19a3_Object	field_148;
