@@ -55,6 +55,13 @@ public:
     // officer, with the states of its four check buttons and with 0 or 1.
     void fn_0043b1eb(char param_1, char param_2, char param_3, char param_4);
     void fn_0043b326(int param_1);
+    // HYPOTHESIS: members of this class by their use of the array at +0x1ac: the entry whose
+    // field_00 is the id, or null; the same, taking a free entry (field_00 is -1) when there is
+    // none; and the release of the id's entry.
+    fn_0043acb4_Object *fn_0043af3f(long param_1);
+    fn_0043acb4_Object *fn_0043af72(long param_1);
+    void fn_0043afb6(long param_1);
+    void fn_0043b14b(long param_1);
 
     std::vector<fn_0043ace5_Object *> field_b0;
     long field_c0;

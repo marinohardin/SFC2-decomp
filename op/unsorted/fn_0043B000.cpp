@@ -5,6 +5,19 @@
 
 #include "unsorted/tCommunicationsOfficerSystem.h"
 
+// FUNCTION: STARFLEETOP 0x0043b14b
+void tCommunicationsOfficerSystem::fn_0043b14b(long param_1)
+{
+    fn_0043acb4_Object *entry = fn_0043af3f(param_1);
+    if (entry)
+    {
+        entry->field_5c = 0;
+        if (entry->field_00 == field_1a8)
+            fn_0043afb6(param_1);
+        entry->field_00 = -1;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0043b23e
 void tCommunicationsOfficerSystem::fn_0043b23e()
 {

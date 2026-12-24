@@ -117,6 +117,38 @@ void tEngineGroupSystem::vfunction39(float param_1)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x00439718
+void tEngineGroupSystem::fn_00439718()
+{
+    if (!field_78)
+    {
+        field_78 = true;
+        field_70 = g_0090bef0 + 0.5;
+        ((tShipSystems*)field_2c)->vfunction141((int)vfunction86());
+        ((tShipSystems*)field_2c)->vfunction16();
+
+        vfunction33_result* owner = vfunction33();
+        g_0084b47c->vfunction7(0x92, owner->field_1c);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00439779
+void tEngineGroupSystem::fn_00439779()
+{
+    if (field_78)
+    {
+        field_78 = false;
+        double now = g_0090bef0;
+        if (0.5 - (field_70 - now) > 0.03f)
+            fn_004397ec();
+        ((tShipSystems*)field_2c)->vfunction141((int)vfunction86());
+        ((tShipSystems*)field_2c)->vfunction16();
+
+        vfunction33_result* owner = vfunction33();
+        g_0084b47c->vfunction7(0x93, owner->field_1c);
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004397ec
 void tEngineGroupSystem::fn_004397ec()
 {
