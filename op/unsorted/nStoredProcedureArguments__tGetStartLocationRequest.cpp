@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nStoredProcedureArguments__tGetStartLocationRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 // FUNCTION: STARFLEETOP 0x0054bc4f
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
@@ -14,4 +15,11 @@ nStoredProcedureArguments::tGetStartLocationRequest* nStoredProcedureArguments::
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0054bc6b
+nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32 param_3 )
+	: tRequestWithResponse( replyAddress, param_2 )
+	, field_18( param_3 )
+{
 }

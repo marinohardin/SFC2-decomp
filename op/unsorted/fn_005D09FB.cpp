@@ -120,6 +120,7 @@ public:
 	iterator fn_0055dd78(iterator where);
 	void fn_005d0f7f(fn_005d0e0c_node* n);
 	iterator begin() { return iterator(m_head->left); }
+	~fn_005d0e0c_tree();
 
 	char m_00[4];
 	fn_005d0e0c_node* m_head;
@@ -127,6 +128,17 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// HYPOTHESIS: that tree's destructor.
+// FUNCTION: STARFLEETOP 0x005d0dd4
+fn_005d0e0c_tree::~fn_005d0e0c_tree()
+{
+	fn_005d0e0c(begin(), iterator(m_head));
+	::operator delete(m_head);
+	m_head = 0, m_size = 0;
+	::operator delete(m_nil);
+	m_nil = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x005d0e0c
 fn_005d0e0c_tree::iterator fn_005d0e0c_tree::fn_005d0e0c(iterator first, iterator last)

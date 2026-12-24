@@ -10,11 +10,13 @@
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the clock
+void *fn_004f367d();	// HYPOTHESIS: the return type, as fn_004f2cb9
 
 // HYPOTHESIS: laid out as tETrait_Explosion; only the members slot 3 uses are named.
 class tETrait_Explosion_Debris : public tETrait
 {
 public:
+	tETrait_Explosion_Debris();
 	virtual ~tETrait_Explosion_Debris();
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 	tETrait_Explosion_Debris* scalar_deleting_destructor( unsigned char flags );
@@ -26,6 +28,16 @@ public:
 	tPoint3 field_20;
 	void    *field_2c;	// HYPOTHESIS: an effect (tFx_Base)
 };
+
+// FUNCTION: STARFLEETOP 0x00537129
+tETrait_Explosion_Debris::tETrait_Explosion_Debris()
+{
+	field_10 = g_00c7c148;
+	field_18 = 0.0f;
+	field_1c = 0.0f;
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = fn_004f367d();
+}
 
 // FUNCTION: STARFLEETOP 0x0053718d
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so

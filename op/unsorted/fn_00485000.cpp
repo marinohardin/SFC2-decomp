@@ -15,6 +15,26 @@ char *fn_004857c2()
 	return &g_00915668;
 }
 
+#include <map>
+#include <string>
+
+#include "Common/Thread/SingleAccessWrapper.h"
+
+template<> void tSingleAccessWrapper<std::map<std::string, double> >::Delete();
+template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in
+// unsorted/fn_004D2000.cpp: the original sets no unwind state after calling it.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
+
+// The game's out-of-line copies of the SDK's tSingleAccessWrapper destructor for those two maps.
+// MATCH-ONLY: written as specializations so the bodies sit in this unit.
+// FUNCTION: STARFLEETOP 0x0048586d
+template<> tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
 // HYPOTHESIS: a locked value; no name for the class is recovered. tState_SupplyDock holds two
 // members with a tOptex at +0x4.
 class fn_0048589c_Lock
@@ -31,6 +51,12 @@ public:
 fn_0048589c_Lock::fn_0048589c_Lock()
 	: m00( 0 ), m04( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004858c4
+template<> tSingleAccessWrapper<std::map<std::string, float> >::~tSingleAccessWrapper()
+{
+	Delete();
 }
 
 #include <map>
