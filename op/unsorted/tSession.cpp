@@ -339,7 +339,7 @@ void tHtmlParser::fn_006904d0()
 			{
 				tObjBase	*object = g_00c690d0->fn_00674750( group );
 				if ( object )
-					browser = dynamic_cast< tVisObject * >( object );
+					browser = dynamic_cast< tBrowser * >( (tVisObject *)object );
 			}
 			if ( !browser )
 			{
@@ -380,7 +380,7 @@ void tHtmlParser::fn_006904d0()
 								}
 							}
 							else
-								browser = dynamic_cast< tVisObject * >( object );
+								browser = dynamic_cast< tBrowser * >( (tVisObject *)object );
 						}
 					}
 					if ( !browser )

@@ -221,7 +221,7 @@ long tDynamicMemoryFreeListViaHandles::mGetPreviousCircularListMemberHandle(tLis
 		return -1;
 	long handle = aMember->mGetPreviousListHandle();
 	if (handle == -1)
-		handle = vfunction4();
+		handle = mGetLastListMemberHandle();
 	return handle;
 }
 
@@ -232,7 +232,7 @@ long tDynamicMemoryFreeListViaHandles::mGetNextCircularListMemberHandle(tListMem
 		return -1;
 	long handle = aMember->vfunc_10();
 	if (handle == -1)
-		handle = vfunction3();
+		handle = mGetFirstListMemberHandle();
 	return handle;
 }
 

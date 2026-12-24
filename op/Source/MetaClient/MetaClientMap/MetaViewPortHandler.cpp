@@ -41,7 +41,7 @@ inline tOptex::~tOptex() throw()
 }
 #include "unsorted/fn_005e92ef_erase.h"
 #include "unsorted/fn_005e9002_owner.h"
-#include "unsorted/tDynamicMemoryFreeList.h"
+#include "unsorted/tDynamicMemoryFreeListViaHandles.h"
 #include "unsorted/tObject_005ea7f8.h"
 #include "unsorted/tObject_005ea858.h"
 #include "unsorted/tMetaClientMapPanel_Delete.h"
@@ -395,9 +395,9 @@ void tMetaClientMapPanel::fn_005e620c( long x, long y, bool* changed )
 // getters (0x00407d08, 0x004088d6).
 // MATCH-ONLY: the casts reach begin, end and push_back (0x005e907e) under the one symbol the
 // table claims for each body.
-// HYPOTHESIS: not exact only in the names of the two getters called for begin and end: the SDK
-// evidence knows those addresses as tDynamicMemoryFreeListViaHandles::mGetFirstListMemberHandle
-// and mGetLastListMemberHandle, the table under the claims used here. The code bytes agree.
+// MATCH-ONLY: begin and end are folded with tDynamicMemoryFreeListViaHandles::
+// mGetFirstListMemberHandle and mGetLastListMemberHandle, the names the SDK evidence gives
+// those addresses.
 // FUNCTION: STARFLEETOP 0x005e62c4
 void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 {
@@ -405,8 +405,8 @@ void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 	tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::iPtr list = field_fc.field_60.Lock();
 	fn_005ea9ce_pred match( entry );
 
-	if( std::find_if( (fn_005ea9ce_elem*) ( (tDynamicMemoryFreeList*) &*list )->tDynamicMemoryFreeList::vfunction3(),
-		(fn_005ea9ce_elem*) ( (tListMember*) &*list )->tListMember::vfunction3(), match ) == ( *list ).end() )
+	if( std::find_if( (fn_005ea9ce_elem*) ( (tDynamicMemoryFreeListViaHandles*) &*list )->tDynamicMemoryFreeListViaHandles::mGetFirstListMemberHandle(),
+		(fn_005ea9ce_elem*) ( (tDynamicMemoryFreeListViaHandles*) &*list )->tDynamicMemoryFreeListViaHandles::mGetLastListMemberHandle(), match ) == ( *list ).end() )
 		( (fn_005e907e_object*) &*list )->fn_005e907e( (long) &entry );
 	list.Done();
 }

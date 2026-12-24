@@ -214,11 +214,11 @@ public:
 	int f00;
 };
 
-// The vector whose _Destroy is 0x0072a7e0, which destroys 4-byte elements with 0x00729470, the
-// destructor of tSmartPtr<tLanguageTag>.
-// MATCH-ONLY: a class of its own that adds nothing to the vector, because fn_00721000.cpp defines
-// the destructor of the wrapper of the plain vector (0x00721a80).
-class fn_0072c6f0_vector : public std::vector< tSmartPtr< tLanguageTag > >
+// HYPOTHESIS: the vector whose _Destroy is 0x0072a7e0: 4-byte elements of unknown type, destroyed by
+// 0x00729470. The SDK evidence names both after tSmartPtr<tLanguageTag>, whose vector and
+// destructor are 0x007212e0 and 0x005d8703, so 0x0072c6f0 differs in that one name.
+class fn_0072a7e0_elem { public: ~fn_0072a7e0_elem(); int f00; };
+class fn_0072c6f0_vector : public std::vector< fn_0072a7e0_elem >
 {
 };
 

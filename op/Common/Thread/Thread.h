@@ -117,8 +117,8 @@ public:
 	tType operator=( tType value );
 };
 
-// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
-// FUNCTION: STARFLEETOP 0x005d8e25
+// The <bool> instance is 0x005d8e25, left unclaimed: a speed-built unit compiles its own copy,
+// and no SDK library holds one to compare it with.
 template< typename tType >
 inline tType tInterlockedScalar<tType>::operator=( tType value )
 {

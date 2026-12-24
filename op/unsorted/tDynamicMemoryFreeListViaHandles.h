@@ -29,10 +29,10 @@ public:
 	virtual tListMemberWithHandle *mGetListMemberWithHandleFromHandle(long handle);							// 1
 	// HYPOTHESIS: resets the list to empty (0x00435391).
 	virtual void vfunction2();																					// 2
-	// HYPOTHESIS: slots 3 and 4 return the handles of the list's ends (0x0066e0f0 and 0x0066ea20
-	// start their walks from them); which is the head is not known.
-	virtual long vfunction3();																					// 3
-	virtual long vfunction4();																					// 4
+	// Slots 3 (0x00407d08), 4 (0x004088d6) and 39 (0x0043666d) have the names of the SDK
+	// library's bodies at those addresses.
+	virtual long mGetFirstListMemberHandle();																			// 3
+	virtual long mGetLastListMemberHandle();																			// 4
 	virtual tListMemberWithHandle *vfunction5();																// 5
 	virtual tListMemberWithHandle *vfunction6();																// 6
 	virtual long vfunction7(long handle);																		// 7
@@ -68,8 +68,8 @@ public:
 	virtual long mGetZeroIndexedListMemberPosition(tListMemberWithHandle *member);								// 37
 	// HYPOTHESIS: a truth (the sound channel tests it on its command lists before it is ready).
 	virtual unsigned char vfunction38();																		// 38
-	// HYPOTHESIS: the number of members (0x0066e0f0 tests it before reading the first one).
-	virtual long vfunction39();																					// 39
+	// The number of members (0x0066e0f0 tests it before reading the first one).
+	virtual long mNumberOfMembers();																			// 39
 	virtual void mClearList();																					// 40
 	virtual void mDeleteListMembers();																			// 41
 	virtual void vfunction42();																					// 42

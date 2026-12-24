@@ -61,7 +61,7 @@ void tSoundChannel::mSetFinishSoundCallback(long callback)
 // FUNCTION: STARFLEETOP 0x00646910
 long tSoundChannel::mGetNumberOfAttachments()
 {
-    return (&field_0xec)->vfunction39();
+    return (&field_0xec)->mNumberOfMembers();
 }
 
 // FUNCTION: STARFLEETOP 0x00646930

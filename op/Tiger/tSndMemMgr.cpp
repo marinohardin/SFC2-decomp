@@ -15,7 +15,7 @@ tListMemberWithHandle *tSoundMemoryBlockList::mGetListMemberWithHandleFromHandle
 // FUNCTION: STARFLEETOP 0x0066d900
 unsigned char tSoundMemoryBlockList::mInsertIntoList(long handle)
 {
-    long firstHandle = vfunction3();
+    long firstHandle = mGetFirstListMemberHandle();
     tListMemberWithHandle *newMember = mGetListMemberWithHandleFromHandle(handle);
     tListMemberWithHandle *member = mGetListMemberWithHandleFromHandle(firstHandle);
     while (member != 0) {
@@ -299,7 +299,7 @@ unsigned long tSoundMemoryBlockManager::mNewBlock(unsigned long size, void (*cal
         return 0;
     }
 
-    if (field_14.vfunction39() == 0) {
+    if (field_14.mNumberOfMembers() == 0) {
         field_34 = -1;
         if (!mFreeLowestPriorityBlockWithNoLocks()) {
             if (atgSoundPart->mAreWeInInterruptMode() == 1) {
@@ -318,7 +318,7 @@ unsigned long tSoundMemoryBlockManager::mNewBlock(unsigned long size, void (*cal
         }
     }
 
-    long handle = field_14.vfunction3();
+    long handle = field_14.mGetFirstListMemberHandle();
     field_34 = -1;
     while (field_04[handle].mGetNumberOfBlocks() < blocksNeeded) {
         if (!mFreeLowestPriorityBlockWithNoLocks()) {
@@ -336,7 +336,7 @@ unsigned long tSoundMemoryBlockManager::mNewBlock(unsigned long size, void (*cal
             }
             return 0;
         }
-        handle = field_14.vfunction3();
+        handle = field_14.mGetFirstListMemberHandle();
     }
 
     // HYPOTHESIS: slot +0x80 takes the block out of the free list here, as in
@@ -552,7 +552,7 @@ unsigned char tSoundMemoryBlockManager::mFreeLowestPriorityBlockWithNoLocks()
     // Resume the walk where the last call stopped, or start it over.
     long handle = field_34;
     if (handle == -1) {
-        handle = field_24.vfunction4();
+        handle = field_24.mGetLastListMemberHandle();
     }
     while (handle >= 0) {
         if (field_04[handle].mGetNumberOfLocks() <= 0) {

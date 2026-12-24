@@ -8,6 +8,8 @@
 #include <stdio.h>
 
 #include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/tDynamicMemoryFreeListViaHandles.h"
+#line 11
 #include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
 #include "Common/MemberCallback.h"
 
@@ -28,9 +30,9 @@ void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string par
 {
 	// HYPOTHESIS: the getter at 0x0043666d returns the dword at +0xc of the buffer; the linker
 	// folded identical bodies, so the method the original named here is not known.
-	// MATCH-ONLY: the cast reaches that body under the one symbol the table claims for it.
+	// MATCH-ONLY: the cast reaches that body under the symbol the SDK evidence gives it.
 	fn_005739a2(param_1, param_2, param_3,
-		((tDynamicMemoryFreeList*)&param_4)->tDynamicMemoryFreeList::vfunction17(),
+		((tDynamicMemoryFreeListViaHandles*)&param_4)->tDynamicMemoryFreeListViaHandles::mNumberOfMembers(),
 		param_4.Size(), param_5);
 }
 

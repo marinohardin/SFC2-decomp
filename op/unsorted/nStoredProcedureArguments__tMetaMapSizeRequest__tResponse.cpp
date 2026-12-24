@@ -1,4 +1,6 @@
 #include "unsorted/nStoredProcedureArguments__tMetaMapSizeRequest.h"
+#include "unsorted/tMetaLocationSpec.h"
+#line 2
 
 namespace nStoredProcedureArguments
 {
@@ -11,7 +13,7 @@ namespace nStoredProcedureArguments
 // object is deleted when bit 0 of the flag is set.
 tMetaMapSizeRequest::tResponse* tMetaMapSizeRequest::tResponse::scalar_deleting_destructor( unsigned char flags )
 {
-	this->tResponse::~tResponse();
+	((tMetaLocationSpec*)this)->tMetaLocationSpec::~tMetaLocationSpec();
 	if( flags & 1 )
 		::operator delete( this );
 	return this;

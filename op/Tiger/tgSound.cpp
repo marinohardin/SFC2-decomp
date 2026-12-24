@@ -1624,7 +1624,7 @@ long tSoundChannel::mGetTotalBytesLeftToPlay()
     }
     // HYPOTHESIS: the original calls the list through its vtable, so through a pointer.
     tSoundCommandList* attachments = &field_0xec;
-    long handle = attachments->vfunction3();
+    long handle = attachments->mGetFirstListMemberHandle();
     long total = 0;
     tSoundChannelCommand* command = (tSoundChannelCommand*)attachments->mGetListMemberWithHandleFromHandle(handle);
     while (command != 0)
@@ -1790,7 +1790,7 @@ void tSoundChannel::mClearAttachments()
     else
     {
         field_0x10c = field_0x100;
-        field_0x108 = (&field_0xec)->vfunction3();
+        field_0x108 = (&field_0xec)->mGetFirstListMemberHandle();
     }
 }
 
@@ -2026,7 +2026,7 @@ tSoundSelection* tSoundChannel::mGetLastSelectionToAttach()
     tSoundCommandList* attachments = &field_0xec;
     // HYPOTHESIS: the original reuses one variable as the loop counter and the handle, so the
     // first handle is dropped and the walk counts on from each returned handle.
-    long handle = attachments->vfunction3();
+    long handle = attachments->mGetFirstListMemberHandle();
     for (handle = 0; handle < index; handle++)
         handle = attachments->vfunction9(handle);
     tSoundChannelCommand* command = (tSoundChannelCommand*)atgSoundPart->mGetSoundChannelCommandPtrFromHandle(handle);
@@ -2268,12 +2268,12 @@ void tSoundChannel::mReset(iTruth param_1)
         if (mDoWeRetainSelections() == 1 || param_1 == 1)
         {
             field_0x10c = field_0x100;
-            field_0x108 = (&field_0xec)->vfunction3();
+            field_0x108 = (&field_0xec)->mGetFirstListMemberHandle();
             // HYPOTHESIS: the original calls the list through its vtable, so through a pointer.
             tSoundCommandList* attachments = &field_0xec;
             field_0x114 = 0;
-            long handle = (&field_0xec)->vfunction3();
-            if (attachments->vfunction39() > 0)
+            long handle = (&field_0xec)->mGetFirstListMemberHandle();
+            if (attachments->mNumberOfMembers() > 0)
             {
                 tSoundChannelCommand* command = (tSoundChannelCommand*)attachments->mGetListMemberWithHandleFromHandle(handle);
                 while (command != 0)
@@ -2356,7 +2356,7 @@ iTruth tSoundChannel::mTestInList()
 #line 2950
     if (field_0x108 != -1)
     {
-        for (long handle = (&field_0xec)->vfunction3(); handle != -1; handle = (&field_0xec)->vfunction9(handle))
+        for (long handle = (&field_0xec)->mGetFirstListMemberHandle(); handle != -1; handle = (&field_0xec)->vfunction9(handle))
         {
             if (handle == field_0x108)
                 return 1;
@@ -2910,7 +2910,7 @@ iTruth tSoundChannel::mPlaySpecialLoop(long param_1, long param_2, long param_3,
         field_0x150 = field_0x100 + param_2;
         field_0x154 = field_0x100 + param_3;
         field_0x158 = field_0x100 + param_4;
-        field_0x108 = (&field_0xec)->vfunction3();
+        field_0x108 = (&field_0xec)->mGetFirstListMemberHandle();
         mReset(0);
         return kFalse;
     }
@@ -2974,7 +2974,7 @@ void tgSoundPart::mUpdate()
         field_0x28(field_0x2c);
         field_0xc8--;
     }
-    long numberOfChannels = field_0x40.vfunction39();
+    long numberOfChannels = field_0x40.mNumberOfMembers();
     mReleaseControl();
     for (long channelIndex = 0; channelIndex < numberOfChannels; channelIndex++)
     {
@@ -2982,7 +2982,7 @@ void tgSoundPart::mUpdate()
         xAttemptToGainControl(__FILE__, __LINE__, 0, 1);
         try
         {
-            long handle = field_0x40.vfunction3();
+            long handle = field_0x40.mGetFirstListMemberHandle();
             field_0x40.vfunction32(handle);
             if (handle != -1)
             {
@@ -2993,9 +2993,9 @@ void tgSoundPart::mUpdate()
                 if (channel == 0)
                 {
 #line 3667
-                    SOUND_ERROR(("Trouble %ld-- shouldn't be active,%ld", handle, field_0x40.vfunction39())); SOUND_ERROR((" -- %s %d\n", __FILE__, __LINE__));
+                    SOUND_ERROR(("Trouble %ld-- shouldn't be active,%ld", handle, field_0x40.mNumberOfMembers())); SOUND_ERROR((" -- %s %d\n", __FILE__, __LINE__));
 #line 3670
-                    SOUND_ERROR((" REMOVE -- %ld", field_0x40.vfunction39())); SOUND_ERROR((" -- %s %d\n", __FILE__, __LINE__));
+                    SOUND_ERROR((" REMOVE -- %ld", field_0x40.mNumberOfMembers())); SOUND_ERROR((" -- %s %d\n", __FILE__, __LINE__));
                 }
                 else if ((long)channel->mGetUpdateMode() == 4)
                 {
@@ -3066,7 +3066,7 @@ void tgSoundPart::mUpdateAtInterrupt()
     }
     // HYPOTHESIS: the original calls the list through its vtable, so through a pointer.
     tSoundChannelList* activeChannels = &field_0x40;
-    long handle = activeChannels->vfunction3();
+    long handle = activeChannels->mGetFirstListMemberHandle();
     vfunction126();
     while (handle != -1)
     {
@@ -4480,7 +4480,7 @@ long tgSoundPart::mGetNumberCurrentlyPlaying()
 #line 5891
     xAttemptToGainControl(__FILE__, __LINE__, 0, 1);
     long count = 0;
-    for (long handle = field_0x40.vfunction3(); handle != -1; handle = field_0x40.vfunction9(handle))
+    for (long handle = field_0x40.mGetFirstListMemberHandle(); handle != -1; handle = field_0x40.vfunction9(handle))
     {
         tSoundChannel* channelPtr = mGetSoundChannelPtrFromHandle(handle);
         if (channelPtr != 0 && channelPtr->vfunction52() == 32)
@@ -4634,7 +4634,7 @@ unsigned char tgSoundPart::mSetGlobalFrequency(float frequency)
 #line 6176
     xAttemptToGainControl(__FILE__, __LINE__, 0, 1);
     field_0x60 = frequency;
-    for (long handle = field_0x40.vfunction3(); handle != -1; handle = field_0x40.vfunction9(handle))
+    for (long handle = field_0x40.mGetFirstListMemberHandle(); handle != -1; handle = field_0x40.vfunction9(handle))
     {
         tSoundChannel* channelPtr = mGetSoundChannelPtrFromHandle(handle);
         if (channelPtr != 0 && !channelPtr->mAreWeFixedFrequency())
@@ -4657,7 +4657,7 @@ unsigned char tgSoundPart::mSetGlobalPan(long pan)
 #line 6221
     xAttemptToGainControl(__FILE__, __LINE__, 0, 1);
     field_0x50 = pan;
-    for (long handle = field_0x40.vfunction3(); handle != -1; handle = field_0x40.vfunction9(handle))
+    for (long handle = field_0x40.mGetFirstListMemberHandle(); handle != -1; handle = field_0x40.vfunction9(handle))
     {
         tSoundChannel* channelPtr = mGetSoundChannelPtrFromHandle(handle);
         if (channelPtr != 0 && !channelPtr->mAreWeFixedPan())
@@ -4684,7 +4684,7 @@ unsigned char tgSoundPart::mSetGlobalVolume(long volume)
     else if (volume < 0) globalVolume = 0;
     field_0x54 = globalVolume;
     field_0x58 = globalVolume * 0.01;
-    for (long handle = field_0x40.vfunction3(); handle != -1; handle = field_0x40.vfunction9(handle))
+    for (long handle = field_0x40.mGetFirstListMemberHandle(); handle != -1; handle = field_0x40.vfunction9(handle))
     {
         tSoundChannel* channelPtr = mGetSoundChannelPtrFromHandle(handle);
         if (channelPtr != 0 && !channelPtr->mAreWeFixedVolume())
