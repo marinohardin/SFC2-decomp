@@ -54,6 +54,24 @@ void fn_0046305c_object::fn_0046305c( const int& value )
 	new( p ) int( value );
 }
 
+// HYPOTHESIS: a fill over a range of the elements of 0x00462fd8 through 0x00535877, which takes
+// the value by copy.
+// FUNCTION: STARFLEETOP 0x004632f5
+void fn_004632f5( tShipStrength* first, tShipStrength* last, const tShipStrength& value )
+{
+	for ( ; first != last; ++first )
+		first->fn_00535877( value );
+}
+
+// HYPOTHESIS: the backward copy over the same elements.
+// FUNCTION: STARFLEETOP 0x00463320
+tShipStrength* fn_00463320( tShipStrength* first, tShipStrength* last, tShipStrength* dest )
+{
+	while ( first != last )
+		(--dest)->fn_00535877( *--last );
+	return dest;
+}
+
 // HYPOTHESIS: the library's _Construct for the element of 0x00462fd8.
 // MATCH-ONLY: the element's copy constructor is the body at 0x00535833, which the table names
 // as tShipStrength's, so the objects are cast to that class.

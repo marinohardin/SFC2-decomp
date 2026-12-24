@@ -81,6 +81,19 @@ tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::
 #include <new>
 #include "unsorted/fn_0045e63a_record.h"
 
+// The library's copy_backward (<xutility>) for the campaign record.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x004613da
+template<> fn_0045e63a_record* copy_backward( fn_0045e63a_record* _F, fn_0045e63a_record* _L, fn_0045e63a_record* _X )
+{
+	while (_F != _L)
+		*--_X = *--_L;
+	return (_X);
+}
+}
+
 // HYPOTHESIS: the library's _Construct for the campaign record, whose implicit copy constructor
 // is the body at 0x004614d3.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -116,6 +129,9 @@ tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, con
 
 // MATCH-ONLY: serves 0x00461450, which VC6 emits with the class's vftable.
 template class tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >;
+
+// The campaign record's implicit copy assignment, which the copy_backward above calls.
+// FUNCTION: STARFLEETOP 0x0046146c ??4fn_0045e63a_record@@QAEAAV0@ABV0@@Z
 
 template tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& > CreateCallback( tState_Namespace_CampaignSelector::tState_CampaignSelector* object, void (tState_Namespace_CampaignSelector::tState_CampaignSelector::*func)( const tServerListAquisition::tServerInfo& result ) );
 
