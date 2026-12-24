@@ -36,6 +36,9 @@ public:
 	// 0x00567270 calls the destructor out of line (0x0053ebd1).
 	virtual ~tPreparedMissions();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
+	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
+	virtual void SQLFillUpdateStream( std::stringstream* SQL, bool lastOne = false );
 	virtual const char* SQLTableName() const;
 	virtual const char* SQLFieldNames() const;
 	// The name is 0x00567270's assertion text; 0x0056d9d3 queries on it.
