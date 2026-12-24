@@ -2,6 +2,10 @@
 // Evidence:  class (RTTI; original file unknown)
 
 #include "tAICaptain.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_00523967_member94.h"
+
+extern tEntityMgr g_008e1060;
 
 // FUNCTION: STARFLEETOP 0x00514ed8
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
@@ -12,6 +16,23 @@ tAIDefensiveOfficer* tAIDefensiveOfficer::scalar_deleting_destructor( unsigned c
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x00514f06
+void tAIDefensiveOfficer::fn_00514f06(int *param_1, int param_2)
+{
+	if (!field_0x24)
+	{
+		field_0x24 = 1;
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+		if (ship)
+		{
+			tObject_00523967_member94 *object = ship->field_0xad4->vfunction94();
+			if (object)
+				object->vfunction105();
+		}
+	}
+	field_0x28 = param_2;
 }
 
 // FUNCTION: STARFLEETOP 0x00514f4b

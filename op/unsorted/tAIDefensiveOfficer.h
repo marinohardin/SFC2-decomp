@@ -22,6 +22,9 @@ public:
 	// defensive officers' answers. Not slot 6 of tAIOfficer, which returns nothing
 	// (0x0051f9e9), so taken as the first slot after tAIOfficer's.
 	virtual float vfunction15(int *param_1, int param_2);
+	// HYPOTHESIS: slot 2: on the first call, calls slot 105 of the ship's object from slot 94;
+	// then keeps the target ID.
+	void fn_00514f06(int *param_1, int param_2);
 	// HYPOTHESIS: a mode 0x0051e613 tests for 0 to 5 and hands to the helm officer.
 	int fn_00515288();
 	// HYPOTHESIS: a value 0x0051e613 hands to the helm officer with the mode.
