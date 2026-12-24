@@ -13,6 +13,7 @@
 #include "unsorted/fn_00510a85_object.h"
 #include "unsorted/fn_00524f48_List.h"
 #include "unsorted/tScrollText_Base.h"
+#include "unsorted/tEntityShip.h"
 #include <list>
 
 // The entity manager, the object at 0x008e1060.
@@ -508,6 +509,81 @@ void fn_005253d7_owner::fn_005253d7(int a1, int a2)
 {
 	m_28 = a1;
 	m_2c = a2;
+}
+
+// HYPOTHESIS: the list node and the members 0x005253e8 and 0x00525458 use: the two flags at
+// +0x20 and +0x21 of a node, the leader's ID and the flag at +0x48.
+class fn_005253e8_elem
+{
+public:
+	fn_005253e8_elem *	m_0;
+	char	pad04[0x4];
+	int	m_8;
+	char	pad0c[0x14];
+	bool	m_20;
+	bool	m_21;
+};
+
+class fn_005253e8_owner
+{
+public:
+	char	pad00[0x4];
+	fn_005253e8_elem *	m_4;
+	char	pad08[0x1c];
+	int	m_24;
+	char	pad28[0x20];
+	bool	m_48;
+};
+
+// HYPOTHESIS: 78.67%. The original places the shared `return true` between the leader tests and
+// the search; here the compiler puts it at the end and merges the two tests of +0x48 differently.
+// FUNCTION: STARFLEETOP 0x005253e8
+bool tObject_00525081::fn_005253e8(int aID, bool param_2)
+{
+	fn_005253e8_owner * self = (fn_005253e8_owner *)this;
+	if (fn_00525228(aID) && self->m_24 != -1) {
+		if ((aID == self->m_24 && !self->m_48) ||
+			(aID != self->m_24 && !self->m_48 && fn_005251e5(aID) != 3)) {
+			return true;
+		}
+		for (fn_005253e8_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
+			if (p->m_8 == aID && (p->m_20 || p->m_21)) {
+				if (param_2) {
+					p->m_20 = false;
+					p->m_21 = false;
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00525458
+bool tObject_00525081::fn_00525458(int aID)
+{
+	fn_005253e8_owner * self = (fn_005253e8_owner *)this;
+	if (fn_00525228(aID) && self->m_24 != -1 && aID != self->m_24 &&
+		(self->m_48 || fn_005251e5(aID) == 3)) {
+		fn_005253e8_elem * p = self->m_4->m_0;
+		if (p != self->m_4 && p->m_8 == aID) {
+			return p->m_20;
+		}
+	}
+	return false;
+}
+
+// HYPOTHESIS: whether the ship answers 0x00415672 for all of 0 to 5.
+// FUNCTION: STARFLEETOP 0x005254a3
+bool fn_005254a3(tEntityShip * ship)
+{
+	for (int i = 0; i <= 5; i++) {
+		if (!ship->fn_00415672(i)) {
+			return false;
+		}
+	}
+	return true;
 }
 
 // HYPOTHESIS: the members 0x005254c2 uses: a flag that silences the warning, a list of entity

@@ -6,6 +6,8 @@
 struct fn_00533b23_elem
 {
 	fn_00533b23_elem(const fn_00533b23_elem&);
+	// HYPOTHESIS: the assignment 0x0052ab05 copies with; it takes the source by value.
+	void fn_00533b3c(fn_00533b23_elem other);
 
 	int field_0;
 	int field_4;

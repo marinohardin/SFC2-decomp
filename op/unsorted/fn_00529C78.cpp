@@ -27,3 +27,21 @@ public:
 tObject_00529e0f::~tObject_00529e0f()
 {
 }
+
+#include "unsorted/fn_00529e49_owner.h"
+
+// HYPOTHESIS: the record's assignment: it deletes its items and takes the other's (0x00529f6c).
+// FUNCTION: STARFLEETOP 0x00529e49
+fn_00529e49_owner &fn_00529e49_owner::fn_00529e49(void *p)
+{
+	if (p != this) {
+		for (int i = 0; i < m_128; i++) {
+			if (m_d8[i]) {
+				delete m_d8[i];
+				m_d8[i] = 0;
+			}
+		}
+		fn_00529f6c(p);
+	}
+	return *this;
+}
