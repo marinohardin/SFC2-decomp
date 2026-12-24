@@ -2,15 +2,15 @@
 // Functions: 0x00538c01 to 0x00538c23, 2 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-// HYPOTHESIS: a one-word value built from two halves held at +0x0c and +0x10 of the owner; the names
-// are unknown.
-class fn_00538c23_value
-{
-public:
-	fn_00538c23_value( int word );
+// The value's class is in unsorted/fn_00538c23_value.h; empty lines keep the line numbers.
+#include "unsorted/fn_00538c23_value.h"
 
-	int	m_00;
-};
+
+
+
+
+
+
 
 class fn_00538c01_owner
 {

@@ -30,7 +30,9 @@ public:
 	void fn_00479f71( std::stringstream *aText );
 	void fn_0047ad51();
 
-	char m_0c[0x1128 - 0xc];
+	char m_0c[0x1110 - 0xc];
+	const char *field_1110;	// HYPOTHESIS: the name of the screen shown ("DebriefingSP")
+	char m_1114[0x1128 - 0x1114];
 	// HYPOTHESIS: a flag; vfunction6 calls the object's method only while it is clear.
 	bool field_1128;
 	char m_1129[0x112c - 0x1129];
@@ -39,6 +41,7 @@ public:
 	char m_1178[0x11fc - 0x1178];
 	bool field_11fc;
 	bool field_11fd;
+	bool field_11fe;
 };
 
 // The constructor (0x0047b2e1) calls tState_RunCampaign's and stores its own vtable; the
@@ -48,6 +51,9 @@ class tState_ContCampaign : public tState_RunCampaign
 public:
 	tState_ContCampaign();
 	virtual ~tState_ContCampaign();
+	virtual bool vfunction2();
+	virtual void vfunction3();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
 };
 
