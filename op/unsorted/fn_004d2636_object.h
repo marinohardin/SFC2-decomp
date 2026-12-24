@@ -4,6 +4,7 @@
 #ifndef fn_004d2636_object_h
 #define fn_004d2636_object_h 1
 
+#include "unsorted/fn_004d2319_holder.h"
 #include "unsorted/fn_004d2353_holder.h"
 #include "unsorted/fn_004d2420_holder.h"
 
@@ -42,38 +43,66 @@ struct fn_tree_iterator_10
 	fn_tree_node_10* m_0x00;
 };
 
+// HYPOTHESIS: the maps' empty allocator and comparison, each copied from a default one (an
+// uninitialized stack byte); fn_004D2000.cpp cannot include the library's.
+struct fn_004d2636_allocator {};
+struct fn_004d2636_less {};
+
 class fn_00460b03_part
 {
 public:
+	// Inline in 0x0045e574 and defined in its unit.
+	fn_00460b03_part(const fn_004d2636_less& pred = fn_004d2636_less(), const fn_004d2636_allocator& al = fn_004d2636_allocator());
 	~fn_00460b03_part();
 	void fn_004d2bf8();
 	fn_tree_iterator_10 fn_00460cc7(fn_tree_iterator_10 first, fn_tree_iterator_10 last);
-	char m_0x00[4];
+	fn_004d2636_allocator m_0x00;
+	fn_004d2636_less m_0x01;
 	fn_tree_node_10* m_0x04; // head node
-	char m_0x08[0xc];
+	void* m_0x08;
+	bool m_0x0c;
+	unsigned int m_0x10;
 };
 
 class fn_00460b3b_part
 {
 public:
+	// Inline in 0x0045e574 and defined in its unit.
+	fn_00460b3b_part(const fn_004d2636_less& pred = fn_004d2636_less(), const fn_004d2636_allocator& al = fn_004d2636_allocator());
 	~fn_00460b3b_part();
 	void fn_004d2c0c();
 	fn_tree_iterator_1c fn_00460d3b(fn_tree_iterator_1c first, fn_tree_iterator_1c last);
-	char m_0x00[4];
+	fn_004d2636_allocator m_0x00;
+	fn_004d2636_less m_0x01;
 	fn_tree_node_1c* m_0x04; // head node
-	char m_0x08[0xc];
+	void* m_0x08;
+	bool m_0x0c;
+	unsigned int m_0x10;
 };
 
 class fn_00460acb_base
 {
 public:
+	// Inline in 0x0045e574 and defined in its unit.
+	fn_00460acb_base(const fn_004d2636_less& pred = fn_004d2636_less(), const fn_004d2636_allocator& al = fn_004d2636_allocator());
 	~fn_00460acb_base();
 	// HYPOTHESIS: the tree's clear(), erase(begin(), end()); 0x00460c53 is the range erase.
 	void fn_004d2be4();
 	fn_tree_iterator_1c fn_00460c53(fn_tree_iterator_1c first, fn_tree_iterator_1c last);
-	char m_0x00[4];
+	fn_004d2636_allocator m_0x00;
+	fn_004d2636_less m_0x01;
 	fn_tree_node_1c* m_0x04; // head node
-	char m_0x08[0xc];
+	void* m_0x08;
+	bool m_0x0c;
+	unsigned int m_0x10;
+};
+
+// HYPOTHESIS: a fn_004d2353_holder; its constructor, 0x004d2319, is claimed on fn_004d2319_holder.
+// MATCH-ONLY: a class over that one, so that the owner names both claims.
+class fn_004d2353_part : public fn_004d2319_holder
+{
+public:
+	~fn_004d2353_part() { ((fn_004d2353_holder*)this)->~fn_004d2353_holder(); }
 };
 
 class fn_004d2636_object : public fn_00460acb_base
@@ -85,7 +114,7 @@ public:
 	void fn_004d290d();
 	fn_00460b03_part m_0x14;
 	fn_00460b3b_part m_0x28;
-	fn_004d2353_holder m_0x3c;
+	fn_004d2353_part m_0x3c;
 	fn_004d2420_holder m_0x54;
 };
 

@@ -245,18 +245,18 @@ void fn_004d2265_holder::fn_004d2296(int dst, const char* text)
 	}
 }
 
-// HYPOTHESIS: a string-like holder whose constructor zeroes its two words, then does what
-// basic_string's constructor does; the callees are the same _Tidy and assign.
-// HYPOTHESIS: the string member's constructor was inlined here (m_al, _Tidy, assign); the
-// member is kept as raw storage so the out-of-line constructor is not called.
-class fn_004d2319_holder
-{
-public:
-	fn_004d2319_holder();
-	int m_a;
-	int m_b;
-	char m_str[16];
-};
+// fn_004d2319_holder is in a header of its own; empty lines keep the line numbers.
+#include "unsorted/fn_004d2319_holder.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2319
 fn_004d2319_holder::fn_004d2319_holder()

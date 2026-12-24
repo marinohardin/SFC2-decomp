@@ -13,15 +13,15 @@ char *fn_00462fd2()
 	return &g_0090d340;
 }
 
-// HYPOTHESIS: an element of 0x28 bytes with an out-of-line copy constructor (the _Construct at
-// 0x00463354); its class and its owner are not recovered.
-class fn_00462fd8_elem
-{
-public:
-	fn_00462fd8_elem( const fn_00462fd8_elem& other );
+#include "unsorted/fn_00462fd8_elem.h"
 
-	char	pad00[0x28];
-};
+
+
+
+
+
+
+
 
 // The game's out-of-line copy of the library's vector copy constructor (<vector>) for that element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

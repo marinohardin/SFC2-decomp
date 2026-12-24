@@ -1,6 +1,8 @@
 #include <string>
 #include "Common/Object.h"
 #include "unsorted/tState_Skirmish.h"
+// The specialization of 0x00405f77, in unsorted/fn_00405000.cpp.
+template<> std::string& std::string::assign(size_type _M, char _C);
 
 // HYPOTHESIS: free function (hidden return slot, one stack argument); the owner class is unknown.
 // FUNCTION: STARFLEETOP 0x0047f05d

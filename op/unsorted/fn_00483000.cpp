@@ -101,16 +101,16 @@ int fn_00483387_owner::fn_00483387(int a1)
 	return fn_00483784(m_8, 1, a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00483398_owner
-{
-public:
-	int fn_00483398(int a1);
-	int fn_004839ba(int, int, int);
+#include "unsorted/fn_00483398_owner.h"
+// The class is in unsorted/fn_00483398_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00483398
 int fn_00483398_owner::fn_00483398(int a1)

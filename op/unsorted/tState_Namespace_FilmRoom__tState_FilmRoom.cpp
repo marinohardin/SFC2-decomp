@@ -15,6 +15,8 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_0045849e_Object.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_004645c6_owner.h"
 #include <string.h>
 
 // HYPOTHESIS: the state's name, a pointer variable at 0x0084498c to "FilmRoom".
@@ -55,6 +57,7 @@ void fn_0060d7c6();
 // HYPOTHESIS: the argument is the address of a tString, as 0x0060de73 passes it.
 void fn_0060de93( char *aRecord );
 void *fn_0060df6e();
+void fn_007364c0( char *aDest, const char *aSource );
 // HYPOTHESIS: a C runtime function that deletes the file with the name.
 int fn_00738748( const char *name );
 
@@ -374,6 +377,31 @@ tString tState_FilmRoom::fn_0046409d()
 	tString text(*(tString *)m_0c->vfunction69());
 	text += ".rec";
 	return text;
+}
+
+// Takes the recordings off the list and adds them back sorted by name.
+// HYPOTHESIS: the vector is the library's, of fn_00464ae0_record; the casts name the copies the
+// linker kept of its destructor (0x00571a7a) and its push_back (0x004645c6).
+// FUNCTION: STARFLEETOP 0x00464103
+void tState_FilmRoom::fn_00464103()
+{
+	if (m_0c)
+	{
+		fn_005717f7_vector files;
+		int i = m_0c->vfunction45();
+		while (i--)
+		{
+			m_0c->vfunction70( i );
+			tString name = fn_0046409d();
+			fn_00464ae0_record file;
+			fn_007364c0( file.m00.m00, name.mCharStr() );
+			((fn_004645c6_owner *)&files)->fn_004645c6( (int)&file );
+			std::sort( (fn_00464ae0_record *)files.m_first, (fn_00464ae0_record *)files.m_last );
+		}
+		m_0c->vfunction51();
+		for (fn_00464ae0_record *p = (fn_00464ae0_record *)files.m_first; p != (fn_00464ae0_record *)files.m_last; ++p)
+			fn_00464032( p->m00.m00 );
+	}
 }
 
 // HYPOTHESIS: the flag checks whether the requested recording name is already in the list.

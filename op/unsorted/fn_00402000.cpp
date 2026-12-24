@@ -740,13 +740,13 @@ void fn_emit_00402d42( std::vector<std::string> *v )
 }
 #pragma inline_depth()
 
-// HYPOTHESIS: names and the callee's parameter types are placeholders.
-class fn_00402d77_Obj
-{
-public:
-    void fn_00402d77(const std::string& a);
-    std::vector<std::string> m0;
-};
+#include "unsorted/fn_00402d77_Obj.h"
+// The class is in unsorted/fn_00402d77_Obj.h; empty lines keep the line numbers.
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00402d77
 void fn_00402d77_Obj::fn_00402d77(const std::string& a)
 {

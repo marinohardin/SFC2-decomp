@@ -5,6 +5,7 @@
 // HYPOTHESIS: the class has a virtual destructor; only its vtable pointer is known.
 class tSfcMouseMgr {
 public:
+    tSfcMouseMgr() {}
     virtual ~tSfcMouseMgr();
 };
 

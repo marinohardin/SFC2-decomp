@@ -78,6 +78,66 @@ tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::
 	return 	tMemberCallback< tClass, tParam >( object, func );
 }
 
+// MATCH-ONLY: the append the operator calls, written as the unit that claims it (0x00406003) does.
+#include "unsorted/fn_00406003_append.h"
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw(): the original keeps no
+// unwind state for the temporary's destruction in the operator below.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// The library's operator+ of two strings.
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit
+// and the copies other units compile from the header still link beside it.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00461358
+template<> inline string __cdecl operator+( const string& _L, const string& _R )
+{
+	// MATCH-ONLY: the exe passes the literal -1 where this library header's default is npos.
+	return string( _L ).append( _R, 0, (size_t)-1 );
+}
+}
+
+// MATCH-ONLY: a reference, so that VC6 emits the function above.
+std::string (__cdecl *g_fn_00461358)( const std::string&, const std::string& ) = &std::operator+;
+
+#include <new>
+#include "unsorted/fn_0045e63a_record.h"
+
+// The library's copy_backward (<xutility>) for the campaign record.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x004613da
+template<> fn_0045e63a_record* copy_backward( fn_0045e63a_record* _F, fn_0045e63a_record* _L, fn_0045e63a_record* _X )
+{
+	while (_F != _L)
+		*--_X = *--_L;
+	return (_X);
+}
+}
+
+// HYPOTHESIS: the library's _Construct for the campaign record, whose implicit copy constructor
+// is the body at 0x004614d3.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00461406
+template<> void _Construct( fn_0045e63a_record* _P, const fn_0045e63a_record& _V )
+{
+	new ((void*)_P) fn_0045e63a_record(_V);
+}
+}
+
 // The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
 template< typename tnResult >
 tCallback<tnResult>::~tCallback()
@@ -101,6 +161,9 @@ tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, con
 
 // MATCH-ONLY: serves 0x00461450, which VC6 emits with the class's vftable.
 template class tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >;
+
+// The campaign record's implicit copy assignment, which the copy_backward above calls.
+// FUNCTION: STARFLEETOP 0x0046146c ??4fn_0045e63a_record@@QAEAAV0@ABV0@@Z
 
 template tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& > CreateCallback( tState_Namespace_CampaignSelector::tState_CampaignSelector* object, void (tState_Namespace_CampaignSelector::tState_CampaignSelector::*func)( const tServerListAquisition::tServerInfo& result ) );
 

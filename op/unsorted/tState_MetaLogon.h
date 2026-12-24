@@ -49,11 +49,22 @@ public:
 	// 0x0046d3c8: clears field_24, disables the two controls and leaves the "Need Patching" screen.
 	void fn_0046d3c8();
 
+	// 0x0046d3f3: leaves that screen, shows the "Big Yes No" screen and sets field_188.
+	void fn_0046d3f3();
+
 	// 0x0046d468: leaves the screen named by 0x00847254 and clears field_188.
 	void fn_0046d468();
 
 	// 0x0046d480: drains the message queue; ids 0x10007 and 0x10008 leave the screen at 0x0046d468.
 	void fn_0046d480();
+
+	// 0x0046db64: enables the two controls, hands field_50, field_90 and field_d0 to the objects
+	// that log on, and sets field_22.
+	void fn_0046db64();
+
+	// 0x0046de82: reports once (field_118) how the log on went, and enables or disables the two
+	// controls; returns false while 0x005d5823 gives 100000.
+	bool fn_0046de82();
 
 	// The constructor leaves +0x20 to +0x24, +0x110 to +0x120 and +0x18c alone; 0x0046d4d2
 	// clears the flags.

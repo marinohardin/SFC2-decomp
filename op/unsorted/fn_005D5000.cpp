@@ -27,7 +27,7 @@ public:
 };
 
 #include "unsorted/fn_005d4ee3_class.h"
-// The class is in the header above; empty lines keep the line numbers.
+// The class is in unsorted/fn_005d4ee3_class.h; empty lines keep the line numbers.
 
 
 

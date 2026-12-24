@@ -33,6 +33,38 @@ extern bool g_0090e010;
 bool fn_004d31b2( long arg1, long arg2 );
 
 #include "unsorted/fn_005d5643_object.h"
+#include "unsorted/fn_0042511e_tree.h"
+#include "unsorted/fn_005fb14e_tree.h"
+
+// Defined in unsorted/tVerification.cpp (0x0055fd14).
+template<> void fn_0055dd78_tree::_Init();
+
+// MATCH-ONLY: the three library maps' default constructors, which the constructor below expands:
+// an allocator and a comparison byte, the multi flag at +0xc, then the tree's set-up by the name
+// its claim has. The library's _Init is protected, so the first and third reach it from a class
+// derived from the tree.
+struct fn_0045e574_tree : fn_0055dd78_tree
+{
+	void fn_init() { _Init(); }
+};
+
+inline fn_00460acb_base::fn_00460acb_base(const fn_004d2636_less& pred, const fn_004d2636_allocator& al)
+	: m_0x00( al ), m_0x01( pred ), m_0x0c( false )
+{
+	( (fn_0045e574_tree*)this )->fn_init();
+}
+
+inline fn_00460b03_part::fn_00460b03_part(const fn_004d2636_less& pred, const fn_004d2636_allocator& al)
+	: m_0x00( al ), m_0x01( pred ), m_0x0c( false )
+{
+	( (fn_0042511e_tree*)this )->fn_0042511e();
+}
+
+inline fn_00460b3b_part::fn_00460b3b_part(const fn_004d2636_less& pred, const fn_004d2636_allocator& al)
+	: m_0x00( al ), m_0x01( pred ), m_0x0c( false )
+{
+	( (fn_0045e574_tree*)this )->fn_init();
+}
 
 
 
@@ -65,6 +97,28 @@ tState_CampaignSelector::tState_CampaignSelector() :
 	m_100( 0 )
 {
 }
+
+}
+
+// FUNCTION: STARFLEETOP 0x0045e574
+fn_004d2636_object::fn_004d2636_object() :
+	fn_00460acb_base(),
+	m_0x14(),
+	m_0x28(),
+	m_0x3c(),
+	m_0x54()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0045e5f7
+fn_0045e63a_record::fn_0045e63a_record() :
+	m_168(),
+	m_178()
+{
+}
+
+namespace tState_Namespace_CampaignSelector
+{
 
 // FUNCTION: STARFLEETOP 0x0045e681
 tState_CampaignSelector::~tState_CampaignSelector()

@@ -3,24 +3,26 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <algorithm>
 #include <new>
 
-// HYPOTHESIS: the 4-byte element held in blocks of 1024; its type is not known.
-struct fn_0045e01d_value;
+#include "unsorted/fn_0045e01d_object.h"
+#include "unsorted/tCampaignState.h"
 
-// HYPOTHESIS: a queue laid out like the one whose map 0x005f7dea grows; the owner is not known.
-class fn_0045e01d_object
-{
-public:
-	void fn_0045e01d( unsigned int count ); // HYPOTHESIS: grows the block map
-	// HYPOTHESIS: reports a length error (the analysis names it for length_error)
-	void fn_0045e12d();
 
-	char field_00[0x04];
-	fn_0045e01d_value** field_04; // HYPOTHESIS: the map of blocks
-	unsigned int field_08; // HYPOTHESIS: the map size
-	unsigned int field_0c; // HYPOTHESIS: the index of the first value
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's uninitialized copy and fill, which the original inlined.
 inline fn_0045e01d_value** fn_0045e01d_copy( fn_0045e01d_value** first, fn_0045e01d_value** last, fn_0045e01d_value** dest )
@@ -71,4 +73,35 @@ void fn_0045e01d_object::fn_0045e01d( unsigned int count )
 	operator delete( field_04 );
 	field_04 = newmap;
 	field_08 += count;
+}
+
+// The library's copy_backward and copy over the queue of names at tCampaignState+0x1114.
+namespace std
+{
+
+// FUNCTION: STARFLEETOP 0x0045e34c
+template<> c_0045dece_iterator copy_backward( c_0045dece_iterator _F, c_0045dece_iterator _L, c_0045dece_iterator _X )
+{
+	// MATCH-ONLY: the source is named in both copies, as the original takes its address first.
+	while ( _F != _L )
+	{
+		--_L;
+		--_X;
+		const char *&name = *_L;
+		*_X = name;
+	}
+	return ( _X );
+}
+
+// FUNCTION: STARFLEETOP 0x0045e38f
+template<> c_0045dece_iterator copy( c_0045dece_iterator _F, c_0045dece_iterator _L, c_0045dece_iterator _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+	{
+		const char *&name = *_F;
+		*_X = name;
+	}
+	return ( _X );
+}
+
 }

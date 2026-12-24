@@ -53,18 +53,10 @@ extern const char *g_0084464c;
 extern char g_008446a0[];
 extern const char *g_00844700[];
 
-class fn_0045df74_Object;
+// c_0045dece, on which 0x0045df74 is claimed, and its iterator.
+#include "unsorted/tCampaignState.h"
 
-// HYPOTHESIS: a position and its container; 0x0045df74 takes two and returns one.
-class fn_0045df74_Iterator
-{
-public:
-	fn_0045df74_Iterator( int pos, fn_0045df74_Object *owner ) : m_00( pos ), m_04( owner ) {}
-	int					m_00;
-	fn_0045df74_Object *m_04;
-};
-
-// HYPOTHESIS: the container at 0x18c, the class of 0x0045df74 (the original name is not known):
+// HYPOTHESIS: the container at 0x18c, a view of c_0045dece (the original name is not known):
 // the word at 0xc is the first position and the word at 0x10 the count. The two inline members
 // stand for its begin and end.
 class fn_0045df74_Object
@@ -75,9 +67,13 @@ public:
 		: fAllocator( al ), m_04( 0 ), m_08( 0 ), m_0c( 0 ), m_10( 0 ) {}
 	// HYPOTHESIS: destroyed as the containers in tState_Skirmish.h are, which have the same layout.
 	~fn_0045df74_Object() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
-	fn_0045df74_Iterator mBegin() { return fn_0045df74_Iterator( m_0c, this ); }
-	fn_0045df74_Iterator mEnd() { return fn_0045df74_Iterator( m_10 + m_0c, this ); }
-	fn_0045df74_Iterator fn_0045df74( fn_0045df74_Iterator first, fn_0045df74_Iterator last );
+	c_0045dece_iterator mBegin() { return c_0045dece_iterator( m_0c, (c_0045dece *)this ); }
+	c_0045dece_iterator mEnd() { return c_0045dece_iterator( m_10 + m_0c, (c_0045dece *)this ); }
+	// HYPOTHESIS: the library container's size and empty, inline (0x00462c0f).
+	int mSize() const { return m_10; }
+	bool mEmpty() const { return mSize() == 0; }
+	c_0045dece_iterator fn_0045df74( const c_0045dece_iterator &first, const c_0045dece_iterator &last )
+		{ return ( (c_0045dece *)this )->fn_0045df74( first, last ); }
 	std::allocator<int>	fAllocator;
 	void **	m_04;
 	int		m_08;
@@ -91,86 +87,34 @@ bool fn_004d31b2( long arg1, long arg2 );
 int fn_0046abb9();
 int fn_0046abc5();
 
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_0046305c_object.h"
+#include "unsorted/fn_00483398_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+
+void fn_004d350f( long arg1, long arg2 );
+void fn_007364c0( char *aDest, const char *aSource );
+C_0060e11e *fn_0060e11e();
+const char *fn_0060e173( const tString &aName, int aKind );
+
+void fn_0060de93( char *aRecord );
+void *fn_0060df6e();
+
+#include "unsorted/fn_0052a2ae_owner.h"
+#include "unsorted/fn_00463381_elem.h"
+
+// HYPOTHESIS: the library's _Sort_0 over those names; the last argument only carries the type.
+void fn_00463381( fn_00463381_elem *first, fn_00463381_elem *last, fn_00463381_elem *type );
+
+// HYPOTHESIS: the 0x2c-byte element of the vector at C_0060e11e +0x8c; 0x0055e877 returns its string.
+struct fn_00462b0d_elem
+{
+	char m_00[0x2c];
+};
+
 namespace tState_Namespace_CustomizeMultiplayer
 {
-
-// HYPOTHESIS: the class of the object at 0x114 is not known; only its virtuals at slots 69 and
-// 70 (vtable offsets 0x114 and 0x118) are called, so the slots before it are placeholders.
-class fn_00462da4_Object
-{
-public:
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual void v05();
-	virtual void v06();
-	virtual void v07();
-	virtual void v08();
-	virtual void v09();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual void v18();
-	virtual void v19();
-	virtual void v20();
-	virtual void v21();
-	virtual void v22();
-	virtual void v23();
-	virtual void v24();
-	virtual void v25();
-	virtual void v26();
-	virtual void v27();
-	virtual void v28();
-	virtual void v29();
-	virtual void v30();
-	virtual void v31();
-	virtual void v32();
-	virtual void v33();
-	virtual void v34();
-	virtual void v35();
-	virtual void v36();
-	virtual void v37();
-	virtual void v38();
-	virtual void v39();
-	virtual void v40();
-	virtual void v41();
-	virtual void v42();
-	virtual void v43();
-	virtual void v44();
-	virtual void v45();
-	virtual void v46();
-	virtual void v47();
-	virtual void v48();
-	virtual void v49();
-	virtual void v50();
-	virtual void v51();
-	virtual void v52();
-	virtual void v53();
-	virtual void v54();
-	virtual void v55();
-	virtual void v56();
-	virtual void v57();
-	virtual void v58();
-	virtual void v59();
-	virtual void v60();
-	virtual void v61();
-	virtual void v62();
-	virtual void v63();
-	virtual void v64();
-	virtual void v65();
-	virtual void v66();
-	virtual void v67();
-	virtual void v68();
-	virtual void vfunction70( int param_1 );
-	virtual int vfunction71();
-};
 
 class tState_CustomizeMultiplayer : public tGameState
 {
@@ -189,6 +133,7 @@ public:
 	void fn_00462854( char *param_1, long param_2 );
 	void fn_004628c9();
 	void fn_004629b7();
+	void fn_00462b0d( int param_1 );
 	void fn_00462c0f( int param_1 );
 	void fn_00462da4( int param_1 );
 
@@ -203,7 +148,7 @@ public:
 	int					field_0x10c;
 	// HYPOTHESIS: a selectable list by the index at +0x114 and the notification at +0x10c.
 	tListBox_Select *	field_0x110;
-	fn_00462da4_Object *field_0x114;
+	tListBox_Select *	field_0x114;
 	const char *		field_0x118;
 	fn_0046b6ac_Object	field_0x11c;
 	int					field_0x174;
@@ -432,6 +377,100 @@ void tState_CustomizeMultiplayer::fn_004628c9()
 			field_0x110->vfunction70( 0 );
 			field_0x110->vfunction68( true, 0 );
 			fn_00462c0f( 0 );
+		}
+	}
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It sorts the names in the control 0x10001, and queues the script of each at +0x18c.
+// MATCH-ONLY: the vector's push_back and destructor and the queue's push_back are reached through
+// casts to the classes their folded bodies are claimed on.
+// FUNCTION: STARFLEETOP 0x004629b7
+void tState_CustomizeMultiplayer::fn_004629b7()
+{
+	field_0x18c.fn_0045df74( field_0x18c.mBegin(), field_0x18c.mEnd() );
+	if (field_0x110)
+	{
+		fn_005717f7_vector names;
+		int count = field_0x110->vfunction45();
+		while (count--)
+		{
+			field_0x110->vfunction70( count );
+			tString text( *(const tString *)field_0x110->vfunction69() );
+			fn_00463381_elem name;
+			fn_007364c0( name.m_00, text.mCharStr( 0 ) );
+			((fn_00483398_owner *)&names)->fn_00483398( (int)&name );
+			fn_00463381( (fn_00463381_elem *)names.m_first, (fn_00463381_elem *)names.m_last, 0 );
+		}
+		field_0x110->vfunction51();
+		fn_00463381_elem *p = (fn_00463381_elem *)names.m_first;
+		while (p != (fn_00463381_elem *)names.m_last)
+		{
+			tString text( p->m_00 );
+			field_0x110->vfunction55( &text, -1, 0, -1 );
+			const char *script = fn_0060e173( text, 5 );
+			((fn_0046305c_object *)&field_0x18c)->fn_0046305c( (const int &)script );
+			++p;
+		}
+	}
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// MATCH-ONLY: the element's getter is reached through a cast to the class its folded body is named on.
+// FUNCTION: STARFLEETOP 0x00462b0d
+void tState_CustomizeMultiplayer::fn_00462b0d( int param_1 )
+{
+	C_0060e11e *script = fn_0060e11e();
+	if (!field_0x114)
+		field_0x114 = (tListBox_Select *)fn_004d3446( 0x10002 );
+	if (field_0x114)
+	{
+		field_0x114->vfunction51();
+		for (unsigned int i = 0; i < ((std::vector< fn_00462b0d_elem > *)script->m_8c)->size(); i++)
+		{
+			const fn_00462b0d_elem &elem = (*(std::vector< fn_00462b0d_elem > *)script->m_8c)[i];
+			tString text( (const std::string &)((const nStoredProcedureArguments::tGetCharactersRequest *)&elem)->fn_0055e877() );
+			field_0x114->vfunction55( &text, -1, 0, -1 );
+		}
+		field_0x114->vfunction70( 0 );
+		field_0x114->vfunction52( 0 );
+		field_0x114->vfunction68( true, 0 );
+	}
+	fn_004d350f( 0x10008, 0 );
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It selects a script by its name in the queue at +0x18c and shows the string at the script's +0x24.
+// MATCH-ONLY: the script's getter is reached through a cast to the class its folded body is named on.
+// FUNCTION: STARFLEETOP 0x00462c0f
+void tState_CustomizeMultiplayer::fn_00462c0f( int param_1 )
+{
+	if (!field_0x18c.mEmpty())
+	{
+		{
+			tString text( "" );
+			field_0xcc = text;
+		}
+		field_0x180 = param_1;
+		field_0x110->vfunction70( param_1 );
+		tString name( *(field_0x18c.mBegin() + field_0x180) );
+		fn_0060de93( (char *)&name );
+		if (fn_0060df6e())
+		{
+			int count = 2;
+			C_0060e11e *script = fn_0060e11e();
+			if (script)
+				count = ((fn_0052a2ae_owner *)script)->fn_0052a2ae();
+			if (gNetControl.fn_004326a4() != 3 && gNetControl.fn_004326a4() != 4)
+				fn_004620cf( count );
+			fn_00462b0d( param_1 );
+			fn_00462da4( 0 );
+			tString title;
+			{
+				tString text( *(const std::string *)((char *)script + 0x24) );
+				title = text;
+			}
+			fn_004d3179( g_00844688[4], title );
 		}
 	}
 }

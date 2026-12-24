@@ -78,6 +78,12 @@ public:
 	// ints and five floats, as its callers push them. The other arguments' meaning is not known.
 	void fn_0052c7cc(int kind, int param_2, int param_3, int param_4, int param_5, int param_6,
 		float param_7, float param_8, float param_9, float param_10, float param_11);
+	// HYPOTHESIS: a rank's title and its cost (-1 when there is none), then the same for a special
+	// rank (0x7fffffff when there is none); a is slot 39's value of the object at 0x0092deb4.
+	const tString &fn_0052da5a(int a, int rank);
+	int fn_0052da6d(int a, int rank);
+	const tString &fn_0052da80(int a, int rank);
+	int fn_0052da93(int a, int rank);
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

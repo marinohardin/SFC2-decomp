@@ -11,6 +11,7 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_0046c52a_Object.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
 
 class fn_004d3ef7_object;
 
@@ -54,6 +55,7 @@ public:
 	fn_0046c5c5_Object m_0c;
 	int m_14;
 	int m_18;
+	int m_1c[3];	// HYPOTHESIS: -1 where not yet set; compared with a number of the global object.
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -155,6 +157,19 @@ bool tState_Medals::vfunction2()
 	return true;
 }
 
+}
+
+// FUNCTION: STARFLEETOP 0x0046c9e0
+void fn_0046c5c5_Object::fn_0046c9e0()
+{
+	tString text;
+	text.mAppendInt32s( m00, 1 );
+	fn_004d3179( m04, text );
+}
+
+namespace tState_Namespace_Medals
+{
+
 // HYPOTHESIS: the object fn_004d3232 returns is a tObjBase, and m_14 and m_18 are the offset
 // applied to it. This is a member of tState_Medals: it calls slot 12 on its own this.
 // FUNCTION: STARFLEETOP 0x0046ca2f
@@ -241,6 +256,87 @@ void tState_Medals::vfunction15( c_0046aa10_message *msg )
 		if ( g_p008cc580->vfunction5( "Debug", "DebugKeys", 0 ) )
 			msg->id = 0x10003;
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046cca2
+void tState_Medals::fn_0046cca2(int step)
+{
+	int prestige = gObject_0092deb4->vfunction105() + step;
+	if (prestige < 0)
+		prestige = 0;
+	gObject_0092deb4->vfunction104(prestige);
+
+	int kind = gObject_0092deb4->vfunction39();
+	int rank = gObject_0092deb4->vfunction90();
+	for (int i = 0; i < 6; i++)
+		fn_004d33a8(0x10007 + i, rank >= i);
+
+	tString text;
+	text = gObject_0096ed60.fn_0052da5a(kind, rank);
+	text += " ";
+	text += ((tString *)gObject_0092deb4->vfunction5())->mCharStr();
+	fn_004d3179("RankAndName", text);
+
+	text = "";
+	text.mAppendInt32s(prestige);
+	fn_004d3179("CareerPrestige", text);
+
+	rank++;
+	int cost = gObject_0096ed60.fn_0052da6d(kind, rank);
+	if (cost != -1)
+	{
+		text = "";
+		text.mAppendInt32s(cost);
+		fn_004d3179("NextRankCost", text);
+		text = gObject_0096ed60.fn_0052da5a(kind, rank);
+		fn_004d3179("NextRank", text);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046ce21
+void tState_Medals::fn_0046ce21()
+{
+	if (gObject_0092deb4->vfunction92() >= 0)
+	{
+		int kind = gObject_0092deb4->vfunction39();
+		for (int i = 0; i < 3; i++)
+		{
+			int cost = gObject_0096ed60.fn_0052da93(kind, i + 1);
+			if (cost == 0x7fffffff)
+				break;
+			m_1c[i] = 0;
+			if (gObject_0092deb4->vfunction92() == 0 || gObject_0092deb4->vfunction92() == i + 1)
+			{
+				tString name("JoinSpecialRanks_");
+				tString text("MD_SPECIALRANK_TEMPLATE_");
+				name.mAppendInt32s(i + 1);
+				text.mAppendInt32s(i + 1);
+				fn_0046ca2f((long)name.mCharStr(), (long)text.mCharStr());
+				text = "";
+				if (gObject_0092deb4->vfunction92() == 0)
+				{
+					text.mAppendInt32s(cost);
+					m_1c[i] = cost;
+				}
+				else
+					m_1c[i] = -1;
+				fn_004d3179(g_00846db8[28 + i], text);
+				fn_004d3179(g_00846db8[31 + i], gObject_0096ed60.fn_0052da80(kind, i + 1));
+			}
+		}
+		fn_0046cfb5();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046cfb5
+void tState_Medals::fn_0046cfb5()
+{
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( m_1c[i] == -1 )
+			fn_004d33a8( 0x10004 + i, 1 );
+		fn_004d34c5( 0x10004 + i, m_1c[i] == -1 || m_1c[i] > gObject_0092deb4->vfunction105() );
 	}
 }
 

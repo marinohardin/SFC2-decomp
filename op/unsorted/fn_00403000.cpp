@@ -121,17 +121,17 @@ std::string& std::string::erase(size_type _P0, size_type _M)
 // HYPOTHESIS: a caller in the original uses this instantiation.
 std::string& (std::string::*g_fn_00403c99)(std::string::size_type, std::string::size_type) = &std::string::erase;
 
-// HYPOTHESIS: the library's string::find(const char*, pos, n) instance, written on a stand-in
-// class of the string's layout (allocator byte, pointer, length, reserve).
-class fn_00403d05_String
-{
-public:
-    size_t fn_00403d05(const char* _S, size_t _P, size_t _N) const;
-    char _A;
-    char* _Ptr;
-    size_t _Len;
-    size_t _Res;
-};
+#include "unsorted/fn_00403d05_String.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00403d05
 size_t fn_00403d05_String::fn_00403d05(const char* _S, size_t _P, size_t _N) const
@@ -233,13 +233,13 @@ std::istream::istream(std::streambuf* _Strbuf, bool _Isstd)
     init(_Strbuf, _Isstd);
 }
 
-// HYPOTHESIS: the library's streambuf::sbumpc instance, written on a stand-in class derived
-// from the stream buffer so that it reaches its protected members.
-class fn_00403ff1_Streambuf : public std::streambuf
-{
-public:
-    int_type fn_00403ff1();
-};
+#include "unsorted/fn_00403ff1_Streambuf.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00403ff1
 std::streambuf::int_type fn_00403ff1_Streambuf::fn_00403ff1()

@@ -124,9 +124,9 @@ public:
 	virtual void vfunction87();
 	virtual void vfunction88();
 	virtual void vfunction89();
-	virtual void vfunction90();
+	virtual int vfunction90();	// HYPOTHESIS: returns a rank; 0x0046cca2 looks its title up by it.
 	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
-	virtual void vfunction92();
+	virtual int vfunction92();	// HYPOTHESIS: returns a special rank, 1 to 3, or 0; 0x0046ce21 does nothing below zero.
 	virtual void vfunction93();
 	virtual void vfunction94();
 	virtual void vfunction95();
@@ -138,7 +138,7 @@ public:
 	virtual void vfunction101();
 	virtual void vfunction102();
 	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
-	virtual void vfunction104();
+	virtual void vfunction104(int n);	// HYPOTHESIS: 0x0046cca2 passes slot 105's number, changed by a step.
 	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result
 	// HYPOTHESIS: 0x0060c1c7 passes the sum of two prestige values.
 	virtual void vfunction106(int n);
