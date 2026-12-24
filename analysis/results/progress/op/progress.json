@@ -1,12 +1,12 @@
 {
  "schema": 3,
- "generated_at": "2026-12-24T00:40:24Z",
+ "generated_at": "2026-12-24T01:34:56Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
    "path": "ghidra/exports/functions.csv",
    "present": true,
-   "sha256": "c8aca81abf3f9a1e064e26fdd65285d03486aae52a9653fe62fa6e9323cc933b"
+   "sha256": "7a30f2a3cf1592c1063733df0b841a4b9b0a867367aa6c2fed683773effbe5e9"
   },
   "sdk_exact_tsv": {
    "path": "analysis/results/StarFleetOP_2552_sdklib_matches.tsv",
@@ -60,7 +60,7 @@
    "bytes": 168096
   },
   "function": {
-   "functions": 22711,
+   "functions": 22714,
    "bytes": 3305905
   },
   "thunk": {
@@ -71,25 +71,25 @@
  "eh_funclets": {
   "functions": 16544,
   "bytes": 168096,
-  "with_parent": 16491,
-  "with_parent_bytes": 167533,
-  "without_parent": 53,
-  "without_parent_bytes": 563
+  "with_parent": 16492,
+  "with_parent_bytes": 167541,
+  "without_parent": 52,
+  "without_parent_bytes": 555
  },
  "scopes": {
   "total": {
-   "functions": 22711,
+   "functions": 22714,
    "function_bytes": 3305905,
-   "funclet_bytes": 167533,
-   "bytes": 3473438,
+   "funclet_bytes": 167541,
+   "bytes": 3473446,
    "status": {
     "exact": {
      "functions": 11096,
-     "pct_functions": 48.8574,
+     "pct_functions": 48.8509,
      "function_bytes": 1067027,
      "funclet_bytes": 35106,
      "bytes": 1102133,
-     "pct_bytes": 31.7303,
+     "pct_bytes": 31.7302,
      "pct_text": 29.375
     },
     "functional": {
@@ -103,7 +103,7 @@
     },
     "partial": {
      "functions": 474,
-     "pct_functions": 2.0871,
+     "pct_functions": 2.0868,
      "function_bytes": 162141,
      "funclet_bytes": 9471,
      "bytes": 171612,
@@ -120,30 +120,30 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 11141,
-     "pct_functions": 49.0555,
+     "functions": 11144,
+     "pct_functions": 49.0623,
      "function_bytes": 2076737,
-     "funclet_bytes": 122956,
-     "bytes": 2199693,
-     "pct_bytes": 63.329,
-     "pct_text": 58.6282
+     "funclet_bytes": 122964,
+     "bytes": 2199701,
+     "pct_bytes": 63.3291,
+     "pct_text": 58.6284
     }
    },
    "named": {
     "sdk-exact": {
      "functions": 1859,
      "function_bytes": 441322,
-     "pct_functions": 8.1855
+     "pct_functions": 8.1844
     },
     "sdk-fid": {
      "functions": 217,
      "function_bytes": 27411,
-     "pct_functions": 0.9555
+     "pct_functions": 0.9554
     },
     "vs-fid": {
      "functions": 265,
      "function_bytes": 11870,
-     "pct_functions": 1.1668
+     "pct_functions": 1.1667
     },
     "manual": {
      "functions": 2,
@@ -153,7 +153,7 @@
     "sdk-fuzzy": {
      "functions": 696,
      "function_bytes": 104794,
-     "pct_functions": 3.0646
+     "pct_functions": 3.0642
     },
     "string": {
      "functions": 0,
@@ -163,41 +163,41 @@
     "claim": {
      "functions": 2339,
      "function_bytes": 197948,
-     "pct_functions": 10.299
+     "pct_functions": 10.2976
     },
     "rtti-class": {
-     "functions": 5464,
-     "function_bytes": 822200,
-     "pct_functions": 24.0588
+     "functions": 5468,
+     "function_bytes": 822635,
+     "pct_functions": 24.0733
     },
     "none": {
-     "functions": 11869,
-     "function_bytes": 1700167,
-     "pct_functions": 52.261
+     "functions": 11868,
+     "function_bytes": 1699732,
+     "pct_functions": 52.2497
     }
    },
    "named_real_symbol": {
     "functions": 5378,
-    "pct_functions": 23.6802
+    "pct_functions": 23.677
    },
    "named_with_class": {
-    "functions": 10842,
-    "pct_functions": 47.739
+    "functions": 10846,
+    "pct_functions": 47.7503
    }
   },
   "game": {
-   "functions": 21805,
-   "function_bytes": 3171044,
-   "funclet_bytes": 159348,
-   "bytes": 3330392,
+   "functions": 21807,
+   "function_bytes": 3171019,
+   "funclet_bytes": 159356,
+   "bytes": 3330375,
    "status": {
     "exact": {
      "functions": 11088,
-     "pct_functions": 50.8507,
+     "pct_functions": 50.8461,
      "function_bytes": 1066652,
      "funclet_bytes": 35106,
      "bytes": 1101758,
-     "pct_bytes": 33.0819
+     "pct_bytes": 33.0821
     },
     "functional": {
      "functions": 0,
@@ -209,7 +209,7 @@
     },
     "partial": {
      "functions": 474,
-     "pct_functions": 2.1738,
+     "pct_functions": 2.1736,
      "function_bytes": 162141,
      "funclet_bytes": 9471,
      "bytes": 171612,
@@ -224,19 +224,19 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 10243,
-     "pct_functions": 46.9755,
-     "function_bytes": 1942251,
-     "funclet_bytes": 114771,
-     "bytes": 2057022,
-     "pct_bytes": 61.7652
+     "functions": 10245,
+     "pct_functions": 46.9803,
+     "function_bytes": 1942226,
+     "funclet_bytes": 114779,
+     "bytes": 2057005,
+     "pct_bytes": 61.765
     }
    },
    "named": {
     "sdk-exact": {
      "functions": 1550,
      "function_bytes": 371633,
-     "pct_functions": 7.1085
+     "pct_functions": 7.1078
     },
     "sdk-fid": {
      "functions": 148,
@@ -256,7 +256,7 @@
     "sdk-fuzzy": {
      "functions": 684,
      "function_bytes": 104045,
-     "pct_functions": 3.1369
+     "pct_functions": 3.1366
     },
     "string": {
      "functions": 0,
@@ -266,26 +266,26 @@
     "claim": {
      "functions": 2339,
      "function_bytes": 197948,
-     "pct_functions": 10.7269
+     "pct_functions": 10.7259
     },
     "rtti-class": {
-     "functions": 5131,
-     "function_bytes": 778642,
-     "pct_functions": 23.5313
+     "functions": 5134,
+     "function_bytes": 779052,
+     "pct_functions": 23.5429
     },
     "none": {
-     "functions": 11868,
-     "function_bytes": 1700139,
-     "pct_functions": 54.4279
+     "functions": 11867,
+     "function_bytes": 1699704,
+     "pct_functions": 54.4183
     }
    },
    "named_real_symbol": {
     "functions": 4806,
-    "pct_functions": 22.0408
+    "pct_functions": 22.0388
    },
    "named_with_class": {
-    "functions": 9937,
-    "pct_functions": 45.5721
+    "functions": 9940,
+    "pct_functions": 45.5817
    }
   }
  },
@@ -299,8 +299,8 @@
    "bytes": 213
   },
   "stl": {
-   "functions": 522,
-   "bytes": 98568
+   "functions": 523,
+   "bytes": 98593
   },
   "wonapi": {
    "functions": 196,
