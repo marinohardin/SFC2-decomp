@@ -5,6 +5,18 @@
 
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/fn_00521e11_owner.h"
+#include <vector>
+
+// HYPOTHESIS: the eight-byte element of the vector 0x00521db5 assigns to; 0x00521e22 copies it as
+// two dwords. What they hold is not known.
+struct fn_00521e22_elem
+{
+	int field_0;
+	int field_4;
+};
+
+// Defined below; specialised here before its first use.
+template<> void std::vector< fn_00521e22_elem >::insert( iterator _P, const_iterator _F, const_iterator _L );
 
 // HYPOTHESIS: signature and calling convention of the callee are unknown.
 void fn_0051cb7d(int a, int b);
@@ -29,7 +41,11 @@ void __stdcall fn_00488e97(int a, int b);
 
 struct fn_00521db5_owner {
 	void fn_00521db5(int param_1, int param_2);
-	void fn_00521e22(int a, int b, int c);
+	// HYPOTHESIS: the owner is the vector itself; this forwards to its range insert (0x00521e22).
+	void fn_00521e22(int a, int b, int c)
+	{
+		((std::vector< fn_00521e22_elem > *)this)->insert((fn_00521e22_elem *)a, (const fn_00521e22_elem *)b, (const fn_00521e22_elem *)c);
+	}
 	int field_0;
 	int field_4;
 	int field_8;
@@ -75,4 +91,39 @@ void __stdcall fn_0052210d(int a, int b, int c);
 void fn_00521e11_owner::fn_00521e11(int param_1)
 {
 	fn_0052210d(field_8, 1, param_1);
+}
+
+// The library's range insert, written out as this instance's explicit specialization.
+// FUNCTION: STARFLEETOP 0x00521e22
+template<> void std::vector< fn_00521e22_elem >::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = 0;
+	_Distance( _F, _L, _M );
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		copy( _F, _F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		copy( _F, _L, _P );
+		_Last += _M;
+	}
 }
