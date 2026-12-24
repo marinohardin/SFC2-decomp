@@ -3,6 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
+#include <string>
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tStoresState.h"
 #include "unsorted/fn_0055b247_tree.h"
 
 
@@ -420,6 +424,40 @@ void fn_0055b36d_tree::iterator::fn_0055bbec()
 			FN_PTR = node;
 	}
 #undef FN_PTR
+}
+
+// FUNCTION: STARFLEETOP 0x0055bc24
+nDataStore::tOutput& fn_0055bc24( nDataStore::tOutput& output, const std::map< nDatabase::tID, std::string >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	// MATCH-ONLY: the map is walked as the stand-in tree, for its out-of-line iterator increment.
+	fn_0055b247_tree* tree = (fn_0055b247_tree*)&value;
+	for( fn_0055b247_tree::iterator i( tree->m_head->left ); i != fn_0055b247_tree::iterator( tree->m_head ); i.fn_0055bbba() )
+	{
+		output << ( (std::pair< const nDatabase::tID, std::string >*)( i.m_node + 1 ) )->first
+			<< ( (std::pair< const nDatabase::tID, std::string >*)( i.m_node + 1 ) )->second;
+	}
+
+	return output;
+}
+
+// FUNCTION: STARFLEETOP 0x0055bc84
+nDataStore::tOutput& fn_0055bc84( nDataStore::tOutput& output, const std::map< nDatabase::tID, tStoresState >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	// MATCH-ONLY: the map is walked as the stand-in tree, for its out-of-line iterator increment.
+	fn_0055b36d_tree* tree = (fn_0055b36d_tree*)&value;
+	for( fn_0055b36d_tree::iterator i( tree->m_head->left ); i != fn_0055b36d_tree::iterator( tree->m_head ); i.fn_0055bbec() )
+	{
+		output << ( (std::pair< const nDatabase::tID, tStoresState >*)( i.m_node + 1 ) )->first
+			<< ( (std::pair< const nDatabase::tID, tStoresState >*)( i.m_node + 1 ) )->second;
+	}
+
+	return output;
 }
 
 #include <new>
