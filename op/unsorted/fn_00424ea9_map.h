@@ -4,6 +4,11 @@
 #ifndef fn_00424ea9_map_h
 #define fn_00424ea9_map_h 1
 
+#include <functional>
+#include <memory>
+
+#include "unsorted/fn_0042511e_tree.h"
+
 // HYPOTHESIS: the same tree layout as fn_00424e71_map, keyed by int with a string value; this frees it.
 // tAIManager's constructor (0x005224fd) builds one at +0x1b90 (the two one-byte members at +0 and
 // +1, the flag at +0xc cleared) and its destructor (0x00522608) frees it through 0x00424ea9.
@@ -24,12 +29,19 @@ struct fn_00424ea9_map
 		bool operator!=(const iterator& other) const { return fNode != other.fNode; }
 		node* fNode;
 	};
+	// MATCH-ONLY: the library map's constructor and destructor, which the owners' expand; the set-up
+	// is claimed as fn_0042511e_tree's (0x0042511e).
+	explicit fn_00424ea9_map(const std::less<int>& pred = std::less<int>(), const std::allocator<int>& al = std::allocator<int>())
+		: fAllocator(al), fCompare(pred), fMulti(false) { ((fn_0042511e_tree*)this)->fn_0042511e(); }
+	~fn_00424ea9_map() { fn_00424ea9(); }
 	iterator fn_00424f9b(iterator first, iterator last);
 	void fn_00424ea9();
 	void fn_004250ee(node* n);
 	iterator fn_0060ac82(iterator it);
 
-	char fPad[4];
+	std::allocator<int> fAllocator;
+	std::less<int> fCompare;
+	char fPad[2];
 	node* fHead;
 	node* fNil;
 	bool fMulti;

@@ -70,27 +70,27 @@ void fn_00425066_tree::fn_0042509e()
 	fSize = 0;
 }
 
-// HYPOTHESIS: a tree like fn_00425066_tree whose node holds two plain words at +0xc.
-struct fn_0042511e_tree
-{
-	struct node
-	{
-		node* left;
-		node* parent;
-		node* right;
-		int mKey;
-		int mValue;
-		bool color;
-		bool isnil;
-	};
-	void fn_0042511e();
+// fn_0042511e_tree is in unsorted/fn_0042511e_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0042511e_tree.h"
 
-	char fPad[4];
-	node* fHead;
-	node* fNil;
-	bool fMulti;
-	unsigned int fSize;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004250ee
 void fn_00425066_tree::fn_004250ee(node* n)

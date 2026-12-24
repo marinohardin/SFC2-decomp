@@ -58,17 +58,17 @@ void __stdcall fn_005e8376( tMetaClientMapPanel* panel, long value )
 	}
 }
 
-// HYPOTHESIS: the object at +0x120 of the panel (the cell layout of the map view); its class is
-// not recovered, only the getters this function calls are placed.
-class fn_005e89fd_layout
-{
-public:
-	int fn_005e8efa();
-	int fn_005e8efe();
-	int fn_005e8f02( const tHexPoint& position );
-	int fn_005e8f25();
-	int fn_005e8f29();
-};
+// fn_005e89fd_layout is in unsorted/fn_005e89fd_layout.h; empty lines keep the line numbers.
+#include "unsorted/fn_005e89fd_layout.h"
+
+
+
+
+
+
+
+
+
 long __fastcall fn_005c7fb3( char* param_1 );
 long __fastcall fn_005c7fb7( class tCurrentTime* param_1 );
 
