@@ -8,7 +8,6 @@ address	date	reason
 0x006160a0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x00627fa0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x0062c130	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
-0x00632da0	2026-12-22	Its relocations against the base class were unverified while the class had a placeholder name; under its real name, tCookie, their addresses are known and count as mismatches. The rebuilt code did not change. It was never exact.
 0x006340b0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x00634b50	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.
 0x0063f5a0	2026-12-22	Its recorded score compared a range cut off at its own catch funclet; the full range scores lower. It was never exact.

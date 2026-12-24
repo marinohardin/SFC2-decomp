@@ -28153,15 +28153,6 @@
    "exact": true,
    "recorded": "2026-11-29"
   },
-  "0x004bcd87": {
-   "name": "tValueBase::~tValueBase",
-   "symbol": "??1fn_004bcf06_owner@@QAE@XZ",
-   "unit": "unsorted/fn_004BCD69.cpp",
-   "size": 159,
-   "score": 10.482,
-   "exact": false,
-   "recorded": "2026-12-23"
-  },
   "0x004bcf06": {
    "name": "FUN_004bcf06",
    "symbol": "?fn_004bcf06@fn_004bcf06_owner@@QAEHH@Z",
@@ -33038,15 +33029,6 @@
    "size": 7,
    "score": 100.0,
    "exact": true,
-   "recorded": "2026-11-16"
-  },
-  "0x004d0ab3": {
-   "name": "FUN_004d0ab3",
-   "symbol": "?fn_004d0ab3@@YAHH@Z",
-   "unit": "unsorted/tSFCPlayer.cpp",
-   "size": 70,
-   "score": 22.812,
-   "exact": false,
    "recorded": "2026-11-16"
   },
   "0x004d0af9": {
