@@ -39,7 +39,7 @@ inline tOptex::~tOptex() throw()
 		}
 	}
 }
-//
+#include "unsorted/tDynamicMemoryFreeList.h"
 //
 //
 //
@@ -391,6 +391,11 @@ void tMetaClientMapPanel::fn_005e620c( long x, long y, bool* changed )
 // HYPOTHESIS: adds an entry to the vector at +0x15c unless the predicate finds a match. The
 // vector's begin and end are called out of line; the linker folded them with other one-load
 // getters (0x00407d08, 0x004088d6).
+// MATCH-ONLY: the casts reach begin, end and push_back (0x005e907e) under the one symbol the
+// table claims for each body.
+// HYPOTHESIS: not exact only in the names of the two getters called for begin and end: the SDK
+// evidence knows those addresses as tDynamicMemoryFreeListViaHandles::mGetFirstListMemberHandle
+// and mGetLastListMemberHandle, the table under the claims used here. The code bytes agree.
 // FUNCTION: STARFLEETOP 0x005e62c4
 void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 {
@@ -398,8 +403,9 @@ void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 	tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > >::iPtr list = field_fc.field_60.Lock();
 	fn_005ea9ce_pred match( entry );
 
-	if( std::find_if( ( *list ).begin(), ( *list ).end(), match ) == ( *list ).end() )
-		( *list ).push_back( entry );
+	if( std::find_if( (fn_005ea9ce_elem*) ( (tDynamicMemoryFreeList*) &*list )->tDynamicMemoryFreeList::vfunction3(),
+		(fn_005ea9ce_elem*) ( (tListMember*) &*list )->tListMember::vfunction3(), match ) == ( *list ).end() )
+		( (fn_005e907e_object*) &*list )->fn_005e907e( (long) &entry );
 	list.Done();
 }
 
