@@ -48,7 +48,7 @@ bool __fastcall fn_00526adf(void* p)
 	return false;
 }
 
-#include "unsorted/tShipFlightPath.h"
+#include "unsorted/tRealitiveFlightPath.h"
 
 
 
@@ -213,12 +213,12 @@ void __stdcall fn_00527012(unsigned short* angle)
 	*angle &= 0x1fff;
 }
 
-// HYPOTHESIS: the argument types of fn_00524c17 and of this function; the callee pops its arguments
-// here and reads no this, so it is written as a __stdcall function.
-short fn_00524c17(int a, int b, int c);
+// HYPOTHESIS: the argument types of fn_00524c17 and of this function follow the words 0x0052628e and
+// 0x005265e8 push; 0x005265e8 passes its own this, which is not read here.
+short fn_00524c17(short a, short b, int* c);
 
 // FUNCTION: STARFLEETOP 0x00527417
-int __stdcall fn_00527417(int a, int b, int c)
+short tRealitiveFlightPath::fn_00527417(short a, short b, int* c)
 {
 	return abs(fn_00524c17(a, b, c));
 }

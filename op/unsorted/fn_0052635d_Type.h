@@ -10,7 +10,7 @@ public:
     long m34;
     char pad38[0x89c - 0x38];
     short m89c[1][8];
-    char fn_00527b1f(float a, float* b, long c);
+    char fn_00527b1f(float a, float* b, float* c);
     bool fn_0052635d(float a);
 };
 

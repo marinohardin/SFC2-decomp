@@ -34,6 +34,12 @@ public:
     virtual void vfunction1();
     short fn_0052628e(float a);
     short fn_005263a3(float a, unsigned char index, long id);
+    // HYPOTHESIS: these four are members because each is called with the path as its this; the
+    // argument types follow the pushes in 0x00526514 and 0x005265e8.
+    float fn_00526514(float a, short* b);
+    float fn_005265e8(float a, short* b);
+    float fn_005266e8(long id, unsigned char index, short* angle, long d);
+    short fn_00527417(short a, short b, int* c);
     bool m878;
     long m87c;
     long m880;

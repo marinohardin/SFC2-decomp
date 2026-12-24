@@ -47,8 +47,8 @@ tRealitiveFlightPath::tRealitiveFlightPath(const tShipFlightPath* a, tPoint3 p, 
 }
 
 // HYPOTHESIS: declared as in unsorted/tRealitiveFlightPath.cpp. The words 0x0052628e pushes say that
-// the first two parameters are shorts and the third is a pointer to an int, hence the cast type.
-short fn_00524c17(int a, int b, int c);
+// the first two parameters are shorts and the third is a pointer to an int.
+short fn_00524c17(short a, short b, int* c);
 typedef short (*fn_00524c17_Function)(short a, short b, int* c);
 
 // FUNCTION: STARFLEETOP 0x0052628e
@@ -124,4 +124,85 @@ float fn_0052645c_Type::fn_0052645c(float x)
         return ma1c;
     }
     return fn_0052648f(x) - ma18;
+}
+
+// HYPOTHESIS: a function pointer at 0x008ac574 that stores the square root of its first argument
+// through its second.
+extern void (*g_p008ac574)(float, float *);
+
+// FUNCTION: STARFLEETOP 0x0052648f
+float fn_0052645c_Type::fn_0052648f(float x)
+{
+    tRealitiveFlightPath* path = (tRealitiveFlightPath*)this;
+    float start;
+    char index = ((fn_0052635d_Type*)this)->fn_00527b1f(x, &start, 0);
+    if (index == -1) {
+        return -1.0f;
+    }
+    float distance = (x - start) * path->field_38[index].field_14;
+    float range = path->m898[index].m0;
+    float result;
+    g_p008ac574(range * range + distance * distance - Cosine(path->m898[index].m4) * range * distance * 2.0f, &result);
+    return result;
+}
+
+// HYPOTHESIS: a float object holding 1000.0, the result when there is none; the original copies it
+// from memory.
+extern float g_007b038c;
+
+// FUNCTION: STARFLEETOP 0x00526514
+float tRealitiveFlightPath::fn_00526514(float a, short* b)
+{
+    float result = g_007b038c;
+    float start;
+    float end;
+    unsigned char index = ((fn_0052635d_Type*)this)->fn_00527b1f(a, &start, &end);
+    if (index == -1) {
+        return g_007b038c;
+    }
+    while (index < field_34) {
+        short angle = kAngle180 - *b;
+        float offset = angle >= 0 ? fn_005266e8(field_10, index, &angle, 0) : g_007b038c;
+        float time = offset + start;
+        if (offset != g_007b038c && time < end && time > a) {
+            result = time - a;
+            break;
+        }
+        index++;
+        if (index < field_34) {
+            start = end;
+            end += field_38[index].field_10;
+        }
+    }
+    return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005265e8
+float tRealitiveFlightPath::fn_005265e8(float a, short* b)
+{
+    float result = g_007b038c;
+    float start;
+    float end;
+    unsigned char index = ((fn_0052635d_Type*)this)->fn_00527b1f(a, &start, &end);
+    if (index == -1) {
+        return g_007b038c;
+    }
+    while (index < field_34) {
+        fn_00526128_Type* element = &m898[index];
+        short heading = m896 + *b;
+        int mode = element->m8;
+        short angle = fn_00527417(element->mc, heading, &mode);
+        float offset = angle <= kAngle180 ? fn_005266e8(m87c, index, &angle, 0) : g_007b038c;
+        float time = offset + start;
+        if (offset != g_007b038c && time < end && time > a) {
+            result = time - a;
+            break;
+        }
+        index++;
+        if (index < field_34) {
+            start = end;
+            end += field_38[index].field_10;
+        }
+    }
+    return result;
 }
