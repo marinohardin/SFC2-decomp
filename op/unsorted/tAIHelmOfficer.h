@@ -25,7 +25,7 @@ public:
 	int fn_0052518f(int aID);
 	// HYPOTHESIS: the formation's target ID; tAICaptain's 0x0051f602 takes it as its own.
 	int fn_00525338();
-	void fn_005252b0(int aID, tPoint3 *aPoint);
+	bool fn_005252b0(int aID, tPoint3 *aPoint);
 	// HYPOTHESIS: 0x0051e613 passes its ship's ID and 1 at the end of its update.
 	bool fn_005253e8(int aID, int param_2); // 0x0051b230 tests the byte it returns.
 };

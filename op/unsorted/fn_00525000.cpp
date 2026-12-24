@@ -9,6 +9,59 @@
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tAIOfficer.h"
 #include "unsorted/tObject_004274f4.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/fn_00510a85_object.h"
+#include "unsorted/fn_00524f48_List.h"
+#include "unsorted/tScrollText_Base.h"
+#include <list>
+
+// The entity manager, the object at 0x008e1060.
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+extern float g_00795bf0;
+// HYPOTHESIS: data the scrolling text takes by address; its type is not known.
+extern const char g_007b0368[];
+
+// HYPOTHESIS: the element of the list 0x00525b71 inserts into; 0x1c bytes copied as plain dwords.
+// The first is the ship's ID; the other members are not recovered.
+struct fn_00525b71_elem
+{
+	int field_00[7];
+};
+
+// Defined below; declared here so that it stays a call.
+template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::insert( iterator _P, const fn_00525b71_elem& _X );
+// Defined in unsorted/fn_0046A000.cpp; declared here so that it stays a call.
+template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
+
+// HYPOTHESIS: the members 0x00525001 uses: the list at the start and the leader's ID at +0x24.
+class fn_00525001_owner
+{
+public:
+	std::list<fn_00525b71_elem>	m_0;
+	char	pad0c[0x18];
+	int	m_24;
+};
+
+// FUNCTION: STARFLEETOP 0x00525001
+bool tObject_004274f4::fn_00525001(int param_1, bool param_2)
+{
+	fn_00525001_owner * self = (fn_00525001_owner *)this;
+	fn_00525b71_elem elem;
+	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+		if ((*it).field_00[0] == param_1) {
+			self->m_24 = param_1;
+			if (param_2 && it != self->m_0.begin()) {
+				elem = *it;
+				self->m_0.erase(it);
+				self->m_0.push_front(elem);
+			}
+			fn_00525205(param_1, 1);
+			return true;
+		}
+	}
+	return false;
+}
 
 // HYPOTHESIS: tAIHelmOfficer.h declares tObject_00525081 without placing its members; this
 // accessor reads the int at +0x24 by offset.
@@ -269,9 +322,6 @@ bool tObject_00525081::fn_00525228(int a1)
 	return ((fn_005250be_owner *)this)->fn_005250be(a1, 1);
 }
 
-// The entity manager, the object at 0x008e1060.
-extern tEntityMgr g_008e1060;
-
 // HYPOTHESIS: the function reads a flag of the entity with the ID.
 // FUNCTION: STARFLEETOP 0x00525236
 bool tObject_004274f4::fn_00525236(int param_1)
@@ -359,6 +409,51 @@ bool tObject_004274f4::fn_005252a2(int param_1)
 	return ((fn_005250be_owner *)this)->fn_005250be(param_1, 0);
 }
 
+// HYPOTHESIS: the members 0x005252b0 uses: the leader's ID, the two values 0x005253d7 sets and
+// two 16-bit values passed on.
+class fn_005252b0_owner
+{
+public:
+	char	pad00[0x24];
+	int	m_24;
+	int	m_28;
+	int	m_2c;
+	char	pad30[0x14];
+	short	m_44;
+	short	m_46;
+};
+
+// HYPOTHESIS: moves the point to a ship's place in the formation; the signature is what
+// 0x005252b0 pushes.
+void fn_00525c67(int param_1, int param_2, unsigned short param_3, tPoint3 *param_4, unsigned short param_5,
+	int param_6, short param_7, short param_8, short param_9);
+
+// FUNCTION: STARFLEETOP 0x005252b0
+bool tObject_00525081::fn_005252b0(int aID, tPoint3 *aPoint)
+{
+	fn_005252b0_owner * self = (fn_005252b0_owner *)this;
+	if (aID != self->m_24) {
+		if (self->m_24 == -1) {
+			return false;
+		}
+		unsigned short index = ((fn_00524f48_List *)this)->fn_00524f6a(aID);
+		if (index == 0xffff) {
+			return false;
+		}
+		unsigned short leaderIndex = ((fn_00524f48_List *)this)->fn_00524f6a(self->m_24);
+		if (leaderIndex == 0xffff) {
+			return false;
+		}
+		tPhysicalEntity * leader = (tPhysicalEntity *)g_008e1060.fn_004249d3(self->m_24);
+		if (!leader) {
+			return false;
+		}
+		fn_00525c67(self->m_28, self->m_2c, index, aPoint, leaderIndex,
+			((fn_00524f48_List *)this)->fn_00524fae(), leader->vfunction66(0), self->m_44, self->m_46);
+	}
+	return true;
+}
+
 // HYPOTHESIS: the owner is unknown; it drops its target (+0x30) when that is dead, or when its
 // team's relation to the team of the leader (+0x24) is 1, 2 or 3.
 // tAIHelmOfficer.h declares the function on tObject_00525081 without placing its members; this
@@ -415,17 +510,45 @@ void fn_005253d7_owner::fn_005253d7(int a1, int a2)
 	m_2c = a2;
 }
 
+// HYPOTHESIS: the members 0x005254c2 uses: a flag that silences the warning, a list of entity
+// IDs and the most entities it may hold.
+class fn_005254c2_owner
+{
+public:
+	char	pad00[0x24];
+	int	m_24;
+	char	pad28[0x2a];
+	bool	m_52;
+	char	pad53[0x1];
+	std::list<int>	m_54;
+	unsigned short	m_60;
+};
+
+// FUNCTION: STARFLEETOP 0x005254c2
+void tObject_004274f4::fn_005254c2(int param_1)
+{
+	fn_005254c2_owner * self = (fn_005254c2_owner *)this;
+	if (param_1 != -1 && g_008e1060.fn_004249d3(param_1)) {
+		self->m_54.push_back(param_1);
+	}
+	for (int count = self->m_54.size(); count > self->m_60; count--) {
+		std::list<int>::iterator it = self->m_54.begin();
+		if (!self->m_52) {
+			g_0096908c->vfunction6("MissileLost", (long)g_007b0368, g_00795bf0);
+			g_p0096d5d8->fn_00510a85(0x18);
+		}
+		tPhysicalEntity * entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(*it);
+		if (entity) {
+			entity->vfunction27(self->m_24, 0, 100, 0, 0);
+		}
+		self->m_54.erase(it);
+	}
+}
+
 int* __stdcall fn_00525bac(int* a, int* b);
 int* __stdcall fn_00525c0b(int* a, int* b);
 
-// HYPOTHESIS: the element of the list 0x00525b71 inserts into; 0x1c bytes copied as plain dwords.
-// The members are not recovered.
-struct fn_00525b71_elem
-{
-	int field_00[7];
-};
-
-// HYPOTHESIS: as above, for the list of 0x00525bd0; 0x18 bytes.
+// HYPOTHESIS: as fn_00525b71_elem, for the list of 0x00525bd0; 0x18 bytes.
 struct fn_00525bd0_elem
 {
 	int field_00[6];
