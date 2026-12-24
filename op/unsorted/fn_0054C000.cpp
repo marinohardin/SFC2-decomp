@@ -135,3 +135,15 @@ template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArgum
 }
 
 };
+
+#include <new>
+
+// HYPOTHESIS: the library's _Construct for this unit's element, a tClientHex.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0054ca35
+void _Construct(fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V)
+{
+	new ((void*)_P) fn_0054c6bb_elem(*(const fn_0054c6bb_elem*)&_V);
+}
+}

@@ -6,6 +6,10 @@
 #include <vector>
 #include <new>
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/Streamable.h"
+
+class tHexPoint;
 
 // HYPOTHESIS: a 0x20-byte element of the vector copied below; its real type is not known.
 struct fn_00550092_elem
@@ -37,6 +41,30 @@ std::vector< fn_00550092_elem >::vector( const std::vector< fn_00550092_elem >& 
 std::vector< fn_00550092_elem > fn_00550092_use( const std::vector< fn_00550092_elem >& x )
 {
 	return x;
+}
+
+// HYPOTHESIS: the vector write that tStoresState__tItemRates.cpp names for vector< tHexPoint >; its
+// elements are 0x20 bytes, so this unit's 0x20-byte element stands in, each written as a streamable.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x005500fa
+tOutput& operator<<( tOutput& output, const std::vector<tHexPoint>& value )
+{
+	const std::vector< fn_00550092_elem >& elements = *(const std::vector< fn_00550092_elem >*)&value;
+	int32u size = elements.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< fn_00550092_elem >::const_iterator i = elements.begin();
+		 i != elements.end();
+		 i++ )
+	{
+		output << *(const tStreamable*)i;
+	}
+
+	return output;
+}
+
 }
 
 // HYPOTHESIS: the element is a tChooseMissionRequest::tMissionSelection, whose copy it makes.

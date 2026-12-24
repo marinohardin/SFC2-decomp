@@ -556,7 +556,7 @@ void tClassAllocator<tShip>::mAssignAllocID( iAllocatorID allocID )
 }
 
 class tNewsStory;
-
+template<> tClassAllocator<tNewsStory>::tClassAllocator();
 // HYPOTHESIS: the SDK's allocator idiom (tClassAllocator<tX> gXAllocator;) for the news story
 // class; the global sits at 0x00c384dc and its constructor is 0x00547492. Its initializer lies
 // in this page, before tNewsStory's own code; the unit split may belong one file further.

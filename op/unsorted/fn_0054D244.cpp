@@ -7,6 +7,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include <vector>
+#include <new>
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054d279_owner
@@ -55,3 +56,10 @@ template<> tInput& operator>>( tInput& input, std::vector< nDatabase::tDatabaseO
 }
 
 };
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tDatabaseObjectUpdate.
+// FUNCTION: STARFLEETOP 0x0054d5ad
+void fn_0054d5ad(nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V)
+{
+	new ((void*)_P) nDatabase::tDatabaseObjectUpdate(_V);
+}

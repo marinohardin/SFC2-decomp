@@ -23,6 +23,9 @@ struct fn_0055eb81_Member
 {
 	int8u field_00[0x10];
 	~fn_0055eb81_Member() { fn_0055eb81( this ); }
+	fn_0055eb81_Member() {}
+	// HYPOTHESIS: the copy constructor at 0x0055eb16.
+	fn_0055eb81_Member( const fn_0055eb81_Member& other );
 };
 
 namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequestWithResponse
@@ -33,6 +36,8 @@ namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequ
 		{
 		public:
 			tGetNotifiesResponse();
+			// 0x0055ea61 copies the container into +0x10.
+			tGetNotifiesResponse( const fn_0055eb81_Member& value );
 			// The destructor is implicit: 0x0055ea2c stores no vtable pointer.
 
 			// 0x0055ea9f: the member at +0x10 through 0x0055ebb9; 0x0055eabe: tResponse's
