@@ -39,7 +39,7 @@ class tTurn;
 // member templates (the exe's assertions name Database.h), which Common/Database/Database.h
 // does not declare yet; this stand-in holds them until it does.
 class fn_0056c414_Database : public nDatabase::tDatabase { public:
-	void fn_0056ef05( nDatabase::tQuery<tTurn>& query, std::vector<tTurn>* result, bool lock );
+	// 0x0056ef05, the tTurn query, is declared in unsorted/fn_0056ef05_owner.h.
 	void fn_0056f05f( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result, bool lock );
 	void fn_0056f19b( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result );
 	void fn_0056f2a4( nDatabase::tQuery<tShip>& query, std::vector<tShip>* result, bool lock );

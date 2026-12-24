@@ -20,8 +20,8 @@ class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOT
 #include "unsorted/tCampaignInfo.h"
 // 0x0056c414 reads tCampaignInfo's starting date index at +0xb8 (m_b8) and its clock at +0x108
 // (m_108); 0x0056e124 builds an update from it and streams it from +8.
-//
-//
+#include "unsorted/fn_0056ef05_owner.h"
+bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC.cpp
 //
 //
 //
@@ -144,7 +144,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 	long milliSecondsPerTurn;
 	long baseYear;
 	long startingDate[4];
-	fDatabase->fn_0056ef05( query, &turns, true );
+	reinterpret_cast<fn_0056ef05_owner*>( fDatabase )->fn_0056ef05( query, reinterpret_cast<fn_00571a58_owner*>( &turns ), true );
 	int resultSize = turns.size();
 #line 139	// A #line before a validate( ... ) gives its assert the line number the original carries; a #line after it restores this file's own numbering.
 	validate( resultSize <= 1 );
@@ -158,7 +158,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 	tCampaignInfo* DBcampaignInfo = campaignInfos.begin();
 #line 154
 	validate( DBcampaignInfo );
-	if( turn > -1 || !DBcampaignInfo->m_108.fn_005c7eac() )
+	if( turn > -1 || !fn_005c7eac( (char*) &DBcampaignInfo->m_108 ) )
 	{
 		campaignInfos.erase( campaignInfos.begin(), campaignInfos.end() );
 		vfunction20( &campaignInfos, false );
@@ -180,14 +180,14 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 		{
 			turn = startingDate[DBcampaignInfo->m_b8] * turnsPerYear;
 		}
-		{ tCurrentTime currentTime( turn, turnsPerYear, milliSecondsPerTurn, baseYear, startingDate[0], startingDate[1], startingDate[2], startingDate[3] );
-		DBcampaignInfo->m_108 = currentTime; }
+		DBcampaignInfo->m_108 = tCurrentTime( turn, turnsPerYear, milliSecondsPerTurn, baseYear,
+			startingDate[0], startingDate[1], startingDate[2], startingDate[3] );
 		vfunction48( DBcampaignInfo );
 	}
 
 	*campaignInfo = *DBcampaignInfo;
 }
-
+#line 191
 // HYPOTHESIS: the parameters' meaning is read from the code: a query that matches any of the
 // IDs, run with fn_0056f19b when the flag is set and with fn_0056f05f otherwise.
 // FUNCTION: STARFLEETOP 0x0056c7c0

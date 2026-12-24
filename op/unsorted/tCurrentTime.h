@@ -26,8 +26,8 @@ public:
 	void StreamOut( nDataStore::tOutput& output ) const;
 	void StreamIn( nDataStore::tInput& input );
 
-	// HYPOTHESIS: tested by 0x0056c414 before the clock is reset; name not known.
-	bool fn_005c7eac();
+	// 0x005c7eac, tested by 0x0056c414 before the clock is reset, is claimed as a free function
+	// in unsorted/fn_005C7EAC.cpp.
 
 	// HYPOTHESIS: an accessor 0x0056d2cd passes to tAuctionItem::fn_00545560; name not known.
 	long fn_0055f269();
