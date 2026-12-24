@@ -28,6 +28,8 @@ public:
 
 	iterator erase( iterator first, iterator last );
 	iterator fn_0055b4ec( iterator where );
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
 	void fn_0055b7d8( node* root );
 	// HYPOTHESIS: the tree's destructor.
 	void fn_0055b1d7();
@@ -141,6 +143,16 @@ struct fn_0055bf76_value
 {
 	void fn_0055bf76();
 };
+
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x0055b4ec
+fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )
+{
+	FN_0055DD78_ERASE_BODY( node, where, m_node, m_head, m_nil, m_size, 0x2c,
+		( (fn_0055bf76_value*)( (char*)y + 0xc ) )->fn_0055bf76() )
+}
 
 // The pair of unsorted/nDatabase__tID.cpp is in unsorted/fn_0055bf8c_Pair.h; empty lines keep the line numbers.
 #include "unsorted/fn_0055bf8c_Pair.h"

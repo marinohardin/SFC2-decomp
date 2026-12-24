@@ -134,6 +134,16 @@ fn_004859f4_tree::iterator fn_004859f4_tree::fn_004859f4(iterator first, iterato
 
 #include "unsorted/fn_00485d3d_value.h"
 
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x00485a68
+fn_004859f4_tree::iterator fn_004859f4_tree::fn_00485a68(iterator where)
+{
+	FN_0055DD78_ERASE_BODY( fn_004859f4_node, where, m_node, m_head, m_nil, m_size, 0x28,
+		( (fn_00485d3d_value*)( (char*)y + 0x10 ) )->~fn_00485d3d_value() )
+}
+
 // HYPOTHESIS: the subtree erase of the tree of 0x004859f4; the value sits after the links.
 // FUNCTION: STARFLEETOP 0x00485cd3
 void fn_004859f4_tree::fn_00485cd3(fn_004859f4_node* n)
@@ -213,4 +223,15 @@ fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485d7f(iterator first, iterato
 		m_head->right = m_head;
 		return begin();
 	}
+}
+
+// The node's value, destroyed by 0x004860c8 (unsorted/fn_00486000.cpp).
+typedef std::pair<const nDatabase::tID, fn_00486000_value> fn_00485df3_value;
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x00485df3
+fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485df3(iterator where)
+{
+	FN_0055DD78_ERASE_BODY( fn_004859f4_node, where, m_node, m_head, m_nil, m_size, 0x78,
+		( (fn_00485df3_value*)( (char*)y + 0x10 ) )->~fn_00485df3_value() )
 }

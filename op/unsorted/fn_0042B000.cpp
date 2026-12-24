@@ -26,6 +26,8 @@ struct fn_0042b270_tree
 	iterator fn_0042b270( iterator first, iterator last );
 	void fn_0042c0d4( node* n );
 	iterator fn_0042bde8( iterator it );
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
 
 	char pad_00[4];
 	node* mHead;
@@ -287,4 +289,14 @@ fn_0042bd35_Tree::tPairib fn_0042bd35_Tree::fn_0042bd35(const tValue& v)
 	if (p.m_node->m_value.first < v.first)
 		return tPairib(Insert(x, y, v), true);
 	return tPairib(p, false);
+}
+
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x0042bde8
+fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042bde8( iterator it )
+{
+	FN_0055DD78_ERASE_BODY( node, it, _Mynode(), mHead, mNil, mSize, 0x28,
+		( (fn_0042c053_Value*)( (char*)y + 0xc ) )->fn_0042b0f5() )
 }

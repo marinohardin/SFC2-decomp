@@ -37,6 +37,8 @@ public:
 
 	iterator fn_004859f4(iterator first, iterator last);
 	iterator fn_00485a68(iterator where);
+	void fn_00556fd0(fn_004859f4_node* x);
+	void fn_00558526(fn_004859f4_node* x);
 	void fn_00485cd3(fn_004859f4_node* n);
 	// HYPOTHESIS: the tree's assignment (0x005f6a3f) and its copy of another tree (0x00558f02).
 	fn_004859f4_tree& operator=(const fn_004859f4_tree& other);

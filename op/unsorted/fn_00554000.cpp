@@ -77,3 +77,35 @@ void fn_005541af_vector::fn_005541af( int arg )
 {
 	((fn_005541af_owner *)this)->body_005541af(arg);
 }
+
+inline void fn_00571e33_construct( tClientCharacter* p, const tClientCharacter& v )
+{
+	fn_005540a7( p, v );
+}
+
+inline void fn_00571e33_assign( tClientCharacter* p, const tClientCharacter& v )
+{
+	p->fn_0042984d( v );
+}
+
+// HYPOTHESIS: the library's vector::insert(iterator, size_type, const T&) for tClientCharacter;
+// the vector's class is not recovered.
+class fn_00554223_vector
+{
+public:
+	void fn_00554223( tClientCharacter* pos, unsigned int m, const tClientCharacter& x );
+	unsigned int size() const { return first == 0 ? 0 : last - first; }
+
+	char			pad00[0x4];
+	tClientCharacter*	first;
+	tClientCharacter*	last;
+	tClientCharacter*	limit;
+};
+
+#include "unsorted/fn_00571e33_insert.h"
+
+// FUNCTION: STARFLEETOP 0x00554223
+void fn_00554223_vector::fn_00554223( tClientCharacter* pos, unsigned int m, const tClientCharacter& x )
+{
+	FN_00571E33_INSERT_BODY( tClientCharacter, first, last, limit, size(), pos, m, x )
+}

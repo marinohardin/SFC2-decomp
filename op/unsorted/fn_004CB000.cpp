@@ -103,11 +103,14 @@ struct fn_004cb90a_tree
 		iterator() {}
 		iterator( node* p ) : mPtr( p ) {}
 		void fn_004253c2();
+		iterator operator++( int ) { iterator tmp = *this; fn_004253c2(); return tmp; }
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		node* mPtr;
 	};
 	iterator fn_004cb90a( iterator first, iterator last );
 	iterator fn_004cb68b( iterator it );
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
 	void fn_004cb9f2( node* n );
 
 	char pad_00[4];
@@ -116,6 +119,16 @@ struct fn_004cb90a_tree
 	bool mMulti;
 	unsigned int mSize;
 };
+
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x004cb68b
+fn_004cb90a_tree::iterator fn_004cb90a_tree::fn_004cb68b( iterator it )
+{
+	FN_0055DD78_ERASE_BODY( node, it, mPtr, mHead, mNil, mSize, 0x38,
+		( (fn_00425066_value*)( (char*)y + 0xc ) )->~fn_00425066_value() )
+}
 
 // FUNCTION: STARFLEETOP 0x004cb90a
 fn_004cb90a_tree::iterator fn_004cb90a_tree::fn_004cb90a( iterator first, iterator last )
