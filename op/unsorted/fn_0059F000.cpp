@@ -106,8 +106,8 @@ void fn_0059f0f0_vector::fn_0059f0f0(fn_0059f5fc_elem *_P, unsigned int _M, cons
 		_Last += _M; }
 }
 
-// HYPOTHESIS: the original copies tCompressedPosition inline with only tStreamable's vftable
-// between; tCompressedPosition.h's tHexPoint base makes this call tHexPoint's copy constructor.
+// HYPOTHESIS: only the order of two instructions differs: the original loads field_2c's source
+// address before its destination, and this loads the destination first.
 // FUNCTION: STARFLEETOP 0x0059f653
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate( const tRequestPostMissionTeamUpdate& copy )
 	: nSwitch::tRequestWithResponse( copy ), field_18( copy.field_18 ), field_28( copy.field_28 ), field_2c( copy.field_2c ), field_3c( copy.field_3c ), field_50( copy.field_50 )
