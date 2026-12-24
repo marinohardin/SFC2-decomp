@@ -76,6 +76,32 @@ public:
 	tObjBase	*field_58;
 };
 
+// FUNCTION: STARFLEETOP 0x005eae7e
+void tMovementArrow::fn_005eae7e()
+{
+	if( field_50 )
+	{
+		fn_005eaefb();
+		field_50 = 0;
+	}
+	int now = field_54->GetCurrentSystemTime();
+	field_4c += now - field_60;
+	field_60 = now;
+	field_5c->vfunction41( (float)(int)( (unsigned long)field_4c * 100.0f / (unsigned long)field_44 ) );
+	field_5c->vfunction42();
+}
+
+// FUNCTION: STARFLEETOP 0x005eaefb
+void tMovementArrow::fn_005eaefb()
+{
+	field_5c = ( (fn_005eaf58_owner*)this )->fn_005eaf58();
+	field_5c->fn_004c4162( 0.0f );
+	field_5c->fn_004c40f4( 100.0f );
+	field_5c->vfunction41( 0.0f );
+	field_5c->vfunction42();
+	fn_004d3331( g_00c391e8.c_str() );
+}
+
 // FUNCTION: STARFLEETOP 0x005eaf58
 tGauge *fn_005eaf58_owner::fn_005eaf58()
 {

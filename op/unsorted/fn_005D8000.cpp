@@ -9,6 +9,8 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/tWONMemberCallback.h"
+#include "Common/SmartPtr.h"
 
 // HYPOTHESIS: the class of 0x005d8ab2 is not known; only its callback at +0x12c is read.
 class fn_005d8ab2_owner
@@ -77,6 +79,13 @@ int fn_005d8e6f_owner::fn_005d8e6f()
 	return m_0;
 }
 
+// HYPOTHESIS: the callback's call of its member, as 0x005d6f55; the name is not known.
+// FUNCTION: STARFLEETOP 0x005d8e72
+template<> void tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< WONAPI::AsyncOp > >::fn_005d8e72( WONAPI::SmartPtr< WONAPI::AsyncOp > argument )
+{
+	( m_object->*m_method )( argument );
+}
+
 // MATCH-ONLY: serves 0x005d8ec8, the tInterlockedScalar<bool> deleting destructor; the
 // explicit specialization gives the claim a destructor definition in this unit. It is inline, as
 // the template's own is, so that every unit's copy is of one kind.
@@ -88,3 +97,27 @@ inline tInterlockedScalar< bool >::~tInterlockedScalar()
 
 // MATCH-ONLY: the explicit instantiation makes this unit emit it.
 template class tInterlockedScalar< bool >;
+
+// MATCH-ONLY: the explicit instantiation makes this unit emit the constructor of 0x005d8ef2.
+template class tInterlockedType< bool >;
+
+// HYPOTHESIS: the pointed-at class is one with its tRefCount at offset 0; no caller shows which.
+// FUNCTION: STARFLEETOP 0x005d8f63
+template<> tRefCount* tSmartPtr< tRefCount >::operator=( tRefCount* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+		{
+			fObject->Release();
+		}
+		if( pPtr )
+		{
+			fObject = pPtr;
+			pPtr->AddRef();
+			return fObject;
+		}
+		fObject = 0;
+	}
+	return fObject;
+}

@@ -52,6 +52,8 @@ protected:
 	tType fValue;
 };
 
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8ef2
 template< typename tType >
 inline tInterlockedType<tType>::tInterlockedType( const tType& value )
 {

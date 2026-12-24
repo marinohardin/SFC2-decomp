@@ -8,10 +8,12 @@
 // not recovered.
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tOscillatingAnimationIterator.h"
+#include "unsorted/tWinClock.h"
 
 class tAnimatingSprite
 {
 public:
+	tAnimatingSprite();	// 0x005e1bc3
 	tAnimatingSprite( const tAnimatingSprite& other );	// 0x005e1ca9
 	virtual ~tAnimatingSprite();
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
@@ -22,9 +24,11 @@ private:
 	// element size in unsorted/fn_005EB000.cpp.
 	fn_005717f7_vector				field_04;
 	tOscillatingAnimationIterator	field_14;
-	char							field_28[0x30 - 0x28];
-	tAnimationIterator*				field_30;
-	char							field_34[0x38 - 0x34];
+	unsigned char					field_28;
+	long							field_2c;
+	// HYPOTHESIS: a clock, by the constructor 0x005e1bc3, which makes a tWinClock here.
+	tClock*							field_30;
+	long							field_34;
 };
 
 #endif	// tAnimatingSprite_h

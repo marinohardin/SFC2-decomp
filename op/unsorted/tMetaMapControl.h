@@ -17,6 +17,7 @@
 template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
 
 class tCompassRose;
+class tGauge;
 class fn_005eb3c5_class;
 class fn_004d3ef7_object;
 struct c_tListBox_Base_Event;
@@ -158,6 +159,9 @@ public:
 	virtual ~tMovementArrow();
 	void fn_005eadc8();
 	void fn_005eadcd();
+	// HYPOTHESIS: both return nothing.
+	void fn_005eae7e();
+	void fn_005eaefb();
 	void fn_005eae34();
 	void fn_005eae4a();
 	// HYPOTHESIS: 0x005e361d draws the image 0x005eaddc returns at the point (two shorts)
@@ -190,7 +194,8 @@ public:
 	tClock *field_54;
 	// The control 0x005eacad gets from fn_004d3278.
 	fn_004d3ef7_object *field_58;
-	unsigned char field_5c[ 0x60 - 0x5c ];
+	// The gauge 0x005eaefb finds under the control.
+	tGauge *field_5c;
 	int field_60;
 	unsigned char field_64[ 0x6c - 0x64 ];
 };
