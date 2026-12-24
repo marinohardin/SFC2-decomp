@@ -26,6 +26,8 @@ public:
 	// HYPOTHESIS: a member taking two arguments, both passed as 0 by 0x00543445,
 	// which returns its result as tServCharacter's bool.
 	bool fn_005b6a5c(int a, int b);
+	// HYPOTHESIS: taken to be this class's: it reads the two coordinates of both points.
+	bool fn_005b6a8b( const tHexPoint& point, int width, int height, int range );
 	// HYPOTHESIS: two numbers that tMetaMapHex's and tBattles's SQLFillInsertStream write and
 	// tAsyncDatabaseSingle::vfunction13 matches against a hex; the stream takes them as long.
 	long fn_0055f269() const;

@@ -23,3 +23,40 @@ bool tHexPoint::fn_005b6a5c( int a, int b )
 	}
 	return true;
 }
+
+// HYPOTHESIS: whether the point is one of this hex's neighbours within the range, on a map of the
+// given width and height. The two corners the staggered columns push out of reach are left out.
+// FUNCTION: STARFLEETOP 0x005b6a8b
+bool tHexPoint::fn_005b6a8b( const tHexPoint& point, int width, int height, int range )
+{
+	int x = point.fn_0055f269();
+	int y = point.fn_005e8f21();
+	bool result = x >= m_0c - range && x <= m_0c + range && y >= m_10 - range && y <= m_10 + range;
+
+	if( x == m_0c && y == m_10 )
+	{
+		result = false;
+	}
+
+	if( m_0c % 2 == 0 )
+	{
+		if( ( y == m_10 + range && x == m_0c + range ) || ( y == m_10 + range && x == m_0c - range ) )
+		{
+			result = false;
+		}
+	}
+	else
+	{
+		if( ( y == m_10 - range && x == m_0c + range ) || ( y == m_10 - range && x == m_0c - range ) )
+		{
+			result = false;
+		}
+	}
+
+	if( x < 0 || y < 0 || x >= width || y >= height )
+	{
+		result = false;
+	}
+
+	return result;
+}

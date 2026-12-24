@@ -29,8 +29,9 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// Defined in unsorted/fn_0053D691.cpp.
+// Defined in unsorted/fn_0053D691.cpp and unsorted/fn_0045275F.cpp.
 template<> std::vector< nDatabase::tID >::~vector();
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
 
 // MATCH-ONLY: the destructor is called by the name 0x0054b3b5 is claimed under, as in
 // unsorted/fn_00565000.cpp.

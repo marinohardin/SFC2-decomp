@@ -1,17 +1,17 @@
 #include "Common/Thread/Optex.h"
 #include <string>
-// HYPOTHESIS: the owning class is not recovered; the function enters and leaves the tOptex
-// held at offset 4 of its object.
-class fn_005c427c_Owner
-{
-public:
-	void FUN_005c427c();
-	void FUN_005c23dc();
-	void FUN_005c2394();
+#include "unsorted/fn_005c427c_Owner.h"
 
-	int		m00;
-	tOptex	m04;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: placed here because the owner class is declared only in this unit; the original
 // unit of 0x005c2394 (page 0x005c2000) is not known.

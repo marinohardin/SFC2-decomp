@@ -15,6 +15,7 @@
 class tMapSettings
 {
 public:
+    tMapSettings();	// 0x005c19e7
     virtual ~tMapSettings();
 
     tOptex m004;
