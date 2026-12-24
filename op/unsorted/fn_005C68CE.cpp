@@ -6,6 +6,9 @@
 #include "Common/Thread/Optex.h"
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/nAsyncTimeProcedures__tTurnBreak.h"
+#include "unsorted/nAsyncTimeProcedures__tCauseTurnBreak.h"
+#include "unsorted/nAsyncTimeProcedures__tToggleTime.h"
+#include "unsorted/nAsyncTimeProcedures__tRSVP.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 
@@ -21,14 +24,14 @@ namespace nAsyncTimeProcedures
 		unsigned char field_44[ 0x4c - sizeof( nSwitch::tAsyncProcedure ) ];
 	};
 
-	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tCauseTurnBreak (ctor 0x005c57e1). HYPOTHESIS: the parameter follows the model in unsorted/fn_005A7E55.cpp; only the size the owner allocates is known.
-	class tAsyncTimeProcedure_tCauseTurnBreak : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncTimeProcedure_tCauseTurnBreak( void* relay );
 
-		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
+
+
+
+
 
 	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tRegisterForTurnBreak (ctor 0x005c5bb4). HYPOTHESIS: as above.
 	class tAsyncTimeProcedure_tRegisterForTurnBreak : public nSwitch::tAsyncProcedure
@@ -39,23 +42,23 @@ namespace nAsyncTimeProcedures
 		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
 	};
 
-	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tToggleTime (ctor 0x005c5e8f). HYPOTHESIS: as above.
-	class tAsyncTimeProcedure_tToggleTime : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncTimeProcedure_tToggleTime( void* relay );
 
-		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
 
-	// Unit-local stand-in for the RTTI class nAsyncTimeProcedures::tRSVP (ctor 0x005c5dcb). HYPOTHESIS: as above.
-	class tAsyncTimeProcedure_tRSVP : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncTimeProcedure_tRSVP( void* relay );
 
-		unsigned char field_44[ 0x48 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }
 
@@ -117,7 +120,7 @@ void fn_005c6932_owner::fn_005c68ce( nAsyncTimeProcedures::tAsyncTimeProcedure_t
 void fn_005c6932_owner::fn_005c6932( nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak( this );
+	*out = (nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak*) new nAsyncTimeProcedures::tCauseTurnBreak( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c6996
@@ -138,14 +141,14 @@ void fn_005c6932_owner::fn_005c69fa( nAsyncTimeProcedures::tAsyncTimeProcedure_t
 void fn_005c6932_owner::fn_005c6a5e( nAsyncTimeProcedures::tAsyncTimeProcedure_tToggleTime** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tToggleTime( this );
+	*out = (nAsyncTimeProcedures::tAsyncTimeProcedure_tToggleTime*) new nAsyncTimeProcedures::tToggleTime( this );
 }
 
 // FUNCTION: STARFLEETOP 0x005c6ac2
 void fn_005c6932_owner::fn_005c6ac2( nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP( this );
+	*out = (nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP*) new nAsyncTimeProcedures::tRSVP( this );
 }
 
 // HYPOTHESIS: a name with a counted pointer after it (+0x30, reference count at +0xc of the
