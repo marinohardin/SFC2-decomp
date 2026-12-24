@@ -76,6 +76,8 @@ public:
 	unsigned int	m_size;
 };
 
+#include "unsorted/fn_0053aab4_copy.h"
+
 // FUNCTION: STARFLEETOP 0x0055b1d7
 void fn_0055b247_tree::fn_0055b1d7()
 {
@@ -118,6 +120,36 @@ fn_0055b247_tree::iterator fn_0055b247_tree::erase( iterator first, iterator las
 	}
 }
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0055b757_Node
+{
+	fn_0055b757_Node* m00_left;
+	fn_0055b757_Node* m04_parent;
+	fn_0055b757_Node* m08_right;
+	char m0c_value[0x20];
+	char m2c_color;
+	char m2d_isnil;
+};
+
+class fn_0055b757_Tree
+{
+public:
+	fn_0055b757_Node* fn_0055b757(fn_0055b757_Node* x, fn_0055b757_Node* parent);
+	void fn_0055b2bb(const fn_0055b757_Tree& other);
+
+	char m00_pad[0x8];
+	fn_0055b757_Node* m08_head;
+};
+
+// FUNCTION: STARFLEETOP 0x0055b2bb
+void fn_0055b757_Tree::fn_0055b2bb( const fn_0055b757_Tree& other )
+{
+#define FN_COPY( x, p ) ((fn_0055b757_Tree*)this)->fn_0055b757((fn_0055b757_Node*)(x), (fn_0055b757_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x2d, other, FN_COPY )
+#undef FN_COPY
+}
+
 // FUNCTION: STARFLEETOP 0x0055b36d
 fn_0055b36d_tree::iterator fn_0055b36d_tree::erase( iterator first, iterator last )
 {
@@ -146,6 +178,35 @@ struct fn_0055bf76_value
 
 #include "unsorted/fn_0055dd78_erase.h"
 
+// HYPOTHESIS: the _Copy of another such tree.
+struct fn_0055baf2_Node
+{
+	fn_0055baf2_Node* m00_left;
+	fn_0055baf2_Node* m04_parent;
+	fn_0055baf2_Node* m08_right;
+	char m0c_value[0x21c];
+	char m228_color;
+	char m229_isnil;
+};
+
+class fn_0055baf2_Tree
+{
+public:
+	fn_0055baf2_Node* fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent);
+	void fn_0055b422(const fn_0055baf2_Tree& other);
+
+	char m00_pad[0x8];
+	fn_0055baf2_Node* m08_head;
+};
+
+// FUNCTION: STARFLEETOP 0x0055b422
+void fn_0055baf2_Tree::fn_0055b422( const fn_0055baf2_Tree& other )
+{
+#define FN_COPY( x, p ) ((fn_0055baf2_Tree*)this)->fn_0055baf2((fn_0055baf2_Node*)(x), (fn_0055baf2_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x229, other, FN_COPY )
+#undef FN_COPY
+}
+
 // HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
 // FUNCTION: STARFLEETOP 0x0055b4ec
 fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )
@@ -160,26 +221,6 @@ fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )
 
 
 
-// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
-// known, only the node's size and the offsets of the value, the colour and the nil flag.
-struct fn_0055b757_Node
-{
-	fn_0055b757_Node* m00_left;
-	fn_0055b757_Node* m04_parent;
-	fn_0055b757_Node* m08_right;
-	char m0c_value[0x20];
-	char m2c_color;
-	char m2d_isnil;
-};
-
-class fn_0055b757_Tree
-{
-public:
-	fn_0055b757_Node* fn_0055b757(fn_0055b757_Node* x, fn_0055b757_Node* parent);
-
-	char m00_pad[0x8];
-	fn_0055b757_Node* m08_head;
-};
 
 struct fn_0055beb5_elem;
 void fn_0055be5b(fn_0055beb5_elem* _P, const fn_0055beb5_elem& _V);
@@ -223,25 +264,6 @@ void fn_0055b247_tree::fn_0055b7d8( node* root )
 	}
 }
 
-// HYPOTHESIS: the _Copy of another such tree.
-struct fn_0055baf2_Node
-{
-	fn_0055baf2_Node* m00_left;
-	fn_0055baf2_Node* m04_parent;
-	fn_0055baf2_Node* m08_right;
-	char m0c_value[0x21c];
-	char m228_color;
-	char m229_isnil;
-};
-
-class fn_0055baf2_Tree
-{
-public:
-	fn_0055baf2_Node* fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent);
-
-	char m00_pad[0x8];
-	fn_0055baf2_Node* m08_head;
-};
 
 struct fn_0055bf23_elem;
 void fn_0055be88(fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V);

@@ -83,6 +83,15 @@ public:
 	fn_00556f08_Node* m08_head;
 };
 
+#include "unsorted/fn_0053aab4_copy.h"
+// FUNCTION: STARFLEETOP 0x00556b5c
+void fn_00556ae8_tree::fn_00556b5c( const fn_00556ae8_tree& other )
+{
+#define FN_COPY( x, p ) ((fn_00556f08_Tree*)this)->fn_00556f08((fn_00556f08_Node*)(x), (fn_00556f08_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0xc9, other, FN_COPY )
+#undef FN_COPY
+}
+
 // HYPOTHESIS: 0x00557180 constructs the value from another; it is declared with the value's
 // address as its integer argument.
 void fn_00557180(nDatabase::tID* _P, int32u _V);

@@ -47,6 +47,7 @@ fn_005ce06a_map& fn_005ce06a_map::fn_005ce06a( const fn_005ce06a_map& other )
 	return *this;
 }
 
+
 // HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
 // known, only the node's size and the offsets of the value, the colour and the nil flag.
 struct fn_005ce102_Node
@@ -67,6 +68,15 @@ public:
 	char m00_pad[0x8];
 	fn_005ce102_Node* m08_head;
 };
+
+#include "unsorted/fn_0053aab4_copy.h"
+// FUNCTION: STARFLEETOP 0x005ce0a0
+void fn_005ce06a_map::fn_005ce0a0( const fn_005ce06a_map& other )
+{
+#define FN_COPY( x, p ) ((fn_005ce102_Tree*)this)->fn_005ce102((fn_005ce102_Node*)(x), (fn_005ce102_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x21, other, FN_COPY )
+#undef FN_COPY
+}
 
 struct fn_005cdb52_key;
 void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src);

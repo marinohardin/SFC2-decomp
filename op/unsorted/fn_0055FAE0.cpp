@@ -5,6 +5,7 @@
 #include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0055fe12_value.h"
+#include <map>
 
 namespace nStoredProcedureArguments
 {
@@ -65,8 +66,8 @@ void* fn_0055fc9d_Object::fn_0055fcab()
 	return m544;
 }
 
-// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
-// known, only the node's size and the offsets of the value, the colour and the nil flag.
+// HYPOTHESIS: the tree and the value's members of the subtree copy below are not known, only the
+// node's size and the offsets of the value, the colour and the nil flag.
 struct fn_0055fd64_Node
 {
 	fn_0055fd64_Node* m00_left;
@@ -88,6 +89,31 @@ public:
 
 void fn_0055fde5( fn_0055fe12_value* _P, const fn_0055fe12_value& _V );
 
+#include "unsorted/fn_0053aab4_copy.h"
+// HYPOTHESIS: the library's copy of another tree for std::map<int, int>.
+// MATCH-ONLY: written as a specialization; the nil node, the nil flag (+0x21) and the size are
+// where the original's library kept them.
+// FUNCTION: STARFLEETOP 0x0055fcb2
+template<> void std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::_Copy( const _Myt& _X )
+{
+#define FN_COPY( x, p ) ((fn_0055fd64_Tree*)this)->fn_0055fd64((fn_0055fd64_Node*)(x), (fn_0055fd64_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x21, _X, FN_COPY )
+#undef FN_COPY
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the copy above, which it would otherwise hold inline.
+struct fn_0055fcb2_use : std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >
+{
+	void fn_use( const fn_0055fcb2_use& other ) { _Copy( other ); }
+};
+#pragma inline_depth( 0 )
+void fn_0055fcb2_emit( fn_0055fcb2_use* a, const fn_0055fcb2_use* b )
+{
+	a->fn_use( *b );
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the library's tree _Copy of a subtree for that value.
 // FUNCTION: STARFLEETOP 0x0055fd64
 fn_0055fd64_Node* fn_0055fd64_Tree::fn_0055fd64(fn_0055fd64_Node* x, fn_0055fd64_Node* parent)
 {
