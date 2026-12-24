@@ -17,11 +17,19 @@
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/tTexMgrBmp.h"
+#include "unsorted/tTexBmpZip.h"
 
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004b669e is not defined in a unit yet.
 void fn_004b669e();
+
+// FUNCTION: STARFLEETOP 0x004b666e
+tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr )
+{
+	field_144 = zipInfoMgr;
+}
 
 // FUNCTION: STARFLEETOP 0x004b6692
 void fn_004b6692()

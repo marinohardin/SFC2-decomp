@@ -513,13 +513,17 @@ public:
 	fn_004af1c3_Object( const fn_004af1c3_Object &other ) { fn_004af5d5( other ); }
 	void fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 );
 	void fn_004af1f4();
-	// HYPOTHESIS: copies the argument into this object.
-	void fn_004af5d5( const fn_004af1c3_Object &other );
+	// HYPOTHESIS: copies the argument into this object, and returns this (eax at 0x004af5d5).
+	fn_004af1c3_Object *fn_004af5d5( const fn_004af1c3_Object &other );
 	// HYPOTHESIS: the point where a line (direction, origin) meets the plane, and whether it does.
 	bool fn_004af55f( const tPoint3 &direction, const tPoint3 &origin, tPoint3 &out );
 	tPoint3 field_00;
 	tPoint3 field_0c;
-	unsigned char field_18[0x28 - 0x18];
+	// HYPOTHESIS: the plane's distance term, and the three terms of z = a*x + b*y + c (0x004af1f4).
+	float field_18;
+	float field_1c;
+	float field_20;
+	float field_24;
 };
 typedef char fn_004af1c3_Object_size_is_0x28[ sizeof( fn_004af1c3_Object ) == 0x28 ? 1 : -1 ];
 
