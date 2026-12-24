@@ -31,6 +31,7 @@ class fn_0058b4b8_owner
 {
 public:
 	tCurrentTime fn_0058b4b8();
+	void fn_0058b484( tCurrentTime value );
 
 	char			pad00[0x20];
 	tCurrentTime	m_20;
@@ -51,6 +52,13 @@ public:
 // FUNCTION: STARFLEETOP 0x0058b434
 fn_0058b434_owner::~fn_0058b434_owner()
 {
+}
+
+// HYPOTHESIS: the setter of the same position; the table names no class for it.
+// FUNCTION: STARFLEETOP 0x0058b484
+void fn_0058b4b8_owner::fn_0058b484( tCurrentTime value )
+{
+	m_20 = value;
 }
 
 // FUNCTION: STARFLEETOP 0x0058b4b8

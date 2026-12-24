@@ -22,6 +22,7 @@ public:
 	void fn_005da96b();
 	void fn_005dabfa( const std::string& value );
 	void fn_005dad2e( void* unused, const long* value );
+	void fn_005dad5f( void* unused, const long* value );
 
 	char	pad00[0x04];
 	char	m_04[8];
@@ -95,5 +96,18 @@ void fn_005da821_owner::fn_005dad2e( void* unused, const long* value )
 		m_52 = true;
 	else
 		m_52 = false;
+	m_3c.Leave();
+}
+
+// HYPOTHESIS: the first argument is unread and the second one's type is unknown.
+// FUNCTION: STARFLEETOP 0x005dad5f
+void fn_005da821_owner::fn_005dad5f( void* unused, const long* value )
+{
+	m_3c.Enter();
+	m_50 = true;
+	if (*value == 0)
+		m_51 = true;
+	else
+		m_51 = false;
 	m_3c.Leave();
 }
