@@ -720,17 +720,17 @@ inline tMemberCallback<tMetaClientMapPanel,fn_0057a96e_info>::~tMemberCallback()
 // destructor here; the constructor's use is not identified, so an explicit instantiation does it.
 template class tMemberCallback<tMetaClientMapPanel,fn_0057a96e_info>;
 
-// HYPOTHESIS: a 0x30-byte value, an int, two tHexPoints (the stand-in above) and an int, whose
-// member-wise copy constructor is held out of line at 0x005eab05; its type is not identified.
-class fn_005eab05_value {
-public:
-	fn_005eab05_value( const fn_005eab05_value& other );
+// The value is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_005eab05_value.h"
 
-	int m_00;
-	fn_005eaa3f_point m_04;
-	fn_005eaa3f_point m_18;
-	int m_2c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005eab05
 fn_005eab05_value::fn_005eab05_value( const fn_005eab05_value& other )

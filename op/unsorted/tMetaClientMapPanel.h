@@ -88,6 +88,8 @@ public:
 	~tMetaClientMapSub() { ( (fn_005e95b8_object*) this )->fn_005e95b8_object::~fn_005e95b8_object(); }
 	void fn_005e94ef( long arg );
 	void fn_005e9499();
+	void fn_005e9b99( unsigned int count );
+	void fn_005ea5e5();
 	unsigned char field_0[ 0xc ];
 	void* field_c;
 	long field_10;
