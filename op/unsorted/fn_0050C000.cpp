@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0050bf7e_Self.h"
 
 // HYPOTHESIS: a list of up to 25 pairs and its count; the exe gives no names.
 struct fn_0050c35e_entry
@@ -16,6 +18,31 @@ extern long g_009691d8;
 extern fn_0050c35e_entry g_009691e0[];
 extern char g_0096932c;
 extern const double g_007aa650;
+extern int g_008587a4;
+extern int g_008587a8;
+
+// HYPOTHESIS: four timers; the exe gives no names.
+extern fn_0050bf7e_Self g_009692a8;
+extern fn_0050bf7e_Self g_009692b8;
+extern fn_0050bf7e_Self g_009692c8;
+extern fn_0050bf7e_Self g_009692d8;
+
+void fn_0050bfaa( void );
+void __fastcall fn_0050bf7e( fn_0050bf7e_Self *self, int unused, float v );
+bool __fastcall fn_0050bfae( fn_0050bf7e_Self *self );
+bool fn_0050bfcd( int *aClass, int *aReason );
+
+// The timer's functions, as this unit calls them: the object in ecx, and edx not set.
+#define TIMER_START( t, v )	( (void (__fastcall *)( fn_0050bf7e_Self *, float ))fn_0050bf7e )( &t, v )
+#define TIMER_CLEAR( t )	( (void (__fastcall *)( fn_0050bf7e_Self * ))fn_0050bfaa )( &t )
+#define TIMER_RUNS( t )		fn_0050c38a_runs( &t )
+
+// MATCH-ONLY: serves 0x0050c38a. The shared getter is claimed on another class; with the cast at
+// the call itself VC6 does not reuse the register that holds the timer's address.
+inline unsigned char fn_0050c38a_runs( fn_0050bf7e_Self *timer )
+{
+	return ( (fn_004d77ec_type *)timer )->fn_005da49d();
+}
 
 // FUNCTION: STARFLEETOP 0x0050c35e
 bool fn_0050c35e( long param_1, long param_2 )
@@ -28,6 +55,105 @@ bool fn_0050c35e( long param_1, long param_2 )
 		return true;
 	}
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0050c38a
+void fn_0050c38a()
+{
+	int shipClass;
+	int reason;
+	bool done;
+
+	while ( g_009691d8 != 0 )
+	{
+		switch ( g_009691e0[ 0 ].field_0 )
+		{
+		case 0:
+			done = true;
+			break;
+		case 1:
+			if ( !TIMER_RUNS( g_009692d8 ) )
+			{
+				TIMER_START( g_009692d8, (float)g_009691e0[ 0 ].field_4 );
+				return;
+			}
+			if ( !fn_0050bfae( &g_009692d8 ) )
+				return;
+			done = true;
+			break;
+		case 4:
+			g_0084b47c->vfunction22( g_009691e0[ 0 ].field_4, 0 );
+			done = true;
+			break;
+		case 2:
+		case 5:
+			g_0084b47c->vfunction21( g_009691e0[ 0 ].field_4 );
+			done = true;
+			break;
+		case 3:
+		case 6:
+			g_0084b47c->vfunction22( 0.0, 0 );
+			done = true;
+			break;
+		case 7:
+			done = fn_0050bfcd( &shipClass, &reason );
+			break;
+		case 8:
+			done = !g_0084b47c->vfunction6();
+			break;
+		case 9:
+			if ( g_0084b47c->vfunction6() )
+				g_0084b47c->vfunction22( g_007aa650, 0 );
+			if ( !TIMER_RUNS( g_009692c8 ) )
+				TIMER_START( g_009692c8, 120.0f );
+			if ( fn_0050bfcd( &shipClass, &reason ) )
+				done = true;
+			else if ( fn_0050bfae( &g_009692c8 ) )
+			{
+				TIMER_CLEAR( g_009692c8 );
+				fn_0050c35e( 10, 0 );
+				done = true;
+			}
+			else
+				done = false;
+			break;
+		case 10:
+			if ( !TIMER_RUNS( g_009692b8 ) )
+			{
+				TIMER_START( g_009692b8, 360.0f );
+				if ( g_00967af4->vfunction4() )
+					g_0084b47c->vfunction21( 0x20 );
+				else
+					g_0084b47c->vfunction21( 5 );
+			}
+			if ( fn_0050bfcd( &shipClass, &reason ) )
+			{
+				fn_0050c35e( 6, 0 );
+				fn_0050c35e( 1, 5 );
+				fn_0050c35e( 4, 5000 );
+				fn_0050c35e( 8, 0 );
+				done = true;
+			}
+			else if ( fn_0050bfae( &g_009692b8 ) )
+			{
+				TIMER_CLEAR( g_009692b8 );
+				fn_0050c35e( 9, 0 );
+				done = true;
+			}
+			else
+				done = false;
+			break;
+		default:
+			done = true;
+			break;
+		}
+		if ( !done )
+			return;
+
+		g_009691d8--;
+		for ( long i = 0; i < g_009691d8; i++ )
+			g_009691e0[ i ] = g_009691e0[ i + 1 ];
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0050c5df
@@ -159,4 +285,30 @@ void fn_0050c6f5()
 {
 	g_0096932c = 0;
 	g_0084b47c->vfunction22( g_007aa650, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0050c715
+void fn_0050c715()
+{
+	if ( !g_0096932c )
+	{
+		g_008587a4 = -1;
+		g_008587a8 = -1;
+		g_0096932c = 1;
+		g_009691d8 = 0;
+		TIMER_CLEAR( g_009692d8 );
+		TIMER_CLEAR( g_009692c8 );
+		TIMER_CLEAR( g_009692b8 );
+		TIMER_CLEAR( g_009692a8 );
+		fn_0050c35e( 4, 500 );
+		fn_0050c35e( 8, 0 );
+		fn_0050c5df();
+		fn_0050c35e( 1, 120 );
+		fn_0050c35e( 6, 0 );
+		fn_0050c35e( 1, 5 );
+		fn_0050c35e( 4, 5000 );
+		fn_0050c35e( 8, 0 );
+		fn_0050c35e( 10, 0 );
+		fn_0050c35e( 1, 1 );
+	}
 }
