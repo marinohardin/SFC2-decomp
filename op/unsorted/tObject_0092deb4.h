@@ -23,7 +23,7 @@ public:
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
 	virtual const char *vfunction5();
-	virtual void vfunction6();
+	virtual void vfunction6(int a);	// HYPOTHESIS: argument type unknown; 0x00473e87 passes 5.
 	// HYPOTHESIS: 0x00423a6a goes on only when it is 0 or 1.
 	virtual int vfunction7();
 	virtual void vfunction8();
