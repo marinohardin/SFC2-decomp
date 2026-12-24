@@ -137,3 +137,25 @@ int tTaskDetermineMissionList::fn_00580146( std::string name )
     }
     return -1;
 }
+
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_0053f491_elem.h"
+
+// Defined in unsorted/fn_00581000.cpp (0x005819ba).
+template<> std::vector< fn_0053f491_elem >::iterator std::vector< fn_0053f491_elem >::erase( iterator _P );
+
+// HYPOTHESIS: field_04 is the class of the accessors at 0x0053f25c.
+// FUNCTION: STARFLEETOP 0x00580266
+void tTaskDetermineMissionList::fn_00580266( int index )
+{
+    int position = 0;
+    for( std::vector< fn_0053f491_elem >::iterator it = ( (fn_0053f25c_owner*)field_04 )->fn_0053f25c()->begin();
+         it != ( (fn_0053f25c_owner*)field_04 )->fn_0053f25c()->end(); ++it, ++position )
+    {
+        if( position == index )
+        {
+            ( (fn_0053f25c_owner*)field_04 )->fn_0053f25c()->erase( it );
+            break;
+        }
+    }
+}

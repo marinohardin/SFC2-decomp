@@ -146,6 +146,17 @@ void fn_0055d609( fn_0055d86e_elem* _P, const fn_0055d86e_elem& _V )
 	new ( (void*)_P ) tChatChannel( *(const tChatChannel*)&_V );
 }
 
+// HYPOTHESIS: the compiler's implicit assignment of a tChatChannel, on the stand-in element.
+// FUNCTION: STARFLEETOP 0x0055d656
+fn_0055d86e_elem& fn_0055d86e_elem::fn_0055d656( const fn_0055d86e_elem& other )
+{
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_0c = other.m_0c;
+	m_1c = other.m_1c;
+	return *this;
+}
+
 // The destructor is the compiler's own; the deleting destructor is written out. The destructor
 // (0x0055d636) is not claimed: here it gets an exception frame that the original lacks.
 // FUNCTION: STARFLEETOP 0x0055d72a

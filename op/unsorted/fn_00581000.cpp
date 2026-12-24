@@ -22,7 +22,9 @@ template<> void std::vector<fn_0058195b_elem *>::assign( size_type _N, const val
 class fn_005400e7_owner
 {
 public:
-	void fn_005400e7( const fn_005400e7_owner* other );
+	// MATCH-ONLY: forwards to the element's assignment, claimed as 0x005400e7.
+	void fn_005400e7( const fn_005400e7_owner* other )
+		{ *(fn_0053f491_elem*)this = *(const fn_0053f491_elem*)other; }
 };
 
 // The library's vector::erase( iterator ) for the element of 0x0053fe75.
