@@ -35,7 +35,7 @@ int fn_004f3eda();
 
 // FUNCTION: STARFLEETOP 0x004117a5
 tEntity_Astral_Fissure::tEntity_Astral_Fissure()
+	: field_0x1bc(fn_004f3eda())
 {
-	field_0x1bc = fn_004f3eda();
 	fProperties |= 3;
 }

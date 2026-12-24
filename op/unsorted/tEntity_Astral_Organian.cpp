@@ -1,16 +1,16 @@
 //	tEntity_Astral_Organian.cpp: tEntity_Astral_Organian, an astral entity.
 
-#include "unsorted/tEntity_Astral.h"
-#include "unsorted/tFx_Organian.h"
+// The class is in unsorted/tEntity_Astral_Organian.h; empty lines keep the line numbers.
+#include "unsorted/tEntity_Astral_Organian.h"
 
-class tEntity_Astral_Organian : public tEntity_Astral
-{
-public:
-	virtual ~tEntity_Astral_Organian();
-	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
 
-	tFx_Organian *field_0x1bc;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004118b6
 int tEntity_Astral_Organian::vfunction18()
