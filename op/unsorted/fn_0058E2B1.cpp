@@ -74,17 +74,63 @@ inline void tOptex::Leave() throw()
 }
 
 #include "unsorted/fn_0058eab0_owner.h"
-// The class is in that header; empty lines keep the line numbers.
+#include "Common/Settings.h"
+#include "unsorted/fn_00571a58_owner.h"
+#include "unsorted/fn_0053434b_object.h"
+#include "unsorted/fn_0058efb1_owner.h"
 
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+// HYPOTHESIS: the year of the campaign's clock.
+long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
 
+// FUNCTION: STARFLEETOP 0x0058e2b1
+void fn_0058eab0_owner::fn_0058e2b1( std::vector< tShip >& ships, std::map< nDatabase::tID, double >& rates )
+{
+	tOptex::tGuard guard( &m_b8 );
+	std::stringstream key;
+	float difficultyRate;
+	float repairRate;
 
+	key << "Economy/Cost/Difficulty/" << (long)fn_0058eab0();
+	fn_005d481f()->GetValue( key.str(), &difficultyRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/Repair", &repairRate );
 
+	rates.clear();
+	for( std::vector< tShip >::iterator ship = ships.begin(); ship != ships.end(); ++ship )
+	{
+		rates[ ship->GetID() ] = repairRate * difficultyRate;
+	}
+}
 
+// HYPOTHESIS: the class rates are a std::vector< float >.
+// MATCH-ONLY: declared as the vector whose folded destructor is claimed for 0x00571a7a.
+// FUNCTION: STARFLEETOP 0x0058e3fd
+void fn_0058eab0_owner::fn_0058e3fd( std::vector< tShip >& ships, std::map< nDatabase::tID, double >& rates )
+{
+	tOptex::tGuard guard( &m_b8 );
+	fn_005717f7_vector classRates;
+	std::stringstream key;
+	float difficultyRate;
+	float tradeInRate;
 
+	key << "Economy/Cost/Difficulty/" << (long)fn_0058eab0();
+	fn_005d481f()->GetValue( key.str(), &difficultyRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/TradeIn", &tradeInRate );
+	fn_005d481f()->GetList( "Economy/Cost/Ship/ClassType", (std::vector< float >*)&classRates, NULL );
 
-
-
-
+	rates.clear();
+	for( std::vector< tShip >::iterator ship = ships.begin(); ship != ships.end(); ++ship )
+	{
+		float classRate = 1.0f;
+		int classType = ship->fn_00546292();
+		if( classType > -1 && classType < ( (std::vector< float >&)classRates ).size() )
+		{
+			classRate = ( (std::vector< float >&)classRates )[ classType ];
+		}
+		rates[ ship->GetID() ] = classRate * tradeInRate * difficultyRate;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0058e9e7
 void fn_0058eab0_owner::fn_0058e9e7( const tCurrentTime& time )
@@ -114,6 +160,44 @@ int fn_0058eab0_owner::fn_0058eab0()
 	tOptex::tGuard guard( &m_b8 );
 
 	return m_118;
+}
+
+// Moves the ship and fighter entries whose year has come from the waiting lists to the new ones.
+// HYPOTHESIS: the lists hold pointers to tSpecEntry (year at +0x44) and tFighterSpecEntry (+0x40).
+// MATCH-ONLY: the casts name the folded push_back and erase of the pointer vectors as claimed.
+// FUNCTION: STARFLEETOP 0x0058ed28
+void fn_0058eab0_owner::fn_0058ed28()
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	void** ship = m_11c.m_first;
+	while( ship != m_11c.m_last )
+	{
+		long year = fn_005c7f5d( &m_e8 );
+		if( ( (fn_0053434b_object*)*ship )->fn_0053434b() <= year )
+		{
+			( (fn_00571a58_owner*)&m_13c )->fn_00571a69( (int)ship );
+			ship = ( (std::vector< void* >&)m_11c ).erase( ship );
+		}
+		else
+		{
+			++ship;
+		}
+	}
+
+	void** fighter = m_12c.m_first;
+	while( fighter != m_12c.m_last )
+	{
+		if( *(long*)( (char*)*fighter + 0x40 ) <= fn_005c7f5d( &m_e8 ) )
+		{
+			( (fn_0058efb1_owner*)&m_14c )->fn_0058efb1( (int)fighter );
+			fighter = ( (std::vector< void* >&)m_12c ).erase( fighter );
+		}
+		else
+		{
+			++fighter;
+		}
+	}
 }
 
 // HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
@@ -286,15 +370,7 @@ inline fn_0058efc2_wrapper::~fn_0058efc2_wrapper()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0058efb1_owner
-{
-public:
-	int fn_0058efb1(int a1);
-	int fn_0058f3a6(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
+// The class is in unsorted/fn_0058efb1_owner.h.
 
 // FUNCTION: STARFLEETOP 0x0058efb1
 int fn_0058efb1_owner::fn_0058efb1(int a1)
