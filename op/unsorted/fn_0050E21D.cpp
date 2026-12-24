@@ -1,6 +1,66 @@
 #include "Tiger/tbasic.h"
 #include "unsorted/ParseSFCSoundTable.h"
 
+// Splits the text into cells: a tab ends a cell, a line end or the end of the text ends a row.
+// FUNCTION: STARFLEETOP 0x0050e21d
+char ParseTabData::vfunction2( const char *param_1 )
+{
+	const char *p = param_1;
+	long row = 0;
+	long column = 0;
+	const char *start = p;
+	long last = 0;
+	char c;
+	while( ( c = *p ) != 0 )
+	{
+		bool cellEnd = c == '\t' || c == '\n' || ( c == '\r' && p[1] == '\n' ) || p[1] == 0;
+		bool store = true;
+		if( cellEnd )
+		{
+			if( field_0011 && !field_0008[column] )
+				store = false;
+			if( field_0010 && column == 0 && start == p )
+			{
+				while( c )
+				{
+					if( c == '\n' )
+					{
+						p++;
+						start = p;
+						break;
+					}
+					c = *++p;
+				}
+				row++;
+				continue;
+			}
+		}
+		if( c == '\t' )
+		{
+			if( store && start != p )
+				last = (long)vfunction10( start, (char *)p, row, column, last );
+			column++;
+			start = p + 1;
+		}
+		else if( c == '\n' || ( c == '\r' && p[1] == '\n' ) || p[1] == 0 )
+		{
+			bool carriageReturn = c == '\r';
+			if( store && start != p )
+				last = (long)vfunction10( start, (char *)p, row, column, last );
+			row++;
+			column = 0;
+			start = p + 1;
+			if( carriageReturn )
+			{
+				start++;
+				p++;
+			}
+		}
+		p++;
+	}
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x0050e340
 char ParseTabData::vfunction3( unsigned short param_1, long param_2 )
 {
