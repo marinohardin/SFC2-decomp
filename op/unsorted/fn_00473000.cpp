@@ -39,6 +39,12 @@ int __stdcall FUN_0047301e(int param_1)
 #include "unsorted/C_004729a6.h"
 #include "unsorted/fn_0040a621_List.h"
 #include "unsorted/fn_00424d28_class.h"
+#include "unsorted/fn_00534f60_owner.h"
+#include "unsorted/tSetupScript.h"
+
+class tEntityMgr;
+extern tEntityMgr g_008e1060;
+long __fastcall fn_005e8efa( void* self );
 
 using namespace tState_Namespace_Multiplayer;
 
@@ -158,8 +164,9 @@ void tState_Multiplayer::fn_0047328b()
 	int count = gObject_0092deb4->vfunction9();
 	for ( int i = 0; i < count; i++ )
 	{
-		gObject_0092deb4->vfunction10( i, 0, 0 );
+		gObject_0092deb4->vfunction10( fn_005e8efa( &g_008e1060 ) + i, i, 1 );
 	}
+	( (tSetupScript &)g_00c2f468 ).fn_00534fc1( 0, true, 5 );
 }
 
 long fn_004d338b( long arg1 );
