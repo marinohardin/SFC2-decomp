@@ -99,6 +99,71 @@ void tObject_0096ed60::fn_0052c7cc(int32 aAction, int32 aInt0, int32 aInt1, int3
 // record pointer is at +0x54.
 extern int32 gValue_0090b670;
 
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00531079_owner.h"
+#include "unsorted/fn_0084b47c_object.h"
+
+extern fn_0040a621_List g_008949a0;
+extern fn_0084b47c_object *g_0084b47c;
+
+// HYPOTHESIS: a ship as 0x0052c900 reads it: its team and the name of its class.
+struct fn_0052c900_ship
+{
+	int32		m_00;
+	std::string	m_04;
+};
+
+// HYPOTHESIS: the sums by team are at +0x138.
+// FUNCTION: STARFLEETOP 0x0052c900
+void tObject_0096ed60::fn_0052c900(fn_0052c900_ship *aShip)
+{
+	if (gValue_0090b670 != 2 && *(int32 *)((char *)this + 0x48))
+	{
+		tShipSpecs specs;
+		if (g_008949a0.fn_0040a621(aShip->m_04.c_str(), &specs))
+		{
+			((int32 *)((char *)this + 0x138))[aShip->m_00] += specs.m_5dc;
+			(*(fn_00531079_owner **)((char *)this + 0x48))->fn_00531342((int)aShip);
+		}
+	}
+}
+
+// HYPOTHESIS: the result is the flags at +0x328.
+// FUNCTION: STARFLEETOP 0x0052c995
+void tObject_0096ed60::fn_0052c995()
+{
+	c_0046aa10_message msg;
+	int music;
+	C_0052ccf9 *&record = *(C_0052ccf9 **)((char *)this + 0x54);
+	int value = record->m_14f4;
+
+	record->m_3bc = *(int *)((char *)this + 0x328);
+	int result = *(int *)((char *)this + 0x328);
+	if (result & 0x70000)
+	{
+		record->m_3bc &= 0x7fffffff;
+		if (record->m_1c == 0 || record->m_1c == 1)
+			msg.id = 0x207;
+		else
+			msg.id = 0x206;
+		msg.m_04 = 8;
+		if (value >= 0)
+			msg.m_04 = value;
+		music = 0x1a;
+	}
+	else
+	{
+		msg.id = (result & (int)0x80000000) ? 0x207 : 0x206;
+		msg.m_04 = 4;
+		if (value >= 0)
+			msg.m_04 = value;
+		music = 0x1b;
+	}
+	fn_0046aa2b(&msg);
+	g_0084b47c->vfunction19(music);
+}
+
 // FUNCTION: STARFLEETOP 0x0052ccf9
 C_0052ccf9 *tObject_0096ed60::fn_0052ccf9()
 {

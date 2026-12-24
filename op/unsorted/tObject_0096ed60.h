@@ -8,6 +8,7 @@
 
 class tString;
 struct tShipSystemsInfo;
+struct fn_0052c900_ship;
 
 // HYPOTHESIS: the record 0x0052ccf9 returns; only the members 0x0060c1c7 reads are placed.
 // m_1c is a kind (0, 1 and 2 are handled); m_3c0 is passed to slot 49 of the object at
@@ -22,11 +23,13 @@ public:
 	int		m_100;
 	char	m_104[0x108 - 0x104];
 	int		m_108;
-	char	m_10c[0x3c0 - 0x10c];
+	char	m_10c[0x3bc - 0x10c];
+	int		m_3bc;		// HYPOTHESIS: the mission's result as flags (0x0052c995)
 	char	m_3c0[4];
 	char	m_3c4[0x14f0 - 0x3c4];
 	int		m_14f0;		// 0x0053080e stores its last argument here
-	char	m_14f4[0x1508 - 0x14f4];
+	int		m_14f4;		// HYPOTHESIS: 0x0052c995 posts it in place of its default unless negative
+	char	m_14f8[0x1508 - 0x14f8];
 	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
 	// that this header does not need <string>.
 	char	m_1508[0x10];
@@ -57,6 +60,12 @@ public:
 		int32 aInt4, float aFloat0, float aFloat1, float aFloat2, float aFloat3, float aFloat4);
 	// HYPOTHESIS: hands the event to this machine's own mission script.
 	void fn_0052c8c8(tShipSystemsInfo *aInfo);
+	// HYPOTHESIS: adds the value of the named ship's class to its team's sum and hands the ship to
+	// the mission script.
+	void fn_0052c900(fn_0052c900_ship *aShip);
+	// HYPOTHESIS: copies the mission's result into the record, posts the message for it and starts
+	// its music.
+	void fn_0052c995();
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();

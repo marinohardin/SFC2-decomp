@@ -135,27 +135,27 @@ void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
 	m_14 = a3;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db22_elem
-{
-public:
-	void fn_0052e1cd();
-	void fn_0052e176(const fn_0052db22_elem & other);
+#include "unsorted/fn_0052db22_owner.h"
+// The declarations that stood here are in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x30];
-};
 
-class fn_0052db22_owner
-{
-public:
-	void fn_0052db22();
-	fn_0052db22_elem * fn_0052dbd3(fn_0052db22_elem * first, fn_0052db22_elem * last);
 
-	char	pad00[0x4];
-	fn_0052db22_elem *	m_4;
-	fn_0052db22_elem *	m_8;
-	fn_0052db22_elem *	m_c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db22
 void fn_0052db22_owner::fn_0052db22()
@@ -215,37 +215,37 @@ int * fn_0052db55_owner::fn_0052db55(int * a1)
 	return &r.m_0->m_10;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db7e_owner
-{
-public:
-	struct node
-	{
-		node * left;
-		node * parent;
-		node * right;
-	};
-	class iterator
-	{
-	public:
-		iterator(node * n) : m_node(n) {}
-		void fn_0052e144();
-		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
-		bool operator!=(const iterator & other) const { return m_node != other.m_node; }
-		node * m_node;
-	};
-	void fn_0052db7e();
-	// HYPOTHESIS: the tree's single-node erase (0x0060ac82) and its _Erase (0x0052dd79).
-	iterator fn_0060ac82(iterator where);
-	void fn_0052dd79(node * root);
-	iterator fn_0052dc29(iterator first, iterator last);
+#include "unsorted/fn_0052db7e_owner.h"
+// The declarations that stood here are in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x4];
-	node *	m_4;
-	node *	m_8;
-	char	padc[0x4];
-	int	m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db7e
 void fn_0052db7e_owner::fn_0052db7e()
