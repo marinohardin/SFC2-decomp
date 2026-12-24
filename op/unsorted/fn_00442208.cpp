@@ -1,6 +1,7 @@
 #include "unsorted/tNetMsg_kGetItemAmountFromStoresAtMark.h"
 #include "unsorted/tNetMsg_kClearPreviousStoresTrigger.h"
 #include "unsorted/tNetMsg_kSetItemInStores.h"
+#include "unsorted/tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 #include "Common/Object.h"
@@ -30,6 +31,27 @@ public:
 
 	char m_pad0[0x4];
 	int field_0x4;
+};
+
+// HYPOTHESIS: the symbol table gives 0x00442325 no class and no caller is known; only the members
+// it uses are declared. The erase it calls is that of a vector of void pointers.
+class fn_00442325_Object
+{
+public:
+	// HYPOTHESIS: an element of the vector: two IDs, an amount to compare with, and the direction.
+	struct Data
+	{
+		int field_0x0;
+		int field_0x4;
+		int field_0x8;
+		bool field_0xc;
+	};
+	void fn_00442325();
+
+	char m_pad0[0x4];
+	int field_0x4;
+	int field_0x8;
+	std::vector<void*> field_0xc;
 };
 
 #include "unsorted/fn_0040a5f5_Object.h"
@@ -74,6 +96,33 @@ void tNetMsg_kClearPreviousStoresTrigger::fn_004422a5( int a, int b )
 		msg.field_0x4 = a;
 		msg.field_0x8 = b;
 		gNetControl.mQueueMsg( &msg, 0x66, g_008e1060.fn_0042370f( field_0x4 ), field_0x4, -1.0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00442325
+void fn_00442325_Object::fn_00442325()
+{
+	if( field_0x4 == -1 && field_0x8 )
+		// HYPOTHESIS: field_0x8 points at an object whose ID sits at +0x1c.
+		field_0x4 = ((int *)field_0x8)[7];
+	bool done = false;
+	for( std::vector<void*>::iterator it = field_0xc.begin(); !done && it != field_0xc.end(); ++it )
+	{
+		Data *request = (Data *)*it;
+		tNetMsg_kSetItemInStores::Data data;
+		// HYPOTHESIS: the two callees are claimed on message classes, but run on this object.
+		((tNetMsg_kSetItemInStores *)this)->fn_0044282e( request->field_0x0, request->field_0x4, &data, 0 );
+		if( request->field_0xc )
+		{
+			if( request->field_0x8 > data.field_0x8 )
+				continue;
+		}
+		else if( request->field_0x8 < data.field_0x8 )
+			continue;
+		((tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT *)this)->fn_00442acd( request->field_0x0, request->field_0x4, request->field_0x8, 0, false );
+		delete (Data *)*it;
+		field_0xc.erase( it );
+		done = true;
 	}
 }
 
