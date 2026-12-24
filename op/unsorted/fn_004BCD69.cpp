@@ -103,3 +103,11 @@ void fn_004bcf06_owner::fn_004bcf32(int a1)
 		fn_004bce26();
 	}
 }
+
+// Copies the five words in and tells the notifiees.
+// FUNCTION: STARFLEETOP 0x004bcf52
+void tValue<tListData>::vfunction2( tListData param_1 )
+{
+	*(tListData *)&m18 = param_1;
+	fn_006712c0( 3, 0 );
+}
