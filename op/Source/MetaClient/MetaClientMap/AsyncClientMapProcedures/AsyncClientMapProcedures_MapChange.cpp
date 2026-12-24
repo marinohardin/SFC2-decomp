@@ -78,7 +78,7 @@ void nAsyncClientMapProcedures::tMapChange::fn_005e009a( const nDataStore::tBuff
 	fn_00719050();
 
 	tCompressedPosition position( event.fn_005e8f25() );
-	tMetaMapDataRequest request( field_3c, 2, position.fn_0055f269(), position.fn_005e8f21() );
+	tMetaMapDataRequest request( field_3c, 2, ( (const tHexPoint&) position ).fn_0055f269(), position.fn_005e8f21() );
 
 	validate( tAddressMgr::Instance()->GetMapRelayAddress() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress(), 3, &request );
