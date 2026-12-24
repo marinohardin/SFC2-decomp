@@ -111,10 +111,18 @@ template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete();
 // The game's out-of-line copy of the SDK's inline destructor.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005bd25d
-template<> tSingleAccessWrapper<std::vector<tChatChannel> >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper<std::vector<tChatChannel> >::~tSingleAccessWrapper()
 {
 	Delete();
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+#pragma inline_depth( 0 )
+void fn_005bd25d_use( tSingleAccessWrapper<std::vector<tChatChannel> >* wrapper )
+{
+	wrapper->~tSingleAccessWrapper();
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: the SDK's Delete, written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005bd28c

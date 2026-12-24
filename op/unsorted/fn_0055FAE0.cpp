@@ -66,40 +66,40 @@ void* fn_0055fc9d_Object::fn_0055fcab()
 	return m544;
 }
 
-// HYPOTHESIS: the tree and the value's members of the subtree copy below are not known, only the
-// node's size and the offsets of the value, the colour and the nil flag.
-struct fn_0055fd64_Node
-{
-	fn_0055fd64_Node* m00_left;
-	fn_0055fd64_Node* m04_parent;
-	fn_0055fd64_Node* m08_right;
-	char m0c_value[0x14];
-	char m20_color;
-	char m21_isnil;
-};
 
-class fn_0055fd64_Tree
-{
-public:
-	fn_0055fd64_Node* fn_0055fd64(fn_0055fd64_Node* x, fn_0055fd64_Node* parent);
 
-	char m00_pad[0x8];
-	fn_0055fd64_Node* m08_head;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_0055fde5( fn_0055fe12_value* _P, const fn_0055fe12_value& _V );
 
-#include "unsorted/fn_0053aab4_copy.h"
-// HYPOTHESIS: the library's copy of another tree for tVerification's map.
-// MATCH-ONLY: written as a specialization; the nil node, the nil flag (+0x21) and the size are
-// where the original's library kept them.
-// FUNCTION: STARFLEETOP 0x0055fcb2
-template<> void fn_0055dd78_tree::_Copy( const _Myt& _X )
-{
-#define FN_COPY( x, p ) ((fn_0055fd64_Tree*)this)->fn_0055fd64((fn_0055fd64_Node*)(x), (fn_0055fd64_Node*)(p))
-	FN_0053AAB4_COPY_BODY( 0x21, _X, FN_COPY )
-#undef FN_COPY
-}
+#include "unsorted/fn_0055fd64_tree.h"
+// The copy (0x0055fcb2) is in unsorted/fn_0055fd64_tree.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; makes VC6 emit the copy above, which it would otherwise hold inline.
 struct fn_0055fcb2_use : fn_0055dd78_tree

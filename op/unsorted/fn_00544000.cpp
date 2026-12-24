@@ -111,16 +111,18 @@ inline tOptex::~tOptex() throw()
 template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete();
 
 // FUNCTION: STARFLEETOP 0x005447d0
-template<> tSingleAccessWrapper< std::vector< fn_00544725_elem > >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper< std::vector< fn_00544725_elem > >::~tSingleAccessWrapper()
 {
 	Delete();
 }
 
 // MATCH-ONLY: a user so that the specialization above is emitted out of line.
+#pragma inline_depth( 0 )
 void fn_005447d0_user( tSingleAccessWrapper< std::vector< fn_00544725_elem > > *w )
 {
 	w->~tSingleAccessWrapper();
 }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x005447ff
 template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete()

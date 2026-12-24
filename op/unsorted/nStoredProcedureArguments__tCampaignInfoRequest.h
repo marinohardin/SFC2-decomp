@@ -39,6 +39,7 @@ namespace nStoredProcedureArguments
 		};
 
 		tCampaignInfoRequest();
+		virtual ~tCampaignInfoRequest();	// 0x0055ff41
 		tCampaignInfoRequest* scalar_deleting_destructor( unsigned char flags );
 		tCampaignInfoRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 

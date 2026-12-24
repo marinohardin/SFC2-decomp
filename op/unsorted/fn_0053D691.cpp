@@ -135,7 +135,7 @@ template<> void std::vector< tTeamInfo >::reserve( size_type _N )
 	}
 }
 
-template<> void std::vector< tTeamInfo >::insert( iterator _P, size_type _M, const tTeamInfo& _X );
+
 
 // FUNCTION: STARFLEETOP 0x0053db1d
 template<> void std::vector< tTeamInfo >::push_back( const tTeamInfo& _X )
@@ -143,26 +143,26 @@ template<> void std::vector< tTeamInfo >::push_back( const tTeamInfo& _X )
 	insert( end(), _X );
 }
 
-// HYPOTHESIS: 0x0053de56 is tTeamInfo's copy assignment; its own body is not claimed.
-class fn_0053de56_owner
-{
-public:
-	fn_0053de56_owner& fn_0053de56( const fn_0053de56_owner& other );
-};
+#include "unsorted/fn_0053db91_insert.h"
 
-namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }
 
-inline void fn_00571e33_construct( tTeamInfo* p, const tTeamInfo& v )
-{
-	std::_Construct( p, v );
-}
 
-inline void fn_00571e33_assign( tTeamInfo* p, const tTeamInfo& v )
-{
-	( (fn_0053de56_owner*)p )->fn_0053de56( *(const fn_0053de56_owner*)&v );
-}
 
-#include "unsorted/fn_00571e33_insert.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's std::copy, assigning through the name the tree gives 0x0053de56.
 inline tTeamInfo* fn_0053db2e_copy( const tTeamInfo* _F, const tTeamInfo* _L, tTeamInfo* _X )
@@ -183,11 +183,11 @@ std::vector< tTeamInfo >::iterator std::vector< tTeamInfo >::erase( iterator _F,
 	return _F;
 }
 
-// FUNCTION: STARFLEETOP 0x0053db91
-template<> void std::vector< tTeamInfo >::insert( iterator _P, size_type _M, const tTeamInfo& _X )
-{
-	FN_00571E33_INSERT_BODY( tTeamInfo, _First, _Last, _End, size(), _P, _M, _X )
-}
+// The insert (0x0053db91) is in unsorted/fn_0053db91_insert.h; empty lines keep the line numbers.
+
+
+
+
 
 // The library's std::_Construct instantiation for tTeamInfo (allocator::construct calls it).
 namespace std {

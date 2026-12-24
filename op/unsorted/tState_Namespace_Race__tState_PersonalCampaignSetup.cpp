@@ -43,9 +43,9 @@ extern char g_00849690[];
 class fn_0090e008_class;
 extern fn_0090e008_class *g_0090e008;
 
-// The clear of field_c0's tree, claimed in unsorted/fn_00479000.cpp.
-typedef std::map<int, tString>::_Imp fn_0047935a_tree;
-template<> void fn_0047935a_tree::clear();
+// The clear of field_c0's tree.
+#include "unsorted/fn_0047935a_tree.h"
+
 
 namespace tState_Namespace_Race
 {

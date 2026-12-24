@@ -463,9 +463,9 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_st
 }
 
 // The library's num_get specializations that unsorted/fn_00405000.cpp defines.
-template<> std::istreambuf_iterator<char, std::char_traits<char> > std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::do_get(std::istreambuf_iterator<char, std::char_traits<char> > _F, std::istreambuf_iterator<char, std::char_traits<char> > _L, std::ios_base& _X, std::ios_base::iostate& _St, float& _V) const;
-template<> std::istreambuf_iterator<char, std::char_traits<char> > std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::do_get(std::istreambuf_iterator<char, std::char_traits<char> > _F, std::istreambuf_iterator<char, std::char_traits<char> > _L, std::ios_base& _X, std::ios_base::iostate& _St, double& _V) const;
-template<> std::istreambuf_iterator<char, std::char_traits<char> > std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::do_get(std::istreambuf_iterator<char, std::char_traits<char> > _F, std::istreambuf_iterator<char, std::char_traits<char> > _L, std::ios_base& _X, std::ios_base::iostate& _St, long double& _V) const;
+#include "unsorted/fn_004055d4_do_get.h"
+
+
 
 
 

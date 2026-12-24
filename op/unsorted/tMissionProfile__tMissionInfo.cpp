@@ -5,6 +5,7 @@
 #include "unsorted/tMissionProfile.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
+namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }	// unsorted/fn_0053D691.cpp
 template<> void std::vector< tTeamInfo >::reserve( size_type _N );
 // FUNCTION: STARFLEETOP 0x0053d530
 tMissionProfile::tMissionInfo::tMissionInfo() :

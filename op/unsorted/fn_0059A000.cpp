@@ -101,10 +101,18 @@ bool fn_0059a172_Object::fn_0059a172(unsigned long value) const
 }
 
 // FUNCTION: STARFLEETOP 0x0059a25d
-fn_0059a25d_Object::~fn_0059a25d_Object()
+inline fn_0059a25d_Object::~fn_0059a25d_Object()
 {
 	fn_0059a416();
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+#pragma inline_depth( 0 )
+void fn_0059a25d_use( fn_0059a25d_Object* object )
+{
+	object->~fn_0059a25d_Object();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the analysis names 0x0059a28c and 0x0059a2ec slots of
 // tMemberCallback<tCharacterCtlrS,nSwitch::tAddress::tStatusChangeInfo>;

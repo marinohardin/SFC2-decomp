@@ -9,6 +9,9 @@ tOutput& operator<<( tOutput& output, const std::vector< tAICharacterParameters 
 tInput& operator>>( tInput& input, std::vector< tAICharacterParameters >& value );
 }
 
+// Defined in unsorted/fn_00552000.cpp (0x00552793).
+namespace std { template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V ); }
+
 using namespace nStoredProcedureArguments;
 
 // FUNCTION: STARFLEETOP 0x00551dd2

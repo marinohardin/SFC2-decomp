@@ -14,7 +14,8 @@
 #include "Common/BaseTypes.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Crypto/CRC32.h"
-#include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_005d0e0c_tree.h"
+#include "unsorted/fn_0055fd64_tree.h"
 
 // 0x424 bytes: the distance between the two members of the client security initialize procedure
 // (nAsyncClientSecurityProcedures::tInitialize) that follow its base.

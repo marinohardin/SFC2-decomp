@@ -22,7 +22,7 @@ inline void tOptex::SetSpinCount( int32u spinCount )
 }
 
 // FUNCTION: STARFLEETOP 0x00429403
-void tOptex::CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName )
+inline void tOptex::CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName )
 {
 	fUse = use;
 
@@ -101,3 +101,15 @@ void tOptex::CommonConstructor( tThreadState::eUse use, int32u spinCount, bool u
 		::InitializeCriticalSection( &( fpSharedInfo->fCriticalSection ) );
 	}
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the constructor's common part above out of line.
+struct fn_00429403_use : tOptex
+{
+	void fn_use( const void* pName ) { CommonConstructor( tThreadState::kIgnoreThreadObject, 0, false, pName ); }
+};
+#pragma inline_depth( 0 )
+void fn_00429403_emit( fn_00429403_use* optex, const void* pName )
+{
+	optex->fn_use( pName );
+}
+#pragma inline_depth()

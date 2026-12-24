@@ -6,7 +6,7 @@
 #include <string>
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005f762d_object.h"
-#include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_005d0e0c_tree.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
 
@@ -55,13 +55,13 @@ int& fn_005d0d65_map::fn_005d0d65(const std::string& key)
 	return r.first.m_0x00->m_0x0c.second;
 }
 
-// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
-struct fn_005d0e0c_node
-{
-	fn_005d0e0c_node* left;
-	fn_005d0e0c_node* parent;
-	fn_005d0e0c_node* right;
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the unique-key tree's _Insert of 0x004d2ebe, for a string key; the value is copied
 // by 0x0055fde5.
@@ -103,44 +103,44 @@ public:
 	void fn_00558526(fn_005d0fb7_node* x);
 };
 
-// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x0055dd78.
-class fn_005d0e0c_tree
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(fn_005d0e0c_node* n) : m_node(n) {}
-		void fn_0052aad3();
-		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
-		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-		fn_005d0e0c_node* m_node;
-	};
+// The tree and its destructor (0x005d0dd4) are in unsorted/fn_005d0e0c_tree.h; empty lines keep the line numbers.
 
-	iterator fn_005d0e0c(iterator first, iterator last);
-	iterator fn_0055dd78(iterator where);
-	void fn_005d0f7f(fn_005d0e0c_node* n);
-	iterator begin() { return iterator(m_head->left); }
 
-	char m_00[4];
-	fn_005d0e0c_node* m_head;
-	fn_005d0e0c_node* m_nil;
-	char m_0c[4];
-	long m_size;
-};
 
-// That tree's destructor, which ~tVerification (0x005d098d) calls on its map.
-// MATCH-ONLY: the range erase is called by the name of its stand-in class above.
-// FUNCTION: STARFLEETOP 0x005d0dd4
-template<> fn_0055dd78_tree::~_Tree()
-{
-	fn_005d0e0c_tree* tree = (fn_005d0e0c_tree*)this;
-	tree->fn_005d0e0c(tree->begin(), fn_005d0e0c_tree::iterator(tree->m_head));
-	::operator delete(tree->m_head);
-	tree->m_head = 0, tree->m_size = 0;
-	::operator delete(tree->m_nil);
-	tree->m_nil = 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; it makes the compiler emit the destructor above out of line.
 void fn_005d0dd4_use(fn_0055dd78_tree* tree)

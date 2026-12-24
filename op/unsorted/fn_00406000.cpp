@@ -198,27 +198,27 @@ int std::string::compare(const std::string& _X) const
 // inline and this unit does not otherwise use. HYPOTHESIS: a caller in the original used it so.
 int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::compare;
 
-// The library's istreambuf_iterator<char>::equal instance, which std::num_get's do_get (0x004055d4)
-// calls. MATCH-ONLY: a stand-in class of the iterator's layout names _Peek as it is claimed.
-class fn_00406540_Iter
-{
-public:
-    char fn_00405fdf();
-    std::streambuf* _Sbuf;
-    bool _Got;
-    char _Val;
-};
+#include "unsorted/fn_00406540_Iter.h"
+// istreambuf_iterator<char>::equal (0x00406540) is there; empty lines keep the line numbers.
 
-// FUNCTION: STARFLEETOP 0x00406540
-template<> bool std::istreambuf_iterator<char, std::char_traits<char> >::equal(const std::istreambuf_iterator<char, std::char_traits<char> >& _X) const
-{
-    if (!_Got)
-        ((fn_00406540_Iter *)this)->fn_00405fdf();
-    if (!_X._Got)
-        ((fn_00406540_Iter *)&_X)->fn_00405fdf();
-    return (_Sbuf == 0 && _X._Sbuf == 0
-        || _Sbuf != 0 && _X._Sbuf != 0);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's collate<char> constructor instance (default locale info, _Init
 // inlined), written on a stand-in class of the facet's layout.

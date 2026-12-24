@@ -51,7 +51,7 @@ tShuttleConversionEntry::tShuttleConversionEntry( void *param_1, tObjBase *paren
 		tVisObject *child = field_f8->field_24;
 		while ( child && !field_100 )
 		{
-			field_100 = dynamic_cast<tGauge *>( child );
+			field_100 = dynamic_cast<tGauge *>( (tObjBase *)child );
 			child = child->field_04;
 		}
 		if ( field_100 )

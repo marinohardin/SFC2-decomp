@@ -9,7 +9,7 @@ namespace nAsyncShipProcedures { class tTurnBreak; }
 namespace nAsyncShipProcedures { class tAsyncShipProcedure_tInitialize; }
 namespace nAsyncShipProcedures { class tCreateShips; }
 namespace nAsyncShipProcedures { class tAsyncShipProcedure_tGetShips; }
-namespace nAsyncShipProcedures { class tAsyncShipProcedure_tTradeInShip; }
+namespace nAsyncShipProcedures { class tTradeInShip; }
 namespace nAsyncShipProcedures { class tGetSupplyDockInfo; }
 
 // HYPOTHESIS: one class with a tOptex at +0xb8 whose methods create an async procedure under that lock; its name is not recovered.
@@ -19,7 +19,7 @@ public:
 	void fn_0058de0c( nAsyncShipProcedures::tAsyncShipProcedure_tInitialize** out );
 	void fn_0058de70( nAsyncShipProcedures::tCreateShips** out );
 	void fn_0058ded7( nAsyncShipProcedures::tAsyncShipProcedure_tGetShips** out );
-	void fn_0058df36( nAsyncShipProcedures::tAsyncShipProcedure_tTradeInShip** out );
+	void fn_0058df36( nAsyncShipProcedures::tTradeInShip** out );
 	void fn_0058df9d( nAsyncShipProcedures::tGetSupplyDockInfo** out );
 	unsigned char fn_0058dda5_pad0[ 0xb8 ];
 	tOptex fAccess;

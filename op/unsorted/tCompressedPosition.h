@@ -36,8 +36,8 @@ public:
 	// HYPOTHESIS: reads the two coordinates from the stream; the exe's vtable names it.
 	void fn_005b6a41( nDataStore::tInput& input );
 	// HYPOTHESIS: the coordinate getters 0x005e009a calls on this class; tHexPoint has them too.
-	long fn_0055f269() const;
-	// MATCH-ONLY: 0x005e8f21 is claimed on tHexPoint, whose symbol the call must name.
+	// MATCH-ONLY: they are named on tHexPoint, whose symbols the calls must name.
+	long fn_0055f269() const { return reinterpret_cast<const tHexPoint*>( this )->fn_0055f269(); }
 	long fn_005e8f21() const { return reinterpret_cast<const tHexPoint*>( this )->fn_005e8f21(); }
 
 	// HYPOTHESIS: the two coordinates, as in tHexPoint.

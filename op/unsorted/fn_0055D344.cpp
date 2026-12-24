@@ -35,16 +35,16 @@ public:
 
 
 
-// HYPOTHESIS: the channel's copy construction 0x0055d609, declared on that stand-in element.
-void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
 
-namespace std
-{
-template<> inline void _Construct( fn_0055d86e_elem* _P, const fn_0055d86e_elem& _V )
-{
-	fn_0055d609( _P, _V );
-}
-}
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the STL vector's assignment for that element, written out as a specialization.
 // FUNCTION: STARFLEETOP 0x0055d344

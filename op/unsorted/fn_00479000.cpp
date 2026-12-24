@@ -6,7 +6,7 @@
 #include "Tiger/tstring.h"
 #include <map>
 #include "unsorted/tObject_00479331.h"
-#include "unsorted/fn_00424ea9_map.h"
+#include "unsorted/fn_0047935a_tree.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -27,16 +27,16 @@ int *tObject_00479331::fn_00479331(char *key)
 	return (int*)&(*r.first).second;
 }
 
-// HYPOTHESIS: the tree of a std::map<int, tString>; its range erase is out of line at 0x00424f9b.
-typedef std::map<int, tString>::_Imp fn_0047935a_tree;
+// The tree and its clear (0x0047935a) are in unsorted/fn_0047935a_tree.h; empty lines keep the line numbers.
 
-// FUNCTION: STARFLEETOP 0x0047935a
-template<> void fn_0047935a_tree::clear()
-{
-	// MATCH-ONLY: called by the name it is claimed under, so that no copy of the erase is made here.
-	fn_00424ea9_map* map = (fn_00424ea9_map*)this;
-	map->fn_00424f9b( fn_00424ea9_map::iterator( map->fHead->left ), fn_00424ea9_map::iterator( map->fHead ) );
-}
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
 void fn_0047935a_use( fn_0047935a_tree * tree )

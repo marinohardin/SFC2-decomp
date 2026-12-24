@@ -199,9 +199,9 @@ int *fn_0058eeca_owner::fn_0058eeca()
 	return &m_15c;
 }
 
-// HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
-// forward-declared here rather than declared a second time.
-class tObject_005391b0;
+#include "unsorted/fn_0058f576_insert.h"
+
+
 
 // The game's out-of-line copy of the library's map::operator[] (<map>), here for wrapped objects by a number.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

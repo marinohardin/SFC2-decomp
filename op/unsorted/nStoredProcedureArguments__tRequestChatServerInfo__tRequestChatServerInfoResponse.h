@@ -12,6 +12,7 @@
 
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/Streamable.h"
+#include "unsorted/fn_005fb14e_tree.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/nChat__tServerInfo.h"
@@ -42,9 +43,9 @@ public:
 	protected:
 		nChat::tServerInfo f10;
 		std::string f60;
-		// HYPOTHESIS: the key and value types; the constructor calls the _Tree::_Init the exe's
-		// map<int, int> uses (0x0055fd14).
-		std::map<int, int> f70;
+		// HYPOTHESIS: the key and value types; the constructor calls the tree's _Init 0x0055fd14,
+		// whose nodes hold a 0x14-byte value.
+		std::map<std::string, int, fn_0055dd78_less> f70;
 	};
 
 	// 0x0055dbdf and 0x0055dc0d; the second hands both arguments to the base.

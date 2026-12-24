@@ -36,17 +36,18 @@ namespace nAsyncShipProcedures
 
 
 
-	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tTradeInShip (ctor 0x00588f04); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tAsyncShipProcedure_tTradeInShip : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncShipProcedure_tTradeInShip( void* relay );
 
-		unsigned char field_44[ 0xc4 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
+
+
+
+
 
 };
 #include "unsorted/nAsyncShipProcedures__tGetSupplyDockInfo.h"
+#include "unsorted/nAsyncShipProcedures__tTradeInShip.h"
 namespace nAsyncShipProcedures
 {
 
@@ -143,10 +144,10 @@ void fn_0058dda5_owner::fn_0058ded7( nAsyncShipProcedures::tAsyncShipProcedure_t
 }
 
 // FUNCTION: STARFLEETOP 0x0058df36
-void fn_0058dda5_owner::fn_0058df36( nAsyncShipProcedures::tAsyncShipProcedure_tTradeInShip** out )
+void fn_0058dda5_owner::fn_0058df36( nAsyncShipProcedures::tTradeInShip** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tTradeInShip( this );
+	*out = new nAsyncShipProcedures::tTradeInShip( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058df9d

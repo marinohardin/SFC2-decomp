@@ -1,8 +1,7 @@
 // Common/Thread/Optex.inl
 //
-// HYPOTHESIS: the inline members of tOptex as the SDK's units expand them. Only the
-// single-process path is written: the named optex constructors that reach the cross-process
-// path have not turned up.
+// HYPOTHESIS: the inline members of tOptex as the SDK's units expand them. The game's own copy of
+// CommonConstructor (0x00429403) is claimed in unsorted/fn_00429000.cpp.
 
 inline void tOptex::SetSpinCount( int32u spinCount )
 {
@@ -75,6 +74,19 @@ inline void tOptex::CommonConstructor( tThreadState::eUse use, int32u spinCount,
 
 		fpSharedInfo = new tSharedInfo;
 		::ZeroMemory( fpSharedInfo, sizeof(*fpSharedInfo) );
+	}
+	else // Creating a cross-process optex
+	{
+		char name[100];
+
+		name[0] = 0;
+		::wsprintfA( name, unicode ? "%s%S" : "%s%s", "Optex_Event_", pName );
+		fEvent = ::CreateEventA( NULL, false, false, name );
+
+		name[0] = 0;
+		::wsprintfA( name, unicode ? "%s%S" : "%s%s", "Optex_MMF_", pName );
+		fFileMapping = ::CreateFileMappingA( INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, sizeof(*fpSharedInfo), name );
+		fpSharedInfo = (tSharedInfo*) ::MapViewOfFile( fFileMapping, FILE_MAP_WRITE, 0, 0, 0 );
 	}
 
 	SetSpinCount( spinCount );

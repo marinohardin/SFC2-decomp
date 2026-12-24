@@ -10,6 +10,7 @@
 #include "Common/Object.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/fn_0055dca2_tree.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_005ca79e_tree.h"
 #include "unsorted/nChat__tChannelSeed.h"

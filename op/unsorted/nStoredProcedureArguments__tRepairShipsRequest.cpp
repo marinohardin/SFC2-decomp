@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/RepairShipsRequest.h"
+#include "unsorted/fn_00558fc6_Tree.h"
 #include "unsorted/nSwitch__tAddress.h"
 
 namespace nStoredProcedureArguments

@@ -29,32 +29,32 @@ void fn_005e907e_object::fn_005e907e( long arg )
 }
 
 #include <vector>
-#include "unsorted/fn_005ea9ce_pred.h"
+#include "unsorted/fn_005e92ef_erase.h"
 #include "unsorted/fn_005e4942_owner.h"
 
-// HYPOTHESIS: 0x005e0d50 is the element's destructor.
-class fn_005e0d50_owner
-{
-public:
-	void fn_005e0d50();
-};
+// The erase (0x005e92ef) is in unsorted/fn_005e92ef_erase.h; empty lines keep the line numbers.
 
-// The library's vector::erase( iterator ) for the 100-byte element of the map panel.
-// MATCH-ONLY: written as a specialization so the body sits in this unit.
-// FUNCTION: STARFLEETOP 0x005e92ef
-template<>
-std::vector< fn_005ea9ce_elem >::iterator std::vector< fn_005ea9ce_elem >::erase( iterator _P )
-{
-	fn_005ea9ce_elem *last = _Last;
-	fn_005ea9ce_elem *dest = _P;
-	for ( fn_005ea9ce_elem *src = _P + 1; src != last; ++dest, ++src )
-		((fn_005e4942_owner*)dest)->fn_005e4942( (const fn_005e4942_owner*)src );
-	fn_005ea9ce_elem *e = _Last;
-	for ( fn_005ea9ce_elem *p = e - 1; p != e; ++p )
-		((fn_005e0d50_owner*)p)->fn_005e0d50();
-	--_Last;
-	return _P;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
 void fn_005e92ef_use( std::vector< fn_005ea9ce_elem >& v )
@@ -175,7 +175,7 @@ fn_005e95b8_object::~fn_005e95b8_object()
 }
 
 // MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
-template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::iterator std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V );
+#include "unsorted/fn_0060b19d_insert.h"
 
 // The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types; it
 // calls the tree's insert (0x0057f946).

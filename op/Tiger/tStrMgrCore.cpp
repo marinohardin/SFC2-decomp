@@ -2,6 +2,7 @@
 
 #include "Tiger/tgStrMgr.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/fn_00424ea9_map.h"
 
 // Name from the SDK library symbol at 0x00c3b650; a failed lookup returns it.
 tString gErrStr;
@@ -12,8 +13,8 @@ void tStrMgrCore::mDone( void )
 	fn_00627180_map1.clear();
 	// HYPOTHESIS: the member is a map<long, long> (mGetNumElements' _Lbound is that
 	// instantiation), but this erase is the map<int, tString> one.
-	// MATCH-ONLY: view the member as the type whose erase the exe calls.
-	( (std::map<int, tString> *)&fn_00627180_map2 )->clear();
+	// MATCH-ONLY: the erase (0x00424f9b) is called by the name it is claimed under.
+	{ fn_00424ea9_map* map = (fn_00424ea9_map*)&fn_00627180_map2; map->fn_00424f9b( fn_00424ea9_map::iterator( map->fHead->left ), fn_00424ea9_map::iterator( map->fHead ) ); }
 	for ( std::vector<tString *>::iterator it = fn_00627180_vec.begin(); it != fn_00627180_vec.end(); ++it )
 	{
 		delete *it;

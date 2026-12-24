@@ -9,6 +9,12 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// Defined in unsorted/fn_0053C000.cpp.
+namespace nDataStore
+{
+template<> tOutput& operator<<( tOutput& output, const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value );
+}
+
 // FUNCTION: STARFLEETOP 0x0053ae1c
 void tPoliticalTensionMatrix::tPoliticalTensionVector::StreamOut( nDataStore::tOutput& output ) const
 {

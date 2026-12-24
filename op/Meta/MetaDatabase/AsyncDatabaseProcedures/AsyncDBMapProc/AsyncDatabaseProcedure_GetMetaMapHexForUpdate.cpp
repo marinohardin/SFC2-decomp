@@ -1,10 +1,18 @@
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetMetaMapHexForUpdate.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/Validate.h"
+#include "unsorted/fn_0054b3b5_Vec.h"
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabase.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "Switch/Switch.h"
+
+// MATCH-ONLY: the destructor is called by the name 0x0054b3b5 is claimed under, as in
+// unsorted/fn_00565000.cpp.
+template<> inline std::vector< tMetaMapHex >::~vector()
+{
+	( (fn_0054b3b5_Vec*)this )->fn_0054b3b5();
+}
 
 using namespace nAsyncDatabaseProcedure;
 
