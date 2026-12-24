@@ -8,6 +8,19 @@
 #include "Tiger/tgthread.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include "unsorted/tVisGroupAsset.h"
+#include "unsorted/c_00c690d0_Object.h"
+
+extern c_00c690d0_Object *g_p00c690d0;
+
+// HYPOTHESIS: only the slot at +0x9c is read (by 0x004d3f0f); the other names hold places.
+class fn_004d3ef7_object : public tVisObject
+{
+public:
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+};
 
 extern tSay g_00c693a0;	// HYPOTHESIS: the tSay 0x004d3fd6 warns through
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences that warning
@@ -23,6 +36,19 @@ void fn_00673850();	// HYPOTHESIS: a free function; the call loads no argument a
 fn_004d3ef7_object* tUIStage::fn_004d3ef7( long arg1 )
 {
 	return fn_004d3f0f( fn_004d4687( arg1 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x004d3f0f
+fn_004d3ef7_object* tUIStage::fn_004d3f0f( tVisObject* arg1 )
+{
+	fn_004d3ef7_object* object = 0;
+	if ( (unsigned long)arg1 > 0 )
+	{
+		object = (fn_004d3ef7_object*)( g_p00c690d0 ? g_p00c690d0->fn_00674780( (int)arg1 ) : 0 );
+		if ( object )
+			object->vfunction40();
+	}
+	return object;
 }
 
 // FUNCTION: STARFLEETOP 0x004d3f45

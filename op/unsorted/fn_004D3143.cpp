@@ -11,7 +11,7 @@ class tVisObject;
 tUIStage g_0092e4a0;
 
 // FUNCTION: STARFLEETOP 0x004d315e
-long fn_004d315e( long arg1, long arg2, long arg3, long arg4 )
+bool fn_004d315e( long arg1, long arg2, long arg3, long arg4 )
 {
 	return g_0092e4a0.fn_004d482a( arg1, arg2, arg3, arg4 );
 }

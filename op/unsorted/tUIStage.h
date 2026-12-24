@@ -93,7 +93,7 @@ class tUIStage : public tMainStage
 {
 public:
 	tUIStage();
-	long fn_004d482a( long arg1, long arg2, long arg3, long arg4 );
+	bool fn_004d482a( long arg1, long arg2, long arg3, long arg4 );
 	fn_004d3ef7_object* fn_004d3ef7( long arg1 );
 	fn_004d3ef7_object* fn_004d4a02( long arg1, long arg2, long arg3, long arg4 );
 	fn_004d3ef7_object* fn_004d42e6( long arg1, long arg2, long arg3, long arg4 );
@@ -132,7 +132,9 @@ public:
 	// symbol table has no signature for them.
 	void fn_004d45b4( tVisObject* arg1 );
 	void fn_004d45fe( tVisObject* arg1 );
-	void fn_004d4648( tVisObject* arg1 );
+	bool fn_004d4648( tVisObject* arg1 );
+	// HYPOTHESIS: writes the name of the id to the buffer, first of the tries of 0x004d4687.
+	void fn_004d4bbe( long arg1, char* buffer );
 };
 
 typedef char tUIStage_m53c_is_at_0x53c[ offsetof( tUIStage, m53c ) == 0x53c ? 1 : -1 ];

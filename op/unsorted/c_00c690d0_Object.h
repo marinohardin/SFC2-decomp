@@ -11,6 +11,7 @@ class c_00c690d0_Object
 {
 public:
 	tObjBase *fn_00674750( int id );
+	tObjBase *fn_00674780( int id );	// HYPOTHESIS: the same search among the groups
 };
 
 #endif	// c_00c690d0_Object_h
