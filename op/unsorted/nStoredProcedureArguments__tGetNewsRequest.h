@@ -22,6 +22,11 @@
 nDataStore::tOutput& fn_0055ca3e( nDataStore::tOutput& output, const std::list< tNewsStory >& value );
 nDataStore::tInput& fn_0055ca94( nDataStore::tInput& input, std::list< tNewsStory >& value );
 
+// The list's destructor and the erase it calls are out of line in the original (0x0057a5be, in
+// unsorted/fn_0057A000.cpp, and 0x00583342).
+template<> std::list< tNewsStory >::~list();
+template<> std::list< tNewsStory >::iterator std::list< tNewsStory >::erase( iterator _P );
+
 namespace nStoredProcedureArguments { class tGetNewsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:

@@ -100,42 +100,42 @@ fn_0057a4ab_Ostream& fn_0057a4ab_Ostream::fn_0057a4ab(unsigned long _X)
     return (*this);
 }
 
-// HYPOTHESIS: 0x0057a5be is a list's clear: member +4 is the sentinel node, +8 the count;
-// the node callee and the deallocator are not identified yet.
-struct fn_0057a5be_node {
-    fn_0057a5be_node *next;
-};
+#include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
 
-struct fn_0057a5be_alloc {
-    int field_0;
-};
-
-void fn_00583342(fn_0057a5be_alloc *alloc, fn_0057a5be_node *node);
-
-class fn_0057a5be_object {
-public:
-    void fn_0057a5be();
-
-    int field_0;
-    fn_0057a5be_node *field_4;
-    int field_8;
-};
-
+// The library's list destructor (<list>), by the element type of the erase it calls (0x00583342).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0057a5be
-void fn_0057a5be_object::fn_0057a5be()
+template<> std::list< tNewsStory >::~list()
 {
-    fn_0057a5be_alloc alloc;
-    fn_0057a5be_node *head = field_4;
-    fn_0057a5be_node *node = head->next;
-    while (node != head) {
-        fn_0057a5be_node *cur = node;
-        node = node->next;
-        fn_00583342(&alloc, cur);
-    }
-    delete field_4;
-    field_4 = 0;
-    field_8 = 0;
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_0057a5be_use( std::list< tNewsStory >* stories )
+{
+	stories->~list();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: 0x0057a5f6 is a list's assignment operator in the standard library's shape
 // (node: next, prev, value at +8); the element type, whose assignment is 0x005b63e9, is not
