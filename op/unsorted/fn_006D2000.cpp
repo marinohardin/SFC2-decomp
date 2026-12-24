@@ -113,6 +113,9 @@ struct fn_006d2bf0_access : public fn_006d3b10_tree
 // here repeats it; and the last two returns store the pair's bool before its iterator, here after.
 // One shared return in the source (a goto or a joined test) changes the registers of the whole
 // function; the results held in locals for one return at the end put the bool in a register.
+// The library's own std::set<unsigned long> tree, its insert emitted out of line, differs in the
+// same two places. A pair that takes its iterator by value and stores its bool first gives the
+// store order of all three returns, but the repeated block stays.
 // FUNCTION: STARFLEETOP 0x006d2bf0
 fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 {
