@@ -169,6 +169,9 @@ fn_006d31e0_Tree::iterator fn_006d31e0_Tree::fn_006d31e0( iterator _F, iterator 
 // HYPOTHESIS: the library's insert(const value_type&) (<xtree>), with the first _Insert expanded.
 // Not exact: the original's two later returns of _Insert share one whole block, VC6 here repeats it;
 // and the last two returns store the pair's bool before its iterator, here after.
+// The same with a copy constructor on the iterator or a constructor on the value type. One return of
+// _Insert after joined tests changes the registers of the whole function; a local object with an
+// empty destructor (a lock) brings an exception frame the original does not have.
 // FUNCTION: STARFLEETOP 0x006d3290
 fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d3290(const value_type& _V)
 {
