@@ -1207,7 +1207,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0042511e	function	fn_0042511e		?fn_0042511e@fn_0042511e_tree@@QAEXXZ	claim		none
 0x0042516e	function	fn_0042516e					none
 0x004253c2	function	fn_004253c2		?fn_004253c2@fn_004253c2_iterator@@QAEXXZ	claim		none
-0x004253f4	function	fn_004253f4		?fn_004253f4@@YAXPAVtString@@ABV1@@Z	claim		none
+0x004253f4	function	fn_004253f4		?_Construct@std@@YAXPAVtString@@ABV2@@Z	claim		none
 0x00425463	function	fn_00425463		?fn_00425463@@YAXXZ	claim		none
 0x00425480	function	fn_00425480		?fn_00425480@@YAXXZ	claim		none
 0x004254a7	function	fn_004254a7		?fn_004254a7@fn_004254a7_list@@QAEXHHD@Z	claim		none
@@ -1972,7 +1972,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00436633	function	tValueBase::tValueBase	tValueBase	??0tValueBase@@QAE@XZ	claim		claim
 0x0043665c	function	fn_0043665c	tIndividualShipSystem	?vfunction11@tIndividualShipSystem@@UAEHXZ	claim		none
 0x00436663	function	fn_00436663	tETrait	?vfunction7@tETrait@@UAEXH@Z	claim		none
-0x0043666d	function	tDynamicMemoryFreeListViaHandles::mNumberOfMembers	tDynamicMemoryFreeListViaHandles	?vfunction17@tDynamicMemoryFreeList@@UAEJXZ	claim		sdk
+0x0043666d	function	tDynamicMemoryFreeListViaHandles::mNumberOfMembers	tDynamicMemoryFreeListViaHandles	?mNumberOfMembers@tDynamicMemoryFreeListViaHandles@@UAEJXZ	claim		sdk
 0x00436671	function	fn_00436671	tIndividualShipSystem	?vfunction14@tIndividualShipSystem@@UAE_NXZ	claim		none
 0x00436683	function	fn_00436683	tIndividualShipSystem	?vfunction15@tIndividualShipSystem@@UAE_NXZ	claim		none
 0x0043668b	function	fn_0043668b	tIndividualShipSystem	?vfunction16@tIndividualShipSystem@@UAEHXZ	claim		none
@@ -9291,7 +9291,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005478ba	function	tNotify::SQLFillUpdateStream	tNotify	?SQLFillUpdateStream@tNotify@@UAEXPAV?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	claim		claim
 0x00547a10	function	tNotify::SQLTableName	tNotify	?SQLTableName@tNotify@@UBEPBDXZ	claim		claim
 0x00547a16	function	tNotify::SQLFieldNames	tNotify	?SQLFieldNames@tNotify@@UBEPBDXZ	claim		claim
-0x00547a1c	function	fn_00547a1c	tState_Namespace_Tactical::tCameraMgrEx	?vfunction9@tCameraMgrEx@tState_Namespace_Tactical@@UAEHXZ	claim		none
+0x00547a1c	function	fn_00547a1c	tState_Namespace_Tactical::tCameraMgrEx	?fn_00547a1c@tNotify@@QBE?AW4eNotifyCategory@@XZ	claim		none
 0x00547a20	function	fn_00547a20		?fn_00547a20@@YIEPBX@Z	claim		none
 0x00547a24	function	fn_00547a24		?fn_00547a24@@YIPAXPAX@Z	claim		none
 0x00547a28	function	fn_00547a28		?fn_00547a28@@YIKPBX@Z	claim		none
