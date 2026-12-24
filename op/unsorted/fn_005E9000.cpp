@@ -797,3 +797,59 @@ long tMetaClientMapCursor::fn_005e9cb0()
 		block -= *(unsigned int*) (fList->field_0 + 8);
 	return (long) ((*(fn_005eb3c5_class***) (fList->field_0 + 4))[block] + i);
 }
+
+// MATCH-ONLY: the library's fill() and copy_backward(), calling the element's assignment by the
+// name its address has, as fn_005e95d1_copy.
+inline void fn_005e9ce1_fill( tMetaMapNormalHex* _F, tMetaMapNormalHex* _L, const tMetaMapNormalHex& _X )
+{
+	for ( ; _F != _L; ++_F )
+		_F->fn_005e7cf6( _X );
+}
+
+inline tMetaMapNormalHex* fn_005e9ce1_copy_backward( tMetaMapNormalHex* _F, tMetaMapNormalHex* _L, tMetaMapNormalHex* _X )
+{
+	while ( _F != _L )
+		( --_X )->fn_005e7cf6( *--_L );
+	return _X;
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for tMetaMapNormalHex.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9ce1
+template<> void std::vector< tMetaMapNormalHex >::insert( iterator _P, size_type _M, const tMetaMapNormalHex& _X )
+{
+	if ( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if ( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fn_005e9ce1_fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		fn_005e9ce1_copy_backward( _P, _Last - _M, _Last );
+		fn_005e9ce1_fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e9ce1_use( std::vector< tMetaMapNormalHex >& v, const tMetaMapNormalHex& value )
+{
+	void (std::vector< tMetaMapNormalHex >::*fill_insert)( tMetaMapNormalHex*, unsigned int, const tMetaMapNormalHex& ) = &std::vector< tMetaMapNormalHex >::insert;
+	(v.*fill_insert)( v.end(), 1, value );
+}

@@ -144,6 +144,10 @@ namespace std { template<> void _Construct( tMetaMapNormalHex*, const tMetaMapNo
 template<> std::vector<tMetaMapNormalHex>::~vector();
 template<> std::vector<tMetaMapNormalIcon>::~vector();
 
+// MATCH-ONLY: the hex vector's fill insert (0x005e9ce1) is an explicit specialization in
+// unsorted/fn_005E9000.cpp; declared here so that every unit that adds a record calls it.
+template<> void std::vector<tMetaMapNormalHex>::insert( iterator, size_type, const tMetaMapNormalHex& );
+
 // The class named by the RTTI string .?AVtMovementArrow@@ (constructor 0x005eac36, destructor
 // 0x005ead53, scalar deleting destructor 0x005eac1a; 0x6c bytes): the object at +0x17c;
 // 0x005e3148 calls 0x005eadc8 on it when it is set.
