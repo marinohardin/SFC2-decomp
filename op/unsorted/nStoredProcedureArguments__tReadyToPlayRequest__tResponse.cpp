@@ -59,6 +59,18 @@ nStoredProcedureArguments::tReadyToPlayRequest::tResponse* nStoredProcedureArgum
 	return this;
 }
 
+}	// tMissionCompleteResults is not in the namespace.
+
+// MATCH-ONLY: the compiler's own copy constructor of the response's mission results, written
+// out so that it has a definition to carry its address.
+// FUNCTION: STARFLEETOP 0x005515a6
+tMissionCompleteResults::tMissionCompleteResults( const tMissionCompleteResults& other )
+	: nDataStore::tStreamable( other ), m_0c( other.m_0c ), m_20( other.m_20 )
+{
+}
+
+namespace nStoredProcedureArguments {
+
 // FUNCTION: STARFLEETOP 0x00551605
 void nStoredProcedureArguments::tReadyToPlayRequest::tResponse::fn_00551605()
 {

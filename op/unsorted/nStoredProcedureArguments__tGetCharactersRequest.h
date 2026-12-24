@@ -25,6 +25,8 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		tGetCharactersRequest();
+		// HYPOTHESIS: the parameter names; a request with no identifiers.
+		tGetCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, bool param_3 );
 		// 0x005538bb; 0x005953d9 gives it the reply address, the value from 0x00719580, and the
 		// identifiers and the flag of the request it answers.
 		tGetCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::vector<nDatabase::tID>& characterIDs, bool param_4 );
