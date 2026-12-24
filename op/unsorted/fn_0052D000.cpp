@@ -140,6 +140,7 @@ class fn_0052db22_elem
 {
 public:
 	void fn_0052e1cd();
+	void fn_0052e176(const fn_0052db22_elem & other);
 
 	char	pad00[0x30];
 };
@@ -148,6 +149,7 @@ class fn_0052db22_owner
 {
 public:
 	void fn_0052db22();
+	fn_0052db22_elem * fn_0052dbd3(fn_0052db22_elem * first, fn_0052db22_elem * last);
 
 	char	pad00[0x4];
 	fn_0052db22_elem *	m_4;
@@ -289,6 +291,31 @@ public:
 int fn_0052dbc7_owner::fn_0052dbc7()
 {
 	return fn_0052dc9d(m_4, m_8);
+}
+
+// MATCH-ONLY: the library's copy and _Destroy, inlined by the original in 0x0052dbd3.
+inline fn_0052db22_elem * fn_0052dbd3_copy(fn_0052db22_elem * first, fn_0052db22_elem * last, fn_0052db22_elem * dest)
+{
+	for (; first != last; ++dest, ++first)
+		dest->fn_0052e176(*first);
+	return dest;
+}
+
+inline void fn_0052dbd3_destroy(fn_0052db22_elem * first, fn_0052db22_elem * last)
+{
+	for (; first != last; ++first)
+		first->fn_0052e1cd();
+}
+
+// HYPOTHESIS: the range erase of the vector that 0x0052db22 destroys, in the shape of the
+// library's; 0x0052e176 is its 0x30-byte element's assignment and 0x0052e1cd the destructor.
+// FUNCTION: STARFLEETOP 0x0052dbd3
+fn_0052db22_elem * fn_0052db22_owner::fn_0052dbd3(fn_0052db22_elem * first, fn_0052db22_elem * last)
+{
+	fn_0052db22_elem * s = fn_0052dbd3_copy(last, m_8, first);
+	fn_0052dbd3_destroy(s, m_8);
+	m_8 = s;
+	return first;
 }
 
 // HYPOTHESIS: a tree's range erase, in the shape of the library's.
