@@ -190,17 +190,17 @@ tMetaMapHex fn_005b77ce_owner::fn_005b77ce(int col, int row)
 	return hex;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
-class fn_005b789c_owner
-{
-public:
-	int fn_005b789c();
+#include "unsorted/fn_005b789c_owner.h"
 
-	char	pad00[0x18];
-	tOptex	m_18;
-	char	pad2c[0x14];
-	int	m_40;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005b789c
 int fn_005b789c_owner::fn_005b789c()
@@ -210,17 +210,17 @@ int fn_005b789c_owner::fn_005b789c()
 	return m_40;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
-class fn_005b78b9_owner
-{
-public:
-	int fn_005b78b9();
+#include "unsorted/fn_005b78b9_owner.h"
 
-	char	pad00[0x18];
-	tOptex	m_18;
-	char	pad2c[0x18];
-	int	m_44;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005b78b9
 int fn_005b78b9_owner::fn_005b78b9()
