@@ -312,3 +312,7 @@ address	base symbol	new symbol
 # (tRepairShips), both of nAsyncShipProcedures by RTTI.
 0x0058df36	?fn_0058df36@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tTradeInShip@nAsyncShipProcedures@@@Z	?fn_0058df36@fn_0058dda5_owner@@QAEXPAPAVtTradeInShip@nAsyncShipProcedures@@@Z
 0x0058e001	?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_tRepairShips@@@Z	?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtRepairShips@nAsyncShipProcedures@@@Z
+# 0x0045e70f loads the campaign selector's state into ecx for the call.
+0x0045f264	?fn_0045f264@@YAXXZ	?fn_0045f264@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ
+# ParseTabData's code calls it on the member at +4, whose address it passes in ecx.
+0x0050e524	?fn_0050e524@@YGXPAVfn_0050e501_owner@@PAVfn_0050e501_node@@_N@Z	?fn_0050e524@fn_0050e501_owner@@QAEXPAV1@PAVfn_0050e501_node@@_N@Z
