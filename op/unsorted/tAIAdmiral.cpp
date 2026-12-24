@@ -55,10 +55,10 @@ int tAIAdmiral::fn_0051bfce(int aTeam)
 	return field_c4[aTeam];
 }
 
-// HYPOTHESIS: the order the records are sorted in, highest score first.
-inline bool operator>(const fn_0051bfdc_Record &a, const fn_0051bfdc_Record &b)
+// MATCH-ONLY: the library's sort body for the records is written out in fn_0051D000.cpp.
+namespace std
 {
-	return a.field_19c > b.field_19c;
+template<> void _Sort_0( fn_0051bfdc_Record* _F, fn_0051bfdc_Record* _L, greater<fn_0051bfdc_Record> _P, fn_0051bfdc_Record* );
 }
 
 // HYPOTHESIS: picks one of the best records at random. Each record within a fixed distance of the

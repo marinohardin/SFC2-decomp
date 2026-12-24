@@ -26,6 +26,7 @@ int __fastcall fn_004b94dc(void *self);
 // MATCH-ONLY: the library functions claimed below, declared before their first use.
 template<> inline void std::vector<tObject_0051e3ac_entry>::reserve( size_type _N );
 template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _P );
+template<> inline void std::vector<tObject_0051e3ac_entry>::insert( iterator _P, size_type _M, const tObject_0051e3ac_entry& _X );
 template<> inline std::vector<fn_0051cb7d_element>::iterator std::vector<fn_0051cb7d_element>::erase( iterator _F, iterator _L );
 template<> inline void std::vector<fn_0051cb7d_element>::insert( iterator _P, const_iterator _F, const_iterator _L );
 
@@ -382,3 +383,37 @@ template<> std::list<tObject_0051c280_arg>::iterator std::list<tObject_0051c280_
 
 // MATCH-ONLY: never called; it makes VC6 emit the specialization above.
 std::list<tObject_0051c280_arg>::iterator (std::list<tObject_0051c280_arg>::*g_fn_0051cf6d)( std::list<tObject_0051c280_arg>::iterator, const tObject_0051c280_arg& ) = &std::list<tObject_0051c280_arg>::insert;
+
+// The library vector's fill insert for the target entries, called by 0x0051c6fc's push_back.
+// MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.
+// FUNCTION: STARFLEETOP 0x0051cfa8
+template<> inline void std::vector<tObject_0051e3ac_entry>::insert( iterator _P, size_type _M, const tObject_0051e3ac_entry& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}

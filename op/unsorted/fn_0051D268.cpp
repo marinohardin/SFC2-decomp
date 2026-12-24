@@ -1,5 +1,33 @@
 #include <algorithm>
+#include <functional>
 #include "unsorted/fn_0051cb7d_element.h"
+#include "unsorted/tAIAdmiral.h"
+
+// The library's _Sort (<algorithm>) for the records 0x0051bfdc sorts, called by 0x0051d1af.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// MATCH-ONLY: 0x0051d497 is claimed without the predicate and over fn_0051cb7d_element, the same
+// 0x1a0 bytes; the call here passes the predicate too, so it goes through a cast.
+namespace std
+{
+typedef fn_0051cb7d_element* (*fn_0051d497_plain)( fn_0051cb7d_element*, fn_0051cb7d_element*, fn_0051cb7d_element );
+typedef fn_0051bfdc_Record* (*fn_0051d497_call)( fn_0051bfdc_Record*, fn_0051bfdc_Record*, fn_0051bfdc_Record, greater<fn_0051bfdc_Record> );
+
+template<> fn_0051cb7d_element* _Unguarded_partition( fn_0051cb7d_element* _F, fn_0051cb7d_element* _L, fn_0051cb7d_element _Piv );
+
+// FUNCTION: STARFLEETOP 0x0051d268
+template<> void _Sort( fn_0051bfdc_Record* _F, fn_0051bfdc_Record* _L, greater<fn_0051bfdc_Record> _P, fn_0051bfdc_Record* )
+{
+	for (; _SORT_MAX < _L - _F; )
+	{
+		fn_0051bfdc_Record* _M = ((fn_0051d497_call)(fn_0051d497_plain)_Unguarded_partition)(_F, _L,
+			_Median(fn_0051bfdc_Record(*_F), fn_0051bfdc_Record(*(_F + (_L - _F) / 2)), fn_0051bfdc_Record(*(_L - 1)), _P), _P);
+		if (_L - _M <= _M - _F)
+			_Sort(_M, _L, _P, (fn_0051bfdc_Record*)0), _L = _M;
+		else
+			_Sort(_F, _M, _P, (fn_0051bfdc_Record*)0), _F = _M;
+	}
+}
+}
 
 // HYPOTHESIS: the library's insertion sort (<algorithm>, std::sort's helper) over the 0x1a0-byte
 // elements of the vectors at 0x0051cb7d; the element type is taken from its size and place.

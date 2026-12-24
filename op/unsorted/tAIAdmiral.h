@@ -31,6 +31,12 @@ struct fn_0051bfdc_Record
 	float field_19c;
 };
 
+// HYPOTHESIS: the order the records are sorted in, highest score first.
+inline bool operator>(const fn_0051bfdc_Record &a, const fn_0051bfdc_Record &b)
+{
+	return a.field_19c > b.field_19c;
+}
+
 // 0x118 bytes (RTTI's estimate, 280). fn_00522a09 creates one for a team with the team's ID,
 // gives it an entity ID at +0x1c and adds it with mAddEntity. The vftable overrides slots 0, 2
 // and 17 (0x0051bf1e, 0x0051c5b6, 0x0051bf1a; slot 17 returns 0x12).
