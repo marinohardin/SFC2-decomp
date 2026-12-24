@@ -125,6 +125,14 @@ void tWeaponsOfficerSystem::fn_0043ce89(bool param_1)
     }
 }
 
+// FUNCTION: STARFLEETOP 0x0043d007
+void tWeaponsOfficerSystem::vfunction39(float param_1)
+{
+    tRepairableShipSystem::vfunction39(param_1);
+    if (field_f4.m00 - g_0083bb28 != field_d8.m18)
+        g_008e1060.fn_00423598(vfunction33()->field_1c);
+}
+
 // HYPOTHESIS: the symbol table gives this address no class. It sits among functions of
 // tWeaponsOfficerSystem, so it is placed here.
 // FUNCTION: STARFLEETOP 0x0043d046

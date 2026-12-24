@@ -8,8 +8,8 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tObfuscatedNumber.h"
 
-// HYPOTHESIS: only what 0x0043ccf9, 0x0043ce89, 0x0043d046 and 0x0043d064 need. The vftable's (0x0079bdfc)
-// override 0x0043d007 is not declared; the member names and types are guesses.
+// HYPOTHESIS: only what 0x0043ccf9, 0x0043ce89, 0x0043d007, 0x0043d046 and 0x0043d064 need; the
+// member names and types are guesses.
 class tWeaponsOfficerSystem : public tOfficerSystem
 {
 public:
@@ -19,6 +19,8 @@ public:
     virtual ~tWeaponsOfficerSystem();
     void fn_0043ce89(bool param_1);
     void fn_0043d046();
+    // vftable slot 38 (body at 0x0043d007)
+    virtual void vfunction39(float param_1);
     // vftable slot 75 (body at 0x0043d064)
     virtual float vfunction76(float param_1, float param_2);
     // HYPOTHESIS: lays the mine; the flag says which kind (field_fa or field_f9).

@@ -30,6 +30,9 @@ public:
 	// HYPOTHESIS: 0x0043bdb6 calls 0x0043c6d6 on this with no argument; the symbol table's name
 	// for the address (tNetMsg_kMoveInDirection's constructor or destructor) does not fit that.
 	void fn_0043c6d6();
+	// HYPOTHESIS: taken to be the helm officer's, as the functions around it are; it queues a
+	// break down message.
+	void fn_0043c653(char param_1);
 	// HYPOTHESIS: 0x0048a9c1 calls these on the ship's helm officer with no argument, one for each
 	// of the helm panel's controls.
 	void fn_0043c6aa();

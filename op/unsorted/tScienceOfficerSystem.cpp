@@ -6,7 +6,7 @@
 #include "unsorted/tScienceOfficerSystem.h"
 // The class is in unsorted/tScienceOfficerSystem.h; empty lines keep the line numbers.
 #include "unsorted/tEntityShip.h"
-
+void fn_0040eafc(unsigned char* value, tSFCStream& buf, unsigned char flags, char* name);
 
 
 
@@ -98,4 +98,24 @@ void tScienceOfficerSystem::fn_0043c89e()
         field_b4 = -1.0f;
     else
         field_b4 = 0.5f;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c8c3
+unsigned tScienceOfficerSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
+{
+    tOfficerSystem::mStreamOutSystemSpecificData(s, aFlags, mode);
+    if ((aFlags & 0x08) > 0)
+    {
+        aFlags = vfunction24((int)&s, aFlags, mode);
+        fn_0040eafc((unsigned char*)&field_b0, s, mode, "fIsDeepScanOn");
+    }
+    else if ((aFlags & 0x20) > 0)
+    {
+    }
+    else if ((aFlags & 0x80) > 0)
+    {
+        aFlags = vfunction24((int)&s, aFlags, mode);
+        fn_0040eafc((unsigned char*)&field_b0, s, mode, "fIsDeepScanOn");
+    }
+    return aFlags;
 }

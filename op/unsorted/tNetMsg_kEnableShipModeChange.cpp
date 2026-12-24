@@ -13,14 +13,13 @@
 
 extern double g_0090bef0;
 
-// HYPOTHESIS: the member names; the message's class is named by the vtable it stores.
-struct tNetMsg_kEnableShipModeChange : public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+#include "unsorted/tNetMsg_kEnableShipModeChange.h"
 
-	int field_4;	// the mode
-	bool field_8;	// on or off
-};
+
+
+
+
+
 
 // HYPOTHESIS: a helm officer's member under the class its caller (0x004bb664) uses; the symbol
 // table's name, a destructor of the message, does not fit a function with an argument.
