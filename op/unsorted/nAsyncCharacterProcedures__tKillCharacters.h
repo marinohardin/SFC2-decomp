@@ -23,10 +23,15 @@ namespace nAsyncCharacterProcedures { class tKillCharacters; }
 class nAsyncCharacterProcedures::tKillCharacters : public nSwitch::tAsyncProcedure
 	{
 	public:
+		tKillCharacters( void* relay, void* ctlr );
 		virtual ~tKillCharacters();
+		// The handlers of messages 0xb and 0xc.
+		void fn_00596e58( const nDataStore::tBuffer* buffer );
+		void fn_00596f43( const nDataStore::tBuffer* buffer );
 
 	protected:
-		int8u field_44[0x4c - 0x44];
+		void* field_44;
+		void* field_48;
 		// HYPOTHESIS: the destructor (0x00596e05) destroys +0x4c+0x18 and then calls
 		// tRequestWithResponse's destructor on +0x4c, which is what an inlined
 		// tKillCharactersRequest destructor does; the class would then end at 0x74.

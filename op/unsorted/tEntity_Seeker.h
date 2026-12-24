@@ -42,6 +42,8 @@ public:
 	// HYPOTHESIS: returns the int at +0x270.
 	virtual int vfunction71();
 
+	void* scalar_deleting_destructor(unsigned char flags);
+
 	// HYPOTHESIS: the member 0x0041eeaf and 0x0041ef62 call; it fills a kind byte, a
 	// byte and a point of the create message they send.
 	void fn_0041ee42( unsigned char *a, char *b, char *c );

@@ -32,6 +32,17 @@ int tEntity_Weapon::vfunction69()
 	return field_0x1f0;
 }
 
+// FUNCTION: STARFLEETOP 0x0041c250
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tEntity_Weapon::scalar_deleting_destructor(unsigned char flags)
+{
+	this->fn_0041c26c();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
 // HYPOTHESIS: a three-float setter; the class is unknown (likely tPoint3::mSet's out-of-line copy).
 struct fn_0041c983_Triple
 {

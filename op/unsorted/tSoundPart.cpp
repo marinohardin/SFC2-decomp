@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tSoundPart.cpp
-// Functions: 0x004356c9 to 0x004356d4, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "Tiger/tgSound.h"
+
+// FUNCTION: STARFLEETOP 0x004356d4
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tSoundPart::scalar_deleting_destructor(unsigned char flags)
+{
+	this->tSoundPart::~tSoundPart();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}

@@ -6,6 +6,7 @@
 #include <memory>
 #include <vector>
 #include "unsorted/Integer.h"
+#include "unsorted/fn_0060f640_str.h"
 
 // The element copy construction 0x00613d40 (the library's _Construct).
 namespace std
@@ -53,6 +54,24 @@ public:
 
 void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
 void fn_00613e50( fn_00612be0_vector::entry* dest, fn_00612be0_vector::entry* src );
+
+// HYPOTHESIS: a class with a virtual destructor and two of the short strings; its name and other
+// members are not recovered.
+class fn_00612a20_class
+{
+public:
+	virtual ~fn_00612a20_class();
+
+	char			m04[0x10 - 0x04];
+	fn_0060f640_str	m10;
+	char			m1c[0x40 - 0x1c];
+	fn_0060f640_str	m40;
+};
+
+// FUNCTION: STARFLEETOP 0x00612a20
+fn_00612a20_class::~fn_00612a20_class()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x00612b10
 CryptoPP::Integer* fn_00612b10_vector::fn_00612b10( CryptoPP::Integer* first, CryptoPP::Integer* last, CryptoPP::Integer* dest )

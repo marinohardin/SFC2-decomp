@@ -27,6 +27,12 @@ void tFx_MineBlast::vfunction12(const tPoint3 &aFrom, const tPoint3 &aTo, float 
 	field_14 = field_68;
 }
 
+// FUNCTION: STARFLEETOP 0x004fe32b
+void tFx_MineBlast::vfunction13()
+{
+	field_10 = (g_0092f61c - field_64) * 10.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004fe33e
 void tFx_MineBlast::vfunction16(tView3D *view)
 {

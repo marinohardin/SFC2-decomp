@@ -22,6 +22,9 @@ class	tStandardMemoryArray
 		// HYPOTHESIS: takes a free slot (growing the blocks by the grow step when all are
 		// used), marks it used and returns its index. Inlined into
 		// tAudioFileInfoPart::mGetNewAsynchReadInfo (0x006580c0); its name is not recovered.
+		// The original addresses the slot it marks used as block + index, this build as
+		// index + block. Tried, no change: a copy of the index, the block or the slot's address
+		// in a local, the sum written out, the store in an inline member.
 		long			fn_New					( void );
 		// HYPOTHESIS: grows both blocks to a size (allocating them when empty) and marks the
 		// new slots free; the allocation lines match the constructor's. Name not recovered.

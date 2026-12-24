@@ -13,6 +13,7 @@ class tEntity_Astral_Edge_O_Space : public tEntity_Astral
 {
 public:
 	tEntity_Astral_Edge_O_Space();
+	void* scalar_deleting_destructor(unsigned char flags);
 	// Slot 3: the first call for each corner keeps the entity in g_008e090c or g_008e0910 and its
 	// position in g_008e08b8 or g_008e08a8; later ones draw the near edges with 0x00411cf3.
 	virtual void vfunction4(tObject_00413ac3_arg *aObject);

@@ -1925,6 +1925,9 @@ void tAICaptain::fn_0051fce4()
 // records the harness reads for the constructor's annotation.
 #include "tMissionMap.h"
 
+// HYPOTHESIS: differs only at 0x0051ff28, where the original widens here.x before size.x and this
+// build does the reverse. Tried without effect: -here.x + size.x, distance set before edge, and
+// here.x for distance in the first test. Worse: distance on the left of the second, edge first.
 // FUNCTION: STARFLEETOP 0x0051feca
 tPoint3 tAICaptain::fn_0051feca(tObject_0042496f *aShip)
 {

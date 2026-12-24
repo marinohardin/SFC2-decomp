@@ -32,6 +32,32 @@ void fn_006137d0_Tree::fn_006137d0(fn_006137d0_Node* node)
 	}
 }
 
+#include "unsorted/fn_0060fe80_map.h"
+#include "unsorted/fn_0060ff40_map.h"
+
+// The library's _Erase of the maps that 0x0060fe80 and 0x0060ff40 destroy.
+// FUNCTION: STARFLEETOP 0x00613810
+void fn_0060fe80_map::fn_00613810( _Nodeptr root )
+{
+	for ( _Nodeptr next = root; next != _Nil; root = next )
+	{
+		fn_00613810( _Right( next ) );
+		next = _Left( next );
+		_Freenode( root );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006138b0
+void fn_0060ff40_map::fn_006138b0( _Nodeptr root )
+{
+	for ( _Nodeptr next = root; next != _Nil; root = next )
+	{
+		fn_006138b0( _Right( next ) );
+		next = _Left( next );
+		_Freenode( root );
+	}
+}
+
 #include <new>
 
 #include "unsorted/fn_0060f640_str.h"

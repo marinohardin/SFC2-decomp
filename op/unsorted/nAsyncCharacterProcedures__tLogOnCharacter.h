@@ -39,8 +39,8 @@ namespace nStoredProcedureArguments { class tCharacterRequest : public nSwitch::
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, int param_6, bool param_7 );
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, const std::string& param_6 );
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, int param_5, bool param_6, int param_7 );
-		// 0x00555824; tLogOnCharacter's destructor calls it out of line.
-		virtual ~tCharacterRequest();
+		// The destructor is implicit: 0x00555824 stores no vftable. tLogOnCharacter's destructor
+		// calls it out of line.
 
 		// HYPOTHESIS: the class's two vtable functions 0x00555b4d and 0x00555b7a are these
 		// stream slots, as in the other requests.

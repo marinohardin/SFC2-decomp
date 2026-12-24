@@ -1,17 +1,17 @@
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncClientShipProcedures
-{
+#include "unsorted/nAsyncClientShipProcedures__tGetShipsResponse.h"
 
-	// Name from the exe's RTTI. Only the destructor is declared; the other members are not
-	// recovered yet.
-	class tGetShipsResponse : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tGetShipsResponse();
-	};
 
-};
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientShipProcedures;
 

@@ -134,19 +134,19 @@ struct tTexNode
 
 // The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
 
+// 0x006a8930 is not exact: the original keeps the slot pointer the catch block uses in a frame
+// slot of its own (ebp-0x20), VC6 here in the parameter slot of fmt, and every later slot moves.
+// The same with the pointer as a plain local, as a reference to *slots[index] and with a volatile
+// copy for the catch. Lower with one variable for both uses of slots[index] (26%) and with surf
+// and tex declared at the top (97%: they, address taken, then get frame slots of their own).
 
 
 
 
-
-
-
-
-
-void fn_006a4470( long hr, const char *file, int line );
+void fn_0069cda0( long hr, const char *file, int line );
 
 #define TEX_CHECK( hr ) \
-	do { long r = (hr); if ( r ) { fn_006a4470( r, "D:\\work\\QSI\\Projects\\CORE\\dmp3d\\d3d\\d3dViewMgr_Tex.cpp", 397 ); throw r; } } while ( 0 )
+	do { long r = (hr); if ( r ) { fn_0069cda0( r, "D:\\work\\QSI\\Projects\\CORE\\dmp3d\\d3d\\d3dViewMgr_Tex.cpp", 397 ); throw r; } } while ( 0 )
 
 // FUNCTION: STARFLEETOP 0x006a8930
 tTexFace *tD3DViewMgr::fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette )
@@ -229,11 +229,11 @@ tTexFace *tD3DViewMgr::fn_006a8930( int index, tTexFormat *fmt, int width, int h
 
 	tDDSurfaceIface *surf = 0;
 	tDDSurfaceIface *tex = 0;
-	tDDraw *dd = fn_0069d6df();
+	tDDraw *dd = fn_0069d3e0();
 	long hr = dd->CreateSurface( desc, &surf, 0 );
 	if ( hr )
 	{
-		fn_006a4470( hr, "D:\\work\\QSI\\Projects\\CORE\\dmp3d\\d3d\\d3dViewMgr_Tex.cpp", 397 );
+		fn_0069cda0( hr, "D:\\work\\QSI\\Projects\\CORE\\dmp3d\\d3d\\d3dViewMgr_Tex.cpp", 397 );
 		throw hr;
 	}
 
@@ -268,7 +268,7 @@ tTexFace *tD3DViewMgr::fn_006a8930( int index, tTexFormat *fmt, int width, int h
 		if ( flags & 0x80 )
 			pcaps = 0x444;
 		tDDPalette *pal = 0;
-		dd = fn_0069d6df();
+		dd = fn_0069d3e0();
 		long hr3 = dd->CreatePalette( pcaps, entries, &pal, 0 );
 		if ( hr3 )
 		{

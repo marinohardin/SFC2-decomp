@@ -76,11 +76,7 @@ typedef char c_0045dece_size_is_0x14[sizeof(c_0045dece) == 0x14 ? 1 : -1];
 class tCampaignState : public tGameState {
 public:
 	tCampaignState();
-	// HYPOTHESIS: the original declares no destructor. The compiler-generated one (code at
-	// 0x0045ddf7, which the analysis export splits at 0x0045de01) stores no vtable; an
-	// implicit destructor builds byte for byte, but the harness cannot claim a function with
-	// no source line, so this declared one (which stores the vtable) stands in for it.
-	virtual ~tCampaignState();
+	// No destructor is declared: the compiler-generated one (0x0045ddf7) stores no vtable.
 	tCampaignState *scalar_deleting_destructor(unsigned char flags);
 	// 0x0045da31, slot 3. Slot 14 (0x0045dc2b) is this class's too: both vtables hold it.
 	virtual bool vfunction4();

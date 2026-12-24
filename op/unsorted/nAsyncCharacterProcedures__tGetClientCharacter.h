@@ -31,6 +31,8 @@ namespace nAsyncCharacterProcedures { class tGetClientCharacter : public nSwitch
 		nStoredProcedureArguments::tGetClientCharacterRequest field_50;
 		int32u field_7c;
 		tAddItem field_80;
+		// HYPOTHESIS: 0x0059ad41 allocates 0x94 bytes; the destructor shows nothing here.
+		int32u field_90;
 	};
 }
 

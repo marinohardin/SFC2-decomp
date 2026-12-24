@@ -6,6 +6,14 @@
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
 
+// MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
+// declares it; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
 // The destructor of f_04 is inlined into ~tDataHandler.
 inline tOptex::~tOptex()
 {
@@ -106,5 +114,5 @@ tSmartPtr<nSwitch::tAddress> nSwitch::tDataHandler::fn_slot7( void )
 // FUNCTION: STARFLEETOP 0x0071d1f0
 tSmartPtr<nSwitch::tAddress> nSwitch::tDataHandler::fn_slot9( void )
 {
-	return fMyAddress.Get();
+	return fMyAddress;
 }

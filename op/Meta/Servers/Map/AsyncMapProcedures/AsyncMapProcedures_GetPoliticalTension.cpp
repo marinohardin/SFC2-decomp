@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Meta/Servers/Map/AsyncMapProcedures/AsyncMapProcedures_GetPoliticalTension.cpp
-// Functions: 0x005ac284 to 0x005ac284, 1 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+
+#include "Switch/AsyncProcedure.h"
+#include "Common/MemberCallback.h"
+#include "Common/Exceptions/Validate.h"
+
+#include "unsorted/nAsyncMapProcedures__tGetPoliticalTension.h"
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005ac284
+nAsyncMapProcedures::tGetPoliticalTension::tGetPoliticalTension( void* ctlr ) :
+	fCtlr( ctlr )
+{
+#line 34
+	validate( ctlr );
+#line 21
+	fn_00718f10( 0x12, new tMemberCallback<tGetPoliticalTension, const nDataStore::tBuffer*>( this, fn_005ac33f ) );
+	fn_00719050();
+}

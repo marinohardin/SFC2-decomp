@@ -888,8 +888,8 @@ void tState_GameConnections::fn_00469636()
 // FUNCTION: STARFLEETOP 0x004696c0
 tState_GameConnections g_0090d7a0;
 
-// The implicit destructor; its scalar deleting destructor (0x00469900) is unclaimed, as there is
-// no destructor definition to stack it on. The empty lines keep the line numbers.
+// The implicit destructor; its scalar deleting destructor (0x00469900) is spelled out below, as
+// there is no destructor definition to stack it on. The empty lines keep the line numbers.
 // FUNCTION: STARFLEETOP 0x004696e0 ??1tState_GameConnections@tState_Namespace_GameConnections@@UAE@XZ
 
 
@@ -897,6 +897,16 @@ tState_GameConnections g_0090d7a0;
 // FUNCTION: STARFLEETOP 0x0046981c
 tState_GameConnections::tState_GameConnections()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00469900
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
+void* tState_GameConnections::scalar_deleting_destructor(unsigned char flags)
+{
+	this->tState_GameConnections::~tState_GameConnections();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
 }
 
 }

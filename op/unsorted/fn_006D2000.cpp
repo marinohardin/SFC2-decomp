@@ -7,6 +7,7 @@
 
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_0060ac82_tree.h"
+#include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tLanguageTag.h"
@@ -15,6 +16,42 @@
 int tSFCStream::mGetVersionNumber()
 {
 	return fVersionNumber;
+}
+
+inline fn_006d3290_tree::_Pairib fn_006d3290_tree::insert(const value_type& _V)
+{
+	node *_X = _Root();
+	node *_Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+	{
+		_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X);
+	}
+	if (_Multi)
+		return (_Pairib(fn_006d3e00(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(fn_006d3e00(_X, _Y, _V), true));
+	else
+		--_P;
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(fn_006d3e00(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
+// Not exact, as 0x006e3bc0: the original's first return of _Insert (_Multi) jumps to the block of
+// the last one, VC6 here repeats that block; the rest is the same. One shared block in the source (a
+// goto, a joined test, a loop left by break) changes the registers of the whole function.
+// FUNCTION: STARFLEETOP 0x006d2920
+fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
+{
+	_Pairib _Ans = insert(_V);
+	return (_Pairib(_Ans.first, _Ans.second));
 }
 
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
@@ -76,6 +113,9 @@ struct fn_006d2bf0_access : public fn_006d3b10_tree
 // here repeats it; and the last two returns store the pair's bool before its iterator, here after.
 // One shared return in the source (a goto or a joined test) changes the registers of the whole
 // function; the results held in locals for one return at the end put the bool in a register.
+// The library's own std::set<unsigned long> tree, its insert emitted out of line, differs in the
+// same two places. A pair that takes its iterator by value and stores its bool first gives the
+// store order of all three returns, but the repeated block stays.
 // FUNCTION: STARFLEETOP 0x006d2bf0
 fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 {
@@ -184,7 +224,11 @@ fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
 
 // HYPOTHESIS: not exact in the rebalancing loop only: after the test of the right sibling's two
 // children the original falls into the rotation (0x006d2fd1) and jumps to the recolouring it shares
-// with the other side (0x006d307c); VC6 places the rotation after the loop here.
+// with the other side (0x006d307c); VC6 places the rotation after the loop here. The same source is
+// exact at 0x007064b0, 0x00712f90 and 0x0072b7c0; 0x006e96a0 differs as this one does. Tried, none
+// gives the original's order: for and while loops with each half's test plain, negated, with continue
+// or nested; one recolouring after both halves; a do loop, an endless loop, a goto loop and a flag
+// for the loop's end; the sides tested in the other order; the breaks as a goto.
 // FUNCTION: STARFLEETOP 0x006d2e00
 fn_006d2e00_Tree::iterator fn_006d2e00_Tree::fn_006d2e00( iterator _P )
 {

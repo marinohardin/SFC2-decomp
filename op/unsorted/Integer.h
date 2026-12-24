@@ -9,7 +9,8 @@ namespace CryptoPP { class Integer
 public:
 	Integer &operator=( const Integer &t );
 
-	char	pad00[0xc];
+	// 0x00616d30 copies a struct that holds one on a 4-byte boundary after a char.
+	long	pad00[3];
 };
 }
 

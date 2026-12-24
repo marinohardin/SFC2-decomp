@@ -56,10 +56,9 @@ public:
 			_F->~tClientCharacter(); }
 };
 
-// HYPOTHESIS: the stream operator for that vector. The shared header declares it void, so the
-// original's returned stream (mov eax, esi) is missing.
+// HYPOTHESIS: the stream operator for that vector.
 // FUNCTION: STARFLEETOP 0x00554004
-void fn_00554004( nDataStore::tInput& input, tAddItem& item )
+nDataStore::tInput& fn_00554004( nDataStore::tInput& input, tAddItem& item )
 {
 	fn_00554004_vector& value = *(fn_00554004_vector*)&item;
 
@@ -77,6 +76,8 @@ void fn_00554004( nDataStore::tInput& input, tAddItem& item )
 		// MATCH-ONLY: push_back, called as the claim of its body declares it.
 		((fn_005541af_vector*)&value)->fn_005541af( (int)&type );
 	}
+
+	return input;
 }
 
 // HYPOTHESIS: the library's _Construct for tClientCharacter.

@@ -130,6 +130,8 @@ void tCamera_ReverseOverTheShoulder::vfunction3( int arg1 )
 		forward.x = 1.0f;
 	}
 	// HYPOTHESIS: the argument is the view matrix to build.
+	// The last call pushes its second argument's slot one instruction early. Tried, no change: the
+	// value or its negation in a float local. Worse: field_10 - distance * g_00918a80, and * -1.0f.
 	fn_004af706( eye, target, forward, *(tMatrix *) arg1 );
 	( (tMatrix *) arg1 )->mPostTranslate( 0.0f, -( distance * g_00918a80 - field_10 ), 0.0f );
 }

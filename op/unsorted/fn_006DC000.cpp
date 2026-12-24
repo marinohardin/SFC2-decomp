@@ -25,6 +25,7 @@ public:
 #include <map>
 #include <set>
 
+#include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/fn_006d6200_Value.h"
 #include "unsorted/fn_006dbc40_Value.h"
@@ -34,6 +35,51 @@ public:
 #include "unsorted/fn_006dd840_Tree.h"
 #include "unsorted/fn_006dd900_Tree.h"
 #include "unsorted/fn_006dd940_Tree.h"
+
+// HYPOTHESIS: the timer table's tree with the insert of the map around it; its _Insert is
+// 0x006e4360.
+class fn_006dc090_Tree : public fn_0060ac82_tree
+{
+public:
+	_Pairib insert( const node::value& _V );
+	_Pairib fn_006dc090( const node::value& _V );
+};
+
+inline fn_0060ac82_tree::_Pairib fn_006dc090_Tree::insert( const node::value& _V )
+{
+	node *_X = _Root();
+	node *_Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( m0c[0] )
+		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	else
+		_P.FUN_006d40d0();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
+
+// HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's (<xtree>) expanded.
+// Not exact, as 0x006e3bc0: the original's first return of _Insert (_Multi) jumps to the block of
+// the last one, VC6 here repeats that block; the rest is the same. A goto to one shared block gives
+// the original's jumps, but _V then loses its register to the key, which is read before the loop.
+// FUNCTION: STARFLEETOP 0x006dc090
+fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
+{
+	_Pairib _Ans = insert( _V );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
+}
 
 // HYPOTHESIS: the tree 0x006dd420 erases one element of; the original's key and compare are not
 // shown by the erase.

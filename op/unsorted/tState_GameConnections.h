@@ -22,9 +22,10 @@ class tState_GameConnections : public tGameState
 {
 public:
 	tState_GameConnections();
+	void* scalar_deleting_destructor(unsigned char flags);
 	// No destructor declared: the exe's (0x004696e0) destroys the members and calls ~tGameState
 	// without storing the vtable first, as only VC6's implicit destructor does. Slot 0 holds the
-	// scalar deleting destructor (0x00469900). Neither has a source line to claim.
+	// scalar deleting destructor (0x00469900), spelled out below as a member.
 	// The virtual functions are named as the vftable 0x0079ebec names them (slot N is
 	// vfunctionN+1). The vftable overrides slots 1, 2, 3, 12 and 14 of tGameState's.
 	virtual bool vfunction2();

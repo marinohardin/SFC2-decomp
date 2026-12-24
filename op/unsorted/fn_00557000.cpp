@@ -7,25 +7,25 @@
 #include "unsorted/fn_005572ff_Pair.h"
 #include <new>
 
-// HYPOTHESIS: a tree iterator's increment (_Inc), of the tree of unsorted/fn_00556ae8_tree.h; the
-// nil flag of its node sits at +0xc9. The body returns nothing, unlike that header's declaration,
-// so it is written on a class of its own.
-struct fn_00557011_Node
-{
-	fn_00557011_Node* left;
-	fn_00557011_Node* parent;
-	fn_00557011_Node* right;
-	char pad0c[0xc9 - 0x0c];
-	char isnil;
-};
+#include "unsorted/fn_00557011_Iterator.h"
 
-class fn_00557011_Iterator
-{
-public:
-	void fn_00557011();
 
-	fn_00557011_Node* ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00557011
 void fn_00557011_Iterator::fn_00557011()
@@ -44,13 +44,19 @@ void fn_00557011_Iterator::fn_00557011()
 	}
 }
 
-// HYPOTHESIS: the library allocator's construct() instantiation for nDatabase::tID.
-// HYPOTHESIS: the original calls 0x005571ad, a constructor the table names tID but which is not
-// the one at 0x006fa410 that this calls; which constructor it is has not been recovered.
+// HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers
+// declare it with the key's type and pass the address of the pair to copy as the integer.
 // FUNCTION: STARFLEETOP 0x00557180
 void fn_00557180(nDatabase::tID* _P, int32u _V)
 {
-	new ((void*)_P) nDatabase::tID(_V);
+	new ((void*)_P) fn_005572ff_Pair(*(const fn_005572ff_Pair*)_V);
+}
+
+// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
+// FUNCTION: STARFLEETOP 0x005571ad
+fn_005572ff_Pair::fn_005572ff_Pair(const fn_005572ff_Pair& other)
+	: first(other.first), second(other.second)
+{
 }
 
 // MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
@@ -105,6 +111,11 @@ struct fn_0055741d_tree
 		node *_Right;
 		char _Pad[4];
 		nDatabase::tID _Value;
+		// HYPOTHESIS: the rest of the value, up to the colour and is-nil bytes.
+		char _Rest[0xc8 - 0x10 - sizeof(nDatabase::tID)];
+		char _Color;
+		char _Isnil;
+		char _Tail[0xd0 - 0xca];
 	};
 	class iterator : public fn_0055763a_Iterator
 	{
@@ -129,9 +140,29 @@ struct fn_0055741d_tree
 	unsigned int _Size;
 
 	iterator begin() { return (iterator(_Head->_Left)); }
+	// The left and the right rotation.
+	void fn_00556fd0(node *_X);
+	void fn_00558526(node *_X);
 	iterator fn_005574c2(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055741d(const nDatabase::tID &_V);
 };
+
+// HYPOTHESIS: the owner of that tree, a map from tID to tAuctionItem.
+class fn_00557334_map
+{
+public:
+	tAuctionItem& fn_00557334(const nDatabase::tID& key);
+
+	fn_0055741d_tree m_0x00;
+};
+
+// HYPOTHESIS: the map's operator[], as 0x0055c039.
+// FUNCTION: STARFLEETOP 0x00557334
+tAuctionItem& fn_00557334_map::fn_00557334(const nDatabase::tID& key)
+{
+	fn_0055741d_tree::_Pairib r = m_0x00.fn_0055741d(fn_005572ff_Pair(key, tAuctionItem()).first);
+	return ((fn_005572ff_Pair*)&r.first._Node()->_Value)->second;
+}
 
 // FUNCTION: STARFLEETOP 0x0055741d
 fn_0055741d_tree::_Pairib fn_0055741d_tree::fn_0055741d(const nDatabase::tID &_V)
@@ -155,6 +186,84 @@ fn_0055741d_tree::_Pairib fn_0055741d_tree::fn_0055741d(const nDatabase::tID &_V
 	if (_P._Node()->_Value < _V)
 		return (_Pairib(fn_005574c2(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x005574c2
+fn_0055741d_tree::iterator fn_0055741d_tree::fn_005574c2(node *_X, node *_Y, const nDatabase::tID &_V)
+{
+	node *_Z = (node *)operator new(sizeof(node));
+	_Z->_Color = 0;
+	_Z->_Isnil = 0;
+	_Z->_Parent = _Y;
+	_Z->_Left = _Nil;
+	_Z->_Right = _Nil;
+	fn_00557180(&_Z->_Value, (int32u)&_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || _V < _Y->_Value)
+	{
+		_Y->_Left = _Z;
+		if (_Y == _Head)
+		{
+			_Head->_Parent = _Z;
+			_Head->_Right = _Z;
+		}
+		else if (_Y == _Head->_Left)
+			_Head->_Left = _Z;
+	}
+	else
+	{
+		_Y->_Right = _Z;
+		if (_Y == _Head->_Right)
+			_Head->_Right = _Z;
+	}
+	for (_X = _Z; _X != _Head->_Parent && _X->_Parent->_Color == 0; )
+		if (_X->_Parent == _X->_Parent->_Parent->_Left)
+		{
+			_Y = _X->_Parent->_Parent->_Right;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Right)
+				{
+					_X = _X->_Parent;
+					fn_00556fd0(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00558526(_X->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			_Y = _X->_Parent->_Parent->_Left;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Left)
+				{
+					_X = _X->_Parent;
+					fn_00558526(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(_X->_Parent->_Parent);
+			}
+		}
+	_Head->_Parent->_Color = 1;
+	return (iterator(_Z));
 }
 
 // HYPOTHESIS: the iterator's decrement (_Dec).

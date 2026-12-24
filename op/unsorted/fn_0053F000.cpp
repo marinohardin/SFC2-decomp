@@ -364,28 +364,28 @@ void fn_0053f25c_owner::fn_0053f30f()
 // tNotify.cpp includes as well.
 #include "unsorted/fn_0053f5ad_owner.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the library's operator<<(unsigned int), whose body is operator<<(unsigned long)'s, the
+// other instance of these bytes (0x0057a4ab). Not exact: the analysis splits off the tail after the
+// catch block (0x0053f41a), so the rebuilt tail scores as extra. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0053f34e
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned int _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		_TRY_IO_BEGIN
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), (unsigned long)_X ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0053f34e_use( std::ostream &stream, unsigned int value ) { stream << value; }
+#pragma inline_depth()
 
 
 // HYPOTHESIS: ecx passes through unchanged to the callee; hands its own first and last

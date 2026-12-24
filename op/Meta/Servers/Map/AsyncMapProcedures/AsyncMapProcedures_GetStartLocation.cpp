@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Meta/Servers/Map/AsyncMapProcedures/AsyncMapProcedures_GetStartLocation.cpp
-// Functions: 0x005ac897 to 0x005ac897, 1 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+
+#include "Switch/AsyncProcedure.h"
+#include "Common/MemberCallback.h"
+#include "Common/Exceptions/Validate.h"
+
+#include "unsorted/nAsyncMapProcedures__tGetStartLocation.h"
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005ac897
+nAsyncMapProcedures::tGetStartLocation::tGetStartLocation( void* ctlr ) :
+	fCtlr( ctlr )
+{
+#line 33
+	validate( ctlr );
+#line 21
+	fn_00718f10( 9, new tMemberCallback<tGetStartLocation, const nDataStore::tBuffer*>( this, fn_005ac952 ) );
+	fn_00719050();
+}

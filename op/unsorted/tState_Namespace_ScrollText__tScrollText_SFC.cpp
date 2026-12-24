@@ -87,9 +87,9 @@ struct fn_0050b505_Line
 	float	field_28;
 };
 
-// HYPOTHESIS: differs only at 0x0050b622, where the original loads the line's height and adds the
-// spacing and this build does the reverse. Without the double 'time' below that sum matches, but
-// ecx is then set for 0x0050b4d9 one instruction early (0x0050b5c3).
+// MATCH-ONLY: the double 'time' sets ecx for 0x0050b4d9 after delta's store (0x0050b5c3), and the
+// first loop's own variable 'moved' makes the sum at 0x0050b622 load the line's height before it
+// adds the spacing; with 'line' in both loops the compiler does the reverse.
 // FUNCTION: STARFLEETOP 0x0050b505
 void tState_Namespace_ScrollText::tScrollText_SFC::vfunction9( tGLSurface* surface )
 {
@@ -123,8 +123,8 @@ void tState_Namespace_ScrollText::tScrollText_SFC::vfunction9( tGLSurface* surfa
 				( (tState_Namespace_HUDText::tHUDText_SFC*) this )->fn_0050b4d9();
 				if( field_04 )
 					( (fn_0050b505_Line*) field_04 )->field_20 = g_00c7c150;
-				for( line = (fn_0050b505_Line*) field_04; line; line = line->field_00 )
-					line->field_18 -= delta;
+				for( fn_0050b505_Line* moved = (fn_0050b505_Line*) field_04; moved; moved = moved->field_00 )
+					moved->field_18 -= delta;
 			}
 
 			long x = field_0c;

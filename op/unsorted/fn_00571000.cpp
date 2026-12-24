@@ -20,7 +20,7 @@ inline tOptex::tGuard::~tGuard()
 
 // The database object and its storage are in unsorted/fn_00571018_object.h; empty lines keep the line numbers.
 #include "unsorted/fn_00571018_object.h"
-
+#include "unsorted/fn_00715ac0_object.h"
 
 
 
@@ -295,7 +295,7 @@ fn_00571734_owner::fn_00571734_owner(long a, long b, fn_00571734_point p)
 {}
 // FUNCTION: STARFLEETOP 0x00571786
 bool fn_00571734_owner::fn_00571786(int a)
-{ typedef fn_00571734_point (fn_005716e0_target::*fn_get_t)(); bool same = (((fn_005716e0_target*)(fn_00571676_b + a))->*(*(fn_get_t*)&fn_00571676_a))() == fn_00571734_pt; return same ? true : false; } class fn_00715ac0_object { public: char fn_00715ac0(long v); };
+{ typedef fn_00571734_point (fn_005716e0_target::*fn_get_t)(); bool same = (((fn_005716e0_target*)(fn_00571676_b + a))->*(*(fn_get_t*)&fn_00571676_a))() == fn_00571734_pt; return same ? true : false; }
 class fn_005717d6_owner : public fn_00571676_base {
 public:	long fn_005717d6_v;
 	bool fn_005717d6(int a);

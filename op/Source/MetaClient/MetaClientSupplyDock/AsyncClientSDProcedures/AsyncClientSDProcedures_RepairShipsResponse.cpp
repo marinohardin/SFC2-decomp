@@ -1,6 +1,43 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Source/MetaClient/MetaClientSupplyDock/AsyncClientSDProcedures/AsyncClientSDProcedures_RepairShipsResponse.cpp
-// Functions: 0x005f464b to 0x005f464b, 1 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+
+#include "Switch/AsyncProcedure.h"
+#include "Common/MemberCallback.h"
+#include "Common/Exceptions/Validate.h"
+#include "unsorted/nAsyncClientSupplyDockProcedures__tRepairShipsResponse.h"
+#include "unsorted/fn_005f4706_owner.h"
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+using namespace nAsyncClientSupplyDockProcedures;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x005f464b
+nAsyncClientSupplyDockProcedures::tRepairShipsResponse::tRepairShipsResponse( void* relay ) :
+	field_44( relay )
+{
+	validate( relay );
+	// MATCH-ONLY: the callback is claimed on fn_005f4706_owner; the cast names it as the
+	// symbol table does.
+	fn_00718f10( 2, new tMemberCallback<tRepairShipsResponse, const nDataStore::tBuffer*>( this, reinterpret_cast<tMemberCallback<tRepairShipsResponse, const nDataStore::tBuffer*>::iMemberFunction>( &fn_005f4706_owner::fn_005f4706 ) ) );
+	fn_00719050();
+}

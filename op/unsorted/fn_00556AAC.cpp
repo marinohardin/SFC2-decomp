@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_005572ff_Pair.h"
 #include <new>
+#include <algorithm>
 #include "Common/Database/DatabaseID.h"
 
 // HYPOTHESIS: the owner is unknown; only the float at +0x28 is read.
@@ -115,6 +116,131 @@ void fn_00556ae8_tree::fn_00556bc4()
 	m_size = 0;
 #undef FN_NIL
 #undef FN_HEAD
+}
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x0055820c, for another value.
+// FUNCTION: STARFLEETOP 0x00556c26
+fn_00556ae8_tree::iterator fn_00556ae8_tree::fn_00556c26( iterator where )
+{
+	node* x;
+	node* y = ( where++ ).m_node;
+	node* z = y;
+	if( y->left == m_nil )
+		x = y->right;
+	else if( y->right == m_nil )
+		x = y->left;
+	else
+		y = _Min( y->right ), x = y->right;
+	if( y != z )
+	{
+		z->left->parent = y;
+		y->left = z->left;
+		if( y == z->right )
+			x->parent = y;
+		else
+		{
+			x->parent = y->parent;
+			y->parent->left = x;
+			y->right = z->right;
+			z->right->parent = y;
+		}
+		if( m_head->parent == z )
+			m_head->parent = y;
+		else if( z->parent->left == z )
+			z->parent->left = y;
+		else
+			z->parent->right = y;
+		y->parent = z->parent;
+		std::swap( y->color, z->color );
+		y = z;
+	}
+	else
+	{
+		x->parent = y->parent;
+		if( m_head->parent == z )
+			m_head->parent = x;
+		else if( z->parent->left == z )
+			z->parent->left = x;
+		else
+			z->parent->right = x;
+		if( m_head->left != z )
+			;
+		else if( z->right == m_nil )
+			m_head->left = z->parent;
+		else
+			m_head->left = _Min( x );
+		if( m_head->right != z )
+			;
+		else if( z->left == m_nil )
+			m_head->right = z->parent;
+		else
+			m_head->right = _Max( x );
+	}
+	if( y->color == 1 )
+	{
+		for( ; x != m_head->parent && x->color == 1; x = x->parent )
+			if( x == x->parent->left )
+			{
+				node* w = x->parent->right;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00556fd0( x->parent );
+					w = x->parent->right;
+				}
+				if( w->left->color == 1 && w->right->color == 1 )
+				{
+					w->color = 0;
+					continue;
+				}
+				else if( w->right->color == 1 )
+				{
+					w->left->color = 1;
+					w->color = 0;
+					fn_00558526( w );
+					w = x->parent->right;
+				}
+				w->color = x->parent->color;
+				x->parent->color = 1;
+				w->right->color = 1;
+				fn_00556fd0( x->parent );
+				break;
+			}
+			else
+			{
+				node* w = x->parent->left;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00558526( x->parent );
+					w = x->parent->left;
+				}
+				if( w->right->color == 1 && w->left->color == 1 )
+				{
+					w->color = 0;
+					continue;
+				}
+				else if( w->left->color == 1 )
+				{
+					w->right->color = 1;
+					w->color = 0;
+					fn_00556fd0( w );
+					w = x->parent->left;
+				}
+				w->color = x->parent->color;
+				x->parent->color = 1;
+				w->left->color = 1;
+				fn_00558526( x->parent );
+				break;
+			}
+		x->color = 1;
+	}
+	((fn_005572ff_Pair*)&y->value)->~fn_005572ff_Pair();
+	::operator delete( y );
+	--m_size;
+	return where;
 }
 
 // HYPOTHESIS: 0x00557180 constructs the value from another; it is declared with the value's

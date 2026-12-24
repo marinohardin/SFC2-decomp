@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <vector>
+#include "unsorted/tFighterSpecEntry.h"
+#include "unsorted/tSpecEntry.h"
 
 // HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy
 // constructor (under the _Construct at 0x0058d097); its class and its owner are not recovered.
@@ -105,4 +107,65 @@ template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem *
 void fn_0058cb98_use( std::vector< fn_0058cb98_elem * >& v, fn_0058cb98_elem * value )
 {
 	v.push_back( value );
+}
+
+// The two inserts are the library's vector::insert(iterator, size_type, const T&) over entries of
+// 0x304 bytes (tSpecEntry) and of 0x138 bytes (tFighterSpecEntry), under the names that the
+// push_backs above give them.
+void fn_0058d097( tSpecEntry* _P, const tSpecEntry& _V );
+void fn_0058d0c4( tFighterSpecEntry* _P, const tFighterSpecEntry& _V );
+
+inline void fn_00571e33_construct( tSpecEntry* p, const tSpecEntry& v )
+{
+	fn_0058d097( p, v );
+}
+
+inline void fn_00571e33_assign( tSpecEntry* p, const tSpecEntry& v )
+{
+	p->fn_00590400( &v );
+}
+
+inline void fn_00571e33_construct( tFighterSpecEntry* p, const tFighterSpecEntry& v )
+{
+	fn_0058d0c4( p, v );
+}
+
+inline void fn_00571e33_assign( tFighterSpecEntry* p, const tFighterSpecEntry& v )
+{
+	p->fn_0058d0f1( &v );
+}
+
+#include "unsorted/fn_00571e33_insert.h"
+
+// HYPOTHESIS: the layout of the vector, with the members typed by the element it really holds.
+template<class T> struct fn_0058cba9_vector
+{
+	char	allocator[4];
+	T*	first;
+	T*	last;
+	T*	limit;
+};
+
+// MATCH-ONLY: the library's size(), inlined by the original
+template<class T> inline unsigned int fn_0058cba9_size( fn_0058cba9_vector<T>* v )
+{
+	return v->first == 0 ? 0 : v->last - v->first;
+}
+
+// FUNCTION: STARFLEETOP 0x0058cba9
+template<> void std::vector< fn_0058caac_elem * >::insert( iterator _P, size_type _M, fn_0058caac_elem * const& _X )
+{
+	fn_0058cba9_vector<tSpecEntry>* v = (fn_0058cba9_vector<tSpecEntry>*)this;
+	tSpecEntry* pos = (tSpecEntry*)_P;
+	const tSpecEntry& x = *(const tSpecEntry*)&_X;
+	FN_00571E33_INSERT_BODY( tSpecEntry, v->first, v->last, v->limit, fn_0058cba9_size( v ), pos, _M, x )
+}
+
+// FUNCTION: STARFLEETOP 0x0058ce20
+template<> void std::vector< fn_0058cb98_elem * >::insert( iterator _P, size_type _M, fn_0058cb98_elem * const& _X )
+{
+	fn_0058cba9_vector<tFighterSpecEntry>* v = (fn_0058cba9_vector<tFighterSpecEntry>*)this;
+	tFighterSpecEntry* pos = (tFighterSpecEntry*)_P;
+	const tFighterSpecEntry& x = *(const tFighterSpecEntry*)&_X;
+	FN_00571E33_INSERT_BODY( tFighterSpecEntry, v->first, v->last, v->limit, fn_0058cba9_size( v ), pos, _M, x )
 }

@@ -73,6 +73,20 @@ double tgSoundPart::vfunction125()
     return field_0x58;
 }
 
+// HYPOTHESIS: slot 76 returns the global pan.
+// FUNCTION: STARFLEETOP 0x0043579c
+long tgSoundPart::vfunction76()
+{
+    return field_0x50;
+}
+
+// HYPOTHESIS: slot 77 returns the global volume.
+// FUNCTION: STARFLEETOP 0x004357a0
+long tgSoundPart::vfunction77()
+{
+    return field_0x54;
+}
+
 // FUNCTION: STARFLEETOP 0x004357ab
 // HYPOTHESIS: slot 127 samples the time callback at 0xb0 into 0xb8, or 0 without one.
 void tgSoundPart::vfunction127()
@@ -88,4 +102,22 @@ void tgSoundPart::vfunction127()
 long tgSoundPart::vfunction128()
 {
     return (long)field_0xb0;
+}
+
+// HYPOTHESIS: slot 25 returns the truth at 0x12a.
+// FUNCTION: STARFLEETOP 0x0043580d
+unsigned char tgSoundPart::vfunction25()
+{
+    return field_0x12a;
+}
+
+// FUNCTION: STARFLEETOP 0x00435821
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tgSoundPart::scalar_deleting_destructor(unsigned char flags)
+{
+    this->tgSoundPart::~tgSoundPart();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
 }

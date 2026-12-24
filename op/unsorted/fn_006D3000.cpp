@@ -85,90 +85,93 @@ fn_006d31e0_Tree::iterator fn_006d31e0_Tree::fn_006d31e0( iterator _F, iterator 
 	}
 }
 
-// The two rotations the linker shares between the trees with 8-byte values, by map<char, long>'s
-// names, as the names in fn_0060ac82_tree.h.
-template<> void tTree_00613bc0::_Lrotate(_Nodeptr _X);
-template<> void tTree_00613bc0::_Rrotate(_Nodeptr _X);
+#include "unsorted/fn_006d3290_tree.h"
 
-// MATCH-ONLY: reaches the library tree's protected rotations.
-struct fn_006d3290_access : public tTree_00613bc0
-{
-	void fn_00613b70(void *_X) { _Lrotate((_Nodeptr)_X); }
-	void fn_006d3d60(void *_X) { _Rrotate((_Nodeptr)_X); }
-};
 
-// HYPOTHESIS: a map of the game's STL keyed by an unsigned 4-byte value; the mapped type is not
-// known (0x006de0c0 copies the pair).
-struct fn_006d3290_tree
-{
-	struct value_type
-	{
-		unsigned long first;
-		void *second;
-	};
-	struct node
-	{
-		node *_Left;
-		node *_Parent;
-		node *_Right;
-		value_type _Value;
-		char _Color;
-		char _Isnil;
-	};
-	class iterator : public std::_Bidit<value_type, int>
-	{
-	public:
-		iterator() {}
-		iterator(node *_P) : _Ptr(_P) {}
-		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<char, long>'s name.
-		iterator &operator--() { ((tTree_00613bc0::iterator *)this)->_Dec(); return (*this); }
-		bool operator==(const iterator& _X) const { return (_Ptr == _X._Ptr); }
-		node *_Mynode() const { return (_Ptr); }
-		node *_Ptr;
-	};
 
-	typedef std::pair<iterator, bool> _Pairib;
-	enum _Redbl {_Red, _Black};
 
-	std::less<unsigned long> key_compare;
-	char m01[0x3];
-	node *_Head;
-	node *_Nil;
-	bool _Multi;
-	unsigned int _Size;
 
-	struct _Kfn
-	{
-		const unsigned long &operator()(const value_type& _X) const { return (_X.first); }
-	};
-	iterator begin() { return (iterator(_Head->_Left)); }
-	static node *&_Left(node *_P) { return (_P->_Left); }
-	static node *&_Parent(node *_P) { return (_P->_Parent); }
-	static node *&_Right(node *_P) { return (_P->_Right); }
-	static char &_Color(node *_P) { return (_P->_Color); }
-	static value_type &_Value(node *_P) { return (_P->_Value); }
-	static const unsigned long &_Key(node *_P) { return (_Kfn()(_Value(_P))); }
-	node *&_Root() const { return (_Parent(_Head)); }
-	node *&_Lmost() const { return (_Left(_Head)); }
-	node *&_Rmost() const { return (_Right(_Head)); }
-	// MATCH-ONLY: the library's shared members, by map<char, long>'s names.
-	node *_Buynode(node *_Parg, char _Carg)
-		{ return ((node *)((tTree_00613bc0_access *)this)->fn_00613bc0(_Parg, _Carg)); }
-	void _Lrotate(node *_X) { ((fn_006d3290_access *)this)->fn_00613b70(_X); }
-	void _Rrotate(node *_X) { ((fn_006d3290_access *)this)->fn_006d3d60(_X); }
 
-	// HYPOTHESIS: insert(const value_type&).
-	_Pairib fn_006d3290(const value_type& _V);
-	// HYPOTHESIS: _Insert(x, y, value).
-	iterator fn_006d3e00(node *_X, node *_Y, const value_type& _V);
-};
 
-// HYPOTHESIS: the library's _Construct(pointer, value).
-void fn_006de0c0(fn_006d3290_tree::value_type *_P, const fn_006d3290_tree::value_type& _V);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's insert(const value_type&) (<xtree>), with the first _Insert expanded.
 // Not exact: the original's two later returns of _Insert share one whole block, VC6 here repeats it;
 // and the last two returns store the pair's bool before its iterator, here after.
+// The same with a copy constructor on the iterator or a constructor on the value type. One return of
+// _Insert after joined tests changes the registers of the whole function; a local object with an
+// empty destructor (a lock) brings an exception frame the original does not have.
 // FUNCTION: STARFLEETOP 0x006d3290
 fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d3290(const value_type& _V)
 {
@@ -240,6 +243,144 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d3290(const value_type& _V)
 	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
 		return (_Pairib(fn_006d3e00(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the library's single-element tree erase (<xtree>); the original's key and compare are
+// not shown by it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
+// sibling's two children the original falls into the rotation (0x006d3671) and jumps to the
+// recolouring it shares with the other side (0x006d371c); VC6 places the whole rotation after the
+// loop here. A goto from the first side into the second side's recolouring, after the test plain or
+// negated, leaves that order as it is and changes the registers of the whole function.
+// FUNCTION: STARFLEETOP 0x006d34a0
+template<> fn_006d34a0_tree::iterator fn_006d34a0_tree::erase( iterator _P )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		while ( _X != _Root() && _Color( _X ) == _Black )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
+				}
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
+				}
+			}
+		_Color( _X ) = _Black;
+	}
+	( (fn_006d6200_Value *)&_Value( _Y ) )->fn_006d6200();
+	_Freenode( _Y );
+	--_Size;
+	return ( _P );
 }
 
 // HYPOTHESIS: as 0x006d31e0, for the tree 0x006d34a0 erases one element of; the subtree erase is
@@ -528,7 +669,7 @@ inline void fn_006d3e00_access::_Rrotate(node *_X)
 
 // HYPOTHESIS: the library's _Insert (<xtree>), with _Buynode and both rotations expanded.
 // Not exact: as 0x006d3b10, the original pushes the node size before it copies this to esi, VC6
-// here after. The same with the node allocated by new char[], and with this held in a local.
+// here after. The same with new char[], this in a local, a static _Buynode, or _Buynode written out.
 // FUNCTION: STARFLEETOP 0x006d3e00
 fn_006d3290_tree::iterator fn_006d3290_tree::fn_006d3e00(node *_X, node *_Y, const value_type& _V)
 {

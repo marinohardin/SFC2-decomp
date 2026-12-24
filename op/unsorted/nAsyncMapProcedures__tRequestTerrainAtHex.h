@@ -1,9 +1,7 @@
-//	nAsyncMapProcedures__tRequestTerrainAtHex.h
-//
-//	nAsyncMapProcedures::tRequestTerrainAtHex, a procedure of the map server. Name from the exe's RTTI, vftable
-//	0x007b40d4. The constructor is 0x005b349b; scalar deleting destructor 0x005b352f, destructor
-//	0x005b354b.
-//
+// nAsyncMapProcedures::tRequestTerrainAtHex, shared by its unit file and
+// unsorted/nAsyncMapProcedures__tRequestTerrainAtHex.cpp.
+// Name from the exe's RTTI.
+
 #if !defined( nAsyncMapProcedures__tRequestTerrainAtHex_h )
 #define nAsyncMapProcedures__tRequestTerrainAtHex_h
 
@@ -12,13 +10,14 @@
 namespace nAsyncMapProcedures { class tRequestTerrainAtHex : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the parameter type; the constructor only stores it.
-		tRequestTerrainAtHex( void* relay );
+		tRequestTerrainAtHex( void* MapCtlrS );		// STARFLEETOP 0x005b349b
 		virtual ~tRequestTerrainAtHex();
 
+		void fn_005b3556( const nDataStore::tBuffer* buffer );
+
 	protected:
-		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).
-		void* field_44;
+		// HYPOTHESIS: the constructor stores its argument at +0x44.
+		void* fMapCtlr;
 	};
 }
 

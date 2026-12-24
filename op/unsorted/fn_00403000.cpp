@@ -1,6 +1,6 @@
 #include <fstream>
 
-#include "unsorted/fn_00404230_Obj.h"
+
 
 
 
@@ -14,7 +14,7 @@
 std::ifstream::ifstream(const char* _S, std::ios_base::openmode _M)
     : std::basic_istream<char, std::char_traits<char> >(&_Fb)
 {
-    if (((fn_00404230_Obj*)&_Fb)->fn_00404230((unsigned long)_S, _M | in) == 0)
+    if (_Fb.open(_S, _M | in) == 0)
         setstate(failbit);
 }
 

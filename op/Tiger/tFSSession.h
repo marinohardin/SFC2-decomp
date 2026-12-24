@@ -73,6 +73,12 @@ public:
 	// directory passed by value and returns its result, like tVolIterParent::mNext.
 	tDir	mNext( tDir dir );
 
+	// HYPOTHESIS: as tVolIterParent's; tCookieManager<tDirIterator,tDirIterParent>::mMake
+	// (STARFLEETOP 0x00635b40) has all three expanded inline. The accessor's name is not recovered.
+	iTruth	operator==( const tDirIterParent & ) const	{ return 0; }
+	tSession	fn_00635b40_session( void )	{ return f_10; }
+	tDirIterator	mCookie( tDirIterator &cookie )	{ f_18 = cookie; return f_18; }
+
 	// HYPOTHESIS: the directories iterated at +0x00, then the session at +0x10 and the iterator's
 	// own cookie at +0x18, as the constructor builds them. The member names are not recovered.
 	tQueueList<tDir>	fDirs;		// +0x00
@@ -95,6 +101,12 @@ public:
 	// HYPOTHESIS: out of line, as tPathIterator::mNext (STARFLEETOP 0x0061fb60) calls it with the
 	// path passed by value and returns its result, like tVolIterParent::mNext.
 	tPath	mNext( tPath path );
+
+	// HYPOTHESIS: as tVolIterParent's; tCookieManager<tPathIterator,tPathIterParent>::mMake
+	// (STARFLEETOP 0x00635de0) has all three expanded inline. The accessor's name is not recovered.
+	iTruth	operator==( const tPathIterParent & ) const	{ return 0; }
+	tSession	fn_00635de0_session( void )	{ return f_10; }
+	tPathIterator	mCookie( tPathIterator &cookie )	{ f_18 = cookie; return f_18; }
 
 	// HYPOTHESIS: the paths iterated at +0x00, then the session at +0x10 and the iterator's own
 	// cookie at +0x18, as the constructor builds them. The member names are not recovered.

@@ -15,6 +15,7 @@ class tInitSoundPartInfo;
 class twSoundPart : public tgSoundPart
 {
 public:
+		void* scalar_deleting_destructor(unsigned char flags);
 					twSoundPart					( void );
 	virtual	unsigned char	mDetermineHardwareCaps	( void );
 	virtual	iTruth	mInitDirectSound			( tInitSoundPartInfo* initInfo );

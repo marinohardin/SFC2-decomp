@@ -1,6 +1,14 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tStrManagerPart.cpp
-// Functions: 0x00435be6 to 0x00435be6, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "Tiger/tStrManagerPart.h"
+
+// FUNCTION: STARFLEETOP 0x00435be6
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tStrManagerPart::scalar_deleting_destructor(unsigned char flags)
+{
+	this->fn_00435ba2();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}

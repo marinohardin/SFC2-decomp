@@ -1,9 +1,7 @@
-//	nAsyncMissionProcedures__tClearMissionSetting.h
-//
-//	nAsyncMissionProcedures::tClearMissionSetting, a procedure of the mission server. Name from the exe's RTTI, vftable
-//	0x007b2fec. The constructor is 0x0057ac8a; scalar deleting destructor 0x0057ad1e, destructor
-//	0x0057ad3a.
-//
+// nAsyncMissionProcedures::tClearMissionSetting, shared by its unit file and
+// unsorted/nAsyncMissionProcedures__tClearMissionSetting.cpp.
+// Name from the exe's RTTI (.?AVtClearMissionSetting@nAsyncMissionProcedures@@).
+
 #if !defined( nAsyncMissionProcedures__tClearMissionSetting_h )
 #define nAsyncMissionProcedures__tClearMissionSetting_h
 
@@ -12,15 +10,15 @@
 namespace nAsyncMissionProcedures { class tClearMissionSetting : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the parameter type; the constructor only stores it.
-		tClearMissionSetting( void* relay );
+		tClearMissionSetting( void* ctlr );		// STARFLEETOP 0x0057ac8a
 		virtual ~tClearMissionSetting();
 
+		void fn_0057ad45( const nDataStore::tBuffer* buffer );
+
 	protected:
-		// HYPOTHESIS: the constructor does not set it; what it holds is not known.
-		void* field_44;
-		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).
-		void* field_48;
+		// HYPOTHESIS: the constructor leaves +0x44 alone and stores its argument at +0x48.
+		int32 field_44;
+		void* fCtlr;
 	};
 }
 

@@ -53,8 +53,8 @@ char fn_0053860e( int c )
 	return "; !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"[( c - 0x20U & 0xff ) + 1];
 }
 
-extern unsigned char g_00c32458[0x4000];
-extern unsigned char g_00c36458[0x2000];
+extern unsigned char g_00c32458[0x40][0x100];
+extern unsigned char g_00c36458[0x20][0x100];
 extern char g_00c38459;
 extern float g_007b06e4;
 extern float g_007959c8;
@@ -63,29 +63,14 @@ extern float g_007959c8;
 void fn_005387ee()
 {
 	if ( g_00c38459 == 0 ) {
+		int row;
 		unsigned int col;
-		int row = 0;
-		unsigned char *p = g_00c36458;
-		do {
-			col = 0;
-			do {
-				unsigned char v = (unsigned char)( (float)row * (float)(int)col * g_007b06e4 + g_007959c8 );
-				p[col++] = v;
-			} while ( col < 0x100 );
-			row++;
-			p += 0x100;
-		} while ( (int)p < (int)g_00c36458 + 0x2000 );
-		row = 0;
-		p = g_00c32458;
-		do {
-			col = 0;
-			do {
-				unsigned char v = (unsigned char)( (float)row * (float)(int)col * g_007b06e4 + g_007959c8 );
-				p[col++] = v;
-			} while ( col < 0x100 );
-			row++;
-			p += 0x100;
-		} while ( (int)p < (int)g_00c32458 + 0x4000 );
+		for ( row = 0; row < 0x20; row++ )
+			for ( col = 0; col < 0x100; col++ )
+				g_00c36458[row][col] = (unsigned char)( (float)row * (float)(int)col * g_007b06e4 + g_007959c8 );
+		for ( row = 0; row < 0x40; row++ )
+			for ( col = 0; col < 0x100; col++ )
+				g_00c32458[row][col] = (unsigned char)( (float)row * (float)(int)col * g_007b06e4 + g_007959c8 );
 		g_00c38459 = 1;
 	}
 }

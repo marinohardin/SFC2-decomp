@@ -25,14 +25,14 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 
 
-// The parameter names are from the validate() texts. Not exact: the original stores the two
-// members before the vftable, as an initializer list does; the header declares them as padding,
-// which no initializer can name, so the body stores them after it.
+// The parameter names are from the validate() texts.
+
+
 // FUNCTION: STARFLEETOP 0x005f0baf
-nAsyncClientCharacterProcedures::tCharacterLoggedOn::tCharacterLoggedOn( tCharacterLogOnRelayC* pCharacterLogOnRelayC, void* pCharacterLogOnCtlrC )
+nAsyncClientCharacterProcedures::tCharacterLoggedOn::tCharacterLoggedOn( tCharacterLogOnRelayC* pCharacterLogOnRelayC, void* pCharacterLogOnCtlrC ) :
+	field_44( pCharacterLogOnCtlrC ),
+	field_48( pCharacterLogOnRelayC )
 {
-	*(void**)pad44 = pCharacterLogOnCtlrC;
-	*(tCharacterLogOnRelayC**)( pad44 + 4 ) = pCharacterLogOnRelayC;
 	validate( pCharacterLogOnCtlrC );
 	validate( pCharacterLogOnRelayC );
 	fn_00718f10( 2, new tMemberCallback<tCharacterLoggedOn,const nDataStore::tBuffer*>( this, fn_005f0c9a ) );

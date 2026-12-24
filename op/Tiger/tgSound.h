@@ -549,6 +549,7 @@ class tSoundPart : public tPart
 {
 public:
     tSoundPart() {}
+    void* scalar_deleting_destructor(unsigned char flags);
     // GenAbstractBinding(tSoundPart) written out: Test_tSoundPart has its own address in the exe.
     static tSoundPart *Search_tSoundPart( void )
     {
@@ -684,7 +685,7 @@ public:
     virtual double vfunction75();
     // HYPOTHESIS: slot 76 returns the global pan, which twStandardSoundChannel::mSetPan adds to the channel's.
     virtual long vfunction76();
-    // HYPOTHESIS: slot 77 returns the word at 0x50.
+    // HYPOTHESIS: slot 77 returns the global volume, the word at 0x54.
     virtual long vfunction77();
     virtual t3DListenerProfile* mGet3DListener();
     virtual tPoint3* mGet3DListener3DPosition(); virtual tPoint3* mGet3DListenerForwardDirection(); virtual tPoint3* mGet3DListenerUpDirection(); virtual tPoint3* mGet3DListenerVelocity();
@@ -741,6 +742,7 @@ class tgSoundPart : public tSoundPart
 {
 public:
     tgSoundPart();
+    void* scalar_deleting_destructor(unsigned char flags);
     virtual iTruth mIsReady();
     virtual void mActivate();
     virtual void mDeactivate();
@@ -758,6 +760,7 @@ public:
     virtual unsigned char mPlayAllChannels();
     virtual unsigned char mStopAndResetAllChannels();
     virtual unsigned char mStopAndClearAllChannels();
+    virtual unsigned char vfunction25();
     virtual unsigned char mSetFrequency(long channel, long frequency, unsigned char immediate);
     virtual unsigned char mSetPan(long channel, long pan, unsigned char immediate);
     virtual unsigned char mSetVolume(long channel, long volume, unsigned char immediate);
@@ -828,6 +831,8 @@ public:
     virtual unsigned char mAreWeFixedPan(long channel);
     virtual unsigned char mAreWeFixedVolume(long channel);
     virtual unsigned char mAreWeAGlobalSound(long channel);
+    virtual long vfunction76();
+    virtual long vfunction77();
     virtual t3DListenerProfile* mGet3DListener();
     virtual tPoint3* mGet3DListener3DPosition();
     virtual tPoint3* mGet3DListenerForwardDirection();

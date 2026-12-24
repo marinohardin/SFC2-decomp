@@ -33,6 +33,10 @@ public:
 
 	// FUNCTION: STARFLEETOP 0x0040b0d5
 	GenAbstractBinding( tStrManagerPart );
+
+	// HYPOTHESIS: 0x00435ba2, the destructor's thunk.
+	void fn_00435ba2();
+	void* scalar_deleting_destructor(unsigned char flags);
 };
 
 #endif	// tStrManagerPart_h

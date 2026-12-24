@@ -16,8 +16,8 @@
 #include <vector>
 
 // HYPOTHESIS: reads the response's list from the stream; cdecl by the two pops after the call
-// in 0x00553cfb. Its name and return type are not known.
-void fn_00554004( nDataStore::tInput& input, tAddItem& item );
+// in 0x00553cfb. Its name is not known; it returns the stream.
+nDataStore::tInput& fn_00554004( nDataStore::tInput& input, tAddItem& item );
 
 namespace nStoredProcedureArguments
 {
