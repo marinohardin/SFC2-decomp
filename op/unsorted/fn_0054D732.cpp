@@ -30,3 +30,19 @@ void fn_0054d837_use( std::vector< nDatabase::tDatabaseObjectUpdate >& v, unsign
 {
 	v.reserve( n );
 }
+
+// The library's vector::erase of a range for this element.
+// FUNCTION: STARFLEETOP 0x0054d8f7
+template<> std::vector< nDatabase::tDatabaseObjectUpdate >::iterator std::vector< nDatabase::tDatabaseObjectUpdate >::erase( iterator _F, iterator _L )
+{
+	iterator _S = copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return _F;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0054d8f7_use( std::vector< nDatabase::tDatabaseObjectUpdate >& v )
+{
+	v.erase( v.begin(), v.end() );
+}
