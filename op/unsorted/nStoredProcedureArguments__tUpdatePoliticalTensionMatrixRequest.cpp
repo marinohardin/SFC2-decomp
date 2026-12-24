@@ -11,3 +11,11 @@ using namespace nStoredProcedureArguments;
 tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixRequest()
 {
 }
+
+// HYPOTHESIS: the original's destructor is likely implicit and stores no vftable before the
+// member destructors; this explicit empty one adds that store.
+// FUNCTION: STARFLEETOP 0x0054e3de
+// FUNCTION: STARFLEETOP 0x0054e3fa
+tUpdatePoliticalTensionMatrixRequest::~tUpdatePoliticalTensionMatrixRequest()
+{
+}
