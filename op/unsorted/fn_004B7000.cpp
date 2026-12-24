@@ -78,9 +78,9 @@ void fn_004b70ac(fn_004b70ac_Surface *surface, int color, RECT *rect)
 extern tUniFont g_00919f60;
 
 // Measures a string in that font: zero origin, summed glyph widths, one line high.
+// A member that ignores this: slot 5 of tState_Tactical (0x004b66a8) loads ecx for the call.
 // FUNCTION: STARFLEETOP 0x004b7161
-// The original returns with ret 8: the function is __stdcall.
-void __stdcall fn_004b7161(const char *text, RECT *rect)
+void tState_Tactical::fn_004b7161(const char *text, RECT *rect)
 {
 	rect->top = 0;
 	rect->bottom = g_00919f60.mGetFontHeight(*text);

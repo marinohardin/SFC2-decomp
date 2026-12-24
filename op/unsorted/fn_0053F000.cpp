@@ -198,37 +198,37 @@ struct fn_0053f2a2_arg
 	long m_08;
 };
 
-// HYPOTHESIS: the owner of this getter is not known; the body returns the address of
-// a member at 0x58. The class, the member names and the member type are placeholders.
-class fn_0053f25c_owner
-{
-public:
-	std::vector< fn_0053f491_elem > *fn_0053f25c();
-	char fn_0053f260();
-	std::vector< fn_0054340c_owner > *fn_0053f264();
-	fn_0042b0fd_owner *fn_0053f268();
-	long fn_0053f26c();
-	long fn_0053f273();
-	long fn_0053f27a();
-	void fn_0053f2a2( const fn_0053f2a2_arg &arg );
-	void fn_0053f2b7( char value );
-	void fn_0053f2c1( const fn_0053f2a2_arg &arg );
-	void fn_0053f2d6( long value );
-	void fn_0053f2e3( long value );
-	void fn_0053f2f0( long value );
-	void fn_0053f2fd();
-	void fn_0053f30f();
+// The owner of the accessors below is declared in a shared header; empty lines keep the line numbers.
+#include "unsorted/fn_0053f25c_owner.h"
 
-	char m_00[0x58];
-	std::vector< fn_0053f491_elem > m_58;
-	char m_68;
-	char m_69[3];
-	std::vector< fn_0054340c_owner > m_6c;
-	fn_0042b0fd_owner m_7c;
-	long m_8c;
-	long m_90;
-	long m_94;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053f25c
 std::vector< fn_0053f491_elem > *fn_0053f25c_owner::fn_0053f25c()
@@ -360,33 +360,33 @@ void fn_0053f25c_owner::fn_0053f30f()
 //
 //
 
-// HYPOTHESIS: a vector-like class of bytes (first at 4, last at 8, end at 0xc); its layout
-// (an allocator, then first, last, end) is VC6's std::vector<char>, and the two members
-// below look like its clear (0x0053f461) and range erase (0x0053f5ad). Nothing in this unit
-// uses the class, so it is written as a class of its own. The names are placeholders.
-class fn_0053f5ad_owner
-{
-public:
-	void fn_0053f461();
-	char *fn_0053f5ad( char *first, char *last );
-	// MATCH-ONLY: the original read the last through an inlined accessor.
-	char *end()
-	{
-		return m_08;
-	}
-	// MATCH-ONLY: the original inlined a destroy loop over the old tail; for bytes it
-	// leaves only the dead store of the end into the argument slot.
-	void fn_0053f5ad_destroy( char *first, char *last )
-	{
-		for ( ; first != last; ++first )
-			m_00.destroy( first );
-	}
+// The vector-like class of bytes is declared in a shared header; empty lines keep the line numbers.
+#include "unsorted/fn_0053f5ad_owner.h"
 
-	std::allocator<char> m_00;
-	char *m_04;
-	char *m_08;
-	char *m_0c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: ecx passes through unchanged to the callee; hands its own first and last
 // to the range erase at 0x0053f5ad, like a clear.

@@ -10,6 +10,9 @@
 
 class tEntity;
 class fn_004b70ac_Surface;
+class tGLSurface;
+struct tagRECT;
+typedef struct tagRECT RECT;
 
 void __fastcall fn_004afa40( void *self );
 void __fastcall fn_004bc256( void *self );
@@ -66,6 +69,7 @@ class fn_00919f00_object
 {
 public:
 	void fn_004b6642();
+	void fn_004b64b4( tGLSurface *surface );
 };
 
 extern fn_00919f00_object g_00919f00;
@@ -188,6 +192,15 @@ public:
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004ada57();
+	// HYPOTHESIS: members, as slot 5 (0x004b66a8) loads this before calling them; the first
+	// argument is the surface that slot is given, the second one a setting it reads.
+	void fn_004b69d7(tGLSurface *surface);
+	void fn_004b723e(tGLSurface *surface);
+	void fn_004b7430(tGLSurface *surface);
+	void fn_004b8115(tGLSurface *surface, int param_2);
+	void fn_004b85f1(tGLSurface *surface);
+	void fn_004b94e3(tGLSurface *surface, int param_2);
+	void fn_004b7161(const char *text, RECT *rect);
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();

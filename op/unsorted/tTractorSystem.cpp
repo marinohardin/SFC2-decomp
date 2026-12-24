@@ -9,6 +9,8 @@
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
 extern double g_0090bef0;
+// HYPOTHESIS: a signed byte for each power setting, indexed by field_c4's value.
+extern char g_008428f4[];
 
 // FUNCTION: STARFLEETOP 0x004543e9
 float tTractorSystem::vfunction95()
@@ -21,6 +23,8 @@ float tTractorSystem::vfunction95()
     return result;
 }
 
+// HYPOTHESIS: only the scheduling before field_a0's first call differs: the original loads its
+// vftable before clearing field_128 and pushes the argument's slot after fld1.
 // FUNCTION: STARFLEETOP 0x00454403
 tTractorSystem::tTractorSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4)
 {
@@ -167,4 +171,71 @@ void tTractorSystem::fn_00454803(int param_1)
         }
     }
     field_138 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x00454c5c
+float tTractorSystem::vfunction76(float param_1, float param_2)
+{
+    float left = param_1;
+    float before = field_3c;
+    tEntityShip* ship = (tEntityShip *)vfunction33();
+    if (((tEntityShip *)vfunction33())->vfunction32() && field_138 == 0)
+    {
+        if (field_3c != 0.0f)
+            field_3c = 0.0f;
+    }
+    if (g_00967af4->vfunction4())
+    {
+        if (field_3c != 0.0f)
+            field_3c = 0.0f;
+        return param_1;
+    }
+    if (field_45)
+        left = param_1 - g_008428f4[field_c4.m18];
+    if (left < 0.0f)
+        vfunction63();
+    if (field_45)
+    {
+        if (g_008428f4[field_c4] >= field_3c)
+        {
+            field_3c += param_2 * 4.0;
+            float full = g_008428f4[field_c4];
+            if (field_3c > full)
+                field_3c = full;
+        }
+        else
+            field_3c = g_008428f4[field_c4];
+    }
+    else if (field_3c != 0.0f)
+        field_3c = 0.0f;
+
+    if (field_108 < field_e4)
+    {
+        field_108 = field_108 + param_2 * 4.0;
+        if (field_108 < field_e4)
+            field_108 = field_e4;
+    }
+    else if (field_108 > field_e4)
+    {
+        field_108 = field_108 - param_2 * 4.0;
+        if (field_108 > field_e4)
+            field_108 = field_e4;
+    }
+    float rest = left - field_108;
+    left = rest;
+    if (rest < 0.0f)
+    {
+        field_108 = field_108 - rest;
+        left = 0.0f;
+    }
+    fn_00454930();
+    field_84 = get_3c();
+    if (field_3c != before)
+    {
+        if (g_008428f4[field_c4.m18])
+            (&field_a0)->vfunction3(field_3c / g_008428f4[field_c4.m18]);
+        else
+            (&field_a0)->vfunction3(0.0f);
+    }
+    return left;
 }

@@ -21,24 +21,24 @@ struct fn_004584d9_Header
 // the header declares the argument and the call is written directly.
 typedef void (tObject_0092deb4::*tSlot38)(long a);
 
-// HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
-// its members are guesses, and the second one is not touched here. fn_004584ad compares the
-// first with 2 and closes and disposes of the third as a file.
-class fn_0045849e_Object
-{
-public:
-    fn_0045849e_Object();
-    void fn_004584ad();
-    int fn_004584d9(const char* a1, const char* a2, const char* a3, long a4);
-    int fn_0045860b();
-    void fn_00458648(unsigned long* size, char* buffer);
-    void fn_00458687(unsigned long* size, char* buffer);
-    int fn_004586b6();
-    ~fn_0045849e_Object();
-    long m00;
-    long m04;
-    tBasicFile* m08;
-};
+#include "unsorted/fn_0045849e_Object.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045849e
 fn_0045849e_Object::fn_0045849e_Object()

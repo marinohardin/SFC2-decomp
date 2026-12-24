@@ -4,16 +4,16 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tValueBase.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004c2264_owner
-{
-public:
-	void fn_004c2264(int a1, int a2);
+// The class is in unsorted/fn_004c2264_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_004c2264_owner.h"
 
-	char	pad00[0x20];
-	int	m_20;
-	int	m_24;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c2264
 void fn_004c2264_owner::fn_004c2264(int a1, int a2)
@@ -22,17 +22,17 @@ void fn_004c2264_owner::fn_004c2264(int a1, int a2)
 	m_24 = a2;
 }
 
-// HYPOTHESIS: the owner derives from tNotifier (0x006712c0 is called on it); the value at +0x28 is
-// set and then notified, the rest is unknown.
-class fn_004c2275_owner : public tNotifier
-{
-public:
-	void fn_004c2275(int a1);
-	void body_004c2288();
+// The class is in unsorted/fn_004c2275_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_004c2275_owner.h"
 
-	char	pad18[0x10];
-	int	m_28;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c2275
 void fn_004c2275_owner::fn_004c2275(int a1)
