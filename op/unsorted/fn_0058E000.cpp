@@ -75,17 +75,17 @@ public:
 	char pad00[0x68];
 };
 
-// HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;
-// its name is not recovered.
-class fn_0058e001_owner {
-public:
-	void fn_0058e001( tMemberCallback_tRepairShips** out );
-	void fn_0058e068( tMemberCallback_tUpdateStores** out );
-	void fn_0058e0cf( tMemberCallback_fn_00586842** out );
-	void fn_0058e136( tMemberCallback_tScrapShips** out );
-	unsigned char fn_0058e001_pad0[ 0xb8 ];
-	tOptex fAccess;
-};
+#include "unsorted/fn_0058e001_owner.h"
+// fn_0058e001_owner is in that header; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058e001
 void fn_0058e001_owner::fn_0058e001( tMemberCallback_tRepairShips** out )
