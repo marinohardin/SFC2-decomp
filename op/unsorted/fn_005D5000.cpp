@@ -4,7 +4,27 @@
 // Profile:   game-release (harness/units.json)
 
 #include <memory>
+#include "Common/Thread/Optex.h"
 #include "unsorted/tShip.h"
+
+// Inline in the SDK; Optex.h declares it only.
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave) {
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: class and member names are not recovered; the object is a tOptex with a member at
+// +0x64 whose address is taken under the lock.
+class fn_005d580b_owner : public tOptex
+{
+public:
+	int*		fn_005d580b();
+
+	char		pad0[0x64 - sizeof(tOptex)];
+	int			field_64;
+};
 
 // HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
 class fn_005d4ee3_class
@@ -25,6 +45,13 @@ fn_005d4ee3_class *fn_005d5643()
 	if ( g_00c38958.get() == 0 )
 		g_00c38958 = std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class );
 	return g_00c38958.get();
+}
+
+// FUNCTION: STARFLEETOP 0x005d580b
+int* fn_005d580b_owner::fn_005d580b()
+{
+	tGuard guard(this);
+	return &field_64;
 }
 
 // FUNCTION: STARFLEETOP 0x005d58e4
