@@ -53,8 +53,8 @@ public:
 	void fn_00527ba5(char index, float* start, float* end);
 	tShipFlightPath(const tShipFlightPath& other);
 	virtual void vfunction1();
-	long field_8;
-	long field_c;
+	float field_8;
+	float field_c;
 	long field_10;
 	long field_14;
 	long field_18;

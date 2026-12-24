@@ -30,6 +30,8 @@ public:
 class fn_0090bed4_Object {
 public:
 	void fn_00522681();
+	// HYPOTHESIS: 0x0052e3a5 calls it before it frees its script library.
+	void fn_00522d1f();
 	// HYPOTHESIS: forgets an entity; tEntity's destructor (0x0040ffc9) calls it when the
 	// entity's +0x64 is set.
 	void fn_005229b9(class tEntity *pEntity);

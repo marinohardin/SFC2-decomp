@@ -2,10 +2,14 @@
 // Functions: 0x0052e000 to 0x0052ecf4, 24 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <windows.h>
 #include <string>
 #include "Tiger/tstring.h"
 
 #include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_00529e49_owner.h"
+#include "unsorted/fn_0052db22_elem.h"
+#include "unsorted/fn_0090bed4_Object.h"
 
 
 
@@ -143,6 +147,90 @@ void fn_0052e144_Iterator::fn_0052e144()
 		if (ptr->right != node)
 			ptr = node;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0052e176
+fn_0052db22_elem & fn_0052db22_elem::fn_0052e176(const fn_0052db22_elem & other)
+{
+	m_00 = other.m_00;
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_0c = other.m_0c;
+	m_10 = other.m_10;
+	m_14 = other.m_14;
+	m_24 = other.m_24;
+	m_28 = other.m_28;
+	m_2c = other.m_2c;
+	m_2d = other.m_2d;
+	return *this;
+}
+
+// HYPOTHESIS: the object at +0x190 below; only its virtual destructor is used.
+class fn_0052e347_object
+{
+public:
+	virtual ~fn_0052e347_object();
+};
+
+extern int g_00c2f2e0;
+
+// HYPOTHESIS: the holder of a script library (its "ScriptEntry" result and module handle); the
+// name is unknown. 0x00531306 and 0x0052e64c appear to use the same object.
+class fn_0052e3a5_owner
+{
+public:
+	~fn_0052e3a5_owner();
+	void fn_0052e3a5();
+	int fn_0052e3e7(const char *aName);
+	void fn_00531350();
+
+	void *	m_00;
+	HMODULE	m_04;
+	tString	m_08;
+	tString	m_30;
+	char	m_58;
+	fn_00529e49_owner	m_5c;
+	char	m_18c;
+	fn_0052e347_object *	m_190;
+};
+
+// FUNCTION: STARFLEETOP 0x0052e347
+fn_0052e3a5_owner::~fn_0052e3a5_owner()
+{
+	fn_0052e3a5();
+	delete m_190;
+}
+
+// FUNCTION: STARFLEETOP 0x0052e3a5
+void fn_0052e3a5_owner::fn_0052e3a5()
+{
+	if (m_04) {
+		if (g_p0090bed4) {
+			g_p0090bed4->fn_00522d1f();
+		}
+		FreeLibrary(m_04);
+		m_04 = 0;
+		m_00 = 0;
+		g_00c2f2e0 = -1;
+		fn_00531350();
+	}
+	m_58 = 0;
+	m_18c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0052e3e7
+int fn_0052e3a5_owner::fn_0052e3e7(const char *aName)
+{
+	m_04 = LoadLibraryA(aName);
+	if (!m_04) {
+		return 1;
+	}
+	FARPROC entry = GetProcAddress(m_04, "ScriptEntry");
+	if (!entry) {
+		return 2;
+	}
+	m_00 = (void *)entry();
+	return 0;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
