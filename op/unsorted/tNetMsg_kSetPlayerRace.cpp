@@ -5,16 +5,16 @@
 
 #include "Source/network/NetMsgClass.h"
 
-// HYPOTHESIS: five 4-byte fields, from the map at 0x00843080; their types and names are not known.
-struct tNetMsg_kSetPlayerRace: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int field_0x4;
-	int field_0x8;
-	int field_0xc;
-	int field_0x10;
-	int field_0x14;
-};
+#include "unsorted/tNetMsg_kSetPlayerRace.h"
+// The class is in unsorted/tNetMsg_kSetPlayerRace.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00459a1e
 const tNetMsg::tMapItem *tNetMsg_kSetPlayerRace::mGetMap(void) const

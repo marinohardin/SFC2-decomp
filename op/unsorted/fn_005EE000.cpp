@@ -23,14 +23,14 @@ public:
 	void fn_0045bd12( const fn_0045bd12_owner* other );
 };
 
-// HYPOTHESIS: the class and name of the global at 0x00c2f468 are not known.
-class fn_00534f60_owner
-{
-public:
-	void fn_00534f60();
-};
+#include "unsorted/fn_00534f60_owner.h"
+// The class is in unsorted/fn_00534f60_owner.h; empty lines keep the line numbers.
 
-extern fn_00534f60_owner g_00c2f468;
+
+
+
+
+
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
 // to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.

@@ -42,7 +42,8 @@ public:
 	virtual void vfunction17();
 	virtual void vfunction18();
 	virtual void vfunction19();
-	virtual void vfunction20();
+	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
+	virtual void vfunction20(const tString &aText, int aIndex);
 	virtual void vfunction21();
 	virtual void vfunction22();
 	virtual void vfunction23();
@@ -93,7 +94,8 @@ public:
 	virtual void vfunction63();
 	virtual void vfunction64();
 	virtual void vfunction65();
-	virtual void vfunction66();
+	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
+	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
 	virtual int vfunction67();
 	virtual void vfunction68();
@@ -141,6 +143,11 @@ public:
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
+	virtual void vfunction110();
+	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
+	virtual void vfunction112();
+	virtual void vfunction113();
+	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.

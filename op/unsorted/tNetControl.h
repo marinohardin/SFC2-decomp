@@ -157,6 +157,7 @@ public:
 	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
+	void fn_00433f3e();	// 0x0046ed6a calls it with gNetControl in ecx and no arguments
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
 	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown

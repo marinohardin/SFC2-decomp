@@ -8,15 +8,15 @@
 #include <string.h>
 #include "unsorted/tMetaClientMapPanel.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004321ef_owner
-{
-public:
-	void fn_004321ef(char a1);
+#include "unsorted/fn_004321ef_owner.h"
+// The class is in unsorted/fn_004321ef_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x11];
-	char	m_11;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004321ef
 void fn_004321ef_owner::fn_004321ef(char a1)

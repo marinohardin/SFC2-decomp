@@ -69,7 +69,13 @@ public:
 	// HYPOTHESIS: handles the connection events; true when there is nothing left to wait for.
 	bool fn_004734c7();
 	void fn_00470e13();
+	void fn_004716c1();
+	void fn_004718a2();
+	void fn_00471be3();
+	void fn_00471e9f();
 	void fn_00471f15();
+	// HYPOTHESIS: takes a player's index, as 0x0046ed6a passes it.
+	void fn_00472b2b( int param_1 );
 	void fn_00472161();
 	void fn_0047328b();
 	void fn_0047339f();
