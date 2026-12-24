@@ -15,6 +15,7 @@ extern double g_0090bef0;
 class tAIESGOfficer : public tAIWeaponOfficer
 {
 public:
+	tAIESGOfficer(int aPowerParam, int aOfficerParam);
 	virtual void vfunction13(int *param_1, int param_2);
 	virtual float vfunction3_for_tPriorityPowerRequest(int *param_1, int param_2, float param_3);
 	// HYPOTHESIS: a member; returns a float that its callers discard.
@@ -26,6 +27,20 @@ public:
 	float field_0x418;              // +0x418
 	float field_0x41c;              // +0x41c
 };
+
+// FUNCTION: STARFLEETOP 0x00511bd0
+tAIESGOfficer::tAIESGOfficer(int aPowerParam, int aOfficerParam)
+	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 0x1e)
+{
+	int i;
+	for (i = 0; i < 4; i++)
+		field_0x408[i] = 0.0f;
+	for (i = 0; i < fNumEntries; i++)
+	{
+		if (fEntries[i].fWeapon)
+			fEntries[i].fWeapon->vfunction153(1);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0051208a
 // HYPOTHESIS: the meaning; the name is the analysis's slot number. Passes the amount at 0x400
