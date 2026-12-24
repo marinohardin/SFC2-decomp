@@ -40,6 +40,9 @@ namespace nStoredProcedureArguments
 		tMetaMapHexUpdateRequest();
 		// HYPOTHESIS: the constructor (0x0054d106) takes the address the response goes to.
 		tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		// HYPOTHESIS: 0x0054d16c also stores an update made from the object passed. The bytes show
+		// only that it converts to a tDatabaseObject at offset 0; it may be declared as a tMetaMapHex.
+		tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tDatabaseObject& object );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

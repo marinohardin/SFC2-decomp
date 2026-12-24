@@ -6,6 +6,7 @@
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexUpdateRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_0054d279_owner.h"
 
 using namespace nStoredProcedureArguments;
 
@@ -26,6 +27,20 @@ tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress>
 	: tRequestWithResponse( replyAddress, param_2 )
 {
 }
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0054d16c
+tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tDatabaseObject& object )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+	nDatabase::tDatabaseObjectUpdate update( object );
+	// MATCH-ONLY: push_back, called as the claim of its body (0x0054d279) declares it.
+	((fn_0054d279_owner*)&m_18)->fn_0054d279( (int)&update );
+}
+
+};
 
 // FUNCTION: STARFLEETOP 0x0054d206
 void tMetaMapHexUpdateRequest::StreamIn( nDataStore::tInput& input )
