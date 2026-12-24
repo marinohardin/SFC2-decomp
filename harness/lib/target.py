@@ -206,6 +206,15 @@ def _source_path(exe, address, want, limit=260):
     return got.endswith(b'\\' + name.split(b'\\')[-1]) and len(got) > len(name)
 
 
+PROVEN = 'proven second name'
+
+
+def _proven(index, name):
+    """The addresses where `name` is a second name of a shared body with a checked proof
+    (harness/lib/secondnames.py)."""
+    return getattr(index, 'proven', {}).get(name, ())
+
+
 def _check(name, sym, sec, off, s_exe, fn_address, index, seen):
     if sym.section == -1:  # IMAGE_SYM_ABSOLUTE, e.g. __except_list (fs:[0])
         if s_exe == sym.value:
@@ -224,10 +233,14 @@ def _check(name, sym, sec, off, s_exe, fn_address, index, seen):
             # claimed in the source with exactly this symbol (funcs.add_claims); a symbol with
             # no known address stays on the path below, where it was already not a mismatch
             return 'ok', 'claimed address'
+        if s_exe in _proven(index, name):
+            return 'ok', PROVEN
         return 'mismatch', 'known at ' + ', '.join(f'0x{a:08x}' for a in sorted(known))
     if name in seen and seen[name] != s_exe:
         return 'mismatch', f'used for 0x{seen[name]:08x} earlier in this function'
     seen[name] = s_exe
+    if s_exe in _proven(index, name):
+        return 'ok', PROVEN
     others = index.names_at.get(s_exe)
     if others and not _local_name(name):
         return 'mismatch', 'the exe address is known as ' + ', '.join(sorted(others))

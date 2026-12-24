@@ -28,8 +28,8 @@ import threading
 import sys
 import time
 
-from . import (cache, clean, coff, deleting, funcs, matched, objclash, paths, source, symtab,
-               target, twoclasses)
+from . import (cache, clean, coff, deleting, funcs, matched, objclash, paths, secondnames,
+               source, symtab, target, twoclasses)
 
 EXIT_OK, EXIT_REGRESSION, EXIT_FAILED = 0, 1, 2
 DIFF_ROWS = 12
@@ -62,6 +62,7 @@ class Report:
         self.standins = []
         self.table_breaks = []   # report_table_breaks
         self.claimed_credits = []   # claimed_credits
+        self.proven_credits = []    # proven_credits
         self.exe_copies = None   # report_exe_copies: (unit, symbol) of every copy unlike the original
         self.objects = {}      # unit (as in a result's `unit`) -> its object file, for step 8
         self.reused = 0        # units whose scores a --reuse run took from the unit-results cache
@@ -309,12 +310,17 @@ def claim_credits(index, names=None):
     """Text of the source claims that count as a symbol's address (funcs.add_claims,
     `index.claimed`), for the symbols in `names` (all when None): '' when there are none. The
     only thing score_function reads that other units decide: target._check accepts a
-    relocation to a claimed address ('claimed address') and refuses it otherwise ('known at'),
+    relocation to a claimed address ('claimed address') or to a proven second name
+    (`index.proven`, secondnames.py) and refuses it otherwise ('known at'),
     and a claim is credited from another unit's annotation and its symbol-table row. So it is
     part of the score key and of the unit-results key."""
     claimed = getattr(index, 'claimed', None) or {}
     picked = sorted((n, sorted(a)) for n, a in claimed.items()
                     if a and (names is None or n in names))
+    proven = sorted((n, sorted(a)) for n, a in (getattr(index, 'proven', None) or {}).items()
+                    if a and (names is None or n in names))
+    if proven:
+        return json.dumps({'claimed': picked, 'proven': proven})
     return json.dumps(picked) if picked else ''
 
 
@@ -719,6 +725,8 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     funcs.add_folded(index, symtab.load_folded())
     if by_unit:
         exe = check_exe(rep)
+        if not add_second_names(rep, index, exe):
+            return rep
 
     def build_and_score(job):
         # One unit: compile it and score its functions, into a report of its own so units can
@@ -829,6 +837,7 @@ def run(ids, check_all=False, behavioural=False, record=False, now=None, base=No
     report_table_breaks(rep, claimed_symbols(rep.results, data, symtab.load_claims()), table,
                         check_all, {f'0x{a:08x}' for a in claimed_addrs}, index,
                         load_reloc_baseline(RELOC_BASELINE))
+    report_proven_credits(rep, index, check_all)
     if check_all:
         report_claimed_credits(rep, index)
         report_renamed_exact(rep)
@@ -1418,6 +1427,7 @@ def report_line_notes(rep, check_all, own):
 TABLE_EVIDENCE = ('mangled', 'add', 'callers')
 TABLE_BREAKS_FILE = 'table_breaks.tsv'
 CLAIMED_CREDITS_FILE = 'claimed_credits.tsv'
+PROVEN_CREDITS_FILE = 'second_name_credits.tsv'
 
 
 def claimed_credits(results, index):
@@ -1447,6 +1457,49 @@ def report_claimed_credits(rep, index):
     for sym, addr, known, n in rep.claimed_credits:
         rep.add('INFO', f'claimed address credited: {sym} at {addr} (known at {known or "nowhere"}); '
                 f'{n} relocations use it')
+
+
+def add_second_names(rep, index, exe):
+    """Credit the second names of shared bodies whose proof holds in the original
+    (harness/second_names.tsv, secondnames.py). A row without a written proof, or whose evidence
+    does not hold, fails the run before anything is scored: False."""
+    try:
+        rows = secondnames.load(paths.SECOND_NAMES)
+        errors = secondnames.credit(index, rows, exe, symtab.load_vftables(),
+                                    paths.SYMBOL_TSVS) if rows else []
+    except secondnames.SecondNameError as e:
+        errors = [str(e)]
+    for e in errors:
+        rep.add('ERROR', e)
+    rep.failed = rep.failed or bool(errors)
+    return not errors
+
+
+def proven_credits(results, index):
+    """[(symbol, address, relocations that use it, proof)] of every credited second name, sorted
+    by address; the count is 0 for a name no call uses."""
+    used = {}
+    for res in results:
+        for r in res.get('relocs') or []:
+            if r['detail'] == target.PROVEN:
+                key = (r['symbol'], int(r['exe_address'], 16))
+                used[key] = used.get(key, 0) + 1
+    return sorted(((sym, f'0x{a:08x}', used.get((sym, a), 0), proof)
+                   for sym, addrs in (getattr(index, 'proven', None) or {}).items()
+                   for a, proof in addrs.items()), key=lambda t: (t[1], t[0]))
+
+
+def report_proven_credits(rep, index, whole_tree):
+    """One INFO line, with its proof, per second name a call used; in a whole-tree run a WARN for
+    a listed name that no call uses."""
+    rep.proven_credits = proven_credits(rep.results, index)
+    for sym, addr, n, proof in rep.proven_credits:
+        if n:
+            rep.add('INFO', f'second name credited: {sym} at {addr}; {n} relocations use it; '
+                    f'proof: {proof}')
+        elif whole_tree:
+            rep.add('WARN', f'second name {sym} at {addr} is used by no call; remove its row from '
+                    f'{os.path.basename(paths.SECOND_NAMES)}')
 
 
 def table_targets(rows, claims):
@@ -1733,6 +1786,9 @@ def main(argv=None):
         with open(os.path.join(paths.BUILD, CLAIMED_CREDITS_FILE), 'w') as f:
             f.write('symbol\taddress\tknown\trelocations\n')
             f.writelines('\t'.join(map(str, row)) + '\n' for row in rep.claimed_credits)
+        with open(os.path.join(paths.BUILD, PROVEN_CREDITS_FILE), 'w') as f:
+            f.write('symbol\taddress\trelocations\tproof\n')
+            f.writelines('\t'.join(map(str, row)) + '\n' for row in rep.proven_credits)
         with open(os.path.join(paths.BUILD, TABLE_BREAKS_FILE), 'w') as f:
             f.write(reloc_baseline_text(rep.table_breaks, classes=True))
         symtab.write_identity(paths.BUILD, paths.SRC_ROOT, tree=built_tree,

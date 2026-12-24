@@ -66,3 +66,11 @@ class FakeIndex:
 
     def extent(self, address):
         return None, self.next_start(address)
+
+
+@pytest.fixture(autouse=True)
+def no_second_names(monkeypatch, tmp_path):
+    """The committed second names are proven against the original exe, which most tests replace;
+    a test that wants a list sets its own."""
+    from harness.lib import paths
+    monkeypatch.setattr(paths, 'SECOND_NAMES', str(tmp_path / 'no_second_names.tsv'))

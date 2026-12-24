@@ -1,0 +1,7 @@
+# Second names of shared bodies: identical functions the original's linker put at one address, called
+# under a name the evidence does not have there. A row is credited only with a written proof and
+# only while its evidence holds in the original (harness/lib/secondnames.py checks both on every
+# run). README.md, "Second names of shared bodies", says what a row needs. The owner approves rows.
+address	symbol	evidence	where	proof
+0x006c9980	??1tOSVersion@@AAE@XZ	sdk-library	StarFleetOP_2552_sdklib_fuzzy.tsv	An empty body (one ret). tOSVersion::Instance (0x006f53f0) calls it at 0x006f546f with ecx = the tOSVersion pointer it replaces, then passes the same pointer to operator delete (0x0072eec0), the code of `delete` for a class with a non-virtual destructor; the SDK library's own ~tOSVersion is this body.
+0x006dfe40	?_Destroy@?$vector@KV?$allocator@K@std@@@std@@IAEXPAK0@Z	sdk-library	StarFleetOP_2552_sdklib_fuzzy.tsv	The body is ret 8: destroying a range of plain integers does nothing. tSession::~tSession (0x0068ff60) calls it at 0x006900cc on a vector's begin and end, then frees that memory, the code of ~vector; 0x00690a60 fills the same vector through the unsigned long _Ucopy, _Ufill and size, which match at their own addresses.

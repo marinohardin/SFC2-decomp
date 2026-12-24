@@ -100,7 +100,8 @@ silences the harness's checks for that name, so `fold` prints the function's siz
 compared the bodies the names stand for. The reason is printed, not stored. The seed keeps folded
 rows in both modes; the harness (`symtab.load_folded`, `funcs.add_folded`) classes a call through
 any name of such an address `folded`. Folded names are not evidence for scoring: no relocation
-is verified or refused because of them.
+is verified or refused because of them. A call through a second name is credited only by a proven
+row of `harness/second_names.tsv` (`harness/README.md`, "Second names of shared bodies").
 
 ## The data symbols: `STARFLEETOP.data.tsv`
 
