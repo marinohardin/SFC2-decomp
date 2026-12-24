@@ -23,7 +23,9 @@ void fn_004d3331( const char *name );
 void fn_004d3340( const char *name );
 long fn_004d338b( long arg1 );
 void fn_004d35ac( tValueBase *value, const char *name );
+tValueBase *fn_004d35bf( const char *name, bool del );
 void fn_004d35e3( const char *name, const char *group, int n );
+void fn_004d35fa( const char *name );
 
 extern const char *g_00847e98;	// "shipHull"
 // HYPOTHESIS: the control names the state registers, and the names its value objects bind to, one
@@ -166,3 +168,46 @@ void tState_Multiplayer::fn_004718a2()
 }
 
 }	// namespace tState_Namespace_Multiplayer
+
+// FUNCTION: STARFLEETOP 0x00471a9a
+void fn_00471a9a()
+{
+	int i;
+	for ( i = 0; i < 76; i++ )
+		fn_004d35fa( g_00847ea0[ i ].group );
+	for ( i = 0; i < 6; i++ )
+	{
+		fn_004d35bf( g_00848488[ i ], false );
+		fn_004d35bf( g_00848410[ i ], false );
+		fn_004d35bf( g_00848428[ i ], false );
+		fn_004d35bf( g_00848440[ i ], false );
+		fn_004d35bf( g_00848470[ i ], false );
+		fn_004d35bf( g_00848458[ i ], false );
+	}
+
+	fn_004d35bf( "ChatText", false );
+	fn_004d35bf( "MultiplayerHelp", false );
+	fn_004d35bf( "CurrentCredit", false );
+	fn_004d35bf( "CurrentBPV", false );
+	fn_004d35bf( "SessionTime", false );
+	fn_004d35bf( "SessionName", false );
+	fn_004d35bf( "Scenario", false );
+	fn_004d35bf( "NumOfMaxPlayers", false );
+	fn_004d35bf( "GameSpeed", false );
+
+	for ( unsigned int n = 1; n <= 6; n++ )
+	{
+		char type[ 20 ];
+		sprintf( type, "FleetType%d", n );
+		fn_004d35bf( type, false );
+		char name[ 20 ];
+		sprintf( name, "FleetName%d", n );
+		fn_004d35bf( name, false );
+	}
+	for ( i = 1; i <= 6; i++ )
+	{
+		char name[ 20 ];
+		sprintf( name, "MaxBPV%d", i );
+		fn_004d35bf( name, false );
+	}
+}

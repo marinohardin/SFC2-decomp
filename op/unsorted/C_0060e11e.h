@@ -18,6 +18,9 @@ public:
     int m_44;
     char m_48[0x88 - 0x48];
     int m_88;
+    char m_8c[4];
+    // HYPOTHESIS: an array of 0x2c-byte entries; 0x004747b7 takes the address of one by index.
+    char (*m_90)[0x2c];
 };
 
 #endif // C_0060e11e_h

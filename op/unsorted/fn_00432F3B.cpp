@@ -20,11 +20,11 @@ extern fn_0060f640_str g_008f5b2c;
 
 
 
-class fn_00432f3b_owner
-{
-public:
-	fn_0060f640_str &fn_00432f3b(const char *a1, const char *a2);
-};
+// The class is in unsorted/fn_00432f3b_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00432f3b_owner.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00432f3b
 fn_0060f640_str &fn_00432f3b_owner::fn_00432f3b(const char *a1, const char *a2)
