@@ -205,17 +205,17 @@ int fn_005e907e_owner::fn_005e96ee(int a1, int a2)
 
 // HYPOTHESIS: the library's tree constructor (compare, multi flag, allocator); the key and value
 // types are unknown. 0x005d6e96 is its initializer.
-class fn_005e9771_object
-{
-public:
-	fn_005e9771_object(const char& parg, char marg, const char& al);
-	void fn_005d6e96();
+#include "unsorted/fn_005e9771_object.h"
 
-	char	m_0;
-	char	m_1;
-	char	pad02[0xa];
-	char	m_c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e9771
 fn_005e9771_object::fn_005e9771_object(const char& parg, char marg, const char& al)

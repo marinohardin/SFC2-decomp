@@ -888,11 +888,11 @@ void tState_GameConnections::fn_00469636()
 // FUNCTION: STARFLEETOP 0x004696c0
 tState_GameConnections g_0090d7a0;
 
-// Unclaimed: the implicit destructor (0x004696e0) and its scalar deleting destructor (0x00469900),
-// which VC6 emits with no source line to claim (see the class).
-// The empty comment lines here keep the unit's line numbers as they were when a destructor was
-// written out (a claim is paired with the function that starts on the line below it).
-//
+// The implicit destructor; its scalar deleting destructor (0x00469900) is unclaimed, as there is
+// no destructor definition to stack it on. The empty lines keep the line numbers.
+// FUNCTION: STARFLEETOP 0x004696e0 ??1tState_GameConnections@tState_Namespace_GameConnections@@UAE@XZ
+
+
 
 // FUNCTION: STARFLEETOP 0x0046981c
 tState_GameConnections::tState_GameConnections()

@@ -531,8 +531,7 @@ std::map< int32, float >& tMetaMapHex::fn_0053a2fc()
 {
 	// HYPOTHESIS: m_48 is the map tBattles looks up; its declared stand-in type differs from the
 	// std::map the header returns, so the reference is converted here.
-	m_bc.Enter();
-	m_bc.Leave();
+	tOptex::tGuard guard( &m_bc );
 	return ( std::map< int32, float >& )m_48;
 }
 
@@ -757,27 +756,6 @@ fn_0053a73a_map& fn_0053a73a_map::operator=( const fn_0053a73a_map& other )
 // HYPOTHESIS: the out-of-line element copy construction 0x0042c9c5 (the library's _Construct).
 void fn_0042c9c5( tHexPoint* dst, const tHexPoint& src );
 
-// MATCH-ONLY: the library's copy constructor of std::vector< tHexPoint > (0x14-byte elements).
-// The original is the template in the library header; it is written out here as the instance's
-// explicit specialization so that it has source lines here.
-// FUNCTION: STARFLEETOP 0x0053a7d1
-template<>
-std::vector< tHexPoint >::vector( const std::vector< tHexPoint >& x )
-	: allocator( x.allocator )
-{
-	int count = ( x._First != 0 ? x._Last - x._First : 0 );
-	if( count < 0 )
-		count = 0;
-	_First = (tHexPoint*)operator new( count * sizeof( tHexPoint ) );
-	tHexPoint* last = x._Last;
-	tHexPoint* src = x._First;
-	tHexPoint* dst = _First;
-	for( ; src != last; ++src, ++dst )
-		fn_0042c9c5( dst, *src );
-	_Last = dst;
-	_End = dst;
-}
-
 // MATCH-ONLY: the library's uninitialized_copy and _Destroy, inlined by the original; their
 // parameters become the locals the loops keep.
 inline tHexPoint* fn_0053a83f_copy( tHexPoint* first, tHexPoint* last, tHexPoint* dst )
@@ -791,6 +769,19 @@ inline void fn_0053a83f_destroy( tHexPoint* first, tHexPoint* last )
 {
 	for( ; first != last; ++first )
 		first->~tHexPoint();
+}
+
+// MATCH-ONLY: the library's copy constructor of std::vector< tHexPoint > (0x14-byte elements).
+// The original is the template in the library header; it is written out here as the instance's
+// explicit specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x0053a7d1
+template<>
+std::vector< tHexPoint >::vector( const std::vector< tHexPoint >& x )
+	: allocator( x.allocator )
+{
+	_First = allocator.allocate( x.size(), (void *)0 );
+	_Last = fn_0053a83f_copy( x._First, x._Last, _First );
+	_End = _Last;
 }
 
 // MATCH-ONLY: the library's reserve for the same vector, written out as the copy constructor

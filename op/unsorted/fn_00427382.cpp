@@ -537,20 +537,20 @@ void tObject_0042772f::fn_00427883( int *aPos, unsigned int aCount, const int& a
 // tPlayingTeamInfo is declared in unsorted/tPlayingTeamInfo.h.
 #include "unsorted/tPlayingTeamInfo.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the library's destructor of the vector of tPlayingTeamInfo, written out as the one
+// at 0x004277ae is, so that it has source lines here. tPlayingTeamInfo.h declares it.
+// FUNCTION: STARFLEETOP 0x0042784e
+template<>
+std::vector< tPlayingTeamInfo >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth(0)
+void fn_0042784e_use( std::vector< tPlayingTeamInfo >* v ) { delete v; }
+#pragma inline_depth()
 
 
 

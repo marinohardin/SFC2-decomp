@@ -36,7 +36,11 @@ public:
 	// bodies at 0x005469a4, 0x00546b40 and 0x00546a0c
 	tNewsStory();
 	tNewsStory( const tNewsStory& other );
+// MATCH-ONLY: the original's destructor (0x00546a0c) is the implicit one; its own unit leaves
+// the declaration out so that the compiler makes it.
+#if !defined( TNEWSSTORY_IMPLICIT_DESTRUCTOR )
 	virtual ~tNewsStory();
+#endif
 
 	virtual	void StreamIn( nDataStore::tInput& input );
 

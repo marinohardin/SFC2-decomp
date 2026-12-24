@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/nStoredProcedureArguments__tBidRequest__tBidResponse.h"
 
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x0055601c ??1tBidResponse@tBidRequest@nStoredProcedureArguments@@UAE@XZ
+
 // The assignment is tAuctionItem's implicit one (0x005560f7), emitted here.
 // FUNCTION: STARFLEETOP 0x00556063
 nStoredProcedureArguments::tBidRequest::tBidResponse::tBidResponse( int32 param_1, const tAuctionItem* item, nDatabase::tID id, int32 param_4, int32 param_5 )

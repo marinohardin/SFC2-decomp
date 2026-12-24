@@ -167,6 +167,19 @@ tClassAllocator<tNotify>::tClassAllocator()
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tNotify ), this );
 }
 
+// MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x00547a6b
+template<>
+tAllocatedClass* tClassAllocator<tNotify>::mAllocate()
+{
+	tNotify* pClass = new tNotify();
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
+}
+
 // HYPOTHESIS: the original's is probably the compiler's own copy constructor, which sets the
 // vtables after copying the word at +0x84. That needs the word declared as a member, and so a
 // 0x30-byte tUniqueName; until then it is copied in the body.

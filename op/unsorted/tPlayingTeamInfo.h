@@ -40,4 +40,8 @@ public:
 	bool				field_0x54;
 };
 
+// Written out in unsorted/fn_00427382.cpp (0x0042784e).
+template<>
+std::vector< tPlayingTeamInfo >::~vector();
+
 #endif

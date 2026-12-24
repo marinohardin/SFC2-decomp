@@ -6,12 +6,19 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/fn_00571b81_vector.h"
 #include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+
+// HYPOTHESIS: the reader for the vector at +0x2c (0x005565e9, cdecl).
+nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& value );
 
 // MATCH-ONLY: calls the vector's copy constructor by the name its body is claimed under.
 inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
 {
 	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
 }
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x005568db ??1tGetAuctionShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0055691f
 nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3 )
@@ -23,4 +30,11 @@ nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsRequest( tSm
 nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, float param_4, const fn_005717f7_vector& param_5 )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_2c( (const fn_00571b81_vector&)param_5 )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00556a76
+void nStoredProcedureArguments::tGetAuctionShipsRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	fn_005565e9( input >> field_18 >> field_28, field_2c );
 }

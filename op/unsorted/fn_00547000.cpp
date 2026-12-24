@@ -67,7 +67,7 @@ tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate()
 
 	return pClass;
 }
-
+template<> tAllocatedClass* tClassAllocator<tNotify>::mAllocate();
 // HYPOTHESIS: the SDK's allocator idiom for the notify class; the global sits at 0x00c384e0
 // and its constructor is 0x00547a2f.
 // FUNCTION: STARFLEETOP 0x0054759a

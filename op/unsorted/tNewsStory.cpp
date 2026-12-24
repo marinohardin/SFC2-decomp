@@ -16,6 +16,7 @@
 
 #include <sstream>
 
+#define TNEWSSTORY_IMPLICIT_DESTRUCTOR
 #include "unsorted/tNewsStory.h"
 #include "unsorted/fn_00573a8a_Object.h"
 
@@ -36,6 +37,17 @@ inline nDataStore::tInput& nDataStore::tInput::operator>>( int8s& value )
 
 	return *this;
 }
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
+#pragma inline_depth(0)
+void fn_00546a0c_use( tNewsStory* story )
+{
+	story->tNewsStory::~tNewsStory();
+}
+#pragma inline_depth()
+
+// The destructor is implicit.
+// FUNCTION: STARFLEETOP 0x00546a0c ??1tNewsStory@@UAE@XZ
 
 // Older versions of the record are converted: version 0 holds the three levels as longs, and
 // versions 1 and 3 hold one text, which version 3 stores for both languages.
