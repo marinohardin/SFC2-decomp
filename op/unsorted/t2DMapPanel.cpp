@@ -3,6 +3,7 @@
 
 #include "unsorted/tArea3Panel.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/t2DMapControl.h"
 
 // HYPOTHESIS: the type; t2DMapControl's destructor clears it, so it is likely the map control.
 extern int g_00916f74;
@@ -38,4 +39,29 @@ t2DMapPanel::t2DMapPanel()
 // FUNCTION: STARFLEETOP 0x0048ddcf
 inline t2DMapPanel::~t2DMapPanel()
 {
+}
+
+// Two events step m_10 up or down by one; the map control takes it and its own count is read back.
+// FUNCTION: STARFLEETOP 0x0048ddeb
+void t2DMapPanel::vfunction3(int *param_1)
+{
+	switch (*param_1)
+	{
+	case 0x1006f:
+		if (g_00916f74)
+		{
+			m_10 += 1.0f;
+			((t2DMapControl *) g_00916f74)->fn_004ceb50((int) m_10);
+			m_10 = (float) ((t2DMapControl *) g_00916f74)->field_14c;
+		}
+		break;
+	case 0x1006e:
+		if (g_00916f74)
+		{
+			m_10 -= 1.0f;
+			((t2DMapControl *) g_00916f74)->fn_004ceb50((int) m_10);
+			m_10 = (float) ((t2DMapControl *) g_00916f74)->field_14c;
+		}
+		break;
+	}
 }
