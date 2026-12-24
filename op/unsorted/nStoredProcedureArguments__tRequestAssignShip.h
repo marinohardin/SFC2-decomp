@@ -14,6 +14,8 @@ namespace nStoredProcedureArguments { class tRequestAssignShip : public nSwitch:
 	{
 	public:
 		tRequestAssignShip();
+		// HYPOTHESIS: the meaning of the arguments after the reply address is not recovered.
+		tRequestAssignShip( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, int32u param_4, int32u param_5, int32u param_6, bool param_7 );
 		virtual ~tRequestAssignShip();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

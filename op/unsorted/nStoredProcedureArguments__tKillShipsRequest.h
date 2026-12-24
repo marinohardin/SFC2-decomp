@@ -39,6 +39,8 @@ namespace nStoredProcedureArguments
 		};
 
 		tKillShipsRequest();
+		// HYPOTHESIS: the second argument's meaning is not recovered.
+		tKillShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, const std::vector<nDatabase::tID>& param_4 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
