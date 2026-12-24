@@ -67,7 +67,7 @@ C_0052a2b5 *C_0060e11e::fn_0052a2b5(int team)
 }
 
 #include "unsorted/fn_0052a2d3_elem.h"
-
+#include "unsorted/fn_00424ea9_map.h"
 
 
 
@@ -194,7 +194,7 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_00424ea9_map *)this )->fn_0060ac82( ( (fn_00424ea9_map::iterator &)_F )++ );
 		return ( _F );
 	}
 	else

@@ -24,7 +24,7 @@ std::vector< tObject_0053d20b >::vector( const std::vector< tObject_0053d20b >& 
 #pragma inline_depth(0)
 void fn_00551857_use( const std::vector< tObject_0053d20b >& v )
 {
-	std::vector< tObject_0053d20b > copy( v );
+	new std::vector< tObject_0053d20b >( v );
 }
 #pragma inline_depth()
 

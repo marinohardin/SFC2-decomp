@@ -9,7 +9,7 @@
 #include "unsorted/fn_004832b3_elem.h"
 
 #include "unsorted/fn_00450ae5_Object.h"
-
+#include "unsorted/fn_004d1fcf_owner.h"
 
 
 
@@ -34,7 +34,7 @@ template<> fn_00450b29_Tree::iterator fn_00450b29_Tree::erase( iterator _F, iter
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			( (fn_004d1fcf_owner *)this )->fn_004d1d6f( ( (fn_004d1fcf_owner::iterator &)_F )++ );
 		return ( _F );
 	}
 	else
