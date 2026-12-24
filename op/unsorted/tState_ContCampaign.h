@@ -28,6 +28,7 @@ public:
 	void fn_0047a4f5();
 	// HYPOTHESIS: members of this class too, by their place and the member they follow.
 	void fn_0047a506();
+	void fn_00479ef6( const std::string &aText );
 	void fn_0047a6de();
 	// HYPOTHESIS: members of this class too; vfunction3 calls each on its own `this`.
 	void fn_00479da0();

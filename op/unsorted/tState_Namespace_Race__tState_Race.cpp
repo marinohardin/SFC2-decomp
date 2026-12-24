@@ -12,6 +12,7 @@
 #include "unsorted/fn_0047da06_slots.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/s_00844ed0_entry.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0090b730.h"
@@ -27,6 +28,9 @@ extern const char g_0083e65c[];
 extern const char g_0083e658[];
 extern const char g_00849a00[];
 extern const char g_008499f8[];
+
+// HYPOTHESIS: the names of the state's controls.
+extern s_00844ed0_entry g_0084994c[7];
 
 extern char g_0096ecf8[];
 char __fastcall fn_00529741(char *data);
@@ -76,6 +80,16 @@ public:
 char *tState_Namespace_Race::tState_Race::vfunction13()
 {
 	return g_0084999c;
+}
+
+// FUNCTION: STARFLEETOP 0x00479525
+void tState_Namespace_Race::tState_Race::fn_00479525()
+{
+	for (int i = 0; i < 7; i++)
+		fn_004d35fa(g_0084994c[i].name);
+	delete fn_004d35bf("VersionString", false);
+	fn_004d35bf("RaceLogo", false);
+	fn_004d35bf("RacePortrait", false);
 }
 
 // FUNCTION: STARFLEETOP 0x00479574

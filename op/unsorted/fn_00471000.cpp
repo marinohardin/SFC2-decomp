@@ -22,6 +22,8 @@ void fn_004d3306( long arg1 );
 void fn_004d3331( const char *name );
 void fn_004d3340( const char *name );
 long fn_004d338b( long arg1 );
+void fn_004d34c5( int id, bool enable );
+void fn_004d34e8( long name, long group, char enable );
 void fn_004d35ac( tValueBase *value, const char *name );
 tValueBase *fn_004d35bf( const char *name, bool del );
 void fn_004d35e3( const char *name, const char *group, int n );
@@ -37,6 +39,11 @@ extern const char *g_00848440[ 6 ];
 extern const char *g_00848458[ 6 ];
 extern const char *g_00848470[ 6 ];
 extern const char *g_00848488[ 6 ];
+// HYPOTHESIS: each player's control number, and the names of three controls for each.
+extern long g_008484a0[ 6 ];
+extern const char *g_008485a8[ 6 ];
+extern const char *g_008485c0[ 6 ];
+extern const char *g_008485d8[ 6 ];
 
 namespace tState_Namespace_Multiplayer
 {
@@ -211,3 +218,23 @@ void fn_00471a9a()
 		fn_004d35bf( name, false );
 	}
 }
+
+namespace tState_Namespace_Multiplayer
+{
+
+// FUNCTION: STARFLEETOP 0x00471e9f
+void tState_Multiplayer::fn_00471e9f()
+{
+	for ( int i = 0; i < 6; i++ )
+	{
+		fn_004d34c5( g_008484a0[ i ], true );
+		if ( field_11 && i < field_2208 && !( field_2200 & 4 ) )
+			fn_004d34e8( (long)g_008485a8[ i ], field_0c, 0 );
+		else
+			fn_004d34e8( (long)g_008485a8[ i ], field_0c, 1 );
+		fn_004d34e8( (long)g_008485c0[ i ], field_0c, 1 );
+		fn_004d34e8( (long)g_008485d8[ i ], field_0c, 1 );
+	}
+}
+
+}	// namespace tState_Namespace_Multiplayer

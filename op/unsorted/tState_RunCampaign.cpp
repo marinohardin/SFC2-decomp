@@ -5,12 +5,14 @@
 #include "unsorted/tApplication.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
+#include "unsorted/s_00844ed0_entry.h"
 
 class tMatchedMission;
 tMatchedMission *fn_005edc3b();
 bool fn_0046a62d(char *name);
 char fn_0046a713();
 void fn_0052ea02();
+void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a step number; vfunction3 acts on 1 and 3 and reads no messages while it is set.
 extern int g_00913234;
@@ -39,6 +41,32 @@ void* __stdcall fn_00479c5a()
 char *tState_RunCampaign::vfunction13()
 {
 	return "RunCampaign";
+}
+
+// HYPOTHESIS: the names of the state's controls, and of the value objects bound to them. The first
+// loop's bound reaches into the second table.
+extern s_00844ed0_entry g_00849a54[ 11 ];
+extern const char *g_00849aa8[ 10 ];
+
+// FUNCTION: STARFLEETOP 0x00479d45
+void fn_00479d45()
+{
+	int i;
+	for ( i = 0; i < 11; i++ )
+		fn_004d35fa( g_00849a54[ i ].name );
+	for ( i = 0; i < 10; i++ )
+		delete fn_004d35bf( g_00849aa8[ i ], false );
+	fn_004d35bf( "BriefingTextScene", false );
+	fn_004d3306( (long)"MapIcons" );
+}
+
+// HYPOTHESIS: a member of this class, by the members it uses; adds text to the briefing shown.
+// FUNCTION: STARFLEETOP 0x00479ef6
+void tState_RunCampaign::fn_00479ef6( const std::string &aText )
+{
+	field_11e4 += aText;
+	tString text( field_11e4.c_str() );
+	field_11a4 = text;
 }
 
 // FUNCTION: STARFLEETOP 0x0047a4f5
