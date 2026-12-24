@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/SmartPtr.h"
+#include "unsorted/tLanguageTag.h"
 
 // MATCH-ONLY: <new> declares operator delete as not throwing, so the destructors store no state
 // before they destroy fOptex.
@@ -139,8 +141,9 @@ void fn_emit_0072c080( fn_0072c080_wrapper* wrapper )
 	wrapper->~fn_0072c080_wrapper();
 }
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420. Its type and size are not
-// known; the symbol table gives that _Destroy, 0x007212e0 and 0x0072a7e0 one and the same name.
+// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420: 4 bytes, of unknown type,
+// with its destructor at 0x00722c10. The symbol table gives that _Destroy the name of 0x0072a7e0,
+// whose elements have another destructor (0x00729470), so 0x0072c2d0 waits for its correction.
 class fn_0072c2d0_elem
 {
 public:
@@ -159,14 +162,12 @@ public:
 	int f00;
 };
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072a7e0; its type and size are not
-// known.
-class fn_0072c6f0_elem
+// The vector whose _Destroy is 0x0072a7e0, which destroys 4-byte elements with 0x00729470, the
+// destructor of tSmartPtr<tLanguageTag>.
+// MATCH-ONLY: a class of its own that adds nothing to the vector, because fn_00721000.cpp defines
+// the destructor of the wrapper of the plain vector (0x00721a80).
+class fn_0072c6f0_vector : public std::vector< tSmartPtr< tLanguageTag > >
 {
-public:
-	~fn_0072c6f0_elem();
-
-	int f00;
 };
 
 typedef tSingleAccessWrapper< std::vector< fn_0072c2d0_elem > > fn_0072c2d0_wrapper;
@@ -174,7 +175,14 @@ typedef tSingleAccessWrapper< std::vector< fn_0072c2d0_elem > > fn_0072c2d0_wrap
 // symbol table knows the folded _Destroy (0x006dfe40) under.
 typedef tSingleAccessWrapper< std::vector< int16u > > fn_0072c450_wrapper;
 typedef tSingleAccessWrapper< std::vector< fn_0072c5a0_elem > > fn_0072c5a0_wrapper;
-typedef tSingleAccessWrapper< std::vector< fn_0072c6f0_elem > > fn_0072c6f0_wrapper;
+typedef tSingleAccessWrapper< fn_0072c6f0_vector > fn_0072c6f0_wrapper;
+
+// FUNCTION: STARFLEETOP 0x0072c420
+template<> void std::vector< fn_0072c2d0_elem >::_Destroy( fn_0072c2d0_elem* _F, fn_0072c2d0_elem* _L )
+{
+	for( ; _F != _L; ++_F )
+		allocator.destroy( _F );
+}
 
 // MATCH-ONLY: the destructors are written as specializations so that each claim has a line of its
 // own.
@@ -197,7 +205,7 @@ template<> tSingleAccessWrapper< std::vector< fn_0072c5a0_elem > >::~tSingleAcce
 }
 
 // FUNCTION: STARFLEETOP 0x0072c6f0
-template<> tSingleAccessWrapper< std::vector< fn_0072c6f0_elem > >::~tSingleAccessWrapper()
+template<> tSingleAccessWrapper< fn_0072c6f0_vector >::~tSingleAccessWrapper()
 {
 	Delete();
 }
