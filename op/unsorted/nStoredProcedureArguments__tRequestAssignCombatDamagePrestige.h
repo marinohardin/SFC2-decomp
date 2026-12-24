@@ -19,6 +19,8 @@ namespace nStoredProcedureArguments { class tRequestAssignCombatDamagePrestige :
 		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
 		// not recovered.
 		tRequestAssignCombatDamagePrestige();
+		// HYPOTHESIS: the meaning of the ID that 0x0054e92c copies is not recovered.
+		tRequestAssignCombatDamagePrestige( const nDatabase::tID& param_1 );
 		virtual ~tRequestAssignCombatDamagePrestige();
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;

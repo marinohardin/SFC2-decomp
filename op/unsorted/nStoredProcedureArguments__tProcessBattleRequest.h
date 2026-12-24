@@ -24,12 +24,18 @@ namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwit
 	protected:
 		// HYPOTHESIS: a map position, from the tHexPoint destroyed at +0x18.
 		tHexPoint field_18;
+		// HYPOTHESIS: the meaning of these four is not recovered. The stream functions
+		// (0x0054e7f4, 0x0054e84a) move three dwords and a byte read as a bool.
+		long field_2c;
+		long field_30;
+		long field_34;
+		bool field_38;
 	};
 
 }
 
-// HYPOTHESIS: 0x2c, the end of the last member; no allocation confirms it.
-typedef char nStoredProcedureArguments_tProcessBattleRequest_size_is_0x2c[ sizeof( nStoredProcedureArguments::tProcessBattleRequest ) == 0x2c ? 1 : -1 ];
+// HYPOTHESIS: 0x3c, the end of the last member; no allocation confirms it.
+typedef char nStoredProcedureArguments_tProcessBattleRequest_size_is_0x3c[ sizeof( nStoredProcedureArguments::tProcessBattleRequest ) == 0x3c ? 1 : -1 ];
 
 // Vftable 0x007b3888. The callbacks 0x0059d9a9 and 0x005aeb78 build one on the stack inline and
 // destroy it through the base's destructor. The stream functions are shared with the response of

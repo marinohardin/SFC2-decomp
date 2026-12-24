@@ -3,8 +3,24 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
+
+// FUNCTION: STARFLEETOP 0x0054d9f9
+void nStoredProcedureArguments::tMetaMapHexTerrainRequest::vfunction3( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> *(int32u*)&field_1c >> *(int32u*)&field_18 >> field_20;
+}
+
+// FUNCTION: STARFLEETOP 0x0054da2d
+void nStoredProcedureArguments::tMetaMapHexTerrainRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << (int32u)field_1c << (int32u)field_18 << field_20;
+}
 
 // FUNCTION: STARFLEETOP 0x0054da5f
 nStoredProcedureArguments::tMetaMapHexTerrainRequest::tMetaMapHexTerrainRequest()

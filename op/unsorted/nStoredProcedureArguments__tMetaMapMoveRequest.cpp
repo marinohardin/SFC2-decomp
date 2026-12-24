@@ -3,6 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
 
 namespace nStoredProcedureArguments
@@ -19,6 +21,20 @@ tMetaMapMoveRequest::tMetaMapMoveRequest()
 // FUNCTION: STARFLEETOP 0x0054df4f
 tMetaMapMoveRequest::~tMetaMapMoveRequest()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0054e023
+void tMetaMapMoveRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	output << field_18 << field_28 << (int32u)field_3c;
+}
+
+// FUNCTION: STARFLEETOP 0x0054e058
+void tMetaMapMoveRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	input >> field_18 >> field_28 >> *(int32u*)&field_3c;
 }
 
 }

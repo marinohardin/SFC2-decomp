@@ -27,7 +27,7 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;
-		int8u field_70[0x20];
+		int8u field_70[0x10];
 		tMetaMapHex field_90;
 		fn_005b0a98_object field_160;
 		// HYPOTHESIS: these bytes may be the end of the object above.
