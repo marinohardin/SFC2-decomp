@@ -117,10 +117,7 @@ public:
     virtual float vfunction87();
 };
 
-// HYPOTHESIS: 0x0044a833 is called with `this` still in ecx and no arguments; the symbol table
-// gives it no class, so it is declared free.
-void fn_0044a833();
-
+class fn_004572d6_Object;
 class tSFCStream;
 
 // Defined in unsorted/fn_0040D63F.cpp.
@@ -274,6 +271,10 @@ public:
     void fn_00449c3a( tSFCStream& buf, int param_2 );
     // 0x0044acb5: as tShipSystemsFighter::fn_004447ce, on m78c and m7b0.
     float fn_0044acb5( float param_1, float param_2 );
+    // 0x0044a756 and 0x0044a833 read m6ac through ecx, so they are members. HYPOTHESIS: each plays
+    // a sound for the player's ship, chosen by the ship's kind (+0x86c).
+    void fn_0044a756();
+    void fn_0044a833();
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
@@ -371,7 +372,7 @@ public:
     int m958;
     int m95c;
     int m960;
-    int m964;
+    fn_004572d6_Object* m964;
     tShipSystemManager m968;
     tTacticalStoresManager m984;
     int m9a0;

@@ -6,33 +6,33 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tEntityShip.h"
 
-// HYPOTHESIS: the class of 0x004572d6 is not known (no vtable); it returns this, so it is
-// written as a constructor. Member types follow the widths of its stores.
-class fn_004572d6_Object
-{
-public:
-	fn_004572d6_Object();
+// The class is in unsorted/fn_004572d6_Object.h; empty lines keep the line numbers.
+#include "unsorted/fn_004572d6_Object.h"
 
-	long field_0;
-	bool field_4;
-	bool field_5;
-	long field_8[5];
-	long field_1c;
-	bool field_20;
-	bool field_21;
-	bool field_22;
-	bool field_23;
-	bool field_24;
-	bool field_25;
-	long field_28;
-	long field_2c;
-	long field_30;
-	char field_34[11];
-	char field_3f[11];
-	long field_4c;
-	long field_50;
-	long field_54;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004572d6
 fn_004572d6_Object::fn_004572d6_Object()
