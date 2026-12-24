@@ -44,13 +44,13 @@ int fn_0053bc56_owner::fn_0053bc56(int a1)
 struct fn_00572ac3_elem;
 void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src );
 
-// The class of the assignment 0x0045beac, declared in full where that is defined
-// (unsorted/tNetMsg_kTeamScriptDescription.cpp).
-class fn_0045beac_object
-{
-public:
-	fn_0045beac_object& operator=( const fn_0045beac_object& other );
-};
+#include "unsorted/fn_0045beac_object.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: the element of the vector above: 0x20 bytes with a virtual destructor first in its
 // vtable, as the insert below strides and destroys; its real type is not known.

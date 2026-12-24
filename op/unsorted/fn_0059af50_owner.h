@@ -9,67 +9,13 @@
 #include "Common/Thread/Optex.h"
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/nAsyncCharacterProcedures__tAwardMedal.h"
-
-// Names from the exe's RTTI. Local declarations: only the constructor each method calls and the
-// size it allocates. The classes' members are declared with their destructors, in their own units.
-namespace nAsyncCharacterProcedures
-{
-	class tMoveToNearestBase : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tMoveToNearestBase();
-
-		unsigned char field_44[ 0x74 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-
-	class tGetFleetData : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetFleetData();
-
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-
-	class tGetCharacterPosition : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetCharacterPosition();
-
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-
-	class tGetCharacterShipIDs : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetCharacterShipIDs();
-
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-
-	class tGetCharacterPrestige : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetCharacterPrestige();
-
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-
-	class tGetCharacterOpenBidShipIDs : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetCharacterOpenBidShipIDs();
-
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-
-	class tGetCharacterRank : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetCharacterRank();
-
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
-}
+#include "unsorted/nAsyncCharacterProcedures__tMoveToNearestBase.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetFleetData.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetCharacterPosition.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetCharacterShipIDs.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetCharacterPrestige.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetCharacterOpenBidShipIDs.h"
+#include "unsorted/nAsyncCharacterProcedures__tGetCharacterRank.h"
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
 // out-of-line copy (0x00429a18); the header cannot define it while that unit does.

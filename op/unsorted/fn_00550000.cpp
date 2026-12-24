@@ -54,13 +54,13 @@ int fn_00550344_owner::fn_00550344(int a1)
 	return fn_005503ac(m_8, 1, a1);
 }
 
-// The class of the assignment 0x005505f1, declared in full where that is defined
-// (unsorted/fn_005505F1.cpp).
-class fn_005505f1_Record
-{
-public:
-	fn_005505f1_Record& fn_005505f1( const fn_005505f1_Record* other );
-};
+#include "unsorted/fn_005505f1_Record.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: the element of the vector above: 0x20 bytes with a virtual destructor first in its
 // vtable, as the insert below strides and destroys; its real type is not known. It is likely

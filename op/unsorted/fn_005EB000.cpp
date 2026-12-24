@@ -14,13 +14,13 @@ struct fn_005eb4a0_elem
 // HYPOTHESIS: the library's _Construct(_P, _V) for this element.
 void fn_005eb6d6(fn_005eb4a0_elem *_P, const fn_005eb4a0_elem &_V);
 
-// HYPOTHESIS: 0x005e1cfb is the element's assignment operator; declared as
-// unsorted/fn_005E1CFB.cpp declares it.
-class fn_005e1cfb_owner
-{
-public:
-	fn_005e1cfb_owner * fn_005e1cfb(int a1);
-};
+// HYPOTHESIS: 0x005e1cfb is the element's assignment operator.
+#include "unsorted/fn_005e1cfb_owner.h"
+
+
+
+
+
 
 // HYPOTHESIS: the owner is an STL vector of these elements (first/last/end at
 // +4/+8/+0xc, m_8 being last); 0x005eb438 is its push_back.

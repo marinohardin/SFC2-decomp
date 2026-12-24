@@ -79,21 +79,21 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 		_Last += _M; }
 }
 
-// The callees that the unit of 0x0054cacb claims, declared as it declares them.
-class fn_0054cb8b_owner
-{
-public:
-	int fn_0054cb8b(int a1);
-};
-// HYPOTHESIS: the element as unsorted/fn_0054CACB.cpp declares it; the vector needs its size.
-class fn_0054cacb_elem
-{
-public:
-	fn_0054cacb_elem( const fn_0054cacb_elem& other );
-	virtual ~fn_0054cacb_elem();
+// The callees that the unit of 0x0054cacb claims.
+#include "unsorted/fn_0054cb8b_owner.h"
 
-	char	pad04[0x28];
-};
+
+
+
+#include "unsorted/fn_0054cacb_elem.h"
+
+
+
+
+
+
+
+
 template<> void std::vector< fn_0054cacb_elem >::reserve( size_type _N );
 
 // The vector's erase is only declared, so that it is called.
