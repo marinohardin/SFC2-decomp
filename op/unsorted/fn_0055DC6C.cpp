@@ -24,10 +24,7 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 
 typedef std::map<unsigned long, unsigned long>::_Imp fn_0055dca2_tree;
 
-// HYPOTHESIS: the comparison is a type of its own, so that this tree is another instantiation than
-// the string tree of unsorted/fn_005FB000.cpp, whose erase is another body of the exe.
-struct fn_0055dd78_less : public std::less<std::string> {};
-typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> > fn_0055dd78_tree;
+#include "unsorted/fn_005fb14e_tree.h"
 template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
 // The tree's _Erase; empty lines keep the line numbers.
