@@ -11,6 +11,8 @@ class tObject_005da4a0
 {
 public:
 	bool fn_005da4a0();
+	// HYPOTHESIS: ends the object before 0x005d64f4 frees it.
+	void fn_005da3d9();
 };
 
 #endif	// tObject_005da4a0_h

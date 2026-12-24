@@ -23,11 +23,17 @@ namespace WONAPI { template< class T > class SmartPtr
 			m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
 		{
 		}
+		// HYPOTHESIS: a copy takes its own reference, as 0x005d6f55's by-value argument does.
+		SmartPtr( const SmartPtr& other ) :
+			m_value( other.m_value ?
+				( ::InterlockedIncrement( reinterpret_cast< LONG* >( other.m_value ) + 1 ), other.m_value ) : 0 )
+		{
+		}
 		T* get() const { return m_value; }
 		~SmartPtr()
 		{
 			if( m_value )
-				m_value->fn_0046de63();
+				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
 		}
 
 	private:

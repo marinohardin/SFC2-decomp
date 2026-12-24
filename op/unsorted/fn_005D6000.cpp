@@ -26,6 +26,8 @@ public:
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/Thread.h"
+#include "unsorted/WONAPI__SocketOp.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0045e63a_record.h"
 #include "unsorted/fn_005d70c1_element.h"
@@ -35,6 +37,7 @@ public:
 #include "unsorted/fn_005d4ee3_class.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tObject_005da4a0.h"
+#include "unsorted/fn_005d6a72_list.h"
 
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
@@ -91,12 +94,10 @@ public:
 };
 
 // HYPOTHESIS: a status several threads read; 0x005d6ef7 stores a new value in it.
-class fn_005d6ef7_object
+class fn_005d6ef7_object : public tInterlockedType< long >
 {
 public:
-	void fn_005d6ef7( long value );
-
-	char m_00[0x20];
+	long fn_005d6ef7( long value );
 };
 
 // HYPOTHESIS: the library's vector of the campaign records; 0x005d6bd4 inserts one before a position.
@@ -126,6 +127,7 @@ public:
 	void fn_005d60f0();
 	void fn_005d6353( const std::string& param_1 );
 	void fn_005d64f4();
+	void fn_005d5870();
 	void fn_005d6999( int );
 
 	char m_pad[0x4c - sizeof( tOptex )];
@@ -140,6 +142,23 @@ public:
 	char m_166[0x1a];
 	tObject_005da4a0* m_180;
 };
+
+// HYPOTHESIS: ends and frees the object at +0x180, after 0x005d5870; the name is not known.
+// FUNCTION: STARFLEETOP 0x005d64f4
+void fn_005d6617_owner::fn_005d64f4()
+{
+	tGuard guard( this );
+	fn_005d5870();
+	tObject_005da4a0*& object = m_180;
+	tObject_005da4a0* value = object;
+	if( value )
+	{
+		value->fn_005da3d9();
+		operator delete( value );
+	}
+	object = 0;
+	guard.Leave();
+}
 
 // HYPOTHESIS: the directory's answer: reads the campaign each listed server published, keeps it with
 // the server's address and time, and sorts the list. The symbol table's name for it, tBuffer's
@@ -186,6 +205,35 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 		m_64.fn_005d6ef7( request->m_30 );
 	}
 	guard.Leave();
+}
+
+// HYPOTHESIS: two calls of 0x006e5790 that differ in its flag; neither class nor result is known.
+class fn_006e5790_result
+{
+public:
+	~fn_006e5790_result();
+
+	char m_00[4];
+};
+
+class fn_005d6967_object
+{
+public:
+	fn_006e5790_result fn_006e5790( int flag );
+	fn_006e5790_result fn_005d6967();
+	fn_006e5790_result fn_005d6980();
+};
+
+// FUNCTION: STARFLEETOP 0x005d6967
+fn_006e5790_result fn_005d6967_object::fn_005d6967()
+{
+	return fn_006e5790( 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005d6980
+fn_006e5790_result fn_005d6967_object::fn_005d6980()
+{
+	return fn_006e5790( 1 );
 }
 
 // HYPOTHESIS: the text at 0x008743a8, passed to 0x005d6353 as a string.
@@ -250,6 +298,19 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// Defined in unsorted/fn_0045092A.cpp (0x00450bff).
+template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );
+
+// The library's list destructor over the layout of std::list<int>.
+// FUNCTION: STARFLEETOP 0x005d6a72
+fn_005d6a72_list::~fn_005d6a72_list()
+{
+	std::list<int>* list = (std::list<int>*)this;
+	list->erase( list->begin(), list->end() );
+	operator delete( (void*)m04 );
+	m04 = 0, m08 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x005d6a9d
 fn_005d6b60_tree::~fn_005d6b60_tree()
@@ -454,7 +515,8 @@ template class tInterlockedScalar< WONAPI::WONStatus >;
 
 // Names from the exe's RTTI; the members are not recovered.
 class tWONInterSwitchConnection;
-namespace WONAPI { class AsyncOp; template< class T > class SmartPtr; }
+// HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
+class tWonLogon {};
 
 namespace WONAPI { class RefCount
 	{
@@ -465,12 +527,18 @@ namespace WONAPI { class RefCount
 }
 
 // HYPOTHESIS: the callback adds nothing its destructor must end; its base is RefCount.
-template< class tObject, class tArgument >
+template< class tnObject, class tnArgument >
 class tWONMemberCallback : public WONAPI::RefCount
 {
 public:
 	tWONMemberCallback() {}
 	~tWONMemberCallback();
+	void fn_005d6f55( tnArgument argument );
+
+	// HYPOTHESIS: the reference count of RefCount, the object, and the member called on it.
+	long m_count;
+	tnObject* m_object;
+	void (tnObject::*m_method)( tnArgument );
 };
 
 // MATCH-ONLY: as above, for the callback's deleting destructor.
@@ -486,6 +554,22 @@ template class tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< 
 // FUNCTION: STARFLEETOP 0x005d6ef4
 void tEntity::vfunction22(unsigned aIndex, void *aRecord)
 {
+}
+
+// HYPOTHESIS: the status's setter under its guard, over the SDK's tInterlockedType::SetVal; the
+// name is not known.
+// FUNCTION: STARFLEETOP 0x005d6ef7
+long fn_005d6ef7_object::fn_005d6ef7( long value )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+	return SetVal( value );
+}
+
+// HYPOTHESIS: the callback's call of its member; the name is not known.
+// FUNCTION: STARFLEETOP 0x005d6f55
+template<> void tWONMemberCallback< tWonLogon, WONAPI::SmartPtr< WONAPI::AsyncOp > >::fn_005d6f55( WONAPI::SmartPtr< WONAPI::AsyncOp > argument )
+{
+	( m_object->*m_method )( argument );
 }
 
 // HYPOTHESIS: a string class laid out as the library's basic_string (pointer at +4, length at +8),
