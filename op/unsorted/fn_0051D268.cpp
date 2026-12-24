@@ -13,6 +13,7 @@ typedef fn_0051cb7d_element* (*fn_0051d497_plain)( fn_0051cb7d_element*, fn_0051
 typedef fn_0051bfdc_Record* (*fn_0051d497_call)( fn_0051bfdc_Record*, fn_0051bfdc_Record*, fn_0051bfdc_Record, greater<fn_0051bfdc_Record> );
 
 template<> fn_0051cb7d_element* _Unguarded_partition( fn_0051cb7d_element* _F, fn_0051cb7d_element* _L, fn_0051cb7d_element _Piv );
+template<> fn_0051bfdc_Record _Median( fn_0051bfdc_Record _X, fn_0051bfdc_Record _Y, fn_0051bfdc_Record _Z, greater<fn_0051bfdc_Record> _P );
 
 // FUNCTION: STARFLEETOP 0x0051d268
 template<> void _Sort( fn_0051bfdc_Record* _F, fn_0051bfdc_Record* _L, greater<fn_0051bfdc_Record> _P, fn_0051bfdc_Record* )
@@ -49,6 +50,17 @@ template<> void _Insertion_sort_1( fn_0051cb7d_element* _F, fn_0051cb7d_element*
 				*_F = _V;
 			}
 		}
+}
+
+// The library's _Median (<algorithm>), which 0x0051d268 calls.
+// MATCH-ONLY: written as a specialization, as 0x0051d268.
+// FUNCTION: STARFLEETOP 0x0051d416
+template<> fn_0051bfdc_Record _Median( fn_0051bfdc_Record _X, fn_0051bfdc_Record _Y, fn_0051bfdc_Record _Z, greater<fn_0051bfdc_Record> _P )
+{
+	if (_P(_X, _Y))
+		return (_P(_Y, _Z) ? _Y : _P(_X, _Z) ? _Z : _X);
+	else
+		return (_P(_X, _Z) ? _X : _P(_Y, _Z) ? _Z : _Y);
 }
 
 // HYPOTHESIS: the library's partition (<algorithm>, std::sort's helper) over the same elements.

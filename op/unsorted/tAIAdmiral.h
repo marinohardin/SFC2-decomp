@@ -29,6 +29,10 @@ struct fn_0051bfdc_Record
 	int field_194;
 	int field_198;
 	float field_19c;
+
+	// HYPOTHESIS: the class has a constructor: the library's _Median (0x0051d416) copies its result
+	// as VC6 does only for a class with one. What it sets is not known.
+	fn_0051bfdc_Record() {}
 };
 
 // HYPOTHESIS: the order the records are sorted in, highest score first.
