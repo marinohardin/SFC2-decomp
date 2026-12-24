@@ -92,8 +92,9 @@ template<> fn_005a1a83_tree::_Tree( const std::less<long>& _Parg, bool _Marg, co
 	_Init();
 }
 
-// MATCH-ONLY: the range erase calls the increment specialized below.
+// MATCH-ONLY: the range erase calls the increment and the single-element erase specialized below.
 template<> void fn_005a1a83_tree::iterator::_Inc();
+template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _P );
 
 // MATCH-ONLY: the library's range erase, written as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x005a1ae9
@@ -127,6 +128,132 @@ template<> void fn_005a1a83_tree::iterator::_Inc()
 		if ( _Right( _Ptr ) != _P )
 			_Ptr = _P;
 	}
+}
+
+// MATCH-ONLY: the library's single-element erase, written as a specialization so the copy's body
+// sits here. 0x00556fd0 and 0x00558526 are the rotations.
+// FUNCTION: STARFLEETOP 0x005a1c30
+template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _P )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		for ( ; _X != _Root() && _Color( _X ) == _Black; _X = _Parent( _X ) )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					continue;
+				}
+				else if ( _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _Left( _W ) ) = _Black;
+					_Color( _W ) = _Red;
+					_Rrotate( _W );
+					_W = _Right( _Parent( _X ) );
+				}
+				_Color( _W ) = _Color( _Parent( _X ) );
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Right( _W ) ) = _Black;
+				_Lrotate( _Parent( _X ) );
+				break;
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					continue;
+				}
+				else if ( _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _Right( _W ) ) = _Black;
+					_Color( _W ) = _Red;
+					_Lrotate( _W );
+					_W = _Left( _Parent( _X ) );
+				}
+				_Color( _W ) = _Color( _Parent( _X ) );
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Left( _W ) ) = _Black;
+				_Rrotate( _Parent( _X ) );
+				break;
+			}
+		_Color( _X ) = _Black;
+	}
+	_Destval( &_Value( _Y ) );
+	_Freenode( _Y );
+	--_Size;
+	return ( _P );
 }
 
 // FUNCTION: STARFLEETOP 0x005a1f12

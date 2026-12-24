@@ -27,6 +27,9 @@ public:
 		node*	left;
 		node*	parent;
 		node*	right;
+		fn_00558621_Pair	value;
+		char	color;	// 0 red, 1 black
+		char	isnil;
 	};
 
 	class iterator : public fn_00558569_Iterator
@@ -39,6 +42,22 @@ public:
 
 	iterator erase( iterator first, iterator last );
 	iterator fn_0055820c( iterator where );
+	// The left and the right rotation.
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
+
+	static node* _Min( node* p )
+	{
+		while( !p->left->isnil )
+			p = p->left;
+		return p;
+	}
+	static node* _Max( node* p )
+	{
+		while( !p->right->isnil )
+			p = p->right;
+		return p;
+	}
 
 	char	m_00[4];
 	node*	m_head;
@@ -65,6 +84,131 @@ fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator las
 		m_head->right = m_head;
 		return iterator( m_head->left );
 	}
+}
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x005a1c30, for another value.
+// FUNCTION: STARFLEETOP 0x0055820c
+fn_00558136_tree::iterator fn_00558136_tree::fn_0055820c( iterator where )
+{
+	node* x;
+	node* y = (node*)( where++ ).ptr;
+	node* z = y;
+	if( y->left == m_nil )
+		x = y->right;
+	else if( y->right == m_nil )
+		x = y->left;
+	else
+		y = _Min( y->right ), x = y->right;
+	if( y != z )
+	{
+		z->left->parent = y;
+		y->left = z->left;
+		if( y == z->right )
+			x->parent = y;
+		else
+		{
+			x->parent = y->parent;
+			y->parent->left = x;
+			y->right = z->right;
+			z->right->parent = y;
+		}
+		if( m_head->parent == z )
+			m_head->parent = y;
+		else if( z->parent->left == z )
+			z->parent->left = y;
+		else
+			z->parent->right = y;
+		y->parent = z->parent;
+		std::swap( y->color, z->color );
+		y = z;
+	}
+	else
+	{
+		x->parent = y->parent;
+		if( m_head->parent == z )
+			m_head->parent = x;
+		else if( z->parent->left == z )
+			z->parent->left = x;
+		else
+			z->parent->right = x;
+		if( m_head->left != z )
+			;
+		else if( z->right == m_nil )
+			m_head->left = z->parent;
+		else
+			m_head->left = _Min( x );
+		if( m_head->right != z )
+			;
+		else if( z->left == m_nil )
+			m_head->right = z->parent;
+		else
+			m_head->right = _Max( x );
+	}
+	if( y->color == 1 )
+	{
+		for( ; x != m_head->parent && x->color == 1; x = x->parent )
+			if( x == x->parent->left )
+			{
+				node* w = x->parent->right;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00556fd0( x->parent );
+					w = x->parent->right;
+				}
+				if( w->left->color == 1 && w->right->color == 1 )
+				{
+					w->color = 0;
+					continue;
+				}
+				else if( w->right->color == 1 )
+				{
+					w->left->color = 1;
+					w->color = 0;
+					fn_00558526( w );
+					w = x->parent->right;
+				}
+				w->color = x->parent->color;
+				x->parent->color = 1;
+				w->right->color = 1;
+				fn_00556fd0( x->parent );
+				break;
+			}
+			else
+			{
+				node* w = x->parent->left;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00558526( x->parent );
+					w = x->parent->left;
+				}
+				if( w->right->color == 1 && w->left->color == 1 )
+				{
+					w->color = 0;
+					continue;
+				}
+				else if( w->left->color == 1 )
+				{
+					w->right->color = 1;
+					w->color = 0;
+					fn_00556fd0( w );
+					w = x->parent->left;
+				}
+				w->color = x->parent->color;
+				x->parent->color = 1;
+				w->left->color = 1;
+				fn_00558526( x->parent );
+				break;
+			}
+		x->color = 1;
+	}
+	y->value.~fn_00558621_Pair();
+	::operator delete( y );
+	--m_size;
+	return where;
 }
 
 // HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
