@@ -38,30 +38,30 @@
 //
 //
 
-const int32 kMinBPV = 0;
-const int32 kMaxBPV = 32767;
+#include "unsorted/tShipStrength.h"
+// The class is in unsorted/tShipStrength.h; empty lines keep the line numbers.
 
-class tShipStrength : public nDataStore::tStreamable
-{
-public:
-	tShipStrength( void );
-	tShipStrength( eClassTypes minClass, eClassTypes maxClass, int32 minBPV, int32 maxBPV );
-	tShipStrength( const tShipStrength& other );
 
-	// HYPOTHESIS: name, return type and class of 0x00535877 are not recovered.
-	void fn_00535877( tShipStrength strength );
 
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
 
-	eClassTypes fMinClass;
-	eClassTypes fMaxClass;
-	int32 fMinBPV;
-	int32 fMaxBPV;
-	float fMinRatio;
-	float fMaxRatio;
-	bool fRelativeToPrimaryTeam;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005357b0
 tShipStrength::tShipStrength( void )
