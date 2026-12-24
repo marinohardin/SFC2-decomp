@@ -54,7 +54,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0042a165	tClientCharacter::vfunction3	unsorted/tClientCharacter.cpp	structural	0.000	345	0	
 0x0042cfd9	FUN_0042cfd9	unsorted/fn_0042C000.cpp	structural	33.067	68	0	
 0x0042fef9	FUN_0042fef9	unsorted/t3DVisual_Model.cpp	structural	96.429	8	0	
-0x00434195	tNetMsg_Header::~tNetMsg_Header	Source/network/netcon.cpp	structural	70.690	17	0	
 0x00434fbe	tPagingMechanism::scalar_deleting_destructor	unsorted/tPagingMechanism.cpp	structural	85.833	4	0	
 0x0043577d	tgSoundPart::vfunction123	unsorted/tgSoundPart.cpp	structural	70.000	1	0	
 0x004363b3	tSafeArray<tClassTrackingInfo>::scalar_deleting_destructor	unsorted/fn_00436000.cpp	structural	85.833	4	0	
@@ -99,7 +98,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00480016	tState_Skirmish::vfunction4	unsorted/tState_Skirmish.cpp	structural	74.108	32	0	
 0x004800f2	tState_Skirmish::vfunction22	unsorted/tState_Skirmish.cpp	structural	5.366	80	0	
 0x004819a4	FUN_004819a4	unsorted/tState_Skirmish.cpp	structural	45.263	42	0	
-0x00481a1c	FUN_00481a1c	unsorted/fn_00481000.cpp	structural	40.217	58	0	
+0x00481a1c	FUN_00481a1c	unsorted/fn_00481000.cpp	registers	99.394	8	0	
 0x0048402c	tSndMgr_None::tSndMgr_None_Constructor_or_Destructor	unsorted/tSndMgr_None.cpp	structural	20.000	8	0	
 0x00484d16	tState_Namespace_SupplyDock::tState_SupplyDock::~tState_SupplyDock	unsorted/tState_Namespace_SupplyDock__tState_SupplyDock.cpp	structural	9.000	110	0	
 0x0048a55f	FUN_0048a55f	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	structural	37.296	27	0	
@@ -116,11 +115,9 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004b422c	tValueBase::~tValueBase	unsorted/fn_004B4000.cpp	structural	23.725	381	0	
 0x004b65f9	tTexBmp::scalar_deleting_destructor	unsorted/tTexBmp.cpp	structural	85.833	4	0	
 0x004b9a3a	tState_Namespace_Tactical::tState_Tactical::vfunction9	unsorted/tState_Namespace_Tactical__tState_Tactical.cpp	structural	3.815	477	0	
-0x004bcd87	tValueBase::~tValueBase	unsorted/fn_004BCD69.cpp	structural	10.482	119	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.771	12	0	
 0x004c042c	tTurnRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	33.304	45	0	
 0x004c04db	tChargeRateBar::vfunction55_for_tControl	unsorted/fn_004C0409.cpp	structural	44.913	46	0	
-0x004c0861	tControl::~tControl	unsorted/tControl.cpp	structural	0.000	22	0	
 0x004c4d90	tHelpMgr_SFC::~tHelpMgr_SFC	unsorted/tHelpMgr_SFC.cpp	structural	80.000	6	0	
 0x004c5328	tHelpWinMgr_SFC::vfunction2	unsorted/tHelpWinMgr_SFC.cpp	structural	24.375	7	0	
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
@@ -129,7 +126,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004c8780	tScrollBar::vfunction37	unsorted/tScrollBar.cpp	reference-only	99.971	1	1	
 0x004cae98	tSFCAppConnector::~tSFCAppConnector	unsorted/tSFCAppConnector.cpp	structural	8.473	91	0	
 0x004cc2fe	tSFCStatic::vfunction24_for_tVisNotifiee	unsorted/tSFCStatic.cpp	reference-only	99.939	1	1	
-0x004d0ab3	FUN_004d0ab3	unsorted/tSFCPlayer.cpp	structural	22.812	48	0	
+0x004d0a97	tSFCPlayer::vfunction37	unsorted/tSFCPlayer.cpp	structural	64.615	12	0	
 0x004d158a	tSFCPlayer::vfunction17	unsorted/tSFCPlayer.cpp	structural	70.192	27	0	
 0x004d269b	FUN_004d269b	unsorted/fn_004D2000.cpp	structural	27.194	67	0	
 0x004d5948	tWeaponButton::tWeaponButton	unsorted/tWeaponButton.cpp	structural	64.279	22	0	
@@ -427,7 +424,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006ac830	FUN_006ac830	unsorted/fn_006AC000.cpp	structural	86.797	16	0	
 0x006b1050	tSWView3D::vfunction98	unsorted/fn_006B1000.cpp	structural	82.327	39	0	
 0x006b29c0	FUN_006b29c0	unsorted/fn_006B29C0.cpp	structural	73.483	69	0	
-0x006b3f80	FUN_006b3f80	dmp3d/glsurface/tDDSurfMgr.cpp	structural	91.111	4	0	
 0x006c1ae0	FUN_006c1ae0	unsorted/fn_006C1000.cpp	structural	60.330	90	0	
 0x006ccd60	FUN_006ccd60	unsorted/fn_006CC000.cpp	structural	71.939	20	0	
 0x006cdfe0	FUN_006cdfe0	unsorted/fn_006CD000.cpp	structural	81.667	3	0	
