@@ -4,16 +4,24 @@
 #ifndef fn_004a9803_Object_h
 #define fn_004a9803_Object_h 1
 
+class fn_owner_type;
+
 class fn_004a9803_Object
 {
 public:
-	unsigned short fn_004380e2( long param_1 );
+	// The counts are kept in 32nds: these take and return whole units.
+	unsigned short fn_0043800f( short param_1 );
+	bool fn_00438070( short param_1, int param_2 );
+	// HYPOTHESIS: bool; 0x004380e2 tests only the low byte of its argument.
+	unsigned short fn_004380e2( bool param_1 );
 	// 0x00437a2f reads the count as a signed word and the choice as a byte.
 	void fn_00437a2f( short param_1, bool param_2 );
 	float fn_00438105();
 
 	// HYPOTHESIS: the roles of the members.
-	char	pad00[0x94];
+	char	pad00[0x2c];
+	fn_owner_type	*field_2c;
+	char	pad30[0x94 - 0x30];
 	float	field_94;
 	char	pad98[0x4];
 	float	field_9c;

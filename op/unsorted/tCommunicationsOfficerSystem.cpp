@@ -89,6 +89,9 @@ tCommunicationsOfficerSystem::tCommunicationsOfficerSystem(fn_owner_type *param_
 // The implicit destructor of its value members.
 // FUNCTION: STARFLEETOP 0x0043ac79 ??1?$tValueI@VtString@@@@UAE@XZ
 
+// The implicit constructor of the entries of field_1ac.
+// FUNCTION: STARFLEETOP 0x0043acb4 ??0fn_0043acb4_Object@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0043ac5d
 // FUNCTION: STARFLEETOP 0x0043ace5
 tCommunicationsOfficerSystem::~tCommunicationsOfficerSystem()
