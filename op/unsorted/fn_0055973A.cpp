@@ -5,6 +5,10 @@
 
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_0042c4e6_Tree.h"
+#include <map>
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_004859f4_tree.h"
 
 // HYPOTHESIS: the tree insert(_V) of unsorted/fn_005580F9.cpp's fn_0055873f_tree, for another
 // instance whose node holds its tID at +0x10; fn_00559987 is its _Insert(_X, _Y, _V), and
@@ -56,6 +60,7 @@ struct fn_005598e2_tree
 	void fn_00558526(node *_X);
 	iterator fn_00559987(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_005598e2(const nDatabase::tID &_V);
+	double &fn_0055986f(const nDatabase::tID &_Kv);
 };
 
 // FUNCTION: STARFLEETOP 0x0055973a
@@ -63,6 +68,35 @@ fn_005598e2_tree::iterator fn_005598e2_tree::fn_0055973a(const nDatabase::tID &_
 {
 	iterator _P = iterator(fn_0056eeb2(_Kv));
 	return (_P == end() || _Kv < _P._Node()->_Value ? end() : _P);
+}
+
+// HYPOTHESIS: writes a map of doubles by tID (its size, then each pair) to an output stream,
+// though the symbol takes an input stream and a void pointer, as 0x0053e8db.
+// FUNCTION: STARFLEETOP 0x0055977b
+nDataStore::tInput& fn_0055977b( nDataStore::tInput& input, void* object )
+{
+	nDataStore::tOutput& output = *(nDataStore::tOutput*)&input;
+	const std::map< nDatabase::tID, double >& value = *(const std::map< nDatabase::tID, double >*)object;
+
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::map< nDatabase::tID, double >::const_iterator i = value.begin();
+		 i != value.end();
+		 ((fn_00485d0b_tree::iterator*)&i)->_Inc() )
+	{
+		output << (*i).first << (*i).second;
+	}
+
+	return input;
+}
+
+// HYPOTHESIS: the tree's operator[].
+// FUNCTION: STARFLEETOP 0x0055986f
+double &fn_005598e2_tree::fn_0055986f(const nDatabase::tID &_Kv)
+{
+	_Pairib _Ib = fn_005598e2(std::pair<const nDatabase::tID, double>(_Kv, double()).first);
+	return (*reinterpret_cast<double *>(_Ib.first._Node()->_Rest));
 }
 
 // FUNCTION: STARFLEETOP 0x005598e2
