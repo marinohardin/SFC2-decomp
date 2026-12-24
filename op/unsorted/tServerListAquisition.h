@@ -8,8 +8,10 @@
 #include "unsorted/fn_00460c1d_class.h"
 
 #include <string>
+#include <vector>
 
 class tHeartbeatTimer;
+struct fn_005dc089_elem;
 
 // Names from RTTI: the vftable at 0x0079e91c names tServerInfo, and the one at 0x007b4c18, which
 // the constructor stores in the callback it makes on itself, names this class.
@@ -23,12 +25,14 @@ public:
 	tServerListAquisition();
 	~tServerListAquisition();
 
+	void fn_005db155();
+	std::vector< fn_005dc089_elem > fn_005db1d5();
 	void fn_005db300();
 
 	void*	m_00;
 	void*	m_04;
 	fn_00460c1d_class	m_08;
-	int	m_18;
+	long	m_18;
 	bool	m_1c;
 	bool	m_1d;
 	std::string	m_20;
