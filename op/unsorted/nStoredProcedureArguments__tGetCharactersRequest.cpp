@@ -30,4 +30,17 @@ tGetCharactersRequest::tGetCharactersRequest( tSmartPtr<nSwitch::tAddress> reply
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055383d
+tGetCharactersRequest::tGetCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& characterID, bool param_4 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_28( param_4 )
+{
+	field_18.push_back( characterID );
+}
+
+// FUNCTION: STARFLEETOP 0x005538bb
+tGetCharactersRequest::tGetCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::vector<nDatabase::tID>& characterIDs, bool param_4 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( characterIDs ), field_28( param_4 )
+{
+}
+
 }

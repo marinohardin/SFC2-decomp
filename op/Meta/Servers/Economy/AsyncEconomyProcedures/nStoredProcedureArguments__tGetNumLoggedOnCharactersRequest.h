@@ -18,6 +18,8 @@
 namespace nStoredProcedureArguments { class tGetNumLoggedOnCharactersRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tGetNumLoggedOnCharactersRequestResponse;
+
 		// 0x005552e1 calls tRequestWithResponse's constructor without arguments and clears +0x18.
 		tGetNumLoggedOnCharactersRequest();
 		tGetNumLoggedOnCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32 param_3 );

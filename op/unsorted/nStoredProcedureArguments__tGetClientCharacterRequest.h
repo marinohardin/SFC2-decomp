@@ -31,7 +31,9 @@ namespace nStoredProcedureArguments
 		// 0x00719580 in the logon procedure and is 4 in the player list.
 		// The character identifier follows it, then the flag passed as
 		// 0 in the logon procedure and 1 in the player list.
-		tGetClientCharacterRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, const nDatabase::tID& characterID, int32 unknown );
+		tGetClientCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& characterID, bool param_4 );
+		// 0x00553db2: the same request with no identifiers.
+		tGetClientCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, bool param_3 );
 
 		// The response (RTTI .?AVtGetClientCharacterResponse@tGetClientCharacterRequest@
 		// nStoredProcedureArguments@@), constructor 0x00553c24: the tResponse base (0x10 bytes)
