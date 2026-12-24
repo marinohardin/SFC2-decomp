@@ -50,13 +50,14 @@ public:
 	virtual void fn_vtbl_14();
 	virtual void fn_vtbl_18();
 	virtual void fn_vtbl_1C();
-	virtual void fn_vtbl_20();
+	// HYPOTHESIS: argument types from fn_00433eb7's pushes only.
+	virtual void fn_vtbl_20( int a, int *b );
 	virtual void fn_vtbl_24();
 	virtual void fn_vtbl_28();
 	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
 	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, short c, int d, int e );
-	// HYPOTHESIS: argument types from fn_00433dde's pushes only.
-	virtual void fn_vtbl_30( int a, c_00432e26 *b );
+	// HYPOTHESIS: argument types from fn_00433dde's pushes only; fn_00433ca0 tests the result.
+	virtual int fn_vtbl_30( int a, c_00432e26 *b );
 	virtual void fn_vtbl_34();
 	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
 	virtual int fn_vtbl_3C();
@@ -69,7 +70,7 @@ public:
 	virtual void fn_vtbl_54();
 	virtual void fn_vtbl_58();
 	virtual void fn_vtbl_5C();
-	virtual void fn_vtbl_60();
+	virtual int fn_vtbl_60( int a );	// HYPOTHESIS: fn_00433eb7 passes 0 or 1 and tests the result
 	virtual void fn_vtbl_64();
 	virtual void fn_vtbl_68();
 	virtual void fn_vtbl_6C( int n );
@@ -168,7 +169,11 @@ public:
 	bool fn_0043301a();	// HYPOTHESIS: says whether every player's field_6C is set
 	void fn_00433114( int aPlayer, int aValue1, int aValue2 );	// HYPOTHESIS: argument types unknown
 	void fn_0043363a( int aPlayer, unsigned char aValue );	// HYPOTHESIS: argument type unknown
-	void fn_00433ca0( fn_004309ad_Object *aSettings, int a );	// HYPOTHESIS: argument types unknown
+	// HYPOTHESIS: adds a line of chat from a player to the text, with the player's name before it
+	// unless the flag is set, and passes it to the chat's buffer of lines.
+	void fn_00433b8b( int aPlayer, tString aLine, bool aNoName, int aValue, tString *aText );
+	// HYPOTHESIS: copies the settings of the session with the given name (the current one when 0).
+	bool fn_00433ca0( fn_004309ad_Object *aSettings, const char *aName );
 	bool fn_00433dde();	// HYPOTHESIS: returns a flag (kept in bl)
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown

@@ -1,14 +1,51 @@
 // Unit:      unsorted/fn_00433B83.cpp
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 
+#include <string.h>
+#include "Common/Thread/Optex.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/c_004bdd0d_Object.h"
+#include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/fn_004309ad_Object.h"
 
 extern int g_008f5b38;
 extern int g_008f5b3c;	// HYPOTHESIS: the network mode
 extern int g_008f5b80;	// HYPOTHESIS: a set of flags
+extern int g_008f5b84;	// HYPOTHESIS: the local player's id
+extern char g_008f5b88;
+extern bool g_008f5b89;	// HYPOTHESIS: set when a player's node changes; fn_00432470 clears it
 extern fn_0060f640_str g_008f5b2c;
+extern tOptex g_008fe8d8;
+
+// FUNCTION: STARFLEETOP 0x00433b8b
+void tNetControl::fn_00433b8b( int aPlayer, tString aLine, bool aNoName, int aValue, tString *aText )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	if( player->field_94 )
+	{
+		if( !aNoName )
+		{
+			*aText = player->field_4;
+			*aText += " : ";
+		}
+		*aText += aLine;
+		*aText += (iBasicStringElement)'\n';
+		g_004bdd0d_Object.fn_004bde26( aText, aValue );
+		g_008fe8d8.Enter();
+		g_008f5b89 = true;
+		g_008fe8d8.Leave();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00433c46
 void tNetControl::fn_00433c46()
@@ -28,6 +65,64 @@ void tNetControl::fn_00433c7e( int a, int b )
 	field_8D00->fn_vtbl_2C( 0x20000000, &g_008f5b2c, b, a, 10 );
 }
 
+// HYPOTHESIS: the 0x180-byte record 0x00432e26 builds and slot 0x30 of field_8D00 fills; its
+// name is not known. field_20 is compared with the 0x1000 that fn_00433d8a sends.
+class c_00432e26
+{
+public:
+	c_00432e26();
+	virtual ~c_00432e26() {}
+
+	fn_0060f640_str field_4;
+	char pad10[ 0x20 - 0x10 ];
+	int field_20;
+	char pad24[ 0x28 - 0x24 ];
+	char field_28[ 10 ];	// the bytes fn_00433ca0 copies to its fn_004309ad_Object
+	char pad32[ 0x17c - 0x32 ];
+	short field_17C;	// HYPOTHESIS: how many bytes field_28 holds
+};
+
+// HYPOTHESIS: a node of the list at field_8CC0: the next node, a name and the
+// member whose address fn_00433ca0 passes to slot 0x30 of field_8D00.
+struct fn_00433ca0_node
+{
+	fn_00433ca0_node *next;
+	char field_4[ 0xcc - 0x4 ];
+	int field_CC;
+};
+
+// FUNCTION: STARFLEETOP 0x00433ca0
+bool tNetControl::fn_00433ca0( fn_004309ad_Object *aSettings, const char *aName )
+{
+	c_00432e26 record;
+	int result;	// HYPOTHESIS: a local of its own, not set when no node has the name
+	if( !aName )
+	{
+		result = field_8D00->fn_vtbl_30( g_008f5b38, &record );
+	}
+	else
+	{
+		for( fn_00433ca0_node *node = (fn_00433ca0_node *)field_8CC0; node; node = node->next )
+		{
+			if( !strcmp( node->field_4, aName ) )
+			{
+				result = field_8D00->fn_vtbl_30( (int)&node->field_CC, &record );
+				break;
+			}
+		}
+	}
+	int size = record.field_17C;
+	if( size >= 10 )
+	{
+		memcpy( aSettings, record.field_28, 10 );
+		if( !result )
+			return true;
+		else
+			return false;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x00433d8a
 void tNetControl::fn_00433d8a()
 {
@@ -40,20 +135,6 @@ void tNetControl::fn_00433d8a()
 	}
 }
 
-// HYPOTHESIS: the 0x180-byte record 0x00432e26 builds and slot 0x30 of field_8D00 fills; its
-// name is not known. field_20 is compared with the 0x1000 that fn_00433d8a sends.
-class c_00432e26
-{
-public:
-	c_00432e26();
-	virtual ~c_00432e26() {}
-
-	fn_0060f640_str field_4;
-	char pad10[ 0x20 - 0x10 ];
-	int field_20;
-	char pad24[ 0x180 - 0x24 ];
-};
-
 // FUNCTION: STARFLEETOP 0x00433dde
 bool tNetControl::fn_00433dde()
 {
@@ -63,6 +144,28 @@ bool tNetControl::fn_00433dde()
 	if( record.field_20 == 0x1000 )
 		result = true;
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x00433eb7
+bool tNetControl::fn_00433eb7()
+{
+	char flag = g_008f5b80 & 8;
+	int error;
+	if( flag )
+		error = field_8D00->fn_vtbl_60( 1 );
+	else
+		error = field_8D00->fn_vtbl_60( 0 );
+	if( error )
+		return false;
+	g_008f5b84 = field_8D00->fn_vtbl_3C();
+	gObject_0092deb4->vfunction59( g_008f5b84 );
+	field_8D00->fn_vtbl_20( 0x20000000, &g_008f5b38 );
+	g_008f5b88 = 1;
+	fn_00431200();
+	g_008f5b80 = 4;
+	if( flag )
+		g_008f5b80 = 0xc;
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00433f49
