@@ -61,6 +61,90 @@ public:
 	int	m_8;
 };
 
+// HYPOTHESIS: the element of the vector below; 0x58 bytes with a virtual destructor, assigned by
+// 0x0045cf8a. It is copy-constructed by std::_Construct for tPlayingTeamInfo.
+struct fn_0045c8e3_elem
+{
+	virtual ~fn_0045c8e3_elem();
+	void fn_0045cf8a(const fn_0045c8e3_elem&);
+	char pad04[0x54];
+};
+
+class tPlayingTeamInfo;
+namespace std
+{
+void _Construct( tPlayingTeamInfo *_P, const tPlayingTeamInfo& _V );
+}
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end) with the library's
+// helpers inline; the member is its operator=.
+struct fn_0045c8e3_vector
+{
+	char m00;
+	fn_0045c8e3_elem *_First;
+	fn_0045c8e3_elem *_Last;
+	fn_0045c8e3_elem *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	unsigned int capacity() const
+		{return (_First == 0 ? 0 : _End - _First); }
+	const fn_0045c8e3_elem *begin() const
+		{return (_First); }
+	const fn_0045c8e3_elem *end() const
+		{return (_Last); }
+	static fn_0045c8e3_elem *copy(const fn_0045c8e3_elem *_F, const fn_0045c8e3_elem *_L,
+		fn_0045c8e3_elem *_X)
+		{for (; _F != _L; ++_X, ++_F)
+			_X->fn_0045cf8a(*_F);
+		return (_X); }
+	void _Destroy(fn_0045c8e3_elem *_F, fn_0045c8e3_elem *_L)
+		{for (; _F != _L; ++_F)
+			_F->~fn_0045c8e3_elem(); }
+	fn_0045c8e3_elem *_Ucopy(const fn_0045c8e3_elem *_F, const fn_0045c8e3_elem *_L,
+		fn_0045c8e3_elem *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			std::_Construct((tPlayingTeamInfo*)_P, *(const tPlayingTeamInfo*)_F);
+		return (_P); }
+	fn_0045c8e3_elem *_Allocate(int _N, fn_0045c8e3_elem *)
+		{if (_N < 0)
+			_N = 0;
+		return ((fn_0045c8e3_elem *)operator new((unsigned int)_N * sizeof (fn_0045c8e3_elem))); }
+	fn_0045c8e3_elem *allocate(unsigned int _N, const void *)
+		{return (_Allocate((int)_N, (fn_0045c8e3_elem *)0)); }
+
+	fn_0045c8e3_vector &fn_0045c8e3(const fn_0045c8e3_vector &_X);
+};
+
+// FUNCTION: STARFLEETOP 0x0045c8e3
+fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X)
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		fn_0045c8e3_elem *_S = copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const fn_0045c8e3_elem *_S = _X.begin() + size();
+		copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		operator delete( _First );
+		_First = allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
 #include "unsorted/tObject_00479331.h"
 
 // HYPOTHESIS: a map<long,long>::operator[], as 0x00479331; the owner is not known.

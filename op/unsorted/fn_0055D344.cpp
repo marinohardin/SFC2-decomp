@@ -55,3 +55,85 @@ int fn_0055d806_owner::fn_0055d806(int a1)
 {
 	return fn_0055d86e(m_8, 1, a1);
 }
+
+// HYPOTHESIS: the element of the vector below; 0x2c bytes, with a virtual destructor, assigned by
+// 0x0055d656 and copy-constructed by 0x0055d609. Its name is not known.
+struct fn_0055d86e_elem
+{
+	virtual ~fn_0055d86e_elem();
+	void fn_0055d656(const fn_0055d86e_elem&);
+	char pad04[0x28];
+};
+
+void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end) with the library's
+// helpers inline.
+struct fn_0055d86e_vector
+{
+	char m00;
+	fn_0055d86e_elem *_First;
+	fn_0055d86e_elem *_Last;
+	fn_0055d86e_elem *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(fn_0055d86e_elem *_F, fn_0055d86e_elem *_L)
+		{for (; _F != _L; ++_F)
+			_F->~fn_0055d86e_elem(); }
+	fn_0055d86e_elem *_Ucopy(const fn_0055d86e_elem *_F, const fn_0055d86e_elem *_L,
+		fn_0055d86e_elem *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			fn_0055d609(_P, *_F);
+		return (_P); }
+	void _Ufill(fn_0055d86e_elem *_F, unsigned int _N, const fn_0055d86e_elem &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			fn_0055d609(_F, _X); }
+	fn_0055d86e_elem *_Allocate(int _N, fn_0055d86e_elem *)
+		{if (_N < 0)
+			_N = 0;
+		return ((fn_0055d86e_elem *)operator new((unsigned int)_N * sizeof (fn_0055d86e_elem))); }
+	void _Fill(fn_0055d86e_elem *_F, fn_0055d86e_elem *_L, const fn_0055d86e_elem &_X)
+		{for (; _F != _L; ++_F)
+			_F->fn_0055d656(_X); }
+	fn_0055d86e_elem *_Copy_backward(fn_0055d86e_elem *_F, fn_0055d86e_elem *_L,
+		fn_0055d86e_elem *_X)
+		{while (_F != _L)
+			(--_X)->fn_0055d656(*--_L);
+		return (_X); }
+};
+
+// MATCH-ONLY: the class above declares this member as returning int for the tail call in
+// 0x0055d806; the original body sets no result.
+#pragma warning(disable : 4716)
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X).
+// FUNCTION: STARFLEETOP 0x0055d86e
+int fn_0055d806_owner::fn_0055d86e(int a1, int a2, int a3)
+{
+	fn_0055d86e_vector *v = (fn_0055d86e_vector*)this;
+	fn_0055d86e_elem *_P = (fn_0055d86e_elem*)a1;
+	unsigned int _M = a2;
+	const fn_0055d86e_elem &_X = *(const fn_0055d86e_elem*)a3;
+
+	if ((unsigned int)(v->_End - v->_Last) < _M)
+		{unsigned int _N = v->size() + (_M < v->size() ? v->size() : _M);
+		fn_0055d86e_elem *_S = v->_Allocate(_N, (fn_0055d86e_elem *)0);
+		fn_0055d86e_elem *_Q = v->_Ucopy(v->_First, _P, _S);
+		v->_Ufill(_Q, _M, _X);
+		v->_Ucopy(_P, v->_Last, _Q + _M);
+		v->_Destroy(v->_First, v->_Last);
+		operator delete(v->_First);
+		v->_End = _S + _N;
+		v->_Last = _S + v->size() + _M;
+		v->_First = _S; }
+	else if ((unsigned int)(v->_Last - _P) < _M)
+		{v->_Ucopy(_P, v->_Last, _P + _M);
+		v->_Ufill(v->_Last, _M - (v->_Last - _P), _X);
+		v->_Fill(_P, v->_Last, _X);
+		v->_Last += _M; }
+	else if (0 < _M)
+		{v->_Ucopy(v->_Last - _M, v->_Last, v->_Last);
+		v->_Copy_backward(_P, v->_Last - _M, v->_Last);
+		v->_Fill(_P, _P + _M, _X);
+		v->_Last += _M; }
+}

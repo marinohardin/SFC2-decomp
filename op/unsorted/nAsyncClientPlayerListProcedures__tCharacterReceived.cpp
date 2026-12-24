@@ -2,14 +2,14 @@
 
 // Name from the exe's RTTI (.?AVtCharacterReceived@nAsyncClientPlayerListProcedures@@). Only the
 // destructor is declared yet.
-namespace nAsyncClientPlayerListProcedures
-{
-	class tCharacterReceived : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tCharacterReceived();
-	};
-}
+#include "unsorted/nAsyncClientPlayerListProcedures__tCharacterReceived.h"
+
+
+
+
+
+
+
 
 using namespace nAsyncClientPlayerListProcedures;
 

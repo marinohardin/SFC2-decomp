@@ -22,6 +22,8 @@ namespace nAsyncClientPlayerListProcedures { class tCharacterLoggedOff; }
 class nAsyncClientPlayerListProcedures::tCharacterLoggedOff : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the constructor takes the owner and keeps it at +0x44.
+		tCharacterLoggedOff( void* panel );
 		virtual ~tCharacterLoggedOff();
 
 		// HYPOTHESIS: the callback for the character logged off message.

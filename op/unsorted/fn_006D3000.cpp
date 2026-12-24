@@ -3,11 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: the value the call at 0x006dbc40 destroys; its class is not known.
-struct fn_006dbc40_Value
-{
-    void fn_006dbc40();
-};
+#include "unsorted/fn_006dbc40_Value.h"
+
+
+
+
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
 struct fn_006d3ad0_Node
@@ -38,11 +38,11 @@ void fn_006d3ad0_Tree::fn_006d3ad0(fn_006d3ad0_Node* node)
     }
 }
 
-// HYPOTHESIS: the value the call at 0x006d6200 destroys; its class is not known.
-struct fn_006d6200_Value
-{
-    void fn_006d6200();
-};
+#include "unsorted/fn_006d6200_Value.h"
+
+
+
+
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
 struct fn_006d3dc0_Node
