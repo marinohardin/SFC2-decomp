@@ -18,25 +18,33 @@
 #include "unsorted/C_0052a2b5.h"
 #include "unsorted/C_0060e11e.h"
 #include "unsorted/fn_0052a2a7_owner.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0057e159_owner.h"
+#include "unsorted/fn_00582ccb_owner.h"
+#include "unsorted/fn_00585e26_owner.h"
+#include "unsorted/fn_00585e3e_owner.h"
+#include "unsorted/fn_00585e56_owner.h"
+#include "unsorted/fn_00585e6e_owner.h"
+#include "unsorted/fn_00585e86_owner.h"
+#include "unsorted/fn_00585e9e_owner.h"
+#include "unsorted/fn_00585eb6_owner.h"
+#include "unsorted/fn_00585ece_owner.h"
+#include "unsorted/fn_00586017_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/tMetaMapControl.h"
 
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+    reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
 
 // FUNCTION: STARFLEETOP 0x0057fb1f
 bool tTaskDetermineMissionList::fn_0057fb1f()
@@ -86,6 +94,42 @@ bool tTaskDetermineMissionList::fn_0057fb1f()
     return selected;
 }
 
+// HYPOTHESIS: the number of missions to offer, a setting for each value of the word 0x0057e159
+// reads. The casts name the classes the members' functions are claimed on.
+// FUNCTION: STARFLEETOP 0x0057fc4a
+int tTaskDetermineMissionList::fn_0057fc4a()
+{
+    int numProfiles = 0;
+    switch( ( (fn_0057e159_owner*)field_0c )->fn_0057e159() )
+    {
+    case 1:
+        numProfiles = ( (fn_00585e26_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585e26();
+        break;
+    case 0:
+        numProfiles = ( (fn_00585e3e_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585e3e();
+        break;
+    case 2:
+        numProfiles = ( (fn_00585e56_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585e56();
+        break;
+    case 5:
+        numProfiles = ( (fn_00585e6e_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585e6e();
+        break;
+    case 6:
+        numProfiles = ( (fn_00585e9e_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585e9e();
+        break;
+    case 7:
+        numProfiles = ( (fn_00585e86_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585e86();
+        break;
+    case 3:
+        numProfiles = ( (fn_00585eb6_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585eb6();
+        break;
+    case 4:
+        numProfiles = ( (fn_00585ece_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585ece();
+        break;
+    }
+    return numProfiles;
+}
+
 // FUNCTION: STARFLEETOP 0x0057fd15
 void tTaskDetermineMissionList::fn_0057fd15()
 {
@@ -126,6 +170,38 @@ void tTaskDetermineMissionList::fn_0057fd15()
     }
 }
 
+// HYPOTHESIS: the character is the member 0x005e488e gives the address of; the casts name the
+// classes the folded accessors are claimed on.
+// FUNCTION: STARFLEETOP 0x0057fea8
+int tTaskDetermineMissionList::fn_0057fea8()
+{
+    long chance = ( (fn_0053f25c_owner*)&( (tMetaMapNormalHex*)field_0c )->fn_005e488e() )->fn_0053f27a();
+    std::string name( "" );
+    if( chance > 0 && rand() % ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_0058604d() <= chance )
+        name = ( (const fn_005430ad_owner*)&( (tMetaMapNormalHex*)field_0c )->fn_005e488e() )->fn_00543587();
+    return fn_00580146( name );
+}
+
+// HYPOTHESIS: the campaign's own mission, offered once the character's count at +0x138 reaches the
+// campaign's; the comparison is unsigned. The casts name the classes the folded functions are
+// claimed on.
+// FUNCTION: STARFLEETOP 0x0057ff9c
+int tTaskDetermineMissionList::fn_0057ff9c()
+{
+    tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_00582ccb_owner*)field_08 )->fn_00582d40();
+    const tPoint* character = &( (tMetaMapNormalHex*)field_0c )->fn_005e488e();
+    int index = -1;
+    if( (unsigned int)( (const tObject_00543551*)character )->fn_0054a8c8() >= (unsigned int)( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_c0
+        && !( (fn_005430ad_owner*)character )->fn_005430ad() )
+    {
+        index = fn_00580146( ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_c4 );
+        if( index != -1 )
+            ( (fn_0053f25c_owner*)field_04 )->fn_0053f2b7( 1 );
+    }
+    ( (tAccessPointer_0060422e&)campaign ).Done();
+    return index;
+}
+
 // FUNCTION: STARFLEETOP 0x00580146
 int tTaskDetermineMissionList::fn_00580146( std::string name )
 {
@@ -138,7 +214,6 @@ int tTaskDetermineMissionList::fn_00580146( std::string name )
     return -1;
 }
 
-#include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_0053f491_elem.h"
 
 // Defined in unsorted/fn_00581000.cpp (0x005819ba).

@@ -1081,14 +1081,14 @@ int fn_00585e0e_owner::fn_00585e0e()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x58; its name is not known.
-class fn_00585e26_owner {
-public:
-	int fn_00585e26();
-	tOptex fAccess;
-	char fn_00585e26_pad0[0x58 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e26_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e26_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e26
 int fn_00585e26_owner::fn_00585e26()
@@ -1099,14 +1099,14 @@ int fn_00585e26_owner::fn_00585e26()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x5c; its name is not known.
-class fn_00585e3e_owner {
-public:
-	int fn_00585e3e();
-	tOptex fAccess;
-	char fn_00585e3e_pad0[0x5c - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e3e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e3e_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e3e
 int fn_00585e3e_owner::fn_00585e3e()
@@ -1117,14 +1117,14 @@ int fn_00585e3e_owner::fn_00585e3e()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x60; its name is not known.
-class fn_00585e56_owner {
-public:
-	int fn_00585e56();
-	tOptex fAccess;
-	char fn_00585e56_pad0[0x60 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e56_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e56_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e56
 int fn_00585e56_owner::fn_00585e56()
@@ -1135,14 +1135,14 @@ int fn_00585e56_owner::fn_00585e56()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x64; its name is not known.
-class fn_00585e6e_owner {
-public:
-	int fn_00585e6e();
-	tOptex fAccess;
-	char fn_00585e6e_pad0[0x64 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e6e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e6e_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e6e
 int fn_00585e6e_owner::fn_00585e6e()
@@ -1153,14 +1153,14 @@ int fn_00585e6e_owner::fn_00585e6e()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x68; its name is not known.
-class fn_00585e86_owner {
-public:
-	int fn_00585e86();
-	tOptex fAccess;
-	char fn_00585e86_pad0[0x68 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e86_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e86_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e86
 int fn_00585e86_owner::fn_00585e86()
@@ -1171,14 +1171,14 @@ int fn_00585e86_owner::fn_00585e86()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x6c; its name is not known.
-class fn_00585e9e_owner {
-public:
-	int fn_00585e9e();
-	tOptex fAccess;
-	char fn_00585e9e_pad0[0x6c - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e9e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e9e_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e9e
 int fn_00585e9e_owner::fn_00585e9e()
@@ -1189,14 +1189,14 @@ int fn_00585e9e_owner::fn_00585e9e()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x70; its name is not known.
-class fn_00585eb6_owner {
-public:
-	int fn_00585eb6();
-	tOptex fAccess;
-	char fn_00585eb6_pad0[0x70 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585eb6_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585eb6_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585eb6
 int fn_00585eb6_owner::fn_00585eb6()
@@ -1207,14 +1207,14 @@ int fn_00585eb6_owner::fn_00585eb6()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x74; its name is not known.
-class fn_00585ece_owner {
-public:
-	int fn_00585ece();
-	tOptex fAccess;
-	char fn_00585ece_pad0[0x74 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585ece_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585ece_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585ece
 int fn_00585ece_owner::fn_00585ece()
