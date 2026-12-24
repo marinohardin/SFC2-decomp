@@ -158,7 +158,8 @@ void tState_IPandIPX::fn_00474baa( tString &line, const char *text, int start, i
 		{
 			tString value( text );
 			int width = field_0xc8->vfunction53( value.mWideStr() );
-			int pos = (end - start - width) / 2 + start;
+			int space = end - start;
+			int pos = (space - width) / 2 + start;
 			while (field_0xc8->vfunction53( line.mWideStr() ) < pos)
 				line += " ";
 		}
