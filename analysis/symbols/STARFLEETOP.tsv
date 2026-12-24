@@ -3753,7 +3753,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00478359	function	fn_00478359	tState_Namespace_Race::tState_PersonalCampaignSetup	?vfunction13@tState_PersonalCampaignSetup@tState_Namespace_Race@@UAEPADXZ	claim		none
 0x0047835f	function	fn_0047835f	tState_Namespace_CampaignSelector::tState_CampaignSelector	?vfunction15@tState_CampaignSelector@tState_Namespace_CampaignSelector@@UAEXPAUc_0046aa10_message@@@Z	claim		none
 0x00478375	function	tValueI<tString>::tValueI<tString>_Constructor_or_Destructor	tValueI<tString>	?fn_00478375@tState_PersonalCampaignSetup@tState_Namespace_Race@@QAEXXZ	claim		rtti
-0x00478485	function	fn_00478485					none
+0x00478485	function	fn_00478485		?fn_00478485@tState_Namespace_Race@@YAXXZ	claim		none
 0x00478507	function	fn_00478507					none
 0x00478559	function	fn_00478559					none
 0x004785e4	function	fn_004785e4					none
