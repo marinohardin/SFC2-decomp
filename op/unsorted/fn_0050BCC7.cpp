@@ -2,10 +2,14 @@
 // Functions: 0x0050bcc7 to 0x0050bed3, 7 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <stdlib.h>
+#include <string.h>
+
 #include "unsorted/tSndMgr_Miles.h"
 #include "unsorted/tBasicFileCache.h"
 
 void fn_0050baa5( void* entry );
+void* fn_0050bc1d( void* prev );
 
 // HYPOTHESIS: the blocks of unsorted/tBasicFileCache.h, as far as these functions read them.
 struct fn_0050bcd4_block
@@ -22,6 +26,7 @@ struct fn_0050bcd4_block
 struct fn_0050bcd4_entry
 {
 	fn_0050bcd4_block* field_0;
+	long field_4;
 };
 
 // FUNCTION: STARFLEETOP 0x0050bcd4
@@ -96,6 +101,64 @@ tBasicFileCache* fn_0050bcd4_object::fn_0050bd71( long param_1 )
 				}
 			}
 		}
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050bdc4
+tBasicFileCache* fn_0050bcd4_object::fn_0050bdc4( long param_1, long param_2 )
+{
+	if ( (unsigned long)param_1 >= field_4 )
+	{
+		unsigned long length;
+		if ( (unsigned long)param_1 < 50 )
+			length = 100;
+		else
+			length = param_1 * 2;
+		fn_0050bcd4_entry** table = (fn_0050bcd4_entry**)realloc( field_0, length * sizeof( fn_0050bcd4_entry* ) );
+		if ( !table )
+			return 0;
+		memset( table + field_4, 0, ( length - field_4 ) * sizeof( fn_0050bcd4_entry* ) );
+		field_0 = table;
+		field_4 = length;
+	}
+	else
+	{
+		fn_0050bcf6( param_1 );
+		fn_0050bcd4_entry* old = field_0[ param_1 ];
+		if ( old )
+		{
+			fn_0050bcd4_block* used = old->field_0;
+			if ( used && ( used->field_18 || used->field_1c ) )
+				return 0;
+		}
+	}
+	fn_0050bcd4_entry* entry = (fn_0050bcd4_entry*)malloc( sizeof( fn_0050bcd4_entry ) );
+	if ( entry )
+	{
+		memset( entry, 0, sizeof( fn_0050bcd4_entry ) );
+		fn_0050bcd4_block* block = (fn_0050bcd4_block*)fn_0050bc1d( 0 );
+		if ( !block )
+		{
+			delete entry;
+			return 0;
+		}
+		tBasicFileCache* file = new tBasicFileCache;
+		if ( file )
+		{
+			block->field_18 = 1;
+			entry->field_0 = block;
+			entry->field_4 = param_2;
+			field_0[ param_1 ] = entry;
+			file->field_0015 = 0;
+			file->field_0004 = block;
+			file->field_0008 = block;
+			file->field_0016 = 1;
+			file->field_0014 = 1;
+			return file;
+		}
+		fn_0050baa5( block );
+		delete entry;
 	}
 	return 0;
 }

@@ -38,6 +38,9 @@ public:
 	char fn_0050bcf6( long param_1 );
 	// HYPOTHESIS: the stored size of an id (vfunction36 subtracts it from field_c after a removal).
 	long fn_0050bd4a( long param_1 );
+	// HYPOTHESIS: a new cache file for an id, on a first block of its own; param_2 is kept in the
+	// entry. 0 when the id's old entry is still in use or memory runs out.
+	tBasicFileCache* fn_0050bdc4( long param_1, long param_2 );
 	// HYPOTHESIS: 0x0050bed3, called by the destructor before it frees the table.
 	void fn_0050bed3();
 
