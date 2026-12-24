@@ -5,6 +5,16 @@
 
 #include "unsorted/tShadowBase.h"
 
+// FUNCTION: STARFLEETOP 0x004cf315
+void tValueIntStat::fn_004cf315( long param_1 )
+{
+	if ( param_1 != m18.m08 )
+	{
+		m18.m08 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf32d
 void tValueIntStat::fn_004cf32d( float param_1 )
 {
@@ -14,6 +24,16 @@ void tValueIntStat::fn_004cf32d( float param_1 )
 		m18.m0c = param_1;
 		if ( old + 1e-05f <= m18.m0c || old - 1e-05f >= m18.m0c )
 			fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf42a
+void tValueWeaponStat::fn_004cf42a( long param_1 )
+{
+	if ( param_1 != m18.m0c )
+	{
+		m18.m0c = param_1;
+		fn_006712c0( 3, 0 );
 	}
 }
 
@@ -29,6 +49,16 @@ void tValueWeaponStat::fn_004cf494( float param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004cf4e0
+void tValueWeaponStat::fn_004cf4e0( long param_1 )
+{
+	if ( param_1 != m18.m28 )
+	{
+		m18.m28 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cf4f8
 void tValueWeaponStat::fn_004cf4f8( float param_1 )
 {
@@ -38,6 +68,48 @@ void tValueWeaponStat::fn_004cf4f8( float param_1 )
 		m18.m2c = param_1;
 		if ( old + 1e-05f <= m18.m2c || old - 1e-05f >= m18.m2c )
 			fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf544
+void tValueWeaponStat::fn_004cf544( long param_1 )
+{
+	if ( param_1 != m18.m30 )
+	{
+		m18.m30 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf55c
+void tValueWeaponStat::fn_004cf55c( long param_1 )
+{
+	if ( param_1 != m18.m34 )
+	{
+		m18.m34 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
+// HYPOTHESIS: tValueWeaponStat and tValueCaptureStat call this address and 0x004cf5ac for the same
+// two setters; which class's copy the original kept is not known.
+// FUNCTION: STARFLEETOP 0x004cf594
+void tValueIntStat::fn_004cf594( long param_1 )
+{
+	if ( param_1 != m18.m00 )
+	{
+		m18.m00 = param_1;
+		fn_006712c0( 3, 0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004cf5ac
+void tValueIntStat::fn_004cf5ac( long param_1 )
+{
+	if ( param_1 != m18.m04 )
+	{
+		m18.m04 = param_1;
+		fn_006712c0( 3, 0 );
 	}
 }
 
