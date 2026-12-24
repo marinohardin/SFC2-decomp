@@ -55,6 +55,40 @@ inline tOptex::tGuard::~tGuard()
 
 
 
+// HYPOTHESIS: a vector's _Tidy for an element of 0x4c bytes with a virtual destructor, as
+// 0x0056ad13; the table's name (vector<int>'s destructor) cannot hold such an element.
+class fn_0056edfe_elem
+{
+public:
+	virtual ~fn_0056edfe_elem();
+
+	char	pad04[0x48];
+};
+
+class fn_0056edfe_owner
+{
+public:
+	void fn_0056edfe();
+
+	int			m_00;
+	fn_0056edfe_elem*	m_04;
+	fn_0056edfe_elem*	m_08;
+	fn_0056edfe_elem*	m_0c;
+};
+
+// FUNCTION: STARFLEETOP 0x0056edfe
+void fn_0056edfe_owner::fn_0056edfe()
+{
+	fn_0056edfe_elem *last = m_08;
+	fn_0056edfe_elem *first = m_04;
+	for ( ; first != last; ++first )
+		first->~fn_0056edfe_elem();
+	operator delete( m_04 );
+	m_04 = 0;
+	m_08 = 0;
+	m_0c = 0;
+}
+
 // HYPOTHESIS: the library's single erase for this element, as for 0x0053f546.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0056ee4b

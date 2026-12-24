@@ -35,6 +35,8 @@ public:
     virtual void StreamOut(nDataStore::tOutput& output) const;
     virtual void StreamIn(nDataStore::tInput& input);
     void fn_0058a2e5();
+    // the copy of another entry into this one (0x0058d0f1).
+    void fn_0058d0f1(const void* param_1);
 
 private:
     long field_0c;

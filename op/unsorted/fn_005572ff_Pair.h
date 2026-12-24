@@ -11,6 +11,8 @@ struct fn_005572ff_Pair
 {
 	nDatabase::tID first;
 	tAuctionItem second;
+	// 0x005573cb; the symbol table names it nDatabase::tID::tID.
+	fn_005572ff_Pair(const nDatabase::tID& a, const tAuctionItem& b);
 };
 
 #endif	// fn_005572ff_Pair_h
