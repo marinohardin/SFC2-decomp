@@ -96,7 +96,8 @@ public:
 	virtual void vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
-	virtual void vfunction88();
+	// HYPOTHESIS: gives six floats, as tShieldGroup's slot 88 does.
+	virtual void vfunction88(float *param_1, float *param_2, float *param_3, float *param_4, float *param_5, float *param_6);
 	virtual void vfunction89();
 	virtual void vfunction90();
 	virtual void vfunction91();

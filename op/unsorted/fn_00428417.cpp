@@ -16,17 +16,17 @@ void tTransporterHoldItem::fn_00428417( nDataStore::tOutput& output )
 	output << (int32u)m_0c << (int32u)m_10;
 }
 
-// HYPOTHESIS: a constructor of a class that nothing names.
-struct fn_004285dd_Holder
-{
-	int m_00;
-	float m_04;
-	int m_08;
-	char m_0c;
-	float m_10;
-	int m_14[25];
-	fn_004285dd_Holder();
-};
+#include "unsorted/fn_004285dd_Holder.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004285dd
 fn_004285dd_Holder::fn_004285dd_Holder()
@@ -108,15 +108,15 @@ short* __stdcall fn_00428bcc( int index )
 	return g_008f5280[index];
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00428cb5_owner
-{
-public:
-	int fn_00428cb5();
+#include "unsorted/fn_00428cb5_owner.h"
 
-	char	pad00[0x164];
-	int	m_164;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00428cb5
 int fn_00428cb5_owner::fn_00428cb5()
@@ -124,15 +124,15 @@ int fn_00428cb5_owner::fn_00428cb5()
 	return m_164;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00428cbc_owner
-{
-public:
-	char fn_00428cbc();
+#include "unsorted/fn_00428cbc_owner.h"
 
-	char	pad00[0x168];
-	char	m_168;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00428cbc
 char fn_00428cbc_owner::fn_00428cbc()

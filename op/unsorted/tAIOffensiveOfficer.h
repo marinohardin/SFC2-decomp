@@ -10,6 +10,8 @@
 class tObject_005237dc;
 class tObject_00413ac3_arg;
 class fn_004afa40_Array;
+class fn_00428cb5_owner;
+struct fn_00519915_List;
 
 // HYPOTHESIS: declared only as far as tAICaptain uses it; tAICaptain's constructor passes its
 // ship ID and its power object at 0xd4.
@@ -30,6 +32,11 @@ public:
 	void fn_00518f89();
 	// HYPOTHESIS: takes a value; tAICaptain's 0x0051f0e1 passes 0 before ordering a disengage.
 	void fn_00519130(int param_1);
+	// HYPOTHESIS: reads six floats of the target's shields into the table at 0x0096e41c.
+	void fn_00519895();
+	// HYPOTHESIS: fills the list with the entries the first argument gives for this ship and the
+	// ID in the second.
+	void fn_00519915(fn_00428cb5_owner *param_1, int param_2, int param_3, fn_00519915_List *aList);
 	// HYPOTHESIS: these return the counts 0x0051e613 turns into ratios; those taking a float
 	// get 0.3.
 	short fn_00519a88();

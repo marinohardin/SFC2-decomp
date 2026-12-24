@@ -20,16 +20,16 @@ fn_0051863f_Holder::fn_0051863f_Holder(long a, float b, float c)
     m8 = 0.0f;
 }
 
-// HYPOTHESIS: the original is a constructor of a class not yet declared; written as a struct.
-struct fn_0051872f_Holder
-{
-    long m0;
-    unsigned char m4;
-    long m8;
-    long mc;
-    float m10;
-    fn_0051872f_Holder();
-};
+#include "unsorted/fn_0051872f_Holder.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0051872f
 fn_0051872f_Holder::fn_0051872f_Holder()

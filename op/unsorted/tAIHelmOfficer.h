@@ -61,6 +61,8 @@ public:
 	void fn_00516f9b();
 	// HYPOTHESIS: takes whether there is a target; only 0x00516e2a's call is known.
 	void fn_0051729a(bool aHasTarget);
+	// HYPOTHESIS: chooses the values at 0x60 and 0x64 from those at 0x6c and 0x70.
+	void fn_005171c5();
 	// HYPOTHESIS: takes a point by value; tAICaptain's 0x0051f1ed passes the point to leave for
 	// once its ship has docked.
 	void fn_00517e1a(tPoint3 aPoint);

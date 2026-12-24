@@ -24,6 +24,124 @@ void fn_005171b6_owner::fn_005171b6()
 	m_60 = 3;
 }
 
+// FUNCTION: STARFLEETOP 0x005171c5
+void tAIHelmOfficer::fn_005171c5()
+{
+	field_0x69 = false;
+	switch (field_0x70)
+	{
+	case 0:
+		switch (field_0x6c)
+		{
+		case 0:
+			field_0x64 = field_0x60 = 2;
+			break;
+		case 1:
+		case 2:
+			field_0x64 = field_0x60 = 1;
+			break;
+		case 3:
+			((fn_005171b6_owner *)this)->fn_005171b6();
+			break;
+		case 4:
+		case 5:
+			field_0x64 = field_0x60 = 3;
+			break;
+		}
+		break;
+	case 1:
+		switch (field_0x6c)
+		{
+		case 1:
+			field_0x60 = 2;
+			field_0x64 = 1;
+			break;
+		case 2:
+		case 3:
+			field_0x64 = field_0x60 = 1;
+			break;
+		case 0:
+		case 4:
+		case 5:
+			field_0x64 = field_0x60 = 3;
+			break;
+		}
+		break;
+	case 2:
+		switch (field_0x6c)
+		{
+		case 1:
+		case 2:
+			field_0x64 = field_0x60 = 1;
+			break;
+		case 3:
+			((fn_005171b6_owner *)this)->fn_005171b6();
+			break;
+		case 0:
+		case 4:
+		case 5:
+			field_0x64 = field_0x60 = 3;
+			break;
+		}
+		break;
+	case 3:
+		switch (field_0x6c)
+		{
+		case 0:
+			field_0x69 = true;
+			field_0x64 = field_0x60 = 2;
+			break;
+		case 1:
+		case 2:
+			field_0x64 = field_0x60 = 1;
+			break;
+		case 3:
+			((fn_005171b6_owner *)this)->fn_005171b6();
+			break;
+		case 4:
+		case 5:
+			field_0x64 = field_0x60 = 3;
+			break;
+		}
+		break;
+	case 4:
+		switch (field_0x6c)
+		{
+		case 0:
+		case 1:
+		case 2:
+			field_0x64 = field_0x60 = 1;
+			break;
+		case 3:
+			((fn_005171b6_owner *)this)->fn_005171b6();
+			break;
+		case 4:
+		case 5:
+			field_0x64 = field_0x60 = 3;
+			break;
+		}
+		break;
+	case 5:
+		switch (field_0x6c)
+		{
+		case 0:
+		case 1:
+		case 2:
+			field_0x64 = field_0x60 = 1;
+			break;
+		case 3:
+		case 4:
+			field_0x64 = field_0x60 = 3;
+			break;
+		case 5:
+			field_0x60 = 2;
+			field_0x64 = 3;
+			break;
+		}
+		break;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00517db0
 void tAIHelmOfficer::fn_00517db0(int aTargetID)
 {

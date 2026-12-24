@@ -48,6 +48,11 @@ public:
 	}
 	fn_004afa40_Array( fn_004afa40_Array * ) {}
 	~fn_004afa40_Array() { fn_004afa40( this ); }
+	// HYPOTHESIS: called only on the object tAIOffensiveOfficer holds at 0xf4, so they may belong
+	// to a class derived from this one: the first finds an index and a time, or returns -1; the
+	// second steps to the next index and gives the time to add.
+	int fn_005249e6( int param_1, int param_2, float *param_3 );
+	int fn_00524a9c( float *param_1 );
 	unsigned char m_data[0xc];
 };
 
