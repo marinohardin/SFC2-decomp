@@ -15,6 +15,8 @@ public:
 	tCommunicationsPanel();	// 0x0048ab3a
 	virtual ~tCommunicationsPanel();
 	virtual void vfunction2();
+	virtual void vfunction3(int *param_1);	// 0x0048acc0
+	virtual void vfunction4();	// 0x0048adfe
 
 	int field_8;	// HYPOTHESIS: the type; the constructor clears it
 	double field_10;

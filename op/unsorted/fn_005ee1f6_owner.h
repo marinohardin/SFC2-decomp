@@ -1,7 +1,11 @@
+//	fn_005ee1f6_owner.h: the class of the mission members in fn_005EE000.cpp.
+// Evidence:  calls (original name and file unknown)
+
 #ifndef fn_005ee1f6_owner_h
 #define fn_005ee1f6_owner_h 1
 
 #include <string>
+
 #include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
@@ -52,4 +56,4 @@ public:
 	tOptex			f_19c;
 };
 
-#endif
+#endif	// fn_005ee1f6_owner_h

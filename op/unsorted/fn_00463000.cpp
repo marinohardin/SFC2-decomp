@@ -3,16 +3,16 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 #include "unsorted/fn_00463046_owner.h"
-//
-//
-//
-//
-//
-//
-//
-//
+// The class is in unsorted/fn_00463046_owner.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00463046
 int fn_00463046_owner::fn_00463046(int a1)

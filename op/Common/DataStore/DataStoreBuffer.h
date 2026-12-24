@@ -44,7 +44,11 @@ public:
 	inline iBufferSize Size() const;
 
 protected:
+#ifndef DATASTORE_FOLDED_BUFFER_VECTOR
 	typedef std::vector<byte> iBuffer;
+#else	// MATCH-ONLY: units that expand ~tBuffer (tNewsStory.cpp) and must name 0x00571a7a's claimed type
+	typedef fn_005717f7_vector iBuffer;
+#endif
 
 	iBuffer fBuffer;
 };
@@ -52,10 +56,6 @@ protected:
 std::istream& operator>>( std::istream& inputStream, tBuffer& input );
 std::ostream& operator<<( std::ostream& outputStream, const tBuffer& output );
 
-void tBuffer::Put( byte data )
-{
-	fBuffer.push_back( data );
-}
 #ifndef DATASTORE_OUT_OF_LINE_WRITE
 void tBuffer::Write( const byte* data, int32u size )
 {
@@ -97,10 +97,17 @@ void tBuffer::Read( byte* data, int32 size, iPos getPos ) const
 	std::copy( start, end, data );
 }
 #endif
+#ifndef DATASTORE_FOLDED_BUFFER_VECTOR
+void tBuffer::Put( byte data )
+{
+	fBuffer.push_back( data );
+}
+
 tBuffer::iBufferSize tBuffer::Size() const
 {
 	return fBuffer.size();
 }
+#endif
 
 };
 

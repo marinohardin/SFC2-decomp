@@ -51,6 +51,10 @@ public:
     // HYPOTHESIS: a member of this class: it reads the vector at +0xb0, the count at +0xc0 and the
     // five flags at +0x18c, and sets the value at +0xc4 to the text it builds.
     void fn_0043b23e();
+    // HYPOTHESIS: members of this class: tCommunicationsPanel's 0x0048acc0 calls them on the
+    // officer, with the states of its four check buttons and with 0 or 1.
+    void fn_0043b1eb(char param_1, char param_2, char param_3, char param_4);
+    void fn_0043b326(int param_1);
 
     std::vector<fn_0043ace5_Object *> field_b0;
     long field_c0;

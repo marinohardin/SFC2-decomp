@@ -3,15 +3,15 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncCharacterProcedures__tLogOffCharacter.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// Name from the exe's RTTI; only the virtual destructor is declared yet.
-namespace nAsyncCharacterProcedures { class tLogOffCharacter : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tLogOffCharacter();
-	};
-}
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005970fe
 // FUNCTION: STARFLEETOP 0x0059711a

@@ -24,9 +24,15 @@ public:
 
 	void fn_0045dc99(int id);
 	bool fn_0045dd02();
+
+	char m_1128[0x4];
+	// HYPOTHESIS: the name compared against the top of the stack (the bottom entry).
+	const char *m_112c;
+	// HYPOTHESIS: set once the player's name has been sent.
+	bool m_1130;
 };
 
-// The constructor constructs nothing of its own, so the size is tCampaignState's.
+// HYPOTHESIS: 0x1134, the end of the last member the functions read; no allocation confirms it.
 typedef char tState_Campaign_size_is_0x1134[sizeof(tState_Campaign) == 0x1134 ? 1 : -1];
 
 #endif	// tState_Campaign_h

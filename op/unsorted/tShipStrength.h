@@ -1,10 +1,16 @@
-//	tShipStrength.h
-#if !defined( tShipStrength_h )
-#define tShipStrength_h
+//	tShipStrength.h: tShipStrength, a 0x28-byte streamable value.
+// Evidence:  class name from the SDK's symbols; original file unknown
+
+#ifndef tShipStrength_h
+#define tShipStrength_h 1
 
 #include "Common/BaseTypes.h"
+#include "Common/DataStore/DataStorePre.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/SharedEnums.h"
+
+const int32 kMinBPV = 0;
+const int32 kMaxBPV = 32767;
 
 class tShipStrength : public nDataStore::tStreamable
 {
@@ -28,4 +34,4 @@ public:
 	bool fRelativeToPrimaryTeam;
 };
 
-#endif
+#endif // tShipStrength_h

@@ -32,8 +32,22 @@ protected:
 	int32	field_28;
 	int32	field_2c;
 	int32	field_30;
-	// +0x34 to +0x68: the constructor sets each to 0.1f (0x3dcccccd). HYPOTHESIS: one array.
-	float	field_34[14];
+	// +0x34 to +0x68: the constructor sets each to 0.1f (0x3dcccccd) in its initializer list,
+	// before it stores the vftable, so they are separate members and not an array.
+	float	field_34;
+	float	field_38;
+	float	field_3c;
+	float	field_40;
+	float	field_44;
+	float	field_48;
+	float	field_4c;
+	float	field_50;
+	float	field_54;
+	float	field_58;
+	float	field_5c;
+	float	field_60;
+	float	field_64;
+	float	field_68;
 };
 
 // The size, 0x6c, is what tEconomyRelayS leaves between +0xd8 and its next member at +0x144.

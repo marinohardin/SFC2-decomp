@@ -1,6 +1,5 @@
-//	fn_00463046_owner.h
-#if !defined( fn_00463046_owner_h )
-#define fn_00463046_owner_h
+#ifndef fn_00463046_owner_h
+#define fn_00463046_owner_h 1
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00463046_owner
@@ -13,4 +12,4 @@ public:
 	int	m_8;
 };
 
-#endif
+#endif // fn_00463046_owner_h

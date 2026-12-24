@@ -15,6 +15,17 @@
 #include "Tiger/tFormatStr.h"
 #include "unsorted/tGameState.h"
 
+// MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
+// of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
+// constructor (0x0043d2ef) for the state's first five value members and expand it for the last two.
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
 // The state's name: a pointer to the string "GameConnections" (exe 0x00844e78).
 extern char *g_00844e78;
 
@@ -881,9 +892,7 @@ tState_GameConnections g_0090d7a0;
 // written out (a claim is paired with the function that starts on the line below it).
 //
 
-// HYPOTHESIS: the original calls the out-of-line tValueI<tString> constructor (0x0043d2ef) for
-// the first five value members and expands it inline for m15c and m19c; this build expands all
-// seven, likely an inlining budget of the full original unit, so 0x0046981c is left unclaimed.
+// FUNCTION: STARFLEETOP 0x0046981c
 tState_GameConnections::tState_GameConnections()
 {
 }

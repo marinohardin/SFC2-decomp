@@ -11,14 +11,20 @@ namespace nAsyncShipProcedures { class tRepairShips : public nSwitch::tAsyncProc
 {
 
 public:
+	// HYPOTHESIS: the parameter follows the sibling procedures of this namespace.
+	tRepairShips( void* relay );
 	virtual ~tRepairShips();
-
-	// HYPOTHESIS: the callback for the answer: sends it on to whoever sent the request at +0x4c.
-	void fn_00588be3( const nDataStore::tBuffer* pBuffer );
+	// The callbacks the constructor registers for messages 6 to 9; the last sends the answer on to
+	// whoever sent the request at +0x4c.
+	void fn_00588772( const nDataStore::tBuffer* buffer );
+	void fn_00588869( const nDataStore::tBuffer* buffer );
+	void fn_00588a3a( const nDataStore::tBuffer* buffer );
+	void fn_00588be3( const nDataStore::tBuffer* buffer );
 
 protected:
-	// HYPOTHESIS: the member types follow the destructor, as in tUpdateStores.
-	int32 field_44;
+	// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).
+	void* field_44;
+	// The address tAddressMgr::fn_005d2d7e returns.
 	tSmartPtr<tObject_005d3679> field_48;
 	nStoredProcedureArguments::tRepairShipsRequest field_4c;
 };

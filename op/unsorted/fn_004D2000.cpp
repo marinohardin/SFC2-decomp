@@ -270,18 +270,18 @@ fn_004d2319_holder::fn_004d2319_holder()
 	s->assign("", strlen(""));
 }
 
-// HYPOTHESIS: a sibling of fn_004d2265_holder: a destructor body (0x004d23db) followed by the
-// inlined destruction of a string member at +8.
-class fn_004d2353_holder
-{
-public:
-	~fn_004d2353_holder();
-	void fn_004d23db();
-	void fn_004d2388(int a, const char* text, int b);
-	int m_a;
-	int m_b;
-	fn_004d2238_string m_str;
-};
+// The classes other units share are in headers of their own; empty lines keep the line numbers.
+#include "unsorted/fn_004d2353_holder.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2353
 fn_004d2353_holder::~fn_004d2353_holder()
@@ -316,20 +316,20 @@ void fn_004d2353_holder::fn_004d23db()
 	}
 }
 
-// HYPOTHESIS: a sibling of fn_004d2265_holder: a destructor body (0x004d24dc) followed by the
-// inlined destruction of a string member at +0.
-class fn_004d2420_holder
-{
-public:
-	fn_004d2420_holder(); // HYPOTHESIS: out of line at 0x004d2238, as for fn_004d2265_holder
-	~fn_004d2420_holder();
-	void fn_004d24dc();
-	void fn_004d2451(const char* text);
-	void fn_004d2521(const char* text);
-	void fn_004d2573(fn_004d2238_string s);
-	void fn_004d25af(int value);
-	fn_004d2238_string m_str;
-};
+#include "unsorted/fn_004d2420_holder.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d24dc
 void fn_004d2420_holder::fn_004d24dc()
@@ -461,85 +461,85 @@ void fn_004d2420_holder::fn_004d25af(int value)
 	fn_004d2521(stream.str().c_str());
 }
 
-// HYPOTHESIS: the 0x64-byte object at tPanelMgr+0x100 (declared as fn_004d290d_object inside
-// tPanelMgr.cpp, which cannot be included); this reduced copy only carries what its destructor
-// (0x004d2636) touches: a base part, two 0x14-byte parts, then the 0x004d2353 and 0x004d2420 holders.
-// HYPOTHESIS: the three part maps are tree containers; 0x0052aad3 and 0x0052e144 are their
-// iterator increments (two node layouts), the 0x1c-node increment shared by two maps.
-struct fn_tree_node_1c
-{
-	fn_tree_node_1c* m_0x00;
-	char m_0x04[0x18];
-	void* m_0x1c;
-};
+#include "unsorted/fn_004d2636_object.h"
 
-struct fn_tree_iterator_1c
-{
-	fn_tree_iterator_1c() {}
-	fn_tree_iterator_1c(fn_tree_node_1c* p) : m_0x00(p) {}
-	void fn_0052aad3();
-	fn_tree_node_1c* m_0x00;
-};
 
-struct fn_tree_node_10
-{
-	fn_tree_node_10* m_0x00;
-	char m_0x04[0xc];
-	fn_004d2353_holder* m_0x10;
-};
 
-struct fn_tree_iterator_10
-{
-	fn_tree_iterator_10() {}
-	fn_tree_iterator_10(fn_tree_node_10* p) : m_0x00(p) {}
-	void fn_0052e144();
-	fn_tree_node_10* m_0x00;
-};
 
-class fn_00460b03_part
-{
-public:
-	~fn_00460b03_part();
-	void fn_004d2bf8();
-	fn_tree_iterator_10 fn_00460cc7(fn_tree_iterator_10 first, fn_tree_iterator_10 last);
-	char m_0x00[4];
-	fn_tree_node_10* m_0x04; // head node
-	char m_0x08[0xc];
-};
 
-class fn_00460b3b_part
-{
-public:
-	~fn_00460b3b_part();
-	void fn_004d2c0c();
-	fn_tree_iterator_1c fn_00460d3b(fn_tree_iterator_1c first, fn_tree_iterator_1c last);
-	char m_0x00[4];
-	fn_tree_node_1c* m_0x04; // head node
-	char m_0x08[0xc];
-};
 
-class fn_00460acb_base
-{
-public:
-	~fn_00460acb_base();
-	// HYPOTHESIS: the tree's clear(), erase(begin(), end()); 0x00460c53 is the range erase.
-	void fn_004d2be4();
-	fn_tree_iterator_1c fn_00460c53(fn_tree_iterator_1c first, fn_tree_iterator_1c last);
-	char m_0x00[4];
-	fn_tree_node_1c* m_0x04; // head node
-	char m_0x08[0xc];
-};
 
-class fn_004d2636_object : public fn_00460acb_base
-{
-public:
-	~fn_004d2636_object();
-	void fn_004d290d();
-	fn_00460b03_part m_0x14;
-	fn_00460b3b_part m_0x28;
-	fn_004d2353_holder m_0x3c;
-	fn_004d2420_holder m_0x54;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2636
 fn_004d2636_object::~fn_004d2636_object()
@@ -615,48 +615,48 @@ bool __stdcall fn_004d269b( int a, int b, char c )
 	return p != 0;
 }
 
-// HYPOTHESIS: a map from string to fn_004d2265_holder* (operator[] is 0x004d2add); name unknown.
-struct fn_004d26fb_pair
-{
-	inline fn_004d26fb_pair(const fn_004d2238_string& a, fn_004d2265_holder* b);
-	fn_004d2238_string first;
-	fn_004d2265_holder* second;
-};
+#include "unsorted/fn_004d26fb_map.h"
 
-// MATCH-ONLY: the original inlined the pair constructor into its callers.
-inline fn_004d26fb_pair::fn_004d26fb_pair(const fn_004d2238_string& a, fn_004d2265_holder* b) : first(a), second(b)
-{
-}
 
-struct fn_004d26fb_node
-{
-	char m_0x00[0xc];
-	fn_004d26fb_pair m_0x0c;
-};
 
-struct fn_004d26fb_iterator
-{
-	fn_004d26fb_pair& operator*() const;
-	fn_004d26fb_node* m_0x00;
-};
 
-inline fn_004d26fb_pair& fn_004d26fb_iterator::operator*() const
-{
-	return m_0x00->m_0x0c;
-}
 
-struct fn_004d26fb_insert_result
-{
-	fn_004d26fb_iterator first;
-	bool second;};
 
-class fn_004d26fb_map
-{
-public:
-	void fn_004d26fb(int a, const char* text);
-	fn_004d26fb_insert_result fn_004d2c20(const fn_004d26fb_pair& value);
-	fn_004d2265_holder*& fn_004d2add(const fn_004d2238_string& key);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2add
 fn_004d2265_holder*& fn_004d26fb_map::fn_004d2add(const fn_004d2238_string& key)
@@ -679,37 +679,37 @@ void fn_004d26fb_map::fn_004d26fb(int a, const char* text)
 	}
 }
 
-// HYPOTHESIS: a map from an id to fn_004d2353_holder* (operator[] is 0x004d2b4c) at +0x14; name unknown.
-struct fn_004d2b4c_pair
-{
-	unsigned long first;
-	fn_004d2353_holder* second;
-};
+#include "unsorted/fn_004d2b4c_map.h"
 
-struct fn_004d2b4c_node
-{
-	char m_0x00[0xc];
-	fn_004d2b4c_pair m_0x0c;
-};
 
-struct fn_004d2b4c_iterator
-{
-	fn_004d2b4c_node* m_0x00;
-};
 
-struct fn_004d2b4c_insert_result
-{
-	fn_004d2b4c_iterator first;
-	bool second;
-};
 
-class fn_004d2b4c_map
-{
-public:
-	fn_004d2353_holder*& fn_004d2b4c(const unsigned long& key);
-	fn_004d2b4c_insert_result fn_0057f946(const fn_004d2b4c_pair& value);
-	char m_0x00[0xc];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2b4c
 fn_004d2353_holder*& fn_004d2b4c_map::fn_004d2b4c(const unsigned long& key)
@@ -721,13 +721,13 @@ fn_004d2353_holder*& fn_004d2b4c_map::fn_004d2b4c(const unsigned long& key)
 	return r.first.m_0x00->m_0x0c.second;
 }
 
-class fn_004d2797_owner
-{
-public:
-	void fn_004d2797(unsigned long a, const char* text, int b);
-	char m_0x00[0x14];
-	fn_004d2b4c_map m_0x14;
-};
+#include "unsorted/fn_004d2797_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2797
 void fn_004d2797_owner::fn_004d2797(unsigned long a, const char* text, int b)
@@ -742,56 +742,56 @@ void fn_004d2797_owner::fn_004d2797(unsigned long a, const char* text, int b)
 	}
 }
 
-// HYPOTHESIS: a map from string to fn_004d2420_holder* (operator[] is 0x004d2b75) at +0x28; name unknown.
-struct fn_004d2b75_pair
-{
-	inline fn_004d2b75_pair(const fn_004d2238_string& a, fn_004d2420_holder* b);
-	fn_004d2238_string first;
-	fn_004d2420_holder* second;
-};
+#include "unsorted/fn_004d2b75_map.h"
 
-// MATCH-ONLY: the original inlined the pair constructor into its callers.
-inline fn_004d2b75_pair::fn_004d2b75_pair(const fn_004d2238_string& a, fn_004d2420_holder* b) : first(a), second(b)
-{
-}
 
-struct fn_004d2b75_node
-{
-	char m_0x00[0xc];
-	fn_004d2b75_pair m_0x0c;
-};
 
-struct fn_004d2b75_iterator
-{
-	fn_004d2b75_node* m_0x00;
-};
 
-struct fn_004d2b75_insert_result
-{
-	fn_004d2b75_iterator first;
-	bool second;
-};
 
-class fn_004d2b75_map
-{
-public:
-	fn_004d2420_holder*& fn_004d2b75(const fn_004d2238_string& key);
-	fn_004d2b75_insert_result fn_004d2cca(const fn_004d2b75_pair& value);
-	// HYPOTHESIS: the lookup is the map's find (0x005d0e94, called at 0x004d28d8); a node holds its value at +0x1c.
-	struct fn_node
-	{
-		char m_0x00[0x1c];
-		fn_004d2420_holder* m_0x1c;
-	};
-	struct fn_iterator
-	{
-		fn_iterator() {}
-		fn_node* m_0x00;
-	};
-	fn_iterator fn_005d0e94(const fn_004d2238_string& key);
-	char m_0x00[4];
-	fn_node* m_0x04; // end node
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2b75
 fn_004d2420_holder*& fn_004d2b75_map::fn_004d2b75(const fn_004d2238_string& key)
@@ -800,16 +800,16 @@ fn_004d2420_holder*& fn_004d2b75_map::fn_004d2b75(const fn_004d2238_string& key)
 	return r.first.m_0x00->m_0x0c.second;
 }
 
-class fn_004d27fa_owner
-{
-public:
-	void fn_004d27fa(const char* text);
-	fn_004d2420_holder* fn_004d288f(const char* text);
-	char m_0x00[0x28];
-	fn_004d2b75_map m_0x28;
-	char m_0x30[0x24];
-	fn_004d2420_holder m_0x54;
-};
+#include "unsorted/fn_004d27fa_owner.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d27fa
 void fn_004d27fa_owner::fn_004d27fa(const char* text)

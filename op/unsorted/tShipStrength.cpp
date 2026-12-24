@@ -38,30 +38,30 @@
 //
 //
 
-const int32 kMinBPV = 0;
-const int32 kMaxBPV = 32767;
-
 #include "unsorted/tShipStrength.h"
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// The class is in unsorted/tShipStrength.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005357b0
 tShipStrength::tShipStrength( void )

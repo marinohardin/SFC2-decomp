@@ -11,16 +11,6 @@
 #include "Common/Database/DatabaseObject.h"
 #include "unsorted/tCurrentTime.h"
 
-// HYPOTHESIS: the 16-byte member at +0xa8 is assigned through its own out-of-line assignment
-// (0x00604f1d); its type is not identified.
-class fn_00604f1d_object
-{
-public:
-    fn_00604f1d_object &operator=(const fn_00604f1d_object &other);
-
-    char pad_000[0x10];
-};
-
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
 // the destructor is at 0x0042ceae, and the members are placed by the assignment at 0x00460736;
 // their names are not known. 0x0056c414 reads the starting date index at +0xb8 and the clock at
@@ -57,7 +47,9 @@ public:
     std::string m_78;
     std::string m_88;
     std::vector<std::string> m_98;
-    fn_00604f1d_object m_a8;
+    // HYPOTHESIS: the element type. The constructor (0x005484bd) builds a vector here; its
+    // assignment (0x00604f1d) is not the one of a vector of int (0x0042ae1b).
+    std::vector<long> m_a8;
     long m_b8;
     long m_bc;
     long m_c0;

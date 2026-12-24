@@ -20,10 +20,10 @@ public:
 	int32u field_00;
 };
 
-// HYPOTHESIS: 0x14 bytes like tHexPoint, whose coordinate getters (0x0055f269, 0x005e8f21)
-// the map change procedure calls on it, so it is taken to derive from tHexPoint. The exe
-// disagrees: RTTI lists only tStreamable as a base, and 0x00538bf6 jumps to ~tStreamable.
-class tCompressedPosition : public tHexPoint
+// 0x14 bytes on a tStreamable base: RTTI lists only tStreamable, 0x00538bf6 jumps to
+// ~tStreamable, and the inline copies (0x0059eb2f, 0x0059f653) store tStreamable's vftable and
+// then this class's.
+class tCompressedPosition : public nDataStore::tStreamable
 {
 public:
 	tCompressedPosition( const fn_00538c23_class& compressed );
@@ -31,8 +31,18 @@ public:
 	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut (the exe's vtable 0x007b084c shares
 	// the body 0x0054e0af with tHexPoint's).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	// HYPOTHESIS: vtable slot 2, tStreamable's StreamIn.
+	virtual void StreamIn( nDataStore::tInput& input );
 	// HYPOTHESIS: reads the two coordinates from the stream; the exe's vtable names it.
 	void fn_005b6a41( nDataStore::tInput& input );
+	// HYPOTHESIS: the coordinate getters 0x005e009a calls on this class; tHexPoint has them too.
+	long fn_0055f269() const;
+	// MATCH-ONLY: 0x005e8f21 is claimed on tHexPoint, whose symbol the call must name.
+	long fn_005e8f21() const { return reinterpret_cast<const tHexPoint*>( this )->fn_005e8f21(); }
+
+	// HYPOTHESIS: the two coordinates, as in tHexPoint.
+	int m_0c;
+	int m_10;
 };
 
 #endif

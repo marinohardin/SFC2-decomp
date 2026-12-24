@@ -9,6 +9,9 @@
 
 #pragma once
 
+#include <string>
+#include <vector>
+
 #include "Common/DataStore/Streamable.h"
 
 // HYPOTHESIS: the member names and types of tCreateShipParams are unknown; the copy constructor
@@ -33,7 +36,7 @@ public:
 		int32u field_20;
 	};
 
-	// The vftable holds only the deleting destructor. The constructor 0x0058a777 clears 35
+	// The vftable holds only the deleting destructor. The constructor 0x0058a777 clears 34
 	// vectors in a row from +4 (each an allocator byte, then three pointers) and stores the
 	// vftable last.
 	class tMetaSpecSettings
@@ -43,13 +46,45 @@ public:
 		virtual ~tMetaSpecSettings();
 
 	protected:
-		// HYPOTHESIS: 35 std::vector members (0x10 bytes each); their element types are not
-		// recovered.
-		int8u field_04[0x230];
+		// The destructor 0x0058aa27 calls std::vector<std::string>'s destructor on each.
+		std::vector<std::string> field_04;
+		std::vector<std::string> field_14;
+		std::vector<std::string> field_24;
+		std::vector<std::string> field_34;
+		std::vector<std::string> field_44;
+		std::vector<std::string> field_54;
+		std::vector<std::string> field_64;
+		std::vector<std::string> field_74;
+		std::vector<std::string> field_84;
+		std::vector<std::string> field_94;
+		std::vector<std::string> field_a4;
+		std::vector<std::string> field_b4;
+		std::vector<std::string> field_c4;
+		std::vector<std::string> field_d4;
+		std::vector<std::string> field_e4;
+		std::vector<std::string> field_f4;
+		std::vector<std::string> field_104;
+		std::vector<std::string> field_114;
+		std::vector<std::string> field_124;
+		std::vector<std::string> field_134;
+		std::vector<std::string> field_144;
+		std::vector<std::string> field_154;
+		std::vector<std::string> field_164;
+		std::vector<std::string> field_174;
+		std::vector<std::string> field_184;
+		std::vector<std::string> field_194;
+		std::vector<std::string> field_1a4;
+		std::vector<std::string> field_1b4;
+		std::vector<std::string> field_1c4;
+		std::vector<std::string> field_1d4;
+		std::vector<std::string> field_1e4;
+		std::vector<std::string> field_1f4;
+		std::vector<std::string> field_204;
+		std::vector<std::string> field_214;
 	};
 };
 
 typedef char tMetaSpecLoader_tCreateShipParams_size_is_0x24[ sizeof( tMetaSpecLoader::tCreateShipParams ) == 0x24 ? 1 : -1 ];
-typedef char tMetaSpecLoader_tMetaSpecSettings_size_is_0x234[ sizeof( tMetaSpecLoader::tMetaSpecSettings ) == 0x234 ? 1 : -1 ];
+typedef char tMetaSpecLoader_tMetaSpecSettings_size_is_0x224[ sizeof( tMetaSpecLoader::tMetaSpecSettings ) == 0x224? 1 : -1 ];
 
 #endif

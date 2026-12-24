@@ -3,20 +3,20 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Common/DataStore/Streamable.h"
-#include "Common/Database/DatabaseID.h"
+#include "unsorted/nStoredProcedureArguments__tClearMissionEvent.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// HYPOTHESIS: the constructor builds a tID at +0x0c; later members are not recovered.
-namespace nStoredProcedureArguments { class tClearMissionEvent : public nDataStore::tStreamable
-	{
-	public:
-		tClearMissionEvent();
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-		nDatabase::tID field_0c;
-	};
-}
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00550622
 nStoredProcedureArguments::tClearMissionEvent::tClearMissionEvent()
