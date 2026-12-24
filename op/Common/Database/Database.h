@@ -36,9 +36,10 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 public:
 	tStreamDatabaseStorage( const std::string& name );
 	class tBlock;	// named by the exe's symbols; the blank line stood here, so line numbers keep
-	// HYPOTHESIS: members unknown. The original allocates 0x40 bytes for this class (New and
-	// Load); padding it to that size made objdiff time out on New, so the size is not
-	// modelled yet.
+private:
+	// HYPOTHESIS: members unknown; padded to the 0x40 bytes the original allocates for this
+	// class (New and Load).
+	char					fPad_members[0x40 - sizeof( tDatabaseStorage )];
 };
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at

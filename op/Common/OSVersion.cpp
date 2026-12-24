@@ -7,6 +7,8 @@ tOSVersion::iAutoOSVersionPtr tOSVersion::fOSVersion;
 OSVERSIONINFO tOSVersion::fInfo;
 HINSTANCE tOSVersion::fOSDLL;
 
+// Remaining difference: the two calls of ~tOSVersion reach 0x006c9980, the empty body the linker
+// shares; the symbol table does not list the destructor's name there yet.
 // FUNCTION: STARFLEETOP 0x006f53f0
 tOSVersion* tOSVersion::Instance()
 {

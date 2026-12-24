@@ -110,6 +110,9 @@ protected:
 	long	mGetIndexWhereToAddThisMuchSpace	( long size );
 };
 
+// The original loads the line (+4) before it ends the name; this build loads it two instructions
+// later. Tried: the line in a short or long local (moves the load, but costs a stack slot and other
+// registers), the entry read through a struct, the copy in an inline helper (both no change).
 // FUNCTION: STARFLEETOP 0x0063be00
 void	tPagingMechanism::mClosePage( tPagingBlock* page )
 {

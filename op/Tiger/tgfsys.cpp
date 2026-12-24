@@ -1011,8 +1011,8 @@ tDir tDir::mGetNamedDir( tString &name )
 }
 
 // The resolve has operator[] expanded inline, as tVolume::mGetSortName (STARFLEETOP 0x0061d8b0)
-// has it. As there, the original frame is 4 bytes larger; the extra slot is not recovered. The
-// instructions otherwise agree.
+// has it. The original frame is 4 bytes larger (operator++'s result has its own slot). Tried: the
+// search in a helper (no change); the validity test in one, alone or with the lookup (4 too many).
 // FUNCTION: STARFLEETOP 0x0061e3a0
 tPath tDir::mGetNamedFile( tString &name )
 {
