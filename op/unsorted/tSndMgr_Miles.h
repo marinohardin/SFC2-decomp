@@ -14,6 +14,9 @@
 #include "Tiger/tbasicsoundfilezip.h"
 #include "unsorted/mss.h"
 
+// MATCH-ONLY: the list's node allocation is written out in unsorted/fn_00510700.cpp.
+template<> std::list< std::pair< long, long > >::_Nodeptr std::list< std::pair< long, long > >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
 class tSndMgr_Miles;
 
 // HYPOTHESIS: the member classes below are named after their destructors until evidence names

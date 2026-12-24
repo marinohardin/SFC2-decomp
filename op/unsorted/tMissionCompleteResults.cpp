@@ -4,10 +4,15 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x0053cc85
+tMissionCompleteResults::tMissionCompleteResults()
+{
+}
+
 // MATCH-ONLY: written out of line to carry the deleting destructor's claim. The empty body is the
-// class's destructor: it compiled to all 74 bytes of the original's at 0x0053ccec (the teardown
-// of m_20, m_0c and the base). That address is not claimed here yet.
+// class's destructor (the teardown of m_20, m_0c and the base).
 // FUNCTION: STARFLEETOP 0x0053ccd0
+// FUNCTION: STARFLEETOP 0x0053ccec
 tMissionCompleteResults::~tMissionCompleteResults()
 {
 }

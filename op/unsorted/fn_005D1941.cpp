@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/tCampaignInfo.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -11,6 +12,27 @@ inline tOptex::tGuard::~tGuard()
 	{
 		fOptex->Leave();
 	}
+}
+
+// HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the assignment of the campaign
+// info at +0x30.
+class fn_005d1941_owner
+{
+public:
+	void fn_005d1941(const tCampaignInfo &a1);
+
+	char	pad00[0x30];
+	tCampaignInfo	m_30;
+	tOptex	m_198;
+};
+
+// FUNCTION: STARFLEETOP 0x005d1941
+void fn_005d1941_owner::fn_005d1941(const tCampaignInfo &a1)
+{
+	tOptex::tGuard guard( &m_198 );
+
+	m_30 = a1;
+	guard.Leave();
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the access below.
