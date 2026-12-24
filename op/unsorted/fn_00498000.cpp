@@ -60,6 +60,7 @@ const float g_007a0974 = 2.0f;
 extern float g_0084ed70;	// the radius on the screen
 extern float g_0084ed74;
 extern tPoint2 g_00917320[32];	// the outline, for a radius of 1
+extern float g_00917420;
 extern float g_00917424;
 extern float g_00917428;
 extern float g_0091742c;
@@ -75,6 +76,21 @@ extern int g_0091a234;
 extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
+
+// Goes from b to a as the radius on the screen grows from g_00917420 to 64.
+// FUNCTION: STARFLEETOP 0x004988d9
+float fn_004988d9(int a, int b)
+{
+	// MATCH-ONLY: the two dwords hold floats; declaring them float changes the code of the two
+	// callers in this file.
+	float high = *(float *)&a;
+	float low = *(float *)&b;
+	if (g_0084ed70 < g_00917420)
+		return low;
+	if (g_0084ed70 > g_007a0968)
+		return high;
+	return (g_0084ed70 - g_00917420) / (g_007a0968 - g_00917420) * (high - low) + low;
+}
 
 // FUNCTION: STARFLEETOP 0x00498960
 void tGornRedicle::fn_00498e18(tView3D *view)

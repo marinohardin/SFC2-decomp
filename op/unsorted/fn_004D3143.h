@@ -47,7 +47,8 @@ class tVarButtonGroup
 {
 public:
 	virtual void vfunction0();
-	virtual void vfunction1();
+	// HYPOTHESIS: slot 1 takes the group itself; 0x004b54ba pushes it.
+	virtual bool vfunction1( tVarButtonGroup *group );
 	virtual void vfunction2();
 	virtual void vfunction3();
 	virtual void vfunction4();
@@ -59,7 +60,7 @@ public:
 	virtual void vfunction10();
 	virtual void vfunction11();
 	virtual void vfunction12();
-	void fn_004b54ba();
+	bool fn_004b54ba();
 	// Slot 30 of the vftable: hands the event to tVisGroup's handler.
 	bool fn_004bec5f( c_tListBox_Base_Event *event );
 	// HYPOTHESIS: finds the group's button with the given name; 0x004d6501 calls it on its group.

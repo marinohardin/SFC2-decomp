@@ -57,3 +57,16 @@ void tFleetPanel::fn_0048c52c(std::vector<int> *pList1, std::vector<int> *pList2
 	fn_004d357b((long)"A3_FLEET", (long)"ActiveShip", count);
 	vfunction2();
 }
+
+// Gives each of the six entries the ID of the ship at the same place in the list.
+// FUNCTION: STARFLEETOP 0x0048c632
+void tFleetPanel::fn_0048c632(std::vector<int> *pList)
+{
+	std::vector<int>::iterator it = pList->begin();
+	for (int count = 0; it != pList->end(); it++, count++)
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(*it);
+		if (ship && count < 6 && m_apButton[count])
+			((tFleetEntry *)m_apButton[count])->fn_004c36e0(ship->vfunction12());
+	}
+}

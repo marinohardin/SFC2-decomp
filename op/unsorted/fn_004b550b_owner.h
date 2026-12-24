@@ -40,6 +40,10 @@ public:
 	~fn_004b550b_owner();
 	void fn_004b550b();
 	void fn_004b4482();
+	void fn_004b54e2();
+	void fn_004b5513();
+	void fn_004b5623();
+	void fn_004b5737();
 	// MATCH-ONLY: the constructor needs about three small inline calls after its value objects are
 	// built for VC6 to leave the first one's constructor out of line, as the original does. Which
 	// calls the original made is not known; here the three doubles are set through this one.
@@ -80,7 +84,9 @@ public:
 	// order, and every other flag with a read-modify-write.
 	volatile bool	m_fc;
 	bool	m_fd;
-	char	padfe[0xa];
+	char	padfe[0x2];
+	int		m_100;		// HYPOTHESIS: a flag, from 0x004b5737
+	char	pad104[0x4];
 	int		m_108;
 	volatile bool	m_10c;
 	char	pad10d[0x3];
