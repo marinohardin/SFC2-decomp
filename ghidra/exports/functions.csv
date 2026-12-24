@@ -34,6 +34,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00401d13,78,tFighterSpecMgr::~tFighterSpecMgr,,void __thiscall ~tFighterSpecMgr(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00401d61,625,FUN_00401d61,,,default,,,,0,,function,eh-prolog-joined
 00401fd2,20,"std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::`vbase_destructor'",??_D?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ,"void __thiscall `vbase_destructor'(basic_stringstream<char,std::char_traits<char>,std::allocator<char>_> * this)",sdk-fid,,,,1,stl,function,sdk-fid
+00401fe6,16,FUN_00401fe6,,,default,,,,0,,function,added
 00401ff6,450,FUN_00401ff6,,,default,,,,0,,function,eh-prolog-joined
 004021b8,20,FUN_004021b8,,,default,,,,0,,function,
 004021cc,5,FUN_004021cc,,,default,,,,0,,function,
@@ -265,16 +266,14 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00407e1c,7,FUN_00407e1c,,,default,,,,0,,function,
 00407e23,7,FUN_00407e23,,,default,,,,0,,function,
 00407e2a,1177,FUN_00407e2a,,,default,,,,0,,function,
-004082c3,44,FUN_004082c3,,,default,,,,0,,function,eh-prolog-joined
-004082ef,47,FUN_004082ef,,,default,,,,0,,function,
+004082c3,91,FUN_004082c3,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00408320,69,FUN_00408320,,,default,,,,0,,function,
 00408365,46,FUN_00408365,,,default,,,,0,,function,
 00408393,52,FUN_00408393,,,default,,,,0,,function,
 004083c7,212,FUN_004083c7,,,default,,,,0,,function,
 0040849b,253,FUN_0040849b,,,default,,,,0,,function,eh-prolog-joined
 00408585,42,Catch@00408585,,undefined Catch@00408585(void),eh-analyzer,,,,0,,eh-funclet,
-004085c2,382,FUN_004085c2,,,default,,,,0,,function,eh-prolog-joined
-00408740,295,FUN_00408740,,,default,,,,0,,function,
+004085c2,677,FUN_004085c2,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00408867,95,tShipSpecs::~tShipSpecs,,void __thiscall ~tShipSpecs(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004088c6,7,tListMember::~tListMember,,void __thiscall ~tListMember(tListMember * this),rtti-class-recovery,,,,0,,function,
 004088cd,9,tListMember::vfunction2,,void __thiscall vfunction2(tListMember * this),rtti-class-recovery,,,,0,,function,
@@ -669,13 +668,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00410cea,148,tEntity_Astral_Hypermass::vfunction25,,"void __thiscall vfunction25(tEntity_Astral_Hypermass * this, int param_1)",rtti-class-recovery,,,,0,,function,
 00410d7e,66,tEntity_Astral_Sun::vfunction67,,"void __thiscall vfunction67(tEntity_Astral_Sun * this, tEntity_Astral_Sun * param_1)",rtti-class-recovery,,,,0,,function,
 00410dc1,501,FUN_00410dc1,,,default,,,,0,,function,
-00410fc6,20,FUN_00410fc6,,,default,,,,0,,function,
-00410fda,20,FUN_00410fda,,,default,,,,0,,function,
-00410fee,20,FUN_00410fee,,,default,,,,0,,function,
-00411002,20,FUN_00411002,,,default,,,,0,,function,
-00411016,20,FUN_00411016,,,default,,,,0,,function,
-0041102a,20,FUN_0041102a,,,default,,,,0,,function,
-0041103e,20,FUN_0041103e,,,default,,,,0,,function,
+00410fc6,140,FUN_00410fc6,,,default,,,,0,,function,split-joined
 004110ee,120,FUN_004110ee,,,default,,,,0,,function,
 00411166,623,tEntity_Astral_Sun::vfunction4,,"void __thiscall vfunction4(tEntity_Astral_Sun * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004113d5,79,FUN_004113d5,,,default,,,,0,,function,eh-prolog-joined
@@ -804,8 +797,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004145e7,12,FUN_004145e7,,,default,,,,0,,function,
 004145fd,5,thunk_FUN_00414602,,,default,,,,0,,thunk,
 00414602,61,FUN_00414602,,,default,,,,0,,function,
-004146a7,42,FUN_004146a7,,,default,,,,0,,function,eh-prolog-joined
-004146d1,1113,FUN_004146d1,,,default,,,,0,,function,
+004146a7,1155,FUN_004146a7,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00414b2a,7,tEntityShip::vfunction70,,undefined4 __thiscall vfunction70(tEntityShip * this),rtti-class-recovery,,,,0,,function,
 00414b31,7,tEntityShip::vfunction64,,"float10 * __thiscall vfunction64(tEntityShip * this, float10 * __return_storage_ptr__)",rtti-class-recovery,,,,0,,function,
 00414b38,7,tEntityShip::vfunction65,,"float10 * __thiscall vfunction65(tEntityShip * this, float10 * __return_storage_ptr__)",rtti-class-recovery,,,,0,,function,
@@ -1653,7 +1645,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004309ec,12,FUN_004309ec,,,default,,,,0,,function,
 00430a0c,10,FUN_00430a0c,,,default,,,,0,,function,
 00430a16,12,FUN_00430a16,,,default,,,,0,,function,
-00430a36,116,FUN_00430a36,,,default,,,,0,,function,
+00430a2c,126,FUN_00430a2c,,,default,,,,0,,function,split-joined
 00430ab4,29,FUN_00430ab4,,,default,,,,0,,function,
 00430ad1,12,FUN_00430ad1,,,default,,,,0,,function,
 00430ae7,150,FUN_00430ae7,,,default,,,,0,,function,eh-prolog-joined
@@ -1779,8 +1771,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00433fdc,102,FUN_00433fdc,,,default,,,,0,,function,eh-prolog-joined
 00434042,29,FUN_00434042,,,default,,,,0,,function,
 0043405f,310,tNetMsg_Header::~tNetMsg_Header,,"void __thiscall ~tNetMsg_Header(tNetMsg_Header * this, int * param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\network\netcon.cpp,assert-path,,0,,function,
-00434195,201,tNetMsg_Header::~tNetMsg_Header,,"void __thiscall ~tNetMsg_Header(tNetMsg_Header * this, undefined1 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\network\netcon.cpp,assert-path,,0,,function,
-0043425e,43,FUN_0043425e,,,default,,,,0,,function,
+00434195,244,tNetMsg_Header::~tNetMsg_Header,,"void __thiscall ~tNetMsg_Header(tNetMsg_Header * this, undefined1 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\network\netcon.cpp,assert-path,,0,,function,split-joined
 00434289,36,tNetControl::vfunction6,,void __thiscall vfunction6(tNetControl * this),rtti-class-recovery,,,,0,,function,
 004342ad,62,tNetControl::vfunction7,,void __thiscall vfunction7(tNetControl * this),rtti-class-recovery,,,,0,,function,
 004342eb,184,FUN_004342eb,,,default,,,,0,,function,
@@ -1806,8 +1797,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00434a14,747,FUN_00434a14,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\network\NetMsgClass.cpp,assert-path,,0,,function,
 00434cff,15,tNetMsg::vfunction2,,"void __thiscall vfunction2(tNetMsg * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 00434d0e,15,tNetMsg::vfunction3,,"void __thiscall vfunction3(tNetMsg * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
-00434d48,20,FUN_00434d48,,,default,,,,0,,function,
-00434d5c,45,tFSCookiePart::tFSCookiePart,,tFSCookiePart * __thiscall tFSCookiePart(tFSCookiePart * this),rtti-class-recovery,,,,0,,function,
+00434d48,10,FUN_00434d48,,,default,,,,0,,function,
+00434d52,55,tFSCookiePart::tFSCookiePart,,tFSCookiePart * __thiscall tFSCookiePart(tFSCookiePart * this),rtti-class-recovery,,,,0,,function,split-joined
 00434d89,12,tPart::vfunction4,,"bool __thiscall vfunction4(tPart * this, int param_1)",rtti-class-recovery,,,,0,,function,
 00434d95,55,tFSCookiePart::vfunction5,,void __thiscall vfunction5(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00434dcc,72,tQueue<twQueueName>::tQueue<twQueueName>,,tQueue<twQueueName> * __thiscall tQueue<twQueueName>(tQueue<twQueueName> * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
@@ -1923,8 +1914,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0043588d,12,FUN_0043588d,,,default,,,,0,,function,
 004358c2,10,FUN_004358c2,,,default,,,,0,,function,
 004358cc,12,FUN_004358cc,,,default,,,,0,,function,
-00435901,20,FUN_00435901,,,default,,,,0,,function,
-00435915,118,tAudioPriorityManagerPart::tAudioPriorityManagerPart,,tAudioPriorityManagerPart * __thiscall tAudioPriorityManagerPart(tAudioPriorityManagerPart * this),rtti-class-recovery,,,,0,,function,
+00435901,10,FUN_00435901,,,default,,,,0,,function,
+0043590b,128,tAudioPriorityManagerPart::tAudioPriorityManagerPart,,tAudioPriorityManagerPart * __thiscall tAudioPriorityManagerPart(tAudioPriorityManagerPart * this),rtti-class-recovery,,,,0,,function,split-joined
 0043598b,13,tClassTrackingInfo::tClassTrackingInfo,,void __thiscall tClassTrackingInfo(tClassTrackingInfo * this),rtti-class-recovery,,,,0,,function,
 00435998,7,tClassTrackingInfo::~tClassTrackingInfo,,void __thiscall ~tClassTrackingInfo(tClassTrackingInfo * this),rtti-class-recovery,,,,0,,function,
 0043599f,8,tClassTrackingInfo::vfunction5,,bool __thiscall vfunction5(tClassTrackingInfo * this),rtti-class-recovery,,,,0,,function,
@@ -2564,8 +2555,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004479b4,160,FUN_004479b4,,,default,,,,0,,function,
 00447a54,83,FUN_00447a54,,,default,,,,0,,function,
 00447aa7,75,FUN_00447aa7,,,default,,,,0,,function,
-00447af2,31,FUN_00447af2,,,default,,,,0,,function,eh-prolog-joined
-00447b11,105,FUN_00447b11,,,default,,,,0,,function,
+00447af2,136,FUN_00447af2,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00447b7a,65,FUN_00447b7a,,,default,,,,0,,function,
 00447bbb,102,FUN_00447bbb,,,default,,,,0,,function,
 00447c21,64,FUN_00447c21,,,default,,,,0,,function,
@@ -2806,8 +2796,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0044e66f,28,tShuttleBaySystem::scalar_deleting_destructor,,"tShuttleBaySystem * __thiscall scalar_deleting_destructor(tShuttleBaySystem * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 0044e68b,64,tShuttleBaySystem::vfunction112,,"undefined1 * __thiscall vfunction112(tShuttleBaySystem * this, undefined1 * param_1, short param_2)",rtti-class-recovery,,,,0,,function,
 0044e6cb,87,tShuttleBaySystem::vfunction113,,void __thiscall vfunction113(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-0044e722,113,tShuttleBaySystem::vfunction100,,void __thiscall vfunction100(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-0044e793,177,FUN_0044e793,,,default,,,,0,,function,
+0044e722,290,tShuttleBaySystem::vfunction100,,void __thiscall vfunction100(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 0044e844,404,tShuttleBaySystem::~tShuttleBaySystem,,void __thiscall ~tShuttleBaySystem(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0044e9d8,70,tShuttleBaySystem::vfunction123,,"void __thiscall vfunction123(tShuttleBaySystem * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0044ea1e,13,tShuttleBaySystem::vfunction124,,"void __thiscall vfunction124(tShuttleBaySystem * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
@@ -2827,8 +2816,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0044f2c7,212,FUN_0044f2c7,,,default,,,,0,,function,
 0044f39b,119,FUN_0044f39b,,,default,,,,0,,function,
 0044f412,327,FUN_0044f412,,,default,,,,0,,function,eh-prolog-joined
-0044f559,54,FUN_0044f559,,,default,,,,0,,function,eh-prolog-joined
-0044f58f,700,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,,void __thiscall ~tNetMsg_kCreateShipFromSpec(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,
+0044f559,754,FUN_0044f559,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0044f88f,107,tNetMsg::~tNetMsg,,undefined4 * __thiscall ~tNetMsg(tNetMsg * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0044f8fa,60,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,,void __thiscall ~tNetMsg_kCreateShipFromSpec(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0044f936,6,tNetMsg_kCreateShipFromSpec::vfunction1,,undefined * __thiscall vfunction1(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,
@@ -3145,8 +3133,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00459c26,788,FUN_00459c26,,,default,,,,0,,function,
 0045a0f1,33,FUN_0045a0f1,,,default,,,,0,,function,
 0045a112,112,FUN_0045a112,,,default,,,,0,,function,eh-prolog-joined
-0045a182,43,FUN_0045a182,,,default,,,,0,,function,
-0045a1ad,462,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,,void __thiscall ~tNetMsg_kCreateShipFromSpec(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,
+0045a182,505,FUN_0045a182,,,default,,,,0,,function,split-joined
 0045a37b,64,tNetMsg::~tNetMsg,,undefined4 * __thiscall ~tNetMsg(tNetMsg * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0045a3bb,6,tNetMsg_kSelectMap::vfunction1,,undefined * __thiscall vfunction1(tNetMsg_kSelectMap * this),rtti-class-recovery,,,,0,,function,
 0045a3c1,54,FUN_0045a3c1,,,default,,,,0,,function,eh-prolog-joined
@@ -3159,15 +3146,13 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0045a7c2,117,FUN_0045a7c2,,,default,,,,0,,function,
 0045a837,170,FUN_0045a837,,,default,,,,0,,function,eh-prolog-joined
 0045a8e2,225,FUN_0045a8e2,,,default,,,,0,,function,eh-prolog-joined
-0045a9c4,81,FUN_0045a9c4,,,default,,,,0,,function,eh-prolog-joined
-0045aa15,595,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,,void __thiscall ~tNetMsg_kCreateShipFromSpec(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,
+0045a9c4,676,FUN_0045a9c4,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0045ac69,137,FUN_0045ac69,,,default,,,,0,,function,eh-prolog-joined
 0045acf2,163,FUN_0045acf2,,,default,,,,0,,function,
 0045ad95,1049,FUN_0045ad95,,,default,,,,0,,function,eh-prolog-joined
 0045ae3e,105,switchD_0045aded::caseD_0,,undefined __stdcall caseD_0(void),ghidra-analysis,,,,0,,function,
 0045b267,6,kNetMsg_CreatePhysicalEntity::vfunction1,,undefined * __thiscall vfunction1(kNetMsg_CreatePhysicalEntity * this),rtti-class-recovery,,,,0,,function,
-0045b26e,157,FUN_0045b26e,,,default,,,,0,,function,eh-prolog-joined
-0045b30b,992,tNetMsg_kReadyToStart::~tNetMsg_kReadyToStart,,void __thiscall ~tNetMsg_kReadyToStart(tNetMsg_kReadyToStart * this),rtti-class-recovery,,,,0,,function,
+0045b26e,1149,FUN_0045b26e,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0045b6ec,127,FUN_0045b6ec,,,default,,,,0,,function,
 0045b76b,66,tNetMsg_kSetPlayerReady::~tNetMsg_kSetPlayerReady,,"void __thiscall ~tNetMsg_kSetPlayerReady(tNetMsg_kSetPlayerReady * this, undefined1 param_1)",rtti-class-recovery,,,,0,,function,
 0045b7ad,130,FUN_0045b7ad,,,default,,,,0,,function,eh-prolog-joined
@@ -3184,8 +3169,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0045c242,64,tNetMsg::~tNetMsg,,undefined4 * __thiscall ~tNetMsg(tNetMsg * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0045c282,6,tNetMsg_kShipScriptDescription::vfunction1,,undefined * __thiscall vfunction1(tNetMsg_kShipScriptDescription * this),rtti-class-recovery,,,,0,,function,
 0045c288,54,FUN_0045c288,,,default,,,,0,,function,eh-prolog-joined
-0045c2be,53,FUN_0045c2be,,,default,,,,0,,function,eh-prolog-joined
-0045c2f3,876,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,,void __thiscall ~tNetMsg_kCreateShipFromSpec(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,
+0045c2be,929,FUN_0045c2be,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0045c65f,162,FUN_0045c65f,,,default,,,,0,,function,
 0045c701,6,FUN_0045c701,,,default,,,,0,,function,
 0045c707,476,FUN_0045c707,,,default,,,,0,,function,
@@ -3251,8 +3235,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0045df4b,41,FUN_0045df4b,,,default,,,,0,,function,
 0045df74,169,FUN_0045df74,,,default,,,,0,,function,
 0045e01d,272,FUN_0045e01d,,,default,,,,0,,function,
-0045e12d,89,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-0045e186,1,FUN_0045e186,,,default,,,,0,,function,
+0045e12d,90,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 0045e187,100,std::logic_error::logic_error,,logic_error * __thiscall logic_error(logic_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
 0045e1eb,29,std::logic_error::vfunction3,,void __thiscall vfunction3(logic_error * this),rtti-class-recovery,,,,1,stl,function,
 0045e208,61,std::logic_error::~logic_error,,void __thiscall ~logic_error(void),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
@@ -3714,8 +3697,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00472e88,166,FUN_00472e88,,,default,,,,0,,function,eh-prolog-joined
 00472f2e,240,FUN_00472f2e,,,default,,,,0,,function,
 0047301e,43,FUN_0047301e,,,default,,,,0,,function,
-00473049,30,FUN_00473049,,,default,,,,0,,function,eh-prolog-joined
-00473067,83,FUN_00473067,,,default,,,,0,,function,
+00473049,113,FUN_00473049,,,default,,,,0,,function,eh-prolog-joined;split-joined
 004730ba,135,tNetMsg_kSetPlayerReady::~tNetMsg_kSetPlayerReady,,"void __thiscall ~tNetMsg_kSetPlayerReady(tNetMsg_kSetPlayerReady * this, tNetMsg_kPlayerInfo_vftable * param_1, uint param_2)",rtti-class-recovery,,,,0,,function,
 00473141,41,FUN_00473141,,,default,,,,0,,function,
 0047316a,42,FUN_0047316a,,,default,,,,0,,function,
@@ -4013,12 +3995,10 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004817b7,56,tState_Skirmish::vfunction15,,"void __thiscall vfunction15(tState_Skirmish * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004817ef,437,FUN_004817ef,,,default,,,,0,,function,
 004819a4,120,FUN_004819a4,,,default,,,,0,,function,
-00481a1c,89,FUN_00481a1c,,,default,,,,0,,function,eh-prolog-joined
-00481a75,122,FUN_00481a75,,,default,,,,0,,function,
+00481a1c,211,FUN_00481a1c,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00481aef,259,FUN_00481aef,,,default,,,,0,,function,
 00481bf2,43,FUN_00481bf2,,,default,,,,0,,function,
-00481c1d,30,FUN_00481c1d,,,default,,,,0,,function,eh-prolog-joined
-00481c3b,83,FUN_00481c3b,,,default,,,,0,,function,
+00481c1d,113,FUN_00481c1d,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00481c8e,421,FUN_00481c8e,,,default,,,,0,,function,eh-prolog-joined
 00481e33,328,FUN_00481e33,,,default,,,,0,,function,eh-prolog-joined
 00481f7b,440,FUN_00481f7b,,,default,,,,0,,function,eh-prolog-joined
@@ -4286,17 +4266,14 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00489946,45,FUN_00489946,,,default,,,,0,,function,
 00489973,93,FUN_00489973,,,default,,,,0,,function,
 004899d0,43,FUN_004899d0,,,default,,,,0,,function,
-004899fb,37,FUN_004899fb,,,default,,,,0,,function,eh-prolog-joined
-00489a20,441,FUN_00489a20,,,default,,,,0,,function,
+004899fb,478,FUN_004899fb,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00489bd9,190,FUN_00489bd9,,,default,,,,0,,function,
 00489c97,171,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction4,,void __thiscall vfunction4(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00489d42,642,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3,,void __thiscall vfunction3(tState_VesselLibrary * this),rtti-class-recovery,,,,0,,function,
 00489fc4,249,FUN_00489fc4,,,default,,,,0,,function,
 0048a0bd,247,FUN_0048a0bd,,,default,,,,0,,function,
-0048a1b4,101,FUN_0048a1b4,,,default,,,,0,,function,eh-prolog-joined
-0048a219,124,FUN_0048a219,,,default,,,,0,,function,
-0048a2b1,30,FUN_0048a2b1,,,default,,,,0,,function,eh-prolog-joined
-0048a2cf,83,FUN_0048a2cf,,,default,,,,0,,function,
+0048a1b4,225,FUN_0048a1b4,,,default,,,,0,,function,eh-prolog-joined;split-joined
+0048a2b1,113,FUN_0048a2b1,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0048a322,34,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction15,,void __thiscall vfunction15(tState_VesselLibrary * this),rtti-class-recovery,,,,0,,function,
 0048a344,75,FUN_0048a344,,,default,,,,0,,function,
 0048a38f,89,FUN_0048a38f,,,default,,,,0,,function,
@@ -4584,26 +4561,12 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0049640b,87,tReconnector::~tReconnector,,void __thiscall ~tReconnector(tReconnector * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00496462,28,FUN_00496462,,,default,,,,0,,function,
 0049647e,7,FUN_0049647e,,,default,,,,0,,function,
-004964d1,20,FUN_004964d1,,,default,,,,0,,function,
-004964e5,20,FUN_004964e5,,,default,,,,0,,function,
-004964f9,20,FUN_004964f9,,,default,,,,0,,function,
-0049650d,8,FUN_0049650d,,,default,,,,0,,function,
+004964d1,68,FUN_004964d1,,,default,,,,0,,function,split-joined
 00496529,20,FUN_00496529,,,default,,,,0,,function,
-0049653d,20,FUN_0049653d,,,default,,,,0,,function,
-00496551,20,FUN_00496551,,,default,,,,0,,function,
-00496565,8,FUN_00496565,,,default,,,,0,,function,
-00496572,20,FUN_00496572,,,default,,,,0,,function,
-00496586,17,FUN_00496586,,,default,,,,0,,function,
-00496597,13,FUN_00496597,,,default,,,,0,,function,
-004965a4,25,FUN_004965a4,,,default,,,,0,,function,
-004965d1,20,FUN_004965d1,,,default,,,,0,,function,
-004965e5,20,FUN_004965e5,,,default,,,,0,,function,
-004965f9,20,FUN_004965f9,,,default,,,,0,,function,
-0049660d,8,FUN_0049660d,,,default,,,,0,,function,
-00496629,20,FUN_00496629,,,default,,,,0,,function,
-0049663d,20,FUN_0049663d,,,default,,,,0,,function,
-00496651,20,FUN_00496651,,,default,,,,0,,function,
-00496665,8,FUN_00496665,,,default,,,,0,,function,
+0049653d,48,FUN_0049653d,,,default,,,,0,,function,split-joined
+00496572,75,FUN_00496572,,,default,,,,0,,function,split-joined
+004965d1,68,FUN_004965d1,,,default,,,,0,,function,split-joined
+00496629,68,FUN_00496629,,,default,,,,0,,function,split-joined
 0049667d,5,thunk_FUN_00496682,,,default,,,,0,,thunk,
 00496682,85,FUN_00496682,,,default,,,,0,,function,
 004966e7,36,FUN_004966e7,,,default,,,,0,,function,
@@ -4633,8 +4596,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00498ebf,614,FUN_00498ebf,,,default,,,,0,,function,
 00499146,6,tHETTacticalSubState::vfunction4,,char * __thiscall vfunction4(tHETTacticalSubState * this),rtti-class-recovery,,,,0,,function,
 0049914c,5,tSupplyDockItem::vfunction13,,undefined1 __thiscall vfunction13(tSupplyDockItem * this),rtti-class-recovery,,,,0,,function,
-0049915b,20,FUN_0049915b,,,default,,,,0,,function,
-0049916f,52,tHETTacticalSubState::tHETTacticalSubState,,tHETTacticalSubState * __thiscall tHETTacticalSubState(tHETTacticalSubState * this),rtti-class-recovery,,,,0,,function,
+0049915b,10,FUN_0049915b,,,default,,,,0,,function,
+00499165,62,tHETTacticalSubState::tHETTacticalSubState,,tHETTacticalSubState * __thiscall tHETTacticalSubState(tHETTacticalSubState * this),rtti-class-recovery,,,,0,,function,split-joined
 004991a3,7,tSState::~tSState,,void __thiscall ~tSState(tSState * this),rtti-class-recovery,,,,0,,function,
 004991aa,29,tSState::scalar_deleting_destructor,,"undefined4 * __thiscall scalar_deleting_destructor(tSState * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 004991c7,28,tTacticalSubState::scalar_deleting_destructor,,"tTacticalSubState * __thiscall scalar_deleting_destructor(tTacticalSubState * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -4662,30 +4625,12 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0049ae63,28,tISCOutlinedRedicle::tISCOutlinedRedicle_Constructor_or_Destructor,,void __stdcall tISCOutlinedRedicle_Constructor_or_Destructor(void),rtti-class-recovery,,,,0,,function,
 0049ae8f,43,FUN_0049ae8f,,,default,,,,0,,function,
 0049aeba,1081,tISCOutlinedRedicle::vfunction1,,"void __thiscall vfunction1(tISCOutlinedRedicle * this, int * param_1, int * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
-0049b34f,20,FUN_0049b34f,,,default,,,,0,,function,
-0049b363,20,FUN_0049b363,,,default,,,,0,,function,
-0049b377,20,FUN_0049b377,,,default,,,,0,,function,
-0049b38b,8,FUN_0049b38b,,,default,,,,0,,function,
-0049b3a7,20,FUN_0049b3a7,,,default,,,,0,,function,
-0049b3bb,20,FUN_0049b3bb,,,default,,,,0,,function,
-0049b3cf,20,FUN_0049b3cf,,,default,,,,0,,function,
-0049b3e3,8,FUN_0049b3e3,,,default,,,,0,,function,
-0049b3ff,20,FUN_0049b3ff,,,default,,,,0,,function,
-0049b413,20,FUN_0049b413,,,default,,,,0,,function,
-0049b427,20,FUN_0049b427,,,default,,,,0,,function,
-0049b43b,8,FUN_0049b43b,,,default,,,,0,,function,
-0049b457,20,FUN_0049b457,,,default,,,,0,,function,
-0049b46b,20,FUN_0049b46b,,,default,,,,0,,function,
-0049b47f,20,FUN_0049b47f,,,default,,,,0,,function,
-0049b493,8,FUN_0049b493,,,default,,,,0,,function,
-0049b4af,20,FUN_0049b4af,,,default,,,,0,,function,
-0049b4c3,20,FUN_0049b4c3,,,default,,,,0,,function,
-0049b4d7,20,FUN_0049b4d7,,,default,,,,0,,function,
-0049b4eb,8,FUN_0049b4eb,,,default,,,,0,,function,
-0049b507,20,FUN_0049b507,,,default,,,,0,,function,
-0049b51b,20,FUN_0049b51b,,,default,,,,0,,function,
-0049b52f,20,FUN_0049b52f,,,default,,,,0,,function,
-0049b543,8,FUN_0049b543,,,default,,,,0,,function,
+0049b34f,68,FUN_0049b34f,,,default,,,,0,,function,split-joined
+0049b3a7,68,FUN_0049b3a7,,,default,,,,0,,function,split-joined
+0049b3ff,68,FUN_0049b3ff,,,default,,,,0,,function,split-joined
+0049b457,68,FUN_0049b457,,,default,,,,0,,function,split-joined
+0049b4af,68,FUN_0049b4af,,,default,,,,0,,function,split-joined
+0049b507,68,FUN_0049b507,,,default,,,,0,,function,split-joined
 0049b56a,95,FUN_0049b56a,,,default,,,,0,,function,
 0049b5c9,93,tKlingonRedicle::tKlingonRedicle,,tKlingonRedicle * __thiscall tKlingonRedicle(tKlingonRedicle * this),rtti-class-recovery,,,,0,,function,
 0049b626,87,FUN_0049b626,,,default,,,,0,,function,
@@ -4702,20 +4647,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0049d08e,5,thunk_FUN_0049d093,,,default,,,,0,,thunk,
 0049d093,28,FUN_0049d093,,,default,,,,0,,function,
 0049d0bf,933,FUN_0049d0bf,,,default,,,,0,,function,
-0049d4b0,20,FUN_0049d4b0,,,default,,,,0,,function,
-0049d4c4,20,FUN_0049d4c4,,,default,,,,0,,function,
-0049d4d8,20,FUN_0049d4d8,,,default,,,,0,,function,
-0049d4ec,20,FUN_0049d4ec,,,default,,,,0,,function,
-0049d500,20,FUN_0049d500,,,default,,,,0,,function,
-0049d514,20,FUN_0049d514,,,default,,,,0,,function,
-0049d528,20,FUN_0049d528,,,default,,,,0,,function,
-0049d5f8,20,FUN_0049d5f8,,,default,,,,0,,function,
-0049d60c,20,FUN_0049d60c,,,default,,,,0,,function,
-0049d620,20,FUN_0049d620,,,default,,,,0,,function,
-0049d634,20,FUN_0049d634,,,default,,,,0,,function,
-0049d648,20,FUN_0049d648,,,default,,,,0,,function,
-0049d65c,20,FUN_0049d65c,,,default,,,,0,,function,
-0049d670,20,FUN_0049d670,,,default,,,,0,,function,
+0049d4b0,140,FUN_0049d4b0,,,default,,,,0,,function,split-joined
+0049d5f8,140,FUN_0049d5f8,,,default,,,,0,,function,split-joined
 0049d73c,5,tMirakRedicle::tMirakRedicle_Constructor_or_Destructor,,,default,,,,0,,thunk,
 0049d741,28,tMirakRedicle::tMirakRedicle_Constructor_or_Destructor,,void __stdcall tMirakRedicle_Constructor_or_Destructor(void),rtti-class-recovery,,,,0,,function,
 0049d76d,43,FUN_0049d76d,,,default,,,,0,,function,
@@ -4782,9 +4715,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004a46cd,25,FUN_004a46cd,,,default,,,,0,,function,
 004a46e6,18,tValue<float>::tValue<float>,,tValue<float> * __thiscall tValue<float>(tValue<float> * this),rtti-class-recovery,,,,0,,function,
 004a46f8,27,FUN_004a46f8,,,default,,,,0,,function,
-004a475f,20,FUN_004a475f,,,default,,,,0,,function,
-004a4773,20,FUN_004a4773,,,default,,,,0,,function,
-004a4787,20,FUN_004a4787,,,default,,,,0,,function,
+004a475f,60,FUN_004a475f,,,default,,,,0,,function,split-joined
 004a479b,8,FUN_004a479b,,,default,,,,0,,function,
 004a47f9,5,tRomulanRedicle::tRomulanRedicle_Constructor_or_Destructor,,,default,,,,0,,thunk,
 004a47fe,28,tRomulanRedicle::tRomulanRedicle_Constructor_or_Destructor,,void __stdcall tRomulanRedicle_Constructor_or_Destructor(void),rtti-class-recovery,,,,0,,function,
@@ -5038,29 +4969,14 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004b0a1c,29,tHud3D::scalar_deleting_destructor,,"undefined4 * __thiscall scalar_deleting_destructor(tHud3D * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 004b0a39,994,tMyHud3D::vfunction2,,"void __thiscall vfunction2(tMyHud3D * this, int * param_1, int * param_2)",rtti-class-recovery,,,,0,,function,
 004b0e1b,1372,FUN_004b0e1b,,,default,,,,0,,function,
-004b0eb6,20,FUN_004b0eb6,,,default,,,,0,,function,
-004b0eca,20,FUN_004b0eca,,,default,,,,0,,function,
-004b0ede,20,FUN_004b0ede,,,default,,,,0,,function,
-004b0ef2,20,FUN_004b0ef2,,,default,,,,0,,function,
-004b0f06,20,FUN_004b0f06,,,default,,,,0,,function,
-004b0f1a,20,FUN_004b0f1a,,,default,,,,0,,function,
-004b0f2e,20,FUN_004b0f2e,,,default,,,,0,,function,
+004b0eb6,140,FUN_004b0eb6,,,default,,,,0,,function,split-joined
 004b14aa,48,FUN_004b14aa,,,default,,,,0,,function,
 004b14db,377,tMyHud3D::vfunction4,,"void __thiscall vfunction4(tMyHud3D * this, int * param_1, int * param_2)",rtti-class-recovery,,,,0,,function,
 004b1654,62,FUN_004b1654,,,default,,,,0,,function,
 004b1692,1055,FUN_004b1692,,,default,,,,0,,function,
-004b1ac5,20,FUN_004b1ac5,,,default,,,,0,,function,
-004b1ad9,20,FUN_004b1ad9,,,default,,,,0,,function,
-004b1aed,20,FUN_004b1aed,,,default,,,,0,,function,
-004b1b01,20,FUN_004b1b01,,,default,,,,0,,function,
-004b1b15,20,FUN_004b1b15,,,default,,,,0,,function,
-004b1b29,20,FUN_004b1b29,,,default,,,,0,,function,
-004b1b3d,20,FUN_004b1b3d,,,default,,,,0,,function,
+004b1ac5,140,FUN_004b1ac5,,,default,,,,0,,function,split-joined
 004b1ba9,656,tMyHud3D::vfunction3,,"void __thiscall vfunction3(tMyHud3D * this, int * param_1, int * param_2)",rtti-class-recovery,,,,0,,function,
-004b1e4d,20,FUN_004b1e4d,,,default,,,,0,,function,
-004b1e61,20,FUN_004b1e61,,,default,,,,0,,function,
-004b1e75,16,FUN_004b1e75,,,default,,,,0,,function,
-004b1e85,8,FUN_004b1e85,,,default,,,,0,,function,
+004b1e4d,64,FUN_004b1e4d,,,default,,,,0,,function,split-joined
 004b1eb1,8,FUN_004b1eb1,,,default,,,,0,,function,
 004b1ecd,8,FUN_004b1ecd,,,default,,,,0,,function,
 004b1ed5,1971,tMyHud3D::vfunction5,,"void __thiscall vfunction5(tMyHud3D * this, int param_1, int * param_2, int * param_3)",rtti-class-recovery,,,,0,,function,
@@ -5211,15 +5127,15 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004bc9a7,3,tGameState::vfunction2,,undefined1 __thiscall vfunction2(tGameState * this),rtti-class-recovery,,,,0,,function,
 004bc9aa,6,tStandardTacticalSubState::vfunction4,,char * __thiscall vfunction4(tStandardTacticalSubState * this),rtti-class-recovery,,,,0,,function,
 004bc9b0,3,tPhysicalEntity::vfunction31,,undefined1 __thiscall vfunction31(void),rtti-class-recovery,,,,0,,function,
-004bc9bd,20,FUN_004bc9bd,,,default,,,,0,,function,
-004bc9d1,52,tStandardTacticalSubState::tStandardTacticalSubState,,tStandardTacticalSubState * __thiscall tStandardTacticalSubState(tStandardTacticalSubState * this),rtti-class-recovery,,,,0,,function,
+004bc9bd,10,FUN_004bc9bd,,,default,,,,0,,function,
+004bc9c7,62,tStandardTacticalSubState::tStandardTacticalSubState,,tStandardTacticalSubState * __thiscall tStandardTacticalSubState(tStandardTacticalSubState * this),rtti-class-recovery,,,,0,,function,split-joined
 004bca05,28,tStandardTacticalSubState::scalar_deleting_destructor,,"tStandardTacticalSubState * __thiscall scalar_deleting_destructor(tStandardTacticalSubState * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 004bca21,56,tStandardTacticalSubState::~tStandardTacticalSubState,,void __thiscall ~tStandardTacticalSubState(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004bca59,12,FUN_004bca59,,,default,,,,0,,function,
 004bcaa7,118,FUN_004bcaa7,,,default,,,,0,,function,
 004bcb55,532,tDropListData::tDropListData,,tDropListData * __thiscall tDropListData(tDropListData * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004bcd69,20,FUN_004bcd69,,,default,,,,0,,function,
-004bcd87,159,tValueBase::~tValueBase,,void __thiscall ~tValueBase(tValueBase * this),rtti-class-recovery,,,,0,,function,
+004bcd7d,169,tValueBase::~tValueBase,,void __thiscall ~tValueBase(tValueBase * this),rtti-class-recovery,,,,0,,function,split-joined
 004bce26,224,FUN_004bce26,,,default,,,,0,,function,eh-prolog-joined
 004bcf06,15,FUN_004bcf06,,,default,,,,0,,function,
 004bcf15,29,FUN_004bcf15,,,default,,,,0,,function,
@@ -5250,11 +5166,11 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004bd5bc,137,FUN_004bd5bc,,,default,,,,0,,function,eh-prolog-joined
 004bd645,140,FUN_004bd645,,,default,,,,0,,function,eh-prolog-joined
 004bd6d1,144,FUN_004bd6d1,,,default,,,,0,,function,eh-prolog-joined
-004bd782,43,FUN_004bd782,,,default,,,,0,,function,
-004bd7ce,55,FUN_004bd7ce,,,default,,,,0,,function,
+004bd778,53,FUN_004bd778,,,default,,,,0,,function,split-joined
+004bd7c4,65,FUN_004bd7c4,,,default,,,,0,,function,split-joined
 004bd805,78,FUN_004bd805,,,default,,,,0,,function,eh-prolog-joined
 004bd853,5,tString::~tString,,,default,,,,0,,thunk,
-004bd862,114,FUN_004bd862,,,default,,,,0,,function,
+004bd858,124,FUN_004bd858,,,default,,,,0,,function,split-joined
 004bd8d4,318,FUN_004bd8d4,,,default,,,,0,,function,eh-prolog-joined
 004bda12,24,FUN_004bda12,,,default,,,,0,,function,
 004bda34,10,FUN_004bda34,,,default,,,,0,,function,
@@ -5286,8 +5202,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004bdfce,46,tListBox_BigChat_Session::vfunction66,,void __thiscall vfunction66(tListBox_BigChat_Session * this),rtti-class-recovery,,,,0,,function,
 004bdffc,212,tListBox_BigChat_Session::vfunction44,,"undefined4 __thiscall vfunction44(tListBox_BigChat_Session * this, int param_1)",rtti-class-recovery,,,,0,,function,
 004be0d0,126,FUN_004be0d0,,,default,,,,0,,function,eh-prolog-joined
-004be16f,68,FUN_004be16f,,,default,,,,0,,function,
-004be1d4,74,FUN_004be1d4,,,default,,,,0,,function,
+004be165,78,FUN_004be165,,,default,,,,0,,function,split-joined
+004be1ca,84,FUN_004be1ca,,,default,,,,0,,function,split-joined
 004be23f,11,FUN_004be23f,,,default,,,,0,,function,
 004be24a,42,FUN_004be24a,,,default,,,,0,,function,
 004be274,241,FUN_004be274,,,default,,,,0,,function,eh-prolog-joined
@@ -5297,8 +5213,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004be4df,127,FUN_004be4df,,,default,,,,0,,function,eh-prolog-joined
 004be55e,130,FUN_004be55e,,,default,,,,0,,function,eh-prolog-joined
 004be5e0,134,FUN_004be5e0,,,default,,,,0,,function,eh-prolog-joined
-004be687,68,FUN_004be687,,,default,,,,0,,function,
-004be6ec,74,FUN_004be6ec,,,default,,,,0,,function,
+004be67d,78,FUN_004be67d,,,default,,,,0,,function,split-joined
+004be6e2,84,FUN_004be6e2,,,default,,,,0,,function,split-joined
 004be736,28,tListBox_Chat_Session::scalar_deleting_destructor,,"tListBox_Select * __thiscall scalar_deleting_destructor(tListBox_Chat_Session * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 004be773,172,FUN_004be773,,,default,,,,0,,function,
 004be81f,42,FUN_004be81f,,,default,,,,0,,function,
@@ -5411,8 +5327,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004c07d8,120,tDragBar::tDragBar,,tDragBar * __thiscall tDragBar(tDragBar * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004c0850,7,tVisStateObject::vfunction14,,uint __thiscall vfunction14(tVisStateObject * this),rtti-class-recovery,,,,0,,function,
 004c0857,10,tVisStateObject::vfunction16,,uint __thiscall vfunction16(tVisStateObject * this),rtti-class-recovery,,,,0,,function,
-004c0861,11,tControl::~tControl,,void __thiscall ~tControl(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-004c086c,83,tControl::~tControl,,void __thiscall ~tControl(tControl * this),rtti-class-recovery,,,,0,,function,
+004c0861,94,tControl::~tControl,,void __thiscall ~tControl(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 004c08bf,58,tVisStateObject::~tVisStateObject,,void __thiscall ~tVisStateObject(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004c08f9,4,tControl::vfunction20,,undefined4 __thiscall vfunction20(tControl * this),rtti-class-recovery,,,,0,,function,
 004c08fd,10,tControl::vfunction21,,"void __thiscall vfunction21(tControl * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
@@ -5712,7 +5627,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004c754b,19,tListBox_Select::vfunction69,,undefined4 __thiscall vfunction69(tListBox_Select * this),rtti-class-recovery,,,,0,,function,
 004c755e,27,tListBox_Select::vfunction70,,"uint __thiscall vfunction70(tListBox_Select * this, uint param_1)",rtti-class-recovery,,,,0,,function,
 004c7579,7,tListBox_Select::vfunction71,,undefined4 __thiscall vfunction71(tListBox_Select * this),rtti-class-recovery,,,,0,,function,
-004c75a1,43,FUN_004c75a1,,,default,,,,0,,function,
+004c7597,53,FUN_004c7597,,,default,,,,0,,function,split-joined
 004c75cc,56,FUN_004c75cc,,,default,,,,0,,function,
 004c762f,10,FUN_004c762f,,,default,,,,0,,function,
 004c7639,12,FUN_004c7639,,,default,,,,0,,function,
@@ -5770,7 +5685,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004c8afe,98,FUN_004c8afe,,,default,,,,0,,function,
 004c8b60,266,FUN_004c8b60,,,default,,,,0,,function,
 004c8c6a,303,FUN_004c8c6a,,,default,,,,0,,function,
-004c8dea,43,FUN_004c8dea,,,default,,,,0,,function,
+004c8de0,53,FUN_004c8de0,,,default,,,,0,,function,split-joined
 004c8e15,53,FUN_004c8e15,,,default,,,,0,,function,eh-prolog-joined
 004c8e6b,11,tPushBtnBase::vfunction2,,void __thiscall vfunction2(tPushBtnBase * this),rtti-class-recovery,,,,0,,function,
 004c8e76,11,tPushBtn::vfunction2_for_tActionUser,,void __thiscall vfunction2_for_tActionUser(tPushBtn * this),rtti-class-recovery,,,,0,,function,
@@ -5998,12 +5913,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004cd1db,238,FUN_004cd1db,,,default,,,,0,,function,
 004cd2c9,45,FUN_004cd2c9,,,default,,,,0,,function,
 004cd2f6,45,FUN_004cd2f6,,,default,,,,0,,function,
-004cd323,115,FUN_004cd323,,,default,,,,0,,function,eh-prolog-joined
-004cd396,244,FUN_004cd396,,,default,,,,0,,function,
-004cd48a,116,FUN_004cd48a,,,default,,,,0,,function,eh-prolog-joined
-004cd4fe,571,FUN_004cd4fe,,,default,,,,0,,function,
-004cd739,45,FUN_004cd739,,,default,,,,0,,function,eh-prolog-joined
-004cd766,2487,FUN_004cd766,,,default,,,,0,,function,
+004cd323,359,FUN_004cd323,,,default,,,,0,,function,eh-prolog-joined;split-joined
+004cd48a,687,FUN_004cd48a,,,default,,,,0,,function,eh-prolog-joined;split-joined
+004cd739,2532,FUN_004cd739,,,default,,,,0,,function,eh-prolog-joined;split-joined
 004ce194,27,FUN_004ce194,,,default,,,,0,,function,
 004ce1d0,188,FUN_004ce1d0,,,default,,,,0,,function,
 004ce28c,399,FUN_004ce28c,,,default,,,,0,,function,
@@ -6133,8 +6045,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004d0a7c,7,tSFCPlayer::vfunction55,,undefined1 __thiscall vfunction55(tSFCPlayer * this),rtti-class-recovery,,,,0,,function,
 004d0a83,13,tSFCPlayer::vfunction56,,"void __thiscall vfunction56(tSFCPlayer * this, undefined1 param_1)",rtti-class-recovery,,,,0,,function,
 004d0a90,7,tSFCPlayer::vfunction57,,undefined1 __thiscall vfunction57(tSFCPlayer * this),rtti-class-recovery,,,,0,,function,
-004d0a97,28,tSFCPlayer::vfunction37,,void __thiscall vfunction37(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-004d0ab3,70,FUN_004d0ab3,,,default,,,,0,,function,
+004d0a97,98,tSFCPlayer::vfunction37,,void __thiscall vfunction37(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 004d0af9,47,tSFCPlayer::vfunction38,,int __thiscall vfunction38(tSFCPlayer * this),rtti-class-recovery,,,,0,,function,
 004d0b28,63,FUN_004d0b28,,,default,,,,0,,function,
 004d0b67,185,tSFCPlayer::vfunction107,,"void __thiscall vfunction107(tSFCPlayer * this, int param_1)",rtti-class-recovery,,,,0,,function,
@@ -6154,10 +6065,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004d0e71,13,tSFCPlayer::vfunction67,,"void __thiscall vfunction67(tSFCPlayer * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 004d0e7e,7,tSFCPlayer::vfunction68,,undefined4 __thiscall vfunction68(tSFCPlayer * this),rtti-class-recovery,,,,0,,function,
 004d0e85,49,tSFCPlayer::vfunction69,,void __thiscall vfunction69(tSFCPlayer * this),rtti-class-recovery,,,,0,,function,
-004d0eb6,30,tSFCPlayer::vfunction70,,void __thiscall vfunction70(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-004d0ed4,141,FUN_004d0ed4,,,default,,,,0,,function,
-004d0f61,31,tSFCPlayer::vfunction71,,void __thiscall vfunction71(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-004d0f80,151,FUN_004d0f80,,,default,,,,0,,function,
+004d0eb6,171,tSFCPlayer::vfunction70,,void __thiscall vfunction70(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
+004d0f61,182,tSFCPlayer::vfunction71,,void __thiscall vfunction71(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined;split-joined
 004d1017,56,tSFCPlayer::vfunction72,,"uint __thiscall vfunction72(tSFCPlayer * this, uint param_1, int param_2)",rtti-class-recovery,,,,0,,function,
 004d104f,36,tSFCPlayer::vfunction73,,void __thiscall vfunction73(tSFCPlayer * this),rtti-class-recovery,,,,0,,function,
 004d1073,141,tSFCPlayer::vfunction74,,"int * __thiscall vfunction74(tSFCPlayer * this, int param_1, int * param_2, int param_3)",rtti-class-recovery,,,,0,,function,
@@ -7165,21 +7074,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004ebc4b,23,tWeaponMgr::tWeaponCreator::tWeaponCreator,,void __thiscall tWeaponCreator(tWeaponCreator * this),rtti-class-recovery,,,,0,,function,
 004ebc62,28,tWeaponMgr::tWeaponCreator::scalar_deleting_destructor,,"tWeaponCreator * __thiscall scalar_deleting_destructor(tWeaponCreator * this, byte param_1)",rtti-class-recovery,,,,0,,function,
 004ebc7e,45,tWeaponMgr::tWeaponCreator::~tWeaponCreator,,void __thiscall ~tWeaponCreator(tWeaponCreator * this),rtti-class-recovery,,,,0,,function,
-004ebcf7,20,FUN_004ebcf7,,,default,,,,0,,function,
-004ebd0b,20,FUN_004ebd0b,,,default,,,,0,,function,
-004ebd1f,20,FUN_004ebd1f,,,default,,,,0,,function,
-004ebd33,8,FUN_004ebd33,,,default,,,,0,,function,
-004ebd4b,20,FUN_004ebd4b,,,default,,,,0,,function,
-004ebd5f,20,FUN_004ebd5f,,,default,,,,0,,function,
-004ebd73,20,FUN_004ebd73,,,default,,,,0,,function,
-004ebd87,20,FUN_004ebd87,,,default,,,,0,,function,
-004ebd9b,20,FUN_004ebd9b,,,default,,,,0,,function,
-004ebdaf,20,FUN_004ebdaf,,,default,,,,0,,function,
-004ebdc3,20,FUN_004ebdc3,,,default,,,,0,,function,
-004ec1eb,20,FUN_004ec1eb,,,default,,,,0,,function,
-004ec1ff,20,FUN_004ec1ff,,,default,,,,0,,function,
-004ec213,20,FUN_004ec213,,,default,,,,0,,function,
-004ec227,8,FUN_004ec227,,,default,,,,0,,function,
+004ebcf7,68,FUN_004ebcf7,,,default,,,,0,,function,split-joined
+004ebd4b,140,FUN_004ebd4b,,,default,,,,0,,function,split-joined
+004ec1eb,68,FUN_004ec1eb,,,default,,,,0,,function,split-joined
 004ec239,10,FUN_004ec239,,,default,,,,0,,function,
 004ec243,12,FUN_004ec243,,,default,,,,0,,function,
 004ec26a,11,tSphere::~tSphere,,void __thiscall ~tSphere(tSphere * this),rtti-class-recovery,,,,0,,function,
@@ -7210,13 +7107,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004ecfb3,243,FUN_004ecfb3,,,default,,,,0,,function,
 004ed0a6,432,FUN_004ed0a6,,,default,,,,0,,function,
 004ed256,254,tFx_Base::vfunction3,,"void __thiscall vfunction3(tFx_Base * this, int * param_1)",rtti-class-recovery,,,,0,,function,
-004ed39c,20,FUN_004ed39c,,,default,,,,0,,function,
-004ed3b0,20,FUN_004ed3b0,,,default,,,,0,,function,
-004ed3c4,20,FUN_004ed3c4,,,default,,,,0,,function,
-004ed3d8,20,FUN_004ed3d8,,,default,,,,0,,function,
-004ed3ec,20,FUN_004ed3ec,,,default,,,,0,,function,
-004ed400,20,FUN_004ed400,,,default,,,,0,,function,
-004ed414,20,FUN_004ed414,,,default,,,,0,,function,
+004ed39c,140,FUN_004ed39c,,,default,,,,0,,function,split-joined
 004ed88c,43,FUN_004ed88c,,,default,,,,0,,function,
 004ed8b7,185,tFx_Corpses::tFx_Corpses,,tFx_Corpses * __thiscall tFx_Corpses(tFx_Corpses * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004ed970,13,tFx_Corpses::vfunction14,,"float10 * __thiscall vfunction14(tFx_Corpses * this, float10 * __return_storage_ptr__)",rtti-class-recovery,,,,0,,function,
@@ -7236,20 +7127,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004eea22,11,tFx_DisruptorMuzzleFlash::~tFx_DisruptorMuzzleFlash,,void __thiscall ~tFx_DisruptorMuzzleFlash(tFx_DisruptorMuzzleFlash * this),rtti-class-recovery,,,,0,,function,
 004eea2d,640,tFx_DisruptorMuzzleFlash::vfunction2,,"void __thiscall vfunction2(tFx_DisruptorMuzzleFlash * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004eecad,99,FUN_004eecad,,,default,,,,0,,function,eh-prolog-joined
-004eeda5,20,FUN_004eeda5,,,default,,,,0,,function,
-004eedb9,20,FUN_004eedb9,,,default,,,,0,,function,
-004eedcd,20,FUN_004eedcd,,,default,,,,0,,function,
-004eede1,20,FUN_004eede1,,,default,,,,0,,function,
-004eedf5,20,FUN_004eedf5,,,default,,,,0,,function,
-004eee09,20,FUN_004eee09,,,default,,,,0,,function,
-004eee1d,20,FUN_004eee1d,,,default,,,,0,,function,
-004eef39,20,FUN_004eef39,,,default,,,,0,,function,
-004eef4d,20,FUN_004eef4d,,,default,,,,0,,function,
-004eef61,20,FUN_004eef61,,,default,,,,0,,function,
-004eef75,20,FUN_004eef75,,,default,,,,0,,function,
-004eef89,20,FUN_004eef89,,,default,,,,0,,function,
-004eef9d,20,FUN_004eef9d,,,default,,,,0,,function,
-004eefb1,20,FUN_004eefb1,,,default,,,,0,,function,
+004eeda5,140,FUN_004eeda5,,,default,,,,0,,function,split-joined
+004eef39,140,FUN_004eef39,,,default,,,,0,,function,split-joined
 004ef0bd,158,tFx_Drone::tFx_Drone,,tFx_Drone * __thiscall tFx_Drone(tFx_Drone * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004ef15b,5,tFx_Disruptor::vfunction11,,void __thiscall vfunction11(tFx_Disruptor * this),rtti-class-recovery,,,,0,,function,
 004ef160,28,tFx_Drone::scalar_deleting_destructor,,"tFx_Drone * __thiscall scalar_deleting_destructor(tFx_Drone * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -7267,8 +7146,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004f0f3d,2037,tFx_ESG::vfunction2,,"void __thiscall vfunction2(tFx_ESG * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004f1732,60,FUN_004f1732,,,default,,,,0,,function,eh-prolog-joined
 004f1c94,205,FUN_004f1c94,,,default,,,,0,,function,
-004f1d61,11,FUN_004f1d61,,,default,,,,0,,function,eh-prolog-joined
-004f1d6c,54,tFx_ESGImpact::tFx_ESGImpact,,tFx_ESGImpact * __thiscall tFx_ESGImpact(tFx_ESGImpact * this),rtti-class-recovery,,,,0,,function,
+004f1d61,65,FUN_004f1d61,,,default,,,,0,,function,eh-prolog-joined;split-joined
 004f1da2,223,tFx_ESGImpact::vfunction12,,"void __thiscall vfunction12(tFx_ESGImpact * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 004f1e81,1129,tFx_ESGImpact::vfunction2,,"void __thiscall vfunction2(tFx_ESGImpact * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004f22ea,99,FUN_004f22ea,,,default,,,,0,,function,eh-prolog-joined
@@ -7292,17 +7170,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004f316a,200,FUN_004f316a,,,default,,,,0,,function,
 004f3232,24,FUN_004f3232,,,default,,,,0,,function,
 004f324a,86,FUN_004f324a,,,default,,,,0,,function,
-004f32a0,284,FUN_004f32a0,,,default,,,,0,,function,
-004f33bc,17,FUN_004f33bc,,,default,,,,0,,function,
-004f33cd,688,FUN_004f33cd,,,default,,,,0,,function,
+004f32a0,989,FUN_004f32a0,,,default,,,,0,,function,split-joined
 004f367d,53,FUN_004f367d,,,default,,,,0,,function,eh-prolog-joined
-004f36fa,20,FUN_004f36fa,,,default,,,,0,,function,
-004f370e,20,FUN_004f370e,,,default,,,,0,,function,
-004f3722,20,FUN_004f3722,,,default,,,,0,,function,
-004f3736,20,FUN_004f3736,,,default,,,,0,,function,
-004f374a,20,FUN_004f374a,,,default,,,,0,,function,
-004f375e,20,FUN_004f375e,,,default,,,,0,,function,
-004f3772,20,FUN_004f3772,,,default,,,,0,,function,
+004f36fa,140,FUN_004f36fa,,,default,,,,0,,function,split-joined
 004f3be2,43,FUN_004f3be2,,,default,,,,0,,function,
 004f3c0d,72,tFx_Fissure::tFx_Fissure,,tFx_Fissure * __thiscall tFx_Fissure(tFx_Fissure * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004f3c55,40,tFx_Corpses::vfunction12,,"void __thiscall vfunction12(tFx_Corpses * this, undefined4 * param_1, undefined4 param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
@@ -7311,28 +7181,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004f3eda,50,FUN_004f3eda,,,default,,,,0,,function,eh-prolog-joined
 004f3f44,5,thunk_FUN_004f3f49,,,default,,,,0,,thunk,
 004f3f49,11,FUN_004f3f49,,,default,,,,0,,function,
-004f3f54,20,FUN_004f3f54,,,default,,,,0,,function,
-004f3f68,20,FUN_004f3f68,,,default,,,,0,,function,
-004f3f7c,20,FUN_004f3f7c,,,default,,,,0,,function,
-004f3f90,20,FUN_004f3f90,,,default,,,,0,,function,
-004f3fa4,20,FUN_004f3fa4,,,default,,,,0,,function,
-004f3fb8,20,FUN_004f3fb8,,,default,,,,0,,function,
-004f3fcc,20,FUN_004f3fcc,,,default,,,,0,,function,
-004f4358,8,FUN_004f4358,,,default,,,,0,,function,
-004f4360,20,FUN_004f4360,,,default,,,,0,,function,
-004f4374,20,FUN_004f4374,,,default,,,,0,,function,
-004f4388,20,FUN_004f4388,,,default,,,,0,,function,
-004f439c,20,FUN_004f439c,,,default,,,,0,,function,
-004f43b0,20,FUN_004f43b0,,,default,,,,0,,function,
-004f43c4,20,FUN_004f43c4,,,default,,,,0,,function,
-004f43d8,20,FUN_004f43d8,,,default,,,,0,,function,
-004f4454,20,FUN_004f4454,,,default,,,,0,,function,
-004f4468,20,FUN_004f4468,,,default,,,,0,,function,
-004f447c,20,FUN_004f447c,,,default,,,,0,,function,
-004f4490,20,FUN_004f4490,,,default,,,,0,,function,
-004f44a4,20,FUN_004f44a4,,,default,,,,0,,function,
-004f44b8,20,FUN_004f44b8,,,default,,,,0,,function,
-004f44cc,20,FUN_004f44cc,,,default,,,,0,,function,
+004f3f54,140,FUN_004f3f54,,,default,,,,0,,function,split-joined
+004f4358,148,FUN_004f4358,,,default,,,,0,,function,split-joined
+004f4454,140,FUN_004f4454,,,default,,,,0,,function,split-joined
 004f46b4,40,tFx_FusionCannon::tFx_FusionCannon,,"tFx_FusionCannon * __thiscall tFx_FusionCannon(tFx_FusionCannon * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 004f46dc,61,tFx_FusionCannon::vfunction12,,"void __thiscall vfunction12(tFx_FusionCannon * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 004f4719,1445,tFx_FusionCannon::vfunction2,,"void __thiscall vfunction2(tFx_FusionCannon * this, int * param_1)",rtti-class-recovery,,,,0,,function,
@@ -7345,17 +7196,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004f5568,1601,FUN_004f5568,,,default,,,,0,,function,
 004f5baa,105,tFx_HeavyPhaser::vfunction2,,"void __thiscall vfunction2(tFx_HeavyPhaser * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004f5c13,100,FUN_004f5c13,,,default,,,,0,,function,eh-prolog-joined
-004f5cf0,20,FUN_004f5cf0,,,default,,,,0,,function,
-004f5d04,20,FUN_004f5d04,,,default,,,,0,,function,
-004f5d18,20,FUN_004f5d18,,,default,,,,0,,function,
-004f5d2c,20,FUN_004f5d2c,,,default,,,,0,,function,
-004f5d40,20,FUN_004f5d40,,,default,,,,0,,function,
-004f5d54,20,FUN_004f5d54,,,default,,,,0,,function,
-004f5d68,20,FUN_004f5d68,,,default,,,,0,,function,
-004f60a0,20,FUN_004f60a0,,,default,,,,0,,function,
-004f60b4,20,FUN_004f60b4,,,default,,,,0,,function,
-004f60c8,20,FUN_004f60c8,,,default,,,,0,,function,
-004f60dc,8,FUN_004f60dc,,,default,,,,0,,function,
+004f5cf0,140,FUN_004f5cf0,,,default,,,,0,,function,split-joined
+004f60a0,68,FUN_004f60a0,,,default,,,,0,,function,split-joined
 004f60e4,43,FUN_004f60e4,,,default,,,,0,,function,
 004f610f,91,FUN_004f610f,,,default,,,,0,,function,eh-prolog-joined
 004f616a,28,tFx_HeavyPhoton::scalar_deleting_destructor,,"tFx_HeavyPhoton * __thiscall scalar_deleting_destructor(tFx_HeavyPhoton * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -7364,24 +7206,9 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004f6213,464,FUN_004f6213,,,default,,,,0,,function,
 004f63e3,758,tFx_HeavyPhoton::vfunction2,,"void __thiscall vfunction2(tFx_HeavyPhoton * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004f66d9,95,FUN_004f66d9,,,default,,,,0,,function,eh-prolog-joined
-004f67d1,20,FUN_004f67d1,,,default,,,,0,,function,
-004f67e5,20,FUN_004f67e5,,,default,,,,0,,function,
-004f67f9,20,FUN_004f67f9,,,default,,,,0,,function,
-004f680d,20,FUN_004f680d,,,default,,,,0,,function,
-004f6821,20,FUN_004f6821,,,default,,,,0,,function,
-004f6835,20,FUN_004f6835,,,default,,,,0,,function,
-004f6849,20,FUN_004f6849,,,default,,,,0,,function,
-004f6a45,20,FUN_004f6a45,,,default,,,,0,,function,
-004f6a59,20,FUN_004f6a59,,,default,,,,0,,function,
-004f6a6d,20,FUN_004f6a6d,,,default,,,,0,,function,
-004f6a81,8,FUN_004f6a81,,,default,,,,0,,function,
-004f6add,20,FUN_004f6add,,,default,,,,0,,function,
-004f6af1,20,FUN_004f6af1,,,default,,,,0,,function,
-004f6b05,20,FUN_004f6b05,,,default,,,,0,,function,
-004f6b19,20,FUN_004f6b19,,,default,,,,0,,function,
-004f6b2d,20,FUN_004f6b2d,,,default,,,,0,,function,
-004f6b41,20,FUN_004f6b41,,,default,,,,0,,function,
-004f6b55,20,FUN_004f6b55,,,default,,,,0,,function,
+004f67d1,140,FUN_004f67d1,,,default,,,,0,,function,split-joined
+004f6a45,68,FUN_004f6a45,,,default,,,,0,,function,split-joined
+004f6add,140,FUN_004f6add,,,default,,,,0,,function,split-joined
 004f6e89,30,tFx_Hellbore::tFx_Hellbore,,tFx_Hellbore * __thiscall tFx_Hellbore(tFx_Hellbore * this),rtti-class-recovery,,,,0,,function,
 004f6ea7,79,tFx_Disruptor::vfunction12,,"void __thiscall vfunction12(tFx_Disruptor * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 004f6ef6,28,tFx_Hellbore::scalar_deleting_destructor,,"tFx_Hellbore * __thiscall scalar_deleting_destructor(tFx_Hellbore * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -7465,17 +7292,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004fd903,11,tFx_MaulerMuzzleFlash::~tFx_MaulerMuzzleFlash,,void __thiscall ~tFx_MaulerMuzzleFlash(tFx_MaulerMuzzleFlash * this),rtti-class-recovery,,,,0,,function,
 004fd90e,640,tFx_MaulerMuzzleFlash::vfunction2,,"void __thiscall vfunction2(tFx_MaulerMuzzleFlash * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004fdb8e,99,FUN_004fdb8e,,,default,,,,0,,function,eh-prolog-joined
-004fdc3e,20,FUN_004fdc3e,,,default,,,,0,,function,
-004fdc52,20,FUN_004fdc52,,,default,,,,0,,function,
-004fdc66,20,FUN_004fdc66,,,default,,,,0,,function,
-004fdc7a,8,FUN_004fdc7a,,,default,,,,0,,function,
-004fdc92,20,FUN_004fdc92,,,default,,,,0,,function,
-004fdca6,20,FUN_004fdca6,,,default,,,,0,,function,
-004fdcba,20,FUN_004fdcba,,,default,,,,0,,function,
-004fdcce,20,FUN_004fdcce,,,default,,,,0,,function,
-004fdce2,20,FUN_004fdce2,,,default,,,,0,,function,
-004fdcf6,20,FUN_004fdcf6,,,default,,,,0,,function,
-004fdd0a,20,FUN_004fdd0a,,,default,,,,0,,function,
+004fdc3e,68,FUN_004fdc3e,,,default,,,,0,,function,split-joined
+004fdc92,140,FUN_004fdc92,,,default,,,,0,,function,split-joined
 004fe128,10,FUN_004fe128,,,default,,,,0,,function,
 004fe132,12,FUN_004fe132,,,default,,,,0,,function,
 004fe159,152,FUN_004fe159,,,default,,,,0,,function,
@@ -7486,25 +7304,13 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 004fe33e,469,tFx_MineBlast::vfunction16,,"void __thiscall vfunction16(tFx_MineBlast * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004fe513,627,tFx_MineBlast::vfunction2,,"void __thiscall vfunction2(tFx_MineBlast * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004fe786,99,FUN_004fe786,,,default,,,,0,,function,eh-prolog-joined
-004fe832,20,FUN_004fe832,,,default,,,,0,,function,
-004fe846,20,FUN_004fe846,,,default,,,,0,,function,
-004fe85a,20,FUN_004fe85a,,,default,,,,0,,function,
-004fe86e,20,FUN_004fe86e,,,default,,,,0,,function,
-004fe882,20,FUN_004fe882,,,default,,,,0,,function,
-004fe896,20,FUN_004fe896,,,default,,,,0,,function,
-004fe8aa,20,FUN_004fe8aa,,,default,,,,0,,function,
+004fe832,140,FUN_004fe832,,,default,,,,0,,function,split-joined
 004fed0a,70,FUN_004fed0a,,,default,,,,0,,function,
 004fed50,72,tFx_NatExplosion::tFx_NatExplosion,,tFx_NatExplosion * __thiscall tFx_NatExplosion(tFx_NatExplosion * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004fed98,488,FUN_004fed98,,,default,,,,0,,function,
 004fef80,115,tFx_NatExplosion::vfunction2,,"void __thiscall vfunction2(tFx_NatExplosion * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 004feff3,92,FUN_004feff3,,,default,,,,0,,function,eh-prolog-joined
-004ff0e8,20,FUN_004ff0e8,,,default,,,,0,,function,
-004ff0fc,20,FUN_004ff0fc,,,default,,,,0,,function,
-004ff110,20,FUN_004ff110,,,default,,,,0,,function,
-004ff124,20,FUN_004ff124,,,default,,,,0,,function,
-004ff138,20,FUN_004ff138,,,default,,,,0,,function,
-004ff14c,20,FUN_004ff14c,,,default,,,,0,,function,
-004ff160,20,FUN_004ff160,,,default,,,,0,,function,
+004ff0e8,140,FUN_004ff0e8,,,default,,,,0,,function,split-joined
 004ffac8,43,FUN_004ffac8,,,default,,,,0,,function,
 004ffaf3,72,tFx_Organian::tFx_Organian,,tFx_Organian * __thiscall tFx_Organian(tFx_Organian * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 004ffb3b,7,tFx_Organian::vfunction14,,"float10 * __thiscall vfunction14(tFx_Organian * this, float10 * __return_storage_ptr__)",rtti-class-recovery,,,,0,,function,
@@ -7515,17 +7321,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00500306,12,FUN_00500306,,,default,,,,0,,function,
 00500312,105,tFx_Phaser::vfunction2,,"void __thiscall vfunction2(tFx_Phaser * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 0050037b,95,FUN_0050037b,,,default,,,,0,,function,eh-prolog-joined
-00500453,20,FUN_00500453,,,default,,,,0,,function,
-00500467,20,FUN_00500467,,,default,,,,0,,function,
-0050047b,20,FUN_0050047b,,,default,,,,0,,function,
-0050048f,20,FUN_0050048f,,,default,,,,0,,function,
-005004a3,20,FUN_005004a3,,,default,,,,0,,function,
-005004b7,20,FUN_005004b7,,,default,,,,0,,function,
-005004cb,20,FUN_005004cb,,,default,,,,0,,function,
-00500803,20,FUN_00500803,,,default,,,,0,,function,
-00500817,20,FUN_00500817,,,default,,,,0,,function,
-0050082b,20,FUN_0050082b,,,default,,,,0,,function,
-0050083f,8,FUN_0050083f,,,default,,,,0,,function,
+00500453,140,FUN_00500453,,,default,,,,0,,function,split-joined
+00500803,68,FUN_00500803,,,default,,,,0,,function,split-joined
 00500847,43,FUN_00500847,,,default,,,,0,,function,
 00500872,91,FUN_00500872,,,default,,,,0,,function,eh-prolog-joined
 005008cd,28,tFx_Photon::scalar_deleting_destructor,,"tFx_Photon * __thiscall scalar_deleting_destructor(tFx_Photon * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -7535,20 +7332,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00500b46,234,FUN_00500b46,,,default,,,,0,,function,
 00500c30,758,tFx_Photon::vfunction2,,"void __thiscall vfunction2(tFx_Photon * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 00500f26,95,FUN_00500f26,,,default,,,,0,,function,eh-prolog-joined
-00500fe6,20,FUN_00500fe6,,,default,,,,0,,function,
-00500ffa,20,FUN_00500ffa,,,default,,,,0,,function,
-0050100e,20,FUN_0050100e,,,default,,,,0,,function,
-00501022,20,FUN_00501022,,,default,,,,0,,function,
-00501036,20,FUN_00501036,,,default,,,,0,,function,
-0050104a,20,FUN_0050104a,,,default,,,,0,,function,
-0050105e,20,FUN_0050105e,,,default,,,,0,,function,
-005019da,20,FUN_005019da,,,default,,,,0,,function,
-005019ee,20,FUN_005019ee,,,default,,,,0,,function,
-00501a02,20,FUN_00501a02,,,default,,,,0,,function,
-00501a16,20,FUN_00501a16,,,default,,,,0,,function,
-00501a2a,20,FUN_00501a2a,,,default,,,,0,,function,
-00501a3e,20,FUN_00501a3e,,,default,,,,0,,function,
-00501a52,20,FUN_00501a52,,,default,,,,0,,function,
+00500fe6,140,FUN_00500fe6,,,default,,,,0,,function,split-joined
+005019da,140,FUN_005019da,,,default,,,,0,,function,split-joined
 00501b0e,197,FUN_00501b0e,,,default,,,,0,,function,
 00501bd3,91,tFx_Plasma::tFx_Plasma,,tFx_Plasma * __thiscall tFx_Plasma(tFx_Plasma * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00501c2e,5,tFx_Plasma::vfunction11,,void __thiscall vfunction11(tFx_Plasma * this),rtti-class-recovery,,,,0,,function,
@@ -7561,20 +7346,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00501fed,825,tFx_Plasma::vfunction2,,"void __thiscall vfunction2(tFx_Plasma * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 00502326,211,tFx_Plasma::vfunction13,,void __thiscall vfunction13(tFx_Plasma * this),rtti-class-recovery,,,,0,,function,
 005023f9,98,FUN_005023f9,,,default,,,,0,,function,eh-prolog-joined
-005024e0,20,FUN_005024e0,,,default,,,,0,,function,
-005024f4,20,FUN_005024f4,,,default,,,,0,,function,
-00502508,16,FUN_00502508,,,default,,,,0,,function,
-00502518,20,FUN_00502518,,,default,,,,0,,function,
-0050252c,20,FUN_0050252c,,,default,,,,0,,function,
-00502540,20,FUN_00502540,,,default,,,,0,,function,
-00502554,16,FUN_00502554,,,default,,,,0,,function,
-00502614,20,FUN_00502614,,,default,,,,0,,function,
-00502628,20,FUN_00502628,,,default,,,,0,,function,
-0050263c,20,FUN_0050263c,,,default,,,,0,,function,
-00502650,20,FUN_00502650,,,default,,,,0,,function,
-00502664,20,FUN_00502664,,,default,,,,0,,function,
-00502678,20,FUN_00502678,,,default,,,,0,,function,
-0050268c,20,FUN_0050268c,,,default,,,,0,,function,
+005024e0,132,FUN_005024e0,,,default,,,,0,,function,split-joined
+00502614,140,FUN_00502614,,,default,,,,0,,function,split-joined
 00502b0a,43,FUN_00502b0a,,,default,,,,0,,function,
 00502b35,103,tFx_PPDWave::tFx_PPDWave,,tFx_PPDWave * __thiscall tFx_PPDWave(tFx_PPDWave * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00502b9c,184,tFx_PPDWave::vfunction12,,"void __thiscall vfunction12(tFx_PPDWave * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
@@ -7609,89 +7382,48 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00504316,35,FUN_00504316,,,default,,,,0,,function,
 00504339,95,FUN_00504339,,,default,,,,0,,function,eh-prolog-joined
 00504399,5,thunk_FUN_00504316,,,default,,,,0,,thunk,
-005043ea,20,FUN_005043ea,,,default,,,,0,,function,
-005043fe,20,FUN_005043fe,,,default,,,,0,,function,
-00504412,20,FUN_00504412,,,default,,,,0,,function,
-00504426,8,FUN_00504426,,,default,,,,0,,function,
+005043ea,68,FUN_005043ea,,,default,,,,0,,function,split-joined
 0050442e,5,thunk_FUN_00504433,,,default,,,,0,,thunk,
-00504433,15,FUN_00504433,,,default,,,,0,,function,
-00504442,6,FUN_00504442,,,default,,,,0,,function,
-00504456,20,FUN_00504456,,,default,,,,0,,function,
-0050446a,20,FUN_0050446a,,,default,,,,0,,function,
-0050447e,8,FUN_0050447e,,,default,,,,0,,function,
-00504496,20,FUN_00504496,,,default,,,,0,,function,
-005044aa,20,FUN_005044aa,,,default,,,,0,,function,
-005044be,20,FUN_005044be,,,default,,,,0,,function,
-005044d2,8,FUN_005044d2,,,default,,,,0,,function,
+00504433,21,FUN_00504433,,,default,,,,0,,function,split-joined
+00504456,48,FUN_00504456,,,default,,,,0,,function,split-joined
+00504496,68,FUN_00504496,,,default,,,,0,,function,split-joined
 005044da,38,tFx_ProximityDetonation::tFx_ProximityDetonation,,tFx_ProximityDetonation * __thiscall tFx_ProximityDetonation(tFx_ProximityDetonation * this),rtti-class-recovery,,,,0,,function,
 00504500,1522,FUN_00504500,,,default,,,,0,,function,
 00504af2,115,tFx_ProximityDetonation::vfunction2,,"void __thiscall vfunction2(tFx_ProximityDetonation * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 00504b65,92,FUN_00504b65,,,default,,,,0,,function,eh-prolog-joined
 00504bfa,5,thunk_FUN_00504bff,,,default,,,,0,,thunk,
 00504bff,11,FUN_00504bff,,,default,,,,0,,function,
-00504c0a,20,FUN_00504c0a,,,default,,,,0,,function,
-00504c1e,20,FUN_00504c1e,,,default,,,,0,,function,
-00504c32,20,FUN_00504c32,,,default,,,,0,,function,
-00504c5a,20,FUN_00504c5a,,,default,,,,0,,function,
-00504c6e,20,FUN_00504c6e,,,default,,,,0,,function,
-00504c82,20,FUN_00504c82,,,default,,,,0,,function,
-00504c96,20,FUN_00504c96,,,default,,,,0,,function,
-00504caa,20,FUN_00504caa,,,default,,,,0,,function,
-00504cbe,20,FUN_00504cbe,,,default,,,,0,,function,
-00504cd2,20,FUN_00504cd2,,,default,,,,0,,function,
+00504c0a,60,FUN_00504c0a,,,default,,,,0,,function,split-joined
+00504c5a,140,FUN_00504c5a,,,default,,,,0,,function,split-joined
 005050e2,11,FUN_005050e2,,,default,,,,0,,function,
 005050ed,70,FUN_005050ed,,,default,,,,0,,function,
 00505133,72,tFx_Pulsar::tFx_Pulsar,,tFx_Pulsar * __thiscall tFx_Pulsar(tFx_Pulsar * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0050517b,7,tFx_Pulsar::vfunction14,,"float10 * __thiscall vfunction14(tFx_Pulsar * this, float10 * __return_storage_ptr__)",rtti-class-recovery,,,,0,,function,
 00505182,618,tFx_Pulsar::vfunction2,,"void __thiscall vfunction2(tFx_Pulsar * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 005053ec,50,FUN_005053ec,,,default,,,,0,,function,eh-prolog-joined
-0050546a,20,FUN_0050546a,,,default,,,,0,,function,
-0050547e,20,FUN_0050547e,,,default,,,,0,,function,
-00505492,20,FUN_00505492,,,default,,,,0,,function,
-005054a6,8,FUN_005054a6,,,default,,,,0,,function,
-005054c2,20,FUN_005054c2,,,default,,,,0,,function,
-005054d6,20,FUN_005054d6,,,default,,,,0,,function,
-005054ea,20,FUN_005054ea,,,default,,,,0,,function,
-005054fe,8,FUN_005054fe,,,default,,,,0,,function,
-00505516,20,FUN_00505516,,,default,,,,0,,function,
-0050552a,20,FUN_0050552a,,,default,,,,0,,function,
-0050553e,20,FUN_0050553e,,,default,,,,0,,function,
-00505552,8,FUN_00505552,,,default,,,,0,,function,
+0050546a,68,FUN_0050546a,,,default,,,,0,,function,split-joined
+005054c2,68,FUN_005054c2,,,default,,,,0,,function,split-joined
+00505516,68,FUN_00505516,,,default,,,,0,,function,split-joined
 0050555a,38,tFx_Shockwave::tFx_Shockwave,,tFx_Shockwave * __thiscall tFx_Shockwave(tFx_Shockwave * this),rtti-class-recovery,,,,0,,function,
 00505580,1815,FUN_00505580,,,default,,,,0,,function,
 00505c97,115,tFx_Shockwave::vfunction2,,"void __thiscall vfunction2(tFx_Shockwave * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 00505d0a,92,FUN_00505d0a,,,default,,,,0,,function,eh-prolog-joined
-00505daf,20,FUN_00505daf,,,default,,,,0,,function,
-00505dc3,20,FUN_00505dc3,,,default,,,,0,,function,
-00505dd7,20,FUN_00505dd7,,,default,,,,0,,function,
-00505deb,20,FUN_00505deb,,,default,,,,0,,function,
-00505dff,20,FUN_00505dff,,,default,,,,0,,function,
-00505e13,20,FUN_00505e13,,,default,,,,0,,function,
-00505e27,20,FUN_00505e27,,,default,,,,0,,function,
-0050629b,20,FUN_0050629b,,,default,,,,0,,function,
-005062af,20,FUN_005062af,,,default,,,,0,,function,
-005062c3,20,FUN_005062c3,,,default,,,,0,,function,
-005062d7,20,FUN_005062d7,,,default,,,,0,,function,
-005062eb,20,FUN_005062eb,,,default,,,,0,,function,
-005062ff,20,FUN_005062ff,,,default,,,,0,,function,
-00506313,20,FUN_00506313,,,default,,,,0,,function,
+00505daf,140,FUN_00505daf,,,default,,,,0,,function,split-joined
+0050629b,80,FUN_0050629b,,,default,,,,0,,function,split-joined
+005062eb,60,FUN_005062eb,,,default,,,,0,,function,split-joined
 0050678f,95,FUN_0050678f,,,default,,,,0,,function,
 005067ee,72,tFx_Shockwave2::tFx_Shockwave2,,tFx_Shockwave2 * __thiscall tFx_Shockwave2(tFx_Shockwave2 * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00506836,1630,FUN_00506836,,,default,,,,0,,function,
 00506e94,115,tFx_Shockwave2::vfunction2,,"void __thiscall vfunction2(tFx_Shockwave2 * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 00506f07,92,FUN_00506f07,,,default,,,,0,,function,eh-prolog-joined
-00506fb0,20,FUN_00506fb0,,,default,,,,0,,function,
-00506fc4,20,FUN_00506fc4,,,default,,,,0,,function,
-00506fd8,20,FUN_00506fd8,,,default,,,,0,,function,
-00506fec,8,FUN_00506fec,,,default,,,,0,,function,
+00506fb0,68,FUN_00506fb0,,,default,,,,0,,function,split-joined
 00507018,8,FUN_00507018,,,default,,,,0,,function,
 00507020,70,tFx_Tractor::tFx_Tractor,,tFx_Tractor * __thiscall tFx_Tractor(tFx_Tractor * this),rtti-class-recovery,,,,0,,function,
 00507066,152,tFx_Tractor::vfunction12,,"void __thiscall vfunction12(tFx_Tractor * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 005070fe,1904,tFx_Tractor::vfunction2,,"void __thiscall vfunction2(tFx_Tractor * this, int * param_1)",rtti-class-recovery,,,,0,,function,
 0050786e,92,FUN_0050786e,,,default,,,,0,,function,eh-prolog-joined
 00507903,8,FUN_00507903,,,default,,,,0,,function,
-0050790b,12,FUN_0050790b,,,default,,,,0,,function,eh-prolog-joined
-00507917,271,tFx_Transporter::tFx_Transporter,,tFx_Transporter * __thiscall tFx_Transporter(tFx_Transporter * this),rtti-class-recovery,,,,0,,function,
+0050790b,283,FUN_0050790b,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00507a26,196,tFx_Transporter::vfunction12,,"void __thiscall vfunction12(tFx_Transporter * this, undefined4 * param_1, undefined4 * param_2, undefined4 param_3)",rtti-class-recovery,,,,0,,function,
 00507aea,1139,tFx_Transporter::vfunction16,,"void __thiscall vfunction16(tFx_Transporter * this, int * param_1, int param_2)",rtti-class-recovery,,,,0,,function,
 00507f5d,78,FUN_00507f5d,,,default,,,,0,,function,
@@ -7840,8 +7572,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0050cec5,48,FUN_0050cec5,,,default,,,,0,,function,
 0050cef5,517,FUN_0050cef5,,,default,,,,0,,function,
 0050d0fa,786,FUN_0050d0fa,,,default,,,,0,,function,eh-prolog-joined
-0050d40c,247,FUN_0050d40c,,,default,,,,0,,function,
-0050d503,54,FUN_0050d503,,,default,,,,0,,function,
+0050d40c,301,FUN_0050d40c,,,default,,,,0,,function,split-joined
 0050d539,179,FUN_0050d539,,,default,,,,0,,function,eh-prolog-joined
 0050d5ec,285,FUN_0050d5ec,,,default,,,,0,,function,
 0050d709,152,FUN_0050d709,,,default,,,,0,,function,
@@ -8355,6 +8086,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00520fea,87,tAIDesignateTargetsCalc::~tAIDesignateTargetsCalc,,void __thiscall ~tAIDesignateTargetsCalc(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00521041,264,tAIDesignateTargetsCalc::vfunction6,,void __thiscall vfunction6(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00521149,485,tAIDesignateTargetsCalc::vfunction7,,void __thiscall vfunction7(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
+0052132e,20,FUN_0052132e,,,default,,,,0,,function,added
 00521342,270,FUN_00521342,,,default,,,,0,,function,
 00521450,224,FUN_00521450,,,default,,,,0,,function,
 00521530,25,FUN_00521530,,,default,,,,0,,function,
@@ -8746,8 +8478,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0052c7cc,252,tNetMsg::~tNetMsg,,void __thiscall ~tNetMsg(tNetMsg * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 0052c8c8,28,FUN_0052c8c8,,,default,,,,0,,function,
 0052c8e4,28,FUN_0052c8e4,,,default,,,,0,,function,
-0052c900,46,FUN_0052c900,,,default,,,,0,,function,eh-prolog-joined
-0052c92e,103,FUN_0052c92e,,,default,,,,0,,function,
+0052c900,149,FUN_0052c900,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0052c995,179,FUN_0052c995,,,default,,,,0,,function,
 0052ca48,15,FUN_0052ca48,,,default,,,,0,,function,
 0052ca57,674,FUN_0052ca57,,,default,,,,0,,function,eh-prolog-joined
@@ -8810,8 +8541,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0052e6a0,866,FUN_0052e6a0,,,default,,,,0,,function,
 0052ea02,8,FUN_0052ea02,,,default,,,,0,,function,
 0052ea0a,8,FUN_0052ea0a,,,default,,,,0,,function,
-0052ea12,181,FUN_0052ea12,,,default,,,,0,,function,eh-prolog-joined
-0052eac7,377,FUN_0052eac7,,,default,,,,0,,function,
+0052ea12,558,FUN_0052ea12,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0052ec40,159,FUN_0052ec40,,,default,,,,0,,function,
 0052ecdf,21,FUN_0052ecdf,,,default,,,,0,,function,
 0052ecf4,6534,FUN_0052ecf4,,,default,,,,0,,function,eh-prolog-joined
@@ -8946,13 +8676,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 00535d1b,148,FUN_00535d1b,,,default,,,,0,,function,eh-prolog-joined
 00535daf,49,FUN_00535daf,,,default,,,,0,,function,
 00535de0,192,FUN_00535de0,,,default,,,,0,,function,
-00535f41,20,FUN_00535f41,,,default,,,,0,,function,
-00535f55,20,FUN_00535f55,,,default,,,,0,,function,
-00535f69,20,FUN_00535f69,,,default,,,,0,,function,
-00535f7d,20,FUN_00535f7d,,,default,,,,0,,function,
-00535f91,20,FUN_00535f91,,,default,,,,0,,function,
-00535fa5,20,FUN_00535fa5,,,default,,,,0,,function,
-00535fb9,20,FUN_00535fb9,,,default,,,,0,,function,
+00535f41,140,FUN_00535f41,,,default,,,,0,,function,split-joined
 00536419,80,tETrait_DoomsdayMouth::tETrait_DoomsdayMouth,,tETrait_DoomsdayMouth * __thiscall tETrait_DoomsdayMouth(tETrait_DoomsdayMouth * this),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 00536469,6,tETrait_DoomsdayMouth::vfunction6,,undefined * __thiscall vfunction6(tETrait_DoomsdayMouth * this),rtti-class-recovery,,,,0,,function,
 0053646f,28,tETrait_DoomsdayMouth::scalar_deleting_destructor,,"tETrait_DoomsdayMouth * __thiscall scalar_deleting_destructor(tETrait_DoomsdayMouth * this, byte param_1)",rtti-class-recovery,,,,0,,function,
@@ -10717,8 +10441,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0055e9c7,40,nStoredProcedureArguments::tRequestRemoveBase::vfunction3,,"void __thiscall vfunction3(tRequestRemoveBase * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0055ea10,28,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::scalar_deleting_destructor,,"void * __thiscall scalar_deleting_destructor(tGetNotifiesResponse * this, uint param_1)",ghidra-fid-vs,,,,1,crt,function,
 0055ea2c,53,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::~tGetNotifiesResponse,,void __thiscall ~tGetNotifiesResponse(tGetNotifiesResponse * this),ghidra-fid-vs,,,,0,,function,eh-prolog-joined
-0055ea61,11,FUN_0055ea61,,,default,,,,0,,function,eh-prolog-joined
-0055ea6c,51,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::tGetNotifiesResponse,,tGetNotifiesResponse * __thiscall tGetNotifiesResponse(tGetNotifiesResponse * this),rtti-class-recovery,,,,0,,function,
+0055ea61,62,FUN_0055ea61,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0055ea9f,31,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::vfunction2,,"void __thiscall vfunction2(tGetNotifiesResponse * this, uint param_1)",rtti-class-recovery,,,,0,,function,
 0055eabe,31,nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::vfunction3,,"void __thiscall vfunction3(tGetNotifiesResponse * this, int param_1)",rtti-class-recovery,,,,0,,function,
 0055eadd,18,nStoredProcedureArguments::tGetNotifies::tGetNotifies,,tGetNotifies * __thiscall tGetNotifies(tGetNotifies * this),rtti-class-recovery,,,,0,,function,
@@ -13120,8 +12843,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005c1298,67,FUN_005c1298,,,default,,,,0,,function,eh-prolog-joined
 005c12db,67,FUN_005c12db,,,default,,,,0,,function,eh-prolog-joined
 005c131e,67,FUN_005c131e,,,default,,,,0,,function,eh-prolog-joined
-005c1361,11,FUN_005c1361,,,default,,,,0,,function,eh-prolog-joined
-005c136c,54,FUN_005c136c,,,default,,,,0,,function,
+005c1361,65,FUN_005c1361,,,default,,,,0,,function,eh-prolog-joined;split-joined
 005c13a2,70,FUN_005c13a2,,,default,,,,0,,function,eh-prolog-joined
 005c13e8,67,FUN_005c13e8,,,default,,,,0,,function,eh-prolog-joined
 005c142b,71,FUN_005c142b,,,default,,,,0,,function,eh-prolog-joined
@@ -14538,8 +14260,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005e95a7,17,Catch@005e95a7,,undefined Catch@005e95a7(void),eh-analyzer,,,,0,,eh-funclet,
 005e95b8,25,FUN_005e95b8,,,default,,,,0,,function,
 005e95d1,86,FUN_005e95d1,,,default,,,,0,,function,
-005e9627,89,std::out_of_range::~out_of_range,,void __thiscall ~out_of_range(out_of_range * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-005e9680,1,FUN_005e9680,,,default,,,,0,,function,
+005e9627,90,std::out_of_range::~out_of_range,,void __thiscall ~out_of_range(out_of_range * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 005e9681,28,std::logic_error::~logic_error,,void __thiscall ~logic_error(logic_error * this),rtti-class-recovery,,,,1,stl,function,
 005e969d,29,std::out_of_range::vfunction3,,void __thiscall vfunction3(out_of_range * this),rtti-class-recovery,,,,1,stl,function,
 005e96ba,28,std::out_of_range::scalar_deleting_destructor,,"out_of_range * __thiscall scalar_deleting_destructor(out_of_range * this, byte param_1)",rtti-class-recovery,,,,1,stl,function,
@@ -14560,8 +14281,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005ea1fe,619,FUN_005ea1fe,,,default,,,,0,,function,
 005ea469,56,FUN_005ea469,,,default,,,,0,,function,
 005ea4a1,324,FUN_005ea4a1,,,default,,,,0,,function,
-005ea5e5,89,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-005ea63e,1,FUN_005ea63e,,,default,,,,0,,function,
+005ea5e5,90,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 005ea63f,332,FUN_005ea63f,,,default,,,,0,,function,
 005ea78b,59,FUN_005ea78b,,,default,,,,0,,function,
 005ea7c6,50,FUN_005ea7c6,,,default,,,,0,,function,
@@ -14836,7 +14556,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005f1390,28,tCharacterLogOnRelayC::scalar_deleting_destructor,,"tCharacterLogOnRelayC * __thiscall scalar_deleting_destructor(tCharacterLogOnRelayC * this, byte param_1)",rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,neighbour,,0,,function,
 005f13ac,5,tRelay::~tRelay,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,neighbour,,0,,thunk,
 005f13b1,88,tCharacterLogOnRelayC::vfunction5,,void __thiscall vfunction5(tCharacterLogOnRelayC * this),rtti-class-recovery,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,neighbour,,0,,function,
-005f1413,58,FUN_005f1413,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,neighbour,,0,,function,
+005f1409,68,FUN_005f1409,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,neighbour,,0,,function,split-joined
 005f144d,68,FUN_005f144d,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,neighbour,,0,,function,eh-prolog-joined
 005f1491,276,FUN_005f1491,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,assert-path,,0,,function,eh-prolog-joined
 005f15a5,302,FUN_005f15a5,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientCharacter\CharacterLogOnRelayC.cpp,assert-path,,0,,function,eh-prolog-joined
@@ -14890,8 +14610,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005f3bbb,54,FUN_005f3bbb,,,default,,,,0,,function,
 005f3bf1,94,FUN_005f3bf1,,,default,,,,0,,function,eh-prolog-joined
 005f3c4f,56,FUN_005f3c4f,,,default,,,,0,,function,
-005f3c87,89,std::out_of_range::~out_of_range,,void __thiscall ~out_of_range(out_of_range * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-005f3ce0,1,FUN_005f3ce0,,,default,,,,0,,function,
+005f3c87,90,std::out_of_range::~out_of_range,,void __thiscall ~out_of_range(out_of_range * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 005f3ce1,81,FUN_005f3ce1,,,default,,,,0,,function,
 005f3d32,116,FUN_005f3d32,,,default,,,,0,,function,
 005f3da6,20,FUN_005f3da6,,,default,,,,0,,function,
@@ -14957,19 +14676,14 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005f5594,96,tMetaClientSupplyDockPanel::vfunction20,,void __thiscall vfunction20(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005f55f4,353,tMetaClientSupplyDockPanel::vfunction15,,void __thiscall vfunction15(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
 005f5848,172,tMetaClientSupplyDockPanel::vfunction16,,void __thiscall vfunction16(void),rtti-class-recovery,,,,0,,function,eh-prolog-joined
-005f58f4,47,FUN_005f58f4,,,default,,,,0,,function,eh-prolog-joined
-005f5923,48,FUN_005f5923,,,default,,,,0,,function,
+005f58f4,95,FUN_005f58f4,,,default,,,,0,,function,eh-prolog-joined;split-joined
 005f5953,164,FUN_005f5953,,,default,,,,0,,function,eh-prolog-joined
 005f59f7,195,FUN_005f59f7,,,default,,,,0,,function,eh-prolog-joined
 005f5abd,91,FUN_005f5abd,,,default,,,,0,,function,
-005f5b18,77,FUN_005f5b18,,,default,,,,0,,function,eh-prolog-joined
-005f5b65,1264,FUN_005f5b65,,,default,,,,0,,function,
-005f6055,154,FUN_005f6055,,,default,,,,0,,function,eh-prolog-joined
-005f60ef,236,FUN_005f60ef,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,assert-path,,0,,function,
-005f61db,101,FUN_005f61db,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,neighbour,,0,,function,eh-prolog-joined
-005f6240,292,FUN_005f6240,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,assert-path,,0,,function,
-005f6364,404,FUN_005f6364,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,neighbour,,0,,function,eh-prolog-joined
-005f64f8,285,FUN_005f64f8,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,assert-path,,0,,function,
+005f5b18,1341,FUN_005f5b18,,,default,,,,0,,function,eh-prolog-joined;split-joined
+005f6055,390,FUN_005f6055,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,assert-path,,0,,function,eh-prolog-joined;split-joined
+005f61db,393,FUN_005f61db,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,assert-path,,0,,function,eh-prolog-joined;split-joined
+005f6364,689,FUN_005f6364,,,default,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp,assert-path,,0,,function,eh-prolog-joined;split-joined
 005f6615,126,FUN_005f6615,,,default,,,,0,,function,eh-prolog-joined
 005f6693,262,FUN_005f6693,,,default,,,,0,,function,eh-prolog-joined
 005f6799,678,FUN_005f6799,,,default,,,,0,,function,eh-prolog-joined
@@ -15042,10 +14756,8 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 005f7db6,52,FUN_005f7db6,,,default,,,,0,,function,
 005f7dea,272,FUN_005f7dea,,,default,,,,0,,function,
 005f7efa,38,FUN_005f7efa,,,default,,,,0,,function,
-005f7f20,89,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-005f7f79,1,FUN_005f7f79,,,default,,,,0,,function,
-005f7f7a,89,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-005f7fd3,1,FUN_005f7fd3,,,default,,,,0,,function,
+005f7f20,90,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
+005f7f7a,90,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 005f7fd4,89,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
 005f802d,34,FUN_005f802d,,,default,,,,0,,function,
 005f8066,740,FUN_005f8066,,,default,,,,0,,function,eh-prolog-joined
@@ -15818,8 +15530,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0060eee6,104,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1)",rtti-class-recovery,,,,0,,function,
 0060ef4e,78,FUN_0060ef4e,,,default,,,,0,,function,
 0060ef9c,31,FUN_0060ef9c,,,default,,,,0,,function,
-0060efbb,50,FUN_0060efbb,,,default,,,,0,,function,eh-prolog-joined
-0060efed,402,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,,void __thiscall ~tNetMsg_kCreateShipFromSpec(tNetMsg_kCreateShipFromSpec * this),rtti-class-recovery,,,,0,,function,
+0060efbb,452,FUN_0060efbb,,,default,,,,0,,function,eh-prolog-joined;split-joined
 0060f17f,129,kNetMsg_CreatePhysicalEntity::~kNetMsg_CreatePhysicalEntity,,"void __thiscall ~kNetMsg_CreatePhysicalEntity(kNetMsg_CreatePhysicalEntity * this, undefined4 param_1, undefined4 param_2)",rtti-class-recovery,,,,0,,function,
 0060f200,87,FUN_0060f200,,,default,,,,0,,function,
 0060f257,62,FUN_0060f257,,,default,,,,0,,function,
@@ -19025,8 +18736,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006b37b0,260,FUN_006b37b0,,,default,,,,0,,function,
 006b3e10,273,FUN_006b3e10,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,assert-path,,0,,function,
 006b3f21,70,Catch@006b3f21,,undefined Catch@006b3f21(void),eh-analyzer,,,,0,,eh-funclet,
-006b3f80,126,FUN_006b3f80,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,neighbour,,0,,function,
-006b3ffe,4,FUN_006b3ffe,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,neighbour,,0,,function,
+006b3f80,130,FUN_006b3f80,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,neighbour,,0,,function,split-joined
 006b4010,117,FUN_006b4010,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,neighbour,,0,,function,
 006b4090,695,FUN_006b4090,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,neighbour,,0,,function,
 006b4350,5,FUN_006b4350,,,default,D:\work\QSI\Projects\CORE\dmp3d\glsurface\tDDSurfMgr.cpp,neighbour,,0,,function,
@@ -19843,8 +19553,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006e1680,52,FUN_006e1680,,,default,,,,0,,function,
 006e16c0,26,FUN_006e16c0,,,default,,,,0,,function,
 006e16e0,22,FUN_006e16e0,,,default,,,,0,,function,
-006e1700,222,FUN_006e1700,,,default,,,,0,,function,
-006e17de,30,FUN_006e17de,,,default,,,,0,,function,
+006e1700,252,FUN_006e1700,,,default,,,,0,,function,split-joined
 006e1800,62,WONAPI::ArithmeticException::~ArithmeticException,,void __thiscall ~ArithmeticException(ArithmeticException * this),rtti-class-recovery,,,,1,wonapi,function,
 006e1840,352,FUN_006e1840,,,default,,,,0,,function,
 006e19a0,12,FUN_006e19a0,,,default,,,,0,,function,
@@ -20410,8 +20119,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 006fcb40,95,tDynamicAllocator::mAllocateClass,?mAllocateClass@tDynamicAllocator@@QAEPAVtAllocatedClass@@J@Z,"tAllocatedClass * __thiscall mAllocateClass(tDynamicAllocator * this, long param_1)",sdklib-exact,,,,0,,function,sdk-fid;sdklib-exact
 006fcba0,107,tDynamicAllocator::mGetAllocatorID,?mGetAllocatorID@tDynamicAllocator@@QAEJABVtype_info@@@Z,"long __thiscall mGetAllocatorID(tDynamicAllocator * this, type_info * param_1)",sdk-fid,,,,0,,function,sdk-fid
 006fcc10,107,tDynamicAllocator::mGetAllocatorID,?mGetAllocatorID@tDynamicAllocator@@QAEJPBD@Z,"long __thiscall mGetAllocatorID(tDynamicAllocator * this, char * param_1)",sdk-fid,,,,0,,function,sdk-fid
-006fcc80,217,"std::vector<tDynamicAllocator::tAllocatorInfo,std::allocator<tDynamicAllocator::tAllocatorInfo>_>::_Xran",?_Xran@?$vector@VtAllocatorInfo@tDynamicAllocator@@V?$allocator@VtAllocatorInfo@tDynamicAllocator@@@std@@@std@@IBEXXZ,"void __thiscall _Xran(vector<tDynamicAllocator::tAllocatorInfo,std::allocator<tDynamicAllocator::tAllocatorInfo>_> * this)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
-006fcd59,7,FUN_006fcd59,,,default,,,,0,,function,
+006fcc80,224,"std::vector<tDynamicAllocator::tAllocatorInfo,std::allocator<tDynamicAllocator::tAllocatorInfo>_>::_Xran",?_Xran@?$vector@VtAllocatorInfo@tDynamicAllocator@@V?$allocator@VtAllocatorInfo@tDynamicAllocator@@@std@@@std@@IBEXXZ,"void __thiscall _Xran(vector<tDynamicAllocator::tAllocatorInfo,std::allocator<tDynamicAllocator::tAllocatorInfo>_> * this)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact;split-joined
 006fcd60,579,"std::vector<tDynamicAllocator::tAllocatorInfo,std::allocator<tDynamicAllocator::tAllocatorInfo>_>::insert",?insert@?$vector@VtAllocatorInfo@tDynamicAllocator@@V?$allocator@VtAllocatorInfo@tDynamicAllocator@@@std@@@std@@QAEXPAVtAllocatorInfo@tDynamicAllocator@@IABV34@@Z,"void __thiscall insert(vector<tDynamicAllocator::tAllocatorInfo,std::allocator<tDynamicAllocator::tAllocatorInfo>_> * this, tAllocatorInfo * param_1, uint param_2, tAllocatorInfo * param_3)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
 006fcfb0,67,tCleanupGlobalPointer<tDynamicAllocator>::`scalar_deleting_destructor',??_G?$tCleanupGlobalPointer@VtDynamicAllocator@@@@UAEPAXI@Z,"tCleanupGlobalPointer<tDynamicAllocator> * __thiscall `scalar_deleting_destructor'(tCleanupGlobalPointer<tDynamicAllocator> * this, byte param_1)",sdk-fid,,,,0,,function,sdk-fid
 006fd030,398,std::_Sort,?_Sort@std@@YAXPAVtAllocatorInfo@tDynamicAllocator@@00@Z,"void __cdecl _Sort(tAllocatorInfo * param_1, tAllocatorInfo * param_2, tAllocatorInfo * param_3)",sdklib-exact,,,,1,stl,function,sdk-fid;sdklib-exact
@@ -22385,8 +22093,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0074bcd3,88,FUN_0074bcd3,,,default,,,,0,,function,
 0074bd2b,103,FUN_0074bd2b,,,default,,,,0,,function,
 0074bd92,151,FUN_0074bd92,,,default,,,,0,,function,
-0074be30,140,std::ios_base::failure::~failure,,void __thiscall ~failure(failure * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-0074bebc,16,FUN_0074bebc,,,default,,,,0,,function,
+0074be30,156,std::ios_base::failure::~failure,,void __thiscall ~failure(failure * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 0074becc,100,std::runtime_error::runtime_error,,runtime_error * __thiscall runtime_error(runtime_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
 0074bf30,13,std::logic_error::vfunction2,,undefined1 * __thiscall vfunction2(logic_error * this),rtti-class-recovery,,,,1,stl,function,
 0074bf3d,29,std::runtime_error::vfunction3,,void __thiscall vfunction3(runtime_error * this),rtti-class-recovery,,,,1,stl,function,
@@ -22404,8 +22111,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0074c196,66,FUN_0074c196,,,default,,,,0,,function,
 0074c1d8,126,FUN_0074c1d8,,,default,,,,0,,function,
 0074c274,21,FUN_0074c274,,,default,,,,0,,function,
-0074c289,89,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
-0074c2e2,1,FUN_0074c2e2,,,default,,,,0,,function,
+0074c289,90,std::length_error::~length_error,,void __thiscall ~length_error(length_error * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined;split-joined
 0074c2e3,89,std::out_of_range::~out_of_range,,void __thiscall ~out_of_range(out_of_range * this),rtti-class-recovery,,,,1,stl,function,eh-prolog-joined
 0074c33c,43,FUN_0074c33c,,,default,,,,0,,function,
 0074c367,12,FUN_0074c367,,,default,,,,0,,function,
@@ -22527,8 +22233,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0074e4c4,86,FUN_0074e4c4,,,default,,,,0,,function,
 0074e544,12,FUN_0074e544,,,default,,,,0,,function,
 0074e550,12,FUN_0074e550,,,default,,,,0,,function,
-0074e55c,75,FUN_0074e55c,,,default,,,,0,,function,
-0074e5a7,25,std::bad_alloc::bad_alloc,,"bad_alloc * __thiscall bad_alloc(bad_alloc * this, undefined4 param_1)",rtti-class-recovery,,,,1,stl,function,
+0074e55c,100,FUN_0074e55c,,,default,,,,0,,function,split-joined
 0074e5c0,11,std::bad_alloc::~bad_alloc,,void __thiscall ~bad_alloc(bad_alloc * this),rtti-class-recovery,,,,1,stl,function,
 0074e5cb,29,std::bad_alloc::vfunction3,,void __thiscall vfunction3(bad_alloc * this),rtti-class-recovery,,,,1,stl,function,
 0074e5e8,28,std::bad_alloc::scalar_deleting_destructor,,"bad_alloc * __thiscall scalar_deleting_destructor(bad_alloc * this, byte param_1)",rtti-class-recovery,,,,1,stl,function,
@@ -22645,8 +22350,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 007530a4,207,FUN_007530a4,,,default,,,,0,,function,eh-prolog-joined
 00753173,196,FUN_00753173,,,default,,,,0,,function,eh-prolog-joined
 00753237,196,FUN_00753237,,,default,,,,0,,function,eh-prolog-joined
-007532fb,196,FUN_007532fb,,,default,,,,0,,function,eh-prolog-joined
-007533bf,84,FUN_007533bf,,,default,,,,0,,function,eh-prolog-joined
+007532fb,280,FUN_007532fb,,,default,,,,0,,function,eh-prolog-joined;split-joined
 00753413,460,FUN_00753413,,,default,,,,0,,function,eh-prolog-joined
 007535df,62,FUN_007535df,,,default,,,,0,,function,
 0075361d,96,FUN_0075361d,,,default,,,,0,,function,eh-prolog-joined

@@ -143,16 +143,16 @@ string_address,function_address,function,via,string
 0079fee0,00489d42,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3,direct,CC_A3_ExitGame
 0079fef0,00489d42,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3,direct,FilmRoom
 0079fefc,00489744,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction13,direct,VesselLibrary
-0079fefc,00489a20,FUN_00489a20,direct,VesselLibrary
+0079fefc,004899fb,FUN_004899fb,direct,VesselLibrary
 0079fefc,00489bd9,FUN_00489bd9,direct,VesselLibrary
 0079ff0c,00489973,FUN_00489973,direct,shipHull
 0079ff0c,0048a38f,FUN_0048a38f,direct,shipHull
-0079ff18,00489a20,FUN_00489a20,direct,HULL_TEMPLATE
+0079ff18,004899fb,FUN_004899fb,direct,HULL_TEMPLATE
 0079ff18,00489bd9,FUN_00489bd9,direct,HULL_TEMPLATE
 0079ff18,00489fc4,FUN_00489fc4,direct,HULL_TEMPLATE
 0079ff18,0048a0bd,FUN_0048a0bd,direct,HULL_TEMPLATE
 0079ff28,00489946,FUN_00489946,direct,systemicons
-0079ff28,00489a20,FUN_00489a20,direct,systemicons
+0079ff28,004899fb,FUN_004899fb,direct,systemicons
 0079ff28,00489d42,tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3,direct,systemicons
 0079ff34,00489946,FUN_00489946,direct,New_VRace
 007a081c,00495df1,tState_EndSkirmish::vfunction13,direct,EndSkirmish
@@ -381,7 +381,7 @@ Program: "
 0083a88c,004a743a,tShadowBase::vfunction8,direct,Sensors
 0083a88c,004a7aa6,tShadowBase::vfunction29,direct,Sensors
 0083a88c,004a99eb,tShadowTarget::vfunction9,ptr@0084fe78,Sensors
-0083a88c,004cd4fe,FUN_004cd4fe,ptr@0084fe78,Sensors
+0083a88c,004cd48a,FUN_004cd48a,ptr@0084fe78,Sensors
 0083a894,00406c9b,FUN_00406c9b,direct,Special Sensors
 0083a8a4,00406c9b,FUN_00406c9b,direct,Mech Tractors
 0083a8b4,00406c9b,FUN_00406c9b,direct,Tractors
@@ -806,7 +806,7 @@ Program: "
 0083c744,0041424a,tEntity_Placeholder::~tEntity_Placeholder,direct,Shocking!
 0083c750,0041424a,tEntity_Placeholder::~tEntity_Placeholder,direct,All gone to pieces
 0083c768,004145d7,FUN_004145d7,direct,assets\WeaponGroups\
-0083c82c,004146d1,FUN_004146d1,direct,Ship Sighted
+0083c82c,004146a7,FUN_004146a7,direct,Ship Sighted
 0083c860,00414f56,tEntityShip::vfunction11,direct,DoWeHaveSystems
 0083c870,00414f56,tEntityShip::vfunction11,direct,fShudder
 0083c87c,00414f56,tEntityShip::vfunction11,direct,fMass
@@ -1561,13 +1561,13 @@ Program: "
 "
 00841ad0,0044e236,tShuttleBaySystem::tShuttleBaySystem,direct,WildWeasel
 00841adc,0044e236,tShuttleBaySystem::tShuttleBaySystem,direct,Shuttle
-00841adc,0044f58f,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,direct,Shuttle
+00841adc,0044f559,FUN_0044f559,direct,Shuttle
 00841adc,0060a21f,FUN_0060a21f,direct,Shuttle
 00841ae4,0044e236,tShuttleBaySystem::tShuttleBaySystem,direct,Suicide
 00841aec,0044e236,tShuttleBaySystem::tShuttleBaySystem,direct,ScatterPack
 00841af8,0044e236,tShuttleBaySystem::tShuttleBaySystem,direct,ShuttleBay
-00841b34,0044f58f,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,direct,Fighter
-00841b3c,0044f58f,tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec,direct,%c-SH
+00841b34,0044f559,FUN_0044f559,direct,Fighter
+00841b3c,0044f559,FUN_0044f559,direct,%c-SH
 00841b84,00450021,FUN_00450021,direct,ShuttleWarning
 00841b84,0045022a,FUN_0045022a,direct,ShuttleWarning
 00841b94,004503ae,tNetMsg_kCreateSeeker::~tNetMsg_kCreateSeeker,direct,NoLockOn
@@ -3627,9 +3627,9 @@ We will not knowingly use information collected from visitors under 13 years of 
 0084fcc0,004a65a7,tArea7Schematic::tArea7Schematic,direct,A7_EMPTY
 0084fcc0,004a6670,FUN_004a6670,direct,A7_EMPTY
 0084fd28,004a6095,tSchematicPanel::vfunction7,direct,WEAPONS_
-0084fd28,004cd4fe,FUN_004cd4fe,direct,WEAPONS_
+0084fd28,004cd48a,FUN_004cd48a,direct,WEAPONS_
 0084fd34,004a6095,tSchematicPanel::vfunction7,direct,HULL_
-0084fd34,004cd396,FUN_004cd396,direct,HULL_
+0084fd34,004cd323,FUN_004cd323,direct,HULL_
 0084fd3c,004a6095,tSchematicPanel::vfunction7,direct,HORIZONTALS_
 0084fd3c,0067d040,tObjBase::vfunction8,direct,HORIZONTALS_
 0084fd70,004a627b,tArea5Schematic::tArea5Schematic,direct,ArcToggle
@@ -3637,10 +3637,10 @@ We will not knowingly use information collected from visitors under 13 years of 
 0084fd88,004a627b,tArea5Schematic::tArea5Schematic,direct,A5_TEMPLATE
 0084fd88,004b49d6,FUN_004b49d6,ptr@008531c4,A5_TEMPLATE
 0084fdb8,004a65a7,tArea7Schematic::tArea7Schematic,direct,A7_TEMPLATE
-0085044c,004cd4fe,FUN_004cd4fe,direct,SENSORS
-00850454,004cd4fe,FUN_004cd4fe,direct,TRACTOR
-0085045c,004cd4fe,FUN_004cd4fe,direct,TRANSPORTER
-00850540,004cd4fe,FUN_004cd4fe,direct,SHUTTLE_BAY
+0085044c,004cd48a,FUN_004cd48a,direct,SENSORS
+00850454,004cd48a,FUN_004cd48a,direct,TRACTOR
+0085045c,004cd48a,FUN_004cd48a,direct,TRANSPORTER
+00850540,004cd48a,FUN_004cd48a,direct,SHUTTLE_BAY
 00850654,0048a77a,FUN_0048a77a,ptr@0084fe98,PHOTON
 00850654,0048b92a,tEngineeringPanel::vfunction4,ptr@0084fe98,PHOTON
 00850654,0048d485,tSecurityPanel::vfunction4,ptr@0084fe98,PHOTON
@@ -3648,10 +3648,10 @@ We will not knowingly use information collected from visitors under 13 years of 
 00850654,004a7856,tShadowPlayer::vfunction10,ptr@00850040,PHOTON
 00850654,004a7aa6,tShadowBase::vfunction29,ptr@00850040,PHOTON
 00850654,004a9b0d,tShadowTarget::vfunction10,ptr@008501e8,PHOTON
-00850654,004cd4fe,FUN_004cd4fe,ptr@00850040,PHOTON
+00850654,004cd48a,FUN_004cd48a,ptr@00850040,PHOTON
 0085065c,004a743a,tShadowBase::vfunction8,direct,Transporter
 0085065c,004a7aa6,tShadowBase::vfunction29,direct,Transporter
-0085065c,004cd4fe,FUN_004cd4fe,ptr@0084fe7c,Transporter
+0085065c,004cd48a,FUN_004cd48a,ptr@0084fe7c,Transporter
 00850690,004a76ab,tShadowPlayer::vfunction9,direct,Tonk1
 00850690,004a851c,FUN_004a851c,ptr@0084fe60,Tonk1
 00850690,004a99eb,tShadowTarget::vfunction9,ptr@0084fe60,Tonk1
@@ -3686,20 +3686,20 @@ We will not knowingly use information collected from visitors under 13 years of 
 008506f0,004a9d1b,tShadowTarget::vfunction24,direct,Shield1
 008506f0,004cd034,tShipUI::tShipUI,direct,Shield1
 008506f0,004cd115,tShipUI::~tShipUI,direct,Shield1
-008506f0,004cd4fe,FUN_004cd4fe,ptr@0084fe30,Shield1
+008506f0,004cd48a,FUN_004cd48a,ptr@0084fe30,Shield1
 008507e8,0048d8f6,tWeaponsPanel::vfunction6,ptr@0084fdd4,Weapon3
 008507f0,0048a77a,FUN_0048a77a,ptr@0084fdd0,Weapon2
 008507f0,0048d8f6,tWeaponsPanel::vfunction6,ptr@0084fdd0,Weapon2
 008507f0,004a743a,tShadowBase::vfunction8,direct,Weapon2
 008507f0,004a9b0d,tShadowTarget::vfunction10,direct,Weapon2
-008507f0,004cd4fe,FUN_004cd4fe,ptr@0084fdd0,Weapon2
+008507f0,004cd48a,FUN_004cd48a,ptr@0084fdd0,Weapon2
 008507f8,0048a77a,FUN_0048a77a,direct,Weapon1
 008507f8,0048d8f6,tWeaponsPanel::vfunction6,ptr@0084fdcc,Weapon1
 008507f8,004a743a,tShadowBase::vfunction8,direct,Weapon1
 008507f8,004a7856,tShadowPlayer::vfunction10,ptr@0084fdcc,Weapon1
 008507f8,004a851c,FUN_004a851c,ptr@0084fdcc,Weapon1
 008507f8,004a9b0d,tShadowTarget::vfunction10,direct,Weapon1
-008507f8,004cd4fe,FUN_004cd4fe,ptr@0084fdcc,Weapon1
+008507f8,004cd48a,FUN_004cd48a,ptr@0084fdcc,Weapon1
 0085088c,004a743a,tShadowBase::vfunction8,direct,Engine3
 00850894,004a743a,tShadowBase::vfunction8,direct,Engine2
 0085089c,004a743a,tShadowBase::vfunction8,direct,Engine1
@@ -3878,11 +3878,11 @@ We will not knowingly use information collected from visitors under 13 years of 
 008535e0,004bc67e,FUN_004bc67e,direct,entityopts
 008535ec,004bc846,tNetMsg_kMoveTo::tNetMsg_kMoveTo_Constructor_or_Destructor,direct,OrderDelay
 008536dc,004bcb55,tDropListData::tDropListData,direct,RaceDropList
-008536dc,004bcd87,tValueBase::~tValueBase,direct,RaceDropList
+008536dc,004bcd7d,tValueBase::~tValueBase,direct,RaceDropList
 008536ec,004bcb55,tDropListData::tDropListData,direct,HullDropList
-008536ec,004bcd87,tValueBase::~tValueBase,direct,HullDropList
+008536ec,004bcd7d,tValueBase::~tValueBase,direct,HullDropList
 008536fc,004bcb55,tDropListData::tDropListData,direct,ClassList
-008536fc,004bcd87,tValueBase::~tValueBase,direct,ClassList
+008536fc,004bcd7d,tValueBase::~tValueBase,direct,ClassList
 00853708,004bcb55,tDropListData::tDropListData,direct,Random
 00853708,004bce26,FUN_004bce26,direct,Random
 00853714,004bd24e,FUN_004bd24e,direct,MetaNewsText
@@ -4056,35 +4056,35 @@ Will default to being horizontal.
 00854f94,004cbf66,FUN_004cbf66,direct,%1.2f
 00855048,004cd1db,FUN_004cd1db,direct,SHIELDS_VL
 00855054,004cd1db,FUN_004cd1db,direct,SHIELDS_TEMPLATE
-00855078,004cd766,FUN_004cd766,direct,WeaponCount
-00855084,004cd766,FUN_004cd766,direct,shipNdx
-0085508c,004cd766,FUN_004cd766,direct,count
+00855078,004cd739,FUN_004cd739,direct,WeaponCount
+00855084,004cd739,FUN_004cd739,direct,shipNdx
+0085508c,004cd739,FUN_004cd739,direct,count
 0085508c,0060d7d9,tSession::~tSession,direct,count
-00855094,004cd766,FUN_004cd766,direct,cloaking
-008550a0,004cd766,FUN_004cd766,direct,fighters
-008550ac,004cd766,FUN_004cd766,direct,shuttles
-008550b8,004cd766,FUN_004cd766,direct,tractors
-008550c4,004cd766,FUN_004cd766,direct,transporters
-008550d4,004cd766,FUN_004cd766,direct,battary
-008550dc,004cd766,FUN_004cd766,direct,engine
-008550e4,004cd766,FUN_004cd766,direct,auxiliary
-008550f0,004cd766,FUN_004cd766,direct,impulse
-00855100,004cd766,FUN_004cd766,direct,marines
-00855110,004cd766,FUN_004cd766,direct,turningclass
-00855120,004cd766,FUN_004cd766,direct,moveratio
-0085512c,004cd766,FUN_004cd766,direct,VesselStats
-00855140,004cd766,FUN_004cd766,direct,NoShipName
-0085514c,004cd766,FUN_004cd766,direct,RefitName
-00855158,004cd766,FUN_004cd766,direct,VesselShipName
-00855168,004cd766,FUN_004cd766,direct,ShipFullName
-00855178,004cd766,FUN_004cd766,direct,Raider
-00855180,004cd766,FUN_004cd766,direct,Battle Commando
-00855190,004cd766,FUN_004cd766,direct,Leader
-00855198,004cd766,FUN_004cd766,direct,Battle Destroye
-008551a8,004cd766,FUN_004cd766,direct,New Jersey
-008551b4,004cd766,FUN_004cd766,direct,Bismarck
-008551c0,004cd766,FUN_004cd766,direct,Battlecruiser (
-008551d0,004cd766,FUN_004cd766,direct,designation
+00855094,004cd739,FUN_004cd739,direct,cloaking
+008550a0,004cd739,FUN_004cd739,direct,fighters
+008550ac,004cd739,FUN_004cd739,direct,shuttles
+008550b8,004cd739,FUN_004cd739,direct,tractors
+008550c4,004cd739,FUN_004cd739,direct,transporters
+008550d4,004cd739,FUN_004cd739,direct,battary
+008550dc,004cd739,FUN_004cd739,direct,engine
+008550e4,004cd739,FUN_004cd739,direct,auxiliary
+008550f0,004cd739,FUN_004cd739,direct,impulse
+00855100,004cd739,FUN_004cd739,direct,marines
+00855110,004cd739,FUN_004cd739,direct,turningclass
+00855120,004cd739,FUN_004cd739,direct,moveratio
+0085512c,004cd739,FUN_004cd739,direct,VesselStats
+00855140,004cd739,FUN_004cd739,direct,NoShipName
+0085514c,004cd739,FUN_004cd739,direct,RefitName
+00855158,004cd739,FUN_004cd739,direct,VesselShipName
+00855168,004cd739,FUN_004cd739,direct,ShipFullName
+00855178,004cd739,FUN_004cd739,direct,Raider
+00855180,004cd739,FUN_004cd739,direct,Battle Commando
+00855190,004cd739,FUN_004cd739,direct,Leader
+00855198,004cd739,FUN_004cd739,direct,Battle Destroye
+008551a8,004cd739,FUN_004cd739,direct,New Jersey
+008551b4,004cd739,FUN_004cd739,direct,Bismarck
+008551c0,004cd739,FUN_004cd739,direct,Battlecruiser (
+008551d0,004cd739,FUN_004cd739,direct,designation
 00855204,004ce5c3,t2DMapControl::~t2DMapControl,direct,Map2DBorders
 00855214,004cedb0,FUN_004cedb0,direct,HEADING
 0085521c,004cedb0,FUN_004cedb0,direct,WAYPTDOT
@@ -6499,18 +6499,18 @@ Will default to being horizontal.
 00878b14,0048535e,FUN_0048535e,ptr@00878974,MetaSpacedockRadio
 00878b14,005f54c6,tMetaClientSupplyDockPanel::vfunction19,ptr@00878974,MetaSpacedockRadio
 00878b14,005f55f4,tMetaClientSupplyDockPanel::vfunction15,ptr@00878974,MetaSpacedockRadio
-00878b14,005f5b65,FUN_005f5b65,ptr@00878974,MetaSpacedockRadio
+00878b14,005f5b18,FUN_005f5b18,ptr@00878974,MetaSpacedockRadio
 00878b28,005f54c6,tMetaClientSupplyDockPanel::vfunction19,ptr@00878970,Spacedock
 00878b28,005f5594,tMetaClientSupplyDockPanel::vfunction20,ptr@00878970,Spacedock
 00878b28,005f55f4,tMetaClientSupplyDockPanel::vfunction15,ptr@00878970,Spacedock
 00878b28,005f5953,FUN_005f5953,ptr@00878970,Spacedock
-00878b28,005f5b65,FUN_005f5b65,ptr@00878970,Spacedock
-00878bc8,005f60ef,FUN_005f60ef,direct,fShipRelay
-00878bc8,005f6240,FUN_005f6240,direct,fShipRelay
-00878bc8,005f64f8,FUN_005f64f8,direct,fShipRelay
-00878bd4,005f60ef,FUN_005f60ef,direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp
-00878bd4,005f6240,FUN_005f6240,direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp
-00878bd4,005f64f8,FUN_005f64f8,direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp
+00878b28,005f5b18,FUN_005f5b18,ptr@00878970,Spacedock
+00878bc8,005f6055,FUN_005f6055,direct,fShipRelay
+00878bc8,005f61db,FUN_005f61db,direct,fShipRelay
+00878bc8,005f6364,FUN_005f6364,direct,fShipRelay
+00878bd4,005f6055,FUN_005f6055,direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp
+00878bd4,005f61db,FUN_005f61db,direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp
+00878bd4,005f6364,FUN_005f6364,direct,F:\Projects\Taldren\Projects\SFC2_5\Source\MetaClient\MetaClientSupplyDock\MetaClientSupplyDockPanel.cpp
 00878c78,005f6cde,tMetaClientSupplyDockPanelCreator::tMetaClientSupplyDockPanelCreator,direct,MetaClientSupplyDockPanel
 00878d2c,005f6ef7,FUN_005f6ef7,direct,MetaClient: kInitialize (Chat)
 00878d4c,005f6fa2,FUN_005f6fa2,direct,tAddressMgr::Instance()->GetChatRelayAddress()

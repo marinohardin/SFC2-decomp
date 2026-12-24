@@ -10,6 +10,8 @@ run_headless 05_export "$PROJECTS" "$MAIN_PROJECT" -process StarFleetOP.exe -noa
 python3 -I "$SCRIPTS/join_eh_prologs.py" "$EXPORTS" "$EXE" | tee "$RESULTS/join_eh_prologs.txt"
 # Drop the functions Ghidra starts inside switch tables (see drop_jump_tables.py).
 python3 -I "$SCRIPTS/drop_jump_tables.py" "$EXPORTS" "$EXE" | tee "$RESULTS/drop_jump_tables.txt"
+# Join the functions Ghidra splits after a call or a prolog (see join_split_functions.py).
+python3 -I "$SCRIPTS/join_split_functions.py" "$EXPORTS" "$EXE" | tee "$RESULTS/join_split_functions.txt"
 # Name the game's own copies of library functions from their evidence (see name_game_copies.py).
 python3 -I "$SCRIPTS/name_game_copies.py" "$EXPORTS" "$REPO/analysis/results/game_copy_names.tsv" \
 	| tee "$RESULTS/name_game_copies.txt"

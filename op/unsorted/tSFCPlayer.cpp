@@ -10,7 +10,13 @@
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/tShipSpecs.h"
-char fn_0040a621(int param_1, tShipSpecs *param_2);
+// HYPOTHESIS: the global list of ship types at 0x008949a0 (declared locally in other units too).
+class fn_0040a621_List
+{
+public:
+	bool fn_0040a621(const char *name, tShipSpecs *specs);
+};
+extern fn_0040a621_List g_008949a0;
 
 void fn_0040e689(tSFCStream &s);
 void fn_0040e691(tSFCStream &s);
@@ -1087,11 +1093,11 @@ int tSFCPlayer::vfunction38()
 	return total;
 }
 
-// FUNCTION: STARFLEETOP 0x004d0ab3
-int fn_004d0ab3(int param_1)
+// FUNCTION: STARFLEETOP 0x004d0a97
+int tSFCPlayer::vfunction37(char *param_1)
 {
 	tShipSpecs specs;
-	return fn_0040a621(param_1, &specs) ? specs.m_5dc : 0;
+	return g_008949a0.fn_0040a621(param_1, &specs) ? specs.m_5dc : 0;
 }
 
 // FUNCTION: STARFLEETOP 0x004d0b28

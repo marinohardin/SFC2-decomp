@@ -42,10 +42,8 @@ public:
 	std::vector<tString>	m_a4;
 };
 
-// The analysis names this address for tValueBase, whose destructor it inlines three times. The
-// function starts at 0x004bcd7d: its 10-byte exception prolog is split off in the function list,
-// so the score compares the whole function with a body that starts 10 bytes late.
-// FUNCTION: STARFLEETOP 0x004bcd87
+// The analysis names this address for tValueBase, whose destructor it inlines three times.
+// FUNCTION: STARFLEETOP 0x004bcd7d
 fn_004bcf06_owner::~fn_004bcf06_owner()
 {
 	fn_004d35bf( "ClassList", false );

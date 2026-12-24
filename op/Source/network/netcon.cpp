@@ -18,20 +18,20 @@
 
 
 
-// HYPOTHESIS: the 8-byte entries at 0x008f5b48, one per player, the first used when
-// fn_004326a4 returns 8.
-struct c_008f5b48_entry
+// HYPOTHESIS: the 8-byte entries at 0x008f5b40, one per player from the second on, which is the
+// one used when fn_004326a4 returns 8.
+struct c_008f5b40_entry
 {
 	int field_0;
 	int field_4;
 };
-extern c_008f5b48_entry g_008f5b48[];
+extern c_008f5b40_entry g_008f5b40[];
 
 // HYPOTHESIS: the object fn_004308b2 builds from a streamed buffer; fn_0043080d sends it.
 class c_004308b2
 {
 public:
-	void fn_0043080d( c_008f5b48_entry *entry );
+	void fn_0043080d( c_008f5b40_entry *entry );
 };
 c_004308b2 *fn_004308b2( int size, unsigned char *buffer );
 
@@ -73,7 +73,7 @@ void tNetControl::mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, doubl
 			{
 				int player = node[ 0x68 / 4 ] - 1;
 				if( player >= 0 )
-					msg->fn_0043080d( &g_008f5b48[ player ] );
+					msg->fn_0043080d( &g_008f5b40[ player + 1 ] );
 			}
 		}
 	}
@@ -81,7 +81,7 @@ void tNetControl::mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, doubl
 	{
 		c_004308b2 *msg = fn_004308b2( size, buffer );
 		if( msg )
-			msg->fn_0043080d( &g_008f5b48[ 0 ] );
+			msg->fn_0043080d( &g_008f5b40[ 1 ] );
 	}
 }
 
@@ -111,5 +111,5 @@ void tNetControl::mQueueMsg(tNetMsg *aMsg, int aCommand, int aPlayer, int aDesti
 
 	c_004308b2 *msg = fn_004308b2( size, buffer );
 	if( msg )
-		msg->fn_0043080d( &g_008f5b48[ aPlayer ] );
+		msg->fn_0043080d( &g_008f5b40[ aPlayer ] );
 }
