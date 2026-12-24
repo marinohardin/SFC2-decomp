@@ -40,6 +40,8 @@ public:
 	// HYPOTHESIS: 0x004498e2 calls it on this class when a mode message sets mode 10.
 	void fn_0043c5ca();
 	virtual float vfunction72();
+	// vftable slot 75 (body at 0x0043c076).
+	virtual float vfunction76(float param_1, float param_2);
 
 	char field_b0;
 	char field_b1;

@@ -17,8 +17,18 @@ public:
 	// HYPOTHESIS: a conversion returning a copy of the value (0x0043d344 for tValueI<tString>);
 	// the caller copies the returned temporary once more, as a conversion does under VC6.
 	operator T();
+	// vftable slot 1 (0x0043d326 for tValueI<tString>): the set step.
+	virtual void vfunction2( const T &value );
 
 	T m18;
 };
+
+// FUNCTION: STARFLEETOP 0x0043d326
+template< class T >
+inline void tValueI<T>::vfunction2( const T &value )
+{
+	m18 = value;
+	fn_006712c0( 3, 0 );
+}
 
 #endif	// tValueI_h
