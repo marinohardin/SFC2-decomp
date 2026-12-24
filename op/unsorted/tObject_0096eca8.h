@@ -64,6 +64,10 @@ public:
 	// HYPOTHESIS: fills in a time and a distance for a selector; 0x00415b96 compares the second with
 	// the distance between two ships and divides by the first.
 	void fn_005294aa(float &aTime, float &aDistance, const tObject_00528a11 &aSelector);
+	// HYPOTHESIS: as 0x00529416 with a selector index; returns what the path's test returns.
+	bool fn_005294dc(float param_1, int param_2, int *param_3);
+	// HYPOTHESIS: the argument types follow the pushes and 0x005265e8.
+	float fn_00529512(float param_1, short *param_2, int param_3, int *param_4);
 	// HYPOTHESIS: whether a target lies in a weapon's reach. The drone officer's slot 18
 	// (0x00511aaa) calls it on the global and tests the byte it returns, passing an entry's
 	// range as a float, its ship ID, its target ID, a float and a float to fill in; the plasma

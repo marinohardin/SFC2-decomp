@@ -35,6 +35,8 @@ public:
     short fn_0052628e(float a);
     // HYPOTHESIS: 0x00529485 passes its first argument through; not yet matched.
     float fn_00527570(float &a);
+    // HYPOTHESIS: 0x005294aa passes its two references through; not yet matched.
+    void fn_00527437(float &a, float &b);
     short fn_005263a3(float a, unsigned char index, long id);
     // HYPOTHESIS: these four are members because each is called with the path as its this; the
     // argument types follow the pushes in 0x00526514 and 0x005265e8.
