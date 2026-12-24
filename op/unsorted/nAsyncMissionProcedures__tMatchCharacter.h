@@ -54,8 +54,10 @@ private:
 	// The list whose node allocation (0x0054dc7e) the constructor calls.
 	fn_0054dc44_list field_228;
 	tMetaMapHex field_238;
-	// HYPOTHESIS: not set by the constructor; the ID after it is built at +0x310.
-	char field_308[0x8];
+	// HYPOTHESIS: not set by the constructor; the ID after them is built at +0x310. 0x0057c354
+	// stores the match event's value at +0x308.
+	long field_308;
+	char field_30c[0x4];
 	nDatabase::tID field_310;
 	tPreparedMissions field_320;
 };
