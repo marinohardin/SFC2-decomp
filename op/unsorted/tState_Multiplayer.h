@@ -92,6 +92,8 @@ public:
 	void fn_00472ba9( int param_1 );
 	// HYPOTHESIS: fills an entry of the six from the ship field_e64 shows; no caller is known.
 	void fn_00472d0e( char *entry, unsigned int i );
+	// HYPOTHESIS: shows the vessel library for a ship class (kept at +0xd90); no caller is known.
+	void fn_00472f2e( int param_1 );
 	void fn_00470e13();
 	void fn_004716c1();
 	void fn_004718a2();

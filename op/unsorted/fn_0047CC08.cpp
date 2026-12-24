@@ -36,3 +36,31 @@ void tState_SingleCampaignScreen::fn_0047cc08()
 }
 
 }
+
+#include <windows.h>
+#include <fstream>
+#include <sstream>
+
+// HYPOTHESIS: reads every campaign file of a directory into the list; the owner is unknown (the
+// original ignores ecx).
+// FUNCTION: STARFLEETOP 0x0047cdb2
+void __stdcall fn_0047cdb2( const char *directory, std::vector<tCampaignInfo> *campaigns )
+{
+	campaigns->clear();
+	std::stringstream pattern;
+	pattern << directory << "\\*.mct";
+	WIN32_FIND_DATAA found;
+	HANDLE find = FindFirstFileA( pattern.str().c_str(), &found );
+	if ( find != INVALID_HANDLE_VALUE )
+	{
+		do
+		{
+			std::stringstream path;
+			path << directory << "\\" << found.cFileName;
+			std::ifstream file( path.str().c_str(), std::ios::in | std::ios::binary );
+			tCampaignInfo info( file );
+			campaigns->push_back( info );
+		} while ( FindNextFileA( find, &found ) );
+		FindClose( find );
+	}
+}

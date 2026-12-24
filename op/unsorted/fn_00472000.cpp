@@ -18,6 +18,10 @@ void fn_004be461();
 long fn_004d338b( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
 void fn_004d34c5( int id, bool enable );
+bool fn_004d31ed( const char *name, int arg, void *p, int width, int height );
+void fn_004d3331( const char *name );
+// HYPOTHESIS: the table handed to fn_004d31ed with the vessel library's name; its type is not known.
+extern char g_00848100[];
 char *__stdcall fn_00473194( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
 
 // HYPOTHESIS: slot 1 of a tValueI<tString> takes a string (0x00472deb passes a copy of one).
@@ -167,6 +171,53 @@ void tState_Multiplayer::fn_00472deb( char *entry, unsigned int i )
     fn_004d33a8(g_00848530[i], ship->m_00);
     fn_004d34c5(g_00848530[i], ship->m_04 == -1);
     ((fn_00472deb_value *)&field_af8[i])->vfunction2(tString(ship->m_30));
+}
+
+// HYPOTHESIS: finds the team description named as a player's field_98 value in the vector of
+// gObject_0090b730; stores it through the first argument (0 when there is none) and returns its index.
+// FUNCTION: STARFLEETOP 0x00472e88
+int tState_Multiplayer::fn_00472e88( char **param_1, int param_2 )
+{
+    tString name(field_98[param_2]);
+    C_004729a6 **team = (C_004729a6 **)param_1;
+    unsigned int i;
+    if (name.mStrLen()) {
+        for (i = 0; i < fn_0060cac6_teams(gObject_0090b730.m_08).size(); i++) {
+            *team = fn_0060cac6_teams(gObject_0090b730.m_08)[i];
+            if ((*team)->m_00 == name)
+                goto done;
+        }
+    }
+    i = -1;
+    *team = 0;
+done:
+    return i;
+}
+
+// HYPOTHESIS: shows the vessel library for a ship class; the two controls are enabled when exactly
+// one ship of the list passes 0x00473049. fn_004d3331 returns a flag, which its header declares void.
+// FUNCTION: STARFLEETOP 0x00472f2e
+void tState_Multiplayer::fn_00472f2e( int param_1 )
+{
+    field_0c = (int)"VesselLibrary";
+    if (!((bool (*)( const char * ))fn_004d3331)("VesselLibrary"))
+        fn_004d31ed((const char *)field_0c, 0, g_00848100, 640, 480);
+    field_d90 = param_1;
+    tShipUI *p = &field_e64;
+    // MATCH-ONLY: the callee takes four words (ret 0x10); tShipUI.h declares three.
+    void ( tShipUI::*f )( int, int, int, int ) = (void ( tShipUI::* )( int, int, int, int ))&tShipUI::fn_004cd1db;
+    (p->*f)(gObject_0092deb4->vfunction39(), field_d90, (int)"HULL_TEMPLATE", field_0c);
+    int count = 0;
+    do {
+        if (fn_00473049(&p->m_0c[p->m_100c]))
+            count++;
+        p->fn_004cd2f6();
+    } while (field_e64.m_100c != 0);
+    fn_004d34c5(0x1004e, count == 1);
+    fn_004d34c5(0x1004f, count == 1);
+    while (!fn_00473049(&p->m_0c[p->m_100c]))
+        p->fn_004cd2f6();
+    p->fn_004cd739();
 }
 
 }	// namespace tState_Namespace_Multiplayer
