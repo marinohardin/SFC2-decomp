@@ -21,6 +21,20 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00594529
 // FUNCTION: STARFLEETOP 0x00594545
 nAsyncCharacterProcedures::tGetCharacterMedals::~tGetCharacterMedals()

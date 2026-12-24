@@ -39,12 +39,12 @@ extern std::string g_0091f8d0;
 // HYPOTHESIS: looks up what a name identifies (0x00675ec0 follows tCastMgr's constructor).
 int fn_00675ec0( const tString &name );
 
-// HYPOTHESIS: the object at 0x00c690d0; 0x00674750 returns the object of an id.
-class c_00c690d0_Object
-{
-public:
-	tObjBase *fn_00674750( int id );
-};
+#include "unsorted/c_00c690d0_Object.h"
+
+
+
+
+
 
 extern c_00c690d0_Object *g_p00c690d0;
 

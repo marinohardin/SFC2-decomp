@@ -1,12 +1,12 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncEconomyProcedures__tInitialize.h"
 
-// Name from the exe's RTTI (.?AVtInitialize@nAsyncEconomyProcedures@@).
-namespace nAsyncEconomyProcedures { class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-	};
-}
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 using namespace nAsyncEconomyProcedures;
 

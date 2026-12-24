@@ -12,6 +12,8 @@
 namespace nSwitch
 {
 
+	class tUniqueName;
+
 	// Name from the exe's RTTI (.?AVtSwitch@nSwitch@@).
 	// HYPOTHESIS: fn_00713b20 returns the switch (its assertion reads fSwitch); fn_00714020
 	// streams an object to the destination. Meta/MetaDatabase/AsyncDatabaseProcedures/Single/
@@ -24,6 +26,9 @@ namespace nSwitch
 		void* scalar_deleting_destructor(unsigned char flags);
 
 		static tSwitch* fn_00713b20();
+		// HYPOTHESIS: returns the address of the handler with this name; 0x005d2bdc and the
+		// functions after it pass a name made from a relay's typeid and keep the result.
+		tSmartPtr<tAddress> fn_00713fd0( const tUniqueName& name );
 		// HYPOTHESIS: a second send taking the same arguments; the map initialize procedure
 		// passes NULL for the object.
 		void fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object );

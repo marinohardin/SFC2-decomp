@@ -9,11 +9,12 @@
 class tTransporterSystem;
 
 // HYPOTHESIS: a tVarImageBtn, as tShuttleButton is: tTransporterPanel's constructor (0x004931c2)
-// casts it from one. Its override 0x004d6e12 is not recovered, so it is not declared and the size
-// is not known.
+// casts it from one. Its override 0x004d6e12 is not recovered, so it is not declared. Object size
+// 0x188: 0x004d6da8 allocates it and holds the constructor inline.
 class tTransporterButton : public tVarImageBtn
 {
 public:
+	tTransporterButton() : field_180( 0 ) {}
 	// HYPOTHESIS: an inline setter: 0x0049333a holds four copies of its body, two with zeros. The
 	// original name is not known.
 	void fn_inline_setItem( tTransporterSystem *system, int item );

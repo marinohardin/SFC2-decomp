@@ -16,6 +16,7 @@ public:
 	tFx_ProximityDetonation();
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
+	void fn_00504500(class tView3D *view);	// HYPOTHESIS: the return type (slot 1 ignores it)
 
 	tPoint3	field_20;
 	float	field_2c;

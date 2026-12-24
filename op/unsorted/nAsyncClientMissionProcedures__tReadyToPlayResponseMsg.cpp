@@ -1,17 +1,17 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncClientMissionProcedures__tReadyToPlayResponseMsg.h"
 
-namespace nAsyncClientMissionProcedures
-{
+// The class is in the header above; empty lines keep the line numbers.
 
-	// Name from the exe's RTTI. Only the destructor is declared; the other members are not
-	// recovered yet.
-	class tReadyToPlayResponseMsg : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tReadyToPlayResponseMsg();
-	};
 
-};
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientMissionProcedures;
 

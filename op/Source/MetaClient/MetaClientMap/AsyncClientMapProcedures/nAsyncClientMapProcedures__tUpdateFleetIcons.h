@@ -12,15 +12,23 @@
 namespace nAsyncClientMapProcedures { class tUpdateFleetIcons : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the parameter's type; the constructor 0x005e17e5 only stores it.
+		tUpdateFleetIcons( void* param_1 );
 		virtual ~tUpdateFleetIcons();
 
 		// HYPOTHESIS: the callback registered for the fleet icon message (the RTTI names a
 		// tMemberCallback<tUpdateFleetIcons,const nDataStore::tBuffer*>).
 		void fn_005e189d( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: the callback for the second message the constructor registers, 7.
+		void fn_005e19f2( const nDataStore::tBuffer* buffer );
+
+	protected:
+		// HYPOTHESIS: the type; set from the constructor's parameter.
+		void* field_44;
 	};
 }
 
-// HYPOTHESIS: the size; no member of the procedure's own is recovered.
-typedef char nAsyncClientMapProcedures_tUpdateFleetIcons_size_is_0x44[ sizeof( nAsyncClientMapProcedures::tUpdateFleetIcons ) == 0x44 ? 1 : -1 ];
+// HYPOTHESIS: the size; the constructor's last store is at +0x44.
+typedef char nAsyncClientMapProcedures_tUpdateFleetIcons_size_is_0x48[ sizeof( nAsyncClientMapProcedures::tUpdateFleetIcons ) == 0x48 ? 1 : -1 ];
 
 #endif

@@ -19,6 +19,8 @@ namespace nAsyncClientCharacterProcedures { class tCharacterLoggedOn : public nS
 	public:
 		tCharacterLoggedOn( tCharacterLogOnRelayC* relay, void* arg );
 		virtual ~tCharacterLoggedOn();
+		// HYPOTHESIS: the callback for the message the constructor registers, 2.
+		void fn_005f0c9a( const nDataStore::tBuffer* buffer );
 
 		// HYPOTHESIS: the members past tAsyncProcedure's 0x44 bytes are not recovered.
 		char	pad44[0x4c - 0x44];
@@ -34,6 +36,12 @@ namespace nAsyncMapProcedures { class tCharacterLoggedOn : public nSwitch::tAsyn
 	{
 	public:
 		virtual ~tCharacterLoggedOn();
+		// The constructor (0x005aa306) keeps its argument, which its check names "ctlr", at
+		// 0x44; the argument's type is not known.
+		tCharacterLoggedOn( void* ctlr );
+		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 8 and 9.
+		void fn_005aa434( const nDataStore::tBuffer* buffer );
+		void fn_005aa525( const nDataStore::tBuffer* buffer );
 
 		// HYPOTHESIS: the four bytes past tAsyncProcedure's 0x44 are not recovered. The
 		// destructor releases the reference held at 0x48 through a tRefCount at 0x0c of the

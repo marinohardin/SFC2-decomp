@@ -21,6 +21,11 @@ namespace nAsyncCharacterProcedures { class tGetFleetData : public nSwitch::tAsy
 
 	public:
 		tGetFleetData();
+		// HYPOTHESIS: the callback for the request: reads it and sends its own to the address
+		// 0x005d2d7e returns.
+		void fn_005962bc( const nDataStore::tBuffer* pBuffer );
+		// HYPOTHESIS: the callback for the answer, which the constructor registers under 0x10.
+		void fn_00596392( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

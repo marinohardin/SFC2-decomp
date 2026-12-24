@@ -52,6 +52,9 @@ namespace nStoredProcedureArguments
 	class tRepairShipsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		// The response, constructor 0x00559435.
+		class tRepairShipsResponse;
+
 		tRepairShipsRequest();
 		virtual ~tRepairShipsRequest();
 		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.

@@ -3,6 +3,243 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <map>
+#include "unsorted/fn_0060ac82_tree.h"
+
+// MATCH-ONLY: the original calls the library's _Construct of this pair out of line; the
+// specialization is declared so that VC6 does not expand the template here.
+namespace std {
+template<> void _Construct(pair<const long, long> *_P, const pair<const long, long>& _V);
+}
+
+// MATCH-ONLY: the original calls the library's _Buynode at 0x00613bc0, one body for every tree of
+// 8-byte values. It is called by the name of the long-to-long map's tree, which the address has;
+// the member is protected, hence the class.
+template<> std::map<long, long>::_Imp::_Nodeptr std::map<long, long>::_Imp::_Buynode(_Nodeptr _Parg, char _Carg);
+struct fn_00613bc0_tree : public std::map<long, long>::_Imp
+{
+	fn_0060ac82_tree::node *buynode(fn_0060ac82_tree::node *_Parg, char _Carg)
+		{ return ((fn_0060ac82_tree::node *)_Buynode((_Nodeptr)_Parg, _Carg)); }
+};
+
+inline fn_0060ac82_tree::node *fn_0060ac82_tree::_Buynode(node *_Parg, char _Carg)
+{
+	node *_S = (node *)operator new(1 * sizeof (node));
+	_Parent(_S) = _Parg;
+	_Color(_S) = _Carg;
+	_S->_Isnil = 0;
+	return (_S);
+}
+
+inline void fn_0060ac82_tree::_Lrotate(node *_X)
+{
+	node *_Y = _Right(_X);
+	_Right(_X) = _Left(_Y);
+	if (_Left(_Y) != _Nil)
+		_Parent(_Left(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Left(_Parent(_X)))
+		_Left(_Parent(_X)) = _Y;
+	else
+		_Right(_Parent(_X)) = _Y;
+	_Left(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+inline void fn_0060ac82_tree::_Rrotate(node *_X)
+{
+	node *_Y = _Left(_X);
+	_Left(_X) = _Right(_Y);
+	if (_Right(_Y) != _Nil)
+		_Parent(_Right(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Right(_Parent(_X)))
+		_Right(_Parent(_X)) = _Y;
+	else
+		_Left(_Parent(_X)) = _Y;
+	_Right(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+// HYPOTHESIS: the library's insert(const value_type&) (<xtree>) of the timer table, with the
+// first _Insert expanded and the last kept out of line.
+// Not exact: the original's two later returns of _Insert share one whole call, VC6 here repeats
+// its first pushes; and the last two returns store the pair's bool before its iterator, here after.
+// FUNCTION: STARFLEETOP 0x006e4150
+fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
+{
+	node *_X = _Root();
+	node *_Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+	{
+		_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X);
+	}
+	if (m0c[0])
+	{
+		// MATCH-ONLY: _Insert(_X, _Y, _V) written out; the original expanded this call alone.
+		node *_Z = ((fn_00613bc0_tree *)this)->buynode(_Y, _Red);
+		_Left(_Z) = _Nil, _Right(_Z) = _Nil;
+		std::_Construct((std::pair<const long, long> *)&_Value(_Z), (const std::pair<const long, long>&)_V);
+		++_Size;
+		if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
+		{
+			_Left(_Y) = _Z;
+			if (_Y == _Head)
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if (_Y == _Lmost())
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right(_Y) = _Z;
+			if (_Y == _Rmost())
+				_Rmost() = _Z;
+		}
+		for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red; )
+			if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+			{
+				_Y = _Right(_Parent(_Parent(_X)));
+				if (_Color(_Y) == _Red)
+				{
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Y) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					_X = _Parent(_Parent(_X));
+				}
+				else
+				{
+					if (_X == _Right(_Parent(_X)))
+					{
+						_X = _Parent(_X);
+						FUN_00556fd0(_X);
+					}
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					FUN_00558526(_Parent(_Parent(_X)));
+				}
+			}
+			else
+			{
+				_Y = _Left(_Parent(_Parent(_X)));
+				if (_Color(_Y) == _Red)
+				{
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Y) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					_X = _Parent(_Parent(_X));
+				}
+				else
+				{
+					if (_X == _Left(_Parent(_X)))
+					{
+						_X = _Parent(_X);
+						FUN_00558526(_X);
+					}
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					FUN_00556fd0(_Parent(_Parent(_X)));
+				}
+			}
+		_Color(_Root()) = _Black;
+		return (_Pairib(iterator(_Z), true));
+	}
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(FUN_006e4360(_X, _Y, _V), true));
+	else
+		_P.FUN_006d40d0();
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(FUN_006e4360(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the library's _Insert (<xtree>) of the timer table, with both rotations expanded.
+// Not exact: the original pushes the node size before it copies this to esi, VC6 here after.
+// FUNCTION: STARFLEETOP 0x006e4360
+fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e4360(node *_X, node *_Y, const node::value& _V)
+{
+	node *_Z = _Buynode(_Y, _Red);
+	_Left(_Z) = _Nil, _Right(_Z) = _Nil;
+	std::_Construct((std::pair<const long, long> *)&_Value(_Z), (const std::pair<const long, long>&)_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
+	{
+		_Left(_Y) = _Z;
+		if (_Y == _Head)
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if (_Y == _Lmost())
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right(_Y) = _Z;
+		if (_Y == _Rmost())
+			_Rmost() = _Z;
+	}
+	for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red; )
+		if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+		{
+			_Y = _Right(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Right(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					_Lrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_Rrotate(_Parent(_Parent(_X)));
+			}
+		}
+		else
+		{
+			_Y = _Left(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Left(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					_Rrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_Lrotate(_Parent(_Parent(_X)));
+			}
+		}
+	_Color(_Root()) = _Black;
+	return (iterator(_Z));
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 // FUNCTION: STARFLEETOP 0x006e4fe0
 int fn_006e4fe0(int a1)

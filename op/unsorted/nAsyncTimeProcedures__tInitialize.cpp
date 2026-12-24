@@ -1,15 +1,15 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncTimeProcedures__tInitialize.h"
 
-// Name from the exe's RTTI (.?AVtInitialize@nAsyncTimeProcedures@@).
-namespace nAsyncTimeProcedures { class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-	protected:
-		int32 field_44;
-		tSmartPtr<tObject_005d3679> field_48;
-	};
-}
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncTimeProcedures;
 

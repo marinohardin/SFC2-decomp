@@ -10,12 +10,15 @@
 namespace nAsyncClientPlayerListProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the constructor takes the owner and keeps it at +0x44.
-		tInitialize( void* panel );
 		virtual ~tInitialize();
+		// The parameter name is from the validate( relay ) text; its type is not known.
+		tInitialize( void* relay );
+		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 0 and 1.
+		void fn_00601fec( const nDataStore::tBuffer* buffer );
+		void fn_006020f9( const nDataStore::tBuffer* buffer );
 
 	protected:
-		void* field_44;
+		void* fRelay;
 	};
 }
 

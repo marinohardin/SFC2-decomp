@@ -1,22 +1,22 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncClientMissionProcedures__tClearMissionLists.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-namespace nAsyncClientMissionProcedures
-{
 
-	// Name from the exe's RTTI. Only the destructor is declared; the other members are not
-	// recovered yet.
-	class tClearMissionLists : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tClearMissionLists();
-	};
 
-};
 
-using namespace nAsyncClientMissionProcedures;
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005eb8db
 // FUNCTION: STARFLEETOP 0x005eb8f7
-tClearMissionLists::~tClearMissionLists()
+nAsyncClientMissionProcedures::tClearMissionLists::~tClearMissionLists()
 {
 }

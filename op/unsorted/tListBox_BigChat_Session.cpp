@@ -6,20 +6,20 @@
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/c_004bdd0d_Object.h"
 
-// HYPOTHESIS: tListBox_BigChat (vftable 0x007a19f4) derives from tListBox_Base and adds the slot
-// at +0x104; its vftable has the size of tListBox_News's.
-class tListBox_BigChat : public tListBox_Base
-{
-public:
-	virtual void vfunction66();
-};
+#include "unsorted/tListBox_BigChat_Session.h"
 
-class tListBox_BigChat_Session : public tListBox_BigChat
-{
-public:
-	virtual bool vfunction44( c_tListBox_Base_DrawItem *draw );
-	virtual void vfunction66();
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the four sides are read bottom first, as in tListBox_Base::vfunction44: the shape of
 // an inlined call; the original's helper and its name are not known.

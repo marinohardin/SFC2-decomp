@@ -21,6 +21,8 @@ namespace nSwitch
 	class tUniqueName;
 };
 
+class tNotify;
+
 class tNotifierAgent
 {
 public:
@@ -49,8 +51,31 @@ public:
 	void fn_005cbb5b( const nDatabase::tID& id );
 	void fn_005cbbf9( const nDatabase::tID& id );
 	void fn_005cbc97( const nDatabase::tID& id );
+	void fn_005cbce6( const nDatabase::tID& id );
+	void fn_005cbd35( const nDatabase::tID& id );
+	void fn_005cbd84( const nDatabase::tID& id );
+	void fn_005cbe01( const nDatabase::tID& id );
+	void fn_005cbe74( const nDatabase::tID& id );
+	void fn_005cbec3( const nDatabase::tID& id );
+	void fn_005cbf12( const nDatabase::tID& id );
+	void fn_005cbf61( const nDatabase::tID& id );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotifyEvent.
 	void fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event );
+	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotify.
+	void fn_005cc7bd( const tNotify& notify );
+	// HYPOTHESIS: members of this class, as their neighbours are. Each builds a tNotify from its
+	// own event constant, the ID, the name and param_2, and hands it to 0x005cc7bd.
+	void fn_005cc16d( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc1e2( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc257( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc2cc( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc341( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc3b6( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc42b( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	void fn_005cc4a0( const nSwitch::tUniqueName& name, int32 param_2, const nDatabase::tID& id );
+	// The same shape without an ID: the tNotify gets -1 in its place.
+	void fn_005cc106( const nSwitch::tUniqueName& name, int32 param_2 );
+	void fn_005cc742( const nSwitch::tUniqueName& name, int32 param_2 );
 
 protected:
 	// HYPOTHESIS: the destructor 0x005cba09 releases a reference count 0xc into the object held

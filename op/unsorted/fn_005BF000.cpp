@@ -98,3 +98,72 @@ tIdiom __stdcall fn_005bf84f( tHexPoint position )
 
 	return idiom;
 }
+
+// FUNCTION: STARFLEETOP 0x005bf9f5
+tIdiom __stdcall fn_005bf9f5( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "The population of sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") is on the decline.";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	stream.str( std::string() );
+
+	stream << "Bev\xf6lkerungszahl in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") nimmt ab.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// The original prints the two coordinates in the other order here.
+// FUNCTION: STARFLEETOP 0x005bfb9b
+tIdiom __stdcall fn_005bfb9b( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "New alien lifeform found on remote planet in sector (" << position.fn_005e8f21() << "," << position.fn_0055f269() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	stream.str( std::string() );
+
+	stream << "Neue Lebensform auf abgelegenem Planeten in Sektor (" << position.fn_005e8f21() << "," << position.fn_0055f269() << ") entdeckt.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005bfd41
+tIdiom __stdcall fn_005bfd41( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "A moon is in a decaying orbit in sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	stream.str( std::string() );
+
+	stream << "Abnehmende Umlaufbahn eines Mondes in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005bfee7
+tIdiom __stdcall fn_005bfee7( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "A star has gone supernova in sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	stream.str( std::string() );
+
+	stream << "Stern in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") wurde zur Supernova.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}

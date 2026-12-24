@@ -19,7 +19,13 @@ namespace nAsyncChatProcedures { class tCharacterLoggedOff; }
 class nAsyncChatProcedures::tCharacterLoggedOff : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the parameter's type follows field_44, which it sets.
+		tCharacterLoggedOff( int32u param_1 );
 		virtual ~tCharacterLoggedOff();
+
+		// HYPOTHESIS: the callbacks for the messages the constructor registers, 5 and 6.
+		void fn_005c814d( const nDataStore::tBuffer* buffer );
+		void fn_005c82ae( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: one word, from the class recovery's size; not recovered.

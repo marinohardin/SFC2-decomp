@@ -37,15 +37,15 @@
 
 
 
-class tCharacterInfoProcedure : public nSwitch::tAsyncProcedure
-{
-public:
-	// HYPOTHESIS: the callback for a client character message.
-	void fn_00601ca9( const nDataStore::tBuffer* buffer );
+#include "unsorted/tCharacterInfoProcedure.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-protected:
-	tMetaClientPlayerListPanel* field_44;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00601ca9
 void tCharacterInfoProcedure::fn_00601ca9( const nDataStore::tBuffer* buffer )

@@ -1,12 +1,12 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncTimeProcedures__tRSVP.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtRSVP@nAsyncTimeProcedures@@).
-namespace nAsyncTimeProcedures { class tRSVP : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tRSVP();
-	};
-}
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c5e33
 // FUNCTION: STARFLEETOP 0x005c5e4f

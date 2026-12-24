@@ -35,6 +35,11 @@ namespace nSwitch
 		// and after it is read; its meaning is not recovered.
 		bool fn_00717a90();
 
+		// HYPOTHESIS: 0x00717300 and 0x00717440 return what the directory's log lines print as
+		// the address's SwitchID and ObjectID.
+		int fn_00717300();
+		int fn_00717440();
+
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that
 		// many); its members are not recovered.

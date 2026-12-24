@@ -33,6 +33,8 @@ namespace nStoredProcedureArguments
 	public:
 		class tCharacterResponse;
 
+		// 0x005557ba
+		tCharacterRequest();
 		// 0x00555824; tLogOnCharacter's destructor calls it out of line.
 		virtual ~tCharacterRequest();
 

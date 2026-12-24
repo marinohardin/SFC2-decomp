@@ -20,3 +20,198 @@ void fn_0071b6a0()
 // FUNCTION: STARFLEETOP 0x0071b6e0
 // FUNCTION: STARFLEETOP 0x0071b6d0
 fn_0074d8ad_Object g_00c7fda4;
+
+#include <vector>
+#include "Common/Thread/SingleAccessWrapper.h"
+
+// The SDK's inline tOptex members, as in Common/Timer/HeartbeatTimer.cpp; Optex.h declares them
+// only. TryEnter, Leave and the vector's _Destroy stay calls in the destructors below because the
+// compiler stops expanding there; that needs the bodies of TryEnter and Leave in view.
+// MATCH-ONLY: the SDK declares no throw(); the operator delete in the body would otherwise keep
+// the unwind state store before the member's destructor (as in unsorted/fn_00544000.cpp).
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+namespace OSSPECIFIC
+{
+	extern LONG (*OS_InterlockedCompareExchange)( LPLONG Destination, LONG Exchange, LONG Comperand );
+}
+
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
+}
+
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		// MATCH-ONLY: the cast names the vector's folded _Destroy (0x006dfe40) by the element type
+		// the symbol table knows it under; the instantiations below differ only in that name.
+		delete reinterpret_cast< std::vector< int16u >* >( fpPointer );
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+namespace nSwitch { class tObject_007197c0; }
+
+// HYPOTHESIS: the two instantiations are the wrappers nSwitch::tAsyncDataHandler::tImpl holds at
+// +0x38 and +0x20 (Switch/AsyncDataHandler.cpp). The bytes show a wrapped vector of elements with
+// no destructor, not the element types or which of the two is which.
+typedef tSingleAccessWrapper< std::vector< int16 > > fn_0071bba0_wrapper;
+typedef tSingleAccessWrapper< std::vector< nSwitch::tObject_007197c0* > > fn_0071bef0_wrapper;
+
+// MATCH-ONLY: the destructors are written as specializations so that each claim has a line of its
+// own.
+// FUNCTION: STARFLEETOP 0x0071bba0
+template<> tSingleAccessWrapper< std::vector< int16 > >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// FUNCTION: STARFLEETOP 0x0071bef0
+template<> tSingleAccessWrapper< std::vector< nSwitch::tObject_007197c0* > >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// MATCH-ONLY: a user so that the specializations above are emitted out of line.
+void fn_emit_0071bba0( fn_0071bba0_wrapper* first, fn_0071bef0_wrapper* second )
+{
+	first->~fn_0071bba0_wrapper();
+	second->~fn_0071bef0_wrapper();
+}

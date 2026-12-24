@@ -21,17 +21,17 @@ void tEconomyRelayS::fn_005a2b23( int32 param_1 )
 	field_d0 = param_1;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
-class fn_005a2b4a_owner
-{
-public:
-	int *fn_005a2b4a();
+#include "unsorted/fn_005a2b4a_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0xc];
-	int	m_d8;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a2b4a
 int *fn_005a2b4a_owner::fn_005a2b4a()

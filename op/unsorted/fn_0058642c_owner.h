@@ -1,0 +1,38 @@
+//	unsorted/fn_0058642c_owner.h
+//
+//	The class whose methods build the mission matcher's procedures. Its functions are in
+//	unsorted/fn_0058642C.cpp; tMissionMatcherRelayS's slot 4 (0x00586301) registers them.
+
+#if !defined( fn_0058642c_owner_h )
+#define fn_0058642c_owner_h
+
+#include "Common/Thread/Optex.h"
+
+namespace nAsyncMissionProcedures { class tTurnBreak; }
+namespace nAsyncMissionProcedures { class tMatchCharacter; }
+
+// The other objects the methods build; the classes are declared in unsorted/fn_0058642C.cpp.
+class fn_0057bbb4_callback;
+class fn_0057727b_callback;
+class fn_0057aec6_callback;
+class fn_0057ac8a_callback;
+
+// HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;
+// its name is not recovered.
+class fn_0058642c_owner {
+public:
+	void fn_0058642c( fn_0057bbb4_callback** out );
+	void fn_00586496( nAsyncMissionProcedures::tTurnBreak** out );
+	void fn_00586503( nAsyncMissionProcedures::tMatchCharacter** out );
+	void fn_00586570( fn_0057727b_callback** out );
+	void fn_005865dd( fn_0057aec6_callback** out );
+	void fn_0058664a( fn_0057ac8a_callback** out );
+	void fn_005866b3( void* value );
+	unsigned char fn_0058642c_pad0[ 0xb8 ];
+	tOptex fAccess;
+	unsigned char fn_0058642c_padcc[ 4 ];
+	void* field_d0;
+	void* field_d4;
+};
+
+#endif

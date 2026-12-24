@@ -12,6 +12,8 @@ struct fn_0055bf8c_Pair
 {
 	nDatabase::tID first;
 	tStoresState second;
+	// 0x0055bf23, the copy constructor.
+	fn_0055bf8c_Pair( const fn_0055bf8c_Pair& source );
 	~fn_0055bf8c_Pair();
 };
 

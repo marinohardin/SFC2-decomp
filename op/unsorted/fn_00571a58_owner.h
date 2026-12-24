@@ -24,6 +24,9 @@ public:	char fn_00571a58_pad[4];
 	void fn_00571bda(fn_00571a58_inner* pos, unsigned int m, const fn_00571a58_inner& x);
 	void fn_00571e33(fn_00571e33_elem* pos, unsigned int m, const fn_00571e33_elem& x);
 	void fn_00571acd(int arg);
+	// HYPOTHESIS: the insert of m copies for four-byte elements (0x005de471, in fn_005DE000.cpp);
+	// arg is the address of the value, an int as in 0x00571a69, which passes its own on.
+	void fn_005de471(fn_00571a58_inner* pos, unsigned int m, int arg);
 };
 
 #endif // fn_00571a58_owner_h

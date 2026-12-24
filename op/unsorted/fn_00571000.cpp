@@ -577,8 +577,8 @@ void fn_00571a58_owner::fn_00571a58(int arg)
 	fn_00571bda(fn_00571a58_ptr, 1, *(fn_00571a58_inner*)arg);
 }
 
-// HYPOTHESIS: a forwarding member like 0x00571a58; 0x005de471 takes the object at +8, a constant 1 and the argument.
-void __stdcall fn_005de471(fn_00571a58_inner* inner, int flag, int arg);
+// HYPOTHESIS: a forwarding member like 0x00571a58; 0x005de471 is the insert for four-byte elements,
+// a member of the same class (fn_00571a58_owner.h).
 
 // FUNCTION: STARFLEETOP 0x00571a69
 void fn_00571a58_owner::fn_00571a69(int arg)

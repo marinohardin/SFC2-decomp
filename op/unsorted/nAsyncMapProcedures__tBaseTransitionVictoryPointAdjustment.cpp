@@ -1,12 +1,12 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncMapProcedures__tBaseTransitionVictoryPointAdjustment.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// Name from the exe's RTTI; only the virtual destructor is recovered.
-namespace nAsyncMapProcedures { class tBaseTransitionVictoryPointAdjustment : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tBaseTransitionVictoryPointAdjustment();
-	};
-}
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a951d
 // FUNCTION: STARFLEETOP 0x005a9539

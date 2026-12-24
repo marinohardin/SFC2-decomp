@@ -95,18 +95,16 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: one class with a tOptex at +0xb8 whose methods create an async procedure under that lock; its name is not recovered.
-class fn_005c6932_owner {
-public:
-	void fn_005c68ce( nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize** out );
-	void fn_005c6996( nAsyncTimeProcedures::tTurnBreak** out );
-	void fn_005c6932( nAsyncTimeProcedures::tAsyncTimeProcedure_tCauseTurnBreak** out );
-	void fn_005c69fa( nAsyncTimeProcedures::tAsyncTimeProcedure_tRegisterForTurnBreak** out );
-	void fn_005c6a5e( nAsyncTimeProcedures::tAsyncTimeProcedure_tToggleTime** out );
-	void fn_005c6ac2( nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP** out );
-	unsigned char fn_005c6932_pad0[ 0xb8 ];
-	tOptex fAccess;
-};
+#include "unsorted/fn_005c6932_owner.h"
+// The class is in unsorted/fn_005c6932_owner.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c68ce
 void fn_005c6932_owner::fn_005c68ce( nAsyncTimeProcedures::tAsyncTimeProcedure_tInitialize** out )

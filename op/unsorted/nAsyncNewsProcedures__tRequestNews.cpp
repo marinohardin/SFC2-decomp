@@ -4,8 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nAsyncNewsProcedures__tRequestNews.h"
-// The class is in nAsyncNewsProcedures__tRequestNews.h; empty lines keep the line numbers.
 
+// The class is in the header above; empty lines keep the line numbers.
 
 
 
