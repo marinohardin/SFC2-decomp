@@ -44,7 +44,7 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction3( std::vector<nDatabase::tID> ids, std::vector<tServCharacter>* characters, int lock ) = 0;
 		virtual void vfunction4( std::vector<tServCharacter>* characters ) = 0;
 		virtual void vfunction5( std::vector<nDatabase::tID> ids, std::vector<tServCharacter>* characters, int lock ) = 0;
-		virtual void vfunction6() = 0;
+		virtual void vfunction6( std::vector<nDatabase::tID>* ids, bool flag ) = 0;
 		virtual void vfunction7( std::vector<tServCharacter>* characters ) = 0;
 		virtual void vfunction8( std::vector<tServCharacter>* characters, int lock ) = 0;
 		// Reads ships by ID (0x005682b2).

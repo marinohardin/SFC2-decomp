@@ -22,7 +22,7 @@ class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOT
 // (m_108); 0x0056e124 builds an update from it and streams it from +8.
 #include "unsorted/fn_0056ef05_owner.h"
 bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC.cpp
-//
+#include "unsorted/fn_005430ad_owner.h"
 //
 //
 //
@@ -227,19 +227,6 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction4( std::vector<tSer
 	fDatabase->fn_0056f19b( query, characters );
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // HYPOTHESIS: reads the characters with vfunction3, keeps those that pass both tests and hands
 // the others to vfunction58 when the read did not lock them.
 // FUNCTION: STARFLEETOP 0x0056c95c
@@ -259,6 +246,28 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction5( std::vector<nDat
 		}
 	}
 	*characters = result;
+}
+
+// HYPOTHESIS: reads every character with vfunction3 and collects the IDs of those that hold a ship
+// cache and pass both tests; with the flag set, also of those that fail fn_0054340c.
+// MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x0056ca1b
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction6( std::vector<nDatabase::tID>* ids, bool flag )
+{
+	std::vector<tServCharacter> characters;
+	std::vector<nDatabase::tID> allIDs;
+	vfunction3( allIDs, &characters, 1 );
+	for( std::vector<tServCharacter>::iterator i = characters.begin(); i != characters.end(); i++ )
+	{
+		bool failed = !i->fn_0054340c();
+		if( ( failed && flag ) || ( i->fn_005433dd() && !failed ) )
+		{
+			if( ( (const std::vector<fn_005419e4_entry>&)*(tAccessPointer<int, int>&)( (fn_005430ad_owner*)i )->fn_005434f7() ).size() > 0 )
+			{
+				ids->push_back( i->GetID() );
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0056cb3b
@@ -323,15 +332,6 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction9( std::vector<nDat
 		delete *i;
 	}
 }
-
-
-
-
-
-
-
-
-
 
 
 
