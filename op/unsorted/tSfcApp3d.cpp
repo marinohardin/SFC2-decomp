@@ -553,13 +553,13 @@ void fn_0040b14a()
 
 
 
-// HYPOTHESIS: the object 0x0060b3f4 returns, updated through 0x005d80e0.
-class fn_0060b3f4_Object {
-public:
-	void fn_005d80e0();
-};
+#include "unsorted/fn_0060b3f4_Object.h"
 
-fn_0060b3f4_Object *fn_0060b3f4();
+
+
+
+
+
 
 #include "Common/Timer/HeartbeatTimer.h"
 
