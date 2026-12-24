@@ -99,26 +99,26 @@ void tSFCCallback::vfunction2( int param_1, int param_2 )
 }
 
 // MATCH-ONLY: the cast names the pointer vector whose erase the linker kept (0x00603dee).
+// HYPOTHESIS: not exact: the original keeps result in the parameter's stack slot ([ebp+8]); here it
+// gets a slot of its own, which moves the guard and the prologue.
 // FUNCTION: STARFLEETOP 0x00430dea
 int tSFCCallback::fn_00430dea( int* param_1 )
 {
+	int result = 0;
+	*param_1 = 0;
+
+	tOptex::tGuard guard( &g_008fe8d8 );
+
+	if( !((std::vector< void* >*)&field_04)->empty() )
 	{
-		int result = 0;
-		*param_1 = 0;
-
-		tOptex::tGuard guard( &g_008fe8d8 );
-
-		if( !((std::vector< void* >*)&field_04)->empty() )
-		{
-			fn_00430d65_entry* entry = (fn_00430d65_entry*)*((std::vector< void* >*)&field_04)->begin();
-			((std::vector< void* >*)&field_04)->erase( ((std::vector< void* >*)&field_04)->begin() );
-			*param_1 = entry->field_04;
-			result = entry->field_00;
-			delete entry;
-		}
-
-		return result;
+		fn_00430d65_entry* entry = (fn_00430d65_entry*)*((std::vector< void* >*)&field_04)->begin();
+		((std::vector< void* >*)&field_04)->erase( ((std::vector< void* >*)&field_04)->begin() );
+		*param_1 = entry->field_04;
+		result = entry->field_00;
+		delete entry;
 	}
+
+	return result;
 }
 
 // The entry type the symbol table names for the folded members of the pointer vectors; the two

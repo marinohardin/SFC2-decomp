@@ -122,7 +122,6 @@ public:
 	void fn_004317eb( int a, int b );
 	void fn_00431808( int a );
 	void fn_004321fd( int n );
-	unsigned long fn_00432316();	// HYPOTHESIS: the current network time
 	bool fn_00432597();	// HYPOTHESIS: returns a flag (tested in al)
 	int fn_004326a4();
 	int fn_004324ab();	// HYPOTHESIS: 0x0060cb1b passes the result as the player number
