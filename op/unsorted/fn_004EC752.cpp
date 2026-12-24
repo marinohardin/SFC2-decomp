@@ -5,6 +5,7 @@
 
 #include "unsorted/tFx_ADDBlast.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tObject_0040ce21.h"
 
 extern const float g_007a9780;	// half the width of the flash
 extern tMatrix gMatrix_0092f308;
@@ -38,4 +39,12 @@ void tFx_ADDBlast::fn_004ec752(tPoint3 aPos, float aTime, tView3D *view)
 		view->mVtxCoord(pos.x - g_007a9780, pos.y + g_007a9780, pos.z);
 		view->mEndPrimitive();
 	}
+}
+
+// HYPOTHESIS: makes the effect from a float, taken to be its size, and builds a report object once.
+// FUNCTION: STARFLEETOP 0x004ecc82
+tFx_ADDBlast *fn_004ecc82( float aValue )
+{
+	static tObject_0040ce21 report( "Oh my, what will we do" );
+	return new tFx_ADDBlast( aValue );
 }
