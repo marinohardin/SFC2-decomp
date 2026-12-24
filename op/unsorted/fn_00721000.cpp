@@ -61,3 +61,184 @@ void fn_00721760_Tree::fn_00721760(fn_00721760_Node* node)
         operator delete(node);
     }
 }
+
+#include <vector>
+#include "Common/Thread/SingleAccessWrapper.h"
+
+// The SDK's inline tOptex members, as in unsorted/fn_0071B690.cpp; Optex.h declares them only. The
+// wrapper destructor below expands Enter and ~tOptex; TryEnter, Leave and the vector's _Destroy
+// stay calls because the compiler stops expanding there, which needs all the bodies in view.
+// MATCH-ONLY: the SDK declares no throw(); the operator delete in the body would otherwise keep
+// the unwind state store before the member's destructor.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+namespace OSSPECIFIC
+{
+	extern LONG (*OS_InterlockedCompareExchange)( LPLONG Destination, LONG Exchange, LONG Comperand );
+}
+
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
+}
+
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// HYPOTHESIS: the element type is the one the symbol table gives the vector's _Destroy at
+// 0x007212e0; the bytes show only a wrapped vector whose elements have a destructor.
+typedef tSingleAccessWrapper< std::vector< tSmartPtr< tLanguageTag > > > fn_00721a80_wrapper;
+
+// MATCH-ONLY: the destructor is written as a specialization so that its claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x00721a80
+template<> tSingleAccessWrapper< std::vector< tSmartPtr< tLanguageTag > > >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_00721a80( fn_00721a80_wrapper* wrapper )
+{
+	wrapper->~fn_00721a80_wrapper();
+}
