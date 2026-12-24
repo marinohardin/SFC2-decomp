@@ -70,22 +70,22 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
-// HYPOTHESIS: the member names; the optex at +0x04 and the values at +0x18 and +0x1c are laid out
-// as fn_0058fef2_owner's, whose readers 0x0058fd8f calls on another tShipYard.
-class tShipYard
-{
-public:
-	tShipYard();
-	tShipYard( int a1, int a2 );
-	virtual ~tShipYard();
-	void* scalar_deleting_destructor( unsigned char flags );
-	tShipYard& fn_0058fd8f( const tShipYard& other );
+#include "unsorted/tShipYard.h"
 
-	tOptex	m_04;
-	int		m_18;
-	int		m_1c;
-	float	m_20;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058fcdb
 tShipYard::tShipYard()
@@ -118,7 +118,7 @@ tShipYard::tShipYard( int a1, int a2 )
 }
 
 // FUNCTION: STARFLEETOP 0x0058fd8f
-tShipYard& tShipYard::fn_0058fd8f( const tShipYard& other )
+tShipYard& tShipYard::operator=( const tShipYard& other )
 {
 	tOptex::tGuard guard( &m_04 );
 

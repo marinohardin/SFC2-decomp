@@ -4,16 +4,24 @@
 #ifndef tShipYard_h
 #define tShipYard_h 1
 
-// HYPOTHESIS: 0x0058f6ba allocates 0x24 bytes for it and assigns through 0x0058fd8f; its base and its
-// members are not declared yet.
+#include "Common/Thread/Optex.h"
+
+// HYPOTHESIS: the member names; the optex at +0x04 and the values at +0x18 and +0x1c are laid out
+// as fn_0058fef2_owner's, whose readers 0x0058fd8f calls on another tShipYard.
 class tShipYard
 {
 public:
-	tShipYard();							// 0x0058fcdb
-	virtual ~tShipYard();					// 0x0058fded
-	tShipYard& operator=( const tShipYard& other );	// 0x0058fd8f
+	tShipYard();
+	tShipYard( int a1, int a2 );
+	virtual ~tShipYard();
+	void* scalar_deleting_destructor( unsigned char flags );
+	// HYPOTHESIS: 0x0058fd8f, which 0x0058f6ba calls to assign one to another.
+	tShipYard& operator=( const tShipYard& other );
 
-	char	pad04[0x24 - 0x04];
+	tOptex	m_04;
+	int		m_18;
+	int		m_1c;
+	float	m_20;
 };
 
 typedef char tShipYard_size_is_0x24[ sizeof( tShipYard ) == 0x24 ? 1 : -1 ];

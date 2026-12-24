@@ -12,11 +12,11 @@ extern const char *g_0084d1c4;
 // HYPOTHESIS: the player object (tActualPlayer, through its base's slot 11).
 extern tPlayerShadow *g_00917cdc;
 
-class tEmptyPanelA6 : public tArea6Panel
-{
-public:
-	tEmptyPanelA6();									// 0x0048fec2
-};
+#include "unsorted/tEmptyPanelA6.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048fec2
 tEmptyPanelA6::tEmptyPanelA6()

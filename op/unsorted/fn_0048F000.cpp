@@ -29,11 +29,11 @@
 #include "unsorted/tTractorPanel.h"
 #include "unsorted/tTransporterPanel.h"
 
-class tEmptyPanelA6 : public tArea6Panel
-{
-public:
-	tEmptyPanelA6();									// 0x0048fec2
-};
+#include "unsorted/tEmptyPanelA6.h"
+
+
+
+
 
 // The panel area 6 shows.
 extern tArea6Panel *g_00917084;

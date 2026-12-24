@@ -17,6 +17,6 @@ using namespace nAsyncClientShipProcedures;
 
 // FUNCTION: STARFLEETOP 0x005f1a5f
 // FUNCTION: STARFLEETOP 0x005f1a7b
-tCharacterChanged::~tCharacterChanged()
+nAsyncClientShipProcedures::tCharacterChanged::~tCharacterChanged()
 {
 }

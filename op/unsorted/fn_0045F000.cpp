@@ -1,6 +1,7 @@
 // Unit:      unsorted/fn_0045F000.cpp
 // Functions: 0x0045f264 to 0x0045fecc, 13 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
+#define TRECT_ISEMPTY_OUT_OF_CLASS
 #include "unsorted/tVisObject.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueI.h"
@@ -13,6 +14,12 @@
 #include "unsorted/fn_004602b2_class.h"
 #include "unsorted/fn_005d4ee3_class.h"
 #include "unsorted/tListBox_Select.h"
+
+// FUNCTION: STARFLEETOP 0x0045f4e6
+inline unsigned char tRect::mIsEmpty( void ) const
+{
+	return ( ( left >= right ) || ( top >= bottom ) );
+}
 
 // HYPOTHESIS: three pairs of a control name and its group, then two value names, as in
 // tState_GameBrowser's tables.

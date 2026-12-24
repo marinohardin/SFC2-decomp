@@ -63,11 +63,11 @@ inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
 	}
 	return buffer;
 }
-
+using namespace nSwitch;
 // HYPOTHESIS: slot 26 returns a smart pointer by value, which is dropped here; ObjectDirectory.h
 // declares such a result as the hidden argument, so the release is written out.
 // FUNCTION: STARFLEETOP 0x007230b0
-void nSwitch::tCentralObjectDirectory::fn_007230b0( const nDataStore::tBuffer* buffer )
+void tCentralObjectDirectory::fn_007230b0( const nDataStore::tBuffer* buffer )
 {
 	tPublishUniqueName message;
 	nDataStore::tInput input( buffer );

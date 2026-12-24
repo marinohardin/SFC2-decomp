@@ -43,7 +43,7 @@ void tShuttleBaySystem::fn_004509ac()
 		tDroneRack* rack = dynamic_cast<tDroneRack*>( weapons[i] );
 		if( rack )
 		{
-			rack->field_480 += ( rack->field_470 == 1 ? 3 : 6 ) * field_e8;
+			rack->field_480 += (long) ( ( rack->field_470 == 1 ? 3 : 6 ) * field_e8 );
 			vfunction123( vfunction104() + field_e8 );
 			field_e8 = 0;
 			break;

@@ -17,6 +17,6 @@ using namespace nAsyncClientShipProcedures;
 
 // FUNCTION: STARFLEETOP 0x005f18b5
 // FUNCTION: STARFLEETOP 0x005f18d1
-tBidResponse::~tBidResponse()
+nAsyncClientShipProcedures::tBidResponse::~tBidResponse()
 {
 }

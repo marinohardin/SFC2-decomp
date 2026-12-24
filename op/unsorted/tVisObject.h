@@ -90,11 +90,14 @@ struct tRect
 	// (0x004c84d7) calls it.
 	unsigned char mPointInside( int x, int y ) const;
 
-	// FUNCTION: STARFLEETOP 0x0045f4e6
+#ifdef TRECT_ISEMPTY_OUT_OF_CLASS	// MATCH-ONLY: for the unit that claims 0x0045f4e6
+	unsigned char mIsEmpty( void ) const;
+#else
 	inline unsigned char mIsEmpty( void ) const
 	{
 		return ( ( left >= right ) || ( top >= bottom ) );
 	};
+#endif
 
 	inline int mWidth( void ) const
 	{

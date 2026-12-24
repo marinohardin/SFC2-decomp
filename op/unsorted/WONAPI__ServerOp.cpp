@@ -3,20 +3,11 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/WONAPI__SocketOp.h"
+#define WONAPI_TRACKER_DTOR_DECLARED
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
 
 // HYPOTHESIS: the bases and members, from the destructor's calls; only the two smart pointers'
 // offsets are recovered.
-namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
-	{
-	public:
-		virtual ~AsyncOpWithTracker();	// 0x005d90f6
-
-	private:
-		char field_4c[ 0x80 - 0x4c ];
-	};
-}
-
 namespace WONAPI { class ServerOp : public WONAPI::AsyncOpWithTracker
 	{
 	private:
