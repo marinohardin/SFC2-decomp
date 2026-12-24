@@ -73,6 +73,8 @@ public:
 	virtual void vfunction47();
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
+	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
+	bool fn_00673aa0( c_tListBox_Base_Event *event );
 
 	bool m488;
 	c_tMainStage_Field48C m48c;
@@ -116,6 +118,10 @@ public:
 	// HYPOTHESIS: the class of 0x004d3e75 is not in the symbol table; it takes `this`, and the
 	// 10-byte 0x004d3e88 right after it fits a tail call to it on the global tUIStage.
 	void fn_004d3e75();
+	// HYPOTHESIS: these three sit where slots 40, 41 and 31 are overridden; the table names none.
+	bool fn_004d3dea();
+	void fn_004d3e2f();
+	bool fn_004d3e92( c_tListBox_Base_Event *event );
 	long m53c;
 	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
 	tUIStage* scalar_deleting_destructor( unsigned char flags );

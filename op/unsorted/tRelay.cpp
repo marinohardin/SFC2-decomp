@@ -4,7 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/BaseTypes.h"
+#include "Common/Thread/Thread.h"
+#include "Switch/Switch.h"
 #include "unsorted/tRelay.h"
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8). The original sets no unwind state before calling it in ~tRelay.
@@ -27,8 +32,32 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// The SDK's scoped lock's destructor, inline as in Common/Database/Database.cpp.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005d3b7c
+tRelay::tRelay() :
+	field_b8( fn_005d4c97()->DefaultThreadObjectUse() ),
+	field_cc( (int32u)nSwitch::tSwitch::fn_00713b20() )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005d3bdb
 // FUNCTION: STARFLEETOP 0x005d3bf7
 tRelay::~tRelay()
 {
+}
+
+// HYPOTHESIS: the word at +0xcc is the switch, as the constructor stores fn_00713b20's result.
+// FUNCTION: STARFLEETOP 0x005d3c14
+void tRelay::fn_005d3c14( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	( (nSwitch::tSwitch*)field_cc )->fn_00714000( fMyAddress.Get(), 0, NULL );
 }

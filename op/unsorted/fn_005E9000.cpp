@@ -176,19 +176,19 @@ fn_005e9425_tree::iterator fn_005e9425_tree::fn_005e9425(iterator first, iterato
 	}
 }
 
-// HYPOTHESIS: a queue like those of unsorted/fn_005F745F.cpp: the destructor pops while the
-// count at +0x10 is not zero (0x005e9b49), then frees the block map (0x005d97c1, a body the
-// queues share).
-class fn_005e95b8_object
-{
-public:
-	~fn_005e95b8_object();
-	void fn_005e9b49();
-	void fn_005d97c1();
+#include "unsorted/fn_005e95b8_object.h"
+// The queue is in unsorted/fn_005e95b8_object.h; empty lines keep the line numbers.
 
-	char	m_00[0x10];
-	unsigned int	m_10;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e95b8
 fn_005e95b8_object::~fn_005e95b8_object()

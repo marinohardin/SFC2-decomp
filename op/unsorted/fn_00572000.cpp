@@ -216,6 +216,19 @@ void fn_005728e6(fn_005727a2_key* dest, fn_005727a2_key* src)
 	new ((void*)dest) fn_005728e6_value(*(const fn_005728e6_value*)src);
 }
 
+#include "unsorted/tTurn.h"
+
+class fn_00571a58_inner;
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tTurn (the vftables stored are
+// tTurn's), with its implicit copy constructor expanded.
+// MATCH-ONLY: the callers name the element fn_00571a58_inner.
+// FUNCTION: STARFLEETOP 0x0057291e
+void fn_0057291e(fn_00571a58_inner* _P, const fn_00571a58_inner& _V)
+{
+	new ((void*)_P) tTurn((const tTurn&)_V);
+}
+
 // HYPOTHESIS: the library allocator's construct() instantiation for the 0x98-byte element.
 // MATCH-ONLY: the callers name the element fn_00571e33_elem; the constructor called is tPreparedMissions'.
 // FUNCTION: STARFLEETOP 0x00572965
@@ -273,6 +286,9 @@ void fn_00572a61()
 {
 	atexit(fn_004bd431);
 }
+
+// The matrix's implicit copy constructor, which the construct() at 0x005729bf makes the compiler emit.
+// FUNCTION: STARFLEETOP 0x00572a6d ??0tPoliticalTensionMatrix@@QAE@ABV0@@Z
 
 #include <vector>
 

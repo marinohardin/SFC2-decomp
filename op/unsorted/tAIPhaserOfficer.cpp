@@ -13,6 +13,10 @@ extern double g_0090bef0;
 class tAIPhaserOfficer : public tAIWeaponOfficer
 {
 public:
+	tAIPhaserOfficer(int aPowerParam, int aOfficerParam);
+	// HYPOTHESIS: slot 2 of tAIOfficer: asks for the power again and hands the selected
+	// object's share to the ship's systems.
+	void fn_00512bfe(int *param_1, int param_2);
 	virtual void vfunction13(int *param_1, int param_2);
 	virtual float vfunction3_for_tPriorityPowerRequest(int *param_1, int param_2, float param_3);
 	// HYPOTHESIS: a member; returns a float that its callers discard.
@@ -24,6 +28,24 @@ public:
 	float field_0x418;              // +0x418
 	float field_0x41c;              // +0x41c
 };
+
+// FUNCTION: STARFLEETOP 0x00512bb1
+tAIPhaserOfficer::tAIPhaserOfficer(int aPowerParam, int aOfficerParam)
+	: tAIWeaponOfficer(aPowerParam, aOfficerParam, 8, 0xe),
+	  field_0x400(0.0f), field_0x418(0.0f), field_0x41c(0.0f)
+{
+	for (int i = 0; i < 4; i++)
+		field_0x408[i] = 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x00512bfe
+void tAIPhaserOfficer::fn_00512bfe(int *param_1, int param_2)
+{
+	float power = fn_00524109();
+	vfunction3_for_tPriorityPowerRequest(param_1, param_2, power);
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
+	((tShipSystems *)ship->field_0xad4)->vfunction114(field_0x408[param_1[1] * 4 + param_1[2]]);
+}
 
 // FUNCTION: STARFLEETOP 0x00512c58
 // HYPOTHESIS: the meaning; the name is the analysis's slot number. Passes the amount at 0x41c

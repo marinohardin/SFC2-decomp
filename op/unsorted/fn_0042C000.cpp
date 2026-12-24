@@ -916,13 +916,13 @@ tSettings* fn_005d481f();
 
 
 // HYPOTHESIS: an unidentified class whose first member is a string, filled from the campaign file.
-class fn_0042cd23_Class
-{
-public:
-	fn_0042cd23_Class();
+#include "unsorted/fn_0042cd23_Class.h"
 
-	std::string m00;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042cd23
 fn_0042cd23_Class::fn_0042cd23_Class()
@@ -964,12 +964,12 @@ fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
 #include <sstream>
 
 // HYPOTHESIS: an unidentified class whose member 0x0042d079 returns a string by value.
-class fn_0042cfd9_Class
-{
-public:
-	std::string fn_0042cfd9( const std::string& prefix, int unused );
-	std::string fn_0042d079();
-};
+#include "unsorted/fn_0042cfd9_Class.h"
+
+
+
+
+
 
 // HYPOTHESIS: the second parameter is never read (ret 0xc with a hidden return pointer); its type
 // is not known.

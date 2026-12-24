@@ -11,6 +11,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include "Common/Object.h"
+#include "unsorted/fn_0042511e_tree.h"
 
 // The destructor is specialized in unsorted/fn_0054D244.cpp.
 template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
@@ -59,6 +60,10 @@ public:
 class tMetaMapNormalHex : public tMetaMapSprite
 {
 public:
+	// The default constructor, 0x005e4789.
+	tMetaMapNormalHex();
+	// Slot 0, 0x005e4892: the word the container holds under the key given, or -1.
+	virtual int vfunction0( int param_1 );
 	// HYPOTHESIS: the constructor 0x005e47d0; 0x005e5ef4 passes a tID, 0x18, a tHexPoint, two points and a map.
 	tMetaMapNormalHex( nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const fn_0053a6cc_map &values, const tPoint &offset );
 	// The copy constructor, 0x005e6d7c, is claimed in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp.
@@ -78,6 +83,15 @@ public:
 	// constructor expands the tree's copy inline in its initializers, without the unwind
 	// entry a member of the map's own type would add.
 	struct tTreeCopy {
+		// MATCH-ONLY: the library map's default constructor, written out over the raw storage.
+		__forceinline tTreeCopy( const std::less< int32 >& pred = std::less< int32 >(), const std::allocator< int32 >& al = std::allocator< int32 >() )
+		{
+			fn_0053a6cc_map::tree* tree = (fn_0053a6cc_map::tree*)m_tree;
+			tree->m_alloc = al;
+			tree->m_comp = pred;
+			tree->m_multi = false;
+			( (fn_0042511e_tree*)m_tree )->fn_0042511e();
+		}
 		__forceinline tTreeCopy( const fn_0053a6cc_map::tree* src )
 		{
 			fn_0053a6cc_map::tree* tree = (fn_0053a6cc_map::tree*)m_tree;

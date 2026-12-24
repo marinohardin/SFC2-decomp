@@ -12,7 +12,10 @@
 class fn_005a359f_Object
 {
 public:
+	fn_005a359f_Object();				// STARFLEETOP 0x005a32a1
 	~fn_005a359f_Object();
+	// HYPOTHESIS: no argument and no result; called under tDataValidatorS's lock.
+	void	fn_005a37c3();
 };
 
 // Name from the exe's RTTI (.?AVtDataValidatorS@@).

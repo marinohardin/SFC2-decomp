@@ -19,7 +19,7 @@
 class tETrait_PlasmaVent : public tETrait
 {
 public:
-    tETrait_PlasmaVent();
+    tETrait_PlasmaVent() throw();    // HYPOTHESIS: throw() (the creator's slot 1 has no EH frame)
     virtual ~tETrait_PlasmaVent();
     virtual void vfunction3(void *a);
     virtual void vfunction4();

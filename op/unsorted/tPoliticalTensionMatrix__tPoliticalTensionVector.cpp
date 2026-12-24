@@ -15,6 +15,12 @@ namespace nDataStore
 template<> tOutput& operator<<( tOutput& output, const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value );
 }
 
+// FUNCTION: STARFLEETOP 0x0053adef
+tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector()
+	: field_0xc( -1 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0053ae1c
 void tPoliticalTensionMatrix::tPoliticalTensionVector::StreamOut( nDataStore::tOutput& output ) const
 {

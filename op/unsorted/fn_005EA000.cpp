@@ -513,17 +513,17 @@ void tTree_005ea14b::iterator::fn_005ea7c6()
 // HYPOTHESIS: the pointee is the vector of tMetaMapControl's records whose destructor is
 // 0x005e45a0 (claimed in unsorted/tMetaMapControl.cpp).
 #include "unsorted/tMetaMapControl.h"
-typedef std::vector<tMetaMapNormalHex> tObject_005e45a0;
+
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw() (as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp); two lines keep the line numbers.
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
-class tObject_005ea7f8 {
-public:
-	~tObject_005ea7f8();
-	void fn_005ea827();
+#include "unsorted/tObject_005ea7f8.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	tObject_005e45a0 *m_00;
-	mutable tOptex m_04;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ea7f8
 tObject_005ea7f8::~tObject_005ea7f8()
@@ -546,18 +546,18 @@ void tObject_005ea7f8::fn_005ea827()
 // body as 0x005ea7f8), with 0x005ea887 as that instance's Delete.
 // HYPOTHESIS: the pointee is the vector of tMetaMapControl's other records, whose destructor
 // is 0x005e45d3.
-typedef std::vector<tMetaMapNormalIcon> tObject_005e45d3;
+#include "unsorted/tObject_005ea858.h"
+// The class is in the header above; empty lines keep the line numbers.
 
 
 
-class tObject_005ea858 {
-public:
-	~tObject_005ea858();
-	void fn_005ea887();
 
-	tObject_005e45d3 *m_00;
-	mutable tOptex m_04;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ea858
 tObject_005ea858::~tObject_005ea858()

@@ -1,6 +1,13 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tETrait_Creator_PlasmaVent.cpp
 // Functions: 0x00537b6f to 0x00537b87, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tETrait_Creator_PlasmaVent.h"
+#include "unsorted/tETrait_PlasmaVent.h"
+
+// FUNCTION: STARFLEETOP 0x00537b87
+tETrait_PlasmaVent *tETrait_Creator_PlasmaVent::fn_00537b87()
+{
+	return new tETrait_PlasmaVent();
+}

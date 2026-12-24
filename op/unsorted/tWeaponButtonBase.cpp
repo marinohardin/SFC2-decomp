@@ -12,6 +12,14 @@ void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
 extern tUIStage g_0092e4a0;
 
+// FUNCTION: STARFLEETOP 0x004d542f
+tWeaponButtonBase::tWeaponButtonBase()
+	: field_1bc( 1.0f ), field_1c0( -1 )
+{
+	field_1c8 = field_1cc = 0;
+	field_1d0 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004d554e
 void tWeaponButtonBase::vfunction61()
 {

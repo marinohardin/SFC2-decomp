@@ -5,6 +5,12 @@
 
 #include "unsorted/tCommandDestination.h"
 
+// FUNCTION: STARFLEETOP 0x0052430e
+tCommandDestination::tCommandDestination( tObject_00412f08 dest, bool param_2, int param_3 )
+	: tShipCommand( 10, param_3 ), fn_0052430e_base( dest, param_2 )
+{
+}
+
 // HYPOTHESIS: a clone, as tCommandHelmDefendEntity's (0x005246c1).
 // FUNCTION: STARFLEETOP 0x00524343
 int tCommandDestination::fn_00524343()

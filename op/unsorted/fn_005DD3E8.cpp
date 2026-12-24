@@ -7,6 +7,7 @@
 #include "unsorted/fn_004cf594_class.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/tMetaMapControl.h"
+#include "unsorted/tMetaClientNewsCtlrC.h"
 
 extern char g_00c38458;    // "ASCIICharacterSet"
 // The strings are defined in unsorted/fn_005DD000.cpp and unsorted/fn_005DCB96.cpp.
@@ -74,9 +75,10 @@ int fn_005ddcb5_owner::fn_005ddcb5()
 }
 
 // HYPOTHESIS: the four functions below act on three objects 0x2c apart at the address 0x005e488e
-// returns (identical code folded, as at 0x005dda1c); the owners and the unused argument are unnamed.
+// returns (identical code folded, as at 0x005dda1c). The caller of the first three (0x005df3bc)
+// passes the news controller, and an argument they do not read.
 // FUNCTION: STARFLEETOP 0x005ddcbb
-void __stdcall fn_005ddcbb(int)
+void tMetaClientNewsCtlrC::fn_005ddcbb( long* param_1 )
 {
 	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	((fn_004cf594_class*)(views + 0x2c))->fn_004c2288();
@@ -84,7 +86,7 @@ void __stdcall fn_005ddcbb(int)
 }
 
 // FUNCTION: STARFLEETOP 0x005ddd1d
-void __stdcall fn_005ddd1d(int)
+void tMetaClientNewsCtlrC::fn_005ddd1d( long* param_1 )
 {
 	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	((fn_004cf594_class*)views)->fn_004c2288();
@@ -92,7 +94,7 @@ void __stdcall fn_005ddd1d(int)
 }
 
 // FUNCTION: STARFLEETOP 0x005ddd7e
-void __stdcall fn_005ddd7e(int)
+void tMetaClientNewsCtlrC::fn_005ddd7e( long* param_1 )
 {
 	char* views = (char*)&((tMetaMapNormalHex*)fn_00607d61())->fn_005e488e();
 	((fn_004cf594_class*)views)->fn_004c2288();

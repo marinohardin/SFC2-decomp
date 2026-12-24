@@ -4,11 +4,35 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Callback.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 namespace nDataStore
 {
-	class tBuffer;
+
+// The game's out-of-line copy of the SDK's inline Close.
+// FUNCTION: STARFLEETOP 0x0056027f
+inline tBuffer* tInput::Close( bool cleanUpBuffer )
+{
+	tBuffer* buffer = NULL;
+	if( fBuffer != NULL )
+	{
+		if( cleanUpBuffer )
+		{
+			delete const_cast<tBuffer*>( fBuffer );
+		}
+		else
+		{
+			buffer = const_cast<tBuffer*>( fBuffer );
+		}
+		fBuffer = NULL;
+	}
+	return buffer;
 }
+
+}
+
+// MATCH-ONLY: taking its address makes VC6 emit the inline Close above.
+nDataStore::tBuffer* (nDataStore::tInput::*gEmitInputClose)( bool ) = &nDataStore::tInput::Close;
 
 // The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
 template< typename tnResult >

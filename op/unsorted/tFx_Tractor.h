@@ -19,7 +19,7 @@ public:
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
-	long	field_20;	// HYPOTHESIS: the type (a global the constructor copies)
+	float	field_20;	// HYPOTHESIS: the meaning (the constructor copies the float at 0x0092f61c)
 	tPoint3	field_24;
 	tPoint3	field_30;
 	float	field_3c;

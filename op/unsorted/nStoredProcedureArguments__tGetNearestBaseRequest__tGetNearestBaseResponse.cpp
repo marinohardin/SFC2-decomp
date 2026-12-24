@@ -4,17 +4,17 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tHexPoint.h"
 
-namespace nStoredProcedureArguments { class tGetNearestBaseRequest::tGetNearestBaseResponse : public nSwitch::tResponse
-	{
-	public:
-		tGetNearestBaseResponse( int32 param_1 );
-		// The destructor is the implicit one: 0x0054b67f stores no vftable.
+#include "unsorted/tGetNearestBaseResponse.h"
 
-	protected:
-		tHexPoint m_10;
-	};
 
-}
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054b627
 nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::tGetNearestBaseResponse( int32 param_1 )

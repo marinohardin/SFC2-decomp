@@ -22,6 +22,19 @@ int fn_0043ed12(int param_1);
 #define ECCM_MEMBER(type, offset) (*(type *)((char *)this + (offset)))
 #define ECCM_SETTING(type, offset) (*(type *)((char *)this + ECCM_MEMBER(unsigned char, 0x25) * 12 + (offset)))
 
+// MATCH-ONLY: the members are written by offset, as the macros above explain, and 0x1c before
+// 0x4c, which gives the original's FPU load order.
+// FUNCTION: STARFLEETOP 0x0051530c
+tAIECCMOfficer::tAIECCMOfficer(int aShipID)
+	: tAIOfficer(aShipID)
+{
+	ECCM_MEMBER(unsigned char, 0x24) = 0;
+	ECCM_MEMBER(unsigned char, 0x25) = 0;
+	ECCM_MEMBER(float, 0x1c) = 0.0f;
+	ECCM_MEMBER(bool, 0x4c) = false;
+	ECCM_MEMBER(float, 0x20) = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x00515397
 void tAIECCMOfficer::vfunction2(int *param_1, int param_2)
 {

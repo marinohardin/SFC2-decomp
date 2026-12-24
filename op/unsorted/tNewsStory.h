@@ -36,12 +36,16 @@ public:
 	// bodies at 0x005469a4, 0x00546b40 and 0x00546a0c
 	tNewsStory();
 	tNewsStory( const tNewsStory& other );
+	// HYPOTHESIS: the parameter names, from the columns the three bytes are written to.
+	tNewsStory( const std::string& text, int8s category, int8s urgency, int8s persistence, unsigned int color );
+	tNewsStory( const tIdiom& idiom, int8s category, int8s urgency, int8s persistence, unsigned int color );
 // MATCH-ONLY: the original's destructor (0x00546a0c) is the implicit one; its own unit leaves
 // the declaration out so that the compiler makes it.
 #if !defined( TNEWSSTORY_IMPLICIT_DESTRUCTOR )
 	virtual ~tNewsStory();
 #endif
 
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
 	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );

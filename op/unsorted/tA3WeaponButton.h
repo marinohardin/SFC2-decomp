@@ -16,6 +16,8 @@ class tA3WpPnlBtn : public tVarImageBtn
 {
 public:
 	tA3WpPnlBtn() : field_184( 0 ) {}
+	virtual void vfunction49( bool a );	// slot 48, which 0x004d62c3 passes its argument to
+	virtual void vfunction50();
 	virtual void vfunction51( int n );
 	// 0x004c9aa4 (slot 51): 0x004d6501 passes it the button's index and the weapon button it
 	// belongs to.
@@ -77,6 +79,8 @@ public:
 	virtual void vfunction8( const tRect *area );
 	// 0x004d608d (ret 4): the override of tVarImageBtn's slot 47.
 	virtual void vfunction48( int arg );
+	// 0x004d62c3 (ret 4): the override of tSystemButton's slot 48.
+	virtual void vfunction49( bool a );
 	// 0x004d6501 (ret 4): the override of tVariableBtn's slot 50.
 	virtual void vfunction51( tIndividualShipSystem *system );
 	virtual void vfunction54( int n );

@@ -27,6 +27,12 @@ public:
 
 	tString field_e4;
 	int field_10c;	// HYPOTHESIS: the constructor clears it; its type is not known
+#ifdef fn_tSystemButton_cpp
+	// HYPOTHESIS: tButton's override of slot 37; 0x004d4ea2 calls it with the asset.
+	// MATCH-ONLY: only tSystemButton.cpp sees it: with it declared everywhere, VC6 compiles
+	// 0x0048e7be differently.
+	void fn_00686220( tAsset *asset );
+#endif
 };
 
 typedef char tButton_size_is_0x110[ sizeof( tButton ) == 0x110 ? 1 : -1 ];

@@ -9,6 +9,8 @@
 
 #include "Switch/AsyncProcedure.h"
 
+class fn_005e5bd7_class;
+
 // HYPOTHESIS: the object the procedure owns at +0x48; its class is not identified. The
 // destructor (0x005e0fc6) deletes it through slot 1 of its vftable, so slot 0 is another
 // virtual.
@@ -22,6 +24,8 @@ public:
 namespace nAsyncClientMapProcedures { class tRequestLogonInformation : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the relay, as tMoveResponse's constructor takes it (0x005e0f0d).
+		tRequestLogonInformation( fn_005e5bd7_class* relay );
 		virtual ~tRequestLogonInformation();
 
 		// HYPOTHESIS: the procedure's start, slot 5 as in the map initialize procedure.

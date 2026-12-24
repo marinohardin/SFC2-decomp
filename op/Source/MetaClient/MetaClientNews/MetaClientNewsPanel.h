@@ -25,6 +25,9 @@ public:
 	// Slot 4 (0x005df17a): registers the three members below as callbacks 0, 2 and 3.
 	virtual void	fn_slot4( void );
 
+	// Slot 14 (0x005df3bc): the panel's buttons.
+	virtual void	fn_slot14( long id, long, long, long, long, long, long, long );
+
 	// Slot 15 (0x005df479).
 	virtual void	fn_slot15( void );
 

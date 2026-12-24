@@ -5,6 +5,21 @@
 
 #include "unsorted/tFx_Tractor.h"
 
+extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
+// MATCH-ONLY: throw() keeps the constructor without an exception frame, as in the original.
+void fn_00507018() throw();
+
+// FUNCTION: STARFLEETOP 0x00507020
+tFx_Tractor::tFx_Tractor()
+{
+	field_0e = 1;
+	fn_00507018();
+	field_20 = g_0092f61c;
+	field_24.mSet(0.0f, 0.0f, 0.0f);
+	field_30.mSet(0.0f, 0.0f, 0.0f);
+	field_3c = 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x00507066
 void tFx_Tractor::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
 {

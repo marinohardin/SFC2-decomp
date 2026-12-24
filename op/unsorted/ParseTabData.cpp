@@ -1,7 +1,23 @@
+// MATCH-ONLY: <new> declares operator delete as throw(), so the destructor has no exception frame.
+#include <new>
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "unsorted/ParseSFCSoundTable.h"
 #include "unsorted/fn_0050e501_owner.h"
+
+// FUNCTION: STARFLEETOP 0x0050df10
+ParseTabData::ParseTabData()
+{
+	field_0008 = 0;
+	field_000c = 0;
+	field_0010 = 0;
+	field_0011 = 0;
+	field_0012 = 0;
+	fn_0050e456( 100 );
+	field_0018 = 0;
+	field_0014 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0050df5c
 void ParseTabData::vfunction4( char param_1 )
@@ -19,6 +35,39 @@ void ParseTabData::vfunction5( char param_1 )
 void ParseTabData::vfunction6( char param_1 )
 {
 	field_0012 = param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x0050df7e
+ParseTabData::~ParseTabData()
+{
+	if( field_0008 )
+		delete field_0008;
+	field_0008 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050dfa3
+char ParseTabData::vfunction1( const char *param_1 )
+{
+	char result = 0;
+	char *text = 0;
+	long size = 0;
+	FILE *file = fopen( param_1, "rb" );
+	if( file )
+	{
+		fseek( file, 0, SEEK_END );
+		size = ftell( file );
+		fseek( file, 0, SEEK_SET );
+		text = (char *)malloc( size + 1 );
+		if( text )
+		{
+			text[size] = 0;
+			if( fread( text, 1, size, file ) == size )
+				result = vfunction2( text );
+			delete text;
+		}
+		fclose( file );
+	}
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0050e02d

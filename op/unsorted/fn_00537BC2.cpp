@@ -81,6 +81,8 @@ void* __fastcall fn_00537c73(void* self, int, unsigned char flags)
     return self;
 }
 
+// HYPOTHESIS: the original calls 0x00537c73 as a member (no second argument); the fastcall form it
+// is claimed under here loads edx too, two bytes more.
 // FUNCTION: STARFLEETOP 0x00537cbe
 tBitmapFontEx::~tBitmapFontEx()
 {
@@ -105,12 +107,12 @@ void *tBitmapFontEx::vfunction1(unsigned short index)
     return 0;
 }
 
-#include "unsorted/tMetaClientMapPanel.h"
+long __fastcall fn_005e8efa( void* self );
 
+// HYPOTHESIS: the original keeps the width in ebx and `this` on the stack; this build does the reverse.
 // FUNCTION: STARFLEETOP 0x00537d0f
 int tBitmapFontEx::vfunction3( unsigned short *text, int length )
 {
-    int i;
     int width = 0;
     if (text == 0) {
         return 0;
@@ -121,11 +123,11 @@ int tBitmapFontEx::vfunction3( unsigned short *text, int length )
         }
     }
 
-    for (i = 0; i < length; i++) {
+    for (int i = 0; i < length; i++) {
         // HYPOTHESIS: the glyph record shares the width getter 0x005e8efa with other classes
-        tMetaClientMapQueue *glyph = (tMetaClientMapQueue *)vfunction1(text[i]);
+        void *glyph = vfunction1(text[i]);
         if (glyph != 0) {
-            width += glyph->fn_005e8efa();
+            width += fn_005e8efa(glyph);
         }
     }
     return width;
@@ -142,6 +144,63 @@ void tBitmapFontEx::vfunction4( void *buffer, int size )
 }
 
 #include <stdio.h>
+
+// HYPOTHESIS: the C library's _splitpath, from its arguments; the symbol table has no name for it.
+extern "C" void fn_00738a6f( const char *path, char *drive, char *dir, char *name, char *extension );
+void fn_007364c0( char *to, const char *from );
+
+// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2, its destructor shares the body at
+// 0x004afa40, and 0x00537c73 is its vector deleting destructor.
+class fn_00537bc2_Object
+{
+public:
+    fn_00537bc2_Object() { fn_00537bc2((int *)this); }
+    ~fn_00537bc2_Object() { fn_004afa40(this); }
+
+    unsigned char *m00;     // the pixels, m08 * m0c bytes
+    int m04;
+    int m08;
+    int m0c;
+    int m10;
+    int m14;
+};
+
+// FUNCTION: STARFLEETOP 0x00537d88
+bool tBitmapFontEx::vfunction7( const char *name )
+{
+    FILE *fp = fopen(name, "rb");
+    if (fp == 0) {
+        return false;
+    }
+    if (field_04 != 0) {
+        operator delete(field_04);
+    }
+    char base[0x100];
+    fn_00738a6f(name, 0, 0, base, 0);
+    field_04 = new char[strlen(base) + 1];
+    fn_007364c0((char *)field_04, base);
+    if (field_08 != 0) {
+        delete[] field_08;
+        field_08 = 0;
+    }
+    fread(&field_10, 4, 1, fp);
+    fread(&field_14, 4, 1, fp);
+    fread(&field_0C, 4, 1, fp);
+    field_08 = new fn_00537bc2_Object[field_0C];
+    for (int i = 0; i < field_0C; i++) {
+        fread(&field_08[i].m10, 4, 1, fp);
+        fread(&field_08[i].m14, 4, 1, fp);
+        fread(&field_08[i].m04, 4, 1, fp);
+        fread(&field_08[i].m08, 4, 1, fp);
+        fread(&field_08[i].m0c, 4, 1, fp);
+        if (field_08[i].m0c * field_08[i].m08 != 0) {
+            field_08[i].m00 = new unsigned char[field_08[i].m0c * field_08[i].m08];
+            fread(field_08[i].m00, 1, field_08[i].m0c * field_08[i].m08, fp);
+        }
+    }
+    fclose(fp);
+    return true;
+}
 
 // FUNCTION: STARFLEETOP 0x00537f66
 void tBitmapFontEx::vfunction8( int name )

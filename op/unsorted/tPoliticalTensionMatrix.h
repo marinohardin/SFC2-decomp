@@ -22,23 +22,8 @@ public:
 	class tPoliticalTensionVector : public nDataStore::tStreamable
 	{
 	public:
-		// HYPOTHESIS: layout not recovered past the tStreamable base.
-		class tPoliticalTension : public nDataStore::tStreamable
-		{
-		public:
-			// 0x0053ada7
-			tPoliticalTension();
-
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-			// HYPOTHESIS: 0x18 bytes in all, from the element stride of the vector copy at
-			// 0x00427740; the first two members' types are not recovered. 0x0053aee1 loads the
-			// third on the x87 stack.
-			int32u	field_0xc;
-			int32u	field_0x10;
-			float	field_0x14;
-		};
+		// Defined below the matrix: tools/manifest.py reads a class two levels deep only there.
+		class tPoliticalTension;
 
 		// 0x0053adef
 		tPoliticalTensionVector();
@@ -57,6 +42,9 @@ public:
 	tPoliticalTensionMatrix();
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+	virtual	void StreamIn( nDataStore::tInput& input );
+
+	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
 
 	// HYPOTHESIS: looks up the tension between two parties; false when there is none.
 	bool fn_0053b478( int32 param_1, int32 param_2, tPoliticalTensionVector::tPoliticalTension& tension );
@@ -70,6 +58,27 @@ public:
 	std::vector< tPoliticalTensionVector >	field_0x48;
 	float									field_0x58;
 	float									field_0x5c;
+};
+
+// HYPOTHESIS: layout not recovered past the tStreamable base.
+class tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension : public nDataStore::tStreamable
+{
+public:
+	// 0x0053ada7
+	tPoliticalTension();
+
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+	virtual	void StreamIn( nDataStore::tInput& input );
+
+	// The body at 0x00529b3b, which the exe shares between classes: reads the three members.
+	void fn_00529b3b( nDataStore::tInput& input );
+
+	// HYPOTHESIS: 0x18 bytes in all, from the element stride of the vector copy at
+	// 0x00427740; the first two members' types are not recovered. 0x0053aee1 loads the
+	// third on the x87 stack.
+	int32u	field_0xc;
+	int32u	field_0x10;
+	float	field_0x14;
 };
 
 namespace nDataStore

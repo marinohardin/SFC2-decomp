@@ -10,12 +10,12 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_00c7c120_Object.h"
-
+#include "unsorted/tEntityMgr.h"
 
 
 // The object at 0x00918888, whose slot 8 returns an int.
 #include "unsorted/tObject_00918888.h"
-
+#include "unsorted/tAIHelmOfficer.h"
 
 
 
@@ -515,7 +515,7 @@ char tSndMgr_Miles::vfunction6()
 	return field_10[0].field_10;
 }
 
-// Unclaimed: 0x0050f2fc calls 0x00424946 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0050f2fc
 long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsigned long param_4 )
 {
 	if ( !field_2414 )
@@ -536,15 +536,15 @@ long tSndMgr_Miles::vfunction29( long param_1, long param_2, char param_3, unsig
 		volume = -1;
 		if ( gObject_00918888->vfunction8() == 3 || gObject_00918888->vfunction8() == 4 )
 		{
-			if ( gObject_008e1060.fn_00424946() )
+			if ( ( (tEntityMgr *)&gObject_008e1060 )->mGetPlayersControledEntity() )
 			{
-				volume = gObject_008e1060.fn_00424946()->vfunction12();
-				if ( !gObject_008e1060.fn_lookup( volume ) )
-					volume = gObject_008e1060.fn_00525081();
+				volume = ( (tEntityMgr *)&gObject_008e1060 )->mGetPlayersControledEntity()->vfunction12();
+				if ( !( (tEntityMgr *)&gObject_008e1060 )->mFindID( volume ) )
+					volume = ( (tObject_00525081 *)&gObject_008e1060 )->fn_00525081();
 			}
 		}
 		else
-			volume = gObject_008e1060.fn_00525081();
+			volume = ( (tObject_00525081 *)&gObject_008e1060 )->fn_00525081();
 
 		long level = fn_0050f9ea( param_2, volume );
 		if ( level < 0 )
@@ -846,10 +846,10 @@ long tSndMgr_Miles::vfunction25()
 	return field_1f14;
 }
 
-// Unclaimed: 0x0050f9ea calls 0x004246ab under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0050f9ea
 long tSndMgr_Miles::fn_0050f9ea( long param_1, long param_2 )
 {
-	float distance = gObject_008e1060.fn_004246ab( param_1, param_2 );
+	float distance = ( (tEntityMgr *)&gObject_008e1060 )->mGetDistanceFromEntities( param_1, param_2 );
 	if ( distance < 0.0f )
 		return -1;
 	// HYPOTHESIS: a fast float-to-int round: adding 1.5 * 2^23 leaves the rounded value in
@@ -866,10 +866,10 @@ long tSndMgr_Miles::fn_0050f9ea( long param_1, long param_2 )
 	return volume;
 }
 
-// Unclaimed: 0x0050fa3c calls 0x00424a24 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0050fa3c
 long tSndMgr_Miles::fn_0050fa3c( long param_1 )
 {
-	tPhysicalEntity *entity = gObject_008e1060.fn_00424a24( gObject_008e1060.fn_lookup( param_1 ) );
+	tPhysicalEntity *entity = (tPhysicalEntity *)( (tEntityMgr *)&gObject_008e1060 )->fn_00424a24( ( (tEntityMgr *)&gObject_008e1060 )->mFindID( param_1 ) );
 	if ( !entity )
 		return 0;
 	tPoint3 position = entity->vfunction29( tPoint3( 0.0f, 0.0f, 0.0f ), true );
@@ -1215,10 +1215,20 @@ long tSndMgr_Miles::vfunction32( long param_1 )
 // FUNCTION: STARFLEETOP 0x005102ab
 void tSndMgr_Miles::vfunction33( long param_1 )
 {
-	unsigned long step = 25;
-	if ( field_2420.field_10 >= 5 )
+	unsigned long step;
+	unsigned long share;
+	// MATCH-ONLY: the division is written in both branches; with only the step chosen there, the
+	// compiler drops the branch the original has.
+	if ( field_2420.field_10 < 5 )
+	{
+		step = 25;
+		share = step / field_2420.field_10;
+	}
+	else
+	{
 		step = 100;
-	unsigned long share = step / field_2420.field_10;
+		share = step / field_2420.field_10;
+	}
 	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
 		if ( (*node).first == param_1 )

@@ -5,6 +5,21 @@
 
 #include "unsorted/tFx_Mauler.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/fn_008cc620_object.h"
+
+extern char g_00946294;
+extern long g_00946248;	// HYPOTHESIS: the beam's texture handle
+
+// FUNCTION: STARFLEETOP 0x004fcc33
+tFx_Mauler::tFx_Mauler()
+{
+	field_38 = 0.0f;
+	if (!g_00946294)
+	{
+		g_00946248 = g_008cc620->vfunction2("assets/textures/fx_mauler_beam.bmp", 1, 0, 0);
+		g_00946294 = 1;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004fd2d0
 void tFx_Mauler::vfunction2(void *a)

@@ -24,6 +24,7 @@ public:
 	public:
 		tCreateShipParams();
 		tCreateShipParams(int param_1);
+		tCreateShipParams(int32u a1, int32u a2, int32u a3, int32u a4, int32u a5, int32u a6);
 
 		virtual void StreamOut(nDataStore::tOutput& output) const;
 		virtual void StreamIn(nDataStore::tInput& input);

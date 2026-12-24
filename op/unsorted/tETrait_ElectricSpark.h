@@ -17,6 +17,7 @@ typedef tMatrix *(*fn_00536b45_Callback)(void *);    // hands slot 2 (0x00536b45
 class tETrait_ElectricSpark : public tETrait
 {
 public:
+    tETrait_ElectricSpark();
     virtual ~tETrait_ElectricSpark();
     // MATCH-ONLY: the compiler's deleting destructor, written out as a member.
     tETrait_ElectricSpark* scalar_deleting_destructor( unsigned char flags );

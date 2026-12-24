@@ -17,6 +17,21 @@ bool tAITractorOfficer::fn_005240fa(float amount)
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0051b6a2
+tAITractorOfficer::tAITractorOfficer(int aShipID)
+	: tAIOfficer(aShipID)
+{
+	// MATCH-ONLY: members of this class not declared yet (see vfunction6). HYPOTHESIS: their types.
+	char *self = reinterpret_cast<char *>(this);
+	*reinterpret_cast<float *>(self + 0x1c) = 0.0f;
+	*reinterpret_cast<float *>(self + 0x20) = 0.0f;
+	*reinterpret_cast<float *>(self + 0x24) = 0.0f;
+	self[0x28] = 0;
+	*reinterpret_cast<float *>(self + 0x2c) = 0.0f;
+	self[0x30] = 0;
+	*reinterpret_cast<int *>(self + 0x34) = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0051b70e
 void tAITractorOfficer::vfunction6()
 {

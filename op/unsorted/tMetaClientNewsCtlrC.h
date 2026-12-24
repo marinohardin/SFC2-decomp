@@ -34,7 +34,7 @@ public:
 		// HYPOTHESIS: the members. The derived class's constructor shows only that the base ends
 		// at +0x18.
 		eType			fType;
-		char			fUnknown08[0x10];
+		std::string		fUnknown08;
 	};
 
 	// Name from RTTI. HYPOTHESIS: the member types.

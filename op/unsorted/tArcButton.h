@@ -10,6 +10,8 @@
 // Only what the cast in 0x004d6501 needs is declared.
 class tArcButton : public tVarImageBtn
 {
+public:
+	virtual void vfunction49( bool a );	// slot 48, which 0x004d62c3 calls
 };
 
 #endif	// tArcButton_h

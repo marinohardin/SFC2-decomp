@@ -7,6 +7,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tFx_Base.h"
+#include "unsorted/tFx_Explosion_Debris.h"
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the clock
@@ -57,4 +58,22 @@ void tETrait_Explosion_Debris::vfunction4()
 		tPoint3 p = entity->vfunction29(field_20, false);
 		((tFx_Base *)field_2c)->vfunction12(p, p, field_18);
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00537266
+int tETrait_Explosion_Debris::vfunction5( int aMode, tPoint3 *aPoint, float *aValue )
+{
+	switch (aMode) {
+	case 0x1000:
+		// HYPOTHESIS: this mode passes two numbers in the two pointers, for the effect
+		if (field_2c)
+			((tFx_Explosion_Debris *)field_2c)->fn_004f2e07((long)aPoint, (short)(long)aValue, 0);
+		break;
+
+	case 1:
+		field_1c = *aValue;
+		field_20 = *aPoint;
+		break;
+	}
+	return 1;
 }

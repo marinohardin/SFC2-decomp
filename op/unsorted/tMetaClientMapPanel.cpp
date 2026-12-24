@@ -6,11 +6,12 @@
 #include "unsorted/tMetaClientMapPanel.h"
 #include "Switch/AsyncProcedure.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMapChange.h"
-
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tRequestLogonInformation.h"
 #include "unsorted/nAsyncClientMapProcedures__tTurnBreak.h"
 #include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMoveResponse.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tGetEmpireInfo.h"
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tUpdateFleetIcons.h"
 // The class is in unsorted/nAsyncClientMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
 
@@ -35,6 +36,18 @@ inline tOptex::tGuard::~tGuard()
 		fOptex->Leave();
 	}
 }
+
+#include "Common/MemberCallback.h"
+
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// The destructor (0x005e506f) is in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp.
 
 // HYPOTHESIS: 0x005e505d is the destructor of a class whose only member with a destructor is a
 // tHexPoint at +0x10; the class is not identified.
@@ -79,6 +92,25 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+// HYPOTHESIS: seven of the callbacks are claimed with the type of the procedure they make, hence
+// the casts.
+// FUNCTION: STARFLEETOP 0x005e5296
+void tMetaClientMapPanel::fn_slot4( void )
+{
+	typedef tMemberCallback< tMetaClientMapPanel, nSwitch::tAsyncProcedure** > tFactory;
+	tOptex::tGuard guard( &field_dc );
+	fn_0071b620( 0, new tFactory( this, fn_005e5497 ) );
+	fn_0071b620( 1, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e5430 ) ) );
+	fn_0071b620( 2, new tFactory( this, fn_005e54fb ) );
+	fn_0071b620( 3, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e555f ) ) );
+	fn_0071b620( 4, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e55be ) ) );
+	fn_0071b620( 5, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e5622 ) ) );
+	fn_0071b620( 6, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e5686 ) ) );
+	fn_0071b620( 7, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e56ea ) ) );
+	fn_0071b620( 8, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &tMetaClientMapPanel::fn_005e574e ) ) );
+	guard.Leave();
+}
+
 // HYPOTHESIS: a member of the panel (it locks the optex at +0xdc and passes itself on).
 // FUNCTION: STARFLEETOP 0x005e5430
 void tMetaClientMapPanel::fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** out )
@@ -104,6 +136,22 @@ void tMetaClientMapPanel::fn_005e55be( nAsyncClientMapProcedures::tMoveResponse*
 }
 
 // HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e5622
+void tMetaClientMapPanel::fn_005e5622( nAsyncClientMapProcedures::tRequestLogonInformation** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tRequestLogonInformation( reinterpret_cast<fn_005e5bd7_class*>( this ) );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e5686
+void tMetaClientMapPanel::fn_005e5686( nAsyncClientMapProcedures::tUpdateFleetIcons** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tUpdateFleetIcons( this );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
 // FUNCTION: STARFLEETOP 0x005e56ea
 void tMetaClientMapPanel::fn_005e56ea( nAsyncClientMapProcedures::tPlayerChange** out )
 {
@@ -117,4 +165,12 @@ void tMetaClientMapPanel::fn_005e574e( nAsyncClientMapProcedures::tGetEmpireInfo
 {
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tGetEmpireInfo( this );
+}
+
+// HYPOTHESIS: 0x005e4358 reads the eight words through the first one's address.
+// FUNCTION: STARFLEETOP 0x005e57b2
+void tMetaClientMapPanel::fn_slot14( long msg, long, long, long, long, long, long, long )
+{
+	tOptex::tGuard guard( &field_dc );
+	fpMetaMapControl->fn_005e4358( &msg );
 }

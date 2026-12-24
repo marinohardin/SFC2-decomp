@@ -27,7 +27,7 @@ const char *tETrait_PlasmaVent::vfunction6()
 
 // MATCH-ONLY: defining a constructor makes the unit emit the vtable and the deleting destructor;
 // the real one (0x005373f2) is not recovered, so this is unclaimed and not its body.
-tETrait_PlasmaVent::tETrait_PlasmaVent()
+tETrait_PlasmaVent::tETrait_PlasmaVent() throw()
 {
 }
 

@@ -44,6 +44,36 @@ inline void tOptex::Leave() throw()
 #include "Source/MetaClient/MetaClientNews/AsyncClientNewsProcedures/nAsyncClientNewsProcedure__tNewsFlash.h"
 #include "unsorted/nAsyncClientNewsProcedures__tInitialize.h"
 
+#include "unsorted/tMetaClientNewsCtlrC.h"
+
+// HYPOTHESIS: the IDs are the panel's buttons; the other seven arguments are not read.
+// FUNCTION: STARFLEETOP 0x005df3bc
+void tMetaClientNewsPanel::fn_slot14( long id, long, long, long, long, long, long, long )
+{
+	tOptex::tGuard guard( &field_b8 );
+	switch( id )
+	{
+	case 0x10019:
+		field_d8->fn_005ddd7e( &id );
+		break;
+	case 0x10018:
+		field_d8->fn_005ddd1d( &id );
+		break;
+	case 0x10017:
+		field_d8->fn_005ddcbb( &id );
+		break;
+	case 0x10015:
+		field_d8->fn_005ddda0( &id );
+		break;
+	case 0x10014:
+		field_d8->fn_005ddd3f( &id );
+		break;
+	case 0x10013:
+		field_d8->fn_005ddcde( &id );
+		break;
+	}
+}
+
 // HYPOTHESIS: the casts name the constructor (0x005dca29) as it is claimed, on placeholder
 // classes for the relay (this panel) and for the news controller at +0xd8.
 // FUNCTION: STARFLEETOP 0x005df484

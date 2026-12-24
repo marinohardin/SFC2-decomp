@@ -3,6 +3,11 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Database/DatabaseObject.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/tMetaMapDesc.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00538c6f is not defined in a unit yet.
@@ -12,4 +17,14 @@ void fn_00538c6f();
 void fn_00538c63()
 {
 	atexit(fn_00538c6f);
+}
+
+// FUNCTION: STARFLEETOP 0x00538c7e
+tMetaMapDesc::tMetaMapDesc()
+	: m_48( 0 ),
+	  m_4c( 0 ),
+	  m_50( false )
+{
+	// HYPOTHESIS: version 1, as the three-argument constructor (0x00538cca) sets it.
+	fObjectVersion = 1;
 }

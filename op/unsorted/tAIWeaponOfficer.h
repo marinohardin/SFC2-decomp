@@ -139,7 +139,8 @@ public:
 	virtual void vfunction117();
 	virtual void vfunction118();
 	virtual void vfunction119();
-	virtual void vfunction120();
+	// HYPOTHESIS: slot 120 (offset 0x1dc) returns a float for a byte; 0x00511531 discards it.
+	virtual float vfunction120(int8u param_1);
 	virtual void vfunction121();
 	virtual void vfunction122();
 	virtual void vfunction123();
@@ -169,6 +170,17 @@ public:
 	// float for -1 and the index of one of the officer's objects at 0x128.
 	virtual float vfunction142(int param_1, int param_2);
 	virtual float vfunction143(int param_1, int param_2);
+	virtual void vfunction144();
+	virtual void vfunction145();
+	virtual void vfunction146();
+	virtual void vfunction147();
+	virtual void vfunction148();
+	virtual void vfunction149();
+	virtual void vfunction150();
+	virtual void vfunction151();
+	virtual void vfunction152();
+	// HYPOTHESIS: slot 153 (offset 0x260) takes a byte flag; 0x00511bd0 passes 1.
+	virtual void vfunction153(int8u param_1);
 
 	char field_0x4[0xf4];
 	int field_0xf8;
@@ -264,7 +276,7 @@ public:
 	// HYPOTHESIS: from 0x00512711 only (tAIHeavyPhaserOfficer's slot 18): the weapon index of
 	// the officer's entry (+0x4 of an entry at 0x38) and the two fields of a
 	// tObject_005142b3_entry; the body uses only the byte, and the result is not used there.
-	void fn_00428ce4(int8u param_1, int param_2, int8u param_3);
+	int8u fn_00428ce4(int param_1, int param_2, int8u param_3);
 	// HYPOTHESIS: from 0x00511aaa and 0x005138bf: the weapon index, the first field of a
 	// tObject_005142b3_entry and the distance to the target.
 	float fn_00429220(int param_1, int param_2, float param_3);

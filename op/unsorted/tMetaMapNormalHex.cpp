@@ -12,6 +12,11 @@
 typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
 template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
 
+// FUNCTION: STARFLEETOP 0x005e4789
+tMetaMapNormalHex::tMetaMapNormalHex()
+{
+}
+
 // MATCH-ONLY: views the map as the library's map< long, float >, whose find the exe calls. The
 // base's last parameter is declared as a point's reference; the exe passes the word found at key 0.
 // FUNCTION: STARFLEETOP 0x005e47d0
@@ -28,4 +33,16 @@ tMetaMapNormalHex::tMetaMapNormalHex( nDatabase::tID id, int type, const tHexPoi
 const tPoint &tMetaMapNormalHex::fn_005e488e()
 {
 	return *(const tPoint *)&m_4c;
+}
+
+// MATCH-ONLY: views the container as the library's map< long, float >, as the constructor does.
+// FUNCTION: STARFLEETOP 0x005e4892
+int tMetaMapNormalHex::vfunction0( int param_1 )
+{
+	std::map< long, float >::iterator it = ( (std::map< long, float > *)&m_50 )->find( *(const long *)&param_1 );
+	if( it == ( (std::map< long, float > *)&m_50 )->end() )
+	{
+		return -1;
+	}
+	return *(const int *)&( *it ).second;
 }

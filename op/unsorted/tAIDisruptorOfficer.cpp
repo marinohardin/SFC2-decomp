@@ -73,3 +73,11 @@ void tAIDisruptorOfficer::vfunction12(int *param_1, int param_2)
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00511531
+float tAIDisruptorOfficer::vfunction18(int8u param_1, tObject_00429103 *param_2, tObject_005142b3_entry *param_3)
+{
+	int8u value = param_2->fn_00428ce4(fEntries[param_1].fIndex, param_3->field_0x0, param_3->field_0x4);
+	fEntries[param_1].fWeapon->vfunction120(value);
+	return tAIWeaponOfficer::vfunction18(param_1, param_2, param_3);
+}

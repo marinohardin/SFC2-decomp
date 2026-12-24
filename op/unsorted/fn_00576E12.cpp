@@ -12,10 +12,10 @@ typedef nDatabase::tFileDatabaseMgr::tDatabaseInfo fn_00576edb_elem;
 void fn_00577111(fn_00576edb_elem* _P, const fn_00576edb_elem& _V);
 
 // HYPOTHESIS: 0x00576a95 is the element's assignment.
-struct fn_00576a95_owner
-{
-	void fn_00576a95(const fn_00576edb_elem& _X);
-};
+#include "unsorted/fn_00576a95_owner.h"
+
+
+
 
 // HYPOTHESIS: an STL vector of 44-byte elements (an allocator byte, then first, last and end).
 struct fn_00576edb_vector
@@ -66,6 +66,13 @@ std::string tSFCFileDatabaseMgr::GetVersionInfo(const std::string& path)
 		return "2.0.0.2";
 
 	return version;
+}
+
+// The override in vtable slot 2 of tSFCFileDatabaseMgr.
+// FUNCTION: STARFLEETOP 0x00576eb1
+nDatabase::tDatabase* tSFCFileDatabaseMgr::New(const tDatabaseInfo& info)
+{
+	throw "Should not get here";
 }
 
 // HYPOTHESIS: the STL vector's insert(_P, _M, _X).

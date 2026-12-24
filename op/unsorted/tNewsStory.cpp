@@ -17,6 +17,7 @@
 #include <sstream>
 
 #define TNEWSSTORY_IMPLICIT_DESTRUCTOR
+#include "unsorted/fn_0046090a_assign.h"
 #include "unsorted/tNewsStory.h"
 #include "unsorted/fn_00573a8a_Object.h"
 
@@ -38,6 +39,22 @@ inline nDataStore::tInput& nDataStore::tInput::operator>>( int8s& value )
 	return *this;
 }
 
+// MATCH-ONLY: the byte writes call the vector's out-of-line push_back (0x0042adc1). This unit's
+// buffer holds the folded vector type, so the SDK's Put reaches the vector through a cast.
+template<> void std::vector< byte >::push_back( const byte& value );
+
+inline void nDataStore::tBuffer::Put( byte data )
+{
+	reinterpret_cast< std::vector< byte >& >( fBuffer ).push_back( data );
+}
+
+inline nDataStore::tOutput& nDataStore::tOutput::operator<<( int8s value )
+{
+	Put( (byte)value );
+
+	return *this;
+}
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 #pragma inline_depth(0)
 void fn_00546a0c_use( tNewsStory* story )
@@ -46,8 +63,65 @@ void fn_00546a0c_use( tNewsStory* story )
 }
 #pragma inline_depth()
 
+// MATCH-ONLY: taking its address makes VC6 emit the implicit assignment (0x00546b9c).
+tNewsStory& (tNewsStory::*gEmitNewsStoryAssign)( const tNewsStory& ) = &tNewsStory::operator=;
+
+// FUNCTION: STARFLEETOP 0x005469a4
+tNewsStory::tNewsStory()
+	: tDatabaseObject( 3 )
+{
+}
+
 // The destructor is implicit.
 // FUNCTION: STARFLEETOP 0x00546a0c ??1tNewsStory@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00546a50
+tNewsStory::tNewsStory( const std::string& text, int8s category, int8s urgency, int8s persistence, unsigned int color )
+	: tDatabaseObject( 3 ),
+	  fField48( persistence ),
+	  fField49( urgency ),
+	  fField4a( category ),
+	  fIdiom( text ),
+	  fDetailTime( 0, 0 ),
+	  fField7c( color )
+{
+	fn_0054710c();
+}
+
+// FUNCTION: STARFLEETOP 0x00546ac8
+tNewsStory::tNewsStory( const tIdiom& idiom, int8s category, int8s urgency, int8s persistence, unsigned int color )
+	: tDatabaseObject( 3 ),
+	  fField48( persistence ),
+	  fField49( urgency ),
+	  fField4a( category ),
+	  fIdiom( idiom ),
+	  fDetailTime( 0, 0 ),
+	  fField7c( color )
+{
+	fn_0054710c();
+}
+
+// FUNCTION: STARFLEETOP 0x00546b40
+tNewsStory::tNewsStory( const tNewsStory& other )
+	: tDatabaseObject( 3 )
+{
+	*this = other;
+}
+
+// The assignment is implicit.
+// FUNCTION: STARFLEETOP 0x00546b9c ??4tNewsStory@@QAEAAV0@ABV0@@Z
+
+// FUNCTION: STARFLEETOP 0x00546bf9
+void tNewsStory::StreamOut( nDataStore::tOutput& output ) const
+{
+	tDatabaseObject::StreamOut( output );
+
+	output << fField48 << fField49 << fField4a;
+
+	// HYPOTHESIS: the original calls the write at 0x00535919 for the color, which the table names
+	// for float; it copies the four bytes as they are, so the unsigned write is that folded body.
+	output << fIdiom.fn_005d392a( 0 ) << fDetailTime << (int32u)fField7c;
+}
 
 // Older versions of the record are converted: version 0 holds the three levels as longs, and
 // versions 1 and 3 hold one text, which version 3 stores for both languages.

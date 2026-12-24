@@ -7,6 +7,8 @@ class tAIPPDOfficer : public tAIWeaponOfficer
 public:
 	tAIPPDOfficer(int aPowerParam, int aOfficerParam);
 	virtual void vfunction12(int *param_1, int param_2);
+	// HYPOTHESIS: the override of slot 11: nothing outside the weapon's range band.
+	float fn_00513c27(int *param_1, int param_2, tObject_005142b3 *param_3, int param_4);
 };
 
 // FUNCTION: STARFLEETOP 0x00513a0b
@@ -66,4 +68,19 @@ void tAIPPDOfficer::vfunction12(int *param_1, int param_2)
 				obj->field_0x13[i] = 0;
 		}
 	}
+}
+
+// HYPOTHESIS: the two range bounds are constants of their own: the exe holds this function's
+// 410.0f apart from the one 0x00513b2c reads.
+extern const float g_007afb10;
+extern const float g_007afb14;
+
+// FUNCTION: STARFLEETOP 0x00513c27
+float tAIPPDOfficer::fn_00513c27(int *param_1, int param_2, tObject_005142b3 *param_3,
+	int param_4)
+{
+	float distance = gObject_0096eca8.fn_0052944d(0.0f, param_1);
+	if (distance > g_007afb10 && distance < g_007afb14)
+		return vfunction11_for_tAIOfficer(param_1, param_2, param_3, param_4);
+	return 0.0f;
 }
