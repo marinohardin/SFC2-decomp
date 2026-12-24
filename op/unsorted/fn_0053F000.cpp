@@ -360,9 +360,9 @@ void fn_0053f25c_owner::fn_0053f30f()
 //
 //
 
-// The vector-like class of bytes is declared in a shared header; empty lines keep the line numbers.
+// The vector of bytes the two members below belong to is declared in fn_0053f5ad_owner.h, which
+// tNotify.cpp includes as well.
 #include "unsorted/fn_0053f5ad_owner.h"
-
 
 
 

@@ -1,4 +1,5 @@
-//	fn_0053f5ad_owner.h: the vector of bytes whose clear is 0x0053f461.
+//	fn_0053f5ad_owner.h: the vector of bytes whose clear is 0x0053f461 and range erase 0x0053f5ad.
+// Evidence:  its functions in unsorted/fn_0053F000.cpp (original name and file unknown)
 
 #ifndef fn_0053f5ad_owner_h
 #define fn_0053f5ad_owner_h 1
@@ -7,8 +8,8 @@
 
 // HYPOTHESIS: a vector-like class of bytes (first at 4, last at 8, end at 0xc); its layout
 // (an allocator, then first, last, end) is VC6's std::vector<char>, and the two members
-// claimed in unsorted/fn_0053F000.cpp look like its clear (0x0053f461) and range erase
-// (0x0053f5ad). The names are placeholders.
+// below look like its clear (0x0053f461) and range erase (0x0053f5ad). The data store's buffer
+// is cleared through it (tNotify.cpp). The names are placeholders.
 class fn_0053f5ad_owner
 {
 public:
@@ -33,4 +34,4 @@ public:
 	char *m_0c;
 };
 
-#endif // fn_0053f5ad_owner_h
+#endif	// fn_0053f5ad_owner_h

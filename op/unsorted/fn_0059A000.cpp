@@ -74,24 +74,24 @@ public:
 	unsigned long m_00;
 };
 
-// HYPOTHESIS: the class is not named by the exe; only its destructor, the thunk at 0x0059a468, is known.
-class fn_0059a468_Object
-{
-public:
-	~fn_0059a468_Object();
-};
+#include "unsorted/fn_0059a25d_Object.h"
+// The classes are in unsorted/fn_0059a25d_Object.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the class is not named by the exe; an owned object at +0x00 and an optex at +0x04,
-// outliving the call to 0x0059a416.
-class fn_0059a25d_Object
-{
-public:
-	~fn_0059a25d_Object();
-	void fn_0059a416();
 
-	fn_0059a468_Object* m_00;
-	tOptex m_04;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0059a172
 bool fn_0059a172_Object::fn_0059a172(unsigned long value) const

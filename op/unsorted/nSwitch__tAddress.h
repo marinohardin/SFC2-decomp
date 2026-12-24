@@ -39,6 +39,9 @@ namespace nSwitch
 		// the address's SwitchID and ObjectID.
 		int fn_00717300();
 		int fn_00717440();
+		// HYPOTHESIS: the character controller's destructor (0x00598d0d) calls it with the value it
+		// keeps beside each address; the parameter's type and the meaning are not recovered.
+		void fn_00717d90( void* param_1 );
 
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that

@@ -5,8 +5,11 @@
 #if !defined( tCharacterCtlrS_h )
 #define tCharacterCtlrS_h
 
+#include "Common/Callback.h"
 #include "Common/Object.h"
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_0059a25d_Object.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tCharacterSettings.h"
 #include "unsorted/tStatTracker.h"
@@ -24,11 +27,12 @@ public:
 	tCharacterSettings field_1c;
 	void* field_198;	// HYPOTHESIS: the type
 	tCampaignInfo field_19c;
-	// HYPOTHESIS: a locked library tree (the constructor allocates its head node); the destructor
-	// locks it with tSingleAccessWrapper's Lock.
-	char field_304[ 0x18 ];
-	// HYPOTHESIS: an object of 12 bytes, deleted through its vftable.
-	void* field_31c;
+	// HYPOTHESIS: a tSingleAccessWrapper of a library tree (the constructor allocates its head
+	// node), fn_00599c87_tree; the destructor locks it with the wrapper's Lock.
+	fn_0059a25d_Object field_304;
+	// HYPOTHESIS: an object of 12 bytes, deleted through its vftable; the size and the
+	// tMemberCallback on this class (0x0059a28c) suggest the address status callback.
+	tCallback< nSwitch::tAddress::tStatusChangeInfo >* field_31c;
 	int field_320;	// HYPOTHESIS: the type
 	tStatCounter<long> field_324;
 };

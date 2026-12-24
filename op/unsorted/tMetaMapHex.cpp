@@ -1,4 +1,3 @@
-#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the number writes
 #define DATASTORE_OUT_OF_LINE_WRITE	// tBuffer::Write is called out of line (0x0042a0fc).
 #define DATASTORE_OUT_OF_LINE_READ
 #include "unsorted/tMetaMapHex.h"
@@ -121,6 +120,23 @@ tMetaMapHex& tMetaMapHex::operator=( const tMetaMapHex& other )
 	return *this;
 }
 
+// MATCH-ONLY: the SDK's inline number write. The original has the first nine of StreamOut's
+// inline and calls the out-of-line copies (0x00535919, 0x00451319) for the rest; this stands
+// for the inline ones.
+inline nDataStore::tOutput& fn_0053963a_write( nDataStore::tOutput& output, int32u value )
+{
+	output.Write( (const byte*)&value, sizeof( value ) );
+	return output;
+}
+
+// MATCH-ONLY: StreamOut's and SQLFillInsertStream's views of the containers as the library's maps,
+// for the conversion of its iterators to const_iterator.
+inline std::map< long, long >& fn_0053963a_std( const fn_0053a73a_map& map ) { return *(std::map< long, long >*)&map; }
+inline std::map< int, int >& fn_0053963a_std( const fn_0053a6cc_map& map ) { return *(std::map< int, int >*)&map; }
+inline const std::map< long, long >& fn_0053963a_cstd( const fn_0053a73a_map& map ) { return *(const std::map< long, long >*)&map; }
+
+// HYPOTHESIS: not exact. The second and third loops differ in how the iterator is set up and
+// tested; the original keeps the first node in eax and the head in ecx there.
 // FUNCTION: STARFLEETOP 0x0053963a
 void tMetaMapHex::StreamOut( nDataStore::tOutput& output ) const
 {
@@ -131,31 +147,33 @@ void tMetaMapHex::StreamOut( nDataStore::tOutput& output ) const
 	// HYPOTHESIS: tHexPoint is a tStreamable; its header does not say so yet.
 	output << *(const nDataStore::tStreamable *)&m_a8;
 
-	output << m_48.m_tree.m_size;
-	for( fn_0053a6cc_map::iterator i = m_48.begin(); i != m_48.end(); ++i )
+	fn_0053963a_write( output, m_48.m_tree.m_size );
+	for( fn_0053a6cc_map::iterator i = m_48.begin(); i.m_node != m_48.m_tree.m_head; ++i )
 	{
-		output << (*i).first;
-		output << (*i).second;
+		fn_0053963a_write( output, (*i).first );
+		fn_0053963a_write( output, (*i).second );
 	}
 
-	output << m_5c << m_60 << m_64;
-	output << m_68 << m_6c;
+	fn_0053963a_write( fn_0053963a_write( fn_0053963a_write( output, m_5c ), m_60 ), m_64 );
+	fn_0053963a_write( fn_0053963a_write( output, m_68 ), m_6c );
 
-	output << m_70.m_tree.m_size;
-	for( fn_0053a73a_map::iterator j = m_70.begin(); j != m_70.end(); ++j )
+	fn_0053963a_write( output, m_70.m_tree.m_size );
+	for( std::map< long, long >::const_iterator j = fn_0053963a_cstd( m_70 ).begin(); j != fn_0053963a_cstd( m_70 ).end(); ++j )
 	{
-		output << (*j).first;
-		output << (*j).second;
+		output << (int32u)(*j).first;
+		output << (int32u)(*j).second;
 	}
 
 	output << m_84.m_tree.m_size;
-	for( fn_0053a73a_map::iterator k = m_84.begin(); k != m_84.end(); ++k )
+	for( std::map< long, long >::const_iterator k = fn_0053963a_cstd( m_84 ).begin(); k != fn_0053963a_std( m_84 ).end(); ++k )
 	{
-		output << (*k).first;
-		output << (*k).second;
+		output << (int32u)(*k).first;
+		output << (int32u)(*k).second;
 	}
 
 	output << m_98 << m_a0;
+
+	guard.Leave();
 }
 
 // MATCH-ONLY: the map's index operator as the library writes it, which StreamIn has inline in
@@ -248,6 +266,8 @@ void tMetaMapHex::StreamIn( nDataStore::tInput& input )
 	guard.Leave();
 }
 
+// HYPOTHESIS: not exact. The loops differ in how each iterator is set up, tested and stepped, and
+// the function is three bytes longer than the original.
 // FUNCTION: STARFLEETOP 0x00539a9e
 void tMetaMapHex::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 {
@@ -257,7 +277,7 @@ void tMetaMapHex::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << m_a8.fn_0055f269() << ", " << m_a8.fn_005e8f21() << ", ";
 
-	for( fn_0053a6cc_map::iterator i = m_48.begin(); i != m_48.end(); ++i )
+	for( std::map< int, int >::const_iterator i = fn_0053963a_std( m_48 ).begin(); i != fn_0053963a_std( m_48 ).end(); ++i )
 	{
 		*SQL << (*i).second;
 		*SQL << ", ";
@@ -265,14 +285,14 @@ void tMetaMapHex::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << m_5c << ", " << m_60 << ", " << m_64 << ", " << m_68 << ", " << m_6c << ", ";
 
-	for( fn_0053a73a_map::iterator j = m_70.begin(); j != m_70.end(); ++j )
+	for( std::map< long, long >::const_iterator j = fn_0053963a_cstd( m_70 ).begin(); j != fn_0053963a_cstd( m_70 ).end(); ++j )
 	{
 		*SQL << (*j).second;
 		*SQL << ", ";
 	}
 
 	// The original steps the first loop's iterator here, not k (the exe increments its slot).
-	for( fn_0053a73a_map::iterator k = m_84.begin(); k != m_84.end(); ++i )
+	for( std::map< long, long >::const_iterator k = fn_0053963a_cstd( m_84 ).begin(); k != fn_0053963a_cstd( m_84 ).end(); ++i )
 	{
 		*SQL << (*k).second;
 		*SQL << ", ";
@@ -283,6 +303,8 @@ void tMetaMapHex::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 	guard.Leave();
 }
 
+// HYPOTHESIS: not exact. The instructions are the original's, but the compiler puts this in edi and
+// SQL in esi where the original has them the other way round.
 // FUNCTION: STARFLEETOP 0x00539c82
 void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
@@ -296,7 +318,12 @@ void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << "X=" << m_a8.fn_0055f269() << ", Y=" << m_a8.fn_005e8f21() << ", EmpireControl=";
 
-	for( fn_0053a6cc_map::iterator i = m_48.begin(); i != m_48.end(); ++i )
+	// MATCH-ONLY: the first and third loops see the containers as the library's maps, as the
+	// functions above do.
+	std::map< int, int >& map48 = *(std::map< int, int >*)&m_48;
+	std::map< long, long >& map84 = *(std::map< long, long >*)&m_84;
+
+	for( std::map< int, int >::const_iterator i = map48.begin(); i != map48.end(); ++i )
 	{
 		if( !first48 )
 		{
@@ -312,23 +339,26 @@ void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << ", TerrainType=" << m_5c << ", PlanetType=" << m_60 << ", StarBaseType=" << m_64 << ", BaseEconomicPoints=" << m_68 << ", CurrentEconomicPoints=" << m_6c << ", EmpireBaseVictoryPoints=";
 
-	for( fn_0053a73a_map::iterator j = m_70.begin(); j != m_70.end(); ++j )
+	// MATCH-ONLY: the node is kept in a local beside the iterator; with the iterator alone the
+	// compiler swaps the registers of the first node and the head.
+	fn_0053a73a_map::node* node = m_70.m_tree.m_head->left;
+	for( fn_0053a73a_map::iterator j( node ); node != m_70.m_tree.m_head; ++j, node = j.m_node )
 	{
 		if( !first70 )
 		{
-			*SQL << (*j).second;
+			*SQL << node->second;
 			*SQL << ", CartelBaseVictoryPoints=";
 			first70 = true;
 		}
 		else
 		{
-			*SQL << (*j).second;
+			*SQL << node->second;
 			*SQL << ", EmpireCurrentVictoryPoints=";
 		}
 	}
 
 	// The original steps the first loop's iterator here, not k, as in SQLFillInsertStream.
-	for( fn_0053a73a_map::iterator k = m_84.begin(); k != m_84.end(); ++i )
+	for( std::map< long, long >::iterator k = map84.begin(); k != map84.end(); ++i )
 	{
 		if( !first84 )
 		{

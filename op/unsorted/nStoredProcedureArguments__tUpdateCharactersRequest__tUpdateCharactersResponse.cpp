@@ -21,19 +21,19 @@ tInput& operator>>( tInput& input, std::vector< fn_0054340c_owner >& value );
 // HYPOTHESIS: the input twin of fn_0053d6fe, declared as tKillCharactersRequest declares it.
 nDataStore::tInput& fn_0053d754( nDataStore::tInput& input, fn_0042b0fd_owner& value );
 
-// HYPOTHESIS: the members are vectors, as the constructor builds them; the element types are
-// those the stream functions read them as.
-namespace nStoredProcedureArguments { class tUpdateCharactersRequest::tUpdateCharactersResponse : public nSwitch::tResponse
-	{
-	public:
-		tUpdateCharactersResponse( int32 param_1 );
-		void fn_005539d8( nDataStore::tOutput& output ) const;
-		void fn_00553a03( nDataStore::tInput& input );
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
 
-		std::vector< nDatabase::tID > field_10;
-		std::vector< fn_0054340c_owner > field_20;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
 
 using namespace nStoredProcedureArguments;
 

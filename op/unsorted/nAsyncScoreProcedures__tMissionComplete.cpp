@@ -23,3 +23,8 @@ nAsyncScoreProcedures::tMissionComplete* nAsyncScoreProcedures::tMissionComplete
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x0059ca3c
+nAsyncScoreProcedures::tMissionComplete::~tMissionComplete()
+{
+}
