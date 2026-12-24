@@ -937,8 +937,8 @@ fn_0042cd23_Class::fn_0042cd23_Class()
 	m00 = info.m_48;
 }
 
-// 0x0042ceae is tCampaignInfo's destructor, called out of line here; it stores no vtable, so
-// the original may declare none. It is not written here.
+// 0x0042ceae is tCampaignInfo's implicit destructor (it stores no vftable). Unclaimed: the class
+// declares a destructor for the claim of 0x004617f1, and a declared one stores the vftables.
 //
 //
 //

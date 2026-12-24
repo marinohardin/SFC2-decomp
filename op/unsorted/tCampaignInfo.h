@@ -9,16 +9,16 @@
 #include <string>
 #include <vector>
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tCurrentTime.h"
 
 // HYPOTHESIS: the 16-byte member at +0xa8 is assigned through its own out-of-line assignment
-// (0x00604f1d); its type is not identified.
-class fn_00604f1d_object
+// (0x00604f1d) and destroyed through the folded vector destructor 0x00571a7a; its element type
+// is not identified.
+class fn_00604f1d_object : public fn_005717f7_vector
 {
 public:
     fn_00604f1d_object &operator=(const fn_00604f1d_object &other);
-
-    char pad_000[0x10];
 };
 
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
@@ -35,6 +35,8 @@ public:
     // HYPOTHESIS: 0x00461528 copies a campaign info through the base's copy constructor
     // (0x006fa6d0) and then each text member.
     tCampaignInfo(const tCampaignInfo &other);
+    // HYPOTHESIS: the original declares no destructor: 0x0042ceae stores no vftable, as only the
+    // implicit one does. It is declared for the claim of the deleting destructor 0x004617f1.
     ~tCampaignInfo();
     // Overrides, as the SDK's tDatabaseObject declares them; the executable's vtables hold
     // tCampaignInfo's own code at: tStreamable's StreamOut 0x00548cf8 and StreamIn 0x00548e75
