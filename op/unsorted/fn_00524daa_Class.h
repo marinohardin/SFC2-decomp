@@ -70,7 +70,10 @@ class fn_00524daa_Class
 {
 public:
 	fn_00524daa_Class();
-	void fn_00524ead(int param_1);
+	// HYPOTHESIS: removes the ship with this ID; false when it is not in the formation.
+	bool fn_00524ead(int aID);
+	// HYPOTHESIS: 0x00524ead passes the ID of the ship that follows a removed leader, and 1.
+	void fn_00525001(int aID, int param_2);
 	// HYPOTHESIS: adds the ship with this ID and returns its place, or -1 without a captain.
 	short fn_00524dfa(int aID);
 

@@ -83,6 +83,36 @@ short fn_00524daa_Class::fn_00524dfa(int aID)
 	return -1;
 }
 
+// FUNCTION: STARFLEETOP 0x00524ead
+bool fn_00524daa_Class::fn_00524ead(int aID)
+{
+	fn_00524f48_List *ships = (fn_00524f48_List *)this;
+	bool wasLeader = m24 == aID;
+	ships->fn_00524fc5(aID);
+	for (fn_00524f48_Node *node = ships->m_head->m_next; node != ships->m_head; node = node->m_next) {
+		if (node->m_value == aID) {
+			node->m_prev->m_next = node->m_next;
+			node->m_next->m_prev = node->m_prev;
+			delete node;
+			m00.m08--;
+			if (wasLeader) {
+				m24 = -1;
+				for (fn_00524f48_Node *next = ships->m_head->m_next; next != ships->m_head; next = next->m_next) {
+					if (((tObject_00525081 *)this)->fn_00525228(next->m_value)) {
+						fn_00525001(next->m_value, 1);
+						break;
+					}
+				}
+			}
+			tAICaptain *captain = reinterpret_cast<tAICaptain *>(g_p0090bed4->fn_005235a7(aID));
+			if (captain)
+				captain->fn_0051f184(0);
+			return true;
+		}
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x00524f48
 short fn_00524f48_List::fn_00524f48(int value)
 {
