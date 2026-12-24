@@ -33,16 +33,15 @@ fn_00559047_Node* fn_00559047_Tree::fn_00559047(fn_00559047_Node* x, fn_00559047
 	return root;
 }
 
-// HYPOTHESIS: the library allocator's construct() instantiation for nDatabase::tID.
-// HYPOTHESIS: the original calls 0x00559129, a constructor the table names tID but which is not
-// the one at 0x006fa410 that this calls; which constructor it is has not been recovered.
+#include "unsorted/fn_0055a5dd_Pair.h"
+
+// HYPOTHESIS: the library allocator's construct() instantiation for fn_0055a5dd_Pair. Its callers
+// declare it with the key's type and pass the address of the pair to copy as the integer.
 // FUNCTION: STARFLEETOP 0x005590fc
 void fn_005590fc(nDatabase::tID* _P, int32u _V)
 {
-	new ((void*)_P) nDatabase::tID(_V);
+	new ((void*)_P) fn_0055a5dd_Pair(*(const fn_0055a5dd_Pair*)_V);
 }
-
-#include "unsorted/fn_0055a5dd_Pair.h"
 
 // HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
 // FUNCTION: STARFLEETOP 0x00559129

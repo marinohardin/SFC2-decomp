@@ -44,13 +44,19 @@ void fn_00557011_Iterator::fn_00557011()
 	}
 }
 
-// HYPOTHESIS: the library allocator's construct() instantiation for nDatabase::tID.
-// HYPOTHESIS: the original calls 0x005571ad, a constructor the table names tID but which is not
-// the one at 0x006fa410 that this calls; which constructor it is has not been recovered.
+// HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers
+// declare it with the key's type and pass the address of the pair to copy as the integer.
 // FUNCTION: STARFLEETOP 0x00557180
 void fn_00557180(nDatabase::tID* _P, int32u _V)
 {
-	new ((void*)_P) nDatabase::tID(_V);
+	new ((void*)_P) fn_005572ff_Pair(*(const fn_005572ff_Pair*)_V);
+}
+
+// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
+// FUNCTION: STARFLEETOP 0x005571ad
+fn_005572ff_Pair::fn_005572ff_Pair(const fn_005572ff_Pair& other)
+	: first(other.first), second(other.second)
+{
 }
 
 // MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
