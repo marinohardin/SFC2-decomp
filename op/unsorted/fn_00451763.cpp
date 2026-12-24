@@ -171,6 +171,127 @@ long tStoresState::tMissileInfo::fn_00451a8b()
 	return first + fn_00451cdb();
 }
 
+// FUNCTION: STARFLEETOP 0x00451aa6
+double tStoresState::tMissileInfo::fn_00451aa6( long arg5 )
+{
+	double factor = 1.0;
+
+	switch ( m0f )
+	{
+	case 0:
+		factor = 0.0;
+		break;
+	case 1:
+		factor = 0.5;
+		break;
+	case 2:
+		break;
+	default:
+		factor = 0.0;
+		break;
+	}
+	factor = fn_00451763() * factor;
+	// HYPOTHESIS: the argument is the item rates, passed as a long.
+	return ( (tStoresState::tItemRates *)arg5 )->fn_0045139e( 1 ) * factor;
+}
+
+// FUNCTION: STARFLEETOP 0x00451aef
+double tStoresState::tMissileInfo::fn_00451aef( long arg5 )
+{
+	double rate = fn_00451aa6( arg5 );
+
+	return fn_00451a8b() * rate;
+}
+
+// FUNCTION: STARFLEETOP 0x00451b54
+void tStoresState::tMissileInfo::fn_00451b54()
+{
+	if ( !m0c && m0d )
+	{
+		m12 = 0;
+		m14 = 0;
+		m16 = 0;
+		m18 = 0;
+		for ( int i = 0; i < 25; i++ )
+		{
+			if ( mb0[i] != 0 )
+			{
+				m12 += m7e[i];
+				m14 += mb0[i] / fn_00451763() * ( m10 + 1 ) * m7e[i];
+				m16 += m1a[i];
+				m18 += m4c[i];
+			}
+		}
+		m0c = true;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00451bc8
+void tStoresState::tMissileInfo::fn_00451bc8()
+{
+	if ( !m0d && m0c )
+	{
+		fn_0045193a( m16 + m18 );
+		m0d = true;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00451c45
+short tStoresState::tMissileInfo::fn_00451c45()
+{
+	long total = 0;
+
+	if ( m0d )
+	{
+		for ( int i = 0; i < 25; i++ )
+		{
+			if ( mb0[i] != 0 )
+				total += ( m10 + 1 ) * m7e[i] * mb0[i];
+		}
+		if ( fn_00451763() != 0 )
+			total /= fn_00451763();
+	}
+	else if ( m0c )
+		total = m14;
+	return total;
+}
+
+// FUNCTION: STARFLEETOP 0x00451cac
+short tStoresState::tMissileInfo::fn_00451cac()
+{
+	short total = 0;
+
+	if ( m0d )
+	{
+		for ( int i = 0; i < 25; i++ )
+		{
+			if ( mb0[i] != 0 )
+				total += m1a[i];
+		}
+	}
+	else if ( m0c )
+		total = m16;
+	return total;
+}
+
+// FUNCTION: STARFLEETOP 0x00451cdb
+short tStoresState::tMissileInfo::fn_00451cdb()
+{
+	short total = 0;
+
+	if ( m0d )
+	{
+		for ( int i = 0; i < 25; i++ )
+		{
+			if ( mb0[i] != 0 )
+				total += m4c[i];
+		}
+	}
+	else if ( m0c )
+		total = m18;
+	return total;
+}
+
 // FUNCTION: STARFLEETOP 0x00451d07
 long tStoresState::tMissileInfo::fn_00451d07( long value )
 {
