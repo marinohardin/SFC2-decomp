@@ -14,6 +14,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_0045cf63_owner.h"
 
 // HYPOTHESIS: the matrix's own members and virtuals are not recovered.
 class tPoliticalTensionMatrix : public nDatabase::tDatabaseObject
@@ -28,6 +29,13 @@ public:
 		public:
 			// 0x0053ada7
 			tPoliticalTension();
+			// MATCH-ONLY: the implicit assignment, whose out-of-line body 0x0045cf63 is claimed on a
+			// placeholder class; the casts name it.
+			tPoliticalTension& operator=( const tPoliticalTension& other )
+			{
+				((fn_0045cf63_owner*)this)->fn_0045cf63( *(const fn_0045cf63_owner*)&other );
+				return *this;
+			}
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
@@ -57,6 +65,8 @@ public:
 	tPoliticalTensionMatrix();
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+// SQL Operations
+	virtual void SQLFillUpdateStream( std::stringstream* SQL, bool lastOne = false );
 
 	// HYPOTHESIS: looks up the tension between two parties; false when there is none.
 	bool fn_0053b478( int32 param_1, int32 param_2, tPoliticalTensionVector::tPoliticalTension& tension );
@@ -78,6 +88,8 @@ namespace nDataStore
 {
 // Defined in unsorted/fn_0053C000.cpp (0x0053c220).
 template<> tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value );
+// Defined in unsorted/fn_0053C000.cpp (0x0053c2b4).
+template<> tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& value );
 }
 
 #endif

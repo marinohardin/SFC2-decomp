@@ -12,7 +12,16 @@
 
 extern "C" int atexit(void (*func)(void));
 
+#include "unsorted/fn_0053bc56_owner.h"
+#include "unsorted/fn_0053bf12_elem.h"
+
 struct fn_00572ac3_elem;
+
+// Defined in unsorted/fn_00427382.cpp (0x004277ae), in unsorted/fn_0053B000.cpp (0x0053bc67) and
+// below (0x0053c444).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::~vector();
+template<> std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_elem >::erase( iterator first, iterator last );
+template<> void std::vector< fn_0053bf12_elem >::reserve( size_type _N );
 
 template<> tAllocatedClass* tClassAllocator<tPoliticalTensionMatrix>::mAllocate();
 
@@ -84,6 +93,35 @@ tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliti
 		tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension type;
 		input >> type;
 		((fn_0053bc45_owner*)&value)->fn_0053bc45( (int)&type );
+	}
+
+	return input;
+}
+
+}
+
+// HYPOTHESIS: the same operator, instanced for the vectors of tensions.
+// MATCH-ONLY: the casts name the erase, the reserve and the push_back the original calls (0x0053bc67,
+// 0x0053c444, 0x0053bc56), claimed for a placeholder element of the same size.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053c2b4
+template<>
+tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& value )
+{
+	((std::vector< fn_0053bf12_elem >*)&value)->clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	((std::vector< fn_0053bf12_elem >*)&value)->reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tPoliticalTensionMatrix::tPoliticalTensionVector type;
+		input >> type;
+		((fn_0053bc56_owner*)&value)->fn_0053bc56( (int)&type );
 	}
 
 	return input;

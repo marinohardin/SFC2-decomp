@@ -3,6 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: SQLFillUpdateStream destroys the buffer's vector through the folded 0x00571a7a,
+// claimed as fn_005717f7_vector's destructor, as in tNewsStory.cpp. The buffer's member is declared
+// as that type, which has none of the vector's functions, so the functions that use them are left out.
+#include "unsorted/fn_005717f7_vector.h"
+#define DATASTORE_FOLDED_BUFFER_VECTOR
+#define DATASTORE_OUT_OF_LINE_WRITE
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "unsorted/fn_0053bc45_owner.h"
 
 #include <iostream>
@@ -13,6 +21,8 @@
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/fn_0045cf63_owner.h"
+#include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/tStoresState.h"
 
 namespace nDataStore
 {
@@ -51,6 +61,41 @@ void fn_0053b311_use( nDataStore::tBuffer* buffer )
 {
 	nDataStore::tBuffer* (nDataStore::tOutput::*close)( bool ) = &nDataStore::tOutput::Close;
 	((new nDataStore::tOutput( buffer ))->*close)( true );
+}
+
+// The SDK's inline destructors of the buffer and its writer, expanded into the SQL function
+// below as in the original.
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+namespace nDataStore
+{
+
+// The vector write at 0x005500fa, defined in unsorted/fn_00550000.cpp.
+tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterInfo>& value );
+
+}
+
+// MATCH-ONLY: the vector write is claimed for tStoresState::tFighterInfo, whose elements have the
+// same size; the cast names it.
+// FUNCTION: STARFLEETOP 0x0053b33e
+void tPoliticalTensionMatrix::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
+{
+	nDataStore::tBuffer buffer;
+	nDataStore::tOutput output( &buffer );
+
+	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
+
+	output << *(const std::vector<tStoresState::tFighterInfo>*)&field_0x48;
+	fn_00573882()->fn_00573a8a( SQL, "MatrixSize", "Matrix", buffer, 1 );
+
+	*SQL << ", AllyRatio = " << field_0x58 * 100.0f << ", NeutralRatio = " << field_0x5c * 100.0f << " ";
 }
 
 // FUNCTION: STARFLEETOP 0x0053b478
@@ -144,16 +189,7 @@ int fn_0053bc45_owner::fn_0053bc45(int a1)
 	return fn_0053bcbe(m_8, 1, a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0053bc56_owner
-{
-public:
-	int fn_0053bc56(int a1);
-	int fn_0053bf12(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
+#include "unsorted/fn_0053bc56_owner.h"
 
 // FUNCTION: STARFLEETOP 0x0053bc56
 int fn_0053bc56_owner::fn_0053bc56(int a1)
@@ -208,6 +244,52 @@ void fn_0053bc67_use( std::vector< fn_0053bf12_elem >& v )
 {
 	fn_0053bf12_elem* (std::vector< fn_0053bf12_elem >::*range_erase)( fn_0053bf12_elem*, fn_0053bf12_elem* ) = &std::vector< fn_0053bf12_elem >::erase;
 	(v.*range_erase)( v.begin(), v.end() );
+}
+
+namespace std
+{
+// Defined in unsorted/fn_00427382.cpp (0x00427a53).
+void _Construct( tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension *_P, const tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension& _V );
+};
+
+// The library's vector::insert( iterator, size_type, const T& ), which the push_back at 0x0053bc45 calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053bcbe
+template<> void std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::insert( iterator _P, size_type _M, const tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the insert above out of line.
+void fn_0053bcbe_use( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >* elements, const tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension& value )
+{
+	elements->insert( elements->end(), 1, value );
 }
 
 namespace std
