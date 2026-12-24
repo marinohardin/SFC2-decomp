@@ -17,6 +17,19 @@ inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
 	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
 }
 
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member: the harness takes no
+// claim by symbol on it here. With inline expansion off it calls the implicit destructor.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x005568bf
+nStoredProcedureArguments::tGetAuctionShipsRequest* nStoredProcedureArguments::tGetAuctionShipsRequest::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tGetAuctionShipsRequest::~tGetAuctionShipsRequest();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+#pragma inline_depth()
+
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x005568db ??1tGetAuctionShipsRequest@nStoredProcedureArguments@@UAE@XZ
 

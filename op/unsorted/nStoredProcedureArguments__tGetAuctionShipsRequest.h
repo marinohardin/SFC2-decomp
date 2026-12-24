@@ -38,6 +38,8 @@ namespace nStoredProcedureArguments { class tGetAuctionShipsRequest : public nSw
 		tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, float param_4, const fn_005717f7_vector& param_5 );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tGetAuctionShipsRequest* scalar_deleting_destructor( unsigned char flags );
 
 	protected:
 		nDatabase::tID field_18;

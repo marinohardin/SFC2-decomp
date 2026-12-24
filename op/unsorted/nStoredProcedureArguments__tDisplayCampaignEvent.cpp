@@ -12,3 +12,11 @@ nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent( long fi
 	fField0C = field0C;
 	fField10 = field10;
 }
+
+// MATCH-ONLY: the original's 11 bytes are a vtable store and the base destructor call, so the body is empty; verified exact.
+// FUNCTION: STARFLEETOP 0x0055073d
+// MATCH-ONLY: same destructor, body empty in the original.
+// FUNCTION: STARFLEETOP 0x0055077d
+nStoredProcedureArguments::tDisplayCampaignEvent::~tDisplayCampaignEvent()
+{
+}
