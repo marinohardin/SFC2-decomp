@@ -293,6 +293,69 @@ void tHelmOfficerSystem::fn_0043bdb6(bool param_1)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0043beed
+float tHelmOfficerSystem::fn_0043beed()
+{
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	float speed = 0.0f;
+	if (ship)
+	{
+		speed = ship->vfunction55();
+		if (speed == 0.0f)
+			speed = 1.0f;
+	}
+
+	float factor = 5.0f;
+	switch (field_80)
+	{
+	case 5:
+		factor = 4.0f;
+		break;
+	case 4:
+		factor = 4.5f;
+		break;
+	// MATCH-ONLY: 0x0043beed tests rank 3 on its own; an empty case is merged with the default.
+	case 3:
+		factor *= 1.0f;
+		break;
+	case 2:
+		factor = 5.5f;
+		break;
+	case 1:
+		factor = 6.0f;
+		break;
+	}
+	return factor * speed;
+}
+
+// FUNCTION: STARFLEETOP 0x0043bf5e
+float tHelmOfficerSystem::fn_0043bf5e()
+{
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	float speed = 0.0f;
+	if (ship)
+	{
+		speed = ship->vfunction55();
+		if (speed == 0.0f)
+			speed = 1.0f;
+	}
+
+	float factor = 6.0f;
+	switch (field_80)
+	{
+	case 5:
+		factor = 3.0f;
+		break;
+	case 4:
+		factor = 4.8f;
+		break;
+	case 1:
+		factor = 6.6000004f;
+		break;
+	}
+	return factor * speed;
+}
+
 // FUNCTION: STARFLEETOP 0x0043bfc1
 int tHelmOfficerSystem::fn_0043bfc1()
 {
@@ -307,6 +370,17 @@ void tHelmOfficerSystem::fn_0043bff8()
 	field_3c = 0.0f;
 	field_40 = 0.0f;
 	field_b4 = 1.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c020
+void tHelmOfficerSystem::fn_0043c020()
+{
+	field_3c = 0.0f;
+	if (field_ec)
+		field_3c = fn_0043beed();
+	if (field_b1)
+		field_3c += fn_0043bf5e();
+	field_40 = field_3c;
 }
 
 // FUNCTION: STARFLEETOP 0x0043c057

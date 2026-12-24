@@ -52,7 +52,10 @@ public:
     void fn_0043b23e();
     // HYPOTHESIS: members of this class: tCommunicationsPanel's 0x0048acc0 calls them on the
     // officer, with the states of its four check buttons and with 0 or 1.
-    void fn_0043b1eb(char param_1, char param_2, char param_3, char param_4);
+    // HYPOTHESIS: a member of this class by its use of the entries: clears a text's bit in the id's
+    // entry, and frees the entry when none is left.
+    void fn_0043b17f(long param_1, long param_2, long param_3);
+    void fn_0043b1eb(char param_1,char param_2, char param_3, char param_4);
     void fn_0043b326(int param_1);
     // HYPOTHESIS: members of this class by their use of the array at +0x1ac: the entry whose
     // field_00 is the id, or null; the same, taking a free entry (field_00 is -1) when there is
@@ -72,7 +75,8 @@ public:
     tValueI<tString> field_144;
     long field_184;
     long field_188;
-    bool field_18c[5];
+    // char rather than bool: 0x0043b1eb stores its char arguments here untested.
+    char field_18c[5];
     long field_194[5];
     long field_1a8;
     fn_0043acb4_Object field_1ac[20];
