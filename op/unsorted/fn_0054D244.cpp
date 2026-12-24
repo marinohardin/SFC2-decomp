@@ -160,8 +160,9 @@ nDataStore::tOutput& fn_0054d554( nDataStore::tOutput& output, const std::vector
 }
 
 // HYPOTHESIS: the library allocator's construct() instantiation for tDatabaseObjectUpdate.
+namespace std {
 // FUNCTION: STARFLEETOP 0x0054d5ad
-namespace std { template<> inline void _Construct( nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V )
+template<> inline void _Construct( nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V )
 {
 	new ((void*)_P) nDatabase::tDatabaseObjectUpdate( _V );
 } }

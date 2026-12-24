@@ -11,8 +11,9 @@
 #include <new>
 
 // HYPOTHESIS: the library's _Construct for a tCampaignInfo element.
+namespace std {
 // FUNCTION: STARFLEETOP 0x0047e10f
-namespace std { template<> inline void _Construct( tCampaignInfo* _P, const tCampaignInfo& _V )
+template<> inline void _Construct( tCampaignInfo* _P, const tCampaignInfo& _V )
 {
 	new ((void*)_P) tCampaignInfo( _V );
 } }
