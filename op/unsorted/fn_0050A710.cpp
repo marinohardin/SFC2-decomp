@@ -3,6 +3,9 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define STREAM_BASE_WRITER
+#include "dmp3d/common/stream_basicfile.h"
+
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* attributes, unsigned long stackSize, unsigned long (__stdcall *start)(void*), void* param, unsigned long flags, unsigned long* threadId);
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int priority);
 
@@ -18,4 +21,25 @@ int fn_0050a710(void* param)
 		SetThreadPriority(thread, -1);
 	}
 	return thread != 0;
+}
+
+// HYPOTHESIS: four bytes (a colour, perhaps); the class is not known.
+struct fn_0050ad96_Object
+{
+	unsigned char	m00[4];
+
+	void fn_0050ad96(tStream_Base *stream);
+};
+
+// FUNCTION: STARFLEETOP 0x0050ad96
+void fn_0050ad96_Object::fn_0050ad96(tStream_Base *stream)
+{
+	unsigned char a = m00[0];
+	stream->mByteOutput(&a, 1);
+	unsigned char b = m00[1];
+	stream->mByteOutput(&b, 1);
+	unsigned char c = m00[2];
+	stream->mByteOutput(&c, 1);
+	unsigned char d = m00[3];
+	stream->mByteOutput(&d, 1);
 }
