@@ -92,6 +92,9 @@ struct fn_004b7f9e_Rect {
 class fn_0092f478_object
 {
 public:
+	// HYPOTHESIS: a member: 0x004b97cc calls it on field_360 with a field of view, the near and
+	// far distances and the view's rectangle.
+	void fn_004afdb6( float fov, float nearDistance, float farDistance, const fn_004b7f9e_Rect *rect );
 	void fn_004afec0( tPoint3 *point, int kind, tMatrix *matrix );
 	// HYPOTHESIS: whether a sphere is in the object's view volume. 0x004ecfb3 calls it with ecx
 	// alone set to the global object, so it is a member.
@@ -204,7 +207,7 @@ public:
 	void fn_004b94e3(tGLSurface *surface, int param_2);
 	void fn_004b7161(const char *text, RECT *rect);
 	void fn_004b71af(int *rect);
-	void fn_004b97cc(int *rect);
+	bool fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();
 	void fn_004b723e(fn_004b70ac_Surface *surface);
 	// Slot 2 (0x004abadd) calls it on this with -1.

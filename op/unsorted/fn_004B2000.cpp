@@ -9,25 +9,25 @@
 const double gObject_007a13a8 = 1.0 / 180.0;
 const double gObject_007977c8 = 0.5;
 
-// HYPOTHESIS: a view projection; the owning class is not identified yet. Only the members
-// this function writes are placed.
-class fn_004b2cd3_View
-{
-public:
-	void fn_004b2cd3(float fov, float distance, float width, float height);
-	bool fn_004b2eb9(int sx, int sy, tPoint2 *out);
+#include "unsorted/fn_004b2cd3_View.h"
+// The class is in unsorted/fn_004b2cd3_View.h; empty lines keep the line numbers.
 
-	float m00;
-	float m04;
-	float m08;
-	tPoint3 m0c;
-	tPoint3 m18;
-	tPoint3 m24;
-	float m30;
-	float m34;
-	float m38;
-	float m3c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004b2cd3
 void fn_004b2cd3_View::fn_004b2cd3(float fov, float distance, float width, float height)

@@ -149,31 +149,31 @@ void tNetControl::fn_004321fd( int n )
 	while( n == g_008f5b84 && !done );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0043240d_member
-{
-public:
-	virtual void fn_slot0();
-	virtual void fn_slot1();
-	virtual void fn_slot2();
-	virtual void fn_slot3();
-	virtual void fn_slot4();
-	virtual void fn_slot5();
-	virtual void fn_slot6();
-	virtual void fn_slot7();
-	virtual void fn_slot8();
-	virtual void fn_slot9();
-	virtual void fn_slot10( int * a, int * b );
-};
+#include "unsorted/fn_0043240d_owner.h"
+// The class is in unsorted/fn_0043240d_owner.h; empty lines keep the line numbers.
 
-class fn_0043240d_owner
-{
-public:
-	int fn_0043240d();
 
-	char	pad00[0x8d00];
-	fn_0043240d_member *	m_8d00;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043240d
 int fn_0043240d_owner::fn_0043240d()
@@ -184,31 +184,31 @@ int fn_0043240d_owner::fn_0043240d()
 	return a;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0043242e_member
-{
-public:
-	virtual void fn_slot0();
-	virtual void fn_slot1();
-	virtual void fn_slot2();
-	virtual void fn_slot3();
-	virtual void fn_slot4();
-	virtual void fn_slot5();
-	virtual void fn_slot6();
-	virtual void fn_slot7();
-	virtual void fn_slot8();
-	virtual void fn_slot9();
-	virtual void fn_slot10( int * a, int * b );
-};
+#include "unsorted/fn_0043242e_owner.h"
+// The class is in unsorted/fn_0043242e_owner.h; empty lines keep the line numbers.
 
-class fn_0043242e_owner
-{
-public:
-	int fn_0043242e();
 
-	char	pad00[0x8d00];
-	fn_0043242e_member *	m_8d00;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043242e
 int fn_0043242e_owner::fn_0043242e()

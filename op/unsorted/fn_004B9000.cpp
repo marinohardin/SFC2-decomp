@@ -1,8 +1,33 @@
 #include <windows.h>
+#include <stdlib.h>
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/fn_0043240d_owner.h"
+#include "unsorted/fn_0043242e_owner.h"
+#include "unsorted/fn_0046aa46_view.h"
+#include "unsorted/fn_004b2cd3_View.h"
 #include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tApp3dBase.h"
+#include "unsorted/tGLDC.h"
 #include "unsorted/tGLSurface.h"
+#include "unsorted/tHUDText_Base.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_00918888.h"
+#include "unsorted/tScrollText_Base.h"
 #include "unsorted/tState_Tactical.h"
+
+int fn_0046abc5();
+unsigned long fn_00432316();
+
+extern tHUDText_Base *g_00968d38;
+extern tHUDText_Base *g_00968d3c;
+extern tScrollText_Base *g_00969088;
+extern const tGLRgbQuad g_007a1688;
+
+// HYPOTHESIS: the view's field of view in degrees, and its near and far distances; loaded from
+// memory, so const variables.
+const float g_007a170c = 30.0f;
+const float g_007a1710 = 1.0f;
+const float g_007a1714 = 30000.0f;
 
 // HYPOTHESIS: inline helpers for a rectangle's size, never negative, as in unsorted/tVisObject.h.
 static inline int InlineWidth(const RECT &rect)
@@ -131,6 +156,140 @@ int __fastcall fn_004b94dc(void *self)
 {
 	return *(int *)((char *)self + 0x88);
 }
+
+// MATCH-ONLY: 0x00432316 is recorded as a free function, as its other callers use it; the original
+// loads the network control into ecx for the call, as for a member.
+typedef unsigned long (tNetControl::*tNetTime)();
+static inline tNetTime NetTime( unsigned long (*function)() )
+{
+	union
+	{
+		unsigned long (*function)();
+		tNetTime member;
+	} time;
+	time.function = function;
+	return time.member;
+}
+
+namespace tState_Namespace_Tactical
+{
+
+// HYPOTHESIS: an inline helper: whether a rectangle has nothing in it.
+static inline bool InlineIsEmpty(const RECT &rect)
+{
+	return rect.left >= rect.right || rect.top >= rect.bottom;
+}
+
+// Draws the network times, one number a line: the network time scaled by the setting, the two
+// values the network control's object reports, and the differences between them.
+// HYPOTHESIS: the third number's conversion: the original finishes it (__ftol) before it pushes
+// _itoa's other two arguments, this build pushes them first; everything else is the same.
+// FUNCTION: STARFLEETOP 0x004b94e3
+void tState_Tactical::fn_004b94e3(tGLSurface *surface, int param_2)
+{
+	double now = (gNetControl.*NetTime(fn_00432316))();
+	unsigned long value = (unsigned long)(param_2 * (now * 0.001));
+	tGLDC dc;
+	dc.mSetSurface(surface);
+	dc.mSetTextAlign(10);
+	dc.mSetFgColor(g_007a1688);
+	char text[50];
+	RECT rect;
+	_itoa(value, text, 10);
+	fn_004b7161(text, &rect);
+	rect.top += 0x3c;
+	rect.bottom += 0x3c;
+	rect.left += 0x2ee;
+	rect.right += 0x2ee;
+	fn_004b71af((int *)&rect);
+	dc.mTextOut(rect.left, rect.top, text, -1, 1);
+
+	value = ((fn_0043240d_owner *)&gNetControl)->fn_0043240d();
+	_itoa(value, text, 10);
+	fn_004b7161(text, &rect);
+	rect.left += 0x2ee;
+	rect.right += 0x2ee;
+	rect.top += 0x46;
+	rect.bottom += 0x46;
+	fn_004b71af((int *)&rect);
+	dc.mTextOut(rect.left, rect.top, text, -1, 1);
+
+	double difference = value - now;
+	value -= now;
+	_itoa(value, text, 10);
+	fn_004b7161(text, &rect);
+	rect.left += 0x2ee;
+	rect.right += 0x2ee;
+	rect.top += 0x50;
+	rect.bottom += 0x50;
+	fn_004b71af((int *)&rect);
+	dc.mTextOut(rect.left, rect.top, text, -1, 1);
+
+	value = ((fn_0043242e_owner *)&gNetControl)->fn_0043242e();
+	_itoa(value, text, 10);
+	fn_004b7161(text, &rect);
+	rect.left += 0x2ee;
+	rect.right += 0x2ee;
+	rect.top += 0x5a;
+	rect.bottom += 0x5a;
+	fn_004b71af((int *)&rect);
+	dc.mTextOut(rect.left, rect.top, text, -1, 1);
+
+	value = (unsigned long)(difference - ((fn_0043242e_owner *)&gNetControl)->fn_0043242e());
+	_itoa(value, text, 10);
+	fn_004b7161(text, &rect);
+	rect.left += 0x2ee;
+	rect.right += 0x2ee;
+	rect.top += 0x64;
+	rect.bottom += 0x64;
+	fn_004b71af((int *)&rect);
+	dc.mTextOut(rect.left, rect.top, text, -1, 1);
+}
+
+// Fits the 3D view into a rectangle: clips it to field_1e0, keeps the result in field_1f0, sets the
+// viewport and the projection, and places the texts along the bottom edge. Returns false when there
+// is no view or nothing is left of the rectangle.
+// FUNCTION: STARFLEETOP 0x004b97cc
+bool tState_Tactical::fn_004b97cc(int *rect)
+{
+	tView3D *view = (tView3D *)fn_0046aa46();
+	if (!view)
+		return false;
+	RECT clipped;
+	((fn_004b7f9e_Rect *)field_1e0)->fn_004b99a4((fn_004b7f9e_Rect *)&clipped, (fn_004b7f9e_Rect *)rect);
+	if (InlineIsEmpty(clipped))
+		return false;
+	RECT &bounds = *(RECT *)field_1f0;
+	bounds = clipped;
+	int height = InlineHeight(bounds);
+	int width = InlineWidth(bounds);
+	view->mSetViewport(width, height, field_1f0[0], field_1f0[1]);
+	view->mSetPerspective(g_007a170c, g_007a1710, g_007a1714);
+	((fn_004b2cd3_View *)field_200)->fn_004b2cd3(g_007a170c, g_007a1710, (float)width, (float)height);
+	((fn_0092f478_object *)field_360)->fn_004afdb6(g_007a170c, g_007a1710, g_007a1714, (fn_004b7f9e_Rect *)field_1f0);
+	((tCameraMgr *)gObject_00918888)->vfunction3(width, height);
+
+	RECT text;
+	text.left = field_1f0[0] + 10;
+	text.bottom = field_1f0[3] - 20;
+	text.right = text.left + 0xdf;
+	text.top = text.bottom - (fn_0046abc5() <= 640 ? 100 : 160);
+	g_00968d3c->vfunction6(text.left, text.top, text.right, text.bottom);
+
+	RECT scroll;
+	scroll.left = field_1f0[2] - 300;
+	scroll.bottom = field_1f0[3] - 20;
+	scroll.right = scroll.left + 290;
+	scroll.top = scroll.bottom - (fn_0046abc5() <= 640 ? 200 : 300);
+	g_00969088->vfunction10(scroll.left, scroll.top, scroll.right, scroll.bottom);
+
+	text.bottom = text.top - 10;
+	text.top = text.bottom - 150;
+	g_00968d38->vfunction6(text.left, text.top, text.right, text.bottom);
+	return true;
+}
+
+}	// namespace tState_Namespace_Tactical
 
 // Writes the intersection of this rectangle and the one given into out.
 // FUNCTION: STARFLEETOP 0x004b99a4
