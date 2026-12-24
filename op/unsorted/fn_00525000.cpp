@@ -65,7 +65,7 @@ bool tObject_004274f4::fn_00525001(int param_1, bool param_2)
 	fn_00525001_owner * self = (fn_00525001_owner *)this;
 	fn_00525b71_elem elem;
 	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
-		if ((*it).field_00[0] == param_1) {
+		if ((*it).field_00 == param_1) {
 			self->m_24 = param_1;
 			if (param_2 && it != self->m_0.begin()) {
 				elem = *it;
@@ -666,7 +666,7 @@ void tObject_004274f4::fn_0052559e()
 	tEntityShip * best = 0;
 	self->m_60 = 0;
 	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
-		tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00[0]);
+		tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00);
 		if (ship && ship->field_ad4 && ship->field_ad4->vfunction84() && !ship->vfunction32()) {
 			self->m_60 += ship->field_ad4->vfunction84()->fn_0043e351();
 			int level = ship->field_ad4->vfunction84()->fn_0043e8da();
@@ -691,7 +691,7 @@ void tObject_004274f4::fn_0052559e()
 			}
 			if (!found) {
 				for (std::list<fn_00525b71_elem>::iterator ally = self->m_0.begin(); !found && ally != self->m_0.end(); ++ally) {
-					tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*ally).field_00[0]);
+					tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*ally).field_00);
 					if (ship && ship != best && ship->field_ad4 && ship->field_ad4->vfunction84()) {
 						found = ship->field_ad4->vfunction84()->fn_0043eb5f(entity->vfunction12()) != 0;
 					}
@@ -716,10 +716,10 @@ void tObject_004274f4::fn_005257b2()
 	tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f(self->m_24);
 	if (!ship || (ship->fField5C && !self->m_52)) {
 		for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
-			tEntityShip * other = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00[0]);
+			tEntityShip * other = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00);
 			if (other && (!other->fField5C || self->m_52) &&
-				((tObject_00525081 *)this)->fn_00525228((*it).field_00[0])) {
-				fn_00525001((*it).field_00[0], false);
+				((tObject_00525081 *)this)->fn_00525228((*it).field_00)) {
+				fn_00525001((*it).field_00, false);
 				break;
 			}
 		}
@@ -739,12 +739,12 @@ void tObject_004274f4::fn_005257b2()
 			self->m_30 = ship->vfunction12();
 		}
 		for (std::list<fn_00525b71_elem>::iterator ally = self->m_0.begin(); ally != self->m_0.end(); ++ally) {
-			if (self->m_24 != (*ally).field_00[0] && (unsigned)(*ally).field_00[3] >= 2 &&
-				((tObject_00525081 *)this)->fn_00525228((*ally).field_00[0])) {
-				(*ally).field_00[5] = self->m_30;
-				tAICaptain * other = reinterpret_cast<tAICaptain *>(g_p0090bed4->fn_005235a7((*ally).field_00[0]));
+			if (self->m_24 != (*ally).field_00 && (unsigned)(*ally).field_0c >= 2 &&
+				((tObject_00525081 *)this)->fn_00525228((*ally).field_00)) {
+				(*ally).field_14 = self->m_30;
+				tAICaptain * other = reinterpret_cast<tAICaptain *>(g_p0090bed4->fn_005235a7((*ally).field_00));
 				if (other) {
-					int otherRole = (*ally).field_00[2];
+					int otherRole = (*ally).field_08;
 					if (otherRole != 1 && otherRole != 3) {
 						other->fn_0051f9d1(self->m_30);
 					} else {

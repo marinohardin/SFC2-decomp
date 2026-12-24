@@ -7,6 +7,18 @@
 
 #include "unsorted/fn_005915e2_owner.h"
 
+extern char* g_00869c64[20];
+
+// FUNCTION: STARFLEETOP 0x0059156b
+std::string tSpecEntry::fn_0059156b()
+{
+	if( fn_00559cb4() != -1 )
+	{
+		return g_00869c64[fn_00559cb4()];
+	}
+	return "NO CLASS TYPE";
+}
+
 
 
 

@@ -7,7 +7,7 @@
 #include "unsorted/fn_005cf073_owner.h"
 
 #include "unsorted/fn_005cae00_owner.h"
-
+#include "unsorted/tChatCtlrS.h"
 
 
 
@@ -36,6 +36,6 @@
 
 
 // FUNCTION: STARFLEETOP 0x005cae00
-fn_005cae00_owner::fn_005cae00_owner() : m_d0( new fn_005cae00_part )
+fn_005cae00_owner::fn_005cae00_owner() : m_d0( new tChatCtlrS )
 {
 }

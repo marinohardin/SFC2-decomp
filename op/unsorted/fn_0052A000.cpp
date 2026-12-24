@@ -475,22 +475,22 @@ fn_0052aa1a_Node* fn_0052aa1a_Tree::fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a
 
 
 
-// HYPOTHESIS: owning class unknown; an in-order iterator over a red-black tree node.
-struct fn_0052aad3_Node
-{
-	fn_0052aad3_Node*	left;
-	fn_0052aad3_Node*	parent;
-	fn_0052aad3_Node*	right;
-	char	pad0c[0x21 - 0x0c];
-	char	isnil;
-};
+#include "unsorted/fn_0052aad3_Iterator.h"
 
-class fn_0052aad3_Iterator
-{
-public:
-	fn_0052aad3_Node*	ptr;
-	void fn_0052aad3();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052aad3
 void fn_0052aad3_Iterator::fn_0052aad3()

@@ -5,16 +5,28 @@
 #define fn_005d4ee3_class_h 1
 
 #include <string>
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/Thread.h"
+#include "unsorted/WONAPI__WONStatus.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00460b73_class.h"
+#include "unsorted/fn_005d91cc_object.h"
+#include "unsorted/tObject_005d6a66.h"
 
 class fn_0045e63a_record;
 class fn_0046de28_object;
+class fn_005d5870_session;
+class fn_005d5870_listener;
+class fn_005da821_owner;
 
-// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
-class fn_005d4ee3_class
+// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled. It is a
+// tOptex first and has no vftable: its destructor, 0x005d5482, stores none and locks the object
+// itself. The members are the ones 0x005d5482 destroys, in its order; it leaves the gaps alone.
+class fn_005d4ee3_class : public tOptex
 {
 public:
 	fn_005d4ee3_class();
-	virtual ~fn_005d4ee3_class();
+	~fn_005d4ee3_class();
 
 	// HYPOTHESIS: fills the record of the server with that name; its assertion reads
 	// "serverInfo != NULL", and the caller at 0x005d795f tests AL.
@@ -23,8 +35,8 @@ public:
 	int fn_005d5c03();
 	// HYPOTHESIS: a jump to 0x005d64f4; 0x0046d9cf passes no argument and ignores any result.
 	void fn_005d586b();
-	// HYPOTHESIS: 0x0046db64 passes 1 last and ignores any result.
-	void fn_005d58ee( const std::string& a1, const std::string& a2, const std::string& a3,
+	// HYPOTHESIS: the last two arguments are not read; the result is the address of field_084.
+	int fn_005d58ee( const std::string& a1, const std::string& a2, const std::string& a3,
 		std::wstring a4, fn_0046de28_object& a5, int a6 );
 	// HYPOTHESIS: the return types are the widths 0x0046de82 tests.
 	int fn_005d5823();
@@ -34,9 +46,48 @@ public:
 	int fn_005d5d03();
 	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
 	int fn_005d5a0f();
+	// HYPOTHESIS: stops the session and deletes it and its listener.
+	void fn_005d5870();
+	// HYPOTHESIS: deletes field_1a8; the result is the address of field_0c4.
+	int fn_005d5984();
 
-	char field_004[0x1b0];
+	char field_014[0x4];
+	fn_005d91cc_object field_018;
+	fn_005d91cc_object field_01c;
+	fn_005d91cc_object field_020;
+	char field_024[0x4];
+	fn_005717f7_vector field_028;
+	std::wstring field_038;
+	// HYPOTHESIS: four bytes with the alignment; only the destructor's address is known.
+	tObject_005d6a66 field_048;
+	char field_049[0x3];
+	fn_00460b73_class field_04c;
+	char field_05c[0x4];
+	fn_005d91cc_object field_060;
+	tInterlockedScalar< WONAPI::WONStatus > field_064;
+	tInterlockedScalar< WONAPI::WONStatus > field_084;
+	tInterlockedScalar< WONAPI::WONStatus > field_0a4;
+	tInterlockedScalar< WONAPI::WONStatus > field_0c4;
+	tInterlockedScalar< WONAPI::WONStatus > field_0e4;
+	tInterlockedScalar< WONAPI::WONStatus > field_104;
+	tInterlockedScalar< WONAPI::WONStatus > field_124;
+	tInterlockedScalar< WONAPI::WONStatus > field_144;
+	char field_164[0x4];
+	fn_005d91cc_object field_168;
+	fn_005d91cc_object field_16c;
+	std::string field_170;
+	char field_180[0x4];
+	std::string field_184;
+	std::string field_194;
+	tObject_005d6a66 field_1a4;
+	char field_1a5[0x3];
+	fn_005da821_owner* field_1a8;
+	// HYPOTHESIS: the two objects 0x005d5870 deletes; their classes are not recovered.
+	fn_005d5870_session* field_1ac;
+	fn_005d5870_listener* field_1b0;
 };
+
+typedef char fn_005d4ee3_class_size_check[ sizeof( fn_005d4ee3_class ) == 0x1b4 ? 1 : -1 ];
 
 fn_005d4ee3_class *fn_005d5643();
 

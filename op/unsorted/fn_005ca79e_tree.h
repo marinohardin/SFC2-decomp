@@ -40,6 +40,8 @@ public:
 	void fn_00556fd0(fn_005ca79e_node* x);
 	void fn_00558526(fn_005ca79e_node* x);
 	iterator begin() { return iterator(m_head->left); }
+	// The library map's default constructor; unsorted/fn_005C8EFD.cpp, which expands it, defines it.
+	fn_005ca79e_tree();
 	~fn_005ca79e_tree();
 
 	char m_00[4];

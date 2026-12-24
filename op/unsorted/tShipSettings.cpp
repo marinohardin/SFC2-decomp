@@ -4,22 +4,22 @@
 
 tThreadState *fn_005d4c97();
 
-// Only the members the constructor and destructor show are declared.
-class tShipSettings
-{
-public:
-	tShipSettings();
-	virtual ~tShipSettings();
+#include "unsorted/tShipSettings.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	// HYPOTHESIS: a lock at +0x4, destroyed by the destructor; the member's name is not recovered.
-	tOptex m04;
-	// HYPOTHESIS: member names and types are not recovered.
-	long m18;
-	long m1c;
-	float m20;
-	long m24;
-	long m28;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058f8da
 tShipSettings::tShipSettings()

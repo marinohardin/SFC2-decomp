@@ -31,7 +31,7 @@ inline void fn_00571e33_construct( tFighterSpecEntry* p, const tFighterSpecEntry
 
 inline void fn_00571e33_assign( tFighterSpecEntry* p, const tFighterSpecEntry& v )
 {
-	p->fn_0058d0f1( &v );
+	*p = v;
 }
 
 #include "unsorted/fn_00571e33_insert.h"

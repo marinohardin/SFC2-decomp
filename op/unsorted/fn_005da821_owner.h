@@ -26,6 +26,9 @@ struct fn_005dad90_argument
 class fn_005da821_owner
 {
 public:
+	// HYPOTHESIS: 0x005d58ee constructs it with no argument, 0x005d5984 deletes it through slot 0.
+	fn_005da821_owner();	// 0x005da53f
+	virtual ~fn_005da821_owner();
 	bool fn_005da7ae();
 	bool fn_005da7cd();
 	bool fn_005da7f7();
@@ -39,7 +42,6 @@ public:
 	void fn_005dad5f( void* unused, const long* value );
 	void fn_005dad90( void* unused, const fn_005dad90_argument* value );
 
-	char	pad00[0x04];
 	char	m_04[4];
 	int	m_08;
 	std::string	m_0c;
@@ -51,6 +53,7 @@ public:
 	bool	m_52;
 	char	m_53;
 	std::string	m_54;
+	char	pad64[0x08];
 };
 
 #endif

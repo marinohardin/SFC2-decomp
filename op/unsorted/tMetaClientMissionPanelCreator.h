@@ -21,6 +21,7 @@ public:
     virtual void fn_slot14( long id, long, long, long, long, long, long, long );
     virtual void fn_slot18( void );
     void fn_005ed1b7();
+    virtual void fn_slot19( void );
     // HYPOTHESIS: 0x0047a961 calls it on the panel tPanelMgr::fn_0060a500 finds, with the character's
     // database identifier by value.
     void fn_005ed715( nDatabase::tID id );

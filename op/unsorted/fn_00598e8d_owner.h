@@ -12,6 +12,8 @@ class fn_00598e8d_owner
 {
 public:
 	int *fn_00598e8d();
+	// HYPOTHESIS: the argument is popped and never read; its type is not known.
+	void fn_00598eaa( void* unused );
 
 	char	pad00[0x8];
 	tOptex	m_8;

@@ -70,9 +70,6 @@ public:
 	tMetaMapNormalHex( nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const fn_0053a6cc_map &values, const tPoint &offset );
 	// The copy constructor, 0x005e6d7c, is claimed in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp.
 	tMetaMapNormalHex( const tMetaMapNormalHex& other );
-	// MATCH-ONLY: the container at +0x50 is destroyed by the destructor the compiler would
-	// generate (0x005e4638); it is written out here because the member below is raw storage.
-	~tMetaMapNormalHex();
 	// HYPOTHESIS: the assignment operator; the range erase of the vector (0x005e95d1) calls it.
 	tMetaMapNormalHex& fn_005e7cf6( const tMetaMapNormalHex& other );
 	const tPoint &fn_005e488e();
@@ -103,15 +100,13 @@ public:
 			tree->fn_0042511e();
 			tree->fn_0053a981( *src );
 		}
+		// MATCH-ONLY: the map's destructor over the raw storage, so that the record's implicit
+		// destructor (0x005e4638) destroys the container.
+		__forceinline ~tTreeCopy() { ( (fn_0053a6cc_map::tree*)m_tree )->~tree(); }
 		char m_tree[0x14];
 	};
 	tTreeCopy m_50;
 };
-
-inline tMetaMapNormalHex::~tMetaMapNormalHex()
-{
-	( (fn_0053a6cc_map::tree*)m_50.m_tree )->~tree();
-}
 
 // The class named by the RTTI string .?AVtMetaMapNormalIcon@@ (vtable 0x007b518c): its copy
 // constructor 0x005e4cd5 calls tMetaMapSprite's (0x005e4d1c), copies +0x4c, +0x50 and the tID at

@@ -66,6 +66,7 @@ public:
 	void fn_005cbec3( const nDatabase::tID& id );
 	void fn_005cbf12( const nDatabase::tID& id );
 	void fn_005cbf61( const nDatabase::tID& id );
+	// 0x005992f5 hands it the ID of the character that logged on, then calls 0x005cbfb0.
 	void fn_005cbabd( const nDatabase::tID& id );
 	// HYPOTHESIS: members by their use of this; 0x005cbff6's parameter is the owner of 0x00538c01.
 	void fn_005cbfb0();

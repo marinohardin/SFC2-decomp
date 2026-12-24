@@ -85,6 +85,35 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+#include "Common/Log/LogStream.h"
+#include "unsorted/fn_00585ccc_owner.h"
+
+// MATCH-ONLY: the cast names the class the settings' string getter is claimed on.
+// FUNCTION: STARFLEETOP 0x00582be3
+void tMissionMatcherCtlrS::fn_00582be3(int param_1, tMissionMatcherRelayS* relay)
+{
+	tOptex::tGuard guard( &field_08 );
+	field_1e0 = (int)relay;
+	std::string unused;
+	field_1c.fn_00583c5c();
+	fn_00582dfd( ( (fn_00585ccc_owner&)field_1c ).fn_00585ccc() );
+	switch( param_1 )
+	{
+	default:
+		nLog::error << "Undefined Startup Mode requested for the MissionMatcherCtlrS::Init() setting mode to fSimState = eManyCharacter." << nLog::report;
+	case 2:
+		field_1dc = 2;
+		break;
+	case 1:
+		field_1dc = 1;
+		break;
+	case 0:
+		field_1dc = 0;
+		break;
+	}
+	nLog::info << "Mission Matcher Ctrl Initialized" << nLog::report;
+}
+
 #include "unsorted/fn_00582ccb_owner.h"
 // The class is in unsorted/fn_00582ccb_owner.h; empty lines keep the line numbers.
 
@@ -122,12 +151,22 @@ class fn_00582dab_owner
 {
 public:
 	tCurrentTime fn_00582dab();
+	void fn_00582d5d( tCurrentTime time );
 
 	char	pad00[0x08];
 	tOptex	m_08;
 	char	pad_1c[0x1f4 - 0x08 - 0x14];
 	tCurrentTime	m_1f4;
 };
+
+// HYPOTHESIS: the setter of the clock position fn_00582dab returns.
+// FUNCTION: STARFLEETOP 0x00582d5d
+void fn_00582dab_owner::fn_00582d5d( tCurrentTime time )
+{
+	m_08.Enter();
+	m_1f4 = time;
+	m_08.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x00582dab
 tCurrentTime fn_00582dab_owner::fn_00582dab()

@@ -6,11 +6,29 @@
 #include <functional>
 #include <map>
 #include <new>
+#include <ostream>
+#include <stdlib.h>
+#include <string.h>
 #include <vector>
 
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tChatChannel.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "Common/Crypto/CRC32.h"
+#include "Common/Log/LogStream.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/fn_00402b73_Src.h"
+#include "unsorted/fn_00591764_owner.h"
+#include "unsorted/fn_005c954a_owner.h"
+#include "unsorted/fn_005c9767_owner.h"
+#include "unsorted/fn_005c97f4_owner.h"
+#include "unsorted/fn_005c98fa_owner.h"
+#include "unsorted/fn_0052aad3_Iterator.h"
+#include "unsorted/nChat__tChannelSeed.h"
+#include "unsorted/tChatCtlrS.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tMetaMapControl.h"
+#include "unsorted/tSpecEntry.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -35,12 +53,167 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
-// HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments.
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave)
+		fOptex->Leave();
+}
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005C9000.cpp; the throw() keeps no unwind state
+// for the guard's release.
+inline void tOptex::Leave() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections)
+			::LeaveCriticalSection(&fpSharedInfo->fCriticalSection);
+		else if (--fpSharedInfo->fRecurseCount > 0)
+			::InterlockedDecrement(&fpSharedInfo->fLockCount);
+		else {
+			fpSharedInfo->fThreadId = 0;
+			if (::InterlockedDecrement(&fpSharedInfo->fLockCount) > 0)
+				::SetEvent(fEvent);
+		}
+	}
+}
+
+int fn_006c2840(int a1);
+void fn_005ca57f(void* chat, int success, const char* channel, void* param);
+// HYPOTHESIS: a C library call that enters a chat channel; parameter types are inferred from the pushes.
+extern "C" void fn_006c2890(int a1, const char* channel, int a3, void* a4,
+	void (*callback)(void*, int, const char*, void*), void* param, int a7);
+
+// FUNCTION: STARFLEETOP 0x005ca06f
+void fn_005c9767_owner::fn_005ca06f(int a1, nChat::tChannelSeed & seed)
+{
+	tOptex::tGuard guard(&m_14c);
+	fn_006c2890(a1, seed.fn_005c8ab2().c_str(), 0, &m_4c, fn_005ca57f, this, 1);
+}
+
+// HYPOTHESIS: the callbacks handed to 0x006c2710, with the object they are handed in the last word;
+// the one that is set is an empty function, folded at 0x005d80e0. Their parameters are not known.
+struct fn_005ca0ea_callbacks
+{
+	void	(*m_00)( void* );
+	void	(*m_04)( void* );
+	void	(*m_08)( void* );
+	void	(*m_0c)( void* );
+	void*	m_10;
+};
+
+void fn_005d80e0( void* );
+long __fastcall fn_005c7fb7( tCurrentTime* param_1 );
+// HYPOTHESIS: two callbacks, handed over by address; the first one's parameters are not known.
+void fn_005ca457();
+void fn_005ca48e( int chat, int a2, const char* nick, void* param );
+// HYPOTHESIS: a C library call that connects to the chat server; parameter types are inferred
+// from the pushes.
+extern "C" long fn_006c2710( const char* server, long port, const char* a3, const char* a4,
+	const char* a5, fn_005ca0ea_callbacks* callbacks,
+	void (*a7)( int, int, const char*, void* ), void (*a8)(), void* param, int a10 );
+
+// Reads the nChat::tServerInfo at +0x7c, whose getters are folded with other classes' and are
+// called by the names they are claimed with.
+// FUNCTION: STARFLEETOP 0x005ca0ea
+long fn_005c954a_owner::fn_005ca0ea()
+{
+	fn_005ca0ea_callbacks callbacks;
+	memset( &callbacks, 0, sizeof( callbacks ) );
+	callbacks.m_08 = fn_005d80e0;
+	callbacks.m_10 = this;
+	return fn_006c2710( ( (const std::string*)( (c_00427db2*)m_7c )->fn_0055e60f() )->c_str(),
+		fn_005c7fb7( (tCurrentTime*)m_7c ),
+		( (tSpecEntry*)m_7c )->fn_0055d2b3().c_str(),
+		( (const std::string*)( (fn_00591764_owner*)m_7c )->fn_00591764() )->c_str(),
+		( (const std::string&)( (tMovementArrow*)m_7c )->fn_005eae6e() ).c_str(),
+		&callbacks, fn_005ca48e, fn_005ca457, this, 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x005ca1ab
+unsigned long tChatCtlrS::fn_005ca1ab( const std::string& name )
+{
+	char* buffer = new char[name.size()];
+	strncpy( buffer, name.c_str(), name.size() );
+	tCRC32 crc;
+	unsigned long result = crc.UpdateCRC( tCRC32::kDefaultSeed, buffer, name.size() );
+	delete[] buffer;
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005ca22f
+void fn_005c9767_owner::fn_005ca22f(int a1)
+{
+	tOptex::tGuard guard(&m_14c);
+	fn_0052aad3_Iterator it;
+	for (it.ptr = m_c->left; it.ptr != m_c; it.fn_0052aad3())
+		fn_006c2840(*(int*)((char*)it.ptr + 0xc));
+}
+
+// HYPOTHESIS: a C library call that sends a chat channel a message; parameter types are inferred
+// from the pushes.
+extern "C" void fn_006c2950( int32 chat, const char* channel, const char* message, int a4 );
+
+// FUNCTION: STARFLEETOP 0x005ca294
+void tChatCtlrS::fn_005ca294( int32u context )
+{
+	tOptex::tGuard guard( &m_14c );
+	int count = 0;
+	fn_0052aad3_Iterator it;
+	for ( it.ptr = (fn_0052aad3_Node*)m_008.m_head->left; it.ptr != (fn_0052aad3_Node*)m_008.m_head; it.fn_0052aad3() )
+	{
+		// The node's value: the chat connection and the vector of its channel seeds.
+		std::vector<nChat::tChannelSeed*>::iterator seed = ( (std::vector<nChat::tChannelSeed*>*)( (char*)it.ptr + 0x10 ) )->begin();
+		for ( ; seed != ( (std::vector<nChat::tChannelSeed*>*)( (char*)it.ptr + 0x10 ) )->end(); ++seed )
+		{
+			fn_006c2950( *(int32*)( (char*)it.ptr + 0xc ), (*seed)->fn_005c8ab2().c_str(), "SystemServerWaveFormInterval", 2 );
+			++count;
+		}
+	}
+}
+
+// HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments, of which the
+// second, third and fourth are used as strings.
 class fn_005ca342_owner
 {
 public:
+	void fn_005ca193(int a1, const std::string& a2);
 	void fn_005ca342(int a1, int a2, int a3, int a4, int a5);
+
+	char	pad00[0xf0];
+	std::string	m_f0;
+	std::string	m_100;
+	std::string	m_110;
 };
+
+// FUNCTION: STARFLEETOP 0x005ca342
+void fn_005ca342_owner::fn_005ca342(int a1, int a2, int a3, int a4, int a5)
+{
+	switch (a5)
+	{
+	case 2:
+		if ((const char*)a2 == ((fn_005c97f4_owner*)this)->fn_005c97f4(m_f0))
+		{
+			if ((const char*)a4 == m_100)
+				fn_005ca193(1, std::string((const char*)a3));
+			else if ((const char*)a4 == m_110)
+				fn_005ca193(0, std::string((const char*)a3));
+		}
+		break;
+	}
+}
+
+// HYPOTHESIS: a C library call that changes a chat connection's nick (it formats "NICK :%s").
+extern "C" void fn_006c2750( int chat, const char* nick );
+
+// HYPOTHESIS: the chat library's callback for a nick it could not use: tries it again with a number
+// behind it.
+// FUNCTION: STARFLEETOP 0x005ca48e
+void fn_005ca48e( int chat, int a2, const char* nick, void* param )
+{
+	std::string name( nick );
+	char buffer[128];
+	name += std::string( _itoa( (*( (fn_005c98fa_owner*)param )->fn_005c98fa())++, buffer, 10 ) );
+	fn_006c2750( chat, name.c_str() );
+}
 
 // FUNCTION: STARFLEETOP 0x005ca563
 void fn_005ca563(int a1, int a2, int a3, int a4, int a5, fn_005ca342_owner* object)
@@ -48,19 +221,56 @@ void fn_005ca563(int a1, int a2, int a3, int a4, int a5, fn_005ca342_owner* obje
 	object->fn_005ca342(a1, a2, a3, a4, a5);
 }
 
-// HYPOTHESIS: a std::map from an id to a vector of pointers, and this is its operator[],
-// as 0x005719df is for the database's index.
-// HYPOTHESIS: the element and the comparison are types of their own: the vector's copy constructor
-// and destructor (0x00571b81, 0x00571a7a) are shared by every vector of pointers, and the map's
-// insert (0x005ca812) is another instantiation than 0x005719df's.
-class fn_005ca6ed_object;
-struct fn_005ca6ed_less : public std::less<long> {};
-typedef std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less> fn_005ca6ed_index;
-struct fn_005ca6ed_map : public fn_005ca6ed_index {
-	fn_005717f7_vector& fn_005ca6ed(const long& key);
-};
-// Its insert is specialized below (0x005ca812); declared here, before its first use.
-template<> std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::_Pairib std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::insert( const value_type& _V );
+// FUNCTION: STARFLEETOP 0x005ca57f
+void fn_005ca57f(void* chat, int success, const char* channel, void* param)
+{
+	if (success) {
+		nLog::info << "Created chat channel: " << channel << nLog::report;
+		((fn_005c9767_owner*)param)->fn_005c95e7(channel);
+	} else {
+		nLog::error << "FAILED to create chat channel: " << channel << nLog::report;
+	}
+}
+
+// std::ostream::operator<<(const void*), out of line, as the library header writes it (the call goes
+// through num_put's vtable +0x4, do_put for const void*).
+// MATCH-ONLY: getloc is called by the name 0x00402b73 is claimed under, as in 0x0053baaf.
+// HYPOTHESIS: short of exact in the tail only: the analysis ends the function at the jump over its catch
+// funclet, so the rebuilt setstate and sentry destructor score as extra.
+// FUNCTION: STARFLEETOP 0x005ca5da
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<(const void *_X)
+{
+	iostate _St = goodbit;
+	const sentry _Ok(*this);
+	if (_Ok)
+		{const _Nput& _Fac = std::use_facet(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
+		_TRY_IO_BEGIN
+		if (_Fac.put(_Iter(rdbuf()), *this, fill(), _X).failed())
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate(_St);
+	return (*this);
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the operator above out of line.
+void fn_005ca5da_use( std::ostream& stream, const void* value )
+{
+	stream << value;
+}
+
+#include "unsorted/fn_005ca6ed_map.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ca6ed
 fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
@@ -449,6 +659,18 @@ struct fn_005cad11_value
 void fn_005cad11(fn_005cad11_value* dest, const fn_005cad11_value& src)
 {
 	new ((void*)dest) fn_005cad11_value(src);
+}
+
+// The SDK's tAccessPointer constructor, held out of line for the vector wrapper.
+// HYPOTHESIS: the instantiation is the one the symbol table gives.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit. The lock's use is
+// passed here, where Optex.h gives its constructor another default.
+// FUNCTION: STARFLEETOP 0x005cad49
+template<> tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::tAccessPointer( std::vector<int>* pointer, const tSingleAccessWrapper<std::vector<int> >* pointerGuard )
+	: fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() ),
+	  fPointer( pointer ),
+	  fPointerGuard( pointerGuard )
+{
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

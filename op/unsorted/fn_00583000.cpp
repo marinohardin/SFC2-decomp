@@ -19,6 +19,98 @@ public:
 
 #include <vector>
 
+#include "Common/Log/LogStream.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/tMissionMatcherCtlrS.h"
+
+// The string inserter (unsorted/fn_00404000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+class fn_00529d55_elem;
+void fn_00583884(fn_00529d55_elem* _P, const fn_00529d55_elem& _V);
+
+// MATCH-ONLY: the construct() of this element is claimed below as fn_00583884 (0x00583884).
+// HYPOTHESIS: fn_00529d55_elem and fn_0053d60f_arg are one class under two names.
+namespace std { template<> inline void _Construct( fn_0053d60f_arg* _P, const fn_0053d60f_arg& _V )
+{
+	fn_00583884( (fn_00529d55_elem*)_P, (const fn_00529d55_elem&)_V );
+} }
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. With throw() no unwind state is set
+// before the guard's release, as in unsorted/fn_00582BCF.cpp.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+template<> std::vector< tMissionProfile::tMissionInfo >::iterator std::vector< tMissionProfile::tMissionInfo >::erase( iterator _F, iterator _L );
+
+// MATCH-ONLY: the cast names the vector's push_back by the class 0x00583281 is claimed on.
+// FUNCTION: STARFLEETOP 0x00583110
+void tMissionMatcherCtlrS::fn_00583110(std::vector<tMissionProfile::tMissionInfo>& missions)
+{
+	tOptex::tGuard guard( &field_08 );
+	missions.clear();
+	for( std::vector< fn_0053d60f_arg >::iterator i = field_1e4.begin(); i != field_1e4.end(); ++i )
+	{
+		tMissionProfile::tMissionInfo info( *i );
+		( (fn_00583281_owner&)missions ).fn_00583281( (int)&info );
+	}
+}
+
+// Points each profile at the mission of the same name.
+// HYPOTHESIS: the parameter's class is the one 0x0053f25c is claimed on; its vector's elements are
+// mission profiles.
+// FUNCTION: STARFLEETOP 0x0058319a
+void tMissionMatcherCtlrS::fn_0058319a(fn_0053f25c_owner& param_1)
+{
+	std::vector< tMissionProfile >& profiles = *(std::vector< tMissionProfile >*)param_1.fn_0053f25c();
+	for( std::vector< tMissionProfile >::iterator profile = profiles.begin(); profile != profiles.end(); ++profile )
+	{
+		bool found = false;
+		for( std::vector< fn_0053d60f_arg >::iterator i = field_1e4.begin(); i != field_1e4.end(); ++i )
+		{
+			if( i->field_14 == profile->field_0c.field_20 )
+			{
+				profile->field_0c.field_0c = i;
+				found = true;
+				break;
+			}
+		}
+		if( !found )
+		{
+			fn_00404e8a( nLog::error << "Unknown mission loaded in tMissionProfiles (", i->field_14 ) << ")" << nLog::report;
+			throw;
+		}
+	}
+}
+
 // The library's vector::~vector for fn_0053d60f_arg.
 // FUNCTION: STARFLEETOP 0x0058324b
 template<> std::vector< fn_0053d60f_arg >::~vector()
@@ -32,6 +124,27 @@ template<> std::vector< fn_0053d60f_arg >::~vector()
 int fn_00583281_owner::fn_00583281(int a1)
 {
 	return fn_005835f2(m_8, 1, a1);
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for fn_0053d60f_arg (0x0058337c).
+template<> void std::vector< fn_0053d60f_arg >::insert( iterator _P, size_type _M, const fn_0053d60f_arg& _X );
+
+// The game's out-of-line copy of the library's single-element vector::insert (<vector>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as
+// unsorted/fn_0057E000.cpp does; the function below emits it out of line.
+// FUNCTION: STARFLEETOP 0x005832b9
+template<> inline std::vector< fn_0053d60f_arg >::iterator std::vector< fn_0053d60f_arg >::insert( iterator _P, const fn_0053d60f_arg& _X )
+{
+	size_type _O = _P - begin();
+	insert( _P, 1, _X );
+	return ( begin() + _O );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x005832b9 out of line.
+void fn_005832b9_use( std::vector< fn_0053d60f_arg >* p, const fn_0053d60f_arg& value )
+{
+	std::vector< fn_0053d60f_arg >::iterator (std::vector< fn_0053d60f_arg >::*add)( std::vector< fn_0053d60f_arg >::iterator, const fn_0053d60f_arg& ) = &std::vector< fn_0053d60f_arg >::insert;
+	(p->*add)( p->begin(), value );
 }
 
 // The library's vector::erase( first, last ) for tMissionInfo.
@@ -48,6 +161,62 @@ template<> std::vector< tMissionProfile::tMissionInfo >::iterator std::vector< t
 void fn_005832eb_use( std::vector< tMissionProfile::tMissionInfo >& missions )
 {
 	missions.clear();
+}
+
+#include <list>
+#include "unsorted/tNewsStory.h"
+
+// The library's list::erase( iterator ) (<list>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00583342
+template<> std::list< tNewsStory >::iterator std::list< tNewsStory >::erase( iterator _P )
+{
+	_Nodeptr _S = (_P++)._Mynode();
+	_Acc::_Next(_Acc::_Prev(_S)) = _Acc::_Next(_S);
+	_Acc::_Prev(_Acc::_Next(_S)) = _Acc::_Prev(_S);
+	allocator.destroy(&_Acc::_Value(_S));
+	_Freenode(_S);
+	--_Size;
+	return (_P);
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the erase above.
+void fn_00583342_use( std::list< tNewsStory >& stories )
+{
+	stories.erase( stories.begin() );
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) (<vector>).
+// FUNCTION: STARFLEETOP 0x0058337c
+template<> void std::vector< fn_0053d60f_arg >::insert( iterator _P, size_type _M, const fn_0053d60f_arg& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		std::fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		std::copy_backward( _P, _Last - _M, _Last );
+		std::fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
 }
 
 // The element's construction is claimed below, at 0x005838b1.
@@ -145,6 +314,15 @@ inline tOptex::~tOptex() throw()
 			::CloseHandle(fFileMapping);
 		}
 	}
+}
+
+#include "unsorted/tObject_00583828.h"
+
+// FUNCTION: STARFLEETOP 0x00583828
+tObject_00583828::tObject_00583828( void* object )
+	: fpPointer( object ),
+	fPointerOptex( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
+{
 }
 
 // HYPOTHESIS: a pointer at +0 and a tOptex at +4 whose cleanup is the Delete of

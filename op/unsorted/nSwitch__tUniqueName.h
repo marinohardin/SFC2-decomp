@@ -26,6 +26,9 @@ namespace nSwitch
 		// HYPOTHESIS: the parameter names and the default argument: the watchdogs' constructors
 		// convert a typeid to a tUniqueName, each with a string built from the same characters.
 		tUniqueName( const type_info& type, const std::string& text = g_00860c24 );	// STARFLEETOP 0x00715150
+		// HYPOTHESIS: the parameter names; 0x00598f0a builds a name from the log on relay's name and
+		// a character's.
+		tUniqueName( const std::string& name, const std::string& text );	// STARFLEETOP 0x00714f30
 		virtual ~tUniqueName();
 		void* scalar_deleting_destructor(unsigned char flags);
 

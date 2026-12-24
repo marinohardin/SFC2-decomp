@@ -93,55 +93,48 @@ public:
 	fn_005d6617_request* m_00;
 };
 
-// HYPOTHESIS: a status several threads read; 0x005d6ef7 stores a new value in it.
-class fn_005d6ef7_object : public tInterlockedType< long >
-{
-public:
-	long fn_005d6ef7( long value );
-};
+#include "unsorted/fn_005d6617_owner.h"
 
-// HYPOTHESIS: the library's vector of the campaign records; 0x005d6bd4 inserts one before a position.
-class fn_005d6bd4_vector
-{
-public:
-	fn_0045e63a_record* fn_005d6bd4( fn_0045e63a_record* where, const fn_0045e63a_record& value );
-	fn_0045e63a_record* begin() { return m_first; }
-	fn_0045e63a_record* end() { return m_last; }
-	void push_back( const fn_0045e63a_record& value ) { fn_005d6bd4( end(), value ); }
 
-	char m_allocator;
-	fn_0045e63a_record* m_first;
-	fn_0045e63a_record* m_last;
-	fn_0045e63a_record* m_end;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the order the campaign records are sorted in.
 bool fn_005d6852( const fn_005d70c1_element& a, const fn_005d70c1_element& b );
 
-// HYPOTHESIS: the logon object of WonLogon.cpp, a tOptex first; its members are placed by their
-// offsets.
-class fn_005d6617_owner : public tOptex
-{
-public:
-	void fn_005d6617( fn_005d6617_pointer request );
-	void fn_005d60f0();
-	void fn_005d6353( const std::string& param_1 );
-	void fn_005d64f4();
-	void fn_005d5870();
-	void fn_005d6999( int );
 
-	char m_pad[0x4c - sizeof( tOptex )];
-	fn_005d6bd4_vector m_4c;
-	char m_5c[0x8];
-	fn_005d6ef7_object m_64;
-	char m_84[0x60];
-	fn_005d6ef7_object m_e4;
-	char m_104[0x60];
-	bool m_164;
-	bool m_165;
-	char m_166[0x1a];
-	tObject_005da4a0* m_180;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: ends and frees the object at +0x180, after 0x005d5870; the name is not known.
 // FUNCTION: STARFLEETOP 0x005d64f4
@@ -330,7 +323,7 @@ fn_005d6b60_tree::~fn_005d6b60_tree()
 // The destructor 0x005d5482 is named for this instance of the template by the exe's RTTI.
 #include "Common/Thread/Thread.h"
 
-namespace WONAPI { enum WONStatus {}; }
+#include "unsorted/WONAPI__WONStatus.h"
 
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
 class fn_005d6b1f_object

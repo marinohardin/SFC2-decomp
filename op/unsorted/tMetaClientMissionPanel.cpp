@@ -6,6 +6,7 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tMetaClientMissionPanelCreator.h"
 #include "unsorted/tPanelMgr.h"
+#include "unsorted/tSFCPushBtn.h"
 
 #include "Tiger/tstring.h"
 
@@ -18,6 +19,11 @@ void fn_004d33d4( long id, tString text );
 extern const char* g_00876e44[7];
 extern const char* g_00876e60[7];
 extern std::string g_00c39410;
+// HYPOTHESIS: 22 pairs whose first word is a button's control name; the second is not read here.
+extern const char* g_00876e84[22][2];
+void fn_004d353e( long arg1, long arg2 );
+void fn_004d32c4( const char* name );
+void fn_004d3306( long name );
 // HYPOTHESIS: two globals whose addresses are passed to fn_004d31ed and fn_004d3278; their types
 // are not known.
 extern char g_00876e80[];
@@ -79,6 +85,23 @@ void tMetaClientMissionPanel::fn_slot14( long id, long, long, long, long, long, 
     }
 }
 
+// FUNCTION: STARFLEETOP 0x005ed1b7
+void tMetaClientMissionPanel::fn_005ed1b7()
+{
+    for ( int i = 0; i < 22; i++ )
+    {
+        // MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
+        tSFCPushBtn* button = dynamic_cast<tSFCPushBtn*>( ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c39410.c_str(), (long) g_00876e84[i][0] ) );
+        if ( button )
+        {
+            // HYPOTHESIS: the tVisNotifiee (a tNotifiee) tValueBtn holds at +0x110 (unsorted/tValueBtn.h).
+            ( (tNotifiee*) ( (char*) button + 0x110 ) )->fn_004a0384();
+            button->vfunction13();
+            button->vfunction15( true );
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x005ed21c
 void tMetaClientMissionPanel::fn_slot18( void )
 {
@@ -104,6 +127,21 @@ void tMetaClientMissionPanel::fn_slot18( void )
                 }
             }
         }
+    }
+
+    guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005ed351
+void tMetaClientMissionPanel::fn_slot19( void )
+{
+    tOptex::tGuard guard( &field_b8 );
+
+    fn_004d32c4( g_0085c9f0 );
+
+    for ( int i = 0; i < 7; i++ )
+    {
+        fn_004d3306( (long) g_00876e44[i] );
     }
 
     guard.Leave();
