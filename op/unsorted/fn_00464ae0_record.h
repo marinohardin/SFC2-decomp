@@ -20,11 +20,14 @@ struct fn_00464ae0_record
 };
 
 // The library's functions for this record that are defined as specializations: 0x004645d7 and
-// 0x0046483a (unsorted/fn_00464000.cpp), 0x00464b6a (unsorted/fn_00464911.cpp).
+// 0x0046483a (unsorted/fn_00464000.cpp), 0x00464911, 0x00464a00 and 0x00464b6a
+// (unsorted/fn_00464911.cpp).
 template<> void std::vector< fn_00464ae0_record >::insert( iterator _P, size_type _M, const fn_00464ae0_record& _X );
 namespace std
 {
 template<> void _Sort_0( fn_00464ae0_record* _F, fn_00464ae0_record* _L, fn_00464ae0_record* );
+template<> void _Sort( fn_00464ae0_record* _F, fn_00464ae0_record* _L, fn_00464ae0_record* );
+template<> void _Insertion_sort_1( fn_00464ae0_record* _F, fn_00464ae0_record* _L, fn_00464ae0_record* );
 template<> fn_00464ae0_record* _Unguarded_partition( fn_00464ae0_record* _F, fn_00464ae0_record* _L, fn_00464ae0_record _Piv );
 }
 
