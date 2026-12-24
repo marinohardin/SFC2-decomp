@@ -274,3 +274,5 @@ address	base symbol	new symbol
 0x00586503	?fn_00586503@fn_0058642c_owner@@QAEXPAPAVfn_0057bfd0_callback@@@Z	?fn_00586503@fn_0058642c_owner@@QAEXPAPAVtMatchCharacter@nAsyncMissionProcedures@@@Z
 0x0058dda5	?fn_0058dda5@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tTurnBreak@nAsyncShipProcedures@@@Z	?fn_0058dda5@fn_0058dda5_owner@@QAEXPAPAVtTurnBreak@nAsyncShipProcedures@@@Z
 0x0058df9d	?fn_0058df9d@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tGetSupplyDockInfo@nAsyncShipProcedures@@@Z	?fn_0058df9d@fn_0058dda5_owner@@QAEXPAPAVtGetSupplyDockInfo@nAsyncShipProcedures@@@Z
+0x004d3b8d	?vfunction32@tStageBase@@QAEXJ@Z	?vfunction32@tStageBase@@UAEXPBUtRect@@@Z
+0x0066d240	?vfunction8@tBasicFileCRT@tBasicFileCRTNamespace@@UAEKPBXK@Z	?mWrite@tBasicFileCRT@tBasicFileCRTNamespace@@UAEKPBXK@Z

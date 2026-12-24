@@ -160,52 +160,52 @@ public:
 long	gNumBuffersCreated;
 long	gNumBuffersReleased;
 
-class twSoundPart : public tgSoundPart
-{
-public:
-					twSoundPart					( void );
-	virtual	unsigned char	mDetermineHardwareCaps	( void );
-	virtual	iTruth	mInitDirectSound			( tInitSoundPartInfo* initInfo );
-	virtual	void	mDone						( void );
-	virtual	long	mDuplicateSoundChannel		( long channel );
-	virtual	long	mAddActiveSoundChannel		( tSoundChannelFormat* format, tSoundChannel::tFillSelectionFunction& fill, tSoundChannel::tSelectionFunction& next, unsigned long userData );
-	virtual	long	mAddSoundChannel			( tSoundChannelFormat* format );
-	virtual	unsigned char	mSet3DListener3DPosition	( tPoint3* position );
-	virtual	unsigned char	mSet3DListenerOrientation	( tPoint3* forward, tPoint3* up );
-	virtual	unsigned char	mSet3DListenerVelocity	( tPoint3* velocity );
-	virtual	unsigned char	mSet3DListenerUnitScaleInMeters	( double scale );
-	virtual	long	mGetHardwareInformation		( long info );
-	virtual	iTruth	mInit						( tInitSoundPartInfo* initInfo );
-	// twSoundPart's own virtuals (the SDK library's symbols), vtable order (0x00798a3c, slots 141-160).
-	virtual	unsigned char	mCreatePrimaryBuffer	( void );
-	virtual	long	mGetMinFrequency			( void );
-	virtual	long	mGetMaxFrequency			( void );
-	virtual	long	mGetMaxHwBuffers			( void );
-	virtual	long	mGetMaxHwStaticBuffers		( void );
-	virtual	long	mGetMaxHwStreamingBuffers	( void );
-	virtual	long	mGetMaxHw3DBuffers			( void );
-	virtual	long	mGetFreeHwBuffers			( void );
-	virtual	long	mGetFreeHwStaticBuffers		( void );
-	virtual	long	mGetFreeHwStreamingBuffers	( void );
-	virtual	long	mGetFreeHw3DBuffers			( void );
-	virtual	long	mGetTotalHwMemBytes			( void );
-	virtual	long	mGetFreeHwMemBytes			( void );
-	virtual	long	mGetMaxContigFreeHwMemBytes	( void );
-	virtual	long	mGetPlayCpuOverheadSwBuffers	( void );
-	virtual	long	mGetTransferToHardwareRateInKBytesPerSec	( void );
-	virtual	unsigned char	mCanWeHandle16BitOutput	( void );
-	virtual	unsigned char	mCanWeHandleStereoOutput	( void );
-	virtual	unsigned char	mCanWeHandleMono8BitOutput	( void );
-	virtual	LPDIRECTSOUND*	mDirectSoundObject	( void );
-	// HYPOTHESIS: two DirectSound interfaces mDone releases before the DirectSound object;
-	// the primary buffer and the 3D listener by their order, names and types are not known.
-	LPDIRECTSOUNDBUFFER		fUnknown_0130;
-	LPDIRECTSOUND3DLISTENER	fUnknown_0134;
-	LPDIRECTSOUND	fDirectSound;
-	// The DirectSound capabilities: mDetermineHardwareCaps (0x00645bb0) clears these 0x60
-	// bytes, sets dwSize to 0x60 and passes them to GetCaps. The name is ours.
-	DSCAPS			field_0x13c;
-};
+#include "Tiger/twSoundPart.h"
+// The class is in Tiger/twSoundPart.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern twSoundPart*	atwSoundPart;
 // MATCH-ONLY: the original's line numbers, which its " -- %s %d" messages
 // print; this file's own lines differ. The original's __FILE__ was its full

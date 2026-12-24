@@ -1,0 +1,21 @@
+//	CSymbolEngine.h
+//
+//	The debug symbol engine of the exception handler.
+//
+#if !defined( CSymbolEngine_h )
+#define CSymbolEngine_h
+
+
+// The global's name and type are the SDK's (0x00c7fcf8).
+// HYPOTHESIS: CSymbolEngine has a virtual destructor (its scalar deleting destructor is 0x00712350);
+// the global's destructor calls it through the vtable.
+class CSymbolEngine
+{
+public:
+	virtual ~CSymbolEngine();
+};
+
+// HYPOTHESIS: 4 bytes; no allocation confirms it.
+typedef char CSymbolEngine_size_is_0x4[ sizeof( CSymbolEngine ) == 0x4 ? 1 : -1 ];
+
+#endif

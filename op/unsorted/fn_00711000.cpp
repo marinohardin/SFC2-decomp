@@ -56,14 +56,14 @@ fn_0074d41f_Object g_00c7fd01;
 // FUNCTION: STARFLEETOP 0x007110b0
 fn_0074d8ad_Object g_00c7fd00;
 
-// The global's name and type are the SDK's (0x00c7fcf8); no header declares CSymbolEngine yet.
-// HYPOTHESIS: CSymbolEngine has a virtual destructor (its scalar deleting destructor is 0x00712350);
-// the global's destructor calls it through the vtable.
-class CSymbolEngine
-{
-public:
-	virtual ~CSymbolEngine();
-};
+#include "unsorted/CSymbolEngine.h"
+// The class is in unsorted/CSymbolEngine.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00711110
 // FUNCTION: STARFLEETOP 0x00711100

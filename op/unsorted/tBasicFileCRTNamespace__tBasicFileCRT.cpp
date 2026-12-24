@@ -6,52 +6,52 @@
 #include <stdio.h>
 #include <string.h>
 
-void _DoneNewBasicFileCRT();
+#include "unsorted/tBasicFileCRTNamespace__tBasicFileCRT.h"
+// The class is in unsorted/tBasicFileCRTNamespace__tBasicFileCRT.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace tBasicFileCRTNamespace {
-
-// HYPOTHESIS: the stream handle lives in a non-polymorphic base whose constructor clears
-// it before the derived constructor stores the vftable pointer (the exe clears the handle
-// first); the base name is ours.
-class tBasicFileCRTHandle {
-public:
-    tBasicFileCRTHandle() { mFile = 0; }
-    FILE* mFile; // 0x04 in the derived object
-};
-
-class tBasicFileCRT : public tBasicFileCRTHandle {
-public:
-    tBasicFileCRT();
-    virtual unsigned char mClose();
-    virtual unsigned char mIsOpen();
-    virtual unsigned char mEOF();
-    virtual unsigned long mRead(void* buf, unsigned long n);
-    virtual unsigned long vfunction8(const void* buf, unsigned long n);
-    virtual unsigned long mFilePos();
-    virtual unsigned long mFileSize();
-    virtual unsigned char mSeekSet(long pos);
-    virtual unsigned char mSeekCur(long pos);
-    virtual unsigned char mSeekEnd(long pos);
-
-    // The exe folds this with _InitNewBasicFileCRT (same body, same address).
-    static unsigned char mInit(unsigned char useModuleDir);
-
-    // HYPOTHESIS: the shutdown entry point reaches the private flag as a friend; the exe
-    // gives no class member for it.
-    friend void ::_DoneNewBasicFileCRT();
-
-private:
-    // Names from the exe's symbols (private statics); the array length is from the
-    // GetModuleFileNameA call that fills it.
-    static unsigned char fInitialized;
-    static char fStartDir[MAX_PATH];
-};
 
 unsigned char tBasicFileCRT::fInitialized;
 char tBasicFileCRT::fStartDir[MAX_PATH];
 
 // HYPOTHESIS: constructor shape is ours; it exists so the compiler emits the class vftable.
-inline tBasicFileCRT::tBasicFileCRT()
+inline tBasicFileCRT::tBasicFileCRT() : mFile( 0 )
 {
 }
 
@@ -90,7 +90,7 @@ unsigned long tBasicFileCRT::mRead(void* buf, unsigned long n)
 // FUNCTION: STARFLEETOP 0x0066d240
 // HYPOTHESIS: the write counterpart of mRead (fwrite on the stream); the exe and SDK give
 // no name for this slot, so it keeps the analysis name.
-unsigned long tBasicFileCRT::vfunction8(const void* buf, unsigned long n)
+unsigned long tBasicFileCRT::mWrite(const void* buf, unsigned long n)
 {
     if (!mFile)
         return 0;

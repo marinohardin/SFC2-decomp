@@ -9,38 +9,8 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
-class fn_0068d830_Item;
-
-// HYPOTHESIS: a four-byte value at the parser's +0x84 that fn_00690a60 sets from the item at
-// +0x9c. The store is followed by a reload of the item pointer, which a plain int member does
-// not give; an inline assignment returning *this does, so the member is taken as a small class.
-class fn_00690a60_Value
-{
-public:
-	fn_00690a60_Value	&operator=( int value );
-
-	int	f_00;
-};
-
-inline fn_00690a60_Value &fn_00690a60_Value::operator=( int value )
-{
-	f_00 = value;
-	return *this;
-}
-
-// HYPOTHESIS: the alignment at the parser's +0x8c; fn_006910a0 sets it through the out-of-line
-// fn_0068bb00 with the object's address in ecx, so it is taken as a small class.
-class tCoopThread; class fn_0068bb00_Value
-{
-public:
-	void	fn_0068bb00( int align );
-
-	unsigned char	f_00;
-};
-
-#include "unsorted/fn_0068ff60_Root.h"
-// The declaration that stood here is in fn_0068ff60_Root.h, shared with the unit that
-// defines its function; the blank lines keep this unit's line numbers.
+#include "unsorted/tHtmlParser.h"
+// The classes are in unsorted/tHtmlParser.h; empty lines keep the line numbers.
 
 
 
@@ -51,122 +21,152 @@ public:
 
 
 
-// HYPOTHESIS: the parse result returned by tHtmlParser::fn_00692620; deleted through its
-// virtual destructor when the parse built no root.
-class fn_0068d830_Item
-{
-public:
-	virtual	~fn_0068d830_Item();
 
-	void	fn_0068d830( tRect rect );
-	void	fn_0068db60();
-	void	fn_0068db40( int a );
-	// HYPOTHESIS: the arguments point into the parser at +0x80 and +0x8c (fn_00690a20).
-	void	fn_0068e7b0( int *a );
-	void	fn_0068e860( fn_0068bb00_Value *a, int b );
-	// HYPOTHESIS: a link target and the browser it opens in (fn_00690a60).
-	void	fn_0068e3f0( tString &href, tString &browser, int c );
-	void	fn_0068e8e0( tString &name );
-	void	fn_0068e530();
-	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
-	void	fn_0068e560( tString &src, int align, tDir dir );
 
-	char	pad_04[0x9c - 0x04];
-	// HYPOTHESIS: state fn_00690a60 copies into the parser at +0x84; its type is not known.
-	int	f_9c;
-	char	pad_a0[0xa4 - 0xa0];
-	// HYPOTHESIS: state fn_00690de0 restores into the parser at +0x84 when a link closes.
-	int	f_a4;
-};
 
-// HYPOTHESIS: the layout is read from the inlined destructor in fn_0068ff60 only. The
-// constructor is out of line at 0x0068f9c0.
-class tHtmlParserBase
-{
-public:
-	~tHtmlParserBase() {}
 
-	char	pad_00[0x04];
-	// HYPOTHESIS: the text fn_006904d0 hands to the browser it finds.
-	char	*f_04;
-	// HYPOTHESIS: the read position in the wide text; fn_00690900 reads and steps it.
-	unsigned short	*f_08;
-	char	pad_0c[0x10 - 0x0c];
-};
 
-class tHtmlParser: public tHtmlParserBase
-{
-public:
-	tHtmlParser();
 
-	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
-	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
-	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
-	bool	fn_0068f660();
-	void	fn_0068f6b0( tString &name );
-	// HYPOTHESIS: reads an attribute value like fn_0068f6b0; fn_00691530 uses it for align.
-	void	fn_0068f630( tString &value );
-	void	fn_00690400();
-	void	fn_006904d0();
-	void	fn_00690900();
-	void	fn_006916f0( char size, int b );
-	bool	fn_0068f5c0( tString &name );
-	int	fn_00691fd0();
-	void	fn_0068f480();
-	void	fn_006910a0( int align );
-	void	fn_006909f0();
-	void	fn_00691ed0();
-	void	fn_00691270();
-	void	fn_006912f0();
-	void	fn_00691330();
-	void	fn_00690a20();
-	void	fn_00690a60();
-	void	fn_00691360();
-	void	fn_00691390();
-	void	fn_006913d0();
-	void	fn_00691410();
-	void	fn_00691460();
-	void	fn_006914a0();
-	// HYPOTHESIS: a parser member; fn_006914f0 calls it with this still in ecx.
-	int	fn_0068fd00();
-	void	fn_006914f0();
-	void	fn_00691510();
-	void	fn_00691530();
-	void	fn_00690de0();
-	void	fn_00690e70();
-	void	fn_00690fb0();
-	void	fn_00690fc0();
-	void	fn_00691080();
 
-	tString	f_10;
-	char	pad_10[0x3c - 0x10 - sizeof(tString)];
-	// HYPOTHESIS: flags; fn_006904d0 clears bit 0 when it is done.
-	int	f_3c;
-	fn_0068d830_Item	*f_40;
-	tString	f_44;
-	fn_0068ff60_Root	*f_6c;
-	tDir	f_70;
-	// HYPOTHESIS: state fn_00690a20 hands to the item; its type is not known.
-	int	f_80;
-	fn_00690a60_Value	f_84;
-	// HYPOTHESIS: the value fn_006914f0 takes from fn_0068fd00; its type is not known.
-	int	f_88;
-	// HYPOTHESIS: the current alignment; fn_00690900 passes it on unless an align attribute sets one.
-	fn_0068bb00_Value	f_8c;
-	char	pad_8d[0x92 - 0x8d];
-	unsigned short	f_92;
-	std::vector<unsigned short>	f_94;
-	std::vector<tCoopThread*>	f_a4;
-	// HYPOTHESIS: one entry per open anchor tag, 0 for a link and 1 for a named anchor (fn_00690a60).
-	std::stack<unsigned long, std::vector<unsigned long> >	f_b4;
-	short	f_c4;
-	short	f_c6;
-	short	f_c8;
-	char	pad_ca[0xd8 - 0xca];
-	// HYPOTHESIS: set, fn_006904d0 does nothing.
-	char	f_d8;
-	char	pad_d9[0xdc - 0xd9];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0068ff60
 fn_0068ff60_Root *fn_0068ff60( iBasicStringElement *a, tString &b, fn_0068ff60_Root *c, tDir dir )
