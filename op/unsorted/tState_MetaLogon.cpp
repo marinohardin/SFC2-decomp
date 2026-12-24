@@ -3,6 +3,10 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_005d5643_object.h"
 #include <sstream>
+#include <windows.h>
+#include <string.h>
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_004d2420_holder.h"
 
 // HYPOTHESIS: the original also calls 0x0045e574 (the constructor of the 0x64-byte object at
 // +0x124) just before the store below; that class has no constructor declared in its header
@@ -62,6 +66,41 @@ void tState_MetaLogon::fn_0046d3c8()
 
 // HYPOTHESIS: the screen's name is a pointer global ("Big Yes No").
 extern char *g_00847254;
+extern char g_00847350[];
+
+// Defined in unsorted/fn_004D2000.cpp; no header declares it.
+bool __stdcall fn_004d269b( int a, int b, char c );
+
+// MATCH-ONLY: the original loads the object's address into ecx before each call of 0x004d269b,
+// which the free function's declaration alone does not do.
+class fn_0046d3f3_screen
+{
+};
+
+typedef bool (fn_0046d3f3_screen::*fn_0046d3f3_call)( int a, int b, char c );
+
+inline fn_0046d3f3_call fn_0046d3f3_member()
+{
+	union
+	{
+		bool (__stdcall *free)( int, int, char );
+		fn_0046d3f3_call member;
+	} u;
+	u.free = fn_004d269b;
+	return u.member;
+}
+
+// FUNCTION: STARFLEETOP 0x0046d3f3
+void tState_MetaLogon::fn_0046d3f3()
+{
+	fn_0046d468();
+	fn_004d31ed( g_00847254, 0, 0, 0x280, 0x1e0 );
+	fn_0046d3f3_screen *screen = (fn_0046d3f3_screen *)field_124;
+	(screen->*fn_0046d3f3_member())( (int)g_00847254, (int)"AcceptYesNo", 1 );
+	(screen->*fn_0046d3f3_member())( (int)g_00847254, (int)"ExitYesNo", 1 );
+	((fn_004d27fa_owner *)field_124)->fn_004d288f( "BigYesNoMessage" )->fn_004d2521( g_00847350 );
+	field_188 = 1;
+}
 
 // FUNCTION: STARFLEETOP 0x0046d468
 void tState_MetaLogon::fn_0046d468()
@@ -131,7 +170,7 @@ bool tState_MetaLogon::vfunction4()
 }
 
 // HYPOTHESIS: 0x0046db16 takes the program name to start.
-void fn_0046db16( char *name );
+bool fn_0046db16( char *name );
 
 // FUNCTION: STARFLEETOP 0x0046daf2
 void fn_0046daf2()
@@ -139,6 +178,19 @@ void fn_0046daf2()
 	char name[25] = "\"SFC2 Refit Utility.exe\"";
 
 	fn_0046db16( name );
+}
+
+// FUNCTION: STARFLEETOP 0x0046db16
+bool fn_0046db16( char *name )
+{
+	STARTUPINFOA si;
+	PROCESS_INFORMATION pi;
+
+	memset( &si, 0, sizeof( si ) );
+	si.cb = sizeof( si );
+	si.dwFlags = STARTF_USESHOWWINDOW;
+	si.wShowWindow = SW_SHOWNORMAL;
+	return CreateProcessA( 0, name, 0, 0, FALSE, 0x4000000, 0, 0, &si, &pi ) != 0;
 }
 
 #include "unsorted/fn_0046de63_Object.h"

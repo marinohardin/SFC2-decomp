@@ -49,6 +49,9 @@ public:
 	// 0x0046d3c8: clears field_24, disables the two controls and leaves the "Need Patching" screen.
 	void fn_0046d3c8();
 
+	// 0x0046d3f3: leaves that screen, shows the "Big Yes No" screen and sets field_188.
+	void fn_0046d3f3();
+
 	// 0x0046d468: leaves the screen named by 0x00847254 and clears field_188.
 	void fn_0046d468();
 

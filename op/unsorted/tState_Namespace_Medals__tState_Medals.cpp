@@ -54,6 +54,7 @@ public:
 	fn_0046c5c5_Object m_0c;
 	int m_14;
 	int m_18;
+	int m_1c[3];	// HYPOTHESIS: -1 where not yet set; compared with a number of the global object.
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -155,6 +156,19 @@ bool tState_Medals::vfunction2()
 	return true;
 }
 
+}
+
+// FUNCTION: STARFLEETOP 0x0046c9e0
+void fn_0046c5c5_Object::fn_0046c9e0()
+{
+	tString text;
+	text.mAppendInt32s( m00, 1 );
+	fn_004d3179( m04, text );
+}
+
+namespace tState_Namespace_Medals
+{
+
 // HYPOTHESIS: the object fn_004d3232 returns is a tObjBase, and m_14 and m_18 are the offset
 // applied to it. This is a member of tState_Medals: it calls slot 12 on its own this.
 // FUNCTION: STARFLEETOP 0x0046ca2f
@@ -241,6 +255,17 @@ void tState_Medals::vfunction15( c_0046aa10_message *msg )
 		if ( g_p008cc580->vfunction5( "Debug", "DebugKeys", 0 ) )
 			msg->id = 0x10003;
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0046cfb5
+void tState_Medals::fn_0046cfb5()
+{
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( m_1c[i] == -1 )
+			fn_004d33a8( 0x10004 + i, 1 );
+		fn_004d34c5( 0x10004 + i, m_1c[i] == -1 || m_1c[i] > gObject_0092deb4->vfunction105() );
 	}
 }
 
