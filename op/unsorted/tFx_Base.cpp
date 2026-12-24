@@ -7,8 +7,10 @@
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/tProbeHead.h"
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 extern fn_0092f478_object g_0092f478;
 extern tMatrix gMatrix_0092f5b8;
@@ -39,6 +41,7 @@ extern const fn_004ece00_Entry g_007a9818[7];
 long fn_004ece80(const char *, char, long);
 void fn_00509970();
 void fn_00509df5();
+float frand();
 
 // FUNCTION: STARFLEETOP 0x004ecd72
 tFx_Base::tFx_Base()
@@ -178,6 +181,42 @@ void fn_004ecfb3(tView3D *view)
 		view->mEnableZWrite(1);
 	} else {
 		view->mEnableZWriteAndTest(0);
+	}
+}
+
+// Draws the cell as a square that faces the camera and flickers.
+// HYPOTHESIS: slots 6 and 7 (the half width and the position) are called through tProbeHead: the
+// base does not declare them, because tProbeCell's claimed overrides carry other names.
+// FUNCTION: STARFLEETOP 0x004ed0a6
+void tProbeHeadBase::vfunction0(void *a)
+{
+	tView3D *view = (tView3D *)a;
+	m18 += (1.0 - frand() * 2.0) * m1c;
+	m18 = __max(m20, __min(1.0f, m18));
+	view->mVtxColor(m0c * m18, m10 * m18, m14 * m18);
+
+	tPoint3 pos;
+	gMatrix_0092f5b8.mTransform(pos, *(const tPoint3 *)((tProbeHead *)this)->vfunction8());
+	if (view->mBeginPrimitive((ePrimitiveType)7))
+	{
+		float size = ((tProbeHead *)this)->vfunction7();
+		tPoint3 corner(pos.x - size, pos.y + size, pos.z);
+		tPoint3 p0 = corner;
+		corner.y = pos.y - size;
+		tPoint3 p1 = corner;
+		corner.x = pos.x + size;
+		tPoint3 p2 = corner;
+		corner.y = pos.y + size;
+		tPoint3 p3 = corner;
+		view->mVtxTexCoord(m24, m28);
+		view->mVtxCoord(p0);
+		view->mVtxTexCoord(m2c, m28);
+		view->mVtxCoord(p1);
+		view->mVtxTexCoord(m2c, m30);
+		view->mVtxCoord(p2);
+		view->mVtxTexCoord(m24, m30);
+		view->mVtxCoord(p3);
+		view->mEndPrimitive();
 	}
 }
 
