@@ -77,6 +77,59 @@ tString __stdcall fn_0052d203(int index)
 	return tString(g_0083d2a0[index]);
 }
 
+#include "Common/Settings.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
+
+tSettings *fn_0040c868();
+
+// HYPOTHESIS: the full name of an empire from the settings; the cartels (8 to 15) have their own. A
+// __stdcall free function; it could also be a member of a class that is not known, since no object is read.
+// FUNCTION: STARFLEETOP 0x0052d224
+tString __stdcall fn_0052d224(int aRace)
+{
+	tString text;
+	std::vector<std::string> names;
+
+	fn_0040c868()->GetList("RaceNames/FullEmpireNames", &names, 0);
+	if (names.size() > aRace)
+	{
+		text = names[aRace];
+	}
+	else
+	{
+		text = g_0083b344;
+	}
+
+	switch (aRace)
+	{
+	case 8:
+		text = "Orion Cartel";
+		break;
+	case 9:
+		text = "Crimson Shadow";
+		break;
+	case 10:
+		text = "Prime Industries";
+		break;
+	case 11:
+		text = "Tiger Heart";
+		break;
+	case 12:
+		text = "Beast Raider Cartel";
+		break;
+	case 13:
+		text = "The Syndicate";
+		break;
+	case 14:
+		text = "Wylde Fire Cartel";
+		break;
+	case 15:
+		text = "Camboro Cartel";
+		break;
+	}
+	return tString(text.mCharStr(0));
+}
+
 // FUNCTION: STARFLEETOP 0x0052d3a3
 tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
 {
@@ -484,4 +537,44 @@ void fn_0052db7e_owner::fn_0052dd79(node * root)
 		y = y->left;
 		operator delete(root);
 	}
+}
+
+// The library's vector::insert( iterator, size_type, const T& ), which 0x0052dbb6 calls to append.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0052dda9
+template<> void std::vector< fn_0052dc9d_entry >::insert( iterator _P, size_type _M, const fn_0052dc9d_entry& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the insert above out of line.
+void fn_0052dda9_use( std::vector< fn_0052dc9d_entry >* elements, const fn_0052dc9d_entry& value )
+{
+	elements->insert( elements->end(), 1, value );
 }
