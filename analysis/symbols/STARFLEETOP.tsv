@@ -7202,7 +7202,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f82c6	function	fn_004f82c6	tFx_Hypermass	?vfunction2@tFx_Hypermass@@UAEXPAX@Z	claim		none
 0x004f851f	function	fn_004f851f		?fn_004f851f@@YAPAVtFx_Hypermass@@XZ	claim		none
 0x004f857c	function	tHypermass<12>::tHypermass<12>	tHypermass<12>	??0?$tHypermass@$0M@@@QAE@XZ	claim		rtti
-0x004f85cd	function	fn_004f85cd	tHypermass<12>	?vfunction1@?$tHypermass@$0M@@@UAEXPAH@Z	add		vtable
+0x004f85cd	function	fn_004f85cd	tHypermass<12>	?vfunction1@?$tHypermass@$0M@@@UAEXPAH@Z	claim		vtable
 0x004f8a02	function	tHypermass<16>::tHypermass<16>	tHypermass<16>	??0?$tHypermass@$0BA@@@QAE@XZ	claim		rtti
 0x004f8a53	function	fn_004f8a53	tHypermass<16>	?vfunction1@?$tHypermass@$0BA@@@UAEXPAH@Z	add		vtable
 0x004f8e88	function	tHypermass<20>::tHypermass<20>	tHypermass<20>	??0?$tHypermass@$0BE@@@QAE@XZ	claim		rtti
