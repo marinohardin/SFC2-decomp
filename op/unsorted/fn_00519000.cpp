@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tAIOffensiveOfficer.h"
+#include "unsorted/tAIWeaponOfficer.h"
 
 // HYPOTHESIS: the officers at 0xfc seen through slots 7 to 9 (offsets 0x18 to 0x20), which
 // return the short counts of tAIWeaponOfficer's 0x00513fd8, 0x00514108 and 0x005140c6;
@@ -31,12 +32,30 @@ short tAIOffensiveOfficer::fn_00519a88()
 	return total;
 }
 
+// FUNCTION: STARFLEETOP 0x00519ac3
+short tAIOffensiveOfficer::fn_00519ac3(float param_1)
+{
+	int total = 0;
+	for (int i = 0; i < field_0xf8; i++)
+		total += ((tAIWeaponOfficer *)field_0xfc[i])->fn_00514011(param_1);
+	return total;
+}
+
 // FUNCTION: STARFLEETOP 0x00519b08
 short tAIOffensiveOfficer::fn_00519b08()
 {
 	int total = 0;
 	for (int i = 0; i < field_0xf8; i++)
 		total += ((c_00519a88_Officer *)field_0xfc[i])->vfunction8();
+	return total;
+}
+
+// FUNCTION: STARFLEETOP 0x00519b43
+short tAIOffensiveOfficer::fn_00519b43(float param_1)
+{
+	int total = 0;
+	for (int i = 0; i < field_0xf8; i++)
+		total += ((tAIWeaponOfficer *)field_0xfc[i])->fn_00514067(param_1);
 	return total;
 }
 
