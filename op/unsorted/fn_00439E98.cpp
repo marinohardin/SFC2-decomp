@@ -17,6 +17,18 @@ extern tScrollText_Base* g_0096908c;
 // HYPOTHESIS: a colour (0xffff0000) the scrolling text takes by address.
 extern const char g_0079b088[];
 
+// FUNCTION: STARFLEETOP 0x00439e98
+bool tProbeSystem::fn_00439e98()
+{
+	if (m_84.m18 > 0 && field_2c->vfunction44() != true)
+	{
+		if (m_80 == 0)
+			return fn_00439ed0();
+		return fn_0043a0db();
+	}
+	return false;
+}
+
 // MATCH-ONLY: the casts to tObject_00525081; tEntityMgr has no declaration of 0x00525081.
 // FUNCTION: STARFLEETOP 0x00439ed0
 bool tProbeSystem::fn_00439ed0()

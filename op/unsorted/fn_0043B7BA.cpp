@@ -1,6 +1,47 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0043B7BA.cpp
-// Functions: 0x0043b7ba to 0x0043b8c3, 6 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// First: tEntity.h declares tNetMsg as a class, and the first declaration names the symbol.
+#include "Source/network/NetMsgClass.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kEnableShipModeChange.h"
+
+// HYPOTHESIS: an engineering officer's member under the class its callers use; the symbol
+// table's name, a destructor of the message, does not fit a function that stores no vftable
+// in this.
+// FUNCTION: STARFLEETOP 0x0043b7fe
+void tObject_0043b7fe::fn_0043b7fe()
+{
+    tEngineeringOfficerSystem *officer = (tEngineeringOfficerSystem *)this;
+    char *mode = (char *)((tShipSystems *)officer->field_2c)->vfunction90();
+    tEntityShip *ship = (tEntityShip *)officer->vfunction33();
+    if (officer->field_11c && mode && ship)
+    {
+        tNetMsg_kEnableShipModeChange msg;
+        msg.field_4 = 8;
+        msg.field_8 = !mode[0x78];
+        gNetControl.mQueueMsg(&msg, 0x10, ship->fID, 500.0);
+    }
+}
+
+// Queues a system for repair, unless it is queued already or the queue is full.
+// FUNCTION: STARFLEETOP 0x0043b86a
+bool tEngineeringOfficerSystem::fn_0043b86a(tIndividualShipSystem *system)
+{
+    bool add = true;
+    vfunction33();
+    if (field_118 >= 6 || field_118 > field_b0)
+        add = false;
+    for (int i = 0; i < field_118; i++)
+    {
+        if (field_100[i] == (tRepairableShipSystem *)system)
+            add = false;
+    }
+    if (add)
+        field_100[field_118++] = (tRepairableShipSystem *)system;
+    return add;
+}

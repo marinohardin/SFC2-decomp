@@ -5,6 +5,7 @@
 
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tBasicFileMirror.h"
+#include "unsorted/tBasicFileCache.h"
 #include "unsorted/tSndMgr_Miles.h"
 
 // The cast of vfunction32: the original tests only the low byte of its result.

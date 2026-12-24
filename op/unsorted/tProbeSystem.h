@@ -26,6 +26,8 @@ public:
 
 	// HYPOTHESIS: launch a probe with a tNetMsg_kCreateSeeker (kind 0x12) and return whether one was
 	// launched: the first at no target, the second at the ship's target.
+	// Launches the one the launcher is set to, when it has any left.
+	bool fn_00439e98();
 	bool fn_00439ed0();
 	bool fn_0043a0db();
 

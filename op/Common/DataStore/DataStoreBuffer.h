@@ -20,7 +20,7 @@
 #ifndef DATASTORE_BUFFER_VECTOR
 #define DATASTORE_BUFFER_VECTOR iBuffer
 #endif
-
+template<> void std::vector< byte >::insert( iterator _P, const_iterator _F, const_iterator _L );	// defined in unsorted/fn_00428417.cpp
 namespace nDataStore
 {
 

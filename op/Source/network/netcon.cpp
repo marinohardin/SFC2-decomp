@@ -18,22 +18,22 @@
 
 
 
-// HYPOTHESIS: the 8-byte entries at 0x008f5b40, one per player from the second on, which is the
-// one used when fn_004326a4 returns 8.
-struct c_008f5b40_entry
-{
-	int field_0;
-	int field_4;
-};
-extern c_008f5b40_entry g_008f5b40[];
+#include "unsorted/c_004308b2.h"
+// The classes are in unsorted/c_004308b2.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the object fn_004308b2 builds from a streamed buffer; fn_0043080d sends it.
-class c_004308b2
-{
-public:
-	void fn_0043080d( c_008f5b40_entry *entry );
-};
-c_004308b2 *fn_004308b2( int size, unsigned char *buffer );
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the current network time.
 unsigned long fn_00432316();

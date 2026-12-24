@@ -6,6 +6,12 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
+#include "unsorted/tAIWeaponOfficer.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tObject_0096eca8.h"
+
+int fn_0041f089( int param_1, int param_2, float param_3 );
 
 inline void tOptex::SetSpinCount( int32u spinCount )
 {
@@ -19,6 +25,73 @@ inline void tOptex::SetSpinCount( int32u spinCount )
 	{
 		::InterlockedExchange( (long*) &fpSharedInfo->fSpinCount, spinCount );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00429103
+bool tObject_00429103::fn_00429103( float param_1, int param_2, int param_3 )
+{
+	fn_00429103_Table *table = field_08[param_2];
+	if( table && (int8u)param_3 < table->field_00 && table->field_04[(int8u)param_3] <= param_1 )
+	{
+		return true;
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00429130
+float tObject_00429103::fn_00429130( int param_1, int param_2, int param_3, int8u param_4, float param_5 )
+{
+	if( field_08[param_1] )
+	{
+		int type = field_08[param_1]->field_14;
+		if( type == 1 )
+		{
+			return fn_004291a7( param_1, param_3, param_4 );
+		}
+		if( type == 0 )
+		{
+			float value;
+			gObject_0096eca8.fn_00528fd1( field_d0[param_1]->field_30, field_00->fID, param_2, param_5, &value );
+			return fn_00429220( param_1, param_3, value );
+		}
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004291a7
+float tObject_00429103::fn_004291a7( int param_1, int param_2, int8u param_3 )
+{
+	if( param_1 >= 0 && param_1 < 25 && field_08[param_1]->field_18[param_2] == 1 && field_6c[param_1] )
+	{
+		fn_004d703f_Array *array = (fn_004d703f_Array *)field_174[param_2];
+		if( param_3 < ((fn_004d77ec_type *)array)->fn_005da49d() )
+		{
+			param_3 = field_6c[param_1]->field_24.fn_004d7099( array->fn_004d707c( param_3 ) );
+			return field_6c[param_1]->field_24.fn_004d70ce( param_3 );
+		}
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x00429220
+float tObject_00429103::fn_00429220( int param_1, int param_2, float param_3 )
+{
+	if( param_1 >= 0 && param_1 < 25 && field_08[param_1]->field_18[param_2] == 1 )
+	{
+		fn_00429130_Source *source = field_d0[param_1];
+		if( source )
+		{
+			if( source->field_24 == 1 )
+			{
+				return (float)fn_0041f089( (int)source->field_2c, source->field_28, param_3 );
+			}
+			if( param_3 < source->field_34 )
+			{
+				return source->field_2c;
+			}
+		}
+	}
+	return 0.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x00429403

@@ -5,6 +5,10 @@
 
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tTransporterHoldItem.h"
+#include "unsorted/tState_Tactical.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tAIWeaponOfficer.h"
 
 void __stdcall fn_005248bf(float, float);
 
@@ -14,6 +18,49 @@ extern const float g_00798360;
 void tTransporterHoldItem::fn_00428417( nDataStore::tOutput& output )
 {
 	output << (int32u)m_0c << (int32u)m_10;
+}
+
+// The library's vector<unsigned char>::insert( iterator, const_iterator, const_iterator ), which
+// tBuffer::Write calls. DataStoreBuffer.h declares the specialization.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00428430
+template<> void std::vector< unsigned char >::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = 0;
+	_Distance( _F, _L, _M );
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		copy( _F, _F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		copy( _F, _L, _P );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; VC6 emits the specialization above only in a unit that uses it.
+void fn_00428430_use( std::vector< unsigned char >* bytes, const unsigned char* first, const unsigned char* last )
+{
+	bytes->insert( bytes->end(), first, last );
 }
 
 #include "unsorted/fn_004285dd_Holder.h"
@@ -81,6 +128,28 @@ fn_00428771_Holder::fn_00428771_Holder( int a )
 	}
 }
 
+// HYPOTHESIS: a constructor of a class that nothing names, and the types of what it stores.
+struct fn_00428791_Holder : public fn_00428771_Holder
+{
+	int m_24;
+	int m_28;
+	int m_2c;
+	int m_30;
+	int m_34;
+	fn_00428791_Holder( int a, int b, int c, int d, int e );
+};
+
+// FUNCTION: STARFLEETOP 0x00428791
+fn_00428791_Holder::fn_00428791_Holder( int a, int b, int c, int d, int e )
+	: fn_00428771_Holder( 0 )
+{
+	m_24 = a;
+	m_28 = b;
+	m_2c = c;
+	m_30 = d;
+	m_34 = e;
+}
+
 // HYPOTHESIS: the callee at 0x004d6ec7 is a member's constructor; nothing names either class.
 // It is the one tBaseWeapon holds at +0x148.
 #include "unsorted/fn_004e2895_field148_type.h"
@@ -97,6 +166,50 @@ struct fn_004287c3_Holder : public fn_00428771_Holder
 fn_004287c3_Holder::fn_004287c3_Holder()
 	: fn_00428771_Holder( 1 )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00428888
+fn_004288d1_Object::~fn_004288d1_Object()
+{
+	if( field_20dc )
+	{
+		delete field_20dc;
+	}
+	for( int i = 0; i < 25; i++ )
+	{
+		if( field_6c[i] )
+		{
+			delete field_6c[i];
+		}
+		if( field_d0[i] )
+		{
+			delete field_d0[i];
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00428b63
+void fn_004288d1_Object::fn_00428b63()
+{
+	if( !field_04 )
+	{
+		fn_004288d1();
+	}
+	else
+	{
+		fn_00419a83_Object **entries = field_00->field_ad4->vfunction57();
+		for( int i = 0; i < 25; i++ )
+		{
+			if( entries[i] )
+			{
+				((tBaseWeapon *)entries[i])->vfunction123( (float *)field_08[i] );
+				if( field_6c[i] )
+				{
+					((tBaseWeapon *)entries[i])->vfunction122( (fn_004d77ec_type *)&field_6c[i]->field_24, 0, 0 );
+				}
+			}
+		}
+	}
 }
 
 // HYPOTHESIS: 8-byte entries; the element type is unknown.
@@ -138,4 +251,10 @@ int fn_00428cb5_owner::fn_00428cb5()
 char fn_00428cbc_owner::fn_00428cbc()
 {
 	return m_168;
+}
+
+// FUNCTION: STARFLEETOP 0x00428ce4
+int8u tObject_00429103::fn_00428ce4( int param_1, int param_2, int8u param_3 )
+{
+	return field_6c[param_1]->field_24.fn_004d7099( ((fn_004d703f_Array *)field_174[param_2])->fn_004d707c( param_3 ) );
 }

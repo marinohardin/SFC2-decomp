@@ -125,15 +125,15 @@ void fn_004021d1_Holder::fn_004021d1(const fn_004021d1_Record* rec)
     m08 = ~m0c->m04;
 }
 
-// HYPOTHESIS: an object whose 0x0040257f turns a string into another string and a count,
-// and whose 0x004026ec consumes that result; neither is written yet.
-class fn_0040233b_Object
-{
-public:
-    std::string fn_0040257f(std::string text, char* count);
-    bool fn_004026ec(const std::string& text, int arg, char count);
-    bool fn_0040233b(std::string text, int arg);
-};
+#include "unsorted/fn_0040233b_Object.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040233b
 bool fn_0040233b_Object::fn_0040233b(std::string text, int arg)
@@ -241,11 +241,11 @@ struct fn_00402452_Record
     int m5e0;
 };
 
-class fn_00402452_List
+#include "unsorted/fn_0040a621_List.h"
+class fn_00402452_List : public fn_0040a621_List
 {
 public:
     int fn_005e8f21();
-    fn_00402452_Record* fn_0040a699(int index);
 };
 
 extern fn_00402452_List g_008949a0;

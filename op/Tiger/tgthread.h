@@ -88,6 +88,7 @@ class	tCoopThread
 class	tCoopThreadPart : public tThreadPart
 {
 	public:
+		// FUNCTION: STARFLEETOP 0x0045a7c2
 		GenAbstractBinding( tCoopThreadPart );
 
 		// The original calls it out of line, at 0x004351f8.

@@ -241,14 +241,14 @@ public:
 	tOptex	m_14c;
 };
 
-// HYPOTHESIS: a string-like class (a std::string inside) with an out-of-line constructor; two of its members take a string and return one.
-class fn_005c95e7_str : public std::string
-{
-public:
-	fn_005c95e7_str();
-	std::string fn_0042d171( const std::string & a1 );
-	std::string fn_0042d1de( const std::string & a1 );
-};
+#include "unsorted/fn_005c95e7_str.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c95e7
 void fn_005c9767_owner::fn_005c95e7(const char * a1)

@@ -1,0 +1,24 @@
+//	c_008cc580.h: the object at 0x008cc580 that reads the settings, shared by the units that call it.
+// Evidence:  calls (original name and file unknown)
+
+#ifndef c_008cc580_h
+#define c_008cc580_h 1
+
+// HYPOTHESIS: the settings object pointed to by 0x008cc580; slot 0x18 reads a flag and slot
+// 0x20 a string (section, key, default, buffer, buffer size), as the uses here suggest.
+class c_008cc580
+{
+public:
+	virtual void fn_vtbl_00();
+	virtual void fn_vtbl_04();
+	virtual void fn_vtbl_08();
+	virtual void fn_vtbl_0C();
+	virtual void fn_vtbl_10();
+	virtual void fn_vtbl_14();
+	virtual char fn_vtbl_18( const char *section, const char *key, int def );
+	virtual void fn_vtbl_1C();
+	virtual void fn_vtbl_20( const char *section, const char *key, const char *def, char *buffer,
+		int size );
+};
+
+#endif	// c_008cc580_h

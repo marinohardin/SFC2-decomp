@@ -4,6 +4,17 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
+#include <string.h>
+
+#include "unsorted/fn_0040233b_Object.h"
+#include "unsorted/fn_0040a5f5_Object.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/tValueBase.h"
+
+class tMetaClientMapQueue;
+extern tMetaClientMapQueue g_008930f8;	// HYPOTHESIS: 0x0040a621 calls 0x0040233b on it
+extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
+int fn_0040f9ea(char *a, char *b);
 
 // HYPOTHESIS: the owner is unknown; it holds an array of strings at +0x66c.
 class fn_0040a941_owner
@@ -26,10 +37,77 @@ public:
 
 
 
+// HYPOTHESIS: a tValue<long> sits at +0xd8 (field_0xf0 is its value), followed by an
+// obfuscated copy at +0xf4.
+// FUNCTION: STARFLEETOP 0x0040a5f5
+void fn_0040a5f5_Object::fn_0040a5f5(int a)
+{
+	*(tValue<long> *)((char *)this + 0xd8) = a;
+	*(long *)((char *)this + 0xf4) = g_0083bb28 + a;
+}
+
+// HYPOTHESIS: the original keeps the first `return false' before the loop; VC6 here moves that
+// block behind the last call. 0x0040a9ca, the string constructor it calls, is left unclaimed.
+// FUNCTION: STARFLEETOP 0x0040a621
+bool fn_0040a621_List::fn_0040a621(const char *name, tShipSpecs *specs)
+{
+	if (!name || !strlen(name))
+		return false;
+	for (tShipSpecs *p = (tShipSpecs *)vfunction3(); p; p = (tShipSpecs *)mGetNextListMember(p))
+	{
+		if (!fn_0040f9ea(p->m_14, (char *)name))
+		{
+			specs->fn_00408bc8((fn_004082c3_Source *)p);
+			return true;
+		}
+	}
+	return ((fn_0040233b_Object *)&g_008930f8)->fn_0040233b(name, (int)specs);
+}
+
+// FUNCTION: STARFLEETOP 0x0040a699
+fn_00402452_Record *fn_0040a621_List::fn_0040a699(int index)
+{
+	if (!index)
+		return (fn_00402452_Record *)vfunction3();
+	tListMember *p = (tListMember *)vfunction3();
+	for (; index > 0; index--)
+		p = mGetNextListMember(p);
+	return (fn_00402452_Record *)p;
+}
+
 // FUNCTION: STARFLEETOP 0x0040a6c3
 void fn_0040a6c3_owner::fn_0040a6c3(int a1)
 {
 	m_10 = a1;
+}
+
+// HYPOTHESIS: the original keeps `count' on the stack and the output pointer in ebx; VC6 here
+// does the reverse.
+// FUNCTION: STARFLEETOP 0x0040a6cd
+int fn_0040a621_List::fn_0040a6cd(int a, int b, char *buffer, int maxCount, int elementSize)
+{
+	int count = 0;
+	int length = 0x20;
+	if (elementSize < 0x20)
+		length = elementSize;
+	for (tShipSpecs *p = (tShipSpecs *)vfunction3(); p && count < maxCount; p = (tShipSpecs *)mGetNextListMember(p))
+	{
+		if (b == p->m_10 && a == p->m_0c)
+		{
+			strncpy(buffer, p->m_14, length);
+			count++;
+			buffer += elementSize;
+		}
+	}
+	return count;
+}
+
+// HYPOTHESIS: the last argument is not used; 0x00406add is given this function's address.
+// FUNCTION: STARFLEETOP 0x0040a8e0
+bool __stdcall fn_0040a8e0(fn_0040a941_owner *owner, const char *name, short index, int unused)
+{
+	owner->fn_0040a941(index, name);
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0040a941

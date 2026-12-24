@@ -3,12 +3,67 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <windows.h>
+#include <algorithm>
 #include <vector>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/tSFCCallback.h"
 
 extern "C" int atexit(void (*func)(void));
+
+extern tOptex g_008fe8d8;
+
+// MATCH-ONLY: the library vector's range erase and clear(), written out for 0x00430c76, 0x00430ccb
+// and 0x00430d0d: the original expanded them, which /O1 leaves as a call for std::vector<void*>.
+struct fn_00430c76_vector : public fn_005717f7_vector
+{
+	__forceinline void** begin() { return m_first; }
+	__forceinline void** end() { return m_last; }
+	__forceinline void _Destroy( void** first, void** last )
+	{
+		for( ; first != last; ++first )
+			m_allocator.destroy( first );
+	}
+	__forceinline void erase( void** first, void** last )
+	{
+		void** s = std::copy( last, end(), first );
+		_Destroy( s, end() );
+		m_last = s;
+	}
+	__forceinline void clear() { erase( begin(), end() ); }
+};
+
+// HYPOTHESIS: not exact: in the erase's copy the original keeps the source in eax and the
+// destination in ecx; here they are swapped, and the dead store that follows moves up one place.
+// FUNCTION: STARFLEETOP 0x00430c76
+void tSFCCallback::fn_00430c76()
+{
+	g_008fe8d8.Enter();
+	for( void** i = field_04.m_first; i != field_04.m_last; ++i )
+	{
+		delete *i;
+	}
+	((fn_00430c76_vector*)&field_04)->clear();
+	g_008fe8d8.Leave();
+}
+
+// HYPOTHESIS: not exact: the same register swap as 0x00430c76.
+// FUNCTION: STARFLEETOP 0x00430ccb
+void tSFCCallback::fn_00430ccb()
+{
+	g_008fe8d8.Enter();
+	((fn_00430c76_vector*)&field_14)->clear();
+	g_008fe8d8.Leave();
+}
+
+// HYPOTHESIS: not exact: the same register swap as 0x00430c76.
+// FUNCTION: STARFLEETOP 0x00430d0d
+void tSFCCallback::fn_00430d0d()
+{
+	g_008fe8d8.Enter();
+	((fn_00430c76_vector*)&field_24)->clear();
+	g_008fe8d8.Leave();
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00430d5b is not defined in a unit yet.
 void fn_00430d5b();
@@ -19,7 +74,6 @@ void fn_00430d4f()
 	atexit(fn_00430d5b);
 }
 
-extern tOptex g_008fe8d8;
 extern bool g_008f5b89;	// HYPOTHESIS: set when a player's node changes; fn_00432470 clears it
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
@@ -98,6 +152,29 @@ void tSFCCallback::vfunction2( int param_1, int param_2 )
 	g_008f5b89 = true;
 }
 
+// MATCH-ONLY: the cast names the pointer vector whose erase the linker kept (0x00603dee).
+// HYPOTHESIS: not exact: the original keeps result in the parameter's stack slot ([ebp+8]); here it
+// gets a slot of its own, which moves the guard and the prologue.
+// FUNCTION: STARFLEETOP 0x00430dea
+int tSFCCallback::fn_00430dea( int* param_1 )
+{
+	int result = 0;
+	*param_1 = 0;
+
+	tOptex::tGuard guard( &g_008fe8d8 );
+
+	if( !((std::vector< void* >*)&field_04)->empty() )
+	{
+		fn_00430d65_entry* entry = (fn_00430d65_entry*)*((std::vector< void* >*)&field_04)->begin();
+		((std::vector< void* >*)&field_04)->erase( ((std::vector< void* >*)&field_04)->begin() );
+		*param_1 = entry->field_04;
+		result = entry->field_00;
+		delete entry;
+	}
+
+	return result;
+}
+
 // The entry type the symbol table names for the folded members of the pointer vectors; the two
 // specializations are defined in unsorted/fn_0053434B.cpp and unsorted/fn_00434289.cpp.
 class fn_00534461_entry;
@@ -105,6 +182,44 @@ template<>
 void std::vector< fn_00534461_entry* >::push_back( fn_00534461_entry* const& _X );
 template<>
 std::vector< fn_00534461_entry* >::iterator std::vector< fn_00534461_entry* >::insert( iterator _P, fn_00534461_entry* const& _X );
+
+// FUNCTION: STARFLEETOP 0x00430e6b
+void tSFCCallback::vfunction3( int param_1, int param_2, int param_3, int param_4 )
+{
+	tOptex::tGuard guard( &g_008fe8d8 );
+
+	switch( param_1 )
+	{
+	case 5100:
+		((std::vector< fn_00534461_entry* >*)&field_14)->push_back( (fn_00534461_entry* const&)param_1 );
+		break;
+	case 5101:
+		((std::vector< fn_00534461_entry* >*)&field_14)->push_back( (fn_00534461_entry* const&)param_1 );
+		break;
+	case 5102:
+		((std::vector< fn_00534461_entry* >*)&field_14)->push_back( (fn_00534461_entry* const&)param_1 );
+		break;
+	case 5103:
+		((std::vector< fn_00534461_entry* >*)&field_14)->push_back( (fn_00534461_entry* const&)param_1 );
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00430ec8
+int tSFCCallback::fn_00430ec8()
+{
+	int result = 0;
+
+	tOptex::tGuard guard( &g_008fe8d8 );
+
+	if( !((std::vector< void* >*)&field_14)->empty() )
+	{
+		result = (int)*((std::vector< void* >*)&field_14)->begin();
+		((std::vector< void* >*)&field_14)->erase( ((std::vector< void* >*)&field_14)->begin() );
+	}
+
+	return result;
+}
 
 // MATCH-ONLY: the casts below name the library vector that the fn_005717f7_vector member stands
 // for. Its elements here are message numbers; the calls go to the folded copies named for
@@ -158,4 +273,20 @@ int tSFCCallback::vfunction4( int param_1 )
 	}
 
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00430fe1
+int tSFCCallback::fn_00430fe1()
+{
+	int result = 0;
+
+	tOptex::tGuard guard( &g_008fe8d8 );
+
+	if( !((std::vector< void* >*)&field_24)->empty() )
+	{
+		result = (int)*((std::vector< void* >*)&field_24)->begin();
+		((std::vector< void* >*)&field_24)->erase( ((std::vector< void* >*)&field_24)->begin() );
+	}
+
+	return result;
 }

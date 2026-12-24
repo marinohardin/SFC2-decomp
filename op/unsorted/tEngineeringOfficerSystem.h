@@ -22,7 +22,7 @@ public:
     // HYPOTHESIS: the symbol table gives 0x0043b86a no class. It lies between this class's
     // functions and tHelmOfficerSystem's, and tVariableBtn::vfunction53 (0x004d52b3) calls it on
     // the officer slot 76 of the ship's systems returns, with the button's system.
-    void fn_0043b86a(tIndividualShipSystem *system);
+    bool fn_0043b86a(tIndividualShipSystem *system);
     // HYPOTHESIS: also given no class; tRepairBtn's 0x004d69ed calls it on the same officer.
     void fn_0043b8c3(tIndividualShipSystem *system);
 
