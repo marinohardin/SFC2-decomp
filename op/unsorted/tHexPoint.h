@@ -21,6 +21,8 @@ public:
 	tHexPoint &operator=(const tHexPoint &other);
 	// HYPOTHESIS: 0x005b69d7, called by 0x00543a20 before it stores a new point.
 	bool operator!=(const tHexPoint &other) const;
+	// HYPOTHESIS: 0x005b8a41 compares a character's point with ( -1, -1 ) through it.
+	bool fn_005b69e9(const tHexPoint &other) const;
 	// HYPOTHESIS: sets the two coordinates (tMetaMapHex's StreamIn, old version).
 	void fn_005b6b62(int x, int y);
 	// HYPOTHESIS: a member taking two arguments, both passed as 0 by 0x00543445,

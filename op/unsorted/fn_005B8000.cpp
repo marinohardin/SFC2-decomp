@@ -122,6 +122,57 @@ bool fn_005b76c9_class::fn_005b8060( tDataFactory* data )
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x005b8351
+bool fn_005b76c9_class::fn_005b8351( tDataFactory* data )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::string value;
+	char digits[10];
+	int found;
+	int i;
+
+	tGFSection* section = data->FindSection( "Classes" );
+
+	tGFSection* bases = section->FindSection( "Bases" );
+	i = 0;
+	do
+	{
+		_itoa( i, digits, 10 );
+		found = bases->GetEntry( digits, &value, NULL );
+		if( found )
+		{
+			if( fn_0040503b( value, "(none)" ) )
+			{
+				m_98[i] = 0;
+			}
+			else if( fn_0040503b( value, "Starbase" ) )
+			{
+				m_98[i] = 1;
+			}
+			else if( fn_0040503b( value, "Battle Station" ) )
+			{
+				m_98[i] = 2;
+			}
+			else if( fn_0040503b( value, "Base Station" ) )
+			{
+				m_98[i] = 4;
+			}
+			else if( fn_0040503b( value, "Weapons Platform" ) )
+			{
+				m_98[i] = 8;
+			}
+			else if( fn_0040503b( value, "Listening Post" ) )
+			{
+				m_98[i] = 0x10;
+			}
+		}
+		i++;
+	} while( found );
+
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x005b89d8
 void fn_005b76c9_class::fn_005b89d8( nDatabase::tID id, int32 x, int32 y )
 {
@@ -129,4 +180,37 @@ void fn_005b76c9_class::fn_005b89d8( nDatabase::tID id, int32 x, int32 y )
 
 	fn_005bbd62_value& value = m_ac.fn_005bbd62( id );
 	value.m_10.fn_005b6b62( x, y );
+}
+
+#include "Meta/Servers/Map/MapCtlrS.h"
+#include "unsorted/tServCharacter.h"
+
+// HYPOTHESIS: the casts: this object is the tMapCtlrS that 0x005b8e01 is claimed on (same optex at
+// +0x18), and the character is the tServCharacter that 0x0054340c is claimed on.
+// FUNCTION: STARFLEETOP 0x005b8a41
+void fn_005b76c9_class::fn_005b8a41( fn_005430ad_owner& character, bool param_2 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	nDatabase::tID id = character.GetID();
+	fn_005bbd62_value& value = m_ac.fn_005bbd62( id );
+	value.m_00 = id;
+	value.m_24 = 0;
+	value.m_28 = 2;
+
+	if( ( (const tServCharacter&)character ).fn_0054340c() )
+	{
+		if( !( param_2 || character.fn_005434b1().fn_005b69e9( tHexPoint( -1, -1 ) ) ) )
+		{
+			( (tMapCtlrS*)this )->fn_005b8e01( character );
+		}
+		else
+		{
+			tHexPoint point = fn_005b8bb0( character.fn_005434a3() );
+			character.fn_00543a20( point );
+			character.fn_00543b40( point );
+		}
+	}
+
+	value.m_10 = character.fn_005434b1();
 }

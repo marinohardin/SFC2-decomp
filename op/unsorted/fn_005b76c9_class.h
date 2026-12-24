@@ -15,6 +15,7 @@
 #include "unsorted/tMetaMapHex.h"
 
 class tDataFactory;
+class fn_005430ad_owner;
 
 // HYPOTHESIS: a reference-counted object with its tRefCount at +0xc; what comes before is unknown.
 class fn_005b76c9_base
@@ -51,11 +52,14 @@ public:
 	virtual void vfunction1( int32 a, int32 b, void* c, int32 d );
 };
 
-// HYPOTHESIS: what 0x005bbd62 returns; only the hex point at +0x10 is known.
+// HYPOTHESIS: what 0x005bbd62 returns; 0x005b8a41 writes these four members, the first from a
+// character's identifier. What the two numbers mean is not known.
 struct fn_005bbd62_value
 {
-	char		pad00[0x10];
+	nDatabase::tID	m_00;
 	tHexPoint	m_10;
+	int32		m_24;
+	int32		m_28;
 };
 
 class fn_005bbd62_owner
@@ -79,9 +83,12 @@ public:
 	bool fn_005b7ada( tDataFactory* data );
 	bool fn_005b7c89( tDataFactory* data );
 	bool fn_005b8060( tDataFactory* data );
-	void fn_005b8351( tDataFactory* data );
+	bool fn_005b8351( tDataFactory* data );
 	void fn_005b8538( tDataFactory* data );
 	void fn_005b89d8( nDatabase::tID id, int32 x, int32 y );
+	void fn_005b8a41( fn_005430ad_owner& character, bool param_2 );
+	// HYPOTHESIS: takes the number 0x005434a3 returns and gives back a point by value.
+	tHexPoint fn_005b8bb0( int param_1 );
 
 	char				pad00[0x18];
 	tOptex				m_18;
@@ -97,7 +104,8 @@ public:
 	std::vector< int32 >	m_78;
 	// HYPOTHESIS: a flag for each entry of the map file's "Planets" section (0x005b8060).
 	std::vector< int32 >	m_88;
-	char				pad98[0x10];
+	// HYPOTHESIS: a flag for each entry of the map file's "Bases" section (0x005b8351).
+	std::vector< int32 >	m_98;
 	fn_005b76c9_source*	m_a8;
 	fn_005bbd62_owner	m_ac;
 	char				pad_ac[0x5ec - 0xad];
