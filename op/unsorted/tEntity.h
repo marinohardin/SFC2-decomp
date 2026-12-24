@@ -163,6 +163,11 @@ public:
 	// of 0x004249c0, 0x00417d3f on the colliding entity with its swept position.
 	void fn_00413112(const tPoint3 &aPoint);
 	void fn_00417d3f(const tPoint3 &aPoint);
+#ifdef TENTITY_TRAIT_LIST
+	// MATCH-ONLY: declared for unsorted/fn_00410000.cpp alone: one more member seen by every unit
+	// changes VC6's code for tDroneRack::vfunction23 (0x004dae0e).
+	bool fn_00410339(class tETrait *aTrait);	// adds the trait to the list at +0x10
+#endif
 };
 
 class tObject_00429103;

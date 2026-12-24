@@ -81,6 +81,28 @@ fn_00428771_Holder::fn_00428771_Holder( int a )
 	}
 }
 
+// HYPOTHESIS: a constructor of a class that nothing names, and the types of what it stores.
+struct fn_00428791_Holder : public fn_00428771_Holder
+{
+	int m_24;
+	int m_28;
+	int m_2c;
+	int m_30;
+	int m_34;
+	fn_00428791_Holder( int a, int b, int c, int d, int e );
+};
+
+// FUNCTION: STARFLEETOP 0x00428791
+fn_00428791_Holder::fn_00428791_Holder( int a, int b, int c, int d, int e )
+	: fn_00428771_Holder( 0 )
+{
+	m_24 = a;
+	m_28 = b;
+	m_2c = c;
+	m_30 = d;
+	m_34 = e;
+}
+
 // HYPOTHESIS: the callee at 0x004d6ec7 is a member's constructor; nothing names either class.
 // It is the one tBaseWeapon holds at +0x148.
 #include "unsorted/fn_004e2895_field148_type.h"
