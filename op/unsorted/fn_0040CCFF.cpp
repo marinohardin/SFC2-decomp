@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <math.h>
+
 extern "C" int CPU_Identify(char* vendor, int* a, int* b, int* c, char* name);
 
 void fn_0040ccff();
@@ -11,6 +13,33 @@ void fn_0040cda1();
 
 // HYPOTHESIS: a pointer to one of two routines, chosen by a feature bit.
 extern void (*g_008ac574)();
+// HYPOTHESIS: a square root table over the top 14 mantissa bits, one half for each parity of the
+// exponent.
+extern int g_008ac578[0x8000];
+
+// HYPOTHESIS: the float's bits are reached through a volatile pointer (the zero stores stay) and
+// the low-bit mask is a local (the two masks stay apart).
+// FUNCTION: STARFLEETOP 0x0040ccff
+void fn_0040ccff()
+{
+	int i;
+	float f;
+	volatile int* bits = (volatile int*)&f;
+	int mask = 0xfffffe00;
+
+	for (i = 0; i < 0x4000; i++)
+	{
+		*bits = 0;
+		*bits = (i << 9) | (0x7f << 23);
+		f = (float)sqrt(f);
+		g_008ac578[i] = *bits & 0x7fffff & mask;
+
+		*bits = 0;
+		*bits = (i << 9) | (0x80 << 23);
+		f = (float)sqrt(f);
+		g_008ac578[i + 0x4000] = *bits & 0x7fffff & mask;
+	}
+}
 
 // HYPOTHESIS: the parameter types of CPU_Identify and what its outputs hold.
 // FUNCTION: STARFLEETOP 0x0040cdb8

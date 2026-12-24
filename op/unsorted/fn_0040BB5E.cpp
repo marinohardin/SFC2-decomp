@@ -53,6 +53,41 @@ void fn_0040bb8f_Rec::fn_0040bb8f(tStream_Base* stream)
     stream->mByteInput(&m_0c, 4);
 }
 
+// HYPOTHESIS: a record of three 4-byte, two 2-byte and six 4-byte values read one by one from a
+// stream; class unknown.
+class fn_0040bc01_Rec
+{
+public:
+    void fn_0040bc01(tStream_Base* stream);
+    int m_00;
+    int m_04;
+    int m_08;
+    short m_0c;
+    short m_0e;
+    int m_10;
+    int m_14;
+    int m_18;
+    int m_1c;
+    int m_20;
+    int m_24;
+};
+
+// FUNCTION: STARFLEETOP 0x0040bc01
+void fn_0040bc01_Rec::fn_0040bc01(tStream_Base* stream)
+{
+    stream->mByteInput(&m_00, 4);
+    stream->mByteInput(&m_04, 4);
+    stream->mByteInput(&m_08, 4);
+    stream->mByteInput(&m_0c, 2);
+    stream->mByteInput(&m_0e, 2);
+    stream->mByteInput(&m_10, 4);
+    stream->mByteInput(&m_14, 4);
+    stream->mByteInput(&m_18, 4);
+    stream->mByteInput(&m_1c, 4);
+    stream->mByteInput(&m_20, 4);
+    stream->mByteInput(&m_24, 4);
+}
+
 // HYPOTHESIS: a record of four bytes read one by one from a stream; class unknown.
 class fn_0040bc96_Rec
 {

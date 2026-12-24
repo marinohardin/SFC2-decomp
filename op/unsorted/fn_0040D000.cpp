@@ -6,6 +6,7 @@
 #include <stdio.h>
 
 #include "unsorted/sfcstreams.h"
+#include "unsorted/tMinMaxInt.h"
 #include "unsorted/tValueBase.h"
 
 // HYPOTHESIS: parameter names and the int types, from the caller's declaration in
@@ -26,6 +27,8 @@ void fn_0040dac7(int* src, tSFCStream& buf);
 tSFCStream& fn_0040d2d7(tSFCStream& stream, tMinMaxFloat& value);
 void fn_0040d3ab(tMinMaxFloat& value, tSFCStream& stream);
 void fn_0040d3ee(tMinMaxFloat& value, tSFCStream& stream);
+void fn_007364c0(char* dst, const char* src);
+void fn_007364d0(char* dst, const char* src);
 
 // HYPOTHESIS: parameter names and that the stream and the value are passed as references.
 // FUNCTION: STARFLEETOP 0x0040d0b2
@@ -76,6 +79,27 @@ void fn_0040d208(const char* name, tMinMaxFloat* value, int param_1)
 	sprintf(text, "%s = min=%ld max=%ld val=%ld", name, *(long*)&value->m20,
 		*(long*)&value->m1c, *(long*)&value->m18);
 	((tSFCStream*)param_1)->fn_0040e744(text);
+}
+
+// HYPOTHESIS: the object is a tMinMaxInt, as the members tSensorGroupSystem passes to
+// fn_0040d11a are; the parameter keeps the type the callers' declarations give it.
+// FUNCTION: STARFLEETOP 0x0040d24d
+void fn_0040d24d(const char* name, tMinMaxFloat* value, int param_1)
+{
+	char text[256];
+	char format[256];
+	long max;
+	long min;
+	long val;
+
+	((tSFCStream*)param_1)->fn_0040d841();
+	fn_007364c0(format, name);
+	fn_007364d0(format, " = min=%ld max=%ld val=%ld");
+	((tSFCStream*)param_1)->fn_0040e70f(text);
+	sscanf(text, format, &min, &max, &val);
+	((tMinMaxInt*)value)->vfunction4(min);
+	((tMinMaxInt*)value)->vfunction3(max);
+	((tMinMaxInt*)value)->vfunction2(val);
 }
 
 // HYPOTHESIS: parameter names and that the stream and the value are passed as references.
