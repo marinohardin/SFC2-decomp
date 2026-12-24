@@ -11,6 +11,26 @@ tSupplyDockInfo::~tSupplyDockInfo()
 {
 }
 
+#include "unsorted/tGetNearestBaseResponse.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+
+// FUNCTION: STARFLEETOP 0x00558d9f
+void nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::fn_00558d9f( nDataStore::tOutput& output ) const
+{
+	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+	output << m_10;
+}
+
+// FUNCTION: STARFLEETOP 0x00558dbe
+void nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::fn_00558dbe( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	input >> m_10;
+}
+
 #include "unsorted/c_00546027.h"
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 #include "unsorted/tServerWatchdog.h"

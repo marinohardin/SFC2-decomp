@@ -11,6 +11,7 @@
 #include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMoveResponse.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tGetEmpireInfo.h"
+#include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tUpdateFleetIcons.h"
 // The class is in unsorted/nAsyncClientMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
 
@@ -101,6 +102,14 @@ void tMetaClientMapPanel::fn_005e55be( nAsyncClientMapProcedures::tMoveResponse*
 {
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tMoveResponse( reinterpret_cast<fn_005e5bd7_class*>( this ) );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e5686
+void tMetaClientMapPanel::fn_005e5686( nAsyncClientMapProcedures::tUpdateFleetIcons** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tUpdateFleetIcons( this );
 }
 
 // HYPOTHESIS: a member of the panel, as 0x005e5430.
