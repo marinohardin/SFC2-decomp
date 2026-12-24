@@ -20,8 +20,8 @@ public:
 	tOptex	field_04;
 };
 
-// The out-of-line copy of this destructor, emitted by unsorted/fn_005C7000.cpp.
-// FUNCTION: STARFLEETOP 0x005c753e
+// Unclaimed: 0x005c753e is the out-of-line copy of this destructor and unsorted/fn_005C7000.cpp emits
+// it exactly, but unsorted/tClockRelayS.cpp emits a copy that is 4 bytes longer.
 inline fn_005c75f8_Object::~fn_005c75f8_Object()
 {
 	fn_005c75f8();
