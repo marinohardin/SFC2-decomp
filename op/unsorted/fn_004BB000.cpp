@@ -84,7 +84,7 @@ void fn_004bbbc6()
 	tEntity *player = g_008e1060.mGetPlayersControledEntity();
 	if (player)
 	{
-		int id = player->vfunction12();
+		tID id = player->vfunction12();
 		tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(id);
 		if (ship)
 		{
@@ -92,7 +92,7 @@ void fn_004bbbc6()
 			std::vector<int> *ships = gObject_0090be60->fn_00426f1a(player->fTeam);
 			for (std::vector<int>::iterator it = ships->begin(); it != ships->end(); it++)
 			{
-				int other = *it;
+				tID other = *it;
 				tEntityShip *member = (tEntityShip *)g_008e1060.fn_0042496f(other);
 				if (member)
 				{
@@ -104,12 +104,15 @@ void fn_004bbbc6()
 					}
 				}
 			}
-			if (found)
+			// HYPOTHESIS: ship is tested again here; without it the compiler drops the flag.
+			if (ship && found)
 			{
 				if (ship->vfunction12() == -1)
 					ship->vfunction13(player->fID);
 				((tObject_0042496f *)ship)->fn_004168ff(ship->vfunction12());
-				g_008e1060.mMarkIDasControledByPlayer(id);
+				// MATCH-ONLY: the local pointer; it gives the registers of the original up to this call.
+				tEntityMgr *mgr = &g_008e1060;
+				mgr->mMarkIDasControledByPlayer(id);
 				((tPhysicalEntity *)player)->fn_004102d9(0x20000, id, 0, 0, 0);
 			}
 		}
