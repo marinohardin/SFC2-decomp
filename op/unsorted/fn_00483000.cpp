@@ -158,6 +158,9 @@ void fn_0048340c_use( std::vector< tPlayingTeamInfo >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
+// Defined at the end of this unit (0x00483c15).
+template<> std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type & _V );
+
 // The library's tree insert (<xtree>) for the map above.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00483463
@@ -277,4 +280,79 @@ void fn_00483784_use( std::vector< tPlayingTeamInfo >* v, const tPlayingTeamInfo
 {
 	void (std::vector< tPlayingTeamInfo >::*insert)( tPlayingTeamInfo*, unsigned int, const tPlayingTeamInfo& ) = &std::vector< tPlayingTeamInfo >::insert;
 	(v->*insert)( v->end(), 1, value );
+}
+
+// The library's tree _Insert (<xtree>) for that map.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00483c15
+template<> std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type & _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	_Consval( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
 }

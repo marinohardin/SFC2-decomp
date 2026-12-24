@@ -14,6 +14,8 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tScrollText_Base.h"
+#include "unsorted/tNetMsg_kAdjustSpeed.h"
+#include "unsorted/tNetControl.h"
 
 extern tEntityMgr g_008e1060;
 extern tScrollText_Base* g_0096908c;
@@ -353,4 +355,51 @@ int tShipSystemsExt::vfunction142()
             total += system->vfunction56();
     }
     return total;
+}
+
+// HYPOTHESIS: as tShipSystemsFighter::fn_004447ce (unsorted/fn_00444000.cpp): the current speed
+// (m78c) and the wanted one (m7b0) are capped to param_1, and the current speed moves toward the
+// wanted one by at most 1 for each 100000 clock units since m6c0.
+// FUNCTION: STARFLEETOP 0x0044acb5
+float tShipSystemsExt::fn_0044acb5( float param_1, float param_2 )
+{
+    float speed = m78c.m18;
+    float wanted = m7b0.m18;
+    if( param_1 < speed )
+        speed = param_1;
+    if( param_1 < wanted )
+    {
+        wanted = param_1;
+        tNetMsg_kAdjustSpeed msg;
+        msg.field_0x4 = param_1 / ((tPhysicalEntity*)m6ac)->vfunction55();
+        gNetControl.mQueueMsg( &msg, tNetMsg::kAdjustSpeedAbs, ((tPhysicalEntity*)m6ac)->fID, 250.0 );
+    }
+    if( wanted != speed )
+    {
+        double now = g_00c7c148;
+        double last = m6c0;
+        while( now > last + 100000.0 )
+        {
+            float change = wanted - speed;
+            if( change < 0.0f )
+            {
+                if( change > -1.0 )
+                    speed += change;
+                else
+                    speed -= 1.0f;
+            }
+            else
+            {
+                if( change < 1.0 )
+                    speed += change;
+                else
+                    speed += 1.0f;
+            }
+            last = g_00c7c148;
+            m6c0 = last;
+            now -= 100000.0;
+        }
+    }
+    m78c.vfunction3( speed );
+    return param_1 - speed;
 }

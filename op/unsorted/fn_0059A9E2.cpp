@@ -5,6 +5,13 @@
 
 #include "unsorted/fn_0059af50_owner.h"
 
+// FUNCTION: STARFLEETOP 0x0059aeec
+void fn_0059af50_owner::fn_0059aeec( nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate( this );
+}
+
 // FUNCTION: STARFLEETOP 0x0059af50
 void fn_0059af50_owner::fn_0059af50( nAsyncCharacterProcedures::tAwardMedal** out )
 {

@@ -8,21 +8,21 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "Switch/Switch.h"
 
-namespace nAsyncCharacterProcedures { class tGetLoggedOnAICharactersAnyForUpdate; }
+#include "unsorted/nAsyncCharacterProcedures__tGetLoggedOnAICharactersAnyForUpdate.h"
 
-// HYPOTHESIS: the callback belongs to tGetLoggedOnAICharactersAnyForUpdate (RTTI name): it
-// follows that class's destructor, as 0x005954b7 follows tGetCharacters. Defined by its
-// qualified name: other namespaces declare a class of the same name.
-class nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate : public nSwitch::tAsyncProcedure
-	{
-	public:
-		void fn_0059661f( const nDataStore::tBuffer* pBuffer );
 
-	protected:
-		// HYPOTHESIS: a tGetAllLoggedOnAICharactersForUpdate, from the response the callback
-		// reads; that class declares no stream functions yet, so no member of it can be.
-		int8u field_44[4];
-	};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0059661f
 void nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate::fn_0059661f( const nDataStore::tBuffer* pBuffer )
