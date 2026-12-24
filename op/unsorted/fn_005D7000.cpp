@@ -5,21 +5,21 @@
 
 #include <algorithm>
 
-// HYPOTHESIS: a 0x18c-byte element; its copy constructor is the one the symbol table has at
-// 0x004614d3, a body its class shares, and the class is not identified.
-class fn_005d70c1_element
-{
-public:
-	fn_005d70c1_element( const fn_005d70c1_element& other );
-	// HYPOTHESIS: a destructor, as the original records the by-value argument's address.
-	~fn_005d70c1_element();
+#include "unsorted/fn_005d70c1_element.h"
 
-	char field_0[ 0x18c ];
-};
 
-// HYPOTHESIS: the library's sort with a predicate (<algorithm>), the predicate taken to be a
-// function pointer; the helpers are 0x005d72db, 0x005d7159 and 0x005d7268.
-typedef bool (*fn_005d70c1_predicate)( const fn_005d70c1_element&, const fn_005d70c1_element& );
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace std
 {
