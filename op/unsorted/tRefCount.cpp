@@ -5,7 +5,8 @@
 
 #include "Common/SmartPtr.h"
 
-// FUNCTION: STARFLEETOP 0x00702d60
+// Unclaimed: the deleting destructor 0x00702d60 calls 0x00702d80, which the library matches name
+// as another class's destructor; claimed again once that name is corrected.
 // FUNCTION: STARFLEETOP 0x00702d80
 tRefCount::~tRefCount()
 {
