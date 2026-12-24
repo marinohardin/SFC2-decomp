@@ -33,16 +33,13 @@ inline tOptex::~tOptex()
 	}
 }
 
-// The body lacks one call until nSwitch::tSwitch::fn_00713fb0 is declared in Switch.h.
 // FUNCTION: STARFLEETOP 0x0071c8a0
 // FUNCTION: STARFLEETOP 0x0071c8c0
 nSwitch::tDataHandler::~tDataHandler()
 {
-	bool value = f_58;
-	if( value )
+	if( f_58 )
 	{
-		// HYPOTHESIS: the original unregisters the handler here, nSwitch::tSwitch::fn_00713b20()
-		// ->fn_00713fb0( this ); the call is missing (see the HEADER REQUEST).
+		tSwitch::fn_00713b20()->fn_00713fb0( this );
 	}
 	delete f_78;
 	if( f_b0 != NULL )
@@ -71,14 +68,14 @@ void nSwitch::tDataHandler::fn_slot6( int32u arg )
 	else
 	{
 		// HYPOTHESIS: the stream and the helper that prints the address are not recovered.
-		fn_00716040( nLog::info, f_7c ) << " received packet " << *(int32*)( arg + 0x50 ) << " while waiting to be deleted" << nLog::report;
+		fn_00716040( nLog::info, (int32u*)&f_7c ) << " received packet " << *(int32*)( arg + 0x50 ) << " while waiting to be deleted" << nLog::report;
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x0071d090
 void nSwitch::tDataHandler::fn_0071d090( int32u arg )
 {
-	((fn_00715500_Object*)f_7c)->fn_00715500( arg );
+	((fn_00715500_Object*)&f_7c)->fn_00715500( arg );
 }
 
 // HYPOTHESIS: sets the interlocked flag at +0x58, then replaces the smart pointer at +0xac.

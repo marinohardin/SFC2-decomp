@@ -18,6 +18,7 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/Thread.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 
 // 0xb4 bytes, as the constructor fills them and tObjectDirectory puts its tRefCount base at +0xb4.
 namespace nSwitch { class tDataHandler
@@ -76,9 +77,9 @@ namespace nSwitch { class tDataHandler
 		// +0x78: a tMemberCallback<tDataHandler,long>, allocated 0xc bytes at the constructor
 		// with the handler and the member at 0x0071d220.
 		tMemberCallback<tDataHandler,long>	*f_78;
-		// +0x7c: 0x30 bytes built by the routine at 0x00714da0; slot 8 returns their address.
-		// The words are not recovered; the object starts with a tStreamable.
-		int32u						f_7c[12];
+		// +0x7c: built by the constructor at 0x00714da0 and destroyed by 0x00715750; slot 8 returns
+		// its address.
+		tUniqueName					f_7c;
 		// +0xac: the smart pointer slots 7 and 9 return; named by an assertion's text (0x005df230).
 		tSmartPtr<tAddress>			fMyAddress;
 		// +0xb0: the argument slot 0 stores; the constructor clears it.

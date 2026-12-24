@@ -20,7 +20,7 @@ void nSwitch::tDataHandler::fn_0071d220( tRefCount* packet )
 	}
 	else
 	{
-		fn_00716040( nLog::info, f_7c ) << " skipped handling packet " << *(long*)( (char*)packet + 0x50 ) << " while waiting to be deleted" << nLog::report;
+		fn_00716040( nLog::info, (int32u*)&f_7c ) << " skipped handling packet " << *(long*)( (char*)packet + 0x50 ) << " while waiting to be deleted" << nLog::report;
 	}
 	packet->Release();
 	fn_slot2();

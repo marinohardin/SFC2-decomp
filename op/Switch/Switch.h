@@ -13,6 +13,7 @@ namespace nSwitch
 {
 
 	class tUniqueName;
+	class tDataHandler;
 
 	// Name from the exe's RTTI (.?AVtSwitch@nSwitch@@).
 	// HYPOTHESIS: fn_00713b20 returns the switch (its assertion reads fSwitch); fn_00714020
@@ -26,6 +27,8 @@ namespace nSwitch
 		void* scalar_deleting_destructor(unsigned char flags);
 
 		static tSwitch* fn_00713b20();
+		// HYPOTHESIS: takes the handler out of the switch; ~tDataHandler passes itself.
+		void fn_00713fb0( tDataHandler* handler );
 		// HYPOTHESIS: returns the address of the handler with this name; 0x005d2bdc and the
 		// functions after it pass a name made from a relay's typeid and keep the result.
 		tSmartPtr<tAddress> fn_00713fd0( const tUniqueName& name );
