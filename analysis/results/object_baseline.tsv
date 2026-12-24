@@ -11,13 +11,9 @@
 #         to its bytes: claim it as a real attempt, or remove it, then delete the row.
 kind	unit	symbol
 copy	-	??0?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAE@PBDH@Z
-copy	-	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
-copy	-	??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N1@Z
 copy	-	??0?$fpos@H@std@@QAE@J@Z
 copy	-	??0tCookie@@QAE@ABV0@@Z
 copy	-	??0tPath@@QAE@ABV0@@Z
-copy	-	??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ
-copy	-	??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UAE@XZ
 copy	-	??1?$tAccessPointer@$$CBV?$vector@HV?$allocator@H@std@@@std@@V?$tSingleAccessWrapper@V?$vector@HV?$allocator@H@std@@@std@@@@@@QAE@XZ
 copy	-	??1?$tAccessPointer@V?$vector@HV?$allocator@H@std@@@std@@V?$tSingleAccessWrapper@V?$vector@HV?$allocator@H@std@@@std@@@@@@QAE@XZ
 copy	-	??1?$tAccessPointer@VtObject_005391b0@@V?$tSingleAccessWrapper@VtObject_005391b0@@@@@@QAE@XZ
@@ -29,10 +25,7 @@ copy	-	??1?$tQuery@VtNewsStory@@@nDatabase@@UAE@XZ
 copy	-	??1?$tQuery@VtNotify@@@nDatabase@@UAE@XZ
 copy	-	??1?$tQuery@VtServCharacter@@@nDatabase@@UAE@XZ
 copy	-	??1?$tQuery@VtShip@@@nDatabase@@UAE@XZ
-copy	-	??1?$tSingleAccessWrapper@V?$vector@HV?$allocator@H@std@@@std@@@@QAE@XZ
-copy	-	??1?$tSingleAccessWrapper@VtObject_005391b0@@@@QAE@XZ
 copy	-	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
-copy	-	??1tCastItem@@UAE@XZ
 copy	-	??1tGLPixFmt@@UAE@XZ
 copy	-	??1tGuard@tOptex@@QAE@XZ
 copy	-	??1tOptex@@QAE@XZ
@@ -42,8 +35,6 @@ copy	-	?Enter@tOptex@@QAEXXZ
 copy	-	?Leave@tOptex@@QAEXXZ
 copy	-	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
 copy	-	?TryEnter@tOptex@@QAE_NXZ
-copy	-	?_Construct@std@@YAXPAVtShip@@ABV2@@Z
-copy	-	?_Construct@std@@YAXPAVtShipCache@tServCharacter@@ABV23@@Z
 copy	-	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 copy	-	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 copy	-	?_Lbound@?$_Tree@JU?$pair@$$CBJJ@std@@U_Kfn@?$map@JJU?$less@J@std@@V?$allocator@J@2@@2@U?$less@J@2@V?$allocator@J@2@@std@@IBEPAU_Node@12@ABJ@Z
@@ -52,7 +43,6 @@ copy	-	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEA
 copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 copy	-	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
-copy	-	?find_if@std@@YAPAUfn_005ea9ce_elem@@PAU2@0Vfn_005ea9ce_pred@@@Z
 path	Common/Database/FileDatabaseMgr.cpp	?StreamIn@tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEXAAVtInput@nDataStore@@@Z
 unclaimed	Common/CommandLineArgs.cpp	??1tCommandLineArgs@@EAE@XZ
 unclaimed	Common/DataStore/Streamable.cpp	??1tCRCFailed@tStreamable@nDataStore@@UAE@XZ
@@ -61,3 +51,9 @@ unclaimed	Common/Log/LogStream.cpp	??1tLogStream@nLog@@UAE@XZ
 unclaimed	Common/Log/LogStream.cpp	??1tStreamBuf@tLogStream@nLog@@UAE@XZ
 copy	-	??_GtSoundTimerResponse@@UAEPAXI@Z
 copy	-	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+copy	-	??1tVisObject@@UAE@XZ
+copy	-	??_G?$tCallback@J@@UAEPAXI@Z
+copy	-	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+copy	-	??_GtID@nDatabase@@UAEPAXI@Z
+copy	-	??_GtVisObject@@UAEPAXI@Z
+copy	-	?CommonConstructor@tOptex@@IAEXW4eUse@tThreadState@@K_NPBX@Z

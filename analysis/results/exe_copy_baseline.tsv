@@ -15,7 +15,7 @@
 # The eleven basic_string destructor rows (0x005f762d), approved 2026-12-23: the exe holds two bodies of it, the
 # 8-byte /O1 one claimed and the 64-byte library one at 0x006f96b0; each /O2 copy is identical to the latter.
 # The 36 rows from Common/Database/DatabaseObject.cpp's CommonConstructor to the end, approved 2026-12-24: 28 copies
-# (tOptex, basic_string, tCallback<long>, tInterlockedScalar<bool>, nDatabase::tID, tGLPixFmt, tObject) are identical,
+# (tOptex, basic_string, tCallback<long>, tInterlockedScalar<bool>, nDatabase::tID, tGLPixFmt) are identical,
 # relocations included, to the SDK library's. The eight tVisObject destructor copies (0x004c00d1, 0x004c00b5) are in no
 # library; they are the same /O2 form, and ~tTableBox (0x00687690) and ~tGenericBitmap (0x006877d0) expand it.
 unit	symbol
