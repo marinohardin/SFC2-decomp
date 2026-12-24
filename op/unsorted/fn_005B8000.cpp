@@ -38,6 +38,90 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+#include <stdlib.h>
+#include "unsorted/tDataFactory.h"
+
+char fn_0040503b( const std::string& param_1, char* param_2 );
+
+// FUNCTION: STARFLEETOP 0x005b8060
+bool fn_005b76c9_class::fn_005b8060( tDataFactory* data )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	std::string value;
+	char digits[10];
+	int found;
+	int i;
+
+	tGFSection* section = data->FindSection( "Classes" );
+
+	tGFSection* planets = section->FindSection( "Planets" );
+	i = 0;
+	do
+	{
+		_itoa( i, digits, 10 );
+		found = planets->GetEntry( digits, &value, NULL );
+		if( found )
+		{
+			if( fn_0040503b( value, "(none)" ) )
+			{
+				m_88[i] = 0;
+			}
+			else if( fn_0040503b( value, "Homeworld 1" ) )
+			{
+				m_88[i] = 1;
+			}
+			else if( fn_0040503b( value, "Homeworld 2" ) )
+			{
+				m_88[i] = 2;
+			}
+			else if( fn_0040503b( value, "Homeworld 3" ) )
+			{
+				m_88[i] = 4;
+			}
+			else if( fn_0040503b( value, "Core World 1" ) )
+			{
+				m_88[i] = 8;
+			}
+			else if( fn_0040503b( value, "Core World 2" ) )
+			{
+				m_88[i] = 0x10;
+			}
+			else if( fn_0040503b( value, "Core World 3" ) )
+			{
+				m_88[i] = 0x20;
+			}
+			else if( fn_0040503b( value, "Colony 1" ) )
+			{
+				m_88[i] = 0x40;
+			}
+			else if( fn_0040503b( value, "Colony 2" ) )
+			{
+				m_88[i] = 0x80;
+			}
+			else if( fn_0040503b( value, "Colony 3" ) )
+			{
+				m_88[i] = 0x100;
+			}
+			else if( fn_0040503b( value, "Asteroid Base 1" ) )
+			{
+				m_88[i] = 0x200;
+			}
+			else if( fn_0040503b( value, "Asteroid Base 2" ) )
+			{
+				m_88[i] = 0x400;
+			}
+			else if( fn_0040503b( value, "Asteroid Base 3" ) )
+			{
+				m_88[i] = 0x800;
+			}
+		}
+		i++;
+	} while( found );
+
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x005b89d8
 void fn_005b76c9_class::fn_005b89d8( nDatabase::tID id, int32 x, int32 y )
 {

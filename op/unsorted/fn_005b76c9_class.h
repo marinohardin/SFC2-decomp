@@ -78,7 +78,7 @@ public:
 	bool fn_005b7a22( tDataFactory* data );
 	bool fn_005b7ada( tDataFactory* data );
 	bool fn_005b7c89( tDataFactory* data );
-	void fn_005b8060( tDataFactory* data );
+	bool fn_005b8060( tDataFactory* data );
 	void fn_005b8351( tDataFactory* data );
 	void fn_005b8538( tDataFactory* data );
 	void fn_005b89d8( nDatabase::tID id, int32 x, int32 y );
@@ -95,7 +95,9 @@ public:
 	std::vector< int32 >	m_68;
 	// HYPOTHESIS: a flag for each entry of the map file's "Terrain" section (0x005b7c89).
 	std::vector< int32 >	m_78;
-	char				pad88[0x20];
+	// HYPOTHESIS: a flag for each entry of the map file's "Planets" section (0x005b8060).
+	std::vector< int32 >	m_88;
+	char				pad98[0x10];
 	fn_005b76c9_source*	m_a8;
 	fn_005bbd62_owner	m_ac;
 	char				pad_ac[0x5ec - 0xad];
