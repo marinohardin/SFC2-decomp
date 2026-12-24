@@ -86,6 +86,8 @@ public:
 	// or from a plain string; no caller is known.
 	void fn_004729e5( char *spec, long index );
 	void fn_00472a28( const char *name );
+	// HYPOTHESIS: adds up a player's ships' costs and the table at +0xd94; no caller is known.
+	int fn_00472a94( int param_1 );
 	void fn_00470e13();
 	void fn_004716c1();
 	void fn_004718a2();
