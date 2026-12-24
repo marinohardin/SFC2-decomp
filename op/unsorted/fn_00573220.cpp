@@ -6,6 +6,10 @@
 #include "unsorted/tNewsStory.h"
 #include <vector>
 
+// MATCH-ONLY: defined in unsorted/fn_00460000.cpp (0x0046090a); declared so that this unit does not
+// emit the library's own copy, which differs.
+template<> std::vector<std::string>& std::vector<std::string>::operator=( const std::vector<std::string>& _X );
+
 // The library's vector destructor for news stories (0x80-byte elements destroyed through their
 // virtual destructor); the news procedures fill such vectors.
 // FUNCTION: STARFLEETOP 0x005735f4
