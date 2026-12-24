@@ -17,6 +17,7 @@ extern tHKEntry *g_00925540;
 class tHKEntry : public tSFCStatic
 {
 public:
+	tHKEntry() : field_bc( false ) {}	// inline in 0x004cce31
 	virtual ~tHKEntry();
 	// 0x004cccba: the notification of the tVisNotifiee part (this at +0x70): on 2 it clears the
 	// text; on 1 and 3 it sets the text from slot 43 and, when field_bc is set, clears it and
@@ -29,7 +30,7 @@ public:
 	bool field_bc;	// HYPOTHESIS: a flag 0x004ccd50 tests first
 };
 
-// HYPOTHESIS: the size; no constructor or allocation of the class has been read.
+// The size: 0x004cce31 allocates 0xc0 bytes for one.
 typedef char tHKEntry_size_is_0xc0[ sizeof( tHKEntry ) == 0xc0 ? 1 : -1 ];
 
 #endif	// tHKEntry_h

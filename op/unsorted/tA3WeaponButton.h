@@ -11,9 +11,11 @@ class tVarButtonGroup;
 // RTTI puts tVarImageBtn between this class and tValueBtn. Slots 1 to 47 are tVarImageBtn's
 // (tVarImageBtn.h); vfunction49 and vfunction50 only hold the vftable positions up to
 // vfunction51 (slot 50, which tA3WeaponButton's 0x004d683d calls); their signatures are not known.
+// Object size 0x188: 0x004c9a43 allocates it and holds the constructor inline.
 class tA3WpPnlBtn : public tVarImageBtn
 {
 public:
+	tA3WpPnlBtn() : field_184( 0 ) {}
 	virtual void vfunction49();
 	virtual void vfunction50();
 	virtual void vfunction51( int n );

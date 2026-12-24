@@ -8,10 +8,11 @@
 #include "unsorted/tValueBtn.h"
 
 // The destructor (0x004c9768) stores both vftables and jumps to tValueBtn's (0x004c18a1).
-// HYPOTHESIS: object size 0x184 (the last member's end); the constructor is not identified.
+// Object size 0x184: 0x004c96f7 allocates it and holds the constructor inline.
 class tMultiStateSel : public tValueBtn
 {
 public:
+	tMultiStateSel() : field_17c( false ) {}
 	virtual ~tMultiStateSel();	// 0x004c9768; the deleting form is 0x004c974c
 	// 0x004c980d (ret 4): flips field_17c, sets the state at +0x70 to field_180 (plus 1 when
 	// selected), calls slot 41 and 0x0045f4c2.
