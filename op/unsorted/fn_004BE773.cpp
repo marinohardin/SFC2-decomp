@@ -39,3 +39,12 @@ void t_004bea49::fn_004bea49()
         field_29 = 1;
     field_20 = data_00c7c148;
 }
+
+#include "unsorted/fn_004D3143.h"
+
+// HYPOTHESIS: a factory for tVarButtonGroup; the symbol table gives it no name.
+// FUNCTION: STARFLEETOP 0x004beaba
+tVarButtonGroup *fn_004beaba()
+{
+	return new tVarButtonGroup;
+}

@@ -68,6 +68,10 @@ public:
 	void fn_004bebc9( tAsset *asset );
 	// Slot 41 of the vftable: puts a prefix before the group's name and its children's.
 	void fn_004becea( const char *prefix );
+
+	tVarButtonGroup();	// 0x004beaef
+	// HYPOTHESIS: the object's size, 0x104, is what 0x004beaba allocates; no member is read here.
+	unsigned char fVarButtonGroupRest[ 0x104 - 4 ];
 };
 
 #endif	// fn_004D3143_h

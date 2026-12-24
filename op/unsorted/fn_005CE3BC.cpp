@@ -55,12 +55,23 @@ public:
 	char pad00[0x48];
 };
 
+class fn_005ce3bc_owner;
+
+// HYPOTHESIS: the 0x50-byte object built at the call site; the symbol table calls its constructor
+// (0x005cb50c) the tMemberCallback of nAsyncNotifyProcedures::tInitialize. Real name and header unknown.
+class fn_005cb50c_callback {
+public:
+	fn_005cb50c_callback( void* a, fn_005ce3bc_owner* owner );
+	char pad00[0x50];
+};
+
 // HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;
 // its name is not recovered.
 class fn_005ce3bc_owner {
 public:
 	void fn_005ce3bc( fn_005cb62e_callback** out );
 	void fn_005ce428( fn_005cb843_callback** out );
+	void fn_005ce491( fn_005cb50c_callback** out );
 	unsigned char fn_005ce3bc_pad0[ 0xb8 ];
 	tOptex fAccess;
 	unsigned char fn_005ce3bc_padcc[ 4 ];
@@ -79,4 +90,11 @@ void fn_005ce3bc_owner::fn_005ce428( fn_005cb843_callback** out )
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new fn_005cb843_callback( field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005ce491
+void fn_005ce3bc_owner::fn_005ce491( fn_005cb50c_callback** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new fn_005cb50c_callback( field_d0, this );
 }
