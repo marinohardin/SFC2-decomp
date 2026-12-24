@@ -3,9 +3,31 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <stdio.h>
 #include <string.h>
 
+#include "unsorted/fn_00406c05_Source.h"
+#include "unsorted/tShipSpecs.h"
+
 int fn_0040f9ea(char *a, char *b);
+
+// HYPOTHESIS: the class of 0x004082c3 is unknown; it hands itself to the ship specs it creates.
+class fn_004082c3_Source
+{
+public:
+	tShipSpecs *fn_004082c3();
+};
+
+// FUNCTION: STARFLEETOP 0x004082c3
+tShipSpecs *fn_004082c3_Source::fn_004082c3()
+{
+	tShipSpecs *specs = new tShipSpecs;
+	if (!specs)
+		return 0;
+	specs->fn_00408bc8(this);
+	specs->vfunction2();
+	return specs;
+}
 
 // The index of name in names, or defaultIndex when it is not there.
 // FUNCTION: STARFLEETOP 0x00408320
@@ -20,6 +42,30 @@ int __stdcall fn_00408320(char *name, char **names, int count, int defaultIndex)
 		}
 	}
 	return defaultIndex;
+}
+
+// FUNCTION: STARFLEETOP 0x00408365
+int fn_00406c05_Source::fn_00408365(const char* s, int def)
+{
+	long value = def;
+	if (s && *s)
+	{
+		sscanf(s, "%ld", &value);
+		return value;
+	}
+	return def;
+}
+
+// FUNCTION: STARFLEETOP 0x00408393
+float fn_00406c05_Source::fn_00408393(const char* s, float def)
+{
+	float value = def;
+	if (s && *s)
+	{
+		sscanf(s, "%e", &value);
+		return value;
+	}
+	return def;
 }
 
 // Copies the field of src that ends at separator or at the end of the line into dst, without

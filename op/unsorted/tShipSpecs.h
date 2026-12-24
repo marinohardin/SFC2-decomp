@@ -8,11 +8,14 @@
 // HYPOTHESIS: layout read from the constructor at 0x0040891d (vtable 0x00795930, base vtable
 // 0x0079590c = tListMember); the size is 0x6ac. Member types follow how the constructor
 // initialises each field (a single zero byte for a char array, fldz for a float).
+class fn_004082c3_Source;
+
 class tShipSpecs : public tListMember
 {
 	public:
 		tShipSpecs();
 		virtual ~tShipSpecs();
+		void fn_00408bc8( fn_004082c3_Source *source );
 		long m_0c;
 		long m_10;
 		char m_14[0x20];
