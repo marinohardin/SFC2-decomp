@@ -1,0 +1,76 @@
+//	c_00678500_members.h: the members of c_00678500, and the inline ~tControlAsset that the
+//	derived assets' destructors expand.
+
+#ifndef c_00678500_members_h
+#define c_00678500_members_h 1
+
+#include "unsorted/tAsset.h"
+#include "unsorted/fn_00678ea0_tree.h"
+
+// MATCH-ONLY: tAsset.h declares c_00678500 as bytes, because declaring its members there lowers
+// the factory fn_00676a30. The destructors 0x0067a650, 0x0067a8e0 and 0x0067abe0 need them.
+// HYPOTHESIS: a vector of 0x30-byte entries (a tString first), a map keyed by tString, an int
+// and a tString; the names are not known.
+struct c_00678500_members
+{
+	struct entry
+	{
+		tString	m_string;
+		char	m_pad[8];
+	};
+
+	// MATCH-ONLY: the library vector's destructor, written out: with std::vector the entry's
+	// destructor is past VC6's inline depth and is called instead of ~tString.
+	struct vector
+	{
+		void _Destroy( entry* first, entry* last )
+		{
+			for( ; first != last; ++first )
+				first->~entry();
+		}
+		void deallocate( entry* p ) { operator delete( p ); }
+		~vector()
+		{
+			_Destroy( m_first, m_last );
+			deallocate( m_first );
+			m_first = 0;
+			m_last = 0;
+			m_end = 0;
+		}
+
+		char	m_pad[4];
+		entry*	m_first;
+		entry*	m_last;
+		entry*	m_end;
+	};
+
+	// The library's inline tree destructor and _Freenode, for the tree with a nil node of its own.
+	struct tree : public fn_00678ea0_tree
+	{
+		void _Freenode( node* n ) { operator delete( n ); }
+		~tree()
+		{
+			erase( iterator( m_head->left ), iterator( m_head ) );
+			_Freenode( m_head );
+			m_head = 0;
+			m_size = 0;
+			_Freenode( m_nil );
+			m_nil = 0;
+		}
+	};
+
+	vector	field_00;
+	tree	field_10;
+	int	field_24;
+	tString	field_28;
+};
+typedef char c_00678500_members_size_check[ sizeof( c_00678500_members ) == sizeof( c_00678500 ) ? 1 : -1 ];
+
+// MATCH-ONLY: the original expands the base destructor (0x00678db0) into the derived ones; not
+// claimed.
+inline tControlAsset::~tControlAsset()
+{
+	( (c_00678500_members*)&field_60 )->~c_00678500_members();
+}
+
+#endif	// c_00678500_members_h

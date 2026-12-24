@@ -13,93 +13,93 @@ tControlAsset::~tControlAsset()
 {
 }
 
-// HYPOTHESIS: the library's red-black tree of a map keyed by tString, the tree inside
-// field_60 that ~tControlAsset clears through 0x00678ea0. The SDK libraries name this shape
-// std::map< tString, int, less_ss >; its pair destructor (0x006358d0), _Inc (0x00684840) and
-// single erase (0x00684120) are folded with the other maps of the same shape. The mapped
-// type is not known. Written out because the toolchain's xtree keeps a static nil node,
-// where the original's library kept one per instance at +0x8 and the size at +0x10.
-// The library's _Construct for the node value is held out of line at 0x0067c4d0.
-namespace std
-{
-template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );
-};
+#include "unsorted/fn_00678ea0_tree.h"
 
-// The library map whose names are used for the folded _Inc and single erase.
-typedef std::_Tree< tString, std::pair< const tString, int >, std::map< tString, int, less_ss >::_Kfn, less_ss, std::allocator< int > > fn_00684120_tree;
-template<> void fn_00684120_tree::iterator::_Inc();
-template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
 
-struct fn_00678ea0_tree
-{
-	typedef std::pair< const tString, int > value_type;
 
-	struct node
-	{
-		node*	left;
-		node*	parent;
-		node*	right;
-		value_type	value;
-		char	color;
-		char	isnil;
-	};
 
-	class iterator
-	{
-	public:
-		iterator( node* n ) : m_node( n ) {}
-		// MATCH-ONLY: the folded _Inc, by the library map's name.
-		void fn_00684840() { ( (fn_00684120_tree::iterator*)this )->_Inc(); }
-		iterator operator++( int ) { iterator tmp = *this; fn_00684840(); return tmp; }
-		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
-		node* m_node;
-	};
 
-	iterator erase( iterator first, iterator last );
-	// MATCH-ONLY: the folded single erase, by the library map's name.
-	void erase( iterator where ) { ( (fn_00684120_tree*)this )->erase( (const fn_00684120_tree::iterator&)where ); }
-	void fn_00679210( const fn_00678ea0_tree& x );
-	// MATCH-ONLY: the library's inline _Buynode, _Copy, _Min and _Max; the out-of-line copy of
-	// _Copy is 0x00679310.
-	node* _Buynode( node* parent, char color )
-	{
-		node* n = (node*)operator new( sizeof( node ) );
-		n->parent = parent;
-		n->color = color;
-		n->isnil = 0;
-		return n;
-	}
-	node* fn_00679310( node* root, node* where );
-	static node* _Min( node* p )
-	{
-		while( !p->left->isnil )
-			p = p->left;
-		return p;
-	}
-	static node* _Max( node* p )
-	{
-		while( !p->right->isnil )
-			p = p->right;
-		return p;
-	}
-	// MATCH-ONLY: the library's inline _Erase; the out-of-line copy is 0x00678aa0.
-	void fn_00678aa0( node* root )
-	{
-		for( node* y = root; y != m_nil; root = y )
-		{
-			fn_00678aa0( y->right );
-			y = y->left;
-			root->value.~pair();
-			operator delete( root );
-		}
-	}
 
-	char	m_pad[4];
-	node*	m_head;
-	node*	m_nil;
-	bool	m_multi;
-	unsigned int	m_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00678ea0
 fn_00678ea0_tree::iterator fn_00678ea0_tree::erase( iterator first, iterator last )
