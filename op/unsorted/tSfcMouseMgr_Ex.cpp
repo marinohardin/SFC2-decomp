@@ -48,17 +48,17 @@ void tSfcMouseMgr_Ex::vfunction2()
 // Reads the next byte of the stream, -1 at the end.
 int fn_0040c016(tBasicFile *stream);
 
-// HYPOTHESIS: one entry of the cursor list, 0x10 bytes, linked through +0.
-class fn_0040b688_cursor {
-public:
-    fn_0040b688_cursor(char *name);
-    ~fn_0040b688_cursor(); // HYPOTHESIS: 0x0040b6d8
-    void fn_0040b6e7(tBasicFile *stream, char *line);
-    fn_0040b688_cursor *m_next; // +0
-    char *m_4;                  // +4 HYPOTHESIS: the cursor's name
-    long m_8;                   // +8
-    struct fn_0040c183_image *m_c; // +0xc HYPOTHESIS: the cursor's image
-};
+// The cursor entry is in unsorted/fn_0040b688_cursor.h; empty lines keep the line numbers.
+#include "unsorted/fn_0040b688_cursor.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the image a cursor entry holds; fields as fn_0040c183 reads them.
 struct fn_0040c183_image {
