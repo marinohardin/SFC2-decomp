@@ -83,9 +83,15 @@ protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );
 	void fn_005dd92c();
 	void fn_005dd538();
+	// HYPOTHESIS: a member of this class: it fills the subscriptions at +0x4c with the sort items
+	// and the news subscriptions, then calls fn_005dd991.
+	void fn_005dd61e();
 	void fn_005dd991();
 	void fn_005ddc0c();
 	void fn_005dddf4( tNewsStory* story );
+	// The callbacks fn_005dd991 applies to the menu items and to the menu item types.
+	void fn_005dde77( tMenuItem* item );
+	void fn_005ddef3( tMenuItem::eType type );
 	// HYPOTHESIS: queues a copy of the story, which fn_005dd4bb later moves to the stories.
 	void fn_005dd3e8( const tNewsStory& story );
 

@@ -6,6 +6,7 @@
 #include <string>
 #include "unsorted/fn_004cf594_class.h"
 #include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/c_00546027.h"
 #include "unsorted/tMetaMapControl.h"
 #include "unsorted/tMetaClientNewsCtlrC.h"
 #include "unsorted/tNewsStory.h"
@@ -24,6 +25,8 @@ long __fastcall fn_005c7fb3(char* param_1);
 long __fastcall fn_005c7fb7(tCurrentTime* param_1);
 void fn_005dddd1();
 void fn_005de667( tNewsStory** range[2], const tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* >& callback );
+void fn_005de6cc( tMetaClientNewsCtlrC::tMenuItem::eType* range[2], const tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem::eType >& callback );
+void fn_005de731( tMetaClientNewsCtlrC::tMenuItem** range[2], const tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem* >& callback );
 
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
@@ -38,16 +41,33 @@ inline tMemberCallback<tnMemberClass,tnResult>::~tMemberCallback<tnMemberClass,t
 template< typename tParam, typename tClass >
 tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) );
 
-// The specialization is defined in unsorted/fn_005DE000.cpp.
+// The specializations are defined in unsorted/fn_005DE000.cpp.
 template<>
 tMemberCallback< tMetaClientNewsCtlrC, tNewsStory* > CreateCallback( tMetaClientNewsCtlrC* object, void (tMetaClientNewsCtlrC::*func)( tNewsStory* result ) );
+template<>
+tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem::eType > CreateCallback( tMetaClientNewsCtlrC* object, void (tMetaClientNewsCtlrC::*func)( tMetaClientNewsCtlrC::tMenuItem::eType result ) );
+template<>
+tMemberCallback< tMetaClientNewsCtlrC, tMetaClientNewsCtlrC::tMenuItem* > CreateCallback( tMetaClientNewsCtlrC* object, void (tMetaClientNewsCtlrC::*func)( tMetaClientNewsCtlrC::tMenuItem* result ) );
 
 extern char g_00c38458;    // "ASCIICharacterSet"
-// The strings are defined in unsorted/fn_005DD000.cpp and unsorted/fn_005DCB96.cpp.
+// The strings are defined in unsorted/fn_005DD000.cpp and unsorted/fn_005DCB96.cpp, but for
+// 0x00c38990, which no unit defines yet.
+extern std::string g_00c38980;
+extern std::string g_00c38990;
+extern std::string g_00c389a0;
 extern std::string g_00c389b0;
 extern std::string g_00c389c0;
+extern std::string g_00c389d0;
+extern std::string g_00c389e0;
+extern std::string g_00c389f0;
+extern std::string g_00c38a08;
+extern std::string g_00c38a18;
+extern std::string g_00c38a28;
 extern std::string g_00c38a38;
 extern std::string g_00c38a48;
+extern std::string g_00c38a58;
+extern std::string g_00c38a68;
+extern std::string g_00c38a78;
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0091f8b8;
@@ -116,6 +136,26 @@ inline void fn_005de667_range( fn_005717f7_vector& stories, const tMemberCallbac
 {
 	tNewsStory** range[2] = { (tNewsStory**)stories.m_first, (tNewsStory**)stories.m_last };
 	fn_005de667( range, callback );
+}
+
+// HYPOTHESIS: the pair of pointers 0x005de6cc and 0x005de731 take, built as a temporary argument;
+// its name is not known.
+template< typename tElement >
+struct fn_005de6cc_range
+{
+	fn_005de6cc_range( tElement* first, tElement* last )
+	{
+		m_range[0] = first;
+		m_range[1] = last;
+	}
+
+	tElement* m_range[2];
+};
+
+// MATCH-ONLY: the vector's push_back, reached through the folded copy claimed at 0x00571a69.
+inline void fn_00571a69_push( fn_005717f7_vector& items, tMetaClientNewsCtlrC::tMenuItem* const& item )
+{
+	((fn_00571a58_owner*)&items)->fn_00571a69( (int)&item );
 }
 
 // FUNCTION: STARFLEETOP 0x005dd3e8
@@ -189,6 +229,41 @@ const std::string& fn_005dd60a()
 	return g_00c38458 ? g_00c389b0 : g_00c38a38;
 }
 
+// HYPOTHESIS: 0x0055e60f is one folded body, claimed on another class; its result is not used here.
+// The labels are strings passed by reference (see tMenuItem's constructor).
+// FUNCTION: STARFLEETOP 0x005dd61e
+void tMetaClientNewsCtlrC::fn_005dd61e()
+{
+	((c_00427db2*)fn_00607d61())->fn_0055e60f();
+	if (g_00c38458)
+	{
+		fn_00571a69_push( fSubscriptions, new tMenuItem( (tMenuItem::eType)0, (const char*)&g_00c389f0 ) );
+		fn_00571a69_push( fSubscriptions, new tMenuItem( (tMenuItem::eType)0, (const char*)&g_00c389e0 ) );
+		fn_00571a69_push( fSubscriptions, new tMenuItem( (tMenuItem::eType)0, (const char*)&g_00c389d0 ) );
+	}
+	else
+	{
+		fn_00571a69_push( fSubscriptions, new tMenuItem( (tMenuItem::eType)0, (const char*)&g_00c38a78 ) );
+		fn_00571a69_push( fSubscriptions, new tMenuItem( (tMenuItem::eType)0, (const char*)&g_00c38a68 ) );
+		fn_00571a69_push( fSubscriptions, new tMenuItem( (tMenuItem::eType)0, (const char*)&g_00c38a58 ) );
+	}
+	if (g_00c38458)
+	{
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c389a0, (void*)0 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38990, (void*)2 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38980, (void*)1 ) );
+	}
+	else
+	{
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38a28, (void*)0 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38a18, (void*)2 ) );
+		fn_00571a69_push( fSubscriptions, new tSubscription( (tMenuItem::eType)1, (void*)0, (const char*)&g_00c38a08, (void*)1 ) );
+	}
+	fn_005dd991();
+	// MATCH-ONLY: 0x005dda1c is declared on an unnamed class.
+	((fn_005dda1c_owner*)this)->fn_005dda1c();
+}
+
 // HYPOTHESIS: the original calls 0x005dddd1 and returns; this build ends in a jump to it.
 // FUNCTION: STARFLEETOP 0x005dd92c
 void tMetaClientNewsCtlrC::fn_005dd92c()
@@ -205,6 +280,22 @@ void tMetaClientNewsCtlrC::fn_005dd92c()
 // FUNCTION: STARFLEETOP 0x005dd986
 fn_005dd986_owner::~fn_005dd986_owner()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005dd991
+void tMetaClientNewsCtlrC::fn_005dd991()
+{
+	// MATCH-ONLY: the library vectors that the fn_005717f7_vector members stand for, for their
+	// begin() and end().
+	std::vector< tMenuItem::eType >& types = *(std::vector< tMenuItem::eType >*)&fMenuTypes;
+	std::vector< tMenuItem* >& items = *(std::vector< tMenuItem* >*)&fSubscriptions;
+
+	fn_005de6cc( fn_005de6cc_range< tMenuItem::eType >( types.begin(), types.end() ).m_range,
+		CreateCallback( this, &tMetaClientNewsCtlrC::fn_005ddef3 ) );
+	fn_005de731( fn_005de6cc_range< tMenuItem* >( items.begin(), items.end() ).m_range,
+		CreateCallback( this, &tMetaClientNewsCtlrC::fn_005dde77 ) );
+	// MATCH-ONLY: the original passes this to 0x005dddd1, which is claimed as a free function.
+	((void (__fastcall*)( tMetaClientNewsCtlrC* ))fn_005dddd1)( this );
 }
 
 // HYPOTHESIS: the symbol table gives 0x005e488e to tMetaMapNormalHex, though the object here is
