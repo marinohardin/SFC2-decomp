@@ -31,6 +31,17 @@ tIdiom __stdcall fn_005bf0e1( tHexPoint position )
 	return idiom;
 }
 
+// FUNCTION: STARFLEETOP 0x005bf287
+tIdiom __stdcall fn_005bf287()
+{
+	tIdiom idiom;
+
+	idiom.fn_005d39b7( 0, "Orion activity is on the rise." );
+	idiom.fn_005d39b7( 1, "Orionische Aktivit\xe4ten nehmen zu." );
+
+	return idiom;
+}
+
 // FUNCTION: STARFLEETOP 0x005bf35d
 tIdiom __stdcall fn_005bf35d( tHexPoint position )
 {

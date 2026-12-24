@@ -17,12 +17,12 @@ int fn_00727680_owner::fn_00727680(int a1)
 	return fn_00715500(a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00727690_objm30
-{
-public:
-	int fn_00716ff0(int);
-};
+#include "unsorted/fn_00727690_objm30.h"
+
+
+
+
+
 
 class fn_00727690_owner
 {

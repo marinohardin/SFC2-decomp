@@ -49,25 +49,25 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// Name from the exe's RTTI.
-// HYPOTHESIS: only the members the destructor releases are declared. The two pointers at
-// +0x1ac and +0x1b0 are owned and have a virtual destructor first in their vtable; tObject
-// stands for their types, which are not recovered. No base class destructor is called.
-class tInfoCtlrS
-{
-public:
-	virtual ~tInfoCtlrS();
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/tInfoCtlrS.h"
 
-protected:
-	std::string			m04;
-	std::string			m14;
-	char				m24[0x08];
-	fn_006ccb20_record*	m2c;
-	tCampaignInfo		m30;
-	tOptex				m198;
-	tObject*			m1ac;
-	tObject*			m1b0;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d185d
 // FUNCTION: STARFLEETOP 0x005d1879

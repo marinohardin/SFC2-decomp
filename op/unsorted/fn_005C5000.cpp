@@ -153,17 +153,17 @@ std::string fn_005c5062_Holder::fn_005c558a()
 	return m474;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x04 guards the access below.
-class fn_005c55f8_owner
-{
-public:
-	int fn_005c55f8();
+#include "unsorted/fn_005c55f8_owner.h"
 
-	char	pad00[0x4];
-	tOptex	m_4;
-	char	pad18[0x474];
-	int	m_48c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c55f8
 int fn_005c55f8_owner::fn_005c55f8()
@@ -173,17 +173,17 @@ int fn_005c55f8_owner::fn_005c55f8()
 	return m_48c;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x04 guards the access below.
-class fn_005c5618_owner
-{
-public:
-	int fn_005c5618();
+#include "unsorted/fn_005c5618_owner.h"
 
-	char	pad00[0x4];
-	tOptex	m_4;
-	char	pad18[0x478];
-	int	m_490;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c5618
 int fn_005c5618_owner::fn_005c5618()
@@ -193,17 +193,17 @@ int fn_005c5618_owner::fn_005c5618()
 	return m_490;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x04 guards the access below.
-class fn_005c5638_owner
-{
-public:
-	int fn_005c5638();
+#include "unsorted/fn_005c5638_owner.h"
 
-	char	pad00[0x4];
-	tOptex	m_4;
-	char	pad18[0x47c];
-	int	m_494;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c5638
 int fn_005c5638_owner::fn_005c5638()

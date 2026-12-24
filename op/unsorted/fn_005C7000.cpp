@@ -11,6 +11,8 @@ struct fn_00715c00_key
 
 // HYPOTHESIS: the tree insert(_V) of unsorted/fn_005BC000.cpp's fn_005bc5a0_tree, for another
 // instance; fn_005c73b9 is its _Insert(_X, _Y, _V).
+struct fn_005c7369_node;
+
 struct fn_005c72c4_tree
 {
 	struct node
@@ -49,9 +51,91 @@ struct fn_005c72c4_tree
 	_Pairib fn_005c72c4(const fn_00715c00_key &_V);
 	// HYPOTHESIS: _Init(), with a nil node per tree.
 	void fn_005c7369();
+	// HYPOTHESIS: 0x00556fd0 and 0x00558526 are the tree's left and right rotations.
+	void fn_00556fd0(fn_005c7369_node *_X);
+	void fn_00558526(fn_005c7369_node *_X);
 };
 
+#include "unsorted/fn_005c5e5a_owner.h"
+#include "unsorted/nStoredProcedureArguments__tTurnRequest.h"
+#include "unsorted/fn_00727690_objm30.h"
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005C68CE.cpp; the header cannot define them while
+// unsorted/tClientCharacter.cpp claims their out-of-line copies (0x00429a18, 0x004297fa).
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// The original sets no unwind state before the guard's release, so the compiler knew Leave cannot
+// throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: stores what the turn request is answered to (the address at +0x164, assigned by
+// 0x00716ff0) and the word after it; the argument types are not recovered.
+// FUNCTION: STARFLEETOP 0x005c7088
+void fn_005c5e5a_target::fn_005c7088( int param_1, int param_2 )
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_160 = true;
+	m_161 = false;
+	m_15c = 0;
+	// MATCH-ONLY: 0x00716ff0, the address's assignment as far as known, under the one declaration
+	// it has.
+	reinterpret_cast<fn_00727690_objm30*>( &m_164 )->fn_00716ff0( param_1 );
+	m_1ac = param_2;
+}
+
+// FUNCTION: STARFLEETOP 0x005c70f2
+void fn_005c5e5a_target::fn_005c70f2( int param_1, int param_2 )
+{
+	fn_005c6ffb( true );
+	fn_005c7088( param_1, param_2 );
+	nStoredProcedureArguments::tTurnRequest request( m_ac, 1 );
+	m_cc->fn_00714020( m_d0.Get(), 3, &request );
+}
+
 #include "unsorted/nSwitch__tUniqueName.h"
+
+#include <new>
+#include <utility>
+#include "unsorted/fn_005c6e0f_entry.h"
+#include "unsorted/fn_005c764f_Tree.h"
+
+// HYPOTHESIS: the library map's operator[], from a relay's name to its entry.
+// MATCH-ONLY: the casts name the tree's insert (0x005c72c4) by the one symbol it has.
+// FUNCTION: STARFLEETOP 0x005c7187
+fn_005c6e0f_entry& fn_005c764f_Tree::fn_005c7187(const nSwitch::tUniqueName& key)
+{
+	typedef std::pair<const nSwitch::tUniqueName, fn_005c6e0f_entry> value_type;
+	fn_005c72c4_tree::_Pairib result = ((fn_005c72c4_tree*)this)->fn_005c72c4(
+		*(const fn_00715c00_key*)&value_type(key, fn_005c6e0f_entry()));
+	return ((value_type*)&result.first._Ptr->_Value)->second;
+}
 
 // HYPOTHESIS: the member at +0x30, by its destructor's address only.
 class fn_005c6e0f_object
@@ -101,6 +185,22 @@ void fn_005c764f_Tree::iterator::fn_005c7249()
 		if (ptr->right != _P)
 			ptr = _P;
 	}
+}
+
+template <class tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
+	tConstSmartPtr<tnPtr>( pObject )
+{
+}
+
+// MATCH-ONLY: the cast picks the constructor from a pointer, which the original inlines; the
+// smart pointer's copy constructor is claimed out of line (0x0054ad3e).
+// FUNCTION: STARFLEETOP 0x005c727b
+fn_005c6e0f_entry::fn_005c6e0f_entry( const fn_005c6e0f_entry& other )
+	: name( other.name ),
+	  address( static_cast<nSwitch::tAddress*>( other.address ) ),
+	  field_34( other.field_34 )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x005c72c4
@@ -159,6 +259,93 @@ void fn_005c72c4_tree::fn_005c7369()
 	FN_HEAD = fn_005c7369_Buynode(FN_NIL, 0);
 	FN_HEAD->_Left = FN_HEAD, FN_HEAD->_Right = FN_HEAD;
 	_Size = 0;
+#undef FN_NIL
+#undef FN_HEAD
+}
+
+// HYPOTHESIS: constructs a node's value; its type is not recovered.
+void fn_005c7598(fn_00715c00_key *_P, const fn_00715c00_key &_V);
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x005c73b9
+fn_005c72c4_tree::iterator fn_005c72c4_tree::fn_005c73b9(node *_X, node *_Y, const fn_00715c00_key &_V)
+{
+	fn_005c7369_node *&x = (fn_005c7369_node *&)_X;
+	fn_005c7369_node *&y = (fn_005c7369_node *&)_Y;
+#define FN_NIL ((fn_005c7369_node *)_Nil)
+#define FN_HEAD ((fn_005c7369_node *)_Head)
+	fn_005c7369_node *z = (fn_005c7369_node *)operator new(sizeof (fn_005c7369_node));
+	z->_Color = 0;
+	z->_Isnil = 0;
+	z->_Parent = y;
+	z->_Left = FN_NIL;
+	z->_Right = FN_NIL;
+	fn_005c7598((fn_00715c00_key *)z->m0c, _V);
+	++_Size;
+	if (y == FN_HEAD || x != FN_NIL || _V.fn_00715c00(*(const fn_00715c00_key *)y->m0c))
+	{
+		y->_Left = z;
+		if (y == FN_HEAD)
+		{
+			FN_HEAD->_Parent = z;
+			FN_HEAD->_Right = z;
+		}
+		else if (y == FN_HEAD->_Left)
+			FN_HEAD->_Left = z;
+	}
+	else
+	{
+		y->_Right = z;
+		if (y == FN_HEAD->_Right)
+			FN_HEAD->_Right = z;
+	}
+	for (x = z; x != FN_HEAD->_Parent && x->_Parent->_Color == 0; )
+		if (x->_Parent == x->_Parent->_Parent->_Left)
+		{
+			y = x->_Parent->_Parent->_Right;
+			if (y->_Color == 0)
+			{
+				x->_Parent->_Color = 1;
+				y->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				x = x->_Parent->_Parent;
+			}
+			else
+			{
+				if (x == x->_Parent->_Right)
+				{
+					x = x->_Parent;
+					fn_00556fd0(x);
+				}
+				x->_Parent->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				fn_00558526(x->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			y = x->_Parent->_Parent->_Left;
+			if (y->_Color == 0)
+			{
+				x->_Parent->_Color = 1;
+				y->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				x = x->_Parent->_Parent;
+			}
+			else
+			{
+				if (x == x->_Parent->_Left)
+				{
+					x = x->_Parent;
+					fn_00558526(x);
+				}
+				x->_Parent->_Color = 1;
+				x->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(x->_Parent->_Parent);
+			}
+		}
+	FN_HEAD->_Parent->_Color = 1;
+	return iterator((node *)z);
 #undef FN_NIL
 #undef FN_HEAD
 }
@@ -244,6 +431,15 @@ public:
 tAccessPointer_005c756d::~tAccessPointer_005c756d()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: the library's _Construct for the map's value, under the placeholder the tree's
+// _Insert calls it by.
+// FUNCTION: STARFLEETOP 0x005c7598
+void fn_005c7598(fn_00715c00_key *_P, const fn_00715c00_key &_V)
+{
+	typedef std::pair<const nSwitch::tUniqueName, fn_005c6e0f_entry> value_type;
+	new ((void*)_P) value_type(*(const value_type*)&_V);
 }
 
 #include "Common/MemberCallback.h"

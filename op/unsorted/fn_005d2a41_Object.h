@@ -23,6 +23,7 @@ public:
 	void fn_005d2b03();
 	tSmartPtr<nSwitch::tAddress> fn_005d2bdc();
 	tSmartPtr<nSwitch::tAddress> fn_005d2cad();
+	tSmartPtr<nSwitch::tAddress> fn_005d30c2();
 	tSmartPtr<nSwitch::tAddress> fn_005d3264();
 	tSmartPtr<nSwitch::tAddress> fn_005d3335();
 	tSmartPtr<nSwitch::tAddress> fn_005d3406();

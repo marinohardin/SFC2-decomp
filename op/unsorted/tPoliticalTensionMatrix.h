@@ -55,6 +55,8 @@ public:
 	std::string fn_0053ba92( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 );
 	// HYPOTHESIS: builds the text fn_0053ba92 returns; signature from that caller.
 	std::string fn_0053b4bf( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 );
+	// HYPOTHESIS: the parameter's type; tMapCtlrS calls it on its matrix with its own argument.
+	void fn_0054e4dc( unsigned long param_1 );
 
 	// HYPOTHESIS: 0x0056571c destroys a local matrix by destroying a 16-byte member at +0x48
 	// out of line (0x0045275f), then the base; the object is 0x60 bytes. Taken as the

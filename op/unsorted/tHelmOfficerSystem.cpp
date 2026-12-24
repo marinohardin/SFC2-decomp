@@ -150,15 +150,15 @@ void fn_0043bb7d_owner::fn_0043bb7d(int a1)
 	m_140 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0043bb8a_owner
-{
-public:
-	int fn_0043bb8a();
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/fn_0043bb8a_owner.h"
 
-	char	pad00[0x140];
-	int	m_140;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043bb8a
 int fn_0043bb8a_owner::fn_0043bb8a()

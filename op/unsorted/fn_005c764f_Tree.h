@@ -12,6 +12,9 @@ public:
 	void fn_005c7214();
 };
 
+namespace nSwitch { class tUniqueName; }
+struct fn_005c6e0f_entry;
+
 struct fn_005c764f_Node
 {
 	fn_005c764f_Node* left;
@@ -43,6 +46,8 @@ public:
 	void fn_00556fd0(fn_005c764f_Node* node);
 	void fn_00558526(fn_005c764f_Node* node);
 	void fn_005c7966(fn_005c764f_Node* node);
+	// HYPOTHESIS: the map's operator[]: 0x005c6d63 passes a name and assigns to the result.
+	fn_005c6e0f_entry& fn_005c7187(const nSwitch::tUniqueName& key);
 
 	int field_00;
 	fn_005c764f_Node* head;

@@ -10,9 +10,88 @@
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tIdiom.h"
 
-// HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for a map
-// position. The buffer's str is called by the one symbol its body (0x00460e13) has.
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for an
+// empire or a map position. The buffer's str is called by the one symbol its body (0x00460e13) has.
 // No class is known for them; nothing in the bodies reads ecx, so __stdcall stands in.
+
+// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
+// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2).
+// FUNCTION: STARFLEETOP 0x005be45b
+tIdiom __stdcall fn_005be45b( std::string empire, std::string second, std::string third )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( fn_00404e8a( fn_00404e8a( stream << "Warning!  Empire ", empire ) << " now has more economic points than the next two combined (", second ) << " and ", third ) << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( fn_00404e8a( fn_00404e8a( stream << "Achtung!  ", empire ) << " Haben jetzt mehr Wirtschaftspunkte als die ihnen folgenden zusammen (", second ) << " und ", third ) << ").";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005be645
+tIdiom __stdcall fn_005be645( std::string empire, int newRank, int oldRank )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+	bool lostRank = newRank < oldRank;
+
+	if( lostRank )
+		fn_00404e8a( stream << "The ", empire ) << " has lost rank, going from " << oldRank << " to " << newRank << ".";
+	else
+		fn_00404e8a( stream << "The ", empire ) << " has gained rank, going from " << oldRank << " to " << newRank << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	if( lostRank )
+		fn_00404e8a( stream << "Die ", empire ) << " mussten einen Rangverlust von " << oldRank << " zu " << newRank << " hinnehmen.";
+	else
+		fn_00404e8a( stream << "Die ", empire ) << " haben eine Rangaufwertung von " << oldRank << " zu " << newRank << " erreicht.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005be851
+tIdiom __stdcall fn_005be851( std::string empire, int rank, long points )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "The ", empire ) << " ranks at " << rank << " with " << points << " total economic points.";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Die ", empire ) << " halten den Rang " << rank << " mit " << points << " Wirtschaftspunkten.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005bea13
+tIdiom __stdcall fn_005bea13( std::string empire, tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream, empire ) << " ambassador killed en route to system (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Botschafter der", empire ) << " auf dem Weg zum System (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") get\xf6tet.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
 
 // FUNCTION: STARFLEETOP 0x005bebef
 tIdiom __stdcall fn_005bebef( tHexPoint position )

@@ -5,17 +5,18 @@
 #define fn_005d70c1_element_h 1
 
 #include <algorithm>
+#include "unsorted/fn_0045e63a_record.h"
 
 // HYPOTHESIS: a 0x18c-byte element; its copy constructor is the one the symbol table has at
-// 0x004614d3, a body its class shares, and the class is not identified.
-class fn_005d70c1_element
+// 0x004614d3, a body its class shares, and the class is not identified. 0x005d7268 assigns and
+// destroys it as the campaign record.
+// MATCH-ONLY: novtable, as the record.
+class __declspec(novtable) fn_005d70c1_element;
+
+class fn_005d70c1_element : public fn_0045e63a_record
 {
 public:
 	fn_005d70c1_element( const fn_005d70c1_element& other );
-	// HYPOTHESIS: a destructor, as the original records the by-value argument's address.
-	~fn_005d70c1_element();
-
-	char field_0[ 0x18c ];
 };
 
 // HYPOTHESIS: the library's sort with a predicate (<algorithm>), the predicate taken to be a
@@ -26,6 +27,8 @@ typedef bool (*fn_005d70c1_predicate)( const fn_005d70c1_element&, const fn_005d
 namespace std
 {
 template<> void _Sort_0( fn_005d70c1_element* _F, fn_005d70c1_element* _L, fn_005d70c1_predicate _P, fn_005d70c1_element* );
+// Defined in unsorted/fn_005D7159.cpp.
+template<> void _Unguarded_insert( fn_005d70c1_element* _L, fn_005d70c1_element _V, fn_005d70c1_predicate _P );
 }
 
 #endif

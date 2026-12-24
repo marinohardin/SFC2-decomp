@@ -23,6 +23,7 @@ public:
 	// HYPOTHESIS: the same form as the two above; tSecurityRelayC's destructor (0x00606d42)
 	// calls it on fn_005d27f1's object and passes the result to tSwitch::fn_00714020.
 	tSmartPtr<nSwitch::tAddress> fn_005d34d7();
+	tSmartPtr<nSwitch::tAddress> fn_005d35a8();	// 0x005d1bbe sends the server info request to the result
 };
 tObject_005d27f1* fn_005d27f1();
 

@@ -32,13 +32,7 @@ namespace nAsyncClientMapProcedures
 	class tGetEmpireInfo;
 }
 // HYPOTHESIS: only the members read here are placed; the class at 0x1b8 and its argument are not recovered. The member at 0xfc is some container; only its 0x54b6cf method is placed. Its +0x24 takes the panel's new value (0x005e8e55); that object's size is unknown. The wrapper at +0x78 (0x174 in the panel) holds an object of unknown type whose 0x005e907e takes the panel's argument (0x005e6469).
-// HYPOTHESIS: the object at +0xd8 is an address: the panel's destructor calls 0x00717d90 on it and
-// releases the tRefCount at +0xc.
-class fn_00717950_object : public nSwitch::tAddress
-{
-public:
-	bool fn_00717950();
-};
+#include "unsorted/fn_00717950_object.h"
 // Inline in the SDK; Common/SmartPtr.h declares it only.
 template<> inline fn_00717950_object* tSmartPtr< fn_00717950_object >::operator->() const
 {

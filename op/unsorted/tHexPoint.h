@@ -21,11 +21,15 @@ public:
 	tHexPoint &operator=(const tHexPoint &other);
 	// HYPOTHESIS: 0x005b69d7, called by 0x00543a20 before it stores a new point.
 	bool operator!=(const tHexPoint &other) const;
+	// HYPOTHESIS: 0x005b8a41 compares a character's point with ( -1, -1 ) through it.
+	bool fn_005b69e9(const tHexPoint &other) const;
 	// HYPOTHESIS: sets the two coordinates (tMetaMapHex's StreamIn, old version).
 	void fn_005b6b62(int x, int y);
 	// HYPOTHESIS: a member taking two arguments, both passed as 0 by 0x00543445,
 	// which returns its result as tServCharacter's bool.
 	bool fn_005b6a5c(int a, int b);
+	// HYPOTHESIS: taken to be this class's: it reads the two coordinates of both points.
+	bool fn_005b6a8b( const tHexPoint& point, int width, int height, int range );
 	// HYPOTHESIS: two numbers that tMetaMapHex's and tBattles's SQLFillInsertStream write and
 	// tAsyncDatabaseSingle::vfunction13 matches against a hex; the stream takes them as long.
 	long fn_0055f269() const;

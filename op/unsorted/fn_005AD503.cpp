@@ -1,13 +1,13 @@
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/tNotifierAgent.h"
 
-// HYPOTHESIS: the object the map initialize procedure calls 0x005b76c9 on at the end of its slot
-// 4 override; not recovered.
-class fn_005b76c9_class
-{
-public:
-	void fn_005b76c9();
-};
+#include "unsorted/fn_005b76c9_class.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // HYPOTHESIS: the relay the map initialize procedure is built with; only the virtual its slot 4
 // override calls, slot 8, is known. Its class name is not recovered.

@@ -21,6 +21,8 @@ public:
     size_t _Res;
     static const char* _Psum(const char* _P, size_t _N)
         {return (_P == 0 ? 0 : _P + _N); }
+    // HYPOTHESIS: the out-of-line copy of compare(const char*), called by 0x005b7c89.
+    int fn_005bd3b9(const char* _S) const;
 };
 
 #endif // fn_004067db_String_h

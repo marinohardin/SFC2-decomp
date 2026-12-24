@@ -12,6 +12,12 @@
 #include "unsorted/nAsyncTimeProcedures__tRegisterForTurnBreak.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tUniqueName.h"
+#include "unsorted/fn_005c5e5a_owner.h"
+#include "unsorted/fn_00715500_Object.h"
+#include "unsorted/fn_00717950_object.h"
+#include "unsorted/fn_005c764f_Tree.h"
+#include "unsorted/nStoredProcedureArguments__tTurnAnnouncement.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 
 namespace nAsyncTimeProcedures
 {
@@ -151,19 +157,132 @@ void fn_005c6932_owner::fn_005c6ac2( nAsyncTimeProcedures::tAsyncTimeProcedure_t
 	*out = (nAsyncTimeProcedures::tAsyncTimeProcedure_tRSVP*) new nAsyncTimeProcedures::tRSVP( this );
 }
 
-// HYPOTHESIS: a name with a counted pointer after it (+0x30, reference count at +0xc of the
-// pointee, taken to be an address); the class is not identified.
-struct fn_005c6e0f_entry
+// HYPOTHESIS: slot 1 of the object at +0xd4 is given the two settings, the other object and 0.
+// FUNCTION: STARFLEETOP 0x005c6b26
+void fn_005c5e5a_target::fn_005c6b26()
 {
-	~fn_005c6e0f_entry();
+	tOptex::tGuard guard( &m_b8 );
+	m_d4->vfunction2( m_dc.fn_005c7bd8(), m_dc.fn_005c7bf0(), m_d8, 0 );
+}
 
-	nSwitch::tUniqueName name;
-	tSmartPtr<nSwitch::tAddress> address;
+// FUNCTION: STARFLEETOP 0x005c6b96
+void fn_005c5e5a_target::fn_005c6b96()
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_d4->vfunction6();
+}
+
+// The entry is in unsorted/fn_005c6e0f_entry.h; empty lines keep the line numbers.
+#include "unsorted/fn_005c6e0f_entry.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: the value of the map's nodes: a relay's name and its entry.
+struct fn_005c6bde_value
+{
+	nSwitch::tUniqueName first;
+	fn_005c6e0f_entry second;
 };
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005C7000.cpp; the original sets no unwind
+// state before calling it, so here it takes the throw().
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/tCharacterCtlrS.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: announces the turn to every relay whose interval it ends, and counts them.
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709), operator* (0x00604259) and Done
+// (0x005f4352) each by its one symbol.
+// FUNCTION: STARFLEETOP 0x005c6bde
+void fn_005c5e5a_target::fn_005c6bde()
+{
+	tOptex::tGuard guard( &m_b8 );
+	nStoredProcedureArguments::tTurnAnnouncement announcement( m_100, m_160 );
+	tSingleAccessWrapper< std::vector< int > >::iPtr relays = m_130.Lock();
+
+	for( fn_005c764f_Tree::iterator it = ( (fn_005c764f_Tree&)*(tAccessPointer< int, int >&)relays ).begin();
+		it != ( (fn_005c764f_Tree&)*(tAccessPointer< int, int >&)relays ).end(); it.fn_005c7249() )
+	{
+		fn_005c6e0f_entry& entry = ( (fn_005c6bde_value&)it.ptr->value ).second;
+		if( entry.fn_005c6478( m_100.fn_0055f269() ) &&
+			!( (fn_00717950_object*)entry.fn_005c648c().Get() )->fn_00717950() )
+		{
+			m_15c++;
+			m_cc->fn_00714020( entry.fn_005c648c().Get(), 1, &announcement );
+		}
+	}
+	( (tAccessPointer_0060422e&)relays ).Done();
+
+	if( m_160 )
+	{
+		m_161 = true;
+		fn_005c6ea1();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005c6d63
+bool fn_005c5e5a_target::fn_005c6d63( const nSwitch::tUniqueName& name, int32u turns )
+{
+	tOptex::tGuard guard( &m_b8 );
+	fn_005c6e0f_entry entry( name, turns );
+	tSingleAccessWrapper< std::vector< int > >::iPtr relays = m_130.Lock();
+
+	( (fn_005c764f_Tree&)*(tAccessPointer< int, int >&)relays ).fn_005c7187( name ) = entry;
+	( (tAccessPointer_0060422e&)relays ).Done();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x005c6e0f
 fn_005c6e0f_entry::~fn_005c6e0f_entry()
 {
+}
+
+// HYPOTHESIS: the casts: the name's assignment (0x00715500) is declared on fn_00715500_Object.
+// FUNCTION: STARFLEETOP 0x005c6e4b
+fn_005c6e0f_entry& fn_005c6e0f_entry::operator=( const fn_005c6e0f_entry& other )
+{
+	((fn_00715500_Object*)&name)->fn_00715500( (int32u)&other.name );
+	address = other.address.Get();
+	field_34 = other.field_34;
+	return *this;
 }
 
 #include "unsorted/tCurrentTime.h"
@@ -182,4 +301,51 @@ public:
 tCurrentTime fn_005c6e83_owner::fn_005c6e83()
 {
 	return m_100;
+}
+
+// FUNCTION: STARFLEETOP 0x005c6ea1
+void fn_005c5e5a_target::fn_005c6ea1()
+{
+	tOptex::tGuard guard( &m_b8 );
+	if( m_161 && m_15c == 0 )
+	{
+		m_161 = false;
+		m_160 = false;
+		m_cc->fn_00714000( &m_164, m_1ac, NULL );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005c6f12
+void fn_005c5e5a_target::fn_005c6f12()
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_15c--;
+	fn_005c6ea1();
+}
+
+#include "unsorted/nStoredProcedureArguments__tTurnRequest.h"
+
+// FUNCTION: STARFLEETOP 0x005c6f5c
+void fn_005c5e5a_target::fn_005c6f5c( int param_1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+	nStoredProcedureArguments::tTurnRequest request( m_ac, 1 );
+	m_cc->fn_00714020( m_d0.Get(), 3, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x005c6ffb
+void fn_005c5e5a_target::fn_005c6ffb( bool param_1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+	if( m_dc.fn_005c7bc0() )
+	{
+		if( param_1 )
+		{
+			m_d4->vfunction2( m_dc.fn_005c7bf0(), m_dc.fn_005c7bf0(), m_d8, 0 );
+		}
+		else
+		{
+			fn_005c6b96();
+		}
+	}
 }

@@ -38,21 +38,32 @@ long __fastcall fn_005c7f5d(tCurrentTime* param_1)
 // this lane) has no declaration for it, so a free function stands in.
 long __fastcall fn_005c7fbb(tCurrentTime* param_1, long param_2);
 
+// MATCH-ONLY: a __fastcall function passes a struct argument on the stack, which gives the call
+// of the __thiscall member 0x005c7fbb under the one symbol it has.
+struct fn_005c7fbb_index
+{
+    long value;
+};
+typedef long (__fastcall* fn_005c7fbb_member)(tCurrentTime*, fn_005c7fbb_index);
+
+// HYPOTHESIS: the original pushes the index before it loads ecx at both calls of 0x005c7fbb, as a
+// __thiscall member call does, and keeps the object in edi and the index in esi; this build has the
+// two loads and the two registers the other way round.
 // FUNCTION: STARFLEETOP 0x005c7f7c
 long __fastcall fn_005c7f7c(tCurrentTime* param_1)
 {
-    long i = 0;
+    fn_005c7fbb_index i;
+    i.value = 0;
     do
     {
         fn_005c7f5d(param_1);
-        fn_005c7fbb(param_1, i);
-        if (fn_005c7f5d(param_1) <= fn_005c7fbb(param_1, i))
+        ((fn_005c7fbb_member)fn_005c7fbb)(param_1, i);
+        if (fn_005c7f5d(param_1) <= ((fn_005c7fbb_member)fn_005c7fbb)(param_1, i))
         {
-            return i;
+            break;
         }
-        i++;
-    } while (i < 3);
-    return i;
+    } while (++i.value < 3);
+    return i.value;
 }
 
 // FUNCTION: STARFLEETOP 0x005c7fb3

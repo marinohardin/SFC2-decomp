@@ -9,12 +9,42 @@
 
 #include <map>
 #include <vector>
+#include "unsorted/tAICharacterParameters.h"
+
+// The copies claimed in unsorted/fn_00552000.cpp.
+template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X );
+template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
 
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: as in unsorted/fn_005B7000.cpp, the SDK's inline Leave with throw(): the original sets
+// no unwind state before the guard's release.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -25,21 +55,38 @@ public:
 	void fn_005a9959( int value );
 };
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
-class fn_005bbcab_owner
-{
-public:
-	// HYPOTHESIS: 0x005bb7d9 is taken to be this class's: it locks the same optex at +0x18.
-	int fn_005bb7d9( unsigned long mask );
-	// HYPOTHESIS: taken to be this class's: same optex at +0x18, same member at +0x7e0.
-	void fn_005bbc61( int value );
-	int *fn_005bbcab();
+#include "unsorted/fn_005bbcab_owner.h"
 
-	char	pad00[0x18];
-	tOptex	m_18;
-	char	pad2c[0x7b4];
-	int	m_7e0;
-};
+#include <stdlib.h>
+#include "Meta/Servers/Map/MapCtlrS.h"
+#include "unsorted/fn_005b77ce_owner.h"
+#include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
+
+// HYPOTHESIS: the cast: 0x005b779f is claimed on a class of its own with the same optex and hexes.
+// FUNCTION: STARFLEETOP 0x005bb183
+tHexPoint tMapCtlrS::fn_005bb183( int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	tHexPoint point( 0, 0 );
+	std::vector< tHexPoint >& starts = m_650[param_1];
+	unsigned int count = starts.size();
+	if( count != 0 )
+	{
+		unsigned int index = rand() % count;
+		tMetaMapHex hex = ( (fn_005b77ce_owner*)this )->fn_005b779f( starts[index] );
+		std::vector< tHexPoint > points = hex.fn_00539ff1( m_40, m_44 );
+		points.push_back( starts[index] );
+		count = points.size();
+		index = rand() % count;
+		point = points[index];
+	}
+	else
+	{
+		point = tHexPoint( rand() % m_40, rand() % m_44 );
+	}
+	return point;
+}
 
 // FUNCTION: STARFLEETOP 0x005bb7d9
 int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
@@ -56,6 +103,32 @@ int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
 	m_18.Leave();
 
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x005bb802
+void fn_005bbcab_owner::fn_005bb802( const std::vector<tAICharacterParameters>& parameters, bool replace )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	if( replace )
+	{
+		m_614 = parameters;
+	}
+	else
+	{
+		m_614.insert( m_614.end(), parameters.begin(), parameters.end() );
+	}
+}
+
+// HYPOTHESIS: the cast: the caller knows the object as fn_005bbbcb_Object; its optex at +0x18 is
+// that of fn_005bbcab_owner.
+// FUNCTION: STARFLEETOP 0x005bb86e
+void fn_005bbbcb_Object::fn_005bb86e( std::vector<nDatabase::tID>* param_1 )
+{
+	fn_005bbcab_owner* owner = (fn_005bbcab_owner*)this;
+	tOptex::tGuard guard( &owner->m_18 );
+
+	owner->m_624.fn_0053f5d9( owner->m_624.end(), param_1->begin(), param_1->end() );
 }
 
 // FUNCTION: STARFLEETOP 0x005bbc61

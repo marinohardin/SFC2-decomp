@@ -29,11 +29,12 @@ public:
 	virtual void WriteStream( std::ostream* stream, std::string prefix );				// slot 5
 
 protected:
-	// HYPOTHESIS: not recovered; the size is the class recovery's estimate.
-	int8u field_20[0x3c - 0x20];
+	// HYPOTHESIS: not recovered; the size is the room 0x005b793a leaves for the object in its frame.
+	int8u field_20[0x154 - 0x20];
 };
 
-// HYPOTHESIS: 0x3c bytes, the class recovery's estimate (no allocation seen).
-typedef char tDataFactory_size_is_0x3c[sizeof(tDataFactory) == 0x3c ? 1 : -1];
+// HYPOTHESIS: 0x154 bytes: 0x005b793a has one as a local variable, and the next variable in its
+// frame starts that far above it.
+typedef char tDataFactory_size_is_0x154[sizeof(tDataFactory) == 0x154 ? 1 : -1];
 
 #endif
