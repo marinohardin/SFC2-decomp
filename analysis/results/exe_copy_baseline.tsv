@@ -14,6 +14,10 @@
 # identical, relocations included, to the SDK library's, and the exe holds only the 29-byte /O1 one.
 # The eleven basic_string destructor rows (0x005f762d), approved 2026-12-23: the exe holds two bodies of it, the
 # 8-byte /O1 one claimed and the 64-byte library one at 0x006f96b0; each /O2 copy is identical to the latter.
+# The 36 rows from Common/Database/DatabaseObject.cpp's CommonConstructor to the end, approved 2026-12-24: 28 copies
+# (tOptex, basic_string, tCallback<long>, tInterlockedScalar<bool>, nDatabase::tID, tGLPixFmt, tObject) are identical,
+# relocations included, to the SDK library's. The eight tVisObject destructor copies (0x004c00d1, 0x004c00b5) are in no
+# library; they are the same /O2 form, and ~tTableBox (0x00687690) and ~tGenericBitmap (0x006877d0) expand it.
 unit	symbol
 Common/CommandLineArgs.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/CommandLineArgs.cpp	??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
@@ -107,3 +111,39 @@ Common/Settings.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@s
 Common/Thread/Thread.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 unsorted/fn_0071D1F0.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+Common/Database/DatabaseObject.cpp	?CommonConstructor@tOptex@@IAEXW4eUse@tThreadState@@K_NPBX@Z
+Common/Debug/CallStack.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+Common/Thread/Thread.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+Common/Timer/HeartbeatTimer.cpp	??_G?$tCallback@J@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00687690.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_00687690.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_006877D0.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_006877D0.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_006F6000.cpp	??_G?$tCallback@J@@UAEPAXI@Z
+unsorted/fn_006FA000.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+unsorted/fn_0071B690.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_0071B690.cpp	?TryEnter@tOptex@@QAE_NXZ
+unsorted/fn_0071B690.cpp	?Leave@tOptex@@QAEXXZ
+unsorted/fn_0071C000.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_0071C000.cpp	?Leave@tOptex@@QAEXXZ
+unsorted/fn_00721000.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_00721000.cpp	?TryEnter@tOptex@@QAE_NXZ
+unsorted/fn_00721000.cpp	?Leave@tOptex@@QAEXXZ
+unsorted/fn_00722000.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_00724000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_00724000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/fn_00724000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+unsorted/fn_00724000.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+unsorted/fn_00725000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/fn_00725000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/fn_00725000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+unsorted/fn_00725000.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+unsorted/fn_0072B000.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_0072C000.cpp	??1tOptex@@QAE@XZ
+unsorted/fn_0072C000.cpp	?Leave@tOptex@@QAEXXZ
+unsorted/tDDTexFmt.cpp	??1tGLPixFmt@@UAE@XZ
+unsorted/tDDTexFmt.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/tVisGroup.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tVisGroup.cpp	??1tVisObject@@UAE@XZ
