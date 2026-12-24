@@ -3,6 +3,20 @@
 #include "unsorted/tScrollBar.h"
 #include "unsorted/tScrollBarButton.h"
 
+// FUNCTION: STARFLEETOP 0x004c8afe
+void tScrollBar::fn_004c8afe( tRect *rect )
+{
+	int width = field_72.mWidth() * 2;
+	int height = field_72.mHeight() * 2;
+	int margin = width > height ? width : height;
+	*rect = field_34;
+	// HYPOTHESIS: the SDK's inline tRect::mInset( -margin, -margin ), as in 0x004c8c6a.
+	int deltaX = -margin;
+	int deltaY = -margin;
+	rect->left += (short)deltaX;  rect->right  -= (short)deltaX;
+	rect->top  += (short)deltaY;  rect->bottom -= (short)deltaY;
+}
+
 // FUNCTION: STARFLEETOP 0x004c8c6a
 void tScrollBar::fn_004c8c6a( int x, int y )
 {

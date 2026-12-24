@@ -11,3 +11,11 @@ tListBox_Select* fn_004c7597()
 {
 	return new tListBox_Select;
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the list box colours' operator[] (0x004c75cc,
+// unsorted/tListBox_Base.h) out of line.
+void fn_004c75cc_use( std::map< int, c_tListBox_Base_Colors > *map )
+{
+	c_tListBox_Base_Colors &( std::map< int, c_tListBox_Base_Colors >::*index )( const int & ) = &std::map< int, c_tListBox_Base_Colors >::operator[];
+	( map->*index )( 0 );
+}

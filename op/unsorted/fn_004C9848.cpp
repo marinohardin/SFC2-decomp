@@ -5,6 +5,27 @@
 
 #include "unsorted/tVarImageBtn.h"
 
+// HYPOTHESIS: a button derived from tVarImageBtn, with the state it shows at +0x180; its name
+// and its other members are not known.
+class fn_004c9848_object : public tVarImageBtn
+{
+public:
+	void fn_004c9848( bool a );
+
+	int field_180;
+};
+
+// FUNCTION: STARFLEETOP 0x004c9848
+void fn_004c9848_object::fn_004c9848( bool a )
+{
+	field_17c = a;
+	field_70 = field_180;
+	if ( a )
+		field_70++;
+	vfunction42();
+	fn_0045f4c2();
+}
+
 // HYPOTHESIS: a class that adds nothing to tVarImageBtn; its constructor is inline in the factory.
 class fn_004c987b_object : public tVarImageBtn
 {
