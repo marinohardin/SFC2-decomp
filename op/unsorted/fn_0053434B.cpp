@@ -58,7 +58,7 @@ public:
     void* field_00;
     char* field_04;
 };
-
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 // MATCH-ONLY: the library vector of entry pointers that the fn_005717f7_vector members below
 // stand for (their destructor is the folded 0x00571a7a); its size, index and push_back are used.
 inline std::vector< fn_00534461_entry* >& fn_00534461_entries(fn_005717f7_vector& v)

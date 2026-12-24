@@ -6,7 +6,7 @@
 
 // The entry type the symbol table names for the folded push_back of pointer vectors (0x00534e70).
 class fn_00534461_entry;
-
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 // HYPOTHESIS: a 12-byte record (key, value, flag) whose defaults the allocation below stores
 // (-1, 100.0, true); its real name is not known.
 struct fn_00443f52_entry

@@ -106,6 +106,9 @@ void fn_004345bf_use( std::vector< fn_004345bf_elem >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
+// The insert of a count of copies is defined below; the one-element insert calls it.
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
+
 // MATCH-ONLY: the library's single-element insert for the entry pointer vectors; the original is
 // the template in the library header. It is written out here so that it has source lines in this
 // unit: it passes a count of one to the out-of-line insert at 0x0043463f.
@@ -118,5 +121,39 @@ std::vector< fn_00534461_entry* >::iterator std::vector< fn_00534461_entry* >::i
 	return begin() + _O;
 }
 
-// MATCH-ONLY: nothing in this unit calls the insert above, and it is only emitted with the class.
+// The library's vector::insert( iterator, size_type, const T& ), which the insert above calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0043463f
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: nothing in this unit calls the one-element insert above, and it is only emitted with the class.
 template class std::vector< fn_00534461_entry* >;
