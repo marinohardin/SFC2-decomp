@@ -13,6 +13,10 @@ class tObject_00568538
 {
 public:
 	void fn_00568538( const nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse& response );
+
+	// HYPOTHESIS: the object has the response's layout (0x00568538 is its copy assignment);
+	// tKillShips' destructor destroys a response here.
+	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse m_0;
 };
 
 // HYPOTHESIS: RTTI names the class; members are those 0x005682b2 uses.
