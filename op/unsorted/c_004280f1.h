@@ -26,6 +26,8 @@ public:
 class c_0045139e : public nDataStore::tStreamable
 {
 public:
+    // HYPOTHESIS: the original's tItemRates copy constructor (0x00487b7d), called out of line.
+    c_0045139e(const c_0045139e& other);
     virtual void StreamOut(nDataStore::tOutput& output) const;
     virtual void StreamIn(nDataStore::tInput& input);
 

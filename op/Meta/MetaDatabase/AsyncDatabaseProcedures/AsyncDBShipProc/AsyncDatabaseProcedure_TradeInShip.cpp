@@ -2,6 +2,7 @@
 #include "Common/Exceptions/Validate.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/c_00546027.h"
+#include "unsorted/c_004280f1.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabase.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
@@ -10,6 +11,7 @@
 #include "Switch/Switch.h"
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tStoresState.h"
 
 using namespace nAsyncDatabaseProcedure;
 
@@ -69,14 +71,11 @@ void tTradeInShip::fn_0056964b( const nDataStore::tBuffer* pBuffer )
 				// functions take the ship's ID through the key types their unit guessed.
 				double tradeInRate = ( (tTradeInRates*)&fRequest )->fGetRate( (const std::string&)m_224 );
 				double repairRate = ( (tShipRepairRates*)&fRequest )->fGetRate( (fShipRepairRateNode*)&m_224 );
-				// HYPOTHESIS: the original copies the item rates the third table returns into a
-				// local c_0045139e here and hands it, with the two rates, to fn_0054606f, which
-				// returns the price:
-				//	c_0045139e itemRates = *(c_0045139e*)( (tShipItemRates*)&fRequest )->fGetRateAddress( (fShipRepairRateNode*)&m_224 );
-				//	int price = ( (c_00546027*)&*ship )->fn_0054606f( tradeInRate, repairRate, itemRates );
-				// c_0045139e is declared only inside unsorted/fn_00546000.cpp, so those lines wait
-				// for it to move to a header.
-				int price = 0;
+				// HYPOTHESIS: the item rates the third table returns are copied into a local and
+				// handed, with the two rates, to fn_0054606f, which returns the price. Its
+				// parameter has the stand-in name unsorted/fn_00546000.cpp gives the class.
+				tStoresState::tItemRates itemRates( *(tStoresState::tItemRates*)( (tShipItemRates*)&fRequest )->fGetRateAddress( (fShipRepairRateNode*)&m_224 ) );
+				int price = ( (c_00546027*)&*ship )->fn_0054606f( tradeInRate, repairRate, *(c_0045139e*)&itemRates );
 				character->fn_0054a8c8();
 				character->fn_005437a5( m_224 );
 				character->fn_005430d3( -price );
