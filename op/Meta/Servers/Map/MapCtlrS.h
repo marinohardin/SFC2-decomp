@@ -105,6 +105,8 @@ public:
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
 	int fn_005baa25( const std::string& param_1 );
+	// HYPOTHESIS: taken to be this class's: same optex, and it indexes the vectors at +0x650.
+	tHexPoint fn_005bb183( int param_1 );
 	// The callback the constructor builds (tMemberCallback<tMapCtlrS, unsigned long>, RTTI).
 	void fn_005bbb07( unsigned long param_1 );
 	// HYPOTHESIS: the member types follow the destructor; the ranges kept as char arrays are
@@ -115,7 +117,7 @@ public:
 	// The original reads the vector bounds at +0x34 and +0x38, then indexes 0xd0-byte hexes.
 	std::vector< tMetaMapHex > m_30;
 	long m_40;
-	char m_44[0x4];
+	long m_44;
 	std::string m_48;
 	fn_005717f7_vector m_58;
 	fn_005717f7_vector m_68;

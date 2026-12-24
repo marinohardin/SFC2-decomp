@@ -57,23 +57,35 @@ public:
 
 #include "unsorted/fn_005bbcab_owner.h"
 
+#include <stdlib.h>
+#include "Meta/Servers/Map/MapCtlrS.h"
+#include "unsorted/fn_005b77ce_owner.h"
 
+// HYPOTHESIS: the cast: 0x005b779f is claimed on a class of its own with the same optex and hexes.
+// FUNCTION: STARFLEETOP 0x005bb183
+tHexPoint tMapCtlrS::fn_005bb183( int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	tHexPoint point( 0, 0 );
+	std::vector< tHexPoint >& starts = m_650[param_1];
+	unsigned int count = starts.size();
+	if( count != 0 )
+	{
+		unsigned int index = rand() % count;
+		tMetaMapHex hex = ( (fn_005b77ce_owner*)this )->fn_005b779f( starts[index] );
+		std::vector< tHexPoint > points = hex.fn_00539ff1( m_40, m_44 );
+		points.push_back( starts[index] );
+		count = points.size();
+		index = rand() % count;
+		point = points[index];
+	}
+	else
+	{
+		point = tHexPoint( rand() % m_40, rand() % m_44 );
+	}
+	return point;
+}
 
 // FUNCTION: STARFLEETOP 0x005bb7d9
 int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
