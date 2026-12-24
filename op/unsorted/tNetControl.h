@@ -149,7 +149,10 @@ public:
 	char *fn_00432cea();
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
 	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
-	void fn_0043289d();
+	bool fn_0043289d();	// sets al on return
+	bool fn_00432a9e( int n );	// HYPOTHESIS: argument and return types, from 0x00432cce's push and store
+	// HYPOTHESIS: sets the player's field_6C, then the byte at 0x008f5b89 under the lock.
+	void fn_00432fcf( int aPlayer, unsigned char aValue );
 	// HYPOTHESIS: like fn_00431e6e, and stores the player the event is about (0x0047ad51 streams it as a long).
 	int fn_00431e04( long *aPlayer );
 	int fn_00431e3c();	// HYPOTHESIS: like fn_00431e6e, for another kind of event (0x004ada57 acts on 3)

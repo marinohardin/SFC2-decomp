@@ -597,6 +597,18 @@ bool tNetControl::fn_004326aa( const tString & s, const tString * t )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0043289d
+bool tNetControl::fn_0043289d()
+{
+	{
+		fn_0060f640_str a( 0 );
+		fn_0060f640_str b( 0 );
+		( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
+	}
+	g_008f5b80 |= 4;
+	return true;
+}
+
 // HYPOTHESIS: the owner is unknown; the member at +0x8d00 is an object of unknown class whose virtual function at slot 36 is forwarded.
 class fn_004329a1_member
 {
@@ -653,4 +665,64 @@ public:
 void fn_004329a1_owner::fn_004329a1()
 {
 	m_8d00->vfunction36();
+}
+
+extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
+
+// HYPOTHESIS: a GUID whose first four bytes can also hold a number; the class and its name are
+// not known.
+class fn_00432c88_Object
+{
+public:
+	fn_00432c88_Object( GUID aGuid = g_007bb028, unsigned long aNumber = 0 );
+
+	GUID	m_0;
+};
+
+// FUNCTION: STARFLEETOP 0x00432c88
+inline fn_00432c88_Object::fn_00432c88_Object( GUID aGuid, unsigned long aNumber )
+	: m_0( g_007bb028 )
+{
+	m_0.Data1 = 0;
+	if( memcmp( &aGuid, &g_007bb028, sizeof( GUID ) ) )
+	{
+		m_0 = aGuid;
+	}
+	if( aNumber )
+	{
+		m_0.Data1 = aNumber;
+	}
+}
+
+// MATCH-ONLY: 0x00432dca has the constructor at 0x00432c88 expanded in it, so it is inline;
+// this emits the out-of-line copy. It has no address in the original and is never called.
+#pragma inline_depth( 0 )
+void fn_emit_fn_00432c88_Object()
+{ fn_00432c88_Object object; }
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00432cce
+int tNetControl::fn_00432cce( bool *ready, int n )
+{
+	*ready = fn_00432a9e( n );
+	return field_8CC0;
+}
+
+#include "unsorted/fn_004309ad_Object.h"
+
+// HYPOTHESIS: the record 0x00432cea returns; only the two members its constructor builds are known.
+class fn_00432dca_Object
+{
+public:
+	fn_00432dca_Object();
+
+	char					pad00[0xcc];
+	fn_00432c88_Object		m_cc;
+	char					pad_dc[0x4];
+	fn_004309ad_Object		m_e0;
+};
+
+// FUNCTION: STARFLEETOP 0x00432dca
+fn_00432dca_Object::fn_00432dca_Object()
+{
 }
