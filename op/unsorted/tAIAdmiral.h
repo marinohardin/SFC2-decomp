@@ -54,6 +54,12 @@ public:
 	bool fn_0051c668(int aID);
 	// HYPOTHESIS: gives the captain the value for the ship with the ID (0x0051c76f passes 1).
 	bool fn_0051c6fc(int aID, int aValue);
+	// HYPOTHESIS: drops the target entry with the ID; true when there was one.
+	bool fn_0051c7af(int aID);
+	// HYPOTHESIS: drops the entries of every ship of the team.
+	bool fn_0051c7e3(int aTeam);
+	// HYPOTHESIS: whether the ship is one to attack, from its team's value and relation.
+	bool fn_0051cb40(tEntity *aShip, bool aWarOnly);
 	// HYPOTHESIS: chooses a target for the captain with the ID and returns it, its ID first.
 	tObject_0051c81f_result fn_0051c81f(int aID, int param_3, int param_4, bool param_5);
 	bool fn_0051bf99(int aTeam, int aValue);

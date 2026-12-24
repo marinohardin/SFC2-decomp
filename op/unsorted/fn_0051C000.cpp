@@ -17,6 +17,10 @@
 
 extern tEntityMgr g_008e1060;
 
+// MATCH-ONLY: the two library erases claimed below, declared before their first use.
+template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _P );
+template<> inline std::vector<fn_0051cb7d_element>::iterator std::vector<fn_0051cb7d_element>::erase( iterator _F, iterator _L );
+
 // MATCH-ONLY: 0x0051c1f3 is claimed as void, but hands on the captain 0x0051c210 returns.
 typedef tAICaptain *(tAIAdmiral::*fn_0051c1f3_captain)(long aID);
 
@@ -109,6 +113,53 @@ bool tAIAdmiral::fn_0051c76f(int param_1, int param_2)
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x0051c7af
+bool tAIAdmiral::fn_0051c7af(int aID)
+{
+	bool found = false;
+	typedef std::vector<tObject_0051e3ac_entry> entry_vector;
+	for (entry_vector::iterator it = ((entry_vector *)&m_vector98)->begin(); it != ((entry_vector *)&m_vector98)->end(); ++it)
+	{
+		if (it->fID == aID)
+		{
+			((entry_vector *)&m_vector98)->erase(it);
+			found = true;
+			break;
+		}
+	}
+	return found;
+}
+
+// FUNCTION: STARFLEETOP 0x0051c7e3
+bool tAIAdmiral::fn_0051c7e3(int aTeam)
+{
+	std::vector<int> *ships = gObject_0090be60->fn_00426f1a(aTeam);
+	if (!ships)
+		return false;
+	for (std::vector<int>::iterator it = ships->begin(); it != ships->end(); ++it)
+		fn_0051c7af(*it);
+	return true;
+}
+
+// HYPOTHESIS: relation 6 is war, as 0x00427581's other callers use it. The original has one
+// false exit, straight after the first test, which the later tests jump back to; this body gets
+// its false and true exits elsewhere.
+// FUNCTION: STARFLEETOP 0x0051cb40
+bool tAIAdmiral::fn_0051cb40(tEntity *aShip, bool aWarOnly)
+{
+	int team = aShip->fTeam;
+	if (!field_c4[team])
+		return false;
+	int relation = gObject_0090be60->fn_00427581(field_88, team);
+	if (relation == 6)
+		return true;
+	if (!aWarOnly)
+		return false;
+	if (relation == 2)
+		return false;
+	return true;
+}
+
 
 // The library vector's range assign, the game's copy; it calls the vector's range erase (0x0051cf20)
 // and range insert (0x0051cc8b).
@@ -124,6 +175,28 @@ template<> inline void std::vector<fn_0051cb7d_element, std::allocator<fn_0051cb
 // MATCH-ONLY: never called; it makes VC6 emit the specialization above, which nothing else in
 // this unit calls.
 void (std::vector<fn_0051cb7d_element>::*g_fn_0051cb7d)(const fn_0051cb7d_element*, const fn_0051cb7d_element*) = &std::vector<fn_0051cb7d_element>::assign;
+
+// The library vector's single erase for the target entries, called by 0x0051c7af.
+// MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.
+// FUNCTION: STARFLEETOP 0x0051cc4c
+template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _P )
+{
+	copy( _P + 1, end(), _P );
+	_Destroy( _Last - 1, _Last );
+	--_Last;
+	return (_P);
+}
+
+// The library vector's range erase, called by 0x0051cb7d.
+// MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.
+// FUNCTION: STARFLEETOP 0x0051cf20
+template<> inline std::vector<fn_0051cb7d_element>::iterator std::vector<fn_0051cb7d_element>::erase( iterator _F, iterator _L )
+{
+	iterator _S = copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
 
 // HYPOTHESIS: the list's node allocator, as 0x00525bac; pointer-sized words stand in for the node
 // type.

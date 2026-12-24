@@ -27,6 +27,12 @@ struct fn_0051d7cf_Entry {
     void (*m0c)(long, char, long, long, long);
 };
 
+// HYPOTHESIS: the object 0x0051d612 asks for a slot's handle, through its second virtual function.
+struct fn_0051d612_Source {
+    virtual void v00();
+    virtual long v04(char index);
+};
+
 // HYPOTHESIS: holds ten records and five slots of owned objects with a virtual destructor, plus five flag bytes; names unknown
 struct fn_0051d5d9_Holder {
     char m00;
@@ -37,6 +43,7 @@ struct fn_0051d5d9_Holder {
     char mD0[5];
     fn_0051d5d9_Holder* fn_0051d592();
     void fn_0051d5d9();
+    char fn_0051d612(long aArg, fn_0051d612_Source* aSource, long aValue1, long aValue2);
     void fn_0051d6de(char index);
     void fn_0051d7cf();
 };

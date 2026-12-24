@@ -22,6 +22,23 @@ template<> void _Insertion_sort_1( fn_0051cb7d_element* _F, fn_0051cb7d_element*
 			}
 		}
 }
+
+// HYPOTHESIS: the library's partition (<algorithm>, std::sort's helper) over the same elements.
+// MATCH-ONLY: written as a specialization, as 0x0051d354.
+// FUNCTION: STARFLEETOP 0x0051d497
+template<> fn_0051cb7d_element* _Unguarded_partition( fn_0051cb7d_element* _F, fn_0051cb7d_element* _L, fn_0051cb7d_element _Piv )
+{
+	for (; ; ++_F)
+	{
+		for (; *_F < _Piv; ++_F)
+			;
+		for (; _Piv < *--_L; )
+			;
+		if (_L <= _F)
+			return (_F);
+		iter_swap(_F, _L);
+	}
+}
 };
 
 // HYPOTHESIS: a small record whose constructor stores three values; class name unknown
@@ -159,6 +176,45 @@ struct fn_0051d9ba_Object {
 
 fn_0045a7c2_Object* fn_0045a7c2();
 
+// STAND-IN: fn_0051d6c5_Object 0x0051d6c5 class unknown; owner of a table of five slots at +0xa8
+struct fn_0051d6c5_Object {
+    char pad[0xa8];
+    long m_a8[5];
+    char fn_0051d6c5();
+};
+
+void __stdcall fn_0051d68e(long param_1, fn_0051d9ba_Object** param_2);
+
+// MATCH-ONLY: 0x0051d612 loads ecx with the holder before it calls 0x0051d68e, as for a member
+// that does not use this; 0x0051d68e is claimed as a free stdcall function. The call goes through
+// a fastcall type whose stack arguments are wrapped, so that only ecx is loaded.
+struct fn_0051d612_Long { long v; };
+struct fn_0051d612_Ptr { fn_0051d9ba_Object** v; };
+typedef void (__fastcall *fn_0051d612_Call)(void*, fn_0051d612_Long, fn_0051d612_Ptr);
+
+// FUNCTION: STARFLEETOP 0x0051d612
+char fn_0051d5d9_Holder::fn_0051d612(long aArg, fn_0051d612_Source* aSource, long aValue1, long aValue2)
+{
+    char result;
+    if (mA4 < 5) {
+        mA4++;
+        char slot = ((fn_0051d6c5_Object*)this)->fn_0051d6c5();
+        result = -1;
+        if (slot != result) {
+            long handle = aSource->v04(slot);
+            fn_0051d530_Record* record = new fn_0051d530_Record(handle, aValue1, aValue2);
+            mA8[slot] = (fn_0051d7cf_Entry*)record;
+            fn_0051d612_Long arg = { aArg };
+            fn_0051d612_Ptr ptr = { (fn_0051d9ba_Object**)record };
+            ((fn_0051d612_Call)fn_0051d68e)(this, arg, ptr);
+            result = slot;
+        }
+    }
+    else
+        result = -1;
+    return result;
+}
+
 // FUNCTION: STARFLEETOP 0x0051d68e
 void __stdcall fn_0051d68e(long param_1, fn_0051d9ba_Object** param_2)
 {
@@ -166,13 +222,6 @@ void __stdcall fn_0051d68e(long param_1, fn_0051d9ba_Object** param_2)
     fn_0045a7c2()->v18((long)*param_2, 0x4000);
     fn_0045a7c2()->v3c((long)*param_2, 100);
 }
-
-// STAND-IN: fn_0051d6c5_Object 0x0051d6c5 class unknown; owner of a table of five slots at +0xa8
-struct fn_0051d6c5_Object {
-    char pad[0xa8];
-    long m_a8[5];
-    char fn_0051d6c5();
-};
 
 // FUNCTION: STARFLEETOP 0x0051d6c5
 char fn_0051d6c5_Object::fn_0051d6c5()
