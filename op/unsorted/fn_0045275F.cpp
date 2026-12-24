@@ -35,6 +35,24 @@ template<> inline void _Construct( fn_00452b6f_elem* _P, const fn_00452b6f_elem&
 }
 };
 
+// HYPOTHESIS: the library's destructor of the vector of the element above, by the stride and
+// the virtual destruction; c_0045139e's member c_0045275f (unsorted/c_004280f1.h) is likely this
+// vector.
+// MATCH-ONLY: written out as a specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x0045275f
+template<> std::vector< fn_00452b6f_elem >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the destructor above out of line.
+void fn_0045275f_use( std::vector< fn_00452b6f_elem >* elements )
+{
+	elements->~vector();
+}
+
 // The library's vector::reserve for this element.
 // FUNCTION: STARFLEETOP 0x0045298d
 template<> void std::vector< fn_00452b6f_elem >::reserve( size_type _N )

@@ -2,6 +2,8 @@
 // Evidence:  page (original file unknown)
 
 #include <string>
+#include <time.h>
+#include "unsorted/fn_004d290d_object.h"
 
 #include "unsorted/tState_CampaignSelector.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -92,12 +94,21 @@ public:
 	void fn_00478db4();
 	std::string fn_00478def(const std::string &arg);
 	std::string fn_00478e2a(const std::string &arg);
+	void fn_00478ec6(const std::string &text, int seconds, bool exit);
+	double fn_00478f66();
+	void fn_00479149();
 
-	char pad_000[0x13c];
+	char pad_000[0xd4];
+	fn_004d290d_object m_d4;
+	char pad_138[0x13c - 0xd4 - sizeof(fn_004d290d_object)];
 	long m_13c;
 	char pad_140[0x144 - 0x140];
 	std::string m_144;
-	char pad_154[0x17c - 0x154];
+	std::string m_154;
+	char pad_164[0x168 - 0x164];
+	double m_168;
+	double m_170;
+	long m_178;
 	bool m_17c;
 };
 
@@ -119,4 +130,30 @@ std::string fn_00478db4_owner::fn_00478def(const std::string &arg)
 {
 	m_144 = "";
 	return fn_00478e2a(arg);
+}
+
+// FUNCTION: STARFLEETOP 0x00478e2a
+std::string fn_00478db4_owner::fn_00478e2a(const std::string &arg)
+{
+	m_144 = m_144 + "\n" + arg;
+	return m_144;
+}
+
+// HYPOTHESIS: a free function that takes a panel name and a rectangle, as for 0x004602b2;
+// 0x00849740 holds a pointer to a panel name.
+void fn_004d31ed(const char *arg, int a, int b, int width, int height);
+extern char *g_00849740;
+
+// FUNCTION: STARFLEETOP 0x00478ec6
+void fn_00478db4_owner::fn_00478ec6(const std::string &text, int seconds, bool exit)
+{
+	m_154 = text;
+	m_168 = time(0);
+	m_178 = 0;
+	m_170 = seconds;
+	fn_00479149();
+	fn_004d31ed(g_00849740, 0, 0, 0x280, 0x1e0);
+	m_d4.fn_004d269b(g_00849740, "AcceptYesNo", false);
+	m_d4.fn_004d269b(g_00849740, "ExitYesNo", exit);
+	fn_00478f66();
 }
