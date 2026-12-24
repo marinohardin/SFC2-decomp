@@ -854,7 +854,7 @@ fn_0053a73a_map::iterator fn_0053a73a_map::tree::erase( iterator first, iterator
 	}
 }
 
-// Not claimed: 0x0053aa7a is shared with tListBox_Base's std::map< int, ... >::find (0x004c6d35).
+// Not claimed here: 0x0053aa7a is claimed on the std::map< long, float > instance below.
 fn_0053a73a_map::iterator fn_0053a73a_map::find( const int32& key )
 {
 	// MATCH-ONLY: view the container as the library's map< long, long >, whose out-of-line
@@ -862,6 +862,23 @@ fn_0053a73a_map::iterator fn_0053a73a_map::find( const int32& key )
 	std::map< long, long >::iterator lb = ( (std::map< long, long > *)this )->lower_bound( key );
 	iterator p( (node *)lb._Mynode() );
 	return ( p.m_node == m_tree.m_head || key < p.m_node->first ? end() : p );
+}
+
+// The find of a std::map< long, float >, which calls the lower bound folded at 0x004793a8.
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+
+// FUNCTION: STARFLEETOP 0x0053aa7a
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv )
+{
+	iterator _P = lower_bound( _Kv );
+	return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0053aa7a_use( fn_0053aa7a_tree * tree, const long & key )
+{
+	fn_0053aa7a_tree::iterator ( fn_0053aa7a_tree::*find )( const long & ) = &fn_0053aa7a_tree::find;
+	( tree->*find )( key );
 }
 
 // FUNCTION: STARFLEETOP 0x0053aab4

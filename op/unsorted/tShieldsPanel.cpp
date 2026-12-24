@@ -12,6 +12,7 @@
 extern tEntityMgr g_008e1060;
 
 class fn_004d3ef7_object;
+void fn_004d3306( long arg1 );
 fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 
 // HYPOTHESIS: only the name is known (RTTI); it derives from tVisObject as far as the cast here
@@ -50,6 +51,12 @@ tShieldsPanel::tShieldsPanel( tBaseWeapon *weapon )
 	field_0c = dynamic_cast<tMultiSelGroup *>(
 		(tVisObject *)fn_004d3232( (long)"ShieldSelector", (long)"A6_TEMPLATE", g_00917098, 0, 0 ) );
 	fn_00491d91();
+}
+
+// FUNCTION: STARFLEETOP 0x00491d53
+tShieldsPanel::~tShieldsPanel()
+{
+	fn_004d3306( (long) "ShieldSelector" );
 }
 
 // FUNCTION: STARFLEETOP 0x00491d91

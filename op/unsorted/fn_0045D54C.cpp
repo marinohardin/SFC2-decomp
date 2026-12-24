@@ -23,3 +23,14 @@ void fn_0045d54c()
 	for ( i = 0; i < 6; i++ )
 		fn_004d35ac( new tValueI<tString>, g_00843a78[i] );
 }
+
+// FUNCTION: STARFLEETOP 0x0045d5d6
+void fn_0045d5d6()
+{
+	int i;
+	for ( i = 0; i < 13; i++ )
+		fn_004d35fa( g_00843918[i][1] );
+
+	for ( i = 0; i < 6; i++ )
+		delete fn_004d35bf( g_00843a78[i], false );
+}
