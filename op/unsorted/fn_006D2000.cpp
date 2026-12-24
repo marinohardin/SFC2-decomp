@@ -6,6 +6,8 @@
 #include <set>
 
 #include "Common/SmartPtr.h"
+#include "unsorted/fn_0060ac82_tree.h"
+#include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tLanguageTag.h"
 
@@ -43,6 +45,134 @@ std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<
 // The set whose iterator's _Inc (0x006dc680) the original shares between its trees.
 typedef std::set< tSmartPtr<tLanguageTag> >::_Imp fn_006dc680_tree;
 template<> void fn_006dc680_tree::iterator::_Inc();
+
+// The members the linker shares between the trees with 4-byte values (_Buynode, the iterator's
+// _Dec) and between all trees (the two rotations), by the names the symbol table has.
+template<> fn_006dc680_tree::_Nodeptr fn_006dc680_tree::_Buynode( _Nodeptr _Parg, char _Carg );
+template<> void fn_006dc680_tree::iterator::_Dec();
+template<> void tTree_00613bc0::_Lrotate( _Nodeptr _X );
+template<> void tTree_00613bc0::_Rrotate( _Nodeptr _X );
+
+// MATCH-ONLY: these reach the library trees' protected members.
+struct fn_00687790_access : public fn_006dc680_tree
+{
+	void *fn_00687790( void *_Parg, char _Carg ) { return ( _Buynode( (_Nodeptr)_Parg, _Carg ) ); }
+};
+
+struct fn_00613b70_access : public tTree_00613bc0
+{
+	void fn_00613b70( void *_X ) { _Lrotate( (_Nodeptr)_X ); }
+	void fn_006d3d60( void *_X ) { _Rrotate( (_Nodeptr)_X ); }
+};
+
+struct fn_006d2bf0_access : public fn_006d3b10_tree
+{
+	node *_Buynode( node *_Parg, char _Carg )
+		{ return ( (node *)( (fn_00687790_access *)this )->fn_00687790( _Parg, _Carg ) ); }
+	void _Lrotate( node *_X ) { ( (fn_00613b70_access *)this )->fn_00613b70( _X ); }
+	void _Rrotate( node *_X ) { ( (fn_00613b70_access *)this )->fn_006d3d60( _X ); }
+};
+
+// HYPOTHESIS: the library's insert(const value_type&) (<xtree>), with the first _Insert expanded.
+// Not exact, as 0x006d3290: the original's two later returns of _Insert share one whole block, VC6
+// here repeats it; and the last two returns store the pair's bool before its iterator, here after.
+// One shared return in the source (a goto or a joined test) changes the registers of the whole
+// function; the results held in locals for one return at the end put the bool in a register.
+// FUNCTION: STARFLEETOP 0x006d2bf0
+fn_006d3b10_tree::_Pairib fn_006d3b10_tree::fn_006d2bf0(const value_type& _V)
+{
+	node *_X = _Root();
+	node *_Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+	{
+		_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X);
+	}
+	if (_Multi)
+	{
+		// MATCH-ONLY: _Insert(_X, _Y, _V) written out; the original expanded this call alone.
+		node *_Z = ((fn_006d2bf0_access *)this)->_Buynode(_Y, _Red);
+		_Left(_Z) = _Nil, _Right(_Z) = _Nil;
+		fn_006d4130(&_Value(_Z), _V);
+		++_Size;
+		if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
+		{
+			_Left(_Y) = _Z;
+			if (_Y == _Head)
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if (_Y == _Lmost())
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right(_Y) = _Z;
+			if (_Y == _Rmost())
+				_Rmost() = _Z;
+		}
+		for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red; )
+			if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+			{
+				_Y = _Right(_Parent(_Parent(_X)));
+				if (_Color(_Y) == _Red)
+				{
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Y) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					_X = _Parent(_Parent(_X));
+				}
+				else
+				{
+					if (_X == _Right(_Parent(_X)))
+					{
+						_X = _Parent(_X);
+						((fn_006d2bf0_access *)this)->_Lrotate(_X);
+					}
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					((fn_006d2bf0_access *)this)->_Rrotate(_Parent(_Parent(_X)));
+				}
+			}
+			else
+			{
+				_Y = _Left(_Parent(_Parent(_X)));
+				if (_Color(_Y) == _Red)
+				{
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Y) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					_X = _Parent(_Parent(_X));
+				}
+				else
+				{
+					if (_X == _Left(_Parent(_X)))
+					{
+						_X = _Parent(_X);
+						((fn_006d2bf0_access *)this)->_Rrotate(_X);
+					}
+					_Color(_Parent(_X)) = _Black;
+					_Color(_Parent(_Parent(_X))) = _Red;
+					((fn_006d2bf0_access *)this)->_Lrotate(_Parent(_Parent(_X)));
+				}
+			}
+		_Color(_Root()) = _Black;
+		return (_Pairib(iterator(_Z), true));
+	}
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(fn_006d3b10(_X, _Y, _V), true));
+	else
+		((fn_006dc680_tree::iterator *)&_P)->_Dec();
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(fn_006d3b10(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
 
 // HYPOTHESIS: the library's single-element tree erase, for a set of the element above; the
 // original's key and compare are not shown by the erase.
