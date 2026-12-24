@@ -9,16 +9,20 @@
 #include <string>
 #include <vector>
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_00571b81_vector.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tCurrentTime.h"
 
 // HYPOTHESIS: the 16-byte member at +0xa8 is assigned through its own out-of-line assignment
-// (0x00604f1d); its type is not identified.
-class fn_00604f1d_object
+// (0x00604f1d). 0x00461528 copies it through the copy constructor of a vector of pointers
+// (0x00571b81), so it is such a vector; its element type is not identified.
+class fn_00604f1d_object : public fn_005717f7_vector
 {
 public:
+    fn_00604f1d_object() {}
+    // MATCH-ONLY: the library vector's copy constructor. The unit that calls it defines this inline.
+    fn_00604f1d_object(const fn_00604f1d_object &other);
     fn_00604f1d_object &operator=(const fn_00604f1d_object &other);
-
-    char pad_000[0x10];
 };
 
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
