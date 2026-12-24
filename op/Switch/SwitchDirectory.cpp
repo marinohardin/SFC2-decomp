@@ -89,7 +89,7 @@ namespace nSwitch
 {
 
 // FUNCTION: STARFLEETOP 0x0071f160
-bool tSwitchDirectory::fn_0071f160()
+bool nSwitch::tSwitchDirectory::fn_0071f160()
 {
 	if( fCentralSwitch )
 		return true;
@@ -104,7 +104,7 @@ bool tSwitchDirectory::fn_0071f160()
 }
 
 // FUNCTION: STARFLEETOP 0x0071f1d0
-void tSwitchDirectory::fn_0071f1d0()
+void nSwitch::tSwitchDirectory::fn_0071f1d0()
 {
 	fShutdownMode = kShutingDown;
 	if( fCentralSwitch )
@@ -122,7 +122,7 @@ void tSwitchDirectory::fn_0071f1d0()
 }
 
 // FUNCTION: STARFLEETOP 0x0071f3b0
-bool tSwitchDirectory::fn_0071f3b0()
+bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 {
 	if( fShutdownMode == kShutdownComplete )
 		return true;
@@ -158,26 +158,26 @@ bool tSwitchDirectory::fn_0071f3b0()
 }
 
 // FUNCTION: STARFLEETOP 0x0071f630
-void tSwitchDirectory::fn_0071f630( long value )
+void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 {
 	field_30 = value;
 }
 
 // FUNCTION: STARFLEETOP 0x0071fe60
-std::list< tCallback< long >* >::iterator tSwitchDirectory::fn_0071fe60( tCallback< long >* callback )
+std::list< tCallback< long >* >::iterator nSwitch::tSwitchDirectory::fn_0071fe60( tCallback< long >* callback )
 {
 	field_e8.push_front( callback );
 	return field_e8.begin();
 }
 
 // FUNCTION: STARFLEETOP 0x0071fed0
-void tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::iterator it )
+void nSwitch::tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::iterator it )
 {
 	field_e8.erase( it );
 }
 
 // FUNCTION: STARFLEETOP 0x00720220
-void tSwitchDirectory::fn_00720220()
+void nSwitch::tSwitchDirectory::fn_00720220()
 {
 	for( std::list< tCallback< long >* >::iterator it = field_e8.begin(); it != field_e8.end(); ++it )
 	{
