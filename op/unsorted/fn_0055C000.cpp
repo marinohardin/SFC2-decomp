@@ -221,6 +221,88 @@ fn_0055c1a4_tree::iterator fn_0055c1a4_tree::fn_0055c2ee(node *_X, node *_Y, con
 	return (iterator(_Z));
 }
 
+// HYPOTHESIS: the library's _Construct for this tree's node value (unsorted/fn_0055B1D7.cpp).
+struct fn_0055bf23_elem;
+void fn_0055be88( fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V );
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x0055c438
+fn_0055c249_tree::iterator fn_0055c249_tree::fn_0055c438(node *_X, node *_Y, const nDatabase::tID &_V)
+{
+	node *_Z = (node *)operator new(sizeof(node));
+	_Z->_Color = 0;
+	_Z->_Isnil = 0;
+	_Z->_Parent = _Y;
+	_Z->_Left = _Nil;
+	_Z->_Right = _Nil;
+	fn_0055be88((fn_0055bf23_elem *)&_Z->_Value, (const fn_0055bf23_elem &)_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || _V < _Y->_Value)
+	{
+		_Y->_Left = _Z;
+		if (_Y == _Head)
+		{
+			_Head->_Parent = _Z;
+			_Head->_Right = _Z;
+		}
+		else if (_Y == _Head->_Left)
+			_Head->_Left = _Z;
+	}
+	else
+	{
+		_Y->_Right = _Z;
+		if (_Y == _Head->_Right)
+			_Head->_Right = _Z;
+	}
+	for (_X = _Z; _X != _Head->_Parent && _X->_Parent->_Color == 0; )
+		if (_X->_Parent == _X->_Parent->_Parent->_Left)
+		{
+			_Y = _X->_Parent->_Parent->_Right;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Right)
+				{
+					_X = _X->_Parent;
+					fn_00556fd0(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00558526(_X->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			_Y = _X->_Parent->_Parent->_Left;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Left)
+				{
+					_X = _X->_Parent;
+					fn_00558526(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(_X->_Parent->_Parent);
+			}
+		}
+	_Head->_Parent->_Color = 1;
+	return (iterator(_Z));
+}
+
 // HYPOTHESIS: the iterator's decrement (_Dec).
 // FUNCTION: STARFLEETOP 0x0055c5b0
 void fn_0055c1a4_tree::iterator::fn_0055c5b0()
