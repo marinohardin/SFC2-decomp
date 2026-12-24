@@ -8,8 +8,8 @@
 #include "unsorted/fn_00599c87_tree.h"
 // The tree is in unsorted/fn_00599c87_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_0059a137_Iterator.h"
-
-
+#include "unsorted/fn_0059a172_Object.h"
+#include "unsorted/fn_0059a3cf_elem.h"
 
 
 
@@ -66,6 +66,7 @@
 
 #include "unsorted/fn_00715500_Object.h"
 #include "unsorted/fn_004d2143_tree.h"
+#include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/tObject_004cf9b3.h"
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/tCharacterCtlrS.h"
@@ -140,6 +141,31 @@ void tCharacterCtlrS::fn_005992f5( const tClientCharacter& character, int32 resu
 			++field_324;
 		}
 	}
+}
+
+// The name's getter is claimed on fn_005430ad_owner, and tClientCharacter.h declares the character
+// it copies from as tObject_00543551, hence the casts.
+// FUNCTION: STARFLEETOP 0x0059942a
+void tCharacterCtlrS::fn_0059942a( std::vector<tServCharacter>& characters )
+{
+	tOptex::tGuard guard( &field_08 );
+
+	for( std::vector<tServCharacter>::iterator i = characters.begin(); i != characters.end(); ++i )
+	{
+		fn_0059918c_entry entry;
+		if( fn_0059987a( ( (const fn_005430ad_owner*)i )->fn_005433a7(), entry ) && entry.m54 )
+		{
+			entry.m54 = false;
+			fn_00599938( ( (const fn_005430ad_owner*)i )->fn_005433a7(), entry );
+
+			tNotifierAgent agent;
+			agent.fn_005cbb0c( i->GetID() );
+			agent.fn_005cbfb0();
+			fn_005999ee( "Logged Off", (const tObject_00543551*)i );
+			field_324--;
+		}
+	}
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x00599aa1??1fn_00599aa1_entry@@QAE@XZ
@@ -338,4 +364,84 @@ void fn_00599c87_tree::fn_00599fb6(node *_X)
 		(&_X->_Value)->~fn_00599aa1_entry();
 		operator delete(_X);
 	}
+}
+
+// HYPOTHESIS: the library's _Insert of that tree. The value's construction and the key's comparison
+// are claimed on fn_0059a3cf_elem and fn_0059a172_Object, hence the casts.
+// FUNCTION: STARFLEETOP 0x00599fee
+fn_00599c87_tree::iterator fn_00599c87_tree::fn_00599fee(node *_X, node *_Y, const unsigned long &_V)
+{
+	node *_Z = (node *)operator new(sizeof(node));
+	_Z->_Color = 0;
+	_Z->_Isnil = 0;
+	_Z->_Parent = _Y;
+	_Z->_Left = _Nil;
+	_Z->_Right = _Nil;
+	fn_0059a3a2((fn_0059a3cf_elem *)&_Z->_Value, (const fn_0059a3cf_elem &)_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil
+		|| ((const fn_0059a172_Object &)_V).fn_0059a172(*(const unsigned long *)&_Y->_Value))
+	{
+		_Y->_Left = _Z;
+		if (_Y == _Head)
+		{
+			_Head->_Parent = _Z;
+			_Head->_Right = _Z;
+		}
+		else if (_Y == _Head->_Left)
+			_Head->_Left = _Z;
+	}
+	else
+	{
+		_Y->_Right = _Z;
+		if (_Y == _Head->_Right)
+			_Head->_Right = _Z;
+	}
+	for (_X = _Z; _X != _Head->_Parent && _X->_Parent->_Color == 0; )
+		if (_X->_Parent == _X->_Parent->_Parent->_Left)
+		{
+			_Y = _X->_Parent->_Parent->_Right;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Right)
+				{
+					_X = _X->_Parent;
+					fn_00556fd0(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00558526(_X->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			_Y = _X->_Parent->_Parent->_Left;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Left)
+				{
+					_X = _X->_Parent;
+					fn_00558526(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(_X->_Parent->_Parent);
+			}
+		}
+	_Head->_Parent->_Color = 1;
+	return (iterator(_Z));
 }

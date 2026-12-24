@@ -68,14 +68,14 @@ void fn_0059a137_Iterator::fn_0059a137()
 	}
 }
 
-// HYPOTHESIS: the class is not named by the exe; only its first member, an unsigned value, is known.
-class fn_0059a172_Object
-{
-public:
-	bool fn_0059a172(unsigned long value) const;
+#include "unsorted/fn_0059a172_Object.h"
+// The class is in unsorted/fn_0059a172_Object.h; empty lines keep the line numbers.
 
-	unsigned long m_00;
-};
+
+
+
+
+
 
 #include "unsorted/fn_0059a25d_Object.h"
 // The classes are in unsorted/fn_0059a25d_Object.h; empty lines keep the line numbers.
@@ -201,31 +201,31 @@ void tMemberCallback<tnMemberClass,tnResult>::Callback( tnResult result )
 template class tMemberCallback<tCharacterCtlrS, fn_0057a96e_info>;
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0059a3cf.
-// HYPOTHESIS: a reference counted object with 0x0c bytes of another base before tRefCount.
-struct fn_0059a3cf_base
-{
-	virtual ~fn_0059a3cf_base();
+#include "unsorted/fn_0059a3cf_elem.h"
+// The classes are in unsorted/fn_0059a3cf_elem.h; empty lines keep the line numbers.
 
-	char	m_04[0x08];
-};
 
-class fn_0059a3cf_refobject : public fn_0059a3cf_base, public tRefCount
-{
-};
 
-// HYPOTHESIS: the member at +0x04, known by its copy constructor at 0x00599b5d.
-struct fn_00599b5d
-{
-	fn_00599b5d(const fn_00599b5d&);
-};
 
-struct fn_0059a3cf_elem
-{
-	fn_0059a3cf_elem(const fn_0059a3cf_elem&);
 
-	tConstSmartPtr<fn_0059a3cf_refobject>	m_00;
-	fn_00599b5d	m_04;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0059a3a2
 void fn_0059a3a2(fn_0059a3cf_elem* _P, const fn_0059a3cf_elem& _V)

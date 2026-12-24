@@ -21,6 +21,8 @@ public:
 	// HYPOTHESIS: the increment 0x005992f5 expands on its counter. It loads the value, adds one and
 	// stores it; without the volatile the compiler increments it in place.
 	T operator++() { return ++*(volatile T*)field_0.get(); }
+	// HYPOTHESIS: the decrement 0x0059942a expands: a load, a decrement and a store.
+	T operator--( int ) { T value = *field_0.get(); *field_0.get() = value - 1; return value; }
 
 	std::auto_ptr<T> field_0;
 };

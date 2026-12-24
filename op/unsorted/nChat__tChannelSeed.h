@@ -16,6 +16,8 @@ public:
     virtual std::string fn_005c8ab2();
     // HYPOTHESIS: a member returning std::string; the call keeps this in ecx and the callee pops its arguments.
     std::string fn_005c8acd(const std::string& name);
+    // HYPOTHESIS: the same shape; 0x005c8acd hands it the string 0x005c8caf returns.
+    std::string fn_005c8b61(const std::string& name);
 
     std::string field_4;
 }; }
