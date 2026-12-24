@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 // FUNCTION: STARFLEETOP 0x0054da5f
 nStoredProcedureArguments::tMetaMapHexTerrainRequest::tMetaMapHexTerrainRequest()
@@ -12,3 +13,12 @@ nStoredProcedureArguments::tMetaMapHexTerrainRequest::tMetaMapHexTerrainRequest(
 
 // The implicit destructor; the constructor above makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054dab2 ??1tMetaMapHexTerrainRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0054dae7
+nStoredProcedureArguments::tMetaMapHexTerrainRequest::tMetaMapHexTerrainRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, long param_3, long param_4, nDatabase::tID param_5 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	field_18( param_3 ),
+	field_1c( param_4 ),
+	field_20( param_5 )
+{
+}

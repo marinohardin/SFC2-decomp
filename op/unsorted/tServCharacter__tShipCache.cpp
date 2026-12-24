@@ -12,6 +12,9 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tServCharacter.h"
+#include "unsorted/tShip.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/c_00546027.h"
 
 // FUNCTION: STARFLEETOP 0x005417ff
 tServCharacter::tShipCache::tShipCache()
@@ -19,9 +22,24 @@ tServCharacter::tShipCache::tShipCache()
 {
 }
 
+// HYPOTHESIS: the argument is a tShip (0x434 bytes, and the getters called are its); the header
+// keeps the placeholder other units name. Three of the getters are claimed on other classes, whose
+// identical copies share the addresses.
+// FUNCTION: STARFLEETOP 0x0054185f
+tServCharacter::tShipCache::tShipCache( const fn_0054185f_ship& ship )
+	: nDataStore::tStreamable( 0 ),
+	field_0c( ((const tShip&)ship).GetID() ),
+	field_1c( ((const tShip&)ship).fn_00410223() ),
+	field_20( ((const tShip&)ship).fn_00546292() ),
+	field_24( ((const tShip&)ship).fn_00546296() ),
+	field_34( (const std::string&)((tAIHelmOfficer&)ship).fn_005462d0() ),
+	field_44( ((c_00546027&)ship).fn_005462d7() ),
+	field_48( 1.0 - ((c_00546027&)ship).fn_005462de()->fn_00451045( 0, 0 ) )
+{
+}
+
 // HYPOTHESIS: field_48 holds a float (it is loaded through the x87 stack here) and the other three
 // numbers are integers, whose int32s write the linker folded into the float one at 0x00535919.
-// The header keeps all four as int until more evidence shows their types.
 // MATCH-ONLY: the casts pick those overloads; the reads all name the 4-byte read at 0x00535998.
 // FUNCTION: STARFLEETOP 0x0054193c
 void tServCharacter::tShipCache::StreamOut( nDataStore::tOutput& output ) const

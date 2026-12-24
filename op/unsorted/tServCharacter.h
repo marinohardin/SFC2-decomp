@@ -59,7 +59,7 @@ public:
 		std::string field_24;
 		std::string field_34;
 		int field_44;
-		int field_48;
+		float field_48;
 	};
 
 	// body at 0x00541a72. HYPOTHESIS: the argument's type; 0x0055508c passes 0.
