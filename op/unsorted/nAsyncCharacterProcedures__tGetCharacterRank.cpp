@@ -21,6 +21,7 @@ namespace nAsyncCharacterProcedures { class tGetCharacterRank : public nSwitch::
 	};
 }
 
+// FUNCTION: STARFLEETOP 0x0059504c
 // FUNCTION: STARFLEETOP 0x00595068
 nAsyncCharacterProcedures::tGetCharacterRank::~tGetCharacterRank()
 {

@@ -38,6 +38,7 @@ namespace nStoredProcedureArguments
 		};
 
 		tGetPreparedMissionRequest();
+		tGetPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID id, bool flag );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

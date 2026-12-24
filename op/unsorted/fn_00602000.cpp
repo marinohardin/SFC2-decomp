@@ -1,4 +1,33 @@
+#include "Switch/AsyncProcedure.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tMetaClientPlayerListPanel.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/tAddItem.h"
 #include "Common/Thread/Optex.h"
+
+// HYPOTHESIS: the owning class is unknown; a procedure like tCharacterInfoProcedure.
+class fn_006020f9_object : public nSwitch::tAsyncProcedure
+{
+public:
+	// HYPOTHESIS: the callback for a client character message.
+	void fn_006020f9( const nDataStore::tBuffer* buffer );
+
+protected:
+	tMetaClientPlayerListPanel* field_44;
+};
+
+// FUNCTION: STARFLEETOP 0x006020f9
+void fn_006020f9_object::fn_006020f9( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse response;
+	input >> response;
+
+	fn_00719050();
+
+	field_44->fn_00603aac( response.fn_0058c2e1() );
+}
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();

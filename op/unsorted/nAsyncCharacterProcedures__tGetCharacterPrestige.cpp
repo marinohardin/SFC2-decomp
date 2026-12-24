@@ -21,6 +21,7 @@ namespace nAsyncCharacterProcedures { class tGetCharacterPrestige : public nSwit
 	};
 }
 
+// FUNCTION: STARFLEETOP 0x00594d8a
 // FUNCTION: STARFLEETOP 0x00594da6
 nAsyncCharacterProcedures::tGetCharacterPrestige::~tGetCharacterPrestige()
 {
