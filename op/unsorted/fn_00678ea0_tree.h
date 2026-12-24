@@ -4,7 +4,10 @@
 #ifndef fn_00678ea0_tree_h
 #define fn_00678ea0_tree_h 1
 
+#include <windows.h>
+
 #include "Tiger/tstring.h"
+#include "unsorted/twIORequest.h"
 #include <map>
 
 // HYPOTHESIS: the library's red-black tree of a map keyed by tString, the tree inside
@@ -19,8 +22,8 @@ namespace std
 template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );
 };
 
-// The library map whose names are used for the folded _Inc and single erase.
-typedef std::_Tree< tString, std::pair< const tString, int >, std::map< tString, int, less_ss >::_Kfn, less_ss, std::allocator< int > > fn_00684120_tree;
+// The map of request queues, whose names the folded _Inc and single erase have.
+typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;
 template<> void fn_00684120_tree::iterator::_Inc();
 template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
 
