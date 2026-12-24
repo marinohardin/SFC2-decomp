@@ -4858,7 +4858,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004addaf	function	fn_004addaf					none
 0x004adde5	function	fn_004adde5					none
 0x004addff	function	fn_004addff		?fn_004addff@fn_004addff_owner@@QAEXHHH@Z	claim		none
-0x004ade17	function	fn_004ade17					none
+0x004ade17	function	fn_004ade17		?fn_004ade17@fn_004ade17_owner@@QAEMXZ	claim		none
 0x004adeb9	function	fn_004adeb9	tState_Namespace_Tactical::tCamera_CenteredShip				vtable
 0x004adfa8	function	fn_004adfa8	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction4@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		none
 0x004adfb5	function	fn_004adfb5	tState_Namespace_Tactical::tCamera_CenteredShip	?vfunction5@tCamera_CenteredShip@tState_Namespace_Tactical@@UAEXM@Z	claim		none
