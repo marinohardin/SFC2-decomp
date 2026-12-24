@@ -1,6 +1,7 @@
 #include <math.h>
 #include "unsorted/tFx_PPDPulse.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/fn_0090be9c_type.h"
 
 void fn_00503354();
 extern double g_0090bef0;
@@ -82,4 +83,46 @@ void tFx_PPDPulse::vfunction2(void *a)
 			view->mSetCameraMtx(gMatrix_0092f5b8);
 		}
 	}
+}
+
+extern float g_0092f61c;
+extern long g_009672d0;
+extern float g_00967378[16][4];	// HYPOTHESIS: a set of texture coordinates for each of 16 frames
+extern const float g_007aa9a0;	// half the width of the pulse at its start
+extern const float g_007aa9a4;	// half the width of the pulse at its end
+
+// FUNCTION: STARFLEETOP 0x00503ad5
+void tFx_PPDPulse::vfunction17(tView3D *view, float length)
+{
+	float phase = g_0092f61c * (2.0f / 3.0f);
+	phase -= (int)phase;
+	int frame = (int)(phase < 1.0f ? phase * 16.0f : 15.0f);
+
+	float outerX = g_007aa9a4;
+	float outerY = g_007aa9a4 * 0.25f;
+	float innerX = g_007aa9a0;
+	float innerY = g_007aa9a0 * 0.25f;
+
+	view->mPrimitiveTexID(g_009672d0);
+	float flicker = g_0090be9c->fn_004105b4() * 2.0f;
+	float shade = field_44 / (flicker + 2.0f);
+	view->mVtxColor(shade, shade, shade);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_00967378[frame][0], g_00967378[frame][1]);
+	view->mVtxCoord(-outerX, -outerY, length);
+	view->mVtxTexCoord(g_00967378[frame][2], g_00967378[frame][1]);
+	view->mVtxCoord(outerX, -outerY, length);
+	view->mVtxTexCoord(g_00967378[frame][2], g_00967378[frame][3]);
+	view->mVtxCoord(outerX, outerY, length);
+	view->mVtxTexCoord(g_00967378[frame][0], g_00967378[frame][3]);
+	view->mVtxCoord(-outerX, outerY, length);
+	view->mVtxTexCoord(g_00967378[frame][0], g_00967378[frame][1]);
+	view->mVtxCoord(-innerX, -innerY, 0.0f);
+	view->mVtxTexCoord(g_00967378[frame][2], g_00967378[frame][1]);
+	view->mVtxCoord(innerX, -innerY, 0.0f);
+	view->mVtxTexCoord(g_00967378[frame][2], g_00967378[frame][3]);
+	view->mVtxCoord(innerX, innerY, 0.0f);
+	view->mVtxTexCoord(g_00967378[frame][0], g_00967378[frame][3]);
+	view->mVtxCoord(-innerX, innerY, 0.0f);
+	view->mEndPrimitive();
 }
