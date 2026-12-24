@@ -12,12 +12,24 @@
 #include "Common/Thread/Thread.h"
 #include "Switch/SwitchDirectory.h"
 #include "unsorted/fn_005d91cc_object.h"
+#include "unsorted/fn_006cf290_object.h"
 
 // HYPOTHESIS: the 0x14 bytes the constructor 0x005d7616 copies to +0xf4 in one block move; the
-// type's name and members are not recovered.
-struct fn_005d7616_param
+// other constructor (0x005d77d2) builds the member with 0x006cf290, so it is that class.
+typedef fn_006cf290_object fn_005d7616_param;
+
+// HYPOTHESIS: what +0x12c, +0x21ec and +0x21f0 point at: the destructor 0x005d7d3e deletes each
+// through slot 0 and first calls slot 5 of the one at +0x21ec. The classes are not recovered, nor
+// whether they are one.
+class fn_005d7d3e_object
 {
-	long	field_00[ 5 ];
+public:
+	virtual ~fn_005d7d3e_object();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
 };
 
 // Layout from the constructor 0x005d7616 and the two flags the overrides read; 0x005d428b
@@ -26,8 +38,8 @@ class tWONInterSwitchConnection : public nSwitch::tInterSwitchConnection
 {
 public:
 	// HYPOTHESIS: the parameter is a reference to the 0x14 bytes the constructor copies to +0xf4.
-	// A second constructor is 0x005d77d2.
 	tWONInterSwitchConnection( const fn_005d7616_param& param_1 );
+	tWONInterSwitchConnection( const std::string& param_1 );	// 0x005d77d2
 
 	virtual bool vfunction3();	// 0x005d7ec8
 	virtual void vfunction4();	// 0x005d804b
@@ -44,14 +56,13 @@ protected:
 	tDateAndTime				field_e4;
 	fn_005d7616_param			field_f4;
 	tOptex						field_108;
-	// HYPOTHESIS: the constructor's unwind states give 0x11c to 0x128, 0x1e4 and 0x21e8 a
-	// destructor each and 0x12c, 0x21ec and 0x21f0 none. 0x11c is assigned the queue socket through
-	// 0x005d91cc; that the others are the same counted pointer is a guess.
+	// 0x11c is assigned the queue socket through 0x005d91cc; the destructor 0x005d7d3e releases it,
+	// 0x120 to 0x128 and 0x1e4 through 0x0046de63, and 0x21e8 through tRefCount::Release.
 	fn_005d91cc_object			field_11c;
 	fn_005d91cc_object			field_120;
 	fn_005d91cc_object			field_124;
 	fn_005d91cc_object			field_128;
-	long						field_12c;
+	fn_005d7d3e_object*			field_12c;
 	tInterlockedScalar< bool >	field_130;
 	tInterlockedScalar< bool >	field_150;
 	tInterlockedScalar< bool >	field_170;
@@ -60,9 +71,9 @@ protected:
 	tInterlockedScalar< bool >	field_1c4;
 	fn_005d91cc_object			field_1e4;
 	char						field_1e8[ 0x2000 ];	// the constructor leaves it unset
-	fn_005d91cc_object			field_21e8;
-	long						field_21ec;
-	long						field_21f0;
+	tSmartPtr< tRefCount >		field_21e8;	// HYPOTHESIS: the pointed-at class
+	fn_005d7d3e_object*			field_21ec;
+	fn_005d7d3e_object*			field_21f0;
 };
 
 typedef char tWONInterSwitchConnection_size_is_0x21f4[ sizeof( tWONInterSwitchConnection ) == 0x21f4 ? 1 : -1 ];
