@@ -6,14 +6,7 @@
 #define tDataValidatorS_h
 
 #include "unsorted/tMapRelayS.h"
-
-// HYPOTHESIS: the member at tDataValidatorS +0xd8. Only its destructor (0x005a359f, not yet
-// written) is known; the symbol table gives it no class, and its size is not recovered.
-class fn_005a359f_Object
-{
-public:
-	~fn_005a359f_Object();
-};
+#include "unsorted/fn_005a32a1_Object.h"
 
 // Name from the exe's RTTI (.?AVtDataValidatorS@@).
 // Base tRelay from the RTTI hierarchy; the slots are its vtable at 0x007b3970.
@@ -43,10 +36,9 @@ protected:
 	// +0xd4: ended with the shared empty body at 0x005d80e0, as tCharacterRelayS's member is.
 	// HYPOTHESIS: the class of tMapRelayS's last member.
 	fn_005c19a3_Object		field_d4;
-	// +0xd8: ended with 0x005a359f.
-	fn_005a359f_Object		field_d8;
-	// HYPOTHESIS: the rest is not recovered; the size is the allocation at 0x005a4e61.
-	char					field_d9[0x314 - 0xd9];
+	// +0xd8: ended with 0x005a359f. Its 0x23c bytes fill the class to 0x314, the allocation at
+	// 0x005a4e61.
+	fn_005a32a1_Object		field_d8;
 };
 typedef char tDataValidatorS_size_is_0x314[sizeof(tDataValidatorS) == 0x314 ? 1 : -1];
 

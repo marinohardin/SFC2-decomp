@@ -9,6 +9,8 @@
 #if !defined( tEconomyRelayS_h )
 #define tEconomyRelayS_h
 
+#include <vector>
+
 #include "Common/BaseTypes.h"
 #include "unsorted/tRelay.h"
 #include "unsorted/tMapRelayS.h"
@@ -31,6 +33,10 @@ public:
 	// 0x005a8004 returns +0xd0 under the optex at +0xb8. HYPOTHESIS: 0x005a71c4 passes the
 	// result on in a tScrapShipsRequest.
 	int32 fn_005a8004();
+	// HYPOTHESIS: 0x005a804a and 0x005a816f take the optex at +0xb8 and read the Economy settings,
+	// so they are the relay's too.
+	float fn_005a804a();
+	std::vector< float > fn_005a816f();
 	// HYPOTHESIS: 0x005a710e calls 0x005a2b23 on the relay with the announced turn.
 	void fn_005a2b23( int32 param_1 );
 
