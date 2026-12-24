@@ -1,3 +1,6 @@
+#include <memory>
+#include "unsorted/tCommonSettings.h"
+
 // HYPOTHESIS: a global at 0x00898c40, a byte and a dword cleared by its constructor.
 class fn_0040c832_Object
 {
@@ -25,4 +28,13 @@ void fn_0040c84d();
 void fn_0040c841()
 {
 	atexit(fn_0040c84d);
+}
+
+// HYPOTHESIS: the global at 0x00898c40 is the std::auto_ptr that owns the common settings.
+// FUNCTION: STARFLEETOP 0x0040c868
+tSettings *fn_0040c868()
+{
+	if ( reinterpret_cast<std::auto_ptr<tCommonSettings> &>( g_00898c40 ).get() == 0 )
+		reinterpret_cast<std::auto_ptr<tCommonSettings> &>( g_00898c40 ) = std::auto_ptr<tCommonSettings>( new tCommonSettings );
+	return reinterpret_cast<std::auto_ptr<tCommonSettings> &>( g_00898c40 ).get();
 }

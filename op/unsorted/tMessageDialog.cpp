@@ -47,12 +47,12 @@ class tMessageDialog;
 
 
 
-class fn_004bcfd3_class
-{
-public:
-	void fn_004bd0e5( tMessageDialog* param_1 );
-	void fn_004bd135( tMessageDialog* param_1 );
-};
+#include "unsorted/fn_004bcfd3_class.h"
+
+
+
+
+
 
 fn_00607d61_class* fn_00607d61();
 fn_004bcfd3_class* fn_004bcfd3();

@@ -21,14 +21,14 @@
 
 
 
-class tServerStats
-{
-public:
-	tServerStats();
-	virtual ~tServerStats();
+#include "unsorted/tServerStats.h"
 
-	tStatCounter<long> field_4;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d49ad
 tServerStats::tServerStats()

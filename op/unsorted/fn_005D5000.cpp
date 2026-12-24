@@ -3,7 +3,29 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <memory>
 #include "unsorted/tShip.h"
+
+// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
+class fn_005d4ee3_class
+{
+public:
+	fn_005d4ee3_class();
+	virtual ~fn_005d4ee3_class();
+
+	char field_004[0x1b0];
+};
+
+// HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
+extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
+
+// FUNCTION: STARFLEETOP 0x005d5643
+fn_005d4ee3_class *fn_005d5643()
+{
+	if ( g_00c38958.get() == 0 )
+		g_00c38958 = std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class );
+	return g_00c38958.get();
+}
 
 // FUNCTION: STARFLEETOP 0x005d58e4
 void tShip::fn_005d58e4( int a1 )

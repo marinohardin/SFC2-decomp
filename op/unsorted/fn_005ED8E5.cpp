@@ -3,7 +3,9 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <memory>
 #include <string>
+#include "unsorted/tMatchedMission.h"
 
 // HYPOTHESIS: a global std::string at 0x00c394f8; its name is not known.
 // FUNCTION: STARFLEETOP 0x005ed918
@@ -67,4 +69,22 @@ void fn_005edc20();
 void fn_005edc14()
 {
 	atexit(fn_005edc20);
+}
+
+// HYPOTHESIS: the 0x1b0-byte object 0x005edca8 constructs; it is handed out as a tMatchedMission.
+class fn_005edca8_class : public tMatchedMission
+{
+public:
+	fn_005edca8_class();
+
+	char field_134[0x1b0 - 0x134];
+};
+
+// HYPOTHESIS: g_00c39478, declared above by its fields, is the std::auto_ptr that owns the object.
+// FUNCTION: STARFLEETOP 0x005edc3b
+tMatchedMission *fn_005edc3b()
+{
+	if ( reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get() == 0 )
+		reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ) = std::auto_ptr<fn_005edca8_class>( new fn_005edca8_class );
+	return reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get();
 }

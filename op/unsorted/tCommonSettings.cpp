@@ -1,11 +1,11 @@
-#include "Common/Settings.h"
+#include "unsorted/tCommonSettings.h"
 
-class tCommonSettings : public tSettings
-{
-public:
-	tCommonSettings();
-	virtual ~tCommonSettings();
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040c8d2
 tCommonSettings::tCommonSettings()
