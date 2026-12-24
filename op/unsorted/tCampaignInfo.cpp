@@ -1,5 +1,34 @@
+#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: StreamOut calls the out-of-line writes (0x0042a0fc, 0x0042a116)
 #include "unsorted/tCampaignInfo.h"
 #include "Common/GenericFile.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// HYPOTHESIS: the version text both version members start with; its name is not known.
+extern const char *g_0085c9d0;
+
+// FUNCTION: STARFLEETOP 0x005484bd
+tCampaignInfo::tCampaignInfo()
+    : tDatabaseObject(3),
+      m_48(""),
+      m_58(""),
+      m_68(""),
+      m_78(""),
+      m_88(""),
+      m_b8(0),
+      m_bc(0),
+      m_c0(0),
+      m_d4(""),
+      m_e4(""),
+      m_f4(0),
+      m_138(0),
+      m_13c(0),
+      m_140(0),
+      m_144(0),
+      m_148(g_0085c9d0),
+      m_158(g_0085c9d0)
+{
+    fObjectVersion = 3;
+}
 
 // The game's copy of tGFEntry's method lies among tCampaignInfo's code.
 // FUNCTION: STARFLEETOP 0x00548c4f
@@ -21,6 +50,36 @@ std::string tGFEntry::GetEntryValue( std::string* value, eGFEntryType* type )
 tGFSection* tGFSection::FindSection( std::string name )
 {
 	return (tGFSection*) FindItem( name, (eGFItemType) 1 );
+}
+
+namespace nDataStore
+{
+// MATCH-ONLY: declared before its first use, as an explicit specialization must be; defined at
+// 0x0054491b.
+template<>
+tOutput& operator<<( tOutput& output, const std::vector< std::string >& value );
+}
+
+// HYPOTHESIS: the vector writer for the list at +0xa8; the symbol table has no name for it.
+nDataStore::tOutput &fn_0054a96f(nDataStore::tOutput &output, const std::vector<long> &value);
+
+// MATCH-ONLY: defined here because StreamOut inlines the signed write but calls the unsigned one
+// (0x00535919); DATASTORE_INLINE_NUMBER_WRITE in DataStoreOutput.h makes both inline.
+inline nDataStore::tOutput& nDataStore::tOutput::operator<<( int32s value )
+{
+	Write( (const byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// HYPOTHESIS: the casts; the original calls the unsigned writer for these two members.
+// FUNCTION: STARFLEETOP 0x00548cf8
+void tCampaignInfo::StreamOut(nDataStore::tOutput &output) const
+{
+    tDatabaseObject::StreamOut(output);
+    fn_0054a96f(output << m_48 << m_58 << m_68 << m_78 << m_88 << m_98, m_a8)
+        << m_b8 << m_bc << m_c0 << m_c4 << m_d4 << m_e4 << m_f4 << m_f8 << m_108
+        << m_138 << m_13c << (int32u)m_140 << (int32u)m_144 << m_148 << m_158;
 }
 
 // FUNCTION: STARFLEETOP 0x00549d84
