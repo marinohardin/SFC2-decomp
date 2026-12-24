@@ -140,6 +140,9 @@ fn_005e95b8_object::~fn_005e95b8_object()
 	fn_005d97c1();
 }
 
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::iterator std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V );
+
 // The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types; it
 // calls the tree's insert (0x0057f946).
 // HYPOTHESIS: key is int and value long, as for 0x005bbf50.

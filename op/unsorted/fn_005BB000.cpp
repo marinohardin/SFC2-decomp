@@ -99,6 +99,9 @@ void fn_005bc161_tree::FUN_005bbf18()
 	_Nil = 0;
 }
 
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::iterator std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V );
+
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types,
 // with the map's insert inlined into it.
 // HYPOTHESIS: key is int and value long; the insert it calls (0x0057f946) does not tell 4-byte

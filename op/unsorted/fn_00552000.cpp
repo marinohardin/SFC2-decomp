@@ -1,4 +1,5 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define tAICharacterParameters_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: see the header
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_00552000.cpp
 // Functions: 0x00552153 to 0x005529d7, 16 in op/UNITS.tsv
@@ -194,6 +195,9 @@ template<> inline void _Construct( tAICharacterParameters * _P, const tAICharact
 	new ( (void *)_P ) tAICharacterParameters( _V );
 }
 }
+
+// The implicit destructor of tAICharacterParameters.
+// FUNCTION: STARFLEETOP 0x005527c0 ??1tAICharacterParameters@@UAE@XZ
 
 // The implicit assignment operator of tAICharacterParameters (the vector's copies call it).
 // FUNCTION: STARFLEETOP 0x00552804 ??4tAICharacterParameters@@QAEAAV0@ABV0@@Z
