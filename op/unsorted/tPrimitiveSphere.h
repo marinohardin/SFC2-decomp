@@ -16,6 +16,8 @@ class tPrimitiveSphere : public tSphere
 {
 public:
 	virtual void vfunction4(tView3D *view);
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tPrimitiveSphere* scalar_deleting_destructor( unsigned char flags );
 };
 
 #endif	// tPrimitiveSphere_h

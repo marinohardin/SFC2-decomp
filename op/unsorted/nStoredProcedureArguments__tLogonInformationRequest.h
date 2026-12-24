@@ -18,6 +18,8 @@ namespace nStoredProcedureArguments
 	public:
 		tLogonInformationRequest( int32 param_1 );
 		virtual ~tLogonInformationRequest();
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tLogonInformationRequest* scalar_deleting_destructor( unsigned char flags );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

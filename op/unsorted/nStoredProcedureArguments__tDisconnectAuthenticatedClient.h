@@ -21,6 +21,8 @@ class nStoredProcedureArguments::tDisconnectAuthenticatedClient : public nDataSt
 	public:
 		tDisconnectAuthenticatedClient( const std::string& name );
 		virtual ~tDisconnectAuthenticatedClient();
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tDisconnectAuthenticatedClient* scalar_deleting_destructor( unsigned char flags );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

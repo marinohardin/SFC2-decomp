@@ -64,7 +64,19 @@ struct fn_0057f8d2_tree
 	// HYPOTHESIS: _Erase(node).
 	void fn_0057f9e1(node *_X);
 	iterator fn_0057f8d2(iterator _F, iterator _L);
+	// HYPOTHESIS: the destructor, as std::_Tree's.
+	~fn_0057f8d2_tree();
 };
+
+// FUNCTION: STARFLEETOP 0x0057f877
+fn_0057f8d2_tree::~fn_0057f8d2_tree()
+{
+	fn_0057f8d2(begin(), end());
+	::operator delete(_Head);
+	_Head = 0, _Size = 0;
+	::operator delete(_Nil);
+	_Nil = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0057f8d2
 fn_0057f8d2_tree::iterator fn_0057f8d2_tree::fn_0057f8d2(iterator _F, iterator _L)

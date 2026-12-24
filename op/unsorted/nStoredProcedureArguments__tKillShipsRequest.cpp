@@ -12,6 +12,17 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x005592a2
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+tKillShipsRequest* tKillShipsRequest::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tKillShipsRequest::~tKillShipsRequest();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // HYPOTHESIS: both functions stream a tStreamable at +0x18 and then a vector at +0x28, which does
 // not fit the header's members; they are reached by offset.
 // FUNCTION: STARFLEETOP 0x00559391

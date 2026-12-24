@@ -54,6 +54,8 @@ namespace nStoredProcedureArguments
 	public:
 		tRepairShipsRequest();
 		virtual ~tRepairShipsRequest();
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tRepairShipsRequest* scalar_deleting_destructor( unsigned char flags );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

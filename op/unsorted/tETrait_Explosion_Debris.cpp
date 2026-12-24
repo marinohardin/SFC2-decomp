@@ -15,6 +15,9 @@ extern double g_00c7c148;	// the clock
 class tETrait_Explosion_Debris : public tETrait
 {
 public:
+	virtual ~tETrait_Explosion_Debris();
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tETrait_Explosion_Debris* scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction4();
 
 	double  field_10;	// the start time
@@ -23,6 +26,17 @@ public:
 	tPoint3 field_20;
 	void    *field_2c;	// HYPOTHESIS: an effect (tFx_Base)
 };
+
+// FUNCTION: STARFLEETOP 0x0053718d
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+tETrait_Explosion_Debris* tETrait_Explosion_Debris::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tETrait_Explosion_Debris::~tETrait_Explosion_Debris();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
 
 // FUNCTION: STARFLEETOP 0x005371e3
 void tETrait_Explosion_Debris::vfunction4()

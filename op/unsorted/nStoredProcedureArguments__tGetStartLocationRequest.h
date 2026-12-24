@@ -22,6 +22,8 @@ namespace nStoredProcedureArguments { class tGetStartLocationRequest : public nS
 		// HYPOTHESIS: the third argument's meaning; 0x0054bc6b stores it at +0x18.
 		tGetStartLocationRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32 param_3 );
 		virtual ~tGetStartLocationRequest();
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tGetStartLocationRequest* scalar_deleting_destructor( unsigned char flags );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 

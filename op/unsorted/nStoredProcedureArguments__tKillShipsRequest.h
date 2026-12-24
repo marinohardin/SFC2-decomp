@@ -40,6 +40,8 @@ namespace nStoredProcedureArguments
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tKillShipsRequest* scalar_deleting_destructor( unsigned char flags );
 
 		// HYPOTHESIS: returns the IDs of the ships to kill.
 		const std::vector<nDatabase::tID>& fn_005596e9() const;

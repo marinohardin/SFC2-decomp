@@ -118,3 +118,18 @@ tAccessPointer_005c756d::~tAccessPointer_005c756d()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
+
+#include "Common/MemberCallback.h"
+#include "unsorted/tMetaClientChatCtlrC.h"
+
+// FUNCTION: STARFLEETOP 0x005c75dc
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member. It calls tCallback's destructor, the body the original keeps
+// for this class's own.
+template<> tMemberCallback<tMetaClientChatCtlrC, unsigned long>* tMemberCallback<tMetaClientChatCtlrC, unsigned long>::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tCallback<unsigned long>::~tCallback<unsigned long>();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
