@@ -50,6 +50,50 @@ void tScrollBar::fn_004c8afe( tRect *rect )
 	rect->top  += (short)deltaY;  rect->bottom -= (short)deltaY;
 }
 
+// FUNCTION: STARFLEETOP 0x004c8b60
+void tScrollBar::fn_004c8b60( int x, int y )
+{
+	int position;
+	int top;
+	tRect area;
+	fn_004c8afe( &area );
+	if ( !area.mPointInside( x, y ) )
+	{
+		position = field_6C;
+		top = field_8E;
+	}
+	else
+	{
+		int track = field_34.mHeight() - field_72.mHeight();
+		if ( track <= 0 )
+			return;
+
+		top = field_8E - field_96 + y;
+		if ( top < field_34.top )
+			top = field_34.top;
+		else if ( top > field_34.top + track )
+			top = field_34.top + track;
+
+		double fraction = (double)( top - field_34.top ) / track;
+		position = (int)( fraction * ( field_68 - field_64 ) + field_64 );
+	}
+
+	if ( position < field_64 )
+		position = field_64;
+	if ( position > field_68 )
+		position = field_68;
+	if ( position != field_98 )
+	{
+		field_98 = position;
+		fn_004c8a57( 8, position );
+	}
+	if ( top != field_92 )
+	{
+		field_92 = top;
+		fn_0045f4c2();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004c8c6a
 void tScrollBar::fn_004c8c6a( int x, int y )
 {

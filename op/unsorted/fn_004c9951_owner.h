@@ -4,12 +4,15 @@
 #ifndef fn_004c9951_owner_h
 #define fn_004c9951_owner_h 1
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004c9951_owner
+#include "unsorted/tVarImageBtn.h"
+
+// HYPOTHESIS: tArcButton itself, whose object 0x004d6501 calls 0x004c9951 on; 0x004c9962 uses
+// tValueBtn's +0x140 and +0x144 and tVarImageBtn's slot 48.
+class fn_004c9951_owner : public tVarImageBtn
 {
 public:
 	int fn_004c9951(int a1);
-	int fn_004c9962(int, const char *);
+	int fn_004c9962( int a1, const char *name );
 };
 
 #endif	// fn_004c9951_owner_h
