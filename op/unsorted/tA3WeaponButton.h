@@ -16,8 +16,6 @@ class tA3WpPnlBtn : public tVarImageBtn
 {
 public:
 	tA3WpPnlBtn() : field_184( 0 ) {}
-	virtual void vfunction49( bool a );	// slot 48, which 0x004d62c3 passes its argument to
-	virtual void vfunction50();
 	virtual void vfunction51( int n );
 	// 0x004c9aa4 (slot 51): 0x004d6501 passes it the button's index and the weapon button it
 	// belongs to.

@@ -30,8 +30,6 @@ public:
 	float fn_005b681f();
 	// HYPOTHESIS: reads three floats under the lock at +0x18; a stream-in by its body.
 	void fn_005b68a4( nDataStore::tInput& input );
-	// HYPOTHESIS: 0x005b676a; returns this, as an assignment does.
-	tEmpireEconomicStatus& fn_005b676a( const tEmpireEconomicStatus& other );
 	// MATCH-ONLY: the union keeps the byte view that the older bodies use.
 	union
 	{
