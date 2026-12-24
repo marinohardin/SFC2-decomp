@@ -242,24 +242,24 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 	_Nil = 0;
 }
 
-// HYPOTHESIS: the element type is not known; a stand-in of 0x2c bytes with an out-of-line destructor (0x0052ad19) stands for it.
-// Its destructor destroys a string at +0x18 and, through 0x005bd3db (which steps by 0x2c, as
-// tChatChannel's vector does), a vector at +0x08; the other bytes are not known.
-class fn_0052a343_elem
-{
-public:
-	fn_0052a343_elem( const fn_0052a343_elem & other );
-	// HYPOTHESIS: declared throw(); the original's destructor has no unwind frame.
-	~fn_0052a343_elem() throw();
-	fn_0052a343_elem & operator=( const fn_0052a343_elem & other );
-	bool operator<( const fn_0052a343_elem & other ) const;
-	bool operator==( const fn_0052a343_elem & other ) const;
+#include "unsorted/fn_0052a343_elem.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-	char	pad00[0x8];
-	std::vector< tChatChannel >	m_08;
-	std::string	m_18;
-	char	pad28[0x2c - 0x28];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052a343
 template<> std::vector<fn_0052a343_elem>::~vector()

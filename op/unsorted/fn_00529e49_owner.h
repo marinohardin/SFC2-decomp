@@ -4,6 +4,13 @@
 #ifndef fn_00529e49_owner_h
 #define fn_00529e49_owner_h 1
 
+#include <string>
+#include <vector>
+
+#include "unsorted/tMetaLocationSpec.h"
+#include "unsorted/fn_0052a343_elem.h"
+#include "unsorted/tObject_00529e0f.h"
+
 // HYPOTHESIS: the class's name is unknown. tSecurityPanel's 0x0048d2b4 builds one on its stack
 // (0x130 bytes), hands it to 0x0052ce47, which passes it on to 0x00531306, and destroys it.
 // HYPOTHESIS: an object the record owns and deletes; only its virtual destructor is known.
@@ -21,11 +28,24 @@ public:
 	fn_00529e49_owner &fn_00529e49(void *p);
 	void fn_00529f6c(void *p);
 
-	char	m_00[0xd4];
+	int	m_00;	// not set by the constructor
+	std::string	m_04;
+	std::string	m_14;
+	std::string	m_24;
+	std::string	m_34;
+	int	m_44;
+	int	m_48;
+	tMetaLocationSpec	m_4c;
+	char	m_64[0x88 - 0x64];	// not set by the constructor
+	int	m_88;
+	// HYPOTHESIS: the element types of the two vectors are not proven.
+	std::vector<fn_0052a343_elem>	m_8c;
+	tObject_00529e0f	m_9c;
+	std::vector<fn_0052a343_elem>	m_c4;
 	int	m_d4;	// HYPOTHESIS: flags; 0x0048d2b4 tests 0x10
 	fn_00529e49_item	*m_d8[20];
 	int	m_128;	// HYPOTHESIS: the number of items
-	char	m_12c[0x130 - 0x12c];
+	int	m_12c;
 };
 
 #endif	// fn_00529e49_owner_h
