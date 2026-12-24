@@ -5,6 +5,7 @@
 
 #include "unsorted/tGameState.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tcrandsequence.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -31,6 +32,8 @@ extern const char g_008499f8[];
 
 // HYPOTHESIS: the names of the state's controls.
 extern s_00844ed0_entry g_0084994c[7];
+// HYPOTHESIS: the same table from its first pointer on: each control's name and its group.
+extern s_00844ed0_entry g_00849948[7];
 
 extern char g_0096ecf8[];
 char __fastcall fn_00529741(char *data);
@@ -80,6 +83,16 @@ public:
 char *tState_Namespace_Race::tState_Race::vfunction13()
 {
 	return g_0084999c;
+}
+
+// FUNCTION: STARFLEETOP 0x0047948c
+void tState_Namespace_Race::tState_Race::fn_0047948c()
+{
+	for (int i = 0; i < 7; i++)
+		fn_004d35e3(g_00849948[i].name, g_00849948[i].group, 0);
+	fn_004d35ac(new tValueI<tString>, "VersionString");
+	fn_004d35ac(&m_20, "RaceLogo");
+	fn_004d35ac(&m_20, "RacePortrait");
 }
 
 // FUNCTION: STARFLEETOP 0x00479525
