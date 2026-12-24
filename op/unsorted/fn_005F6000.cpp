@@ -93,6 +93,29 @@ tObject_005f6be1::~tObject_005f6be1()
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
+// HYPOTHESIS: a pointer at +0 and a tOptex at +4, as the class of 0x005ea887; neither it nor the
+// pointee is named. The pointee's cleanup is fn_005580f9 (ecx only), so it is called by that name.
+void __fastcall fn_005580f9(void* object);
+
+struct fn_005f6c0c_owner
+{
+	void* m_00;
+	tOptex m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x005f6c0c
+void __fastcall fn_005f6c0c(fn_005f6c0c_owner* owner)
+{
+	owner->m_04.Enter();
+	void* object = owner->m_00;
+	if (object != NULL) {
+		fn_005580f9(object);
+		::operator delete(object);
+		owner->m_00 = NULL;
+	}
+	owner->m_04.Leave();
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
