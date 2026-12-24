@@ -9,6 +9,8 @@
 #include "unsorted/fn_0047d982_owner.h"
 #include "unsorted/fn_0047da92_owner.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0047db81_owner.h"
+#include "unsorted/fn_0047d56b_owner.h"
 
 bool fn_004d31b2( long arg1, long arg2 );
 
@@ -18,6 +20,8 @@ extern const char *g_0084a0c4;
 extern char g_00849fe8[];
 // HYPOTHESIS: the pointer at 0x0084a0f0 is this state's name, returned as the other states do.
 extern char *g_0084a0f0;
+extern const char *g_0084a0f8;
+void fn_004d3306( long arg1 );
 
 namespace tState_Namespace_SingleCampaignScreen
 {
@@ -58,6 +62,26 @@ bool tState_SingleCampaignScreen::vfunction2()
 	((fn_0047da92_owner *)this)->fn_0047da92( 3 );
 	fn_0047d17f();
 	fn_0047cf6d();
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0047cb87
+bool tState_SingleCampaignScreen::vfunction4()
+{
+	field_db0.fn_004d290d();
+	fn_0047cd54();
+	fn_004d32c4( g_0084a0f8 );
+	fn_004d3306( (long)g_0084a0c4 );
+	fn_004d32c4( vfunction13() );
+	if (field_e17)
+	{
+		char name[20];
+		fn_0047d3cd( name );
+		fn_004d32c4( name );
+	}
+	if (!field_e24)
+		((fn_0047db81_owner *)this)->fn_0047db81();
+	((fn_0047d56b_owner *)this)->fn_0047d56b();
 	return true;
 }
 

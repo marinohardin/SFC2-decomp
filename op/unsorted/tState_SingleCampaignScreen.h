@@ -36,7 +36,12 @@ public:
 	tState_SingleCampaignScreen();
 	virtual ~tState_SingleCampaignScreen();
 	virtual bool vfunction2();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
+	// HYPOTHESIS: members of this state, which vfunction4 calls on itself; the second writes a
+	// screen name into the buffer.
+	void fn_0047cd54();
+	void fn_0047d3cd( char *name );
 
 	// HYPOTHESIS: a member of this state, whose code it follows; the symbol table names it after
 	// the tValueI<tString> constructor it expands.
@@ -65,7 +70,8 @@ public:
 	bool field_e14;
 	bool field_e15;
 	bool field_e16;
-	char pad_e17[0xe1d - 0xe17];
+	bool field_e17;
+	char pad_e18[0xe1d - 0xe18];
 	bool field_e1d;
 	char pad_e1e[0xe24 - 0xe1e];
 	bool field_e24;

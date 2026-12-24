@@ -14,6 +14,8 @@
 #include "unsorted/tObject_0092deb4.h"
 // The mouse at 0x00898c24.
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/c_0047f6b1_Owner.h"
+#include "unsorted/fn_004d2636_object.h"
 
 // HYPOTHESIS: the tables handed on with the state's screen and with the one 0x0084a4b4 names,
 // and the names of three controls.
@@ -31,6 +33,8 @@ extern bool g_0090e010;
 extern int g_0084587c;
 
 bool fn_004d31b2( long arg1, long arg2 );
+void fn_004d3306( long arg1 );
+void fn_0047f621();
 
 // The casts name 0x0047f4ff, 0x004d2797 and 0x004d27fa by their claims, which are written on
 // views of this state and of its member at +0x40.
@@ -81,5 +85,25 @@ bool tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfu
 		g_0084587c = -1;
 		fn_0047f141();
 	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0047ea2e
+bool tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::vfunction4()
+{
+	reinterpret_cast<fn_004d2636_object &>( m_0x40 ).fn_004d290d();
+	fn_0047eb28();
+	reinterpret_cast<c_0047f6b1_Owner *>( this )->fn_0047f6b1();
+	// MATCH-ONLY: the original passes this in ecx to 0x0047f621, which does not read it and is
+	// claimed as a free function.
+	reinterpret_cast<void (__fastcall *)( void * )>( fn_0047f621 )( this );
+	fn_004d3306( (long)g_0084a4b4 );
+	fn_004d32c4( vfunction13() );
+	if (m_0xa6)
+		fn_004d32c4( m_0x10.c_str() );
+	m_0xa7 = false;
+	if (!m_0xac)
+		reinterpret_cast<c_0047f439_Owner *>( this )->fn_0047f4ff();
+	fn_006fd720_owner::fn_006fd720( false );
 	return true;
 }

@@ -10,6 +10,10 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tObject_0090b730.h"
 
+long __fastcall fn_005e8efa( void* self );
+class tEntityMgr;
+extern tEntityMgr g_008e1060;
+
 // HYPOTHESIS: partial. The original also loops i = 0..2 over a tShipSystemMask copied from slot 85
 // of *0x0092deb4 and handed to 0x00482f3b on the object at this+0x1154; the copy constructor
 // 0x004456a1 and that slot's signature are not declared in headers this lane may edit.
@@ -95,16 +99,15 @@ bool tState_Skirmish::vfunction4()
 	return true;
 }
 
-// HYPOTHESIS: partial. After fn_0060ca42 the original calls slot 114 of *0x0092deb4 with 0, then
-// for i below slot 9's count calls slot 10 with two arguments: i plus the value of the method at
-// 0x005e8f45 on the object at 0x008e1060 (given i and 0), and 0. Neither slot 114, the two-argument
-// slot 10 nor that method is declared in a header this lane may edit.
 // FUNCTION: STARFLEETOP 0x004800f2
 void tState_Skirmish::vfunction22()
 {
 	vfunction20();
 	gObject_0090b730.fn_0060ca42( 1 );
-	gObject_0092deb4->vfunction9();
+	gObject_0092deb4->vfunction114( 0 );
+	int count = gObject_0092deb4->vfunction9();
+	for (int i = 0; i < count; i++)
+		gObject_0092deb4->vfunction10( fn_005e8efa( &g_008e1060 ) + i, i, 0 );
 }
 
 #include "unsorted/tNetControl.h"
