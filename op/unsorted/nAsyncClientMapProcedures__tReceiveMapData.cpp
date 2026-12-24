@@ -12,10 +12,9 @@
 
 
 
-using namespace nAsyncClientMapProcedures;
 
 // FUNCTION: STARFLEETOP 0x005e0883
 // FUNCTION: STARFLEETOP 0x005e089f
-tReceiveMapData::~tReceiveMapData()
+nAsyncClientMapProcedures::tReceiveMapData::~tReceiveMapData()
 {
 }

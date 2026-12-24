@@ -13,8 +13,11 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 {
 }
 
+namespace nSwitch
+{
 // FUNCTION: STARFLEETOP 0x0072a2c0
-tSmartPtr<nSwitch::tAddress> nSwitch::tObjectDirectory::fn_slot24( void )
+tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot24( void )
 {
 	return f_e0;
+}
 }

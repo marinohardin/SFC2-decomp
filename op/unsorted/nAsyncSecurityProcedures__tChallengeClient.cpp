@@ -11,10 +11,9 @@
 
 
 
-using namespace nAsyncSecurityProcedures;
 
 // FUNCTION: STARFLEETOP 0x005cf572
 // FUNCTION: STARFLEETOP 0x005cf58e
-tChallengeClient::~tChallengeClient()
+nAsyncSecurityProcedures::tChallengeClient::~tChallengeClient()
 {
 }

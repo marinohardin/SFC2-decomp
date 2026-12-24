@@ -10,10 +10,9 @@
 
 
 
-using namespace nAsyncChatProcedures;
 
 // FUNCTION: STARFLEETOP 0x005c851b
 // FUNCTION: STARFLEETOP 0x005c8537
-tRequestChatChannels::~tRequestChatChannels()
+nAsyncChatProcedures::tRequestChatChannels::~tRequestChatChannels()
 {
 }

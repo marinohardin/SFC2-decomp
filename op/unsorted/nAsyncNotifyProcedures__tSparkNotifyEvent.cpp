@@ -12,10 +12,9 @@
 
 
 
-using namespace nAsyncNotifyProcedures;
 
 // FUNCTION: STARFLEETOP 0x005cb8ab
 // FUNCTION: STARFLEETOP 0x005cb8c7
-tSparkNotifyEvent::~tSparkNotifyEvent()
+nAsyncNotifyProcedures::tSparkNotifyEvent::~tSparkNotifyEvent()
 {
 }
