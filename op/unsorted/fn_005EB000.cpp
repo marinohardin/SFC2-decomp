@@ -18,6 +18,11 @@ void fn_005eb6d6(fn_005eb4a0_elem *_P, const fn_005eb4a0_elem &_V);
 #include "unsorted/fn_005e1cfb_owner.h"
 #include "unsorted/tAnimatingSprite.h"
 #include <new>
+#include "unsorted/c_0092e4a0_Object.h"
+#include "unsorted/fn_005eb3c5_class.h"
+#include "unsorted/tListBox_Base.h"
+
+extern c_0092e4a0_Object g_0092e4a0;
 
 
 
@@ -72,6 +77,34 @@ public:
 	fn_005eb4a0_elem	*m_8;
 	fn_005eb4a0_elem	*_End;
 };
+
+// HYPOTHESIS: a free function (it does not use this); the image of one index of a named asset.
+// FUNCTION: STARFLEETOP 0x005eb34a
+c_tScrollBar_FieldA8 *__stdcall fn_005eb34a( const char *name, int index )
+{
+	c_00677060_Result *found = g_00c69100.fn_00677060( g_0092e4a0.fn_004d467a( name ) );
+	return g_00c69100.fn_00677380( found->field_128[ index ] );
+}
+
+// FUNCTION: STARFLEETOP 0x005eb37e
+fn_005eb3c5_class::fn_005eb3c5_class( int param_1, const tHexPoint& param_2, const tHexPoint& param_3, int param_4 )
+	: field_0( param_1 ), field_4( param_2 ), field_18( param_3 ), field_2c( param_4 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005eb3c5
+fn_005eb3c5_class::fn_005eb3c5_class()
+	: field_0( -1 ), field_4( -1, -1 ), field_18( -1, -1 ), field_2c( -1 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005eb407
+bool fn_005eb3c5_class::fn_005eb407()
+{
+	if( field_4.fn_005b6a5c( 0, 0 ) && field_18.fn_005b6a5c( 0, 0 ) && field_2c != -1 )
+		return true;
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x005eb438
 int fn_005eb438_owner::fn_005eb438(int a1)

@@ -574,12 +574,12 @@ void tMetaMapControl::fn_005e3f1d()
 	fn_005e30ac_images( field_1b4 )[ 2 ] = fn_005e3f82( g_00c38ee8, 0 );
 }
 
-// HYPOTHESIS: the object at 0x0092e4a0; 0x004d467a turns a name into the id 0x00677060 looks up.
-class c_0092e4a0_Object
-{
-public:
-	int fn_004d467a( const char *name );
-};
+#include "unsorted/c_0092e4a0_Object.h"
+// The class is in unsorted/c_0092e4a0_Object.h; empty lines keep the line numbers.
+
+
+
+
 
 extern c_0092e4a0_Object g_0092e4a0;
 
