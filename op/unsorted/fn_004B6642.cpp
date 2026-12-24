@@ -3,6 +3,21 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <windows.h>
+#include <stdio.h>
+#include "dmp3d/common/texBmp.h"
+#include "unsorted/fn_0046aa46_view.h"
+#include "unsorted/tApp3dBase.h"
+#include "unsorted/tApplication.h"
+#include "unsorted/tBmpSurf.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tGLDC.h"
+#include "unsorted/tGLRectI.h"
+#include "unsorted/tHUDText_Base.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tShadowBase.h"
+#include "unsorted/tState_Tactical.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004b669e is not defined in a unit yet.
@@ -13,3 +28,101 @@ void fn_004b6692()
 {
 	atexit(fn_004b669e);
 }
+
+class fn_0040163a_Object;
+int __fastcall fn_0040163a( fn_0040163a_Object *object );	// a surface's width
+int __fastcall fn_0040164c( fn_0040163a_Object *object );	// and its height
+
+extern tEntityMgr g_008e1060;
+extern int g_009186bc;
+extern tHUDText_Base *g_00968d38;
+extern tHUDText_Base *g_00968d3c;
+extern tScrollText_Base *g_00969088;
+extern tScrollText_Base *g_0096908c;
+extern bool g_b0090e004;
+// The mock interface's bitmap, and whether it is loaded.
+extern tTexBmp g_00919db8;
+extern bool g_b00919fc4;
+// The "Debug" settings NetTraffic, NetTime and MarinesDisplay, negative until they are read.
+extern int g_008533ec;
+extern int g_008533f0;
+extern int g_008533f4;
+extern const tGLRgbQuad g_007a1688;
+
+namespace tState_Namespace_Tactical
+{
+
+// Draws the state's interface; the argument is the surface.
+// FUNCTION: STARFLEETOP 0x004b66a8
+void tState_Tactical::vfunction6(int param_1)
+{
+	tGLSurface *surface = (tGLSurface *)param_1;
+	tView3D *view = (tView3D *)fn_0046aa46();
+	if (!view || !(view->mGetCaps() & 0x20))
+		fn_004b723e(surface);
+	tEntity *player = g_008e1060.mGetPlayersControledEntity();
+	if (player && g_009186bc > 0) {
+		g_00968d3c->vfunction5(surface);
+		g_00968d38->vfunction5(surface);
+	}
+	g_0096908c->vfunction9(surface);
+	g_00969088->vfunction9(surface);
+	if (!field_240) {
+		field_240 = 1;
+		g_00919f00.fn_004b64b4(surface);
+	}
+	fn_004b7430(surface);
+	fn_004b85f1(surface);
+	if (g_b0090e004) {
+		if (!g_b00919fc4) {
+			g_00919db8.mInit("assets/bitmaps/ui/MockInterface.bmp");
+			g_b00919fc4 = true;
+		}
+		tBmpSurf frame(g_00919db8);
+		int topRight = fn_0040163a((fn_0040163a_Object *)surface) - 1;
+		tGLRectI topRect = { 0, 0, topRight, 0x2c };
+		tGLRectI leftRect = { 0, 0x2c, 0xf4, 0x2d3 };
+		int bottom = fn_0040164c((fn_0040163a_Object *)surface) - 1;
+		int right = fn_0040163a((fn_0040163a_Object *)surface) - 1;
+		tGLRectI bottomRect = { 0, 0x2d4, right, bottom };
+		surface->mCopyBits(topRect, &frame, 0, 0);
+		surface->mCopyBits(leftRect, &frame, 0, 0x2c);
+		surface->mCopyBits(bottomRect, &frame, 0, 0x2d4);
+	}
+	if (g_008533ec < 0)
+		g_008533ec = g_p008cc580->vfunction5("Debug", "NetTraffic", 0);
+	if (g_008533ec > 0)
+		fn_004b8115(surface, g_008533ec);
+	if (g_008533f0 < 0)
+		g_008533f0 = g_p008cc580->vfunction5("Debug", "NetTime", 0);
+	if (g_008533f0 > 0)
+		fn_004b94e3(surface, g_008533f0);
+	if (g_008533f4 < 0)
+		g_008533f4 = g_p008cc580->vfunction5("Debug", "MarinesDisplay", 0);
+	if (g_008533f4) {
+		tGLDC dc;
+		dc.mSetSurface(surface);
+		dc.mSetTextAlign(10);
+		dc.mSetFgColor(g_007a1688);
+		int count = 0;
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_004249c0(g_008e1060.mFindID(player->vfunction12()));
+		if (ship) {
+			fn_004a9803_Object *system = ((fn_004a99eb_Object *)ship->field_0xad4)->vfunction84();
+			if (system)
+				count = system->fn_004380e2(1);
+		}
+		char text[50];
+		sprintf(text, "Marines = %d", count);
+		RECT rect;
+		fn_004b7161(text, &rect);
+		rect.left += 0xdc;
+		rect.right += 0xdc;
+		rect.top += 0x244;
+		rect.bottom += 0x244;
+		fn_004b71af((int *)&rect);
+		dc.mTextOut(rect.left, rect.top, text, -1, 1);
+	}
+	fn_004b69d7(surface);
+}
+
+}	// namespace tState_Namespace_Tactical
