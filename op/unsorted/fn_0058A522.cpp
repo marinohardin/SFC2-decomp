@@ -4,8 +4,19 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string.h>
+#include <string>
 
 extern "C" int atexit(void (*func)(void));
+
+int __stdcall fn_0058a544(char *name, char **names, int count, int defaultIndex);
+
+extern char* g_0083e2ec[];
+
+// FUNCTION: STARFLEETOP 0x0058a522
+int __stdcall fn_0058a522(const std::string &name)
+{
+	return fn_0058a544((char *)name.c_str(), g_0083e2ec, 26, 0);
+}
 
 // The index of name in names, or defaultIndex when it is not there.
 // FUNCTION: STARFLEETOP 0x0058a544
