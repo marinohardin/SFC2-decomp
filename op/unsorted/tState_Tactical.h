@@ -9,6 +9,7 @@
 #include "unsorted/tTacticalSubStateMan.h"
 
 class tEntity;
+class fn_004b70ac_Surface;
 
 void __fastcall fn_004afa40( void *self );
 void __fastcall fn_004bc256( void *self );
@@ -188,6 +189,7 @@ public:
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();
+	void fn_004b723e(fn_004b70ac_Surface *surface);
 	// Slot 2 (0x004abadd) calls it on this with -1.
 	void fn_004baef4(float speed);
 
