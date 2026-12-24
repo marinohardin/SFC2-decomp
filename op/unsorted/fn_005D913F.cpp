@@ -447,18 +447,17 @@ void fn_005d92b9_object::fn_005d96ac(node *n)
 // and deleted only while the flag is set, has the shape of the standard library's auto_ptr.
 // HYPOTHESIS: the pointee's destructor is 0x005d97a8 (reached through the jump at 0x005d9786);
 // tCampaignState.cpp assigns that address to its c_0045dece, declared only in that unit.
-class fn_005d97a8_object
+#include "unsorted/fn_005d97a8_object.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+// HYPOTHESIS: the pointee: a class whose only visible part is one such container, so that its
+// destructor is the jump at 0x005d9786 to the container's.
+class fn_005d9786_object
 {
 public:
-    ~fn_005d97a8_object();
-    void fn_005f7aeb();
-    void fn_005d97c1();
+    ~fn_005d9786_object();
 private:
-    char m_00[0x4];
-    void **m_items;
-    unsigned int m_count;
-    char m_0c[0x4];
-    unsigned int m_size;
+    fn_005d97a8_object m_00;
 };
 
 class fn_005d978b_object
@@ -468,7 +467,7 @@ public:
     ~fn_005d978b_object();
 private:
     char m_flag;
-    fn_005d97a8_object *m_value;
+    fn_005d9786_object *m_value;
 };
 
 // The compiler generates from this definition the dynamic initializer (0x005d9750, the inline
@@ -476,6 +475,11 @@ private:
 // FUNCTION: STARFLEETOP 0x005d975f
 // FUNCTION: STARFLEETOP 0x005d9750
 fn_005d978b_object g_00c38968;
+
+// Unclaimed: the jump at 0x005d9786, which this compiles to; the claim waits for the matched set.
+fn_005d9786_object::~fn_005d9786_object()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005d978b
 fn_005d978b_object::~fn_005d978b_object()

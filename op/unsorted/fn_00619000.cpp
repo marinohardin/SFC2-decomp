@@ -22,16 +22,16 @@ int * fn_00619190_owner::fn_00619190()
 }
 
 // HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
-namespace CryptoPP
-{
-class Integer
-{
-public:
-	Integer &operator=( const Integer &t );
+#include "unsorted/Integer.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xc];
-};
-}
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an unnamed class holding an Integer and a flag; 0x00619a00 is its assignment.
 class fn_00619a00_owner
