@@ -6,13 +6,27 @@
 #include "unsorted/tState_Multiplayer.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_00424d28_class.h"
+#include "Tiger/tgStrMgr.h"
 
 // HYPOTHESIS: six control numbers, one for each of a player's ships.
 extern long g_00848530[6];
+// HYPOTHESIS: the global string manager; 0x00424d46 is called on it as a fn_00424d28_class.
+extern tStrMgrCore g_008f5118;
 
 void fn_004be461();
 long fn_004d338b( long arg1 );
+long fn_004d33a8( long arg1, long arg2 );
+void fn_004d34c5( int id, bool enable );
 char *__stdcall fn_00473194( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
+
+// HYPOTHESIS: slot 1 of a tValueI<tString> takes a string (0x00472deb passes a copy of one).
+class fn_00472deb_value
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2( const tString &value );	// slot 1
+};
 
 // FUNCTION: STARFLEETOP 0x00472518
 C_00472518::C_00472518()
@@ -93,6 +107,66 @@ int tState_Multiplayer::fn_00472a94( int param_1 )
         }
     }
     return total;
+}
+
+// FUNCTION: STARFLEETOP 0x00472ba9
+void tState_Multiplayer::fn_00472ba9( int param_1 )
+{
+    C_004729a6_ship *ships = (C_004729a6_ship *)fn_00473194((tState_Multiplayer *)param_1);
+    unsigned int i = 5;
+    do {
+        if (!ships[i].m_00) {
+            if (param_1 == *(int *)&field_1f78[8])
+                gObject_0092deb4->vfunction15(i);
+            else
+                gObject_0092deb4->vfunction16(((int *)&field_14[0xc])[param_1], i);
+            for (unsigned int j = i; j < 5; j++) {
+                unsigned int next = j + 1;
+                ships[j].m_00 = ships[next].m_00;
+                ships[j].m_04 = ships[next].m_04;
+                ships[j].m_08 = ships[next].m_08;
+                ships[j].m_30 = ships[next].m_30;
+                ((int (*)[6])field_d94)[param_1][j] = ((int (*)[6])field_d94)[param_1][next];
+            }
+            ships[5].m_00 = false;
+            ships[5].m_04 = -1;
+            ships[5].m_08 = "";
+            ships[5].m_30 = "";
+            ((int (*)[6])field_d94)[param_1][5] = 0;
+        }
+    } while (i-- != 0);
+    if ((fn_004d338b(0x1003d) == 0 && param_1 == *(int *)&field_1f78[8])
+        || (fn_004d338b(0x1003d) == 1 && param_1 == *(int *)&field_1f78[0xc]))
+        fn_00472ce4((tState_Multiplayer *)param_1);
+}
+
+// FUNCTION: STARFLEETOP 0x00472d0e
+void tState_Multiplayer::fn_00472d0e( char *entry, unsigned int i )
+{
+    C_004729a6_ship *ship = (C_004729a6_ship *)entry;
+    ship->m_00 = true;
+    ship->m_08 = field_e64.m_0c[field_e64.m_100c].m_pad;
+    ship->m_04 = field_e64.m_08;
+    ship->m_30 = *((fn_00424d28_class *)&g_008f5118)->fn_00424d46(ship->m_08.mCharStr());
+    fn_00472deb(entry, i);
+    if (fn_004d338b(0x1003d) == 0) {
+        gObject_0092deb4->vfunction3(field_e64.m_0c[field_e64.m_100c].m_pad, field_e64.m_08, i, 0, 0);
+        gObject_0092deb4->vfunction99(i, 0, 0, 1);
+        gObject_0092deb4->vfunction20(ship->m_30, i);
+    } else {
+        gObject_0092deb4->vfunction112(((int *)&field_14[0xc])[*(int *)&field_1f78[0xc]], i, ship->m_04,
+            &ship->m_08, &ship->m_30);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00472deb
+void tState_Multiplayer::fn_00472deb( char *entry, unsigned int i )
+{
+    C_004729a6_ship *ship = (C_004729a6_ship *)entry;
+    field_978[i] = ship->m_08;
+    fn_004d33a8(g_00848530[i], ship->m_00);
+    fn_004d34c5(g_00848530[i], ship->m_04 == -1);
+    ((fn_00472deb_value *)&field_af8[i])->vfunction2(tString(ship->m_30));
 }
 
 }	// namespace tState_Namespace_Multiplayer

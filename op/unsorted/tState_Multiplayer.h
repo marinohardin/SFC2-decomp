@@ -88,6 +88,10 @@ public:
 	void fn_00472a28( const char *name );
 	// HYPOTHESIS: adds up a player's ships' costs and the table at +0xd94; no caller is known.
 	int fn_00472a94( int param_1 );
+	// HYPOTHESIS: closes the gaps in a player's six ships; no caller is known.
+	void fn_00472ba9( int param_1 );
+	// HYPOTHESIS: fills an entry of the six from the ship field_e64 shows; no caller is known.
+	void fn_00472d0e( char *entry, unsigned int i );
 	void fn_00470e13();
 	void fn_004716c1();
 	void fn_004718a2();

@@ -18,7 +18,7 @@ public:
 	virtual void vfunction1();
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes an entry of its list and -1.
 	virtual void vfunction2(void *entry, int n);
-	virtual void vfunction3();
+	virtual void vfunction3(char *name, int id, unsigned int index, int a, int b);	// HYPOTHESIS: 0x00472d0e passes a ship's name, number and index and two zeros.
 	// HYPOTHESIS: takes a string; tState_GameConnections passes a copy of a value it holds.
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
@@ -40,7 +40,7 @@ public:
 	virtual int vfunction14(int aID);
 	// HYPOTHESIS: takes an index below vfunction9's count.
 	virtual void vfunction15(int index);
-	virtual void vfunction16();
+	virtual void vfunction16(int player, unsigned int index);	// HYPOTHESIS: 0x00472ba9 calls it for another player's ship, slot 15 for its own.
 	virtual void vfunction17();
 	virtual void vfunction18();
 	virtual char *vfunction19(int index);
@@ -133,7 +133,7 @@ public:
 	virtual void vfunction96();
 	virtual void vfunction97();
 	virtual void vfunction98();
-	virtual void vfunction99();
+	virtual void vfunction99(unsigned int index, int a, int b, int c);	// HYPOTHESIS: 0x00472d0e passes a ship's index, 0, 0 and 1.
 	virtual void vfunction100();
 	virtual void vfunction101();
 	virtual void vfunction102();
@@ -147,7 +147,7 @@ public:
 	virtual void vfunction109();
 	virtual void vfunction110();
 	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
-	virtual void vfunction112();
+	virtual void vfunction112(int player, unsigned int index, int id, tString *className, tString *name);	// HYPOTHESIS: 0x00472d0e passes the members of a ship's entry.
 	virtual void vfunction113();
 	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
