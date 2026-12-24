@@ -22,8 +22,6 @@ public:
 	virtual void vfunction7();							// slot 6
 };
 
-// HYPOTHESIS: the same instructions with two registers swapped: the original keeps this in edi
-// and the weapon, then the mode, in esi; this build has them the other way round.
 // FUNCTION: STARFLEETOP 0x0048fd4e
 tAMDPanel::tAMDPanel( tBaseWeapon *weapon )
 {
@@ -34,7 +32,8 @@ tAMDPanel::tAMDPanel( tBaseWeapon *weapon )
 		g_00917cdc->vfunction15( weapon );
 	field_04 = weapon;
 	int mode = weapon->vfunction64() ? 1 : 0;
-	if( field_04->vfunction33()->field_86c == 1 )
+	vfunction33_result *owner = field_04->vfunction33();
+	if( owner->field_86c == 1 )
 		mode = 0;
 	fn_004d3564( "A6_AMD", "AMDRadio", mode + 1 );
 }
