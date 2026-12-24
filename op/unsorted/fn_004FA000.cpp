@@ -280,6 +280,68 @@ tPoint3 tHypermass<16>::fn_004fa662(float param_2, char param_3)
 		return tPoint3(param_2, param_2, param_2);
 }
 
+// Set once the N = 16 grid is built.
+extern unsigned char g_009461b4;
+
+// The N = 16 instance of 0x004fa6ec (row stride 16 cells).
+// FUNCTION: STARFLEETOP 0x004fab7e
+template<>
+void tHypermass<16>::fn_004fa6ec()
+{
+	if (!g_009461b4)
+	{
+		int row, col;
+		for (row = 1; row < field_04 - 1; row++)
+		{
+			for (col = 1; col < field_04 - 1; col++)
+			{
+				float half = field_04 * 0.5f;
+				int dx = (int) (col - half);
+				int dy = (int) (row - half);
+				field_1c[row * 16 + col][3] = field_14 / fn_00739769(2.71828182845904, (dy * dy + dx * dx) / field_0c);
+			}
+		}
+		for (int i = 0; i < field_04; i++)
+		{
+			field_1c[i * 16][3] = 0.0f;
+			field_1c[i * 16 + field_04 - 1][3] = 0.0f;
+			field_1c[i][3] = 0.0f;
+			field_1c[(field_04 - 1) * 16 + i][3] = 0.0f;
+		}
+		for (row = 0; row < field_04; row++)
+		{
+			for (col = 0; col < field_04; col++)
+			{
+				// The cell, then its neighbours above, right, below and left.
+				tPoint3 p[5] =
+				{
+					fn_004fa526(row, col),
+					fn_004fa526(row - 1, col),
+					fn_004fa526(row, col + 1),
+					fn_004fa526(row + 1, col),
+					fn_004fa526(row, col - 1)
+				};
+				tPoint3 n[4] =
+				{
+					(p[1] - p[0]) % (p[2] - p[0]),
+					(p[2] - p[0]) % (p[3] - p[0]),
+					(p[3] - p[0]) % (p[4] - p[0]),
+					(p[4] - p[0]) % (p[1] - p[0])
+				};
+				tPoint3 &normal = *(tPoint3 *)field_1c[row * 16 + col];
+				normal.mSet(0.0f, 0.0f, 0.0f);
+				for (int k = 0; k < 4; k++)
+				{
+					n[k].mNormalize();
+					normal += n[k];
+				}
+				normal /= 4.0f;
+			}
+		}
+	}
+	g_009461b4 = 1;
+}
+
 // The N = 20 instance of 0x004fa526 (row stride 20 cells).
 // FUNCTION: STARFLEETOP 0x004fae4d
 template<>
