@@ -22,7 +22,7 @@ public:
 	// HYPOTHESIS: members by the calls in 0x0050dbd4. The first answers the object to play on the
 	// way to number param_1 and sets *param_3 to a name; the others answer a name to play, or 0.
 	fn_0050cc11_type *fn_0050d709( unsigned short param_1, const char *param_2, const char **param_3, long param_4 );
-	const char *fn_0050ddad( char *param_1, long param_2 );
+	const char *fn_0050ddad( char *param_1, char param_2 );
 	const char *fn_0050ddf2( char *param_1 );
 	const char *fn_0050de25();
 

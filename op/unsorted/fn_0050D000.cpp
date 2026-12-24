@@ -11,7 +11,7 @@
 #include "unsorted/fn_0050cc11_type.h"
 #include "unsorted/fn_0050de56_element.h"
 #include "unsorted/tSndMgr_Miles.h"
-
+#include "unsorted/fn_0050cec5_Owner.h"
 
 
 
@@ -224,6 +224,47 @@ void fn_0050dd55_type::fn_0050dd55( const char *param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0050ddad
+const char *fn_0050cc11_type::fn_0050ddad( char *param_1, char param_2 )
+{
+	for ( std::list<fn_0050de56_element>::iterator it = field_0.begin(); it != field_0.end(); ++it )
+	{
+		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+		{
+			if ( param_2 )
+				( (fn_0050dd55_type*)this )->fn_0050dd55( (const char *)&(*it).field_0[4] );
+			return (const char *)&(*it).field_0[4];
+		}
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050ddf2
+const char *fn_0050cc11_type::fn_0050ddf2( char *param_1 )
+{
+	for ( std::list<fn_0050de56_element>::iterator it = field_c.begin(); it != field_c.end(); ++it )
+	{
+		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+			return (const char *)&(*it).field_0[4];
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050de25
+const char *fn_0050cc11_type::fn_0050de25()
+{
+	if ( field_30 != field_24.end() && field_34 != field_24.end() )
+	{
+		const char *name = (const char *)&*field_34;
+		if ( field_30 != field_34 )
+			++field_30;
+		field_34 = field_30;
+		++field_34;
+		return name;
+	}
+	return 0;
+}
+
 // MATCH-ONLY: the library's single-element insert, the header's body written out as a
 // specialization so that it has source lines in this unit and calls 0x0050de91 by its name.
 // FUNCTION: STARFLEETOP 0x0050de56
@@ -249,4 +290,40 @@ int* __stdcall fn_0050de91(int* a, int* b)
 	node[0] = (int)(a ? a : node);
 	node[1] = (int)(b ? b : node);
 	return node;
+}
+
+// HYPOTHESIS: the list's element here, a name of 16 bytes.
+struct fn_0050deb5_name
+{
+	int field_0[4];
+};
+
+// HYPOTHESIS: the node of that list.
+struct fn_0050deb5_node
+{
+	fn_0050deb5_node *next;
+	fn_0050deb5_node *prev;
+	fn_0050deb5_name value;
+};
+
+// MATCH-ONLY: reaches the protected node allocation the original calls (0x0042d9c8).
+struct fn_0050deb5_list : public std::list<long>
+{
+	fn_0050deb5_node *buynode( fn_0050deb5_node *next, fn_0050deb5_node *prev )
+	{
+		return (fn_0050deb5_node *)_Buynode( (_Nodeptr)next, (_Nodeptr)prev );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x0050deb5
+const char **fn_0050cec5_Owner::tMember::fn_0050deb5( const char **result, const char *pos, char *value )
+{
+	fn_0050deb5_node *node = (fn_0050deb5_node *)pos;
+	node->prev = ( (fn_0050deb5_list *)this )->buynode( node, node->prev );
+	node = node->prev;
+	node->prev->next = node;
+	std::_Construct( &node->value, *(fn_0050deb5_name *)value );
+	++( (unsigned int *)this )[2];
+	*result = (const char *)node;
+	return result;
 }

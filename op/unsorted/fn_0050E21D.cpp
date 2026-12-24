@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include <string.h>
 #include "Tiger/tbasic.h"
 #include "unsorted/ParseSFCSoundTable.h"
 
@@ -74,6 +76,36 @@ char ParseTabData::vfunction3( unsigned short param_1, long param_2 )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0050e379
+ParseTabData::RowColNode *ParseTabData::fn_0050e379( unsigned long param_1, unsigned long param_2 )
+{
+	RowColNode *node = 0;
+	if( field_0018 && ( (RowColNode *)field_0018 )->field_000c <= param_1 )
+		node = (RowColNode *)field_0018;
+	if( !node )
+		node = (RowColNode *)field_0004;
+	for( ; node; node = (RowColNode *)node->field_0004 )
+	{
+		if( node->field_000c == param_1 )
+		{
+			field_0018 = (char *)node;
+			do
+			{
+				if( node->field_0010 == param_2 )
+					return node;
+				if( node->field_0010 > param_2 )
+					break;
+				node = (RowColNode *)node->field_0008;
+			}
+			while( node );
+			break;
+		}
+		if( node->field_000c > param_1 )
+			break;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050e3be
 char ParseTabData::vfunction8( unsigned long param_1, unsigned long param_2, char **param_3 )
 {
@@ -100,4 +132,29 @@ char ParseTabData::vfunction7( unsigned long param_1, unsigned long param_2, lon
 		return 1;
 	}
 	return 0;
+}
+
+// HYPOTHESIS: 71.86%; only the two returns differ. The original shares one epilogue between
+// them, the rebuilt one writes it out twice.
+// FUNCTION: STARFLEETOP 0x0050e456
+char ParseTabData::fn_0050e456( unsigned long param_1 )
+{
+	if( param_1 > field_000c )
+	{
+		long *kinds = (long *)malloc( param_1 * sizeof( long ) );
+		if( kinds )
+		{
+			memset( kinds, 0, param_1 * sizeof( long ) );
+			if( field_0008 )
+			{
+				memcpy( kinds, field_0008, field_000c * sizeof( long ) );
+				delete field_0008;
+			}
+			field_0008 = kinds;
+			field_000c = param_1;
+		}
+		else
+			return 0;
+	}
+	return 1;
 }

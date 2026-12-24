@@ -98,6 +98,8 @@ char ParseSFCSoundTable::fn_0050e6b2( long param_1, char *param_2 )
 	return 0;
 }
 
+// HYPOTHESIS: 91.38%; only the inner loop differs. The original closes it with a plain jmp back to
+// the null test, the rebuilt one with a jne before the jmp.
 // FUNCTION: STARFLEETOP 0x0050e7f1
 char ParseSFCSoundTable::vfunction2( const char *param_1 )
 {

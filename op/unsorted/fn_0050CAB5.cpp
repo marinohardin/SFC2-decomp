@@ -128,23 +128,23 @@ fn_0050cc11_type::~fn_0050cc11_type()
 
 void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
-// HYPOTHESIS: class and member types are not known; layout from the bytes only.
-class fn_0050cec5_Owner
-{
-public:
-	class tMember
-	{
-	public:
-		void fn_0050deb5(const char **, const char *, char *);
-	};
+#include "unsorted/fn_0050cec5_Owner.h"
 
-	void fn_0050cec5(const char *);
 
-protected:
-	char		pad_0[0x24];
-	tMember		field_24;
-	const char	*field_28;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0050ccaa
 char fn_0050cb59_object::fn_0050ccaa( ParseTabData *param_1 )
