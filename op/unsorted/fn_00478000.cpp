@@ -28,7 +28,7 @@ void tState_CampaignSelector::vfunction15(c_0046aa10_message *param_1)
 
 // HYPOTHESIS: seven pairs of a control name and its group, then the name "CharacterName".
 extern const char *g_008496a8[];
-extern const char *g_008496e0;
+extern const char *g_008496e0[];
 // "RaceInfoText", an array in the read-only data directly before this state's vtable (0x0079f484);
 // the string literals are in the writable data.
 extern const char g_0079f470[];
@@ -47,10 +47,30 @@ void tState_PersonalCampaignSetup::fn_00478375()
 	// HYPOTHESIS: slot 5 returns a tString by reference (the original hands its result straight to
 	// tString::operator=); the shared header still declares it const char *.
 	field_20 = *(const tString *)gObject_0092deb4->vfunction5();
-	fn_004d35ac( &field_20, g_008496e0 );
+	fn_004d35ac( &field_20, g_008496e0[0] );
 	fn_004d35ac( &field_a0, "RacePortrait" );
 	fn_004d35ac( &field_a0, "RaceLogo" );
 	fn_004d35ac( new tValueI<tString>, g_0079f470 );
+}
+
+// HYPOTHESIS: unbinds what 0x00478375 binds; it reads no `this`, so it is written as a free
+// function.
+void fn_00478485();
+
+// FUNCTION: STARFLEETOP 0x00478485
+void fn_00478485()
+{
+	for (int i = 0; i < 7; i++)
+		fn_004d35fa( g_008496a8[i * 2 + 1] );
+
+	delete fn_004d35bf( "VersionString", false );
+
+	for (int j = 0; j < 3; j++)
+		fn_004d35bf( g_008496e0[j], false );
+
+	fn_004d35bf( "RaceLogo", false );
+	fn_004d35bf( "RacePortrait", false );
+	delete fn_004d35bf( g_0079f470, false );
 }
 
 }
