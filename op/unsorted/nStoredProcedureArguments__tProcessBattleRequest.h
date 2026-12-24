@@ -17,6 +17,9 @@ namespace nStoredProcedureArguments { class tProcessBattleRequest : public nSwit
 
 		tProcessBattleRequest();
 		virtual ~tProcessBattleRequest();
+		// Vftable 0x007b117c: 0x0054e7f4 and 0x0054e84a.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
 
 	protected:
 		// HYPOTHESIS: a map position, from the tHexPoint destroyed at +0x18.
