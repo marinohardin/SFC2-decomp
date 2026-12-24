@@ -274,3 +274,80 @@ void fn_0046de63_Object::fn_0046de63()
 		delete this;
 	}
 }
+
+#include "unsorted/fn_00402d77_Obj.h"
+
+extern char g_00c38458;		// "ASCIICharacterSet"
+
+// FUNCTION: STARFLEETOP 0x0046de82
+bool tState_MetaLogon::fn_0046de82()
+{
+	int result = fn_005d5643()->fn_005d5823();
+
+	if (field_118)
+		return true;
+	if (result == 100000)
+		return false;
+	field_118 = 1;
+
+	if (result != 0)
+	{
+		if (fn_005d5643()->fn_005d5cbf())
+		{
+			if (!g_00c38458)
+				((fn_00402d77_Obj *)&field_10)->fn_00402d77( std::string( "Failed to locate the directory servers. Please check your connection or talk to your system administrator.\n" ) );
+			else
+				((fn_00402d77_Obj *)&field_10)->fn_00402d77( std::string( "Konnte Server nicht finden. \334berpr\374fen Sie Ihre Verbindung.\n" ) );
+		}
+		if (fn_005d5643()->fn_005d5d03())
+		{
+			if (!g_00c38458)
+				((fn_00402d77_Obj *)&field_10)->fn_00402d77( std::string( "A firewall has been detected or you are not online. You are unable to log in.\n" ) );
+			else
+				((fn_00402d77_Obj *)&field_10)->fn_00402d77( std::string( "A firewall has been detected or you are not online. You are unable to log in. [ German translation needed here ]\n" ) );
+		}
+		goto enable;
+	}
+	if (field_11c)
+	{
+		field_20 = fn_005d5643()->fn_005d5a6d();
+		if (field_20)
+		{
+			if (!g_00c38458)
+				fn_0046d2aa( "Your current version is out of date. You must upgrade to the latest version to continue.\n" );
+			else
+				fn_0046d2aa( "Ihre Version ist zu alt. Sie brauchen einen Upgrade um fortzufahren.\n" );
+			fn_0046d38c();
+		}
+		else if (fn_005d5643()->fn_005d5ae0())
+		{
+			if (!g_00c38458)
+				fn_0046d2aa( "Unable to connect to patch system.  Please try again later.\n" );
+			else
+				fn_0046d2aa( "[ German translation needed here ] Unable to connect to patch system.  Please try again later.\n" );
+			fn_0046d38c();
+		}
+		else if (!g_00c38458)
+		{
+			std::stringstream stream;
+			stream << "Your version is up to date.\n\n"
+				<< "Please Logon using your GameSpy account.\n"
+				<< "If you currently do not have a GameSpy account, feel free to sign up for one using the new account button.\n"
+				<< "Ensure that you input your correct email address for the account name.\n";
+			fn_0046d2aa( stream.str().c_str() );
+			goto disable;
+		}
+		else
+			fn_0046d2aa( "F\374r Deutschland ist noch nicht verf\374gbar.\n" );
+		goto enable;
+	}
+disable:
+	fn_004d34c5( 0x10002, 0 );
+	fn_004d34c5( 0x10001, 0 );
+	goto done;
+enable:
+	fn_004d34c5( 0x10002, 1 );
+	fn_004d34c5( 0x10001, 1 );
+done:
+	return true;
+}

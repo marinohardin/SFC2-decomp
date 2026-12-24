@@ -62,6 +62,10 @@ public:
 	// that log on, and sets field_22.
 	void fn_0046db64();
 
+	// 0x0046de82: reports once (field_118) how the log on went, and enables or disables the two
+	// controls; returns false while 0x005d5823 gives 100000.
+	bool fn_0046de82();
+
 	// The constructor leaves +0x20 to +0x24, +0x110 to +0x120 and +0x18c alone; 0x0046d4d2
 	// clears the flags.
 	std::vector< std::string > field_10;		// the destructor (0x00402d42) destroys 0x10-byte elements

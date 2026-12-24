@@ -26,15 +26,15 @@ public:
 	int			field_64;
 };
 
-// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
-class fn_005d4ee3_class
-{
-public:
-	fn_005d4ee3_class();
-	virtual ~fn_005d4ee3_class();
+#include "unsorted/fn_005d4ee3_class.h"
+// The class is in unsorted/fn_005d4ee3_class.h; empty lines keep the line numbers.
 
-	char field_004[0x1b0];
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
 extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
