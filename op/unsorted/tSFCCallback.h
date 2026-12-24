@@ -24,6 +24,8 @@ public:
 	void fn_00430c76();
 	void fn_00430ccb();
 	void fn_00430d0d();
+	// HYPOTHESIS: returns the next event's code (0 when none) and stores the player it is about.
+	int fn_00430dea( long *aPlayer );
 
 	fn_005717f7_vector field_04;
 	fn_005717f7_vector field_14;

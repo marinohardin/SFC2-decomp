@@ -15,6 +15,7 @@ class fn_0042d5ff_owner : public tCRC32
 {
 public:
 	int fn_0042d5ff();
+	bool fn_0042d67b();
 	// HYPOTHESIS: the size of the model with the file name, from assets/models/model.siz.
 	float fn_0042d6ec( std::string name );
 

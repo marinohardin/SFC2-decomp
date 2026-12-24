@@ -47,14 +47,14 @@ public:
 	virtual void fn_vtbl_10();
 	virtual void fn_vtbl_14();
 	virtual void fn_vtbl_18();
-	virtual void fn_vtbl_1C();
+	virtual void fn_vtbl_1C( int a );	// HYPOTHESIS: fn_00431bf8 passes the local player's id
 	virtual void fn_vtbl_20();
 	virtual void fn_vtbl_24();
 	virtual void fn_vtbl_28();
 	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
 	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, int c, int d, int e );
 	virtual void fn_vtbl_30();
-	virtual void fn_vtbl_34();
+	virtual void fn_vtbl_34( int a );	// HYPOTHESIS: fn_00431c42 passes the local player's id
 	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
 	virtual int fn_vtbl_3C();
 	virtual bool fn_vtbl_40();	// HYPOTHESIS: 0x00468c49 tests the result in al
@@ -122,6 +122,7 @@ public:
 	bool fn_0043268d();	// HYPOTHESIS: returns a flag (tested in al)
 	const char *fn_00432f5a();	// HYPOTHESIS: 0x00461c67 builds a tString from the result
 	void fn_00431bf8();	// HYPOTHESIS: 0x00461c67 calls it unless fn_004326a4 returns 3 or 4
+	void fn_00431c42();	// HYPOTHESIS: like fn_00431bf8, through slot 13 of field_8D00
 	void fn_00431917();
 	void fn_004319c0();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
 	void fn_00433d8a();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments

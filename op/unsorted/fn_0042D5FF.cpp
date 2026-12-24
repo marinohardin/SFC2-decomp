@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <ctype.h>
+#include <list>
 #include <stdio.h>
 #include <string.h>
 #include <xstring>
@@ -20,6 +21,14 @@ int fn_0042d5ff_owner::fn_0042d5ff()
 		field_0x424 = CalcFileCRC( name );
 	}
 	return field_0x424;
+}
+
+// HYPOTHESIS: whether the file's checksum differs from the one kept at +0x424.
+// FUNCTION: STARFLEETOP 0x0042d67b
+bool fn_0042d5ff_owner::fn_0042d67b()
+{
+	std::string name( "assets\\models\\model.siz" );
+	return CalcFileCRC( name ) != field_0x424;
 }
 
 // HYPOTHESIS: the size of the model with the file name, or zero; the file of sizes is read on the
@@ -86,42 +95,6 @@ struct fn_0042d9ec_tree
 	unsigned int mSize;
 };
 
-// HYPOTHESIS: the tree's destructor.
-// FUNCTION: STARFLEETOP 0x0042d990
-fn_0042d9ec_tree::~fn_0042d9ec_tree()
-{
-	fn_0042d9ec( iterator( mHead->left ), iterator( mHead ) );
-	operator delete( mHead );
-	mHead = 0;
-	mSize = 0;
-	operator delete( mNil );
-	mNil = 0;
-}
-
-// FUNCTION: STARFLEETOP 0x0042d9ec
-fn_0042d9ec_tree::iterator fn_0042d9ec_tree::fn_0042d9ec( iterator first, iterator last )
-{
-	if ( mSize != 0 && first.mPtr == mHead->left && last.mPtr == mHead )
-	{
-		fn_0042db44( mHead->parent );
-		mHead->parent = mNil;
-		mSize = 0;
-		mHead->left = mHead;
-		mHead->right = mHead;
-		first = iterator( mHead->left );
-	}
-	else
-	{
-		while ( first != last )
-		{
-			iterator it = first;
-			first.fn_0052aad3();
-			fn_0055dd78( it );
-		}
-	}
-	return first;
-}
-
 // HYPOTHESIS: a unique-key tree insert (std::set style) and its link-and-rebalance step; the
 // element is the one fn_0042dd36 constructs, compared as a string. Names unknown.
 struct fn_0055fe12_elem;
@@ -163,6 +136,8 @@ class fn_0042da9a_map
 public:
 	fn_0042da9a_result fn_0042da9a(const fn_0042da9a_key& value);
 	fn_0042da9a_iterator fn_0042db7c(fn_0042da9a_node* x, fn_0042da9a_node* y, const fn_0042da9a_key& value);
+	float& fn_0042d920(const std::string& key);
+	fn_0042da9a_node* fn_0042dcc6(const std::string& key) const;
 	char m_0x00[4];
 	fn_0042da9a_node* m_0x04;
 	fn_0042da9a_node* m_0x08;
@@ -171,6 +146,66 @@ public:
 	void fn_00556fd0(fn_0042da9a_node* x);
 	void fn_00558526(fn_0042da9a_node* x);
 };
+
+// HYPOTHESIS: the subscript of a map from a string to a float, over the tree above.
+// FUNCTION: STARFLEETOP 0x0042d920
+float& fn_0042da9a_map::fn_0042d920(const std::string& key)
+{
+	fn_0042da9a_result result = fn_0042da9a( (const fn_0042da9a_key&)(const std::pair<const std::string, float>&)std::pair<const std::string, float>( key, 0.0f ) );
+	return ((std::pair<const std::string, float>&)result.first.m_0x00->m_0x0c).second;
+}
+
+// HYPOTHESIS: the tree's destructor.
+// FUNCTION: STARFLEETOP 0x0042d990
+fn_0042d9ec_tree::~fn_0042d9ec_tree()
+{
+	fn_0042d9ec( iterator( mHead->left ), iterator( mHead ) );
+	operator delete( mHead );
+	mHead = 0;
+	mSize = 0;
+	operator delete( mNil );
+	mNil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0042d9ec
+fn_0042d9ec_tree::iterator fn_0042d9ec_tree::fn_0042d9ec( iterator first, iterator last )
+{
+	if ( mSize != 0 && first.mPtr == mHead->left && last.mPtr == mHead )
+	{
+		fn_0042db44( mHead->parent );
+		mHead->parent = mNil;
+		mSize = 0;
+		mHead->left = mHead;
+		mHead->right = mHead;
+		first = iterator( mHead->left );
+	}
+	else
+	{
+		while ( first != last )
+		{
+			iterator it = first;
+			first.fn_0052aad3();
+			fn_0055dd78( it );
+		}
+	}
+	return first;
+}
+
+// HYPOTHESIS: the element type is std::string, from the node's size and destructor.
+// MATCH-ONLY: the library's erase written as a specialization so that its body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042da60
+template<>
+std::list<std::string>::iterator std::list<std::string>::erase( iterator _P )
+{
+	_Nodeptr _S = (_P++)._Mynode();
+	_Acc::_Next(_Acc::_Prev(_S)) = _Acc::_Next(_S);
+	_Acc::_Prev(_Acc::_Next(_S)) = _Acc::_Prev(_S);
+	allocator.destroy(&_Acc::_Value(_S));
+	_Freenode(_S);
+	--_Size;
+	return (_P);
+}
+template class std::list<std::string>;	// MATCH-ONLY: makes VC6 emit the erase above out of line
 
 // FUNCTION: STARFLEETOP 0x0042da9a
 fn_0042da9a_result fn_0042da9a_map::fn_0042da9a(const fn_0042da9a_key& value)
@@ -288,6 +323,25 @@ fn_0042da9a_iterator fn_0042da9a_map::fn_0042db7c(fn_0042da9a_node* x, fn_0042da
 	}
 	m_0x04->m_0x04->m_0x20 = true;
 	return fn_0042da9a_iterator(z);
+}
+
+// HYPOTHESIS: the lower bound (_Lbound) of the tree above.
+// FUNCTION: STARFLEETOP 0x0042dcc6
+fn_0042da9a_node* fn_0042da9a_map::fn_0042dcc6(const std::string& key) const
+{
+	fn_0042da9a_node* x = m_0x04->m_0x04;
+	fn_0042da9a_node* y = m_0x04;
+	while (x != m_0x08)
+	{
+		if (((const std::string&)x->m_0x0c).compare(key) < 0)
+			x = x->m_0x08;
+		else
+		{
+			y = x;
+			x = x->m_0x00;
+		}
+	}
+	return y;
 }
 
 // HYPOTHESIS: the iterator's decrement (_Dec) of the tree above.
