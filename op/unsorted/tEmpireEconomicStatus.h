@@ -20,6 +20,8 @@ public:
 	virtual void StreamIn( nDataStore::tInput& input );
 	// HYPOTHESIS: 0x005a768d calls this on the status and consumes an x87 result.
 	float fn_005b681f();
+	// HYPOTHESIS: reads three floats under the lock at +0x18; a stream-in by its body.
+	void fn_005b68a4( nDataStore::tInput& input );
 	int8u field_0c[0x20];
 };
 

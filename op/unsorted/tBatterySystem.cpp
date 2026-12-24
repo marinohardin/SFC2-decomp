@@ -5,6 +5,7 @@
 
 #include "unsorted/tBatterySystem.h"
 
+// FUNCTION: STARFLEETOP 0x004368c8
 // FUNCTION: STARFLEETOP 0x004368e4
 tBatterySystem::~tBatterySystem()
 {

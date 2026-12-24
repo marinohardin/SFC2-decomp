@@ -35,6 +35,48 @@ struct fn_004cb97e_tree
 	unsigned int mSize;
 };
 
+// HYPOTHESIS: a map's operator[] for two 4-byte types, as 0x004d2b4c; the owner and the value's
+// type are not known.
+struct fn_004cb62a_pair
+{
+	unsigned long first;
+	long second;
+};
+
+struct fn_004cb62a_node
+{
+	char pad_00[0xc];
+	fn_004cb62a_pair value;
+};
+
+struct fn_004cb62a_iterator
+{
+	fn_004cb62a_node* mPtr;
+};
+
+struct fn_004cb62a_result
+{
+	fn_004cb62a_iterator first;
+	bool second;
+};
+
+class fn_004cb62a_map
+{
+public:
+	long& fn_004cb62a( const unsigned long& key );
+	fn_004cb62a_result fn_004cba2a( const fn_004cb62a_pair& value );
+};
+
+// FUNCTION: STARFLEETOP 0x004cb62a
+long& fn_004cb62a_map::fn_004cb62a( const unsigned long& key )
+{
+	fn_004cb62a_pair value;
+	value.first = key;
+	value.second = 0;
+	fn_004cb62a_result r = fn_004cba2a( value );
+	return r.first.mPtr->value.second;
+}
+
 // FUNCTION: STARFLEETOP 0x004cb653
 void fn_004cb97e_tree::fn_004cb653()
 {

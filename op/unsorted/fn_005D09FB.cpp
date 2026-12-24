@@ -25,13 +25,17 @@ struct fn_005d0d65_node
 	fn_005d0d65_pair m_0x0c;
 };
 
+struct fn_005d0fb7_iterator;
+
 struct fn_005d0d65_iterator
 {
+	fn_005d0d65_iterator(const fn_005d0fb7_iterator& a);
 	fn_005d0d65_node* m_0x00;
 };
 
 struct fn_005d0d65_result
 {
+	fn_005d0d65_result(const fn_005d0fb7_iterator& a, bool b);
 	fn_005d0d65_iterator first;
 	bool second;
 };
@@ -58,68 +62,6 @@ struct fn_005d0e0c_node
 	fn_005d0e0c_node* right;
 };
 
-// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x0055dd78.
-class fn_005d0e0c_tree
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(fn_005d0e0c_node* n) : m_node(n) {}
-		void fn_0052aad3();
-		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
-		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-		fn_005d0e0c_node* m_node;
-	};
-
-	iterator fn_005d0e0c(iterator first, iterator last);
-	iterator fn_0055dd78(iterator where);
-	void fn_005d0f7f(fn_005d0e0c_node* n);
-	iterator begin() { return iterator(m_head->left); }
-
-	char m_00[4];
-	fn_005d0e0c_node* m_head;
-	fn_005d0e0c_node* m_nil;
-	char m_0c[4];
-	long m_size;
-};
-
-// FUNCTION: STARFLEETOP 0x005d0e0c
-fn_005d0e0c_tree::iterator fn_005d0e0c_tree::fn_005d0e0c(iterator first, iterator last)
-{
-	if (m_size == 0 || first.m_node != m_head->left || last.m_node != m_head)
-	{
-		while (first != last)
-			fn_0055dd78(first++);
-		return first;
-	}
-	else
-	{
-		fn_005d0f7f(m_head->parent);
-		m_head->parent = m_nil;
-		m_size = 0;
-		m_head->left = m_head;
-		m_head->right = m_head;
-		return begin();
-	}
-}
-
-// HYPOTHESIS: the tree's recursive erase; the node's value, at +0xc, is destroyed as a pair of a
-// string and an int (0x005f762d).
-// MATCH-ONLY: fn_005f762d_object stands for that pair, whose implicit destructor VC6 would
-// otherwise expand or call in another form.
-// FUNCTION: STARFLEETOP 0x005d0f7f
-void fn_005d0e0c_tree::fn_005d0f7f(fn_005d0e0c_node* n)
-{
-	for (fn_005d0e0c_node* p = n; p != m_nil; n = p)
-	{
-		fn_005d0f7f(p->right);
-		p = p->left;
-		((fn_005f762d_object*)(n + 1))->~fn_005f762d_object();
-		::operator delete(n);
-	}
-}
-
 // HYPOTHESIS: the unique-key tree's _Insert of 0x004d2ebe, for a string key; the value is copied
 // by 0x0055fde5.
 struct fn_005d0fb7_key
@@ -143,6 +85,7 @@ struct fn_005d0fb7_iterator
 {
 	fn_005d0fb7_iterator() {}
 	fn_005d0fb7_iterator(fn_005d0fb7_node* p) : m_0x00(p) {}
+	void fn_0042dcfb();
 	fn_005d0fb7_node* m_0x00;
 };
 
@@ -158,6 +101,119 @@ public:
 	void fn_00556fd0(fn_005d0fb7_node* x);
 	void fn_00558526(fn_005d0fb7_node* x);
 };
+
+// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x0055dd78.
+class fn_005d0e0c_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(fn_005d0e0c_node* n) : m_node(n) {}
+		void fn_0052aad3();
+		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
+		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+		fn_005d0e0c_node* m_node;
+	};
+
+	iterator fn_005d0e0c(iterator first, iterator last);
+	iterator fn_0055dd78(iterator where);
+	void fn_005d0f7f(fn_005d0e0c_node* n);
+	iterator begin() { return iterator(m_head->left); }
+	~fn_005d0e0c_tree();
+
+	char m_00[4];
+	fn_005d0e0c_node* m_head;
+	fn_005d0e0c_node* m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// HYPOTHESIS: that tree's destructor.
+// FUNCTION: STARFLEETOP 0x005d0dd4
+fn_005d0e0c_tree::~fn_005d0e0c_tree()
+{
+	fn_005d0e0c(begin(), iterator(m_head));
+	::operator delete(m_head);
+	m_head = 0, m_size = 0;
+	::operator delete(m_nil);
+	m_nil = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005d0e0c
+fn_005d0e0c_tree::iterator fn_005d0e0c_tree::fn_005d0e0c(iterator first, iterator last)
+{
+	if (m_size == 0 || first.m_node != m_head->left || last.m_node != m_head)
+	{
+		while (first != last)
+			fn_0055dd78(first++);
+		return first;
+	}
+	else
+	{
+		fn_005d0f7f(m_head->parent);
+		m_head->parent = m_nil;
+		m_size = 0;
+		m_head->left = m_head;
+		m_head->right = m_head;
+		return begin();
+	}
+}
+
+inline fn_005d0d65_iterator::fn_005d0d65_iterator(const fn_005d0fb7_iterator& a)
+	: m_0x00((fn_005d0d65_node*)a.m_0x00)
+{
+}
+
+inline fn_005d0d65_result::fn_005d0d65_result(const fn_005d0fb7_iterator& a, bool b)
+	: first(a), second(b)
+{
+}
+
+// HYPOTHESIS: the unique-key tree's insert, as 0x004d2c20, for a string key.
+// FUNCTION: STARFLEETOP 0x005d0ed5
+fn_005d0d65_result fn_005d0d65_map::fn_005d0ed5(const fn_005d0d65_pair& value)
+{
+	fn_005d0fb7_map* tree = (fn_005d0fb7_map*)this;
+	fn_005d0fb7_key* key = (fn_005d0fb7_key*)&value;
+	fn_005d0fb7_node* x = tree->m_0x04->m_0x04;
+	fn_005d0fb7_node* y = tree->m_0x04;
+	bool comp = true;
+	while (x != tree->m_0x08)
+	{
+		y = x;
+		comp = key->fn_0040651e(x->m_0x0c) < 0;
+		x = comp ? x->m_0x00 : x->m_0x08;
+	}
+	if (tree->m_0x0c)
+		return fn_005d0d65_result(tree->fn_005d0fb7(x, y, key), true);
+	fn_005d0fb7_iterator j(y);
+	if (!comp)
+		;
+	else if (j.m_0x00 == tree->m_0x04->m_0x00)
+		return fn_005d0d65_result(tree->fn_005d0fb7(x, y, key), true);
+	else
+		j.fn_0042dcfb();
+	if (j.m_0x00->m_0x0c.fn_0040651e(*key) < 0)
+		return fn_005d0d65_result(tree->fn_005d0fb7(x, y, key), true);
+	return fn_005d0d65_result(j, false);
+}
+
+// HYPOTHESIS: the tree's recursive erase; the node's value, at +0xc, is destroyed as a pair of a
+// string and an int (0x005f762d).
+// MATCH-ONLY: fn_005f762d_object stands for that pair, whose implicit destructor VC6 would
+// otherwise expand or call in another form.
+// FUNCTION: STARFLEETOP 0x005d0f7f
+void fn_005d0e0c_tree::fn_005d0f7f(fn_005d0e0c_node* n)
+{
+	for (fn_005d0e0c_node* p = n; p != m_nil; n = p)
+	{
+		fn_005d0f7f(p->right);
+		p = p->left;
+		((fn_005f762d_object*)(n + 1))->~fn_005f762d_object();
+		::operator delete(n);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x005d0fb7
 fn_005d0fb7_iterator fn_005d0fb7_map::fn_005d0fb7(fn_005d0fb7_node* x, fn_005d0fb7_node* y, fn_005d0fb7_key* value)

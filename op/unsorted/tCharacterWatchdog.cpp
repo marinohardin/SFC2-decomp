@@ -14,6 +14,7 @@ class tCharacterWatchdog : public tServerWatchdog
 {
 public:
 	tCharacterWatchdog();
+	virtual ~tCharacterWatchdog();
 	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x0059c57a fills.
 	virtual void	vfunction3( void );
 };
@@ -21,5 +22,11 @@ public:
 // FUNCTION: STARFLEETOP 0x0059c489
 tCharacterWatchdog::tCharacterWatchdog()
 	: tServerWatchdog( "CharacterServer", typeid( tCharacterRelayS ) )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0059c553
+// FUNCTION: STARFLEETOP 0x0059c56f
+tCharacterWatchdog::~tCharacterWatchdog()
 {
 }

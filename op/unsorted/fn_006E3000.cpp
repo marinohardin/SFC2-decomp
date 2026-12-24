@@ -33,6 +33,7 @@ inline tLock_006e3000::~tLock_006e3000()
 }
 
 #include "unsorted/tObject_006e3000_shared.h"
+#include "unsorted/fn_006dbc40_Value.h"
 // The declaration that stood here is in tObject_006e3000_shared.h, shared with the unit that
 // defines its function; the blank lines keep this unit's line numbers.
 
@@ -725,6 +726,22 @@ fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e36a0(fn_0060ac82_tree::iter
 	entry->FUN_006dbc40();
 	delete entry;
 	return param_1;
+}
+
+// HYPOTHESIS: the deleting destructor, written as a member, of the value 0x006dbc40 destroys.
+class fn_006e3730_object : public fn_006dbc40_Value
+{
+public:
+	void* fn_006e3730(unsigned int flags);
+};
+
+// FUNCTION: STARFLEETOP 0x006e3730
+void* fn_006e3730_object::fn_006e3730(unsigned int flags)
+{
+	fn_006dbc40();
+	if (flags & 1)
+		operator delete(this);
+	return this;
 }
 
 // HYPOTHESIS: a member of the list's owner that erases one entry and returns

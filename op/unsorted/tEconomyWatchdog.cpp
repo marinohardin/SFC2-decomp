@@ -14,6 +14,7 @@ class tEconomyWatchdog : public tServerWatchdog
 {
 public:
 	tEconomyWatchdog();
+	virtual ~tEconomyWatchdog();
 	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005a8deb fills.
 	virtual void	vfunction3( void );
 };
@@ -21,5 +22,11 @@ public:
 // FUNCTION: STARFLEETOP 0x005a8cfa
 tEconomyWatchdog::tEconomyWatchdog()
 	: tServerWatchdog( "EconomyServer", typeid( tEconomyRelayS ) )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005a8dc4
+// FUNCTION: STARFLEETOP 0x005a8de0
+tEconomyWatchdog::~tEconomyWatchdog()
 {
 }

@@ -11,6 +11,13 @@ tMetaClientPanel* tMetaClientPanel::scalar_deleting_destructor( unsigned char fl
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x006075e2
+tMetaClientPanel::~tMetaClientPanel()
+{
+	field_b8.Enter();
+	field_b8.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x006076ea
 long tMetaClientPanel::fn_slot16( void )
 {

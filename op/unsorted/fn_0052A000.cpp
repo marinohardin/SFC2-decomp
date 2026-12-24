@@ -66,13 +66,13 @@ C_0052a2b5 *C_0060e11e::fn_0052a2b5(int team)
 	return (C_0052a2b5 *)((fn_0052a2b5_owner *)this)->body_0052a2b5(team);
 }
 
-// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a574 is its range erase).
-class fn_0052a2d3_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_0052a2d3_elem & other ) const { return m_0 < other.m_0; }
-};
+#include "unsorted/fn_0052a2d3_elem.h"
+
+
+
+
+
+
 
 template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L );
 
@@ -86,13 +86,13 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 	_Nil = 0;
 }
 
-// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a64a is its range erase).
-class fn_0052a30b_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_0052a30b_elem & other ) const { return m_0 < other.m_0; }
-};
+#include "unsorted/fn_0052a30b_elem.h"
+
+
+
+
+
+
 
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L );
 
@@ -206,6 +206,60 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 	}
 }
 
+// HYPOTHESIS: a tree's copy of a subtree (the library's _Copy) for an 8-byte value; the tree's
+// types are not known. The nil node is at +0x8.
+struct fn_0052a966_value
+{
+	int	first;
+	int	second;
+};
+
+struct fn_0052a966_node
+{
+	fn_0052a966_node*	left;
+	fn_0052a966_node*	parent;
+	fn_0052a966_node*	right;
+	fn_0052a966_value	value;
+	char	color;
+	char	isnil;
+};
+
+class fn_0052a966_tree
+{
+public:
+	fn_0052a966_node* fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent );
+	void fn_0052a5e8( const fn_0052a966_tree& other );
+	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
+	static fn_0052a966_node* _Min( fn_0052a966_node* p ) { while( !p->left->isnil ) p = p->left; return p; }
+	static fn_0052a966_node* _Max( fn_0052a966_node* p ) { while( !p->right->isnil ) p = p->right; return p; }
+	fn_0052a966_node*& _Root() const { return m_head->parent; }
+	fn_0052a966_node*& _Lmost() const { return m_head->left; }
+	fn_0052a966_node*& _Rmost() const { return m_head->right; }
+
+	char	m_00[4];
+	fn_0052a966_node*	m_head;
+	fn_0052a966_node*	m_nil;
+	char	m_0c[4];
+	int	m_size;
+};
+
+// HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
+// FUNCTION: STARFLEETOP 0x0052a5e8
+void fn_0052a966_tree::fn_0052a5e8( const fn_0052a966_tree& other )
+{
+	_Root() = fn_0052a966( other._Root(), m_head );
+	m_size = other.m_size;
+	if( _Root() != m_nil )
+	{
+		_Lmost() = _Min( _Root() );
+		_Rmost() = _Max( _Root() );
+	}
+	else
+	{
+		_Lmost() = m_head, _Rmost() = m_head;
+	}
+}
+
 template<> void std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::_Erase( _Nodeptr _X );
 
 // The game's out-of-line copy of the library's tree range erase; 0x0052aa9b is that tree's _Erase.
@@ -230,6 +284,28 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// FUNCTION: STARFLEETOP 0x0052a966
+fn_0052a966_node* fn_0052a966_tree::fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent )
+{
+	fn_0052a966_node* result = m_nil;
+	if( !root->isnil )
+	{
+		char color = root->color;
+		fn_0052a966_node* y = (fn_0052a966_node*)operator new( sizeof( fn_0052a966_node ) );
+		y->isnil = 0;
+		y->parent = parent;
+		y->color = color;
+		new( (void*)&y->value ) fn_0052a966_value( root->value );
+		y->left = m_nil;
+		y->right = m_nil;
+		if( result == m_nil )
+			result = y;
+		y->left = fn_0052a966( root->left, y );
+		y->right = fn_0052a966( root->right, y );
+	}
+	return result;
+}
 
 // FUNCTION: STARFLEETOP 0x0052a9ea
 template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X )

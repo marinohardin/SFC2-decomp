@@ -4,6 +4,45 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/tObject_00479331.h"
+
+// HYPOTHESIS: a map's operator[] for two 4-byte types, as 0x0060a88f; the owner is not known.
+class fn_0060603f_object
+{
+public:
+	int* fn_0060603f(const unsigned long& key);
+};
+
+// FUNCTION: STARFLEETOP 0x0060603f
+int* fn_0060603f_object::fn_0060603f(const unsigned long& key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)&key, long()));
+	return (int*)&(*r.first).second;
+}
+
+// HYPOTHESIS: the result of the tree insert, as std::map::insert returns it.
+struct fn_00606068_result
+{
+	fn_00606068_result(const fn_00479331_iterator& a, const bool& b) : first(a), second(b) {}
+	fn_00479331_iterator first;
+	bool second;
+};
+
+// HYPOTHESIS: a map's insert for two 4-byte types, as 0x0060a9f6; the owner is not known.
+class fn_00606068_object
+{
+public:
+	fn_00606068_result fn_00606068(const fn_00479331_value& value);
+};
+
+// FUNCTION: STARFLEETOP 0x00606068
+fn_00606068_result fn_00606068_object::fn_00606068(const fn_00479331_value& value)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(value);
+	return fn_00606068_result(r.first, r.second);
+}
 
 // HYPOTHESIS: a pointer at +0 and a tOptex at +4, as the class of 0x005ea887; neither it nor the
 // pointee is named. The pointee's cleanup is fn_006060eb (ecx only), so it is called by that name.
@@ -149,3 +188,36 @@ void fn_0060611f_tree::fn_006061df(fn_0060611f_node* root)
 		::operator delete(root);
 	}
 }
+
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// HYPOTHESIS: an out-of-line copy of the SDK's tAccessPointer destructor, by its body (Done at
+// 0x005f4352, then the tOptex at +0); the instantiation is not identified.
+class tAccessPointer_0060620f
+{
+public:
+	tOptex	field_00;
+	~tAccessPointer_0060620f();
+};
+
+// MATCH-ONLY: the cast names the folded Done by its one symbol.
+// FUNCTION: STARFLEETOP 0x0060620f
+tAccessPointer_0060620f::~tAccessPointer_0060620f()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+#include "Common/MemberCallback.h"
+
+class tPanelMgr;
+
+// MATCH-ONLY: the destructor is empty and inlines into the deleting destructor, which calls
+// ~tCallback<long> directly.
+// FUNCTION: STARFLEETOP 0x0060623a
+template<>
+inline tMemberCallback<tPanelMgr,long>::~tMemberCallback()
+{}
+
+// MATCH-ONLY: nothing claimed here constructs one, so an explicit instantiation emits the vtable
+// and the deleting destructor.
+template class tMemberCallback<tPanelMgr,long>;

@@ -232,7 +232,7 @@ public:
 	tDir	mFirst( void );
 	tDir	mNext( tDir dir );
 };
-
+// FUNCTION: STARFLEETOP 0x00635da0
 inline tDirIterator::tDirIterator( const tDirIterator &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: a path iterator cookie with its session, like tDirIterator.

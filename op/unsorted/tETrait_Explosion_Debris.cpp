@@ -10,6 +10,17 @@
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the clock
+void *fn_004f367d();	// HYPOTHESIS: the return type, as fn_004f2cb9
+
+// FUNCTION: STARFLEETOP 0x00537129
+tETrait_Explosion_Debris::tETrait_Explosion_Debris()
+{
+	field_10 = g_00c7c148;
+	field_18 = 0.0f;
+	field_1c = 0.0f;
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = fn_004f367d();
+}
 
 // FUNCTION: STARFLEETOP 0x0053718d
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
@@ -20,6 +31,15 @@ tETrait_Explosion_Debris* tETrait_Explosion_Debris::scalar_deleting_destructor( 
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x005371a9
+tETrait_Explosion_Debris::~tETrait_Explosion_Debris()
+{
+	// HYPOTHESIS: the effect is released through its slot 9, as tETrait_Explosion's
+	if (field_2c) {
+		((tFx_Base *)field_2c)->vfunction10();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005371e3

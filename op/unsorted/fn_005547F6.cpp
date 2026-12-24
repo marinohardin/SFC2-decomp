@@ -55,3 +55,10 @@ int fn_005549d4_owner::fn_005549d4(int a1)
 {
 	return fn_00554a3c(m_8, 1, a1);
 }
+
+// HYPOTHESIS: the library's _Construct for that vector's element.
+// FUNCTION: STARFLEETOP 0x00554c96
+void fn_00554c96( nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo* _P, const nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo& _V )
+{
+	new( (void*)_P ) nStoredProcedureArguments::tGetFleetDataRequest::tGetFleetDataResponse::tFleetIconInfo( _V );
+}

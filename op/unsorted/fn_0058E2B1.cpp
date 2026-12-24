@@ -211,19 +211,19 @@ tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_use( std::map< int, tSingle
 }
 
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0058eff4 is its range erase).
-class fn_0058ef73_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_0058ef73_elem & other ) const { return m_0 < other.m_0; }
-};
+#include "unsorted/fn_0058ef73_elem.h"
+
+
+
+
+
 
 typedef std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> > fn_0058ef73_tree;
 
 // MATCH-ONLY: the range erase (specialized at the end of this file) calls the increment out of
 // line, and the destructor below calls the range erase.
 template<> void fn_0058ef73_tree::iterator::_Inc();
-template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L );
+template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L ); template<> void fn_0058ef73_tree::_Erase( _Nodeptr _X );
 
 // FUNCTION: STARFLEETOP 0x0058ef73
 template<> std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> >::~_Tree()

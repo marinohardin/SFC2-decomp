@@ -39,6 +39,35 @@ inline tValueBase::tValueBase()
 {
 }
 
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x00436006
+// FUNCTION: STARFLEETOP 0x00436022
+template <>
+tValueCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::~tValueCountMap()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0043603e
+// FUNCTION: STARFLEETOP 0x00435fe6
+template <>
+tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x00436097
+// FUNCTION: STARFLEETOP 0x004360b3
+template <>
+tValueCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::~tValueCountMap()
+{
+}
+
 //
 //
 //
@@ -64,15 +93,43 @@ inline tValueBase::tValueBase()
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+// FUNCTION: STARFLEETOP 0x004360cf
+// FUNCTION: STARFLEETOP 0x00436077
+template <>
+tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x004360eb
+// FUNCTION: STARFLEETOP 0x00436107
+template <>
+tValueCountMap<tVolume,twVolume,std::less<tVolume> >::~tValueCountMap()
+{
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x0043613f
+// FUNCTION: STARFLEETOP 0x0043615b
+template <>
+tValueCountMap<tDir,twDir,std::less<tDir> >::~tValueCountMap()
+{
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x00436193
+// FUNCTION: STARFLEETOP 0x004361af
+template <>
+tValueCountMap<tPath,twPath,std::less<tPath> >::~tValueCountMap()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x004361e7
 template <>

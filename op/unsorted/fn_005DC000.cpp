@@ -48,3 +48,15 @@ void fn_005dc117()
 {
 	atexit(fn_004bd431);
 }
+
+// The implicit copy constructor of the value above.
+// FUNCTION: STARFLEETOP 0x005dc2a9 ??0fn_005dc089_value@@QAE@ABU0@@Z
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the constructor above. Not a
+// function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_fn_005dc089_value(void* dest, const fn_005dc089_value& src)
+{
+	new (dest) fn_005dc089_value(src);
+}
+#pragma inline_depth()

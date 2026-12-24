@@ -21,6 +21,41 @@ int fn_00452a47_owner::fn_00452a47(int a1)
 }
 
 #include <vector>
+#include "unsorted/tTransporterHoldItem.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
+
+// The element copy construction 0x004282c7, held out of line in unsorted/tTransporterHoldItem.cpp.
+namespace std
+{
+template<> void _Construct( tTransporterHoldItem* _P, const tTransporterHoldItem& _V );
+};
+
+// MATCH-ONLY: the library's reserve for this element, written out as a specialization so that
+// the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00452a58
+template<> void std::vector< tTransporterHoldItem >::reserve( size_type n )
+{
+	if( ( _First == 0 ? 0 : _End - _First ) < n )
+	{
+		int count = n;
+		if( count < 0 )
+			count = 0;
+		tTransporterHoldItem* s = (tTransporterHoldItem*)operator new( count * sizeof( tTransporterHoldItem ) );
+		_Ucopy( _First, _Last, s );
+		_Destroy( _First, _Last );
+		operator delete( _First );
+		_End = s + n;
+		int size = ( _First == 0 ? 0 : _Last - _First );
+		_First = s;
+		_Last = s + size;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the reserve above out of line.
+void fn_00452a58_use( std::vector< tTransporterHoldItem >* elements )
+{
+	elements->reserve( 1 );
+}
 
 // HYPOTHESIS: the out-of-line element copy construction 0x00452d93 (the library's _Construct); the
 // element type its other caller uses is declared in unsorted/fn_00487F9D.cpp.
@@ -89,4 +124,11 @@ template<> void std::vector< fn_00452b6f_elem >::insert( iterator _P, size_type 
 void fn_00452b6f_use( std::vector< fn_00452b6f_elem >* elements, const fn_00452b6f_elem& value )
 {
 	elements->insert( elements->end(), 1, value );
+}
+
+// HYPOTHESIS: the element is a tStoresState::tFighterInfo, by the copy constructor called.
+// FUNCTION: STARFLEETOP 0x00452d93
+void fn_00452d93( fn_00487fc1_elem* dst, const fn_00487fc1_elem& src )
+{
+	new ((void*)dst) tStoresState::tFighterInfo( *(const tStoresState::tFighterInfo*)&src );
 }

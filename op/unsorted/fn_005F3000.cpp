@@ -5,16 +5,16 @@
 
 #include <set>
 
-// HYPOTHESIS: the tree's value type is not known; a stand-in whose destructor is at 0x00485d3d
-// stands for it. Its size and its order are not shown by this function.
-class fn_00485d3d_value
-{
-public:
-	~fn_00485d3d_value();
-	bool operator<( const fn_00485d3d_value & other ) const { return m_0 < other.m_0; }
+#include "unsorted/fn_00485d3d_value.h"
 
-	int	m_0;
-};
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
@@ -33,6 +33,7 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 }
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_00556ae8_tree.h"
 
 // HYPOTHESIS: a reduced declaration of a unique-key tree of database IDs: a node's links and
 // key, and the tree's header, nil node and multi flag.
@@ -70,34 +71,52 @@ public:
 	bool m_multi;
 };
 
-// HYPOTHESIS: a reduced declaration of a tree whose range erase is 0x005f3d32; its types are not
-// known. 0x005f3c4f is its destructor, written as a member of the stand-in.
-struct fn_005f3c4f_node
-{
-	fn_005f3c4f_node* left;
-	fn_005f3c4f_node* parent;
-	fn_005f3c4f_node* right;
-};
+#include "unsorted/fn_005f3c4f_tree.h"
 
-class fn_005f3c4f_tree
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x005f3bbb
+fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
 {
-public:
-	class iterator
+	if( this != &other )
 	{
-	public:
-		iterator(fn_005f3c4f_node* n) : m_node(n) {}
-		fn_005f3c4f_node* m_node;
-	};
-
-	iterator fn_005f3d32(iterator first, iterator last);
-	void fn_005f3c4f();
-
-	char m_00[4];
-	fn_005f3c4f_node* m_head;
-	fn_005f3c4f_node* m_nil;
-	char m_0c[4];
-	long m_size;
-};
+		erase( iterator( m_head->left ), iterator( m_head ) );
+		// HYPOTHESIS: the byte at +1 is the tree's comparison object.
+		m_00[1] = other.m_00[1];
+		fn_00556b5c( other );
+	}
+	return *this;
+}
 
 // FUNCTION: STARFLEETOP 0x005f3c4f
 void fn_005f3c4f_tree::fn_005f3c4f()
@@ -107,6 +126,23 @@ void fn_005f3c4f_tree::fn_005f3c4f()
 	m_head = 0, m_size = 0;
 	::operator delete(m_nil);
 	m_nil = 0;
+}
+
+// HYPOTHESIS: the library's tree range erase; 0x005f410b erases a subtree and 0x005f3ea0 one
+// element.
+// FUNCTION: STARFLEETOP 0x005f3d32
+fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterator last)
+{
+	if (m_size == 0 || first != iterator(m_head->left) || last != iterator(m_head))
+	{
+		while (first != last)
+			fn_005f3ea0(first++);
+		return first;
+	}
+	fn_005f410b(m_head->parent);
+	m_head->parent = m_nil, m_size = 0;
+	m_head->left = m_head, m_head->right = m_head;
+	return iterator(m_head->left);
 }
 
 // HYPOTHESIS: the tree's single-element insert, as 0x005c72c4, for a database ID key.

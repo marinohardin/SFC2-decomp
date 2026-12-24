@@ -18,9 +18,31 @@ extern float g_0093469c;
 class fn_004f6213_element
 {
 public:
+	fn_004f6213_element();
 	void fn_004f6213( tObject_00413ac3_arg *renderer, tPoint3 pos );
 	char m00[0x18];
 };
+
+float frand();
+extern double g_007aa438;
+extern float g_0093457c;
+extern float g_00934580;
+
+// HYPOTHESIS: the element's constructor, as 0x005008f4.
+// FUNCTION: STARFLEETOP 0x004f6191
+fn_004f6213_element::fn_004f6213_element()
+{
+	float a = frand() * 2.0f - 1.0f;
+	float b = frand() * 2.0f - 1.0f;
+	float c = frand() * 2.0f - 1.0f;
+	*(float *)&m00[4] = b;
+	*(float *)&m00[8] = a;
+	*(float *)&m00[0] = c;
+	double t = frand() * g_007aa438;
+	*(float *)&m00[12] = t + t;
+	*(float *)&m00[16] = (g_00934580 - g_0093457c) * frand() + g_0093457c;
+	*(float *)&m00[20] = frand() * 4.0f;
+}
 
 // HYPOTHESIS: the element draws itself as a quad; its point is at 0 and the floats at 0xc, 0x10, 0x14.
 // FUNCTION: STARFLEETOP 0x004f6213

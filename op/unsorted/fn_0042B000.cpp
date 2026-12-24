@@ -8,6 +8,44 @@
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
 
+// HYPOTHESIS: the range erase of a tree whose iterator increment is that of a std::map from a pair
+// of ints to tHexPoint; the class of the tree itself is not known.
+struct fn_0042b270_tree
+{
+	typedef std::map<std::pair<int, int>, tHexPoint>::iterator iterator;
+	struct node
+	{
+		node* left;
+		node* parent;
+		node* right;
+	};
+	void fn_0042b077();
+	// MATCH-ONLY: the original builds the two iterators by value, as inline calls do.
+	iterator begin() { return *(iterator*) &mHead->left; }
+	iterator end() { node* p = mHead; return *(iterator*) &p; }
+	iterator fn_0042b270( iterator first, iterator last );
+	void fn_0042c0d4( node* n );
+	iterator fn_0042bde8( iterator it );
+
+	char pad_00[4];
+	node* mHead;
+	node* mNil;
+	bool mMulti;
+	unsigned int mSize;
+};
+
+// HYPOTHESIS: that tree's destructor body, as 0x0042ade3.
+// FUNCTION: STARFLEETOP 0x0042b077
+void fn_0042b270_tree::fn_0042b077()
+{
+	fn_0042b270( begin(), end() );
+	operator delete( mHead );
+	mHead = 0;
+	mSize = 0;
+	operator delete( mNil );
+	mNil = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
 {
@@ -31,28 +69,6 @@ tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterat
 	}
 	return first;
 }
-
-// HYPOTHESIS: the range erase of a tree whose iterator increment is that of a std::map from a pair
-// of ints to tHexPoint; the class of the tree itself is not known.
-struct fn_0042b270_tree
-{
-	typedef std::map<std::pair<int, int>, tHexPoint>::iterator iterator;
-	struct node
-	{
-		node* left;
-		node* parent;
-		node* right;
-	};
-	iterator fn_0042b270( iterator first, iterator last );
-	void fn_0042c0d4( node* n );
-	iterator fn_0042bde8( iterator it );
-
-	char pad_00[4];
-	node* mHead;
-	node* mNil;
-	bool mMulti;
-	unsigned int mSize;
-};
 
 // FUNCTION: STARFLEETOP 0x0042b270
 fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterator last )

@@ -24,6 +24,41 @@ char **fn_00672510(char **node)
 	return node;
 }
 
+// HYPOTHESIS: a tree's lower bound by an unsigned long key; the class is not known.
+struct fn_00672780_node
+{
+	fn_00672780_node* m00;
+	fn_00672780_node* m04;
+	fn_00672780_node* m08;
+	unsigned long m0c;
+};
+
+struct fn_00672780_tree
+{
+	char m00[4];
+	fn_00672780_node* m04;
+	fn_00672780_node* m08;
+	fn_00672780_node* fn_00672780(const unsigned long& key);
+};
+
+// FUNCTION: STARFLEETOP 0x00672780
+fn_00672780_node* fn_00672780_tree::fn_00672780(const unsigned long& key)
+{
+	fn_00672780_node* x = m04->m04;
+	fn_00672780_node* y = m04;
+	while (x != m08)
+	{
+		if (x->m0c < key)
+			x = x->m08;
+		else
+		{
+			y = x;
+			x = x->m00;
+		}
+	}
+	return y;
+}
+
 // HYPOTHESIS: notes the time and the value given; the type of the value is not known.
 // FUNCTION: STARFLEETOP 0x006728a0
 void fn_006728a0(unsigned long value)

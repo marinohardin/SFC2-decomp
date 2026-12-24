@@ -15,6 +15,26 @@ char *fn_004857c2()
 	return &g_00915668;
 }
 
+#include <map>
+#include <string>
+
+#include "Common/Thread/SingleAccessWrapper.h"
+
+template<> void tSingleAccessWrapper<std::map<std::string, double> >::Delete();
+template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in
+// unsorted/fn_004D2000.cpp: the original sets no unwind state after calling it.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
+
+// The game's out-of-line copies of the SDK's tSingleAccessWrapper destructor for those two maps.
+// MATCH-ONLY: written as specializations so the bodies sit in this unit.
+// FUNCTION: STARFLEETOP 0x0048586d
+template<> tSingleAccessWrapper<std::map<std::string, double> >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
 // HYPOTHESIS: a locked value; no name for the class is recovered. tState_SupplyDock holds two
 // members with a tOptex at +0x4.
 class fn_0048589c_Lock
@@ -31,6 +51,12 @@ public:
 fn_0048589c_Lock::fn_0048589c_Lock()
 	: m00( 0 ), m04( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x004858c4
+template<> tSingleAccessWrapper<std::map<std::string, float> >::~tSingleAccessWrapper()
+{
+	Delete();
 }
 
 #include <map>
@@ -74,16 +100,7 @@ template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete()
 }
 #pragma inline_depth()
 
-// The increment of the tree of std::map<std::pair<int, int>, tHexPoint> (0x00485d0b).
-typedef std::map<std::pair<int, int>, tHexPoint>::_Imp fn_00485d0b_tree;
-template<> void fn_00485d0b_tree::iterator::_Inc();
-
-inline fn_004859f4_tree::iterator fn_004859f4_tree::iterator::operator++(int)
-{
-	iterator tmp = *this;
-	((fn_00485d0b_tree::iterator*)this)->_Inc();
-	return tmp;
-}
+#include "unsorted/fn_004859f4_tree.h"
 
 // MATCH-ONLY: never called; makes VC6 emit the tree's destructor
 // (unsorted/fn_004859f4_tree.h) out of line.
@@ -115,26 +132,61 @@ fn_004859f4_tree::iterator fn_004859f4_tree::fn_004859f4(iterator first, iterato
 	}
 }
 
-// The tree of unsorted/fn_00486000.cpp's map: its _Erase and increment are that unit's.
-typedef std::map<nDatabase::tID, fn_00486000_value>::_Imp fn_0048605e_tree;
-template<> void fn_0048605e_tree::_Erase( _Nodeptr _X );
-template<> void fn_0048605e_tree::iterator::_Inc();
+#include "unsorted/fn_00485d3d_value.h"
 
-inline fn_00485d7f_tree::iterator fn_00485d7f_tree::iterator::operator++(int)
+// HYPOTHESIS: the subtree erase of the tree of 0x004859f4; the value sits after the links.
+// FUNCTION: STARFLEETOP 0x00485cd3
+void fn_004859f4_tree::fn_00485cd3(fn_004859f4_node* n)
 {
-	iterator tmp = *this;
-	((fn_0048605e_tree::iterator*)this)->_Inc();
-	return tmp;
+	for (fn_004859f4_node* y = n; y != m_nil; n = y)
+	{
+		fn_00485cd3(y->right);
+		y = y->left;
+		// HYPOTHESIS: four bytes of the node's value precede the member destroyed here.
+		((fn_00485d3d_value*)((char*)n + 0x10))->~fn_00485d3d_value();
+		operator delete(n);
+	}
 }
 
-// MATCH-ONLY: opens the tree's protected _Erase to the range erase below.
-struct fn_00485d7f_open : public fn_0048605e_tree
-{
-	void fn_Erase(void* n) { _Erase((_Nodeptr)n); }
-};
+#include "unsorted/fn_00485d7f_tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; makes VC6 emit the tree's destructor
-// (unsorted/fn_004859f4_tree.h) out of line.
+// (unsorted/fn_00485d7f_tree.h) out of line.
 typedef std::map<std::string, float>::_Imp fn_00485d47_type;
 #pragma inline_depth(0)
 void fn_00485d47_use( fn_00485d47_type* tree )

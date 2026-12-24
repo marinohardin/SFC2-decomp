@@ -181,3 +181,16 @@ fn_00599c87_tree::iterator fn_00599c87_tree::fn_00599d4b(iterator _P)
 	--_Size;
 	return (_P);
 }
+
+// HYPOTHESIS: the library's subtree erase of that tree.
+// FUNCTION: STARFLEETOP 0x00599fb6
+void fn_00599c87_tree::fn_00599fb6(node *_X)
+{
+	for (node *_Y = _X; _Y != _Nil; _X = _Y)
+	{
+		fn_00599fb6(_Y->_Right);
+		_Y = _Y->_Left;
+		(&_X->_Value)->~fn_00599aa1_entry();
+		operator delete(_X);
+	}
+}

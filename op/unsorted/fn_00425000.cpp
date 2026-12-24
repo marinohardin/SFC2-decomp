@@ -37,7 +37,6 @@
 
 
 
-
 // FUNCTION: STARFLEETOP 0x00425066
 void fn_00425066_tree::fn_00425066(node* n)
 {
@@ -172,12 +171,12 @@ void fn_004253c2_iterator::fn_004253c2()
 
 
 
-
-
-
-
-
-
+// HYPOTHESIS: the library's _Construct for a tString, held out of line.
+// FUNCTION: STARFLEETOP 0x004253f4
+void fn_004253f4(tString* p, const tString& v)
+{
+	new ((void*)p) tString(v);
+}
 
 // HYPOTHESIS: globals are a char and three longs/pointers; the char store reads an uninitialized local, as the original does.
 struct fn_004255b5_vector

@@ -103,3 +103,21 @@ tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, con
 template class tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >;
 
 template tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& > CreateCallback( tState_Namespace_CampaignSelector::tState_CampaignSelector* object, void (tState_Namespace_CampaignSelector::tState_CampaignSelector::*func)( const tServerListAquisition::tServerInfo& result ) );
+
+#include <utility>
+#include "unsorted/fn_00461875_Iterator.h"
+#include "unsorted/fn_00461875_Element.h"
+
+fn_00461875_Iterator fn_00461875(fn_00461875_Element* _F, fn_00461875_Element* _L, fn_00461875_Iterator _O);
+
+// HYPOTHESIS: as 0x0057aad9, a free function that hands a range's two iterators and a copy of the
+// callback to the loop at 0x00461875. The range type is not identified; a pair of the element
+// pointers stands in for it.
+// MATCH-ONLY: the loop is declared on a stand-in iterator, so it is called through a cast that
+// passes the callback by value.
+// FUNCTION: STARFLEETOP 0x00461319
+void fn_00461319( const std::pair< fn_00461875_Element*, fn_00461875_Element* >& range, const tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >& function )
+{
+	typedef tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& > tFunction;
+	((fn_00461875_Iterator (*)( fn_00461875_Element*, fn_00461875_Element*, tFunction ))&fn_00461875)( range.first, range.second, function );
+}

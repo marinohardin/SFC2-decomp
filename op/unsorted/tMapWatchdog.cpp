@@ -14,6 +14,7 @@ class tMapWatchdog : public tServerWatchdog
 {
 public:
 	tMapWatchdog();
+	virtual ~tMapWatchdog();
 	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005c576a fills.
 	virtual void	vfunction3( void );
 };
@@ -21,5 +22,11 @@ public:
 // FUNCTION: STARFLEETOP 0x005c5679
 tMapWatchdog::tMapWatchdog()
 	: tServerWatchdog( "MapServer", typeid( tMapRelayS ) )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005c5743
+// FUNCTION: STARFLEETOP 0x005c575f
+tMapWatchdog::~tMapWatchdog()
 {
 }

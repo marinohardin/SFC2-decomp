@@ -53,6 +53,7 @@ tShieldsPanel::tShieldsPanel( tBaseWeapon *weapon )
 	fn_00491d91();
 }
 
+// FUNCTION: STARFLEETOP 0x00491d37
 // FUNCTION: STARFLEETOP 0x00491d53
 tShieldsPanel::~tShieldsPanel()
 {

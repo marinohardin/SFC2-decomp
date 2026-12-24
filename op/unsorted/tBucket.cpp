@@ -407,3 +407,9 @@ void tBucket::fn_00699630()
         field_08 = 0;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00698f40
+// FUNCTION: STARFLEETOP 0x00699650
+tBucket::~tBucket()
+{
+}

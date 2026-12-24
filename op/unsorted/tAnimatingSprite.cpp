@@ -5,14 +5,14 @@
 
 #include "unsorted/tOscillatingAnimationIterator.h"
 
-// HYPOTHESIS: only the destructor is declared; the rest of the class is not recovered.
-class tAnimatingSprite
-{
-public:
-	virtual ~tAnimatingSprite();
-	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-	tAnimatingSprite* scalar_deleting_destructor( unsigned char flags );
-};
+#include "unsorted/tAnimatingSprite.h"
+// The class is in unsorted/tAnimatingSprite.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e1c3b
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so

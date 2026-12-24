@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/nAsyncScoreProcedures__tTurnBreak.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -54,6 +55,7 @@ class fn_005a3003_owner
 {
 public:
 	void fn_005a3003( fn_005a3003_object **out );
+	void fn_005a3067( nAsyncScoreProcedures::tTurnBreak **out );
 
 	char	pad00[0xb8];
 	tOptex	m_b8;
@@ -64,6 +66,13 @@ void fn_005a3003_owner::fn_005a3003( fn_005a3003_object **out )
 {
 	tOptex::tGuard guard( &m_b8 );
 	*out = new fn_005a3003_object( this );
+}
+
+// FUNCTION: STARFLEETOP 0x005a3067
+void fn_005a3003_owner::fn_005a3067( nAsyncScoreProcedures::tTurnBreak **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+	*out = new nAsyncScoreProcedures::tTurnBreak( this );
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.

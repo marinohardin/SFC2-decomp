@@ -78,3 +78,14 @@ fn_0060810e_entry* fn_006054cd()
 
     return &g_0087b250;
 }
+
+// HYPOTHESIS: the int answered under the same lock; its name is not known.
+extern int g_0087b258;
+
+// FUNCTION: STARFLEETOP 0x006054e8
+int fn_006054e8()
+{
+    tOptex::tGuard guard( &g_00c3a2a0 );
+
+    return g_0087b258;
+}

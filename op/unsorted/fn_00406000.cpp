@@ -264,13 +264,13 @@ int fn_004065d3_Codecvt::fn_004065ed(int&, const char* _F1, const char* _L1, siz
     return (int)_N;
 }
 
-// HYPOTHESIS: the base that 0x00402b3a returns from the facet-like object of
-// fn_00402b90_Obj.h; only its destructor is named.
-class fn_00406887_Base
-{
-public:
-    virtual ~fn_00406887_Base();
-};
+#include "unsorted/fn_00406887_Base.h"
+
+
+
+
+
+
 
 #include "unsorted/fn_00402b90_Obj.h"
 

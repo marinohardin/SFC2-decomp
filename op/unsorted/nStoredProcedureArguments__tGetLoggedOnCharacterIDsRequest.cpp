@@ -11,3 +11,9 @@ nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacte
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00554ebc
+// FUNCTION: STARFLEETOP 0x00554eee
+nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::~tGetLoggedOnCharacterIDsRequest()
+{
+}

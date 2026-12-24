@@ -12,13 +12,14 @@
 // HYPOTHESIS: RTTI names the class; its three slots are those of nDataStore::tStreamable. The
 // member names and types come from the stream operators StreamOut and StreamIn call.
 // Constructors 0x004510de (the default one), 0x00451176 and 0x00452e16 (RTTI rows); the
-// arguments of the last one are not recovered, so it is not declared yet.
+// last one is the copy constructor, as its callers use it.
 class tStoresState::tFighterInfo : public nDataStore::tStreamable
 {
 public:
 	tFighterInfo();
 	// HYPOTHESIS: the parameter names; the types are those of the members they initialise.
 	tFighterInfo( const std::string& name, int32u count );
+	tFighterInfo( const tFighterInfo& other );	// 0x00452e16
 
 	// No destructor is declared: 0x0045113f stores no vtable, as VC6's implicit one; the
 	// deleting destructor 0x00451123 calls it.

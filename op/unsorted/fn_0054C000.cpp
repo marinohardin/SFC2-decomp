@@ -99,6 +99,16 @@ template<> void std::vector< fn_0054cacb_elem >::reserve( size_type _N );
 // The vector's erase is only declared, so that it is called.
 template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L );
 
+// MATCH-ONLY: the library's erase, written out as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x0054c8f1
+template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
+
 namespace nDataStore
 {
 
@@ -125,3 +135,15 @@ template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArgum
 }
 
 };
+
+#include <new>
+
+// HYPOTHESIS: the library's _Construct for this unit's element, a tClientHex.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0054ca35
+void _Construct(fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V)
+{
+	new ((void*)_P) fn_0054c6bb_elem(*(const fn_0054c6bb_elem*)&_V);
+}
+}

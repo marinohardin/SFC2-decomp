@@ -9,6 +9,7 @@
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tPreparedMissions.h"
+#include "unsorted/fn_0054340c_owner.h"
 
 // The element class of the stream operators (0x0053fece, 0x0053ffd7), declared as
 // tCreateAICharactersResponse's header declares it.
@@ -20,19 +21,27 @@ tInput& operator>>( tInput& input, std::vector< fn_0054340c_owner >& value );
 // HYPOTHESIS: the input twin of fn_0053d6fe, declared as tKillCharactersRequest declares it.
 nDataStore::tInput& fn_0053d754( nDataStore::tInput& input, fn_0042b0fd_owner& value );
 
-// HYPOTHESIS: only the offsets of the two members are known, from the stream functions.
+// HYPOTHESIS: the members are vectors, as the constructor builds them; the element types are
+// those the stream functions read them as.
 namespace nStoredProcedureArguments { class tUpdateCharactersRequest::tUpdateCharactersResponse : public nSwitch::tResponse
 	{
 	public:
+		tUpdateCharactersResponse( int32 param_1 );
 		void fn_005539d8( nDataStore::tOutput& output ) const;
 		void fn_00553a03( nDataStore::tInput& input );
 
-		char field_10[0x10];
-		char field_20[0x10];
+		std::vector< nDatabase::tID > field_10;
+		std::vector< fn_0054340c_owner > field_20;
 	};
 }
 
 using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x0055393d
+nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::tUpdateCharactersResponse( int32 param_1 )
+	: tResponse( param_1 )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005539d8
 void nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse::fn_005539d8( nDataStore::tOutput& output ) const

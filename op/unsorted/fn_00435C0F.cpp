@@ -12,6 +12,46 @@ tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager()
 	f_04 = 0;
 }
 
+// HYPOTHESIS: the count maps of the volumes, directories and paths, as the sessions' below.
+// FUNCTION: STARFLEETOP 0x00436123
+// FUNCTION: STARFLEETOP 0x00435e04
+template <>
+tCountMap<tVolume,twVolume,std::less<tVolume> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00436177
+// FUNCTION: STARFLEETOP 0x00435e44
+template <>
+tCountMap<tDir,twDir,std::less<tDir> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004361cb
+// FUNCTION: STARFLEETOP 0x00435e84
+template <>
+tCountMap<tPath,twPath,std::less<tPath> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
 // HYPOTHESIS: the count map deletes the pairs of its list from the head, through their virtual
 // destructor.
 // FUNCTION: STARFLEETOP 0x00435f1c

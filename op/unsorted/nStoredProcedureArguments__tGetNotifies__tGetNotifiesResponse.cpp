@@ -19,6 +19,12 @@ void fn_0055ea2c_use( fn_0055ea2c_Response* response )
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055ea2c ??1tGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x0055ea61
+nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::tGetNotifiesResponse( const fn_0055eb81_Member& value )
+	: tResponse( 0 ), field_10( value )
+{
+}
+
 // HYPOTHESIS: the stream operators of the member at +0x10; its element type is not recovered.
 void fn_0055ebb9( nDataStore::tOutput& output, const fn_0055eb81_Member& member );
 void fn_0055ec2e( nDataStore::tInput& input, fn_0055eb81_Member& member );

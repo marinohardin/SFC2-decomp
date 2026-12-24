@@ -170,3 +170,22 @@ template<> tMemberCallback<tMetaClientChatCtlrC, unsigned long>* tMemberCallback
 		::operator delete( this );
 	return this;
 }
+
+// HYPOTHESIS: the pointee, by its destructor's address only.
+class fn_005c764a_object
+{
+public:
+	~fn_005c764a_object();
+};
+
+// FUNCTION: STARFLEETOP 0x005c75f8
+void fn_005c75f8_Object::fn_005c75f8()
+{
+	field_04.Enter();
+	if( field_00 )
+	{
+		delete (fn_005c764a_object*)field_00;
+		field_00 = 0;
+	}
+	field_04.Leave();
+}
