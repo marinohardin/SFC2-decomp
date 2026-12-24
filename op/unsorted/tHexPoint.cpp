@@ -10,6 +10,14 @@ tHexPoint::tHexPoint(const tHexPoint &other)
 	*this = other;
 }
 
+// FUNCTION: STARFLEETOP 0x005b6a12
+tHexPoint::tHexPoint(int x, int y)
+	: nDataStore::tStreamable(0)
+{
+	m_0c = x;
+	m_10 = y;
+}
+
 // FUNCTION: STARFLEETOP 0x005b6957
 // FUNCTION: STARFLEETOP 0x005b6a36
 tHexPoint::~tHexPoint()

@@ -25,3 +25,13 @@ tMapRelayS::~tMapRelayS()
 		m_d4 = NULL;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x005c1185
+bool tMapRelayS::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	fn_005d3c14();
+	guard.Leave();
+	return false;
+}

@@ -5,6 +5,11 @@
 
 #include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
 
+// FUNCTION: STARFLEETOP 0x0054def0
+nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveRequest()
+{
+}
+
 // HYPOTHESIS: the body is empty; the original stores no vftable here, as only an implicit
 // destructor does, and the header declares one.
 // FUNCTION: STARFLEETOP 0x0054df33

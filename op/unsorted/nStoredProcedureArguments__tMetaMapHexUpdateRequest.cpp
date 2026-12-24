@@ -13,6 +13,11 @@ using namespace nStoredProcedureArguments;
 nDataStore::tInput& fn_0054d4c0( nDataStore::tInput& input, std::vector<nDatabase::tDatabaseObjectUpdate>& updates );
 nDataStore::tOutput& fn_0054d554( nDataStore::tOutput& output, const std::vector<nDatabase::tDatabaseObjectUpdate>& updates );
 
+// FUNCTION: STARFLEETOP 0x0054d08f
+tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest()
+{
+}
+
 // The implicit destructor; the constructor below makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054d0d1 ??1tMetaMapHexUpdateRequest@nStoredProcedureArguments@@UAE@XZ
 

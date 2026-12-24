@@ -35,6 +35,7 @@ namespace nStoredProcedureArguments
 	public:
 		class tAllMetaMapHexesStoreResponse;
 
+		tAllMetaMapHexesStore();
 		tAllMetaMapHexesStore( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -46,6 +47,11 @@ namespace nStoredProcedureArguments
 };
 
 using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x0054b29a
+tAllMetaMapHexesStore::tAllMetaMapHexesStore()
+{
+}
 
 // The implicit destructor; the constructor below makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054b2dc ??1tAllMetaMapHexesStore@nStoredProcedureArguments@@UAE@XZ

@@ -28,6 +28,7 @@ using namespace nAsyncShipProcedures;
 
 // MATCH-ONLY: the body is empty on purpose; the bytes are the compiler's own member and base
 // destruction, as in 0x00589a43.
+// FUNCTION: STARFLEETOP 0x00588705
 // FUNCTION: STARFLEETOP 0x00588721
 nAsyncShipProcedures::tRepairShips::~tRepairShips()
 {

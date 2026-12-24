@@ -1,14 +1,14 @@
 //	tEntity_ProximityDetonation.cpp: tEntity_ProximityDetonation, a proximity detonation entity.
 
 #include "unsorted/tEntity.h"
-
-class tFx_Base;
+#include "unsorted/tFx_Base.h"
 
 // HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
 // functions need are declared.
 class tEntity_ProximityDetonation : public tEntity
 {
 public:
+	virtual ~tEntity_ProximityDetonation();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
 
@@ -29,6 +29,16 @@ void fn_0040e691(tSFCStream &s);
 int tEntity_ProximityDetonation::vfunction18()
 {
 	return 6;
+}
+
+// FUNCTION: STARFLEETOP 0x00420c5a
+tEntity_ProximityDetonation::~tEntity_ProximityDetonation()
+{
+	if (field_0x90)
+	{
+		field_0x90->vfunction10();
+		field_0x90 = 0;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00420ca7
