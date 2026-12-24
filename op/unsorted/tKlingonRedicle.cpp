@@ -17,6 +17,7 @@ extern float g_007a0b40;
 class fn_0049b67d_object
 {
 public:
+	fn_0049b67d_object();
 	void fn_0049b67d();
 
 	unsigned char m00;
@@ -25,6 +26,22 @@ public:
 	char m0c[0x14 - 0x0c];
 	float m14;
 };
+
+// HYPOTHESIS: the constructor, at 0x0049b626: fn_0049674e's, with the second draw at +0x14.
+// FUNCTION: STARFLEETOP 0x0049b626
+fn_0049b67d_object::fn_0049b67d_object()
+{
+	m00 = 0;
+	m04 = 0.0f;
+	float range = g_007a0b38 - g_007a0b3c;
+	m14 = frand();
+	float r = frand() * range;
+	m08 = r + r - range;
+	if( m08 > 0.0f )
+		m08 += g_007a0b3c;
+	else
+		m08 -= g_007a0b3c;
+}
 
 // FUNCTION: STARFLEETOP 0x0049b67d
 void fn_0049b67d_object::fn_0049b67d()
