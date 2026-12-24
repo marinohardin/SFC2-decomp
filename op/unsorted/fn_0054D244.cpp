@@ -21,6 +21,15 @@ public:
 	int	m_8;
 };
 
+// The library's vector::~vector for tDatabaseObjectUpdate.
+// FUNCTION: STARFLEETOP 0x0054d244
+template<> std::vector< nDatabase::tDatabaseObjectUpdate >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0054d279
 int fn_0054d279_owner::fn_0054d279(int a1)
 {
@@ -156,3 +165,11 @@ void fn_0054d5ad(nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabas
 {
 	new ((void*)_P) nDatabase::tDatabaseObjectUpdate(_V);
 }
+
+// MATCH-ONLY: never called; it makes the compiler emit the vector destructor above out of line.
+#pragma inline_depth( 0 )
+void fn_0054d244_use( std::vector< nDatabase::tDatabaseObjectUpdate >* p )
+{
+	p->~vector();
+}
+#pragma inline_depth()

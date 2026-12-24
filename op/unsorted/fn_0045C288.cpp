@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "unsorted/tNetMsg_kCreateShipFromSpec.h"
 
 // HYPOTHESIS: the class is not known; its destructor destroys the two strings.
 class fn_0045c288_owner
@@ -191,6 +192,32 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)key, long()));
 	return (int*)&(*r.first).second;
 }
+
+// HYPOTHESIS: a vector of tNetMsg_kCreateShipFromSpec; the name of its class is not recovered.
+class fn_0045cb3f_vector
+{
+public:
+	void fn_0045cb3f();
+
+	char	m00;
+	tNetMsg_kCreateShipFromSpec*	_First;
+	tNetMsg_kCreateShipFromSpec*	_Last;
+	tNetMsg_kCreateShipFromSpec*	_End;
+};
+
+#pragma inline_depth( 0 )
+// FUNCTION: STARFLEETOP 0x0045cb3f
+void fn_0045cb3f_vector::fn_0045cb3f()
+{
+	tNetMsg_kCreateShipFromSpec* last = _Last;
+	for( tNetMsg_kCreateShipFromSpec* p = _First; p != last; ++p )
+		p->tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec();
+	operator delete( _First );
+	_First = 0;
+	_Last = 0;
+	_End = 0;
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0045cb75
 int fn_0045cb75_owner::fn_0045cb75(int a1)

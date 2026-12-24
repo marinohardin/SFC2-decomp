@@ -12,6 +12,9 @@
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include "Common/Object.h"
 
+// The destructor is specialized in unsorted/fn_0054D244.cpp.
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
+
 class tCompassRose;
 class fn_005eb3c5_class;
 class fn_004d3ef7_object;

@@ -43,6 +43,20 @@ fn_0055eb81_Member::fn_0055eb81_Member( const fn_0055eb81_Member& other )
 	to->limit = to->last;
 }
 
+// HYPOTHESIS: the library vector's destructor for tNotify, under the name the tree calls it by.
+// FUNCTION: STARFLEETOP 0x0055eb81
+void __fastcall fn_0055eb81( void* object )
+{
+	fn_0055eb16_layout* vec = (fn_0055eb16_layout*)object;
+	tNotify* last = vec->last;
+	for( tNotify* it = vec->first; it != last; ++it )
+		it->~tNotify();
+	operator delete( vec->first );
+	vec->first = 0;
+	vec->last = 0;
+	vec->limit = 0;
+}
+
 // HYPOTHESIS: the stream output of the member at +0x10 of tGetNotifiesResponse, the library
 // vector's operator<< for tNotify under the name the tree calls it by.
 // FUNCTION: STARFLEETOP 0x0055ebb9

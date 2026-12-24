@@ -14,16 +14,25 @@ public:
 	int	m_8;
 };
 
+#include <new>
+#include "unsorted/tMissionProfile.h"
+
+#include <vector>
+
+// The library's vector::~vector for fn_0053d60f_arg.
+// FUNCTION: STARFLEETOP 0x0058324b
+template<> std::vector< fn_0053d60f_arg >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00583281
 int fn_00583281_owner::fn_00583281(int a1)
 {
 	return fn_005835f2(m_8, 1, a1);
 }
-
-#include <new>
-#include "unsorted/tMissionProfile.h"
-
-#include <vector>
 
 // The library's vector::erase( first, last ) for tMissionInfo.
 // FUNCTION: STARFLEETOP 0x005832eb
@@ -179,3 +188,11 @@ void fn_005838b1(tMissionProfile::tMissionInfo* _P, const tMissionProfile::tMiss
 {
 	new ((void*)_P) tMissionProfile::tMissionInfo(_V);
 }
+
+// MATCH-ONLY: never called; it makes the compiler emit the vector destructor above out of line.
+#pragma inline_depth( 0 )
+void fn_0058324b_use( std::vector< fn_0053d60f_arg >* p )
+{
+	p->~vector();
+}
+#pragma inline_depth()

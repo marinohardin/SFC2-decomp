@@ -137,6 +137,32 @@ void fn_005c72c4_tree::fn_005c7369()
 #undef FN_HEAD
 }
 
+// HYPOTHESIS: the tree's _Max, the rightmost node under _P.
+inline fn_005c7369_node *fn_005c7503_Max(fn_005c7369_node *_P)
+{
+	while (!_P->_Right->_Isnil)
+		_P = _P->_Right;
+	return (_P);
+}
+
+// FUNCTION: STARFLEETOP 0x005c7503
+void fn_005c72c4_tree::iterator::fn_005c7503()
+{
+#define FN_PTR ((fn_005c7369_node *&)_Ptr)
+	if (FN_PTR->_Color == 0 && FN_PTR->_Parent->_Parent == FN_PTR)
+		FN_PTR = FN_PTR->_Right;
+	else if (!FN_PTR->_Left->_Isnil)
+		FN_PTR = fn_005c7503_Max(FN_PTR->_Left);
+	else
+	{
+		fn_005c7369_node *_P;
+		while (FN_PTR == (_P = FN_PTR->_Parent)->_Left)
+			FN_PTR = _P;
+		FN_PTR = _P;
+	}
+#undef FN_PTR
+}
+
 #include "Common/Thread/Optex.h"
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's

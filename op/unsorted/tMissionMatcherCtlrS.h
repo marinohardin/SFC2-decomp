@@ -16,6 +16,9 @@
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tServCharacter.h"
 
+// The destructor is specialized in unsorted/fn_00583000.cpp.
+template<> std::vector<fn_0053d60f_arg>::~vector();
+
 // The members are placed by the constructor (0x00582a19) and the destructor (0x00582b09).
 class tMissionMatcherCtlrS : public tObject
 {
