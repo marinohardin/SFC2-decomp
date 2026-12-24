@@ -62,6 +62,15 @@ struct fn_00599c87_tree
 	// HYPOTHESIS: _Erase(node).
 	void fn_00599fb6(node *_X);
 	iterator fn_00599c87(iterator _F, iterator _L);
+	// HYPOTHESIS: _Buynode(parent, colour).
+	node *_Buynode(node *_Parg, char _Carg)
+		{node *_S = (node *)operator new(sizeof (node));
+		_S->_Parent = _Parg;
+		_S->_Color = _Carg;
+		_S->_Isnil = 0;
+		return (_S); }
+	// HYPOTHESIS: _Init(), with a nil node per tree.
+	void fn_00599cfb();
 };
 
 // FUNCTION: STARFLEETOP 0x00599c87
@@ -76,6 +85,17 @@ fn_00599c87_tree::iterator fn_00599c87_tree::fn_00599c87(iterator _F, iterator _
 		_Head->_Parent = _Nil, _Size = 0;
 		_Head->_Left = _Head, _Head->_Right = _Head;
 		return (begin()); }
+}
+
+// FUNCTION: STARFLEETOP 0x00599cfb
+void fn_00599c87_tree::fn_00599cfb()
+{
+	_Nil = _Buynode(0, 1);
+	_Nil->_Isnil = 1;
+	_Nil->_Left = 0, _Nil->_Right = 0;
+	_Head = _Buynode(_Nil, 0);
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00599d4b

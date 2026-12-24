@@ -7,6 +7,39 @@
 #include <xmemory>
 #include "unsorted/tNotify.h"
 #include "unsorted/fn_0055f15e_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse.h"
+
+void fn_0055ece2(tNotify* _P, const tNotify& _V);
+
+// HYPOTHESIS: the container is a std::vector<tNotify>; this is its layout.
+struct fn_0055eb16_layout
+{
+	char		allocator;
+	tNotify*	first;
+	tNotify*	last;
+	tNotify*	limit;
+
+	unsigned int size() const { return first == 0 ? 0 : last - first; }
+};
+
+// MATCH-ONLY: the library's _Ucopy, calling the construct helper by the name the tree gives it.
+inline tNotify* fn_0055eb16_ucopy( const tNotify* _F, const tNotify* _L, tNotify* _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		fn_0055ece2( _P, *_F );
+	return _P;
+}
+
+// FUNCTION: STARFLEETOP 0x0055eb16
+fn_0055eb81_Member::fn_0055eb81_Member( const fn_0055eb81_Member& other )
+{
+	const fn_0055eb16_layout& from = *(const fn_0055eb16_layout*)&other;
+	fn_0055eb16_layout* to = (fn_0055eb16_layout*)this;
+	to->allocator = from.allocator;
+	to->first = std::allocator<tNotify>().allocate( from.size(), (void*)0 );
+	to->last = fn_0055eb16_ucopy( from.first, from.last, to->first );
+	to->limit = to->last;
+}
 
 // HYPOTHESIS: the library's _Construct for a tNotify element.
 // FUNCTION: STARFLEETOP 0x0055ece2

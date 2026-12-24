@@ -107,6 +107,50 @@ fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterato
 	}
 }
 
+class fn_005ccea0_object;
+struct fn_005cddb9_elem;
+void fn_005cdd54(fn_005cddb9_elem* _P, const fn_005cddb9_elem& _V);
+
+// HYPOTHESIS: the vector's element is 0x8c bytes, so it is not the pointer the table's name says.
+struct fn_005cd525_elem
+{
+	char m00[0x8c];
+};
+
+// HYPOTHESIS: the library vector's layout, of such elements.
+struct fn_005cd525_layout
+{
+	char				allocator;
+	fn_005cd525_elem*	first;
+	fn_005cd525_elem*	last;
+	fn_005cd525_elem*	limit;
+
+	unsigned int size() const { return first == 0 ? 0 : last - first; }
+	static fn_005cd525_elem* allocate(unsigned int n)
+		{return std::_Allocate((int)n, (fn_005cd525_elem*)0); }
+};
+
+// MATCH-ONLY: the library's _Ucopy, calling the construct helper by the name the tree gives it.
+inline fn_005cd525_elem* fn_005cd525_ucopy(const fn_005cd525_elem* _F, const fn_005cd525_elem* _L,
+	fn_005cd525_elem* _P)
+{
+	for (; _F != _L; ++_P, ++_F)
+		fn_005cdd54((fn_005cddb9_elem*)_P, *(const fn_005cddb9_elem*)_F);
+	return _P;
+}
+
+// MATCH-ONLY: the library's copy constructor of that vector, written out under the table's name.
+// FUNCTION: STARFLEETOP 0x005cd525
+template<>
+std::vector<fn_005ccea0_object*>::vector(const std::vector<fn_005ccea0_object*>& _X)
+	: allocator(_X.allocator)
+{
+	const fn_005cd525_layout& from = *(const fn_005cd525_layout*)&_X;
+	_First = (iterator)fn_005cd525_layout::allocate(from.size());
+	_Last = (iterator)fn_005cd525_ucopy(from.first, from.last, (fn_005cd525_elem*)_First);
+	_End = _Last;
+}
+
 // HYPOTHESIS: the tree's single-element insert, as 0x004d2c20, for an int key.
 // FUNCTION: STARFLEETOP 0x005cd814
 fn_005cd814_result fn_005cdb52_map::fn_005cd814(fn_005cdb52_key& value)
@@ -413,8 +457,6 @@ void fn_005cdd54(fn_005cddb9_elem* _P, const fn_005cddb9_elem& _V)
 {
 	new ((void*)_P) fn_005cddb9_elem(_V);
 }
-
-class fn_005ccea0_object;
 
 // MATCH-ONLY: the original calls the vector's copy constructor (0x005cd525) out of line;
 // declaring the specialization keeps it from being expanded here.

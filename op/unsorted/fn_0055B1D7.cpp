@@ -33,6 +33,8 @@ public:
 	void fn_0055b7d8( node* root );
 	// HYPOTHESIS: the tree's destructor.
 	void fn_0055b1d7();
+	// HYPOTHESIS: _Init(); which of the two trees it belongs to is not known.
+	void fn_0055b31d();
 
 	char	m_00[4];
 	node*	m_head;
@@ -148,6 +150,31 @@ void fn_0055b757_Tree::fn_0055b2bb( const fn_0055b757_Tree& other )
 #define FN_COPY( x, p ) ((fn_0055b757_Tree*)this)->fn_0055b757((fn_0055b757_Node*)(x), (fn_0055b757_Node*)(p))
 	FN_0053AAB4_COPY_BODY( 0x2d, other, FN_COPY )
 #undef FN_COPY
+}
+
+// HYPOTHESIS: the library's _Buynode(parent, colour) of that tree, with the node of 0x0055b757.
+inline fn_0055b757_Node* fn_0055b31d_Buynode( fn_0055b757_Node* parent, char color )
+{
+	fn_0055b757_Node* y = (fn_0055b757_Node*)operator new( sizeof(fn_0055b757_Node) );
+	y->m04_parent = parent;
+	y->m2c_color = color;
+	y->m2d_isnil = 0;
+	return y;
+}
+
+// FUNCTION: STARFLEETOP 0x0055b31d
+void fn_0055b247_tree::fn_0055b31d()
+{
+#define FN_NIL ((fn_0055b757_Node*&)m_nil)
+#define FN_HEAD ((fn_0055b757_Node*&)m_head)
+	FN_NIL = fn_0055b31d_Buynode( 0, 1 );
+	FN_NIL->m2d_isnil = 1;
+	FN_NIL->m00_left = 0, FN_NIL->m08_right = 0;
+	FN_HEAD = fn_0055b31d_Buynode( FN_NIL, 0 );
+	FN_HEAD->m00_left = FN_HEAD, FN_HEAD->m08_right = FN_HEAD;
+	m_size = 0;
+#undef FN_NIL
+#undef FN_HEAD
 }
 
 // FUNCTION: STARFLEETOP 0x0055b36d
