@@ -6,7 +6,10 @@
 #include "unsorted/tListBox_Select.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
-#include "unsorted/tState_Skirmish.h"
+#include "unsorted/fn_0046b6ac_Object.h"
+#include "unsorted/fn_004309ad_Object.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0092deb4.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 
@@ -26,6 +29,11 @@ extern const char *g_00844c60[];
 bool fn_004d31b2( long arg1, long arg2 );
 int fn_0046abb9();
 int fn_0046abc5();
+void fn_0060d7c6();
+
+// HYPOTHESIS: screen name and descriptor, as in tState_IPandIPX.
+extern const char *g_00844c34;
+extern char g_00844c98[];
 
 namespace tState_Namespace_GameBrowser
 {
@@ -34,22 +42,28 @@ class tState_GameBrowser : public tGameState
 {
 public:
 	void fn_00465f9e();
+	virtual bool vfunction2();
 	virtual bool vfunction4();
 	void fn_0046610d();
 	void fn_00464eb2();
+	// No destructor is declared: 0x00466247 stores no vtable, so it is the implicit one.
 	tState_GameBrowser();
-	virtual ~tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	virtual void vfunction15(c_0046aa10_message *msg);
 
 	// HYPOTHESIS: members not named here are not recovered; the object is of the class whose
 	// method 0x0046b995 tState_Skirmish also calls from this slot.
-	char				fUnknown_000c[4];
+	int					field_0x0c;
 	// HYPOTHESIS: 0x00465f9e assigns the value and notifies it, then assigns the string.
 	tValueI<tString>	field_0x10;
 	tString				field_0x50;
-	char				fUnknown_0078[0xb4 - 0x78];
+	bool				field_0x78;
+	tString				field_0x7c;
+	char				fUnknown_00a4[0xac - 0xa4];
+	int					field_0xac;
+	bool				field_0xb0;
+	bool				field_0xb1;
 	// HYPOTHESIS: four lists. Slot 50 clears each here and slot 54 adds text at 0x00464f13.
 	tListBox_Select *field_0xb4;
 	tListBox_Select *field_0xb8;
@@ -59,16 +73,55 @@ public:
 	// 0x00488e97 erases eight-byte elements, moving the end pointer at +8.
 	std::vector< std::pair<void *, int> > field_0xc4;
 	const char *		field_0xd4;
-	fn_0046b650_Object	field_0x0d8;
-	char				fUnknown_0124[0xc];
+	fn_0046b6ac_Object	field_0x0d8;
 	int					field_0x130;
 	int					field_0x134;
+	bool				field_0x138;
+	int					field_0x13c;
+	fn_004309ad_Object	field_0x140;
 };
 
 // FUNCTION: STARFLEETOP 0x00464d49
 char *tState_GameBrowser::vfunction13()
 {
 	return "GameBrowser";
+}
+
+// FUNCTION: STARFLEETOP 0x00464d4f
+bool tState_GameBrowser::vfunction2()
+{
+	gObject_0092deb4->vfunction6( 5 );
+	gNetControl.fn_00431bf8();
+	fn_0060d7c6();
+	field_0xb0 = false;
+	fn_00465f9e();
+	field_0xd4 = g_00844c34;
+	fn_004d31ed( g_00844c34, 1, g_00844c98, 640, 480 );
+	fn_004d31b2( (long)"GameList", (long)g_00844c98 );
+	field_0x0c = 0;
+	field_0x138 = true;
+	field_0xac = 5000000;
+	field_0xb1 = false;
+	field_0xb4 = (tListBox_Select *)fn_004d3446( 0x10006 );
+	field_0xb8 = (tListBox_Select *)fn_004d3446( 0x10007 );
+	field_0xbc = (tListBox_Select *)fn_004d3446( 0x10008 );
+	field_0xc0 = (tListBox_Select *)fn_004d3446( 0x10009 );
+	if (field_0xb4)
+		field_0xb4->vfunction68( true, 0 );
+	if (field_0xb8)
+		field_0xb8->vfunction68( true, 0 );
+	if (field_0xbc)
+		field_0xbc->vfunction68( true, 0 );
+	if (field_0xc0)
+		field_0xc0->vfunction68( true, 0 );
+	field_0x78 = false;
+	field_0x50 = "";
+	field_0x7c = "";
+	field_0x13c = -1;
+	if (gNetControl.fn_00434568())
+		fn_004d34c5( 0x10001, true );
+	fn_004d3774( 0x1000f );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00464eb2
@@ -195,3 +248,16 @@ void fn_004661d4_Object::fn_004661eb()
 
 // FUNCTION: STARFLEETOP 0x00466227
 tState_Namespace_GameBrowser::tState_GameBrowser g_0090d600;
+
+// The implicit destructor, which the compiler emits in this unit.
+// FUNCTION: STARFLEETOP 0x00466247 ??1tState_GameBrowser@tState_Namespace_GameBrowser@@UAE@XZ
+
+namespace tState_Namespace_GameBrowser
+{
+
+// FUNCTION: STARFLEETOP 0x004662cf
+tState_GameBrowser::tState_GameBrowser()
+{
+}
+
+}	// namespace tState_Namespace_GameBrowser

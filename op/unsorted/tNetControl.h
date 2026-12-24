@@ -108,6 +108,7 @@ public:
 	void fn_004315ee();
 	void fn_004316cf();
 	void fn_00431708();
+	void fn_00431bf8();	// 0x00464d4f calls it with gNetControl in ecx and no arguments
 	void fn_00431ee0();
 	int fn_004317bd();
 	bool fn_004317c3();	// HYPOTHESIS: returns a flag (tested in al)
