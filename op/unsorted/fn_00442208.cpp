@@ -4,6 +4,9 @@
 #include "unsorted/tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tBattles.h"
+#include "unsorted/tTransporterSystem.h"
+#include "unsorted/fn_0043d2e8_owner.h"
 #include "Common/Object.h"
 #include <vector>
 extern tEntityMgr g_008e1060;
@@ -22,12 +25,30 @@ public:
 	long field_0x480;
 };
 
-// HYPOTHESIS: the symbol table gives 0x00442588 and 0x004426ff no class; both read an entity ID at +4.
+// HYPOTHESIS: the member at +0xd8 of what slot 78 returns; only its count at +0x18 is read
+// (fn_0040a5f5_Object's field_0xf0).
+struct fn_004426b5_Member
+{
+	char m_pad0[0x18];
+	int field_0x18;
+};
+
+// HYPOTHESIS: the symbol table gives 0x00442588, 0x004426ff and the other handlers no class;
+// they read an entity ID at +4. The parameters of the unwritten ones follow their callers.
 class fn_00442588_Object
 {
 public:
+	void fn_004423e1( int *value, bool direct );
+	void fn_0044249d( int *value, bool direct );
+	void fn_004425c1( int *value );
 	void fn_00442588( int *value );
+	void fn_00442612( int *value, bool direct );
+	void fn_00442663( int *value, bool direct );
+	void fn_004426b5( int *value, bool direct );
 	void fn_004426ff( int *value, bool direct );
+	void fn_0044273d( int *value, bool direct );
+	void fn_00442794( long b, int *value, bool direct );
+	void fn_004427e4( int *value, bool direct );
 
 	char m_pad0[0x4];
 	int field_0x4;
@@ -158,6 +179,23 @@ void fn_00442588_Object::fn_00442588( int *value )
 		value[2] = system[0xb0 / 4];
 }
 
+// FUNCTION: STARFLEETOP 0x004426b5
+void fn_00442588_Object::fn_004426b5( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	fn_0040a5f5_Object *system = (fn_0040a5f5_Object *)ship->field_0xad4->vfunction79();
+	if( direct )
+		value[2] = system->field_0xfc;
+	else
+	{
+		fn_004426b5_Member *member = (fn_004426b5_Member *)((char *)system + 0xd8);
+		if( member )
+			value[2] = member->field_0x18;
+	}
+	value[1] = 0;
+	value[0] = 4;
+}
+
 // FUNCTION: STARFLEETOP 0x004426ff
 void fn_00442588_Object::fn_004426ff( int *value, bool direct )
 {
@@ -167,6 +205,127 @@ void fn_00442588_Object::fn_004426ff( int *value, bool direct )
 		system->field_0xfc = value[2];
 	else
 		system->fn_0040a5f5( value[2] );
+}
+
+// HYPOTHESIS: all but the conversion of the flag 0x0043d2e8 returns matches: the original moves
+// it to cl and widens it there, the build widens it in al's register and then moves it.
+// FUNCTION: STARFLEETOP 0x0044273d
+void fn_00442588_Object::fn_0044273d( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	fn_0043d2e8_owner *system = (fn_0043d2e8_owner *)ship->field_0xad4->vfunction79();
+	int on = direct ? ship->field_0x86c == 2 : system->fn_0043d2e8() != 0;
+	value[1] = 0;
+	value[2] = on;
+	value[0] = 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00442794
+void fn_00442588_Object::fn_00442794( long b, int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tTransporterSystem *system = ship->field_0xad4->vfunction88();
+	if( direct )
+		value[2] = 0xff;
+	else
+		value[2] = system->fn_00456a73( b );
+	value[1] = b;
+	value[0] = 6;
+}
+
+// FUNCTION: STARFLEETOP 0x004427e4
+void fn_00442588_Object::fn_004427e4( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tTransporterSystem *system = ship->field_0xad4->vfunction88();
+	if( !direct )
+	{
+		if( value[2] > 0 )
+			system->fn_00456d81( value[1], value[2] );
+		else
+			system->fn_00456e0d( value[1], -value[2] );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0044282e
+void tNetMsg_kSetItemInStores::fn_0044282e( long a, long b, Data *data, bool c )
+{
+	data->field_0x8 = 0;
+	data->field_0x0 = -1;
+	data->field_0x4 = 0;
+	// HYPOTHESIS: the object is the one fn_00442588_Object describes, not a message.
+	fn_00442588_Object *self = (fn_00442588_Object *)this;
+	// MATCH-ONLY: the tests are nested and negated; an else-if chain in rising order puts each
+	// call beside its test, and the original puts them in falling order after the last one.
+	if( a >= 0 )
+	{
+		if( a > 1 )
+		{
+			if( a != 2 )
+			{
+				if( a != 3 )
+				{
+					if( a != 4 )
+					{
+						if( a != 5 )
+						{
+							if( a == 6 )
+								self->fn_00442794( b, (int *)data, c );
+						}
+						else
+							self->fn_0044273d( (int *)data, c );
+					}
+					else
+						self->fn_004426b5( (int *)data, c );
+				}
+				else
+					self->fn_00442612( (int *)data, c );
+			}
+			else
+				self->fn_00442588( (int *)data );
+		}
+		else
+			self->fn_004423e1( (int *)data, c );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004428a8
+void tNetMsg_kSetItemInStores::fn_004428a8( Data *data, bool b )
+{
+	fn_00442588_Object *self = (fn_00442588_Object *)this;
+	long type = data->field_0x0;
+	// MATCH-ONLY: nested and negated, as in fn_0044282e.
+	if( type >= 0 )
+	{
+		if( type > 1 )
+		{
+			if( type != 2 )
+			{
+				if( type != 3 )
+				{
+					if( type != 4 )
+					{
+						if( type != 5 )
+						{
+							if( type == 6 )
+								self->fn_004427e4( (int *)data, b );
+						}
+						else
+							// HYPOTHESIS: the empty body the linker shares, under its claimed name.
+							((tBattles *)this)->tBattles::SQLFillUpdateStream( (std::stringstream *)data, b );
+					}
+					else
+						self->fn_004426ff( (int *)data, b );
+				}
+				else
+					self->fn_00442663( (int *)data, b );
+			}
+			else
+				self->fn_004425c1( (int *)data );
+		}
+		else
+			self->fn_0044249d( (int *)data, b );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00442a2d

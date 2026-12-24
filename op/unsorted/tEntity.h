@@ -430,7 +430,8 @@ public:
 	virtual int vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
-	virtual void vfunction88();
+	// HYPOTHESIS: slot 87 (offset 0x15c) returns the transporters; 0x00442794 reads them.
+	virtual class tTransporterSystem *vfunction88();
 	// HYPOTHESIS: slot 89 (offset 0x160) returns an object or null.
 	virtual tObject_00515db1 *vfunction89();
 	// HYPOTHESIS: slot 90 (offset 0x164) returns an object or null.
