@@ -8,6 +8,8 @@
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/fn_00571a58_owner.h"
 
 // HYPOTHESIS: the object 0x00523543 and 0x00523574 return for an ID; tAICaptain.cpp declares
 // what is likely the same class as tObject_004b94dc.
@@ -349,8 +351,8 @@ tObject_0051c7af *fn_0090bed4_Object::fn_00523543(int param_1)
 	return NULL;
 }
 
-// Unclaimed: 0x00523574 is called from 0x0051e275, 0x0051f184, 0x0051f1ed, 0x0051f559, 0x0051f602 under another declaration; claimed again once the two are one.
 // HYPOTHESIS: the table entry is returned only when bit 0x800 of its +0x18 field is set.
+// FUNCTION: STARFLEETOP 0x00523574
 tObject_0051c7af *fn_0090bed4_Object::fn_00523574(int param_1)
 {
 	void *pObject = (param_1 < 0 || param_1 >= 0x4000) ? NULL : g_008e1090[param_1];
@@ -359,10 +361,10 @@ tObject_0051c7af *fn_0090bed4_Object::fn_00523574(int param_1)
 	return (*(unsigned long *) ((char *) pObject + 0x18) & 0x800) ? (tObject_0051c7af *) pObject : NULL;
 }
 
-// Unclaimed: 0x005235a7 calls 0x0042496f under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005235a7
 tObject_005235a7 *fn_0090bed4_Object::fn_005235a7(int param_1)
 {
-	fn_004e2b02_ship_type *pShip = gObject_008e1060.fn_0042496f(param_1);
+	fn_004e2b02_ship_type *pShip = (fn_004e2b02_ship_type *) ((tEntityMgr *) &gObject_008e1060)->fn_0042496f(param_1);
 	// MATCH-ONLY: the null path returns the lookup's own (null) result; a literal NULL adds xor eax, eax.
 	tObject_005235a7 *pResult = (tObject_005235a7 *) pShip;
 	if (pShip != NULL)
@@ -581,11 +583,12 @@ tObject_005237dc::~tObject_005237dc()
 {
 }
 
-// Unclaimed: 0x005238aa calls 0x00571a69 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005238aa
 int tObject_005237dc::fn_005238aa(tEnergyRequest *aRequest)
 {
 	int index = m_34cc.size();
-	m_34cc.fn_00571a69(*(void **)&aRequest);
+	// MATCH-ONLY: push_back is reached through the folded copy claimed at 0x00571a69.
+	((fn_00571a58_owner *)&m_34cc)->fn_00571a69((int)&aRequest);
 	return index;
 }
 
@@ -855,6 +858,17 @@ float tObject_005237dc::fn_00523967()
 		}
 	}
 	return total;
+}
+
+// HYPOTHESIS: a tractor officer is kept apart at +0x34dc; any other request joins m_dc.
+// FUNCTION: STARFLEETOP 0x00523a86
+void tObject_005237dc::fn_00523a86(tExtraEnergyRequest *aRequest)
+{
+	tAITractorOfficer *pTractor = dynamic_cast<tAITractorOfficer *>(aRequest);
+	if (pTractor != NULL)
+		m_34dc = (tObject_00523afd_Owner *)pTractor;
+	else if (m_d8 < 25)
+		m_dc[m_d8++] = (tObject_00523e72_Slot *)aRequest;
 }
 
 // FUNCTION: STARFLEETOP 0x00523ad3

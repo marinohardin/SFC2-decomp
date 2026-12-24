@@ -113,7 +113,7 @@ public:
 
 	float m_00[4];
 	tObject_005237d1 m_10[25];
-	bool m_d8;
+	unsigned char m_d8; // the number of requests in m_dc
 	char m_d9[3];
 	tObject_00523e72_Slot *m_dc[25];
 	int m_140;
