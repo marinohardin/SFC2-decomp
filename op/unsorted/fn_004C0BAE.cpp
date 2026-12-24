@@ -7,6 +7,13 @@
 // its own value object; its name and owner are not known.
 extern tMinMaxFloat g_009250a0;
 
+// HYPOTHESIS: the return type, as for fn_004c0c2a.
+// FUNCTION: STARFLEETOP 0x004c0bae
+tShipSpeedBar *fn_004c0bae()
+{
+	return new tShipSpeedBar;
+}
+
 // FUNCTION: STARFLEETOP 0x004c0bf9
 // FUNCTION: STARFLEETOP 0x004c0c15
 tShipSpeedBar::~tShipSpeedBar()

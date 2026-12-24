@@ -19,6 +19,12 @@ tFlashWeaponButton *fn_004c9d02()
 	return new tFlashWeaponButton;
 }
 
+// FUNCTION: STARFLEETOP 0x004c9d37
+tFlashWeaponButton::tFlashWeaponButton()
+{
+	field_40 |= 8;
+}
+
 // MATCH-ONLY: the class's destructor adds no code: the scalar deleting destructor calls
 // ~tWeaponButtonBase directly. It is written out empty so that VC6 emits the deleting destructor
 // (HYPOTHESIS: the original's was implicit or empty in the class).

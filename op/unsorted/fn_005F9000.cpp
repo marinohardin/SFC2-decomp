@@ -5,6 +5,7 @@
 
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005fa6cb_owner.h"
+#include "unsorted/nChat__tServerInfo.h"
 
 // The exe's operator+( const char *, const string & ) is the plain function fn_0057A000.cpp
 // defines at 0x0057aa2e; declared here so this unit calls it instead of the library's template.
@@ -102,4 +103,15 @@ std::string fn_005fa6cb_owner::fn_005f93c4( const std::string & a1 )
 {
 	tOptex::tGuard guard( &m_16c );
 	return std::string( fn_005c8caf( "#" + a1 + *(std::string*)( pad00 + 0x68 ), std::string( " " ) ) );
+}
+
+// HYPOTHESIS: the owner is the class of 0x005f93c4, which takes the optex at the same +0x16c.
+// FUNCTION: STARFLEETOP 0x005f94ca
+void fn_005fa6cb_owner::fn_005f94ca( const nChat::tServerInfo & a1 )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	*(nChat::tServerInfo*)( pad00 + 8 ) = a1;
+
+	guard.Leave();
 }

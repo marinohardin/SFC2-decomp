@@ -3,9 +3,10 @@
 
 #include "unsorted/tFlashButton.h"
 
-// The implicit destructor is compiled here, with the vtable the constructor (0x004c9ef5,
-// unclaimed) refers to. Its scalar deleting destructor (0x004c9f3e) is left unclaimed: there is no
+// The implicit destructor is compiled here, with the vtable the constructor (0x004c9ef5)
+// refers to. Its scalar deleting destructor (0x004c9f3e) is left unclaimed: there is no
 // destructor definition to stack the annotation on.
+// FUNCTION: STARFLEETOP 0x004c9ef5
 tFlashButton::tFlashButton()
 {
 	field_40 |= 8;

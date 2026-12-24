@@ -1,14 +1,14 @@
 #include <string.h>
 
-// HYPOTHESIS: a record ordered by the name at its start, ignoring case; neither the exe nor the
-// symbol table names the class.
-class fn_004635ea_Object
-{
-public:
-    bool operator<(const fn_004635ea_Object& other) const;
+#include "unsorted/fn_004635ea_Object.h"
 
-    char m00[0x50]; // HYPOTHESIS: the size is the sort's stride; the members past the name are not shown
-};
+
+
+
+
+
+
+
 
 fn_004635ea_Object fn_004634f7(fn_004635ea_Object a, fn_004635ea_Object b, fn_004635ea_Object c);
 fn_004635ea_Object* fn_00463575(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object pivot);
