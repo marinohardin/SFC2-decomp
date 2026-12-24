@@ -334,19 +334,19 @@ fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
     return p;
 }
 
-// HYPOTHESIS: the library's string::compare(pos, n, const char*, m) instance, written on a
-// stand-in class of the string's layout (allocator byte, pointer, length, reserve).
-class fn_004067db_String
-{
-public:
-    int fn_004067db(size_t _P0, size_t _N0, const char* _S, size_t _M) const;
-    char _A;
-    char* _Ptr;
-    size_t _Len;
-    size_t _Res;
-    static const char* _Psum(const char* _P, size_t _N)
-        {return (_P == 0 ? 0 : _P + _N); }
-};
+#include "unsorted/fn_004067db_String.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004067db
 int fn_004067db_String::fn_004067db(size_t _P0, size_t _N0, const char* _S, size_t _M) const
@@ -611,13 +611,13 @@ fn_00406ba3_Obj::fn_00406ba3_Obj(const char* s, int a)
     m34 = a;
 }
 
-// HYPOTHESIS: a class holding a std::string first; the original type is unknown.
-class fn_00406bdd_Obj
-{
-public:
-    bool fn_00406bdd(const char* s);
-    std::string m0;
-};
+#include "unsorted/fn_00406bdd_Obj.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00406bdd
 bool fn_00406bdd_Obj::fn_00406bdd(const char* s)
@@ -635,36 +635,36 @@ bool fn_00406bdd_Obj::fn_00406bdd(const char* s)
 
 
 
-// HYPOTHESIS: the callbacks' receiver class is unknown.
-class fn_00406c05_Target
-{
-public:
-    int m0;
-};
+#include "unsorted/fn_00406c05_Obj.h"
 
-typedef bool (fn_00406c05_Source::*fn_00406c05_Cb0)(int, const char*);
-typedef bool (fn_00406c05_Source::*fn_00406c05_Cb1)(int, const char*, int, int);
-typedef void (fn_00406c05_Target::*fn_00406c05_Cb2)(float);
-typedef void (fn_00406c05_Target::*fn_00406c05_Cb3)(int);
-typedef void (fn_00406c05_Target::*fn_00406c05_Cb4)(const char*);
 
-// HYPOTHESIS: a class holding a std::string, a kind selector and callbacks taking parsed arguments; the original type is unknown.
-class fn_00406c05_Obj
-{
-public:
-    bool fn_00406c05(fn_00406c05_Source* a, fn_00406c05_Target* b, const char* s);
-    std::string m0;
-    int m10;
-    fn_00406c05_Cb0 m14;
-    fn_00406c05_Cb1 m18;
-    int m1c;
-    int m20;
-    fn_00406c05_Cb2 m24;
-    float m28;
-    fn_00406c05_Cb3 m2c;
-    int m30;
-    fn_00406c05_Cb4 m34;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00406c05
 bool fn_00406c05_Obj::fn_00406c05(fn_00406c05_Source* a, fn_00406c05_Target* b, const char* s)

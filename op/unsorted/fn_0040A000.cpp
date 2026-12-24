@@ -16,15 +16,15 @@ public:
 	std::string	m_66c[1];
 };
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0040a6c3_owner
-{
-public:
-	void fn_0040a6c3(int a1);
+#include "unsorted/fn_0040a6c3_owner.h"
 
-	char	pad00[0x10];
-	int	m_10;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0040a6c3
 void fn_0040a6c3_owner::fn_0040a6c3(int a1)
