@@ -3,21 +3,21 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/AsyncProcedure.h"
-#include "unsorted/nStoredProcedureArguments__tReportNewsRequest.h"
+#include "unsorted/nAsyncNewsProcedures__tAcceptNews.h"
 
-// HYPOTHESIS: only what the destructor needs is declared: the member at +0x48, after four
-// bytes of which nothing is known here.
-namespace nAsyncNewsProcedures { class tAcceptNews : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tAcceptNews();
+// The class is in the header above; empty lines keep the line numbers.
 
-	protected:
-		int32 field_44;
-		nStoredProcedureArguments::tReportNewsRequest field_48;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a5382
 nAsyncNewsProcedures::tAcceptNews::~tAcceptNews()

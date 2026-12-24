@@ -22,6 +22,8 @@ namespace nStoredProcedureArguments { class tBidRequest : public nSwitch::tReque
 		// constructor 0x00555faa.
 		class tBidResponse;
 
+		// 0x0055624b; the constructor of nAsyncEconomyProcedures::tBidRequest (0x005a648e) calls it.
+		tBidRequest();
 		tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6 );
 		tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6, double param_7, const fn_005717f7_vector& param_8 );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
