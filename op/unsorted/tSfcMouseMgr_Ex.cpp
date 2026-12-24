@@ -3,15 +3,28 @@
 
 #include "unsorted/tSfcMouseMgr.h"
 
+#include <windows.h>
+#include "unsorted/tMouseMgr_Ex.h"
+
 class tSfcMouseMgr_Ex : public tSfcMouseMgr {
 public:
     virtual ~tSfcMouseMgr_Ex();
     virtual void vfunction2();
+    long field_0x4;
+    long field_0x8;
+    tMouseMgr_Ex field_0xc;
 };
 
-// MATCH-ONLY: the destructor of tSfcMouseMgr_Ex is not claimed; only its scalar deleting destructor (0x0040be17) is exact.
-// FUNCTION: STARFLEETOP 0x0040be17
-tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex()
+// MATCH-ONLY: the destructors of the bases and of the member are expanded in 0x0040be33; the same
+// bodies are claimed in tMouseMgr_Base.cpp and tSfcMouseMgr.cpp.
+inline tMouseMgr_Base::~tMouseMgr_Base()
+{
+}
+inline tMouseMgr_Ex::~tMouseMgr_Ex()
+{
+    mDone();
+}
+inline tSfcMouseMgr::~tSfcMouseMgr()
 {
 }
 
@@ -117,6 +130,15 @@ public:
     fn_0040b688_cursor *m_8;       // +8 HYPOTHESIS: the current cursor
     fn_0040c063_inner m_c;         // +0xc
 };
+
+// The destructor first frees the cursor list (0x0040c037, on the stand-in class above).
+// FUNCTION: STARFLEETOP 0x0040be17
+// FUNCTION: STARFLEETOP 0x0040be33
+tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex()
+{
+    ((fn_0040bea5_mgr *)this)->fn_0040c037();
+    ShowCursor(TRUE);
+}
 
 // FUNCTION: STARFLEETOP 0x0040be9b
 // MATCH-ONLY: the original function starts at 0x0040be9b with its EH prolog;

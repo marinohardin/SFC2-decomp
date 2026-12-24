@@ -40,16 +40,16 @@ void fn_004021cc_Object::fn_004021cc()
     m08 = 0;
 }
 
-// HYPOTHESIS: a running checksum object (value at +4) whose constructor is 0x006b9b00
-// and whose virtual slot 1 feeds it bytes; the holder keeps it at +0xc and the result at +8.
-class fn_004021d1_Checksum
-{
-public:
-    fn_004021d1_Checksum();
-    virtual void fn_slot0();
-    virtual void Update(const void* data, int size);
-    int m04;
-};
+#include "unsorted/fn_004021d1_Checksum.h"
+
+
+
+
+
+
+
+
+
 
 struct fn_004021d1_Item
 {
@@ -670,22 +670,22 @@ int fn_00402bb6_Streambuf::fn_00402cdf()
     return (fn_00403ff1() == -1 ? -1 : fn_00402cc1());
 }
 
-// HYPOTHESIS: container clear of 0xb8-byte elements with a virtual destructor; names are placeholders.
-class fn_00402cf9_Elem
-{
-public:
-    virtual ~fn_00402cf9_Elem();
-    char pad[0xb4];
-};
-class fn_00402cf9_Vec
-{
-public:
-    void fn_00402cf9();
-    int m0;
-    fn_00402cf9_Elem* m4;
-    fn_00402cf9_Elem* m8;
-    fn_00402cf9_Elem* mc;
-};
+#include "unsorted/fn_00402cf9_Vec.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00402cf9
 void fn_00402cf9_Vec::fn_00402cf9()
 {

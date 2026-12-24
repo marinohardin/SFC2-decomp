@@ -851,7 +851,7 @@ void fn_0040e691(tSFCStream& buf)
     buf.mDecrementTabNumber();
 }
 
-// HYPOTHESIS: reads bytes until a terminating zero; returns the count read.
+// HYPOTHESIS: reads to a zero byte; returns the count. Differs: the exe re-pushes the size 1, VC6 here reuses eax.
 // FUNCTION: STARFLEETOP 0x0040e699
 int tSFCStream::fn_0040e699(char* p)
 {
@@ -1245,7 +1245,7 @@ void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name)
     } else
         fn_0040e786((unsigned int*)value, buf, flags);
 }
-
+// HYPOTHESIS: differs as 0x0040e699 does: the exe re-pushes the size 1, VC6 here reuses eax.
 // FUNCTION: STARFLEETOP 0x0040e70f
 int tSFCStream::fn_0040e70f(char* text)
 {
