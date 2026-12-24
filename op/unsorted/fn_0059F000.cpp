@@ -1,7 +1,7 @@
 #include "unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h"
 // The class is in unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h; empty lines keep the line numbers.
-
-
+#include "unsorted/nAsyncScoreProcedures__tPlaceBase.h"
+#include "Common/MemberCallback.h"
 
 
 
@@ -131,4 +131,23 @@ nSwitch::tRequestWithResponse& nSwitch::tRequestWithResponse::operator=( const t
 	field_10 = copy.field_10;
 	field_14 = copy.field_14;
 	return *this;
+}
+
+// The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x0059f7fc
+nAsyncScoreProcedures::tPlaceBase::tPlaceBase( void* relay ) :
+	field_44( relay )
+{
+	fn_00718f10( 4, new tMemberCallback<tPlaceBase,const nDataStore::tBuffer*>( this, fn_0059f9aa ) );
+	fn_00718f10( 5, new tMemberCallback<tPlaceBase,const nDataStore::tBuffer*>( this, fn_0059fad5 ) );
+	fn_00718f10( 6, new tMemberCallback<tPlaceBase,const nDataStore::tBuffer*>( this, fn_0059fd53 ) );
+	fn_00718f10( 7, new tMemberCallback<tPlaceBase,const nDataStore::tBuffer*>( this, fn_0059fe58 ) );
+	fn_00718f10( 8, new tMemberCallback<tPlaceBase,const nDataStore::tBuffer*>( this, fn_0059ff99 ) );
+	fn_00719050();
 }
