@@ -9,6 +9,9 @@ tGetChatChannelsRequest::tResponse::tResponse() :
 {
 }
 
+// The compiler's own destructor: it stores no vftable and has no source line.
+// FUNCTION: STARFLEETOP 0x005c86a0 ??1tResponse@tGetChatChannelsRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x005c86e4
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member; tResponse declares no destructor, so the compiler's own
