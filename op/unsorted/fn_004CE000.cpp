@@ -44,6 +44,34 @@ void t_004ce434::fn_004ce434()
     }
 }
 
+#include "unsorted/fn_004c229e_owner.h"
+#include "unsorted/tBitmapFontEx.h"
+
+class tObjBase;
+
+// HYPOTHESIS: the signature is the symbol table's; what it returns here is a font.
+tObjBase *fn_004be773( int name, int size );
+
+// HYPOTHESIS: the argument is the address of another object of the class; the int type is the one
+// 0x004c229e passes on.
+// FUNCTION: STARFLEETOP 0x004ce4ea
+int fn_004c229e_owner::fn_004ce4ea(int a1)
+{
+	const fn_004c229e_owner *src = (const fn_004c229e_owner *)a1;
+	char name[256];
+	src->m_00->vfunction4( name, 255 );
+	if( m_00 )
+		m_00->vfunction11();
+	m_00 = (tBitmapFontEx *)fn_004be773( (int)name, 0 );
+	m_10 = src->m_10;
+	m_04 = src->m_04;
+	m_08 = src->m_08;
+	m_0c = src->m_0c;
+	m_14 = src->m_14;
+	m_18 = src->m_18;
+	return (int)this;
+}
+
 #include "unsorted/t2DMapControl.h"
 
 // HYPOTHESIS: a factory for t2DMapControl; the symbol table gives it no name.

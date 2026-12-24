@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <new>
+#include <set>
 #include <vector>
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/fn_004d216d_iter.h"
@@ -7,7 +8,8 @@
 #include "unsorted/tObject_0092deb4.h"
 
 #include "unsorted/fn_004d1fcf_owner.h"
-
+class tNotifiee;
+template<> void std::_Tree<tNotifiee *, tNotifiee *, std::set<tNotifiee *>::_Kfn, std::less<tNotifiee *>, std::allocator<tNotifiee *> >::_Init();
 
 
 
@@ -82,6 +84,22 @@ tSingleAccessWrapper< std::vector< int > >::iPtr fn_004d16cf_owner::fn_004d16cf(
 {
 	return m_85bc.Lock();
 }
+
+// The library's set constructor (<set>) for tNotifier's set of tNotifiee pointers.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x004d1b74
+template<> std::set<tNotifiee *>::set(const std::less<tNotifiee *> &_Pred, const std::allocator<tNotifiee *> &_Al)
+	: _Tr(_Pred, false, _Al)
+{
+}
+
+// MATCH-ONLY: never called; the call makes VC6 emit the specialization above.
+#pragma inline_depth( 0 )
+void fn_004d1b74_user()
+{
+	std::set<tNotifiee *> notifiees;
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x004d1b97
 void fn_004d1fcf_owner::fn_004d1b97()

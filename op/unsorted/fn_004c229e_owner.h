@@ -5,6 +5,7 @@
 #define fn_004c229e_owner_h 1
 
 class tString;
+class tBitmapFontEx;
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 // HYPOTHESIS: the member at tDropList +0x1cc is one: its constructor 0x004c2292, 0x004c22b0 and
@@ -17,7 +18,14 @@ public:
 	// 0x004c22e8: HYPOTHESIS: the width of a text.
 	int fn_004c22e8( const tString &text );
 
-	unsigned char field_00[ 0x1c ];
+	// HYPOTHESIS: a font and six values; 0x004ce4ea copies them, taking its own font by name.
+	tBitmapFontEx	*m_00;
+	int		m_04;
+	int		m_08;
+	int		m_0c;
+	int		m_10;
+	int		m_14;
+	int		m_18;
 };
 
 #endif	// fn_004c229e_owner_h

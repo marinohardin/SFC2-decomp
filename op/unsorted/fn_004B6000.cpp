@@ -4,6 +4,35 @@
 // Profile:   game-release (harness/units.json)
 #include "Tiger/tstring.h"
 #include "unsorted/tValueI.h"
+#include "unsorted/fn_004b550b_owner.h"
+
+// FUNCTION: STARFLEETOP 0x004b6248
+void fn_004b550b_owner::fn_004b6248()
+{
+	if( !m_10c && !m_fc )
+	{
+		if( m_108 == 2 )
+		{
+			m_108 = 3;
+			m_f8->fn_004be86a( "HETBackground", 2.0f, 0, -100 );
+		}
+		m_10c = true;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004b6298
+void fn_004b550b_owner::fn_004b6298()
+{
+	if( !m_10c && !m_fc )
+	{
+		if( m_108 == 3 )
+		{
+			m_108 = 2;
+			m_f8->fn_004be86a( "HETBackground", 2.0f, 0, 100 );
+		}
+		m_10c = true;
+	}
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004b62e8_owner

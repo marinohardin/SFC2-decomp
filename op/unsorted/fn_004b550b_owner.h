@@ -64,6 +64,8 @@ public:
 	void fn_004b5513();
 	void fn_004b5623();
 	void fn_004b5737();
+	void fn_004b6248();
+	void fn_004b6298();
 	// MATCH-ONLY: the constructor needs about three small inline calls after its value objects are
 	// built for VC6 to leave the first one's constructor out of line, as the original does. Which
 	// calls the original made is not known; here the three doubles are set through this one.
