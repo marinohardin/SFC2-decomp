@@ -133,6 +133,28 @@ void fn_005dbc24_use( const std::vector< fn_005dc089_elem >& v )
 }
 #pragma inline_depth()
 
+// The library's insert (0x005dbd12) and range erase (0x005dbfc3) for this vector; the resize below
+// calls them.
+template<> void std::vector< fn_005dc089_elem >::insert( fn_005dc089_elem* _P, unsigned int _M, const fn_005dc089_elem& _X );
+template<> fn_005dc089_elem* std::vector< fn_005dc089_elem >::erase( fn_005dc089_elem* _F, fn_005dc089_elem* _L );
+
+// The library's vector::resize for the same vector.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005dbc8f
+template<> void std::vector< fn_005dc089_elem >::resize( size_type _N, const fn_005dc089_elem& _X )
+{
+	if (size() < _N)
+		insert( end(), _N - size(), _X );
+	else if (_N < size())
+		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the resize above out of line.
+void fn_005dbc8f_use( std::vector< fn_005dc089_elem >* v, const fn_005dc089_elem& value )
+{
+	v->resize( 0, value );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005dbd01_owner
 {
