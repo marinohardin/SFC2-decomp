@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include "dmp3d/common/texBmp.h"
 #include "unsorted/fn_0046aa46_view.h"
+#include "unsorted/fn_00919f00_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tBmpSurf.h"

@@ -108,6 +108,24 @@ void fn_004b550b_owner::fn_004b5513()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004b5623
+void fn_004b550b_owner::fn_004b5623()
+{
+	if( m_100 != 1 && !m_1f6 && !m_10c && !m_fc )
+	{
+		m_100 = 1;
+		m_e8->fn_004be86a( "ShipSpeed800", 2.0f, 200, 0 );
+		m_ec->fn_004be86a( "ShipSystems800", 2.0f, 100, 0 );
+		m_f0->fn_004be86a( "ShipHealth800", 2.0f, 200, 0 );
+		m_f4->fn_004be86a( "PhaserCapacitor800", 2.0f, 100, 0 );
+		m_e4->fn_004be86a( m_18, 2.0f, 200, 0 );
+		m_f8->fn_004be86a( "HETBackground", 2.0f, 200, 0 );
+		if( m_124 )
+			m_124->vfunction6( 2.0f, 200, 0 );
+		m_fc = true;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004b5737
 void fn_004b550b_owner::fn_004b5737()
 {

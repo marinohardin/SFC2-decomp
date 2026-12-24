@@ -25,4 +25,17 @@ public:
 // says 0x14c).
 typedef char tTexBmpZip_size_is_0x148[ sizeof( tTexBmpZip ) == 0x148 ? 1 : -1 ];
 
+// Inlined into its callers (0x004b64b4).
+inline tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr ) { field_144 = zipInfoMgr; }
+
+// The original expands this in 0x004b64b4 and holds a copy; unsorted/tTexBmp.cpp emits the one
+// claimed here.
+// MATCH-ONLY: defined here, not in texBmp.h, as units that see only that header call it.
+// FUNCTION: STARFLEETOP 0x004b65f9
+// FUNCTION: STARFLEETOP 0x004b6637
+inline tTexBmp::~tTexBmp()
+{
+	tTexBmp::mDone();
+}
+
 #endif	// tTexBmpZip_h
