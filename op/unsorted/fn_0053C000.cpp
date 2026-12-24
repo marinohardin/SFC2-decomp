@@ -1,3 +1,4 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 // Unit:      unsorted/fn_0053C000.cpp
 // Functions: 0x0053c136 to 0x0053c5b7, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
@@ -6,6 +7,8 @@
 #include <new>
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "Common/DynamicAllocator.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/fn_0053bc45_owner.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -18,6 +21,34 @@ tClassAllocator<tPoliticalTensionMatrix>::tClassAllocator()
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tPoliticalTensionMatrix ), this );
 }
 
+// HYPOTHESIS: the template stream operator for a vector, instanced for the political tensions.
+// MATCH-ONLY: the cast names the push_back the original calls (0x0053bc45).
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053c220
+template<>
+tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension type;
+		input >> type;
+		((fn_0053bc45_owner*)&value)->fn_0053bc45( (int)&type );
+	}
+
+	return input;
+}
+
+}
+
 // HYPOTHESIS: the library's _Construct for the element of unsorted/fn_00572000.cpp; the copy
 // constructor it calls makes that element a tPoliticalTensionVector.
 // FUNCTION: STARFLEETOP 0x0053c357
@@ -25,6 +56,39 @@ void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src )
 {
 	new ( (void*)dst ) tPoliticalTensionMatrix::tPoliticalTensionVector(
 		*(const tPoliticalTensionMatrix::tPoliticalTensionVector*)&src );
+}
+
+#include "unsorted/fn_0053bf12_elem.h"
+
+namespace std
+{
+// MATCH-ONLY: names the out-of-line copy 0x0053c357 as this element's _Construct.
+template<> inline void _Construct( fn_0053bf12_elem* _P, const fn_0053bf12_elem& _V )
+{
+	fn_0053c357( (fn_00572ac3_elem*)_P, *(const fn_00572ac3_elem*)&_V );
+}
+};
+
+// The library's vector::reserve for this element.
+// FUNCTION: STARFLEETOP 0x0053c444
+template<> void std::vector< fn_0053bf12_elem >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the reserve above out of line.
+void fn_0053c444_use( std::vector< fn_0053bf12_elem >* elements )
+{
+	elements->reserve( 1 );
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

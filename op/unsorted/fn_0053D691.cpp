@@ -1,3 +1,4 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 // Unit:      unsorted/fn_0053D691.cpp
 // Functions: 0x0053d691 to 0x0053de08, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
@@ -9,6 +10,7 @@
 #include "Common/DataStore/Streamable.h"
 #include <vector>
 #include <new>
+#include "Common/DataStore/DataStoreInput.h"
 
 // FUNCTION: STARFLEETOP 0x0053d691
 template<> std::vector< nDatabase::tID >::~vector()
@@ -45,6 +47,61 @@ nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd
 }
 
 namespace std { template<> void _Construct( tTeamInfo* _P, const tTeamInfo& _V ); }
+
+template<> void std::vector< nDatabase::tID >::reserve( size_type _N );
+template<> void std::vector< tTeamInfo >::reserve( size_type _N );
+template<> void std::vector< tTeamInfo >::push_back( const tTeamInfo& _X );
+
+// HYPOTHESIS: the template stream operator for a vector. The symbol names tMissionInfo elements,
+// but every callee is that of a vector of tIDs.
+// MATCH-ONLY: the casts name the vector of tIDs and the clear (0x0042b0fd) the original calls.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053d754
+template<>
+tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >& value )
+{
+	std::vector< nDatabase::tID >& ids = *(std::vector< nDatabase::tID >*)&value;
+	((fn_0042b0fd_owner*)&value)->clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	ids.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		nDatabase::tID type;
+		input >> type;
+		ids.push_back( type );
+	}
+
+	return input;
+}
+
+// FUNCTION: STARFLEETOP 0x0053d847
+template<>
+tInput& operator>>( tInput& input, std::vector< tTeamInfo >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tTeamInfo type;
+		input >> type;
+		value.push_back( type );
+	}
+
+	return input;
+}
+
+}
 
 // FUNCTION: STARFLEETOP 0x0053d988
 template<> void std::vector< nDatabase::tID >::reserve( size_type _N )

@@ -3,16 +3,16 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0053bc45_owner
-{
-public:
-	int fn_0053bc45(int a1);
-	int fn_0053bcbe(int, int, int);
+#include "unsorted/fn_0053bc45_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053bc45
 int fn_0053bc45_owner::fn_0053bc45(int a1)
@@ -52,20 +52,20 @@ void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src );
 
 
 
-// HYPOTHESIS: the element of the vector above: 0x20 bytes with a virtual destructor first in its
-// vtable, as the insert below strides and destroys; its real type is not known.
-struct fn_0053bf12_elem
-{
-	virtual ~fn_0053bf12_elem();
-	// MATCH-ONLY: the original assigns the element through 0x0045beac, which the casts name.
-	fn_0053bf12_elem& operator=( const fn_0053bf12_elem& other )
-	{
-		*(fn_0045beac_object*)this = *(const fn_0045beac_object*)&other;
-		return *this;
-	}
+#include "unsorted/fn_0053bf12_elem.h"
 
-	char	pad04[0x1c];
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
