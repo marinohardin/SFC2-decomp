@@ -14,6 +14,13 @@ struct fn_005dac76_argument
 	const char*	m_08;
 };
 
+// HYPOTHESIS: the argument of the member 0x005dad90, which reads only the field at +0x38.
+struct fn_005dad90_argument
+{
+	char	pad00[0x38];
+	int	m_38;
+};
+
 // HYPOTHESIS: tPresence (unsorted/tPresence.h) under the name these members were claimed with:
 // its constructor (0x005da53f) calls 0x005dabfa on itself, and the layouts agree.
 class fn_005da821_owner
@@ -30,6 +37,7 @@ public:
 	void fn_005dac76( void* unused, const fn_005dac76_argument* value );
 	void fn_005dad2e( void* unused, const long* value );
 	void fn_005dad5f( void* unused, const long* value );
+	void fn_005dad90( void* unused, const fn_005dad90_argument* value );
 
 	char	pad00[0x04];
 	char	m_04[4];

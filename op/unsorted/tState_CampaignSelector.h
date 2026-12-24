@@ -12,14 +12,10 @@
 class c_00468677_source;
 class fn_0046018d_member_class;
 
-// HYPOTHESIS: the 0x60-byte object the state allocates when it starts; 0x005daf4f constructs it.
-class fn_005daf4f_object
-{
-public:
-	fn_005daf4f_object();
-
-	char field_00[0x60];
-};
+// The 0x60-byte object the state allocates when it starts; 0x005daf4f constructs it. RTTI names its
+// class (the vftable at 0x007b4c18); the older name stays for the units that use it.
+class tServerListAquisition;
+typedef tServerListAquisition fn_005daf4f_object;
 
 namespace tState_Namespace_CampaignSelector
 {

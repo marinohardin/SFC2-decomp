@@ -17,6 +17,8 @@ int fn_006b9e50( void* object, const char* name, int, void (*callback)(), void* 
 void fn_005daf1c();
 int fn_006b9d90( void* object, const char* nickname, const char* email, const char* password, int, int, void (*callback)(), void* context );
 void fn_005daf0a();
+int fn_006b9d00( void* object, const char*, const char*, const char*, int, int, void (*callback)(), void* context );
+void fn_005daef8();
 bool __stdcall fn_005dac19( const std::string& email );
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tPresence.cpp, for 0x005da825; the header cannot
@@ -191,4 +193,26 @@ void fn_005da821_owner::fn_005dad5f( void* unused, const long* value )
 	else
 		m_51 = false;
 	m_3c.Leave();
+}
+
+// HYPOTHESIS: the first argument is unread; of the second only the field at +0x38 is known.
+// FUNCTION: STARFLEETOP 0x005dad90
+void fn_005da821_owner::fn_005dad90( void* unused, const fn_005dad90_argument* value )
+{
+	if (value->m_38 == 1)
+	{
+		if (m_08 == 1)
+		{
+			int result = fn_006b9d00( m_04, m_2c.c_str(), m_0c.c_str(), m_1c.c_str(), 1, 0, fn_005daef8, this );
+			if (result != 0)
+			{
+				if (result == 2)
+					fn_005dabfa( "Invalid email/password combo.\n" );
+				else
+					fn_005dabfa( "Unable to connect.  Please try again later.\n" );
+			}
+		}
+	}
+	else
+		fn_005dabfa( "The email supplied is not valid.\n" );
 }

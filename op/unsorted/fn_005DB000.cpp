@@ -6,24 +6,42 @@
 #include <vector>
 
 #include "Common/Thread/Optex.h"
+#include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/fn_005db2da_owner.h"
+#include "unsorted/tServerListAquisition.h"
 
-// HYPOTHESIS: free function on one pointer; its type is unknown.
+// HYPOTHESIS: free functions on one pointer; its type is unknown.
 void fn_006cbb10( void* object );
+void fn_006cb530( void* object );
 
-// HYPOTHESIS: the owner is unknown; only the offsets the two functions read are recovered.
-class fn_005db2da_owner
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005DA7AE.cpp, for 0x005db0a9; the header cannot
+// define it while unsorted/tClientCharacter.cpp claims its out-of-line copy (0x00429a18).
+inline tOptex::tGuard::~tGuard()
 {
-public:
-	bool fn_005db2da();
-	void fn_005db4c7( void* unused );
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
-	void*	m_00;
-	void*	m_04;
-	char	pad08[0x38];
-	tOptex	m_40;
-	char	pad54[0x08];
-	int		m_5c;
-};
+// The SDK's inline tOptex destructor, as in unsorted/fn_00461000.cpp. The original sets no unwind
+// state before 0x005db0a9 calls it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
 
 // HYPOTHESIS: the owner and the types of the four arguments are unknown.
 class fn_005db409_owner
@@ -31,6 +49,19 @@ class fn_005db409_owner
 public:
 	void fn_005db409( int, int, int, int );
 };
+
+// FUNCTION: STARFLEETOP 0x005db0a9
+tServerListAquisition::~tServerListAquisition()
+{
+	tOptex::tGuard guard( &m_40 );
+
+	delete m_58;
+	m_58 = 0;
+	delete m_54;
+	m_54 = 0;
+	fn_006cb530( m_00 );
+	fn_006cb530( m_04 );
+}
 
 // FUNCTION: STARFLEETOP 0x005db2da
 bool fn_005db2da_owner::fn_005db2da()

@@ -13,6 +13,7 @@
 #include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tServerListAquisition.h"
 // The mouse at 0x00898c24.
 #include "unsorted/tState_Tactical.h"
 
