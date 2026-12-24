@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdlib.h>
+#include "Source/entity/entity_physical.h"
 #include "Tiger/tcrandsequence.h"
 #include "unsorted/fn_0043240d_owner.h"
 #include "unsorted/fn_0043242e_owner.h"
@@ -7,6 +8,7 @@
 #include "unsorted/fn_004b2cd3_View.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tEntityMgr.h"
 #include "unsorted/tGLDC.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/tHUDText_Base.h"
@@ -18,10 +20,17 @@
 int fn_0046abc5();
 unsigned long fn_00432316();
 
+void __fastcall fn_004ab4c3(int *self, int unused, int *other);
+void __fastcall fn_004afa4e(void *self, int, const tPoint4 *head, int a, int b, int c);
+
+extern tEntityMgr g_008e1060;
 extern tHUDText_Base *g_00968d38;
 extern tHUDText_Base *g_00968d3c;
 extern tScrollText_Base *g_00969088;
 extern const tGLRgbQuad g_007a1688;
+
+// 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.
+static const float kFloatToInt = 12582912.0f;	// 0x007a1708
 
 // HYPOTHESIS: the view's field of view in degrees, and its near and far distances; loaded from
 // memory, so const variables.
@@ -340,3 +349,116 @@ fn_0092f478_object &fn_0092f478_object::fn_004b9d12( fn_0092f478_object *other )
 		field_a0[i] = other->field_a0[i];
 	return *this;
 }
+
+// MATCH-ONLY: 0x004ab4c3 and 0x004afa4e are claimed as free __fastcall functions with a dummy edx
+// argument, which would load edx here; the original calls them as members of the rectangle and of
+// the array.
+typedef void (fn_004b7f9e_Rect::*tRectClip)(int *other);
+static inline tRectClip RectClip(void (__fastcall *function)(int *, int, int *))
+{
+	union
+	{
+		void (__fastcall *function)(int *, int, int *);
+		tRectClip member;
+	} clip;
+	clip.function = function;
+	return clip.member;
+}
+
+typedef void (fn_004afa40_Array::*tArrayAppend)(const tPoint4 *head, int a, int b, int c);
+static inline tArrayAppend ArrayAppend(void (__fastcall *function)(void *, int, const tPoint4 *, int, int, int))
+{
+	union
+	{
+		void (__fastcall *function)(void *, int, const tPoint4 *, int, int, int);
+		tArrayAppend member;
+	} append;
+	append.function = function;
+	return append.member;
+}
+
+namespace tState_Namespace_Tactical
+{
+
+// Finds the rectangle an entity covers on the screen, 16 to 256 pixels a side, clips it to the
+// view and appends it to field_410 with its centre and the entity's ID.
+// FUNCTION: STARFLEETOP 0x004b9e11
+void tState_Tactical::fn_004b9e11(tEntity *entity)
+{
+	tPoint3 pos;
+	tPhysicalEntity *physical = (tPhysicalEntity *)g_008e1060.fn_004249c0(entity);
+	if (physical)
+		pos = physical->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false);
+	else
+		pos = entity->fCurrPos;
+	tPoint3 view;
+	field_294.mTransform(view, pos);
+	float radius = entity->vfunction14();
+	RECT rect;
+	tPoint4 screen;
+	tPoint3 corner;
+	corner.z = view.z;
+	corner.x = view.x - radius;
+	corner.y = view.y + radius;
+	field_31c.mTransform(screen, corner);
+	double scale = 1.0 / screen.w;
+	screen.x *= scale;
+	screen.y *= scale;
+	float roundX = kFloatToInt + screen.x;
+	float roundY = kFloatToInt + screen.y;
+	rect.left = *(short *)&roundX;
+	rect.top = *(short *)&roundY;
+	tPoint3 opposite;
+	opposite.x = view.x + radius;
+	opposite.y = view.y - radius;
+	opposite.z = view.z;
+	field_31c.mTransform(screen, opposite);
+	scale = 1.0 / screen.w;
+	screen.x *= scale;
+	screen.y *= scale;
+	roundX = kFloatToInt + screen.x;
+	roundY = kFloatToInt + screen.y;
+	rect.right = *(short *)&roundX;
+	rect.bottom = *(short *)&roundY;
+	if (rect.right - rect.left < 16)
+	{
+		int grow = 8 - (rect.right - rect.left) / 2;
+		rect.left -= grow;
+		rect.top -= grow;
+		rect.right += grow;
+		rect.bottom += grow;
+	}
+	int x = (InlineWidth(rect) >> 1) + rect.left;
+	int y = (InlineHeight(rect) >> 1) + rect.top;
+	if (InlineWidth(rect) > 256)
+	{
+		if (rect.left < rect.right)
+		{
+			rect.left = x - 128;
+			rect.right = x + 128;
+		}
+		else
+		{
+			rect.left = x + 128;
+			rect.right = x - 128;
+		}
+	}
+	if (InlineHeight(rect) > 256)
+	{
+		if (rect.top < rect.bottom)
+		{
+			rect.top = y - 128;
+			rect.bottom = y + 128;
+		}
+		else
+		{
+			rect.top = y + 128;
+			rect.bottom = y - 128;
+		}
+	}
+	(((fn_004b7f9e_Rect *)&rect)->*RectClip(fn_004ab4c3))(field_1f0);
+	if (rect.left < rect.right && rect.top < rect.bottom)
+		(field_410.*ArrayAppend(fn_004afa4e))((const tPoint4 *)&rect, x, y, entity->fID);
+}
+
+}	// namespace tState_Namespace_Tactical

@@ -208,6 +208,7 @@ public:
 	void fn_004b7161(const char *text, RECT *rect);
 	void fn_004b71af(int *rect);
 	bool fn_004b97cc(int *rect);
+	void fn_004b9e11(tEntity *entity);
 	tEntity *fn_004b720d();
 	void fn_004b723e(fn_004b70ac_Surface *surface);
 	// Slot 2 (0x004abadd) calls it on this with -1.

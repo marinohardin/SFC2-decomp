@@ -1,7 +1,11 @@
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_00454fc9_Object.h"
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tWeaponsOfficerSystem.h"
 
 extern tEntityMgr g_008e1060;
 extern int gValue_0090b670;
@@ -72,6 +76,58 @@ void fn_004bb629()
 		{
 			tObject_0043c0f2 *object = ship->field_0xad4->vfunction80();
 			object->fn_0043bdb6(0);
+		}
+	}
+}
+
+// Posts the message 0x1002d when the player's ship still has mines.
+// HYPOTHESIS: the supply is the weapons officer's count of mines, as in 0x00457026.
+// FUNCTION: STARFLEETOP 0x004bb696
+void fn_004bb696()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tWeaponsOfficerSystem *weapons = ship->field_ad4->vfunction78();
+		if (weapons)
+		{
+			tValue<long> *supply = &weapons->field_d8;
+			if (supply && supply->m18 > 0)
+			{
+				c_0046aa10_message msg;
+				msg.id = 0x1002d;
+				fn_0046aa2b(&msg);
+				static tObject_0040ce21 marker("Now why didn't Kirk think of this?");
+			}
+		}
+	}
+}
+
+// Steps the strength of the player's tractor system: from nothing, or from below the most, to what
+// 0x00454fc9 returns; from the most back to nothing.
+// FUNCTION: STARFLEETOP 0x004bb719
+void fn_004bb719()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		fn_00454fc9_Object *tractor = (fn_00454fc9_Object *)ship->field_ad4->vfunction75();
+		if (tractor)
+		{
+			tValue<float> &value = tractor->fieldE4;
+			if (value <= 0.0001f)
+				value = (float)tractor->fn_00454fc9();
+			else
+			{
+				float strength = value + 0.0001f;
+				if (strength >= tractor->fn_00454fd5())
+				{
+					value = 0.0f;
+					return;
+				}
+				value = (float)tractor->fn_00454fc9();
+			}
+			ship->fn_00419e4a(0x1a);
 		}
 	}
 }
