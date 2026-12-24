@@ -4,7 +4,9 @@
 #ifndef tState_TutorialSelector_h
 #define tState_TutorialSelector_h 1
 
+#include <algorithm>
 #include <string>
+#include <vector>
 
 #include "Tiger/tstring.h"
 #include "unsorted/tGameState.h"
@@ -12,6 +14,7 @@
 #include "unsorted/tValueI.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_004881a9_Object.h"
 
 // HYPOTHESIS: a mission of the list 0x0060e006 walks; only the members the state reads are declared.
 struct fn_0048870a_mission
@@ -33,9 +36,27 @@ struct fn_0048870a_mission
 // HYPOTHESIS: the eight-byte element of the state's first vector.
 struct fn_0048870a_entry
 {
+	// HYPOTHESIS: the library's sort compares two entries with 0x004881a9, whose body is claimed on
+	// the stand-in class.
+	bool operator<( const fn_0048870a_entry &other ) const
+	{
+		return ( (const fn_004881a9_Object *)this )->fn_004881a9( *(const fn_004881a9_Object *)&other );
+	}
+
 	fn_0048870a_mission *m_00;
 	int m_04;
 };
+
+// The library copies for the entry, defined in unsorted/fn_00488C53.cpp, unsorted/fn_00489000.cpp
+// and unsorted/fn_00489186.cpp.
+template<>
+void std::vector< fn_0048870a_entry >::insert( iterator _P, size_type _M, const fn_0048870a_entry& _X );
+namespace std {
+template<>
+void _Sort_0( fn_0048870a_entry* _F, fn_0048870a_entry* _L, fn_0048870a_entry* );
+template<>
+void _Sort( fn_0048870a_entry* _F, fn_0048870a_entry* _L, fn_0048870a_entry* );
+}
 
 namespace tState_Namespace_TutorialSelector
 {

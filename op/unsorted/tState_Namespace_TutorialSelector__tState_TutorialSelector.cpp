@@ -64,9 +64,9 @@ extern fn_00534f60_owner g_00c2f468;
 // HYPOTHESIS: walks the missions of one kind: returns the one after the given one, or the first for 0,
 // as 0x0060e061 does with one more argument.
 void *fn_0060e006( int kind, void *previous );
-// HYPOTHESIS: the library's sort of the entries between the two pointers; the last argument is the
+// The library's sort of the entries between the two pointers (0x004890d1); the last argument is the
 // library's null pointer to the element type.
-void fn_004890d1( fn_0048870a_entry *first, fn_0048870a_entry *last, fn_0048870a_entry * );
+inline void fn_004890d1( fn_0048870a_entry *first, fn_0048870a_entry *last, fn_0048870a_entry *type ) { std::_Sort_0( first, last, type ); }
 
 char fn_0046a713();
 void fn_006071c8();

@@ -42,8 +42,51 @@ void tState_TutorialSelector::fn_00488c53()
 
 }
 
+// MATCH-ONLY: the stand-in owner is the library's vector of entries; this names the vector's insert
+// (0x00488ecf) for the call below. The insert returns nothing; the stand-in passes eax on.
+inline int fn_00488e86_owner::fn_00488ecf( const int &a1, int a2, int a3 )
+{
+	union { void (std::vector< fn_0048870a_entry >::*library)( fn_0048870a_entry *, unsigned int, const fn_0048870a_entry & ); int (fn_00488e86_owner::*member)( int, int, int ); } insert;
+	insert.library = &std::vector< fn_0048870a_entry >::insert;
+	return (this->*insert.member)( a1, a2, a3 );
+}
+
 // FUNCTION: STARFLEETOP 0x00488e86
 int fn_00488e86_owner::fn_00488e86(int a1)
 {
 	return fn_00488ecf(m_8, 1, a1);
+}
+
+// The library's vector::insert( iterator, size_type, const T& ), which the call above names.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00488ecf
+template<> void std::vector< fn_0048870a_entry >::insert( iterator _P, size_type _M, const fn_0048870a_entry& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
 }
