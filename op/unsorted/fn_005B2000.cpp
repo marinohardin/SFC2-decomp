@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/MemberCallback.h"
+#include "unsorted/nAsyncMapProcedures__tProcessMap.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
@@ -30,4 +33,19 @@ void fn_004bd431();
 void fn_005b26d8()
 {
 	atexit(fn_004bd431);
+}
+
+// The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005b26e4
+nAsyncMapProcedures::tProcessMap::tProcessMap( void* relay ) :
+	field_44( relay )
+{
+	fn_00718f10( 4, new tMemberCallback<tProcessMap,const nDataStore::tBuffer*>( this, fn_005b2773 ) );
+	fn_00719050();
 }
