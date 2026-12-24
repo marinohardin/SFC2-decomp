@@ -18,6 +18,9 @@ struct tNetMsg_kCreateShipFromSpec: public tNetMsg
 	// body at 0x0044f88f: builds the stream on the last 0x1e0 bytes of field_0x74, clears
 	// field_0x40, field_0x41, field_0x44, field_0x48 and field_0x27c and sets field_0x274 to -2.
 	tNetMsg_kCreateShipFromSpec();
+	// The copy constructor (0x004598d4) builds the members and then copies through 0x0045993d.
+	tNetMsg_kCreateShipFromSpec(const tNetMsg_kCreateShipFromSpec &aOther);
+	void fn_0045993d(const tNetMsg_kCreateShipFromSpec &aOther);
 	// The destructor is the implicit one: its users destroy the tString, then the stream.
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 

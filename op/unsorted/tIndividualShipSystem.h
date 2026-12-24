@@ -119,7 +119,7 @@ public:
     virtual void vfunction40();
     virtual void vfunction41();
     virtual void vfunction42();
-    virtual void vfunction43();
+    virtual bool vfunction43();
     virtual bool vfunction44(); // slot 43
     virtual void vfunction45();
     virtual void vfunction46();

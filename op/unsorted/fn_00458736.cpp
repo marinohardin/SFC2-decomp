@@ -11,6 +11,12 @@ extern int g_00842c40[6][2];
 #include "unsorted/tObject_0092deb4.h"
 #include "Source/entity/entity_physical.h"
 #include "Source/shipsys/tractor.h"
+#include "unsorted/fn_0051d5d9_Holder.h"
+#include "unsorted/tEntityNameManager.h"
+#include "unsorted/tDynamicMemoryFreeList.h"
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/tNetControl.h"
 
 
 
@@ -68,6 +74,38 @@ extern tObject_00455897 *g_0090be5c;	// the tractor clumps
 extern float g_0090bee0;	// the frame's time
 
 void fn_0050c7c6();	// HYPOTHESIS: 0x004589a0 calls it with no arguments
+
+extern fn_0051d5d9_Holder g_0096e7c8;
+extern tEntityNameManager g_008f5118;
+extern tDynamicMemoryFreeList g_008949a0;
+extern fn_00426e9b_Class *g_0090be60;
+extern tNetControl g_008f5b98;
+
+// FUNCTION: STARFLEETOP 0x00458928
+void fn_004587a5_Object::fn_00458928()
+{
+	g_0096e7c8.fn_0051d5d9();
+	g_008f5118.fn_00424d0d();
+	g_008949a0.mDeleteListMembers();
+	g_008e1060.fn_00423831();
+	fn_0045a720();
+	if (g_0090be60)
+	{
+		fn_00426e9b_Class *object = g_0090be60;
+		if (object)
+		{
+			object->fn_00426ecd();
+			operator delete(object);
+		}
+		g_0090be60 = 0;
+	}
+	if (g_p0090bed4)
+	{
+		delete g_p0090bed4;
+		g_p0090bed4 = 0;
+	}
+	g_008f5b98.fn_004316cf();
+}
 
 // FUNCTION: STARFLEETOP 0x004589a0
 int fn_004587a5_Object::fn_004589a0()

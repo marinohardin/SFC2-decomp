@@ -5,6 +5,8 @@
 #include "unsorted/tEntityAsteroid.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kTractorChangeMessage.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tScrollText_Base.h"
 
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
@@ -171,6 +173,33 @@ void tTractorSystem::fn_00454803(int param_1)
         }
     }
     field_138 = param_1;
+}
+
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+extern const char g_0079e298[];
+extern float g_00795bf0;
+
+// FUNCTION: STARFLEETOP 0x004548b1
+bool tTractorSystem::fn_004548b1()
+{
+    tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(vfunction38());
+    if (entity)
+    {
+        if (!(entity->fClassification & 8) && entity->vfunction31() && (!field_2c || field_2c->vfunction43()))
+        {
+            if (entity->vfunction59() < 0)
+            {
+                return false;
+            }
+            if (field_45 == true)
+            {
+                g_0096908c->vfunction5("TractorWarn", 0, (long)g_0079e298, g_00795bf0);
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00454c5c

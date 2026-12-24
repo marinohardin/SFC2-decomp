@@ -12,6 +12,7 @@ class fn_00426e9b_Class
 public:
 	fn_00426e9b_Class* fn_00426e9b();
 	void fn_00426ec0();
+	void fn_00426ecd();	// HYPOTHESIS: 0x00458928 calls it before freeing the object
 	void fn_00426ed2();
 	void fn_00426ee2();
 	void fn_00426ef0();
