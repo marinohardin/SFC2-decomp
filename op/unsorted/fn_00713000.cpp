@@ -3,6 +3,45 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string>
+#include <utility>
+
+// HYPOTHESIS: only the name of the class, from the pair's symbol.
+class tStats
+{
+public:
+    class tSharedMemoryInfo;
+};
+
+// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
+struct fn_00713370_Node
+{
+    fn_00713370_Node* left;
+    fn_00713370_Node* parent;
+    fn_00713370_Node* right;
+    std::pair<const std::string, tStats::tSharedMemoryInfo*> value;
+};
+
+class fn_00713370_Tree
+{
+public:
+    int field_0;
+    int field_4;
+    fn_00713370_Node* field_8;
+    void fn_00713370(fn_00713370_Node* node);
+};
+
+// FUNCTION: STARFLEETOP 0x00713370
+void fn_00713370_Tree::fn_00713370(fn_00713370_Node* node)
+{
+    for (fn_00713370_Node* y = node; y != field_8; node = y) {
+        fn_00713370(y->right);
+        y = y->left;
+        node->value.~pair();
+        operator delete(node);
+    }
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c7fd70;
 extern int g_00c7fd74;

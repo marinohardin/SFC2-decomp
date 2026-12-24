@@ -39,6 +39,12 @@ public:
 	// HYPOTHESIS: members unknown. The original allocates 0x40 bytes for this class (New and
 	// Load); padding it to that size made objdiff time out on New, so the size is not
 	// modelled yet.
+
+	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
+	// (0x0070ca70); no members are modelled.
+	class tBlock
+	{
+	};
 };
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
