@@ -26,6 +26,7 @@ namespace nSwitch
 		// StreamIn calls on a new address; the object is 0x48 bytes.
 		tAddress();
 		virtual	~tAddress();	// 0x00716f00
+		void* scalar_deleting_destructor(unsigned char flags);
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

@@ -21,6 +21,7 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00715380, which tNotify's copy constructor calls on this member.
 		tUniqueName( const tUniqueName& copy );
 		virtual ~tUniqueName();
+		void* scalar_deleting_destructor(unsigned char flags);
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

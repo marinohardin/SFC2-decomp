@@ -42,6 +42,25 @@ void fn_00713370_Tree::fn_00713370(fn_00713370_Node* node)
     }
 }
 
+// HYPOTHESIS: a class with a virtual destructor, itself folded with the pair's above; only its
+// deleting destructor is known.
+class fn_00713400_class
+{
+public:
+	void* fn_00713400(unsigned char flags);
+};
+
+// FUNCTION: STARFLEETOP 0x00713400
+void* fn_00713400_class::fn_00713400(unsigned char flags)
+{
+	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
+	// harness annotates a function by definition and cannot name the generated one.
+	((std::pair<const std::string, tStats::tSharedMemoryInfo*>*)this)->~pair();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c7fd70;
 extern int g_00c7fd74;
