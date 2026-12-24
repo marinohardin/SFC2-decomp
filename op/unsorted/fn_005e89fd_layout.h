@@ -1,5 +1,5 @@
-//	fn_005e89fd_layout.h: the object 0x005e8f25 reads.
-// Evidence:  fn_005E8000.cpp's calls (original name and file unknown)
+//	fn_005e89fd_layout.h: the cell layout of the map view.
+// Evidence:  calls (original name and file unknown)
 
 #ifndef fn_005e89fd_layout_h
 #define fn_005e89fd_layout_h 1
@@ -18,4 +18,4 @@ public:
 	int fn_005e8f29();
 };
 
-#endif // fn_005e89fd_layout_h
+#endif	// fn_005e89fd_layout_h

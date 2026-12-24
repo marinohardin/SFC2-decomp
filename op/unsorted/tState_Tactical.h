@@ -605,24 +605,7 @@ public:
 
 extern fn_004c5b95_Object *g_00919b44;
 
-// HYPOTHESIS: the mouse at 0x00898c24: slot 9 selects a cursor by name, slot 10 a race's cursor.
-class fn_00898c24_object
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9(const char *name);
-	virtual void vfunction10(int kind);
-};
-
-extern fn_00898c24_object *g_00898c24;
+#include "unsorted/fn_00898c24_object.h"
 
 // HYPOTHESIS: 0x004b4018 shows or hides an interface panel by name; 0x004a634c and 0x004a6670
 // take panel names too.

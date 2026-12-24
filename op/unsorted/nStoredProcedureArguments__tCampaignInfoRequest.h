@@ -1,9 +1,9 @@
 //	nStoredProcedureArguments__tCampaignInfoRequest.h
 //
 //	Names from the exe's RTTI: the request (vftable 0x007b1eec, constructors 0x0055febf and
-//	0x0055feed, destructor 0x0055ff41) and its response (vftable 0x007b2cc8, constructor
-//	0x00573cc3, destructor 0x00573e1c; the constructor is also expanded at 0x0057be8d,
-//	0x00588482, 0x005a6dd4, 0x005d1413 and 0x005d162d).
+//	0x0055feed, destructor 0x0055ff41) and its response (vftable 0x007b2cc8, destructor
+//	0x00573e1c; the constructor is expanded at 0x00573cc3, 0x0057be8d, 0x00588482,
+//	0x005a6dd4, 0x005d1413 and 0x005d162d).
 //
 #if !defined( nStoredProcedureArguments__tCampaignInfoRequest_h )
 #define nStoredProcedureArguments__tCampaignInfoRequest_h
@@ -28,8 +28,9 @@ namespace nStoredProcedureArguments
 		class tCampaignInfoResponse : public nSwitch::tResponse
 		{
 		public:
-			tCampaignInfoResponse();
-			virtual ~tCampaignInfoResponse();
+			// Expanded wherever a response is made. The destructor is the compiler's own:
+			// 0x00573cc3 stores no vftable where it destroys one.
+			tCampaignInfoResponse() : nSwitch::tResponse( 0 ) {}
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );

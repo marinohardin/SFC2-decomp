@@ -21,18 +21,18 @@ void fn_0060de93( char *aRecord );
 void *fn_0060df6e();
 C_0060e11e *fn_0060e11e();
 
-// HYPOTHESIS: the ten bytes 0x004309ad initializes, by the widths of its stores; 0x00432cea's
-// record holds one at +0xe0. The first member is the index of the session's script.
-struct fn_004309ad_Object
-{
-	short m_0;
-	char m_2;
-	char m_3;
-	char m_4;
-	short m_6;
-	char m_8;
-	char m_9;
-};
+#include "unsorted/fn_004309ad_Object.h"
+// The struct is in unsorted/fn_004309ad_Object.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00534fc1
 int tSetupScript::fn_00534fc1( const char *aName, bool aRefresh, int aKind )

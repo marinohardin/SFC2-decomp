@@ -6,13 +6,16 @@
 #include <windows.h>
 
 #include "Tiger/tpart.h"
+#include "Tiger/tsay.h"
 #include "Tiger/tbasicfile.h"
 #include "dmp3d/common/stream_basicfile.h"
 #include "unsorted/tMyApp.h"
 
 void fn_00435c0f();
-void fn_004014e1(int, const char *);
+void fn_004014e1( HWND window, const char *text );
 
+// HYPOTHESIS: differs only past the compared range: 0x0040c5d5 (xor al, al and the epilogue, 17
+// bytes), where the four handlers resume, is this function's tail but is listed as a function.
 // FUNCTION: STARFLEETOP 0x0040c3ba
 bool tMyApp::vfunction2()
 {
@@ -31,7 +34,7 @@ bool tMyApp::vfunction2()
 		fn_0069a9a0("Starfleet Command");
 		// HYPOTHESIS: fn_0069aa00 returns the window handle.
 		SetFocus((HWND)fn_0069aa00());
-		fn_004014e1(fn_0069aa00(), "");
+		fn_004014e1((HWND)fn_0069aa00(), "");
 		if (!m_4->vfunction21(this))
 		{
 #line 177
@@ -39,23 +42,32 @@ bool tMyApp::vfunction2()
 		}
 		return true;
 	}
-	// HYPOTHESIS: the four handlers (0x0040c4c2, 0x0040c4fc, 0x0040c520, 0x0040c56e) are
-	// reconstructed from the strings beside this function's; their bodies are not verified.
-	catch (tPart::tPartStartupException)
-	{
-		fn_0069aa00();
-	}
 	catch (tPart::tPartBindingException)
 	{
-		fn_0069aa00();
+		tDebugPart::mSendLineAlways("Tiger bind part exception was thrown\n", -1);
+		tDebugPart::mSendLineAlways("A needed part was probably not instantiated\n", -1);
+		vfunction3();
+	}
+	catch (tPart::tPartStartupException)
+	{
+		tDebugPart::mSendLineAlways("Tiger part startup exception was thrown\n", -1);
+		vfunction3();
 	}
 	catch (char *string)
 	{
-		fn_0069aa00();
+		tDebugPart::mSendLineAlways("Someone threw the following string: ", -1);
+		tDebugPart::mSendLineAlways(string, -1);
+		tDebugPart::mSendLineAlways("\n", -1);
+		vfunction3();
 	}
 	catch (tErrInfo error)
 	{
-		fn_0069aa00();
+		tDebugPart::mSendLineAlways(error.location, -1);
+		tDebugPart::mSendLineAlways("\n", -1);
+		tDebugPart::mSendLineAlways(error.message, -1);
+		tDebugPart::mSendLineAlways("\n", -1);
+		vfunction3();
 	}
-	return true;
+	return false;
 }
+#line 74 "shellApp.cpp"

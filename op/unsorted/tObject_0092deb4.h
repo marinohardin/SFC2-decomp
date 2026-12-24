@@ -23,7 +23,7 @@ public:
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
 	virtual const char *vfunction5();
-	virtual void vfunction6();
+	virtual void vfunction6(int a);	// HYPOTHESIS: argument type unknown; 0x00473e87 passes 5.
 	// HYPOTHESIS: 0x00423a6a goes on only when it is 0 or 1.
 	virtual int vfunction7();
 	// HYPOTHESIS: slots 8, 19, 21, 25 and 58 as 0x0045bed7 calls them and tSFCPlayer declares
@@ -44,13 +44,14 @@ public:
 	virtual void vfunction17();
 	virtual void vfunction18();
 	virtual char *vfunction19(int index);
-	virtual void vfunction20();
+	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
+	virtual void vfunction20(const tString &aText, int aIndex);
 	virtual tString *vfunction21(int index);
 	virtual void vfunction22();
 	virtual void vfunction23();
 	virtual void vfunction24();
 	virtual int vfunction25(int index);
-	virtual void vfunction26();
+	virtual void vfunction26(int n);	// HYPOTHESIS: 0x0047bdde passes a radio's value less one.
 	// HYPOTHESIS: returns an int that tPhaserXBank's 0x004e5958 tests for zero.
 	virtual int vfunction27();
 	virtual void vfunction28();
@@ -95,7 +96,8 @@ public:
 	virtual void vfunction63();
 	virtual void vfunction64();
 	virtual void vfunction65();
-	virtual void vfunction66();
+	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
+	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
 	virtual int vfunction67();
 	virtual void vfunction68();
@@ -143,6 +145,11 @@ public:
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
+	virtual void vfunction110();
+	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
+	virtual void vfunction112();
+	virtual void vfunction113();
+	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.

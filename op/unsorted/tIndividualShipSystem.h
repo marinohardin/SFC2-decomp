@@ -241,7 +241,8 @@ public:
     virtual int vfunction18();
     virtual void vfunction19();
     virtual void vfunction20();
-    virtual void vfunction21();
+    // HYPOTHESIS: slot 20 (offset 0x50); 0x0047b8f7 passes 0x1c, whose meaning is not known.
+    virtual void vfunction21(int a);
     virtual void vfunction22();
     virtual void vfunction23();
     virtual void vfunction24();

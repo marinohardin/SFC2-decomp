@@ -15,69 +15,31 @@ void fn_004d3609( fn_004d3609_record* arg1, long arg2, long arg3 );
 void fn_004d37d3( long arg1, long arg2 );
 void fn_007364c0( char* aDest, const char* aSource );
 void fn_007364d0( char* aDest, const char* aSource );
-// HYPOTHESIS: names indexed by the value c_tSchematicPanel_Field118's slot 3 returns; the last,
+// HYPOTHESIS: names indexed by the value tShadowShip's slot 3 returns; the last,
 // 43, is "UNKNOWN".
 extern char* g_0083d2a0[];
 
-// HYPOTHESIS: the object at tSchematicPanel +0x118, seen only through the slots 0x004a5e32 and
-// 0x004a6095 call; its class is not known. Slot n is vfunction(n+1).
-class c_tSchematicPanel_Field118
-{
-public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual long vfunction4();	// an index into g_0083d2a0
-	virtual long vfunction5();
-	virtual void vfunction6();
-	virtual char* vfunction7();	// an object with a fn_004d3609_record at +0x1c0
-	virtual void vfunction8();
-	virtual void vfunction9( tVarButtonGroup* group );
-	virtual void vfunction10( tVarButtonGroup* group );
-	virtual void vfunction11( tVarButtonGroup* group );
-	virtual void vfunction12();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void vfunction15();
-	virtual void vfunction16();
-	virtual void vfunction17();
-	virtual void vfunction18();
-	virtual void vfunction19();
-	virtual void vfunction20( long arg1 );
-};
+#include "unsorted/tSchematicPanel.h"
+#include "unsorted/tShadowBase.h"
 
-// HYPOTHESIS: only the members the functions below use are declared, and any base class is left
-// out; the member names are their offsets. Slot n of the vftable (0x007a0f3c) is vfunction(n+1).
-class tSchematicPanel
-{
-public:
-	virtual ~tSchematicPanel();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	// HYPOTHESIS: a member of this class, by its address and the members it uses.
-	void fn_004a6069( const char* text );
 
-	long m_04;
-	long m_08;
-	long m_0c;
-	long m_10;	// HYPOTHESIS: the parent the controls are made under
-	long m_14;
-	// HYPOTHESIS: control names, as fn_004d3340 takes one.
-	const char* m_psz18;
-	char m_1c[0x3c];
-	const char* m_psz58;
-	const char* m_psz5c;
-	char m_60[0x3c];
-	char m_9c[0x3c];
-	char m_d8[0x3c];
-	bool m_114;	// HYPOTHESIS: the schematic's controls are made
-	bool m_115;	// HYPOTHESIS: the control m_psz58 names is made
-	c_tSchematicPanel_Field118* m_118;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004a5e32
 void tSchematicPanel::vfunction4()
@@ -88,7 +50,7 @@ void tSchematicPanel::vfunction4()
 		fn_004d3232((long) m_psz58, (long) m_1c, m_10, 0, 0);
 		fn_004d3331(m_psz58);
 	}
-	if (m_118)
+	if (m_p118)
 	{
 		if (!m_114)
 		{
@@ -109,31 +71,31 @@ void tSchematicPanel::vfunction4()
 				if (radio)
 				{
 					radio->vfunction41(2);
-					m_118->vfunction20(0);
+					m_p118->vfunction20(0);
 				}
 			}
 			if (group)
 			{
-				m_118->vfunction9(group);
+				m_p118->vfunction9((long) group);
 				((tVisGroup*) group)->fn_0067d6a0(0);
-				((tVisGroup*) group)->vfunction41(m_14);
+				((tVisGroup*) group)->vfunction41((long) m_psz14);
 				fn_004d3ef7_object* object = fn_004d3232((long) m_d8, (long) m_1c, (long) parent, 0, 0);
 				group = dynamic_cast<tVarButtonGroup*>((tVisObject*) object);
-				m_118->vfunction10(group);
+				m_p118->vfunction10((long) group);
 				if (group)
 				{
 					((tVisGroup*) group)->fn_0067d6a0(0);
-					((tVisGroup*) group)->vfunction41(m_14);
+					((tVisGroup*) group)->vfunction41((long) m_psz14);
 				}
 			}
 			if (parent)
 			{
 				group = dynamic_cast<tVarButtonGroup*>((tVisObject*) parent);
-				m_118->vfunction11(group);
+				m_p118->vfunction11((long) group);
 				if (group)
 				{
 					((tVisGroup*) group)->fn_0067d6a0(0);
-					((tVisGroup*) group)->vfunction41(m_14);
+					((tVisGroup*) group)->vfunction41((long) m_psz14);
 				}
 				m_114 = true;
 			}
@@ -179,11 +141,11 @@ void tSchematicPanel::fn_004a6069( const char* text )
 // FUNCTION: STARFLEETOP 0x004a6095
 void tSchematicPanel::vfunction7()
 {
-	if (!m_118)
+	if (!m_p118)
 		return;
 	vfunction5();
 	m_0c = 1;
-	long index = m_118->vfunction4();
+	long index = m_p118->vfunction4();
 	if (index >= 0 && index < 44)
 	{
 		m_04 = index;
@@ -203,11 +165,11 @@ void tSchematicPanel::vfunction7()
 			clib::strcpy(m_60, "HORIZONTALS_");
 			clib::strcpy(m_9c, "HULL_");
 			clib::strcpy(m_d8, "WEAPONS_");
-			char* object = m_118->vfunction7();
+			char* object = (char*) m_p118->vfunction7();
 			if (object)
 			{
 				char name[52];
-				m_08 = m_118->vfunction5();
+				m_08 = m_p118->vfunction5();
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_60, (long) name);
 				fn_007364c0(m_60, name);
 				fn_004d3609((fn_004d3609_record*) (object + 0x1c0), (long) m_9c, (long) name);

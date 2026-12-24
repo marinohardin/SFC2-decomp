@@ -163,6 +163,7 @@ public:
 	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
+	void fn_00433f3e();	// 0x0046ed6a calls it with gNetControl in ecx and no arguments
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
 	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown
@@ -183,6 +184,8 @@ public:
 	tString &fn_0043457d();	// HYPOTHESIS: returns a string compared with ""
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
+	bool fn_00433e51();	// HYPOTHESIS: returns a flag (0x0047ba63 tests al)
+	bool fn_00433eb7();	// HYPOTHESIS: returns a flag (0x00473e87 tests al)
 	// HYPOTHESIS: (message, command, destination, time); 0x00413541 passes 0.0 as the time.
 	void mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, double aTime);
 	// HYPOTHESIS: (message, command, player, destination, time); sends to one player's entry

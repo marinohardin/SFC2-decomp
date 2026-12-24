@@ -14,6 +14,7 @@ class tBaseWeapon;
 class tMultiplePanel : public tArea6Panel
 {
 public:
+	tMultiplePanel();									// 0x0049367a
 	virtual void vfunction5( int *p );					// slot 4, 0x00493891
 	// 0x0048f67f: calls slot 7.
 	virtual void vfunction6();							// slot 5

@@ -9,6 +9,8 @@
 #include <string>
 #include <vector>
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_00571b81_vector.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tCurrentTime.h"
 
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,

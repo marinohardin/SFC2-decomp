@@ -10,7 +10,11 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tGameState.h"
-#include "unsorted/tState_Skirmish.h"
+#include "unsorted/fn_0046b6ac_Object.h"
+#include "unsorted/fn_004309ad_Object.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: six pairs of control names and two value names.
 extern const char *g_00849238[];
@@ -25,8 +29,30 @@ void fn_004d3306( long arg1 );
 // HYPOTHESIS: screen name and descriptor, as in tState_GameConnections.
 extern const char *g_0084920c;
 extern char g_00849270[];
+// Pointers to the state names "multiplayer" and "CustomizeMultiplayer".
+extern const char *g_00849210;
+extern const char *g_00849220;
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+// HYPOTHESIS: set by 0x00473e87 to have its next call run 0x00474222.
+extern bool g_0091083c;
+char fn_0046a713();
 // Reads a global flag, declared as a free function by tState_Tactical.
 bool fn_00434584();
+
+// MATCH-ONLY: 0x00434584 is claimed as a free function that takes nothing; vfunction2 (0x00473c8a)
+// calls it as a member of the network control object, whose address it loads.
+typedef bool (tNetControl::*tNetControlFlag)();
+inline tNetControlFlag NetControlFlag( bool (*function)() )
+{
+	union
+	{
+		bool (*function)();
+		tNetControlFlag member;
+	} flag;
+	flag.function = function;
+	return flag.member;
+}
 
 namespace tState_Namespace_IPandIPX
 {
@@ -37,12 +63,17 @@ class tState_IPandIPX : public tGameState
 {
 public:
 	virtual bool vfunction2();
+	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();
+	void fn_00474222();
+	// HYPOTHESIS: the parameter's type; 0x00473e87 passes 0 and 1.
+	void fn_00474887( bool arg );
+	void fn_00474e22();
 	void fn_00474baa( tString &line, const char *text, int start, int end, bool center );
 	void fn_00474cb0();
 	void fn_00474db0( char *name, long index );
 	tState_IPandIPX();
-	virtual ~tState_IPandIPX();
+	// No destructor is declared: 0x00474e79 stores no vftable, so the compiler generated it.
 	virtual void vfunction6( int param_1 );	// slot 5
 	virtual char *vfunction13();	// slot 12
 	virtual void vfunction15( c_0046aa10_message *param_1 );	// slot 14
@@ -64,13 +95,13 @@ public:
 	// HYPOTHESIS: a selectable list by the width call here and the selection in 0x00474887.
 	tListBox_Select		*field_0xc8;
 	const char *		field_0xcc;
-	fn_0046b650_Object	field_0x0d0;
-	char				fUnknown_011c[0xc];
+	fn_0046b6ac_Object	field_0x0d0;
 	int					field_0x128;
 	int					field_0x12c;
 	bool				field_0x130;
 	char				fUnknown_0131[3];
 	int					field_0x134;
+	fn_004309ad_Object	field_0x138;
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -95,11 +126,14 @@ bool tState_IPandIPX::vfunction2()
 	field_0x130 = true;
 	field_0xc0 = 500000;
 	field_0xc8 = (tListBox_Select *)fn_004d3446( 0x10004 );
-	field_0x50 = tString( "" );
+	{
+		tString text( "" );
+		field_0x50 = text;
+	}
 	field_0x90 = "";
 	field_0x134 = -1;
 	fn_004d3774( 0x1000d );
-	if (fn_00434584())
+	if ((gNetControl.*NetControlFlag( fn_00434584 ))())
 	{
 		fn_00474db0( "JoinStatus", 6 );
 		tString text( field_0x50.m18 );
@@ -124,6 +158,124 @@ bool tState_IPandIPX::vfunction4()
 	fn_004d3306( (long)"MapIcons" );
 	field_0xc8 = 0;
 	return true;
+}
+
+// The object at 0x008e1060 is the tEntityMgr; the byte cleared at +0x14 is its protected fHost, so
+// it is written through the table's view, as in 0x0047685b.
+// FUNCTION: STARFLEETOP 0x00473e87
+void tState_IPandIPX::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	if (g_0091083c)
+	{
+		fn_00474222();
+		g_0091083c = false;
+	}
+
+	double now = g_00c7c148;
+	if (field_0x0c == 0 || now > field_0x0c)
+	{
+		if ((gNetControl.*NetControlFlag( fn_00434584 ))())
+		{
+			if (gNetControl.fn_00433eb7())
+			{
+				((tEntityMgr &) gObject_008e1060).mSetPlayerNumber( gNetControl.fn_00431c79() );
+				gObject_008e1060.fField00[0x14] = 0;
+				int id = ((tEntityMgr &) gObject_008e1060).mGetNextPlayerID();
+				gObject_0092deb4->vfunction10( id, 0, 0 );
+				gObject_0092deb4->vfunction6( 5 );
+				fn_00469e0c( g_00849210 );
+				return;
+			}
+			tString text( field_0x50.m18 );
+			text += ".";
+			field_0x50 = text;
+		}
+		else
+			fn_00474887( false );
+		field_0x0c = (int)(now + field_0xc0);
+	}
+
+	while (fn_0046aa10( &msg ))
+	{
+		if (field_0xc4)
+		{
+			switch (msg.id)
+			{
+			case 0x1000e:
+				field_0xc4 = false;
+				gNetControl.fn_00431821();
+				fn_004d32c4( "CC_A3_ExitGame" );
+				fn_00469e0c( "Upsell" );
+				return;
+			case 0x1000f:
+				fn_004d32c4( "CC_A3_ExitGame" );
+				field_0xc4 = false;
+				break;
+			}
+		}
+		else
+		{
+			switch (msg.id)
+			{
+			case 0x10001:
+				if (!(gNetControl.*NetControlFlag( fn_00434584 ))())
+				{
+					static tObject_0040ce21 marker("almost ready");
+					fn_00469e0c( g_00849220 );
+					return;
+				}
+				break;
+			case 0x10002:
+				if (!(gNetControl.*NetControlFlag( fn_00434584 ))())
+				{
+					static tObject_0040ce21 marker("wait for me");
+					tString text( field_0x90 );
+					if (text.mStrLen() > 0)
+					{
+						if (!field_0xc5)
+						{
+							fn_00474db0( "JoinStatus", 8 );
+							return;
+						}
+						fn_00474db0( "JoinStatus", 0 );
+						g_0091083c = true;
+						field_0xc0 = 100000;
+						return;
+					}
+					return;
+				}
+				// falls through
+			case 0x202:
+				if (msg.m_04 == (int)field_0xc8)
+				{
+					field_0x134 = field_0xc8->vfunction71();
+					field_0xc8->vfunction70( field_0x134 );
+					field_0x130 = true;
+					fn_00474887( false );
+				}
+				break;
+			case 0x1000c:
+				if (!(gNetControl.*NetControlFlag( fn_00434584 ))())
+					fn_00474887( true );
+				break;
+			case 0x10000:
+				if (!(gNetControl.*NetControlFlag( fn_00434584 ))())
+					gNetControl.fn_00433c46();
+				fn_0046a713();
+				return;
+			case 0x102:
+				fn_004d31ed( "CC_A3_ExitGame", 0, 0, 640, 480 );
+				field_0xc4 = true;
+				break;
+			default:
+				tGameState::vfunction18( (int *)&msg );
+				break;
+			}
+		}
+	}
+	fn_00474e22();
 }
 
 // FUNCTION: STARFLEETOP 0x004741ef
@@ -198,3 +350,15 @@ void tState_IPandIPX::fn_00474db0( char *name, long index )
 
 // FUNCTION: STARFLEETOP 0x00474e59
 tState_Namespace_IPandIPX::tState_IPandIPX g_009106a8;
+
+// FUNCTION: STARFLEETOP 0x00474e79 ??1tState_IPandIPX@tState_Namespace_IPandIPX@@UAE@XZ
+
+namespace tState_Namespace_IPandIPX
+{
+
+// FUNCTION: STARFLEETOP 0x00474f0b
+tState_IPandIPX::tState_IPandIPX()
+{
+}
+
+}

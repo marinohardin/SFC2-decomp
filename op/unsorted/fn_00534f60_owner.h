@@ -13,4 +13,6 @@ public:
 	void fn_005352b7( int a, int b );
 };
 
+extern fn_00534f60_owner g_00c2f468;
+
 #endif	// fn_00534f60_owner_h

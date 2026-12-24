@@ -30,7 +30,6 @@ public:
 
 
 
-extern fn_00534f60_owner g_00c2f468;
 
 #include "unsorted/fn_005ee1f6_owner.h"
 

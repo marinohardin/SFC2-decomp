@@ -12,8 +12,10 @@
 #include "Common/Object.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tRelay.h"
+#include "unsorted/fn_005cf073_owner.h"
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
+class tMapCtlrS;
 
 // The objects the factories build; the classes are declared in unsorted/fn_005C1000.cpp.
 class tMemberCallback_tInitialize;
@@ -47,9 +49,11 @@ class tMemberCallback_fn_005c195f;
 
 // HYPOTHESIS: the member at tMapRelayS +0xdc. Its destructor is the empty body at 0x005d80e0,
 // which the linker shares among classes, so the class is not recovered; its size is what is left
-// of tMapRelayS.
-class fn_005c19a3_Object {
+// of tMapRelayS, whose constructor calls 0x005cf073 on it.
+// MATCH-ONLY: an inline constructor, so the call is made while the members are built.
+class fn_005c19a3_Object : public fn_005cf073_owner {
 public:
+	fn_005c19a3_Object() { fn_005cf073(); }
 	~fn_005c19a3_Object();
 
 	int32u	field_00;
@@ -99,8 +103,8 @@ public:
 	int32u	field_d0;
 	// +0xd4: the pointer every factory above passes to the object it builds; the destructor
 	// deletes it through slot 0 under the optex.
-	// HYPOTHESIS: a tObject. Only the virtual destructor in slot 0 is evidence.
-	tObject*	m_d4;
+	// The constructor builds it with 0x005b6f8a, tMapCtlrS's constructor.
+	tMapCtlrS*	m_d4;
 	// +0xd8: the destructor releases a tRefCount at +0xc of the pointee, where
 	// nSwitch::tAddress has it. HYPOTHESIS: the pointee is an address.
 	tSmartPtr<nSwitch::tAddress>	field_d8;

@@ -48,8 +48,8 @@ class tMyApp : public tApplication {
 public:
 	tMyApp();
 	virtual ~tMyApp();
-	bool vfunction2();
-	bool vfunction3();
+	virtual bool vfunction2();
+	virtual bool vfunction3();    // +0x08, called by the handlers of vfunction2
 	void vfunction5(char *aDest);
 	void vfunction6(char *aDest);
 	int vfunction7();
