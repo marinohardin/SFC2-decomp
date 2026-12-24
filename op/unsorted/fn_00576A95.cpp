@@ -12,6 +12,13 @@
 // The campaign-info filename; 0x00576c0e writes the file under the same name.
 extern std::string g_00c38758;
 
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); the function below calls it under that name.
+template<> inline std::vector< byte >::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
 // The SDK's inline functions of the buffer and its reader, expanded into the function below as
 // in the original.
 inline nDataStore::tBuffer::~tBuffer()
@@ -23,9 +30,8 @@ inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewF
 	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
 }
 
-// HYPOTHESIS: two differences remain. The original expands the stream's `vbase destructor'
-// (~basic_ifstream, then ~basic_ios) where VC6 calls it here (0x004021b8), and the buffer's
-// vector is destroyed through 0x00571a7a, which is claimed under another vector's name.
+// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
+// (~basic_ifstream, then ~basic_ios) where VC6 calls it here (0x004021b8).
 // FUNCTION: STARFLEETOP 0x00576ad6
 bool tSFCFileDatabaseMgr::fn_00576ad6( tCampaignInfo* campaignInfo, const std::string& path )
 {

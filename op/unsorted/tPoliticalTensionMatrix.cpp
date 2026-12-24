@@ -6,6 +6,9 @@
 #include "unsorted/fn_0053bc45_owner.h"
 #include "unsorted/fn_0053bc56_owner.h"
 #include "unsorted/fn_0053bf12_elem.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/tStoresState.h"
 
 // Defined in unsorted/fn_0053B000.cpp (0x0053bc67) and unsorted/fn_00427382.cpp (0x004277ae).
 template<> std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_elem >::erase( iterator first, iterator last );
@@ -13,6 +16,29 @@ template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPolit
 
 // HYPOTHESIS: the input operator of the matrix's vector of rows, as 0x0053c220 is of a row's.
 nDataStore::tInput& fn_0053c2b4( nDataStore::tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& value );
+
+namespace nDataStore
+{
+// Defined in unsorted/fn_00550000.cpp (0x005500fa).
+tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterInfo>& value );
+}
+
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); the SQL function calls it under that name.
+template<> inline std::vector< byte >::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
+// The SDK's inline destructors of the buffer and its writer, expanded into the SQL function below.
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
 
 // Inline in the SDK's DataStoreInput.cpp.
 inline nDataStore::tInput& nDataStore::tInput::operator>>( int8s& value )
@@ -114,4 +140,20 @@ void tPoliticalTensionMatrix::StreamIn( nDataStore::tInput& input )
 			fn_0053c2b4( input, field_0x48 ) >> field_0x58 >> field_0x5c;
 			break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0053b120
+void tPoliticalTensionMatrix::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
+{
+	nDataStore::tBuffer buffer;
+	nDataStore::tOutput output( &buffer );
+
+	tDatabaseObject::SQLFillInsertStream( SQL );
+
+	// MATCH-ONLY: the cast names the vector writer the original calls, which is claimed under
+	// another element's name (0x005500fa); it writes any 0x20-byte streamable.
+	output << (const std::vector< tStoresState::tFighterInfo >&)field_0x48;
+	fn_00573882()->fn_00573978( SQL, &buffer, 1 );
+
+	*SQL << ", " << field_0x58 * 100.0f << ", " << field_0x5c * 100.0f << ")";
 }

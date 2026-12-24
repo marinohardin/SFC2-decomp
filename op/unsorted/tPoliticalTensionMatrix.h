@@ -44,6 +44,8 @@ public:
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
+	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
+
 	// HYPOTHESIS: looks up the tension between two parties; false when there is none.
 	bool fn_0053b478( int32 param_1, int32 param_2, tPoliticalTensionVector::tPoliticalTension& tension );
 	// HYPOTHESIS: the text of a tension; the flag's meaning is not known.
