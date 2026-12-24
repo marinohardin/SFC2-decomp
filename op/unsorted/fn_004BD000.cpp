@@ -2,6 +2,23 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005d6a72_list.h"
 #include "unsorted/c_auto_ptr.h"
+#include "unsorted/fn_004bcfd3_class.h"
+#include "unsorted/tMessageDialog.h"
+#include "unsorted/tUnnamed_004bcfd3.h"
+
+// Defined in unsorted/fn_00520000.cpp and unsorted/fn_0046A000.cpp; declared here so that they stay
+// calls.
+template<> std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
+
+// HYPOTHESIS: the SDK's scoped lock, expanded inline in this unit.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
 // HYPOTHESIS: a class derived from that list that owns a lock at +0xc.
 class fn_004bd1ee_object : public fn_005d6a72_list
@@ -9,6 +26,49 @@ class fn_004bd1ee_object : public fn_005d6a72_list
 public:
 	tOptex m0c;
 };
+
+// MATCH-ONLY: empty body; the bytes are only the implicit member construction.
+// FUNCTION: STARFLEETOP 0x004bd03d
+fn_004bcfd3_class::fn_004bcfd3_class()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004bd088
+void tUnnamed_004bcfd3::fn_004bd088()
+{
+	// The class of 0x004bcfd3's object under the name 0x0046a46a calls it by.
+	fn_004bcfd3_class* self = (fn_004bcfd3_class*)this;
+	tOptex::tGuard guard( &self->m0c );
+	if( !self->m00.empty() )
+	{
+		for( std::list<int>::iterator it = self->m00.begin(); it != self->m00.end(); ++it )
+		{
+			((tMessageDialog*)*it)->vfunction1();
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bd0e5
+void fn_004bcfd3_class::fn_004bd0e5( tMessageDialog* param_1 )
+{
+	tOptex::tGuard guard( &m0c );
+	m00.insert( m00.end(), (const int&)param_1 );
+	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x004bd135
+void fn_004bcfd3_class::fn_004bd135( tMessageDialog* param_1 )
+{
+	m0c.Enter();
+	for( std::list<int>::iterator it = m00.begin(); it != m00.end(); )
+	{
+		if( *it == (int)param_1 )
+			it = m00.erase( it );
+		else
+			++it;
+	}
+	m0c.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x004bd187
 template<>

@@ -207,13 +207,13 @@ class fn_004cb4f8_result
 public:
 	virtual ~fn_004cb4f8_result();
 };
-
+#include "unsorted/fn_004bf6b9_owner.h"
 class tString;
 
 class fn_004cb4a7_target
 {
 public:
-	void fn_004bf6b9(const char* text, tString& s);
+	void fn_004bf6b9(const char* text, tString& s) { ((fn_004bf6b9_owner*)this)->fn_004bf6b9((long)text, (long)&s); }
 	void fn_004cb4a7(int dst, const char* text);
 	fn_004cb4f8_result* fn_004cb4f8(const char* text);
 	void fn_004cb56f(int a, const char* text, int b);
