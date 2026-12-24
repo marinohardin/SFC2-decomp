@@ -90,6 +90,7 @@ void fn_0057e4e5_user( std::vector< tServCharacter >* characters, const tServCha
 {
 	std::vector< tServCharacter >::iterator (std::vector< tServCharacter >::*add)( std::vector< tServCharacter >::iterator, const tServCharacter& ) = &std::vector< tServCharacter >::insert;
 	(characters->*add)( characters->begin(), character );
+}
 
 // HYPOTHESIS: the out-of-line element copy construction 0x005501ee (the library's _Construct); the
 // element type its other caller uses is declared in unsorted/fn_00550000.cpp.

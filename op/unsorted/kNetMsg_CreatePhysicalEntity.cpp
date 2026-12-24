@@ -8,6 +8,7 @@
 #include "unsorted/kNetMsg_CreatePhysicalEntity.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tMissionMap.h"
 #include "unsorted/tNetControl.h"
 
 // HYPOTHESIS: the position of the new entity; the parameter's type is unknown. The callee pops
@@ -47,9 +48,8 @@ void __stdcall fn_0060eee6(int param_1)
 	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
 	msg.field_0x8 = 19;
 	msg.field_0xc = position;
-#include "unsorted/tEntityMgr.h"
-#include "unsorted/tMissionMap.h"
-#include "unsorted/tNetControl.h"
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
 
 extern tEntityMgr g_008e1060;
 
