@@ -2,6 +2,7 @@
 #include <new>
 #include <vector>
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/fn_004d216d_iter.h"
 #include "unsorted/tListIterator_004cf9b3.h"
 #include "unsorted/tObject_0092deb4.h"
 
@@ -28,8 +29,15 @@ struct fn_004d1fcf_owner {
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		fn_004d1fcf_node* mPtr;
 	};
+	struct result
+	{
+		result( const iterator& i, bool b ) : first( i ), second( b ) {}
+		iterator first;
+		bool second;
+	};
 	void fn_004d1b97();
 	iterator fn_004d1c60( iterator first, iterator last );
+	result fn_004d1cd4( void* const& v );
 	iterator fn_004d1d6f( iterator it );
 	iterator fn_004d1fff( fn_004d1fcf_node* x, fn_004d1fcf_node* y, void* const& v );
 	// The left and the right rotation; the code is shared with other trees.
@@ -108,6 +116,34 @@ fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1c60( iterator first, iter
 		}
 	}
 	return first;
+}
+
+// HYPOTHESIS: the library's unique-key tree insert, as 0x005fb3df, for a 4-byte value; +0xc is its
+// multi flag, 0x004d216d the iterator's decrement and 0x004d1fff the insert step.
+// FUNCTION: STARFLEETOP 0x004d1cd4
+fn_004d1fcf_owner::result fn_004d1fcf_owner::fn_004d1cd4( void* const& v )
+{
+	fn_004d1fcf_node* x = m04->parent;
+	fn_004d1fcf_node* y = m04;
+	bool less = true;
+	while( x != m08 )
+	{
+		y = x;
+		less = v < x->value;
+		x = less ? x->left : x->right;
+	}
+	if( m0c )
+		return result( fn_004d1fff( x, y, v ), true );
+	iterator p = iterator( y );
+	if( !less )
+		;
+	else if( p.mPtr == m04->left )
+		return result( fn_004d1fff( x, y, v ), true );
+	else
+		( (fn_004d216d_iter*)&p )->fn_004d216d();
+	if( p.mPtr->value < v )
+		return result( fn_004d1fff( x, y, v ), true );
+	return result( p, false );
 }
 
 // HYPOTHESIS: the library's single-element tree erase, as 0x0055820c, for a 4-byte value.

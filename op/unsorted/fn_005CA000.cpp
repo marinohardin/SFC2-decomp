@@ -59,6 +59,8 @@ typedef std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less> fn_00
 struct fn_005ca6ed_map : public fn_005ca6ed_index {
 	fn_005717f7_vector& fn_005ca6ed(const long& key);
 };
+// Its insert is specialized below (0x005ca812); declared here, before its first use.
+template<> std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::_Pairib std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::insert( const value_type& _V );
 
 // FUNCTION: STARFLEETOP 0x005ca6ed
 fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
@@ -90,6 +92,7 @@ public:
 	public:
 		iterator(fn_005ca79e_node* n) : m_node(n) {}
 		void fn_0052aad3();
+		void fn_0042dcfb();
 		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
 		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
 		fn_005ca79e_node* m_node;
@@ -141,6 +144,39 @@ fn_005ca79e_tree::iterator fn_005ca79e_tree::fn_005ca79e(iterator first, iterato
 		m_head->right = m_head;
 		return begin();
 	}
+}
+
+// The game's out-of-line copy of the library's tree insert, for the map of 0x005ca6ed.
+// HYPOTHESIS: the key is compared unsigned, so the original's key type is an unsigned one; 0x0042dcfb is
+// the iterator's decrement and 0x005cab50 the insert step, both on the reduced tree above.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the nil node and _Multi
+// are read from the object (+0x8, +0xc), where the original's library kept them.
+// FUNCTION: STARFLEETOP 0x005ca812
+template<> std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::_Pairib std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::insert( const value_type& _V )
+{
+	fn_005ca79e_tree* tree = (fn_005ca79e_tree*)this;
+	const unsigned long& v = (const unsigned long&)_V;
+	fn_005ca79e_node* x = tree->m_head->parent;
+	fn_005ca79e_node* y = tree->m_head;
+	bool less = true;
+	while ( x != tree->m_nil )
+	{
+		y = x;
+		less = v < x->key;
+		x = less ? x->left : x->right;
+	}
+	if ( tree->m_0c[0] )
+		return ( _Pairib( iterator( (_Nodeptr)tree->fn_005cab50( x, y, v ).m_node ), true ) );
+	fn_005ca79e_tree::iterator p = fn_005ca79e_tree::iterator( y );
+	if ( !less )
+		;
+	else if ( p.m_node == tree->m_head->left )
+		return ( _Pairib( iterator( (_Nodeptr)tree->fn_005cab50( x, y, v ).m_node ), true ) );
+	else
+		p.fn_0042dcfb();
+	if ( p.m_node->key < v )
+		return ( _Pairib( iterator( (_Nodeptr)tree->fn_005cab50( x, y, v ).m_node ), true ) );
+	return ( _Pairib( iterator( (_Nodeptr)p.m_node ), false ) );
 }
 
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);

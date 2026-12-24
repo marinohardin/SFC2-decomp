@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "unsorted/fn_004793d2_owner.h"
+#include "unsorted/fn_0052e000_tree.h"
 
 extern char* g_0083d2a0[];
 
@@ -184,6 +186,7 @@ public:
 class fn_0052db55_result
 {
 public:
+	fn_0052db55_result(const fn_0052e144_Iterator & i, bool b) : m_0((fn_0052db55_node *)i.ptr), m_4(b) {}
 	fn_0052db55_node *	m_0;
 	bool	m_4;
 };
@@ -193,6 +196,11 @@ class fn_0052db55_owner
 public:
 	int * fn_0052db55(int * a1);
 	fn_0052db55_result fn_0052dcde(const fn_0052db55_value &);
+
+	char	pad00[0x4];
+	fn_0052e144_Node *	m_4;
+	fn_0052e144_Node *	m_8;
+	bool	m_c;
 };
 
 // FUNCTION: STARFLEETOP 0x0052db55
@@ -301,6 +309,35 @@ fn_0052db7e_owner::iterator fn_0052db7e_owner::fn_0052dc29(iterator first, itera
 		m_4->right = m_4;
 		return iterator(m_4->left);
 	}
+}
+
+// HYPOTHESIS: the library's unique-key tree insert, as 0x005fb3df, for an 8-byte value with an
+// unsigned key; +0xc is its multi flag, 0x004793d2 the iterator's decrement and 0x0052e000 the
+// insert step, declared on that function's own reduced tree and value.
+// FUNCTION: STARFLEETOP 0x0052dcde
+fn_0052db55_result fn_0052db55_owner::fn_0052dcde(const fn_0052db55_value & a1)
+{
+	const fn_0052e000_value & v = (const fn_0052e000_value &)a1;
+	fn_0052e144_Node * x = m_4->parent;
+	fn_0052e144_Node * y = m_4;
+	bool less = true;
+	while (x != m_8) {
+		y = x;
+		less = v.key < x->value.key;
+		x = less ? x->left : x->right;
+	}
+	if (m_c)
+		return fn_0052db55_result(((fn_0052e000_tree *)this)->fn_0052e000(x, y, v), true);
+	fn_0052e144_Iterator p = fn_0052e144_Iterator(y);
+	if (!less)
+		;
+	else if (p.ptr == m_4->left)
+		return fn_0052db55_result(((fn_0052e000_tree *)this)->fn_0052e000(x, y, v), true);
+	else
+		((fn_004793d2_owner *)&p)->fn_004793d2();
+	if (p.ptr->value.key < v.key)
+		return fn_0052db55_result(((fn_0052e000_tree *)this)->fn_0052e000(x, y, v), true);
+	return fn_0052db55_result(p, false);
 }
 
 // HYPOTHESIS: the _Erase of the same tree; +0x08 is its nil node.
