@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_NatExplosion has no header yet; this reduced declaration only gives the factory below
-// the size 0x30 and the constructor at 0x004fed50.
-class tFx_NatExplosion
-{
-public:
-	tFx_NatExplosion();
+#include "unsorted/tFx_NatExplosion.h"
+// The class is in unsorted/tFx_NatExplosion.h; empty lines keep the line numbers.
 
-	char	pad00[0x30];
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: a factory that builds the effect and, once, a report object.
 // FUNCTION: STARFLEETOP 0x004feff3

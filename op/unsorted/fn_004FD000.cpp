@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_Mauler has no header yet; this reduced declaration only gives the factory below
-// the size 0x3c and the constructor at 0x004fcc33.
-class tFx_Mauler
-{
-public:
-	tFx_Mauler();
+#include "unsorted/tFx_Mauler.h"
+// The class is in unsorted/tFx_Mauler.h; empty lines keep the line numbers.
 
-	char	pad00[0x3c];
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: a factory that builds the effect and, once, a report object.
 // FUNCTION: STARFLEETOP 0x004fd339
