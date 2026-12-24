@@ -42,6 +42,34 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+// MATCH-ONLY: the SDK's inline destructor, as in unsorted/tDistanceToEmpireBase.cpp; with its body
+// in view and throw() the compiler sets no unwind state before calling it from ~tShipYard.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
 // HYPOTHESIS: the member names; the optex at +0x04 and the values at +0x18 and +0x1c are laid out
 // as fn_0058fef2_owner's, whose readers 0x0058fd8f calls on another tShipYard.
 class tShipYard
@@ -102,4 +130,11 @@ tShipYard& tShipYard::fn_0058fd8f( const tShipYard& other )
 	}
 
 	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0058fded
+tShipYard::~tShipYard()
+{
+	m_04.Enter();
+	m_04.Leave();
 }

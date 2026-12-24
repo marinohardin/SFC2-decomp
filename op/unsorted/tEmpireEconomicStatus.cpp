@@ -7,6 +7,32 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tEmpireEconomicStatus.h"
+#include "unsorted/tDistanceToEmpireBase.h"
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. 0x005b676a sets no unwind state before
+// the guard's release, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
 
 // The SDK's inline guard destructor, as in unsorted/tDistanceToEmpireBase.cpp.
 inline tOptex::tGuard::~tGuard()
@@ -28,6 +54,23 @@ tEmpireEconomicStatus::~tEmpireEconomicStatus()
 	optex->Enter();
 	optex->Leave();
 	optex->~tOptex();
+}
+
+// HYPOTHESIS: an assignment; the two longs are read by tDistanceToEmpireBase's locked readers,
+// whose bodies the linker may have folded with this class's.
+// FUNCTION: STARFLEETOP 0x005b676a
+tEmpireEconomicStatus& tEmpireEconomicStatus::fn_005b676a( const tEmpireEconomicStatus& other )
+{
+	tOptex::tGuard guard( (tOptex*)&field_0c[0x0c] );
+
+	if( this != &other )
+	{
+		*(long*)&field_0c[0] = ((tDistanceToEmpireBase*)&other)->fn_005b649e();
+		*(long*)&field_0c[4] = ((tDistanceToEmpireBase*)&other)->fn_005b64dc();
+		*(float*)&field_0c[8] = ((tEmpireEconomicStatus*)&other)->fn_005b681f();
+	}
+
+	return *this;
 }
 
 // HYPOTHESIS: a locked read of the third float.

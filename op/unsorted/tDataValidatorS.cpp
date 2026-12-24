@@ -45,6 +45,14 @@ inline tOptex::tGuard::~tGuard()
 
 
 
+// FUNCTION: STARFLEETOP 0x005a28ad
+tDataValidatorS::tDataValidatorS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	field_d8.fn_005a37c3();
+}
+
 // FUNCTION: STARFLEETOP 0x005a292c
 // FUNCTION: STARFLEETOP 0x005a2948
 tDataValidatorS::~tDataValidatorS()

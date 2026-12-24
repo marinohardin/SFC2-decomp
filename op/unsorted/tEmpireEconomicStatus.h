@@ -15,6 +15,7 @@
 class tEmpireEconomicStatus : public nDataStore::tStreamable
 {
 public:
+	tEmpireEconomicStatus();				// STARFLEETOP 0x005b65f8
 	virtual ~tEmpireEconomicStatus();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
@@ -22,6 +23,8 @@ public:
 	float fn_005b681f();
 	// HYPOTHESIS: reads three floats under the lock at +0x18; a stream-in by its body.
 	void fn_005b68a4( nDataStore::tInput& input );
+	// HYPOTHESIS: 0x005b676a; returns this, as an assignment does.
+	tEmpireEconomicStatus& fn_005b676a( const tEmpireEconomicStatus& other );
 	int8u field_0c[0x20];
 };
 

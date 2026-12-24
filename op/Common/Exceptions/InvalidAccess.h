@@ -16,6 +16,9 @@ namespace nException
 	{
 	public:
 		tInvalidAccess( const char* pDescription, const char* pFile, int32 lineNumber );
+		// MATCH-ONLY: the compiler's implicit copy constructor, written out so that it can carry
+		// its address.
+		tInvalidAccess( const tInvalidAccess& other );
 
 		// HYPOTHESIS: one extra member; the object is 4 bytes larger than tBaseException
 		const char* fObject;
