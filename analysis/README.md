@@ -118,7 +118,7 @@ RTTI, globals and string literals, taken from the same relocation evidence.
 ### Rows withheld from the committed 2.5.5.2 evidence
 
 The two files the harness reads as evidence (`StarFleetOP_2552_sdklib_fuzzy.tsv` and `_fuzzy_data.tsv`)
-are the script's output minus the 9 rows (8 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
+are the script's output minus the 12 rows (11 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
 (columns `file` = `fuzzy` or `data`, `address`, `name`, `tier`, `score`, `reason`, `claimed_functions`).
 - `reason` = `claim` (8 rows): the claimed source in `op/` still refers to that address by a
   placeholder symbol or another name, and a row there fails the claim's relocation check, which would
@@ -133,8 +133,17 @@ are the script's output minus the 9 rows (8 and 1) listed in `StarFleetOP_2552_s
     constructor and `tDDSurface::mSetDDSurface` (for 0x6a8930), and `tD3DViewMgr::tD3DBatch::mRealFlush`
     (for 0x69e490): those claims reach them through stand-in classes, because `tD3DViewMgr` and
     `tGLPixFmt` are declared only inside their own units; they need a shared header first.
-- `reason` = `wrong-placement` (1 row): `twDLLMgrBase::mDone` at 0x6b5c80, a fuzzy placement
-  (score 0.708) that libmatch's exact match at 0x6b5ca0 contradicts.
+- `reason` = `wrong-placement` (4 rows), where the executable's own bytes contradict the name:
+  - `twDLLMgrBase::mDone` at 0x6b5c80, a fuzzy placement (score 0.708) that libmatch's exact match
+    at 0x6b5ca0 contradicts.
+  - `tFile::gSetFileCallback` at 0x67d030, a three-instruction setter that any global fits. It sets
+    0xc692d4, which only `tObjBase`'s slot 8 (0x67d040) reads, to copy it into a field of another
+    object; its one caller (0x4ab26d) passes a number from the table at 0x7a12ec.
+  - `_Copy` of the `map<char, std::string>` tree at 0x679310, a masked match. It allocates 0x3c-byte
+    nodes with the colour at +0x38, so the value is 0x2c bytes; that map's value is 0x14.
+  - `std::string`'s default constructor closure at 0x52132e. The body sets three members to zero; the
+    closure the executable uses for arrays of strings (0x451ea2, among others) is 0x401fe6, which
+    calls `_Tidy`. The two vector names at 0x52132e stay: that body fits any vector.
 
 After a rerun of the commands above, drop the rows of that file (match `file`, `address` and `name`;
 for `claim` rows every row at the address) from the two outputs before committing them. The table
