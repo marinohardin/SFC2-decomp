@@ -24,14 +24,14 @@ fn_0074d8ad_Object g_00c7fdb8;
 #include <utility>
 #include "Common/SmartPtr.h"
 
-// HYPOTHESIS: only what the pair's symbol and its destructor need.
-class tLanguageTag
-{
-public:
-    enum eType { eType_0 };
-    void AddRef();
-    void Release();
-};
+#include "unsorted/tLanguageTag.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
 struct fn_00721760_Node

@@ -58,6 +58,17 @@ fn_0060810e_entry* fn_00602749()
 	return &g_0087ae10;
 }
 
+// HYPOTHESIS: the int answered under the same lock; its name is not known.
+extern int g_0087ae18;
+
+// FUNCTION: STARFLEETOP 0x00602764
+int fn_00602764()
+{
+	tOptex::tGuard guard( &g_00c3a138 );
+
+	return g_0087ae18;
+}
+
 // HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock,
 // as 0x005f22f2 does; likely the panel itself, which is not declared that far.
 class fn_00602784_owner {

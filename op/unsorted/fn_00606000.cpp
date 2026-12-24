@@ -4,6 +4,22 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/tObject_00479331.h"
+
+// HYPOTHESIS: a map's operator[] for two 4-byte types, as 0x0060a88f; the owner is not known.
+class fn_0060603f_object
+{
+public:
+	int* fn_0060603f(const unsigned long& key);
+};
+
+// FUNCTION: STARFLEETOP 0x0060603f
+int* fn_0060603f_object::fn_0060603f(const unsigned long& key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)&key, long()));
+	return (int*)&(*r.first).second;
+}
 
 // HYPOTHESIS: a pointer at +0 and a tOptex at +4, as the class of 0x005ea887; neither it nor the
 // pointee is named. The pointee's cleanup is fn_006060eb (ecx only), so it is called by that name.

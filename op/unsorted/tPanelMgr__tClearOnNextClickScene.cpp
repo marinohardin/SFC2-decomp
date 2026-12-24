@@ -48,6 +48,17 @@ c_tPanelMgr_1b4::~c_tPanelMgr_1b4()
 	*(void**)&m_00[8] = 0;
 }
 
+#include "unsorted/tObject_00479331.h"
+
+// HYPOTHESIS: the index operator of the container, the same shape as 0x0060a88f.
+// FUNCTION: STARFLEETOP 0x0060a8f0
+void *&fn_0060a8f0_container::fn_0060a8f0(const int &key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)&key, long()));
+	return *(void**)&(*r.first).second;
+}
+
 // The game's out-of-line copy of the library's tree destructor for the second tree; 0x0060aaa1 is its range erase.
 // HYPOTHESIS: the tree's type is not known; a map of int to unsigned long stands in, as for 0x0060aaa1.
 // FUNCTION: STARFLEETOP 0x0060a919
@@ -58,6 +69,15 @@ template<> std::_Tree<int, std::pair<const int, unsigned long>, std::map<int, un
 	_Head = 0, _Size = 0;
 	_Freenode( _Nil );
 	_Nil = 0;
+}
+
+// HYPOTHESIS: the index operator of the container, the same shape as 0x0060a88f.
+// FUNCTION: STARFLEETOP 0x0060a951
+void *&fn_0060a951_container::fn_0060a951(const int &key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)&key, long()));
+	return *(void**)&(*r.first).second;
 }
 
 // The game's out-of-line copy of the library's tree destructor for the third tree; 0x0060ab29 is its range erase.

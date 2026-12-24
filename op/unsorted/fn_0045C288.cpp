@@ -19,21 +19,31 @@ public:
 	struct node
 	{
 		node*	next;
+		node*	parent;
+		node*	right;
 	};
 
 	struct iterator
 	{
 		// HYPOTHESIS: a declared constructor, so the value returns through a hidden pointer.
 		iterator(node* q) : p(q) {}
+		void fn_0052e144();
+		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
+		bool operator!=(const iterator& other) const { return p != other.p; }
 
 		node*	p;
 	};
 
 	iterator fn_0045cb86(iterator first, iterator last);
 	void fn_0045cbfa();
+	iterator fn_0060ac82(iterator where);
+	void fn_0045cc74(node* root);
 
 	char	pad00[0x4];
 	node*	m_4;
+	node*	m_8;
+	char	pad0c[0x4];
+	int		m_10;
 };
 
 // HYPOTHESIS: an assignment operator; the word at +0 is not copied.
@@ -166,6 +176,23 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 int fn_0045cb75_owner::fn_0045cb75(int a1)
 {
 	return fn_0045cca4(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the library's tree range erase; 0x0045cc74 erases a subtree and 0x0060ac82 one
+// element. m_8 is the nil node and m_10 the size.
+// FUNCTION: STARFLEETOP 0x0045cb86
+fn_0045cbfa_list::iterator fn_0045cbfa_list::fn_0045cb86(iterator first, iterator last)
+{
+	if (m_10 == 0 || first != iterator(m_4->next) || last != iterator(m_4))
+	{
+		while (first != last)
+			fn_0060ac82(first++);
+		return first;
+	}
+	fn_0045cc74(m_4->parent);
+	m_4->parent = m_8, m_10 = 0;
+	m_4->next = m_4, m_4->right = m_4;
+	return iterator(m_4->next);
 }
 
 // FUNCTION: STARFLEETOP 0x0045cbfa

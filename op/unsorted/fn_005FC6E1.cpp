@@ -28,6 +28,17 @@ fn_0060810e_entry* fn_005fc781()
 	return &g_00879390;
 }
 
+// HYPOTHESIS: the int answered under the same lock; its name is not known.
+extern int g_00879398;
+
+// FUNCTION: STARFLEETOP 0x005fc79c
+int fn_005fc79c()
+{
+	tOptex::tGuard guard( &g_00c39a10 );
+
+	return g_00879398;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005fc7bc_owner
 {

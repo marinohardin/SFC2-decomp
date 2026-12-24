@@ -4,6 +4,12 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/Thread.h"
+#include "Switch/SwitchDirectory.h"
+#include "Common/SmartPtr.h"
+#include "unsorted/tLanguageTag.h"
+#include <string>
+#include <utility>
 
 // MATCH-ONLY: declares operator delete as not throwing, which the destructors below rely on.
 #include <new>
@@ -105,6 +111,66 @@ fn_007221c0_owner::~fn_007221c0_owner()
 		f14 = 0;
 	}
 	fOptex.Leave();
+}
+
+// HYPOTHESIS: only what the deleting destructor needs; the destructor (0x007224e0) is declared
+// without virtual so that the call here is direct.
+template< class tType >
+class tDelayedResult
+{
+public:
+	~tDelayedResult();
+	tDelayedResult* scalar_deleting_destructor( unsigned char flags );
+};
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x007224c0
+template<>
+tDelayedResult<std::string>* tDelayedResult<std::string>::scalar_deleting_destructor( unsigned char flags )
+{
+	this->~tDelayedResult();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// MATCH-ONLY: serves the two tInterlockedScalar deleting destructors; each explicit
+// specialization gives the claim a destructor definition in this unit, as for 0x005d8ec8.
+// FUNCTION: STARFLEETOP 0x00722560
+template<>
+tInterlockedScalar< unsigned long >::~tInterlockedScalar()
+{
+}
+
+// MATCH-ONLY: the explicit instantiation makes this unit emit the deleting destructor.
+template class tInterlockedScalar< unsigned long >;
+
+// MATCH-ONLY: as above, for the eShutdownMode instance.
+// FUNCTION: STARFLEETOP 0x00722580
+template<>
+tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
+{
+}
+
+// MATCH-ONLY: the explicit instantiation makes this unit emit the deleting destructor.
+template class tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >;
+
+// HYPOTHESIS: a class whose destructor is the language tag pair's; it is not known.
+class fn_007225a0_object
+{
+public:
+	fn_007225a0_object* fn_007225a0( unsigned char flags );
+};
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x007225a0
+fn_007225a0_object* fn_007225a0_object::fn_007225a0( unsigned char flags )
+{
+	typedef std::pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> > tPair;
+	((tPair*)this)->~pair();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

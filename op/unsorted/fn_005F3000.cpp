@@ -87,11 +87,16 @@ public:
 	{
 	public:
 		iterator(fn_005f3c4f_node* n) : m_node(n) {}
+		void fn_0052aad3();
+		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
+		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
 		fn_005f3c4f_node* m_node;
 	};
 
 	iterator fn_005f3d32(iterator first, iterator last);
 	void fn_005f3c4f();
+	iterator fn_005f3ea0(iterator where);
+	void fn_005f410b(fn_005f3c4f_node* root);
 
 	char m_00[4];
 	fn_005f3c4f_node* m_head;
@@ -121,6 +126,23 @@ void fn_005f3c4f_tree::fn_005f3c4f()
 	m_head = 0, m_size = 0;
 	::operator delete(m_nil);
 	m_nil = 0;
+}
+
+// HYPOTHESIS: the library's tree range erase; 0x005f410b erases a subtree and 0x005f3ea0 one
+// element.
+// FUNCTION: STARFLEETOP 0x005f3d32
+fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterator last)
+{
+	if (m_size == 0 || first != iterator(m_head->left) || last != iterator(m_head))
+	{
+		while (first != last)
+			fn_005f3ea0(first++);
+		return first;
+	}
+	fn_005f410b(m_head->parent);
+	m_head->parent = m_nil, m_size = 0;
+	m_head->left = m_head, m_head->right = m_head;
+	return iterator(m_head->left);
 }
 
 // HYPOTHESIS: the tree's single-element insert, as 0x005c72c4, for a database ID key.
