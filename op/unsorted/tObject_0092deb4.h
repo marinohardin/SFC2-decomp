@@ -5,6 +5,7 @@
 #define tObject_0092deb4_h 1
 
 class tString;
+class tShipSystemMask;
 class fn_0042a480_object;
 template< typename tnPtrType, typename tnPtrGuard > class tAccessPointer;
 template< typename tPtrType > class tSingleAccessWrapper;
@@ -47,7 +48,7 @@ public:
 	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
 	virtual void vfunction20(const tString &aText, int aIndex);
 	virtual tString *vfunction21(int index);
-	virtual void vfunction22();
+	virtual void vfunction22(int aValue, int aIndex);	// HYPOTHESIS: 0x004807e7 passes six values, each with its index.
 	virtual int vfunction23(int index); // HYPOTHESIS: 0x00484e77 passes an owned ship's index and adds the result to a total cost.
 	virtual void vfunction24();
 	virtual int vfunction25(int index);
@@ -118,7 +119,7 @@ public:
 	virtual int vfunction81(int a, const char *name);
 	virtual void vfunction82(int aValue, int aIndex);
 	virtual void vfunction83();
-	virtual void vfunction84();
+	virtual void vfunction84(const tShipSystemMask *aMask, int aIndex);	// HYPOTHESIS: 0x004807e7 passes a mask and a ship's index.
 	virtual void vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();

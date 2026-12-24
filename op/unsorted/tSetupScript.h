@@ -16,6 +16,8 @@ public:
 	char m_0[0x1528];
 };
 
+class tString;
+
 class tSetupScript
 {
 public:
@@ -32,6 +34,11 @@ public:
 	// zeroes and the return types are not known.
 	void fn_0053533e( const char *aName, int aIndex, int a3, int a4, unsigned long aID );
 	void fn_0053535f( int a1, const char *aName, int aIndex, int a4, int a5, unsigned long aID );
+
+	// HYPOTHESIS: two members 0x00480677 calls with a team's index and one or two of its values, the
+	// first with a name too. The return types are not known.
+	void fn_005352d5( tString aName, int aIndex, int a3 );
+	void fn_005353e7( int aIndex, int a2, int a3 );
 
 	fn_0052b2d1_Member m_4;
 	fn_0052b2d1_Member m_152c;

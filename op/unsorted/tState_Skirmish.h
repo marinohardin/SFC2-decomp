@@ -87,6 +87,8 @@ public:
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
 	void fn_004804c5( tPlayingTeamInfo *team, int index );
 	void fn_00480677( class C_0060e11e *param_1 );
+	// HYPOTHESIS: a method of this class: it uses field_0x1154 and calls 0x00480abf on the object.
+	void fn_004807e7( int team );
 	// HYPOTHESIS: a method of this class, by its place between 0x00480677 and 0x00480ba3; the body
 	// does not use the object.
 	void fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 );
@@ -124,7 +126,9 @@ public:
 	fn_0046b650_Object	field_0x1228;
 	char			fUnknown_1274[0x28];
 	unsigned char	field_0x129c;
-	char			fUnknown_129d[0xf];
+	char			fUnknown_129d[0xb];
+	// HYPOTHESIS: the team index 0x004807e7 is given.
+	int				field_0x12a8;
 	// HYPOTHESIS: the object that builds ships and holds the clock (0x004804c5).
 	fn_0058b4b8_owner *	field_0x12ac;
 };
