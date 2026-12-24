@@ -24,6 +24,7 @@ void fn_0040d327(tMinMaxFloat* value, int param_1, int param_3);
 void fn_0040d44d(const char* name, tMinMaxFloat* value, int param_1);
 void fn_0040d4a1(const char* name, tMinMaxFloat* value, int param_1);
 void fn_0040dac7(int* src, tSFCStream& buf);
+void fn_0040dae4(int* dst, tSFCStream& buf);
 tSFCStream& fn_0040d2d7(tSFCStream& stream, tMinMaxFloat& value);
 void fn_0040d3ab(tMinMaxFloat& value, tSFCStream& stream);
 void fn_0040d3ee(tMinMaxFloat& value, tSFCStream& stream);
@@ -162,4 +163,29 @@ void fn_0040d3ab(tMinMaxFloat& value, tSFCStream& stream)
 	fn_0040dac7((int*)&num, stream);
 	num = value;
 	fn_0040dac7((int*)&num, stream);
+}
+
+// HYPOTHESIS: parameter names and that the value and the stream are passed as references.
+// FUNCTION: STARFLEETOP 0x0040d3ee
+void fn_0040d3ee(tMinMaxFloat& value, tSFCStream& stream)
+{
+	float num;
+
+	fn_0040dae4((int*)&num, stream);
+	value.vfunction5(num);
+	fn_0040dae4((int*)&num, stream);
+	value.vfunction4(num);
+	fn_0040dae4((int*)&num, stream);
+	value.vfunction3(num);
+}
+
+// HYPOTHESIS: the third parameter of the caller is the stream, as in fn_0040d208.
+// FUNCTION: STARFLEETOP 0x0040d44d
+void fn_0040d44d(const char* name, tMinMaxFloat* value, int param_1)
+{
+	char text[256];
+
+	((tSFCStream*)param_1)->fn_0040d815();
+	sprintf(text, "%s = min=%f max=%f val=%f", name, value->get_m20(), value->get_m1c(), (float)*value);
+	((tSFCStream*)param_1)->fn_0040e744(text);
 }

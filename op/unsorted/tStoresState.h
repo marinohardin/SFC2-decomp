@@ -61,7 +61,17 @@ public:
 		virtual void StreamIn( nDataStore::tInput& input );
 		void fn_0045154e( tMissileInfo *info );
 		long fn_004517e1();
-		void fn_0045189f( long count );
+		long fn_0045189f( long count );
+		long fn_00451785( long from, long to, long count );
+		long fn_00451763();
+		long fn_0045176e( long index );
+		void fn_00451818();
+		long fn_00451b17( long index );
+		void fn_00451b54();
+		void fn_00451bc8();
+		void fn_00451bef();
+		short fn_00451cac();
+		short fn_00451cdb();
 		long fn_00451a8b();
 		double fn_00451aa6( long arg5 );
 		double fn_00451aef( long arg5 );
