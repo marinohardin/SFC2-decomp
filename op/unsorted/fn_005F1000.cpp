@@ -37,6 +37,29 @@ long fn_005f105c_owner::fn_005f107f()
 	return result;
 }
 
+// HYPOTHESIS: the owner is unknown; a lock at +0x118 guards the bytes at +0xc.
+class fn_005f10f4_owner
+{
+public:
+	unsigned char* fn_005f10f4();
+
+	char			pad00[0xc];
+	unsigned char	m_0c[0x118 - 0xc];
+	tOptex			m_118;
+};
+
+// FUNCTION: STARFLEETOP 0x005f10f4
+unsigned char* fn_005f10f4_owner::fn_005f10f4()
+{
+	m_118.Enter();
+	unsigned char* result = m_0c;
+	m_118.Leave();
+	// MATCH-ONLY: two returns, as for 0x005ee30a.
+	if( result )
+		return result;
+	return result;
+}
+
 // HYPOTHESIS: the owner is unknown; a lock at +0x118 guards the double at +0x110.
 class fn_005f1114_owner
 {

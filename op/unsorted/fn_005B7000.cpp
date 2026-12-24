@@ -99,6 +99,26 @@ tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b74b8_owner::fn_005b752d(
 	return m_5f4.Lock();
 }
 
+// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the bool at +0x2c.
+class fn_005b7740_owner
+{
+public:
+	bool fn_005b7740();
+
+	char	pad00[0x18];
+	tOptex	m_18;
+	bool	m_2c;
+};
+
+// FUNCTION: STARFLEETOP 0x005b7740
+bool fn_005b7740_owner::fn_005b7740()
+{
+	m_18.Enter();
+	bool result = m_2c;
+	m_18.Leave();
+	return result;
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
 class fn_005b776b_owner
 {

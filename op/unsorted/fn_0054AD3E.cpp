@@ -6,6 +6,7 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
 #include <vector>
 #include "unsorted/tMetaMapHex.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
@@ -23,6 +24,11 @@ public:
 // Defined below, at their own addresses.
 template<> void std::vector< tMetaMapHex >::reserve( size_type _N );
 template<> std::vector< tMetaMapHex >::iterator std::vector< tMetaMapHex >::erase( iterator first, iterator last );
+
+// FUNCTION: STARFLEETOP 0x0054ad3e
+tSmartPtr<nSwitch::tAddress>::tSmartPtr( const tSmartPtr& copy ) : tConstSmartPtr<nSwitch::tAddress>( copy )
+{
+}
 
 namespace nDataStore
 {

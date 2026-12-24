@@ -115,6 +115,28 @@ void tShipStrength::StreamOut( nDataStore::tOutput& output ) const
 	output << fRelativeToPrimaryTeam;
 }
 
+// MATCH-ONLY: the SDK's header declares this operator inline; it is defined here so that the
+// original's out-of-line copy is emitted beside this caller.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x00535919
+tOutput& tOutput::operator<<( float value )
+{
+	Write( (const byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the operator above.
+void fn_00535919_use( nDataStore::tOutput& output )
+{
+	nDataStore::tOutput& (nDataStore::tOutput::*write)( float ) = &nDataStore::tOutput::operator<<;
+	(output.*write)( 0.0f );
+}
+
 // FUNCTION: STARFLEETOP 0x0053593a
 void tShipStrength::StreamIn( nDataStore::tInput& input )
 {
