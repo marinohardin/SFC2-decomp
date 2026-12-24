@@ -30,3 +30,17 @@ void fn_0047eb28()
 		fn_004d35fa( g_0084a418[i][1] );
 	delete fn_004d35bf( "VersionString", false );
 }
+
+// FUNCTION: STARFLEETOP 0x0047eb5d
+void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047eb5d( tListBox_Select *listBox )
+{
+	tListBox_Select *match;
+	if ( listBox == (match = m_0x30) || listBox == (match = m_0x34) || listBox == (match = m_0x38) )
+		m_0x3c = match->vfunction71();
+	m_0x30->vfunction70( m_0x3c );
+	m_0x34->vfunction70( m_0x3c );
+	m_0x38->vfunction70( m_0x3c );
+	m_0x30->fn_0045f4c2();
+	m_0x34->fn_0045f4c2();
+	m_0x38->fn_0045f4c2();
+}

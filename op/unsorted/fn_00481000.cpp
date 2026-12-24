@@ -1,5 +1,6 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tShipSpecs.h"
+#include "unsorted/fn_0048270f_object.h"
 
 // HYPOTHESIS: a container with a 12-byte header and 0x20-byte elements starting at +0xc, and an
 // element count at +0x100c; its original class is not known.
@@ -72,4 +73,20 @@ int __stdcall fn_00481bf2( int id )
 	default:
 		return -1;
 	}
+}
+
+// HYPOTHESIS: one instruction differs: the original tests the lookup's result with `cmp al, bl`
+// (bl still holds the false result), this build with `test al, al`.
+// FUNCTION: STARFLEETOP 0x00481c1d
+char fn_0048270f_object::fn_00481c1d( void *entry )
+{
+	bool found = false;
+	tShipSpecs specs;
+	if ( g_008949a0.fn_0040a621( (const char *)entry, &specs ) )
+	{
+		long value = specs.m_5e0;
+		if ( value <= gObject_0090b730.fn_005c7fb3() )
+			found = true;
+	}
+	return found;
 }

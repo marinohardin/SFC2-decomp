@@ -9,21 +9,22 @@
 
 long fn_004d33a8( long arg1, long arg2 );
 
-// HYPOTHESIS: the owner of the two functions below is unknown: a state number at +0xc, a ship
-// panel at +0x14 and a word at +0x1118.
-class fn_0048270f_object
-{
-public:
-	void fn_0048270f( unsigned char param_1 );
-	void fn_004827dc( unsigned char param_1 );
-	char fn_00481c1d( void *entry );
+#include "unsorted/fn_0048270f_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char field_00[0x0c];
-	int field_0c;
-	char field_10[4];
-	tShipUI field_14;	// ends at +0x1118
-	int field_1118;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048270f
 void fn_0048270f_object::fn_0048270f( unsigned char param_1 )
