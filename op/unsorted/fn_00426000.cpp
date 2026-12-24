@@ -387,15 +387,14 @@ inline fn_00426988_Base::~fn_00426988_Base()
 }
 
 // HYPOTHESIS: the object mdc points to; its destructor is at 0x00524daa.
-class fn_00524daa_Class
-{
-public:
-	fn_00524daa_Class();
-	~fn_00524daa_Class();
-	void fn_00524ead(int param_1);
+// Its declaration is shared through the header below.
+#include "unsorted/fn_00524daa_Class.h"
 
-	char pad00[0x64];	// HYPOTHESIS: size 0x64 from the allocation in fn_00426bcc
-};
+
+
+
+
+
 
 class fn_00426988_Class : public fn_00426988_Base
 {
@@ -724,3 +723,6 @@ void fn_00426e9b_Class::fn_00426ef0()
 		}
 	}
 }
+
+// The class declares no destructor, so 0x00524daa is the compiler's own and is claimed by symbol.
+// FUNCTION: STARFLEETOP 0x00524daa ??1fn_00524daa_Class@@QAE@XZ
