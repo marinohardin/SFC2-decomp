@@ -64,6 +64,13 @@ int tESG2::vfunction157(int param_1, int param_2, int* param_3)
 	return param_1;
 }
 
+// FUNCTION: STARFLEETOP 0x004dd3cb
+void tESG2::fn_004dd3cb(int aIndex)
+{
+	if (field_4a0[aIndex] > 0 && field_490[aIndex] <= g_007a6da4)
+		field_4a0[aIndex] -= fn_004dda82(field_4a0[aIndex], field_4f4[field_4b0[aIndex]]);
+}
+
 // FUNCTION: STARFLEETOP 0x004dd414
 int tESG2::fn_004dd414()
 {

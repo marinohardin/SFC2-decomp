@@ -3,26 +3,25 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <algorithm>
+#include "unsorted/fn_004d8a82_element.h"
 
-// HYPOTHESIS: a 16-byte record ordered by the float at its start; the types of the other members are
-// not known.
-struct fn_004d8a82_element
-{
-	// HYPOTHESIS: a constructor, declared because _Median returns its result as VC6 does for a class
-	// that has one.
-	fn_004d8a82_element() {}
 
-	bool operator<( const fn_004d8a82_element& other ) const
-	{
-		return m00 < other.m00;
-	}
 
-	float m00;
-	int m04;
-	int m08;
-	int m0c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's helpers of std::sort (<algorithm>), instantiated for this record.
 // MATCH-ONLY: written as specializations so their bodies sit in this unit.

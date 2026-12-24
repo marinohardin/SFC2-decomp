@@ -10,6 +10,12 @@
 extern tEntityMgr g_008e1060;
 extern tCRandomSequence g_0090be68;
 
+// HYPOTHESIS: seven range limits and the three damage tables of tHellbore.
+extern unsigned char g_00856890[];	// seven floats, as 0x004e0cef passes them
+extern unsigned char g_00856878[];
+extern unsigned char g_00856880[];
+extern unsigned char g_00856888[];
+
 // HYPOTHESIS: sends the create message of a shot, delayed by the angle 0x004d786e gives (param_1)
 // and a roll of one to six. A hit from nearer than 10 also damages the firing ship. The symbol
 // table lists it under the message's destructor, but it only has a local of that type.
@@ -34,6 +40,25 @@ void tHellbore::fn_004e1098(float param_1)
 		unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
 		((tPhysicalEntity *)vfunction33())->vfunction27(vfunction37(), field_c8, 6, seed, 3);
 	}
+}
+
+// HYPOTHESIS: the damage at a range, by the range's band; the meaning of the two flags is not known.
+// FUNCTION: STARFLEETOP 0x004e12a0
+int fn_004e12a0(float range, char param_2, char param_3)
+{
+	int i = 0;
+	while (range >= ((const float *)g_00856890)[i])
+	{
+		if (++i >= 7)
+			return 0;
+	}
+	if (!param_3)
+	{
+		if (param_2)
+			return g_00856888[i];
+		return g_00856878[i];
+	}
+	return g_00856880[i];
 }
 
 // FUNCTION: STARFLEETOP 0x004e134d
