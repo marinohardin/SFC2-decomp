@@ -58,6 +58,12 @@ template<> std::vector<std::string>::iterator std::vector<std::string>::insert( 
 	return ( begin() + _O );
 }
 
+// HYPOTHESIS: the one-node erase of this tree is the body claimed at 0x0055dd78, under the name
+// unsorted/fn_0055DC6C.cpp gives it.
+struct fn_0055dd78_less : public std::less<std::string> {};
+typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> > fn_0055dd78_tree;
+template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
+
 // The game's out-of-line copy of the library's tree range erase, for the tree keyed by a string.
 // HYPOTHESIS: the tree is the one of 0x005fb2cd; it calls 0x005fb377, that tree's _Erase.
 // FUNCTION: STARFLEETOP 0x005fb14e
@@ -66,7 +72,8 @@ template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<s
 	if ( size() == 0 || _F != begin() || _L != end() )
 	{
 		while ( _F != _L )
-			erase( _F++ );
+			// MATCH-ONLY: the cast names the one-node erase by the one symbol it has.
+			((fn_0055dd78_tree*)this)->erase( *(fn_0055dd78_tree::iterator*)&( _F++ ) );
 		return ( _F );
 	}
 	else
