@@ -22,6 +22,8 @@ public:
 	// HYPOTHESIS: 0x0047c021 calls these two on g_0090bf18.
 	void fn_0045a51a();
 	void fn_0045a837( const char *aMap, const char *aScript, int a );
+	// HYPOTHESIS: 0x00426f1a passes a team record's +0x4c and +0x50 and keeps the result as a race.
+	int fn_0045ba1b( unsigned int aKind, unsigned int aMask );
 	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );
 	char m00;
 	char m01;
