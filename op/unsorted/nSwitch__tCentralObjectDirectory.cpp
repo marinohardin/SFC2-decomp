@@ -5,18 +5,17 @@
 
 #include "Switch/ObjectDirectory.h"
 
-namespace nSwitch
-{
+#include "unsorted/nSwitch__tCentralObjectDirectory.h"
 
-	// HYPOTHESIS: only the members the deleting destructor needs.
-	class tCentralObjectDirectory : public tObjectDirectory
-	{
-	public:
-		virtual ~tCentralObjectDirectory();
-		tCentralObjectDirectory* scalar_deleting_destructor( unsigned char flags );
-	};
 
-};
+
+
+
+
+
+
+
+
 
 namespace nSwitch
 {

@@ -58,12 +58,12 @@
 // FUNCTION: STARFLEETOP 0x006353f0
 void fn_006353f0_tree::fn_006353f0()
 {
-	eraseRange( begin(), end() );
-	operator delete( _Head );
-	_Head = 0, _Size = 0;
-	operator delete( _Nil );
-	_Nil = 0;
+	destroy();
 }
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00635770
 tCookie::tCookie( int32u cookie )

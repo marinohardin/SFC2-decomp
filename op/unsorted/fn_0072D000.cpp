@@ -117,12 +117,12 @@ fn_0072d230_type *fn_0072d230_type::fn_0072d230( unsigned char flags )
 	return this;
 }
 
-// HYPOTHESIS: the deleting destructor of an unnamed class; fn_0072a340 is its destructor.
-struct fn_0072d250_type
-{
-	void fn_0072a340();
-	fn_0072d250_type *fn_0072d250( unsigned char flags );
-};
+#include "unsorted/fn_0072d250_type.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0072d250
 fn_0072d250_type *fn_0072d250_type::fn_0072d250( unsigned char flags )

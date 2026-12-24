@@ -52,3 +52,66 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 		++_N;
 }
 }
+
+#include "unsorted/fn_006dd420_tree.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_006dd800_Tree.h"
+
+// HYPOTHESIS: the value the call at 0x006de330 destroys; its class is not known.
+struct fn_006de330_type
+{
+	void* fn_006de330( unsigned int flags );
+};
+
+// HYPOTHESIS: a library tree with the erase 0x006dd420; its _Erase is 0x006dd800.
+class fn_006d4a00_tree : public fn_006dd420_tree
+{
+public:
+	void	fn_006d4a00();
+
+	// MATCH-ONLY: the library's _Erase, which the original expanded here.
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			((fn_006dd800_Tree *)this)->fn_006dd800( (fn_006dd800_Node *)_Right( next ) );
+			next = _Left( next );
+			((fn_006de330_type *)&_Value( root ))->fn_006de330( 0 );
+			_Freenode( root );
+		}
+	}
+	// MATCH-ONLY: the library's range erase, which ends in the begin() the original shares
+	// between its trees (0x006dc5c0).
+	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				erase( first++ );
+			return *(fn_006dc5c0_tree::iterator *)&first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return ( (fn_006dc5c0_tree *)this )->begin();
+		}
+	}
+	// MATCH-ONLY: the library's ~_Tree.
+	void	destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+// The tree's destructor.
+// FUNCTION: STARFLEETOP 0x006d4a00
+void fn_006d4a00_tree::fn_006d4a00()
+{
+	destroy();
+}

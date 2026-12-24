@@ -3,24 +3,24 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dc4c0_node
-{
-	fn_006dc4c0_node* _Left;
-	fn_006dc4c0_node* _Parent;
-	fn_006dc4c0_node* _Right;
-	char value[0x20];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dc4c0_owner.h"
 
-class fn_006dc4c0_owner
-{
-public:
-	void fn_006dc4c0();
 
-	fn_006dc4c0_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include <map>
 #include <set>
@@ -81,15 +81,15 @@ fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 	return ( _Pairib( _Ans.first, _Ans.second ) );
 }
 
-// HYPOTHESIS: the tree 0x006dd420 erases one element of; the original's key and compare are not
-// shown by the erase.
-// MATCH-ONLY: its iterator's _Inc, by the copy the original calls.
-typedef std::set<fn_006dbcb0_Value>::_Imp fn_006dd420_tree;
-template<> inline void fn_006dd420_tree::iterator::_Inc()
-{
-	( (fn_006dc4c0_owner *)this )->fn_006dc4c0();
-}
-template<> fn_006dd420_tree::iterator fn_006dd420_tree::erase( iterator _P );
+#include "unsorted/fn_006dd420_tree.h"
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's range erase of that tree, with the subtree erase (0x006dd800)
 // inlined once.

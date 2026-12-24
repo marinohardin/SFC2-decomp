@@ -82,6 +82,100 @@ void fn_00672130_set::fn_00672130()
 	destroy();
 }
 
+#include "unsorted/fn_004253c2_iterator.h"
+#include "unsorted/fn_004cb90a_tree.h"
+
+// HYPOTHESIS: the value the call at 0x00672850 destroys; its class is not known.
+struct fn_00672850_type
+{
+	void* fn_00672850( unsigned int flags );
+};
+
+// HYPOTHESIS: a library tree with the erase 0x004cb68b; its _Erase is 0x004cb9f2.
+struct fn_006721f0_tree
+{
+	struct node
+	{
+		node *left;
+		node *parent;
+		node *right;
+	};
+	class iterator
+	{
+	public:
+		iterator( node *n ) : _Ptr( n ) {}
+		iterator &operator++() { ( (fn_004253c2_iterator *)this )->fn_004253c2(); return *this; }
+		iterator operator++( int ) { iterator tmp = *this; ++*this; return tmp; }
+		bool operator==( const iterator &other ) const { return _Ptr == other._Ptr; }
+		bool operator!=( const iterator &other ) const { return !( *this == other ); }
+		node *_Ptr;
+	};
+
+	std::allocator<node> mAllocator;
+	node *mHead;
+	node *mNil;
+	bool mMulti;
+	int mSize;
+
+	// MATCH-ONLY: the library's accessors, _Erase, range erase and ~_Tree, as in 0x0072d270.
+	static node *&_Left( node *n ) { return n->left; }
+	static node *&_Parent( node *n ) { return n->parent; }
+	static node *&_Right( node *n ) { return n->right; }
+	node *&_Root() { return _Parent( mHead ); }
+	node *&_Lmost() { return _Left( mHead ); }
+	node *&_Rmost() { return _Right( mHead ); }
+	iterator begin() { return iterator( _Lmost() ); }
+	iterator end() { return iterator( mHead ); }
+	int size() const { return mSize; }
+	void _Freenode( node *n ) { mAllocator.deallocate( n, 1 ); }
+	void eraseNodes( node *root )
+	{
+		for( node *y = root; y != mNil; root = y )
+		{
+			( (fn_004cb90a_tree *)this )->fn_004cb9f2( (fn_004cb90a_tree::node *)_Right( y ) );
+			y = _Left( y );
+			( (fn_00672850_type *)( root + 1 ) )->fn_00672850( 0 );
+			_Freenode( root );
+		}
+	}
+	fn_006dc5c0_tree::iterator eraseRange( iterator first, iterator last )
+	{
+		if( size() == 0 || first != begin() || last != end() )
+		{
+			while( first != last )
+				( (fn_004cb90a_tree *)this )->fn_004cb68b( *(fn_004cb90a_tree::iterator *)&( first++ ) );
+			return *(fn_006dc5c0_tree::iterator *)&first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = mNil;
+			mSize = 0;
+			_Lmost() = mHead;
+			_Rmost() = mHead;
+			return ( (fn_006dc5c0_tree *)this )->begin();
+		}
+	}
+	void destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( mHead );
+		mHead = 0;
+		mSize = 0;
+		_Freenode( mNil );
+		mNil = 0;
+	}
+
+	void fn_006721f0();
+};
+
+// The tree's destructor.
+// FUNCTION: STARFLEETOP 0x006721f0
+void fn_006721f0_tree::fn_006721f0()
+{
+	destroy();
+}
+
 // HYPOTHESIS: the _Min of a tree: a node starts with its left pointer and has its nil flag at
 // +0x11; the node's value type is not known.
 // FUNCTION: STARFLEETOP 0x00672510
