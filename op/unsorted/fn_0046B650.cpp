@@ -13,7 +13,7 @@
 class fn_0046b6ac_Object;
 class fn_0046bb58_Object;
 class fn_00534461_entry;
-
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 #include "unsorted/tMapDisplay__tMapFrame.h"
 // The class is in unsorted/tMapDisplay__tMapFrame.h; empty lines keep the line numbers.
 

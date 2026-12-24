@@ -13,6 +13,9 @@ class tCharacterCtlrS;
 namespace nAsyncCharacterProcedures { class tLogOffCharacter : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// 0x00596fed; 0x0059ac6d allocates 0x4c bytes for one.
+		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
+		tLogOffCharacter( void* relay, void* ctlr );
 		virtual ~tLogOffCharacter();
 		// HYPOTHESIS: the callback for the characters' answer; that it is this class's follows
 		// from its place after the destructor (0x0059711a).

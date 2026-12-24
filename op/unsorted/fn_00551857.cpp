@@ -5,6 +5,29 @@
 
 #include "unsorted/tMissionCompleteResults.h"
 
+// The element's copy into place is called out of line.
+namespace std { template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V ); }
+
+// MATCH-ONLY: the library's copy constructor of this vector, written out so that it has a
+// definition to carry its address.
+// FUNCTION: STARFLEETOP 0x00551857
+template<>
+std::vector< tObject_0053d20b >::vector( const std::vector< tObject_0053d20b >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+#pragma inline_depth(0)
+void fn_00551857_use( const std::vector< tObject_0053d20b >& v )
+{
+	std::vector< tObject_0053d20b > copy( v );
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x005518c2
 template<>
 std::vector< tObject_0053d20b >::iterator std::vector< tObject_0053d20b >::erase( iterator _P )

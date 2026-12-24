@@ -854,7 +854,8 @@ struct fn_006e45b0_tree
 	public:
 		iterator() {}
 		iterator(node *_P) : _Ptr(_P) {}
-		void _Dec();
+		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<char, long>'s name.
+		void _Dec() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
 		bool operator==(const iterator& _X) const { return (_Ptr == _X._Ptr); }
 		node *_Mynode() const { return (_Ptr); }
 		node *_Ptr;
@@ -879,14 +880,14 @@ struct fn_006e45b0_tree
 	};
 	static const unsigned long &_Key(node *_P) { return (_Kfn()(_P->_Value)); }
 	node *&_Root() const { return (_Parent(_Head)); }
-	// HYPOTHESIS: insert(const value_type&).
+	_Pairib insert(const node::value& _V);
+	// HYPOTHESIS: the insert(const value_type&) of the map around this tree.
 	_Pairib FUN_006e3bc0(const node::value& _V);
 	// HYPOTHESIS: _Insert(x, y, value).
 	iterator FUN_006e45b0(node *_X, node *_Y, const node::value& _V);
 };
 
-// FUNCTION: STARFLEETOP 0x006e3bc0
-fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
+inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
 {
 	node *_X = _Root();
 	node *_Y = _Head;
@@ -904,8 +905,19 @@ fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
 		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
 	else
 		_P._Dec();
-	bool _Ins = key_compare(_Key(_P._Mynode()), _Kfn()(_V));
-	return (_Pairib(_Ins ? FUN_006e45b0(_X, _Y, _V) : _P, _Ins));
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
+// Not exact: the original's first return of _Insert (_Multi) jumps to the block of the last one, VC6
+// here repeats that block; the rest is the same. The library's own std::map gives the same repeat.
+// FUNCTION: STARFLEETOP 0x006e3bc0
+fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
+{
+	_Pairib _Ans = insert(_V);
+	return (_Pairib(_Ans.first, _Ans.second));
 }
 
 // FUNCTION: STARFLEETOP 0x006e3c80

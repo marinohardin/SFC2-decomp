@@ -8,6 +8,7 @@ extern "C" int atexit(void (*func)(void));
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/fn_00485d3d_value.h"
 #include "unsorted/fn_005f3c4f_tree.h"
+#include "unsorted/fn_005f3dfb_tree.h"
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
 // without it the build stores an unwind state the original does not.
@@ -24,6 +25,92 @@ void fn_005f3c4f_tree::fn_005f410b(fn_005f3c4f_node* root)
 		((fn_00485d3d_value*)(root + 1))->~fn_00485d3d_value();
 		operator delete(root);
 	}
+}
+
+// The library's _Construct at 0x0059f5cb, by the name the SDK's libraries give it.
+// HYPOTHESIS: this tree's node value is 0x14 bytes, more than that pair, so its real type is
+// another one that begins with a database ID.
+#include <utility>
+namespace nDatabase { class tDatabaseObject; }
+typedef std::pair<const nDatabase::tID, nDatabase::tDatabaseObject*> fn_0059f5cb_pair;
+namespace std { void _Construct( fn_0059f5cb_pair* _P, const fn_0059f5cb_pair& _V ); }
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x005f4143
+fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f4143(fn_005f3dfb_node* x, fn_005f3dfb_node* y, const nDatabase::tID& value)
+{
+	fn_005f3dfb_node* z = (fn_005f3dfb_node*)operator new(sizeof(fn_005f3dfb_node));
+	z->color = 0;
+	z->isnil = 0;
+	z->parent = y;
+	z->left = m_nil;
+	z->right = m_nil;
+	std::_Construct((fn_0059f5cb_pair*)&z->value, (const fn_0059f5cb_pair&)value);
+	++m_size;
+	if (y == m_head || x != m_nil || value < y->value)
+	{
+		y->left = z;
+		if (y == m_head)
+		{
+			m_head->parent = z;
+			m_head->right = z;
+		}
+		else if (y == m_head->left)
+			m_head->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if (y == m_head->right)
+			m_head->right = z;
+	}
+	for (x = z; x != m_head->parent && x->parent->color == 0; )
+		if (x->parent == x->parent->parent->left)
+		{
+			y = x->parent->parent->right;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->right)
+				{
+					x = x->parent;
+					fn_00556fd0(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526(x->parent->parent);
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->left)
+				{
+					x = x->parent;
+					fn_00558526(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0(x->parent->parent);
+			}
+		}
+	m_head->parent->color = 1;
+	return fn_005f3dfb_iterator(z);
 }
 
 // HYPOTHESIS: the wrapper of 0x005f437f (a pointer at +0, a tOptex at +4), as the class of

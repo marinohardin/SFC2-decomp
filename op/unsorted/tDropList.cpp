@@ -8,7 +8,7 @@
 
 class tObject;
 class fn_00534461_entry;
-
+template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 // FUNCTION: STARFLEETOP 0x004c1aa4
 bool tDropList::vfunction31( c_tListBox_Base_Event *event )
 {

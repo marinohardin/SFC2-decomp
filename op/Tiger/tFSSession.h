@@ -44,6 +44,14 @@ public:
 	// volume passed by value and returns its result.
 	tVolume	mNext( tVolume volume );
 
+	// HYPOTHESIS: two parents never compare equal, and mCookie sets the iterator's own cookie and
+	// returns it, as tFSSession has them; tCookieManager<tVolIterator,tVolIterParent>::mMake
+	// (STARFLEETOP 0x006358e0) has both expanded inline. It also copies the session, through an
+	// accessor whose name is not recovered.
+	iTruth	operator==( const tVolIterParent & ) const	{ return 0; }
+	tSession	fn_006358e0_session( void )	{ return f_10; }
+	tVolIterator	mCookie( tVolIterator &cookie )	{ f_18 = cookie; return f_18; }
+
 	// HYPOTHESIS: the volumes iterated, a list at +0x00 holding the node last returned at +0x0c, as
 	// tVolIterator::mFirst (STARFLEETOP 0x0061f2f0) sets it to the list's head; mAdd (STARFLEETOP
 	// 0x006205a0) calls the list's add on this. Then the session at +0x10 and the iterator's own
@@ -378,6 +386,8 @@ public:
 	// Named by the exe's symbol, STARFLEETOP 0x006351e0.
 	tgPath( const tString &name, tDir dir );
 	tPath	mCookie( tPath &cookie );
+	// HYPOTHESIS: the session, as tVolIterParent hands it to tCookieManager's mMake.
+	tSession	fn_006358e0_session( void )	{ return f_3c; }
 	// Named by the exe's symbol, STARFLEETOP 0x00636c00.
 	tgPath	&operator=( const tgPath &other );
 

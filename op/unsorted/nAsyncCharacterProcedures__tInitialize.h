@@ -9,6 +9,9 @@
 namespace nAsyncCharacterProcedures { class tInitialize : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// 0x005966fd; 0x0059a9e2 allocates 0x4c bytes for one.
+		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
+		tInitialize( void* relay, void* ctlr );
 		virtual ~tInitialize();
 		// HYPOTHESIS: a message callback of this class, as 0x0059c6b4 is of the score procedures'
 		// tInitialize; it follows this class's destructor in the exe.

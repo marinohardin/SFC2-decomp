@@ -11,11 +11,6 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/Database/Database.h"
 
-// HYPOTHESIS: the members are not known; the class is complete only so that the tree's pair compiles.
-class nDatabase::tStreamDatabaseStorage::tBlock
-{
-};
-
 typedef std::map<nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::_Imp fn_006dc5c0_tree;
 
 // MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.

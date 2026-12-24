@@ -59,6 +59,8 @@ typedef std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less> fn_00
 struct fn_005ca6ed_map : public fn_005ca6ed_index {
 	fn_005717f7_vector& fn_005ca6ed(const long& key);
 };
+// Its insert is specialized below (0x005ca812); declared here, before its first use.
+template<> std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::_Pairib std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::insert( const value_type& _V );
 
 // FUNCTION: STARFLEETOP 0x005ca6ed
 fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
@@ -132,6 +134,39 @@ fn_005ca79e_tree::iterator fn_005ca79e_tree::fn_005ca79e(iterator first, iterato
 		m_head->right = m_head;
 		return begin();
 	}
+}
+
+// The game's out-of-line copy of the library's tree insert, for the map of 0x005ca6ed.
+// HYPOTHESIS: the key is compared unsigned, so the original's key type is an unsigned one; 0x0042dcfb is
+// the iterator's decrement and 0x005cab50 the insert step, both on the reduced tree above.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the nil node and _Multi
+// are read from the object (+0x8, +0xc), where the original's library kept them.
+// FUNCTION: STARFLEETOP 0x005ca812
+template<> std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::_Pairib std::_Tree<long, std::pair<const long, std::vector<fn_005ca6ed_object*> >, std::map<long, std::vector<fn_005ca6ed_object*>, fn_005ca6ed_less>::_Kfn, fn_005ca6ed_less, std::allocator<std::vector<fn_005ca6ed_object*> > >::insert( const value_type& _V )
+{
+	fn_005ca79e_tree* tree = (fn_005ca79e_tree*)this;
+	const unsigned long& v = (const unsigned long&)_V;
+	fn_005ca79e_node* x = tree->m_head->parent;
+	fn_005ca79e_node* y = tree->m_head;
+	bool less = true;
+	while ( x != tree->m_nil )
+	{
+		y = x;
+		less = v < x->key;
+		x = less ? x->left : x->right;
+	}
+	if ( tree->m_0c[0] )
+		return ( _Pairib( iterator( (_Nodeptr)tree->fn_005cab50( x, y, v ).m_node ), true ) );
+	fn_005ca79e_tree::iterator p = fn_005ca79e_tree::iterator( y );
+	if ( !less )
+		;
+	else if ( p.m_node == tree->m_head->left )
+		return ( _Pairib( iterator( (_Nodeptr)tree->fn_005cab50( x, y, v ).m_node ), true ) );
+	else
+		p.fn_0042dcfb();
+	if ( p.m_node->key < v )
+		return ( _Pairib( iterator( (_Nodeptr)tree->fn_005cab50( x, y, v ).m_node ), true ) );
+	return ( _Pairib( iterator( (_Nodeptr)p.m_node ), false ) );
 }
 
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
@@ -305,6 +340,88 @@ void fn_005ca79e_tree::fn_005cab18(fn_005ca79e_node* node)
 		((fn_00571ade_pair*)((char*)node + 0xc))->~fn_00571ade_pair();
 		::operator delete(node);
 	}
+}
+
+struct fn_005cad11_value;
+void fn_005cad11(fn_005cad11_value* dest, const fn_005cad11_value& src);
+
+// HYPOTHESIS: the library's tree insert step (link and rebalance), as 0x004c6f38. The last argument
+// is the whole value, declared here by the key it starts with.
+// FUNCTION: STARFLEETOP 0x005cab50
+fn_005ca79e_tree::iterator fn_005ca79e_tree::fn_005cab50(fn_005ca79e_node* x, fn_005ca79e_node* y, const unsigned long& v)
+{
+	fn_005ca79e_node* z = (fn_005ca79e_node*)::operator new(sizeof(fn_005ca79e_node));
+	z->parent = y;
+	z->color = 0;
+	z->isnil = 0;
+	z->left = m_nil;
+	z->right = m_nil;
+	fn_005cad11((fn_005cad11_value*)&z->key, (const fn_005cad11_value&)v);
+	++m_size;
+	if (y == m_head || x != m_nil || v < y->key)
+	{
+		y->left = z;
+		if (y == m_head)
+		{
+			m_head->parent = z;
+			m_head->right = z;
+		}
+		else if (y == m_head->left)
+			m_head->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if (y == m_head->right)
+			m_head->right = z;
+	}
+	for (x = z; x != m_head->parent && x->parent->color == 0; )
+		if (x->parent == x->parent->parent->left)
+		{
+			y = x->parent->parent->right;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->right)
+				{
+					x = x->parent;
+					fn_00556fd0(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526(x->parent->parent);
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->left)
+				{
+					x = x->parent;
+					fn_00558526(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0(x->parent->parent);
+			}
+		}
+	m_head->parent->color = 1;
+	return iterator(z);
 }
 
 // HYPOTHESIS: another instantiation of the SDK's tSingleAccessWrapper destructor, whose Delete is

@@ -4,6 +4,8 @@
 struct fn_0072a340_Value
 {
     void fn_0072a340();
+
+    char pad[0x34]; // HYPOTHESIS: the size, from the node's colour byte at +0x40
 };
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.

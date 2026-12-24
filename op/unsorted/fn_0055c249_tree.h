@@ -46,6 +46,9 @@ struct fn_0055c249_tree
 	unsigned int _Size;
 
 	iterator begin() { return (iterator(_Head->_Left)); }
+	// The left and the right rotation.
+	void fn_00556fd0(node *_X);
+	void fn_00558526(node *_X);
 	iterator fn_0055c438(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055c249(const nDatabase::tID &_V);
 };

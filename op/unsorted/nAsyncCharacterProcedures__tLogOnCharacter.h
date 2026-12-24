@@ -80,6 +80,8 @@ namespace nAsyncCharacterProcedures { class tLogOnCharacter; }
 class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
+		tLogOnCharacter( void* relay, void* ctlr );
 		virtual ~tLogOnCharacter();
 
 	protected:
@@ -90,7 +92,7 @@ class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedu
 		int8u field_26c[0x274 - 0x26c];
 	};
 
-// HYPOTHESIS: 0x274 bytes, the class recovery's estimate (no allocation seen).
+// 0x0059ac00 allocates 0x274 bytes for one.
 typedef char nAsyncCharacterProcedures_tLogOnCharacter_size_is_0x274[ sizeof( nAsyncCharacterProcedures::tLogOnCharacter ) == 0x274 ? 1 : -1 ];
 
 #endif

@@ -27,6 +27,9 @@ public:
 		node*	left;
 		node*	parent;
 		node*	right;
+		fn_00558621_Pair	value;
+		char	color;	// 0 red, 1 black
+		char	isnil;
 	};
 
 	class iterator : public fn_00558569_Iterator
@@ -38,7 +41,41 @@ public:
 	};
 
 	iterator erase( iterator first, iterator last );
+	void fn_005581aa();
 	iterator fn_0055820c( iterator where );
+	// The left and the right rotation.
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
+
+	// The library's node accessors and _Buynode.
+	static node*& _Left( node* p ) { return p->left; }
+	static node*& _Parent( node* p ) { return p->parent; }
+	static node*& _Right( node* p ) { return p->right; }
+	static char& _Color( node* p ) { return p->color; }
+	static char& _Isnil( node* p ) { return p->isnil; }
+	node*& _Lmost() { return _Left( m_head ); }
+	node*& _Rmost() { return _Right( m_head ); }
+	node* _Buynode( node* parent, char color )
+	{
+		node* s = (node*)::operator new( sizeof( node ) );
+		_Parent( s ) = parent;
+		_Color( s ) = color;
+		_Isnil( s ) = false;
+		return s;
+	}
+
+	static node* _Min( node* p )
+	{
+		while( !p->left->isnil )
+			p = p->left;
+		return p;
+	}
+	static node* _Max( node* p )
+	{
+		while( !p->right->isnil )
+			p = p->right;
+		return p;
+	}
 
 	char	m_00[4];
 	node*	m_head;
@@ -65,6 +102,143 @@ fn_00558136_tree::iterator fn_00558136_tree::erase( iterator first, iterator las
 		m_head->right = m_head;
 		return iterator( m_head->left );
 	}
+}
+
+// HYPOTHESIS: the library's tree _Init, as 0x005a1f4a, for another value.
+// FUNCTION: STARFLEETOP 0x005581aa
+void fn_00558136_tree::fn_005581aa()
+{
+	m_nil = _Buynode( 0, 1 );
+	_Isnil( m_nil ) = true;
+	_Left( m_nil ) = 0, _Right( m_nil ) = 0;
+	m_head = _Buynode( m_nil, 0 );
+	_Lmost() = m_head, _Rmost() = m_head;
+	m_size = 0;
+}
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x005a1c30, for another value.
+// FUNCTION: STARFLEETOP 0x0055820c
+fn_00558136_tree::iterator fn_00558136_tree::fn_0055820c( iterator where )
+{
+	node* x;
+	node* y = (node*)( where++ ).ptr;
+	node* z = y;
+	if( y->left == m_nil )
+		x = y->right;
+	else if( y->right == m_nil )
+		x = y->left;
+	else
+		y = _Min( y->right ), x = y->right;
+	if( y != z )
+	{
+		z->left->parent = y;
+		y->left = z->left;
+		if( y == z->right )
+			x->parent = y;
+		else
+		{
+			x->parent = y->parent;
+			y->parent->left = x;
+			y->right = z->right;
+			z->right->parent = y;
+		}
+		if( m_head->parent == z )
+			m_head->parent = y;
+		else if( z->parent->left == z )
+			z->parent->left = y;
+		else
+			z->parent->right = y;
+		y->parent = z->parent;
+		std::swap( y->color, z->color );
+		y = z;
+	}
+	else
+	{
+		x->parent = y->parent;
+		if( m_head->parent == z )
+			m_head->parent = x;
+		else if( z->parent->left == z )
+			z->parent->left = x;
+		else
+			z->parent->right = x;
+		if( m_head->left != z )
+			;
+		else if( z->right == m_nil )
+			m_head->left = z->parent;
+		else
+			m_head->left = _Min( x );
+		if( m_head->right != z )
+			;
+		else if( z->left == m_nil )
+			m_head->right = z->parent;
+		else
+			m_head->right = _Max( x );
+	}
+	if( y->color == 1 )
+	{
+		for( ; x != m_head->parent && x->color == 1; x = x->parent )
+			if( x == x->parent->left )
+			{
+				node* w = x->parent->right;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00556fd0( x->parent );
+					w = x->parent->right;
+				}
+				if( w->left->color == 1 && w->right->color == 1 )
+				{
+					w->color = 0;
+					continue;
+				}
+				else if( w->right->color == 1 )
+				{
+					w->left->color = 1;
+					w->color = 0;
+					fn_00558526( w );
+					w = x->parent->right;
+				}
+				w->color = x->parent->color;
+				x->parent->color = 1;
+				w->right->color = 1;
+				fn_00556fd0( x->parent );
+				break;
+			}
+			else
+			{
+				node* w = x->parent->left;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00558526( x->parent );
+					w = x->parent->left;
+				}
+				if( w->right->color == 1 && w->left->color == 1 )
+				{
+					w->color = 0;
+					continue;
+				}
+				else if( w->left->color == 1 )
+				{
+					w->right->color = 1;
+					w->color = 0;
+					fn_00556fd0( w );
+					w = x->parent->left;
+				}
+				w->color = x->parent->color;
+				x->parent->color = 1;
+				w->left->color = 1;
+				fn_00558526( x->parent );
+				break;
+			}
+		x->color = 1;
+	}
+	y->value.~fn_00558621_Pair();
+	::operator delete( y );
+	--m_size;
+	return where;
 }
 
 // HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
@@ -112,6 +286,10 @@ struct fn_0055873f_tree
 		node *_Parent;
 		node *_Right;
 		nDatabase::tID _Value;
+		// HYPOTHESIS: the rest of the value, up to the colour and is-nil bytes.
+		char _Rest[0x450 - 0x0c - sizeof(nDatabase::tID)];
+		char _Color;
+		char _Isnil;
 	};
 	class iterator : public fn_0055895c_Iterator
 	{
@@ -136,6 +314,9 @@ struct fn_0055873f_tree
 	unsigned int _Size;
 
 	iterator begin() { return (iterator(_Head->_Left)); }
+	// The left and the right rotation.
+	void fn_00556fd0(node *_X);
+	void fn_00558526(node *_X);
 	iterator fn_005587e4(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055873f(const nDatabase::tID &_V);
 };
@@ -162,6 +343,88 @@ fn_0055873f_tree::_Pairib fn_0055873f_tree::fn_0055873f(const nDatabase::tID &_V
 	if (_P._Node()->_Value < _V)
 		return (_Pairib(fn_005587e4(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the library's _Construct for this tree's node value (unsorted/fn_00558000.cpp);
+// value is the address of the pair to copy.
+void fn_005585a1(void* where, int32u value);
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x005587e4
+fn_0055873f_tree::iterator fn_0055873f_tree::fn_005587e4(node *_X, node *_Y, const nDatabase::tID &_V)
+{
+	node *_Z = (node *)operator new(sizeof(node));
+	_Z->_Color = 0;
+	_Z->_Isnil = 0;
+	_Z->_Parent = _Y;
+	_Z->_Left = _Nil;
+	_Z->_Right = _Nil;
+	fn_005585a1(&_Z->_Value, (int32u)&_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || _V < _Y->_Value)
+	{
+		_Y->_Left = _Z;
+		if (_Y == _Head)
+		{
+			_Head->_Parent = _Z;
+			_Head->_Right = _Z;
+		}
+		else if (_Y == _Head->_Left)
+			_Head->_Left = _Z;
+	}
+	else
+	{
+		_Y->_Right = _Z;
+		if (_Y == _Head->_Right)
+			_Head->_Right = _Z;
+	}
+	for (_X = _Z; _X != _Head->_Parent && _X->_Parent->_Color == 0; )
+		if (_X->_Parent == _X->_Parent->_Parent->_Left)
+		{
+			_Y = _X->_Parent->_Parent->_Right;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Right)
+				{
+					_X = _X->_Parent;
+					fn_00556fd0(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00558526(_X->_Parent->_Parent);
+			}
+		}
+		else
+		{
+			_Y = _X->_Parent->_Parent->_Left;
+			if (_Y->_Color == 0)
+			{
+				_X->_Parent->_Color = 1;
+				_Y->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				_X = _X->_Parent->_Parent;
+			}
+			else
+			{
+				if (_X == _X->_Parent->_Left)
+				{
+					_X = _X->_Parent;
+					fn_00558526(_X);
+				}
+				_X->_Parent->_Color = 1;
+				_X->_Parent->_Parent->_Color = 0;
+				fn_00556fd0(_X->_Parent->_Parent);
+			}
+		}
+	_Head->_Parent->_Color = 1;
+	return (iterator(_Z));
 }
 
 // HYPOTHESIS: the iterator's decrement (_Dec).

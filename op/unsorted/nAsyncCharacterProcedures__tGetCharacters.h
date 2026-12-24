@@ -23,6 +23,9 @@ namespace nAsyncCharacterProcedures { class tGetCharacters; }
 class nAsyncCharacterProcedures::tGetCharacters : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// 0x00595271; 0x0059acd7 allocates 0x78 bytes for one.
+		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
+		tGetCharacters( void* relay, void* ctlr );
 		virtual ~tGetCharacters();
 		// HYPOTHESIS: the callback for the request: reads it and asks the character relay for the
 		// characters.

@@ -33,22 +33,22 @@ fn_004d2143_node* fn_004d2143_tree::fn_004d2143(const unsigned long& key)
     return y;
 }
 
-// HYPOTHESIS: a red-black tree iterator step (operator-- of a set iterator); node layout from the exe.
-struct fn_004d216d_node
-{
-    fn_004d216d_node* m00;
-    fn_004d216d_node* m04;
-    fn_004d216d_node* m08;
-    unsigned long m0c;
-    char m10;
-    char m11;
-};
+#include "unsorted/fn_004d216d_iter.h"
 
-struct fn_004d216d_iter
-{
-    fn_004d216d_node* m00;
-    void fn_004d216d();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d216d
 void fn_004d216d_iter::fn_004d216d()

@@ -5,8 +5,11 @@
 
 #include "Common/Thread/Thread.h"
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/Callback.h"
 
 #include <new>
+#include <vector>
 
 // HYPOTHESIS: the SDK defines tOptex's destructor and Leave inline; the unit expands both.
 inline tOptex::~tOptex()
@@ -41,6 +44,87 @@ inline void tOptex::Leave()
 			}
 		}
 	}
+}
+
+// MATCH-ONLY: the wrapper destructor below expands the SDK's inline tOptex::Enter, while the owners'
+// destructors after it (0x0071c2f0 and on) call its out-of-line copy. With the body on tOptex itself
+// the compiler expands it in both, so it stands here on a class that adds nothing to tOptex.
+class fn_0071c040_optex : public tOptex
+{
+public:
+	void Enter();
+};
+
+inline void fn_0071c040_optex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			::WaitForSingleObject( fEvent, INFINITE );
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Delete()
+{
+	static_cast< fn_0071c040_optex& >( fPointerOptex ).Enter();
+	if( fpPointer != NULL )
+	{
+		// MATCH-ONLY: the cast names the vector's folded _Destroy (0x006dfe40) by the element type
+		// the symbol table knows it under.
+		delete reinterpret_cast< std::vector< int16u >* >( fpPointer );
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// HYPOTHESIS: the wrapper whose Delete the symbol table names at 0x0071c190. The bytes show a
+// wrapped vector of elements with no destructor, not the element type.
+typedef tSingleAccessWrapper< std::vector< tCallback< unsigned long >* > > fn_0071c040_wrapper;
+
+// MATCH-ONLY: the destructor is written as a specialization so that its claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x0071c040
+template<> tSingleAccessWrapper< std::vector< tCallback< unsigned long >* > >::~tSingleAccessWrapper()
+{
+	Delete();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_0071c040( fn_0071c040_wrapper* wrapper )
+{
+	wrapper->~fn_0071c040_wrapper();
 }
 
 // HYPOTHESIS: the owner and the node are unknown; the shape (an optex, a flag and a node that holds
