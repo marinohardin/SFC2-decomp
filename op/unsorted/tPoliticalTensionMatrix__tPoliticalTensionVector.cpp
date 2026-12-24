@@ -5,6 +5,13 @@
 
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// FUNCTION: STARFLEETOP 0x0053ae1c
+void tPoliticalTensionMatrix::tPoliticalTensionVector::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0xc << field_0x10;
+}
 
 // FUNCTION: STARFLEETOP 0x0053ae37
 void tPoliticalTensionMatrix::tPoliticalTensionVector::StreamIn( nDataStore::tInput& input )
