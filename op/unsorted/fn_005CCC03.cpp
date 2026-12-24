@@ -6,6 +6,39 @@
 #include <map>
 #include <vector>
 
+// HYPOTHESIS: a vector of 16-byte elements and its resize(), laid out as VC6's std::vector; the
+// element and the owner are not recovered. 0x005ccf59 is its insert and 0x005cd17c its erase.
+struct fn_005ccd8e_elem
+{
+	char	m_00[16];
+};
+
+class fn_005ccd8e_vector
+{
+public:
+	typedef fn_005ccd8e_elem* iterator;
+	void fn_005ccd8e(unsigned int count, const fn_005ccd8e_elem& value);
+	void fn_005ccf59(iterator where, unsigned int count, const fn_005ccd8e_elem& value);
+	iterator fn_005cd17c(iterator first, iterator last);
+	unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
+	iterator begin() { return m_first; }
+	iterator end() { return m_last; }
+
+	char		m_00[4];
+	iterator	m_first;
+	iterator	m_last;
+	iterator	m_end;
+};
+
+// FUNCTION: STARFLEETOP 0x005ccd8e
+void fn_005ccd8e_vector::fn_005ccd8e(unsigned int count, const fn_005ccd8e_elem& value)
+{
+	if( size() < count )
+		fn_005ccf59( end(), count - size(), value );
+	else if( count < size() )
+		fn_005cd17c( begin() + count, end() );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005ccdef_owner
 {
