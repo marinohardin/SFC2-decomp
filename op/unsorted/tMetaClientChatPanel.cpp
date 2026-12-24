@@ -24,6 +24,15 @@ tMetaClientChatPanel::~tMetaClientChatPanel()
 	field_d8 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x005fc25a
+bool tMetaClientChatPanel::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_005d3c14();
+	guard.Leave();
+	return false;
+}
+
 void fn_004be0d0();
 void fn_004be3e3();
 

@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "Common/Thread/ThreadPool.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -20,3 +21,9 @@ void fn_006f38c0()
 // FUNCTION: STARFLEETOP 0x006f3900
 // FUNCTION: STARFLEETOP 0x006f38f0
 fn_0074d8ad_Object g_00c7f780;
+
+// HYPOTHESIS: the member's name, after tDynamicAllocator's.
+// FUNCTION: STARFLEETOP 0x006f3960
+// FUNCTION: STARFLEETOP 0x006f3950
+// FUNCTION: STARFLEETOP 0x006f3930
+tCleanupGlobalPointer< tThreadPool > tThreadPool::fCleanupSingletion = &tThreadPool::fThreadPool;

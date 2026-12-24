@@ -11,6 +11,7 @@
 #include <list>
 
 #include "Common/BaseTypes.h"
+#include "Common/CleanupGlobalPointer.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Timer/PerformanceCounter.h"
 
@@ -141,6 +142,8 @@ private:
 	~tThreadPool();
 
 	static tThreadPool* fThreadPool;
+	friend class tCleanupGlobalPointer< tThreadPool >;
+	static tCleanupGlobalPointer< tThreadPool > fCleanupSingletion;
 
 	// HYPOTHESIS: a queued item is the work item and context QueueWorkItem was given; member
 	// names are not recovered.

@@ -11,6 +11,7 @@ struct fn_00571ade_pair {
 	long first;
 	fn_005717f7_vector second;
 	~fn_00571ade_pair();
+	void* fn_00707380(unsigned char flags);
 };
 
 #endif // fn_00571ade_pair_h

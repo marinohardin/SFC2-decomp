@@ -4,6 +4,42 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/fn_00571ade_pair.h"
+#include "Common/Database/Database.h"
+
+namespace nDatabase { class tID; }
+
+// The storage's index value, whose destructor is 0x0070ca70.
+// MATCH-ONLY: specialized so that it can carry the deleting destructor below, with the
+// destructor left out of line.
+namespace std
+{
+	template<> struct pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>
+	{
+		~pair();
+		void* fn_007073a0(unsigned char flags);
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x00707380
+void* fn_00571ade_pair::fn_00707380(unsigned char flags)
+{
+	// MATCH-ONLY: spells out a deleting destructor of a class with no virtual destructor.
+	this->fn_00571ade_pair::~fn_00571ade_pair();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x007073a0
+void* std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>::fn_007073a0(unsigned char flags)
+{
+	// MATCH-ONLY: as for 0x00707380.
+	this->~pair();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
 
 extern "C" int atexit(void (*func)(void));
 

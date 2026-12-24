@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "Common/Log/Log.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -20,3 +21,8 @@ void fn_0070fe40()
 // FUNCTION: STARFLEETOP 0x0070fe80
 // FUNCTION: STARFLEETOP 0x0070fe70
 fn_0074d8ad_Object g_00c7fcd8;
+
+// FUNCTION: STARFLEETOP 0x0070fee0
+// FUNCTION: STARFLEETOP 0x0070fed0
+// FUNCTION: STARFLEETOP 0x0070feb0
+tCleanupGlobalPointer< nLog::tLog > nLog::tLog::fCleanupSingletion = &nLog::tLog::fLog;

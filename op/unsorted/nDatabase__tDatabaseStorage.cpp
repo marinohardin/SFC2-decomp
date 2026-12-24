@@ -8,6 +8,7 @@
 namespace nDatabase
 {
 
+// FUNCTION: STARFLEETOP 0x0070b3d0
 // FUNCTION: STARFLEETOP 0x007126d0
 tDatabaseStorage::~tDatabaseStorage()
 {

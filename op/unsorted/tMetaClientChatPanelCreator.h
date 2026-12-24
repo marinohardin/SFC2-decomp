@@ -15,6 +15,7 @@ class tMetaClientChatPanel : public tMetaClientPanel
 public:
     tMetaClientChatPanel();
     virtual ~tMetaClientChatPanel();
+    virtual bool fn_slot3(void);
 
 protected:
     // +0xd8: deleted by the destructor under the relay's lock.
