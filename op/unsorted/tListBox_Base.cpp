@@ -33,6 +33,7 @@ tListBox_Base::tListBox_Base()
 	( *added.first ).second = colors;
 }
 
+// FUNCTION: STARFLEETOP 0x004c617d
 // FUNCTION: STARFLEETOP 0x004c619e
 tListBox_Base::~tListBox_Base()
 {

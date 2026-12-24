@@ -19,6 +19,7 @@ public:
 	char m_szD4[0x20];
 };
 
+// FUNCTION: STARFLEETOP 0x0048ed47
 // FUNCTION: STARFLEETOP 0x0048ed63
 tFighterRearmEntry::~tFighterRearmEntry()
 {

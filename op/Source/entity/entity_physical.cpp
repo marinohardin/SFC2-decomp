@@ -651,6 +651,7 @@ void tPhysicalEntity::vfunction39(int aID)
 // The compiler emits the frame setup and this body as one function, so the rebuilt code
 // is the original's 10 bytes at 0x00413dd6 followed by its 200 bytes here; scored against
 // 0x00413de0 alone, everything after the frame setup is offset by those 10 bytes.
+// FUNCTION: STARFLEETOP 0x004130b4
 // FUNCTION: STARFLEETOP 0x00413dd6
 tPhysicalEntity::~tPhysicalEntity()
 {

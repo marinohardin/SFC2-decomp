@@ -594,6 +594,14 @@ tPlayingTeamInfo::tPlayingTeamInfo( const tPlayingTeamInfo& source )
 {
 }
 
+// MATCH-ONLY: tID's destructor (0x006fa430) is written here, not with its constructor in
+// fn_006FA000.cpp, whose profile makes a different deleting destructor.
+// FUNCTION: STARFLEETOP 0x00427b7a
+// FUNCTION: STARFLEETOP 0x006fa430
+nDatabase::tID::~tID()
+{
+}
+
 // MATCH-ONLY: the implicit destructor, written out; not inlined into the deleting destructor,
 // whose call the linker bound to the copy at 0x0053e638.
 // FUNCTION: STARFLEETOP 0x00427b96

@@ -51,6 +51,12 @@ tEngineGroupSystem::tEngineGroupSystem(fn_owner_type* param_1, int param_2, int*
     field_48 = 0.0;
 }
 
+// FUNCTION: STARFLEETOP 0x0043952e
+// FUNCTION: STARFLEETOP 0x0043954a
+tEngineGroupSystem::~tEngineGroupSystem()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00439588
 int tEngineGroupSystem::vfunction17()
 {

@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/DataStore/Streamable.h"
+#include "Common/Database/DatabaseID.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -42,3 +43,9 @@ void fn_006fa390()
 // FUNCTION: STARFLEETOP 0x006fa3d0
 // FUNCTION: STARFLEETOP 0x006fa3c0
 fn_0074d8ad_Object g_00c7f880;
+
+// FUNCTION: STARFLEETOP 0x006fa410
+nDatabase::tID::tID( int32u objectID )
+{
+	fObjectID = objectID;
+}
