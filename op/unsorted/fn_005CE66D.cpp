@@ -9,3 +9,24 @@
 // FUNCTION: STARFLEETOP 0x005ce6a0
 // FUNCTION: STARFLEETOP 0x005ce66d
 std::string g_00c388b8 = "MessengerRelayNameC";
+
+#include "Common/MemberCallback.h"
+#include "unsorted/nAsyncMessengerProcedures__tRelayMessage.h"
+
+// The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005ce6b9
+nAsyncMessengerProcedures::tRelayMessage::tRelayMessage() :
+	field_7c( 0 )
+{
+	fn_00718f10( 2, new tMemberCallback<tRelayMessage,const nDataStore::tBuffer*>( this, fn_005ce7f5 ) );
+	fn_00718f10( 3, new tMemberCallback<tRelayMessage,const nDataStore::tBuffer*>( this, fn_005ce91d ) );
+	fn_00718f10( 4, new tMemberCallback<tRelayMessage,const nDataStore::tBuffer*>( this, fn_005ceaf3 ) );
+	fn_00718f10( 5, new tMemberCallback<tRelayMessage,const nDataStore::tBuffer*>( this, fn_005cec58 ) );
+	fn_00719050();
+}
