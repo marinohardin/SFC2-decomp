@@ -60,17 +60,13 @@
 
 
 
-// MATCH-ONLY: never called; the vftable it needs makes VC6 emit the do_get overloads above out of
-// line. HYPOTHESIS: in the original use_facet's new num_get did so.
-std::locale::facet* fn_004055d4_Emit()
-{
-    return new std::num_get<char, fn_004055d4_Iter>;
-}
-
 #include <string.h>
 #include <string>
 #include "unsorted/fn_004067db_String.h"
 #include "unsorted/fn_00403ff1_Streambuf.h"
+#include "unsorted/fn_00402b90_Obj.h"
+
+fn_00402b90_Obj* fn_004066f1(fn_00402b90_Obj* p);
 
 // HYPOTHESIS: true when the string equals the text, through the library's compare. The bytes
 // are the original's; only the callee's name differs: the exe address is known as
@@ -79,6 +75,30 @@ std::locale::facet* fn_004055d4_Emit()
 char fn_0040503b(const std::string& param_1, char* param_2)
 {
     return ((const fn_004067db_String*)&param_1)->compare(param_2) == 0;
+}
+
+// The library's use_facet for num_get<char>, as the header writes it. Its new num_get makes VC6
+// emit the do_get overloads above.
+// MATCH-ONLY: a specialization, so that the call names the library's _Save as 0x004066f1 is claimed.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0040505e
+template<> const std::num_get<char, fn_004055d4_Iter>& use_facet(const std::locale& _L, const std::num_get<char, fn_004055d4_Iter>*, bool _Cfacet)
+{
+    static const std::locale::facet* _Psave = 0;
+    std::_Lockit _Lk;
+    size_t _Id = std::num_get<char, fn_004055d4_Iter>::id;
+    const std::locale::facet* _Pf = _L._Getfacet(_Id, true);
+    if (_Pf != 0)
+        ;
+    else if (!_Cfacet || !_L._Iscloc())
+        throw std::bad_cast("missing locale facet");
+    else if (_Psave != 0)
+        _Pf = _Psave;
+    else
+        _Pf = _Psave = (const std::locale::facet*)fn_004066f1((fn_00402b90_Obj*)new std::num_get<char, fn_004055d4_Iter>);
+    return *(const std::num_get<char, fn_004055d4_Iter>*)_Pf;
+}
 }
 
 // FUNCTION: STARFLEETOP 0x00405f77

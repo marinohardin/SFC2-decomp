@@ -62,4 +62,10 @@ template<> inline fn_004055d4_Iter std::num_get<char, fn_004055d4_Iter>::do_get(
     return (_F);
 }
 
+// Defined in fn_00405000.cpp (0x0040505e); declared here so that no other unit instantiates it.
+namespace std
+{
+template<> const std::num_get<char, fn_004055d4_Iter>& use_facet(const std::locale& _L, const std::num_get<char, fn_004055d4_Iter>*, bool _Cfacet);
+}
+
 #endif // fn_004055d4_do_get_h
