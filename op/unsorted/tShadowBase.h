@@ -605,7 +605,8 @@ public:
 
 // HYPOTHESIS: the object at +0xad4 of a ship, as 0x004a99eb sees it: slots 101 to 106 (offsets
 // 0x190 to 0x1a4) each return one of the six objects tShadowBase keeps in me74, and slot 148 (offset 0x24c)
-// returns the weapon for a slot number (0x31 plus the index).
+// returns the weapon for a slot number (0x31 plus the index). vfunction18 takes one argument
+// (0x004a6360 passes 1).
 class fn_004a99eb_Object
 {
 public:
@@ -626,7 +627,7 @@ public:
 	virtual void vfunction15();
 	virtual void vfunction16();
 	virtual void vfunction17();
-	virtual void vfunction18();
+	virtual void vfunction18( long param_1 );
 	virtual void vfunction19();
 	virtual void vfunction20();
 	virtual void vfunction21();
