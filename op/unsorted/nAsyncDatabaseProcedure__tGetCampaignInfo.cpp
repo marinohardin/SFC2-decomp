@@ -1,14 +1,14 @@
-#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
 
 namespace nAsyncDatabaseProcedure
 {
 
-// HYPOTHESIS: the class is named by RTTI; its members are unknown.
-class tGetCampaignInfo : public tAsyncDatabaseProcedure
-{
-public:
-	virtual ~tGetCampaignInfo();
-};
+// tGetCampaignInfo is in unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h; empty lines keep
+// the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00573c9c
 // FUNCTION: STARFLEETOP 0x00573cb8
