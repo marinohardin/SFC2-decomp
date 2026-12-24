@@ -4,7 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/BaseTypes.h"
+#include "Common/Thread/Thread.h"
+#include "Switch/Switch.h"
 #include "unsorted/tRelay.h"
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8). The original sets no unwind state before calling it in ~tRelay.
@@ -25,6 +30,13 @@ inline tOptex::~tOptex() throw()
 			::CloseHandle(fFileMapping);
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005d3b7c
+tRelay::tRelay() :
+	field_b8( fn_005d4c97()->DefaultThreadObjectUse() ),
+	field_cc( (int32u)nSwitch::tSwitch::fn_00713b20() )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x005d3bdb

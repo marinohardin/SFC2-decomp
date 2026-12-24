@@ -5,6 +5,7 @@
 
 #include "Common/DataStore/Streamable.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tEmpireEconomicStatus.h"
 #include "unsorted/tDistanceToEmpireBase.h"
@@ -43,8 +44,7 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// MATCH-ONLY: the header keeps the tOptex inside field_0c, so it is destroyed by hand. The
-// destructor itself (0x005b67cf) is not claimed: that shape does not match it.
+// The destructor itself (0x005b67cf) is not claimed.
 // FUNCTION: STARFLEETOP 0x005b666d
 tEmpireEconomicStatus::~tEmpireEconomicStatus()
 {
@@ -53,7 +53,16 @@ tEmpireEconomicStatus::~tEmpireEconomicStatus()
 	// The original waits for the lock once before destroying it.
 	optex->Enter();
 	optex->Leave();
-	optex->~tOptex();
+}
+
+// FUNCTION: STARFLEETOP 0x005b6689
+tEmpireEconomicStatus::tEmpireEconomicStatus( long first, long second, float third ) :
+	m0c( first ),
+	m10( second ),
+	m14( third )
+{
+	field_18.Enter();
+	field_18.Leave();
 }
 
 // HYPOTHESIS: an assignment; the two longs are read by tDistanceToEmpireBase's locked readers,
@@ -84,7 +93,16 @@ float tEmpireEconomicStatus::fn_005b681f()
 	return value;
 }
 
-// HYPOTHESIS: field_0c holds three floats and, at +0x18 of the object, a tOptex.
+// FUNCTION: STARFLEETOP 0x005b6845
+void tEmpireEconomicStatus::StreamOut( nDataStore::tOutput& output ) const
+{
+	tOptex::tGuard guard( (tOptex*)&field_18 );
+	// MATCH-ONLY: the casts name the writes the linker folded into 0x00535919.
+	output << (int32u)m0c << (int32u)m10 << m14;
+	guard.Leave();
+}
+
+// HYPOTHESIS: the read takes all three values as floats, the first two being longs elsewhere.
 // FUNCTION: STARFLEETOP 0x005b68a4
 void tEmpireEconomicStatus::fn_005b68a4( nDataStore::tInput& input )
 {

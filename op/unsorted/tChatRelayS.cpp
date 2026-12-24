@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tMapRelayS.h"
+#include "unsorted/tNotifierAgent.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -30,6 +31,8 @@ class tChatRelayS : public tRelay
 public:
 
 	virtual ~tChatRelayS();					// STARFLEETOP 0x005cae82
+	// Slot 3 (0x005cafe2).
+	virtual bool	fn_slot3( void );
 	// Slot 4 (0x005caf09).
 	virtual void	fn_slot4( void );
 
@@ -67,4 +70,17 @@ void tChatRelayS::fn_slot4( void )
 	fn_0071b620( 4, new tMemberCallback< tChatRelayS, nSwitch::tAsyncProcedure** >( this, fn_005cb126 ) );
 	fn_0071b620( 5, new tMemberCallback< tChatRelayS, nSwitch::tAsyncProcedure** >( this, fn_005cb18f ) );
 	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005cafe2
+bool tChatRelayS::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	{
+		tNotifierAgent agent;
+		agent.fn_005cc106( *(const nSwitch::tUniqueName*)fn_slot8(), 5 );
+		fn_005d3c14();
+	}
+	guard.Leave();
+	return false;
 }
