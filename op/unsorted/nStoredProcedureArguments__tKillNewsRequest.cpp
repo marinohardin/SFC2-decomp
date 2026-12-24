@@ -11,6 +11,7 @@ namespace nStoredProcedureArguments { class tKillNewsRequest : public nDataStore
 	{
 	public:
 		tKillNewsRequest();
+		tKillNewsRequest( const tNewsStory::tDetailTime& time );
 		virtual ~tKillNewsRequest();
 
 	protected:
@@ -20,6 +21,12 @@ namespace nStoredProcedureArguments { class tKillNewsRequest : public nDataStore
 
 // FUNCTION: STARFLEETOP 0x0055cc14
 nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0055cc69
+nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest( const tNewsStory::tDetailTime& time )
+	: field_0c( time )
 {
 }
 

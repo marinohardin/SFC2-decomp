@@ -10,11 +10,18 @@
 namespace nStoredProcedureArguments { class tRequestRemoveBase : public nDataStore::tStreamable
 	{
 	public:
+		tRequestRemoveBase();
 		virtual ~tRequestRemoveBase();
 
 	protected:
 		tCompressedPosition field_0c;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0055e8bf
+nStoredProcedureArguments::tRequestRemoveBase::tRequestRemoveBase()
+	: field_0c( -1, -1 )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0055e966

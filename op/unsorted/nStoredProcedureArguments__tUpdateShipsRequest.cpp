@@ -23,6 +23,13 @@ tUpdateShipsRequest::tUpdateShipsRequest()
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055c783 ??1tUpdateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x0055c7b8
+tUpdateShipsRequest::tUpdateShipsRequest( const std::vector<nDatabase::tDatabaseObjectUpdate>& updates, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_3 )
+	: tRequestWithResponse( replyAddress, param_3 )
+{
+	fn_0055c896( updates );
+}
+
 // FUNCTION: STARFLEETOP 0x0055c830
 tUpdateShipsRequest::tUpdateShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )
