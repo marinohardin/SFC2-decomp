@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_00568538_object.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 
@@ -34,6 +35,9 @@ namespace nStoredProcedureArguments
 			// HYPOTHESIS: returns the IDs of the ships killed; the exe shares the code with other
 			// getters.
 			std::vector<nDatabase::tID>& fn_0058c2e1();
+			// HYPOTHESIS: the response's copy assignment; the cast names 0x00568538 as
+			// unsorted/fn_00568538.cpp claims it, on a placeholder class.
+			void fn_00568538( const tKillShipsResponse& response ) { *(fn_00568538_object*)this = (const fn_00568538_object&)response; }
 
 			std::vector<nDatabase::tID> m_10;
 		};

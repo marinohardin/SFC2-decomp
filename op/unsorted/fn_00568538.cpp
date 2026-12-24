@@ -3,22 +3,22 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <vector>
-#include "Common/Database/DatabaseID.h"
+// The class is declared in unsorted/fn_00568538_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_00568538_object.h"
 
-// HYPOTHESIS: the object KillShips hands its response to (nAsyncDatabaseProcedure's
-// tObject_00568538); it has the response's layout, and this is its copy assignment.
-class fn_00568538_object
-{
-public:
-	fn_00568538_object& operator=( const fn_00568538_object& other );
 
-	char							fField00[4];
-	int								fField04;
-	char							fField08;
-	int								fField0c;
-	std::vector< nDatabase::tID >	fField10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00568538
 fn_00568538_object& fn_00568538_object::operator=( const fn_00568538_object& other )
