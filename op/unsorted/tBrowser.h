@@ -10,6 +10,8 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tVisObject.h"
 
+class fn_0068d830_Item;	// unsorted/tHtmlParser.h
+
 class tBrowser : public tVisObject
 {
 public:
@@ -23,7 +25,8 @@ public:
 	// HYPOTHESIS: the page's name: slot 24 (0x004c5744) assigns the string it is
 	// given to it.
 	tString field_68;
-	unsigned char field_90[ 0xb4 - 0x90 ];
+	fn_0068d830_Item *field_90;	// HYPOTHESIS: the parsed page, which the browser owns (0x004c5615)
+	unsigned char field_94[ 0xb4 - 0x94 ];
 };
 
 typedef char tBrowser_size_is_0xb4[ sizeof( tBrowser ) == 0xb4 ? 1 : -1 ];

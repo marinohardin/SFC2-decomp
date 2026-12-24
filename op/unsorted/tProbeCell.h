@@ -22,16 +22,6 @@ public:
 	virtual float* fn_00503f01();
 	void* operator new(size_t size);
 	void operator delete(void* p) throw();	// MATCH-ONLY: without throw() tFx_Probe's destructor gets an EH frame the original lacks
-	float m0c;
-	float m10;
-	float m14;
-	float m18;
-	float m1c;
-	float m20;
-	float m24;
-	float m28;
-	float m2c;
-	float m30;
 	tProbeCell* m34;	// the next cell
 	tProbeCell* m38;	// the previous cell
 	tPoint3 m3c;	// the position

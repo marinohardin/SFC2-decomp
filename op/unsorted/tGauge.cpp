@@ -7,8 +7,15 @@
 #include "unsorted/tGauge.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tValueBase.h"
 
 extern float g_007a166c;
+
+// MATCH-ONLY: the compare 0x004c40f4 expands, with its tolerance.
+inline bool fn_nearlyEqual( const float &a, float b, float tolerance )
+{
+	return a + tolerance > b && a - tolerance < b;
+}
 
 // FUNCTION: STARFLEETOP 0x004c3e89
 tGauge::tGauge()
@@ -39,6 +46,70 @@ void tGauge::vfunction1( long param_1 )
 	case 3:
 		vfunction42();
 		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c4088
+void tGauge::vfunction42()
+{
+	tMinMaxFloat *value = dynamic_cast< tMinMaxFloat * >( field_0x4 );
+	if ( value )
+	{
+		fn_004c4162( value->get_m20() );
+		fn_004c40f4( value->get_m1c() );
+		vfunction41( *value );
+	}
+	unsigned char &changed = field_a0;
+	if ( changed )
+	{
+		fn_0045f4c2();
+		changed = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c40f4
+void tGauge::fn_004c40f4( float f )
+{
+	const float &low = field_98;
+	if ( f < low )
+		f = low;
+	if ( !fn_nearlyEqual( field_9c, f, 1e-06f ) )
+	{
+		field_9c = f;
+		field_a0 = 1;
+		if ( f < field_94 )
+			vfunction41( f );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c4162
+void tGauge::fn_004c4162( float f )
+{
+	const float &high = field_9c;
+	if ( f > high )
+		f = high;
+	if ( !fn_nearlyEqual( field_98, f, 1e-06f ) )
+	{
+		field_98 = f;
+		field_a0 = 1;
+		if ( f > field_94 )
+			vfunction41( f );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c41d0
+void tGauge::vfunction41( float f )
+{
+	const float &low = field_98;
+	if ( f < low )
+		f = low;
+	const float &high = field_9c;
+	if ( f > high )
+		f = high;
+	if ( !fn_nearlyEqual( field_94, f, 1e-06f ) )
+	{
+		field_94 = f;
+		field_a0 = 1;
 	}
 }
 

@@ -16,6 +16,8 @@ public:
 	int fn_004e0ea5();
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004e1098(float param_1);
+	// HYPOTHESIS: returns the damage for a roll and a range, negated when the roll misses.
+	int fn_004e11e4(int roll, float range);
 	virtual int vfunction133();
 	virtual void vfunction124(int param_1);
 	virtual void vfunction148();

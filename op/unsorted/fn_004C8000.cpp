@@ -2,6 +2,97 @@
 
 #include "unsorted/tScrollBar.h"
 #include "unsorted/tScrollBarButton.h"
+#include "unsorted/tEvtMgr.h"
+
+// HYPOTHESIS: finds the object to scroll by a name (fn_004C7B45.cpp declares it with the button).
+tObjBase *fn_004c7c18( fn_004c7b45_Object *button, unsigned char *target );
+
+// HYPOTHESIS: sends the event to the object the bar scrolls, or to the event queue without one.
+// FUNCTION: STARFLEETOP 0x004c8a57
+void tScrollBar::fn_004c8a57( int part, int a )
+{
+	if ( !field_D4 && field_AC.mStrLen() )
+	{
+		if ( field_D8 > 0 )
+		{
+			field_D8--;
+			field_D4 = fn_004c7c18( (fn_004c7b45_Object *)this, (unsigned char *)&field_AC );
+		}
+	}
+
+	c_tListBox_Base_Event event;
+	event.field_00 = 0xd;
+	event.field_04 = 0;
+	event.field_08 = 0;
+	event.field_0C = field_48;
+	event.field_10 = this;
+	event.field_14 = part;
+	event.field_18 = a;
+	event.field_1C = field_D4;
+	field_A0 = fn_00672870();
+	if ( field_D4 )
+		field_D4->vfunction31( &event );
+	else
+		g_00c69828.fn_006932f0( (fn_006932f0_Event *)&event );
+}
+
+// FUNCTION: STARFLEETOP 0x004c8afe
+void tScrollBar::fn_004c8afe( tRect *rect )
+{
+	int width = field_72.mWidth() * 2;
+	int height = field_72.mHeight() * 2;
+	int margin = width > height ? width : height;
+	*rect = field_34;
+	// HYPOTHESIS: the SDK's inline tRect::mInset( -margin, -margin ), as in 0x004c8c6a.
+	int deltaX = -margin;
+	int deltaY = -margin;
+	rect->left += (short)deltaX;  rect->right  -= (short)deltaX;
+	rect->top  += (short)deltaY;  rect->bottom -= (short)deltaY;
+}
+
+// FUNCTION: STARFLEETOP 0x004c8b60
+void tScrollBar::fn_004c8b60( int x, int y )
+{
+	int position;
+	int top;
+	tRect area;
+	fn_004c8afe( &area );
+	if ( !area.mPointInside( x, y ) )
+	{
+		position = field_6C;
+		top = field_8E;
+	}
+	else
+	{
+		int track = field_34.mHeight() - field_72.mHeight();
+		if ( track <= 0 )
+			return;
+
+		top = field_8E - field_96 + y;
+		if ( top < field_34.top )
+			top = field_34.top;
+		else if ( top > field_34.top + track )
+			top = field_34.top + track;
+
+		double fraction = (double)( top - field_34.top ) / track;
+		position = (int)( fraction * ( field_68 - field_64 ) + field_64 );
+	}
+
+	if ( position < field_64 )
+		position = field_64;
+	if ( position > field_68 )
+		position = field_68;
+	if ( position != field_98 )
+	{
+		field_98 = position;
+		fn_004c8a57( 8, position );
+	}
+	if ( top != field_92 )
+	{
+		field_92 = top;
+		fn_0045f4c2();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x004c8c6a
 void tScrollBar::fn_004c8c6a( int x, int y )

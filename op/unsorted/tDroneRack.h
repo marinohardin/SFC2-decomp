@@ -7,9 +7,24 @@
 #define tDroneRack_h 1
 
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/tObfuscatedNumber.h"
 
 // HYPOTHESIS: a byte per rack, from A on, that the creators copy into field_4b8.
 extern const char g_0079e0d0[];
+
+// HYPOTHESIS: the type of tDroneRack's two counts. The constructor 0x004dacb8 expands
+// tObfuscatedNumber's for each before it stores the vftable; the other functions work on the
+// stored word, key included, and these operators give them that word.
+class fn_004dacb8_count_type : public tObfuscatedNumber
+{
+public:
+	operator long &() { return m00; }
+	void operator=(long stored) { m00 = stored; }
+	void operator+=(long count) { m00 += count; }
+	void operator-=(int count){ m00 -= count; }
+	void operator++(int) { m00++; }
+	void operator--(int) { m00--; }
+};
 
 class tDroneRack : public tBaseWeapon
 {
@@ -59,8 +74,8 @@ public:
 	// HYPOTHESIS: a flag, tested against 1 by 0x004db1d8.
 	char field_478;
 	char pad479[0x47c - 0x479];
-	long field_47c;
-	long field_480;
+	fn_004dacb8_count_type field_47c;
+	fn_004dacb8_count_type field_480;
 	// Initialized as four consecutive floats by 0x004dacb8.
 	float field_484[4];
 	char pad494[0x4b4 - 0x494];

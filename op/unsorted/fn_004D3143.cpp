@@ -22,11 +22,11 @@ tUIStage::tUIStage()
 	m53c = 0;
 }
 
-// HYPOTHESIS: the global at 0x009254f8 is the object whose method 0x004bf6b9 takes two longs;
-// its class is declared only inside fn_004D2000.cpp (fn_004cb4a7_target).
-class fn_004d3ef7_object;
-
 #include "unsorted/fn_004bf6b9_owner.h"
+
+
+
+
 
 
 

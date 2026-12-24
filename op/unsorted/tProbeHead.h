@@ -14,6 +14,17 @@ public:
 	virtual void vfunction0(void *a);	// tFx_Probe::vfunction2 0x0050413e draws each cell and the head through it with the view
 	char m04;
 	float m08;
+	// 0x004ed0a6 (slot 0) reads these for both classes.
+	float m0c;	// +0x0c to +0x14: the colour, scaled by m18
+	float m10;
+	float m14;
+	float m18;	// the brightness: moves at random by up to m1c, kept between m20 and 1
+	float m1c;
+	float m20;
+	float m24;	// +0x24 to +0x30: the texture coordinates u, v, u, v
+	float m28;
+	float m2c;
+	float m30;
 };
 
 // 0x40 bytes: tFx_Probe holds one at +0x40 and its constructor 0x00503fed stores the owning
@@ -31,16 +42,6 @@ public:
 	virtual float vfunction6();	// 0x00504078
 	virtual float vfunction7();
 	virtual void *vfunction8();	// HYPOTHESIS: the type (the owner's point at +0x20)
-	float m0c;
-	float m10;
-	float m14;
-	float m18;
-	float m1c;
-	float m20;
-	float m24;
-	float m28;
-	float m2c;
-	float m30;
 	char pad34[8];
 	void* m3c;
 };

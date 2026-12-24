@@ -65,6 +65,81 @@ int tFusionCannon::vfunction133()
 	return result;
 }
 
+extern float g_007962f8;	// 10.0f
+
+// The four damage tables and the six ranges their columns start from, as tFusionCannon's other
+// slots use them, and one more range entry of 8.0f.
+extern unsigned char g_008564a4[][6];
+extern unsigned char g_008564c8[][6];
+extern unsigned char g_008564ec[][6];
+extern unsigned char g_00856510[][6];
+extern unsigned char g_00856534[];
+extern unsigned char g_007a72c0[];
+
+// FUNCTION: STARFLEETOP 0x004df26c
+int tFusionCannon::fn_004df26c(int step, float range)
+{
+	int column = 0;
+	switch (field_100)
+	{
+	case 1:
+		step--;
+		if (step < 0)
+			step = 0;
+		break;
+	case 2:
+		step--;
+		if (step < 0)
+			step = 0;
+		if (field_fc != 1)
+		{
+			range -= g_007962f8;
+			if (range < g_007962f8)
+				range = g_007962f8;
+		}
+		break;
+	}
+	while (range >= ((const float *)g_00856534)[column])
+	{
+		column++;
+		if (column >= 6)
+			return 0;
+	}
+	int damage = 0;
+	while (step > 6)
+	{
+		step--;
+		column++;
+		if (column >= 6)
+			return 0;
+	}
+	int row = step - 1;
+	if (fWeaponType == 0x13)
+	{
+		switch ((unsigned char)field_fc)
+		{
+		case 0:
+			damage = g_008564a4[0][row * 6 + column];
+			break;
+		case 1:
+			if (range <= *(const float *)g_007a72c0 * g_007962f8)
+				damage = g_008564c8[0][row * 6 + column];
+			else
+				damage = 0;
+			break;
+		case 7:
+			if (range <= *(const float *)g_007a72c0 * g_007962f8)
+				damage = g_008564ec[0][row * 6 + column];
+			else
+				damage = 0;
+			break;
+		}
+	}
+	else
+		damage = g_00856510[0][row * 6 + column];
+	return damage;
+}
+
 // FUNCTION: STARFLEETOP 0x004df37b
 bool tFusionCannon::vfunction134()
 {

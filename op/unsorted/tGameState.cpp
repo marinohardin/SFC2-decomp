@@ -599,12 +599,12 @@ void fn_0046a428()
 		fn_0046a46a(state);
 }
 
-// HYPOTHESIS: the object returned by 0x004bcfd3 is unnamed; 0x004bd088 is a method on it.
-class tUnnamed_004bcfd3
-{
-public:
-	void fn_004bd088();
-};
+#include "unsorted/tUnnamed_004bcfd3.h"
+
+
+
+
+
 
 tUnnamed_004bcfd3 *fn_004bcfd3();
 

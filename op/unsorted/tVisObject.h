@@ -172,7 +172,7 @@ struct c_tListBox_Base_Event
 	int field_00;	// the event type
 	int field_04;	// HYPOTHESIS: the x of a mouse event
 	int field_08;	// HYPOTHESIS: the y of a mouse event
-	unsigned char field_0C[ 0x10 - 0x0c ];
+	int field_0C;	// HYPOTHESIS: the sender's +0x48 (0x004c8a57)
 	tObjBase *field_10;	// the sender
 	int field_14;	// the scroll action, 1 to 9
 	int field_18;	// the position for action 3

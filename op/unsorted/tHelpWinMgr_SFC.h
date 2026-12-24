@@ -32,8 +32,9 @@ public:
         // 0x004c56b9: hands the four values on to tObjBase's slot 9 (0x0067cc70).
         virtual void vfunction9( short left, short top, short right, short bottom );
         // HYPOTHESIS: 0x004c5615 (two arguments); tFrame's 0x004c5af7 calls it on its browser
-        // with its first argument and a rectangle 300 wide.
-        void fn_004c5615( int param_1, const tRect *rect );
+        // with its first argument and a rectangle 300 wide. The first argument is the page's
+        // text, used as a const char *; true when the text gave a page.
+        bool fn_004c5615( int param_1, const tRect *rect );
     };
 
     // The frame the browser is shown in. Object size 0x68 (the analysis's estimate; the

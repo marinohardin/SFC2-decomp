@@ -8,6 +8,7 @@
 extern long g_00934068;
 extern tPoint2 g_009340b8[4];	// HYPOTHESIS: the texture corners of the four frames (0x20 bytes, up to g_009340d8)
 extern bool g_009340d8;
+extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
 
 float fn_004baeb1(float x);
 
@@ -20,6 +21,19 @@ tFx_ESGLance::tFx_ESGLance()
 	{
 		g_00934068 = g_008cc620->vfunction2( "assets/textures/lance3.bmp", 1, 0, 0 );
 		g_009340d8 = 1;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004f248a
+void tFx_ESGLance::fn_004f248a()
+{
+	const float frames = 4.0f;
+	float t = g_0092f61c * frames;
+	t -= (int)t;
+	field_3c = (int)(frames - (t < 1.0f ? t * frames : 3.0f));
+	if (field_3c > 3)
+	{
+		field_3c = 0;
 	}
 }
 

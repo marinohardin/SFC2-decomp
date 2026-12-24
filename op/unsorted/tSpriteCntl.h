@@ -21,11 +21,13 @@ public:
 	// first and itself to the other two.
 	// HYPOTHESIS: 0x004c99f4 is a member of this class (it lies outside the class's range) and
 	// copies the flag bits at +0x4 from the other object; the argument types.
-	void fn_004c99f4( tSpriteCntl *other );
+	tSpriteCntl *fn_004c99f4( tSpriteCntl *other );
 	void fn_006860f0( class tControl *control );
 	void fn_00685fc0( class tControl *control );
 
-	unsigned char field_04[ 0x8 - 0x4 ];
+	// HYPOTHESIS: two flag bits; 0x004c99f4 copies them one at a time.
+	unsigned char field_04_0 : 1;
+	unsigned char field_04_1 : 1;
 	// HYPOTHESIS: vectors of pointers, from the folded destructor 0x00571a7a.
 	fn_005717f7_vector field_08;
 	fn_005717f7_vector field_18;

@@ -60,6 +60,8 @@ public:
     int fn_004dcdde(int param_1, int param_2);
     void fn_004dd269();
     void fn_004dd3cb(int aIndex);
+    // HYPOTHESIS: the return and argument types, from the call in 0x004dd3cb.
+    int fn_004dda82(int param_1, float param_2);
     // HYPOTHESIS: a count 0x0044cb6f sums over the ship's ESGs.
     int fn_004dd414();
     void fn_004dd438(float param_1);
