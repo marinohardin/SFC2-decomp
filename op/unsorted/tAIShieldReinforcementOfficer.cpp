@@ -25,14 +25,14 @@ struct fn_00524933_Entry
 
 extern fn_00524933_Entry g_0096e5c8[6];
 
-class fn_00524933
-{
-public:
-	fn_00524933(fn_00524933_Entry **entries, int count);
-	long fn_005249e6(int aShipID, int *param, float *range);
-	long fn_00524a9c(float *range);
-	char field_0x0[0x48];
-};
+#include "unsorted/fn_00524933.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a float of the exe's at 0x007afee8, the starting range.
 extern float g_007afee8;

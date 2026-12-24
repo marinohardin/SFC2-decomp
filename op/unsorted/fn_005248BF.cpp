@@ -25,6 +25,21 @@ bool fn_005248f5_Range::fn_005248f5(short value)
 	return false;
 }
 
+#include "unsorted/fn_00524933.h"
+
+// HYPOTHESIS: a float of the exe's at 0x007b0358, the value the object starts with.
+extern float g_007b0358;
+
+// FUNCTION: STARFLEETOP 0x00524933
+fn_00524933::fn_00524933(fn_00524933_Entry **entries, int count)
+	: field_0x0(0), field_0x4(count), field_0x8(-1)
+{
+	field_0x44 = g_007b0358;
+	field_0x0 = new fn_00524933_Entry *[field_0x4];
+	for (int i = 0; i < field_0x4; i++)
+		field_0x0[i] = entries[i];
+}
+
 #include "unsorted/fn_00524986_RangeList.h"
 
 

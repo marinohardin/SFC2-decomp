@@ -147,12 +147,8 @@ char __fastcall fn_005229b9(fn_0090bed4_Object *self, int, tEntity *pEntity)
 // HYPOTHESIS: the object 0x00523574 returns for an ID.
 int __fastcall fn_004b94dc(void *self);
 
-// HYPOTHESIS: the index of an entry of the 16-byte table at +0x1694 for a team ID; a member of
-// fn_0090bed4_Object not declared in the header yet, so it is reached through this view.
-class tObject_00522e1b {
-public:
-	int fn_00522e1b(int param_1);
-};
+#include "unsorted/tObject_00522e1b.h"
+#include "unsorted/tAIUnitData.h"
 
 // FUNCTION: STARFLEETOP 0x00522a09
 char fn_0090bed4_Object::fn_00522a09(void *pTeam)
@@ -297,6 +293,18 @@ void fn_0090bed4_Object::fn_00522d1f()
 	m_16b4 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00522d5f
+// HYPOTHESIS: a member of fn_0090bed4_Object; the last argument's use is not known.
+void fn_0090bed4_Object::fn_00522d5f(int param_1, int param_2, float param_3, int param_4)
+{
+	char flag = 1;
+	if (param_4 < 3)
+		flag = 0;
+	int index = ((tObject_00522e1b *)this)->fn_00522e1b(param_2);
+	if (index != -1)
+		((tAIUnitData *)((char *)this + 0x218))->fn_00520cba(param_1, index, param_3, flag);
+}
+
 // HYPOTHESIS: the object 0x00523543 returns (tObject_0051c7af, declared only in fn_00523000.cpp)
 // has this member, taking an ID and returning a pointer or 0.
 class tObject_0051bfce {
@@ -382,5 +390,20 @@ void __fastcall fn_00522e86(char *self)
 	}
 	*(char *)(self + 0x16b4) = 1;
 	fn_00522f1e();
+}
+
+// FUNCTION: STARFLEETOP 0x00522f1e
+void fn_0090bed4_Object::fn_00522f1e()
+{
+	if (m_16b4 != 0) {
+		for (std::list<int>::iterator it = m_16c0.begin(); it != m_16c0.end(); it++) {
+			tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523574(*it);
+			if (pAdmiral != 0) {
+				int index = ((tObject_00522e1b *)this)->fn_00522e1b(fn_004b94dc(pAdmiral));
+				if (index != -1)
+					pAdmiral->fn_0051c1e1((char *)this + 0x1694 + index * 16);
+			}
+		}
+	}
 }
 
