@@ -12,18 +12,20 @@
 
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tHexPoint.h"
+#include "unsorted/fn_00447d69_assign.h"
+#include "unsorted/tTransporterHoldItem.h"
 
-// Written out in unsorted/tMetaMapHex.cpp (0x0053a7d1); tStoresState's implicit copy constructor
-// uses it, so it is declared here before the class.
+// Written out in unsorted/fn_00428259.cpp (0x00428259); tStoresState's implicit copy constructor
+// (0x00427db2) calls it, so it is declared here before the class.
 template<>
-std::vector< tHexPoint >::vector( const std::vector< tHexPoint >& x );
+std::vector< tTransporterHoldItem >::vector( const std::vector< tTransporterHoldItem >& _X );
 
 // HYPOTHESIS: RTTI names the class tStoresState::tMissileInfo; its constructor (0x004514fd)
 // and 0x0045154e are used in Source/states/SupplyDockItem.cpp, and the unwind frame there shows
 // a destructor. 0x0045154e is called both as m80.fn( m7c ) and m7c->fn( &m80 ), so 0x0055e60f
 // returns one too; tSupplyDockMissiles's constructor sets its bytes at +0xc and +0xd to 1.
 // tStoresState's destructor (0x00451f47) destroys a tStreamable base, the missile info at +0xc
-// (through ~tStreamable alone), a vector of tHexPoint at +0xfc and two arrays of four strings.
+// (through ~tStreamable alone), a vector of hold items at +0xfc and two arrays of four strings.
 class tStoresState : public nDataStore::tStreamable
 {
 public:
@@ -137,7 +139,9 @@ public:
 	char mf9;
 	char mfa;
 	char mfb;
-	std::vector<tHexPoint> mfc;
+	// The element is the transporter's hold item: 0x00427db2 copies the vector with 0x00428259, and
+	// the stream functions pass it to that element's operators.
+	std::vector<tTransporterHoldItem> mfc;
 	// The constructor (0x00451e1f) and the stream functions walk the arrays below in three loops.
 	char m10c[3];
 	char m10f[3];

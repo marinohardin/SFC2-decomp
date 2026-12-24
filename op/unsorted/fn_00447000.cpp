@@ -752,50 +752,51 @@ int tShipSystemMask::fn_00447d55(int index)
 #include <vector>
 #include "unsorted/tTransporterHoldItem.h"
 
-// MATCH-ONLY: the library's vector assignment for this element type, written out as the
-// instance's explicit specialization so that its annotation names the one instance.
-// FUNCTION: STARFLEETOP 0x00447d69
-template<>
-std::vector< tTransporterHoldItem >& std::vector< tTransporterHoldItem >::operator=( const std::vector< tTransporterHoldItem >& _X )
-{
-	if( this == &_X )
-		;
-	else if( _X.size() <= size() )
-	{
-		// MATCH-ONLY: the library's copy( _X.begin(), _X.end(), _First ) written out; the original
-		// calls the element assignment out of line in this loop and inlines it in the next branch.
-		tTransporterHoldItem& (tTransporterHoldItem::*assign)( const tTransporterHoldItem& ) = &tTransporterHoldItem::operator=;
-		const_iterator _L = _X.end();
-		iterator _S = _First;
-		const_iterator _F = _X.begin();
-		for( ; _F != _L; ++_S, ++_F )
-			(_S->*assign)( *_F );
-		_Destroy( _S, _Last );
-		_Last = _First + _X.size();
-	}
-	else if( _X.size() <= capacity() )
-	{
-		const_iterator _S = _X.begin() + size();
-		std::copy( _X.begin(), _S, _First );
-		_Ucopy( _S, _X.end(), _Last );
-		_Last = _First + _X.size();
-	}
-	else
-	{
-		_Destroy( _First, _Last );
-		allocator.deallocate( _First, _End - _First );
-		_First = allocator.allocate( _X.size(), (void*)0 );
-		_Last = _Ucopy( _X.begin(), _X.end(), _First );
-		_End = _Last;
-	}
-	return *this;
-}
+#include "unsorted/fn_00447d69_assign.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 template<>
 void std::vector< tTransporterHoldItem >::push_back( const tTransporterHoldItem& _X );
 
 // MATCH-ONLY: the caller of the assignment is not recovered yet (HYPOTHESIS: an assignment
 // operator of a class holding this vector); this use makes the instance emit and is not original code.
+#pragma inline_depth( 0 )
 void fn_00447d69_user( std::vector< tTransporterHoldItem >& a, const std::vector< tTransporterHoldItem >& b )
 {
 	a = b;
@@ -806,6 +807,7 @@ void fn_00447d69_user( std::vector< tTransporterHoldItem >& a, const std::vector
 	// MATCH-ONLY: as above, a use that makes the push_back instance emit.
 	a.push_back( b[0] );
 }
+#pragma inline_depth()
 
 // MATCH-ONLY: the library's push_back for this element type, written out as the instance's
 // explicit specialization; insert( end(), _X ) inlines to insert( _Last, 1, _X ) at 0x00447f65.

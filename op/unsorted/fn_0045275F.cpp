@@ -56,33 +56,33 @@ void fn_0045275f_use( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVec
 	elements->~vector();
 }
 
-#include "Common/DataStore/DataStoreOutput.h"
-#include "unsorted/tTransporterHoldItem.h"
+#include "unsorted/fn_0045288b_write.h"
 
-// HYPOTHESIS: the element is tTransporterHoldItem, a 0x14-byte streamable; the call to the
-// tStreamable operator does not tell the element type apart.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-namespace nDataStore
+// MATCH-ONLY: never called; makes VC6 emit the writer of that header out of line.
+#pragma inline_depth( 0 )
+void fn_0045288b_use( nDataStore::tOutput& output, const std::vector< tTransporterHoldItem >& value )
 {
-
-// FUNCTION: STARFLEETOP 0x0045288b
-template<>
-tOutput& operator<<( tOutput& output, const std::vector< tTransporterHoldItem >& value )
-{
-	int32u size = value.size();
-	output.Write( (const byte*)&size, sizeof( size ) );
-
-	for( std::vector< tTransporterHoldItem >::const_iterator i = value.begin();
-		 i != value.end();
-		 i++ )
-	{
-		output << *i;
-	}
-
-	return output;
+	nDataStore::operator<<( output, value );
 }
+#pragma inline_depth()
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The library's vector::reserve for this element.
 // FUNCTION: STARFLEETOP 0x0045298d
