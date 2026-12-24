@@ -10,8 +10,15 @@
 #include "Common/Settings.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/fn_0043bb7d_owner.h"
+#include "unsorted/fn_00549df6_owner.h"
+#include "unsorted/fn_0054a068_owner.h"
+#include "unsorted/fn_0054a64b_owner.h"
+#include "unsorted/fn_0054a658_owner.h"
+#include "unsorted/fn_0054a672_owner.h"
 #include "unsorted/fn_0057a4ab_Ostream.h"
 #include "unsorted/fn_005db2da_owner.h"
+#include "unsorted/nAsyncShipProcedures__tTradeInShip.h"
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tClientSettings.h"
 #include "unsorted/tServerListAquisition.h"
@@ -58,15 +65,29 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
-// HYPOTHESIS: the owner and the types of the four arguments are unknown.
+// HYPOTHESIS: tServerListAquisition (unsorted/tServerListAquisition.h) under the name the two
+// callbacks below were claimed with; the layouts agree. The types of the four arguments are unknown.
 class fn_005db409_owner
 {
 public:
 	void fn_005db409( int, int, int, int );
+
+	void*	m_00;
+	void*	m_04;
+	char	m_08[0x14];
+	bool	m_1c;
+	bool	m_1d;
+	char	pad1e[0x22];
+	tOptex	m_40;
+	char	pad54[0x08];
+	int		m_5c;
 };
 
 struct fn_006cc530_record;
 unsigned long fn_006cc900( fn_006cc530_record* record );
+struct fn_006cc0f0_server;
+char* fn_006cc920( fn_006cc0f0_server* server, char* key, char* fallback );
+int fn_006cc9e0( fn_006cc0f0_server* server, char* key, int fallback );
 
 // HYPOTHESIS: a wrapper whose first member is a server entry, followed by a campaign info
 // (0x005db873 constructs the member at +4, 0x005db882 destroys it). It may be the class of
@@ -75,11 +96,25 @@ class fn_005db910_owner
 {
 public:
 	fn_005db910_owner();
+	fn_005db910_owner( fn_006cc530_record* const& record );
 	~fn_005db910_owner();
+	// HYPOTHESIS: 0x005db524 gives its result to the campaign info as a text.
+	std::string fn_005db88a();
 	unsigned long fn_005db910();
 
 	fn_006cc530_record*	m_00;
 	tCampaignInfo	m_04;
+};
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_005dbd01_owner
+{
+public:
+	int fn_005dbd01(int a1);
+	int fn_005dbd12(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
 };
 
 // HYPOTHESIS: a vector element of 0x16c bytes, copied by the _Construct at 0x005dc089. It is the
@@ -214,6 +249,42 @@ void tServerListAquisition::fn_005db300()
 	settings->GetValue( "GameSpy/ServerInfo/EngineName", &m_30 );
 }
 
+// The callback of both queries. HYPOTHESIS: the first argument is the query, the second says what
+// happened (1: its state changed, 2: it found a server) and the third is the server's entry.
+// FUNCTION: STARFLEETOP 0x005db409
+void fn_005db409_owner::fn_005db409( int a1, int a2, int a3, int )
+{
+	tOptex::tGuard guard( &m_40 );
+
+	if( a2 == 2 )
+	{
+		((fn_005dbd01_owner*)m_08)->fn_005dbd01( (int)&fn_005db910_owner( (fn_006cc530_record*)a3 ) );
+	}
+	else if( a2 == 1 )
+	{
+		switch( fn_006cc900( (fn_006cc530_record*)a1 ) )
+		{
+		case 1:
+			m_5c = 1;
+			break;
+		case 2:
+			m_5c = 1;
+			break;
+		case 3:
+			m_5c = 1;
+			break;
+		case 0:
+			if( (void*)a1 == m_00 )
+				m_1c = true;
+			else if( (void*)a1 == m_04 )
+				m_1d = true;
+			if( m_1d && m_1c )
+				m_5c = 0;
+			break;
+		}
+	}
+}
+
 // HYPOTHESIS: the argument is unread.
 // FUNCTION: STARFLEETOP 0x005db4c7
 void fn_005db2da_owner::fn_005db4c7( void* unused )
@@ -235,6 +306,27 @@ void fn_005db4f2( int a1, int a2, fn_005db409_owner* a3, int a4, int a5 )
 void fn_005db50b( int a1, int a2, fn_005db409_owner* a3, int a4, int a5 )
 {
 	a3->fn_005db409( a1, a2, a4, a5 );
+}
+
+// Fills the campaign info from the server's keys. The casts name the callees by the classes they
+// are claimed on; 0x005d0311 is an empty function that several classes share.
+// FUNCTION: STARFLEETOP 0x005db524
+fn_005db910_owner::fn_005db910_owner( fn_006cc530_record* const& record )
+	: m_00( record )
+{
+	m_04.fn_00549e03( fn_005db88a() );
+	m_04.fn_00549e1a( std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "mapname", "" ) ) );
+	m_04.fn_00549f3a( std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "gametype", "" ) ) );
+	((nAsyncShipProcedures::tTradeInShip*)&m_04)->fn_005d0311( (const nDataStore::tBuffer*)&std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "gamemode", "" ) ) );
+	m_04.fn_00549f51( std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "racelist", "" ) ) );
+	m_04.fn_0054a04e( std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "password", "" ) ) );
+	((nAsyncShipProcedures::tTradeInShip*)&m_04)->fn_005d0311( (const nDataStore::tBuffer*)&std::string( "" ) );
+	((fn_0043bb7d_owner*)&m_04)->fn_0043bb7d( fn_006cc9e0( (fn_006cc0f0_server*)m_00, "numloggedonplayers", 0 ) );
+	((fn_0054a64b_owner*)&m_04)->fn_0054a64b( fn_006cc9e0( (fn_006cc0f0_server*)m_00, "maxnumloggedonplayers", 0 ) );
+	((fn_0054a068_owner*)&m_04)->fn_0054a068( fn_006cc9e0( (fn_006cc0f0_server*)m_00, "numplayers", 0 ) );
+	((fn_00549df6_owner*)&m_04)->fn_00549df6( fn_006cc9e0( (fn_006cc0f0_server*)m_00, "maxnumplayers", 0 ) );
+	((fn_0054a658_owner*)&m_04)->fn_0054a658( std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "serverver", "" ) ) );
+	((fn_0054a672_owner*)&m_04)->fn_0054a672( std::string( fn_006cc920( (fn_006cc0f0_server*)m_00, "validclientver", "" ) ) );
 }
 
 // FUNCTION: STARFLEETOP 0x005db873
@@ -290,17 +382,6 @@ void fn_005dbc8f_use( std::vector< fn_005dc089_elem >* v, const fn_005dc089_elem
 {
 	v->resize( 0, value );
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005dbd01_owner
-{
-public:
-	int fn_005dbd01(int a1);
-	int fn_005dbd12(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
 
 // FUNCTION: STARFLEETOP 0x005dbd01
 int fn_005dbd01_owner::fn_005dbd01(int a1)

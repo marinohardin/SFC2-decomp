@@ -44,6 +44,13 @@ public:
     tCampaignInfo &operator=(const tCampaignInfo &other);
     // HYPOTHESIS: 0x0054a8d4 lies in tCampaignInfo's own code and returns a text member.
     const std::string &fn_0054a8d4();
+    // HYPOTHESIS: 0x005db524 fills a campaign info from a server's keys: it calls these, which lie
+    // beside tCampaignInfo's own code, on one with a text each.
+    void fn_00549e03(const std::string &text);
+    void fn_00549e1a(const std::string &text);
+    void fn_00549f3a(const std::string &text);
+    void fn_00549f51(const std::string &text);
+    void fn_0054a04e(const std::string &text);
 
     std::string m_48;
     std::string m_58;
