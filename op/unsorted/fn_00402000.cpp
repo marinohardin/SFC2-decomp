@@ -12,6 +12,7 @@ void fn_emit_004021b8( const char *name )
 {
     std::ifstream in( name );
 }
+#include "unsorted/tFighterSpecMgr.h"
 
 
 
@@ -24,15 +25,14 @@ void fn_emit_004021b8( const char *name )
 
 
 
+#include "unsorted/fn_004021cc_Object.h"
 
-// HYPOTHESIS: an object with a dword at +8 that this method clears.
-class fn_004021cc_Object
-{
-public:
-    int pad[2];
-    int m08;
-    void fn_004021cc();
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004021cc
 void fn_004021cc_Object::fn_004021cc()
@@ -40,55 +40,55 @@ void fn_004021cc_Object::fn_004021cc()
     m08 = 0;
 }
 
-// HYPOTHESIS: a running checksum object (value at +4) whose constructor is 0x006b9b00
-// and whose virtual slot 1 feeds it bytes; the holder keeps it at +0xc and the result at +8.
-class fn_004021d1_Checksum
-{
-public:
-    fn_004021d1_Checksum();
-    virtual void fn_slot0();
-    virtual void Update(const void* data, int size);
-    int m04;
-};
+#include "unsorted/fn_004021d1_Holder.h"
 
-struct fn_004021d1_Item
-{
-    int a;
-    int b;
-    int c;
-    char d;
-    char pad[3];
-};
 
-struct fn_004021d1_Record
-{
-    char pad0[4];
-    int m04;
-    char pad1[0x10];
-    int m18;
-    int m1c;
-    int m20;
-    int m24;
-    int m28;
-    int m2c;
-    int m30;
-    int m34;
-    int m38;
-    int m3c;
-    int m40;
-    int m44;
-    char pad2[0x20];
-    fn_004021d1_Item items[5];
-};
 
-class fn_004021d1_Holder
-{
-public:
-    int pad[2];
-    int m08;
-    fn_004021d1_Checksum* m0c;
-    void fn_004021d1(const fn_004021d1_Record* rec);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004021d1
 void fn_004021d1_Holder::fn_004021d1(const fn_004021d1_Record* rec)
@@ -272,10 +272,10 @@ void fn_004023bb_Object::fn_00402452(int a, int b)
     }
 }
 
-// HYPOTHESIS: a string helper taking the string on the stack (callee pops it); a second
+// A member that never uses `this' (its caller 0x00401ff6 loads ecx for the call); a second
 // tab directly after a tab gets a '0' inserted before it.
 // FUNCTION: STARFLEETOP 0x00402501
-void __stdcall fn_00402501(std::string& s)
+void tFighterSpecMgr::fn_00402501(std::string& s)
 {
     s.reserve(s.capacity() * 2);
     std::string::iterator it = s.begin();
@@ -602,7 +602,7 @@ void fn_00402b90_Obj::fn_00402b90()
     if (m4 < (unsigned long)-1)
         ++m4;
 }
-// HYPOTHESIS: std::istream::get(char *, streamsize, char) as the library header writes it; the
+// HYPOTHESIS: std::istream::getline(char *, streamsize, char) as the library header writes it; the
 // streambuf's sgetc, snextc and sbumpc are out-of-line instances at 0x00402cc1, 0x00402cdf and 0x00403ff1.
 // The analysis ends the function at the jump over its catch funclet.
 // HYPOTHESIS: layout of the library streambuf (vtable slot 4 is underflow; m1c/m2c are the get-area pointer cells)
@@ -623,30 +623,28 @@ public:
     int fn_00403ff1();
 };
 
-class fn_00402bb6_Istream : public virtual std::ios
-{
-public:
-    bool fn_00403eda(bool noskip);
-    fn_00402bb6_Istream& fn_00402bb6(char* _S, long _N, char _D);
-    long _Chcount;
-};
+#include "unsorted/fn_00402bb6_Istream.h"
+#include "unsorted/fn_00403ff1_Streambuf.h"
 
+// HYPOTHESIS: the 190 bytes the analysis gives this function match; the 77 after them are its tail,
+// listed as 0x00402c74, so they score as extra. Rebuilt, it ends where 0x00402cc1 begins.
 // FUNCTION: STARFLEETOP 0x00402bb6
 fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D)
 {
-    _Chcount = 0;
     iostate _St = goodbit;
+    _Chcount = 0;
     const bool _Ok = fn_00403eda(true);
     if (_Ok && 0 < _N)
-        {_TRY_IO_BEGIN
-        int _M = (unsigned char)_D;
-        for (int _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cc1(); ; _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cdf())
+        {int _M = (unsigned char)_D;
+        _TRY_IO_BEGIN
+        int _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cc1();
+        for (; ; _C = ((fn_00402bb6_Streambuf*)rdbuf())->fn_00402cdf())
             if (_C == -1)
                 {_St |= eofbit;
                 break;}
             else if (_C == _M)
                 {++_Chcount;
-                ((fn_00402bb6_Streambuf*)rdbuf())->fn_00403ff1();
+                ((fn_00403ff1_Streambuf*)rdbuf())->fn_00403ff1();
                 break;}
             else if (--_N <= 0)
                 {_St |= failbit;
@@ -655,6 +653,8 @@ fn_00402bb6_Istream& fn_00402bb6_Istream::fn_00402bb6(char* _S, long _N, char _D
                 {++_Chcount;
                 *_S++ = (char)_C;}
         _CATCH_IO_END}
+    *_S = 0;
+    setstate(_Chcount == 0 ? _St | failbit : _St);
     return (*this);
 }
 
@@ -698,20 +698,20 @@ void fn_00402cf9_Vec::fn_00402cf9()
     mc = 0;
 }
 
-// HYPOTHESIS: names and the callee's parameter types are placeholders.
-class fn_00402d31_Target
-{
-public:
-    static void __stdcall fn_0040441e(fn_00402d31_Target* p, int a, int b);
-};
-class fn_00402d31_Obj
-{
-public:
-    void fn_00402d31(int a);
-    int m0;
-    int m4;
-    fn_00402d31_Target* m8;
-};
+#include "unsorted/fn_00402d31_Obj.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00402d31
 void fn_00402d31_Obj::fn_00402d31(int a)
 {

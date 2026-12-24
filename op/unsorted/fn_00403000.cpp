@@ -233,13 +233,13 @@ std::istream::istream(std::streambuf* _Strbuf, bool _Isstd)
     init(_Strbuf, _Isstd);
 }
 
-// HYPOTHESIS: the library's streambuf::sbumpc instance, written on a stand-in class derived
-// from the stream buffer so that it reaches its protected members.
-class fn_00403ff1_Streambuf : public std::streambuf
-{
-public:
-    int_type fn_00403ff1();
-};
+#include "unsorted/fn_00403ff1_Streambuf.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00403ff1
 std::streambuf::int_type fn_00403ff1_Streambuf::fn_00403ff1()

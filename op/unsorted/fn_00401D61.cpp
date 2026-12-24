@@ -5,6 +5,12 @@
 
 #include "unsorted/tFighterSpec.h"
 #include "unsorted/fn_00402a26_Istream.h"
+#include "unsorted/fn_004021cc_Object.h"
+#include "unsorted/fn_004021d1_Holder.h"
+#include "unsorted/fn_00402bb6_Istream.h"
+#include "unsorted/fn_00402d31_Obj.h"
+#include "unsorted/tFighterSpecMgr.h"
+#include <fstream>
 #include <sstream>
 
 std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str);
@@ -54,3 +60,39 @@ bool tFighterSpec::fn_00401d61(const std::string& text)
 // The default constructor closure of std::string: VC6 generates it, with no source line, and
 // hands it to the vector constructor iterator for an array of strings.
 // FUNCTION: STARFLEETOP 0x00401fe6 ??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+
+extern char g_0083a3c0[];
+
+// Reads the fighter table: two heading lines, then one record per line. False when the file
+// does not open.
+// FUNCTION: STARFLEETOP 0x00401ff6
+bool tFighterSpecMgr::fn_00401ff6()
+{
+    char buffer[16000];
+
+    ((fn_004021cc_Object*)this)->fn_004021cc();
+    std::string line;
+    std::ifstream file(g_0083a3c0, std::ios::in);
+    if (!file.good())
+        return false;
+
+    ((fn_00402bb6_Istream&)file).fn_00402bb6(buffer, sizeof(buffer), '\n');
+    ((fn_00402bb6_Istream&)file).fn_00402bb6(buffer, sizeof(buffer), '\n');
+    while (!file.eof())
+    {
+        line = "";
+        ((fn_00402bb6_Istream&)file).fn_00402bb6(buffer, sizeof(buffer), '\n');
+        line = buffer;
+        if (line[0] != 0)
+        {
+            tFighterSpec spec;
+            fn_00402501(line);
+            if (spec.fn_00401d61(line))
+            {
+                ((fn_004021d1_Holder*)this)->fn_004021d1((const fn_004021d1_Record*)&spec);
+                ((fn_00402d31_Obj*)&m10)->fn_00402d31((int)&spec);
+            }
+        }
+    }
+    return true;
+}
