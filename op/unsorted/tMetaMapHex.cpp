@@ -303,6 +303,8 @@ void tMetaMapHex::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 	guard.Leave();
 }
 
+// HYPOTHESIS: not exact. The instructions are the original's, but the compiler puts this in edi and
+// SQL in esi where the original has them the other way round.
 // FUNCTION: STARFLEETOP 0x00539c82
 void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
@@ -316,7 +318,12 @@ void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << "X=" << m_a8.fn_0055f269() << ", Y=" << m_a8.fn_005e8f21() << ", EmpireControl=";
 
-	for( fn_0053a6cc_map::iterator i = m_48.begin(); i != m_48.end(); ++i )
+	// MATCH-ONLY: the first and third loops see the containers as the library's maps, as the
+	// functions above do.
+	std::map< int, int >& map48 = *(std::map< int, int >*)&m_48;
+	std::map< long, long >& map84 = *(std::map< long, long >*)&m_84;
+
+	for( std::map< int, int >::const_iterator i = map48.begin(); i != map48.end(); ++i )
 	{
 		if( !first48 )
 		{
@@ -332,23 +339,26 @@ void tMetaMapHex::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 
 	*SQL << ", TerrainType=" << m_5c << ", PlanetType=" << m_60 << ", StarBaseType=" << m_64 << ", BaseEconomicPoints=" << m_68 << ", CurrentEconomicPoints=" << m_6c << ", EmpireBaseVictoryPoints=";
 
-	for( fn_0053a73a_map::iterator j = m_70.begin(); j != m_70.end(); ++j )
+	// MATCH-ONLY: the node is kept in a local beside the iterator; with the iterator alone the
+	// compiler swaps the registers of the first node and the head.
+	fn_0053a73a_map::node* node = m_70.m_tree.m_head->left;
+	for( fn_0053a73a_map::iterator j( node ); node != m_70.m_tree.m_head; ++j, node = j.m_node )
 	{
 		if( !first70 )
 		{
-			*SQL << (*j).second;
+			*SQL << node->second;
 			*SQL << ", CartelBaseVictoryPoints=";
 			first70 = true;
 		}
 		else
 		{
-			*SQL << (*j).second;
+			*SQL << node->second;
 			*SQL << ", EmpireCurrentVictoryPoints=";
 		}
 	}
 
 	// The original steps the first loop's iterator here, not k, as in SQLFillInsertStream.
-	for( fn_0053a73a_map::iterator k = m_84.begin(); k != m_84.end(); ++i )
+	for( std::map< long, long >::iterator k = map84.begin(); k != map84.end(); ++i )
 	{
 		if( !first84 )
 		{
