@@ -12,6 +12,18 @@
 namespace nDataStore
 {
 
+// MATCH-ONLY: operator>>( float& ) is declared inline in Common/DataStore, so the compiler emits its
+// out-of-line copy (0x00535998) only for a use it cannot inline; this pointer is that use.
+tInput& (tInput::*gEmitInputReadFloat)( float& ) = &tInput::operator>>;
+
+// FUNCTION: STARFLEETOP 0x00535998
+tInput& tInput::operator>>( float& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
 // HYPOTHESIS: the element is tShipStrength, as for the input operator at 0x00535d1b.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00535cc2

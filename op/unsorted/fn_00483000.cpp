@@ -158,6 +158,9 @@ void fn_0048340c_use( std::vector< tPlayingTeamInfo >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
+// Defined at the end of this unit (0x00483d5f).
+template<> void std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator::_Dec();
+
 // Defined at the end of this unit (0x00483c15).
 template<> std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type & _V );
 
@@ -355,4 +358,30 @@ template<> std::_Tree< tString, std::pair<const tString, tEventAction * >, std::
 		}
 	_Color( _Root() ) = _Black;
 	return ( iterator( _Z ) );
+}
+
+// The library's tree iterator decrement (<xtree>) for that map, which insert above calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00483d5f
+template<> void std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator::_Dec()
+{
+	if ( _Color( _Ptr ) == _Red && _Parent( _Parent( _Ptr ) ) == _Ptr )
+		_Ptr = _Right( _Ptr );
+	else if ( !_Isnil( _Left( _Ptr ) ) )
+		_Ptr = _Max( _Left( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Left( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		_Ptr = _P;
+	}
+}
+
+// HYPOTHESIS: the library's std::_Construct for that map's value, held out of line.
+// MATCH-ONLY: written as a plain function, as for 0x0057ab18.
+// FUNCTION: STARFLEETOP 0x00483d9a
+void fn_00483d9a( std::pair<const tString, tEventAction * > * _P, const std::pair<const tString, tEventAction * > & _V )
+{
+	new ((void*)_P) std::pair<const tString, tEventAction * >(_V);
 }
