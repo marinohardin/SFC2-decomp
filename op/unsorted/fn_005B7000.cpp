@@ -40,6 +40,58 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+#include <vector>
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/tCampaignInfo.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp); with throw() no unwind state is set before the call.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// HYPOTHESIS: the owner is unknown; a tCampaignInfo behind a single-access wrapper at +0x5f4, guarded
+// by the optex at +0x18, is assigned.
+class fn_005b74b8_owner
+{
+public:
+	void fn_005b74b8(const tCampaignInfo & a1);
+
+	char	pad00[0x18];
+	tOptex	m_18;
+	char	pad_18[0x5f4 - 0x18 - 0x14];
+	tSingleAccessWrapper< std::vector< int > >	m_5f4;
+};
+
+// The exe folds the wrapper's Lock (0x0042c709) and the pointer's operator* (0x00604259); the calls
+// name the instances those are claimed as.
+// FUNCTION: STARFLEETOP 0x005b74b8
+void fn_005b74b8_owner::fn_005b74b8(const tCampaignInfo & a1)
+{
+	tOptex::tGuard guard( &m_18 );
+	(tCampaignInfo &)*(tAccessPointer< int, int > &)m_5f4.Lock() = a1;
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
 class fn_005b776b_owner
 {
