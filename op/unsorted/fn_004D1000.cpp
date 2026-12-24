@@ -31,6 +31,7 @@ struct fn_004d1fcf_owner {
 	void fn_004d1b97();
 	iterator fn_004d1c60( iterator first, iterator last );
 	iterator fn_004d1d6f( iterator it );
+	iterator fn_004d1fff( fn_004d1fcf_node* x, fn_004d1fcf_node* y, void* const& v );
 	// The left and the right rotation; the code is shared with other trees.
 	void fn_00556fd0( fn_004d1fcf_node* x );
 	void fn_00558526( fn_004d1fcf_node* x );
@@ -251,4 +252,84 @@ void fn_004d1fcf_owner::fn_004d1fcf(fn_004d1fcf_node *node)
             node = current;
         } while (current != m08);
     }
+}
+
+void fn_004d2206( unsigned long* dst, unsigned long* src );
+
+// HYPOTHESIS: the library's tree insert step (link and rebalance), as 0x004c6f38, for that value.
+// FUNCTION: STARFLEETOP 0x004d1fff
+fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1fff( fn_004d1fcf_node* x, fn_004d1fcf_node* y, void* const& v )
+{
+	fn_004d1fcf_node* z = (fn_004d1fcf_node*)::operator new( sizeof( fn_004d1fcf_node ) );
+	z->parent = y;
+	z->color = 0;
+	z->isnil = 0;
+	z->left = m08;
+	z->right = m08;
+	fn_004d2206( (unsigned long*)&z->value, (unsigned long*)&v );
+	++mSize;
+	if( y == m04 || x != m08 || v < y->value )
+	{
+		y->left = z;
+		if( y == m04 )
+		{
+			m04->parent = z;
+			m04->right = z;
+		}
+		else if( y == m04->left )
+			m04->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if( y == m04->right )
+			m04->right = z;
+	}
+	for( x = z; x != m04->parent && x->parent->color == 0; )
+		if( x->parent == x->parent->parent->left )
+		{
+			y = x->parent->parent->right;
+			if( y->color == 0 )
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if( x == x->parent->right )
+				{
+					x = x->parent;
+					fn_00556fd0( x );
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526( x->parent->parent );
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if( y->color == 0 )
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if( x == x->parent->left )
+				{
+					x = x->parent;
+					fn_00558526( x );
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0( x->parent->parent );
+			}
+		}
+	m04->parent->color = 1;
+	return iterator( z );
 }

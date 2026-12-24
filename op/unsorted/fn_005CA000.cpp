@@ -68,12 +68,17 @@ fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
 	return *(fn_005717f7_vector*)&(*it).second;
 }
 
-// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
+// HYPOTHESIS: a reduced declaration of a tree: a node's three links, its value (an unsigned key and
+// a vector, as 0x005cad11 copies it) and its two flags.
 struct fn_005ca79e_node
 {
 	fn_005ca79e_node* left;
 	fn_005ca79e_node* parent;
 	fn_005ca79e_node* right;
+	unsigned long key;
+	char m_10[0x10];
+	char color;	// 0 red, 1 black
+	char isnil;
 };
 
 // HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005ca8ad.
@@ -93,6 +98,10 @@ public:
 	iterator fn_005ca79e(iterator first, iterator last);
 	iterator fn_005ca8ad(iterator where);
 	void fn_005cab18(fn_005ca79e_node* n);
+	iterator fn_005cab50(fn_005ca79e_node* x, fn_005ca79e_node* y, const unsigned long& v);
+	// The left and the right rotation; the code is shared with other trees.
+	void fn_00556fd0(fn_005ca79e_node* x);
+	void fn_00558526(fn_005ca79e_node* x);
 	iterator begin() { return iterator(m_head->left); }
 	~fn_005ca79e_tree();
 
@@ -305,6 +314,88 @@ void fn_005ca79e_tree::fn_005cab18(fn_005ca79e_node* node)
 		((fn_00571ade_pair*)((char*)node + 0xc))->~fn_00571ade_pair();
 		::operator delete(node);
 	}
+}
+
+struct fn_005cad11_value;
+void fn_005cad11(fn_005cad11_value* dest, const fn_005cad11_value& src);
+
+// HYPOTHESIS: the library's tree insert step (link and rebalance), as 0x004c6f38. The last argument
+// is the whole value, declared here by the key it starts with.
+// FUNCTION: STARFLEETOP 0x005cab50
+fn_005ca79e_tree::iterator fn_005ca79e_tree::fn_005cab50(fn_005ca79e_node* x, fn_005ca79e_node* y, const unsigned long& v)
+{
+	fn_005ca79e_node* z = (fn_005ca79e_node*)::operator new(sizeof(fn_005ca79e_node));
+	z->parent = y;
+	z->color = 0;
+	z->isnil = 0;
+	z->left = m_nil;
+	z->right = m_nil;
+	fn_005cad11((fn_005cad11_value*)&z->key, (const fn_005cad11_value&)v);
+	++m_size;
+	if (y == m_head || x != m_nil || v < y->key)
+	{
+		y->left = z;
+		if (y == m_head)
+		{
+			m_head->parent = z;
+			m_head->right = z;
+		}
+		else if (y == m_head->left)
+			m_head->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if (y == m_head->right)
+			m_head->right = z;
+	}
+	for (x = z; x != m_head->parent && x->parent->color == 0; )
+		if (x->parent == x->parent->parent->left)
+		{
+			y = x->parent->parent->right;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->right)
+				{
+					x = x->parent;
+					fn_00556fd0(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526(x->parent->parent);
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->left)
+				{
+					x = x->parent;
+					fn_00558526(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0(x->parent->parent);
+			}
+		}
+	m_head->parent->color = 1;
+	return iterator(z);
 }
 
 // HYPOTHESIS: another instantiation of the SDK's tSingleAccessWrapper destructor, whose Delete is
