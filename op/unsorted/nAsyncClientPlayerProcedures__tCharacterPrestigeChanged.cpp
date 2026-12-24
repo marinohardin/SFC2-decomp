@@ -1,15 +1,15 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncClientPlayerProcedures__tCharacterPrestigeChanged.h"
 
-// Name from the exe's RTTI (.?AVtCharacterPrestigeChanged@nAsyncClientPlayerProcedures@@). Only the
-// destructor is declared yet.
-namespace nAsyncClientPlayerProcedures
-{
-	class tCharacterPrestigeChanged : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tCharacterPrestigeChanged();
-	};
-}
+
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientPlayerProcedures;
 
