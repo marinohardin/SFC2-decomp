@@ -585,11 +585,28 @@ void tShipSystemMask::fn_00447aa7(tObject_0042496f *ship)
 	}
 }
 
-// HYPOTHESIS: 0x00447af2 is a member of tShipSystemMask that runs to 0x00447b79 (EH frame, a stack
-// tShipSpecs, then 0x00447aa7 on the ship it builds); the analysis stops it after 31 bytes, at
-// 0x00447b11, so it is left unclaimed until that boundary is corrected.
-//
-//
+#include "Common/Object.h"
+#include "unsorted/fn_0040a621_List.h"
+
+extern fn_0040a621_List g_008949a0;
+
+// HYPOTHESIS: 0x00409793 builds a ship from its specs.
+tObject_0042496f *fn_00409793(tShipSpecs *specs, int param_2, int param_3, int param_4, int param_5);
+
+// HYPOTHESIS: fills the mask from a ship built only for that, of the class with this name.
+// FUNCTION: STARFLEETOP 0x00447af2
+void tShipSystemMask::fn_00447af2(char *s, int v)
+{
+	tShipSpecs specs;
+
+	bool found = g_008949a0.fn_0040a621(s, &specs);
+	if (found)
+	{
+		tObject_0042496f *ship = fn_00409793(&specs, -1, 0, v, 0);
+		fn_00447aa7(ship);
+		delete (tObject *) ship;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00447b7a
 void tShipSystemMask::fn_00447b7a(tObject_0042496f *ship)
