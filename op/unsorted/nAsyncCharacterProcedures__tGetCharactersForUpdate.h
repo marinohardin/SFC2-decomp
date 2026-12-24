@@ -15,7 +15,7 @@
 
 #include "Common/BaseTypes.h"
 #include "Switch/AsyncProcedure.h"
-#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 
 namespace nAsyncCharacterProcedures { class tGetCharactersForUpdate; }
 
@@ -23,19 +23,24 @@ namespace nAsyncCharacterProcedures { class tGetCharactersForUpdate; }
 class nAsyncCharacterProcedures::tGetCharactersForUpdate : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the parameters' types and names, as in tGetCharacters.
+		tGetCharactersForUpdate( void* relay, void* ctlr );
 		virtual ~tGetCharactersForUpdate();
+		// The callback the constructor registers for message 9.
+		void fn_00595724( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the callback for the characters' answer (0x005957e5).
 		void fn_005957e5( const nDataStore::tBuffer* pBuffer );
 
 	protected:
-		int8u field_44[0x4c - 0x44];
+		// The names are from the constructor's validates; the types are not known.
+		void* fMyRelay;
+		void* fMyCtlr;
 		// The destructor 0x005956be releases a counted address here.
 		tSmartPtr<tObject_005d3679> field_4c;
 		// The destructor destroys a request here inline: a vector at the request's +0x18
 		// (0x0053d691, ~vector<tID>), then ~tRequestWithResponse.
-		// HYPOTHESIS: the type. tGetClientCharacterRequest has this layout; the original's
-		// request class for this procedure is not declared yet.
-		nStoredProcedureArguments::tGetClientCharacterRequest field_50;
+		// The type is the one whose constructor (0x00553757) this class's constructor calls.
+		nStoredProcedureArguments::tGetCharactersRequest field_50;
 	};
 
 #endif
