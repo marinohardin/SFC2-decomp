@@ -11,10 +11,9 @@
 
 
 
-using namespace nAsyncClientPlayerListProcedures;
 
 // FUNCTION: STARFLEETOP 0x00601dfd
 // FUNCTION: STARFLEETOP 0x00601e19
-tCharacterReceived::~tCharacterReceived()
+nAsyncClientPlayerListProcedures::tCharacterReceived::~tCharacterReceived()
 {
 }
