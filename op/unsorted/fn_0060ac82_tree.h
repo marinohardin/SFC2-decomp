@@ -106,9 +106,9 @@ inline tRef_006e38a0::~tRef_006e38a0()
 }
 
 // The linker shares _Buynode (0x00613bc0), _Construct (0x00692790) and the iterator's _Dec
-// (0x006d40d0) between the trees with 4-byte keys and values; map<long, long>'s names for them
-// are the ones used here.
-typedef std::_Tree<long, std::pair<const long, long>, std::map<long, long>::_Kfn, std::less<long>, std::allocator<long> > tTree_00613bc0;
+// (0x006d40d0) between the trees with 8-byte values. They are called by the names the symbol table
+// has: map<char, long>'s for the two members, map<long, long>'s for _Construct.
+typedef std::_Tree<char, std::pair<const char, long>, std::map<char, long>::_Kfn, std::less<char>, std::allocator<long> > tTree_00613bc0;
 template<> tTree_00613bc0::_Nodeptr tTree_00613bc0::_Buynode(_Nodeptr _Parg, char _Carg);
 template<> void tTree_00613bc0::iterator::_Dec();
 namespace std { template<> void _Construct(std::pair<const long, long>* _P, const std::pair<const long, long>& _V); }
@@ -156,7 +156,7 @@ struct fn_0060ac82_tree
 			return (*this); }
 		iterator operator++(int) { iterator _Tmp = *this; ++*this; return (_Tmp); }
 		iterator &operator--() { _Dec(); return (*this); }
-		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<long, long>'s name.
+		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<char, long>'s name.
 		void FUN_006d40d0() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
 		void _Dec()
 			{if (_Ptr->_Color == 0
@@ -231,7 +231,7 @@ struct fn_0060ac82_tree
 	iterator FUN_006e3cf0(iterator _P, const node::value& _X);
 	// HYPOTHESIS: insert(const value_type&), out of line.
 	_Pairib FUN_006e4150(const node::value& _V);
-	// MATCH-ONLY: _Buynode(parent, colour), by map<long, long>'s name.
+	// MATCH-ONLY: _Buynode(parent, colour), by map<char, long>'s name.
 	node *FUN_00613bc0(node *_Parg, char _Carg)
 		{return ((node *)((tTree_00613bc0_access *)this)->fn_00613bc0(_Parg, _Carg)); }
 	// HYPOTHESIS: _Lrotate(node); the code is shared with other trees.

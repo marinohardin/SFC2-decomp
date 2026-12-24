@@ -13,10 +13,10 @@ template<> void _Construct(pair<const long, long> *_P, const pair<const long, lo
 }
 
 // MATCH-ONLY: the original calls the library's _Buynode at 0x00613bc0, one body for every tree of
-// 8-byte values. It is called by the name of the long-to-long map's tree, which the address has;
+// 8-byte values. It is called by the name of the char-to-long map's tree, which the address has;
 // the member is protected, hence the class.
-template<> std::map<long, long>::_Imp::_Nodeptr std::map<long, long>::_Imp::_Buynode(_Nodeptr _Parg, char _Carg);
-struct fn_00613bc0_tree : public std::map<long, long>::_Imp
+template<> std::map<char, long>::_Imp::_Nodeptr std::map<char, long>::_Imp::_Buynode(_Nodeptr _Parg, char _Carg);
+struct fn_00613bc0_tree : public std::map<char, long>::_Imp
 {
 	fn_0060ac82_tree::node *buynode(fn_0060ac82_tree::node *_Parg, char _Carg)
 		{ return ((fn_0060ac82_tree::node *)_Buynode((_Nodeptr)_Parg, _Carg)); }
