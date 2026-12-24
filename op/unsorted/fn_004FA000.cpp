@@ -1,5 +1,6 @@
 #include "unsorted/tHypermass.h"
 #include <math.h>
+#include "unsorted/tApp3dBase.h"
 
 // FUNCTION: STARFLEETOP 0x004fa0a0
 template<>
@@ -8,6 +9,70 @@ tHypermass<36>::tHypermass()
 	  field_10(field_08 * 64.0f), field_14(32.0f), field_18(0.03125f)
 {
 	fn_004fa6ec();
+}
+
+// FUNCTION: STARFLEETOP 0x004fa0f1
+template<>
+void tHypermass<36>::vfunction1(int *param_1)
+{
+	tView3D *view = (tView3D *)param_1;
+
+	view->mBeginPrimitive((ePrimitiveType)4);
+	for (int row = 0; row < field_04 - 1; row++)
+	{
+		for (int col = 0; col < field_04 - 1; col++)
+		{
+			tPoint3 p[4] =
+			{
+				fn_004fa526(row, col),
+				fn_004fa526(row, col + 1),
+				fn_004fa526(row + 1, col),
+				fn_004fa526(row + 1, col + 1)
+			};
+			tPoint2 t[4];
+			t[0] = fn_004fa58f(row, col);
+			t[1] = fn_004fa58f(row, col + 1);
+			t[2] = fn_004fa58f(row + 1, col);
+			t[3] = fn_004fa58f(row + 1, col + 1);
+			unsigned char canBlend = view->mGetCaps() & 0x20;
+			tPoint3 color = fn_004fa662(-p[0].z, canBlend);
+			view->mVtxColor(color.x, color.y, color.z);
+			view->mVtxNormal(*(const tPoint3 *)field_1c[row * 36 + col]);
+			view->mVtxTexCoord(t[0].u, t[0].v);
+			view->mVtxCoord(p[0]);
+
+			color = fn_004fa662(-p[2].z, canBlend);
+			view->mVtxColor(color.x, color.y, color.z);
+			view->mVtxNormal(*(const tPoint3 *)field_1c[(row + 1) * 36 + col]);
+			view->mVtxTexCoord(t[2].u, t[2].v);
+			view->mVtxCoord(p[2]);
+
+			color = fn_004fa662(-p[1].z, canBlend);
+			view->mVtxColor(color.x, color.y, color.z);
+			view->mVtxNormal(*(const tPoint3 *)field_1c[row * 36 + col + 1]);
+			view->mVtxTexCoord(t[1].u, t[1].v);
+			view->mVtxCoord(p[1]);
+
+			color = fn_004fa662(-p[1].z, canBlend);
+			view->mVtxColor(color.x, color.y, color.z);
+			view->mVtxNormal(*(const tPoint3 *)field_1c[row * 36 + col + 1]);
+			view->mVtxTexCoord(t[1].u, t[1].v);
+			view->mVtxCoord(p[1]);
+
+			color = fn_004fa662(-p[2].z, canBlend);
+			view->mVtxColor(color.x, color.y, color.z);
+			view->mVtxNormal(*(const tPoint3 *)field_1c[(row + 1) * 36 + col]);
+			view->mVtxTexCoord(t[2].u, t[2].v);
+			view->mVtxCoord(p[2]);
+
+			color = fn_004fa662(-p[3].z, canBlend);
+			view->mVtxColor(color.x, color.y, color.z);
+			view->mVtxNormal(*(const tPoint3 *)field_1c[(row + 1) * 36 + col + 1]);
+			view->mVtxTexCoord(t[3].u, t[3].v);
+			view->mVtxCoord(p[3]);
+		}
+	}
+	view->mEndPrimitive();
 }
 
 // HYPOTHESIS: a member of the N = 12 instance (row stride 12 cells); the wrap reads field_04.
@@ -33,10 +98,10 @@ extern "C" double fn_00737fa4(double);
 // Four floats the original reads from this unit's constant data (values by Ghidra); the two
 // equal scales sit at separate addresses, so they are named constants, not pooled literals.
 // HYPOTHESIS: file-scope const floats in this order.
-const float g_007aa550 = 0.25f;
-const float g_007aa554 = 0.2f;
-const float g_007aa558 = 0.046875f;
-const float g_007aa55c = 0.046875f;
+extern const float g_007aa550 = 0.25f;
+extern const float g_007aa554 = 0.2f;
+extern const float g_007aa558 = 0.046875f;
+extern const float g_007aa55c = 0.046875f;
 // 2.0, read by 0x004fa662 from the slot after the four above.
 extern const float g_007aa560 = 2.0f;
 
