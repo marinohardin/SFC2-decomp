@@ -101,7 +101,8 @@ public:
 	// Slot 6 throws unless the column's kind is 2 (a number), slot 7 throws if it is above 1.
 	virtual char vfunction7( unsigned long param_1, unsigned long param_2, long *param_3 );
 	virtual char vfunction8( unsigned long param_1, unsigned long param_2, char **param_3 );
-	virtual void vfunction9();
+	// HYPOTHESIS: the number of rows (0x0050d503 compares a row with it, unsigned).
+	virtual unsigned long vfunction9();
 	// HYPOTHESIS: takes a cell's text, the text's end (where it writes the terminator), the row, the
 	// column and the node added last; answers the new node (0x0050ea68 passes it on to fn_0050e6b2)
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
@@ -181,8 +182,8 @@ public:
 
 	// HYPOTHESIS: a member of this class (0x0050e7f1 calls it with its own this); takes the value
 	// under key 13 of a row (0x0050e7f1) or the chain count field_002c (0x0050ea68), and the row.
-	// The return type is not known.
-	void fn_0050e6b2( long param_1, char *param_2 );
+	// Answers a byte: whether the row was stored.
+	char fn_0050e6b2( long param_1, char *param_2 );
 
 	// HYPOTHESIS: a member of this class; it lies among its functions and reads +0x1c and +0x20.
 	// Returns the node of chain param_1 whose key is param_2.

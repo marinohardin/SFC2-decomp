@@ -11,15 +11,12 @@ extern tEntityMgr g_008e1060;
 // The panel's name, a pointer to a string.
 extern const char *g_0084d188;
 
-// HYPOTHESIS: 0x00491c1f and 0x00491be7 override tArea6Panel's slots 4 and 6; they keep their
-// address names.
-class tSensorPanel : public tArea6Panel
-{
-public:
-	tSensorPanel( tSensorGroupSystem *system );			// 0x00491b76
-	virtual void fn_00491be7();
-	void fn_00491c1f( int *p );
-};
+#include "unsorted/tSensorPanel.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00491b76
 tSensorPanel::tSensorPanel( tSensorGroupSystem *system )

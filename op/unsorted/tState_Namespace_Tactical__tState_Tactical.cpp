@@ -30,7 +30,7 @@ public:
 };
 
 // The type of the mouse at 0x00898c24 is declared in unsorted/tState_Tactical.h.
-
+#include "unsorted/fn_00919f00_object.h"
 
 
 

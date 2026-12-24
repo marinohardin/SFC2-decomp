@@ -589,23 +589,21 @@ void fn_004d2636_object::fn_004d290d()
 
 
 
-// HYPOTHESIS: the global at 0x0092e4a0 is an object whose method 0x004d4728 finds a tVisObject
-// from the second argument; its class is not recovered yet.
+// MATCH-ONLY: the object is a tUIStage (unsorted/tUIStage.h), which cannot be included here (its <vector> clashes with the
+// reduced basic_string above); the macro gives the stand-in the class's name, so the call binds to it.
+#define fn_004d4728_owner tUIStage
+class fn_004d3ef7_object;
 class fn_004d4728_owner
-{
-public:
-	tVisObject* fn_004d4728( int a );
-};
-
+{ public: fn_004d3ef7_object* fn_004d4728( long a, long b ); };
 extern fn_004d4728_owner g_0092e4a0;
 
 // FUNCTION: STARFLEETOP 0x004d269b
-bool __stdcall fn_004d269b( int a, int b, char c )
+int __stdcall fn_004d269b( int a, int b, char c )
 {
 	tVisStateObject* p = 0;
 	if ( a && b )
 	{
-		p = dynamic_cast<tVisStateObject*>( g_0092e4a0.fn_004d4728( b ) );
+		p = dynamic_cast<tVisStateObject*>( (tVisObject*)g_0092e4a0.fn_004d4728( a, b ) );
 		if ( p )
 		{
 			p->vfunction13();

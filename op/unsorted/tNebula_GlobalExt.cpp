@@ -5,9 +5,14 @@
 
 #include "unsorted/tNebula_GlobalExt.h"
 #include "unsorted/tShipSystemMask.h"
+#include "unsorted/tApp3dBase.h"	// tView3D
+#include "unsorted/fn_008cc620_object.h"
+#include "unsorted/tObject_0040ce21.h"
 
 // HYPOTHESIS: the six preset colours, three floats each.
 extern tPoint3 g_00967ab8[6];
+// HYPOTHESIS: an identity matrix (set as both the camera and the model matrix).
+extern tMatrix g_00967b30;
 
 // FUNCTION: STARFLEETOP 0x005089b6
 tNebula_GlobalExt::tNebula_GlobalExt()
@@ -16,6 +21,31 @@ tNebula_GlobalExt::tNebula_GlobalExt()
 	field_10 = g_00967ab8[0];
 	field_0c = 0.85f;
 	field_1c = field_10 * field_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x00508a52
+void tNebula_GlobalExt::fn_00508a52( tView3D *view )
+{
+	if ( field_04 ) {
+		if ( field_08 < 0 ) {
+			static tObject_0040ce21 marker( "YouGherMoe" );
+			field_08 = g_008cc620->vfunction2( "assets/textures/skybgnd-mono.BMP", 1, 0, 0 );
+		}
+
+		tMatrix camera = view->mGetCameraMtx();
+		unsigned char blend = view->mEnableGlobalBlend( 1 );
+		unsigned int shade = view->mSetShadeMode( 3 );
+		unsigned int cull = view->mSetCullMode( 0 );
+		view->mSetCameraMtx( g_00967b30 );
+		view->mSetModelMtx( g_00967b30 );
+		view->mEnableZWriteAndTest( 0 );
+
+		view->mEnableGlobalBlend( blend );
+		view->mSetCullMode( cull );
+		view->mSetShadeMode( shade );
+		view->mSetCameraMtx( camera );
+		view->mEnableZWriteAndTest( 1 );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00508f5a

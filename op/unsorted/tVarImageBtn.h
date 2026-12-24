@@ -50,6 +50,9 @@ public:
 	virtual void vfunction51( tIndividualShipSystem *system );
 	// 0x004d69da (slot 51): returns field_180.
 	virtual tIndividualShipSystem *vfunction52();
+	// HYPOTHESIS: a member of this class, from its place before 0x004d4f43; 0x0048a77a hands it
+	// its second argument, whose meaning is not known.
+	void fn_004d4f20( int param_1 );
 
 	// tVariableBtn's slot 50 (0x004d5254) casts it from tIndividualShipSystem; tShieldBtn
 	// (0x004d6937) tests it for 0 and passes it on.

@@ -16,6 +16,8 @@
 #include "unsorted/tStageBase.h"
 
 class fn_004d3ef7_object;
+class tVisGroup;
+class tVisGroupAsset;
 
 // HYPOTHESIS: the library's tree layout, of which tMainStage's constructor (0x004d3b9f) builds two:
 // an allocator and a comparison byte, the head at +4, a nil node at +8, the multi flag at +0xc and
@@ -75,6 +77,9 @@ public:
 	void fn_00673a20();
 	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
 	bool fn_00673aa0( c_tListBox_Base_Event *event );
+	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's
+	// 0x004d40b1 and 0x004d42e6 call it on themselves.
+	tVisObject* fn_00674840( int id, tVisGroup* group, int x, int y, int arg5 );
 
 	bool m488;
 	c_tMainStage_Field48C m48c;
@@ -94,7 +99,7 @@ class tUIStage : public tMainStage
 {
 public:
 	tUIStage();
-	long fn_004d482a( long arg1, long arg2, long arg3, long arg4 );
+	bool fn_004d482a( long arg1, long arg2, long arg3, long arg4 );
 	fn_004d3ef7_object* fn_004d3ef7( long arg1 );
 	fn_004d3ef7_object* fn_004d4a02( long arg1, long arg2, long arg3, long arg4 );
 	fn_004d3ef7_object* fn_004d42e6( long arg1, long arg2, long arg3, long arg4 );
@@ -103,14 +108,17 @@ public:
 	long fn_004d4877( long arg1, long arg2 );
 	void fn_004d48e1( long arg1, long arg2, long arg3 );
 	void fn_004d4a9e( long arg1 );
-	void fn_004d3f45( long arg1, long arg2, long arg3 );
+	// HYPOTHESIS: finds the asset named arg1 in the group named arg3 (with none, in the template
+	// scene of 0x004d3fd6), writes its rectangle to arg2 and returns whether it was found.
+	bool fn_004d3f45( long arg1, long arg2, long arg3 );
+	tVisGroupAsset* fn_004d3fd6();
 	void fn_004d459c( long arg1 );
 	void fn_004d45e6( long arg1 );
 	void fn_004d4630( long arg1 );
 	tVisObject* fn_004d4687( long arg1 );
 	void fn_004d46e3( long arg1 );
 	void fn_004d4712( long arg1 );
-	void fn_004d4996( long arg1, long arg2, long arg3 );
+	int fn_004d4996( long arg1, long arg2, long arg3 );
 	void fn_004d449a( long arg1, long arg2 );
 	// HYPOTHESIS: writes a control's name to the buffer; tPrefsPanel's constructor (0x0048c969)
 	// passes "Area3SpeedDragBar" and hands the buffer to 0x004d346f as a name.
@@ -122,7 +130,7 @@ public:
 	bool fn_004d3dea();
 	void fn_004d3e2f();
 	bool fn_004d3e92( c_tListBox_Base_Event *event );
-	long m53c;
+	tVisGroupAsset* m53c;	// HYPOTHESIS: the template scene, found on first use by 0x004d3fd6
 	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
 	tUIStage* scalar_deleting_destructor( unsigned char flags );
 	// HYPOTHESIS: the destructor, by the name the table gives it (0x004d3d50).
@@ -132,9 +140,11 @@ public:
 	fn_004d3ef7_object* fn_004d3f0f( tVisObject* arg1 );
 	// HYPOTHESIS: 0x004d459c, 0x004d45e6 and 0x004d4630 pass them the result of 0x004d4687; the
 	// symbol table has no signature for them.
-	void fn_004d45b4( tVisObject* arg1 );
-	void fn_004d45fe( tVisObject* arg1 );
-	void fn_004d4648( tVisObject* arg1 );
+	bool fn_004d45b4( tVisObject* arg1 );
+	bool fn_004d45fe( tVisObject* arg1 );
+	bool fn_004d4648( tVisObject* arg1 );
+	// HYPOTHESIS: writes the name of the id to the buffer, first of the tries of 0x004d4687.
+	void fn_004d4bbe( long arg1, char* buffer );
 };
 
 typedef char tUIStage_m53c_is_at_0x53c[ offsetof( tUIStage, m53c ) == 0x53c ? 1 : -1 ];

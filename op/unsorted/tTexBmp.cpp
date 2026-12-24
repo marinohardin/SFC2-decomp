@@ -1,8 +1,12 @@
-#include "dmp3d/common/texBmp.h"
+#include "unsorted/tTexBmpZip.h"
+#include "unsorted/tTexMgrBmp.h"
 
-// FUNCTION: STARFLEETOP 0x004b65f9
-// FUNCTION: STARFLEETOP 0x004b6637
-tTexBmp::~tTexBmp()
+// The destructor (0x004b65f9, 0x004b6637) is claimed on its inline definition in
+// unsorted/tTexBmpZip.h.
+// MATCH-ONLY: a use of the class, so that the compiler emits its vtable and both destructors. Not
+// a function of the original.
+void fn_004b65f9_use( const char *name )
 {
-	tTexBmp::mDone();
+	tTexBmp bmp;
+	bmp.mInit( name );
 }

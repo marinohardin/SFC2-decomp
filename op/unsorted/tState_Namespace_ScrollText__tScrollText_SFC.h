@@ -43,8 +43,9 @@ namespace tState_Namespace_ScrollText { class tScrollText_SFC : public tScrollTe
 		bool	fn_0050b48d();
 
 		// Slot 8 hands it the surface, +0x0c, the line's top and the line, with this in ecx.
+		// It returns the line's height, which slot 8 does not use.
 		// HYPOTHESIS: a member of this class and the types (the symbol table names none).
-		void	fn_0050b678( tGLSurface* surface, long x, long y, void* line );
+		long	fn_0050b678( tGLSurface* surface, long x, long y, void* line );
 
 		// HYPOTHESIS: the first line of a list; each line holds the next at +0x0, its height
 		// at +0xc and times at +0x18 and +0x20 (slot 8).

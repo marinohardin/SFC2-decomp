@@ -16,7 +16,9 @@
 class tBasicFileCache : public tBasicFile
 {
 public:
-	tBasicFileCache( void );
+	// MATCH-ONLY: throw() keeps the exception frame out of fn_0050bd71 (0x0050bd71), which
+	// allocates one without it in the original.
+	tBasicFileCache( void ) throw();
 	virtual					~tBasicFileCache( void );
 
 	// Slots 1 and 2 are a body the linker shares with other classes (0x005105f4), answering 0.

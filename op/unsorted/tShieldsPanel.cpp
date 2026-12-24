@@ -30,17 +30,17 @@ extern const char *g_0084d18c;
 // HYPOTHESIS: a global handed to fn_004d3232 as its third argument.
 extern long g_00917098;
 
-// HYPOTHESIS: the parameter's type, taken from the base's field_04.
-class tShieldsPanel : public tArea6Panel
-{
-public:
-	tShieldsPanel( tBaseWeapon *weapon );
-	virtual ~tShieldsPanel();
+#include "unsorted/tShieldsPanel.h"
 
-	int fn_00491d91();
 
-	tMultiSelGroup *field_0c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00491c91
 tShieldsPanel::tShieldsPanel( tBaseWeapon *weapon )
@@ -99,14 +99,14 @@ public:
 	int fn_004bef1a();
 };
 
-class fn_00491e52_owner
-{
-public:
-	int fn_00491e52();
+#include "unsorted/fn_00491e52_owner.h"
 
-	char	pad00[0xc];
-	fn_00491e52_objmc *	m_c;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00491e52
 int fn_00491e52_owner::fn_00491e52()

@@ -30,17 +30,22 @@ public:
 	float m_04;
 };
 
+#include <memory>
+
 // HYPOTHESIS: the 16-byte member at +0x34cc, laid out like a VC6 vector of 32-bit values (an
 // allocator byte, then first, last and end-of-storage pointers); destroyed through 0x00571a7a,
 // the destructor tPanelMgr's and tCampaignInfo's vectors use (each declared only in its own .cpp).
 class tObject_005237dc_Vector
 {
 public:
+	// As the library's vector: 0x005237dc copies the (empty) allocator argument's byte.
+	tObject_005237dc_Vector(const std::allocator<void *> &allocator = std::allocator<void *>())
+		: m_00(allocator), m_04(0), m_08(0), m_0c(0) {}
 	~tObject_005237dc_Vector();
 	void fn_00571a69(void *const &value); // HYPOTHESIS: the append tPanelMgr's vectors use
 	unsigned int size() const;
 
-	bool m_00;
+	std::allocator<void *> m_00;
 	char m_01[3];
 	void **m_04;
 	void **m_08;
@@ -108,7 +113,7 @@ public:
 
 	float m_00[4];
 	tObject_005237d1 m_10[25];
-	bool m_d8;
+	unsigned char m_d8; // the number of requests in m_dc
 	char m_d9[3];
 	tObject_00523e72_Slot *m_dc[25];
 	int m_140;

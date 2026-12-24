@@ -21,6 +21,10 @@ class tSndMgr_Miles;
 
 // HYPOTHESIS: the member classes below are named after their destructors until evidence names
 // them; sizes come from the member offsets in tSndMgr_Miles.
+struct fn_0050bcd4_entry;
+class tBasicFileCache;
+class fn_0050cc11_type;
+
 class fn_0050bcd4_object
 {
 public:
@@ -28,12 +32,25 @@ public:
 	fn_0050bcd4_object();
 	~fn_0050bcd4_object();
 
+	// HYPOTHESIS: a new cache file on an entry's blocks, or 0 when the id has no entry or its
+	// first block is flagged.
+	tBasicFileCache* fn_0050bd71( long param_1 );
 	// HYPOTHESIS: removes an id from the set; returns whether it was held (vfunction37).
 	char fn_0050bcf6( long param_1 );
 	// HYPOTHESIS: the stored size of an id (vfunction36 subtracts it from field_c after a removal).
 	long fn_0050bd4a( long param_1 );
+	// HYPOTHESIS: a new cache file for an id, on a first block of its own; param_2 is kept in the
+	// entry. 0 when the id's old entry is still in use or memory runs out.
+	tBasicFileCache* fn_0050bdc4( long param_1, long param_2 );
+	// HYPOTHESIS: 0x0050bed3, called by the destructor before it frees the table.
+	void fn_0050bed3();
 
-	char pad_0000[0xc];
+	// HYPOTHESIS: the table of entries by id, its length, and a flag the destructor sets so that
+	// entries still in use are removed too.
+	fn_0050bcd4_entry** field_0;
+	unsigned long field_4;
+	char field_8;
+	char pad_0009[0x3];
 	// HYPOTHESIS: a byte total and an entry count that vfunction37 lowers after a removal.
 	// HYPOTHESIS: unsigned (vfunction36 compares it with jbe).
 	unsigned long field_c;
@@ -44,6 +61,21 @@ public:
 	char pad_0015[0x3];
 };
 
+// HYPOTHESIS: one of two 0x28-byte elements of the object below (0x0050d91b indexes them): the
+// object it plays, the one to play next with a name in it (0x0050dbd4), and two flags: the end is
+// asked for (0x0050d95c sets it), and the last name was handed out.
+struct fn_0050d91b_element
+{
+	long field_0;
+	fn_0050cc11_type *field_4;
+	fn_0050cc11_type *field_8;
+	const char *field_c;
+	char pad_10[0x14];
+	volatile char field_24;	// HYPOTHESIS: volatile, shared with the callback thread
+	char field_25;
+	char pad_26[0x2];
+};
+
 class fn_0050cb59_object
 {
 public:
@@ -51,24 +83,49 @@ public:
 	fn_0050cb59_object();
 	~fn_0050cb59_object();
 
+	// HYPOTHESIS: reads a table's rows into field_3b8, one object per block of rows; zero when
+	// the table is not well formed.
+	char fn_0050ccaa( ParseTabData *param_1 );
+	// HYPOTHESIS: reads param_4 rows below row param_3, at column param_5, as links from an object
+	// of field_3b8 to another; param_2 is the object the block belongs to.
+	char fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
 	// HYPOTHESIS: loads the music from a zip and its table
 	void fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
 	// HYPOTHESIS: looks up a music track; sets *param_2 when found.
 	void fn_0050d5ec( long param_1, char *param_2 );
 	// HYPOTHESIS: the current track's playback rate, sample format, type flags and ADPCM block size.
 	void fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 );
+	// HYPOTHESIS: whether an element has both its values; it asserts the index is 0 or 1.
+	long fn_0050d91b( long param_1 );
 	// HYPOTHESIS: stops the music; vfunction22 then clears the two fields after it.
 	void fn_0050d95c( char param_1 );
+	// HYPOTHESIS: the next name an element plays, or 0 at the end.
+	const char *fn_0050dbd4( long param_1 );
 	// HYPOTHESIS: a value of the playing music, read by vfunction23.
 	long fn_0050d7d8();
 	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
 	char fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 );
 
-	char pad_0000[0x8];
-	long field_8;
-	long field_c;
-	char pad_0010[0x3c8 - 0x10];
+	// HYPOTHESIS: the layout from the constructor (0x0050cab5) and the members above.
+	// HYPOTHESIS: volatile where the original stores a constant with a plain mov, as these are
+	// shared with the callback thread.
+	volatile unsigned short field_0;
+	volatile char field_2;
+	char field_3;
+	volatile char field_4;
+	char pad_0005[0x3];
+	// HYPOTHESIS: the object playing and the one asked for (0x0050dbd4).
+	fn_0050cc11_type *field_8;
+	fn_0050cc11_type *field_c;
+	fn_0050d91b_element field_10[2];
+	tSndZipInfoMgr field_60;
+	tBasicFile *field_2b4;
+	char field_2b8[0x100];	// HYPOTHESIS: the name 0x0050dbd4 answers
+	std::list<int> field_3b8;
+	long field_3c4;
 };
+
+typedef char fn_0050cb59_object_size_is_0x3c8[sizeof(fn_0050cb59_object) == 0x3c8 ? 1 : -1];
 
 // The two callbacks tSndMgr_Miles's constructor (0x0050ebcf) builds in place, with their vtables
 // (0x007ab0b4, two slots; 0x007ab0a4, three slots); RTTI names both and their base.

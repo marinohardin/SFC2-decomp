@@ -24,9 +24,10 @@ public:
     virtual void vfunction6(long param_1, long param_2, long param_3, long param_4);
     // HYPOTHESIS: members of this class; the symbol table gives 0x0050a3cd, 0x0050a4d2 and
     // 0x0050b4d9 no class, but 0x0050a419 and 0x0050b3c8 pass them this. 0x0050a4d2 draws
-    // one line: slot 5 hands it the surface, +0xc, the line's top and the line.
+    // one line: slot 5 hands it the surface, +0xc, the line's top and the line. It returns the
+    // line's height, which slot 5 does not use.
     bool fn_0050a3cd();
-    void fn_0050a4d2(tGLSurface* surface, long x, long y, long* line);
+    long fn_0050a4d2(tGLSurface* surface, long x, long y, long* line);
     void fn_0050b4d9();
     // HYPOTHESIS: a member; slot 3 passes it this, the length, a new copy of its text and its
     // second argument.

@@ -3,9 +3,12 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_all_members
+
 #include <math.h>
 
 #include "Source/entity/entity_physical.h"
+#include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tWinClockGlobal.h"
@@ -30,7 +33,7 @@
 class tGornBaseRedicle : public tTargetRedicle
 {
 public:
-	virtual void fn_004985c1(tView3D *view, int a, int b);
+	virtual void fn_004985c1(tView3D *view, bool flip, int index);
 	virtual void fn_00498e18(tView3D *view) = 0;
 };
 
@@ -55,11 +58,14 @@ float fn_004988d9(int a, int b);
 
 const float g_007a0968 = 64.0f;
 const float g_007a096c = 10.0f;
+const float g_007a0970 = 1.0f / 32.0f;
 const float g_007a0974 = 2.0f;
 
 extern float g_0084ed70;	// the radius on the screen
 extern float g_0084ed74;
+extern long g_0084ed78[3];	// HYPOTHESIS: three targeting reticle texture handles
 extern tPoint2 g_00917320[32];	// the outline, for a radius of 1
+extern float g_00917420;
 extern float g_00917424;
 extern float g_00917428;
 extern float g_0091742c;
@@ -68,13 +74,100 @@ extern float g_00917438;
 extern float g_0091743c;
 extern float g_00917440;
 extern tMatrix gMatrix_00917448;
+extern float g_00917490[3][4];	// HYPOTHESIS: the marker's texture rectangles: left, top, right, bottom
 extern int g_009174c0;
 extern int g_009174c4;
+extern int g_009174c8;
+extern int g_009174cc;
+extern char g_009174d0;
 extern float g_009174d4;	// the time in seconds at which the entity was first marked
+extern bool g_0091a230;
 extern int g_0091a234;
 extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
+
+extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
+extern "C" double fn_007392a4(double);	// HYPOTHESIS: the C library's acos or asin
+
+// FUNCTION: STARFLEETOP 0x00498502
+void fn_00498502()
+{
+	if (!g_009174d0)
+	{
+		g_0084ed78[0] = g_008cc620->vfunction2("assets/textures/TargetingRedicles.bmp", 1, 0, 0);
+		g_0084ed78[1] = g_008cc620->vfunction2("assets/textures/TargetingRedicles-noise1.bmp", 1, 0, 0);
+		g_0084ed78[2] = g_008cc620->vfunction2("assets/textures/TargetingRedicles-noise2.bmp", 1, 0, 0);
+		for (int i = 0; i < 32; i++)
+		{
+			g_00917320[i].x = sin(i * g_007a0970 * kPi * 2.0);
+			g_00917320[i].y = fn_00737fa4(i * g_007a0970 * kPi * 2.0);
+		}
+	}
+	g_009174d0 = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x004985c1
+void tGornBaseRedicle::fn_004985c1(tView3D *view, bool flip, int index)
+{
+	int sign = flip ? -1 : 1;
+
+	if (g_0091a234)
+		view->mPrimitiveTexID(g_0084ed78[g_0091a230 ? 1 : 2]);
+	else
+		view->mPrimitiveTexID(g_0084ed78[0]);
+	view->mVtxColor(fn_004bcaa7(), fn_004bcaa7(), fn_004bcaa7());
+
+	tPoint3 points[4] =
+	{
+		tPoint3(0.0f, 0.0f, 0.0f),
+		tPoint3(g_00917424 * 0.375f, 0.0f, 0.0f),
+		tPoint3(g_00917424 * 0.375f, g_00917424 * 1.125f, 0.0f),
+		tPoint3(0.0f, g_00917424 * 1.125f, 0.0f)
+	};
+	tMatrix matrix;
+	matrix.mIdentity();
+	matrix.mScale(sign, sign, sign);
+	if (g_0084ed70 <= g_00917424 * 1.125f && g_0084ed74 < 1.0f)
+	{
+		matrix.mTranslate(0.0f, -(g_00917424 * 1.125f) - g_00917424 * 0.15f, 0.0f);
+		matrix.mRotZRadians(fn_007392a4(g_0084ed70 / (g_00917424 * 1.125f)));
+	}
+	else
+	{
+		matrix.mTranslate(0.0f, -g_0084ed70 - g_00917424 * 0.15f, 0.0f);
+		matrix.mRotZRadians(fn_004988d9(g_009174c8, g_009174cc));
+	}
+	matrix.mTranslate(-0.66f * (g_00917424 * 0.375f), -0.2f * (g_00917424 * 1.125f), 0.0f);
+	for (int i = 0; i < 4; i++)
+		matrix.mTransform(points[i]);
+
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_00917490[index][0], g_00917490[index][1]);
+	view->mVtxCoord(points[0].x, points[0].y, points[0].z);
+	view->mVtxTexCoord(g_00917490[index][2], g_00917490[index][1]);
+	view->mVtxCoord(points[1].x, points[1].y, points[1].z);
+	view->mVtxTexCoord(g_00917490[index][2], g_00917490[index][3]);
+	view->mVtxCoord(points[2].x, points[2].y, points[2].z);
+	view->mVtxTexCoord(g_00917490[index][0], g_00917490[index][3]);
+	view->mVtxCoord(points[3].x, points[3].y, points[3].z);
+	view->mEndPrimitive();
+}
+
+// Goes from b to a as the radius on the screen grows from g_00917420 to 64.
+// FUNCTION: STARFLEETOP 0x004988d9
+float fn_004988d9(int a, int b)
+{
+	// MATCH-ONLY: the two dwords hold floats; declaring them float changes the code of the two
+	// callers in this file.
+	float high = *(float *)&a;
+	float low = *(float *)&b;
+	if (g_0084ed70 < g_00917420)
+		return low;
+	if (g_0084ed70 > g_007a0968)
+		return high;
+	return (g_0084ed70 - g_00917420) / (g_007a0968 - g_00917420) * (high - low) + low;
+}
 
 // FUNCTION: STARFLEETOP 0x00498960
 void tGornRedicle::fn_00498e18(tView3D *view)

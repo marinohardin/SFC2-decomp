@@ -3,7 +3,89 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <list>
+#include <string.h>
+
+#include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/fn_0050cc11_type.h"
+#include "unsorted/fn_0050de56_element.h"
+#include "unsorted/tSndMgr_Miles.h"
+#include "unsorted/fn_0050cec5_Owner.h"
+
+
+
+
+// HYPOTHESIS: advances the row until the table has a text in its first column, or runs out.
+// FUNCTION: STARFLEETOP 0x0050d503
+void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 )
+{
+	char *text;
+
+	for ( ; *param_2 < param_1->vfunction9(); ++*param_2 )
+	{
+		if ( param_1->vfunction8( *param_2, 0, &text ) )
+			break;
+	}
+}
+
+// HYPOTHESIS: a class with a list at +0x08 of elements that start with a name; no caller shows
+// which class it is.
+class fn_0050d7a1_type
+{
+public:
+	fn_0050de56_element *fn_0050d7a1( const char *param_1 );
+
+protected:
+	char							pad_0[0x8];
+	std::list<fn_0050de56_element>	field_8;
+};
+
+// FUNCTION: STARFLEETOP 0x0050d7a1
+fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
+{
+	fn_0050de56_element *result = 0;
+
+	for ( std::list<fn_0050de56_element>::iterator it = field_8.begin(); it != field_8.end(); ++it )
+	{
+		if ( stricmp( param_1, (const char *)(*it).field_0 ) == 0 )
+		{
+			result = &*it;
+			break;
+		}
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d8f0
+void fn_0050cb59_object::fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 )
+{
+	*param_1 = 22050;
+	*param_2 = 3;
+	*param_3 = 1;
+	*param_4 = 4;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d91b
+long fn_0050cb59_object::fn_0050d91b( long param_1 )
+{
+	assert( param_1 == 0 || param_1 == 1 );
+	if ( field_10[param_1].field_4 && field_10[param_1].field_0 )
+		return 1;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d95c
+void fn_0050cb59_object::fn_0050d95c( char param_1 )
+{
+	field_2 = 0;
+	field_4 = 1;
+	if ( param_1 )
+	{
+		field_10[0].field_24 = 1;
+		field_10[1].field_24 = 1;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0050d976
 void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
@@ -20,6 +102,186 @@ void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
 	}
 }
 
+// HYPOTHESIS: the list's node allocator, defined below.
+int* __stdcall fn_0050de91(int* a, int* b);
+
+// HYPOTHESIS: a class with a list at +0x24 of elements that start with a name, and two of its
+// iterators: the one found by name and the one after it. No caller shows which class it is.
+class fn_0050dd55_type
+{
+public:
+	void fn_0050dd55( const char *param_1 );
+
+protected:
+	char									pad_0[0x24];
+	std::list<fn_0050de56_element>			field_24;
+	std::list<fn_0050de56_element>::iterator	field_30;
+	std::list<fn_0050de56_element>::iterator	field_34;
+};
+
+void __cdecl fn_007364c0(char *aDest, const char *aSource);
+
+// FUNCTION: STARFLEETOP 0x0050dbd4
+const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )
+{
+	const char *name;
+
+	for ( ;; )
+	{
+		if ( field_10[param_1].field_25 )
+		{
+			if ( field_4 )
+			{
+				field_0 = 0xffff;
+				field_4 = 0;
+			}
+			field_8 = 0;
+			field_c = 0;
+			return 0;
+		}
+		if ( field_10[param_1].field_24 )
+		{
+			name = field_10[param_1].field_4->fn_0050ddf2( field_2b8 );
+			if ( name )
+			{
+				field_10[param_1].field_25 = 1;
+				return name;
+			}
+		}
+		else if ( field_10[param_1].field_8 )
+		{
+			field_8 = field_10[param_1].field_8;
+			field_0 = field_8->field_38;
+			name = field_10[param_1].field_c;
+			if ( field_c && field_8 != field_c )
+			{
+				const char *next;
+				fn_0050cc11_type *link = field_8->fn_0050d709( field_c->field_38, name, &next, 1 );
+				if ( link )
+				{
+					field_10[param_1].field_8 = link;
+					field_10[param_1].field_c = next;
+				}
+				else
+					assert( 0 );
+			}
+			else
+			{
+				field_c = 0;
+				field_10[param_1].field_8 = 0;
+				field_10[param_1].field_c = 0;
+			}
+			fn_007364c0( field_2b8, name );
+			( (fn_0050dd55_type*)field_8 )->fn_0050dd55( name );
+			field_10[param_1].field_4 = field_8;
+			return name;
+		}
+
+		if ( field_2 && !field_10[param_1].field_24 )
+		{
+			name = field_10[param_1].field_4->fn_0050ddad( field_2b8, 1 );
+			if ( name )
+			{
+				fn_007364c0( field_2b8, name );
+				return field_2b8;
+			}
+		}
+		name = field_10[param_1].field_4->fn_0050de25();
+		if ( name )
+		{
+			fn_007364c0( field_2b8, name );
+			return field_2b8;
+		}
+		if ( !field_c )
+		{
+			field_8 = 0;
+			field_c = 0;
+			return 0;
+		}
+		fn_0050cc11_type *object = field_c;
+		field_8 = object;
+		field_0 = object->field_38;
+		param_1 = 0;
+		field_10[param_1].field_4 = object;
+		field_10[param_1].field_8 = 0;
+		object->field_34 = object->field_30 = object->field_24.begin();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0050dd55
+void fn_0050dd55_type::fn_0050dd55( const char *param_1 )
+{
+	assert( param_1 );
+	for ( std::list<fn_0050de56_element>::iterator it = field_24.begin(); it != field_24.end(); ++it )
+	{
+		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+		{
+			field_30 = it;
+			field_34 = it;
+			++field_34;
+			break;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0050ddad
+const char *fn_0050cc11_type::fn_0050ddad( char *param_1, char param_2 )
+{
+	for ( std::list<fn_0050de56_element>::iterator it = field_0.begin(); it != field_0.end(); ++it )
+	{
+		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+		{
+			if ( param_2 )
+				( (fn_0050dd55_type*)this )->fn_0050dd55( (const char *)&(*it).field_0[4] );
+			return (const char *)&(*it).field_0[4];
+		}
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050ddf2
+const char *fn_0050cc11_type::fn_0050ddf2( char *param_1 )
+{
+	for ( std::list<fn_0050de56_element>::iterator it = field_c.begin(); it != field_c.end(); ++it )
+	{
+		if ( stricmp( (const char *)(*it).field_0, param_1 ) == 0 )
+			return (const char *)&(*it).field_0[4];
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050de25
+const char *fn_0050cc11_type::fn_0050de25()
+{
+	if ( field_30 != field_24.end() && field_34 != field_24.end() )
+	{
+		const char *name = (const char *)&*field_34;
+		if ( field_30 != field_34 )
+			++field_30;
+		field_34 = field_30;
+		++field_34;
+		return name;
+	}
+	return 0;
+}
+
+// MATCH-ONLY: the library's single-element insert, the header's body written out as a
+// specialization so that it has source lines in this unit and calls 0x0050de91 by its name.
+// FUNCTION: STARFLEETOP 0x0050de56
+template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Acc::_Prev( _S ) = (_Nodeptr)fn_0050de91( (int*)_S, (int*)_Acc::_Prev( _S ) );
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+std::list<fn_0050de56_element>::iterator (std::list<fn_0050de56_element>::*g_fn_0050de56)( std::list<fn_0050de56_element>::iterator, const fn_0050de56_element& ) = &std::list<fn_0050de56_element>::insert;
+
 // HYPOTHESIS: a tree-node allocator, as 0x0052090a, for a node of 0x2c bytes.
 // FUNCTION: STARFLEETOP 0x0050de91
 int* __stdcall fn_0050de91(int* a, int* b)
@@ -28,4 +290,40 @@ int* __stdcall fn_0050de91(int* a, int* b)
 	node[0] = (int)(a ? a : node);
 	node[1] = (int)(b ? b : node);
 	return node;
+}
+
+// HYPOTHESIS: the list's element here, a name of 16 bytes.
+struct fn_0050deb5_name
+{
+	int field_0[4];
+};
+
+// HYPOTHESIS: the node of that list.
+struct fn_0050deb5_node
+{
+	fn_0050deb5_node *next;
+	fn_0050deb5_node *prev;
+	fn_0050deb5_name value;
+};
+
+// MATCH-ONLY: reaches the protected node allocation the original calls (0x0042d9c8).
+struct fn_0050deb5_list : public std::list<long>
+{
+	fn_0050deb5_node *buynode( fn_0050deb5_node *next, fn_0050deb5_node *prev )
+	{
+		return (fn_0050deb5_node *)_Buynode( (_Nodeptr)next, (_Nodeptr)prev );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x0050deb5
+const char **fn_0050cec5_Owner::tMember::fn_0050deb5( const char **result, const char *pos, char *value )
+{
+	fn_0050deb5_node *node = (fn_0050deb5_node *)pos;
+	node->prev = ( (fn_0050deb5_list *)this )->buynode( node, node->prev );
+	node = node->prev;
+	node->prev->next = node;
+	std::_Construct( &node->value, *(fn_0050deb5_name *)value );
+	++( (unsigned int *)this )[2];
+	*result = (const char *)node;
+	return result;
 }

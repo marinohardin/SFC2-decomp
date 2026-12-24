@@ -7,6 +7,7 @@
 #include "unsorted/t_004ce434.h"
 
 class tString;
+class tBitmapFontEx;
 
 void fn_005d80e0( void * );
 
@@ -31,8 +32,15 @@ public:
 	// 0x004c22e8: HYPOTHESIS: the width of a text.
 	int fn_004c22e8( const tString &text );
 
+	// HYPOTHESIS: a font (tBitmapFontEx) and six values; 0x004ce4ea copies them, taking its own font
+	// by name.
 	fn_004c2095_member m_00;
-	unsigned char field_04[ 0x1c - 0x04 ];
+	int		m_04;
+	int		m_08;
+	int		m_0c;
+	int		m_10;
+	int		m_14;
+	int		m_18;
 };
 
 // MATCH-ONLY: the empty body at 0x005d80e0, called with the object in ecx and nothing pushed.

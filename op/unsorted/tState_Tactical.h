@@ -66,19 +66,9 @@ public:
 	struct tGLRgbQuad *field_08;    // their colours
 };
 
-// HYPOTHESIS: the static object at 0x00919f00, on which slots 7 and 10 call 0x004b6642.
-class fn_00919f00_object
-{
-public:
-	fn_00919f00_object();
-	~fn_00919f00_object();
-
-	tGLSprite field_00;	// 0x004b63c2 and 0x004b6463 construct and destroy these two
-	tUniFont field_60;
-
-	void fn_004b6642();
-	void fn_004b64b4( tGLSurface *surface );
-};
+// The static object at 0x00919f00, on which slots 7 and 10 call 0x004b6642. Its class is in
+// unsorted/fn_00919f00_object.h.
+class fn_00919f00_object;
 
 extern fn_00919f00_object g_00919f00;
 
@@ -200,6 +190,8 @@ public:
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004ada57();
+	// HYPOTHESIS: a member: 0x004b54e2 loads the object and passes it field_4ac.
+	void fn_004ad814(int param_1);
 	// HYPOTHESIS: members, as slot 5 (0x004b66a8) loads this before calling them; the first
 	// argument is the surface that slot is given, the second one a setting it reads.
 	void fn_004b69d7(tGLSurface *surface);

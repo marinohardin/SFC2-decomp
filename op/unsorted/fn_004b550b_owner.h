@@ -5,12 +5,15 @@
 #define fn_004b550b_owner_h 1
 
 #include "Tiger/tstring.h"
+#include "unsorted/tArea6Panel.h"
+#include "unsorted/tPlayerShadow.h"
 #include "unsorted/tReconnector.h"
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tValueI.h"
 
 class tArea3Panel;
-class tArea6Panel;
+class tVisObject;
+class fn_004d3ef7_object;
 
 void fn_005d80e0( void * );
 
@@ -21,6 +24,22 @@ class fn_005d80e0_Object
 {
 public:
 	~fn_005d80e0_Object();
+	// HYPOTHESIS: 0x004b52fe and 0x004b5513 call it on these objects with a control's name, a
+	// rate and two positions; the meaning of the last three is not known.
+	void fn_004be86a( const char *name, float param_2, int param_3, int param_4 );
+};
+
+// HYPOTHESIS: the class of the object at +0x124 of the class below, which has no name yet; only
+// slot 5, which takes the last three arguments of 0x004be86a, is known (0x004b5513).
+class fn_004b5513_object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6( float param_1, int param_2, int param_3 );
 };
 
 // MATCH-ONLY: the call goes through the one name the symbol table has for the shared body, a free
@@ -40,6 +59,13 @@ public:
 	~fn_004b550b_owner();
 	void fn_004b550b();
 	void fn_004b4482();
+	bool fn_004b52fe();
+	void fn_004b54e2();
+	void fn_004b5513();
+	void fn_004b5623();
+	void fn_004b5737();
+	void fn_004b6248();
+	void fn_004b6298();
 	// MATCH-ONLY: the constructor needs about three small inline calls after its value objects are
 	// built for VC6 to leave the first one's constructor out of line, as the original does. Which
 	// calls the original made is not known; here the three doubles are set through this one.
@@ -48,17 +74,20 @@ public:
 	char	pad00[0x4];
 	bool	m_04;
 	char	pad05[0x3];
-	// HYPOTHESIS: the four are panels of area 3 and m_ac the one of area 6: 0x004b4482, next to the
-	// destructor, names the controls of both, and the destructor deletes all five through slot 0.
+	// HYPOTHESIS: m_08, m_10 and m_14 are panels of area 3 and m_0c the one of area 6: 0x004b4482,
+	// next to the destructor, names the controls of both, the destructor deletes all four through
+	// slot 0, and 0x004b52fe calls m_0c's slot 2 with no argument, as only tArea6Panel's takes none.
 	// m_08 is the panel shown; the destructor clears it when it is m_14.
 	tArea3Panel	*m_08;
-	tArea3Panel	*m_0c;
+	tArea6Panel	*m_0c;
 	tArea3Panel	*m_10;
 	tArea3Panel	*m_14;
 	char	m_18[0x50];		// a control name; the destructor unregisters it when m_68 is set
 	int		m_68;
 	tReconnector	m_6c;
-	tArea6Panel	*m_ac;
+	// HYPOTHESIS: 0x004b52fe hands it the player's ship through slot 3, which takes one argument,
+	// and then connects m_6c to it.
+	tPlayerShadow	*m_ac;
 	char	padb0[0x1];
 	bool	m_b1;
 	char	padb2[0x2];
@@ -80,13 +109,18 @@ public:
 	// order, and every other flag with a read-modify-write.
 	volatile bool	m_fc;
 	bool	m_fd;
-	char	padfe[0xa];
+	char	padfe[0x2];
+	int		m_100;		// HYPOTHESIS: a flag, from 0x004b5737
+	char	pad104[0x4];
 	int		m_108;
 	volatile bool	m_10c;
 	char	pad10d[0x3];
-	int		m_110;
-	char	pad114[0x10];
-	int		m_124;
+	tVisObject	*m_110;		// "HETBackground"
+	char	pad114[0x4];
+	fn_004d3ef7_object	*m_118;	// "ShipSpeed800"
+	tVisObject	*m_11c;		// the tactical chat's form
+	void	*m_120;		// HYPOTHESIS: the part at +0x100 of what the ship's slot 79 returns, or null
+	fn_004b5513_object	*m_124;
 	tValueI<tString>	m_128;	// "PlayerGameTime"
 	tValueI<tString>	m_168;	// "PlayerEventTime"
 	tValueI<tString>	m_1a8;	// "TacticalChatText"

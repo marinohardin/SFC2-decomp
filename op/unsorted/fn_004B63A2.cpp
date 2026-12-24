@@ -1,5 +1,6 @@
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/fn_00919f00_object.h"
 
 // The constructor of the static object at 0x00919f00.
 // FUNCTION: STARFLEETOP 0x004b63c2

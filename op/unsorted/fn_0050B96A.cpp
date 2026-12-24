@@ -14,7 +14,7 @@
 
 
 // FUNCTION: STARFLEETOP 0x0050b96a
-tBasicFileCache::tBasicFileCache( void )
+tBasicFileCache::tBasicFileCache( void ) throw()
 {
 	field_0008 = 0;
 	field_0004 = 0;

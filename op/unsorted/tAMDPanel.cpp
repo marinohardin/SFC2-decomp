@@ -13,14 +13,14 @@ extern const char *g_0084d19c;
 // HYPOTHESIS: the player object (tActualPlayer, through its base's slots 14 and 15).
 extern tPlayerShadow *g_00917cdc;
 
-// vtable 0x007a0524: tArea6Panel's slots 4 and 6 overridden (slot 4 0x0048fdf3).
-class tAMDPanel : public tArea6Panel
-{
-public:
-	tAMDPanel( tBaseWeapon *weapon );					// 0x0048fd4e
-	virtual void vfunction5( int *p );					// slot 4, 0x0048fdf3
-	virtual void vfunction7();							// slot 6
-};
+#include "unsorted/tAMDPanel.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0048fd4e
 tAMDPanel::tAMDPanel( tBaseWeapon *weapon )

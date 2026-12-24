@@ -8,6 +8,8 @@
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/fn_00571a58_owner.h"
 
 // HYPOTHESIS: the object 0x00523543 and 0x00523574 return for an ID; tAICaptain.cpp declares
 // what is likely the same class as tObject_004b94dc.
@@ -349,8 +351,8 @@ tObject_0051c7af *fn_0090bed4_Object::fn_00523543(int param_1)
 	return NULL;
 }
 
-// Unclaimed: 0x00523574 is called from 0x0051e275, 0x0051f184, 0x0051f1ed, 0x0051f559, 0x0051f602 under another declaration; claimed again once the two are one.
 // HYPOTHESIS: the table entry is returned only when bit 0x800 of its +0x18 field is set.
+// FUNCTION: STARFLEETOP 0x00523574
 tObject_0051c7af *fn_0090bed4_Object::fn_00523574(int param_1)
 {
 	void *pObject = (param_1 < 0 || param_1 >= 0x4000) ? NULL : g_008e1090[param_1];
@@ -359,10 +361,10 @@ tObject_0051c7af *fn_0090bed4_Object::fn_00523574(int param_1)
 	return (*(unsigned long *) ((char *) pObject + 0x18) & 0x800) ? (tObject_0051c7af *) pObject : NULL;
 }
 
-// Unclaimed: 0x005235a7 calls 0x0042496f under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005235a7
 tObject_005235a7 *fn_0090bed4_Object::fn_005235a7(int param_1)
 {
-	fn_004e2b02_ship_type *pShip = gObject_008e1060.fn_0042496f(param_1);
+	fn_004e2b02_ship_type *pShip = (fn_004e2b02_ship_type *) ((tEntityMgr *) &gObject_008e1060)->fn_0042496f(param_1);
 	// MATCH-ONLY: the null path returns the lookup's own (null) result; a literal NULL adds xor eax, eax.
 	tObject_005235a7 *pResult = (tObject_005235a7 *) pShip;
 	if (pShip != NULL)
@@ -434,7 +436,7 @@ void tObject_00523644::fn_00523668(int index)
 }
 
 #include "unsorted/tObject_005237dc.h"
-
+#include "unsorted/tHelmOfficerSystem.h"
 
 
 
@@ -552,19 +554,17 @@ tObject_005237d1::tObject_005237d1()
 	m_04 = 0.0f;
 }
 
+// HYPOTHESIS: 88.65%; only the first loop differs. The original keeps its index in eax and stores
+// through [esi+eax*4]; here the compiler walks a pointer over m_00 and counts down from 4.
 // FUNCTION: STARFLEETOP 0x005237dc
 tObject_005237dc::tObject_005237dc(int aShipID)
 	: m_d8(false)
 	, m_140(aShipID)
 	, m_148(0)
 	, m_14c(0)
+	, m_34b0(0)
+	, m_34dc(0)
 {
-	m_34b0 = 0;
-	m_34cc.m_00 = false;
-	m_34cc.m_04 = 0;
-	m_34cc.m_08 = 0;
-	m_34cc.m_0c = 0;
-	m_34dc = 0;
 	for (int i = 0; i < 4; i++) {
 		for (int j = 0; j < 6; j++) {
 			m_150[i * 6 + j].m_00 = j;
@@ -583,15 +583,16 @@ tObject_005237dc::~tObject_005237dc()
 {
 }
 
-// Unclaimed: 0x005238aa calls 0x00571a69 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005238aa
 int tObject_005237dc::fn_005238aa(tEnergyRequest *aRequest)
 {
 	int index = m_34cc.size();
-	m_34cc.fn_00571a69(*(void **)&aRequest);
+	// MATCH-ONLY: push_back is reached through the folded copy claimed at 0x00571a69.
+	((fn_00571a58_owner *)&m_34cc)->fn_00571a69((int)&aRequest);
 	return index;
 }
 
-// Unclaimed: 0x005238d7 is called from 0x005147ab under another declaration; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005238d7
 void tObject_005237dc::fn_005238d7(int aColumn, float amount, bool partial, int index, int *pSelector)
 {
 	// HYPOTHESIS: tObject_005236d8 and tObject_005236ea are one 0x224-byte class (an int, then
@@ -830,10 +831,10 @@ public:
 	virtual int vfunction102(char *aOut);
 };
 
-// Unclaimed: 0x00523967 calls 0x0042496f under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x00523967
 float tObject_005237dc::fn_00523967()
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_140);
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(m_140);
 	if (ship == NULL)
 		return 0.0f;
 	float total = 0.0f;
@@ -843,8 +844,8 @@ float tObject_005237dc::fn_00523967()
 	total = ship->field_0xad4->vfunction47() + total;
 	total = ship->field_0xad4->vfunction48() + total;
 	total = ship->field_0xad4->vfunction49() + total;
-	tObject_0043c0f2 *second = ship->field_0xad4->vfunction80();
-	if (second != NULL && second->fn_0043bfc1())
+	tHelmOfficerSystem *second = (tHelmOfficerSystem *)ship->field_0xad4->vfunction80();
+	if (second != NULL && (char)second->fn_0043bfc1())
 		total = second->fn_0043beed() + total;
 	tObject_00523967_member96 *third = (tObject_00523967_member96 *)ship->field_0xad4->vfunction96();
 	m_144 = false;
@@ -859,6 +860,17 @@ float tObject_005237dc::fn_00523967()
 	return total;
 }
 
+// HYPOTHESIS: a tractor officer is kept apart at +0x34dc; any other request joins m_dc.
+// FUNCTION: STARFLEETOP 0x00523a86
+void tObject_005237dc::fn_00523a86(tExtraEnergyRequest *aRequest)
+{
+	tAITractorOfficer *pTractor = dynamic_cast<tAITractorOfficer *>(aRequest);
+	if (pTractor != NULL)
+		m_34dc = (tObject_00523afd_Owner *)pTractor;
+	else if (m_d8 < 25)
+		m_dc[m_d8++] = (tObject_00523e72_Slot *)aRequest;
+}
+
 // FUNCTION: STARFLEETOP 0x00523ad3
 void tObject_005237dc::fn_00523ad3()
 {
@@ -869,12 +881,12 @@ void tObject_005237dc::fn_00523ad3()
 	}
 }
 
-// Unclaimed: 0x00523afd calls 0x0042496f under another name than the claim there; claimed again once the two are one.
 // HYPOTHESIS: the selector and the object 0x005235a7 returns are declared only in tAICaptain.cpp
 // and tFleetEntry.cpp; their +0x8 field (the row) and +0x3a44 flag are read through offsets.
+// FUNCTION: STARFLEETOP 0x00523afd
 void tObject_005237dc::fn_00523afd(tObject_00528a11 *aSelector)
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_140);
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(m_140);
 	int i = 0;
 	if (ship == NULL)
 		return;
@@ -959,10 +971,10 @@ void tObject_005237dc::fn_00523c59()
 	}
 }
 
-// Unclaimed: 0x00523e72 calls 0x0042496f under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x00523e72
 float tObject_005237dc::fn_00523e72(float amount)
 {
-	tObject_0042496f *ship = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_140);
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(m_140);
 	if (amount > 0.0f && m_d8 > 0) {
 		if (m_148 == 4)
 			return 0.0f;

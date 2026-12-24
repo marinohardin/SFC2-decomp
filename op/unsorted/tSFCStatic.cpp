@@ -18,15 +18,15 @@ extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
 
-// HYPOTHESIS: what 0x004ce28c makes of a string: its text in 16-bit characters, the length, and the
-// name of the font to draw it with (empty for the default one). 0x8c bytes, from vfunction24's frame.
-struct fn_004ce28c_Text
-{
-	unsigned short *field_00;
-	int field_04;
-	char field_08[ 0x8c - 0x08 ];
-	void fn_004ce28c( const tString &s );
-};
+#include "unsorted/fn_004ce28c_Text.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004cc162
 // FUNCTION: STARFLEETOP 0x004cc17e

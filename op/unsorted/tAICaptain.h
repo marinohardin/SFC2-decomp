@@ -69,10 +69,17 @@ class tObject_00522708
 {
 public:
 	tObject_00524875 *fn_00522708();
-	tObject_004b94dc *fn_00523574(int aID);
+	tObject_004b94dc *fn_00523574(const int &aID);
 	// HYPOTHESIS: takes the object 0x00522708 returned; tAICaptain's destructor hands it back.
 	void fn_00522681(tObject_00524875 *aObject);
 };
+#include "unsorted/fn_0090bed4_Object.h"
+// MATCH-ONLY: the lookup is fn_0090bed4_Object's (0x00523574); this view of the object only
+// casts its result to the class tAICaptain.cpp uses.
+inline tObject_004b94dc *tObject_00522708::fn_00523574(const int &aID)
+{
+	return (tObject_004b94dc *)((fn_0090bed4_Object *)this)->fn_00523574(aID);
+}
 class tObject_0051e0c4_list;
 class tObject_0051e0c4_35b8;
 class tObject_0051e0c4_3a34;

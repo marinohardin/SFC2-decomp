@@ -14,18 +14,18 @@ tState_Namespace_HUDText::tHUDText_SFC g_00968d70;
 // FUNCTION: STARFLEETOP 0x0050a2c1
 tState_Namespace_HUDText::tHUDText_SFC g_00968d40;
 
-// HYPOTHESIS: the class of this constructor-like function is unknown; layout from the bytes only.
-struct fn_0050a2e1_Fields
-{
-	long m00;
-	long m04;
-	long m08;
-	long m0c;
-	unsigned char m10[4];
-	long m14;
+#include "unsorted/fn_0050a2e1_Fields.h"
+// The struct is in that header; empty lines keep the line numbers.
 
-	fn_0050a2e1_Fields(long a, long b, const unsigned char* c, long d);
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0050a2e1
 fn_0050a2e1_Fields::fn_0050a2e1_Fields(long a, long b, const unsigned char* c, long d)

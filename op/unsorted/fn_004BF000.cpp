@@ -29,16 +29,16 @@ public:
 	fn_004bf26c_node *m_8;
 };
 
-class fn_004bf26c_owner
-{
-public:
-	void fn_004bf26c(unsigned int count);
+#include "unsorted/fn_004bf26c_owner.h"
 
-	char pad00[0x24];
-	fn_004bf26c_node *m_24;
-	char pad28[0x110 - 0x28];
-	unsigned int m_110;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004bf26c
 void fn_004bf26c_owner::fn_004bf26c(unsigned int count)
