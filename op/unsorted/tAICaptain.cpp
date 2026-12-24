@@ -390,25 +390,25 @@ public:
 	tPoint3 field_0x14;                     // +0x14
 };
 
-// HYPOTHESIS: an entry of the vector at 0x3a34 of tAICaptain, 0x10 bytes, as 0x0051e3ac builds
-// it: an ID, the value 0x0042750a returns for it (-1 until then), a value, and a flag.
-struct tObject_0051e3ac_entry
-{
-	tObject_0051e3ac_entry(int aID, int aValue);
+#include "unsorted/tObject_0051e3ac_entry.h"
+// The entry is in tObject_0051e3ac_entry.h; empty lines keep the line numbers.
 
-	int fID;                                // +0x0
-	int fRelation;                          // +0x4
-	int fValue;                             // +0x8
-	bool fFlag;                             // +0xc
-};
 
-inline tObject_0051e3ac_entry::tObject_0051e3ac_entry(int aID, int aValue)
-{
-	fRelation = -1;
-	fFlag = false;
-	fID = aID;
-	fValue = aValue;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 typedef std::vector<tObject_0051e3ac_entry> tObject_0051e3ac_entry_vector;
 // HYPOTHESIS: the object at 0x3a34 of tAICaptain is a vector of these entries: 0x0051e3ac news
 // it (allocator, three null pointers) and reserves five.

@@ -7,6 +7,7 @@
 #include "tAIShieldReinforcementOfficer.h"
 
 class tObject_00528a11;
+struct fn_005249c5_List;
 
 // Derives from tAIShieldReinforcementOfficer (RTTI; the constructor 0x00514ea1 calls its
 // constructor 0x0051aa59 and the destructor 0x00514ef4 its destructor), so it also has the
@@ -33,18 +34,26 @@ public:
 	void fn_0051503d(tObject_00528a11 aSelector);
 
 	// tAIShieldReinforcementOfficer's two members, not declared in that class yet (see there).
-	char field_0x1c[0x8];                   // +0x1c
+	char field_0x1c[0x4];                   // +0x1c
+	// HYPOTHESIS: the list of ranges 0x00515288 and 0x005152ae search.
+	fn_005249c5_List *field_0x20;           // +0x20
 	// HYPOTHESIS: a flag; the constructor clears it and slot 2 (0x00514f06) sets it.
 	char field_0x24;                        // +0x24
 	char field_0x25[0x3];                   // +0x25
 	// HYPOTHESIS: the target ID; 0x0051e613 sets it to the captain's.
 	int field_0x28;                         // +0x28
-	char field_0x2c[0xc];                   // +0x2c
+	char field_0x2c[0x4];                   // +0x2c
+	// HYPOTHESIS: the time 0x0051503d last filled the table; it runs once per clock value.
+	double field_0x30;                      // +0x30
 	char field_0x38;                        // +0x38
 	char field_0x39[0x3];                   // +0x39
-	// HYPOTHESIS: indexed by the selector's values at +0x4 and +0x8; the first bound is not known.
-	float field_0x3c[2][4];                 // +0x3c
-	char field_0x5c[0xc];                   // +0x5c
+	// HYPOTHESIS: indexed by the selector's values at +0x4 and +0x8; 0x0051503d
+	// fills one row.
+	float field_0x3c[1][4];                 // +0x3c
+	// HYPOTHESIS: the ship's six shield strengths, all but the first in reverse order; 0x00514fc8
+	// rates one of them with its neighbours.
+	int field_0x4c[6];                      // +0x4c
+	char field_0x64[0x4];                   // +0x64
 
 	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
 	tAIDefensiveOfficer* scalar_deleting_destructor( unsigned char flags );

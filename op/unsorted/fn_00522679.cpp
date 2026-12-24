@@ -123,14 +123,14 @@ char __fastcall fn_005229b9(fn_0090bed4_Object *self, int, tEntity *pEntity)
 	return 0;
 }
 
-// HYPOTHESIS: the team record 0x00426f1a returns (see fn_00523000.cpp); 0x00426e11 returns the
-// team's ID, 0x00426e18 its admiral's entity ID (-1 when it has none), 0x00426e1f sets that ID.
-int __fastcall fn_00426e11(void *self);
-int __fastcall fn_00426e18(void *self);
-class tObject_00426e11 {
-public:
-	void fn_00426e1f(int param_1);
-};
+// The team record 0x00426f1a returns (see fn_00523000.cpp): 0x00426e11 returns the team's ID,
+// 0x00426e18 its admiral's entity ID (-1 when it has none), 0x00426e1f sets that ID.
+#include "unsorted/fn_00426988_Class.h"
+
+
+
+
+
 
 // The entity 0x00522a09 creates for a team is in unsorted/tAIAdmiral.h; empty lines keep the
 // line numbers.
@@ -147,36 +147,30 @@ public:
 // HYPOTHESIS: the object 0x00523574 returns for an ID.
 int __fastcall fn_004b94dc(void *self);
 
-// HYPOTHESIS: the index of an entry of the 16-byte table at +0x1694 for a team ID; a member of
-// fn_0090bed4_Object not declared in the header yet, so it is reached through this view.
-class tObject_00522e1b {
-public:
-	int fn_00522e1b(int param_1);
-};
+#include "unsorted/tObject_00522e1b.h"
+#include "unsorted/tAIUnitData.h"
 
 // FUNCTION: STARFLEETOP 0x00522a09
-// HYPOTHESIS: a member of fn_0090bed4_Object taking the team record, a fastcall like its neighbours.
-char __fastcall fn_00522a09(fn_0090bed4_Object *self, int, void *pTeam)
+char fn_0090bed4_Object::fn_00522a09(void *pTeam)
 {
-	tObject_00426e11 *team = (tObject_00426e11 *)pTeam;
-	int teamID = fn_00426e11(pTeam);
-	if (fn_00426e18(pTeam) == -1) {
+	fn_00426988_Class *team = (fn_00426988_Class *)pTeam;
+	int teamID = team->fn_00426e11();
+	if (team->fn_00426e18() == -1) {
 		tAIAdmiral *pAdmiral = new tAIAdmiral(teamID);
 		int id = ((tEntityMgr *)&gObject_008e1060)->mGetNextHostID();
-		((tEntityMgr *)&gObject_008e1060)->mAddEntity((pAdmiral->fID = id, pAdmiral));
+		pAdmiral->fID = id;
+		((tEntityMgr *)&gObject_008e1060)->mAddEntity(pAdmiral);
 		team->fn_00426e1f(id);
-		if (self->m_16b4 != 0) {
-			int index = ((tObject_00522e1b *)self)->fn_00522e1b(teamID);
-			pAdmiral->fn_0051c1e1((char *)self + 0x1694 + index * 16);
+		if (m_16b4 != 0) {
+			int index = ((tObject_00522e1b *)this)->fn_00522e1b(teamID);
+			pAdmiral->fn_0051c1e1((char *)this + 0x1694 + index * 16);
 		}
-		for (std::list<int>::iterator it = self->m_16c0.begin(); it != self->m_16c0.end(); it++) {
-			void *pObject = self->fn_00523574(*it);
-			if (pObject != 0) {
-				if (gObject_0090be60->fn_00427581(teamID, fn_004b94dc(pObject)) == 6)
-					pAdmiral->fn_0051c76f(fn_004b94dc(pObject), 1);
-			}
+		for (std::list<int>::iterator it = m_16c0.begin(); it != m_16c0.end(); it++) {
+			tAIAdmiral *pOther = (tAIAdmiral *)fn_00523574(*it);
+			if (pOther != 0 && gObject_0090be60->fn_00427581(teamID, fn_004b94dc(pOther)) == 6)
+				pAdmiral->fn_0051c76f(fn_004b94dc(pOther), 1);
 		}
-		self->m_16c0.push_back(id);
+		m_16c0.push_back(id);
 	}
 	return 1;
 }
@@ -282,6 +276,35 @@ void __fastcall fn_00522c86(fn_0090bed4_Object *self, int, float param_1)
 	*(float *)((char *)self + 0x1b8c) = param_1;
 }
 
+#include "unsorted/fn_0051d5d9_Holder.h"
+#include "unsorted/fn_0096e7c8_Object.h"
+
+// HYPOTHESIS: drops the pending calculation the object waits for and resets its flags.
+// FUNCTION: STARFLEETOP 0x00522d1f
+void fn_0090bed4_Object::fn_00522d1f()
+{
+	if (m_16b6 != -1) {
+		((fn_0051d5d9_Holder*)&g_0096e7c8)->fn_0051d6de(m_16b6);
+		m_16b6 = -1;
+	}
+	if (m_1688 != 0)
+		*m_1688 = 1;
+	fn_00523100();
+	m_16b4 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00522d5f
+// HYPOTHESIS: a member of fn_0090bed4_Object; the last argument's use is not known.
+void fn_0090bed4_Object::fn_00522d5f(int param_1, int param_2, float param_3, int param_4)
+{
+	char flag = 1;
+	if (param_4 < 3)
+		flag = 0;
+	int index = ((tObject_00522e1b *)this)->fn_00522e1b(param_2);
+	if (index != -1)
+		((tAIUnitData *)((char *)this + 0x218))->fn_00520cba(param_1, index, param_3, flag);
+}
+
 // HYPOTHESIS: the object 0x00523543 returns (tObject_0051c7af, declared only in fn_00523000.cpp)
 // has this member, taking an ID and returning a pointer or 0.
 class tObject_0051bfce {
@@ -353,31 +376,56 @@ void __fastcall fn_00522e6d(fn_0090bed4_Object *self, int, char param_1, int par
 void fn_00522f1e();
 
 // FUNCTION: STARFLEETOP 0x00522e86
-// HYPOTHESIS: the two blocks at +0x1698 and +0x16a8 are begin/end pairs of 0x1a0-byte records.
+// HYPOTHESIS: the two vectors at +0x1694 are the ones the admirals pick their targets from (tAIAdmiral.h).
 void __fastcall fn_00522e86(char *self)
 {
-	int n = 2;
-	int **pPair = (int **)(self + 0x169c);
-	do {
-		int *rec = pPair[-1];
-		while (rec != *pPair) {
-			int i = 0;
-			if (0 < rec[100]) {
-				int *p = rec;
-				do {
-					*p = *((tObject_00479331 *)(self + 0x1b90))->fn_00479331((char *)p);
-					int *r = ((tObject_00479331 *)(self + 0x1b90))->fn_00479331((char *)(p + 1));
-					i++;
-					p[1] = *r;
-					p += 2;
-				} while (i < rec[100]);
+	std::vector<fn_0051bfdc_Record> *targets = (std::vector<fn_0051bfdc_Record> *)(self + 0x1694);
+	for (int i = 0; i < 2; i++) {
+		for (std::vector<fn_0051bfdc_Record>::iterator it = targets[i].begin(); it != targets[i].end(); ++it) {
+			for (int j = 0; j < it->field_190; j++) {
+				it->field_0[j * 2] = *((tObject_00479331 *)(self + 0x1b90))->fn_00479331((char *)&it->field_0[j * 2]);
+				it->field_0[j * 2 + 1] = *((tObject_00479331 *)(self + 0x1b90))->fn_00479331((char *)&it->field_0[j * 2 + 1]);
 			}
-			rec += 0x68;
 		}
-		pPair += 4;
-		n--;
-	} while (n != 0);
+	}
 	*(char *)(self + 0x16b4) = 1;
 	fn_00522f1e();
+}
+
+// FUNCTION: STARFLEETOP 0x00522f1e
+void fn_0090bed4_Object::fn_00522f1e()
+{
+	if (m_16b4 != 0) {
+		for (std::list<int>::iterator it = m_16c0.begin(); it != m_16c0.end(); it++) {
+			tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523574(*it);
+			if (pAdmiral != 0) {
+				int index = ((tObject_00522e1b *)this)->fn_00522e1b(fn_004b94dc(pAdmiral));
+				if (index != -1)
+					pAdmiral->fn_0051c1e1((char *)this + 0x1694 + index * 16);
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00522f7c
+bool fn_0090bed4_Object::fn_00522f7c(int aID, int aValue, int aTeam)
+{
+	vfunction33_result *pEntity = (vfunction33_result *)((aID < 0 || aID >= 0x4000) ? 0 : g_008e1090[aID]);
+	if (pEntity != 0) {
+		if (aTeam == -1) {
+			for (std::list<int>::iterator it = m_16c0.begin(); it != m_16c0.end(); it++) {
+				tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523574(*it);
+				if (pAdmiral != 0 && gObject_0090be60->fn_00427581(fn_004b94dc(pAdmiral), pEntity->field_60) == 6)
+					pAdmiral->fn_0051c6fc(aID, aValue);
+			}
+		} else {
+			tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523543(aTeam);
+			if (pAdmiral != 0) {
+				pAdmiral->fn_0051c6fc(aID, aValue);
+				return true;
+			}
+		}
+	}
+	return false;
 }
 

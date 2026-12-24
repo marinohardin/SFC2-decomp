@@ -5,16 +5,17 @@ public:
 	int pad4;
 	int pad8;
 	int padc;
-	int m_10;
-	int m_14;
+	float m_10;
+	float m_14;
 	int pad18;
 	int pad1c;
 	float m_20;
 	float m_24;
 	int m_28;
-	int pad2c;
+	float m_2c;
 	int pad30;
-	int pad34;
+	char m_34;
+	char pad35[3];
 	int m_38;
 	int m_3c;
 };
@@ -53,6 +54,67 @@ public:
 fn_005717f7_vector* fn_0052132e_emitter()
 {
 	return new fn_005717f7_vector[2];
+}
+
+// HYPOTHESIS: the classes of the owner and of the second argument are unknown; only the offsets used are known
+struct fn_0052197e_node {
+	char pad0[0xc];
+	float field_c;
+	char pad10[4];
+	float field_14;
+	float field_18;
+	char pad1c[0x10];
+	float field_2c;
+	float field_30;
+	char pad34[8];
+	int field_3c;
+};
+
+class fn_0052197e_owner {
+public:
+	char fn_00521342(tAIEntryTable* t, char param_2);
+	float fn_0052197e(float* amount, int mode, fn_0052197e_node* n);
+	char pad[0x14c0];
+	int m_counts[50];
+};
+
+extern float g_007b01dc;
+extern float g_007b01e0;
+
+// HYPOTHESIS: a table entry is the node 0x0052197e takes (0x40 bytes, the same offsets), hence the casts.
+// FUNCTION: STARFLEETOP 0x00521342
+char fn_0052197e_owner::fn_00521342(tAIEntryTable* t, char param_2)
+{
+	char result = 0;
+	for (int i = 0; i < t->m_count; i++) {
+		tAIEntry* e = &t->m_entries[i];
+		if (e->m_3c != -1) {
+			if (param_2) {
+				if (e->m_24 != 0.0f) {
+					float amount = e->m_24;
+					result = 1;
+					e->m_20 += fn_0052197e(&amount, 2, (fn_0052197e_node*)&t->m_entries[e->m_3c]);
+					e->m_24 = amount;
+				}
+			} else if (e->m_28 == 0) {
+				tAIEntry* target = &t->m_entries[e->m_3c];
+				float amount;
+				result = 1;
+				if (m_counts[e->m_3c] >= 2) {
+					amount = (e->m_2c + e->m_10) * g_007b01dc;
+				} else {
+					amount = g_007b01dc * e->m_10;
+				}
+				e->m_20 += fn_0052197e(&amount, 2, (fn_0052197e_node*)target);
+				e->m_24 = amount;
+				if (target->m_34) {
+					amount = g_007b01e0 * e->m_10;
+					target->m_20 += fn_0052197e(&amount, 2, (fn_0052197e_node*)e);
+				}
+			}
+		}
+	}
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x00521450
@@ -193,27 +255,6 @@ bool __stdcall fn_00521965(const float* p)
 {
 	return p[5] <= p[6];
 }
-
-// HYPOTHESIS: the classes of the owner and of the second argument are unknown; only the offsets used are known
-struct fn_0052197e_node {
-	char pad0[0xc];
-	float field_c;
-	char pad10[4];
-	float field_14;
-	float field_18;
-	char pad1c[0x10];
-	float field_2c;
-	float field_30;
-	char pad34[8];
-	int field_3c;
-};
-
-class fn_0052197e_owner {
-public:
-	float fn_0052197e(float* amount, int mode, fn_0052197e_node* n);
-	char pad[0x14c0];
-	int m_counts[50];
-};
 
 float __stdcall fn_00521a15(float amount, fn_0052197e_node* n);
 

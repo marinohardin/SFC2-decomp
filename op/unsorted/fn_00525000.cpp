@@ -18,27 +18,27 @@ int tObject_00525081::fn_00525081()
 	return *(int *)((char *)this + 0x24);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00525085_elem
-{
-public:
-	fn_00525085_elem *	m_0;
-	char	pad04[0x4];
-	int	m_8;
-	int	m_c;
-	int	m_10;
-	int	m_14;
-	int	m_18;
-};
+#include "unsorted/fn_00525085_owner.h"
 
-class fn_00525085_owner
-{
-public:
-	bool fn_00525085(int a1, int a2, bool a3);
 
-	char	pad00[0x4];
-	fn_00525085_elem *	m_4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00525085
 bool fn_00525085_owner::fn_00525085(int a1, int a2, bool a3)
@@ -420,10 +420,10 @@ int* __stdcall fn_00525c0b(int* a, int* b);
 
 // HYPOTHESIS: the element of the list 0x00525b71 inserts into; 0x1c bytes copied as plain dwords.
 // The members are not recovered.
-struct fn_00525b71_elem
-{
-	int field_00[7];
-};
+#include "unsorted/fn_00525b71_elem.h"
+
+
+
 
 // HYPOTHESIS: as above, for the list of 0x00525bd0; 0x18 bytes.
 struct fn_00525bd0_elem

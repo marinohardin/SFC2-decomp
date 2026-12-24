@@ -11,6 +11,8 @@
 #include <math.h>
 
 extern double g_0090bef0;
+extern const float g_007aa92c;	// 0.6f, half the width of a point's quad at scale 1
+extern const float g_007aa930;	// 0.0425f, the life of a point
 extern float g_007aa934;	// 6.0f, the points launched for each unit of distance
 extern const float g_007aa938;	// 15.0f, the speed of a point
 extern float g_007aa93c;	// 2.0f
@@ -20,6 +22,9 @@ extern tMatrix gMatrix_0092f5b8;
 extern tMatrix gMatrix_00966af0;
 // HYPOTHESIS: 32 sets of texture coordinates, one for each frame.
 extern float g_00966b38[32][4];
+extern float g_00966ae8;	// the part of a point's life in which it brightens
+// HYPOTHESIS: 4 sets of texture coordinates, one for each frame of a point.
+extern float g_00966d38[4][4];
 
 // FUNCTION: STARFLEETOP 0x00501c2e
 void tFx_Plasma::vfunction11()
@@ -75,6 +80,38 @@ tPoint3 fn_00501dcd_Object::fn_00501dcd() const
 	double t = g_0090bef0;
 	t -= m_18;
 	return m_00 + m_0c * (float) t;
+}
+
+// FUNCTION: STARFLEETOP 0x00501e02
+void fn_00501dcd_Object::fn_00501e02(tView3D *view, int frame, float scale, long type)
+{
+	if (!m_20)
+		return;
+
+	float age = g_0090bef0 - m_18;
+	if (age > g_007aa930)
+	{
+		m_20 = false;
+		return;
+	}
+
+	tPoint3 pos = fn_00501dcd();
+	gMatrix_0092f5b8.mTransform(pos);
+
+	float shade = (age > g_00966ae8 ? 1.0f - (age - g_00966ae8) / (g_007aa930 - g_00966ae8) : age / g_00966ae8) * scale;
+	float size = g_007aa92c * scale;
+	view->mPrimitiveTexID((&g_00966acc)[type]);
+	view->mVtxColor(shade, shade, shade);
+	view->mBeginPrimitive((ePrimitiveType) 7);
+	view->mVtxTexCoord(g_00966d38[frame][0], g_00966d38[frame][1]);
+	view->mVtxCoord(pos.x - size, pos.y - size, pos.z);
+	view->mVtxTexCoord(g_00966d38[frame][2], g_00966d38[frame][1]);
+	view->mVtxCoord(pos.x + size, pos.y - size, pos.z);
+	view->mVtxTexCoord(g_00966d38[frame][2], g_00966d38[frame][3]);
+	view->mVtxCoord(pos.x + size, pos.y + size, pos.z);
+	view->mVtxTexCoord(g_00966d38[frame][0], g_00966d38[frame][3]);
+	view->mVtxCoord(pos.x - size, pos.y + size, pos.z);
+	view->mEndPrimitive();
 }
 
 // FUNCTION: STARFLEETOP 0x00501fed

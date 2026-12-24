@@ -13,7 +13,7 @@ struct fn_0045a7c2_Object {
     virtual void v10();
     virtual void v14();
     virtual void v18(long a, long b);
-    virtual void v1c();
+    virtual void v1c(long a);
     virtual void v20();
     virtual void v24();
     virtual void v28();
@@ -24,6 +24,11 @@ struct fn_0045a7c2_Object {
     virtual void v3c(long a, long b);
     virtual void v40();
     virtual void v44();	// HYPOTHESIS: 0x0052ec40 calls it with no arguments while it waits
+    virtual void v48();
+    virtual void v4c();
+    virtual void v50(long a);
 };
 
-#endif	// fn_0045a7c2_Object_h
+fn_0045a7c2_Object* fn_0045a7c2();
+
+#endif

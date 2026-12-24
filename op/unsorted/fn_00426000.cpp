@@ -369,22 +369,8 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 
 
 
-inline fn_00426988_Base::fn_00426988_Base(char aKind)
-{
-	m00 = aKind;
-	m04 = 0;
-	m08 = 0;
-	m0c = 0;
-}
 
-#include "unsorted/fn_005717f7_vector.h"
 
-// HYPOTHESIS: the base is the vector of pointers destroyed through 0x00571a7a (an allocator byte,
-// first, last and end pointers).
-inline fn_00426988_Base::~fn_00426988_Base()
-{
-	((fn_005717f7_vector*)this)->~fn_005717f7_vector();
-}
 
 
 
@@ -724,3 +710,6 @@ void fn_00426e9b_Class::fn_00426ef0()
 		}
 	}
 }
+
+// The class declares no destructor, so 0x00524daa is the compiler's own and is claimed by symbol.
+// FUNCTION: STARFLEETOP 0x00524daa ??1fn_00524daa_Class@@QAE@XZ

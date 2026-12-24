@@ -21,16 +21,26 @@ public:
 	void** m0c;
 };
 
-// HYPOTHESIS: the object mdc points to; its destructor is at 0x00524daa.
-class fn_00524daa_Class
+inline fn_00426988_Base::fn_00426988_Base(char aKind)
 {
-public:
-	fn_00524daa_Class();
-	~fn_00524daa_Class();
-	void fn_00524ead(int param_1);
+	m00 = aKind;
+	m04 = 0;
+	m08 = 0;
+	m0c = 0;
+}
 
-	char pad00[0x64];	// HYPOTHESIS: size 0x64 from the allocation in fn_00426bcc
-};
+#include "unsorted/fn_005717f7_vector.h"
+
+// HYPOTHESIS: the base is the vector of pointers destroyed through 0x00571a7a (an allocator byte,
+// first, last and end pointers).
+inline fn_00426988_Base::~fn_00426988_Base()
+{
+	((fn_005717f7_vector*)this)->~fn_005717f7_vector();
+}
+
+// HYPOTHESIS: the object mdc points to; its destructor is at 0x00524daa.
+// Its declaration is shared through the header below.
+#include "unsorted/fn_00524daa_Class.h"
 
 class fn_00426988_Class : public fn_00426988_Base
 {

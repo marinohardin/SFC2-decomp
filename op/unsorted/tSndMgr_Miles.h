@@ -160,14 +160,16 @@ struct fn_0050eea7_sample
 	volatile HSAMPLE field_0;
 	char pad_4[0x4];
 	// HYPOTHESIS: the sound id and the table entry vfunction29 plays.
-	long field_8;
+	// HYPOTHESIS: the id is volatile, as fn_00510470 moves nothing across its reads.
+	volatile long field_8;
 	long field_c;
 	volatile char field_10;	// vfunction30 rereads it after its store
 	char pad_11[3];
 	// HYPOTHESIS: three Miles locked buffers, freed with AIL_mem_free_lock.
 	void *field_14;
 	// HYPOTHESIS: the size and file offset of the data in its zip, and the play handle.
-	unsigned long field_18;
+	// HYPOTHESIS: the size is volatile, as field_8.
+	volatile unsigned long field_18;
 	long field_1c;
 	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (fn_0050ffb1).
 	void *field_20[2];
@@ -185,7 +187,8 @@ struct fn_0050eea7_sample
 	volatile char field_3c;
 	char pad_3d[0x3];
 	tBasicFile *field_40;
-	char field_44;
+	// HYPOTHESIS: volatile, as fn_00510470 reads it only after forming the channel's address.
+	volatile char field_44;
 	char pad_45[0x3];
 	tBasicFile *field_48;
 	tBasicFile *field_4c;

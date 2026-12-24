@@ -12,6 +12,8 @@
 #include "unsorted/tCommandCombatStyleKill.h"
 #include "unsorted/tCommandHelmDefendEntity.h"
 #include "unsorted/tCommandTacticOverrun.h"
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/tShip.h"
 #include <algorithm>
 #include <functional>
 #include <list>
@@ -53,10 +55,10 @@ int tAIAdmiral::fn_0051bfce(int aTeam)
 	return field_c4[aTeam];
 }
 
-// HYPOTHESIS: the order the records are sorted in, highest score first.
-inline bool operator>(const fn_0051bfdc_Record &a, const fn_0051bfdc_Record &b)
+// MATCH-ONLY: the library's sort body for the records is written out in fn_0051D000.cpp.
+namespace std
 {
-	return a.field_19c > b.field_19c;
+template<> void _Sort_0( fn_0051bfdc_Record* _F, fn_0051bfdc_Record* _L, greater<fn_0051bfdc_Record> _P, fn_0051bfdc_Record* );
 }
 
 // HYPOTHESIS: picks one of the best records at random. Each record within a fixed distance of the
@@ -99,10 +101,44 @@ void tAIAdmiral::fn_0051bfdc()
 	}
 }
 
+// MATCH-ONLY: 0x0051c1f3 is claimed as void, but hands on the captain 0x0051c210 returns.
+typedef tAICaptain *(tAIAdmiral::*fn_0051c1f3_captain)(long aID);
+
+// HYPOTHESIS: has the captain of each ship in the picked record take the record's second ID.
+// FUNCTION: STARFLEETOP 0x0051c18a
+void tAIAdmiral::fn_0051c18a()
+{
+	if (field_b4 >= 0)
+	{
+		fn_0051bfdc_Record &record = (*m_pb0)[field_b4];
+		for (int i = 0; i < record.field_190; i++)
+		{
+			tAICaptain *captain = (this->*(fn_0051c1f3_captain)&tAIAdmiral::fn_0051c1f3)(record.field_0[i * 2]);
+			if (captain)
+				captain->fn_0051e3ac(record.field_0[i * 2 + 1], 3);
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0051c1f3
 void tAIAdmiral::fn_0051c1f3(long aID)
 {
 	fn_0051c210(g_008e1060.fn_0042496f(aID));
+}
+
+// HYPOTHESIS: the captain of the ship when it is on this admiral's team; a ship without one
+// is given one first.
+// FUNCTION: STARFLEETOP 0x0051c210
+tEntity *tAIAdmiral::fn_0051c210(tObject_00423831_entity *aEntity)
+{
+	tShip *ship = (tShip *)aEntity;
+	if (ship && ((tEntity *)aEntity)->fTeam == field_88)
+	{
+		if (ship->fn_00410223() == -1)
+			g_p0090bed4->fn_0052280a((tEntity *)aEntity);
+		return fn_0051c257(ship->fn_00410223());
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0051c257

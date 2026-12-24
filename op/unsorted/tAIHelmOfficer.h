@@ -57,6 +57,12 @@ public:
 	// param_3 (1 and 2 are treated apart).
 	float fn_00516dc6(int param_1, int param_2, int *param_3);
 	void fn_00516e2a();
+	// HYPOTHESIS: chooses the speed at 0x3c for the target; 0x00516e2a calls it in state 1.
+	void fn_00516f9b();
+	// HYPOTHESIS: takes whether there is a target; only 0x00516e2a's call is known.
+	void fn_0051729a(bool aHasTarget);
+	// HYPOTHESIS: chooses the values at 0x60 and 0x64 from those at 0x6c and 0x70.
+	void fn_005171c5();
 	// HYPOTHESIS: takes a point by value; tAICaptain's 0x0051f1ed passes the point to leave for
 	// once its ship has docked.
 	void fn_00517e1a(tPoint3 aPoint);
@@ -96,7 +102,7 @@ public:
 	float field_0x38;             // +0x38
 	float field_0x3c;             // +0x3c
 	float field_0x40;             // +0x40
-	bool field_0x44;              // +0x44
+	char field_0x44;              // +0x44
 	char field_0x45[0x3];         // +0x45
 	float field_0x48;             // +0x48
 	// HYPOTHESIS: field_0x48 scaled by field_0x10, as 0x00516879 computes it.

@@ -47,6 +47,9 @@ template<> tPoint3 tHypermass< 28 >::fn_004fa526(unsigned int, unsigned int);
 template<> tPoint2 tHypermass< 24 >::fn_004fa58f(unsigned int, unsigned int);
 template<> tPoint2 tHypermass< 28 >::fn_004fa58f(unsigned int, unsigned int);
 template<> tPoint2 tHypermass< 32 >::fn_004fa58f(unsigned int, unsigned int);
+// Defined in unsorted/fn_004FC000.cpp; the constructor in unsorted/fn_004FA000.cpp calls it.
+template<>
+void tHypermass<36>::fn_004fa6ec();
 
 typedef char tHypermass_12_size_is_0x91c[ sizeof( tHypermass< 12 > ) == 0x91c ? 1 : -1 ];
 typedef char tHypermass_16_size_is_0x101c[ sizeof( tHypermass< 16 > ) == 0x101c ? 1 : -1 ];
