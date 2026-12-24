@@ -103,6 +103,9 @@ public:
 	tUIStage* scalar_deleting_destructor( unsigned char flags );
 	// HYPOTHESIS: the destructor, by the name the table gives it (0x004d3d50).
 	void fn_004d3d50();
+	// HYPOTHESIS: 0x004d3ef7 passes it the result of 0x004d4687 and returns with its result in
+	// place; the symbol table has no signature for it.
+	fn_004d3ef7_object* fn_004d3f0f( tVisObject* arg1 );
 };
 
 #endif	// tUIStage_h
