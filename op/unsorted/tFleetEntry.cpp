@@ -457,34 +457,34 @@ public:
 
 
 
-// HYPOTHESIS: a 0x30-byte record tFleetEntry creates six of; its inline constructor clears
-// the fields at +0x18, +0x1c, +0x28 and +0x29.
-class tObject_004c2669_slot
-{
-public:
-	// HYPOTHESIS: its destructor is the one at 0x005d80e0, which tFleetEntry's calls.
-	~tObject_004c2669_slot();
-	tObject_004c2669_slot()
-	{
-		m_n18 = 0;
-		m_b1c = 0;
-		m_b28 = 0;
-		m_b29 = 0;
-	}
-	// HYPOTHESIS: names the slot's control and passes it the float and two values, as
-	// 0x004c38cc calls it for each slot.
-	void fn_004be8ae(const char *pszName, float f, int param_3, int param_4);
-	// HYPOTHESIS: updates the slot and says whether it still needs updating, as 0x004c3a36
-	// gathers the answers into m_b1b4.
-	bool fn_004be8f0();
-	char m_pad00[0x18];
-	int m_n18;
-	bool m_b1c;
-	char m_pad1d[0xb];
-	bool m_b28;
-	bool m_b29;
-	char m_pad2a[0x6];
-};
+#include "unsorted/tObject_004c2669_slot.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // tValueBtn (type descriptor 0x00853a08): 0x004c3703 compares its name at +0x118.
 #include "unsorted/tValueBtn.h"
