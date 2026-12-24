@@ -68,40 +68,40 @@ fn_005717f7_vector& fn_005ca6ed_map::fn_005ca6ed(const long& key)
 	return *(fn_005717f7_vector*)&(*it).second;
 }
 
-// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
-struct fn_005ca79e_node
-{
-	fn_005ca79e_node* left;
-	fn_005ca79e_node* parent;
-	fn_005ca79e_node* right;
-};
+#include "unsorted/fn_005ca79e_tree.h"
 
-// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005ca8ad.
-class fn_005ca79e_tree
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(fn_005ca79e_node* n) : m_node(n) {}
-		void fn_0052aad3();
-		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
-		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-		fn_005ca79e_node* m_node;
-	};
 
-	iterator fn_005ca79e(iterator first, iterator last);
-	iterator fn_005ca8ad(iterator where);
-	void fn_005cab18(fn_005ca79e_node* n);
-	iterator begin() { return iterator(m_head->left); }
-	~fn_005ca79e_tree();
 
-	char m_00[4];
-	fn_005ca79e_node* m_head;
-	fn_005ca79e_node* m_nil;
-	char m_0c[4];
-	long m_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: that tree's destructor.
 // FUNCTION: STARFLEETOP 0x005ca766
