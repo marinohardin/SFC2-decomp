@@ -2,8 +2,6 @@
 
 // The original includes the file system part headers here. The unit map has no place for them
 // yet, so the declarations this unit needs from them are kept in Tiger headers of their own.
-#define TQUEUE_LATE_DESTRUCTOR
-#line 5
 #include <windows.h>
 #include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
@@ -2308,17 +2306,4 @@ twPath &tCookieManager<tPath,twPath>::fn_00636ad0_mResolve( tPath &cookie )
 	if ( fValues.count( cookie ) == 0 )
 		throw "Use of invalid cookie to resolve an item";
 	return fValues[cookie];
-}
-
-// MATCH-ONLY: the queues' destructor of unsorted/tQueue.h, as its deleting destructors
-// have it expanded.
-template <class tType>
-inline tQueue<tType>::~tQueue()
-{
-	// MATCH-ONLY: unused, compiles to nothing; the weight it adds keeps VC6 from expanding the
-	// destructor in tFSSession::~tFSSession, which in the original calls all six.
-	int a = 0, b = a + 1, c = b + a, d = c + b;
-	d = a + b + c;
-	while ( f_04 )
-		pop();
 }

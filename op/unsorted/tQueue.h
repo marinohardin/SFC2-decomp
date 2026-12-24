@@ -62,14 +62,18 @@ public:
 // FUNCTION: STARFLEETOP 0x0061ffc0
 // FUNCTION: STARFLEETOP 0x006200c0
 // FUNCTION: STARFLEETOP 0x006201c0
-#ifndef TQUEUE_LATE_DESTRUCTOR	// MATCH-ONLY: Tiger/tgfsys.cpp defines it itself, as tFSSession::~tFSSession calls it
+// HYPOTHESIS: the loop's form. Written as a plain while, VC6 expands the destructor in
+// tFSSession::~tFSSession (STARFLEETOP 0x0061c540), which in the original calls all six.
 template <class tType>
 inline tQueue<tType>::~tQueue()
 {
-	while ( f_04 )
-		pop();
+	if ( f_04 )
+	{
+		do
+			pop();
+		while ( f_04 );
+	}
 }
-#endif
 
 // The original's out-of-line copy is tQueue<tDirIterator>'s; unsorted/fn_00620000.cpp emits it.
 // FUNCTION: STARFLEETOP 0x006202c0
