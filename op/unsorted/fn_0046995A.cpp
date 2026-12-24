@@ -4,11 +4,20 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tTigerQ3Glue.h"
+#include "unsorted/fn_0090db88_owner.h"
+#include "unsorted/tObject_0092deb4.h"
 // The class is in unsorted/tTigerQ3Glue.h; empty lines keep the line numbers.
 
 
 
 
+
+// FUNCTION: STARFLEETOP 0x0046995e
+void fn_0090db88_owner::fn_0046995e()
+{
+	if (!gObject_0092deb4->vfunction57())
+		m_1c = 1;
+}
 
 // FUNCTION: STARFLEETOP 0x00469a78
 // FUNCTION: STARFLEETOP 0x00469a6e

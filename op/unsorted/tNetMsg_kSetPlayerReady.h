@@ -14,6 +14,9 @@ struct tNetMsg_kSetPlayerReady : public tNetMsg
 	tNetMsg_kSetPlayerReady() { fField4 = 1; fField8 = 1; }
 	// HYPOTHESIS: the other two senders store only their own values, so they use another one.
 	tNetMsg_kSetPlayerReady( long id, unsigned char ready ) { fField4 = id; fField8 = ready; }
+	// HYPOTHESIS: 0x0045b76b stores the vftable before it asks for the player's ID, so the call is
+	// in a constructor; only that unit defines it.
+	explicit tNetMsg_kSetPlayerReady( unsigned char ready );
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 	long fField4;
 	unsigned char fField8;

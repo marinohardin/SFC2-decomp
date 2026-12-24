@@ -131,15 +131,14 @@ bool tGameState::fn_00469e0c(const char *name)
 // HYPOTHESIS: the global at 0x0090db88 is an object of an unidentified class: 0x0046995a,
 // 0x0046995e and 0x00469979 are called with it as this, and its first int is read on its own
 // (0x0046aa04, and 0x00469e4d passes its address). Member names and types are guessed.
-class fn_0090db88_owner
-{
-public:
-	void fn_0046995a();
-	void fn_0046995e();
-	void fn_00469979(int param_1);
+#include "unsorted/fn_0090db88_owner.h"
 
-	int m_00;
-};
+
+
+
+
+
+
 
 extern fn_0090db88_owner g_0090db88;
 

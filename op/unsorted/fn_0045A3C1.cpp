@@ -10,6 +10,11 @@
 #include "unsorted/fn_004587a5_Object.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0045a7c2_Object.h"
+#include "unsorted/fn_0045d459_Object.h"
+#include "Source/shipsys/tractor.h"
 
 extern tEntityMgr g_008e1060;
 extern char g_00917e74;
@@ -75,7 +80,49 @@ void fn_004587a5_Object::fn_0045a51a()
 	}
 }
 
-struct fn_0045a7c2_Object;
+extern fn_00426e9b_Class *g_0090be60;
+extern tObject_00455897 *g_0090be5c;	// the tractor clumps
+extern fn_0045d459_Object g_0090bed8;
+extern int g_008e0824;
+extern int g_00c7c140;
+
+fn_0045a7c2_Object* fn_0045a7c2();
+
+// FUNCTION: STARFLEETOP 0x0045a720
+void fn_004587a5_Object::fn_0045a720()
+{
+	if (g_0090be60)
+	{
+		gObject_0092deb4->fn_004d16ec();
+		if (g_0090be60)
+			g_0090be60->fn_00426ee2();
+	}
+	if (g_0090be5c)
+	{
+		tObject_00455897 *clumps = g_0090be5c;
+		if (clumps)
+		{
+			clumps->fn_00455897();
+			operator delete(clumps);
+		}
+		g_0090be5c = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0045a76a
+void fn_004587a5_Object::fn_0045a76a()
+{
+	g_0090bed8.fn_0045d459();
+	g_008e0824 = g_00c7c140;
+	fn_0045a7c2()->v44();
+	fn_00458b0c();
+	fn_0045a7c2()->v44();
+	if (m01)
+		fn_004589a0();
+	else
+		fn_0045a3f7();
+	fn_0045a7c2()->v44();
+}
 
 // MATCH-ONLY: access declarations, so that a free function reaches tPart's protected list.
 struct fn_0045a7c2_access : public tPart
