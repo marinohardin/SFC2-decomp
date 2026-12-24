@@ -3,17 +3,17 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// tControlAsset's destructor is inline in unsorted/c_00678500_members.h, which the derived
+// assets' units expand.
 #include "unsorted/tAsset.h"
 #include <map>
 
-// HYPOTHESIS: the body is empty and the members clean up themselves. The original destroys a
-// vector of 0x30-byte entries, a tree and a tString inside field_60; c_00678500 is still
-// declared as bytes, because declaring those members lowers the factory fn_00676a30.
-tControlAsset::~tControlAsset()
-{
-}
-
 #include "unsorted/fn_00678ea0_tree.h"
+
+
+
+
+
 
 
 
