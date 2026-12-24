@@ -60,12 +60,12 @@ fn_0074d41f_Object g_00c7f8a1;
 // FUNCTION: STARFLEETOP 0x006fd6f0
 fn_0074d8ad_Object g_00c7f8a0;
 
-// HYPOTHESIS: a stand-in that reaches the protected static flag of tOptex.
-class fn_006fd720_owner : public tOptex
-{
-public:
-	static void fn_006fd720( bool value );
-};
+#include "unsorted/fn_006fd720_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006fd720
 void fn_006fd720_owner::fn_006fd720( bool value )

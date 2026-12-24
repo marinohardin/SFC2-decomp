@@ -141,6 +141,12 @@ public:
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
+	virtual void vfunction110();
+	virtual void vfunction111();
+	virtual void vfunction112();
+	virtual void vfunction113();
+	// HYPOTHESIS: argument type unknown; 0x0047e363 passes 0.
+	virtual void vfunction114(int n);
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.

@@ -73,19 +73,19 @@ const std::string &fn_004bdcbd();
 const std::string &fn_004bdcc3();
 const std::string &fn_004bdcc9();
 
-// HYPOTHESIS: owner class unknown; the two helpers are thiscall methods on the same object.
-class c_0047f439_Owner
-{
-public:
-    void fn_0047f4ff();
-    void fn_0047f62e(const char *text, const std::string &name);
-    void fn_0047f439(int code);
+#include "unsorted/c_0047f439_Owner.h"
 
-    char pad_000[0xac];
-    char m_ac;
-    char pad_0ad;
-    char m_ae;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 #include "Common/Thread/ThreadPool.h"
 #include "unsorted/tObject_0090b730.h"
