@@ -46,6 +46,7 @@ public:
     fn_00534ac1_entry field_28[4800];
     fn_005344a3_object* field_e128[25];
     fn_005346f9_object* field_e18c[10];
+    int field_e1b4;	// HYPOTHESIS: never seen used; 0x0052b083 allocates 0xe1b8 bytes for one
 };
 
 // The one instance.

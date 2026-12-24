@@ -170,40 +170,40 @@ void fn_0052db22_owner::fn_0052db22()
 	m_c = 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db55_node
-{
-public:
-	char	pad00[0x10];
-	int	m_10;
-};
+#include "unsorted/fn_0052db55_owner.h"
+// The declarations that stood here are in that header; the blank lines keep this unit's
+// line numbers.
 
-class fn_0052db55_value
-{
-public:
-	int	m_0;
-	int	m_4;
-};
 
-class fn_0052db55_result
-{
-public:
-	fn_0052db55_result(const fn_0052e144_Iterator & i, bool b) : m_0((fn_0052db55_node *)i.ptr), m_4(b) {}
-	fn_0052db55_node *	m_0;
-	bool	m_4;
-};
 
-class fn_0052db55_owner
-{
-public:
-	int * fn_0052db55(int * a1);
-	fn_0052db55_result fn_0052dcde(const fn_0052db55_value &);
 
-	char	pad00[0x4];
-	fn_0052e144_Node *	m_4;
-	fn_0052e144_Node *	m_8;
-	bool	m_c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db55
 int * fn_0052db55_owner::fn_0052db55(int * a1)

@@ -293,6 +293,72 @@ void fn_0052a6be_tree::fn_0052a6be( const fn_0052a6be_tree& other )
 	}
 }
 
+#include "unsorted/fn_00533b23_elem.h"
+
+void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V);
+fn_00533b23_elem* fn_0052ab05(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X);
+// HYPOTHESIS: the library's copy_backward for the same element.
+fn_00533b23_elem* fn_0052ab33(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X);
+
+namespace std
+{
+template<> inline void _Construct( fn_00533b23_elem* _P, const fn_00533b23_elem& _V )
+{
+	fn_0052abec( _P, _V );
+}
+}
+
+// MATCH-ONLY: opens the library vector's protected members to the insert below, whose class the
+// callers know only by its shape.
+struct fn_0052a720_vector : std::vector< fn_00533b23_elem >
+{
+	friend class fn_0052a550_owner;
+};
+
+// HYPOTHESIS: the library vector's range insert for the element of 0x00533b23. The original returns
+// nothing; its caller 0x0052a550 is written with a returned value.
+#pragma warning( disable : 4716 )
+// FUNCTION: STARFLEETOP 0x0052a720
+int fn_0052a550_owner::fn_0052a720(int a1, int a2, int a3)
+{
+	fn_0052a720_vector* v = (fn_0052a720_vector*)this;
+	fn_00533b23_elem* pos = (fn_00533b23_elem*)a1;
+	fn_00533b23_elem* first = (fn_00533b23_elem*)a2;
+	fn_00533b23_elem* last = (fn_00533b23_elem*)a3;
+	unsigned int m = last - first;
+	if( (unsigned int)( v->_End - v->_Last ) < m )
+	{
+		unsigned int n = v->size() + ( m < v->size() ? v->size() : m );
+		int count = n;
+		if( count < 0 )
+			count = 0;
+		fn_00533b23_elem* s = (fn_00533b23_elem*)operator new( count * sizeof( fn_00533b23_elem ) );
+		fn_00533b23_elem* q = v->_Ucopy( v->_First, pos, s );
+		q = v->_Ucopy( first, last, q );
+		v->_Ucopy( pos, v->_Last, q );
+		v->_Destroy( v->_First, v->_Last );
+		v->allocator.deallocate( v->_First, v->_End - v->_First );
+		v->_End = s + n;
+		v->_Last = s + v->size() + m;
+		v->_First = s;
+	}
+	else if( (unsigned int)( v->_Last - pos ) < m )
+	{
+		v->_Ucopy( pos, v->_Last, pos + m );
+		v->_Ucopy( first + ( v->_Last - pos ), last, v->_Last );
+		fn_0052ab05( first, first + ( v->_Last - pos ), pos );
+		v->_Last += m;
+	}
+	else if( 0 < m )
+	{
+		v->_Ucopy( v->_Last - m, v->_Last, v->_Last );
+		fn_0052ab33( pos, v->_Last - m, v->_Last );
+		fn_0052ab05( first, last, pos );
+		v->_Last += m;
+	}
+}
+#pragma warning( default : 4716 )
+
 // HYPOTHESIS: the library vector's range erase for a plain element: the tail is copied down
 // (0x0052ab64) and the empty destroy loop leaves the old end behind.
 // FUNCTION: STARFLEETOP 0x0052a93d
