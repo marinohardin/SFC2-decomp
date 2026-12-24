@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_005572ff_Pair.h"
+#include <new>
+#include "Common/Database/DatabaseID.h"
 
 // HYPOTHESIS: the owner is unknown; only the float at +0x28 is read.
 class fn_00556aac_owner
@@ -58,6 +60,53 @@ fn_00556ae8_tree::iterator fn_00556ae8_tree::erase( iterator first, iterator las
 		m_head->right = m_head;
 		return iterator( m_head->left );
 	}
+}
+
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_00556f08_Node
+{
+	fn_00556f08_Node* m00_left;
+	fn_00556f08_Node* m04_parent;
+	fn_00556f08_Node* m08_right;
+	double m10_value[23];
+	char mc8_color;
+	char mc9_isnil;
+};
+
+class fn_00556f08_Tree
+{
+public:
+	fn_00556f08_Node* fn_00556f08(fn_00556f08_Node* x, fn_00556f08_Node* parent);
+
+	char m00_pad[0x8];
+	fn_00556f08_Node* m08_head;
+};
+
+// HYPOTHESIS: 0x00557180 constructs the value from another; it is declared with the value's
+// address as its integer argument.
+void fn_00557180(nDatabase::tID* _P, int32u _V);
+
+// FUNCTION: STARFLEETOP 0x00556f08
+fn_00556f08_Node* fn_00556f08_Tree::fn_00556f08(fn_00556f08_Node* x, fn_00556f08_Node* parent)
+{
+	fn_00556f08_Node* root = m08_head;
+	if (!x->mc9_isnil)
+	{
+		char color = x->mc8_color;
+		fn_00556f08_Node* y = (fn_00556f08_Node*)operator new(sizeof(fn_00556f08_Node));
+		y->m04_parent = parent;
+		y->mc9_isnil = 0;
+		y->mc8_color = color;
+		fn_00557180((nDatabase::tID*)&y->m10_value, (int32u)&x->m10_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_00556f08(x->m00_left, y);
+		y->m08_right = fn_00556f08(x->m08_right, y);
+	}
+	return root;
 }
 
 // HYPOTHESIS: the subtree erase; each node's value is at +0x10.

@@ -65,6 +65,51 @@ void* fn_0055fc9d_Object::fn_0055fcab()
 	return m544;
 }
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0055fd64_Node
+{
+	fn_0055fd64_Node* m00_left;
+	fn_0055fd64_Node* m04_parent;
+	fn_0055fd64_Node* m08_right;
+	char m0c_value[0x14];
+	char m20_color;
+	char m21_isnil;
+};
+
+class fn_0055fd64_Tree
+{
+public:
+	fn_0055fd64_Node* fn_0055fd64(fn_0055fd64_Node* x, fn_0055fd64_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0055fd64_Node* m08_head;
+};
+
+void fn_0055fde5( fn_0055fe12_value* _P, const fn_0055fe12_value& _V );
+
+// FUNCTION: STARFLEETOP 0x0055fd64
+fn_0055fd64_Node* fn_0055fd64_Tree::fn_0055fd64(fn_0055fd64_Node* x, fn_0055fd64_Node* parent)
+{
+	fn_0055fd64_Node* root = m08_head;
+	if (!x->m21_isnil)
+	{
+		char color = x->m20_color;
+		fn_0055fd64_Node* y = (fn_0055fd64_Node*)operator new(sizeof(fn_0055fd64_Node));
+		y->m04_parent = parent;
+		y->m21_isnil = 0;
+		y->m20_color = color;
+		fn_0055fde5((fn_0055fe12_value*)&y->m0c_value, *(const fn_0055fe12_value*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055fd64(x->m00_left, y);
+		y->m08_right = fn_0055fd64(x->m08_right, y);
+	}
+	return root;
+}
+
 // HYPOTHESIS: an out-of-line copy of the library's _Construct for the queued value.
 // FUNCTION: STARFLEETOP 0x0055fde5
 void fn_0055fde5( fn_0055fe12_value* _P, const fn_0055fe12_value& _V )

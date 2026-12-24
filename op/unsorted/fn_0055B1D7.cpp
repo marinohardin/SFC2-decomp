@@ -160,6 +160,52 @@ fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )
 
 
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0055b757_Node
+{
+	fn_0055b757_Node* m00_left;
+	fn_0055b757_Node* m04_parent;
+	fn_0055b757_Node* m08_right;
+	char m0c_value[0x20];
+	char m2c_color;
+	char m2d_isnil;
+};
+
+class fn_0055b757_Tree
+{
+public:
+	fn_0055b757_Node* fn_0055b757(fn_0055b757_Node* x, fn_0055b757_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0055b757_Node* m08_head;
+};
+
+struct fn_0055beb5_elem;
+void fn_0055be5b(fn_0055beb5_elem* _P, const fn_0055beb5_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0055b757
+fn_0055b757_Node* fn_0055b757_Tree::fn_0055b757(fn_0055b757_Node* x, fn_0055b757_Node* parent)
+{
+	fn_0055b757_Node* root = m08_head;
+	if (!x->m2d_isnil)
+	{
+		char color = x->m2c_color;
+		fn_0055b757_Node* y = (fn_0055b757_Node*)operator new(sizeof(fn_0055b757_Node));
+		y->m04_parent = parent;
+		y->m2d_isnil = 0;
+		y->m2c_color = color;
+		fn_0055be5b((fn_0055beb5_elem*)&y->m0c_value, *(const fn_0055beb5_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055b757(x->m00_left, y);
+		y->m08_right = fn_0055b757(x->m08_right, y);
+	}
+	return root;
+}
+
 // FUNCTION: STARFLEETOP 0x0055b7d8
 void fn_0055b247_tree::fn_0055b7d8( node* root )
 {
@@ -175,6 +221,51 @@ void fn_0055b247_tree::fn_0055b7d8( node* root )
 			root = next;
 		} while( next != m_nil );
 	}
+}
+
+// HYPOTHESIS: the _Copy of another such tree.
+struct fn_0055baf2_Node
+{
+	fn_0055baf2_Node* m00_left;
+	fn_0055baf2_Node* m04_parent;
+	fn_0055baf2_Node* m08_right;
+	char m0c_value[0x21c];
+	char m228_color;
+	char m229_isnil;
+};
+
+class fn_0055baf2_Tree
+{
+public:
+	fn_0055baf2_Node* fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0055baf2_Node* m08_head;
+};
+
+struct fn_0055bf23_elem;
+void fn_0055be88(fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0055baf2
+fn_0055baf2_Node* fn_0055baf2_Tree::fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent)
+{
+	fn_0055baf2_Node* root = m08_head;
+	if (!x->m229_isnil)
+	{
+		char color = x->m228_color;
+		fn_0055baf2_Node* y = (fn_0055baf2_Node*)operator new(sizeof(fn_0055baf2_Node));
+		y->m04_parent = parent;
+		y->m229_isnil = 0;
+		y->m228_color = color;
+		fn_0055be88((fn_0055bf23_elem*)&y->m0c_value, *(const fn_0055bf23_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055baf2(x->m00_left, y);
+		y->m08_right = fn_0055baf2(x->m08_right, y);
+	}
+	return root;
 }
 
 // FUNCTION: STARFLEETOP 0x0055bb82

@@ -219,3 +219,49 @@ template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<s
 	--*(size_type*)( (char*)this + 0x10 );
 	return ( _P );
 }
+
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0055dfe3_Node
+{
+	fn_0055dfe3_Node* m00_left;
+	fn_0055dfe3_Node* m04_parent;
+	fn_0055dfe3_Node* m08_right;
+	char m0c_value[0x14];
+	char m20_color;
+	char m21_isnil;
+};
+
+class fn_0055dfe3_Tree
+{
+public:
+	fn_0055dfe3_Node* fn_0055dfe3(fn_0055dfe3_Node* x, fn_0055dfe3_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0055dfe3_Node* m08_head;
+};
+
+struct fn_0055e1cd_elem;
+void fn_0055e1a0(fn_0055e1cd_elem* _P, const fn_0055e1cd_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0055dfe3
+fn_0055dfe3_Node* fn_0055dfe3_Tree::fn_0055dfe3(fn_0055dfe3_Node* x, fn_0055dfe3_Node* parent)
+{
+	fn_0055dfe3_Node* root = m08_head;
+	if (!x->m21_isnil)
+	{
+		char color = x->m20_color;
+		fn_0055dfe3_Node* y = (fn_0055dfe3_Node*)operator new(sizeof(fn_0055dfe3_Node));
+		y->m04_parent = parent;
+		y->m21_isnil = 0;
+		y->m20_color = color;
+		fn_0055e1a0((fn_0055e1cd_elem*)&y->m0c_value, *(const fn_0055e1cd_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055dfe3(x->m00_left, y);
+		y->m08_right = fn_0055dfe3(x->m08_right, y);
+	}
+	return root;
+}

@@ -318,6 +318,52 @@ template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a
 	}
 }
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0052aa1a_Node
+{
+	fn_0052aa1a_Node* m00_left;
+	fn_0052aa1a_Node* m04_parent;
+	fn_0052aa1a_Node* m08_right;
+	char m0c_value[0x14];
+	char m20_color;
+	char m21_isnil;
+};
+
+class fn_0052aa1a_Tree
+{
+public:
+	fn_0052aa1a_Node* fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0052aa1a_Node* m08_head;
+};
+
+struct fn_0052ace1_elem;
+void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0052aa1a
+fn_0052aa1a_Node* fn_0052aa1a_Tree::fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent)
+{
+	fn_0052aa1a_Node* root = m08_head;
+	if (!x->m21_isnil)
+	{
+		char color = x->m20_color;
+		fn_0052aa1a_Node* y = (fn_0052aa1a_Node*)operator new(sizeof(fn_0052aa1a_Node));
+		y->m04_parent = parent;
+		y->m21_isnil = 0;
+		y->m20_color = color;
+		fn_0052abbf((fn_0052ace1_elem*)&y->m0c_value, *(const fn_0052ace1_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0052aa1a(x->m00_left, y);
+		y->m08_right = fn_0052aa1a(x->m08_right, y);
+	}
+	return root;
+}
+
 // HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed (unsorted/nChat__tChannelSeed.h).
 struct fn_0052aa9b_node
 {
