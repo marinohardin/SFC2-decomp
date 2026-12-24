@@ -10,15 +10,16 @@
 //	out by DATASTORE_OUT_OF_LINE_BUFFER_READ; no unit defines it yet, so a consumer keeps its original code.
 #if !defined( DataStoreBuffer_h )
 #define DataStoreBuffer_h
-
 #pragma once
-
 #include "Common/BaseTypes.h"
 #include "Common/Object.h"
 #include "Common/Exceptions/OutOfBounds.h"
-
 #include <vector>
 #include <iosfwd>
+// MATCH-ONLY: unsorted/fn_005D6000.cpp names the byte vector's folded destructor through this.
+#ifndef DATASTORE_BUFFER_VECTOR
+#define DATASTORE_BUFFER_VECTOR iBuffer
+#endif
 
 namespace nDataStore
 {
@@ -50,7 +51,7 @@ protected:
 	typedef fn_005717f7_vector iBuffer;
 #endif
 
-	iBuffer fBuffer;
+	DATASTORE_BUFFER_VECTOR fBuffer;
 };
 
 std::istream& operator>>( std::istream& inputStream, tBuffer& input );

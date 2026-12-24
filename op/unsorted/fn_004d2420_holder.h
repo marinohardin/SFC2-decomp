@@ -4,8 +4,9 @@
 #ifndef fn_004d2420_holder_h
 #define fn_004d2420_holder_h 1
 
-// The includer declares fn_004d2238_string (std::string) first: fn_004D2000.cpp has a reduced
-// basic_string of its own, which clashes with <string>.
+// The includer provides std::basic_string first: <string>, or fn_004D2000.cpp's reduced one, which
+// clashes with <string>.
+typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > fn_004d2238_string;
 
 // HYPOTHESIS: a sibling of fn_004d2265_holder: a destructor body (0x004d24dc) followed by the
 // inlined destruction of a string member at +0.

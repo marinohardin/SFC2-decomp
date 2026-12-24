@@ -1,4 +1,7 @@
-#pragma once
+//	fn_00559047_Tree.h: the tree whose copy is 0x00558f64 (unsorted/fn_00558F02.cpp).
+
+#ifndef fn_00559047_Tree_h
+#define fn_00559047_Tree_h 1
 
 // HYPOTHESIS: a second tree of the same shape with 0x7c-byte nodes (colour at +0x78, is-nil at
 // +0x79), whose subtree copy is 0x00559047. Its value type is not known.
@@ -29,3 +32,5 @@ public:
 	char m0c_multi;
 	int m10_size;
 };
+
+#endif

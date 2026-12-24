@@ -220,7 +220,7 @@ public:
     virtual void vfunction4();
     // HYPOTHESIS: slot 4; says whether the handle slot 6 returned is still in use (0x004550e7).
     virtual bool vfunction5(int handle);
-    virtual void vfunction6();
+    virtual char vfunction6(); // slot 5 (offset 0x14), a flag; 0x0046194c waits while it is set
     virtual int vfunction7(int event, int value); // slot 6; 0x004550e7 keeps the result
     // HYPOTHESIS: slot 7; 0x004550e7 passes it that handle, then clears it.
     virtual void vfunction8(int handle);
@@ -243,7 +243,7 @@ public:
     virtual void vfunction20();
     // HYPOTHESIS: slot 20 (offset 0x50); 0x0047b8f7 passes 0x1c, whose meaning is not known.
     virtual void vfunction21(int a);
-    virtual void vfunction22();
+    virtual void vfunction22(double param_1, char param_2); // slot 21 (offset 0x54)
     virtual void vfunction23();
     virtual void vfunction24();
     // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.

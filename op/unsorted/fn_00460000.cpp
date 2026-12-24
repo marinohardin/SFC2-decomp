@@ -336,26 +336,26 @@ template<> inline std::vector<std::string> &std::vector<std::string>::operator=(
 //
 //
 
-// HYPOTHESIS: a 20-byte value built from a text and a number; it is copied as plain data.
-class fn_006cf2d0_object
-{
-public:
-    fn_006cf2d0_object(const std::string &text, long value);
+#include "unsorted/fn_0045e63a_record.h"
 
-    char pad_000[0x14];
-};
 
-// HYPOTHESIS: the record built at 0x0045e5f7; its members are placed by their stack offsets.
-// Named by its destructor 0x0045e63a (virtual, so the record derives from tCampaignInfo; its
-// scalar deleting destructor is 0x005d426f). Neither the exe nor the SDK names the class.
-class fn_0045e63a_record : public tCampaignInfo
-{
-public:
-    fn_0045e63a_record();
 
-    tDateAndTime m_168;
-    fn_006cf2d0_object m_178;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the argument of 0x0046062e; only these calls on it are known.
 class fn_0046062e_arg

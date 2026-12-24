@@ -42,6 +42,10 @@ public:
 	{
 	public:
 		tSubscription( tMenuItem::eType type, void* param_2, const char* label, void* param_4 );
+		// HYPOTHESIS: overrides the base's 0x005ddfb4 (the vftable analysis gives both the same
+		// slot); both keep their address names, and so are not declared virtual, until the
+		// method's own name is known.
+		std::string fn_005de014();
 
 	protected:
 		void*			fParam0c;

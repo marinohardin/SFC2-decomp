@@ -33,6 +33,8 @@ struct fn_00424ea9_map
 	// is claimed as fn_0042511e_tree's (0x0042511e).
 	explicit fn_00424ea9_map(const std::less<int>& pred = std::less<int>(), const std::allocator<int>& al = std::allocator<int>())
 		: fAllocator(al), fCompare(pred), fMulti(false) { ((fn_0042511e_tree*)this)->fn_0042511e(); }
+	// HYPOTHESIS: an inline destructor; ~tState_SingleCampaignScreen (0x0047c336) calls 0x00424ea9 on
+	// its member at +0xd9c as one step of the members' destruction.
 	~fn_00424ea9_map() { fn_00424ea9(); }
 	iterator fn_00424f9b(iterator first, iterator last);
 	void fn_00424ea9();

@@ -9,6 +9,13 @@
 #include "unsorted/tListBox_Select.h"
 #include "Tiger/tbasicfile.h"
 #include "Tiger/tstring.h"
+#include "Tiger/tpart.h"
+#include "Tiger/tFSSession.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0045849e_Object.h"
+#include <string.h>
 
 // HYPOTHESIS: the state's name, a pointer variable at 0x0084498c to "FilmRoom".
 extern char *g_0084498c;
@@ -32,6 +39,25 @@ extern const char *g_00844998;
 // HYPOTHESIS: fifteen pairs of control names. The second column starts at g_008449ac.
 extern const char *g_008449a8[];
 
+// HYPOTHESIS: the first word of a recording's header, checked before it is listed.
+extern int g_00844988;
+// HYPOTHESIS: pointer variables to control names: the radio at 0x0084499c and the two
+// confirmation dialogs, for deleting (0x008449a0) and overwriting (0x008449a4).
+extern const char *g_0084499c;
+extern const char *g_008449a0;
+extern const char *g_008449a4;
+// HYPOTHESIS: passed by address to fn_004d31ed; its type is not known.
+extern char g_00844a20[];
+
+int fn_0040f9ea(char *a, char *b);
+char fn_0046a713();
+void fn_0060d7c6();
+// HYPOTHESIS: the argument is the address of a tString, as 0x0060de73 passes it.
+void fn_0060de93( char *aRecord );
+void *fn_0060df6e();
+// HYPOTHESIS: a C runtime function that deletes the file with the name.
+int fn_00738748( const char *name );
+
 namespace tState_Namespace_FilmRoom
 {
 
@@ -44,6 +70,8 @@ public:
 	void fn_00463618();
 	tState_FilmRoom();
 	virtual char *vfunction13();
+	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual void vfunction15( c_0046aa10_message *msg );
 	// HYPOTHESIS: a member, as the call passes this in ecx.
@@ -61,6 +89,7 @@ public:
 	int m_54;	// HYPOTHESIS: the selected recording index, set by 0x00463cad.
 	// HYPOTHESIS: a mode with the values 0, 1 and others.
 	int m_58;
+	bool m_5c;	// HYPOTHESIS: true while the exit confirmation is open.
 };
 
 // FUNCTION: STARFLEETOP 0x00463612
@@ -90,6 +119,54 @@ void tState_FilmRoom::fn_004636e2()
 	fn_004d35bf("FileName", false);
 }
 
+// FUNCTION: STARFLEETOP 0x00463726
+bool tState_FilmRoom::vfunction2()
+{
+	fn_00463618();
+	gObject_0090b730.fn_0060ca42( 0 );
+	m_50 = g_0084498c;
+	fn_004d31ed( g_0084498c, 1, g_00844a20, 640, 480 );
+	g_0090b670.fn_0045860b();
+	m_0c = (tListBox_Select *)fn_004d3446( 0x10004 );
+	if (m_0c)
+	{
+		m_0c->vfunction51();
+		tFileSession session;
+		tDir dir = session.mGetAppPath().mGetParentDir();
+		int extLength = strlen( ".rec" );
+		tPathIterator iterator = dir.mGetPathIterator();
+		tPath path;
+		for (path = iterator.mFirst(); path.mValid(); path = iterator.mNext( path ))
+		{
+			char *name = path.mGetName().mCharStr();
+			int length = strlen( name );
+			tDate date = path.mGetDate();
+			if (length > extLength && fn_0040f9ea( name + (length - extLength), ".rec" ) == 0)
+			{
+				tBasicFile *file = tBasicFile::mNewBasicFile();
+				if (file)
+				{
+					// The header fn_00463cad reads.
+					int header[31];
+					if (file->mOpenForRead( name ) &&
+						file->mRead( header, sizeof(header) ) == sizeof(header) &&
+						header[0] == g_00844988)
+						fn_00464032( name );
+					file->mClose();
+					file->mDispose();
+				}
+			}
+		}
+		fn_00464103();
+	}
+	fn_00463cad( 0 );
+	fn_004d3564( vfunction13(), g_0084499c, gObject_0092deb4->vfunction29() ? 2 : 1 );
+	fn_004d3774( 0x1000b );
+	m_5c = false;
+	fn_0060d7c6();
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x0046395c
 bool tState_FilmRoom::vfunction4()
 {
@@ -97,6 +174,107 @@ bool tState_FilmRoom::vfunction4()
 	fn_004d32c4(m_50);
 	m_0c = 0;
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00463975
+void tState_FilmRoom::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	while (fn_0046aa10( &msg ))
+	{
+		if (m_5c)
+		{
+			switch (msg.id)
+			{
+			case 0x10010:
+				m_5c = false;
+				fn_004d32c4( "CC_A3_ExitGame" );
+				break;
+			case 0x1000f:
+				fn_004d32c4( "CC_A3_ExitGame" );
+				fn_00469e0c( "Upsell" );
+				return;
+			}
+			continue;
+		}
+		if (m_58 != 0)
+		{
+			switch (msg.id)
+			{
+			case 0x10009:
+				fn_004641e4( false );
+			case 0x1000a:
+				m_58 = 0;
+				fn_004d32c4( g_008449a4 );
+				break;
+			case 0x10007:
+				{
+					int index = m_0c->vfunction71();
+					tString name = fn_0046409d();
+					m_0c->vfunction56( m_0c->vfunction71() );
+					fn_00738748( name.mCharStr() );
+					fn_00463cad( index );
+				}
+			case 0x10008:
+				m_58 = 0;
+				fn_004d32c4( g_008449a0 );
+				break;
+			}
+			continue;
+		}
+		switch (msg.id)
+		{
+		case 0x10002:
+			fn_004d3774( 0x1000b );
+			if (!fn_004641e4( true ))
+			{
+				fn_004d31ed( g_008449a4, 0, 0, 640, 480 );
+				m_58 = 1;
+			}
+			break;
+		case 0x10000:
+			fn_0046a713();
+			break;
+		case 0x202:
+			if (m_0c->vfunction71() != m_54)
+			{
+				fn_00463cad( m_0c->vfunction71() );
+				break;
+			}
+		case 0x10001:
+			{
+				tString name = fn_0046409d();
+				fn_0060de93( (char *)&tString( "Gen_Playback.scr" ) );
+				fn_0060df6e();
+				gNetControl.fn_00434439( name.mCharStr() );
+			}
+			break;
+		case 0x102:
+			fn_004d31ed( "CC_A3_ExitGame", 0, 0, 640, 480 );
+			m_5c = true;
+			break;
+		case 0x10003:
+			fn_004d31ed( g_008449a0, 0, 0, 640, 480 );
+			m_58 = 2;
+			break;
+		case 0x1000d:
+			fn_00469e0c( "VesselLibrary" );
+			break;
+		case 0x1000c:
+			fn_00469e0c( "HotKeys" );
+			break;
+		case 0x10006:
+			{
+				long choice = fn_004d3551( (long)vfunction13(), (long)g_0084499c );
+				gObject_0092deb4->vfunction28( (char)(choice - 1) );
+			}
+			break;
+		case 0x1000e:
+			fn_00469e0c( "Credits" );
+			return;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00463c4e

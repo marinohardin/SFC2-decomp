@@ -18,6 +18,19 @@ public:
 	virtual bool	fn_slot3( void );
 	// Slot 4 (0x0059a668).
 	virtual void	fn_slot4( void );
+	// HYPOTHESIS: the members fn_slot4 binds its callbacks to, typed like the other relays'.
+	void fn_0059a9e2( nSwitch::tAsyncProcedure** result );
+	void fn_0059aa4c( nSwitch::tAsyncProcedure** result );
+	void fn_0059aab9( nSwitch::tAsyncProcedure** result );
+	void fn_0059ab26( nSwitch::tAsyncProcedure** result );
+	void fn_0059ab93( nSwitch::tAsyncProcedure** result );
+	void fn_0059ac00( nSwitch::tAsyncProcedure** result );
+	void fn_0059ac6d( nSwitch::tAsyncProcedure** result );
+	void fn_0059acd7( nSwitch::tAsyncProcedure** result );
+	void fn_0059ad41( nSwitch::tAsyncProcedure** result );
+	void fn_0059adae( nSwitch::tAsyncProcedure** result );
+	void fn_0059ae18( nSwitch::tAsyncProcedure** result );
+	void fn_0059ae82( nSwitch::tAsyncProcedure** result );
 
 protected:
 	// +0xd0: the destructor deletes it through slot 0 under the optex.

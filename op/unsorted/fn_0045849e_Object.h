@@ -1,5 +1,5 @@
-//	fn_0045849e_Object.h: the class of the object at 0x0090b670.
-// Evidence:  class (original name and file unknown)
+//	fn_0045849e_Object.h: the class of the object at 0x0090b670 (fn_00458000.cpp defines both).
+// Evidence:  calls (original name and file unknown)
 
 #ifndef fn_0045849e_Object_h
 #define fn_0045849e_Object_h 1
@@ -24,5 +24,7 @@ public:
     long m04;
     tBasicFile* m08;
 };
+
+extern fn_0045849e_Object g_0090b670;
 
 #endif	// fn_0045849e_Object_h

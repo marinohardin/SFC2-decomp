@@ -45,6 +45,6 @@ using namespace nAsyncScoreProcedures;
 
 // FUNCTION: STARFLEETOP 0x0059f923
 // FUNCTION: STARFLEETOP 0x0059f93f
-tPlaceBase::~tPlaceBase()
+nAsyncScoreProcedures::tPlaceBase::~tPlaceBase()
 {
 }
