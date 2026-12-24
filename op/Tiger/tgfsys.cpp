@@ -1010,9 +1010,9 @@ tDir tDir::mGetNamedDir( tString &name )
 	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061e160_mResolve( *this ).mGetNamedDir( name );
 }
 
-// The resolve has operator[] expanded inline, as tVolume::mGetSortName (STARFLEETOP 0x0061d8b0)
-// has it. The original frame is 4 bytes larger (operator++'s result has its own slot). Tried: the
-// search in a helper (no change); the validity test in one, alone or with the lookup (4 too many).
+// As tVolume::mGetSortName (STARFLEETOP 0x0061d8b0). The original frame is 4 bytes larger (operator++'s
+// result has its own slot). Tried: search in a helper, by value or reference, or its result named (no change);
+// test in one, alone or with operator[] (4 too many); it declared, then assigned (4 fewer); a count helper.
 // FUNCTION: STARFLEETOP 0x0061e3a0
 tPath tDir::mGetNamedFile( tString &name )
 {
