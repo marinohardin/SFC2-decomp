@@ -25,26 +25,26 @@ namespace nDataStore
 	tOutput& operator<<( tOutput& output, const std::vector<tMetaMapHex>& hexes );
 };
 
-namespace nStoredProcedureArguments
-{
+#include "unsorted/nStoredProcedureArguments__tAllMetaMapHexesStore.h"
 
-	// HYPOTHESIS: RTTI names the class; the constructor zeroes a vector at +0x18, which the
-	// stream functions (0x0054b377, 0x0054b396) read and write as a vector of tMetaMapHex.
-	class tAllMetaMapHexesStore : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tAllMetaMapHexesStoreResponse;
 
-		tAllMetaMapHexesStore();
-		tAllMetaMapHexesStore( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-		std::vector<tMetaMapHex> m_18;
-	};
 
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 using namespace nStoredProcedureArguments;
 

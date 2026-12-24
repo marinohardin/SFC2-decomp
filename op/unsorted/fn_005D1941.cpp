@@ -14,17 +14,17 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the assignment of the campaign
-// info at +0x30.
-class fn_005d1941_owner
-{
-public:
-	void fn_005d1941(const tCampaignInfo &a1);
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/fn_005d1941_owner.h"
 
-	char	pad00[0x30];
-	tCampaignInfo	m_30;
-	tOptex	m_198;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d1941
 void fn_005d1941_owner::fn_005d1941(const tCampaignInfo &a1)
@@ -89,13 +89,13 @@ int fn_005d1c89_owner::fn_005d1c89(int a1)
 	return fn_005d1bbe();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005d1c99_owner
-{
-public:
-	int fn_005d1c99(int a1);
-	int fn_005d1941(int);
-};
+#include "unsorted/fn_005d1c99_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d1c99
 int fn_005d1c99_owner::fn_005d1c99(int a1)

@@ -10,7 +10,7 @@
 #include "Common/Callback.h"
 #include "Switch/AsyncProcedure.h"
 #include "Common/Database/DatabaseID.h"
-#include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
+#include "unsorted/fn_0054dc44_list.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tMetaMapHex.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
@@ -26,7 +26,19 @@ public:
 	tMatchCharacter( void* param_1, void* param_2 );
 	virtual ~tMatchCharacter();
 	virtual void vfunction5();
+	// The callbacks for the messages the constructor registers, 2 to 10.
+	void fn_0057c354( const nDataStore::tBuffer* buffer );
+	void fn_0057c4ec( const nDataStore::tBuffer* buffer );
+	void fn_0057c6bb( const nDataStore::tBuffer* buffer );
+	void fn_0057cc70( const nDataStore::tBuffer* buffer );
+	void fn_0057cdcf( const nDataStore::tBuffer* buffer );
+	void fn_0057d24a( const nDataStore::tBuffer* buffer );
+	void fn_0057d4ce( const nDataStore::tBuffer* buffer );
+	void fn_0057d63c( const nDataStore::tBuffer* buffer );
+	void fn_0057d899( const nDataStore::tBuffer* buffer );
 	void fn_0057e070( std::vector<tPoliticalTensionVector>::iterator& position );
+	// The callback for the address's status changes.
+	void fn_0057e0d4( nSwitch::tAddress::tStatusChangeInfo info );
 
 private:
 	void* field_44;
@@ -39,11 +51,13 @@ private:
 	tSmartPtr<nSwitch::tAddress> field_1c0;
 	int32 field_1c4;	// -1 when no callback is registered with the address
 	tPoliticalTensionMatrix field_1c8;
-	// HYPOTHESIS: the element type is that of the list destructor it calls (0x0057a5be).
-	std::list<tNewsStory> field_228;
+	// The list whose node allocation (0x0054dc7e) the constructor calls.
+	fn_0054dc44_list field_228;
 	tMetaMapHex field_238;
-	// HYPOTHESIS: not set by the constructor; the ID after it is built at +0x310.
-	char field_308[0x8];
+	// HYPOTHESIS: not set by the constructor; the ID after them is built at +0x310. 0x0057c354
+	// stores the match event's value at +0x308.
+	long field_308;
+	char field_30c[0x4];
 	nDatabase::tID field_310;
 	tPreparedMissions field_320;
 };

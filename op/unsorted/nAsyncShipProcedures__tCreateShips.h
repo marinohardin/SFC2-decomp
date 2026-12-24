@@ -13,6 +13,7 @@
 
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/nStoredProcedureArguments__tCreateShipsRequest.h"
+#include "unsorted/tAddressMgr.h"
 
 namespace nAsyncShipProcedures { class tCreateShips : public nSwitch::tAsyncProcedure
 	{
@@ -20,10 +21,14 @@ namespace nAsyncShipProcedures { class tCreateShips : public nSwitch::tAsyncProc
 		// HYPOTHESIS: the parameter follows the sibling procedures of this namespace.
 		tCreateShips( void* relay );
 		virtual ~tCreateShips();
+		// HYPOTHESIS: the callbacks the constructor registers for messages 2 and 3.
+		void fn_00587464( const nDataStore::tBuffer* buffer );
+		void fn_00587690( const nDataStore::tBuffer* buffer );
 
 	protected:
+		// The name is from the constructor's validate( fShipRelayS ); its type is not known.
+		void* fShipRelayS;
 		// HYPOTHESIS: the member types follow the destructor, as in tUpdateStores.
-		int32 field_44;
 		tSmartPtr<tObject_005d3679> field_48;
 		nStoredProcedureArguments::tCreateShipsRequest field_4c;
 	};

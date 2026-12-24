@@ -26,7 +26,8 @@ namespace nStoredProcedureArguments { class tMissionMatchEvent : public nDataSto
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-	protected:
+		// HYPOTHESIS: public, as 0x0057c354 reads both members without a call; the original's
+		// inline accessors are not recovered.
 		// HYPOTHESIS: the type of the 0x10-byte streamable (the next member's offset).
 		nDatabase::tID field_0c;
 		// HYPOTHESIS: signedness; read as a long, written as an int32u.

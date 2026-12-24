@@ -34,7 +34,9 @@ class nAsyncCharacterProcedures::tGetCharacters : public nSwitch::tAsyncProcedur
 		void fn_005954b7( const nDataStore::tBuffer* pBuffer );
 
 	protected:
-		int8u field_44[0x4c - 0x44];
+		// HYPOTHESIS: the types; the constructor checks its parameters as "relay" and "ctlr".
+		void* field_44;
+		void* field_48;
 		// The destructor 0x00595386 destroys a request here inline: a vector at the request's
 		// +0x18 (0x0053d691, ~vector<tID>), then ~tRequestWithResponse.
 		// HYPOTHESIS: the type. 0x005953d9 reads it from the buffer and hands its members to

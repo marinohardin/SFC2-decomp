@@ -30,18 +30,18 @@ void fn_005c427c_Owner::FUN_005c427c()
 	m04.Leave();
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the value
-// read under the lock at offset 0x2e4.
-class fn_005c4290_Holder
-{
-public:
-	int FUN_005c4290();
+#include "unsorted/fn_005c4290_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x2e4 - 4 - sizeof(tOptex)];
-	int		m2e4;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4290
 int fn_005c4290_Holder::FUN_005c4290()

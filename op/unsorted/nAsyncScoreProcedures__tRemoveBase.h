@@ -12,6 +12,10 @@ namespace nAsyncScoreProcedures { class tRemoveBase : public nSwitch::tAsyncProc
 		// The constructor, 0x005a21bb.
 		tRemoveBase();
 		virtual ~tRemoveBase();
+		// The callbacks the constructor registers for messages 5 to 7.
+		void fn_005a22cd( const nDataStore::tBuffer* pBuffer );
+		void fn_005a248e( const nDataStore::tBuffer* pBuffer );
+		void fn_005a25ce( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		tHexPoint field_44;

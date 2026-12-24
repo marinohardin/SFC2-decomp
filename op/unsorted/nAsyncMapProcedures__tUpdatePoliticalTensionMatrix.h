@@ -39,13 +39,20 @@ namespace nAsyncMapProcedures { class tUpdatePoliticalTensionMatrix; }
 class nAsyncMapProcedures::tUpdatePoliticalTensionMatrix : public nSwitch::tAsyncProcedure
 {
 public:
+	// HYPOTHESIS: the map controller; the map relay (0x005c1781) passes its member at +0xd4.
+	tUpdatePoliticalTensionMatrix( void* ctlr );
 	virtual ~tUpdatePoliticalTensionMatrix();
+	// The callbacks the constructor registers for the messages 21 and 22.
+	void fn_005b4ed4( const nDataStore::tBuffer* buffer );
+	void fn_005b4f99( const nDataStore::tBuffer* buffer );
 
 protected:
 	// HYPOTHESIS: member names are not recovered; the smart pointer's type follows the other
 	// procedures' (its tRefCount sits at +0xc).
 	tSmartPtr<tObject_005d3679> field_44;
 	nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest field_48;
+	// The name is the constructor's assertion text.
+	void* fpMapCtlrS;
 };
 
 #endif

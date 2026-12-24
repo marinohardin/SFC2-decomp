@@ -31,6 +31,17 @@ class nAsyncScoreProcedures::tPostMissionTeamUpdate : public nSwitch::tAsyncProc
 		virtual ~tPostMissionTeamUpdate();
 		// Slot 4 (0x005a16d9). HYPOTHESIS: tAsyncProcedure's signature.
 		virtual void vfunction5();
+		// The callbacks the constructor registers for messages 3 to 10.
+		void fn_005a09ac( const nDataStore::tBuffer* pBuffer );
+		void fn_005a0b3f( const nDataStore::tBuffer* pBuffer );
+		void fn_005a0dc9( const nDataStore::tBuffer* pBuffer );
+		void fn_005a10fb( const nDataStore::tBuffer* pBuffer );
+		void fn_005a1231( const nDataStore::tBuffer* pBuffer );
+		void fn_005a12dd( const nDataStore::tBuffer* pBuffer );
+		void fn_005a13cb( const nDataStore::tBuffer* pBuffer );
+		void fn_005a1576( const nDataStore::tBuffer* pBuffer );
+		// HYPOTHESIS: the return type; 0x005a10fb uses no result.
+		void fn_005a0383();
 
 	protected:
 		// The destructor 0x005a030f destroys, last to first: a vector at 0x90, a vector at 0x80,
@@ -39,10 +50,14 @@ class nAsyncScoreProcedures::tPostMissionTeamUpdate : public nSwitch::tAsyncProc
 		// HYPOTHESIS: the element type tShip, from that body's symbol; the gaps between the
 		// members are not recovered.
 		nDatabase::tID field_44;
-		int8u field_54[0x58 - 0x54];
+		// HYPOTHESIS: a flag; 0x005a10fb moves the character to the nearest base only when it
+		// is clear.
+		bool field_54;
 		std::vector<tShip> field_58;
 		tCompressedPosition field_68;
-		int8u field_7c[0x80 - 0x7c];
+		// HYPOTHESIS: two flags, from the bytes the constructor clears.
+		bool field_7c;
+		bool field_7d;
 		std::vector<tShip> field_80;
 		std::vector<tShip> field_90;
 	};

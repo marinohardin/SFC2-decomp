@@ -26,6 +26,8 @@ public:
 class tCompressedPosition : public nDataStore::tStreamable
 {
 public:
+	// HYPOTHESIS: 0x00538b65, from the two coordinates; 0x005a0129 passes -1 twice.
+	tCompressedPosition( int x, int y );
 	tCompressedPosition( const fn_00538c23_class& compressed );
 	virtual ~tCompressedPosition();
 	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut (the exe's vtable 0x007b084c shares

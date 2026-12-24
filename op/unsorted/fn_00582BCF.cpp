@@ -85,19 +85,19 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; a tCampaignInfo behind a single-access wrapper at +0x224, guarded
-// by the optex at +0x08, is assigned.
-class fn_00582ccb_owner
-{
-public:
-	void fn_00582ccb(const tCampaignInfo & a1);
-	tSingleAccessWrapper< std::vector< int > >::iPtr fn_00582d40();
+#include "unsorted/fn_00582ccb_owner.h"
+// The class is in unsorted/fn_00582ccb_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x08];
-	tOptex	m_08;
-	char	pad_08[0x224 - 0x08 - 0x14];
-	tSingleAccessWrapper< std::vector< int > >	m_224;
-};
+
+
+
+
+
+
+
+
+
+
 
 // The exe folds the wrapper's Lock (0x0042c709) and the pointer's operator* (0x00604259); the calls
 // name the instances those are claimed as.

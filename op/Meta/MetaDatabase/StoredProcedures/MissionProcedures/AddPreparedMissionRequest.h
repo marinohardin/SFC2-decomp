@@ -37,6 +37,8 @@ namespace nStoredProcedureArguments
 		};
 
 		tAddPreparedMissionRequest();
+		// 0x0054f8fd copies the missions to +0x18; 0x0057c354 passes 1 for the last argument.
+		tAddPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tPreparedMissions& missions, bool flag );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

@@ -6,15 +6,22 @@
 #include "unsorted/tMetaMessage.h"
 
 // Name from the exe's RTTI (.?AVtRelayMessage@nAsyncMessengerProcedures@@). HYPOTHESIS: only the
-// size the relay allocates and the message the destructor destroys are known.
+// size the relay allocates and what the constructor and the destructor touch are known.
 namespace nAsyncMessengerProcedures { class tRelayMessage : public nSwitch::tAsyncProcedure
 	{
 	public:
 		tRelayMessage();
 		virtual ~tRelayMessage();
 
+		// HYPOTHESIS: the callbacks for the messages 2 to 5, which the constructor registers.
+		void fn_005ce7f5( const nDataStore::tBuffer* buffer );
+		void fn_005ce91d( const nDataStore::tBuffer* buffer );
+		void fn_005ceaf3( const nDataStore::tBuffer* buffer );
+		void fn_005cec58( const nDataStore::tBuffer* buffer );
+
 		tMetaMessage field_44;
-		unsigned char field_7c[ 0x80 - 0x7c ];
+		// HYPOTHESIS: the type; the constructor clears four bytes.
+		int32 field_7c;
 	};
 }
 

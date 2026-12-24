@@ -17,6 +17,8 @@ namespace nAsyncShipProcedures { class tTurnBreak : public nSwitch::tAsyncProced
 		tTurnBreak( void* relay );
 		virtual ~tTurnBreak();
 		virtual void vfunction5();
+		// HYPOTHESIS: the callback the constructor registers for message 1.
+		void fn_00589610( const nDataStore::tBuffer* buffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).

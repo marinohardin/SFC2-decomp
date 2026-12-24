@@ -17,12 +17,16 @@ namespace nAsyncCharacterProcedures { class tLogOffCharacter : public nSwitch::t
 		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
 		tLogOffCharacter( void* relay, void* ctlr );
 		virtual ~tLogOffCharacter();
+		// The callbacks the constructor registers for messages 6 and 7.
+		void fn_00597125( const nDataStore::tBuffer* pBuffer );
+		void fn_00597259( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the callback for the characters' answer; that it is this class's follows
 		// from its place after the destructor (0x0059711a).
 		void fn_0059737f( const nDataStore::tBuffer* pBuffer );
 
 	protected:
-		int8u field_44[0x48 - 0x44];
+		// HYPOTHESIS: the type; the constructor checks its parameter as "relay".
+		void* field_44;
 		// HYPOTHESIS: the type, from the place of the function called on it (0x0059942a).
 		tCharacterCtlrS* field_48;
 	};

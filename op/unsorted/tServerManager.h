@@ -4,14 +4,21 @@
 #include <string>
 
 #include "Common/Callback.h"
+#include "Common/DateAndTime.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_006cf2d0_object.h"
+#include "unsorted/tCampaignInfo.h"
 
 // HYPOTHESIS: the class of the object held at +0x14 is not known. It is deleted directly
-// through its own deleting destructor (0x005d426f), so its destructor is not virtual.
+// through its own deleting destructor (0x005d426f), so its destructor is not virtual. That one
+// calls 0x0045e63a, the destructor of the campaign record in fn_0045e63a_record.h, so the members
+// here are the record's; the destructor is the compiler's own.
 class fn_005d426f_object {
 public:
-    ~fn_005d426f_object();
+    tCampaignInfo m_00;
+    tDateAndTime m_168;
+    fn_006cf2d0_object m_178;
 };
 
 class tServerManager {

@@ -22,6 +22,8 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		tMoveToNearestBaseRequest();
+		// 0x00555657; 0x005a10fb passes the identifier by value.
+		tMoveToNearestBaseRequest( nDatabase::tID param_1 );
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );

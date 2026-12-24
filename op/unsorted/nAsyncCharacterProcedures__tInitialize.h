@@ -16,6 +16,11 @@ namespace nAsyncCharacterProcedures { class tInitialize : public nSwitch::tAsync
 		// HYPOTHESIS: a message callback of this class, as 0x0059c6b4 is of the score procedures'
 		// tInitialize; it follows this class's destructor in the exe.
 		void fn_0059687f( const nDataStore::tBuffer* buffer );
+		// The callbacks the constructor registers for messages 1 to 4.
+		void fn_00596938( const nDataStore::tBuffer* pBuffer );
+		void fn_005969e7( const nDataStore::tBuffer* pBuffer );
+		void fn_00596b24( const nDataStore::tBuffer* pBuffer );
+		void fn_00596c25( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		// HYPOTHESIS: the relay; 0x0059687f calls its slot 8.

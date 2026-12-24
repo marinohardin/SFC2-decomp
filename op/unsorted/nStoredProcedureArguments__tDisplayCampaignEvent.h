@@ -10,6 +10,8 @@
 namespace nStoredProcedureArguments { class tDisplayCampaignEvent : public nDataStore::tStreamable
 	{
 	public:
+		// Out of line at 0x00550721.
+		tDisplayCampaignEvent();
 		tDisplayCampaignEvent( long field0C, long field10 );
 		virtual ~tDisplayCampaignEvent();
 

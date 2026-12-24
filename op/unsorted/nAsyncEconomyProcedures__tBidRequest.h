@@ -10,8 +10,12 @@
 namespace nAsyncEconomyProcedures { class tBidRequest : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// The parameter name is from the validate( relay ) text; its type is not known.
+		tBidRequest( void* relay );
 		virtual ~tBidRequest();
 
+		// HYPOTHESIS: the callback for message 3, which the constructor registers.
+		void fn_005a65d7( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the callback for the answer: sends it on to whoever sent the request at
 		// +0x50.
 		void fn_005a66e1( const nDataStore::tBuffer* pBuffer );

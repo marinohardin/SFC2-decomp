@@ -12,10 +12,17 @@
 class nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse : public nSwitch::tResponse
 {
 public:
+	tServerChallengeResponse();
 	std::string field_10;
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 	tServerChallengeResponse* scalar_deleting_destructor( unsigned char flags );
 };
+
+// FUNCTION: STARFLEETOP 0x005cf693
+nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse::tServerChallengeResponse() :
+	nSwitch::tResponse( 0 )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005cf6d4 ??1tServerChallengeResponse@tServerChallengeRequest@nStoredProcedureArguments@@UAE@XZ
 

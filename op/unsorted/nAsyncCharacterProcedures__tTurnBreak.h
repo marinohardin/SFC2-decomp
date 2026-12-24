@@ -12,11 +12,12 @@
 namespace nAsyncCharacterProcedures { class tTurnBreak : public nSwitch::tAsyncProcedure
 	{
 	public:
-		// HYPOTHESIS: the second parameter's meaning and both types; the constructor's check names
-		// the first "relay".
-		tTurnBreak( void* relay, void* param_2 );
+		// HYPOTHESIS: the types; the constructor's checks name the parameters "relay" and "ctlr".
+		tTurnBreak( void* relay, void* ctlr );
 		virtual ~tTurnBreak();
 		virtual void vfunction5();
+		// The callback the constructor registers for message 1.
+		void fn_0059833f( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its first argument).

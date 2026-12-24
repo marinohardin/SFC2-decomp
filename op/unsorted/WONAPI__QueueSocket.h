@@ -1,0 +1,37 @@
+//	WONAPI__QueueSocket.h: the socket a tWONInterSwitchConnection holds.
+// Evidence:  class (RTTI; original file unknown)
+
+#ifndef WONAPI__QueueSocket_h
+#define WONAPI__QueueSocket_h 1
+
+#include "unsorted/fn_005d913f_object.h"
+
+// Name from the exe's RTTI, vftable 0x007b9d24; 0x005d7616 and 0x005d77d2 allocate 0x70 bytes.
+// HYPOTHESIS: the base, whose first dword is then the vftable pointer: the counted pointer's
+// assignment (0x005d91cc) takes the socket. The type of the constructor's parameter is a guess.
+namespace WONAPI { class QueueSocket : public fn_0046de63_object
+	{
+	public:
+		QueueSocket( long param_1 );	// 0x006cf830
+
+	private:
+		char field_10[ 0x20 - 0x10 ];
+
+	public:
+		unsigned int field_20;	// the socket handle: 0x005d837b passes it to getpeername
+
+	private:
+		char field_24[ 0x70 - 0x24 ];
+	};
+}
+
+// HYPOTHESIS: the same socket seen through its vftable, which the base above keeps as a plain
+// dword; 0x005d804b calls slot 1 (0x006d03e0), whose name is not known.
+class fn_006d03e0_object
+{
+public:
+	virtual ~fn_006d03e0_object();
+	virtual void vfunction2();	// 0x006d03e0
+};
+
+#endif

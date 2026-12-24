@@ -4,6 +4,8 @@
 #if !defined( fn_00565382_Vec_h )
 #define fn_00565382_Vec_h
 
+#include <memory>
+
 // HYPOTHESIS: container clear of 0x54-byte elements with a virtual destructor; names are placeholders.
 class fn_00565382_Elem
 {
@@ -15,11 +17,14 @@ public:
 class fn_00565382_Vec
 {
 public:
+	// HYPOTHESIS: std::vector's default constructor, which 0x0059c810 has inline.
+	explicit fn_00565382_Vec( const std::allocator< int >& al = std::allocator< int >() )
+		: m0( al ), m4( 0 ), m8( 0 ), mc( 0 ) {}
 	// HYPOTHESIS: 0x00565382 is this container's destructor, claimed as a plain member;
 	// nAsyncScoreProcedures::tMissionComplete's destructor calls it for its member at +0xbc.
 	~fn_00565382_Vec() { fn_00565382(); }
 	void fn_00565382();
-	int m0;
+	std::allocator< int > m0;
 	fn_00565382_Elem* m4;
 	fn_00565382_Elem* m8;
 	fn_00565382_Elem* mc;

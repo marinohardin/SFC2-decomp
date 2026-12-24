@@ -32,6 +32,13 @@ namespace nSwitch
 		// is not known.
 		void fn_00716310( int32 param_1 );
 
+		// Both names are from the validate texts ("response.GetResult() ==
+		// nSwitch::tResponse::kSuccess"), the value from the test for zero. The exe folds the
+		// getter with nException::tBaseException::GetFile (0x006fd600), so a unit that calls it
+		// defines it inline over that name.
+		enum { kSuccess = 0 };
+		int32 GetResult() const;
+
 		int32	m_0c;
 	};
 

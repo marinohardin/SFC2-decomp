@@ -23,10 +23,16 @@ namespace nAsyncCharacterProcedures { class tUpdateCharacters; }
 class nAsyncCharacterProcedures::tUpdateCharacters : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the parameters' types, as in the sibling procedures.
+		tUpdateCharacters( void* relay, void* ctlr );
 		virtual ~tUpdateCharacters();
+		// The callbacks the constructor registers for messages 10 and 11.
+		void fn_00598591( const nDataStore::tBuffer* pBuffer );
+		void fn_00598650( const nDataStore::tBuffer* pBuffer );
 
 	protected:
-		int8u field_44[0x4c - 0x44];
+		void* field_44;
+		void* field_48;
 		// The destructor 0x0059852b releases a counted address here.
 		tSmartPtr<tObject_005d3679> field_4c;
 		// The destructor destroys a request here inline: a vector at the request's +0x18

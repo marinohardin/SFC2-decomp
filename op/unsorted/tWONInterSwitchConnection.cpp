@@ -7,17 +7,16 @@
 
 #include "Meta/WON/WONInterSwitchConnection.h"
 
-// Name from the exe's RTTI, vftable 0x007b9d24; the constructor below allocates 0x70 bytes.
-// HYPOTHESIS: the base, whose first dword is then the vftable pointer: the counted pointer's
-// assignment (0x005d91cc) takes the socket. The type of the constructor's parameter is a guess.
-namespace WONAPI { class QueueSocket : public fn_0046de63_object
-	{
-	public:
-		QueueSocket( long param_1 );	// 0x006cf830
-
-	private:
-		char field_10[ 0x70 - 0x10 ];
-	};
+#include "unsorted/WONAPI__QueueSocket.h"
+// The class is in the header above.
+// The SDK's template bodies, which the headers leave to the units that instantiate them.
+template< typename tnPtr >
+inline tConstSmartPtr<tnPtr>::tConstSmartPtr() : fObject( NULL )
+{
+}
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr()
+{
 }
 
 // MATCH-ONLY: these two leave no code. Their calls below take shares of VC6's inline budget, so that

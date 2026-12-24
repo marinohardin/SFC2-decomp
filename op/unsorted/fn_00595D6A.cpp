@@ -11,15 +11,15 @@
 #include "unsorted/tAddressMgr.h"
 #include "Common/Thread/ThreadPool.h"
 
-// HYPOTHESIS: an asynchronous procedure with a request at +0x50; its class is unknown.
-class fn_00595d6a_object : public nSwitch::tAsyncProcedure
-{
-public:
-	void fn_00595d6a( const nDataStore::tBuffer* pBuffer );
+#include "unsorted/fn_00595d6a_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int8u field_44[0x50 - 0x44];
-	nStoredProcedureArguments::tGetCharactersRequest field_50;
-};
+
+
+
+
+
+
 
 // MATCH-ONLY: the linker folded tAsyncProcedure::fn_00719490 (0x00719490) with
 // tThreadPool::GetThreadCount; the cast reaches the body under that name.

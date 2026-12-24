@@ -66,12 +66,12 @@ void fn_006de910_owner::fn_006de9d0(fn_006de910_owner* other)
 	fn_006de910(other->m_90, other->m_94, other->m_98);
 }
 
-// HYPOTHESIS: the class held at 0x80 is unknown; the call shape is the only evidence.
-class fn_006d0110_owner
-{
-public:
-	void fn_006d0110(int a1, int a2);
-};
+// The class held at 0x80 is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006d0110_owner.h"
+
+
+
+
 
 // HYPOTHESIS: the owner of 0x006deec0 is unknown; the offset 0x80 is the only evidence.
 class fn_006deec0_owner

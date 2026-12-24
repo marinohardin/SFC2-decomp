@@ -293,16 +293,16 @@ void tMapRelayS::fn_005c15f3( tMemberCallback_fn_005c15f3** out )
 
 // HYPOTHESIS: the object built at 0x005ae434 (the symbol table calls it a tMemberCallback
 // instance for nAsyncMapProcedures::tMoveAIs); size and arguments guessed.
-class tMemberCallback_tMoveAIs {
-public:
-	tMemberCallback_tMoveAIs( void* a );
-	char pad00[0x94];
-};
+class tMemberCallback_tMoveAIs;	// built as nAsyncMapProcedures::tMoveAIs; empty lines keep the line numbers
+#include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c1639
 void tMapRelayS::fn_005c1639( tMemberCallback_tMoveAIs** out )
 {
-	*out = new tMemberCallback_tMoveAIs( m_d4 );
+	*out = (tMemberCallback_tMoveAIs*) new nAsyncMapProcedures::tMoveAIs( m_d4 );
 }
 
 // HYPOTHESIS: the object built at 0x005ab671 (the symbol table calls it a tMemberCallback
@@ -391,18 +391,18 @@ void tMapRelayS::fn_005c17c7( tMemberCallback_fn_005c17c7** out )
 }
 
 // HYPOTHESIS: the 0x1e0-byte object built at 0x005b0833 (the symbol table calls it
-// tMemberCallback<nAsyncMapProcedures::tProcessBattle, nDataStore::tBuffer const*>).
-// Real name and header unknown.
-class tMemberCallback_fn_005c180a {
-public:
-	tMemberCallback_fn_005c180a( tMapRelayS* a, void* b );
-	char pad00[0x1e0];
-};
+// tMemberCallback<nAsyncMapProcedures::tProcessBattle, nDataStore::tBuffer const*>); it is
+// tProcessBattle itself.
+class tMemberCallback_fn_005c180a;	// built as nAsyncMapProcedures::tProcessBattle; empty lines keep the line numbers
+#include "unsorted/nAsyncMapProcedures__tProcessBattle.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c180a
 void tMapRelayS::fn_005c180a( tMemberCallback_fn_005c180a** out )
 {
-	*out = new tMemberCallback_fn_005c180a( this, m_d4 );
+	*out = (tMemberCallback_fn_005c180a*) new nAsyncMapProcedures::tProcessBattle( this, m_d4 );
 }
 
 // HYPOTHESIS: the object built by 0x005ac098 (the symbol table calls it

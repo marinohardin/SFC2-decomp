@@ -16,6 +16,8 @@ namespace nAsyncClientMapProcedures { class tTurnBreak : public nSwitch::tAsyncP
 		tTurnBreak( void* relay );
 		virtual ~tTurnBreak();
 
+		void fn_005e16e3( const nDataStore::tBuffer* buffer );	// 0x005e16e3
+
 	protected:
 		nStoredProcedureArguments::tTurnAnnouncement field_44;
 	};

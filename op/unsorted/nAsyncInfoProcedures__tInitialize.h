@@ -15,6 +15,10 @@ namespace nAsyncInfoProcedures { class tInitialize : public nSwitch::tAsyncProce
 		tInitialize( void* param_1, void* param_2 );
 		virtual ~tInitialize();
 
+		// The callbacks the constructor registers, for messages 0 and 1.
+		void fn_005d137a( const nDataStore::tBuffer* pBuffer );
+		void fn_005d1413( const nDataStore::tBuffer* pBuffer );
+
 	protected:
 		// HYPOTHESIS: two pointers, as in the chat server's procedure; 0x005d2576 allocates 0x4c
 		// bytes for one.

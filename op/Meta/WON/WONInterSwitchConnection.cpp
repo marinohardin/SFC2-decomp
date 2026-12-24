@@ -1,26 +1,194 @@
 // Meta/WON/WONInterSwitchConnection.cpp
 
+#include <winsock2.h>
+#include <sstream>
 #include "Common/Thread/Thread.h"
 
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "unsorted/WONAPI__SocketOp.h"
-// The class is in Meta/WON/WONInterSwitchConnection.h; empty lines keep the line numbers.
+#include "Common/Exceptions/Validate.h"
+#include "unsorted/WONAPI__QueueSocket.h"
+#include "unsorted/fn_0045e63a_record.h"
+#include "unsorted/fn_005d4ee3_class.h"
+#include "unsorted/fn_006d0110_owner.h"
 
+fn_005d4ee3_class *fn_005d5643();
+
+// The SDK's template bodies, which the headers leave to the units that instantiate them.
+template< typename tnPtr >
+inline tConstSmartPtr<tnPtr>::tConstSmartPtr() :
+	fObject( NULL )
+{
+}
+
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr()
+{
+}
+
+// The SDK's inline destructor, which Optex.h declares only; the calls go to the game's copy
+// (0x004296c8). MATCH-ONLY: throw() keeps the unwind state that 0x005d7d3e does not store.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: leaves no code. Its calls below (field_d0's always gives false) take shares of VC6's
+// inline budget, so that the tInterlockedType<bool> constructor of 0x005d77d2 stays a call for
+// field_170, field_190 and field_1c4 and is expanded for the other two scalars, as in the original;
+// what used that budget there is not recovered.
+inline fn_0046de63_object* fn_005d77d2_budget( fn_0046de63_object* object )
+{
+	return object ? ( ::InterlockedIncrement( &object->m04 ), object ) : 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005d77d2
+tWONInterSwitchConnection::tWONInterSwitchConnection( const std::string& param_1 ) :
+	field_d0( fn_005d77d2_budget( 0 ) != 0 ),
+	field_d4( param_1 ),
+	field_12c( NULL ),
+	field_21ec( NULL ),
+	field_21f0( NULL )
+{
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_005d77d2_budget( 0 );
+	fn_0045e63a_record serverInfo;
+	bool result = fn_005d5643()->fn_005d5e44( param_1, &serverInfo );
+	// MATCH-ONLY: validate( result ), written out for the original's file name and line.
+	if( !(result) )
+	{
+		nException::tValidationFailed failed( "result", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\WON\\WONInterSwitchConnection.cpp", 71 );
+		failed.ReportException();
+	}
+	// HYPOTHESIS: the record's member and this one are one class under two placeholder names.
+	field_f4 = reinterpret_cast< const fn_006cf290_object& >( serverInfo.m_178 );
+	field_e4 = serverInfo.m_168;
+	field_11c = new WONAPI::QueueSocket( 0 );
+	fn_005d7a18();
+}
+
+// FUNCTION: STARFLEETOP 0x005d7bf0
+WONAPI::RecvMsgOp* WONAPI::RecvMsgOp::fn_005d7bf0()
+{
+	return new RecvMsgOp( 0, field_4c.get() );
+}
 
 // The implicit destructors of the socket operations, emitted by the helper at the end.
 // FUNCTION: STARFLEETOP 0x005d7c60 ??1RecvMsgOp@WONAPI@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x005d7c9c ??1RecvBytesOp@WONAPI@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x005d7d05 ??1SocketOp@WONAPI@@UAE@XZ
 
-
-
-
-
+// FUNCTION: STARFLEETOP 0x005d7d3e
+tWONInterSwitchConnection::~tWONInterSwitchConnection()
+{
+	if( field_21ec )
+	{
+		field_21ec->vfunction6();
+		delete field_21ec;
+	}
+	delete field_12c;
+	delete field_21f0;
+}
 
 // FUNCTION: STARFLEETOP 0x005d7ec8
 bool tWONInterSwitchConnection::vfunction3()
 {
 	return field_190 ? true : false;
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// Inline in the SDK; Optex.h declares it only.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// Opens the connection to the other switch. The check's text calls +0x11c fSocket and +0x170 fOpen.
+// FUNCTION: STARFLEETOP 0x005d7ed9
+void tWONInterSwitchConnection::vfunction7()
+{
+	tOptex::tGuard guard( &field_108 );
+	// MATCH-ONLY: validate(), written out for the original's file name, line and member names.
+	if( !(field_11c.m00 && field_170 == false) )
+	{
+		nException::tValidationFailed failed( "fSocket.get() && fOpen == false", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\WON\\WONInterSwitchConnection.cpp", 207 );
+		failed.ReportException();
+	}
+	field_150 = true;
+	WONAPI::ConnectOp* op = new WONAPI::ConnectOp( field_f4, 0 );
+	op->field_20 = field_128.m00;
+	// HYPOTHESIS: the socket's own member; its class is known only by this address.
+	reinterpret_cast< fn_006d0110_owner* >( field_11c.m00 )->fn_006d0110( reinterpret_cast< int >( op ), -1 );
+}
+
+// FUNCTION: STARFLEETOP 0x005d804b
+void tWONInterSwitchConnection::vfunction4()
+{
+	if( field_170 && !field_130 )
+	{
+		field_130 = true;
+		tOptex::tGuard guard( &field_108 );
+		reinterpret_cast< fn_006d03e0_object* >( field_11c.m00 )->vfunction2();
+		guard.Leave();
+		field_170 = false;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005d80ce
@@ -29,9 +197,40 @@ bool tWONInterSwitchConnection::vfunction5()
 	return field_170 ? false : true;
 }
 
+// FUNCTION: STARFLEETOP 0x005d825f
+WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
+	SocketOp( param_2 ),
+	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
+	field_60( reinterpret_cast< fn_0046de63_Object* >( data ) )
+{
+	field_51 = true;
+}
+
 // FUNCTION: STARFLEETOP 0x005d82ed ??1SendBytesOp@WONAPI@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005d8342 ??1SendMsgOp@WONAPI@@UAE@XZ
+
+// The address of the other switch, as dotted text.
+// FUNCTION: STARFLEETOP 0x005d837b
+std::string tWONInterSwitchConnection::vfunction9()
+{
+	sockaddr_in address;
+	int size = sizeof( address );
+	SOCKET socket = static_cast< WONAPI::QueueSocket* >( field_11c.m00 )->field_20;
+	int result = ::getpeername( socket, reinterpret_cast< sockaddr* >( &address ), &size );
+	// MATCH-ONLY: validate( result == 0 ), written out for the original's file name and line.
+	if( !(result == 0) )
+	{
+		nException::tValidationFailed failed( "result == 0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\WON\\WONInterSwitchConnection.cpp", 343 );
+		failed.ReportException();
+	}
+	std::stringstream stream;
+	stream << (int32u)address.sin_addr.S_un.S_un_b.s_b1 << "."
+		   << (int32u)address.sin_addr.S_un.S_un_b.s_b2 << "."
+		   << (int32u)address.sin_addr.S_un.S_un_b.s_b3 << "."
+		   << (int32u)address.sin_addr.S_un.S_un_b.s_b4;
+	return stream.str();
+}
 
 // MATCH-ONLY: exists only to make this unit emit the implicit destructors above (0x005d7c60,
 // 0x005d7d05, 0x005d82ed and 0x005d8342), which no source line defines; not a function of the

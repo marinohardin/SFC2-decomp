@@ -19,6 +19,12 @@ namespace nAsyncCharacterProcedures { class tMoveToNearestBase : public nSwitch:
 
 	public:
 		tMoveToNearestBase();
+		// The callbacks the constructor registers for messages 14 to 18.
+		void fn_00597b40( const nDataStore::tBuffer* pBuffer );
+		void fn_00597c37( const nDataStore::tBuffer* pBuffer );
+		void fn_00597dcd( const nDataStore::tBuffer* pBuffer );
+		void fn_00597f41( const nDataStore::tBuffer* pBuffer );
+		void fn_00598102( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

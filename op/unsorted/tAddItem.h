@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <vector>
+
 class tClientCharacter;
 
 // HYPOTHESIS: nested member of tMetaClientPlayerListPanel (destructor 0x00603a5f); 0x10 bytes
@@ -18,9 +20,13 @@ class tClientCharacter;
 class tAddItem
 {
 public:
+	// HYPOTHESIS: the library vector's default constructor, which tGetClientCharacter's
+	// constructor (0x00595b91) inlines: it copies the empty allocator and clears the pointers.
+	tAddItem( const std::allocator<tClientCharacter>& allocator = std::allocator<tClientCharacter>() ) :
+		field_00( allocator ), field_04( 0 ), field_08( 0 ), field_0c( 0 ) {}
 	~tAddItem();
 
-	int8u				field_00;
+	std::allocator<tClientCharacter>	field_00;
 	tClientCharacter*	field_04;
 	tClientCharacter*	field_08;
 	tClientCharacter*	field_0c;
