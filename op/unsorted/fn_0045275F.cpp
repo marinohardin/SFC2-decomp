@@ -35,12 +35,15 @@ template<> inline void _Construct( fn_00452b6f_elem* _P, const fn_00452b6f_elem&
 }
 };
 
-// HYPOTHESIS: the library's destructor of the vector of the element above, by the stride and
-// the virtual destruction; c_0045139e's member c_0045275f (unsorted/c_004280f1.h) is likely this
-// vector.
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// The library's destructor of a vector of 0x20-byte elements with a virtual destructor, which the
+// linker shares between vectors: the exe's tPoliticalTensionMatrix destroys its vectors with it.
+// HYPOTHESIS: c_0045139e's member c_0045275f (unsorted/c_004280f1.h) is a vector of the element
+// above, with the same code.
 // MATCH-ONLY: written out as a specialization so that it has source lines here.
 // FUNCTION: STARFLEETOP 0x0045275f
-template<> std::vector< fn_00452b6f_elem >::~vector()
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector()
 {
 	_Destroy( _First, _Last );
 	allocator.deallocate( _First, _End - _First );
@@ -48,7 +51,7 @@ template<> std::vector< fn_00452b6f_elem >::~vector()
 }
 
 // MATCH-ONLY: never called; it makes the compiler emit the destructor above out of line.
-void fn_0045275f_use( std::vector< fn_00452b6f_elem >* elements )
+void fn_0045275f_use( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >* elements )
 {
 	elements->~vector();
 }
