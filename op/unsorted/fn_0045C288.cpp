@@ -11,6 +11,7 @@
 #include <string.h>
 #include "Tiger/tstring.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tPlayingTeamInfo.h"
 #include "unsorted/tNetMsg_kCreateShipFromSpec.h"
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/fn_0040a621_List.h"
@@ -208,7 +209,6 @@ public:
 struct fn_0045c8e3_elem
 {
 	virtual ~fn_0045c8e3_elem();
-	fn_0045c8e3_elem &fn_0045cf8a(const fn_0045c8e3_elem&);
 
 	// HYPOTHESIS: the members by the widths of the copies; +0x2c is not copied.
 	int		m_04;
@@ -228,7 +228,6 @@ struct fn_0045c8e3_elem
 	char	m_54;
 };
 
-class tPlayingTeamInfo;
 namespace std
 {
 void _Construct( tPlayingTeamInfo *_P, const tPlayingTeamInfo& _V );
@@ -254,7 +253,7 @@ struct fn_0045c8e3_vector
 	static fn_0045c8e3_elem *copy(const fn_0045c8e3_elem *_F, const fn_0045c8e3_elem *_L,
 		fn_0045c8e3_elem *_X)
 		{for (; _F != _L; ++_X, ++_F)
-			_X->fn_0045cf8a(*_F);
+			*(tPlayingTeamInfo*)_X = *(const tPlayingTeamInfo*)_F;
 		return (_X); }
 	void _Destroy(fn_0045c8e3_elem *_F, fn_0045c8e3_elem *_L)
 		{for (; _F != _L; ++_F)
@@ -439,22 +438,5 @@ fn_0045cf63_owner& fn_0045cf63_owner::fn_0045cf63(const fn_0045cf63_owner& other
 template<>
 std::vector< tShip >& std::vector< tShip >::operator=( const std::vector< tShip >& _X );
 
-// FUNCTION: STARFLEETOP 0x0045cf8a
-fn_0045c8e3_elem &fn_0045c8e3_elem::fn_0045cf8a(const fn_0045c8e3_elem& other)
-{
-	m_04 = other.m_04;
-	m_08 = other.m_08;
-	m_0c = other.m_0c;
-	m_1c = other.m_1c;
-	m_20 = other.m_20;
-	m_24 = other.m_24;
-	m_28 = other.m_28;
-	m_30 = other.m_30;
-	m_34 = other.m_34;
-	m_38 = other.m_38;
-	m_3c = other.m_3c;
-	m_4c = other.m_4c;
-	m_50 = other.m_50;
-	m_54 = other.m_54;
-	return *this;
-}
+// HYPOTHESIS: the implicit assignment of tPlayingTeamInfo, used by the vector above.
+// FUNCTION: STARFLEETOP 0x0045cf8a ??4tPlayingTeamInfo@@QAEAAV0@ABV0@@Z
