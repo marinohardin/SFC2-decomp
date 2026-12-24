@@ -1,6 +1,44 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0043AE3E.cpp
 // Functions: 0x0043ae3e to 0x0043afb6, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tCommunicationsOfficerSystem.h"
+
+// The entry type the symbol table names for the folded push_back of pointer vectors (0x00534e70).
+class fn_00534461_entry;
+
+// MATCH-ONLY: the push_back (0x00534e70) and the erase (0x00603dee) that 0x0043ae3e calls are the
+// folded ones of the pointer vectors, which the symbol table names for these element types.
+inline std::vector<fn_00534461_entry *> &fn_0043ae3e_entries(std::vector<fn_0043ace5_Object *> &v)
+{
+    return *(std::vector<fn_00534461_entry *> *)&v;
+}
+
+inline std::vector<void *> &fn_0043ae3e_pointers(std::vector<fn_0043ace5_Object *> &v)
+{
+    return *(std::vector<void *> *)&v;
+}
+
+// FUNCTION: STARFLEETOP 0x0043ae3e
+void tCommunicationsOfficerSystem::fn_0043ae3e(long param_1, const tString &param_2)
+{
+    fn_0043ae3e_entries(field_b0).push_back((fn_00534461_entry *)new fn_0043ace5_Object(param_1, param_2));
+    field_194[param_1]++;
+    field_c0++;
+    if (field_194[param_1] > 18)
+    {
+        for (int i = 0; i < field_c0; i++)
+        {
+            if (field_b0[i] && field_b0[i]->field_00 == param_1)
+            {
+                delete field_b0[i];
+                fn_0043ae3e_pointers(field_b0).erase((void **)&field_b0[i]);
+                field_194[param_1]--;
+                field_c0--;
+                break;
+            }
+        }
+    }
+    fn_0043b23e();
+}

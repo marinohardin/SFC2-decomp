@@ -448,6 +448,12 @@ public:
 	// the ships it would run into, or back to 0 while the ship stands still.
 	void fn_00415b96();
 	void fn_00419e4a(int param_1);
+	// HYPOTHESIS: a member of this class: it lies among this class's functions and reads the
+	// entity's ID and position. It beams a mine out to the point; the last argument is not read.
+	void fn_004182dd(int aType, tID aMineID, tPoint3 aPoint, int param_4);
+	// HYPOTHESIS: returns fID; the symbol table's class for the address is only one of those whose
+	// vftables hold it.
+	tID fn_00754a9b();
 	bool fn_00416085();
 	void fn_004160c2();
 	void fn_004165b7();

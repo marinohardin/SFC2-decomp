@@ -1,3 +1,29 @@
+#include <algorithm>
+#include "unsorted/fn_0051cb7d_element.h"
+
+// HYPOTHESIS: the library's insertion sort (<algorithm>, std::sort's helper) over the 0x1a0-byte
+// elements of the vectors at 0x0051cb7d; the element type is taken from its size and place.
+// MATCH-ONLY: written as a specialization so the body sits in this unit; it is the template's.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0051d354
+template<> void _Insertion_sort_1( fn_0051cb7d_element* _F, fn_0051cb7d_element* _L, fn_0051cb7d_element* )
+{
+	if (_F != _L)
+		for (fn_0051cb7d_element* _M = _F; ++_M != _L; )
+		{
+			fn_0051cb7d_element _V = *_M;
+			if (!(_V < *_F))
+				_Unguarded_insert(_M, _V);
+			else
+			{
+				copy_backward(_F, _M, _M + 1);
+				*_F = _V;
+			}
+		}
+}
+};
+
 // HYPOTHESIS: a small record whose constructor stores three values; class name unknown
 struct fn_0051d530_Record {
     long m00;

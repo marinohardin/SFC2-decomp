@@ -9,6 +9,7 @@
 #include "unsorted/tTacticalSubStateMan.h"
 
 class tEntity;
+class fn_004b70ac_Surface;
 
 void __fastcall fn_004afa40( void *self );
 void __fastcall fn_004bc256( void *self );
@@ -55,7 +56,9 @@ public:
 	// HYPOTHESIS: makes a number of random entries within a range; the state's slot 1 passes
 	// 500.0 and 1000.
 	void fn_004bc282( float range, int count );
-	unsigned char m_data[0xc];
+	int field_00;    // the number of entries
+	tPoint3 *field_04;    // their positions
+	struct tGLRgbQuad *field_08;    // their colours
 };
 
 // HYPOTHESIS: the static object at 0x00919f00, on which slots 7 and 10 call 0x004b6642.
@@ -188,6 +191,7 @@ public:
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();
+	void fn_004b723e(fn_004b70ac_Surface *surface);
 	// Slot 2 (0x004abadd) calls it on this with -1.
 	void fn_004baef4(float speed);
 

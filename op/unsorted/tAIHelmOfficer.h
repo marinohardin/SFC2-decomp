@@ -6,6 +6,7 @@
 
 #include "tPriorityPowerRequest.h"
 #include "tEntity.h"
+#include "unsorted/tObject_00528a11.h"
 
 class tObject_005237dc;
 
@@ -80,10 +81,11 @@ public:
 	float field_0x14;             // +0x14
 	// HYPOTHESIS: a state; 0x00515db1 clears it unless it is 3.
 	int field_0x18;               // +0x18
-	char field_0x1c[0x4];         // +0x1c
+	int field_0x1c;               // +0x1c
 	// HYPOTHESIS: the ID the ship is looked up by.
 	int field_0x20;               // +0x20
-	char field_0x24[0x4];         // +0x24
+	// HYPOTHESIS: slot 14 of the ship as the constructor read it.
+	float field_0x24;             // +0x24
 	// HYPOTHESIS: the ship's position as 0x00515e79 last copied it.
 	tPoint3 field_0x28;           // +0x28
 	char field_0x34;              // +0x34
@@ -92,7 +94,10 @@ public:
 	char field_0x36[0x2];         // +0x36
 	// HYPOTHESIS: a float set by 0x005169d6.
 	float field_0x38;             // +0x38
-	char field_0x3c[0xc];         // +0x3c
+	float field_0x3c;             // +0x3c
+	float field_0x40;             // +0x40
+	bool field_0x44;              // +0x44
+	char field_0x45[0x3];         // +0x45
 	float field_0x48;             // +0x48
 	// HYPOTHESIS: field_0x48 scaled by field_0x10, as 0x00516879 computes it.
 	float field_0x4c;             // +0x4c
@@ -120,7 +125,11 @@ public:
 	tPoint3 field_0x80;           // +0x80
 	// HYPOTHESIS: that entity's position as 0x00515ea9 last copied it.
 	tPoint3 field_0x8c;           // +0x8c
-	char field_0x98[0x90];        // +0x98
+	// HYPOTHESIS: four selectors, one for each heading; the constructor builds them as an array.
+	tObject_00528a11 field_0x98_array[4]; // +0x98
+	// MATCH-ONLY: the same bytes under the name 0x005169e0 indexes them by; it takes no room.
+	char *field_0x98_bytes() { return (char *)field_0x98_array; }
+	__declspec(property(get = field_0x98_bytes)) char *field_0x98;
 	// HYPOTHESIS: a flag 0x00516879 clears on each update.
 	bool field_0x128;             // +0x128
 	char field_0x129[0x3];        // +0x129

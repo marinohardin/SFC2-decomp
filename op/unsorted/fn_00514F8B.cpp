@@ -3,16 +3,16 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence. 0x00514f8b copies a 0x24-byte
-// record (eight words and a byte) from its argument and returns the destination.
-class fn_00514f8b_owner
-{
-public:
-	fn_00514f8b_owner *fn_00514f8b(const fn_00514f8b_owner *source);
+// The class is in unsorted/fn_00514f8b_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00514f8b_owner.h"
 
-	int m_0[8];
-	char m_20;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00514f8b
 fn_00514f8b_owner *fn_00514f8b_owner::fn_00514f8b(const fn_00514f8b_owner *source)
