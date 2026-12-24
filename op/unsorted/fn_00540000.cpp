@@ -205,6 +205,25 @@ template<> void std::vector< tCharacterScore >::push_back( const tCharacterScore
 	insert(end(), _X);
 }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00540f7e
+template<>
+std::vector< tCharacterScore >::iterator std::vector< tCharacterScore >::erase( iterator first, iterator last )
+{
+	tCharacterScore *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00540f7e_use( std::vector< tCharacterScore >& v )
+{
+	tCharacterScore* (std::vector< tCharacterScore >::*range_erase)( tCharacterScore*, tCharacterScore* ) = &std::vector< tCharacterScore >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // The library's vector::insert( iterator, size_type, const T& ) for the same element.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00540fd5

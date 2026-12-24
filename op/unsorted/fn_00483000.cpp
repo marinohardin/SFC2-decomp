@@ -118,6 +118,25 @@ int fn_00483398_owner::fn_00483398(int a1)
 	return fn_004839ba(m_8, 1, a1);
 }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0048340c
+template<>
+std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last )
+{
+	tPlayingTeamInfo *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0048340c_use( std::vector< tPlayingTeamInfo >& v )
+{
+	tPlayingTeamInfo* (std::vector< tPlayingTeamInfo >::*range_erase)( tPlayingTeamInfo*, tPlayingTeamInfo* ) = &std::vector< tPlayingTeamInfo >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // The library's tree insert (<xtree>) for the map above.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00483463

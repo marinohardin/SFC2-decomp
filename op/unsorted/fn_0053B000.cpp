@@ -67,6 +67,25 @@ struct fn_0053bf12_elem
 	char	pad04[0x1c];
 };
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053bc67
+template<>
+std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_elem >::erase( iterator first, iterator last )
+{
+	fn_0053bf12_elem *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0053bc67_use( std::vector< fn_0053bf12_elem >& v )
+{
+	fn_0053bf12_elem* (std::vector< fn_0053bf12_elem >::*range_erase)( fn_0053bf12_elem*, fn_0053bf12_elem* ) = &std::vector< fn_0053bf12_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 namespace std
 {
 // MATCH-ONLY: names the out-of-line copy 0x0053c357 as this element's _Construct.

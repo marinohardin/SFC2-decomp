@@ -49,6 +49,25 @@ int fn_0053cf1f_owner::fn_0053cf1f(int a1)
 	return fn_0053cf87(m_8, 1, a1);
 }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0053cf30
+template<>
+std::vector< tObject_0053d20b >::iterator std::vector< tObject_0053d20b >::erase( iterator first, iterator last )
+{
+	tObject_0053d20b *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0053cf30_use( std::vector< tObject_0053d20b >& v )
+{
+	tObject_0053d20b* (std::vector< tObject_0053d20b >::*range_erase)( tObject_0053d20b*, tObject_0053d20b* ) = &std::vector< tObject_0053d20b >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // MATCH-ONLY: declared only, so that the library's _Construct stays a call.
 namespace std { template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V ); }
 
