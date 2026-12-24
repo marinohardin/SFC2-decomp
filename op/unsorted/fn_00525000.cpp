@@ -14,6 +14,8 @@
 #include "unsorted/fn_00524f48_List.h"
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/fn_0090be9c_type.h"
 #include <list>
 
 // The entity manager, the object at 0x008e1060.
@@ -28,6 +30,19 @@ extern const char g_007b0368[];
 struct fn_00525b71_elem
 {
 	int field_00[7];
+};
+
+// HYPOTHESIS: as fn_00525b71_elem, for the list of 0x00525bd0; 0x18 bytes. The members are what
+// 0x005257b2 stores: an entity's ID, two copies of a scaled strength, a value of 0 or 65000, the
+// result of 0x005254a3 and a float.
+struct fn_00525bd0_elem
+{
+	int field_00;
+	int field_04;
+	int field_08;
+	int field_0c;
+	bool field_10;
+	float field_14;
 };
 
 // Defined below; declared here so that it stays a call.
@@ -621,14 +636,149 @@ void tObject_004274f4::fn_005254c2(int param_1)
 	}
 }
 
+// HYPOTHESIS: the members 0x0052559e and 0x005257b2 use: the ships of the formation, a second
+// list of entities rated by strength, the leader's ID, the target's ID, a count of updates, a
+// flag, the IDs of the controlled weapons and the most of them the ships can control.
+class fn_005257b2_owner
+{
+public:
+	std::list<fn_00525b71_elem>	m_0;
+	std::list<fn_00525bd0_elem>	m_c;
+	char	pad18[0xc];
+	int	m_24;
+	char	pad28[0x8];
+	int	m_30;
+	char	pad34[0x1c];
+	unsigned short	m_50;
+	bool	m_52;
+	char	pad53[0x1];
+	std::list<int>	m_54;
+	unsigned short	m_60;
+};
+
+// HYPOTHESIS: adds up the weapons the ships' sensors can control, drops the IDs of entities that
+// are gone and, now and then, destroys one that no ship's sensors hold.
+// FUNCTION: STARFLEETOP 0x0052559e
+void tObject_004274f4::fn_0052559e()
+{
+	fn_005257b2_owner * self = (fn_005257b2_owner *)this;
+	int bestLevel = -1;
+	tEntityShip * best = 0;
+	self->m_60 = 0;
+	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+		tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00[0]);
+		if (ship && ship->field_ad4 && ship->field_ad4->vfunction84() && !ship->vfunction32()) {
+			self->m_60 += ship->field_ad4->vfunction84()->fn_0043e351();
+			int level = ship->field_ad4->vfunction84()->fn_0043e8da();
+			if (level > bestLevel) {
+				bestLevel = level;
+				best = ship;
+			}
+		}
+	}
+	bool done = false;
+	std::list<int>::iterator next;
+	for (std::list<int>::iterator weapon = self->m_54.begin(); weapon != self->m_54.end(); weapon = next) {
+		next = weapon;
+		++next;
+		tPhysicalEntity * entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(*weapon);
+		if (!entity) {
+			self->m_54.erase(weapon);
+		} else if (!done) {
+			bool found = false;
+			if (best && best->field_ad4 && best->field_ad4->vfunction84()) {
+				found = best->field_ad4->vfunction84()->fn_0043eb5f(entity->vfunction12()) != 0;
+			}
+			if (!found) {
+				for (std::list<fn_00525b71_elem>::iterator ally = self->m_0.begin(); !found && ally != self->m_0.end(); ++ally) {
+					tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f((*ally).field_00[0]);
+					if (ship && ship != best && ship->field_ad4 && ship->field_ad4->vfunction84()) {
+						found = ship->field_ad4->vfunction84()->fn_0043eb5f(entity->vfunction12()) != 0;
+					}
+				}
+			}
+			if (!found && g_0090be9c->fn_004105b4() <= 0.02) {
+				entity->vfunction27(self->m_24, 0, 100, 0, 0);
+				self->m_54.erase(weapon);
+				done = true;
+			}
+		}
+	}
+	fn_005254c2(-1);
+}
+
+// HYPOTHESIS: the formation's update: picks a new leader when the old one is gone, hands the
+// leader's target to the other ships and rates the entities of the second list.
+// FUNCTION: STARFLEETOP 0x005257b2
+void tObject_004274f4::fn_005257b2()
+{
+	fn_005257b2_owner * self = (fn_005257b2_owner *)this;
+	tEntityShip * ship = (tEntityShip *)g_008e1060.fn_0042496f(self->m_24);
+	if (!ship || (ship->fField5C && !self->m_52)) {
+		for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+			tEntityShip * other = (tEntityShip *)g_008e1060.fn_0042496f((*it).field_00[0]);
+			if (other && (!other->fField5C || self->m_52) &&
+				((tObject_00525081 *)this)->fn_00525228((*it).field_00[0])) {
+				fn_00525001((*it).field_00[0], false);
+				break;
+			}
+		}
+		ship = (tEntityShip *)g_008e1060.fn_0042496f(self->m_24);
+	}
+	if (ship) {
+		tAICaptain * captain = reinterpret_cast<tAICaptain *>(
+			g_p0090bed4->fn_005235c8(reinterpret_cast<fn_004e2b02_ship_type *>(ship)));
+		int role = ((tObject_00525081 *)this)->fn_0052518f(self->m_24);
+		if (reinterpret_cast<vfunction33_result *>(ship)->fn_0041021f()) {
+			if (role != 1 && role != 3) {
+				self->m_30 = captain->field_0xc4;
+			} else {
+				self->m_30 = captain->field_0xc8;
+			}
+		} else {
+			self->m_30 = ship->vfunction12();
+		}
+		for (std::list<fn_00525b71_elem>::iterator ally = self->m_0.begin(); ally != self->m_0.end(); ++ally) {
+			if (self->m_24 != (*ally).field_00[0] && (unsigned)(*ally).field_00[3] >= 2 &&
+				((tObject_00525081 *)this)->fn_00525228((*ally).field_00[0])) {
+				(*ally).field_00[5] = self->m_30;
+				tAICaptain * other = reinterpret_cast<tAICaptain *>(g_p0090bed4->fn_005235a7((*ally).field_00[0]));
+				if (other) {
+					int otherRole = (*ally).field_00[2];
+					if (otherRole != 1 && otherRole != 3) {
+						other->fn_0051f9d1(self->m_30);
+					} else {
+						other->fn_0051f958(self->m_30, otherRole == 3);
+					}
+				}
+			}
+		}
+	}
+	if (++self->m_50 > 100) {
+		self->m_50 = 0;
+		while (self->m_c.begin() != self->m_c.end()) {
+			self->m_c.erase(self->m_c.begin());
+		}
+	} else {
+		for (std::list<fn_00525bd0_elem>::iterator rated = self->m_c.begin(); rated != self->m_c.end(); ++rated) {
+			tEntityShip * entity = (tEntityShip *)g_008e1060.fn_0042496f((*rated).field_00);
+			if (entity) {
+				(*rated).field_04 = (*rated).field_08 = (int)(((entity->vfunction23() + 127) >> 7) * 1.2);
+				(*rated).field_14 = entity->vfunction24();
+				(*rated).field_0c = 0;
+				(*rated).field_10 = fn_005254a3(entity);
+			} else {
+				(*rated).field_04 = (*rated).field_08 = -65000;
+				(*rated).field_0c = 65000;
+				(*rated).field_10 = false;
+			}
+		}
+	}
+	fn_0052559e();
+}
+
 int* __stdcall fn_00525bac(int* a, int* b);
 int* __stdcall fn_00525c0b(int* a, int* b);
-
-// HYPOTHESIS: as fn_00525b71_elem, for the list of 0x00525bd0; 0x18 bytes.
-struct fn_00525bd0_elem
-{
-	int field_00[6];
-};
 
 // MATCH-ONLY: the library's single-element insert, the header's body written out as a
 // specialization so that it has source lines in this unit and calls 0x00525bac by its name.
