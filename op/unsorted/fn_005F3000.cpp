@@ -65,6 +65,10 @@ class fn_005f3dfb_tree
 public:
 	fn_005f3dfb_result fn_005f3dfb(const nDatabase::tID& value);
 	fn_005f3dfb_iterator fn_005f4143(fn_005f3dfb_node* x, fn_005f3dfb_node* y, const nDatabase::tID& value);
+	fn_005f3dfb_iterator end() { return fn_005f3dfb_iterator(m_head); }
+	// HYPOTHESIS: the find (0x005f3dba) and lower bound (0x005f428d) of a tree with the same key offset.
+	fn_005f3dfb_iterator fn_005f3dba(const nDatabase::tID& key);
+	fn_005f3dfb_node* fn_005f428d(const nDatabase::tID& key) const;
 	char m_00[4];
 	fn_005f3dfb_node* m_head;
 	fn_005f3dfb_node* m_nil;
@@ -143,6 +147,13 @@ fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterato
 	m_head->parent = m_nil, m_size = 0;
 	m_head->left = m_head, m_head->right = m_head;
 	return iterator(m_head->left);
+}
+
+// FUNCTION: STARFLEETOP 0x005f3dba
+fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f3dba(const nDatabase::tID& key)
+{
+	fn_005f3dfb_iterator p(fn_005f428d(key));
+	return (p.node == end().node || key < p.node->value ? end() : p);
 }
 
 // HYPOTHESIS: the tree's single-element insert, as 0x005c72c4, for a database ID key.
