@@ -59,7 +59,10 @@ template<> tInput& operator>>( tInput& input, std::vector< nDatabase::tDatabaseO
 
 // HYPOTHESIS: the library allocator's construct() instantiation for tDatabaseObjectUpdate.
 // FUNCTION: STARFLEETOP 0x0054d5ad
-void fn_0054d5ad(nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V)
+namespace std { template<> inline void _Construct( nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V )
 {
-	new ((void*)_P) nDatabase::tDatabaseObjectUpdate(_V);
-}
+	new ((void*)_P) nDatabase::tDatabaseObjectUpdate( _V );
+} }
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void (*fn_0054d5ad_use)( nDatabase::tDatabaseObjectUpdate*, const nDatabase::tDatabaseObjectUpdate& ) = &std::_Construct;

@@ -379,9 +379,12 @@ template<> void std::_Tree< tString, std::pair<const tString, tEventAction * >, 
 }
 
 // HYPOTHESIS: the library's std::_Construct for that map's value, held out of line.
-// MATCH-ONLY: written as a plain function, as for 0x0057ab18.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00483d9a
-void fn_00483d9a( std::pair<const tString, tEventAction * > * _P, const std::pair<const tString, tEventAction * > & _V )
+namespace std { template<> inline void _Construct( std::pair<const tString, tEventAction * >* _P, const std::pair<const tString, tEventAction * >& _V )
 {
-	new ((void*)_P) std::pair<const tString, tEventAction * >(_V);
-}
+	new ((void*)_P) std::pair<const tString, tEventAction * >( _V );
+} }
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void (*fn_00483d9a_use)( std::pair<const tString, tEventAction * >*, const std::pair<const tString, tEventAction * >& ) = &std::_Construct;
