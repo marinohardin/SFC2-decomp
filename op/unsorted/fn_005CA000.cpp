@@ -661,6 +661,18 @@ void fn_005cad11(fn_005cad11_value* dest, const fn_005cad11_value& src)
 	new ((void*)dest) fn_005cad11_value(src);
 }
 
+// The SDK's tAccessPointer constructor, held out of line for the vector wrapper.
+// HYPOTHESIS: the instantiation is the one the symbol table gives.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit. The lock's use is
+// passed here, where Optex.h gives its constructor another default.
+// FUNCTION: STARFLEETOP 0x005cad49
+template<> tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::tAccessPointer( std::vector<int>* pointer, const tSingleAccessWrapper<std::vector<int> >* pointerGuard )
+	: fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() ),
+	  fPointer( pointer ),
+	  fPointerGuard( pointerGuard )
+{
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

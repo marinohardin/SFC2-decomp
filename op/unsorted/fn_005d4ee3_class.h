@@ -8,6 +8,8 @@
 
 class fn_0045e63a_record;
 class fn_0046de28_object;
+class fn_005d5870_session;
+class fn_005d5870_listener;
 
 // HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
 class fn_005d4ee3_class
@@ -34,8 +36,13 @@ public:
 	int fn_005d5d03();
 	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
 	int fn_005d5a0f();
+	// HYPOTHESIS: stops the session and deletes it and its listener.
+	void fn_005d5870();
 
-	char field_004[0x1b0];
+	char field_004[0x1a8];
+	// HYPOTHESIS: the two objects 0x005d5870 deletes; their classes are not recovered.
+	fn_005d5870_session* field_1ac;
+	fn_005d5870_listener* field_1b0;
 };
 
 fn_005d4ee3_class *fn_005d5643();

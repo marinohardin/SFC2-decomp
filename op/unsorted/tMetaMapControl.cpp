@@ -902,7 +902,7 @@ std::vector<c_tScrollBar_FieldA8 *>::iterator std::vector<c_tScrollBar_FieldA8 *
 	return ( _F );
 }
 
-// 0x005e4638, next in address order, is tMetaMapNormalHex's implicit destructor: the
-// compiler generates it from the class (tMetaMapControl.h), so it is not written here.
-//
+// 0x005e4638, next in address order, is tMetaMapNormalHex's implicit destructor, which the
+// compiler emits in this unit: a claim by symbol, with no body (harness/SRC_LAYOUT.md).
+// FUNCTION: STARFLEETOP 0x005e4638 ??1tMetaMapNormalHex@@QAE@XZ
 //
