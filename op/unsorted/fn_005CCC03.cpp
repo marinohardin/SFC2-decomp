@@ -9,25 +9,25 @@
 #include "unsorted/fn_005cd4b1_tree.h"
 #include "unsorted/fn_005ccd56_class.h"
 
-namespace nSwitch { class tDataHandler; }
-class fn_005ccea0_object;
+#include "unsorted/fn_005ccd8e_elem.h"
+#include "unsorted/fn_005ccea0_vector.h"
 
-// MATCH-ONLY: defined in unsorted/fn_005CD000.cpp.
-template<> std::vector<fn_005ccea0_object*>::~vector();
+
+
 
 // HYPOTHESIS: a vector of 16-byte elements and its resize(), laid out as VC6's std::vector; the
 // element and the owner are not recovered. 0x005ccf59 is its insert and 0x005cd17c its erase.
 struct fn_005cde02_elem;
 void fn_005cdcdc( fn_005cde02_elem* _P, const fn_005cde02_elem& _V );
 
-struct fn_005ccd8e_elem
-{
-	// HYPOTHESIS: the element's destructor and assignment operator.
-	void fn_005cce00();
-	fn_005ccd8e_elem& fn_005cde70( const fn_005ccd8e_elem& _X );
 
-	char	m_00[16];
-};
+
+
+
+
+
+
+
 
 class fn_005ccd8e_vector
 {
@@ -80,17 +80,17 @@ void fn_emit_tDataHandler_vector( std::vector<nSwitch::tDataHandler*>* v )
 }
 #pragma inline_depth()
 
-// HYPOTHESIS: the table names this destructor for a vector of nSwitch::tDataHandler*, but it walks
-// 16-byte elements and destroys each with 0x005cce00.
-// FUNCTION: STARFLEETOP 0x005ccd5b
-template<> std::vector<nSwitch::tDataHandler*>::~vector()
-{
-	fn_005ccd8e_elem* l = (fn_005ccd8e_elem*)_Last;
-	for( fn_005ccd8e_elem* p = (fn_005ccd8e_elem*)_First; p != l; p++ )
-		p->fn_005cce00();
-	operator delete( _First );
-	_First = 0, _Last = 0, _End = 0;
-}
+// The destructor of 0x005ccd5b is in unsorted/fn_005ccd8e_elem.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ccd8e
 void fn_005ccd8e_vector::fn_005ccd8e(unsigned int count, const fn_005ccd8e_elem& value)

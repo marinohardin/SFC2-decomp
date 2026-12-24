@@ -109,9 +109,10 @@ template<> std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::
 #include "unsorted/nChat__tChannelSeed.h"
 
 // HYPOTHESIS: the 20-byte elements are destroyed as nChat::tChannelSeed.
-// MATCH-ONLY: the library's vector destructor written out; with inline expansion off, the
+// MATCH-ONLY: the library's vector destructor written out; with automatic inlining off, the
 // elements' destructor is called, as the original calls it.
-#pragma inline_depth(0)
+#pragma auto_inline(off)
+#pragma inline_depth(1)
 // FUNCTION: STARFLEETOP 0x0060a9b2
 fn_0060abb1_vector::~fn_0060abb1_vector()
 {
@@ -124,6 +125,7 @@ fn_0060abb1_vector::~fn_0060abb1_vector()
 	m_first = 0, m_last = 0, m_end = 0;
 }
 #pragma inline_depth()
+#pragma auto_inline()
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a9e5_owner

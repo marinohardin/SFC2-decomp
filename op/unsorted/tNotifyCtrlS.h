@@ -11,10 +11,7 @@
 #include "Common/Thread/Optex.h"
 #include "Switch/Switch.h"
 
-namespace nSwitch { class tDataHandler; }
-
-// MATCH-ONLY: defined in unsorted/fn_005CCC03.cpp.
-template<> std::vector<nSwitch::tDataHandler*>::~vector();
+#include "unsorted/fn_005ccd8e_elem.h"
 
 class tNotifyCtrlS
 {
