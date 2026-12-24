@@ -3,36 +3,120 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
+#include <sstream>
+#include <string>
+
+#include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tGameState.h"
+#include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004d2797_owner.h"
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_00487f9d_owner.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tStoresState.h"
+#include "unsorted/tSupplyDockShipInfo.h"
 
 // HYPOTHESIS: a free function; nothing recovered here shows that it takes the state.
 void fn_0048575c();
 
+long fn_004d33a8( long arg1, long arg2 );
+char fn_0046a713();
+
+void fn_005d80e0( void * );
+// MATCH-ONLY: the callee takes the object in ecx and nothing on the stack, as tFx_Base calls it.
+typedef void (*fn_005d80e0_NoArg)();
+
+// Defined in unsorted/fn_00485000.cpp.
+template<> void tSingleAccessWrapper<std::map<std::string, double> >::Delete();
+template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
+
+// MATCH-ONLY: tSingleAccessWrapper with its inline destructor under a name of this unit's own.
+// 0x00484d16 expands the destructor and stores the unwind state before each ~tOptex, which the
+// out-of-line copies (0x0048586d, 0x004858c4 in unsorted/fn_00485000.cpp) do not; the SDK's
+// template would make this unit emit second, differing copies of those two.
+template<class tPtrType> class fn_00484d16_wrapper
+{
+public:
+	~fn_00484d16_wrapper()
+	{
+		((tSingleAccessWrapper<tPtrType> *)this)->Delete();
+	}
+
+	tPtrType *fpPointer;
+	tOptex fPointerOptex;
+};
+
+// HYPOTHESIS: control names in writable data: "SpacedockRadio", "Reset", one whose text is not
+// recovered, and "Spacedock_Total_Cost".
+extern char g_0084bb04[];
+extern char g_0084bafc[];
+extern char g_0084baf4[];
+extern char g_0084badc[];
+// HYPOTHESIS: a table handed to fn_004d31ed; its type is not known.
+extern char g_0084b5d8[];
+// HYPOTHESIS: a name pointer near g_00878970, handed to fn_004d3551 with the panel's name.
+extern const char *g_00878974;
+
 namespace tState_Namespace_SupplyDock
 {
 
-// HYPOTHESIS: derives from tGameState, as the other states do; only the slot and members
+// HYPOTHESIS: derives from tGameState, as the other states do; only the slots and members
 // recovered here are declared.
 class tState_SupplyDock : public tGameState
 {
 public:
 	virtual ~tState_SupplyDock();
+	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 
+	// HYPOTHESIS: members, called with this in ecx; what they return is not known.
+	void fn_00485137();
+	void fn_00485285();
+	void fn_004855da(long ship);
+	void fn_0048565e();
+	void fn_0048573d();
+
 	char pad_0c[0x10 - 0x0c];
-	// HYPOTHESIS: a heap block the state owns; its element type is not recovered.
-	char *m_10;
+	// HYPOTHESIS: the owned ships' pages; m_7c counts them and m_b4 is the index of the shown one.
+	tSupplyDockShipInfo **m_10;
+	fn_004d2636_object m_14;
+	long m_78;
+	long m_7c;
+	// tSingleAccessWrapper objects (see fn_00484d16_wrapper).
+	fn_00484d16_wrapper<std::map<std::string, double> > m_80;
+	fn_00484d16_wrapper<std::map<std::string, float> > m_98;
+	char pad_b0[0xb4 - 0xb0];
+	long m_b4;
+	bool m_b8;
 };
 
 // FUNCTION: STARFLEETOP 0x00484cfa
 // FUNCTION: STARFLEETOP 0x00484d16
 tState_SupplyDock::~tState_SupplyDock()
 {
-	// The members at +0x14 (destroyed by 0x004d2636), +0x80 and +0x98 (each runs 0x00485924 or
-	// 0x004858f3, then destroys a tOptex at its +4) are not declared yet, so this stays partial.
-	vfunction3();
+	((fn_005d80e0_NoArg)fn_005d80e0)();
+}
+
+// FUNCTION: STARFLEETOP 0x00484da0
+bool tState_SupplyDock::vfunction2()
+{
+	fn_0048565e();
+	((fn_004d2797_owner *)&m_14)->fn_004d2797(0x11000, g_0084bb04, 0);
+	((fn_004d2797_owner *)&m_14)->fn_004d2797(0x11001, g_0084bafc, 0);
+	((fn_004d2797_owner *)&m_14)->fn_004d2797(0x11002, g_0084baf4, 0);
+	((fn_004d27fa_owner *)&m_14)->fn_004d27fa(g_0084badc);
+	fn_004d31ed("MPSpacedock", 1, g_0084b5d8, 800, 600);
+	m_78 = 0;
+	fn_004d3564("MPSpacedock", "MetaSpacedockRadio", 0);
+	m_b4 = -1;
+	m_b8 = true;
+	fn_0048573d();
+	fn_004d33a8(0x11003, 0);
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00484e47
@@ -47,6 +131,72 @@ bool tState_SupplyDock::vfunction4()
 	tGameState::vfunction3();
 	fn_004d32c4("MPSpacedock");
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00484e77
+void tState_SupplyDock::vfunction3()
+{
+	c_0046aa10_message msg;
+	tStoresState stores;
+	int total = 0;
+	std::stringstream stream;
+
+	for (int i = 0; i < m_7c; i++)
+	{
+		total += gObject_0092deb4->vfunction36(gObject_0092deb4->vfunction19(i));
+		total += gObject_0092deb4->vfunction23(i);
+		total += m_10[i]->fn_00487cf8(&stores);
+	}
+	stream << total;
+	((fn_004d27fa_owner *)&m_14)->fn_004d288f(g_0084badc)->fn_004d2573(stream.str());
+
+	if (m_b8)
+	{
+		m_b8 = false;
+		fn_00485285();
+	}
+
+	while (fn_0046aa10(&msg))
+	{
+		if (msg.id > 8)
+		{
+			switch (msg.id)
+			{
+			case 0x10000:
+			case 0x10004:
+				fn_0046a713();
+				return;
+			case 0x10002:
+				break;
+			case 0x11000:
+				if (m_7c != 0 && m_10[m_b4] != 0)
+					m_78 = m_10[m_b4]->fn_00487de4(fn_004d3551((long)"MPSpacedock", (long)g_00878974) - 1);
+				break;
+			case 0x11001:
+				if (m_7c != 0 && m_10[m_b4] != 0)
+					m_10[m_b4]->fn_00487cb9();
+				break;
+			case 0x1100a:
+			case 0x1100b:
+			case 0x1100c:
+				fn_004855da(msg.id - 0x1100a);
+				break;
+			case 0x11004:
+			case 0x11005:
+			case 0x11006:
+				fn_004855da(msg.id - 0x11004);
+				break;
+			default:
+				if (m_7c != 0 && m_10[m_b4] != 0)
+					((fn_00487f9d_owner *)m_10[m_b4])->fn_00487f9d((int)&msg);
+				break;
+			case 0x11002:
+				fn_00485137();
+				fn_0046a713();
+				break;
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00485658

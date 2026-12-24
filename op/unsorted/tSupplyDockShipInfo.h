@@ -27,6 +27,8 @@ public:
 	virtual void vfunction1( void *a, bool b );
 	void fn_00487cb9();
 	long fn_00487cd1();
+	// HYPOTHESIS: 0x00484e77 passes a stores state and adds the result to the total cost.
+	long fn_00487cf8( tStoresState *stores );
 	long fn_00487d25( long panel );
 	void fn_00487d9b( unsigned char arg1 );
 	long fn_00487ddd();

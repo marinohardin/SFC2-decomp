@@ -41,11 +41,11 @@ public:
 	virtual void vfunction16();
 	virtual void vfunction17();
 	virtual void vfunction18();
-	virtual void vfunction19();
+	virtual int vfunction19(int index); // HYPOTHESIS: 0x00484e77 passes an owned ship's index and hands the result to slot 36.
 	virtual void vfunction20();
 	virtual void vfunction21();
 	virtual void vfunction22();
-	virtual void vfunction23();
+	virtual int vfunction23(int index); // HYPOTHESIS: 0x00484e77 passes an owned ship's index and adds the result to a total cost.
 	virtual void vfunction24();
 	virtual void vfunction25();
 	virtual void vfunction26();
@@ -60,7 +60,7 @@ public:
 	virtual int vfunction33();
 	virtual void vfunction34();
 	virtual void vfunction35();
-	virtual void vfunction36();
+	virtual int vfunction36(int a); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
 	virtual void vfunction38();
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
