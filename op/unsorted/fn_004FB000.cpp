@@ -74,6 +74,23 @@ void tHypermass<20>::fn_004fa6ec()
 	g_009461b8 = 1;
 }
 
+// The N = 24 instance of 0x004fa526 (row stride 24 cells).
+// FUNCTION: STARFLEETOP 0x004fb2e3
+template<>
+tPoint3 tHypermass<24>::fn_004fa526(unsigned int param_2, unsigned int param_3)
+{
+	int n = field_04;
+	tPoint3 p;
+	p.x = ((int) param_3 - n * 0.5f) * field_10;
+	p.y = ((int) param_2 - n * 0.5f) * field_10;
+	if (param_2 >= n)
+		param_2 -= n;
+	if (param_3 >= n)
+		param_3 -= n;
+	p.z = -field_1c[param_2 * 24 + param_3][3] - 2.0f;
+	return p;
+}
+
 // The N = 24 instance of 0x004fa662.
 // FUNCTION: STARFLEETOP 0x004fb41f
 template<>
@@ -92,6 +109,23 @@ tPoint3 tHypermass<24>::fn_004fa662(float param_2, char param_3)
 		return tPoint3(g_00946158.x * param_2, g_00946158.y * param_2, g_00946158.z * param_2);
 	else
 		return tPoint3(param_2, param_2, param_2);
+}
+
+// The N = 28 instance of 0x004fa526 (row stride 28 cells).
+// FUNCTION: STARFLEETOP 0x004fb779
+template<>
+tPoint3 tHypermass<28>::fn_004fa526(unsigned int param_2, unsigned int param_3)
+{
+	int n = field_04;
+	tPoint3 p;
+	p.x = ((int) param_3 - n * 0.5f) * field_10;
+	p.y = ((int) param_2 - n * 0.5f) * field_10;
+	if (param_2 >= n)
+		param_2 -= n;
+	if (param_3 >= n)
+		param_3 -= n;
+	p.z = -field_1c[param_2 * 28 + param_3][3] - 2.0f;
+	return p;
 }
 
 // The N = 28 instance of 0x004fa662.

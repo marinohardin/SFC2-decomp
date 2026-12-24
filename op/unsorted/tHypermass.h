@@ -38,6 +38,9 @@ public:
 template<> void tHypermass< 12 >::fn_004fa6ec();
 template<> void tHypermass< 16 >::fn_004fa6ec();
 template<> void tHypermass< 20 >::fn_004fa6ec();
+// Defined in unsorted/fn_004FB000.cpp; the draw routines in unsorted/fn_004F9000.cpp call them.
+template<> tPoint3 tHypermass< 24 >::fn_004fa526(unsigned int, unsigned int);
+template<> tPoint3 tHypermass< 28 >::fn_004fa526(unsigned int, unsigned int);
 
 typedef char tHypermass_12_size_is_0x91c[ sizeof( tHypermass< 12 > ) == 0x91c ? 1 : -1 ];
 typedef char tHypermass_16_size_is_0x101c[ sizeof( tHypermass< 16 > ) == 0x101c ? 1 : -1 ];
