@@ -47,3 +47,28 @@ void tInitialize::vfunction5()
 	agent.fn_005cc09f( fpMyRelay->vfunction8( 8 ) );
 	field_44->fn_005b76c9();
 }
+
+#include <vector>
+#include "unsorted/tMetaMapHex.h"
+
+// The library's insert (0x0054afd5) and range erase (0x0054af72) for the vector of map hexes,
+// whose elements are 0xd0 bytes; the resize below calls them.
+template<> void std::vector<tMetaMapHex>::insert( iterator _P, size_type _M, const tMetaMapHex& _X );
+template<> tMetaMapHex* std::vector<tMetaMapHex>::erase( tMetaMapHex* _F, tMetaMapHex* _L );
+
+// The library's vector::resize for the same vector.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005ade53
+template<> void std::vector<tMetaMapHex>::resize( size_type _N, const tMetaMapHex& _X )
+{
+	if (size() < _N)
+		insert( end(), _N - size(), _X );
+	else if (_N < size())
+		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the resize above out of line.
+void fn_005ade53_use( std::vector<tMetaMapHex> * hexes, const tMetaMapHex& value )
+{
+	hexes->resize( 0, value );
+}
