@@ -1,7 +1,7 @@
 #include "Common/Exceptions/Validate.h"
 class tValueBase;	class fn_004d288f_object;
-// The classes are in unsorted/tSupplyDockItem.h; empty lines keep the line numbers.
-#include "unsorted/tSupplyDockItem.h"
+#include "unsorted/fn_00460e13_class.h"
+#include "unsorted/tSupplyDockItem.h"	// the classes; empty lines keep the line numbers
 
 
 
@@ -1140,7 +1140,7 @@ tSupplyDockShipInfo::tSupplyDockShipInfo( long arg1, long arg2, long arg3, long 
 
 	m178 = arg8;
 
-	stream.str( "" );
+	( (fn_00460e13_class*)stream.rdbuf() )->str( "" );	// MATCH-ONLY: the one symbol of the buffer's str (0x00460e13)
 	stream << arg9;
 	m08.fn_004d288f( g_0084bc00[index + 1] )->fn_004d2573( stream.str() );
 
