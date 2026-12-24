@@ -59,6 +59,7 @@ tTransactionUpdateStoresRequest::tTransactionUpdateStoresRequest( tSmartPtr<nSwi
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055ad0e
 // FUNCTION: STARFLEETOP 0x0055af53
 tTransactionUpdateStoresRequest::~tTransactionUpdateStoresRequest()
 {
