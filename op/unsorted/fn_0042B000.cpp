@@ -203,6 +203,78 @@ void tObject_0042ade3::fn_0042ba7f( void *node )
 	}
 }
 
+#include "unsorted/tServCharacter.h"
+
+// The element's construction is claimed at 0x0042c91b.
+namespace std
+{
+template<> void _Construct( tServCharacter::tShipCache* _P, const tServCharacter::tShipCache& _V );
+}
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end).
+struct fn_0042baff_vector
+{
+	char m00;
+	tServCharacter::tShipCache *_First;
+	tServCharacter::tShipCache *_Last;
+	tServCharacter::tShipCache *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(tServCharacter::tShipCache *_F, tServCharacter::tShipCache *_L)
+		{for (; _F != _L; ++_F)
+			_F->~tShipCache(); }
+	tServCharacter::tShipCache *_Ucopy(const tServCharacter::tShipCache *_F, const tServCharacter::tShipCache *_L,
+		tServCharacter::tShipCache *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			std::_Construct(_P, *_F);
+		return (_P); }
+	void _Ufill(tServCharacter::tShipCache *_F, unsigned int _N, const tServCharacter::tShipCache &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			std::_Construct(_F, _X); }
+	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
+	tServCharacter::tShipCache *_Allocate(int _N, tServCharacter::tShipCache *)
+		{if (_N < 0)
+			_N = 0;
+		return ((tServCharacter::tShipCache *)operator new((unsigned int)_N * sizeof (tServCharacter::tShipCache))); }
+	void _Fill(tServCharacter::tShipCache *_F, tServCharacter::tShipCache *_L, const tServCharacter::tShipCache &_X)
+		{for (; _F != _L; ++_F)
+			_F->operator=(_X); }
+	tServCharacter::tShipCache *_Copy_backward(tServCharacter::tShipCache *_F, tServCharacter::tShipCache *_L,
+		tServCharacter::tShipCache *_X)
+		{while (_F != _L)
+			(--_X)->operator=(*--_L);
+		return (_X); }
+	void fn_0042baff(tServCharacter::tShipCache *_P, unsigned int _M, const tServCharacter::tShipCache &_X);
+};
+
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X).
+// FUNCTION: STARFLEETOP 0x0042baff
+void fn_0042baff_vector::fn_0042baff(tServCharacter::tShipCache *_P, unsigned int _M, const tServCharacter::tShipCache &_X)
+{
+	if ((unsigned int)(_End - _Last) < _M)
+		{unsigned int _N = size() + (_M < size() ? size() : _M);
+		tServCharacter::tShipCache *_S = _Allocate(_N, (tServCharacter::tShipCache *)0);
+		tServCharacter::tShipCache *_Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		operator delete(_First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S; }
+	else if ((unsigned int)(_Last - _P) < _M)
+		{_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		_Fill(_P, _Last, _X);
+		_Last += _M; }
+	else if (0 < _M)
+		{_Ucopy(_Last - _M, _Last, _Last);
+		_Copy_backward(_P, _Last - _M, _Last);
+		_Fill(_P, _P + _M, _X);
+		_Last += _M; }
+}
+
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
 // keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
 // std::map, so it is written as its own class. The callees are the tree's other members,

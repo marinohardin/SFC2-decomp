@@ -5,6 +5,74 @@
 
 extern "C" int atexit(void (*func)(void));
 
+#include "unsorted/tMetaMapDesc.h"
+#include "unsorted/fn_0054cec5_owner.h"
+
+// The element's construction is claimed below, at 0x00572992.
+void fn_00572992(tMetaMapDesc* _P, const tMetaMapDesc& _V);
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end).
+struct fn_005720aa_vector
+{
+	char m00;
+	tMetaMapDesc *_First;
+	tMetaMapDesc *_Last;
+	tMetaMapDesc *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(tMetaMapDesc *_F, tMetaMapDesc *_L)
+		{for (; _F != _L; ++_F)
+			_F->~tMetaMapDesc(); }
+	tMetaMapDesc *_Ucopy(const tMetaMapDesc *_F, const tMetaMapDesc *_L, tMetaMapDesc *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			fn_00572992(_P, *_F);
+		return (_P); }
+	void _Ufill(tMetaMapDesc *_F, unsigned int _N, const tMetaMapDesc &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			fn_00572992(_F, _X); }
+	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
+	tMetaMapDesc *_Allocate(int _N, tMetaMapDesc *)
+		{if (_N < 0)
+			_N = 0;
+		return ((tMetaMapDesc *)operator new((unsigned int)_N * sizeof (tMetaMapDesc))); }
+	void _Fill(tMetaMapDesc *_F, tMetaMapDesc *_L, const tMetaMapDesc &_X)
+		{for (; _F != _L; ++_F)
+			((fn_0054cec5_owner*)_F)->fn_0054cec5(*(const fn_0054cec5_owner*)&_X); }
+	tMetaMapDesc *_Copy_backward(tMetaMapDesc *_F, tMetaMapDesc *_L, tMetaMapDesc *_X)
+		{while (_F != _L)
+			((fn_0054cec5_owner*)(--_X))->fn_0054cec5(*(const fn_0054cec5_owner*)&*--_L);
+		return (_X); }
+	void fn_005720aa(tMetaMapDesc *_P, unsigned int _M, const tMetaMapDesc &_X);
+};
+
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X). The caller 0x00571aab leaves the vector in ecx.
+// FUNCTION: STARFLEETOP 0x005720aa
+void fn_005720aa_vector::fn_005720aa(tMetaMapDesc *_P, unsigned int _M, const tMetaMapDesc &_X)
+{
+	if ((unsigned int)(_End - _Last) < _M)
+		{unsigned int _N = size() + (_M < size() ? size() : _M);
+		tMetaMapDesc *_S = _Allocate(_N, (tMetaMapDesc *)0);
+		tMetaMapDesc *_Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		operator delete(_First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S; }
+	else if ((unsigned int)(_Last - _P) < _M)
+		{_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		_Fill(_P, _Last, _X);
+		_Last += _M; }
+	else if (0 < _M)
+		{_Ucopy(_Last - _M, _Last, _Last);
+		_Copy_backward(_P, _Last - _M, _Last);
+		_Fill(_P, _P + _M, _X);
+		_Last += _M; }
+}
+
 // HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005728e6 copies the value.
 struct fn_005727a2_key
 {

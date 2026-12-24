@@ -201,7 +201,7 @@ void fn_0057013d_owner::fn_00570618(const nDatabase::tQuery<tPoliticalTensionMat
 class fn_00541f81_owner { public: void fn_00541f81(const fn_00541f81_owner& other); };
 class fn_005560f7_owner { public: void fn_005560f7(const fn_005560f7_owner& other); };
 class fn_0054e4dc_owner { public: void fn_0054e4dc(const fn_0054e4dc_owner& other); };
-class fn_0054cec5_owner { public: fn_0054cec5_owner& fn_0054cec5(const fn_0054cec5_owner& other); };
+#include "unsorted/fn_0054cec5_owner.h"
 
 // HYPOTHESIS: stands in for the member templates of tDatabase that these functions instantiate, as
 // in unsorted/fn_00571000.cpp.

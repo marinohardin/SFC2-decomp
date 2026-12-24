@@ -390,3 +390,65 @@ void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
 fn_0052a343_elem::~fn_0052a343_elem() throw()
 {
 }
+
+#include "unsorted/fn_0052afe4_Object.h"
+
+// HYPOTHESIS: the element of the vector below; 0x2c bytes, with a virtual destructor, assigned by
+// 0x0052afe4 and copy-constructed by 0x0052af73. Its name is not known.
+struct fn_0052ad9b_elem
+{
+	virtual ~fn_0052ad9b_elem();
+	// MATCH-ONLY: the assignment, called as the claim of its body declares it.
+	fn_0052ad9b_elem& operator=( const fn_0052ad9b_elem& other )
+	{
+		((fn_0052afe4_Object*)this)->operator=( *(const fn_0052afe4_Object*)&other );
+		return *this;
+	}
+	char pad04[0x28];
+};
+
+void fn_0052af73( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V );
+
+namespace std
+{
+template<> inline void _Construct( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V )
+{
+	fn_0052af73( _P, _V );
+}
+}
+
+// HYPOTHESIS: the STL vector's assignment for that element, written out as a specialization.
+// FUNCTION: STARFLEETOP 0x0052ad9b
+template<> std::vector< fn_0052ad9b_elem >& std::vector< fn_0052ad9b_elem >::operator=( const std::vector< fn_0052ad9b_elem >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0052ad9b_use( std::vector< fn_0052ad9b_elem >& v, const std::vector< fn_0052ad9b_elem >& other )
+{
+	v = other;
+}

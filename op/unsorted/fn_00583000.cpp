@@ -20,6 +20,84 @@ int fn_00583281_owner::fn_00583281(int a1)
 	return fn_005835f2(m_8, 1, a1);
 }
 
+#include <new>
+#include "unsorted/tMissionProfile.h"
+
+// The element's construction is claimed below, at 0x005838b1.
+void fn_005838b1(tMissionProfile::tMissionInfo* _P, const tMissionProfile::tMissionInfo& _V);
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end).
+struct fn_005835f2_vector
+{
+	char m00;
+	tMissionProfile::tMissionInfo *_First;
+	tMissionProfile::tMissionInfo *_Last;
+	tMissionProfile::tMissionInfo *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(tMissionProfile::tMissionInfo *_F, tMissionProfile::tMissionInfo *_L)
+		{for (; _F != _L; ++_F)
+			_F->~tMissionInfo(); }
+	tMissionProfile::tMissionInfo *_Ucopy(const tMissionProfile::tMissionInfo *_F,
+		const tMissionProfile::tMissionInfo *_L, tMissionProfile::tMissionInfo *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			fn_005838b1(_P, *_F);
+		return (_P); }
+	void _Ufill(tMissionProfile::tMissionInfo *_F, unsigned int _N, const tMissionProfile::tMissionInfo &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			fn_005838b1(_F, _X); }
+	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
+	tMissionProfile::tMissionInfo *_Allocate(int _N, tMissionProfile::tMissionInfo *)
+		{if (_N < 0)
+			_N = 0;
+		return ((tMissionProfile::tMissionInfo *)operator new((unsigned int)_N * sizeof (tMissionProfile::tMissionInfo))); }
+	void _Fill(tMissionProfile::tMissionInfo *_F, tMissionProfile::tMissionInfo *_L,
+		const tMissionProfile::tMissionInfo &_X)
+		{for (; _F != _L; ++_F)
+			_F->operator=(_X); }
+	tMissionProfile::tMissionInfo *_Copy_backward(tMissionProfile::tMissionInfo *_F,
+		tMissionProfile::tMissionInfo *_L, tMissionProfile::tMissionInfo *_X)
+		{while (_F != _L)
+			(--_X)->operator=(*--_L);
+		return (_X); }
+};
+
+// MATCH-ONLY: the class above declares this member as returning int for the tail call in
+// 0x00583281; the original body sets no result.
+#pragma warning(disable : 4716)
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X).
+// FUNCTION: STARFLEETOP 0x005835f2
+int fn_00583281_owner::fn_005835f2(int a1, int a2, int a3)
+{
+	fn_005835f2_vector *v = (fn_005835f2_vector*)this;
+	tMissionProfile::tMissionInfo *_P = (tMissionProfile::tMissionInfo*)a1;
+	unsigned int _M = a2;
+	const tMissionProfile::tMissionInfo &_X = *(const tMissionProfile::tMissionInfo*)a3;
+
+	if ((unsigned int)(v->_End - v->_Last) < _M)
+		{unsigned int _N = v->size() + (_M < v->size() ? v->size() : _M);
+		tMissionProfile::tMissionInfo *_S = v->_Allocate(_N, (tMissionProfile::tMissionInfo *)0);
+		tMissionProfile::tMissionInfo *_Q = v->_Ucopy(v->_First, _P, _S);
+		v->_Ufill(_Q, _M, _X);
+		v->_Ucopy(_P, v->_Last, _Q + _M);
+		v->_Destroy(v->_First, v->_Last);
+		operator delete(v->_First);
+		v->_End = _S + _N;
+		v->_Last = _S + v->size() + _M;
+		v->_First = _S; }
+	else if ((unsigned int)(v->_Last - _P) < _M)
+		{v->_Ucopy(_P, v->_Last, _P + _M);
+		v->_Ufill(v->_Last, _M - (v->_Last - _P), _X);
+		v->_Fill(_P, v->_Last, _X);
+		v->_Last += _M; }
+	else if (0 < _M)
+		{v->_Ucopy(v->_Last - _M, v->_Last, v->_Last);
+		v->_Copy_backward(_P, v->_Last - _M, v->_Last);
+		v->_Fill(_P, _P + _M, _X);
+		v->_Last += _M; }
+}
+
 #include "Common/Thread/SingleAccessWrapper.h"
 
 class tObject_005391b0;

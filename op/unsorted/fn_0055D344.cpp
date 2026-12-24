@@ -19,6 +19,68 @@ public:
 	int	m_8;
 };
 
+// HYPOTHESIS: the element of the vectors below; 0x2c bytes, with a virtual destructor, assigned by
+// 0x0055d656 and copy-constructed by 0x0055d609. Its name is not known.
+struct fn_0055d86e_elem
+{
+	virtual ~fn_0055d86e_elem();
+	void fn_0055d656(const fn_0055d86e_elem&);
+	// MATCH-ONLY: the library's copy assigns through this.
+	fn_0055d86e_elem& operator=(const fn_0055d86e_elem& other)
+	{
+		fn_0055d656(other);
+		return *this;
+	}
+	char pad04[0x28];
+};
+
+// HYPOTHESIS: the channel's copy construction 0x0055d609, declared on that stand-in element.
+void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
+
+namespace std
+{
+template<> inline void _Construct( fn_0055d86e_elem* _P, const fn_0055d86e_elem& _V )
+{
+	fn_0055d609( _P, _V );
+}
+}
+
+// HYPOTHESIS: the STL vector's assignment for that element, written out as a specialization.
+// FUNCTION: STARFLEETOP 0x0055d344
+template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::operator=( const std::vector< fn_0055d86e_elem >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0055d344_use( std::vector< fn_0055d86e_elem >& v, const std::vector< fn_0055d86e_elem >& other )
+{
+	v = other;
+}
+
 // The vector members the stream operator uses are only declared, so that they are called.
 template<> std::vector< tChatChannel >::iterator std::vector< tChatChannel >::erase( iterator _F, iterator _L );
 template<> void std::vector< tChatChannel >::reserve( size_type _N );
@@ -49,10 +111,6 @@ template<> tInput& operator>>( tInput& input, std::vector< tChatChannel >& value
 }
 
 };
-
-// HYPOTHESIS: the channel's copy construction 0x0055d609, declared on the stand-in element below.
-struct fn_0055d86e_elem;
-void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
 
 namespace std
 {
@@ -89,15 +147,6 @@ int fn_0055d806_owner::fn_0055d806(int a1)
 {
 	return fn_0055d86e(m_8, 1, a1);
 }
-
-// HYPOTHESIS: the element of the vector below; 0x2c bytes, with a virtual destructor, assigned by
-// 0x0055d656 and copy-constructed by 0x0055d609. Its name is not known.
-struct fn_0055d86e_elem
-{
-	virtual ~fn_0055d86e_elem();
-	void fn_0055d656(const fn_0055d86e_elem&);
-	char pad04[0x28];
-};
 
 void fn_0055d609(fn_0055d86e_elem*, const fn_0055d86e_elem&);
 
