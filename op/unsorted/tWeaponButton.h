@@ -21,7 +21,7 @@ public:
 	virtual void vfunction62( char state );
 	virtual void vfunction63( int n );
 
-	char	field_1fc[0x200 - 0x1fc];
+	int		field_1fc;	// the value 0x004d5f91 is given; 3 to 0x2f pick an arc image
 	c_tScrollBar_FieldA8 *field_200;	// an image 0x004d59df draws
 	// HYPOTHESIS: the type; 0x004d5cc7 reads a width, a height and an origin from it.
 	c_tObjBase_Field4C *field_204;

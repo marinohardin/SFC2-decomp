@@ -113,6 +113,26 @@ void tA3WeaponButton::vfunction8( const tRect *area )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004d62c3
+void tA3WeaponButton::vfunction49( bool a )
+{
+	field_17c = a;
+	if (a)
+		tControl::vfunction18();
+	else
+		vfunction50();
+	fn_0045f4c2();
+	if (field_1fc)
+		field_1fc->vfunction49( a );
+	if (field_200 && field_234 > -1)
+		field_200->vfunction49( a );
+	for (int i = 0; i < 10; i++)
+	{
+		if (field_204[i])
+			field_204[i]->vfunction49( a );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004d6341
 void tA3WeaponButton::vfunction1( long param_1 )
 {
@@ -237,6 +257,22 @@ void tA3WeaponButton::vfunction51( tIndividualShipSystem *system )
 		fn_0045f4c2();
 	}
 	vfunction1(3);
+}
+
+// FUNCTION: STARFLEETOP 0x004d67f3
+void tA3WeaponButton::vfunction63( int n )
+{
+	field_234 = n;
+	if (field_200)
+	{
+		if (n == -1)
+			field_200->vfunction49( true );
+		else
+		{
+			field_200->vfunction49( field_17c );
+			field_200->vfunction51( n );
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004d683d

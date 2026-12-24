@@ -16,6 +16,8 @@ public:
 	tRepairBtn() { field_184 = 3; }	// stored after the vftables
 	// 0x004d69e1 (slot 47): calls tVarImageBtn's slot 47 (0x004d4de4) with the argument.
 	virtual void vfunction48( int arg );
+	// 0x004d69ed: the override of tControl's slot 42.
+	virtual void vfunction43( tPoint pt );
 };
 
 typedef char tRepairBtn_size_is_0x188[ sizeof( tRepairBtn ) == 0x188 ? 1 : -1 ];

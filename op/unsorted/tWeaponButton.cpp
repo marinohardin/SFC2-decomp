@@ -7,6 +7,7 @@
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/tUIStage.h"
+#include "unsorted/fn_004D3143.h"
 
 extern tUIStage g_0092e4a0;
 extern int g_008558c4;	// HYPOTHESIS: the id of the first image of the "SELECT_BORDER" control
@@ -177,6 +178,36 @@ void tWeaponButton::vfunction1( long param_1 )
 		vfunction59( max );
 		vfunction63( stat->m18.m34 );
 		vfunction54( level );
+		fn_0045f4c2();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004d5f3f
+void tWeaponButton::vfunction62( char state )
+{
+	if ((char)field_18c != state && !field_17c)
+	{
+		tVarButtonGroup *group = dynamic_cast<tVarButtonGroup *>( (tObjBase *)field_0C );
+		if (group)
+			((tControl *)group)->vfunction42();
+		fn_0045f4c2();
+	}
+	field_18c = state;
+}
+
+// FUNCTION: STARFLEETOP 0x004d5f91
+void tWeaponButton::vfunction63( int n )
+{
+	if (n != field_1fc)
+	{
+		field_1fc = n;
+		if (field_1fc >= 3 && field_1fc < 0x30)
+		{
+			field_200 = g_00c69100.fn_00677380(
+				g_00c69100.fn_00677060( (int)g_0092e4a0.fn_004d4687( (long)"A3_WEAPONARC" ) )->field_128[field_1fc] );
+		}
+		else
+			field_200 = 0;
 		fn_0045f4c2();
 	}
 }
