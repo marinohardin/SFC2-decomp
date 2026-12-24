@@ -89,3 +89,13 @@ int fn_006054e8()
 
     return g_0087b258;
 }
+
+#include "Source/MetaClient/MetaClientHelpList/AsyncClientHelpListProcedures/nAsyncClientHelpListProcedures__tGetEmpireInfo.h"
+
+// FUNCTION: STARFLEETOP 0x00605508
+void tMetaClientHelpListPanel::fn_00605508( nSwitch::tAsyncProcedure** result )
+{
+    tOptex::tGuard guard( &field_b8 );
+
+    *result = new nAsyncClientHelpListProcedures::tGetEmpireInfo( this );
+}

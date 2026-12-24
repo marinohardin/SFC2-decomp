@@ -4,15 +4,20 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tServerChallengeRequest.h"
+#include "unsorted/nSwitch__tResponse.h"
+#include <string>
 
-// HYPOTHESIS: only the destructor is declared; the rest of the class is not recovered.
-class nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse
+// HYPOTHESIS: only the string at +0x10 is recovered. The destructor is implicit: the original's
+// stores no vtable pointer.
+class nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeResponse : public nSwitch::tResponse
 {
 public:
-	virtual ~tServerChallengeResponse();
+	std::string field_10;
 	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 	tServerChallengeResponse* scalar_deleting_destructor( unsigned char flags );
 };
+
+// FUNCTION: STARFLEETOP 0x005cf6d4 ??1tServerChallengeResponse@tServerChallengeRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005cf70b
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so

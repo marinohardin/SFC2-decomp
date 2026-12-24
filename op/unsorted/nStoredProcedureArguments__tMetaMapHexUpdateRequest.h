@@ -18,6 +18,9 @@
 #include "Common/SmartPtr.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+// The destructor is specialized in unsorted/fn_0054D244.cpp.
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
+
 namespace nStoredProcedureArguments
 {
 

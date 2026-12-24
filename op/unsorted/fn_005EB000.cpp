@@ -57,6 +57,13 @@ public:
 			--_L;
 			((fn_005e1cfb_owner *)_X)->fn_005e1cfb((int)_L); }
 		return (_X); }
+	// HYPOTHESIS: the library's copy, inlined; 0x005e1cfb assigns the element.
+	fn_005eb4a0_elem *_Copy(fn_005eb4a0_elem *_F, fn_005eb4a0_elem *_L,
+		fn_005eb4a0_elem *_X)
+		{for (; _F != _L; ++_X, ++_F)
+			((fn_005e1cfb_owner *)_X)->fn_005e1cfb((int)_F);
+		return (_X); }
+	fn_005eb4a0_elem *fn_005eb449(fn_005eb4a0_elem *_F, fn_005eb4a0_elem *_L);
 	// HYPOTHESIS: insert(_P, _M, _X); declared int for 0x005eb438's return.
 	int fn_005eb4a0(fn_005eb4a0_elem *_P, unsigned int _M, int a3);
 
@@ -70,6 +77,16 @@ public:
 int fn_005eb438_owner::fn_005eb438(int a1)
 {
 	return fn_005eb4a0(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the STL vector's erase(_F, _L).
+// FUNCTION: STARFLEETOP 0x005eb449
+fn_005eb4a0_elem *fn_005eb438_owner::fn_005eb449(fn_005eb4a0_elem *_F, fn_005eb4a0_elem *_L)
+{
+	fn_005eb4a0_elem *_S = _Copy(_L, m_8, _F);
+	_Destroy(_S, m_8);
+	m_8 = _S;
+	return (_F);
 }
 
 // MATCH-ONLY: the original sets no return value, and 0x005eb438 returns this call's result.

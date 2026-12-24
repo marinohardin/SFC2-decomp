@@ -1,0 +1,55 @@
+#ifndef fn_005ee1f6_owner_h
+#define fn_005ee1f6_owner_h 1
+
+#include <string>
+#include "Common/Thread/Optex.h"
+
+// HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
+// to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.
+// Only the offsets they use are laid out; member names and types are not recovered. That the
+// members from 0x005ee872 on belong to it rests on the optex and the offsets fitting.
+class fn_005ee1f6_owner
+{
+public:
+	bool fn_005ee15c( void* argument );
+	bool fn_005ee1a9( void* argument );
+	// HYPOTHESIS: the argument's type is not identified; only its sub-object at +0x18 is used.
+	void fn_005ee800( void* argument, bool flag );
+	void fn_005ee894();
+	void fn_005ef111( int state );
+	unsigned char fn_005ee1f6();
+	std::string fn_005ee218();
+	unsigned char fn_005ee289();
+	long fn_005ee2ab();
+	unsigned char* fn_005ee30a();
+	void fn_005ee757();
+	void fn_005ee7b7();
+	unsigned char fn_005ee872();
+	void fn_005eeca9( unsigned char value );
+	unsigned char fn_005eecb6();
+	void fn_005eed93();
+	void fn_005eeda7();
+	void fn_005eee39( long value );
+	void fn_005eeee1( long value );
+	void fn_005eef89();
+	void fn_005ef01b();
+
+	unsigned char	f_00[ 0x04 ];
+	unsigned char	f_04;
+	unsigned char	f_05;
+	unsigned char	f_06[ 0x44 - 0x06 ];
+	unsigned char	f_44;
+	unsigned char	f_45[ 0x78 - 0x45 ];
+	unsigned char	f_78[ 0x8c - 0x78 ];
+	std::string		f_8c;
+	unsigned char	f_9c[ 0xb4 - 0x9c ];
+	unsigned char	f_b4[ 0x14c - 0xb4 ];
+	std::string		f_14c;
+	std::string		f_15c;
+	std::string		f_16c;
+	unsigned char	f_17c[ 0x198 - 0x17c ];
+	unsigned char	f_198;
+	tOptex			f_19c;
+};
+
+#endif

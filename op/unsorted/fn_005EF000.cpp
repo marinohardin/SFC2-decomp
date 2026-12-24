@@ -26,6 +26,80 @@ public:
 
 #include "unsorted/fn_005ef938_object.h"
 
+#include <vector>
+
+// HYPOTHESIS: the element type is not known; a stand-in of 0x3c bytes with a virtual destructor.
+class fn_005ef78c_elem
+{
+public:
+	virtual ~fn_005ef78c_elem();
+	bool operator<( const fn_005ef78c_elem & other ) const;
+	bool operator==( const fn_005ef78c_elem & other ) const;
+
+	char	pad04[0x3c - 0x4];
+};
+
+#include "Tiger/tstring.h"
+#include "unsorted/tVisObject.h"
+#include "unsorted/fn_005ee1f6_owner.h"
+
+void fn_004d353e( long arg1, long arg2 );
+extern std::string g_00c394a0; // HYPOTHESIS: the timer group name, defined in fn_005ED8E5.cpp
+extern std::string g_00c39480; // HYPOTHESIS: the timer name, defined in fn_005ED8E5.cpp
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005EE000.cpp.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				::SetEvent( fEvent );
+		}
+	}
+}
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005ef01b
+void fn_005ee1f6_owner::fn_005ef01b()
+{
+	tOptex::tGuard guard( &f_19c );
+	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
+	tVisObject* object = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c394a0.c_str(), (long) g_00c39480.c_str() );
+	if ( object )
+	{
+		object->vfunction24( tString( f_16c ) );
+	}
+}
+
+// The library's vector destructor for those elements.
+// FUNCTION: STARFLEETOP 0x005ef78c
+template<> std::vector<fn_005ef78c_elem>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+template class std::vector<fn_005ef78c_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
 // FUNCTION: STARFLEETOP 0x005ef80b
 void fn_005ef80b_holder::fn_005ef80b()
 {

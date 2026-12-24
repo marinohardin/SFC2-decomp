@@ -16,7 +16,7 @@ public:
 
 // HYPOTHESIS: the global string manager at 0x008f5118.
 extern tStrMgrCore g_008f5118;
-
+template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator _F, iterator _L );
 // FUNCTION: STARFLEETOP 0x00424d28
 void fn_00424d28_class::fn_00424d28()
 {

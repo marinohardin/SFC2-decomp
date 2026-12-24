@@ -239,6 +239,28 @@ fn_0042da9a_iterator fn_0042da9a_map::fn_0042db7c(fn_0042da9a_node* x, fn_0042da
 	return fn_0042da9a_iterator(z);
 }
 
+// HYPOTHESIS: the iterator's decrement (_Dec) of the tree above.
+// FUNCTION: STARFLEETOP 0x0042dcfb
+void fn_0042da9a_iterator::fn_0042dcfb()
+{
+	if( !m_0x00->m_0x20 && m_0x00->m_0x04->m_0x04 == m_0x00 )
+		m_0x00 = m_0x00->m_0x08;
+	else if( !m_0x00->m_0x00->m_0x21 )
+	{
+		fn_0042da9a_node* p = m_0x00->m_0x00;
+		while( !p->m_0x08->m_0x21 )
+			p = p->m_0x08;
+		m_0x00 = p;
+	}
+	else
+	{
+		fn_0042da9a_node* p;
+		while( m_0x00 == ( p = m_0x00->m_0x04 )->m_0x00 )
+			m_0x00 = p;
+		m_0x00 = p;
+	}
+}
+
 #include <new>
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0055fe12.

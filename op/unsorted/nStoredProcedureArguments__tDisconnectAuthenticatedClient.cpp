@@ -22,6 +22,11 @@ nStoredProcedureArguments::tDisconnectAuthenticatedClient* nStoredProcedureArgum
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x0055f777
+nStoredProcedureArguments::tDisconnectAuthenticatedClient::~tDisconnectAuthenticatedClient()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055f7b4
 void nStoredProcedureArguments::tDisconnectAuthenticatedClient::StreamOut( nDataStore::tOutput& output ) const
 {

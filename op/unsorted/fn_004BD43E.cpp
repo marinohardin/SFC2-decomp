@@ -100,8 +100,8 @@ int fn_004bd6d1( tString *text, int width )
 }
 
 // HYPOTHESIS: makes a news list box.
-// Unclaimed: it starts at 0x004bd778; the analysis splits it at 0x004bd782 (a boundary error).
-tListBox_News *fn_004bd782( void )
+// FUNCTION: STARFLEETOP 0x004bd778
+tListBox_News *fn_004bd778( void )
 {
 	return new tListBox_News;
 }

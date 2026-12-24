@@ -5,6 +5,7 @@
 
 #define TACTIONUSER_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: this unit holds the out-of-line copy
 #define TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR __declspec(dllexport)	// MATCH-ONLY: and tVisNotifiee's
+#define TVISOBJECT_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: and tVisObject's
 #include "unsorted/tActionUser.h"
 #include "unsorted/tPushBtnBase.h"
 
@@ -27,6 +28,13 @@ inline tVisNotifiee::tVisNotifiee()
 // FUNCTION: STARFLEETOP 0x00687060
 tActionUser::tActionUser()
 {
+}
+
+// It stores tVisObject's vftable (0x007a2340).
+// FUNCTION: STARFLEETOP 0x006870b0
+tVisObject::tVisObject()
+{
+	field_60 = 0;
 }
 
 // MATCH-ONLY: tPushRect's destructor has no address of its own: the deleting destructor calls

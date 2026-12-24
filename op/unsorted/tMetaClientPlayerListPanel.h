@@ -11,7 +11,8 @@ class fn_00602e18_message;
 class tMetaClientPlayerListPanel
 {
 public:
-	void fn_00602e18( fn_00602e18_message* message );
+	void fn_00602670();
+	void fn_00602e18(fn_00602e18_message* message );
 	void fn_00603aac( int32 param_1 );
 	void fn_00603bfb( int32u id );
 

@@ -27,6 +27,25 @@ template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete();
 // unsorted/fn_004D2000.cpp: the original sets no unwind state after calling it.
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 
+// The library's tree _Init (<xtree>) for std::map<std::string, double>.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x004857c8
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init()
+{
+	_Nil = _Buynode( 0, _Black );
+	_Isnil( _Nil ) = true;
+	_Left( _Nil ) = 0, _Right( _Nil ) = 0;
+	_Head = _Buynode( _Nil, _Red );
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
+}
+
+// MATCH-ONLY: never called; the map's constructor makes VC6 emit the specialization above.
+void fn_004857c8_user()
+{
+	std::map<std::string, double> values;
+}
+
 // The game's out-of-line copies of the SDK's tSingleAccessWrapper destructor for those two maps.
 // MATCH-ONLY: written as specializations so the bodies sit in this unit.
 // FUNCTION: STARFLEETOP 0x0048586d
@@ -134,6 +153,16 @@ fn_004859f4_tree::iterator fn_004859f4_tree::fn_004859f4(iterator first, iterato
 
 #include "unsorted/fn_00485d3d_value.h"
 
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x00485a68
+fn_004859f4_tree::iterator fn_004859f4_tree::fn_00485a68(iterator where)
+{
+	FN_0055DD78_ERASE_BODY( fn_004859f4_node, where, m_node, m_head, m_nil, m_size, 0x28,
+		( (fn_00485d3d_value*)( (char*)y + 0x10 ) )->~fn_00485d3d_value() )
+}
+
 // HYPOTHESIS: the subtree erase of the tree of 0x004859f4; the value sits after the links.
 // FUNCTION: STARFLEETOP 0x00485cd3
 void fn_004859f4_tree::fn_00485cd3(fn_004859f4_node* n)
@@ -150,6 +179,22 @@ void fn_004859f4_tree::fn_00485cd3(fn_004859f4_node* n)
 
 #include "unsorted/fn_00485d7f_tree.h"
 
+// The library's iterator increment (<xtree>) of std::map<std::pair<int, int>, tHexPoint>.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00485d0b
+template<> void fn_00485d0b_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
 
 
 
@@ -213,4 +258,15 @@ fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485d7f(iterator first, iterato
 		m_head->right = m_head;
 		return begin();
 	}
+}
+
+// The node's value, destroyed by 0x004860c8 (unsorted/fn_00486000.cpp).
+typedef std::pair<const nDatabase::tID, fn_00486000_value> fn_00485df3_value;
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x00485df3
+fn_00485d7f_tree::iterator fn_00485d7f_tree::fn_00485df3(iterator where)
+{
+	FN_0055DD78_ERASE_BODY( fn_004859f4_node, where, m_node, m_head, m_nil, m_size, 0x78,
+		( (fn_00485df3_value*)( (char*)y + 0x10 ) )->~fn_00485df3_value() )
 }

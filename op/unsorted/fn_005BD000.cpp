@@ -30,6 +30,80 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// HYPOTHESIS: the decrement (_Dec) of the same kind of tree iterator; the colour is at +0x48.
+struct fn_005bd1f0_node
+{
+	fn_005bd1f0_node *_Left;
+	fn_005bd1f0_node *_Parent;
+	fn_005bd1f0_node *_Right;
+	char m0c[0x3c];
+	char _Color;
+	char _Isnil;
+};
+
+class fn_005bd1f0_iterator
+{
+public:
+	void fn_005bd1f0();
+	fn_005bd1f0_node *_Ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x005bd1f0
+void fn_005bd1f0_iterator::fn_005bd1f0()
+{
+	if( _Ptr->_Color == 0 && _Ptr->_Parent->_Parent == _Ptr )
+		_Ptr = _Ptr->_Right;
+	else if( !_Ptr->_Left->_Isnil )
+	{
+		fn_005bd1f0_node *p = _Ptr->_Left;
+		while( !p->_Right->_Isnil )
+			p = p->_Right;
+		_Ptr = p;
+	}
+	else
+	{
+		fn_005bd1f0_node *p;
+		while( _Ptr == ( p = _Ptr->_Parent )->_Left )
+			_Ptr = p;
+		_Ptr = p;
+	}
+}
+
+// HYPOTHESIS: a tree iterator's increment, the library's _Inc; the nil flag is at +0x49 and the
+// tree's value is not known.
+struct fn_005bd22b_node
+{
+	fn_005bd22b_node *_Left;
+	fn_005bd22b_node *_Parent;
+	fn_005bd22b_node *_Right;
+	char m0c[0x3d];
+	char _Isnil;
+};
+
+class fn_005bd22b_iterator
+{
+public:
+	void fn_005bd22b();
+	static fn_005bd22b_node *_Min(fn_005bd22b_node *_P)
+		{while (!_P->_Left->_Isnil) _P = _P->_Left; return (_P); }
+	fn_005bd22b_node *_Ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x005bd22b
+void fn_005bd22b_iterator::fn_005bd22b()
+{
+	if (!_Ptr->_Right->_Isnil)
+		_Ptr = _Min(_Ptr->_Right);
+	else
+	{
+		fn_005bd22b_node *_P;
+		while (_Ptr == (_P = _Ptr->_Parent)->_Right)
+			_Ptr = _P;
+		if (_Ptr->_Right != _P)
+			_Ptr = _P;
+	}
+}
+
 // HYPOTHESIS: the wrapped type is std::vector< tChatChannel >; the pointee's destructor
 // 0x005bd3db steps by 0x2c.
 template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete();
@@ -79,6 +153,15 @@ struct fn_005bd32e_value
 void fn_005bd32e(fn_005bd32e_value* dest, const fn_005bd32e_value& src)
 {
 	new ((void*)dest) fn_005bd32e_value(src);
+}
+
+// The library's vector destructor for chat channels.
+// FUNCTION: STARFLEETOP 0x005bd3db
+template<> std::vector< tChatChannel >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

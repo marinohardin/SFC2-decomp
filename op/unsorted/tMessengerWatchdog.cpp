@@ -5,15 +5,26 @@
 
 #include "unsorted/tServerWatchdog.h"
 
+#include "unsorted/tMessengerRelayS.h"
+
 // HYPOTHESIS: derived from tServerWatchdog like the other watchdogs; adds no member.
 class tMessengerWatchdog : public tServerWatchdog
 {
 public:
 	virtual ~tMessengerWatchdog();
+	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
+	// bytes are evidence.
+	tMessengerRelayS *fn_005cf323();
 };
 
 // FUNCTION: STARFLEETOP 0x005cf2fc
 // FUNCTION: STARFLEETOP 0x005cf318
 tMessengerWatchdog::~tMessengerWatchdog()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005cf323
+tMessengerRelayS *tMessengerWatchdog::fn_005cf323()
+{
+	return new tMessengerRelayS;
 }

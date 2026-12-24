@@ -7,7 +7,7 @@
 
 #include <typeinfo.h>
 
-class tDataValidatorS;
+#include "unsorted/tDataValidatorS.h"
 
 // Name from the exe's RTTI (.?AVtDataWatchdog@@, derived from tServerWatchdog). It adds no member.
 class tDataWatchdog : public tServerWatchdog
@@ -17,6 +17,9 @@ public:
 	virtual ~tDataWatchdog();
 	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005a4e56 fills.
 	virtual void	vfunction3( void );
+	// HYPOTHESIS: the body in slot 2 returns the new object, which slot 1 hands back, but the base
+	// declares the slot void; so it is defined here under its address.
+	void*			fn_005a4e56( void );
 };
 
 // FUNCTION: STARFLEETOP 0x005a4d65
@@ -29,4 +32,10 @@ tDataWatchdog::tDataWatchdog()
 // FUNCTION: STARFLEETOP 0x005a4e4b
 tDataWatchdog::~tDataWatchdog()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005a4e56
+void* tDataWatchdog::fn_005a4e56( void )
+{
+	return new tDataValidatorS;
 }

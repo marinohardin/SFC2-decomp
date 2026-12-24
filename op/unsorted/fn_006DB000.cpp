@@ -6,6 +6,7 @@
 #include <list>
 
 #include "unsorted/tElement_006d56b0.h"
+#include "unsorted/tElement_006dbc40.h"
 
 // HYPOTHESIS: an object holding one std::list, destroyed as 0x006e3640 is.
 class tObject_006dbbe0
@@ -42,4 +43,34 @@ std::list<tElement_006d6200>::iterator tObject_006dbc70::fn_006dbc70( std::list<
 {
 	mList.erase( where++ );
 	return where;
+}
+
+// HYPOTHESIS: an object with four bytes before its std::list, which alone needs destroying.
+class tObject_006dbd20
+{
+public:
+	~tObject_006dbd20();
+
+	int field_0;
+	std::list<tElement_006dbc40> mList;
+};
+
+// FUNCTION: STARFLEETOP 0x006dbd20
+tObject_006dbd20::~tObject_006dbd20()
+{
+}
+
+// HYPOTHESIS: as tObject_006dbd20, with the list at +0x18.
+class tObject_006dbd80
+{
+public:
+	~tObject_006dbd80();
+
+	char field_0[0x18];
+	std::list<tElement_006dbc40> mList;
+};
+
+// FUNCTION: STARFLEETOP 0x006dbd80
+tObject_006dbd80::~tObject_006dbd80()
+{
 }

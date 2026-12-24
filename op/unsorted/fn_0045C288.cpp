@@ -3,6 +3,27 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tstring.h"
+#include "unsorted/tNetMsg_kCreateShipFromSpec.h"
+
+// HYPOTHESIS: the class is not known; its destructor destroys the two strings.
+class fn_0045c288_owner
+{
+public:
+	~fn_0045c288_owner();
+
+	char	pad00[0x8];
+	tString	field_08;
+	char	pad30[0x34 - 0x8 - sizeof(tString)];
+	tString	field_34;
+};
+
+// FUNCTION: STARFLEETOP 0x0045c288
+fn_0045c288_owner::~fn_0045c288_owner()
+{
+	// The body is empty in the original: the compiler destroys the two members.
+}
+
 // HYPOTHESIS: a byte-sized flag; only the read is known.
 extern char g_0090bf20;
 
@@ -46,19 +67,19 @@ public:
 	int		m_10;
 };
 
-// HYPOTHESIS: an assignment operator; the word at +0 is not copied.
-class fn_0045cf63_owner
-{
-public:
-	fn_0045cf63_owner& fn_0045cf63(const fn_0045cf63_owner& other);
+#include "unsorted/fn_0045cf63_owner.h"
 
-	long	m_0;
-	long	m_4;
-	char	m_8;
-	long	m_c;
-	long	m_10;
-	long	m_14;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0045cb75_owner
@@ -171,6 +192,32 @@ int *fn_0045cade_object::fn_0045cade(char *key)
 	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)key, long()));
 	return (int*)&(*r.first).second;
 }
+
+// HYPOTHESIS: a vector of tNetMsg_kCreateShipFromSpec; the name of its class is not recovered.
+class fn_0045cb3f_vector
+{
+public:
+	void fn_0045cb3f();
+
+	char	m00;
+	tNetMsg_kCreateShipFromSpec*	_First;
+	tNetMsg_kCreateShipFromSpec*	_Last;
+	tNetMsg_kCreateShipFromSpec*	_End;
+};
+
+#pragma inline_depth( 0 )
+// FUNCTION: STARFLEETOP 0x0045cb3f
+void fn_0045cb3f_vector::fn_0045cb3f()
+{
+	tNetMsg_kCreateShipFromSpec* last = _Last;
+	for( tNetMsg_kCreateShipFromSpec* p = _First; p != last; ++p )
+		p->tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec();
+	operator delete( _First );
+	_First = 0;
+	_Last = 0;
+	_End = 0;
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0045cb75
 int fn_0045cb75_owner::fn_0045cb75(int a1)

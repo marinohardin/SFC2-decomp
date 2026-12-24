@@ -297,10 +297,16 @@ class tVisObject : public tObjBase
 {
 public:
 	// HYPOTHESIS: inline; tScrollBar's constructor (0x004c8113) sets the vftable and +0x60 in place.
+	// The unit of the out-of-line copy (0x006870b0) defines TVISOBJECT_OUT_OF_LINE_CONSTRUCTOR and
+	// gives the body.
+#ifdef TVISOBJECT_OUT_OF_LINE_CONSTRUCTOR
+	tVisObject();
+#else
 	tVisObject()
 	{
 		field_60 = 0;
 	}
+#endif
 	virtual ~tVisObject();
 	// HYPOTHESIS: slot 37 of the vftable (0x004c00a8: takes +0x48 from the asset's +0x4). Declared
 	// non-virtual here until tScrollBar, tVisGroup, tSeqScene and the others that declare their own

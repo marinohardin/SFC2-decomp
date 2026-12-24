@@ -1,7 +1,7 @@
-//	tServerSettings.h
-//
-#if !defined( tServerSettings_h )
-#define tServerSettings_h
+//	tServerSettings.h: tServerSettings.
+
+#ifndef tServerSettings_h
+#define tServerSettings_h 1
 
 #include "Common/Settings.h"
 

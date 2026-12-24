@@ -24,7 +24,10 @@ public:
 	// MATCH-ONLY: the copy constructor (0x00552861) is written out so that it can carry its
 	// address; the constructed object of 0x0055279d is copied through it.
 	tAICharacterParameters(const tAICharacterParameters &other);
+// MATCH-ONLY: fn_00552000.cpp takes the implicit destructor, which stores no vftable as 0x005527c0 does.
+#ifndef tAICharacterParameters_IMPLICIT_DESTRUCTOR
 	virtual ~tAICharacterParameters(); // 0x005527c0
+#endif
 
 	virtual void StreamOut(nDataStore::tOutput& output) const;
 	virtual void StreamIn(nDataStore::tInput& input);

@@ -75,32 +75,9 @@ void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src )
 		*(const nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection*)&src );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00550344_owner
-{
-public:
-	int fn_00550344(int a1);
-	int fn_005503ac(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
-
-// FUNCTION: STARFLEETOP 0x00550344
-int fn_00550344_owner::fn_00550344(int a1)
-{
-	return fn_005503ac(m_8, 1, a1);
-}
-
 #include "unsorted/fn_005505f1_Record.h"
 
-
-
-
-
-
-
-// HYPOTHESIS: the element of the vector above: 0x20 bytes with a virtual destructor first in its
+// HYPOTHESIS: the element of the vector below: 0x20 bytes with a virtual destructor first in its
 // vtable, as the insert below strides and destroys; its real type is not known. It is likely
 // fn_00550092_elem, whose copy construction it shares.
 struct fn_005503ac_elem
@@ -124,6 +101,61 @@ template<> inline void _Construct( fn_005503ac_elem* _P, const fn_005503ac_elem&
 	fn_005501ee( (fn_00550092_elem*)_P, *(const fn_00550092_elem*)&_V );
 }
 };
+
+// The library's vector::reserve for this element.
+// FUNCTION: STARFLEETOP 0x0055028a
+template<> void std::vector< fn_005503ac_elem >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the reserve above out of line.
+void fn_0055028a_use( std::vector< fn_005503ac_elem >* elements )
+{
+	elements->reserve( 1 );
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00550344_owner
+{
+public:
+	int fn_00550344(int a1);
+	int fn_005503ac(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// FUNCTION: STARFLEETOP 0x00550344
+int fn_00550344_owner::fn_00550344(int a1)
+{
+	return fn_005503ac(m_8, 1, a1);
+}
+
+// The library's vector::erase( first, last ) for this element.
+// FUNCTION: STARFLEETOP 0x00550355
+template<> std::vector< fn_005503ac_elem >::iterator std::vector< fn_005503ac_elem >::erase( iterator _F, iterator _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return _F;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the erase above out of line.
+void fn_00550355_use( std::vector< fn_005503ac_elem >* elements )
+{
+	elements->clear();
+}
 
 // The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

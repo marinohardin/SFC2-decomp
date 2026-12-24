@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "Common/BaseTypes.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseObject.h"
 
@@ -24,6 +25,9 @@ public:
 		class tPoliticalTension : public nDataStore::tStreamable
 		{
 		public:
+			// 0x0053ada7
+			tPoliticalTension();
+
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
@@ -61,5 +65,11 @@ public:
 	float									field_0x58;
 	float									field_0x5c;
 };
+
+namespace nDataStore
+{
+// Defined in unsorted/fn_0053C000.cpp (0x0053c220).
+template<> tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value );
+}
 
 #endif

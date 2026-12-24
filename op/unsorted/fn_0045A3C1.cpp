@@ -5,6 +5,25 @@
 
 #include "Tiger/tgthread.h"
 
+#include "Tiger/tstring.h"
+
+// HYPOTHESIS: the class is not known; its destructor destroys the two strings.
+class fn_0045a3c1_owner
+{
+public:
+	~fn_0045a3c1_owner();
+
+	char	pad00[0x10];
+	tString	field_10;
+	tString	field_38;
+};
+
+// FUNCTION: STARFLEETOP 0x0045a3c1
+fn_0045a3c1_owner::~fn_0045a3c1_owner()
+{
+	// The body is empty in the original: the compiler destroys the two members.
+}
+
 struct fn_0045a7c2_Object;
 
 // MATCH-ONLY: access declarations, so that a free function reaches tPart's protected list.

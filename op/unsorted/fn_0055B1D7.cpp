@@ -20,7 +20,7 @@ public:
 	{
 	public:
 		iterator( node* n ) : m_node( n ) {}
-		iterator& fn_0055bbba();
+		void fn_0055bbba();
 		iterator operator++( int ) { iterator tmp = *this; fn_0055bbba(); return tmp; }
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
@@ -28,9 +28,13 @@ public:
 
 	iterator erase( iterator first, iterator last );
 	iterator fn_0055b4ec( iterator where );
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
 	void fn_0055b7d8( node* root );
 	// HYPOTHESIS: the tree's destructor.
 	void fn_0055b1d7();
+	// HYPOTHESIS: _Init(); which of the two trees it belongs to is not known.
+	void fn_0055b31d();
 
 	char	m_00[4];
 	node*	m_head;
@@ -55,7 +59,7 @@ public:
 	{
 	public:
 		iterator( node* n ) : m_node( n ) {}
-		iterator& fn_0055bbec();
+		void fn_0055bbec();
 		iterator operator++( int ) { iterator tmp = *this; fn_0055bbec(); return tmp; }
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
@@ -73,6 +77,8 @@ public:
 	bool	m_multi;
 	unsigned int	m_size;
 };
+
+#include "unsorted/fn_0053aab4_copy.h"
 
 // FUNCTION: STARFLEETOP 0x0055b1d7
 void fn_0055b247_tree::fn_0055b1d7()
@@ -116,6 +122,61 @@ fn_0055b247_tree::iterator fn_0055b247_tree::erase( iterator first, iterator las
 	}
 }
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0055b757_Node
+{
+	fn_0055b757_Node* m00_left;
+	fn_0055b757_Node* m04_parent;
+	fn_0055b757_Node* m08_right;
+	char m0c_value[0x20];
+	char m2c_color;
+	char m2d_isnil;
+};
+
+class fn_0055b757_Tree
+{
+public:
+	fn_0055b757_Node* fn_0055b757(fn_0055b757_Node* x, fn_0055b757_Node* parent);
+	void fn_0055b2bb(const fn_0055b757_Tree& other);
+
+	char m00_pad[0x8];
+	fn_0055b757_Node* m08_head;
+};
+
+// FUNCTION: STARFLEETOP 0x0055b2bb
+void fn_0055b757_Tree::fn_0055b2bb( const fn_0055b757_Tree& other )
+{
+#define FN_COPY( x, p ) ((fn_0055b757_Tree*)this)->fn_0055b757((fn_0055b757_Node*)(x), (fn_0055b757_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x2d, other, FN_COPY )
+#undef FN_COPY
+}
+
+// HYPOTHESIS: the library's _Buynode(parent, colour) of that tree, with the node of 0x0055b757.
+inline fn_0055b757_Node* fn_0055b31d_Buynode( fn_0055b757_Node* parent, char color )
+{
+	fn_0055b757_Node* y = (fn_0055b757_Node*)operator new( sizeof(fn_0055b757_Node) );
+	y->m04_parent = parent;
+	y->m2c_color = color;
+	y->m2d_isnil = 0;
+	return y;
+}
+
+// FUNCTION: STARFLEETOP 0x0055b31d
+void fn_0055b247_tree::fn_0055b31d()
+{
+#define FN_NIL ((fn_0055b757_Node*&)m_nil)
+#define FN_HEAD ((fn_0055b757_Node*&)m_head)
+	FN_NIL = fn_0055b31d_Buynode( 0, 1 );
+	FN_NIL->m2d_isnil = 1;
+	FN_NIL->m00_left = 0, FN_NIL->m08_right = 0;
+	FN_HEAD = fn_0055b31d_Buynode( FN_NIL, 0 );
+	FN_HEAD->m00_left = FN_HEAD, FN_HEAD->m08_right = FN_HEAD;
+	m_size = 0;
+#undef FN_NIL
+#undef FN_HEAD
+}
+
 // FUNCTION: STARFLEETOP 0x0055b36d
 fn_0055b36d_tree::iterator fn_0055b36d_tree::erase( iterator first, iterator last )
 {
@@ -142,11 +203,76 @@ struct fn_0055bf76_value
 	void fn_0055bf76();
 };
 
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: the _Copy of another such tree.
+struct fn_0055baf2_Node
+{
+	fn_0055baf2_Node* m00_left;
+	fn_0055baf2_Node* m04_parent;
+	fn_0055baf2_Node* m08_right;
+	char m0c_value[0x21c];
+	char m228_color;
+	char m229_isnil;
+};
+
+class fn_0055baf2_Tree
+{
+public:
+	fn_0055baf2_Node* fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent);
+	void fn_0055b422(const fn_0055baf2_Tree& other);
+
+	char m00_pad[0x8];
+	fn_0055baf2_Node* m08_head;
+};
+
+// FUNCTION: STARFLEETOP 0x0055b422
+void fn_0055baf2_Tree::fn_0055b422( const fn_0055baf2_Tree& other )
+{
+#define FN_COPY( x, p ) ((fn_0055baf2_Tree*)this)->fn_0055baf2((fn_0055baf2_Node*)(x), (fn_0055baf2_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x229, other, FN_COPY )
+#undef FN_COPY
+}
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x0055b4ec
+fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )
+{
+	FN_0055DD78_ERASE_BODY( node, where, m_node, m_head, m_nil, m_size, 0x2c,
+		( (fn_0055bf76_value*)( (char*)y + 0xc ) )->fn_0055bf76() )
+}
+
 // The pair of unsorted/nDatabase__tID.cpp is in unsorted/fn_0055bf8c_Pair.h; empty lines keep the line numbers.
 #include "unsorted/fn_0055bf8c_Pair.h"
 
 
 
+
+
+struct fn_0055beb5_elem;
+void fn_0055be5b(fn_0055beb5_elem* _P, const fn_0055beb5_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0055b757
+fn_0055b757_Node* fn_0055b757_Tree::fn_0055b757(fn_0055b757_Node* x, fn_0055b757_Node* parent)
+{
+	fn_0055b757_Node* root = m08_head;
+	if (!x->m2d_isnil)
+	{
+		char color = x->m2c_color;
+		fn_0055b757_Node* y = (fn_0055b757_Node*)operator new(sizeof(fn_0055b757_Node));
+		y->m04_parent = parent;
+		y->m2d_isnil = 0;
+		y->m2c_color = color;
+		fn_0055be5b((fn_0055beb5_elem*)&y->m0c_value, *(const fn_0055beb5_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055b757(x->m00_left, y);
+		y->m08_right = fn_0055b757(x->m08_right, y);
+	}
+	return root;
+}
 
 // FUNCTION: STARFLEETOP 0x0055b7d8
 void fn_0055b247_tree::fn_0055b7d8( node* root )
@@ -165,6 +291,32 @@ void fn_0055b247_tree::fn_0055b7d8( node* root )
 	}
 }
 
+
+struct fn_0055bf23_elem;
+void fn_0055be88(fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0055baf2
+fn_0055baf2_Node* fn_0055baf2_Tree::fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent)
+{
+	fn_0055baf2_Node* root = m08_head;
+	if (!x->m229_isnil)
+	{
+		char color = x->m228_color;
+		fn_0055baf2_Node* y = (fn_0055baf2_Node*)operator new(sizeof(fn_0055baf2_Node));
+		y->m04_parent = parent;
+		y->m229_isnil = 0;
+		y->m228_color = color;
+		fn_0055be88((fn_0055bf23_elem*)&y->m0c_value, *(const fn_0055bf23_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055baf2(x->m00_left, y);
+		y->m08_right = fn_0055baf2(x->m08_right, y);
+	}
+	return root;
+}
+
 // FUNCTION: STARFLEETOP 0x0055bb82
 void fn_0055b36d_tree::fn_0055bb82( node* root )
 {
@@ -180,6 +332,64 @@ void fn_0055b36d_tree::fn_0055bb82( node* root )
 			root = next;
 		} while( next != m_nil );
 	}
+}
+
+// The iterator's increment, over a node with its nil flag at +0x2d.
+struct fn_0055bbba_Node
+{
+	fn_0055bbba_Node*	left;
+	fn_0055bbba_Node*	parent;
+	fn_0055bbba_Node*	right;
+	char	pad0c[0x2d - 0x0c];
+	char	isnil;
+};
+
+// FUNCTION: STARFLEETOP 0x0055bbba
+void fn_0055b247_tree::iterator::fn_0055bbba()
+{
+#define FN_PTR ((fn_0055bbba_Node*&)m_node)
+	if (!FN_PTR->right->isnil) {
+		fn_0055bbba_Node* r = FN_PTR->right;
+		while (!r->left->isnil)
+			r = r->left;
+		FN_PTR = r;
+	} else {
+		fn_0055bbba_Node* node;
+		while (FN_PTR == (node = FN_PTR->parent)->right)
+			FN_PTR = node;
+		if (FN_PTR->right != node)
+			FN_PTR = node;
+	}
+#undef FN_PTR
+}
+
+// The iterator's increment, over a node with its nil flag at +0x229.
+struct fn_0055bbec_Node
+{
+	fn_0055bbec_Node*	left;
+	fn_0055bbec_Node*	parent;
+	fn_0055bbec_Node*	right;
+	char	pad0c[0x229 - 0x0c];
+	char	isnil;
+};
+
+// FUNCTION: STARFLEETOP 0x0055bbec
+void fn_0055b36d_tree::iterator::fn_0055bbec()
+{
+#define FN_PTR ((fn_0055bbec_Node*&)m_node)
+	if (!FN_PTR->right->isnil) {
+		fn_0055bbec_Node* r = FN_PTR->right;
+		while (!r->left->isnil)
+			r = r->left;
+		FN_PTR = r;
+	} else {
+		fn_0055bbec_Node* node;
+		while (FN_PTR == (node = FN_PTR->parent)->right)
+			FN_PTR = node;
+		if (FN_PTR->right != node)
+			FN_PTR = node;
+	}
+#undef FN_PTR
 }
 
 #include <new>

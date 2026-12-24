@@ -43,6 +43,44 @@ void fn_006e9a80_Tree::fn_006e9a80(fn_006e9a80_Node* node)
 	}
 }
 
+// HYPOTHESIS: a tree iterator's increment (_Inc); the nil flag is at +0x29 and the tree's value
+// is not known.
+struct fn_006e9ac0_node
+{
+	fn_006e9ac0_node* _Left;
+	fn_006e9ac0_node* _Parent;
+	fn_006e9ac0_node* _Right;
+	char value[0x1d];
+	char _Isnil;
+};
+
+class fn_006e9ac0_owner
+{
+public:
+	void fn_006e9ac0();
+	fn_006e9ac0_node* _Ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x006e9ac0
+void fn_006e9ac0_owner::fn_006e9ac0()
+{
+	if (!_Ptr->_Right->_Isnil)
+	{
+		fn_006e9ac0_node* x = _Ptr->_Right;
+		while (!x->_Left->_Isnil)
+			x = x->_Left;
+		_Ptr = x;
+	}
+	else
+	{
+		fn_006e9ac0_node* y;
+		while (_Ptr == (y = _Ptr->_Parent)->_Right)
+			_Ptr = y;
+		if (_Ptr->_Right != y)
+			_Ptr = y;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006e9b10
 void *fn_006e9b10_object::fn_006e9b10( unsigned int flags )
 {

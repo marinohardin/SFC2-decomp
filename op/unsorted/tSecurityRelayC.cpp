@@ -33,18 +33,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-class tSecurityRelayC : public tRelay
-{
-public:
-	virtual ~tSecurityRelayC();
-	virtual bool fn_slot3( void );
+#include "unsorted/tSecurityRelayC.h"
 
-protected:
-	// +0xd0: not recovered.
-	int32u		field_d0;
-	// +0xd4: destroyed by the destructor.
-	std::string	field_d4;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00606d26
 // FUNCTION: STARFLEETOP 0x00606d42

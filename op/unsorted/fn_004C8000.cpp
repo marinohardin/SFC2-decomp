@@ -1,6 +1,7 @@
 // tScrollBar's members from 0x004c8a57 on: original source file unknown.
 
 #include "unsorted/tScrollBar.h"
+#include "unsorted/tScrollBarButton.h"
 
 // FUNCTION: STARFLEETOP 0x004c8c6a
 void tScrollBar::fn_004c8c6a( int x, int y )
@@ -51,4 +52,18 @@ void tScrollBar::fn_004c8c6a( int x, int y )
 		field_90 = left;
 		fn_0045f4c2();
 	}
+}
+
+// HYPOTHESIS: the factory of tScrollBar (the object is 0xdc bytes).
+// FUNCTION: STARFLEETOP 0x004c8de0
+tScrollBar* fn_004c8de0()
+{
+	return new tScrollBar;
+}
+
+// HYPOTHESIS: the factory of tScrollBarButton (the object is 0x190 bytes).
+// FUNCTION: STARFLEETOP 0x004c8e15
+tScrollBarButton* fn_004c8e15()
+{
+	return new tScrollBarButton;
 }

@@ -1,3 +1,4 @@
+#include <vector>
 #include "unsorted/tClientCharacter.h"
 #include "unsorted/tAddItem.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -14,6 +15,41 @@ void tGetCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
 	fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_18 ) << field_28;
 }
 
+}
+
+void fn_005540a7( tClientCharacter* _P, const tClientCharacter& _V );
+
+// MATCH-ONLY: the library's _Ucopy, calling the construct helper by the name the tree gives it.
+inline tClientCharacter* fn_00553f02_ucopy( const tClientCharacter* _F, const tClientCharacter* _L,
+	tClientCharacter* _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		fn_005540a7( _P, *_F );
+	return _P;
+}
+
+// HYPOTHESIS: the copy constructor of a std::vector<tClientCharacter>; the class is written out
+// with the library vector's layout.
+class fn_00553f02_vector
+{
+public:
+	fn_00553f02_vector( const fn_00553f02_vector& other );
+
+	unsigned int size() const { return first == 0 ? 0 : last - first; }
+
+	char				allocator;
+	tClientCharacter*	first;
+	tClientCharacter*	last;
+	tClientCharacter*	limit;
+};
+
+// FUNCTION: STARFLEETOP 0x00553f02
+fn_00553f02_vector::fn_00553f02_vector( const fn_00553f02_vector& other )
+{
+	allocator = other.allocator;
+	first = std::allocator<tClientCharacter>().allocate( other.size(), (void*)0 );
+	last = fn_00553f02_ucopy( other.first, other.last, first );
+	limit = last;
 }
 
 // MATCH-ONLY: the vector teardown written out; VC6 /O1 leaves std::vector's destructor out of

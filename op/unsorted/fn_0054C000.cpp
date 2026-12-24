@@ -6,6 +6,7 @@
 
 #include "Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // The library's _Construct(_P, _V) at 0x0054ca35 is claimed on the element's stand-in of
 // unsorted/fn_0054CACB.cpp; here the same elements are tClientHex.
@@ -111,6 +112,23 @@ template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tRespons
 
 namespace nDataStore
 {
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054c948
+template<> tOutput& operator<<( tOutput& output, const std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
 
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0054c9a1

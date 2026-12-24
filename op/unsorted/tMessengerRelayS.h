@@ -12,12 +12,14 @@ namespace nSwitch { class tAsyncProcedure; }
 class tMessengerRelayS : public tRelay
 {
 public:
+	tMessengerRelayS();
 	virtual void fn_slot4();
 	// Slot 3 is 0x005eff00, a body the linker shares with tMissionRelayC.
 	virtual bool fn_slot3();
 	void fn_005cf1af( nSwitch::tAsyncProcedure** result );
 
-
+	// +0xd0: not recovered; the factory (0x005cf323) allocates 0xd4 bytes.
+	int32u	field_d0;
 
 
 

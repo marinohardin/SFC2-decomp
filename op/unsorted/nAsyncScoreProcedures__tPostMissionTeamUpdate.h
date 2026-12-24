@@ -26,6 +26,8 @@ namespace nAsyncScoreProcedures { class tPostMissionTeamUpdate; }
 class nAsyncScoreProcedures::tPostMissionTeamUpdate : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// The constructor, 0x005a0129.
+		tPostMissionTeamUpdate();
 		virtual ~tPostMissionTeamUpdate();
 		// Slot 4 (0x005a16d9). HYPOTHESIS: tAsyncProcedure's signature.
 		virtual void vfunction5();

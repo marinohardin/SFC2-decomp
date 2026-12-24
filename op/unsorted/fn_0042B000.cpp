@@ -4,7 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <map>
-
+#include <vector>
+#include "unsorted/tServCharacter.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
 
@@ -26,6 +27,8 @@ struct fn_0042b270_tree
 	iterator fn_0042b270( iterator first, iterator last );
 	void fn_0042c0d4( node* n );
 	iterator fn_0042bde8( iterator it );
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
 
 	char pad_00[4];
 	node* mHead;
@@ -70,6 +73,24 @@ tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterat
 	return first;
 }
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042b219
+template<> std::vector< tServCharacter::tShipCache >::iterator std::vector< tServCharacter::tShipCache >::erase( iterator first, iterator last )
+{
+	tServCharacter::tShipCache *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b219_use( std::vector< tServCharacter::tShipCache >& v )
+{
+	tServCharacter::tShipCache* (std::vector< tServCharacter::tShipCache >::*range_erase)( tServCharacter::tShipCache*, tServCharacter::tShipCache* ) = &std::vector< tServCharacter::tShipCache >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // FUNCTION: STARFLEETOP 0x0042b270
 fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterator last )
 {
@@ -92,6 +113,69 @@ fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterat
 		}
 	}
 	return first;
+}
+
+#include "unsorted/fn_005430ad_owner.h"
+
+// HYPOTHESIS: the node of that map's tree; 0x1c bytes of value, then the colour and nil flags.
+struct fn_0042b004_map::node
+{
+	node* left;
+	node* parent;
+	node* right;
+	int mValue[7];
+	bool color;
+	bool isnil;
+};
+
+#include "unsorted/fn_0042c053_Tree.h"
+
+inline fn_0042b004_map::node* fn_0042b004_map::_Min( node* p ) { while( !p->left->isnil ) p = p->left; return p; }
+inline fn_0042b004_map::node* fn_0042b004_map::_Max( node* p ) { while( !p->right->isnil ) p = p->right; return p; }
+inline fn_0042b004_map::node*& fn_0042b004_map::_Root() const { return m_head->parent; }
+inline fn_0042b004_map::node*& fn_0042b004_map::_Lmost() const { return m_head->left; }
+inline fn_0042b004_map::node*& fn_0042b004_map::_Rmost() const { return m_head->right; }
+
+// HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
+// FUNCTION: STARFLEETOP 0x0042b2e4
+void fn_0042b004_map::fn_0042b2e4( const fn_0042b004_map& other )
+{
+	// MATCH-ONLY: the subtree copy is claimed on fn_0042c053_Tree.
+	_Root() = (node*)((fn_0042c053_Tree*)this)->fn_0042c053(
+		(fn_0042c053_Node*)other._Root(), (fn_0042c053_Node*)m_head );
+	m_size = other.m_size;
+	if( _Root() != m_nil )
+	{
+		_Lmost() = _Min( _Root() );
+		_Rmost() = _Max( _Root() );
+	}
+	else
+	{
+		_Lmost() = m_head, _Rmost() = m_head;
+	}
+}
+
+// The tree's initialisation, as 0x0042511e.
+// FUNCTION: STARFLEETOP 0x0042b346
+void fn_0042b004_map::fn_0042b346()
+{
+	node* n = (node*)operator new(sizeof(node));
+	n->parent = 0;
+	n->color = 1;
+	n->isnil = 0;
+	m_nil = n;
+	m_nil->isnil = 1;
+	m_nil->left = 0;
+	m_nil->right = 0;
+	node* sentinel = m_nil;
+	node* h = (node*)operator new(sizeof(node));
+	h->parent = sentinel;
+	h->color = 0;
+	h->isnil = 0;
+	m_head = h;
+	h->left = h;
+	m_head->right = m_head;
+	m_size = 0;
 }
 
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
@@ -201,6 +285,123 @@ void tObject_0042ade3::fn_0042ba7f( void *node )
 	}
 }
 
+// HYPOTHESIS: tObject_0042ade3 seen as the tree it is, with a 0x1c-byte node.
+struct fn_0042baaf_tree
+{
+	struct node
+	{
+		node* left;
+		node* parent;
+		node* right;
+		int mValue[3];
+		bool color;
+		bool isnil;
+	};
+
+	char fPad[4];
+	node* fHead;
+	node* fNil;
+	bool fMulti;
+	unsigned int fSize;
+};
+
+// The tree's initialisation, as 0x0042511e.
+// FUNCTION: STARFLEETOP 0x0042baaf
+void tObject_0042ade3::fn_0042baaf()
+{
+	typedef fn_0042baaf_tree::node node;
+	fn_0042baaf_tree* t = (fn_0042baaf_tree*)this;
+	node* n = (node*)operator new(sizeof(node));
+	n->parent = 0;
+	n->color = 1;
+	n->isnil = 0;
+	t->fNil = n;
+	t->fNil->isnil = 1;
+	t->fNil->left = 0;
+	t->fNil->right = 0;
+	node* sentinel = t->fNil;
+	node* h = (node*)operator new(sizeof(node));
+	h->parent = sentinel;
+	h->color = 0;
+	h->isnil = 0;
+	t->fHead = h;
+	h->left = h;
+	t->fHead->right = t->fHead;
+	t->fSize = 0;
+}
+
+
+
+// The element's construction is claimed at 0x0042c91b.
+namespace std
+{
+template<> void _Construct( tServCharacter::tShipCache* _P, const tServCharacter::tShipCache& _V );
+}
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end).
+struct fn_0042baff_vector
+{
+	char m00;
+	tServCharacter::tShipCache *_First;
+	tServCharacter::tShipCache *_Last;
+	tServCharacter::tShipCache *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(tServCharacter::tShipCache *_F, tServCharacter::tShipCache *_L)
+		{for (; _F != _L; ++_F)
+			_F->~tShipCache(); }
+	tServCharacter::tShipCache *_Ucopy(const tServCharacter::tShipCache *_F, const tServCharacter::tShipCache *_L,
+		tServCharacter::tShipCache *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			std::_Construct(_P, *_F);
+		return (_P); }
+	void _Ufill(tServCharacter::tShipCache *_F, unsigned int _N, const tServCharacter::tShipCache &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			std::_Construct(_F, _X); }
+	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
+	tServCharacter::tShipCache *_Allocate(int _N, tServCharacter::tShipCache *)
+		{if (_N < 0)
+			_N = 0;
+		return ((tServCharacter::tShipCache *)operator new((unsigned int)_N * sizeof (tServCharacter::tShipCache))); }
+	void _Fill(tServCharacter::tShipCache *_F, tServCharacter::tShipCache *_L, const tServCharacter::tShipCache &_X)
+		{for (; _F != _L; ++_F)
+			_F->operator=(_X); }
+	tServCharacter::tShipCache *_Copy_backward(tServCharacter::tShipCache *_F, tServCharacter::tShipCache *_L,
+		tServCharacter::tShipCache *_X)
+		{while (_F != _L)
+			(--_X)->operator=(*--_L);
+		return (_X); }
+	void fn_0042baff(tServCharacter::tShipCache *_P, unsigned int _M, const tServCharacter::tShipCache &_X);
+};
+
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X).
+// FUNCTION: STARFLEETOP 0x0042baff
+void fn_0042baff_vector::fn_0042baff(tServCharacter::tShipCache *_P, unsigned int _M, const tServCharacter::tShipCache &_X)
+{
+	if ((unsigned int)(_End - _Last) < _M)
+		{unsigned int _N = size() + (_M < size() ? size() : _M);
+		tServCharacter::tShipCache *_S = _Allocate(_N, (tServCharacter::tShipCache *)0);
+		tServCharacter::tShipCache *_Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		operator delete(_First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S; }
+	else if ((unsigned int)(_Last - _P) < _M)
+		{_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		_Fill(_P, _Last, _X);
+		_Last += _M; }
+	else if (0 < _M)
+		{_Ucopy(_Last - _M, _Last, _Last);
+		_Copy_backward(_P, _Last - _M, _Last);
+		_Fill(_P, _P + _M, _X);
+		_Last += _M; }
+}
+
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
 // keeps its head at +4, a nil node at +8 and a multi flag at +0xc, which is not this compiler's
 // std::map, so it is written as its own class. The callees are the tree's other members,
@@ -287,4 +488,14 @@ fn_0042bd35_Tree::tPairib fn_0042bd35_Tree::fn_0042bd35(const tValue& v)
 	if (p.m_node->m_value.first < v.first)
 		return tPairib(Insert(x, y, v), true);
 	return tPairib(p, false);
+}
+
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
+// FUNCTION: STARFLEETOP 0x0042bde8
+fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042bde8( iterator it )
+{
+	FN_0055DD78_ERASE_BODY( node, it, _Mynode(), mHead, mNil, mSize, 0x28,
+		( (fn_0042c053_Value*)( (char*)y + 0xc ) )->fn_0042b0f5() )
 }

@@ -13,6 +13,9 @@
 
 namespace nSwitch { class tDataHandler; }
 
+// MATCH-ONLY: defined in unsorted/fn_005CCC03.cpp.
+template<> std::vector<nSwitch::tDataHandler*>::~vector();
+
 class tNotifyCtrlS
 {
 public:

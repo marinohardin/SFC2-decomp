@@ -43,3 +43,12 @@ fn_0054dc44_iterator fn_0054dc44_list::fn_0054dc44( fn_0054dc44_iterator where, 
 	++size;
 	return fn_0054dc44_iterator( node );
 }
+
+// FUNCTION: STARFLEETOP 0x0054dc7e
+fn_0054dc44_node* fn_0054dc44_list::fn_0054dc7e( fn_0054dc44_node* next, fn_0054dc44_node* prev )
+{
+	fn_0054dc44_node* node = (fn_0054dc44_node*)operator new( 0x34 );
+	node->next = next != 0 ? next : node;
+	node->prev = prev != 0 ? prev : node;
+	return node;
+}

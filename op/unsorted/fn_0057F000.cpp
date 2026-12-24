@@ -80,6 +80,8 @@ fn_0057f8d2_tree::~fn_0057f8d2_tree()
 
 // MATCH-ONLY: declares the specialization of the tree insert (0x0057f946, below) before its use.
 template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V );
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::iterator std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V );
 
 // The library's map insert (<map>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

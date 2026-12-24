@@ -3,6 +3,31 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
+
+#include "unsorted/tPanelMgr.h"
+
+// HYPOTHESIS: a member of tPanelMgr, whose callers use it; its container at +0x1f0 is read here as
+// the map of panels, and key 1 is the mission panel.
+// MATCH-ONLY: tPanelMgr seen as holding the standard map.
+struct fn_0060a500_view
+{
+	char	pad00[0x1f0];
+	std::map< int, tMetaClientPanel * >	m_1f0;
+};
+
+// FUNCTION: STARFLEETOP 0x0060a500
+fn_005ed4ad_object *tPanelMgr::fn_0060a500()
+{
+	fn_0060a500_view *self = (fn_0060a500_view *)this;
+	int key = 1;
+	std::map< int, tMetaClientPanel * >::iterator it = self->m_1f0.find( key );
+	if (it != self->m_1f0.end()) {
+		return reinterpret_cast< fn_005ed4ad_object * >( dynamic_cast< tMetaClientMissionPanel * >( it->second ) );
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a597_owner
 {

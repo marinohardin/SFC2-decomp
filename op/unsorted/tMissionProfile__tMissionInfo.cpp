@@ -5,7 +5,7 @@
 #include "unsorted/tMissionProfile.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
-
+template<> void std::vector< tTeamInfo >::reserve( size_type _N );
 // FUNCTION: STARFLEETOP 0x0053d530
 tMissionProfile::tMissionInfo::tMissionInfo() :
 	field_0c( 0 ),

@@ -285,6 +285,63 @@ template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the des
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0052aa1a_Node
+{
+	fn_0052aa1a_Node* m00_left;
+	fn_0052aa1a_Node* m04_parent;
+	fn_0052aa1a_Node* m08_right;
+	char m0c_value[0x14];
+	char m20_color;
+	char m21_isnil;
+};
+
+class fn_0052aa1a_Tree
+{
+public:
+	fn_0052aa1a_Node* fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0052aa1a_Node* m08_head;
+};
+
+// HYPOTHESIS: the tree whose copy of another's nodes calls 0x0052aa1a; laid out as 0x0052a5e8's.
+class fn_0052a6be_tree
+{
+public:
+	void fn_0052a6be( const fn_0052a6be_tree& other );
+	// MATCH-ONLY: the library's inline _Min, _Max and head-node accessors, inlined into the copy.
+	static fn_0052aa1a_Node* _Min( fn_0052aa1a_Node* p ) { while( !p->m00_left->m21_isnil ) p = p->m00_left; return p; }
+	static fn_0052aa1a_Node* _Max( fn_0052aa1a_Node* p ) { while( !p->m08_right->m21_isnil ) p = p->m08_right; return p; }
+	fn_0052aa1a_Node*& _Root() const { return m_head->m04_parent; }
+	fn_0052aa1a_Node*& _Lmost() const { return m_head->m00_left; }
+	fn_0052aa1a_Node*& _Rmost() const { return m_head->m08_right; }
+
+	char	m_00[4];
+	fn_0052aa1a_Node*	m_head;
+	fn_0052aa1a_Node*	m_nil;
+	char	m_0c[4];
+	int	m_size;
+};
+
+// HYPOTHESIS: the copy of another tree's nodes, as 0x0053a981.
+// FUNCTION: STARFLEETOP 0x0052a6be
+void fn_0052a6be_tree::fn_0052a6be( const fn_0052a6be_tree& other )
+{
+	_Root() = ((fn_0052aa1a_Tree*)this)->fn_0052aa1a( other._Root(), m_head );
+	m_size = other.m_size;
+	if( _Root() != m_nil )
+	{
+		_Lmost() = _Min( _Root() );
+		_Rmost() = _Max( _Root() );
+	}
+	else
+	{
+		_Lmost() = m_head, _Rmost() = m_head;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0052a966
 fn_0052a966_node* fn_0052a966_tree::fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent )
 {
@@ -318,6 +375,30 @@ template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a
 	}
 }
 
+struct fn_0052ace1_elem;
+void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0052aa1a
+fn_0052aa1a_Node* fn_0052aa1a_Tree::fn_0052aa1a(fn_0052aa1a_Node* x, fn_0052aa1a_Node* parent)
+{
+	fn_0052aa1a_Node* root = m08_head;
+	if (!x->m21_isnil)
+	{
+		char color = x->m20_color;
+		fn_0052aa1a_Node* y = (fn_0052aa1a_Node*)operator new(sizeof(fn_0052aa1a_Node));
+		y->m04_parent = parent;
+		y->m21_isnil = 0;
+		y->m20_color = color;
+		fn_0052abbf((fn_0052ace1_elem*)&y->m0c_value, *(const fn_0052ace1_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0052aa1a(x->m00_left, y);
+		y->m08_right = fn_0052aa1a(x->m08_right, y);
+	}
+	return root;
+}
 
 
 
@@ -352,6 +433,50 @@ template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: owning class unknown; an in-order iterator over a red-black tree node.
+struct fn_0052aad3_Node
+{
+	fn_0052aad3_Node*	left;
+	fn_0052aad3_Node*	parent;
+	fn_0052aad3_Node*	right;
+	char	pad0c[0x21 - 0x0c];
+	char	isnil;
+};
+
+class fn_0052aad3_Iterator
+{
+public:
+	fn_0052aad3_Node*	ptr;
+	void fn_0052aad3();
+};
+
+// FUNCTION: STARFLEETOP 0x0052aad3
+void fn_0052aad3_Iterator::fn_0052aad3()
+{
+	if (!ptr->right->isnil) {
+		fn_0052aad3_Node* r = ptr->right;
+		while (!r->left->isnil)
+			r = r->left;
+		ptr = r;
+	} else {
+		fn_0052aad3_Node* node;
+		while (ptr == (node = ptr->parent)->right)
+			ptr = node;
+		if (ptr->right != node)
+			ptr = node;
+	}
+}
 
 // HYPOTHESIS: the library's _Construct for that element.
 namespace std {
@@ -375,10 +500,10 @@ void fn_0052abbf(fn_0052ace1_elem* _P, const fn_0052ace1_elem& _V)
 }
 
 // HYPOTHESIS: the same for an element whose copy constructor is at 0x00533b23.
-struct fn_00533b23_elem
-{
-	fn_00533b23_elem(const fn_00533b23_elem&);
-};
+#include "unsorted/fn_00533b23_elem.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052abec
 void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
@@ -389,4 +514,66 @@ void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
 // FUNCTION: STARFLEETOP 0x0052ad19
 fn_0052a343_elem::~fn_0052a343_elem() throw()
 {
+}
+
+#include "unsorted/fn_0052afe4_Object.h"
+
+// HYPOTHESIS: the element of the vector below; 0x2c bytes, with a virtual destructor, assigned by
+// 0x0052afe4 and copy-constructed by 0x0052af73. Its name is not known.
+struct fn_0052ad9b_elem
+{
+	virtual ~fn_0052ad9b_elem();
+	// MATCH-ONLY: the assignment, called as the claim of its body declares it.
+	fn_0052ad9b_elem& operator=( const fn_0052ad9b_elem& other )
+	{
+		((fn_0052afe4_Object*)this)->operator=( *(const fn_0052afe4_Object*)&other );
+		return *this;
+	}
+	char pad04[0x28];
+};
+
+void fn_0052af73( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V );
+
+namespace std
+{
+template<> inline void _Construct( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V )
+{
+	fn_0052af73( _P, _V );
+}
+}
+
+// HYPOTHESIS: the STL vector's assignment for that element, written out as a specialization.
+// FUNCTION: STARFLEETOP 0x0052ad9b
+template<> std::vector< fn_0052ad9b_elem >& std::vector< fn_0052ad9b_elem >::operator=( const std::vector< fn_0052ad9b_elem >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0052ad9b_use( std::vector< fn_0052ad9b_elem >& v, const std::vector< fn_0052ad9b_elem >& other )
+{
+	v = other;
 }

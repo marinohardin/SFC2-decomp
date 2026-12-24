@@ -121,4 +121,13 @@ public:
 	int32u field_70;
 };
 
+#include "Common/DataStore/DataStoreInput.h"
+
+namespace nDataStore
+{
+// Defined in unsorted/fn_0053D691.cpp (0x0053d754, 0x0053d847).
+template<> tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >& value );
+template<> tInput& operator>>( tInput& input, std::vector< tTeamInfo >& value );
+}
+
 #endif

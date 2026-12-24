@@ -30,6 +30,17 @@ tEmpireEconomicStatus::~tEmpireEconomicStatus()
 	optex->~tOptex();
 }
 
+// HYPOTHESIS: a locked read of the third float.
+// FUNCTION: STARFLEETOP 0x005b681f
+float tEmpireEconomicStatus::fn_005b681f()
+{
+	tOptex* optex = (tOptex*)&field_0c[0x0c];
+	optex->Enter();
+	float value = *(float*)&field_0c[8];
+	optex->Leave();
+	return value;
+}
+
 // HYPOTHESIS: field_0c holds three floats and, at +0x18 of the object, a tOptex.
 // FUNCTION: STARFLEETOP 0x005b68a4
 void tEmpireEconomicStatus::fn_005b68a4( nDataStore::tInput& input )

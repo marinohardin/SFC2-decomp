@@ -14,11 +14,11 @@ int tSFCStream::mGetVersionNumber()
 
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
 // next, as 0x006e3750 does. Only the element's destructor (0x006dbc40) is known.
-class tElement_006dbc40
-{
-public:
-	~tElement_006dbc40();
-};
+#include "unsorted/tElement_006dbc40.h"
+
+
+
+
 
 class tObject_006d2b30
 {

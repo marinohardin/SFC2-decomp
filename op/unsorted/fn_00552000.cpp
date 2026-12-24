@@ -1,4 +1,5 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define tAICharacterParameters_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: see the header
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_00552000.cpp
 // Functions: 0x00552153 to 0x005529d7, 16 in op/UNITS.tsv
@@ -14,6 +15,66 @@
 // The vector's range members below are defined further down; they are specialised before assign uses them.
 template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L );
 template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
+
+// The element's construction is claimed below, at 0x00552793.
+namespace std
+{
+template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V );
+}
+
+// MATCH-ONLY: the library's vector destructor, written out so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x005521be
+template<>
+inline std::vector< tAICharacterParameters >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the destructor.
+#pragma inline_depth( 0 )
+void fn_emit_005521be( std::vector< tAICharacterParameters > *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
+
+// The library's vector assignment, written out as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x005521f3
+template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005521f3_use( std::vector<tAICharacterParameters> * parameters, const std::vector<tAICharacterParameters> & other )
+{
+	*parameters = other;
+}
 
 // FUNCTION: STARFLEETOP 0x005523cb
 template<> void std::vector<tAICharacterParameters>::assign( const_iterator _F, const_iterator _L )
@@ -152,6 +213,9 @@ template<> inline void _Construct( tAICharacterParameters * _P, const tAICharact
 	new ( (void *)_P ) tAICharacterParameters( _V );
 }
 }
+
+// The implicit destructor of tAICharacterParameters.
+// FUNCTION: STARFLEETOP 0x005527c0 ??1tAICharacterParameters@@UAE@XZ
 
 // The implicit assignment operator of tAICharacterParameters (the vector's copies call it).
 // FUNCTION: STARFLEETOP 0x00552804 ??4tAICharacterParameters@@QAEAAV0@ABV0@@Z

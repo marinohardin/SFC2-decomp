@@ -13,11 +13,26 @@ template<> tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate();
 
 extern "C" int atexit(void (*func)(void));
 
+template<> tAllocatedClass* tClassAllocator<tTurn>::mAllocate();
+
 // FUNCTION: STARFLEETOP 0x005416e2
 template<>
 tClassAllocator<tTurn>::tClassAllocator()
 {
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tTurn ), this );
+}
+
+// MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054171e
+template<>
+tAllocatedClass* tClassAllocator<tTurn>::mAllocate()
+{
+	tTurn* pClass = new tTurn();
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

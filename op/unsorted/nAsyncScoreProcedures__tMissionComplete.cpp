@@ -3,15 +3,15 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only what the deleting destructor needs is declared; RTTI names the class.
-namespace nAsyncScoreProcedures { class tMissionComplete
-	{
-	public:
-		virtual ~tMissionComplete();
-		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-		tMissionComplete* scalar_deleting_destructor( unsigned char flags );
-	};
-}
+#include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0059ca20
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so

@@ -18,12 +18,21 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// HYPOTHESIS: the class of the callee 0x005a9959 and its argument type are unknown.
+class fn_005a9959_object
+{
+public:
+	void fn_005a9959( int value );
+};
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
 class fn_005bbcab_owner
 {
 public:
 	// HYPOTHESIS: 0x005bb7d9 is taken to be this class's: it locks the same optex at +0x18.
 	int fn_005bb7d9( unsigned long mask );
+	// HYPOTHESIS: taken to be this class's: same optex at +0x18, same member at +0x7e0.
+	void fn_005bbc61( int value );
 	int *fn_005bbcab();
 
 	char	pad00[0x18];
@@ -47,6 +56,16 @@ int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
 	m_18.Leave();
 
 	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x005bbc61
+void fn_005bbcab_owner::fn_005bbc61( int value )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	((fn_005a9959_object *)&m_7e0)->fn_005a9959( value );
+
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005bbcab
@@ -98,6 +117,9 @@ void fn_005bc161_tree::FUN_005bbf18()
 	::operator delete(_Nil);
 	_Nil = 0;
 }
+
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::iterator std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V );
 
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types,
 // with the map's insert inlined into it.

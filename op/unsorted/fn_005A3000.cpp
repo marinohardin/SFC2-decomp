@@ -5,6 +5,10 @@
 
 #include "Common/Thread/Optex.h"
 #include "unsorted/nAsyncScoreProcedures__tTurnBreak.h"
+#include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
+#include "unsorted/nAsyncScoreProcedures__tPlaceBase.h"
+#include "unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.h"
+#include "unsorted/nAsyncScoreProcedures__tRemoveBase.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -56,6 +60,10 @@ class fn_005a3003_owner
 public:
 	void fn_005a3003( fn_005a3003_object **out );
 	void fn_005a3067( nAsyncScoreProcedures::tTurnBreak **out );
+	void fn_005a30ce( nAsyncScoreProcedures::tMissionComplete **out );
+	void fn_005a3197( nAsyncScoreProcedures::tPlaceBase **out );
+	void fn_005a3135( nAsyncScoreProcedures::tPostMissionTeamUpdate **out );
+	void fn_005a31fe( nAsyncScoreProcedures::tRemoveBase **out );
 
 	char	pad00[0xb8];
 	tOptex	m_b8;
@@ -73,6 +81,34 @@ void fn_005a3003_owner::fn_005a3067( nAsyncScoreProcedures::tTurnBreak **out )
 {
 	tOptex::tGuard guard( &m_b8 );
 	*out = new nAsyncScoreProcedures::tTurnBreak( this );
+}
+
+// FUNCTION: STARFLEETOP 0x005a30ce
+void fn_005a3003_owner::fn_005a30ce( nAsyncScoreProcedures::tMissionComplete **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+	*out = new nAsyncScoreProcedures::tMissionComplete( this );
+}
+
+// FUNCTION: STARFLEETOP 0x005a3135
+void fn_005a3003_owner::fn_005a3135( nAsyncScoreProcedures::tPostMissionTeamUpdate **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+	*out = new nAsyncScoreProcedures::tPostMissionTeamUpdate();
+}
+
+// FUNCTION: STARFLEETOP 0x005a3197
+void fn_005a3003_owner::fn_005a3197( nAsyncScoreProcedures::tPlaceBase **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+	*out = new nAsyncScoreProcedures::tPlaceBase( this );
+}
+
+// FUNCTION: STARFLEETOP 0x005a31fe
+void fn_005a3003_owner::fn_005a31fe( nAsyncScoreProcedures::tRemoveBase **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+	*out = new nAsyncScoreProcedures::tRemoveBase();
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.

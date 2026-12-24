@@ -5,6 +5,12 @@
 
 #include "unsorted/tServerSettings.h"
 
+// FUNCTION: STARFLEETOP 0x005d4889
+tServerSettings::tServerSettings()
+	: tSettings( std::string( "ServerSettings.gf" ), false )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005d48bb
 // FUNCTION: STARFLEETOP 0x005d48d7
 tServerSettings::~tServerSettings()

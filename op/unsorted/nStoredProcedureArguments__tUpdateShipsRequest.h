@@ -12,6 +12,9 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tShip.h"
 
+// The destructor is specialized in unsorted/fn_0054D244.cpp.
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
+
 namespace nStoredProcedureArguments
 {
 	class tUpdateShipsRequest : public nSwitch::tRequestWithResponse

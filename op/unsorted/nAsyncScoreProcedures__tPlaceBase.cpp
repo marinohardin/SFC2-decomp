@@ -22,24 +22,24 @@
 
 
 
-namespace nAsyncScoreProcedures
-{
+#include "unsorted/nAsyncScoreProcedures__tPlaceBase.h"
 
-	// Name from the exe's RTTI (.?AVtPlaceBase@nAsyncScoreProcedures@@).
-	class tPlaceBase : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tPlaceBase();
 
-	protected:
-		int8u field_44[0x4];
-		nDatabase::tID field_48;
-		nDatabase::tID field_58;
-		int8u field_68[0x8];
-		nStoredProcedureArguments::tMetaMapHexRequest field_70;
-	};
 
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncScoreProcedures;
 

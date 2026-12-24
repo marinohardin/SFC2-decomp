@@ -47,6 +47,8 @@ struct fn_005c72c4_tree
 	iterator begin() { return (iterator(_Head->_Left)); }
 	iterator fn_005c73b9(node *_X, node *_Y, const fn_00715c00_key &_V);
 	_Pairib fn_005c72c4(const fn_00715c00_key &_V);
+	// HYPOTHESIS: _Init(), with a nil node per tree.
+	void fn_005c7369();
 };
 
 #include "unsorted/nSwitch__tUniqueName.h"
@@ -75,6 +77,32 @@ void fn_emit_005c7214(fn_005c7214_object* p)
 	p->fn_005c7214_object::~fn_005c7214_object();
 }
 
+#include "unsorted/fn_005c764f_Tree.h"
+
+// HYPOTHESIS: the tree's _Min, the leftmost node under _P; the nil flag is at +0x75.
+inline fn_005c764f_Node *fn_005c7249_Min(fn_005c764f_Node *_P)
+{
+	while (!*((char *)_P->left + 0x75))
+		_P = _P->left;
+	return (_P);
+}
+
+// HYPOTHESIS: the increment of the iterator of the tree of 0x005c764f.
+// FUNCTION: STARFLEETOP 0x005c7249
+void fn_005c764f_Tree::iterator::fn_005c7249()
+{
+	if (!*((char *)ptr->right + 0x75))
+		ptr = fn_005c7249_Min(ptr->right);
+	else
+	{
+		fn_005c764f_Node *_P;
+		while (ptr == (_P = ptr->parent)->right)
+			ptr = _P;
+		if (ptr->right != _P)
+			ptr = _P;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005c72c4
 fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_V)
 {
@@ -97,6 +125,68 @@ fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_
 	if (_P._Ptr->_Value.fn_00715c00(_V))
 		return (_Pairib(fn_005c73b9(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
+}
+
+// HYPOTHESIS: the whole node of that tree: 0x78 bytes, the colour at +0x74, the nil flag at +0x75.
+struct fn_005c7369_node
+{
+	fn_005c7369_node *_Left;
+	fn_005c7369_node *_Parent;
+	fn_005c7369_node *_Right;
+	char m0c[0x68];
+	char _Color;
+	char _Isnil;
+};
+
+// HYPOTHESIS: the library's _Buynode(parent, colour) of that tree.
+inline fn_005c7369_node *fn_005c7369_Buynode(fn_005c7369_node *_Parg, char _Carg)
+{
+	fn_005c7369_node *_S = (fn_005c7369_node *)operator new(sizeof (fn_005c7369_node));
+	_S->_Parent = _Parg;
+	_S->_Color = _Carg;
+	_S->_Isnil = 0;
+	return (_S);
+}
+
+// FUNCTION: STARFLEETOP 0x005c7369
+void fn_005c72c4_tree::fn_005c7369()
+{
+#define FN_NIL ((fn_005c7369_node *&)_Nil)
+#define FN_HEAD ((fn_005c7369_node *&)_Head)
+	FN_NIL = fn_005c7369_Buynode(0, 1);
+	FN_NIL->_Isnil = 1;
+	FN_NIL->_Left = 0, FN_NIL->_Right = 0;
+	FN_HEAD = fn_005c7369_Buynode(FN_NIL, 0);
+	FN_HEAD->_Left = FN_HEAD, FN_HEAD->_Right = FN_HEAD;
+	_Size = 0;
+#undef FN_NIL
+#undef FN_HEAD
+}
+
+// HYPOTHESIS: the tree's _Max, the rightmost node under _P.
+inline fn_005c7369_node *fn_005c7503_Max(fn_005c7369_node *_P)
+{
+	while (!_P->_Right->_Isnil)
+		_P = _P->_Right;
+	return (_P);
+}
+
+// FUNCTION: STARFLEETOP 0x005c7503
+void fn_005c72c4_tree::iterator::fn_005c7503()
+{
+#define FN_PTR ((fn_005c7369_node *&)_Ptr)
+	if (FN_PTR->_Color == 0 && FN_PTR->_Parent->_Parent == FN_PTR)
+		FN_PTR = FN_PTR->_Right;
+	else if (!FN_PTR->_Left->_Isnil)
+		FN_PTR = fn_005c7503_Max(FN_PTR->_Left);
+	else
+	{
+		fn_005c7369_node *_P;
+		while (FN_PTR == (_P = FN_PTR->_Parent)->_Left)
+			FN_PTR = _P;
+		FN_PTR = _P;
+	}
+#undef FN_PTR
 }
 
 #include "Common/Thread/Optex.h"

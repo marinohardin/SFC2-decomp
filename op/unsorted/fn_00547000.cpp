@@ -44,6 +44,8 @@ fn_0040651e_type* tNewsStory::fn_00547450( int ascii ) const
 	return (fn_0040651e_type*)&fIdiom.fn_005d392a( ascii );
 }
 
+template<> tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate();
+
 // HYPOTHESIS: the SDK's allocator idiom for the news story class (its global is in
 // unsorted/fn_00546000.cpp).
 // FUNCTION: STARFLEETOP 0x00547492
@@ -51,6 +53,19 @@ template<>
 tClassAllocator<tNewsStory>::tClassAllocator()
 {
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tNewsStory ), this );
+}
+
+// MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x005474ce
+template<>
+tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate()
+{
+	tNewsStory* pClass = new tNewsStory();
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
 }
 
 // HYPOTHESIS: the SDK's allocator idiom for the notify class; the global sits at 0x00c384e0

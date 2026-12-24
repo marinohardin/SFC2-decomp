@@ -1,5 +1,54 @@
 #include "unsorted/tMetaClientChatPanelCreator.h"
 
+// The SDK's template bodies, which Common/MemberCallback.h leaves to the units that instantiate
+// them.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. The original sets no unwind state before
+// the guard's release, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// Inline in the SDK; Optex.h declares it only.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// Emitted here, not in unsorted/tMetaClientChatPanel.cpp: it needs a Leave that cannot throw.
+// FUNCTION: STARFLEETOP 0x005fc2a0
+void tMetaClientChatPanel::fn_slot4()
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_0071b620( 0,new tMemberCallback<tMetaClientChatPanel,nSwitch::tAsyncProcedure**>( this, &tMetaClientChatPanel::fn_005fc7c3 ) );
+}
 
 // FUNCTION: STARFLEETOP 0x005fc84e
 tMetaClientChatPanelCreator::tMetaClientChatPanelCreator()

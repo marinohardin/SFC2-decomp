@@ -12,25 +12,25 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// Name from the exe's RTTI; base tRelay from the RTTI hierarchy, the slots from its vtable at
-// 0x007b2e58.
-class tDataBaseHandler : public tRelay
-{
-public:
-	tDataBaseHandler();						// STARFLEETOP 0x00574544
-	virtual ~tDataBaseHandler();			// STARFLEETOP 0x005745b4
-	// Slot 4 (0x00574602).
-	virtual void	fn_slot4( void );
+#include "unsorted/tDataBaseHandler.h"
 
-	// HYPOTHESIS: slot 3 of the vtable (0x00574f77), the derived relays' fn_slot3; kept as a
-	// plain member under its old symbol.
-	bool fn_00574f77();
 
-protected:
-	// HYPOTHESIS: the member's type is the class the constructor allocates.
-	nAsyncDatabaseProcedure::tAsyncDatabaseSingle*	field_d0;
-};
-typedef char tDataBaseHandler_size_is_0xd4[sizeof(tDataBaseHandler) == 0xd4 ? 1 : -1];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
