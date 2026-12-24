@@ -3,7 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
+#include <vector>
 #include "Tiger/tstring.h"
+#include "unsorted/tShip.h"
 #include "unsorted/tNetMsg_kCreateShipFromSpec.h"
 
 // HYPOTHESIS: the class is not known; its destructor destroys the two strings.
@@ -97,8 +100,24 @@ public:
 struct fn_0045c8e3_elem
 {
 	virtual ~fn_0045c8e3_elem();
-	void fn_0045cf8a(const fn_0045c8e3_elem&);
-	char pad04[0x54];
+	fn_0045c8e3_elem &fn_0045cf8a(const fn_0045c8e3_elem&);
+
+	// HYPOTHESIS: the members by the widths of the copies; +0x2c is not copied.
+	int		m_04;
+	char	m_08;
+	std::string	m_0c;
+	int		m_1c;
+	int		m_20;
+	int		m_24;
+	int		m_28;
+	int		m_2c;
+	int		m_30;
+	char	m_34;
+	int		m_38;
+	std::vector<tShip>	m_3c;
+	int		m_4c;
+	int		m_50;
+	char	m_54;
 };
 
 class tPlayingTeamInfo;
@@ -198,6 +217,16 @@ class fn_0045cb3f_vector
 {
 public:
 	void fn_0045cb3f();
+	// HYPOTHESIS: the vector's erase of one element.
+	tNetMsg_kCreateShipFromSpec* fn_0045cc0e(tNetMsg_kCreateShipFromSpec* _P);
+	static tNetMsg_kCreateShipFromSpec* copy(const tNetMsg_kCreateShipFromSpec* _F,
+		const tNetMsg_kCreateShipFromSpec* _L, tNetMsg_kCreateShipFromSpec* _X)
+		{for (; _F != _L; ++_X, ++_F)
+			_X->fn_0045993d(*_F);
+		return (_X); }
+	void _Destroy(tNetMsg_kCreateShipFromSpec* _F, tNetMsg_kCreateShipFromSpec* _L)
+		{for (; _F != _L; ++_F)
+			_F->tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec(); }
 
 	char	m00;
 	tNetMsg_kCreateShipFromSpec*	_First;
@@ -248,6 +277,17 @@ void fn_0045cbfa_list::fn_0045cbfa()
 	fn_0045cb86(iterator(m_4->next), iterator(m_4));
 }
 
+#pragma inline_depth( 1 )
+// FUNCTION: STARFLEETOP 0x0045cc0e
+tNetMsg_kCreateShipFromSpec* fn_0045cb3f_vector::fn_0045cc0e(tNetMsg_kCreateShipFromSpec* _P)
+{
+	copy(_P + 1, _Last, _P);
+	_Destroy(_Last - 1, _Last);
+	--_Last;
+	return (_P);
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the library's subtree erase; m_8 is the nil node, and a node's first and third
 // words are its children.
 // FUNCTION: STARFLEETOP 0x0045cc74
@@ -284,5 +324,29 @@ fn_0045cf63_owner& fn_0045cf63_owner::fn_0045cf63(const fn_0045cf63_owner& other
 	m_c = other.m_c;
 	m_10 = other.m_10;
 	m_14 = other.m_14;
+	return *this;
+}
+
+// The assignment of the ships is claimed on its specialization in fn_0045D000.cpp.
+template<>
+std::vector< tShip >& std::vector< tShip >::operator=( const std::vector< tShip >& _X );
+
+// FUNCTION: STARFLEETOP 0x0045cf8a
+fn_0045c8e3_elem &fn_0045c8e3_elem::fn_0045cf8a(const fn_0045c8e3_elem& other)
+{
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_0c = other.m_0c;
+	m_1c = other.m_1c;
+	m_20 = other.m_20;
+	m_24 = other.m_24;
+	m_28 = other.m_28;
+	m_30 = other.m_30;
+	m_34 = other.m_34;
+	m_38 = other.m_38;
+	m_3c = other.m_3c;
+	m_4c = other.m_4c;
+	m_50 = other.m_50;
+	m_54 = other.m_54;
 	return *this;
 }
