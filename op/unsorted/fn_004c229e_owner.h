@@ -31,6 +31,10 @@ public:
 	int fn_004ce4ea(int);
 	// 0x004c22e8: HYPOTHESIS: the width of a text.
 	int fn_004c22e8( const tString &text );
+	// 0x004c22b0 (ret 0x10): HYPOTHESIS: sets the object up with the font named by a string of
+	// the string table; the last argument is not used.
+	void fn_004c22b0( int a1, int a2, const char *name, int a4 );
+	void fn_004ce447( const tString &font, int a1, int a2 );
 
 	// HYPOTHESIS: a font (tBitmapFontEx) and six values; 0x004ce4ea copies them, taking its own font
 	// by name.

@@ -87,15 +87,15 @@ bool fn_0052635d_Type::fn_0052635d(float a)
     return false;
 }
 
-// HYPOTHESIS: class unknown; layout taken from the loads
-class fn_0052645c_Type {
-public:
-    char pad[0xa18];
-    float ma18;
-    float ma1c;
-    float fn_0052645c(float x);
-    float fn_0052648f(float x);
-};
+#include "unsorted/fn_0052645c_Type.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005263a3
 short tRealitiveFlightPath::fn_005263a3(float a, unsigned char index, long id)

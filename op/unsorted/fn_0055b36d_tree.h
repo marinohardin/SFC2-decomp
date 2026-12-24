@@ -26,6 +26,9 @@ public:
 	iterator erase( iterator first, iterator last );
 	iterator fn_0055b810( iterator where );
 	void fn_0055bb82( node* root );
+	// HYPOTHESIS: the left and the right rotation, as fn_0055b247_tree's.
+	void fn_00556fd0( node* x );
+	void fn_00558526( node* x );
 	// HYPOTHESIS: the tree's destructor.
 	void fn_0055b20f();
 

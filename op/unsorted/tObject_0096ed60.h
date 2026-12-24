@@ -7,7 +7,11 @@
 #include "Common/BaseTypes.h"
 #include <xstring>	// std::string,without the locale statics <string> brings in
 
+#include "unsorted/fn_0052dbc7_owner.h"
+
 class tString;
+class fn_0052b2d1_Member;
+class fn_0052e3a5_owner;
 struct tShipSystemsInfo;
 
 // HYPOTHESIS: a ship the mission asks for, 0x48 bytes; 0x0052ea12 copies one into the record below
@@ -83,6 +87,8 @@ public:
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();
+	// HYPOTHESIS: takes the first member of the object at 0x00c2f468 (0x005351c1).
+	void fn_0052c03b(fn_0052b2d1_Member *aMember);
 	// HYPOTHESIS: 0x0052ea12 passes a ship of the mission and takes a type name from the string.
 	void fn_0052ca57(fn_0045c2be_arg *aShip, std::string *aName);
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
@@ -109,6 +115,15 @@ public:
 	int fn_0052da6d(int a, int rank);
 	const tString &fn_0052da80(int a, int rank);
 	int fn_0052da93(int a, int rank);
+
+	// HYPOTHESIS: only the members 0x0052bf32 writes or reads are placed.
+	char	m_00[0x34];
+	fn_0052dbc7_owner	m_34;
+	char	m_40[0x44 - 0x40];
+	bool	m_44;
+	fn_0052e3a5_owner *	m_48;
+	char	m_4c[0xa8 - 0x4c];
+	bool	m_a8;
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

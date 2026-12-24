@@ -2,7 +2,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 // The classes are in unsorted/nStoredProcedureArguments__tCreateShipsRequest.h; empty lines keep
 // the line numbers.
-
+#include "unsorted/tMetaSpecLoader.h"
 
 
 
@@ -39,6 +39,27 @@
 // FUNCTION: STARFLEETOP 0x005577ba ??1tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005577fe ??1tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
+// MATCH-ONLY: the library's _Ucopy, calling the construct helper by the name the tree gives it.
+void fn_005578e5(tMetaSpecLoader::tCreateShipParams* _P, int _V);
+
+inline fn_005578b0_Element* fn_00557842_ucopy( const fn_005578b0_Element* _F, const fn_005578b0_Element* _L,
+	fn_005578b0_Element* _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		fn_005578e5( (tMetaSpecLoader::tCreateShipParams*)_P, (int)_F );
+	return _P;
+}
+
+// HYPOTHESIS: the library vector's copy constructor, written out on the class's layout.
+// FUNCTION: STARFLEETOP 0x00557842
+fn_005578b0_Vector::fn_005578b0_Vector( const fn_005578b0_Vector& other )
+{
+	m00 = other.m00;
+	m04 = std::allocator<fn_005578b0_Element>().allocate( other.m04 == 0 ? 0 : other.m08 - other.m04, (void*)0 );
+	m08 = fn_00557842_ucopy( other.m04, other.m08, m04 );
+	m0c = m08;
+}
 
 // FUNCTION: STARFLEETOP 0x005578b0
 void fn_005578b0_Vector::fn_005578b0()

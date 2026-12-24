@@ -12,6 +12,21 @@
 namespace std
 {
 
+template<> list< pair<long, long> >::_Nodeptr list< pair<long, long> >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
+// MATCH-ONLY: the library's insert, written out in the same way.
+// FUNCTION: STARFLEETOP 0x00510917
+template<> list< pair<long, long> >::iterator list< pair<long, long> >::insert( iterator _P, const pair<long, long>& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Acc::_Prev( _S ) = _Buynode( _S, _Acc::_Prev( _S ) );
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
 // FUNCTION: STARFLEETOP 0x00510955
 template<> list< pair<long, long> >::_Nodeptr list< pair<long, long> >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
 {

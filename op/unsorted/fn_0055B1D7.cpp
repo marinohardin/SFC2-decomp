@@ -79,6 +79,7 @@
 
 
 #include "unsorted/fn_0053aab4_copy.h"
+#include "unsorted/fn_005f3dfb_tree.h"
 
 // FUNCTION: STARFLEETOP 0x0055b1d7
 void fn_0055b247_tree::fn_0055b1d7()
@@ -205,6 +206,13 @@ struct fn_0055bf76_value
 
 #include "unsorted/fn_0055dd78_erase.h"
 
+// FUNCTION: STARFLEETOP 0x0055b3e1
+fn_005f3dfb_iterator fn_005f3dfb_tree::fn_0055b3e1(const nDatabase::tID& key)
+{
+	fn_005f3dfb_iterator p(fn_005f428d(key));
+	return (p.node == end().node || key < p.node->value ? end() : p);
+}
+
 // HYPOTHESIS: the _Copy of another such tree.
 struct fn_0055baf2_Node
 {
@@ -324,6 +332,14 @@ void fn_0055b247_tree::fn_0055b7d8( node* root )
 
 struct fn_0055bf23_elem;
 void fn_0055be88(fn_0055bf23_elem* _P, const fn_0055bf23_elem& _V);
+
+// HYPOTHESIS: the single-element erase of the tree of 0x0055b36d, as 0x0055b4ec.
+// FUNCTION: STARFLEETOP 0x0055b810
+fn_0055b36d_tree::iterator fn_0055b36d_tree::fn_0055b810( iterator where )
+{
+	FN_0055DD78_ERASE_BODY( node, where, m_node, m_head, m_nil, m_size, 0x228,
+		( (fn_0055bf8c_Pair*)( (char*)y + 0xc ) )->~fn_0055bf8c_Pair() )
+}
 
 // FUNCTION: STARFLEETOP 0x0055baf2
 fn_0055baf2_Node* fn_0055baf2_Tree::fn_0055baf2(fn_0055baf2_Node* x, fn_0055baf2_Node* parent)

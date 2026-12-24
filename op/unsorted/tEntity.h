@@ -71,6 +71,7 @@ public:
 // vfunctionN is slot N-1 of the vftable (0x00795cb4, 22 slots); slot 0 is the scalar deleting
 // destructor.
 // HYPOTHESIS: the slots not yet recovered are placeholders that keep the vftable order.
+class tETrait;
 class tEntity
 {
 public:
@@ -166,7 +167,7 @@ public:
 #ifdef TENTITY_TRAIT_LIST
 	// MATCH-ONLY: declared for unsorted/fn_00410000.cpp alone: one more member seen by every unit
 	// changes VC6's code for tDroneRack::vfunction23 (0x004dae0e).
-	bool fn_00410339(class tETrait *aTrait);	// adds the trait to the list at +0x10
+	bool fn_00410339(tETrait *aTrait);	// adds the trait to the list at +0x10
 #endif
 };
 

@@ -22,6 +22,9 @@ public:
 	// tValue<long>), stores twice it in field_180 and the state as vfunction43.
 	virtual void vfunction1( long param_1 );
 
+	// 0x004c9848 (ret 4): HYPOTHESIS: selects or clears the button.
+	void fn_004c9848( bool selected );
+
 	bool field_17c;	// selected
 	int field_180;	// the state for the value (twice the value)
 };

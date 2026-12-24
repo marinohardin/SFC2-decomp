@@ -275,17 +275,17 @@ int fn_0052dbb6_owner::fn_0052dbb6(int a1)
 	return fn_0052dda9(m_8, 1, a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052dbc7_owner
-{
-public:
-	int fn_0052dbc7();
-	int fn_0052dc9d(int, int);
+#include "unsorted/fn_0052dbc7_owner.h"
 
-	char	pad00[0x4];
-	int	m_4;
-	int	m_8;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052dbc7
 int fn_0052dbc7_owner::fn_0052dbc7()

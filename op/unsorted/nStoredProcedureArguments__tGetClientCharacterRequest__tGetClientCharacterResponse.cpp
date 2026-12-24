@@ -8,7 +8,7 @@
 #include "Common/DateAndTime.h"
 
 // HYPOTHESIS: writes the response's list to the stream, the output twin of fn_00554004.
-void fn_00553fa5( nDataStore::tOutput& output, const tAddItem& item );
+nDataStore::tOutput& fn_00553fa5(nDataStore::tOutput& output, const tAddItem& item );
 
 namespace nStoredProcedureArguments
 {

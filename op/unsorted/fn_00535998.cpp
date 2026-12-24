@@ -28,6 +28,54 @@ tInput& tInput::operator>>( int32u& value )
 	return *this;
 }
 
+}
+
+#include "unsorted/fn_004630dd_insert.h"
+
+// The library's vector::resize (here) and vector::erase (below) for tShipStrength.
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+template<> std::vector< tShipStrength >::iterator std::vector< tShipStrength >::erase( iterator _F, iterator _L );
+
+// FUNCTION: STARFLEETOP 0x005359b6
+template<> void std::vector< tShipStrength >::resize( size_type _N, const tShipStrength& _X )
+{
+	if( size() < _N )
+		insert( end(), _N - size(), _X );
+	else if( _N < size() )
+		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: never called; this makes VC6 emit resize, which is a specialization.
+void fn_005359b6_use( std::vector< tShipStrength >* v, const tShipStrength& value )
+{
+	void (std::vector< tShipStrength >::*resize)( unsigned int, tShipStrength const& ) = &std::vector< tShipStrength >::resize;
+	(v->*resize)( 1, value );
+}
+
+#include "unsorted/fn_00535a23_owner.h"
+
+// FUNCTION: STARFLEETOP 0x00535a23
+int fn_00535a23_owner::fn_00535a23(int a1, int a2)
+{
+	fn_00535c7d(m_4, m_8);
+	return fn_00535a47(m_4, a1, a2);
+}
+
+// HYPOTHESIS: the library's copy over tShipStrengths.
+tShipStrength* fn_00535daf( tShipStrength* first, tShipStrength* last, tShipStrength* dest );
+
+// FUNCTION: STARFLEETOP 0x00535c7d
+template<> std::vector< tShipStrength >::iterator std::vector< tShipStrength >::erase( iterator _F, iterator _L )
+{
+	iterator _S = fn_00535daf( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
+
+namespace nDataStore
+{
+
 // HYPOTHESIS: the element is tShipStrength, as for the input operator at 0x00535d1b.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00535cc2
@@ -46,27 +94,6 @@ template<> tOutput& operator<<( tOutput& output, const std::vector< tShipStrengt
 	return output;
 }
 
-}
-
-#include "unsorted/fn_00535a23_owner.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-// FUNCTION: STARFLEETOP 0x00535a23
-int fn_00535a23_owner::fn_00535a23(int a1, int a2)
-{
-	fn_00535c7d(m_4, m_8);
-	return fn_00535a47(m_4, a1, a2);
 }
 
 // HYPOTHESIS: the input operator of a vector of tShipStrength; the vector's out-of-line members
@@ -89,4 +116,14 @@ nDataStore::tInput& fn_00535d1b( nDataStore::tInput& input, std::vector< tShipSt
 	}
 
 	return input;
+}
+
+// HYPOTHESIS: the library's copy over tShipStrengths; its element assignment is the by-value
+// member at 0x00535877.
+// FUNCTION: STARFLEETOP 0x00535daf
+tShipStrength* fn_00535daf( tShipStrength* first, tShipStrength* last, tShipStrength* dest )
+{
+	for( ; first != last; ++dest, ++first )
+		dest->fn_00535877( *first );
+	return dest;
 }

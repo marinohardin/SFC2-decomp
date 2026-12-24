@@ -6,6 +6,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tStoresState__tFighterInfo.h"
 #include "unsorted/tStoresState.h"
+#include "unsorted/fn_00452b6f_elem.h"
 
 // HYPOTHESIS: a tree iterator and its node (value up to +0x78, colour +0x78, is-nil +0x79); the
 // owning tree is unknown.
@@ -73,6 +74,44 @@ struct fn_0055a62f_tree
 
 
 
+
+// MATCH-ONLY: the library's vector assignment for this element, written out as the instance's
+// explicit specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x0055a39f
+template<>
+std::vector< fn_00452b6f_elem >& std::vector< fn_00452b6f_elem >::operator=( const std::vector< fn_00452b6f_elem >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the assignment above out of line.
+void fn_0055a39f_use( std::vector< fn_00452b6f_elem >& a, const std::vector< fn_00452b6f_elem >& b )
+{
+	a = b;
+}
 
 // FUNCTION: STARFLEETOP 0x0055a5dd
 fn_0055a5dd_Pair::fn_0055a5dd_Pair(const nDatabase::tID& a, const tStoresState::tItemRates& b)

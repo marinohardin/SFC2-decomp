@@ -73,6 +73,9 @@ struct tRect
 		top  += (short)deltaY;  bottom += (short)deltaY;
 	};
 
+#ifdef TRECT_CLIP_OUT_OF_CLASS
+	inline void mClip( const tRect *pC );
+#else
 	inline void mClip( const tRect *pC )
 	{
 		if ( left < pC->left )		left	= pC->left;
@@ -80,6 +83,7 @@ struct tRect
 		if ( right > pC->right )	right	= pC->right;
 		if ( bottom > pC->bottom )	bottom	= pC->bottom;
 	};
+#endif
 
 	void mMakeClippedRect( const tRect *pClip, tRect *pNewRect ) const;
 
@@ -358,5 +362,19 @@ inline tVisObject::~tVisObject() {
 #endif
 
 typedef char tVisObject_size_check[ sizeof( tVisObject ) == 0x64 ? 1 : -1 ];
+
+// MATCH-ONLY: the claimed out-of-class form of tRect::mClip, for the unit that emits it. For every
+// other unit the body stays inside the class: defined outside, it changes the code VC6 generates
+// for 0x0048e7be.
+#ifdef TRECT_CLIP_OUT_OF_CLASS
+// FUNCTION: STARFLEETOP 0x004c2410
+inline void tRect::mClip( const tRect *pC )
+{
+	if ( left < pC->left )		left	= pC->left;
+	if ( top < pC->top )		top		= pC->top;
+	if ( right > pC->right )	right	= pC->right;
+	if ( bottom > pC->bottom )	bottom	= pC->bottom;
+}
+#endif
 
 #endif	// tVisObject_h

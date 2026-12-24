@@ -2,6 +2,8 @@
 // Functions: 0x004c2264 to 0x004c2410, 9 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+// MATCH-ONLY: this unit emits the claimed copy of tRect::mClip (0x004c2410), see tVisObject.h.
+#define TRECT_CLIP_OUT_OF_CLASS
 #include "unsorted/tValueBase.h"
 
 // The class is in unsorted/fn_004c2264_owner.h; empty lines keep the line numbers.
@@ -61,4 +63,38 @@ fn_004c229e_owner * fn_004c229e_owner::fn_004c229e(int a1)
 {
 	fn_004ce4ea(a1);
 	return this;
+}
+
+#include "Tiger/tstring.h"
+#include "Tiger/tgStrMgr.h"
+#include "unsorted/tBitmapFontEx.h"
+#include "unsorted/tVisObject.h"
+
+extern tStrMgrCore g_0092e458;
+
+// FUNCTION: STARFLEETOP 0x004c22b0
+void fn_004c229e_owner::fn_004c22b0( int a1, int a2, const char *name, int a4 )
+{
+	// MATCH-ONLY: the empty body at 0x005d80e0, called with the object in ecx, as the destructor does.
+	typedef void (__fastcall *fn_005d80e0_Call)( void * );
+	((fn_005d80e0_Call)fn_005d80e0)( this );
+	int index = g_0092e458.mGetStringIndex( name );
+	const tString &font = g_0092e458.mGetGrpStr( index, 0 );
+	fn_004ce447( font, a1, a2 );
+}
+
+// FUNCTION: STARFLEETOP 0x004c22e8
+int fn_004c229e_owner::fn_004c22e8( const tString &text )
+{
+	tBitmapFontEx *font = (tBitmapFontEx *)m_00.field_00;
+	if ( font )
+		return font->vfunction3( ((tString &)text).mWideStr(), -1 );
+	return 0;
+}
+
+// MATCH-ONLY: takes the address of tRect::mClip so that this unit emits its out-of-line copy
+// (0x004c2410).
+void (tRect::*fn_004c2410_mClip())( const tRect * )
+{
+	return &tRect::mClip;
 }

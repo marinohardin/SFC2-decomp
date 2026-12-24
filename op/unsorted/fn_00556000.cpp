@@ -2,7 +2,7 @@
 // Functions: 0x00556552 to 0x0055664e, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #include "unsorted/tSpecEntry.h"
 #include "Common/Database/DatabaseID.h"
 
@@ -43,4 +43,56 @@ int tSpecEntry::fn_0055657f()
 int fn_00556583_owner::fn_00556583()
 {
 	return m_3c;
+}
+
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/fn_005717f7_vector.h"
+
+class tObject;
+class fn_00534461_entry;
+
+// HYPOTHESIS: the owner of 0x0055664e, which the stream reader below calls on its vector with the
+// count; not yet claimed.
+class fn_0055664e_owner
+{
+public:
+	void fn_0055664e( unsigned int count );
+};
+
+// HYPOTHESIS: the SDK's template stream operators for vectors, instanced for a vector of floats
+// held as fn_005717f7_vector; the bodies are the templates'.
+// FUNCTION: STARFLEETOP 0x0055658f
+nDataStore::tOutput& fn_0055658f( nDataStore::tOutput& output, const fn_005717f7_vector& value )
+{
+	int32u size = value.m_first == 0 ? 0 : value.m_last - value.m_first;
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( void** i = value.m_first; i != value.m_last; i++ )
+	{
+		output << *(const float*)i;
+	}
+
+	return output;
+}
+
+// MATCH-ONLY: the erase and push_back the linker kept are those of vectors of pointers.
+// FUNCTION: STARFLEETOP 0x005565e9
+nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& value )
+{
+	((std::vector< tObject* >*)&value)->erase( (tObject**)value.m_first, (tObject**)value.m_last );
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	((fn_0055664e_owner*)&value)->fn_0055664e( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		float type;
+		input >> type;
+		((std::vector< fn_00534461_entry* >*)&value)->push_back( *(fn_00534461_entry**)&type );
+	}
+
+	return input;
 }

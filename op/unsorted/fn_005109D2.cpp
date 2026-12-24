@@ -21,6 +21,78 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
 
 #include "unsorted/fn_00510a85_object.h"
 
+#include <list>
+#include "unsorted/tObject_0051c280_arg.h"
+
+template<> std::list<tObject_0051c280_arg>::iterator std::list<tObject_0051c280_arg>::insert( iterator _P, const tObject_0051c280_arg& _X );
+
+// HYPOTHESIS: the list's node allocator, as in unsorted/fn_0051C000.cpp.
+int* __stdcall fn_005d6b3c(int* a, int* b);
+
+// HYPOTHESIS: class of 0x00510f8a; a list head pointer at +4 and an element count at +8.
+class fn_00510f8a_object {
+public:
+    void fn_00510f8a();
+    void fn_00510fad();
+    int pad00[1];
+    fn_005d6a72_list* m04;
+    int m08;
+};
+
+// HYPOTHESIS: the object held at +8 of the 0x00510ff6 class; only the callee is known.
+class fn_00511048_object;
+
+// HYPOTHESIS: class of 0x00510ff6; only the members this function touches are known.
+class fn_00510ff6_object {
+public:
+    void fn_00510ff6(int param_1);
+    int pad00[2];
+    fn_00511048_object* m08;
+};
+
+#include "unsorted/fn_00510f11_record.h"
+
+// HYPOTHESIS: the table of voice messages at 0x007ab110, ended by an id of -1.
+struct fn_007ab110_entry {
+    int m00;
+    int m04;
+    int m08;
+    int m0c;
+    int m10;
+};
+extern fn_007ab110_entry g_007ab110[];
+
+// HYPOTHESIS: the empty vector at +0xc: its allocator byte, then three null pointers.
+// MATCH-ONLY: serves 0x00510a05; with the four stores written in the constructor itself VC6 moves
+// the two -1 stores up to the call.
+struct fn_00510a05_vector {
+    char m00;
+    int m04;
+    int m08;
+    int m0c;
+    void Construct(const char& allocator) { m00 = allocator; m04 = 0; m08 = 0; m0c = 0; }
+};
+
+// HYPOTHESIS: the constructor; the list at +0 and the vector at +0xc are written out member by
+// member, both taking their empty allocator from the same uninitialized byte.
+// FUNCTION: STARFLEETOP 0x00510a05
+fn_00510a85_object::fn_00510a85_object()
+{
+    char allocator;
+    *(char*)&m00 = allocator;
+    m04 = (fn_005d6a72_list*)fn_005d6b3c(0, 0);
+    m08 = 0;
+    ((fn_00510a05_vector*)&m0c)->Construct(allocator);
+    m28 = -1;
+    m2c = -1;
+    m20 = 0;
+    pad18[1] = 0;
+    m24 = 0;
+    m30 = 0;
+    m31 = 0;
+    m34 = 0;
+}
+
 // HYPOTHESIS: a class derived from that list that owns a vector of pointers at +0xc.
 class fn_00510a50_object : public fn_005d6a72_list {
 public:
@@ -38,6 +110,21 @@ void fn_00510a85_object::fn_00510a85(int param)
 {
     if (!fn_00510e00() && m20 != 0)
         fn_00510c00(param);
+}
+
+// FUNCTION: STARFLEETOP 0x00510aa6
+void fn_00510a85_object::fn_00510aa6(int param)
+{
+    if (!fn_00510e00() && m20 >= 3) {
+        tObject_0051c280_arg entry;
+        entry.field_0x0 = -1;
+        entry.field_0x4 = param;
+        entry.field_0x8 = 3;
+        entry.field_0xc = 0;
+        entry.field_0x10 = 2;
+        ((std::list<tObject_0051c280_arg>*)this)->push_back(entry);
+        ((fn_00510f8a_object*)this)->fn_00510fad();
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00510af7
@@ -59,6 +146,34 @@ void fn_00510a85_object::fn_00510b1b()
 void fn_00510a85_object::fn_00510b46()
 {
     m0c.fn_00511007(m14);
+}
+
+// FUNCTION: STARFLEETOP 0x00510d8f
+void fn_00510a85_object::fn_00510d8f()
+{
+    for (int i = 0; g_007ab110[i].m00 != -1; i++) {
+        fn_00510f11_record rec;
+        rec.m04 = g_007ab110[i].m00;
+        rec.m00 = g_007ab110[i].m04;
+        rec.m0c = g_007ab110[i].m08;
+        rec.m10 = g_007ab110[i].m0c;
+        rec.m08 = g_007ab110[i].m10;
+        switch (rec.m08) {
+        case 2:
+            rec.m14 = 3;
+            break;
+        default:
+            rec.m14 = 3;
+            break;
+        case 3:
+            rec.m14 = 2;
+            break;
+        case 1:
+            rec.m14 = 4;
+            break;
+        }
+        ((fn_00510ff6_object*)&m0c)->fn_00510ff6((int)&rec);
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00510e00
@@ -128,16 +243,6 @@ bool fn_00510a85_object::fn_00510ee6()
     return false;
 }
 
-// HYPOTHESIS: a 24-byte record (six dwords) kept in a vector at +0x10/+0x14 of the 0x00510f11 class.
-struct fn_00510f11_record {
-    int m00;
-    int m04;
-    int m08;
-    int m0c;
-    int m10;
-    int m14;
-};
-
 // HYPOTHESIS: class of 0x00510f11; only the members this function touches are known.
 class fn_00510f11_object {
 public:
@@ -157,16 +262,6 @@ int fn_00510f11_object::fn_00510f11(int param_1, int param_2)
     }
     return -1;
 }
-
-// HYPOTHESIS: class of 0x00510f8a; a list head pointer at +4 and an element count at +8.
-class fn_00510f8a_object {
-public:
-    void fn_00510f8a();
-    void fn_00510fad();
-    int pad00[1];
-    fn_005d6a72_list* m04;
-    int m08;
-};
 
 // FUNCTION: STARFLEETOP 0x00510f8a
 void fn_00510f8a_object::fn_00510f8a()
@@ -200,17 +295,7 @@ void fn_00510f8a_object::fn_00510fad()
     }
 }
 
-// HYPOTHESIS: the object held at +8 of the 0x00510ff6 class; only the callee is known.
-class fn_00511048_object;
 void __stdcall fn_00511048(fn_00511048_object* object, int param_1, int param_2);
-
-// HYPOTHESIS: class of 0x00510ff6; only the members this function touches are known.
-class fn_00510ff6_object {
-public:
-    void fn_00510ff6(int param_1);
-    int pad00[2];
-    fn_00511048_object* m08;
-};
 
 // FUNCTION: STARFLEETOP 0x00510ff6
 void fn_00510ff6_object::fn_00510ff6(int param_1)

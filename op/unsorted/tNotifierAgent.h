@@ -38,6 +38,8 @@ public:
 	void fn_005cc674( const nSwitch::tUniqueName& name, int32 param_2 );
 	// HYPOTHESIS: the parameter type of 0x005cc09f is not recovered.
 	void fn_005cc09f( int32 param_1 );
+	// The shape of 0x005cbf61, in the unit before.
+	void fn_005cc050( const nDatabase::tID& id );
 	void fn_005cc6db( const nSwitch::tUniqueName& name, int32 param_2 );
 
 	// HYPOTHESIS: 0x00568b2e hands it the ID of each ship it repairs; 0x005682b2 the ID of each

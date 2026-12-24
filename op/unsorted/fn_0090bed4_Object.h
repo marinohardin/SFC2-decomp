@@ -77,8 +77,6 @@ public:
 	// HYPOTHESIS: gives the admiral of the team the value for the entity with the ID; with -1 for
 	// the team, every admiral at war with the entity's team.
 	bool fn_00522f7c(int aID, int aValue, int aTeam);
-	void fn_00522d5f(int param_1, int param_2, float param_3, int param_4);
-	void fn_00522d1f();
 	// HYPOTHESIS: a callback (cdecl, the object passed first) for an event about the ID at +0x16b6.
 	static void fn_005235e5(fn_0090bed4_Object *pThis, char param_2, int param_3, int param_4, int param_5);
 

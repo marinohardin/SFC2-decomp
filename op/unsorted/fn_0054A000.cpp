@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: the copy at 0x00535998
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp
 #include <string>
 #include <sstream>
 #include <vector>
@@ -10,6 +12,28 @@
 #include "unsorted/tSpecEntry.h"
 #include "Common/DynamicAllocator.h"
 #include "unsorted/tCampaignInfo.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tObject_0042772f.h"
+
+// MATCH-ONLY: the linker folded the erase of four-byte vectors into this instance.
+template<> std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
+
+// HYPOTHESIS: the owner is unknown; the string at +0xf8 is all the bytes show.
+class fn_0054a04e_owner
+{
+public:
+	void fn_0054a04e( const std::string& a1 );
+
+	char		pad00[0xf8];
+	std::string	m_f8;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a04e
+void fn_0054a04e_owner::fn_0054a04e( const std::string& a1 )
+{
+	m_f8 = a1;
+}
 
 // The class is in the header; empty lines keep the line numbers.
 #include "unsorted/fn_0054a068_owner.h"
@@ -319,4 +343,48 @@ tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate()
 	pClass->mSetAllocatorID( fAllocID );
 
 	return pClass;
+}
+
+// HYPOTHESIS: the vector writer for tCampaignInfo's list; the cast names the unsigned write, as
+// tCampaignInfo::StreamOut does for the same address.
+// FUNCTION: STARFLEETOP 0x0054a96f
+nDataStore::tOutput& fn_0054a96f( nDataStore::tOutput& output, const std::vector< long >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< long >::const_iterator i = value.begin(); i != value.end(); i++ )
+		output << (int32u)*i;
+
+	return output;
+}
+
+// HYPOTHESIS: the callee is unnamed; it reads as the vector's reserve.
+class fn_0054abc5_owner
+{
+public:
+	void fn_0054abc5( int32u size );
+};
+
+// HYPOTHESIS: the vector reader that pairs with the writer above; the casts name the folded
+// library members the original calls.
+// FUNCTION: STARFLEETOP 0x0054a9c5
+nDataStore::tInput& fn_0054a9c5( nDataStore::tInput& input, std::vector< long >& value )
+{
+	std::vector< tObject* >& objects = *(std::vector< tObject* >*)&value;
+	objects.erase( objects.begin(), objects.end() );
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	((fn_0054abc5_owner*)&value)->fn_0054abc5( size );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		int32u element;
+		input >> element;
+		((tObject_0042772f*)&value)->fn_0042772f( *(const int*)&element );
+	}
+
+	return input;
 }

@@ -93,10 +93,10 @@ int tShieldsPanel::fn_00491d91()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00491e52_objmc
+class fn_00491e52_objmc : public tMultiSelGroup
 {
-public:
-	int fn_004bef1a();
+
+
 };
 
 #include "unsorted/fn_00491e52_owner.h"
