@@ -39,6 +39,87 @@ int tTaskDetermineMissionList::fn_005816bc( int32 terrain, int32 flags )
 	return matches;
 }
 
+// HYPOTHESIS: the name and use are not known; bits 0x800 to 0x4000 of the mask each name a group
+// of three flags.
+// FUNCTION: STARFLEETOP 0x0058173f
+int __stdcall fn_0058173f( int32 flags, int32 mask )
+{
+	int count = 0;
+	bool tested = false;
+	if( mask & 0x0800 )
+	{
+		tested = true;
+		if( flags & 0x007 )
+			++count;
+	}
+	if( mask & 0x1000 )
+	{
+		tested = true;
+		if( flags & 0x038 )
+			++count;
+	}
+	if( mask & 0x4000 )
+	{
+		tested = true;
+		if( flags & 0x1c0 )
+			++count;
+	}
+	if( mask & 0x2000 )
+	{
+		tested = true;
+		if( flags & 0xe00 )
+			++count;
+	}
+	if( count > 1 )
+		count = 1;
+	if( tested && count < 1 )
+		count = -1;
+	return count;
+}
+
+// HYPOTHESIS: as above, with one flag for each bit of the mask.
+// FUNCTION: STARFLEETOP 0x005817a8
+int __stdcall fn_005817a8( int8u flags, int32 mask )
+{
+	int count = 0;
+	bool tested = false;
+	if( mask & 0x100 )
+	{
+		tested = true;
+		if( flags & 0x01 )
+			++count;
+	}
+	if( mask & 0x080 )
+	{
+		tested = true;
+		if( flags & 0x02 )
+			++count;
+	}
+	if( mask & 0x040 )
+	{
+		tested = true;
+		if( flags & 0x04 )
+			++count;
+	}
+	if( mask & 0x200 )
+	{
+		tested = true;
+		if( flags & 0x08 )
+			++count;
+	}
+	if( mask & 0x400 )
+	{
+		tested = true;
+		if( flags & 0x10 )
+			++count;
+	}
+	if( count > 1 )
+		count = 1;
+	if( tested && count < 1 )
+		count = -1;
+	return count;
+}
+
 // Scores each mission by how recently the character played it: the names in the character's list
 // lower the score, the first ones most.
 // HYPOTHESIS: the list's elements are strings, by the 0x10 step and the compare.

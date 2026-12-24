@@ -151,12 +151,22 @@ class fn_00582dab_owner
 {
 public:
 	tCurrentTime fn_00582dab();
+	void fn_00582d5d( tCurrentTime time );
 
 	char	pad00[0x08];
 	tOptex	m_08;
 	char	pad_1c[0x1f4 - 0x08 - 0x14];
 	tCurrentTime	m_1f4;
 };
+
+// HYPOTHESIS: the setter of the clock position fn_00582dab returns.
+// FUNCTION: STARFLEETOP 0x00582d5d
+void fn_00582dab_owner::fn_00582d5d( tCurrentTime time )
+{
+	m_08.Enter();
+	m_1f4 = time;
+	m_08.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x00582dab
 tCurrentTime fn_00582dab_owner::fn_00582dab()

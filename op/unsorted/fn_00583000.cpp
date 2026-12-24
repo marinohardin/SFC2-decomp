@@ -71,6 +71,29 @@ void fn_005832eb_use( std::vector< tMissionProfile::tMissionInfo >& missions )
 	missions.clear();
 }
 
+#include <list>
+#include "unsorted/tNewsStory.h"
+
+// The library's list::erase( iterator ) (<list>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00583342
+template<> std::list< tNewsStory >::iterator std::list< tNewsStory >::erase( iterator _P )
+{
+	_Nodeptr _S = (_P++)._Mynode();
+	_Acc::_Next(_Acc::_Prev(_S)) = _Acc::_Next(_S);
+	_Acc::_Prev(_Acc::_Next(_S)) = _Acc::_Prev(_S);
+	allocator.destroy(&_Acc::_Value(_S));
+	_Freenode(_S);
+	--_Size;
+	return (_P);
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the erase above.
+void fn_00583342_use( std::list< tNewsStory >& stories )
+{
+	stories.erase( stories.begin() );
+}
+
 // The element's construction is claimed below, at 0x005838b1.
 void fn_005838b1(tMissionProfile::tMissionInfo* _P, const tMissionProfile::tMissionInfo& _V);
 
@@ -166,6 +189,15 @@ inline tOptex::~tOptex() throw()
 			::CloseHandle(fFileMapping);
 		}
 	}
+}
+
+#include "unsorted/tObject_00583828.h"
+
+// FUNCTION: STARFLEETOP 0x00583828
+tObject_00583828::tObject_00583828( void* object )
+	: fpPointer( object ),
+	fPointerOptex( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
+{
 }
 
 // HYPOTHESIS: a pointer at +0 and a tOptex at +4 whose cleanup is the Delete of
