@@ -1,4 +1,6 @@
 #include <windows.h>
+#include "Tiger/tcrandsequence.h"
+#include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/tState_Tactical.h"
 
@@ -64,6 +66,61 @@ void fn_004b900a(tGLSurface *surface, int color, const RECT *bounds)
 		*topRight = (unsigned short)color;
 		*bottomLeft = (unsigned short)color;
 		*bottomRight = (unsigned short)color;
+	}
+}
+
+// Draws the four corners as 0x004b900a does, but shaken: each pixel of the horizontal arms is moved
+// by up to jitter lines, and the vertical arms wander sideways one pixel a line.
+// HYPOTHESIS: the parameter types, as in 0x004b900a; the object at 0x0090be9c is a
+// tCRandomSequence, as in 0x004da4b6.
+// FUNCTION: STARFLEETOP 0x004b915b
+void fn_004b915b(tGLSurface *surface, int color, const RECT *bounds, int jitter)
+{
+	RECT rect = *bounds;
+	int fullWidth = InlineWidth(rect);
+	int fullHeight = InlineHeight(rect);
+	InlineInset(rect, (int)(fullWidth * 0.1f), (int)(fullHeight * 0.1f));
+	int pitch = surface->mGetPitch();
+	unsigned char *bits = (unsigned char *)surface->mGetBitsPtr();
+	if (!bits)
+		return;
+	int height = InlineHeight(rect);
+	int width = InlineWidth(rect);
+	int armX = width >> 2;
+	int armY = height >> 2;
+	unsigned short *topLeft = (unsigned short *)(bits + rect.top * pitch + rect.left * 2);
+	unsigned short *topRight = topLeft + (width - armX);
+	unsigned short *bottomLeft = (unsigned short *)((unsigned char *)topLeft + (height - 1) * pitch);
+	unsigned short *bottomRight = bottomLeft + (width - armX);
+	int i;
+	for (i = 0; i < armX; i++) {
+		topLeft[(((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) - jitter) * pitch / 2 + i] = (unsigned short)color;
+		topRight[(((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) - jitter) * pitch / 2 + i] = (unsigned short)color;
+		bottomLeft[(((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) - jitter) * pitch / 2 + i] = (unsigned short)color;
+		bottomRight[(((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) - jitter) * pitch / 2 + i] = (unsigned short)color;
+	}
+	topRight += armX - 1;
+	bottomLeft = (unsigned short *)((unsigned char *)bottomLeft - (armY - 1) * pitch);
+	bottomRight = bottomLeft + width - 1;
+	int topOffset = ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) - jitter;
+	int bottomOffset = ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) - jitter;
+	for (i = 1; i < armY; i++) {
+		if (((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) < topOffset + jitter)
+			topOffset--;
+		else
+			topOffset++;
+		if (((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(jitter * 2) < bottomOffset + jitter)
+			bottomOffset--;
+		else
+			bottomOffset++;
+		topLeft = (unsigned short *)((unsigned char *)topLeft + pitch);
+		topLeft[topOffset] = (unsigned short)color;
+		topRight = (unsigned short *)((unsigned char *)topRight + pitch);
+		topRight[topOffset] = (unsigned short)color;
+		bottomLeft = (unsigned short *)((unsigned char *)bottomLeft + pitch);
+		bottomLeft[bottomOffset] = (unsigned short)color;
+		bottomRight = (unsigned short *)((unsigned char *)bottomRight + pitch);
+		bottomRight[bottomOffset] = (unsigned short)color;
 	}
 }
 
