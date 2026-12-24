@@ -1,6 +1,6 @@
 // Functions of tState_Namespace_GameConnections::tState_GameConnections (RTTI); the
 // original file is not known.
-
+class tObject;
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tNetControl.h"
@@ -306,9 +306,11 @@ bool tState_GameConnections::vfunction4()
 	while (!m1ec.empty())
 	{
 		fn_004d32c4(*(m1ec.end() - 1));
-		m1ec.pop_back();
+		// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+		((std::vector< void * > *)&m1ec)->pop_back();
 	}
-	m1ec.erase(m1ec.begin(), m1ec.end());
+	// MATCH-ONLY: the same for the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	((std::vector< tObject * > *)&m1ec)->erase((tObject **)m1ec.begin(), (tObject **)m1ec.end());
 	m1dc = 0;
 	m1e0 = 0;
 	return true;

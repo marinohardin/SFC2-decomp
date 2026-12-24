@@ -1,6 +1,6 @@
 //	tState_NetSetup: a game state of the network setup screens.
 // Evidence:  class (RTTI; original file unknown)
-
+class tObject;
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tObject_0040ce21.h"
@@ -205,9 +205,11 @@ bool tState_NetSetup::vfunction4()
 	while (!fn_00475201_names(m1f8).empty())
 	{
 		fn_004d32c4(*(fn_00475201_names(m1f8).end() - 1));
-		fn_00475201_names(m1f8).pop_back();
+		// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+		((std::vector< void * > *)&m1f8)->pop_back();
 	}
-	fn_00475201_names(m1f8).erase(fn_00475201_names(m1f8).begin(), fn_00475201_names(m1f8).end());
+	// MATCH-ONLY: the same for the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	((std::vector< tObject * > *)&m1f8)->erase((tObject **)fn_00475201_names(m1f8).begin(), (tObject **)fn_00475201_names(m1f8).end());
 	m1dc = 0;
 	m1e0 = 0;
 	m1e4 = 0;
