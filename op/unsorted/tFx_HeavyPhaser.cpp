@@ -1,6 +1,32 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tFx_HeavyPhaser.cpp
 // Functions: 0x004f5525 to 0x004f5baa, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tFx_Base.h"
+#include "unsorted/tApp3dBase.h"
+
+// RTTI: base tFx_Base. HYPOTHESIS: only the members the bytes need are declared.
+class tFx_HeavyPhaser : public tFx_Base
+{
+public:
+	virtual void vfunction2(void *a);
+	void fn_004f5568(tView3D *view);
+};
+
+// FUNCTION: STARFLEETOP 0x004f5baa
+void tFx_HeavyPhaser::vfunction2(void *a)
+{
+	tView3D *view = (tView3D *)a;	// HYPOTHESIS: the argument is the 3D view (the slots called are tView3D's)
+
+	if (vfunction6())
+	{
+		unsigned char blend = view->mEnableGlobalBlend(1);
+		unsigned int shade = view->mSetShadeMode(3);
+		unsigned int cull = view->mSetCullMode(0);
+		fn_004f5568(view);
+		view->mEnableGlobalBlend(blend);
+		view->mSetCullMode(cull);
+		view->mSetShadeMode(shade);
+	}
+}

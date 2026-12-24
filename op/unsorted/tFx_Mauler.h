@@ -20,6 +20,7 @@ public:
 	tPoint3	field_20;
 	tPoint3	field_2c;
 	float	field_38;
+	void	fn_004fcc90(class tView3D *view);
 };
 
 typedef char tFx_Mauler_size_is_0x3c[ sizeof( tFx_Mauler ) == 0x3c ? 1 : -1 ];
