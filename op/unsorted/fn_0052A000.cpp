@@ -519,6 +519,24 @@ fn_00533b23_elem* fn_0052ab05(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_005
 	return _X;
 }
 
+// HYPOTHESIS: the library's copy_backward for the same element.
+// FUNCTION: STARFLEETOP 0x0052ab33
+fn_00533b23_elem* fn_0052ab33(fn_00533b23_elem* _F, fn_00533b23_elem* _L, fn_00533b23_elem* _X)
+{
+	while (_F != _L)
+		(--_X)->fn_00533b3c(*--_L);
+	return _X;
+}
+
+// HYPOTHESIS: another copy of 0x0052ab05; its caller passes the pointers as words.
+// FUNCTION: STARFLEETOP 0x0052ab64
+int fn_0052ab64(int a1, int a2, int a3)
+{
+	for (; a1 != a2; a3 += sizeof(fn_00533b23_elem), a1 += sizeof(fn_00533b23_elem))
+		((fn_00533b23_elem*)a3)->fn_00533b3c(*(fn_00533b23_elem*)a1);
+	return a3;
+}
+
 // HYPOTHESIS: the library's _Construct for that element.
 namespace std {
 // FUNCTION: STARFLEETOP 0x0052ab92
@@ -532,6 +550,9 @@ void _Construct(fn_0052a343_elem* _P, const fn_0052a343_elem& _V)
 struct fn_0052ace1_elem
 {
 	fn_0052ace1_elem(const fn_0052ace1_elem&);
+
+	char	m_00;
+	std::string	m_04;
 };
 
 // FUNCTION: STARFLEETOP 0x0052abbf
@@ -552,26 +573,36 @@ void fn_0052abec(fn_00533b23_elem* _P, const fn_00533b23_elem& _V)
 	new ((void*)_P) fn_00533b23_elem(_V);
 }
 
+// FUNCTION: STARFLEETOP 0x0052ac19
+fn_0052a343_elem & fn_0052a343_elem::operator=( const fn_0052a343_elem & other )
+{
+	m_00 = other.m_00;
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_18 = other.m_18;
+	m_28 = other.m_28;
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x0052ac58
+fn_0052a343_elem::fn_0052a343_elem( const fn_0052a343_elem & other )
+	: m_00( other.m_00 ), m_04( other.m_04 ), m_08( other.m_08 ), m_18( other.m_18 ), m_28( other.m_28 )
+{
+}
+
+// HYPOTHESIS: the members are the ones copied.
+// FUNCTION: STARFLEETOP 0x0052ace1
+fn_0052ace1_elem::fn_0052ace1_elem(const fn_0052ace1_elem& other)
+	: m_00(other.m_00), m_04(other.m_04)
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0052ad19
 fn_0052a343_elem::~fn_0052a343_elem() throw()
 {
 }
 
-#include "unsorted/fn_0052afe4_Object.h"
-
-// HYPOTHESIS: the element of the vector below; 0x2c bytes, with a virtual destructor, assigned by
-// 0x0052afe4 and copy-constructed by 0x0052af73. Its name is not known.
-struct fn_0052ad9b_elem
-{
-	virtual ~fn_0052ad9b_elem();
-	// MATCH-ONLY: the assignment, called as the claim of its body declares it.
-	fn_0052ad9b_elem& operator=( const fn_0052ad9b_elem& other )
-	{
-		((fn_0052afe4_Object*)this)->operator=( *(const fn_0052afe4_Object*)&other );
-		return *this;
-	}
-	char pad04[0x28];
-};
+#include "unsorted/fn_0052ad9b_elem.h"
 
 void fn_0052af73( fn_0052ad9b_elem* _P, const fn_0052ad9b_elem& _V );
 

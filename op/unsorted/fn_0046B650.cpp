@@ -175,16 +175,16 @@ void fn_0046b6ac_Object::fn_0046bacc()
 	fn_0046bacc_objects( m1c ).clear();
 }
 
-// HYPOTHESIS: the 0x1c-byte class whose copy constructor is 0x0046bb58; 0x0046bb9c takes it by
-// value and destroys it. Only the int at 0x04 is read here.
-class fn_0046bb58_Object {
-public:
-	fn_0046bb58_Object( const fn_0046bb58_Object& other );
-	int m00;
-	int m04;
-	int m08;
-	std::string m0c;
-};
+#include "unsorted/fn_0046bb58_Object.h"
+// The class is in that header; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 #include "unsorted/tMapObject.h"
 // The class is in unsorted/tMapObject.h; empty lines keep the line numbers.

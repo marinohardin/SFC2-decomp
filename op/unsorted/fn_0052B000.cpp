@@ -11,6 +11,18 @@
 #include "unsorted/fn_00534950_object.h"
 #include "unsorted/fn_0052db55_owner.h"
 #include "unsorted/tSetupScript.h"
+#include "unsorted/fn_0052afe4_Object.h"
+
+// HYPOTHESIS: reads as the assignment of the member 0x0052afe4 copies.
+// FUNCTION: STARFLEETOP 0x0052b011
+fn_0052b011_Object& fn_0052b011_Object::fn_0052b011(const fn_0052b011_Object& other)
+{
+	m_00 = other.m_00;
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_0c = other.m_0c;
+	return *this;
+}
 
 // HYPOTHESIS: a global at 0x0096ed60 of an unnamed class; its constructor 0x0052b083 and destructor 0x0052b1f2 are out of line.
 // The members' types are those the constructor shows; what the two vectors hold is not known.
