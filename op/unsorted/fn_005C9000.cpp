@@ -8,6 +8,9 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/tChatChannel.h"
+#include "unsorted/fn_00571a58_owner.h"
+#include "unsorted/fn_005ca6ed_map.h"
+#include "unsorted/nChat__tChannelSeed.h"
 
 // The exe's operator+( const char *, const string & ) is the plain function fn_0057A000.cpp
 // defines at 0x0057aa2e; declared here so this unit calls it instead of the library's template.
@@ -210,8 +213,24 @@ public:
 	void fn_005c954a();
 	void fn_005c9ea3();
 	bool fn_005c9d83();
+	std::string fn_005c9e21( const std::vector< std::string > & a1 );
+	long fn_005ca0ea();
 
-	char	pad00[0x14c];
+	// MATCH-ONLY: the vector's push_back is reached through the folded copy claimed at 0x00571a69.
+	void AppendSeed( nChat::tChannelSeed * const & seed ) { ( (fn_00571a58_owner &)m_1c ).fn_00571a69( (int)&seed ); }
+
+	// HYPOTHESIS: the seeds of the channels to join, in one list (+0x1c) and by the chat connection
+	// that joins them (the map at +0x8). The string at +0x2c decorates their names; +0xcc and the
+	// strings at +0xdc are such names. +0xec limits the channels of one connection.
+	char	pad00[0x8];
+	char	m_8[0x14];
+	std::vector< nChat::tChannelSeed * >	m_1c;
+	std::string	m_2c;
+	char	pad3c[0xcc - 0x3c];
+	std::string	m_cc;
+	std::vector< std::string >	m_dc;
+	int	m_ec;
+	char	padf0[0x14c - 0xf0];
 	tOptex	m_14c;
 	char	pad160[0x4];
 	fn_005c954a_sink *	m_164;
@@ -344,4 +363,54 @@ int *fn_005c98fa_owner::fn_005c98fa()
 	tOptex::tGuard guard( &m_14c );
 
 	return &m_160;
+}
+
+// FUNCTION: STARFLEETOP 0x005c9d83
+bool fn_005c954a_owner::fn_005c9d83()
+{
+	tOptex::tGuard guard( &m_14c );
+
+	long chat = fn_005ca0ea();
+	int count = 0;
+	for( std::vector< nChat::tChannelSeed * >::iterator it = m_1c.begin(); it != m_1c.end(); ++it )
+	{
+		if( ++count >= m_ec )
+		{
+			chat = fn_005ca0ea();
+			count = 0;
+		}
+		if( chat == 0 )
+		{
+			return false;
+		}
+		( (fn_00571a58_owner &)( (fn_005ca6ed_map &)m_8 ).fn_005ca6ed( chat ) ).fn_00571a69( (int)it );
+	}
+	return true;
+}
+
+// HYPOTHESIS: a member of the class above, whose optex at +0x14c it locks.
+// FUNCTION: STARFLEETOP 0x005c9e21
+std::string fn_005c954a_owner::fn_005c9e21( const std::vector< std::string > & a1 )
+{
+	tOptex::tGuard guard( &m_14c );
+
+	if( a1.size() != 0 )
+	{
+		return a1[0];
+	}
+	throw;
+}
+
+// FUNCTION: STARFLEETOP 0x005c9ea3
+void fn_005c954a_owner::fn_005c9ea3()
+{
+	tOptex::tGuard guard( &m_14c );
+
+	for( std::vector< std::string >::iterator it = m_dc.begin(); it != m_dc.end(); ++it )
+	{
+		AppendSeed( new nChat::tDecoratedChannelSeed( *it, m_2c ) );
+	}
+	AppendSeed( new nChat::tChannelSeed( "SystemBroadcast" ) );
+	AppendSeed( new nChat::tDecoratedChannelSeed( "ServerBroadcast", m_2c ) );
+	AppendSeed( new nChat::tDecoratedChannelSeed( m_cc, m_2c ) );
 }
