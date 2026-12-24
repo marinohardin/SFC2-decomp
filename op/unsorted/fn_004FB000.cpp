@@ -3,11 +3,76 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_spark_members
 #include "unsorted/tHypermass.h"
 
 // Defined in unsorted/fn_004FA000.cpp.
 extern const float g_007aa560;
 extern tPoint3 g_00946158;
+
+// The C runtime's pow by its use here, still unnamed in the symbol table.
+extern "C" double fn_00739769(double, double);
+// Set once the N = 20 grid is built.
+extern unsigned char g_009461b8;
+
+// The N = 20 instance of 0x004fa6ec (row stride 20 cells).
+// FUNCTION: STARFLEETOP 0x004fb013
+template<>
+void tHypermass<20>::fn_004fa6ec()
+{
+	if (!g_009461b8)
+	{
+		int row, col;
+		for (row = 1; row < field_04 - 1; row++)
+		{
+			for (col = 1; col < field_04 - 1; col++)
+			{
+				float half = field_04 * 0.5f;
+				int dx = (int) (col - half);
+				int dy = (int) (row - half);
+				field_1c[row * 20 + col][3] = field_14 / fn_00739769(2.71828182845904, (dy * dy + dx * dx) / field_0c);
+			}
+		}
+		for (int i = 0; i < field_04; i++)
+		{
+			field_1c[i * 20][3] = 0.0f;
+			field_1c[i * 20 + field_04 - 1][3] = 0.0f;
+			field_1c[i][3] = 0.0f;
+			field_1c[(field_04 - 1) * 20 + i][3] = 0.0f;
+		}
+		for (row = 0; row < field_04; row++)
+		{
+			for (col = 0; col < field_04; col++)
+			{
+				// The cell, then its neighbours above, right, below and left.
+				tPoint3 p[5] =
+				{
+					fn_004fa526(row, col),
+					fn_004fa526(row - 1, col),
+					fn_004fa526(row, col + 1),
+					fn_004fa526(row + 1, col),
+					fn_004fa526(row, col - 1)
+				};
+				tPoint3 n[4] =
+				{
+					(p[1] - p[0]) % (p[2] - p[0]),
+					(p[2] - p[0]) % (p[3] - p[0]),
+					(p[3] - p[0]) % (p[4] - p[0]),
+					(p[4] - p[0]) % (p[1] - p[0])
+				};
+				tPoint3 &normal = *(tPoint3 *)field_1c[row * 20 + col];
+				normal.mSet(0.0f, 0.0f, 0.0f);
+				for (int k = 0; k < 4; k++)
+				{
+					n[k].mNormalize();
+					normal += n[k];
+				}
+				normal /= 4.0f;
+			}
+		}
+	}
+	g_009461b8 = 1;
+}
 
 // The N = 24 instance of 0x004fa662.
 // FUNCTION: STARFLEETOP 0x004fb41f

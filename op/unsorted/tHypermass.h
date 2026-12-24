@@ -33,9 +33,11 @@ public:
 	float field_1c[N * N][4];
 };
 
-// Defined in unsorted/fn_004FA000.cpp; the constructors in unsorted/fn_004F851F.cpp call them.
+// Defined in unsorted/fn_004FA000.cpp (N = 20 in unsorted/fn_004FB000.cpp); the constructors in
+// unsorted/fn_004F851F.cpp call them.
 template<> void tHypermass< 12 >::fn_004fa6ec();
 template<> void tHypermass< 16 >::fn_004fa6ec();
+template<> void tHypermass< 20 >::fn_004fa6ec();
 
 typedef char tHypermass_12_size_is_0x91c[ sizeof( tHypermass< 12 > ) == 0x91c ? 1 : -1 ];
 typedef char tHypermass_16_size_is_0x101c[ sizeof( tHypermass< 16 > ) == 0x101c ? 1 : -1 ];
