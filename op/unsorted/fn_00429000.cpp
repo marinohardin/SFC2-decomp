@@ -11,6 +11,8 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tObject_0096eca8.h"
 
+int fn_0041f089( int param_1, int param_2, float param_3 );
+
 inline void tOptex::SetSpinCount( int32u spinCount )
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
@@ -66,6 +68,27 @@ float tObject_00429103::fn_004291a7( int param_1, int param_2, int8u param_3 )
 		{
 			param_3 = field_6c[param_1]->field_24.fn_004d7099( array->fn_004d707c( param_3 ) );
 			return field_6c[param_1]->field_24.fn_004d70ce( param_3 );
+		}
+	}
+	return 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x00429220
+float tObject_00429103::fn_00429220( int param_1, int param_2, float param_3 )
+{
+	if( param_1 >= 0 && param_1 < 25 && field_08[param_1]->field_18[param_2] == 1 )
+	{
+		fn_00429130_Source *source = field_d0[param_1];
+		if( source )
+		{
+			if( source->field_24 == 1 )
+			{
+				return (float)fn_0041f089( (int)source->field_2c, source->field_28, param_3 );
+			}
+			if( param_3 < source->field_34 )
+			{
+				return source->field_2c;
+			}
 		}
 	}
 	return 0.0f;

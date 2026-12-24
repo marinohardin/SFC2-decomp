@@ -26,11 +26,15 @@ struct fn_00429130_Entry
 	fn_004d703f_Array field_24;  // +0x24
 };
 
-// HYPOTHESIS: another, of which only a float at +0x30 is known.
+// HYPOTHESIS: another, known from 0x00429130 (+0x30) and 0x00429220 (the rest).
 struct fn_00429130_Source
 {
-	char pad00[0x30];
+	char pad00[0x24];
+	int field_24;                // +0x24
+	int field_28;                // +0x28
+	float field_2c;              // +0x2c
 	float field_30;              // +0x30
+	float field_34;              // +0x34
 };
 
 // HYPOTHESIS: the data of fn_004288d1_Object, which its callers also reach as tObject_00429103.
