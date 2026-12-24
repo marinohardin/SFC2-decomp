@@ -23,7 +23,8 @@ public:
 	fn_owner_type	*field_2c;
 	char	pad30[0x94 - 0x30];
 	float	field_94;
-	char	pad98[0x4];
+	short	field_98;	// HYPOTHESIS: the count, in whole units
+	char	pad9a[0x2];
 	float	field_9c;
 };
 

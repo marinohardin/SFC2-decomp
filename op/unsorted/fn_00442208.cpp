@@ -4,6 +4,9 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 #include "Common/Object.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/fn_004a9803_Object.h"
+#include "unsorted/tShipSystems.h"
 #include <vector>
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;
@@ -21,11 +24,14 @@ public:
 	long field_0x480;
 };
 
-// HYPOTHESIS: the symbol table gives 0x00442588 and 0x004426ff no class; both read an entity ID at +4.
+// HYPOTHESIS: the symbol table gives 0x004425c1 to 0x004426ff no class; each reads an entity ID at +4.
 class fn_00442588_Object
 {
 public:
 	void fn_00442588( int *value );
+	void fn_004425c1( int *value );
+	void fn_00442612( int *value, bool direct );
+	void fn_00442663( int *value, bool direct );
 	void fn_004426ff( int *value, bool direct );
 
 	char m_pad0[0x4];
@@ -107,6 +113,53 @@ void fn_00442588_Object::fn_00442588( int *value )
 	value[0] = 2;
 	if( system )
 		value[2] = system[0xb0 / 4];
+}
+
+// FUNCTION: STARFLEETOP 0x004425c1
+void fn_00442588_Object::fn_004425c1( int *value )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tEngineeringOfficerSystem *system = (tEngineeringOfficerSystem *)ship->field_0xad4->vfunction77();
+	value[1] = 0;
+	value[0] = 2;
+	if( system )
+	{
+		int count = value[2];
+		system->field_b0 = count;
+		system->field_b4.vfunction3( (float)count );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00442612
+void fn_00442588_Object::fn_00442612( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	fn_004a9803_Object *system = (fn_004a9803_Object *)((tShipSystems *)ship->field_0xad4)->vfunction84();
+	value[1] = 0;
+	value[0] = 3;
+	if( system )
+	{
+		if( direct )
+			value[2] = system->field_98;
+		else
+			value[2] = system->fn_004380e2( 1 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00442663
+void fn_00442588_Object::fn_00442663( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	fn_004a9803_Object *system = (fn_004a9803_Object *)((tShipSystems *)ship->field_0xad4)->vfunction84();
+	value[1] = 0;
+	value[0] = 3;
+	if( system )
+	{
+		if( direct )
+			system->field_98 = value[2];
+		else
+			system->fn_00437a2f( value[2], 1 );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004426ff
