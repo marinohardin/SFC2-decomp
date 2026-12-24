@@ -299,6 +299,8 @@ int tObject_00543551::fn_0054a8c8() const
 	return *(const int *)((const char *)this + 0x138);
 }
 
+template<> tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate();
+
 // MATCH-ONLY: the SDK's template constructor, written out as this instance's explicit
 // specialization so that its annotation names the one instance; the body is the template's.
 // FUNCTION: STARFLEETOP 0x0054a8db
@@ -306,4 +308,15 @@ template<>
 tClassAllocator<tCampaignInfo>::tClassAllocator()
 {
 	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tCampaignInfo ), this );
+}
+
+// FUNCTION: STARFLEETOP 0x0054a917
+template<>
+tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate()
+{
+	tCampaignInfo* pClass = new tCampaignInfo();
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
 }

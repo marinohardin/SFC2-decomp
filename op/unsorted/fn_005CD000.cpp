@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "unsorted/fn_005cd4b1_tree.h"
+#include "unsorted/fn_005ccab3_entry.h"
 
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
@@ -86,6 +87,30 @@ public:
 	void fn_00556fd0(fn_005cdb52_node* x);
 	void fn_00558526(fn_005cdb52_node* x);
 };
+
+class fn_005ccea0_object;
+
+// MATCH-ONLY: nothing here destroys such a vector; this makes the unit emit the destructor below.
+// Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005ccea0_vector( std::vector<fn_005ccea0_object*>* v )
+{
+	typedef std::vector<fn_005ccea0_object*> tVector;
+	v->~tVector();
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the table names this destructor for a vector of pointers, but it walks the 0x8c-byte
+// entries that 0x005ccab3 destroys.
+// FUNCTION: STARFLEETOP 0x005cd1d2
+template<> std::vector<fn_005ccea0_object*>::~vector()
+{
+	char* l = (char*)_Last;
+	for( char* p = (char*)_First; p != l; p += 0x8c )
+		((fn_005ccab3_entry*)p)->~fn_005ccab3_entry();
+	operator delete( _First );
+	_First = 0, _Last = 0, _End = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x005cd4b1
 fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterator last)

@@ -33,6 +33,7 @@ namespace nStoredProcedureArguments
 		};
 
 		tMetaMapHexRequest();
+		tMetaMapHexRequest( tSmartPtr<nSwitch::tAddress> replyAddress, long param_2, tHexPoint param_3 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

@@ -6,6 +6,7 @@
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 using namespace nStoredProcedureArguments;
 
@@ -16,6 +17,12 @@ tMetaMapHexRequest::tMetaMapHexRequest()
 
 // The implicit destructor; the constructor above makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054cf96 ??1tMetaMapHexRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0054cfcb
+tMetaMapHexRequest::tMetaMapHexRequest( tSmartPtr<nSwitch::tAddress> replyAddress, long param_2, tHexPoint param_3 )
+	: tRequestWithResponse( replyAddress, param_2 ), m_18( param_3 )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0054d042
 void tMetaMapHexRequest::StreamIn( nDataStore::tInput& input )

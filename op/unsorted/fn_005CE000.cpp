@@ -5,14 +5,14 @@
 
 #include "unsorted/fn_005cd4b1_tree.h"
 
-// HYPOTHESIS: the class of the object 0x005ccd56 destroys is not known; 0x005ce04e is its
-// deleting destructor, written out.
-class fn_005ccd56_class
-{
-public:
-	~fn_005ccd56_class();
-	fn_005ccd56_class* fn_005ce04e( unsigned char flags );
-};
+#include "unsorted/fn_005ccd56_class.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ce04e
 fn_005ccd56_class* fn_005ccd56_class::fn_005ce04e( unsigned char flags )
