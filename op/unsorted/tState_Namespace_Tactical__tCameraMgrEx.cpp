@@ -1,24 +1,50 @@
 //	tState_Namespace_Tactical__tCameraMgrEx.cpp: tCameraMgrEx, the tactical camera manager.
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 
+#define tvectormath_all_members
+
 #include "unsorted/tState_Tactical.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_004addff_owner.h"
+#include "unsorted/fn_004ade17_owner.h"
+#include <string.h>
 
 // HYPOTHESIS: a double global of unknown name, the divisor in slot 2.
 extern double g_00918a80;
+// HYPOTHESIS: a double constant of unknown name, the repeat rate of the two turning axes.
+extern const double g_007a1398;
+extern tEntityMgr g_008e1060;
+
+// The bytes from +0x104 on, as slots 4 and 5 (0x004af618, 0x004af61f) address field_10c and field_150.
+#define field_104	( (unsigned char *)&field_f4 + 0x10 )
 
 namespace tState_Namespace_Tactical
 {
 
-// HYPOTHESIS: the class of 0x004af1c3 is not named by the exe or the SDK; it holds two points at
-// +0 and +0xc, and 0x004af1f4, called on it after they are set, is another of its members.
-class fn_004af1c3_Object
+// FUNCTION: STARFLEETOP 0x004aefd4
+tCameraMgrEx::tCameraMgrEx()
+	: field_04( tPoint3( 0.0f, 0.0f, 1.0f ), tPoint3( 0.0f, 0.0f, 0.0f ) ),
+	field_4c( 10.0f )
 {
-public:
-	void fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 );
-	void fn_004af1f4();
-	tPoint3 field_00;
-	tPoint3 field_0c;
-};
+	memset( field_30, 0, sizeof( field_30 ) );
+	field_30[0] = &field_50;
+	field_30[1] = &field_60;
+	field_30[2] = &field_8c;
+	field_30[3] = &field_f4;
+	field_30[5] = &field_c8;
+	field_48 = 5;
+	field_2c = field_30[field_48];
+	( (fn_004addff_owner *)&field_16c )->fn_004addff( g_007a1398 * 0.25, g_007a1398, 1.25f );
+	( (fn_004addff_owner *)&field_18c )->fn_004addff( g_007a1398 * 0.25, g_007a1398, 1.25f );
+	( (fn_004addff_owner *)&field_1ac )->fn_004addff( 100.0f, 200.0f, 1.25f );
+	field_1d8 = 0;
+	field_1dc = 0;
+	field_1e0 = -1;
+	field_1e4 = -1;
+	field_1d0 = 0.0f;
+	field_1d4 = 0.0f;
+	field_1e8 = -1;
+}
 
 // FUNCTION: STARFLEETOP 0x004af1c3
 void fn_004af1c3_Object::fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 )
@@ -64,6 +90,54 @@ void tCameraMgrEx::vfunction3( int arg1, int arg2 )
 {
 	field_1d4 = 1.0 / g_00918a80;
 	field_1d0 = (float)arg2 / (float)arg1 * ( 1.0 / g_00918a80 );
+}
+
+// FUNCTION: STARFLEETOP 0x004af384
+void tCameraMgrEx::vfunction4()
+{
+	if ( field_1e8 < 0 )
+		field_1d8 = (tEntity *)g_008e1060.fn_00424a24( g_008e1060.mGetPlayersControledEntity() );
+	else
+		field_1d8 = (tEntity *)g_008e1060.fn_00424a24( g_008e1060.mFindID( field_1e8 ) );
+	if ( !field_1d8 )
+		field_1d8 = (tEntity *)g_008e1060.fn_00424a24( g_008e1060.fn_00424a37( field_1e0 ) );
+	else if ( field_1d8->fID != field_1e0 )
+		field_1e4 = -1;
+	if ( !field_1d8 )
+		return;
+
+	field_1e0 = field_1d8->fID;
+	field_1dc = (tEntity *)g_008e1060.fn_00424a24( g_008e1060.fn_00424a37( field_1d8->vfunction12() ) );
+	if ( field_1dc )
+		field_1e4 = field_1dc->fID;
+	else if ( field_1e4 >= 0 )
+	{
+		field_1dc = (tEntity *)g_008e1060.fn_00424a24( g_008e1060.fn_00424a37( field_1e4 ) );
+		if ( field_1dc )
+			field_1e4 = field_1dc->fID;
+		else
+			field_1e4 = -1;
+	}
+
+	float delta = ( (fn_004ade17_owner *)&field_16c )->fn_004ade17();
+	field_2c->vfunction4( delta );
+	delta = ( (fn_004ade17_owner *)&field_18c )->fn_004ade17();
+	field_2c->vfunction5( delta );
+	delta = ( (fn_004ade17_owner *)&field_1ac )->fn_004ade17();
+	field_2c->vfunction6( delta );
+	field_2c->vfunction3( (int)&field_10c );
+
+	field_150.mSet( 0.0f, 0.0f, 0.0f );
+	field_10c.mInverseTransform( field_150 );
+	tPoint3 end( 0.0f, 0.0f, 100000.0f );
+	field_10c.mInverseTransform( end );
+	tPoint3 direction = end - field_150;
+
+	fn_004af1c3_Object plane( field_04 );
+	tPoint3 normal( 0.0f, 0.0f, 1.0f );
+	tPoint3 point( 0.0f, 0.0f, field_4c );
+	plane.fn_004af1c3( normal, point );
+	field_168 = plane.fn_004af55f( direction, field_150, field_15c );
 }
 
 // FUNCTION: STARFLEETOP 0x004af618
