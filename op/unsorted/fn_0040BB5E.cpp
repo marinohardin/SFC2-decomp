@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include "dmp3d/common/stream_basicfile.h"
+#include "unsorted/tSfcMouseMgr_Ex.h"
 
 // HYPOTHESIS: a record of three 2-byte values read one by one from a stream; class unknown.
 class fn_0040bb5e_Rec
@@ -106,4 +107,18 @@ void fn_0040bc96_Rec::fn_0040bc96(tStream_Base* stream)
     stream->mByteInput(&m_01, 1);
     stream->mByteInput(&m_02, 1);
     stream->mByteInput(&m_03, 1);
+}
+
+// FUNCTION: STARFLEETOP 0x0040bcd4
+tSfcMouseMgr_Ex::tSfcMouseMgr_Ex()
+{
+    m_cursors = 0;
+    m_8 = 0;
+    ShowCursor(FALSE);
+}
+
+// FUNCTION: STARFLEETOP 0x0040bd1c
+tMouseMgr_Ex::tMouseMgr_Ex() : m_timer(this)
+{
+    mResetMembers();
 }
