@@ -103,6 +103,87 @@ void tDisruptorTube::fn_004da4b6(float param_1)
 	}
 }
 
+extern float g_007962f8;	// 10.0f
+
+// HYPOTHESIS: byte tables with nine columns, as tDisruptorTube's slot 114 (0x004d9ca6) indexes
+// them, and the nine ranges that the columns start from.
+extern unsigned char g_00855ca4[][9];
+extern unsigned char g_00855cdc[][9];
+extern unsigned char g_00855d14[][9];
+extern unsigned char g_00855d4c[][9];
+extern unsigned char g_00855d84[][9];
+extern unsigned char g_00855dbc[][9];
+extern unsigned char g_00855df4[][9];
+extern unsigned char g_00855e2c[][9];
+extern unsigned char g_00855e64[][9];
+extern unsigned char g_00855e9c[];
+
+// FUNCTION: STARFLEETOP 0x004da651
+int tDisruptorTube::fn_004da651(int step, float range)
+{
+	int column = 0;
+	switch (field_100)
+	{
+	case 1:
+		step--;
+		if (step < 0)
+			step = 0;
+		break;
+	case 2:
+		step--;
+		if (step < 0)
+			step = 0;
+		if (field_fc != 1)
+		{
+			range -= g_007962f8;
+			if (range < g_007962f8)
+				range = g_007962f8;
+		}
+		break;
+	}
+	while (range >= ((const float *)g_00855e9c)[column])
+	{
+		column++;
+		if (column >= 9)
+			return 0;
+	}
+	int damage = 0;
+	if (step > 6)
+		return 0;
+	int row = step - 1;
+	switch (fWeaponType)
+	{
+	case 0x17:
+		if (field_fc == 0)
+			damage = g_00855ca4[row][column];
+		else if (field_fc == 1)
+			damage = g_00855d14[row][column];
+		break;
+	case 0x18:
+		if (field_fc == 0)
+			damage = g_00855d4c[row][column];
+		else if (field_fc == 1)
+			damage = g_00855d84[row][column];
+		break;
+	case 0x19:
+		if (field_fc == 0)
+			damage = g_00855dbc[row][column];
+		else if (field_fc == 1)
+			damage = g_00855df4[row][column];
+		break;
+	case 0x1a:
+		if (field_fc == 0)
+			damage = g_00855e2c[row][column];
+		else if (field_fc == 1)
+			damage = g_00855e64[row][column];
+		break;
+	case 0x1b:
+		damage = g_00855cdc[row][column];
+		break;
+	}
+	return damage;
+}
+
 // FUNCTION: STARFLEETOP 0x004da7cf
 // FUNCTION: STARFLEETOP 0x004da7c5
 tDisruptor1_Creator g_Disruptor1_Creator;

@@ -24,6 +24,21 @@ bool tESG2::vfunction134()
 	return result;
 }
 
+// HYPOTHESIS: puts the first two entries in order of field_480, lowest first.
+// FUNCTION: STARFLEETOP 0x004dd269
+void tESG2::fn_004dd269()
+{
+	if (vfunction106() > 1 && field_480[0] > field_480[1])
+	{
+		fn_004d871f(&field_480[0], &field_480[1]);
+		fn_004d871f(&field_490[0], &field_490[1]);
+		fn_004d871f(&field_4d0[0], &field_4d0[1]);
+		fn_004d8732(&field_4b0[0], &field_4b0[1]);
+		fn_004d8732(&field_4a0[0], &field_4a0[1]);
+		fn_004d8732(&field_470[0], &field_470[1]);
+	}
+}
+
 // HYPOTHESIS: a float constant (1.0) kept at its own address next to tESG2's vftable, not a pooled literal.
 extern const float g_007a6da4;
 
