@@ -19,6 +19,8 @@ public:
 // 0x005d6a72 destroys: the head at +4 and the count at +8.
 class fn_00510a85_object {
 public:
+    fn_00510a85_object();
+    void fn_00510aa6(int param);
     char fn_00510e00();
     char fn_00510e08(int param_1);
     char fn_00510e29(int param_1);
@@ -42,6 +44,12 @@ public:
     int m14;
     int pad18[2];
     int m20;
+    char m24;
+    int m28;
+    int m2c;
+    char m30;
+    char m31;
+    int m34;
 };
 
 extern fn_00510a85_object *g_p0096d5d8;

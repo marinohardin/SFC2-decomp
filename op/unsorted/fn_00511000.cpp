@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00511000.cpp
-// Functions: 0x00511007 to 0x00511048, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include <vector>
+#include "unsorted/fn_00510f11_record.h"
+
+// HYPOTHESIS: the library's vector range erase for the voice queue's records (+0xc of the queue).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00511007
+template<> std::vector<fn_00510f11_record>::iterator std::vector<fn_00510f11_record>::erase( iterator first, iterator last )
+{
+	iterator s = std::copy( last, end(), first );
+	_Destroy( s, end() );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00511007_use( std::vector<fn_00510f11_record>& v )
+{
+	fn_00510f11_record* (std::vector<fn_00510f11_record>::*range_erase)( fn_00510f11_record*, fn_00510f11_record* ) = &std::vector<fn_00510f11_record>::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}

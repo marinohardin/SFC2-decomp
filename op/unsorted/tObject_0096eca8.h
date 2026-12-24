@@ -6,6 +6,7 @@
 #include "tEntity.h"
 
 class tObject_00528a11;
+class tRealitiveFlightPath;
 
 // HYPOTHESIS: what 0x00527afe returns; only the angle at +0x18 is known, from 0x005169e0.
 class tObject_00527afe
@@ -36,6 +37,12 @@ public:
 class tObject_0096eca8
 {
 public:
+	// HYPOTHESIS: a time; 0x00529416 and 0x0052944d reject arguments at or past it.
+	float field_0x0;
+	// HYPOTHESIS: the flight path for a selector and an index (-1 by default); not yet matched.
+	tRealitiveFlightPath *fn_00528b17(int *param_1, int param_2);
+	// HYPOTHESIS: the argument types follow the pushes; the result is the path's angle.
+	short fn_00529416(float param_1, int param_2, int *param_3);
 	float fn_00528a88();
 	// HYPOTHESIS: 0x005146f0 passes 0 and its selector; the float returned is not used there.
 	float fn_0052944d(float param_1, int *param_2);
