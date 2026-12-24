@@ -33,6 +33,7 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 }
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_00556ae8_tree.h"
 
 // HYPOTHESIS: a reduced declaration of a unique-key tree of database IDs: a node's links and
 // key, and the tree's header, nil node and multi flag.
@@ -98,6 +99,19 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// FUNCTION: STARFLEETOP 0x005f3bbb
+fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
+{
+	if( this != &other )
+	{
+		erase( iterator( m_head->left ), iterator( m_head ) );
+		// HYPOTHESIS: the byte at +1 is the tree's comparison object.
+		m_00[1] = other.m_00[1];
+		fn_00556b5c( other );
+	}
+	return *this;
+}
 
 // FUNCTION: STARFLEETOP 0x005f3c4f
 void fn_005f3c4f_tree::fn_005f3c4f()

@@ -231,6 +231,55 @@ template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the des
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+// HYPOTHESIS: a tree's copy of a subtree (the library's _Copy) for an 8-byte value; the tree's
+// types are not known. The nil node is at +0x8.
+struct fn_0052a966_value
+{
+	int	first;
+	int	second;
+};
+
+struct fn_0052a966_node
+{
+	fn_0052a966_node*	left;
+	fn_0052a966_node*	parent;
+	fn_0052a966_node*	right;
+	fn_0052a966_value	value;
+	char	color;
+	char	isnil;
+};
+
+class fn_0052a966_tree
+{
+public:
+	fn_0052a966_node* fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent );
+
+	char	m_00[8];
+	fn_0052a966_node*	m_nil;
+};
+
+// FUNCTION: STARFLEETOP 0x0052a966
+fn_0052a966_node* fn_0052a966_tree::fn_0052a966( fn_0052a966_node* root, fn_0052a966_node* parent )
+{
+	fn_0052a966_node* result = m_nil;
+	if( !root->isnil )
+	{
+		char color = root->color;
+		fn_0052a966_node* y = (fn_0052a966_node*)operator new( sizeof( fn_0052a966_node ) );
+		y->isnil = 0;
+		y->parent = parent;
+		y->color = color;
+		new( (void*)&y->value ) fn_0052a966_value( root->value );
+		y->left = m_nil;
+		y->right = m_nil;
+		if( result == m_nil )
+			result = y;
+		y->left = fn_0052a966( root->left, y );
+		y->right = fn_0052a966( root->right, y );
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x0052a9ea
 template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X )
 {

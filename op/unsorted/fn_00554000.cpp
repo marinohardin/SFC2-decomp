@@ -65,6 +65,13 @@ void fn_00554004( nDataStore::tInput& input, tAddItem& item )
 	}
 }
 
+// HYPOTHESIS: the library's _Construct for tClientCharacter.
+// FUNCTION: STARFLEETOP 0x005540a7
+void fn_005540a7( tClientCharacter* _P, const tClientCharacter& _V )
+{
+	new( (void*)_P ) tClientCharacter( _V );
+}
+
 // FUNCTION: STARFLEETOP 0x005541af
 void fn_005541af_vector::fn_005541af( int arg )
 {

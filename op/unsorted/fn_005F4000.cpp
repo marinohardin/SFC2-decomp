@@ -11,6 +11,25 @@ extern "C" int atexit(void (*func)(void));
 // without it the build stores an unwind state the original does not.
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
 
+// HYPOTHESIS: the wrapper of 0x005f437f (a pointer at +0, a tOptex at +4), as the class of
+// 0x005ea858; its Delete is called with ecx only.
+struct fn_005f437f_owner;
+void __fastcall fn_005f437f(fn_005f437f_owner* owner);
+
+class tObject_005f42f8
+{
+public:
+	~tObject_005f42f8();
+	void* m_00;
+	tOptex m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x005f42f8
+tObject_005f42f8::~tObject_005f42f8()
+{
+	fn_005f437f(reinterpret_cast<fn_005f437f_owner*>(this));
+}
+
 // HYPOTHESIS: the body of 0x005ea9a3 (Done at 0x005f4352, then the tOptex at +0), so a
 // tAccessPointer instantiation; which one is not identified. Done is folded, hence the cast.
 class tObject_005f4327

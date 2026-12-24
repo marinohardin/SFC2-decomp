@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <vector>
+#include <new>
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
 
 // HYPOTHESIS: a 0x20-byte element of the vector copied below; its real type is not known.
 struct fn_00550092_elem
@@ -35,6 +37,14 @@ std::vector< fn_00550092_elem >::vector( const std::vector< fn_00550092_elem >& 
 std::vector< fn_00550092_elem > fn_00550092_use( const std::vector< fn_00550092_elem >& x )
 {
 	return x;
+}
+
+// HYPOTHESIS: the element is a tChooseMissionRequest::tMissionSelection, whose copy it makes.
+// FUNCTION: STARFLEETOP 0x005501ee
+void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src )
+{
+	new( (void*)dst ) nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection(
+		*(const nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection*)&src );
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
