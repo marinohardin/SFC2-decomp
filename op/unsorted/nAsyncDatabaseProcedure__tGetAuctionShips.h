@@ -15,6 +15,9 @@ namespace nAsyncDatabaseProcedure { class tGetAuctionShips : public tAsyncDataba
 	public:
 		tGetAuctionShips( tAsyncDatabase* pAsyncDatabase );
 		virtual ~tGetAuctionShips();
+
+	protected:
+		void fn_0056ae26( const nDataStore::tBuffer* pBuffer );
 	};
 }
 

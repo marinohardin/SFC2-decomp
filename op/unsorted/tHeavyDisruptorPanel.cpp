@@ -5,6 +5,7 @@
 #include "unsorted/tBaseWeapon.h"
 
 #include "unsorted/tArea6Panel.h"
+#include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tPlayerShadow.h"
 
 // The panel's name.
@@ -17,6 +18,7 @@ class tHeavyDisruptorPanel : public tArea6Panel
 {
 public:
 	tHeavyDisruptorPanel( tBaseWeapon *weapon );
+	virtual void vfunction5( int *p );					// slot 4, 0x00490e1a
 	virtual void vfunction7();							// slot 6
 };
 
@@ -41,5 +43,37 @@ void tHeavyDisruptorPanel::vfunction7()
 		fn_004d3340( "A6_DisruptorH_Gauge_3" );
 	case 2:
 		fn_004d3340( "A6_DisruptorH_Gauge_4" );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00490e1a
+void tHeavyDisruptorPanel::vfunction5( int *p )
+{
+	if( *p != 0x100af )
+		return;
+	switch( fn_004d3551( (long)"A6_DISRUPTORH", (long)"DisruptHRadio" ) )
+	{
+	case 1:
+	{
+		field_04->vfunction63();
+		static tObject_0040ce21 marker( "A6 disruptorH offline" );
+		break;
+	}
+	case 2:
+	{
+		field_04->vfunction62();
+		vfunction2( 2 );
+		field_04->vfunction65( 0 );
+		static tObject_0040ce21 marker( "A6 disruptorH online" );
+		break;
+	}
+	case 3:
+	{
+		field_04->vfunction62();
+		vfunction2( 2 );
+		field_04->vfunction65( 1 );
+		static tObject_0040ce21 marker( "A6 disruptorH overload" );
+		break;
+	}
 	}
 }

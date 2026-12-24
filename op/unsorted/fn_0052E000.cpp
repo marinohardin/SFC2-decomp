@@ -5,6 +5,41 @@
 #include <string>
 #include "Tiger/tstring.h"
 
+// HYPOTHESIS: owning class unknown; an in-order iterator over a red-black tree node whose flag
+// is at +0x15.
+struct fn_0052e144_Node
+{
+	fn_0052e144_Node* left;
+	fn_0052e144_Node* parent;
+	fn_0052e144_Node* right;
+	char pad[0x15 - 0x0c];
+	char isnil;
+};
+
+class fn_0052e144_Iterator
+{
+public:
+	fn_0052e144_Node* ptr;
+	void fn_0052e144();
+};
+
+// FUNCTION: STARFLEETOP 0x0052e144
+void fn_0052e144_Iterator::fn_0052e144()
+{
+	if (!ptr->right->isnil) {
+		fn_0052e144_Node* r = ptr->right;
+		while (!r->left->isnil)
+			r = r->left;
+		ptr = r;
+	} else {
+		fn_0052e144_Node* node;
+		while (ptr == (node = ptr->parent)->right)
+			ptr = node;
+		if (ptr->right != node)
+			ptr = node;
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052e645_owner
 {
