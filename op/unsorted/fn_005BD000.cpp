@@ -163,6 +163,25 @@ void fn_005bd32e(fn_005bd32e_value* dest, const fn_005bd32e_value& src)
 	new ((void*)dest) fn_005bd32e_value(src);
 }
 
+#include "unsorted/fn_005bc50f_record.h"
+
+// HYPOTHESIS: a (tID, fn_005bc50f_record) pair, as fn_0055a5dd_Pair: its 0x3c bytes would fill
+// the node of 0x005bd1f0's tree from +0x0c to the colour at +0x48. The symbol table names its
+// copy constructor nDatabase::tID::tID.
+struct fn_005bd366_Pair
+{
+	fn_005bd366_Pair(const fn_005bd366_Pair& other);
+	nDatabase::tID first;
+	fn_005bc50f_record second;
+};
+
+// HYPOTHESIS: the implicit memberwise copy constructor, written out.
+// FUNCTION: STARFLEETOP 0x005bd366
+fn_005bd366_Pair::fn_005bd366_Pair(const fn_005bd366_Pair& other)
+	: first(other.first), second(other.second)
+{
+}
+
 // The library's vector destructor for chat channels.
 // FUNCTION: STARFLEETOP 0x005bd3db
 template<> std::vector< tChatChannel >::~vector()

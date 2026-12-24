@@ -41,3 +41,12 @@ void fn_005590fc(nDatabase::tID* _P, int32u _V)
 {
 	new ((void*)_P) nDatabase::tID(_V);
 }
+
+#include "unsorted/fn_0055a5dd_Pair.h"
+
+// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
+// FUNCTION: STARFLEETOP 0x00559129
+fn_0055a5dd_Pair::fn_0055a5dd_Pair(const fn_0055a5dd_Pair& other)
+	: first(other.first), second(other.second)
+{
+}
