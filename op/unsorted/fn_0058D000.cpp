@@ -4,8 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include <new>
+#include <sstream>
+#include <string>
 
+#include "unsorted/fn_00460e13_class.h"
 #include "unsorted/tFighterSpecEntry.h"
+#include "unsorted/tIdiom.h"
 #include "unsorted/tSpecEntry.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -87,4 +91,61 @@ void fn_004bd431();
 void fn_0058d412()
 {
 	atexit(fn_004bd431);
+}
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// HYPOTHESIS: each returns a message in English (index 0) and German (index 1), the last two for
+// a name. The buffer's str is called by the one symbol its body (0x00460e13) has. No class is
+// known for them; nothing in the bodies reads ecx, so __stdcall stands in.
+
+// FUNCTION: STARFLEETOP 0x0058d41e
+tIdiom __stdcall fn_0058d41e()
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "You have received a new ship!";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	stream << "Sie haben ein neues Schiff erhalten!";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x0058d541
+tIdiom __stdcall fn_0058d541( std::string name )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "New ship available: ", name );
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Neues Schiff verf\xfcgbar: ", name );
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x0058d68d
+tIdiom __stdcall fn_0058d68d( std::string name )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "New fighter available: ", name );
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Neuer Kampfj\xe4ger verf\xfcgbar: ", name );
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
 }
