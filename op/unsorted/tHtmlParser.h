@@ -75,9 +75,8 @@ public:
 class tHtmlParserBase
 {
 public:
-	~tHtmlParserBase() {}
+	virtual	~tHtmlParserBase() {}
 
-	char	pad_00[0x04];
 	// HYPOTHESIS: the text fn_006904d0 hands to the browser it finds.
 	char	*f_04;
 	// HYPOTHESIS: the read position in the wide text; fn_00690900 reads and steps it.

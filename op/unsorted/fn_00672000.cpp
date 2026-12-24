@@ -48,14 +48,14 @@ void fn_006728d0()
 	}
 }
 
-// HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
-// are declared; the layout is not known.
-class tTigerQ3BltPart
-{
-public:
-	tTigerQ3BltPart();
-	~tTigerQ3BltPart();
-};
+#include "unsorted/tTigerQ3BltPart.h"
+// The class is in unsorted/tTigerQ3BltPart.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
 // are declared; the layout is not known.
