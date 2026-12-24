@@ -101,8 +101,6 @@ tDatabase* tFileDatabaseMgr::New(const tDatabaseInfo& info)
     return fField50;
 }
 
-// Remaining differences: the storage allocation size (see tStreamDatabaseStorage), and the inlined basic_string::_Tidy without
-// the _FROZEN test (the library difference noted at 0x00708820).
 // FUNCTION: STARFLEETOP 0x00709270
 tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 {
@@ -126,5 +124,6 @@ tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 
     return fField50;
 }
+#line 128
 
 } // namespace nDatabase

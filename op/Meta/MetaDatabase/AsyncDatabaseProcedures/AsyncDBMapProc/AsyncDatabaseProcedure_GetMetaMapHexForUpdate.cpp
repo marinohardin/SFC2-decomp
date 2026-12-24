@@ -17,6 +17,8 @@ using namespace nAsyncDatabaseProcedure;
 
 // HYPOTHESIS: the callback for the database's answer: reads the hex point from the request,
 // fetches that hex locked for update and sends it back in the response.
+// Remaining difference: vfunction9 returns the member at +0x14, and the linker shares that body
+// with tString::mStrLen (0x00716950), the only name the symbol table has there.
 // FUNCTION: STARFLEETOP 0x00565464
 void tAsyncDatabaseProcedure_GetMetaMapHexForUpdate::fn_00565464( const nDataStore::tBuffer* pBuffer )
 {
