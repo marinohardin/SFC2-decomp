@@ -296,6 +296,19 @@ template<> std::_Tree<long, fn_005ccf51_value, fn_005cd8af_kfn, std::less<long>,
 	return ( _P );
 }
 
+// The subtree erase of that tree; a node's value sits at +0xc.
+// FUNCTION: STARFLEETOP 0x005cdb1a
+void fn_005cd4b1_tree::fn_005cdb1a(fn_005cd4b1_node* node)
+{
+	for (fn_005cd4b1_node* next = node; next != m_nil; node = next)
+	{
+		fn_005cdb1a(next->right);
+		next = next->left;
+		((fn_005ccf51_value*)((char*)node + 0xc))->~fn_005ccf51_value();
+		::operator delete(node);
+	}
+}
+
 void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src);
 
 // FUNCTION: STARFLEETOP 0x005cdb52

@@ -282,6 +282,19 @@ template<> std::_Tree<long, fn_00571ade_pair, fn_005ca8ad_kfn, std::less<long>, 
 	return ( _P );
 }
 
+// The subtree erase of that tree; a node's value sits at +0xc.
+// FUNCTION: STARFLEETOP 0x005cab18
+void fn_005ca79e_tree::fn_005cab18(fn_005ca79e_node* node)
+{
+	for (fn_005ca79e_node* next = node; next != m_nil; node = next)
+	{
+		fn_005cab18(next->right);
+		next = next->left;
+		((fn_00571ade_pair*)((char*)node + 0xc))->~fn_00571ade_pair();
+		::operator delete(node);
+	}
+}
+
 // HYPOTHESIS: another instantiation of the SDK's tSingleAccessWrapper destructor, whose Delete is
 // shared with the one at 0x005bd28c through identical code folding; the instantiation written
 // here is arbitrary.

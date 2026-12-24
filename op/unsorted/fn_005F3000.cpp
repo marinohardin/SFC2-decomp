@@ -70,6 +70,45 @@ public:
 	bool m_multi;
 };
 
+// HYPOTHESIS: a reduced declaration of a tree whose range erase is 0x005f3d32; its types are not
+// known. 0x005f3c4f is its destructor, written as a member of the stand-in.
+struct fn_005f3c4f_node
+{
+	fn_005f3c4f_node* left;
+	fn_005f3c4f_node* parent;
+	fn_005f3c4f_node* right;
+};
+
+class fn_005f3c4f_tree
+{
+public:
+	class iterator
+	{
+	public:
+		iterator(fn_005f3c4f_node* n) : m_node(n) {}
+		fn_005f3c4f_node* m_node;
+	};
+
+	iterator fn_005f3d32(iterator first, iterator last);
+	void fn_005f3c4f();
+
+	char m_00[4];
+	fn_005f3c4f_node* m_head;
+	fn_005f3c4f_node* m_nil;
+	char m_0c[4];
+	long m_size;
+};
+
+// FUNCTION: STARFLEETOP 0x005f3c4f
+void fn_005f3c4f_tree::fn_005f3c4f()
+{
+	fn_005f3d32(iterator(m_head->left), iterator(m_head));
+	::operator delete(m_head);
+	m_head = 0, m_size = 0;
+	::operator delete(m_nil);
+	m_nil = 0;
+}
+
 // HYPOTHESIS: the tree's single-element insert, as 0x005c72c4, for a database ID key.
 // FUNCTION: STARFLEETOP 0x005f3dfb
 fn_005f3dfb_result fn_005f3dfb_tree::fn_005f3dfb(const nDatabase::tID& value)
