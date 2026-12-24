@@ -16,7 +16,7 @@ class fn_004bcf06_owner
 public:
 	fn_004bcf06_owner();
 	~fn_004bcf06_owner();
-	int fn_004bcf06(int a1);
+	void fn_004bcf06(int a1);
 
 	tDropListData	m_00;	// "RaceDropList"
 	tDropListData	m_2c;	// "HullDropList"

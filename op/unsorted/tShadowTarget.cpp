@@ -50,7 +50,7 @@ void tShadowTarget::vfunction6( long param_1 )
 		else
 			mfe8 = ((tObject_0042496f *)m28)->field_0x86c + 1;
 		m3c = fleet;
-		m1004.fn_004cf594( ((tObject_0042496f *)m28)->field_0x86c );
+		((tValueIntStat *)&m1004)->fn_004cf594( ((tObject_0042496f *)m28)->field_0x86c );
 		m1004.fn_004cf5ac( 0x1a );
 		m1004.fn_004cf5c4( 0.0f );
 	}
@@ -58,7 +58,7 @@ void tShadowTarget::vfunction6( long param_1 )
 	{
 		m5c = -1;
 		mfe8 = 0;
-		m1004.fn_004cf594( 0x1a );
+		((tValueIntStat *)&m1004)->fn_004cf594( 0x1a );
 		m1004.fn_004cf5ac( 0x1a );
 		m1004.fn_004cf5c4( 0.0f );
 	}
@@ -188,7 +188,7 @@ void tShadowTarget::vfunction10( long param_1 )
 				if ( m28 && ( weapon = ((fn_004a99eb_Object *)((tObject_0042496f *)m28)->field_0xad4)->vfunction148( i + 0x31 ) ) )
 				{
 					long kind = weapon->vfunction13();
-					m60[i].fn_004cf594( kind );
+					((tValueIntStat *)&m60[i])->fn_004cf594( kind );
 					m60[i].fn_004cf5ac( mfd4 );
 					m60[i].fn_004cf42a( 0 );
 					m60[i].fn_004cf4e0( weapon->vfunction104() + 1 );
@@ -199,7 +199,7 @@ void tShadowTarget::vfunction10( long param_1 )
 				}
 				else
 				{
-					m60[i].fn_004cf594( -1 );
+					((tValueIntStat *)&m60[i])->fn_004cf594( -1 );
 					m60[i].fn_004cf42a( -1 );
 					object->vfunction48( 0 );
 				}

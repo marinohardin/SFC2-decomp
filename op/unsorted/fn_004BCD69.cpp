@@ -23,6 +23,7 @@ fn_004bcd69_class::fn_004bcd69_class()
 #include "Tiger/tstring.h"
 #include "unsorted/tDropListData.h"
 #include "unsorted/fn_004D3143.h"	// fn_004d35bf
+#include "unsorted/tShadowBase.h"	// tValueIntStat
 
 // The class is in unsorted/fn_004bcf06_owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_004bcf06_owner.h"
@@ -52,7 +53,7 @@ fn_004bcf06_owner::~fn_004bcf06_owner()
 }
 
 // FUNCTION: STARFLEETOP 0x004bcf06
-int fn_004bcf06_owner::fn_004bcf06(int a1)
+void fn_004bcf06_owner::fn_004bcf06(int a1)
 {
-	return m_58.fn_004cf594(a1);
+	((tValueIntStat *)&m_58)->fn_004cf594(a1);
 }

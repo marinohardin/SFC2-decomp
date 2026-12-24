@@ -48,8 +48,8 @@ class tDropListData : public tValue<tListData>
 {
 public:
 	tDropListData();	// 0x00607f98
-	// HYPOTHESIS: sets the value's first member (0x004bcf15 compares it with the argument first).
-	int fn_004cf594( int a1 );
+	// The setter of the value's first member (0x004bcf15 compares it with the argument first) is
+	// 0x004cf594, declared on tValueIntStat (unsorted/tShadowBase.h).
 };
 
 #endif	// tDropListData_h

@@ -87,9 +87,8 @@ public:
 	// tValueCaptureStat's (0x004cf5ac stores the second value).
 	void fn_004cf42a( long param_1 );
 	void fn_004cf5ac( long param_1 );
-	// HYPOTHESIS: two more setters 0x004a9b0d calls: the first takes the weapon's kind, the
-	// second a count (a slot's result plus one).
-	void fn_004cf594( long param_1 );
+	// HYPOTHESIS: another setter 0x004a9b0d calls, with a count (a slot's result plus one). The one
+	// for the weapon's kind is 0x004cf594, declared on tValueIntStat.
 	void fn_004cf4e0( long param_1 );
 	// HYPOTHESIS: setters 0x004a7ee6 calls to copy the weapon's values into the stat: one takes
 	// an index (0 to 4) and a float, the others one value each.
@@ -110,6 +109,8 @@ public:
 	virtual void vfunction2( long param_1 );
 	// HYPOTHESIS: three setters, each taking one integer; 0x004a72a0 resets with (-1), (0), (-1).
 	void fn_004cf315( long param_1 );
+	// Stores the value's first word (+0x18). The linker kept one copy for every value object that
+	// starts with a long: the weapon and capture stats and the drop lists call it through a cast.
 	void fn_004cf594( long param_1 );
 	void fn_004cf5ac( long param_1 );
 	// HYPOTHESIS: stores a float (the ratio 0x004a808c computes).
@@ -939,9 +940,9 @@ class tValueCaptureStat : public tValue<tCaptureStat>
 {
 public:
 	virtual void vfunction2( tCaptureStat param_1 );
-	// HYPOTHESIS: three setters on the stat's first, second and third value, each storing
-	// when the value differs and then notifying with (3, 0); tValueIntStat's share them.
-	void fn_004cf594( long param_1 );
+	// HYPOTHESIS: setters on the stat's second and third value, each storing when the value
+	// differs and then notifying with (3, 0); tValueIntStat shares the second's. The first's is
+	// 0x004cf594, declared on tValueIntStat.
 	void fn_004cf5ac( long param_1 );
 	void fn_004cf5c4( float param_1 );
 };

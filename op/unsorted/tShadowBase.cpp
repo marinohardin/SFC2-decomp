@@ -261,7 +261,7 @@ void tShadowPlayer::vfunction10( long param_1 )
 					{
 						long kind = weapon->vfunction13();
 						object->vfunction48( g_00850040[kind] );
-						m60[i].fn_004cf594( kind );
+						((tValueIntStat *)&m60[i])->fn_004cf594( kind );
 						m60[i].fn_004cf42a( 0 );
 						m60[i].fn_004cf4e0( weapon->vfunction104() + 1 );
 						m60[i].fn_004cf494( weapon->m38 );
@@ -1145,7 +1145,7 @@ tShadowTarget::tShadowTarget()
 	mf9c.vfunction4( 1.0f );
 	mf9c.vfunction3( 0.0f );
 	mfe8 = 0;
-	m1004.fn_004cf594( 0x1a );
+	((tValueIntStat *)&m1004)->fn_004cf594( 0x1a );
 	m1004.fn_004cf5ac( 0x1a );
 	m1004.fn_004cf5c4( 0.0f );
 	m3c = -1;

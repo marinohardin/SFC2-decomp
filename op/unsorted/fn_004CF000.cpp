@@ -91,8 +91,8 @@ void tValueWeaponStat::fn_004cf55c( long param_1 )
 	}
 }
 
-// HYPOTHESIS: tValueWeaponStat and tValueCaptureStat call this address and 0x004cf5ac for the same
-// two setters; which class's copy the original kept is not known.
+// HYPOTHESIS: the weapon and capture stats use this address and 0x004cf5ac for the same two
+// setters, and the drop lists this one; which class's copy the original kept is not known.
 // FUNCTION: STARFLEETOP 0x004cf594
 void tValueIntStat::fn_004cf594( long param_1 )
 {

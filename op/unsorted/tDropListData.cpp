@@ -6,6 +6,7 @@
 #include "unsorted/fn_004c2264_owner.h"
 #include "unsorted/fn_004c2275_owner.h"
 #include "unsorted/fn_004D3143.h"	// fn_004d35ac
+#include "unsorted/tShadowBase.h"	// tValueIntStat
 
 // HYPOTHESIS: tables of names; the constructor reads 25 entries of the first and 24 of the second.
 extern char* g_0083e2ec[];
@@ -48,15 +49,15 @@ fn_004bcf06_owner::fn_004bcf06_owner()
 
 	((fn_004c2275_owner *)&m_58)->fn_004c2275( (int)&m_a4 );
 	((fn_004c2264_owner *)&m_58)->fn_004c2264( 0x10126, -1 );
-	m_58.fn_004cf594( 0 );
+	((tValueIntStat *)&m_58)->fn_004cf594( 0 );
 
 	((fn_004c2275_owner *)&m_00)->fn_004c2275( (int)&m_84 );
 	((fn_004c2264_owner *)&m_00)->fn_004c2264( 0x10127, -1 );
-	m_00.fn_004cf594( 0 );
+	((tValueIntStat *)&m_00)->fn_004cf594( 0 );
 
 	((fn_004c2275_owner *)&m_2c)->fn_004c2275( (int)&m_94 );
 	((fn_004c2264_owner *)&m_2c)->fn_004c2264( 0x10128, -1 );
-	m_2c.fn_004cf594( 0 );
+	((tValueIntStat *)&m_2c)->fn_004cf594( 0 );
 
 	fn_004d35ac( &m_58, "ClassList" );
 	fn_004d35ac( &m_2c, "HullDropList" );

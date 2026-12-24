@@ -325,3 +325,5 @@ address	base symbol	new symbol
 0x004fb8b1	?fn_004fa662@?$tHypermass@$0BM@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BM@@@QAE?AUtPoint3@@MD@Z
 0x004fbd42	?fn_004fa662@?$tHypermass@$0CA@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CA@@@QAE?AUtPoint3@@MD@Z
 0x004fc1d7	?fn_004fa662@?$tHypermass@$0CE@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CE@@@QAE?AUtPoint3@@MD@Z
+# 0x004bcf06: its only caller (0x004bc7d7) ignores eax, and the setter it calls (0x004cf594) returns nothing.
+0x004bcf06	?fn_004bcf06@fn_004bcf06_owner@@QAEHH@Z	?fn_004bcf06@fn_004bcf06_owner@@QAEXH@Z
