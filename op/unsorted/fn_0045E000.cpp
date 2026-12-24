@@ -3,9 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <algorithm>
 #include <new>
 
 #include "unsorted/fn_0045e01d_object.h"
+#include "unsorted/tCampaignState.h"
 
 
 
@@ -71,4 +73,35 @@ void fn_0045e01d_object::fn_0045e01d( unsigned int count )
 	operator delete( field_04 );
 	field_04 = newmap;
 	field_08 += count;
+}
+
+// The library's copy_backward and copy over the queue of names at tCampaignState+0x1114.
+namespace std
+{
+
+// FUNCTION: STARFLEETOP 0x0045e34c
+template<> c_0045dece_iterator copy_backward( c_0045dece_iterator _F, c_0045dece_iterator _L, c_0045dece_iterator _X )
+{
+	// MATCH-ONLY: the source is named in both copies, as the original takes its address first.
+	while ( _F != _L )
+	{
+		--_L;
+		--_X;
+		const char *&name = *_L;
+		*_X = name;
+	}
+	return ( _X );
+}
+
+// FUNCTION: STARFLEETOP 0x0045e38f
+template<> c_0045dece_iterator copy( c_0045dece_iterator _F, c_0045dece_iterator _L, c_0045dece_iterator _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+	{
+		const char *&name = *_F;
+		*_X = name;
+	}
+	return ( _X );
+}
+
 }

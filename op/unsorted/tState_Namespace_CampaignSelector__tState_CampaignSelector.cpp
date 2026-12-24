@@ -66,6 +66,18 @@ tState_CampaignSelector::tState_CampaignSelector() :
 {
 }
 
+}
+
+// FUNCTION: STARFLEETOP 0x0045e5f7
+fn_0045e63a_record::fn_0045e63a_record() :
+	m_168(),
+	m_178()
+{
+}
+
+namespace tState_Namespace_CampaignSelector
+{
+
 // FUNCTION: STARFLEETOP 0x0045e681
 tState_CampaignSelector::~tState_CampaignSelector()
 {

@@ -22,6 +22,12 @@ public:
 	c_0045dece_iterator(c_0045dece *owner);
 	c_0045dece_iterator(int pos, c_0045dece *owner) : m_pos(pos), m_owner(owner) {}
 	const char **fn_005f7efa();
+	// The operators the library's copy and copy_backward (0x0045e38f, 0x0045e34c) use.
+	const char *&operator*() { return *fn_005f7efa(); }
+	c_0045dece_iterator &operator++() { ++m_pos; return *this; }
+	c_0045dece_iterator &operator--() { --m_pos; return *this; }
+	bool operator==(const c_0045dece_iterator &x) const { return m_owner == x.m_owner && m_pos == x.m_pos; }
+	bool operator!=(const c_0045dece_iterator &x) const { return !(*this == x); }
 
 	int m_pos;
 	c_0045dece *m_owner;

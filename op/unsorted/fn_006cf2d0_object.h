@@ -5,14 +5,15 @@
 #define fn_006cf2d0_object_h 1
 
 #include <string>
+#include "unsorted/fn_006cf290_object.h"
 
 // HYPOTHESIS: a 20-byte value built from a text and a number; it is copied as plain data.
-class fn_006cf2d0_object
+// Its default constructor is the base's (0x0045e5f7 calls 0x006cf290).
+class fn_006cf2d0_object : public fn_006cf290_object
 {
 public:
+    fn_006cf2d0_object() {}
     fn_006cf2d0_object(const std::string &text, long value);
-
-    char pad_000[0x14];
 };
 
 #endif

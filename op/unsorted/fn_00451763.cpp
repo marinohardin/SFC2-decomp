@@ -318,3 +318,24 @@ long tStoresState::tMissileInfo::fn_00451d07( long value )
 	}
 	return m0e;
 }
+
+// FUNCTION: STARFLEETOP 0x00451dcd
+long tStoresState::tMissileInfo::fn_00451dcd( long value )
+{
+	if ( m0f != value )
+		m0f = fn_00451b29( value );
+	return m0f;
+}
+
+// FUNCTION: STARFLEETOP 0x00451dee
+short tStoresState::tMissileInfo::fn_00451dee( long value )
+{
+	if ( value == fn_00451b40( value ) )
+	{
+		long count = fn_00451a8b();
+
+		m10 = value;
+		fn_0045193a( count );
+	}
+	return m10;
+}
