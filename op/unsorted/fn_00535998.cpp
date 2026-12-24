@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_READ_INT32U
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp
 #include <vector>
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -12,12 +14,14 @@
 namespace nDataStore
 {
 
-// MATCH-ONLY: operator>>( float& ) is declared inline in Common/DataStore, so the compiler emits its
+// MATCH-ONLY: operator>>( int32u& ) is declared inline in Common/DataStore, so the compiler emits its
 // out-of-line copy (0x00535998) only for a use it cannot inline; this pointer is that use.
-tInput& (tInput::*gEmitInputReadFloat)( float& ) = &tInput::operator>>;
+tInput& (tInput::*gEmitInputReadInt32u)( int32u& ) = &tInput::operator>>;
 
+// HYPOTHESIS: the linker folded the 4-byte readers here; tPlayingTeamInfo::StreamIn (0x0053e70e)
+// calls it as the int32u one, which it also expands inline.
 // FUNCTION: STARFLEETOP 0x00535998
-tInput& tInput::operator>>( float& value )
+tInput& tInput::operator>>( int32u& value )
 {
 	Read( (byte*)&value, sizeof( value ) );
 

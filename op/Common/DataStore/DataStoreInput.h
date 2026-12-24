@@ -148,12 +148,14 @@ tInput& tInput::operator>>( int8u& value )
 	return *this;
 }
 
+#ifndef DATASTORE_OUT_OF_LINE_READ_INT32U	// the copy at 0x00535998
 tInput& tInput::operator>>( int32u& value )
 {
 	Read( (byte*)&value, sizeof( value ) );
 
 	return *this;
 }
+#endif
 
 template< class tType >
 tInput& operator>>( tInput& input, std::vector< tType >& value )

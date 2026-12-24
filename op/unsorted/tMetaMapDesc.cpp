@@ -77,7 +77,7 @@ void tMetaMapDesc::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillInsertStream( SQL );
 
-	*SQL << (int32u)m_48 << ", " << m_4c << ", " << m_50 << " )";
+	*SQL << (int32s)m_48 << ", " << (int32s)m_4c << ", " << m_50 << " )";
 }
 
 // Writes the base object's update assignments, then this description's three fields as
@@ -91,7 +91,7 @@ void tMetaMapDesc::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
 
-	*SQL << "Width=" << (int32u)m_48 << ", Height=" << m_4c << ", CorrectedBaseAIs=" << m_50;
+	*SQL << "Width=" << (int32s)m_48 << ", Height=" << (int32s)m_4c << ", CorrectedBaseAIs=" << m_50;
 }
 
 // FUNCTION: STARFLEETOP 0x00538e66
