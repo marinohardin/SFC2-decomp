@@ -473,3 +473,131 @@ void fn_006d3dc0_Tree::fn_006d3dc0(fn_006d3dc0_Node* node)
         operator delete(node);
     }
 }
+
+// MATCH-ONLY: _Buynode and the two rotations of the tree of 0x006d3290 again, as 0x006d3e00
+// expands them; 0x006d3290 calls the shared copies.
+struct fn_006d3e00_access : public fn_006d3290_tree
+{
+	node *_Buynode(node *_Parg, char _Carg);
+	void _Lrotate(node *_X);
+	void _Rrotate(node *_X);
+};
+
+inline fn_006d3290_tree::node *fn_006d3e00_access::_Buynode(node *_Parg, char _Carg)
+{
+	node *_S = (node *)operator new(1 * sizeof (node));
+	_Parent(_S) = _Parg;
+	_Color(_S) = _Carg;
+	_S->_Isnil = 0;
+	return (_S);
+}
+
+inline void fn_006d3e00_access::_Lrotate(node *_X)
+{
+	node *_Y = _Right(_X);
+	_Right(_X) = _Left(_Y);
+	if (_Left(_Y) != _Nil)
+		_Parent(_Left(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Left(_Parent(_X)))
+		_Left(_Parent(_X)) = _Y;
+	else
+		_Right(_Parent(_X)) = _Y;
+	_Left(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+inline void fn_006d3e00_access::_Rrotate(node *_X)
+{
+	node *_Y = _Left(_X);
+	_Left(_X) = _Right(_Y);
+	if (_Right(_Y) != _Nil)
+		_Parent(_Right(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Right(_Parent(_X)))
+		_Right(_Parent(_X)) = _Y;
+	else
+		_Left(_Parent(_X)) = _Y;
+	_Right(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+// HYPOTHESIS: the library's _Insert (<xtree>), with _Buynode and both rotations expanded.
+// Not exact: as 0x006d3b10, the original pushes the node size before it copies this to esi, VC6
+// here after. The same with the node allocated by new char[], and with this held in a local.
+// FUNCTION: STARFLEETOP 0x006d3e00
+fn_006d3290_tree::iterator fn_006d3290_tree::fn_006d3e00(node *_X, node *_Y, const value_type& _V)
+{
+	node *_Z = ((fn_006d3e00_access *)this)->_Buynode(_Y, _Red);
+	_Left(_Z) = _Nil, _Right(_Z) = _Nil;
+	fn_006de0c0(&_Value(_Z), _V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
+	{
+		_Left(_Y) = _Z;
+		if (_Y == _Head)
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if (_Y == _Lmost())
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right(_Y) = _Z;
+		if (_Y == _Rmost())
+			_Rmost() = _Z;
+	}
+	for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red; )
+		if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+		{
+			_Y = _Right(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Right(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					((fn_006d3e00_access *)this)->_Lrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				((fn_006d3e00_access *)this)->_Rrotate(_Parent(_Parent(_X)));
+			}
+		}
+		else
+		{
+			_Y = _Left(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Left(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					((fn_006d3e00_access *)this)->_Rrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				((fn_006d3e00_access *)this)->_Lrotate(_Parent(_Parent(_X)));
+			}
+		}
+	_Color(_Root()) = _Black;
+	return (iterator(_Z));
+}
