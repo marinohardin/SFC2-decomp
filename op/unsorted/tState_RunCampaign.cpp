@@ -1,3 +1,5 @@
+#include <sstream>
+
 #include "unsorted/tState_ContCampaign.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
@@ -5,6 +7,7 @@
 #include "unsorted/tApplication.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
 #include "unsorted/s_00844ed0_entry.h"
 
 class tMatchedMission;
@@ -13,6 +16,11 @@ bool fn_0046a62d(char *name);
 char fn_0046a713();
 void fn_0052ea02();
 void fn_004d3306( long arg1 );
+long fn_004d315e( long arg1, long arg2, long arg3, long arg4 );
+bool fn_004d31b2( long arg1, long arg2 );
+void fn_004d32ef( long arg1, long arg2, long arg3 );
+int fn_0046abb9();
+int fn_0046abc5();
 
 // HYPOTHESIS: a step number; vfunction3 acts on 1 and 3 and reads no messages while it is set.
 extern int g_00913234;
@@ -47,6 +55,24 @@ char *tState_RunCampaign::vfunction13()
 // loop's bound reaches into the second table.
 extern s_00844ed0_entry g_00849a54[ 11 ];
 extern const char *g_00849aa8[ 10 ];
+// The first table from its start; the declaration above begins at its second field.
+extern s_00844ed0_entry g_00849a50[ 11 ];
+
+// HYPOTHESIS: a member of this class, by the members it uses; the counterpart of 0x00479d45.
+// FUNCTION: STARFLEETOP 0x00479c66
+void tState_RunCampaign::fn_00479c66()
+{
+	int i;
+	for ( i = 0; i < 11; i++ )
+		fn_004d35e3( g_00849a50[ i ].name, g_00849a50[ i ].group, 0 );
+	for ( i = 0; i < 10; i++ )
+		fn_004d35ac( new tValueI<tString>, g_00849aa8[ i ] );
+	fn_004d35ac( &field_11a4, "BriefingTextScene" );
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	field_1188 = (fn_0046abb9() - 640) / 2;
+	field_118c = (fn_0046abc5() - 480) / 2;
+}
 
 // FUNCTION: STARFLEETOP 0x00479d45
 void fn_00479d45()
@@ -60,11 +86,42 @@ void fn_00479d45()
 	fn_004d3306( (long)"MapIcons" );
 }
 
+// FUNCTION: STARFLEETOP 0x00479da0
+void tState_RunCampaign::fn_00479da0()
+{
+	tRect area;
+	fn_004d32ef( (long)"cMapArea", (long)&area, m_1110 );
+	area.mOffset( field_1188, field_118c );
+	gObject_0092deb4->vfunction87();
+
+	field_1190.x = area.mWidth() / 2 + 5;
+	field_1190.y = area.mHeight() / 2 + 55;
+	if (field_1190.x + 630 < area.mWidth())
+		field_1190.x = area.mWidth() - 630;
+	if (field_1190.y + 324 < area.mHeight())
+		field_1190.y = area.mHeight() - 324;
+	if (field_1190.x > 0)
+		field_1190.x = 0;
+	if (field_1190.y > 0)
+		field_1190.y = 0;
+
+	fn_004d315e( (long)"ControlMap", 0, field_1190.x, field_1190.y );
+	fn_004d315e( (long)"ControlMap2", 0, field_1190.x, field_1190.y );
+}
+
 // HYPOTHESIS: a member of this class, by the members it uses; adds text to the briefing shown.
 // FUNCTION: STARFLEETOP 0x00479ef6
 void tState_RunCampaign::fn_00479ef6( const std::string &aText )
 {
 	field_11e4 += aText;
+	tString text( field_11e4.c_str() );
+	field_11a4 = text;
+}
+
+// FUNCTION: STARFLEETOP 0x00479f71
+void tState_RunCampaign::fn_00479f71( std::stringstream *aText )
+{
+	field_11e4 += aText->str();
 	tString text( field_11e4.c_str() );
 	field_11a4 = text;
 }

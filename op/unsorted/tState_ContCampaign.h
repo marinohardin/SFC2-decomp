@@ -11,6 +11,7 @@
 #include "unsorted/fn_0046b6ac_Object.h"
 #include "unsorted/tCampaignState.h"
 #include "unsorted/tValueI.h"
+#include "unsorted/tVisObject.h"
 
 // Only the slot and members needed here are declared; the rest are not placed yet. The constructor
 // is at 0x00479ae3; the global g_00911fc8 (fn_00479AD9.cpp) registers the destructor for exit.
@@ -32,6 +33,8 @@ public:
 	void fn_0047a6de();
 	// HYPOTHESIS: members of this class too; vfunction3 calls each on its own `this`.
 	void fn_00479da0();
+	// HYPOTHESIS: and this one, by the members it sets.
+	void fn_00479c66();
 	void fn_0047a512();
 	void fn_0047a961();
 	void fn_0047b1ec();
@@ -48,7 +51,11 @@ public:
 	fn_0046b6ac_Object field_112c;
 	// HYPOTHESIS: set from the mission's byte at +0x44 and raised by the messages 0x204 to 0x206.
 	int field_1184;
-	char m_1188[0x1194 - 0x1188];
+	// HYPOTHESIS: the offset that centres the 640 by 480 screen in the window; 0x00479c66 sets it.
+	int field_1188;
+	int field_118c;
+	// HYPOTHESIS: the position 0x00479da0 gives the two map controls.
+	tPoint field_1190;
 	// HYPOTHESIS: a flag; vfunction3 sets it when the global at 0x00913234 is 1.
 	bool field_1194;
 	char m_1195[0x119c - 0x1195];
