@@ -11,3 +11,6 @@ using namespace nStoredProcedureArguments;
 tRegisterForTurnBreakRequest::tRegisterForTurnBreakRequest()
 {
 }
+
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x0054f1ef ??1tRegisterForTurnBreakRequest@nStoredProcedureArguments@@UAE@XZ

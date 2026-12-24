@@ -31,3 +31,6 @@ namespace nStoredProcedureArguments { class tClearPreparedMissionsIDRequest : pu
 nStoredProcedureArguments::tClearPreparedMissionsIDRequest::tClearPreparedMissionsIDRequest()
 {
 }
+
+// The implicit destructor: the original's stores no vftable, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00551cb8 ??1tClearPreparedMissionsIDRequest@nStoredProcedureArguments@@UAE@XZ

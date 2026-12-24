@@ -15,6 +15,28 @@ template<>
 tInput& operator>>( tInput& input, std::vector< tChatChannel >& value );
 };
 
+// HYPOTHESIS: another instantiation's basic_string::_Freeze, with its _Grow at 0x0046eb99; the
+// character type and traits are not known.
+class fn_0055d1a4_string
+{
+public:
+	void fn_0055d1a4();
+	bool fn_0046eb99( unsigned int aCount, bool aTrim );
+
+	char			f_00[4];
+	unsigned char	*f_04;
+	unsigned int	f_08;
+};
+
+// FUNCTION: STARFLEETOP 0x0055d1a4
+void fn_0055d1a4_string::fn_0055d1a4()
+{
+	if ( f_04 != 0 && f_04[-1] != 0 )
+		fn_0046eb99( f_08, false );
+	if ( f_04 != 0 )
+		f_04[-1] = 0;
+}
+
 namespace nStoredProcedureArguments
 {
 

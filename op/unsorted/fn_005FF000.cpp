@@ -4,6 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tAccessPointer_0060422e.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+
+class tObject_005391b0;
 
 extern "C" int atexit(void (*func)(void));
 
@@ -39,6 +42,23 @@ inline tOptex::~tOptex() throw()
 			::CloseHandle(fFileMapping);
 		}
 	}
+}
+
+// HYPOTHESIS: another copy of the destructor of the SDK's tSingleAccessWrapper<tObject_005391b0>
+// (the pointer, then the tOptex); it calls that instance's Delete (0x005ff84a).
+class tSingleAccessWrapper_005ff7c5
+{
+public:
+	~tSingleAccessWrapper_005ff7c5();
+
+	void*	fpPointer;
+	tOptex	fPointerOptex;
+};
+
+// FUNCTION: STARFLEETOP 0x005ff7c5
+tSingleAccessWrapper_005ff7c5::~tSingleAccessWrapper_005ff7c5()
+{
+	((tSingleAccessWrapper<tObject_005391b0>*)this)->Delete();
 }
 
 // FUNCTION: STARFLEETOP 0x005ff7f4

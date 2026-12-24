@@ -108,6 +108,17 @@ fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6b60(iterator first, iterato
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005d6e66
+void fn_005d6b60_tree::fn_005d6e66(fn_005d6b60_node* n)
+{
+	for (fn_005d6b60_node* p = n; p != m_nil; n = p)
+	{
+		fn_005d6e66(p->right);
+		p = p->left;
+		operator delete(n);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005d6ef4
 void tEntity::vfunction22(unsigned aIndex, void *aRecord)
 {
