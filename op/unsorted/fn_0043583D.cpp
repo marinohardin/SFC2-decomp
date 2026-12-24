@@ -4,8 +4,20 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tChannelGroupManagerPart.h"
+#include "Tiger/twSoundPart.h"
 
 extern "C" int atexit(void (*func)(void));
+
+// FUNCTION: STARFLEETOP 0x00435848
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* twSoundPart::scalar_deleting_destructor(unsigned char flags)
+{
+	this->twSoundPart::~twSoundPart();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435899 is not defined in a unit yet.
 void fn_00435899();

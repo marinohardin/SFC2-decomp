@@ -34,6 +34,10 @@ public:
 	// HYPOTHESIS: returns the 4-byte member at +0x1f0.
 	virtual int vfunction69();
 
+	// HYPOTHESIS: 0x0041c26c, the destructor's thunk.
+	void fn_0041c26c();
+	void* scalar_deleting_destructor(unsigned char flags);
+
 	// The constructor sets bit 0 of the properties at +0x20 and bit 2 of the flags at +0x18.
 	char field_0x1bc[0x4];
 	// The mode: 0x0041ddbd tests it against 1, 2, 4 and 0.

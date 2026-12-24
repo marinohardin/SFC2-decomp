@@ -45,3 +45,14 @@ void tEntity_Astral_Edge_O_Space::vfunction68(char param_1)
 {
 	field_0x1be = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x00411a4b
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tEntity_Astral_Edge_O_Space::scalar_deleting_destructor(unsigned char flags)
+{
+	this->tEntity_Astral::~tEntity_Astral();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}

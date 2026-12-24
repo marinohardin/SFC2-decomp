@@ -89,3 +89,14 @@ long tgSoundPart::vfunction128()
 {
     return (long)field_0xb0;
 }
+
+// FUNCTION: STARFLEETOP 0x00435821
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tgSoundPart::scalar_deleting_destructor(unsigned char flags)
+{
+    this->tgSoundPart::~tgSoundPart();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}

@@ -549,6 +549,7 @@ class tSoundPart : public tPart
 {
 public:
     tSoundPart() {}
+    void* scalar_deleting_destructor(unsigned char flags);
     // GenAbstractBinding(tSoundPart) written out: Test_tSoundPart has its own address in the exe.
     static tSoundPart *Search_tSoundPart( void )
     {
@@ -741,6 +742,7 @@ class tgSoundPart : public tSoundPart
 {
 public:
     tgSoundPart();
+    void* scalar_deleting_destructor(unsigned char flags);
     virtual iTruth mIsReady();
     virtual void mActivate();
     virtual void mDeactivate();
