@@ -328,16 +328,16 @@ void fn_005c97df_owner::fn_005c97df(int a1)
 // HYPOTHESIS: the callee takes two strings and returns one; the owner is unknown, its +0x2c is a string and the optex at +0x14c guards the call.
 std::string __cdecl fn_005c8caf( const std::string & a1, const std::string & a2 );
 
-class fn_005c97f4_owner
-{
-public:
-	std::string fn_005c97f4( const std::string & a1 );
+#include "unsorted/fn_005c97f4_owner.h"
 
-	char	pad00[0x2c];
-	std::string	m_2c;
-	char	pad3c[0x14c - 0x3c];
-	tOptex	m_14c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c97f4
 std::string fn_005c97f4_owner::fn_005c97f4( const std::string & a1 )
@@ -347,15 +347,15 @@ std::string fn_005c97f4_owner::fn_005c97f4( const std::string & a1 )
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0x14c guards the access below.
-class fn_005c98fa_owner
-{
-public:
-	int *fn_005c98fa();
+#include "unsorted/fn_005c98fa_owner.h"
 
-	char	pad00[0x14c];
-	tOptex	m_14c;
-	int	m_160;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c98fa
 int *fn_005c98fa_owner::fn_005c98fa()

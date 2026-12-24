@@ -6,6 +6,8 @@
 #include <functional>
 #include <map>
 #include <new>
+#include <ostream>
+#include <stdlib.h>
 #include <string.h>
 #include <vector>
 
@@ -15,9 +17,12 @@
 #include "Common/Crypto/CRC32.h"
 #include "Common/Log/LogStream.h"
 #include "unsorted/c_00546027.h"
+#include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/fn_00591764_owner.h"
 #include "unsorted/fn_005c954a_owner.h"
 #include "unsorted/fn_005c9767_owner.h"
+#include "unsorted/fn_005c97f4_owner.h"
+#include "unsorted/fn_005c98fa_owner.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/nChat__tChannelSeed.h"
 #include "unsorted/tChatCtlrS.h"
@@ -97,13 +102,14 @@ struct fn_005ca0ea_callbacks
 
 void fn_005d80e0( void* );
 long __fastcall fn_005c7fb7( tCurrentTime* param_1 );
-// HYPOTHESIS: two callbacks, handed over by address only; their parameters are not known.
+// HYPOTHESIS: two callbacks, handed over by address; the first one's parameters are not known.
 void fn_005ca457();
-void fn_005ca48e();
+void fn_005ca48e( int chat, int a2, const char* nick, void* param );
 // HYPOTHESIS: a C library call that connects to the chat server; parameter types are inferred
 // from the pushes.
 extern "C" long fn_006c2710( const char* server, long port, const char* a3, const char* a4,
-	const char* a5, fn_005ca0ea_callbacks* callbacks, void (*a7)(), void (*a8)(), void* param, int a10 );
+	const char* a5, fn_005ca0ea_callbacks* callbacks,
+	void (*a7)( int, int, const char*, void* ), void (*a8)(), void* param, int a10 );
 
 // Reads the nChat::tServerInfo at +0x7c, whose getters are folded with other classes' and are
 // called by the names they are claimed with.
@@ -164,12 +170,50 @@ void tChatCtlrS::fn_005ca294( int32u context )
 	}
 }
 
-// HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments.
+// HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments, of which the
+// second, third and fourth are used as strings.
 class fn_005ca342_owner
 {
 public:
+	void fn_005ca193(int a1, const std::string& a2);
 	void fn_005ca342(int a1, int a2, int a3, int a4, int a5);
+
+	char	pad00[0xf0];
+	std::string	m_f0;
+	std::string	m_100;
+	std::string	m_110;
 };
+
+// FUNCTION: STARFLEETOP 0x005ca342
+void fn_005ca342_owner::fn_005ca342(int a1, int a2, int a3, int a4, int a5)
+{
+	switch (a5)
+	{
+	case 2:
+		if ((const char*)a2 == ((fn_005c97f4_owner*)this)->fn_005c97f4(m_f0))
+		{
+			if ((const char*)a4 == m_100)
+				fn_005ca193(1, std::string((const char*)a3));
+			else if ((const char*)a4 == m_110)
+				fn_005ca193(0, std::string((const char*)a3));
+		}
+		break;
+	}
+}
+
+// HYPOTHESIS: a C library call that changes a chat connection's nick (it formats "NICK :%s").
+extern "C" void fn_006c2750( int chat, const char* nick );
+
+// HYPOTHESIS: the chat library's callback for a nick it could not use: tries it again with a number
+// behind it.
+// FUNCTION: STARFLEETOP 0x005ca48e
+void fn_005ca48e( int chat, int a2, const char* nick, void* param )
+{
+	std::string name( nick );
+	char buffer[128];
+	name += std::string( _itoa( (*( (fn_005c98fa_owner*)param )->fn_005c98fa())++, buffer, 10 ) );
+	fn_006c2750( chat, name.c_str() );
+}
 
 // FUNCTION: STARFLEETOP 0x005ca563
 void fn_005ca563(int a1, int a2, int a3, int a4, int a5, fn_005ca342_owner* object)
@@ -186,6 +230,32 @@ void fn_005ca57f(void* chat, int success, const char* channel, void* param)
 	} else {
 		nLog::error << "FAILED to create chat channel: " << channel << nLog::report;
 	}
+}
+
+// std::ostream::operator<<(const void*), out of line, as the library header writes it (the call goes
+// through num_put's vtable +0x4, do_put for const void*).
+// MATCH-ONLY: getloc is called by the name 0x00402b73 is claimed under, as in 0x0053baaf.
+// HYPOTHESIS: short of exact in the tail only: the analysis ends the function at the jump over its catch
+// funclet, so the rebuilt setstate and sentry destructor score as extra.
+// FUNCTION: STARFLEETOP 0x005ca5da
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<(const void *_X)
+{
+	iostate _St = goodbit;
+	const sentry _Ok(*this);
+	if (_Ok)
+		{const _Nput& _Fac = std::use_facet(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
+		_TRY_IO_BEGIN
+		if (_Fac.put(_Iter(rdbuf()), *this, fill(), _X).failed())
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate(_St);
+	return (*this);
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the operator above out of line.
+void fn_005ca5da_use( std::ostream& stream, const void* value )
+{
+	stream << value;
 }
 
 #include "unsorted/fn_005ca6ed_map.h"
