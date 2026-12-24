@@ -206,3 +206,18 @@ tAccessPointer_0060620f::~tAccessPointer_0060620f()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
+
+#include "Common/MemberCallback.h"
+
+class tPanelMgr;
+
+// MATCH-ONLY: the destructor is empty and inlines into the deleting destructor, which calls
+// ~tCallback<long> directly.
+// FUNCTION: STARFLEETOP 0x0060623a
+template<>
+inline tMemberCallback<tPanelMgr,long>::~tMemberCallback()
+{}
+
+// MATCH-ONLY: nothing claimed here constructs one, so an explicit instantiation emits the vtable
+// and the deleting destructor.
+template class tMemberCallback<tPanelMgr,long>;
