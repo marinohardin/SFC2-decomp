@@ -24,6 +24,9 @@ nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::tGetShipsRespons
 {
 }
 
+// The implicit destructor, which the constructor above makes the compiler emit: a claim by symbol, with no body.
+// FUNCTION: STARFLEETOP 0x00558a09 ??1tGetShipsResponse@tGetShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00558a3e
 void nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse::StreamOut( nDataStore::tOutput& output ) const
 {
