@@ -172,6 +172,8 @@ public:
 	bool fn_0043456f();	// HYPOTHESIS: returns a flag (tested in al)
 	bool fn_00434576();	// HYPOTHESIS: returns a flag
 	tString &fn_0043457d();	// HYPOTHESIS: returns a string compared with ""
+	// HYPOTHESIS: takes a file name (0x00495e90 passes "Auto1.rec"); returns a flag (tested in al).
+	bool fn_00434439( const char *aName );
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
 	// HYPOTHESIS: (message, command, destination, time); 0x00413541 passes 0.0 as the time.
