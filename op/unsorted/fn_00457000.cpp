@@ -75,3 +75,21 @@ void tTransporterSystem::fn_00457026( struct tPoint3 aPoint )
 		}
 	}
 }
+
+// The library's vector::erase( iterator ) for the transporter's hold items.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0045721e
+template<>
+std::vector< tTransporterHoldItem >::iterator std::vector< tTransporterHoldItem >::erase( iterator _P )
+{
+	std::copy( _P + 1, end(), _P );
+	_Destroy( _Last - 1, _Last );
+	--_Last;
+	return _P;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0045721e_use( std::vector< tTransporterHoldItem >& v )
+{
+	v.erase( v.begin() );
+}

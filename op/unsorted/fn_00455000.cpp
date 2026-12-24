@@ -4,6 +4,11 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Source/shipsys/tractor.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tMemoryPart.h"
+
+extern tEntityMgr g_008e1060;
 
 // FUNCTION: STARFLEETOP 0x004555d4
 tObject_0045565f::tObject_0045565f(int aIndex) throw()
@@ -33,5 +38,25 @@ void tObject_00455897::fn_00455624(int aID)
 	{
 		if (field_0x0[i] && field_0x0[i]->fn_004555fe(aID) == true)
 			fn_004558e4(field_0x0[i]->field_0xc);
+	}
+}
+
+// Empties the item: each of its entities leaves the clump, then the array is freed.
+// FUNCTION: STARFLEETOP 0x0045565f
+void tObject_0045565f::fn_0045565f()
+{
+	while (field_0x4 > 0)
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(field_0x0[field_0x4 - 1]);
+		if (entity)
+			entity->field_0x194 = -1;
+		field_0x4--;
+	}
+	if (field_0x0)
+	{
+		tMemoryPart::Search_tMemoryPart()->vfunction10(field_0x0);
+		field_0x0 = 0;
+		field_0x4 = 0;
+		field_0x8 = 0;
 	}
 }
