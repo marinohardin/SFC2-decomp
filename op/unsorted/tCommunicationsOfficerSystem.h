@@ -25,7 +25,8 @@ typedef char fn_0043acb4_Object_size_is_0x60[ sizeof( fn_0043acb4_Object ) == 0x
 
 // HYPOTHESIS: what the vector at +0xb0 points to; its real name is not recovered. The destructor
 // (0x0043ace5) deletes each one: a tString at +0x4 is destroyed and the memory freed, with no
-// virtual call. Members after the string, if any, are not known.
+// virtual call. Members after the string, if any, are not known. 0x0043b23e uses field_00 as the
+// index of a flag in field_18c.
 struct fn_0043ace5_Object
 {
     long field_00;
@@ -38,6 +39,9 @@ public:
     tCommunicationsOfficerSystem(fn_owner_type *param_1, tIndividualShipSystem *param_2, const tShipSystemEntry *param_3, int param_4);
     // body at 0x0043ace5
     virtual ~tCommunicationsOfficerSystem();
+    // HYPOTHESIS: a member of this class: it reads the vector at +0xb0, the count at +0xc0 and the
+    // five flags at +0x18c, and sets the value at +0xc4 to the text it builds.
+    void fn_0043b23e();
 
     std::vector<fn_0043ace5_Object *> field_b0;
     long field_c0;
