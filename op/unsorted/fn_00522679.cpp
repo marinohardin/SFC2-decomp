@@ -407,3 +407,25 @@ void fn_0090bed4_Object::fn_00522f1e()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00522f7c
+bool fn_0090bed4_Object::fn_00522f7c(int aID, int aValue, int aTeam)
+{
+	vfunction33_result *pEntity = (vfunction33_result *)((aID < 0 || aID >= 0x4000) ? 0 : g_008e1090[aID]);
+	if (pEntity != 0) {
+		if (aTeam == -1) {
+			for (std::list<int>::iterator it = m_16c0.begin(); it != m_16c0.end(); it++) {
+				tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523574(*it);
+				if (pAdmiral != 0 && gObject_0090be60->fn_00427581(fn_004b94dc(pAdmiral), pEntity->field_60) == 6)
+					pAdmiral->fn_0051c6fc(aID, aValue);
+			}
+		} else {
+			tAIAdmiral *pAdmiral = (tAIAdmiral *)fn_00523543(aTeam);
+			if (pAdmiral != 0) {
+				pAdmiral->fn_0051c6fc(aID, aValue);
+				return true;
+			}
+		}
+	}
+	return false;
+}
+

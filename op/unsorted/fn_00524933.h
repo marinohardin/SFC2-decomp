@@ -19,7 +19,15 @@ public:
 	unsigned char field_0x4;
 	int field_0x8;
 	tObject_00528a11 field_0xc;
-	char field_0x30[0x14];
+	// HYPOTHESIS: the entry the direction is in now and the time it entered it.
+	int field_0x30;
+	float field_0x34;
+	// HYPOTHESIS: the entry it goes to next (-1 for none) and the time it does.
+	short field_0x38;
+	float field_0x3c;
+	// HYPOTHESIS: which way it goes through the entries: 1 down, 2 up, 0 not known.
+	int field_0x40;
+	// HYPOTHESIS: the time the direction jumps to the opposite one, 1000 for never.
 	float field_0x44;
 };
 
