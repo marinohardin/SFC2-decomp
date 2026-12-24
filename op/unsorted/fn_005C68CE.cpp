@@ -14,6 +14,10 @@
 #include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/fn_005c5e5a_owner.h"
 #include "unsorted/fn_00715500_Object.h"
+#include "unsorted/fn_00717950_object.h"
+#include "unsorted/fn_005c764f_Tree.h"
+#include "unsorted/nStoredProcedureArguments__tTurnAnnouncement.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 
 namespace nAsyncTimeProcedures
 {
@@ -172,14 +176,99 @@ void fn_005c5e5a_target::fn_005c6b96()
 // pointee, taken to be an address); the class is not identified.
 struct fn_005c6e0f_entry
 {
+	// HYPOTHESIS: 0x005c6406 takes the two arguments of 0x005c6d63.
+	fn_005c6e0f_entry( const nSwitch::tUniqueName& relay, int32u turns );
 	~fn_005c6e0f_entry();
 	fn_005c6e0f_entry& operator=( const fn_005c6e0f_entry& other );
 
+	// HYPOTHESIS: whether the turn is a multiple of field_34.
+	bool fn_005c6478( int32u turn );
+	// HYPOTHESIS: returns the address.
+	tSmartPtr<nSwitch::tAddress> fn_005c648c();
+
 	nSwitch::tUniqueName name;
 	tSmartPtr<nSwitch::tAddress> address;
-	// HYPOTHESIS: the word the assignment copies last.
+	// HYPOTHESIS: the word the assignment copies last: the turns between two announcements.
 	int32u field_34;
 };
+
+// HYPOTHESIS: the value of the map's nodes: a relay's name and its entry.
+struct fn_005c6bde_value
+{
+	nSwitch::tUniqueName first;
+	fn_005c6e0f_entry second;
+};
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005C7000.cpp; the original sets no unwind
+// state before calling it, so here it takes the throw().
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/tCharacterCtlrS.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: announces the turn to every relay whose interval it ends, and counts them.
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709), operator* (0x00604259) and Done
+// (0x005f4352) each by its one symbol.
+// FUNCTION: STARFLEETOP 0x005c6bde
+void fn_005c5e5a_target::fn_005c6bde()
+{
+	tOptex::tGuard guard( &m_b8 );
+	nStoredProcedureArguments::tTurnAnnouncement announcement( m_100, m_160 );
+	tSingleAccessWrapper< std::vector< int > >::iPtr relays = m_130.Lock();
+
+	for( fn_005c764f_Tree::iterator it = ( (fn_005c764f_Tree&)*(tAccessPointer< int, int >&)relays ).begin();
+		it != ( (fn_005c764f_Tree&)*(tAccessPointer< int, int >&)relays ).end(); it.fn_005c7249() )
+	{
+		fn_005c6e0f_entry& entry = ( (fn_005c6bde_value&)it.ptr->value ).second;
+		if( entry.fn_005c6478( m_100.fn_0055f269() ) &&
+			!( (fn_00717950_object*)entry.fn_005c648c().Get() )->fn_00717950() )
+		{
+			m_15c++;
+			m_cc->fn_00714020( entry.fn_005c648c().Get(), 1, &announcement );
+		}
+	}
+	( (tAccessPointer_0060422e&)relays ).Done();
+
+	if( m_160 )
+	{
+		m_161 = true;
+		fn_005c6ea1();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005c6d63
+bool fn_005c5e5a_target::fn_005c6d63( const nSwitch::tUniqueName& name, int32u turns )
+{
+	tOptex::tGuard guard( &m_b8 );
+	fn_005c6e0f_entry entry( name, turns );
+	tSingleAccessWrapper< std::vector< int > >::iPtr relays = m_130.Lock();
+
+	( (fn_005c764f_Tree&)*(tAccessPointer< int, int >&)relays ).fn_005c7187( name ) = entry;
+	( (tAccessPointer_0060422e&)relays ).Done();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x005c6e0f
 fn_005c6e0f_entry::~fn_005c6e0f_entry()

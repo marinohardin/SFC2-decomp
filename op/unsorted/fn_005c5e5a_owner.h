@@ -5,10 +5,15 @@
 #if !defined( fn_005c5e5a_owner_h )
 #define fn_005c5e5a_owner_h
 
+#include <vector>
+
 #include "Switch/AsyncProcedure.h"
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
 #include "Switch/Switch.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tUniqueName.h"
+#include "unsorted/tCurrentTime.h"
 #include "unsorted/fn_005c799e_Object.h"
 
 // HYPOTHESIS: the object at +0xd4 of the clock relay; only the slots called are known.
@@ -31,6 +36,8 @@ class fn_005c5e5a_target
 public:
 	void fn_005c6b26();
 	void fn_005c6b96();
+	void fn_005c6bde();
+	bool fn_005c6d63( const nSwitch::tUniqueName& name, int32u turns );
 	void fn_005c6ea1();
 	void fn_005c6f12();
 
@@ -41,7 +48,11 @@ public:
 	fn_005c6b26_clock*		m_d4;
 	void*					m_d8;
 	fn_005c799e_Object		m_dc;
-	char					pad100[0x5c];
+	tCurrentTime			m_100;
+	// HYPOTHESIS: a guarded map from a relay's name to its entry (unsorted/fn_005c764f_Tree.h),
+	// declared as the instance the folded Lock (0x0042c709) is claimed with.
+	tSingleAccessWrapper< std::vector< int > >	m_130;
+	char					pad148[0x14];
 	int						m_15c;
 	bool					m_160;
 	bool					m_161;
