@@ -9,18 +9,36 @@
 
 #include "Switch/AsyncProcedure.h"
 
-// HYPOTHESIS: the two 16-byte members are STL vectors of elements not yet recovered; only
-// their destructors are known (0x005aae14 and 0x005521be).
+struct fn_005bc938_elem;
+
+// HYPOTHESIS: stands for the vectors' std::allocator, an empty class.
+struct fn_005aae14_allocator {};
+
+// HYPOTHESIS: the two 16-byte members are STL vectors (an allocator byte, then first, last and
+// end). Known are the inline constructor, from 0x005aaeae, and the destructors (0x005aae14 and
+// 0x005521be); the second one's element is not recovered.
 struct fn_005aae14_vector
 {
+	fn_005aae14_vector( const fn_005aae14_allocator& al = fn_005aae14_allocator() )
+		: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 ) {}
 	~fn_005aae14_vector();
-	int8u field_00[0x10];
+
+	fn_005aae14_allocator m_allocator;
+	fn_005bc938_elem* m_first;
+	fn_005bc938_elem* m_last;
+	fn_005bc938_elem* m_end;
 };
 
 struct fn_005521be_vector
 {
+	fn_005521be_vector( const fn_005aae14_allocator& al = fn_005aae14_allocator() )
+		: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 ) {}
 	~fn_005521be_vector();
-	int8u field_00[0x10];
+
+	fn_005aae14_allocator m_allocator;
+	void* m_first;
+	void* m_last;
+	void* m_end;
 };
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs : public nSwitch::tAsyncProcedure
@@ -29,9 +47,14 @@ public:
 	// HYPOTHESIS: the argument is the relay's field at +0xd4 (unsorted/fn_005C1000.cpp).
 	tCreateBaseAIs( void* arg );
 	virtual ~tCreateBaseAIs();
+
+	// The handlers of message kinds 0x18 and 0x19, which the constructor registers.
+	void fn_005aafca( const nDataStore::tBuffer* buffer );
+	void fn_005ab2df( const nDataStore::tBuffer* buffer );
+
 protected:
-	// HYPOTHESIS: not recovered.
-	int8u field_44[0x4];
+	// The constructor's argument.
+	void* field_44;
 	fn_005aae14_vector field_48;
 	fn_005521be_vector field_58;
 }; }

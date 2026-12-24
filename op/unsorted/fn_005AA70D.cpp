@@ -7,6 +7,7 @@ extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/nAsyncMapProcedures__tCreateBaseAIs.h"
 #include "unsorted/fn_005bc938_elem.h"
+#include "Common/MemberCallback.h"
 
 // HYPOTHESIS: the vector's members: an allocator byte, then first, last and end.
 struct fn_005aae14_layout
@@ -58,4 +59,19 @@ void fn_004bd431();
 void fn_005aaea2()
 {
 	atexit(fn_004bd431);
+}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x005aaeae
+nAsyncMapProcedures::tCreateBaseAIs::tCreateBaseAIs( void* arg ) :
+	field_44( arg )
+{
+	fn_00718f10( 0x18, new tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,const nDataStore::tBuffer*>( this, fn_005aafca ) );
+	fn_00718f10( 0x19, new tMemberCallback<nAsyncMapProcedures::tCreateBaseAIs,const nDataStore::tBuffer*>( this, fn_005ab2df ) );
+	fn_00719050();
 }
