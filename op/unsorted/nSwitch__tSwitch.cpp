@@ -4,22 +4,13 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
+#include "Switch/Switch.h"
 
 namespace nSwitch
 {
 
-	// HYPOTHESIS: only the destructor and the deleting destructor are declared.
-	class tSwitch
-	{
-	public:
-		virtual ~tSwitch();
-		void* scalar_deleting_destructor(unsigned char flags);
-	};
-
-};
-
 // FUNCTION: STARFLEETOP 0x00713850
-void* nSwitch::tSwitch::scalar_deleting_destructor(unsigned char flags)
+void* tSwitch::scalar_deleting_destructor(unsigned char flags)
 {
 	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
 	// harness annotates a function by definition and cannot name the generated one.
@@ -27,4 +18,6 @@ void* nSwitch::tSwitch::scalar_deleting_destructor(unsigned char flags)
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
 }

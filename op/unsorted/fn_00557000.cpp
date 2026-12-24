@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Database/DatabaseID.h"
-#include "unsorted/tAuctionItem.h"
+#include "unsorted/fn_005572ff_Pair.h"
 #include <new>
 
 // HYPOTHESIS: the library allocator's construct() instantiation for nDatabase::tID.
@@ -15,13 +15,6 @@ void fn_00557180(nDatabase::tID* _P, int32u _V)
 {
 	new ((void*)_P) nDatabase::tID(_V);
 }
-
-// HYPOTHESIS: the owning class is unknown; a (tID, tAuctionItem) pair, as fn_00558621_Pair.
-struct fn_005572ff_Pair
-{
-	nDatabase::tID first;
-	tAuctionItem second;
-};
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 #pragma inline_depth(0)

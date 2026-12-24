@@ -19,6 +19,10 @@ namespace nSwitch
 	class tSwitch
 	{
 	public:
+		virtual ~tSwitch();
+		// MATCH-ONLY: the compiler's deleting destructor (0x00713850), written out as a member.
+		void* scalar_deleting_destructor(unsigned char flags);
+
 		static tSwitch* fn_00713b20();
 		// HYPOTHESIS: a second send taking the same arguments; the map initialize procedure
 		// passes NULL for the object.

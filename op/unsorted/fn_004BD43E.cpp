@@ -210,15 +210,7 @@ bool c_004bd805_Object::fn_004bda12()
 // FUNCTION: STARFLEETOP 0x004bda34
 c_004bd805_Object g_004bd805_Object;
 
-// HYPOTHESIS: a one-byte class whose constructor is 0x005cf073; its only instance is owned by
-// the auto_ptr at 0x0091f928 and created on first use (0x004bdc4d).
-class c_005cf073_Object
-{
-public:
-	c_005cf073_Object();
-	~c_005cf073_Object();
-};
-
+#include "unsorted/c_005cf073_Object.h"
 #include "unsorted/c_auto_ptr.h"
 
 

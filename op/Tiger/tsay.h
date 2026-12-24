@@ -20,6 +20,8 @@ protected:
 public:
 	tDebugPart()			{	fTheDebugPart = this;	}
 	virtual	~tDebugPart()	{	};
+	// MATCH-ONLY: the compiler's deleting destructor (0x0062a9f0), written out as a member.
+	void* scalar_deleting_destructor(unsigned char flags);
 
 	// GenAbstractBinding( tDebugPart ) written out: Test_tDebugPart has its own address in the exe.
 	static tDebugPart *Search_tDebugPart( void );

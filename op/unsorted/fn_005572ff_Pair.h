@@ -1,0 +1,16 @@
+//	fn_005572ff_Pair.h: the value of a tree's node whose destructor is 0x005572ff.
+
+#ifndef fn_005572ff_Pair_h
+#define fn_005572ff_Pair_h 1
+
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/tAuctionItem.h"
+
+// HYPOTHESIS: the owning class is unknown; a (tID, tAuctionItem) pair, as fn_00558621_Pair.
+struct fn_005572ff_Pair
+{
+	nDatabase::tID first;
+	tAuctionItem second;
+};
+
+#endif	// fn_005572ff_Pair_h

@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_005572ff_Pair.h"
+
 // HYPOTHESIS: the owner is unknown; only the float at +0x28 is read.
 class fn_00556aac_owner
 {
@@ -18,13 +20,6 @@ float fn_00556aac_owner::fn_00556aac()
 {
 	return m_28;
 }
-
-// HYPOTHESIS: a reduced declaration of the value a node holds at +0x10; unsorted/fn_00557000.cpp
-// declares its members and claims the destructor.
-struct fn_005572ff_Pair
-{
-	~fn_005572ff_Pair();
-};
 
 // HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
 // class is unknown. 0x00556c26 is its single-element erase, 0x00556f98 its subtree erase and

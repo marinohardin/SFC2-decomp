@@ -8,6 +8,8 @@
 #include <new>
 #include <vector>
 
+#include "unsorted/fn_005cd4b1_tree.h"
+
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
 template<class _Np> inline _Np fn_TreeMin( _Np _P )
@@ -83,40 +85,6 @@ public:
 	int m_0x10;
 	void fn_00556fd0(fn_005cdb52_node* x);
 	void fn_00558526(fn_005cdb52_node* x);
-};
-
-// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
-struct fn_005cd4b1_node
-{
-	fn_005cd4b1_node* left;
-	fn_005cd4b1_node* parent;
-	fn_005cd4b1_node* right;
-};
-
-// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005cd8af.
-class fn_005cd4b1_tree
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(fn_005cd4b1_node* n) : m_node(n) {}
-		void fn_0052aad3();
-		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
-		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-		fn_005cd4b1_node* m_node;
-	};
-
-	iterator fn_005cd4b1(iterator first, iterator last);
-	iterator fn_005cd8af(iterator where);
-	void fn_005cdb1a(fn_005cd4b1_node* n);
-	iterator begin() { return iterator(m_head->left); }
-
-	char m_00[4];
-	fn_005cd4b1_node* m_head;
-	fn_005cd4b1_node* m_nil;
-	char m_0c[4];
-	long m_size;
 };
 
 // FUNCTION: STARFLEETOP 0x005cd4b1

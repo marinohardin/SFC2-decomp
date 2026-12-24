@@ -3,14 +3,10 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: only the destructor is declared; the bytes show nothing else of the class.
-class tDebugPart
-{
-public:
-	virtual ~tDebugPart();
-	void* scalar_deleting_destructor(unsigned char flags);
-};
+#include "Tiger/tsay.h"
 
+// MATCH-ONLY: the original calls the destructor out of line, so the inline one is not expanded here.
+#pragma inline_depth( 0 )
 // FUNCTION: STARFLEETOP 0x0062a9f0
 void* tDebugPart::scalar_deleting_destructor(unsigned char flags)
 {
@@ -21,3 +17,4 @@ void* tDebugPart::scalar_deleting_destructor(unsigned char flags)
 		::operator delete(this);
 	return this;
 }
+#pragma inline_depth()

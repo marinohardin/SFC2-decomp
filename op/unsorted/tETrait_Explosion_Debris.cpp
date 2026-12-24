@@ -3,29 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/tETrait.h"
+#include "unsorted/tETrait_Explosion_Debris.h"
 #include "unsorted/tEntityMgr.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tFx_Base.h"
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the clock
-
-// HYPOTHESIS: laid out as tETrait_Explosion; only the members slot 3 uses are named.
-class tETrait_Explosion_Debris : public tETrait
-{
-public:
-	virtual ~tETrait_Explosion_Debris();
-	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-	tETrait_Explosion_Debris* scalar_deleting_destructor( unsigned char flags );
-	virtual void vfunction4();
-
-	double  field_10;	// the start time
-	float   field_18;
-	float   field_1c;
-	tPoint3 field_20;
-	void    *field_2c;	// HYPOTHESIS: an effect (tFx_Base)
-};
 
 // FUNCTION: STARFLEETOP 0x0053718d
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
