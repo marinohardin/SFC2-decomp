@@ -689,6 +689,74 @@ public:
 	float y;
 };
 
+#include "unsorted/fn_005eae60_owner.h"
+#include "unsorted/fn_005eae6a_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+
+// HYPOTHESIS: places the movement arrow: at the screen position of its first hex (+0x18), moved
+// towards the edge of the cell that faces its second (+0x2c), with the number of that edge.
+// MATCH-ONLY: the casts reach the folded or unnamed getters under the symbols the table has.
+// FUNCTION: STARFLEETOP 0x005e7539
+void tMetaClientMapPanel::fn_005e7539( const tRect* area, tMovementArrow* object )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	int width = (int) ( (fn_004232aa_List*) &field_fc.field_24 )->fn_00423402();
+	int height = ::fn_005e8efa( &field_fc.field_24 );
+	fn_005e8c29( *area );
+
+	tPoint start = ( (fn_005e89fd_panel*) this )->fn_005e89fd( (const tHexPoint&) ( (const nStoredProcedureArguments::tGetCharactersRequest*) object )->fn_0055e877() );
+	object->fn_005eae72( start );
+	tPoint from = object->fn_005eae6e();
+	tPoint to = ( (fn_005e89fd_panel*) this )->fn_005e89fd( *(const tHexPoint*) ( (fn_005eae6a_owner*) object )->fn_005eae6a() );
+
+	fn_005e7744_vector direction;
+	direction.x = (float)( from.x - to.x );
+	direction.y = (float)( from.y - to.y );
+	direction.fn_005e7744();
+
+	int edge;
+	int dx = 0;
+	int dy = 0;
+	if( direction.x == 0.0f && direction.y == 1.0f )
+	{
+		edge = 0;
+		dy = height / -2;
+	}
+	else if( direction.x == 0.0f && direction.y == -1.0f )
+	{
+		edge = 3;
+		dy = height / 2;
+	}
+	else if( direction.x < 0.0f && direction.y > 0.0f )
+	{
+		edge = 1;
+		dy = height / -4;
+		dx = width / 2;
+	}
+	else if( direction.x < 0.0f && direction.y < 0.0f )
+	{
+		edge = 2;
+		dy = height / 4;
+		dx = width / 2;
+	}
+	else if( direction.x > 0.0f && direction.y < 0.0f )
+	{
+		edge = 4;
+		dy = height / 4;
+		dx = width / -2;
+	}
+	else if( direction.x > 0.0f && direction.y > 0.0f )
+	{
+		edge = 5;
+		dy = height / -4;
+		dx = width / -2;
+	}
+
+	object->fn_005eae72( tPoint( object->fn_005eae6e().x + dx, object->fn_005eae6e().y + dy ) );
+	( (fn_005eae60_owner*) object )->fn_005eae60( edge );
+}
+
 // FUNCTION: STARFLEETOP 0x005e7744
 void fn_005e7744_vector::fn_005e7744()
 {
@@ -696,6 +764,35 @@ void fn_005e7744_vector::fn_005e7744()
 	length = sqrt( length );
 	x = (float)( x / length );
 	y = (float)( y / length );
+}
+
+// HYPOTHESIS: scrolls the viewport one hex in the direction given; the four shorts at +0x198 are
+// read as the limits of its corner.
+// FUNCTION: STARFLEETOP 0x005e7778
+void tMetaClientMapPanel::fn_005e7778( int param_1, const tRect* area )
+{
+	tOptex::tGuard guard( &field_dc );
+
+	fn_005e8c29( *area );
+	tHexPoint corner( field_fc.fn_0058c2e1() );
+	corner = fn_005e8acc( corner );
+	const tRect* limits = (const tRect*) field_198;
+	switch( param_1 )
+	{
+	case 2:
+		corner.fn_005b6b81( corner.fn_005e8f21() + 1 < limits->bottom ? corner.fn_005e8f21() + 1 : limits->bottom );
+		break;
+	case 1:
+		corner.fn_005b6b75( corner.fn_0055f269() - 1 > limits->left ? corner.fn_0055f269() - 1 : limits->left );
+		break;
+	case 0:
+		corner.fn_005b6b75( corner.fn_0055f269() + 1 < limits->right ? corner.fn_0055f269() + 1 : limits->right );
+		break;
+	case 3:
+		corner.fn_005b6b81( corner.fn_005e8f21() - 1 > limits->top ? corner.fn_005e8f21() - 1 : limits->top );
+		break;
+	}
+	field_fc.fn_0054b6cf( (long) &corner );
 }
 
 // HYPOTHESIS: the object the smart pointer holds; a 0xc byte base, then its reference count.
@@ -718,7 +815,7 @@ void tMetaClientMapPanel::fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, i
 	}
 }
 
-#line 722 "MetaViewPortHandler.cpp"
+#line 819 "MetaViewPortHandler.cpp"
 // HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
 // which the class's two shorts do not give in an implicit one.
 // FUNCTION: STARFLEETOP 0x005e7d1d

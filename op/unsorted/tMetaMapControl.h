@@ -160,6 +160,8 @@ public:
 	// 0x005eae6e returns, and calls 0x005e36a3 when 0x005eae11 answers false.
 	c_tScrollBar_FieldA8 *fn_005eaddc();
 	const tPoint &fn_005eae6e();
+	// HYPOTHESIS: sets the point 0x005eae6e returns (0x005e7539).
+	void fn_005eae72( const tPoint &point );
 	bool fn_005eae11();
 	void fn_005eacad();
 	void fn_005eaf85();

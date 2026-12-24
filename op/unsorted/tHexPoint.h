@@ -25,6 +25,9 @@ public:
 	bool fn_005b69e9(const tHexPoint &other) const;
 	// HYPOTHESIS: sets the two coordinates (tMetaMapHex's StreamIn, old version).
 	void fn_005b6b62(int x, int y);
+	// HYPOTHESIS: each sets one coordinate, the first and the second (0x005e7778).
+	void fn_005b6b75(int x);
+	void fn_005b6b81(int y);
 	// HYPOTHESIS: a member taking two arguments, both passed as 0 by 0x00543445,
 	// which returns its result as tServCharacter's bool.
 	bool fn_005b6a5c(int a, int b);

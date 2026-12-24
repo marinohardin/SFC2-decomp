@@ -180,6 +180,8 @@ public:
 	void fn_005e5edc();
 	void fn_005e5ee7( char arg );
 	void fn_005e8c29( const tRect& area );
+	// HYPOTHESIS: returns a position made from the one given; 0x005e7778 assigns it to its corner.
+	tHexPoint fn_005e8acc( const tHexPoint& position );
 	void fn_005e6091();
 	void fn_005e78c6( tSmartPtr< fn_005e78c6_object > object, int flag, int unused );
 	void fn_005e5ef4();
