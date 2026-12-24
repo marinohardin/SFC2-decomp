@@ -18,6 +18,9 @@ public:
     tRepairableShipSystem* field_58;
     tRepairableShipSystem* field_5c;
     tRepairableShipSystem* field_60;
+
+    // MATCH-ONLY: the scalar deleting destructor, written out as a member.
+    tHullGroupSystem* scalar_deleting_destructor( unsigned char flags );
 };
 
 // 0x004449dc allocates 0x68 bytes for it.

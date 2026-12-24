@@ -49,6 +49,9 @@ public:
 		IntNode( unsigned long param_1, unsigned long param_2, long param_3 );
 
 		long field_0014;
+
+		// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+		IntNode* scalar_deleting_destructor( unsigned char flags );
 	};
 
 	// Size 0x18: the constructor (0x0050e166) allocates strlen + 1 bytes and copies its third

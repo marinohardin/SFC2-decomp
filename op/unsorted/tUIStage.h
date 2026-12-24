@@ -99,6 +99,10 @@ public:
 	void fn_004d3e75();
 	char pad_04[0x53c - 4];
 	long m53c;
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tUIStage* scalar_deleting_destructor( unsigned char flags );
+	// HYPOTHESIS: the destructor, by the name the table gives it (0x004d3d50).
+	void fn_004d3d50();
 };
 
 #endif	// tUIStage_h

@@ -3,6 +3,17 @@
 
 #include "tAICaptain.h"
 
+// FUNCTION: STARFLEETOP 0x00514ed8
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
+// destructor to stack it on, so it is written out as a member.
+tAIDefensiveOfficer* tAIDefensiveOfficer::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tAIDefensiveOfficer::~tAIDefensiveOfficer();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x00514f4b
 // HYPOTHESIS: the header's vfunction15, whose arguments and use of the target ID at 0x28 agree
 // with this body; the analysis names it by vtable slot 6. The second argument is unused.

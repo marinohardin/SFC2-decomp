@@ -9,6 +9,7 @@
 // The step value 0x004c06c3 initializes (unsorted/fn_004C0409.cpp).
 extern tMinMaxFloat g_00925028;
 
+// FUNCTION: STARFLEETOP 0x004c13e1
 // FUNCTION: STARFLEETOP 0x004c13fd
 tVoiceVolBar::~tVoiceVolBar()
 {

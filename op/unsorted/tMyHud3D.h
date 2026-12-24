@@ -45,6 +45,9 @@ public:
 	char field_0x8[0x8];
 	// HYPOTHESIS: the point of the last entity vfunction6 drew a marker for (its fPoint7A).
 	tPoint3 field_0x10;
+
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tMyHud3D* scalar_deleting_destructor( unsigned char flags );
 };
 
 typedef char tMyHud3D_size_is_0x1c[sizeof(tMyHud3D) == 0x1c ? 1 : -1];

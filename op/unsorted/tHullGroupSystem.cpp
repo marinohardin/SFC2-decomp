@@ -40,3 +40,14 @@ tHullGroupSystem::tHullGroupSystem(fn_owner_type* param_1, int param_2, int* par
         param_3 += 5;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00439e39
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
+// destructor to stack it on, so it is written out as a member.
+tHullGroupSystem* tHullGroupSystem::scalar_deleting_destructor( unsigned char flags )
+{
+    this->tHullGroupSystem::~tHullGroupSystem();
+    if( flags & 1 )
+        ::operator delete( this );
+    return this;
+}

@@ -42,6 +42,9 @@ public:
 	// HYPOTHESIS: indexed by the selector's values at +0x4 and +0x8; the first bound is not known.
 	float field_0x3c[2][4];                 // +0x3c
 	char field_0x5c[0xc];                   // +0x5c
+
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tAIDefensiveOfficer* scalar_deleting_destructor( unsigned char flags );
 };
 
 typedef char tAIDefensiveOfficer_size_is_0x68[sizeof(tAIDefensiveOfficer) == 0x68 ? 1 : -1];

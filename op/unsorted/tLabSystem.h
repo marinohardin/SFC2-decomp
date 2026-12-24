@@ -18,6 +18,9 @@ public:
 	tLabSystem(int param_1, int param_2, int* param_3, int param_4);
 	// slot 81 (0x00438c39, shared with the other systems that return 2).
 	virtual int vfunction82();
+
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tLabSystem* scalar_deleting_destructor( unsigned char flags );
 };
 
 typedef char tLabSystem_size_is_0x80[ sizeof( tLabSystem ) == 0x80 ? 1 : -1 ];

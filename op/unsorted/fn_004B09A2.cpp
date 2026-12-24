@@ -3,6 +3,8 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tMyHud3D.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004b09b8 is not defined in a unit yet.
@@ -12,4 +14,15 @@ void fn_004b09b8();
 void fn_004b09ac()
 {
 	atexit(fn_004b09b8);
+}
+
+// FUNCTION: STARFLEETOP 0x004b09f9
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
+// destructor to stack it on, so it is written out as a member. It calls tHud3D's destructor.
+tMyHud3D* tMyHud3D::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tHud3D::~tHud3D();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
 }

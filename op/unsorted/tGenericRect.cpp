@@ -5,6 +5,17 @@
 
 #include "unsorted/tGenericRect.h"
 
+// FUNCTION: STARFLEETOP 0x004c3f1c
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
+// destructor to stack it on, so it is written out as a member.
+tGenericRect* tGenericRect::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tGenericRect::~tGenericRect();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x004c3f38 ??1tGenericRect@@UAE@XZ
 

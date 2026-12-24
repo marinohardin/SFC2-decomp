@@ -125,6 +125,10 @@ public:
 	long field_144;
 	long field_148;
 	tHexPoint field_14c;
+
+public:
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tServCharacter* scalar_deleting_destructor( unsigned char flags );
 };
 
 typedef char tServCharacter_size_check[ sizeof( tServCharacter ) == 0x160 ? 1 : -1 ];
