@@ -10,14 +10,14 @@
 
 long fn_004d3551( long arg1, long arg2 );
 
-// vtable 0x007a06c4: tArea6Panel's slots 4 and 6 overridden (slot 4 0x00491249).
-class tPhaserBPanel : public tArea6Panel
-{
-public:
-	tPhaserBPanel( tBaseWeapon *weapon );				// 0x004911ab
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-};
+#include "unsorted/tPhaserBPanel.h"
+
+
+
+
+
+
+
 
 // The panel's name, a pointer to a string.
 extern const char *g_0084d1a4;

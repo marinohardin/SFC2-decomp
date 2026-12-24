@@ -9,8 +9,8 @@
 
 long fn_004d338b( long arg1 );
 
-// HYPOTHESIS: the type; the constructor clears it.
-extern int g_00917084;
+// The panel area 6 shows (0x0048f689 deletes it and stores the next one); the constructor clears it.
+extern tArea6Panel *g_00917084;
 
 // FUNCTION: STARFLEETOP 0x0048ef5e
 bool tArea6Panel::vfunction2( int n )

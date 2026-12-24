@@ -11,18 +11,18 @@ extern const char *g_0084d1f4[];
 
 void fn_004d357b( long arg1, long arg2, long arg3 );
 
-// vtable 0x007a0724: tArea6Panel's slots 3, 4 and 6 overridden (slot 3 0x00491726, slot 4
-// 0x0049189e).
-class tPlasmaPanel : public tArea6Panel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	// HYPOTHESIS: a member of this class by neighbourhood and its use of the panel's fields.
-	void fn_004917a9();
+#include "unsorted/tPlasmaPanel.h"
 
-	unsigned char field_0c;		// HYPOTHESIS: which of the plasma radios the panel uses
-};
+
+
+
+
+
+
+
+
+
+
 
 
 // FUNCTION: STARFLEETOP 0x00491770

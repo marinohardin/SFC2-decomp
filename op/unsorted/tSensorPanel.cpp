@@ -6,12 +6,12 @@
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: only what 0x00491be7 needs is declared; the base classes are not established here.
-class tSensorPanel
-{
-public:
-	virtual void fn_00491be7();
-};
+#include "unsorted/tSensorPanel.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00491be7
 void tSensorPanel::fn_00491be7()

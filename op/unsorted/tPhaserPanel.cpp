@@ -12,12 +12,12 @@ extern const char *g_0084d15c;
 // HYPOTHESIS: the player object (tActualPlayer, through its base's slot 10).
 extern tPlayerShadow *g_00917cdc;
 
-class tPhaserPanel : public tArea6Panel
-{
-public:
-	tPhaserPanel( tBaseWeapon *weapon );
-	virtual void vfunction5( int *p );
-};
+#include "unsorted/tPhaserPanel.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00490900
 tPhaserPanel::tPhaserPanel( tBaseWeapon *weapon )

@@ -13,14 +13,14 @@ extern const char *g_0084d1a8;
 // HYPOTHESIS: the player object (tActualPlayer, through its base's slot 23).
 extern tPlayerShadow *g_00917cdc;
 
-// vtable 0x007a0664: tArea6Panel's slots 4 and 6 overridden (slot 4 0x00490e1a).
-class tHeavyDisruptorPanel : public tArea6Panel
-{
-public:
-	tHeavyDisruptorPanel( tBaseWeapon *weapon );
-	virtual void vfunction5( int *p );					// slot 4, 0x00490e1a
-	virtual void vfunction7();							// slot 6
-};
+#include "unsorted/tHeavyDisruptorPanel.h"
+
+
+
+
+
+
+
 
 
 // FUNCTION: STARFLEETOP 0x00490d5c

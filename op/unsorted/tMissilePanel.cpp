@@ -12,14 +12,14 @@
 // Defined in unsorted/fn_004D3143.cpp; sets the value of the control with the given id.
 long fn_004d33a8( long arg1, long arg2 );
 
-// vtable 0x007a05e4: tArea6Panel's slots 4 and 6 overridden (slot 4 0x004908a3). The weapon
-// at +4 is a drone rack here, whose long at +0x474 is the one read.
-class tMissilePanel : public tArea6Panel
-{
-public:
-	tMissilePanel( tDroneRack *rack );					// 0x004906f8
-	virtual void vfunction7();							// slot 6
-};
+#include "unsorted/tMissilePanel.h"
+
+
+
+
+
+
+
 
 // The panel's name, a pointer to a string.
 extern const char *g_0084d16c;

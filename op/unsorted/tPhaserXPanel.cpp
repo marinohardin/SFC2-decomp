@@ -8,11 +8,11 @@
 
 #include "unsorted/tArea6Panel.h"
 
-class tPhaserXPanel : public tArea6Panel
-{
-public:
-	tPhaserXPanel( tBaseWeapon *weapon );
-};
+#include "unsorted/tPhaserXPanel.h"
+
+
+
+
 
 // The panel's name: a pointer to a string.
 extern const char *g_0084d160;

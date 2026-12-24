@@ -14,14 +14,14 @@
 long fn_004d33a8( long arg1, long arg2 );
 extern const char *g_0084d194;
 
-// vtable 0x007a07a4: tArea6Panel's slots 4 (0x0049302f) and 5 overridden.
-class tTractorPanel : public tArea6Panel
-{
-public:
-	tTractorPanel( tTractorSystem *system );
-	virtual void vfunction5( int *p );					// 0x0049302f
-	virtual void vfunction6();							// 0x0049300d
-};
+#include "unsorted/tTractorPanel.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the panel keeps the system in the base's weapon pointer.
 // FUNCTION: STARFLEETOP 0x00492f2f

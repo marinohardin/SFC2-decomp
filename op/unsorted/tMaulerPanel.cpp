@@ -12,12 +12,12 @@
 // Defined in unsorted/fn_004D3143.cpp; reads the value of a named radio in a group.
 long fn_004d3551( long arg1, long arg2 );
 
-// HYPOTHESIS: tArea6Panel's slot 4 overridden, as in tPhaserAPanel.
-class tMaulerPanel : public tArea6Panel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-};
+#include "unsorted/tMaulerPanel.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00490f90
 void tMaulerPanel::vfunction5( int *p )

@@ -24,12 +24,12 @@ inline void SetRadius( int value )
 	fn_004d3564( "A6_ESG", "ESGRadius", (int)fn_0048ffc9( (void*)value ) );
 }
 
-class tESGPanel : public tArea6Panel
-{
-public:
-	tESGPanel( tBaseWeapon *weapon );					// 0x0048ff3c
-	virtual void vfunction5( int *p );					// slot 4, 0x0049003b
-};
+#include "unsorted/tESGPanel.h"
+
+
+
+
+
 
 // HYPOTHESIS: the weapon is an ESG (tESG2, for its slots past tBaseWeapon's last).
 // FUNCTION: STARFLEETOP 0x0048ff3c

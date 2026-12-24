@@ -1,6 +1,203 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0048F000.cpp
 // Functions: 0x0048f0d6 to 0x0048f689, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tShadowBase.h"
+#include "unsorted/tArea6Panel.h"
+#include "unsorted/tPlasmaPanel.h"
+#include "unsorted/tPhaserPanel.h"
+#include "unsorted/tPhaserXPanel.h"
+#include "unsorted/tMaulerPanel.h"
+#include "unsorted/tPhaserAPanel.h"
+#include "unsorted/tPhaserBPanel.h"
+#include "unsorted/tPhotonPanel.h"
+#include "unsorted/tHeavyPhotonPanel.h"
+#include "unsorted/tDisruptorPanel.h"
+#include "unsorted/tHeavyDisruptorPanel.h"
+#include "unsorted/tAMDPanel.h"
+#include "unsorted/tMissilePanel.h"
+#include "unsorted/tESGPanel.h"
+#include "unsorted/tESGLancePanel.h"
+#include "unsorted/tPPDPanel.h"
+#include "unsorted/tFusionPanel.h"
+#include "unsorted/tHellborePanel.h"
+#include "unsorted/tSensorPanel.h"
+#include "unsorted/tShieldsPanel.h"
+#include "unsorted/fn_00491e52_owner.h"
+#include "unsorted/tShuttlePanel.h"
+#include "unsorted/tTractorPanel.h"
+#include "unsorted/tTransporterPanel.h"
+
+class tEmptyPanelA6 : public tArea6Panel
+{
+public:
+	tEmptyPanelA6();									// 0x0048fec2
+};
+
+// The panel area 6 shows.
+extern tArea6Panel *g_00917084;
+// HYPOTHESIS: whether that panel is the shields panel.
+extern bool g_00917088;
+
+// Replaces the panel of area 6 with the one for the given weapon or system. The weapons' kinds
+// are the ones their creators pass to slot 11 (vfunction12), an index into g_00841ddc.
+// HYPOTHESIS: the first 1004 bytes match; the rest is not compared, because the function list has
+// a row at 0x0048f7b6, a case of this switch, and stops the function at 0x0048fa75. Unproven
+// there: the end of the function and the switch's tables, so the kinds of the systems (0x36 to
+// 0x5a), those with no weapon creator (0x1b to 0x1e, 0x2a, 0x2b), and the kind that changes
+// nothing (the original's jump table has 24 entries, one more than there are panels).
+// FUNCTION: STARFLEETOP 0x0048f689
+void fn_0048f689( fn_004a7639_Object *aObject )
+{
+	if( g_00917084 )
+	{
+		delete g_00917084;
+		g_00917084 = 0;
+	}
+	if( aObject )
+	{
+		switch( aObject->vfunction13() )
+		{
+		case 0x0d:
+		case 0x0e:
+		case 0x0f:
+		case 0x10:
+		case 0x11:
+		case 0x13:
+		case 0x14:
+			g_00917084 = new tPlasmaPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x2c:
+		case 0x2d:
+		case 0x2e:
+		case 0x2f:
+		case 0x30:
+		case 0x31:
+			g_00917084 = new tPhaserPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x32:
+			g_00917084 = new tPhaserXPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x18:
+			g_00917084 = new tMaulerPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x19:
+			g_00917084 = new tPhaserAPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x1a:
+			g_00917084 = new tPhaserBPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x00:
+		case 0x01:
+			g_00917084 = new tPhotonPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x02:
+			g_00917084 = new tHeavyPhotonPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x03:
+		case 0x04:
+		case 0x05:
+		case 0x06:
+		case 0x07:
+			g_00917084 = new tDisruptorPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x08:
+			g_00917084 = new tHeavyDisruptorPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x12:
+		case 0x33:
+		case 0x34:
+		case 0x35:
+			g_00917084 = new tAMDPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x1f:
+		case 0x20:
+		case 0x21:
+		case 0x22:
+		case 0x23:
+		case 0x24:
+		case 0x25:
+		case 0x26:
+		case 0x27:
+		case 0x28:
+		case 0x29:
+			g_00917084 = new tMissilePanel( (tDroneRack *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x15:
+			g_00917084 = new tESGPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x16:
+			g_00917084 = new tESGLancePanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x17:
+			g_00917084 = new tPPDPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x09:
+		case 0x0a:
+			g_00917084 = new tFusionPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x0b:
+		case 0x0c:
+			g_00917084 = new tHellborePanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x50:
+			g_00917084 = new tSensorPanel( (tBaseWeapon *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x37:
+		case 0x38:
+		case 0x39:
+		case 0x3a:
+		case 0x3b:
+		case 0x3c:
+		{
+			tShieldsPanel *panel = new tShieldsPanel( (tBaseWeapon *)aObject );
+			if( !g_00917088 )
+				((fn_00491e52_owner *)panel)->fn_00491e52();
+			g_00917084 = panel;
+			g_00917088 = true;
+			break;
+		}
+		case 0x5a:
+			g_00917084 = new tShuttlePanel( (tShuttleBaySystem *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x4c:
+			g_00917084 = new tTractorPanel( (tTractorSystem *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x4f:
+			g_00917084 = new tTransporterPanel( (tTransporterSystem *)aObject );
+			g_00917088 = false;
+			break;
+		case 0x36:
+			break;
+		default:
+			g_00917084 = new tEmptyPanelA6();
+			g_00917088 = false;
+			break;
+		}
+	}
+	else
+		g_00917084 = new tEmptyPanelA6();
+	if( g_00917084 )
+		g_00917084->vfunction4();
+}
