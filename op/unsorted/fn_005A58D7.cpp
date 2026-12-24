@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005A58D7.cpp
 // Functions: 0x005a58d7 to 0x005a59a1, 2 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nAsyncNewsProcedures__tRequestNews.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Switch/Switch.h"
+#include "unsorted/nSwitch__tAddress.h"
+
+// HYPOTHESIS: reads the database's response and passes it on to the address the request gives.
+// FUNCTION: STARFLEETOP 0x005a59a1
+void nAsyncNewsProcedures::tRequestNews::fn_005a59a1( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse response;
+	input >> response;
+
+	fn_00719050();
+	field_1c->fn_00714020( field_48.vfunction8().Get(), field_48.vfunction9(), &response );
+}

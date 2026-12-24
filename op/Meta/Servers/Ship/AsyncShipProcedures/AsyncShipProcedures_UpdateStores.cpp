@@ -1,23 +1,23 @@
-#include "Switch/AsyncProcedure.h"
-#include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/TransactionUpdateStoresRequest.h"
+#include "unsorted/nAsyncShipProcedures__tUpdateStores.h"
+// The class is in nAsyncShipProcedures__tUpdateStores.h; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtUpdateStores@nAsyncShipProcedures@@).
-namespace nAsyncShipProcedures
-{
 
-class tUpdateStores : public nSwitch::tAsyncProcedure
-{
-public:
-	virtual ~tUpdateStores();
 
-protected:
-	// HYPOTHESIS: the member types are guesses from the destructor's shape.
-	int32 field_44;
-	tSmartPtr<tObject_005d3679> field_48;
-	nStoredProcedureArguments::tTransactionUpdateStoresRequest field_4c;
-};
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncShipProcedures;
 
