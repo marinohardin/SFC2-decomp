@@ -45,7 +45,7 @@ public:
 	void fn_004525bb();
 	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor
 	// (0x004456a1) calls it as it calls tOfficerList's assignment.
-	void fn_004457b7( const tStoresState& source );
+	tStoresState& fn_004457b7( const tStoresState& source );
 
 	// tStoresState's destructor destroys this member with ~tStreamable alone, so it derives from
 	// tStreamable and its own destructor is the implicit one.

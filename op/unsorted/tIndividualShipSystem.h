@@ -119,7 +119,7 @@ public:
     virtual void vfunction40();
     virtual void vfunction41();
     virtual void vfunction42();
-    virtual void vfunction43();
+    virtual bool vfunction43();
     virtual bool vfunction44(); // slot 43
     virtual void vfunction45();
     virtual void vfunction46();
@@ -229,7 +229,7 @@ public:
     virtual void vfunction10();
     virtual void vfunction11();
     virtual void vfunction12();
-    virtual void vfunction13();
+    virtual int vfunction13(int value); // slot 12; 0x00454930 keeps the result as slot 13's handle
     // HYPOTHESIS: slot 13; tTractorSystem's destructor (0x004545eb) passes it its handle at +0x13c
     // and what 0x0045371c returns.
     virtual void vfunction14(int handle, int value);

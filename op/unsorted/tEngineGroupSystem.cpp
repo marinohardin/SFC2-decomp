@@ -57,6 +57,20 @@ tEngineGroupSystem::~tEngineGroupSystem()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00439555
+tRepairableShipSystem* tEngineGroupSystem::fn_00439555(int param_1)
+{
+    switch (param_1)
+    {
+    default: return 0;
+    case 4: return field_64;
+    case 3: return field_68;
+    case 2: return field_60;
+    case 1: return field_5c;
+    case 0: return field_58;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00439588
 int tEngineGroupSystem::vfunction17()
 {
@@ -100,6 +114,38 @@ void tEngineGroupSystem::vfunction39(float param_1)
             fn_004397ec();
             field_70 += 0.5;
         }
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00439718
+void tEngineGroupSystem::fn_00439718()
+{
+    if (!field_78)
+    {
+        field_78 = true;
+        field_70 = g_0090bef0 + 0.5;
+        ((tShipSystems*)field_2c)->vfunction141((int)vfunction86());
+        ((tShipSystems*)field_2c)->vfunction16();
+
+        vfunction33_result* owner = vfunction33();
+        g_0084b47c->vfunction7(0x92, owner->field_1c);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00439779
+void tEngineGroupSystem::fn_00439779()
+{
+    if (field_78)
+    {
+        field_78 = false;
+        double now = g_0090bef0;
+        if (0.5 - (field_70 - now) > 0.03f)
+            fn_004397ec();
+        ((tShipSystems*)field_2c)->vfunction141((int)vfunction86());
+        ((tShipSystems*)field_2c)->vfunction16();
+
+        vfunction33_result* owner = vfunction33();
+        g_0084b47c->vfunction7(0x93, owner->field_1c);
     }
 }
 

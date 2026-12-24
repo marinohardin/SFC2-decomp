@@ -5,6 +5,10 @@
 #include "unsorted/tEntityAsteroid.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kTractorChangeMessage.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tScrollText_Base.h"
 
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
@@ -171,6 +175,105 @@ void tTractorSystem::fn_00454803(int param_1)
         }
     }
     field_138 = param_1;
+}
+
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+extern const char g_0079e298[];
+extern float g_00795bf0;
+
+// FUNCTION: STARFLEETOP 0x004548b1
+bool tTractorSystem::fn_004548b1()
+{
+    tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(vfunction38());
+    if (entity)
+    {
+        if (!(entity->fClassification & 8) && entity->vfunction31() && (!field_2c || field_2c->vfunction43()))
+        {
+            if (entity->vfunction59() < 0)
+            {
+                return false;
+            }
+            if (field_45 == true)
+            {
+                g_0096908c->vfunction5("TractorWarn", 0, (long)g_0079e298, g_00795bf0);
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+// HYPOTHESIS: at intervals, takes hold of the target when it is near enough, lets go of one that is
+// gone, and lets go of the other ship's beam once this one has the power.
+// FUNCTION: STARFLEETOP 0x00454930
+void tTractorSystem::fn_00454930()
+{
+    fn_owner_slot79_result* other = field_2c->vfunction80();
+    if ((other && g_0090bef0 < field_130) || !field_10 || !vfunction33() || fn_004548b1() || field_2c->vfunction44())
+    {
+        if (!field_2c->vfunction44() || other->fn_0043c4e2() < 0.25f)
+            return;
+    }
+    if (((tEntityShip *)vfunction33())->field_ad4)
+    {
+        tSensorGroupSystem* sensors = (tSensorGroupSystem *)((tShipSystems *)((tEntityShip *)vfunction33())->field_ad4)->vfunction85();
+        if (sensors)
+        {
+            if (!sensors->fn_0043eb5f(vfunction38()))
+            {
+                vfunction63();
+                return;
+            }
+        }
+        else
+        {
+            vfunction63();
+            return;
+        }
+    }
+    double now = g_0090bef0;
+    field_130 = now + 0.025f;
+    vfunction33();
+    int target = vfunction38();
+    if (field_45 && target != -1 && g_008428f4[field_c4.m18] <= field_3c && field_138 != 1 && !other->fn_0043c019())
+    {
+        if ((field_c4.m18 != field_e0 && field_124 == target) || field_128 != 1)
+        {
+            float distance = g_008e1060.mGetDistanceFromEntities(vfunction37(), target) * 0.1;
+            if (distance < 1.0f)
+                distance = 1.0f;
+            if (distance < 2.5f)
+            {
+                field_128 = 1;
+                if (field_13c)
+                {
+                    g_0084b47c->vfunction14(field_13c, vfunction37());
+                    field_13c = 0;
+                }
+                field_13c = g_0084b47c->vfunction13(vfunction37());
+                fn_00454851();
+                fn_00454f5b();
+                field_80 = false;
+            }
+        }
+    }
+    else if (target == -1 && field_138 != 1 && !g_008e1060.mFindID(field_124))
+        vfunction63();
+
+    if (field_128 == 1)
+    {
+        if (!field_45 || field_138 == 1 || other->fn_0043c019() || !g_008e1060.fn_0042496f(field_124))
+            fn_00454eca();
+        if (field_e0 + 1 <= field_c4.m18 && field_e0 + 1 < 5 && g_008428f4[field_e0 + 1] <= field_3c &&
+            field_124 == vfunction38())
+        {
+            fn_00454f5b();
+            field_80 = false;
+        }
+    }
+    if (field_144 > -1 && vfunction10() && field_138 == 1 && g_008428f4[field_148] <= field_84)
+        fn_00454f0a();
 }
 
 // FUNCTION: STARFLEETOP 0x00454c5c

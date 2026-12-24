@@ -21,6 +21,8 @@ public:
     void push_back(const fn_0045e63a_record &_X);
     void insert(fn_0045e63a_record *_P, unsigned int _M, const fn_0045e63a_record &_X);
     fn_0045e63a_record *erase(fn_0045e63a_record *_F, fn_0045e63a_record *_L);
+    // HYPOTHESIS: the library's clear(), inline; 0x0045f500 has it expanded.
+    void clear() { erase(_First, _Last); }
     void _Destroy(fn_0045e63a_record *_F, fn_0045e63a_record *_L);
     fn_0045e63a_record *_Ucopy(const fn_0045e63a_record *_F, const fn_0045e63a_record *_L, fn_0045e63a_record *_P);
     void _Ufill(fn_0045e63a_record *_F, unsigned int _N, const fn_0045e63a_record &_X);

@@ -27,6 +27,7 @@ public:
 	// HYPOTHESIS: both return a float; 0x00517f6e uses the first as a fraction up to 1.
 	float fn_0043c547();
 	float fn_0043beed();
+	float fn_0043bf5e();
 	// HYPOTHESIS: 0x0043bdb6 calls 0x0043c6d6 on this with no argument; the symbol table's name
 	// for the address (tNetMsg_kMoveInDirection's constructor or destructor) does not fit that.
 	void fn_0043c6d6();
@@ -44,6 +45,8 @@ public:
 	// HYPOTHESIS: the argument's type; sends a mode message with mode 0.
 	void fn_0043c60e(char param_1);
 	virtual float vfunction72();
+	// vftable slot 75 (body at 0x0043c076).
+	virtual float vfunction76(float param_1, float param_2);
 
 	char field_b0;
 	char field_b1;

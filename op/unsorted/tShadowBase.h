@@ -600,6 +600,8 @@ class fn_004a9803_Object
 {
 public:
 	unsigned short fn_004380e2( long param_1 );
+	// HYPOTHESIS: the parameter types; 0x004509ac passes a new count and the 1 it gives fn_004380e2.
+	void fn_00437a2f( unsigned short param_1, long param_2 );
 	float fn_00438105();
 };
 

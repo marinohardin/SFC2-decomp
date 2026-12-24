@@ -5,18 +5,54 @@
 
 #include <list>
 #include <set>
+#include <new>
 
 #include "unsorted/fn_004832b3_elem.h"
 
 #include "unsorted/fn_00450ae5_Object.h"
 #include "unsorted/fn_004d1fcf_owner.h"
+#include "unsorted/fn_0040a5f5_Object.h"
+#include "unsorted/tDroneRack.h"
+#include "unsorted/tShadowBase.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShuttleBaySystem.h"
 
+// HYPOTHESIS: field_2c is the ship's tShipSystems; its slot 57 returns the ship's 25 weapons.
+// FUNCTION: STARFLEETOP 0x004509ac
+void tShuttleBaySystem::fn_004509ac()
+{
+	fn_0040a5f5_Object* stores = (fn_0040a5f5_Object*)((tShipSystems*)field_2c)->vfunction79();
+	if( stores && field_f4 > 0 )
+	{
+		stores->fn_0040a5f5( stores->field_0xf0 + field_f4 );
+		vfunction123( vfunction104() + field_f4 );
+		field_f4 = 0;
+	}
 
+	fn_004a9803_Object* marines = (fn_004a9803_Object*)((tShipSystems*)field_2c)->vfunction84();
+	if( marines && field_104 > 0 )
+	{
+		marines->fn_00437a2f( vfunction127() * 4 + marines->fn_004380e2( 1 ), 1 );
+		vfunction123( vfunction104() + field_104 );
+		field_104 = 0;
+	}
 
+	tBaseWeapon** weapons = (tBaseWeapon**)((tShipSystems*)field_2c)->vfunction58();
+	for( short i = 0; weapons && i < 25; i++ )
+	{
+		tDroneRack* rack = dynamic_cast<tDroneRack*>( weapons[i] );
+		if( rack )
+		{
+			rack->field_480 += ( rack->field_470 == 1 ? 3 : 6 ) * field_e8;
+			vfunction123( vfunction104() + field_e8 );
+			field_e8 = 0;
+			break;
+		}
+	}
 
-
-
-
+	fn_0044f17d( 1 );
+	fn_0044f222( 1 );
+}
 
 // FUNCTION: STARFLEETOP 0x00450ae5
 int fn_00450ae5_Object::fn_00450ae5( int index )
@@ -64,6 +100,14 @@ struct fn_00450b9d_tree
 
 	void fn_00450b9d( const fn_00450b9d_tree& other );
 	node* fn_00450c37( node* root, node* parent );
+	static node* _Buynode( node* parent, char color )
+	{
+		node* s = (node*)operator new( sizeof( node ) );
+		s->isnil = 0;
+		s->parent = parent;
+		s->color = color;
+		return s;
+	}
 
 	static node* _Min( node* p ) { while( !p->left->isnil ) p = p->left; return p; }
 	static node* _Max( node* p ) { while( !p->right->isnil ) p = p->right; return p; }
@@ -104,3 +148,46 @@ template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator
 }
 
 template class std::list<int>;	// MATCH-ONLY: makes VC6 emit the range erase above out of line
+
+// FUNCTION: STARFLEETOP 0x00450c37
+fn_00450b9d_tree::node* fn_00450b9d_tree::fn_00450c37( node* root, node* parent )
+{
+	node* newroot = m_nil;
+	if( !root->isnil )
+	{
+		node* s = _Buynode( parent, root->color );
+		new( &s->value ) int( root->value );
+		s->left = m_nil;
+		s->right = m_nil;
+		if( newroot == m_nil )
+			newroot = s;
+		s->left = fn_00450c37( root->left, s );
+		s->right = fn_00450c37( root->right, s );
+	}
+	return newroot;
+}
+
+// The library's operator+( const string&, const char* ), as the compiler's <string> has it.
+// MATCH-ONLY: the header's body with a throw(). The original's compiler had compiled _Tidy before the
+// operator below and knew that it cannot throw; here VC6 compiles it later.
+template<> inline void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Tidy( bool _Built ) throw()
+{
+	if ( !_Built || _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00450d17
+template<> inline string __cdecl operator+(const string& _L, const char* _R)
+{
+	return ( string( _L ) += _R );
+}
+
+template string __cdecl operator+(const string&, const char*);	// MATCH-ONLY: makes VC6 emit the copy above
+}

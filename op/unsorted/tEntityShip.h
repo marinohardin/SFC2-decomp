@@ -47,6 +47,8 @@ public:
 	void fn_00454851();
 	// HYPOTHESIS: the argument is an entity ID compared with the one at +0x138 (0x00454803).
 	void fn_00454803(int param_1);
+	// HYPOTHESIS: a member, from its use of this; no caller is known.
+	bool fn_004548b1();
 
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.

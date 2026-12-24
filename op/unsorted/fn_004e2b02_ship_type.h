@@ -19,6 +19,8 @@ public:
     virtual void vfunction8();
     virtual void vfunction9();
     virtual int vfunction10();
+    // HYPOTHESIS: an int; 0x00439afa keeps it.
+    virtual int vfunction11();
 };
 
 // HYPOTHESIS: the object at offset 0xad4 of the ship 0x004e2b02 reads; slot 43 (offset 0xac)

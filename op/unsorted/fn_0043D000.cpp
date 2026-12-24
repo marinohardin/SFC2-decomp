@@ -11,9 +11,29 @@
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/fn_00510a85_object.h"
 #include "unsorted/tValueI.h"
+#include "unsorted/tShuttleConversionBase.h"
 
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
+
+// HYPOTHESIS: the system is the weapons officer; takes one mine off its count and the
+// obfuscated copy.
+// FUNCTION: STARFLEETOP 0x0043d192
+void __fastcall fn_0043d192(tObject_0044715d_system *system)
+{
+    tWeaponsOfficerSystem *officer = (tWeaponsOfficerSystem *)system;
+    officer->field_d8 = officer->field_d8 - 1;
+    officer->field_f4.m00--;
+}
+
+// HYPOTHESIS: as 0x0043d192, adding one.
+// FUNCTION: STARFLEETOP 0x0043d1b6
+void __fastcall fn_0043d1b6(tObject_0044715d_system *system)
+{
+    tWeaponsOfficerSystem *officer = (tWeaponsOfficerSystem *)system;
+    officer->field_d8 = officer->field_d8 + 1;
+    officer->field_f4.m00++;
+}
 
 // HYPOTHESIS: lays a mine where the ship is, by telling every machine to. It first passes the
 // owner's ID to the entity manager when the supply does not agree with its obfuscated copy.
@@ -57,6 +77,7 @@ char fn_0043d2e8_owner::fn_0043d2e8()
 
 // The implicit constructor.
 // FUNCTION: STARFLEETOP 0x0043d2ef ??0?$tValueI@VtString@@@@QAE@XZ
+
 
 // MATCH-ONLY: with inline expansion off, makes this unit emit the constructor above. Not a
 // function of the original.

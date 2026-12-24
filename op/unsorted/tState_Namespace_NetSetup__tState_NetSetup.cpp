@@ -64,7 +64,7 @@ extern double g_00910b40;
 // HYPOTHESIS: the state fn_004772ce goes to after starting the chosen protocol.
 extern const char *g_008493a0;
 // HYPOTHESIS: cdecl; opens the web page or launches the program file (its strings name both).
-void fn_00434830(const char *url, const char *file);
+int fn_00434830(const char *url, const char *file);
 void fn_0046aa58();
 #include "Tiger/tFormatStr.h"
 #include "unsorted/tState_NetSetup.h"

@@ -80,15 +80,15 @@ extern fn_008f5b98_Object g_008f5b98;
 
 
 
-// HYPOTHESIS: a global object at 0x0090bf18 with a shutdown method at 0x00458928.
-class fn_0090bf18_Object {
-public:
-	bool fn_0045884c();
-	void fn_00458928();
-	void fn_0045a76a();
-};
+// The class of the object at 0x0090bf18; empty lines keep the line numbers.
+#include "unsorted/fn_004587a5_Object.h"
 
-extern fn_0090bf18_Object g_0090bf18;
+
+
+
+
+
+
 
 // The zip information manager (its SDK name, tZipInfoMgr::mDone); the instance at 0x008e0678.
 #include "Tiger/tZipInfoMgr.h"

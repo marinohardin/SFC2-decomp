@@ -16,6 +16,8 @@
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tNetMsg_kAdjustSpeed.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/fn_00510a85_object.h"
+#include "unsorted/fn_004572d6_Object.h"
 
 extern tEntityMgr g_008e1060;
 extern tScrollText_Base* g_0096908c;
@@ -200,6 +202,40 @@ void tShipSystemsExt::vfunction7()
     }
 }
 
+// FUNCTION: STARFLEETOP 0x0044a5a1
+void tShipSystemsExt::vfunction8()
+{
+    if ( m94c != 2 )
+    {
+        fn_0044a833();
+        if ( m6ac != 0 && (tEntity*)m6ac == g_008e1060.mGetPlayersControledEntity() )
+        {
+            g_p0096d5d8->fn_00510a85( 0 );
+        }
+    }
+    m94c = 2;
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction105();
+    }
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 && weapon->vfunction56() > 0 )
+        {
+            weapon->pad_136[0] = 1;
+            weapon->vfunction62();
+        }
+    }
+    if ( !((vfunction33_result*)m6ac)->fn_0041021f() )
+    {
+        m964 = new fn_004572d6_Object;
+        m964->field_0 = vfunction108();
+        m964->fn_00457338( m94c );
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0044a6d1
 void tShipSystemsExt::vfunction9()
 {
@@ -215,6 +251,104 @@ void tShipSystemsExt::vfunction9()
         {
             weapon->pad_136[0] = 0;
             weapon->vfunction63();
+        }
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044a756
+void tShipSystemsExt::fn_0044a756()
+{
+    vfunction33_result* ship = (vfunction33_result*)m6ac;
+    if ( ship == (vfunction33_result*)g_008e1060.mGetPlayersControledEntity() )
+    {
+        switch ( ship->field_86c )
+        {
+        case 0:
+            g_0084b47c->vfunction7( 0x62, ship->field_1c );
+            break;
+        case 1:
+            g_0084b47c->vfunction7( 0x64, ship->field_1c );
+            break;
+        case 2:
+            g_0084b47c->vfunction7( 0x66, ship->field_1c );
+            break;
+        case 3:
+            g_0084b47c->vfunction7( 0x6a, ship->field_1c );
+            break;
+        case 4:
+            g_0084b47c->vfunction7( 0x68, ship->field_1c );
+            break;
+        case 5:
+            g_0084b47c->vfunction7( 0x6c, ship->field_1c );
+            break;
+        case 6:
+            g_0084b47c->vfunction7( 0x6f, ship->field_1c );
+            break;
+        case 7:
+            g_0084b47c->vfunction7( 0x71, ship->field_1c );
+            break;
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+            g_0084b47c->vfunction7( 0x8f, ship->field_1c );
+            break;
+        default:
+            g_0084b47c->vfunction7( 0x62, ship->field_1c );
+            break;
+        }
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044a833
+void tShipSystemsExt::fn_0044a833()
+{
+    vfunction33_result* ship = (vfunction33_result*)m6ac;
+    if ( ship == (vfunction33_result*)g_008e1060.mGetPlayersControledEntity() )
+    {
+        switch ( ship->field_86c )
+        {
+        case 0:
+            g_0084b47c->vfunction7( 0x61, ship->field_1c );
+            break;
+        case 1:
+            g_0084b47c->vfunction7( 0x63, ship->field_1c );
+            break;
+        case 2:
+            g_0084b47c->vfunction7( 0x65, ship->field_1c );
+            break;
+        case 3:
+            g_0084b47c->vfunction7( 0x69, ship->field_1c );
+            break;
+        case 4:
+            g_0084b47c->vfunction7( 0x67, ship->field_1c );
+            break;
+        case 5:
+            g_0084b47c->vfunction7( 0x6b, ship->field_1c );
+            break;
+        case 6:
+            g_0084b47c->vfunction7( 0x6e, ship->field_1c );
+            break;
+        case 7:
+            g_0084b47c->vfunction7( 0x70, ship->field_1c );
+            break;
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+            g_0084b47c->vfunction7( 0x8e, ship->field_1c );
+            break;
+        default:
+            g_0084b47c->vfunction7( 0x61, ship->field_1c );
+            break;
         }
     }
 }

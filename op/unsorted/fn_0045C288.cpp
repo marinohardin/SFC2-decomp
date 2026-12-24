@@ -3,8 +3,24 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: the stream's inline destructor, for the message 0x0045c2be destroys (sfcstreams.h).
+#define SFCSTREAM_INLINE_DESTRUCTOR
+#define CREATE_SHIP_INLINE_DTOR
+#include <string>
+#include <vector>
+#include <string.h>
 #include "Tiger/tstring.h"
+#include "unsorted/tShip.h"
 #include "unsorted/tNetMsg_kCreateShipFromSpec.h"
+#include "Tiger/tgStrMgr.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00424d28_class.h"
+#include "unsorted/fn_0053434b_object.h"
+#include "unsorted/tMissionMap.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: the class is not known; its destructor destroys the two strings.
 class fn_0045c288_owner
@@ -24,6 +40,101 @@ fn_0045c288_owner::~fn_0045c288_owner()
 	// The body is empty in the original: the compiler destroys the two members.
 }
 
+extern fn_0040a621_List g_008949a0;
+// HYPOTHESIS: the global string manager.
+extern tStrMgrCore g_008f5118;
+
+// HYPOTHESIS: the class is not known; 0x0045c2be only hands its this on to 0x0045c65f, which
+// takes a number and a position and returns the position to use.
+class fn_0045c2be_owner
+{
+public:
+	void fn_0045c2be(const fn_0053434b_object *aShip);
+	tPoint3 fn_0045c65f(int a1, tPoint3 aPosition);
+};
+
+// Sends the message that creates a ship from its description: where it stands and faces, whose it
+// is, its name and its specs.
+// FUNCTION: STARFLEETOP 0x0045c2be
+void fn_0045c2be_owner::fn_0045c2be(const fn_0053434b_object *aShip)
+{
+	if (!gNetControl.fn_004317c3())
+		return;
+
+	tShipSpecs specs;
+	bool known = g_008949a0.fn_0040a621(aShip->field_00, &specs);
+	if (!known)
+		return;
+
+	tPoint3 position;
+	tPoint3 facing;
+	if (aShip->fn_0053434b() < 0x14)
+	{
+		bool found;
+		position = g_0090b734->fn_0060f295(aShip->fn_0053434b(), &found);
+		facing = g_0090b734->fn_0060f257(aShip->fn_0053434b(), &found);
+		if (!found)
+			facing = position;
+	}
+	else
+	{
+		tMapPoint square;
+		square = g_0090b734->fn_0060e904(aShip->field_10, aShip->field_14);
+		position = g_0090b734->fn_0060f2d9(square);
+		square.x = (short)aShip->field_18;
+		square.y = (short)aShip->field_1c;
+		facing = g_0090b734->fn_0060f2d9(square);
+	}
+
+	tNetMsg_kCreateShipFromSpec msg;
+	msg.field_0x4 = position;
+	msg.field_0x10 = facing;
+	msg.field_0x1c = 0;
+	msg.field_0x40 = 1;
+	msg.field_0x44 = aShip->field_20;
+	msg.field_0x48 = aShip->field_24;
+	msg.field_0x274 = aShip->field_34;
+	msg.field_0x278 = aShip->field_3c;
+	msg.field_0x27c = aShip->field_40;
+
+	bool local = false;
+	if (!aShip->field_38 || gObject_0092deb4->vfunction33() == msg.field_0x44)
+		local = true;
+	msg.field_0x20 = -1;
+
+	tString name;
+	if (aShip->field_38)
+	{
+		name = aShip->field_04;
+		msg.field_0x41 = 1;
+	}
+	else
+	{
+		msg.field_0x41 = 0;
+		if (aShip->field_04)
+			name = aShip->field_04;
+		else
+			name = *reinterpret_cast<fn_00424d28_class&>(g_008f5118).fn_00424d46(specs.m_14);
+	}
+	name.mEndStrAt(0x1f);
+	strncpy(msg.field_0x74, name.mCharStr(0), 0x20);
+	msg.field_0x4c = gObject_0090b730.fn_0060c982(msg.field_0x74);
+	specs.fn_00408ff5(&msg.field_0x24, 2);
+
+	int player;
+	if (local)
+		player = gNetControl.fn_004324ab();
+	else
+	{
+		c_0043127f_node *node = gNetControl.fn_00431523(msg.field_0x44);
+		if (!node)
+			return;
+		player = node->field_68;
+	}
+	msg.field_0x4 = fn_0045c65f(aShip->field_3c, msg.field_0x4);
+	gNetControl.mQueueMsg(&msg, 0xd, player, -1, -1.0);
+}
+
 // HYPOTHESIS: a byte-sized flag; only the read is known.
 extern char g_0090bf20;
 
@@ -33,39 +144,39 @@ char fn_0045c701()
 	return g_0090bf20;
 }
 
-// HYPOTHESIS: a list; the head node's first word is the first element and erase() takes a range.
-class fn_0045cbfa_list
-{
-public:
-	struct node
-	{
-		node*	next;
-		node*	parent;
-		node*	right;
-	};
+#include "unsorted/fn_0045cbfa_list.h"
 
-	struct iterator
-	{
-		// HYPOTHESIS: a declared constructor, so the value returns through a hidden pointer.
-		iterator(node* q) : p(q) {}
-		void fn_0052e144();
-		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
-		bool operator!=(const iterator& other) const { return p != other.p; }
 
-		node*	p;
-	};
 
-	iterator fn_0045cb86(iterator first, iterator last);
-	void fn_0045cbfa();
-	iterator fn_0060ac82(iterator where);
-	void fn_0045cc74(node* root);
 
-	char	pad00[0x4];
-	node*	m_4;
-	node*	m_8;
-	char	pad0c[0x4];
-	int		m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_0045cf63_owner.h"
 
@@ -97,8 +208,24 @@ public:
 struct fn_0045c8e3_elem
 {
 	virtual ~fn_0045c8e3_elem();
-	void fn_0045cf8a(const fn_0045c8e3_elem&);
-	char pad04[0x54];
+	fn_0045c8e3_elem &fn_0045cf8a(const fn_0045c8e3_elem&);
+
+	// HYPOTHESIS: the members by the widths of the copies; +0x2c is not copied.
+	int		m_04;
+	char	m_08;
+	std::string	m_0c;
+	int		m_1c;
+	int		m_20;
+	int		m_24;
+	int		m_28;
+	int		m_2c;
+	int		m_30;
+	char	m_34;
+	int		m_38;
+	std::vector<tShip>	m_3c;
+	int		m_4c;
+	int		m_50;
+	char	m_54;
 };
 
 class tPlayingTeamInfo;
@@ -178,12 +305,12 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 
 #include "unsorted/tObject_00479331.h"
 
-// HYPOTHESIS: a map<long,long>::operator[], as 0x00479331; the owner is not known.
-class fn_0045cade_object
-{
-public:
-	int *fn_0045cade(char *key);
-};
+#include "unsorted/fn_0045cade_object.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045cade
 int *fn_0045cade_object::fn_0045cade(char *key)
@@ -198,6 +325,16 @@ class fn_0045cb3f_vector
 {
 public:
 	void fn_0045cb3f();
+	// HYPOTHESIS: the vector's erase of one element.
+	tNetMsg_kCreateShipFromSpec* fn_0045cc0e(tNetMsg_kCreateShipFromSpec* _P);
+	static tNetMsg_kCreateShipFromSpec* copy(const tNetMsg_kCreateShipFromSpec* _F,
+		const tNetMsg_kCreateShipFromSpec* _L, tNetMsg_kCreateShipFromSpec* _X)
+		{for (; _F != _L; ++_X, ++_F)
+			_X->fn_0045993d(*_F);
+		return (_X); }
+	void _Destroy(tNetMsg_kCreateShipFromSpec* _F, tNetMsg_kCreateShipFromSpec* _L)
+		{for (; _F != _L; ++_F)
+			_F->tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec(); }
 
 	char	m00;
 	tNetMsg_kCreateShipFromSpec*	_First;
@@ -248,6 +385,17 @@ void fn_0045cbfa_list::fn_0045cbfa()
 	fn_0045cb86(iterator(m_4->next), iterator(m_4));
 }
 
+#pragma inline_depth( 1 )
+// FUNCTION: STARFLEETOP 0x0045cc0e
+tNetMsg_kCreateShipFromSpec* fn_0045cb3f_vector::fn_0045cc0e(tNetMsg_kCreateShipFromSpec* _P)
+{
+	copy(_P + 1, _Last, _P);
+	_Destroy(_Last - 1, _Last);
+	--_Last;
+	return (_P);
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the library's subtree erase; m_8 is the nil node, and a node's first and third
 // words are its children.
 // FUNCTION: STARFLEETOP 0x0045cc74
@@ -284,5 +432,29 @@ fn_0045cf63_owner& fn_0045cf63_owner::fn_0045cf63(const fn_0045cf63_owner& other
 	m_c = other.m_c;
 	m_10 = other.m_10;
 	m_14 = other.m_14;
+	return *this;
+}
+
+// The assignment of the ships is claimed on its specialization in fn_0045D000.cpp.
+template<>
+std::vector< tShip >& std::vector< tShip >::operator=( const std::vector< tShip >& _X );
+
+// FUNCTION: STARFLEETOP 0x0045cf8a
+fn_0045c8e3_elem &fn_0045c8e3_elem::fn_0045cf8a(const fn_0045c8e3_elem& other)
+{
+	m_04 = other.m_04;
+	m_08 = other.m_08;
+	m_0c = other.m_0c;
+	m_1c = other.m_1c;
+	m_20 = other.m_20;
+	m_24 = other.m_24;
+	m_28 = other.m_28;
+	m_30 = other.m_30;
+	m_34 = other.m_34;
+	m_38 = other.m_38;
+	m_3c = other.m_3c;
+	m_4c = other.m_4c;
+	m_50 = other.m_50;
+	m_54 = other.m_54;
 	return *this;
 }

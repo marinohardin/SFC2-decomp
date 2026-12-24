@@ -32,8 +32,12 @@ public:
 	bool fn_005d5ae0();
 	int fn_005d5cbf();
 	int fn_005d5d03();
+	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
+	int fn_005d5a0f();
 
 	char field_004[0x1b0];
 };
+
+fn_005d4ee3_class *fn_005d5643();
 
 #endif	// fn_005d4ee3_class_h

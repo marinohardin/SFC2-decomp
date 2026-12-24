@@ -10,6 +10,8 @@
 
 class c_0043127f_node;
 class c_0043127f_src;
+class c_00432e26;
+struct fn_004309ad_Object;
 class fn_0060f640_str;
 struct tNetMsg;
 struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
@@ -48,25 +50,30 @@ public:
 	virtual void fn_vtbl_14();
 	virtual void fn_vtbl_18();
 	virtual void fn_vtbl_1C();
-	virtual void fn_vtbl_20();
+	// HYPOTHESIS: argument types from fn_00433eb7's pushes only.
+	virtual void fn_vtbl_20( int a, int *b );
 	virtual void fn_vtbl_24();
 	virtual void fn_vtbl_28();
 	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
-	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, int c, int d, int e );
-	virtual void fn_vtbl_30();
+	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, short c, int d, int e );
+	// HYPOTHESIS: argument types from fn_00433dde's pushes only; fn_00433ca0 tests the result.
+	virtual int fn_vtbl_30( int a, c_00432e26 *b );
 	virtual void fn_vtbl_34();
 	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
 	virtual int fn_vtbl_3C();
 	virtual bool fn_vtbl_40();	// HYPOTHESIS: 0x00468c49 tests the result in al
-	virtual void fn_vtbl_44();
+	// HYPOTHESIS: argument types from fn_00433f5c's pushes only.
+	virtual int fn_vtbl_44( fn_0060f640_str *a, fn_0060f640_str *b );
 	// HYPOTHESIS: argument type unknown; passed through from fn_00433fca.
 	virtual void fn_vtbl_48( int a );
-	virtual void fn_vtbl_4C();
+	// HYPOTHESIS: argument types from fn_00433fdc's pushes only.
+	virtual void fn_vtbl_4C( int a, fn_0060f640_str *b );
 	virtual void fn_vtbl_50();
-	virtual void fn_vtbl_54();
-	virtual void fn_vtbl_58();
+	virtual void fn_vtbl_54( int a );	// HYPOTHESIS: fn_00434042 passes the local player's id
+	// HYPOTHESIS: argument types from fn_00433e51's pushes only.
+	virtual int fn_vtbl_58( fn_0060f640_str *a, fn_0060f640_str *b, fn_0060f640_str *c, bool *d, int e );
 	virtual void fn_vtbl_5C();
-	virtual void fn_vtbl_60();
+	virtual int fn_vtbl_60( int a );	// HYPOTHESIS: fn_00433eb7 passes 0 or 1 and tests the result
 	virtual void fn_vtbl_64();
 	virtual void fn_vtbl_68();
 	virtual void fn_vtbl_6C( int n );
@@ -162,6 +169,15 @@ public:
 	// the flag is set). The symbol table calls this tNetMsg::~tNetMsg, from the message's vtable.
 	void fn_0043386b( int aPlayer );	// 0x00473302 calls it before it rejects the player
 	void fn_004338f8( tString &aText, bool aTeamOnly, char aKind );
+	bool fn_0043301a();	// HYPOTHESIS: says whether every player's field_6C is set
+	void fn_00433114( int aPlayer, int aValue1, int aValue2 );	// HYPOTHESIS: argument types unknown
+	void fn_0043363a( int aPlayer, unsigned char aValue );	// HYPOTHESIS: argument type unknown
+	// HYPOTHESIS: adds a line of chat from a player to the text, with the player's name before it
+	// unless the flag is set, and passes it to the chat's buffer of lines.
+	void fn_00433b8b( int aPlayer, tString aLine, bool aNoName, int aValue, tString *aText );
+	// HYPOTHESIS: copies the settings of the session with the given name (the current one when 0).
+	bool fn_00433ca0( fn_004309ad_Object *aSettings, const char *aName );
+	bool fn_00433dde();	// HYPOTHESIS: returns a flag (kept in bl)
 	void fn_00433c46();
 	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
 	void fn_00434042();	// 0x0047a6de calls it with gNetControl in ecx and no arguments
@@ -169,8 +185,9 @@ public:
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
 	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown
-	// HYPOTHESIS: argument types from the pushes of 0x0045bed7 only; the first is a c_str().
-	void fn_004343b4( const char *a, const char *b, int c );
+	// HYPOTHESIS: argument types from the pushes of 0x0045bed7 only; the first is a c_str(). It
+	// returns a byte: al is cleared on one path and holds 0x004584d9's int, not normalized, on the other.
+	unsigned char fn_004343b4( const char *a, const char *b, int c );
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
 	int fn_00432cce( bool *ready, int n );
 	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference
@@ -187,6 +204,9 @@ public:
 	int fn_00431c7f();	// HYPOTHESIS: 0x0047685b tests the result against zero
 	int fn_00431c79();	// HYPOTHESIS: 0x0047685b passes the result as the player number
 	bool fn_00433e51();	// HYPOTHESIS: returns a flag (0x0047ba63 tests al)
+	int fn_00433f5c( const char *a );	// HYPOTHESIS: argument and return types
+	void fn_00433fdc( int a, const char *b );	// HYPOTHESIS: argument types
+	void fn_00434042();
 	bool fn_00433eb7();	// HYPOTHESIS: returns a flag (0x00473e87 tests al)
 	// HYPOTHESIS: (message, command, destination, time); 0x00413541 passes 0.0 as the time.
 	void mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, double aTime);

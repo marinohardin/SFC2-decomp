@@ -14,6 +14,18 @@ extern int g_008f5b84;	// HYPOTHESIS: the local player's id
 extern tOptex g_008fe8d8;
 extern bool g_008f5b89;	// HYPOTHESIS: set when a player's node changes; fn_00432470 clears it
 
+// FUNCTION: STARFLEETOP 0x0043301a
+bool tNetControl::fn_0043301a()
+{
+	bool result = true;
+	for( c_0043127f_node *node = (c_0043127f_node *)field_8CB8; node; node = node->next )
+	{
+		if( !node->field_6C )
+			result = false;
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x00433033
 void tNetControl::fn_00433033( int aPlayer, int aValue )
 {
@@ -68,6 +80,25 @@ void tNetControl::fn_004330c9( int aPlayer, int aValue )
 	g_008fe8d8.Leave();
 }
 
+// FUNCTION: STARFLEETOP 0x00433114
+void tNetControl::fn_00433114( int aPlayer, int aValue1, int aValue2 )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	player->field_80 = aValue1;
+	player->field_84 = aValue2;
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x0043316c
 void tNetControl::fn_0043316c( int aPlayer, int aValue )
 {
@@ -81,6 +112,24 @@ void tNetControl::fn_0043316c( int aPlayer, int aValue )
 	}
 
 	player->field_90 = aValue;
+	g_008fe8d8.Enter();
+	g_008f5b89 = true;
+	g_008fe8d8.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x0043363a
+void tNetControl::fn_0043363a( int aPlayer, unsigned char aValue )
+{
+	c_0043127f_node *player = fn_004314f5( aPlayer );
+	if( !player )
+	{
+		fn_0043127f();
+		player = fn_004314f5( aPlayer );
+		if( !player )
+			return;
+	}
+
+	player->field_6E = aValue;
 	g_008fe8d8.Enter();
 	g_008f5b89 = true;
 	g_008fe8d8.Leave();

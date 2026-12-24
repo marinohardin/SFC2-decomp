@@ -29,6 +29,8 @@ public:
 // HYPOTHESIS: updated through 0x00522681.
 class fn_0090bed4_Object {
 public:
+	// HYPOTHESIS: virtual, from the call through slot 0 in 0x00458928; it takes the vftable word.
+	virtual ~fn_0090bed4_Object();
 	void fn_00522681();
 	// HYPOTHESIS: forgets an entity; tEntity's destructor (0x0040ffc9) calls it when the
 	// entity's +0x64 is set.
@@ -67,7 +69,7 @@ public:
 	// HYPOTHESIS: a callback (cdecl, the object passed first) for an event about the ID at +0x16b6.
 	static void fn_005235e5(fn_0090bed4_Object *pThis, char param_2, int param_3, int param_4, int param_5);
 
-	char m_pad0000[0x218];
+	char m_pad0004[0x218 - 0x4];
 	tObject_00520e30 m_218;
 	char m_pad0219[0x1688 - 0x219];
 	// HYPOTHESIS: a flag 0x005235e5 raises when it is set.

@@ -11,11 +11,20 @@ class fn_004587a5_Object
 public:
 	fn_004587a5_Object();
 	~fn_004587a5_Object();
+	// HYPOTHESIS: members of this class: 0x004589a0 tests the byte at +0x1 and calls 0x0045a4f9
+	// on this.
+	int fn_004589a0();	// one frame's update of every entity; always returns 0
+	void fn_0045a4f9();
+	bool fn_0045884c();	// HYPOTHESIS: the application's start-up calls it on g_0090bf18
+	void fn_00458928();	// shuts the game's objects down
+	void fn_0045a720();
+	void fn_0045a76a();	// HYPOTHESIS: the application's heartbeat calls it on g_0090bf18
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.
 	void fn_0045b76b( unsigned char a );
 	void fn_0045b82f( const char *aName );	// HYPOTHESIS: 0x00534fc1 passes a script's name
 	// HYPOTHESIS: these are methods of this class: 0x0045bed7 passes its own this to the other
 	// three and clears the byte at +0x10, and they stand beside 0x0045b82f.
+	void fn_0045a51a();	// HYPOTHESIS: 0x00434439 calls it on g_0090bf18 with no arguments
 	void fn_0045a580();
 	void fn_0045b7ad( const char *aName );
 	void fn_0045b97d();

@@ -26,8 +26,8 @@ public:
 	int			field_64;
 };
 
+// HYPOTHESIS: the 0x1b4-byte object 0x005d4ee3 constructs; its name is not settled.
 #include "unsorted/fn_005d4ee3_class.h"
-// The class is in unsorted/fn_005d4ee3_class.h; empty lines keep the line numbers.
 
 
 

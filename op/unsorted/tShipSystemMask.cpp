@@ -39,6 +39,53 @@ tShipSystemMask::tShipSystemMask(const tShipSystemMask &other)
 	field_0x88 = other.field_0x88;
 }
 
+// HYPOTHESIS: tStoresState's implicit assignment operator (it returns the object), written out
+// memberwise under the name its callers use.
+// FUNCTION: STARFLEETOP 0x004457b7
+tStoresState& tStoresState::fn_004457b7( const tStoresState& source )
+{
+	unsigned int i;
+
+	*(nDataStore::tStreamable *) this = source;
+	m0c.fn_0045154e( (tMissileInfo *) &source.m0c );
+	mf0 = source.mf0;
+	mf1 = source.mf1;
+	mf2 = source.mf2;
+	mf3 = source.mf3;
+	mf4 = source.mf4;
+	mf5 = source.mf5;
+	mf6 = source.mf6;
+	mf7 = source.mf7;
+	mf8 = source.mf8;
+	mf9 = source.mf9;
+	mfa = source.mfa;
+	mfb = source.mfb;
+	mfc = source.mfc;
+	for( i = 0; i < 3; i++ )
+		m10c[i] = source.m10c[i];
+	for( i = 0; i < 3; i++ )
+		m10f[i] = source.m10f[i];
+	for( i = 0; i < 3; i++ )
+		m112[i] = source.m112[i];
+	for( i = 0; i < 25; i++ )
+		m116[i] = source.m116[i];
+	for( i = 0; i < 25; i++ )
+		m148[i] = source.m148[i];
+	for( i = 0; i < 4; i++ )
+		m17a[i] = source.m17a[i];
+	for( i = 0; i < 4; i++ )
+		m17e[i] = source.m17e[i];
+	for( i = 0; i < 4; i++ )
+		m182[i] = source.m182[i];
+	for( i = 0; i < 4; i++ )
+		m186[i] = source.m186[i];
+	for( unsigned int j = 0; j < 4; j++ )
+		m18c[j] = source.m18c[j];
+	for( unsigned int k = 0; k < 4; k++ )
+		m1cc[k] = source.m1cc[k];
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x004455bb
 // FUNCTION: STARFLEETOP 0x004459be
 tShipSystemMask::~tShipSystemMask()

@@ -4,6 +4,27 @@
 #include "unsorted/tNetControl.h"
 #include <vector>
 #include "unsorted/Integer.h"
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0045849e_Object.h"
+#include "unsorted/fn_004587a5_Object.h"
+#include "unsorted/fn_0060ceba_Object.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tObject_0092deb4.h"
+
+extern tEntityMgr g_008e1060;
+
+unsigned long fn_00432316();
+bool fn_00432698();
+// HYPOTHESIS: C runtime functions: the first deletes the file with the name, the second renames one.
+int fn_00738748( const char *name );
+int fn_00738ce9( const char *from, const char *to );
+
+// MATCH-ONLY: 0x00432316 and 0x00432698 are declared as free functions, but the original loads
+// this into ecx before it calls them from 0x004343b4 and 0x00434439.
+typedef unsigned long (__fastcall *fn_00432316_call)( tNetControl *self );
+typedef bool (__fastcall *fn_00432698_call)( tNetControl *self );
 
 // HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8's and field_C's.
 // FUNCTION: STARFLEETOP 0x004343a3
@@ -12,6 +33,50 @@ float tNetControl::fn_004343a3()
 	if( !field_8 )
 		return 0.0f;
 	return field_C;
+}
+
+// FUNCTION: STARFLEETOP 0x004343b4
+unsigned char tNetControl::fn_004343b4( const char *a, const char *b, int c )
+{
+	if( gObject_0092deb4->vfunction29() && ( fn_0043268d() || ( (fn_00432698_call)fn_00432698 )( this ) ) )
+	{
+		fn_00738748( "Auto5.rec" );
+		fn_00738ce9( "Auto4.rec", "Auto5.rec" );
+		fn_00738ce9( "Auto3.rec", "Auto4.rec" );
+		fn_00738ce9( "Auto2.rec", "Auto3.rec" );
+		fn_00738ce9( "Auto1.rec", "Auto2.rec" );
+		return g_0090b670.fn_004584d9( "Auto1.rec", a, b, c );
+	}
+	return 0;
+}
+
+// MATCH-ONLY: 0x0060cf1a is declared to take an int and return nothing; here it is given a string
+// and its result is kept.
+typedef int (fn_0060ceba_Object::*fn_0060cf1a_call)( tString *aText );
+
+// FUNCTION: STARFLEETOP 0x00434439
+bool tNetControl::fn_00434439( const char *name )
+{
+	g_008e1060.fn_00423831();
+	reinterpret_cast< fn_00426e9b_Class * >( gObject_0090be60 )->fn_00426ee2();
+	reinterpret_cast< fn_00426e9b_Class * >( gObject_0090be60 )->fn_00426ed2();
+	g_0090bf18.fn_0045a51a();
+	bool opened = g_0090b670.fn_00458562( name );
+	if( opened )
+	{
+		gObject_0090b730.fn_0060ca20();
+		gObject_0090b730.m_00 = reinterpret_cast< C_0060cf03 * >( new fn_0060ceba_Object );
+		if( gObject_0090b730.m_00 )
+		{
+			tString text;
+			reinterpret_cast< fn_0060ceba_Object * >( gObject_0090b730.m_00 )->fn_0060cef7();
+			gObject_0090b730.m_04 = ( reinterpret_cast< fn_0060ceba_Object * >( gObject_0090b730.m_00 )->*reinterpret_cast< fn_0060cf1a_call >( &fn_0060ceba_Object::fn_0060cf1a ) )( &text );
+		}
+		field_8 = 0;
+	}
+	field_8CE8 = field_8CE4 = field_8CE0 = ( (fn_00432316_call)fn_00432316 )( this );
+	field_8CEC = 1.0f;
+	return opened;
 }
 
 // FUNCTION: STARFLEETOP 0x0043452d

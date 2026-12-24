@@ -26,8 +26,16 @@ struct tNetMsg_kCreateShipFromSpec: public tNetMsg
 	// body at 0x0044f88f: builds the stream on the last 0x1e0 bytes of field_0x74, clears
 	// field_0x40, field_0x41, field_0x44, field_0x48 and field_0x27c and sets field_0x274 to -2.
 	tNetMsg_kCreateShipFromSpec();
+	// The copy constructor (0x004598d4) builds the members and then copies through 0x0045993d.
+	tNetMsg_kCreateShipFromSpec(const tNetMsg_kCreateShipFromSpec &aOther);
+	// HYPOTHESIS: the class's operator=; it returns this and leaves field_0x278 out.
+	tNetMsg_kCreateShipFromSpec &fn_0045993d(const tNetMsg_kCreateShipFromSpec &aOther);
 	// Destroys the tString, then the stream (0x0044f8fa stores the vftable first).
+#ifdef CREATE_SHIP_INLINE_DTOR	// MATCH-ONLY: 0x0045c2be has it expanded
+	~tNetMsg_kCreateShipFromSpec() {}
+#else
 	~tNetMsg_kCreateShipFromSpec();
+#endif
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 
 	// HYPOTHESIS: two positions; 0x0045b30b copies the first to the ship and passes the second's

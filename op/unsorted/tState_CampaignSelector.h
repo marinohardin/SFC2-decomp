@@ -17,6 +17,8 @@ class fn_005daf4f_object
 {
 public:
 	fn_005daf4f_object();
+	// HYPOTHESIS: 0x0045f500 calls it on the object the state holds at +0xe8.
+	void fn_005db155();
 
 	char field_00[0x60];
 };
@@ -43,6 +45,9 @@ public:
 	void fn_0045f264();
 	void fn_0045f500();
 	void fn_0045f571();
+	// HYPOTHESIS: a member of this class: it uses the members at +0x2c and +0xa4 and calls
+	// 0x0046018d on itself.
+	bool fn_0045f400();
 
 	bool m_0c;
 	bool m_0d;

@@ -117,10 +117,7 @@ public:
     virtual float vfunction87();
 };
 
-// HYPOTHESIS: 0x0044a833 is called with `this` still in ecx and no arguments; the symbol table
-// gives it no class, so it is declared free.
-void fn_0044a833();
-
+class fn_004572d6_Object;
 class tSFCStream;
 
 // Defined in unsorted/fn_0040D63F.cpp.
@@ -238,6 +235,19 @@ public:
     virtual int vfunction149( int param_1 );
     virtual void vfunction153();
     virtual void vfunction154( int param_1 );
+    // HYPOTHESIS: the remaining slots of the base, with its signatures; the class is constructed
+    // by 0x00448e4b, so it leaves none of them pure.
+    virtual void vfunction12();
+    virtual void vfunction40();
+    virtual int vfunction94();
+    virtual float vfunction121();
+    virtual float vfunction122();
+    virtual void vfunction162( short param_1 );
+    virtual void vfunction163();
+    virtual void vfunction164();
+    virtual void vfunction167();
+    virtual void vfunction168();
+    virtual void vfunction169( int param_1 );
     // The overrides below are the other slots vftable 0x0079d530 fills with this class's own
     // bodies (slot = N - 1), declared with tShipSystems's signatures, which are not all known.
     // Slots 154 (0x0044cc1a) and 112 (0x0044cf83) match exact as void.
@@ -261,6 +271,16 @@ public:
     void fn_00449c3a( tSFCStream& buf, int param_2 );
     // 0x0044acb5: as tShipSystemsFighter::fn_004447ce, on m78c and m7b0.
     float fn_0044acb5( float param_1, float param_2 );
+    // 0x0044a756 and 0x0044a833 read m6ac through ecx, so they are members. HYPOTHESIS: each plays
+    // a sound for the player's ship, chosen by the ship's kind (+0x86c).
+    void fn_0044a756();
+    void fn_0044a833();
+    // 0x0044d38c reads m6ac and sets ma04 to ma09. HYPOTHESIS: the argument is one bit of a mask
+    // of six ship systems; the voice message for one at level 0 is queued once.
+    void fn_0044d38c( int param_1 );
+    // HYPOTHESIS: damages one phaser (slots 0x3b to 0x49) whose slot 131 accepts param_1 and
+    // returns 1, or 0 when there is none. 0x0044c35d calls it.
+    char fn_0044d50b( short param_1, char param_2 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
@@ -358,7 +378,7 @@ public:
     int m958;
     int m95c;
     int m960;
-    int m964;
+    fn_004572d6_Object* m964;
     tShipSystemManager m968;
     tTacticalStoresManager m984;
     int m9a0;

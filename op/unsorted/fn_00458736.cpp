@@ -5,12 +5,18 @@ extern int g_00842c40[6][2];
 
 // The class is in unsorted/fn_004587a5_Object.h; empty lines keep the line numbers.
 #include "unsorted/fn_004587a5_Object.h"
-
-
-
-
-
-
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "Source/entity/entity_physical.h"
+#include "Source/shipsys/tractor.h"
+#include "unsorted/fn_0051d5d9_Holder.h"
+#include "unsorted/tEntityNameManager.h"
+#include "unsorted/tDynamicMemoryFreeList.h"
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/tNetControl.h"
 
 
 
@@ -61,4 +67,96 @@ void fn_00458842();
 void fn_00458836()
 {
 	atexit(fn_00458842);
+}
+
+extern tEntityMgr g_008e1060;
+extern tObject_00455897 *g_0090be5c;	// the tractor clumps
+extern float g_0090bee0;	// the frame's time
+
+void fn_0050c7c6();	// HYPOTHESIS: 0x004589a0 calls it with no arguments
+
+extern fn_0051d5d9_Holder g_0096e7c8;
+extern tEntityNameManager g_008f5118;
+extern tDynamicMemoryFreeList g_008949a0;
+extern fn_00426e9b_Class *g_0090be60;
+extern tNetControl g_008f5b98;
+
+// FUNCTION: STARFLEETOP 0x00458928
+void fn_004587a5_Object::fn_00458928()
+{
+	g_0096e7c8.fn_0051d5d9();
+	g_008f5118.fn_00424d0d();
+	g_008949a0.mDeleteListMembers();
+	g_008e1060.fn_00423831();
+	fn_0045a720();
+	if (g_0090be60)
+	{
+		fn_00426e9b_Class *object = g_0090be60;
+		if (object)
+		{
+			object->fn_00426ecd();
+			operator delete(object);
+		}
+		g_0090be60 = 0;
+	}
+	if (g_p0090bed4)
+	{
+		delete g_p0090bed4;
+		g_p0090bed4 = 0;
+	}
+	g_008f5b98.fn_004316cf();
+}
+
+// FUNCTION: STARFLEETOP 0x004589a0
+int fn_004587a5_Object::fn_004589a0()
+{
+	if (m01)
+	{
+		fn_0050c7c6();
+		static tObject_0040ce21 report("Run Run NeverStop");
+		float elapsed = g_0090bee0;
+		tEntity *entity = g_008e1060.fn_0055f269();
+		if (g_0090be5c)
+		{
+			tObject_0045565f **items = g_0090be5c->field_0x0;
+			int count = g_0090be5c->field_0x4;
+			for (int i = 0; i < count; i++)
+			{
+				if (items[i]->field_0x4)
+					items[i]->fn_004556aa(elapsed);
+			}
+		}
+		while (entity)
+		{
+			tEntity *next = entity->fPrev;
+			entity->vfunction6(elapsed);
+			entity = next;
+		}
+		fn_0045a4f9();
+		entity = g_008e1060.fn_0055f269();
+		while (entity)
+		{
+			tEntity *next = entity->fPrev;
+			if (!entity->fIsAlive)
+			{
+				tID id = entity->fID;
+				if (entity->fClassification & 1)
+				{
+					static tObject_0040ce21 zap("Zapppp!");
+					((tPhysicalEntity *)entity)->vfunction52();
+				}
+				int index = gObject_0092deb4->vfunction14(id);
+				if (index != -1)
+				{
+					gObject_0092deb4->vfunction15(index);
+					gObject_0092deb4->vfunction82(100, index);
+				}
+				g_008e1060.fn_004237b0(id);
+				if (id == ((tObject_00525081 *)&g_008e1060)->fn_00525081())
+					g_008e1060.mMarkIDasControledByPlayer(-1);
+			}
+			entity = next;
+		}
+	}
+	return 0;
 }
