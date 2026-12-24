@@ -35,7 +35,7 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 {
 public:
 	tStreamDatabaseStorage( const std::string& name );
-
+	class tBlock;	// named by the exe's symbols; the blank line stood here, so line numbers keep
 	// HYPOTHESIS: members unknown. The original allocates 0x40 bytes for this class (New and
 	// Load); padding it to that size made objdiff time out on New, so the size is not
 	// modelled yet.
