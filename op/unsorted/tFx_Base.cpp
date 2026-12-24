@@ -8,6 +8,7 @@
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tState_Tactical.h"
 #include <math.h>
+#include <stdio.h>
 
 extern fn_0092f478_object g_0092f478;
 extern tMatrix gMatrix_0092f5b8;
@@ -39,6 +40,21 @@ long fn_004ece80(const char *, char, long);
 void fn_00509970();
 void fn_00509df5();
 
+// FUNCTION: STARFLEETOP 0x004ecd72
+tFx_Base::tFx_Base()
+{
+	field_0e = 0;
+	field_10 = 1.0f;
+	field_14.mSet(0.0f, 0.0f, 0.0f);
+	field_0d = 0;
+	field_08 = 0;
+	field_04 = g_0092f470;
+	if (field_04)
+		field_04->field_08 = this;
+	g_0092f470 = this;
+	field_0c = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004ecdba
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
@@ -48,6 +64,17 @@ tFx_Base* tFx_Base::scalar_deleting_destructor( unsigned char flags )
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x004ecdd6
+tFx_Base::~tFx_Base()
+{
+	if (field_04)
+		field_04->field_08 = field_08;
+	if (field_08)
+		field_08->field_04 = field_04;
+	else
+		g_0092f470 = field_04;
 }
 
 // FUNCTION: STARFLEETOP 0x004ece00
@@ -61,6 +88,23 @@ bool fn_004ece00()
 	fn_00509970();
 	fn_00509df5();
 	return true;
+}
+
+// Loads a texture by name, trying each file type in turn.
+// FUNCTION: STARFLEETOP 0x004ece80
+long fn_004ece80(const char *name, char param_2, long param_3)
+{
+	const char *types[2] = { "bmp", "pcx" };
+	char path[260];
+	long handle;
+	for (int i = 0; i < 2; i++)
+	{
+		sprintf(path, "assets/textures/%s.%s", name, types[i]);
+		handle = g_008cc620->vfunction2(path, 1, param_2, param_3);
+		if (handle != 0)
+			break;
+	}
+	return handle;
 }
 
 // FUNCTION: STARFLEETOP 0x004ecee3
@@ -84,6 +128,16 @@ void fn_004ecee3()
 			g_008cc620->vfunction1(handle);
 		}
 	}
+}
+
+// Advances the effects' clock and keeps the step since the last call.
+// FUNCTION: STARFLEETOP 0x004ecf67
+void fn_004ecf67()
+{
+	static tObject_0040ce21 report("The musical fruit");
+	float now = g_00c7c148 * 1e-06;
+	g_0092f618 = now - g_0092f61c;
+	g_0092f61c = now;
 }
 
 // FUNCTION: STARFLEETOP 0x004ecfb3

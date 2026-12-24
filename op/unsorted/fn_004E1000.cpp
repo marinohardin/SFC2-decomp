@@ -112,6 +112,19 @@ int fn_004e12a0(float range, char param_2, char param_3)
 	return g_00856880[i];
 }
 
+// HYPOTHESIS: whether the roll is the damage byte of the range's band; false beyond the last band.
+// FUNCTION: STARFLEETOP 0x004e12f6
+bool fn_004e12f6(float range, int param_2)
+{
+	int i = 0;
+	while (range >= ((const float *)g_00856890)[i])
+	{
+		if (++i >= 7)
+			return false;
+	}
+	return param_2 == g_00856888[i];
+}
+
 // FUNCTION: STARFLEETOP 0x004e134d
 // FUNCTION: STARFLEETOP 0x004e1343
 tStandard_Hellbore_Creator g_Standard_Hellbore_Creator;

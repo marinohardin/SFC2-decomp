@@ -14,6 +14,8 @@ public:
     // 0x004e2895; their roles are not known.
     void fn_004e5868();
     void fn_004e558a();
+    // HYPOTHESIS: a member of this class by neighbourhood; it sorts field_470.
+    void fn_004e6461();
     int fn_004e5958(int param_1);
     // HYPOTHESIS: turns a step and a range into damage; 0x004e5958 calls it.
     int fn_004e5c2f(int param_1, int param_2);
