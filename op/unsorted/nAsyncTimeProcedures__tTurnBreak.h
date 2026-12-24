@@ -16,6 +16,8 @@ namespace nAsyncTimeProcedures { class tTurnBreak : public nSwitch::tAsyncProced
 		tTurnBreak( void* relay );
 		// The destructor stores no vtable pointer, as only VC6's implicit destructor does, so
 		// the class declares none.
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tTurnBreak* scalar_deleting_destructor( unsigned char flags );
 		// HYPOTHESIS: the callbacks for the two messages the constructor registers, 1 and 2.
 		void fn_005c60e8( const nDataStore::tBuffer* buffer );
 		void fn_005c61fe( const nDataStore::tBuffer* buffer );

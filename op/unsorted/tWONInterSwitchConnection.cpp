@@ -50,3 +50,15 @@ tWONInterSwitchConnection::tWONInterSwitchConnection( const fn_005d7616_param& p
 	field_11c = new WONAPI::QueueSocket( 0 );
 	fn_005d7a18();
 }
+
+// FUNCTION: STARFLEETOP 0x005d77b6
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member; the destructor is claimed in
+// Meta/WON/WONInterSwitchConnection.cpp.
+tWONInterSwitchConnection* tWONInterSwitchConnection::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tWONInterSwitchConnection::~tWONInterSwitchConnection();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
