@@ -48,6 +48,7 @@ public:
 typedef char tFx_Base_size_is_0x20[sizeof(tFx_Base) == 0x20 ? 1 : -1];
 
 class tBmpSurf;
+class tView3D;
 
 // HYPOTHESIS: a moving point of the plasma effect; the original class is not known. It holds a
 // start point, a velocity and the time it was launched; slot 13 (0x00502326) walks 200 of them
@@ -56,6 +57,7 @@ class fn_00501dcd_Object
 {
 public:
 	tPoint3 fn_00501dcd() const;
+	void fn_00501e02(tView3D *view, int frame, float scale, long type);	// HYPOTHESIS: the types (as slot 2 passes them)
 
 	tPoint3		m_00;
 	tPoint3		m_0c;
@@ -70,16 +72,23 @@ class tFx_Plasma : public tFx_Base
 public:
 	tFx_Plasma( tBmpSurf *bmp );
 	virtual ~tFx_Plasma();
+	virtual void vfunction2(void *a);
 	virtual bool vfunction9();
 	virtual void vfunction11();
 	virtual void vfunction13();
+	virtual void vfunction16();	// launches the points; slot 2 calls it before it draws
 
 	tPoint3		field_20;	// slot 13 starts the centre from it
-	char		pad_2c[0x40 - 0x2c];
+	char		pad_2c[0x38 - 0x2c];
+	float		field_38;	// slots 2 and 16 scale by 1 minus it
+	long		field_3c;	// HYPOTHESIS: the type (indexes the texture ids at 0x00966acc)
 	bool		field_40;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
 	char		pad_41[0x48 - 0x41];
 	fn_00501dcd_Object	field_48[200];
-	char		pad_1f88[0x1fa0 - 0x1f88];
+	tPoint3		field_1f88;	// where the effect was when slot 16 first ran
+	bool		field_1f94;	// HYPOTHESIS: the type (set once field_1f88 is)
+	long		field_1f98;	// the number of points launched
+	char		pad_1f9c[0x1fa0 - 0x1f9c];
 };
 
 typedef char tFx_Plasma_size_is_0x1fa0[sizeof(tFx_Plasma) == 0x1fa0 ? 1 : -1];

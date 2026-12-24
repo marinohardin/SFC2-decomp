@@ -1172,6 +1172,8 @@ void tSensorGroupSystem::fn_0043eee8()
 
 // HYPOTHESIS: sums fn_0043f618 over the map cells on a line from the owner's cell to the
 // target's; 0x0043eee8 stores the result as a float.
+// HYPOTHESIS: not exact: the original keeps x2 in eax, dy in ecx and dx in edx (here ecx, edx and
+// eax), and so needs fewer register copies where dy, dx and adx are computed.
 // FUNCTION: STARFLEETOP 0x0043f023
 int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f* target)
 {
@@ -1189,22 +1191,27 @@ int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f*
     x2 = cell.x;
     if (y2 < y1)
     {
-        t = x1;
+        int tx = x1;
         x1 = x2;
-        x2 = t;
-        t = y1;
+        x2 = tx;
+        int ty = y1;
         y1 = y2;
-        y2 = t;
+        y2 = ty;
     }
     int dy = y2 - y1;
     int dx = x2 - x1;
-    int i;
+    int count, i;
     if (dx == 0)
     {
-        for (i = 0; i < dy + 1; i++)
+        count = dy + 1;
+        if (count > 0)
         {
-            sum += fn_0043f618(x1, y1);
-            y1++;
+            i = count;
+            while (i--)
+            {
+                sum += fn_0043f618(x1, y1);
+                y1++;
+            }
         }
     }
     else if (dy == 0)
@@ -1215,11 +1222,15 @@ int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f*
             x1 = x2;
             x2 = t;
         }
-        int count = x2 - x1 + 1;
-        for (i = 0; i < count; i++)
+        count = x2 - x1 + 1;
+        if (count > 0)
         {
-            sum += fn_0043f618(x1, y1);
-            x1++;
+            i = count;
+            while (i--)
+            {
+                sum += fn_0043f618(x1, y1);
+                x1++;
+            }
         }
     }
     else
@@ -1235,13 +1246,18 @@ int tSensorGroupSystem::fn_0043f023(vfunction33_result* owner, tObject_0042496f*
         }
         int steps;
         if (dy > adx)
+        {
             steps = dy;
+            count = dy + 1;
+        }
         else
+        {
             steps = adx;
+            count = adx + 1;
+        }
         int errX = steps >> 1;
         int errY = errX;
-        i = steps + 1;
-        while (i-- > 0)
+        while (count-- > 0)
         {
             errX += adx;
             if (errX > steps)

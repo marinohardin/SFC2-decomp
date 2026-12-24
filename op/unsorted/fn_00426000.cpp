@@ -316,7 +316,7 @@ float fn_0042653f(float x)
 
 #include "unsorted/fn_0040ce21_type.h"
 
-int fn_00454339(unsigned int);
+int fn_00454339(short);
 
 // HYPOTHESIS: two float tables at 0x00c6c004 and 0x00c6a004 (gSinCosTable), indexed by an angle in 8192 steps.
 extern float g_00c6c004[];

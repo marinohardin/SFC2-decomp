@@ -12,7 +12,7 @@
 
 extern tEntityMgr g_008e1060;
 
-int fn_00454339(unsigned int);
+int fn_00454339(short);
 
 // HYPOTHESIS: declared as fn_0052887D.cpp defines it. The original loads ecx with 0x0096eca8
 // before the call, so it is probably a member of the object there.

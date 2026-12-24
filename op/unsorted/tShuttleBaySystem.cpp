@@ -4,6 +4,10 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/fn_00510a85_object.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/fn_0040a621_List.h"
+
+extern fn_0040a621_List g_008949a0;
 
 // MATCH-ONLY: as in tBatterySystem's unit, the constructor below has tValueBase's constructor
 // expanded inline and calls tNotifier's (0x004365cd) out of line; unsorted/tValueBase.h
@@ -243,6 +247,42 @@ void tShuttleBaySystem::vfunction113(short param_1, std::string param_2)
 {
     field_2d8[param_1] = param_2;
     vfunction100();
+}
+
+// FUNCTION: STARFLEETOP 0x0044e722
+void tShuttleBaySystem::vfunction100()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        field_138[i] = 0;
+        field_318[i] = -1;
+        int total = ((tEntityShip*)field_2c->vfunction108())->field_ad0;
+        field_4fc = (int)(total * 0.5f);
+        std::string name = vfunction112(i);
+        tShipSpecs specs;
+        bool found = g_008949a0.fn_0040a621(name.c_str(), &specs);
+        if (found)
+        {
+            if (specs.m_628 != 0)
+            {
+                int ratio = specs.m_5dc / specs.m_628;
+                if (ratio < 10)
+                    field_2c8[i] = 1;
+                else if (ratio < 13)
+                    field_2c8[i] = 2;
+                else if (ratio < 15)
+                    field_2c8[i] = 3;
+                else
+                    field_2c8[i] = 4;
+            }
+        }
+        else
+        {
+            field_108[i] = 0;
+            field_118[i] = 0;
+            field_128[i] = 0;
+        }
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x0044e9d8

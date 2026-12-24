@@ -2,9 +2,22 @@
 #include "unsorted/tETrait_Creator.h"
 
 #include "unsorted/fn_0069B000.h"
+#include "unsorted/fn_0053735b_Object.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tApp3dBase.h"
+#include "Source/entity/entity_physical.h"
+
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 extern float g_007969c0;	// 5.0f
 extern const char *g_0085aec4;	// HYPOTHESIS: the class name string pointer
+extern tEntityMgr g_008e1060;
+extern tMatrix g_00c32208;	// HYPOTHESIS: an identity matrix (set as both the camera and the model matrix)
+extern long g_0092f5fc;
+
+float fn_004baeb1(float x);
+
+// HYPOTHESIS: the function at +0x1c88, which hands slot 2 the matrix of the entity
+typedef tMatrix *(*fn_005376cc_Callback)(void *);
 
 // FUNCTION: STARFLEETOP 0x005374a7
 const char *tETrait_PlasmaVent::vfunction6()
@@ -24,6 +37,121 @@ tETrait_PlasmaVent::tETrait_PlasmaVent()
 // FUNCTION: STARFLEETOP 0x005374c9
 tETrait_PlasmaVent::~tETrait_PlasmaVent()
 {
+}
+
+// HYPOTHESIS: every instruction is the original's, but the store of a.z (+0x1f4) comes two
+// instructions later than there; how the first corner was written is not known.
+// FUNCTION: STARFLEETOP 0x005376cc
+void tETrait_PlasmaVent::vfunction3(void *a)
+{
+	tView3D *view = (tView3D *)a;	// HYPOTHESIS: the argument is the 3D view (the slots called are tView3D's)
+	tMatrix *matrix;
+
+	if (!view || !field_1c30)
+		return;
+
+	if (field_1c88)
+	{
+		matrix = ((fn_005376cc_Callback)field_1c88)(field_1c8c);
+	}
+	else
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24((tEntity *)vfunction8());
+		if (!entity)
+			return;
+		matrix = entity->vfunction28(false);
+	}
+	if (!matrix)
+		return;
+
+	bool separate = (view->mGetCaps() & 0x10) != 0;
+	if (separate)
+	{
+		view->mEnableZTest(1);
+		view->mEnableZWrite(0);
+	}
+	else
+	{
+		view->mEnableZWriteAndTest(0);
+	}
+
+	tMatrix camera = view->mGetCameraMtx();
+	view->mSetCameraMtx(g_00c32208);
+	view->mSetModelMtx(g_00c32208);
+	unsigned char blend = view->mEnableGlobalBlend(1);
+	unsigned int shade = view->mSetShadeMode(3);
+	unsigned int cull = view->mSetCullMode(0);
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+	view->mPrimitiveTexID(g_0092f5fc);
+	if (view->mBeginPrimitive((ePrimitiveType)7))
+	{
+		int i;
+		for (i = 0; i < field_1c30; i++)
+		{
+			fn_0053735b_Object *particle = (fn_0053735b_Object *)field_10[i];
+			camera.mTransform(particle->m0c, particle->m00);
+		}
+
+		// An insertion sort on the transformed depth.
+		for (i = 1; i < field_1c30; i++)
+		{
+			for (int j = i; j != 0; j--)
+			{
+				fn_0053735b_Object *one = (fn_0053735b_Object *)field_10[j];
+				fn_0053735b_Object *two = (fn_0053735b_Object *)field_10[j - 1];
+				if (one->m0c.z >= two->m0c.z)
+					break;
+				field_10[j] = two;
+				field_10[j - 1] = one;
+			}
+		}
+
+		for (i = 0; i < field_1c30; i++)
+		{
+			fn_0053735b_Object *particle = (fn_0053735b_Object *)field_10[i];
+			float size = field_1c58;
+			tPoint3 corner;
+			corner.x = particle->m0c.x - size;
+			corner.y = size + particle->m0c.y;
+			corner.z = particle->m0c.z;
+			tPoint3 a(corner);
+			corner.y = particle->m0c.y - size;
+			tPoint3 b(corner);
+			corner.x = particle->m0c.x + size;
+			tPoint3 c(corner);
+			corner.y = particle->m0c.y + size;
+			tPoint3 d(corner);
+
+			unsigned long frame = particle->m20;
+			float u = fn_004baeb1(1.0f) * ((frame * 16) & 0xff) + 0.251f;
+			float v;
+			if (frame < 16)
+				v = fn_004baeb1(48.0f);
+			else
+				v = fn_004baeb1(33.0f);
+			float bright = (2.4f - particle->m1c) * 0.41666666f;
+			view->mVtxColor(bright, bright, bright);
+			float v2 = v + 0.0605390625f;	// 15.498 / 256
+			view->mVtxTexCoord(u, v2);
+			view->mVtxCoord(a);
+			view->mVtxTexCoord(u, v);
+			view->mVtxCoord(b);
+			float u2 = u + 0.0605390625f;
+			view->mVtxTexCoord(u2, v);
+			view->mVtxCoord(c);
+			view->mVtxTexCoord(u2, v2);
+			view->mVtxCoord(d);
+		}
+		view->mEndPrimitive();
+	}
+	view->mEnableGlobalBlend(blend);
+	view->mSetCullMode(cull);
+	view->mSetShadeMode(shade);
+	view->mSetCameraMtx(camera);
+	if (separate)
+		view->mEnableZWrite(1);
+	else
+		view->mEnableZWriteAndTest(1);
 }
 
 // FUNCTION: STARFLEETOP 0x00537a9c

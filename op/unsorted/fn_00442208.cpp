@@ -32,15 +32,15 @@ public:
 	int field_0x4;
 };
 
-// HYPOTHESIS: the class of 0x0040a5f5 is unknown; it is the object slot 78 (offset 0x138) returns.
-class fn_0040a5f5_Object
-{
-public:
-	void fn_0040a5f5( int a );
+#include "unsorted/fn_0040a5f5_Object.h"
+// fn_0040a5f5_Object is in that header; empty lines keep the line numbers.
 
-	char m_pad0[0xfc];
-	int field_0xfc;
-};
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00442208
 void tNetMsg_kGetItemAmountFromStoresAtMark::fn_00442208( int a, int b, float c, int d )
 {

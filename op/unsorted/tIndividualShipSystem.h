@@ -63,11 +63,13 @@ public:
 extern fn_00967af4_type* g_00967af4;
 class fn_owner_slot78_result;
 
-// HYPOTHESIS: the object the owner's slot 79 returns; only its method at 0x0043c019 is known.
+// HYPOTHESIS: the object the owner's slot 79 returns; only two of its methods are known.
 class fn_owner_slot79_result
 {
 public:
     char fn_0043c019();
+    // HYPOTHESIS: returns a float; tTractorSystem's slot 38 (0x004550e7) compares it with 0.25.
+    float fn_0043c4e2();
 };
 
 // HYPOTHESIS: the owning ship; vftable slot 43 answers a yes/no question and slot 107 returns
@@ -216,10 +218,12 @@ public:
     virtual void vfunction2();
     virtual void vfunction3();
     virtual void vfunction4();
-    virtual void vfunction5();
+    // HYPOTHESIS: slot 4; says whether the handle slot 6 returned is still in use (0x004550e7).
+    virtual bool vfunction5(int handle);
     virtual void vfunction6();
-    virtual void vfunction7(int event, int value); // slot 6
-    virtual void vfunction8();
+    virtual int vfunction7(int event, int value); // slot 6; 0x004550e7 keeps the result
+    // HYPOTHESIS: slot 7; 0x004550e7 passes it that handle, then clears it.
+    virtual void vfunction8(int handle);
     virtual void vfunction9();
     virtual void vfunction10();
     virtual void vfunction11();

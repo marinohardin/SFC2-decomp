@@ -32,6 +32,8 @@ public:
 	virtual void vfunction63();
 	virtual float vfunction72();
 	virtual float vfunction95();
+	// Slot 38's override (0x004550e7), with the base's signature.
+	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
 	bool fn_004546f0(int aID, char aValue);
@@ -46,7 +48,7 @@ public:
 
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
-	void fn_004552cf(int param_1);
+	void fn_004552cf(bool param_1);	// the function compares the argument as a byte
 	// HYPOTHESIS: slot 62 (0x004547a9) calls 0x00454eca on this with no argument; the symbol
 	// table's name for the address is a tNetMsg_kTractorChangeMessage destructor.
 	void fn_00454eca();
@@ -274,7 +276,9 @@ public:
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
-	virtual void vfunction78(); virtual void vfunction79();
+	// HYPOTHESIS: the ship's weapons officer system; 0x00457026 takes a mine off its supply (+0xd8).
+	virtual class tWeaponsOfficerSystem *vfunction78();
+	virtual void vfunction79();
 	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
@@ -437,6 +441,8 @@ public:
 	void fn_00414d96();
 	void fn_00414d2f(tNetMsg *aMsg);
 	int fn_00414d69();
+	// HYPOTHESIS: an integer 0x00512404 (tAIFusionOfficer's slot 12) compares for two ships.
+	int fn_00414f41();
 	tPoint3 fn_00415479();
 	void fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
@@ -560,7 +566,7 @@ public:
 	double field_ac0;
 	float field_ac8;
 	int field_acc;
-	char padad0[0xad4 - 0xad0];
+	int field_ad0;
 	// HYPOTHESIS: the object 0x00448e4b returns when given this entity and 0.
 	tObject_00416d41_ad4 *field_ad4;
 	bool field_ad8;

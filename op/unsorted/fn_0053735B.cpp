@@ -5,21 +5,21 @@
 
 #include "Tiger/tvectormath.h"
 
-// HYPOTHESIS: a constructor (it returns this) of a class the symbol table does not name; the
-// member types follow from the stores, and the bytes between them are not touched here.
-class fn_0053735b_Object
-{
-public:
-    fn_0053735b_Object();
-    void fn_00537379(const float *values);
-    void fn_00537399(double elapsed, const tPoint3 &velocity);
+#include "unsorted/fn_0053735b_Object.h"
 
-    tPoint3 m00;
-    char m0c[0x0c];
-    unsigned char m18;
-    float m1c;
-    unsigned long m20;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053735b
 fn_0053735b_Object::fn_0053735b_Object()

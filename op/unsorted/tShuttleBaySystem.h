@@ -212,12 +212,10 @@ public:
     int field_104;
     // HYPOTHESIS: four ints indexed by vfunction131; 0x0044f93c loops over the four.
     int field_108[4];
-    // HYPOTHESIS: an int array indexed by vfunction132; its length is not recovered.
-    int field_118[1];
-    char pad11c[0x128 - 0x11c];
-    // HYPOTHESIS: an int array indexed by vfunction133; its length is not recovered.
-    int field_128[1];
-    char pad12c[0x138 - 0x12c];
+    // Four ints indexed by vfunction132; vfunction100 clears an entry whose ship is not found.
+    int field_118[4];
+    // Four ints indexed by vfunction133; vfunction100 clears them as field_118.
+    int field_128[4];
     // HYPOTHESIS: four ints, one per entry of field_3a8, indexed by vfunction116; 0x0044ea7e
     // stores a count from each ship into it.
     int field_138[4];
@@ -227,9 +225,8 @@ public:
     int field_1c8[32];
     // HYPOTHESIS: 32 ints indexed by vfunction117; 0x0044fa4c adds up the positive ones.
     int field_248[32];
-    // HYPOTHESIS: an int array indexed by vfunction110; its length is not recovered.
-    int field_2c8[1];
-    char pad2cc[0x2d8 - 0x2cc];
+    // Four ints indexed by vfunction110; vfunction100 grades each ship named in field_2d8, 1 to 4.
+    int field_2c8[4];
     // A std::string array indexed by vfunction112; the destructor destroys four.
     std::string field_2d8[4];
     // HYPOTHESIS: parallel to field_3a8; 0x0044fae6 copies an entry from it, 0x0044fad7 sets -1.
@@ -262,6 +259,8 @@ public:
     char pad4e8[0x4f0 - 0x4e8];
     // HYPOTHESIS: a list of owned objects; the destructor deletes each and empties it.
     std::list<tObject_0044e844_item*> field_4f0;
+    // Half of the owning ship's field_ad0; vfunction100 sets it.
+    int field_4fc;
 };
 
 #endif	// tShuttleBaySystem_h

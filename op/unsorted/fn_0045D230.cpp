@@ -6,32 +6,32 @@
 extern float g_008438ac[];
 void fn_004d319b( long arg1, float arg2 );
 
-// HYPOTHESIS: the symbol table gives these member functions no class; only the members used here
-// are declared, and their types are read from the accesses.
-class fn_0045d3ad_Object {
-public:
-	fn_0045d3ad_Object();
-	void fn_0045d34b(float value);
-	void fn_0045d3ad();
-	void fn_0045d3d9();
-	void fn_0045d3fd(float value);
-	void fn_0045d432(long index);
-	void fn_0045d476(float value);
-	void fn_0045d4bb(float value);
+#include "unsorted/fn_0045d3ad_Object.h"
+// The class is in unsorted/fn_0045d3ad_Object.h; empty lines keep the line numbers.
 
-	float m00;
-	float m04;
-	float m08;
-	float m0c;
-	float m10;
-	double m18;
-	double m20;
-	char m28[8];
-	long m30;
-	float m34;
-	float m38;
-	long m3c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a constructor, since it returns this; the offsets it sets also fit the members of
 // fn_0045d459_Object below, so the two may be one class.
