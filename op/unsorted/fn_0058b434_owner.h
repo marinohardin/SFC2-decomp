@@ -27,6 +27,11 @@ public:
 	bool fn_0058b75f( const std::string& param_1 );
 	void fn_0058b957( const std::string& param_1, const std::string& param_2 );
 	int fn_0058b9d6( long param_1 );
+	// HYPOTHESIS: the three are this class's because they step the entries at +4 by 0x304 bytes;
+	// the parameter types are those their code needs. The lists hold indices into field_00.
+	void fn_0058ba3c( int param_1, int param_2, std::vector< long >& param_3 );
+	void fn_0058bacf( std::vector< long >& param_1, const tMetaSpecLoader::tCreateShipParams& param_2 );
+	void fn_0058bbb7( std::vector< long >& param_1, const tMetaSpecLoader::tCreateShipParams& param_2 );
 
 	std::vector< tSpecEntry >			field_00;
 	std::vector< tFighterSpecEntry >	field_10;

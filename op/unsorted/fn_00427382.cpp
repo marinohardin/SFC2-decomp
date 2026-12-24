@@ -255,20 +255,20 @@ int tObject_0090be60::fn_004276e4( int aIndex, int aValue, int aArg )
 	return sum;
 }
 
-// HYPOTHESIS: the layout is that of the library's vector of four-byte values (allocator,
-// first, last, end): 0x0042772f is its push_back and 0x00427883 its insert of a count of
-// copies. Neither has a caller in this unit, so they are written as members of this class.
-class tObject_0042772f
-{
-public:
-	void fn_0042772f( const int& aArg );
-	void fn_00427883( int *aPos, unsigned int aCount, const int& aValue );
-	unsigned int fn_size() const;
-	char pad00[0x4];
-	int *field_0x4;
-	int *field_0x8;
-	int *field_0xc;
-};
+// tObject_0042772f, the library's vector of four-byte values, is declared in its own header.
+#include "unsorted/tObject_0042772f.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042772f
 void tObject_0042772f::fn_0042772f( const int& aArg )
