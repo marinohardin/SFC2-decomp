@@ -17,6 +17,10 @@ namespace nStoredProcedureArguments { class tTurnRequest : public nSwitch::tRequ
 		tTurnRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		tTurnRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tCampaignInfo& info );
 		// The destructor is the implicit one: 0x0054f66c stores no vftable.
+		// HYPOTHESIS: overrides tStreamable's pure StreamIn, as every other request does: 0x005c6f5c
+		// builds one of these on its stack. Their addresses are not recovered.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		tCampaignInfo field_18;
 	};

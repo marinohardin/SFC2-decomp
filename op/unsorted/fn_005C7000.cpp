@@ -56,6 +56,18 @@ struct fn_005c72c4_tree
 	void fn_00558526(fn_005c7369_node *_X);
 };
 
+#include "unsorted/fn_005c5e5a_owner.h"
+#include "unsorted/nStoredProcedureArguments__tTurnRequest.h"
+
+// FUNCTION: STARFLEETOP 0x005c70f2
+void fn_005c5e5a_target::fn_005c70f2( int param_1, int param_2 )
+{
+	fn_005c6ffb( true );
+	fn_005c7088( param_1, param_2 );
+	nStoredProcedureArguments::tTurnRequest request( m_ac, 1 );
+	m_cc->fn_00714020( m_d0.Get(), 3, &request );
+}
+
 #include "unsorted/nSwitch__tUniqueName.h"
 
 // HYPOTHESIS: the member at +0x30, by its destructor's address only.

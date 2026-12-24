@@ -322,3 +322,30 @@ void fn_005c5e5a_target::fn_005c6f12()
 	m_15c--;
 	fn_005c6ea1();
 }
+
+#include "unsorted/nStoredProcedureArguments__tTurnRequest.h"
+
+// FUNCTION: STARFLEETOP 0x005c6f5c
+void fn_005c5e5a_target::fn_005c6f5c( int param_1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+	nStoredProcedureArguments::tTurnRequest request( m_ac, 1 );
+	m_cc->fn_00714020( m_d0.Get(), 3, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x005c6ffb
+void fn_005c5e5a_target::fn_005c6ffb( bool param_1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+	if( m_dc.fn_005c7bc0() )
+	{
+		if( param_1 )
+		{
+			m_d4->vfunction2( m_dc.fn_005c7bf0(), m_dc.fn_005c7bf0(), m_d8, 0 );
+		}
+		else
+		{
+			fn_005c6b96();
+		}
+	}
+}

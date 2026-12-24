@@ -40,11 +40,20 @@ public:
 	bool fn_005c6d63( const nSwitch::tUniqueName& name, int32u turns );
 	void fn_005c6ea1();
 	void fn_005c6f12();
+	// HYPOTHESIS: the argument is not read; its type is not known.
+	void fn_005c6f5c( int param_1 );
+	void fn_005c6ffb( bool param_1 );
+	// HYPOTHESIS: 0x005c70f2 hands its two arguments on to 0x005c7088; their types are not known.
+	void fn_005c7088( int param_1, int param_2 );
+	void fn_005c70f2( int param_1, int param_2 );
 
-	char					pad00[0xb8];
+	char					pad00[0xac];
+	// HYPOTHESIS: the address the turn request is answered to.
+	tSmartPtr<nSwitch::tAddress>	m_ac;
+	char					padb0[8];
 	tOptex					m_b8;
 	nSwitch::tSwitch*		m_cc;
-	char					padd0[4];
+	tSmartPtr<nSwitch::tAddress>	m_d0;
 	fn_005c6b26_clock*		m_d4;
 	void*					m_d8;
 	fn_005c799e_Object		m_dc;
