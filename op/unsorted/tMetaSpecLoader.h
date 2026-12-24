@@ -24,6 +24,8 @@ public:
 	public:
 		tCreateShipParams();
 		tCreateShipParams(int param_1);
+		// HYPOTHESIS: 0x0058b2ce, called by 0x004804c5 with six words; the types are not known.
+		tCreateShipParams(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 
 		virtual void StreamOut(nDataStore::tOutput& output) const;
 		virtual void StreamIn(nDataStore::tInput& input);

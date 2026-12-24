@@ -46,12 +46,20 @@ public:
 	long				fWord;
 };
 
-// HYPOTHESIS: the class of the object at 0x1154; only its methods 0x00482eef and 0x00482fc8 are known.
+class tString;
+class tShipSystemMask;
+class fn_0058b4b8_owner;
+
+// HYPOTHESIS: the class of the object at 0x1154; only the methods declared here are known.
 class fn_00482eef_Object
 {
 public:
 	long fn_00482eef( int a, int b );
 	long fn_00482fc8( int a );
+	// HYPOTHESIS: the name, the presence and the system mask of a team's ship (0x004802f4).
+	tString fn_00482e71( int a, int b );
+	bool fn_00482f23( int a, int b );
+	tShipSystemMask fn_00482f85( int a, int b );
 };
 
 class tState_Skirmish : public tGameState
@@ -107,11 +115,18 @@ public:
 	char			fUnknown_1198[0x4];
 	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
 	std::vector< tPlayingTeamInfo >	field_0x119c;
-	char			fUnknown_11ac[0xd0 - 0x3c - 0x8 - 0x10];
+	char			fUnknown_11ac[0x54];
+	// HYPOTHESIS: per computer team (team index less one); 0x0047ff4e sets the first to 0 and the
+	// second to 1, and 0x004804c5 reads the first as the number of ships less one.
+	int				field_0x1200[5];
+	int				field_0x1214[5];
 	// The object 0x0046b650 initializes (0x4c bytes at least).
 	fn_0046b650_Object	field_0x1228;
 	char			fUnknown_1274[0x28];
 	unsigned char	field_0x129c;
+	char			fUnknown_129d[0xf];
+	// HYPOTHESIS: the object that builds ships and holds the clock (0x004804c5).
+	fn_0058b4b8_owner *	field_0x12ac;
 };
 
 #endif	// tState_Skirmish_h

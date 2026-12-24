@@ -9,6 +9,91 @@
 #include "unsorted/tShip.h"
 #include "unsorted/tSetupScript.h"
 #include "unsorted/tState_Skirmish.h"
+#include "Tiger/tstring.h"
+#include "unsorted/c_004280f1.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/fn_00483376_owner.h"
+#include "unsorted/fn_0058b4b8_owner.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tShipSystemMask.h"
+
+long fn_004d338b( long arg1 );
+long __fastcall fn_005c7fb3( char* param_1 );
+
+// HYPOTHESIS: adds the ships the players chose for a team. The ship's setters are claimed on
+// placeholder classes (c_00546027, c_00546296), and the ship vector's push_back on another.
+// FUNCTION: STARFLEETOP 0x004802f4
+void tState_Skirmish::fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 )
+{
+	tShip ship;
+	for( int i = 0; i < 3; i++ )
+	{
+		if( ((fn_00482eef_Object *)field_0x1154)->fn_00482e71( index, i ) != "" && ((fn_00482eef_Object *)field_0x1154)->fn_00482f23( index, i ) )
+		{
+			++*param_3;
+			tString name = ((fn_00482eef_Object *)field_0x1154)->fn_00482e71( index, i );
+			std::string spec( name.mCharStr() );
+			( (c_00546296 *)&ship )->fn_00546799( spec );
+			tShipSystemMask mask = ((fn_00482eef_Object *)field_0x1154)->fn_00482f85( index, i );
+			( (c_00546027 *)&ship )->fn_00546480( (int)mask.fn_00447ce4() );
+			( (c_00546027 *)&ship )->fn_00546325( (int)mask.fn_00447cf2() );
+			( (c_00546027 *)&ship )->fn_00546787( (int)mask.fn_00447ceb() );
+			{
+				nDatabase::tID id( *param_3 );
+				ship.SetID( id );
+			}
+			( (fn_00483376_owner *)&team->field_0x3c )->fn_00483376( (int)&ship );
+		}
+	}
+}
+
+// HYPOTHESIS: adds the ships of a computer team, built from the setup controls, with the clock
+// set to another date for the time of each build.
+// FUNCTION: STARFLEETOP 0x004804c5
+void tState_Skirmish::fn_004804c5( tPlayingTeamInfo *team, int index )
+{
+	tShip ship;
+	int slot = index - 1;
+	for( int i = 0; i < 3; i++ )
+	{
+		if( i < field_0x1200[slot] + 1 )
+		{
+			int low = fn_004d338b( 0x10042 + index ) + 3;
+			int high = fn_004d338b( 0x10047 + index ) + 3;
+			int kind = 0;
+			switch( field_0x1214[slot] )
+			{
+			case 0:
+				kind = 1;
+				break;
+			case 1:
+				kind = 0;
+				break;
+			case 2:
+				kind = 2;
+				break;
+			case 3:
+				kind = 2;
+				break;
+			}
+			if( low < 3 )
+				low = 3;
+			if( low > 12 )
+				low = 12;
+			if( high < 3 )
+				high = 3;
+			if( high > 12 )
+				high = 12;
+			tMetaSpecLoader::tCreateShipParams params( 0, 2000, low, high, kind, 0x76 );
+			tCurrentTime time( fn_005c7fb3( (char*) &gObject_0090b730 ), 1, 1, 0, 0, 7, 25, 100 );
+			tCurrentTime saved = field_0x12ac->fn_0058b4b8();
+			field_0x12ac->fn_0058b484( time );
+			field_0x12ac->fn_0058be95( ship, team->field_0x1c, params, 1 );
+			field_0x12ac->fn_0058b484( saved );
+			( (fn_00483376_owner *)&team->field_0x3c )->fn_00483376( (int)&ship );
+		}
+	}
+}
 
 // HYPOTHESIS: the object is a tSetupScript; fn_005EE000.cpp declares it with this class.
 class fn_00534f60_owner;
