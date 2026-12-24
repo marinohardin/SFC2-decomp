@@ -352,3 +352,6 @@ address	base symbol	new symbol
 0x005ddcbb	?fn_005ddcbb@@YGXH@Z	?fn_005ddcbb@tMetaClientNewsCtlrC@@QAEXPAJ@Z
 0x005ddd1d	?fn_005ddd1d@@YGXH@Z	?fn_005ddd1d@tMetaClientNewsCtlrC@@QAEXPAJ@Z
 0x005ddd7e	?fn_005ddd7e@@YGXH@Z	?fn_005ddd7e@tMetaClientNewsCtlrC@@QAEXPAJ@Z
+# The vector's element is tShipStrength: the _Construct 0x00463354 calls its copy constructor (0x00535833), and
+# tStrength's copy constructor (0x00529b9e) copies its vector of them with this function.
+0x00462fd8	??0?$vector@Vfn_00462fd8_elem@@V?$allocator@Vfn_00462fd8_elem@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VtShipStrength@@V?$allocator@VtShipStrength@@@std@@@std@@QAE@ABV01@@Z
