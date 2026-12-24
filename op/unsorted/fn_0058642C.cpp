@@ -47,21 +47,21 @@ public:
 	char pad00[0x54];
 };
 
-// HYPOTHESIS: the 0x8c-byte object built at the call site; the symbol table calls its constructor
-// (0x0057e639) the tMemberCallback of nAsyncMissionProcedures::tTurnBreak. Real name and header unknown.
-class fn_0057e639_callback {
-public:
-	fn_0057e639_callback( void* a, void* owner );
-	char pad00[0x8c];
-};
+#include "unsorted/nAsyncMissionProcedures__tTurnBreak.h"
+// The class is in unsorted/nAsyncMissionProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the 0x3b8-byte object built at the call site; the symbol table calls its constructor
-// (0x0057bfd0) the tMemberCallback of nAsyncMissionProcedures::tMatchCharacter. Real name and header unknown.
-class fn_0057bfd0_callback {
-public:
-	fn_0057bfd0_callback( void* a, void* owner );
-	char pad00[0x3b8];
-};
+
+
+
+
+
+#include "unsorted/nAsyncMissionProcedures__tMatchCharacter.h"
+// The class is in unsorted/nAsyncMissionProcedures__tMatchCharacter.h; empty lines keep the line numbers.
+
+
+
+
+
 
 // HYPOTHESIS: the 0x620-byte object built at the call site; the symbol table calls its constructor
 // (0x0057727b) the tMemberCallback of nAsyncMissionProcedures::tChooseMission. Real name and header unknown.
@@ -92,8 +92,8 @@ public:
 class fn_0058642c_owner {
 public:
 	void fn_0058642c( fn_0057bbb4_callback** out );
-	void fn_00586496( fn_0057e639_callback** out );
-	void fn_00586503( fn_0057bfd0_callback** out );
+	void fn_00586496( nAsyncMissionProcedures::tTurnBreak** out );
+	void fn_00586503( nAsyncMissionProcedures::tMatchCharacter** out );
 	void fn_00586570( fn_0057727b_callback** out );
 	void fn_005865dd( fn_0057aec6_callback** out );
 	void fn_0058664a( fn_0057ac8a_callback** out );
@@ -113,17 +113,17 @@ void fn_0058642c_owner::fn_0058642c( fn_0057bbb4_callback** out )
 }
 
 // FUNCTION: STARFLEETOP 0x00586496
-void fn_0058642c_owner::fn_00586496( fn_0057e639_callback** out )
+void fn_0058642c_owner::fn_00586496( nAsyncMissionProcedures::tTurnBreak** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new fn_0057e639_callback( field_d0, this );
+	*out = new nAsyncMissionProcedures::tTurnBreak( field_d0, this );
 }
 
 // FUNCTION: STARFLEETOP 0x00586503
-void fn_0058642c_owner::fn_00586503( fn_0057bfd0_callback** out )
+void fn_0058642c_owner::fn_00586503( nAsyncMissionProcedures::tMatchCharacter** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new fn_0057bfd0_callback( field_d0, this );
+	*out = new nAsyncMissionProcedures::tMatchCharacter( field_d0, this );
 }
 
 // FUNCTION: STARFLEETOP 0x00586570

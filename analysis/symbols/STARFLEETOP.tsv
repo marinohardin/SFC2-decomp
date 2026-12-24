@@ -11487,7 +11487,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005878ff	function	nAsyncShipProcedures::tGetShips::~tGetShips	nAsyncShipProcedures::tGetShips				rtti
 0x0058793a	function	fn_0058793a					none
 0x00587a13	function	fn_00587a13					none
-0x00587af1	function	tMemberCallback<nAsyncShipProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncShipProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncShipProcedures::tGetSupplyDockInfo,nDataStore::tBuffer_const*>	??0tAsyncShipProcedure_tGetSupplyDockInfo@nAsyncShipProcedures@@QAE@PAX@Z	callers		rtti
+0x00587af1	function	fn_00587af1	nAsyncShipProcedures::tGetSupplyDockInfo	??0tGetSupplyDockInfo@nAsyncShipProcedures@@QAE@PAX@Z	add		vtable
 0x00587bdf	function	nAsyncShipProcedures::tGetSupplyDockInfo::scalar_deleting_destructor	nAsyncShipProcedures::tGetSupplyDockInfo				fid
 0x00587bfb	function	nAsyncShipProcedures::tGetSupplyDockInfo::~tGetSupplyDockInfo	nAsyncShipProcedures::tGetSupplyDockInfo				rtti
 0x00587c36	function	fn_00587c36					none
@@ -11520,7 +11520,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00589099	function	fn_00589099					none
 0x005891a6	function	fn_005891a6					none
 0x0058932a	function	fn_0058932a					none
-0x00589515	function	tMemberCallback<nAsyncShipProcedures::tTurnBreak,nDataStore::tBuffer_const*>::tMemberCallback<nAsyncShipProcedures::tTurnBreak,nDataStore::tBuffer_const*>	tMemberCallback<nAsyncShipProcedures::tTurnBreak,nDataStore::tBuffer_const*>	??0tAsyncShipProcedure_tTurnBreak@nAsyncShipProcedures@@QAE@PAX@Z	callers		rtti
+0x00589515	function	fn_00589515	nAsyncShipProcedures::tTurnBreak	??0tTurnBreak@nAsyncShipProcedures@@QAE@PAX@Z	add		vtable
 0x00589595	function	nAsyncShipProcedures::tTurnBreak::scalar_deleting_destructor	nAsyncShipProcedures::tTurnBreak				rtti
 0x005895b1	function	nAsyncShipProcedures::tTurnBreak::~tTurnBreak	nAsyncShipProcedures::tTurnBreak				rtti
 0x00589610	function	fn_00589610					none

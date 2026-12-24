@@ -6,21 +6,21 @@
 #include "unsorted/tMetaClientMapPanel.h"
 #include "Switch/AsyncProcedure.h"
 
-namespace nAsyncClientMapProcedures
-{
+#include "unsorted/nAsyncClientMapProcedures__tTurnBreak.h"
+// The class is in unsorted/nAsyncClientMapProcedures__tTurnBreak.h; empty lines keep the line numbers.
 
-	// Name from the exe's RTTI. Only the constructor (0x005e1606) is declared; the size is the
-	// one 0x005e5430 allocates.
-	class tTurnBreak : public nSwitch::tAsyncProcedure
-	{
-	public:
-		// HYPOTHESIS: the parameter follows the sibling procedures of this namespace.
-		tTurnBreak( void* relay );
 
-		unsigned char field_44[ 0x84 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
 
-};
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
 // out-of-line copy (0x00429a18); the header cannot define it while that unit does.

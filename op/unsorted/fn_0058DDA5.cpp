@@ -9,14 +9,14 @@
 namespace nAsyncShipProcedures
 {
 
-	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tTurnBreak (ctor 0x00589515); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tAsyncShipProcedure_tTurnBreak : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncShipProcedure_tTurnBreak( void* relay );
+};
+#include "unsorted/nAsyncShipProcedures__tTurnBreak.h"
+namespace nAsyncShipProcedures
+{
 
-		unsigned char field_44[ 0xb8 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 
 	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tInitialize (ctor 0x005880fb); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
 	class tAsyncShipProcedure_tInitialize : public nSwitch::tAsyncProcedure
@@ -45,14 +45,14 @@ namespace nAsyncShipProcedures
 		unsigned char field_44[ 0xc4 - sizeof( nSwitch::tAsyncProcedure ) ];
 	};
 
-	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tGetSupplyDockInfo (ctor 0x00587af1); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tAsyncShipProcedure_tGetSupplyDockInfo : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tAsyncShipProcedure_tGetSupplyDockInfo( void* relay );
+};
+#include "unsorted/nAsyncShipProcedures__tGetSupplyDockInfo.h"
+namespace nAsyncShipProcedures
+{
 
-		unsigned char field_44[ 0x70 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 
 
 	// Unit-local stand-in for the RTTI class nAsyncShipProcedures::tGetShips (ctor 0x0058784e); the real name is declared in another unit. HYPOTHESIS: the constructor takes no argument; only the size the owner allocates is known.
@@ -104,21 +104,21 @@ inline void tOptex::Leave() throw()
 // HYPOTHESIS: one class with a tOptex at +0xb8 whose methods create an async procedure under that lock; its name is not recovered.
 class fn_0058dda5_owner {
 public:
-	void fn_0058dda5( nAsyncShipProcedures::tAsyncShipProcedure_tTurnBreak** out );
+	void fn_0058dda5( nAsyncShipProcedures::tTurnBreak** out );
 	void fn_0058de0c( nAsyncShipProcedures::tAsyncShipProcedure_tInitialize** out );
 	void fn_0058de70( nAsyncShipProcedures::tCreateShips** out );
 	void fn_0058ded7( nAsyncShipProcedures::tAsyncShipProcedure_tGetShips** out );
 	void fn_0058df36( nAsyncShipProcedures::tAsyncShipProcedure_tTradeInShip** out );
-	void fn_0058df9d( nAsyncShipProcedures::tAsyncShipProcedure_tGetSupplyDockInfo** out );
+	void fn_0058df9d( nAsyncShipProcedures::tGetSupplyDockInfo** out );
 	unsigned char fn_0058dda5_pad0[ 0xb8 ];
 	tOptex fAccess;
 };
 
 // FUNCTION: STARFLEETOP 0x0058dda5
-void fn_0058dda5_owner::fn_0058dda5( nAsyncShipProcedures::tAsyncShipProcedure_tTurnBreak** out )
+void fn_0058dda5_owner::fn_0058dda5( nAsyncShipProcedures::tTurnBreak** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tTurnBreak( this );
+	*out = new nAsyncShipProcedures::tTurnBreak( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058de0c
@@ -150,8 +150,8 @@ void fn_0058dda5_owner::fn_0058df36( nAsyncShipProcedures::tAsyncShipProcedure_t
 }
 
 // FUNCTION: STARFLEETOP 0x0058df9d
-void fn_0058dda5_owner::fn_0058df9d( nAsyncShipProcedures::tAsyncShipProcedure_tGetSupplyDockInfo** out )
+void fn_0058dda5_owner::fn_0058df9d( nAsyncShipProcedures::tGetSupplyDockInfo** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tGetSupplyDockInfo( this );
+	*out = new nAsyncShipProcedures::tGetSupplyDockInfo( this );
 }

@@ -268,3 +268,9 @@ address	base symbol	new symbol
 0x00513d1b	?fn_00513d1b@fn_00513d1b_Layout@@QAEXXZ	?fn_00513d1b@tObject_00513d0f@@QAEXXZ
 0x00528a11	?fn_00528a11@@YIPAXPAX@Z	??0tObject_00528a11@@QAE@XZ
 0x00528a23	?fn_00528a23@@YIPAXPAXHJJJJD@Z	??0tObject_00528a11@@QAE@HHHHD@Z
+0x00575e95	?fn_00575e95@fn_00575e95_owner@@QAEXPAPAVfn_00575e95_object@@@Z	?fn_00575e95@fn_00575e95_owner@@QAEXPAPAVtGetAuctionShips@nAsyncDatabaseProcedure@@@Z
+0x00575f1b	?fn_00575f1b@fn_00575f1b_owner@@QAEXPAPAVfn_00575f1b_object@@@Z	?fn_00575f1b@fn_00575f1b_owner@@QAEXPAPAVtCloseBids@nAsyncDatabaseProcedure@@@Z
+0x00586496	?fn_00586496@fn_0058642c_owner@@QAEXPAPAVfn_0057e639_callback@@@Z	?fn_00586496@fn_0058642c_owner@@QAEXPAPAVtTurnBreak@nAsyncMissionProcedures@@@Z
+0x00586503	?fn_00586503@fn_0058642c_owner@@QAEXPAPAVfn_0057bfd0_callback@@@Z	?fn_00586503@fn_0058642c_owner@@QAEXPAPAVtMatchCharacter@nAsyncMissionProcedures@@@Z
+0x0058dda5	?fn_0058dda5@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tTurnBreak@nAsyncShipProcedures@@@Z	?fn_0058dda5@fn_0058dda5_owner@@QAEXPAPAVtTurnBreak@nAsyncShipProcedures@@@Z
+0x0058df9d	?fn_0058df9d@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tGetSupplyDockInfo@nAsyncShipProcedures@@@Z	?fn_0058df9d@fn_0058dda5_owner@@QAEXPAPAVtGetSupplyDockInfo@nAsyncShipProcedures@@@Z

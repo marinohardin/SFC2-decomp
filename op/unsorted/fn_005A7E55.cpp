@@ -27,14 +27,14 @@ namespace nAsyncEconomyProcedures
 		unsigned char field_44[ 0xdc - sizeof( nSwitch::tAsyncProcedure ) ];
 	};
 
-	// Name from the exe's RTTI (ctor 0x005a67bd). HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
-	class tGetAuctionShips : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tGetAuctionShips( void* relay );
+};
+#include "unsorted/nAsyncEconomyProcedures__tGetAuctionShips.h"
+namespace nAsyncEconomyProcedures
+{
 
-		unsigned char field_44[ 0x84 - sizeof( nSwitch::tAsyncProcedure ) ];
-	};
+
+
+
 
 	// Unit-local stand-in for the RTTI class nAsyncEconomyProcedures::tBidRequest (ctor 0x005a648e); the real name is declared in another unit. HYPOTHESIS: the parameter follows the sibling procedures of this namespace; only the size the owner allocates is known.
 	class tAsyncEconomyProcedure_tBidRequest : public nSwitch::tAsyncProcedure

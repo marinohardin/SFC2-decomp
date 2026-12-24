@@ -1196,30 +1196,30 @@ void fn_00575e52_owner::fn_00575e52(nAsyncDatabaseProcedure::tKillPreparedMissio
 	*out = new nAsyncDatabaseProcedure::tKillPreparedMission( (nAsyncDatabaseProcedure::tAsyncDatabase*)m_d0 );
 }
 
-// HYPOTHESIS: the object built by fn_00575e95 is unnamed; same shape as nAsyncDatabaseProcedure::tKillPreparedMission
-class fn_00575e95_object
-{
-public:
-	fn_00575e95_object(void* arg);
-	~fn_00575e95_object();
-	char m_pad[0x48];
-};
+#include "unsorted/nAsyncDatabaseProcedure__tGetAuctionShips.h"
+// The class is in unsorted/nAsyncDatabaseProcedure__tGetAuctionShips.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 class fn_00575e95_owner
 {
 public:
-	void fn_00575e95(fn_00575e95_object** out);
+	void fn_00575e95(nAsyncDatabaseProcedure::tGetAuctionShips** out);
 	char m_pad[0xd0];
 	void* m_d0;
 };
 
 // FUNCTION: STARFLEETOP 0x00575e95
-void fn_00575e95_owner::fn_00575e95(fn_00575e95_object** out)
+void fn_00575e95_owner::fn_00575e95(nAsyncDatabaseProcedure::tGetAuctionShips** out)
 {
-	*out = new fn_00575e95_object(m_d0);
+	*out = new nAsyncDatabaseProcedure::tGetAuctionShips( (nAsyncDatabaseProcedure::tAsyncDatabase*)m_d0 );
 }
 
-// HYPOTHESIS: the object built by fn_00575ed8 is unnamed; same shape as fn_00575e95_object
+// HYPOTHESIS: the object built by fn_00575ed8 is unnamed; same shape as nAsyncDatabaseProcedure::tGetAuctionShips
 class fn_00575ed8_object
 {
 public:
@@ -1242,30 +1242,30 @@ void fn_00575ed8_owner::fn_00575ed8(fn_00575ed8_object** out)
 	*out = new fn_00575ed8_object(m_d0);
 }
 
-// HYPOTHESIS: the object built by fn_00575f1b is unnamed; same shape as fn_00575ed8_object, 0x48 bytes
-class fn_00575f1b_object
-{
-public:
-	fn_00575f1b_object(void* arg);
-	~fn_00575f1b_object();
-	char m_pad[0x48];
-};
+#include "unsorted/nAsyncDatabaseProcedure__tCloseBids.h"
+// The class is in unsorted/nAsyncDatabaseProcedure__tCloseBids.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 class fn_00575f1b_owner
 {
 public:
-	void fn_00575f1b(fn_00575f1b_object** out);
+	void fn_00575f1b(nAsyncDatabaseProcedure::tCloseBids** out);
 	char m_pad[0xd0];
 	void* m_d0;
 };
 
 // FUNCTION: STARFLEETOP 0x00575f1b
-void fn_00575f1b_owner::fn_00575f1b(fn_00575f1b_object** out)
+void fn_00575f1b_owner::fn_00575f1b(nAsyncDatabaseProcedure::tCloseBids** out)
 {
-	*out = new fn_00575f1b_object(m_d0);
+	*out = new nAsyncDatabaseProcedure::tCloseBids( (nAsyncDatabaseProcedure::tAsyncDatabase*)m_d0 );
 }
 
-// HYPOTHESIS: the object built by fn_00575f5e is unnamed; same shape as fn_00575f1b_object, 0x48 bytes
+// HYPOTHESIS: the object built by fn_00575f5e is unnamed; same shape as nAsyncDatabaseProcedure::tCloseBids, 0x48 bytes
 class fn_00575f5e_object
 {
 public:
