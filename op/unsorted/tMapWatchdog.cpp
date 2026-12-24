@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tMapWatchdog.cpp
 // Functions: 0x005c5679 to 0x005c576a, 4 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tServerWatchdog.h"
+
+#include <typeinfo.h>
+
+class tMapRelayS;
+
+// Name from the exe's RTTI (.?AVtMapWatchdog@@, derived from tServerWatchdog). It adds no member.
+class tMapWatchdog : public tServerWatchdog
+{
+public:
+	tMapWatchdog();
+	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005c576a fills.
+	virtual void	vfunction3( void );
+};
+
+// FUNCTION: STARFLEETOP 0x005c5679
+tMapWatchdog::tMapWatchdog()
+	: tServerWatchdog( "MapServer", typeid( tMapRelayS ) )
+{
+}

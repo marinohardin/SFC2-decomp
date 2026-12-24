@@ -11,6 +11,9 @@
 
 #include "Common/DataStore/Streamable.h"
 
+// HYPOTHESIS: an array of characters: its address is passed to strlen.
+extern const char g_00860c24[];
+
 namespace nSwitch
 {
 
@@ -20,6 +23,9 @@ namespace nSwitch
 		tUniqueName();										// STARFLEETOP 0x00714da0
 		// HYPOTHESIS: 0x00715380, which tNotify's copy constructor calls on this member.
 		tUniqueName( const tUniqueName& copy );
+		// HYPOTHESIS: the parameter names and the default argument: the watchdogs' constructors
+		// convert a typeid to a tUniqueName, each with a string built from the same characters.
+		tUniqueName( const type_info& type, const std::string& text = g_00860c24 );	// STARFLEETOP 0x00715150
 		virtual ~tUniqueName();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;

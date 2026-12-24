@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tDataWatchdog.cpp
 // Functions: 0x005a4d65 to 0x005a4e56, 4 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tServerWatchdog.h"
+
+#include <typeinfo.h>
+
+class tDataValidatorS;
+
+// Name from the exe's RTTI (.?AVtDataWatchdog@@, derived from tServerWatchdog). It adds no member.
+class tDataWatchdog : public tServerWatchdog
+{
+public:
+	tDataWatchdog();
+	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005a4e56 fills.
+	virtual void	vfunction3( void );
+};
+
+// FUNCTION: STARFLEETOP 0x005a4d65
+tDataWatchdog::tDataWatchdog()
+	: tServerWatchdog( "DataServer", typeid( tDataValidatorS ) )
+{
+}

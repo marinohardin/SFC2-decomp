@@ -10,6 +10,11 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/SmartPtr.h"
 
+namespace nStoredProcedureArguments
+{
+	class tNotifyEvent;
+};
+
 namespace nSwitch
 {
 	class tAddress;
@@ -39,6 +44,13 @@ public:
 	void fn_005cbbaa( const nDatabase::tID& id );
 	// HYPOTHESIS: 0x00569c83 hands it the ID of the character whose stores it updated.
 	void fn_005cbc48( const nDatabase::tID& id );
+	// The same shape again, each with its own event constants.
+	void fn_005cbb0c( const nDatabase::tID& id );
+	void fn_005cbb5b( const nDatabase::tID& id );
+	void fn_005cbbf9( const nDatabase::tID& id );
+	void fn_005cbc97( const nDatabase::tID& id );
+	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotifyEvent.
+	void fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event );
 
 protected:
 	// HYPOTHESIS: the destructor 0x005cba09 releases a reference count 0xc into the object held

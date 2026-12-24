@@ -19,3 +19,74 @@ int fn_00452a47_owner::fn_00452a47(int a1)
 {
 	return fn_00452b6f(m_8, 1, a1);
 }
+
+#include <vector>
+
+// HYPOTHESIS: the out-of-line element copy construction 0x00452d93 (the library's _Construct); the
+// element type its other caller uses is declared in unsorted/fn_00487F9D.cpp.
+struct fn_00487fc1_elem;
+void fn_00452d93( fn_00487fc1_elem* dst, const fn_00487fc1_elem& src );
+
+// HYPOTHESIS: the element of the vector above: 0x20 bytes with a virtual destructor first in its
+// vtable, as the insert below strides and destroys; its real type is not known.
+struct fn_00452b6f_elem
+{
+	virtual ~fn_00452b6f_elem();
+	// HYPOTHESIS: the element's assignment operator.
+	fn_00452b6f_elem& fn_00452de1( const fn_00452b6f_elem& other );
+	fn_00452b6f_elem& operator=( const fn_00452b6f_elem& other )
+	{
+		return fn_00452de1( other );
+	}
+
+	char	pad04[0x1c];
+};
+
+namespace std
+{
+// MATCH-ONLY: names the out-of-line copy 0x00452d93 as this element's _Construct.
+template<> inline void _Construct( fn_00452b6f_elem* _P, const fn_00452b6f_elem& _V )
+{
+	fn_00452d93( (fn_00487fc1_elem*)_P, *(const fn_00487fc1_elem*)&_V );
+}
+};
+
+// The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00452b6f
+template<> void std::vector< fn_00452b6f_elem >::insert( iterator _P, size_type _M, const fn_00452b6f_elem& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the insert above out of line.
+void fn_00452b6f_use( std::vector< fn_00452b6f_elem >* elements, const fn_00452b6f_elem& value )
+{
+	elements->insert( elements->end(), 1, value );
+}

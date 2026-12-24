@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tEconomyWatchdog.cpp
 // Functions: 0x005a8cfa to 0x005a8deb, 4 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tServerWatchdog.h"
+
+#include <typeinfo.h>
+
+class tEconomyRelayS;
+
+// Name from the exe's RTTI (.?AVtEconomyWatchdog@@, derived from tServerWatchdog). It adds no member.
+class tEconomyWatchdog : public tServerWatchdog
+{
+public:
+	tEconomyWatchdog();
+	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005a8deb fills.
+	virtual void	vfunction3( void );
+};
+
+// FUNCTION: STARFLEETOP 0x005a8cfa
+tEconomyWatchdog::tEconomyWatchdog()
+	: tServerWatchdog( "EconomyServer", typeid( tEconomyRelayS ) )
+{
+}
