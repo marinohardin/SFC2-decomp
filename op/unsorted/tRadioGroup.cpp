@@ -24,3 +24,6 @@ void tRadioGroup::vfunction21(int n)
 {
 	vfunction41(n);
 }
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x004bf048 ??1tRadioGroup@@UAE@XZ

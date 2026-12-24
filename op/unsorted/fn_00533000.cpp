@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00533000.cpp
 // Functions: 0x00533b23 to 0x00533efc, 12 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <map>
+
+// HYPOTHESIS: a std::map<int, int>, from the _Init it calls (0x0055fd14).
+typedef std::map<int, int>::_Imp fn_00533da0_tree;
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00533da0
+template<> fn_00533da0_tree::_Tree( const std::less<int>& _Parg, bool _Marg, const std::allocator<int>& _Al )
+	: allocator( _Al ), key_compare( _Parg ), _Multi( _Marg )
+{
+	_Init();
+}
+
+// MATCH-ONLY: makes VC6 emit the constructor above out of line.
+template class std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >;

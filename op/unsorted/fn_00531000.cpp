@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include <new>
 
 extern char g_00c2f2e4;
 
@@ -166,4 +167,16 @@ public:
 int fn_005315bd_owner::fn_005315bd(int a1)
 {
 	return fn_00531622(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the library's _Construct; only the element's copy constructor is known.
+struct fn_005318a8_elem
+{
+	fn_005318a8_elem(const fn_005318a8_elem&);
+};
+
+// FUNCTION: STARFLEETOP 0x0053187b
+void fn_0053187b(fn_005318a8_elem* _P, const fn_005318a8_elem& _V)
+{
+	new ((void*)_P) fn_005318a8_elem(_V);
 }

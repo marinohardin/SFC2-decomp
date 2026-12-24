@@ -1,6 +1,51 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tGetPoliticalTensionRequest__tGetPoliticalTensionResponse.cpp
 // Functions: 0x0054b855 to 0x0054b9f6, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <string>
+
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DateAndTime.h"
+#include "unsorted/nSwitch__tResponse.h"
+
+// HYPOTHESIS: only what the two stream functions need is declared.
+namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest
+	{
+	public:
+		class tGetPoliticalTensionResponse;
+	};
+}
+
+namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest::tGetPoliticalTensionResponse : public nSwitch::tResponse
+	{
+	public:
+		virtual ~tGetPoliticalTensionResponse();
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
+
+		std::string field_10;
+	};
+}
+
+// FUNCTION: STARFLEETOP 0x0054b8b0
+// FUNCTION: STARFLEETOP 0x0054b99c
+nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::~tGetPoliticalTensionResponse()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054b9d9
+void nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+	output << field_10;
+}
+
+// FUNCTION: STARFLEETOP 0x0054b9f6
+void nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	input >> field_10;
+}

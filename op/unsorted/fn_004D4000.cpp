@@ -67,3 +67,14 @@ fn_004d4d08_tree::iterator fn_004d4d08_tree::fn_004d4d08( iterator first, iterat
 	}
 	return first;
 }
+
+// FUNCTION: STARFLEETOP 0x004d4d7c
+void fn_004d4d08_tree::fn_004d4d7c( node* n )
+{
+	for ( node* p = n; p != mNil; n = p )
+	{
+		fn_004d4d7c( p->right );
+		p = p->left;
+		operator delete( n );
+	}
+}

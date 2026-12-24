@@ -45,6 +45,7 @@ class tView3D {
 public:
 	// +0x00 is the virtual destructor (tSWView3D 0x0069f490, tView3DExt 0x006a9e80).
 	virtual ~tView3D();
+	void* scalar_deleting_destructor(unsigned char flags);
 	virtual unsigned char mEnumDispModes(fn_0069f510_Callback callback, void *data);    // +0x04
 	// tApp3dBase::vfunction7 opens the view full screen or windowed; the trailing flag lets the
 	// view try its best setting first.

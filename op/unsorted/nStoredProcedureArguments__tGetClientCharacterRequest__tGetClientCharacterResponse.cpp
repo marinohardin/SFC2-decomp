@@ -4,9 +4,22 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+
+// HYPOTHESIS: writes the response's list to the stream, the output twin of fn_00554004.
+void fn_00553fa5( nDataStore::tOutput& output, const tAddItem& item );
 
 namespace nStoredProcedureArguments
 {
+
+// FUNCTION: STARFLEETOP 0x00553cdc
+void tGetClientCharacterRequest::tGetClientCharacterResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+	fn_00553fa5( output, field_10 );
+}
 
 // FUNCTION: STARFLEETOP 0x00553cfb
 void tGetClientCharacterRequest::tGetClientCharacterResponse::StreamIn( nDataStore::tInput& input )

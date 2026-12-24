@@ -11,6 +11,8 @@ class twCoopThreadPart : public tCoopThreadPart
 	public:
 		// HYPOTHESIS: the original may have left this implicit.
 		twCoopThreadPart( void );
+		void* scalar_deleting_destructor( unsigned char flags );
+		void fn_00435132( void );
 		virtual void mCoopRun( tNativeThread* thread );
 		// HYPOTHESIS: the tail of mCoopRun after its catch( ... ), built on its own until mCoopRun
 		// is scored as a whole; see twthread.cpp.

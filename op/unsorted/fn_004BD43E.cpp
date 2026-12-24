@@ -149,7 +149,7 @@ c_004bd805_Object::c_004bd805_Object()
 }
 
 // HYPOTHESIS: the destructor.
-// Unclaimed: it starts at 0x004bd858; the analysis splits it at 0x004bd862 (a boundary error).
+// FUNCTION: STARFLEETOP 0x004bd858
 c_004bd805_Object::~c_004bd805_Object()
 {
 	field_5618 = 0;

@@ -13,6 +13,8 @@
 class tGenericRect : public tVisObject
 {
 public:
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tGenericRect* scalar_deleting_destructor( unsigned char flags );
 };
 
 typedef char tGenericRect_size_is_0x64[ sizeof( tGenericRect ) == 0x64 ? 1 : -1 ];

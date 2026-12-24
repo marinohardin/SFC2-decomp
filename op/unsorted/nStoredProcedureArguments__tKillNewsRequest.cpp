@@ -10,11 +10,17 @@
 namespace nStoredProcedureArguments { class tKillNewsRequest : public nDataStore::tStreamable
 	{
 	public:
+		tKillNewsRequest();
 		virtual ~tKillNewsRequest();
 
 	protected:
 		tNewsStory::tDetailTime field_0c;
 	};
+}
+
+// FUNCTION: STARFLEETOP 0x0055cc14
+nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest()
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0055cca9

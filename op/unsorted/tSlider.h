@@ -18,6 +18,8 @@ class tSlider : public tControl, public tVisNotifiee
 public:
 	tSlider();
 	virtual ~tSlider();	// slot 3; the deleting form is 0x0068a270, the body 0x0068a290
+	// MATCH-ONLY: the deleting destructor, written out in its unit.
+	tSlider *scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();

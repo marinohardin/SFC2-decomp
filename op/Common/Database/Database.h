@@ -35,7 +35,12 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 {
 public:
 	tStreamDatabaseStorage( const std::string& name );
-	class tBlock;	// named by the exe's symbols; the blank line stood here, so line numbers keep
+	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
+	// (0x0070ca70); no members are modelled.
+	class tBlock
+	{
+	};
+
 private:
 	// HYPOTHESIS: members unknown; padded to the 0x40 bytes the original allocates for this
 	// class (New and Load).

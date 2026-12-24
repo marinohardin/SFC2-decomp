@@ -25,6 +25,8 @@ public:
 	virtual void vfunction3( nDataStore::tInput& input );
 	// The constructor 0x0055198d and the destructor 0x005519e4 call tPreparedMissions' own on it.
 	tPreparedMissions fData;
+	// Defined in its own unit (constructor 0x00551959).
+	class tUpdatePreparedMissionResponse;
 }; }
 
 // 0x18 for the base and 0x98 for the member.

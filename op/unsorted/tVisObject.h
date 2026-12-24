@@ -335,6 +335,8 @@ public:
 inline tObjBase::~tObjBase() {
 }
 
+// FUNCTION: STARFLEETOP 0x004c00b5
+// FUNCTION: STARFLEETOP 0x004c00d1
 inline tVisObject::~tVisObject() {
 	if ( field_60 )
 		fn_006849d0( 0 );

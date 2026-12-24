@@ -44,6 +44,7 @@ public:
 
 	tStreamable( iObjectVersion versionNumber = 0 );
 	virtual ~tStreamable();
+	void* scalar_deleting_destructor( unsigned char flags );
 
 	friend nDataStore::tInput& operator>>( nDataStore::tInput& input, tStreamable& object );
 	friend nDataStore::tOutput& operator<<( nDataStore::tOutput& output, const tStreamable& object );

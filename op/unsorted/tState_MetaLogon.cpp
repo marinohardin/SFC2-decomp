@@ -117,6 +117,24 @@ private:
 	LONG fRefCount;
 };
 
+// HYPOTHESIS: an object holding a std::string at +0x00 and a counted pointer at +0x10, the
+// shape of 0x005d913f's object; its name is not known.
+class fn_0046de28_object
+{
+public:
+	~fn_0046de28_object();
+
+	std::string m00;
+	fn_0046de63_Object* m10;
+};
+
+// FUNCTION: STARFLEETOP 0x0046de28
+fn_0046de28_object::~fn_0046de28_object()
+{
+	if( m10 )
+		m10->fn_0046de63();
+}
+
 // FUNCTION: STARFLEETOP 0x0046de63
 void fn_0046de63_Object::fn_0046de63()
 {

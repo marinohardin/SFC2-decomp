@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004CA5FB.cpp
-// Functions: 0x004ca5fb to 0x004ca630, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the class is unknown; only its size and constructor are seen.
+class fn_004ca630_class
+{
+public:
+	fn_004ca630_class();
+
+	char m_00[0x1a0];
+};
+
+// FUNCTION: STARFLEETOP 0x004ca5fb
+fn_004ca630_class* fn_004ca5fb()
+{
+	return new fn_004ca630_class;
+}

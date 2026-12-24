@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "unsorted/nStoredProcedureArguments__tUpdateShipsRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0054d244).
 template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
@@ -21,3 +22,9 @@ tUpdateShipsRequest::tUpdateShipsRequest()
 
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055c783 ??1tUpdateShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0055c830
+tUpdateShipsRequest::tUpdateShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+}

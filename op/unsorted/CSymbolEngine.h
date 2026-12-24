@@ -13,6 +13,7 @@ class CSymbolEngine
 {
 public:
 	virtual ~CSymbolEngine();
+	void* scalar_deleting_destructor(unsigned char flags);
 };
 
 // HYPOTHESIS: 4 bytes; no allocation confirms it.

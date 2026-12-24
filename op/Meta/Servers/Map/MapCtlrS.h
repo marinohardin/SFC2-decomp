@@ -28,6 +28,7 @@ public:
 	// HYPOTHESIS: the parameter's type; 0x005b6f8a pops one.
 	tMapCtlrS( void* param_1 );
 	virtual ~tMapCtlrS();	// 0x005b72e8, vftable 0x007b4250
+	tMapCtlrS* scalar_deleting_destructor( unsigned char flags );
 	// HYPOTHESIS: 0x005b8e01 uses the same object for the point, ID and move calls.
 	void fn_005b8e01( fn_005430ad_owner& character );
 	// HYPOTHESIS: both helpers take the ID and write a tHexPoint, returning a flag in AL.

@@ -76,6 +76,7 @@ class tHtmlParserBase
 {
 public:
 	virtual	~tHtmlParserBase() {}
+	void*	scalar_deleting_destructor(unsigned char flags);
 
 	// HYPOTHESIS: the text fn_006904d0 hands to the browser it finds.
 	char	*f_04;

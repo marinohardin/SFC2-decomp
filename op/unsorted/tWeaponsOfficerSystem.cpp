@@ -62,6 +62,13 @@ tWeaponsOfficerSystem::tWeaponsOfficerSystem(fn_owner_type* param_1, tIndividual
     field_b0 = 0.0f;
 }
 
+// HYPOTHESIS: the original stores no vftable before the member destructors; this one does.
+// FUNCTION: STARFLEETOP 0x0043cdfa
+// FUNCTION: STARFLEETOP 0x0043ce16
+tWeaponsOfficerSystem::~tWeaponsOfficerSystem()
+{
+}
+
 extern tEntityMgr g_008e1060;
 extern tScrollText_Base* g_0096908c;
 // HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not

@@ -13,6 +13,8 @@ class tSeqScene : public tVisGroup
 public:
 	tSeqScene();
 	virtual ~tSeqScene();
+	// MATCH-ONLY: the deleting destructor, written out in its unit.
+	tSeqScene *scalar_deleting_destructor( unsigned char flags );
 	// Slots 1 to 40 are tVisGroup's; the ones tSeqScene overrides are redeclared here.
 	virtual void vfunction30();	// 0x0067e2d0
 	virtual void vfunction37();	// 0x0067e3f0

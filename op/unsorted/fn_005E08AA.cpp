@@ -1,6 +1,21 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_005E08AA.cpp
-// Functions: 0x005e08aa to 0x005e0dcb, 6 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: the owner is unknown; the destructor shows an ID at +4 and a point at +0x18.
+class fn_005e0d95_class
+{
+public:
+	~fn_005e0d95_class();
+
+	int m_00;
+	nDatabase::tID m_04;
+	int m_14;
+	tHexPoint m_18;
+};
+
+// FUNCTION: STARFLEETOP 0x005e0d95
+fn_005e0d95_class::~fn_005e0d95_class()
+{
+}

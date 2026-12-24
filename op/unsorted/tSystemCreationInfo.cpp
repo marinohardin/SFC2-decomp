@@ -19,6 +19,14 @@ tSystemCreationInfo::tSystemCreationInfo()
 
 // FUNCTION: STARFLEETOP 0x0040a5d8
 // FUNCTION: STARFLEETOP 0x0040a5d1
-tSystemCreationInfo::~tSystemCreationInfo()
+inline tSystemCreationInfo::~tSystemCreationInfo()
 {
 }
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the inline destructor.
+#pragma inline_depth(0)
+void fn_0040a5d1_use(tSystemCreationInfo* info)
+{
+    info->tSystemCreationInfo::~tSystemCreationInfo();
+}
+#pragma inline_depth()

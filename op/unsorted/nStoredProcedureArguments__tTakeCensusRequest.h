@@ -31,6 +31,8 @@ namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch:
         {
         public:
             tTakeCensusRequestResponse() : nSwitch::tResponse(0) {}
+            // MATCH-ONLY: the scalar deleting destructor, written out as a member.
+            tTakeCensusRequestResponse* scalar_deleting_destructor( unsigned char flags );
         };
 
     private:

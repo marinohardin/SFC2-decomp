@@ -9,6 +9,16 @@
 namespace nStoredProcedureArguments
 {
 
+// The destructor is the compiler's own; the deleting destructor is written out.
+// FUNCTION: STARFLEETOP 0x0055d2c9
+tGetChatChannelsRequest* tGetChatChannelsRequest::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tGetChatChannelsRequest::~tGetChatChannelsRequest();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x0055d2e5
 tGetChatChannelsRequest::tGetChatChannelsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )

@@ -27,6 +27,7 @@ namespace nSwitch
 		// convert a typeid to a tUniqueName, each with a string built from the same characters.
 		tUniqueName( const type_info& type, const std::string& text = g_00860c24 );	// STARFLEETOP 0x00715150
 		virtual ~tUniqueName();
+		void* scalar_deleting_destructor(unsigned char flags);
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

@@ -1,6 +1,25 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tServerInfoRequest.cpp
-// Functions: 0x0055fe63 to 0x0055fe93, 3 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+
+namespace nStoredProcedureArguments
+{
+
+// Name from the exe's RTTI. Only what the deleting destructor needs is declared.
+class tServerInfoRequest : public nSwitch::tRequestWithResponse
+{
+public:
+	virtual ~tServerInfoRequest();
+	tServerInfoRequest* scalar_deleting_destructor( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x0055fe77
+tServerInfoRequest* tServerInfoRequest::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tServerInfoRequest::~tServerInfoRequest();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+}

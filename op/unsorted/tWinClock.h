@@ -12,6 +12,7 @@ class tClock
 {
 public:
 	virtual ~tClock();
+	void* scalar_deleting_destructor(unsigned char flags);
 
 	virtual int32u GetCurrentSystemTime() const = 0;
 	virtual double GetCurrentSystemTimeInSeconds() const = 0;
@@ -22,6 +23,7 @@ class tWinClock : public tClock
 public:
 	tWinClock();
 	virtual ~tWinClock();
+	void* scalar_deleting_destructor(unsigned char flags);
 
 	virtual int32u GetCurrentSystemTime() const;
 	virtual double GetCurrentSystemTimeInSeconds() const;

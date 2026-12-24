@@ -1,6 +1,18 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tNotifyWatchdog.cpp
-// Functions: 0x005ce51c to 0x005ce60d, 4 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+// Name from the exe's RTTI. Only what the deleting destructor needs is declared.
+class tNotifyWatchdog
+{
+public:
+	virtual ~tNotifyWatchdog();
+	tNotifyWatchdog* scalar_deleting_destructor( unsigned char flags );
+};
+
+// FUNCTION: STARFLEETOP 0x005ce5e6
+tNotifyWatchdog* tNotifyWatchdog::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tNotifyWatchdog::~tNotifyWatchdog();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}

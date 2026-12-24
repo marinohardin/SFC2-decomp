@@ -43,6 +43,8 @@ public:
 	bool m_5d;
 	char field_5e[2];
 	long field_60;
+	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
+	tState_Startup* scalar_deleting_destructor( unsigned char flags );
 };
 
 }
@@ -96,4 +98,15 @@ void tState_Namespace_Startup::tState_Startup::vfunction17(int *param_1)
         *param_1 = 0x105;
         break;
     }
+}
+
+// FUNCTION: STARFLEETOP 0x004848a2
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
+// destructor to stack it on, so it is written out as a member.
+tState_Namespace_Startup::tState_Startup* tState_Namespace_Startup::tState_Startup::scalar_deleting_destructor( unsigned char flags )
+{
+    this->tState_Startup::~tState_Startup();
+    if( flags & 1 )
+        ::operator delete( this );
+    return this;
 }

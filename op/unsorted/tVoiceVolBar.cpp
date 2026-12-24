@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tVoiceVolBar.cpp
 // Functions: 0x004c136d to 0x004c13fd, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tVoiceVolBar.h"
+#include "unsorted/tValueBase.h"
+
+// The step value 0x004c06c3 initializes (unsorted/fn_004C0409.cpp).
+extern tMinMaxFloat g_00925028;
+
+// FUNCTION: STARFLEETOP 0x004c13e1
+// FUNCTION: STARFLEETOP 0x004c13fd
+tVoiceVolBar::~tVoiceVolBar()
+{
+	g_00925028.fn_00671520();
+}

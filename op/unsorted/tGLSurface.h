@@ -15,6 +15,7 @@ class tGLSurface
 {
 public:
 	virtual ~tGLSurface();    // slot 0; 0x006a2a70, deleting destructor 0x006a2a80
+	void* scalar_deleting_destructor(unsigned char flags);
 	virtual int mAddRef() = 0;
 	virtual int mRelease() = 0;
 	virtual const tGLPixFmt& mGetPixFmt() = 0;

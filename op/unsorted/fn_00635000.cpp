@@ -5,6 +5,7 @@
 #include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tFSSession.h"
+#include "unsorted/twIORequest.h"
 
 // FUNCTION: STARFLEETOP 0x00635050
 tgDir::tgDir( const tString &name, tVolume volume, tDir parent )
@@ -28,4 +29,12 @@ tgPath::tgPath( const tString &name, tDir dir )
 {
 	f_04 = dir;
 	f_14 = name;
+}
+
+// HYPOTHESIS: specialised like tQueue<tPathIterator>'s destructor in unsorted/fn_00620000.cpp.
+// FUNCTION: STARFLEETOP 0x00635290
+tQueue<twIORequest>::~tQueue()
+{
+	while ( f_04 )
+		pop();
 }

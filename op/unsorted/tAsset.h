@@ -295,6 +295,8 @@ class tTableAsset : public tAsset
 public:
 	tTableAsset();
 	virtual ~tTableAsset();
+	// MATCH-ONLY: the deleting destructor, written out in its unit.
+	tTableAsset *scalar_deleting_destructor( unsigned char flags );
 
 	// HYPOTHESIS: field names and types unknown.
 	short field_5C;

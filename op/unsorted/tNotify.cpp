@@ -10,6 +10,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tState_Tactical.h"
+#include "Common/DynamicAllocator.h"
 
 // FUNCTION: STARFLEETOP 0x005475ba
 tNotify::tNotify()
@@ -91,6 +92,15 @@ void *__fastcall fn_00547a24(void *pObject)
 unsigned long __fastcall fn_00547a28(const void *pObject)
 {
 	return *(const unsigned long *)((const byte *)pObject + 0x84);
+}
+
+// MATCH-ONLY: the SDK's template constructor, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x00547a2f
+template<>
+tClassAllocator<tNotify>::tClassAllocator()
+{
+	tDynamicAllocator::Instance()->mAddToAllocList( typeid( tNotify ), this );
 }
 
 // HYPOTHESIS: the original's is probably the compiler's own copy constructor, which sets the

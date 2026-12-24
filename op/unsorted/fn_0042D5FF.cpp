@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_005f762d_object.h"
+
 // HYPOTHESIS: a tree in the layout of the library's (head at +4, its own nil node at +8, size at
 // +0x10); the class is not known.
 struct fn_0042d9ec_tree
@@ -21,6 +23,7 @@ struct fn_0042d9ec_tree
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		node* mPtr;
 	};
+	~fn_0042d9ec_tree();
 	iterator fn_0042d9ec( iterator first, iterator last );
 	iterator fn_0055dd78( iterator it );
 	void fn_0042db44( node* n );
@@ -31,6 +34,18 @@ struct fn_0042d9ec_tree
 	bool mMulti;
 	unsigned int mSize;
 };
+
+// HYPOTHESIS: the tree's destructor.
+// FUNCTION: STARFLEETOP 0x0042d990
+fn_0042d9ec_tree::~fn_0042d9ec_tree()
+{
+	fn_0042d9ec( iterator( mHead->left ), iterator( mHead ) );
+	operator delete( mHead );
+	mHead = 0;
+	mSize = 0;
+	operator delete( mNil );
+	mNil = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0042d9ec
 fn_0042d9ec_tree::iterator fn_0042d9ec_tree::fn_0042d9ec( iterator first, iterator last )
@@ -130,6 +145,19 @@ fn_0042da9a_result fn_0042da9a_map::fn_0042da9a(const fn_0042da9a_key& value)
 	if (j.m_0x00->m_0x0c.fn_0040651e(value) < 0)
 		return fn_0042da9a_result(fn_0042db7c(x, y, value), true);
 	return fn_0042da9a_result(j, false);
+}
+
+// HYPOTHESIS: the recursive erase of a subtree of the tree above; 0x005f762d destroys the value.
+// FUNCTION: STARFLEETOP 0x0042db44
+void fn_0042d9ec_tree::fn_0042db44( node* x )
+{
+	for ( node* y = x; y != mNil; x = y )
+	{
+		fn_0042db44( y->right );
+		y = y->left;
+		((fn_005f762d_object*)( x + 1 ))->~fn_005f762d_object();
+		operator delete( x );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0042db7c
