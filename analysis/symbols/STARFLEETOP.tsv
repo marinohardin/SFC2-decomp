@@ -7114,7 +7114,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f0f3d	function	fn_004f0f3d	tFx_ESG				vtable
 0x004f1732	function	fn_004f1732					none
 0x004f1c94	function	fn_004f1c94		?fn_004f1c94@@YAXXZ	claim		none
-0x004f1d61	function	fn_004f1d61					none
+0x004f1d61	function	tFx_ESGImpact::tFx_ESGImpact	tFx_ESGImpact				rtti
 0x004f1da2	function	fn_004f1da2	tFx_ESGImpact	?vfunction12@tFx_ESGImpact@@UAEXABUtPoint3@@0M@Z	claim		none
 0x004f1e81	function	fn_004f1e81	tFx_ESGImpact				vtable
 0x004f22ea	function	fn_004f22ea		?fn_004f22ea@@YAPAVfn_004f22ea_object@@M@Z	claim		none
@@ -7391,7 +7391,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005070fe	function	fn_005070fe	tFx_Tractor				vtable
 0x0050786e	function	fn_0050786e		?fn_0050786e@@YAPAVtFx_Tractor@@XZ	claim		none
 0x00507903	function	fn_00507903		?fn_00507903@@YAXXZ	claim		none
-0x0050790b	function	fn_0050790b					none
+0x0050790b	function	tFx_Transporter::tFx_Transporter	tFx_Transporter				rtti
 0x00507a26	function	fn_00507a26	tFx_Transporter	?vfunction12@tFx_Transporter@@UAEXABUtPoint3@@0M@Z	claim		none
 0x00507aea	function	fn_00507aea	tFx_Transporter	?vfunction16@tFx_Transporter@@UAEXPAVtView3D@@H@Z	claim		none
 0x00507f5d	function	fn_00507f5d		?fn_00507f5d@@YA?AUtPoint3@@U1@@Z	claim		none
@@ -7539,6 +7539,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0050cef5	function	fn_0050cef5					none
 0x0050d0fa	function	fn_0050d0fa					none
 0x0050d40c	function	fn_0050d40c					none
+0x0050d503	function	fn_0050d503					none
 0x0050d539	function	fn_0050d539					none
 0x0050d5ec	function	fn_0050d5ec					none
 0x0050d709	function	fn_0050d709					none
@@ -10406,7 +10407,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0055e9c7	function	fn_0055e9c7	nStoredProcedureArguments::tRequestRemoveBase				vtable
 0x0055ea10	function	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::scalar_deleting_destructor	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				fid
 0x0055ea2c	function	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::~tGetNotifiesResponse	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse	??1tGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAE@XZ	claim		claim
-0x0055ea61	function	fn_0055ea61					none
+0x0055ea61	function	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::tGetNotifiesResponse	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				rtti
 0x0055ea9f	function	fn_0055ea9f	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				vtable
 0x0055eabe	function	fn_0055eabe	nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse				vtable
 0x0055eadd	function	nStoredProcedureArguments::tGetNotifies::tGetNotifies	nStoredProcedureArguments::tGetNotifies	??0tGetNotifies@nStoredProcedureArguments@@QAE@XZ	claim		claim
@@ -22081,6 +22082,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0074e544	function	fn_0074e544					none
 0x0074e550	function	fn_0074e550					none
 0x0074e55c	function	fn_0074e55c					none
+0x0074e5a7	function	std::bad_alloc::bad_alloc	std::bad_alloc				rtti
 0x0074e5c0	function	std::bad_alloc::~bad_alloc	std::bad_alloc				rtti
 0x0074e5cb	function	fn_0074e5cb	std::bad_alloc				vtable
 0x0074e5e8	function	std::bad_alloc::scalar_deleting_destructor	std::bad_alloc				rtti
@@ -22198,6 +22200,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00753173	function	fn_00753173					none
 0x00753237	function	fn_00753237					none
 0x007532fb	function	fn_007532fb					none
+0x007533bf	function	fn_007533bf					none
 0x00753413	function	fn_00753413					none
 0x007535df	function	fn_007535df					none
 0x0075361d	function	fn_0075361d					none

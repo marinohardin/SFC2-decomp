@@ -86,6 +86,12 @@ def test_a_jump_inside_the_two_halves_does_not_keep_them_apart():
     assert out == [row(BASE, 24, tags='split-joined')]
 
 
+def test_a_call_from_the_row_above_keeps_a_function():
+    # the row above ends with a call that never returns; it also calls the row below it
+    rows = [row(BASE, 16), row(0x00401010, 8)]
+    assert mend(rows, code(**CALL_END, x02=call(0x00401002, 0x00401010))) == (rows, {})
+
+
 def test_a_row_after_anything_but_a_call_to_a_function_stays():
     rows = [row(BASE, 16), row(0x00401010, 8)]
     assert mend(rows, code(x0f=b'\xc3')) == (rows, {})
@@ -107,6 +113,12 @@ def test_a_pop_before_another_functions_guard_test_stays():
 def test_a_prolog_and_pushes_are_joined_to_the_body():
     out, _ = mend([row(BASE, 12), row(0x0040100c, 20)], code(x00=prolog(BASE) + b'\x51\x53'))
     assert out == [row(BASE, 32, tags='split-joined')]
+
+
+def test_a_prolog_and_pushes_take_the_name_of_the_body():
+    out, _ = mend([row(BASE, 12), row(0x0040100c, 20, 'tFoo::tFoo', 'rtti-class-recovery')],
+                  code(x00=prolog(BASE) + b'\x51\x53'))
+    assert out == [row(BASE, 32, 'tFoo::tFoo', 'rtti-class-recovery', tags='split-joined')]
 
 
 def test_a_prolog_no_row_covers_is_added_to_its_function():

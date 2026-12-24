@@ -11,8 +11,9 @@ short, so neither can be rebuilt. In order, this script:
 2. Joins a `function` row to the `function` row that ends exactly where it starts, when that row
    ends with a direct call to a known function (a `call rel32`), or is an exception-frame prolog
    followed by register pushes and nothing else; and nothing outside the two refers to the second
-   one: no call, jump or conditional jump of the code reaches it and no dword of the image holds
-   its address (so a catch block's continuation stays as it is). A row that is one `pop` and then
+   one: no jump or conditional jump from outside reaches it, no call from anywhere does (a call
+   inside the pair is one function calling the next, after a call that never returns) and no
+   dword of the image holds its address (so a catch block's continuation stays as it is). A row that is one `pop` and then
    a function's static guard test (`test byte ptr [guard], imm8`) stays too: a function starts
    inside it.
 3. Splits a 10-byte static initializer (`mov ecx, <object>; jmp` to the next byte) from the
@@ -22,7 +23,8 @@ short, so neither can be rebuilt. In order, this script:
 
 A joined row keeps the first row's address and name (the second's comes from the vftable stored
 there, which is a base's or a member's as often as the class's own) and gains the tag
-`split-joined`. It takes the second row's source file when the first has none, or has it only from
+`split-joined`. When the first row is only a prolog and pushes, the second one holds the whole body
+and its name stands, as in join_eh_prologs.py. It takes the second row's source file when the first has none, or has it only from
 its neighbours. strings_to_functions.csv rows that name a second row are moved to the joined
 function; unnamed_regions.csv is rebuilt as join_eh_prologs.py does.
 
@@ -57,6 +59,11 @@ def is_prolog(read, address):
     return t is not None and read(t, len(EH_PROLOG)) == EH_PROLOG
 
 
+def prolog_and_pushes(read, start, size):
+    pushes = read(start + PROLOG_SIZE, size - PROLOG_SIZE) if size > PROLOG_SIZE else b''
+    return bool(pushes) and all(0x50 <= x <= 0x57 for x in pushes) and is_prolog(read, start)
+
+
 def falls_through(read, start, size, starts):
     """Whether the row ends with a direct call to a known function, or is a prolog and pushes."""
     if size >= 5:
@@ -64,14 +71,13 @@ def falls_through(read, start, size, starts):
         if len(b) == 5 and b[0] == 0xE8:
             if (start + size + struct.unpack_from('<i', b, 1)[0]) & 0xFFFFFFFF in starts:
                 return True
-    pushes = read(start + PROLOG_SIZE, size - PROLOG_SIZE) if size > PROLOG_SIZE else b''
-    return bool(pushes) and all(0x50 <= x <= 0x57 for x in pushes) and is_prolog(read, start)
+    return prolog_and_pushes(read, start, size)
 
 
 def references(image, code_start, code, wanted):
     """{address in wanted: [addresses of what refers to it]}: every dword of the image, and every
-    call, jump and conditional jump of the code, at any alignment. A dword is given as -1, since
-    whatever holds an address blocks a join. Bytes that only look like a reference count too,
+    call, jump and conditional jump of the code, at any alignment. A dword and a call are given as
+    -1, since they block a join wherever they are. Bytes that only look like a reference count too,
     which can keep a row but never join one."""
     out = {a: [] for a in wanted}
     for a in wanted:
@@ -83,7 +89,7 @@ def references(image, code_start, code, wanted):
         if at + 4 <= len(code):
             t = code_start + at + 4 + struct.unpack_from('<i', code, at)[0]
             if t in out:
-                out[t].append(code_start + i)
+                out[t].append(-1 if code[i] == 0xE8 else code_start + i)
     # short jumps reach at most 128 bytes, so only the code around each address can hold one
     for a in wanted:
         for i in range(max(0, a - code_start - 129), min(len(code) - 1, a - code_start + 127)):
@@ -147,6 +153,9 @@ def _pass(rows, read, refs, added):
             moved[at(r)] = entry
         else:
             out[-1] = _tagged(head, size=str(size(head) + size(r)))
+            if prolog_and_pushes(read, at(head), size(head)) and r['name'] != f'FUN_{at(r):08x}':
+                for k in ('name', 'mangled', 'demangled', 'name_source', 'is_library'):
+                    out[-1][k] = r[k]
             if r['translation_unit'] and head['tu_evidence'] in ('', 'neighbour'):
                 for k in ('translation_unit', 'tu_evidence', 'headers'):
                     out[-1][k] = r[k]

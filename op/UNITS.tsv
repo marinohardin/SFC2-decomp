@@ -1102,8 +1102,8 @@ unsorted/fn_004F0000.cpp	0x004f08d4	0x004f08d4	1	page	game-release
 unsorted/fn_004F0944.cpp	0x004f0944	0x004f094f	2	marker	game-release	
 unsorted/tFx_ESG.cpp	0x004f0960	0x004f0f3d	3	class	game-release	
 unsorted/fn_004F1000.cpp	0x004f1732	0x004f1732	1	page	game-release	
-unsorted/fn_004F1C94.cpp	0x004f1c94	0x004f1d61	2	marker	game-release	
-unsorted/tFx_ESGImpact.cpp	0x004f1da2	0x004f1e81	2	class	game-release	
+unsorted/fn_004F1C94.cpp	0x004f1c94	0x004f1c94	1	marker	game-release	
+unsorted/tFx_ESGImpact.cpp	0x004f1d61	0x004f1e81	3	class	game-release	
 unsorted/fn_004F2000.cpp	0x004f22ea	0x004f22ea	1	page	game-release	
 unsorted/tFx_ESGLance.cpp	0x004f242a	0x004f28e3	5	class	game-release	
 unsorted/fn_004F294C.cpp	0x004f294c	0x004f294c	1	page	game-release	
@@ -1190,8 +1190,8 @@ unsorted/fn_00506F07.cpp	0x00506f07	0x00506f07	1	page	game-release
 unsorted/fn_00506FB0.cpp	0x00506fb0	0x00506fb0	1	marker	game-release	
 unsorted/fn_00507000.cpp	0x00507018	0x00507018	1	page	game-release	
 unsorted/tFx_Tractor.cpp	0x00507020	0x005070fe	3	class	game-release	
-unsorted/fn_0050786E.cpp	0x0050786e	0x0050790b	3	page	game-release	
-unsorted/tFx_Transporter.cpp	0x00507a26	0x00507fab	4	class	game-release	
+unsorted/fn_0050786E.cpp	0x0050786e	0x00507903	2	page	game-release	
+unsorted/tFx_Transporter.cpp	0x0050790b	0x00507fab	5	class	game-release	
 unsorted/fn_00508000.cpp	0x00508076	0x00508076	1	page	game-release	
 unsorted/tFx_TRBeam.cpp	0x00508115	0x0050878d	4	class	game-release	
 unsorted/fn_005087F6.cpp	0x005087f6	0x005087f6	1	page	game-release	
@@ -1219,7 +1219,7 @@ unsorted/fn_0050BCC7.cpp	0x0050bcc7	0x0050bed3	7	page	game-release
 unsorted/fn_0050BF7E.cpp	0x0050bf7e	0x0050bfcd	4	marker	game-release	
 unsorted/fn_0050C000.cpp	0x0050c35e	0x0050c7c6	8	page	game-release	
 unsorted/fn_0050CAB5.cpp	0x0050cab5	0x0050cef5	8	marker	game-release	
-unsorted/fn_0050D000.cpp	0x0050d0fa	0x0050deb5	21	page	game-release	
+unsorted/fn_0050D000.cpp	0x0050d0fa	0x0050deb5	22	page	game-release	
 unsorted/ParseTabData.cpp	0x0050df10	0x0050e02d	8	class	game-release	
 unsorted/fn_0050E000.cpp	0x0050e166	0x0050e166	1	page	game-release	
 unsorted/ParseTabData__RowColNode.cpp	0x0050e1b0	0x0050e1b0	1	class	game-release	
@@ -3534,12 +3534,12 @@ unsorted/fn_0074CDB0.cpp	0x0074cdb0	0x0074cfd7	6	marker	sdk-release
 unsorted/fn_0074D000.cpp	0x0074d056	0x0074d69f	26	page	sdk-release	
 unsorted/fn_0074D6D4.cpp	0x0074d6d4	0x0074deb8	42	marker	sdk-release	
 unsorted/fn_0074E000.cpp	0x0074e000	0x0074e4c4	20	page	sdk-release	
-unsorted/fn_0074E544.cpp	0x0074e544	0x0074eff0	26	marker	sdk-release	
+unsorted/fn_0074E544.cpp	0x0074e544	0x0074eff0	27	marker	sdk-release	
 unsorted/fn_0074F000.cpp	0x0074f19a	0x0074ff99	25	page	sdk-release	
 unsorted/fn_00750000.cpp	0x007500cd	0x00750f39	34	page	sdk-release	
 unsorted/fn_00751000.cpp	0x0075121e	0x00751e16	6	page	sdk-release	
 unsorted/fn_00752000.cpp	0x007523e4	0x00752fd5	25	page	sdk-release	
-unsorted/fn_00753000.cpp	0x007530a4	0x00753ff8	38	page	sdk-release	
+unsorted/fn_00753000.cpp	0x007530a4	0x00753ff8	39	page	sdk-release	
 unsorted/fn_00754000.cpp	0x00754045	0x00754f9a	37	page	sdk-release	
 unsorted/fn_00755000.cpp	0x0075580f	0x00755f92	7	page	sdk-release	
 unsorted/fn_00756000.cpp	0x0075606c	0x00756da9	30	page	sdk-release	
