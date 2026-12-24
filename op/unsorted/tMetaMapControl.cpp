@@ -616,20 +616,20 @@ void tMetaMapControl::vfunction8( const tRect *area )
 	fn_005e361d( &clipped );
 }
 
-// HYPOTHESIS: 0x30 bytes on the stack of 0x005e4089, two tHexPoint at +0x4 and +0x18 destroyed
-// on the way out; 0x005eb3c5 constructs it and 0x005eb407 tells whether it holds a move.
-class fn_005eb3c5_class
-{
-public:
-	fn_005eb3c5_class();
-	~fn_005eb3c5_class();
-	bool fn_005eb407();
+#include "unsorted/fn_005eb3c5_class.h"
+// The class is in unsorted/fn_005eb3c5_class.h; empty lines keep the line numbers.
 
-	int field_0;
-	tHexPoint field_4;
-	tHexPoint field_18;
-	int field_2c;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;

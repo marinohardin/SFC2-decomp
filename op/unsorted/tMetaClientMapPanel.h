@@ -22,6 +22,7 @@
 #include "unsorted/fn_005e95b8_object.h"
 #include "unsorted/fn_005e9771_object.h"
 #include "unsorted/fn_005e49e3_Object.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
 
 class fn_005e6642_record;
 class fn_005e78c6_object;
@@ -187,12 +188,18 @@ public:
 	void fn_005e5ef4();
 	void fn_005e80ef();
 	void fn_005e8140( long param_1, const std::string& message );
+	void fn_005e818f();
+	// HYPOTHESIS: takes the answer to the request 0x005e7d80 sends; the members it reads (a result,
+	// an identifier, a hex and a number of seconds) fit that class.
+	void fn_005e81db( nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse& response );
 	// HYPOTHESIS: the callers in unsorted/tMetaMapControl.cpp pass these the lists and areas they
 	// hold; the classes of the arguments are not recovered.
 	void fn_005e6aeb( int param_1, std::vector<tMetaMapNormalHex>& list );
 	void fn_005e6dea( int param_1, std::vector<tMetaMapNormalIcon>& list );
 	void fn_005e7539( const tRect* area, tMovementArrow* object );
 	void fn_005e7778( int param_1, const tRect* area );
+	// HYPOTHESIS: asks the map server to move the player's character to the hex.
+	void fn_005e7d80( const tHexPoint& position );
 	void fn_005e7f60( const tPoint* point, const tRect* area );
 	void fn_005e800f( const tPoint* point, const tRect* area );
 	void fn_005e620c( long x, long y, bool* changed ); // HYPOTHESIS: 0x005e65e5 tests a position and 0x005e7925 turns it into a hex; argument types are not recovered.

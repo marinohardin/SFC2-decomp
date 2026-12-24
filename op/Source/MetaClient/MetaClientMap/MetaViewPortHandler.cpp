@@ -46,7 +46,7 @@ inline tOptex::~tOptex() throw()
 #include "unsorted/tMetaClientMapPanel_Delete.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 // MATCH-ONLY: the wrappers' Delete is in the first header; the cast below names the folded Done (0x005f4352) by its one symbol, as unsorted/fn_0042C000.cpp does.
-template<> inline tAccessPointer< std::vector< fn_005ea9ce_elem >, tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
+template<> inline tAccessPointer< std::vector< fn_005ea9ce_elem >, tSingleAccessWrapper< std::vector< fn_005ea9ce_elem > > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); } template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
 void fn_004d3306( long arg1 );
 extern const char* g_00876330;
 // MATCH-ONLY: 0x005e6091 below calls the base's slots 16 and 17 by these names.
@@ -933,4 +933,50 @@ tMetaMapSprite& tMetaMapSprite::operator=( const tMetaMapSprite& other )
 	field_44 = other.field_44;
 	field_48 = other.field_48;
 	return *this;
+}
+
+// MATCH-ONLY: only 0x005e6091 above needs these names; tPanelMgr.h declares slots of its own.
+#undef vfunction16
+#undef vfunction17
+#include "unsorted/fn_0042a3f3_object.h"
+#include "unsorted/fn_005eb3c5_class.h"
+#include "unsorted/fn_005ed4c3_owner.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/tPanelMgr.h"
+#include "Switch/Switch.h"
+
+// MATCH-ONLY: inline as in unsorted/tMetaMapControl.cpp, which claims its out-of-line copy (0x005e41b6).
+inline fn_005eb3c5_class::~fn_005eb3c5_class()
+{
+}
+
+// HYPOTHESIS: shows the move to the hex and asks the map server for it, unless the mission panel or
+// the character refuses one now or the character is there already.
+// FUNCTION: STARFLEETOP 0x005e7d80
+void tMetaClientMapPanel::fn_005e7d80( const tHexPoint& position )
+{
+	// MATCH-ONLY: 0x0042a3f3 is claimed as void, but this caller tests what it leaves in al.
+	bool (fn_0042a3f3_object::*test)() = (bool (fn_0042a3f3_object::*)()) &fn_0042a3f3_object::FUN_0042a3f3;
+	fn_0042a480_object& character = *gObject_0092deb4->fn_004d16b2();
+
+	if( ( (fn_005ed4c3_owner*) ( (tPanelMgr*) fn_00607d61() )->fn_0060a500() )->fn_005ed4c3() )
+		return;
+	if( ( ( (fn_0042a3f3_object*) &character )->*test )() )
+		return;
+	bool same = character.FUN_0042abe4().fn_005b69e9( position );
+	if( same )
+		return;
+
+	fn_005eb3c5_class move( 0, fn_005e5d7a(), position, 120000 );
+	fn_005e5ae0( (long) &move );
+	if( !( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed4b8() )
+		( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed50e( -1, 0 );
+
+	nStoredProcedureArguments::tMetaMapMoveRequest request( fMyAddress, 0, character.FUN_0042a9ba(), position, 0 );
+	// The member's name is from the validate text; the class still declares it as field_d8.
+	tSmartPtr< nSwitch::tAddress >& fMapRelayID = field_d8;
+#line 1833
+	validate( fMapRelayID );
+#line 981 "MetaViewPortHandler.cpp"
+	( (nSwitch::tSwitch*) field_cc )->fn_00714020( fMapRelayID, 6, &request );
 }

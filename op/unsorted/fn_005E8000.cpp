@@ -41,8 +41,9 @@ inline void tOptex::Leave() throw()
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tHexPoint.h"
 #include <map>
-
-
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as in MetaViewPortHandler.cpp.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
 
 // FUNCTION: STARFLEETOP 0x005e80ef
 void tMetaClientMapPanel::fn_005e80ef()
@@ -62,8 +63,77 @@ void tMetaClientMapPanel::fn_005e8140( long param_1, const std::string& message 
 }
 
 
+#include "Common/Exceptions/BaseException.h"
+#include "unsorted/c_0060b6d0.h"
+#include "unsorted/fn_00600b4a_class.h"
+#include "unsorted/fn_0060b5e6_Object.h"
+#include "unsorted/fn_005eb3c5_class.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/tPanelMgr.h"
+#include "unsorted/tSpecEntry.h"
 
+fn_0060b61c_Object* fn_0060b666();
+fn_00600b4a_class* __stdcall fn_00600ab8( int param_1, int param_2, int param_3 );
 
+// MATCH-ONLY: the exe folds this getter with nException::tBaseException::GetFile (0x006fd600); the
+// cast calls it under that name.
+inline int32 nSwitch::tResponse::GetResult() const
+{
+	return (int32) ( (nException::tBaseException*) this )->tBaseException::GetFile();
+}
+
+// MATCH-ONLY: inline as in unsorted/tMetaMapControl.cpp, which claims its out-of-line copy (0x005e41b6).
+inline fn_005eb3c5_class::~fn_005eb3c5_class()
+{
+}
+
+// MATCH-ONLY: the casts reach the response's folded getters (its hex at +0x20, the long at +0x34 and
+// the identifier at +0x10) under the symbols the table has.
+// FUNCTION: STARFLEETOP 0x005e81db
+void tMetaClientMapPanel::fn_005e81db( nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse& response )
+{
+	typedef nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse tIDOwner;
+
+	switch( response.GetResult() )
+	{
+	case 0:
+		fn_005e818f();
+		if( ( (tHexPoint&) ( (tSpecEntry&) response ).fn_0055d2b3() ).fn_005b6a5c( 0, 0 ) )
+			fn_005e67a8( *(const nDatabase::tID*) ( (tIDOwner&) response ).fn_0058c2e1(), (const tHexPoint&) ( (tSpecEntry&) response ).fn_0055d2b3(), 9, nDatabase::tID( 0 ) );
+		break;
+	case 2:
+		if( ( (tHexPoint&) ( (tSpecEntry&) response ).fn_0055d2b3() ).fn_005b6a5c( 0, 0 ) )
+		{
+			tHexPoint from = ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042abe4();
+			tHexPoint to( (const tHexPoint&) ( (tSpecEntry&) response ).fn_0055d2b3() );
+			fn_005eb3c5_class move( 0, from, to, ( (tSpecEntry&) response ).fn_0054deec() * 1000 );
+			fn_005e5ae0( (long) &move );
+		}
+		break;
+	case 3:
+		fn_005e818f();
+		break;
+	case 4:
+		fn_005e818f();
+		break;
+	case 5:
+		{
+			// MATCH-ONLY: 0x0060b6d0 is claimed as void, but this caller hands on what it leaves in eax.
+			int (c_0060b6d0::*getText)( int ) = (int (c_0060b6d0::*)( int )) &c_0060b6d0::fn_0060b6d0;
+			fn_005e818f();
+			( (tPanelMgr*) fn_00607d61() )->fn_00609e57( 1 );
+			int text = ( ( (c_0060b6d0*) fn_0060b666() )->*getText )( 3 );
+			fn_00600ab8( text, 1, 0 )->fn_00600b4a();
+		}
+		break;
+	case 6:
+		fn_005e818f();
+		break;
+	default:
+		fn_005e818f();
+		break;
+	}
+}
 
 // HYPOTHESIS: the stream object the original builds on its stack (constructor 0x00576d28,
 // insert 0x00535919, destructor 0x0053b311); its class is not recovered.
