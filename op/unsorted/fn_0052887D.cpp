@@ -126,14 +126,14 @@ void* __fastcall fn_0052899c(void* p, int, long a, long b)
     return p;
 }
 
-// HYPOTHESIS: only what the delete below needs: a vtable at +0 (0x007b03a4) and an inline,
-// non-virtual destructor; the slot's name and signature are unknown.
-class tRealitiveFlightPath
-{
-public:
-    ~tRealitiveFlightPath() {}
-    virtual void vfunction1();
-};
+#include "unsorted/tRealitiveFlightPath.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: this is the destructor of the unnamed class constructed by 0x005288a4, deleting its
 // five paths. The symbol table calls it ~tRealitiveFlightPath, but it treats +0 to +0x10 as

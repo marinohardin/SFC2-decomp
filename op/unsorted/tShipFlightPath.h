@@ -1,0 +1,69 @@
+//	tShipFlightPath.h: tShipFlightPath and the element of its array.
+
+#ifndef tShipFlightPath_h
+#define tShipFlightPath_h 1
+
+// HYPOTHESIS: the type of the 24 elements of 0x58 bytes at +0x38 of tShipFlightPath, copied one by
+// one through 0x00526d57, taken to be its assignment; no class name is known for it. Member types
+// follow the widths of the copies, the double from its x87 load and store, and the float at +0x14
+// from its use in 0x005263a3. The other floats follow the x87 stores in 0x00527908 and 0x00527972.
+class fn_00526d57_Element
+{
+public:
+	// HYPOTHESIS: 0x00527908 returns this, so it is probably the constructor; a declared
+	// constructor changes 0x00526cdc, so it is claimed as a member.
+	fn_00526d57_Element* fn_00527908();
+	fn_00526d57_Element& operator=(const fn_00526d57_Element& other);
+	float field_0;
+	float field_4;
+	float field_8;
+	short field_c;
+	float field_10;
+	float field_14;
+	short field_18;
+	short field_1a;
+	long field_1c;
+	long field_20;
+	long field_24;
+	long field_28;
+	short field_2c;
+	double field_30;
+	float field_38;
+	float field_3c;
+	float field_40;
+	float field_44;
+	float field_48;
+	float field_4c;
+	float field_50;
+};
+
+// HYPOTHESIS: the member types and names; the virtual's name and signature are unknown. The
+// original stores the vtable after the copies, as a compiler-generated copy constructor does, so
+// this constructor was probably not written out.
+class tShipFlightPath
+{
+public:
+	// HYPOTHESIS: 0x00527aa4, which tRealitiveFlightPath's constructor calls first, with a float;
+	// that class's own members start where this class ends.
+	tShipFlightPath(float a);
+	// HYPOTHESIS: 0x00527a43, which 0x00526214 calls first with the three dwords at +0x10 of a path
+	// and a float.
+	tShipFlightPath(long a, long b, long c, float d);
+	// HYPOTHESIS: 0x00527ba5; the element is found by index, and both results are optional.
+	void fn_00527ba5(char index, float* start, float* end);
+	tShipFlightPath(const tShipFlightPath& other);
+	virtual void vfunction1();
+	float field_8;
+	float field_c;
+	long field_10;
+	long field_14;
+	long field_18;
+	double field_20;
+	long field_28;
+	long field_2c;
+	short field_30;
+	long field_34;
+	fn_00526d57_Element field_38[24];
+};
+
+#endif	// tShipFlightPath_h

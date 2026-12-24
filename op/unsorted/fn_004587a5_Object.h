@@ -4,6 +4,8 @@
 #ifndef fn_004587a5_Object_h
 #define fn_004587a5_Object_h 1
 
+struct fn_0045c2be_arg;
+
 // HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
 // its members are guesses, and the ones not written here are padding.
 class fn_004587a5_Object
@@ -32,6 +34,9 @@ public:
 	void fn_0045a51a();
 	void fn_0045a837( const char *aMap, const char *aScript, int a );
 	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );
+	// HYPOTHESIS: 0x0052ec40 calls both on g_0090bf18, the second once for each ship of the mission.
+	void fn_0045a51a();
+	void fn_0045c2be( fn_0045c2be_arg *aShip );
 	char m00;
 	char m01;
 	long m04;

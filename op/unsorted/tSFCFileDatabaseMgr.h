@@ -74,6 +74,9 @@ public:
 	// parameter types are inferred from the call in Save (0x0057679e), after fn_00576ad6 above.
 	void fn_00576c0e(tCampaignInfo* campaignInfo, const std::string& path);
 
+	// HYPOTHESIS: the entry of the campaign list at an index; name not known.
+	tCampaignInfo& fn_00576daa(int32u dbInfoIndex);
+
 	// HYPOTHESIS: the destructor (0x0057658f) destroys a tCampaignInfo (0x168 bytes) here.
 	tCampaignInfo m_0x64;
 	// HYPOTHESIS: the list SetPath empties holds tCampaignInfo (0x168 bytes; the vector's

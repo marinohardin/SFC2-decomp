@@ -1,4 +1,4 @@
-//	fn_00426e9b_Class.h: the class of 0x00426e9b (fn_00426000.cpp defines it).
+//	fn_00426e9b_Class.h: the owner of the twenty team objects.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_00426e9b_Class_h

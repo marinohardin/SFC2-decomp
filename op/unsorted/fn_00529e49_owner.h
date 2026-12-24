@@ -13,7 +13,11 @@ public:
 	~fn_00529e49_owner();	// 0x00529e92
 	void fn_00529e49(void *p);
 
-	char	m_00[0xd4];
+	char	m_00[0x4];
+	// HYPOTHESIS: a std::string (0x0052e41e assigns a file name to it); left as bytes, so that
+	// this header does not need <string>.
+	char	m_04[0x10];
+	char	m_14[0xd4 - 0x14];
 	int	m_d4;	// HYPOTHESIS: flags; 0x0048d2b4 tests 0x10
 	char	m_d8[0x130 - 0xd8];
 };

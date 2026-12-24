@@ -7,6 +7,9 @@
 
 #include "unsorted/tMapRelayS.h"
 
+class tClientCharacter;
+namespace nSwitch { class tUniqueName; }
+
 // Name from the exe's RTTI (.?AVtCharacterRelayS@@).
 // Base tRelay from the RTTI hierarchy; the slots are its vtable at 0x007b37b8.
 class tCharacterRelayS : public tRelay
@@ -31,6 +34,15 @@ public:
 	void fn_0059adae( nSwitch::tAsyncProcedure** result );
 	void fn_0059ae18( nSwitch::tAsyncProcedure** result );
 	void fn_0059ae82( nSwitch::tAsyncProcedure** result );
+	// Sends message 5, which fn_slot4 binds to the factory of tLogOnCharacter, to this relay's
+	// own address. HYPOTHESIS: the parameters are two strings of the request (0x0055596a).
+	void fn_0059b2a7( const std::string& param_1, const std::string& param_2 );
+	// Sends message 6, a tCharacterRequest with only its first string set, to this relay's own
+	// address.
+	void fn_0059b389( const std::string& param_1 );
+	// Sends message 2, a tCharacterResponse with the character and the result, to the handler
+	// of that name. HYPOTHESIS: the parameters' meanings, from the calls they are passed to.
+	void fn_0059b49e( const nSwitch::tUniqueName& name, const tClientCharacter& character, int32 result );
 
 protected:
 	// +0xd0: the destructor deletes it through slot 0 under the optex.

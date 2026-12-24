@@ -5,26 +5,41 @@
 
 #include <vector>
 #include "Common/DataStore/Streamable.h"
-#include "unsorted/tSpecEntry.h"
-#include "unsorted/tFighterSpecEntry.h"
-#include "unsorted/tMetaSpecLoader.h"
+#include "unsorted/fn_0058b434_owner.h"
 
-// The two vector destructors are claimed in unsorted/fn_00588205.cpp.
-template<> std::vector< tSpecEntry >::~vector();
-template<> std::vector< tFighterSpecEntry >::~vector();
-
-// HYPOTHESIS: a 0x30-byte streamable member with nothing of its own to destroy; its class is not
-// known.
-class fn_0058b434_member : public nDataStore::tStreamable
+// HYPOTHESIS: the class of 0x0058b394 is not known. It takes six words and stores five.
+class fn_0058b394_owner
 {
 public:
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
+	void fn_0058b394( long param_1, long param_2, long param_3, long param_4, long param_5, long param_6 );
 
-	char pad0c[0x30 - 0x0c];
+	char	pad00[0x0c];
+	long	field_0c;
+	long	field_10;
+	long	field_14;
+	long	field_18;
+	long	field_1c;
+	long	field_20;
 };
 
-#include "unsorted/tCurrentTime.h"
+// FUNCTION: STARFLEETOP 0x0058b394
+void fn_0058b394_owner::fn_0058b394( long param_1, long param_2, long param_3, long param_4, long param_5, long param_6 )
+{
+	field_0c = param_1;
+	field_10 = param_2;
+	field_14 = param_3;
+	field_18 = param_4;
+	field_20 = param_5;
+}
+
+// FUNCTION: STARFLEETOP 0x0058b3b9
+fn_0058b434_owner::fn_0058b434_owner()
+{
+	field_274 = '\n';
+	field_275 = '\t';
+	field_276 = '0';
+	field_50.fn_0058ac34();
+}
 
 #include "unsorted/fn_0058b4b8_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
@@ -36,18 +51,6 @@ public:
 
 
 
-
-// HYPOTHESIS: the class is not known; only what its destructor destroys is declared.
-class fn_0058b434_owner
-{
-public:
-	~fn_0058b434_owner();
-
-	std::vector< tSpecEntry >			field_00;
-	std::vector< tFighterSpecEntry >	field_10;
-	fn_0058b434_member					field_20;
-	tMetaSpecLoader::tMetaSpecSettings	field_50;
-};
 
 // FUNCTION: STARFLEETOP 0x0058b434
 fn_0058b434_owner::~fn_0058b434_owner()
@@ -65,4 +68,33 @@ void fn_0058b4b8_owner::fn_0058b484( tCurrentTime value )
 tCurrentTime fn_0058b4b8_owner::fn_0058b4b8()
 {
 	return m_20;
+}
+
+// FUNCTION: STARFLEETOP 0x0058b4d3
+void fn_0058b434_owner::fn_0058b4d3( std::string& text )
+{
+	text.reserve( text.capacity() * 2 );
+
+	std::string::iterator i = text.begin();
+	bool repeated = false;
+
+	while( i != text.end() )
+	{
+		if( *i == field_275 )
+		{
+			if( repeated )
+			{
+				text.insert( i, field_276 );
+				i++;
+				if( i == text.end() )
+					break;
+			}
+			else
+				repeated = true;
+		}
+		else
+			repeated = false;
+
+		i++;
+	}
 }

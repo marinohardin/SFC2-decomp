@@ -103,3 +103,16 @@ int * fn_00576da6_owner::fn_00576da6()
 {
 	return &m_64;
 }
+
+// FUNCTION: STARFLEETOP 0x00576daa
+tCampaignInfo& tSFCFileDatabaseMgr::fn_00576daa( int32u dbInfoIndex )
+{
+	if( !( dbInfoIndex < m_0x1cc.size() ) )
+	{
+		nException::tValidationFailed failed(
+			"dbInfoIndex < fCampaignList.size()",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\MetaDatabase\\SFCFileDatabaseMgr.cpp", 281 );
+		failed.ReportException();
+	}
+	return m_0x1cc[ dbInfoIndex ];
+}

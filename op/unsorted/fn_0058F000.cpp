@@ -94,6 +94,81 @@ inline tOptex::~tOptex() throw()
 
 
 
+#include "unsorted/fn_004859f4_tree.h"
+#include "unsorted/fn_0055dd78_erase.h"
+
+// MATCH-ONLY: the erase below increments its iterator through the folded _Inc at 0x00485d0b.
+struct fn_0058f103_iterator : public fn_0058ef73_tree::iterator
+{
+	fn_0058f103_iterator operator++(int)
+		{fn_0058f103_iterator tmp = *this; ((fn_00485d0b_tree::iterator*)this)->_Inc(); return tmp; }
+};
+
+// MATCH-ONLY: the rotations are named on the stand-in tree of unsorted/fn_004859f4_tree.h.
+#define fn_00556fd0 ((fn_004859f4_tree*)this)->fn_00556fd0
+#define fn_00558526 ((fn_004859f4_tree*)this)->fn_00558526
+
+// The library's single-element erase of the same tree, written as 0x0055dd78.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058f103
+template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _P )
+{
+	FN_0055DD78_ERASE_BODY( fn_004859f4_node, ((fn_0058f103_iterator&)_P), _Mynode(),
+		((fn_004859f4_node*)_Head), ((fn_004859f4_node*)_Nil), _Size, 0x28,
+		( (fn_0058efc2_value*)( (char*)y + 0xc ) )->~fn_0058efc2_value() )
+}
+
+#undef fn_00556fd0
+#undef fn_00558526
+
+#include <vector>
+
+// HYPOTHESIS: the element of the vector whose push_back is 0x0058efb1; one word, by the stride.
+struct fn_0058f3a6_element
+{
+	int field_00;
+};
+
+// The library's vector::insert( iterator, size_type, const T& ), as 0x005af7d1.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058f3a6
+template<> void std::vector<fn_0058f3a6_element>::insert( iterator _P, size_type _M, const fn_0058f3a6_element& _X )
+{
+	if (_End - _Last < _M)
+	{
+		size_type _N = size() + (_M < size() ? size() : _M);
+		iterator _S = allocator.allocate(_N, (void *)0);
+		iterator _Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if (_Last - _P < _M)
+	{
+		_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		fill(_P, _Last, _X);
+		_Last += _M;
+	}
+	else if (0 < _M)
+	{
+		_Ucopy(_Last - _M, _Last, _Last);
+		copy_backward(_P, _Last - _M, _Last);
+		fill(_P, _P + _M, _X);
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the insert above out of line.
+void fn_0058f3a6_use( std::vector<fn_0058f3a6_element> * elements, const fn_0058f3a6_element& value )
+{
+	elements->insert( elements->end(), 1, value );
+}
+
 // MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
 struct fn_0058ef73_open : public fn_0058ef73_tree
 {
@@ -107,32 +182,32 @@ void fn_0058ef73_open::fn_0058f36e_use()
 
 // The node insert (0x0058f576) is in unsorted/fn_0058f576_insert.h; empty lines keep the line numbers.
 
+#include "unsorted/tShipYard.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// The SDK's copy constructor of the wrapper: a new object, assigned under both locks.
+// HYPOTHESIS: the object is a tShipYard, by the constructor called; the wrapper's Delete
+// (0x005ff84a) is claimed for tObject_005391b0.
+// MATCH-ONLY: the exe folds Lock (0x0042c709) and operator* (0x00604259); the casts name each by
+// its one symbol.
+// FUNCTION: STARFLEETOP 0x0058f6ba
+template<> tSingleAccessWrapper<tObject_005391b0>::tSingleAccessWrapper( const tSingleAccessWrapper<tObject_005391b0>& copy )
+	: fpPointer( NULL )
+{
+	if( copy.IsValid() )
+	{
+		SetPointer( (tObject_005391b0*)new tShipYard );
+		(tShipYard&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)*this ).Lock() =
+			(tShipYard&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)copy ).Lock();
+	}
+}
 
 
 
@@ -232,6 +307,21 @@ tAccessPointer_0058f7c6::~tAccessPointer_0058f7c6()
 void fn_0058f7f1( std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > *p, const std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > &v )
 {
 	new ( (void *)p ) std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >( v );
+}
+
+// The SDK's tSingleAccessWrapper::IsValid, one folded copy for every instantiation.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058f829
+template<> bool tSingleAccessWrapper<tObject_005391b0>::IsValid() const
+{
+	bool valid = false;
+
+	fPointerOptex.Enter();
+	if( fpPointer )
+		valid = true;
+	fPointerOptex.Leave();
+
+	return valid;
 }
 
 // HYPOTHESIS: one more such copy, by the same body; the instantiation is not identified.

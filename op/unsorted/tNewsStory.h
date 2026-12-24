@@ -67,6 +67,9 @@ public:
 	void fn_0054715e( long field0C, long field10 );
 	// HYPOTHESIS: sets the story's time from the clock and the performance counter.
 	void fn_0054710c();
+	// HYPOTHESIS: a member of this class, since it reads the category (+0x4a) and the urgency (+0x49);
+	// it returns the color the settings give for the pair, as RGB packs it.
+	unsigned long fn_0054716f() const;
 
 	// HYPOTHESIS: the record is 0x80 bytes (0x0056ffe3 steps back one element by 0x80). This
 	// byte and the next two are written as the columns PersistenceLevel, UrgencyLevel and Category.

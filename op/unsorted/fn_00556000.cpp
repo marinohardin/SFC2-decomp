@@ -29,15 +29,15 @@ int tSpecEntry::fn_0055657f()
 	return field_0x38;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00556583_owner
-{
-public:
-	int fn_00556583();
+#include "unsorted/fn_00556583_owner.h"
 
-	char	pad00[0x3c];
-	int	m_3c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00556583
 int fn_00556583_owner::fn_00556583()

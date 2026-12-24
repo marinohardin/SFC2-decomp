@@ -135,15 +135,15 @@ void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
 	m_14 = a3;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db22_elem
-{
-public:
-	void fn_0052e1cd();
-	void fn_0052e176(const fn_0052db22_elem & other);
+#include "unsorted/fn_0052db22_elem.h"
 
-	char	pad00[0x30];
-};
+
+
+
+
+
+
+
 
 class fn_0052db22_owner
 {

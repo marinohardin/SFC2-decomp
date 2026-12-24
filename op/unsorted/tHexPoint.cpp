@@ -3,11 +3,43 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tHexPoint.h"
+#include "unsorted/fn_005b69e9_element.h"
+#include "unsorted/tCurrentTime.h"
+
+// FUNCTION: STARFLEETOP 0x005b693b
+tHexPoint::tHexPoint()
+	: nDataStore::tStreamable(0)
+{
+	m_0c = -1;
+	m_10 = -1;
+}
 
 // FUNCTION: STARFLEETOP 0x005b6973
 tHexPoint::tHexPoint(const tHexPoint &other)
 {
 	*this = other;
+}
+
+// FUNCTION: STARFLEETOP 0x005b69b0
+tHexPoint &tHexPoint::operator=(const tHexPoint &other)
+{
+	if (this != &other) {
+		// MATCH-ONLY: the folded accessor is called under the class the symbol table names.
+		m_0c = reinterpret_cast<tCurrentTime*>( const_cast<tHexPoint*>( &other ) )->fn_0055f269();
+		m_10 = other.fn_005e8f21();
+	}
+	return *this;
+}
+
+// HYPOTHESIS: the word is the address of the tHexPoint to compare with, and the element is
+// itself a tHexPoint (its two numbers at +0x0c and +0x10); the signature is the caller's.
+// FUNCTION: STARFLEETOP 0x005b69e9
+bool fn_005b69e9_element::fn_005b69e9(int value)
+{
+	const tHexPoint *point = (const tHexPoint *)value;
+	if (field_00[3] == ((tCurrentTime *)value)->fn_0055f269() &&field_00[4] == point->fn_005e8f21())
+		return true;
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005b6a12

@@ -131,25 +131,25 @@ void fn_0051d5d9_Holder::fn_0051d5d9()
     }
 }
 
-// HYPOTHESIS: names and types unknown; fn_0045a7c2 returns an object with virtual functions at 0x18 and 0x3c
-struct fn_0045a7c2_Object {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(long a, long b);
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3c(long a, long b);
-};
+// The class is in unsorted/fn_0045a7c2_Object.h; empty lines keep the line numbers.
+#include "unsorted/fn_0045a7c2_Object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object whose first member is the handle passed to the virtual calls
 struct fn_0051d9ba_Object {

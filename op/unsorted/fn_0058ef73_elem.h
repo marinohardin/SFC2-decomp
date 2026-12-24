@@ -13,6 +13,9 @@ public:
 
 typedef std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> > fn_0058ef73_tree;
 
+// The single-element erase (0x0058f103) is in unsorted/fn_0058F000.cpp.
+template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _P );
+
 // HYPOTHESIS: the node's value is destroyed by 0x0058efc2; the class it belongs to is unknown.
 class fn_0058efc2_value
 {

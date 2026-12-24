@@ -5,15 +5,15 @@
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/tSpecEntry.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005915e2_owner
-{
-public:
-	int fn_005915e2();
+#include "unsorted/fn_005915e2_owner.h"
 
-	char	pad00[0x4c];
-	int	m_4c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005915e2
 int fn_005915e2_owner::fn_005915e2()
@@ -21,15 +21,15 @@ int fn_005915e2_owner::fn_005915e2()
 	return m_4c;
 }
 
-// HYPOTHESIS: the owner is unknown; only the float at +0x54 is read.
-class fn_005915e6_owner
-{
-public:
-	float fn_005915e6();
+#include "unsorted/fn_005915e6_owner.h"
 
-	char	pad00[0x54];
-	float	m_54;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005915e6
 float fn_005915e6_owner::fn_005915e6()
@@ -72,15 +72,15 @@ unsigned int tListBox_Base::vfunction46()
 	return field_70;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005915f6_owner
-{
-public:
-	int fn_005915f6();
+#include "unsorted/fn_005915f6_owner.h"
 
-	char	pad00[0x74];
-	int	m_74;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005915f6
 int fn_005915f6_owner::fn_005915f6()
@@ -88,15 +88,15 @@ int fn_005915f6_owner::fn_005915f6()
 	return m_74;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005915fa_owner
-{
-public:
-	int fn_005915fa();
+#include "unsorted/fn_005915fa_owner.h"
 
-	char	pad00[0x78];
-	int	m_78;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005915fa
 int fn_005915fa_owner::fn_005915fa()

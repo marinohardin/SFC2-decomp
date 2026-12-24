@@ -22,7 +22,7 @@ public:
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 
-	void fn_00590400( const void* param_1 );
+	tSpecEntry& fn_00590400( const void* param_1 );	// copies every member, returns this object
 	const std::string& fn_0055d2b3();
 	int fn_00559cb4();	// field_0x30
 	long fn_0054deec();

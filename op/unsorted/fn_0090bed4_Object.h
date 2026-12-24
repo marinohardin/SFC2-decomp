@@ -32,6 +32,8 @@ public:
 	// HYPOTHESIS: virtual, from the call through slot 0 in 0x00458928; it takes the vftable word.
 	virtual ~fn_0090bed4_Object();
 	void fn_00522681();
+	// HYPOTHESIS: 0x0052e3a5 calls it before it frees its script library.
+	void fn_00522d1f();
 	// HYPOTHESIS: forgets an entity; tEntity's destructor (0x0040ffc9) calls it when the
 	// entity's +0x64 is set.
 	void fn_005229b9(class tEntity *pEntity);
@@ -49,6 +51,10 @@ public:
 	void fn_00522bdf(int param_1, tCommandDestination *pDestination);
 	// HYPOTHESIS: takes a float taken from the table of doubles at 0x008552d0.
 	void fn_00522c86(float param_1);
+	// HYPOTHESIS: 0x0052ec40 passes the address of a flag it waits for, and 1.
+	void fn_00522c93(char *param_1, int param_2);
+	// HYPOTHESIS: 0x0052ea12 passes two values of a ship of the mission and two of its type.
+	void fn_00522d5f(int param_1, int param_2, float param_3, int param_4);
 	bool fn_00523027(int param_1, int param_2);
 	bool fn_00523086(int param_1, int param_2);
 	bool fn_005230dd(int param_1, int param_2, int param_3, int param_4);
