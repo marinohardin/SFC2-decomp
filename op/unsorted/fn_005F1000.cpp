@@ -36,3 +36,22 @@ long fn_005f105c_owner::fn_005f107f()
 	m_118.Leave();
 	return result;
 }
+
+// HYPOTHESIS: the owner is unknown; a lock at +0x118 guards the double at +0x110.
+class fn_005f1114_owner
+{
+public:
+	void fn_005f1114( double value );
+
+	char	pad00[0x110];
+	double	m_110;
+	tOptex	m_118;
+};
+
+// FUNCTION: STARFLEETOP 0x005f1114
+void fn_005f1114_owner::fn_005f1114( double value )
+{
+	m_118.Enter();
+	m_110 = value;
+	m_118.Leave();
+}

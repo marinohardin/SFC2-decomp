@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -11,6 +12,13 @@ inline tOptex::tGuard::~tGuard()
 	{
 		fOptex->Leave();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005a2b23
+void tEconomyRelayS::fn_005a2b23( int32 param_1 )
+{
+	tOptex::tGuard guard( &field_b8 );
+	field_d0 = param_1;
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.

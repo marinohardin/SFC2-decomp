@@ -69,6 +69,16 @@ void tCaptureGauge::vfunction1( long param_1 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004ca4ff
+void tCaptureGauge::fn_004ca4ff( float param_1 )
+{
+	if ( param_1 != field_190 )
+	{
+		field_190 = param_1;
+		fn_0045f4c2();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004ca522
 void tCaptureGauge::vfunction8( const tRect *area )
 {

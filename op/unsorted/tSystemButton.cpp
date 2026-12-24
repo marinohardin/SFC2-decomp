@@ -33,3 +33,10 @@ tVariableBtn *fn_004d4fcb()
 {
 	return new tVariableBtn;
 }
+
+// FUNCTION: STARFLEETOP 0x004d503e
+tSystemButton::tSystemButton()
+{
+	field_180 = 0;
+	field_184 = 0;
+}
