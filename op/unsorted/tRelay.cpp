@@ -32,6 +32,15 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// The SDK's scoped lock's destructor, inline as in Common/Database/Database.cpp.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005d3b7c
 tRelay::tRelay() :
 	field_b8( fn_005d4c97()->DefaultThreadObjectUse() ),
@@ -43,4 +52,12 @@ tRelay::tRelay() :
 // FUNCTION: STARFLEETOP 0x005d3bf7
 tRelay::~tRelay()
 {
+}
+
+// HYPOTHESIS: the word at +0xcc is the switch, as the constructor stores fn_00713b20's result.
+// FUNCTION: STARFLEETOP 0x005d3c14
+void tRelay::fn_005d3c14( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	( (nSwitch::tSwitch*)field_cc )->fn_00714000( fMyAddress.Get(), 0, NULL );
 }

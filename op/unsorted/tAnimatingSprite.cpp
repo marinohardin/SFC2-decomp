@@ -7,7 +7,7 @@
 
 #include "unsorted/tAnimatingSprite.h"
 // The class is in unsorted/tAnimatingSprite.h; empty lines keep the line numbers.
-
+#include "unsorted/fn_005e1cfb_owner.h"
 
 
 
@@ -23,4 +23,19 @@ tAnimatingSprite* tAnimatingSprite::scalar_deleting_destructor( unsigned char fl
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x005e1c57
+tAnimatingSprite::~tAnimatingSprite()
+{
+	delete field_30;
+	field_30 = 0;
+}
+
+// HYPOTHESIS: 0x005e1d0d copies the other sprite. The assignment at 0x005e1cfb calls it too, so it
+// is declared on that owner and the sprite is cast to it.
+// FUNCTION: STARFLEETOP 0x005e1ca9
+tAnimatingSprite::tAnimatingSprite( const tAnimatingSprite& other )
+{
+	( (fn_005e1cfb_owner*)this )->fn_005e1d0d( (int)&other );
 }
