@@ -15,6 +15,13 @@
 namespace nDataStore
 {
 
+// FUNCTION: STARFLEETOP 0x0053b216
+inline tBuffer::tBuffer( iBufferSize initSize )
+{
+	// MATCH-ONLY: fBuffer is declared as the folded vector here; the call is the byte vector's.
+	((std::vector< byte >*)&fBuffer)->reserve( initSize );
+}
+
 // FUNCTION: STARFLEETOP 0x0053b281
 inline tBuffer::~tBuffer()
 {
@@ -27,5 +34,11 @@ inline tBuffer::~tBuffer()
 void fn_0053b281_use( nDataStore::tBuffer* buffer )
 {
 	buffer->tBuffer::~tBuffer();
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the constructor above out of line.
+void fn_0053b216_use( unsigned long size )
+{
+	nDataStore::tBuffer buffer( size );
 }
 #pragma inline_depth()
