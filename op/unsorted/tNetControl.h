@@ -120,7 +120,8 @@ public:
 	int fn_004324ab();	// HYPOTHESIS: 0x0060cb1b passes the result as the player number
 	void fn_00431821();
 	bool fn_0043268d();	// HYPOTHESIS: returns a flag (tested in al)
-	void fn_00432f5a();
+	const char *fn_00432f5a();	// HYPOTHESIS: 0x00461c67 builds a tString from the result
+	void fn_00431bf8();	// HYPOTHESIS: 0x00461c67 calls it unless fn_004326a4 returns 3 or 4
 	void fn_00431917();
 	void fn_004319c0();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments
 	void fn_00433d8a();	// 0x00534fc1 calls it with gNetControl in ecx and no arguments

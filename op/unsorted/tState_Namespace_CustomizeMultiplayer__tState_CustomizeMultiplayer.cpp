@@ -4,7 +4,11 @@
 #include <string>
 
 #include "unsorted/tGameState.h"
-#include "unsorted/tState_Skirmish.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/fn_004309ad_Object.h"
+#include "unsorted/fn_0046b6ac_Object.h"
+#include "unsorted/fn_005d97a8_object.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "Tiger/tstring.h"
@@ -13,6 +17,25 @@
 #include "unsorted/tListBox_Select.h"
 #include "unsorted/tObject_0092deb4.h"
 
+// MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
+// of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
+// constructor (0x0043d2ef) for the first two values of 0x00462ee2 and expand it for the others.
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004d319b( long arg1, float arg2 );
+long fn_004d33a8( long arg1, long arg2 );
+void fn_004d3416( long arg1 );
+void fn_004d342e( long arg1 );
+char fn_0046a713();
+char fn_0046a9f3();
+void fn_0046aa58();
 void fn_0060d7c6();
 // HYPOTHESIS: returns the entry after the given one (0 for the first); types from 0x004628c9 only.
 void *fn_0060e061( int param_1, int param_2, void *param_3 );
@@ -24,6 +47,10 @@ extern const char *g_00844664[];
 extern const char *g_00844688[];
 // HYPOTHESIS: a control name, and a table of five control names.
 extern const char *g_00844650[];
+// HYPOTHESIS: the name of the screen the state shows, and a global handed with it to fn_004d31ed
+// (its type is not known).
+extern const char *g_0084464c;
+extern char g_008446a0[];
 extern const char *g_00844700[];
 
 class fn_0045df74_Object;
@@ -43,10 +70,17 @@ public:
 class fn_0045df74_Object
 {
 public:
+	// MATCH-ONLY: the library container's default constructor, inline.
+	explicit fn_0045df74_Object( const std::allocator<int>& al = std::allocator<int>() )
+		: fAllocator( al ), m_04( 0 ), m_08( 0 ), m_0c( 0 ), m_10( 0 ) {}
+	// HYPOTHESIS: destroyed as the containers in tState_Skirmish.h are, which have the same layout.
+	~fn_0045df74_Object() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
 	fn_0045df74_Iterator mBegin() { return fn_0045df74_Iterator( m_0c, this ); }
 	fn_0045df74_Iterator mEnd() { return fn_0045df74_Iterator( m_10 + m_0c, this ); }
 	fn_0045df74_Iterator fn_0045df74( fn_0045df74_Iterator first, fn_0045df74_Iterator last );
-	char	fUnknown_00[0xc];
+	std::allocator<int>	fAllocator;
+	void **	m_04;
+	int		m_08;
 	int		m_0c;
 	int		m_10;
 };
@@ -60,8 +94,8 @@ int fn_0046abc5();
 namespace tState_Namespace_CustomizeMultiplayer
 {
 
-// HYPOTHESIS: the class of the object at 0x114 is not known; only its virtual at slot 69
-// (vtable offset 0x114) is called, so the slots before it are placeholders.
+// HYPOTHESIS: the class of the object at 0x114 is not known; only its virtuals at slots 69 and
+// 70 (vtable offsets 0x114 and 0x118) are called, so the slots before it are placeholders.
 class fn_00462da4_Object
 {
 public:
@@ -135,17 +169,22 @@ public:
 	virtual void v67();
 	virtual void v68();
 	virtual void vfunction70( int param_1 );
+	virtual int vfunction71();
 };
 
 class tState_CustomizeMultiplayer : public tGameState
 {
 public:
+	tState_CustomizeMultiplayer();
 	void fn_004626c8();
+	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	virtual void vfunction15( c_0046aa10_message *msg );
 	void fn_004620cf( int param_1 );
+	void fn_00462150( int param_1 );
 	void fn_004625f8( int param_1 );
 	void fn_00462854( char *param_1, long param_2 );
 	void fn_004628c9();
@@ -166,20 +205,58 @@ public:
 	tListBox_Select *	field_0x110;
 	fn_00462da4_Object *field_0x114;
 	const char *		field_0x118;
-	fn_0046b650_Object	field_0x11c;
-	char				fUnknown_0168[0xc];
+	fn_0046b6ac_Object	field_0x11c;
 	int					field_0x174;
 	int					field_0x178;
-	char				fUnknown_017c[8];
+	char				fUnknown_017c[4];
+	int					field_0x180;
 	int					field_0x184;
-	char				fUnknown_0188[0x4];
+	int					field_0x188;
 	fn_0045df74_Object	field_0x18c;
+	fn_004309ad_Object	field_0x1a0;
+	tMinMaxFloat		field_0x1ac;
 };
 
 // FUNCTION: STARFLEETOP 0x00461c61
 char *tState_CustomizeMultiplayer::vfunction13()
 {
 	return "CustomizeMultiplayer";
+}
+
+// FUNCTION: STARFLEETOP 0x00461c67
+bool tState_CustomizeMultiplayer::vfunction2()
+{
+	if (gNetControl.fn_004326a4() != 3 && gNetControl.fn_004326a4() != 4)
+		gNetControl.fn_00431bf8();
+	fn_004626c8();
+	field_0x118 = g_0084464c;
+	fn_004d31ed( g_0084464c, 1, g_008446a0, 640, 480 );
+	field_0x110 = 0;
+	field_0x114 = 0;
+	tString name( gNetControl.fn_00432f5a() );
+	field_0x0c = name;
+	field_0x180 = 0;
+	field_0x184 = 0;
+	{
+		tString text( "300" );
+		field_0x8c = text;
+	}
+	field_0x188 = 3;
+	fn_004d319b( (long)"DesireGameSpeed", 7.0f );
+	fn_004628c9();
+	if (gNetControl.fn_004326a4() == 3 || gNetControl.fn_004326a4() == 4)
+		fn_004620cf( 2 );
+	fn_004d3564( field_0x118, g_00844650[1], field_0x188 + 1 );
+	if (!field_0x110 || !field_0x110->vfunction45())
+	{
+		fn_004d34c5( 0x10000, true );
+		tString text;
+		fn_004cbd87( "NoMission", 0, text );
+		field_0xcc = text;
+	}
+	fn_004d3774( 0x10007 );
+	fn_004d33a8( 0x10004, gObject_0090b730.fn_0060ca9e() );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00461e57
@@ -198,6 +275,64 @@ bool tState_CustomizeMultiplayer::vfunction4()
 	field_0x110 = 0;
 	field_0x114 = 0;
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00461eea
+void tState_CustomizeMultiplayer::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	while (fn_0046aa10( &msg ))
+	{
+		switch (msg.id)
+		{
+		case 0x10004:
+			// MATCH-ONLY: the claims at 0x004d3416 and 0x004d342e are declared void; their result is
+			// reached through a cast.
+			if (!fn_0046a9f3())
+				field_0x188 = ((long (*)( long ))fn_004d3416)( msg.id );
+			else
+				field_0x188 = ((long (*)( long ))fn_004d342e)( msg.id );
+			gObject_0090b730.fn_0060ca83( field_0x188 );
+			break;
+		case 0x10003:
+			field_0x10c = fn_004d3551( (long)field_0x118, (long)g_00844650[0] ) + 1;
+			break;
+		case 0x202:
+			if (msg.m_04 == (int)field_0x110)
+				fn_00462c0f( field_0x110->vfunction71() );
+			else if (msg.m_04 == (int)field_0x114)
+			{
+				if (field_0x114->vfunction71() == field_0x184)
+				{
+					msg.id = 0x10000;
+					fn_0046aa2b( &msg );
+				}
+				else
+					fn_00462da4( field_0x114->vfunction71() );
+			}
+			break;
+		case 0x10005:
+		case 0x10006:
+			if (gNetControl.fn_00434568())
+			{
+				gNetControl.fn_00431821();
+				fn_0046aa58();
+			}
+			fn_0046a713();
+			return;
+		case 0x10000:
+			fn_00462150( 0x10000 );
+			return;
+		case 0x102:
+			gNetControl.fn_00431821();
+			fn_0046aa58();
+			return;
+		default:
+			tGameState::vfunction18( (int *)&msg );
+			break;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00462064
@@ -308,6 +443,11 @@ void tState_CustomizeMultiplayer::fn_00462da4( int param_1 )
 	field_0x184 = param_1;
 	field_0x114->vfunction70( param_1 );
 	fn_004625f8( field_0x184 );
+}
+
+// FUNCTION: STARFLEETOP 0x00462ee2
+tState_CustomizeMultiplayer::tState_CustomizeMultiplayer()
+{
 }
 
 }	// namespace tState_Namespace_CustomizeMultiplayer
