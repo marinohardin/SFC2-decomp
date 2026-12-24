@@ -56,6 +56,10 @@ public:
 	// (0x004d6937) tests it for 0 and passes it on.
 	tIndividualShipSystem *field_180;
 	int field_184;	// HYPOTHESIS: the type; the constructor clears it
+	// HYPOTHESIS: sits where tControl's slot 37 is overridden; the table does not name it.
+	void fn_004d4ea2( tAsset *asset );
+	// Stores +0x184; on 1, while the state is 0, also sets +0x17c and runs tControl's slot 17.
+	void fn_004d4f20( int arg );
 };
 
 typedef char tSystemButton_size_is_0x188[ sizeof( tSystemButton ) == 0x188 ? 1 : -1 ];

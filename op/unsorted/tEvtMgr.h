@@ -20,6 +20,8 @@ public:
 
 	// HYPOTHESIS: 0x006932f0 is called on the global at 0x00c69828; it posts the event.
 	void fn_006932f0(fn_006932f0_Event *event);
+	// HYPOTHESIS: the argument types; 0x004d3e92 passes it 0 and 1.
+	void fn_00693150(int arg1, int arg2);
 };
 
 extern tEvtMgr g_00c69828;

@@ -1,5 +1,12 @@
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tUIStage.h"
+#include "unsorted/tEvtMgr.h"
+#include "unsorted/tHelpMgr_Base.h"
+#include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
+
+extern tHelpMgr_Base *g_009252b4;
+void fn_00682a40();
+void fn_00683df0();
 
 // The implicit destructor of tMainStage.
 // FUNCTION: STARFLEETOP 0x004d3caf ??1tMainStage@@UAE@XZ
@@ -51,9 +58,53 @@ void* fn_004d3de4()
 	return g_00c690d0;
 }
 
+// FUNCTION: STARFLEETOP 0x004d3dea
+bool tUIStage::fn_004d3dea()
+{
+	if( !g_009252b4->fn_004c4fbb() )
+		return false;
+	fn_004d3ef7( (long)"Dummy" );
+	g_0092e458.mLoadStringFile( "assets/strings/aastrings.txt", false );
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004d3e2f
+void tUIStage::fn_004d3e2f()
+{
+	g_009252b4->fn_004c500b();
+	fn_006749a0( 0 );
+	fn_00673a20();
+	fn_00682a40();
+	fn_00683df0();
+	g_0092e458.mDone();
+	if( field_10 )
+		vfunction35( 0 );
+}
+
 // FUNCTION: STARFLEETOP 0x004d3e75
 void tUIStage::fn_004d3e75()
 {
 	fn_006749a0(0);
 	fn_00673a20();
+}
+
+// FUNCTION: STARFLEETOP 0x004d3e92
+bool tUIStage::fn_004d3e92( c_tListBox_Base_Event *event )
+{
+	if( !g_009252b4->fn_004c50cf( (int *)event ) )
+	{
+		if( fn_00673aa0( event ) )
+		{
+			if( event->field_00 == 4 && g_0084b47c )
+				g_0084b47c->vfunction7( 0x86, -1 );
+		}
+		else
+		{
+			if( event->field_00 != 0xe )
+				return false;
+			if( event->field_04 == 0x65 )
+				g_00c69828.fn_00693150( 0, 1 );
+		}
+	}
+	return true;
 }
