@@ -15,6 +15,7 @@
 class tCloakSystem;
 class tCommunicationsOfficerSystem;
 class tEngineeringOfficerSystem;
+class tHelmOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -268,7 +269,10 @@ public:
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
-	virtual void vfunction78(); virtual void vfunction79();
+	virtual void vfunction78();
+	// HYPOTHESIS: the ship's helm officer system; tArea3Panel::vfunction3 (0x0048a9c1) calls
+	// 0x0043c6d6, a member of that class, on the result (+0x13c).
+	virtual tHelmOfficerSystem *vfunction79();
 	// HYPOTHESIS: the ship's communications officer system or 0; tCommunicationsPanel's constructor
 	// (0x0048ab3a) calls 0x0043b1eb, in that class's range, on the result (+0x140).
 	virtual tCommunicationsOfficerSystem *vfunction80();
