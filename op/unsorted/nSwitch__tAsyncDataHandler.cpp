@@ -8,3 +8,15 @@ nSwitch::tAsyncDataHandler::~tAsyncDataHandler()
 {
 	delete field_b4;
 }
+
+// FUNCTION: STARFLEETOP 0x0071b620
+void nSwitch::tAsyncDataHandler::fn_0071b620( int32u arg, tCallback<tAsyncProcedure**>* callback )
+{
+	field_b4->fn_slot1( arg, callback );
+}
+
+// FUNCTION: STARFLEETOP 0x0071b640
+void nSwitch::tAsyncDataHandler::fn_slot5( int32u arg1, int32u arg2 )
+{
+	field_b4->fn_slot2( arg1, arg2 );
+}
