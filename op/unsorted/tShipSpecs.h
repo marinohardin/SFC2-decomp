@@ -5,6 +5,8 @@
 #include "unsorted/tListMember.h"
 #include "unsorted/tFighterSpec.h"
 
+class tSFCStream;
+
 // HYPOTHESIS: layout read from the constructor at 0x0040891d (vtable 0x00795930, base vtable
 // 0x0079590c = tListMember); the size is 0x6ac. Member types follow how the constructor
 // initialises each field (a single zero byte for a char array, fldz for a float).
@@ -13,6 +15,8 @@ class tShipSpecs : public tListMember
 	public:
 		tShipSpecs();
 		virtual ~tShipSpecs();
+		// HYPOTHESIS: 0x0045c2be passes a message's stream and 2; the return type is unknown.
+		void fn_00408ff5(tSFCStream *aStream, int a2);
 		long m_0c;
 		long m_10;
 		char m_14[0x20];

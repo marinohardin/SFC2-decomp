@@ -122,29 +122,29 @@ std::string fn_004601db_class::fn_00460216(const std::string &arg)
 void fn_004d31ed(const char *arg, int a, int b, int width, int height);
 extern char *g_0084411c;
 
-// HYPOTHESIS: the owning class is not identified; members are named by offset. The text at
-// +0xbc is a std::string (assigned through std::string::assign at 0x00403b49), and the
-// times at +0xd0 and +0xd8 are doubles.
-class fn_004602b2_class
-{
-public:
-    void fn_004602b2(const std::string &text, int seconds, bool exit);
-    void fn_0046052c();
-    double fn_0046034f();
-    void fn_00460539(const std::string &text, const std::string &name);
-    void fn_00460610();
+#include "unsorted/fn_004602b2_class.h"
 
-    char pad_000[0x2c];
-    fn_004d290d_object m_2c;
-    bool m_90;
-    std::string m_94;
-    char pad_0a4[0xbc - 0xa4];
-    std::string m_bc;
-    char pad_0cc[0xd0 - 0xcc];
-    double m_d0;
-    double m_d8;
-    long m_e0;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004602b2
 void fn_004602b2_class::fn_004602b2(const std::string &text, int seconds, bool exit)

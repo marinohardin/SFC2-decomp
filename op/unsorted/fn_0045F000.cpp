@@ -7,11 +7,23 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tState_CampaignSelector.h"
 #include "unsorted/tSecurityRelayCreator.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0046018d_class.h"
+#include "unsorted/fn_004602b2_class.h"
 
 // HYPOTHESIS: three pairs of a control name and its group, then two value names, as in
 // tState_GameBrowser's tables.
 extern const char *g_008440d0[];
 extern const char *g_008440e8[];
+
+// HYPOTHESIS: pointers to the names of the screen ("CampaignSelector") and of two of its controls
+// ("CAMPAIGN_SELECTOR_JOIN" and "CAMPAIGN_SELECTOR_REFRESH").
+extern char *g_00844118;
+extern char *g_00844128;
+extern char *g_00844130;
+
+void fn_00460175();
+bool __stdcall fn_004d269b( int a, int b, char c );
 
 namespace tState_Namespace_CampaignSelector
 {
@@ -27,6 +39,37 @@ void tState_CampaignSelector::fn_0045f264()
 	fn_004d35ac( new tValueI<tString>, "VersionString" );
 	fn_004d35ac( new tValueI<tString>, g_008440e8[0] );
 	fn_004d35ac( new tValueI<tString>, g_008440e8[1] );
+}
+
+// Takes the waiting messages up to 0x1000f (the "ExitYesNo" control), then closes the question and
+// switches two controls back on. False when that message has not come.
+// The casts name 0x0046052c and 0x0046018d by their claims, which are written on views of this state.
+// FUNCTION: STARFLEETOP 0x0045f400
+bool tState_CampaignSelector::fn_0045f400()
+{
+	c_0046aa10_message msg;
+
+	while ( fn_0046aa10( &msg ) )
+	{
+		if ( msg.id == 0x1000f )
+		{
+			// MATCH-ONLY: 0x00460175 and 0x004d269b ignore the object the original loads into ecx
+			// for them, and are claimed as plain functions.
+			union { void ( *plain )(); void ( tState_CampaignSelector::*member )(); } release;
+			union { bool ( __stdcall *plain )( int, int, char ); bool ( fn_004d2636_object::*member )( int, int, char ); } enable;
+			release.plain = ::fn_00460175;
+			enable.plain = ::fn_004d269b;
+
+			m_a4 = 0;
+			reinterpret_cast<fn_004602b2_class *>( this )->fn_0046052c();
+			( this->*release.member )();
+			reinterpret_cast<fn_0046018d_class *>( this )->fn_0046018d();
+			( m_2c.*enable.member )( (int)g_00844118, (int)g_00844128, true );
+			( m_2c.*enable.member )( (int)g_00844118, (int)g_00844130, true );
+			return true;
+		}
+	}
+	return false;
 }
 
 }

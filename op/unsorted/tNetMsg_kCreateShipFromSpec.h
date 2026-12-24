@@ -22,7 +22,9 @@ struct tNetMsg_kCreateShipFromSpec: public tNetMsg
 	tNetMsg_kCreateShipFromSpec(const tNetMsg_kCreateShipFromSpec &aOther);
 	// HYPOTHESIS: the class's operator=; it returns this and leaves field_0x278 out.
 	tNetMsg_kCreateShipFromSpec &fn_0045993d(const tNetMsg_kCreateShipFromSpec &aOther);
-	// The destructor is the implicit one: its users destroy the tString, then the stream.
+	// Inline and empty: 0x0045c2be has it expanded, where it stores the vftable (an implicit one
+	// does not) and destroys the tString, then the stream.
+	~tNetMsg_kCreateShipFromSpec() {}
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 
 	// HYPOTHESIS: two positions; 0x0045b30b copies the first to the ship and passes the second's

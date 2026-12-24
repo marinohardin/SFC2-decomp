@@ -24,7 +24,7 @@ public:
 	// MATCH-ONLY: 0x004598d4 has an unwind state for its stream member, as an inline destructor
 	// gives. With it in every unit, 0x00449c58, 0x00449f5f and 0x004197fb stop matching.
 #ifdef SFCSTREAM_INLINE_DESTRUCTOR
-	~tSFCStream() {}
+	~tSFCStream() { fn_0040d692(); }
 #endif
 	void fn_0040d67d();
 	void fn_0040d692();

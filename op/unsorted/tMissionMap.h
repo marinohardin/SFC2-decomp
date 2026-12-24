@@ -43,6 +43,11 @@ public:
 	// untouched to 0x0060f2d9, which turns the map square into a point (perhaps the SDK's
 	// mConvertLocation). The first argument is never read; its type is unknown.
 	tPoint3 fn_0060f2d9(tMapPoint aSquare);
+	// HYPOTHESIS: 0x0045c2be calls these three on the map: a square from two numbers, and two
+	// points by an index below 0x14, each with a flag that says whether there is one.
+	tMapPoint fn_0060e904(long a1, long a2);
+	tPoint3 fn_0060f257(long aIndex, bool *aFound);
+	tPoint3 fn_0060f295(long aIndex, bool *aFound);
 	void fn_0060ec0a(int param_1, tMapPoint aSquare);
 	void fn_0060ec84(int param_1, tMapPoint aSquare);
 	void fn_0060ecfe(int param_1, tMapPoint aSquare);

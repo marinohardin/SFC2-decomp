@@ -3,11 +3,23 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: the stream's inline destructor, for the message 0x0045c2be destroys (sfcstreams.h).
+#define SFCSTREAM_INLINE_DESTRUCTOR
 #include <string>
 #include <vector>
+#include <string.h>
 #include "Tiger/tstring.h"
 #include "unsorted/tShip.h"
 #include "unsorted/tNetMsg_kCreateShipFromSpec.h"
+#include "Tiger/tgStrMgr.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00424d28_class.h"
+#include "unsorted/fn_0053434b_object.h"
+#include "unsorted/tMissionMap.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: the class is not known; its destructor destroys the two strings.
 class fn_0045c288_owner
@@ -25,6 +37,101 @@ public:
 fn_0045c288_owner::~fn_0045c288_owner()
 {
 	// The body is empty in the original: the compiler destroys the two members.
+}
+
+extern fn_0040a621_List g_008949a0;
+// HYPOTHESIS: the global string manager.
+extern tStrMgrCore g_008f5118;
+
+// HYPOTHESIS: the class is not known; 0x0045c2be only hands its this on to 0x0045c65f, which
+// takes a number and a position and returns the position to use.
+class fn_0045c2be_owner
+{
+public:
+	void fn_0045c2be(const fn_0053434b_object *aShip);
+	tPoint3 fn_0045c65f(int a1, tPoint3 aPosition);
+};
+
+// Sends the message that creates a ship from its description: where it stands and faces, whose it
+// is, its name and its specs.
+// FUNCTION: STARFLEETOP 0x0045c2be
+void fn_0045c2be_owner::fn_0045c2be(const fn_0053434b_object *aShip)
+{
+	if (!gNetControl.fn_004317c3())
+		return;
+
+	tShipSpecs specs;
+	bool known = g_008949a0.fn_0040a621(aShip->field_00, &specs);
+	if (!known)
+		return;
+
+	tPoint3 position;
+	tPoint3 facing;
+	if (aShip->fn_0053434b() < 0x14)
+	{
+		bool found;
+		position = g_0090b734->fn_0060f295(aShip->fn_0053434b(), &found);
+		facing = g_0090b734->fn_0060f257(aShip->fn_0053434b(), &found);
+		if (!found)
+			facing = position;
+	}
+	else
+	{
+		tMapPoint square;
+		square = g_0090b734->fn_0060e904(aShip->field_10, aShip->field_14);
+		position = g_0090b734->fn_0060f2d9(square);
+		square.x = (short)aShip->field_18;
+		square.y = (short)aShip->field_1c;
+		facing = g_0090b734->fn_0060f2d9(square);
+	}
+
+	tNetMsg_kCreateShipFromSpec msg;
+	msg.field_0x4 = position;
+	msg.field_0x10 = facing;
+	msg.field_0x1c = 0;
+	msg.field_0x40 = 1;
+	msg.field_0x44 = aShip->field_20;
+	msg.field_0x48 = aShip->field_24;
+	msg.field_0x274 = aShip->field_34;
+	msg.field_0x278 = aShip->field_3c;
+	msg.field_0x27c = aShip->field_40;
+
+	bool local = false;
+	if (!aShip->field_38 || gObject_0092deb4->vfunction33() == msg.field_0x44)
+		local = true;
+	msg.field_0x20 = -1;
+
+	tString name;
+	if (aShip->field_38)
+	{
+		name = aShip->field_04;
+		msg.field_0x41 = 1;
+	}
+	else
+	{
+		msg.field_0x41 = 0;
+		if (aShip->field_04)
+			name = aShip->field_04;
+		else
+			name = *reinterpret_cast<fn_00424d28_class&>(g_008f5118).fn_00424d46(specs.m_14);
+	}
+	name.mEndStrAt(0x1f);
+	strncpy(msg.field_0x74, name.mCharStr(0), 0x20);
+	msg.field_0x4c = gObject_0090b730.fn_0060c982(msg.field_0x74);
+	specs.fn_00408ff5(&msg.field_0x24, 2);
+
+	int player;
+	if (local)
+		player = gNetControl.fn_004324ab();
+	else
+	{
+		c_0043127f_node *node = gNetControl.fn_00431523(msg.field_0x44);
+		if (!node)
+			return;
+		player = node->field_68;
+	}
+	msg.field_0x4 = fn_0045c65f(aShip->field_3c, msg.field_0x4);
+	gNetControl.mQueueMsg(&msg, 0xd, player, -1, -1.0);
 }
 
 // HYPOTHESIS: a byte-sized flag; only the read is known.
