@@ -28,14 +28,13 @@ fn_005af139_object::~fn_005af139_object()
 {
 }
 
-// HYPOTHESIS: a 0x14-byte element with a test taking one word (0x005b69e9); not identified.
-class fn_005b69e9_element
-{
-public:
-	bool fn_005b69e9( int value );
+#include "unsorted/fn_005b69e9_element.h"
+// The class is in unsorted/fn_005b69e9_element.h; empty lines keep the line numbers.
 
-	int field_00[5];
-};
+
+
+
+
 
 // HYPOTHESIS: the owner of a vector of those at +0x84; the class is not identified.
 class fn_005af141_object
