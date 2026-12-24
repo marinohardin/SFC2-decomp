@@ -5,6 +5,12 @@
 // The factory at 0x00576475 passes its tSFCFileDatabaseMgr owner to this shared assignment.
 #include "unsorted/tDropListData.h"
 
+// MATCH-ONLY: the member's constructor (out of line at 0x004bcd69) is expanded here.
+inline fn_004bcd69_class::fn_004bcd69_class()
+	: field_0( 1 ), field_4( 0x19 ), field_10( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0060a82b
 tValue<tListData>::tValue()
 	: m18()
