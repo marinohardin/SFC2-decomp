@@ -55,13 +55,13 @@ struct tListNode_004cf9b3
 	char *fpValue;
 };
 
-// HYPOTHESIS: the iterator advanced by 0x00450ce5.
-class tListIterator_004cf9b3
-{
-	public:
-		tListNode_004cf9b3 *fpNode;
-		void fn_00450ce5();
-};
+// The iterator advanced by 0x00450ce5; empty lines keep the line numbers.
+#include "unsorted/tListIterator_004cf9b3.h"
+
+
+
+
+
 
 #include "unsorted/tShipSystemMask.h"
 #include <set>

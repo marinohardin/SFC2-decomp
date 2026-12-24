@@ -1,6 +1,8 @@
+#include <algorithm>
 #include <new>
 #include <vector>
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/tListIterator_004cf9b3.h"
 #include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: tree links and sentinel inferred from the cleanup routine.
@@ -8,6 +10,9 @@ struct fn_004d1fcf_node {
     fn_004d1fcf_node *left;
     fn_004d1fcf_node *parent;
     fn_004d1fcf_node *right;
+    void *value;
+    char color;	// 0 red, 1 black
+    char isnil;
 };
 struct fn_004d1fcf_owner {
     void *m00;
@@ -19,12 +24,28 @@ struct fn_004d1fcf_owner {
 		iterator() {}
 		iterator( fn_004d1fcf_node* p ) : mPtr( p ) {}
 		void fn_00450ce5();
+		iterator operator++( int ) { iterator tmp = *this; ( (tListIterator_004cf9b3*)this )->fn_00450ce5(); return tmp; }
 		bool operator!=( const iterator& o ) const { return mPtr != o.mPtr; }
 		fn_004d1fcf_node* mPtr;
 	};
 	void fn_004d1b97();
 	iterator fn_004d1c60( iterator first, iterator last );
 	iterator fn_004d1d6f( iterator it );
+	// The left and the right rotation; the code is shared with other trees.
+	void fn_00556fd0( fn_004d1fcf_node* x );
+	void fn_00558526( fn_004d1fcf_node* x );
+	static fn_004d1fcf_node* _Min( fn_004d1fcf_node* p )
+	{
+		while( !p->left->isnil )
+			p = p->left;
+		return p;
+	}
+	static fn_004d1fcf_node* _Max( fn_004d1fcf_node* p )
+	{
+		while( !p->right->isnil )
+			p = p->right;
+		return p;
+	}
     bool m0c;
     unsigned int mSize;
 };
@@ -86,6 +107,136 @@ fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1c60( iterator first, iter
 		}
 	}
 	return first;
+}
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x0055820c, for a 4-byte value.
+// FUNCTION: STARFLEETOP 0x004d1d6f
+fn_004d1fcf_owner::iterator fn_004d1fcf_owner::fn_004d1d6f( iterator it )
+{
+	fn_004d1fcf_node* x;
+	fn_004d1fcf_node* y = ( it++ ).mPtr;
+	fn_004d1fcf_node* z = y;
+	if( y->left == m08 )
+		x = y->right;
+	else if( y->right == m08 )
+		x = y->left;
+	else
+		y = _Min( y->right ), x = y->right;
+	if( y != z )
+	{
+		z->left->parent = y;
+		y->left = z->left;
+		if( y == z->right )
+			x->parent = y;
+		else
+		{
+			x->parent = y->parent;
+			y->parent->left = x;
+			y->right = z->right;
+			z->right->parent = y;
+		}
+		if( m04->parent == z )
+			m04->parent = y;
+		else if( z->parent->left == z )
+			z->parent->left = y;
+		else
+			z->parent->right = y;
+		y->parent = z->parent;
+		std::swap( y->color, z->color );
+		y = z;
+	}
+	else
+	{
+		x->parent = y->parent;
+		if( m04->parent == z )
+			m04->parent = x;
+		else if( z->parent->left == z )
+			z->parent->left = x;
+		else
+			z->parent->right = x;
+		if( m04->left != z )
+			;
+		else if( z->right == m08 )
+			m04->left = z->parent;
+		else
+			m04->left = _Min( x );
+		if( m04->right != z )
+			;
+		else if( z->left == m08 )
+			m04->right = z->parent;
+		else
+			m04->right = _Max( x );
+	}
+	if( y->color == 1 )
+	{
+		while( x != m04->parent && x->color == 1 )
+			if( x == x->parent->left )
+			{
+				fn_004d1fcf_node* w = x->parent->right;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00556fd0( x->parent );
+					w = x->parent->right;
+				}
+				if( w->left->color == 1 && w->right->color == 1 )
+				{
+					w->color = 0;
+					x = x->parent;
+				}
+				else
+				{
+					if( w->right->color == 1 )
+					{
+						w->left->color = 1;
+						w->color = 0;
+						fn_00558526( w );
+						w = x->parent->right;
+					}
+					w->color = x->parent->color;
+					x->parent->color = 1;
+					w->right->color = 1;
+					fn_00556fd0( x->parent );
+					break;
+				}
+			}
+			else
+			{
+				fn_004d1fcf_node* w = x->parent->left;
+				if( w->color == 0 )
+				{
+					w->color = 1;
+					x->parent->color = 0;
+					fn_00558526( x->parent );
+					w = x->parent->left;
+				}
+				if( w->right->color == 1 && w->left->color == 1 )
+				{
+					w->color = 0;
+					x = x->parent;
+				}
+				else
+				{
+					if( w->left->color == 1 )
+					{
+						w->right->color = 1;
+						w->color = 0;
+						fn_00556fd0( w );
+						w = x->parent->left;
+					}
+					w->color = x->parent->color;
+					x->parent->color = 1;
+					w->left->color = 1;
+					fn_00558526( x->parent );
+					break;
+				}
+			}
+		x->color = 1;
+	}
+	::operator delete( y );
+	--mSize;
+	return it;
 }
 
 // FUNCTION: STARFLEETOP 0x004d1fcf
