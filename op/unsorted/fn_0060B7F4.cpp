@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <new>
+#include "unsorted/fn_0060b5e6_Object.h"
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0060be49.
 struct fn_0060be49_elem
@@ -50,6 +51,20 @@ fn_0060b887_tree::~fn_0060b887_tree()
 	m_head = 0, m_size = 0;
 	::operator delete(m_nil);
 	m_nil = 0;
+}
+
+// HYPOTHESIS: an unnamed class, the one field_4 points to; only its destructor at 0x0060b661 is used.
+class fn_0060b661_object
+{
+public:
+	~fn_0060b661_object();
+};
+
+// FUNCTION: STARFLEETOP 0x0060b909
+fn_0060b5e6_Object::~fn_0060b5e6_Object()
+{
+	if (field_0)
+		delete reinterpret_cast<fn_0060b661_object*>(field_4);
 }
 
 // HYPOTHESIS: the unique-key tree's _Insert, as 0x005d0fb7 and 0x005fb867, for a 4-byte key; the

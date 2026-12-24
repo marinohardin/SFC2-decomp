@@ -671,6 +671,12 @@ void _Construct( std::pair<const int, std::vector<int> > *_P, const std::pair<co
 }
 }
 
+// The deleting destructors of tCallback<const tChatChannel&> and tCallback<const std::string&>.
+// ~tCallback is expanded in them, so no source line leads to them.
+// FUNCTION: STARFLEETOP 0x005fbb02 ??_G?$tCallback@ABVtChatChannel@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005fbb3b ??_G?$tCallback@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEPAXI@Z
+
 namespace std {
 // MATCH-ONLY: the library's for_each, written out as the explicit specialization that
 // 0x005fb9d1 calls so that its annotation names the one instance; the body is the template's.
