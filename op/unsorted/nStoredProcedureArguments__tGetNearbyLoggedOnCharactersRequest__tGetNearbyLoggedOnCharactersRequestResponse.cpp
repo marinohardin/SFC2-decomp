@@ -3,13 +3,23 @@
 #include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tServCharacter.h"
+#include "unsorted/fn_0054340c_owner.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include <vector>
+
+namespace nDataStore
+{
+	// The body is 0x0053ffd7, in unsorted/fn_0053F000.cpp.
+	template<> tInput& operator>>( tInput& input, std::vector< fn_0054340c_owner >& value );
+}
 
 namespace nStoredProcedureArguments { class tGetNearbyLoggedOnCharactersRequest::tGetNearbyLoggedOnCharactersRequestResponse : public nSwitch::tResponse
 	{
 	public:
 		tGetNearbyLoggedOnCharactersRequestResponse();
 		// The destructor is the implicit one: 0x00554f66 stores no vftable.
+
+		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
 		std::vector< tServCharacter > m_10;
@@ -28,3 +38,12 @@ nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest::tGetNearbyLogged
 
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00554f66 ??1tGetNearbyLoggedOnCharactersRequestResponse@tGetNearbyLoggedOnCharactersRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00554fc4
+void nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest::tGetNearbyLoggedOnCharactersRequestResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	// HYPOTHESIS: fn_0054340c_owner is the placeholder for tServCharacter that 0x0053ffd7 is
+	// claimed with, hence the cast.
+	input >> reinterpret_cast< std::vector< fn_0054340c_owner >& >( m_10 ) >> m_20;
+}
