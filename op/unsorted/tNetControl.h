@@ -206,7 +206,6 @@ public:
 	bool fn_00433e51();	// HYPOTHESIS: returns a flag (0x0047ba63 tests al)
 	int fn_00433f5c( const char *a );	// HYPOTHESIS: argument and return types
 	void fn_00433fdc( int a, const char *b );	// HYPOTHESIS: argument types
-	void fn_00434042();
 	bool fn_00433eb7();	// HYPOTHESIS: returns a flag (0x00473e87 tests al)
 	// HYPOTHESIS: (message, command, destination, time); 0x00413541 passes 0.0 as the time.
 	void mQueueMsg(tNetMsg *aMsg, int aCommand, int aDestination, double aTime);
