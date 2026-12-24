@@ -5,6 +5,9 @@
 
 #include "unsorted/nSwitch__tUniqueNameReplaced.h"
 
+// The destructor is implicit: it stores no vtable pointer, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00722fe0 ??1tUniqueNameReplaced@nSwitch@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00723090
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
