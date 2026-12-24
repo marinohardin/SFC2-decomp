@@ -59,6 +59,47 @@ char *fn_0057a481_object::fn_0057a4a4()
     return &field_1e4;
 }
 
+#include <iostream>
+
+// HYPOTHESIS: std::ostream::operator<<(unsigned long) as the library writes it (the call goes
+// through num_put's vtable +0x10, do_put for unsigned long; an unsigned int would compile to the
+// same bytes), around opfx (0x0041a652); the class stands in for basic_ostream<char>. The analysis
+// splits off the tail after the catch funclet (0x0057a577), so the rebuilt tail scores as extra.
+class fn_0057a4ab_Ostream : public virtual std::ios
+{
+public:
+    typedef std::ostreambuf_iterator<char, std::char_traits<char> > _Iter;
+    typedef std::num_put<char, _Iter> _Nput;
+    class sentry
+    {
+    public:
+        explicit sentry(fn_0057a4ab_Ostream& _O) : _State(_O.fn_0041a652()), _Ostr(_O) {}
+        ~sentry() { _Ostr.osfx(); }
+        operator bool() const { return _State; }
+    private:
+        bool _State;
+        fn_0057a4ab_Ostream& _Ostr;
+    };
+    bool fn_0041a652();
+    void osfx();
+    fn_0057a4ab_Ostream& fn_0057a4ab(unsigned long _X);
+};
+
+// FUNCTION: STARFLEETOP 0x0057a4ab
+fn_0057a4ab_Ostream& fn_0057a4ab_Ostream::fn_0057a4ab(unsigned long _X)
+{
+    iostate _St = goodbit;
+    const sentry _Ok(*this);
+    if (_Ok)
+        {const _Nput& _Fac = std::use_facet(getloc(), (_Nput *)0, true);
+        _TRY_IO_BEGIN
+        if (_Fac.put(_Iter(rdbuf()), *this, fill(), _X).failed())
+            _St |= badbit;
+        _CATCH_IO_END}
+    setstate(_St);
+    return (*this);
+}
+
 // HYPOTHESIS: 0x0057a5be is a list's clear: member +4 is the sentinel node, +8 the count;
 // the node callee and the deallocator are not identified yet.
 struct fn_0057a5be_node {
