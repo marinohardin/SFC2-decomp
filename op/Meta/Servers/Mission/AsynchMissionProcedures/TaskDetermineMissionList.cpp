@@ -58,9 +58,15 @@ extern std::string g_00c38790;
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
 
+// MATCH-ONLY: the wrapped vector by a name of its own: named as the claim of the pointer's destructor
+// (0x0042c75e) names it, VC6 would emit a second, different copy of that destructor here.
+struct fn_0042c75e_value;
+
+struct fn_00582d40_owner { tSingleAccessWrapper< fn_0042c75e_value >::iPtr fn_00582d40(); };
+
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
 // unsorted/fn_0042C000.cpp does.
-template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+template<> inline tAccessPointer<fn_0042c75e_value, tSingleAccessWrapper<fn_0042c75e_value> >::~tAccessPointer()
 {
     reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
@@ -207,7 +213,7 @@ int tTaskDetermineMissionList::fn_0057fea8()
 // FUNCTION: STARFLEETOP 0x0057ff9c
 int tTaskDetermineMissionList::fn_0057ff9c()
 {
-    tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_00582ccb_owner*)field_08 )->fn_00582d40();
+    tSingleAccessWrapper< fn_0042c75e_value >::iPtr campaign = ( (fn_00582d40_owner*)field_08 )->fn_00582d40();
     const tPoint* character = &( (tMetaMapNormalHex*)field_0c )->fn_005e488e();
     int index = -1;
     if( (unsigned int)( (const tObject_00543551*)character )->fn_0054a8c8() >= (unsigned int)( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_c0

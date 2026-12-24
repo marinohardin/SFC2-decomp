@@ -48,9 +48,13 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: the wrapped vector by a name of its own: named as the claim of the pointer's destructor
+// (0x0042c75e) names it, VC6 would emit a second, different copy of that destructor here.
+struct fn_0042c75e_value;
+
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
 // unsorted/fn_0042C000.cpp does.
-template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+template<> inline tAccessPointer<fn_0042c75e_value, tSingleAccessWrapper<fn_0042c75e_value> >::~tAccessPointer()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
@@ -77,7 +81,7 @@ bool fn_0058d7fa_owner::fn_0058e19a( long race, tShip& ship, tMetaSpecLoader::tC
 	fn_0053aa7a_tree::iterator yard = ( (fn_0053aa7a_tree&)m_d4 ).find( race );
 	if( yard != ( (fn_0053aa7a_tree&)m_d4 ).end() )
 	{
-		return ( (tShipYard&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)*( ( (fn_0058efab_owner&)yard ).fn_0058efab() + 4 ) ).Lock() )
+		return ( (tShipYard&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< fn_0042c75e_value >&)*( ( (fn_0058efab_owner&)yard ).fn_0058efab() + 4 ) ).Lock() )
 			.fn_0058fe2b( ship, tMetaSpecLoader::tCreateShipParams( (int)&params ) );
 	}
 
