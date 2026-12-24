@@ -5,9 +5,28 @@
 #define tObject_0096ed60_h 1
 
 #include "Common/BaseTypes.h"
+#include <xstring>	// std::string,without the locale statics <string> brings in
 
 class tString;
 struct tShipSystemsInfo;
+
+// HYPOTHESIS: a ship the mission asks for, 0x48 bytes; 0x0052ea12 copies one into the record below
+// and 0x0045c2be takes it. Only the members 0x0052ea12 reads are placed.
+struct fn_0045c2be_arg
+{
+	const char *	m_00;	// the name of the ship's type
+	int		m_04;
+	int		m_08;
+	int		m_0c;
+	char	m_10[0x20 - 0x10];
+	int		m_20;
+	int		m_24;
+	int		m_28;		// an entity's ID, when m_2c is set
+	char	m_2c;
+	char	m_2d[0x40 - 0x2d];
+	int		m_40;
+	int		m_44;
+};
 
 // HYPOTHESIS: the record 0x0052ccf9 returns; only the members 0x0060c1c7 reads are placed.
 // m_1c is a kind (0, 1 and 2 are handled); m_3c0 is passed to slot 49 of the object at
@@ -24,7 +43,11 @@ public:
 	int		m_108;
 	char	m_10c[0x3c0 - 0x10c];
 	char	m_3c0[4];
-	char	m_3c4[0x14f0 - 0x3c4];
+	char	m_3c4[0x400 - 0x3c4];
+	int		m_400;		// how many entries of m_404 are used
+	fn_0045c2be_arg	m_404[60];	// HYPOTHESIS: 60 is what fits before m_14ec
+	char	m_14e4[0x14ec - 0x14e4];
+	int		m_14ec;		// an index into m_404, or -1
 	int		m_14f0;		// 0x0053080e stores its last argument here
 	char	m_14f4[0x1508 - 0x14f4];
 	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
@@ -60,6 +83,8 @@ public:
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();
+	// HYPOTHESIS: 0x0052ea12 passes a ship of the mission and takes a type name from the string.
+	void fn_0052ca57(fn_0045c2be_arg *aShip, std::string *aName);
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
 	tString &fn_0052cd2f();
 	// HYPOTHESIS: a count and an entry by index; 0x0060c1c7 walks indices count-1 down to 0.

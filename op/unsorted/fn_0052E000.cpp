@@ -171,7 +171,7 @@ extern HANDLE g_00859a9c;	// the search 0x0052e41e keeps open, or INVALID_HANDLE
 extern const float g_007b04f0;
 
 // HYPOTHESIS: the callbacks 0x0052e41e hands to the script; their arguments are not known.
-void fn_0052ea12();
+void __stdcall fn_0052ea12(fn_0052ea12_arg *a1);
 void fn_0052ecf4();
 void fn_005309cd();
 void fn_00531022();
@@ -523,4 +523,118 @@ extern char g_00c2f3a8;
 void fn_0052ea0a()
 {
 	g_00c2f3a8 = 0;
+}
+
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_004587a5_Object.h"
+#include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0045a7c2_Object.h"
+#include "unsorted/fn_0051d5d9_Holder.h"
+#include "unsorted/fn_0096e7c8_Object.h"
+#include "unsorted/tApplication.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tObject_0092deb4.h"
+
+extern fn_0040a621_List g_008949a0;
+extern tEntityMgr g_008e1060;
+extern char g_00c2f2e5;	// set by the object at 0x0090bed4 when 0x0052ec40 may stop waiting
+fn_0045a7c2_Object *fn_0045a7c2();
+void __fastcall fn_00522da1(char *self, int, int param_1, int param_2);
+char __fastcall fn_00522dc6(fn_0090bed4_Object *self, int, int param_1, int param_2, int param_3, float param_4);
+
+// HYPOTHESIS: what a script library hands to 0x0052ea12: the ship, then values for the caller.
+struct fn_0052ea12_arg : public fn_0045c2be_arg
+{
+	int	m_48;
+	int	m_4c;	// a race, as 0x0052e6a0 takes it
+	char	m_50[0x58 - 0x50];
+	int	m_58;	// result: a value of the ship's type, or -1 when the type is not known
+	int	m_5c;	// result: a copy of m_04
+};
+
+// FUNCTION: STARFLEETOP 0x0052ea12
+void __stdcall fn_0052ea12(fn_0052ea12_arg *a1)
+{
+	// MATCH-ONLY: the original calls 0x00522da1 and 0x00522dc6 as members; their units write them as
+	// __fastcall functions with a dummy edx argument, which would load edx here.
+	union {
+		void (__fastcall *function)(char *, int, int, int);
+		void (fn_0090bed4_Object::*member)(int, int);
+	} first;
+	union {
+		char (__fastcall *function)(fn_0090bed4_Object *, int, int, int, int, float);
+		char (fn_0090bed4_Object::*member)(int, int, int, float);
+	} second;
+	first.function = fn_00522da1;
+	second.function = fn_00522dc6;
+
+	if (g_p008cc580->vfunction5("Debug", "PreloadShips", 1))
+		fn_0052e6a0(a1->m_4c);
+	std::string found("");
+	const char *name = 0;
+	if (a1->m_2c) {
+		tObject_00423831_entity *entity = g_008e1060.fn_0042496f(a1->m_28);
+		if (entity)
+			name = (char *)entity + 0x87d;	// HYPOTHESIS: the name of the entity's ship type
+	} else if (a1->m_08 == -1) {
+		name = a1->m_00;
+	} else {
+		gObject_0096ed60.fn_0052ca57(a1, &found);
+		name = found.c_str();
+	}
+	tShipSpecs specs;
+	if (!g_008949a0.fn_0040a621(name, &specs)) {
+		a1->m_58 = -1;
+		return;
+	}
+	a1->m_0c = specs.m_5dc;
+	a1->m_08 = specs.m_34;
+	a1->m_58 = specs.m_34;
+	a1->m_5c = a1->m_04;
+	g_p0090bed4->fn_00522d5f(a1->m_24, a1->m_20, specs.m_5dc, specs.m_34);
+	if (a1->m_58 >= 3)
+		(g_p0090bed4->*first.member)(a1->m_24, a1->m_20);
+	bool mine = false;
+	for (int i = 0; i < 20; i++) {
+		if (gObject_0096ed60.fn_0052dab9(i, a1->m_20) == 6
+			&& (g_p0090bed4->*second.member)(i, a1->m_20, a1->m_24, a1->m_0c)
+			&& gObject_0092deb4->vfunction33() == i)
+			mine = true;
+	}
+	if (!a1->m_2c) {
+		C_0052ccf9 *record = gObject_0096ed60.fn_0052ccf9();
+		int index = record->m_400;
+		record->m_404[index] = *a1;
+		record->m_404[index].m_08 = a1->m_58;
+		record->m_404[index].m_00 = a1->m_00 ? a1->m_00 : specs.m_14;
+		record->m_404[index].m_40 = a1->m_40;
+		if (mine && record->m_14ec == -1)
+			record->m_14ec = index;
+		if (g_00c2f2e4)
+			g_0090bf18.fn_0045c2be(&record->m_404[index]);
+		else
+			record->m_400++;
+	}
+}
+
+// HYPOTHESIS: hands the ships of the mission's record to the object at 0x0090bf18, and those added
+// while it waits for the flag at 0x00c2f2e5.
+// FUNCTION: STARFLEETOP 0x0052ec40
+void __stdcall fn_0052ec40(C_0052ccf9 *aRecord)
+{
+	((fn_00426e9b_Class *)gObject_0090be60)->fn_00426ed2();
+	if (!gObject_0092deb4->vfunction57())
+		g_0090bf18.fn_0045a51a();
+	int i = 0;
+	g_p0090bed4->fn_00522c93(&g_00c2f2e5, 1);
+	while (i < aRecord->m_400 || !g_00c2f2e5) {
+		if (i < aRecord->m_400)
+			g_0090bf18.fn_0045c2be(&aRecord->m_404[i++]);
+		if (!g_00c2f2e5) {
+			fn_0045a7c2()->v44();
+			((fn_0051d5d9_Holder *)&g_0096e7c8)->fn_0051d7cf();
+		}
+	}
+	g_00c2f2e4 = 1;
 }

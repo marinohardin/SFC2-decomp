@@ -5,6 +5,36 @@
 
 #include "unsorted/fn_0053bc45_owner.h"
 
+#include <iostream>
+#include "unsorted/fn_0053baaf.h"
+#include "unsorted/fn_00402b73_Src.h"
+
+// std::ostream::operator<<(float), out of line, as the library header writes it.
+// MATCH-ONLY: getloc is called by the name 0x00402b73 is claimed under, on the stream's virtual base
+// (found through its vbtable: a cast to the base would test the pointer for null).
+// HYPOTHESIS: short of exact in the tail only: the analysis ends the function at the jump over its catch
+// funclet, so the rebuilt setstate and sentry destructor score as extra.
+// FUNCTION: STARFLEETOP 0x0053baaf
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<(float _X)
+{
+	iostate _St = goodbit;
+	const sentry _Ok(*this);
+	if (_Ok)
+		{const _Nput& _Fac = std::use_facet(((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true);
+		_TRY_IO_BEGIN
+		if (_Fac.put(_Iter(rdbuf()), *this, fill(), (double)_X).failed())
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate(_St);
+	return (*this);
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the operator above out of line.
+void fn_0053baaf_use( std::ostream& stream, float value )
+{
+	stream << value;
+}
+
 
 
 

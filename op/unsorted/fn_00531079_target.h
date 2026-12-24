@@ -4,9 +4,11 @@
 #ifndef fn_00531079_target_h
 #define fn_00531079_target_h 1
 
+struct fn_0052ea12_arg;
+
 // HYPOTHESIS: the interface a script library's "ScriptEntry" returns, known only by the slots
 // 0x0052e41e and the wrappers at 0x00531079 call. Slots 13 to 17 take the callbacks 0x0052e41e
-// hands over; only the arguments of slot 15's (0x0053080e) are known.
+// hands over; only the arguments of slot 14's (0x0052ea12) and slot 15's (0x0053080e) are known.
 class fn_00531079_target
 {
 public:
@@ -24,7 +26,7 @@ public:
 	virtual bool v11(float);
 	virtual void v12(int, int);
 	virtual void v13(void (*)());
-	virtual void v14(void (*)());
+	virtual void v14(void (__stdcall *)(fn_0052ea12_arg *));
 	virtual void v15(void (__stdcall *)(int, const char *, int, int));
 	virtual void v16(void (*)());
 	virtual void v17(void (*)());
