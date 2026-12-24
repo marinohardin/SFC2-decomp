@@ -105,6 +105,15 @@ public:
 	int	m_120;
 };
 
+#include "unsorted/fn_005c9767_owner.h"
+
+// FUNCTION: STARFLEETOP 0x005c946c
+tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > > fn_005c9767_owner::fn_005c946c()
+{
+	tOptex::tGuard guard( &m_14c );
+	return ( (tSingleAccessWrapper< std::vector< int > > &)m_134 ).Lock();
+}
+
 // FUNCTION: STARFLEETOP 0x005c94c0
 int * fn_005c94c0_owner::fn_005c94c0()
 {
@@ -228,18 +237,17 @@ void fn_005c954a_owner::fn_005c954a()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; a vector of chat channels behind a single-access wrapper at +0x134, guarded by the optex at +0x14c, takes one more value.
-class fn_005c9767_owner
-{
-public:
-	void fn_005c95e7(const char * a1);
-	void fn_005c9701(const std::string & a1, const std::string & a2);
-	void fn_005c9767(const tChatChannel & a1);
 
-	char	pad00[0x134];
-	tSingleAccessWrapper< std::vector< tChatChannel > >	m_134;
-	tOptex	m_14c;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a string-like class (a std::string inside) with an out-of-line constructor; two of its members take a string and return one.
 class fn_005c95e7_str : public std::string

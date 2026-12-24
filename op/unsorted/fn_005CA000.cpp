@@ -11,6 +11,10 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/tChatChannel.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "Common/Log/LogStream.h"
+#include "unsorted/fn_005c9767_owner.h"
+#include "unsorted/fn_0052aad3_Iterator.h"
+#include "unsorted/nChat__tChannelSeed.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -35,6 +39,51 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave)
+		fOptex->Leave();
+}
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005C9000.cpp; the throw() keeps no unwind state
+// for the guard's release.
+inline void tOptex::Leave() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections)
+			::LeaveCriticalSection(&fpSharedInfo->fCriticalSection);
+		else if (--fpSharedInfo->fRecurseCount > 0)
+			::InterlockedDecrement(&fpSharedInfo->fLockCount);
+		else {
+			fpSharedInfo->fThreadId = 0;
+			if (::InterlockedDecrement(&fpSharedInfo->fLockCount) > 0)
+				::SetEvent(fEvent);
+		}
+	}
+}
+
+int fn_006c2840(int a1);
+void fn_005ca57f(void* chat, int success, const char* channel, void* param);
+// HYPOTHESIS: a C library call that enters a chat channel; parameter types are inferred from the pushes.
+extern "C" void fn_006c2890(int a1, const char* channel, int a3, void* a4,
+	void (*callback)(void*, int, const char*, void*), void* param, int a7);
+
+// FUNCTION: STARFLEETOP 0x005ca06f
+void fn_005c9767_owner::fn_005ca06f(int a1, nChat::tChannelSeed & seed)
+{
+	tOptex::tGuard guard(&m_14c);
+	fn_006c2890(a1, seed.fn_005c8ab2().c_str(), 0, &m_4c, fn_005ca57f, this, 1);
+}
+
+// FUNCTION: STARFLEETOP 0x005ca22f
+void fn_005c9767_owner::fn_005ca22f(int a1)
+{
+	tOptex::tGuard guard(&m_14c);
+	fn_0052aad3_Iterator it;
+	for (it.ptr = m_c->left; it.ptr != m_c; it.fn_0052aad3())
+		fn_006c2840(*(int*)((char*)it.ptr + 0xc));
+}
+
 // HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments.
 class fn_005ca342_owner
 {
@@ -46,6 +95,17 @@ public:
 void fn_005ca563(int a1, int a2, int a3, int a4, int a5, fn_005ca342_owner* object)
 {
 	object->fn_005ca342(a1, a2, a3, a4, a5);
+}
+
+// FUNCTION: STARFLEETOP 0x005ca57f
+void fn_005ca57f(void* chat, int success, const char* channel, void* param)
+{
+	if (success) {
+		nLog::info << "Created chat channel: " << channel << nLog::report;
+		((fn_005c9767_owner*)param)->fn_005c95e7(channel);
+	} else {
+		nLog::error << "FAILED to create chat channel: " << channel << nLog::report;
+	}
 }
 
 // HYPOTHESIS: a std::map from an id to a vector of pointers, and this is its operator[],
