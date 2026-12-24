@@ -27,6 +27,12 @@ public:
 	// tNetMsg::~tNetMsg, from the message's vtable; the ten bytes it writes are m_2a54.
 	int fn_00534fc1( const char *aName, bool aRefresh, int aKind );
 
+	// HYPOTHESIS: two members 0x00480abf calls on the object at 0x00c2f468 with a ship's name, its
+	// place in the list and its ID; the second takes one more value first. The types of the two
+	// zeroes and the return types are not known.
+	void fn_0053533e( const char *aName, int aIndex, int a3, int a4, unsigned long aID );
+	void fn_0053535f( int a1, const char *aName, int aIndex, int a4, int a5, unsigned long aID );
+
 	fn_0052b2d1_Member m_4;
 	fn_0052b2d1_Member m_152c;
 	// HYPOTHESIS: the size is the extent of the stores in fn_004309ad.
