@@ -40,6 +40,23 @@ void fn_emit_tCookie()
 }
 #pragma inline_depth()
 
+// HYPOTHESIS: the original's is probably the compiler's own for the pair, which destroys the
+// iterator parent's list; it is specialised here, the one unit that holds it.
+// FUNCTION: STARFLEETOP 0x00621e90
+tCountMap<tVolIterator,tVolIterParent,std::less<tVolIterator> >::tMapPair::~tMapPair()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00622090
+tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::tMapPair::~tMapPair()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00622280
+tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::tMapPair::~tMapPair()
+{
+}
+
 // The session at +0x3c is left invalid, and the copy starts with no open file.
 // FUNCTION: STARFLEETOP 0x00622c40
 twPath::twPath( const twPath &other )
