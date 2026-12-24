@@ -112,6 +112,21 @@ void tSFCStatic::vfunction24( const tString &s )
 	fn_0045f4c2();
 }
 
+// FUNCTION: STARFLEETOP 0x004cc40c
+void tSFCStatic::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		vfunction24( vfunction43() );
+		break;
+	case 2:
+		vfunction24( tString( "" ) );
+		break;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004cc48a
 void tSFCStatic::vfunction37( tAsset *asset )
 {

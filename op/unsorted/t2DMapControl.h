@@ -25,10 +25,12 @@ public:
 	virtual ~t2DMapControl();
 	virtual void vfunction8( const tRect *area );
 	virtual bool vfunction31( c_tListBox_Base_Event *event );
+	// 0x004ce80a: the override of tControl's slot 37.
+	virtual void vfunction37( tAsset *asset );
 	virtual void vfunction42();
 	virtual void vfunction43( tPoint pt );
 
-	int field_110;
+	short field_110;	// HYPOTHESIS: the asset's +0x118, as tValueBtn keeps at +0x140
 	// 0x004c1919 destroys it: a tSpriteCntl.
 	tSpriteCntl field_114;
 	unsigned int field_14c;	// t2DMapPanel's constructor reads it as an unsigned count

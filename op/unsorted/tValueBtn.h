@@ -22,6 +22,8 @@ class tButton : public tControl
 public:
 	tButton();	// 0x004c1806
 	virtual ~tButton();	// 0x004c1847
+	// HYPOTHESIS: 0x00686220, tButton's slot 37; t2DMapControl's override (0x004ce80a) calls it.
+	void fn_00686220( tAsset *asset );
 
 	tString field_e4;
 	int field_10c;	// HYPOTHESIS: the constructor clears it; its type is not known
