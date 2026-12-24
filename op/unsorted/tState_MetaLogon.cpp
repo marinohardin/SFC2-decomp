@@ -1,6 +1,7 @@
 #include "unsorted/tState_MetaLogon.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_005d5643_object.h"
 #include <sstream>
 
 // HYPOTHESIS: the original also calls 0x0045e574 (the constructor of the 0x64-byte object at
@@ -90,6 +91,43 @@ void tState_MetaLogon::fn_0046d480()
 			break;
 		}
 	}
+}
+
+// HYPOTHESIS: a table of control names (every other word, up to 0x0084722c) and the names of the
+// values, all unbound when the state ends.
+extern const char *g_008471f4[];
+extern char *g_00847240;
+extern char *g_00847244;
+extern char *g_00847248;
+
+// HYPOTHESIS: the vector at +0x190 holds the names of the screens to leave, read as the
+// library's vector of pointers, whose erase is 0x00603dee.
+inline std::vector< void * > &fn_0046d9cf_names( fn_005717f7_vector &v )
+{
+	return *(std::vector< void * > *)&v;
+}
+
+// FUNCTION: STARFLEETOP 0x0046d9cf
+bool tState_MetaLogon::vfunction4()
+{
+	fn_005d5643()->fn_005d586b();
+	if (field_24)
+		fn_0046d3c8();
+	field_28 = tString();
+	for (const char **p = g_008471f4; (int)p < (int)&g_008471f4[14]; p += 2)
+		fn_004d35fa( *p );
+	fn_004d32c4( vfunction13() );
+	while (fn_0046d9cf_names( field_190 ).size())
+	{
+		fn_004d32c4( (const char *)fn_0046d9cf_names( field_190 ).back() );
+		fn_0046d9cf_names( field_190 ).pop_back();
+	}
+	fn_004d35bf( g_00847240, false );
+	fn_004d35bf( g_00847244, false );
+	fn_004d35bf( g_00847248, false );
+	delete fn_004d35bf( g_0084724c, false );
+	fn_0046d9cf_names( field_190 ).erase( fn_0046d9cf_names( field_190 ).begin(), fn_0046d9cf_names( field_190 ).end() );
+	return true;
 }
 
 // HYPOTHESIS: 0x0046db16 takes the program name to start.

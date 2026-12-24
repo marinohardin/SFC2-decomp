@@ -32,14 +32,14 @@ extern bool g_0090e010;
 
 bool fn_004d31b2( long arg1, long arg2 );
 
-// HYPOTHESIS: the object 0x005d5643 returns; the result of 0x005d5c03 is only compared with 0.
-class fn_005d5643_object
-{
-public:
-	int fn_005d5c03();
-};
+#include "unsorted/fn_005d5643_object.h"
 
-fn_005d5643_object *fn_005d5643();
+
+
+
+
+
+
 
 namespace tState_Namespace_CampaignSelector
 {
