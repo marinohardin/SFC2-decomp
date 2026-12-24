@@ -1,9 +1,11 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_0054C000.cpp
 // Functions: 0x0054c645 to 0x0054ca35, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
 #include "Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 
 // The library's _Construct(_P, _V) at 0x0054ca35 is claimed on the element's stand-in of
 // unsorted/fn_0054CACB.cpp; here the same elements are tClientHex.
@@ -76,3 +78,50 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 		_Fill(_P, _P + _M, _X);
 		_Last += _M; }
 }
+
+// The callees that the unit of 0x0054cacb claims, declared as it declares them.
+class fn_0054cb8b_owner
+{
+public:
+	int fn_0054cb8b(int a1);
+};
+// HYPOTHESIS: the element as unsorted/fn_0054CACB.cpp declares it; the vector needs its size.
+class fn_0054cacb_elem
+{
+public:
+	fn_0054cacb_elem( const fn_0054cacb_elem& other );
+	virtual ~fn_0054cacb_elem();
+
+	char	pad04[0x28];
+};
+template<> void std::vector< fn_0054cacb_elem >::reserve( size_type _N );
+
+// The vector's erase is only declared, so that it is called.
+template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L );
+
+namespace nDataStore
+{
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054c9a1
+template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	// MATCH-ONLY: reserve and push_back, called as the unit that claims their bodies declares them.
+	((std::vector< fn_0054cacb_elem >*)&value)->reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex type;
+		input >> type;
+		((fn_0054cb8b_owner*)&value)->fn_0054cb8b( (int)&type );
+	}
+
+	return input;
+}
+
+};
