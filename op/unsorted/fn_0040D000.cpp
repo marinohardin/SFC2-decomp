@@ -189,3 +189,23 @@ void fn_0040d44d(const char* name, tMinMaxFloat* value, int param_1)
 	sprintf(text, "%s = min=%f max=%f val=%f", name, value->get_m20(), value->get_m1c(), (float)*value);
 	((tSFCStream*)param_1)->fn_0040e744(text);
 }
+
+// HYPOTHESIS: the third parameter of the caller is the stream, as in fn_0040d24d.
+// FUNCTION: STARFLEETOP 0x0040d4a1
+void fn_0040d4a1(const char* name, tMinMaxFloat* value, int param_1)
+{
+	char text[256];
+	char format[256];
+	float max;
+	float min;
+	float val;
+
+	((tSFCStream*)param_1)->fn_0040d841();
+	fn_007364c0(format, name);
+	fn_007364d0(format, " = min=%f max=%f val=%f");
+	((tSFCStream*)param_1)->fn_0040e70f(text);
+	sscanf(text, format, &min, &max, &val);
+	value->vfunction5(min);
+	value->vfunction4(max);
+	value->vfunction3(val);
+}

@@ -123,6 +123,13 @@ public:
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 		void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: a rate by index; 0x0045147a multiplies a fighter's value by it.
+		double fn_0045139e( long index );
+		// Finds a fighter by name, steps by -1, 0 or 1 to a neighbour in the list (it wraps) and
+		// writes that one's name and value back.
+		bool fn_004513d2( std::string& name, long* value, long step );
+		// The same lookup without a step; the value is multiplied by a rate.
+		bool fn_0045147a( const std::string& name, long* value );
 
 		// Padding up to the doubles at +0x10.
 		char m0c[4];
