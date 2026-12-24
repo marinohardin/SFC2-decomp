@@ -3,13 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Source/network/NetMsgClass.h"
+#include "unsorted/tNetMsg_kSelectMap.h"
 
 // HYPOTHESIS: no mapped fields; the map at 0x008436cc is returned with no run-time set-up.
-struct tNetMsg_kSelectMap: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-};
+// The class is in that header; the blank lines keep this unit's line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045a3bb
 const tNetMsg::tMapItem *tNetMsg_kSelectMap::mGetMap(void) const

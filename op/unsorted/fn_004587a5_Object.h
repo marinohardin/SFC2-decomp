@@ -14,6 +14,12 @@ public:
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.
 	void fn_0045b76b( unsigned char a );
 	void fn_0045b82f( const char *aName );	// HYPOTHESIS: 0x00534fc1 passes a script's name
+	// HYPOTHESIS: these are methods of this class: 0x0045bed7 passes its own this to the other
+	// three and clears the byte at +0x10, and they stand beside 0x0045b82f.
+	void fn_0045a580();
+	void fn_0045b7ad( const char *aName );
+	void fn_0045b97d();
+	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );
 	char m00;
 	char m01;
 	long m04;

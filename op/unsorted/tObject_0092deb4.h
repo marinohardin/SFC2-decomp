@@ -26,7 +26,9 @@ public:
 	virtual void vfunction6();
 	// HYPOTHESIS: 0x00423a6a goes on only when it is 0 or 1.
 	virtual int vfunction7();
-	virtual void vfunction8();
+	// HYPOTHESIS: slots 8, 19, 21, 25 and 58 as 0x0045bed7 calls them and tSFCPlayer declares
+	// them: by index, 19 gives a ship's class name, 21 its own name and 25 its database ID.
+	virtual void vfunction8(int n);
 	// HYPOTHESIS: returns a count; 0x00608766 walks indices count-1 down to 0 through slot 15.
 	virtual int vfunction9();
 	// HYPOTHESIS: argument types unknown; tNetControl passes a value and two zeros.
@@ -41,13 +43,13 @@ public:
 	virtual void vfunction16();
 	virtual void vfunction17();
 	virtual void vfunction18();
-	virtual void vfunction19();
+	virtual char *vfunction19(int index);
 	virtual void vfunction20();
-	virtual void vfunction21();
+	virtual tString *vfunction21(int index);
 	virtual void vfunction22();
 	virtual void vfunction23();
 	virtual void vfunction24();
-	virtual void vfunction25();
+	virtual int vfunction25(int index);
 	virtual void vfunction26();
 	// HYPOTHESIS: returns an int that tPhaserXBank's 0x004e5958 tests for zero.
 	virtual int vfunction27();
@@ -85,7 +87,7 @@ public:
 	virtual void vfunction56();
 	// HYPOTHESIS: returns a truth value that tPhaserXBank's 0x004e5958 tests.
 	virtual bool vfunction57();
-	virtual void vfunction58();
+	virtual int vfunction58();
 	virtual void vfunction59(int n);
 	virtual void vfunction60();
 	virtual void vfunction61();

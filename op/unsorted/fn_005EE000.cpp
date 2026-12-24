@@ -23,12 +23,12 @@ public:
 	void fn_0045bd12( const fn_0045bd12_owner* other );
 };
 
-// HYPOTHESIS: the class and name of the global at 0x00c2f468 are not known.
-class fn_00534f60_owner
-{
-public:
-	void fn_00534f60();
-};
+#include "unsorted/fn_00534f60_owner.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
+
+
+
 
 extern fn_00534f60_owner g_00c2f468;
 
