@@ -298,6 +298,12 @@ tSndMgr_Miles::tSndMgr_Miles()
 	memset( field_10, 0, sizeof( field_10 ) );
 }
 
+// The deleting destructor of tCallback<long>.
+// FUNCTION: STARFLEETOP 0x0050ed59 ??_G?$tCallback@J@@UAEPAXI@Z
+
+// MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
+template class tCallback< long >;
+
 // FUNCTION: STARFLEETOP 0x0050ed7a
 long tSndMgr_Miles::vfunction7( long param_1, long param_2 )
 {
@@ -333,6 +339,7 @@ char tSndMgr_Miles::vfunction31()
 	return field_4230;
 }
 
+// FUNCTION: STARFLEETOP 0x0050edcc
 // FUNCTION: STARFLEETOP 0x0050ede8
 tSndMgr_Miles::~tSndMgr_Miles()
 {

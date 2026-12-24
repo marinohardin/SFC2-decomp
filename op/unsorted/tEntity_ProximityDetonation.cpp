@@ -31,6 +31,7 @@ int tEntity_ProximityDetonation::vfunction18()
 	return 6;
 }
 
+// FUNCTION: STARFLEETOP 0x00420c3e
 // FUNCTION: STARFLEETOP 0x00420c5a
 tEntity_ProximityDetonation::~tEntity_ProximityDetonation()
 {

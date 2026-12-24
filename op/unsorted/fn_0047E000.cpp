@@ -6,6 +6,8 @@
 #include "Common/Callback.h"
 #include "unsorted/tServerManager.h"
 #include "unsorted/tCampaignInfo.h"
+#include "Common/MemberCallback.h"
+#include "unsorted/tState_SingleCampaignScreen.h"
 #include <new>
 
 // HYPOTHESIS: the library's _Construct for a tCampaignInfo element.
@@ -19,6 +21,17 @@ void fn_0047e10f(tCampaignInfo* _P, const tCampaignInfo& _V)
 template< typename tnResult >
 tCallback<tnResult>::~tCallback()
 {}
+
+// HYPOTHESIS: as in unsorted/fn_005EA000.cpp, this destructor with ~tCallback inlined is
+// 0x0047e158, which the deleting destructor calls.
+// FUNCTION: STARFLEETOP 0x0047e13c
+// FUNCTION: STARFLEETOP 0x0047e158
+template<>
+inline tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>::~tMemberCallback()
+{}
+
+// HYPOTHESIS: the original unit built this callback; an explicit instantiation emits it.
+template class tMemberCallback<tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen,tServerManager::tServerInitInfo>;
 
 // The deleting destructor of tCallback<tServerManager::tServerInitInfo>.
 // ~tCallback is expanded in it, so no source line leads to it.
