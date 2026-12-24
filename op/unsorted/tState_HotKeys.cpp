@@ -4,18 +4,31 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tGameState.h"
+#include "unsorted/tState_Tactical.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/Object_004c5b85.h"
+#include "unsorted/fn_00510a85_object.h"
+#include "unsorted/fn_004D3143.h"
 
-// HYPOTHESIS: derives from tGameState, as the other states do; only the slot recovered here is
-// declared.
+// HYPOTHESIS: derives from tGameState, as the other states do; only the slots recovered here
+// are declared.
 class tState_HotKeys : public tGameState
 {
 public:
 	tState_HotKeys();
+	virtual void vfunction3();	// slot 2
 	virtual char *vfunction13();	// slot 12
 
-	// HYPOTHESIS: types and meanings unknown; the constructor sets only the word at +0x10.
+	// HYPOTHESIS: the return types.
+	void fn_0046b0f7();
+	void fn_0046b363(int param_1);
+
+	// HYPOTHESIS: meanings guessed from use: +0x10 is the value of the "OptionsTabs" radio, +0x14
+	// a screen's name, +0x18 the number of the binding being set, or -1.
 	int m_0c;
 	int m_10;
+	const char *m_14;
+	int m_18;
 };
 
 // HYPOTHESIS: returns the state's name.
@@ -38,6 +51,77 @@ int fn_0046b18d(int key)
 			return g_00845d30[i][1];
 	}
 	return 0;
+}
+
+extern const char g_00843f64[];	// "Options"
+extern const char g_00846b7c[];	// "OptionsTabs"
+
+char fn_0046a713();
+void fn_004b2fe6();
+void fn_004b3055();
+
+// HYPOTHESIS: the ids 0x10004 to 0x1004e select the binding to set; the object at 0x00919b44 is
+// the one the functions of fn_004C5B85.cpp work on, declared twice until its class is known.
+// MATCH-ONLY: the first case ends in continue, not break: it decides which copy of the shared
+// call to 0x0046a713 the compiler keeps.
+// FUNCTION: STARFLEETOP 0x0046b21f
+void tState_HotKeys::vfunction3()
+{
+	c_0046aa10_message msg;
+	while ( fn_0046aa10( &msg ) )
+	{
+		switch ( msg.id )
+		{
+		case 0x10002:
+			fn_004b2fe6();
+			fn_0046a713();
+			continue;
+		case 0x10001:
+			fn_004b3055();
+			fn_0046a713();
+			break;
+		case 0x10000:
+			fn_0046b363( fn_004d3551( (long)g_00843f64, (long)g_00846b7c ) );
+			break;
+		case 0x10004: case 0x10005: case 0x10006: case 0x10007: case 0x10008:
+		case 0x10009: case 0x1000a: case 0x1000b: case 0x1000c: case 0x1000d:
+		case 0x1000e: case 0x1000f: case 0x10010: case 0x10011: case 0x10012:
+		case 0x10013: case 0x10014: case 0x10015: case 0x10016: case 0x10017:
+		case 0x10018: case 0x10019: case 0x1001a: case 0x1001b: case 0x1001c:
+		case 0x1001d: case 0x1001e: case 0x1001f: case 0x10020: case 0x10021:
+		case 0x10022: case 0x10023: case 0x10024: case 0x10025: case 0x10026:
+		case 0x10027: case 0x10028: case 0x10029: case 0x1002a: case 0x1002b:
+		case 0x1002c: case 0x1002d: case 0x1002e: case 0x1002f: case 0x10030:
+		case 0x10031: case 0x10032: case 0x10033: case 0x10034: case 0x10035:
+		case 0x10036: case 0x10037: case 0x10038: case 0x10039: case 0x1003a:
+		case 0x1003b: case 0x1003c: case 0x1003d: case 0x1003e: case 0x1003f:
+		case 0x10040: case 0x10041: case 0x10042: case 0x10043: case 0x10044:
+		case 0x10045: case 0x10046: case 0x10047: case 0x10048: case 0x10049:
+		case 0x1004a: case 0x1004b: case 0x1004c: case 0x1004d: case 0x1004e:
+			m_18 = msg.id - 0x10004;
+			break;
+		case 0x10051:
+			g_p0096d5d8->m20 = fn_004d3551( (long)m_14, (long)"CrewToggle" ) - 1;
+			// falls through
+		case 0x10003:
+			{
+				int key = fn_0046b18d( m_18 + 0x10004 );
+				if ( key )
+				{
+					( (Object_004c5b85 *)g_00919b44 )->fn_004c5c33( msg.m_04, key, 0, 0, 0 );
+					fn_0046b0f7();
+				}
+				m_18 = -1;
+			}
+			break;
+		case 0x10050:
+			fn_0046b363( 1 );
+			break;
+		case 0x1004f:
+			fn_0046b363( 11 );
+			break;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0046b417

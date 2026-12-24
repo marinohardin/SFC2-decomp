@@ -1,36 +1,36 @@
-// HYPOTHESIS: The executable accesses three linked lists of 24-byte records.
-struct Record_004c5b85 {
-    Record_004c5b85 *next;
-    int field_04;
-    int field_08;
-    int field_0c;
-    int field_10;
-    int field_14;
-    Record_004c5b85(int a, int b, int c, int d, int e)
-    { field_04 = a; field_10 = b; field_0c = c; field_08 = d; field_14 = e; }
-    bool fn_004c5df6(int);
-    bool fn_004c5e52(int *);
-};
-class Object_004c5b85 {
-public:
-    Record_004c5b85 *field_00;
-    Record_004c5b85 *field_04;
-    Record_004c5b85 *field_08;
-    bool field_0c;
-    Object_004c5b85 *fn_004c5b85();
+// The classes are in unsorted/Object_004c5b85.h; empty lines keep the line numbers.
+#include "unsorted/Object_004c5b85.h"
 
-    void fn_004c5bdd();
-    bool fn_004c5be8(int, int, int, int, int);
-    bool fn_004c5c33(int, int, int, int, int);
-    void fn_004c5ca1(int);
-    void fn_004c5cdf(int, int, int);
-    void fn_004c5d08(int, int);
-    int fn_004c5d2e(int, int);
-    Record_004c5b85 *fn_004c5d5f(int, int);
-    Record_004c5b85 *fn_004c5d80(int, int, int);
-    void fn_004c5dbf(Record_004c5b85 *);
-    bool fn_004c5ebf(int, int, int, int, int);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "unsorted/tState_Tactical.h"
 #include <string.h>
 // HYPOTHESIS: the types of these three, as the unit that defines them gives them.
