@@ -7,7 +7,7 @@
 
 #include "unsorted/fn_00599c87_tree.h"
 // The tree is in unsorted/fn_00599c87_tree.h; empty lines keep the line numbers.
-
+#include "unsorted/fn_0059a137_Iterator.h"
 
 
 
@@ -78,6 +78,33 @@ void fn_00599c87_tree::iterator::fn_00599b2b()
 		if (_Ptr->_Right != _P)
 			_Ptr = _P;
 	}
+}
+
+// HYPOTHESIS: the library's tree insert, as 0x005ca812; the key is compared unsigned.
+// FUNCTION: STARFLEETOP 0x00599bec
+std::pair<fn_00599c87_tree::iterator, bool> fn_00599c87_tree::fn_00599bec(const unsigned long &_V)
+{
+	node *x = _Head->_Parent;
+	node *y = _Head;
+	bool less = true;
+	while (x != _Nil)
+	{
+		y = x;
+		less = _V < *(const unsigned long *)&x->_Value;
+		x = less ? x->_Left : x->_Right;
+	}
+	if (m0c[0])
+		return (std::pair<iterator, bool>(iterator(fn_00599fee(x, y, _V)._Ptr), true));
+	iterator p = iterator(y);
+	if (!less)
+		;
+	else if (p._Ptr == _Head->_Left)
+		return (std::pair<iterator, bool>(iterator(fn_00599fee(x, y, _V)._Ptr), true));
+	else
+		((fn_0059a137_Iterator *)&p)->fn_0059a137();
+	if (*(const unsigned long *)&p._Ptr->_Value < _V)
+		return (std::pair<iterator, bool>(iterator(fn_00599fee(x, y, _V)._Ptr), true));
+	return (std::pair<iterator, bool>(iterator(p._Ptr), false));
 }
 
 // FUNCTION: STARFLEETOP 0x00599c87

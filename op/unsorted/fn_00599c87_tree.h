@@ -6,6 +6,8 @@
 #if !defined( fn_00599c87_tree_h )
 #define fn_00599c87_tree_h
 
+#include <utility>
+
 #include "Common/SmartPtr.h"
 #include "unsorted/nSwitch__tAddress.h"
 
@@ -66,6 +68,10 @@ struct fn_00599c87_tree
 	void fn_00556fd0(node *_X);
 	// HYPOTHESIS: _Rrotate(node); the code is shared with other trees.
 	void fn_00558526(node *_X);
+	// HYPOTHESIS: the insert step (link and rebalance).
+	iterator fn_00599fee(node *_X, node *_Y, const unsigned long &_V);
+	// HYPOTHESIS: insert(value), declared by the unsigned key the value starts with.
+	std::pair<iterator, bool> fn_00599bec(const unsigned long &_V);
 	// HYPOTHESIS: erase(iterator).
 	iterator fn_00599d4b(iterator _P);
 	// HYPOTHESIS: _Erase(node).
