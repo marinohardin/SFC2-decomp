@@ -13,6 +13,9 @@ inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
 	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
 }
 
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x005568db ??1tGetAuctionShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0055691f
 nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3 )
 	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( 1.0f )

@@ -38,4 +38,9 @@ tRepairShipsRequest::tRepairShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddr
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00559625
+tRepairShipsRequest::~tRepairShipsRequest()
+{
+}
+
 }

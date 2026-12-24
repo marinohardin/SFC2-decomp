@@ -7,6 +7,20 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/fn_00485d7f_tree.h"	// the destructor of the map at +0x60
 #include "unsorted/fn_00559047_Tree.h"
+#include "unsorted/fn_0055b247_tree.h"	// the destructor of the map at +0x38
+#include "unsorted/fn_0055b36d_tree.h"	// the destructor of the map at +0x4c
+
+// MATCH-ONLY: the two maps' tree destructors, called by the names of their stand-in classes
+// (0x0055b1d7 and 0x0055b20f).
+template<> inline std::_Tree<nDatabase::tID, std::pair<const nDatabase::tID, std::string>, std::map<nDatabase::tID, std::string>::_Kfn, std::less<nDatabase::tID>, std::allocator<std::string> >::~_Tree()
+{
+	( (fn_0055b247_tree*)this )->fn_0055b1d7();
+}
+
+template<> inline std::_Tree<nDatabase::tID, std::pair<const nDatabase::tID, tStoresState>, std::map<nDatabase::tID, tStoresState>::_Kfn, std::less<nDatabase::tID>, std::allocator<tStoresState> >::~_Tree()
+{
+	( (fn_0055b36d_tree*)this )->fn_0055b20f();
+}
 
 // MATCH-ONLY: the library's copy of another tree's nodes for the map at +0x60, called by the
 // name of its stand-in class (0x00558f64).
@@ -42,6 +56,11 @@ tTransactionUpdateStoresRequest::tTransactionUpdateStoresRequest( tSmartPtr<nSwi
 	  m_4c( param_6 ),
 	  m_60( param_7 ),
 	  m_74( param_8 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0055af53
+tTransactionUpdateStoresRequest::~tTransactionUpdateStoresRequest()
 {
 }
 
