@@ -2,6 +2,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tgStrMgr.h"
+#include "unsorted/fn_00424d28_class.h"
 #include <vector>
 
 // HYPOTHESIS: the base and the vector at +0x48 are read from the destructor's calls; the 4 bytes
@@ -33,4 +34,16 @@ void tEntityNameManager::fn_00424cfa()
 {
 	if (!field_44[0])
 		mLoadStringFile("assets/strings/shipnames.txt", false);
+}
+
+// HYPOTHESIS: the clear at 0x00424d28 is declared on its own class, so this object is cast to it.
+// FUNCTION: STARFLEETOP 0x00424d0d
+void tEntityNameManager::fn_00424d0d()
+{
+	if (field_44[0])
+	{
+		((fn_00424d28_class *)this)->fn_00424d28();
+		field_44[0] = 0;
+		tStrMgrCore::mDone();
+	}
 }

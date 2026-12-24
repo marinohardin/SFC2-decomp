@@ -58,7 +58,6 @@ class tOfficer : public nDataStore::tStreamable
 public:
 	// body at 0x004525e8
 	tOfficer();
-	tOfficer( const tOfficer& source );
 	virtual	~tOfficer();
 
 	// 0x00452637: copies the string and the three dwords, not tStreamable's members.
