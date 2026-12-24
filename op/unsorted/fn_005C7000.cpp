@@ -77,6 +77,32 @@ void fn_emit_005c7214(fn_005c7214_object* p)
 	p->fn_005c7214_object::~fn_005c7214_object();
 }
 
+#include "unsorted/fn_005c764f_Tree.h"
+
+// HYPOTHESIS: the tree's _Min, the leftmost node under _P; the nil flag is at +0x75.
+inline fn_005c764f_Node *fn_005c7249_Min(fn_005c764f_Node *_P)
+{
+	while (!*((char *)_P->left + 0x75))
+		_P = _P->left;
+	return (_P);
+}
+
+// HYPOTHESIS: the increment of the iterator of the tree of 0x005c764f.
+// FUNCTION: STARFLEETOP 0x005c7249
+void fn_005c764f_Tree::iterator::fn_005c7249()
+{
+	if (!*((char *)ptr->right + 0x75))
+		ptr = fn_005c7249_Min(ptr->right);
+	else
+	{
+		fn_005c764f_Node *_P;
+		while (ptr == (_P = ptr->parent)->right)
+			ptr = _P;
+		if (ptr->right != _P)
+			ptr = _P;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005c72c4
 fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_V)
 {

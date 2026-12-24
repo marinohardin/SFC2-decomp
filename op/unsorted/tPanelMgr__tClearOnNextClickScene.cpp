@@ -92,6 +92,25 @@ template<> std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::
 	_Nil = 0;
 }
 
+#include "unsorted/nChat__tChannelSeed.h"
+
+// HYPOTHESIS: the 20-byte elements are destroyed as nChat::tChannelSeed.
+// MATCH-ONLY: the library's vector destructor written out; with inline expansion off, the
+// elements' destructor is called, as the original calls it.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x0060a9b2
+fn_0060abb1_vector::~fn_0060abb1_vector()
+{
+	// MATCH-ONLY: VC6 takes the qualified destructor call only through an unqualified name.
+	typedef nChat::tChannelSeed tChannelSeed;
+	tChannelSeed* last = (tChannelSeed*)m_last;
+	for (tChannelSeed* p = (tChannelSeed*)m_first; p != last; ++p)
+		p->tChannelSeed::~tChannelSeed();
+	::operator delete(m_first);
+	m_first = 0, m_last = 0, m_end = 0;
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a9e5_owner
 {

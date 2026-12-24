@@ -179,6 +179,22 @@ void fn_004859f4_tree::fn_00485cd3(fn_004859f4_node* n)
 
 #include "unsorted/fn_00485d7f_tree.h"
 
+// The library's iterator increment (<xtree>) of std::map<std::pair<int, int>, tHexPoint>.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00485d0b
+template<> void fn_00485d0b_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
 
 
 

@@ -6,16 +6,16 @@
 #include <memory>
 #include "Common/Settings.h"
 
-// HYPOTHESIS: only what 0x005d481f needs; 0x005d4889 is its constructor.
-class tServerSettings : public tSettings
-{
-public:
-	tServerSettings();
-	virtual ~tServerSettings();
+#include "unsorted/tServerSettings.h"
 
-	// HYPOTHESIS: 0x005d481f allocates 0x3c bytes, four more than tSettings.
-	long field_38;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c388f8;

@@ -12,13 +12,14 @@
 #include "Common/DateAndTime.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-// HYPOTHESIS: only what the two stream functions need is declared.
-namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest
-	{
-	public:
-		class tGetPoliticalTensionResponse;
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionRequest.h"
+
+
+
+
+
+
+
 
 namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest::tGetPoliticalTensionResponse : public nSwitch::tResponse
 	{
