@@ -14,6 +14,11 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x00559258
+tKillShipsRequest::tKillShipsRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005592a2
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.

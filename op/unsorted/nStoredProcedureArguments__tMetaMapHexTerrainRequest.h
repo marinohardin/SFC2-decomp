@@ -21,7 +21,6 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest : public n
 		class tResponse;
 
 		tMetaMapHexTerrainRequest();
-		virtual ~tMetaMapHexTerrainRequest();
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );

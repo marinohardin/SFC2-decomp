@@ -38,6 +38,8 @@ namespace nStoredProcedureArguments
 			std::vector<nDatabase::tID> m_10;
 		};
 
+		tKillShipsRequest();
+
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
@@ -49,9 +51,9 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: returns the IDs of the ships to kill.
 		const std::vector<nDatabase::tID>& fn_005596e9() const;
 
-		std::vector<nDatabase::tID> m_18;
-		// HYPOTHESIS: the rest up to the next member of tKillShips (+0x80) is not known.
-		char m_28[0x38 - 0x28];
+		// The constructor (0x00559258) builds a tID at +0x18 and a vector at +0x28.
+		nDatabase::tID m_18;
+		std::vector<nDatabase::tID> m_28;
 	};
 
 };

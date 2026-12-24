@@ -11,6 +11,7 @@
 
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tPreparedMissionKey.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "Common/Database/DatabaseID.h"
 
 namespace nStoredProcedureArguments { class tKillPreparedMissionRequest : public nSwitch::tRequestWithResponse
 {
@@ -27,7 +28,8 @@ public:
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void vfunction3( nDataStore::tInput& input );
 	bool fFlag;
-	tPreparedMissionKey fKey;
+	// The constructor (0x00550dd3) builds a tID here.
+	nDatabase::tID fKey;
 }; }
 
 typedef char nStoredProcedureArguments_tKillPreparedMissionRequest_size_is_0x2c[ sizeof( nStoredProcedureArguments::tKillPreparedMissionRequest ) == 0x2c ? 1 : -1 ];
