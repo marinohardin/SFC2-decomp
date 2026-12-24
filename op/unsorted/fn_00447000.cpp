@@ -229,8 +229,8 @@ struct tObject_00447415_limits
 
 
 
-
-
+// 0x0044715d and 0x004472bc differ only in [table+row] against [row+table] addresses. Tried, no
+// change: pointer or byte arithmetic for the row, system declared before i. Worse: inline accessors.
 
 // FUNCTION: STARFLEETOP 0x0044715d
 void tShipSystemMask::fn_0044715d(tObject_0042496f *ship)
