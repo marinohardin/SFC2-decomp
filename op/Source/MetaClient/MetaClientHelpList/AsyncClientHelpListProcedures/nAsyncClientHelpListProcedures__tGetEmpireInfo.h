@@ -20,6 +20,9 @@ namespace nAsyncClientHelpListProcedures { class tGetEmpireInfo; }
 class nAsyncClientHelpListProcedures::tGetEmpireInfo : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// The constructor at 0x0060455c.
+		// HYPOTHESIS: the parameter is the relay the help list panel passes; its type is not known.
+		tGetEmpireInfo( void* relay );
 		virtual ~tGetEmpireInfo();
 
 	protected:

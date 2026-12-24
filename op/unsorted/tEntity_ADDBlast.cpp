@@ -13,6 +13,13 @@ extern float g_00797418;
 extern tEntityMgr g_008e1060;
 tFx_MineBlast *fn_004fe786(float aValue);
 
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040e689(tSFCStream &s);
+void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040e691(tSFCStream &s);
+
 // HYPOTHESIS: the base is tEntity, or a class between them; only the members this unit's matched
 // functions need are declared.
 class tEntity_ADDBlast : public tEntity
@@ -20,6 +27,7 @@ class tEntity_ADDBlast : public tEntity
 public:
 	virtual ~tEntity_ADDBlast();
 	virtual void vfunction3();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual float vfunction14();
 	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
@@ -56,6 +64,18 @@ tEntity_ADDBlast::~tEntity_ADDBlast()
 		field_0x94->vfunction10();
 		field_0x94 = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00420ecb
+void tEntity_ADDBlast::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity ADDBlast:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec85(8, &field_0x88, s, mode, "fBirthTime");
+	fn_0040eb35(&field_0x98, s, mode, "fScale");
+	fn_0040e691(s);
 }
 
 // FUNCTION: STARFLEETOP 0x00420f49

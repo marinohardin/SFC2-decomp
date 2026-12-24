@@ -32,7 +32,7 @@ struct fn_00599c87_tree
 		iterator() {}
 		iterator(node *_P) : _Ptr(_P) {}
 		// HYPOTHESIS: the iterator's increment.
-		iterator &fn_00599b2b();
+		void fn_00599b2b();
 		iterator operator++(int) { iterator _Tmp = *this; fn_00599b2b(); return (_Tmp); }
 		bool operator==(const iterator &_X) const { return (_Ptr == _X._Ptr); }
 		bool operator!=(const iterator &_X) const { return (!(*this == _X)); }
@@ -72,6 +72,22 @@ struct fn_00599c87_tree
 	// HYPOTHESIS: _Init(), with a nil node per tree.
 	void fn_00599cfb();
 };
+
+// HYPOTHESIS: the iterator's increment, the library's _Inc.
+// FUNCTION: STARFLEETOP 0x00599b2b
+void fn_00599c87_tree::iterator::fn_00599b2b()
+{
+	if (!_Ptr->_Right->_Isnil)
+		_Ptr = _Min(_Ptr->_Right);
+	else
+	{
+		node *_P;
+		while (_Ptr == (_P = _Ptr->_Parent)->_Right)
+			_Ptr = _P;
+		if (_Ptr->_Right != _P)
+			_Ptr = _P;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00599c87
 fn_00599c87_tree::iterator fn_00599c87_tree::fn_00599c87(iterator _F, iterator _L)

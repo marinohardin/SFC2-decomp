@@ -30,6 +30,41 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// HYPOTHESIS: a tree iterator's increment, the library's _Inc; the nil flag is at +0x49 and the
+// tree's value is not known.
+struct fn_005bd22b_node
+{
+	fn_005bd22b_node *_Left;
+	fn_005bd22b_node *_Parent;
+	fn_005bd22b_node *_Right;
+	char m0c[0x3d];
+	char _Isnil;
+};
+
+class fn_005bd22b_iterator
+{
+public:
+	void fn_005bd22b();
+	static fn_005bd22b_node *_Min(fn_005bd22b_node *_P)
+		{while (!_P->_Left->_Isnil) _P = _P->_Left; return (_P); }
+	fn_005bd22b_node *_Ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x005bd22b
+void fn_005bd22b_iterator::fn_005bd22b()
+{
+	if (!_Ptr->_Right->_Isnil)
+		_Ptr = _Min(_Ptr->_Right);
+	else
+	{
+		fn_005bd22b_node *_P;
+		while (_Ptr == (_P = _Ptr->_Parent)->_Right)
+			_Ptr = _P;
+		if (_Ptr->_Right != _P)
+			_Ptr = _P;
+	}
+}
+
 // HYPOTHESIS: the wrapped type is std::vector< tChatChannel >; the pointee's destructor
 // 0x005bd3db steps by 0x2c.
 template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete();

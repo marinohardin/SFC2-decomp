@@ -307,3 +307,30 @@ std::vector< fn_00572ac3_elem > fn_00572ac3_use( const std::vector< fn_00572ac3_
 {
 	return x;
 }
+
+#include "unsorted/nAsyncDatabaseProcedure__tAddNotifier.h"
+#include "Common/MemberCallback.h"
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+namespace nAsyncDatabaseProcedure
+{
+
+// FUNCTION: STARFLEETOP 0x00572b30
+tAddNotifier::tAddNotifier( tAsyncDatabase* pDB ) : tAsyncDatabaseProcedure( pDB )
+{
+	fn_00718f10( 0x3b, new tMemberCallback<tAddNotifier,const nDataStore::tBuffer*>( this, fn_00572bbc ) );
+	fn_00719050();
+}
+
+}
