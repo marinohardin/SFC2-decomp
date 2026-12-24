@@ -1,7 +1,7 @@
 //	nStoredProcedureArguments__tVerifyClientRequest.h
 //
 //	The verify client request (RTTI; vftable 0x007b1e9c) and its response (vftable
-//	0x007b4834). The request's constructors 0x0055f96f and 0x0055f9fe are not yet read; its
+//	0x007b4834). The request's constructors are 0x0055f96f and 0x0055f9fe; its
 //	members are declared from its StreamOut 0x0055fc09.
 //
 #if !defined( nStoredProcedureArguments__tVerifyClientRequest_h )
@@ -20,6 +20,9 @@ namespace nStoredProcedureArguments
 	class tVerifyClientRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tVerifyClientRequest();
+		// HYPOTHESIS: the arguments' meanings are not recovered.
+		tVerifyClientRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tVerification& param_3, std::string param_4, const tClientCharacter& param_5, const std::string& param_6 );
 		virtual ~tVerifyClientRequest();
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );

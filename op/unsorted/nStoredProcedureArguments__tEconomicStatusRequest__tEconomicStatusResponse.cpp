@@ -9,12 +9,20 @@ namespace nStoredProcedureArguments
 {
 
 // FUNCTION: STARFLEETOP 0x0054b40e
-// HYPOTHESIS: the original default-constructs field_10 through 0x005b65f8, which tEmpireEconomicStatus.h does not declare yet.
 tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse()
 	: nSwitch::tResponse( 0 )
 {
 	field_3c = 0;
 	field_40 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0054b4a0
+tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse( const tEmpireEconomicStatus& status, int32u param_2, int32u param_3 )
+	: nSwitch::tResponse( 0 ),
+	  field_10( status ),
+	  field_3c( param_2 ),
+	  field_40( param_3 )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0054b4ea

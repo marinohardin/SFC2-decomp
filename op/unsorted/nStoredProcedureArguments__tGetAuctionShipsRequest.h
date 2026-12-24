@@ -9,6 +9,7 @@
 
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00556ae8_tree.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 
@@ -19,8 +20,24 @@ void __fastcall fn_00556ab0(void *object);
 // constructor of a library tree does, whose size follows at +0x10.
 struct fn_00556ab0_Member
 {
-	char field_00[0x14];
+	// HYPOTHESIS: the tree's empty allocator and comparison objects.
+	struct tAllocator {};
+	struct tCompare {};
+
+	// MATCH-ONLY: the library tree's constructor, inline.
+	explicit fn_00556ab0_Member( const tCompare& compare = tCompare(), bool multi = false, const tAllocator& allocator = tAllocator() )
+		: field_00( allocator ), field_01( compare ), field_0c( multi )
+	{
+		( (fn_00556ae8_tree*)this )->fn_00556bc4();
+	}
 	~fn_00556ab0_Member() { fn_00556ab0( this ); }
+
+	tAllocator field_00;
+	tCompare field_01;
+	void* field_04;
+	void* field_08;
+	bool field_0c;
+	unsigned int field_10;
 };
 
 // Vftable 0x007b1a04. Layout from the constructors (0x0055686f, 0x0055691f, 0x005569ad) and the
@@ -38,6 +55,8 @@ namespace nStoredProcedureArguments { class tGetAuctionShipsRequest : public nSw
 		tGetAuctionShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, float param_4, const fn_005717f7_vector& param_5 );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tGetAuctionShipsRequest* scalar_deleting_destructor( unsigned char flags );
 
 	protected:
 		nDatabase::tID field_18;

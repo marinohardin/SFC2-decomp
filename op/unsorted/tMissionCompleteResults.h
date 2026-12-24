@@ -30,6 +30,9 @@ class tMissionCompleteResults : public nDataStore::tStreamable
 {
 public:
 	tMissionCompleteResults();
+	// MATCH-ONLY: the compiler's own copy constructor (memberwise, 0x005515a6), written out
+	// in the response's unit so that it can carry its address.
+	tMissionCompleteResults( const tMissionCompleteResults& other );
 	virtual ~tMissionCompleteResults();
 	// The original's assignment is compiler-generated (memberwise, no self test); tBattles's
 	// unit holds its copy at 0x00547d3b.
@@ -54,6 +57,10 @@ nDataStore::tInput& fn_0053cdcb( nDataStore::tInput& input, std::vector< tObject
 // lines are in that unit. The code is the library's.
 template<>
 std::vector< tObject_0053d20b >& std::vector< tObject_0053d20b >::operator=( const std::vector< tObject_0053d20b >& _X );
+
+// MATCH-ONLY: the same vector's copy constructor, written out in unsorted/fn_00551857.cpp.
+template<>
+std::vector< tObject_0053d20b >::vector( const std::vector< tObject_0053d20b >& _X );
 
 // MATCH-ONLY: the single-element erase of the same vector; unsorted/fn_00551857.cpp writes it
 // out, so every unit that calls it needs this declaration.

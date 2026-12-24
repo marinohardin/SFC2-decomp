@@ -427,10 +427,10 @@ void fn_0055b36d_tree::iterator::fn_0055bbec()
 // HYPOTHESIS: the library's _Construct for the two trees' node values; the classes are unknown.
 // The symbol table names their copy constructors (0x0055beb5, 0x0055bf23) nDatabase::tID::tID,
 // but they are not tID's own copy constructor.
-struct fn_0055beb5_elem
-{
-	fn_0055beb5_elem( const fn_0055beb5_elem& );
-};
+#include "unsorted/fn_0055beb5_elem.h"
+
+
+
 
 struct fn_0055bf23_elem
 {

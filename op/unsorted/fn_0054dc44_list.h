@@ -1,15 +1,15 @@
-//	unsorted/fn_0054dc44_list.h
+//	fn_0054dc44_list.h
 //
-//	A list whose functions are in unsorted/fn_0054DB6F.cpp;
-//	nAsyncMissionProcedures::tMatchCharacter holds one at +0x228.
+//	The list of fn_0054DB6F.cpp, also the member at +0x140 of the hex terrain response.
 //
 #if !defined( fn_0054dc44_list_h )
 #define fn_0054dc44_list_h
 
 #include <list>
-#include <memory>
+#include "unsorted/tNewsStory.h"
 
-#include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
+// The destructor is out of line in the original (0x0057a5be, in unsorted/fn_0057A000.cpp).
+template<> std::list< tNewsStory >::~list();
 
 // HYPOTHESIS: a list laid out like the library's; its element type is not recovered.
 struct fn_0054dc44_element;
@@ -30,19 +30,16 @@ struct fn_0054dc44_iterator
 class fn_0054dc44_list
 {
 public:
-	// HYPOTHESIS: the library's inline list constructor, and its destructor. The destructor's one
-	// copy (0x0057a5be) is claimed as that of the news stories' list, whose nodes are larger.
-	fn_0054dc44_list( const std::allocator<int>& al = std::allocator<int>() ) :
-		field_0( al ),
-		head( fn_0054dc7e( 0, 0 ) ),
-		size( 0 )
-	{}
+	// HYPOTHESIS: built and destroyed as std::list is: an allocator byte, a head node from
+	// 0x0054dc7e and a size. The destructor the linker kept is named after list<tNewsStory>.
+	fn_0054dc44_list( const std::allocator< char >& allocator = std::allocator< char >() )
+		: field_0( allocator ), head( fn_0054dc7e( 0, 0 ) ), size( 0 ) {}
 	~fn_0054dc44_list() { reinterpret_cast< std::list< tNewsStory >* >( this )->~list(); }
 
 	fn_0054dc44_iterator fn_0054dc44( fn_0054dc44_iterator where, const fn_0054dc44_element& value );
 	fn_0054dc44_node* fn_0054dc7e( fn_0054dc44_node* next, fn_0054dc44_node* prev );
 
-	std::allocator<int> field_0;
+	std::allocator< char > field_0;
 	fn_0054dc44_node* head;
 	int size;
 };

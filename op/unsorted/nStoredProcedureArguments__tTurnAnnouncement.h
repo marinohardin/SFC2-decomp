@@ -19,6 +19,8 @@ namespace nStoredProcedureArguments
 	{
 	public:
 		tTurnAnnouncement();
+		// HYPOTHESIS: 0x0054f495 (ret 8): the time and the flag; parameter names not recovered.
+		tTurnAnnouncement( const tCurrentTime& time, bool flag );
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );

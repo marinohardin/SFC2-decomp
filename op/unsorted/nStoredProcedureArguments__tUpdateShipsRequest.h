@@ -37,6 +37,9 @@ namespace nStoredProcedureArguments
 
 		tUpdateShipsRequest();
 		tUpdateShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		// HYPOTHESIS: the first argument's type; the constructor only passes it on to 0x0055c896.
+		tUpdateShipsRequest( const std::vector<nDatabase::tDatabaseObjectUpdate>& updates, tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_3 );
+		void fn_0055c896( const std::vector<nDatabase::tDatabaseObjectUpdate>& updates );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

@@ -11,6 +11,7 @@
 #include <map>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_0042b0fd_owner.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 #include <string>
 #include <time.h>
 
@@ -103,9 +104,10 @@ public:
 	const void *fPointerGuard;
 };
 
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol.
 inline fn_0042c709_ptr::~fn_0042c709_ptr()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // HYPOTHESIS: the wrapper's non-const lock (the SDK's iPtr); it shares Lock 0x0042c709,

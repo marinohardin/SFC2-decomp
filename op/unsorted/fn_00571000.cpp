@@ -303,40 +303,40 @@ public:	long fn_005717d6_v;
 // FUNCTION: STARFLEETOP 0x005717d6
 // HYPOTHESIS: the getter returns an object pointer and 0x00715ac0 is a thiscall on it.
 bool fn_005717d6_owner::fn_005717d6(int a) { long v = fn_005717d6_v; typedef fn_00715ac0_object* (fn_005716e0_target::*fn_t)(); fn_00715ac0_object* o = (((fn_005716e0_target*)(fn_00571676_b + a))->*(*(fn_t*)&fn_00571676_a))(); char r = o->fn_00715ac0(v); bool same = r != 0; return same ? true : false; }
-#include <map>
-#include <vector>
-// HYPOTHESIS: a count query on the database: the owner's map (at +0x18) lists the objects of
-// one type; slot 2 of the query object is its predicate. Types and names are not recovered.
-class fn_005717f7_object {
-public:
-	virtual void vfunction0();
-};
-class fn_005717f7_query {
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual bool operator()(fn_005717f7_object* pObject);
-};
-// The vector is declared in fn_005717f7_vector.h, which tMetaMapControl.h includes as well.
-#include "unsorted/fn_005717f7_vector.h"
+// The count query, its owner and the index are in unsorted/fn_005717f7_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005717f7_owner.h"
 
 
 
 
 
-// HYPOTHESIS: the per-type index is a std::map, allocator id to object pointers; 0x005719df is its operator[].
-typedef std::map<long, std::vector<fn_005717f7_object*> > fn_005717f7_index;
-struct fn_005717f7_map : public fn_005717f7_index {
-	fn_005717f7_vector& fn_005719df(const long& key);
-};
-class fn_005717f7_owner {
-public:
-	virtual void vfunction0();
-	long fn_005717f7(fn_005717f7_query& query);
-	tOptex fAccess;
-	// the map follows the optex directly (+0x18)
-	fn_005717f7_map fTypeIndex;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #line 340
 // FUNCTION: STARFLEETOP 0x005717f7
 long fn_005717f7_owner::fn_005717f7(fn_005717f7_query& query)

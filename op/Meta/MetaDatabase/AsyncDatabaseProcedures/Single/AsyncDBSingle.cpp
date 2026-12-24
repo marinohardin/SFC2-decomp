@@ -20,10 +20,10 @@ class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOT
 #include "unsorted/tCampaignInfo.h"
 // 0x0056c414 reads tCampaignInfo's starting date index at +0xb8 (m_b8) and its clock at +0x108
 // (m_108); 0x0056e124 builds an update from it and streams it from +8.
-//
-//
-//
-//
+#include "unsorted/fn_0056ef05_owner.h"
+bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC.cpp
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_004859f4_tree.h"	// the increment of the map vfunction62 walks
 //
 //
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
@@ -144,7 +144,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 	long milliSecondsPerTurn;
 	long baseYear;
 	long startingDate[4];
-	fDatabase->fn_0056ef05( query, &turns, true );
+	reinterpret_cast<fn_0056ef05_owner*>( fDatabase )->fn_0056ef05( query, reinterpret_cast<fn_00571a58_owner*>( &turns ), true );
 	int resultSize = turns.size();
 #line 139	// A #line before a validate( ... ) gives its assert the line number the original carries; a #line after it restores this file's own numbering.
 	validate( resultSize <= 1 );
@@ -158,7 +158,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 	tCampaignInfo* DBcampaignInfo = campaignInfos.begin();
 #line 154
 	validate( DBcampaignInfo );
-	if( turn > -1 || !DBcampaignInfo->m_108.fn_005c7eac() )
+	if( turn > -1 || !fn_005c7eac( (char*) &DBcampaignInfo->m_108 ) )
 	{
 		campaignInfos.erase( campaignInfos.begin(), campaignInfos.end() );
 		vfunction20( &campaignInfos, false );
@@ -180,14 +180,14 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 		{
 			turn = startingDate[DBcampaignInfo->m_b8] * turnsPerYear;
 		}
-		{ tCurrentTime currentTime( turn, turnsPerYear, milliSecondsPerTurn, baseYear, startingDate[0], startingDate[1], startingDate[2], startingDate[3] );
-		DBcampaignInfo->m_108 = currentTime; }
+		DBcampaignInfo->m_108 = tCurrentTime( turn, turnsPerYear, milliSecondsPerTurn, baseYear,
+			startingDate[0], startingDate[1], startingDate[2], startingDate[3] );
 		vfunction48( DBcampaignInfo );
 	}
 
 	*campaignInfo = *DBcampaignInfo;
 }
-
+#line 191
 // HYPOTHESIS: the parameters' meaning is read from the code: a query that matches any of the
 // IDs, run with fn_0056f19b when the flag is set and with fn_0056f05f otherwise.
 // FUNCTION: STARFLEETOP 0x0056c7c0
@@ -227,19 +227,6 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction4( std::vector<tSer
 	fDatabase->fn_0056f19b( query, characters );
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // HYPOTHESIS: reads the characters with vfunction3, keeps those that pass both tests and hands
 // the others to vfunction58 when the read did not lock them.
 // FUNCTION: STARFLEETOP 0x0056c95c
@@ -259,6 +246,28 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction5( std::vector<nDat
 		}
 	}
 	*characters = result;
+}
+
+// HYPOTHESIS: reads every character with vfunction3 and collects the IDs of those that hold a ship
+// cache and pass both tests; with the flag set, also of those that fail fn_0054340c.
+// MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x0056ca1b
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction6( std::vector<nDatabase::tID>* ids, bool flag )
+{
+	std::vector<tServCharacter> characters;
+	std::vector<nDatabase::tID> allIDs;
+	vfunction3( allIDs, &characters, 1 );
+	for( std::vector<tServCharacter>::iterator i = characters.begin(); i != characters.end(); i++ )
+	{
+		bool failed = !i->fn_0054340c();
+		if( ( failed && flag ) || ( i->fn_005433dd() && !failed ) )
+		{
+			if( ( (const std::vector<fn_005419e4_entry>&)*(tAccessPointer<int, int>&)( (fn_005430ad_owner*)i )->fn_005434f7() ).size() > 0 )
+			{
+				ids->push_back( i->GetID() );
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0056cb3b
@@ -323,15 +332,6 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction9( std::vector<nDat
 		delete *i;
 	}
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -897,4 +897,98 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction59( tShip* ship )
 #line 1152
 	validate( ship );
 	fDatabase->UnLock( ship );
+}
+#line 902
+// The three functions below follow the one above in the exe and use the same instances of the
+// character query's vector members as 0x0056c7c0, which only one unit can define.
+// HYPOTHESIS: the queries' accessors are tServCharacter's; they are claimed on
+// fn_005430ad_owner, the placeholder class unsorted/fn_00543000.cpp gives the same record, so
+// their addresses are cast.
+typedef nDatabase::tMemberEval<tServCharacter, std::string, std::equal_to<std::string> > fn_0056e792_eval;
+typedef nDatabase::tMemberEval<tServCharacter, tHexPoint, std::equal_to<tHexPoint> > fn_0056e93f_eval;
+
+// FUNCTION: STARFLEETOP 0x0056e792
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction60( std::string value, std::vector<tServCharacter>* characters )
+{
+	nDatabase::tQuery<tServCharacter> query;
+	fn_0056e792_eval eval( (fn_0056e792_eval::iAccessor)&fn_005430ad_owner::fn_005433a7, value );
+	query.AddEval( &eval );
+	fDatabase->fn_0056f19b( query, characters );
+}
+
+// FUNCTION: STARFLEETOP 0x0056e86e
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction61( std::string value, std::vector<tServCharacter>* characters )
+{
+	nDatabase::tQuery<tServCharacter> query;
+	fn_0056e792_eval eval( (fn_0056e792_eval::iAccessor)&fn_005430ad_owner::fn_00543459, value );
+	query.AddEval( &eval );
+	fDatabase->fn_0056f19b( query, characters );
+}
+
+// FUNCTION: STARFLEETOP 0x0056e93f
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction62( const std::map<std::pair<int, int>, tHexPoint>& points, std::vector<tServCharacter>* characters )
+{
+	std::vector<nDatabase::tEval<tServCharacter>*> evals;
+	nDatabase::tQuery<tServCharacter> query( nDatabase::tQuery<tServCharacter>::kOr );
+	for( std::map<std::pair<int, int>, tHexPoint>::const_iterator point = points.begin(); point != points.end(); point++ )
+	{
+		fn_0056e93f_eval* eval = new fn_0056e93f_eval( (fn_0056e93f_eval::iAccessor)&fn_005430ad_owner::fn_005434b1, (*point).second );
+		evals.push_back( eval );
+		query.AddEval( eval );
+	}
+
+	fDatabase->fn_0056f19b( query, characters );
+
+	for( std::vector<nDatabase::tEval<tServCharacter>*>::iterator i = evals.begin(); i != evals.end(); i++ )
+	{
+		delete *i;
+	}
+}
+
+#include "unsorted/tNotify.h"
+#include "unsorted/fn_005717f7_owner.h"
+
+// Whether the database holds a notification equal to the argument in all five fields.
+// FUNCTION: STARFLEETOP 0x0056ea61
+bool nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction63( tNotify* notify )
+{
+	nDatabase::tQuery<tNotify> query;
+	std::vector<tNotify> notifies;
+	nDatabase::tMemberEval<tNotify, eNotifyCategory, std::equal_to<eNotifyCategory> > eval1( &tNotify::fn_00547a1c, notify->fn_00547a1c() );
+	nDatabase::tMemberEval<tNotify, int8u, std::equal_to<int8u> > eval2( &tNotify::fn_00547a20, notify->fn_00547a20() );
+	nDatabase::tMemberEval<tNotify, long, std::equal_to<long> > eval3( &tNotify::fn_00598b08, notify->fn_00598b08() );
+	nDatabase::tMemberEval<tNotify, const nSwitch::tUniqueName&, std::equal_to<nSwitch::tUniqueName> > eval4( &tNotify::fn_00547a24, notify->fn_00547a24() );
+	nDatabase::tMemberEval<tNotify, unsigned long, std::equal_to<unsigned long> > eval5( &tNotify::fn_00547a28, notify->fn_00547a28() );
+	query.AddEval( &eval1 );
+	query.AddEval( &eval2 );
+	query.AddEval( &eval3 );
+	query.AddEval( &eval4 );
+	query.AddEval( &eval5 );
+	fDatabase->fn_0056fefb( query, &notifies );
+	if( notifies.size() > 0 )
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+// Whether the database holds prepared missions with that ID, or of that character.
+// FUNCTION: STARFLEETOP 0x0056ec23
+bool nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction64( nDatabase::tID id, bool byCharacterID )
+{
+	nDatabase::tMemberEval<tPreparedMissions, nDatabase::tID, std::equal_to<nDatabase::tID> > characterEval( &tPreparedMissions::GetCharacterID, id );
+	nDatabase::tMemberEval<tPreparedMissions, const nDatabase::tID&, std::equal_to<nDatabase::tID> > idEval( &tPreparedMissions::fn_00572b2b, id );
+	nDatabase::tQuery<tPreparedMissions> query;
+	if( byCharacterID )
+	{
+		query.AddEval( &characterEval );
+	}
+	else
+	{
+		query.AddEval( &idEval );
+	}
+	return reinterpret_cast<fn_005717f7_owner*>( fDatabase )->fn_005717f7( reinterpret_cast<fn_005717f7_query&>( query ) ) > 0;
 }

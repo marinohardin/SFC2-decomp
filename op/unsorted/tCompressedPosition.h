@@ -29,6 +29,8 @@ public:
 	// HYPOTHESIS: 0x00538b65, from the two coordinates; 0x005a0129 passes -1 twice.
 	tCompressedPosition( int x, int y );
 	tCompressedPosition( const fn_00538c23_class& compressed );
+	// HYPOTHESIS: the two coordinates; 0x00538b65, which the requests call with -1, -1.
+	tCompressedPosition( long x, long y );
 	virtual ~tCompressedPosition();
 	// HYPOTHESIS: vtable slot 1, tStreamable's StreamOut (the exe's vtable 0x007b084c shares
 	// the body 0x0054e0af with tHexPoint's).

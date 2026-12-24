@@ -5,10 +5,26 @@
 
 #include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
 
+// FUNCTION: STARFLEETOP 0x00550721
+nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent()
+	: nDataStore::tStreamable( 0 )
+{
+	fField0C = 0;
+	fField10 = -1;
+}
+
 // FUNCTION: STARFLEETOP 0x00550759
 nStoredProcedureArguments::tDisplayCampaignEvent::tDisplayCampaignEvent( long field0C, long field10 )
 	: nDataStore::tStreamable( 0 )
 {
 	fField0C = field0C;
 	fField10 = field10;
+}
+
+// MATCH-ONLY: the original's 11 bytes are a vtable store and the base destructor call, so the body is empty; verified exact.
+// FUNCTION: STARFLEETOP 0x0055073d
+// MATCH-ONLY: same destructor, body empty in the original.
+// FUNCTION: STARFLEETOP 0x0055077d
+nStoredProcedureArguments::tDisplayCampaignEvent::~tDisplayCampaignEvent()
+{
 }

@@ -10,7 +10,7 @@
 
 #pragma once
 
-#include <set>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -44,7 +44,7 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction3( std::vector<nDatabase::tID> ids, std::vector<tServCharacter>* characters, int lock ) = 0;
 		virtual void vfunction4( std::vector<tServCharacter>* characters ) = 0;
 		virtual void vfunction5( std::vector<nDatabase::tID> ids, std::vector<tServCharacter>* characters, int lock ) = 0;
-		virtual void vfunction6() = 0;
+		virtual void vfunction6( std::vector<nDatabase::tID>* ids, bool flag ) = 0;
 		virtual void vfunction7( std::vector<tServCharacter>* characters ) = 0;
 		virtual void vfunction8( std::vector<tServCharacter>* characters, int lock ) = 0;
 		// Reads ships by ID (0x005682b2).
@@ -107,7 +107,7 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction59( tShip* ship ) = 0;
 		virtual void vfunction60( std::string value, std::vector<tServCharacter>* characters ) = 0;
 		virtual void vfunction61( std::string value, std::vector<tServCharacter>* characters ) = 0;
-		virtual void vfunction62( const std::set<tHexPoint>& points, std::vector<tServCharacter>* characters ) = 0;
+		virtual void vfunction62( const std::map<std::pair<int, int>, tHexPoint>& points, std::vector<tServCharacter>* characters ) = 0;
 		virtual bool vfunction63( tNotify* notify ) = 0;
 		// Whether prepared missions exist for a character (0x00567270).
 		virtual bool vfunction64( nDatabase::tID id, bool byCharacterID ) = 0;

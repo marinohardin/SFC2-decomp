@@ -10,9 +10,18 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tPreparedMissions.h"
+#include "unsorted/nSwitch__tAddress.h"
+
+// Defined in unsorted/fn_0053E000.cpp (0x0053e07f).
+template<> std::vector< nDatabase::tID >::vector( const std::vector< nDatabase::tID >& x );
 
 namespace nStoredProcedureArguments
 {
+
+// FUNCTION: STARFLEETOP 0x00559258
+tKillShipsRequest::tKillShipsRequest()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005592a2
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
@@ -23,6 +32,12 @@ tKillShipsRequest* tKillShipsRequest::scalar_deleting_destructor( unsigned char 
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x00559302
+tKillShipsRequest::tKillShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, const std::vector<nDatabase::tID>& param_4 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ), m_18( param_3 ), m_28( param_4 )
+{
 }
 
 // HYPOTHESIS: both functions stream a tStreamable at +0x18 and then a vector at +0x28, which does

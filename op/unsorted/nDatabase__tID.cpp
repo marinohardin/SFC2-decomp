@@ -9,6 +9,13 @@
 // fn_0055bf8c_Pair is in unsorted/fn_0055bf8c_Pair.h; empty lines keep the line numbers.
 #include "unsorted/fn_0055bf8c_Pair.h"
 
+#include "unsorted/fn_0055beb5_elem.h"
+
+// FUNCTION: STARFLEETOP 0x0055beb5
+fn_0055beb5_elem::fn_0055beb5_elem( const fn_0055beb5_elem& source ) : first( source.first ), second( source.second )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055bf23
 fn_0055bf8c_Pair::fn_0055bf8c_Pair( const fn_0055bf8c_Pair& source ) : first( source.first ), second( source.second )
 {
@@ -45,6 +52,11 @@ tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )
 {
 	fn_0055c249_tree::_Pairib r = m_0x00.fn_0055c249( fn_0055c152_Pair( key, tStoresState() ).first );
 	return ((fn_0055c152_Pair*)&r.first._Ptr->_Value)->second;
+}
+
+// FUNCTION: STARFLEETOP 0x0055c0d0
+fn_0055beb5_elem::fn_0055beb5_elem( const nDatabase::tID& a, const std::string& b ) : first( a ), second( b )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0055c152

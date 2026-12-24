@@ -11,6 +11,12 @@ nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::tRequestAssignCom
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054e92c
+nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::tRequestAssignCombatDamagePrestige( const nDatabase::tID& param_1 )
+	: field_0c( param_1 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054e966
 nStoredProcedureArguments::tRequestAssignCombatDamagePrestige::~tRequestAssignCombatDamagePrestige()
 {

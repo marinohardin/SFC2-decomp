@@ -10,7 +10,7 @@ class tServCharacter;
 
 // Specialized in unsorted/fn_00544000.cpp.
 template<> tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate();
-
+template<> tClassAllocator<tServCharacter>::tClassAllocator();
 extern "C" int atexit(void (*func)(void));
 
 template<> tAllocatedClass* tClassAllocator<tTurn>::mAllocate();

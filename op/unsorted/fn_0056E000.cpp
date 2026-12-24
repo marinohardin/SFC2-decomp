@@ -79,25 +79,25 @@ void fn_0056ee4b_use( std::vector< tAuctionItem >& v )
 	(v.*single_erase)( v.begin() );
 }
 
-// HYPOTHESIS: the LockingQueryDB member template of 0x0056f05f, instantiated for tTurn; this
-// stand-in for tDatabase mirrors that unit's. The result's push_back is 0x00571a58.
-class fn_0056ef05_owner {
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void MultiLock(fn_00571a7a_vector *objects, bool mustLockAll);
-	void fn_0056ef05(const nDatabase::tQuery<tTurn> &query, fn_00571a58_owner *result, bool mustLockAll);
-	tOptex fAccess;
-	fn_005719df_map fTypeIndex;
-};
+// The class is in unsorted/fn_0056ef05_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0056ef05_owner.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0056ef05
 void fn_0056ef05_owner::fn_0056ef05(const nDatabase::tQuery<tTurn> &query, fn_00571a58_owner *result, bool mustLockAll)

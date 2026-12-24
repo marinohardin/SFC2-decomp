@@ -19,3 +19,21 @@ tGetClientCharacterRequest::tGetClientCharacterRequest()
 
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x00553d7d ??1tGetClientCharacterRequest@nStoredProcedureArguments@@UAE@XZ
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x00553db2
+tGetClientCharacterRequest::tGetClientCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, bool param_3 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_28( param_3 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00553e1e
+tGetClientCharacterRequest::tGetClientCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& characterID, bool param_4 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_28( param_4 )
+{
+	field_18.push_back( characterID );
+}
+
+}

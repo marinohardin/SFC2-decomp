@@ -10,8 +10,7 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "Common/Database/DatabaseID.h"
 
-// Constructors 0x0054da5f and 0x0054dae7 and destructor 0x0054dab2 (symbol table rows); their
-// arguments are not recovered.
+// Constructors 0x0054da5f and 0x0054dae7 and destructor 0x0054dab2 (symbol table rows).
 // HYPOTHESIS: slots 1 and 2 (0x0054da2d, 0x0054d9f9) call the base's and then stream two longs
 // at +0x18 and +0x1c and a tStreamable at +0x20 whose class is not recovered; only the two
 // longs are declared, so the size is not checked.
@@ -21,7 +20,8 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest : public n
 		class tResponse;
 
 		tMetaMapHexTerrainRequest();
-		virtual ~tMetaMapHexTerrainRequest();
+		// HYPOTHESIS: the meaning of the two longs and the ID is not recovered.
+		tMetaMapHexTerrainRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, long param_3, long param_4, nDatabase::tID param_5 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );

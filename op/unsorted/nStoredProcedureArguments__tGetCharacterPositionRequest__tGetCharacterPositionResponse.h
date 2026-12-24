@@ -14,7 +14,12 @@ namespace nStoredProcedureArguments { class tGetCharacterPositionRequest::tGetCh
 	{
 	public:
 		tGetCharacterPositionResponse();
+		// HYPOTHESIS: the parameter names.
+		tGetCharacterPositionResponse( const tMetaMapHex& hex, const tHexPoint& point );
 		virtual ~tGetCharacterPositionResponse();
+
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
 
 	protected:
 		// HYPOTHESIS: the two members' types. Only the size is confirmed; 0x005531b1, next to

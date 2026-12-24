@@ -47,7 +47,7 @@ public:
 
 	// 0x005764e2
 	tSFCFileDatabaseMgr();
-	virtual void fn_slot11();
+	virtual nDatabase::tDatabase* GetCurDB();
 	virtual ~tSFCFileDatabaseMgr();
 	virtual void SetPath(const std::string& path);
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);

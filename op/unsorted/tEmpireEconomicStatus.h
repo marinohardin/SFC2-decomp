@@ -15,6 +15,9 @@
 class tEmpireEconomicStatus : public nDataStore::tStreamable
 {
 public:
+	// 0x005b65f8 and 0x005b66f7.
+	tEmpireEconomicStatus();
+	tEmpireEconomicStatus( const tEmpireEconomicStatus& copy );
 	virtual ~tEmpireEconomicStatus();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

@@ -20,6 +20,9 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest::tResponse : pub
 	{
 	public:
 		tResponse();
+		// 0x005514e6 (ret 0x54): the first argument is stored at +0x30, the others at +0x0c,
+		// +0x1c and +0x2c.
+		tResponse( tMissionCompleteResults param_1, nDatabase::tID param_2, std::string param_3, bool param_4 );
 		// The destructor is the compiler's own (0x00551494); the original's deleting
 		// destructor is written out in the response's unit.
 		tResponse* scalar_deleting_destructor( unsigned char flags );

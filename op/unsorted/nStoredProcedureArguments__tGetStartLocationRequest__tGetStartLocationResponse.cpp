@@ -33,3 +33,9 @@ nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationResponse::
 
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0054bbae ??1tGetStartLocationResponse@tGetStartLocationRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0054bbe3
+nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationResponse::tGetStartLocationResponse( int32 param_1, const tHexPoint& param_2 )
+	: tResponse( param_1 ), m_10( param_2 )
+{
+}

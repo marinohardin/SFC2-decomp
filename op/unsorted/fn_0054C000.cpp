@@ -165,3 +165,7 @@ void _Construct(fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V)
 	new ((void*)_P) fn_0054c6bb_elem(*(const fn_0054c6bb_elem*)&_V);
 }
 }
+
+// 0x0054ca62 is tClientHex's implicit copy constructor: the original declares none, and the
+// _Construct above calls it. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x0054ca62 ??0tClientHex@tResponse@tMetaMapDataRequest@nStoredProcedureArguments@@QAE@ABV0123@@Z

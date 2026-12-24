@@ -10,11 +10,15 @@
 
 namespace nAsyncMissionProcedures { class tTurnBreak; }
 namespace nAsyncMissionProcedures { class tMatchCharacter; }
+namespace nAsyncMissionProcedures { class tInitialize; }
+namespace nAsyncMissionProcedures { class tForfeitCharacter; }
+
+// The names 0x0058642c and 0x005865dd were written with before these two classes were known.
+typedef nAsyncMissionProcedures::tInitialize fn_0057bbb4_callback;
+typedef nAsyncMissionProcedures::tForfeitCharacter fn_0057aec6_callback;
 
 // The other objects the methods build; the classes are declared in unsorted/fn_0058642C.cpp.
-class fn_0057bbb4_callback;
 class fn_0057727b_callback;
-class fn_0057aec6_callback;
 class fn_0057ac8a_callback;
 
 // HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;

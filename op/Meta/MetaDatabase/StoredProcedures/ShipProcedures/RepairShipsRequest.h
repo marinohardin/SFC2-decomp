@@ -13,6 +13,8 @@
 
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_004859f4_tree.h"	// the destructor of the map below
+#include "unsorted/fn_005596e9_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 
 // HYPOTHESIS: the owning class and the lookup table are not recovered; a tree
@@ -70,10 +72,9 @@ namespace nStoredProcedureArguments
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-		// HYPOTHESIS: returns the ID of the character the ships belong to.
-		const nDatabase::tID& fn_0055e877() const;
-		// HYPOTHESIS: returns the IDs of the ships to repair; the exe shares the code with
-		// tKillShipsRequest's getter.
+		// The ID of the character the ships belong to; the assertion text of 0x00568b2e names it.
+		const nDatabase::tID& GetCharacterID() const;
+		// HYPOTHESIS: returns the IDs of the ships to repair.
 		const std::vector<nDatabase::tID>& fn_005596e9() const;
 
 		// The character's ID and the IDs of the ships.
@@ -84,6 +85,17 @@ namespace nStoredProcedureArguments
 		// (0x004857c8) for std::string keys, as in tSellShipRequest.
 		std::map< std::string, double > m_38;
 	};
+
+	// MATCH-ONLY: the exe shares the code of both getters (0x0055e877, 0x005596e9) with other
+	// classes; they are called by the names the symbol table has.
+	inline const nDatabase::tID& tRepairShipsRequest::GetCharacterID() const
+	{
+		return (const nDatabase::tID&)( (const tGetCharactersRequest*)this )->fn_0055e877();
+	}
+	inline const std::vector<nDatabase::tID>& tRepairShipsRequest::fn_005596e9() const
+	{
+		return *(const std::vector<nDatabase::tID>*)( (fn_005596e9_owner*)this )->fn_005596e9();
+	}
 
 };
 

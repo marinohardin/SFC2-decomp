@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_00568538_object.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 
@@ -34,9 +35,16 @@ namespace nStoredProcedureArguments
 			// HYPOTHESIS: returns the IDs of the ships killed; the exe shares the code with other
 			// getters.
 			std::vector<nDatabase::tID>& fn_0058c2e1();
+			// HYPOTHESIS: the response's copy assignment; the cast names 0x00568538 as
+			// unsorted/fn_00568538.cpp claims it, on a placeholder class.
+			void fn_00568538( const tKillShipsResponse& response ) { *(fn_00568538_object*)this = (const fn_00568538_object&)response; }
 
 			std::vector<nDatabase::tID> m_10;
 		};
+
+		tKillShipsRequest();
+		// HYPOTHESIS: the second argument's meaning is not recovered.
+		tKillShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, const std::vector<nDatabase::tID>& param_4 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
@@ -49,9 +57,9 @@ namespace nStoredProcedureArguments
 		// HYPOTHESIS: returns the IDs of the ships to kill.
 		const std::vector<nDatabase::tID>& fn_005596e9() const;
 
-		std::vector<nDatabase::tID> m_18;
-		// HYPOTHESIS: the rest up to the next member of tKillShips (+0x80) is not known.
-		char m_28[0x38 - 0x28];
+		// The constructor (0x00559258) builds a tID at +0x18 and a vector at +0x28.
+		nDatabase::tID m_18;
+		std::vector<nDatabase::tID> m_28;
 	};
 
 };

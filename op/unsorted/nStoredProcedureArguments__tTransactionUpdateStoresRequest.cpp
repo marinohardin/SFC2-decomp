@@ -9,6 +9,19 @@
 #include "unsorted/fn_00559047_Tree.h"
 #include "unsorted/fn_0055b247_tree.h"	// the destructor of the map at +0x38
 #include "unsorted/fn_0055b36d_tree.h"	// the destructor of the map at +0x4c
+#include "unsorted/tMissionProfile.h"
+#include "unsorted/fn_0042b0fd_owner.h"
+#include "unsorted/tSupplyDockInfo.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+nDataStore::tOutput& fn_0053d6fe( nDataStore::tOutput& output, const fn_0042b0fd_owner& value );
+// HYPOTHESIS: these move the maps at +0x38 and +0x4c through the stream.
+nDataStore::tOutput& fn_0055bc24( nDataStore::tOutput& output, const std::map< nDatabase::tID, std::string >& value );
+nDataStore::tOutput& fn_0055bc84( nDataStore::tOutput& output, const std::map< nDatabase::tID, tStoresState >& value );
+nDataStore::tInput& fn_0055bce5( nDataStore::tInput& input, std::map< nDatabase::tID, std::string >& value );
+nDataStore::tInput& fn_0055bd9d( nDataStore::tInput& input, std::map< nDatabase::tID, tStoresState >& value );
+namespace nDataStore { template<> tInput& operator>>( tInput& input, std::vector< tMissionProfile::tMissionInfo >& value ); }
 
 // MATCH-ONLY: the two maps' tree destructors, called by the names of their stand-in classes
 // (0x0055b1d7 and 0x0055b20f).
@@ -59,9 +72,42 @@ tTransactionUpdateStoresRequest::tTransactionUpdateStoresRequest( tSmartPtr<nSwi
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055ad0e
 // FUNCTION: STARFLEETOP 0x0055af53
 tTransactionUpdateStoresRequest::~tTransactionUpdateStoresRequest()
 {
+}
+
+// HYPOTHESIS: 0x0055a236 writes the map at +0x60, though the symbol table types it on tInput; the
+// casts only name that symbol.
+// FUNCTION: STARFLEETOP 0x0055afcd
+void tTransactionUpdateStoresRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+
+	reinterpret_cast<nDataStore::tOutput&>(
+		fn_0055a236(
+			reinterpret_cast<nDataStore::tInput&>(
+				fn_0055bc84(
+					fn_0055bc24(
+						fn_0053d6fe( output << m_18, (const fn_0042b0fd_owner&)m_28 ),
+						m_38 ),
+					m_4c ) ),
+			const_cast<std::map< std::string, float >*>( &m_60 ) ) ) << m_74;
+}
+
+// FUNCTION: STARFLEETOP 0x0055b028
+void tTransactionUpdateStoresRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+
+	fn_0055a297(
+		fn_0055bd9d(
+			fn_0055bce5(
+				nDataStore::operator>>( input >> m_18, reinterpret_cast<std::vector< tMissionProfile::tMissionInfo >&>( m_28 ) ),
+				m_38 ),
+			m_4c ),
+		&m_60 ) >> m_74;
 }
 
 };

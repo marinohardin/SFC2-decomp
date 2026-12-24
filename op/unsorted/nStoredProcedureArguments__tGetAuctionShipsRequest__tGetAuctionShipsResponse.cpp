@@ -27,6 +27,12 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x00556797
+nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse::tGetAuctionShipsResponse()
+	: tResponse( 0 )
+{
+}
+
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse fn_005567fc_Response;
 
