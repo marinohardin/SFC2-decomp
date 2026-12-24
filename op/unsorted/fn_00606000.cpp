@@ -64,6 +64,23 @@ public:
 	int m_size;
 };
 
+// HYPOTHESIS: the destructor of the pointee that 0x006060ba deletes: its own cleanup (0x006061cb),
+// then the tree at +0. 0x006060ba calls it by the name declared above.
+class fn_006060eb_object
+{
+public:
+	~fn_006060eb_object();
+	void fn_006061cb();
+
+	fn_0060611f_tree m_00;
+};
+
+// FUNCTION: STARFLEETOP 0x006060eb
+fn_006060eb_object::~fn_006060eb_object()
+{
+	fn_006061cb();
+}
+
 // FUNCTION: STARFLEETOP 0x0060611f
 fn_0060611f_tree::~fn_0060611f_tree()
 {

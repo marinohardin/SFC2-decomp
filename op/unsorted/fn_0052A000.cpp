@@ -185,6 +185,8 @@ int fn_0052a550_owner::fn_0052a550(int a1, int a2)
 	return fn_0052a720(m_4, a1, a2);
 }
 
+template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X );
+
 // The game's out-of-line copy of the library's tree range erase; 0x0052a9ea is that tree's _Erase.
 // FUNCTION: STARFLEETOP 0x0052a574
 template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::iterator std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::erase( iterator _F, iterator _L )
@@ -228,6 +230,17 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// FUNCTION: STARFLEETOP 0x0052a9ea
+template<> void std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_elem>::_Kfn, std::less<fn_0052a2d3_elem>, std::allocator<fn_0052a2d3_elem> >::_Erase( _Nodeptr _X )
+{
+	for( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		::operator delete( _X );
+	}
+}
 
 // HYPOTHESIS: the node's value, at +0xc, is destroyed as an nChat::tChannelSeed (unsorted/nChat__tChannelSeed.h).
 struct fn_0052aa9b_node

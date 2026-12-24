@@ -1,6 +1,33 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/nStoredProcedureArguments__tKillShipsRequest.cpp
 // Functions: 0x00559258 to 0x005593bc, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/nStoredProcedureArguments__tKillShipsRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/tMissionProfile.h"
+#include "unsorted/tPreparedMissions.h"
+
+namespace nStoredProcedureArguments
+{
+
+// HYPOTHESIS: both functions stream a tStreamable at +0x18 and then a vector at +0x28, which does
+// not fit the header's members; they are reached by offset.
+// FUNCTION: STARFLEETOP 0x00559391
+void tKillShipsRequest::StreamOut( nDataStore::tOutput& output ) const
+{
+	tRequestWithResponse::StreamOut( output );
+	fn_0053d6fe( output << *(const nDataStore::tStreamable*)( (const char*)this + 0x18 ),
+		*(const fn_0042b0fd_owner*)( (const char*)this + 0x28 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x005593bc
+void tKillShipsRequest::StreamIn( nDataStore::tInput& input )
+{
+	tRequestWithResponse::vfunction3( input );
+	nDataStore::operator>>( input, *(nDataStore::tStreamable*)( (char*)this + 0x18 ) )
+		>> *(std::vector<tMissionProfile::tMissionInfo>*)( (char*)this + 0x28 );
+}
+
+}

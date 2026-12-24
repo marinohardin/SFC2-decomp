@@ -302,3 +302,14 @@ fn_0052db7e_owner::iterator fn_0052db7e_owner::fn_0052dc29(iterator first, itera
 		return iterator(m_4->left);
 	}
 }
+
+// HYPOTHESIS: the _Erase of the same tree; +0x08 is its nil node.
+// FUNCTION: STARFLEETOP 0x0052dd79
+void fn_0052db7e_owner::fn_0052dd79(node * root)
+{
+	for (node * y = root; y != m_8; root = y) {
+		fn_0052dd79(y->right);
+		y = y->left;
+		operator delete(root);
+	}
+}
