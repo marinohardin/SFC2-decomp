@@ -6,6 +6,7 @@
 #include <new>
 #include "unsorted/fn_0060b5e6_Object.h"
 #include "unsorted/fn_0052aa9b_value.h"
+#include "unsorted/fn_0052a30b_elem.h"
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0060be49.
 struct fn_0060be49_elem
@@ -178,6 +179,151 @@ fn_0060b99a_result fn_0060bcd8_map::fn_0060b99a(fn_0060be49_elem* value)
 	if (j.m_0x00->m_0x0c < *(const int*)value)
 		return fn_0060b99a_result(fn_0060bcd8(x, y, value), true);
 	return fn_0060b99a_result(j, false);
+}
+
+// MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21), as
+// in unsorted/fn_005FB000.cpp.
+template<class _Np> inline _Np fn_TreeMin( _Np _P )
+{
+	while ( !*( (char*)*(_Np*)_P + 0x21 ) )
+		_P = *(_Np*)_P;
+	return ( _P );
+}
+
+template<class _Np> inline _Np fn_TreeMax( _Np _P )
+{
+	while ( !*( (char*)*( (_Np*)_P + 2 ) + 0x21 ) )
+		_P = *( (_Np*)_P + 2 );
+	return ( _P );
+}
+
+// HYPOTHESIS: the library's single-element erase of that set, as 0x005fb47a; the node's value is
+// destroyed through 0x005c8c2f.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0060ba35
+template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _P )
+{
+	// MATCH-ONLY: the nil node is read from the object (+0x8), a node's nil flag from +0x21, its
+	// colour from +0x20 and the size from +0x10, where the original's library kept them.
+	_Nodeptr _X;
+	_Nodeptr _Y = ( _P++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == *(_Nodeptr*)( (char*)this + 8 ) )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == *(_Nodeptr*)( (char*)this + 8 ) )
+		_X = _Left( _Y );
+	else
+		_Y = fn_TreeMin( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( *( (char*)_Y + 0x20 ), *( (char*)_Z + 0x20 ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == *(_Nodeptr*)( (char*)this + 8 ) )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = fn_TreeMin( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == *(_Nodeptr*)( (char*)this + 8 ) )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = fn_TreeMax( _X );
+	}
+	if ( *( (char*)_Y + 0x20 ) == 1 )
+	{
+		for ( ; _X != _Root() && *( (char*)_X + 0x20 ) == 1; _X = _Parent( _X ) )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( *( (char*)_W + 0x20 ) == 0 )
+				{
+					*( (char*)_W + 0x20 ) = 1;
+					*( (char*)_Parent( _X ) + 0x20 ) = 0;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( *( (char*)_Left( _W ) + 0x20 ) == 1 && *( (char*)_Right( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_W + 0x20 ) = 0;
+					continue;
+				}
+				else if ( *( (char*)_Right( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_Left( _W ) + 0x20 ) = 1;
+					*( (char*)_W + 0x20 ) = 0;
+					_Rrotate( _W );
+					_W = _Right( _Parent( _X ) );
+				}
+				*( (char*)_W + 0x20 ) = *( (char*)_Parent( _X ) + 0x20 );
+				*( (char*)_Parent( _X ) + 0x20 ) = 1;
+				*( (char*)_Right( _W ) + 0x20 ) = 1;
+				_Lrotate( _Parent( _X ) );
+				break;
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( *( (char*)_W + 0x20 ) == 0 )
+				{
+					*( (char*)_W + 0x20 ) = 1;
+					*( (char*)_Parent( _X ) + 0x20 ) = 0;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( *( (char*)_Right( _W ) + 0x20 ) == 1 && *( (char*)_Left( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_W + 0x20 ) = 0;
+					continue;
+				}
+				else if ( *( (char*)_Left( _W ) + 0x20 ) == 1 )
+				{
+					*( (char*)_Right( _W ) + 0x20 ) = 1;
+					*( (char*)_W + 0x20 ) = 0;
+					_Lrotate( _W );
+					_W = _Left( _Parent( _X ) );
+				}
+				*( (char*)_W + 0x20 ) = *( (char*)_Parent( _X ) + 0x20 );
+				*( (char*)_Parent( _X ) + 0x20 ) = 1;
+				*( (char*)_Left( _W ) + 0x20 ) = 1;
+				_Rrotate( _Parent( _X ) );
+				break;
+			}
+		*( (char*)_X + 0x20 ) = 1;
+	}
+	((fn_0052aa9b_value*)( (char*)_Y + 0xc ))->~fn_0052aa9b_value();
+	::operator delete( _Y );
+	--*(size_type*)( (char*)this + 0x10 );
+	return ( _P );
 }
 
 // HYPOTHESIS: that tree's recursive erase; the node's value, at +0xc, is destroyed as an

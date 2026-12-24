@@ -5,16 +5,16 @@
 // only in another unit and has no header yet, so the item class stands alone here. Only what this
 // destructor touches is declared: a cleanup member at 0x0060432e and a tOptex at +0x4.
 // HYPOTHESIS: a word at +0, then a tOptex member at +0x4.
-class tRemoveItem
-{
-public:
-	~tRemoveItem();
-	void fn_0060432e();
+#include "unsorted/tRemoveItem.h"
 
-protected:
-	int32u	field_00;
-	tOptex	field_04;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006041a1
 tRemoveItem::~tRemoveItem()
@@ -23,16 +23,16 @@ tRemoveItem::~tRemoveItem()
 }
 
 // HYPOTHESIS: a sibling item class of tRemoveItem with the same layout; its cleanup member is at 0x0060435f.
-class tRemoveItem_0060435f
-{
-public:
-	~tRemoveItem_0060435f();
-	void fn_0060435f();
+#include "unsorted/tRemoveItem_0060435f.h"
 
-protected:
-	int32u	field_00;
-	tOptex	field_04;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006041d0
 tRemoveItem_0060435f::~tRemoveItem_0060435f()
@@ -41,16 +41,16 @@ tRemoveItem_0060435f::~tRemoveItem_0060435f()
 }
 
 // HYPOTHESIS: a third sibling item class with the same layout; its cleanup member is at 0x00604390.
-class tRemoveItem_00604390
-{
-public:
-	~tRemoveItem_00604390();
-	void fn_00604390();
+#include "unsorted/tRemoveItem_00604390.h"
 
-protected:
-	int32u	field_00;
-	tOptex	field_04;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006041ff
 tRemoveItem_00604390::~tRemoveItem_00604390()

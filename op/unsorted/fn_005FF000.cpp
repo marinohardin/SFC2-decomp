@@ -7,6 +7,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/nAsyncClientPlayerProcedures__tTurnBreak.h"
 #include "unsorted/tPlayerInfoPanel.h"
+#include "unsorted/nAsyncClientPlayerProcedures__tInitialize.h"
 
 class tObject_005391b0;
 
@@ -89,6 +90,13 @@ public:
 	void*	fpPointer;
 	tOptex	fPointerOptex;
 };
+
+// FUNCTION: STARFLEETOP 0x005ff6e1
+void tPlayerInfoPanel::fn_005ff6e1( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncClientPlayerProcedures::tInitialize( (fn_005fe093_class*)this );
+}
 
 // FUNCTION: STARFLEETOP 0x005ff745
 void tPlayerInfoPanel::fn_005ff745( nSwitch::tAsyncProcedure** result )
