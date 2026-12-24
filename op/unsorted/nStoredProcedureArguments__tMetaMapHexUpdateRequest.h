@@ -10,6 +10,7 @@
 
 #include <vector>
 
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tMetaMapHex.h"
@@ -49,6 +50,13 @@ namespace nStoredProcedureArguments
 
 		std::vector<nDatabase::tDatabaseObjectUpdate> m_18;
 	};
+
+	// MATCH-ONLY: the exe shares the getter's code (0x0055e877) with other requests; it is called by
+	// the name the symbol table has.
+	inline const std::vector<nDatabase::tDatabaseObjectUpdate>& tMetaMapHexUpdateRequest::GetHexUpdateVector() const
+	{
+		return (const std::vector<nDatabase::tDatabaseObjectUpdate>&)( (const tGetCharactersRequest*)this )->fn_0055e877();
+	}
 
 };
 

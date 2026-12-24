@@ -12,7 +12,8 @@ using namespace nAsyncDatabaseProcedure;
 // original; Close itself is called out of line (0x0056027f).
 // (DataStoreInput.h defines it.)
 
-
+// The vector's destructor is out of line (0x005658b1, in unsorted/fn_005658B1.cpp).
+template<> std::vector<tPoliticalTensionMatrix>::~vector();
 
 
 // HYPOTHESIS: the callback for the database's answer: reads the matrix in from the database,

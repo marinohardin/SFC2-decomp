@@ -1,7 +1,7 @@
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_TransactionUpdateStores.h"
 #include "Common/MemberCallback.h"
 #include "Common/Exceptions/Validate.h"
-
+#include "unsorted/fn_00483376_owner.h"
 
 
 
@@ -186,7 +186,8 @@ void tTransactionUpdateStores::fn_00569c83( const nDataStore::tBuffer* pBuffer )
 	{
 		character.fn_0054385d( (fn_0054385d_source*)&*ship );
 		fpAsyncDatabase->vfunction44( *ship );
-		updatedShips.push_back( *ship );
+		// MATCH-ONLY: push_back, called as the unit that claims its body declares it.
+		( (fn_00483376_owner*)&updatedShips )->fn_00483376( (int)&*ship );
 		notifier.fn_005cba1f( ship->GetID() );
 	}
 	fpAsyncDatabase->vfunction42( (tServCharacter&)character );

@@ -11,8 +11,8 @@
 #include "unsorted/tShip.h"
 #include "unsorted/tAuctionItem.h"
 //
-//
-//
+// The game's out-of-line string inserter, by the name of its claim in unsorted/fn_00404000.cpp.
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 //
 //
 //
@@ -129,7 +129,7 @@ void tAuctionItem::SQLFillInsertStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillInsertStream( SQL );
 
-	*SQL << fBool_48 << ", '" << fn_006fc200( fString_4c ) << "', " << fID_5c.GetObjectID() << ", " << fInt_6c << ", " << fInt_70 << ", " << fDouble_78 << ", " << fInt_80 << ", " << fInt_84 << ", " << fInt_88 << ", " << fID_8c.GetObjectID() << ", " << fInt_9c << ", " << fInt_a0 << " )";
+	fn_00404e8a( *SQL << fBool_48 << ", '", fn_006fc200( fString_4c ) ) << "', " << fID_5c.GetObjectID() << ", " << fInt_6c << ", " << fInt_70 << ", " << fDouble_78 << ", " << fInt_80 << ", " << fInt_84 << ", " << fInt_88 << ", " << fID_8c.GetObjectID() << ", " << fInt_9c << ", " << fInt_a0 << " )";
 }
 
 // FUNCTION: STARFLEETOP 0x00545084
@@ -137,7 +137,7 @@ void tAuctionItem::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
 {
 	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
 
-	*SQL << "BiddingHasBegun=" << fBool_48 << ", ItemName='" << fn_006fc200( fString_4c ) << "', ItemID=" << fID_5c.GetObjectID() << ", ItemInfo=" << fInt_6c << ", AuctionValue=" << fInt_70 << ", AuctionRate=" << fDouble_78 << ", TurnOpened=" << fInt_80 << ", TurnToClose=" << fInt_84 << ", CurrentBid=" << fInt_88 << ", BidOwnerID=" << fID_8c.GetObjectID() << ", TurnBidMade=" << fInt_9c << ", BidMaximum=" << fInt_a0;
+	fn_00404e8a( *SQL << "BiddingHasBegun=" << fBool_48 << ", ItemName='", fn_006fc200( fString_4c ) ) << "', ItemID=" << fID_5c.GetObjectID() << ", ItemInfo=" << fInt_6c << ", AuctionValue=" << fInt_70 << ", AuctionRate=" << fDouble_78 << ", TurnOpened=" << fInt_80 << ", TurnToClose=" << fInt_84 << ", CurrentBid=" << fInt_88 << ", BidOwnerID=" << fID_8c.GetObjectID() << ", TurnBidMade=" << fInt_9c << ", BidMaximum=" << fInt_a0;
 }
 
 // FUNCTION: STARFLEETOP 0x00545221

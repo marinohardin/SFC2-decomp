@@ -67,16 +67,16 @@ void fn_0048333e_use( std::vector<tShip> * ships )
 	ships->~vector();
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00483376_owner
-{
-public:
-	int fn_00483376(int a1);
-	int fn_0048350d(int, int, int);
+#include "unsorted/fn_00483376_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00483376
 int fn_00483376_owner::fn_00483376(int a1)
