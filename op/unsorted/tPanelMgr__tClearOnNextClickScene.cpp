@@ -280,6 +280,17 @@ template<> void std::_Tree<int, std::pair<const int, unsigned long>, std::map<in
 	}
 }
 
+#include "unsorted/fn_00424ea9_map.h"
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x0055dd78; every tree with an 8-byte
+// value that needs no destroying shares it, and fn_00424ea9_map stands in for them.
+// FUNCTION: STARFLEETOP 0x0060ac82
+fn_00424ea9_map::iterator fn_00424ea9_map::fn_0060ac82( iterator it )
+{
+	FN_0055DD78_ERASE_BODY( node, it, fNode, fHead, fNil, fSize, 0x14, (void) 0 )
+}
+
 // HYPOTHESIS: the tree of 0x0060ab9d, by its range erase at 0x0060ab29.
 // MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
 // FUNCTION: STARFLEETOP 0x0060aee2

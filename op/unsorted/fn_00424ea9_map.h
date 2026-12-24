@@ -40,6 +40,9 @@ struct fn_00424ea9_map
 	void fn_00424ea9();
 	void fn_004250ee(node* n);
 	iterator fn_0060ac82(iterator it);
+	// HYPOTHESIS: the tree's left and right rotations, shared with other trees.
+	void fn_00556fd0(node* x);
+	void fn_00558526(node* x);
 
 	std::allocator<int> fAllocator;
 	std::less<int> fCompare;

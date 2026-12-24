@@ -234,6 +234,36 @@ void fn_0055baf2_Tree::fn_0055b422( const fn_0055baf2_Tree& other )
 #undef FN_COPY
 }
 
+#include "unsorted/fn_005f6ab1_object.h"
+
+// HYPOTHESIS: the library's _Buynode(parent, colour) of that tree, with the node of 0x0055baf2.
+inline fn_0055baf2_Node* fn_0055b48a_Buynode( fn_0055baf2_Node* parent, char color )
+{
+	fn_0055baf2_Node* y = (fn_0055baf2_Node*)operator new( sizeof(fn_0055baf2_Node) );
+	y->m04_parent = parent;
+	y->m228_color = color;
+	y->m229_isnil = 0;
+	return y;
+}
+
+// HYPOTHESIS: the object is the tree of 0x0055b36d, whose nodes have their nil flag at +0x229 too.
+// FUNCTION: STARFLEETOP 0x0055b48a
+void fn_005f6ab1_object::fn_0055b48a()
+{
+#define FN_TREE ((fn_0055b36d_tree*)this)
+#define FN_NIL ((fn_0055baf2_Node*&)FN_TREE->m_nil)
+#define FN_HEAD ((fn_0055baf2_Node*&)FN_TREE->m_head)
+	FN_NIL = fn_0055b48a_Buynode( 0, 1 );
+	FN_NIL->m229_isnil = 1;
+	FN_NIL->m00_left = 0, FN_NIL->m08_right = 0;
+	FN_HEAD = fn_0055b48a_Buynode( FN_NIL, 0 );
+	FN_HEAD->m00_left = FN_HEAD, FN_HEAD->m08_right = FN_HEAD;
+	FN_TREE->m_size = 0;
+#undef FN_TREE
+#undef FN_NIL
+#undef FN_HEAD
+}
+
 // HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
 // FUNCTION: STARFLEETOP 0x0055b4ec
 fn_0055b247_tree::iterator fn_0055b247_tree::fn_0055b4ec( iterator where )

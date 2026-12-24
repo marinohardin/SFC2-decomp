@@ -22,6 +22,30 @@ inline int fn_005e907e_owner::body_005e907e(int a1)
 
 #include "unsorted/tMetaClientMapPanel.h"
 
+#include <new>
+#include <vector>
+#include "unsorted/fn_005eaa12_elem.h"
+
+// Defined in unsorted/fn_005EA000.cpp (0x005eaa12).
+namespace std { template<> void _Construct( fn_005eaa12_elem* _P, const fn_005eaa12_elem& _V ); }
+
+// HYPOTHESIS: the library's vector copy constructor for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9013
+template<> std::vector< fn_005eaa12_elem >::vector( const std::vector< fn_005eaa12_elem >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005e9013_use( void* p, const std::vector< fn_005eaa12_elem >& other )
+{
+	new ( p ) std::vector< fn_005eaa12_elem >( other );
+}
+
 // FUNCTION: STARFLEETOP 0x005e907e
 void fn_005e907e_object::fn_005e907e( long arg )
 {
@@ -174,6 +198,32 @@ fn_005e95b8_object::~fn_005e95b8_object()
 	fn_005d97c1();
 }
 
+// MATCH-ONLY: the library's copy(), calling the element's assignment by the name its address has.
+inline tMetaMapNormalHex* fn_005e95d1_copy( tMetaMapNormalHex* _F, tMetaMapNormalHex* _L, tMetaMapNormalHex* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		_X->fn_005e7cf6( *_F );
+	return _X;
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e95d1
+template<> std::vector< tMetaMapNormalHex >::iterator std::vector< tMetaMapNormalHex >::erase( iterator first, iterator last )
+{
+	tMetaMapNormalHex *s = fn_005e95d1_copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e95d1_use( std::vector< tMetaMapNormalHex >& v )
+{
+	tMetaMapNormalHex* (std::vector< tMetaMapNormalHex >::*range_erase)( tMetaMapNormalHex*, tMetaMapNormalHex* ) = &std::vector< tMetaMapNormalHex >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
 #include "unsorted/fn_0060b19d_insert.h"
 
@@ -201,6 +251,39 @@ int fn_005e907e_owner::fn_005e96ee(int a1, int a2)
 	entry_t* first = *(entry_t**)(pad00 + 4);
 	fn_005e9f16(a1, 1, a2);
 	return (int)(*(entry_t**)(pad00 + 4) + ((entry_t*)a1 - first));
+}
+
+// MATCH-ONLY: the library's copy() and _Destroy(), calling the element's assignment and destructor
+// by the names their addresses have, as 0x005e92ef does.
+inline fn_005ea9ce_elem* fn_005e971b_copy( fn_005ea9ce_elem* _F, fn_005ea9ce_elem* _L, fn_005ea9ce_elem* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		((fn_005e4942_owner*)_X)->fn_005e4942( (const fn_005e4942_owner*)_F );
+	return _X;
+}
+
+inline void fn_005e971b_destroy( fn_005ea9ce_elem* _F, fn_005ea9ce_elem* _L )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005e0d50_owner*)_F)->fn_005e0d50();
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e971b
+template<> std::vector< fn_005ea9ce_elem >::iterator std::vector< fn_005ea9ce_elem >::erase( iterator first, iterator last )
+{
+	fn_005ea9ce_elem *s = fn_005e971b_copy( last, _Last, first );
+	fn_005e971b_destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e971b_use( std::vector< fn_005ea9ce_elem >& v )
+{
+	fn_005ea9ce_elem* (std::vector< fn_005ea9ce_elem >::*range_erase)( fn_005ea9ce_elem*, fn_005ea9ce_elem* ) = &std::vector< fn_005ea9ce_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
 }
 
 // HYPOTHESIS: the library's tree constructor (compare, multi flag, allocator); the key and value

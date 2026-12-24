@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "Common/Thread/Optex.h"
+#include "unsorted/nAsyncSecurityProcedures__tInitialize.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -68,6 +69,7 @@ public:
 // its name is not recovered.
 class fn_005d0689_owner {
 public:
+	void fn_005d061f( nAsyncSecurityProcedures::tInitialize** out );
 	void fn_005d0689( fn_005cf967_callback** out );
 	// HYPOTHESIS: the next two are taken to be members of the same class.
 	void fn_005d06f2( fn_005cf50a_callback** out );
@@ -77,6 +79,14 @@ public:
 	unsigned char fn_005d0689_padcc[ 4 ];
 	void* field_d0;
 };
+
+// FUNCTION: STARFLEETOP 0x005d061f
+void fn_005d0689_owner::fn_005d061f( nAsyncSecurityProcedures::tInitialize** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	// HYPOTHESIS: this class is the relay the procedure's constructor takes.
+	*out = new nAsyncSecurityProcedures::tInitialize( (fn_005cf925_class*)this, field_d0 );
+}
 
 // FUNCTION: STARFLEETOP 0x005d0689
 void fn_005d0689_owner::fn_005d0689( fn_005cf967_callback** out )

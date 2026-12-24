@@ -32,6 +32,8 @@ public:
 	// HYPOTHESIS: the tree's assignment (0x005f3bbb) and its copy of another tree (0x00556b5c).
 	fn_00556ae8_tree& operator=( const fn_00556ae8_tree& other );
 	void fn_00556b5c( const fn_00556ae8_tree& other );
+	// HYPOTHESIS: _Init(), with a nil node per tree.
+	void fn_00556bc4();
 
 	char	m_00[4];
 	node*	m_head;

@@ -18,7 +18,15 @@ public:
 class fn_005ef80b_holder
 {
 public:
+	fn_005ef80b_holder& fn_005ef7c1(const fn_005ef80b_holder& other);
 	void fn_005ef80b();
+
+	// HYPOTHESIS: std::auto_ptr's release, expanded in the assignment at 0x005ef7c1.
+	fn_005edda5_object* release() const
+	{
+		((fn_005ef80b_holder*)this)->m_owns = false;
+		return m_ptr;
+	}
 
 	bool m_owns;
 	fn_005edda5_object* m_ptr;
@@ -99,6 +107,24 @@ template<> std::vector<fn_005ef78c_elem>::~vector()
 }
 
 template class std::vector<fn_005ef78c_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// FUNCTION: STARFLEETOP 0x005ef7c1
+fn_005ef80b_holder& fn_005ef80b_holder::fn_005ef7c1(const fn_005ef80b_holder& other)
+{
+	if (m_ptr != other.m_ptr)
+	{
+		if (m_owns)
+			delete m_ptr;
+		m_owns = other.m_owns;
+		m_ptr = other.release();
+	}
+	else if (other.m_owns)
+	{
+		m_owns = true;
+		other.release();
+	}
+	return *this;
+}
 
 // FUNCTION: STARFLEETOP 0x005ef80b
 void fn_005ef80b_holder::fn_005ef80b()

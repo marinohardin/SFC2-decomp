@@ -92,6 +92,31 @@ void fn_00556ae8_tree::fn_00556b5c( const fn_00556ae8_tree& other )
 #undef FN_COPY
 }
 
+// HYPOTHESIS: the library's _Buynode(parent, colour) of that tree, with the node of 0x00556f08.
+inline fn_00556f08_Node* fn_00556bc4_Buynode( fn_00556f08_Node* parent, char color )
+{
+	fn_00556f08_Node* y = (fn_00556f08_Node*)operator new( sizeof(fn_00556f08_Node) );
+	y->m04_parent = parent;
+	y->mc8_color = color;
+	y->mc9_isnil = 0;
+	return y;
+}
+
+// FUNCTION: STARFLEETOP 0x00556bc4
+void fn_00556ae8_tree::fn_00556bc4()
+{
+#define FN_NIL ((fn_00556f08_Node*&)m_nil)
+#define FN_HEAD ((fn_00556f08_Node*&)m_head)
+	FN_NIL = fn_00556bc4_Buynode( 0, 1 );
+	FN_NIL->mc9_isnil = 1;
+	FN_NIL->m00_left = 0, FN_NIL->m08_right = 0;
+	FN_HEAD = fn_00556bc4_Buynode( FN_NIL, 0 );
+	FN_HEAD->m00_left = FN_HEAD, FN_HEAD->m08_right = FN_HEAD;
+	m_size = 0;
+#undef FN_NIL
+#undef FN_HEAD
+}
+
 // HYPOTHESIS: 0x00557180 constructs the value from another; it is declared with the value's
 // address as its integer argument.
 void fn_00557180(nDatabase::tID* _P, int32u _V);

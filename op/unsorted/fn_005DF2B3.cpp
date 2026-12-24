@@ -42,6 +42,16 @@ inline void tOptex::Leave() throw()
 #include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
 #include "Source/MetaClient/MetaClientNews/AsyncClientNewsProcedures/nAsyncClientNewsProcedure__tGetNewsResponse.h"
 #include "Source/MetaClient/MetaClientNews/AsyncClientNewsProcedures/nAsyncClientNewsProcedure__tNewsFlash.h"
+#include "unsorted/nAsyncClientNewsProcedures__tInitialize.h"
+
+// HYPOTHESIS: the casts name the constructor (0x005dca29) as it is claimed, on placeholder
+// classes for the relay (this panel) and for the news controller at +0xd8.
+// FUNCTION: STARFLEETOP 0x005df484
+void tMetaClientNewsPanel::fn_005df484( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*result = new nAsyncClientNewsProcedures::tInitialize( reinterpret_cast< fn_005dcb27_class* >( this ), reinterpret_cast< fn_005dd5a9_class* >( field_d8 ) );
+}
 
 // FUNCTION: STARFLEETOP 0x005df4ee
 void tMetaClientNewsPanel::fn_005df4ee( nSwitch::tAsyncProcedure** result )

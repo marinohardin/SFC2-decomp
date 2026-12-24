@@ -23,11 +23,15 @@ public:
 		iterator() {}
 		iterator(void *p) : m_00(p) {}
 		void fn_0042c66d();
+		iterator operator++(int) { iterator tmp = *this; fn_0042c66d(); return tmp; }
 		void *m_00;
 	};
 	iterator fn_0042b15f(iterator first, iterator last);
 	void fn_0042ba7f(void *node);
 	iterator fn_0042b81f(iterator it);
+	// HYPOTHESIS: the tree's left and right rotations, shared with other trees.
+	void fn_00556fd0(void *x);
+	void fn_00558526(void *x);
 	std::allocator<int> m_00;
 	std::less<int> m_01;
 	void **m_04;

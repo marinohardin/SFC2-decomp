@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include "Common/Thread/Optex.h"
+#include "unsorted/nAsyncInfoProcedures__tInitialize.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -51,12 +52,20 @@ public:
 // its name is not recovered.
 class fn_005d25e0_owner {
 public:
+	void fn_005d2576( nAsyncInfoProcedures::tInitialize** out );
 	void fn_005d25e0( fn_005d14e4_callback** out );
 	unsigned char fn_005d25e0_pad0[ 0xb8 ];
 	tOptex fAccess;
 	unsigned char fn_005d25e0_padcc[ 4 ];
 	void* field_d0;
 };
+
+// FUNCTION: STARFLEETOP 0x005d2576
+void fn_005d25e0_owner::fn_005d2576( nAsyncInfoProcedures::tInitialize** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncInfoProcedures::tInitialize( this, field_d0 );
+}
 
 // FUNCTION: STARFLEETOP 0x005d25e0
 void fn_005d25e0_owner::fn_005d25e0( fn_005d14e4_callback** out )

@@ -274,6 +274,15 @@ struct fn_0042ba7f_node
 	fn_0042ba7f_node* right;
 };
 
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: that tree's single-element erase, as 0x0055dd78; the value needs no destroying.
+// FUNCTION: STARFLEETOP 0x0042b81f
+tObject_0042ade3::iterator tObject_0042ade3::fn_0042b81f( iterator it )
+{
+	FN_0055DD78_ERASE_BODY( fn_0042ba7f_node, it, m_00, ( (fn_0042ba7f_node*) m_04 ), m_08, m_10, 0x18, (void) 0 )
+}
+
 // FUNCTION: STARFLEETOP 0x0042ba7f
 void tObject_0042ade3::fn_0042ba7f( void *node )
 {
@@ -489,8 +498,6 @@ fn_0042bd35_Tree::tPairib fn_0042bd35_Tree::fn_0042bd35(const tValue& v)
 		return tPairib(Insert(x, y, v), true);
 	return tPairib(p, false);
 }
-
-#include "unsorted/fn_0055dd78_erase.h"
 
 // HYPOTHESIS: that tree's single-element erase, as 0x0055dd78.
 // FUNCTION: STARFLEETOP 0x0042bde8
