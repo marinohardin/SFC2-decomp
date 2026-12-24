@@ -6,6 +6,17 @@
 #include "unsorted/tQuickTipMgr_SFC.h"
 #include "unsorted/fn_0046b742_Owner.h"
 
+// FUNCTION: STARFLEETOP 0x004c79ca
+void tQuickTipMgr_SFC::vfunction3()
+{
+	vfunction4();
+	if ( field_4 )
+	{
+		delete field_4;
+		field_4 = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004c79e6
 void tQuickTipMgr_SFC::fn_004c79e6()
 {
