@@ -13,6 +13,7 @@
 
 #include "Common/BaseTypes.h"
 
+#include <string>
 #include <vector>
 
 class tMetaLocationSpec;
@@ -30,6 +31,7 @@ public:
 	// HYPOTHESIS: a member of this class by its place after the destructor and by its use of the
 	// members at +0x08, +0x0c and +0x10.
 	void fn_00581ac0( std::vector< tServCharacter >& characters );
+	std::string fn_00581b70();
 	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
 
 private:
