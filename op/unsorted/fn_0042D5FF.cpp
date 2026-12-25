@@ -150,6 +150,9 @@ public:
 // MATCH-ONLY: declares the specialization defined below before its use.
 template<> std::list<std::string>::iterator std::list<std::string>::erase( iterator _P );
 
+// MATCH-ONLY: declares the specialization of the node allocation before its use.
+template<> std::list<long>::_Nodeptr std::list<long>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
 // MATCH-ONLY: named out here; inside list's own scope "allocator" is its member.
 typedef std::list<std::string> fn_0042d8e8_strings;
 
@@ -188,6 +191,18 @@ fn_0042d9ec_tree::~fn_0042d9ec_tree()
 	mSize = 0;
 	operator delete( mNil );
 	mNil = 0;
+}
+
+// HYPOTHESIS: the table names the list's element long, as tModelMgr declares it, but the node is
+// 0x18 bytes: the element here is 16 bytes (the lists that call it share the body).
+// MATCH-ONLY: the library's _Buynode written as a specialization with that node size.
+// FUNCTION: STARFLEETOP 0x0042d9c8
+template<> std::list<long>::_Nodeptr std::list<long>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 0x18 );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return _S;
 }
 
 // FUNCTION: STARFLEETOP 0x0042d9ec

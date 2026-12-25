@@ -1,6 +1,7 @@
 #include "unsorted/t3DVisual_Sun.h"
 #include "unsorted/fn_008cc620_object.h"
 #include "unsorted/tSphere.h"
+#include "unsorted/tViewer_0042fd3f.h"
 
 // FUNCTION: STARFLEETOP 0x0042f230
 t3DVisual_Sun::t3DVisual_Sun()
@@ -27,4 +28,15 @@ t3DVisual_Sun::~t3DVisual_Sun()
 float t3DVisual_Sun::vfunction10()
 {
 	return 60.0f;
+}
+
+// MATCH-ONLY: the original sets no return value, though the base's slot returns int.
+#pragma warning(disable:4716)
+// FUNCTION: STARFLEETOP 0x0042f358
+int t3DVisual_Sun::vfunction7(tViewer_0042fd3f *param_1, float param_2, int param_3)
+{
+	param_1->vfunction18(1);
+	param_1->vfunction20(5);
+	// HYPOTHESIS: the viewer is the object tSphere::vfunction4 takes.
+	g_008f5890.vfunction4((fn_0040f87f_Target *)param_1);
 }
