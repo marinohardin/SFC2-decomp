@@ -147,6 +147,8 @@ public:
     void fn_0044ea7e();
     // HYPOTHESIS: the class, from the calls with the bay as `this`; the result is unused by some.
     bool fn_00450021();
+    // HYPOTHESIS: launches the first shuttle field_148 marks; takes one off field_a0's value.
+    bool fn_0045013d();
     // HYPOTHESIS: the class of 0x0044f559 and the types of its last two arguments.
     void fn_0044f559(int param_1, int param_2, int param_3);
     bool fn_0044f93c();

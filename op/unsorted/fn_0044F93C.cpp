@@ -117,12 +117,30 @@ void tShuttleBaySystem::fn_0044fb0a(int param_1)
     field_328[param_1] = field_1c8[param_1];
 }
 
+// HYPOTHESIS: puts the four timers in order: a later one that is ahead of the one before it trades
+// places with it.
+// FUNCTION: STARFLEETOP 0x0044ff32
+void tShuttleBaySystem::fn_0044ff32()
+{
+    if (field_424 > field_400)
+    {
+        float value = field_400;
+        field_400 = field_424;
+        field_424.vfunction3(value);
+    }
+    if (field_400 > field_3dc)
+    {
+        float value = field_3dc;
+        field_3dc = field_400;
+        field_400.vfunction3(value);
+    }
+    if (field_3dc > field_3b8)
+    {
+        float value = field_3b8;
+        field_3b8 = field_3dc;
+        field_3dc.vfunction3(value);
+    }
+}
+
 // The implicit assignment of tMinMaxFloat.
 // FUNCTION: STARFLEETOP 0x0044fff4 ??4tMinMaxFloat@@QAEAAV0@ABV0@@Z
-
-// MATCH-ONLY: never called; makes VC6 emit the assignment above.
-void fn_0044fff4_use(tMinMaxFloat& a, const tMinMaxFloat& b)
-{
-    tMinMaxFloat& (tMinMaxFloat::*assign)(const tMinMaxFloat&) = &tMinMaxFloat::operator=;
-    (a.*assign)(b);
-}
