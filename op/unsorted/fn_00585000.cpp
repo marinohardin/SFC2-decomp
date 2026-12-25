@@ -835,20 +835,20 @@ void fn_00585bde_owner::fn_00585bde()
 	guard.Leave();
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x150; its name is not known.
-class fn_00585c60_owner {
-public:
-	int fn_00585c60();
-	int fn_00585c7b();
-	int fn_00585c96();
-	int fn_00585cb1();
-	tOptex fAccess;
-	char fn_00585c60_pad0[0x148 - sizeof(tOptex)];
-	int fValue3;
-	int fValue0;
-	int fValue;
-	int fValue2;
-};
+#include "unsorted/fn_00585c60_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585c60
 int fn_00585c60_owner::fn_00585c60()

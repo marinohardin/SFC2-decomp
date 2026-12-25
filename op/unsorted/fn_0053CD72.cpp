@@ -10,18 +10,18 @@
 #include "unsorted/tTeamMissionCompleteResults.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0053cf1f_owner
-{
-public:
-	int fn_0053cf1f(int a1);
-	int fn_0053cf87(int, int, int);
-	int fn_0053cf30(int, int);
-	void fn_0053ce5f(int);
+#include "unsorted/fn_0053cf1f_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the output operator of the same vector; the element is passed to the tStreamable
 // operator unadjusted.

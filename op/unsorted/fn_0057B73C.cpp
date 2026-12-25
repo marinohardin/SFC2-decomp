@@ -13,17 +13,29 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/c_00546286.h"
+#include "unsorted/fn_0053cf1f_owner.h"
+#include "unsorted/fn_00586017_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/fn_005a616c_class.h"
+#include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
+#include "unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateShipsRequest.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/tMissionCompleteResults.h"
+#include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tSpecEntry.h"
+#include "unsorted/tTeamMissionCompleteResults.h"
 
 using nException::tBaseException;
 
-// Defined in unsorted/fn_00404000.cpp and unsorted/fn_00483000.cpp (0x0048333e).
+// Defined in unsorted/fn_00404000.cpp, unsorted/fn_00483000.cpp (0x0048333e) and
+// unsorted/fn_0045D000.cpp (0x0045d001).
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 template<> std::vector< tShip >::~vector();
+template<> std::vector< tShip >& std::vector< tShip >::operator=( const std::vector< tShip >& _X );
 
 extern "C" int atexit(void (*func)(void));
 
@@ -67,6 +79,47 @@ void nAsyncMissionProcedures::tForfeitCharacter::fn_0057b73c( const nDataStore::
 	nStoredProcedureArguments::tUpdateShipsRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ) );
 	request.fn_0055c896( (const std::vector< nDatabase::tDatabaseObjectUpdate >&)ships );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 7, &request );
+}
+
+// HYPOTHESIS: the callback for the answer to the update 0x0057b73c sends: makes the results of a
+// mission with one team, the character that forfeits and its ships, sends them on as the answer
+// to a ready to play request and tells the players.
+// MATCH-ONLY: the casts reach the folded getters under the names the symbol table has (0x006fd600,
+// 0x0055d2b3, 0x00598e8d) and the vector's push_back as the claim of its body (0x0053cf1f) declares
+// it; tObject_005d27f1 is laid out as fn_005d2a41_Object.
+// FUNCTION: STARFLEETOP 0x0057b8de
+void nAsyncMissionProcedures::tForfeitCharacter::fn_0057b8de( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tUpdateShipsRequest::tUpdateShipsResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_88 ) << "Updated ships" << nLog::report;
+	if( ( (tBaseException&)response ).tBaseException::GetFile() )
+	{
+		nLog::error << "Tried to update ships, but the ship objects are not included in the message" << nLog::report;
+		throw;
+	}
+
+	tMissionCompleteResults results;
+	tTeamMissionCompleteResults team;
+	results.m_0c = field_48.field_1c;
+	team.field_0xc = 0;
+	team.field_0x10 = field_48.field_0c;
+	team.field_0x20 = (const std::vector< tShip >&)( (tSpecEntry&)response ).fn_0055d2b3();
+	team.field_0x30 = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00586141();
+	team.field_0x34 = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_0058615c();
+	team.field_0x38 = 0;
+	team.field_0x4c = -1;
+	team.field_0x3c = "";
+	team.field_0x50 = 0;
+	( (fn_0053cf1f_owner*)&results.m_20 )->fn_0053cf1f( (int)&team );
+
+	vfunction3();
+
+	nStoredProcedureArguments::tReadyToPlayRequest::tResponse message( results, field_48.field_0c, field_78, true );
+	field_1c->fn_00714020( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d30c2().Get(), 2, &message );
+	fn_005a616c_class().fn_005a616c( std::string( field_78 + " has forfeited a mission." ), 0, 3, 3, 0 );
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
