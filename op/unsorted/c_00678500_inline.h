@@ -6,6 +6,7 @@
 #define c_00678500_inline_h 1
 
 #include "unsorted/c_00678500_members.h"
+#include "unsorted/fn_00678aa0_Tree.h"
 
 // MATCH-ONLY: first in this header, so that the pair's destructors are compiled without the limit set
 // below. The copy out of line calls the destructor; the destructors compiled after it expand it.
@@ -29,7 +30,7 @@ inline void fn_00678ea0_tree::fn_00678aa0( node* root )
 {
 	for( node* y = root; y != m_nil; root = y )
 	{
-		fn_00678aa0( y->right );
+		( (fn_00678aa0_Tree*)this )->fn_00678aa0( (fn_00678aa0_Node*)y->right );	// by the name 0x00678aa0 is claimed under
 		y = y->left;
 		fn_destroy( &root->value );
 		operator delete( root );
