@@ -104,9 +104,12 @@ void tCallStack::ClearStackInfo()
 void tCallStack::CompactStack()
 {
 	std::string* newEnd = std::remove_if( fCallStack, fCallStack + fCallStackSize, tCompactStackPred() );
-#line 169 "F:\\Projects\\Taldren\\Projects\\Common\\Debug\\CallStack.cpp"
-	validate( newEnd - fCallStack >= 0 );
-#line 110 "op/Common/Debug/CallStack.cpp"
+	// MATCH-ONLY: validate( newEnd - fCallStack >= 0 ), written out for the original's path and line
+	if( !(newEnd - fCallStack >= 0) )
+	{
+		nException::tValidationFailed failed( "newEnd - fCallStack >= 0", "F:\\Projects\\Taldren\\Projects\\Common\\Debug\\CallStack.cpp", 169 );
+		failed.ReportException();
+	}
 
 	int32u newSize = newEnd - fCallStack;
 	for( int32u i = newSize; i < fCallStackSize; i++ )
