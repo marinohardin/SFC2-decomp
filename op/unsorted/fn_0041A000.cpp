@@ -110,8 +110,34 @@ void tEntityShip::fn_0041a164()
 	}
 }
 
+// HYPOTHESIS: the library's operator<<(int). Not exact: the analysis splits off the tail after
+// the catch block (0x0041a2a9), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization; getloc is called by the name 0x00402b73 is claimed under.
+// FUNCTION: STARFLEETOP 0x0041a1c9
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( int _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( ((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
+		fmtflags _Bfl = flags() & basefield;
+		long _Y = ( _Bfl == oct || _Bfl == hex ) ? (long)(unsigned int)_X : (long)_X;
+		_TRY_IO_BEGIN
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _Y ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
+#pragma inline_depth()
+
 // HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
-// the catch block. MATCH-ONLY: written as a specialization.
+// the catch block (0x0041a3bc), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization; getloc is called by the name 0x00402b73 is claimed under.
 // FUNCTION: STARFLEETOP 0x0041a2f0
 template<>
 inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X )
@@ -119,7 +145,7 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 	iostate _St = goodbit;
 	const sentry _Ok( *this );
 	if ( _Ok )
-		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		{const _Nput &_Fac = std::use_facet( ((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
 		_TRY_IO_BEGIN
 		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
 			_St |= badbit;
@@ -174,6 +200,39 @@ template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx()
 // MATCH-ONLY: never called; makes this unit emit opfx.
 #pragma inline_depth( 0 )
 void fn_0041a652_use( std::ostream &stream ) { stream.opfx(); }
+#pragma inline_depth()
+
+namespace std
+{
+// HYPOTHESIS: the library's operator<<(ostream&, char). Not exact: the analysis splits off the tail
+// after the catch block (0x0041a786), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization.
+// FUNCTION: STARFLEETOP 0x0041a682
+template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( basic_ostream<char, char_traits<char> >& _O, char _C )
+{
+	std::ios_base::iostate _St = std::ios_base::goodbit;
+	const std::basic_ostream<char, std::char_traits<char> >::sentry _Ok( _O );
+	if ( _Ok )
+		{size_t _M = _O.width() <= 1 ? 0 : _O.width() - 1;
+		_TRY_IO_BEGIN
+		if ( ( _O.flags() & std::ios_base::adjustfield ) != std::ios_base::left )
+			for ( ; _St == std::ios_base::goodbit && 0 < _M; --_M )
+				if ( _O.rdbuf()->sputc( _O.fill() ) == EOF )
+					_St |= std::ios_base::badbit;
+		if ( _St == std::ios_base::goodbit && _O.rdbuf()->sputc( _C ) == EOF )
+			_St |= std::ios_base::badbit;
+		for ( ; _St == std::ios_base::goodbit && 0 < _M; --_M )
+			if ( _O.rdbuf()->sputc( _O.fill() ) == EOF )
+				_St |= std::ios_base::badbit;
+		_CATCH_IO_( _O )}
+	_O.width( 0 );
+	_O.setstate( _St );
+	return _O;
+}
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a682_use( std::ostream &stream, char value ) { stream << value; }
 #pragma inline_depth()
 
 // The library's num_put<char>::_Ifmt: builds the printf format of an integer. MATCH-ONLY: written as
