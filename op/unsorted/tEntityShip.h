@@ -570,7 +570,7 @@ public:
 	tPoint3 field_8f4;
 	tPoint3 field_900;
 	tPoint3 field_90c;
-	char pad918[0x928 - 0x918];
+	tPoint3 field_918; float field_924;	// HYPOTHESIS: a test point and its signed radius (0x00422737)
 	short field_928;
 	short field_92a;
 	short field_92c;
