@@ -194,6 +194,9 @@ void tEntity_DirectFire::fn_0041cd78()
 	}
 }
 
+// HYPOTHESIS: two places differ. The original divides with fdivr and then drops the elapsed time;
+// this copies it first. The original pushes the member at +0x1d8 whole, as an int parameter of
+// slot 26 would; tPhysicalEntity declares that parameter a char.
 // FUNCTION: STARFLEETOP 0x0041cf1d
 void tEntity_DirectFire::vfunction3()
 {
@@ -259,7 +262,10 @@ void tEntity_DirectFire::vfunction3()
 			// The target is gone: the end of the beam moves on from where it last was.
 			tPoint3 point = field_0x24a;
 			point = point - from;
-			float scale = (g_0090bef0 - field_0x260) * 60.0 + 1.0;
+			double since = g_0090bef0 - field_0x260;
+			since *= 60.0;
+			since += 1.0;
+			float scale = since;
 			point = point * scale;
 			point = point + from;
 			((tFx_Base *)field_0x1f0)->vfunction12(from, point, fraction);

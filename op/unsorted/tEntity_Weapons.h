@@ -103,6 +103,7 @@ class tEntity_PPDFire : public tEntity_Weapon
 {
 public:
 	tEntity_PPDFire();
+	virtual ~tEntity_PPDFire();
 
 	// Overrides tEntity_Weapon's stream archive slot (0x0041d5be).
 	virtual void vfunction11(tSFCStream &s, int32u mode);
