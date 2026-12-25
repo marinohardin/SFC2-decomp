@@ -6,13 +6,14 @@
 #define tCastMgr_h
 
 #include "Tiger/tFile.h"
+#include "Tiger/tstring.h"
+#include "unsorted/fn_006780a0_map.h"
 #include <vector>
 
 // HYPOTHESIS: the map tCastMgr holds at +0x180. It is not this compiler's own std::map (0x10
 // bytes, one static nil node): its tree keeps an allocator byte at +0, a comparison byte at +1,
 // the head node at +4, a nil node of its own at +8, the multi flag at +0xc and the size at
 // +0x10, and the constructor builds both nodes inline. Each node holds 8 bytes of value at +0xc.
-// Only the constructor is declared yet.
 struct fn_00675db0_map
 {
 	struct node
@@ -36,6 +37,11 @@ struct fn_00675db0_map
 		: allocator( al ), key_compare( pred ), _Multi( false )
 	{
 		_Init();
+	}
+	// The original's out-of-line copy of this destructor is 0x006780a0.
+	~fn_00675db0_map()
+	{
+		( (fn_006780a0_map *)this )->destroyMember();
 	}
 	void _Init()
 	{
@@ -65,24 +71,46 @@ struct fn_00675db0_map
 	unsigned int	_Size;
 };
 
+// HYPOTHESIS: the 0x34-byte entries of field_194: a file name, then its length at +0x30.
+struct fn_00675fe0_Entry
+{
+	tString	name;
+	char	field_28[0x8];
+	unsigned int	length;
+};
+
 // HYPOTHESIS: the array tCastMgr holds at +0x194, laid out like std::vector (an allocator
-// byte and three pointers). The constructor sets no unwind state after it or the map, so neither
-// has a destructor this compiler sees; only the constructor is declared yet.
+// byte and three pointers).
 struct fn_00675db0_vector
 {
 	struct _A
 	{
+		void deallocate( void* p, unsigned int )
+		{
+			operator delete( p );
+		}
 	};
 
 	fn_00675db0_vector( const _A& al = _A() )
 		: allocator( al ), _First( 0 ), _Last( 0 ), _End( 0 )
 	{
 	}
+	~fn_00675db0_vector()
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = 0, _Last = 0, _End = 0;
+	}
+	void _Destroy( fn_00675fe0_Entry* first, fn_00675fe0_Entry* last )
+	{
+		for ( ; first != last; ++first )
+			first->~fn_00675fe0_Entry();
+	}
 
 	_A	allocator;
-	void**	_First;
-	void**	_Last;
-	void**	_End;
+	fn_00675fe0_Entry*	_First;
+	fn_00675fe0_Entry*	_Last;
+	fn_00675fe0_Entry*	_End;
 };
 
 // HYPOTHESIS: the layout is read from the constructor alone; the element types of the
@@ -94,7 +122,8 @@ public:
 	virtual ~tCastMgr();
 	void* scalar_deleting_destructor(unsigned char flags);
 	virtual void vfunction1();
-	void fn_00675d90();
+	// MATCH-ONLY: throw(): the constructor (0x00675db0) sets no unwind state before this call.
+	void fn_00675d90() throw();
 	int fn_00675f90( unsigned int limit, int base );
 	unsigned char fn_00675fe0( unsigned int pos );
 

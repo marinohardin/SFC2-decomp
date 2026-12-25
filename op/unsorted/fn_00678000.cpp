@@ -39,18 +39,7 @@ void* tCastMgr::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
-#include "unsorted/fn_0060fd00_tree.h"
-#include "unsorted/fn_006786d0_Tree.h"
-
-// HYPOTHESIS: the SDK library match names 0x006780a0 ~map of map<char, eMapObjectType>, as it does
-// 0x0060fd00. Its _Erase, 0x006786d0, is a copy of its own, so the original's map differs in type;
-// the key and value types are not recovered.
-class fn_006780a0_map : public fn_0060fd00_tree<fn_006780a0_map>
-{
-public:
-	void	fn_006780a0();
-	void	eraseRight( _Nodeptr root ) { ( (fn_006786d0_Tree *)this )->fn_006786d0( (fn_006786d0_Node *)root ); }
-};
+#include "unsorted/fn_006780a0_map.h"
 
 // The map's destructor.
 // FUNCTION: STARFLEETOP 0x006780a0

@@ -111,14 +111,6 @@ inline tBoundAsset::tBoundAsset() { field_5E = 0; field_5C = 0; }	// MATCH-ONLY:
 
 
 
-// HYPOTHESIS: the 0x34-byte entries of field_194: a file name, then its length at +0x30.
-struct fn_00675fe0_Entry
-{
-	tString	name;
-	char	field_28[0x8];
-	unsigned int	length;
-};
-
 // FUNCTION: STARFLEETOP 0x00675db0
 tCastMgr::tCastMgr()
 	: field_108( 0x4000 )
@@ -187,19 +179,15 @@ int tCastMgr::fn_00675f90( unsigned int limit, int base )
 // FUNCTION: STARFLEETOP 0x00675fe0
 unsigned char tCastMgr::fn_00675fe0( unsigned int pos )
 {
-	fn_00675fe0_Entry* e = (fn_00675fe0_Entry*)field_194._First;
 	unsigned int total = 0;
 	int index = 1;
-	for ( ; e != (fn_00675fe0_Entry*)field_194._Last; e++, index++ )
+	for ( fn_00675fe0_Entry* e = field_194._First; e != field_194._Last; e++, index++ )
 	{
-		unsigned int next = total + e->length;
-		total = next;
-		if ( pos <= next )
+		if ( pos <= total + e->length )
 		{
 			if ( index != field_1a4 )
 			{
-				tBufFile* file = &field_108;
-				file->mClose();
+				( &field_108 )->mClose();
 				tString name( e->name + ".q3");
 				tString path( name.mCharStr() );
 				tString::iterator it = path.mStrRChr( '\\' );
@@ -210,7 +198,7 @@ unsigned char tCastMgr::fn_00675fe0( unsigned int pos )
 				}
 				char* dest = field_04;
 				strcpy( dest, path.mCharStr() );
-				if ( !file->mOpenForRead( dest ) )
+				if ( !( &field_108 )->mOpenForRead( dest ) )
 				{
 					int id = fn_006741e0( "tQ3Error_Q3CAST_OpeningFile" );
 					static tString sEmpty( g_0083b344 );
@@ -223,6 +211,7 @@ unsigned char tCastMgr::fn_00675fe0( unsigned int pos )
 			}
 			return 1;
 		}
+		total += e->length;
 	}
 	return 0;
 }
