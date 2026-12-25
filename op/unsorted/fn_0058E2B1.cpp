@@ -78,6 +78,9 @@ inline void tOptex::Leave() throw()
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_0053434b_object.h"
 #include "unsorted/fn_0058efb1_owner.h"
+#include "unsorted/fn_0058d7fa_owner.h"
+#include "unsorted/fn_005cf073_owner.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
@@ -160,6 +163,112 @@ int fn_0058eab0_owner::fn_0058eab0()
 	tOptex::tGuard guard( &m_b8 );
 
 	return m_118;
+}
+
+// Fills the two waiting lists with the ship entries of the class types 3 to 16 and with the fighter
+// entries, the earliest year first.
+// HYPOTHESIS: the class of the types' getter and of the year's getter, as in 0x0058c202.
+// MATCH-ONLY: the casts name the folded getters, push_back and erase as claimed.
+// FUNCTION: STARFLEETOP 0x0058ead3
+void fn_0058d7fa_owner::fn_0058ead3()
+{
+	if( m_d0 != NULL )
+	{
+		std::vector< tSpecEntry >& ships = *(std::vector< tSpecEntry >*)( (fn_005cf073_owner*)m_d0 )->fn_005cf073();
+		std::vector< tFighterSpecEntry >& fighters = (std::vector< tFighterSpecEntry >&)( (tMetaClientMapQueue*)m_d0 )->fn_0058c2e1();
+		long year;
+
+		fn_005717f7_vector waitingShips;
+		if( !ships.empty() )
+		{
+			std::vector< tSpecEntry >::iterator ship;
+			for( ship = ships.begin(); ship != ships.end(); ++ship )
+			{
+				if( ship->fn_00559cb4() > 2 && ship->fn_00559cb4() <= 16 )
+				{
+					year = ( (fn_0053434b_object*)ship )->fn_0053434b();
+					break;
+				}
+			}
+			for( ship = ships.begin(); ship != ships.end(); ++ship )
+			{
+				if( ship->fn_00559cb4() > 2 && ship->fn_00559cb4() <= 16 )
+				{
+					( (fn_00571a58_owner*)&waitingShips )->fn_00571a69( (int)&ship );
+					if( ( (fn_0053434b_object*)ship )->fn_0053434b() < year )
+					{
+						year = ( (fn_0053434b_object*)ship )->fn_0053434b();
+					}
+				}
+			}
+		}
+		while( !( (std::vector< void* >&)waitingShips ).empty() )
+		{
+			long next = year;
+			std::vector< void* >::iterator i = ( (std::vector< void* >&)waitingShips ).begin();
+			while( i != ( (std::vector< void* >&)waitingShips ).end() )
+			{
+				if( ( (fn_0053434b_object*)*i )->fn_0053434b() <= year )
+				{
+					( (fn_00571a58_owner*)&m_11c )->fn_00571a69( (int)i );
+					i = ( (std::vector< void* >&)waitingShips ).erase( i );
+				}
+				else if( i != ( (std::vector< void* >&)waitingShips ).end() )
+				{
+					if( next == year )
+					{
+						next = ( (fn_0053434b_object*)*i )->fn_0053434b();
+					}
+					else if( ( (fn_0053434b_object*)*i )->fn_0053434b() < next )
+					{
+						next = ( (fn_0053434b_object*)*i )->fn_0053434b();
+					}
+					++i;
+				}
+			}
+			year = next;
+		}
+
+		fn_005717f7_vector waitingFighters;
+		if( !fighters.empty() )
+		{
+			year = fighters.begin()->field_40;
+			for( std::vector< tFighterSpecEntry >::iterator fighter = fighters.begin(); fighter != fighters.end(); ++fighter )
+			{
+				( (fn_0058efb1_owner*)&waitingFighters )->fn_0058efb1( (int)&fighter );
+				if( fighter->field_40 < year )
+				{
+					year = fighter->field_40;
+				}
+			}
+		}
+		while( !( (std::vector< void* >&)waitingFighters ).empty() )
+		{
+			long next = year;
+			std::vector< void* >::iterator i = ( (std::vector< void* >&)waitingFighters ).begin();
+			while( i != ( (std::vector< void* >&)waitingFighters ).end() )
+			{
+				if( ( (tFighterSpecEntry*)*i )->field_40 <= year )
+				{
+					( (fn_0058efb1_owner*)&m_12c )->fn_0058efb1( (int)i );
+					i = ( (std::vector< void* >&)waitingFighters ).erase( i );
+				}
+				else if( i != ( (std::vector< void* >&)waitingFighters ).end() )
+				{
+					if( next == year )
+					{
+						next = ( (tFighterSpecEntry*)*i )->field_40;
+					}
+					else if( ( (tFighterSpecEntry*)*i )->field_40 < next )
+					{
+						next = ( (tFighterSpecEntry*)*i )->field_40;
+					}
+					++i;
+				}
+			}
+			year = next;
+		}
+	}
 }
 
 // Moves the ship and fighter entries whose year has come from the waiting lists to the new ones.
