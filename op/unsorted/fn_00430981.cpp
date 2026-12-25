@@ -22,12 +22,15 @@ void* __fastcall fn_004309ad( void* object )
 #include "unsorted/fn_0060f640_str.h"
 
 // HYPOTHESIS: a player's packet queue, two pointers. It has a destructor: the owner's
-// destructor (0x00430a2c, not written yet) destroys one at +0x38, an array of six at +0x40 and one
+// destructor (0x00430a2c) destroys one at +0x38, an array of six at +0x40 and one
 // more object at +0x70, taken to be a queue as well.
+void __fastcall fn_00430922( void** head );
+
 class fn_00430ae7_Queue
 {
 public:
-	~fn_00430ae7_Queue();
+	// MATCH-ONLY: the original calls 0x00430922, claimed as a free fastcall function.
+	~fn_00430ae7_Queue() { fn_00430922( &m_0 ); }
 
 	void	*m_0;
 	void	*m_4;
@@ -62,6 +65,11 @@ public:
 // FUNCTION: STARFLEETOP 0x00430a16
 // FUNCTION: STARFLEETOP 0x00430a0c
 fn_00430ae7_Object g_008f5b08;
+
+// FUNCTION: STARFLEETOP 0x00430a2c
+fn_00430ae7_Object::~fn_00430ae7_Object()
+{
+}
 
 // HYPOTHESIS: a global std::vector; the element type is unknown.
 // FUNCTION: STARFLEETOP 0x00430ab4

@@ -16,7 +16,7 @@ class c_0043127f_src_name;
 class fn_0060f640_str;
 class tSFCCallback;
 struct tNetMsg;
-struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
+struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in c_tNetControl_8CC4_entry.h
 
 // HYPOTHESIS: an entry of the port list fn_004329af returns; 0x0060f6d0 returns its name.
 // tNetControl.cpp declares a class with the same getter only inside that unit.
@@ -194,6 +194,8 @@ public:
 	void fn_00433f3e();	// 0x0046ed6a and 0x0045bed7 call it with gNetControl in ecx and no arguments
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
+	void fn_00434289();
+	void fn_004342ad();
 	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown
 	// HYPOTHESIS: argument types from the pushes of 0x0045bed7 only; the first is a c_str(). It
 	// returns a byte: al is cleared on one path and holds 0x004584d9's int, not normalized, on the other.
