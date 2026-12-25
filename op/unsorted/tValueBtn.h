@@ -44,7 +44,7 @@ typedef char tButton_size_is_0x110[ sizeof( tButton ) == 0x110 ? 1 : -1 ];
 // Slot 43 is overridden by 0x00686ef0 (tPoint, ret 4): it steps the state at +0x70 (back to 0
 // past field_140), hands the control to tControl's state machine (+0x74, 0x0067f090 with 2 and
 // 0), calls slot 41, and gives the tValue<long> at +0x114 (its slot 1) the value of slot 19.
-// HYPOTHESIS: the override is not declared yet; tControl.h declares slot 43.
+// The body is in tValueBtn.cpp.
 class tValueBtn : public tButton, public tVisNotifiee
 {
 public:

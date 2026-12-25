@@ -6,16 +6,18 @@
 #define TACTIONUSER_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: this unit holds the out-of-line copy
 #define TVISNOTIFIEE_OUT_OF_LINE_CONSTRUCTOR __declspec(dllexport)	// MATCH-ONLY: and tVisNotifiee's
 #define TVISOBJECT_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: and tVisObject's
+#define tButtonAsset_strings 1	// tTextButton's destructor makes no call for its c_00684c00
 #include "unsorted/tActionUser.h"
 #include "unsorted/tPushBtnBase.h"
 
-// The class is in unsorted/tPushRect.h; empty lines keep the line numbers.
 #include "unsorted/tPushRect.h"
 #include "unsorted/tVisSprite.h"
+#include "unsorted/tTextButton.h"
 
-
-
-
+// MATCH-ONLY: the destructors below expand these, which other units define out of line.
+inline tControl::~tControl() { fn_00686060(); }
+inline tButton::~tButton() {}
+inline tPushBtnBase::~tPushBtnBase() {}
 
 // The out-of-line copy of tVisNotifiee's constructor (it stores vftable 0x007a1eec).
 // MATCH-ONLY: dllexport on the inline constructor makes VC6 emit it and still inline it below.
@@ -50,11 +52,16 @@ void fn_emit_006870f0( tVisSprite *p )
 	p->tVisSprite::~tVisSprite();
 }
 
-// MATCH-ONLY: tPushRect's destructor has no address of its own: the deleting destructor calls
-// the tPushBtnBase destructor directly, as for an implicit or empty one, and this definition
-// only makes the compiler emit it.
+// tPushRect's destructor, with those of its bases expanded.
 // FUNCTION: STARFLEETOP 0x00687140
+// FUNCTION: STARFLEETOP 0x00687160
 tPushRect::~tPushRect()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00687220
+// FUNCTION: STARFLEETOP 0x00687240
+tTextButton::~tTextButton()
 {
 }
 
@@ -63,4 +70,10 @@ tPushRect::~tPushRect()
 tVisSprite *fn_emit_006870d0()
 {
 	return new tVisSprite;
+}
+
+// MATCH-ONLY: the same for tPushRect's vftable: its destructor's own store is optimized away.
+tPushRect *fn_emit_00687140()
+{
+	return new tPushRect;
 }

@@ -130,3 +130,34 @@ void tValueBtn::vfunction21( int n )
 		vfunction42();
 	}
 }
+
+// HYPOTHESIS: free cdecl functions, called when the string at +0xe4 contains '.'; tPushBtnBase
+// calls the first the same way.
+void fn_0067f830( tVisObject *object, const char *name, int a, int b, int c );
+void fn_0067fc40( tVisObject *object, const char *name );
+
+// FUNCTION: STARFLEETOP 0x00686ef0
+void tValueBtn::vfunction43( tPoint pt )
+{
+	field_70++;
+	if ( field_70 > field_140 || field_70 < 0 )
+		field_70 = 0;
+	field_74.fn_0067f090( (tVisGroup *)(tVisObject *)this, 2, 0 );
+	vfunction42();
+	if ( (unsigned int)field_e4.find( '.' ) < (unsigned int)field_e4.mStrLen() )
+	{
+		if ( field_70 == 1 )
+			fn_0067f830( this, field_e4.mCharStr(), 0, 0, 0 );
+		if ( field_70 == 0 )
+			fn_0067fc40( this, field_e4.mCharStr() );
+	}
+	if ( field_0x4 )
+	{
+		tValue<long> *value = dynamic_cast< tValue<long> * >( field_0x4 );
+		if ( value )
+		{
+			long state = vfunction20();
+			value->vfunction2( state );
+		}
+	}
+}
