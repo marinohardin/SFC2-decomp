@@ -19,6 +19,7 @@ public:
 	void fn_005efaf1( int index );
 	void fn_005efb0d( int index );
 	void fn_005ef969();
+	bool fn_005ef99f();
 
 	bool m_0;
 	std::string m_names[7];
