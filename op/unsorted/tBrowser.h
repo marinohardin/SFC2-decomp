@@ -7,7 +7,9 @@
 #ifndef tBrowser_h
 #define tBrowser_h 1
 
+#include <vector>
 #include "Tiger/tstring.h"
+#include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
 class fn_0068d830_Item;	// unsorted/tHtmlParser.h
@@ -24,12 +26,13 @@ public:
 	void fn_0068b120();	// drops the parsed page; HYPOTHESIS: a vftable slot not declared here
 	virtual void vfunction24( const tString &s );	// 0x004c5744: assigns the string to field_68
 
-	unsigned char field_64[ 0x68 - 0x64 ];
+	int field_64;	// HYPOTHESIS: the type; the constructor clears it
 	// HYPOTHESIS: the page's name: slot 24 (0x004c5744) assigns the string it is
 	// given to it.
 	tString field_68;
 	fn_0068d830_Item *field_90;	// HYPOTHESIS: the parsed page, which the browser owns (0x004c5615)
-	unsigned char field_94[ 0xb4 - 0x94 ];
+	tDir field_94;	// HYPOTHESIS: the directory of the page
+	std::vector<void *> field_a4;	// HYPOTHESIS: the element type
 };
 
 typedef char tBrowser_size_is_0xb4[ sizeof( tBrowser ) == 0xb4 ? 1 : -1 ];

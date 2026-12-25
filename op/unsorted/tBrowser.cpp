@@ -6,6 +6,13 @@
 #include "unsorted/tBrowser.h"
 #include "unsorted/tHtmlParser.h"	// fn_0068d830_Item
 
+// FUNCTION: STARFLEETOP 0x0068af90
+tBrowser::tBrowser()
+{
+	field_64 = 0;
+	field_90 = 0;
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x0068b030

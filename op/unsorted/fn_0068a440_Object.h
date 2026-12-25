@@ -21,7 +21,9 @@ public:
 		const tRect *area );
 
 	tString field_0;
-	unsigned char field_28[ 0x3c - 0x28 ];
+	unsigned char field_28[ 0x38 - 0x28 ];
+	short field_38;	// HYPOTHESIS: clear when the string names the notifier to follow (0x0068ac60)
+	unsigned char field_3a[ 0x3c - 0x3a ];
 };
 
 #endif	// fn_0068a440_Object_h

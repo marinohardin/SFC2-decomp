@@ -7,6 +7,7 @@
 #include "unsorted/tVisStateObject.h"
 #include "unsorted/tFleetEntry.h"	// tVisNotifiee
 #include "unsorted/fn_0068a440_Object.h"
+#include "unsorted/tAsset.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/c_00692f60_Error.h"	// g_0083b344
 
@@ -37,6 +38,9 @@ public:
 	tString fn_0068a920();
 	virtual void vfunction8( const tRect *area );
 	virtual void vfunction24( const tString &s );
+	virtual void vfunction37( tAsset *asset );
+	// HYPOTHESIS: takes the text object of a tStaticTextAsset (its +0x60).
+	void fn_0068ab30( const fn_0068a440_Object &text );
 	void fn_0068acf0( tString text );
 
 	int field_A0;
@@ -54,8 +58,7 @@ tStaticText::tStaticText() : tVisStateObject( fn_kInlineTwin )
 	field_A8 = 0x80000000;
 }
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x0068a900
 tStaticText *tStaticText::scalar_deleting_destructor( unsigned char flags )
 {
@@ -83,6 +86,29 @@ tString tStaticText::fn_0068a920()
 		}
 	}
 	return g_0083b344;
+}
+
+// FUNCTION: STARFLEETOP 0x0068aa90
+tStaticText::~tStaticText()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0068ac60
+void tStaticText::vfunction37( tAsset *asset )
+{
+	tStaticTextAsset *text = dynamic_cast< tStaticTextAsset * >( asset );
+	// The original tests the asset here, not the result of the cast (as in 0x004cc48a).
+	if ( asset )
+	{
+		field_34.mSet( 0, 0, text->field_5C, text->field_5E );
+		field_48 = asset->field_04;
+		// HYPOTHESIS: the asset's members from +0x60 are one text object (tAsset.h).
+		fn_0068ab30( *(const fn_0068a440_Object *)&text->field_60 );
+		if ( field_D4.field_38 == 0 )
+			m08 = field_D4.field_0;
+		if ( m08.mStrLen() )
+			fn_00684920( m08 );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068ad70
