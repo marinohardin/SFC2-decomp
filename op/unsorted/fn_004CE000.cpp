@@ -130,12 +130,12 @@ fn_004ce28c_Text *fn_004ce28c_Text::fn_004ce28c( const tString &s )
 	return this;
 }
 
-// HYPOTHESIS: seven fields are initialized at 0x004ce41b.
-struct t_004ce41b
-{
-    int field_00, field_04, field_08, field_0c, field_10, field_14, field_18;
-    t_004ce41b();
-};
+#include "unsorted/t_004ce41b.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004ce41b
 t_004ce41b::t_004ce41b()

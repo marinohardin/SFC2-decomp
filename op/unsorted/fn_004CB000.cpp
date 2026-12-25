@@ -469,6 +469,36 @@ void fn_004cb90a_tree::fn_004cb9f2( node* n )
 	}
 }
 
+#include "unsorted/fn_004793d2_owner.h"
+
+// HYPOTHESIS: the library's unique-key tree insert, as 0x0052dcde. The key is compared as less_ss
+// compares strings, each side made into a tString from its low 16 bits.
+// FUNCTION: STARFLEETOP 0x004cba2a
+fn_004cb62a_result fn_004cb62a_map::fn_004cba2a( const fn_004cb62a_pair& value )
+{
+	fn_004cb62a_node* x = mHead->parent;
+	fn_004cb62a_node* y = mHead;
+	bool less = true;
+	while( x != mNil )
+	{
+		y = x;
+		less = less_ss()( (iBasicStringElement) value.first, (iBasicStringElement) x->value.first );
+		x = less ? x->left : x->right;
+	}
+	if( mMulti )
+		return fn_004cb62a_result( fn_004cbba3( x, y, value ), true );
+	fn_004cb62a_iterator p = fn_004cb62a_iterator( y );
+	if( !less )
+		;
+	else if( p.mPtr == mHead->left )
+		return fn_004cb62a_result( fn_004cbba3( x, y, value ), true );
+	else
+		( (fn_004793d2_owner*) &p )->fn_004793d2();
+	if( less_ss()( (iBasicStringElement) p.mPtr->value.first, (iBasicStringElement) value.first ) )
+		return fn_004cb62a_result( fn_004cbba3( x, y, value ), true );
+	return fn_004cb62a_result( p, false );
+}
+
 // FUNCTION: STARFLEETOP 0x004cbb73
 void fn_004cb97e_tree::fn_004cbb73( node* n )
 {
@@ -478,4 +508,84 @@ void fn_004cb97e_tree::fn_004cbb73( node* n )
 		y = y->left;
 		::operator delete( n );
 	}
+}
+
+void fn_005bd317( void* dest, const void* src );
+
+// HYPOTHESIS: that tree's insert step (link and rebalance), as 0x0052e000.
+// FUNCTION: STARFLEETOP 0x004cbba3
+fn_004cb62a_iterator fn_004cb62a_map::fn_004cbba3( fn_004cb62a_node* x, fn_004cb62a_node* y, const fn_004cb62a_pair& v )
+{
+	fn_004cb62a_node* z = (fn_004cb62a_node*)::operator new( sizeof( fn_004cb62a_node ) );
+	z->parent = y;
+	z->color = 0;
+	z->isnil = 0;
+	z->left = mNil;
+	z->right = mNil;
+	fn_005bd317( &z->value, &v );
+	++mSize;
+	if( y == mHead || x != mNil || less_ss()( (iBasicStringElement) v.first, (iBasicStringElement) y->value.first ) )
+	{
+		y->left = z;
+		if( y == mHead )
+		{
+			mHead->parent = z;
+			mHead->right = z;
+		}
+		else if( y == mHead->left )
+			mHead->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if( y == mHead->right )
+			mHead->right = z;
+	}
+	for( x = z; x != mHead->parent && x->parent->color == 0; )
+		if( x->parent == x->parent->parent->left )
+		{
+			y = x->parent->parent->right;
+			if( y->color == 0 )
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if( x == x->parent->right )
+				{
+					x = x->parent;
+					fn_00556fd0( x );
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526( x->parent->parent );
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if( y->color == 0 )
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if( x == x->parent->left )
+				{
+					x = x->parent;
+					fn_00558526( x );
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0( x->parent->parent );
+			}
+		}
+	mHead->parent->color = 1;
+	return fn_004cb62a_iterator( z );
 }
