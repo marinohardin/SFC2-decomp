@@ -1,4 +1,5 @@
 #include "unsorted/tNode_0042f467.h"
+#include "unsorted/t3DVisual_Model.h"
 
 #include <string.h>
 
@@ -34,6 +35,29 @@ tNode_0042f467::~tNode_0042f467()
 		delete[] mPoints;
 	if (mName != 0)
 		delete mName;
+}
+
+// The original increments the count before it stores, so element 0 is never written; kept.
+// FUNCTION: STARFLEETOP 0x0042f488
+void tNode_0042f467::fn_0042f488(tEntry_0042fa82 *entry)
+{
+	if (mCount + 1 >= m10)
+	{
+		unsigned int size = m10 + 4;
+		tPoint3 *old = mPoints;
+		tPoint3 *points = new tPoint3[size];
+		if (points == 0)
+			return;
+		if (old != 0)
+		{
+			memcpy(points, old, mCount * sizeof(tPoint3));
+			delete[] old;
+		}
+		m10 = size;
+		mPoints = points;
+	}
+	mCount++;
+	mPoints[mCount] = entry->mPoint;
 }
 
 // HYPOTHESIS: a free function with no caller; the name is copied into g_008f5910 first.
