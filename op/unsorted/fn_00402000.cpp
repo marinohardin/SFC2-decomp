@@ -242,31 +242,29 @@ struct fn_00402452_Record
 };
 
 #include "unsorted/fn_0040a621_List.h"
-class fn_00402452_List : public fn_0040a621_List
-{
-public:
-    int fn_005e8f21();
-};
+#include "unsorted/fn_00402d77_Obj.h"
+#include "unsorted/tHexPoint.h"
 
-extern fn_00402452_List g_008949a0;
+extern fn_0040a621_List g_008949a0;
 
+// HYPOTHESIS: 0x005e8f21 is tHexPoint's accessor in the symbol table; the list shares the getter
+// (its count).
 // FUNCTION: STARFLEETOP 0x00402452
 void fn_004023bb_Object::fn_00402452(int a, int b)
 {
-    for (int i = 0; i < g_008949a0.fn_005e8f21(); i++)
+    for (int i = 0; i < ((tHexPoint*)&g_008949a0)->fn_005e8f21(); i++)
     {
         fn_00402452_Record* rec = g_008949a0.fn_0040a699(i);
-        if (rec && rec->m34 == 1)
+        if (rec == 0)
+            break;
+        if (rec->m34 == 1)
         {
-            int t = rec->m5e0;
-            if (b >= t)
+            int first = rec->m5e0;
+            if (b >= first)
             {
                 int id = rec->m0c;
                 if (a == id)
-                {
-                    const char* name = rec->m14;
-                    m28.fn_00402d77(std::string(name));
-                }
+                    ((fn_00402d77_Obj*)&m28)->fn_00402d77(std::string(rec->m14));
             }
         }
     }
