@@ -51,6 +51,24 @@ bool tState_RunCampaign::fn_0047b144()
 // hidden result pointer out as a parameter, so the call goes through the by-value type.
 typedef tMatchedMission (fn_00427145_Owner::*fn_0047b1ec_byValue)();
 
+int fn_0043244f();
+
+// HYPOTHESIS: says whether everyone the mission waits for is connected and ready.
+// MATCH-ONLY: the original calls 0x0043244f on gNetControl; the callee is claimed as a free function.
+// FUNCTION: STARFLEETOP 0x0047b167
+bool tState_RunCampaign::fn_0047b167()
+{
+	union { int (*plain)(); int (tNetControl::*member)(); } count;
+	count.plain = fn_0043244f;
+	gNetControl.fn_00432470();
+	int connected = ( gNetControl.*count.member )();
+	int expected = ( reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_0047b1ec_byValue>( &fn_00427145_Owner::fn_00427145 ) )().field_130
+		- (signed char)reinterpret_cast<fn_005ee1f6_owner *>( fn_005edc3b() )->fn_005eecb6();
+	if ( connected == expected )
+		return gNetControl.fn_0043301a();
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0047b1ec
 void tState_RunCampaign::fn_0047b1ec()
 {

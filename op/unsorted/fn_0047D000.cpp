@@ -16,6 +16,7 @@ public:
 	int	m_d20;
 };
 
+#include "unsorted/c_00468677_source.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tState_SingleCampaignScreen.h"
 #include "unsorted/tWinClock.h"
@@ -24,9 +25,39 @@ void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: the global 0x0047c3ef passes on too; its type is not known.
 extern char g_00849fe8[];
+// HYPOTHESIS: the directory the campaign files are read from.
+extern char g_0084a380[];
+void __stdcall fn_0047cdb2( const char *directory, std::vector<tCampaignInfo> *campaigns );
 
 namespace tState_Namespace_SingleCampaignScreen
 {
+
+// Reads the campaign files again and lists their titles.
+// FUNCTION: STARFLEETOP 0x0047d17f
+void tState_SingleCampaignScreen::fn_0047d17f()
+{
+	tString text;
+	if ( field_d84 )
+		field_d84->vfunction50();
+
+	// MATCH-ONLY: 0x0047cdb2 is claimed as a free function; the original calls it on this state.
+	union
+	{
+		void (__stdcall *plain)( const char *, std::vector<tCampaignInfo> * );
+		void (tState_SingleCampaignScreen::*member)( const char *, std::vector<tCampaignInfo> * );
+	} read;
+	read.plain = fn_0047cdb2;
+	(this->*read.member)( g_0084a380, &field_d88 );
+
+	for ( std::vector<tCampaignInfo>::iterator it = field_d88.begin(); it != field_d88.end(); ++it )
+	{
+		if ( field_d84 )
+		{
+			text = it->m_48.c_str();
+			field_d84->vfunction54( text, -1, 0, -1 );
+		}
+	}
+}
 
 // Goes on to the next picture of the loading screen, the given one at least and the fourth at most,
 // and keeps the time.
