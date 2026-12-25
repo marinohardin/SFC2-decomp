@@ -5,18 +5,17 @@
 
 #include "unsorted/fn_0040ce21_type.h"
 
-// HYPOTHESIS: 0x44 bytes, built out of line by 0x004f46b4 (tFx_FusionCannon) from a float.
-class fn_004f4cbe_object
-{
-public:
-	fn_004f4cbe_object( float value );
+#include "unsorted/tFx_FusionCannon.h"
 
-	char field_00[ 0x44 ];
-};
+// HYPOTHESIS: the return type; the object built is a tFx_FusionCannon.
+class fn_004f4cbe_object;
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004f4cbe
 fn_004f4cbe_object *fn_004f4cbe( float value )
 {
 	static fn_0040ce21_type marker( "Cold Fusion!" );
-	return new fn_004f4cbe_object( value );
+	return (fn_004f4cbe_object *)new tFx_FusionCannon( value );
 }
