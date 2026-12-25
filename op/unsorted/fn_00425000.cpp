@@ -413,7 +413,7 @@ struct fn_00425d5f_words
 
 
 
-extern void fn_004260fa();
+extern char __fastcall fn_004260fa(tEntity*);
 
 // FUNCTION: STARFLEETOP 0x004255b5
 std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, float r)
@@ -577,6 +577,130 @@ char fn_004255b5_class::fn_00425a18(tEntity* a, tEntity* b, char c)
 	tPoint3 posA = a->fCurrPos;
 	tPoint3 posB = b->fCurrPos;
 	return fn_00425aad(fn_004260fa, posA, posB, a, b, 0);
+}
+
+// MATCH-ONLY: the cast makes the by-value start point a tPoint3, whose copy constructor (0x00412f08) the original calls.
+typedef char (fn_004255b5_class::*fn_00425d5f_call)(char (__fastcall *)(tEntity*), int, int, tPoint3, tPoint3, float, tPoint3, tEntity*, tEntity*);
+
+// FUNCTION: STARFLEETOP 0x00425aad
+char fn_004255b5_class::fn_00425aad(char (__fastcall *callback)(tEntity*), tPoint3 a, tPoint3 b, tEntity* pA, tEntity* pB, int* cell)
+{
+	tPoint3 delta;
+	delta = b - a;
+	float length = delta.mLength();
+	tPoint3 dir;
+	if (length >= 1e-7f)
+		dir.mSet(delta.x / length, delta.y / length, delta.z / length);
+	else
+		dir.x = dir.y = dir.z = 0.0f;
+
+	int col, row, endCol, endRow;
+	this->fn_004259bd(a.x, a.y, (unsigned int*)&col, (unsigned int*)&row);
+	this->fn_004259bd(b.x, b.y, (unsigned int*)&endCol, (unsigned int*)&endRow);
+	int dRow = endRow - row;
+	int dCol = endCol - col;
+
+	if (dCol == 0) {
+		int y = row;
+		int step;
+		int n = dRow;
+		if (n > 0)
+			step = 1;
+		else if (n < 0) {
+			n = -n;
+			step = -1;
+		}
+		n++;
+		// MATCH-ONLY: the test before the loop, here and below, keeps VC6 from merging the two copies of the loop's condition.
+		if (n > 0) {
+			while (n-- > 0) {
+				char ok = (this->*(fn_00425d5f_call)&fn_004255b5_class::fn_00425d5f)(callback, col, y, delta, dir, length, a, pA, pB);
+				if (ok != 1) {
+					if (cell != 0) {
+						cell[0] = col;
+						cell[1] = y;
+					}
+					return ok;
+				}
+				y += step;
+			}
+		}
+		return 1;
+	}
+	if (dRow == 0) {
+		int step;
+		// MATCH-ONLY: written out again instead of using dCol; the registers of both differences depend on it.
+		int n = endCol - col;
+		if (n > 0)
+			step = 1;
+		else if (n < 0) {
+			n = -n;
+			step = -1;
+		}
+		n++;
+		if (n > 0) {
+			while (n-- > 0) {
+				char ok = (this->*(fn_00425d5f_call)&fn_004255b5_class::fn_00425d5f)(callback, col, row, delta, dir, length, a, pA, pB);
+				if (ok != 1) {
+					if (cell != 0) {
+						cell[0] = col;
+						cell[1] = row;
+					}
+					return ok;
+				}
+				col += step;
+			}
+		}
+		return 1;
+	}
+	{
+		int stepCol, stepRow;
+		int absCol = dCol;
+		int absRow = dRow;
+		if (dCol > 0)
+			stepCol = 1;
+		else {
+			stepCol = -1;
+			absCol = -dCol;
+		}
+		if (dRow > 0)
+			stepRow = 1;
+		else {
+			stepRow = -1;
+			absRow = -dRow;
+		}
+		int major, n;
+		if (absRow > absCol) {
+			major = absRow;
+			n = absRow + 1;
+		} else {
+			major = absCol;
+			n = absCol + 1;
+		}
+		int errCol = major >> 1;
+		int errRow = errCol;
+		while (n-- > 0) {
+			errCol += absCol;
+			if (errCol > major) {
+				errCol -= major;
+				col += stepCol;
+			}
+			errRow += absRow;
+			if (errRow > major) {
+				errRow -= major;
+				row += stepRow;
+			}
+			char ok = (this->*(fn_00425d5f_call)&fn_004255b5_class::fn_00425d5f)(callback, col, row, delta, dir, length, a, pA, pB);
+			if (ok != 1) {
+				if (cell != 0) {
+					cell[0] = col;
+					cell[1] = row;
+				}
+				return ok;
+			}
+		}
+	}
+	return 1;
 }
 
 // FUNCTION: STARFLEETOP 0x00425d5f
