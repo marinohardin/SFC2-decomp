@@ -21,6 +21,8 @@ public:
     fn_006cf2d0_object m_178;
 };
 
+class fn_0045e63a_record;
+
 class tServerManager {
 public:
     // HYPOTHESIS: a string and two flags, as the copy constructor at 0x0047e17c copies them; the
@@ -33,7 +35,12 @@ public:
         bool field_11;
     };
 
+    // HYPOTHESIS: 0x005d3cc3, given the campaign record to run; 0x0045fd54 calls it.
+    tServerManager(const fn_0045e63a_record& record);
     virtual ~tServerManager();
+
+    // HYPOTHESIS: 0x0045fd54 calls it on the new manager without arguments.
+    void fn_005d428b();
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
     // destructor is used here.
