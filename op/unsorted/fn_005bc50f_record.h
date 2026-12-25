@@ -16,6 +16,8 @@ struct fn_005bc50f_record
 	int m24;
 	int m28;
 
+	// 0x005bbd62 builds an empty record: only m28 is set.
+	fn_005bc50f_record() : m28(1) {}
 	fn_005bc50f_record(const fn_005bc50f_record &other);
 };
 

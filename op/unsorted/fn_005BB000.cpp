@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define STREAMABLE_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x005bbd62 calls tStreamable's copy constructor (0x00578cac)
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005bc161_tree.h"
 #include "unsorted/fn_005bc1d5_tree.h"
@@ -231,6 +232,58 @@ void tMapCtlrS::fn_005bb9d5( unsigned int param_1 )
 	m_60c->fn_00714020( m_610.Get(), 0xb, &request );
 }
 
+#include "unsorted/fn_005b76c9_class.h"
+#include "unsorted/fn_005bc5a0_tree.h"
+#include "unsorted/fn_005c45e7_Holder.h"
+#include "unsorted/fn_005c4607_Holder.h"
+#include "unsorted/tAddressMgr.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tObject_005d27f1.h"
+
+// HYPOTHESIS: the casts: the settings' two numbers are read by functions claimed on classes of
+// their own, and the object 0x005d27f1 returns is tAddressMgr, whose method is called on it.
+// FUNCTION: STARFLEETOP 0x005bbb07
+void tMapCtlrS::fn_005bbb07( unsigned long param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	fn_005bb8c4( ( (fn_005c45e7_Holder*)&m_d0 )->FUN_005c45e7() );
+	fn_005bb9d5( ( (fn_005c4607_Holder*)&m_d0 )->FUN_005c4607() );
+
+	if( m_634 % m_640 == 0 && rand() % 100 < m_644 )
+	{
+		m_60c->fn_00714000( ( (tAddressMgr*)fn_005d27f1() )->GetMapRelayAddress().Get(), 0x1b, NULL );
+	}
+	m_634++;
+}
+
+long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
+
+// HYPOTHESIS: the casts: the caller knows this tMapCtlrS as fn_005bbbcb_Object, and the turn
+// announcement's tCurrentTime by the type the folded accessor 0x0055e60f returns.
+// FUNCTION: STARFLEETOP 0x005bbbcb
+bool fn_005bbbcb_Object::fn_005bbbcb( c_004280f1* param_1 )
+{
+	tMapCtlrS* ctlr = (tMapCtlrS*)this;
+	tOptex::tGuard guard( &ctlr->m_18 );
+
+	bool result = false;
+	if( fn_005c7f5d( (tCurrentTime*)param_1 ) != ctlr->m_63c )
+	{
+		if( ctlr->m_638++ % ctlr->m_648 == 0 )
+		{
+			result = true;
+		}
+		ctlr->m_63c = fn_005c7f5d( (tCurrentTime*)param_1 );
+	}
+	if( ctlr->m_64c )
+	{
+		ctlr->m_64c = false;
+		result = true;
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x005bbc61
 void fn_005bbcab_owner::fn_005bbc61( int value )
 {
@@ -270,6 +323,15 @@ template<> void std::vector<fn_005bbd03_elem *>::assign( size_type _N, const val
 
 // MATCH-ONLY: never read; taking the address makes VC6 emit the function above.
 void (std::vector<fn_005bbd03_elem *>::*fn_005bbd03_use)( std::vector<fn_005bbd03_elem *>::size_type, fn_005bbd03_elem * const & ) = &std::vector<fn_005bbd03_elem *>::assign;
+
+// HYPOTHESIS: the library's std::map operator[] for a map of IDs, with the map's insert expanded in
+// it; the casts name the tree's insert (0x005bc5a0) and the value by the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x005bbd62
+fn_005bbd62_value& fn_005bbd62_owner::fn_005bbd62( const nDatabase::tID& id )
+{
+	fn_005bc5a0_tree::_Pairib ans = ( (fn_005bc5a0_tree*)this )->FUN_005bc5a0( fn_005bc091_entry( id, fn_005bc50f_record() ).m00 );
+	return *(fn_005bbd62_value*)ans.first._Ptr->m10;
+}
 
 // FUNCTION: STARFLEETOP 0x005bbe0a
 void fn_005bc1d5_tree::FUN_005bbe0a()

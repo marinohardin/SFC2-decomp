@@ -5,23 +5,16 @@
 #define fn_005bc1d5_tree_h 1
 
 #include "Common/Database/DatabaseID.h"
-#include "unsorted/tHexPoint.h"
+#include "unsorted/fn_005bc50f_record.h"
 
-// HYPOTHESIS: an id and hex position pair laid out like fn_005bc05c_record
-// but with a compiler-generated destructor: the original inlines its
-// destruction into 0x005bc091 while 0x005bc05c stays out of line.
-struct fn_005bc091_value
-{
-	nDatabase::tID m00;
-	tHexPoint m10;
-};
-
-// HYPOTHESIS: a database id followed by an id and hex position pair.
+// HYPOTHESIS: a database id followed by the record 0x005bbd62 builds and copies here. The
+// record's destructor is compiler-generated: the original inlines it into 0x005bc091.
 struct fn_005bc091_entry
 {
 	nDatabase::tID m00;
-	fn_005bc091_value m10;
+	fn_005bc50f_record m10;
 
+	fn_005bc091_entry(const nDatabase::tID &_V1, const fn_005bc50f_record &_V2) : m00(_V1), m10(_V2) {}
 	~fn_005bc091_entry();
 };
 
@@ -37,7 +30,6 @@ struct fn_005bc1d5_tree
 		// HYPOTHESIS: 0x005bc645 destroys the value at +0x0c with 0x005bc091
 		// and reads the colour at +0x48 and the nil flag at +0x49.
 		fn_005bc091_entry _Value;
-		char m40[0x8];
 		char _Color;
 		char _Isnil;
 	};

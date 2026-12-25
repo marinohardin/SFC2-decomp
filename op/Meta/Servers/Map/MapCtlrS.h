@@ -148,7 +148,8 @@ public:
 	tSmartPtr< nSwitch::tAddress > m_610;
 	std::vector< tAICharacterParameters > m_614;
 	std::vector< nDatabase::tID > m_624;
-	int m_634;
+	// 0x005bbb07 divides it as an unsigned number.
+	unsigned int m_634;
 	int m_638;
 	int m_63c;
 	// The settings' three numbers at +0x48c, +0x490 and +0x494.
