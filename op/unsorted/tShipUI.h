@@ -51,7 +51,8 @@ public:
 	void *				m_1020;
 	// 0x004cd1db stores its third argument here.
 	int					m_1024;
-	char				m_pad_1028[0x1100 - 0x1028];
+	// The number of weapons of each system type; 0x004cd48a clears and counts them.
+	int					m_1028[0x36];
 	unsigned char		m_1100;
 	char				m_pad_1101[0x3];
 };
