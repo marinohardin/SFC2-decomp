@@ -306,7 +306,7 @@ public:
 	virtual void vfunction87();
 	// HYPOTHESIS: returns an object holding four entity IDs; 0x00416085 reads them.
 	virtual fn_00416085_Object *vfunction88();
-	virtual void vfunction89();
+	virtual class tEngineGroupSystem *vfunction89();	// HYPOTHESIS: the ship's engine group or 0; 0x0044394c calls 0x00439555 on it.
 	virtual void vfunction90(); virtual void vfunction91(); virtual void vfunction92();
 	// HYPOTHESIS: returns an object whose slot 97 0x00415672 calls.
 	virtual void *vfunction93();

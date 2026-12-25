@@ -440,3 +440,147 @@ void tNetMsg_kDamageORHealSystem::fn_004437f8( int a, int b )
 		break;
 	}
 }
+
+#include "unsorted/tEngineGroupSystem.h"
+#include "unsorted/tNetMsg_kSetPercentage.h"
+
+// HYPOTHESIS: sets the health of the same groups of systems as 0x004434c3 to the fraction b of its
+// maximum; without c only a system above that is changed. `this` is the tShipSystemManager whose
+// m08 is field_0x8 here, though the table names the message class.
+// FUNCTION: STARFLEETOP 0x0044394c
+void tNetMsg_kSetPercentage::fn_0044394c( int a, float b, unsigned char c )
+{
+	int i;
+	switch( a )
+	{
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+	case 0x20:
+	case 0x21:
+	case 0x22:
+		{
+			tShieldGroup *shields = (tShieldGroup *)((tShipSystemManager *)this)->m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *shield = shields->fn_00441226( a - 0x1d );
+				if( shield )
+				{
+					int level = (int)(shield->vfunction58() * b + 0.5f);
+					if( c )
+						shield->vfunction55( level );
+					else if( level < shield->vfunction56() )
+						shield->vfunction55( level );
+				}
+			}
+		}
+		break;
+	case -1:
+		((fn_004432c7_Object *)this)->fn_004432c7( b );
+		// The original has no break here.
+	default:
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( a ) );
+			if( system )
+			{
+				int level = (int)(system->vfunction58() * b + 0.5f);
+				if( c )
+					system->vfunction55( level );
+				else if( level < system->vfunction56() )
+					system->vfunction55( level );
+			}
+		}
+		break;
+	case -2:
+		for( i = 0x31; i <= 0x49; i++ )
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( i ) );
+			if( system )
+			{
+				int level = (int)(system->vfunction58() * b + 0.5f);
+				if( c )
+					system->vfunction55( level );
+				else if( level < system->vfunction56() )
+					system->vfunction55( level );
+			}
+		}
+		break;
+	case -3:
+		{
+			tShieldGroup *shields = (tShieldGroup *)((tShipSystemManager *)this)->m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *systems[6];
+				for( i = 0; i < 6; i++ )
+				{
+					systems[i] = shields->fn_00441226( i );
+					if( systems[i] )
+					{
+						int level = (int)(systems[i]->vfunction58() * b + 0.5f);
+						if( c )
+							systems[i]->vfunction55( level );
+						else if( level < systems[i]->vfunction56() )
+							systems[i]->vfunction55( level );
+					}
+				}
+			}
+		}
+		break;
+	case -4:
+		{
+			tEngineGroupSystem *engines = ((tShipSystemManager *)this)->m08->field_ad4->vfunction89();
+			if( engines )
+			{
+				tRepairableShipSystem *systems[5];
+				for( i = 0; i < 5; i++ )
+				{
+					systems[i] = engines->fn_00439555( i );
+					if( systems[i] )
+					{
+						int level = (int)(systems[i]->vfunction58() * b + 0.5f);
+						if( c )
+							systems[i]->vfunction55( level );
+						else if( level < systems[i]->vfunction56() )
+							systems[i]->vfunction55( level );
+					}
+				}
+			}
+		}
+		break;
+	case -5:
+		{
+			int count = 0;
+			for( i = 0; i < 0x4a; i++ )
+			{
+				if( i != 0xc )
+				{
+					tIndividualShipSystem *system = ((fn_004432c7_Object *)this)->fn_00443270( i );
+					if( system && system->vfunction56() > 0 )
+						count++;
+				}
+			}
+			if( count )
+			{
+				int done = 0;
+				float limit = count * b;
+				while( done < limit )
+				{
+					int index = rand() % 0x4a;
+					if( index != 0xc )
+					{
+						tIndividualShipSystem *system = ((fn_004432c7_Object *)this)->fn_00443270( index );
+						if( system && system->vfunction56() > 0 )
+						{
+							int level = system->vfunction56() - 0x80;
+							if( level < 1 )
+								level = 0;
+							system->vfunction55( level );
+							done++;
+						}
+					}
+				}
+			}
+		}
+		break;
+	}
+}
