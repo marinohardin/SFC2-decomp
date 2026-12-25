@@ -51,6 +51,44 @@ void fn_0054a068_owner::fn_0054a068(int a1)
 	m_138 = a1;
 }
 
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_0054a6d1_owner.h"
+#include "unsorted/fn_0054a771_owner.h"
+#include "unsorted/fn_0054a7d1_owner.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tShip.h"
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a890_owner
+{
+public:
+	std::string fn_0054a890();
+};
+
+// Compares two campaign infos.
+// HYPOTHESIS: the casts. A getter whose code is shared with another class's getter is claimed
+// under that class, and three of those return a text member by its address.
+// FUNCTION: STARFLEETOP 0x0054a075
+bool tCampaignInfo::fn_0054a075(tCampaignInfo &other)
+{
+	if( (const std::string&)( (tShip*)this )->fn_0055658b() == (const std::string&)( (tShip*)&other )->fn_0055658b()
+		&& ( (fn_0054a6d1_owner*)this )->fn_0054a6d1() == ( (fn_0054a6d1_owner*)&other )->fn_0054a6d1() )
+	{
+		if( *(std::string*)( (fn_0053f25c_owner*)this )->fn_0053f25c() == *(std::string*)( (fn_0053f25c_owner*)&other )->fn_0053f25c()
+		&& ( (fn_0054a771_owner*)this )->fn_0054a771() == ( (fn_0054a771_owner*)&other )->fn_0054a771()
+		&& ( (fn_0054a7d1_owner*)this )->fn_0054a7d1() == ( (fn_0054a7d1_owner*)&other )->fn_0054a7d1()
+		&& *(std::string*)( (tSpecEntry*)this )->fn_0054a889() == *(std::string*)( (tSpecEntry*)&other )->fn_0054a889()
+		&& ( (fn_0054a890_owner*)this )->fn_0054a890() == ( (fn_0054a890_owner*)&other )->fn_0054a890()
+		&& ( (tObject_00543551*)this )->fn_0054a8c8() == ( (tObject_00543551*)&other )->fn_0054a8c8()
+		&& fn_0054a8cf() == other.fn_0054a8cf()
+		&& *(std::string*)( (tBaseWeapon*)this )->tBaseWeapon::vfunction121() == *(std::string*)( (tBaseWeapon*)&other )->tBaseWeapon::vfunction121()
+		&& fn_0054a8d4() == other.fn_0054a8d4() )
+			return true;
+	}
+
+	return false;
+}
+
 // HYPOTHESIS: tClientCharacter.h declares this accessor on tObject_00543551 without placing its
 // members, so it reads the int at +0x13c by offset.
 // FUNCTION: STARFLEETOP 0x0054a61d
@@ -301,13 +339,6 @@ tStoresState* tSpecEntry::fn_0054a889()
 {
 	return &field_0xf8;
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a890_owner
-{
-public:
-	std::string fn_0054a890();
-};
 
 // FUNCTION: STARFLEETOP 0x0054a890
 std::string fn_0054a890_owner::fn_0054a890()
