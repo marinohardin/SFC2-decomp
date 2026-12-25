@@ -76,4 +76,13 @@ template<> void _Insertion_sort_1( tHexPoint* _F, tHexPoint* _L, fn_005afac3_pre
 				{copy_backward(_F, _M, _M + 1);
 				*_F = _V; }}
 }
+
+// FUNCTION: STARFLEETOP 0x005aff7a
+template<> tHexPoint _Median( tHexPoint _X, tHexPoint _Y, tHexPoint _Z, fn_005afac3_predicate _P )
+{
+	if (_P(_X, _Y))
+		return (_P(_Y, _Z) ? _Y : _P(_X, _Z) ? _Z : _X);
+	else
+		return (_P(_X, _Z) ? _X : _P(_Y, _Z) ? _Z : _Y);
+}
 }
