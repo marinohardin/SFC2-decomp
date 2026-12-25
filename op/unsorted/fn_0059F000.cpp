@@ -91,26 +91,7 @@ inline std::vector< fn_0059ed42_elem >::~vector()
 	_First = 0, _Last = 0, _End = 0;
 }
 
-// HYPOTHESIS: a 0x14-byte element, a streamable of tDateAndTime's layout and a word. The first
-// part may be another class whose assignment the linker folded into tDateAndTime's.
-struct fn_0059f326_elem
-{
-	tDateAndTime	m_00;
-	int		m_10;
-};
-typedef std::vector< fn_0059f326_elem > fn_0059f326_vector;
-template<> void fn_0059f326_vector::insert( iterator _P, size_type _M, const fn_0059f326_elem& _X );
-
-// MATCH-ONLY: the library's one-element insert of the same vector, written out likewise; the cast
-// calls the insert 0x0059f326 under the name it is claimed with.
-// FUNCTION: STARFLEETOP 0x0059f0c0
-template<>
-inline std::vector< fn_0059ed42_elem >::iterator std::vector< fn_0059ed42_elem >::insert( iterator _P, const fn_0059ed42_elem& _X )
-{
-	size_type _O = _P - begin();
-	( (fn_0059f326_vector*)this )->insert( (fn_0059f326_elem*)_P, 1, (const fn_0059f326_elem&)_X );
-	return (begin() + _O);
-}
+// The one-element insert (0x0059f0c0) of the same vector is in unsorted/fn_0059ed42_elem.h.
 
 // MATCH-ONLY: these exist only to make this unit emit 0x0059f07c and 0x0059f0c0 out of line; they
 // are not functions of the original.
@@ -152,60 +133,8 @@ void fn_0059f0f0_vector::fn_0059f0f0(fn_0059f5fc_elem *_P, unsigned int _M, cons
 		_Last += _M; }
 }
 
-// MATCH-ONLY: the library's _Construct and _Destroy for this element, sent to the names the tree
-// gives their out-of-line copies (0x0059f5cb and the destructor 0x00485d3d).
-namespace nDatabase { class tDatabaseObject; }
-typedef std::pair<const nDatabase::tID, nDatabase::tDatabaseObject*> fn_0059f5cb_pair;
-namespace std
-{
-void _Construct( fn_0059f5cb_pair* _P, const fn_0059f5cb_pair& _V );
-
-template<> inline void _Construct( fn_0059f326_elem* _P, const fn_0059f326_elem& _V )
-{
-	_Construct( (fn_0059f5cb_pair*)_P, (const fn_0059f5cb_pair&)_V );
-}
-
-template<> inline void _Destroy( fn_0059f326_elem* _P )
-{
-	((fn_00485d3d_value*)_P)->~fn_00485d3d_value();
-}
-};
-
-// The library's vector::insert( iterator, size_type, const T& ) for the 0x14-byte element.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// FUNCTION: STARFLEETOP 0x0059f326
-template<> void std::vector< fn_0059f326_elem >::insert( iterator _P, size_type _M, const fn_0059f326_elem& _X )
-{
-	if( _End - _Last < _M )
-	{
-		size_type _N = size() + ( _M < size() ? size() : _M );
-		iterator _S = allocator.allocate( _N, (void *)0 );
-		iterator _Q = _Ucopy( _First, _P, _S );
-		_Ufill( _Q, _M, _X );
-		_Ucopy( _P, _Last, _Q + _M );
-		_Destroy( _First, _Last );
-		allocator.deallocate( _First, _End - _First );
-		_End = _S + _N;
-		_Last = _S + size() + _M;
-		_First = _S;
-	}
-	else if( _Last - _P < _M )
-	{
-		_Ucopy( _P, _Last, _P + _M );
-		_Ufill( _Last, _M - ( _Last - _P ), _X );
-		fill( _P, _Last, _X );
-		_Last += _M;
-	}
-	else if( 0 < _M )
-	{
-		_Ucopy( _Last - _M, _Last, _Last );
-		copy_backward( _P, _Last - _M, _Last );
-		fill( _P, _P + _M, _X );
-		_Last += _M;
-	}
-}
-
-// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+// 0x0059f326 is in unsorted/fn_0059ed42_elem.h.
+// MATCH-ONLY: never called; makes VC6 emit the insert 0x0059f326 of that header.
 void fn_0059f326_use( std::vector< fn_0059f326_elem >* v, const fn_0059f326_elem& value )
 {
 	void (std::vector< fn_0059f326_elem >::*insert)( fn_0059f326_elem*, unsigned int, const fn_0059f326_elem& ) = &std::vector< fn_0059f326_elem >::insert;
