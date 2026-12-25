@@ -46,6 +46,9 @@ public:
 	// HYPOTHESIS: a non-virtual accessor that returns a tID; 0x0056d9d3 queries on it. The exe
 	// shares its 5-byte body with tNewsStory's accessor at the same address.
 	const nDatabase::tID& fn_00572b2b() const;
+	// HYPOTHESIS: the class's assignment, which the compiler wrote; 0x00577ab3 hands it the
+	// missions in the database's response.
+	tPreparedMissions& fn_0053edc7( const tPreparedMissions& other );
 
 	// HYPOTHESIS: the member names follow SQLFieldNames' column names, in the order StreamOut
 	// writes them.
