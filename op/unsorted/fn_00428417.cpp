@@ -14,7 +14,7 @@
 #include "unsorted/fn_005249c5_List.h"
 
 void __stdcall fn_005248bf(float, float);
-
+float __fastcall fn_00528a88(const float* value);
 
 extern const float g_00798360;
 
@@ -313,4 +313,121 @@ int8u tObject_00429103::fn_00428cc3( int param_1, float param_2 )
 int8u tObject_00429103::fn_00428ce4( int param_1, int param_2, int8u param_3 )
 {
 	return field_6c[param_1]->field_24.fn_004d7099( ((fn_004d703f_Array *)field_174[param_2])->fn_004d707c( param_3 ) );
+}
+
+// HYPOTHESIS: m_168 is the range bracket the target is in; this returns how long until it enters
+// the one below or above, and keeps which one that is.
+// FUNCTION: STARFLEETOP 0x00428d19
+float fn_00428cb5_owner::fn_00428d19()
+{
+	if( m_168 != 0xff )
+	{
+		int8u lower = 0xff;
+		if( m_168 > 0 )
+		{
+			lower = m_168 - 1;
+		}
+		int8u upper = m_168 + 1;
+		float below = g_00798360;
+		float above = g_00798360;
+		if( lower != 0xff )
+		{
+			float range = ((fn_004d703f_Array *)m_174[m_164])->fn_004d707c( lower ) - 1.0f;
+			below = gObject_0096eca8.fn_0052954f( m_160, range, (int *)&m_13c );
+		}
+		if( upper < ((fn_004d77ec_type *)m_174[m_164])->fn_005da49d() )
+		{
+			float range = ((fn_004d703f_Array *)m_174[m_164])->fn_004d707c( m_168 ) + 1.0f;
+			above = gObject_0096eca8.fn_0052954f( m_160, range, (int *)&m_13c );
+		}
+		if( below != g_00798360 && below < above )
+		{
+			m_169 = lower;
+			return below;
+		}
+		if( above != g_00798360 )
+		{
+			m_169 = upper;
+			return above;
+		}
+	}
+	m_169 = 0xff;
+	return g_00798360;
+}
+
+// FUNCTION: STARFLEETOP 0x00428e53
+bool fn_00428cb5_owner::fn_00428e53(fn_004285dd_Holder *param_1)
+{
+	if( m_170 == g_00798360 && m_16c == g_00798360 )
+	{
+		return false;
+	}
+	float step;
+	if( m_170 < m_16c )
+	{
+		param_1->m_00 = 2;
+		param_1->m_04 = m_170;
+		param_1->m_08 = m_164;
+		param_1->m_0c = m_169;
+		m_160 = m_170;
+		m_168 = param_1->m_0c;
+		m_170 += fn_00428d19();
+	}
+	else
+	{
+		param_1->m_00 = 3;
+		param_1->m_04 = m_16c;
+		param_1->m_08 = *(int *)&g_008f5280[m_20dc->fn_00524a9c( &step )][2];
+		m_164 = param_1->m_08;
+		float range = gObject_0096eca8.fn_0052944d( param_1->m_04, (int *)&m_13c );
+		if( range != -1.0f )
+		{
+			m_168 = ((fn_004d703f_Array *)m_174[m_164])->fn_004d7099( range );
+			param_1->m_0c = m_168;
+			m_170 = param_1->m_04 + fn_00428d19();
+		}
+		else
+		{
+			m_168 = 0xff;
+			param_1->m_0c = -1;
+			m_170 = g_00798360;
+		}
+		m_16c += step;
+		m_160 = param_1->m_04;
+	}
+	if( m_16c > g_00798360 || m_16c > fn_00528a88( (const float *)&gObject_0096eca8 ) )
+	{
+		m_16c = g_00798360;
+	}
+	if( m_170 > g_00798360 || m_170 > fn_00528a88( (const float *)&gObject_0096eca8 ) )
+	{
+		m_170 = g_00798360;
+	}
+	param_1->m_10 = 0.0f;
+	for( short i = 0; i < 25; i++ )
+	{
+		param_1->m_14[i] = 0.0f;
+		if( ((tObject_00429103 *)this)->field_08[i] && param_1->m_0c != -1 )
+		{
+			float value = -1.0f;
+			int count = ((tObject_00429103 *)this)->fn_004290ee( i );
+			for( int j = 0; j < count; j++ )
+			{
+				if( ((tObject_00429103 *)this)->fn_00429103( param_1->m_04, i, j ) )
+				{
+					if( value == -1.0f )
+					{
+						value = ((tObject_00429103 *)this)->fn_00429130( i, m_138, param_1->m_08, param_1->m_0c, param_1->m_04 );
+						if( value <= 0.0f )
+						{
+							break;
+						}
+					}
+					param_1->m_14[i] += value;
+					param_1->m_10 += value;
+				}
+			}
+		}
+	}
+	return true;
 }

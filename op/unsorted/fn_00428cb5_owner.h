@@ -28,6 +28,7 @@ public:
 	float	m_160;
 	int	m_164;
 	unsigned char	m_168;
+	unsigned char	m_169;
 	float	m_16c;
 	float	m_170;
 	char	m_174[10][0x324];	// each a fn_004d703f_Array
