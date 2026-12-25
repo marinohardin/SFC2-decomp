@@ -489,6 +489,11 @@ public:
 // tCameraMgrEx holds it at +0xc8 and the next camera at +0xf4.
 typedef char tCamera_TopDownOrthographic_size_is_0x2c[ sizeof( tCamera_TopDownOrthographic ) == 0x2c ? 1 : -1 ];
 
+// The one deleting destructor the five camera kinds share; it calls their folded destructor at
+// 0x004af2cd.
+// MATCH-ONLY: the empty definition stands for the class's implicit destructor, folded there with
+// the other kinds'.
+// FUNCTION: STARFLEETOP 0x004af2b1
 inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
 }
