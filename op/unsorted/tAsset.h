@@ -297,11 +297,23 @@ public:
 	unsigned char field_104[ 0x14c - 0x104 ];
 };
 
+// HYPOTHESIS: the 0x30-byte element of tTableAsset's vector. Its destructor, expanded in 0x00689740,
+// shows the string at +4; the other two members are unknown.
+class c_00689740_Entry
+{
+public:
+	int field_00;
+	tString field_04;
+	int field_2C;
+};
+
 class tTableAsset : public tAsset
 {
 public:
 	tTableAsset();
-	virtual ~tTableAsset();
+	// The destructor (0x00689740) is implicit: it stores no vtable of its own.
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tTableAsset *scalar_deleting_destructor( unsigned char flags );
 
@@ -313,9 +325,7 @@ public:
 	short field_64;
 	short field_66;
 	int field_68;
-	// HYPOTHESIS: the element type is unknown; the constructor shows a vector's allocator byte
-	// and three null pointers.
-	std::vector<int> field_6C;
+	std::vector<c_00689740_Entry> field_6C;
 };
 
 #endif	// tAsset_h
