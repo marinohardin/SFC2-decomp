@@ -10,13 +10,13 @@
 #include "unsorted/fn_004d27fa_owner.h"
 #include "unsorted/fn_004d2420_holder.h"
 
-// HYPOTHESIS: the original also calls 0x0045e574 (the constructor of the 0x64-byte object at
-// +0x124) just before the store below; that class has no constructor declared in its header
-// yet, so this attempt is partial.
+void fn_0060c41e();
+
 // FUNCTION: STARFLEETOP 0x0046d0b0
 tState_MetaLogon::tState_MetaLogon()
+	: field_188( 0 )
 {
-	field_188 = 0;
+	fn_0060c41e();
 }
 
 extern char *g_008471e4;

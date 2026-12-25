@@ -6,17 +6,60 @@
 #include "unsorted/tTigerQ3Glue.h"
 #include "unsorted/fn_0090db88_owner.h"
 #include "unsorted/tObject_0092deb4.h"
-// The class is in unsorted/tTigerQ3Glue.h; empty lines keep the line numbers.
-
-
-
-
+#include "unsorted/fn_0045849e_Object.h"
+#include "unsorted/fn_0045d3ad_Object.h"
+#include "unsorted/fn_0090bed8_type.h"
+#include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/tNetControl.h"
+#include "Tiger/tstring.h"
+#include <string.h>
 
 // FUNCTION: STARFLEETOP 0x0046995e
 void fn_0090db88_owner::fn_0046995e()
 {
 	if (!gObject_0092deb4->vfunction57())
 		m_1c = 1;
+}
+
+void fn_006728c0();
+void fn_006728d0();
+
+// HYPOTHESIS: the original tests the argument as a byte; its claimed callers pass an int.
+// FUNCTION: STARFLEETOP 0x00469979
+void fn_0090db88_owner::fn_00469979(int param_1)
+{
+	if ((char)param_1)
+	{
+		if (m_20 == 0)
+		{
+			if (g_0090b670.m00 == 2)
+				((fn_0045d3ad_Object *)&g_0090bed8)->fn_0045d3ad();
+			else
+			{
+				g_00c7c120.mPause(1);
+				fn_006728c0();
+				gNetControl.fn_00434289();
+			}
+		}
+		m_20++;
+	}
+	else
+	{
+		m_20--;
+		if (m_20 == 0)
+		{
+			if (g_0090b670.m00 == 2)
+				((fn_0045d3ad_Object *)&g_0090bed8)->fn_0045d3d9();
+			else
+			{
+				fn_006728d0();
+				g_00c7c120.mPause(0);
+				gNetControl.fn_004342ad();
+			}
+		}
+		else if (m_20 < 0)
+			m_20 = 0;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00469a78
@@ -32,6 +75,33 @@ void fn_00469aae();
 void fn_00469aa2()
 {
 	atexit(fn_00469aae);
+}
+
+// Reads the command line's network options.
+// FUNCTION: STARFLEETOP 0x00469ab8
+bool fn_00469ab8(tString *a)
+{
+	if (a->mStrLen() == 0)
+		return false;
+
+	tString line(*a);
+	tString unused;
+
+	if (line.find("-Host", 0) >= 0)
+		gNetControl.fn_0043452d();
+	else
+	{
+		long at = line.find("-Client", 0);
+		if (at >= 0)
+		{
+			at += strlen("-Client");
+			tString address = line.substr(at + 1, at + strlen("-Client") + 1);
+			gNetControl.fn_0043454b(address);
+		}
+	}
+	if (line.find("-DontTerminate", 0) < 0)
+		gNetControl.fn_0043453c();
+	return false;
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00469bef is not defined in a unit yet.
