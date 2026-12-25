@@ -23,7 +23,8 @@ public:
 // to its 0x00521d73. Its size is unknown.
 class tObject_00521d73 {
 public:
-	void fn_00521d73(int param_1);
+	// HYPOTHESIS: assigns from the object whose address is the argument; returns this.
+	tObject_00521d73 *fn_00521d73(int param_1);
 };
 
 // HYPOTHESIS: updated through 0x00522681.
