@@ -5,9 +5,17 @@
 
 #include <string>
 
+#include <string.h>
+
 #include "Tiger/tgfsys.h"
+#include "Tiger/tFileSession.h"
+#include "unsorted/fn_00534950_object.h"
+#include "unsorted/tShipSpecManager.h"
 
 class tSFCStream;
+
+void fn_007364c0(char *aDest, const char *aSource) throw();
+void fn_007364d0(char *aDest, const char *aSource) throw();
 
 void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
@@ -48,6 +56,47 @@ void fn_004079c2_Obj::fn_004079c2(tSFCStream &s, unsigned char mode)
 		field_04 = -1;
 		field_08 = -1;
 		field_0c = -1;
+	}
+}
+
+// Finds a file by name in a directory next to the program's and loads the specifications from it.
+// HYPOTHESIS: one instruction differs: the original tests the comparison's result with
+// test eax, eax, this build with cmp eax, ebx (ebx is zero).
+// FUNCTION: STARFLEETOP 0x00407a31
+void tShipSpecManager::fn_00407a31( char *dirName, char *fileName )
+{
+	tFileSession session;
+	tDir appDir = session.mGetAppPath().mGetParentDir();
+	char prefix[256];
+	prefix[0] = 0;
+	tDir dir;
+	if (strlen(dirName) > 0)
+	{
+		tString name(dirName);
+		dir = appDir.mGetNamedDir(name);
+		fn_007364d0(prefix, dirName);
+		fn_007364d0(prefix, "/");
+	}
+	else
+		dir = appDir;
+
+	tPathIterator iterator = dir.mGetPathIterator();
+	tPath path;
+	for (path = iterator.mFirst(); path.mValid(); path = iterator.mNext(path))
+	{
+		char *name = path.mGetName().mCharStr(0);
+		// MATCH-ONLY: without a local for the result, name is kept on the stack instead of in edi.
+		int order = stricmp(name, fileName);
+		if (order == 0)
+		{
+			char fullName[256];
+			fn_007364c0(fullName, prefix);
+			fn_007364d0(fullName, name);
+			field_0x14 = fn_004085c2(fullName);
+			g_p0096edb0->fn_00534ad0();
+			g_p0096edb0->fn_00534b64();
+			break;
+		}
 	}
 }
 

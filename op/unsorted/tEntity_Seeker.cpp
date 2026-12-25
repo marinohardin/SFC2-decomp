@@ -247,6 +247,34 @@ float tEntity_Seeker::vfunction24()
 	return (float)field_0x268 / field_0x270;
 }
 
+short ArcTangent(float x, float y);
+
+// FUNCTION: STARFLEETOP 0x0041e95a
+short tEntity_Seeker::vfunction66(char aValue)
+{
+	tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
+	tPhysicalEntity *ship = (tPhysicalEntity *)g_008e1060.fn_0042496f(fTargetID);
+	int angle;
+	if (entity)
+	{
+		tPoint3 point;
+		if (ship)
+			point = ship->fCurrPos + ship->fn_004130d0();
+		else
+			point = entity->fCurrPos;
+		tPoint3 delta = point - fCurrPos;
+		delta.mNormalize();
+		angle = ArcTangent(delta.x, delta.y) & 0x1fff;
+	}
+	else
+	{
+		tPoint3 direction = fDirection;
+		direction.mNormalize();
+		angle = ArcTangent(direction.x, direction.y) & 0x1fff;
+	}
+	return angle;
+}
+
 extern float g_00c6c004[];
 extern float gSinCosTable[];
 

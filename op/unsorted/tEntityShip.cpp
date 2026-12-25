@@ -1,5 +1,5 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+// MATCH-ONLY: slot 73 with three arguments, see unsorted/tObject_0092deb4.h
+#define tEntityShip_cpp
 // Unit:      unsorted/tEntityShip.cpp
 // Functions: 0x00414b8f to 0x00416e4f, 62 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
@@ -31,21 +31,24 @@
 #include "unsorted/fn_004232aa_List.h"
 #include "unsorted/tCommunicationsOfficerSystem.h"
 #include "unsorted/tESG2.h"
+#include "unsorted/fn_00426141_Class.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/tControlMgr__tEntityControlCreator.h"
+#include "unsorted/tObject_008f5170.h"
+#include "unsorted/tScienceOfficerSystem.h"
+#include "Tiger/tcrandsequence.h"
 
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
+extern tCRandomSequence g_0090be68;
 
-// HYPOTHESIS: slot 73 of the object at 0x0092deb4 takes three arguments here; tObject_0092deb4.h
-// declares it with two (HEADER REQUEST).
-typedef void (tObject_0092deb4::*tSlot73)(int a, int b, int c);
+
+
+
 
 bool __stdcall fn_004274b8(tID aID, int aValue);
-
-// HYPOTHESIS: the view has a slot 58 (offset 0xe8) taking a size and returning a buffer; it is
-// untyped in entity_physical.h, so the call goes through this member pointer (HEADER REQUEST).
-typedef void *(tObject_00413ac3_arg::*tSlot58)(int aSize);
 
 // HYPOTHESIS: tests whether an angle lies within a span around a centre, in 0x2000-step angle units.
 // FUNCTION: STARFLEETOP 0x00414bab
@@ -73,7 +76,7 @@ extern float g_00796ebc;
 // FUNCTION: STARFLEETOP 0x00414bfa
 void tEntityShip::fn_00414bfa(tNetMsg *aMsg)
 {
-	// HYPOTHESIS: the original passes the centre as a short
+	// HYPOTHESIS: the original calls a member (mov ecx, esi before the second call), its centre a short
 	bool (__stdcall *angleTest)(short, short, int) = (bool (__stdcall *)(short, short, int))fn_00414bab;
 	double now = g_00c7c148;
 	double last = field_ac0;
@@ -374,6 +377,40 @@ fn_004288d1_Object *tEntityShip::fn_004156e3()
 	return field_a44;
 }
 
+extern tControlMgr g_008e07cc;
+extern char g_0083cbb8[];
+void * __stdcall fn_0040fda6(void *a, char *name);
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+void fn_007364c0(char *aDest, const char *aSource);
+
+// FUNCTION: STARFLEETOP 0x004156f9
+void tEntityShip::fn_004156f9(const char *aName)
+{
+	static tObject_0040ce21 marker("It's alive... Well Kinda");
+
+	// MATCH-ONLY: 0x0040fda6 is claimed as a free function; the original calls it as a member of the
+	// object at 0x008e07cc.
+	typedef void *(tControlMgr::*tCreate)(void *, char *);
+	union { void *(__stdcall *function)(void *, char *); tCreate member; } create;
+	create.function = fn_0040fda6;
+	fField14 = (tObject_0040ffc9_owned *)(g_008e07cc.*create.member)(this, g_0083cbb8);
+	if (aName)
+	{
+		fn_00413a8d(fn_0042f39a(aName));
+		char *name = new char[strlen(aName) + strlen("_BRK.mod") + 1];
+		fn_007364c0(name, aName);
+		char *extension = strrchr(name, '.');
+		if (extension)
+		{
+			fn_007364c0(extension, "_BRK.mod");
+			// HYPOTHESIS: 0x0053f2d6 is a folded setter of the dword at 0x8c.
+			((fn_0053f25c_owner *)this)->fn_0053f2d6((long)fn_0042f39a(name));
+		}
+		delete[] name;
+	}
+	field_1bc = (tObject_00426563_1bc *)new fn_00426141_Class((fn_00426141_Game *)this);
+}
+
 // HYPOTHESIS: asks every system of type 0x15 among indices 0x31 to 0x49 (slot 12 gives the type)
 // through its slot 156; stops with 0 at the first that answers 0.
 // MATCH-ONLY: the system's calls go through the vtable by hand until its class is declared.
@@ -587,6 +624,66 @@ void tEntityShip::fn_00415b96()
 	}
 }
 
+short ArcTangent(float x, float y);
+long fn_004a6cd1(void *aShip);
+
+// HYPOTHESIS: one difference: the original stores the time at 0x930 through this; the rebuilt code
+// takes the member's address into ecx first (lea), and loads this into ecx for vfunction48 later.
+// FUNCTION: STARFLEETOP 0x00415e63
+void tEntityShip::vfunction3()
+{
+	tPhysicalEntity::vfunction3();
+	if (g_008e1060.mGetPlayersControledEntity() == this && fField5C == 1)
+		vfunction17();
+	if (field_0x88)
+		field_0x88->vfunction5();
+	if (field_1bc)
+		((fn_00426141_Class *)field_1bc)->fn_0042630b();
+	if (field_af0)
+		fn_0041a0d4();
+	fn_00415b96();
+	double time = g_0090bef0;
+	field_b0c = field_b0c - (time - field_930);
+	field_930 = g_0090bef0;
+	vfunction48();
+	fn_0041687b();
+	tObject_00416d41_ad4 *&systems = field_ad4;
+	systems->vfunction51();
+	systems->vfunction49();
+	systems->vfunction13();
+	field_878 = fn_004a6cd1(this);
+	double now = g_0090bef0;
+	if (now - field_978 >= 0.05f)
+	{
+		field_978 = now;
+		field_a44->fn_00428b63();
+	}
+
+	tEntity *target = g_008e1060.mFindID(fTargetID);
+	if (!target || !(target->fProperties & 2) || !(fProperties & 0x10))
+	{
+		fTargetID = -1;
+		((tObject_0042496f *)this)->fn_004168ff(-1);
+	}
+
+	// HYPOTHESIS: 0x16 is the kind of tEntity_Astral_Sun.
+	tEntity *sun = g_008e1060.fn_0055f269();
+	while (true)
+	{
+		if (!sun)
+			break;
+		if (sun->vfunction18() == 0x16)
+			break;
+		sun = sun->fPrev;
+	}
+	if (sun && (fClassification & 8))
+	{
+		tPoint3 mine = fCurrPos;
+		tPoint3 theirs = sun->fCurrPos;
+		field_0x90 = ArcTangent(theirs.x - mine.x, theirs.y - mine.y) - 0x800;
+	}
+}
+
 // HYPOTHESIS: a grade for the entity given, 0xd meaning none; while the ship's ID is switched to
 // the entity's, the sensor group's answer for 0 is added, capped at 0xc.
 // FUNCTION: STARFLEETOP 0x00415ff4
@@ -674,6 +771,26 @@ tPoint3 fn_0041613e(tObject_00413ac3_arg *aView, const tPoint3 &aPoint)
 	return origin + delta * 250.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004161da
+void tEntityShip::vfunction67(tObject_00413ac3_arg *aView)
+{
+	if (vfunction68())
+	{
+		tPoint3 point = fn_0041613e(aView, fCurrPos);
+		tMatrix matrix;
+		matrix.mIdentity();
+		matrix.mForceTranslate(point.x, point.y, point.z);
+		matrix.mRotX(kAngle90);
+		matrix.mRotY(field_0x90);
+		matrix.mRotZ(field_0x94);
+		matrix.mRotX(field_0x92);
+		matrix.mRotZ(field_92e);
+		matrix.mRotX(field_92a);
+		matrix.mMult(field_980);
+		aView->vfunction57(&matrix);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004162b9
 void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 {
@@ -690,12 +807,11 @@ void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 		float b = field_ad4->vfunction34()->field_20;
 		float c = field_ad4->vfunction34()->field_1c;
 		tObject_00416d41_bounds *bounds = field_ad4->vfunction34();
-		float ratio = (a - b) / (c - bounds->field_20);
+		float d = bounds->field_20;
+		float ratio = (a - b) / (c - d);
 
 		if (vfunction32())
 		{
-
-
 			int state = field_870;
 			if (state >= 0x18)
 				field_0x88->vfunction7(aObject, vfunction74(), 0.0f, 0);
@@ -744,11 +860,9 @@ void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 	if (field_1bc)
 	{
 		tMatrix *matrix = vfunction28(false);
-		tSlot58 slot58 = (tSlot58)&tObject_00413ac3_arg::vfunction58;
-		void *saved = (aObject->*slot58)(0x44);
-		if (memcmp(matrix, saved, 0x44) != 0)
+		if (memcmp(matrix, aObject->vfunction58(), sizeof(tMatrix)) != 0)
 			aObject->vfunction57(matrix);
-		field_1bc->fn_00426563(aObject);
+		((fn_00426141_Class *)field_1bc)->fn_00426563((tView3D *)aObject);
 	}
 }
 
@@ -818,6 +932,34 @@ void tEntityShip::vfunction5()
 			field_0x8c = 0;
 		}
 		gObject_0090be60->fn_004276bf(fTeam, field_1c0.m_5dc, 0);
+	}
+}
+
+// HYPOTHESIS: the explosion of a dying ship: it damages every other entity in range that can be
+// hit. The amount is the science officer's value at 0xb8; under 10 it halves the range.
+// FUNCTION: STARFLEETOP 0x0041677d
+void tEntityShip::fn_0041677d()
+{
+	int amount = 0;
+	float range = 1.999f;
+	tScienceOfficerSystem *officer = field_ad4->vfunction82();
+	if (officer)
+	{
+		amount = officer->fn_0043c798();
+		if (amount < 10)
+			range = 0.999f;
+	}
+
+	std::vector<tPhysicalEntity *> *list = gObject_008f5170.fn_004255b5(fCurrPos, range * 10.0f + vfunction14());
+	for (std::vector<tPhysicalEntity *>::iterator i = list->begin(); i != list->end(); i++)
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24(*i);
+		if (entity && entity != this && (entity->fProperties & 2))
+		{
+			unsigned seed = ((g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet()) & 0x7fffffff;
+			tID id = fID;
+			entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), amount, seed, 0xb);
+		}
 	}
 }
 
@@ -928,7 +1070,7 @@ void tEntityShip::vfunction26(short a1, int a2, int a3, int a4, int a5)
 			cloak->fn_00438390();
 	}
 
-	int hit =field_ad4->vfunction144(a1, a2, a3, kind, a5);
+	int hit = field_ad4->vfunction144(a1, a2, a3, kind, a5);
 	if (kind == 6 || kind == 7)
 	{
 		if (field_ad4->vfunction16())
@@ -938,18 +1080,22 @@ void tEntityShip::vfunction26(short a1, int a2, int a3, int a4, int a5)
 
 	gObject_0090be60->fn_004276bf(fTeam, field_ad4->vfunction154(), 2);
 	gObject_0090be60->fn_004276bf(fTeam, field_ad4->vfunction155(), 1);
+	// MATCH-ONLY: the original pushes the whole dword of a1; 0x00426886 is claimed with an unsigned int.
 	if (hit && field_1bc)
-		field_1bc->fn_00426886(a1);
+		((fn_00426141_Class *)field_1bc)->fn_00426886(*(unsigned int *)&a1);
 
 	if (field_ad4->vfunction16())
 	{
 		vfunction69(0);
 		if (gObject_0092deb4->vfunction7() != 0 && gObject_0092deb4->vfunction7() != 1)
 			return;
-		if (!fn_004274b8(a5, gObject_008e1060.fn_00525081()))
+		// MATCH-ONLY: 0x004274b8 is claimed as a free function; the original calls it as a member of
+		// the object at 0x0090be60.
+		union { bool (__stdcall *function)(tID, int); bool (tObject_0090be60::*member)(tID, int); } sameTeam;
+		sameTeam.function = fn_004274b8;
+		if (!(gObject_0090be60->*sameTeam.member)(a5, ((tObject_00525081 *)&g_008e1060)->fn_00525081()))
 			return;
-		tSlot73 slot73 = (tSlot73)&tObject_0092deb4::vfunction73;
-		(gObject_0092deb4->*slot73)(0, gObject_0096ed60.fn_0052ca48(field_87d), 1);
+		gObject_0092deb4->vfunction73(0, gObject_0096ed60.fn_0052ca48(field_87d), 1);
 		return;
 	}
 

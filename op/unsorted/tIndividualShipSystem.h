@@ -236,7 +236,9 @@ public:
     // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
-    virtual void vfunction16();
+    // Slot 15 (offset 0x3c); 0x0041de27 passes it what slot 14 returned, the same kind and ID.
+    // HYPOTHESIS: the argument names and the return type.
+    virtual void vfunction16(int handle, int kind, int id);
     // Slots 16, 18, 23 and 27; tState_Startup (0x00484340) passes them the "Sound" settings
     // GlobalVolume, VoiceVolume, MusicVolume and MaxChannels.
     virtual void vfunction17(int volume);

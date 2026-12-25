@@ -699,7 +699,7 @@ public:
     // The exe's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mAddUpdateListenerPositionFunction(void (*function)(unsigned long), long data, double interval);
     virtual unsigned char mAddDelayCommand(long channel, double delay, unsigned char immediate);
-    virtual void vfunction90();
+    virtual unsigned char vfunction90(long channel, double delay, unsigned char immediate);
     // The exe's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mFadeToVolume(long channel, long volume, double timeToTake, unsigned char immediate);
     // The exe's symbol for tgSoundPart's override gives the signature.
@@ -868,6 +868,7 @@ public:
     // multiplies the channel's volume by it.
     virtual double vfunction124();
     virtual double vfunction125();
+    virtual unsigned char vfunction90(long channel, double delay, unsigned char immediate);
     virtual void vfunction126();
     virtual void vfunction127();
     virtual long vfunction128();

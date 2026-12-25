@@ -4,6 +4,8 @@
 #include "unsorted/tEntity_Weapons.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tFx_Base.h"
+#include "unsorted/tIndividualShipSystem.h"
 #include "Tiger/tcrandsequence.h"
 
 void fn_0040ed22(tSFCStream &s, unsigned char mode);
@@ -37,7 +39,37 @@ int tEntity_PPDFire::vfunction18()
 	return 10;
 }
 
-// FUNCTION: STARFLEETOP 0x0041d4bf ??_GtEntity_PPDFire@@UAEPAXI@Z
+// HYPOTHESIS: the ints at +0x1f0, +0x29c and +0x1f4 are the shot's effects (tFx_Base); slot 10
+// ends them. Those from +0x2a0 on are handles, which slot 7 of the object at 0x0084b47c takes.
+// FUNCTION: STARFLEETOP 0x0041d4bf
+// FUNCTION: STARFLEETOP 0x0041d4db
+tEntity_PPDFire::~tEntity_PPDFire()
+{
+	tFx_Base *&beam = *(tFx_Base **)&field_0x1f0;
+	if (beam)
+	{
+		beam->vfunction10();
+		beam = 0;
+	}
+	tFx_Base *&second = *(tFx_Base **)&field_0x29c;
+	if (second)
+	{
+		second->vfunction10();
+		second = 0;
+	}
+	tFx_Base *&flash = *(tFx_Base **)&field_0x1f4;
+	if (flash)
+	{
+		flash->vfunction10();
+		flash = 0;
+	}
+	g_0084b47c->vfunction8(field_0x2a0);
+	g_0084b47c->vfunction8(field_0x2a4);
+	g_0084b47c->vfunction8(field_0x2a8);
+	g_0084b47c->vfunction8(field_0x2ac);
+	g_0084b47c->vfunction8(field_0x2b0);
+	g_0084b47c->vfunction8(field_0x2b4);
+}
 
 // FUNCTION: STARFLEETOP 0x0041d5be
 void tEntity_PPDFire::vfunction11(tSFCStream &s, int32u mode)

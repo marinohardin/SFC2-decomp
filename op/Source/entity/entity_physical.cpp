@@ -189,12 +189,12 @@ struct tNetMsg_kAIChangeTeamRelationshipToWar: public tNetMsg
 
 
 
-// HYPOTHESIS: the fields are not yet known; the map at 0x004139ca decides them.
-struct tNetMsg_kDeepScan: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int fID;
-};
+#include "unsorted/tNetMsg_kDeepScan.h"
+
+
+
+
+
 #include "unsorted/tNetMsg_kKillEntity.h"
 // The object that the pointer at 0x0090be60 holds.
 // HYPOTHESIS: the class is inferred from 0x00413541 only; fn_00427581 returns 5 for the

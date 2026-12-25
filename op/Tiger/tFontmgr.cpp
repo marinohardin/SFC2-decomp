@@ -33,11 +33,11 @@ extern long gCustomTypeface;
 
 // HYPOTHESIS: tFontFileIOBase supplies the file factory and the name of the font index file;
 // the exe names both static members (mNewBasicFile, mGetFontIndexFilename).
-class tFontFileIOBase {
-public:
-    static tBasicFile* mNewBasicFile(void);
-    static const char* mGetFontIndexFilename(void);
-};
+#include "unsorted/tFontFileIOBase.h"
+
+
+
+
 
 // HYPOTHESIS: tFontFileIO holds the open file at +0x00 and the name it was opened with at
 // +0x04; its inline wrappers below are inferred from the code inlined into mInit, and

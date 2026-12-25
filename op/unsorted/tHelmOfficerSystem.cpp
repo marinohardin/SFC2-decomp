@@ -367,6 +367,14 @@ int tHelmOfficerSystem::fn_0043bfc1()
 	return field_ec || field_ed;
 }
 
+// FUNCTION: STARFLEETOP 0x0043bfd7
+void tHelmOfficerSystem::fn_0043bfd7()
+{
+	field_b1 = 1;
+	if (vfunction35())
+		g_p0096d5d8->fn_00510a85(13);
+}
+
 // FUNCTION: STARFLEETOP 0x0043bff8
 void tHelmOfficerSystem::fn_0043bff8()
 {

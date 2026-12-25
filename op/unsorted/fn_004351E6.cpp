@@ -5,6 +5,9 @@
 
 #include "Tiger/twCoopThreadPart.h"
 
+// tCoopThreadPart's deleting destructor is the compiler's, emitted with the vftable here.
+// FUNCTION: STARFLEETOP 0x004351ca ??_GtCoopThreadPart@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004351e6
 twCoopThreadPart::twCoopThreadPart( void )
 {

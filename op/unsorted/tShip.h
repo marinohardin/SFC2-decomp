@@ -124,8 +124,8 @@ public:
 	// 0x00545806: a new ship of a specification, with the turn it was created and its name
 	// (0x0058be95).
 	tShip( tSpecEntry* spec, int32s turnCreated, const std::string& name );
-	// HYPOTHESIS: the exe holds the destructor out of line (0x0042801a); 0x0056e095 calls it.
-	virtual ~tShip();
+	// No destructor is declared: the one at 0x0042801a, which 0x0056e095 calls, stores no
+	// vftable, so it is the compiler's own.
 
 	// vtable slot 1 of the tStreamable base (0x0054595b).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

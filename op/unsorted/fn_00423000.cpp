@@ -1,4 +1,27 @@
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityControlShip.h"
+#include "unsorted/tObject_008e0f54.h"
+#include "unsorted/fn_004232aa_List.h"
+
+extern tObject_008e0f54 g_008e0f54;
+
+// HYPOTHESIS: the index of the first of the four limits at 0x008e0f54 that the size of the turn
+// towards the entry is below; 3 when it is below none.
+// FUNCTION: STARFLEETOP 0x00423025
+int tEntityControlShip::fn_00423025(tObject_0042310b_entry *entry)
+{
+    short turn = fn_00422157(entry);
+    if (turn > 0x1000) {
+        turn = 0x2000 - turn;
+    }
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (turn < (&g_008e0f54.m_00)[i]) {
+            return i;
+        }
+    }
+    return i - 1;
+}
 
 // HYPOTHESIS: a constructor of a class with three zeroed dword members; the class is unknown.
 // FUNCTION: STARFLEETOP 0x004230b9
@@ -86,21 +109,32 @@ void fn_00423142_List::fn_00423142()
     }
 }
 
+class fn_004232ff_owner;
+struct fn_004232ff_request;
+
+// HYPOTHESIS: a handler with an owner object at +8; the class is unknown.
+struct fn_004232ff_Handler {
+    int fField0;
+    int fField4;
+    fn_004232ff_owner* fOwner;
+    void fn_004232ff(fn_004232ff_request* request);
+};
+
 // HYPOTHESIS: two linked lists (heads at +0 and +4, link at +0x38/+0x3c); the class is unknown.
 struct fn_00423165_List {
     int* fHead;
     int* fOld;
-    void fn_00423405(int* node);
-    void fn_004232ff(int* node);
     void fn_00423165(int* node);
 };
 
+// HYPOTHESIS: the same operations except for registers: the original keeps node in ebx and the
+// second loop's entry in the parameter's stack slot, this build the other way round.
 // FUNCTION: STARFLEETOP 0x00423165
 void fn_00423165_List::fn_00423165(int* cur)
 {
+    int* node = cur;
     int* first = fHead;
     int* old = fOld;
-    int* node = cur;
     fHead = node;
     if (first != 0) {
         node[0xf] = 0;
@@ -111,17 +145,15 @@ void fn_00423165_List::fn_00423165(int* cur)
             }
             old[0xe] = (int)first;
             first[0xf] = (int)old;
-            do {
-                fn_00423405(first);
+            while (first != 0) {
+                ((fn_004232aa_List*)this)->fn_00423405(first);
                 first = (int*)first[0xe];
-            } while (first != 0);
+            }
         } else {
             fOld = first;
-            cur = first;
-            do {
-                fn_00423405(cur);
-                cur = (int*)cur[0xe];
-            } while (cur != 0);
+            for (cur = first; cur != 0; cur = (int*)cur[0xe]) {
+                ((fn_004232aa_List*)this)->fn_00423405(cur);
+            }
             first[0xf] = 0;
         }
     } else {
@@ -129,37 +161,48 @@ void fn_00423165_List::fn_00423165(int* cur)
         fHead[0xf] = 0;
     }
     if (*node == 1) {
-        fn_004232ff(node);
+        ((fn_004232ff_Handler*)this)->fn_004232ff((fn_004232ff_request*)node);
     }
 }
 
 // HYPOTHESIS: a list head at +0 with link at +0x38/+0x3c; the class is unknown.
 struct fn_00423232_List {
     int* fHead;
-    void fn_004231e9(int* node, int* other);
-    void fn_004232aa(int* node);
-    void fn_004232ff(int* node);
+    int* fOld;
+    // HYPOTHESIS: the controller fn_0042310b was first given.
+    tEntityControlShip* fOwner;
+    void fn_004231e9(tObject_0042310b_entry* node, tObject_0042310b_entry* other);
     void fn_00423232(int* node);
 };
 
+// HYPOTHESIS: copies the double at +0x30 to the other entry when both turn the same way.
+// FUNCTION: STARFLEETOP 0x004231e9
+void fn_00423232_List::fn_004231e9(tObject_0042310b_entry* node, tObject_0042310b_entry* other)
+{
+    short first = fOwner->fn_00422157(node);
+    short second = fOwner->fn_00422157(other);
+    if ((first > 0x1000 && second > 0x1000) || (first < 0x1000 && second < 0x1000)) {
+        other->m_30 = node->m_30;
+    }
+}
+
+// HYPOTHESIS: the same instructions except for registers: the original keeps node in esi and the
+// current entry in edi, this build the other way round.
 // FUNCTION: STARFLEETOP 0x00423232
 void fn_00423232_List::fn_00423232(int* node)
 {
-    int* last = 0;
     int* cur = fHead;
-    if (cur != 0) {
-        do {
-            int* next;
-            if (*node == 0 && *(char*)(cur + 8) == 0) {
-                fn_004231e9(cur, node);
-                next = (int*)cur[0xe];
-                fn_004232aa(cur);
-            } else {
-                next = (int*)cur[0xe];
-                last = cur;
-            }
-            cur = next;
-        } while (cur != 0);
+    int* last = 0;
+    while (cur != 0) {
+        if (*node == 0 &&*(char*)(cur + 8) == 0) {
+            int* done = cur;
+            fn_004231e9((tObject_0042310b_entry*)cur, (tObject_0042310b_entry*)node);
+            cur = (int*)cur[0xe];
+            ((fn_004232aa_List*)this)->fn_004232aa(done);
+        } else {
+            last = cur;
+            cur = (int*)cur[0xe];
+        }
     }
     if (last != 0) {
         last[0xe] = (int)node;
@@ -171,7 +214,7 @@ void fn_00423232_List::fn_00423232(int* node)
         fHead[0xf] = 0;
     }
     if (*node == 1) {
-        fn_004232ff(node);
+        ((fn_004232ff_Handler*)this)->fn_004232ff((fn_004232ff_request*)node);
     }
 }
 
@@ -243,14 +286,6 @@ struct fn_004232ff_request {
     tPoint3 fPos;
     char fPad2[0x18 - 0x8 - sizeof(tPoint3)];
     tID fID;
-};
-
-// HYPOTHESIS: a handler with an owner object at +8; the class is unknown.
-struct fn_004232ff_Handler {
-    int fField0;
-    int fField4;
-    fn_004232ff_owner* fOwner;
-    void fn_004232ff(fn_004232ff_request* request);
 };
 
 extern tEntityMgr gEntityMgr_008e1060;

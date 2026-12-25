@@ -19,10 +19,43 @@ void fn_0040e689(tSFCStream &s);
 void fn_0040eafc(unsigned char *aValue, tSFCStream &s, unsigned char mode, char *aText);
 void fn_0040e691(tSFCStream &s);
 
+// FUNCTION: STARFLEETOP 0x0041ca85
+tEntity_DirectFire::tEntity_DirectFire()
+{
+	// MATCH-ONLY: the cast of +0x1f8; tEntity_Weapon.h does not yet declare the point there.
+	fClassification |= 0x40;
+	fProperties |= 5;
+	field_0x248 = 0;
+	((tPoint3 *)field_0x1f8)->mSet(0.0f, 0.0f, 0.0f);
+	field_0x249 = false;
+	field_0x24a.mSet(0.0f, 0.0f, 0.0f);
+	field_0x256 = false;
+	field_0x258 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0041cae2
 int tEntity_DirectFire::vfunction18()
 {
 	return 9;
+}
+
+// HYPOTHESIS: the ints at +0x1f0 and +0x1f4 are the shot's effects (tFx_Base); slot 10 ends them.
+// FUNCTION: STARFLEETOP 0x0041cae6
+// FUNCTION: STARFLEETOP 0x0041cb02
+tEntity_DirectFire::~tEntity_DirectFire()
+{
+	tFx_Base *&beam = *(tFx_Base **)&field_0x1f0;
+	if (beam)
+	{
+		beam->vfunction10();
+		beam = 0;
+	}
+	tFx_Base *&flash = *(tFx_Base **)&field_0x1f4;
+	if (flash)
+	{
+		flash->vfunction10();
+		flash = 0;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0041cb67
@@ -161,6 +194,9 @@ void tEntity_DirectFire::fn_0041cd78()
 	}
 }
 
+// HYPOTHESIS: two places differ. The original divides with fdivr and then drops the elapsed time;
+// this copies it first. The original pushes the member at +0x1d8 whole, as an int parameter of
+// slot 26 would; tPhysicalEntity declares that parameter a char.
 // FUNCTION: STARFLEETOP 0x0041cf1d
 void tEntity_DirectFire::vfunction3()
 {
@@ -226,7 +262,10 @@ void tEntity_DirectFire::vfunction3()
 			// The target is gone: the end of the beam moves on from where it last was.
 			tPoint3 point = field_0x24a;
 			point = point - from;
-			float scale = (g_0090bef0 - field_0x260) * 60.0 + 1.0;
+			double since = g_0090bef0 - field_0x260;
+			since *= 60.0;
+			since += 1.0;
+			float scale = since;
 			point = point * scale;
 			point = point + from;
 			((tFx_Base *)field_0x1f0)->vfunction12(from, point, fraction);

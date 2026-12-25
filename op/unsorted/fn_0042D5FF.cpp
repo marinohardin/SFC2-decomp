@@ -147,6 +147,32 @@ public:
 	void fn_00558526(fn_0042da9a_node* x);
 };
 
+// MATCH-ONLY: declares the specialization defined below before its use.
+template<> std::list<std::string>::iterator std::list<std::string>::erase( iterator _P );
+
+// MATCH-ONLY: declares the specialization of the node allocation before its use.
+template<> std::list<long>::_Nodeptr std::list<long>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
+// MATCH-ONLY: named out here; inside list's own scope "allocator" is its member.
+typedef std::list<std::string> fn_0042d8e8_strings;
+
+// HYPOTHESIS: the element type is long, as tModelMgr's list declares it.
+// FUNCTION: STARFLEETOP 0x0042d8e8
+template<> std::list<long>::~list()
+{
+	// MATCH-ONLY: the range erase, written out; the call goes to the body the linker shares with the
+	// list of strings.
+	iterator _F = begin(), _L = end();
+	while (_F != _L)
+	{
+		iterator _P = _F++;
+		( (fn_0042d8e8_strings*)this )->erase( *(fn_0042d8e8_strings::iterator*)&_P );
+	}
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+template class std::list<long>;	// MATCH-ONLY: makes VC6 emit the destructor above
+
 // HYPOTHESIS: the subscript of a map from a string to a float, over the tree above.
 // FUNCTION: STARFLEETOP 0x0042d920
 float& fn_0042da9a_map::fn_0042d920(const std::string& key)
@@ -165,6 +191,18 @@ fn_0042d9ec_tree::~fn_0042d9ec_tree()
 	mSize = 0;
 	operator delete( mNil );
 	mNil = 0;
+}
+
+// HYPOTHESIS: the table names the list's element long, as tModelMgr declares it, but the node is
+// 0x18 bytes: the element here is 16 bytes (the lists that call it share the body).
+// MATCH-ONLY: the library's _Buynode written as a specialization with that node size.
+// FUNCTION: STARFLEETOP 0x0042d9c8
+template<> std::list<long>::_Nodeptr std::list<long>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 0x18 );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return _S;
 }
 
 // FUNCTION: STARFLEETOP 0x0042d9ec

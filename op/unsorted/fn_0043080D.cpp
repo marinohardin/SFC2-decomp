@@ -2,10 +2,13 @@
 #include <new>
 
 #include "unsorted/c_004308b2.h"
+#include "unsorted/fn_00430837_owner.h"
 
 // HYPOTHESIS: g_008f59c0 heads a singly linked list whose blocks start with the next pointer.
 extern void** g_008f59c0;
 extern int g_008f59bc;
+
+void fn_00430885( void** block );
 
 // Appends the block to the list whose head and tail the entry holds, and counts it.
 // HYPOTHESIS: the original keeps the zero it compares and stores in edx; this compares with an
@@ -26,6 +29,20 @@ void c_004308b2::fn_0043080d( c_008f5b40_entry *entry )
 		mPrev->mNext = this;
 	}
 	mNext = 0;
+}
+
+// HYPOTHESIS: takes the block this off the list the entry holds, uncounts it and frees it.
+// FUNCTION: STARFLEETOP 0x00430837
+void fn_00430837_owner::fn_00430837( void * list )
+{
+	c_004308b2 *block = (c_004308b2*)this;
+	c_008f5b40_entry *entry = (c_008f5b40_entry*)list;
+	g_008f59bc--;
+	if (block == entry->field_0)
+		entry->field_0 = block->mNext;
+	if (block == entry->field_4)
+		entry->field_4 = block->mPrev;
+	fn_00430885( (void**)block );
 }
 
 // FUNCTION: STARFLEETOP 0x0043085e

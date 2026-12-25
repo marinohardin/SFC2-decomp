@@ -44,6 +44,8 @@ public:
     tString field_88;
 };
 
+// FUNCTION: STARFLEETOP 0x0043a4c0
+// FUNCTION: STARFLEETOP 0x0043a4dc
 inline tOfficerSystem::~tOfficerSystem()
 {
 }
