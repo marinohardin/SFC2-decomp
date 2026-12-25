@@ -14,12 +14,17 @@ long __fastcall fn_005e8efa( void* self );
 class tEntityMgr;
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: partial. The original also loops i = 0..2 over a tShipSystemMask copied from slot 85
-// of *0x0092deb4 and handed to 0x00482f3b on the object at this+0x1154; the copy constructor
-// 0x004456a1 and that slot's signature are not declared in headers this lane may edit.
+#include "unsorted/tSkirmConnector.h"
+
+// Gives the connector the system masks of the local player's three ships.
 // FUNCTION: STARFLEETOP 0x0047feb1
 void tState_Skirmish::fn_0047feb1()
 {
+	for (int i = 0; i < 3; i++)
+	{
+		tShipSystemMask mask = *gObject_0092deb4->vfunction85( i );
+		((tSkirmConnector *)field_0x1154)->fn_00482f3b( field_0x12a8, i, mask );
+	}
 	gObject_0092deb4->vfunction86();
 	gObject_0092deb4->vfunction109();
 }

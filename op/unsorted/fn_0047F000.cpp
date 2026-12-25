@@ -252,6 +252,23 @@ void c_0047f439_Owner::fn_0047f4ff()
     gObject_0090b730.fn_0060ca42(0);
 }
 
+#include <sstream>
+
+extern const char g_00843190[];
+extern const char g_00844538[];
+extern const char g_008443b0[];
+
+// FUNCTION: STARFLEETOP 0x0047f53c
+void c_0047f439_Owner::fn_0047f53c(const char *text, int seconds)
+{
+    std::stringstream stream;
+    int minutes = seconds / 60;
+    seconds = seconds % 60;
+    stream << text << g_00843190 << minutes << g_00844538
+           << (seconds < 10 ? "0" : "") << seconds;
+    m_40.fn_004d288f(g_008443b0)->fn_004d2573(stream.str());
+}
+
 void fn_004d32c4(const char *name);
 extern const char *g_0084a4c4;
 
@@ -261,21 +278,27 @@ void fn_0047f621()
     fn_004d32c4(g_0084a4c4);
 }
 
+extern const char *g_0084a4c8;
+
+// FUNCTION: STARFLEETOP 0x0047f62e
+void c_0047f439_Owner::fn_0047f62e(const char *text, const std::string &name)
+{
+    m_a4 = 1;
+    m_20 = name;
+    if (m_20.length() == 0)
+    {
+        fn_004d31ed(g_0084a4c8, 0, 0, 640, 480);
+        m_40.fn_004d288f("ErrorMessage")->fn_004d2521(text);
+    }
+    else
+    {
+        fn_004d31ed(m_20.c_str(), 0, 0, 640, 480);
+    }
+}
+
 #include <string.h>
 
-#include "unsorted/c_0047f6b1_Owner.h" // empty lines keep the line numbers
-
-
-
-
-
-
-
-
-
-
-
-extern const char *g_0084a4c8;
+#include "unsorted/c_0047f6b1_Owner.h"
 
 
 
