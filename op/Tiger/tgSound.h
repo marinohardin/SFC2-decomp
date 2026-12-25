@@ -108,9 +108,9 @@ public:
 };
 
 // Inline: ~tSoundChannel (0x00646660) has it expanded. The compiler generates the vector deleting
-// destructor (0x00658990) from this definition, with no source line of its own. It is emitted only
-// where a unit allocates an array of tSoundChannelFormat, which no function recovered so far does,
-// so 0x00658990 is not claimed yet.
+// destructor (0x00658990) from this definition; taudiochannel.cpp and tSoundChannelFormat.cpp emit them.
+// FUNCTION: STARFLEETOP 0x00658990
+// FUNCTION: STARFLEETOP 0x00646570
 inline tSoundChannelFormat::~tSoundChannelFormat()
 {
 }

@@ -645,6 +645,9 @@ unsigned char tHandleList::mIsEmpty( void )
 	return empty;
 }
 
+// The deleting destructor of tHandleList, with the header's inline destructor expanded in it.
+// FUNCTION: STARFLEETOP 0x006635b0 ??_GtHandleList@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00663620
 void tAudioFileClass::mSetMyHandle( long handle )
 {

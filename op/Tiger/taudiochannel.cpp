@@ -148,9 +148,9 @@ void tChannelGroup::mClose()
 
 
 // MATCH-ONLY: tgSound.h now defines ~tSoundChannelFormat; the lines are kept so line numbers stay.
-
-
-
+// MATCH-ONLY: never called; the array new makes this unit emit the vector deleting destructor
+// (0x00658990). The original's function that allocates the array is not recovered.
+void fn_00658990_emit() { new tSoundChannelFormat[2]; }
 
 
 
