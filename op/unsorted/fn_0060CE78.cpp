@@ -2,6 +2,7 @@
 // Functions: 0x0060ce78 to 0x0060cfe2, 8 in op/UNITS.tsv
 #include "Tiger/tstring.h"
 #include "unsorted/tTexMgrBmp.h"
+#include "unsorted/tTexBmpZip.h"
 // HYPOTHESIS: the 0x1d4-byte object built by the constructor at 0x0060cfe2; neither RTTI nor the
 // symbol table names its class, and only its size is known from the allocation.
 class fn_0060cfe2_Object
@@ -20,7 +21,6 @@ public:
 
 #include "unsorted/fn_0060ceba_Object.h"
 // The class is in unsorted/fn_0060ceba_Object.h; empty lines keep the line numbers.
-
 
 
 

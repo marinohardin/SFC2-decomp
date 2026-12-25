@@ -7,6 +7,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tQueue.h"
 #include "Tiger/tFSSession.h"
+#include "unsorted/fn_00620cb0_node.h"
 
 // HYPOTHESIS: the original's add is the template's and was in the header; it is defined here, where
 // it is instantiated, as no matched code calls the path list's add yet.
