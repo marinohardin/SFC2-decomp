@@ -13,8 +13,8 @@ class c_tScrollBar_FieldA8;
 class tImageSegment : public tHTMLSegment
 {
 public:
-	// HYPOTHESIS: 0x0068d250, as fn_0068d480 calls it; kind is taken as what field_60 holds.
-	tImageSegment( tString &src, int align, int kind, tDir dir );
+	// 0x0068d250. HYPOTHESIS: the parameter names, from what field_6c and field_60 are used for.
+	tImageSegment( tString &src, unsigned short align, unsigned short kind, tDir dir );
 	virtual ~tImageSegment();
 	virtual void vfunction3( tSurface *surface, tPoint *point, const tRect *area );	// 0x0068d610
 	tImageSegment *fn_0068d3d0( unsigned char flags );
@@ -23,7 +23,7 @@ public:
 	int field_60;	// HYPOTHESIS: the kind of image: 1 an asset, 2 one the segment owns
 	int field_64;	// HYPOTHESIS: the asset's id
 	c_tScrollBar_FieldA8 *field_68;
-	int field_6c;	// HYPOTHESIS: only the size fn_0068d480 allocates shows it
+	unsigned short field_6c;	// HYPOTHESIS: the alignment, which the constructor makes field_36 from
 };
 
 typedef char tImageSegment_size_is_0x70[ sizeof( tImageSegment ) == 0x70 ? 1 : -1 ];

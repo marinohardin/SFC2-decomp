@@ -61,7 +61,7 @@ public:
 	tTextButtonAsset();
 	virtual ~tTextButtonAsset();
 
-	c_00684c00 field_118;
+	c_00684c00_Asset field_118;
 };
 
 inline tTextButtonAsset::tTextButtonAsset()

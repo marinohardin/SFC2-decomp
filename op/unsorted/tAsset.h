@@ -7,6 +7,7 @@
 
 #include "unsorted/tNetControl.h"	// tString
 #include "unsorted/fn_0068a440_Object.h"
+#include "unsorted/c_00684c00.h"
 #include <vector>
 
 class tStream;
@@ -195,24 +196,6 @@ public:
 	unsigned char field_00[ 0x50 ];
 };
 
-// HYPOTHESIS: a 0x34-byte member of tTextButtonAsset; constructor 0x00684c00.
-class c_00684c00
-{
-public:
-	c_00684c00();
-#ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
-	~c_00684c00();
-#endif
-	// HYPOTHESIS: the stream reader and writer; tTextEditAsset's slots 6 and 5 (0x006983d0,
-	// 0x00698300) go on with the stream they return.
-	tStream& fn_00684c30( tStream& s );
-	tStream& fn_00684c90( tStream& s );
-
-	unsigned char field_00[ 0x30 ];
-	short field_30;	// HYPOTHESIS: tTextEditAsset's constructor (0x006980b0) clears it
-	unsigned char field_32[ 0x34 - 0x32 ];
-};
-
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset
 // (type descriptor 0x00853b50).
 class tControlAsset : public tAsset
@@ -306,7 +289,7 @@ public:
 	short field_B2;
 	tString field_B4;
 	fn_0068a440_Object field_DC;
-	c_00684c00 field_118;
+	c_00684c00_Asset field_118;
 };
 
 // HYPOTHESIS: the 0x30-byte element of tTableAsset's vector. Its destructor, expanded in 0x00689740,
