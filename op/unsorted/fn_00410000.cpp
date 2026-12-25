@@ -46,6 +46,28 @@ bool tEntity::fn_00410339(tETrait *aTrait)
 	return true;
 }
 
+// Takes the trait off the list at +0x10.
+// FUNCTION: STARFLEETOP 0x00410391
+bool tEntity::vfunction20(tObject_00410391_link *aLink)
+{
+	if (!aLink)
+		return false;
+	if (aLink->vfunction8() != this)
+		return false;
+	tObject_00410391_link *next = aLink->fNext;
+	tObject_00410391_link *prev = aLink->fPrev;
+	if (next)
+		next->fPrev = prev;
+	if (prev)
+		prev->fNext = next;
+	else if (fField10 == (tObject_0040ffc9_node *)aLink)
+		fField10 = (tObject_0040ffc9_node *)next;
+	aLink->vfunction7(0);
+	aLink->fNext = 0;
+	aLink->fPrev = 0;
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x004103e2
 void tEntityShip::fn_004103e2(tObject_00413ac3_arg *aView)
 {
@@ -62,5 +84,16 @@ void tEntityShip::fn_004103e2(tObject_00413ac3_arg *aView)
 				|| ((vfunction33_result *)owner)->fn_0041021f())
 				node->vfunction3(aView);
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00410447
+void tEntity::fn_00410447()
+{
+	tObject_0040ffc9_node *next;
+	for (tObject_0040ffc9_node *node = fField10; node; node = next)
+	{
+		next = node->fNext;
+		node->vfunction4();
 	}
 }

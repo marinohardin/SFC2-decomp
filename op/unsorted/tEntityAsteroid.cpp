@@ -123,6 +123,13 @@ void tEntityAsteroid::fn_004107a4(int type)
 
 extern tCRandomSequence g_0090be68;
 
+// FUNCTION: STARFLEETOP 0x0041089e
+void tEntity::fn_0041089e(tPoint3 *aPos)
+{
+	fCurrPos = *aPos;
+	fLastPos = fCurrPos;
+}
+
 // FUNCTION: STARFLEETOP 0x004108c9
 void tEntityAsteroid::vfunction25(tID aID)
 {
