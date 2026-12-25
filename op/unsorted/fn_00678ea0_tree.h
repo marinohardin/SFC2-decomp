@@ -27,8 +27,38 @@ typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;
 template<> void fn_00684120_tree::iterator::_Inc();
 template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
 
+// The map the SDK's names give this shape; its _Buynode (0x006373b0) is out of line in the exe.
+typedef std::map< tString, int, less_ss >::_Imp fn_006373b0_tree;
+
+// MATCH-ONLY: the library tree's _Init, with the node's members written directly. The two steps
+// put _Buynode past VC6's inline depth in 0x006980b0, so that it stays a call, as in the original;
+// _P and _L stand for the library's _Left( _Nil ), which would be a call there too.
+struct fn_006373b0_access : public fn_006373b0_tree
+{
+	void fn_Init() { fn_Init_nodes(); }
+	void fn_Init_nodes()
+	{
+		_Nil = _Buynode( 0, _Black );
+		_Nil->_Isnil = true;
+		_Nodeptr _P = _Nil;
+		_Nodeptr& _L = _P->_Left;
+		_L = 0;
+		_Nil->_Right = 0;
+		_Head = _Buynode( _Nil, _Red );
+		_Head->_Left = _Head, _Head->_Right = _Head;
+		_Size = 0;
+	}
+};
+
 struct fn_00678ea0_tree
 {
+	struct _Pr
+	{
+	};
+	struct _A
+	{
+	};
+
 	typedef std::pair< const tString, int > value_type;
 
 	struct node
@@ -51,6 +81,14 @@ struct fn_00678ea0_tree
 		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
 		node* m_node;
 	};
+
+	// The library's inline constructor and _Init.
+	fn_00678ea0_tree( const _Pr& pred = _Pr(), const _A& al = _A() )
+		: allocator( al ), key_compare( pred ), m_multi( false )
+	{
+		_Init();
+	}
+	void _Init() { ( (fn_006373b0_access*)this )->fn_Init(); }
 
 	iterator erase( iterator first, iterator last );
 	// MATCH-ONLY: the folded single erase, by the library map's name.
@@ -91,7 +129,8 @@ struct fn_00678ea0_tree
 		}
 	}
 
-	char	m_pad[4];
+	_A	allocator;
+	_Pr	key_compare;
 	node*	m_head;
 	node*	m_nil;
 	bool	m_multi;

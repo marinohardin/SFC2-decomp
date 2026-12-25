@@ -6,6 +6,7 @@
 #define tAsset_h 1
 
 #include "unsorted/tNetControl.h"	// tString
+#include "unsorted/fn_0068a440_Object.h"
 #include <vector>
 
 class tStream;
@@ -203,7 +204,9 @@ public:
 	~c_00684c00();
 #endif
 
-	unsigned char field_00[ 0x34 ];
+	unsigned char field_00[ 0x30 ];
+	short field_30;	// HYPOTHESIS: tTextEditAsset's constructor (0x006980b0) clears it
+	unsigned char field_32[ 0x34 - 0x32 ];
 };
 
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset
@@ -290,11 +293,12 @@ public:
 	virtual ~tTextEditAsset();
 	void *scalar_deleting_destructor( unsigned char flags );
 
-	// HYPOTHESIS: field names and types unknown; the destructor shows the two strings.
-	unsigned char field_B0[ 0xb4 - 0xb0 ];
+	// HYPOTHESIS: field names and types unknown; the constructor (0x006980b0) shows the members.
+	short field_B0;
+	short field_B2;
 	tString field_B4;
-	tString field_DC;
-	unsigned char field_104[ 0x14c - 0x104 ];
+	fn_0068a440_Object field_DC;
+	c_00684c00 field_118;
 };
 
 // HYPOTHESIS: the 0x30-byte element of tTableAsset's vector. Its destructor, expanded in 0x00689740,

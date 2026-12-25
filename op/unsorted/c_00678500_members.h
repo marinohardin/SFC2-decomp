@@ -23,6 +23,13 @@ struct c_00678500_members
 	// destructor is past VC6's inline depth and is called instead of ~tString.
 	struct vector
 	{
+		struct _A
+		{
+		};
+
+		vector( const _A& al = _A() ) : allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 )
+		{
+		}
 		void _Destroy( entry* first, entry* last )
 		{
 			for( ; first != last; ++first )
@@ -38,7 +45,7 @@ struct c_00678500_members
 			m_end = 0;
 		}
 
-		char	m_pad[4];
+		_A	allocator;
 		entry*	m_first;
 		entry*	m_last;
 		entry*	m_end;
@@ -58,6 +65,11 @@ struct c_00678500_members
 			m_nil = 0;
 		}
 	};
+
+	c_00678500_members()
+	{
+		field_24 = 0;
+	}
 
 	vector	field_00;
 	tree	field_10;

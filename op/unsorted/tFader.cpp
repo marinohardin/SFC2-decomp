@@ -2,6 +2,11 @@
 #include "unsorted/tSurface.h"
 #include "unsorted/tBucket.h"
 #include "unsorted/tApplication.h"
+#include "Tiger/tsay.h"
+
+extern tSay g_00c693a0;
+extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 extern int g_00883e58;
 extern int g_00c69848;
@@ -14,7 +19,10 @@ extern int g_00c69850;
 class tFader : public tObjBase
 {
 public:
+	tFader();
 	virtual ~tFader();
+	virtual void vfunction8( const tRect *area );	// 0x00694d60: one step of the dissolve
+	int fn_00694c30(); // HYPOTHESIS: no stack arguments and a status in EAX, 5 when it went well.
 	int fn_00694610(); // HYPOTHESIS: no stack arguments and a status value of 5 in EAX.
 	int fn_00694910( tPoint point, int *offset );
 	int fn_00694980( tPoint point );
@@ -51,6 +59,21 @@ public:
 };
 
 typedef char tFader_size_check[ sizeof( tFader ) == 0x108 ? 1 : -1 ];
+
+// FUNCTION: STARFLEETOP 0x006946e0
+tFader::tFader()
+{
+	field_40 &= ~8;
+	field_F0 = 0;
+	field_F4 = 0;
+	field_FC = 0;
+	field_100 = 0;
+	field_90 = 0;
+	field_92 = 0;
+	field_6C = false;
+	field_104 = true;
+	field_60 = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x006948c0
 void tFader::fn_006948c0()
@@ -94,6 +117,35 @@ int tFader::fn_00694980( tPoint point )
 	if ( fn_00694910( point, &offset ) == 5 )
 		field_94[offset] = *pixel;
 	return 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00694d60
+void tFader::vfunction8( const tRect *area )
+{
+	if ( field_104 )
+		return;
+	if ( !field_6C )
+	{
+		if ( !g_00c69414 )
+		{
+			const char *message = "fader not initialized !!";
+			( (fn_006c9980_Message)LogThreadEvent )( message );
+			g_00c693a0.mSay( message );
+		}
+		return;
+	}
+	// The surface at +0x60, as in 0x00694e00.
+	if ( field_10 && *(tSurface **)( (char *)field_10 + 0x60 ) )
+	{
+		if ( !field_100 )
+			fn_00694e00();
+		if ( fn_00694c30() != 5 && !g_00c69414 )
+		{
+			const char *message = "error during dissolve\n";
+			( (fn_006c9980_Message)LogThreadEvent )( message );
+			g_00c693a0.mSay( message );
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00694e00
