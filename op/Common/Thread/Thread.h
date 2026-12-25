@@ -154,6 +154,8 @@ public:
 	virtual	void StreamIn( nDataStore::tInput& input );
 	void ClearStackInfo();
 	void BuildCallStack();
+	void AddCallstack( const tCallStack& other );
+	void CompactStack();
 
 protected:
 // Types

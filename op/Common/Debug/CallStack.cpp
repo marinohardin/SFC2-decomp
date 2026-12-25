@@ -61,3 +61,33 @@ void tCallStack::StreamIn( nDataStore::tInput& input )
 		input >> fCallStack[i];
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00711ba0
+void tCallStack::AddCallstack( const tCallStack& other )
+{
+	if( other.fCallStackSize > 0 && fCallStackSize < kMaxStackTrace )
+	{
+		fCallStack[fCallStackSize] = "------ NEXT STACK ------";
+		fCallStackSize++;
+
+		for( int32u i = 0; i < other.fCallStackSize && fCallStackSize < kMaxStackTrace; i++ )
+		{
+			fCallStack[fCallStackSize] = other.fCallStack[i];
+			fCallStackSize++;
+
+			if( fCallStackSize >= kMaxStackTrace )
+				CompactStack();
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00711df0
+void tCallStack::ClearStackInfo()
+{
+	for( int32u i = 0; i < fCallStackSize; i++ )
+	{
+		fCallStack[i].erase();
+	}
+
+	fCallStackSize = 0;
+}
