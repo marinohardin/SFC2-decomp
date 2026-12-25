@@ -26,7 +26,7 @@ namespace nStoredProcedureArguments { class tForfeitEvent : public nDataStore::t
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-	protected:
+		// Public: nAsyncMissionProcedures::tForfeitCharacter's callback 0x0057b07e reads field_0c.
 		// HYPOTHESIS: the types. Both are streamables (the tStreamable operators); the first is
 		// 0x10 bytes (the second starts at +0x1c) and the second 0x14 (the class is 0x30 bytes:
 		// nAsyncMissionProcedures::tForfeitCharacter holds one at +0x48 and a std::string at

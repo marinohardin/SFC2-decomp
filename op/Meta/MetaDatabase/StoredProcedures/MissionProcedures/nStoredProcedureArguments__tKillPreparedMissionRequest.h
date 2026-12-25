@@ -24,8 +24,9 @@ public:
 	class tKillPreparedMissionResponse;
 
 	tKillPreparedMissionRequest();
-	virtual ~tKillPreparedMissionRequest();
+	// The destructor is the implicit one: 0x0057ad45 expands it and stores no vftable.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
 	virtual void vfunction3( nDataStore::tInput& input );
 	bool fFlag;
 	// The constructor (0x00550dd3) builds a tID here.
