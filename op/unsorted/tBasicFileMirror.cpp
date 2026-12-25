@@ -84,3 +84,12 @@ unsigned char tBasicFileMirror::mSeekEnd( long offset )
 {
 	return field_4->mSeekEnd( offset );
 }
+
+// FUNCTION: STARFLEETOP 0x005106e4 ??_GtBasicFileMirror@@UAEPAXI@Z
+
+// MATCH-ONLY: exists only to make this unit emit the class's vftable and so its deleting
+// destructor; not a function of the original.
+tBasicFile *fn_emit_005106e4( tBasicFile *source, tBasicFile *copy )
+{
+	return new tBasicFileMirror( source, copy );
+}

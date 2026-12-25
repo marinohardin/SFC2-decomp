@@ -20,6 +20,8 @@ public:
 	virtual float vfunction3_for_tPriorityPowerRequest(int *param_1, int param_2, float param_3);
 	// HYPOTHESIS: a member; returns a float that its callers discard.
 	float fn_00512172();
+	// HYPOTHESIS: the name is the analysis's slot, as on the other weapon officers.
+	int vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3);
 
 	float field_0x400;              // +0x400
 	float field_0x404;              // +0x404, HYPOTHESIS: the time of the last update
@@ -103,4 +105,12 @@ float tAIESGOfficer::fn_00512172()
 		field_0x41c = field_0x418 * field_0x400;
 	}
 	return field_0x400;
+}
+
+// FUNCTION: STARFLEETOP 0x00512228
+int tAIESGOfficer::vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3)
+{
+	if (param_2)
+		return tAIWeaponOfficer::vfunction6_for_tAIOfficer(param_1, param_2, param_3);
+	return 0;
 }
