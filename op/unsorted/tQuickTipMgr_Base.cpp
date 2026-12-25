@@ -3,10 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#define TQUICKTIPMGR_BASE_OUT_OF_LINE_DESTRUCTOR
 #include "unsorted/tQuickTipMgr_SFC.h"
 
-// FUNCTION: STARFLEETOP 0x004c7a47
-tQuickTipMgr_Base::~tQuickTipMgr_Base()
+// 0x004c7a47, the destructor, is inline in the header.
+// MATCH-ONLY: never called; makes VC6 emit it out of line.
+#pragma inline_depth( 0 )
+void fn_004c7a47_use( tQuickTipMgr_Base *manager )
 {
+	manager->tQuickTipMgr_Base::~tQuickTipMgr_Base();
 }
+#pragma inline_depth()

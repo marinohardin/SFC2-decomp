@@ -15,18 +15,19 @@
 class tQuickTipMgr_Base
 {
 public:
-	// 0x004c7a47, expanded in tQuickTipMgr_SFC's (0x004c7a14). The unit of the out-of-line copy
-	// defines TQUICKTIPMGR_BASE_OUT_OF_LINE_DESTRUCTOR and gives the body.
-#ifdef TQUICKTIPMGR_BASE_OUT_OF_LINE_DESTRUCTOR
 	virtual ~tQuickTipMgr_Base();
-#else
-	virtual ~tQuickTipMgr_Base() {}
-#endif
 	virtual void vfunction2() = 0;
 	virtual void vfunction3() = 0;
 	virtual void vfunction4() = 0;
 	virtual bool vfunction5( tString *text, int x, int y ) = 0;
 };
+
+// Expanded in tQuickTipMgr_SFC's destructor (0x004c7a14); unsorted/tQuickTipMgr_Base.cpp emits the
+// out-of-line copy.
+// FUNCTION: STARFLEETOP 0x004c7a47
+inline tQuickTipMgr_Base::~tQuickTipMgr_Base()
+{
+}
 
 typedef char tQuickTipMgr_Base_size_is_0x4[ sizeof( tQuickTipMgr_Base ) == 0x4 ? 1 : -1 ];
 
