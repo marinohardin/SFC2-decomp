@@ -11,7 +11,6 @@
 #include <vector>
 
 class tStream;
-
 class c_00678500;
 
 // HYPOTHESIS: only what tListBox_Base::vfunction37 reads is declared; slot names unknown.
@@ -45,7 +44,6 @@ public:
 #pragma pack(pop)
 };
 typedef char tAsset_size_check[ sizeof( tAsset ) == 0x5c ? 1 : -1 ];
-
 
 // MATCH-ONLY: the original inlines this destructor into the derived ones.
 // FUNCTION: STARFLEETOP 0x00677ca0

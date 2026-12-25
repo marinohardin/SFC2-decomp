@@ -91,7 +91,7 @@ void tTigerQ3Glue::fn_00672f80( void *arg1 )
 			case 1:
 			{
 				fn_00673020( arg1, field_04[0] );
-				tGLRectI r = { 0, 0, g_00c68c68.field_10[2], g_00c68c68.field_10[3] };
+				tGLRectI r = { 0, 0, g_00c68c68.field_18, g_00c68c68.field_1c };
 				// HYPOTHESIS: 0x00672aa0 takes a rectangle here; the symbol table has it under
 				// the stream's name.
 				((tSFCStream*)&g_00c68c10)->mWriteStringToStream( (char*)&r );

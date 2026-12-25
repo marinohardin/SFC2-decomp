@@ -2,7 +2,7 @@
 // Functions: 0x0068af90 to 0x0068b320, 7 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#define fn_tBrowser_cpp 1	// MATCH-ONLY: tVisObject.h declares 0x0068b7d0 for this unit
 #include "unsorted/tBrowser.h"
 #include "unsorted/tHtmlParser.h"	// fn_0068d830_Item
 #include "unsorted/fn_0068edd0_owner.h"
