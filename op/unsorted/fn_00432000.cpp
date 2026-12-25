@@ -153,14 +153,14 @@ extern char g_008f5b88;
 extern int g_008fe934;
 extern float g_0090bf0c;	// HYPOTHESIS: a time scale; its owner is not known
 
-// HYPOTHESIS: the owner is tNetControl itself: the function reads that class's fields through ecx.
-// It is not in tNetControl.h because three units declare 0x00432316 as a free function, and the
-// cast of that name in fn_00434289.cpp's 0x00434439 does not compile beside a member.
-class fn_00432316_owner : public tNetControl
-{
-public:
-	unsigned long fn_00432316();
-};
+#include "unsorted/fn_00432316_owner.h"
+// The class is in unsorted/fn_00432316_owner.h; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // HYPOTHESIS: not exact: the original stores the elapsed time for the fild after it stores
 // field_8CEC, here the two stores are the other way round.
