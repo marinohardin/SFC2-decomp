@@ -266,14 +266,14 @@ void fn_00602784_owner::fn_006028b0( nAsyncClientPlayerListProcedures::tCharacte
 	*out = new nAsyncClientPlayerListProcedures::tCharacterReceived( this );
 }
 
-// HYPOTHESIS: the 18 colours of the list box's text, three bytes each: red, green and blue.
-struct fn_00602914_color
-{
-	unsigned char	red;
-	unsigned char	green;
-	unsigned char	blue;
-};
+// The colour is in unsorted/fn_00602914_color.h; empty lines keep the line numbers.
+#include "unsorted/fn_00602914_color.h"
 
+
+
+
+
+// HYPOTHESIS: the 18 colours of the list box's text.
 extern const fn_00602914_color g_007b5e78[18];
 
 int fn_00607906( int param_1, int param_2, int param_3 );

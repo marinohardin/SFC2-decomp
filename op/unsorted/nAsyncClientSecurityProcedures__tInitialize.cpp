@@ -17,17 +17,17 @@
 
 
 
-// Name from the exe's RTTI (.?AVtInitialize@nAsyncClientSecurityProcedures@@).
-namespace nAsyncClientSecurityProcedures { class tInitialize : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tInitialize();
-	protected:
-		int32 field_44;
-		tVerification field_48;
-		std::string field_46c;
-	};
-}
+// The class is in unsorted/nAsyncClientSecurityProcedures__tInitialize.h; empty lines keep the line numbers.
+#include "unsorted/nAsyncClientSecurityProcedures__tInitialize.h"
+
+
+
+
+
+
+
+
+
 
 using namespace nAsyncClientSecurityProcedures;
 

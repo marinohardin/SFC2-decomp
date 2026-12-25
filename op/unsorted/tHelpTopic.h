@@ -20,8 +20,10 @@ public:
 	tHelpTopic( const std::string& param_1, const std::string& param_2 );	// 0x00604e68
 	virtual int vfunction1();	// 0x00402fa5, a shared body: returns 0
 
-protected:
+	// HYPOTHESIS: public, since 0x0060556c passes the address of +0x4 on.
 	std::string field_04;
+
+protected:
 	std::string field_14;
 };
 
