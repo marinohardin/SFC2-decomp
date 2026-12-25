@@ -61,6 +61,77 @@ void fn_004f324a_Object::fn_004f324a()
 	f[8] = (g_0092f61c - f[0]) * f[13] + f[3];
 }
 
+extern tMatrix gMatrix_0092f5b8;
+extern tMatrix gMatrix_00934130;
+float fn_005050e2(float param_1);
+
+// Draws the piece as two quads that cross each other, with one part of the debris texture.
+// FUNCTION: STARFLEETOP 0x004f32a0
+void fn_004f324a_Object::fn_004f32a0(tView3D *view)
+{
+	float *f = (float *)pad_00;
+
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+	view->mSetModelMtx(gMatrix_00934130);
+	unsigned char blend = view->mEnableGlobalBlend(1);
+	unsigned int shade = view->mSetShadeMode(4);
+	unsigned int cull = view->mSetCullMode(1);
+	unsigned int winding = view->mSetWinding(7);
+
+	// HYPOTHESIS: the angles about y and x are one aggregate; the original keeps both in memory.
+	int angle[2];
+	angle[0] = (int)f[9];
+	angle[1] = (int)f[10];
+	angle[0] &= 0x1fff;
+	angle[1] &= 0x1fff;
+	if (angle[0] < 0)
+		angle[0] += 0x1000;
+	if (angle[1] < 0)
+		angle[1] += 0x1000;
+
+	tMatrix model;
+	model.mIdentity();
+	model.mRotY(angle[0]);
+	model.mRotX(angle[1]);
+	model.mPostTranslate(f[6], f[7], f[8]);
+	view->mSetModelMtx(model);
+	view->mPrimitiveTexID(g_00934128);
+	if (view->mBeginPrimitive((ePrimitiveType)7))
+	{
+		float u = fn_005050e2(0.0f);
+		float v = fn_005050e2(220.0f);
+
+		view->mVtxColor(1.0f, 1.0f, 1.0f);
+		view->mVtxTexCoord(u, v);
+		view->mVtxCoord(0.0f, 0.3f, 0.0f);
+		view->mVtxTexCoord(u + 0.5f, v);
+		view->mVtxCoord(0.0f, -0.3f, 0.0f);
+		view->mVtxColor(1.0f, 1.0f, 1.0f);
+		view->mVtxTexCoord(u + 0.5f, v + 0.32f);
+		view->mVtxCoord(0.35f, -0.3f, 0.0f);
+		view->mVtxTexCoord(u, v + 0.32f);
+		view->mVtxCoord(0.35f, 0.3f, 0.0f);
+
+		view->mVtxColor(1.0f, 1.0f, 1.0f);
+		view->mVtxTexCoord(u, v);
+		view->mVtxCoord(0.0f, 0.0f, 0.3f);
+		view->mVtxTexCoord(u + 0.5f, v);
+		view->mVtxCoord(0.0f, 0.0f, -0.3f);
+		view->mVtxColor(1.0f, 1.0f, 1.0f);
+		view->mVtxTexCoord(u + 0.5f, v + 0.32f);
+		view->mVtxCoord(0.35f, 0.0f, -0.3f);
+		view->mVtxTexCoord(u, v + 0.32f);
+		view->mVtxCoord(0.35f, 0.0f, 0.3f);
+		view->mEndPrimitive();
+	}
+	view->mEnableGlobalBlend(blend);
+	view->mSetCullMode(cull);
+	view->mSetWinding(winding);
+	view->mSetShadeMode(shade);
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+	view->mSetModelMtx(gMatrix_00934130);
+}
+
 // HYPOTHESIS: a factory; returned as an int like the effect factory 0x004f3eda.
 // FUNCTION: STARFLEETOP 0x004f367d
 int fn_004f367d()
