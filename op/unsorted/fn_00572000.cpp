@@ -452,37 +452,37 @@ void fn_00572a61()
 
 #include <vector>
 
-// HYPOTHESIS: a 0x20-byte element of the vector copied below; its real type is not known.
-struct fn_00572ac3_elem
-{
-	char	pad00[0x20];
-};
-
-// HYPOTHESIS: the out-of-line element copy construction 0x0053c357 (the library's _Construct).
+// HYPOTHESIS: the out-of-line element copy construction 0x0053c357 (the library's _Construct),
+// claimed with a placeholder for its 0x20-byte element.
+struct fn_00572ac3_elem;
 void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src );
 
-// MATCH-ONLY: the library's copy constructor of std::vector< fn_00572ac3_elem > (0x20-byte
-// elements), written out as the instance's explicit specialization so that it has source lines here.
+// MATCH-ONLY: the library's copy constructor of the matrix's vector at +0x48, which the matrix's copy
+// constructor above calls, as an explicit specialization so that it has source lines here.
 // FUNCTION: STARFLEETOP 0x00572ac3
 template<>
-std::vector< fn_00572ac3_elem >::vector( const std::vector< fn_00572ac3_elem >& x )
+std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::vector( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& x )
 	: allocator( x.allocator )
 {
 	_First = allocator.allocate( x.size(), (void*)0 );
-	fn_00572ac3_elem* last = x._Last;
-	fn_00572ac3_elem* src = x._First;
-	fn_00572ac3_elem* dst = _First;
+	tPoliticalTensionMatrix::tPoliticalTensionVector* last = x._Last;
+	tPoliticalTensionMatrix::tPoliticalTensionVector* src = x._First;
+	tPoliticalTensionMatrix::tPoliticalTensionVector* dst = _First;
 	for( ; src != last; ++dst, ++src )
-		fn_0053c357( dst, *src );
+		fn_0053c357( (fn_00572ac3_elem*)dst, *(const fn_00572ac3_elem*)src );
 	_Last = dst;
 	_End = dst;
 }
 
-// MATCH-ONLY: never called; it makes the compiler emit the copy constructor above out of line.
-std::vector< fn_00572ac3_elem > fn_00572ac3_use( const std::vector< fn_00572ac3_elem >& x )
-{
-	return x;
-}
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/nAsyncDatabaseProcedure__tAddNotifier.h"
 #include "Common/MemberCallback.h"
