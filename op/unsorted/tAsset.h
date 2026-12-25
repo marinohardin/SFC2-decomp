@@ -233,6 +233,7 @@ class tSliderAsset : public tControlAsset
 public:
 	tSliderAsset();
 	virtual ~tSliderAsset();
+	virtual tStream& vfunction5( tStream& s );
 
 	// HYPOTHESIS: field types and names unknown; tScrollBar::mLoad (0x004c878a) reads these.
 	short field_B0;	// HYPOTHESIS: the bar's width
@@ -253,6 +254,8 @@ class tScrollBoxAsset : public tControlAsset
 public:
 	tScrollBoxAsset();
 	virtual ~tScrollBoxAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	short field_B0;
 	short field_B2;

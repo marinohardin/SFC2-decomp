@@ -28,4 +28,12 @@ inline tStream& fn_006795f0_write( tStream& s, fn_0068a440_Object& x )
 	return s;
 }
 
+// MATCH-ONLY: two shorts (a width and a height) written as one value, for the same reason:
+// 0x0067a470 and 0x0067a760 go on with the stream itself after the pair.
+inline tStream& fn_006795f0_write( tStream& s, const short& w, const short& h )
+{
+	s << (unsigned short)w << (unsigned short)h;
+	return s;
+}
+
 #endif	// fn_006795f0_write_h
