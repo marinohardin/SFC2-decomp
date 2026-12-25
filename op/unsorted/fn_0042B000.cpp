@@ -8,6 +8,7 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
+#include "unsorted/fn_0042c4ac_Tree.h"
 
 #include "unsorted/fn_0042b270_tree.h"
 // The tree is in unsorted/fn_0042b270_tree.h; empty lines keep the line numbers.
@@ -36,6 +37,20 @@
 
 
 
+
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0042bd35_Tree.h"
+
+// HYPOTHESIS: the map's index operator, the library's shape; the tree behind the map is seen as
+// fn_0042bd35_Tree for its insert.
+// FUNCTION: STARFLEETOP 0x0042b004
+tHexPoint& fn_0042b004_map::operator[]( const key_type& key )
+{
+	typedef std::pair< const key_type, tHexPoint > value_type;
+	fn_0042bd35_Tree::tPairib result = ((fn_0042bd35_Tree*)this)->fn_0042bd35(
+		(const fn_0042bd35_Tree::tValue&)value_type( key, tHexPoint() ) );
+	return *(tHexPoint*)((char*)result.first.m_node + 0x14);
+}
 
 // HYPOTHESIS: that tree's destructor body, as 0x0042ade3.
 // FUNCTION: STARFLEETOP 0x0042b077
@@ -87,6 +102,22 @@ tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterat
 	return first;
 }
 
+// HYPOTHESIS: the library's tree find for the map from a pair of ints to a flag.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042b1d3
+template<> std::map< std::pair< int, int >, bool >::_Imp::iterator std::map< std::pair< int, int >, bool >::_Imp::find( const key_type& _Kv )
+{
+	// MATCH-ONLY: lower_bound, called as the claim of its body declares it.
+	iterator _P = iterator( (_Nodeptr)((const fn_0042c4ac_Tree*)this)->fn_0042c4ac( (const fn_0042c4ac_Key&)_Kv ) );
+	return (_P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P);
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b1d3_use( std::map< std::pair< int, int >, bool >& m, const std::pair< int, int >& k )
+{
+	m.find( k );
+}
+
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0042b219
@@ -128,8 +159,6 @@ fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterat
 	}
 	return first;
 }
-
-#include "unsorted/fn_005430ad_owner.h"
 
 // HYPOTHESIS: the node of that map's tree; 0x1c bytes of value, then the colour and nil flags.
 struct fn_0042b004_map::node
@@ -445,47 +474,7 @@ void fn_0042baff_vector::fn_0042baff(tServCharacter::tShipCache *_P, unsigned in
 
 
 
-class fn_0042bd35_Tree
-{
-public:
-	struct tValue
-	{
-		std::pair<int, int> first;
-		char m_08[20];
-	};
-	struct tNode
-	{
-		tNode* m_left;
-		tNode* m_parent;
-		tNode* m_right;
-		tValue m_value;
-	};
-	struct iterator
-	{
-		iterator() {}
-		iterator(tNode* node) : m_node(node) {}
-		tNode* m_node;
-	};
-	struct tPairib
-	{
-		tPairib(const iterator& f, bool s) : first(f), second(s) {}
-		iterator first;
-		bool second;
-	};
-
-	tPairib fn_0042bd35(const tValue& v);
-	// MATCH-ONLY: calls the callee under its own class and types.
-	iterator Insert(tNode* x, tNode* y, const tValue& v)
-	{
-		return iterator((tNode*)((fn_0042c4e6_Tree*)this)->fn_0042c4e6((fn_0042c053_Node*)x,
-			(fn_0042c053_Node*)y, (const fn_0042c053_Value&)v).m00_node);
-	}
-
-	int m_00;
-	tNode* m_head;
-	tNode* m_nil;
-	bool m_multi;
-};
+// The class is in unsorted/fn_0042bd35_Tree.h.
 
 // FUNCTION: STARFLEETOP 0x0042bd35
 fn_0042bd35_Tree::tPairib fn_0042bd35_Tree::fn_0042bd35(const tValue& v)

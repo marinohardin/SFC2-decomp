@@ -223,7 +223,7 @@ tHexPoint tMetaClientMapPanel::fn_005e8acc( const tHexPoint& position )
 			? limits->top : ( limits->bottom < position.fn_005e8f21() ? limits->bottom : position.fn_005e8f21() ) );
 	return result;
 }
-
+template<> std::map< std::pair< int, int >, bool >::_Imp::iterator std::map< std::pair< int, int >, bool >::_Imp::find( const key_type& _Kv );	// MATCH-ONLY: in fn_0042B000.cpp
 // HYPOTHESIS: the record is an object holding a tHexPoint at +0x18 and a flag at +0x44; its
 // class is not recovered, so it is read through offsets.
 // FUNCTION: STARFLEETOP 0x005e8be0

@@ -17,7 +17,7 @@ namespace nDataStore
 {
 template<> tOutput& operator<<( tOutput& output, const std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value );
 }
-
+template<> void std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::resize( size_type _N, const nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex& _X );
 
 
 namespace nStoredProcedureArguments
