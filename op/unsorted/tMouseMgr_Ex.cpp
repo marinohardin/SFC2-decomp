@@ -162,3 +162,28 @@ fail:
 	m_10 = 0;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006a35c0
+void tMouseMgr_Ex::mPostFlip(tGLSurface *surface)
+{
+	if (m_c)
+	{
+		m_d = 0;
+		m_10 = surface;
+		m_lock.mRelease();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006a35e0
+void tMouseMgr_Ex::mAsync()
+{
+	if (m_c && m_10 && m_44)
+		mUpdateMouse();
+}
+
+// FUNCTION: STARFLEETOP 0x006a3730
+void tMouseMgr_Ex::mEnterCriticalSection()
+{
+	while (!m_lock.mAcquire())
+		;
+}
