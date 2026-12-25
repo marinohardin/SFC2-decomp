@@ -320,6 +320,30 @@ void tObject_0096ed60::fn_0052c64e(int32 aTeam, int32 aRace)
 	*(int32 *)((char *)this + 0xe8 + aTeam * 4) = aRace;
 }
 
+// HYPOTHESIS: 0x0052c64e with the second flag set instead of cleared.
+// FUNCTION: STARFLEETOP 0x0052c670
+void tObject_0096ed60::fn_0052c670(int32 aTeam, int32 aRace)
+{
+	*((char *)this + aTeam + 0xbd) = 1;
+	*((char *)this + aTeam + 0xd1) = 1;
+	*(int32 *)((char *)this + 0xe8 + aTeam * 4) = aRace;
+}
+
+#include "unsorted/fn_00531079_owner.h"
+
+// MATCH-ONLY: 0x0053108f hands on the byte its interface returns. Its claimed declaration returns
+// nothing, and the cast of the member keeps that symbol.
+typedef bool (fn_00531079_owner::*fn_0052c6ac_call)(int, int, int, int);
+
+// HYPOTHESIS: passes four values to the mission script; false when there is none.
+// FUNCTION: STARFLEETOP 0x0052c6ac
+bool tObject_0096ed60::fn_0052c6ac(int a1, int a2, int a3, int a4)
+{
+	fn_00531079_owner *script = *(fn_00531079_owner **)((char *)this + 0x48);
+	return script ? (script->*(fn_0052c6ac_call)&fn_00531079_owner::fn_0053108f)(a1, a2, a3, a4)
+		: false;
+}
+
 // HYPOTHESIS: the three actions tested are iNotifyEvents values; 0x3b is the command that
 // carries the event.
 // FUNCTION: STARFLEETOP 0x0052c6cf
@@ -408,6 +432,26 @@ extern fn_0040a621_List g_008949a0;
 // MATCH-ONLY: unsorted/tIndividualShipSystem.h declares this pointer with a second class for the same
 // object, whose slot names differ; 0x0052c995 below uses the names of this one.
 #define g_0084b47c ((fn_0084b47c_object *)g_0084b47c)
+
+// FUNCTION: STARFLEETOP 0x0052c8c8
+void tObject_0096ed60::fn_0052c8c8(tShipSystemsInfo *aInfo)
+{
+	if (gValue_0090b670 != 2 && *(int32 *)((char *)this + 0x48))
+	{
+		(*(fn_00531079_owner **)((char *)this + 0x48))->fn_005310a9((int)aInfo);
+	}
+}
+
+// HYPOTHESIS: hands a value to the mission script, under the guards of 0x0052c8c8; what the value
+// is, is not known.
+// FUNCTION: STARFLEETOP 0x0052c8e4
+void tObject_0096ed60::fn_0052c8e4(int a1)
+{
+	if (gValue_0090b670 != 2 && *(int32 *)((char *)this + 0x48))
+	{
+		(*(fn_00531079_owner **)((char *)this + 0x48))->fn_00531334(a1);
+	}
+}
 
 // HYPOTHESIS: a ship as 0x0052c900 reads it: its team and the name of its class.
 struct fn_0052c900_ship
