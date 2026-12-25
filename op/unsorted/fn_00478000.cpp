@@ -231,6 +231,67 @@ void tState_PersonalCampaignSetup::fn_0047863f()
 
 }
 
+#include "Common/Thread/AccessPointer.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tCharacterLogOnCtlrC.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare:
+// 0x00478792 stores no exception state before the calls that destroy the access pointers' tOptex.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0052C000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+extern tCharacterLogOnCtlrC *g_0090e00c;
+extern char *g_0084974c;
+
+namespace tState_Namespace_Race
+{
+
+// FUNCTION: STARFLEETOP 0x00478792
+void tState_PersonalCampaignSetup::fn_00478792()
+{
+	if (field_13c == 0)
+	{
+		field_13c = 2;
+		gObject_0090b730.fn_0060ca42( 5 );
+		if (g_0090e00c == 0)
+			g_0090e00c = new tCharacterLogOnCtlrC;
+
+		tString name( field_20 );
+		gObject_0092deb4->vfunction4( name );
+		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ad( name.mCharStr() );
+		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ff( gObject_0092deb4->vfunction39() );
+		g_0090e00c->fn_005f0fcf( ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a99a(),
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042aa0b(), field_60.m18.mCharStr(),
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042aa2b(), field_178 );
+
+		( (fn_00478db4_owner *)this )->fn_00478ec6(
+			( (fn_00478db4_owner *)this )->fn_00478def( g_0084974c ), 120, true );
+	}
+}
+
+}
+
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
 class fn_00478db4_elem
 {
