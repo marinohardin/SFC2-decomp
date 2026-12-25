@@ -283,41 +283,47 @@ void tView3DExt::mGetViewport(int *a, int *b, int *c, int *d)
 		*d = (int)field_0x760;
 }
 
-// The three factors of the field-of-view angle are separate constants in the original.
-extern double g_007a1648;    // pi
-extern double g_007a13a8;    // 1/180
-extern double g_007977c8;    // 0.5
+// HYPOTHESIS: an inlined helper with no address of its own; the name is descriptive. Written in
+// the caller, the compiler folds the 1/180 and the 0.5 that the original multiplies by in turn.
+static inline double DegreesToRadians(double degrees)
+{
+	return degrees * kPi / 180.0;
+}
 
+// HYPOTHESIS: every instruction is the original's, but six stores are scheduled elsewhere: the
+// original clears fIdentity first and writes row 3 and f3x4 in the last division's delay, where
+// this body writes them with the other constant cells, before the first multiplication.
 // FUNCTION: STARFLEETOP 0x006aa0e0
 void tView3DExt::mCreatePerspective(tMatrix &m, float fov, float zNear, float zFar)
 {
-	float top = (float)tan(fov * g_007977c8 * g_007a13a8 * g_007a1648) * zNear;
+	double radians = DegreesToRadians(fov);
+	float top = tan(radians * 0.5) * zNear;
 	float bottom = -top;
 	float right = field_0x764 / field_0x768 * top;
 	float left = -right;
-	tMtx4x4 &mtx = m.mGetMtx4x4();
 	float depth = zFar - zNear;
 	float width = right - left;
 	float height = top - bottom;
 	float twoNear = zNear + zNear;
-	mtx[0][0] = twoNear / width;
-	mtx[0][1] = 0.0f;
-	mtx[0][2] = (left + right) / width;
-	mtx[0][3] = 0.0f;
-	mtx[1][0] = 0.0f;
-	mtx[1][1] = twoNear / height;
-	mtx[1][2] = (bottom + top) / height;
-	mtx[1][3] = 0.0f;
-	mtx[2][0] = 0.0f;
-	mtx[2][1] = 0.0f;
-	mtx[2][2] = -((zNear + zFar) / depth);
-	mtx[2][3] = -((zNear * zFar + zNear * zFar) / depth);
-	mtx[3][0] = 0.0f;
-	mtx[3][1] = 0.0f;
-	mtx[3][2] = -1.0f;
-	mtx[3][3] = 0.0f;
-	// HYPOTHESIS: the original ends with m->mSet3x4Flag(kFalse) (the byte at +0x41 cleared last,
-	// m kept live to the end); tMatrix in Tiger/tvectormath.h does not declare that SDK member yet.
+	m.mGetMtx4x4()[0][0] = twoNear / width;
+	m.mGetMtx4x4()[0][1] = 0.0f;
+	m.mGetMtx4x4()[0][2] = (left + right) / width;
+	m.mGetMtx4x4()[0][3] = 0.0f;
+	m.mGetMtx4x4()[1][0] = 0.0f;
+	m.mGetMtx4x4()[1][1] = twoNear / height;
+	m.mGetMtx4x4()[1][2] = (bottom + top) / height;
+	m.mGetMtx4x4()[1][3] = 0.0f;
+	m.mGetMtx4x4()[2][0] = 0.0f;
+	m.mGetMtx4x4()[2][1] = 0.0f;
+	m.mGetMtx4x4()[2][2] = -((zNear + zFar) / depth);
+	m.mGetMtx4x4()[2][3] = -((zNear * zFar + zNear * zFar) / depth);
+	m.mGetMtx4x4()[3][0] = 0.0f;
+	m.mGetMtx4x4()[3][1] = 0.0f;
+	m.mGetMtx4x4()[3][2] = -1.0f;
+	m.mGetMtx4x4()[3][3] = 0.0f;
+	// HYPOTHESIS: the original clears tMatrix's f3x4 (+0x41) through an inline setter that
+	// Tiger/tvectormath.h does not declare.
+	((unsigned char *)&m)[0x41] = kFalse;
 }
 
 // FUNCTION: STARFLEETOP 0x006aa1c0
