@@ -36,6 +36,9 @@ public:
 	void fn_0057d4ce( const nDataStore::tBuffer* buffer );
 	void fn_0057d63c( const nDataStore::tBuffer* buffer );
 	void fn_0057d899( const nDataStore::tBuffer* buffer );
+	// HYPOTHESIS: 0x0057d24a and 0x0057d4ce call it with no argument when the database's answer
+	// is a failure, and use no result.
+	void fn_0057de99();
 	void fn_0057e070( std::vector<tPoliticalTensionVector>::iterator& position );
 	// The callback for the address's status changes.
 	void fn_0057e0d4( nSwitch::tAddress::tStatusChangeInfo info );

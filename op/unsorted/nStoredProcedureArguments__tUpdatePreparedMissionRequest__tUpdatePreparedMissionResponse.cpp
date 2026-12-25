@@ -3,14 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tUpdatePreparedMissionRequest.h"
-#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tUpdatePreparedMissionRequest__tUpdatePreparedMissionResponse.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-namespace nStoredProcedureArguments { class tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse : public nSwitch::tResponse
-{
-public:
-	tUpdatePreparedMissionResponse( int32 result );
-}; }
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00551959
 nStoredProcedureArguments::tUpdatePreparedMissionRequest::tUpdatePreparedMissionResponse::tUpdatePreparedMissionResponse( int32 result )
