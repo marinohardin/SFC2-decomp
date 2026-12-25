@@ -3,6 +3,11 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tAIHelmOfficer.h"
 #include "Tiger/tsay.h"
 
 int __cdecl fn_00453c60(const char* name, int a2, int a3);
@@ -311,6 +316,55 @@ bool tPlasmaLauncher::vfunction134()
     return field_38 <= field_3c && vfunction106() > 0 && vfunction64();
 }
 
+// HYPOTHESIS: cases 3 and 4 end in the same code; the original keeps it after case 3's compare and
+// jumps there from case 4, this build keeps it after case 4's. Everything else is the same.
+// FUNCTION: STARFLEETOP 0x004e82f0
+void tPlasmaLauncher::vfunction124(int param_1)
+{
+    fHolding = param_1;
+    field_34 = (4 - param_1) * fMainWeaponPowerRequest;
+    switch (fProjectileType)
+    {
+    case 0:
+        if (!field_fc)
+        {
+            vfunction71(param_1 * 3.0f);
+            break;
+        }
+        // falls through
+    case 6:
+        vfunction71(param_1 * 5.0f);
+        break;
+    case 1:
+        if (!field_fc)
+            vfunction71(param_1 * 2.0f);
+        else
+            vfunction71(param_1 * 4.0f);
+        break;
+    case 2:
+        if (field_fc)
+            vfunction71(param_1 * 2.5f);
+        else
+            vfunction71(param_1);
+        break;
+    case 3:
+        if (fWeaponType == 3)
+            vfunction71(0.0f);
+        else
+            vfunction71(param_1);
+        break;
+    case 4:
+        if (fWeaponType == 4)
+            vfunction71(0.0f);
+        else
+            vfunction71(param_1);
+        break;
+    case 7:
+        vfunction71(param_1);
+        break;
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004e83ab
 float tPlasmaLauncher::vfunction114(unsigned char param_1, int param_2, int param_3)
 {
@@ -334,6 +388,69 @@ void tPlasmaLauncher::vfunction148()
     field_148.fn_004d6fd4();
     local_8 = 300.0f;
     field_148.fn_004d6f22(&local_8, 1);
+}
+
+// HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
+// known, and tScrollText_Base declares that argument as a long.
+extern const char g_007a8cb0[];
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+
+// HYPOTHESIS: launches a torpedo from the count field_80 holds; returns 0 once it is away,
+// otherwise a status value.
+// FUNCTION: STARFLEETOP 0x004e8423
+int tPlasmaLauncher::vfunction137()
+{
+    fn_owner_slot79_result *helm = field_2c->vfunction80();
+    if (helm && helm->fn_0043c019())
+    {
+        g_0096908c->vfunction5("ErraticSeeking", 0, (long)g_007a8cb0, 0.25f);
+        return 4;
+    }
+
+    int cloak = ((tShipSystems *)((tEntityShip *)field_2c->vfunction108())->field_ad4)->vfunction96();
+    tEntityShip *ship = (tEntityShip *)vfunction33();
+    if (cloak && ship->vfunction32())
+        return 4;
+
+    if (!vfunction64() && field_488 < 1e-08)
+        return 0x20;
+
+    tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)field_2c)->vfunction85();
+    if (sensors && !sensors->field_18c)
+    {
+        tID id = ((tEntity *)field_2c->vfunction108())->fID;
+        if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+            g_0096908c->vfunction5("NoLockOn", 0, (long)g_007a8cb0, 0.25f);
+        return 0x40;
+    }
+
+    if (ship && ship->vfunction32() == true)
+        return 8;
+
+    if (fTarget == -1)
+        return 0x40;
+
+    if (!vfunction132(0))
+        return 4;
+
+    if (field_80.m18 > 0)
+    {
+        field_80 = field_80.m18 - 1;
+        tMinMaxFloat *value = &field_9c;
+        field_c0 = 0.0f;
+        value->vfunction3(0.0f);
+
+        tID id = ((tEntity *)field_2c->vfunction108())->fID;
+        if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id
+            && ((tEntityShip *)field_2c->vfunction108())->vfunction59() >= 0)
+            g_0096908c->vfunction5("WeaselWarning", 3, (long)g_007a8cb0, 0.25f);
+
+        ((tEntityShip *)field_2c->vfunction108())->vfunction61();
+        fn_004e917f(fn_004d786e());
+        return 0;
+    }
+    return 8;
 }
 
 // HYPOTHESIS: launches at the entity param_2 names, up to five times with param_1; returns 0 once

@@ -120,7 +120,7 @@ public:
     virtual bool vfunction134();
     virtual float vfunction135(unsigned char param_1);
     virtual int vfunction136(char param_1);
-    virtual void vfunction137();
+    virtual int vfunction137();
     virtual bool vfunction138();
     // HYPOTHESIS: slots 139 to 143 are typed from their implementations; slot 103 calls
     // slots 144 and 145 (offsets 0x240 and 0x244).
