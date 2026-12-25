@@ -20,8 +20,10 @@ namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch
 		// Defined below by its qualified name: many classes declare a tResponse.
 		class tResponse;
 
-		// Constructors 0x00551023, 0x005510b5 and 0x005ec09e and destructor 0x00551080 (RTTI
-		// rows); their arguments are not recovered.
+		// Constructors 0x00551023, 0x005510b5 and 0x005ec09e (the implicit copy) and destructor
+		// 0x00551080 (RTTI rows). 0x005510b5 takes the mission by value and the long at +0x14c.
+		tPushMatchedMission();
+		tPushMatchedMission( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tMatchedMission param_3, long param_4 );
 		virtual ~tPushMatchedMission();
 
 		// Slot 2 (0x00551138), the StreamIn slot that nSwitch::tRequestWithResponse still calls

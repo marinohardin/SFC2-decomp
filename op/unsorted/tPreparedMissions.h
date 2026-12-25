@@ -35,6 +35,8 @@ public:
 	tPreparedMissions( const tPreparedMissions& other );
 	// 0x00567270 calls the destructor out of line (0x0053ebd1).
 	virtual ~tPreparedMissions();
+	// 0x0053edc7
+	tPreparedMissions& operator=( const tPreparedMissions& other );
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
