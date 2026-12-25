@@ -46,6 +46,41 @@ extern tEntityMgr g_008e1060;
 // MATCH-ONLY: in each sender the point is copied x, z, y, with the message declared before the
 // last one; a plain copy stores y before z, and the message's vtable after both.
 
+// FUNCTION: STARFLEETOP 0x0060eaca
+void tMissionMap::fn_0060eaca(int param_1, tMapPoint aSquare)
+{
+	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 point;
+	point.x = location.x;
+	point.z = location.z;
+	kNetMsg_CreatePhysicalEntity msg;
+	point.y = location.y;
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = param_1;
+	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = 11;
+	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060eb88
+void tMissionMap::fn_0060eb88(int param_1, tMapPoint aSquare)
+{
+	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 point;
+	point.x = location.x;
+	point.z = location.z;
+	kNetMsg_CreatePhysicalEntity msg;
+	point.y = location.y;
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = 8;
+	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+	fBlackHoleMap = 1;
+}
+
 // FUNCTION: STARFLEETOP 0x0060ec0a
 void tMissionMap::fn_0060ec0a(int param_1, tMapPoint aSquare)
 {
