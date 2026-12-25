@@ -21,6 +21,8 @@ inline tOptex::tGuard::~tGuard()
 #include "Common/MemberCallback.h"
 #include "unsorted/tMetaClientPanel.h"
 #include "unsorted/tMetaClientPlayerListPanel.h"
+#include "unsorted/tListBox_Base.h"
+#include "unsorted/tNotifierAgent.h"
 
 // The callback constructor is inlined at all four registrations.
 template< typename tnMemberClass, typename tnResult >
@@ -41,6 +43,49 @@ public:
 	unsigned char fn_00602784_pad0[ 0xb8 ];
 	tOptex fAccess;
 };
+
+// MATCH-ONLY: slot 8 of the panel, seen two ways. 0x005cc106 takes a relay name and a number, so
+// the 3 below is its second argument and slot 8 takes none; 0x005cc09f is declared with one
+// argument, so there the 2 goes to slot 8.
+class fn_006025f4_number
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual int32 vfunction8( int32 param_1 );
+};
+
+class fn_006025f4_name
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual const nSwitch::tUniqueName& vfunction8();
+};
+
+// FUNCTION: STARFLEETOP 0x006025f4
+bool tMetaClientPlayerListPanel::fn_006025f4()
+{
+	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
+	{
+		tNotifierAgent agent;
+		agent.fn_005cc09f( ( (fn_006025f4_number*)this )->vfunction8( 2 ) );
+		agent.fn_005cc106( ( (fn_006025f4_name*)this )->vfunction8(), 3 );
+	}
+	return false;
+}
 
 // HYPOTHESIS: the panel's registration of its four procedure factories, as 0x005f5222. The panel
 // is not declared far enough to show its base or its lock, hence the casts.
@@ -133,4 +178,22 @@ void fn_00602784_owner::fn_006028b0( nAsyncClientPlayerListProcedures::tCharacte
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncClientPlayerListProcedures::tCharacterReceived( this );
+}
+
+// FUNCTION: STARFLEETOP 0x00602afd
+void tMetaClientPlayerListPanel::fn_00602afd()
+{
+	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
+	field_13c->vfunction51();
+	field_13c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00602b51
+void tMetaClientPlayerListPanel::fn_00602b51( long message, long sender, long item, long type, long, long, long, long )
+{
+	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
+	if( message == 0x202 && field_13c && sender == (long)field_13c && type == 6 && item > -1 )
+	{
+		fn_00602e18( (fn_00602e18_message*)field_13c->vfunction60( item ) );
+	}
 }
