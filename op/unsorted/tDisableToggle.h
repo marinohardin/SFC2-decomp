@@ -8,19 +8,9 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBtn.h"
 #include "unsorted/tPushToggle.h"	// fn_004cc845_Member
+#include "unsorted/fn_0068a440_Object.h"
 
 class tAsset;
-
-// HYPOTHESIS: the class 0x0068a440 builds, 0x3c bytes: a tString first, then words the
-// constructor clears or sets. Neither the exe nor the SDK names it.
-class fn_0068a440_Object
-{
-public:
-	fn_0068a440_Object();	// 0x0068a440
-
-	tString field_0;
-	unsigned char field_28[ 0x3c - 0x28 ];
-};
 
 // The constructor (0x004c933b) runs tValueBtn's (0x004c178f), builds +0x17c (0x0068a440), the
 // tString at +0x1b8 (0x006230d0) and the member at +0x1e4 (0x005298a6), clears +0x1e0 and stores

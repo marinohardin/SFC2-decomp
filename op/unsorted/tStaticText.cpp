@@ -3,8 +3,12 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define fn_tStaticText_cpp	// MATCH-ONLY: shows this unit tVisStateObject's inline twin constructor
 #include "unsorted/tVisStateObject.h"
 #include "unsorted/tFleetEntry.h"	// tVisNotifiee
+#include "unsorted/fn_0068a440_Object.h"
+#include "unsorted/tValueI.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
 
 class tSurface;
 
@@ -20,30 +24,35 @@ public:
 	int field_04;
 };
 
-// HYPOTHESIS: the object at tStaticText +0xd4, which draws the text on a surface; only the
-// member called here is declared, and where it ends is not known.
-class fn_0068a700_Object
-{
-public:
-	void fn_0068a700( tSurface *surface, const tString &text, fn_006868b0 place, int a,
-		const tRect *area );
-};
-
 // HYPOTHESIS: a tVisStateObject and, at +0x70, a tVisNotifiee. Only the members the functions
 // here need; the class is declared nowhere else.
 class tStaticText : public tVisStateObject, public tVisNotifiee
 {
 public:
+	tStaticText();
 	virtual ~tStaticText();
 	tStaticText *scalar_deleting_destructor( unsigned char flags );
+	// HYPOTHESIS: a virtual of the class, as tSFCStatic's vfunction43 (0x004cc59e): the value of the
+	// notifier the text follows, as a string.
+	tString fn_0068a920();
 	virtual void vfunction8( const tRect *area );
 	virtual void vfunction24( const tString &s );
 	void fn_0068acf0( tString text );
 
-	unsigned char field_A0[ 0xac - 0xa0 ];
+	int field_A0;
+	int field_A4;
+	unsigned int field_A8;	// HYPOTHESIS: a colour
 	tString field_AC;	// HYPOTHESIS: the text shown
-	fn_0068a700_Object field_D4;
+	fn_0068a440_Object field_D4;	// draws the text
 };
+
+// FUNCTION: STARFLEETOP 0x0068a840
+tStaticText::tStaticText() : tVisStateObject( fn_kInlineTwin )
+{
+	field_A0 = 0;
+	field_A4 = 0;
+	field_A8 = 0x80000000;
+}
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
@@ -54,6 +63,26 @@ tStaticText *tStaticText::scalar_deleting_destructor( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0068a920
+tString tStaticText::fn_0068a920()
+{
+	if ( field_0x4 )
+	{
+		tValueI<tString> *string = dynamic_cast< tValueI<tString> * >( field_0x4 );
+		if ( string )
+			return string->m18;
+
+		tValue<long> *integer = dynamic_cast< tValue<long> * >( field_0x4 );
+		if ( integer )
+		{
+			tString text;
+			text.mAppendInt32s( (long)*integer, 1 );
+			return text;
+		}
+	}
+	return g_0083b344;
 }
 
 // FUNCTION: STARFLEETOP 0x0068ad70

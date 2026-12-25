@@ -16,6 +16,18 @@ class tVisStateObject : public tVisObject
 {
 public:
 	tVisStateObject();	// 0x004cc126
+#ifdef fn_tStaticText_cpp
+	// MATCH-ONLY: the inline twin of the constructor, which tStaticText's (0x0068a840) expands; an
+	// inline definition of the constructor itself would clash with the out-of-line one. Only
+	// tStaticText.cpp sees it: the added declarations change the code VC6 generates for 0x0048eb9f.
+	enum fn_eInlineTwin { fn_kInlineTwin };
+	tVisStateObject( fn_eInlineTwin )
+	{
+		field_68 = 0;
+		field_64 = 0;
+		field_6c = 0;
+	}
+#endif
 	int field_64;	// HYPOTHESIS: not read by any function written so far
 	int field_68;	// the state flags
 	int field_6c;	// HYPOTHESIS: not read by any function written so far
