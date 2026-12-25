@@ -570,7 +570,7 @@ void fn_emit_tVolIterator_copy( tVolIterator &iterator )
 // MATCH-ONLY: twIORequestQueueManager::mRequest (0x00634b50) stores no unwind state before it calls
 // tCookie's constructor, as the compiler had already compiled that inline function and knew that it
 // cannot throw. The earlier caller in the original's file is not recovered; this one stands for it.
-void fn_emit_tCookie()
+void fn_emit_tCookie_twfsys()
 { tCookie cookie; }
 #pragma inline_depth()
 
