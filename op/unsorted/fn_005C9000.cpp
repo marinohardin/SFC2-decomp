@@ -303,12 +303,11 @@ void fn_005c9767_owner::fn_005c9767(const tChatChannel & a1)
 	( (std::vector< tChatChannel > &)*(tAccessPointer< int, int > &)( (tSingleAccessWrapper< std::vector< int > > &)m_134 ).Lock() ).push_back( a1 );
 }
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
-class fn_0055e1fd_elem
-{
-public:
-	bool * fn_0055e1fd(int);
-};
+#include "unsorted/fn_0055e1fd_elem.h"
+
+
+
+
 
 class fn_005c97df_owner
 {

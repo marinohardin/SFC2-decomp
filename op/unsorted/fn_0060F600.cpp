@@ -7,6 +7,28 @@ class c_tNetControl_8D00;
 
 extern c_tNetControl_8D00 *g_00c3b628;
 
+#include "unsorted/fn_0060f640_str.h"
+
+// FUNCTION: STARFLEETOP 0x0060f640
+fn_0060f640_str::fn_0060f640_str( const char * s )
+{
+	m04 = 0;
+	m08 = 0;
+	fn_0060f810( s );
+}
+
+// The deleting destructor 0x0060f620 is not claimed: no symbol or name in the evidence says what
+// it is.
+// FUNCTION: STARFLEETOP 0x0060f6a0
+fn_0060f640_str::~fn_0060f640_str()
+{
+	if ( m04 )
+	{
+		::operator delete( m04 );
+		m04 = 0;
+	}
+}
+
 // HYPOTHESIS: the parameter is unused; its type follows the caller in tNetControl.cpp.
 // FUNCTION: STARFLEETOP 0x0060f880
 c_tNetControl_8D00 *fn_0060f880( int n )
