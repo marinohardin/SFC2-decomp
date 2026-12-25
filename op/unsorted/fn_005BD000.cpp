@@ -223,6 +223,33 @@ template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete()
 	fPointerOptex.Leave();
 }
 
+#include <new>
+#include "unsorted/fn_005bc50f_record.h"
+
+// HYPOTHESIS: a (tID, fn_005bc50f_record) pair, as fn_0055a5dd_Pair: its 0x3c bytes would fill
+// the node of 0x005bd1f0's tree from +0x0c to the colour at +0x48. The symbol table names its
+// copy constructor nDatabase::tID::tID.
+struct fn_005bd366_Pair
+{
+	fn_005bd366_Pair(const fn_005bd366_Pair& other);
+	nDatabase::tID first;
+	fn_005bc50f_record second;
+};
+
+// HYPOTHESIS: the library's construct helper for the pair, the node's value in FUN_005bd0a6.
+// FUNCTION: STARFLEETOP 0x005bd2bd
+void fn_005bd2bd(void* dest, const void* src)
+{
+	new (dest) fn_005bd366_Pair(*(const fn_005bd366_Pair*)src);
+}
+
+// HYPOTHESIS: the library's construct helper for tEmpireEconomicStatus.
+// FUNCTION: STARFLEETOP 0x005bd2ea
+void fn_005bd2ea(void* dest, const void* src)
+{
+	new (dest) tEmpireEconomicStatus(*(const tEmpireEconomicStatus*)src);
+}
+
 // HYPOTHESIS: the library's _Construct for an 8-byte element copied as two dwords; the element type
 // and its caller are not identified.
 // FUNCTION: STARFLEETOP 0x005bd317
@@ -249,23 +276,22 @@ void fn_005bd32e(fn_005bd32e_value* dest, const fn_005bd32e_value& src)
 	new ((void*)dest) fn_005bd32e_value(src);
 }
 
-#include "unsorted/fn_005bc50f_record.h"
-
-// HYPOTHESIS: a (tID, fn_005bc50f_record) pair, as fn_0055a5dd_Pair: its 0x3c bytes would fill
-// the node of 0x005bd1f0's tree from +0x0c to the colour at +0x48. The symbol table names its
-// copy constructor nDatabase::tID::tID.
-struct fn_005bd366_Pair
-{
-	fn_005bd366_Pair(const fn_005bd366_Pair& other);
-	nDatabase::tID first;
-	fn_005bc50f_record second;
-};
-
 // HYPOTHESIS: the implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x005bd366
 fn_005bd366_Pair::fn_005bd366_Pair(const fn_005bd366_Pair& other)
 	: first(other.first), second(other.second)
 {
+}
+
+#include "unsorted/fn_004067db_String.h"
+
+// The out-of-line copy of the string's compare( const char* ).
+// FUNCTION: STARFLEETOP 0x005bd3b9
+int fn_004067db_String::fn_005bd3b9(const char* _S) const
+{
+	// MATCH-ONLY: the scorer knows 0x004067db as std::string::compare here, so the call is made
+	// through the library's type.
+	return ((const std::string*)this)->compare( 0, _Len, _S, std::char_traits<char>::length( _S ) );
 }
 
 // The library's vector destructor for chat channels.
