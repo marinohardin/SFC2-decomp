@@ -40,8 +40,8 @@ tHUDText_SFC::tHUDText_SFC()
     field_28 = 0;
 }
 
-// HYPOTHESIS: the destructor differs only in the base destructor, which the original inlined and
-// this build calls (tHUDText_Base defines it out of line, in its own unit).
+// The base destructor is inline (unsorted/tHUDText_Base.h) and expands here.
+
 // FUNCTION: STARFLEETOP 0x0050a344
 // FUNCTION: STARFLEETOP 0x0050a360
 tHUDText_SFC::~tHUDText_SFC()

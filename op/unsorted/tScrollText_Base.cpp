@@ -1,3 +1,4 @@
+#define tScrollText_Base_INLINE_DTOR	// MATCH-ONLY: see the header
 #include "unsorted/tScrollText_Base.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
@@ -78,8 +79,11 @@ bool tScrollText_Base::vfunction13( float delay, const char* text, int count )
 	return result;
 }
 
-// FUNCTION: STARFLEETOP 0x0050b470
-// FUNCTION: STARFLEETOP 0x0050b469
-tScrollText_Base::~tScrollText_Base()
+// MATCH-ONLY: exists only to make this unit emit the destructor (in the header) and the vftable
+// (0x0050b469, 0x0050b470); not a function of the original.
+#pragma inline_depth( 0 )	// MATCH-ONLY: the call keeps the destructor's out-of-line copy
+void fn_emit_0050b469( tScrollText_Base* text )
 {
+	text->tScrollText_Base::~tScrollText_Base();
 }
+#pragma inline_depth()
