@@ -142,6 +142,10 @@ unsorted/fn_0072C000.cpp	??1tOptex@@QAE@XZ
 unsorted/fn_0072C000.cpp	?Leave@tOptex@@QAEXXZ
 unsorted/tDDTexFmt.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 unsorted/tVisGroup.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00687690.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_006877D0.cpp	??1tVisObject@@UAE@XZ
+unsorted/tVisGroup.cpp	??1tVisObject@@UAE@XZ
 # Accepted 2026-12-24: copies in units built for speed (/O2). Each equals, byte for byte and in its
 # relocation targets, a copy in the SDK's static libraries; the exe keeps the size-built one.
 Common/DataStore/DataStoreBuffer.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
