@@ -17,7 +17,7 @@ public:
 	tSeqScene *scalar_deleting_destructor( unsigned char flags );
 	// Slots 1 to 40 are tVisGroup's; the ones tSeqScene overrides are redeclared here.
 	virtual void vfunction30();	// 0x0067e2d0
-	virtual void vfunction37();	// 0x0067e3f0
+	virtual void vfunction37( tAsset *asset );	// 0x0067e3f0
 	virtual void vfunction40();	// 0x0067dd40
 	virtual int vfunction41(int);	// 0x0067de00
 	virtual void vfunction42();	// the slot holds the thunk 0x0067dca0, which jumps to fn_0067dbc0

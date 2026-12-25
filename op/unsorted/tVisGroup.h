@@ -88,7 +88,7 @@ public:
 	virtual tRect vfunction34( tRect r );
 	virtual void vfunction35( c_tObjBase_Field10 *target );
 	virtual bool vfunction36( int x, int y );
-	virtual void vfunction37();	// 0x0067e340
+	virtual void vfunction37( tAsset *asset );	// 0x0067e340
 	virtual void vfunction38();
 	virtual void vfunction39();
 	virtual void vfunction40();	// 0x0067dcf0
