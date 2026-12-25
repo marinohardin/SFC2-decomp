@@ -24,9 +24,20 @@ extern fn_009199c8_object *g_009199c8;
 extern int g_009186bc;
 // HYPOTHESIS: the distance from the camera's target within which other entities are listed.
 extern float g_0085358c;
+// The effects' clock, and its value at the frame before.
+extern float g_0092f61c;
+extern float g_0085366c;
+// HYPOTHESIS: a flag that picks one of the two noise textures; it flips every frame.
+extern bool g_0091a230;
 // Two names a ship's field_87d is compared with.
 extern const char g_0083b39c[];
 extern const char g_0083b3ac[];
+
+// The view's field of view in degrees, and its near and far distances, as in
+// unsorted/fn_004B9000.cpp.
+const float g_007a170c = 30.0f;
+const float g_007a1710 = 1.0f;
+const float g_007a1714 = 30000.0f;
 
 // 1.5 * 2^32: adding it leaves the number in the double's low dword, with 20 bits of fraction.
 static const double kFloatToFixed = 6442450944.0;	// 0x007a1718
@@ -86,6 +97,69 @@ static __forceinline float InlineViewRadius(tEntity *entity, float radius)
 	return radius;
 }
 
+// MATCH-ONLY: 0x00469e2a is claimed as a void member of tGameState; the original calls it without
+// loading ecx and tests al.
+typedef bool (*tStateTest)();
+static inline tStateTest StateTest(void (tGameState::*function)())
+{
+	union
+	{
+		void (tGameState::*function)();
+		tStateTest test;
+	} state;
+	state.function = function;
+	return state.test;
+}
+
+// MATCH-ONLY: slot 110 of tShipSystems is declared void, as its exact override 0x0044cf69 is
+// claimed; the original uses its result, so the call goes through this view of the slots (counted
+// from 1, as tShipSystems counts them). A call through a function pointer would give the function
+// an ebp frame the original does not have.
+class tShipSystems_slots
+{
+public:
+	virtual void vfunction1(); virtual void vfunction2(); virtual void vfunction3();
+	virtual void vfunction4(); virtual void vfunction5(); virtual void vfunction6();
+	virtual void vfunction7(); virtual void vfunction8(); virtual void vfunction9();
+	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
+	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
+	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
+	virtual void vfunction25(); virtual void vfunction26(); virtual void vfunction27();
+	virtual void vfunction28(); virtual void vfunction29(); virtual void vfunction30();
+	virtual void vfunction31(); virtual void vfunction32(); virtual void vfunction33();
+	virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36();
+	virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
+	virtual void vfunction40(); virtual void vfunction41(); virtual void vfunction42();
+	virtual void vfunction43(); virtual void vfunction44(); virtual void vfunction45();
+	virtual void vfunction46(); virtual void vfunction47(); virtual void vfunction48();
+	virtual void vfunction49(); virtual void vfunction50(); virtual void vfunction51();
+	virtual void vfunction52(); virtual void vfunction53(); virtual void vfunction54();
+	virtual void vfunction55(); virtual void vfunction56(); virtual void vfunction57();
+	virtual void vfunction58(); virtual void vfunction59(); virtual void vfunction60();
+	virtual void vfunction61(); virtual void vfunction62(); virtual void vfunction63();
+	virtual void vfunction64(); virtual void vfunction65(); virtual void vfunction66();
+	virtual void vfunction67(); virtual void vfunction68(); virtual void vfunction69();
+	virtual void vfunction70(); virtual void vfunction71(); virtual void vfunction72();
+	virtual void vfunction73(); virtual void vfunction74(); virtual void vfunction75();
+	virtual void vfunction76(); virtual void vfunction77(); virtual void vfunction78();
+	virtual void vfunction79(); virtual void vfunction80(); virtual void vfunction81();
+	virtual void vfunction82(); virtual void vfunction83(); virtual void vfunction84();
+	virtual void vfunction85(); virtual void vfunction86(); virtual void vfunction87();
+	virtual void vfunction88(); virtual void vfunction89(); virtual void vfunction90();
+	virtual void vfunction91(); virtual void vfunction92(); virtual void vfunction93();
+	virtual void vfunction94(); virtual void vfunction95(); virtual void vfunction96();
+	virtual void vfunction97(); virtual void vfunction98(); virtual void vfunction99();
+	virtual void vfunction100(); virtual void vfunction101(); virtual void vfunction102();
+	virtual void vfunction103(); virtual void vfunction104(); virtual void vfunction105();
+	virtual void vfunction106(); virtual void vfunction107(); virtual void vfunction108();
+	virtual void vfunction109(); virtual void vfunction110();
+	virtual int vfunction111(int param_1);
+};
+
+// HYPOTHESIS: the parameter type, from the call in 0x004ba9eb.
+void fn_004bac62(tView3D *view);
 void fn_004ba2a5(fn_004afa40_Array *list, const tPoint3 *point, float range);
 bool fn_004ba502(const tPoint3 *point1, float range1, const tPoint3 *point2, float range2);
 
@@ -402,6 +476,68 @@ void tState_Tactical::fn_004ba7c7(int *param_1)
 	view->mEnableZWriteAndTest(true);
 	view->mSetCullMode(cullMode);
 	view->mSetShadeMode(shadeMode);
+}
+
+// Draws, in screen coordinates, what the object at 0x009199c8 shows for the player's own ship and
+// for the entity under the mouse, then puts the view's modes and perspective back.
+// FUNCTION: STARFLEETOP 0x004ba9eb
+void tState_Tactical::fn_004ba9eb(int *param_1)
+{
+	if (g_009186bc <= 0)
+		return;
+
+	tView3D *view = (tView3D *)param_1;
+	view->mSetOrtho((float)field_1f0[0], (float)field_1f0[1], (float)field_1f0[2], (float)field_1f0[3], -1.0f, 1.0f);
+	unsigned int shadeMode = view->mSetShadeMode(3);
+	unsigned int cullMode = view->mSetCullMode(0);
+	view->mEnableZWriteAndTest(false);
+	tEntity *player = g_008e1060.fn_004249c0(g_008e1060.mGetPlayersControledEntity());
+	view->mEnableGlobalBlend(true);
+	view->mSetShadeMode(3);
+
+	if (player && (view->mGetCaps() & 0x20))
+	{
+		tEntity *entity = g_008e1060.mFindID(player->vfunction12());
+		if (entity && ((fn_0092f478_object *)field_360)->fn_004aff50(entity->fCurrPos, entity->vfunction14()))
+		{
+			tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(player);
+			if (ship && ship->field_ad4)
+			{
+				int value = ((tShipSystems_slots *)ship->field_ad4)->vfunction111(0);
+				if (((tShipSystems *)ship->field_ad4)->vfunction43())
+					g_009199c8->vfunction10(entity, view, false, value);
+				else
+					g_009199c8->vfunction10(entity, view, false, value + 5);
+			}
+			else
+				g_009199c8->vfunction10(entity, view, false, 0);
+		}
+
+		if (!fn_004ad89d())
+		{
+			int *hit = fn_004ad878();
+			if (hit)
+			{
+				int id = hit[6];
+				if (id != player->vfunction12())
+				{
+					tEntity *other = g_008e1060.mFindID(id);
+					if (other && ((fn_0092f478_object *)field_360)->fn_004aff50(other->fCurrPos, other->vfunction14()))
+						g_009199c8->vfunction10(other, view, true, 0);
+				}
+			}
+		}
+	}
+
+	g_0085366c = g_0092f61c;
+	g_0091a230 = !g_0091a230;
+	view->mEnableGlobalBlend(false);
+	view->mEnableZWriteAndTest(true);
+	view->mSetCullMode(cullMode);
+	view->mSetShadeMode(shadeMode);
+	if (StateTest(&tGameState::fn_00469e2a)() && !fn_004adc52())
+		fn_004bac62(view);
+	view->mSetPerspective(g_007a170c, g_007a1710, g_007a1714);
 }
 
 }	// namespace tState_Namespace_Tactical

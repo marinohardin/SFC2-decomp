@@ -23,6 +23,9 @@ public:
 	virtual void vfunction7();
 	virtual void vfunction8();
 	virtual void vfunction9( int mode );
+	// HYPOTHESIS: the last two parameters, from 0x004ba9eb: whether the entity is the one under the
+	// mouse and not the player's own ship, and a number from the ship's systems.
+	virtual void vfunction10( tEntity *entity, tView3D *view, bool other, int value );
 };
 
 #endif	// fn_009199c8_object_h
