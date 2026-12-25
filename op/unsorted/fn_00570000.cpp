@@ -234,19 +234,19 @@ class fn_005560f7_owner { public: void fn_005560f7(const fn_005560f7_owner& othe
 class fn_0054e4dc_owner { public: void fn_0054e4dc(const fn_0054e4dc_owner& other); };
 #include "unsorted/fn_0054cec5_owner.h"
 
-// HYPOTHESIS: stands in for the member templates of tDatabase that these functions instantiate, as
-// in unsorted/fn_00571000.cpp.
-class fn_00570754_owner : public nDatabase::tDatabase {
-public:
-	void fn_00570754(fn_00571018_object* pObject);
-	void fn_005708ca(fn_00571018_object* pObject);
-	void fn_00570a40(fn_00571018_object* pObject);
-	void fn_00570bb6(fn_00571018_object* pObject);
-	void fn_00570d2c(fn_00571018_object* pObject);
-	void fn_00570ea2(fn_00571018_object* pObject);
-	// HYPOTHESIS: the storage's slot 4 is AddToStorage.
-	fn_00571018_storage* fn_00571018_storage_ptr() { return (fn_00571018_storage*)fDatabaseStorage; }
-};
+#include "unsorted/fn_00570754_owner.h"
+// The class is in unsorted/fn_00570754_owner.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an instantiation of the same member template as 0x00571018.
 // FUNCTION: STARFLEETOP 0x00570754

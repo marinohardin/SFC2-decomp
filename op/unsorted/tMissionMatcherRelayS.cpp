@@ -17,13 +17,13 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 
 #include "unsorted/tMissionMatcherRelayS.h"
 // The class is in unsorted/tMissionMatcherRelayS.h; empty lines keep the line numbers.
+#include "unsorted/tMissionMatcherCtlrS.h"
 
-
-
-
-
-
-
+// MATCH-ONLY: the bodies below were written before the base tRelay was known; these are tRelay's
+// names for the two slots and the optex they use.
+#define fn_slot11 fn_0071b620
+#define fn_slot13 fn_005d3c14
+#define f_b8 field_b8
 
 
 
@@ -50,6 +50,19 @@ inline tOptex::tGuard::~tGuard()
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005861fe
+// FUNCTION: STARFLEETOP 0x0058621a
+tMissionMatcherRelayS::~tMissionMatcherRelayS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	if( field_d0 )
+	{
+		delete field_d0;
+		field_d0 = NULL;
 	}
 }
 

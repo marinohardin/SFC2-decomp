@@ -20,6 +20,7 @@ class fn_00586198_other
 {
 public:
 	fn_00586198_other();
+	~fn_00586198_other();	// 0x005829f3, called by tMissionMatcherRelayS's destructor (0x0058621a)
 	char m_00[4];
 };
 

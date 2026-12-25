@@ -61,6 +61,10 @@ protected:
 	virtual void AddDBInfo(const std::string& name);
 
 public:
+	// HYPOTHESIS: a member of this class by its use of +0x50 and +0x64; it makes a new database
+	// for a campaign and stores the campaign in it. Name and parameter form are not known.
+	nDatabase::tDatabase* fn_00576602(const tCampaignInfo& campaignInfo);
+
 	// HYPOTHESIS: 0x00576e12 (7 bytes, next to this class's virtual functions) returns a
 	// member list.
 	const std::vector<fn_00576e12_entry>& fn_00576e12();

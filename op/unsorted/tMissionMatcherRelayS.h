@@ -5,39 +5,36 @@
 #if !defined( tMissionMatcherRelayS_h )
 #define tMissionMatcherRelayS_h
 
-#include "Common/Callback.h"
-#include "Common/Thread/Optex.h"
-#include "Switch/DataHandler.h"
+#include "unsorted/fn_00586198_owner.h"
+#include "unsorted/tRelay.h"
 
-namespace nSwitch { class tAsyncProcedure; }
+class tMissionMatcherCtlrS;
 
 // Name from the exe's RTTI (.?AVtMissionMatcherRelayS@@).
-// HYPOTHESIS: derived from nSwitch::tDataHandler, perhaps indirectly: 0x005862e3 calls the
-// virtual at +0x1c on its own object and releases the result through a tRefCount at +0xc, as
-// tDataHandler's slot 7 returns it.
-class tMissionMatcherRelayS : public nSwitch::tDataHandler
+// Base tRelay from the destructor (0x0058621a), which ends in tRelay's.
+// HYPOTHESIS: fn_00586198_owner is this class too: the members its constructor fills are the ones
+// the destructor ends. Its claimed callers keep that name.
+class tMissionMatcherRelayS : public tRelay
 {
 public:
+	virtual ~tMissionMatcherRelayS();		// STARFLEETOP 0x0058621a
+
 	// HYPOTHESIS: a member of this class by its place between the class's virtuals.
 	void fn_005862e3();
 
-	// 0x0058629d, in the place of tDataHandler's slot 3.
+	// 0x0058629d, in the place of tDataHandler's slot 3; calls tRelay's slot 13 under the optex.
 	virtual bool	fn_slot3( void );
 	// 0x00586301, in the place of tDataHandler's slot 4.
 	virtual void	fn_slot4( void );
-	// HYPOTHESIS: the table at 0x007b30f0 has three slots after the base's destructor; 0x0058629d
-	// calls the last, at +0x34. 0x00586301 calls the first, at +0x2c, with an index and a
-	// callback, as nSwitch::tAsyncDataHandler's slot 11 takes them. The signatures of the other
-	// two are not recovered.
-	virtual void	fn_slot11( int32u arg, tCallback<nSwitch::tAsyncProcedure**>* callback );
-	virtual void	fn_slot12( void );
-	virtual void	fn_slot13( void );
 
 protected:
-	// +0xb4: not recovered.
-	int32u			f_b4;
-	// +0xb8: the optex slot 3 holds around its call.
-	tOptex			f_b8;
+	// +0xd0: the destructor deletes it through slot 0 under the optex; the constructor
+	// (0x00586198) builds it with tMissionMatcherCtlrS's (0x00582a19).
+	tMissionMatcherCtlrS*	field_d0;
+	// +0xd4: 0x005866b3 stores it under the optex.
+	void*			field_d4;
+	// +0xd8: the constructor (0x005829e7) and the destructor (0x005829f3) are all that is known.
+	fn_00586198_other	field_d8;
 };
 
 #endif
