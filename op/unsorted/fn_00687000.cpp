@@ -11,7 +11,7 @@
 
 // The class is in unsorted/tPushRect.h; empty lines keep the line numbers.
 #include "unsorted/tPushRect.h"
-
+#include "unsorted/tVisSprite.h"
 
 
 
@@ -35,6 +35,16 @@ tActionUser::tActionUser()
 tVisObject::tVisObject()
 {
 	field_60 = 0;
+}
+
+// The implicit destructor of tVisSprite, which 0x006870d0 calls.
+// FUNCTION: STARFLEETOP 0x006870f0 ??1tVisSprite@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the
+// original.
+void fn_emit_006870f0( tVisSprite *p )
+{
+	p->tVisSprite::~tVisSprite();
 }
 
 // MATCH-ONLY: tPushRect's destructor has no address of its own: the deleting destructor calls
