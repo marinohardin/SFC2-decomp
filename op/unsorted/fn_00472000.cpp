@@ -411,6 +411,15 @@ void tState_Multiplayer::fn_00472ba9( int param_1 )
         fn_00472ce4((tState_Multiplayer *)param_1);
 }
 
+// MATCH-ONLY: calling 0x00473194 as a member, as 0x00472a94 does, keeps this in edi.
+// FUNCTION: STARFLEETOP 0x00472ce4
+void tState_Multiplayer::fn_00472ce4( tState_Multiplayer *param_1 )
+{
+    fn_0047296f_entry *entries = (fn_0047296f_entry *)(this->*fn_00472a94_member(fn_00473194))(param_1);
+    for (unsigned int i = 0; i < 6; i++)
+        fn_00472deb(entries[i].m00, i);
+}
+
 // FUNCTION: STARFLEETOP 0x00472d0e
 void tState_Multiplayer::fn_00472d0e( char *entry, unsigned int i )
 {

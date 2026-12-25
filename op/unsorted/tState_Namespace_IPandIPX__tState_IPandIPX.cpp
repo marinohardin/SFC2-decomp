@@ -72,6 +72,8 @@ public:
 	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();
 	void fn_00474222();
+	// HYPOTHESIS: the parameter's type; 0x00474e22 passes 0.
+	void fn_0047435f( bool arg );
 	// HYPOTHESIS: takes the index of an entry of the object 0x0060e11e returns.
 	void fn_004747b7( int index );
 	// HYPOTHESIS: the parameter's type; 0x00473e87 passes 0 and 1.
@@ -401,6 +403,22 @@ void tState_IPandIPX::fn_00474db0( char *name, long index )
 	field_0x50 = tag->mGetString( index );
 	if (tag)
 		delete tag;
+}
+
+// FUNCTION: STARFLEETOP 0x00474e22
+void tState_IPandIPX::fn_00474e22()
+{
+	int event;
+	while ((event = gNetControl.fn_00431e3c()) != 0)
+	{
+		switch (event)
+		{
+		case 2:
+			field_0x130 = true;
+			fn_0047435f( false );
+			break;
+		}
+	}
 }
 
 }
