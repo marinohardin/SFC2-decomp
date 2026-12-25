@@ -19,12 +19,10 @@ nStoredProcedureArguments::tForfeitEvent::tForfeitEvent()
 {
 }
 
-// MATCH-ONLY: the class's implicit destructor (0x00550a7f, unclaimed: it stores no vtable
-// pointer), written out for its deleting one.
-// FUNCTION: STARFLEETOP 0x00550a63
-nStoredProcedureArguments::tForfeitEvent::~tForfeitEvent()
-{
-}
+// The implicit destructor: the original's stores no vtable pointer, so the class declares none.
+// FUNCTION: STARFLEETOP 0x00550a63 ??_GtForfeitEvent@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00550a7f ??1tForfeitEvent@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00550ac3
 nStoredProcedureArguments::tForfeitEvent::tForfeitEvent( nDatabase::tID id, int x, int y )
