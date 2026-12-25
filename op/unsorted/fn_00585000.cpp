@@ -1063,14 +1063,14 @@ int fn_00585df6_owner::fn_00585df6()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x54; its name is not known.
-class fn_00585e0e_owner {
-public:
-	int fn_00585e0e();
-	tOptex fAccess;
-	char fn_00585e0e_pad0[0x54 - sizeof(tOptex)];
-	int fValue;
-};
+// The class is in unsorted/fn_00585e0e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585e0e_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585e0e
 int fn_00585e0e_owner::fn_00585e0e()
