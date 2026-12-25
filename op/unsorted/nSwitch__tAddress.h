@@ -10,6 +10,13 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/SmartPtr.h"
 
+// MATCH-ONLY: a unit that uses the members of tAddress defines SWITCH_ADDRESS_MEMBERS first; the
+// others see padding of the same size, so that they do not pull in <windows.h> with tOptex.
+#ifdef SWITCH_ADDRESS_MEMBERS
+#include <vector>
+#include "Common/Thread/Optex.h"
+#endif
+
 template< typename tnResult > class tCallback;
 
 namespace nSwitch
@@ -52,10 +59,26 @@ namespace nSwitch
 		// returns its number; the map panel's constructor (0x005e4dec) passes true.
 		int32 fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool param_2 );
 
+		// HYPOTHESIS: 0x007176f0, called by 0x00717bf0 with the callback it has just stored when its
+		// second argument is true.
+		void fn_007176f0( tCallback< tStatusChangeInfo >* callback );
+		// HYPOTHESIS: 0x007178f0, the function the callback at +0x34 calls.
+		void fn_007178f0( long result );
+
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that
-		// many); its members are not recovered.
+		// many). The members follow the destructor, 0x00717bf0 and the accessors 0x00717300 and
+		// 0x00717440; an assertion's text names fNotifyCallbacks, the other names are not recovered.
+#ifdef SWITCH_ADDRESS_MEMBERS
+		tOptex field_14;
+		int32u field_28;
+		int32u field_2c;
+		int32u field_30;
+		tCallback< long >* field_34;
+		std::vector< tCallback< tStatusChangeInfo >* > fNotifyCallbacks;
+#else
 		int8u field_14[0x48 - 0x14];
+#endif
 	};
 
 };
