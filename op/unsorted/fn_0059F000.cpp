@@ -91,13 +91,24 @@ inline std::vector< fn_0059ed42_elem >::~vector()
 	_First = 0, _Last = 0, _End = 0;
 }
 
-// MATCH-ONLY: the library's one-element insert of the same vector, written out likewise.
+// HYPOTHESIS: a 0x14-byte element, a streamable of tDateAndTime's layout and a word. The first
+// part may be another class whose assignment the linker folded into tDateAndTime's.
+struct fn_0059f326_elem
+{
+	tDateAndTime	m_00;
+	int		m_10;
+};
+typedef std::vector< fn_0059f326_elem > fn_0059f326_vector;
+template<> void fn_0059f326_vector::insert( iterator _P, size_type _M, const fn_0059f326_elem& _X );
+
+// MATCH-ONLY: the library's one-element insert of the same vector, written out likewise; the cast
+// calls the insert 0x0059f326 under the name it is claimed with.
 // FUNCTION: STARFLEETOP 0x0059f0c0
 template<>
 inline std::vector< fn_0059ed42_elem >::iterator std::vector< fn_0059ed42_elem >::insert( iterator _P, const fn_0059ed42_elem& _X )
 {
 	size_type _O = _P - begin();
-	insert( _P, 1, _X );
+	( (fn_0059f326_vector*)this )->insert( (fn_0059f326_elem*)_P, 1, (const fn_0059f326_elem&)_X );
 	return (begin() + _O);
 }
 
@@ -140,14 +151,6 @@ void fn_0059f0f0_vector::fn_0059f0f0(fn_0059f5fc_elem *_P, unsigned int _M, cons
 		_Fill(_P, _P + _M, _X);
 		_Last += _M; }
 }
-
-// HYPOTHESIS: a 0x14-byte element, a streamable of tDateAndTime's layout and a word. The first
-// part may be another class whose assignment the linker folded into tDateAndTime's.
-struct fn_0059f326_elem
-{
-	tDateAndTime	m_00;
-	int		m_10;
-};
 
 // MATCH-ONLY: the library's _Construct and _Destroy for this element, sent to the names the tree
 // gives their out-of-line copies (0x0059f5cb and the destructor 0x00485d3d).

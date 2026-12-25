@@ -104,11 +104,11 @@ std::vector< nDatabase::tEval<tNotify>* >::vector( const std::allocator< nDataba
 	: allocator( _Al ), _First( 0 ), _Last( 0 ), _End( 0 )
 {}
 
-// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+// MATCH-ONLY: never called; makes VC6 emit the specialization above, and not the destructor.
 #pragma inline_depth( 0 )
-void fn_0056ee33_use()
+void fn_0056ee33_use( void* p )
 {
-	std::vector< nDatabase::tEval<tNotify>* > v;
+	new( p ) std::vector< nDatabase::tEval<tNotify>* >;
 }
 #pragma inline_depth()
 
