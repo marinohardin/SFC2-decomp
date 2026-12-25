@@ -61,6 +61,10 @@ public:
 	virtual bool vfunction99(int);    // +0x188 0x006b1660
 	virtual bool vfunction100(int, int);    // +0x18c 0x006b1230
 
+	// MATCH-ONLY: the original's is virtual, slot +0x1c (?mDispose@tSWView3D@@UAEPAXXZ), where
+	// tView3D declares vfunction8 returning bool; declared non-virtual to add no slot.
+	void *mDispose();    // 0x0069fcf0, drops a reference to the shared instance
+
 	// Members the virtuals above call: not virtual, read and write this class's fields.
 	void fn_006adf80(int, void *, void *, void *);    // 0x006adf80, draws a triangle: a texture slot and three vertices
 

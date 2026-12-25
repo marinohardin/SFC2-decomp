@@ -388,6 +388,20 @@ unsigned char tSWView3D::mClear(int a, int b, int c, int d, unsigned char e, uns
 	return true;
 }
 
+extern int g_00c7c114;    // the references to fMaster
+
+// FUNCTION: STARFLEETOP 0x0069fcf0
+void *tSWView3D::mDispose()
+{
+	if (--g_00c7c114 >= 0 && g_00c7c114 == 0) {
+		if (fMaster) {
+			delete fMaster;
+			fMaster = 0;
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0069fd20
 tView3D *dmpGetSWView3D()
 {

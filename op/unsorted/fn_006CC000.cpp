@@ -32,26 +32,26 @@ struct fn_006cc0f0_server
 	int field_08;
 };
 
-struct fn_006cc070_owner;
-typedef void (*fn_006cc0f0_callback)(fn_006cc070_owner *owner, int what, unsigned long param, fn_006cc0f0_server *server, int percent);
 
-// HYPOTHESIS: the owner keeps a pool of created items at +0x04 and passes its +0x94 to each new one;
-// fn_006cc0f0 uses the pool as a list of servers queried through the slots at +0x08.
-struct fn_006cc070_owner
-{
-	unsigned long field_00;
-	fn_006c1510_pool *field_04;
-	fn_006cc0f0_slot *field_08;
-	unsigned char pad_0c[0x6c - 0x0c];
-	int field_6c;
-	int field_70;
-	int field_74;
-	fn_006cc0f0_callback field_78;
-	unsigned long field_7c;
-	unsigned char pad_80[0x94 - 0x80];
-	fn_006bf5f0_table *field_94;
-	int field_98;
-};
+
+
+#include "unsorted/fn_006cc070_owner.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void *fn_006cc530(char **keys, int count, char *text, unsigned long param_4, fn_006bf5f0_table *param_5);
 
