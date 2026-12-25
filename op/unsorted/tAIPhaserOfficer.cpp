@@ -21,6 +21,9 @@ public:
 	virtual float vfunction3_for_tPriorityPowerRequest(int *param_1, int param_2, float param_3);
 	// HYPOTHESIS: a member; returns a float that its callers discard.
 	float fn_00512d7e();
+	// MATCH-ONLY: an inline store that takes the double by value; the original reads the clock
+	// again for the store, which a plain assignment does not give. Its real form is not known.
+	void set_0x404(double aTime) { field_0x404 = (float)aTime; }
 
 	float field_0x400;              // +0x400
 	float field_0x404;              // +0x404
@@ -101,9 +104,10 @@ float tAIPhaserOfficer::vfunction3_for_tPriorityPowerRequest(int *param_1, int p
 // two slots of the ship's systems give.
 float tAIPhaserOfficer::fn_00512d7e()
 {
-	if (field_0x404 != (float)g_0090bef0)
+	double now = g_0090bef0;
+	if (field_0x404 != now)
 	{
-		field_0x404 = (float)g_0090bef0;
+		set_0x404(g_0090bef0);
 		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
 		field_0x418 = ((tShipSystems *)ship->field_0xad4)->vfunction120();
 		float share = 1.0 - ((tShipSystems *)ship->field_0xad4)->vfunction118() / field_0x418;
