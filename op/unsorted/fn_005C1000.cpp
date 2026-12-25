@@ -148,6 +148,16 @@ void tMapRelayS::fn_005c131e( tMemberCallback_tRequestTerrainAtHex** out )
 	*out = (tMemberCallback_tRequestTerrainAtHex*) new nAsyncMapProcedures::tRequestTerrainAtHex( m_d4 );
 }
 
+#include "unsorted/nAsyncMapProcedures__tMoveRequest.h"
+
+// HYPOTHESIS: a tMapRelayS member: the factory has the form of the ones around it, and it passes
+// its own object to the procedure as the relay.
+// FUNCTION: STARFLEETOP 0x005c1361
+void tMapRelayS::fn_005c1361( nAsyncMapProcedures::tMoveRequest** out )
+{
+	*out = new nAsyncMapProcedures::tMoveRequest( this );
+}
+
 // HYPOTHESIS: the object built at 0x005adf3c (the symbol table calls it
 // tMemberCallback<nAsyncMapProcedures::tMoveAccepted, nDataStore::tBuffer const*>); one-argument
 // constructor, size unknown.
@@ -479,14 +489,20 @@ void tMapRelayS::fn_005c195f( tMemberCallback_fn_005c195f** out )
 
 #include "Common/Thread/Optex.h"
 
-// HYPOTHESIS: a tMapRelayS member (neighbouring address); the optex location and the
-// returned pointer's type are guesses.
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18).
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: a tMapRelayS member (neighbouring address); the returned pointer's type is a guess.
 // FUNCTION: STARFLEETOP 0x005c19a3
 void* tMapRelayS::fn_005c19a3()
 {
-	tOptex* optex = (tOptex*)((char*)this + 0xb8);
-	optex->Enter();
-	tMapRelayS* self = (tMapRelayS*)((char*)this + 0xdc);
-	optex->Leave();
-	return self;
+	tOptex::tGuard guard( &field_b8 );
+	return &field_dc;
 }

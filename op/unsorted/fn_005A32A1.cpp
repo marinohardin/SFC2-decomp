@@ -8,6 +8,7 @@
 
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005a32a1_Object.h"
+#include "unsorted/fn_005c799e_Object.h"
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();
@@ -44,6 +45,16 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18).
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005a32a1
 fn_005a32a1_Object::fn_005a32a1_Object()
 	: field_00( fn_005d4c97()->DefaultThreadObjectUse() ),
@@ -65,4 +76,13 @@ fn_005a32a1_Object::~fn_005a32a1_Object()
 {
 	field_00.Enter();
 	field_00.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005a37c3
+void fn_005a32a1_Object::fn_005a37c3()
+{
+	tOptex::tGuard guard( &field_00 );
+	((fn_005c799e_Object*)this)->fn_005c7baf();
+	fn_005a3804();
+	guard.Leave();
 }

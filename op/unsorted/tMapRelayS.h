@@ -15,6 +15,7 @@
 #include "unsorted/fn_005cf073_owner.h"
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
+namespace nAsyncMapProcedures { class tMoveRequest; }
 class tMapCtlrS;
 
 // The objects the factories build; the classes are declared in unsorted/fn_005C1000.cpp.
@@ -98,6 +99,7 @@ public:
 	void fn_005c191b( tMemberCallback_fn_005c191b** out );
 	void fn_005c195f( tMemberCallback_fn_005c195f** out );
 	void* fn_005c19a3();
+	void fn_005c1361( nAsyncMapProcedures::tMoveRequest** out );
 
 	// +0xd0: not recovered.
 	int32u	field_d0;
