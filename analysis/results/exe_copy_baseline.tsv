@@ -228,3 +228,15 @@ unsorted/tReconnector.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$alloca
 unsorted/tReconnector.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 # Accepted 2026-12-25: see the same symbol in object_baseline.tsv.
 Tiger/tgfsys.cpp	??1twPath@@QAE@XZ
+# Accepted 2026-12-25: built for speed; see the same symbols in object_baseline.tsv.
+unsorted/fn_00672000.cpp	?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z
+unsorted/fn_00687000.cpp	??_GtNotifiee@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00687690.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_006877D0.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tFader.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tObjBase.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tReconnector.cpp	?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z
+unsorted/tStageBase.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tSurface.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tVisGroup.cpp	??_GtObjBase@@UAEPAXI@Z

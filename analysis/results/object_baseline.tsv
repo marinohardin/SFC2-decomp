@@ -90,3 +90,9 @@ copy	-	??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE
 # Accepted 2026-12-25: tgfsys.cpp needs the destructor expanded inline, mFree included, for the exact
 # 0x00631d30, and so emits a copy with that body; without it the function falls to 15%.
 copy	-	??1twPath@@QAE@XZ
+# Accepted 2026-12-25: built for size (game-release) in some units and for speed (sdk-release) in
+# others; the original holds the speed form too, in exact functions of sdk-release units.
+copy	-	??_GtNotifiee@@UAEPAXI@Z
+copy	-	??_GtObjBase@@UAEPAXI@Z
+copy	-	??_GtRequestWithResponse@nSwitch@@UAEPAXI@Z
+copy	-	?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z
