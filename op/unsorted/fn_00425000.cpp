@@ -769,6 +769,15 @@ void fn_00425ed6_use( std::vector< tObject* >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
+// MATCH-ONLY: the instance is declared with this one member and no body, as in
+// unsorted/fn_005B6F8A.cpp. With the library's template VC6 emits this unit's own copies of
+// assign, insert and erase.
+template<> class std::vector< fn_005bbd03_elem*, std::allocator< fn_005bbd03_elem* > >
+{
+public:
+	void assign( size_t _N, fn_005bbd03_elem* const& _X );
+};
+
 // FUNCTION: STARFLEETOP 0x00425f08
 unsigned int* fn_00425f08(fn_004255b5_vector* v, unsigned int* first, unsigned int* last)
 {
