@@ -31,7 +31,8 @@ namespace nAsyncScoreProcedures { class tPlaceBase : public nSwitch::tAsyncProce
 		nDatabase::tID field_58;
 		// HYPOTHESIS: signedness; 0x0059f9aa keeps the request's last value here.
 		int32 field_68;
-		int8u field_6c[0x4];
+		// HYPOTHESIS: signedness; 0x0059fad5 keeps the character's value from 0x005434a3 here.
+		int32 field_6c;
 		nStoredProcedureArguments::tMetaMapHexRequest field_70;
 	};
 }
