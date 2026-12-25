@@ -3,6 +3,8 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_00571a58_owner.h"
+#include <sstream>
+#include "unsorted/tClientCharacter.h"
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }	// The SDK's inline tOptex destructor, as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp. MATCH-ONLY: the SDK declares no throw(); 0x00603d8f otherwise keeps an unwind state store. One line keeps the line numbers. HYPOTHESIS: it belongs in Common/Thread/Optex.h once every unit agrees.
 // HYPOTHESIS: the 0x1c-byte element the function appends to the wrapped vector; not recovered.
 class fn_00603c9a_entry
@@ -132,6 +134,29 @@ public:
 	tOptex	field_b8;
 };
 
+// Copies the first string without the characters of the second (unsorted/fn_005C8CAF.cpp).
+std::string __cdecl fn_005c8caf( const std::string & a1, const std::string & a2 );
+
+// The string inserter (unsorted/fn_00404000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// HYPOTHESIS: the 0x100-byte record of a character that the vector at +0x150 owns: the kind (2),
+// a flag word and the character; its name is not recovered.
+class fn_00603575_record
+{
+public:
+	fn_00603575_record( const tClientCharacter& character );
+
+	int					m_kind;
+	int					m_flags;
+	tClientCharacter	m_character;
+};
+
+inline fn_00603575_record::fn_00603575_record( const tClientCharacter& character )
+	: m_kind( 2 ), m_flags( 0 ), m_character( character )
+{
+}
+
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
 {
@@ -216,8 +241,6 @@ void** fn_006032e7_object::fn_006033e7( const db::tID& id )
 	return it;
 }
 
-// HYPOTHESIS: the original calls out-of-line instances of operator+ (0x005c8caf) and
-// compare (0x0040651e); those have no shared header yet, so this uses the library's.
 // FUNCTION: STARFLEETOP 0x00603486
 void** fn_006032e7_object::fn_00603486( const std::string& name )
 {
@@ -225,16 +248,44 @@ void** fn_006032e7_object::fn_00603486( const std::string& name )
 	void** it = field_154;
 	for ( ; it != field_158; ++it )
 	{
-		int* record = (int*)*it;
-		if ( record && *record == 2 )
+		if ( *it && *(int*)*it == 2 )
 		{
-			std::string joined = ( (fn_0042a480_object*)( record + 2 ) )->FUN_0042aa0b() + std::string( "" );
-			if ( joined.compare( 0, joined.size(), name.c_str(), name.size() ) == 0 )
+			std::string stripped = fn_005c8caf( ( (fn_0042a480_object*)( (int*)*it + 2 ) )->FUN_0042aa0b(), std::string( " " ) );
+			if ( stripped == name )
 				break;
 		}
 	}
 	guard.Leave();
 	return it;
+}
+
+// HYPOTHESIS: the parameter is the character at +8 of a record, as fn_0060378d passes it.
+// FUNCTION: STARFLEETOP 0x00603575
+void fn_006032e7_object::fn_00603575( int* character )
+{
+	tOptex::tGuard guard( &field_b8 );
+	{
+		void** it = fn_006033e7( ( (fn_0042a480_object*)character )->FUN_0042a9ba() );
+		fn_00603575_record* record;
+		if ( it == field_158 )
+		{
+			record = new fn_00603575_record( *(tClientCharacter*)character );
+			{
+				void* added = record;
+				( (fn_00571a58_owner*)&field_150 )->fn_00571a69( (int)&added );
+			}
+		}
+		else
+		{
+			record = (fn_00603575_record*)*it;
+			record->m_character.fn_0042984d( *(tClientCharacter*)character );
+		}
+		std::string name = fn_005c8caf( ( (fn_0042a480_object*)character )->FUN_0042aa0b(), std::string( " " ) );
+		std::stringstream stream;
+		fn_00404e8a( stream, name );
+		fn_00603873( stream.str(), ( (fn_006033b4_object*)this )->fn_006033b4( (int*)record ), (int)record );
+	}
+	guard.Leave();
 }
 
 // HYPOTHESIS: the object at +8 of the entry (a tClientCharacter) is destroyed before the entry
@@ -298,6 +349,9 @@ done:
 	return index;
 }
 
+// HYPOTHESIS: the original calls slot 56 before it builds the string it compares, and keeps the
+// result in the parameter's stack slot with the index in ebx and name in edi; this form builds
+// the string first. A named local for the result gives the order but takes the index's register.
 // FUNCTION: STARFLEETOP 0x00603873
 void fn_006032e7_object::fn_00603873( const std::string& name, int a, int b )
 {
@@ -306,18 +360,10 @@ void fn_006032e7_object::fn_00603873( const std::string& name, int a, int b )
 	if ( field_13c )
 	{
 		int count = field_13c->fn_count();
-		if ( count > 0 )
+		for ( ; index < count; ++index )
 		{
-			do
-			{
-				if ( field_13c->fn_item( index ) )
-				{
-					bool found = field_13c->fn_slot56( index )->mStrICmp( tString( name.c_str() ) ) > 0;
-					if ( found )
-						break;
-				}
-				++index;
-			} while ( index < count );
+			if ( field_13c->fn_item( index ) && field_13c->fn_slot56( index )->mStrICmp( name.c_str() ) > 0 )
+				break;
 		}
 		field_13c->fn_slot54( tString( name.c_str() ), a, b, index );
 	}
