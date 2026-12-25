@@ -19,7 +19,7 @@ public:
 	tHTMLSegment();
 #endif
 	virtual ~tHTMLSegment();
-	virtual void vfunction2( int a, int b );	// 0x0068edf0
+	virtual void vfunction2( int a, short b );	// 0x0068edf0
 	virtual void vfunction3( tSurface *surface, tPoint *point, const tRect *area );
 	virtual void vfunction4();	// HYPOTHESIS: nothing rebuilt calls it; its types are not known
 	// HYPOTHESIS: two ways to break the segment at a width, as 0x0068c4a0 calls them: they return
