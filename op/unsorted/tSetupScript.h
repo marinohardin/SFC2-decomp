@@ -15,12 +15,41 @@ public:
 	fn_0052b2d1_Member();
 	~fn_0052b2d1_Member();
 
-	// HYPOTHESIS: the three strings are the members the destructor destroys; the rest is not known.
+	// HYPOTHESIS: the three strings are the members the destructor destroys, and the typed members
+	// are the ones 0x005351f5 fills; the rest is not known.
 	std::string m_0;
-	char m_10[0x14f8 - 0x10];
+	int m_10;
+	int m_14;
+	int m_18;
+	int m_1c;
+	int m_20;
+	char m_24[0x28 - 0x24];
+	int m_28;
+	int m_2c[26];
+	int m_94[26];
+	int m_fc;
+	int m_100;
+	int m_104;
+	int m_108;
+	int m_10c;
+	char m_110[0x1f4 - 0x110];
+	int m_1f4;
+	int m_1f8;
+	char m_1fc[0x224 - 0x1fc];
+	int m_224;
+	char m_228[0x3b8 - 0x228];
+	bool m_3b8;
+	int m_3bc;
+	int m_3c0;
+	char m_3c4[0x14e4 - 0x3c4];
+	int m_14e4;
+	int m_14e8;
+	char m_14ec[0x14f8 - 0x14ec];
 	std::string m_14f8;
 	std::string m_1508;
-	char m_1518[0x1528 - 0x1518];
+	char m_1518[0x151c - 0x1518];
+	int m_151c;
+	char m_1520[0x1528 - 0x1520];
 };
 
 class tString;
