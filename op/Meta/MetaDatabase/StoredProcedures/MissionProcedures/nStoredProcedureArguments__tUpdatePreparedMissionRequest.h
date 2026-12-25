@@ -19,6 +19,8 @@ public:
 	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
 	// recovered.
 	tUpdatePreparedMissionRequest();
+	// 0x00551a19. HYPOTHESIS: the parameter names.
+	tUpdatePreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tPreparedMissions& param_3 );
 	// The destructor is the implicit one. 0x005519e4 destroys fData and the base without
 	// storing the vftable, which a written empty destructor does here.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

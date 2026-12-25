@@ -42,6 +42,8 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tGetClientCharacterResponse();
+			// 0x00553c9e. HYPOTHESIS: the parameter name.
+			tGetClientCharacterResponse( const tAddItem& item );
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );

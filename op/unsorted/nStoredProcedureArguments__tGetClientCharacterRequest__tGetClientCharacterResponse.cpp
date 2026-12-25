@@ -13,6 +13,23 @@ nDataStore::tOutput& fn_00553fa5(nDataStore::tOutput& output, const tAddItem& it
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x00553c24
+tGetClientCharacterRequest::tGetClientCharacterResponse::tGetClientCharacterResponse()
+	: tResponse( 0 )
+{
+}
+
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x00553c4d ??_GtGetClientCharacterResponse@tGetClientCharacterRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00553c69 ??1tGetClientCharacterResponse@tGetClientCharacterRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00553c9e
+tGetClientCharacterRequest::tGetClientCharacterResponse::tGetClientCharacterResponse( const tAddItem& item )
+	: tResponse( 0 ), field_10( item )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00553cdc
 void tGetClientCharacterRequest::tGetClientCharacterResponse::StreamOut( nDataStore::tOutput& output ) const
 {
