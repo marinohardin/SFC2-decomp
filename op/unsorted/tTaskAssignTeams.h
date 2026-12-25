@@ -1,7 +1,7 @@
 //	tTaskAssignTeams.h
 //
-//	Name from the exe's RTTI. Its functions are in unsorted/tTaskAssignTeams.cpp and
-//	unsorted/fn_0057EA5B.cpp.
+//	Name from the exe's RTTI. Its functions are in unsorted/tTaskAssignTeams.cpp,
+//	unsorted/fn_0057EA5B.cpp and unsorted/fn_0057F000.cpp.
 //
 #if !defined( tTaskAssignTeams_h )
 #define tTaskAssignTeams_h
@@ -37,6 +37,13 @@ public:
 	// HYPOTHESIS: a member of this class by its place among these; it reads none of the members.
 	// Whether the score's character is in the list; the parameter types are from the offsets.
 	bool fn_0057eca4( const tCharacterScore& score, const std::vector< nDatabase::tID >& ids );
+
+	// HYPOTHESIS: the signature, from the call in 0x0057f4e3, which passes the team's two masks
+	// and the character's race; the result is tAICharacterParameters' first value.
+	long fn_0057efe0( int32u param_1, int32u param_2, int race );
+	// HYPOTHESIS: a member of this class: it calls 0x0057efe0 on its own this and reads the four
+	// members as the others do.
+	bool fn_0057f4e3();
 
 	int32 field_04;
 	int32 field_08;
