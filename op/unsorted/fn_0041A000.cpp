@@ -29,6 +29,9 @@ typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter
 // The library's use_facet for numpunct<char>, by the name it is claimed under in fn_00406000.cpp.
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
 
+// Defined below (0x0041a8b2), after the operators whose num_put holds it in its vftable.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const;
+
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
 
@@ -234,6 +237,28 @@ template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( b
 #pragma inline_depth( 0 )
 void fn_0041a682_use( std::ostream &stream, char value ) { stream << value; }
 #pragma inline_depth()
+
+// std::num_put<char>::do_put(bool), as the library header writes it. MATCH-ONLY: written as a
+// specialization; getloc and use_facet are called by the names they are claimed under.
+// FUNCTION: STARFLEETOP 0x0041a8b2
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const
+{
+	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+	std::string _Str;
+	if (!(_X.flags() & std::ios_base::boolalpha))
+		_Str.append(1, (char)(_V ? '1' : '0'));
+	else if (_V)
+		_Str = _Fac.truename();
+	else
+		_Str = _Fac.falsename();
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Str.size() ? 0 : _X.width() - _Str.size();
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	_F = _Putc(_F, _Str.c_str(), _Str.size());
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
 
 // The library's num_put<char>::_Ifmt: builds the printf format of an integer. MATCH-ONLY: written as
 // a specialization.
