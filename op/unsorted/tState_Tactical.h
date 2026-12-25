@@ -13,6 +13,7 @@
 class tEntity;
 class fn_004b70ac_Surface;
 class tGLSurface;
+class tView3D;
 struct tagRECT;
 typedef struct tagRECT RECT;
 
@@ -123,10 +124,21 @@ public:
 };
 
 // HYPOTHESIS: the object at tState_Tactical's field_0c. Its constructor is inlined in the state's
-// (0x004aae0f), which shows the seven members; the class may be larger.
+// (0x004aae0f), which shows the first seven members. 0x004b0388 and 0x004b04c0 read the elements
+// and their number, which end where the state's field_1ac starts.
 class fn_004b05f8_owner
 {
 public:
+	// HYPOTHESIS: the last two points are the corners of a rectangle no line is drawn in, by the
+	// two functions' comparisons. The first eight bytes, and so where an element starts, are a
+	// guess: sixteen elements then fill the space between field_18 and the number.
+	struct tElement
+	{
+		int field_00;
+		int field_04;
+		tPoint2 field_08;
+		tPoint2 field_10;
+	};
 	fn_004b05f8_owner()
 		: field_00( 30 ),
 		field_04( 10.0f ),
@@ -138,11 +150,15 @@ public:
 	void fn_004b05f8( int *view, tPoint3 *point );
 	// HYPOTHESIS: takes a colour, three floats it clamps to 0..1.
 	void fn_004b0016( float *rgb );
+	void fn_004b0388( tView3D *view, float x0, float x1, float y );
+	void fn_004b04c0( tView3D *view, float y0, float y1, float x );
 	int field_00;
 	float field_04;
 	float field_08;
 	tPoint3 field_0c;
 	float field_18;
+	tElement field_1c[16];
+	int field_19c;	// the number of elements in use
 };
 
 namespace tState_Namespace_Tactical
@@ -193,6 +209,8 @@ public:
 	void fn_004bc712(long *event);
 	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
+	// HYPOTHESIS: a member; it does not read this.
+	void fn_004ba357(tView3D *view, tPoint3 point, float radius);
 	void fn_004ba5ea(int *param_1);
 	void fn_004ba7c7(int *param_1);
 	void fn_004ba9eb(int *param_1);
@@ -204,6 +222,7 @@ public:
 	void fn_004ad814( int param_1 );	// 0x004b54e2 passes its field_4ac
 	int *fn_004ad878();
 	int *fn_004ad89d();
+	void fn_004ad8c2();
 	void fn_004ada57();
 	// HYPOTHESIS: members, as slot 5 (0x004b66a8) loads this before calling them; the first
 	// argument is the surface that slot is given, the second one a setting it reads.
@@ -238,7 +257,6 @@ public:
 	void fn_004bc197();
 
 	fn_004b05f8_owner field_0c;
-	unsigned char field_28[0x1ac - 0x28];
 	// 3 dwords zeroed by 0x004230b9, released by 0x004bc256 (a list head).
 	fn_004bc256_List field_1ac;
 	unsigned char field_1b8[0x1e0 - 0x1b8];

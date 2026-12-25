@@ -16,17 +16,54 @@ public:
 	int	m_d20;
 };
 
+#include "unsorted/c_00468677_source.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tGauge.h"
+#include "unsorted/tMyApp.h"
 #include "unsorted/tState_SingleCampaignScreen.h"
 #include "unsorted/tWinClock.h"
 
 void fn_004d3306( long arg1 );
 
+// HYPOTHESIS: the application object at 0x00898c28 (unsorted/fn_0040C26C.cpp).
+class fn_0040c28c_object;
+extern fn_0040c28c_object g_00898c28;
+
 // HYPOTHESIS: the global 0x0047c3ef passes on too; its type is not known.
 extern char g_00849fe8[];
+// HYPOTHESIS: the directory the campaign files are read from.
+extern char g_0084a380[];
+void __stdcall fn_0047cdb2( const char *directory, std::vector<tCampaignInfo> *campaigns );
 
 namespace tState_Namespace_SingleCampaignScreen
 {
+
+// Reads the campaign files again and lists their titles.
+// FUNCTION: STARFLEETOP 0x0047d17f
+void tState_SingleCampaignScreen::fn_0047d17f()
+{
+	tString text;
+	if ( field_d84 )
+		field_d84->vfunction50();
+
+	// MATCH-ONLY: 0x0047cdb2 is claimed as a free function; the original calls it on this state.
+	union
+	{
+		void (__stdcall *plain)( const char *, std::vector<tCampaignInfo> * );
+		void (tState_SingleCampaignScreen::*member)( const char *, std::vector<tCampaignInfo> * );
+	} read;
+	read.plain = fn_0047cdb2;
+	(this->*read.member)( g_0084a380, &field_d88 );
+
+	for ( std::vector<tCampaignInfo>::iterator it = field_d88.begin(); it != field_d88.end(); ++it )
+	{
+		if ( field_d84 )
+		{
+			text = it->m_48.c_str();
+			field_d84->vfunction54( text, -1, 0, -1 );
+		}
+	}
+}
 
 // Goes on to the next picture of the loading screen, the given one at least and the fourth at most,
 // and keeps the time.
@@ -46,6 +83,28 @@ void tState_SingleCampaignScreen::fn_0047d23d( unsigned int step )
 	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
 	fn_004d31ed( name, 1, g_00849fe8, 640, 480 );
 	field_e18 = clock.GetCurrentSystemTime();
+}
+
+// Shows how far the start of the server has come: the picture that fits, a minute at least after
+// the last one, and the gauge.
+// FUNCTION: STARFLEETOP 0x0047d2ec
+void tState_SingleCampaignScreen::fn_0047d2ec( tServerManager::tServerInitInfo info )
+{
+	tWinClock clock;
+	int32u now = clock.GetCurrentSystemTime();
+	unsigned int step = info.field_10 * 4 / info.field_11 + 1;
+	if ( now - field_e18 > 60000 && field_d20 < step )
+		fn_0047d23d( step );
+	// HYPOTHESIS: the control 0x10006 is a tGauge, from the members called on it.
+	tGauge *gauge = (tGauge *)fn_004d3446( 0x10006 );
+	if ( gauge )
+	{
+		gauge->fn_004c40f4( info.field_11 );
+		gauge->fn_004c4162( 0.0f );
+		gauge->vfunction41( info.field_10 + 1 );
+		gauge->vfunction42();
+	}
+	( (tMyApp *)&g_00898c28 )->vfunction24();
 }
 
 }
@@ -115,6 +174,28 @@ void fn_0047d3cd_owner::fn_0047d3cd( char *buffer )
 	sprintf( buffer, "%c_MetaLoader%d", kind, m_d20 );
 }
 
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Puts the first loading picture in the place of this screen and keeps the time.
+// FUNCTION: STARFLEETOP 0x0047d477
+void tState_SingleCampaignScreen::fn_0047d477()
+{
+	char name[20];
+	field_e17 = true;
+	field_e1c = true;
+	field_e1d = true;
+	fn_004d3340( vfunction13() );
+	field_d20 = 1;
+	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
+	fn_004d31ed( name, 1, g_00849fe8, 640, 480 );
+	( (tMyApp *)&g_00898c28 )->vfunction24();
+	tWinClock clock;
+	field_e18 = clock.GetCurrentSystemTime();
+}
+
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0047d517_owner
 {
@@ -170,6 +251,93 @@ void fn_0047d56b_owner::fn_0047d56b()
 	tThreadPool::Instance()->EmptyWorkQue( true );
 	tThreadPool::Instance()->SetDelayMultiple( m_e28 );
 	tThreadPool::Instance()->SetTimeBlockSize( m_e2c );
+}
+
+#include "Common/Settings.h"
+#include "Common/Thread/AccessPointer.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tSFCFileDatabaseMgr.h"
+
+tSettings *fn_005d481f();
+
+// HYPOTHESIS: the object at 0x0090e008 is a tServerManager, which 0x0047d5a6 builds; the class
+// here is the view 0x0047db81 has of it.
+class fn_0047db81_elem;
+extern fn_0047db81_elem *g_0090e008;
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare,
+// as in unsorted/fn_00478000.cpp.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0052C000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Starts the selected campaign: puts the player's choices into its information and into the
+// character, and builds the server if there is none yet.
+// FUNCTION: STARFLEETOP 0x0047d5a6
+void tState_SingleCampaignScreen::fn_0047d5a6()
+{
+	if ( !field_e15 && !field_e16 && field_d84 )
+	{
+		field_d98 = field_d84->vfunction70();
+		if ( field_d98 < field_d88.size() )
+		{
+			field_e20 = 600;
+			tString name( field_d44 );
+			gObject_0092deb4->vfunction4( name );
+
+			field_d88[field_d98].m_b8 = gObject_0090b730.fn_0060ca9e();
+			field_d88[field_d98].m_bc = gObject_0092deb4->vfunction27();
+			field_d88[field_d98].m_e4 = name.mCharStr();
+			field_d88[field_d98].m_f4 = gObject_0092deb4->vfunction39();
+
+			tSFCFileDatabaseMgr *dbMgr = fn_00576475();
+			dbMgr->SetPath( ".\\MetaAssets\\db" );
+			dbMgr->fn_00576602( field_d88[field_d98] );
+
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a535( name.mCharStr() );
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ad( name.mCharStr() );
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ff( gObject_0092deb4->vfunction39() );
+
+			if ( g_0090e008 == 0 )
+			{
+				gObject_0090b730.fn_0060ca42( 4 );
+				fn_005d481f()->SelectProfile( "SinglePlayer" );
+				g_0090e008 = (fn_0047db81_elem *)new tServerManager( 0 );
+				( (tServerManager *)g_0090e008 )->fn_005d428b();
+				fn_0047d477();
+				( (fn_0047d51f_owner *)this )->fn_0047d51f();
+				( (tServerManager *)g_0090e008 )->fn_005d4523( field_010 );
+				( (tServerManager *)g_0090e008 )->fn_005d449a();
+			}
+			field_e25 = true;
+		}
+	}
+}
+
 }
 
 #include "unsorted/tObject_0092deb4.h"
@@ -361,6 +529,58 @@ void fn_0047da92_owner::fn_0047da92(int a1)
 	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
 }
 
+#include <sstream>
+#include "unsorted/fn_004d27fa_owner.h"
+
+// HYPOTHESIS: 0x0047dcb3 and 0x0047dd24 are members of one class: both use the byte at +0xe14.
+// 0x0047dac2 calls the first on its own object, and 0x0047dbbe uses the same member at +0xdb0.
+class fn_0047dd24_owner
+{
+public:
+	void fn_0047dac2( int code );
+	void fn_0047dbbe( const char *text, int seconds );
+	void fn_0047dcb3( const char *text, const std::string &name );
+	void fn_0047dd24();
+
+	char	pad00[0xdb0];
+	fn_004d27fa_owner	m_db0;
+	char	m_e14;
+};
+
+class c_005cf073_Object;
+c_005cf073_Object *fn_004bdc4d();
+const std::string &fn_004bdcb7();
+const std::string &fn_004bdcbd();
+const std::string &fn_004bdcc3();
+const std::string &fn_004bdcc9();
+
+// The getters at 0x004bdcb7 read no `this`, but the original passes the object in ecx.
+typedef const std::string &(__fastcall *fn_004bdcb7_getter)( void * );
+
+// Shows the message that a result code selects, with an empty text.
+// MATCH-ONLY: the four getters are claimed as free functions; the casts pass the object in ecx, as
+// to a member.
+// FUNCTION: STARFLEETOP 0x0047dac2
+void fn_0047dd24_owner::fn_0047dac2( int code )
+{
+	std::string text;
+	switch ( code )
+	{
+	default:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcb7 )( fn_004bdc4d() ) );
+		break;
+	case 5:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcbd )( fn_004bdc4d() ) );
+		break;
+	case 6:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc3 )( fn_004bdc4d() ) );
+		break;
+	case 9:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc9 )( fn_004bdc4d() ) );
+		break;
+	}
+}
+
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
 class fn_0047db81_elem
 {
@@ -394,6 +614,21 @@ void fn_0047db81_owner::fn_0047db81()
 	gObject_0090b730.fn_0060ca42(0);
 }
 
+// HYPOTHESIS: the text pieces of the countdown line, as in unsorted/fn_00460000.cpp.
+extern const char g_00843190[];
+extern const char g_00844538[];
+
+// Shows a text and the time left, as minutes and two digits of seconds.
+// FUNCTION: STARFLEETOP 0x0047dbbe
+void fn_0047dd24_owner::fn_0047dbbe( const char *text, int seconds )
+{
+	std::stringstream stream;
+	int minutes = seconds / 60;
+	seconds = seconds % 60;
+	stream << text << g_00843190 << minutes << g_00844538 << ( seconds < 10 ? "0" : "" ) << seconds;
+	m_db0.fn_004d288f( "BigYesNoMessage" )->fn_004d2573( stream.str() );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f4;
 void fn_004d32c4(const char *);
@@ -410,18 +645,6 @@ void fn_0047dca6()
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f8;
 bool fn_004d31ed( const char *name, int arg, void *p, int width, int height );
-
-// HYPOTHESIS: 0x0047dcb3 and 0x0047dd24 are members of one class: both use the byte at +0xe14.
-class fn_0047dd24_owner
-{
-public:
-	void fn_0047dcb3( const char *text, const std::string &name );
-	void fn_0047dd24();
-
-	char	pad00[0xdb0];
-	fn_004d27fa_owner	m_db0;
-	char	m_e14;
-};
 
 // FUNCTION: STARFLEETOP 0x0047dcb3
 void fn_0047dd24_owner::fn_0047dcb3( const char *text, const std::string &name )

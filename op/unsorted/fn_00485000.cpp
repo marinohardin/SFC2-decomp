@@ -10,6 +10,9 @@
 
 #include "unsorted/tState_SupplyDock.h"
 
+// HYPOTHESIS: declared free, as the symbol table has it; 0x0048575c reads this from ecx.
+void fn_0048575c();
+
 // Defined below.
 template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init();
 
@@ -31,6 +34,15 @@ void tState_SupplyDock::fn_0048565e()
 	for (int i = 0; i < 3; i++)
 		m_10[i] = 0;
 	fn_0048573d();
+}
+
+// FUNCTION: STARFLEETOP 0x0048573d
+void tState_SupplyDock::fn_0048573d()
+{
+	fn_0048575c();
+	for (int i = 0; i < 3; i++)
+		m_10[i] = 0;
+	m_7c = 0;
 }
 
 }

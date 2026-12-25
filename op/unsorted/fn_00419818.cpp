@@ -165,15 +165,15 @@ void tEntityShip::fn_00419aa0(int aKind)
 	field_a40 = aKind;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00419be0_owner
-{
-public:
-	int fn_00419be0();
+#include "unsorted/fn_00419be0_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xa08];
-	int	m_a08;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00419be0
 int fn_00419be0_owner::fn_00419be0()

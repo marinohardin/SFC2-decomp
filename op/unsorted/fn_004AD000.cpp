@@ -6,6 +6,7 @@
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tObject_0096ed60.h"
+#include <float.h>
 
 using namespace tState_Namespace_Tactical;
 
@@ -20,6 +21,42 @@ void fn_004cbdae( const char *spec, int index, const char *name, const tString &
 // HYPOTHESIS: a free function: it never reads ecx.
 void fn_004ad78d();
 long fn_004d33a8( long arg1, long arg2 );
+int fn_0046aa04();
+int fn_0046aa0a();
+
+// HYPOTHESIS: the 0x1c-byte element of the arrays at +0x410 and +0x41c, which 0x004afa4e appends:
+// a screen rectangle, its centre and an entity's ID. The state keeps two of them, at +0x25c and
+// +0x278.
+struct fn_004afa4e_Element
+{
+	fn_004b7f9e_Rect rect;
+	int field_10;
+	int field_14;
+	int field_18;
+
+	// Clears the rectangle only; the state sets the ID apart from it.
+	inline void mClear()
+	{
+		rect.left = 0;
+		rect.top = 0;
+		rect.right = 0;
+		rect.bottom = 0;
+	}
+	inline bool mContains( int x, int y ) const
+	{
+		return rect.left <= x && rect.top <= y && rect.right > x && rect.bottom > y;
+	}
+};
+
+// HYPOTHESIS: shows the text of a closed session and queues command 0x12 to this player.
+// FUNCTION: STARFLEETOP 0x004ad78d
+void fn_004ad78d()
+{
+	tString text;
+	fn_004cbd87( "CloseSession", 0, text );
+	g_0096908c->vfunction7( text.mCharStr(), (long)g_007a12dc );
+	gNetControl.mQueueMsg( 0, 0x12, gNetControl.fn_00431c79(), -1, 0.0 );
+}
 
 // HYPOTHESIS: a member of the tactical state, which alone here has a member at +0x4ac. It keeps
 // the value, hands it to 0x004d33a8 and reports it for the player's ship.
@@ -52,6 +89,59 @@ int *tState_Tactical::fn_004ad89d()
 	if ( rect[0] >= rect[2] || rect[1] >= rect[3] || field_290 < 0 )
 		return 0;
 	return rect;
+}
+
+// Finds what is under the mouse: the point on the map, the ship nearest to it among the entities
+// whose rectangle holds the mouse, and the first element of the array at +0x41c that holds it.
+// FUNCTION: STARFLEETOP 0x004ad8c2
+void tState_Tactical::fn_004ad8c2()
+{
+	int x = fn_0046aa04();
+	int y = fn_0046aa0a();
+	fn_004afa4e_Element &entityHit = *(fn_004afa4e_Element *)field_25c;
+	fn_004afa4e_Element &otherHit = *(fn_004afa4e_Element *)field_278;
+	field_274 = -1;
+	entityHit.mClear();
+	field_290 = -1;
+	otherHit.mClear();
+	field_24c.mSet( 0.0f, 0.0f, 0.0f );
+	field_258 = fn_004bc55a( x, y, (char *)&field_24c );
+	int i;
+	if ( field_258 )
+	{
+		tEntity *player = g_008e1060.mGetPlayersControledEntity();
+		fn_004afa4e_Element *elements = *(fn_004afa4e_Element **)&field_410.m_data[0];
+		int count = *(int *)&field_410.m_data[4];
+		float nearest = FLT_MAX;
+		for ( i = 0; i < count; i++ )
+		{
+			if ( elements[i].mContains( x, y ) )
+			{
+				tEntity *entity = g_008e1060.mFindID( elements[i].field_18 );
+				if ( entity && entity != player && ( entity->fProperties & 2 ) )
+				{
+					tPoint3 d = entity->fCurrPos - field_24c;
+					float distSq = d * d;
+					if ( distSq < nearest )
+					{
+						nearest = distSq;
+						entityHit = elements[i];
+					}
+				}
+			}
+		}
+	}
+	int otherCount = *(int *)&field_41c.m_data[4];
+	fn_004afa4e_Element *others = *(fn_004afa4e_Element **)&field_41c.m_data[0];
+	for ( i = 0; i < otherCount; i++ )
+	{
+		fn_004afa4e_Element &element = others[i];
+		if ( element.mContains( x, y ) )
+		{
+			otherHit = element;
+			break;
+		}
+	}
 }
 
 // HYPOTHESIS: the owner is the tactical state, which holds the functions around it. Event 2 is a

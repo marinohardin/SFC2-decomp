@@ -508,16 +508,16 @@ int tObject_00525081::fn_00525338()
 	return self->m_30;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005253d7_owner
-{
-public:
-	void fn_005253d7(int a1, int a2);
+// The class is in unsorted/fn_005253d7_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005253d7_owner.h"
 
-	char	pad00[0x28];
-	int	m_28;
-	int	m_2c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005253d7
 void fn_005253d7_owner::fn_005253d7(int a1, int a2)

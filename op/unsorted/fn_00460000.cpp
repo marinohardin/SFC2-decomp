@@ -3,15 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the object at 0x0090e00c has a virtual destructor in vtable slot 0;
-// its class is not identified yet.
-class fn_0090e00c_class
-{
-public:
-    virtual ~fn_0090e00c_class();
-};
+// 0x00478792 stores a new tCharacterLogOnCtlrC at 0x0090e00c.
+#include "unsorted/tCharacterLogOnCtlrC.h"
 
-extern fn_0090e00c_class *g_0090e00c;
+
+
+
+
+
+extern tCharacterLogOnCtlrC *g_0090e00c;
 
 // FUNCTION: STARFLEETOP 0x00460175
 void fn_00460175()

@@ -53,6 +53,10 @@ public:
 	void fn_0047d23d( unsigned int step );
 	// HYPOTHESIS: the member the constructor binds to the callback at +0x10.
 	void fn_0047d2ec( tServerManager::tServerInitInfo info );
+	// HYPOTHESIS: a member of this state: it sets +0xe17, +0xd20 and +0xe18 and calls slot 12.
+	void fn_0047d477();
+	// HYPOTHESIS: a member of this state: it calls the one above and starts the selected campaign.
+	void fn_0047d5a6();
 
 	bool field_00c;
 	bool field_00d;
@@ -69,7 +73,8 @@ public:
 	tValueI<tString> field_d44;
 	c_00468677_source *field_d84;
 	std::vector<tCampaignInfo> field_d88;
-	char pad_d98[0xd9c - 0xd98];
+	// HYPOTHESIS: the index of the selected campaign, which 0x0047d5a6 takes from the list.
+	int field_d98;
 	fn_00424ea9_map field_d9c;
 	fn_004d2636_object field_db0;
 	bool field_e14;
@@ -79,7 +84,7 @@ public:
 	int field_e18;
 	bool field_e1c;
 	bool field_e1d;
-	char pad_e1e[0xe24 - 0xe1e];
+	int field_e20;	// HYPOTHESIS: 0x0047d5a6 sets it to 600.
 	bool field_e24;
 	bool field_e25;
 	bool field_e26;

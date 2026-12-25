@@ -23,6 +23,8 @@ public:
 	// HYPOTHESIS: names the slot's control and passes it the float and two values, as
 	// 0x004c38cc calls it for each slot.
 	void fn_004be8ae(const char *pszName, float f, int param_3, int param_4);
+	// HYPOTHESIS: starts a move of the named control by an offset; false when there is none.
+	bool fn_004be86a( const char *name, float time, int dx, int dy );
 	// HYPOTHESIS: updates the slot and says whether it still needs updating, as 0x004c3a36
 	// gathers the answers into m_b1b4.
 	bool fn_004be8f0();

@@ -136,16 +136,16 @@ public:
 	tObject_0048c1b5_wnd *m_p140;
 };
 
-// HYPOTHESIS: a 0x158-byte object the panel creates once; its constructor is 0x0048ba83.
-class tObject_0048ba83
-{
-public:
-	tObject_0048ba83();
-	~tObject_0048ba83();	// 0x0048bbac
-	// HYPOTHESIS: no arguments; called once per interval by 0x0048c418.
-	void fn_0048bc40();
-	char m_pad00[0x158];
-};
+// The class is in unsorted/tObject_0048ba83.h; empty lines keep the line numbers.
+#include "unsorted/tObject_0048ba83.h"
+
+
+
+
+
+
+
+
 
 void fn_004d3331(const char *psz);
 // HYPOTHESIS: cdecl, two strings and a zero, as called by 0x0048c36d.

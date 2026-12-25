@@ -3,12 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define tvectormath_all_members
 #include "Tiger/tvectormath.h"
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tValueI.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tState_Tactical.h"
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -326,6 +328,69 @@ void * __fastcall fn_004afd4d(void *self)
 	memset( &block[28], 0, 0x30 );
 	memset( &block[40], 0, 0x10 );
 	return self;
+}
+
+extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
+extern "C" double fn_007395f4( double );	// HYPOTHESIS: the C library's atan
+
+// HYPOTHESIS: a rectangle's size, never negative, as in unsorted/fn_004B9000.cpp.
+static inline int InlineWidth( const fn_004b7f9e_Rect &rect )
+{
+	int width = rect.right - rect.left;
+	return width >= 0 ? width : 0;
+}
+
+static inline int InlineHeight( const fn_004b7f9e_Rect &rect )
+{
+	int height = rect.bottom - rect.top;
+	return height >= 0 ? height : 0;
+}
+
+// Sets the view volume's distances and rectangle, and the four side planes' normals in the view's
+// own axes.
+// FUNCTION: STARFLEETOP 0x004afdb6
+void fn_0092f478_object::fn_004afdb6( float fov, float nearDistance, float farDistance, const fn_004b7f9e_Rect *rect )
+{
+	double angle = ( 180.0 - fov ) * kPi * ( 1.0 / 360.0 );
+	int height = InlineHeight( *rect );
+	int width = InlineWidth( *rect );
+	double half = tan( angle ) * nearDistance;
+	double angleX = fn_007395f4( half / nearDistance );
+	double angleY = fn_007395f4( (double)height / width * half / nearDistance );
+	field_30 = *rect;
+	field_28 = nearDistance;
+	field_2c = farDistance;
+	double c = fn_00737fa4( angleX );
+	double s = sin( angleX );
+	field_40[2].mSet( 0.0f, -c, -s );
+	field_40[3].mSet( 0.0f, c, -s );
+	c = fn_00737fa4( angleY );
+	s = sin( angleY );
+	field_40[0].mSet( c, 0.0f, -s );
+	field_40[1].mSet( -c, 0.0f, -s );
+}
+
+// Moves the view volume to a point: keeps the point and the view's position, takes the view's
+// plane from the matrix and turns the four side planes into the world's axes.
+// HYPOTHESIS: the second argument is the address of the view's position (a tPoint3), which the
+// caller holds as an int.
+// FUNCTION: STARFLEETOP 0x004afec0
+void fn_0092f478_object::fn_004afec0( tPoint3 *point, int kind, tMatrix *matrix )
+{
+	const tPoint3 &position = *(const tPoint3 *)kind;
+	*(tPoint3 *)&field_10 = *point;
+	*(tPoint3 *)&field_1c = position;
+	float *plane = (float *)this;
+	plane[0] = matrix->mGetItem( 2, 0 );
+	plane[1] = matrix->mGetItem( 2, 1 );
+	plane[2] = matrix->mGetItem( 2, 2 );
+	plane[3] = matrix->mGetItem( 2, 3 );
+	tPoint3 d = *point - position;
+	for ( int i = 0; i < 4; i++ )
+	{
+		matrix->mInverseTransform3x3( field_70[i], field_40[i] );
+		field_a0[i] = d * field_40[i];
+	}
 }
 
 // HYPOTHESIS: a view-volume test of a sphere (centre, radius): a distance check against the

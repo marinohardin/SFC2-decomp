@@ -276,7 +276,7 @@ void tState_CampaignSelector::fn_0045fd54()
 		gObject_0090b730.fn_0060ca42( 5 );
 		// MATCH-ONLY: the original expands the library's operator[], which fn_00460b73_class lacks;
 		// the member is read as the library's vector.
-		g_0090e008 = new tServerManager( reinterpret_cast<std::vector<fn_0045e63a_record> &>( m_ec )[m_18] );
+		g_0090e008 = new tServerManager( &reinterpret_cast<std::vector<fn_0045e63a_record> &>( m_ec )[m_18] );
 		g_0090e008->fn_005d428b();
 		// The casts name 0x004601db and 0x004602b2 by their claims, which are written on views of
 		// this state.

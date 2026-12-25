@@ -6,14 +6,14 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tGenericBitmap.h"
 
-// HYPOTHESIS: tSliderThumb is a tControl, and 0x00687a70, which the symbol table lists as
-// tControl::~tControl (a name it gives two addresses), is its own destructor.
-class tSliderThumb : public tControl
-{
-public:
-	virtual ~tSliderThumb();
-	tSliderThumb *fn_00687a50( unsigned char flags );
-};
+// The class is in unsorted/tSliderThumb.h; empty lines keep the line numbers.
+#include "unsorted/tSliderThumb.h"
+
+
+
+
+
+
 
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x006877d0 ??1tGenericBitmap@@UAE@XZ

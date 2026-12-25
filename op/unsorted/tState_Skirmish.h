@@ -30,6 +30,8 @@ public:
 	explicit fn_0047f7ab_VectorAndWord( const std::allocator<int>& al = std::allocator<int>() )
 		: fAllocator( al ), fItems( 0 ), fCount( 0 ), fFirst( 0 ), fWord( 0 ) {}
 	~fn_0047f7ab_VectorAndWord() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
+	unsigned int mSize() const { return fWord; }
+	bool mEmpty() const { return mSize() == 0; }
 	std::allocator<int>	fAllocator;
 	void **				fItems;
 	int					fCount;
@@ -40,6 +42,9 @@ public:
 class tString;
 class tShipSystemMask;
 class fn_0058b4b8_owner;
+class c_00468677_source;
+class c_00546027;
+class tObject_0042496f;
 
 // HYPOTHESIS: the class of the object at 0x1154; only the methods declared here are known.
 class fn_00482eef_Object
@@ -78,13 +83,22 @@ public:
 	// HYPOTHESIS: handles a control's id; the four after it are called on this object.
 	void fn_004817ef( int id );
 	void fn_00481aef( long race, long kind );
+	void fn_004821a4();	// HYPOTHESIS: a member, as 0x0048224d calls it on this object; it does not use the object.
 	void fn_0048224d();
 	void fn_0048232a();
 	void fn_00482351();
+	// HYPOTHESIS: the first argument is the index of the entry to select; the second only goes on to 0x00481f7b.
+	void fn_00481c8e( int index, int param_2 );
+	void fn_00481e33( c_00468677_source *control );
+	void fn_00481f7b( int index, int param_2 );
 	void fn_00482435();
 	void fn_0048249b( int team );
+	bool fn_004824f6();
+	void fn_00482671();	// HYPOTHESIS: a member, as 0x004824f6 calls it on this object.
 	void fn_00482688();
 	void fn_004826c4();
+	// HYPOTHESIS: finds the stored ship an entity stands for, in the teams at field_0x119c.
+	c_00546027 *fn_00482963( tObject_0042496f *entity );
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
@@ -96,9 +110,9 @@ public:
 	// does not use the object.
 	void fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 );
 
-	// HYPOTHESIS: 0x0c is the first word after tGameState's, not used in the bodies recovered; 0x10 is
-	// the argument the helper at 0x004817ef gives the global manager's slot at +0x98.
-	char			fUnknown_000c[0x4];
+	// HYPOTHESIS: 0x0c is the ship kind 0x00481aef was last given; 0x10 is the argument the helper
+	// at 0x004817ef gives the global manager's slot at +0x98.
+	long			field_0x0c;
 	long			field_0x10;
 	// The ship display, constructed at 0x14 by 0x004cd034; the next member starts at 0x1118.
 	tShipUI			field_0x14;
@@ -120,7 +134,7 @@ public:
 	void *			field_0x1154;
 	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x40 bytes); the rest up to the next member is not recovered.
 	tReconnector	field_0x1158;
-	char			fUnknown_1198[0x4];
+	c_00468677_source *	field_0x1198;	// HYPOTHESIS: the mission list 0x00481c8e fills.
 	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
 	std::vector< tPlayingTeamInfo >	field_0x119c;
 	// HYPOTHESIS: the team whose ships the controls show (0x0048249b).
@@ -136,11 +150,17 @@ public:
 	int				field_0x1214[5];
 	// The object 0x0046b650 initializes (0x58 bytes).
 	fn_0046b6ac_Object	field_0x1228;
-	char			fUnknown_1280[0xc];
+	// HYPOTHESIS: what 0x00481f7b moves the map's area by, across and down.
+	long			field_0x1280;
+	long			field_0x1284;
+	// HYPOTHESIS: the index of the selected entry of the mission list (0x00481f7b).
+	int				field_0x1288;
 	// HYPOTHESIS: 0x00482688 copies the second to the first.
 	long			field_0x128c;
 	long			field_0x1290;
-	char			fUnknown_1294[0x8];
+	// HYPOTHESIS: 0x0048224d gives it to the control 0x10027.
+	long			field_0x1294;
+	char			fUnknown_1298[0x4];
 	unsigned char	field_0x129c;
 	char			fUnknown_129d[0xb];
 	// HYPOTHESIS: the team index 0x004807e7 is given.
