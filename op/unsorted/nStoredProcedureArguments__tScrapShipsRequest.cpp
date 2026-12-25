@@ -11,13 +11,9 @@ nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest()
 {
 }
 
-// HYPOTHESIS: the original takes a second argument (it returns with ret 8) and hands it to
-// tRequestWithResponse's constructor where this passes 0. The symbol table and the caller
-// 0x005a71c4 have the one-argument form, in which fn_00719490 takes that value instead; with
-// the reply address and an int32 passed through, this body is the original's bytes.
 // FUNCTION: STARFLEETOP 0x0055773a
-nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress )
-	: nSwitch::tRequestWithResponse( replyAddress, 0 )
+nStoredProcedureArguments::tScrapShipsRequest::tScrapShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 )
 	, field_18( 0 )
 	, field_1c( 1 )
 {

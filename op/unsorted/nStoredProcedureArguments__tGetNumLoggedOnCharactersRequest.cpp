@@ -1,6 +1,13 @@
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x0055526b
+nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32 param_3 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 )
+{
+	field_18 = param_3;
+}
+
 // FUNCTION: STARFLEETOP 0x005552e1
 nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest()
 {
