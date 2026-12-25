@@ -85,6 +85,8 @@ public:
 	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
 	void fn_0052c64e(int32 aTeam, int32 aRace);
+	// HYPOTHESIS: 0x0045b82f passes a player's field_70 and field_7C and uses no result.
+	void fn_0052c670(int32 param_1, int32 param_2);
 	// HYPOTHESIS: builds a ship-system event and sends it; the symbol table calls 0x0052c6cf
 	// tNetMsg::~tNetMsg (from the message's vtable), but it takes 13 arguments.
 	void fn_0052c6cf(int32 aTeam, int32 aShipID, int32 aAction, int32 aInt0, int32 aInt1,
