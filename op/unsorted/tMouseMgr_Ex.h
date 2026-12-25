@@ -46,6 +46,7 @@ protected:
     void mAsync();
     void mResetMembers();
     unsigned char mSaveMouseImage(const tGLRectI &rect, tGLSurface *surface);    // 0x006a42c0
+    unsigned char mEraseOldSaveNew(const tGLRectI &rect, unsigned char *overlap);    // 0x006a43b0
     unsigned char mCopyImage(const tGLRectI &rect, tGLSurface *dest, tGLSurface *source, unsigned int x, unsigned int y, unsigned char transparent, unsigned int color);    // 0x006a2fe0
 public:
     // HYPOTHESIS: the types of the members only mResetMembers (0x006a30e0) places.
