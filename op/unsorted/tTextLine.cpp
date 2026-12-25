@@ -6,6 +6,8 @@
 #include <stdio.h>
 #include <new>
 #include <vector>
+#include "Common/SmartPtr.h"
+#include "unsorted/tLanguageTag.h"
 #include "Tiger/tstring.h"
 #define THTMLLINE_INLINE_DESTRUCTOR
 #include "unsorted/tHTMLLine.h"
@@ -45,14 +47,16 @@ public:
 	virtual ~tTextLine();
 	virtual void vfunction4( int a );	// 0x0068ef10
 	virtual void vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole );	// 0x0068c260
-	virtual short vfunction6( int a );	// 0x0068c7e0
+	virtual short vfunction6( tPoint point );	// 0x0068c7e0
 	virtual int vfunction7( const tString &a );	// 0x0068c890
 	virtual void vfunction8( int a );	// 0x0068bb10
 	virtual void vfunction9( int a, int b, tString &c );	// 0x0068bfd0
-	virtual void vfunction10( std::vector<tHTMLLine*> *lines, int b );	// 0x0068c4a0
+	virtual void vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width );	// 0x0068c4a0
 	tTextLine *fn_0068bb90( unsigned char flags );
 	void fn_0068bc40( int a, int b );
+	void fn_0068bd70();	// HYPOTHESIS: measures the line again after its segments changed
 	void fn_0068bdb0( tTextSegment *segment, int b );	// HYPOTHESIS: appends the segment
+	tTextLine *fn_0068c0f0( int a );	// HYPOTHESIS: makes an empty line with this one's settings
 
 	char field_04;
 	unsigned short field_06;	// HYPOTHESIS: the height
@@ -160,6 +164,128 @@ void tTextLine::vfunction5( tSurface *surface, tPoint *point, const tRect *area,
 		point->x = x;
 	}
 	point->y = y + field_06;
+}
+
+// MATCH-ONLY: the library's vector assignment, written out to name the copies of capacity
+// (0x0068ed80) and std::copy (0x00687860) that the linker kept by the symbols they are known under.
+// The function below names its pointer vectors' members as the unsigned long vector's for the same
+// reason; in the original they are the pointer vectors' own.
+class fn_0068c4a0_vector : public std::vector<unsigned long>
+{
+public:
+	fn_0068c4a0_vector &operator=( const std::vector<unsigned long> &_X )
+	{
+		if ( this == &_X )
+			;
+		else if ( _X.size() <= size() )
+		{
+			iterator _S = std::copy( _X.begin(), _X.end(), _First );
+			_Destroy( _S, _Last );
+			_Last = _First + _X.size();
+		}
+		else if ( _X.size() <= ( (const std::vector< tSmartPtr<tLanguageTag> > *)this )->capacity() )
+		{
+			const_iterator _S = _X.begin() + size();
+			std::copy( (iterator)_X.begin(), (iterator)_S, _First );
+			_Ucopy( _S, _X.end(), _Last );
+			_Last = _First + _X.size();
+		}
+		else
+		{
+			_Destroy( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_First = allocator.allocate( _X.size(), (void *)0 );
+			_Last = _Ucopy( _X.begin(), _X.end(), _First );
+			_End = _Last;
+		}
+		return *this;
+	}
+};
+
+// Breaks the line at the width: what fits goes to new lines, which are appended to the list before
+// this one. As in the original, `last` is not set when no segment before the width can be broken,
+// and the test against the end of the list then reads what it held before.
+// FUNCTION: STARFLEETOP 0x0068c4a0
+void tTextLine::vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width )
+{
+	while ( (unsigned short)field_24.fn_0068c260_Margins() + field_08 > width )
+	{
+		bool broken = false;
+		unsigned int x = 0;
+		std::vector<tTextSegment *>::iterator it;
+		for ( it = field_10.begin(); it != field_10.end(); ++it )
+		{
+			if ( x + (*it)->field_32 > width )
+				break;
+			x += (*it)->field_32;
+		}
+		std::vector<tTextSegment *>::iterator rest = it;
+		tTextSegment *part = (*it)->vfunction5( width - x, &broken );
+		while ( it != field_10.begin() && !broken )
+		{
+			--it;
+			part = (*it)->vfunction5( -1, &broken );
+		}
+		std::vector<tTextSegment *>::iterator last;
+		if ( broken )
+			last = it;
+		if ( !broken )
+		{
+			int left = width - x;
+			for ( it = rest; it != field_10.end(); ++it )
+			{
+				part =(*it)->vfunction6( left, &broken );
+				if ( broken )
+					break;
+				left = -1;
+			}
+		}
+		if ( last == field_10.end() )
+		{
+			fn_0068bd70();
+			break;
+		}
+		last = it;
+		tTextLine *line = fn_0068c0f0( 0 );
+		for ( it = field_10.begin(); it != last; ++it )
+			line->fn_0068bdb0( *it, 0 );
+		if ( part )
+			line->fn_0068bdb0( part, 0 );
+		{
+			std::vector<unsigned long> others;
+			for ( it = rest; it != field_10.end(); ++it )
+				if ( *it != part )
+					others.push_back( (unsigned long&)*it );
+			(fn_0068c4a0_vector&)field_10 = others;
+			line->fn_0068bd70();
+			( (std::vector<unsigned long> *)lines )->push_back( (unsigned long)(tHTMLLine *)line );
+		}
+		fn_0068bd70();
+	}
+	( (std::vector<unsigned long> *)lines )->push_back( (unsigned long)(tHTMLLine *)this );
+}
+
+// FUNCTION: STARFLEETOP 0x0068c7e0
+short tTextLine::vfunction6( tPoint point )
+{
+	short result = 0;
+	short offset = 0;
+	switch ( field_24.field_00 )
+	{
+		case 1:
+			offset = ( (unsigned short)( field_22 - field_24.fn_0068c260_Margins() ) - field_08 ) / 2;
+			break;
+		case 2:
+			offset = (unsigned short)( field_22 - field_24.fn_0068c260_Margins() ) - field_08;
+			break;
+	}
+	for ( std::vector<tTextSegment *>::iterator it = field_10.begin(); it != field_10.end(); ++it )
+	{
+		result = (*it)->fn_0068c8e0( point, field_20, &offset );
+		if ( result )
+			break;
+	}
+	return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0068c890
