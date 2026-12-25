@@ -418,6 +418,11 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 #include "unsorted/fn_0090bed4_Object.h"
 
 #include "unsorted/fn_00426988_Class.h"
+#include "unsorted/tObject_0042772f.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+
+extern tEntityMgr g_008e1060;
 
 
 
@@ -540,6 +545,21 @@ fn_00426988_Class::~fn_00426988_Class()
 	{
 		delete mdc;
 		mdc = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00426aef
+void fn_00426988_Class::fn_00426aef(int aID, bool aFlag)
+{
+	((tObject_0042772f*)this)->fn_0042772f(aID);
+	g_p0090bed4->fn_00522f7c(aID, 1, -1);
+	tEntityShip* ship = (tEntityShip*)g_008e1060.fn_0042496f(aID);
+	if (ship != 0 && !ship->fn_00419ca5())
+	{
+		fn_00524daa_Class* obj = fn_00426bcc();
+		bool skip = aFlag && !ship->field_a14;
+		if (obj != 0 && !skip)
+			obj->fn_00524dfa(aID);
 	}
 }
 
