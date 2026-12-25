@@ -48,6 +48,20 @@ void fn_0040b659_Object::fn_0040b659()
 
 #include "unsorted/fn_0040b688_cursor.h"
 
+#include <string.h>
+
+void fn_007364c0(char* dst, const char* src);
+
+// FUNCTION: STARFLEETOP 0x0040b688
+fn_0040b688_cursor::fn_0040b688_cursor(char *name)
+{
+    m_next = 0;
+    m_4 = new char[strlen(name) + 1];
+    fn_007364c0(m_4, name);
+    m_8 = 0;
+    m_c = 0;
+}
+
 // The image list at +0xc links through each image's first dword; an image's blocks are
 // those fn_0040b659 frees.
 // FUNCTION: STARFLEETOP 0x0040b6bc
