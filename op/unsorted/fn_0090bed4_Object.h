@@ -29,6 +29,8 @@ public:
 // HYPOTHESIS: updated through 0x00522681.
 class fn_0090bed4_Object {
 public:
+	// HYPOTHESIS: the constructor, 0x005224f3: 0x0045884c calls it on 0x1ba8 new bytes.
+	fn_0090bed4_Object();
 	// HYPOTHESIS: virtual, from the call through slot 0 in 0x00458928; it takes the vftable word.
 	virtual ~fn_0090bed4_Object();
 	void fn_00522681();
@@ -109,6 +111,7 @@ public:
 	unsigned int m_16d8;
 	// HYPOTHESIS: a 100-byte table 0x00523222 fills with 0xff.
 	char m_16dc[100];
+	char m_pad1740[0x1ba8 - 0x1740];
 };
 
 extern fn_0090bed4_Object *g_p0090bed4;
