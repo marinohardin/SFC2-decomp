@@ -28,7 +28,9 @@ struct tD3DViewMgr_Dev;
 
 struct tD3DViewMgr_DevVtbl
 {
-	void *slots[22];
+	void *slots[8];
+	long (__stdcall *EnumTextureFormats)(tD3DViewMgr_Dev *dev, long (__stdcall *callback)(_DDPIXELFORMAT *, void *), void *data);    // +0x20
+	void *slots_24[13];
 	long (__stdcall *SetState)(tD3DViewMgr_Dev *dev, int what, int value);
 	void *slots_5c[5];
 	long (__stdcall *DrawPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned long flags);    // +0x70
@@ -112,7 +114,9 @@ protected:
 	void mInitView3D(const tGLRectI *);    // 0x0069df50
 	void mDoneD3D();    // 0x0069e040
 	long mEnumTexFmtsCallback( const _DDPIXELFORMAT &format );    // 0x006a85f0
+	static long __stdcall _mEnumTexFmtsCallback(_DDPIXELFORMAT *, void *);    // 0x006a8740
 	unsigned char mInitTextures();    // 0x006a8770
+	unsigned char mRestoreTextures();    // 0x006a93a0
 	void mDoneTextures();    // 0x006a87a0
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
 

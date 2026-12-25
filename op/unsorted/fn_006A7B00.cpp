@@ -6,6 +6,19 @@
 #include "unsorted/tGLSurfMgr.h"
 #include "unsorted/tGLSurfMgrSurf.h"
 
+// FUNCTION: STARFLEETOP 0x006a7b00
+int tGLSurfMgr::mRelease()
+{
+	if ( --field_0008 < 0 )
+		field_0008 = 0;
+	else if ( field_0008 == 0 )
+	{
+		mTrueRelease();
+		return 0;
+	}
+	return field_0008;
+}
+
 // The base makes surfaces in system memory only.
 // FUNCTION: STARFLEETOP 0x006a7b20
 tGLSurface *tGLSurfMgr::mCreateSurface( const tGLPixFmt &format, unsigned int width, unsigned int height, unsigned char videoMemory )

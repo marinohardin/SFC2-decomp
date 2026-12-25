@@ -13,6 +13,18 @@ extern twDLLMgrBase gDLLMgr;
 // texBmp.h it moves the code of mReadPCX (0x006a5f50).
 void _dmpFree( void *ptr );
 
+int tView3D_GetVersion();    // 0x006b5fe0
+
+// The SDK library's symbol of 0x006a66d0.
+unsigned char EnumCallback( twDLLMgrBase::tDLLInfo *info, void *data );
+
+// The caller's callback, which EnumCallback calls.
+extern unsigned char (*g_00c7c1e4)( tView3DInfo *, void * );
+// The names of the DLL's version, information and creation functions.
+extern const char *g_00884b30;
+extern const char *g_00884b34;
+extern const char *g_00884b38;
+
 // The last unlock releases the pixel and palette buffers that mLock filled.
 // FUNCTION: STARFLEETOP 0x006a6500
 unsigned char tTexBmp::mUnlock( void )
@@ -60,6 +72,22 @@ void twView3DMgrDLL::mActivate( void )
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006a6690
+unsigned char twView3DMgrDLL::mEnumerate( unsigned char (*param_1)( tView3DInfo *, void * ), void *param_2 )
+{
+	g_00c7c1e4 = param_1;
+	return gDLLMgr.mEnumerate( g_00884b34, EnumCallback, param_2, g_00884b30, tView3D_GetVersion() );
+}
+
+// FUNCTION: STARFLEETOP 0x006a6710
+tView3D *twView3DMgrDLL::mCreateView3D( tView3DInfo *pInfo )
+{
+	tView3D *view = (tView3D *)gDLLMgr.mCreateInterface( g_00884b38, pInfo->field_0104 );
+	if( view != 0 )
+		pInfo->field_0108 = view;
+	return view;
 }
 
 // FUNCTION: STARFLEETOP 0x006a6740

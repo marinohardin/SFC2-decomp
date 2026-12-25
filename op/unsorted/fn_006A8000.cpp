@@ -34,6 +34,14 @@ long tD3DViewMgr::mEnumTexFmtsCallback( const _DDPIXELFORMAT &format )
 	return DDENUMRET_OK;
 }
 
+// FUNCTION: STARFLEETOP 0x006a8770
+unsigned char tD3DViewMgr::mInitTextures()
+{
+	mDoneTextures();
+	bool ok = field_7f64->vtbl->EnumTextureFormats( field_7f64, _mEnumTexFmtsCallback, this ) == 0;
+	return ok;
+}
+
 // FUNCTION: STARFLEETOP 0x006a87a0
 void tD3DViewMgr::mDoneTextures()
 {
