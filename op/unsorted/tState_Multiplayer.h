@@ -21,7 +21,11 @@ public:
 	// body at 0x0047296f
 	~fn_0047296f_entry();
 
-	char m00[0x5c];
+	// HYPOTHESIS: the two strings the destructor destroys, as C_004729a6_ship's.
+	char m00[8];
+	tString m08;
+	tString m30;
+	char m58[4];
 };
 
 namespace tState_Namespace_Multiplayer

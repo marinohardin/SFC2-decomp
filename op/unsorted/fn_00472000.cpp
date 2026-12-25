@@ -8,6 +8,8 @@
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/fn_00424d28_class.h"
 #include "Tiger/tgStrMgr.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kSetPlayerFleetInfo.h"
 
 // HYPOTHESIS: six control numbers, one for each of a player's ships.
 extern long g_00848530[6];
@@ -23,6 +25,7 @@ void fn_004d3331( const char *name );
 // HYPOTHESIS: the table handed to fn_004d31ed with the vessel library's name; its type is not known.
 extern char g_00848100[];
 char *__stdcall fn_00473194( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
+int __stdcall FUN_00473141( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
 
 // HYPOTHESIS: slot 1 of a tValueI<tString> takes a string (0x00472deb passes a copy of one).
 class fn_00472deb_value
@@ -31,6 +34,28 @@ public:
 	virtual void vfunction1();
 	virtual void vfunction2( const tString &value );	// slot 1
 };
+
+namespace tState_Namespace_Multiplayer
+{
+
+// HYPOTHESIS: the ten bytes copied from the session record; their members are not known.
+struct fn_00472136_block
+{
+	char m[10];
+};
+
+// FUNCTION: STARFLEETOP 0x00472136
+void tState_Multiplayer::fn_00472136()
+{
+	char *session = gNetControl.fn_00432cea();
+	if (session)
+	{
+		*(fn_00472136_block *)field_14 = *(fn_00472136_block *)(session + 0xe0);
+		fn_00472356();
+	}
+}
+
+}	// namespace tState_Namespace_Multiplayer
 
 // FUNCTION: STARFLEETOP 0x00472518
 C_00472518::C_00472518()
@@ -51,6 +76,11 @@ C_004729a6::C_004729a6()
 // FUNCTION: STARFLEETOP 0x0047292b
 C_004729a6_ship::C_004729a6_ship()
     : m_00(false), m_04(-1), m_08(""), m_30("")
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0047296f
+fn_0047296f_entry::~fn_0047296f_entry()
 {
 }
 
@@ -111,6 +141,37 @@ int tState_Multiplayer::fn_00472a94( int param_1 )
         }
     }
     return total;
+}
+
+// MATCH-ONLY: 0x00473141 ignores the object 0x00472b2b loads into ecx for it, as 0x00473194 does.
+typedef int ( tState_Multiplayer::*fn_00472b2b_method )( tState_Multiplayer * );
+inline fn_00472b2b_method fn_00472b2b_member( int ( __stdcall *function )( tState_Multiplayer * ) )
+{
+    union
+    {
+        int ( __stdcall *function )( tState_Multiplayer * );
+        fn_00472b2b_method member;
+    } cast;
+    cast.function = function;
+    return cast.member;
+}
+
+// HYPOTHESIS: sends a player's fleet cost to the others.
+// FUNCTION: STARFLEETOP 0x00472b2b
+void tState_Multiplayer::fn_00472b2b( int param_1 )
+{
+    int total = fn_00472a94(param_1);
+    if (*(int *)&field_1f78[0xc] && param_1 == *(int *)&field_1f78[0xc]) {
+        char *entry = 0;
+        fn_00472e88(&entry, param_1);
+        if (entry)
+            *(int *)(entry + 0x34) = total;
+    }
+    tNetMsg_kSetPlayerFleetInfo msg;
+    msg.field_0x4 = ((int *)&field_14[0xc])[param_1];
+    msg.field_0x8 = (this->*fn_00472b2b_member(FUN_00473141))((tState_Multiplayer *)param_1);
+    msg.field_0xc = total;
+    gNetControl.mQueueMsg(&msg, 0x2e, -1, -1.0);
 }
 
 // FUNCTION: STARFLEETOP 0x00472ba9
