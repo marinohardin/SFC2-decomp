@@ -95,7 +95,7 @@ namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle : public tAsyncDa
 		virtual void vfunction7( std::vector<tServCharacter>* characters );
 		virtual void vfunction8( std::vector<tServCharacter>* characters, int lock );
 		virtual void vfunction9( std::vector<nDatabase::tID> ids, std::vector<tShip>* ships, int lock );
-		virtual void vfunction10();
+		virtual void vfunction10( nDatabase::tID id, float param_2, fn_005717f7_vector* param_3, fn_00556ab0_Member* ships );
 		virtual void vfunction11( std::vector<nDatabase::tID> ids, std::vector<tAuctionItem>* items, int lock );
 		virtual void vfunction12( std::vector<tAuctionItem>* items );
 		virtual void vfunction13( tHexPoint point, std::vector<tMetaMapHex>* hexes, int lock );

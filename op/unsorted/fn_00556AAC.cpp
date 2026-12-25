@@ -8,15 +8,15 @@
 #include <algorithm>
 #include "Common/Database/DatabaseID.h"
 
-// HYPOTHESIS: the owner is unknown; only the float at +0x28 is read.
-class fn_00556aac_owner
-{
-public:
-	float fn_00556aac();
+#include "unsorted/fn_00556aac_owner.h"
+// The class is in the header included above; empty lines keep the line numbers.
 
-	char	pad00[0x28];
-	float	m_28;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00556aac
 float fn_00556aac_owner::fn_00556aac()
