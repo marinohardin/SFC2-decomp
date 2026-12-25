@@ -1,6 +1,6 @@
 // Unit:      unsorted/fn_00427382.cpp
 // Functions: 0x00427382 to 0x00427fb2, 37 in op/UNITS.tsv
-
+#define TSHIP_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: see unsorted/tShip.h
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/tEntity.h"

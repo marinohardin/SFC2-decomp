@@ -126,6 +126,11 @@ public:
 	tShip( tSpecEntry* spec, int32s turnCreated, const std::string& name );
 	// No destructor is declared: the one at 0x0042801a, which 0x0056e095 calls, stores no
 	// vftable, so it is the compiler's own.
+	// MATCH-ONLY: declared all the same where TSHIP_IMPLICIT_DESTRUCTOR is not defined, so that only
+	// the unit that claims it, unsorted/fn_00427382.cpp, emits a copy.
+#if !defined( TSHIP_IMPLICIT_DESTRUCTOR )
+	virtual ~tShip();
+#endif
 	// 0x0045d230: copies the base and every member, the parts through their own assignments.
 	tShip& operator=( const tShip& source );
 
