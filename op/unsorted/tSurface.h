@@ -21,6 +21,9 @@ public:
 	// HYPOTHESIS: 0x006757f0 draws a line between two points in a colour, of a width, clipped
 	// to a rectangle when one is given.
 	bool fn_006757f0( int color, int x1, int y1, int x2, int y2, int a, const tRect *clip );
+	// HYPOTHESIS: 0x006927e0 draws a text at a position, clipped to the area: 0x004c788f loads
+	// the surface into ecx for it, and the callee pops its six arguments.
+	void fn_006927e0( int x, int y, int a, int b, int text, const tRect *area );
 
 	void *field_60;
 	tRect field_64;
