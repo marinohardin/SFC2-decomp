@@ -15,7 +15,7 @@
 inline tBoundAsset::tBoundAsset() { field_5E = 0; field_5C = 0; }	// MATCH-ONLY: the original expands this constructor in the factory
 #include "unsorted/tCastMgr.h"
 // The classes are in unsorted/tCastMgr.h; empty lines keep the line numbers.
-
+inline tBoundAsset::~tBoundAsset() {}	// MATCH-ONLY: tGenericRectAsset's implicit destructor (0x0067c130) expands it
 
 
 
