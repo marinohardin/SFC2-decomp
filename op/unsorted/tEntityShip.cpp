@@ -1,5 +1,5 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+// MATCH-ONLY: slot 73 with three arguments, see unsorted/tObject_0092deb4.h
+#define tEntityShip_cpp
 // Unit:      unsorted/tEntityShip.cpp
 // Functions: 0x00414b8f to 0x00416e4f, 62 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
@@ -44,9 +44,9 @@ extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
 extern tCRandomSequence g_0090be68;
 
-// HYPOTHESIS: slot 73 of the object at 0x0092deb4 takes three arguments here; tObject_0092deb4.h
-// declares it with two (HEADER REQUEST).
-typedef void (tObject_0092deb4::*tSlot73)(int a, int b, int c);
+
+
+
 
 bool __stdcall fn_004274b8(tID aID, int aValue);
 
@@ -1070,7 +1070,7 @@ void tEntityShip::vfunction26(short a1, int a2, int a3, int a4, int a5)
 			cloak->fn_00438390();
 	}
 
-	int hit =field_ad4->vfunction144(a1, a2, a3, kind, a5);
+	int hit = field_ad4->vfunction144(a1, a2, a3, kind, a5);
 	if (kind == 6 || kind == 7)
 	{
 		if (field_ad4->vfunction16())
@@ -1080,18 +1080,22 @@ void tEntityShip::vfunction26(short a1, int a2, int a3, int a4, int a5)
 
 	gObject_0090be60->fn_004276bf(fTeam, field_ad4->vfunction154(), 2);
 	gObject_0090be60->fn_004276bf(fTeam, field_ad4->vfunction155(), 1);
+	// MATCH-ONLY: the original pushes the whole dword of a1; 0x00426886 is claimed with an unsigned int.
 	if (hit && field_1bc)
-		field_1bc->fn_00426886(a1);
+		((fn_00426141_Class *)field_1bc)->fn_00426886(*(unsigned int *)&a1);
 
 	if (field_ad4->vfunction16())
 	{
 		vfunction69(0);
 		if (gObject_0092deb4->vfunction7() != 0 && gObject_0092deb4->vfunction7() != 1)
 			return;
-		if (!fn_004274b8(a5, gObject_008e1060.fn_00525081()))
+		// MATCH-ONLY: 0x004274b8 is claimed as a free function; the original calls it as a member of
+		// the object at 0x0090be60.
+		union { bool (__stdcall *function)(tID, int); bool (tObject_0090be60::*member)(tID, int); } sameTeam;
+		sameTeam.function = fn_004274b8;
+		if (!(gObject_0090be60->*sameTeam.member)(a5, ((tObject_00525081 *)&g_008e1060)->fn_00525081()))
 			return;
-		tSlot73 slot73 = (tSlot73)&tObject_0092deb4::vfunction73;
-		(gObject_0092deb4->*slot73)(0, gObject_0096ed60.fn_0052ca48(field_87d), 1);
+		gObject_0092deb4->vfunction73(0, gObject_0096ed60.fn_0052ca48(field_87d), 1);
 		return;
 	}
 

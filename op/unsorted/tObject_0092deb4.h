@@ -114,7 +114,13 @@ public:
 	virtual void vfunction70();
 	virtual void vfunction71();
 	virtual void vfunction72();
+	// HYPOTHESIS: takes three arguments: 0x00416a0e pushes a 1 before the two, and 0x0052ca48, called
+	// in between, takes one. tEntityMgr's 0x00423831 is written with two and waits for that unit.
+#ifdef tEntityShip_cpp
+	virtual void vfunction73(int aKind, int aValue, int a3);
+#else
 	virtual void vfunction73(int aKind, int aValue);
+#endif
 	virtual int vfunction74(int a, int b);	// HYPOTHESIS: a count; tState_Medals adds it up over several b for one a (0 to 3).
 	virtual void vfunction75();
 	virtual void vfunction76();
