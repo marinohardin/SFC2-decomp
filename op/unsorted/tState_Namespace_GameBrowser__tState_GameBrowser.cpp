@@ -55,6 +55,28 @@ public:
 extern char g_0096ecf8[];
 char* __fastcall fn_0052975b(char* data);
 
+#include <string.h>
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/fn_00432f3b_owner.h"
+long __fastcall fn_005e8efa( void* self );
+const char *fn_0060e0cf( short aIndex );
+void fn_0060de93( char *aRecord );
+void *fn_0060df6e();
+// HYPOTHESIS: the names of the states 0x00465916 and 0x00465a67 go on to.
+extern const char *g_00844c38;
+extern const char *g_00844c30;
+
+// HYPOTHESIS: a node of the list fn_00432cce returns: the next node, a session's name and two
+// numbers of its record.
+struct fn_00465a67_node
+{
+	fn_00465a67_node	*next;
+	char				name[0xdc - 0x4];
+	short				field_0xdc;
+	short				field_0xde;
+};
+
 // HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
 // functions and the control name it fills suggest the browser's game details. Only the two
 // members 0x004661d4 reads are declared.
@@ -90,7 +112,8 @@ public:
 	// HYPOTHESIS: 0x004656cd calls it on this object; the return type is not known.
 	void fn_00465bf5();
 	void fn_004661f0();
-	// HYPOTHESIS: 0x004661f0 calls it on this object; the return type is not known.
+	void fn_00465916();
+	// HYPOTHESIS: 0x004661f0 passes 0; the argument is the first node of the session list, as an int.
 	void fn_00465a67( int param_1 );
 	// No destructor is declared: 0x00466247 stores no vtable, so it is the implicit one.
 	tState_GameBrowser();
@@ -106,7 +129,8 @@ public:
 	tString				field_0x50;
 	bool				field_0x78;
 	tString				field_0x7c;
-	char				fUnknown_00a4[0xac - 0xa4];
+	int					field_0xa4;
+	int					field_0xa8;
 	int					field_0xac;
 	bool				field_0xb0;
 	bool				field_0xb1;
@@ -322,6 +346,101 @@ void tState_GameBrowser::vfunction15(c_0046aa10_message *msg)
 	case 0x103:
 		msg->id = 0x102;
 		break;
+	}
+}
+
+// HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).
+// It joins the selected game. The byte cleared at +0x14 of the entity manager is fHost, as in
+// 0x00474222, the same step of tState_IPandIPX.
+// FUNCTION: STARFLEETOP 0x00465916
+void tState_GameBrowser::fn_00465916()
+{
+	static tObject_0040ce21 marker("I'm not the host!!");
+
+	tString name( field_0x7c );
+	if (name.mStrLen() <= 0)
+	{
+		((fn_004661d4_Object *)this)->fn_00466177( "SessionError", 2 );
+		return;
+	}
+	tString password = field_0x10;
+	((fn_00432f3b_owner &)gNetControl).fn_00432f3b( name.mCharStr( 0 ), password.mCharStr( 0 ) );
+	int result = gNetControl.fn_00431c7f();
+	if (result == 1)
+	{
+		gNetControl.fn_00431bf8();
+		((fn_004661d4_Object *)this)->fn_00466177( "JoinStatus", 1 );
+		return;
+	}
+	if (result == 2)
+	{
+		gNetControl.fn_00431bf8();
+		((fn_004661d4_Object *)this)->fn_00466177( "JoinStatus", 9 );
+		return;
+	}
+	int player = gNetControl.fn_00431c79();
+	// MATCH-ONLY: the pointer keeps the manager's address in a register for the two calls.
+	tEntityMgr *manager = (tEntityMgr *)&gObject_008e1060;
+	manager->mSetPlayerNumber( player );
+	gObject_008e1060.fField00[0x14] = 0;
+	int id = fn_005e8efa( manager );
+	gObject_0092deb4->vfunction10( id, 0, 0 );
+	fn_00469e0c( g_00844c38 );
+}
+
+// It keeps two numbers of the selected game from its session's record, then reads its settings.
+// FUNCTION: STARFLEETOP 0x00465a67
+void tState_GameBrowser::fn_00465a67( int param_1 )
+{
+	field_0xa4 = 0;
+	field_0xa8 = 0;
+	tString text( field_0x7c );
+	if (text.mStrLen() > 0)
+	{
+		char *name = text.mCharStr( 0 );
+		if (name)
+		{
+			if (!param_1)
+			{
+				bool ready;
+				param_1 = gNetControl.fn_00432cce( &ready, 0 );
+				if (!ready)
+				{
+					gNetControl.fn_00433c46();
+					fn_00469e0c( g_00844c30 );
+					return;
+				}
+			}
+			for (fn_00465a67_node *node = (fn_00465a67_node *)param_1; node; node = node->next)
+			{
+				if (strcmp( node->name, name ) == 0)
+				{
+					field_0xa4 = node->field_0xdc;
+					field_0xa8 = node->field_0xde;
+				}
+			}
+			fn_00465b48( name );
+		}
+	}
+}
+
+// It copies the named session's settings and, once per selection, loads the session's script.
+// FUNCTION: STARFLEETOP 0x00465b48
+void tState_GameBrowser::fn_00465b48( char *name )
+{
+	bool found = gNetControl.fn_00433ca0( &field_0x140, name );
+	if (field_0x138 && found && field_0x140.m_0)
+	{
+		field_0x0d8.fn_0046b731();
+		const char *script = fn_0060e0cf( field_0x140.m_0 );
+		if (script)
+		{
+			tString text( script );
+			fn_0060de93( (char *)&text );
+			if (fn_0060df6e())
+				field_0xb1 = field_0x140.m_8 == (char)gObject_0090b730.fn_0060ca7d();
+		}
+		field_0x138 = false;
 	}
 }
 
