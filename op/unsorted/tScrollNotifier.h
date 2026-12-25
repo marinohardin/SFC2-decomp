@@ -4,6 +4,9 @@
 #define tScrollNotifier_h 1
 
 #include "unsorted/tValueBase.h"
+#include "unsorted/tVisObject.h"	// tPoint
+
+class tScrollBox;
 
 // HYPOTHESIS: a tNotifier; only the members the functions written so far need.
 class tScrollNotifier : public tNotifier
@@ -20,7 +23,12 @@ public:
 	// HYPOTHESIS: a position that tScrollBox (0x00688a40) adds to a child's.
 	short m18;
 	short m1a;
-	char m1c[0x2c - 0x1c];
+	char m1c[0x20 - 0x1c];
+	// HYPOTHESIS: the width and height of the box's rectangle, and the box; tScrollBox
+	// (0x00688730) sets all three.
+	tPoint m20;
+	char m24[0x28 - 0x24];
+	tScrollBox *m28;
 };
 
 #endif	// tScrollNotifier_h

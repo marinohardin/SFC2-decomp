@@ -20,7 +20,10 @@ public:
 	virtual tObjBase *vfunction5( tObjBase *child );	// 0x00688a40
 	virtual tObjBase *vfunction6( tObjBase *child, char flag );	// 0x00688b30
 	virtual void vfunction8( const tRect *area );	// 0x00688880
+	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x006889b0
+	virtual void vfunction32( const tRect *area );	// 0x00688900
 	virtual tRect vfunction34( tRect r );	// 0x00688b60
+	virtual void vfunction37( tAsset *asset );	// 0x00688730
 	// HYPOTHESIS: true for the names "scrollx" and "scrolly"; it sits where the vftable's slot 25
 	// does, but tObjBase declares that slot without the argument.
 	int fn_00688bb0( const tString &name );

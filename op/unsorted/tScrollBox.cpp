@@ -4,7 +4,54 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include "Tiger/tsay.h"
 #include "unsorted/tScrollBox.h"
+#include "unsorted/tAsset.h"
+#include "unsorted/tUIStage.h"
+
+extern tMainStage *g_00c690d0;
+extern tSay g_00c693a0;
+extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message, ... );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
+int fn_00675ec0( const tString &name );	// defined in unsorted/tCastMgr.cpp
+
+// The asset names the object to put in the box, or gives its id.
+// FUNCTION: STARFLEETOP 0x00688730
+void tScrollBox::vfunction37( tAsset *asset )
+{
+	tScrollBoxAsset *box = dynamic_cast< tScrollBoxAsset * >( asset );
+	tControl::vfunction37( asset );
+	if ( box )
+	{
+		field_34.mSet( 0, 0, box->field_B0, box->field_B2 );
+		field_10C.m28 = this;
+		field_138.m28 = this;
+		field_164.m28 = this;
+		int height = field_34.mHeight();
+		int width = field_34.mWidth();
+		field_10C.m20.x = (short)width;
+		field_10C.m20.y = (short)height;
+		int id = 0;
+		if ( box->field_BC.mStrLen() )
+		{
+			id = fn_00675ec0( box->field_BC );
+			if ( id == 0 && !g_00c69414 )
+			{
+				( (fn_006c9980_Message)LogThreadEvent )( "scrollbox %d does not recognize '%s'\n", field_48, box->field_BC.mCharStr() );
+				g_00c693a0.mSay( "scrollbox %d does not recognize '%s'\n", field_48, box->field_BC.mCharStr() );
+			}
+		}
+		else if ( box->field_B8 )
+			id = fn_0067cc50( box->field_B8 );
+		if ( id )
+		{
+			tVisObject *object = g_00c690d0 ? g_00c690d0->fn_00674840( id, (tVisGroup *)(tVisObject *)this, 0, 0, -1 ) : 0;
+			// HYPOTHESIS: the object answers slot 39, which tVisGroup and tControl declare.
+			if ( object )
+				( (tVisGroup *)object )->vfunction40();
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00688880
 void tScrollBox::vfunction8( const tRect *area )
@@ -19,6 +66,42 @@ void tScrollBox::vfunction8( const tRect *area )
 	if ( rect.bottom > area->bottom )
 		rect.bottom = area->bottom;
 	tObjBase::vfunction8( &rect );
+}
+
+// FUNCTION: STARFLEETOP 0x00688900
+void tScrollBox::vfunction32( const tRect *area )
+{
+	tRect rect = *area;
+	rect.mClip( &field_34 );
+	if ( !rect.mIsEmpty() )
+		tObjBase::vfunction32( &rect );
+}
+
+// A mouse event outside the box goes on with a position outside the content, so that no child
+// takes it.
+// FUNCTION: STARFLEETOP 0x006889b0
+bool tScrollBox::vfunction31( c_tListBox_Base_Event *event )
+{
+	if ( !vfunction14() && ( field_40 & 1 ) )
+	{
+		if ( event->field_00 >= 1 && event->field_00 <= 7 )
+		{
+			int x = event->field_04;
+			int y = event->field_08;
+			const tRect *rect = &field_34;
+			if ( rect->left <= (short)x && rect->top <= (short)y
+				&& rect->right > (short)x && rect->bottom > (short)y )
+				return tControl::vfunction31( event );
+			event->field_04 = field_10C.m18 + field_34.left - 10;
+			event->field_08 = field_10C.m1a + field_34.top - 10;
+			tControl::vfunction31( event );
+			event->field_04 = x;
+			event->field_08 = y;
+		}
+		else
+			return tControl::vfunction31( event );
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00688a40
