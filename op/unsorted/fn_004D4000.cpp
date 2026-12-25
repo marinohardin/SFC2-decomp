@@ -19,6 +19,7 @@ public:
 	tVisObject* fn_00685ac0( long id );
 };
 
+#include "unsorted/fn_00685a90_owner.h"
 #include "unsorted/fn_004d4d08_tree.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include "unsorted/tVisGroupAsset.h"
@@ -288,6 +289,32 @@ void tUIStage::fn_004d46e3( long arg1 )
 	tObjBase* object = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)id ) : 0;
 	if ( object )
 		object->field_0C->fn_0067d870( (tVisObject*)object, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x004d4728
+fn_004d3ef7_object* tUIStage::fn_004d4728( long arg1, long arg2 )
+{
+	tVisObject* object = 0;
+	tVisObject* id = fn_004d4687( arg1 );
+	tObjBase* group = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)id ) : 0;
+	if ( group )
+	{
+		if ( !arg2 )
+			return (fn_004d3ef7_object*)group;
+		object = ( (fn_00685a90_owner*)group )->fn_00685a90( tString( (const char*)arg2 ) );
+		if ( !object )
+		{
+			char name[ 200 ];
+			fn_004d4bbe( arg2, name );
+			object = ( (fn_00685a90_owner*)group )->fn_00685a90( tString( name ) );
+			if ( !object )
+			{
+				fn_004d4aac( (const char*)arg2, name );
+				object = ( (fn_00685a90_owner*)group )->fn_00685a90( tString( name ) );
+			}
+		}
+	}
+	return (fn_004d3ef7_object*)object;
 }
 
 // FUNCTION: STARFLEETOP 0x004d482a

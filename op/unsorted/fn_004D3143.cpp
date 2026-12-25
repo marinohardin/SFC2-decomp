@@ -810,11 +810,11 @@ public:
 	tVarImageBtn* fn_004bf152( long arg1 );
 };
 
-class fn_00685a90_owner
-{
-public:
-	tVisObject* fn_00685a90( const tString& arg1 );
-};
+#include "unsorted/fn_00685a90_owner.h"
+// The class is in that header; empty lines keep the line numbers.
+
+
+
 
 extern fn_00674750_owner* g_00c690d0;
 extern fn_004bec6b_owner* g_0092df08;
