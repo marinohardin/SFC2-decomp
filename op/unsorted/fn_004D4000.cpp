@@ -497,6 +497,68 @@ void tUIStage::fn_004d4aac( const char* name, char* buffer )
 	fn_007364c0( buffer, text.mCharStr( 0 ) );
 }
 
+// Writes the name with the other prefix of the player's race before it.
+// FUNCTION: STARFLEETOP 0x004d4bbe
+void tUIStage::fn_004d4bbe( long arg1, char* buffer )
+{
+	int race = gObject_0092deb4->vfunction39();
+	tString text;
+	switch ( race )
+	{
+	case 0:
+		text = "FF_";
+		break;
+	case 1:
+		text = "KK_";
+		break;
+	case 2:
+		text = "RR_";
+		break;
+	case 3:
+		text = "LL_";
+		break;
+	case 4:
+		text = "HH_";
+		break;
+	case 5:
+		text = "GG_";
+		break;
+	case 6:
+		text = "II_";
+		break;
+	case 7:
+		text = "ZZ_";
+		break;
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+	case 12:
+	case 13:
+	case 14:
+	case 15:
+		text = "PP_";
+		break;
+	case 16:
+		text = "OO_";
+		break;
+	case 18:
+		text = "TT_";
+		break;
+	case 19:
+		text = "DD_";
+		break;
+	case 20:
+		text = "WW_";
+		break;
+	case 21:
+		text = "JJ_";
+		break;
+	}
+	text += (const char*)arg1;
+	fn_007364c0( buffer, text.mCharStr( 0 ) );
+}
+
 // FUNCTION: STARFLEETOP 0x004d4cd0
 void fn_004d4d08_tree::fn_004d4cd0()
 {
