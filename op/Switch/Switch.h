@@ -26,6 +26,16 @@ namespace nSwitch
 		// MATCH-ONLY: the compiler's deleting destructor (0x00713850), written out as a member.
 		void* scalar_deleting_destructor(unsigned char flags);
 
+		// HYPOTHESIS: hands a received message to the handler for its type (0 to 5); the types of
+		// the two parameters are not recovered. The handlers are named by address.
+		void fn_00714b90( int32 type, void* message );
+		void fn_007141c0( void* message );
+		void fn_00714380( void* message );
+		void fn_00714570( void* message );
+		void fn_007147f0( void* message );
+		void fn_00714900( void* message );
+		void fn_00714ac0( void* message );
+
 		static tSwitch* fn_00713b20();
 		// HYPOTHESIS: takes the handler out of the switch; ~tDataHandler passes itself.
 		void fn_00713fb0( tDataHandler* handler );

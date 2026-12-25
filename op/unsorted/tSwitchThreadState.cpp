@@ -7,11 +7,12 @@
 
 #include "unsorted/tSwitchThreadState.h"
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00713590
+tSwitchThreadState::tSwitchThreadState()
+	: tThreadState( kUseThreadObject )
+	, fSetup( false )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x007135b0
 void* tSwitchThreadState::scalar_deleting_destructor(unsigned char flags)

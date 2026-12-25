@@ -4,10 +4,42 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Common/SmartPtr.h"
+#include "Switch/Switch.h"
 
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+namespace nSwitch
+{
+
+// FUNCTION: STARFLEETOP 0x00714b90
+void tSwitch::fn_00714b90( int32 type, void* message )
+{
+	switch( type )
+	{
+	case 0:
+		fn_007141c0( message );
+		break;
+	case 1:
+		fn_00714380( message );
+		break;
+	case 2:
+		fn_00714570( message );
+		break;
+	case 3:
+		fn_007147f0( message );
+		break;
+	case 4:
+		fn_00714900( message );
+		break;
+	case 5:
+		fn_00714ac0( message );
+		break;
+	}
+}
+
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00714c60 is not defined in a unit yet.
 void fn_00714c60();

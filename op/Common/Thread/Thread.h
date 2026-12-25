@@ -152,6 +152,7 @@ public:
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 	void ClearStackInfo();
+	void BuildCallStack();
 
 protected:
 // Types
