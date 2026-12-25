@@ -72,6 +72,8 @@ struct fn_0055a62f_tree
 	iterator fn_0055a6d4(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055a62f(const nDatabase::tID &_V);
 	tStoresState::tItemRates &fn_0055a54c(const nDatabase::tID &_Kv);
+	// HYPOTHESIS: the tree's clear.
+	void fn_0055a5c9();
 };
 
 // fn_0055a5dd_Pair is in unsorted/fn_0055a5dd_Pair.h; empty lines keep the line numbers.
@@ -138,6 +140,28 @@ nDataStore::tInput& fn_0055a236( nDataStore::tInput& input, void* object )
 		 ((fn_0048605e_tree::iterator*)&i)->_Inc() )
 	{
 		output << (*i).first << (*i).second;
+	}
+
+	return input;
+}
+
+// HYPOTHESIS: reads a map of tItemRates by tID (its size, then each pair) into the stand-in tree.
+// FUNCTION: STARFLEETOP 0x0055a297
+nDataStore::tInput& fn_0055a297( nDataStore::tInput& input, void* object )
+{
+	fn_0055a62f_tree& value = *(fn_0055a62f_tree*)object;
+
+	value.fn_0055a5c9();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		nDatabase::tID key;
+		tStoresState::tItemRates data;
+		input >> key >> data;
+		value.fn_0055a54c( key ) = data;
 	}
 
 	return input;

@@ -6,6 +6,12 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 
+namespace nDataStore
+{
+// Defined in unsorted/fn_00544000.cpp (0x00544970).
+template<> tInput& operator>>( tInput& input, std::vector< std::string >& value );
+}
+
 // FUNCTION: STARFLEETOP 0x005d37d2
 tIdiom::tIdiom()
 	: nDataStore::tStreamable( 0 )

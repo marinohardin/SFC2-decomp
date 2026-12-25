@@ -9,6 +9,8 @@
 #include "Common/DataStore/DataStorePre.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+class fn_005d8703_ptr;
+
 namespace nSwitch
 {
 
@@ -36,6 +38,9 @@ namespace nSwitch
 		// passes NULL for the object.
 		void fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object );
 		void fn_00714020( tAddress* destination, int flags, const nDataStore::tStreamable* object );
+		// HYPOTHESIS: takes an address's switch ID and returns the reference-counted object whose
+		// text 0x0059a17e waits for.
+		fn_005d8703_ptr fn_00714190( int32u switchID );
 	};
 
 };

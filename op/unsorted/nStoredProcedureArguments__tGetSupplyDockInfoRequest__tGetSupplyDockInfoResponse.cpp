@@ -5,7 +5,7 @@
 
 // The class is in unsorted/nStoredProcedureArguments__tGetSupplyDockInfoRequest.h; empty lines keep the line numbers.
 #include "unsorted/nStoredProcedureArguments__tGetSupplyDockInfoRequest.h"
-
+#include "unsorted/tShip.h"	// the supply dock's implicit destructor destroys a vector of it
 
 
 

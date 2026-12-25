@@ -64,83 +64,109 @@ nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0
 	return output;
 }
 
-// HYPOTHESIS: the tree insert(_V) of fn_0055873f_tree (unsorted/fn_005580F9.cpp), for another
-// instance: here the key sits at +0x10 of the node, after four bytes of unknown use.
-// fn_0055763a is the iterator's decrement and fn_005574c2 the _Insert(_X, _Y, _V).
-// HYPOTHESIS: the node of that tree: the colour and the nil flag sit at +0xc8 and +0xc9.
-struct fn_0055763a_Node
+// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
+// FUNCTION: STARFLEETOP 0x005571ad
+fn_005572ff_Pair::fn_005572ff_Pair(const fn_005572ff_Pair& other)
+	: first(other.first), second(other.second)
 {
-	fn_0055763a_Node* left;
-	fn_0055763a_Node* parent;
-	fn_0055763a_Node* right;
-	char pad0c[0xc8 - 0x0c];
-	char color;
-	char isnil;
-};
+}
 
-class fn_0055763a_Iterator
+// MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
+// (0x00557200). Turning inlining off here would also turn it off inside that constructor.
+void fn_00557200_use( tAuctionItem* p, const tAuctionItem& item )
 {
-public:
-	void fn_0055763a();
+	new ((void*)p) tAuctionItem( item );
+}
 
-	fn_0055763a_Node* ptr;
-};
+// The copy constructor is implicit.
+// FUNCTION: STARFLEETOP 0x00557200 ??0tAuctionItem@@QAE@ABV0@@Z
 
-struct fn_0055741d_tree
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
+#pragma inline_depth(0)
+void fn_005572ff_use( fn_005572ff_Pair* pair )
 {
-	struct node
-	{
-		node *_Left;
-		node *_Parent;
-		node *_Right;
-		char _Pad[4];
-		nDatabase::tID _Value;
-		// HYPOTHESIS: the rest of the value, up to the colour and is-nil bytes.
-		char _Rest[0xc8 - 0x10 - sizeof(nDatabase::tID)];
-		char _Color;
-		char _Isnil;
-		char _Tail[0xd0 - 0xca];
-	};
-	class iterator : public fn_0055763a_Iterator
-	{
-	public:
-		iterator() {}
-		iterator(node *_P) { ptr = (fn_0055763a_Node*)_P; }
-		iterator &operator--() { fn_0055763a(); return (*this); }
-		bool operator==(const iterator &_X) const { return (ptr == _X.ptr); }
-		node *_Node() const { return ((node *)ptr); }
-	};
-	struct _Pairib
-	{
-		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
-		iterator first;
-		bool second;
-	};
+	pair->fn_005572ff_Pair::~fn_005572ff_Pair();
+}
+#pragma inline_depth()
 
-	char m00[0x4];
-	node *_Head;
-	node *_Nil;
-	bool _Multi;
-	unsigned int _Size;
+// The destructor is implicit.
+// FUNCTION: STARFLEETOP 0x005572ff ??1fn_005572ff_Pair@@QAE@XZ
 
-	iterator begin() { return (iterator(_Head->_Left)); }
-	// The left and the right rotation.
-	void fn_00556fd0(node *_X);
-	void fn_00558526(node *_X);
-	iterator fn_005574c2(node *_X, node *_Y, const nDatabase::tID &_V);
-	_Pairib fn_0055741d(const nDatabase::tID &_V);
-};
+// The map, its tree and the node are in unsorted/fn_00557334_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_00557334_map.h"
 
-// HYPOTHESIS: the owner of that tree, a map from tID to tAuctionItem.
-class fn_00557334_map
-{
-public:
-	tAuctionItem& fn_00557334(const nDatabase::tID& key);
-	// HYPOTHESIS: the map's clear(), from its one known caller, 0x005570b5.
-	void fn_005573b7();
 
-	fn_0055741d_tree m_0x00;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the stream input of that map: the count, then each key and item.
 // FUNCTION: STARFLEETOP 0x005570b5

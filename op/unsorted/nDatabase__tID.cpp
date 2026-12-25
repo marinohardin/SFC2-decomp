@@ -56,15 +56,15 @@ struct fn_0055c152_Pair
 	tStoresState second;
 };
 
-// HYPOTHESIS: the operator[] of the map from tID to tStoresState whose tree insert is 0x0055c249;
-// the insert is declared on the pair's first member, and the node's value is the whole pair.
-class fn_0055c039_map
-{
-public:
-	tStoresState& fn_0055c039( const nDatabase::tID& key );
+// fn_0055c039_map is in unsorted/fn_0055c039_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055c039_map.h"
 
-	fn_0055c249_tree m_0x00;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055c039
 tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )

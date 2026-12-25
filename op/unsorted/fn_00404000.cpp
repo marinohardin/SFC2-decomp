@@ -38,14 +38,14 @@ int fn_00404034_Counters::fn_00404034()
 #include <string>
 #include <iostream>
 
-// HYPOTHESIS: std::vector<std::string>::erase(first, last); the vector's end pointer sits at +8.
-class fn_00404044_Vector
-{
-public:
-    char pad_00[0x08];
-    std::string* _Last;
-    std::string* fn_00404044(std::string* _F, std::string* _L);
-};
+#include "unsorted/fn_00404044_Vector.h"
+// The class is in the header; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's copy and _Destroy, inlined by the original.
 inline std::string* fn_00404044_Copy(std::string* _F, std::string* _L, std::string* _X)

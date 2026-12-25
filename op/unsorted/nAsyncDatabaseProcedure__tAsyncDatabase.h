@@ -52,9 +52,7 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction8( std::vector<tServCharacter>* characters, int lock ) = 0;
 		// Reads ships by ID (0x005682b2).
 		virtual void vfunction9( std::vector<nDatabase::tID> ids, std::vector<tShip>* ships, int lock ) = 0;
-		// HYPOTHESIS: reads the ships on auction (0x0056ae26): the request's identifier, float and
-		// vector, and the container of the response.
-		virtual void vfunction10( nDatabase::tID id, float param_2, fn_005717f7_vector* param_3, fn_00556ab0_Member* ships ) = 0;
+		virtual void vfunction10( nDatabase::tID characterID, float factor, std::vector<float>* rates, std::map<nDatabase::tID, tAuctionItem>* items ) = 0;
 		virtual void vfunction11( std::vector<nDatabase::tID> ids, std::vector<tAuctionItem>* items, int lock ) = 0;
 		virtual void vfunction12( std::vector<tAuctionItem>* items ) = 0;
 		virtual void vfunction13( tHexPoint point, std::vector<tMetaMapHex>* hexes, int lock ) = 0;

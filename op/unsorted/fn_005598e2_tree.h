@@ -1,4 +1,4 @@
-//	unsorted/fn_005598e2_tree.h: moved from unsorted/fn_0055973A.cpp unchanged.
+//	fn_005598e2_tree.h: the tree of a map by tID whose find is 0x0055973a.
 
 #ifndef fn_005598e2_tree_h
 #define fn_005598e2_tree_h 1
@@ -59,4 +59,4 @@ struct fn_005598e2_tree
 	double &fn_0055986f(const nDatabase::tID &_Kv);
 };
 
-#endif
+#endif	// fn_005598e2_tree_h

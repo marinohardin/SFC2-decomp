@@ -64,6 +64,50 @@ int fn_00535a23_owner::fn_00535a23(int a1, int a2)
 // HYPOTHESIS: the library's copy over tShipStrengths.
 tShipStrength* fn_00535daf( tShipStrength* first, tShipStrength* last, tShipStrength* dest );
 
+// The library's vector::insert( iterator, const_iterator, const_iterator ) for tShipStrength.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the library's copy
+// and copy_backward are called by the names their copies are claimed under.
+// FUNCTION: STARFLEETOP 0x00535a47
+template<> void std::vector< tShipStrength >::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = 0;
+	_Distance( _F, _L, _M );
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		fn_00535daf( (iterator)_F, (iterator)_F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		fn_00463320( _P, _Last - _M, _Last );
+		fn_00535daf( (iterator)_F, (iterator)_L, _P );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; this makes VC6 emit the insert above, which is a specialization.
+void fn_00535a47_use( std::vector< tShipStrength >* v, const tShipStrength* first, const tShipStrength* last )
+{
+	void (std::vector< tShipStrength >::*insert)( tShipStrength*, const tShipStrength*, const tShipStrength* ) = &std::vector< tShipStrength >::insert;
+	(v->*insert)( v->end(), first, last );
+}
+
 // FUNCTION: STARFLEETOP 0x00535c7d
 template<> std::vector< tShipStrength >::iterator std::vector< tShipStrength >::erase( iterator _F, iterator _L )
 {
@@ -126,4 +170,25 @@ tShipStrength* fn_00535daf( tShipStrength* first, tShipStrength* last, tShipStre
 	for( ; first != last; ++dest, ++first )
 		dest->fn_00535877( *first );
 	return dest;
+}
+
+// The library's vector::reserve for tShipStrength.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00535de0
+template<> void std::vector< tShipStrength >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		_Ucopy(_First, _Last, _S);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
+}
+
+// MATCH-ONLY: never called; this makes VC6 emit the reserve above, which is a specialization.
+void fn_00535de0_use( std::vector< tShipStrength >* v )
+{
+	v->reserve( 1 );
 }

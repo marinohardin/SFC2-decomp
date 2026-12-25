@@ -1,7 +1,8 @@
 //	tTaskPrepareMatchedMission.h
 //
 //	tTaskPrepareMatchedMission, the mission server's task that prepares a matched mission. Its
-//	functions are in TaskPrepareMatchedMission.cpp and unsorted/tTaskPrepareMatchedMission.cpp.
+//	functions are in TaskPrepareMatchedMission.cpp, unsorted/tTaskPrepareMatchedMission.cpp and
+//	unsorted/fn_00581AAF.cpp.
 //
 //	Name from the exe's RTTI (.?AVtTaskPrepareMatchedMission@@, no base). Its vtable 0x007b30d8
 //	holds only the scalar deleting destructor (0x00581a8c); the destructor 0x00581aa8 only sets
@@ -12,8 +13,12 @@
 
 #include "Common/BaseTypes.h"
 
+#include <string>
+#include <vector>
+
 class tMetaLocationSpec;
 class tMetaMapHex;
+class tServCharacter;
 
 class tTaskPrepareMatchedMission
 {
@@ -23,6 +28,10 @@ public:
 	tTaskPrepareMatchedMission( int32 param_1, int32 param_2, int32 param_3, int32 param_4 );
 	virtual ~tTaskPrepareMatchedMission();
 
+	// HYPOTHESIS: a member of this class by its place after the destructor and by its use of the
+	// members at +0x08, +0x0c and +0x10.
+	void fn_00581ac0( std::vector< tServCharacter >& characters );
+	std::string fn_00581b70();
 	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
 
 private:

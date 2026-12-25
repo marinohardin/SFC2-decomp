@@ -615,8 +615,8 @@ void fn_00571a58_owner::fn_00571aab(int arg)
 	fn_005720aa(fn_00571a58_ptr, 1, arg);
 }
 
-// HYPOTHESIS: a forwarding member like 0x00571a58; 0x005722e0 takes the object at +8, a constant 1 and the argument.
-void __stdcall fn_005722e0(fn_00571a58_inner* inner, int flag, int arg);
+// HYPOTHESIS: a forwarding member like 0x00571a58; 0x005722e0 is the insert for tPoliticalTensionMatrix,
+// a member of the same class (fn_00571a58_owner.h).
 
 // FUNCTION: STARFLEETOP 0x00571abc
 void fn_00571a58_owner::fn_00571abc(int arg)
@@ -624,8 +624,8 @@ void fn_00571a58_owner::fn_00571abc(int arg)
 	fn_005722e0(fn_00571a58_ptr, 1, arg);
 }
 
-// HYPOTHESIS: a forwarding member like 0x00571a58; 0x0057253a takes the object at +8, a constant 1 and the argument.
-void __stdcall fn_0057253a(fn_00571a58_inner* inner, int flag, int arg);
+// HYPOTHESIS: a forwarding member like 0x00571a58; 0x0057253a is the insert for tNewsStory,
+// a member of the same class (fn_00571a58_owner.h).
 
 // FUNCTION: STARFLEETOP 0x00571acd
 void fn_00571a58_owner::fn_00571acd(int arg)

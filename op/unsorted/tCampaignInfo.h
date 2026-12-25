@@ -62,6 +62,11 @@ public:
     void fn_00549f3a(const std::string &text);
     void fn_00549f51(const std::string &text);
     void fn_0054a04e(const std::string &text);
+    // HYPOTHESIS: 0x0054a075 compares two objects through tCampaignInfo's getters; 0x0054a8cf is
+    // one of them, a jump to the shared getter 0x00543514. 0x0054a27f orders two the same way.
+    bool fn_0054a075(tCampaignInfo &other);
+    bool fn_0054a27f(tCampaignInfo &other);
+    int fn_0054a8cf();
 
     std::string m_48;
     std::string m_58;

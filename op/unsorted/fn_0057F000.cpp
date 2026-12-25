@@ -5,6 +5,26 @@
 
 #include "Common/Thread/Optex.h"
 #include <map>
+#include <stdlib.h>
+#include <vector>
+
+#include "Common/Thread/AccessPointer.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/fn_0053ec2d_Object.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0057a481_object.h"
+#include "unsorted/fn_00582ccb_owner.h"
+#include "unsorted/fn_00585b78_owner.h"
+#include "unsorted/fn_00585b9a_owner.h"
+#include "unsorted/fn_00585bbc_owner.h"
+#include "unsorted/fn_0058b243_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tAICharacterParameters.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tMissionProfile.h"
+#include "unsorted/tTaskAssignTeams.h"
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8). The original sets no unwind state before calling it.
@@ -25,6 +45,134 @@ inline tOptex::~tOptex() throw()
 			::CloseHandle(fFileMapping);
 		}
 	}
+}
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// Defined in unsorted/fn_00552000.cpp (0x005529c6).
+template<> void std::vector< tAICharacterParameters >::push_back( const tAICharacterParameters& _X );
+
+// Defined in unsorted/fn_005C7EAC.cpp; it reads the long at +0x1c.
+long __fastcall fn_005c7fb7( tCurrentTime* param_1 );
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00598E77.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// Makes an AI character for each open slot of the mission: a value of the matched character's
+// is varied a little and kept between 0 and 7, and the team's ship strengths are scaled by that
+// character's average BPV and a setting chosen by the campaign's m_bc. Returns whether it made any.
+// HYPOTHESIS: the meanings above. The list at +0x4e8 holds the slots 0x0057eb36 leaves open, and
+// field_10 is the vector the new characters go to. The casts name the classes the members' and the
+// folded functions are claimed on.
+// FUNCTION: STARFLEETOP 0x0057f4e3
+bool tTaskAssignTeams::fn_0057f4e3()
+{
+	tMissionProfile* profile = (tMissionProfile*)( (fn_0057a481_object*)field_0c )->fn_0057a481();
+	fn_005430ad_owner* character = (fn_005430ad_owner*)( (fn_0058b243_owner*)field_0c )->fn_0058b243();
+	bool added = false;
+	for( std::vector< fn_0053ec2d_Object >::iterator slot = ( (std::vector< fn_0053ec2d_Object >*)( (fn_0057a481_object*)field_0c )->fn_0057a48f() )->begin();
+		 slot != ( (std::vector< fn_0053ec2d_Object >*)( (fn_0057a481_object*)field_0c )->fn_0057a48f() )->end(); ++slot )
+	{
+		if( slot->m04 )
+		{
+			int index = slot->m00;
+			tTeamInfo& team = profile->field_0c.field_10[index];
+			long first = fn_0057efe0( team.field_14, team.field_18, character->fn_005434a3() );
+			tHexPoint hex( ( (fn_0053f25c_owner*)field_04 )->fn_0053f273(), ( (fn_0053f25c_owner*)field_04 )->fn_0053f27a() );
+			int level = ( (tPhysicalEntity*)character )->tPhysicalEntity::vfunction34();
+			switch( rand() % 16 )
+			{
+			case 0:
+				level = 0;
+				break;
+			case 1:
+			case 2:
+				level -= 2;
+				break;
+			case 3:
+			case 4:
+			case 5:
+				level -= 1;
+				break;
+			case 10:
+			case 11:
+			case 12:
+				level += 1;
+				break;
+			case 13:
+			case 14:
+				level += 2;
+				break;
+			case 15:
+				level = 7;
+				break;
+			}
+			if( level < 0 )
+				level = 0;
+			if( level > 7 )
+				level = 7;
+			long value = character->fn_0054349c();
+
+			tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_00582ccb_owner*)field_08 )->fn_00582d40();
+			int setting = ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_bc;
+			( (tAccessPointer_0060422e&)campaign ).Done();
+			float scale;
+			switch( setting )
+			{
+			default:
+				scale = 1.0f;
+				break;
+			case 2:
+				scale = ( (fn_00585bbc_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585bbc();
+				break;
+			case 1:
+				scale = ( (fn_00585b9a_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585b9a();
+				break;
+			case 0:
+				scale = ( (fn_00585b78_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585b78();
+				break;
+			}
+
+			int bpv = 0;
+			fn_0042c709_ptr ships = character->fn_005434f7();
+			int count = 0;
+			for( std::vector< fn_005419e4_entry >::const_iterator ship = ( (const std::vector< fn_005419e4_entry >&)*(tAccessPointer< int, int >&)ships ).begin();
+				 ship != ( (const std::vector< fn_005419e4_entry >&)*(tAccessPointer< int, int >&)ships ).end(); ++ship )
+			{
+				bpv += fn_005c7fb7( (tCurrentTime*)ship );
+				++count;
+			}
+			if( count > 0 )
+			{
+				bpv /= count;
+				for( std::vector< tShipStrength >::iterator limits = team.field_1c.field_0x14.begin(); limits != team.field_1c.field_0x14.end(); ++limits )
+				{
+					if( limits->fRelativeToPrimaryTeam )
+					{
+						limits->fMinBPV = bpv * limits->fMinRatio * scale;
+						limits->fMaxBPV = bpv * limits->fMaxRatio * scale;
+					}
+				}
+			}
+
+			tStrength strength( team.field_1c );
+			strength.field_0xc = 1;
+			strength.field_0x10 = count;
+			if( strength.field_0x10 < 1 )
+				strength.field_0x10 = 1;
+			if( strength.field_0x10 > 3 )
+				strength.field_0x10 = 3;
+			tAICharacterParameters parameters( first, hex, level, value, strength, index, 0, false, true );
+			( (std::vector< tAICharacterParameters >*)field_10 )->push_back( parameters );
+			added = true;
+		}
+	}
+	return added;
 }
 
 // HYPOTHESIS: swaps the three pointers of two vectors (std::vector's swap); the element type and

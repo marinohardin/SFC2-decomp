@@ -8,7 +8,9 @@
 #include "Common/DataStore/Streamable.h"
 
 #include <functional>
+#include <map>
 #include <memory>
+#include <string>
 #include <vector>
 
 class tShip;
@@ -69,12 +71,31 @@ class fn_00485818_Table
 		unsigned int m_10;
 };
 
+// MATCH-ONLY: the destructors the original calls out of line.
+typedef std::map<std::string, double>::_Imp fn_00558d27_doubleTree;
+typedef std::map<std::string, float>::_Imp fn_00558d27_floatTree;
+template<> fn_00558d27_doubleTree::~_Tree();
+template<> fn_00558d27_floatTree::~_Tree();
+template<> std::vector<tShip>::~vector();
+
+// HYPOTHESIS: the three containers are std::map<std::string, double> twice and
+// std::map<std::string, float>, from the tree destructors their destruction calls.
+inline fn_004857c8_Table::~fn_004857c8_Table()
+{
+	((fn_00558d27_doubleTree*)this)->~_Tree();
+}
+
+inline fn_00485818_Table::~fn_00485818_Table()
+{
+	((fn_00558d27_floatTree*)this)->~_Tree();
+}
+
 // HYPOTHESIS: 0x58 bytes, from the allocation in tSFCPlayer's constructor.
+// No destructor is declared: the original's (0x00558d27) is the compiler's implicit one.
 class tSupplyDockInfo : public nDataStore::tStreamable
 {
 	public:
 		tSupplyDockInfo();
-		virtual ~tSupplyDockInfo();
 		// HYPOTHESIS: vtable slots 1 and 2 of the base; the bodies in this unit are still declared
 		// under their address names below.
 		virtual void StreamOut(nDataStore::tOutput& output) const;
