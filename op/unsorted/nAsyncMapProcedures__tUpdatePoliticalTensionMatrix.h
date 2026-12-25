@@ -14,8 +14,8 @@
 
 namespace nStoredProcedureArguments
 {
-	// Name from the exe's RTTI. The constructor (0x0054e3a7) and the destructor the
-	// procedure calls (0x0054e3fa) are declared.
+	// Name from the exe's RTTI. The constructor (0x0054e3a7) is declared; the destructor the
+	// procedure calls (0x0054e3fa) is implicit.
 	// HYPOTHESIS: the base, as the other requests with a nested response have it.
 	class tUpdatePoliticalTensionMatrixRequest : public nSwitch::tRequestWithResponse
 	{
@@ -24,7 +24,7 @@ namespace nStoredProcedureArguments
 
 		tUpdatePoliticalTensionMatrixRequest();
 		tUpdatePoliticalTensionMatrixRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tPoliticalTensionMatrix matrix );
-		virtual ~tUpdatePoliticalTensionMatrixRequest();
+		// The destructor is implicit (0x0054e3fa).
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

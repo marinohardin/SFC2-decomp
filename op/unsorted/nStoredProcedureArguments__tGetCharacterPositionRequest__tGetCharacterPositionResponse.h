@@ -16,7 +16,7 @@ namespace nStoredProcedureArguments { class tGetCharacterPositionRequest::tGetCh
 		tGetCharacterPositionResponse();
 		// HYPOTHESIS: the parameter names.
 		tGetCharacterPositionResponse( const tMetaMapHex& hex, const tHexPoint& point );
-		virtual ~tGetCharacterPositionResponse();
+		// The destructor is implicit (0x005530ac).
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
