@@ -18,7 +18,7 @@ public:
 	void fn_005507c5( nDataStore::tOutput& output ) const;
 	void fn_005507f0( nDataStore::tInput& input );
 
-protected:
+	// Public: 0x0056751f sets it.
 	bool field_10;	// HYPOTHESIS: the byte at +0x10, taken as a bool
 }; }
 

@@ -3,13 +3,29 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is called out of line (0x00428313)
 #include <vector>
 #include <new>
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 
 #include "unsorted/tStoresState.h"
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
+// unsorted/fn_00461000.cpp: the original keeps no unwind state for the selection's name while
+// 0x00550150 destroys it.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
 
 // HYPOTHESIS: a 0x20-byte element of the vector copied below; its real type is not known.
 struct fn_00550092_elem
@@ -67,14 +83,6 @@ tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterIn
 
 }
 
-// HYPOTHESIS: the element is a tChooseMissionRequest::tMissionSelection, whose copy it makes.
-// FUNCTION: STARFLEETOP 0x005501ee
-void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src )
-{
-	new( (void*)dst ) nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection(
-		*(const nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection*)&src );
-}
-
 #include "unsorted/fn_005505f1_Record.h"
 
 // HYPOTHESIS: the element of the vector below: 0x20 bytes with a virtual destructor first in its
@@ -102,6 +110,58 @@ template<> inline void _Construct( fn_005503ac_elem* _P, const fn_005503ac_elem&
 }
 };
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00550344_owner
+{
+public:
+	int fn_00550344(int a1);
+	int fn_005503ac(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// The vector members the stream operator uses are only declared, so that they are called.
+template<> void std::vector< fn_005503ac_elem >::reserve( size_type _N );
+template<> std::vector< fn_005503ac_elem >::iterator std::vector< fn_005503ac_elem >::erase( iterator _F, iterator _L );
+
+namespace nDataStore
+{
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the vector's
+// members are called on the element type that their claims below name.
+// FUNCTION: STARFLEETOP 0x00550150
+template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection >& value )
+{
+	std::vector< fn_005503ac_elem >& elements = *(std::vector< fn_005503ac_elem >*)&value;
+	elements.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	elements.reserve( size );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection type;
+		input >> type;
+		// MATCH-ONLY: push_back, called as the claim of its body declares it.
+		((fn_00550344_owner*)&value)->fn_00550344( (int)&type );
+	}
+
+	return input;
+}
+
+}
+
+// HYPOTHESIS: the element is a tChooseMissionRequest::tMissionSelection, whose copy it makes.
+// FUNCTION: STARFLEETOP 0x005501ee
+void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src )
+{
+	new( (void*)dst ) nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection(
+		*(const nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection*)&src );
+}
+
 // The library's vector::reserve for this element.
 // FUNCTION: STARFLEETOP 0x0055028a
 template<> void std::vector< fn_005503ac_elem >::reserve( size_type _N )
@@ -123,17 +183,6 @@ void fn_0055028a_use( std::vector< fn_005503ac_elem >* elements )
 {
 	elements->reserve( 1 );
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00550344_owner
-{
-public:
-	int fn_00550344(int a1);
-	int fn_005503ac(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
 
 // FUNCTION: STARFLEETOP 0x00550344
 int fn_00550344_owner::fn_00550344(int a1)

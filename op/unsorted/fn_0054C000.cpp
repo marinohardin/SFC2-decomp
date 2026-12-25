@@ -80,6 +80,27 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 		_Last += _M; }
 }
 
+// The vector's erase is only declared, so that resize calls it.
+template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L );
+
+// HYPOTHESIS: the library's vector resize for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054c64f
+template<> void std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::resize( size_type _N, const nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex& _X )
+{
+	if (size() < _N)
+		// MATCH-ONLY: insert, called as the claim of its body declares it.
+		((fn_0054c6bb_vector*)this)->fn_0054c6bb(end(), _N - size(), _X);
+	else if (_N < size())
+		erase(begin() + _N, end());
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0054c64f_use( std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& v, const nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex& x )
+{
+	v.resize( 1, x );
+}
+
 // The callees that the unit of 0x0054cacb claims.
 #include "unsorted/fn_0054cb8b_owner.h"
 
@@ -96,9 +117,6 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 
 
 template<> void std::vector< fn_0054cacb_elem >::reserve( size_type _N );
-
-// The vector's erase is only declared, so that it is called.
-template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L );
 
 // MATCH-ONLY: the library's erase, written out as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x0054c8f1

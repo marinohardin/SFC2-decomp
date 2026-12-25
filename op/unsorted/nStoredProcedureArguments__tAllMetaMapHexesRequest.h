@@ -38,6 +38,7 @@ namespace nStoredProcedureArguments
 			std::vector< tMetaMapHex > m_0c;
 		};
 
+		tAllMetaMapHexesRequest();	// 0x0054acd8
 		// HYPOTHESIS: the reply address and a second argument, as the base takes them.
 		tAllMetaMapHexesRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
@@ -45,6 +46,10 @@ namespace nStoredProcedureArguments
 		// the two bodies.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: the original has only the one slot-2 override (vfunction3 here, because the
+		// base names it so); this declaration keeps the class instantiable until the base declares
+		// tStreamable's StreamIn.
+		virtual void StreamIn( nDataStore::tInput& input );
 	};
 
 };

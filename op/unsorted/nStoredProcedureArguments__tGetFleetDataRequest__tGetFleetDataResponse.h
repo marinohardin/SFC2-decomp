@@ -29,8 +29,8 @@ namespace nStoredProcedureArguments
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
-		protected:
-			// HYPOTHESIS: the types of the plain fields; the constructor leaves +0x48 alone.
+			// HYPOTHESIS: the types of the plain fields; the constructor leaves +0x48 alone. They
+			// are public because 0x005629ca fills them in place.
 			nDatabase::tID field_0c;
 			nDatabase::tID field_1c;
 			tHexPoint field_2c;

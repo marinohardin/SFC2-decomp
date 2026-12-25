@@ -57,4 +57,7 @@ namespace nSwitch
 
 };
 
+// Defined in unsorted/fn_00551000.cpp (0x005513ca).
+template<> nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAddress* pPtr );
+
 #endif

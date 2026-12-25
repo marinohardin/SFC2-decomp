@@ -65,6 +65,10 @@ public:
 	// member list.
 	const std::vector<fn_00576e12_entry>& fn_00576e12();
 
+	// HYPOTHESIS: makes a new database for a campaign. 0x0056c1af passes a campaign information
+	// built from the campaign file and saves the database next; it does not use a result.
+	void fn_00576602(const tCampaignInfo& campaignInfo);
+
 	// HYPOTHESIS: reads the campaign information of the save directory. Name, return type and
 	// parameter types are inferred from the call in Load (0x0057669f); the symbol table's name
 	// for 0x00576ad6 (a tBuffer destructor) does not fit a call with two arguments.

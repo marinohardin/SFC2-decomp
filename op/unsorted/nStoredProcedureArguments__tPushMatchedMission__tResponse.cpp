@@ -29,13 +29,12 @@ inline tnPtr* tSmartPtr<tnPtr>::operator->() const
 #include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
 // The class is in unsorted/nStoredProcedureArguments__tPushMatchedMission.h; empty lines keep the line numbers.
 
-
-
-
-
-
-
-
+// MATCH-ONLY: the original's smart pointer copy constructor is inline as well.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
 
 
 
@@ -74,6 +73,17 @@ tPushMatchedMission::tResponse* nStoredProcedureArguments::tPushMatchedMission::
 
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x005511e6 ??1tResponse@tPushMatchedMission@nStoredProcedureArguments@@UAE@XZ
+
+// HYPOTHESIS: the third argument's type; the body does not read it.
+// FUNCTION: STARFLEETOP 0x00551231
+nStoredProcedureArguments::tPushMatchedMission::tResponse::tResponse( tSmartPtr<tObject_005d3679> address, int32 a2, int32 a3, bool a4, nDatabase::tID id ) :
+	tStreamable( 0 ),
+	m_0c( a4 ),
+	m_10( address ),
+	m_14( a2 ),
+	m_18( id )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005512c0
 void nStoredProcedureArguments::tPushMatchedMission::tResponse::StreamOut( nDataStore::tOutput& output ) const

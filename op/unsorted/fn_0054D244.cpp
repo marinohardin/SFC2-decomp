@@ -177,3 +177,20 @@ void fn_0054d244_use( std::vector< nDatabase::tDatabaseObjectUpdate >* p )
 	p->~vector();
 }
 #pragma inline_depth()
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x0054d5da
+tDatabaseObjectUpdate& tDatabaseObjectUpdate::operator=( const tDatabaseObjectUpdate& update )
+{
+	// MATCH-ONLY: the base's implicit assignment, written out: VC6 refuses the qualified call.
+	fObjectID = update.fObjectID;
+	fObjectVersion = update.fObjectVersion;
+	field_0c = update.field_0c;
+	field_1c = update.field_1c;
+	field_20 = update.field_20;
+	return *this;
+}
+
+};

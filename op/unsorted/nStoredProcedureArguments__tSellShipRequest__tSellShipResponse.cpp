@@ -3,19 +3,19 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
-#include "Common/Database/DatabaseID.h"
-#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tSellShipRequest__tSellShipResponse.h"
+// The class is in the header included above; empty lines keep the line numbers.
 
-// HYPOTHESIS: only the member at +0x10, which the destructor destroys, is declared.
-namespace nStoredProcedureArguments { class tSellShipRequest::tSellShipResponse : public nSwitch::tResponse
-	{
-	public:
-		tSellShipResponse( int32 param_1 );
 
-		nDatabase::tID field_10;
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00559cd9
 nStoredProcedureArguments::tSellShipRequest::tSellShipResponse::tSellShipResponse( int32 param_1 )

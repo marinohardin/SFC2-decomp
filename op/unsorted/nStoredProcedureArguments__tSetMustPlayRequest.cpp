@@ -9,20 +9,20 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 
-// HYPOTHESIS: the constructor builds a tID at +0x0c; later members are not recovered.
-namespace nStoredProcedureArguments { class tSetMustPlayRequest : public nDataStore::tStreamable
-	{
-	public:
-		tSetMustPlayRequest();
-		// HYPOTHESIS: the meaning of the arguments.
-		tSetMustPlayRequest( nDatabase::tID param_1, bool param_2 );
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
+#include "unsorted/nStoredProcedureArguments__tSetMustPlayRequest.h"
+// The class is in the header; empty lines keep the line numbers.
 
-		nDatabase::tID field_0c;
-		bool field_1c;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00555bcf
 void nStoredProcedureArguments::tSetMustPlayRequest::StreamIn( nDataStore::tInput& input )

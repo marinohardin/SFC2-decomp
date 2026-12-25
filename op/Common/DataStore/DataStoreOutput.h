@@ -102,7 +102,7 @@ void tOutput::Write( const byte* data, int32 size )
 {
 	fBuffer->Write( data, size );
 }
-#ifndef DATASTORE_OUT_OF_LINE_WRITE
+#if !defined( DATASTORE_OUT_OF_LINE_WRITE ) && !defined( DATASTORE_OUT_OF_LINE_STRING_WRITE )	// MATCH-ONLY: the second keeps tBuffer::Write inline (0x0055e09c)
 tOutput& tOutput::operator<<( const std::string& string )
 {
 	int32u size = string.size();

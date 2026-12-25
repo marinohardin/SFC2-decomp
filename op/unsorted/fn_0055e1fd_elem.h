@@ -1,13 +1,16 @@
-//	fn_0055e1fd_elem.h: the member 0x0055e1fd indexes, at +0x120 of an unnamed class.
+//	fn_0055e1fd_elem.h: a map from a string to a flag, as far as its callers show it.
+// Evidence:  calls (original name and file unknown)
 
-#if !defined( fn_0055e1fd_elem_h )
-#define fn_0055e1fd_elem_h
+#ifndef fn_0055e1fd_elem_h
+#define fn_0055e1fd_elem_h 1
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
 class fn_0055e1fd_elem
 {
 public:
+	// HYPOTHESIS: the library map's operator[]; the argument is the address of the string key.
 	bool * fn_0055e1fd(int);
+	// HYPOTHESIS: the library map's clear.
+	void fn_0055e268();
 };
 
-#endif
+#endif	// fn_0055e1fd_elem_h
