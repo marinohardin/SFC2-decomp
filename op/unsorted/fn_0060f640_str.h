@@ -18,6 +18,7 @@ public:
 	fn_0060f640_str &fn_0060f810( const char * s );
 	const char *fn_0060f6d0();
 	int fn_0060f6e0();	// HYPOTHESIS: zero when the string is empty
+	bool fn_0060f6f0( const fn_0060f640_str & other ) const;
 
 	char*	m04;
 	int	m08;

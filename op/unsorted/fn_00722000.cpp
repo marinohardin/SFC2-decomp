@@ -52,6 +52,13 @@ inline void tOptex::Leave()
 	}
 }
 
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00722050
+template<> tSmartPtr<tLanguageTag>::tSmartPtr( const tSmartPtr<tLanguageTag>& copy ) :
+	tConstSmartPtr<tLanguageTag>( copy )
+{
+}
+
 // HYPOTHESIS: the owner and the node are unknown; the shape (an optex, a flag and a node that holds
 // another optex at +4) is the only evidence.
 class fn_00722070_node
