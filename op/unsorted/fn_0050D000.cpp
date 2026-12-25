@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <list>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -20,6 +21,8 @@ template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const i
 // Defined below.
 template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X );
 void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 );
+void __cdecl fn_007364c0(char *aDest, const char *aSource);
+void __cdecl fn_007364d0(char *aDest, const char *aSource);
 
 // FUNCTION: STARFLEETOP 0x0050d0fa
 char fn_0050cc11_type::fn_0050d0fa( unsigned short param_1, const char *param_2, const char *param_3, long param_4, fn_0050cc11_type *param_5, fn_0050cc11_type *param_6, fn_0050cc11_type *param_7 )
@@ -298,6 +301,60 @@ fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x0050d7ed
+char fn_0050cb59_object::fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 )
+{
+	unsigned long read = 0;
+
+	if ( (char)fn_0050d91b( param_4 ) )
+	{
+		*param_3 = param_2;
+		if ( param_2 > field_10[param_4].field_1c )
+			*param_3 = field_10[param_4].field_1c;
+		if ( !field_10[param_4].field_0->mSeekSet( field_10[param_4].field_20 ) )
+		{
+			field_10[param_4].field_0 = 0;
+			field_10[param_4].field_4 = 0;
+			field_0 = 0xffff;
+			field_8 = 0;
+			return 0;
+		}
+		read = field_10[param_4].field_0->mRead( param_1, *param_3 );
+		field_10[param_4].field_20 += *param_3;
+		field_10[param_4].field_1c -= *param_3;
+		if ( field_10[param_4].field_1c == 0 )
+		{
+			const char *name = fn_0050dbd4( param_4 );
+			if ( name && fn_0050d9b9( name, param_4 ) )
+			{
+				unsigned long more = 0;
+				param_1 = (char *)param_1 + *param_3;
+				if ( *param_3 < param_2 )
+					more = field_10[param_4].field_0->mRead( param_1, param_2 - *param_3 );
+				read += more;
+				*param_3 = param_2;
+				field_10[param_4].field_20 += more;
+				field_10[param_4].field_1c -= more;
+			}
+			else
+			{
+				field_10[param_4].field_0 = 0;
+				field_10[param_4].field_4 = 0;
+				field_0 = 0xffff;
+				field_8 = 0;
+			}
+		}
+	}
+	if ( read != *param_3 )
+	{
+		field_10[param_4].field_0 = 0;
+		field_10[param_4].field_4 = 0;
+		field_0 = 0xffff;
+		field_8 = 0;
+	}
+	return read == *param_3;
+}
+
 // FUNCTION: STARFLEETOP 0x0050d8f0
 void fn_0050cb59_object::fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 )
 {
@@ -343,6 +400,87 @@ void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
 	}
 }
 
+// MATCH-ONLY: serve 0x0050d9b9. With the element's file called directly there, VC6 keeps the size 4
+// in ebx and spills this; through an inline function each size stays an immediate.
+inline unsigned long element_read( fn_0050d91b_element &element, void *buffer, unsigned long size )
+{
+	return element.field_0->mRead( buffer, size );
+}
+inline unsigned char element_seek( fn_0050d91b_element &element, long position )
+{
+	return element.field_0->mSeekSet( position );
+}
+
+// FUNCTION: STARFLEETOP 0x0050d9b9
+char fn_0050cb59_object::fn_0050d9b9( const char *param_1, unsigned short param_2 )
+{
+	char id[5] = "1234";
+	unsigned long size;
+	unsigned long read;
+	char path[512];
+	char message[512];
+
+	assert( param_2 < 2 );
+	fn_007364c0( path, param_1 );
+	if ( !strstr( path, "." ) )
+		fn_007364d0( path, ".wav" );
+
+	const tSndZipInfoMgr::tSndZipEntry *entry = field_60.fn_0066cec0( path );
+	if ( !entry )
+	{
+		sprintf( message, "Could not open music file: %s\n", param_1 );
+		return 0;
+	}
+	field_10[param_2].field_0 = field_2b4;
+	if ( element_seek( field_10[param_2], entry->field_4 ) )
+	{
+		sprintf( message, "Next Music Played: %s\n", param_1 );
+		element_read( field_10[param_2], id, 4 );
+		element_read( field_10[param_2], &size, 4 );
+		if ( !strcmp( id, "RIFF" ) )
+		{
+			element_read( field_10[param_2], id, 4 );
+			if ( !strcmp( id, "WAVE" ) )
+			{
+				bool more = true;
+				while ( more )
+				{
+					read = element_read( field_10[param_2], id, 4 );
+					read += element_read( field_10[param_2], &size, 4 );
+					if ( !strcmp( id, "data" ) )
+					{
+						field_10[param_2].field_20 = field_10[param_2].field_14 = field_10[param_2].field_0->mFilePos();
+						field_10[param_2].field_1c = field_10[param_2].field_18 = size;
+						return 1;
+					}
+					else if ( !strcmp( id, "fmt " ) )
+					{
+						unsigned short format;
+						unsigned short channels;
+						unsigned long rate;
+						unsigned long bytesPerSec;
+						unsigned short blockAlign;
+						unsigned short bits;
+
+						element_read( field_10[param_2], &format, 2 );
+						element_read( field_10[param_2], &channels, 2 );
+						element_read( field_10[param_2], &rate, 4 );
+						element_read( field_10[param_2], &bytesPerSec, 4 );
+						element_read( field_10[param_2], &blockAlign, 2 );
+						element_read( field_10[param_2], &bits, 2 );
+						if ( size > 16 )
+							fn_0050d976( field_10[param_2].field_0, size - 16 );
+					}
+					else
+						fn_0050d976( field_10[param_2].field_0, size );
+					more = read == 8;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the list's node allocator, defined below.
 int* __stdcall fn_0050de91(int* a, int* b);
 
@@ -359,8 +497,6 @@ protected:
 	std::list<fn_0050de56_element>::iterator	field_30;
 	std::list<fn_0050de56_element>::iterator	field_34;
 };
-
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
 // FUNCTION: STARFLEETOP 0x0050dbd4
 const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )

@@ -66,17 +66,20 @@ public:
 // asked for (0x0050d95c sets it), and the last name was handed out.
 struct fn_0050d91b_element
 {
-	long field_0;
+	// HYPOTHESIS: the file it plays from (0x0050d9b9 sets it to the zip's).
+	tBasicFile *field_0;
 	fn_0050cc11_type *field_4;
 	fn_0050cc11_type *field_8;
 	const char *field_c;
 	// HYPOTHESIS: a flag and three values that 0x0050d5ec sets when it starts an object.
 	char field_10;
 	char pad_11[0x3];
+	// HYPOTHESIS: the position and size of the wave data, the bytes left to play and the position
+	// to read next (0x0050d9b9, 0x0050d7ed).
 	long field_14;
-	long field_18;
-	long field_1c;
-	char pad_20[0x4];
+	unsigned long field_18;
+	unsigned long field_1c;
+	long field_20;
 	volatile char field_24;	// HYPOTHESIS: volatile, shared with the callback thread
 	volatile char field_25;	// HYPOTHESIS: volatile, as field_24
 	char pad_26[0x2];
@@ -109,8 +112,8 @@ public:
 	void fn_0050d95c( char param_1 );
 	// HYPOTHESIS: the next name an element plays, or 0 at the end.
 	const char *fn_0050dbd4( long param_1 );
-	// HYPOTHESIS: opens the named music file for an element.
-	void fn_0050d9b9( const char *param_1, long param_2 );
+	// HYPOTHESIS: opens the named music file for an element; zero when it is not a wave file.
+	char fn_0050d9b9( const char *param_1, unsigned short param_2 );
 	// HYPOTHESIS: a value of the playing music, read by vfunction23.
 	long fn_0050d7d8();
 	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
