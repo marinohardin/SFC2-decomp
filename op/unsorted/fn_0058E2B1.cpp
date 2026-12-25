@@ -282,17 +282,17 @@ void fn_0058ee60_owner::fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 )
 	m_14c.fn_005ff7ac();
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
-class fn_0058eeca_owner
-{
-public:
-	int *fn_0058eeca();
+#include "unsorted/fn_0058eeca_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x90];
-	int	m_15c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058eeca
 int *fn_0058eeca_owner::fn_0058eeca()

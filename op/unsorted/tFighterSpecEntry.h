@@ -39,7 +39,9 @@ public:
 
 private:
     long field_0c;
-    std::string field_10;
+public:
+    std::string field_10;	// read in place by 0x005897d4
+private:
     long field_20;
     long field_24;
     long field_28;
