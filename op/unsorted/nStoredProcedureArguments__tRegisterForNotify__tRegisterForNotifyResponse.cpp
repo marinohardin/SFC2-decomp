@@ -3,18 +3,17 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/nStoredProcedureArguments__tRegisterForNotify.h"
-#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tRegisterForNotify__tRegisterForNotifyResponse.h"
 
-// HYPOTHESIS: only the member at +0x10, which the destructor destroys, is declared.
-namespace nStoredProcedureArguments { class tRegisterForNotify::tRegisterForNotifyResponse : public nSwitch::tResponse
-	{
-	public:
-		tRegisterForNotifyResponse();
-		tRegisterForNotifyResponse( const tNotify& notify );
-		tNotify field_10;
-	};
-}
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055f292
 nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::tRegisterForNotifyResponse()

@@ -38,7 +38,9 @@ class tTurn;
 // 0x0056bfa8); its virtual slots are tDatabase's. The functions below are instances of its
 // member templates (the exe's assertions name Database.h), which Common/Database/Database.h
 // does not declare yet; this stand-in holds them until it does.
-class fn_0056c414_Database : public nDatabase::tDatabase { public:
+class fn_0056c414_Database : public nDatabase::tDatabase
+{
+public:
 	// 0x0056ef05, the tTurn query, is declared in unsorted/fn_0056ef05_owner.h.
 	void fn_0056f05f( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result, bool lock );
 	void fn_0056f19b( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result );
