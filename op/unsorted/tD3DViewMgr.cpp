@@ -61,12 +61,37 @@ void fn_0069e2a0()
 	g_00c7c0b0++;
 }
 
-
-// The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
-//
-//
-//
-//
+// FUNCTION: STARFLEETOP 0x0069e300
+unsigned char tD3DViewMgr::mBeginScene()
+{
+	if (!field_3c28)
+		return 0;
+	if (field_3c2c)
+		return 0;
+	if (++field_3c30 != 1)
+	{
+		field_3c30--;
+		return 0;
+	}
+	if (field_0x1edc)
+		field_0x1edc(field_3c10.mGetBackBuffer(), field_0x1ee0);
+	for (int i = 0; i < 2; i++)
+	{
+		long result = field_7f64->vtbl->BeginScene(field_7f64);
+		if (result == 0)
+			return 1;
+		bool restored = true;
+		if (result == DDERR_SURFACELOST && field_3c54)
+		{
+			restored &= mRestoreTextures();
+			restored &= field_3c54->RestoreSurfaces() == 0;
+		}
+		if (!restored)
+			break;
+	}
+	field_3c30--;
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0069e490
 unsigned int tD3DViewMgr::mSetPolygonMode(unsigned int mode)

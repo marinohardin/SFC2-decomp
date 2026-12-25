@@ -140,7 +140,7 @@ void tBucket::fn_006990a0( tPoint* point )
         field_14 = 0;
         field_18 = field_2c - 1;
         field_28 = field_30 - 2;
-        field_24 = field_2c - 2;
+        field_24 = field_18 - 1;
         field_1c = -1;
     }
     else if ( field_40 == 6 )
