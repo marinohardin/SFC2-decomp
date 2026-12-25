@@ -8,15 +8,8 @@
 #include "Tiger/tFSCookiePart.h"
 #include "Tiger/tstring.h"
 #include "unsorted/twIORequest.h"
-#include "unsorted/fn_00678aa0_Tree.h"
-
-typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;
-
-// MATCH-ONLY: declared as specializations, so that VC6 calls them and does not expand them.
-template<> void fn_00684120_tree::iterator::_Inc();
-template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
-
-#include "unsorted/fn_00679a30_tree.h"
+#define c_00678500_calls 1	// MATCH-ONLY: see unsorted/c_00678500_inline.h
+#include "unsorted/c_00678500_inline.h"
 
 
 
@@ -58,13 +51,18 @@ template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
 
 
 
-// The tree's destructor.
-// FUNCTION: STARFLEETOP 0x00679a30
-void fn_00679a30_tree::fn_00679a30()
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; it makes VC6 emit 0x00679a30, claimed on the inline member in
+// unsorted/c_00678500_inline.h.
+#pragma inline_depth( 0 )
+void fn_00679a30_emit( fn_00679a30_tree* tree )
 {
-	eraseAll4();
-	operator delete( _Head );
-	_Head = 0, _Size = 0;
-	operator delete( _Nil );
-	_Nil = 0;
+	tree->fn_00679a30();
 }
+#pragma inline_depth()

@@ -8,7 +8,7 @@
 #include "unsorted/tAsset.h"
 #include <map>
 
-#include "unsorted/fn_00678ea0_tree.h"
+#define c_00678500_calls 1	// MATCH-ONLY: see unsorted/c_00678500_inline.h
 #include "unsorted/c_00678500_members.h"
 #include "unsorted/fn_0067c580_Record.h"
 
@@ -102,25 +102,25 @@
 
 
 
-// FUNCTION: STARFLEETOP 0x00678ea0
-fn_00678ea0_tree::iterator fn_00678ea0_tree::erase( iterator first, iterator last )
-{
-	if( m_size == 0 || first.m_node != m_head->left || last.m_node != m_head )
-	{
-		while( first != last )
-			erase( first++ );
-		return first;
-	}
-	else
-	{
-		fn_00678aa0( m_head->parent );
-		m_head->parent = m_nil;
-		m_size = 0;
-		m_head->left = m_head;
-		m_head->right = m_head;
-		return iterator( m_head->left );
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/c_00678500_assign.h"
 
@@ -250,12 +250,12 @@ int fn_00679140_vector::fn_00679170()
 	return (m_first == 0 ? 0 : m_last - m_first);
 }
 
-// FUNCTION: STARFLEETOP 0x006791a0
-void fn_006791a0_vector::fn_006791a0( entry* first, entry* last )
-{
-	for( ; first != last; ++first )
-		first->m_pair.~pair();
-}
+// 0x006791a0 and 0x00678ea0, inline; after 0x00678f50, which calls both.
+#include "unsorted/c_00678500_inline.h"
+
+
+
+
 
 void fn_0067c460( fn_006791d0_vector::entry* dest, fn_006791d0_vector::entry* src );
 

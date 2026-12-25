@@ -6,9 +6,9 @@
 #define tSpriteCntl_stream 1
 #define c_00678500_calls 1
 #include "unsorted/tButtonAsset_dtor.h"
+#include "unsorted/c_00678500_inline.h"
 #include "unsorted/tSpriteCntl_dtor.h"
 #include "unsorted/fn_006795f0_write.h"
-
 // FUNCTION: STARFLEETOP 0x00679760
 tStream& tPushBtnAsset::vfunction5( tStream& s )
 {

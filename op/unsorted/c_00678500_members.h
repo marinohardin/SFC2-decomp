@@ -6,7 +6,7 @@
 
 #include "unsorted/tAsset.h"
 #include "unsorted/fn_00678ea0_tree.h"
-#ifdef c_00678500_calls	// MATCH-ONLY: ~tPushBtnAsset calls the two out-of-line copies
+#ifdef c_00678500_calls	// MATCH-ONLY: the units that see the inline members (c_00678500_inline.h)
 #include "unsorted/fn_006791a0_vector.h"
 #include "unsorted/fn_00679a30_tree.h"
 #endif
@@ -37,15 +37,22 @@ struct c_00678500_members
 		void destroy1( fn_00684120_tree::value_type* p ) { ( (std::allocator< fn_00684120_tree::value_type >&)m_allocator ).destroy( p ); }
 		void destroy2( fn_00684120_tree::value_type* p ) { destroy1( p ); }
 #endif
+#ifdef c_00678500_calls
+		// MATCH-ONLY: the limit lets VC6 expand 0x006791a0 in ~tControlAsset (level 4) and ~tButtonAsset
+		// (level 5) and makes it call it in ~tPushBtnAsset and ~tValueBtnAsset (level 6).
+#pragma inline_depth( 5 )
 		void _Destroy( entry* first, entry* last )
 		{
-#ifdef c_00678500_calls
 			( (fn_006791a0_vector*)this )->fn_006791a0( (fn_006791a0_vector::entry*)first, (fn_006791a0_vector::entry*)last );
+		}
+#pragma inline_depth()
 #else
+		void _Destroy( entry* first, entry* last )
+		{
 			for( ; first != last; ++first )
 				first->~entry();
-#endif
 		}
+#endif
 		void deallocate( entry* p ) { operator delete( p ); }
 		~vector()
 		{
@@ -96,10 +103,16 @@ struct c_00678500_members
 			m_nil = 0;
 		}
 #endif
+#ifdef c_00678500_calls
+		// MATCH-ONLY: as in vector::_Destroy, for 0x00679a30.
+#pragma inline_depth( 5 )
+		void destroy() { ( (fn_00679a30_tree*)this )->fn_00679a30(); }
+#pragma inline_depth()
+#endif
 		~tree()
 		{
 #ifdef c_00678500_calls
-			( (fn_00679a30_tree*)this )->fn_00679a30();
+			destroy();
 #elif defined( c_00678500_shared_calls )
 			destroy();
 #else
@@ -137,7 +150,12 @@ inline c_00678500::c_00678500()
 // FUNCTION: STARFLEETOP 0x00678db0
 inline tControlAsset::~tControlAsset()
 {
+#ifdef c_00678500_calls
+	// MATCH-ONLY: the qualified name saves an inline level, the deleting destructor's.
+	( (c_00678500_members*)&field_60 )->c_00678500_members::~c_00678500_members();
+#else
 	( (c_00678500_members*)&field_60 )->~c_00678500_members();
+#endif
 }
 
 #endif	// c_00678500_members_h

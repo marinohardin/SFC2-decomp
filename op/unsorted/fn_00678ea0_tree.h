@@ -131,17 +131,10 @@ struct fn_00678ea0_tree
 			p = p->right;
 		return p;
 	}
-	// MATCH-ONLY: the library's inline _Erase; the out-of-line copy is 0x00678aa0.
-	void fn_00678aa0( node* root )
-	{
-		for( node* y = root; y != m_nil; root = y )
-		{
-			fn_00678aa0( y->right );
-			y = y->left;
-			root->value.~pair();
-			operator delete( root );
-		}
-	}
+	// The library's inline _Destval and _Erase (c_00678500_inline.h); the out-of-line copy of _Erase
+	// is 0x00678aa0.
+	void fn_destroy( value_type* p );
+	void fn_00678aa0( node* root );
 
 	std::allocator< int >	m_allocator;
 	std::less< tString >	m_less;
