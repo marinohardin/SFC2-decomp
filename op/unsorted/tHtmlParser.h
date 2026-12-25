@@ -11,7 +11,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
-class fn_0068d830_Item;
+class fn_0068d830_Item; class fn_0068edd0_owner;
 
 // HYPOTHESIS: a four-byte value at the parser's +0x84 that fn_00690a60 sets from the item at
 // +0x9c. The store is followed by a reload of the item pointer, which a plain int member does
@@ -61,6 +61,8 @@ public:
 	void	fn_0068e530();
 	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
 	int	fn_0068ed20();
+	// HYPOTHESIS: the link under a point of the page, 0 when there is none (0x0068b200).
+	fn_0068edd0_owner	*fn_0068ebe0( tPoint point );
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
 	void	fn_0068e560( tString &src, int align, tDir dir );
 

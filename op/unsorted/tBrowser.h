@@ -14,6 +14,17 @@
 
 class fn_0068d830_Item;	// unsorted/tHtmlParser.h
 
+// HYPOTHESIS: an element of the browser's vector at +0xa4: 0x0068b050 steps by 0x28 bytes and
+// destroys each through slot 0 of its vftable. A tString has that size and slot; nothing else
+// says that it is one.
+class c_tBrowser_FieldA4
+{
+public:
+	virtual ~c_tBrowser_FieldA4();
+
+	char pad_04[0x28 - 0x04];
+};
+
 class tBrowser : public tVisObject
 {
 public:
@@ -23,6 +34,10 @@ public:
 	tBrowser *scalar_deleting_destructor( unsigned char flags );
 	// 0x0068b860: sets the rectangle, parses the page into an item and takes it.
 	virtual void vfunction9( short left, short top, short right, short bottom );
+	// 0x0068b140: takes the size, the type and the page's name from a tBrowserAsset and loads the page.
+	virtual void vfunction37( tAsset *asset );
+	// 0x0068b200: an event of type 4 over a link of the page loads the link's target.
+	virtual bool vfunction31( c_tListBox_Base_Event *event );
 	void fn_0068b120();	// drops the parsed page; HYPOTHESIS: a vftable slot not declared here
 	virtual void vfunction24( const tString &s );	// 0x004c5744: assigns the string to field_68
 
@@ -32,7 +47,7 @@ public:
 	tString field_68;
 	fn_0068d830_Item *field_90;	// HYPOTHESIS: the parsed page, which the browser owns (0x004c5615)
 	tDir field_94;	// HYPOTHESIS: the directory of the page
-	std::vector<void *> field_a4;	// HYPOTHESIS: the element type
+	std::vector<c_tBrowser_FieldA4> field_a4;
 };
 
 typedef char tBrowser_size_is_0xb4[ sizeof( tBrowser ) == 0xb4 ? 1 : -1 ];

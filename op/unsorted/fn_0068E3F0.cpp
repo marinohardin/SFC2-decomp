@@ -33,15 +33,15 @@ void fn_0068ed40_Vec::fn_0068ed40()
 	mc = m8 = m4 = 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0068edd0_owner
-{
-public:
-	int * fn_0068edd0();
+#include "unsorted/fn_0068edd0_owner.h"
+// The class is in the header; the empty lines keep the line numbers.
 
-	char	pad00[0x28];
-	int	m_28;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0068edd0
 int * fn_0068edd0_owner::fn_0068edd0()
