@@ -1,4 +1,11 @@
 #include "unsorted/tMetaClientChatPanelCreator.h"
+#include "unsorted/fn_004D3143.h"
+#include <string>
+
+void fn_004d3306( long arg1 );
+
+extern std::string g_s00c39a48;
+extern std::string g_s00c39a70;
 
 // The SDK's template bodies, which Common/MemberCallback.h leaves to the units that instantiate
 // them.
@@ -48,6 +55,14 @@ void tMetaClientChatPanel::fn_slot4()
 {
 	tOptex::tGuard guard( &field_b8 );
 	fn_0071b620( 0,new tMemberCallback<tMetaClientChatPanel,nSwitch::tAsyncProcedure**>( this, &tMetaClientChatPanel::fn_005fc7c3 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x005fc46f
+void tMetaClientChatPanel::fn_005fc46f()
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_004d3306( (long)g_s00c39a70.c_str() );
+	fn_004d3306( (long)g_s00c39a48.c_str() );
 }
 
 // FUNCTION: STARFLEETOP 0x005fc84e

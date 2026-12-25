@@ -20,6 +20,7 @@ public:
     virtual void fn_slot4(void);
     // HYPOTHESIS: the parameter follows tMessengerRelayS's 0x005cf1af.
     void fn_005fc7c3( nSwitch::tAsyncProcedure** result );
+    void fn_005fc46f();
 
 protected:
     // +0xd8: deleted by the destructor under the relay's lock.
