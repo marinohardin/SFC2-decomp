@@ -5,6 +5,7 @@
 #include "unsorted/tTallyButton.h"
 #include "unsorted/tSpriteCntl.h"
 #include "Tiger/tclock.h"
+#include "unsorted/tObject_0096ed60.h"
 
 // FUNCTION: STARFLEETOP 0x004ca16b
 void tFlashButton::vfunction43( tPoint pt )
@@ -65,6 +66,21 @@ bool tFlasher::fn_004ca1e5( tSpriteCntl *sprites, int *image, int state, bool fl
 		return true;
 	}
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x004ca293
+void tFlasher::vfunction2( bool on )
+{
+	if ( field_8 && !on )
+		gObject_0096ed60.fn_0052c7cc( 0x8000, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f );
+	if ( on != field_8 )
+	{
+		field_8 = on;
+		if ( on )
+			field_10 = aClockPart->mGetMicroseconds() + 100000.0;
+		else
+			field_a = 1;
+	}
 }
 
 // HYPOTHESIS: a factory for tTallyButton; the symbol table gives it no name.
