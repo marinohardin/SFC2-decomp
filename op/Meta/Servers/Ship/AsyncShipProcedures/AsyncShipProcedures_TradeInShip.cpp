@@ -65,3 +65,39 @@ nAsyncShipProcedures::tTradeInShip::tTradeInShip( void* relay ) :
 nAsyncShipProcedures::tTradeInShip::~tTradeInShip()
 {
 }
+
+#include <vector>
+
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_005eae6a_owner.h"
+#include "unsorted/fn_00919f00_object.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/tAddressMgr.h"
+
+// Defined in unsorted/fn_0053D691.cpp.
+template<> std::vector< nDatabase::tID >::~vector();
+
+// HYPOTHESIS: the callback for the request: asks the character relay for the character it names,
+// when its two IDs are valid.
+// MATCH-ONLY: the casts reach the folded functions under the names the symbol table has (0x005eae6a,
+// 0x00719490) and the one the tree declares (0x004b6642, a jump through the object's vftable).
+// FUNCTION: STARFLEETOP 0x00589099
+void nAsyncShipProcedures::tTradeInShip::fn_00589099( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	input >> field_4c;
+
+	fn_00719050();
+
+	if( ( (const nDatabase::tID*)( (fn_005eae6a_owner&)field_4c ).fn_005eae6a() )->IsValid() && field_4c.fn_0055e613().IsValid() )
+	{
+		nStoredProcedureArguments::tGetClientCharacterRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 5 ), *(const nDatabase::tID*)( (fn_005eae6a_owner&)field_4c ).fn_005eae6a(), false );
+		field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress().Get(), 8, &request );
+	}
+	else
+	{
+		( (fn_00919f00_object*)this )->fn_004b6642();
+	}
+}
