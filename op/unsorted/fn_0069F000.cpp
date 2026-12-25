@@ -3,3 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 // ~tD3DViewSurfMgr (0x0069f350) is in unsorted/tD3DViewMgr.cpp, which expands it.
+
+#include "unsorted/tAsset.h"
+
+// HYPOTHESIS: the linker folded several functions that return 0 into this address; the symbol
+// table files it under tAsset, whose vftable holds it in slot 3.
+// FUNCTION: STARFLEETOP 0x0069f470
+c_00678500 *tAsset::vfunction4()
+{
+	return 0;
+}

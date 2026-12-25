@@ -35,3 +35,13 @@ tListMember &tListMember::operator=(tListMember &aMember)
     mNext = aMember.mNext;
     return *this;
 }
+
+// The destructor is the compiler's own: it destroys the name at +0x24.
+// FUNCTION: STARFLEETOP 0x00621490 ??1tgDir@@QAE@XZ
+
+// MATCH-ONLY: never called; it makes VC6 emit ~tgDir (STARFLEETOP 0x00621490) out of line in this
+// unit.
+void fn_00621490_emit( tgDir *dirs )
+{
+	delete [] dirs;
+}

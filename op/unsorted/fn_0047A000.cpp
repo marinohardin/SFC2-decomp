@@ -70,3 +70,19 @@ void tState_RunCampaign::fn_0047ad51()
 		}
 	}
 }
+
+// Unit-local stand-in: an object that keeps a number as text at +0x1204. The name is not known.
+struct fn_0047aff7_owner
+{
+	char field_00[0x1204];
+	std::string field_1204;
+	void fn_0047aff7( long value );
+};
+
+// FUNCTION: STARFLEETOP 0x0047aff7
+void fn_0047aff7_owner::fn_0047aff7( long value )
+{
+	std::stringstream stream;
+	stream << value;
+	field_1204 = stream.str();
+}
