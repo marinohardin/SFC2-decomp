@@ -29,6 +29,9 @@ public:
 	// HYPOTHESIS: 0x005f8066; 0x005fc090 passes the panel and a string of the client's character.
 	tMetaClientChatCtlrC( tMetaClientChatPanel* panel, const std::string& name );
 	virtual ~tMetaClientChatCtlrC();
+	// HYPOTHESIS: the parameters follow the panel's calls: 0x005fc4d3 passes the text typed, 0x005fc618 1 or 0.
+	void fn_005f9569( const std::string& text );
+	void fn_005fa649( bool value );
 
 protected:
 	// +0x04: not recovered.
