@@ -53,6 +53,8 @@ public:
 };
 
 #include "unsorted/fn_00510f11_record.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: the table of voice messages at 0x007ab110, ended by an id of -1.
 struct fn_007ab110_entry {
@@ -178,6 +180,51 @@ void fn_00510a85_object::fn_00510b55()
         if (fn_00510e29(entry.field_0x0))
             m31 = 1;
         ((fn_00510f8a_object*)this)->fn_00510f8a();
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00510c00
+void fn_00510a85_object::fn_00510c00(int param)
+{
+    if (m24 || param == m28)
+        return;
+    if (fn_00510e08(param) && m30)
+        return;
+    if (fn_00510e29(param) && m31)
+        return;
+    if (fn_00510e82() && fn_00510e08(param))
+        return;
+    if (fn_00510e82() && fn_00510e29(param))
+        return;
+    if (fn_00510ebb() && fn_00510e4a(param))
+        return;
+    if (fn_00510ee6() && fn_00510e75(param))
+        return;
+    int race = gObject_0092deb4->vfunction39();
+    for (fn_00510f11_record* p = (fn_00510f11_record*)m0c.m04; p != (fn_00510f11_record*)m14; p++) {
+        fn_00510f11_record rec = *p;
+        if (rec.m04 == param && rec.m00 == race) {
+            if (rec.m08 > m20)
+                return;
+            if (rec.m08 == 3 && (unsigned int)m08 >= 2)
+                return;
+            if (rec.m08 == 2 && (unsigned int)m08 >= 3)
+                return;
+            tObject_0051c280_arg entry;
+            entry.field_0x0 = param;
+            entry.field_0x8 = rec.m08;
+            entry.field_0xc = 0;
+            entry.field_0x10 = rec.m14;
+            if (rec.m0c == rec.m10) {
+                entry.field_0x4 = rec.m0c;
+            } else {
+                fn_0090be9c_type* source = g_0090be9c;
+                entry.field_0x4 = (int)((double)source->vfunction7() * (rec.m10 - rec.m0c + 1) / source->field_20) + rec.m0c;
+            }
+            ((fn_0051cf6d_owner*)this)->fn_0051cf6d(((std::list<tObject_0051c280_arg>*)this)->end(), entry);
+            ((fn_00510f8a_object*)this)->fn_00510fad();
+            return;
+        }
     }
 }
 
