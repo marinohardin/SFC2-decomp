@@ -171,6 +171,39 @@ const char * fn_0052da1d_owner::fn_0052da1d()
 	return m_24.c_str();
 }
 
+#include "unsorted/fn_00534950_object.h"
+
+// HYPOTHESIS: the class is unknown: it keeps a fn_00534950_object at +0x50 and, at +0x54, an object
+// whose value at +0x151c both members pass on.
+struct fn_0052da2a_data
+{
+	char	pad00[0x151c];
+	int	m_151c;
+};
+
+class fn_0052da2a_owner
+{
+public:
+	void fn_0052da2a(bool a1);
+	void fn_0052da42(bool a1);
+
+	char	pad00[0x50];
+	fn_00534950_object *	m_50;
+	fn_0052da2a_data *	m_54;
+};
+
+// FUNCTION: STARFLEETOP 0x0052da2a
+void fn_0052da2a_owner::fn_0052da2a(bool a1)
+{
+	m_50->fn_00534e42(m_54->m_151c, a1);
+}
+
+// FUNCTION: STARFLEETOP 0x0052da42
+void fn_0052da2a_owner::fn_0052da42(bool a1)
+{
+	m_50->fn_00534e59(m_54->m_151c, a1);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int gValue_0090b670;
 
