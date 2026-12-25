@@ -21,6 +21,9 @@ C_0060e11e *fn_0060e11e();
 
 // HYPOTHESIS: six control numbers, one for each of a player's ships.
 extern long g_00848530[6];
+// HYPOTHESIS: control numbers, two for each of the six players.
+extern long g_008484a0[6];
+extern long g_008484e8[6];
 // HYPOTHESIS: the global string manager; 0x00424d46 is called on it as a fn_00424d28_class.
 extern tStrMgrCore g_008f5118;
 
@@ -114,6 +117,69 @@ void tState_Multiplayer::fn_00472161()
 	}
 }
 
+// MATCH-ONLY: 0x00473194 ignores the object 0x00472356 and 0x00472a94 call it on, and other units
+// declare it as a plain function; this makes a member of it, so that the call uses this and this
+// keeps its register.
+typedef char *( tState_Multiplayer::*fn_00472a94_method )( tState_Multiplayer * );
+inline fn_00472a94_method fn_00472a94_member( char *( __stdcall *function )( tState_Multiplayer * ) )
+{
+    union
+    {
+        char *( __stdcall *function )( tState_Multiplayer * );
+        fn_00472a94_method member;
+    } cast;
+    cast.function = function;
+    return cast.member;
+}
+
+// HYPOTHESIS: gathers the session's settings, the players and the names of their ships into the
+// record gObject_0090b730 keeps.
+// FUNCTION: STARFLEETOP 0x00472356
+void tState_Multiplayer::fn_00472356()
+{
+	C_00472518 record;
+	record.m_00 = ((fn_004309ad_Object *)field_14)->m_0;
+	record.m_04 = ((fn_004309ad_Object *)field_14)->m_2;
+	record.m_08 = ((fn_004309ad_Object *)field_14)->m_6;
+	record.m_100 = *(int *)&field_1f78[8];
+	for (int i = 0; i < 6; i++)
+	{
+		record.m_134[i] = i;
+		record.m_10[i] = field_98[i];
+		if (fn_004d338b(g_008484a0[i]) == 1)
+			record.m_104[i] = fn_004d338b(g_008484e8[i]);
+		else
+			record.m_104[i] = 0;
+		if (record.m_104[i] == 0)
+		{
+			record.m_11c[i] = -2;
+			record.m_14c[i] = 0;
+		}
+		else
+		{
+			record.m_11c[i] = ((int *)&field_14[0x24])[i];
+			record.m_14c[i] = ((int *)field_8d8)[i];
+			C_004729a6_ship *ships = (C_004729a6_ship *)(this->*fn_00472a94_member(fn_00473194))((tState_Multiplayer *)i);
+			if (ships)
+			{
+				unsigned int j = 0;
+				int count = 0;
+				do
+				{
+					if (ships[j].m_00)
+					{
+						record.m_164[i * 3 + count] = ships[j].m_08;
+						record.m_434[i * 3 + count] = ships[j].m_30;
+						count++;
+					}
+					j++;
+				} while (j < 6 && count < record.m_14c[i]);
+			}
+		}
+	}
+	gObject_0090b730.fn_0060c883(record);
+}
+
 }	// namespace tState_Namespace_Multiplayer
 
 // FUNCTION: STARFLEETOP 0x00472518
@@ -167,20 +233,6 @@ void tState_Multiplayer::fn_00472a28( const char *name )
     fn_004be461();
     tString value(name);
     field_938 = value;
-}
-
-// MATCH-ONLY: 0x00473194 ignores the object 0x00472a94 calls it on, and other units declare it as a
-// plain function; this makes a member of it, so that the call uses this and this keeps its register.
-typedef char *( tState_Multiplayer::*fn_00472a94_method )( tState_Multiplayer * );
-inline fn_00472a94_method fn_00472a94_member( char *( __stdcall *function )( tState_Multiplayer * ) )
-{
-    union
-    {
-        char *( __stdcall *function )( tState_Multiplayer * );
-        fn_00472a94_method member;
-    } cast;
-    cast.function = function;
-    return cast.member;
 }
 
 // FUNCTION: STARFLEETOP 0x00472a94
