@@ -66,7 +66,7 @@ public:
 	const std::vector<fn_00576e12_entry>& fn_00576e12();
 
 	// HYPOTHESIS: makes a new database for a campaign. 0x0056c1af passes a campaign information
-	// built from the campaign file and saves the database next; it does not use a result.
+	// built from the campaign file and saves the database next, 0x0047d5a6 the selected one; no result is used.
 	void fn_00576602(const tCampaignInfo& campaignInfo);
 
 	// HYPOTHESIS: reads the campaign information of the save directory. Name, return type and
@@ -78,9 +78,9 @@ public:
 	// parameter types are inferred from the call in Save (0x0057679e), after fn_00576ad6 above.
 	void fn_00576c0e(tCampaignInfo* campaignInfo, const std::string& path);
 
-	// HYPOTHESIS: takes the information of the campaign to start; 0x0047d5a6 passes the address of
-	// the selected one.
-	void fn_00576602(const tCampaignInfo& campaignInfo);
+
+
+
 
 	// HYPOTHESIS: the entry of the campaign list at an index; name not known.
 	tCampaignInfo& fn_00576daa(int32u dbInfoIndex);
