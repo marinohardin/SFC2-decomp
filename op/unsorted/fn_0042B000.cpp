@@ -49,6 +49,20 @@ void fn_0042b270_tree::fn_0042b077()
 	mNil = 0;
 }
 
+// MATCH-ONLY: the library's destructor of the vector of tHexPoint, written out as the one at
+// 0x0042784e is, so that it has source lines here. tHexPoint.h declares it.
+// FUNCTION: STARFLEETOP 0x0042b0af
+template<>
+std::vector< tHexPoint >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b0af_use( std::vector< tHexPoint >* v ) { delete v; }
+
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
 {

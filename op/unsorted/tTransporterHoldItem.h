@@ -30,4 +30,16 @@ inline tTransporterHoldItem& tTransporterHoldItem::operator=( const tTransporter
 	return *this;
 }
 
+#include <vector>
+#include "unsorted/tHexPoint.h"
+
+// MATCH-ONLY: the linker shares the body at 0x0042b0af between this vector's destructor and the
+// vector of tHexPoint's (both elements are 0x14 bytes with a virtual destructor), and it is claimed
+// under tHexPoint's name; the cast calls it by that name.
+typedef std::vector< tHexPoint > fn_0042b0af_type;
+template<> inline std::vector< tTransporterHoldItem >::~vector()
+{
+	( (fn_0042b0af_type *)this )->fn_0042b0af_type::~fn_0042b0af_type();
+}
+
 #endif
