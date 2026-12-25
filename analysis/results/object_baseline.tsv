@@ -96,3 +96,25 @@ copy	-	??_GtNotifiee@@UAEPAXI@Z
 copy	-	??_GtObjBase@@UAEPAXI@Z
 copy	-	??_GtRequestWithResponse@nSwitch@@UAEPAXI@Z
 copy	-	?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z
+# Accepted 2026-12-25 (Wave 24, lanes G1 and E2):
+# Control family: built for size (game-release) in the units that claim them and for speed
+# (sdk-release) in the others, whose exact functions expand or reference them.
+copy	-	??1tButton@@UAE@XZ
+copy	-	??1tControl@@UAE@XZ
+copy	-	??1tPushBtnBase@@UAE@XZ
+copy	-	??1tSpriteCntl@@UAE@XZ
+copy	-	??1tVisStateObject@@UAE@XZ
+copy	-	??_GtControl@@UAEPAXI@Z
+copy	-	??_GtPushBtnBase@@UAEPAXI@Z
+copy	-	??_GtSpriteCntl@@UAEPAXI@Z
+copy	-	??_GtVisStateObject@@UAEPAXI@Z
+# Library stream members: built for size in the game's units and for speed in sdk-release ones, as
+# the accepted _Iput and operator<<(long).
+copy	-	??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@H@Z
+copy	-	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+copy	-	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+# The queue's destructors: built for size in the game's units and for speed in twfsys.cpp.
+copy	-	??1?$tQueue@VtwQueueName@@@@UAE@XZ
+copy	-	??_G?$tQueue@VtwQueueName@@@@UAEPAXI@Z
+# The notifiee set's _Init: built for size in the game's units and for speed in tScrollNotifier.cpp.
+copy	-	?_Init@?$_Tree@PAVtNotifiee@@PAV1@U_Kfn@?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@U?$less@PAVtNotifiee@@@4@V?$allocator@PAVtNotifiee@@@4@@std@@IAEXXZ
