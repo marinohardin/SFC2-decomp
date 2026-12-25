@@ -20,7 +20,7 @@ void tA3WpPnlBtn::vfunction51( int n )
 // FUNCTION: STARFLEETOP 0x004c9aa4
 void tA3WpPnlBtn::vfunction52( int index, tA3WeaponButton *button )
 {
-	field_184 = (fn_004d6863_owner *)button;
+	field_184 = button;
 	field_180 = index;
 	int id = (int)g_0092e4a0.fn_004d4687( (long)g_00854964[ field_180 ] );
 	tAsset *asset = (tAsset *)g_00c69100.fn_00677060( id );
