@@ -5,7 +5,7 @@
 fn_0074d8ad_Object g_00c3a6a0;
 
 #include "unsorted/fn_0060b5e6_Object.h"
-
+#include "unsorted/c_0060b6d0.h"
 
 
 
@@ -17,6 +17,12 @@ fn_0074d8ad_Object g_00c3a6a0;
 // FUNCTION: STARFLEETOP 0x0060b5f5
 // FUNCTION: STARFLEETOP 0x0060b5e6
 fn_0060b5e6_Object g_00c3a6b0;
+
+// FUNCTION: STARFLEETOP 0x0060b61c
+fn_0060b61c_Object::fn_0060b61c_Object()
+{
+	((c_0060b6d0 *)this)->fn_0060b715();
+}
 
 // FUNCTION: STARFLEETOP 0x0060b666
 fn_0060b61c_Object *fn_0060b666()

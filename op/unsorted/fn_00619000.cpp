@@ -68,6 +68,14 @@ fn_00619af0_owner::~fn_00619af0_owner()
 {
 }
 
+#include "unsorted/fn_00616000_Error.h"
+
+// FUNCTION: STARFLEETOP 0x00619b10
+fn_00616000_Error::fn_00616000_Error( const char* pName, const fn_00619a20_Context& context )
+	: fn_00619af0_owner( pName, context )
+{
+}
+
 // HYPOTHESIS: a sibling error class with vtable 0x007b6618; its thrower is unknown.
 class fn_00619b30_Error : public fn_00619af0_owner
 {

@@ -9,10 +9,13 @@
 #include "unsorted/fn_0090e008_class.h"
 #include "unsorted/fn_0090e00c_class.h"
 #include "unsorted/tMatchedMission.h"
+#include "unsorted/tObject_0090b730.h"
 
 extern bool g_00c3a688;
 extern fn_0090e00c_class *g_0090e00c;
 extern fn_0090e008_class *g_0090e008;
+extern bool g_0090e010;
+char fn_0046a713();
 tMatchedMission *fn_005edc3b();
 
 // HYPOTHESIS: the index of the save chosen in the panel; only this store is known.
@@ -64,6 +67,26 @@ void tPanelMgr::vfunction20()
 	fn_0060857a();
 	fn_005edc3b()->fn_005eded0();
 	g_0090e008->fn_005d46d3();
+}
+
+// FUNCTION: STARFLEETOP 0x00609ca5
+bool tPanelMgr::vfunction21()
+{
+	if( g_0090e008->fn_005d4753() )
+	{
+		gObject_0090b730.fn_0060ca42( 0 );
+		if( g_0090e008 != 0 )
+		{
+			delete g_0090e008;
+			g_0090e008 = 0;
+		}
+		if( g_0090e010 )
+			fn_0046a713();
+		fn_0046a713();
+		fn_00609ecc();
+		return true;
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00609ea3
