@@ -6,11 +6,11 @@
 #include <typeinfo.h>
 namespace nDataStore
 {
-// MATCH-ONLY: the destructor (0x006f8cd0) is implicit (base and member destructors), unclaimed.
-// FUNCTION: STARFLEETOP 0x006f8cb0
-tStreamable::tCRCFailed::~tCRCFailed()
-{
-}
+// The destructor is implicit (base and member destructors); the vftable brings both in.
+// FUNCTION: STARFLEETOP 0x006f8cb0 ??_GtCRCFailed@tStreamable@nDataStore@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006f8cd0 ??1tCRCFailed@tStreamable@nDataStore@@UAE@XZ
+
 
 // FUNCTION: STARFLEETOP 0x006f8d50
 void tStreamable::tCRCFailed::ReportException( const char* caughtDescription )

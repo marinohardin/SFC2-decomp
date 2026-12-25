@@ -54,7 +54,7 @@ public:
 	virtual unsigned char mEnableZTest(unsigned char);    // +0xc8 0x0069fe40, sets field_5fc6
 	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);    // +0x144 0x006b2230
 	virtual tGLSurface *mCreateTexture(long, const tGLPixFmt &, unsigned long, unsigned long, const tGLRgbQuad *);    // +0x148 0x006b2280
-	virtual tTexInfo *vfunction84(int);    // +0x14c 0x006b2500
+	virtual tGLSurface *mGetTexture(long);    // +0x14c 0x006b2500
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150 0x006b23c0
 	virtual tGLSurfMgr *mGetSurfMgr();    // +0x154 0x0069f480, returns field_1f68
 	virtual bool vfunction98(int, int, int, bool);    // +0x184 0x006b1050

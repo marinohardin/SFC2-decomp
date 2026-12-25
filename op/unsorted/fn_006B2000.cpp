@@ -33,3 +33,12 @@ tGLSurface *tSWView3D::mCreateTexture(long handle, const tGLPixFmt &format, unsi
 	}
 	return texture;
 }
+
+// The texture of a handle (1 to 0x1000), or none.
+// FUNCTION: STARFLEETOP 0x006b2500
+tGLSurface *tSWView3D::mGetTexture(long handle)
+{
+	if (handle <= 0 || handle > 0x1000)
+		return 0;
+	return field_1f6c[handle - 1];
+}
