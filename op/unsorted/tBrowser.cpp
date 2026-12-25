@@ -97,3 +97,15 @@ bool tBrowser::vfunction31( c_tListBox_Base_Event *event )
 	}
 	return handled;
 }
+
+// FUNCTION: STARFLEETOP 0x0068b320
+void tBrowser::vfunction8( const tRect *area )
+{
+	if ( field_90 && field_10 )
+	{
+		tRect	rect( field_34 );
+		rect.mClip( area );
+		if ( !rect.mIsEmpty() )
+			field_90->fn_0068d7a0( field_14, field_34.fn_0068b7d0(), area, field_64 & 1 );
+	}
+}

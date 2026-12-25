@@ -50,6 +50,9 @@ public:
 	virtual	~fn_0068d830_Item();
 
 	void	fn_0068d830( tRect rect );
+	// HYPOTHESIS: draws the page on the surface at a point, inside the area (0x0068b320); the
+	// flag is bit 0 of the browser's +0x64.
+	void	fn_0068d7a0( tSurface *surface, tPoint point, const tRect *area, unsigned char flag );
 	void	fn_0068db60();
 	void	fn_0068db40( int a );
 	// HYPOTHESIS: the arguments point into the parser at +0x80 and +0x8c (fn_00690a20).

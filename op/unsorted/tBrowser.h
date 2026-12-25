@@ -32,6 +32,8 @@ public:
 	virtual ~tBrowser();	// 0x0068b050
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tBrowser *scalar_deleting_destructor( unsigned char flags );
+	// 0x0068b320: draws the page when its rectangle meets the area given.
+	virtual void vfunction8( const tRect *area );
 	// 0x0068b860: sets the rectangle, parses the page into an item and takes it.
 	virtual void vfunction9( short left, short top, short right, short bottom );
 	// 0x0068b140: takes the size, the type and the page's name from a tBrowserAsset and loads the page.
