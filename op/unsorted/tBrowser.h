@@ -38,6 +38,13 @@ public:
 	virtual void vfunction9( short left, short top, short right, short bottom );
 	// 0x0068b140: takes the size, the type and the page's name from a tBrowserAsset and loads the page.
 	virtual void vfunction37( tAsset *asset );
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();	// HYPOTHESIS: 0x0068b120, claimed as fn_0068b120 below
+	// HYPOTHESIS: 0x0068b920: takes the path of the page loaded; 0x0068b3d0 passes it by value.
+	virtual void vfunction42( tPath path );
+	void fn_0068b9c0( tString &anchor );	// HYPOTHESIS: goes to the anchor named after the page's "#"
 	// 0x0068b200: an event of type 4 over a link of the page loads the link's target.
 	virtual bool vfunction31( c_tListBox_Base_Event *event );
 	void fn_0068b120();	// drops the parsed page; HYPOTHESIS: a vftable slot not declared here

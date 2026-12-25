@@ -9,7 +9,7 @@
 #include "unsorted/tAsset.h"	// tBrowserAsset
 
 // HYPOTHESIS: loads a page into the browser named, or into the one given when the name is empty.
-void fn_0068b3d0( tString page, tString name, tBrowser *browser );
+tBrowser *fn_0068b3d0( tString page, tString name, tBrowser *browser );
 
 // FUNCTION: STARFLEETOP 0x0068af90
 tBrowser::tBrowser()
