@@ -3,7 +3,6 @@
 
 #include "unsorted/tVarImageBtn.h"
 
-class fn_004d6863_owner;
 class tA3WeaponButton;
 class tArcButton;
 class tVarButtonGroup;
@@ -25,7 +24,7 @@ public:
 	virtual void vfunction43( int n );
 
 	int field_180;
-	fn_004d6863_owner *field_184;
+	tA3WeaponButton *field_184;	// HYPOTHESIS: the weapon button vfunction52 is given
 };
 
 // HYPOTHESIS: only part of the class is declared. 0x004d57ba overrides tVariableBtn's slot 53
@@ -91,6 +90,8 @@ public:
 	// 0x004d683d, declared below as a plain member; the two declarations should become this one.
 	virtual void vfunction64( int index, int n );
 	void fn_004d683d(int param_1, int param_2);
+	// 0x004c9b48 passes the pressed button's index: 0 for "Defense", 1 to 4 for the groups.
+	void fn_004d6863( int n );
 
 	tArcButton *field_1fc;	// the group's button for the weapon's arc (0x004d6501)
 	tA3WpPnlBtn *field_200;	// the group's "Defense" button (0x004d6501)

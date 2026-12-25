@@ -6,6 +6,19 @@
 
 #include <string>
 
+#include "unsorted/fn_005cf073_owner.h"
+#include "unsorted/tShipInGame.h"
+
+// HYPOTHESIS: the twenty objects of 0x14 bytes at +0x228 of the class below; only the call of
+// 0x005cf073 on each is evidence.
+// MATCH-ONLY: an inline constructor, so the call is made while the members are built.
+class fn_005297a0_Element : public fn_005cf073_owner
+{
+public:
+	fn_005297a0_Element() { fn_005cf073(); }
+	char m_00[0x14];
+};
+
 // HYPOTHESIS: the class of tSetupScript's two members has no name in the exe; only its
 // constructor (0x005297a0), its destructor (0x0052b2d1) and its size, the distance between the
 // two members, are used.
@@ -15,12 +28,45 @@ public:
 	fn_0052b2d1_Member();
 	~fn_0052b2d1_Member();
 
-	// HYPOTHESIS: the three strings are the members the destructor destroys; the rest is not known.
+	// HYPOTHESIS: the three strings are the members the destructor destroys, the arrays those the
+	// constructor builds; the rest is split as the assignment 0x0052c08f copies it.
 	std::string m_0;
-	char m_10[0x14f8 - 0x10];
+	int m_10;
+	int m_14;
+	int m_18;
+	int m_1c;
+	int m_20;
+	int m_24;
+	int m_28;
+	int m_2c[26];
+	int m_94[26];
+	int m_fc;
+	int m_100;
+	int m_104;
+	int m_108;
+	int m_10c;
+	int m_110[3];
+	tShipInGame m_11c[3];
+	int m_1f4;
+	int m_1f8[11];
+	int m_224;
+	fn_005297a0_Element m_228[20];
+	char m_3b8;
+	int m_3bc;
+	int m_3c0[16];
+	int m_400;
+	tShipInGame m_404[60];
+	int m_14e4;
+	int m_14e8;
+	int m_14ec;
+	int m_14f0;
+	int m_14f4;
 	std::string m_14f8;
 	std::string m_1508;
-	char m_1518[0x1528 - 0x1518];
+	int m_1518;
+	int m_151c;
+	int m_1520;
+	int m_1524;
 };
 
 class tString;

@@ -25,8 +25,63 @@ void __fastcall fn_005295ed(char* data)
         delete *(char**)(data + 0x14);
 }
 
-// HYPOTHESIS: a free __fastcall function on the same object; 0x0052960e takes it in ecx.
-void __fastcall fn_0052960e(char* data);
+#include "unsorted/tApplication.h"    // g_p008cc580
+
+// HYPOTHESIS: the name of the settings section the object is read from, "DebugScripts".
+extern const char* g_p008595f0;
+
+// HYPOTHESIS: the class of the object, by the stores in 0x0052960e; its name is not known. The
+// comments give the setting each member is read from.
+class fn_0052960e_Object
+{
+public:
+    // Reads the settings, once.
+    void fn_0052960e();
+
+    bool field_0;       // set once the settings are read
+    char field_1;       // AutoRunScript
+    char* field_4;      // ScriptName
+    int field_8;        // Race
+    int field_c;        // SaveGame
+    bool field_10;      // MultiPlayer
+    char* field_14;     // MultiGameName
+    bool field_18;      // MultiAIControlOn
+};
+
+// FUNCTION: STARFLEETOP 0x0052960e
+void fn_0052960e_Object::fn_0052960e()
+{
+    if (field_0)
+        return;
+    field_0 = true;
+    field_1 = g_p008cc580->vfunction5(g_p008595f0, "AutoRunScript", 0);
+    if (field_1)
+    {
+        int length = g_p008cc580->vfunction9(g_p008595f0, "ScriptName", 0, 0, 0);
+        field_4 = new char[length + 1];
+        g_p008cc580->vfunction9(g_p008595f0, "ScriptName", 0, field_4, length);
+        field_8 = g_p008cc580->vfunction5(g_p008595f0, "Race", 0);
+        field_c = g_p008cc580->vfunction5(g_p008595f0, "SaveGame", -1);
+        if (g_p008cc580->vfunction5(g_p008595f0, "MultiPlayer", 0))
+            field_10 = true;
+        else
+            field_10 = false;
+        length = g_p008cc580->vfunction9(g_p008595f0, "MultiGameName", 0, 0, 0);
+        field_14 = new char[length + 1];
+        g_p008cc580->vfunction9(g_p008595f0, "MultiGameName", 0, field_14, length);
+        if (g_p008cc580->vfunction5(g_p008595f0, "MultiAIControlOn", 0))
+            field_18 = true;
+        else
+            field_18 = false;
+    }
+}
+
+// MATCH-ONLY: the three functions below are claimed as free functions on the object's bytes; this
+// makes their call the member's.
+inline void fn_0052960e(char* data)
+{
+    ((fn_0052960e_Object*)data)->fn_0052960e();
+}
 
 // FUNCTION: STARFLEETOP 0x00529741
 char __fastcall fn_00529741(char* data)

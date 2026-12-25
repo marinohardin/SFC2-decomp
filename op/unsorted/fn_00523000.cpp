@@ -211,15 +211,19 @@ tAIData *fn_0090bed4_Object::fn_0052327e(int param_1, char param_2)
 			if (!param_2 && m_16dc[pData->m_10 * 12] != 0)
 				m_16dc[pData->m_10 * 12] = 0;
 			return pData;
+		} else {
+			unsigned char slot = fn_00523370(param_1, param_2);
+			if (slot != 0xff) {
+				tAIData *pNew = new tAIData(slot, param_1);
+				((vfunction33_result *) pObject)->fn_00410239((int) pNew);
+				return pNew;
+			} else {
+				return NULL;
+			}
 		}
-		char slot = fn_00523370(param_1, param_2);
-		if (slot != -1) {
-			pData = new tAIData(slot, param_1);
-			pObject->fn_00410239(pData);
-			return pData;
-		}
+	} else {
+		return NULL;
 	}
-	return NULL;
 }
 
 // FUNCTION: STARFLEETOP 0x00523344

@@ -7,12 +7,14 @@
 
 #include "unsorted/fn_0052e3a5_owner.h"
 #include "unsorted/fn_00426e9b_Class.h"
+#include "unsorted/fn_0058b434_owner.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_0096ed60.h"
 
 class tObject_0090be60;
 extern tObject_0090be60 *gObject_0090be60;
 extern tEntityMgr g_008e1060;
+extern fn_0058b434_owner* g_0096f0d4;
 
 // HYPOTHESIS: the class is not known; only the two strings its destructor destroys, at +0x04 and
 // +0x18, are declared.
@@ -32,6 +34,22 @@ fn_0052be16_owner::~fn_0052be16_owner()
 {
 }
 
+// HYPOTHESIS: loads the ship list, once; the second file name, left empty, is the fighters'
+// (0x0058d7fa passes both).
+// FUNCTION: STARFLEETOP 0x0052be58
+void tObject_0096ed60::fn_0052be58()
+{
+	m_a8 = false;
+	m_34.fn_0052dbc7();
+	if (!g_0096f0d4) {
+		g_0096f0d4 = new fn_0058b434_owner;
+		m_32c = true;
+		std::string shipSpecs("Assets/Specs/ShipList.txt");
+		std::string fighterSpecs;
+		g_0096f0d4->fn_0058b957(shipSpecs, fighterSpecs);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0052bf32
 void tObject_0096ed60::fn_0052bf32()
 {
@@ -47,4 +65,24 @@ void tObject_0096ed60::fn_0052bf32()
 		m_48 = 0;
 		m_34.clear();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0052bf92
+bool tObject_0096ed60::fn_0052bf92(const char *aName)
+{
+	fn_0052bf32();
+	for (int i = 0; i < 20; i++) {
+		m_bd[i] = false;
+		m_a9[i] = false;
+		m_d1[i] = false;
+		m_e8[i] = -1;
+		m_138[i] = 0;
+	}
+	m_48 = new fn_0052e3a5_owner((int)this);
+	if (m_48->fn_0052e41e(aName) == 0) {
+		return true;
+	}
+	delete m_48;
+	m_48 = 0;
+	return false;
 }

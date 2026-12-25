@@ -226,7 +226,8 @@ public:
     // HYPOTHESIS: slot 7; 0x004550e7 passes it that handle, then clears it.
     virtual void vfunction8(int handle);
     virtual void vfunction9();
-    virtual void vfunction10();
+    // HYPOTHESIS: slot 9 (offset 0x24); 0x00510b55 passes it a voice message and -1, keeps the handle.
+    virtual int vfunction10(int event, int value);
     virtual void vfunction11();
     virtual void vfunction12();
     virtual int vfunction13(int value); // slot 12; 0x00454930 keeps the result as slot 13's handle

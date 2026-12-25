@@ -130,12 +130,12 @@ fn_004ce28c_Text *fn_004ce28c_Text::fn_004ce28c( const tString &s )
 	return this;
 }
 
-// HYPOTHESIS: seven fields are initialized at 0x004ce41b.
-struct t_004ce41b
-{
-    int field_00, field_04, field_08, field_0c, field_10, field_14, field_18;
-    t_004ce41b();
-};
+#include "unsorted/t_004ce41b.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004ce41b
 t_004ce41b::t_004ce41b()
@@ -167,6 +167,39 @@ class tObjBase;
 
 // HYPOTHESIS: the signature is the symbol table's; what it returns here is a font.
 tObjBase *fn_004be773( int name, int size );
+
+// HYPOTHESIS: sets the object up with the font a string names (its commands give the offsets) in the
+// size in the low byte of a2; the high byte of a2 selects m_18.
+// FUNCTION: STARFLEETOP 0x004ce447
+void fn_004c229e_owner::fn_004ce447( const tString &font, int a1, int a2 )
+{
+	switch( (unsigned int)a2 >> 24 )
+	{
+	default:
+		m_18 = 0;
+		break;
+	case 4:
+		m_18 = 3;
+		break;
+	case 3:
+		m_18 = 2;
+		break;
+	case 2:
+		m_18 = 1;
+		break;
+	}
+	fn_004ce28c_Text text;
+	text.fn_004ce28c( font );
+	m_10 = (int)text.field_00;
+	m_14 = text.field_04;
+	m_04 = text.field_80;
+	m_08 = text.field_84;
+	m_0c = a1;
+	if( m_00.field_00 )
+		( (tBitmapFontEx *)m_00.field_00 )->vfunction11();
+	const char *name = text.field_08[ 0 ] ? text.field_08 : 0;
+	m_00.field_00 = (t_004ce434_target *)fn_004be773( (int)name, a2 & 0xff );
+}
 
 // HYPOTHESIS: the argument is the address of another object of the class; the int type is the one
 // 0x004c229e passes on.

@@ -53,6 +53,10 @@ public:
 	void fn_00527ba5(char index, float* start, float* end);
 	tShipFlightPath(const tShipFlightPath& other);
 	virtual void vfunction1();
+	// HYPOTHESIS: slot 1; 0x00528b17 and 0x00528ddb call it on each path they return.
+	virtual void vfunction2();
+	// HYPOTHESIS: 0x00528698 is a member because it draws the elements of the path in ecx.
+	void fn_00528698(class tView3D* view);
 	float field_8;
 	float field_c;
 	long field_10;

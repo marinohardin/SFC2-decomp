@@ -66,13 +66,22 @@ public:
 // asked for (0x0050d95c sets it), and the last name was handed out.
 struct fn_0050d91b_element
 {
-	long field_0;
+	// HYPOTHESIS: the file it plays from (0x0050d9b9 sets it to the zip's).
+	tBasicFile *field_0;
 	fn_0050cc11_type *field_4;
 	fn_0050cc11_type *field_8;
 	const char *field_c;
-	char pad_10[0x14];
+	// HYPOTHESIS: a flag and three values that 0x0050d5ec sets when it starts an object.
+	char field_10;
+	char pad_11[0x3];
+	// HYPOTHESIS: the position and size of the wave data, the bytes left to play and the position
+	// to read next (0x0050d9b9, 0x0050d7ed).
+	long field_14;
+	unsigned long field_18;
+	unsigned long field_1c;
+	long field_20;
 	volatile char field_24;	// HYPOTHESIS: volatile, shared with the callback thread
-	char field_25;
+	volatile char field_25;	// HYPOTHESIS: volatile, as field_24
 	char pad_26[0x2];
 };
 
@@ -89,10 +98,12 @@ public:
 	// HYPOTHESIS: reads param_4 rows below row param_3, at column param_5, as links from an object
 	// of field_3b8 to another; param_2 is the object the block belongs to.
 	char fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
-	// HYPOTHESIS: loads the music from a zip and its table
-	void fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
-	// HYPOTHESIS: looks up a music track; sets *param_2 when found.
-	void fn_0050d5ec( long param_1, char *param_2 );
+	// HYPOTHESIS: reads a table's blocks of links, each below a row that names its object.
+	char fn_0050d40c( ParseTabData *param_1 );
+	// HYPOTHESIS: loads the music from a zip and its table; zero when a step failed.
+	char fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
+	// HYPOTHESIS: asks for a music track by number; sets *param_2 when it starts at once.
+	void fn_0050d5ec( unsigned short param_1, char *param_2 );
 	// HYPOTHESIS: the current track's playback rate, sample format, type flags and ADPCM block size.
 	void fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 );
 	// HYPOTHESIS: whether an element has both its values; it asserts the index is 0 or 1.
@@ -101,6 +112,8 @@ public:
 	void fn_0050d95c( char param_1 );
 	// HYPOTHESIS: the next name an element plays, or 0 at the end.
 	const char *fn_0050dbd4( long param_1 );
+	// HYPOTHESIS: opens the named music file for an element; zero when it is not a wave file.
+	char fn_0050d9b9( const char *param_1, unsigned short param_2 );
 	// HYPOTHESIS: a value of the playing music, read by vfunction23.
 	long fn_0050d7d8();
 	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
@@ -109,7 +122,7 @@ public:
 	// HYPOTHESIS: the layout from the constructor (0x0050cab5) and the members above.
 	// HYPOTHESIS: volatile where the original stores a constant with a plain mov, as these are
 	// shared with the callback thread.
-	volatile unsigned short field_0;
+	volatile short field_0;	// signed: 0x0050d5ec reads it with movsx
 	volatile char field_2;
 	char field_3;
 	volatile char field_4;
@@ -122,7 +135,7 @@ public:
 	tBasicFile *field_2b4;
 	char field_2b8[0x100];	// HYPOTHESIS: the name 0x0050dbd4 answers
 	std::list<int> field_3b8;
-	long field_3c4;
+	tSndMgr_Miles *field_3c4;
 };
 
 typedef char fn_0050cb59_object_size_is_0x3c8[sizeof(fn_0050cb59_object) == 0x3c8 ? 1 : -1];
