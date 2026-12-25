@@ -203,6 +203,10 @@ public:
 #ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
 	~c_00684c00();
 #endif
+	// HYPOTHESIS: the stream reader and writer; tTextEditAsset's slots 6 and 5 (0x006983d0,
+	// 0x00698300) go on with the stream they return.
+	tStream& fn_00684c30( tStream& s );
+	tStream& fn_00684c90( tStream& s );
 
 	unsigned char field_00[ 0x30 ];
 	short field_30;	// HYPOTHESIS: tTextEditAsset's constructor (0x006980b0) clears it
@@ -216,6 +220,8 @@ class tControlAsset : public tAsset
 public:
 	tControlAsset();
 	virtual ~tControlAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x00684a30
+	virtual tStream& vfunction6( tStream& s );	// 0x00684a50
 
 	int field_5C;
 	c_00678500 field_60;
@@ -291,6 +297,8 @@ class tTextEditAsset : public tControlAsset
 public:
 	tTextEditAsset();
 	virtual ~tTextEditAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 	void *scalar_deleting_destructor( unsigned char flags );
 
 	// HYPOTHESIS: field names and types unknown; the constructor (0x006980b0) shows the members.

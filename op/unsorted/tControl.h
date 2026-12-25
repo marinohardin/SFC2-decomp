@@ -64,6 +64,15 @@ public:
 	int field_e0;	// HYPOTHESIS: flags; tPushBtnBase::vfunction47 (0x00686750) tests bit 1
 };
 
+// MATCH-ONLY: the original expands the destructor (0x004c0861) in tTextEdit's (0x00698480); a unit
+// that expands it defines TCONTROL_INLINE_DESTRUCTOR.
+#ifdef TCONTROL_INLINE_DESTRUCTOR
+inline tControl::~tControl()
+{
+	fn_00686060();
+}
+#endif
+
 typedef char tControl_size_is_0xe4[ sizeof( tControl ) == 0xe4 ? 1 : -1 ];
 
 #endif	// tControl_h
