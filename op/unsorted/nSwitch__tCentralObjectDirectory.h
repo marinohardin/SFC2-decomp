@@ -23,6 +23,11 @@ namespace nSwitch
 		// HYPOTHESIS: a message handler of this class: it calls slot 26 of the object directory's
 		// table and lies between this class's functions and the proxy's.
 		void fn_007230b0( const nDataStore::tBuffer* buffer );
+		// Slot 5: dispatches a message to the three handlers, or to the base's asserting body.
+		virtual void	fn_slot5( int32u arg1, int32u arg2 );	// 0x00723ac0
+		// HYPOTHESIS: the two other handlers take the buffer, as 0x007230b0 does.
+		void fn_00723700( const nDataStore::tBuffer* buffer );
+		void fn_007232f0( const nDataStore::tBuffer* buffer );
 	};
 
 };

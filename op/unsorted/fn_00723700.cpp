@@ -12,23 +12,30 @@
 extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/fn_00723b90_owner.h"
+#include "unsorted/nSwitch__tCentralObjectDirectory.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+namespace nSwitch
+{
+// FUNCTION: STARFLEETOP 0x00723ac0
+void tCentralObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
+{
+	switch( arg1 )
+	{
+	default:
+		tObjectDirectory::fn_slot5( arg1, arg2 );
+		break;
+	case 2:
+		fn_007232f0( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 1:
+		fn_00723700( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 0:
+		fn_007230b0( (const nDataStore::tBuffer*)arg2 );
+		break;
+	}
+}
+}
 
 // FUNCTION: STARFLEETOP 0x00723b90
 void fn_00723b90_owner::fn_00723b90()

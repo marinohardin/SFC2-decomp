@@ -17,6 +17,7 @@ namespace nSwitch { class tUnPublishUniqueName : public nDataStore::tStreamable
 		tUnPublishUniqueName( const tUniqueName& name, const tAddress& address1, const tAddress& address2 );
 		virtual void StreamOut( nDataStore::tOutput& output ) const;	// 0x0072ed50
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072ed90
+		tUnPublishUniqueName* scalar_deleting_destructor( unsigned char flags );	// 0x0072ecb0
 
 		tUniqueName field_0c;
 		tAddress field_3c;
