@@ -5,14 +5,13 @@
 
 #include <new>
 
-// HYPOTHESIS: only the virtual destructor is known; it is empty, as the deleting destructor ends
-// with only the class's vftable store.
-class tQBoxRectList
-{
-public:
-    virtual ~tQBoxRectList() {}
-    void* scalar_deleting_destructor(unsigned char flags);
-};
+// The class is in unsorted/tQBoxRectList.h; empty lines keep the line numbers.
+#include "unsorted/tQBoxRectList.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00673860
 void* tQBoxRectList::scalar_deleting_destructor(unsigned char flags)
