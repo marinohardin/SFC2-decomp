@@ -476,11 +476,14 @@ nDataStore::tOutput& fn_0054a96f( nDataStore::tOutput& output, const std::vector
 	return output;
 }
 
-// HYPOTHESIS: the callee is unnamed; it reads as the vector's reserve.
+// Defined below (0x0054abc5).
+template<> void std::vector< long >::reserve( size_type _N );
+
+// MATCH-ONLY: hands the call in the reader below on to the vector's reserve.
 class fn_0054abc5_owner
 {
 public:
-	void fn_0054abc5( int32u size );
+	void fn_0054abc5( int32u size ) { ((std::vector< long >*)this)->reserve( size ); }
 };
 
 // HYPOTHESIS: the vector reader that pairs with the writer above; the casts name the folded
@@ -504,4 +507,75 @@ nDataStore::tInput& fn_0054a9c5( nDataStore::tInput& input, std::vector< long >&
 	}
 
 	return input;
+}
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here, after
+// 0x0054a6d1 and before the function below, which keeps no unwind state for its returned copy.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// Returns the next piece of a text up to the separator and moves the position past it; the piece is
+// empty at the end of the text.
+// HYPOTHESIS: the cast. The original compares the position as a signed number.
+// FUNCTION: STARFLEETOP 0x0054aa2a
+std::string fn_0054aa2a( const std::string& text, const std::string& separator, std::string::size_type& position )
+{
+	int count = 0;
+	std::string piece;
+
+	std::string::const_iterator i = text.begin();
+	for( int skip = 0; skip < (int)position && i != text.end(); skip++ )
+		i++;
+
+	while( i != text.end() )
+	{
+		std::string::const_iterator s = separator.begin();
+		while( s != separator.end() && *i == *s )
+			s++;
+		if( s != separator.end() )
+			break;
+		i++;
+		count++;
+	}
+
+	while( i != text.end() )
+	{
+		piece.append( 1, *i );
+		i++;
+		count++;
+
+		std::string::const_iterator s = separator.begin();
+		while( s != separator.end() && *i != *s )
+			s++;
+		if( s != separator.end() )
+			break;
+	}
+
+	position += count;
+	return piece;
+}
+
+// The library's vector::reserve for the list of longs that the reader above fills.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054abc5
+template<> void std::vector< long >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
 }
