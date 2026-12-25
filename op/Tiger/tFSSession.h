@@ -234,6 +234,8 @@ public:
 
 	// Sets the volume's own cookie (+0x34) and returns it (STARFLEETOP 0x00634e50).
 	tVolume	mCookie( tVolume &cookie );
+	// HYPOTHESIS: the session, as tVolIterParent hands it to tCookieManager's mMake.
+	tSession	fn_006358e0_session( void )	{ return f_2c; }
 
 	// The name, which mGetName returns and the comparisons compare; the session, built by the
 	// constructors; and the volume's own cookie, which twVolume::mGetRoot passes to the root

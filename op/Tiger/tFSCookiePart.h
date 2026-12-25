@@ -21,6 +21,8 @@ public:
 	// Virtual: the constructor stores the class's vftable (STARFLEETOP 0x0079934c).
 	virtual ~tFileSystemCookieManager();
 	tFSSession	*mResolve( tSession &session );
+	// Out of line in the exe (STARFLEETOP 0x006354c0).
+	tVolume	mMake( tVolumeType &volume );
 	// Out of line in the exe (STARFLEETOP 0x006357d0), as twDir::mGetPathIterator calls it.
 	tPath	mMake( tPathType &path );
 	// HYPOTHESIS: the directory overload, which twDir::mGetDirIterator (STARFLEETOP 0x00632040) has

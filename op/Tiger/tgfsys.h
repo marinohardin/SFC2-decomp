@@ -176,6 +176,9 @@ public:
 	// 0x0061f2f0) returns an empty tVolume that stores the invalid session after the vtable
 	// pointer, while tgVolume::tgVolume (STARFLEETOP 0x00622500) does not.
 	tVolume( int ) { fSession = tSession(); }
+	// HYPOTHESIS: a constructor taking the cookie, which hands it to tCookie's (STARFLEETOP
+	// 0x00635770), as tFileSystemCookieManager::mMake (STARFLEETOP 0x006354c0) makes a new cookie.
+	tVolume( int32u cookie ): tCookie( cookie ) {}
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the argument copy in
 	// tVolIterator::mAdd (STARFLEETOP 0x0061f1d0) stores the session cookie after the tVolume
 	// vtable pointer.
