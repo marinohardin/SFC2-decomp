@@ -29,6 +29,8 @@ public:	char fn_00571a58_pad[4];
 	void fn_005de471(fn_00571a58_inner* pos, unsigned int m, int arg);
 	// HYPOTHESIS: the same insert for tPoliticalTensionMatrix (0x005722e0, in fn_00572000.cpp).
 	void fn_005722e0(fn_00571a58_inner* pos, unsigned int m, int arg);
+	// HYPOTHESIS: the same insert for tNewsStory (0x0057253a, in fn_00572000.cpp).
+	void fn_0057253a(fn_00571a58_inner* pos, unsigned int m, int arg);
 };
 
 #endif // fn_00571a58_owner_h

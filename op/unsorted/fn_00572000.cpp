@@ -152,6 +152,87 @@ void fn_00571a58_owner::fn_005722e0(fn_00571a58_inner* pos, unsigned int m, int 
 	}
 }
 
+#include <memory>
+#include "unsorted/tNewsStory.h"
+
+// The element's construction is claimed in unsorted/fn_0055CA3E.cpp (0x0055cbc6).
+namespace std
+{
+template<> void _Construct( tNewsStory* _P, const tNewsStory& _V );
+}
+
+// HYPOTHESIS: the STL vector of tNewsStory (an allocator byte, then first, last and end), with the
+// library's helpers inlined, as fn_005722e0_vector above.
+struct fn_0057253a_vector
+{
+	char m00;
+	tNewsStory *_First;
+	tNewsStory *_Last;
+	tNewsStory *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(tNewsStory *_F, tNewsStory *_L)
+		{for (; _F != _L; ++_F)
+			_F->~tNewsStory(); }
+	tNewsStory *_Ucopy(const tNewsStory *_F, const tNewsStory *_L, tNewsStory *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			std::_Construct(_P, *_F);
+		return (_P); }
+	void _Ufill(tNewsStory *_F, unsigned int _N, const tNewsStory &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			std::_Construct(_F, _X); }
+	tNewsStory *_Allocate(int _N, tNewsStory *)
+		{if (_N < 0)
+			_N = 0;
+		return ((tNewsStory *)operator new((unsigned int)_N * sizeof (tNewsStory))); }
+	void _Fill(tNewsStory *_F, tNewsStory *_L, const tNewsStory &_X)
+		{for (; _F != _L; ++_F)
+			*_F = _X; }
+	tNewsStory *_Copy_backward(tNewsStory *_F, tNewsStory *_L, tNewsStory *_X)
+		{while (_F != _L)
+			*--_X = *--_L;
+		return (_X); }
+};
+
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X), a member of the class its caller 0x00571acd uses;
+// arg is the address of the value, an int as in 0x00571acd, which passes its own on.
+// MATCH-ONLY: the casts name the vector above, which has the element type and helpers.
+// FUNCTION: STARFLEETOP 0x0057253a
+void fn_00571a58_owner::fn_0057253a(fn_00571a58_inner* pos, unsigned int m, int arg)
+{
+	fn_0057253a_vector *v = (fn_0057253a_vector *)this;
+	tNewsStory *p = (tNewsStory *)pos;
+	const tNewsStory &x = *(const tNewsStory *)arg;
+	if ((unsigned int)(v->_End - v->_Last) < m)
+	{
+		unsigned int n = v->size() + (m < v->size() ? v->size() : m);
+		tNewsStory *s = v->_Allocate(n, (tNewsStory *)0);
+		tNewsStory *q = v->_Ucopy(v->_First, p, s);
+		v->_Ufill(q, m, x);
+		v->_Ucopy(p, v->_Last, q + m);
+		v->_Destroy(v->_First, v->_Last);
+		operator delete(v->_First);
+		v->_End = s + n;
+		v->_Last = s + v->size() + m;
+		v->_First = s;
+	}
+	else if ((unsigned int)(v->_Last - p) < m)
+	{
+		v->_Ucopy(p, v->_Last, p + m);
+		v->_Ufill(v->_Last, m - (v->_Last - p), x);
+		v->_Fill(p, v->_Last, x);
+		v->_Last += m;
+	}
+	else if (0 < m)
+	{
+		v->_Ucopy(v->_Last - m, v->_Last, v->_Last);
+		v->_Copy_backward(p, v->_Last - m, v->_Last);
+		v->_Fill(p, p + m, x);
+		v->_Last += m;
+	}
+}
+
 // HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005728e6 copies the value.
 struct fn_005727a2_key
 {
