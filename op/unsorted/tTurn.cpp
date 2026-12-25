@@ -5,6 +5,13 @@
 
 #include <sstream>
 
+// MATCH-ONLY: never called; VC6 emits the library's ~locale here, so that it is known not to throw
+// when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_00541618_locale_use( std::locale* locale )
+{
+	locale->~locale();
+}
+
 // FUNCTION: STARFLEETOP 0x00541618
 tTurn::tTurn()
 {

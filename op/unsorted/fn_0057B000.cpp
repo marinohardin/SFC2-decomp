@@ -14,6 +14,13 @@
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/tAddressMgr.h"
 
+// MATCH-ONLY: never called; VC6 emits the library's ~locale here, so that it is known not to throw
+// when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_0057b07e_locale_use( std::locale* locale )
+{
+	locale->~locale();
+}
+
 using nException::tBaseException;
 
 // Defined in unsorted/fn_0053F000.cpp and unsorted/fn_0053D691.cpp.
