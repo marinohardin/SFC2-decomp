@@ -342,7 +342,7 @@
 
 // MATCH-ONLY: declared with its reason in Tiger/tCountMap.h.
 template <class tCookieType, class tObjectType>
-inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolve( tCookieType &cookie )
+inline tCountMap<tCookieType,tObjectType,std::less<tCookieType> >::iterator tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mFind( tCookieType &cookie )
 {
 	int32u	index = cookie.fCookie & 0xff;
 	tMap::iterator it( fValues.fMaps[index].fHead );
@@ -350,20 +350,17 @@ inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolv
 	for ( ; it.fNode != 0; it++ )
 		if ( !( (*it).fKey != cookie ) )
 			break;
+	return it;
+}
+
+template <class tCookieType, class tObjectType>
+inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mCheckedIndex( tMap::iterator it, tCookieType &cookie )
+{
 	if ( it.fNode == 0 || it.fNode->fCount == 0 )
 		throw "Use of invalid cookie to resolve an item";
 	return fValues.fn_0061d8b0_index( cookie );
 }
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -936,13 +933,13 @@ tString &tVolume::mGetName( void )
 	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061ed50_mResolve( *this ).mGetName();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName: the thrown
-// string and operator++'s result have separate slots there. The slot is not recovered; the
-// instructions otherwise agree.
+// MATCH-ONLY: the resolve in its two halves; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061d8b0
 tString tVolume::mGetSortName( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d8b0_mResolve( *this ).mGetSortName();
+	tCookieManager<tVolume,twVolume>	&cookies = BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies;
+	return cookies.fn_0061d8b0_mCheckedIndex( cookies.fn_0061d8b0_mFind( *this ), *this ).mGetSortName();
 }
 
 // The original holds this in ebx and the part search's index in ebp, where this build swaps the
@@ -1010,13 +1007,13 @@ tDir tDir::mGetNamedDir( tString &name )
 	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061e160_mResolve( *this ).mGetNamedDir( name );
 }
 
-// As tVolume::mGetSortName (STARFLEETOP 0x0061d8b0). The original frame is 4 bytes larger (operator++'s
-// result has its own slot). Tried: search in a helper, by value or reference, or its result named (no change);
-// test in one, alone or with operator[] (4 too many); it declared, then assigned (4 fewer); a count helper.
+// MATCH-ONLY: the resolve in its two halves, as in tVolume::mGetSortName (STARFLEETOP 0x0061d8b0);
+// Tiger/tCountMap.h has the reason.
 // FUNCTION: STARFLEETOP 0x0061e3a0
 tPath tDir::mGetNamedFile( tString &name )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d8b0_mResolve( *this ).mGetNamedFile( name );
+	tCookieManager<tDir,twDir>	&cookies = BindPart( tFSCookiePart )->fFSCookies.fDirCookies;
+	return cookies.fn_0061d8b0_mCheckedIndex( cookies.fn_0061d8b0_mFind( *this ), *this ).mGetNamedFile( name );
 }
 
 // MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.

@@ -7,6 +7,78 @@ class c_tNetControl_8D00;
 
 extern c_tNetControl_8D00 *g_00c3b628;
 
+#include "unsorted/fn_0060f640_str.h"
+#include "unsorted/Integer.h"
+#include <string.h>
+
+// FUNCTION: STARFLEETOP 0x0060f640
+fn_0060f640_str::fn_0060f640_str( const char * s )
+{
+	m04 = 0;
+	m08 = 0;
+	fn_0060f810( s );
+}
+
+// MATCH-ONLY: the original assigns through 0x0060f790, which the casts name.
+// FUNCTION: STARFLEETOP 0x0060f670
+fn_0060f640_str::fn_0060f640_str( const fn_0060f640_str & other )
+{
+	m04 = 0;
+	m08 = 0;
+	*(CryptoPP::Integer*)this = *(const CryptoPP::Integer*)&other;
+}
+
+// The deleting destructor 0x0060f620 is not claimed: no symbol or name in the evidence says what
+// it is.
+// FUNCTION: STARFLEETOP 0x0060f6a0
+fn_0060f640_str::~fn_0060f640_str()
+{
+	if ( m04 )
+	{
+		::operator delete( m04 );
+		m04 = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0060f6f0
+bool fn_0060f640_str::fn_0060f6f0( const fn_0060f640_str & other ) const
+{
+	if ( m04 && other.m04 )
+		return strcmp( m04, other.m04 ) == 0;
+	if ( !m08 && !other.m08 )
+		return true;
+	return false;
+}
+
+// HYPOTHESIS: 0x0060f790 is this class's assignment; it is named for Integer's (library lead).
+// FUNCTION: STARFLEETOP 0x0060f790
+CryptoPP::Integer &CryptoPP::Integer::operator=( const Integer &t )
+{
+	if ( this == &t )
+		return *this;
+	fn_0060f640_str *self = (fn_0060f640_str *)this;
+	const fn_0060f640_str &other = *(const fn_0060f640_str *)&t;
+	if ( self->m04 )
+	{
+		::operator delete( self->m04 );
+		self->m04 = 0;
+	}
+	int length = other.m08;
+	if ( !length )
+	{
+		self->m04 = 0;
+		self->m08 = 0;
+	}
+	else
+	{
+		self->m04 = new char[length + 1];
+		self->m08 = length;
+		if ( self->m04 )
+			memcpy( self->m04, other.m04, length + 1 );
+	}
+	return *this;
+}
+
 // HYPOTHESIS: the parameter is unused; its type follows the caller in tNetControl.cpp.
 // FUNCTION: STARFLEETOP 0x0060f880
 c_tNetControl_8D00 *fn_0060f880( int n )
@@ -20,6 +92,7 @@ class fn_0060f950_Object
 public:
 	fn_0060f950_Object();
 	~fn_0060f950_Object();
+	fn_0060f950_Object* fn_0060fce0( unsigned char flags );
 };
 // FUNCTION: STARFLEETOP 0x0060f8e0
 // FUNCTION: STARFLEETOP 0x0060f8d0
@@ -116,6 +189,16 @@ public:
 
 
 
+
+// MATCH-ONLY: the scalar deleting destructor is written out as a member.
+// FUNCTION: STARFLEETOP 0x0060fce0
+fn_0060f950_Object* fn_0060f950_Object::fn_0060fce0( unsigned char flags )
+{
+	this->~fn_0060f950_Object();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
+}
 
 // The maps' destructors.
 // FUNCTION: STARFLEETOP 0x0060fd00

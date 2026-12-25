@@ -324,10 +324,13 @@ public:
 
 	// MATCH-ONLY: mResolve as tVolume::mGetSortName (STARFLEETOP 0x0061d8b0) has it, with the
 	// bucket index held in a local for the search (the original folds the index's increment into
-	// the lea), the comparison taken as a truth value and operator[] expanded inline. Defined in
-	// Tiger/tgfsys.cpp, its only user: unsorted/twPath.cpp instantiates the class, and this body
-	// would need a default twPath and emit a second ~tPath there.
-	tObjectType &fn_0061d8b0_mResolve( tCookieType &cookie );
+	// the lea), the comparison taken as a truth value and operator[] expanded inline. It is in two
+	// halves the function calls directly, the search as the other's argument: only that gives the
+	// thrown string and operator++'s result separate stack slots, with the new pair in the string's.
+	// Defined in Tiger/tgfsys.cpp, their only user: unsorted/twPath.cpp instantiates the class, and
+	// these bodies would need a default twPath and emit a second ~tPath there.
+	tMap::iterator	fn_0061d8b0_mFind( tCookieType &cookie );
+	tObjectType &fn_0061d8b0_mCheckedIndex( tMap::iterator it, tCookieType &cookie );
 
 	// MATCH-ONLY: mResolve as tFileSession::mGetAppPath (STARFLEETOP 0x0061c070) has it, calling
 	// the out-of-line tCountMap::find where tFileSession::mGetNamedVolume has the search expanded

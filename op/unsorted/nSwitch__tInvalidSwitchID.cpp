@@ -5,6 +5,11 @@
 
 #include "unsorted/nSwitch__tInvalidSwitchID.h"
 
+// The deleting destructor and the implicit destructor, emitted with the constructor's vftable.
+// FUNCTION: STARFLEETOP 0x00705d10 ??_GtInvalidSwitchID@nSwitch@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0071fd40 ??1tInvalidSwitchID@nSwitch@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00726e40
 nSwitch::tInvalidSwitchID::tInvalidSwitchID( int32 switchID, const char* pFile, int32 lineNumber )
 	: nException::tBaseException( "", pFile, lineNumber ),

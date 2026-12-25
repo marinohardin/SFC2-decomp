@@ -60,15 +60,15 @@ tObject_006dbd20::~tObject_006dbd20()
 {
 }
 
-// HYPOTHESIS: as tObject_006dbd20, with the list at +0x18.
-class tObject_006dbd80
-{
-public:
-	~tObject_006dbd80();
+#include "unsorted/tObject_006dbd80.h"
 
-	char field_0[0x18];
-	std::list<tElement_006dbc40> mList;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dbd80
 tObject_006dbd80::~tObject_006dbd80()

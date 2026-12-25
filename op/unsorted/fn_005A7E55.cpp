@@ -83,16 +83,16 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: one class with a tOptex at +0xb8 whose methods create an async procedure under that lock; its name is not recovered.
-class fn_005a7e55_owner {
-public:
-	void fn_005a7e55( nAsyncEconomyProcedures::tInitialize** out );
-	void fn_005a7eb9( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tTurnBreak** out );
-	void fn_005a7f20( nAsyncEconomyProcedures::tGetAuctionShips** out );
-	void fn_005a7f87( nAsyncEconomyProcedures::tBidRequest** out );
-	unsigned char fn_005a7e55_pad0[ 0xb8 ];
-	tOptex fAccess;
-};
+#include "unsorted/fn_005a7e55_owner.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a7e55
 void fn_005a7e55_owner::fn_005a7e55( nAsyncEconomyProcedures::tInitialize** out )

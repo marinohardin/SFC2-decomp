@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string.h>
+#include "Common/Crypto/CRC32.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005fa6cb_owner.h"
 #include "unsorted/nChat__tServerInfo.h"
@@ -95,6 +97,19 @@ inline void tOptex::Leave() throw()
 
 // HYPOTHESIS: the callee takes two strings and returns one.
 std::string __cdecl fn_005c8caf( const std::string & a1, const std::string & a2 );
+
+// HYPOTHESIS: a CRC of a name, as 0x005ca1ab's; no this pointer is read, so a free __stdcall
+// function.
+// FUNCTION: STARFLEETOP 0x005f90e9
+unsigned long __stdcall fn_005f90e9( const std::string& name )
+{
+	char* buffer = new char[name.size()];
+	strncpy( buffer, name.c_str(), name.size() );
+	tCRC32 crc;
+	unsigned long result = crc.UpdateCRC( tCRC32::kDefaultSeed, buffer, name.size() );
+	delete[] buffer;
+	return result;
+}
 
 // HYPOTHESIS: the owner's +0x68 is a string and the optex at +0x16c guards the call, as in
 // 0x005c97f4.

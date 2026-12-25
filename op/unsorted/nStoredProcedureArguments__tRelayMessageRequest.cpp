@@ -37,6 +37,11 @@ tMetaMessage::tMetaMessage( const tMetaMessage& other )
 {
 }
 
+// The compiler's own destructor of tMetaMessage and the deleting destructor in its vftable.
+// FUNCTION: STARFLEETOP 0x0055f602 ??_GtMetaMessage@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0055f61e ??1tMetaMessage@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0055f664
 nStoredProcedureArguments::tRelayMessageRequest::~tRelayMessageRequest()
 {
