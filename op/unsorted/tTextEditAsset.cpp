@@ -4,10 +4,10 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define tButtonAsset_strings 1	// MATCH-ONLY: the destructor makes no call for the c_00684c00
+#define fn_00678ea0_tree_calls_buynode 1	// MATCH-ONLY: 0x006980b0 calls the tree's _Buynode
 #include <new>
 #include "unsorted/c_00678500_members.h"
 #include "Tiger/tStream.h"
-
 
 
 

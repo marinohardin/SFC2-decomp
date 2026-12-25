@@ -81,9 +81,28 @@ struct fn_00678ea0_tree
 	{
 		_Init();
 	}
-	iterator begin() { return iterator( m_head->left ); }
+	static node*& _Left( node* p ) { return p->left; }
+	static node*& _Right( node* p ) { return p->right; }
+	static char& _Isnil( node* p ) { return p->isnil; }
+	node*& _Lmost() { return _Left( m_head ); }
+	node*& _Rmost() { return _Right( m_head ); }
+	iterator begin() { return iterator( _Lmost() ); }
 	iterator end() { return iterator( m_head ); }
+#ifdef fn_00678ea0_tree_calls_buynode	// MATCH-ONLY: seen by tTextEditAsset's unit alone (0x006980b0)
 	void _Init() { ( (fn_006373b0_access*)this )->fn_Init(); }
+#else
+	void _Init()
+	{
+		m_nil = _Buynode( 0, 1 );
+		_Isnil( m_nil ) = 1;
+		_Left( m_nil ) = 0;
+		_Right( m_nil ) = 0;
+		m_head = _Buynode( m_nil, 0 );
+		_Lmost() = m_head;
+		_Rmost() = m_head;
+		m_size = 0;
+	}
+#endif
 
 	iterator erase( iterator first, iterator last );
 	// MATCH-ONLY: the folded single erase, by the library map's name.
