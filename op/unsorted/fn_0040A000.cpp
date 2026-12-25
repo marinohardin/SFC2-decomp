@@ -29,11 +29,9 @@ public:
 
 #include "unsorted/fn_0040a6c3_owner.h"
 
-
-
-
-
-
+// MATCH-ONLY: the library's string constructor, specialized inline so that it is claimed here;
+// defined at the end of the file.
+template<> inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(const char* _S, const std::allocator<char>& _Al);
 
 
 
@@ -47,7 +45,7 @@ void fn_0040a5f5_Object::fn_0040a5f5(int a)
 }
 
 // HYPOTHESIS: the original keeps the first `return false' before the loop; VC6 here moves that
-// block behind the last call. 0x0040a9ca, the string constructor it calls, is left unclaimed.
+// block behind the last call. 0x0040a9ca, the string constructor it calls, is at the end.
 // FUNCTION: STARFLEETOP 0x0040a621
 bool fn_0040a621_List::fn_0040a621(const char *name, tShipSpecs *specs)
 {
@@ -120,4 +118,12 @@ void fn_0040a941_owner::fn_0040a941(short a1, std::string a2)
 std::string fn_0040a941_owner::fn_0040a98a(short a1)
 {
 	return m_66c[a1];
+}
+
+// The library's string constructor from a C string.
+// FUNCTION: STARFLEETOP 0x0040a9ca
+template<> inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(const char* _S, const std::allocator<char>& _Al)
+    : allocator(_Al)
+{
+    _Tidy(), assign(_S);
 }
