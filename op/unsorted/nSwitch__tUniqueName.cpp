@@ -3,8 +3,33 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 #include <new>
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_0053f5ad_owner.h"
 #include "unsorted/nSwitch__tUniqueName.h"
+
+// MATCH-ONLY: the linker shares one empty body (0x006dfe40) between the _Destroy of every vector of
+// plain values, and the symbol table names it for unsigned short; the cast calls it by that name.
+struct fn_006dfe40_access : public std::vector< int16u >
+{
+	void Destroy( int16u* first, int16u* last ) { _Destroy( first, last ); }
+};
+
+template<> inline void std::vector< int8u >::_Destroy( iterator _F, iterator _L )
+{
+	( (fn_006dfe40_access*)this )->Destroy( (int16u*)_F, (int16u*)_L );
+}
+
+// The library's vector<unsigned char>::clear, which the stream operator in StreamIn expands.
+// MATCH-ONLY: specialized because the range erase it calls is claimed on fn_0053f5ad_owner
+// (0x0053f5ad).
+template<> inline void std::vector< int8u >::clear()
+{
+	( (fn_0053f5ad_owner*)this )->fn_0053f5ad( (char*)begin(), (char*)end() );
+}
 
 // The SDK's inline tOptex members, which Optex.h only declares. TryEnter stays a call.
 // MATCH-ONLY: the SDK declares no throw() on the destructor; without it the unwind state store
@@ -135,6 +160,23 @@ tUniqueName::~tUniqueName()
 {
 	// HYPOTHESIS: waits for a user of the name to finish.
 	tOptex::tGuard guard( &fAccess );
+}
+
+// FUNCTION: STARFLEETOP 0x00715cd0
+void tUniqueName::StreamIn( nDataStore::tInput& input )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	input >> field_20;
+}
+
+// FUNCTION: STARFLEETOP 0x00715ed0
+void tUniqueName::StreamOut( nDataStore::tOutput& output ) const
+{
+	// HYPOTHESIS: the original's optex is mutable; the cast does the same here.
+	tOptex::tGuard guard( const_cast< tOptex* >( &fAccess ) );
+
+	output << field_20;
 }
 
 }
