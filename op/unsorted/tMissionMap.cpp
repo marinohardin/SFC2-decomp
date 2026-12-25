@@ -5,13 +5,29 @@
 
 #include "unsorted/tMissionMap.h"
 
-// HYPOTHESIS: the map's data; the destructor shows only 0x10000 map objects at +0x238.
-class tMapInfo
+#include "unsorted/tMapInfo.h"
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0060e67a
+tMissionMap::tMissionMap(void)
+	: fOffMapEdge(kObjectOffMapEdge, 0, kObjectOffMapEdge, "")
 {
-public:
-	char			field_00[0x238];
-	tMapObjectType	field_238[0x10000];
-};
+	fInfo = new tMapInfo;
+	fInfo->field_00.x = 256;
+	fInfo->field_00.y = 256;
+	fMapSize.x = 256;
+	fMapSize.y = 256;
+	fBlackHoleMap = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0060e72b
 // FUNCTION: STARFLEETOP 0x0060e747

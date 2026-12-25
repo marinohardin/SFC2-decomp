@@ -10,14 +10,14 @@ inline tOptex::tGuard::~tGuard()
     }
 }
 
-// HYPOTHESIS: the owner class is not recovered; it holds a tOptex at +0xb8.
-class fn_00600035_owner {
-public:
-    char pad[0xb8];
-    tOptex m_b8;
-    void fn_00600035(tMetaClientCreator **out);
-    void fn_00600094(tMetaClientCreator **out);
-};
+#include "unsorted/fn_00600035_owner.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00600035
 void fn_00600035_owner::fn_00600035(tMetaClientCreator **out)

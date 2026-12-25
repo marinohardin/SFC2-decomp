@@ -6,12 +6,12 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/tObject_00479331.h"
 
-// HYPOTHESIS: a map's operator[] for two 4-byte types, as 0x0060a88f; the owner is not known.
-class fn_0060603f_object
-{
-public:
-	int* fn_0060603f(const unsigned long& key);
-};
+// The class is in unsorted/fn_0060603f_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_0060603f_object.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060603f
 int* fn_0060603f_object::fn_0060603f(const unsigned long& key)
@@ -21,20 +21,20 @@ int* fn_0060603f_object::fn_0060603f(const unsigned long& key)
 	return (int*)&(*r.first).second;
 }
 
-// HYPOTHESIS: the result of the tree insert, as std::map::insert returns it.
-struct fn_00606068_result
-{
-	fn_00606068_result(const fn_00479331_iterator& a, const bool& b) : first(a), second(b) {}
-	fn_00479331_iterator first;
-	bool second;
-};
+// The two classes are in unsorted/fn_00606068_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_00606068_object.h"
 
-// HYPOTHESIS: a map's insert for two 4-byte types, as 0x0060a9f6; the owner is not known.
-class fn_00606068_object
-{
-public:
-	fn_00606068_result fn_00606068(const fn_00479331_value& value);
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00606068
 fn_00606068_result fn_00606068_object::fn_00606068(const fn_00479331_value& value)

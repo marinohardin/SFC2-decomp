@@ -4,6 +4,7 @@
 
 #include "Tiger/tbasic.h"
 #include "unsorted/MapObject.h"
+#include "unsorted/fn_005298A6.h"
 
 struct tPoint3;
 class tMapObjectType;
@@ -49,16 +50,22 @@ public:
 	tMapPoint fn_0060e904(long a1, long a2);
 	tPoint3 fn_0060f257(long aIndex, bool *aFound);
 	tPoint3 fn_0060f295(long aIndex, bool *aFound);
+	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
+	void fn_0060eaca(int param_1, tMapPoint aSquare);
+	void fn_0060eb88(int param_1, tMapPoint aSquare);
 	void fn_0060ec0a(int param_1, tMapPoint aSquare);
 	void fn_0060ec84(int param_1, tMapPoint aSquare);
 	void fn_0060ecfe(int param_1, tMapPoint aSquare);
 	void fn_0060ed78(int param_1, tMapPoint aSquare);
 	void fn_0060edf2(int param_1, tMapPoint aSquare);
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
+	void fn_0060f17f(int param_1, tMapPoint aSquare);
 
 protected:
 	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.
-	tMapObjectType fOffMapEdge;
+	// HYPOTHESIS: fn_005298b0_Object is tMapObjectType under a placeholder name: the constructor
+	// 0x0060e67a builds this member with 0x005298d0, which is claimed on that class.
+	fn_005298b0_Object fOffMapEdge;
 	tMapInfo *fInfo;		// +0x20
 	iTruth fBlackHoleMap;	// +0x24
 	// HYPOTHESIS: at 0x00c3ac8c; tAICaptain's 0x0051feca reads the map size there.

@@ -16,6 +16,9 @@ public:
 	tMissionRelayCreator( void* param_1 );
 	virtual ~tMissionRelayCreator();
 	virtual void vfunction3();
+	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
+	// bytes are evidence.
+	class tMissionRelayC* fn_005f08b6();
 
 	void* field_44;
 };

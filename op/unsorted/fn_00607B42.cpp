@@ -40,24 +40,47 @@ fn_0060810e_entry *fn_00607dce()
     return g_00c3a68c;
 }
 
-// The class is in unsorted/tDropListData.h; empty lines keep the line numbers.
+#include "unsorted/fn_004d2636_object.h"
 #include "unsorted/tDropListData.h"
 
+void fn_0060810e();
 
+// MATCH-ONLY: both are inline in the original; unsorted/tValueBase.h declares them out of line for
+// other units.
+inline tNotifier::tNotifier()
+{
+}
 
+inline tValueBase::tValueBase()
+{
+}
 
+// MATCH-ONLY: names the constructor (0x0045e574) by the class it is claimed on.
+inline fn_004d290d_object::fn_004d290d_object()
+{
+	((fn_004d2636_object *)this)->fn_004d2636_object::fn_004d2636_object();
+}
 
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: every byte agrees; what differs is one name: the closure passed for m_0x00c is the
+// folded body 0x0052132e, known under other vectors' names and not under std::vector<tString>'s.
+// FUNCTION: STARFLEETOP 0x00607dd4
+tPanelMgr::tPanelMgr()
+	: m_0x0fc(false),
+	  m_0x164(false),
+	  m_0x16c(0),
+	  m_0x170(false),
+	  // MATCH-ONLY: the word at +0x1c8 is a member of its own, set here to -1; the header declares
+	  // it inside the member before this one.
+	  m_0x1cc((m_0x1b4.m_14 = -1, 0)),
+	  m_0x218(-1),
+	  m_0x220(-1),
+	  m_0x228(0),
+	  m_0x22c(new tMetaClientBriefing),
+	  m_0x290(false)
+{
+	// MATCH-ONLY: the original calls it as a member (this is in ecx); it is claimed as a free function.
+	((void (__fastcall *)(tPanelMgr *))fn_0060810e)(this);
+}
 
 // FUNCTION: STARFLEETOP 0x00607f98
 tDropListData::tDropListData() : tValue<tListData>()

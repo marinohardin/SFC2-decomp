@@ -186,22 +186,22 @@ char **fn_00672510(char **node)
 	return node;
 }
 
-// HYPOTHESIS: a tree's lower bound by an unsigned long key; the class is not known.
-struct fn_00672780_node
-{
-	fn_00672780_node* m00;
-	fn_00672780_node* m04;
-	fn_00672780_node* m08;
-	unsigned long m0c;
-};
+// The tree is in unsorted/fn_00672780_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_00672780_tree.h"
 
-struct fn_00672780_tree
-{
-	char m00[4];
-	fn_00672780_node* m04;
-	fn_00672780_node* m08;
-	fn_00672780_node* fn_00672780(const unsigned long& key);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00672780
 fn_00672780_node* fn_00672780_tree::fn_00672780(const unsigned long& key)

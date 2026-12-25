@@ -3,14 +3,30 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only the destructor is declared; the rest of the class is not recovered.
-class tHelpSettings
+// The class is in unsorted/tHelpSettings.h; empty lines keep the line numbers.
+#include "unsorted/tHelpSettings.h"
+#include "unsorted/fn_00604930_object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x00604831
+tHelpSettings::tHelpSettings()
 {
-public:
-	virtual ~tHelpSettings();
-	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-	tHelpSettings* scalar_deleting_destructor( unsigned char flags );
-};
+	fn_0060496a();
+}
 
 // FUNCTION: STARFLEETOP 0x00604886
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
@@ -21,4 +37,21 @@ tHelpSettings* tHelpSettings::scalar_deleting_destructor( unsigned char flags )
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x006048a2
+tHelpSettings::~tHelpSettings()
+{
+	void** it;
+	if( field_04.m_first != field_04.m_last )
+	{
+		for( it = field_04.m_first; it != field_04.m_last; ++it )
+		{
+			delete (fn_00604930_object*)*it;
+		}
+	}
+	for( it = field_14.m_first; it != field_14.m_last; ++it )
+	{
+		delete (fn_00604930_object*)*it;
+	}
 }

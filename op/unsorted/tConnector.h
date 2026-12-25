@@ -5,7 +5,12 @@
 #ifndef tConnector_h
 #define tConnector_h 1
 
+#include <vector>
+
+#include "unsorted/fn_00671710_tree.h"
+
 class tValueBase;
+class fn_004d35bf_object;
 
 class tConnector
 {
@@ -21,7 +26,9 @@ public:
 	// classes' registration steps call it once per value (0x004a743a, 0x004a9695).
 	void fn_00482c00( tValueBase *aValue, const char *aName );
 
-	char m04[0x28 - 0x04];
+	fn_00671710_tree m04;	// the value objects by name
+	// HYPOTHESIS: the objects the destructor deletes; 0x004cb5bd takes one out of them.
+	std::vector<fn_004d35bf_object *> m18;
 };
 typedef char tConnector_size_is_0x28[ sizeof( tConnector ) == 0x28 ? 1 : -1 ];
 

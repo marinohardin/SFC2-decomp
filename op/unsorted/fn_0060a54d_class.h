@@ -9,6 +9,7 @@
 
 class tMetaClientMapPanel;
 class fn_004cf594_class;
+class tMetaClientPanel;
 
 class fn_0060a54d_class
 {
@@ -19,6 +20,8 @@ public:
 	// +0x8) and pushes "Empires View" and "Cartels View" (push_back 0x00424f16).
 	std::vector<tString> *fn_0055e60f();
 	void fn_0060a672();
+	// HYPOTHESIS: the parameter types, from tMetaClientPanel's slot 20.
+	void fn_00609dcb( tMetaClientPanel* panel, bool arg );
 	void fn_0060a4b8( const std::string& message, long param_2 );
 };
 

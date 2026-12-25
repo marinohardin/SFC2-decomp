@@ -2157,7 +2157,7 @@ void *OpenForWriteChar( tString &path )
 }
 
 // FUNCTION: STARFLEETOP 0x00633ec0
-int32u twPath::mFree( void )
+inline int32u twPath::mFree( void )
 {
 	if ( f_a4 != INVALID_HANDLE_VALUE )
 	{
@@ -2199,71 +2199,6 @@ unsigned long AsynchIOMain( void *data )
 	return 0;
 }
 
-// Named by the exe's symbols; defined after mProcessRequest.
-void *OpenForWrite( tString &path );
-void *OpenForRead( tString &path );
-
-template <>
-twPath &tCookieManager<tPath,twPath>::fn_00636ad0_mResolve( tPath &cookie );
-
-// FUNCTION: STARFLEETOP 0x006340b0
-void twIORequest::mProcessRequest( void )
-{
-	BOOL	done;
-	DWORD	transferred;
-	try
-	{
-		switch ( f_00 )
-		{
-			case fn_twIORequestType_0:
-			{
-				twPath	&path = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_006340b0_mResolve( f_04 );
-				if ( path.f_a8 < 2 )
-				{
-					path.mEnsureFileClosed();
-					path.f_a4 = OpenForRead( path.f_7c );
-					path.f_a8 = 2;
-					if ( path.f_a4 == INVALID_HANDLE_VALUE )
-						path.f_a8 = 0;
-				}
-				HANDLE	file = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_006340b0_mResolve( f_04 ).f_a4;
-				SetFilePointer( file, f_18, NULL, FILE_BEGIN );
-				done = ReadFile( file, f_14, f_1c, &transferred, NULL );
-				break;
-			}
-			case fn_twIORequestType_1:
-			{
-				// MATCH-ONLY: the original calls mResolve out of line here (STARFLEETOP 0x00636ad0).
-				twPath	&path = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_00636ad0_mResolve( f_04 );
-
-				if ( path.f_a8 < 3 )
-				{
-					path.mEnsureFileClosed();
-					path.f_a4 = OpenForWrite( path.f_7c );
-					path.f_a8 = 3;
-					if ( path.f_a4 == INVALID_HANDLE_VALUE )
-						path.f_a8 = 0;
-				}
-				HANDLE	file = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_00636ad0_mResolve( f_04 ).f_a4;
-				SetFilePointer( file, f_18, NULL, FILE_BEGIN );
-				done = WriteFile( file, f_14, f_1c, &transferred, NULL );
-				break;
-			}
-		}
-		if ( !done )
-			throw "Error in asynchronous I/O.";
-		if ( transferred != f_1c )
-			throw "Incorrect number of bytes transferred.";
-		if ( f_20 )
-			f_20->fn_006340b0_vfunction0( f_04, 0, transferred );
-	}
-	catch ( ... )
-	{
-		if ( f_20 )
-			f_20->fn_006340b0_vfunction0( f_04, 1, 0 );
-	}
-}
-
 // FUNCTION: STARFLEETOP 0x006344a0
 void *OpenForWrite( tString &path )
 {
@@ -2295,12 +2230,4 @@ void *OpenForRead( tString &path )
 		file = CreateFileA( g_00c3caec, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL );
 	}
 	return file;
-}
-
-template <>
-twPath &tCookieManager<tPath,twPath>::fn_00636ad0_mResolve( tPath &cookie )
-{
-	if ( fValues.count( cookie ) == 0 )
-		throw "Use of invalid cookie to resolve an item";
-	return fValues[cookie];
 }

@@ -23,15 +23,15 @@
 // FUNCTION: STARFLEETOP 0x004d30e5
 tConnectManager g_0092deb8;
 
-// HYPOTHESIS: the object the destructor deletes; its class is not recovered, only that it has a
-// destructor that is not virtual. The destructor's address is not confirmed.
-class tObject_00c68b98
-{
-public:
-	~tObject_00c68b98();
-};
+// The object the destructor deletes; empty lines keep the line numbers.
+#include "unsorted/tObject_00c68b98.h"
 
-extern tObject_00c68b98* g_00c68b98;
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d30fa
 // FUNCTION: STARFLEETOP 0x004d3116

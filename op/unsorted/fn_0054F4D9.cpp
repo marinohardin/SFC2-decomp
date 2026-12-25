@@ -14,16 +14,16 @@ public:
 	tSmartPtr<nSwitch::tAddress> fn_005d2b0b();
 };
 
-// HYPOTHESIS: the class is not known; it is the object at +0x4c of another (0x0057e9db adds 0x4c
-// and jumps here) and sends a message to the address while its byte at +0x3c is set.
-class fn_0054f4d9_owner
-{
-public:
-	void fn_0054f4d9();
+#include "unsorted/fn_0054f4d9_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char field_00[0x3c];
-	bool field_3c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054f4d9
 void fn_0054f4d9_owner::fn_0054f4d9()

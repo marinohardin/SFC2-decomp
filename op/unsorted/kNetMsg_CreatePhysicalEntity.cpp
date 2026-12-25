@@ -8,6 +8,7 @@
 #include "unsorted/kNetMsg_CreatePhysicalEntity.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tMapInfo.h"
 #include "unsorted/tMissionMap.h"
 #include "unsorted/tNetControl.h"
 
@@ -45,6 +46,41 @@ extern tEntityMgr g_008e1060;
 // HYPOTHESIS: field_0x8 is the kind of entity to create; the names of the kinds are unknown.
 // MATCH-ONLY: in each sender the point is copied x, z, y, with the message declared before the
 // last one; a plain copy stores y before z, and the message's vtable after both.
+
+// FUNCTION: STARFLEETOP 0x0060eaca
+void tMissionMap::fn_0060eaca(int param_1, tMapPoint aSquare)
+{
+	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 point;
+	point.x = location.x;
+	point.z = location.z;
+	kNetMsg_CreatePhysicalEntity msg;
+	point.y = location.y;
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = param_1;
+	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = 11;
+	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060eb88
+void tMissionMap::fn_0060eb88(int param_1, tMapPoint aSquare)
+{
+	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 point;
+	point.x = location.x;
+	point.z = location.z;
+	kNetMsg_CreatePhysicalEntity msg;
+	point.y = location.y;
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = 8;
+	msg.field_0xc = point;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+	fBlackHoleMap = 1;
+}
 
 // FUNCTION: STARFLEETOP 0x0060ec0a
 void tMissionMap::fn_0060ec0a(int param_1, tMapPoint aSquare)
@@ -144,5 +180,21 @@ void __stdcall fn_0060eee6(int param_1)
 	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
 	msg.field_0x8 = 19;
 	msg.field_0xc = position;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060f17f
+void tMissionMap::fn_0060f17f(int param_1, tMapPoint aSquare)
+{
+	fInfo->field_06++;
+	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 point;
+	point.x = location.x;
+	point.z = location.z;
+	kNetMsg_CreatePhysicalEntity msg;
+	point.y = location.y;
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = 7;
+	msg.field_0xc = point;
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
 }

@@ -4,12 +4,13 @@
 #define tConnectManager_h 1
 
 class tConnectManager;
+class tNotifiee;
 
 // HYPOTHESIS: a pointer to the one connect manager; its original name is not recovered.
 extern tConnectManager* g_00c68b94;
 
-// HYPOTHESIS: only the constructor's store of the object's address and the virtual destructor
-// (RTTI, vtable 0x007a579c) are known; the other virtuals and any members are not recovered.
+// HYPOTHESIS: only the constructor's store of the object's address and the virtuals (RTTI,
+// vtable 0x007a579c) are known; any members are not recovered.
 class tConnectManager
 {
 public:
@@ -18,6 +19,10 @@ public:
 		g_00c68b94 = this;
 	}
 	virtual ~tConnectManager();
+	// HYPOTHESIS: these pass a notifiee to the connector named in "connector.value"; the first
+	// argument's type is the one tConnector::fn_00671820 passes on.
+	virtual bool fn_00671ad0( tNotifiee *aNotifiee, const char *aName );
+	virtual void fn_00671c80( tNotifiee *aNotifiee, const char *aName );
 };
 
 #endif	// tConnectManager_h

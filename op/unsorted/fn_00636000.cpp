@@ -1,5 +1,7 @@
 #include <windows.h>
 
+#define TVOLUME_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00636250 calls the copy (0x00633e40)
+#define TDIR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x006364e0 calls the copy (0x00633e80)
 #include "Tiger/tFSCookiePart.h"
 #include "unsorted/fn_006353f0_tree.h"
 
@@ -22,10 +24,116 @@ void fn_emit_tPathIterator_copy( tPathIterator &iterator )
 
 // FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
 
+// MATCH-ONLY: tgVolume::mCookie (STARFLEETOP 0x00634e50, unsorted/tgVolume.cpp) as the volume's
+// mMake has it expanded inline.
+inline tVolume fn_00636250_mCookie( tgVolume &volume, tVolume &cookie )
+{
+	volume.f_34 = cookie;
+	return volume.f_34;
+}
+
+// MATCH-ONLY: a new cookie, with the constructor of tVolume from a cookie written as
+// tVolIterator's is: the original has it expanded inline here, where the one in Tiger/tgfsys.h calls
+// tCookie's (STARFLEETOP 0x00635770).
+inline void fn_00636250_new( tVolume &volume, int32u cookie )
+{
+	volume.fCookie = cookie;
+	volume.fSession.fCookie = tSession::kInvalidCookie;
+}
+
+// HYPOTHESIS: the volume's instance, with the volume iterator's code (STARFLEETOP 0x006358e0).
+// MATCH-ONLY: unsorted/fn_00635360.cpp has an inline form of it for 0x006354c0, which expands it.
+// FUNCTION: STARFLEETOP 0x00636250
+template<> tVolume tCookieManager<tVolume,twVolume>::mMake( twVolume &item )
+{
+	tVolume	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		fn_00636250_new( ret, f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		fn_00636250_mCookie( item, ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+		// MATCH-ONLY: three inline calls with no effect on the code, for their share of the inline
+		// budget, as in the volume iterator's instance: without them VC6 expands the cookie's
+		// assignment, which the original calls.
+		ret != ret;
+		ret != ret;
+		ret != ret;
+	}
+	return ret;
+}
+
+// MATCH-ONLY: a new cookie, as fn_00636250_new.
+inline void fn_006364e0_new( tDir &dir, int32u cookie )
+{
+	dir.fCookie = cookie;
+	dir.fSession.fCookie = tSession::kInvalidCookie;
+}
+
+// HYPOTHESIS: the directory's instance, with the volume's code (STARFLEETOP 0x00636250).
+// FUNCTION: STARFLEETOP 0x006364e0
+template<> tDir tCookieManager<tDir,twDir>::mMake( twDir &item )
+{
+	tDir	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		fn_006364e0_new( ret, f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+		// MATCH-ONLY: three inline calls with no effect on the code, for their share of the inline
+		// budget, as in the volume's instance.
+		ret != ret;
+		ret != ret;
+		ret != ret;
+	}
+	return ret;
+}
+
 // FUNCTION: STARFLEETOP 0x00636770
 iTruth twDir::operator==( const twDir &other )
 {
 	return f_64 == other.f_64 && f_4c.fCookie == other.f_4c.fCookie;
+}
+
+// HYPOTHESIS: the path's instance, with the volume's code (STARFLEETOP 0x00636250).
+// FUNCTION: STARFLEETOP 0x006367b0
+template<> tPath tCookieManager<tPath,twPath>::mMake( twPath &item )
+{
+	tPath	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		ret = tPath( f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+	}
+	return ret;
+	// MATCH-ONLY: four inline calls that are never reached, for their share of the inline budget, as
+	// in the volume's instance. After the return, they also leave too little of it for the cookie's
+	// copy (0x00407c5b) in the returned path's, which the original calls.
+	ret != ret;
+	ret != ret;
+	ret != ret;
+	ret != ret;
 }
 
 // FUNCTION: STARFLEETOP 0x00636a90

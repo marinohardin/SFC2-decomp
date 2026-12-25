@@ -23,8 +23,8 @@ public:
 	tServerWatchdog( const std::string& text, const nSwitch::tUniqueName& name );	// STARFLEETOP 0x005d4ac6
 	virtual ~tServerWatchdog();					// STARFLEETOP 0x005d4b50
 
-	// Slots 1 and 2 are tCreateHandler's, declared here because its header does not declare them
-	// (tMetaClientCreator declares them the same way). Slot 1 (0x0071d460) calls slot 2 and
+	// Slots 1 and 2 are tCreateHandler's; its header declares slot 1 only
+	// (tMetaClientCreator declares both the same way). Slot 1 (0x0071d460) calls slot 2 and
 	// returns its result; slot 3 stores that result at +0x6c.
 	virtual void*	vfunction2( void );
 	virtual void	vfunction3( void ) = 0;

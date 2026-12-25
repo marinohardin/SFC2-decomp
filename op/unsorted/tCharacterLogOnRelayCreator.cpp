@@ -5,6 +5,8 @@
 
 #include "unsorted/tMetaClientCreator.h"
 
+#include "unsorted/tCharacterLogOnRelayC.h"
+
 // The name string of unsorted/fn_005F171A.cpp.
 extern std::string g_00c39640;
 
@@ -17,6 +19,9 @@ public:
 	virtual ~tCharacterLogOnRelayCreator();
 	virtual void vfunction3();
 	tCharacterLogOnRelayCreator* scalar_deleting_destructor( unsigned char flags );
+	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
+	// bytes are evidence.
+	tCharacterLogOnRelayC* fn_005f17ad();
 
 	void* field_44;
 };
@@ -36,4 +41,10 @@ tCharacterLogOnRelayCreator* tCharacterLogOnRelayCreator::scalar_deleting_destru
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x005f17ad
+tCharacterLogOnRelayC* tCharacterLogOnRelayCreator::fn_005f17ad()
+{
+	return new tCharacterLogOnRelayC( field_44 );
 }

@@ -22,23 +22,24 @@ class fn_005efe60_object;
 
 
 
-class tMissionRelayC : public tRelay
-{
-public:
-	virtual ~tMissionRelayC();
-	// HYPOTHESIS: slot 3 of the vtable (0x007b546c); kept as a new virtual under its old symbol.
-	virtual bool vfunction4();
-	void fn_005f0306( int32u value );
+#include "unsorted/tMissionRelayC.h"
 
-protected:
-	int32u field_d0;
-	nSwitch::tAddress field_d4;
-	int32u field_11c;
-	nSwitch::tAddress field_120;
-	int32u field_168;
-	// HYPOTHESIS: the pointee; a type of its own, so the wrapper's destructor is not 0x0042c72f's.
-	tSingleAccessWrapper<fn_005efe60_object> field_16c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 inline tOptex::tGuard::~tGuard()
 {
