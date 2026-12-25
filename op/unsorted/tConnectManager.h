@@ -22,6 +22,7 @@ public:
 	// HYPOTHESIS: these pass a notifiee to the connector named in "connector.value"; the first
 	// argument's type is the one tConnector::fn_00671820 passes on.
 	virtual bool fn_00671ad0( tNotifiee *aNotifiee, const char *aName );
+	// ~tVisNotifiee (0x00684940) calls it with itself and its name.
 	virtual void fn_00671c80( tNotifiee *aNotifiee, const char *aName );
 };
 

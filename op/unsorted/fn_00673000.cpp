@@ -4,6 +4,18 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tListBox_Base.h"
+#include "unsorted/tTigerQ3Glue.h"
+
+// HYPOTHESIS: the types of the arguments and of the global byte.
+void fn_00673020( void *arg1, int arg2 );
+extern unsigned char g_00c6982c;
+
+// FUNCTION: STARFLEETOP 0x006734b0
+void tTigerQ3Glue::fn_006734b0( void *arg1 )
+{
+	if ( arg1 && field_04[4] && g_00c6982c && field_04[0] )
+		fn_00673020( arg1, field_04[0] );
+}
 
 // HYPOTHESIS: the type of this global is unknown.
 extern char g_00c68ba8;

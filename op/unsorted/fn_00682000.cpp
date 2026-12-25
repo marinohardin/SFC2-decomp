@@ -6,11 +6,11 @@
 #include <new>
 #include "unsorted/tInterpreter.h"
 
-// HYPOTHESIS: the destructor body is empty and inline: the deleting destructor ends with only
-// this class's vftable store.
-inline tInterpreter::~tInterpreter()
-{
-}
+// The destructor is inline in unsorted/tInterpreter.h; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00682bf0
 void* tInterpreter::scalar_deleting_destructor(unsigned char flags)

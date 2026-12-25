@@ -133,6 +133,8 @@ class tStaticTextAsset : public tBoundAsset
 public:
 	tStaticTextAsset();
 	virtual ~tStaticTextAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067bc30
+	virtual tStream& vfunction6( tStream& s );	// 0x0067bca0
 
 	// HYPOTHESIS: the factory builds 0x3c bytes at +0x60 with one constructor (0x0068a440), so
 	// these four are probably one member of a class not declared yet.
@@ -147,7 +149,9 @@ class tGenericRectAsset : public tBoundAsset
 {
 public:
 	tGenericRectAsset();
-	virtual ~tGenericRectAsset();
+	// The destructor is implicit: 0x0067c130 stores no vftable of this class.
+	virtual tStream& vfunction5( tStream& s );	// 0x0067c030
+	virtual tStream& vfunction6( tStream& s );	// 0x0067c0a0
 
 	tString field_60;	// HYPOTHESIS: a name
 };
@@ -161,6 +165,8 @@ class tBrowserAsset : public tBoundAsset
 public:
 	tBrowserAsset();
 	virtual ~tBrowserAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067bde0
+	virtual tStream& vfunction6( tStream& s );	// 0x0067be90
 
 	tString field_60;	// HYPOTHESIS: a name
 	int field_88;
@@ -176,6 +182,8 @@ class tGenericBmpAsset : public tBmpAsset
 public:
 	tGenericBmpAsset();
 	virtual ~tGenericBmpAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067c1a0
+	virtual tStream& vfunction6( tStream& s );	// 0x0067c260
 
 	tString field_70;	// HYPOTHESIS: a name
 };
@@ -190,11 +198,13 @@ class c_00678500
 {
 public:
 	c_00678500();
+	tStream& fn_0067f5d0( tStream& s );	// HYPOTHESIS: the stream writer, by its caller 0x0067b2b0
+	tStream& fn_0067f6e0( tStream& s );	// HYPOTHESIS: the stream reader, by its caller 0x0067aef0
 
 	unsigned char field_00[ 0x50 ];
 };
 
-// HYPOTHESIS: a 0x34-byte member of tTextButtonAsset; constructor 0x00684c00.
+// HYPOTHESIS: a 0x30-byte member of tTextButtonAsset; constructor 0x00684c00.
 class c_00684c00
 {
 public:
@@ -202,8 +212,17 @@ public:
 #ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
 	~c_00684c00();
 #endif
+	// HYPOTHESIS: the stream reader and writer, by their callers 0x00679f20 and 0x00679e10.
+	tStream& fn_00684c30( tStream& s );
+	tStream& fn_00684c90( tStream& s );
+#ifdef c_00684c00_draw	// seen by tTextButton's unit alone
+	// HYPOTHESIS: both as tTextButton calls them: one takes the object at 0x00c69308 when the
+	// asset is loaded (0x00686b50), the other draws the button inside the area (0x006867f0).
+	void fn_00684cf0( const c_00684c00& x );
+	void fn_00684d30( class tObjBase *object, const struct tRect *area );
+#endif
 
-	unsigned char field_00[ 0x34 ];
+	unsigned char field_00[ 0x30 ];
 };
 
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset
@@ -213,11 +232,13 @@ class tControlAsset : public tAsset
 public:
 	tControlAsset();
 	virtual ~tControlAsset();
-
+	virtual void vfunction3( const c_00678500& x );	// 0x00678f50: assigns field_60
+	virtual tStream& vfunction5( tStream& s );	// 0x00684a30
+	virtual tStream& vfunction6( tStream& s );	// 0x00684a50
 	int field_5C;
 	c_00678500 field_60;
 };
-
+// FUNCTION: STARFLEETOP 0x00678ce0
 inline tControlAsset::tControlAsset()
 {
 	field_5C = 0;
@@ -228,6 +249,8 @@ class tSliderAsset : public tControlAsset
 public:
 	tSliderAsset();
 	virtual ~tSliderAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	// HYPOTHESIS: field types and names unknown; tScrollBar::mLoad (0x004c878a) reads these.
 	short field_B0;	// HYPOTHESIS: the bar's width
@@ -248,6 +271,8 @@ class tScrollBoxAsset : public tControlAsset
 public:
 	tScrollBoxAsset();
 	virtual ~tScrollBoxAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	short field_B0;
 	short field_B2;
@@ -267,6 +292,8 @@ class tNavigatorAsset : public tControlAsset
 public:
 	tNavigatorAsset();
 	virtual ~tNavigatorAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	short field_B0;
 	short field_B2;

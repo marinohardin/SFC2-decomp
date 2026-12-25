@@ -17,7 +17,7 @@ public:
 	tSeqScene *scalar_deleting_destructor( unsigned char flags );
 	// Slots 1 to 40 are tVisGroup's; the ones tSeqScene overrides are redeclared here.
 	virtual void vfunction30();	// 0x0067e2d0
-	virtual void vfunction37();	// 0x0067e3f0
+	virtual void vfunction37( tAsset *asset );	// 0x0067e3f0
 	virtual void vfunction40();	// 0x0067dd40
 	virtual int vfunction41(int);	// 0x0067de00
 	virtual void vfunction42();	// the slot holds the thunk 0x0067dca0, which jumps to fn_0067dbc0
@@ -27,6 +27,8 @@ public:
 	// HYPOTHESIS: called directly by the constructor (0x00685494) after it sets the vftable, and by
 	// the thunk in slot 42: it clears the playback fields and builds both strings from 0x008930a4.
 	void fn_0067dbc0();
+	// HYPOTHESIS: the types; vfunction37 passes a cast item's +0x4 and 0.
+	void fn_0067e430( int param_1, int param_2 );
 	// HYPOTHESIS: the four below are unclassed in the symbol table; their callers pass a
 	// tSeqScene in ecx and they read and write only members from +0xe0 to +0xfc.
 	void fn_0067dd90();	// clears bit 0 of field_EC

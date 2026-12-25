@@ -14,6 +14,8 @@ public:
 	tSliderThumb();	// 0x00687a30
 	virtual ~tSliderThumb();
 	tSliderThumb *fn_00687a50( unsigned char flags );
+	tRect fn_00687af0();
+	void fn_00687b60( int which );
 	// HYPOTHESIS: a member of tSliderThumb: it calls slot 47, the first past tControl's, for a
 	// rectangle and holds the position given inside it.
 	void fn_006878c0( int *x, int *y );

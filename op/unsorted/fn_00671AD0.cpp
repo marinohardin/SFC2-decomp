@@ -37,7 +37,7 @@ bool tConnectManager::fn_00671ad0( tNotifiee *aNotifiee, const char *aName )
 		fn_00c68b98_map::iterator it = ( (fn_00c68b98_map *)g_00c68b98 )->find( connector );
 		if ( it != ( (fn_00c68b98_map *)g_00c68b98 )->end() )
 		{
-			( (tConnector *)(*it).second )->fn_00671820( (long)aNotifiee, (int)&value );
+			( (tConnector *)(*it).second )->fn_00671820( aNotifiee, value );
 			return true;
 		}
 	}

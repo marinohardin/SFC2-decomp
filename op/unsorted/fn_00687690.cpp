@@ -26,3 +26,9 @@ tSeqScene *tSeqScene::scalar_deleting_destructor( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x00687700
+tSeqScene::~tSeqScene()
+{
+	vfunction42();
+}

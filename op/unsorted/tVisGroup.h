@@ -10,6 +10,10 @@
 #include "Tiger/tstring.h"
 #include <list>
 #include <map>
+#ifdef TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: see tMachine
+#include "unsorted/c_00678500_members.h"
+class tThread;
+#endif
 
 class tVisGroup;
 class c_00678500;
@@ -53,9 +57,18 @@ public:
 	// 0x004bebc9, passes the tVisGroupAsset's +0x6c).
 	void fn_0067ed50( const c_00678500 &desc );
 
+#ifdef TMACHINE_WRITTEN_OUT_MEMBERS
+	// MATCH-ONLY: seen by the unit of the destructor alone. c_00678500_members is the same member
+	// with the library's containers written out, whose destructors the original expands; the list's
+	// erase (0x006dd880) is folded with that of a list of tThread pointers.
+	c_00678500_members	field_04;
+	int	field_54;
+	std::list< tThread * >	field_58;
+#else
 	c_tMachine_Field04	field_04;
 	int	field_54;
 	std::list< void * >	field_58;
+#endif
 	int	field_64;
 	int	field_68;
 
@@ -88,7 +101,7 @@ public:
 	virtual tRect vfunction34( tRect r );
 	virtual void vfunction35( c_tObjBase_Field10 *target );
 	virtual bool vfunction36( int x, int y );
-	virtual void vfunction37();	// 0x0067e340
+	virtual void vfunction37( tAsset *asset );	// 0x0067e340
 	virtual void vfunction38();
 	virtual void vfunction39();
 	virtual void vfunction40();	// 0x0067dcf0

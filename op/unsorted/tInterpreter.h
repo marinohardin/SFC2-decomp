@@ -12,9 +12,18 @@
 // HYPOTHESIS: a stack of 32-bit words holding integers and tString pointers.
 // 0x00680550 and 0x00680570 index +0x1c by four times the count at +0xfc0.
 // 0x00680480 reads a byte through +8 and advances the index at +0xfe4.
+// HYPOTHESIS: the object the interpreter is made for; 0x0067d930 is called on it and returns a
+// 16-bit value. Its class is not known.
+class c_tInterpreter_Owner
+{
+public:
+    unsigned short fn_0067d930();
+};
+
 class tInterpreter
 {
 public:
+    tInterpreter( c_tInterpreter_Owner *owner, int a, unsigned char *code );
     virtual ~tInterpreter();  // deleting form at 0x00682bf0
     void* scalar_deleting_destructor(unsigned char flags);
     int fn_00680480();
@@ -25,8 +34,23 @@ public:
     void fn_00681d60( int op );
 
 private:
-    char field_04[0xff0 - 4];
+    int field_04;    // HYPOTHESIS: not read by any function written so far
+    unsigned char *field_08;    // HYPOTHESIS: the code 0x00680480 reads
+    int field_0C;
+    int field_10;
+    char field_14[0xfc8 - 0x14];    // HYPOTHESIS: the stack and its count
+    c_tInterpreter_Owner *field_FC8;
+    char field_FCC[0xfe4 - 0xfcc];
+    int field_FE4;    // HYPOTHESIS: the index into the code
+    int field_FE8;
+    char field_FEC[0xff0 - 0xfec];
 };
+
+// HYPOTHESIS: the destructor body is empty and inline: the deleting destructor ends with only
+// this class's vftable store.
+inline tInterpreter::~tInterpreter()
+{
+}
 
 typedef char tInterpreter_size_is_0xff0[sizeof(tInterpreter) == 0xff0 ? 1 : -1];
 

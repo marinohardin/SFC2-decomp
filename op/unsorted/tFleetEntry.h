@@ -61,6 +61,15 @@ public:
 	tRadioGroup();
 	virtual int vfunction20();
 	virtual void vfunction21(int n);
+#ifndef TRADIOGROUP_WITHOUT_ASSET_SLOT	// MATCH-ONLY: the override changes 0x0048eb9f, whose unit hides it
+	virtual void vfunction37( tAsset *asset );	// 0x0067e8c0
+#endif
+#ifdef TRADIOGROUP_UNCALLED_MEMBERS	// MATCH-ONLY: seen by their unit alone; declared in every unit they change 0x0048eb9f
+	// HYPOTHESIS: the argument is not read; the slot number is not known.
+	void fn_0067e870( int param_1 );
+	// HYPOTHESIS: selects the button with the id given.
+	void fn_0067e9b0( int id );
+#endif
 	// The original declares no destructor: its implicit one (0x004bf048) stores no vtable.
 	// HYPOTHESIS: called with the button that was pressed.
 	void fn_0067e790(tVisGroup *pButton);

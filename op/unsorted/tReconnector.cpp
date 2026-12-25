@@ -68,7 +68,7 @@ void tReconnector::fn_00671900( unsigned long a, long b )
 {
 	( (fn_00671900_tree *)&m2c )->insertValue( *(const fn_00671900_tree::value_type *)&a );
 	if ( m28 )
-		m28->fn_00671820( a, b );
+		m28->fn_00671820( (tNotifiee *)a, *(tString *)b );
 }
 
 // HYPOTHESIS: the same set, on the tree of its destructor (unsorted/fn_004832b3_elem.h).

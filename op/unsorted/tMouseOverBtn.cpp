@@ -2,13 +2,13 @@
 
 #include "unsorted/tMouseOverBtn.h"
 
-// HYPOTHESIS: the global object at 0x00c690d0; 0x00673ae0 takes the object the mouse is over,
-// or 0 when it leaves.
-class c_tMouseOverBtn_00673ae0_Owner
-{
-public:
-	void fn_00673ae0( tObjBase *object );
-};
+#include "unsorted/c_tMouseOverBtn_00673ae0_Owner.h"
+
+
+
+
+
+
 extern c_tMouseOverBtn_00673ae0_Owner *g_00c690d0;
 
 // FUNCTION: STARFLEETOP 0x004c9bf9

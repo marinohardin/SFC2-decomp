@@ -1,29 +1,26 @@
 #include "unsorted/tSlider.h"
+#include "unsorted/tMinMaxInt.h"
+
+// FUNCTION: STARFLEETOP 0x00687ba0
+tSlider::tSlider()
+{
+	field_114 = field_118 = field_11C = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x00687ea0
 void tSlider::vfunction49()
 {
-	int minimum = field_118;
-	int range = field_11C - minimum;
+	int range = field_11C - field_118;
 	tVisObject *child = field_24;
 	if ( child != 0 && range != 0 )
 	{
-		short x = child->field_3C.x;
-		short y = child->field_3C.y;
 		tRect rect = child->field_04->field_34;
+		tPoint pt = child->field_3C;
 		if ( field_120 )
-		{
-			int width = rect.right - rect.left;
-			int offset = field_114 - minimum;
-			x = (short)(offset * (width >= 0 ? width : 0) / range + rect.left);
-		}
+			pt.x = (short)( ( field_114 - field_118 ) * rect.mWidth() / range + rect.left );
 		else
-		{
-			int height = rect.bottom - rect.top;
-			int offset = field_114 - minimum;
-			y = (short)(offset * (height >= 0 ? height : 0) / range + rect.top);
-		}
-		child->vfunction7( x, y );
+			pt.y = (short)( ( field_114 - field_118 ) * rect.mHeight() / range + rect.top );
+		child->vfunction7( pt.x, pt.y );
 	}
 }
 
@@ -38,6 +35,23 @@ void tSlider::vfunction51( int value )
 	{
 		field_114 = value;
 		vfunction49();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00687fc0
+void tSlider::vfunction21( int n )
+{
+	int old = field_114;
+	vfunction51( n );
+	if ( field_114 != old )
+	{
+		tNotifier *notifier = field_0x4;
+		if ( notifier != 0 )
+		{
+			tMinMaxInt *value = dynamic_cast<tMinMaxInt *>( notifier );
+			if ( value != 0 )
+				value->vfunction2( n );
+		}
 	}
 }
 
@@ -76,22 +90,55 @@ void tSlider::vfunction50()
 	if ( child != 0 )
 	{
 		tRect rect = child->field_04->field_34;
-		int start, position, length;
+		int value;
 		if ( field_120 )
 		{
-			start = rect.left;
-			length = rect.mWidth();
-			position = child->field_3C.x;
+			int range = rect.mWidth();
+			if ( range != 0 )
+				value = ( child->field_3C.x - rect.left ) * ( field_11C - field_118 ) / range + field_118;
+			else
+				value = field_118;
 		}
 		else
 		{
-			start = rect.top;
-			length = rect.mHeight();
-			position = child->field_3C.y;
+			int range = rect.mHeight();
+			if ( range != 0 )
+				value = ( child->field_3C.y - rect.top ) * ( field_11C - field_118 ) / range + field_118;
+			else
+				value = field_118;
 		}
-		if ( length != 0 )
-			vfunction21( field_118 + (position - start) * (field_11C - field_118) / length );
-		else
-			vfunction21( field_118 );
+		vfunction21( value );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00688160
+void tSlider::vfunction48()
+{
+	tMinMaxInt *value = dynamic_cast<tMinMaxInt *>( field_0x4 );
+	if ( value != 0 )
+	{
+		vfunction55( value->m20 );
+		vfunction56( value->m1c );
+		vfunction51( value->m18 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006881c0
+void tSlider::vfunction1( long code )
+{
+	switch ( code )
+	{
+	case 3:
+		vfunction48();
+		break;
+	case 2:
+		vfunction51( 0 );
+		vfunction56( 0 );
+		vfunction15( 1 );
+		break;
+	case 1:
+		vfunction15( 0 );
+		vfunction48();
+		break;
 	}
 }

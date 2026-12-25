@@ -25,10 +25,10 @@ public:
 
 	tString field_e4;
 	int field_10c;	// HYPOTHESIS: the constructor clears it; its type is not known
-#if defined( fn_tSystemButton_cpp ) || defined( fn_t2DMapControl_cpp )
+#if defined( fn_tSystemButton_cpp ) || defined( fn_t2DMapControl_cpp ) || defined( fn_00686000_cpp ) || defined( fn_tValueBtn_cpp ) || defined( fn_tPushRect_cpp )
 	// HYPOTHESIS: tButton's override of slot 37; 0x004d4ea2 and t2DMapControl's
 	// override (0x004ce80a) call it with the asset.
-	// MATCH-ONLY: only those two units see it: with it declared everywhere, VC6 compiles
+	// MATCH-ONLY: only its callers and its own unit see it: with it declared everywhere, VC6 compiles
 	// 0x0048e7be differently.
 	void fn_00686220( tAsset *asset );
 #endif
@@ -44,7 +44,7 @@ typedef char tButton_size_is_0x110[ sizeof( tButton ) == 0x110 ? 1 : -1 ];
 // Slot 43 is overridden by 0x00686ef0 (tPoint, ret 4): it steps the state at +0x70 (back to 0
 // past field_140), hands the control to tControl's state machine (+0x74, 0x0067f090 with 2 and
 // 0), calls slot 41, and gives the tValue<long> at +0x114 (its slot 1) the value of slot 19.
-// HYPOTHESIS: the override is not declared yet; tControl.h declares slot 43.
+// The body is in tValueBtn.cpp.
 class tValueBtn : public tButton, public tVisNotifiee
 {
 public:
@@ -58,6 +58,12 @@ public:
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c1989: the override of tControl's slot 41.
 	virtual void *vfunction41();
+#ifdef fn_tValueBtn_cpp	// MATCH-ONLY: declared in every unit they change 0x0048eb9f
+	// 0x00686ec0 (ret 4): the override of slot 21; wraps the state into 0 to field_140.
+	virtual void vfunction21( int n );
+	// 0x00686e50 (ret 4): the override of tNotifiee's slot 1.
+	virtual void vfunction1( long param_1 );
+#endif
 	// 0x004c96c2: tControl's slot 42, then 0x00685fc0 on field_144.
 	virtual void vfunction42();
 	// 0x00686ef0 (ret 4), described above; the override of tControl's slot 43.

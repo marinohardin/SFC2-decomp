@@ -15,9 +15,8 @@ public:
 	virtual char*	fn_00672a60();
 	virtual char*	fn_00672a80();
 
-protected:
 	char*	field_04;
-	// HYPOTHESIS: +0x8 is the count of 16-byte entries at +0x4, +0x10 the next one to return;
+	// HYPOTHESIS: +0x8 is the count of 16-byte entries at +0x4 (0x00672f80 clears it), +0x10 the next one to return;
 	// +0xc is not known.
 	int	field_08;
 	int	field_0c;

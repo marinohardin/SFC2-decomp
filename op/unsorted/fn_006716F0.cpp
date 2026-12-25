@@ -16,13 +16,13 @@ tConnector::~tConnector()
 		delete *it;
 }
 
-// HYPOTHESIS: the first argument is the tNotifiee to add and the second the value's name.
+// Adds the notifiee to the value the name stands for; tScrollBox's override (0x00688cf0) does so too.
 // FUNCTION: STARFLEETOP 0x00671820
-void tConnector::fn_00671820( long a, int b )
+void tConnector::fn_00671820( tNotifiee *notifiee, tString &name )
 {
-	// MATCH-ONLY: the map is read through its view in fn_004bf7d9_tree.h, and the arguments keep
-	// the class's declared types.
-	fn_004bf7d9_tree::iterator it = ( (const fn_004bf7d9_tree *)&m04 )->find( *(const tString *)b );
+	// MATCH-ONLY: the map is read through its view in fn_004bf7d9_tree.h.
+
+	fn_004bf7d9_tree::iterator it = ( (const fn_004bf7d9_tree *)&m04 )->find( name );
 	if ( !( it == ( (const fn_004bf7d9_tree *)&m04 )->end() ) )
-		it.fNode->value->fn_00671300( (tNotifiee *)a );
+		it.fNode->value->fn_00671300( notifiee );
 }
