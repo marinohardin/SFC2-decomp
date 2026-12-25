@@ -393,7 +393,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0040c724	function	fn_0040c724	tMyApp	?vfunction23@tMyApp@@QAEXXZ	claim		none
 0x0040c74d	function	fn_0040c74d	tSSMan				vtable
 0x0040c78e	function	fn_0040c78e					none
-0x0040c79c	function	fn_0040c79c		?fn_0040c79c@@YGXPAX@Z	add		none
+0x0040c79c	function	fn_0040c79c		?fn_0040c79c@fn_004bc976_Node@@QAEXPAPAV1@@Z	claim		none
 0x0040c7e7	function	fn_0040c7e7	tTexBmpZip	?vfunction1@tTexBmpZip@@UAEPAVtBasicFile@@XZ	claim		none
 0x0040c832	function	fn_0040c832					none
 0x0040c841	function	fn_0040c841		?fn_0040c841@@YAXXZ	claim		none
@@ -2902,7 +2902,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00452744	function	fn_00452744	tOfficerList	?vfunction4@tOfficerList@@UAE_NXZ	claim		none
 0x0045275f	function	fn_0045275f		??1?$vector@VtPoliticalTensionVector@tPoliticalTensionMatrix@@V?$allocator@VtPoliticalTensionVector@tPoliticalTensionMatrix@@@std@@@std@@QAE@XZ	claim		none
 0x00452794	function	fn_00452794		?erase@?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@QAEPAVtHexPoint@@PAV3@0@Z	claim		none
-0x004527ed	function	fn_004527ed		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtHexPoint@@V?$allocator@VtHexPoint@@@std@@@std@@@Z	add		none
+0x004527ed	function	fn_004527ed		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@VtFighterInfo@tStoresState@@V?$allocator@VtFighterInfo@tStoresState@@@std@@@std@@@Z	claim		none
 0x0045288b	function	nDataStore::operator<<		??6nDataStore@@YAAAVtOutput@0@AAV10@ABV?$vector@UtTransporterHoldItem@@V?$allocator@UtTransporterHoldItem@@@std@@@std@@@Z	claim		claim
 0x004528e4	function	fn_004528e4		??5nDataStore@@YAAAVtInput@0@AAV10@AAV?$vector@UtTransporterHoldItem@@V?$allocator@UtTransporterHoldItem@@@std@@@std@@@Z	callers		none
 0x0045298d	function	fn_0045298d		?reserve@?$vector@Ufn_00452b6f_elem@@V?$allocator@Ufn_00452b6f_elem@@@std@@@std@@QAEXI@Z	claim		none
@@ -7696,7 +7696,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00510fad	function	fn_00510fad		?fn_00510fad@fn_00510f8a_object@@QAEXXZ	claim		none
 0x00510ff6	function	fn_00510ff6		?fn_00510ff6@fn_00510ff6_object@@QAEXH@Z	claim		none
 0x00511007	function	fn_00511007		?erase@?$vector@Ufn_00510f11_record@@V?$allocator@Ufn_00510f11_record@@@std@@@std@@QAEPAUfn_00510f11_record@@PAU3@0@Z	claim		none
-0x00511048	function	fn_00511048		?fn_00511048@@YGXPAVfn_00511048_object@@HH@Z	add		none
+0x00511048	function	fn_00511048		?insert@?$vector@Ufn_00510f11_record@@V?$allocator@Ufn_00510f11_record@@@std@@@std@@QAEXPAUfn_00510f11_record@@IABU3@@Z	claim		none
 0x005112d7	function	tAIDisruptorOfficer::tAIDisruptorOfficer	tAIDisruptorOfficer	??0tAIDisruptorOfficer@@QAE@HH@Z	claim		claim
 0x005113b4	function	fn_005113b4	tFx_Base	?vfunction7@tFx_Base@@UAEXM@Z	claim		none
 0x005113be	thunk	fn_005113be		??1taiTRBeamOfficer@@UAE@XZ	callers		none
@@ -9615,7 +9615,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0054ee75	function	nStoredProcedureArguments::tEconomicStatusRequest::StreamOut	nStoredProcedureArguments::tEconomicStatusRequest	?StreamOut@tEconomicStatusRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0054eeb2	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest				rtti
 0x0054eec4	function	nStoredProcedureArguments::tTakeCensusRequest::scalar_deleting_destructor	nStoredProcedureArguments::tTakeCensusRequest	??_GtTakeCensusRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
-0x0054eee0	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest	??0tTakeCensusRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JJ@Z	add		rtti
+0x0054eee0	function	nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest	??0tTakeCensusRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JJJ@Z	claim		rtti
 0x0054ef44	function	nStoredProcedureArguments::tTakeCensusRequest::~tTakeCensusRequest	nStoredProcedureArguments::tTakeCensusRequest	??1tTakeCensusRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
 0x0054ef4f	function	nStoredProcedureArguments::tTakeCensusRequest::StreamOut	nStoredProcedureArguments::tTakeCensusRequest	?StreamOut@tTakeCensusRequest@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0054ef79	function	nDataStore::tOutput::operator<<	nDataStore::tOutput	??6tOutput@nDataStore@@QAEAAV01@G@Z	claim		claim
@@ -9965,7 +9965,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00555213	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse	??0tGetNumLoggedOnCharactersRequestResponse@tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@QAE@JJ@Z	claim		claim
 0x00555232	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::StreamOut	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	?StreamOut@tRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0055524e	function	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse::StreamIn	nStoredProcedureArguments::tRequestEmpireStatus::tRequestEmpireStatusResponse	?StreamIn@tRequestEmpireStatusResponse@tRequestEmpireStatus@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x0055526b	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??0tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	add		rtti
+0x0055526b	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??0tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@JJ@Z	claim		rtti
 0x005552c5	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::scalar_deleting_destructor	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??_GtGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z	claim		rtti
 0x005552e1	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??0tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@QAE@XZ	claim		claim
 0x005552f7	function	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::~tGetNumLoggedOnCharactersRequest	nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest	??1tGetNumLoggedOnCharactersRequest@nStoredProcedureArguments@@UAE@XZ	claim		claim
