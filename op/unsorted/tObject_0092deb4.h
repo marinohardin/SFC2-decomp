@@ -145,7 +145,7 @@ public:
 	virtual void vfunction99(unsigned int index, int a, int b, int c);	// HYPOTHESIS: 0x00472d0e passes a ship's index, 0, 0 and 1.
 	virtual void vfunction100();
 	virtual void vfunction101();
-	virtual void vfunction102();
+	virtual void vfunction102(int n);	// HYPOTHESIS: 0x0046ca64 passes the number tState_Medals steps.
 	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
 	virtual void vfunction104(int n);	// HYPOTHESIS: 0x0046cca2 passes slot 105's number, changed by a step.
 	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result
