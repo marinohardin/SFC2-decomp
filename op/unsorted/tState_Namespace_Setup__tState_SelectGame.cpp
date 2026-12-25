@@ -59,6 +59,8 @@ tState_SelectGame::tState_SelectGame()
 	fn_0060c41e();
 }
 
+// FUNCTION: STARFLEETOP 0x0047b8a0 ??_GtState_SelectGame@tState_Namespace_Setup@@UAEPAXI@Z
+
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x0047b8bc ??1tState_SelectGame@tState_Namespace_Setup@@UAE@XZ
 

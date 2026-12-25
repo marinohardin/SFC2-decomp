@@ -28,3 +28,5 @@ tMetaMapDesc::tMetaMapDesc()
 	// HYPOTHESIS: version 1, as the three-argument constructor (0x00538cca) sets it.
 	fObjectVersion = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00538ca9 ??_GtMetaMapDesc@@UAEPAXI@Z

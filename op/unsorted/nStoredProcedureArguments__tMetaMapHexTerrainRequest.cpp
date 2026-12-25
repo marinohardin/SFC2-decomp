@@ -28,6 +28,8 @@ nStoredProcedureArguments::tMetaMapHexTerrainRequest::tMetaMapHexTerrainRequest(
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054da96 ??_GtMetaMapHexTerrainRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor; the constructor above makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054dab2 ??1tMetaMapHexTerrainRequest@nStoredProcedureArguments@@UAE@XZ
 

@@ -19,6 +19,8 @@ tMetaMapHexUpdateRequest::tMetaMapHexUpdateRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054d0b5 ??_GtMetaMapHexUpdateRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor; the constructor below makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054d0d1 ??1tMetaMapHexUpdateRequest@nStoredProcedureArguments@@UAE@XZ
 

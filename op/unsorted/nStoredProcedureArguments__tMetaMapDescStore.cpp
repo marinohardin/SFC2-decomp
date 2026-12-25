@@ -9,6 +9,8 @@ nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStore()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054cd02 ??_GtMetaMapDescStore@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vtable, so the class declares none. The
 // constructor's definition above makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054cd1e ??1tMetaMapDescStore@nStoredProcedureArguments@@UAE@XZ

@@ -16,6 +16,8 @@ nChat::tServerInfo::tServerInfo()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005cb291 ??_GtServerInfo@nChat@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x005cb32d
 void nChat::tServerInfo::StreamOut( nDataStore::tOutput& output ) const
 {

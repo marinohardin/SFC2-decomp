@@ -498,3 +498,5 @@ tState_FilmRoom::tState_FilmRoom()
 }
 
 }
+
+// FUNCTION: STARFLEETOP 0x004645a4 ??_GtState_FilmRoom@tState_Namespace_FilmRoom@@UAEPAXI@Z

@@ -22,5 +22,7 @@ nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse::tGet
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054b663 ??_GtGetNearestBaseResponse@tGetNearestBaseRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0054b67f ??1tGetNearestBaseResponse@tGetNearestBaseRequest@nStoredProcedureArguments@@UAE@XZ

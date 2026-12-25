@@ -13,6 +13,8 @@ tMissionProfile::tMissionProfile()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0053d3c3 ??_GtMissionProfile@@UAEPAXI@Z
+
 // tMissionInfo declares no destructor either: this is the compiler's own.
 // FUNCTION: STARFLEETOP 0x0053d3df ??1tMissionInfo@tMissionProfile@@UAE@XZ
 

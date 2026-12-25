@@ -43,6 +43,8 @@ nStoredProcedureArguments::tStoreShipsRequest::tStoreShipsResponse::tStoreShipsR
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055a8cc ??_GtStoreShipsResponse@tStoreShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055a8e8 ??1tStoreShipsResponse@tStoreShipsRequest@nStoredProcedureArguments@@UAE@XZ
 

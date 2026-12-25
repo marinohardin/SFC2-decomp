@@ -8,6 +8,8 @@ nStoredProcedureArguments::tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpen
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00552f5d ??_GtGetCharacterOpenBidShipIDsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x00552f79 ??1tGetCharacterOpenBidShipIDsRequest@nStoredProcedureArguments@@UAE@XZ
 

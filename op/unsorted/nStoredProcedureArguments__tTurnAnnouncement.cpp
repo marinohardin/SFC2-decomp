@@ -33,6 +33,8 @@ tTurnAnnouncement::tTurnAnnouncement()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054f444 ??_GtTurnAnnouncement@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the class declares none.
 // FUNCTION: STARFLEETOP 0x0054f460 ??1tTurnAnnouncement@nStoredProcedureArguments@@UAE@XZ
 

@@ -55,6 +55,8 @@ tState_ContCampaign::tState_ContCampaign()
 // void* return follow the other state getters (0x00473c34, 0x00479c5a).
 extern tState_ContCampaign g_00910da0;
 
+// FUNCTION: STARFLEETOP 0x0047b2f3 ??_GtState_ContCampaign@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0047b30f
 void* __stdcall fn_0047b30f()
 {

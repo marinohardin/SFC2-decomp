@@ -419,3 +419,5 @@ tState_IPandIPX::tState_IPandIPX()
 }
 
 }
+
+// FUNCTION: STARFLEETOP 0x00474fab ??_GtState_IPandIPX@tState_Namespace_IPandIPX@@UAEPAXI@Z

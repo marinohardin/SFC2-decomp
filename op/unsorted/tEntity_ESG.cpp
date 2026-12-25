@@ -40,6 +40,8 @@ int tEntity_ESG::vfunction18()
 	return 0xb;
 }
 
+// FUNCTION: STARFLEETOP 0x0041dbf4 ??_GtEntity_ESG@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0041dc7c
 void tEntity_ESG::vfunction5()
 {

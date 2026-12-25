@@ -33,6 +33,8 @@ tAIUnitData::tAIUnitData() : tCalculationInitData(2), field_146c(0x32)
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00520bc9 ??_GtAIUnitData@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00520bea
 tAIUnitData::tAIUnitData(const tAIUnitData& source) : tCalculationInitData(source)
 {

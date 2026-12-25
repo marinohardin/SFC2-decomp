@@ -37,6 +37,8 @@ int tEntity_PPDFire::vfunction18()
 	return 10;
 }
 
+// FUNCTION: STARFLEETOP 0x0041d4bf ??_GtEntity_PPDFire@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0041d5be
 void tEntity_PPDFire::vfunction11(tSFCStream &s, int32u mode)
 {

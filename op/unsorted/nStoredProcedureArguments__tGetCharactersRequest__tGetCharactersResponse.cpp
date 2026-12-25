@@ -10,5 +10,7 @@ tGetCharactersRequest::tGetCharactersResponse::tGetCharactersResponse( int32 par
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00553706 ??_GtGetCharactersResponse@tGetCharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00553722 ??1tGetCharactersResponse@tGetCharactersRequest@nStoredProcedureArguments@@UAE@XZ

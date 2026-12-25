@@ -25,6 +25,8 @@ tHKButton* fn_004ccdc0()
 	return new tHKButton;
 }
 
+// FUNCTION: STARFLEETOP 0x004cce15 ??_GtHKButton@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004cce31
 tHKEntry* fn_004cce31()
 {

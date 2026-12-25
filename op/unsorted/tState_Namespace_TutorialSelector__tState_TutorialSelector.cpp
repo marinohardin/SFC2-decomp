@@ -91,6 +91,8 @@ tState_TutorialSelector::tState_TutorialSelector()
 	field_9c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00488274 ??_GtState_TutorialSelector@tState_Namespace_TutorialSelector@@UAEPAXI@Z
+
 // The destructor is the compiler's own: the class declares none.
 // FUNCTION: STARFLEETOP 0x00488290 ??1tState_TutorialSelector@tState_Namespace_TutorialSelector@@UAE@XZ
 

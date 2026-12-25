@@ -25,6 +25,8 @@ tFlashWeaponButton::tFlashWeaponButton()
 	field_40 |= 8;
 }
 
+// FUNCTION: STARFLEETOP 0x004c9d80 ??_GtFlashWeaponButton@@UAEPAXI@Z
+
 // The implicit destructor of tFlashWeaponButton.
 // FUNCTION: STARFLEETOP 0x004c9d9c ??1tFlashWeaponButton@@UAE@XZ
 

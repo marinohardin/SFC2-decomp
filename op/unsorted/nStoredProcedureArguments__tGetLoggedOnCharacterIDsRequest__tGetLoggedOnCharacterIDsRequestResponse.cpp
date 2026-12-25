@@ -32,5 +32,7 @@ nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacte
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00554e11 ??_GtGetLoggedOnCharacterIDsRequestResponse@tGetLoggedOnCharacterIDsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00554e2d ??1tGetLoggedOnCharacterIDsRequestResponse@tGetLoggedOnCharacterIDsRequest@nStoredProcedureArguments@@UAE@XZ

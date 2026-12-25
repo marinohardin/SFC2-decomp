@@ -490,3 +490,5 @@ tState_CustomizeMultiplayer::tState_CustomizeMultiplayer()
 }
 
 }	// namespace tState_Namespace_CustomizeMultiplayer
+
+// FUNCTION: STARFLEETOP 0x00462fb6 ??_GtState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAEPAXI@Z

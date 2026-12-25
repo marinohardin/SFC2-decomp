@@ -828,6 +828,7 @@ tSoundChannelCommand::tSoundChannelCommand()
     field_0x40 = 0;
     field_0x98 = 0;
 }
+
 // FUNCTION: STARFLEETOP 0x00650fc0
 // FUNCTION: STARFLEETOP 0x00650f70
 tSoundChannelCommand::~tSoundChannelCommand()
@@ -3296,6 +3297,8 @@ tSoundMemoryBlockManager *tSoundMemoryBlockManager::scalar_deleting_destructor(u
     this->tSoundMemoryBlockManager::~tSoundMemoryBlockManager();
     if (flags & 1) ::operator delete(this);
     return this; }
+
+// FUNCTION: STARFLEETOP 0x00650210 ??_GtSoundMemoryBlockList@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00650230
 // The sound part's time source (kept at 0xb0 by mInit): the clock part's time in microseconds.

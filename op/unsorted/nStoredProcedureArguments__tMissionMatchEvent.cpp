@@ -7,6 +7,8 @@ nStoredProcedureArguments::tMissionMatchEvent::tMissionMatchEvent()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00550f57 ??_GtMissionMatchEvent@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00550f73 ??1tMissionMatchEvent@nStoredProcedureArguments@@UAE@XZ
 

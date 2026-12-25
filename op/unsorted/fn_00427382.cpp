@@ -39,6 +39,8 @@ tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector( const
 //
 //
 
+// FUNCTION: STARFLEETOP 0x00427473 ??_GtPoliticalTensionVector@tPoliticalTensionMatrix@@UAEPAXI@Z
+
 // HYPOTHESIS: the team of the entity with the ID, or -1 when there is no such entity. It
 // never reads ecx: a member of the object at 0x0090be60 (as its callers name it) that does
 // not use this.

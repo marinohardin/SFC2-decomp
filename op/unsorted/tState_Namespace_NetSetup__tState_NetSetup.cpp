@@ -813,3 +813,5 @@ tState_Namespace_NetSetup::tState_NetSetup g_tState_NetSetup;
 tState_NetSetup::tState_NetSetup()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00477a13 ??_GtState_NetSetup@tState_Namespace_NetSetup@@UAEPAXI@Z

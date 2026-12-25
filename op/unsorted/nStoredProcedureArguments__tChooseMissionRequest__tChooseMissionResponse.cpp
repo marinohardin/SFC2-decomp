@@ -19,6 +19,8 @@ tChooseMissionRequest::tChooseMissionResponse::tChooseMissionResponse( const tCh
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054fd7c ??_GtChooseMissionResponse@tChooseMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vtable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0054fd98 ??1tChooseMissionResponse@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
 

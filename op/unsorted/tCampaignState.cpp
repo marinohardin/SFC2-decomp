@@ -337,6 +337,8 @@ tState_Campaign::tState_Campaign()
 // The destructor is implicit.
 // FUNCTION: STARFLEETOP 0x0045ddf7 ??1tCampaignState@@UAE@XZ
 
+// FUNCTION: STARFLEETOP 0x0045de3e ??_GtState_Campaign@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0045deac
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line,
 // so it is written out as a member: destroy, then delete when bit 0 of the flag is set.

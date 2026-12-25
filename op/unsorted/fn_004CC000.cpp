@@ -22,3 +22,5 @@ tVisStateObject::tVisStateObject()
 	field_64 = 0;
 	field_6c = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x004cc146 ??_GtVisStateObject@@UAEPAXI@Z

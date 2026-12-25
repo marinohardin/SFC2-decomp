@@ -35,6 +35,8 @@ tAddPreparedMissionRequest::tAddPreparedMissionRequest() :
 	fObjectVersion = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0054f8ac ??_GtAddPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // MATCH-ONLY: fNearbyHumanIDs is a vector of tIDs whose class here is a placeholder without a copy
 // constructor, so the vector's is called on it, in its place in the member order.
 // FUNCTION: STARFLEETOP 0x0054f971

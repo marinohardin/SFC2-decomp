@@ -23,5 +23,7 @@ nStoredProcedureArguments::tGetAllLoggedOnAICharactersForUpdate::tGetAllLoggedOn
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00552c5a ??_GtGetAllLoggedOnAICharactersForUpdateResponse@tGetAllLoggedOnAICharactersForUpdate@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00552c76 ??1tGetAllLoggedOnAICharactersForUpdateResponse@tGetAllLoggedOnAICharactersForUpdate@nStoredProcedureArguments@@UAE@XZ

@@ -8,6 +8,8 @@ nStoredProcedureArguments::tTurnRequest::tTurnRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054f650 ??_GtTurnRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0054f66c ??1tTurnRequest@nStoredProcedureArguments@@UAE@XZ
 

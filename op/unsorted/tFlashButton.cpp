@@ -12,4 +12,6 @@ tFlashButton::tFlashButton()
 	field_40 |= 8;
 }
 
+// FUNCTION: STARFLEETOP 0x004c9f3e ??_GtFlashButton@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004c9f9e ??1tFlashButton@@UAE@XZ

@@ -131,6 +131,8 @@ void tHelmOfficerSystem::vfunction100(long param_1)
 		field_b8++;
 }
 
+// FUNCTION: STARFLEETOP 0x0043baee ??_GtHelmOfficerSystem@@UAEPAXI@Z
+
 // The destructor is implicit: it stores no vftable of its own class.
 // FUNCTION: STARFLEETOP 0x0043bb0a ??1tHelmOfficerSystem@@UAE@XZ
 

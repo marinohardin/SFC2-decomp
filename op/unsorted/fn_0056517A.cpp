@@ -66,6 +66,8 @@ void tGetMetaMapDesc::fn_0056517a( const nDataStore::tBuffer* pBuffer )
 
 }
 
+// FUNCTION: STARFLEETOP 0x00565366 ??_GtResponse@tMetaMapDescRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00565382
 void fn_00565382_Vec::fn_00565382()
 {

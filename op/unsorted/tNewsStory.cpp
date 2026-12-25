@@ -72,6 +72,8 @@ tNewsStory::tNewsStory()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005469f0 ??_GtNewsStory@@UAEPAXI@Z
+
 // The destructor is implicit.
 // FUNCTION: STARFLEETOP 0x00546a0c ??1tNewsStory@@UAE@XZ
 

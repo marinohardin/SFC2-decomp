@@ -41,6 +41,8 @@ nStoredProcedureArguments::tSetMustPlayRequest::tSetMustPlayRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00555c59 ??_GtSetMustPlayRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the class declares none.
 // FUNCTION: STARFLEETOP 0x00555c75 ??1tSetMustPlayRequest@nStoredProcedureArguments@@UAE@XZ
 

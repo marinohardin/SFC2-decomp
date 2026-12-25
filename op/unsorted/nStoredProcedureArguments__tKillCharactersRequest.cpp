@@ -9,6 +9,8 @@ nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00555412 ??_GtKillCharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00555463
 nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )

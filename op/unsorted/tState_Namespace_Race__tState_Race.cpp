@@ -251,3 +251,5 @@ tState_Namespace_Race::tState_Race g_00910d18;
 tState_Namespace_Race::tState_Race::tState_Race() : tGameState()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00479a75 ??_GtState_Race@tState_Namespace_Race@@UAEPAXI@Z

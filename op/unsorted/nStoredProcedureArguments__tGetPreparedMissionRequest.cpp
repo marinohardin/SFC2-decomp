@@ -15,6 +15,8 @@ tGetPreparedMissionRequest::tGetPreparedMissionRequest()
 	fObjectVersion = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00550c25 ??_GtGetPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vtable.
 // FUNCTION: STARFLEETOP 0x00550c41 ??1tGetPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
 

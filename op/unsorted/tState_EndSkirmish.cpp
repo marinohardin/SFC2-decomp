@@ -128,6 +128,8 @@ tState_EndSkirmish::tState_EndSkirmish()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00495f9a ??_GtState_EndSkirmish@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00495fb6
 void tState_EndSkirmish::vfunction20()
 {

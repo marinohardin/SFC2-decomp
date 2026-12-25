@@ -37,6 +37,8 @@ tMultiplePanel::tMultiplePanel()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0049370a ??_GtMultiplePanel@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00493726
 void tMultiplePanel::vfunction8()
 {

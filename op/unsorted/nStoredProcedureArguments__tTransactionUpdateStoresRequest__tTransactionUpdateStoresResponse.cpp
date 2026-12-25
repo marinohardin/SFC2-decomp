@@ -32,6 +32,8 @@ tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse::tTransactionU
 
 }
 
+// FUNCTION: STARFLEETOP 0x0055abda ??_GtTransactionUpdateStoresResponse@tTransactionUpdateStoresRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055abf6 ??1tTransactionUpdateStoresResponse@tTransactionUpdateStoresRequest@nStoredProcedureArguments@@UAE@XZ
 

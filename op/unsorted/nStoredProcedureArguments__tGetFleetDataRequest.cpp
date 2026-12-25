@@ -15,6 +15,8 @@ tGetFleetDataRequest::tGetFleetDataRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055472e ??_GtGetFleetDataRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055474a ??1tGetFleetDataRequest@nStoredProcedureArguments@@UAE@XZ
 

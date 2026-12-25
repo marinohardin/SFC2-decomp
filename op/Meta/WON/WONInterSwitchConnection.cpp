@@ -100,6 +100,8 @@ WONAPI::RecvMsgOp* WONAPI::RecvMsgOp::fn_005d7bf0()
 	return new RecvMsgOp( 0, field_4c.get() );
 }
 
+// FUNCTION: STARFLEETOP 0x005d7c44 ??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+
 // The implicit destructors of the socket operations, emitted by the helper at the end.
 // FUNCTION: STARFLEETOP 0x005d7c60 ??1RecvMsgOp@WONAPI@@UAE@XZ
 
@@ -178,6 +180,8 @@ void tWONInterSwitchConnection::vfunction7()
 	reinterpret_cast< fn_006d0110_owner* >( field_11c.m00 )->fn_006d0110( reinterpret_cast< int >( op ), -1 );
 }
 
+// FUNCTION: STARFLEETOP 0x005d802f ??_GConnectOp@WONAPI@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x005d804b
 void tWONInterSwitchConnection::vfunction4()
 {
@@ -205,6 +209,8 @@ WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
 {
 	field_51 = true;
 }
+
+// FUNCTION: STARFLEETOP 0x005d82d1 ??_GSendBytesOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x005d82ed ??1SendBytesOp@WONAPI@@UAE@XZ
 

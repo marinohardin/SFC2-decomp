@@ -20,6 +20,8 @@ tUpdateShipsRequest::tUpdateShipsRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055c767 ??_GtUpdateShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055c783 ??1tUpdateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 

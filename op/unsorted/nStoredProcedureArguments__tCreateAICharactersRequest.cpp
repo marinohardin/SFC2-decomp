@@ -19,6 +19,8 @@ tCreateAICharactersRequest::tCreateAICharactersRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00551df8 ??_GtCreateAICharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00551e14 ??1tCreateAICharactersRequest@nStoredProcedureArguments@@UAE@XZ
 

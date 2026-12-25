@@ -22,6 +22,8 @@ tStoresState::tFighterInfo::tFighterInfo() : m1c( 0 )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00451123 ??_GtFighterInfo@tStoresState@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vtable, so the class declares none. Its
 // deleting destructor 0x00451123 is emitted from it but has no definition to be claimed on.
 // FUNCTION: STARFLEETOP 0x0045113f ??1tFighterInfo@tStoresState@@UAE@XZ

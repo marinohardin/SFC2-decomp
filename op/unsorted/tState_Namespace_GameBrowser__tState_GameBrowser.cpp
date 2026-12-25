@@ -396,3 +396,5 @@ tState_GameBrowser::tState_GameBrowser()
 }
 
 }	// namespace tState_Namespace_GameBrowser
+
+// FUNCTION: STARFLEETOP 0x00466377 ??_GtState_GameBrowser@tState_Namespace_GameBrowser@@UAEPAXI@Z

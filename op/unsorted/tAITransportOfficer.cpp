@@ -15,6 +15,8 @@ tAITransportOfficer::tAITransportOfficer(int aShipID)
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0051bc86 ??_GtAITransportOfficer@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0051bca2
 bool tAITransportOfficer::vfunction3()
 {

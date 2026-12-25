@@ -12,6 +12,8 @@ tMoveToNearestBaseRequest::tMoveToNearestBaseRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00555606 ??_GtMoveToNearestBaseRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the class declares none.
 // FUNCTION: STARFLEETOP 0x00555622 ??1tMoveToNearestBaseRequest@nStoredProcedureArguments@@UAE@XZ
 

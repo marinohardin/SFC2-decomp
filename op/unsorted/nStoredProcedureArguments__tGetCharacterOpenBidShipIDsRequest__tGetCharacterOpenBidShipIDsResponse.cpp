@@ -8,5 +8,7 @@ nStoredProcedureArguments::tGetCharacterOpenBidShipIDsRequest::tGetCharacterOpen
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00552ed5 ??_GtGetCharacterOpenBidShipIDsResponse@tGetCharacterOpenBidShipIDsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00552ef1 ??1tGetCharacterOpenBidShipIDsResponse@tGetCharacterOpenBidShipIDsRequest@nStoredProcedureArguments@@UAE@XZ

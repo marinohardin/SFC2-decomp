@@ -14,6 +14,8 @@ nStoredProcedureArguments::tGetCharacterMedalsRequest::tGetCharacterMedalsReques
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00552dc3 ??_GtGetCharacterMedalsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x00552ddf ??1tGetCharacterMedalsRequest@nStoredProcedureArguments@@UAE@XZ
 

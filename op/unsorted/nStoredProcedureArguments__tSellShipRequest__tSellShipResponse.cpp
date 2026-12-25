@@ -33,5 +33,7 @@ void fn_00559d31_use( fn_00559d31_Response* response )
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x00559d15 ??_GtSellShipResponse@tSellShipRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x00559d31 ??1tSellShipResponse@tSellShipRequest@nStoredProcedureArguments@@UAE@XZ

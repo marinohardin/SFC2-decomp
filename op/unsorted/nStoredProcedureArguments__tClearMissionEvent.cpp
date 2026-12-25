@@ -23,6 +23,8 @@ nStoredProcedureArguments::tClearMissionEvent::tClearMissionEvent()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055065b ??_GtClearMissionEvent@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the class declares none.
 // FUNCTION: STARFLEETOP 0x00550677 ??1tClearMissionEvent@nStoredProcedureArguments@@UAE@XZ
 

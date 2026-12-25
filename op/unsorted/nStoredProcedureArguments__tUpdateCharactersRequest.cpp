@@ -18,6 +18,8 @@ tUpdateCharactersRequest::tUpdateCharactersRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00553a54 ??_GtUpdateCharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x00553a70 ??1tUpdateCharactersRequest@nStoredProcedureArguments@@UAE@XZ
 

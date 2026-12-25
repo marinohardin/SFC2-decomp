@@ -57,6 +57,8 @@ tPoliticalTensionMatrix::tPoliticalTensionMatrix()
 	fObjectVersion = 1;
 }
 
+// FUNCTION: STARFLEETOP 0x0053ae90 ??_GtPoliticalTensionMatrix@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x0053aeac ??1tPoliticalTensionMatrix@@UAE@XZ
 

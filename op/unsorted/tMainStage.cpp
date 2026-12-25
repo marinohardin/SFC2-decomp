@@ -23,3 +23,5 @@ void tMainStage::vfunction47()
 	fn_00673a20();
 	vfunction44( 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x004d3c8e ??_GtMainStage@@UAEPAXI@Z

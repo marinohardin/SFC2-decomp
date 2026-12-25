@@ -41,6 +41,8 @@ nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest::tGetNearbyLogged
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00554f4a ??_GtGetNearbyLoggedOnCharactersRequestResponse@tGetNearbyLoggedOnCharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vftable, so the class declares none.
 // FUNCTION: STARFLEETOP 0x00554f66 ??1tGetNearbyLoggedOnCharactersRequestResponse@tGetNearbyLoggedOnCharactersRequest@nStoredProcedureArguments@@UAE@XZ
 

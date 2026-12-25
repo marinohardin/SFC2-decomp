@@ -14,6 +14,8 @@ nStoredProcedureArguments::tGetCharacterPositionRequest::tGetCharacterPositionRe
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005531ef ??_GtGetCharacterPositionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055320b ??1tGetCharacterPositionRequest@nStoredProcedureArguments@@UAE@XZ
 

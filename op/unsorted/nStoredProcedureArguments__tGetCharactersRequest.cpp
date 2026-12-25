@@ -18,6 +18,8 @@ tGetCharactersRequest::tGetCharactersRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00553780 ??_GtGetCharactersRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x0055379c ??1tGetCharactersRequest@nStoredProcedureArguments@@UAE@XZ
 

@@ -14,6 +14,8 @@ tMissionProfile::tMissionInfo::tMissionInfo() :
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0053d58f ??_GtMissionInfo@tMissionProfile@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0053d5ab
 tMissionProfile::tMissionInfo::tMissionInfo( const fn_0053d60f_arg& source )
 {

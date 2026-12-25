@@ -44,6 +44,8 @@ tCaptureGauge::tCaptureGauge()
 	field_190 = 0.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x004ca414 ??_GtCaptureGauge@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004ca430
 void tCaptureGauge::vfunction1( long param_1 )
 {

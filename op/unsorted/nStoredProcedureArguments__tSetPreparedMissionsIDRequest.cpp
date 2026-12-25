@@ -12,6 +12,8 @@ nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsID
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00555e0b ??_GtSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00555e27 ??1tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00555e6b

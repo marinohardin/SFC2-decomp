@@ -45,6 +45,8 @@ tEngineeringOfficerSystem::tEngineeringOfficerSystem(fn_owner_type* pOwner, tInd
     field_11c = g_p008cc580->vfunction5("Network", "AllowEngineDoubling", 1);
 }
 
+// FUNCTION: STARFLEETOP 0x0043b4a5 ??_GtEngineeringOfficerSystem@@UAEPAXI@Z
+
 // The destructor is implicit: it stores no vftable of its own class.
 // FUNCTION: STARFLEETOP 0x0043b4c1 ??1tEngineeringOfficerSystem@@UAE@XZ
 

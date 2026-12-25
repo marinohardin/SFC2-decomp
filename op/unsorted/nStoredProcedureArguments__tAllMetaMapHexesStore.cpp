@@ -53,6 +53,8 @@ tAllMetaMapHexesStore::tAllMetaMapHexesStore()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054b2c0 ??_GtAllMetaMapHexesStore@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor; the constructor below makes this unit emit it with the vtable.
 // FUNCTION: STARFLEETOP 0x0054b2dc ??1tAllMetaMapHexesStore@nStoredProcedureArguments@@UAE@XZ
 

@@ -17,6 +17,8 @@ tGetClientCharacterRequest::tGetClientCharacterRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00553d61 ??_GtGetClientCharacterRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor, emitted with the vftable the constructor above stores.
 // FUNCTION: STARFLEETOP 0x00553d7d ??1tGetClientCharacterRequest@nStoredProcedureArguments@@UAE@XZ
 

@@ -7,6 +7,8 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x0054f0f2 ??_GtRegisterForTurnBreakResponse@tRegisterForTurnBreakRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x0054f143
 tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse::tRegisterForTurnBreakResponse( const tCurrentTime& time )
 	: nSwitch::tResponse( 0 )

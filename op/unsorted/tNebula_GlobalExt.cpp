@@ -23,6 +23,8 @@ tNebula_GlobalExt::tNebula_GlobalExt()
 	field_1c = field_10 * field_0c;
 }
 
+// FUNCTION: STARFLEETOP 0x00508a36 ??_GtNebula_GlobalExt@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00508a52
 void tNebula_GlobalExt::fn_00508a52( tView3D *view )
 {

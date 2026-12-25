@@ -26,6 +26,8 @@ tGetNearestBaseRequest::tGetNearestBaseRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054b766 ??_GtGetNearestBaseRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // The implicit destructor: the original's stores no vtable, so the class declares none
 // (0x005ac128 also destroys the request inline). The constructor's definition above makes
 // this unit emit it with the vtable.
