@@ -147,14 +147,14 @@ void tChannelGroup::mClose()
 
 
 
-// The compiler generates tSoundChannelFormat's vector deleting destructor (0x00658990) from
-// this definition, with no source line of its own. It is emitted in this unit only where
-// something here allocates an array of tSoundChannelFormat, which no function recovered so
-// far does, so 0x00658990 is not claimed yet: when that function lands, stack
-// `// FUNCTION: STARFLEETOP 0x00658990` on this definition.
-tSoundChannelFormat::~tSoundChannelFormat()
-{
-}
+// MATCH-ONLY: tgSound.h now defines ~tSoundChannelFormat; the lines are kept so line numbers stay.
+
+
+
+
+
+
+
 
 // MATCH-ONLY: tgSound.h now declares tSoundPart; the lines are kept so line numbers stay.
 

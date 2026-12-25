@@ -107,6 +107,14 @@ public:
     long fSoundType;
 };
 
+// Inline: ~tSoundChannel (0x00646660) has it expanded. The compiler generates the vector deleting
+// destructor (0x00658990) from this definition, with no source line of its own. It is emitted only
+// where a unit allocates an array of tSoundChannelFormat, which no function recovered so far does,
+// so 0x00658990 is not claimed yet.
+inline tSoundChannelFormat::~tSoundChannelFormat()
+{
+}
+
 // t3DSoundProfile (tgsound.h in the original). Vtable 0x007b6fe8, 22 slots; slot names are the SDK
 // library's symbols (?mSet3DSoundPosition@t3DSoundProfile@@UAEXMMM@Z and the rest). Each vector's
 // three setters are declared pointer, by value, then x y z: MSVC lays an overload set out in
