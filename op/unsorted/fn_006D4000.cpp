@@ -54,6 +54,7 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 }
 
 #include "unsorted/fn_006dd420_tree.h"
+extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set< fn_006dbcb0_Value >::_Kfn, std::less< fn_006dbcb0_Value >, std::allocator< fn_006dbcb0_Value > >;	// MATCH-ONLY: emitted by unsorted/fn_006DD000.cpp
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_006dd800_Tree.h"
 

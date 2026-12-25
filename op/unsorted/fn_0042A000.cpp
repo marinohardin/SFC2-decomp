@@ -196,7 +196,7 @@ bool fn_0042a480_object::FUN_0042a403( int bit )
 {
 	return ( field_98 & ( 1 << bit ) ) ? true : false;
 }
-template<> std::map< std::pair< int, int >, bool >::_Imp::iterator std::map< std::pair< int, int >, bool >::_Imp::find( const key_type& _Kv );	// MATCH-ONLY: in fn_0042B000.cpp
+#include "unsorted/fn_0042c4ac_map.h"
 // FUNCTION: STARFLEETOP 0x0042a41a
 bool fn_0042a480_object::FUN_0042a41a()
 {

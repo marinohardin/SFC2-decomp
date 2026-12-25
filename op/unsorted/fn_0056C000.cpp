@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+#include "unsorted/fn_00404230_open.h"
+
 #include "Common/Settings.h"
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
 #include "unsorted/tCampaignInfo.h"

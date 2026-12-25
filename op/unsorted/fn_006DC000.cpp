@@ -90,7 +90,7 @@ fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 }
 
 #include "unsorted/fn_006dd420_tree.h"
-
+extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set< fn_006dbcb0_Value >::_Kfn, std::less< fn_006dbcb0_Value >, std::allocator< fn_006dbcb0_Value > >;	// MATCH-ONLY: emitted by unsorted/fn_006DD000.cpp
 
 // HYPOTHESIS: the library's range erase of that tree, with the subtree erase (0x006dd800)
 // inlined once.

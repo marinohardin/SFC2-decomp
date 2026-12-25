@@ -15,6 +15,9 @@
 namespace nDataStore
 {
 
+// The reader of the transporter's hold is defined in unsorted/fn_0045275F.cpp (0x004528e4).
+template<> tInput& operator>>( tInput& input, std::vector< tTransporterHoldItem >& value );
+
 // MATCH-ONLY: the SDK's inline body, which Common/DataStore/DataStoreOutput.h does not define. With
 // it (and the string write) in view, StreamOut below spends its inlining budget as the original
 // does; both are still called out of line (0x0054ef79, 0x0042a116).

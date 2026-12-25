@@ -8,7 +8,7 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
-#include "unsorted/fn_0042c4ac_Tree.h"
+#include "unsorted/fn_0042c4ac_map.h"
 
 #include "unsorted/fn_0042b270_tree.h"
 // The tree is in unsorted/fn_0042b270_tree.h; empty lines keep the line numbers.
@@ -107,8 +107,7 @@ tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterat
 // FUNCTION: STARFLEETOP 0x0042b1d3
 template<> std::map< std::pair< int, int >, bool >::_Imp::iterator std::map< std::pair< int, int >, bool >::_Imp::find( const key_type& _Kv )
 {
-	// MATCH-ONLY: lower_bound, called as the claim of its body declares it.
-	iterator _P = iterator( (_Nodeptr)((const fn_0042c4ac_Tree*)this)->fn_0042c4ac( (const fn_0042c4ac_Key&)_Kv ) );
+	iterator _P = lower_bound( _Kv );
 	return (_P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P);
 }
 
