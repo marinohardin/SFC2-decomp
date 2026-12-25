@@ -31,6 +31,9 @@
 #include "unsorted/fn_004232aa_List.h"
 #include "unsorted/tCommunicationsOfficerSystem.h"
 #include "unsorted/tESG2.h"
+#include "unsorted/fn_00426141_Class.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/tControlMgr__tEntityControlCreator.h"
 
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
@@ -374,6 +377,40 @@ fn_004288d1_Object *tEntityShip::fn_004156e3()
 	return field_a44;
 }
 
+extern tControlMgr g_008e07cc;
+extern char g_0083cbb8[];
+void * __stdcall fn_0040fda6(void *a, char *name);
+tObject_00413a8d_arg *fn_0042f39a(const char *aName);
+void fn_007364c0(char *aDest, const char *aSource);
+
+// FUNCTION: STARFLEETOP 0x004156f9
+void tEntityShip::fn_004156f9(const char *aName)
+{
+	static tObject_0040ce21 marker("It's alive... Well Kinda");
+
+	// MATCH-ONLY: 0x0040fda6 is claimed as a free function; the original calls it as a member of the
+	// object at 0x008e07cc.
+	typedef void *(tControlMgr::*tCreate)(void *, char *);
+	union { void *(__stdcall *function)(void *, char *); tCreate member; } create;
+	create.function = fn_0040fda6;
+	fField14 = (tObject_0040ffc9_owned *)(g_008e07cc.*create.member)(this, g_0083cbb8);
+	if (aName)
+	{
+		fn_00413a8d(fn_0042f39a(aName));
+		char *name = new char[strlen(aName) + strlen("_BRK.mod") + 1];
+		fn_007364c0(name, aName);
+		char *extension = strrchr(name, '.');
+		if (extension)
+		{
+			fn_007364c0(extension, "_BRK.mod");
+			// HYPOTHESIS: 0x0053f2d6 is a folded setter of the dword at 0x8c.
+			((fn_0053f25c_owner *)this)->fn_0053f2d6((long)fn_0042f39a(name));
+		}
+		delete[] name;
+	}
+	field_1bc = (tObject_00426563_1bc *)new fn_00426141_Class((fn_00426141_Game *)this);
+}
+
 // HYPOTHESIS: asks every system of type 0x15 among indices 0x31 to 0x49 (slot 12 gives the type)
 // through its slot 156; stops with 0 at the first that answers 0.
 // MATCH-ONLY: the system's calls go through the vtable by hand until its class is declared.
@@ -587,6 +624,66 @@ void tEntityShip::fn_00415b96()
 	}
 }
 
+short ArcTangent(float x, float y);
+long fn_004a6cd1(void *aShip);
+
+// HYPOTHESIS: one difference: the original stores the time at 0x930 through this; the rebuilt code
+// takes the member's address into ecx first (lea), and loads this into ecx for vfunction48 later.
+// FUNCTION: STARFLEETOP 0x00415e63
+void tEntityShip::vfunction3()
+{
+	tPhysicalEntity::vfunction3();
+	if (g_008e1060.mGetPlayersControledEntity() == this && fField5C == 1)
+		vfunction17();
+	if (field_0x88)
+		field_0x88->vfunction5();
+	if (field_1bc)
+		((fn_00426141_Class *)field_1bc)->fn_0042630b();
+	if (field_af0)
+		fn_0041a0d4();
+	fn_00415b96();
+	double time = g_0090bef0;
+	field_b0c = field_b0c - (time - field_930);
+	field_930 = g_0090bef0;
+	vfunction48();
+	fn_0041687b();
+	tObject_00416d41_ad4 *&systems = field_ad4;
+	systems->vfunction51();
+	systems->vfunction49();
+	systems->vfunction13();
+	field_878 = fn_004a6cd1(this);
+	double now = g_0090bef0;
+	if (now - field_978 >= 0.05f)
+	{
+		field_978 = now;
+		field_a44->fn_00428b63();
+	}
+
+	tEntity *target = g_008e1060.mFindID(fTargetID);
+	if (!target || !(target->fProperties & 2) || !(fProperties & 0x10))
+	{
+		fTargetID = -1;
+		((tObject_0042496f *)this)->fn_004168ff(-1);
+	}
+
+	// HYPOTHESIS: 0x16 is the kind of tEntity_Astral_Sun.
+	tEntity *sun = g_008e1060.fn_0055f269();
+	while (true)
+	{
+		if (!sun)
+			break;
+		if (sun->vfunction18() == 0x16)
+			break;
+		sun = sun->fPrev;
+	}
+	if (sun && (fClassification & 8))
+	{
+		tPoint3 mine = fCurrPos;
+		tPoint3 theirs = sun->fCurrPos;
+		field_0x90 = ArcTangent(theirs.x - mine.x, theirs.y - mine.y) - 0x800;
+	}
+}
+
 // HYPOTHESIS: a grade for the entity given, 0xd meaning none; while the ship's ID is switched to
 // the entity's, the sensor group's answer for 0 is added, capped at 0xc.
 // FUNCTION: STARFLEETOP 0x00415ff4
@@ -672,6 +769,26 @@ tPoint3 fn_0041613e(tObject_00413ac3_arg *aView, const tPoint3 &aPoint)
 		return aPoint;
 	delta /= length;
 	return origin + delta * 250.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x004161da
+void tEntityShip::vfunction67(tObject_00413ac3_arg *aView)
+{
+	if (vfunction68())
+	{
+		tPoint3 point = fn_0041613e(aView, fCurrPos);
+		tMatrix matrix;
+		matrix.mIdentity();
+		matrix.mForceTranslate(point.x, point.y, point.z);
+		matrix.mRotX(kAngle90);
+		matrix.mRotY(field_0x90);
+		matrix.mRotZ(field_0x94);
+		matrix.mRotX(field_0x92);
+		matrix.mRotZ(field_92e);
+		matrix.mRotX(field_92a);
+		matrix.mMult(field_980);
+		aView->vfunction57(&matrix);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004162b9

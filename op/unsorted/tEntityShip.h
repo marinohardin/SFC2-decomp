@@ -420,7 +420,7 @@ public:
 	virtual float vfunction65();
 	// HYPOTHESIS: the original returns a 16-bit angle (0x004155ed ends with xor ax, ax).
 	virtual short vfunction66(char param_1);
-	virtual void vfunction67(void *param_1);
+	virtual void vfunction67(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: a truth value: 0x004160ee ends in mov al, 1 or xor al, al.
 	virtual bool vfunction68();
 	// HYPOTHESIS: a truth value: 0x00416944 tests it as a byte.
@@ -497,6 +497,9 @@ public:
 	int fn_00415672(int param_1);
 	int fn_004156b8(int param_1);
 	fn_004288d1_Object *fn_004156e3();
+	// HYPOTHESIS: a member of this class, by the members it sets: it gives the ship its control, the
+	// visuals of the model named and of its broken form, and the object at 0x1bc.
+	void fn_004156f9(const char *aName);
 	int fn_004157ee(int param_1, int param_2, int param_3);
 	// HYPOTHESIS: whether a system of type 0x15 has any charge; the largest goes to *aLargest.
 	bool fn_0041584e(int *aLargest);
@@ -576,7 +579,8 @@ public:
 	float field_940;
 	int field_944;
 	float field_948[12];
-	char pad978[0x980 - 0x978];
+	// HYPOTHESIS: the time 0x00428b63 was last called on the object at 0xa44 (0x00415e63).
+	double field_978;
 	tMatrix field_980;
 	tMatrix field_9c4;
 	int field_a08;
