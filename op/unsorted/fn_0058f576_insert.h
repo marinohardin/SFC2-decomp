@@ -5,6 +5,8 @@
 #define fn_0058f576_insert_h 1
 
 #include <map>
+
+#include "unsorted/fn_00556ae8_tree.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 
 // HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
@@ -19,6 +21,8 @@ template<> bool tSingleAccessWrapper<tObject_005391b0>::IsValid() const;
 void fn_0058f7f1( std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > *p, const std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > &v );
 
 // MATCH-ONLY: written as a specialization; it is emitted by unsorted/fn_0058F000.cpp.
+// MATCH-ONLY: the rotations are the bodies every tree shares (0x00556fd0, 0x00558526), called by the
+// names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0058f576
 template<> inline std::_Tree< int, std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >, std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::_Kfn, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::iterator std::_Tree< int, std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >, std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::_Kfn, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
 {
@@ -65,11 +69,11 @@ template<> inline std::_Tree< int, std::pair<const int, tSingleAccessWrapper<tOb
 				if ( _X == _Right( _Parent( _X ) ) )
 				{
 					_X = _Parent( _X );
-					_Lrotate( _X );
+					((fn_00556ae8_tree*)this)->fn_00556fd0( (fn_00556ae8_tree::node*)_X );
 				}
 				*( (char*)_Parent( _X ) + 0x28 ) = 1;
 				*( (char*)_Parent( _Parent( _X ) ) + 0x28 ) = 0;
-				_Rrotate( _Parent( _Parent( _X ) ) );
+				((fn_00556ae8_tree*)this)->fn_00558526( (fn_00556ae8_tree::node*)_Parent( _Parent( _X ) ) );
 			}
 		}
 		else
@@ -87,11 +91,11 @@ template<> inline std::_Tree< int, std::pair<const int, tSingleAccessWrapper<tOb
 				if ( _X == _Left( _Parent( _X ) ) )
 				{
 					_X = _Parent( _X );
-					_Rrotate( _X );
+					((fn_00556ae8_tree*)this)->fn_00558526( (fn_00556ae8_tree::node*)_X );
 				}
 				*( (char*)_Parent( _X ) + 0x28 ) = 1;
 				*( (char*)_Parent( _Parent( _X ) ) + 0x28 ) = 0;
-				_Lrotate( _Parent( _Parent( _X ) ) );
+				((fn_00556ae8_tree*)this)->fn_00556fd0( (fn_00556ae8_tree::node*)_Parent( _Parent( _X ) ) );
 			}
 		}
 	*( (char*)_Root() + 0x28 ) = 1;

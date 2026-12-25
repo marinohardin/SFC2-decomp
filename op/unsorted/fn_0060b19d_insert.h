@@ -6,12 +6,16 @@
 
 #include <map>
 
+#include "unsorted/fn_00556ae8_tree.h"
+
 #include <new>
 
 void fn_005bd317( void* dest, const void* src );
 
 // The node insert of the map of long by int (its insert is 0x0057f946).
 // MATCH-ONLY: written as a specialization; it is emitted by unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+// MATCH-ONLY: the rotations are the bodies every tree shares (0x00556fd0, 0x00558526), called by the
+// names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0060b19d
 template<> inline std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::iterator std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
 {
@@ -58,11 +62,11 @@ template<> inline std::_Tree<int, std::pair<const int, long>, std::map<int, long
 				if ( _X == _Right( _Parent( _X ) ) )
 				{
 					_X = _Parent( _X );
-					_Lrotate( _X );
+					((fn_00556ae8_tree*)this)->fn_00556fd0( (fn_00556ae8_tree::node*)_X );
 				}
 				*( (char*)_Parent( _X ) + 0x14 ) = 1;
 				*( (char*)_Parent( _Parent( _X ) ) + 0x14 ) = 0;
-				_Rrotate( _Parent( _Parent( _X ) ) );
+				((fn_00556ae8_tree*)this)->fn_00558526( (fn_00556ae8_tree::node*)_Parent( _Parent( _X ) ) );
 			}
 		}
 		else
@@ -80,11 +84,11 @@ template<> inline std::_Tree<int, std::pair<const int, long>, std::map<int, long
 				if ( _X == _Left( _Parent( _X ) ) )
 				{
 					_X = _Parent( _X );
-					_Rrotate( _X );
+					((fn_00556ae8_tree*)this)->fn_00558526( (fn_00556ae8_tree::node*)_X );
 				}
 				*( (char*)_Parent( _X ) + 0x14 ) = 1;
 				*( (char*)_Parent( _Parent( _X ) ) + 0x14 ) = 0;
-				_Lrotate( _Parent( _Parent( _X ) ) );
+				((fn_00556ae8_tree*)this)->fn_00556fd0( (fn_00556ae8_tree::node*)_Parent( _Parent( _X ) ) );
 			}
 		}
 	*( (char*)_Root() + 0x14 ) = 1;

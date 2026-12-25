@@ -209,6 +209,7 @@ void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
 #include <map>
 
 #include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_005fb71d_insert.h"
 
 // HYPOTHESIS: the operator[] of the map from string to int whose tree insert is 0x005fb2cd.
 class fn_005faf63_map
