@@ -126,6 +126,28 @@ int fn_00583281_owner::fn_00583281(int a1)
 	return fn_005835f2(m_8, 1, a1);
 }
 
+// The library's list::_Buynode (<list>) for tServCharacter.
+// FUNCTION: STARFLEETOP 0x00583292
+template<> std::list<tServCharacter>::_Nodeptr std::list<tServCharacter>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
+}
+
+// MATCH-ONLY: never called; it reaches the protected _Buynode so that VC6 emits the copy above.
+class fn_00583292_access : public std::list<tServCharacter>
+{
+public:
+	void use() { _Buynode( 0, 0 ); }
+};
+
+void fn_00583292_use( fn_00583292_access* p )
+{
+	p->use();
+}
+
 // The library's vector::insert( iterator, size_type, const T& ) for fn_0053d60f_arg (0x0058337c).
 template<> void std::vector< fn_0053d60f_arg >::insert( iterator _P, size_type _M, const fn_0053d60f_arg& _X );
 

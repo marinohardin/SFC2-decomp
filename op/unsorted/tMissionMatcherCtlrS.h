@@ -20,6 +20,9 @@
 // The destructor is specialized in unsorted/fn_00583000.cpp.
 template<> std::vector<fn_0053d60f_arg>::~vector();
 
+// The out-of-line copy is in unsorted/fn_00583000.cpp (0x00583292).
+template<> std::list<tServCharacter>::_Nodeptr std::list<tServCharacter>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
 class fn_0053f25c_owner;
 class tMissionMatcherRelayS;
 

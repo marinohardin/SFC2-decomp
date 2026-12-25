@@ -12,6 +12,7 @@
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tVerification.h"
 #include "unsorted/tClientCharacter.h"
 
@@ -42,6 +43,7 @@ namespace nStoredProcedureArguments
 			~tVerifyClientRequestResponse();
 			void vfunction2( nDataStore::tOutput& output ) const;
 			std::string fn_0055f939() const;
+			void vfunction3( nDataStore::tInput& input );
 
 		protected:
 			int32u m10;	// HYPOTHESIS: unsigned 32-bit value written by the 0x00535919 write
