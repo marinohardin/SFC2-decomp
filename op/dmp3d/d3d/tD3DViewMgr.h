@@ -21,9 +21,10 @@ class tTexFace;
 struct tTexFormat;
 struct tTexSlot;
 struct tTexNode;
+struct IDirect3DTexture2;
 
 // HYPOTHESIS: the Direct3D device at +0x7f64, used through its C interface (explicit this
-// argument, stdcall slots); only the slots 0x0069e490 and 0x006ab380 call are named.
+// argument, stdcall slots); only the slots 0x0069e490, 0x006a8860 and 0x006ab380 call are named.
 struct tD3DViewMgr_Dev;
 
 struct tD3DViewMgr_DevVtbl
@@ -35,6 +36,8 @@ struct tD3DViewMgr_DevVtbl
 	void *slots_5c[5];
 	long (__stdcall *DrawPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned long flags);    // +0x70
 	long (__stdcall *DrawIndexedPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned short *indices, unsigned long indexCount, unsigned long flags);    // +0x74
+	void *slots_78[8];
+	long (__stdcall *SetTexture)(tD3DViewMgr_Dev *dev, unsigned long stage, IDirect3DTexture2 *texture);    // +0x98
 };
 
 struct tD3DViewMgr_Dev

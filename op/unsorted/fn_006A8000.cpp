@@ -65,3 +65,31 @@ void tD3DViewMgr::mDoneTextures()
 		formats = next;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006a8860
+unsigned char tD3DViewMgr::mSetCurrentTexture( int index, int stage )
+{
+	tD3DBatch *batch = &field_1f4c;
+	if ( batch->field_1cb0 != 0 )
+		batch->mRealFlush();
+
+	if ( index == 0 )
+	{
+		if ( field_7f64->vtbl->SetTexture( field_7f64, field_8009 ? stage : 0, 0 ) == 0 )
+			return true;
+	}
+	else
+	{
+		unsigned int slot = index - 1;
+		if ( slot < 0x1000 )
+		{
+			tD3DTexInfo *info = (tD3DTexInfo *)slots[slot];
+			if ( info && info->field_04 )
+			{
+				if ( field_7f64->vtbl->SetTexture( field_7f64, field_8009 ? stage : 0, info->field_04 ) == 0 )
+					return true;
+			}
+		}
+	}
+	return false;
+}
