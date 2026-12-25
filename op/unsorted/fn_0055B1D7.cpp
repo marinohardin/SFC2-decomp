@@ -515,6 +515,29 @@ nDataStore::tInput& fn_0055bce5( nDataStore::tInput& input, std::map< nDatabase:
 	return input;
 }
 
+// Included here because the compiler crashes when it is included with the headers at the top.
+#include "unsorted/fn_0055c039_map.h"
+
+// FUNCTION: STARFLEETOP 0x0055bd9d
+nDataStore::tInput& fn_0055bd9d( nDataStore::tInput& input, std::map< nDatabase::tID, tStoresState >& value )
+{
+	// HYPOTHESIS: the map's clear and operator[] are declared on two stand-ins.
+	( (fn_0055b36d_tree*)&value )->fn_0055c13e();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		nDatabase::tID key;
+		tStoresState data;
+		input >> key >> data;
+		( (fn_0055c039_map*)&value )->fn_0055c039( key ).fn_004457b7( data );
+	}
+
+	return input;
+}
+
 #include <new>
 
 // HYPOTHESIS: the library's _Construct for the two trees' node values; the classes are unknown.
