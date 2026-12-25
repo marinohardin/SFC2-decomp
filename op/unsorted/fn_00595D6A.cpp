@@ -84,3 +84,12 @@ void nAsyncCharacterProcedures::tGetClientCharacter::fn_00595f23( const nDataSto
 	else
 		fn_0059607d();
 }
+
+// Asks the map for the hex of the character that waits for it; 0x00595f23 takes the answer.
+// HYPOTHESIS: tClientCharacter's getter is claimed on fn_0042a480_object.
+// FUNCTION: STARFLEETOP 0x00595feb
+void nAsyncCharacterProcedures::tGetClientCharacter::fn_00595feb()
+{
+	nStoredProcedureArguments::tMetaMapHexRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0xa ), ( (fn_0042a480_object*)field_90 )->FUN_0042abe4() );
+	field_1c->fn_00714020( field_4c.Get(), 0xa, &request );
+}

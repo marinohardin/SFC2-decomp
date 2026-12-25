@@ -15,6 +15,11 @@ namespace nStoredProcedureArguments { class tGetAllLoggedOnAICharactersForUpdate
 		tGetAllLoggedOnAICharactersForUpdate();
 		tGetAllLoggedOnAICharactersForUpdate( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 		virtual ~tGetAllLoggedOnAICharactersForUpdate();
+
+		// HYPOTHESIS: its own overrides, as the other requests declare them; the class is not
+		// abstract, since 0x0059655f holds one as a local.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
 	};
 }
 
