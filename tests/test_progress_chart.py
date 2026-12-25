@@ -163,6 +163,28 @@ def test_a_complete_unit_is_drawn_bright_green():
     assert 'fill="#00d000"><title>Tiger/tb.cpp' not in tm
 
 
+def test_a_box_shows_its_units_name_as_large_as_it_fits():
+    # Letters are 0.61 of the size wide, with 3 off the width: tAICaptain is 10 letters.
+    # 80 wide: 77 / 7.32 = 10 letters at size 12, which needs 28.8 of height.
+    assert 'font-size="12"' in pc.label_svg('unsorted/tAICaptain.cpp', 0.5, False, 0, 0, 80, 30)
+    assert 'font-size="10"' in pc.label_svg('unsorted/tAICaptain.cpp', 0.5, False, 0, 0, 80, 25)
+    # 33 wide: 30 / 4.88 = 6 letters at size 8, the last one the ellipsis.
+    assert '>tAICa\u2026<tspan' in pc.label_svg('unsorted/tAICaptain.cpp', 0.5, False, 0, 0, 33, 30)
+    assert pc.label_svg('unsorted/tAICaptain.cpp', 0.5, False, 0, 0, 32, 30) == ''   # 5 letters
+    assert pc.label_svg('unsorted/tAICaptain.cpp', 0.5, False, 0, 0, 80, 19) == ''   # needs 19.2
+
+
+def test_a_nested_class_shows_its_own_name_and_only_a_complete_box_reads_100():
+    svg = pc.label_svg('unsorted/nX__tA.cpp', 0.9999, False, 0, 0, 60, 30)
+    assert '>tA<tspan' in svg and '>99%</tspan>' in svg
+    assert '>100%</tspan>' in pc.label_svg('unsorted/nX__tA.cpp', 1.0, True, 0, 0, 60, 30)
+
+
+def test_a_unit_known_by_its_address_shows_the_address_alone():
+    # 33 wide: 30 / 4.88 = 6 letters at size 8, all of 52E000.
+    assert '>52E000<tspan' in pc.label_svg('unsorted/fn_0052E000.cpp', 0, False, 0, 0, 33, 30)
+
+
 def test_a_missing_matched_set_or_funclet_map_still_writes_the_files(tmp_path):
     _write_inputs(tmp_path)
     (tmp_path / 'progress.json').write_text(json.dumps(_progress()))

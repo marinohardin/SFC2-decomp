@@ -23,7 +23,8 @@ Writes into analysis/results/progress/op/ (or --out):
                         with their parent function, as in progress.py), grouped by top-level
                         directory; bright green when every function in it is exact, otherwise dark
                         grey shading toward green by the share of its bytes matched (exact bytes,
-                        plus partial scores from the matched set weighted by size)
+                        plus partial scores from the matched set weighted by size); a box shows
+                        its unit's name and that share where they fit
 
 The badges and the bars repeat progress.json, so they are only as current as it is: run
 `python3 scripts/progress.py --markdown --matched-set analysis/results/matched_set.json` first,
@@ -37,12 +38,16 @@ import html
 import json
 import os
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROGRESS = ROOT / 'analysis' / 'results' / 'progress' / 'op'
 
 WIDTH, HEIGHT = 1200, 600
+LABEL_SIZES = (12, 10, 8)  # a box's name takes the largest that fits it whole; smaller is unreadable
+                           # in the README, which shows the map at about three quarters
+LABEL_MIN_CHARS = 6        # a name cut shorter than this is not drawn
 GROUP_GAP = 2           # pixels between top-level directory groups
 COLOR_EMPTY = (0x33, 0x36, 0x33)
 COLOR_PARTIAL = (0x3d, 0x8f, 0x3d)
@@ -216,6 +221,30 @@ def color(done_fraction, complete):
 
 # --- output ------------------------------------------------------------------------------------
 
+def label_svg(unit, done_fraction, complete, x, y, w, h):
+    """A unit's name (the innermost class, for a nested one; the address, for `fn_<address>`) and
+    the matched share of its bytes, on two lines inside its box: as large as fits, else cut short,
+    else nothing."""
+    name = unit.rsplit('/', 1)[-1].rsplit('.', 1)[0]
+    name = name.rsplit('__', 1)[-1] or name
+    if re.fullmatch(r'fn_[0-9A-Fa-f]{8}', name):
+        name = name[3:].lstrip('0')
+    for size in LABEL_SIZES:
+        chars = int((w - 3) / (0.61 * size))
+        if chars >= max(len(name), 4) and h >= 2.4 * size:
+            break
+    else:
+        if chars < LABEL_MIN_CHARS or h < 2.4 * size:
+            return ''
+        name = name[:chars - 1] + '\u2026'
+    # Rounded down, so that only a complete unit reads 100%.
+    pct = 100 if complete else min(99, int(100 * done_fraction + 1e-9))
+    left = f'{x + 1.5:.1f}'
+    return (f'<text x="{left}" y="{y + size:.1f}" font-size="{size}" '
+            f'fill="{"#0d1117" if complete else "#f0f6fc"}">{html.escape(name)}'
+            f'<tspan x="{left}" dy="{1.15 * size:.1f}">{pct}%</tspan></text>')
+
+
 def treemap_svg(units, width=WIDTH, height=HEIGHT):
     groups = {}
     for g, unit, size, done, complete in units:
@@ -226,6 +255,7 @@ def treemap_svg(units, width=WIDTH, height=HEIGHT):
            f'<rect width="{width}" height="{height}" fill="#1b1d1b"/>',
            '<g stroke="#1b1d1b" stroke-width="0.5">']
     boxes = squarify([sum(u[1] for u in us) for _, us in order], 0, 0, width, height)
+    labels = []
     for (g, us), (gx, gy, gw, gh) in zip(order, boxes):
         gx, gy = gx + GROUP_GAP / 2, gy + GROUP_GAP / 2
         gw, gh = max(gw - GROUP_GAP, 0), max(gh - GROUP_GAP, 0)
@@ -237,6 +267,7 @@ def treemap_svg(units, width=WIDTH, height=HEIGHT):
             out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
                        f'fill="{color(done / size, complete)}"><title>{html.escape(unit)}: '
                        f'{pct:.1f}% of {size:,} bytes</title></rect>')
+            labels.append(label_svg(unit, done / size, complete, x, y, w, h))
         out.append('</g>')
     out.append('</g>')
     # A faint outline around each top-level directory, so its units read as one block.
@@ -244,6 +275,9 @@ def treemap_svg(units, width=WIDTH, height=HEIGHT):
     for (gx, gy, gw, gh) in boxes:
         out.append(f'<rect x="{gx + 0.5:.1f}" y="{gy + 0.5:.1f}" width="{max(gw - 1, 0):.1f}" '
                    f'height="{max(gh - 1, 0):.1f}"/>')
+    out.append('</g>')
+    out.append('<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">')
+    out.extend(filter(None, labels))
     out.append('</g>')
     out.append('</svg>')
     return '\n'.join(out) + '\n'
