@@ -81,7 +81,7 @@ public:
 
 #include "unsorted/fn_0040a5f5_Object.h"
 // fn_0040a5f5_Object is in that header; empty lines keep the line numbers.
-
+#include "unsorted/tDroneRack.h"
 
 
 
@@ -161,6 +161,82 @@ void tNetMsg_kClearPreviousStoresTrigger::fn_004423ac( int a, int b )
 		if( *(int *)*it == a )
 			delete (int *)*it;
 	((std::vector<tObject *> *)((char *)this + 0xc))->clear();
+}
+
+// HYPOTHESIS: totals the drones aboard the ship's racks; value is (type, kind, amount), and the
+// first rack counted gives the type and the kind.
+// FUNCTION: STARFLEETOP 0x004423e1
+void fn_00442588_Object::fn_004423e1( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tDroneRack **weapons = (tDroneRack **)ship->field_0xad4->vfunction58();
+	for( int i = 0; i < 25; i++ )
+	{
+		// HYPOTHESIS: slot 28 says that the weapon is a drone rack.
+		if( weapons[i] && weapons[i]->vfunction29() )
+		{
+			int amount = value[2];
+			tDroneRack *rack = weapons[i];
+			if( amount == 0 )
+			{
+				unsigned char kind = rack->field_471;
+				value[0] = rack->field_470 != 0;
+				switch( kind )
+				{
+				case 0:
+					value[1] = 0;
+					break;
+				case 1:
+					value[1] = 2;
+					break;
+				case 2:
+					value[1] = 4;
+					break;
+				}
+			}
+			if( direct )
+				value[2] = rack->field_4b8 + amount;
+			else
+				value[2] = rack->field_480 - g_0083bb28 + rack->field_47c - g_0083bb28 + amount;
+		}
+	}
+}
+
+// HYPOTHESIS: shares an amount of drones out among the ship's racks.
+// FUNCTION: STARFLEETOP 0x0044249d
+void fn_00442588_Object::fn_0044249d( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tDroneRack **weapons = (tDroneRack **)ship->field_0xad4->vfunction58();
+	int count = 0;
+	int i;
+	for( i = 0; i < 25; i++ )
+		if( weapons[i] && weapons[i]->vfunction29() )
+			count++;
+	if( count )
+	{
+		int share = value[2] / count;
+		for( i = 0; i < 25; i++ )
+		{
+			if( weapons[i] && weapons[i]->vfunction29() )
+			{
+				tDroneRack *rack = weapons[i];
+				if( direct )
+				{
+					rack->field_4b8 = share;
+					rack->fn_004db152();
+				}
+				else if( rack->field_470 == value[0] && rack->field_471 == value[1] )
+				{
+					long amount = value[2] * rack->field_4b8;
+					if( amount > rack->field_4b8 * 5 )
+						amount = rack->field_4b8 * 5;
+					// HYPOTHESIS: 0x0044255f is claimed on a class of its own, but runs on the rack.
+					((fn_0044255f_Object *)rack)->fn_0044255f( amount );
+				}
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0044255f
