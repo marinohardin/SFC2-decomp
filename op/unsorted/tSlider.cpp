@@ -1,4 +1,5 @@
 #include "unsorted/tSlider.h"
+#include "unsorted/tMinMaxInt.h"
 
 // FUNCTION: STARFLEETOP 0x00687ba0
 tSlider::tSlider()
@@ -34,6 +35,23 @@ void tSlider::vfunction51( int value )
 	{
 		field_114 = value;
 		vfunction49();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00687fc0
+void tSlider::vfunction21( int n )
+{
+	int old = field_114;
+	vfunction51( n );
+	if ( field_114 != old )
+	{
+		tNotifier *notifier = field_0x4;
+		if ( notifier != 0 )
+		{
+			tMinMaxInt *value = dynamic_cast<tMinMaxInt *>( notifier );
+			if ( value != 0 )
+				value->vfunction2( n );
+		}
 	}
 }
 
@@ -90,5 +108,37 @@ void tSlider::vfunction50()
 				value = field_118;
 		}
 		vfunction21( value );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00688160
+void tSlider::vfunction48()
+{
+	tMinMaxInt *value = dynamic_cast<tMinMaxInt *>( field_0x4 );
+	if ( value != 0 )
+	{
+		vfunction55( value->m20 );
+		vfunction56( value->m1c );
+		vfunction51( value->m18 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006881c0
+void tSlider::vfunction1( long code )
+{
+	switch ( code )
+	{
+	case 3:
+		vfunction48();
+		break;
+	case 2:
+		vfunction51( 0 );
+		vfunction56( 0 );
+		vfunction15( 1 );
+		break;
+	case 1:
+		vfunction15( 0 );
+		vfunction48();
+		break;
 	}
 }
