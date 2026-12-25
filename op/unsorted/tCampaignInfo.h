@@ -13,6 +13,10 @@
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tCurrentTime.h"
 
+// Defined in unsorted/fn_00604EFD.cpp.
+template<>
+std::vector<long> &std::vector<long>::operator=(const std::vector<long> &_X);
+
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
 // the destructor is at 0x0042ceae, and the members are placed by the assignment at 0x00460736;
 // their names are not known. 0x0056c414 reads the starting date index at +0xb8 and the clock at

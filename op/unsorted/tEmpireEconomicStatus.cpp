@@ -44,15 +44,30 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// The destructor itself (0x005b67cf) is not claimed.
-// FUNCTION: STARFLEETOP 0x005b666d
-tEmpireEconomicStatus::~tEmpireEconomicStatus()
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view, as in
+// unsorted/fn_005F9000.cpp; with throw() 0x005b67cf sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
 {
-	tOptex* optex = (tOptex*)&field_0c[0x0c];
-
-	// The original waits for the lock once before destroying it.
-	optex->Enter();
-	optex->Leave();
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005b6689
@@ -63,6 +78,14 @@ tEmpireEconomicStatus::tEmpireEconomicStatus( long first, long second, float thi
 {
 	field_18.Enter();
 	field_18.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b66f7
+tEmpireEconomicStatus::tEmpireEconomicStatus( const tEmpireEconomicStatus& copy )
+{
+	tOptex::tGuard guard( &field_18 );
+	fn_005b676a( copy );
+	guard.Leave();
 }
 
 // HYPOTHESIS: an assignment; the two longs are read by tDistanceToEmpireBase's locked readers,
@@ -80,6 +103,17 @@ tEmpireEconomicStatus& tEmpireEconomicStatus::fn_005b676a( const tEmpireEconomic
 	}
 
 	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x005b666d
+// FUNCTION: STARFLEETOP 0x005b67cf
+tEmpireEconomicStatus::~tEmpireEconomicStatus()
+{
+	tOptex* optex = (tOptex*)&field_0c[0x0c];
+
+	// The original waits for the lock once before destroying it.
+	optex->Enter();
+	optex->Leave();
 }
 
 // HYPOTHESIS: a locked read of the third float.
