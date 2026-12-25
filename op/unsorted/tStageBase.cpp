@@ -1,12 +1,12 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/tStageBase.h"
 
-// HYPOTHESIS: tFillObj has no header yet; 0x64 bytes, vtable 0x007b89f0, a value at +0x60.
-class tFillObj : public tObjBase
-{
-public:
-	void *m60;
-};
+// The class is in unsorted/tFillObj.h; empty lines keep the line numbers.
+#include "unsorted/tFillObj.h"
+
+
+
+
 
 // HYPOTHESIS: the owner's class and layout are not recovered; +0x14 points at a record whose
 // +0x64 holds four shorts.

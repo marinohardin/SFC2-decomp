@@ -1,0 +1,17 @@
+//	tNavRect.h: name from the RTTI; original file unknown.
+
+#ifndef tNavRect_h
+#define tNavRect_h 1
+
+#include "unsorted/tControl.h"
+
+// HYPOTHESIS: tNavRect is a tControl, and 0x00689060, which the symbol table lists as
+// tControl::~tControl (a name it gives two addresses), is its own destructor.
+class tNavRect : public tControl
+{
+public:
+	virtual ~tNavRect();
+	tNavRect *fn_00689040( unsigned char flags );
+};
+
+#endif	// tNavRect_h

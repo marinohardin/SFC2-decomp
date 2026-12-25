@@ -9,13 +9,13 @@
 #include "unsorted/tActionUser.h"
 #include "unsorted/tPushBtnBase.h"
 
-// HYPOTHESIS: tPushRect (RTTI) adds nothing its destructor has to release. Its own unit,
-// unsorted/tPushRect.cpp, has no declaration of it yet.
-class tPushRect : public tPushBtnBase
-{
-public:
-	virtual ~tPushRect();
-};
+// The class is in unsorted/tPushRect.h; empty lines keep the line numbers.
+#include "unsorted/tPushRect.h"
+
+
+
+
+
 
 // The out-of-line copy of tVisNotifiee's constructor (it stores vftable 0x007a1eec).
 // MATCH-ONLY: dllexport on the inline constructor makes VC6 emit it and still inline it below.

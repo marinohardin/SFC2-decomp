@@ -5,20 +5,20 @@
 
 #include "unsorted/tValueBase.h"
 
-// HYPOTHESIS: tScrollRange is a tValueBase that adds nothing its destructor has to release.
-class tScrollRange : public tValueBase
-{
-public:
-	tScrollRange *fn_00687480( unsigned char flags );
-};
+// The class is in unsorted/tScrollRange.h; empty lines keep the line numbers.
+#include "unsorted/tScrollRange.h"
 
-// HYPOTHESIS: only the members the deleting destructor needs; the class is declared nowhere else.
-class tScrollBox
-{
-public:
-	virtual ~tScrollBox();
-	tScrollBox *scalar_deleting_destructor( unsigned char flags );
-};
+
+
+
+
+// The class is in unsorted/tScrollBox.h; empty lines keep the line numbers.
+#include "unsorted/tScrollBox.h"
+
+
+
+
+
 
 #pragma inline_depth( 0 )	// MATCH-ONLY: the original calls this inline destructor
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor

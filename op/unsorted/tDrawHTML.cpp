@@ -5,13 +5,13 @@
 
 #include <new>
 
-// HYPOTHESIS: only what the deleting destructor needs is declared; the layout is not recovered.
-class tDrawHTML
-{
-public:
-	virtual ~tDrawHTML();
-	tDrawHTML *fn_0068ef20( unsigned char flags );
-};
+// The class is in unsorted/tDrawHTML.h; empty lines keep the line numbers.
+#include "unsorted/tDrawHTML.h"
+
+
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.

@@ -5,21 +5,21 @@
 
 #include "Common/Callback.h"
 
-// HYPOTHESIS: only the two members these functions reach are declared; the bytes before them
-// (the base tHelpTopic among them) are not recovered.
-// HYPOTHESIS: the object at +0x24 is a tCallback<long>: its second virtual takes one dword, and
-// the exe's RTTI has tMemberCallback<tMetaClientHelpListPanel, long>.
-class tLiveHelpTopic
-{
-public:
-	virtual void	fn_00604ee5( tCallback<long>* callback );
-	virtual void	fn_00604eef( void );
+// The class is in unsorted/tLiveHelpTopic.h; empty lines keep the line numbers.
+#include "unsorted/tLiveHelpTopic.h"
 
-private:
-	unsigned char	m04[ 0x20 ];
-	tCallback<long>*	m24;
-	long	m28;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00604ee5
 void tLiveHelpTopic::fn_00604ee5( tCallback<long>* callback )

@@ -16,24 +16,24 @@
 
 
 
-// HYPOTHESIS: the memory part, bound through the SDK's GenAbstractBinding (its
-// Search_tMemoryPart is the copy at 0x004133d3); tPart supplies slots 0 to 5, slot 6 is a
-// placeholder and slot 7 (offset 0x1c) allocates (size, line, file).
-class tMemoryPart: public tPart
-{
-public:
-	// FUNCTION: STARFLEETOP 0x004133d3
-	GenAbstractBinding( tMemoryPart );
-	virtual void vfunction6();
-	virtual void *mAllocate(int aSize, int aLine, const char *aFile);
-	// HYPOTHESIS: slot 8 (offset 0x20) resizes a block from mAllocate to the new size and
-	// returns it; 0x00413c9a grows its ID array through it.
-	virtual void *vfunction8(void *aBlock, int aSize);
-	virtual void vfunction9();
-	// HYPOTHESIS: slot 10 (offset 0x28) frees a block from mAllocate; the destructor
-	// 0x00413de0 passes it each ID array before clearing the pointer.
-	virtual void vfunction10(void *aBlock);
-};
+// The class is in unsorted/tMemoryPart.h; empty lines keep the line numbers.
+#include "unsorted/tMemoryPart.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the stream archive helpers of the SDK's sfcstreams (ArchiveInt32TM and its
 // siblings); which sibling each address is has not been confirmed, so they keep their

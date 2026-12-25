@@ -5,16 +5,16 @@
 
 #include "Common/Exceptions/BaseException.h"
 
-// Name and base from the exe's RTTI, vftable 0x007bb4dc: every virtual is the base's.
-namespace nDatabase { class tAccessViolationOnNonLockedObject : public nException::tBaseException
-	{
-	public:
-		tAccessViolationOnNonLockedObject( const char* pDescription, const char* pFile, int32 lineNumber );
+// The class is in unsorted/nDatabase__tAccessViolationOnNonLockedObject.h; empty lines keep the line numbers.
+#include "unsorted/nDatabase__tAccessViolationOnNonLockedObject.h"
 
-	protected:
-		const char* field_14;	// the constructor's first argument
-	};
-}
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00712670
 nDatabase::tAccessViolationOnNonLockedObject::tAccessViolationOnNonLockedObject( const char* pDescription, const char* pFile, int32 lineNumber )

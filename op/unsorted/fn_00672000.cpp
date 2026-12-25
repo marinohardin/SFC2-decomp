@@ -254,14 +254,14 @@ void fn_006728d0()
 
 
 
-// HYPOTHESIS: only the default constructor and the destructor the global's startup code uses
-// are declared; the layout is not known.
-class tQBoxRectListEx
-{
-public:
-	tQBoxRectListEx();
-	~tQBoxRectListEx();
-};
+// The class is in unsorted/tQBoxRectListEx.h; empty lines keep the line numbers.
+#include "unsorted/tQBoxRectListEx.h"
+
+
+
+
+
+
 
 #include "unsorted/tSysMemSurf.h"
 // The class is in unsorted/tSysMemSurf.h; these lines keep the line numbers.

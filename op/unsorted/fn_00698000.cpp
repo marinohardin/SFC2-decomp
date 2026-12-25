@@ -6,13 +6,13 @@
 #include <new>
 #include "unsorted/tControl.h"
 
-// HYPOTHESIS: only what the deleting destructor needs; the rest of the class is not declared.
-class tTextEdit : public tControl
-{
-public:
-	virtual ~tTextEdit();
-	void *scalar_deleting_destructor( unsigned char flags );
-};
+// The class is in unsorted/tTextEdit.h; empty lines keep the line numbers.
+#include "unsorted/tTextEdit.h"
+
+
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.

@@ -3,13 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: only the members the deleting destructor needs; the class is declared nowhere else.
-class tNavigatorBox
-{
-public:
-	virtual ~tNavigatorBox();
-	tNavigatorBox *scalar_deleting_destructor( unsigned char flags );
-};
+// The class is in unsorted/tNavigatorBox.h; empty lines keep the line numbers.
+#include "unsorted/tNavigatorBox.h"
+
+
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.

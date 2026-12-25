@@ -12,11 +12,11 @@
 
 
 
-class tRulerBreak : public tHTMLLine
-{
-public:
-	tRulerBreak *fn_0068e3d0( unsigned char flags );
-};
+// The class is in unsorted/tRulerBreak.h; empty lines keep the line numbers.
+#include "unsorted/tRulerBreak.h"
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, which calls the tHTMLLine
 // destructor directly.

@@ -5,9 +5,9 @@
 #include <stdio.h>
 #include <string.h>
 
-// HYPOTHESIS: tMemoryPart is declared with its part binding in another unit; slot 25 (offset
-// 0x64) takes a message string.
-class tMemoryPart : public tPart { public: GenAbstractBinding( tMemoryPart ); virtual void vfunction6(); virtual void* vfunction7( long a, long b, char* c ); virtual void* vfunction8( void* a, long b ); virtual void vfunction9(); virtual unsigned char vfunction10( void* a ); virtual void vfunction11(); virtual void vfunction12(); virtual void vfunction13(); virtual void vfunction14(); virtual int vfunction15( long a, long b, char* c ); virtual int vfunction16( long a, long b, char* c ); virtual void vfunction17(); virtual int vfunction18( int handle, long size ); virtual int vfunction19( int handle ); virtual char vfunction20( int handle ); virtual void* vfunction21( int handle ); virtual char vfunction22( int handle ); virtual void vfunction23(); virtual void vfunction24(); virtual void vfunction25( const char* message ); };
+// tMemoryPart is in unsorted/tMemoryPart.h; an empty line keeps the line numbers.
+#include "unsorted/tMemoryPart.h"
+
 
 #include "Tiger/tpaging.h"
 
@@ -17,7 +17,7 @@ unsigned char	tPagingMechanism::mAddPage( void )
 	if ( fTableSize == 0 )
 	{
 		fTableSize = 0x101;
-		fTable = (char**)BindPart( tMemoryPart )->vfunction7( fTableSize * 4, 0, " " );
+		fTable = (char**)BindPart( tMemoryPart )->mAllocate( fTableSize * 4, 0, " " );
 		fLastPage = NULL;
 		if ( fTable == NULL )
 		{
@@ -69,7 +69,7 @@ unsigned char	tPagingMechanism::mAddPage( void )
 		}
 	}
 
-	fTable[ index ] = (char*)BindPart( tMemoryPart )->vfunction7( 0xfe04, 0, " " );
+	fTable[ index ] = (char*)BindPart( tMemoryPart )->mAllocate( 0xfe04, 0, " " );
 	if ( fTable[ index ] == NULL )
 	{
 		char	message[ 256 ];

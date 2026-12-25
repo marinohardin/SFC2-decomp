@@ -5,13 +5,13 @@
 
 #include <new>
 
-// HYPOTHESIS: only what the deleting destructor needs is declared; the layout is not recovered.
-class tTextSegment
-{
-public:
-	virtual ~tTextSegment();
-	tTextSegment *fn_0068ee30( unsigned char flags );
-};
+// The class is in unsorted/tTextSegment.h; empty lines keep the line numbers.
+#include "unsorted/tTextSegment.h"
+
+
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.

@@ -5,14 +5,14 @@
 
 #include "unsorted/tControl.h"
 
-// HYPOTHESIS: tNavRect is a tControl, and 0x00689060, which the symbol table lists as
-// tControl::~tControl (a name it gives two addresses), is its own destructor.
-class tNavRect : public tControl
-{
-public:
-	virtual ~tNavRect();
-	tNavRect *fn_00689040( unsigned char flags );
-};
+// The class is in unsorted/tNavRect.h; empty lines keep the line numbers.
+#include "unsorted/tNavRect.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
