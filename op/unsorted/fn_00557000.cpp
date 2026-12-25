@@ -1,8 +1,10 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_00557000.cpp
 // Functions: 0x00557011 to 0x0055763a, 13 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_005572ff_Pair.h"
@@ -61,42 +63,6 @@ nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0
 	}
 	return output;
 }
-
-// HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers
-// declare it with the key's type and pass the address of the pair to copy as the integer.
-// FUNCTION: STARFLEETOP 0x00557180
-void fn_00557180(nDatabase::tID* _P, int32u _V)
-{
-	new ((void*)_P) fn_005572ff_Pair(*(const fn_005572ff_Pair*)_V);
-}
-
-// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
-// FUNCTION: STARFLEETOP 0x005571ad
-fn_005572ff_Pair::fn_005572ff_Pair(const fn_005572ff_Pair& other)
-	: first(other.first), second(other.second)
-{
-}
-
-// MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
-// (0x00557200). Turning inlining off here would also turn it off inside that constructor.
-void fn_00557200_use( tAuctionItem* p, const tAuctionItem& item )
-{
-	new ((void*)p) tAuctionItem( item );
-}
-
-// The copy constructor is implicit.
-// FUNCTION: STARFLEETOP 0x00557200 ??0tAuctionItem@@QAE@ABV0@@Z
-
-// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
-#pragma inline_depth(0)
-void fn_005572ff_use( fn_005572ff_Pair* pair )
-{
-	pair->fn_005572ff_Pair::~fn_005572ff_Pair();
-}
-#pragma inline_depth()
-
-// The destructor is implicit.
-// FUNCTION: STARFLEETOP 0x005572ff ??1fn_005572ff_Pair@@QAE@XZ
 
 // HYPOTHESIS: the tree insert(_V) of fn_0055873f_tree (unsorted/fn_005580F9.cpp), for another
 // instance: here the key sits at +0x10 of the node, after four bytes of unknown use.
@@ -170,9 +136,67 @@ class fn_00557334_map
 {
 public:
 	tAuctionItem& fn_00557334(const nDatabase::tID& key);
+	// HYPOTHESIS: the map's clear(), from its one known caller, 0x005570b5.
+	void fn_005573b7();
 
 	fn_0055741d_tree m_0x00;
 };
+
+// HYPOTHESIS: the stream input of that map: the count, then each key and item.
+// FUNCTION: STARFLEETOP 0x005570b5
+nDataStore::tInput& fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& value )
+{
+	( (fn_00557334_map*)&value )->fn_005573b7();
+
+	int32u count = 0;
+	input.Read( (byte*)&count, sizeof( count ) );
+
+	for( int32u i = 0; i < count; i++ )
+	{
+		nDatabase::tID first;
+		tAuctionItem second;
+		input >> first >> second;
+		( (fn_00557334_map*)&value )->fn_00557334( first ) = second;
+	}
+
+	return input;
+}
+
+// HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers
+// declare it with the key's type and pass the address of the pair to copy as the integer.
+// FUNCTION: STARFLEETOP 0x00557180
+void fn_00557180(nDatabase::tID* _P, int32u _V)
+{
+	new ((void*)_P) fn_005572ff_Pair(*(const fn_005572ff_Pair*)_V);
+}
+
+// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
+// FUNCTION: STARFLEETOP 0x005571ad
+fn_005572ff_Pair::fn_005572ff_Pair(const fn_005572ff_Pair& other)
+	: first(other.first), second(other.second)
+{
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
+// (0x00557200). Turning inlining off here would also turn it off inside that constructor.
+void fn_00557200_use( tAuctionItem* p, const tAuctionItem& item )
+{
+	new ((void*)p) tAuctionItem( item );
+}
+
+// The copy constructor is implicit.
+// FUNCTION: STARFLEETOP 0x00557200 ??0tAuctionItem@@QAE@ABV0@@Z
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
+#pragma inline_depth(0)
+void fn_005572ff_use( fn_005572ff_Pair* pair )
+{
+	pair->fn_005572ff_Pair::~fn_005572ff_Pair();
+}
+#pragma inline_depth()
+
+// The destructor is implicit.
+// FUNCTION: STARFLEETOP 0x005572ff ??1fn_005572ff_Pair@@QAE@XZ
 
 // HYPOTHESIS: the map's operator[], as 0x0055c039.
 // FUNCTION: STARFLEETOP 0x00557334
