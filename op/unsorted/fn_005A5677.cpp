@@ -5,6 +5,30 @@
 
 #include "Switch/DataHandler.h"
 #include "unsorted/nAsyncNewsProcedures__tInitialize.h"
+#include "Common/Settings.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_005d2b0b_Object.h"
+#include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
+#include "unsorted/tObject_005d27f1.h"
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+
+// Registers the relay for the turn break, with the turn frequency from the server settings.
+// HYPOTHESIS: the relay is a data handler; slot 8 returns the address of its unique name.
+// MATCH-ONLY: the cast to tThreadPool reaches a folded getter under the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x005a5677
+void nAsyncNewsProcedures::tInitialize::fn_005a5677( const nDataStore::tBuffer* buffer )
+{
+	fn_00719050();
+
+	long turnFrequency;
+	fn_005d481f()->GetValue( "News/General/TurnFrequency", &turnFrequency );
+
+	nStoredProcedureArguments::tRegisterForTurnBreakRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ), *(const nSwitch::tUniqueName*)reinterpret_cast<nSwitch::tDataHandler*>( fRelay )->fn_slot8(), turnFrequency );
+	field_1c->fn_00714020( ( (fn_005d2b0b_Object*)fn_005d27f1() )->fn_005d2b0b().Get(), 2, &request );
+}
 
 // HYPOTHESIS: the relay is a data handler; slot 7 registers its name with the switch and returns
 // its address, which this callback drops.
