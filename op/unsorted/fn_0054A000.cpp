@@ -89,6 +89,92 @@ bool tCampaignInfo::fn_0054a075(tCampaignInfo &other)
 	return false;
 }
 
+// Orders two campaign infos by the getters the comparison above uses.
+// HYPOTHESIS: the casts, for the same reason.
+// FUNCTION: STARFLEETOP 0x0054a27f
+bool tCampaignInfo::fn_0054a27f(tCampaignInfo &other)
+{
+	if( (const std::string&)( (tShip*)this )->fn_0055658b() != (const std::string&)( (tShip*)&other )->fn_0055658b() )
+	{
+		if( (const std::string&)( (tShip*)this )->fn_0055658b() < (const std::string&)( (tShip*)&other )->fn_0055658b() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a6d1_owner*)this )->fn_0054a6d1() != ( (fn_0054a6d1_owner*)&other )->fn_0054a6d1() )
+	{
+		if( ( (fn_0054a6d1_owner*)this )->fn_0054a6d1() < ( (fn_0054a6d1_owner*)&other )->fn_0054a6d1() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (tObject_00543551*)this )->fn_0054a8c8() != ( (tObject_00543551*)&other )->fn_0054a8c8() )
+	{
+		if( ( (tObject_00543551*)this )->fn_0054a8c8() < ( (tObject_00543551*)&other )->fn_0054a8c8() )
+			return true;
+		else
+			return false;
+	}
+	if( *(std::string*)( (fn_0053f25c_owner*)this )->fn_0053f25c() != *(std::string*)( (fn_0053f25c_owner*)&other )->fn_0053f25c() )
+	{
+		if( *(std::string*)( (fn_0053f25c_owner*)this )->fn_0053f25c() < *(std::string*)( (fn_0053f25c_owner*)&other )->fn_0053f25c() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a771_owner*)this )->fn_0054a771() != ( (fn_0054a771_owner*)&other )->fn_0054a771() )
+	{
+		if( ( (fn_0054a771_owner*)this )->fn_0054a771() < ( (fn_0054a771_owner*)&other )->fn_0054a771() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a7d1_owner*)this )->fn_0054a7d1() != ( (fn_0054a7d1_owner*)&other )->fn_0054a7d1() )
+	{
+		if( ( (fn_0054a7d1_owner*)this )->fn_0054a7d1() < ( (fn_0054a7d1_owner*)&other )->fn_0054a7d1() )
+			return true;
+		else
+			return false;
+	}
+	if( *(std::string*)( (tSpecEntry*)this )->fn_0054a889() != *(std::string*)( (tSpecEntry*)&other )->fn_0054a889() )
+	{
+		if( *(std::string*)( (tSpecEntry*)this )->fn_0054a889() < *(std::string*)( (tSpecEntry*)&other )->fn_0054a889() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a890_owner*)this )->fn_0054a890() != ( (fn_0054a890_owner*)&other )->fn_0054a890() )
+	{
+		if( ( (fn_0054a890_owner*)this )->fn_0054a890() < ( (fn_0054a890_owner*)&other )->fn_0054a890() )
+			return true;
+		else
+			return false;
+	}
+	if( fn_0054a8cf() != other.fn_0054a8cf() )
+	{
+		if( fn_0054a8cf() < other.fn_0054a8cf() )
+			return true;
+		else
+			return false;
+	}
+	if( *(std::string*)( (tBaseWeapon*)this )->tBaseWeapon::vfunction121() != *(std::string*)( (tBaseWeapon*)&other )->tBaseWeapon::vfunction121() )
+	{
+		if( *(std::string*)( (tBaseWeapon*)this )->tBaseWeapon::vfunction121() < *(std::string*)( (tBaseWeapon*)&other )->tBaseWeapon::vfunction121() )
+			return true;
+		else
+			return false;
+	}
+	if( fn_0054a8d4() != other.fn_0054a8d4() )
+	{
+		if( fn_0054a8d4() < other.fn_0054a8d4() )
+			return true;
+		else
+			return false;
+	}
+
+	return false;
+}
+
 // HYPOTHESIS: tClientCharacter.h declares this accessor on tObject_00543551 without placing its
 // members, so it reads the int at +0x13c by offset.
 // FUNCTION: STARFLEETOP 0x0054a61d
