@@ -875,12 +875,12 @@ tSettings* fn_005d481f();
 // tCampaignInfo, with the stream constructor 0x0042cd23 uses.
 #include "unsorted/tCampaignInfo.h"
 
-// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
-// (0x00571a7a); tCampaignInfo's destructor calls it under that name.
-template<> inline std::vector<long>::~vector()
-{
-	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
-}
+
+
+
+
+
+
 
 
 

@@ -17,6 +17,13 @@
 template<>
 std::vector<long> &std::vector<long>::operator=(const std::vector<long> &_X);
 
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); tCampaignInfo's destructor calls it under that name.
+template<> inline std::vector<long>::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
 // the destructor is at 0x0042ceae, and the members are placed by the assignment at 0x00460736;
 // their names are not known. 0x0056c414 reads the starting date index at +0xb8 and the clock at
