@@ -161,6 +161,7 @@ class tBrowserAsset : public tBoundAsset
 public:
 	tBrowserAsset();
 	virtual ~tBrowserAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067bde0
 
 	tString field_60;	// HYPOTHESIS: a name
 	int field_88;

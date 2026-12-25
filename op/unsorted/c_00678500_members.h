@@ -41,9 +41,6 @@ struct c_00678500_members
 		{
 #ifdef c_00678500_calls
 			( (fn_006791a0_vector*)this )->fn_006791a0( (fn_006791a0_vector::entry*)first, (fn_006791a0_vector::entry*)last );
-#elif defined( c_00678500_shared_calls )
-			for( ; first != last; ++first )
-				destroy2( (fn_00684120_tree::value_type*)first );
 #else
 			for( ; first != last; ++first )
 				first->~entry();
@@ -52,7 +49,15 @@ struct c_00678500_members
 		void deallocate( entry* p ) { operator delete( p ); }
 		~vector()
 		{
+#ifdef c_00678500_shared_calls
+			// MATCH-ONLY: _Destroy written out: ~tRadioGroupAsset, one inline level deeper than
+			// ~tVisGroupAsset, would call it.
+			// The last pointer is read first, as the call's arguments were.
+			for( entry *last = m_last, *first = m_first; first != last; ++first )
+				destroy2( (fn_00684120_tree::value_type*)first );
+#else
 			_Destroy( m_first, m_last );
+#endif
 			deallocate( m_first );
 			m_first = 0;
 			m_last = 0;
