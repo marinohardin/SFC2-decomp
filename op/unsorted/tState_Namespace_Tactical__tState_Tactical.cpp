@@ -2,7 +2,7 @@
 // Evidence:  class (RTTI; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#define tvectormath_spark_members
+#define tvectormath_all_members
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tObject_00918888.h"
@@ -92,11 +92,11 @@ struct fn_004ab70a_Rect
 	int bottom;
 };
 
-// MATCH-ONLY: until tMatrix declares these two members (0x0069b450 takes a matrix and is called
-// on the matrix being built; 0x0069c7c0 takes three floats), the calls go through these.
-void __fastcall fn_0069b450( tMatrix *self, int unused, tMatrix *other );
-void __fastcall fn_0069c7c0( tMatrix *self, int unused, float x, float y, float z );
 
+
+// MATCH-ONLY: 0x005d80e0 is claimed as a free function; 0x004b9a3a calls it with this in ecx.
+void fn_005d80e0( void * );
+typedef void (__fastcall *fn_005d80e0_Call)( void * );
 
 extern fn_00918838_object *g_00918838;
 extern fn_00918838_object *g_0091883c;
@@ -180,12 +180,12 @@ public:
 	virtual void vfunction2( int *view );
 };
 
-extern fn_00967af4_slots *g_00967af4;
-
-void fn_00509aaf( int *view );
+extern class fn_00967af4_type *g_00967af4;
+class fn_00509aaf_View;
+void fn_00509aaf( fn_00509aaf_View *view );
 #include "unsorted/fn_0050a25d.h"
-void fn_004ecfb3( int *view );
-void fn_00509e09( int *view, tPoint3 point );
+void fn_004ecfb3( tView3D *view );
+void fn_00509e09( fn_00509aaf_View *view, char arg );	// MATCH-ONLY: the claim's type; 0x004b9a3a passes a tPoint3
 
 unsigned int fn_0046aa46();
 void fn_0046aa58();
@@ -811,8 +811,8 @@ void tState_Tactical::vfunction9( int *param_1 )
 		{
 			tMatrix screen;
 			screen.mTranslate( (float)field_1f0[0] + halfWidth, (float)field_1f0[1] + halfHeight, 0.0f );
-			fn_0069c7c0( &screen, 0, halfWidth, -halfHeight, 1.0f );
-			fn_0069b450( &screen, 0, (tMatrix *)&view->mGetProjMtx() );
+			screen.mScale( halfWidth, -halfHeight, 1.0f );
+			screen.mMult( view->mGetProjMtx() );
 
 
 			field_31c = screen;
@@ -826,7 +826,7 @@ void tState_Tactical::vfunction9( int *param_1 )
 		( (fn_0092f478_object *)field_360 )->fn_004afec0( &target, kind, &field_294 );
 		if ( g_00850bd4 != 0 && !g_b008930a2 )
 		{
-			fn_00509aaf( param_1 );
+			fn_00509aaf( (fn_00509aaf_View *)param_1 );
 			( (fn_004bc3e1_owner *)&field_1ac )->fn_004bc3e1( param_1 );
 			fn_0050a25d( param_1 );
 			if ( haveTarget )
@@ -834,9 +834,9 @@ void tState_Tactical::vfunction9( int *param_1 )
 				if ( g_b00850b62 && gObject_00918888->vfunction8() != 5 )
 					( (fn_004b05f8_owner *)&field_0c )->fn_004b05f8( param_1, &target );
 				if ( gObject_00918888->vfunction8() != 5 )
-					fn_00509e09( param_1, target );
+					( (void (*)( fn_00509aaf_View *, tPoint3 ))fn_00509e09 )( (fn_00509aaf_View *)param_1, target );
 			}
-			tGameState::vfunction3();
+			( (fn_005d80e0_Call)::fn_005d80e0 )( this );
 			fn_004ba05b( param_1 );
 			fn_004ba5ea( param_1 );
 			// HYPOTHESIS: the settings block the view's slot 32 takes; only these fields are set
@@ -868,8 +868,8 @@ void tState_Tactical::vfunction9( int *param_1 )
 			if ( view->mGetMaxNumLights() > 1 )
 				view->mEnableLight( 1, false );
 			fn_004ba7c7( param_1 );
-			fn_004ecfb3( param_1 );
-			g_00967af4->vfunction2( param_1 );
+			fn_004ecfb3( view );
+			( (fn_00967af4_slots *)g_00967af4 )->vfunction2( param_1 );
 		}
 		fn_004ba9eb( param_1 );
 	}
