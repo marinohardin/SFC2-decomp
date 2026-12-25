@@ -101,6 +101,8 @@ public:
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
 	void fn_005b9549( tMetaMapHex hex );
+	// HYPOTHESIS: 0x005aafca takes the vector it returns.
+	fn_005aae14_vector fn_005b9727();
 	void fn_005b9980( unsigned long param_1 );
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
