@@ -47,6 +47,36 @@ tBitmapFontEx *fn_00538098( const char *name )
 	return 0;
 }
 
+void __fastcall fn_00537bd8( int* self );
+void fn_007364c0( char *to, const char *from );
+void fn_007364d0( char *to, const char *from );
+
+// Finds the font of this name, or loads it and links it to the others; the caller gets a reference.
+// HYPOTHESIS: the extension (g_0085af60) is read off the game's font files, not off the exe's bytes.
+// FUNCTION: STARFLEETOP 0x005380e3
+tBitmapFontEx *fn_005380e3( const char *name )
+{
+	tBitmapFontEx *font = fn_00538098( name );
+	if ( font == 0 ) {
+		font = new tBitmapFontEx;
+		if ( font != 0 ) {
+			char path[0x104];
+			fn_007364c0( path, "assets\\aafonts\\" );
+			fn_007364d0( path, name );
+			fn_007364d0( path, ".bft" );
+			if ( !font->vfunction7( path ) ) {
+				delete font;
+				font = 0;
+			}
+			else
+				fn_00537bd8( (int*)font );
+		}
+	}
+	if ( font != 0 )
+		font->vfunction10();
+	return font;
+}
+
 // FUNCTION: STARFLEETOP 0x0053860e
 char fn_0053860e( int c )
 {
