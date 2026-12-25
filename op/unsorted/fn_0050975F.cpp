@@ -115,8 +115,6 @@ void fn_00509a9a()
 }
 
 extern char g_008584a2;
-void fn_0050975f(int *view);
-
 // HYPOTHESIS: the parameter is an object whose virtual in slot 9 returns flags.
 class fn_00509aaf_View {
 public:
@@ -137,7 +135,7 @@ void fn_00509aaf(fn_00509aaf_View *view)
 {
 	unsigned long flags = view->vfunction9();
 	if ((flags & 0x20) != 0 && g_008584a2 != 0 && g_00967bc0 != 0) {
-		fn_0050975f((int *)view);
+		g_00967bc0->fn_0050975f((tView3D *)view);
 	}
 }
 
@@ -160,8 +158,6 @@ public:
 	void fn_00509ba2();
 	void fn_00509bd1(tView3D *view, const tPoint3 &center);
 };
-
-void __stdcall fn_00509bd1(fn_00509ba2_Holder *holder, char *arg);
 
 // FUNCTION: STARFLEETOP 0x00509b60
 void fn_00509ba2_Holder::fn_00509b60()
@@ -241,9 +237,9 @@ void fn_00509dff()
 }
 
 // FUNCTION: STARFLEETOP 0x00509e09
-void fn_00509e09(fn_00509aaf_View *view, char arg)
+void fn_00509e09(int *view, tPoint3 center)
 {
-	if ((view->vfunction9() & 0x20) != 0) {
-		fn_00509bd1(&g_00967c10, &arg);
+	if ((((fn_00509aaf_View *)view)->vfunction9() & 0x20) != 0) {
+		g_00967c10.fn_00509bd1((tView3D *)view, center);
 	}
 }

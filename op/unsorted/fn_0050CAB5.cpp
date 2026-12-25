@@ -202,7 +202,7 @@ fn_0050cc11_type::fn_0050cc11_type( unsigned short param_1, const char *param_2 
 	field_30 = field_24.begin();
 	field_34 = field_30;
 }
-
+// HYPOTHESIS: 55.12%; the original loads field_28 before taking buf's address, pops the call's arguments and keeps a frame pointer.
 // FUNCTION: STARFLEETOP 0x0050cec5
 void fn_0050cec5_Owner::fn_0050cec5(const char *aName)
 {
