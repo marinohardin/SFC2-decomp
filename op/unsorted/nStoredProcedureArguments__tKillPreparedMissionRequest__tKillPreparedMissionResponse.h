@@ -16,7 +16,8 @@
 namespace nStoredProcedureArguments { class tKillPreparedMissionRequest::tKillPreparedMissionResponse : public nSwitch::tResponse
 {
 public:
-	tKillPreparedMissionResponse();
+	// 0x00550dbb (ret 4): hands its argument to tResponse's constructor.
+	tKillPreparedMissionResponse( int32 param_1 );
 	virtual ~tKillPreparedMissionResponse();
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
