@@ -15,12 +15,12 @@ extern std::string g_00c394c0; // HYPOTHESIS: the control name, defined in fn_00
 extern std::string g_00c394b0; // HYPOTHESIS: the timer group name, defined in fn_005ED8E5.cpp
 extern std::string g_00c39490; // HYPOTHESIS: the timer name, defined in fn_005ED8E5.cpp
 
-// HYPOTHESIS: the class of the sub-object at +0x18 is not identified; 0x0045bd12 copies another one
-// into it or reads one, going by its single pointer argument.
+#include "unsorted/tMatchedMission.h"
+// The sub-object at +0x18 is a tMatchedMission; 0x0045bd12 is its assignment.
 class fn_0045bd12_owner
 {
 public:
-	void fn_0045bd12( const fn_0045bd12_owner* other );
+	void fn_0045bd12( const fn_0045bd12_owner* other ) { *(tMatchedMission*)this = *(const tMatchedMission*)other; }
 };
 
 #include "unsorted/fn_00534f60_owner.h"
