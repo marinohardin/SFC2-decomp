@@ -3,14 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: only the destructor is declared; the rest of the class is not recovered.
-class tMetaClientBriefing
-{
-public:
-	virtual ~tMetaClientBriefing();
-	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-	tMetaClientBriefing* scalar_deleting_destructor( unsigned char flags );
-};
+#include "unsorted/tMetaClientBriefing.h"
 
 // FUNCTION: STARFLEETOP 0x0060039f
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
