@@ -31,6 +31,27 @@ char fn_0040503b( const std::string& param_1, char* param_2 );
 extern char* g_00869c64[20];
 // HYPOTHESIS: a short text; its content is not recovered.
 extern char g_00869cfc[];
+// HYPOTHESIS: short texts, the names the lookups below compare with; their content is not recovered.
+extern char g_0083a70c[];
+extern char g_0083d23c[];
+extern char g_0083d3e8[];
+extern char g_0083d3ec[];
+extern char g_0083d3f0[];
+extern char g_0083d3f4[];
+extern char g_0083d3f8[];
+extern char g_0083d4f8[];
+extern char g_0083d4fc[];
+extern char g_0083d500[];
+extern char g_0083d50c[];
+extern char g_0083d5b8[];
+extern char g_00855718[];
+extern char g_00855730[];
+extern char g_00869d04[];
+extern char g_00869d08[];
+extern char g_00869d0c[];
+// HYPOTHESIS: the eleven names of the drone racks' types, and a byte for each.
+extern char* g_00869cb4[11];
+extern const char g_0079e0d0[];
 
 // HYPOTHESIS: the parameter is another tSpecEntry: each getter reads the member it is stored in.
 // The linker shares the getters among classes, hence the casts to the classes that claim them.
@@ -143,4 +164,129 @@ int fn_00590728_owner::fn_00590728( const std::string& param_1 )
 	}
 
 	return -1;
+}
+
+// HYPOTHESIS: the class is not known; the function takes a this it never reads.
+class fn_0059075a_owner
+{
+public:
+	int fn_0059075a( const std::string& param_1 );
+};
+
+// The number of the type with this name, 11 for none.
+// FUNCTION: STARFLEETOP 0x0059075a
+int fn_0059075a_owner::fn_0059075a( const std::string& param_1 )
+{
+	int result;
+
+	if( fn_0040503b( param_1, g_0083a70c ) )
+		result = 0;
+	else if( fn_0040503b( param_1, g_0083d500 ) )
+		result = 1;
+	else if( fn_0040503b( param_1, g_0083d50c ) )
+		result = 2;
+	else if( fn_0040503b( param_1, g_0083d4f8 ) )
+		result = 3;
+	else if( fn_0040503b( param_1, g_00855718 ) )
+		result = 4;
+	else if( fn_0040503b( param_1, g_0083d23c ) )
+		result = 5;
+	else if( fn_0040503b( param_1, g_00869d0c ) )
+		result = 6;
+	else if( fn_0040503b( param_1, g_00869d08 ) )
+		result = 7;
+	else if( fn_0040503b( param_1, g_00869d04 ) )
+		result = 8;
+	else if( fn_0040503b( param_1, g_00855730 ) )
+		result = 9;
+	else if( fn_0040503b( param_1, g_0083d4fc ) )
+		result = 10;
+	else
+		result = 11;
+
+	return result;
+}
+
+// HYPOTHESIS: the class is not known; the function takes a this it never reads.
+class fn_00590853_owner
+{
+public:
+	int fn_00590853( const std::string& param_1 );
+};
+
+// The number of the type with this name: 9 for an empty name, 4 for an unknown one.
+// FUNCTION: STARFLEETOP 0x00590853
+int fn_00590853_owner::fn_00590853( const std::string& param_1 )
+{
+	int result = 4;
+
+	if( fn_0040503b( param_1, g_0083d3f8 ) )
+		result = 0;
+	else if( fn_0040503b( param_1, g_0083d3f8 ) )
+		result = 0;
+	else if( fn_0040503b( param_1, g_0083d3f4 ) )
+		result = 1;
+	else if( fn_0040503b( param_1, g_0083d3f0 ) )
+		result = 2;
+	else if( fn_0040503b( param_1, g_0083a70c ) )
+		result = 3;
+	else if( fn_0040503b( param_1, g_0083d50c ) )
+		result = 4;
+	else if( fn_0040503b( param_1, g_0083d23c ) )
+		result = 5;
+	else if( fn_0040503b( param_1, g_0083d5b8 ) )
+		result = 6;
+	else if( fn_0040503b( param_1, g_0083d3ec ) )
+		result = 7;
+	else if( fn_0040503b( param_1, g_0083d3e8 ) )
+		result = 8;
+	else if( param_1.empty() )
+		result = 9;
+
+	return result;
+}
+
+// HYPOTHESIS: the class is not known; only the members the function uses, the arrays' length from
+// their distance.
+class fn_0059093e_owner
+{
+public:
+	bool fn_0059093e( int param_1, short param_2, std::string param_3 );
+
+	char pad0[0x114];
+	short field_0x114;
+	short field_0x116;
+	short field_0x118;
+	short field_0x11a;
+	short field_0x11c;
+	short field_0x11e[25];
+	short field_0x150[25];
+	short field_0x182[25];
+	short field_0x1b4[25];
+};
+
+// FUNCTION: STARFLEETOP 0x0059093e
+bool fn_0059093e_owner::fn_0059093e( int param_1, short param_2, std::string param_3 )
+{
+	for( int i = 0; i < 11; i++ )
+	{
+		if( fn_0040503b( param_3, g_00869cb4[i] ) )
+		{
+			field_0x182[param_1] = param_2;
+			field_0x1b4[param_1] = g_0079e0d0[i];
+			field_0x11e[param_1] = 0;
+			field_0x150[param_1] = ( field_0x114 + 1 ) * field_0x1b4[param_1] * field_0x182[param_1];
+			field_0x116 += field_0x182[param_1];
+			field_0x118 += field_0x150[param_1];
+			field_0x11a = 0;
+			field_0x11c += field_0x150[param_1];
+			return true;
+		}
+	}
+
+	field_0x11e[param_1] = 0;
+	field_0x150[param_1] = 0;
+	field_0x182[param_1] = 0;
+	field_0x1b4[param_1] = 0;
+	return false;
 }
