@@ -1,5 +1,15 @@
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
+#include "Common/MemberCallback.h"
+#include "unsorted/fn_005a7e55_owner.h"
 #include "unsorted/fn_005c427c_Owner.h"
+
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it; the original inlines it in 0x005a7d79.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -34,4 +44,21 @@ bool tEconomyRelayS::fn_slot3( void )
 	fn_005d3c14();
 	guard.Leave();
 	return false;
+}
+
+typedef void (tEconomyRelayS::*fn_005a7d79_function)( nSwitch::tAsyncProcedure** result );
+typedef tMemberCallback< tEconomyRelayS, nSwitch::tAsyncProcedure** > fn_005a7d79_callback;
+
+// MATCH-ONLY: the casts name the targets as their claims do, on the placeholder class
+// fn_005a7e55_owner, and give their argument the base's type.
+// FUNCTION: STARFLEETOP 0x005a7d79
+void tEconomyRelayS::fn_slot4( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	fn_0071b620( 0, new fn_005a7d79_callback( this, reinterpret_cast< fn_005a7d79_function >( &fn_005a7e55_owner::fn_005a7e55 ) ) );
+	fn_0071b620( 1, new fn_005a7d79_callback( this, reinterpret_cast< fn_005a7d79_function >( &fn_005a7e55_owner::fn_005a7eb9 ) ) );
+	fn_0071b620( 2, new fn_005a7d79_callback( this, reinterpret_cast< fn_005a7d79_function >( &fn_005a7e55_owner::fn_005a7f20 ) ) );
+	fn_0071b620( 3, new fn_005a7d79_callback( this, reinterpret_cast< fn_005a7d79_function >( &fn_005a7e55_owner::fn_005a7f87 ) ) );
+	guard.Leave();
 }
