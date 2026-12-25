@@ -1,6 +1,7 @@
 //	fn_00478000.cpp: functions by 4 KB page, 0x0047835f to 0x00478f66.
 // Evidence:  page (original file unknown)
 
+#include <map>
 #include <string>
 #include "unsorted/fn_00406003_append.h"
 #include <time.h>
@@ -119,6 +120,48 @@ public:
 	int	m_bc;
 };
 
+// The tree of a std::map<long, long>; its find is defined with 0x0047936e.
+typedef std::map<long, long>::_Imp fn_004793a8_tree;
+template<> fn_004793a8_tree::iterator fn_004793a8_tree::find( const long& _Kv );
+
+namespace tState_Namespace_Race
+{
+
+// Steps to the next race (1 to 18) that field_c0 holds, forwards or backwards; zero keeps the
+// current one when it is there.
+// FUNCTION: STARFLEETOP 0x00478559
+int tState_PersonalCampaignSetup::fn_00478559(int param_1)
+{
+	int count = 18;
+	int race = field_a0.m18;
+	int step;
+	if (param_1 == 0)
+		step = 1;
+	else
+	{
+		step = param_1 < 0 ? -1 : 1;
+		race += step;
+	}
+	for (; count != 0; count--)
+	{
+		if (race > 18)
+			race = 1;
+		if (race < 1)
+			race = 18;
+		std::map<long, long>::iterator it = ( (std::map<long, long> *)&field_c0 )->find(race - 1);
+		if (it != ( (std::map<long, long> *)&field_c0 )->end())
+		{
+			( (fn_004785e4_owner *)this )->fn_004785e4(race - 1);
+			fn_0047863f();
+			break;
+		}
+		race += step;
+	}
+	return field_a0.m18;
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x004785e4
 void fn_004785e4_owner::fn_004785e4(int a1)
 {
@@ -129,6 +172,63 @@ void fn_004785e4_owner::fn_004785e4(int a1)
 	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction38(index);
 	fn_004be81f(index);
 	g_00898c24->vfunction9(g_008496ec[index]);
+}
+
+void fn_004cbd87( const char *spec, int index, tString &result );
+
+extern char g_00844dd0[];
+extern const char g_00843190[];
+// HYPOTHESIS: for each race, the name of its group of strings.
+extern const char *g_00849754[];
+
+namespace tState_Namespace_Race
+{
+
+// FUNCTION: STARFLEETOP 0x0047863f
+void tState_PersonalCampaignSetup::fn_0047863f()
+{
+	if (field_bc < 0 || field_bc != field_a0.m18)
+	{
+		tString text( g_00844dd0 );
+		tString line;
+		int race = field_a0.m18;
+		int index = race - 1;
+		int i;
+		switch (index)
+		{
+		case 4:
+			for (i = 0; i < 5; i++)
+			{
+				fn_004cbd87( g_00849754[4], i, line );
+				text += line;
+				text += g_00843190;
+			}
+			break;
+		case 2:
+		case 3:
+		case 5:
+			for (i = 0; i < 5; i++)
+			{
+				fn_004cbd87( g_00849754[index], i, line );
+				text += line;
+				text += g_00843190;
+			}
+			break;
+		case 0:
+		case 1:
+		case 16:
+			for (i = 0; i < 5; i++)
+			{
+				fn_004cbd87( g_00849754[index], i, line );
+				text += line;
+				text += g_00843190;
+			}
+			break;
+		}
+		fn_004d3179( g_0079f470, text );
+	}
+}
+
 }
 
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.

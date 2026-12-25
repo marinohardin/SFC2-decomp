@@ -39,7 +39,9 @@ public:
 	// HYPOTHESIS: members called when the state is entered (0x00477c6e), the first with the kind
 	// slot 39 of the object at 0x0092deb4 returns, the second with zero.
 	void fn_004785e4(int kind);
-	void fn_00478559(int param_1);
+	// The second returns the race it leaves chosen, and shows its text with 0x0047863f.
+	int fn_00478559(int param_1);
+	void fn_0047863f();
 
 	std::string field_0c;
 	bool field_1c;
