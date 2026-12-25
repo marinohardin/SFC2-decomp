@@ -23,3 +23,13 @@ void nAsyncScoreProcedures::tInitialize::fn_0059c6b4( const nDataStore::tBuffer*
 	nStoredProcedureArguments::tRegisterForTurnBreakRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ), ( (fn_005e5bd7_class*)fRelay )->vfunction8(), ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)fRelay )->fn_005a2b4a() )->fn_005A418e() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetClockRelayAddress().Get(), 2, &request );
 }
+
+// HYPOTHESIS: the relay is cast to the class whose slot 7 returns an address by value; the
+// address is not used.
+// FUNCTION: STARFLEETOP 0x0059c76d
+void nAsyncScoreProcedures::tInitialize::fn_0059c76d( const nDataStore::tBuffer* buffer )
+{
+	fn_00719050();
+
+	( (fn_005e5bd7_class*)fRelay )->vfunction7();
+}

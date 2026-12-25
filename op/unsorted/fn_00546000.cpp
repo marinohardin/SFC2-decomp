@@ -197,20 +197,20 @@ unsigned int c_00546027::fn_00546264()
     return fn_005462d7() & 1;
 }
 
-// HYPOTHESIS: the object behind 0x0054626d keeps a flag word at +0x430; its class is not known.
-class c_0054626d
-{
-public:
-    bool fn_0054626d();
+#include "unsorted/c_0054626d.h"
 
-    char field_0[0x430];
-    struct tFlags430
-    {
-        unsigned char b0 : 1;
-        unsigned char b1 : 1;
-        unsigned char pad[3];
-    } field_430;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054626d
 bool c_0054626d::fn_0054626d()
@@ -382,30 +382,30 @@ void c_00546027::fn_00546325(int param_1)
     field_90.fn_00450e41(param_1);
 }
 
-// HYPOTHESIS: the object behind 0x00546337 keeps two pairs of 25-byte arrays from +0x9c,
-// the second of each pair the first clamped against the argument's arrays at +0x25 and
-// +0x57; neither class is known.
-class c_00546337_arg
-{
-public:
-    char field_0[0x25];
-    char field_25[0x19];
-    char field_3e[0x57 - 0x3e];
-    char field_57[0x19];
-};
+#include "unsorted/c_00546337.h"
+// The classes are in that header; empty lines keep the line numbers.
 
-class c_00546337
-{
-public:
-    void fn_00546337(const c_00546337_arg& param_1);
-    void fn_005463cb(float param_1, char param_2);
 
-    char field_0[0x9c];
-    char field_9c[0x19];
-    char field_b5[0x19];
-    char field_ce[0x19];
-    char field_e7[0x19];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00546337
 void c_00546337::fn_00546337(const c_00546337_arg& param_1)

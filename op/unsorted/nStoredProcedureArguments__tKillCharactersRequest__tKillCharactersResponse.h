@@ -5,6 +5,8 @@
 #if !defined( nStoredProcedureArguments__tKillCharactersRequest__tKillCharactersResponse_h )
 #define nStoredProcedureArguments__tKillCharactersRequest__tKillCharactersResponse_h
 
+#include <vector>
+#include "Common/Database/DatabaseID.h"
 #include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 

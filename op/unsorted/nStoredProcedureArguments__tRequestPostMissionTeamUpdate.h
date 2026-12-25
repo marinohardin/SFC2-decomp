@@ -13,6 +13,8 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include <vector>
 
+struct fn_0059f5fc_elem;
+
 // Layout from the constructors (0x0055e63c, 0x0055e6ef, 0x0059f653) and the destructor
 // 0x0055e750. HYPOTHESIS: the member types: +0x18 and +0x3c get the vftables of tID (0x00798244)
 // and tCompressedPosition (0x007b084c); +0x2c is copied by vector<tShip>'s copy constructor.
@@ -25,6 +27,8 @@ public:
 	tRequestPostMissionTeamUpdate( const nDatabase::tID& param_1, bool param_2, const std::vector<tShip>& param_3, const tCompressedPosition& param_4, int32 param_5 );
 	// HYPOTHESIS: the original's copy constructor is the compiler's; written out here to claim it.
 	tRequestPostMissionTeamUpdate( const tRequestPostMissionTeamUpdate& copy );
+	// MATCH-ONLY: 0x0059f5fc assigns the members on a stand-in for this class.
+	friend struct ::fn_0059f5fc_elem;
 	virtual ~tRequestPostMissionTeamUpdate();
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

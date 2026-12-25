@@ -19,7 +19,7 @@
 #include "unsorted/tServCharacter.h"
 
 // HYPOTHESIS: the member tMissionComplete holds at +0x214, a std::vector by its default
-// constructor, which 0x0059c810 has inline; the element type is not known.
+// constructor, which 0x0059c810 has inline; its element is in unsorted/fn_0059E000.cpp.
 class c_0059f07c
 {
 public:
@@ -52,6 +52,23 @@ namespace nAsyncScoreProcedures { class tMissionComplete : public nSwitch::tAsyn
 		void fn_0059d9a9( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the return type; 0x0059d9a9 uses no result.
 		void fn_0059ec64();
+		// HYPOTHESIS: the return types of the two it calls.
+		void fn_0059ecdd();
+		void fn_0059ed42();
+		// HYPOTHESIS: members by their use of this; the return types. The second parameters are a
+		// set of medal flags and a value that selects one medal.
+		void fn_0059edcc( const nDatabase::tID& id, int32u medals );
+		void fn_0059efe8( const nDatabase::tID& id, int32 level );
+		// HYPOTHESIS: the return type; 0x0059d5a8 passes the characters of field_460.
+		void fn_0059e8bf( std::vector< tServCharacter >& characters );
+		// HYPOTHESIS: the return type; 0x0059d857 sends the value as the battle request's field_2c.
+		int32 fn_0059dac4();
+		// HYPOTHESIS: a member by its use of this; the parameter's meaning is not known.
+		int fn_0059e793( unsigned int value );
+		// HYPOTHESIS: a member by its use of this; the parameter is a rank by the message it logs.
+		std::string fn_0059e496( long rank );
+		// HYPOTHESIS: the return type; the parameter is a victory level by the message it logs.
+		float fn_0059e81b( int level );
 
 	protected:
 		std::string field_44;

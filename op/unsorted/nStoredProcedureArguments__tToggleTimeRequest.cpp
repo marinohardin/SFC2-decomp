@@ -9,18 +9,18 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/Streamable.h"
 
-// HYPOTHESIS: one flag at +0x0c; its name is not recovered.
-namespace nStoredProcedureArguments { class tToggleTimeRequest : public nDataStore::tStreamable
-    {
-    public:
-        tToggleTimeRequest( bool param_1 );
-        virtual ~tToggleTimeRequest();
-        virtual void StreamOut( nDataStore::tOutput& output ) const;
-        virtual void StreamIn( nDataStore::tInput& input );
-        tToggleTimeRequest* scalar_deleting_destructor( unsigned char flags );
-        bool field_0c;
-    };
-}
+#include "unsorted/nStoredProcedureArguments__tToggleTimeRequest.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054f319
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a

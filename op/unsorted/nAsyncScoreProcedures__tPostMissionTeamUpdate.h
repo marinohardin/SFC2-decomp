@@ -42,6 +42,14 @@ class nAsyncScoreProcedures::tPostMissionTeamUpdate : public nSwitch::tAsyncProc
 		void fn_005a1576( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the return type; 0x005a10fb uses no result.
 		void fn_005a0383();
+		// HYPOTHESIS: the class and the signatures, from the calls in 0x005a09ac and 0x005a0b3f;
+		// each is handed one of the ship vectors below and its result is not used.
+		void fn_005a05e4( std::vector<tShip>& ships );
+		void fn_005a069d( std::vector<tShip>& ships );
+		void fn_005a07b7( std::vector<tShip>& ships );
+		// HYPOTHESIS: the class and the signature, from the call in 0x005a0dc9, which hands it two
+		// values it reads from a ship (0x00410223 and 0x0054628e) and uses no result.
+		void fn_005a04ef( int32 param_1, int32 param_2 );
 
 	protected:
 		// The destructor 0x005a030f destroys, last to first: a vector at 0x90, a vector at 0x80,

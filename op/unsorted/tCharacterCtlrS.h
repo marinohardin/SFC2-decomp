@@ -30,6 +30,9 @@ public:
 	tCharacterCtlrS( void* param_1 );
 	virtual ~tCharacterCtlrS();
 
+	// HYPOTHESIS: takes the campaign info of a turn response (0x005969e7), for field_19c; the
+	// return type is not known.
+	void fn_00598ef8( const tCampaignInfo& info );
 	// Enters the address of each connected character of a list under its log on relay's name, then
 	// waits up to ten minutes while the count at +0x320 is not zero.
 	void fn_00598f0a( const std::vector<tServCharacter>& characters );

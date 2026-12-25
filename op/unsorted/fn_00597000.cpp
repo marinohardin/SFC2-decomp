@@ -5,14 +5,56 @@
 
 #include "unsorted/nAsyncCharacterProcedures__tLogOffCharacter.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_00555ba7_owner.h"
+#include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"	// tCharacterRequest
 #include "unsorted/nStoredProcedureArguments__tClearMissionEvent.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/tAddressMgr.h"
 #include "unsorted/tCharacterCtlrS.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tDynamicMemoryFreeListViaHandles.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
-#line 13
+
+// The callback for the client's request: asks the database for the character it names.
+// MATCH-ONLY: the linker folded the getters this calls with others of the same code; the casts
+// reach them under the names the symbol table has. tAsyncProcedure::fn_00719490 (0x00719490) is
+// tThreadPool::GetThreadCount there, the request's character (its +0x18, 0x0055e877) is read by
+// tGetCharactersRequest's getter and its string at +0x110 by fn_00555ba7_owner's.
+// HYPOTHESIS: the character is a tClientCharacter, whose getters are claimed on fn_0042a480_object.
+// FUNCTION: STARFLEETOP 0x00597125
+void nAsyncCharacterProcedures::tLogOffCharacter::fn_00597125( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	nStoredProcedureArguments::tCharacterRequest clientRequest;
+	input >> clientRequest;
+	fn_00719050();
+
+	nStoredProcedureArguments::tCharacterRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 7 ),
+		( (fn_0042a480_object&)( (nStoredProcedureArguments::tGetCharactersRequest&)clientRequest ).fn_0055e877() ).FUN_0042a99a(),
+		( (fn_0042a480_object&)( (nStoredProcedureArguments::tGetCharactersRequest&)clientRequest ).fn_0055e877() ).FUN_0042aa0b(),
+		*(const std::string*)( (fn_00555ba7_owner&)clientRequest ).fn_00555ba7(),
+		( (fn_0042a480_object&)( (nStoredProcedureArguments::tGetCharactersRequest&)clientRequest ).fn_0055e877() ).FUN_0042aa2b(),
+		false );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x10, &request );
+}
+
+// The callback for the database's answer: asks for the characters with that character's identifier.
+// FUNCTION: STARFLEETOP 0x00597259
+void nAsyncCharacterProcedures::tLogOffCharacter::fn_00597259( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	nStoredProcedureArguments::tCharacterRequest::tCharacterResponse response( 0 );
+	input >> response;
+	fn_00719050();
+
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ),
+		( (fn_0042a480_object*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->FUN_0042a9ba(), false );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x12, &request );
+}
 
 // HYPOTHESIS: the callback for the characters' answer: hands them to the controller and sends
 // an event that clears the first one's mission.
