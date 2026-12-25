@@ -44,6 +44,40 @@ tIdiom __stdcall fn_005c0233( tHexPoint position )
 	return idiom;
 }
 
+// FUNCTION: STARFLEETOP 0x005c03d9
+tIdiom __stdcall fn_005c03d9( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "Rich mineral deposits found in sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	stream << "Reiche Mineralvorkommen in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") gefunden.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005c057f
+tIdiom __stdcall fn_005c057f( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "Rebel forces captured in sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	stream << "Rebellenstreitkr\xe4" "fte in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") gefasst.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
 void fn_004bd431();
 
 // HYPOTHESIS: arranges at exit the cleanup that Ghidra labels tApp3dBase::vfunction5, unconfirmed.
