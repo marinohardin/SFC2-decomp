@@ -22,9 +22,12 @@ public:
 	void fn_00479149();
 	void fn_00479156(const std::string &text, const std::string &name);
 
-	char pad_000[0xd4];
+	char pad_000[0x0c];
+	std::string m_0c;
+	char pad_01c[0xd4 - 0x1c];
 	fn_004d290d_object m_d4;
-	char pad_138[0x13c - 0xd4 - sizeof(fn_004d290d_object)];
+	bool m_138;
+	char pad_139[0x13c - 0x139];
 	long m_13c;
 	char pad_140[0x144 - 0x140];
 	std::string m_144;

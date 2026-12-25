@@ -10,7 +10,35 @@
 #include "unsorted/tState_PersonalCampaignSetup.h"
 #include "unsorted/fn_004D3143.h"
 
+#include "unsorted/fn_00478db4_owner.h"
+#include "unsorted/fn_004d27fa_owner.h"
+
 extern "C" int atexit(void (*func)(void));
+
+extern const char *g_00849744;	// "General_Error"
+
+// Shows an error text on the named panel, or on the general one when no name is given.
+// HYPOTHESIS: one operand differs. The original reads the name's length through `this` (+0x14), this
+// build through the reference; testing m_0c itself instead swaps esi and edi.
+// FUNCTION: STARFLEETOP 0x00479156
+void fn_00478db4_owner::fn_00479156(const std::string &text, const std::string &name)
+{
+	m_138 = true;
+	std::string &panel = m_0c;
+	panel = name;
+	if (panel.empty())
+	{
+		panel = g_00849744;
+		fn_004d31ed( panel.c_str(), 0, 0, 640, 480 );
+		( (fn_004d27fa_owner *)&m_d4 )->fn_004d288f( "ErrorMessage" )->fn_004d2573( text );
+	}
+	else
+		fn_004d31ed( panel.c_str(), 0, 0, 640, 480 );
+}
+
+// HYPOTHESIS: pointers to a panel name and to the text shown on it.
+extern const char *g_0084973c;
+extern const char *g_00849750;
 
 namespace tState_Namespace_Race
 {
@@ -21,6 +49,14 @@ void tState_PersonalCampaignSetup::fn_00479234()
 	field_138 = false;
 	fn_004d32c4( field_0c.c_str() );
 	field_0c = "";
+}
+
+// FUNCTION: STARFLEETOP 0x0047926b
+void tState_PersonalCampaignSetup::fn_0047926b()
+{
+	fn_004d31ed( g_0084973c, 1, 0, 640, 480 );
+	field_60 = "";
+	( (fn_004d27fa_owner *)&field_d4 )->fn_004d288f( "BigYesNoMessage" )->fn_004d2521( g_00849750 );
 }
 
 }

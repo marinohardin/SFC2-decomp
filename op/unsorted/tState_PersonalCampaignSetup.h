@@ -31,6 +31,8 @@ public:
 	virtual char *vfunction13();
 	// HYPOTHESIS: the return type; 0x00478301 calls it on the state.
 	void fn_00479234();
+	// HYPOTHESIS: a member of this state; it clears the value bound to "CDKey" at +0x60.
+	void fn_0047926b();
 
 	// HYPOTHESIS: a member of this state, whose code it follows and whose strings it shares;
 	// the symbol table names it after the tValueI<tString> constructor it expands.

@@ -415,3 +415,48 @@ void fn_00478db4_owner::fn_00478ec6(const std::string &text, int seconds, bool e
 	m_d4.fn_004d269b(g_00849740, "ExitYesNo", exit);
 	fn_00478f66();
 }
+
+#include <sstream>
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_005e89fd_layout.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// HYPOTHESIS: the text pieces of the countdown line; their contents are not recovered.
+extern const char g_00844538[];
+extern const char g_0083b8cc[];
+
+// Shows the seconds left with the message, and returns them.
+// HYPOTHESIS: the object 0x005e8f25 returns holds a std::string at +0x48.
+// FUNCTION: STARFLEETOP 0x00478f66
+double fn_00478db4_owner::fn_00478f66()
+{
+	double remaining = 0;
+	if (m_170 != 0)
+	{
+		double elapsed = difftime(time(0), (time_t)m_168);
+		remaining = m_170 - elapsed;
+		if (remaining <= 0)
+			remaining = 0;
+		if (remaining == 0)
+			fn_00479149();
+		else
+		{
+			long &shown = m_178;
+			int total = (int)remaining;
+			if (total != shown)
+			{
+				shown = total;
+				int minutes = total / 60;
+				int seconds = total % 60;
+				std::stringstream stream;
+				fn_00404e8a( fn_00404e8a( stream, *(const std::string *)( ( (fn_005e89fd_layout *)g_0090e008 )->fn_005e8f25() + 0x48 ) )
+					<< g_00843190 << minutes << g_00844538 << (seconds < 10 ? "0" : "") << seconds << g_0083b8cc, m_154 );
+				( (fn_004d27fa_owner *)&m_d4 )->fn_004d288f( "BigYesNoMessage" )->fn_004d2573( stream.str() );
+			}
+		}
+	}
+	else
+		( (fn_004d27fa_owner *)&m_d4 )->fn_004d288f( "BigYesNoMessage" )->fn_004d2573( m_154 );
+	return remaining;
+}
