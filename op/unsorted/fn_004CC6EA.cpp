@@ -11,6 +11,8 @@
 #include "unsorted/fn_004c229e_owner.h"
 #include "Tiger/tgStrMgr.h"
 #include "Tiger/tsay.h"
+#include "unsorted/tListBox_Base.h"	// fn_005381a3, c_00c68c24_Object
+#include <windows.h>
 
 extern tStrMgrCore g_0092e458;
 extern tSay g_00c693a0;
@@ -74,6 +76,63 @@ void fn_004cc845_Member::fn_004cc85e( int param_1, int param_2, char *text, int 
 			m_field4 = i;
 			if ( i == 0 )
 				this->~fn_004cc845_Member();
+		}
+	}
+}
+
+// Makes the member one entry, set up with the text when there is one.
+// FUNCTION: STARFLEETOP 0x004cc96a
+void fn_004cc845_Member::fn_004cc96a( int param_1, int param_2, tString *text )
+{
+	this->~fn_004cc845_Member();
+	m_field4 = 1;
+	m_field0 = (int)new t_004ce41b[ m_field4 ];
+	if ( m_field0 == 0 )
+	{
+		if ( !g_00c69414 )
+		{
+			const char *message = "Out of memory.\n";
+			( (fn_006c9980_Message)LogThreadEvent )( message );
+			g_00c693a0.mSay( message );
+		}
+	}
+	else if ( text )
+		( (fn_004c229e_owner *)m_field0 )->fn_004ce447( *text, param_1, param_2 );
+}
+
+// Draws the entry of the state, centred by height in the rectangle and clipped to the area.
+// FUNCTION: STARFLEETOP 0x004cca05
+void fn_004cc845_Member::fn_004cca05( tSurface *surface, const tRect *area, const tRect *rect, int state )
+{
+	if ( m_field0 && m_field4 )
+	{
+		tRect visible = *rect;
+		visible.mClip( area );
+		if ( !visible.mIsEmpty() )
+		{
+			RECT clip;
+			clip.left = visible.left;
+			clip.top = visible.top;
+			clip.right = visible.right;
+			clip.bottom = visible.bottom;
+			if ( state < 0 )
+				state = 0;
+			else if ( state >= m_field4 )
+				state = m_field4 - 1;
+			const t_004ce41b *entry = (t_004ce41b *)m_field0 + state;
+			unsigned short *text = (unsigned short *)entry->field_10;
+			int length = entry->field_14;
+			tBitmapFontEx *font = (tBitmapFontEx *)entry->field_00;
+			int color = entry->field_0c;
+			int dx = entry->field_04;
+			int dy = entry->field_08;
+			int style = entry->field_18;
+			int x = rect->left;
+			int height = font->vfunction5();
+			int y = rect->top + ( ( rect->mHeight() - height + 1 ) >> 1 );
+			int target = g_p00c68c24->fn_00673840();
+			fn_005381a3( target, font, rect->mWidth(), x + dx, y + dy, color, style, 4,
+				text, length, &clip, 0, 1 );
 		}
 	}
 }
