@@ -3,7 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: the message's inline destructor, which 0x0045a9c4 has expanded.
+#define CREATE_SHIP_INLINE_DTOR
+#include <string.h>
+
 #include "Tiger/tgthread.h"
+#include "Tiger/tgStrMgr.h"
 
 #include "Tiger/tstring.h"
 
@@ -11,6 +16,8 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00424d28_class.h"
 #include "unsorted/fn_00426e9b_Class.h"
 #include "unsorted/fn_0045a7c2_Object.h"
 #include "unsorted/fn_0045d459_Object.h"
@@ -27,6 +34,7 @@
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tMissionMap.h"
+#include "unsorted/tNetMsg_kCreateShipFromSpec.h"
 #include "unsorted/tNetMsg_kSelectMap.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0090b730.h"
@@ -243,6 +251,93 @@ void fn_004587a5_Object::fn_0045a8e2( int a1, int a2, short aIndex )
 	tPoint3 point;
 	point = ((tMissionMap *)gObject_0090b730.m_04)->fn_0060f295(aIndex, &found);
 	gObject_0092deb4->vfunction64(point);
+}
+
+extern fn_0040a621_List g_008949a0;
+extern tStrMgrCore g_008f5118;
+
+// Sends the message that creates one of the player's ships at the player's place on the map; the
+// ships after the first stand beside it.
+// FUNCTION: STARFLEETOP 0x0045a9c4
+void fn_004587a5_Object::fn_0045a9c4( const char *aClassName, int aID, int aTeam, int aIndex )
+{
+	static tObject_0040ce21 marker("We can Rebuild him");
+	if (aClassName)
+	{
+		tShipSpecs specs;
+		bool known = g_008949a0.fn_0040a621(aClassName, &specs);
+		if (known)
+		{
+			tNetMsg_kCreateShipFromSpec msg;
+			msg.field_0x4 = gObject_0092deb4->vfunction65();
+			msg.field_0x1c = 0;
+			msg.field_0x20 = aID;
+			msg.field_0x44 = aTeam;
+			tString name(*reinterpret_cast<fn_00424d28_class &>(g_008f5118).fn_00424d46(specs.m_14));
+			name.mEndStrAt(0x1f);
+			strncpy(msg.field_0x74, name.mCharStr(0), 0x20);
+			msg.field_0x4c = gObject_0090b730.fn_0060c982(msg.field_0x74);
+			switch (aIndex)
+			{
+				default:
+					msg.field_0x4 = msg.field_0x4 + tPoint3(aIndex * -15.0f,aIndex * 25.0f, 0.0f);
+					break;
+				case 1:
+					msg.field_0x4 = msg.field_0x4 + tPoint3(25.0f, 25.0f, 0.0f);
+					msg.field_0x40 = 1;
+					// The original has no break here: the second ship is moved twice.
+				case 2:
+					msg.field_0x4 = msg.field_0x4 + tPoint3(-25.0f, 25.0f, 0.0f);
+					msg.field_0x40 = 1;
+					break;
+				case 0:
+					msg.field_0x40 = 0;
+					break;
+			}
+			specs.fn_00408ff5(&msg.field_0x24, 2);
+			gNetControl.mQueueMsg(&msg, 0xd, -1, -1.0);
+		}
+	}
+}
+
+bool fn_0046a62d( char *name );
+
+// Handles a tNetMsg_kSelectMap: loads the map it names, creates the player's ships and starts the
+// battle.
+// FUNCTION: STARFLEETOP 0x0045ac69
+void fn_004587a5_Object::fn_0045ac69( const unsigned char *aBuffer )
+{
+	tNetMsg_kSelectMap msg;
+	msg.mStreamFrom(aBuffer);
+	// HYPOTHESIS: 0x0045a8e2 is declared with two ints; what it gets are the message's strings.
+	fn_0045a8e2((int)&msg.field_10, (int)&msg.field_38, msg.field_4);
+	fn_0045acf2();
+	fn_0045a580();
+	gNetControl.fn_00433f3e();
+	m00 = 0;
+	fn_0046a62d("tactical");
+}
+
+// Creates every ship the player has, giving an ID to each that has none.
+// FUNCTION: STARFLEETOP 0x0045acf2
+void fn_004587a5_Object::fn_0045acf2()
+{
+	if (gObject_0092deb4)
+	{
+		g_008e1060.mMarkIDasControledByPlayer(gObject_0092deb4->vfunction13(0));
+		int team = gObject_0092deb4->vfunction33();
+		int count = gObject_0092deb4->vfunction9();
+		for (int i = 0; i < count; i++)
+		{
+			int id = gObject_0092deb4->vfunction13(i);
+			if (!id)
+			{
+				id = g_008e1060.mGetNextPlayerID();
+				gObject_0092deb4->vfunction10(id, 0, 0);
+			}
+			fn_0045a9c4(gObject_0092deb4->vfunction19(i), id, team, i);
+		}
+	}
 }
 
 // MATCH-ONLY: exists only to make this unit emit tCoopThreadPart::Search_tCoopThreadPart

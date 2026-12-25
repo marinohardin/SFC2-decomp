@@ -105,7 +105,7 @@ public:
 	virtual void vfunction62();
 	virtual void vfunction63();
 	virtual void vfunction64(tPoint3 aPoint);	// HYPOTHESIS: 0x0045a8e2 passes a point of the map.
-	virtual void vfunction65();
+	virtual tPoint3 vfunction65();	// HYPOTHESIS: returns a point; 0x0045a9c4 places a ship there.
 	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
 	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
