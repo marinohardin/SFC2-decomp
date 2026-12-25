@@ -69,6 +69,8 @@ public:
 	// HYPOTHESIS: 0x00472e88 makes an object (stored through the first argument) and returns its index.
 	int fn_00472e88( char **param_1, int param_2 );
 	void fn_00472356();
+	// HYPOTHESIS: takes the number of a player's control; adds a computer player's team or removes it.
+	void fn_004725e5( int param_1 );
 	// 0x00472136 copies 10 bytes from +0xe0 of the record 0x00432cea returns to +0x14, then
 	// calls fn_00472356.
 	void fn_00472136();

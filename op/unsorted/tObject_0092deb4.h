@@ -44,7 +44,7 @@ public:
 	// HYPOTHESIS: takes an index below vfunction9's count.
 	virtual void vfunction15(int index);
 	virtual void vfunction16(int player, unsigned int index);	// HYPOTHESIS: 0x00472ba9 calls it for another player's ship, slot 15 for its own.
-	virtual void vfunction17();
+	virtual void vfunction17(int player);	// HYPOTHESIS: 0x004725e5 passes the player whose team it removes.
 	virtual void vfunction18();
 	virtual char *vfunction19(int index);
 	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.

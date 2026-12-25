@@ -15,6 +15,10 @@
 #include "unsorted/fn_004309ad_Object.h"
 #include "unsorted/fn_0045d3ad_Object.h"
 #include "unsorted/fn_0090bed8_type.h"
+#include "unsorted/fn_004321ef_owner.h"
+#include "unsorted/fn_004321f9_owner.h"
+#include "unsorted/fn_00571a58_owner.h"
+#include "unsorted/tObject_0040ce21.h"
 
 const char *fn_0060e0cf( short aIndex );
 C_0060e11e *fn_0060e11e();
@@ -24,12 +28,15 @@ extern long g_00848530[6];
 // HYPOTHESIS: control numbers, two for each of the six players.
 extern long g_008484a0[6];
 extern long g_008484e8[6];
+extern long g_008484b8[6];
+extern long g_00848560[6];
 // HYPOTHESIS: the global string manager; 0x00424d46 is called on it as a fn_00424d28_class.
 extern tStrMgrCore g_008f5118;
 
 void fn_004be461();
 long fn_004d338b( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
+void fn_004d348d( long arg1 );
 void fn_004d34c5( int id, bool enable );
 bool fn_004d31ed( const char *name, int arg, void *p, int width, int height );
 void fn_004d3331( const char *name );
@@ -37,6 +44,7 @@ void fn_004d3331( const char *name );
 extern char g_00848100[];
 char *__stdcall fn_00473194( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
 int __stdcall FUN_00473141( tState_Namespace_Multiplayer::tState_Multiplayer *param_1 );
+long __stdcall FUN_00473792( long param_1 );
 
 // HYPOTHESIS: slot 1 of a tValueI<tString> takes a string (0x00472deb passes a copy of one).
 class fn_00472deb_value
@@ -191,6 +199,93 @@ C_00472518::C_00472518()
 C_00472518::~C_00472518()
 {
 }
+
+namespace tState_Namespace_Multiplayer
+{
+
+// MATCH-ONLY: 0x00473792 ignores the object 0x004725e5 loads into ecx for it, as 0x00473194 does.
+typedef long ( tState_Multiplayer::*fn_004725e5_method )( long );
+inline fn_004725e5_method fn_004725e5_member( long ( __stdcall *function )( long ) )
+{
+    union
+    {
+        long ( __stdcall *function )( long );
+        fn_004725e5_method member;
+    } cast;
+    cast.function = function;
+    return cast.member;
+}
+
+// HYPOTHESIS: a player's control was used: 0 adds a computer player's team under the first name
+// that no team has, 1 removes the team the player's name belongs to.
+// FUNCTION: STARFLEETOP 0x004725e5
+void tState_Multiplayer::fn_004725e5( int param_1 )
+{
+    int index = param_1 - 0x1001a;
+    switch (fn_004d338b(param_1)) {
+    case 0:
+        {
+            tStringGroupTag tag("AIPlayers");
+            tString name;
+            for (int i = 0; i < 5; i++) {
+                name = tag.mGetString(i);
+                std::vector<C_004729a6 *>::iterator it = fn_0060cac6_teams(gObject_0090b730.m_08).begin();
+                for (;;) {
+                    if (it == fn_0060cac6_teams(gObject_0090b730.m_08).end())
+                        goto free_name;
+                    C_004729a6 *team = *it;
+                    if (team->m_00 == name)
+                        break;
+                    it++;
+                }
+            }
+free_name:
+            int number = gNetControl.fn_00433f5c(name.mCharStr(0));
+            int player = number - 1;
+            C_004729a6 *team = new C_004729a6;
+            team->m_00 = name;
+            team->m_28[0] = 0;
+            team->m_2c = FUN_0047378b(player);
+            team->m_34 = 0;
+            team->m_30 = (this->*fn_004725e5_member(FUN_00473792))(g_008484b8[player]);
+            // MATCH-ONLY: push_back is reached through the folded copy claimed at 0x00571a69.
+            ((fn_00571a58_owner *)&gObject_0090b730.m_08)->fn_00571a69((int)&team);
+            fn_004d348d(g_00848560[0]);
+            ((fn_004321ef_owner *)&gNetControl)->fn_004321ef(((fn_004321f9_owner *)&gNetControl)->fn_004321f9() + 1);
+        }
+        break;
+    case 1:
+        {
+            static tObject_0040ce21 marker("Robot");
+            std::vector<C_004729a6 *> &teams = fn_0060cac6_teams(gObject_0090b730.m_08);
+            std::vector<C_004729a6 *>::iterator it;
+            for (it = teams.begin(); it != teams.end(); it++) {
+                C_004729a6 *team = *it;
+                if (field_98[index] == team->m_00) {
+                    gNetControl.fn_00433fca(((int *)&field_14[0xc])[index]);
+                    delete team;
+                    // MATCH-ONLY: the folded copy of erase is claimed under this element type.
+                    ((std::vector<void *> *)&gObject_0090b730.m_08)->erase((void **)it);
+                    field_98[index] = tString("");
+                    fn_004d33a8(0x10037 + index, 0);
+                    gObject_0092deb4->vfunction17(((int *)&field_14[0xc])[index]);
+                    break;
+                }
+            }
+            *(int *)&field_1f78[0xc] = 0;
+            fn_004d33a8(0x1003d, 0);
+            for (int control = 0x10037; control <= 0x1003c; control++)
+                fn_004d33a8(control, 0);
+            for (unsigned int i = 0; i < 6; i++)
+                fn_00472deb(field_1fa4_entries[i].m00, i);
+            fn_0047339f();
+            ((fn_004321ef_owner *)&gNetControl)->fn_004321ef(((fn_004321f9_owner *)&gNetControl)->fn_004321f9() - 1);
+        }
+        break;
+    }
+}
+
+}	// namespace tState_Namespace_Multiplayer
 
 // FUNCTION: STARFLEETOP 0x004728e1
 C_004729a6::C_004729a6()

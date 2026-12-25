@@ -24,15 +24,15 @@ void fn_004321ef_owner::fn_004321ef(char a1)
 	m_11 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004321f9_owner
-{
-public:
-	char fn_004321f9();
+#include "unsorted/fn_004321f9_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0x11];
-	char	m_11;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004321f9
 char fn_004321f9_owner::fn_004321f9()
