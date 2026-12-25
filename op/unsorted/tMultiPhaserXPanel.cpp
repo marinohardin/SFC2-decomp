@@ -13,6 +13,7 @@ class tMultiPhaserXPanel : public tMultiplePanel
 public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 };
 
 // HYPOTHESIS: points at "A6_PHASERX", the panel's name.
@@ -42,6 +43,21 @@ void tMultiPhaserXPanel::vfunction8()
 			mode = 0;
 	}
 	fn_004d3564( "A6_PHASERX", "PhaserXRadio", mode );
+}
+
+// FUNCTION: STARFLEETOP 0x00494826
+tBaseWeapon *tMultiPhaserXPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	while ( pWeapon == 0 )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 0x32 )
+			pWeapon = 0;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x00494858

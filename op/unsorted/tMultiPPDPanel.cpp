@@ -15,6 +15,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 };
 
 // FUNCTION: STARFLEETOP 0x00493e01
@@ -47,6 +48,22 @@ void tMultiPPDPanel::vfunction8()
 			mode = 0;
 	}
 	fn_004d3564( "A6_PPD", "PPDRadio", mode );
+}
+
+// FUNCTION: STARFLEETOP 0x00493eb8
+tBaseWeapon *tMultiPPDPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon;
+	pWeapon = 0;
+	while ( pWeapon == 0 )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 0x17 )
+			pWeapon = 0;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x00493eea
