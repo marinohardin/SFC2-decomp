@@ -43,3 +43,11 @@ nAsyncClientPlayerListProcedures::tCharacterLoggedOn::tCharacterLoggedOn( tMetaC
 		(void (tCharacterLoggedOn::*)( const nDataStore::tBuffer* ))&tCharacterInfoProcedure::fn_00601ca9 ) );
 	fn_00719050();
 }
+
+// MATCH-ONLY: the body is empty on purpose: the destructor 0x00601b28 only sets the vtable and
+// calls tAsyncProcedure's destructor, which the compiler emits implicitly.
+// FUNCTION: STARFLEETOP 0x00601b0c
+// FUNCTION: STARFLEETOP 0x00601b28
+nAsyncClientPlayerListProcedures::tCharacterLoggedOn::~tCharacterLoggedOn()
+{
+}

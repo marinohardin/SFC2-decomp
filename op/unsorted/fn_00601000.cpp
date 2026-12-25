@@ -26,12 +26,10 @@ void fn_00601159()
 	atexit( fn_004bd431 );
 }
 
-// HYPOTHESIS: the original passes a temporary std::string to the base constructor; blocked on tMetaClientCreator.h (HEADER REQUEST).
 // FUNCTION: STARFLEETOP 0x00601165
 tMedalsPanelCreator::tMedalsPanelCreator()
+	: tMetaClientCreator( "MedalsPanel" )
 {
-	// HYPOTHESIS: the original builds this temporary and hands it to the base constructor.
-	std::string name( "MedalsPanel" );
 }
 
 // FUNCTION: STARFLEETOP 0x006011d2
