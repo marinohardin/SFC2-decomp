@@ -18,6 +18,10 @@ struct fn_0068ef40_Element
 	int	field_50;
 };
 
+struct fn_0068ef40_Allocator : public std::allocator<tString>
+{
+};
+
 // HYPOTHESIS: the layout is what the constructor (0x0068d680) sets and the destructor (0x0068ef40)
 // destroys. The class is by its use the parsed page that unsorted/tHtmlParser.h declares as
 // fn_0068d830_Item.
@@ -43,7 +47,9 @@ public:
 	unsigned int	field_a0;	// HYPOTHESIS: the constructor leaves it alone
 	fn_00690a60_Value	field_a4;
 	int	field_a8;
-	std::vector<tString>	field_ac;
+	// MATCH-ONLY: the allocator gives this speed-built vector's members a name of their own; the string
+	// vector's destructor at 0x00424ee1 is the game's, built for size.
+	std::vector<tString, fn_0068ef40_Allocator>	field_ac;
 };
 
 #endif	// tDrawHTML_h
