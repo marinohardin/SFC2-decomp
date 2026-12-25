@@ -23,8 +23,8 @@ pc = _load()
 
 def _progress(exact_pct=1.25, partial_pct=0.5, named_pct=7.5, exact=(), exact_fn_pct=25.5):
     st = {'exact': {'pct_bytes': exact_pct, 'pct_functions': exact_fn_pct}, 'functional': {'pct_bytes': 0.0},
-          'partial': {'pct_bytes': partial_pct}}
-    return {'scopes': {'game': {'status': st, 'named_real_symbol': {'pct_functions': named_pct}}},
+          'partial': {'pct_bytes': partial_pct, 'pct_functions': 2.0}}
+    return {'scopes': {'game': {'functions': 12345, 'bytes': 2_500_000, 'status': st, 'named_real_symbol': {'pct_functions': named_pct}}},
             'exact': list(exact), 'functional': []}
 
 
@@ -44,6 +44,27 @@ def test_badge_shows_label_and_value_and_fits_the_value():
     assert '>Exact</text>' in svg and '>12.34%</text>' in svg
     # "12.34%" is 4 digits at 7, '.' at 3.9 and '%' at 10 = 41.9, plus 12 padding -> 54.
     assert '<rect x="' in svg and 'width="54"' in svg
+
+
+def test_bars_show_functions_and_code_with_exact_then_partial():
+    svg = pc.bars_svg(_progress(exact_pct=50.0, partial_pct=10.0, exact_fn_pct=25.0))
+    # The bar is 580 wide from x=200. Functions: 25% = 145, then 2% = 11.6 from 345.
+    assert '<rect x="200.0" y="34" width="145.0" height="30" fill="#2ea043">' in svg
+    assert '<rect x="345.0" y="34" width="11.6" height="30" fill="#d29922">' in svg
+    # Code: 50% = 290, then 10% = 58 from 490.
+    assert '<rect x="200.0" y="108" width="290.0" height="30" fill="#2ea043">' in svg
+    assert '<rect x="490.0" y="108" width="58.0" height="30" fill="#d29922">' in svg
+    assert '>12,345 total<' in svg and '>2.50 MB total<' in svg
+    assert '>25.00%<' in svg and '>50.00%<' in svg
+    assert '>+2.00% partial<' in svg and '>+10.00% partial<' in svg
+
+
+def test_bars_without_partial_have_no_yellow_part():
+    old = _progress(exact_pct=50.0)
+    del old['scopes']['game']['status']['partial']
+    svg = pc.bars_svg(old)
+    # Only the legend's square is yellow.
+    assert svg.count('fill="#d29922"') == 1 and 'partial</text>' not in svg
 
 
 def test_squarify_fills_the_box_exactly_with_areas_in_proportion():
@@ -123,7 +144,7 @@ def test_running_twice_writes_the_same_files(tmp_path):
             str(tmp_path / 'functions.csv'), '--units', str(tmp_path / 'UNITS.tsv'),
             '--matched-set', str(tmp_path / 'matched.json'),
             '--funclets', str(tmp_path / 'funclets.tsv')]
-    names = ['badge-exact.svg', 'badge-functions.svg', 'badge-named.svg', 'badge-partial.svg', 'treemap.svg']
+    names = ['bars.svg', 'badge-exact.svg', 'badge-functions.svg', 'badge-named.svg', 'badge-partial.svg', 'treemap.svg']
     pc.main(args + ['--out', str(tmp_path / 'a')])
     pc.main(args + ['--out', str(tmp_path / 'b')])
     for n in names:

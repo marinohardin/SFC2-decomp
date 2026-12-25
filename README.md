@@ -17,12 +17,17 @@ place and never write to it.
 
 ![Exact](analysis/results/progress/op/badge-exact.svg) ![Functions](analysis/results/progress/op/badge-functions.svg) ![Partial](analysis/results/progress/op/badge-partial.svg) ![Named](analysis/results/progress/op/badge-named.svg)
 
+![Progress bars](analysis/results/progress/op/bars.svg)
+
 ![Progress treemap](analysis/results/progress/op/treemap.svg)
 
-Each rectangle is one translation unit of the original game, sized by its code. Bright green: every
-function in it is rebuilt byte-exact. Dark grey shading toward green: the share of its bytes
-matched so far. Library code (C runtime, STL and the like) is left out. The figures are the
-game-only ones in [PROGRESS.md](analysis/results/progress/op/PROGRESS.md):
+The bars show game functions and game code bytes: green is byte-exact, yellow is written but not
+yet exact, grey is not written yet.
+
+In the treemap, each rectangle is one translation unit of the original game, sized by its code.
+Bright green: every function in it is rebuilt byte-exact. Dark grey shading toward green: the
+share of its bytes matched so far. Library code (C runtime, STL and the like) is left out. The
+figures are the game-only ones in [PROGRESS.md](analysis/results/progress/op/PROGRESS.md):
 
 - **Exact:** game code rebuilt byte for byte with the original compiler, as a share of game code
   bytes.

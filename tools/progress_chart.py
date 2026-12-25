@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Progress badges and a treemap of the game's code, as SVG files for the README.
+"""Progress badges, bars and a treemap of the game's code, as SVG files for the README.
 
     python3 tools/progress_chart.py [--out DIR]
 
 Reads, all from the repository:
-  analysis/results/progress/op/progress.json   the figures scripts/progress.py wrote (the badges)
+  analysis/results/progress/op/progress.json   the figures scripts/progress.py wrote (the badges and
+                                            the bars)
   ghidra/exports/functions.csv              every function's address, size, kind and library flag
   op/UNITS.tsv                            the translation units and their address ranges
   analysis/results/matched_set.json         the best verified score of every attempted function
@@ -17,13 +18,14 @@ Writes into analysis/results/progress/op/ (or --out):
   badge-functions.svg   game functions rebuilt byte-exact, % of game functions
   badge-partial.svg     game code claimed and scored but not yet exact, % of game code bytes
   badge-named.svg       game functions named from a real symbol, % of game functions
+  bars.svg              two bars, game functions and game code bytes: exact, partial, not written
   treemap.svg           one rectangle per unit, area = its game code bytes (EH funclets counted
                         with their parent function, as in progress.py), grouped by top-level
                         directory; bright green when every function in it is exact, otherwise dark
                         grey shading toward green by the share of its bytes matched (exact bytes,
                         plus partial scores from the matched set weighted by size)
 
-The badges repeat progress.json, so they are only as current as it is: run
+The badges and the bars repeat progress.json, so they are only as current as it is: run
 `python3 scripts/progress.py --markdown --matched-set analysis/results/matched_set.json` first,
 then this, when a batch closes. The output has no timestamp, so running it twice on the same
 inputs changes nothing. Standard library only.
@@ -45,6 +47,9 @@ GROUP_GAP = 2           # pixels between top-level directory groups
 COLOR_EMPTY = (0x33, 0x36, 0x33)
 COLOR_PARTIAL = (0x3d, 0x8f, 0x3d)
 COLOR_DONE = (0x00, 0xd0, 0x00)
+BARS_WIDTH, BARS_HEIGHT = 1000, 236
+BAR_X, BAR_WIDTH, BAR_HEIGHT = 200, 580, 30
+BAR_EXACT, BAR_PARTIAL, BAR_NONE = '#2ea043', '#d29922', '#484f58'
 BADGE_LABEL = '#555'
 BADGE_VALUE = '#347abe'
 
@@ -265,6 +270,52 @@ def badge_svg(label, value):
             f'<text x="{lw + vw / 2:.1f}" y="14">{html.escape(value)}</text></g></svg>\n')
 
 
+def bars_svg(progress):
+    """Two bars for the game-only scope, functions and code bytes: the exact share in green, the
+    partial share (written and scored, not exact) after it in yellow, the rest in grey."""
+    g = progress['scopes']['game']
+    exact, partial = g['status']['exact'], g['status'].get('partial', {})
+    rows = [('Functions', f'{g["functions"]:,} total', 34, 'pct_functions'),
+            ('Code', f'{g["bytes"] / 1e6:.2f} MB total', 108, 'pct_bytes')]
+    said = '; '.join(f'{name}: {exact[key]:.2f}% byte-exact, {partial.get(key, 0.0):.2f}% partial'
+                     for name, _, _, key in rows)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{BARS_WIDTH}" height="{BARS_HEIGHT}" '
+           f'viewBox="0 0 {BARS_WIDTH} {BARS_HEIGHT}" role="img" aria-label="{said}" '
+           f'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">',
+           f'<title>{said}</title>',
+           f'<rect width="{BARS_WIDTH}" height="{BARS_HEIGHT}" rx="12" fill="#0d1117"/>']
+    for name, total, y, key in rows:
+        done, part = exact[key], partial.get(key, 0.0)
+        out.append(f'<text x="28" y="{y + 16}" font-size="20" font-weight="600" fill="#f0f6fc">'
+                   f'{name}</text>')
+        out.append(f'<text x="28" y="{y + 37}" font-size="13" fill="#8b949e">{total}</text>')
+        out.append(f'<clipPath id="{key}"><rect x="{BAR_X}" y="{y}" width="{BAR_WIDTH}" '
+                   f'height="{BAR_HEIGHT}" rx="6"/></clipPath><g clip-path="url(#{key})">')
+        out.append(f'<rect x="{BAR_X}" y="{y}" width="{BAR_WIDTH}" height="{BAR_HEIGHT}" '
+                   f'fill="{BAR_NONE}"/>')
+        x = float(BAR_X)
+        for pct, fill, what in ((done, BAR_EXACT, 'byte-exact'), (part, BAR_PARTIAL, 'partial')):
+            if pct:
+                w = BAR_WIDTH * pct / 100
+                out.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{BAR_HEIGHT}" '
+                           f'fill="{fill}"><title>{name}: {pct:.2f}% {what}</title></rect>')
+                x += w
+        out.append('</g>')
+        out.append(f'<text x="798" y="{y + 16}" font-size="14" fill="#8b949e"><tspan font-size="20" '
+                   f'font-weight="700" fill="#3fb950">{done:.2f}%</tspan> byte-exact</text>')
+        if part:
+            out.append(f'<text x="798" y="{y + 37}" font-size="13" fill="#e3b341">'
+                       f'+{part:.2f}% partial</text>')
+    for x, fill, what in ((28, BAR_EXACT, 'Byte-exact'), (150, BAR_PARTIAL, 'Partial'),
+                          (248, BAR_NONE, 'Not written yet')):
+        out.append(f'<rect x="{x}" y="196" width="14" height="14" rx="3" fill="{fill}"/>'
+                   f'<text x="{x + 22}" y="208" font-size="14" fill="#c9d1d9">{what}</text>')
+    out.append('<text x="972" y="208" font-size="12" text-anchor="end" fill="#8b949e">'
+               'game code only, library code left out</text>')
+    out.append('</svg>')
+    return '\n'.join(out) + '\n'
+
+
 def warnings(progress, matched, treemap_bytes):
     """Where the treemap and the badges may disagree: the matched set holds exact functions
     progress.json does not (run scripts/progress.py first), or the units cover less game code
@@ -318,6 +369,7 @@ def main(argv=None):
     for name, label, v in (('exact', 'Exact', exact), ('functions', 'Functions', functions),
                            ('partial', 'Partial', partial), ('named', 'Named', named)):
         write(os.path.join(a.out, f'badge-{name}.svg'), badge_svg(label, f'{v:.2f}%'))
+    write(os.path.join(a.out, 'bars.svg'), bars_svg(progress))
     units = read_units(a.functions, a.units, progress, matched, read_funclet_parents(a.funclets))
     write(os.path.join(a.out, 'treemap.svg'), treemap_svg(units))
     done = sum(1 for u in units if u[4])
