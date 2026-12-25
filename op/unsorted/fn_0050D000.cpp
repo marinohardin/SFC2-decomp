@@ -136,8 +136,106 @@ void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 )
 	}
 }
 
-// HYPOTHESIS: a class with a list at +0x08 of elements that start with a name; no caller shows
-// which class it is.
+// FUNCTION: STARFLEETOP 0x0050d539
+char fn_0050cb59_object::fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 )
+{
+	ParseTabData table;
+	char result = 0;
+
+	field_3c4 = param_1;
+	field_60.mInit( param_2 );
+	field_2b4 = tBasicFile::mNewBasicFile();
+	if ( field_2b4 && tBasicFile::mInit( 1 ) )
+	{
+		result = field_2b4->mOpenForRead( param_2 );
+		if ( result )
+		{
+			table.field_0012 = 1;
+			result = table.vfunction1( param_3 );
+			if ( result )
+			{
+				result = fn_0050ccaa( &table );
+				if ( result )
+					result = fn_0050d40c( &table );
+			}
+		}
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d5ec
+void fn_0050cb59_object::fn_0050d5ec( unsigned short param_1, char *param_2 )
+{
+	field_2 = 1;
+	*param_2 = 0;
+	if ( field_3c4->vfunction6() )
+	{
+		if ( field_c )
+		{
+			if ( field_c->field_38 == param_1 )
+				return;
+		}
+		else if ( param_1 == field_0 )
+			return;
+	}
+
+	fn_0050cc11_type *object = 0;
+	for ( std::list<int>::iterator it = field_3b8.begin(); it != field_3b8.end(); ++it )
+	{
+		if ( ( (fn_0050cc11_type*)*it )->field_38 == param_1 )
+		{
+			object = (fn_0050cc11_type*)*it;
+			break;
+		}
+	}
+	if ( object )
+	{
+		field_4 = 0;
+		if ( !field_3c4->vfunction6() )
+		{
+			field_8 = object;
+			field_0 = param_1;
+			field_10[0].field_4 = object;
+			field_10[0].field_8 = 0;
+			field_10[0].field_c = 0;
+			field_10[0].field_10 = 1;
+			field_10[0].field_14 = 0;
+			field_10[0].field_18 = 0;
+			field_10[0].field_1c = 0;
+			field_10[0].field_24 = 0;
+			field_10[0].field_25 = 0;
+			object->field_34 = object->field_30 = object->field_24.begin();
+			const char *name = fn_0050dbd4( 0 );
+			if ( name )
+				fn_0050d9b9( name, 0 );
+			*param_2 = 1;
+		}
+		else
+		{
+			field_10[0].field_24 = 0;
+			field_10[0].field_25 = 0;
+			if ( !field_8 )
+			{
+				field_8 = object;
+				object->field_34 = object->field_30 = object->field_24.begin();
+				field_0 = param_1;
+			}
+			// MATCH-ONLY: the name comes back in param_2's own stack slot, as in the original; a
+			// local of its own is given param_1's slot.
+			const char *&next = (const char *&)param_2;
+			fn_0050cc11_type *link = field_8->fn_0050d709( param_1, field_2b8, &next, 1 );
+			if ( link )
+			{
+				field_c = object;
+				field_10[0].field_c = next;
+				field_10[0].field_8 = link;
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: a class with a list at +0x08 of elements that start with a name: fn_0050cc11_entry,
+// whose list 0x0050d709 searches with it.
 class fn_0050d7a1_type
 {
 public:
@@ -147,6 +245,42 @@ protected:
 	char							pad_0[0x8];
 	std::list<fn_0050de56_element>	field_8;
 };
+
+// FUNCTION: STARFLEETOP 0x0050d709
+fn_0050cc11_type *fn_0050cc11_type::fn_0050d709( unsigned short param_1, const char *param_2, const char **param_3, char param_4 )
+{
+	std::list<fn_0050cc11_entry*>::iterator it;
+
+	for ( it = field_18.begin(); it != field_18.end(); ++it )
+	{
+		if ( (*it)->field_2 == param_1 )
+		{
+			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->fn_0050d7a1( param_2 );
+			if ( element )
+			{
+				*param_3 = (const char *)&element->field_0[4];
+				return (fn_0050cc11_type*)element->field_0[8];
+			}
+		}
+	}
+	if ( param_4 )
+	{
+		for ( it = field_18.begin(); it != field_18.end(); ++it )
+		{
+			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->fn_0050d7a1( param_2 );
+			if ( element )
+			{
+				fn_0050cc11_type *next = (*it)->field_18;
+				if ( next->fn_0050d709( param_1, (const char *)&element->field_0[4], param_3, 0 ) )
+				{
+					*param_3 = (const char *)&element->field_0[4];
+					return (fn_0050cc11_type*)element->field_0[8];
+				}
+			}
+		}
+	}
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0050d7a1
 fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
