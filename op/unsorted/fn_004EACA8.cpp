@@ -102,3 +102,32 @@ int tPPD::fn_004eaca8(int aIndex)
 	}
 	return damage;
 }
+
+#include "unsorted/fn_0090bed8_type.h"
+
+extern double g_0090bef0;	// HYPOTHESIS: the game's clock, in seconds
+
+// HYPOTHESIS: queues one more pulse: the states of the four pulses move down one and the last is
+// filled in, with its time from the argument (the range) and a random number of 50 ms steps.
+// FUNCTION: STARFLEETOP 0x004eafa6
+void tPPD::fn_004eafa6(float param_1)
+{
+	int i;
+	for (i = 0; i < 3; i++)
+	{
+		field_471[i] = field_471[i + 1];
+		field_478[i] = field_478[i + 1];
+		flags.field_498[i] = flags.field_498[i + 1];
+		values.field_49c[i] = values.field_49c[i + 1];
+		targets.field_4ac[i] = targets.field_4ac[i + 1];
+	}
+	field_471[3] = (int)(field_3c * -0.5f);
+	fn_0090be9c_type *source = g_0090be9c;
+	unsigned int frame = (int)(source->vfunction7() * g_00799f68 / source->field_20);
+	// HYPOTHESIS: the first member of the object at 0x0090bed8 is the game speed, a float.
+	double delay = (param_1 * 5.1f + (frame + 1) * 50) * 0.001 / *(float *)&g_0090bed8;
+	double now = g_0090bef0;
+	field_478[3] = now + delay;
+	values.field_49c[3] = ((fn_004e20f4_field2c_type *)field_2c)->vfunction110(0);
+	targets.field_4ac[i] = fTarget;
+}
