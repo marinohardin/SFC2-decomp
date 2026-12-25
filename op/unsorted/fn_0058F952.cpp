@@ -14,17 +14,17 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x04 guards the access below.
-class fn_0058fb4d_owner
-{
-public:
-	float fn_0058fb4d();
+#include "unsorted/fn_0058fb4d_owner.h"
+// The class is in unsorted/fn_0058fb4d_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x4];
-	tOptex	m_4;
-	char	pad18[0x8];
-	float	m_20;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058f952
 void fn_005c427c_Owner::fn_0058f952()
