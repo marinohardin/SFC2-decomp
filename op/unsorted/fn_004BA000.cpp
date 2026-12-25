@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string.h>
+#include "unsorted/tApp3dBase.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_00918888.h"
@@ -81,6 +82,22 @@ static __forceinline float InlineViewRadius(tEntity *entity, float radius)
 }
 
 void fn_004ba2a5(fn_004afa40_Array *list, const tPoint3 *point, float range);
+bool fn_004ba502(const tPoint3 *point1, float range1, const tPoint3 *point2, float range2);
+
+// The 0x40-byte light tView3D::mSetLightDescription takes and tEntity::vfunction22 fills. No
+// member is named in the exe, so the fields carry their offsets.
+// HYPOTHESIS: the types, from the copy in 0x006a9ab0 and the uses in 0x004ba357.
+class tGLLightDesc
+{
+public:
+	int field_00;		// the type: 0 has a direction and no position
+	tPoint3 field_04;	// the direction
+	tPoint3 field_10;	// the position
+	tPoint3 field_1c;	// the colour
+	float field_28;		// the range
+	int field_2c[5];
+};
+typedef char tGLLightDesc_size_is_0x40[sizeof(tGLLightDesc) == 0x40 ? 1 : -1];
 
 namespace tState_Namespace_Tactical
 {
@@ -183,4 +200,72 @@ void fn_004ba2a5(fn_004afa40_Array *list, const tPoint3 *point, float range)
 			}
 		}
 	}
+}
+
+namespace tState_Namespace_Tactical
+{
+
+// Sets the view's lights for an object at a point: light 0 shines from the first entity of kind
+// 0x16, the lights from 2 up are the ones the entities give off that reach the object, and the
+// first light left over is switched off.
+// FUNCTION: STARFLEETOP 0x004ba357
+void tState_Tactical::fn_004ba357(tView3D *view, tPoint3 point, float radius)
+{
+	if (view->mGetMaxNumLights() < 1)
+		return;
+
+	tGLLightDesc light;
+	tEntity *entity;
+	for (entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev)
+	{
+		if (entity->vfunction18() == 0x16)
+		{
+			// HYPOTHESIS: a second test of the pointer; the original makes it here.
+			if (entity)
+			{
+				light.field_00 = 0;
+				light.field_1c.mSet(1.0f, 1.0f, 1.0f);
+				light.field_04 = point - (entity->fCurrPos + tPoint3(0.0f, 0.0f, -2.5f));
+				light.field_04.mNormalize();
+				light.field_28 = (view->mGetCaps() & 0x20) ? 1.5f : 4.0f;
+				view->mSetLightDescription(0, light);
+				view->mEnableLight(0, true);
+			}
+			break;
+		}
+	}
+
+	unsigned long index = 2;
+	for (entity = g_008e1060.fn_0055f269(); entity && index < view->mGetMaxNumLights(); entity = entity->fPrev)
+	{
+		for (unsigned i = 0; i < entity->vfunction21() && index < view->mGetMaxNumLights(); i++)
+		{
+			entity->vfunction22(i, &light);
+			if (light.field_00 == 0 || fn_004ba502(&light.field_10, light.field_28, &point, radius))
+			{
+				view->mSetLightDescription(index, light);
+				view->mEnableLight(index++, true);
+			}
+		}
+	}
+	if (index < view->mGetMaxNumLights())
+		view->mEnableLight(index, false);
+}
+
+}	// namespace tState_Namespace_Tactical
+
+// Whether the boxes around two points, each reaching its range along every axis, overlap.
+// FUNCTION: STARFLEETOP 0x004ba502
+bool fn_004ba502(const tPoint3 *point1, float range1, const tPoint3 *point2, float range2)
+{
+	if (point1->x + range1 < point2->x - range2 || point2->x + range2 < point1->x - range1
+		|| point1->x - range2 > point2->x + range2 || point2->x - range2 > point1->x + range1)
+		return false;
+	if (point1->y + range1 < point2->y - range2 || point2->y + range2 < point1->y - range1
+		|| point1->y - range2 > point2->y + range2 || point2->y - range2 > point1->y + range1)
+		return false;
+	if (point1->z + range1 < point2->z - range2 || point2->z + range2 < point1->z - range1
+		|| point1->z - range2 > point2->z + range2 || point2->z - range2 > point1->z + range1)
+		return false;
+	return true;
 }

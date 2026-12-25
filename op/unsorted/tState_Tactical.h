@@ -209,6 +209,8 @@ public:
 	void fn_004bc712(long *event);
 	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
+	// HYPOTHESIS: a member; it does not read this.
+	void fn_004ba357(tView3D *view, tPoint3 point, float radius);
 	void fn_004ba5ea(int *param_1);
 	void fn_004ba7c7(int *param_1);
 	void fn_004ba9eb(int *param_1);
