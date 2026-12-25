@@ -188,3 +188,15 @@ void tThread::fn_006ff710()
 	}
 	fShutdownCompleteEvent.Signal();
 }
+
+// The thread's own tThread, at offset 4 of the thread-local block. A placeholder name: the
+// variable's address is not in the symbol table.
+__declspec(thread) tThread* g_tls_0004;
+
+// FUNCTION: STARFLEETOP 0x006ffa70
+unsigned int __stdcall tThread::ThreadProc( void* param )
+{
+	g_tls_0004 = (tThread*)param;
+	g_tls_0004->fn_006ff710();
+	return 0;
+}

@@ -1,6 +1,44 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tDynamicAllocator.cpp
 // Functions: 0x006fcba0 to 0x006fcc10, 2 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include "Common/DynamicAllocator.h"
+
+// FUNCTION: STARFLEETOP 0x006fcba0
+iAllocatorID tDynamicAllocator::mGetAllocatorID( const type_info& type )
+{
+	LockDownAllocator();
+
+	if( fAllocatorList )
+	{
+		for( int32u i = 0; i < fAllocatorList->size(); i++ )
+		{
+			if( fAllocatorList->at( i ) == type )
+			{
+				return i;
+			}
+		}
+	}
+
+	return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x006fcc10
+iAllocatorID tDynamicAllocator::mGetAllocatorID( const char* raw_name )
+{
+	LockDownAllocator();
+
+	if( fAllocatorList )
+	{
+		for( int32u i = 0; i < fAllocatorList->size(); i++ )
+		{
+			if( fAllocatorList->at( i ) == raw_name )
+			{
+				return i;
+			}
+		}
+	}
+
+	return -1;
+}
