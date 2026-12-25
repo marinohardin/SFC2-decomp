@@ -42,7 +42,7 @@ public:
 	virtual void vfunction43( tPoint pt );	// 0x00686640
 	virtual void vfunction44( tPoint pt );	// 0x006866f0
 	virtual void vfunction45( tPoint pt );	// 0x00686720
-	virtual void vfunction46();
+	virtual void vfunction46( tPoint pt );
 	virtual void vfunction47();	// 0x00686750
 
 	// HYPOTHESIS: slot 0 of the second vftable (0x007a3e14): a thunk that takes this + 0x110, one

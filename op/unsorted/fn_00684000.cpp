@@ -7,7 +7,7 @@
 #include "Tiger/tstring.h"
 
 #include "unsorted/fn_00684500_Tree.h"
-
+#define TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x00684a70 expands its base's constructor
 
 
 
@@ -90,6 +90,16 @@ tStream& tControlAsset::vfunction6( tStream& s )
 	tAsset::vfunction6( s );
 	field_60.fn_0067f6e0( s );
 	return s;
+}
+
+#include "unsorted/tControl.h"
+
+// FUNCTION: STARFLEETOP 0x00684a70
+tControl::tControl()
+{
+	field_e0 &= ~7;
+	field_40 |= 8;
+	field_70 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00684bb0
