@@ -3,11 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_005572ff_Pair.h"
 #include <new>
 
 #include "unsorted/fn_00557011_Iterator.h"
+#include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
 
 
 
@@ -42,6 +44,22 @@ void fn_00557011_Iterator::fn_00557011()
 		if (ptr->right != node)
 			ptr = node;
 	}
+}
+
+// HYPOTHESIS: the stream output of the map from tID to tAuctionItem: the count, then each pair.
+// FUNCTION: STARFLEETOP 0x00557049
+nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value )
+{
+	int32u count = value.field_10;
+	output.Write( (const byte*)&count, sizeof( count ) );
+	fn_00557011_Node* head = (fn_00557011_Node*)value.field_04;
+	fn_00557011_Iterator i;
+	for( i.ptr = head->left; i.ptr != (fn_00557011_Node*)value.field_04; i.fn_00557011() )
+	{
+		const tAuctionItem* second = &( (const fn_005572ff_Pair*)( (char*)i.ptr + 0x10 ) )->second;
+		output << ( (const fn_005572ff_Pair*)( (char*)i.ptr + 0x10 ) )->first << *second;
+	}
+	return output;
 }
 
 // HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers

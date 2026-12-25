@@ -52,7 +52,7 @@ void fn_005567fc_use( fn_005567fc_Response* response )
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DateAndTime.h"
 
-void fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value );
+nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value );
 void fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& value );
 
 // FUNCTION: STARFLEETOP 0x00556831
