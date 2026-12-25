@@ -3,7 +3,7 @@
 #include "unsorted/tShip.h"
 
 #include "unsorted/fn_0055809f_Record.h"
-
+#define FN_00558621_PAIR_OUT_OF_LINE_DESTRUCTOR 1
 
 
 
