@@ -155,7 +155,7 @@ public:
 	// 0x00472136 ten bytes at +0xe0.
 	char *fn_00432cea();
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
-	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
+	bool fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	bool fn_0043289d();	// sets al on return
 	bool fn_00432a9e( int n );	// HYPOTHESIS: argument and return types, from 0x00432cce's push and store
 	// HYPOTHESIS: sets the player's field_6C, then the byte at 0x008f5b89 under the lock.
@@ -202,7 +202,7 @@ public:
 	unsigned char fn_004343b4( const char *a, const char *b, int c );
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
 	int fn_00432cce( bool *ready, int n );
-	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference
+	bool fn_0043290e( const tString &s );	// sets al on return
 	// HYPOTHESIS: each sets its own flag and then field_8D04; names are unknown.
 	float fn_004343a3();	// HYPOTHESIS: returns field_C when field_8 is set, else zero
 	void fn_0043454b( const tString &s );	// HYPOTHESIS: sets field_8D08 and then field_8D04

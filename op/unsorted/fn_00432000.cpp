@@ -151,7 +151,8 @@ void tNetControl::fn_004321fd( int n )
 
 extern char g_008f5b88;
 extern int g_008fe934;
-extern float g_0090bf0c;	// HYPOTHESIS: a time scale; its owner is not known
+#include "unsorted/fn_0045d3ad_Object.h"
+#include "unsorted/fn_0090bed8_type.h"
 
 // HYPOTHESIS: the owner is tNetControl itself: the function reads that class's fields through ecx.
 // It is not in tNetControl.h because three units declare 0x00432316 as a free function, and the
@@ -162,8 +163,6 @@ public:
 	unsigned long fn_00432316();
 };
 
-// HYPOTHESIS: not exact: the original stores the elapsed time for the fild after it stores
-// field_8CEC, here the two stores are the other way round.
 // FUNCTION: STARFLEETOP 0x00432316
 unsigned long fn_00432316_owner::fn_00432316()
 {
@@ -196,9 +195,8 @@ unsigned long fn_00432316_owner::fn_00432316()
 			now = field_8CD4 - field_8CDC + field_8CD8;
 		}
 		field_8CE0 = now;
-		float scale = g_0090bf0c;
-		field_8CEC = scale;
-		field_8CE8 += (int)( ( now - field_8CE4 ) * scale );
+		field_8CEC = fn_0045d3ad_Object_m34( (fn_0045d3ad_Object *)&g_0090bed8 );
+		field_8CE8 += (unsigned long)( ( now - field_8CE4 ) * field_8CEC );
 		field_8CE4 = now;
 		return field_8CE8;
 	}
@@ -597,6 +595,32 @@ bool tNetControl::fn_004326aa( const tString & s, const tString * t )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x004327a7
+bool tNetControl::fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d )
+{
+	tString s( "baud=" );
+	bool r = false;
+	s += a;
+	s += " parity=";
+	s += c;
+	s += " data=";
+	s += b;
+	s += " stop=";
+	s += d;
+	int status;
+	{
+		fn_0060f640_str x( s.mCharStr( 0 ) );
+		fn_0060f640_str y( name );
+		status = ( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &y, &x, 0 );
+	}
+	if ( status == 0 )
+	{
+		g_008f5b80 |= 4;
+		r = true;
+	}
+	return r;
+}
+
 // FUNCTION: STARFLEETOP 0x0043289d
 bool tNetControl::fn_0043289d()
 {
@@ -605,6 +629,23 @@ bool tNetControl::fn_0043289d()
 		fn_0060f640_str b( 0 );
 		( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
 	}
+	g_008f5b80 |= 4;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0043290e
+bool tNetControl::fn_0043290e( const tString &s )
+{
+	if ( !fn_0043268d() )
+		return false;
+	int r;
+	{
+		fn_0060f640_str a( ( (tString &)s ).mCharStr( 0 ) );
+		fn_0060f640_str b( "DIRECTIP" );
+		r = ( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
+	}
+	if ( r != 0 )
+		return false;
 	g_008f5b80 |= 4;
 	return true;
 }

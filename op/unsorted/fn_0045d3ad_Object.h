@@ -31,4 +31,12 @@ public:
 	long m3c;
 };
 
+// MATCH-ONLY: reads the member at +0x34 for 0x004baf7a and 0x00432316. Read without an inline
+// function, the load comes after the compare in the first, and the float is copied through an
+// integer register in the second.
+inline float fn_0045d3ad_Object_m34(fn_0045d3ad_Object *object)
+{
+	return object->m34;
+}
+
 #endif // fn_0045d3ad_Object_h
