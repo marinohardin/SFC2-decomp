@@ -82,8 +82,10 @@ int fn_0045849e_Object::fn_004584d9(const char* a1, const char* a2, const char* 
     return 0;
 }
 
+// HYPOTHESIS: the original returns an int (exact when declared so); it is bool here because
+// fn_00434439 keeps the result in a bool without a test and is exact only with this declaration.
 // FUNCTION: STARFLEETOP 0x00458562
-int fn_0045849e_Object::fn_00458562(const char* aName)
+bool fn_0045849e_Object::fn_00458562(const char* aName)
 {
     g_00917e74 = 1;
     ((fn_0045d3ad_Object*)&g_0090bed8)->fn_0045d3fd(1.0f);

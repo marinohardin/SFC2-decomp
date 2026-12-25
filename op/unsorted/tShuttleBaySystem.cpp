@@ -322,6 +322,8 @@ int tShuttleBaySystem::vfunction17()
 // HYPOTHESIS: a float constant at 0x00797058, a fraction the counts are scaled by.
 extern float g_00797058;
 
+// HYPOTHESIS: the code agrees, but the original compares the list's size in memory and places the
+// two blocks for a missing ship and a missing slot 86 result after the call of fn_0044fb1f.
 // FUNCTION: STARFLEETOP 0x0044ea7e
 void tShuttleBaySystem::fn_0044ea7e()
 {
@@ -331,59 +333,59 @@ void tShuttleBaySystem::fn_0044ea7e()
         if (((tEntityMgr*)&gObject_008e1060)->fn_0042496f(*it))
             it = field_80.erase(it);
     }
-    if (field_80.size() <= 0)
+    if (field_80.size() > 0)
+        return;
+    vfunction33_result* owner = field_2c->vfunction108();
+    int ownerID = owner->field_1c;
+    int i;
+    for (i = 0; i < 4; i++)
     {
-        vfunction33_result* owner = field_2c->vfunction108();
-        int ownerID = owner->field_1c;
-        int i;
-        for (i = 0; i < 4; i++)
+        if (field_3a8[i] != -1)
         {
-            if (field_3a8[i] != -1)
+            fn_004e2b02_ship_type* ship =
+                (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_3a8[i]);
+            if (ship)
             {
-                fn_004e2b02_ship_type* ship =
-                    (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_3a8[i]);
-                if (ship)
-                {
-                    fn_00439afa_Object* info = new fn_00439afa_Object(ship);
-                    fn_004e2b02_ad4_slot86_result* bay = ship->field_ad4->vfunction87();
-                    field_138[i] = bay ? bay->vfunction10() : 0;
-                    if (info && (ship->vfunction24() < g_00797058
-                            || ship->field_ad4->vfunction87()->vfunction10() < info->field_10 * g_00797058)
-                        && !owner->field_5d)
-                    {
-                        fn_0044fb1f(i, 4);
-                        continue;
-                    }
-                }
-                else
-                {
-                    field_3a8[i] = -1;
+                fn_00439afa_Object* info = new fn_00439afa_Object(ship);
+                fn_004e2b02_ad4_slot86_result* bay = ship->field_ad4->vfunction87();
+                if (bay == 0)
                     field_138[i] = 0;
-                    continue;
+                else
+                    field_138[i] = bay->vfunction10();
+                if (info && (ship->vfunction24() < g_00797058
+                        || ship->field_ad4->vfunction87()->vfunction10() < info->field_10 * g_00797058)
+                    && !owner->field_5d)
+                {
+                    fn_0044fb1f(i, 4);
                 }
-                if (ship->field_ad4->vfunction165() != ownerID)
+                else if (ship->field_ad4->vfunction165() != ownerID)
                 {
                     ship->field_ad4->vfunction166(ownerID);
                     vfunction120(i, field_4cc);
                 }
             }
-        }
-        for (i = 0; i < 32; i++)
-        {
-            if (field_1c8[i] > 0)
+            else
             {
-                fn_004e2b02_ship_type* ship =
-                    (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_1c8[i]);
-                if (!ship)
-                {
-                    field_1c8[i] = -1;
-                    field_248[i] = 0;
-                }
-                else if (ship->field_ad4->vfunction165() != ownerID)
-                {
-                    ship->field_ad4->vfunction166(ownerID);
-                    vfunction121(i, field_4cc);
-                }
+                field_3a8[i] = -1;
+                field_138[i] = 0;
+            }
+        }
+    }
+    for (i = 0; i < 32; i++)
+    {
+        if (field_1c8[i] > 0)
+        {
+            fn_004e2b02_ship_type* ship =
+                (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_1c8[i]);
+            if (!ship)
+            {
+                field_1c8[i] = -1;
+                field_248[i] = 0;
+            }
+            else if (ship->field_ad4->vfunction165() != ownerID)
+            {
+                ship->field_ad4->vfunction166(ownerID);
+                vfunction121(i, field_4cc);
             }
         }
     }
