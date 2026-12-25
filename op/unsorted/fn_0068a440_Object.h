@@ -5,6 +5,15 @@
 
 class tStream;
 
+// HYPOTHESIS: three words that 0x00686220 copies as one member; the constructor sets the first to
+// 0x80000000 and clears the others.
+struct fn_0068a440_Object_Field2C
+{
+	int field_0;
+	int field_4;
+	int field_8;
+};
+
 // HYPOTHESIS: the class 0x0068a440 builds, 0x3c bytes: a tString first, then words the
 // constructor clears or sets. Neither the exe nor the SDK names it.
 class fn_0068a440_Object
@@ -15,8 +24,13 @@ public:
 	tStream& fn_0068a4e0( tStream& s );
 	tStream& fn_0068a600( tStream& s );
 
+	// HYPOTHESIS: the argument's type; 0x00686220 calls it twice on its copy, with a global each time.
+	void fn_0068a3d0( int a );
+
 	tString field_0;
-	unsigned char field_28[ 0x3c - 0x28 ];
+	int field_28;
+	fn_0068a440_Object_Field2C field_2c;
+	short field_38;
 };
 
 #endif	// fn_0068a440_Object_h
