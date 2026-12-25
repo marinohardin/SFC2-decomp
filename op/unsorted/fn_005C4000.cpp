@@ -531,18 +531,18 @@ int fn_005c4607_Holder::FUN_005c4607()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float read under the lock sits at
-// offset 0x350.
-class fn_005c4627_Holder
-{
-public:
-	float FUN_005c4627();
+#include "unsorted/fn_005c4627_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x350 - 4 - sizeof(tOptex)];
-	float	m350;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4627
 float fn_005c4627_Holder::FUN_005c4627()
@@ -553,18 +553,18 @@ float fn_005c4627_Holder::FUN_005c4627()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float read under the lock sits at
-// offset 0x354.
-class fn_005c4650_Holder
-{
-public:
-	float FUN_005c4650();
+#include "unsorted/fn_005c4650_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x354 - 4 - sizeof(tOptex)];
-	float	m354;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4650
 float fn_005c4650_Holder::FUN_005c4650()
@@ -575,18 +575,18 @@ float fn_005c4650_Holder::FUN_005c4650()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float read under the lock sits at
-// offset 0x358.
-class fn_005c4679_Holder
-{
-public:
-	float FUN_005c4679();
+#include "unsorted/fn_005c4679_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x358 - 4 - sizeof(tOptex)];
-	float	m358;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4679
 float fn_005c4679_Holder::FUN_005c4679()
@@ -597,18 +597,18 @@ float fn_005c4679_Holder::FUN_005c4679()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float read under the lock sits at
-// offset 0x35c.
-class fn_005c46a2_Holder
-{
-public:
-	float FUN_005c46a2();
+#include "unsorted/fn_005c46a2_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x35c - 4 - sizeof(tOptex)];
-	float	m35c;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c46a2
 float fn_005c46a2_Holder::FUN_005c46a2()
@@ -619,18 +619,18 @@ float fn_005c46a2_Holder::FUN_005c46a2()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float read under the lock sits at
-// offset 0x360.
-class fn_005c46cb_Holder
-{
-public:
-	float FUN_005c46cb();
+#include "unsorted/fn_005c46cb_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x360 - 4 - sizeof(tOptex)];
-	float	m360;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c46cb
 float fn_005c46cb_Holder::FUN_005c46cb()

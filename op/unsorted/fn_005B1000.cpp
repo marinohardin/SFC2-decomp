@@ -13,10 +13,19 @@
 #include "Common/Log/LogStream.h"
 #include "Meta/Servers/Map/MapCtlrS.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_0046180d_Vector.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00571b81_vector.h"
 #include "unsorted/fn_005a616c_class.h"
 #include "unsorted/fn_005b776b_owner.h"
+#include "unsorted/fn_005c4627_Holder.h"
+#include "unsorted/fn_005c4650_Holder.h"
+#include "unsorted/fn_005c4679_Holder.h"
+#include "unsorted/fn_005c46a2_Holder.h"
+#include "unsorted/fn_005c46cb_Holder.h"
 #include "unsorted/fn_005c46f4_Holder.h"
+#include "unsorted/fn_005c478f_Holder.h"
 #include "unsorted/fn_005cefe0_owner.h"
 #include "unsorted/nAsyncMapProcedures__tProcessBattle.h"
 #include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
@@ -27,7 +36,10 @@
 #include "unsorted/tIdiom.h"
 #include "unsorted/tMapRelayS.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/tObject_0096eca8.h"	// tObject_00528ddb, whose name 0x0055e617 has
+#include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/tServCharacter.h"
+#include "unsorted/tSpecEntry.h"
 
 // 0x00404e8a, the string inserter, in unsorted/fn_00404000.cpp.
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
@@ -143,4 +155,117 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b1c10( int32 param_1, int32 para
 	field_90.fn_0053a602( value, param_1 );
 
 	field_1cc = param_2;
+}
+
+// Calls 0x005b2029 with the first argument and 0x17 and, unless the empires at +0x88 and +0x80 are
+// the same, gives out the news that 0x005bde4e makes of the third argument, the hex and the second.
+// HYPOTHESIS: the arguments are empires; what the value 0x17 means is not recovered.
+// MATCH-ONLY: the cast reaches the relay's object (0x005c19a3) by the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b1ce0
+void nAsyncMapProcedures::tProcessBattle::fn_005b1ce0( int32 param_1, int32 param_2, int32 param_3 )
+{
+	fn_005b2029( param_1, 0x17 );
+
+	if( field_88 != field_80 )
+		fn_005a616c_class().fn_005a61c0(
+			( (fn_005c19a3_Object*)( (tMapRelayS*)field_1c4 )->fn_005c19a3() )->fn_005bde4e( ( (tMapCtlrS*)field_1c0 )->fn_005bac96( param_3 ), field_90,
+				( (tMapCtlrS*)field_1c0 )->fn_005bac96( param_2 ) ),
+			0, 1, 2, 0 );
+
+	field_1c8 = field_80;
+}
+
+// MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
+template<> inline std::vector< std::string >::vector( const std::vector< std::string >& _X )
+{
+	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
+}
+
+// MATCH-ONLY: calls the pointer vector's copy constructor by the name its body is claimed under.
+inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
+{
+	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
+}
+
+// Works out how the tensions between the battle's two empires (the request's, 0x00559cb4, and the
+// one at +0x80) change with its result.
+// HYPOTHESIS: the two lists are the empires' names and a number for each. The range test is true for
+// every number, so the original never gets past it, and it stores neither tension.
+// MATCH-ONLY: the casts reach the request's numbers (0x0055e617, 0x00559cb4), and the controller's
+// object (0x005b776b) with its lists and factors, by the names the symbol table has. The tension's
+// second member is added to as a signed number.
+// FUNCTION: STARFLEETOP 0x005b1da0
+void nAsyncMapProcedures::tProcessBattle::fn_005b1da0()
+{
+	int result = ( (tObject_00528ddb&)field_44 ).fn_0055e617();
+	int empire = ( (tSpecEntry&)field_44 ).fn_00559cb4();
+
+	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension tension1;
+	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension tension2;
+
+	bool excluded = false;
+	if( empire >= 0x10 || empire <= 0x11 )
+		excluded = true;
+
+	if( field_80 != 0x17 && empire != 0x17 && !excluded )
+	{
+		field_160.fn_0053b478( empire, field_80, tension1 );
+		field_160.fn_0053b478( field_80, empire, tension2 );
+
+		std::vector< std::string > names( *(const std::vector< std::string >*)( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4818() );
+		fn_005717f7_vector values( *(const fn_00571b81_vector*)( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4835() );
+
+		bool found = false;
+		int index = 0;
+		std::vector< std::string >::iterator it;
+		for( it = names.begin(); it != names.end(); ++it )
+		{
+			if( empire == ( (tMapCtlrS*)field_1c0 )->fn_005baa25( *it ) )
+			{
+				found = true;
+				break;
+			}
+			++index;
+		}
+
+		int value1 = 10;
+		if( found )
+			value1 = (int)values.m_first[index];
+		else
+			nLog::error << "tMissionComplete::UpdatePoliticalTensionMatrix(), can't find empire for Incs" << nLog::report;
+
+		found = false;
+		index = 0;
+		for( it = names.begin(); it != names.end(); ++it )
+		{
+			if( field_80 == ( (tMapCtlrS*)field_1c0 )->fn_005baa25( *it ) )
+			{
+				found = true;
+				break;
+			}
+			++index;
+		}
+
+		int value2 = 10;
+		if( found )
+			value2 = (int)values.m_first[index];
+		else
+			nLog::error << "tMissionComplete::UpdatePoliticalTensionMatrix(), can't find empire for Incs" << nLog::report;
+
+		if( result == 0 )
+		{
+			(int32&)tension1.field_0x10 += ( (fn_005c4627_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4627() * value1;
+			(int32&)tension2.field_0x10 += ( (fn_005c4627_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4627() * value2;
+		}
+		else if( result == 1 )
+		{
+			(int32&)tension1.field_0x10 += ( (fn_005c4679_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4679() * value1;
+			(int32&)tension2.field_0x10 += ( (fn_005c46a2_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c46a2() * value2;
+		}
+		else if( result == -1 )
+		{
+			(int32&)tension1.field_0x10 += ( (fn_005c4650_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4650() * value1;
+			(int32&)tension2.field_0x10 += ( (fn_005c46cb_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c46cb() * value2;
+		}
+	}
 }

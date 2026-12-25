@@ -44,6 +44,9 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		// and calls the second on the procedure with its own two arguments, an empire each.
 		void fn_005b1c10( int32 param_1, int32 param_2 );
 		void fn_005b2029( int32 param_1, int32 param_2 );
+		// HYPOTHESIS: taken to be this class's: it reads this class's members at their offsets and
+		// calls 0x005b2029 on the procedure. All three arguments are taken to be empires.
+		void fn_005b1ce0( int32 param_1, int32 param_2, int32 param_3 );
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;
