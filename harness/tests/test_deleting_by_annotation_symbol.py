@@ -104,6 +104,25 @@ def test_a_deleting_destructor_that_calls_its_destructor_keeps_the_stacked_form(
     assert source.symbol_for_claim(text, write(tmp_path, BOX), 1, [], name=NAME) == BOX
 
 
+def destructor(name, body=''):
+    return f'{name} PROC NEAR\t; COMDAT\n{body}\tret\t0\n{name} ENDP\n'
+
+
+def test_one_that_calls_a_destructor_with_no_source_line_is_claimed_by_its_symbol(tmp_path):
+    # The compiler wrote both, so no destructor definition leads to it.
+    text = (listing(BOX, '\tcall\t??1?$tBox@H@@UAE@XZ\n')
+            + destructor('??1?$tBox@H@@UAE@XZ', '\tjmp\t??1tBase@@UAE@XZ\n'))
+    assert source.symbol_for_claim(text, write(tmp_path, BOX), 1, [], name=NAME) == BOX
+
+
+def test_one_that_calls_a_written_destructor_keeps_the_stacked_form(tmp_path):
+    text = (listing(BOX, '\tcall\t??1?$tBox@H@@UAE@XZ\n')
+            + destructor('??1?$tBox@H@@UAE@XZ', '\n; 3    : int after;\n\n'))
+    assert dict(source.listing_line_records(text))['??1?$tBox@H@@UAE@XZ'] == [('u.cpp', 3)]
+    with pytest.raises(source.SourceError, match='which calls .*stacked on its class'):
+        source.symbol_for_claim(text, write(tmp_path, BOX), 1, [], name=NAME)
+
+
 def test_the_other_kind_of_deleting_destructor_is_refused(tmp_path):
     with pytest.raises(source.SourceError, match='is a deleting destructor'):
         source.symbol_for_claim(listing(BOX_VECTOR), write(tmp_path, BOX_VECTOR), 1, [], name=NAME)

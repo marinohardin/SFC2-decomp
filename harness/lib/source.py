@@ -16,7 +16,8 @@ line of its own (generated_symbol):
 
     // FUNCTION: STARFLEETOP 0x004cf9b3 ??_F?$set@...@std@@QAEXXZ
 
-So is a deleting destructor in which its class's destructor is expanded (`??_G`, `??_E`).
+So is a deleting destructor (`??_G`, `??_E`) in which its class's destructor is expanded, or which
+calls one the compiler wrote as well.
 """
 import functools
 import hashlib
@@ -509,8 +510,8 @@ def symbol_for_annotation(listing_text, unit_path, ann_line, other_ann_lines, de
 
     An annotation that names a symbol (annotation_symbol) claims that symbol. When `deleting` is
     given it must be that kind of deleting destructor, with the class's destructor expanded in it
-    (_refuse_called_destructor); that its class is the address's is the scorer's to check, from
-    the exe (verify.deleting_class_error).
+    or without source lines of its own (_refuse_called_destructor); that its class is the
+    address's is the scorer's to check, from the exe (verify.deleting_class_error).
 
     `deleting` ('scalar' or 'vector', from harness/lib/deleting.kind) says the annotation claims
     a deleting destructor. Such an annotation is stacked on its class's out-of-class destructor
@@ -616,12 +617,14 @@ def generated_symbol(listing_text, symbol, ann_line=None):
 
 
 def _refuse_called_destructor(listing_text, symbol, cls, ann_line):
-    """The symbol form claims a deleting destructor only when its class's destructor is expanded in
-    it. One that calls the destructor is reached from that destructor's definition, by the stacked
-    form. Raises SourceError for it."""
+    """The symbol form claims a deleting destructor only when no destructor definition leads to it:
+    its class's destructor is expanded in it, or it calls one that this unit compiles with no
+    source line, which the compiler wrote too. One that calls a destructor with a definition is
+    reached from it, by the stacked form. One whose destructor this unit does not compile is
+    refused too, since its listing cannot tell which it is. Raises SourceError for both."""
     bodies, _ = listing_bodies(listing_text)
     called = [t for _, t in bodies.get(symbol, []) if t.startswith(f'??1{cls}@@')]
-    if called:
+    if called and dict(listing_line_records(listing_text)).get(called[0]) != []:
         raise SourceError(f'the annotation at line {ann_line} names {symbol}, which calls '
                           f"{called[0]}: claim it by the annotation stacked on its class's "
                           'destructor definition (harness/SRC_LAYOUT.md)')
