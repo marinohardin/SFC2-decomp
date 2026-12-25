@@ -133,6 +133,8 @@ class tStaticTextAsset : public tBoundAsset
 public:
 	tStaticTextAsset();
 	virtual ~tStaticTextAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067bc30
+	virtual tStream& vfunction6( tStream& s );	// 0x0067bca0
 
 	// HYPOTHESIS: the factory builds 0x3c bytes at +0x60 with one constructor (0x0068a440), so
 	// these four are probably one member of a class not declared yet.
@@ -147,7 +149,9 @@ class tGenericRectAsset : public tBoundAsset
 {
 public:
 	tGenericRectAsset();
-	virtual ~tGenericRectAsset();
+	// The destructor is implicit: 0x0067c130 stores no vftable of this class.
+	virtual tStream& vfunction5( tStream& s );	// 0x0067c030
+	virtual tStream& vfunction6( tStream& s );	// 0x0067c0a0
 
 	tString field_60;	// HYPOTHESIS: a name
 };

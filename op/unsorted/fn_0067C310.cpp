@@ -8,8 +8,8 @@
 extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/fn_0067c580_Record.h"
-
-
+#include <new>
+#include "unsorted/tGroupCell.h"
 
 
 
@@ -62,6 +62,13 @@ fn_0067c740_vector::entry* fn_0067c740_vector::fn_0067c740( entry* first, entry*
 	for( ; first != last; ++first, ++dest )
 		fn_0067ca90( dest, first );
 	return dest;
+}
+
+// MATCH-ONLY: the library's _Construct of a tGroupCell, under the signature its caller uses.
+// FUNCTION: STARFLEETOP 0x0067ca90
+void fn_0067ca90( fn_0067c740_vector::entry* dest, fn_0067c740_vector::entry* src )
+{
+	new ( (tGroupCell*)dest ) tGroupCell( *(tGroupCell*)src );
 }
 
 // FUNCTION: STARFLEETOP 0x0067caf0

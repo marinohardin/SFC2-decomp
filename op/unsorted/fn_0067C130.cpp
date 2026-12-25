@@ -10,10 +10,13 @@ inline tBoundAsset::~tBoundAsset()
 {
 }
 
-// HYPOTHESIS: the original's destructor is implicit (it stores no vftable before destroying
-// field_60, as this written-out one does); it is written out so that the two can be claimed.
-// FUNCTION: STARFLEETOP 0x0067c110
-// FUNCTION: STARFLEETOP 0x0067c130
-tGenericRectAsset::~tGenericRectAsset()
+// MATCH-ONLY: never called; it makes the compiler emit tGenericRectAsset's vftable and with it
+// the deleting destructor and the implicit destructor claimed below.
+void fn_0067c130_emit()
 {
+	tGenericRectAsset rect;
 }
+
+// FUNCTION: STARFLEETOP 0x0067c110 ??_GtGenericRectAsset@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0067c130 ??1tGenericRectAsset@@UAE@XZ
