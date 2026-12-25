@@ -17,10 +17,6 @@ extern tEntityMgr g_008e1060;
 
 float fn_00412f28();
 
-// HYPOTHESIS: declared as fn_0052887D.cpp defines it. The original loads ecx with 0x0096eca8
-// before the call, so it is probably a member of the object there.
-float __stdcall fn_00528fbc(const tID a, const tID b);
-
 // FUNCTION: STARFLEETOP 0x0051b1b8
 tAITBombOfficer::tAITBombOfficer(int aShipID)
 	: tAITransportOfficer(aShipID), field_0x2c(0.0f), field_0x30(0.0f), field_0x34(0.0f),
@@ -53,7 +49,7 @@ void tAITBombOfficer::vfunction2(int *param_1, int param_2)
 	tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f(param_2);
 	if (!ship || !target)
 		return;
-	float distance = fn_00528fbc(fShipID, param_2);
+	float distance = gObject_0096eca8.fn_00528fbc(fShipID, param_2);
 	if (((tEntity *)target)->vfunction14() + distance > 59.0f)
 		return;
 	if (ship->field_0x874 == 0xe || ship->field_0x874 == 0xf || ship->field_0x874 == 0x10)
