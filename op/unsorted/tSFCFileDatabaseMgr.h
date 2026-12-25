@@ -74,6 +74,10 @@ public:
 	// parameter types are inferred from the call in Save (0x0057679e), after fn_00576ad6 above.
 	void fn_00576c0e(tCampaignInfo* campaignInfo, const std::string& path);
 
+	// HYPOTHESIS: takes the information of the campaign to start; 0x0047d5a6 passes the address of
+	// the selected one.
+	void fn_00576602(const tCampaignInfo& campaignInfo);
+
 	// HYPOTHESIS: the entry of the campaign list at an index; name not known.
 	tCampaignInfo& fn_00576daa(int32u dbInfoIndex);
 

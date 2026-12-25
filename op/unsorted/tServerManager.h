@@ -33,7 +33,15 @@ public:
         unsigned char field_11;
     };
 
+    // HYPOTHESIS: 0x005d3cc3; its argument's type is not known, and 0x0047d5a6 passes 0.
+    tServerManager( int arg );
     virtual ~tServerManager();
+
+    // HYPOTHESIS: members of this class, which 0x0047d5a6 calls on the object it has just built;
+    // the last takes the callback that shows how far the start has come.
+    void fn_005d428b();
+    void fn_005d449a();
+    void fn_005d4523( tCallback<tServerInitInfo>* callback );
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
     // destructor is used here.

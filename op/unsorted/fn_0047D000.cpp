@@ -253,6 +253,93 @@ void fn_0047d56b_owner::fn_0047d56b()
 	tThreadPool::Instance()->SetTimeBlockSize( m_e2c );
 }
 
+#include "Common/Settings.h"
+#include "Common/Thread/AccessPointer.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tSFCFileDatabaseMgr.h"
+
+tSettings *fn_005d481f();
+
+// HYPOTHESIS: the object at 0x0090e008 is a tServerManager, which 0x0047d5a6 builds; the class
+// here is the view 0x0047db81 has of it.
+class fn_0047db81_elem;
+extern fn_0047db81_elem *g_0090e008;
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare,
+// as in unsorted/fn_00478000.cpp.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0052C000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Starts the selected campaign: puts the player's choices into its information and into the
+// character, and builds the server if there is none yet.
+// FUNCTION: STARFLEETOP 0x0047d5a6
+void tState_SingleCampaignScreen::fn_0047d5a6()
+{
+	if ( !field_e15 && !field_e16 && field_d84 )
+	{
+		field_d98 = field_d84->vfunction70();
+		if ( field_d98 < field_d88.size() )
+		{
+			field_e20 = 600;
+			tString name( field_d44 );
+			gObject_0092deb4->vfunction4( name );
+
+			field_d88[field_d98].m_b8 = gObject_0090b730.fn_0060ca9e();
+			field_d88[field_d98].m_bc = gObject_0092deb4->vfunction27();
+			field_d88[field_d98].m_e4 = name.mCharStr();
+			field_d88[field_d98].m_f4 = gObject_0092deb4->vfunction39();
+
+			tSFCFileDatabaseMgr *dbMgr = fn_00576475();
+			dbMgr->SetPath( ".\\MetaAssets\\db" );
+			dbMgr->fn_00576602( field_d88[field_d98] );
+
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a535( name.mCharStr() );
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ad( name.mCharStr() );
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ff( gObject_0092deb4->vfunction39() );
+
+			if ( g_0090e008 == 0 )
+			{
+				gObject_0090b730.fn_0060ca42( 4 );
+				fn_005d481f()->SelectProfile( "SinglePlayer" );
+				g_0090e008 = (fn_0047db81_elem *)new tServerManager( 0 );
+				( (tServerManager *)g_0090e008 )->fn_005d428b();
+				fn_0047d477();
+				( (fn_0047d51f_owner *)this )->fn_0047d51f();
+				( (tServerManager *)g_0090e008 )->fn_005d4523( field_010 );
+				( (tServerManager *)g_0090e008 )->fn_005d449a();
+			}
+			field_e25 = true;
+		}
+	}
+}
+
+}
+
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tValueBase.h"
 
