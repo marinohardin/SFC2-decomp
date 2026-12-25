@@ -12,6 +12,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 };
 
 // HYPOTHESIS: points at "A6_PHOTONH", the panel's name.
@@ -47,6 +48,21 @@ void tMultiHeavyPhotonPanel::vfunction8()
 			mode = 0;
 	}
 	fn_004d3564( "A6_PHOTONH", "PhotonHRadio", mode );
+}
+
+// FUNCTION: STARFLEETOP 0x004949c7
+tBaseWeapon *tMultiHeavyPhotonPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	while ( pWeapon == 0 )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 2 )
+			pWeapon = 0;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x004949f9
