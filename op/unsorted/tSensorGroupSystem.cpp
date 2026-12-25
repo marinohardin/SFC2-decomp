@@ -121,20 +121,20 @@ void tSensorGroupSystem::fn_0043e0ed(int param_1)
         field_1e0[i] = param_1;
     }
 }
-
+#include "unsorted/tEntityMgr.h"
+extern tEntityMgr g_008e1060;
+// HYPOTHESIS: not exact: the original keeps entity at [ebp-8] and its vtable in ebx, and the zeros in eax.
 // FUNCTION: STARFLEETOP 0x0043e201
 void tSensorGroupSystem::fn_0043e201(float param_1)
 {
     field_1dc += param_1;
     vfunction33_result* owner = field_2c->vfunction108();
-    if (gObject_008e1060.fn_004235f0(owner->field_1c) && gObject_0090be60->fn_004274f4(owner->field_60) == 0)
+    if (g_008e1060.fn_004235fa(owner->field_1c) && gObject_0090be60->fn_004274f4(owner->field_60) == 0)
     {
-        // HYPOTHESIS: the owner is an entity; its slot 11 returns its ID.
-        int ownerID = ((tEntity*)owner)->vfunction12();
-        int i;
-        for (i = 0; i < field_1d9 - 1; i++)
+        int ownerID = ((tEntity*)owner)->vfunction12(); // HYPOTHESIS: the owner is an entity; its ID
+        for (int i = 0; i < field_1d9 - 1; i++)
         {
-            fn_0043e09e_entity* entity = (fn_0043e09e_entity*)gObject_008e1060.fn_004249d3(field_1e0[i]);
+            tPhysicalEntity* entity = (tPhysicalEntity*)g_008e1060.fn_004249d3(field_1e0[i]);
             if (entity != 0)
             {
                 bool known = entity->vfunction12() == ownerID ? field_18c != 0 : fn_0043eb5f(entity->vfunction12()) != 0;
@@ -152,7 +152,7 @@ void tSensorGroupSystem::fn_0043e201(float param_1)
                 field_1e0[i + 1] = -1;
             }
         }
-        if (gObject_008e1060.fn_entity(field_1e0[i]) == 0)
+        if (g_008e1060.mFindID(field_1e0[i]) == 0)
             field_1e0[i] = -1;
     }
 }

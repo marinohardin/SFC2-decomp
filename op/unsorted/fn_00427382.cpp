@@ -710,3 +710,7 @@ tOfficerList::~tOfficerList()
 	for ( int i = 7; i-- > 0; )
 		( (tOfficer *)&field_0xc[i * 0x28] )->tOfficer::~tOfficer();
 }
+
+// 0x004280f1 is tMissileInfo's implicit copy constructor: the original declares none, and
+// tStoresState's implicit copy constructor (0x00427db2) calls it.
+// FUNCTION: STARFLEETOP 0x004280f1 ??0tMissileInfo@tStoresState@@QAE@ABV01@@Z
