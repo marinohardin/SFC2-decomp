@@ -432,8 +432,9 @@ public:
 	virtual int vfunction71(tEntity *aEntity);
 	// HYPOTHESIS: copies the point of the tractor clump for the ID at 0x194 to the address
 	// given; 0x00417b2a pops 8 bytes and does not use the second argument.
-	virtual void vfunction72(tPoint3 *param_1, int param_2);
-	virtual void vfunction73(int param_1, int param_2);
+	virtual void vfunction72(tPoint3 *param_1, float param_2);
+	// HYPOTHESIS: the same for a free ship: the way it goes in the time given (0x00417bc6).
+	virtual void vfunction73(tPoint3 *param_1, float param_2);
 	// HYPOTHESIS: a factor from the cloak system's level (0x00416db7); 1.0 without a cloak.
 	virtual float vfunction74();
 	// HYPOTHESIS: returns the 16-bit value at 0x92e.
