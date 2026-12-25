@@ -35,6 +35,12 @@ struct fn_004bf7d9_tree
 	// HYPOTHESIS: the iterator comes back through the first argument, which is also returned.
 	iterator& fn_004bf7d9(iterator& result, const tString& key) const;
 	node* fn_004bf81a(const tString& key) const;
+	// HYPOTHESIS: the library's find, which 0x00671820 expands.
+	iterator find(const tString& key) const
+	{
+		iterator p = fn_004bf81a(key);
+		return p == end() || key.mStrCmp(p.fNode->key) < 0 ? end() : p;
+	}
 
 	std::allocator<tValueBase*> fAllocator;
 	std::less<tString> fCompare;

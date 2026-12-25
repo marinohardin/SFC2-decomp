@@ -46,3 +46,18 @@ void tMinMaxInt::vfunction2( long param_1 )
 		fn_006712c0( 3, 0 );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006716a0
+void tMinMaxInt::fn_006716a0( long aMin, long aMax )
+{
+	if ( aMin <= aMax && ( m20 != aMin || m1c != aMax ) )
+	{
+		m1c = aMax;
+		m20 = aMin;
+		if ( m18 < aMin )
+			vfunction2( aMin );
+		if ( m18 > m1c )
+			vfunction2( m1c );
+		fn_006712c0( 3, 0 );
+	}
+}
