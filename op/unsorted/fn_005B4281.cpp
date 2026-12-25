@@ -5,6 +5,7 @@
 
 #include "unsorted/tAICharacterParameters.h"
 
+#include "Common/Database/DatabaseID.h"
 #include <algorithm>
 
 // The library's _Iter_swap (<algorithm>), called by the random_shuffle helper 0x005b4194.
@@ -15,6 +16,14 @@ namespace std
 template<> void _Iter_swap( tAICharacterParameters* _X, tAICharacterParameters* _Y, tAICharacterParameters* )
 {
 	tAICharacterParameters _Tmp = *_X;
+	*_X = *_Y, *_Y = _Tmp;
+}
+
+// The same swap over tID, called by the random_shuffle helper 0x005b41fa.
+// FUNCTION: STARFLEETOP 0x005b42cc
+template<> void _Iter_swap( nDatabase::tID* _X, nDatabase::tID* _Y, nDatabase::tID* )
+{
+	nDatabase::tID _Tmp = *_X;
 	*_X = *_Y, *_Y = _Tmp;
 }
 };
