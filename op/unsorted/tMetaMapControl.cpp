@@ -9,6 +9,11 @@
 #include "unsorted/tMetaClientMapPanel.h"
 #include "unsorted/tVisGroup.h"
 
+// 0x005e0d50 is tMetaMapNormalIcon's implicit destructor, which 0x005e45d3 below calls and the
+// compiler emits in this unit: a claim by symbol, with no body (harness/SRC_LAYOUT.md).
+// FUNCTION: STARFLEETOP 0x005e0d50 ??1tMetaMapNormalIcon@@QAE@XZ
+//
+
 // FUNCTION: STARFLEETOP 0x005e2f95
 tMetaMapControl::tMetaMapControl()
 	: field_17c( 0 ), field_1c4( 1 )
