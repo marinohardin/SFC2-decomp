@@ -23,6 +23,7 @@ struct fn_005d9441_tree
 		value_type &operator*() const;
 		// HYPOTHESIS: the shared out-of-line copy of _Dec.
 		void FUN_006d40d0();
+		void _Dec() { FUN_006d40d0(); }
 		bool operator==(const iterator& _X) const { return (_Ptr == _X._Ptr); }
 		node *_Mynode() const { return (_Ptr); }
 		node *_Ptr;
@@ -41,6 +42,10 @@ struct fn_005d9441_tree
 	void FUN_00556fd0(node *_X);
 	// HYPOTHESIS: _Rrotate(node); the code is shared with other trees.
 	void FUN_00558526(node *_X);
+	// _Buynode and the two rotations again, as the unit that defines _Insert expands them.
+	node *_Buynode(node *_Parg, char _Carg);
+	void _Lrotate(node *_X);
+	void _Rrotate(node *_X);
 
 	// HYPOTHESIS: the key is the reference's pointer, compared unsigned.
 	std::less<tObject_006e3000_shared*> key_compare;
@@ -266,6 +271,7 @@ struct fn_005d9441_tree::node
 	node *_Left;
 	node *_Parent;
 	node *_Right;
+	typedef value_type value;
 	value_type _Value;
 	char _Color;
 	char _Isnil;

@@ -831,60 +831,13 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const nod
 	return (insert(_V).first);
 }
 
-// HYPOTHESIS: another instantiation of the same tree, keyed by an unsigned
-// 4-byte value at +0xc; its _Insert is FUN_006e45b0 and its iterator's _Dec is
-// the shared out-of-line copy at 0x006d40d0. The mapped type is not known.
-struct fn_006e45b0_tree
+// HYPOTHESIS: the map around the second tree: its insert calls the same _Insert, FUN_006e45b0,
+// whose _Construct (0x006e4860) is that tree's. The insert is expanded here.
+struct fn_006e45b0_tree : public fn_005d9441_tree
 {
-	struct node
-	{
-		node *_Left;
-		node *_Parent;
-		node *_Right;
-		struct value
-		{
-			unsigned long first;
-			long second;
-		} _Value;
-		char _Color;
-		char _Isnil;
-	};
-	class iterator
-	{
-	public:
-		iterator() {}
-		iterator(node *_P) : _Ptr(_P) {}
-		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<char, long>'s name.
-		void _Dec() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
-		bool operator==(const iterator& _X) const { return (_Ptr == _X._Ptr); }
-		node *_Mynode() const { return (_Ptr); }
-		node *_Ptr;
-	};
-
-	typedef std::pair<iterator, bool> _Pairib;
-
-	std::less<unsigned long> key_compare;
-	char m01[0x3];
-	node *_Head;
-	node *_Nil;
-	char m0c[0x4];
-	unsigned int _Size;
-
-	iterator begin() { return (iterator(_Head->_Left)); }
-	static node *&_Left(node *_P) { return (_P->_Left); }
-	static node *&_Parent(node *_P) { return (_P->_Parent); }
-	static node *&_Right(node *_P) { return (_P->_Right); }
-	struct _Kfn
-	{
-		const unsigned long &operator()(const node::value& _X) const { return (_X.first); }
-	};
-	static const unsigned long &_Key(node *_P) { return (_Kfn()(_P->_Value)); }
-	node *&_Root() const { return (_Parent(_Head)); }
 	_Pairib insert(const node::value& _V);
 	// HYPOTHESIS: the insert(const value_type&) of the map around this tree.
 	_Pairib FUN_006e3bc0(const node::value& _V);
-	// HYPOTHESIS: _Insert(x, y, value).
-	iterator FUN_006e45b0(node *_X, node *_Y, const node::value& _V);
 };
 
 inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
