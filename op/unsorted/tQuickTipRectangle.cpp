@@ -24,8 +24,15 @@ void tQuickTipRectangle::vfunction37( tAsset *asset )
         field_34.mSet( 0, 0, rect->field_5C, rect->field_5E );
 }
 
-// The deleting destructor at 0x004ca98d is left unclaimed: this definition alone does not emit it.
+// MATCH-ONLY: never called; the constructor this instantiates stores the vftable, so the unit
+// emits the deleting destructor (0x004ca98d). The original's factory (0x004ca902) is elsewhere.
+tVisObject *tQuickTipRectangle_emit()
+{
+	return new tQuickTipRectangle;
+}
+
 // The body is empty in the original: all 58 bytes are the inlined base destructor and its frame.
+// FUNCTION: STARFLEETOP 0x004ca98d
 // FUNCTION: STARFLEETOP 0x004ca9a9
 tQuickTipRectangle::~tQuickTipRectangle()
 {

@@ -21,6 +21,11 @@ tChooseMissionRequest::tMissionSelection::tMissionSelection()
 {
 }
 
+// The destructor is the implicit one: it stores no vftable.
+// FUNCTION: STARFLEETOP 0x0054fc38 ??_GtMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0054fc54 ??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0054fc8b
 tChooseMissionRequest::tMissionSelection::tMissionSelection( const std::string& name, bool flag )
 	: field_0c( name ), field_1c( flag )

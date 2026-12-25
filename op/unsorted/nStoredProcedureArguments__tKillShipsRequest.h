@@ -51,8 +51,8 @@ namespace nStoredProcedureArguments
 		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
 		tKillShipsRequest* scalar_deleting_destructor( unsigned char flags );
 
-		// 0x005592be, not rebuilt yet; declared so that users call it, as the original does.
-		virtual ~tKillShipsRequest();
+		// The destructor is implicit: 0x005592be stores no vtable pointer before it destroys
+		// +0x28 and +0x18 and calls the base's. The unit claims it by its decorated symbol.
 
 		// HYPOTHESIS: returns the IDs of the ships to kill.
 		const std::vector<nDatabase::tID>& fn_005596e9() const;

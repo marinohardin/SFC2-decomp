@@ -63,3 +63,5 @@ fn_004bcf06_owner::fn_004bcf06_owner()
 	fn_004d35ac( &m_2c, "HullDropList" );
 	fn_004d35ac( &m_00, "RaceDropList" );
 }
+
+// FUNCTION: STARFLEETOP 0x004cf3de ??_GtDropListData@@UAEPAXI@Z

@@ -150,6 +150,9 @@ public:
     // HYPOTHESIS: the class of 0x0044f559 and the types of its last two arguments.
     void fn_0044f559(int param_1, int param_2, int param_3);
     bool fn_0044f93c();
+    // HYPOTHESIS: the class and the return type, from the tail call of 0x004bbb67 with the bay
+    // as `this`.
+    void fn_0045013d();
     // HYPOTHESIS: the class, as 0x0044fa4c: it uses field_148 and field_248.
     bool fn_0044f9fc(int param_1);
     bool fn_0044f98f(int param_1);

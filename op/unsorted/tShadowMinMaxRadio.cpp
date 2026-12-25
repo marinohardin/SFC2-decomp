@@ -3,6 +3,15 @@
 #include "unsorted/tShadowValues.h"
 #include "unsorted/fn_004D3143.h"
 
+// The deleting destructor every shadow class shares.
+// FUNCTION: STARFLEETOP 0x004a0402 ??_GtShadowMinMaxRadio@@UAEPAXI@Z
+
+// MATCH-ONLY: never called; makes VC6 emit the vftable and with it the deleting destructor.
+tShadowMinMaxRadio *fn_004a0402_use()
+{
+	return new tShadowMinMaxRadio;
+}
+
 // FUNCTION: STARFLEETOP 0x004a6b95
 void tShadowMinMaxRadio::vfunction1( long param_1 )
 {

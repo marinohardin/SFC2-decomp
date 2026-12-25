@@ -155,6 +155,8 @@ class tClassTrackingInfo
 class tAudioPriorityManagerPart : public tPart
 {
 	public:
+		// HYPOTHESIS: written, not implicit: 0x00435a05 stores the class's vftable.
+		virtual		~tAudioPriorityManagerPart	( void );
 		virtual		iTruth	mIsReady	( void );
 		virtual		void	mActivate	( void );
 		virtual		void	mDeactivate	( void );

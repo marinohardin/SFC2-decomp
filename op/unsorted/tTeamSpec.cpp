@@ -13,6 +13,7 @@ void fn_00529b9e_emit(const tStrength &other)
 	tStrength copy(other);
 }
 
+// FUNCTION: STARFLEETOP 0x00529b82
 // FUNCTION: STARFLEETOP 0x00529c13
 tTeamSpec::~tTeamSpec()
 {

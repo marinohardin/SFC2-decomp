@@ -21,6 +21,12 @@
 #define DATASTORE_BUFFER_VECTOR iBuffer
 #endif
 template<> void std::vector< byte >::insert( iterator _P, const_iterator _F, const_iterator _L );	// defined in unsorted/fn_00428417.cpp
+// MATCH-ONLY: left out of DataStoreBuffer.cpp, where the declaration alone swaps two register loads
+// in operator>> (0x0070de80). #line keeps the numbers of the lines below.
+#ifndef DATASTORE_NO_VECTOR_COPY
+template<> std::vector< byte >::vector( const std::vector< byte >& _X );	// defined in unsorted/nDatabase__tDatabaseObjectUpdate.cpp
+#endif
+#line 24
 namespace nDataStore
 {
 

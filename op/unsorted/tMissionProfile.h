@@ -59,7 +59,7 @@ class tTeamInfo : public nDataStore::tStreamable
 public:
 	tTeamInfo();
 	tTeamInfo( const tTeamInfo& source );
-	virtual ~tTeamInfo();
+	// No destructor is declared: the compiler's (0x0053d8ea) stores no vftable pointer.
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

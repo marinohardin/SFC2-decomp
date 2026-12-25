@@ -39,8 +39,6 @@ tETrait_PlasmaVent::~tETrait_PlasmaVent()
 {
 }
 
-// HYPOTHESIS: every instruction is the original's, but the store of a.z (+0x1f4) comes two
-// instructions later than there; how the first corner was written is not known.
 // FUNCTION: STARFLEETOP 0x005376cc
 void tETrait_PlasmaVent::vfunction3(void *a)
 {
@@ -110,10 +108,7 @@ void tETrait_PlasmaVent::vfunction3(void *a)
 		{
 			fn_0053735b_Object *particle = (fn_0053735b_Object *)field_10[i];
 			float size = field_1c58;
-			tPoint3 corner;
-			corner.x = particle->m0c.x - size;
-			corner.y = size + particle->m0c.y;
-			corner.z = particle->m0c.z;
+			tPoint3 corner(particle->m0c.x - size, particle->m0c.y + size, particle->m0c.z);
 			tPoint3 a(corner);
 			corner.y = particle->m0c.y - size;
 			tPoint3 b(corner);

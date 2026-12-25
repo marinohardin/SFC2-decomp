@@ -241,6 +241,25 @@ fn_00558136_tree::iterator fn_00558136_tree::fn_0055820c( iterator where )
 	return where;
 }
 
+// HYPOTHESIS: the library's right tree rotation; the trees of other values call this one body.
+// FUNCTION: STARFLEETOP 0x00558526
+void fn_00558136_tree::fn_00558526( node* x )
+{
+	node* y = _Left( x );
+	_Left( x ) = _Right( y );
+	if( _Right( y ) != m_nil )
+		_Parent( _Right( y ) ) = x;
+	_Parent( y ) = _Parent( x );
+	if( x == _Parent( m_head ) )
+		_Parent( m_head ) = y;
+	else if( x == _Right( _Parent( x ) ) )
+		_Right( _Parent( x ) ) = y;
+	else
+		_Left( _Parent( x ) ) = y;
+	_Right( y ) = x;
+	_Parent( x ) = y;
+}
+
 // HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
 // FUNCTION: STARFLEETOP 0x005585ce
 fn_00558621_Pair::fn_00558621_Pair(const fn_00558621_Pair& other)

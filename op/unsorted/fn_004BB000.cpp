@@ -19,6 +19,9 @@
 #include "unsorted/tNetMsg_kHoldPosition.h"
 #include "unsorted/tNetMsg_kOrbit.h"
 #include "unsorted/tHexPoint.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/fn_0090bed8_type.h"
+#include "unsorted/tNetMsg_kSetTurningAndFiringSpeed.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -39,6 +42,7 @@ extern tScrollText_Base* g_0096908c;
 extern float g_00795bf0;
 extern const unsigned char g_007a1738[4];	// HYPOTHESIS: the text's colour
 char fn_0046a9f3();
+void fn_005d80e0( void * );
 
 // MATCH-ONLY: the clock read through a local in an inline function; the original loads both
 // sides of the comparison, and a direct read of the global is folded into it.
@@ -102,6 +106,34 @@ void fn_004bb37f()
 		if (ship)
 			ship->field_0xad4->vfunction10();
 	}
+}
+
+namespace tState_Namespace_Tactical
+{
+// HYPOTHESIS: steps the turning and the firing speed by the signs of the arguments and sends both.
+// The two getters are the officers' slots, called with ecx = 0x0090bed8 as in tTurnRateBar's slot 55.
+// FUNCTION: STARFLEETOP 0x004bb3b3
+void tState_Tactical::fn_004bb3b3(int turning, int firing)
+{
+	if (gNetControl.fn_004317bd())
+	{
+		tNetMsg_kSetTurningAndFiringSpeed msg;
+		msg.field_0x4 = ((tAITractorOfficer *)((char *)&g_0090bed8 - 0x14))->tAITractorOfficer::vfunction6_for_tExtraEnergyRequest();
+		msg.field_0x8 = ((tAIECMOfficer *)((char *)&g_0090bed8 - 0x14))->tAIECMOfficer::vfunction3_for_tExtraEnergyRequest();
+		if (turning > 0)
+			msg.field_0x4 += 0.1f;
+		else if (turning < 0)
+			msg.field_0x4 -= 0.1f;
+		if (firing > 0)
+			msg.field_0x8 += 0.1f;
+		else if (firing < 0)
+			msg.field_0x8 -= 0.1f;
+		gNetControl.mQueueMsg(&msg, 0x20, -1, 0.0);
+		// MATCH-ONLY: the shared empty body at 0x005d80e0, called with the object in ecx.
+		typedef void (__fastcall *fn_005d80e0_Call)(void *);
+		((fn_005d80e0_Call)::fn_005d80e0)(this);
+	}
+}
 }
 
 // FUNCTION: STARFLEETOP 0x004bb44b
@@ -397,6 +429,33 @@ void fn_004bbab9()
 		{
 			bay->field_4c8 = 2;
 			bay->fn_00450021();
+			g_0084b47c->vfunction7(0x3e, -1);
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bbb67
+void fn_004bbb67()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay)
+			bay->fn_0045013d();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bbb8f
+void fn_004bbb8f()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay)
+		{
+			bay->fn_0044f93c();
 			g_0084b47c->vfunction7(0x3e, -1);
 		}
 	}

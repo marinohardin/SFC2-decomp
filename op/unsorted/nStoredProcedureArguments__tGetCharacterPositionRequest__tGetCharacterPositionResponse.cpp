@@ -14,12 +14,10 @@ nStoredProcedureArguments::tGetCharacterPositionRequest::tGetCharacterPositionRe
 {
 }
 
-// HYPOTHESIS: the original stores no vftable before the member destructors; this one does.
-// FUNCTION: STARFLEETOP 0x00553090
-// FUNCTION: STARFLEETOP 0x005530ac
-nStoredProcedureArguments::tGetCharacterPositionRequest::tGetCharacterPositionResponse::~tGetCharacterPositionResponse()
-{
-}
+// The destructors are implicit; the constructor above makes this unit emit them with the vtable.
+// FUNCTION: STARFLEETOP 0x00553090 ??_GtGetCharacterPositionResponse@tGetCharacterPositionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005530ac ??1tGetCharacterPositionResponse@tGetCharacterPositionRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005530f3
 nStoredProcedureArguments::tGetCharacterPositionRequest::tGetCharacterPositionResponse::tGetCharacterPositionResponse( const tMetaMapHex& hex, const tHexPoint& point )

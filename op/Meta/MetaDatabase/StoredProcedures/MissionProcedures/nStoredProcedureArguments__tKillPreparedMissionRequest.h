@@ -24,7 +24,7 @@ public:
 	class tKillPreparedMissionResponse;
 
 	tKillPreparedMissionRequest();
-	virtual ~tKillPreparedMissionRequest();
+	// No destructor is declared: 0x00550e2a stores no vtable, as VC6's implicit one.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void vfunction3( nDataStore::tInput& input );
 	bool fFlag;

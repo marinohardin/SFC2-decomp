@@ -80,6 +80,7 @@ tStrength::tStrength(std::vector<tShipStrength> ships)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00529bf7
 // FUNCTION: STARFLEETOP 0x00535701
 tStrength::~tStrength()
 {
