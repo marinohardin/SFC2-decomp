@@ -151,18 +151,20 @@ int __stdcall fn_00481bf2( int id )
 	}
 }
 
-// HYPOTHESIS: one instruction differs: the original tests the lookup's result with `cmp al, bl`
-// (bl still holds the false result), this build with `test al, al`.
+long __fastcall fn_005c7fb3( char* param_1 );
+
+// HYPOTHESIS: true when the ship type of this name exists and its level is one the game allows.
 // FUNCTION: STARFLEETOP 0x00481c1d
 char fn_0048270f_object::fn_00481c1d( void *entry )
 {
-	bool found = false;
+	bool allowed = false;
 	tShipSpecs specs;
-	if ( g_008949a0.fn_0040a621( (const char *)entry, &specs ) )
+	bool found = g_008949a0.fn_0040a621( (const char *)entry, &specs );
+	if ( found )
 	{
-		long value = specs.m_5e0;
-		if ( value <= gObject_0090b730.fn_005c7fb3() )
-			found = true;
+		long level = specs.m_5e0;
+		if ( level <= fn_005c7fb3( (char *)&gObject_0090b730 ) )
+			allowed = true;
 	}
-	return found;
+	return allowed;
 }
