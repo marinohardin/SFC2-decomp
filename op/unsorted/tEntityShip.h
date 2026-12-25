@@ -17,6 +17,7 @@ class tCloakSystem;
 class tCommunicationsOfficerSystem;
 class tEngineeringOfficerSystem;
 class tHelmOfficerSystem;
+class tScienceOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -296,7 +297,10 @@ public:
 	// HYPOTHESIS: the ship's communications officer system or 0; tCommunicationsPanel's constructor
 	// (0x0048ab3a) calls 0x0043b1eb, in that class's range, on the result (+0x140).
 	virtual tCommunicationsOfficerSystem *vfunction80();
-	virtual void vfunction81(); virtual void vfunction82();
+	virtual void vfunction81();
+	// HYPOTHESIS: the ship's science officer system or 0; 0x0041677d calls 0x0043c798, a member
+	// of that class, on the result (+0x148).
+	virtual tScienceOfficerSystem *vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
 	// HYPOTHESIS: returns the ship's sensor group; 0x00415ff4 calls 0x0043eca6 on it.
@@ -346,11 +350,10 @@ public:
 	virtual int vfunction155();
 };
 
-// HYPOTHESIS: the object at 0x1bc; 0x004162b9 calls 0x00426563 on it with the view.
+// HYPOTHESIS: the object at 0x1bc; 0x004162b9 calls 0x00426563 on it as a fn_00426141_Class.
 class tObject_00426563_1bc
 {
 public:
-	void fn_00426563(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: the object is a fn_00426141_Class (declared only in fn_00426000.cpp), whose
 	// member this is; declared here until that class has a header.
 	void fn_00426886(unsigned int aMask);

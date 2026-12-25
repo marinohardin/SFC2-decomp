@@ -34,21 +34,21 @@
 #include "unsorted/fn_00426141_Class.h"
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/tControlMgr__tEntityControlCreator.h"
+#include "unsorted/tObject_008f5170.h"
+#include "unsorted/tScienceOfficerSystem.h"
+#include "Tiger/tcrandsequence.h"
 
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
+extern tCRandomSequence g_0090be68;
 
 // HYPOTHESIS: slot 73 of the object at 0x0092deb4 takes three arguments here; tObject_0092deb4.h
 // declares it with two (HEADER REQUEST).
 typedef void (tObject_0092deb4::*tSlot73)(int a, int b, int c);
 
 bool __stdcall fn_004274b8(tID aID, int aValue);
-
-// HYPOTHESIS: the view has a slot 58 (offset 0xe8) taking a size and returning a buffer; it is
-// untyped in entity_physical.h, so the call goes through this member pointer (HEADER REQUEST).
-typedef void *(tObject_00413ac3_arg::*tSlot58)(int aSize);
 
 // HYPOTHESIS: tests whether an angle lies within a span around a centre, in 0x2000-step angle units.
 // FUNCTION: STARFLEETOP 0x00414bab
@@ -807,12 +807,11 @@ void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 		float b = field_ad4->vfunction34()->field_20;
 		float c = field_ad4->vfunction34()->field_1c;
 		tObject_00416d41_bounds *bounds = field_ad4->vfunction34();
-		float ratio = (a - b) / (c - bounds->field_20);
+		float d = bounds->field_20;
+		float ratio = (a - b) / (c - d);
 
 		if (vfunction32())
 		{
-
-
 			int state = field_870;
 			if (state >= 0x18)
 				field_0x88->vfunction7(aObject, vfunction74(), 0.0f, 0);
@@ -861,11 +860,9 @@ void tEntityShip::vfunction4(tObject_00413ac3_arg *aObject)
 	if (field_1bc)
 	{
 		tMatrix *matrix = vfunction28(false);
-		tSlot58 slot58 = (tSlot58)&tObject_00413ac3_arg::vfunction58;
-		void *saved = (aObject->*slot58)(0x44);
-		if (memcmp(matrix, saved, 0x44) != 0)
+		if (memcmp(matrix, aObject->vfunction58(), sizeof(tMatrix)) != 0)
 			aObject->vfunction57(matrix);
-		field_1bc->fn_00426563(aObject);
+		((fn_00426141_Class *)field_1bc)->fn_00426563((tView3D *)aObject);
 	}
 }
 
@@ -935,6 +932,34 @@ void tEntityShip::vfunction5()
 			field_0x8c = 0;
 		}
 		gObject_0090be60->fn_004276bf(fTeam, field_1c0.m_5dc, 0);
+	}
+}
+
+// HYPOTHESIS: the explosion of a dying ship: it damages every other entity in range that can be
+// hit. The amount is the science officer's value at 0xb8; under 10 it halves the range.
+// FUNCTION: STARFLEETOP 0x0041677d
+void tEntityShip::fn_0041677d()
+{
+	int amount = 0;
+	float range = 1.999f;
+	tScienceOfficerSystem *officer = field_ad4->vfunction82();
+	if (officer)
+	{
+		amount = officer->fn_0043c798();
+		if (amount < 10)
+			range = 0.999f;
+	}
+
+	std::vector<tPhysicalEntity *> *list = gObject_008f5170.fn_004255b5(fCurrPos, range * 10.0f + vfunction14());
+	for (std::vector<tPhysicalEntity *>::iterator i = list->begin(); i != list->end(); i++)
+	{
+		tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24(*i);
+		if (entity && entity != this && (entity->fProperties & 2))
+		{
+			unsigned seed = ((g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet()) & 0x7fffffff;
+			tID id = fID;
+			entity->vfunction27(id, g_008e1060.fn_004245e1(entity, this), amount, seed, 0xb);
+		}
 	}
 }
 
