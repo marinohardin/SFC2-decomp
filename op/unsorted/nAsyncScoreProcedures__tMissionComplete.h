@@ -52,6 +52,11 @@ namespace nAsyncScoreProcedures { class tMissionComplete : public nSwitch::tAsyn
 		void fn_0059d9a9( const nDataStore::tBuffer* pBuffer );
 		// HYPOTHESIS: the return type; 0x0059d9a9 uses no result.
 		void fn_0059ec64();
+		// HYPOTHESIS: the return types of the two it calls.
+		void fn_0059ecdd();
+		void fn_0059ed42();
+		// HYPOTHESIS: a member by its use of this; the parameter's meaning is not known.
+		int fn_0059e793( unsigned int value );
 
 	protected:
 		std::string field_44;

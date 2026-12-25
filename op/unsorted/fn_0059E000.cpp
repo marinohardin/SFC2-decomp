@@ -8,6 +8,11 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/tCompressedPosition.h"
 #include "unsorted/tShip.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_005d2a41_Object.h"
+#include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tObject_005d27f1.h"
 
 // HYPOTHESIS: the class that owns 0x0059eb2f and 0x0059ebbe; its name is unknown.
 class fn_0059eb2f_owner
@@ -29,4 +34,27 @@ void fn_0059eb2f_owner::fn_0059eb2f( std::vector<tShip>& ships, tCompressedPosit
 		if ( !damage->field_0x25[14] && (int8u) reinterpret_cast<c_00546027*>( ship )->fn_00546264() )
 			fn_0059ebbe( ship, position );
 	}
+}
+
+// Tells the notifier about each character of the mission.
+// FUNCTION: STARFLEETOP 0x0059ec64
+void nAsyncScoreProcedures::tMissionComplete::fn_0059ec64()
+{
+	fn_0059ecdd();
+	fn_0059ed42();
+
+	tNotifierAgent agent;
+	for( std::vector<tServCharacter>::iterator it = field_ac.begin(); it != field_ac.end(); ++it )
+	{
+		agent.fn_005cbe74( it->GetID() );
+		agent.fn_005cbc48( it->GetID() );
+	}
+}
+
+// HYPOTHESIS: the elements of field_bc are streamable; their class is not recovered.
+// FUNCTION: STARFLEETOP 0x0059ecdd
+void nAsyncScoreProcedures::tMissionComplete::fn_0059ecdd()
+{
+	for( fn_00565382_Elem* it = field_bc.m4; it != field_bc.m8; ++it )
+		field_1c->fn_00714020( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d30c2().Get(), 3, (const nDataStore::tStreamable*)it );
 }
