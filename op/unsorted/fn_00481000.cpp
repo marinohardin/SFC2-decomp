@@ -132,6 +132,38 @@ bool __stdcall fn_00481a1c( int a, int b )
 	return found;
 }
 
+extern char g_0084a8a0[];
+long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: shows the vessel library for a race and a ship kind; the two controls are enabled
+// when exactly one ship of the list passes 0x00481c1d.
+// FUNCTION: STARFLEETOP 0x00481aef
+void tState_Skirmish::fn_00481aef( long race, long kind )
+{
+	field_0x1118 = "VesselLibrary";
+	field_0x10 = gObject_0092deb4->vfunction39();
+	((fn_0047da06_slots *)gObject_0092deb4)->vfunction38( race );
+	fn_004d31ed( field_0x1118, 0, g_0084a8a0, 640, 480 );
+	tShipUI *p = &field_0x14;
+	// MATCH-ONLY: the callee takes four words (ret 0x10); tShipUI.h declares three.
+	void ( tShipUI::*f )( int, int, int, int ) = (void ( tShipUI::* )( int, int, int, int ))&tShipUI::fn_004cd1db;
+	(p->*f)( race, kind, (int)"HULL_TEMPLATE", (int)field_0x1118 );
+	int count = 0;
+	do
+	{
+		if (((fn_0048270f_object *)this)->fn_00481c1d( &p->m_0c[p->m_100c] ))
+			count++;
+		p->fn_004cd2f6();
+	} while (field_0x14.m_100c != 0);
+	fn_004d34c5( 0x10018, count == 1 );
+	fn_004d34c5( 0x10019, count == 1 );
+	while (!((fn_0048270f_object *)this)->fn_00481c1d( &p->m_0c[p->m_100c] ))
+		p->fn_004cd2f6();
+	p->fn_004cd739();
+	field_0x0c = kind;
+	fn_004d33a8( 0x10026, kind - 1 );
+}
+
 // HYPOTHESIS: __stdcall (the callee pops its argument and reads no this).
 // FUNCTION: STARFLEETOP 0x00481bf2
 int __stdcall fn_00481bf2( int id )

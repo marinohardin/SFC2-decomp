@@ -529,6 +529,58 @@ void fn_0047da92_owner::fn_0047da92(int a1)
 	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
 }
 
+#include <sstream>
+#include "unsorted/fn_004d27fa_owner.h"
+
+// HYPOTHESIS: 0x0047dcb3 and 0x0047dd24 are members of one class: both use the byte at +0xe14.
+// 0x0047dac2 calls the first on its own object, and 0x0047dbbe uses the same member at +0xdb0.
+class fn_0047dd24_owner
+{
+public:
+	void fn_0047dac2( int code );
+	void fn_0047dbbe( const char *text, int seconds );
+	void fn_0047dcb3( const char *text, const std::string &name );
+	void fn_0047dd24();
+
+	char	pad00[0xdb0];
+	fn_004d27fa_owner	m_db0;
+	char	m_e14;
+};
+
+class c_005cf073_Object;
+c_005cf073_Object *fn_004bdc4d();
+const std::string &fn_004bdcb7();
+const std::string &fn_004bdcbd();
+const std::string &fn_004bdcc3();
+const std::string &fn_004bdcc9();
+
+// The getters at 0x004bdcb7 read no `this`, but the original passes the object in ecx.
+typedef const std::string &(__fastcall *fn_004bdcb7_getter)( void * );
+
+// Shows the message that a result code selects, with an empty text.
+// MATCH-ONLY: the four getters are claimed as free functions; the casts pass the object in ecx, as
+// to a member.
+// FUNCTION: STARFLEETOP 0x0047dac2
+void fn_0047dd24_owner::fn_0047dac2( int code )
+{
+	std::string text;
+	switch ( code )
+	{
+	default:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcb7 )( fn_004bdc4d() ) );
+		break;
+	case 5:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcbd )( fn_004bdc4d() ) );
+		break;
+	case 6:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc3 )( fn_004bdc4d() ) );
+		break;
+	case 9:
+		fn_0047dcb3( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc9 )( fn_004bdc4d() ) );
+		break;
+	}
+}
+
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
 class fn_0047db81_elem
 {
@@ -562,6 +614,21 @@ void fn_0047db81_owner::fn_0047db81()
 	gObject_0090b730.fn_0060ca42(0);
 }
 
+// HYPOTHESIS: the text pieces of the countdown line, as in unsorted/fn_00460000.cpp.
+extern const char g_00843190[];
+extern const char g_00844538[];
+
+// Shows a text and the time left, as minutes and two digits of seconds.
+// FUNCTION: STARFLEETOP 0x0047dbbe
+void fn_0047dd24_owner::fn_0047dbbe( const char *text, int seconds )
+{
+	std::stringstream stream;
+	int minutes = seconds / 60;
+	seconds = seconds % 60;
+	stream << text << g_00843190 << minutes << g_00844538 << ( seconds < 10 ? "0" : "" ) << seconds;
+	m_db0.fn_004d288f( "BigYesNoMessage" )->fn_004d2573( stream.str() );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f4;
 void fn_004d32c4(const char *);
@@ -578,18 +645,6 @@ void fn_0047dca6()
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f8;
 bool fn_004d31ed( const char *name, int arg, void *p, int width, int height );
-
-// HYPOTHESIS: 0x0047dcb3 and 0x0047dd24 are members of one class: both use the byte at +0xe14.
-class fn_0047dd24_owner
-{
-public:
-	void fn_0047dcb3( const char *text, const std::string &name );
-	void fn_0047dd24();
-
-	char	pad00[0xdb0];
-	fn_004d27fa_owner	m_db0;
-	char	m_e14;
-};
 
 // FUNCTION: STARFLEETOP 0x0047dcb3
 void fn_0047dd24_owner::fn_0047dcb3( const char *text, const std::string &name )

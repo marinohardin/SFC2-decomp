@@ -105,9 +105,9 @@ public:
 	// does not use the object.
 	void fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 );
 
-	// HYPOTHESIS: 0x0c is the first word after tGameState's, not used in the bodies recovered; 0x10 is
-	// the argument the helper at 0x004817ef gives the global manager's slot at +0x98.
-	char			fUnknown_000c[0x4];
+	// HYPOTHESIS: 0x0c is the ship kind 0x00481aef was last given; 0x10 is the argument the helper
+	// at 0x004817ef gives the global manager's slot at +0x98.
+	long			field_0x0c;
 	long			field_0x10;
 	// The ship display, constructed at 0x14 by 0x004cd034; the next member starts at 0x1118.
 	tShipUI			field_0x14;
