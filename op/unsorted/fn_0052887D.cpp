@@ -1,3 +1,4 @@
+#define tvectormath_all_members 1    // 0x00528b17 calls tPoint3::operator!=
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tAIData.h"
 #include "unsorted/tAICaptain.h"
@@ -48,12 +49,14 @@ public:
 };
 
 // HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its 0x10 bytes are what
-// the 0x1b4 allocated by 0x00528e62 leaves for it.
+// the 0x1b4 allocated by 0x00528e62 leaves for it. 0x00528b17 reads a point at +0 (kept as three
+// floats, without a constructor) and a path at +0xc.
 class fn_005288cb_Member
 {
 public:
     ~fn_005288cb_Member() { fn_005289fc(this); }
-    char pad_0[0x10];
+    float field_0[3];
+    class tRealitiveFlightPath* field_c;
 };
 
 // HYPOTHESIS: this is the destructor of the unnamed class constructed by 0x005288a4; the five
@@ -205,14 +208,16 @@ float __fastcall fn_00528a88(const float* value)
 class fn_00528a8b_Object
 {
 public:
-    fn_005288cb_Element* fn_00528a8b(long a, long b, long c);
-    fn_005288cb_Object* fn_00528e62(long a, unsigned char* index, long c);
+    fn_005288cb_Element* fn_00528a8b(long a, long b, char c);
+    fn_005288cb_Object* fn_00528e62(long a, unsigned char* index, char c);
 };
 
 void* __fastcall fn_0052899c(void* p, int, long a, long b);
 
+// HYPOTHESIS: one instruction too many, the zero loaded into edx for 0x0052899c; the original calls it
+// as the element's constructor.
 // FUNCTION: STARFLEETOP 0x00528a8b
-fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, long c)
+fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, char c)
 {
     unsigned char first;
     unsigned char index;
@@ -238,6 +243,84 @@ fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, long c)
     return element;
 }
 
+// HYPOTHESIS: the object at 0x008e1060 is the entity manager.
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: the first argument is a selector: with 0 at +0xc the path is relative to the entity at
+// +0x10, otherwise to the point at +0x14.
+// FUNCTION: STARFLEETOP 0x00528b17
+tRealitiveFlightPath *tObject_0096eca8::fn_00528b17(int *param_1, int param_2)
+{
+    const tObject_00528a11* selector = (const tObject_00528a11*)param_1;
+    if (param_2 == -1)
+        param_2 = selector->field_0x0;
+    unsigned char index;
+    fn_005288cb_Object* object = ((fn_00528a8b_Object*)this)->fn_00528e62(param_2, &index, 0);
+    if (!object)
+        return 0;
+    tRealitiveFlightPath* path;
+    if (selector->field_0xc == 0)
+    {
+        int other = selector->field_0x0 == param_2 ? selector->field_0x10 : selector->field_0x0;
+        if (other == -1)
+            return 0;
+        fn_005288cb_Element* element = ((fn_00528a8b_Object*)this)->fn_00528a8b(param_2, other, selector->field_0x20);
+        if (!element)
+            return 0;
+        if (param_2 == selector->field_0x0)
+        {
+            path = (tRealitiveFlightPath*)element->field_0[selector->field_0x4 * 5 + selector->field_0x8];
+            if (path && !g_008e1060.mFindID(path->field_10))
+            {
+                delete path;
+                path = 0;
+            }
+            if (!path)
+            {
+                tShipFlightPath* own = (tShipFlightPath*)fn_00528ddb(param_2, selector->field_0x4, selector->field_0x8, 0);
+                tShipFlightPath* target = (tShipFlightPath*)fn_00528ddb(other, 0, 4, selector->field_0x20);
+                path = new tRealitiveFlightPath(target, own, field_0x0);
+                element->field_0[selector->field_0x4 * 5 + selector->field_0x8] = (fn_00528532_Object*)path;
+            }
+        }
+        else
+        {
+            path = (tRealitiveFlightPath*)element->field_0[4];
+            if (path && !g_008e1060.mFindID(path->field_10))
+            {
+                delete path;
+                path = 0;
+            }
+            if (!path)
+            {
+                tShipFlightPath* own = (tShipFlightPath*)fn_00528ddb(param_2, 0, 4, selector->field_0x20);
+                tShipFlightPath* target = (tShipFlightPath*)fn_00528ddb(other, selector->field_0x4, selector->field_0x8, 0);
+                path = new tRealitiveFlightPath(target, own, field_0x0);
+                element->field_0[4] = (fn_00528532_Object*)path;
+            }
+        }
+    }
+    else
+    {
+        path = object->field_1a4.field_c;
+        if (path && (*(tPoint3*)object->field_1a4.field_0 != *(const tPoint3*)selector->field_0x14
+            || !g_008e1060.mFindID(path->field_10)))
+        {
+            delete path;
+            path = 0;
+        }
+        if (!path)
+        {
+            tShipFlightPath* own = (tShipFlightPath*)fn_00528ddb(selector->field_0x0, selector->field_0x4, selector->field_0x8, 0);
+            path = new tRealitiveFlightPath(own, *(const tPoint3*)selector->field_0x14, field_0x0);
+            object->field_1a4.field_c = path;
+        }
+    }
+    if (path)
+        path->vfunction2();
+    return path;
+}
+
 // FUNCTION: STARFLEETOP 0x00528dad
 void tObject_0096eca8::fn_00528dad(int aID)
 {
@@ -252,12 +335,27 @@ void tObject_0096eca8::fn_00528dad(int aID)
     }
 }
 
+// HYPOTHESIS: the object returned is a tShipFlightPath, by its constructor; the callers read it as a
+// tObject_00528ddb.
+// FUNCTION: STARFLEETOP 0x00528ddb
+tObject_00528ddb *tObject_0096eca8::fn_00528ddb(int aID, int param_2, int param_3, char param_4)
+{
+    fn_005288cb_Object* object = ((fn_00528a8b_Object*)this)->fn_00528e62(aID, 0, param_4);
+    if (!object)
+        return 0;
+    tShipFlightPath** path = (tShipFlightPath**)&object->field_0[param_2 * 5 + param_3];
+    if (!*path)
+        *path = new tShipFlightPath(aID, param_2, param_3, field_0x0);
+    (*path)->vfunction2();
+    return (tObject_00528ddb*)*path;
+}
+
 // HYPOTHESIS: the ID is an entity ID, and the object returned is the one the entity's AI data
 // keeps at +0x18, created on first use.
 // FUNCTION: STARFLEETOP 0x00528e62
-fn_005288cb_Object* fn_00528a8b_Object::fn_00528e62(long a, unsigned char* index, long c)
+fn_005288cb_Object* fn_00528a8b_Object::fn_00528e62(long a, unsigned char* index, char c)
 {
-    tAIData* data = g_p0090bed4->fn_0052327e(a, (char)c);
+    tAIData* data = g_p0090bed4->fn_0052327e(a, c);
     if (!data)
     {
         if (index)
@@ -270,9 +368,6 @@ fn_005288cb_Object* fn_00528a8b_Object::fn_00528e62(long a, unsigned char* index
         data->field_18 = new fn_005288cb_Object;
     return (fn_005288cb_Object*)data->field_18;
 }
-
-// HYPOTHESIS: the object at 0x008e1060 is the entity manager.
-extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: a __stdcall free function returning the distance between two entities by ID; the
 // float return is taken from the callee.
