@@ -1927,7 +1927,10 @@ void tAICaptain::fn_0051fce4()
 
 // HYPOTHESIS: differs only at 0x0051ff28, where the original widens here.x before size.x and this
 // build does the reverse. Tried without effect: -here.x + size.x, distance set before edge, and
-// here.x for distance in the first test. Worse: distance on the left of the second, edge first.
+// here.x for distance in the first test, -(here.x - size.x), here.x in an int local, edge.x set from
+// distance. Worse: distance on the left of the second, edge first, distance first in the second
+// block. A const reference for here gives the original's order at 0x0051ff28, but then widens here.y
+// before size.y is loaded at 0x0051ff43 (96.54%).
 // FUNCTION: STARFLEETOP 0x0051feca
 tPoint3 tAICaptain::fn_0051feca(tObject_0042496f *aShip)
 {
