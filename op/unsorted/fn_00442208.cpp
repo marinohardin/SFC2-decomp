@@ -82,8 +82,8 @@ public:
 #include "unsorted/fn_0040a5f5_Object.h"
 // fn_0040a5f5_Object is in that header; empty lines keep the line numbers.
 #include "unsorted/tDroneRack.h"
-
-
+#include "unsorted/tNetMsg_kRemoveItemFromStores.h"
+#include "unsorted/tNetMsg_kAddItemToStores.h"
 
 
 
@@ -452,6 +452,54 @@ void tNetMsg_kSetItemInStores::fn_004428a8( Data *data, bool b )
 		}
 		else
 			self->fn_0044249d( (int *)data, b );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00442913
+void tNetMsg_kRemoveItemFromStores::fn_00442913( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	// HYPOTHESIS: the two callees are claimed on another message class, but run on this object.
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 0 );
+	if( b != 2 && a != 2 )
+	{
+		data.field_0x8 -= c;
+		if( data.field_0x8 < 0 )
+			data.field_0x8 = 0;
+		((tNetMsg_kSetItemInStores *)this)->fn_004428a8( &data, 0 );
+	}
+	else
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+		tEngineeringOfficerSystem *system = (tEngineeringOfficerSystem *)ship->field_0xad4->vfunction77();
+		int count = system->field_b0 - c;
+		if( count < 0 )
+			count = 0;
+		system->field_b0 = count;
+		system->field_b4.vfunction3( (float)count );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004429a1
+void tNetMsg_kAddItemToStores::fn_004429a1( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 0 );
+	data.field_0x8 += c;
+	if( b != 2 && a != 2 )
+	{
+		data.field_0x8 = c;
+		((tNetMsg_kSetItemInStores *)this)->fn_004428a8( &data, 0 );
+	}
+	else
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+		tEngineeringOfficerSystem *system = (tEngineeringOfficerSystem *)ship->field_0xad4->vfunction77();
+		int count = system->field_b0 + c;
+		if( count < 0 )
+			count = 0;
+		system->field_b0 = count;
+		system->field_b4.vfunction3( (float)count );
 	}
 }
 

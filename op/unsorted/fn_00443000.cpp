@@ -73,17 +73,17 @@ void fn_00443299_Object::fn_00443299( int a )
 		ship->field_ad4->vfunction144( 0, a, 0, 7, -1 );
 }
 
-// HYPOTHESIS: the symbol table gives 0x004432c7 and 0x00443333 no class; they read an entity ID
-// at 0x4 as 0x00443299 does, and the entity found is a ship.
-class fn_004432c7_Object
-{
-public:
-	void fn_004432c7( float a );
-	int fn_00443333( int a, bool b );
+#include "unsorted/fn_004432c7_Object.h"
+// fn_004432c7_Object is in that header; empty lines keep the line numbers.
 
-	char field_0x0[0x4];
-	int field_0x4;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004432c7
 void fn_004432c7_Object::fn_004432c7( float a )
