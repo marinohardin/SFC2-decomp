@@ -35,7 +35,7 @@ public:
 	{
 	public:
 		tRequestChatServerInfoResponse();
-		virtual ~tRequestChatServerInfoResponse();
+		// The destructor is the compiler's: 0x005c8950 stores no vtable.
 
 		virtual void vfunction2( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
