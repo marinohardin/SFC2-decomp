@@ -88,6 +88,27 @@ tHexPoint tMapCtlrS::fn_005bb183( int param_1 )
 	return point;
 }
 
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// MATCH-ONLY: the map's value is read as the integer it is used as, as in unsorted/fn_005B7000.cpp.
+// FUNCTION: STARFLEETOP 0x005bb704
+int tMapCtlrS::fn_005bb704( int param_1, tMetaMapHex* param_2 )
+{
+	unsigned char count = 0;
+	std::vector< tHexPoint > points = param_2->fn_00539ff1( m_40, m_44 );
+	for( unsigned int i = 0; i < points.size(); i++ )
+	{
+		tMetaMapHex hex = ( (fn_005b77ce_owner*)this )->fn_005b77ce( points[i].fn_0055f269(), points[i].fn_005e8f21() );
+		if( param_1 == *(int32*)&( *hex.fn_0053a2fc().find( 0 ) ).second )
+		{
+			count++;
+		}
+	}
+	return count;
+}
+
 // FUNCTION: STARFLEETOP 0x005bb7d9
 int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
 {
@@ -129,6 +150,85 @@ void fn_005bbbcb_Object::fn_005bb86e( std::vector<nDatabase::tID>* param_1 )
 	tOptex::tGuard guard( &owner->m_18 );
 
 	owner->m_624.fn_0053f5d9( owner->m_624.end(), param_1->begin(), param_1->end() );
+}
+
+#include "Switch/Switch.h"
+#include "unsorted/fn_00555541_owner.h"
+#include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
+
+// The copies claimed in unsorted/fn_00552000.cpp, unsorted/fn_0053D691.cpp and unsorted/fn_0053E000.cpp.
+template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L );
+template<> std::vector< nDatabase::tID >::~vector();
+template<> std::vector< nDatabase::tID >::vector( const std::vector< nDatabase::tID >& x );
+
+// FUNCTION: STARFLEETOP 0x005bb8c4
+void tMapCtlrS::fn_005bb8c4( unsigned int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	nStoredProcedureArguments::tCreateAICharactersRequest request;
+	unsigned int count = m_614.size();
+	if( count <= 0 )
+	{
+		return;
+	}
+
+	if( count > param_1 )
+	{
+		std::vector<tAICharacterParameters>::iterator first = m_614.begin() + ( count - param_1 );
+		request.fn_00551ef4( first, m_614.end() );
+		m_614.erase( first, m_614.end() );
+	}
+	else
+	{
+		request.fn_00551ec0( m_614 );
+		m_614.clear();
+	}
+
+	m_60c->fn_00714020( m_610.Get(), 4, &request );
+}
+
+// HYPOTHESIS: the number of IDs sent beyond the caller's, doubled while the vector grows, and the
+// vector's size at the previous call.
+extern int g_0087011c;
+extern unsigned int g_00c388b0;
+
+// HYPOTHESIS: the casts: the request's two setters are claimed on fn_00555541_owner and the
+// vector's erase (0x0042b0fd) is known on fn_0042b0fd_owner.
+// FUNCTION: STARFLEETOP 0x005bb9d5
+void tMapCtlrS::fn_005bb9d5( unsigned int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	nStoredProcedureArguments::tKillCharactersRequest request;
+	unsigned int limit = param_1 + g_0087011c;
+	unsigned int count = m_624.size();
+	if( count == 0 )
+	{
+		return;
+	}
+
+	if( count > limit )
+	{
+		unsigned int kept = count - limit;
+		std::vector< nDatabase::tID >::iterator first = m_624.begin() + kept;
+		( (fn_00555541_owner*)&request )->fn_00555575( first, m_624.end() );
+		( (fn_0042b0fd_owner*)&m_624 )->fn_0042b0fd( first, m_624.end() );
+	}
+	else
+	{
+		( (fn_00555541_owner*)&request )->fn_00555541( m_624 );
+		( (fn_0042b0fd_owner*)&m_624 )->clear();
+	}
+
+	if( m_624.size() > g_00c388b0 )
+	{
+		g_0087011c *= 2;
+	}
+	g_00c388b0 = count;
+
+	m_60c->fn_00714020( m_610.Get(), 0xb, &request );
 }
 
 // FUNCTION: STARFLEETOP 0x005bbc61

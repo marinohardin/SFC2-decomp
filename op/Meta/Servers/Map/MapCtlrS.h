@@ -107,6 +107,13 @@ public:
 	int fn_005baa25( const std::string& param_1 );
 	// HYPOTHESIS: taken to be this class's: same optex, and it indexes the vectors at +0x650.
 	tHexPoint fn_005bb183( int param_1 );
+	// HYPOTHESIS: taken to be this class's, with the two below: the same optex, map size and
+	// vectors. It counts the hexes around param_2 whose value under the key 0 is param_1.
+	int fn_005bb704( int param_1, tMetaMapHex* param_2 );
+	// HYPOTHESIS: each sends the last elements of a vector (+0x614, +0x624) to the address at
+	// +0x610 and erases them; the argument limits their number.
+	void fn_005bb8c4( unsigned int param_1 );
+	void fn_005bb9d5( unsigned int param_1 );
 	// The callback the constructor builds (tMemberCallback<tMapCtlrS, unsigned long>, RTTI).
 	void fn_005bbb07( unsigned long param_1 );
 	// HYPOTHESIS: the member types follow the destructor; the ranges kept as char arrays are
