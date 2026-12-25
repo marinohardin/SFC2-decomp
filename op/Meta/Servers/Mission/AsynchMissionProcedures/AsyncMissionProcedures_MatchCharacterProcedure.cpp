@@ -17,7 +17,10 @@
 #include "unsorted/fn_00598e8d_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest.h"
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
+#include "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h"
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"
+#include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest__tSetPreparedMissionsIDResponse.h"
 #include "unsorted/nStoredProcedureArguments__tUpdatePreparedMissionRequest__tUpdatePreparedMissionResponse.h"
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
@@ -117,6 +120,91 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057d4ce( const nDataStore::tB
 	fn_00719050();
 	nStoredProcedureArguments::tSetPreparedMissionsIDRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ), field_320.GetCharacterID(), field_320.GetID(), false );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x24, &request );
+}
+
+// MATCH-ONLY: leaves no code. Its calls in 0x0057d63c take shares of VC6's inline budget, so that
+// tStreamable's assignment stays a call inside the ID's while the smart pointer's destructor is
+// expanded, as in the original. What used that budget there is not recovered.
+inline int fn_0057d63c_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// HYPOTHESIS: the callback for the answer to the request 0x0057d4ce sends. When the character
+// already has prepared missions, asks the database whether the ones its ID names still exist;
+// when the character is not available, stops as the two above do; else goes on with the match.
+// The names of the results 2 and 3 are not recovered; the log texts tell what they mean.
+// MATCH-ONLY: the casts reach the folded getters under the names the symbol table has (0x006fd600,
+// 0x00719490, 0x0058c2e1).
+// FUNCTION: STARFLEETOP 0x0057d63c
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057d63c( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+	fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this );
+	fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this );
+	fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this );
+	fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this );
+	fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this ); fn_0057d63c_budget( (const int*)this );
+
+	switch( (int32)( (tBaseException&)response ).tBaseException::GetFile() )
+	{
+	case nSwitch::tResponse::kSuccess:
+		fn_00404e8a( nLog::info, field_1ac ) << "Noted PreparedMissions ID in character" << nLog::report;
+		break;
+
+	case 2:
+		fn_00404e8a( nLog::error, field_1ac ) << "Character not available to set PreparedMissions ID" << nLog::report;
+		fn_0057de99();
+		return;
+
+	default:
+		{
+			fn_00404e8a( nLog::error, field_1ac ) << "Unknown error result from setting PreparedMissions ID" << nLog::report;
+			nException::tValidationFailed failed( "0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_MatchCharacterProcedure.cpp", 417 );
+			failed.ReportException();
+		}
+		break;
+
+	case 3:
+		fn_00404e8a( nLog::info, field_1ac ) << "Character already had PreparedMissions ID" << nLog::report;
+		fn_00719360( 10 );
+		field_310 = *(const nDatabase::tID*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1();
+		nStoredProcedureArguments::tExistPreparedMissionRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 10 ), field_310, false );
+		field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x32, &request );
+		return;
+	}
+
+	fn_0057da39();
+}
+
+// HYPOTHESIS: the callback for the answer to the request 0x0057d63c sends: when the character's
+// other prepared missions exist, calls slot 2; else has the database remove what is left of them
+// and sets the ID of this procedure's missions again.
+// MATCH-ONLY: the cast reaches the folded getter under the name the symbol table has (0x00719490).
+// FUNCTION: STARFLEETOP 0x0057d899
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057d899( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	if( response.field_10 )
+	{
+		vfunction3();
+	}
+	else
+	{
+		nStoredProcedureArguments::tKillPreparedMissionRequest killRequest;
+		killRequest.fKey = field_310;
+		killRequest.fFlag = false;
+		field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x36, &killRequest );
+
+		fn_00719050();
+		nStoredProcedureArguments::tSetPreparedMissionsIDRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ), field_320.GetCharacterID(), field_320.GetID(), true );
+		field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x24, &request );
+	}
 }
 
 namespace nAsyncMissionProcedures

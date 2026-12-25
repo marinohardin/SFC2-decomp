@@ -6,14 +6,14 @@
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-// HYPOTHESIS: only the member at +0x10, which the destructor destroys, is declared.
-namespace nStoredProcedureArguments { class tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse : public nSwitch::tResponse
-	{
-	public:
-		tSetPreparedMissionsIDResponse();
-		nDatabase::tID field_10;
-	};
-}
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest__tSetPreparedMissionsIDResponse.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00555d25
 nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse::tSetPreparedMissionsIDResponse()

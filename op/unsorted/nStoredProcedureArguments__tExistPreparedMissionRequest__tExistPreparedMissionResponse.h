@@ -18,8 +18,8 @@ public:
 	void fn_005507c5( nDataStore::tOutput& output ) const;
 	void fn_005507f0( nDataStore::tInput& input );
 
-protected:
-	bool field_10;	// HYPOTHESIS: the byte at +0x10, taken as a bool
+	// HYPOTHESIS: the byte at +0x10, taken as a bool; public because 0x0057d899 reads it inline.
+	bool field_10;
 }; }
 
 #endif	// nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse_h
