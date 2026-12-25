@@ -302,8 +302,8 @@ void fn_0048270f_object::fn_004827dc( unsigned char param_1 )
 	}
 }
 
-// HYPOTHESIS: finds the stored ship an entity stands for; __stdcall, as its caller sets no ecx
-// for it. The owner is unknown.
+// MATCH-ONLY: a __stdcall view of tState_Skirmish::fn_00482963 below, which reads ecx: the caller
+// here passes its own ecx on untouched, so it is probably a member of tState_Skirmish too.
 c_00546027 * __stdcall fn_00482963( tObject_0042496f *entity );
 
 // HYPOTHESIS: gives an entity the damage, the stores and the officers of its stored ship, with the
@@ -326,6 +326,39 @@ void __stdcall fn_004828ad( tObject_0042496f *entity )
 			mask.fn_00447b7a( entity );
 		}
 	}
+}
+
+#include "unsorted/tEntity.h"
+#include "unsorted/fn_00419be0_owner.h"
+
+// HYPOTHESIS: finds the ship an entity stands for: the one with the entity's database ID, in the
+// team with the entity's fleet ID.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x00482963
+c_00546027 *tState_Skirmish::fn_00482963( tObject_0042496f *entity )
+{
+	int id = ( (fn_00419be0_owner *)entity )->fn_00419be0();
+	if ( id )
+	{
+		int fleet = entity->field_0x60;
+		for ( std::vector< tPlayingTeamInfo >::iterator team = field_0x119c.begin(); team != field_0x119c.end(); ++team )
+		{
+			if ( fleet == team->field_0x28 )
+			{
+				for ( std::vector< tShip >::iterator ship = team->field_0x3c.begin(); ship != team->field_0x3c.end(); ++ship )
+				{
+					bool found;
+					{
+						nDatabase::tID shipID( id );
+						found = ship->GetID() == shipID;
+					}
+					if ( found )
+						return (c_00546027 *)ship;
+				}
+			}
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00482a18

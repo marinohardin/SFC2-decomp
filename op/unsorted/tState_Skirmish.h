@@ -52,6 +52,8 @@ class tString;
 class tShipSystemMask;
 class fn_0058b4b8_owner;
 class c_00468677_source;
+class c_00546027;
+class tObject_0042496f;
 
 // HYPOTHESIS: the class of the object at 0x1154; only the methods declared here are known.
 class fn_00482eef_Object
@@ -104,6 +106,8 @@ public:
 	void fn_00482671();	// HYPOTHESIS: a member, as 0x004824f6 calls it on this object.
 	void fn_00482688();
 	void fn_004826c4();
+	// HYPOTHESIS: finds the stored ship an entity stands for, in the teams at field_0x119c.
+	c_00546027 *fn_00482963( tObject_0042496f *entity );
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
 	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
 	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
