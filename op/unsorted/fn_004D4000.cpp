@@ -7,6 +7,9 @@
 #include "unsorted/tFleetEntry.h"	// tRadioGroup
 #include "unsorted/tSFCRadio.h"
 #include "unsorted/fn_004bf26c_owner.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "Tiger/tsay.h"
+#include "Tiger/tgthread.h"
 
 extern c_00c690d0_Object *g_p00c690d0;
 long fn_004d406d( const char* name );
@@ -25,6 +28,11 @@ public:
 #include "unsorted/tVisGroupAsset.h"
 
 void fn_0046abd1( int *param_1, int *param_2 );
+void fn_007364c0( char *aDest, const char *aSource );
+
+extern tSay g_00c693a0;
+extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
+typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 // FUNCTION: STARFLEETOP 0x004d406d
 long fn_004d406d( const char* name )
@@ -350,6 +358,34 @@ long tUIStage::fn_004d4877( long arg1, long arg2 )
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x004d48e1
+long tUIStage::fn_004d48e1( long arg1, long arg2, long arg3 )
+{
+	long result = -1;
+	tVisObject* id = fn_004d4687( arg1 );
+	tObjBase* group = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)id ) : 0;
+	if ( group )
+	{
+		tVisObject* childId = fn_004d4687( arg2 );
+		tSFCRadio* sfcRadio;
+		if ( arg3 == 0 && ( sfcRadio = dynamic_cast< tSFCRadio* >( ( (fn_00685ac0_owner*)group )->fn_00685ac0( (long)childId ) ) ) != 0 )
+		{
+			sfcRadio->fn_004bf1d1();
+			result = 0;
+		}
+		else
+		{
+			tRadioGroup* radio = dynamic_cast< tRadioGroup* >( ( (fn_00685ac0_owner*)group )->fn_00685ac0( (long)childId ) );
+			if ( radio )
+			{
+				radio->vfunction41( arg3 );
+				result = radio->vfunction20();
+			}
+		}
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x004d4996
 int tUIStage::fn_004d4996( long arg1, long arg2, long arg3 )
 {
@@ -367,6 +403,98 @@ int tUIStage::fn_004d4996( long arg1, long arg2, long arg3 )
 		}
 	}
 	return result;
+}
+
+// Loads the scene and centers it: arg3 and arg4 are the size it was made for.
+// FUNCTION: STARFLEETOP 0x004d4a02
+fn_004d3ef7_object* tUIStage::fn_004d4a02( long arg1, long arg2, long arg3, long arg4 )
+{
+	// HYPOTHESIS: arg2 is a flag, of which the original tests the low byte; set, it clears the surface.
+	if ( (char)arg2 && field_14 )
+		field_14->fn_00675470( 0, 0, 0, 1, 0 );
+	fn_004d3ef7_object* object = fn_004d3ef7( arg1 );
+	if ( object )
+	{
+		int width, height;
+		fn_0046abd1( &width, &height );
+		int dx = ( width - arg3 ) / 2;
+		int dy = ( height - arg4 ) / 2;
+		if ( dx || dy )
+		{
+			if ( !fn_004d482a( arg1, 0, dx, dy ) )
+			{
+				if ( !g_00c69414 )
+				{
+					const char* message = "tUIStage::mLoadAndCenterScene-- Can not center scene\n";
+					( (fn_006c9980_Message)LogThreadEvent )( message );
+					g_00c693a0.mSay( message );
+				}
+			}
+		}
+	}
+	return object;
+}
+
+// Writes the name with the prefix of the player's race before it.
+// FUNCTION: STARFLEETOP 0x004d4aac
+void tUIStage::fn_004d4aac( const char* name, char* buffer )
+{
+	int race = gObject_0092deb4->vfunction39();
+	tString text;
+	switch ( race )
+	{
+	case 0:
+		text = "F#";
+		break;
+	case 1:
+		text = "K#";
+		break;
+	case 2:
+		text = "R#";
+		break;
+	case 3:
+		text = "L#";
+		break;
+	case 4:
+		text = "H#";
+		break;
+	case 5:
+		text = "G#";
+		break;
+	case 6:
+		text = "I#";
+		break;
+	case 7:
+		text = "Z#";
+		break;
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+	case 12:
+	case 13:
+	case 14:
+	case 15:
+		text = "P#";
+		break;
+	case 16:
+		text = "O#";
+		break;
+	case 18:
+		text = "T#";
+		break;
+	case 19:
+		text = "D#";
+		break;
+	case 20:
+		text = "W#";
+		break;
+	case 21:
+		text = "J#";
+		break;
+	}
+	text += name;
+	fn_007364c0( buffer, text.mCharStr( 0 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x004d4cd0
