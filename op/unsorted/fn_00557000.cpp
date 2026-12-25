@@ -64,34 +64,6 @@ nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0
 	return output;
 }
 
-// HYPOTHESIS: the implicit memberwise copy constructor of the tree's value, written out.
-// FUNCTION: STARFLEETOP 0x005571ad
-fn_005572ff_Pair::fn_005572ff_Pair(const fn_005572ff_Pair& other)
-	: first(other.first), second(other.second)
-{
-}
-
-// MATCH-ONLY: never called; it makes VC6 emit tAuctionItem's implicit copy constructor
-// (0x00557200). Turning inlining off here would also turn it off inside that constructor.
-void fn_00557200_use( tAuctionItem* p, const tAuctionItem& item )
-{
-	new ((void*)p) tAuctionItem( item );
-}
-
-// The copy constructor is implicit.
-// FUNCTION: STARFLEETOP 0x00557200 ??0tAuctionItem@@QAE@ABV0@@Z
-
-// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
-#pragma inline_depth(0)
-void fn_005572ff_use( fn_005572ff_Pair* pair )
-{
-	pair->fn_005572ff_Pair::~fn_005572ff_Pair();
-}
-#pragma inline_depth()
-
-// The destructor is implicit.
-// FUNCTION: STARFLEETOP 0x005572ff ??1fn_005572ff_Pair@@QAE@XZ
-
 // The map, its tree and the node are in unsorted/fn_00557334_map.h; empty lines keep the line numbers.
 #include "unsorted/fn_00557334_map.h"
 

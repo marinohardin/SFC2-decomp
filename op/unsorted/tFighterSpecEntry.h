@@ -41,9 +41,9 @@ public:
 
     // Public: 0x0058c202 compares field_0c and field_40 directly.
     long field_0c;
-public:
+
     std::string field_10;	// read in place by 0x005897d4
-private:
+
     long field_20;
     long field_24;
     long field_28;
