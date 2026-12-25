@@ -12,6 +12,7 @@ class tEntity_ESG : public tEntity_Weapon
 {
 public:
 	tEntity_ESG();
+	virtual ~tEntity_ESG();
 
 	// Overrides tEntity's slot 3 (0x0041dea0).
 	virtual void vfunction3();
@@ -56,6 +57,7 @@ class tEntity_DirectFire : public tEntity_Weapon
 {
 public:
 	tEntity_DirectFire();
+	virtual ~tEntity_DirectFire();
 
 	// Overrides tEntity's slot 3 (0x0041cf1d).
 	virtual void vfunction3();

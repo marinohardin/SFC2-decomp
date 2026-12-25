@@ -60,6 +60,18 @@ void tEntityShip::fn_0041994b()
 	}
 }
 
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kDeepScan.h"
+
+// HYPOTHESIS: the command 0x27 is the one tPhysicalEntity's message handler reads as a deep scan.
+// FUNCTION: STARFLEETOP 0x004199c4
+void tEntityShip::vfunction76(int param_1)
+{
+	tNetMsg_kDeepScan msg;
+	msg.fID = fID;
+	gNetControl.mQueueMsg(&msg, 0x27, param_1, 0.0);
+}
+
 // HYPOTHESIS: a tEntityShip member; for each of 25 hardpoints the object at 0xad4 reports, it
 // looks up "HardPoint<n>" on the object at 0x88 and hands the point found to 0x00419a83.
 // FUNCTION: STARFLEETOP 0x004199f4

@@ -19,10 +19,43 @@ void fn_0040e689(tSFCStream &s);
 void fn_0040eafc(unsigned char *aValue, tSFCStream &s, unsigned char mode, char *aText);
 void fn_0040e691(tSFCStream &s);
 
+// FUNCTION: STARFLEETOP 0x0041ca85
+tEntity_DirectFire::tEntity_DirectFire()
+{
+	// MATCH-ONLY: the cast of +0x1f8; tEntity_Weapon.h does not yet declare the point there.
+	fClassification |= 0x40;
+	fProperties |= 5;
+	field_0x248 = 0;
+	((tPoint3 *)field_0x1f8)->mSet(0.0f, 0.0f, 0.0f);
+	field_0x249 = false;
+	field_0x24a.mSet(0.0f, 0.0f, 0.0f);
+	field_0x256 = false;
+	field_0x258 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0041cae2
 int tEntity_DirectFire::vfunction18()
 {
 	return 9;
+}
+
+// HYPOTHESIS: the ints at +0x1f0 and +0x1f4 are the shot's effects (tFx_Base); slot 10 ends them.
+// FUNCTION: STARFLEETOP 0x0041cae6
+// FUNCTION: STARFLEETOP 0x0041cb02
+tEntity_DirectFire::~tEntity_DirectFire()
+{
+	tFx_Base *&beam = *(tFx_Base **)&field_0x1f0;
+	if (beam)
+	{
+		beam->vfunction10();
+		beam = 0;
+	}
+	tFx_Base *&flash = *(tFx_Base **)&field_0x1f4;
+	if (flash)
+	{
+		flash->vfunction10();
+		flash = 0;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0041cb67
