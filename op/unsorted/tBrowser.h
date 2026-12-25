@@ -19,6 +19,9 @@ public:
 	virtual ~tBrowser();	// 0x0068b050
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tBrowser *scalar_deleting_destructor( unsigned char flags );
+	// 0x0068b860: sets the rectangle, parses the page into an item and takes it.
+	virtual void vfunction9( short left, short top, short right, short bottom );
+	void fn_0068b120();	// drops the parsed page; HYPOTHESIS: a vftable slot not declared here
 	virtual void vfunction24( const tString &s );	// 0x004c5744: assigns the string to field_68
 
 	unsigned char field_64[ 0x68 - 0x64 ];

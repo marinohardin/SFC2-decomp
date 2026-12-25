@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tBrowser.h"
+#include "unsorted/tHtmlParser.h"	// fn_0068d830_Item
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
@@ -14,4 +15,14 @@ tBrowser *tBrowser::scalar_deleting_destructor( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0068b120
+void tBrowser::fn_0068b120()
+{
+	if ( field_90 )
+	{
+		delete field_90;
+		field_90 = 0;
+	}
 }
