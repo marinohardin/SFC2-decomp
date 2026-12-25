@@ -87,9 +87,9 @@ void fn_00443299_Object::fn_00443299( int a )
 
 #include "unsorted/fn_004432c7_Object.h"
 // fn_004432c7_Object is in that header; empty lines keep the line numbers.
-
-
-
+#include "unsorted/tShieldSystem.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShipSystemManager.h"
 
 
 
@@ -153,12 +153,15 @@ struct fn_004433a9_entry
 	int field_0x4;
 };
 
+// The symbol table's name for the destructor (0x00443409) is a library's; 0x004434c3 calls it on
+// the object 0x004433a9 built.
 // HYPOTHESIS: the symbol table gives 0x004433a9, 0x00443430 and 0x0044347d no class; all three
 // use an array of entry pointers at 0x0 and its count at 0x4, and 0x004433a9 returns this.
 class fn_004433a9_Object
 {
 public:
 	fn_004433a9_Object( int count, int *values );
+	~fn_004433a9_Object();
 	int fn_00443430();
 	int fn_0044347d();
 
@@ -182,6 +185,14 @@ fn_004433a9_Object::fn_004433a9_Object( int count, int *values )
 		}
 	}
 	field_0x4 = count;
+}
+
+// FUNCTION: STARFLEETOP 0x00443409
+fn_004433a9_Object::~fn_004433a9_Object()
+{
+	for( int i = 0; i < field_0x4; i++ )
+		delete field_0x0[i];
+	delete [] field_0x0;
 }
 
 // FUNCTION: STARFLEETOP 0x00443430
@@ -214,4 +225,152 @@ int fn_004433a9_Object::fn_0044347d()
 		i = rand() % field_0x4;
 	while( field_0x0[i]->field_0x4 == 0 );
 	return field_0x0[i]->field_0x0;
+}
+
+// HYPOTHESIS: applies param_2 points of damage. param_1 is a system's index, or a group: -2 the
+// systems 0x31 to 0x49, -3 the six shields, -4 the systems 0x13 to 0x17, -5 any system, -1 none.
+// 0x00443270 is declared to return the base class; the source type of the casts here is
+// tRepairableShipSystem, as their target is.
+// HYPOTHESIS: every instruction agrees but the frame: the original gives the two order objects one
+// stack slot (ebp-0x18) and `this` its own; here the second object shares the slot of `this`, so
+// the frame is 4 bytes larger.
+// FUNCTION: STARFLEETOP 0x004434c3
+void tShipSystemManager::fn_004434c3( int param_1, int param_2 )
+{
+	int i;
+	switch( param_1 )
+	{
+	case -1:
+		break;
+	default:
+		if( param_1 > 0x1c && param_1 <= 0x22 )
+		{
+			tShieldGroup *shields = (tShieldGroup *)m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *shield = shields->fn_00441226( param_1 - 0x1d );
+				if( shield )
+					shield->vfunction53( param_2 );
+				else
+					((fn_00443299_Object *)this)->fn_00443299( param_2 );
+			}
+			else
+				((fn_00443299_Object *)this)->fn_00443299( param_2 );
+		}
+		else
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( param_1 ) );
+			if( system )
+				system->vfunction53( param_2 );
+			else
+				((fn_00443299_Object *)this)->fn_00443299( param_2 );
+		}
+		break;
+	case -2:
+		{
+			int values[25];
+			for( i = 0x31; i <= 0x49; i++ )
+				values[i - 0x31] = i;
+			fn_004433a9_Object order( 25, values );
+			int index = order.fn_00443430();
+			while( index != -1 )
+			{
+				tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( index ) );
+				int damage = param_2 ? rand() % param_2 + 1 : 0;
+				param_2 -= damage;
+				if( system )
+					system->vfunction53( damage );
+				else
+					((fn_00443299_Object *)this)->fn_00443299( damage );
+				index = order.fn_00443430();
+			}
+			index = order.fn_0044347d();
+			if( index != -1 )
+			{
+				tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( index ) );
+				if( system )
+					system->vfunction53( param_2 );
+				else
+					((fn_00443299_Object *)this)->fn_00443299( param_2 );
+			}
+		}
+		break;
+	case -3:
+		{
+			tShieldGroup *shields = (tShieldGroup *)m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *systems[6];
+				for( i = 0; i < 6; i++ )
+				{
+					systems[i] = shields->fn_00441226( i );
+					if( systems[i] )
+						systems[i]->vfunction53( param_2 );
+					else
+						((fn_00443299_Object *)this)->fn_00443299( param_2 );
+				}
+			}
+			else
+				((fn_00443299_Object *)this)->fn_00443299( param_2 );
+		}
+		break;
+	case -4:
+		{
+			int values[5];
+			for( i = 0x13; i <= 0x17; i++ )
+				values[i - 0x13] = i;
+			// The original passes 25 here too, so the constructor reads past the five values.
+			fn_004433a9_Object order( 25, values );
+			int index = order.fn_00443430();
+			while( index != -1 )
+			{
+				tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( index ) );
+				int damage = param_2 ? rand() % param_2 + 1 : 0;
+				param_2 -= damage;
+				if( system )
+					system->vfunction53( damage );
+				else
+					((fn_00443299_Object *)this)->fn_00443299( damage );
+				index = order.fn_00443430();
+			}
+			index = order.fn_0044347d();
+			if( index != -1 )
+			{
+				tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( index ) );
+				if( system )
+					system->vfunction53( param_2 );
+				else
+					((fn_00443299_Object *)this)->fn_00443299( param_2 );
+			}
+		}
+		break;
+	case -5:
+		{
+			int count = 0;
+			for( i = 0; i < 0x4a; i++ )
+				if( i != 0xc && ((fn_004432c7_Object *)this)->fn_00443270( i ) )
+					count++;
+			if( count )
+			{
+				int done = 0;
+				while( done < param_2 )
+				{
+					int index = rand() % 0x4a;
+					if( index != 0xc )
+					{
+						tIndividualShipSystem *system = ((fn_004432c7_Object *)this)->fn_00443270( index );
+						if( system )
+						{
+							int level = system->vfunction56() - 0x80;
+							if( level < 1 )
+								level = 0;
+							system->vfunction55( level );
+							done++;
+						}
+					}
+				}
+			}
+		}
+		break;
+	}
 }

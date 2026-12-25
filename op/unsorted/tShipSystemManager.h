@@ -34,8 +34,8 @@ public:
 
 	// HYPOTHESIS: the owning ship's entity ID; the constructor sets it to -1.
 	int m04;
-	// not set by the constructor
-	int m08;
+	// the owning ship (0x004434c3 reads its systems at +0xad4); not set by the constructor
+	class tEntityShip *m08;
 	// HYPOTHESIS: a std::vector of pointers, as in tTacticalStoresManager (the constructor copies
 	// an empty allocator byte and clears three pointers); the element type is not known.
 	fn_005717f7_vector m0c;
