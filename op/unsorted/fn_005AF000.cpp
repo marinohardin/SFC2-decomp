@@ -13,15 +13,21 @@ public:
 	void fn_0053e0e7( const fn_0053e0e7_object &other );
 };
 
-// HYPOTHESIS: two nested pairs ending in a vector of database IDs (~vector<tID> is 0x0053d691);
-// the implicit pair assignment and copy give the original's code. The owning class is not identified.
-class fn_005af139_object
-{
-public:
-	~fn_005af139_object();
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005af139_object.h"
 
-	std::pair< int, std::pair< int, std::vector< nDatabase::tID > > > field_00;
-};
+// The order of the characters' sort (0x005afb95): by the hex's first coordinate, then its second.
+// FUNCTION: STARFLEETOP 0x005af00b
+bool fn_005af00b( const tServCharacter& a, const tServCharacter& b )
+{
+	if( ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_0055f269() < ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_0055f269() )
+		return true;
+	if( ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_0055f269() == ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_0055f269()
+		&& ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_005e8f21() < ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_005e8f21() )
+		return true;
+	else
+		return false;
+}
 
 // FUNCTION: STARFLEETOP 0x005af139
 fn_005af139_object::~fn_005af139_object()
@@ -36,15 +42,7 @@ fn_005af139_object::~fn_005af139_object()
 
 
 
-// HYPOTHESIS: the owner of a vector of those at +0x84; the class is not identified.
-class fn_005af141_object
-{
-public:
-	bool fn_005af141( int value );
-
-	int field_00[0x21];
-	std::vector< fn_005b69e9_element > field_84;
-};
+#include "unsorted/fn_005af141_object.h"
 
 // MATCH-ONLY: the search as an inlined helper, so that the end is read before the start.
 inline fn_005b69e9_element* fn_005af141_find(fn_005b69e9_element* first, fn_005b69e9_element* last, int value )
