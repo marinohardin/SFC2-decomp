@@ -28,7 +28,7 @@ public:
     char pad_0cc[0xd0 - 0xcc];
     double m_d0;
     double m_d8;
-    long m_e0;
+    int m_e0;
 };
 
 #endif	// fn_004602b2_class_h

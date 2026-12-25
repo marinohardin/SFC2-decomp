@@ -1,3 +1,10 @@
+#include <string>
+
+// The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp, declared before the headers
+// below use the class.
+template <>
+bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim );
+
 #include "unsorted/tState_MetaLogon.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"

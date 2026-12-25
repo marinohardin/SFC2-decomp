@@ -13,7 +13,7 @@ public:
 	virtual void fn_vtbl_04();
 	virtual void fn_vtbl_08();
 	virtual void fn_vtbl_0C();
-	virtual void fn_vtbl_10();
+	virtual int fn_vtbl_10( const char *section, const char *key, int def );	// HYPOTHESIS: reads a number
 	virtual void fn_vtbl_14();
 	virtual char fn_vtbl_18( const char *section, const char *key, int def );
 	virtual void fn_vtbl_1C();

@@ -25,14 +25,11 @@ void fn_00460175()
 
 #include "unsorted/tObject_0090b730.h"
 
-class fn_005e8f25_object;
-
-// HYPOTHESIS: the object at 0x0090e008; only the non-virtual calls below are known.
+// HYPOTHESIS: the object at 0x0090e008; only the non-virtual call below is known.
 class fn_0090e008_class
 {
 public:
     void fn_005d46d3();
-    fn_005e8f25_object *fn_005e8f25();
 };
 
 extern fn_0090e008_class *g_0090e008;
@@ -88,17 +85,17 @@ void fn_0046018d_class::fn_0046018d()
 
 #include <string>
 
-// HYPOTHESIS: the owning class is not identified; the text at +0xac is a std::string
-// (assigned through std::string::assign at 0x0040428e).
-class fn_004601db_class
-{
-public:
-    std::string fn_004601db(const std::string &arg);
-    std::string fn_00460216(const std::string &arg);
+#include "unsorted/fn_004601db_class.h"
 
-    char pad_000[0xac];
-    std::string m_ac;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004601db
 std::string fn_004601db_class::fn_004601db(const std::string &arg)
@@ -117,9 +114,9 @@ std::string fn_004601db_class::fn_00460216(const std::string &arg)
 #include <time.h>
 #include "unsorted/fn_004d290d_object.h"
 
-// HYPOTHESIS: a free function that takes a panel name and a rectangle (the same call is made
-// from tPanelMgr.cpp); 0x0084411c holds a pointer to the panel name "Big Yes No".
-void fn_004d31ed(const char *arg, int a, int b, int width, int height);
+#include "unsorted/fn_004D3143.h"
+
+// 0x0084411c holds a pointer to the panel name "Big Yes No".
 extern char *g_0084411c;
 
 #include "unsorted/fn_004602b2_class.h"
@@ -161,7 +158,11 @@ void fn_004602b2_class::fn_004602b2(const std::string &text, int seconds, bool e
 }
 
 #include <sstream>
-#include "unsorted/fn_004d288f_object.h"
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_005e89fd_layout.h"
+
+// The string inserter (unsorted/fn_00404000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // HYPOTHESIS: the object fn_005e8f25 returns; a std::string sits at +0x48.
 class fn_005e8f25_object
@@ -177,8 +178,6 @@ extern const char g_00844538[];
 extern const char g_0083b8cc[];
 extern const char g_008443b0[];
 
-// The original calls the string inserter out of line (0x00404e8a, the SDK STL's sputc loop);
-// the stock STL's inserter inlines here, which shifts the registers of the stream code.
 // FUNCTION: STARFLEETOP 0x0046034f
 double fn_004602b2_class::fn_0046034f()
 {
@@ -197,29 +196,24 @@ double fn_004602b2_class::fn_0046034f()
         }
         else
         {
-            long seconds = (long)remaining;
-            if (seconds != m_e0)
+            if ((int)remaining != m_e0)
             {
-                m_e0 = seconds;
-                long minutes = seconds / 60;
-                seconds = seconds % 60;
+                m_e0 = (int)remaining;
+                int minutes = m_e0 / 60;
+                int seconds = m_e0 % 60;
                 std::stringstream stream;
-                stream << g_0090e008->fn_005e8f25()->m_48 << g_00843190 << minutes << g_00844538
-                       << (seconds < 10 ? "0" : "") << seconds << g_0083b8cc << m_bc;
-                m_2c.fn_004d288f(g_008443b0)->fn_004d2573(stream.str());
+                fn_00404e8a(fn_00404e8a(stream, ((fn_005e8f25_object *)((fn_005e89fd_layout *)g_0090e008)->fn_005e8f25())->m_48)
+                    << g_00843190 << minutes << g_00844538 << (seconds < 10 ? "0" : "") << seconds << g_0083b8cc, m_bc);
+                ((fn_004d27fa_owner *)&m_2c)->fn_004d288f(g_008443b0)->fn_004d2573(stream.str());
             }
         }
     }
     else
     {
-        m_2c.fn_004d288f(g_008443b0)->fn_004d2573(m_bc);
+        ((fn_004d27fa_owner *)&m_2c)->fn_004d288f(g_008443b0)->fn_004d2573(m_bc);
     }
     return remaining;
 }
-
-// HYPOTHESIS: closes the panel whose name 0x0084411c points to (the same call is made from
-// tPanelMgr.cpp).
-void fn_004d32c4(const char *arg);
 
 // FUNCTION: STARFLEETOP 0x0046052c
 void fn_004602b2_class::fn_0046052c()
@@ -239,8 +233,11 @@ void fn_004602b2_class::fn_00460539(const std::string &text, const std::string &
     if (name.empty())
     {
         fn_004d31ed(g_00844120, 0, 0, 0x280, 0x1e0);
-        m_2c.fn_004d288f(g_008443c0)->fn_004d2573(text);
-        m_94 = g_00844120;
+        ((fn_004d27fa_owner *)&m_2c)->fn_004d288f(g_008443c0)->fn_004d2573(text);
+        // MATCH-ONLY: the length is taken from the global, not the local; the original copies the
+        // pointer between two registers here, which a plain assignment does not.
+        const char *panel = g_00844120;
+        m_94.assign(panel, strlen(g_00844120));
     }
     else
     {

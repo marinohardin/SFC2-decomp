@@ -6,20 +6,20 @@
 #include <string>
 #include "unsorted/fn_004e2b02_ship_type.h"
 
-// HYPOTHESIS: what 0x00439afa constructs from a ship; neither its name nor what it is for is
-// recovered. Members after the string, if any, and +0x14 are not known.
-struct fn_00439afa_Object
-{
-    fn_00439afa_Object(fn_004e2b02_ship_type *param_1);
+#include "unsorted/fn_00439afa_Object.h"
 
-    float field_00;
-    float field_04;
-    float field_08;
-    float field_0c;
-    int field_10;
-    int field_14;
-    std::string field_18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00439afa
 fn_00439afa_Object::fn_00439afa_Object(fn_004e2b02_ship_type *param_1)

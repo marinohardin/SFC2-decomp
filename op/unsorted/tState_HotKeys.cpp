@@ -21,6 +21,7 @@ public:
 	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
+	virtual void vfunction15(c_0046aa10_message *msg);
 
 	// HYPOTHESIS: the return types.
 	void fn_0046b0f7();
@@ -170,6 +171,25 @@ void tState_HotKeys::vfunction3()
 			break;
 		}
 	}
+}
+
+extern Object_004c5b85 *g_0090e07c;
+
+// FUNCTION: STARFLEETOP 0x0046b325
+void tState_HotKeys::vfunction15(c_0046aa10_message *msg)
+{
+	if ( msg->m_04 != 0x103 )
+	{
+		if ( m_18 >= 0 )
+		{
+			if ( g_0090e07c )
+				g_0090e07c->fn_004c5ca1( (int)msg );
+			if ( msg->id == 0x100 )
+				msg->id = 0x10003;
+		}
+	}
+	else
+		msg->id = 0x10001;
 }
 
 // HYPOTHESIS: the names of the screens, by the number of the tab.

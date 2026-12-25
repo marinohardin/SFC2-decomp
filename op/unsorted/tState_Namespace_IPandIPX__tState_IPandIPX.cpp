@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
 #include "Tiger/tstring.h"
 #include "unsorted/tListBox_Select.h"
 #include "Tiger/tstringtag.h"
@@ -18,8 +19,10 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/C_0060e11e.h"
 #include "unsorted/fn_00432f3b_owner.h"
+#include "unsorted/fn_00465a67_node.h"
 
 C_0060e11e *fn_0060e11e();
+const char *fn_0060e0cf( short aIndex );
 void fn_004d32ef( long arg1, long arg2, long arg3 );
 
 // HYPOTHESIS: six pairs of control names and two value names.
@@ -35,6 +38,8 @@ void fn_004d3306( long arg1 );
 // HYPOTHESIS: screen name and descriptor, as in tState_GameConnections.
 extern const char *g_0084920c;
 extern char g_00849270[];
+// HYPOTHESIS: the name of the state 0x00474887 goes on to when the network is not ready.
+extern const char *g_00849208;
 // Pointers to the state names "multiplayer" and "CustomizeMultiplayer".
 extern const char *g_00849210;
 extern const char *g_00849220;
@@ -72,10 +77,12 @@ public:
 	virtual void vfunction3();	// slot 2
 	virtual bool vfunction4();
 	void fn_00474222();
+	// HYPOTHESIS: 0x00474e22 passes 0; 0x00474887 passes the first node of the session list, as an int.
+	void fn_0047435f( int param_1 );
 	// HYPOTHESIS: takes the index of an entry of the object 0x0060e11e returns.
 	void fn_004747b7( int index );
-	// HYPOTHESIS: the parameter's type; 0x00473e87 passes 0 and 1.
-	void fn_00474887( bool arg );
+	// An int, not a bool: it goes on to 0x00432cce without a widening; 0x00473e87 passes 0 and 1.
+	void fn_00474887( int param_1 );
 	void fn_00474e22();
 	void fn_00474baa( tString &line, const char *text, int start, int end, bool center );
 	void fn_00474cb0();
@@ -355,6 +362,85 @@ void tState_IPandIPX::fn_004747b7( int index )
 	field_0x0d0.fn_0046b800( 1 );
 }
 
+// It fills the list from the network's sessions, one line each, and restores the selection.
+// HYPOTHESIS: the member at +0x14 of the object 0x0060e11e returns is a std::string.
+// FUNCTION: STARFLEETOP 0x00474887
+void tState_IPandIPX::fn_00474887( int param_1 )
+{
+	field_0xc8->vfunction51();
+	bool ready;
+	int sessions = gNetControl.fn_00432cce( &ready, param_1 );
+	if (!ready)
+	{
+		gNetControl.fn_00433c46();
+		fn_00469e0c( g_00849208 );
+		return;
+	}
+	tString first;
+	tString wanted;
+	int selected = -1;
+	int count = 0;
+	for (fn_00465a67_node *node = (fn_00465a67_node *)sessions; node; node = node->next)
+	{
+		tString line;
+		if (count == 0)
+			first = node->name;
+		if (count == field_0x134)
+			wanted = node->name;
+		if (field_0x90 == node->name)
+			selected = count;
+		fn_00474baa( line, node->name, 0, 0xaf, false );
+		if (node->field_0xe0.m_0)
+		{
+			const char *script = fn_0060e0cf( node->field_0xe0.m_0 );
+			if (script)
+			{
+				C_0060e11e *entry = fn_0060e11e();
+				C_00472518 &settings = gObject_0090b730.fn_0060c97e();
+				settings.m_04 = node->field_0xe0.m_2;
+				gObject_0090b730.fn_0060c883( settings );
+				fn_00474baa( line, ((const std::string *)entry->m_14)->c_str(), 0xb9, 0x18b, true );
+			}
+			tString number;
+			short high = node->field_0xde;
+			number.mAppendInt32s( high, 1 );
+			number += "/";
+			short low = node->field_0xdc;
+			number.mAppendInt32s( low, 1 );
+			fn_00474baa( line, number.mCharStr( 0 ), 0x19f, 0x203, true );
+			number = "";
+			number.mAppendInt32s( node->field_0xe0.m_3, 1 );
+			fn_00474baa( line, number.mCharStr( 0 ), 0x217, 0x244, true );
+		}
+		fn_00474baa( line, " ", 0x276, 0x276, false );
+		if (field_0xc8)
+			field_0xc8->vfunction55( &line, -1, 0, -1 );
+		++count;
+	}
+	if (count == 0)
+		field_0x0d0.fn_0046b731();
+	if (field_0x134 != -1)
+	{
+		field_0x90 = wanted;
+		selected = field_0x134;
+		field_0x134 = -1;
+	}
+	if (selected != -1)
+	{
+		if (field_0xc8)
+			field_0xc8->vfunction70( selected );
+	}
+	else
+	{
+		field_0x90 = first;
+		field_0x130 = true;
+		if (field_0xc8)
+			field_0xc8->vfunction70( 0 );
+	}
+	field_0xc8->vfunction68( true, 0 );
+	fn_0047435f( sessions );
+}
+
 // HYPOTHESIS: 0x00474887 builds one list entry by calling this once per column.
 // FUNCTION: STARFLEETOP 0x00474baa
 void tState_IPandIPX::fn_00474baa( tString &line, const char *text, int start, int end, bool center )
@@ -401,6 +487,22 @@ void tState_IPandIPX::fn_00474db0( char *name, long index )
 	field_0x50 = tag->mGetString( index );
 	if (tag)
 		delete tag;
+}
+
+// FUNCTION: STARFLEETOP 0x00474e22
+void tState_IPandIPX::fn_00474e22()
+{
+	int event;
+	while ((event = gNetControl.fn_00431e3c()) != 0)
+	{
+		switch (event)
+		{
+		case 2:
+			field_0x130 = true;
+			fn_0047435f( false );
+			break;
+		}
+	}
 }
 
 }

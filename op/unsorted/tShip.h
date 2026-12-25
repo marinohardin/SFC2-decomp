@@ -126,6 +126,8 @@ public:
 	tShip( tSpecEntry* spec, int32s turnCreated, const std::string& name );
 	// No destructor is declared: the one at 0x0042801a, which 0x0056e095 calls, stores no
 	// vftable, so it is the compiler's own.
+	// 0x0045d230: copies the base and every member, the parts through their own assignments.
+	tShip& operator=( const tShip& source );
 
 	// vtable slot 1 of the tStreamable base (0x0054595b).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

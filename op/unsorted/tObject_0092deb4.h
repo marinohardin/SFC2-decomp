@@ -4,6 +4,7 @@
 #ifndef tObject_0092deb4_h
 #define tObject_0092deb4_h 1
 
+struct tPoint3;
 class tString;
 class tShipSystemMask;
 class fn_0042a480_object;
@@ -43,7 +44,7 @@ public:
 	// HYPOTHESIS: takes an index below vfunction9's count.
 	virtual void vfunction15(int index);
 	virtual void vfunction16(int player, unsigned int index);	// HYPOTHESIS: 0x00472ba9 calls it for another player's ship, slot 15 for its own.
-	virtual void vfunction17();
+	virtual void vfunction17(int player);	// HYPOTHESIS: 0x004725e5 passes the player whose team it removes.
 	virtual void vfunction18();
 	virtual char *vfunction19(int index);
 	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
@@ -103,8 +104,8 @@ public:
 	virtual void vfunction61();
 	virtual void vfunction62();
 	virtual void vfunction63();
-	virtual void vfunction64();
-	virtual void vfunction65();
+	virtual void vfunction64(tPoint3 aPoint);	// HYPOTHESIS: 0x0045a8e2 passes a point of the map.
+	virtual tPoint3 vfunction65();	// HYPOTHESIS: returns a point; 0x0045a9c4 places a ship there.
 	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
 	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.

@@ -14,10 +14,12 @@ class tMapObject {
 public:
 	tMapObject( int param1, int param2, int param3, bool param4, int param5, int param6, std::string param7 );
 	virtual ~tMapObject();
-	char pad04[0x08];
+	int m04;	// HYPOTHESIS: the type, an index into the table of names (0x0046b995)
+	char pad08[0x04];
 	int m0c;
 	std::string m10;
-	char pad20[0x08];
+	int m20;	// HYPOTHESIS: the column and row (0x0046be61)
+	int m24;
 	bool m28;
 };
 

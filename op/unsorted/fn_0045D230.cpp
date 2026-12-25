@@ -6,6 +6,28 @@
 extern float g_008438ac[];
 void fn_004d319b( long arg1, float arg2 );
 
+#include "unsorted/tShip.h"
+
+// FUNCTION: STARFLEETOP 0x0045d230
+tShip& tShip::operator=( const tShip& source )
+{
+	tDatabaseObject::operator=( source );
+	field_0x48 = source.field_0x48;
+	field_0x58 = source.field_0x58;
+	field_0x5c = source.field_0x5c;
+	field_0x60 = source.field_0x60;
+	field_0x64 = source.field_0x64;
+	field_0x68 = source.field_0x68;
+	field_0x6c = source.field_0x6c;
+	field_0x7c = source.field_0x7c;
+	field_0x80 = source.field_0x80;
+	field_0x90.fn_00450e41( source.field_0x90 );
+	field_0x100.fn_004457b7( source.field_0x100 );
+	field_0x30c = source.field_0x30c;
+	field_0x430 = source.field_0x430;
+	return *this;
+}
+
 #include "unsorted/fn_0045d3ad_Object.h"
 // The class is in unsorted/fn_0045d3ad_Object.h; empty lines keep the line numbers.
 

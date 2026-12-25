@@ -29,6 +29,8 @@ public:
 	tMatchedMission( const tMatchedMission& other );
 	// 0x0053c7ae
 	virtual ~tMatchedMission();
+	// 0x0045bd12
+	tMatchedMission& operator=( const tMatchedMission& other );
 
 	// 0x0053c8b4
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
