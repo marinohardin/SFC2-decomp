@@ -22,6 +22,8 @@ namespace nSwitch
 class tPlayerInfoPanel : public tMetaClientPanel
 {
 public:
+	// 0x005fe8b2; 0x005ff967 allocates 0x120 bytes for it.
+	tPlayerInfoPanel();
 	virtual ~tPlayerInfoPanel();
 	virtual bool fn_slot3();
 	virtual void fn_slot4();

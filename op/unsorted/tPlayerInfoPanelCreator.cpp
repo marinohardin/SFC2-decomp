@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tPlayerInfoPanelCreator.h"
+#include "unsorted/tPlayerInfoPanel.h"
 
 // FUNCTION: STARFLEETOP 0x005ff8d3
 tPlayerInfoPanelCreator::tPlayerInfoPanelCreator()
@@ -15,4 +16,12 @@ tPlayerInfoPanelCreator::tPlayerInfoPanelCreator()
 // FUNCTION: STARFLEETOP 0x005ff95c
 tPlayerInfoPanelCreator::~tPlayerInfoPanelCreator()
 {
+}
+
+// HYPOTHESIS: the original leaves the new object in eax; the base declares the slot as void, so
+// it is discarded here.
+// FUNCTION: STARFLEETOP 0x005ff967
+void tPlayerInfoPanelCreator::vfunction3()
+{
+	new tPlayerInfoPanel;
 }
