@@ -19,6 +19,10 @@ namespace nSwitch { class tSwitchDirectory; }
 // Only the prefix of the virtual table needed for the default pipe is declared.
 namespace nSwitch { class tInterSwitchConnection : public tRefCount
 {
+public:
+	// Name from RTTI; declared here so that its own header can define it.
+	class tInterSwitchHeader;
+
 protected:
 	tInterSwitchConnection();	// 0x0071d960
 	virtual ~tInterSwitchConnection();

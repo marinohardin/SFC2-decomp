@@ -20,6 +20,9 @@ namespace nSwitch
 	class tAsyncProcedure
 	{
 	public:
+		// Name from RTTI; declared here so that its own header can define it.
+		class tAsyncProcedureException;
+
 		tAsyncProcedure();
 		virtual ~tAsyncProcedure();
 		void* scalar_deleting_destructor(unsigned char flags);

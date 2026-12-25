@@ -14,14 +14,19 @@ namespace nSwitch { class tObject_007197c0;
 	// The calls at 0x0071adab and 0x0071adb6 use the same tImpl receiver.
 	// HYPOTHESIS: +0x20 guards the current procedures (the assertion at
 	// 0x0071b36c names pCurProcedures), +0x38 the IDs available for reuse.
-	// HYPOTHESIS: slot 3 (0x0071b4b0) is not declared yet; the results of slots 1 and 2
+	// HYPOTHESIS: the results of slots 1 and 2
 	// (0x0071a8c0, 0x0071aaa0) are not known to be void.
 	class tAsyncDataHandler::tImpl
 	{
 	public:
+		// Name from RTTI, spelled as there; declared here so that its own header can define it.
+		class tAsyncDataHandlerExcpetion;
+
 		virtual ~tImpl();	// slot 0
 		virtual void fn_slot1( int32u arg, tCallback<tAsyncProcedure**>* callback );
 		virtual void fn_slot2( int32u arg1, int32u arg2 );
+		// 0x0071b4b0 (ret 4): sign-extends the word it is given. HYPOTHESIS: the result.
+		virtual void fn_slot3( int16 id );
 
 		typedef tSingleAccessWrapper< std::vector<tObject_007197c0*> > tProcedures;
 		void fn_0071afa0( nSwitch::tObject_007197c0* procedure );

@@ -3,10 +3,25 @@
 #ifndef tHTMLLine_h
 #define tHTMLLine_h 1
 
+#include <vector>
+
+struct tPoint;
+
+// Vftable 0x007b8810, ten slots; 4 and 9 are pure. HYPOTHESIS: the types, from the shared bodies'
+// results and stack clean-up and from tParagraphBreak's overrides.
 class tHTMLLine
 {
 public:
 	virtual ~tHTMLLine();
+	virtual bool vfunction2();	// 0x00673900: returns false
+	virtual bool vfunction3();	// 0x00673940: returns true
+	virtual void vfunction4( int a );	// 0x006d1e40: empty
+	virtual void vfunction5( int a, tPoint *point, int c, int d ) = 0;
+	virtual short vfunction6( int a );	// 0x0068eec0: returns 0
+	virtual int vfunction7( int a );	// 0x0068eed0: returns -1
+	virtual void vfunction8( int a );	// 0x006d1e40: empty
+	virtual void vfunction9( int a, int b, int c );	// 0x0068eee0: empty
+	virtual void vfunction10( std::vector<tHTMLLine*> *lines, int b ) = 0;
 	// MATCH-ONLY: the deleting destructor spelled out (unsorted/tHTMLLine.cpp).
 	tHTMLLine *fn_0068eef0( unsigned char flags );
 };

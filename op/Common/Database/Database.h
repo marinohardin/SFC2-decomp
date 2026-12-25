@@ -58,6 +58,23 @@ private:
 class tDatabase
 {
 public:
+	// The entry of fLocks; the names and signatures are the SDK's, the offsets are the
+	// constructor's stores. HYPOTHESIS: the members' names; what the byte at +0 says.
+	class tLockInfo
+	{
+	public:
+		tLockInfo( int32u lockID, long param_2, tDatabaseObject* pObject );	// 0x007038e0
+		bool operator<( const tLockInfo& other ) const;	// 0x00703900
+		bool operator<( int32u lockID ) const;	// 0x00703920
+		bool operator==( int32u lockID ) const;	// 0x00703930
+
+	protected:
+		bool				field_00;	// the constructor sets it
+		int32u				field_04;	// what the operators compare
+		long				field_08;
+		tDatabaseObject*	field_0c;
+	};
+
 	tDatabase( tDatabaseStorage* storage );
 	virtual ~tDatabase();
 
