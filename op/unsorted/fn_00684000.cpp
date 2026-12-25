@@ -51,3 +51,23 @@ fn_006848e0_object *fn_006848e0_object::fn_006848e0( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+#include "unsorted/tFleetEntry.h"
+#include "unsorted/tValueBase.h"
+#include "unsorted/tConnectManager.h"
+
+// MATCH-ONLY: the original inlines this into 0x00684940; the copy at 0x004a0384 is not claimed.
+inline void tNotifiee::fn_004a0384()
+{
+	if ( field_0x4 )
+		field_0x4->fn_00671410( this );
+	field_0x4 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00684940
+tVisNotifiee::~tVisNotifiee()
+{
+	const char *name = m08.mCharStr();
+	if ( g_00c68b94 )
+		g_00c68b94->vfunction3( this, name );
+}

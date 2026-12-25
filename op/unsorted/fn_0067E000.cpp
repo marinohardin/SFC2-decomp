@@ -55,6 +55,54 @@ void tSeqScene::vfunction37( tAsset *asset )
 		fn_0067e430( item->field_04, 0 );
 }
 
+// HYPOTHESIS: the slots of tRadioGroup's vftable past tVisObject's: slot 41 (0x0067e870) takes one
+// word, which 0x0067e7d0 builds as a tPoint; tVisGroup.h declares that slot without an argument,
+// because tSeqScene's takes none.
+class fn_0067e7d0_slots : public tVisObject
+{
+public:
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41( int id );
+	virtual void vfunction42( tPoint pt );
+};
+
+// FUNCTION: STARFLEETOP 0x0067e7d0
+bool tRadioGroup::vfunction31_for_tVisGroup(int *param_1)
+{
+	if ( param_1[0] == 9 )
+	{
+		tVisObject *button = (tVisObject*) param_1[4];
+		if ( (int) button == field_104 )
+			return true;
+		// A button's id is its place among the children, the last child's being 1.
+		int before = 0;
+		int count = 0;
+		bool found = false;
+		for ( tVisObject *child = field_24; child; child = child->field_04 )
+		{
+			if ( child == button )
+				found = true;
+			else if ( !found )
+				before++;
+			count++;
+		}
+		int id = count - before;
+		if ( found )
+		{
+			if ( field_104 )
+				fn_0067e790( (tVisGroup*) field_104 );
+			field_108 = field_10c;
+			field_10c = id;
+			field_104 = (int) button;
+			( (fn_0067e7d0_slots*) (tVisObject*) this )->vfunction42( tPoint( 0, 0 ) );
+		}
+	}
+	return tVisGroup::vfunction31( (c_tListBox_Base_Event*) param_1 );
+}
+
 // FUNCTION: STARFLEETOP 0x0067e870
 void tRadioGroup::fn_0067e870( int param_1 )
 {
