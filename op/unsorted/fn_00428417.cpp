@@ -168,6 +168,36 @@ fn_004287c3_Holder::fn_004287c3_Holder()
 {
 }
 
+#include "unsorted/fn_00524933.h"
+
+// HYPOTHESIS: 8-byte entries; the element type is unknown.
+extern short g_008f5280[][4];
+
+// MATCH-ONLY: the original has a member array of fn_004e2895_field148_type at +0x174; the shared
+// header keeps its bytes, so the elements are constructed here in place.
+// FUNCTION: STARFLEETOP 0x004287d9
+fn_004288d1_Object::fn_004288d1_Object( tEntityShip *pShip )
+	: fn_004288d1_Data( pShip )
+{
+	int i;
+	for( i = 0; i < 10; i++ )
+	{
+		((fn_004e2895_field148_type *)field_174[i])->fn_004e2895_field148_type::fn_004e2895_field148_type();
+	}
+	fn_00524933_Entry *entries[10];
+	for( i = 0; i < 10; i++ )
+	{
+		entries[i] = (fn_00524933_Entry *)g_008f5280[i];
+	}
+	field_20dc = (fn_004afa40_Array *)new fn_00524933( entries, 10 );
+	for( i = 0; i < 25; i++ )
+	{
+		field_6c[i] = 0;
+		field_d0[i] = 0;
+		field_08[i] = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00428888
 fn_004288d1_Object::~fn_004288d1_Object()
 {
@@ -211,9 +241,6 @@ void fn_004288d1_Object::fn_00428b63()
 		}
 	}
 }
-
-// HYPOTHESIS: 8-byte entries; the element type is unknown.
-extern short g_008f5280[][4];
 
 // FUNCTION: STARFLEETOP 0x00428bcc
 short* __stdcall fn_00428bcc( int index )

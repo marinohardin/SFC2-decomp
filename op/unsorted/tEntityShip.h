@@ -361,6 +361,7 @@ public:
 class fn_004288d1_Object : public fn_004288d1_Data
 {
 public:
+	fn_004288d1_Object( tEntityShip *pShip );	// 0x004287d9
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
 	void fn_00428b63();

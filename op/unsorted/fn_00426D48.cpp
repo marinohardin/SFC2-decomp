@@ -18,7 +18,6 @@
 
 tMatchedMission *fn_005edc3b();
 C_0060e11e *fn_0060e11e();
-char __fastcall fn_00522a09( fn_0090bed4_Object *self, int, void *pTeam );
 
 // MATCH-ONLY: 0x00427145 returns a copy of the mission by value, and the original's local is that
 // result. Its claimed declaration spells the hidden result pointer out as a parameter, so this holds
@@ -43,20 +42,6 @@ private:
 	char fBytes[sizeof( tMatchedMission )];
 };
 
-// MATCH-ONLY: 0x00522a09 is claimed as a free __fastcall function with a dummy edx argument, which
-// would load edx here; the original calls it as a member with one stack argument.
-typedef char (fn_0090bed4_Object::*fn_00522a09_member)( void *pTeam );
-inline fn_00522a09_member AsMember( char (__fastcall *function)( fn_0090bed4_Object *, int, void * ) )
-{
-	union
-	{
-		char (__fastcall *function)( fn_0090bed4_Object *, int, void * );
-		fn_00522a09_member member;
-	} call;
-	call.function = function;
-	return call.member;
-}
-
 // HYPOTHESIS: an inline member of the team object that sets its race and a copy of it.
 inline void SetRace( fn_00426988_Class *pTeam, int aRace )
 {
@@ -78,7 +63,7 @@ std::vector<int> *tObject_0090be60::fn_00426f1a( int aValue )
 	if( field_0x54[aValue] == 0 )
 	{
 		field_0x54[aValue] = (tObject_00426ca8 *)new fn_00426988_Class( aValue );
-		(g_p0090bed4->*AsMember( fn_00522a09 ))( field_0x54[aValue] );
+		g_p0090bed4->fn_00522a09( field_0x54[aValue] );
 		if( gObject_0090b730.fn_0060ca56() )
 		{
 			fn_00426f1a_Mission mission( fn_005edc3b() );
