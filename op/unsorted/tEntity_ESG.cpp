@@ -113,6 +113,23 @@ void tEntity_ESG::vfunction71()
 		field_0x254 = g_0084b47c->vfunction15(3, field_0x1c4);
 }
 
+// FUNCTION: STARFLEETOP 0x0041de27
+void tEntity_ESG::vfunction72()
+{
+	if (field_0x254)
+	{
+		if (field_0x1c0 == 1)
+			g_0084b47c->vfunction16(field_0x254, 0, field_0x1c4);
+		else if (field_0x1c0 == 2)
+			g_0084b47c->vfunction16(field_0x254, 1, field_0x1c4);
+		else if (field_0x1c0 == 4)
+			g_0084b47c->vfunction16(field_0x254, 2, field_0x1c4);
+		else if (field_0x1c0 == 0)
+			g_0084b47c->vfunction16(field_0x254, 3, field_0x1c4);
+		field_0x254 = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0041dea0
 void tEntity_ESG::vfunction3()
 {
