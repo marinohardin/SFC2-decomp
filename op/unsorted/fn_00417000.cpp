@@ -8,8 +8,10 @@
 #include "unsorted/tEntity_Mine.h"
 #include "unsorted/tEntity_Transporter.h"
 #include "unsorted/tObject_0040ce21.h"
+#include "Source/shipsys/tractor.h"
 
 extern tEntityMgr g_008e1060;
+extern tObject_00455897 *g_0090be5c;	// the tractor clumps
 
 // HYPOTHESIS: turns three angles by the ship's rates (30 steps to the unit of time), up to their
 // targets. The first block stores its target in the second value, as the original does.
@@ -162,6 +164,14 @@ void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float
 	field_92a = (short)(fn_00737fa4(x) * maxX * field_a34[0]);
 	field_92c = (short)(fn_00737fa4(y) * maxY * field_a34[1]);
 	field_92e = (short)(fn_00737fa4(z) * maxZ * field_a34[2]);
+}
+
+// FUNCTION: STARFLEETOP 0x00417b2a
+void tEntityShip::vfunction72(tPoint3 *param_1, float param_2)
+{
+	tObject_0045565f *item = g_0090be5c->fn_00455a40(field_0x194);
+	if (item)
+		*param_1 = item->field_0x10;
 }
 
 // HYPOTHESIS: keeps the current position as the last one and moves the entity to the point.

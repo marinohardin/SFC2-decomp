@@ -5,8 +5,8 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tDropListData.h"
 #include "unsorted/tDropItem.h"
-
 class tObject;
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 class fn_00534461_entry;
 template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 // FUNCTION: STARFLEETOP 0x004c19ab ??_GtDropList@@UAEPAXI@Z

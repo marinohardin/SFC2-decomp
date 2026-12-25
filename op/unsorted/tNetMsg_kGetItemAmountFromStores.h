@@ -16,8 +16,8 @@ struct tNetMsg_kGetItemAmountFromStores: public tNetMsg
 	// carries the first two; the third goes to the local call only. Neither sets field_0xc.
 	void fn_00442102( int a, int b, int c );
 	void fn_00442185( int a, int b, int c );
-	void fn_00442a5f( int a, int b, int c );
-	void fn_00442a96( int a, int b, int c );
+	int fn_00442a5f( int a, int b, int c );
+	int fn_00442a96( int a, int b, int c );
 
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 

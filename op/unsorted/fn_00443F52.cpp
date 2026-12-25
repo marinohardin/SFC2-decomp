@@ -18,16 +18,16 @@ struct fn_00443f52_entry
 	bool	flag;
 };
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence: a vector of entry pointers
-// at +0xc.
-class fn_00443f52_owner
-{
-public:
-	void fn_00443f52( int key, float value, bool flag );
+#include "unsorted/fn_00443f52_owner.h"
 
-	char	pad00[0xc];
-	std::vector< fn_00534461_entry* >	fEntries;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00443f52
 void fn_00443f52_owner::fn_00443f52( int key, float value, bool flag )

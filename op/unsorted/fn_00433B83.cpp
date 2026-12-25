@@ -69,22 +69,22 @@ void tNetControl::fn_00433c7e( int a, int b )
 	field_8D00->fn_vtbl_2C( 0x20000000, &g_008f5b2c, b, a, 10 );
 }
 
-// HYPOTHESIS: the 0x180-byte record 0x00432e26 builds and slot 0x30 of field_8D00 fills; its
-// name is not known. field_20 is compared with the 0x1000 that fn_00433d8a sends.
-class c_00432e26
-{
-public:
-	c_00432e26();
-	virtual ~c_00432e26() {}
+// The class is in unsorted/c_00432e26.h; empty lines keep the line numbers.
+#include "unsorted/c_00432e26.h"
 
-	fn_0060f640_str field_4;
-	char pad10[ 0x20 - 0x10 ];
-	int field_20;
-	char pad24[ 0x28 - 0x24 ];
-	char field_28[ 10 ];	// the bytes fn_00433ca0 copies to its fn_004309ad_Object
-	char pad32[ 0x17c - 0x32 ];
-	short field_17C;	// HYPOTHESIS: how many bytes field_28 holds
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a node of the list at field_8CC0: the next node, a name and the
 // member whose address fn_00433ca0 passes to slot 0x30 of field_8D00.

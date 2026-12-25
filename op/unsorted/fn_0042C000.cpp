@@ -27,8 +27,8 @@ void fn_0042c948(void* dest, const void* src);
 
 
 
-
-
+// tShipCache's implicit destructor; the copy constructor below emits the class's vftable.
+// FUNCTION: STARFLEETOP 0x0042a863 ??1tShipCache@tServCharacter@@UAE@XZ
 
 
 
@@ -712,7 +712,8 @@ template<> tInput& operator>>( tInput& input, std::vector< tServCharacter::tShip
 
 
 // HYPOTHESIS: the key of fn_0042c360_Value is a pair of ints compared as std::pair's operator<
-// (first, then second). Unclaimed: 0x0042c8f7 is folded with other compares (0x0042c4e6, 0x005ea63f).
+// (first, then second). The same body is folded with other compares (0x0042c4e6, 0x005ea63f).
+// FUNCTION: STARFLEETOP 0x0042c8f7
 bool fn_0042c8f7(const fn_0042c360_Value& left, const fn_0042c360_Value& right)
 {
 	const int* x = (const int*)left.m00_data;
@@ -808,6 +809,9 @@ tServCharacter::tShipCache::tShipCache( const tShipCache& other )
 {
 }
 
+// The implicit destructor's deleting one.
+// FUNCTION: STARFLEETOP 0x0042cb29 ??_GtShipCache@tServCharacter@@UAEPAXI@Z
+
 // The game's out-of-line copy of the library's vector::reserve (<vector>) for the ship caches of
 // tServCharacter, called by the stream operator 0x0042c863.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c91b.
@@ -871,13 +875,12 @@ tSettings* fn_005d481f();
 // tCampaignInfo, with the stream constructor 0x0042cd23 uses.
 #include "unsorted/tCampaignInfo.h"
 
-
-
-
-
-
-
-
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); tCampaignInfo's destructor calls it under that name.
+template<> inline std::vector<long>::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
 
 
 
@@ -937,13 +940,13 @@ fn_0042cd23_Class::fn_0042cd23_Class()
 	m00 = info.m_48;
 }
 
-// 0x0042ceae is tCampaignInfo's implicit destructor (it stores no vftable). Unclaimed: the class
-// declares a destructor for the claim of 0x004617f1, and a declared one stores the vftables.
-//
-//
-//
-//
-//
+// tCampaignInfo's implicit destructor (it stores no vftable), which the constructor above calls.
+// FUNCTION: STARFLEETOP 0x0042ceae ??1tCampaignInfo@@UAE@XZ
+
+
+
+
+
 
 #include <string>
 
@@ -966,21 +969,21 @@ fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
 // HYPOTHESIS: an unidentified class whose member 0x0042d079 returns a string by value.
 #include "unsorted/fn_0042cfd9_Class.h"
 
-
-
-
+// The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> std::string std::stringstream::str() const;
 
 
 // HYPOTHESIS: the second parameter is never read (ret 0xc with a hidden return pointer); its type
 // is not known.
-// The original calls the string inserter out of line (0x00404e8a, a sputc loop over the string as
-// the SDK's STL writes it); the compiler's own <string> inserter writes c_str() and is inlined, so
-// this build cannot match until the SDK's STL headers are on the include path.
+// The original calls the string inserter out of line; it is called here by the name its body is
+// claimed under (0x00404e8a).
+//
 // FUNCTION: STARFLEETOP 0x0042cfd9
 std::string fn_0042cfd9_Class::fn_0042cfd9( const std::string& prefix, int unused )
 {
 	std::stringstream ss;
-	ss << prefix << fn_0042d079();
+	fn_00404e8a( fn_00404e8a( ss, prefix ), fn_0042d079() );
 	return ss.str();
 }
 

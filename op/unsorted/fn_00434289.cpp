@@ -2,6 +2,7 @@
 // Evidence:  page (functions with no unit or class evidence; original file unknown)
 
 #include "unsorted/tNetControl.h"
+#include "unsorted/c_tNetControl_8CC4_entry.h"
 #include <vector>
 #include "unsorted/Integer.h"
 #include "unsorted/fn_00426e9b_Class.h"
@@ -25,6 +26,28 @@ int fn_00738ce9( const char *from, const char *to );
 // this into ecx before it calls them from 0x004343b4 and 0x00434439.
 typedef unsigned long (__fastcall *fn_00432316_call)( tNetControl *self );
 typedef bool (__fastcall *fn_00432698_call)( tNetControl *self );
+
+extern char g_008f5b88;
+extern int g_008f5b38;
+
+// FUNCTION: STARFLEETOP 0x00434289
+void tNetControl::fn_00434289()
+{
+	if( g_008f5b88 == 1 )
+		field_8D00->fn_vtbl_24( g_008f5b38, &field_8CD8 );
+}
+
+// FUNCTION: STARFLEETOP 0x004342ad
+void tNetControl::fn_004342ad()
+{
+	if( field_8CD8 )
+	{
+		int now;
+		field_8D00->fn_vtbl_24( g_008f5b38, &now );
+		field_8CDC += now - field_8CD8;
+		field_8CD8 = 0;
+	}
+}
 
 // HYPOTHESIS: a tNetControl member; the symbol table gives no class, the offsets are field_8's and field_C's.
 // FUNCTION: STARFLEETOP 0x004343a3
@@ -134,23 +157,39 @@ bool fn_00434584()
 	return g_008f5b91;
 }
 
+// The library's vector destructor for field_8CC4.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0043458a
+template<> std::vector< c_tNetControl_8CC4_entry >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0043458a_use()
+{
+	std::vector< c_tNetControl_8CC4_entry > v;
+}
+
 // HYPOTHESIS: the element class of this entry pointer vector is declared in unsorted/fn_0053434B.cpp.
 class fn_00534461_entry;
 
-// HYPOTHESIS: a 0xc-byte element with a virtual destructor, assigned through 0x0060f790; it may
-// be c_004329af_entry of unsorted/tNetControl.h. Its real type is not known.
-struct fn_004345bf_elem
-{
-	virtual ~fn_004345bf_elem();
-	// MATCH-ONLY: the original assigns the element through 0x0060f790, which the casts name.
-	fn_004345bf_elem& operator=( const fn_004345bf_elem& other )
-	{
-		*(CryptoPP::Integer*)this = *(const CryptoPP::Integer*)&other;
-		return *this;
-	}
+// The class is in unsorted/fn_004345bf_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_004345bf_elem.h"
 
-	char	pad04[0x8];
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

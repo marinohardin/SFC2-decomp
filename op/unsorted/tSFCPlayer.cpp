@@ -125,15 +125,15 @@ inline tObject_004cf9b3 &View(std::set<tNotifiee *> &aSet)
 	return *(tObject_004cf9b3 *)&aSet;
 }
 
-// HYPOTHESIS: the 0xf8-byte object tSFCPlayer allocates first; constructor 0x004292ab.
-class tObject_004292ab
-{
-	public:
-		tObject_004292ab();
+// The 0xf8-byte object tSFCPlayer allocates first is a tClientCharacter (constructor 0x004292ab).
+#include "unsorted/tClientCharacter.h"
+typedef tClientCharacter tObject_004292ab;
 
-	private:
-		char m_00[0xf8];
-};
+
+
+
+
+
 
 #include "unsorted/tObject_00583828.h"
 

@@ -23,8 +23,9 @@ public:
     // functions and tHelmOfficerSystem's, and tVariableBtn::vfunction53 (0x004d52b3) calls it on
     // the officer slot 76 of the ship's systems returns, with the button's system.
     bool fn_0043b86a(tIndividualShipSystem *system);
-    // HYPOTHESIS: also given no class; tRepairBtn's 0x004d69ed calls it on the same officer.
-    void fn_0043b8c3(tIndividualShipSystem *system);
+    // HYPOTHESIS: also given no class; tRepairBtn's 0x004d69ed calls it on the same officer
+    // and does not use the result, which is true when the system was in the queue.
+    bool fn_0043b8c3(tIndividualShipSystem *system);
 
     // HYPOTHESIS: the number of repairs left; negative until slot 38 first sets it from the
     // damage control rating. field_b4 shows it. tEngineeringPanel's slot 3 (0x0048b92a) enables

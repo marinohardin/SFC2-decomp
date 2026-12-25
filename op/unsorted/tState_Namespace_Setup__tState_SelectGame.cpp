@@ -9,7 +9,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0092deb4.h"
-
+class tObject; template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 namespace tState_Namespace_Setup
 {
 

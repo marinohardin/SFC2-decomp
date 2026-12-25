@@ -38,7 +38,7 @@ public:
     fn_0042ee2c_Object& operator=(const fn_0042ee2c_Object& other);
 
     unsigned short field_00;	// zero-extended where 0x0042e6d0 uses it as an index
-    short field_02;
+    unsigned short field_02;	// zero-extended where 0x0042ef28 compares it
     int field_04;
     int field_08;
     int field_0c;

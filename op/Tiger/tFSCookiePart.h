@@ -76,4 +76,7 @@ typedef char tFSCookiePart_size_is_0x544c[ sizeof( tFSCookiePart ) == 0x544c ? 1
 template<> tDirIterator tCookieManager<tDirIterator,tDirIterParent>::mMake( tDirIterParent &item );
 template<> tPathIterator tCookieManager<tPathIterator,tPathIterParent>::mMake( tPathIterParent &item );
 
+// Specialized in unsorted/fn_00435C0F.cpp (STARFLEETOP 0x00435cf2).
+template<> tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager();
+
 #endif	// tFSCookiePart_h

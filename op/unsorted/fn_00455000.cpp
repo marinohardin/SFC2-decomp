@@ -83,7 +83,7 @@ void tObject_0045565f::fn_004556aa(float aElapsed)
 			{
 				if (ship->field_a40 == 7 || ship->field_a40 == 8)
 					fixed = true;
-				ship->vfunction73(point, aElapsed);
+				ship->vfunction73(&point, aElapsed);
 				float weight = ship->vfunction55();
 				field_0x10 = field_0x10 + point * weight;
 				total += weight;

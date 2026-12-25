@@ -51,7 +51,7 @@ int fn_00556583_owner::fn_00556583()
 
 class tObject;
 class fn_00534461_entry;
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: the owner of 0x0055664e, which the stream reader below calls on its vector with the
 // count; not yet claimed.
 class fn_0055664e_owner

@@ -8,24 +8,24 @@
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: an int at 0x4, a float at 0x8 and a byte at 0xc, from the stores of the two
-// functions below; names unknown.
-struct tNetMsg_kSetPercentage: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+#include "unsorted/tNetMsg_kSetPercentage.h"
 
-	// HYPOTHESIS: the symbol table calls 0x00442f95 and 0x0044300f destructors, but they take
-	// three arguments; each runs locally or sends the message on.
-	void fn_00442f95( int a, float b, unsigned char c );
-	void fn_0044300f( int a, float b, unsigned char c );
-	// The local halves of the two.
-	void fn_0044394c( int a, float b, unsigned char c );
-	void fn_00443c73( int a, float b, unsigned char c );
 
-	int field_0x4;
-	float field_0x8;
-	unsigned char field_0xc;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00442f95
 void tNetMsg_kSetPercentage::fn_00442f95( int a, float b, unsigned char c )

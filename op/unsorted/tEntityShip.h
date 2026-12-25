@@ -310,7 +310,7 @@ public:
 	virtual void vfunction87();
 	// HYPOTHESIS: returns an object holding four entity IDs; 0x00416085 reads them.
 	virtual fn_00416085_Object *vfunction88();
-	virtual void vfunction89();
+	virtual class tEngineGroupSystem *vfunction89();	// HYPOTHESIS: the ship's engine group or 0; 0x0044394c calls 0x00439555 on it.
 	virtual void vfunction90(); virtual void vfunction91(); virtual void vfunction92();
 	// HYPOTHESIS: returns an object whose slot 97 0x00415672 calls.
 	virtual void *vfunction93();
@@ -370,6 +370,7 @@ public:
 class fn_004288d1_Object : public fn_004288d1_Data
 {
 public:
+	fn_004288d1_Object( tEntityShip *pShip );	// 0x004287d9
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
 	void fn_00428b63();
@@ -438,12 +439,12 @@ public:
 	virtual int vfunction70();
 	// HYPOTHESIS: takes an entity (0x00415ff4 reads its ID at 0x1c and looks it up).
 	virtual int vfunction71(tEntity *aEntity);
-	// HYPOTHESIS: copies a tPoint3 (three dwords) from the entity table's record for the ID at
-	// 0x194 to the address given; 0x00417b2a pops 8 bytes, so it takes a second argument.
-	virtual tPoint3 vfunction72(int param_1);
-	// HYPOTHESIS: fills the point it is given; 0x004556aa passes a zeroed point and the frame's
-	// time, then scales the point by slot 54's value.
-	virtual void vfunction73(tPoint3 &aPoint, float aElapsed);
+	// HYPOTHESIS: copies the point of the tractor clump for the ID at 0x194 to the address
+	// given; 0x00417b2a pops 8 bytes and does not use the second argument.
+	virtual void vfunction72(tPoint3 *param_1, float param_2);
+	// HYPOTHESIS: the same for a free ship: the way it goes in the time given (0x00417bc6);
+	// 0x004556aa passes a zeroed point, then scales the point by slot 54's value.
+	virtual void vfunction73(tPoint3 *param_1, float param_2);
 	// HYPOTHESIS: a factor from the cloak system's level (0x00416db7); 1.0 without a cloak.
 	virtual float vfunction74();
 	// HYPOTHESIS: returns the 16-bit value at 0x92e.

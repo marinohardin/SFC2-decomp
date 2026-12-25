@@ -6,6 +6,8 @@
 
 #include "unsorted/fn_005717f7_vector.h"	// includes <vector>
 
+class tObject_0041018e_arg;
+
 // HYPOTHESIS: 0x1c bytes; tShipSystemsExt holds one at +0x968 with its next member at +0x984.
 class tShipSystemManager
 {
@@ -29,10 +31,14 @@ public:
 	// HYPOTHESIS: the local half of fn_00442eb5 (821 bytes); the return type is not known.
 	void fn_004434c3( int param_1, int param_2 );
 
+	// HYPOTHESIS: the receiving end of the system messages (0x53 to 0x5b), by the handlers it
+	// calls on the same object; the arguments are those of tEntity's vfunction7.
+	bool fn_00442d16( tObject_0041018e_arg *header, const unsigned char *buffer );
+
 	// HYPOTHESIS: the owning ship's entity ID; the constructor sets it to -1.
 	int m04;
-	// not set by the constructor
-	int m08;
+	// the owning ship (0x004434c3 reads its systems at +0xad4); not set by the constructor
+	class tEntityShip *m08;
 	// HYPOTHESIS: a std::vector of pointers, as in tTacticalStoresManager (the constructor copies
 	// an empty allocator byte and clears three pointers); the element type is not known.
 	fn_005717f7_vector m0c;

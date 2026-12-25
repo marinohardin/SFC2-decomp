@@ -16,7 +16,7 @@ class fn_00534461_entry;
 template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 #include "unsorted/tMapDisplay__tMapFrame.h"
 // The class is in unsorted/tMapDisplay__tMapFrame.h; empty lines keep the line numbers.
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 
 
 

@@ -30,7 +30,7 @@ void fn_0060d7c6();
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3306( long arg1 );
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
 void fn_0048843b();
 

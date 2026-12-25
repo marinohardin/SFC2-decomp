@@ -9,7 +9,7 @@ struct fn_004285dd_Holder
 	int m_08;
 	char m_0c;
 	float m_10;
-	int m_14[25];
+	float m_14[25];
 	fn_004285dd_Holder();
 };
 

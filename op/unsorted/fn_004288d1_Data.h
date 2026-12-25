@@ -5,6 +5,7 @@
 #define fn_004288d1_Data_h 1
 
 #include "unsorted/fn_004d703f_Array.h"
+#include "unsorted/tObject_00528a11.h"
 
 class tEntityShip;
 class fn_004afa40_Array;
@@ -40,12 +41,17 @@ struct fn_00429130_Source
 // HYPOTHESIS: the data of fn_004288d1_Object, which its callers also reach as tObject_00429103.
 struct fn_004288d1_Data
 {
+	// HYPOTHESIS: inline in 0x004287d9, which sets the ship and the flag before it builds field_13c.
+	fn_004288d1_Data( tEntityShip *pShip ) : field_00( pShip ), field_04( false ) {}
+
 	tEntityShip *field_00;               // +0x0
 	bool field_04;                       // +0x4
 	fn_00429103_Table *field_08[25];     // +0x8
 	fn_00429130_Entry *field_6c[25];     // +0x6c
 	fn_00429130_Source *field_d0[25];    // +0xd0
-	char pad134[0x40];
+	char pad134[0x8];
+	tObject_00528a11 field_13c;          // +0x13c
+	char pad160[0x14];
 	char field_174[10][0x324];           // +0x174, each a fn_004d703f_Array
 	fn_004afa40_Array *field_20dc;       // +0x20dc
 };

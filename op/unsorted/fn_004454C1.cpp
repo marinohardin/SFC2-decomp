@@ -1,20 +1,27 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004454C1.cpp
 // Functions: 0x004454c1 to 0x00445573, 2 in op/UNITS.tsv
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: tShip.h declares the officers as raw storage for tOfficerList's copy constructor;
+// this unit asks for the array, so that the compiler's vector constructor builds it.
+#define SFCOP_OFFICER_ARRAY
 #include "unsorted/tShip.h"
+#include "unsorted/tShipSystemMask.h"
+#include "unsorted/tStoresState.h"
 
-#include <new>
+// FUNCTION: STARFLEETOP 0x004454c1
+tShipSystemMask::tShipSystemMask()
+	: field_0xe4((c_00450e41 *) new tDamageState),
+	  field_0xe8((tObject_00447415_limits *) new tStoresState),
+	  field_0xec((tObject_0044715d_table *) new tOfficerList)
+{
+	field_0x4 = 0;
+	field_0x5[0] = 0;
+	field_0x88 = -1;
+}
 
-// HYPOTHESIS: the original declares the member as seven tOfficer and builds them with the
-// compiler's vector constructor; with the raw storage in tShip.h (needed by the copy
-// constructor at 0x00427fb2) the officers are built in a loop here instead.
 // FUNCTION: STARFLEETOP 0x00445573
 tOfficerList::tOfficerList()
 {
-	for ( int i = 0; i < 7; i++ )
-		new ( &field_0xc[i * 0x28] ) tOfficer();
 }

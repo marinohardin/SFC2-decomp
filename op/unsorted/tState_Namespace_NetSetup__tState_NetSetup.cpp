@@ -25,6 +25,7 @@ inline tValueBase::tValueBase()
 {
 }
 
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: cdecl functions shared with tState_GameConnections; their names are not known.
 void fn_004be81f(int arg);
 #include "unsorted/fn_004D3143.h"

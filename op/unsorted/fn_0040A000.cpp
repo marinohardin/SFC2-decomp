@@ -29,11 +29,9 @@ public:
 
 #include "unsorted/fn_0040a6c3_owner.h"
 
-
-
-
-
-
+// MATCH-ONLY: the library's string constructor, specialized inline so that it is claimed here;
+// defined at the end of the file.
+template<> inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(const char* _S, const std::allocator<char>& _Al);
 
 
 
@@ -46,12 +44,13 @@ void fn_0040a5f5_Object::fn_0040a5f5(int a)
 	*(long *)((char *)this + 0xf4) = g_0083bb28 + a;
 }
 
-// HYPOTHESIS: the original keeps the first `return false' before the loop; VC6 here moves that
-// block behind the last call. 0x0040a9ca, the string constructor it calls, is left unclaimed.
+// 0x0040a9ca, the string constructor it calls, is at the end.
 // FUNCTION: STARFLEETOP 0x0040a621
 bool fn_0040a621_List::fn_0040a621(const char *name, tShipSpecs *specs)
 {
-	if (!name || !strlen(name))
+	if (!name)
+		return false;
+	if (!strlen(name))
 		return false;
 	for (tShipSpecs *p = (tShipSpecs *)vfunction3(); p; p = (tShipSpecs *)mGetNextListMember(p))
 	{
@@ -81,8 +80,7 @@ void fn_0040a6c3_owner::fn_0040a6c3(int a1)
 	m_10 = a1;
 }
 
-// HYPOTHESIS: the original keeps `count' on the stack and the output pointer in ebx; VC6 here
-// does the reverse.
+// Copies the name of each entry that matches both numbers into the next element of the buffer.
 // FUNCTION: STARFLEETOP 0x0040a6cd
 int fn_0040a621_List::fn_0040a6cd(int a, int b, char *buffer, int maxCount, int elementSize)
 {
@@ -94,9 +92,8 @@ int fn_0040a621_List::fn_0040a6cd(int a, int b, char *buffer, int maxCount, int 
 	{
 		if (b == p->m_10 && a == p->m_0c)
 		{
-			strncpy(buffer, p->m_14, length);
+			strncpy(buffer + count * elementSize, p->m_14, length);
 			count++;
-			buffer += elementSize;
 		}
 	}
 	return count;
@@ -120,4 +117,12 @@ void fn_0040a941_owner::fn_0040a941(short a1, std::string a2)
 std::string fn_0040a941_owner::fn_0040a98a(short a1)
 {
 	return m_66c[a1];
+}
+
+// The library's string constructor from a C string.
+// FUNCTION: STARFLEETOP 0x0040a9ca
+template<> inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(const char* _S, const std::allocator<char>& _Al)
+    : allocator(_Al)
+{
+    _Tidy(), assign(_S);
 }

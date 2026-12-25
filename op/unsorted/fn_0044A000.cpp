@@ -29,12 +29,12 @@ extern float g_00795bf0;
 extern double g_00c7c148;
 extern float g_00799ed0;
 extern float g_00795620;
-extern float g_0079561c;
+
 
 // The class is in unsorted/tEngineGroupSystem.h; empty lines keep the line numbers.
 #include "unsorted/tEngineGroupSystem.h"
-
-
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/c_0046aa10_msg.h"
 
 
 
@@ -190,6 +190,25 @@ int tShipSystemsExt::vfunction4()
 void tShipSystemsExt::vfunction5()
 {
     m94c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0044a506
+void tShipSystemsExt::vfunction6()
+{
+    if ( m94c != 1 )
+    {
+        fn_0044a756();
+        if ( m6ac != 0 && (tEntity*)m6ac == g_008e1060.mGetPlayersControledEntity() )
+        {
+            g_p0096d5d8->fn_00510a85( 1 );
+        }
+    }
+    m94c = 1;
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction105();
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x0044a576
@@ -464,12 +483,13 @@ void tShipSystemsExt::vfunction177()
     {
         float current = engines->vfunction85();
         float full = engines->vfunction86();
-        // HYPOTHESIS: the original passes the float itself; tValue's slot 1 is declared with a long.
-        m918.vfunction2( current );
-        if ( full != g_0079561c )
+        // HYPOTHESIS: slot 1 takes a float here; tValue declares a long, so this uses the float view.
+        ((fn_004c45e5_value*)&m918)->vfunction2( current );
+        if ( full != 0.0f )
         {
+            float ratio = current / full;
             tMinMaxFloat* value = &m8f4;
-            value->vfunction3( current / full );
+            value->vfunction3( ratio );
             return;
         }
     }
@@ -536,4 +556,100 @@ float tShipSystemsExt::fn_0044acb5( float param_1, float param_2 )
     }
     m78c.vfunction3( speed );
     return param_1 - speed;
+}
+
+// HYPOTHESIS: param_1 is the energy left to hand out: the shield group (slot 28) takes its
+// minimum level from it, which is added to two totals of the system list, and the rest is
+// returned. With less than the minimum the shields are set to 0.
+// FUNCTION: STARFLEETOP 0x0044ade9
+float tShipSystemsExt::fn_0044ade9( float param_1, float param_2 )
+{
+    float left = param_1;
+    tShieldGroup* shields = (tShieldGroup*)((tIndividualShipSystem**)m584)[28];
+    if ( shields == 0 )
+    {
+        static tObject_0040ce21 marker( "where are the shields!" );
+        return param_1;
+    }
+    float level = shields->vfunction95();
+    if ( param_1 >= level )
+    {
+        if ( shields->field_58 )
+        {
+            shields->vfunction90( level );
+            left = param_1 - level;
+            tMinMaxFloat* value = &m04.m55c;
+            value->vfunction3( level + value->m18 );
+            value = &m04.m538;
+            value->vfunction3( level + m04.m538.m18 );
+        }
+    }
+    else
+    {
+        shields->vfunction90( 0.0f );
+        shields->vfunction93( 0.0f );
+    }
+    return left;
+}
+
+// HYPOTHESIS: param_1 is the energy left to hand out and param_2 the time step: the shield group
+// (slot 28) gives back its level, takes the reinforcement asked for (m7f8) and is charged; the
+// charge goes to m7d4, the reinforcement capacitor to m81c, and the rest is returned.
+// FUNCTION: STARFLEETOP 0x0044aed3
+float tShipSystemsExt::fn_0044aed3( float param_1, float param_2 )
+{
+    tShieldGroup* shields = (tShieldGroup*)((tIndividualShipSystem**)m584)[28];
+    if ( shields == 0 )
+    {
+        static tObject_0040ce21 marker( "where are the shields!" );
+        return param_1;
+    }
+    float level = shields->vfunction91();
+    float left = param_1 + level;
+    g_00967af4->vfunction4();
+    if ( m7f8.m18 > 0.0f )
+        shields->field_58 = true;
+    if ( shields->field_58 )
+    {
+        if ( m7f8.m18 > 0.0f )
+        {
+            if ( (tEntity*)m6ac == g_008e1060.mGetPlayersControledEntity() && shields->vfunction91() < 0.0001 )
+            {
+                c_0046aa10_message msg;
+                msg.id = 0x100c5;
+                fn_0046aa2b( &msg );
+            }
+            shields->vfunction93( (float)m7f8 );
+        }
+        else
+        {
+            shields->vfunction93( 0.0f );
+        }
+    }
+    else
+    {
+        shields->vfunction90( 0.0f );
+        shields->vfunction93( 0.0f );
+    }
+    float charge = shields->vfunction85();
+    if ( g_00967af4->vfunction4() )
+        charge = level;
+    if ( left >= charge )
+    {
+        shields->vfunction86( charge, param_2 );
+        left -= charge;
+        tMinMaxFloat* value = &m7d4;
+        value->vfunction3( charge );
+    }
+    else
+    {
+        shields->vfunction86( left, param_2 );
+        tMinMaxFloat* value = &m7d4;
+        value->vfunction3( left );
+        left = 0.0f;
+    }
+    float capacitor = shields->vfunction94();
+    tMinMaxFloat* value = &m81c;
+    value->vfunction3( capacitor );
+    return left;
 }

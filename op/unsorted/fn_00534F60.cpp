@@ -30,7 +30,7 @@ C_0060e11e *fn_0060e11e();
 #include "unsorted/tObject_0090b730.h"
 
 class tObject;
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: deletes every team of the vector at 0x0090b738, from the last down.
 // FUNCTION: STARFLEETOP 0x00534f60
 void fn_00534f60_owner::fn_00534f60()

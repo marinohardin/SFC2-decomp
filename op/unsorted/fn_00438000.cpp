@@ -46,3 +46,21 @@ unsigned short fn_004a9803_Object::fn_004380e2( bool param_1 )
 {
 	return (unsigned short)((param_1 ? field_94 : field_9c) * (1.0f / 32.0f));
 }
+
+// HYPOTHESIS: the strength left, the bridges and the boarding parties, as a part of the highest.
+// FUNCTION: STARFLEETOP 0x00438105
+float fn_004a9803_Object::fn_00438105()
+{
+	if( field_c0 > 0.0f )
+	{
+		int first = field_b0 ? field_b0->vfunction10() : 0;
+		int second = field_b4 ? field_b4->vfunction10() : 0;
+		int third = field_b8 ? field_b8->vfunction10() : 0;
+		int fourth = field_bc ? field_bc->vfunction10() : 0;
+		float strength = (first + second + third + fourth) * 32.0f + field_94;
+		if( strength > field_c0 )
+			field_c0 = strength;
+		return strength / field_c0;
+	}
+	return 0.0f;
+}

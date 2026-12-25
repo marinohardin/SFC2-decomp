@@ -5,13 +5,28 @@
 
 #include <sstream>
 #include <string>
+#include "unsorted/fn_0042cfd9_Class.h"
 #include "unsorted/fn_005c95e7_str.h"
 
 // Defined in unsorted/fn_0042C000.cpp.
 extern std::string g_008f5330;
 
+template<> inline void std::string::_Tidy( bool _Built );
 template<> std::string::size_type std::string::find_first_of( const char* _S, size_type _P, size_type _N ) const;
 template<> std::string::size_type std::string::find_first_not_of( const char* _S, size_type _P, size_type _N ) const;
+
+// The string inserter (unsorted/fn_00404000.cpp) and str() below.
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> inline std::string std::stringbuf::str() const;
+template<> std::string std::stringstream::str() const;
+
+// FUNCTION: STARFLEETOP 0x0042d079
+std::string fn_0042cfd9_Class::fn_0042d079()
+{
+	std::stringstream ss;
+	fn_00404e8a( fn_00404e8a( ss, g_008f5330 ), *this );
+	return ss.str();
+}
 
 // HYPOTHESIS: a free function; only its code shows its signature.
 // FUNCTION: STARFLEETOP 0x0042d100
@@ -34,6 +49,18 @@ std::string fn_005c95e7_str::fn_0042d171( const std::string & a1 )
 		return a1;
 	}
 	return a1.substr( 0, pos );
+}
+
+// FUNCTION: STARFLEETOP 0x0042d1de
+std::string fn_005c95e7_str::fn_0042d1de( const std::string & a1 )
+{
+	std::string name = fn_0042d171( a1 );
+	std::string::size_type pos = a1.find_first_not_of( name );
+	if( pos == std::string::npos )
+	{
+		return "";
+	}
+	return a1.substr( pos );
 }
 
 // The library's stringstream::str().
@@ -76,4 +103,41 @@ template<> std::string::size_type std::string::find_first_not_of( const char* _S
 				return ( _U - _Ptr );
 	}
 	return ( npos );
+}
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized here so that VC6 compiles it before str()
+// below. The original's compiler had, so it knew that _Tidy cannot throw and set no unwind state
+// before the string destructors; the functions above were compiled without that knowledge.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	if ( !_Built || _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// The library's stringbuf::str(), which stringstream::str() above calls.
+// MATCH-ONLY: written as a specialization so its body sits in this unit; inline, as the library's
+// own is, because other units emit the library's copy.
+// FUNCTION: STARFLEETOP 0x0042d347
+template<> inline std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const
+{
+	if ( !( _Strmode & _Constant ) && pptr() != 0 )
+	{
+		std::string _Str( pbase(), ( _Seekhigh < pptr() ? pptr() : _Seekhigh ) - pbase() );
+		return ( _Str );
+	}
+	else if ( !( _Strmode & _Noread ) && gptr() != 0 )
+	{
+		std::string _Str( eback(), egptr() - eback() );
+		return ( _Str );
+	}
+	else
+	{
+		std::string _Str;
+		return ( _Str );
+	}
 }
