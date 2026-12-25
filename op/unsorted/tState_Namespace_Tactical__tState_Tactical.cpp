@@ -81,27 +81,15 @@ public:
 
 
 
-// HYPOTHESIS: the view the result of 0x0046aa46 points at; slot 16 sets a rectangle.
-class fn_0046aa46_view
+// HYPOTHESIS: the state's viewport rectangle (field_1e0), whose sizes are never negative.
+struct fn_004ab70a_Rect
 {
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void vfunction15();
-	virtual void vfunction16(int w, int h, int x, int y);
+	int Width() const { int width = right - left; return width >= 0 ? width : 0; }
+	int Height() const { int height = bottom - top; return height >= 0 ? height : 0; }
+	int left;
+	int top;
+	int right;
+	int bottom;
 };
 
 // MATCH-ONLY: until tMatrix declares these two members (0x0069b450 takes a matrix and is called
@@ -202,14 +190,14 @@ void fn_00509e09( int *view, tPoint3 point );
 unsigned int fn_0046aa46();
 void fn_0046aa58();
 void fn_0050c6f5();
-void fn_004adc89();
+#include "unsorted/fn_00510a85_object.h"
 void fn_004d3e88();
 void fn_004af94b();
 #include "unsorted/fn_0052ea0a.h"
 bool fn_00434584();
 
-extern "C" unsigned long __stdcall timeGetTime();
-extern "C" void __stdcall Sleep( unsigned long ms );
+extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime();
+extern "C" __declspec( dllimport ) void __stdcall Sleep( unsigned long ms );
 
 extern unsigned char g_009186c0;
 extern unsigned char g_009186c1;
@@ -542,6 +530,32 @@ void __cdecl fn_004ab6bc( int kind )
 	}
 }
 
+// MATCH-ONLY: 0x00434584 and 0x004af94b are claimed as free functions that take nothing; slot 4
+// (0x004ab70a) loads an object into ecx for each.
+typedef bool (tNetControl::*tNetControlFlag)();
+inline tNetControlFlag NetControlFlag( bool (*function)() )
+{
+	union
+	{
+		bool (*function)();
+		tNetControlFlag member;
+	} flag;
+	flag.function = function;
+	return flag.member;
+}
+
+typedef void (tState_Namespace_Tactical::tState_Tactical::*tStateMember)();
+inline tStateMember StateMember( void (*function)() )
+{
+	union
+	{
+		void (*function)();
+		tStateMember member;
+	} state;
+	state.function = function;
+	return state.member;
+}
+
 namespace tState_Namespace_Tactical
 {
 
@@ -573,7 +587,7 @@ bool tState_Tactical::vfunction4()
 	if ( g_00918860 )
 		g_00918860 = g_00918860->vfunction1();
 	g_00969088->vfunction1();
-	g_0084b47c->vfunction11( 0 );
+	g_0084b47c->vfunction11();
 	Sleep( 5000 );
 	fn_0050c6f5();
 	g_0084b47c->vfunction20( 100.0, 0 );
@@ -581,43 +595,26 @@ bool tState_Tactical::vfunction4()
 	while ( g_0084b47c->vfunction5() && timeGetTime() - start < 5000 )
 		Sleep( 1 );
 	g_0084b47c->vfunction19( 0x1c );
-	fn_004adc89();
-	fn_0046aa46_view *view = (fn_0046aa46_view *) fn_0046aa46();
+	g_p0096d5d8->fn_004adc89();
+	tView3D *view = (tView3D *) fn_0046aa46();
 	if ( view )
 	{
-		int w = field_1e0[2] - field_1e0[0];
-		if ( w < 0 )
-			w = 0;
-		if ( w != 0 )
-		{
-			int h = field_1e0[3] - field_1e0[1];
-			if ( h < 0 )
-				h = 0;
-			int w2 = field_1e0[2] - field_1e0[0];
-			if ( w2 < 0 )
-				w2 = 0;
-			view->vfunction16( w2, h, field_1e0[0], field_1e0[1] );
-		}
+		if ( ( (fn_004ab70a_Rect *) field_1e0 )->Width() != 0 )
+			view->mSetViewport( ( (fn_004ab70a_Rect *) field_1e0 )->Width(), ( (fn_004ab70a_Rect *) field_1e0 )->Height(), field_1e0[0], field_1e0[1] );
 	}
 	fn_004d3e88();
-	// HYPOTHESIS: the two objects are a tValueBase and a tReconnector, destroyed in place.
-	tValueBase *a = (tValueBase *) field_244;
-	if ( a )
+	if ( field_244 )
 	{
-		a->~tValueBase();
-		delete a;
+		delete (fn_004b550b_owner *) field_244;
 		field_244 = 0;
 	}
-	tReconnector *b = (tReconnector *) field_248;
-	if ( b )
+	if ( field_248 )
 	{
-		b->~tReconnector();
-		delete b;
+		delete (fn_00496330_object *) field_248;
 		field_248 = 0;
 	}
-	fn_004af94b();
-	int race = gObject_0092deb4->vfunction39();
-	switch ( race )
+	(this->*StateMember( fn_004af94b ))();
+	switch ( gObject_0092deb4->vfunction39() )
 	{
 	case 0:
 	case 16:
@@ -659,7 +656,7 @@ bool tState_Tactical::vfunction4()
 		break;
 	}
 	fn_0052ea0a();
-	if ( fn_00434584() )
+	if ( (gNetControl.*NetControlFlag( fn_00434584 ))() )
 	{
 		gNetControl.fn_00431821();
 		fn_0046aa58();
