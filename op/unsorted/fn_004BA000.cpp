@@ -29,6 +29,11 @@ extern float g_0092f61c;
 extern float g_0085366c;
 // HYPOTHESIS: a flag that picks one of the two noise textures; it flips every frame.
 extern bool g_0091a230;
+extern tMatrix gMatrix_00919ff0;
+extern tMatrix gMatrix_0092f528;
+extern tMatrix gMatrix_0092f5b8;
+// HYPOTHESIS: a texture's number, as unsorted/tMyHud3D.cpp declares it.
+extern int gObject_0092f600;
 // Two names a ship's field_87d is compared with.
 extern const char g_0083b39c[];
 extern const char g_0083b3ac[];
@@ -160,6 +165,7 @@ public:
 
 // HYPOTHESIS: the parameter type, from the call in 0x004ba9eb.
 void fn_004bac62(tView3D *view);
+float fn_004baeb1(float x);
 void fn_004ba2a5(fn_004afa40_Array *list, const tPoint3 *point, float range);
 bool fn_004ba502(const tPoint3 *point1, float range1, const tPoint3 *point2, float range2);
 
@@ -541,3 +547,44 @@ void tState_Tactical::fn_004ba9eb(int *param_1)
 }
 
 }	// namespace tState_Namespace_Tactical
+
+// Draws a textured rectangle, 128 by 48, around the place on the screen of the point 100 units
+// along the z axis.
+// FUNCTION: STARFLEETOP 0x004bac62
+void fn_004bac62(tView3D *view)
+{
+	view->mSetCameraMtx(gMatrix_00919ff0);
+	view->mSetModelMtx(gMatrix_00919ff0);
+	unsigned int shadeMode = view->mSetShadeMode(3);
+	unsigned int cullMode = view->mSetCullMode(0);
+	view->mEnableGlobalBlend(true);
+	view->mEnableZWriteAndTest(false);
+	view->mPrimitiveTexID(gObject_0092f600);
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+
+	tPoint4 screen;
+	gMatrix_0092f528.mTransform(screen, tPoint3(0.0f, 0.0f, 100.0f));
+	float scale = 1.0f / screen.w;
+	tPoint2 center;
+	center.x = screen.x * scale;
+	center.y = screen.y * scale;
+
+	// Left, top, right and bottom in the texture.
+	float coords[4] = { fn_004baeb1(70.0f), fn_004baeb1(51.0f), fn_004baeb1(187.0f), fn_004baeb1(18.0f) };
+
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(coords[0], coords[1]);
+	view->mVtxCoord(center.x - 64.0f, center.y - 24.0f, 0.0f);
+	view->mVtxTexCoord(coords[2], coords[1]);
+	view->mVtxCoord(center.x + 64.0f, center.y - 24.0f, 0.0f);
+	view->mVtxTexCoord(coords[2], coords[3]);
+	view->mVtxCoord(center.x + 64.0f, center.y + 24.0f, 0.0f);
+	view->mVtxTexCoord(coords[0], coords[3]);
+	view->mVtxCoord(center.x - 64.0f, center.y + 24.0f, 0.0f);
+	view->mEndPrimitive();
+
+	view->mEnableZWriteAndTest(true);
+	view->mSetCullMode(cullMode);
+	view->mSetShadeMode(shadeMode);
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+}
