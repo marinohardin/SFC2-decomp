@@ -81,14 +81,26 @@ void* __fastcall fn_00537c73(void* self, int, unsigned char flags)
     return self;
 }
 
-// HYPOTHESIS: the original calls 0x00537c73 as a member (no second argument); the fastcall form it
-// is claimed under here loads edx too, two bytes more.
+// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2, its destructor shares the body at
+// 0x004afa40, and 0x00537c73 is its vector deleting destructor.
+class fn_00537bc2_Object
+{
+public:
+    fn_00537bc2_Object() { fn_00537bc2((int *)this); }
+    ~fn_00537bc2_Object() { fn_004afa40(this); }
+
+    unsigned char *m00;     // the pixels, m08 * m0c bytes
+    int m04;
+    int m08;
+    int m0c;
+    int m10;
+    int m14;
+};
+
 // FUNCTION: STARFLEETOP 0x00537cbe
 tBitmapFontEx::~tBitmapFontEx()
 {
-    if (field_08 != 0) {
-        fn_00537c73(field_08, 0, 3);
-    }
+    delete[] field_08;
     if (field_04 != 0) {
         operator delete(field_04);
     }
@@ -148,22 +160,6 @@ void tBitmapFontEx::vfunction4( void *buffer, int size )
 // HYPOTHESIS: the C library's _splitpath, from its arguments; the symbol table has no name for it.
 extern "C" void fn_00738a6f( const char *path, char *drive, char *dir, char *name, char *extension );
 void fn_007364c0( char *to, const char *from );
-
-// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2, its destructor shares the body at
-// 0x004afa40, and 0x00537c73 is its vector deleting destructor.
-class fn_00537bc2_Object
-{
-public:
-    fn_00537bc2_Object() { fn_00537bc2((int *)this); }
-    ~fn_00537bc2_Object() { fn_004afa40(this); }
-
-    unsigned char *m00;     // the pixels, m08 * m0c bytes
-    int m04;
-    int m08;
-    int m0c;
-    int m10;
-    int m14;
-};
 
 // FUNCTION: STARFLEETOP 0x00537d88
 bool tBitmapFontEx::vfunction7( const char *name )
