@@ -5,18 +5,36 @@
 
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Database/DatabaseID.h"
+#include "Common/Exceptions/BaseException.h"
+#include "Common/Log/LogStream.h"
+#include "Meta/Servers/Map/MapCtlrS.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005a616c_class.h"
+#include "unsorted/fn_005b776b_owner.h"
+#include "unsorted/fn_005c46f4_Holder.h"
 #include "unsorted/fn_005cefe0_owner.h"
 #include "unsorted/nAsyncMapProcedures__tProcessBattle.h"
+#include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tRequestEmpireStatus__tRequestEmpireStatusResponse.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/tHexPoint.h"
+#include "unsorted/tIdiom.h"
+#include "unsorted/tMapRelayS.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/tServCharacter.h"
 
 // 0x00404e8a, the string inserter, in unsorted/fn_00404000.cpp.
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 // 0x005d9901, an empire's full name, in unsorted/fn_005D913F.cpp.
 std::string fn_005d9901( unsigned int param_1 );
+// The mission relay's name, in unsorted/fn_005B07E7.cpp.
+extern std::string g_00c38828;
 
 // The callback for message 31, the status of an empire: sends a message when an empire comes close
 // to winning or no longer is, or calls 0x005b25de.
@@ -57,4 +75,72 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b113c( const nDataStore::tBuffer
 		fn_005b25de( 2 );
 		break;
 	}
+}
+
+// The callback for message 32, all the characters: sends each one's mission relay a campaign event
+// about the empire at +0x1c8.
+// HYPOTHESIS: what the events 8, 2 and 4 mean is not recovered; field_1d4 is taken to be the value
+// 0x005b113c passes to 0x005b25de. With 2, the characters of the empire at +0x1cc get event 2 and
+// the others event 4.
+// MATCH-ONLY: the casts reach the response's result (0x006fd600), its characters (+0x10,
+// 0x0058c2e1) and a character's name (0x005433a7) and empire (0x005434a3) by the names the symbol
+// table has.
+// FUNCTION: STARFLEETOP 0x005b1368
+void nAsyncMapProcedures::tProcessBattle::fn_005b1368( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00719050();
+
+	if( (int32)( (nException::tBaseException&)response ).tBaseException::GetFile() == nSwitch::tResponse::kSuccess )
+	{
+		std::vector<tServCharacter>& characters = (std::vector<tServCharacter>&)( (tMetaClientMapQueue&)response ).fn_0058c2e1();
+		std::vector<tServCharacter>::iterator it;
+		switch( field_1d4 )
+		{
+		case 8:
+			for( it = characters.begin(); it != characters.end(); ++it )
+				field_1c->fn_00714020( field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38828, ( (fn_005430ad_owner&)*it ).fn_005433a7() ) ).Get(), 7,
+					&nStoredProcedureArguments::tDisplayCampaignEvent( 8, field_1c8 ) );
+			break;
+		case 2:
+			for( it = characters.begin(); it != characters.end(); ++it )
+			{
+				if( ( (fn_005430ad_owner&)*it ).fn_005434a3() == field_1cc )
+					field_1c->fn_00714020( field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38828, ( (fn_005430ad_owner&)*it ).fn_005433a7() ) ).Get(), 7,
+						&nStoredProcedureArguments::tDisplayCampaignEvent( 2, field_1c8 ) );
+				else
+					field_1c->fn_00714020( field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38828, ( (fn_005430ad_owner&)*it ).fn_005433a7() ) ).Get(), 7,
+						&nStoredProcedureArguments::tDisplayCampaignEvent( 4, field_1c8 ) );
+			}
+			break;
+		}
+	}
+	else
+	{
+		nLog::error << "Tried to get all the characters but failed" << nLog::report;
+		throw;
+	}
+}
+
+// Gives out the news that 0x005bdc65 makes of the hex and the second argument, and scales the hex's
+// value for the first argument by the controller's number (0x005c46f4).
+// HYPOTHESIS: both arguments are empires, the keys of the hex's values; the second is kept at +0x1cc.
+// MATCH-ONLY: the casts reach the controller's object (0x005b776b) and its number, and the relay's
+// object (0x005c19a3), by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b1c10
+void nAsyncMapProcedures::tProcessBattle::fn_005b1c10( int32 param_1, int32 param_2 )
+{
+	fn_005b2029( param_1, param_2 );
+
+	fn_005a616c_class().fn_005a61c0(
+		( (fn_005c19a3_Object*)( (tMapRelayS*)field_1c4 )->fn_005c19a3() )->fn_005bdc65( ( (tMapCtlrS*)field_1c0 )->fn_005bac96( param_2 ), field_90 ),
+		0, 1, 2, 0 );
+
+	long value = ( (fn_005c46f4_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c46f4() * field_90.fn_0053a3bc( param_1 );
+	field_90.fn_0053a602( value, param_1 );
+
+	field_1cc = param_2;
 }

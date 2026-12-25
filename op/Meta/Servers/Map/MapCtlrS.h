@@ -127,6 +127,9 @@ public:
 	// controller after 0x005b9549, with no arguments.
 	void fn_005b9f79();
 	int fn_005baa25( const std::string& param_1 );
+	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b1c10) calls it on the
+	// controller with an empire, and passes the 16-byte result, taken to be a string, on by value.
+	std::string fn_005bac96( int32 param_1 );
 	// HYPOTHESIS: taken to be this class's: same optex, and it indexes the vectors at +0x650.
 	tHexPoint fn_005bb183( int param_1 );
 	// HYPOTHESIS: taken to be this class's: the AI move procedure (0x005ae6ac) calls it on the

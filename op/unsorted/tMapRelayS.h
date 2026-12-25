@@ -9,13 +9,17 @@
 #if !defined( tMapRelayS_h )
 #define tMapRelayS_h
 
+#include <string>
+
 #include "Common/Object.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tRelay.h"
 #include "unsorted/fn_005cf073_owner.h"
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
+class tIdiom;
 class tMapCtlrS;
+class tMetaMapHex;
 
 // The objects the factories build; the classes are declared in unsorted/fn_005C1000.cpp.
 class tMemberCallback_tInitialize;
@@ -55,6 +59,9 @@ class fn_005c19a3_Object : public fn_005cf073_owner {
 public:
 	fn_005c19a3_Object() { fn_005cf073(); }
 	~fn_005c19a3_Object();
+	// HYPOTHESIS: the battle procedure (0x005b1c10) calls it on the object 0x005c19a3 returns, with
+	// the result of 0x005bac96 and the hex, and passes its result on as a tIdiom.
+	tIdiom fn_005bdc65( std::string param_1, tMetaMapHex hex );
 
 	int32u	field_00;
 };
