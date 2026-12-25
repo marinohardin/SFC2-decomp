@@ -15,7 +15,13 @@
 class tQuickTipMgr_Base
 {
 public:
-	virtual ~tQuickTipMgr_Base();	// 0x004c7a47
+	// 0x004c7a47, expanded in tQuickTipMgr_SFC's (0x004c7a14). The unit of the out-of-line copy
+	// defines TQUICKTIPMGR_BASE_OUT_OF_LINE_DESTRUCTOR and gives the body.
+#ifdef TQUICKTIPMGR_BASE_OUT_OF_LINE_DESTRUCTOR
+	virtual ~tQuickTipMgr_Base();
+#else
+	virtual ~tQuickTipMgr_Base() {}
+#endif
 	virtual void vfunction2() = 0;
 	virtual void vfunction3() = 0;
 	virtual void vfunction4() = 0;
