@@ -6,6 +6,29 @@
 #include <map>
 #include <string>
 
+#include "unsorted/nAsyncShipProcedures__tUpdateStores.h"
+#include "Switch/Switch.h"
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tShip.h"
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0048333e).
+template<> std::vector<tShip>::~vector();
+
+namespace nAsyncShipProcedures
+{
+
+// HYPOTHESIS: ends the procedure and answers the request with an empty response.
+// FUNCTION: STARFLEETOP 0x0058a02f
+void tUpdateStores::fn_0058a02f()
+{
+	vfunction3();
+
+	nStoredProcedureArguments::tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse response;
+	field_1c->fn_00714020( field_4c.vfunction8().Get(), field_4c.vfunction9(), &response );
+}
+
+}
+
 // HYPOTHESIS: a std::map<std::string, float>, from the _Init it calls (0x00485818).
 typedef std::map<std::string, float>::_Imp fn_0058a0b9_tree;
 

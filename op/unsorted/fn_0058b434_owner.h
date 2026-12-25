@@ -40,6 +40,8 @@ public:
 	bool fn_0058be95( tShip& param_1, long param_2, tMetaSpecLoader::tCreateShipParams& param_3, bool param_4 );
 	// HYPOTHESIS: the types; 0x0058be95 passes what it returns as the new ship's name.
 	const std::string& fn_0058c2e5( long param_1 );
+	// HYPOTHESIS: the parameter types; it collects the fighters a ship can carry.
+	void fn_0058c202( const tShip& param_1, std::vector< tFighterSpecEntry >& param_2 );
 
 	std::vector< tSpecEntry >			field_00;
 	std::vector< tFighterSpecEntry >	field_10;

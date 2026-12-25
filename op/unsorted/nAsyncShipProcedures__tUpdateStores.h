@@ -20,6 +20,8 @@ public:
 	// HYPOTHESIS: the callback for the database's answer; the class is taken from the request
 	// at +0x4c and the response the function reads.
 	void fn_00589f77( const nDataStore::tBuffer* pBuffer );
+	// HYPOTHESIS: this class's, from the switch at +0x1c and the request at +0x4c.
+	void fn_0058a02f();
 
 protected:
 	// HYPOTHESIS: the member types are guesses from the destructor's shape.
