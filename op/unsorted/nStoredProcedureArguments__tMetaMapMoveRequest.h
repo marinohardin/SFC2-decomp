@@ -31,7 +31,7 @@ public:
 		// HYPOTHESIS: 0x0054ddd5 takes the four members' values in member order; the
 		// parameters' names are not known.
 		tMetaMapMoveResponse( const nDatabase::tID& param_1, const tHexPoint& param_2, int32 param_3, const std::string& param_4 );
-		virtual ~tMetaMapMoveResponse();
+		// The destructor (0x0054dd83) is the compiler's own: it stores no vftable pointer.
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

@@ -17,12 +17,10 @@ tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse()
 {
 }
 
-// MATCH-ONLY: the class's implicit destructor (0x0054dd83, unclaimed: it stores no vtable
-// pointer), written out for its deleting one.
-// FUNCTION: STARFLEETOP 0x0054dd67
-tMetaMapMoveRequest::tMetaMapMoveResponse::~tMetaMapMoveResponse()
-{
-}
+// The class's destructor is implicit; the constructors here emit the vftable.
+// FUNCTION: STARFLEETOP 0x0054dd67 ??_GtMetaMapMoveResponse@tMetaMapMoveRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0054dd83 ??1tMetaMapMoveResponse@tMetaMapMoveRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0054ddd5
 tMetaMapMoveRequest::tMetaMapMoveResponse::tMetaMapMoveResponse( const nDatabase::tID& param_1, const tHexPoint& param_2, int32 param_3, const std::string& param_4 )
