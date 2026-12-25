@@ -15,12 +15,6 @@ void __fastcall fn_00522679(char* self)
 	*(char*)(self + 0x16b4) = 0;
 }
 
-// HYPOTHESIS: the objects the table at +0x10 names.
-class tObject_00524883 {
-public:
-	void fn_00524883();
-};
-
 // HYPOTHESIS: a time in seconds, read as a double (tAICaptain.cpp uses it the same way).
 extern double g_0090bef0;
 
@@ -29,23 +23,24 @@ extern double g_007b0250;
 
 // FUNCTION: STARFLEETOP 0x00522681
 // HYPOTHESIS: the table at +0x10 (16-byte entries: object, time double at +8) and its count at
-// +0x210 are not in the header yet, so they are read by offset.
+// +0x210 are not in the header yet, so they are read through tObject_00523644.
 void fn_0090bed4_Object::fn_00522681()
 {
-	char *self = (char *) this;
 	double now = g_0090bef0;
-	for (int i = 0; i < *(int *) (self + 0x210); i++) {
-		double *when = (double *) (self + 0x18 + i * 16);
-		if (now >= *when) {
-			(*(tObject_00524883 **) (self + 0x10 + i * 16))->fn_00524883();
-			*when = *when + g_007b0250;
+	tObject_00523644 *table = (tObject_00523644 *)((char *)this + 0x10);
+	for (int i = 0; i < table->m_200; i++) {
+		fn_005224d8_holder *entry = &((fn_005224d8_holder *)table->m_0000)[i];
+		if (now >= entry->field_8) {
+			((fn_0052486f_Owner *)entry->field_0)->fn_00524883();
+			entry->field_8 += g_007b0250;
 		}
 	}
-	if (m_16d4 != 0) {
-		float *last = (float *) (self + 0x16cc);
-		if ((float) g_0090bef0 - *last > m_16d0) {
-			*last = (float) g_0090bef0;
-			fn_00523445(m_16d4,m_16d5);
+	if (m_16d4) {
+		double time = g_0090bef0;
+		float current = time;
+		if (current - m_16cc > m_16d0) {
+			m_16cc = current;
+			fn_00523445(m_16d4, m_16d5);
 		}
 	}
 }
@@ -106,6 +101,60 @@ void __fastcall fn_005227c1(char* self)
 			t = t + table->m_step;
 		}
 	}
+}
+
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
+
+void fn_007364c0(char *aDest, const char *aSource);	// strcpy
+void fn_007364d0(char *aDest, const char *aSource);	// strcat
+
+// HYPOTHESIS: the races' names, indexed by the entity's race.
+extern char* g_0083e2ec[];
+
+char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunction33_result* pOwner);
+
+// MATCH-ONLY: 0x0052294d is claimed as a free __fastcall function with a dummy edx argument, which
+// would load edx here; the original calls it as a member with two stack arguments.
+typedef char (fn_0090bed4_Object::*fn_0052294d_member)(tEntity *, vfunction33_result *);
+inline fn_0052294d_member AsMember(char (__fastcall *function)(fn_0090bed4_Object *, int, tEntity *, vfunction33_result *))
+{
+	union
+	{
+		char (__fastcall *function)(fn_0090bed4_Object *, int, tEntity *, vfunction33_result *);
+		fn_0052294d_member member;
+	} call;
+	call.function = function;
+	return call.member;
+}
+
+// FUNCTION: STARFLEETOP 0x0052280a
+// HYPOTHESIS: gives the ship a captain made from the two files of its race; the race is at +0x1cc.
+char fn_0090bed4_Object::fn_0052280a(tEntity *pEntity)
+{
+	vfunction33_result *pShip = (vfunction33_result *)pEntity;
+	if (pShip != 0) {
+		int race = *(int *)((char *)pShip + 0x1cc);
+		char path1[260];
+		char path2[260];
+		fn_007364c0(path1, m_16b8);
+		fn_007364d0(path1, "\\");
+		fn_007364d0(path1, g_0083e2ec[race]);
+		fn_007364c0(path2, m_16bc);
+		fn_007364d0(path2, "\\");
+		fn_007364d0(path2, g_0083e2ec[race]);
+		float scale = *(float *)((char *)this + 0x1b8c);
+		int team = pShip->field_60;
+		int player = gObject_0092deb4->vfunction33();
+		int relation = gObject_0090be60->fn_00427581(team, player);
+		if (relation == 2 || relation == 3 || relation == 1)
+			scale = 1.0f;
+		if (gObject_0090b730.fn_0060ca4f() == 5)
+			scale = 0.5f;
+		tAICaptain *pCaptain = new tAICaptain(scale, (int)path1, (int)path2, pShip->field_1c);
+		return (this->*AsMember(fn_0052294d))(pCaptain, pShip);
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the object 0x00523543 returns for a fleet ID (tObject_0051c7af in fn_00523000.cpp,

@@ -145,3 +145,23 @@ fn_005223dc_value::fn_005223dc_value(int arg)
 	  field_28(((fn_005223dc_value*)arg)->field_28)
 {
 }
+
+#include "unsorted/tAIManager.h"
+#include "unsorted/fn_0090bed4_Object.h"
+
+// FUNCTION: STARFLEETOP 0x005224f3
+tAIManager::tAIManager()
+	: field_8( 0.0 ),
+	  field_1688( 0 ),
+	  field_16b4( 0 ),
+	  field_16b5( 0 ),
+	  field_16b6( -1 ),
+	  field_16cc( 0.0f ),
+	  field_16d0( 0.0f ),
+	  field_16d4( 0 ),
+	  field_16d5( 1 ),
+	  field_16d8( 0 ),
+	  field_1b8c( 1.0f )
+{
+	( (fn_0090bed4_Object*)this )->fn_00523222();
+}

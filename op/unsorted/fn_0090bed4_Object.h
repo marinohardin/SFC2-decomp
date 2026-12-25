@@ -6,6 +6,7 @@
 
 #include <list>
 
+class tEntity;
 class tObject_005235a7;
 class fn_004e2b02_ship_type;
 class tCommandDestination;
@@ -43,7 +44,7 @@ public:
 	// HYPOTHESIS: forgets an entity for a new team; 0x00410243 calls it.
 	void fn_00522b94(struct vfunction33_result *pEntity, int aTeam);
 	// HYPOTHESIS: both take an entity; tEntity::vfunction16 (0x004101e4) picks one by its team.
-	void fn_0052280a(class tEntity *pEntity);
+	char fn_0052280a(tEntity *pEntity);
 	void fn_00522c66(class tEntity *pEntity);
 	// HYPOTHESIS: takes an entity; tEntity::vfunction17 (0x0041020c) calls it.
 	void fn_00522c46(class tEntity *pEntity);
@@ -100,7 +101,7 @@ public:
 	char *m_16bc;
 	// HYPOTHESIS: IDs that 0x00523027 looks up through 0x00523574.
 	std::list<int> m_16c0;
-	char m_pad16cc[0x16d0 - 0x16cc];
+	float m_16cc;	// HYPOTHESIS: the time 0x00522681 last called 0x00523445.
 	// HYPOTHESIS: a factor and two settings 0x005233cb picks from the count below.
 	float m_16d0;
 	char m_16d4;

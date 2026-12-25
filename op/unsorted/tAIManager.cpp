@@ -3,30 +3,29 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/fn_00424ea9_map.h"
-#include "unsorted/fn_005d6a72_list.h"
-#include "unsorted/tAIDesignateTargetsCalcResult.h"
-#include "unsorted/tAIUnitData.h"
+#include "unsorted/tAIManager.h"
+// The class is in unsorted/tAIManager.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: declared only as far as its destructors need; the members' names are not
-// recovered.
-class tAIManager
-{
-public:
-	virtual ~tAIManager();
-	tAIManager* scalar_deleting_destructor( unsigned char flags );
 
-	char field_4[0x214];
-	tAIUnitData field_218;
-	long field_1688;
-	tAIDesignateTargetsCalcResult field_168c;
-	long field_16b4;
-	char* field_16b8;
-	char* field_16bc;
-	fn_005d6a72_list field_16c0;
-	char field_16cc[0x4c4];
-	fn_00424ea9_map field_1b90;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005225e2
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
