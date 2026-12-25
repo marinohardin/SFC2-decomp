@@ -1,6 +1,7 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/tSurface.h"
 #include "unsorted/tBucket.h"
+#include "unsorted/tApplication.h"
 
 extern int g_00883e58;
 extern int g_00c69848;
@@ -24,6 +25,8 @@ public:
 	int fn_00694f60( int mode );
 	int fn_00694ff0( short x, short y );
 	void fn_00695040();
+	void fn_00694880();
+	void fn_006948c0();
 
 	void (*field_60)(int, int);
 	unsigned char padding_64[0x6c - 0x64];
@@ -48,6 +51,21 @@ public:
 };
 
 typedef char tFader_size_check[ sizeof( tFader ) == 0x108 ? 1 : -1 ];
+
+// FUNCTION: STARFLEETOP 0x006948c0
+void tFader::fn_006948c0()
+{
+	if ( !field_104 && ( (tApplication *)this )->fn_00637810() )
+	{
+		if ( field_0C )
+		{
+			const tRect *area = &field_34;
+			if ( area->left < area->right && area->top < area->bottom )
+				field_0C->vfunction32( area );
+		}
+		fn_00694880();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00694910
 int tFader::fn_00694910( tPoint point, int *offset )

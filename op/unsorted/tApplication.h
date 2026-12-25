@@ -17,6 +17,8 @@ public:
 	bool vfunction19(int);
 	// HYPOTHESIS: a vtable slot that answers true.
 	bool fn_004350bb();
+	// 0x00637810: answers true; the body is shared by several vftables.
+	bool fn_00637810();
 
 	void fn_0069a880(int, int);
 	// HYPOTHESIS: sets the window title; tMyApp::vfunction2 passes "Starfleet Command".

@@ -5,14 +5,16 @@
 
 // The class is in unsorted/fn_006942d0_owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_006942d0_owner.h"
+// tStageBase's further slots are declared on tMainStage (unsorted/tUIStage.h).
+#include "unsorted/tUIStage.h"
 
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00694130
+void tStageBase::fn_00694130()
+{
+	vfunction30();
+	( (tMainStage *)this )->vfunction42();
+	( (tMainStage *)this )->vfunction44( 0 );
+}
 
 
 // FUNCTION: STARFLEETOP 0x006942d0
