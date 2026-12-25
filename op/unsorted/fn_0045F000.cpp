@@ -15,12 +15,6 @@
 #include "unsorted/fn_005d4ee3_class.h"
 #include "unsorted/tListBox_Select.h"
 
-// FUNCTION: STARFLEETOP 0x0045f4e6
-inline unsigned char tRect::mIsEmpty( void ) const
-{
-	return ( ( left >= right ) || ( top >= bottom ) );
-}
-
 // HYPOTHESIS: three pairs of a control name and its group, then two value names, as in
 // tState_GameBrowser's tables.
 extern const char *g_008440d0[];
@@ -144,6 +138,12 @@ void tVisObject::fn_0045f4c2()
 {
 	if ( field_0C && !field_34.mIsEmpty() )
 		field_0C->vfunction32( &field_34 );
+}
+
+// FUNCTION: STARFLEETOP 0x0045f4e6
+inline unsigned char tRect::mIsEmpty( void ) const
+{
+	return ( ( left >= right ) || ( top >= bottom ) );
 }
 
 namespace tState_Namespace_CampaignSelector
