@@ -8,8 +8,9 @@
 #include <stdio.h>
 
 #include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/c_005cf073_Object.h"
 #include "unsorted/tDynamicMemoryFreeListViaHandles.h"
-#line 11
+#line 14
 #include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
 #include "Common/MemberCallback.h"
 
@@ -24,6 +25,26 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+
+extern c_auto_ptr<c_005cf073_Object> g_00c38740;
+
+// HYPOTHESIS: the one instance is held as the one-byte class of unsorted/c_005cf073_Object.h,
+// as at 0x004bdc4d and 0x005b6e73.
+// FUNCTION: STARFLEETOP 0x00573882
+fn_00573a8a_Object *fn_00573882()
+{
+	if ( g_00c38740.get() == 0 )
+		g_00c38740 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
+	return (fn_00573a8a_Object*)g_00c38740.get();
+}
+
+// HYPOTHESIS: passes the buffer's bytes and size on to 0x005738ec.
+// FUNCTION: STARFLEETOP 0x00573978
+void fn_00573a8a_Object::fn_00573978( std::stringstream* param_1, const nDataStore::tBuffer* param_2, int param_3 )
+{
+	// MATCH-ONLY: the header has no accessor of the bytes; the vector's first pointer is at +0xc.
+	fn_005738ec(param_1, *(const byte* const*)((const char*)param_2 + 0xc), param_2->Size(), param_3);
+}
 
 // FUNCTION: STARFLEETOP 0x00573a8a
 void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5)

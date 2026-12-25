@@ -29,7 +29,7 @@ bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
 // The class and the database it holds are in unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h; empty lines keep the line numbers.
 
-namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; }	// defined in unsorted/fn_00570000.cpp
+namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; template<> bool tQuery<tPreparedMissions>::operator()( const tPreparedMissions* value ) const; }	// defined in unsorted/fn_00570000.cpp
 
 
 
