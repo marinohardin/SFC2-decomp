@@ -34,6 +34,10 @@ public:
 	// 0x00685c80: the event handler; tDropList's (0x004c1aa4) and tMetaMapControl's
 	// (0x005e4470) end by calling it directly.
 	virtual bool vfunction31( c_tListBox_Base_Event *event );
+	// 0x006860b0: drops the mouse-over object when another target is given, then tObjBase's.
+#ifdef TCONTROL_SLOT35	// MATCH-ONLY: declared in every unit it changes 0x0048eb9f
+	virtual void vfunction35( c_tObjBase_Field10 *target );
+#endif
 	// 0x00685c40 (ret 4): HYPOTHESIS: loads the control from its asset, as tVisObject's slot 37.
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c0907: hands the control and both values to field_74 (0x0067f090); slots 12 and 13

@@ -7,6 +7,7 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tEvtMgr.h"
 #include "unsorted/c_tMouseOverBtn_00673ae0_Owner.h"
+#include "unsorted/tAsset.h"
 
 extern c_tMouseOverBtn_00673ae0_Owner *g_00c690d0;
 
@@ -53,6 +54,18 @@ void tVisStateObject::fn_00685b70( bool a )
 	for ( tObjBase *p = field_24; p; p = p->field_04 )
 		p->vfunction17( a );
 	( (tControl *)this )->vfunction42();
+}
+
+// FUNCTION: STARFLEETOP 0x00685c40
+void tControl::vfunction37( tAsset *asset )
+{
+	field_48 = asset->field_04;
+	tControlAsset *controlAsset = dynamic_cast< tControlAsset * >( asset );
+	if ( controlAsset )
+	{
+		field_64 = controlAsset->field_5C;
+		field_74.fn_0067ed50( controlAsset->field_60 );
+	}
 }
 
 // Bit 2 of field_e0 says the mouse is over the control, bit 1 that it is pressed.
@@ -143,4 +156,39 @@ bool tControl::vfunction31( c_tListBox_Base_Event *event )
 		}
 	}
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00685ee0
+void tControl::fn_00685ee0( tPoint pt )
+{
+	field_68 |= 0x10;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 6, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00685f10
+void tControl::fn_00685f10( tPoint pt )
+{
+	field_68 &= ~0x10;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 7, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00685f40
+void tControl::fn_00685f40()
+{
+	if ( field_e0 & 2 )
+		field_68 |= 0x10;
+	field_68 |= 4;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 9, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00685f80
+void tControl::fn_00685f80()
+{
+	field_e0 &= ~4;
+	field_68 &= ~0x14;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 10, 0 );
 }
