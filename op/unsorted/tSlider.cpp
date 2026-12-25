@@ -9,27 +9,17 @@ tSlider::tSlider()
 // FUNCTION: STARFLEETOP 0x00687ea0
 void tSlider::vfunction49()
 {
-	int minimum = field_118;
-	int range = field_11C - minimum;
+	int range = field_11C - field_118;
 	tVisObject *child = field_24;
 	if ( child != 0 && range != 0 )
 	{
-		short x = child->field_3C.x;
-		short y = child->field_3C.y;
 		tRect rect = child->field_04->field_34;
+		tPoint pt = child->field_3C;
 		if ( field_120 )
-		{
-			int width = rect.right - rect.left;
-			int offset = field_114 - minimum;
-			x = (short)(offset * (width >= 0 ? width : 0) / range + rect.left);
-		}
+			pt.x = (short)( ( field_114 - field_118 ) * rect.mWidth() / range + rect.left );
 		else
-		{
-			int height = rect.bottom - rect.top;
-			int offset = field_114 - minimum;
-			y = (short)(offset * (height >= 0 ? height : 0) / range + rect.top);
-		}
-		child->vfunction7( x, y );
+			pt.y = (short)( ( field_114 - field_118 ) * rect.mHeight() / range + rect.top );
+		child->vfunction7( pt.x, pt.y );
 	}
 }
 
@@ -82,22 +72,23 @@ void tSlider::vfunction50()
 	if ( child != 0 )
 	{
 		tRect rect = child->field_04->field_34;
-		int start, position, length;
+		int value;
 		if ( field_120 )
 		{
-			start = rect.left;
-			length = rect.mWidth();
-			position = child->field_3C.x;
+			int range = rect.mWidth();
+			if ( range != 0 )
+				value = ( child->field_3C.x - rect.left ) * ( field_11C - field_118 ) / range + field_118;
+			else
+				value = field_118;
 		}
 		else
 		{
-			start = rect.top;
-			length = rect.mHeight();
-			position = child->field_3C.y;
+			int range = rect.mHeight();
+			if ( range != 0 )
+				value = ( child->field_3C.y - rect.top ) * ( field_11C - field_118 ) / range + field_118;
+			else
+				value = field_118;
 		}
-		if ( length != 0 )
-			vfunction21( field_118 + (position - start) * (field_11C - field_118) / length );
-		else
-			vfunction21( field_118 );
+		vfunction21( value );
 	}
 }
