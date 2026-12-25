@@ -4,14 +4,10 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
+#define THTMLSEGMENT_INLINE_DESTRUCTOR
 
-// The class is in unsorted/tTextSegment.h; empty lines keep the line numbers.
+// The class is in unsorted/tTextSegment.h.
 #include "unsorted/tTextSegment.h"
-
-
-
-
-
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
@@ -22,4 +18,9 @@ tTextSegment *tTextSegment::fn_0068ee30( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0068ee50
+tTextSegment::~tTextSegment()
+{
 }

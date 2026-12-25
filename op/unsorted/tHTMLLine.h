@@ -19,7 +19,7 @@ public:
 	virtual void vfunction4( int a );	// 0x006d1e40: empty
 	virtual void vfunction5( int a, tPoint *point, int c, int d ) = 0;
 	virtual short vfunction6( int a );	// 0x0068eec0: returns 0
-	virtual int vfunction7( int a );	// 0x0068eed0: returns -1
+	virtual int vfunction7( const tString &a );	// 0x0068eed0: returns -1
 	virtual void vfunction8( int a );	// 0x006d1e40: empty
 	// 0x0068eee0: empty. The third argument is a string: tTextLine's 0x0068bfd0 empties it.
 	virtual void vfunction9( int a, int b, tString &c );

@@ -62,6 +62,8 @@ public:
 	void	fn_0068e3f0( tString &href, tString &browser, int c );
 	void	fn_0068e8e0( tString &name );
 	void	fn_0068e530();
+	// HYPOTHESIS: appends one wide character to the page (fn_00691f80).
+	void	fn_0068e910( unsigned short c );
 	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
 	int	fn_0068ed20();
 	// HYPOTHESIS: the link under a point of the page, 0 when there is none (0x0068b200).
@@ -136,9 +138,12 @@ public:
 	void	fn_00690fb0();
 	void	fn_00690fc0();
 	void	fn_00691080();
+	void	fn_00691f80( unsigned short c );
 
 	tString	f_10;
-	char	pad_10[0x3c - 0x10 - sizeof(tString)];
+	// HYPOTHESIS: clear, fn_00691f80 drops the text.
+	char	f_38;
+	char	pad_39[0x3c - 0x39];
 	// HYPOTHESIS: flags; fn_006904d0 clears bit 0 when it is done.
 	int	f_3c;
 	fn_0068d830_Item	*f_40;
