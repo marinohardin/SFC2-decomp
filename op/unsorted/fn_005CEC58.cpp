@@ -37,13 +37,13 @@ void fn_005cef72()
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tRelayMessageRequest.h"
 
-// HYPOTHESIS: the owner is unknown; only its two functions below are known.
-class fn_005cefe0_owner
-{
-public:
-	fn_005cefe0_owner& fn_005cef7e( const std::string& text, const nDatabase::tID& id, int32 value, int32 flags );
-	void fn_005cefe0( const tMetaMessage& message );
-};
+// The class is in unsorted/fn_005cefe0_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005cefe0_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005cef7e
 fn_005cefe0_owner& fn_005cefe0_owner::fn_005cef7e( const std::string& text, const nDatabase::tID& id, int32 value, int32 flags )

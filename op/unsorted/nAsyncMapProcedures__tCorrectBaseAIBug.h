@@ -30,6 +30,9 @@ namespace nAsyncMapProcedures { class tCorrectBaseAIBug : public nSwitch::tAsync
 		// beside this class's functions and logs "Fix BaseAIBug: ...".
 		void fn_005aaca2( const nDataStore::tBuffer* buffer );
 
+		// Called by the callback for message 0x1f; asks for the map's description.
+		void fn_005aac18();
+
 	protected:
 		tMapRelayS* field_44;
 		void* field_48;

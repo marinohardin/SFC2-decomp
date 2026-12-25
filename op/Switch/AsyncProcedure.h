@@ -38,6 +38,8 @@ namespace nSwitch
 		// news procedures.
 		void fn_00718f10( int32 param_1, tCallback<const nDataStore::tBuffer*>* param_2 );
 		void fn_00719050();
+		// HYPOTHESIS: called with the value later given to fn_00719580.
+		void fn_00719200( int32 param_1 );
 		// HYPOTHESIS: takes the kind of a registered callback (0x0057d63c and 0x005a0dc9
 		// hand it 10); neither uses a result.
 		void fn_00719360( int32 param_1 );

@@ -14,6 +14,8 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nStoredProcedureArguments__tCampaignInfoRequest.h"
 #include "unsorted/fn_0058642c_owner.h"
+#include "unsorted/fn_0054f181_owner.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
 
 // HYPOTHESIS: the relay's class is not recovered. It is cast to the owner of the getter
 // 0x005a2b4a, and to the map relay's class for slot 8, which returns the relay's name there.
@@ -25,6 +27,25 @@ void nAsyncEconomyProcedures::tInitialize::fn_005a6bff( const nDataStore::tBuffe
 
 	nStoredProcedureArguments::tRegisterForTurnBreakRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ), ( (fn_005e5bd7_class*)field_44 )->vfunction8(), ( (fn_0058fef2_owner*)( (fn_005a2b4a_owner*)field_44 )->fn_005a2b4a() )->fn_0058fef2() );
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetClockRelayAddress().Get(), 2, &request );
+}
+
+// The callback for message 1, the answer to the turn break registration: the relay takes the
+// current turn, then the campaign info is asked for.
+// MATCH-ONLY: the casts reach the response's getter of its clock (0x0054f181) and the folded getter
+// 0x00719490 under the names those addresses have.
+// FUNCTION: STARFLEETOP 0x005a6cb8
+void nAsyncEconomyProcedures::tInitialize::fn_005a6cb8( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tRegisterForTurnBreakRequest::tRegisterForTurnBreakResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00719050();
+
+	( (tEconomyRelayS*)field_44 )->fn_005a2b23( ( (const fn_0054f181_owner&)response ).fn_0054f181().fn_0055f269() );
+
+	nStoredProcedureArguments::tCampaignInfoRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 2 ) );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x40, &request );
 }
 
 // The callback for message 2, the answer to the campaign info request.

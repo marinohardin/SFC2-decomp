@@ -97,16 +97,44 @@ public:
 	tMapCtlrS* scalar_deleting_destructor( unsigned char flags );
 	// HYPOTHESIS: 0x005b8e01 uses the same object for the point, ID and move calls.
 	void fn_005b8e01( fn_005430ad_owner& character );
+	// HYPOTHESIS: taken to be this class's: the empire status procedure (0x005abad3) calls it on the
+	// controller with the request's empire and tests AL.
+	bool fn_005b775f( long empire );
 	// HYPOTHESIS: both helpers take the ID and write a tHexPoint, returning a flag in AL.
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
 	void fn_005b9549( tMetaMapHex hex );
+	// HYPOTHESIS: the five below are taken to be this class's: the map initialize procedure calls
+	// them on the controller (0x005adcf2, 0x005adbfe). The two numbers of 0x005ba77c are the
+	// settings' news ranges; the other two take the value 0x005c42b0 returns.
+	void fn_005b9610();
+	void fn_005ba598();
+	void fn_005ba77c( float low, float high );
+	void fn_005bb8c4( int param_1 );
+	void fn_005bb9d5( int param_1 );
+	// HYPOTHESIS: 0x005aafca takes the vector it returns.
+	fn_005aae14_vector fn_005b9727();
 	void fn_005b9980( unsigned long param_1 );
+	// HYPOTHESIS: taken to be this class's: the map initialize procedure (0x005ad971) calls it on
+	// the controller between 0x005b9980 and 0x005b9ec0, with no arguments.
+	void fn_005b9c7a();
+	// HYPOTHESIS: taken to be this class's: the political tension procedure (0x005ac33f) calls it on
+	// the controller and destroys the matrix it returns by value.
+	tPoliticalTensionMatrix fn_005b9ec0();
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
+	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b0ff0) calls it on the
+	// controller after 0x005b9549, with no arguments.
+	void fn_005b9f79();
 	int fn_005baa25( const std::string& param_1 );
+	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b1c10) calls it on the
+	// controller with an empire, and passes the 16-byte result, taken to be a string, on by value.
+	std::string fn_005bac96( int32 param_1 );
 	// HYPOTHESIS: taken to be this class's: same optex, and it indexes the vectors at +0x650.
 	tHexPoint fn_005bb183( int param_1 );
+	// HYPOTHESIS: taken to be this class's: the AI move procedure (0x005ae6ac) calls it on the
+	// controller with a character's number (0x005434a3) and hex, and moves it to the hex returned.
+	tHexPoint fn_005bb2f7( int param_1, const tHexPoint& param_2 );
 	// The callback the constructor builds (tMemberCallback<tMapCtlrS, unsigned long>, RTTI).
 	void fn_005bbb07( unsigned long param_1 );
 	// HYPOTHESIS: the member types follow the destructor; the ranges kept as char arrays are

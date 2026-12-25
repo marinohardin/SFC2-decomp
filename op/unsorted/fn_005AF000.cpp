@@ -13,15 +13,21 @@ public:
 	void fn_0053e0e7( const fn_0053e0e7_object &other );
 };
 
-// HYPOTHESIS: two nested pairs ending in a vector of database IDs (~vector<tID> is 0x0053d691);
-// the implicit pair assignment and copy give the original's code. The owning class is not identified.
-class fn_005af139_object
-{
-public:
-	~fn_005af139_object();
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005af139_object.h"
 
-	std::pair< int, std::pair< int, std::vector< nDatabase::tID > > > field_00;
-};
+// The order of the characters' sort (0x005afb95): by the hex's first coordinate, then its second.
+// FUNCTION: STARFLEETOP 0x005af00b
+bool fn_005af00b( const tServCharacter& a, const tServCharacter& b )
+{
+	if( ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_0055f269() < ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_0055f269() )
+		return true;
+	if( ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_0055f269() == ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_0055f269()
+		&& ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_005e8f21() < ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_005e8f21() )
+		return true;
+	else
+		return false;
+}
 
 // FUNCTION: STARFLEETOP 0x005af139
 fn_005af139_object::~fn_005af139_object()
@@ -36,15 +42,7 @@ fn_005af139_object::~fn_005af139_object()
 
 
 
-// HYPOTHESIS: the owner of a vector of those at +0x84; the class is not identified.
-class fn_005af141_object
-{
-public:
-	bool fn_005af141( int value );
-
-	int field_00[0x21];
-	std::vector< fn_005b69e9_element > field_84;
-};
+#include "unsorted/fn_005af141_object.h"
 
 // MATCH-ONLY: the search as an inlined helper, so that the end is read before the start.
 inline fn_005b69e9_element* fn_005af141_find(fn_005b69e9_element* first, fn_005b69e9_element* last, int value )
@@ -151,6 +149,8 @@ void fn_005af266_use( std::vector<fn_005af139_object> * objects )
 
 // The range erase of the same class, defined at its address below; the resize calls it.
 template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af139_object* _F, fn_005af139_object* _L );
+// The insert too is defined below and called by the resize.
+template<> void std::vector<fn_005af139_object>::insert( iterator _P, size_type _M, const fn_005af139_object& _X );
 
 // The library's vector::resize for the same class.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.
@@ -175,10 +175,68 @@ void fn_005af306_vector::push_back( const fn_005af306_element& _X )
 	insert( end(), 1, _X );
 }
 
-// The library's copy for the same class, defined at its address below; the erase calls it.
+// The library's helpers for the same class, defined at their addresses below; the insert and the
+// erase call them.
 namespace std
 {
 template<> fn_005af139_object* copy( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X );
+template<> fn_005af139_object* copy_backward( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X );
+template<> void _Construct( fn_005af139_object* _P, const fn_005af139_object& _V );
+}
+
+// HYPOTHESIS: a word and the member assigned through 0x0053e0e7; the class is not identified.
+class fn_005afaa6_object
+{
+public:
+	fn_005afaa6_object &operator=( const fn_005afaa6_object &other );
+
+	int field_00;
+	fn_0053e0e7_object field_04;
+};
+
+// MATCH-ONLY: the library's fill for the insert below. The original's first fill assigns the inner
+// pair through 0x005afaa6, which the casts name.
+inline void fn_005af317_fill( fn_005af139_object* _F, fn_005af139_object* _L, const fn_005af139_object& _X )
+{
+	for (; _F != _L; ++_F)
+	{
+		_F->field_00.first = _X.field_00.first;
+		*(fn_005afaa6_object*)&_F->field_00.second = *(const fn_005afaa6_object*)&_X.field_00.second;
+	}
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for the class of 0x005af139.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005af317
+template<> void std::vector<fn_005af139_object>::insert( iterator _P, size_type _M, const fn_005af139_object& _X )
+{
+	if (_End - _Last < _M)
+	{
+		size_type _N = size() + (_M < size() ? size() : _M);
+		iterator _S = allocator.allocate(_N, (void *)0);
+		iterator _Q = _Ucopy(_First, _P, _S);
+		_Ufill(_Q, _M, _X);
+		_Ucopy(_P, _Last, _Q + _M);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if (_Last - _P < _M)
+	{
+		_Ucopy(_P, _Last, _P + _M);
+		_Ufill(_Last, _M - (_Last - _P), _X);
+		fn_005af317_fill(_P, _Last, _X);
+		_Last += _M;
+	}
+	else if (0 < _M)
+	{
+		_Ucopy(_Last - _M, _Last, _Last);
+		copy_backward(_P, _Last - _M, _Last);
+		fill(_P, _P + _M, _X);
+		_Last += _M;
+	}
 }
 
 // The library's vector::erase( iterator, iterator ) for the class of 0x005af139.
@@ -366,16 +424,6 @@ fn_005bb6fc_element &fn_005bb6fc_element::operator=( const fn_005bb6fc_element &
 	field_18[1] = other.field_18[1];
 	return *this;
 }
-
-// HYPOTHESIS: a word and the member assigned through 0x0053e0e7; the class is not identified.
-class fn_005afaa6_object
-{
-public:
-	fn_005afaa6_object &operator=( const fn_005afaa6_object &other );
-
-	int field_00;
-	fn_0053e0e7_object field_04;
-};
 
 // FUNCTION: STARFLEETOP 0x005afaa6
 fn_005afaa6_object &fn_005afaa6_object::operator=( const fn_005afaa6_object &other )

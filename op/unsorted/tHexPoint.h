@@ -48,5 +48,8 @@ public:
 // Written out in unsorted/fn_0042B000.cpp (0x0042b0af).
 template<>
 std::vector< tHexPoint >::~vector();
+// Written out in unsorted/fn_005A9544.cpp (0x005a9959).
+template<>
+std::vector< tHexPoint >& std::vector< tHexPoint >::operator=( const std::vector< tHexPoint >& _X );
 
 #endif

@@ -15,6 +15,7 @@
 
 #include <vector>
 
+class fn_005af139_object;
 class fn_005b776b_owner;
 
 // HYPOTHESIS: the element of the vector at +0x44, 0x20 bytes. Its destructor (0x005bb6fc) is
@@ -48,6 +49,10 @@ public:
 	void OnBattleProcessed( const nDataStore::tBuffer* buffer );
 	// HYPOTHESIS: a member; OnBattleProcessed calls it on this object.
 	void fn_005aea1f();
+	// HYPOTHESIS: a member; 0x005ae831 calls it on this object.
+	void fn_005aedc3();
+	// HYPOTHESIS: a member; 0x005aedc3 calls it on this object with a hex and its entries.
+	void fn_005aec54( const tHexPoint& location, std::vector<fn_005af139_object>& entries );
 
 protected:
 	std::vector<fn_005bb6fc_element> field_44;
