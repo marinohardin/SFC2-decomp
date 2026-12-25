@@ -10,6 +10,7 @@ class tPushRect : public tPushBtnBase
 {
 public:
 	virtual ~tPushRect();
+	virtual void vfunction37( tAsset *asset );	// 0x006865c0
 };
 
 #endif	// tPushRect_h

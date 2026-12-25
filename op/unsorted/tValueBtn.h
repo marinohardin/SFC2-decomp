@@ -25,7 +25,7 @@ public:
 
 	tString field_e4;
 	int field_10c;	// HYPOTHESIS: the constructor clears it; its type is not known
-#if defined( fn_tSystemButton_cpp ) || defined( fn_t2DMapControl_cpp ) || defined( fn_00686000_cpp ) || defined( fn_tValueBtn_cpp )
+#if defined( fn_tSystemButton_cpp ) || defined( fn_t2DMapControl_cpp ) || defined( fn_00686000_cpp ) || defined( fn_tValueBtn_cpp ) || defined( fn_tPushRect_cpp )
 	// HYPOTHESIS: tButton's override of slot 37; 0x004d4ea2 and t2DMapControl's
 	// override (0x004ce80a) call it with the asset.
 	// MATCH-ONLY: only its callers and its own unit see it: with it declared everywhere, VC6 compiles

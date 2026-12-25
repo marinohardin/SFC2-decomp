@@ -17,6 +17,17 @@ class tScrollBox : public tControl, public tConnector
 public:
 	virtual ~tScrollBox();
 	tScrollBox *scalar_deleting_destructor( unsigned char flags );
+	virtual tObjBase *vfunction5( tObjBase *child );	// 0x00688a40
+	virtual tObjBase *vfunction6( tObjBase *child, char flag );	// 0x00688b30
+	virtual void vfunction8( const tRect *area );	// 0x00688880
+	virtual tRect vfunction34( tRect r );	// 0x00688b60
+	// HYPOTHESIS: true for the names "scrollx" and "scrolly"; it sits where the vftable's slot 25
+	// does, but tObjBase declares that slot without the argument.
+	int fn_00688bb0( const tString &name );
+	// HYPOTHESIS: members of tScrollBox. tScrollRange calls 0x006884a0 when its value changes;
+	// 0x006884c0 returns the position the children are offset by.
+	void fn_006884a0();
+	tPoint fn_006884c0();
 
 	tScrollNotifier field_10C;
 	tScrollRange field_138;
