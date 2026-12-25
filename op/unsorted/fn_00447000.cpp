@@ -229,8 +229,8 @@ struct tObject_00447415_limits
 
 
 
-// 0x004472bc differs only in [table+row] against [row+table] addresses. The same difference in
-// 0x0044715d went away when its loop became `int i = 7; while (i--)`.
+// The loop of 0x0044715d and 0x004472bc is `int i = 7; while (i--)`: a do loop from 6 turns
+// the [table+row] addresses into [row+table].
 
 // FUNCTION: STARFLEETOP 0x0044715d
 void tShipSystemMask::fn_0044715d(tObject_0042496f *ship)
@@ -272,8 +272,8 @@ void tShipSystemMask::fn_004472bc(tObject_0042496f *ship)
 {
 	if (ship && ship->field_0xad4)
 	{
-		int i = 6;
-		do
+		int i = 7;
+		while (i--)
 		{
 			tObject_0044715d_system *system = NULL;
 			if (i == 1)
@@ -297,7 +297,6 @@ void tShipSystemMask::fn_004472bc(tObject_0042496f *ship)
 				system->vfunction102(field_0xec->field_0x10[i].field_0x1c);
 			}
 		}
-		while (i--);
 	}
 }
 
