@@ -49,6 +49,7 @@ public:
 class tString;
 class tShipSystemMask;
 class fn_0058b4b8_owner;
+class c_00468677_source;
 
 // HYPOTHESIS: the class of the object at 0x1154; only the methods declared here are known.
 class fn_00482eef_Object
@@ -90,6 +91,10 @@ public:
 	void fn_0048224d();
 	void fn_0048232a();
 	void fn_00482351();
+	// HYPOTHESIS: the first argument is the index of the entry to select; the second only goes on to 0x00481f7b.
+	void fn_00481c8e( int index, int param_2 );
+	void fn_00481e33( c_00468677_source *control );
+	void fn_00481f7b( int index, int param_2 );
 	void fn_00482435();
 	void fn_0048249b( int team );
 	void fn_00482688();
@@ -129,7 +134,7 @@ public:
 	void *			field_0x1154;
 	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x40 bytes); the rest up to the next member is not recovered.
 	tReconnector	field_0x1158;
-	char			fUnknown_1198[0x4];
+	c_00468677_source *	field_0x1198;	// HYPOTHESIS: the mission list 0x00481c8e fills.
 	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
 	std::vector< tPlayingTeamInfo >	field_0x119c;
 	// HYPOTHESIS: the team whose ships the controls show (0x0048249b).

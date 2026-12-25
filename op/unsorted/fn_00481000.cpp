@@ -198,3 +198,90 @@ char fn_0048270f_object::fn_00481c1d( void *entry )
 	}
 	return allowed;
 }
+
+#include <string>
+#include <string.h>
+#include "Tiger/tstring.h"
+#include "unsorted/tApplication.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_0046305c_object.h"
+#include "unsorted/fn_00483398_owner.h"
+#include "unsorted/fn_004635ea_Object.h"
+
+void fn_0060d7c6();
+void *fn_0060e061( int param_1, int param_2, void *param_3 );
+const char *fn_0060e219( const tString &name );
+void fn_007364c0( char *aDest, const char *aSource );
+void fn_00483dd4( fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object* );
+
+// HYPOTHESIS: a member of this class, by the offsets it uses: fills the screen's list with the
+// string of each entry 0x0060e061 walks, and selects the entry at index.
+// FUNCTION: STARFLEETOP 0x00481c8e
+void tState_Skirmish::fn_00481c8e( int index, int param_2 )
+{
+	fn_0060d7c6();
+	if (strcmp( field_0x1118, "CustomSkmsh" ) != 0 && !field_0x1120)
+		field_0x1198 = fn_004d3446( 0x10012 );
+	else if (strcmp( field_0x1118, "CustomSkirmishADV" ) != 0)
+		field_0x1198 = fn_004d3446( 0x10014 );
+	else
+		field_0x1198 = fn_004d3446( 0x10013 );
+	if (field_0x1198)
+	{
+		field_0x1198->vfunction50();
+		void *entry;
+		// HYPOTHESIS: the entry's class is not known; only the std::string at +0x14 is read.
+		for (entry = fn_0060e061( gObject_0092deb4->vfunction39(), 4, 0 ); entry; entry = fn_0060e061( gObject_0092deb4->vfunction39(), 4, entry ))
+		{
+			tString text( ((const std::string *)((char *)entry + 0x14))->c_str() );
+			field_0x1198->vfunction54( text, -1, 0, -1 );
+		}
+		if (g_p008cc580->vfunction5( "Bonus", "BonusMissions", 0 ))
+		{
+			for (entry = fn_0060e061( gObject_0092deb4->vfunction39(), 9, 0 ); entry; entry = fn_0060e061( gObject_0092deb4->vfunction39(), 9, entry ))
+			{
+				tString text( ((const std::string *)((char *)entry + 0x14))->c_str() );
+				field_0x1198->vfunction54( text, -1, 0, -1 );
+			}
+		}
+		fn_00481e33( field_0x1198 );
+		field_0x1198->vfunction69( index );
+		field_0x1198->vfunction67( 1, 0 );
+		fn_00481f7b( index, param_2 );
+	}
+}
+
+// HYPOTHESIS: a member of this class: sorts the names in the control and queues the script of each
+// at +0x1138, as 0x004629b7 does for its own control.
+// MATCH-ONLY: the queue's and the vector's members are reached through casts to the classes their
+// folded bodies are claimed on.
+// FUNCTION: STARFLEETOP 0x00481e33
+void tState_Skirmish::fn_00481e33( c_00468677_source *control )
+{
+	((c_0045dece *)&field_0x1138)->fn_0045df74( ((c_0045dece *)&field_0x1138)->mBegin(), ((c_0045dece *)&field_0x1138)->mEnd() );
+	if (control)
+	{
+		fn_005717f7_vector names;
+		int count = control->vfunction44();
+		while (count--)
+		{
+			control->vfunction69( count );
+			tString text( *control->vfunction68() );
+			fn_004635ea_Object name;
+			fn_007364c0( name.m00, text.mCharStr( 0 ) );
+			((fn_00483398_owner *)&names)->fn_00483398( (int)&name );
+			fn_00483dd4( (fn_004635ea_Object *)names.m_first, (fn_004635ea_Object *)names.m_last, 0 );
+		}
+		control->vfunction50();
+		fn_004635ea_Object *p = (fn_004635ea_Object *)names.m_first;
+		while (p != (fn_004635ea_Object *)names.m_last)
+		{
+			tString text( p->m00 );
+			control->vfunction54( text, -1, 0, -1 );
+			const char *script = fn_0060e219( text );
+			((fn_0046305c_object *)&field_0x1138)->fn_0046305c( (const int &)script );
+			++p;
+		}
+	}
+}
