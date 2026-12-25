@@ -214,3 +214,86 @@ void fn_005b76c9_class::fn_005b8a41( fn_005430ad_owner& character, bool param_2 
 
 	value.m_10 = character.fn_005434b1();
 }
+
+#include "unsorted/fn_0052e000_tree.h"
+
+// Picks a hex for the number: for 16 and 17 the best of five random ones, for the others the last
+// that has the number and a value from 1 to 4, then what 0x005b8f68 finds, then the last that has
+// the number at all.
+// HYPOTHESIS: the map's value is an integer word, as in 0x005b8e01.
+// MATCH-ONLY: the iterator's increment is claimed on fn_0052e144_Iterator (0x0052e144).
+// HYPOTHESIS: every instruction is the original's; only stack slots differ. The original's frame has
+// one more, unused word (at -0x1c), and the random loop's counter, not its best value, takes the
+// parameter's slot. The local that explains the word is not known.
+// FUNCTION: STARFLEETOP 0x005b8bb0
+tHexPoint fn_005b76c9_class::fn_005b8bb0( int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	bool found = false;
+	int count = m_40 * m_44;
+	tHexPoint point( 0, 0 );
+	tMetaMapHex* hex;
+	int i;
+
+	if( param_1 >= 16 && param_1 <= 17 )
+	{
+		int best = 0;
+		int32 bestValue = 0;
+		for( i = 0; i < 5; i++ )
+		{
+			int index = rand() % count;
+			int32 value = m_30[index].fn_0053a39c();
+			if( value > bestValue )
+			{
+				best = index;
+				bestValue = value;
+			}
+		}
+		hex = &m_30[best];
+		point = hex->fn_00539f9c();
+	}
+	else
+	{
+		for( i = 0; i < count; i++ )
+		{
+			hex = &m_30[i];
+			for( std::map< int32, float >::iterator it = hex->fn_0053a2fc().begin(); it != hex->fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+			{
+				if( *(const int32*)&it->second == param_1 && hex->fn_0053a33c() >= 1 && hex->fn_0053a33c() <= 4 )
+				{
+					point = hex->fn_00539f9c();
+					found = true;
+				}
+			}
+		}
+
+		if( !found )
+		{
+			found = ( (tMapCtlrS*)this )->fn_005b8f68( param_1, point );
+		}
+
+		if( !found )
+		{
+			for( i = 0; i < count; i++ )
+			{
+				hex = &m_30[i];
+				for( std::map< int32, float >::iterator it = hex->fn_0053a2fc().begin(); it != hex->fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+				{
+					if( *(const int32*)&it->second == param_1 )
+					{
+						point = hex->fn_00539f9c();
+						found = true;
+					}
+				}
+			}
+		}
+
+		if( !found )
+		{
+			return point;
+		}
+	}
+
+	return point;
+}

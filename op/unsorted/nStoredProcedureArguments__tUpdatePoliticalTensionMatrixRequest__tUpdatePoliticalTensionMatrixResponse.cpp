@@ -7,17 +7,17 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 
-// HYPOTHESIS: only the member at +0x10, which the constructor builds, is declared.
-namespace nStoredProcedureArguments { class tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixResponse : public nSwitch::tResponse
-	{
-	public:
-		tUpdatePoliticalTensionMatrixResponse();
-		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
-		tUpdatePoliticalTensionMatrixResponse* scalar_deleting_destructor( unsigned char flags );
+#include "unsorted/nStoredProcedureArguments__tUpdatePoliticalTensionMatrixRequest__tUpdatePoliticalTensionMatrixResponse.h"
 
-		tPoliticalTensionMatrix m_10;
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054e305
 nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixResponse::tUpdatePoliticalTensionMatrixResponse()
