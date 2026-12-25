@@ -5,10 +5,12 @@
 
 #include "Switch/ObjectDirectory.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
 #include "Common/OSVersion.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_00717300_owner.h"
 #include "unsorted/fn_00725570_owner.h"
+#include "unsorted/fn_00727690_objm30.h"
 #include "unsorted/fn_00727a40_owner.h"
 #include "unsorted/tJobManager.h"
 
@@ -149,33 +151,6 @@ inline void tOptex::Enter()
 	}
 }
 
-inline void tOptex::Leave()
-{
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections )
-		{
-			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
-		}
-		else
-		{
-			--fpSharedInfo->fRecurseCount;
-			if( fpSharedInfo->fRecurseCount > 0 )
-			{
-				::InterlockedDecrement( &fpSharedInfo->fLockCount );
-			}
-			else
-			{
-				fpSharedInfo->fThreadId = 0;
-				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
-				{
-					::SetEvent( fEvent );
-				}
-			}
-		}
-	}
-}
-
 // MATCH-ONLY: the SDK's inline tOptex::tGuard, tAccessPointer and tSingleAccessWrapper members,
 // which their headers only declare; the original expands some of their calls.
 inline tOptex::tGuard::~tGuard()
@@ -243,6 +218,11 @@ template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Im
 	( (fn_00725570_owner*)this )->fn_00725570();
 }
 
+// HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
+std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
+// HYPOTHESIS: 0x00718510 writes the address it is handed to a stream; not recovered.
+std::ostream& __cdecl fn_00718510( std::ostream& stream, const nSwitch::tAddress* address );
+
 namespace nSwitch
 {
 // The casts name the callees by the classes that claim them.
@@ -301,6 +281,51 @@ void tObjectDirectory::fn_slot13( void )
 	fn_slot11( -1 );
 }
 
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00728520
+int32u tObjectDirectory::fn_slot25( int32u arg )
+{
+	typedef tSingleAccessWrapper< std::vector< int32u > >::iPtr iHandlersPtr;
+
+	iJobs::iPtr pLocalObjectHandlers = ( (iJobs&)f_114 ).Lock();
+
+	int32 newObjectID = 0;
+	while( newObjectID < ( (iHandlersPtr&)pLocalObjectHandlers )->size() && ( *( (iHandlersPtr&)pLocalObjectHandlers ).operator->() )[newObjectID] != 0 )
+		newObjectID++;
+
+	if( newObjectID >= ( (iHandlersPtr&)pLocalObjectHandlers )->size() )
+		( (iHandlersPtr&)pLocalObjectHandlers )->push_back( arg );
+	else
+		( *( (iHandlersPtr&)pLocalObjectHandlers ).operator->() )[newObjectID] = arg;
+
+	if( !( newObjectID > -1 && newObjectID < ( (iHandlersPtr&)pLocalObjectHandlers )->size() ) )
+	{
+		nException::tValidationFailed failed( "newObjectID > tAddress::kInvalidObject && newObjectID < pLocalObjectHandlers->size()", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 231 );
+		failed.ReportException();
+	}
+
+	( (iHandlersPtr&)pLocalObjectHandlers ).Done();
+	return newObjectID;
+}
+
+// FUNCTION: STARFLEETOP 0x00728730
+tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
+							const tAddress* arg4 )
+{
+	tAddress address;
+	if( arg4 )
+		( (fn_00727690_objm30*)&address )->fn_00716ff0( (int)arg4 );
+	else
+		( (fn_00727690_objm30*)&address )->fn_00716ff0( (int)&(const tAddress&)tAddress( f_c0, fn_slot25( arg2 ), arg3 ) );
+
+	tSmartPtr<tAddress> result = fn_slot26( name, address );
+	if( !arg3 )
+		fn_00718510( fn_00716040( nLog::info, (int32u*)&name ) << " assigned under ", result.Get() ) << nLog::report;
+	else
+		fn_00718510( fn_00716040( nLog::info, (int32u*)&name ) << " is temporarily under ", result.Get() ) << nLog::report;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x007296a0
 void tObjectDirectory::fn_slot20( void )
 {
@@ -322,4 +347,33 @@ void tObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 	nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 635 );
 	failed.ReportException();
 }
+}
+
+// MATCH-ONLY: the SDK's inline tOptex::Leave, defined after its uses: the original calls it and
+// keeps the exception state of the guard around the call (0x007286ce).
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
 }

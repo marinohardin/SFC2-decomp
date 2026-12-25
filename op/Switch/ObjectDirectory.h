@@ -58,8 +58,8 @@ namespace nSwitch
 		virtual tSmartPtr<tAddress>	fn_slot14( tDataHandler *handler );
 		// Slot 15 (0x00728730). HYPOTHESIS: the name, as in slots 21 and 29: 0x00722940 looks up
 		// the same argument in the table at +0xe4, whose nodes have room for a tUniqueName.
-		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, int32u arg3,
-							int32u arg4 );
+		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
+							const tAddress* arg4 );
 		// Slot 16 (0x00728a90).
 		virtual void	fn_slot16( int32u arg1, int32u arg2 );
 		// Slot 17 (0x00729480).
@@ -80,10 +80,18 @@ namespace nSwitch
 		virtual tSmartPtr<tAddress>	fn_slot24( void );
 		// Slot 25 (0x00728520): finds a free place in the vector at +0x114, or appends, stores
 		// the argument there and returns its index (assertion text "newObjectID >
-		// tAddress::kInvalid").
+		// tAddress::kInvalidObject && newObjectID < pLocalObjectHandlers->size()").
 		virtual int32u	fn_slot25( int32u arg );
-		// Slot 26 (0x00728b90).
-		virtual int32u*	fn_slot26( int32u *result, int32u arg1, int32u arg2 );
+		// Slot 26 (0x00728b90): slot 15 (0x00728730) keeps its result, a smart pointer returned by
+		// value, and passes the name and the address it hands out.
+		virtual tSmartPtr<tAddress>	fn_slot26( const tUniqueName& name, const tAddress& address );
+		// MATCH-ONLY: the same slot with the result as the hidden argument, the form the message
+		// handlers (0x007230b0, 0x00724fc0, 0x00725180) call it in; the original has the one above.
+		int32u*	fn_slot26( int32u *result, int32u arg1, int32u arg2 )
+		{
+			typedef int32u* (tDataHandler::*iSlot26)( int32u *result, int32u arg1, int32u arg2 );
+			return ( this->*( *(iSlot26**)this )[26] )( result, arg1, arg2 );
+		}
 		// Slot 27 (0x00729c00): its argument is a byte.
 		virtual void	fn_slot27( int32u arg );
 		// Slot 28 (0x00728f60), slot 29 (0x00729840), slot 30 (0x0072a110).
