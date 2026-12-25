@@ -4,18 +4,18 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest.h"
-#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetNumLoggedOnCharactersRequest__tGetNumLoggedOnCharactersRequestResponse.h"
 
-namespace nStoredProcedureArguments { class tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse : public nSwitch::tResponse
-	{
-	public:
-		tGetNumLoggedOnCharactersRequestResponse( int32 param_1, int32 param_2 );
+// The class is in the header included above; empty lines keep the line numbers.
 
-		// HYPOTHESIS: the meaning; the second argument of 0x00555213, presumably the count.
-		int32 m_10;
-	};
 
-}
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00555213
 nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse( int32 param_1, int32 param_2 )
