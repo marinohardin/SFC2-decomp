@@ -34,7 +34,12 @@ tQuickTipMgr_SFC::tQuickTipText::tQuickTipText( tQuickTipMgr_SFC *owner )
 	field_90 = owner;
 }
 
-// FUNCTION: STARFLEETOP 0x004c76b2 ??_GtQuickTipText@tQuickTipMgr_SFC@@UAEPAXI@Z
+// FUNCTION: STARFLEETOP 0x004c76b2
+// FUNCTION: STARFLEETOP 0x004c76ce
+tQuickTipMgr_SFC::tQuickTipText::~tQuickTipText()
+{
+	field_90->fn_004c79e6();
+}
 
 // FUNCTION: STARFLEETOP 0x004c788f
 void tQuickTipMgr_SFC::tQuickTipText::vfunction8( const tRect *area )

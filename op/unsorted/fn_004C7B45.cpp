@@ -108,6 +108,11 @@ tPushBtn::tPushBtn() : field_140()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x004c7d36
+tPushBtnBase::tPushBtnBase()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004c806d
 void tScrollBarButton::vfunction44( tPoint pt )
 {

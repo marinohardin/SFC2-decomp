@@ -8,6 +8,12 @@ extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences that warning
 // event log. MATCH-ONLY: the cast reaches that body (0x006c9980) under the SDK's name for it.
 typedef void (*fn_006c9980_Message)( const char *message );
 
+// FUNCTION: STARFLEETOP 0x004c7e4b
+// FUNCTION: STARFLEETOP 0x004c7e67
+tPushBtn::~tPushBtn()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004c7eb4
 void tScrollBarButton::vfunction30()
 {
