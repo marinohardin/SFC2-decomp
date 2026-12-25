@@ -41,6 +41,12 @@ bool tState_RunCampaign::fn_0047b0db()
 	return elapsed > 120000;
 }
 
+// FUNCTION: STARFLEETOP 0x0047b144
+bool tState_RunCampaign::fn_0047b144()
+{
+	return (int)( tWinClockGlobal::Instance()->GetCurrentSystemTime() - field_11f4 ) > 10000;
+}
+
 // MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
 // hidden result pointer out as a parameter, so the call goes through the by-value type.
 typedef tMatchedMission (fn_00427145_Owner::*fn_0047b1ec_byValue)();
