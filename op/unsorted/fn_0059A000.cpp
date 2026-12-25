@@ -103,18 +103,18 @@ bool fn_0059a172_Object::fn_0059a172(unsigned long value) const
 	return below;
 }
 
-// HYPOTHESIS: the class is not named by the exe; an event at +0x08, a string at +0x14 and the
-// timeout of the wait at +0x24.
-class fn_0059a17e_object
-{
-public:
-	std::string fn_0059a17e();
+#include "unsorted/fn_0059a17e_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x08];
-	tThreadEvent	m_08;
-	std::string	m_14;
-	int32u	m_24;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0059a17e
 std::string fn_0059a17e_object::fn_0059a17e()

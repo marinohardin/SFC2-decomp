@@ -17,6 +17,7 @@
 #include <vector>
 
 class fn_0059918c_entry;
+struct fn_0057a96e_info;
 class tCharacterRelayS;
 class tClientCharacter;
 class tServCharacter;
@@ -45,6 +46,9 @@ public:
 	void fn_005999ee( const std::string& text, const tClientCharacter& character );
 	// HYPOTHESIS: the return type; 0x0059737f hands it the characters of a response.
 	void fn_0059942a( std::vector<tServCharacter>& characters );
+	// The callback at +0x31c: a character's address has connected (0) or gone away (1).
+	// HYPOTHESIS: fn_0057a96e_info stands in for nSwitch::tAddress::tStatusChangeInfo.
+	void fn_005995c8( fn_0057a96e_info info );
 
 	tOptex field_08;
 	tCharacterSettings field_1c;
