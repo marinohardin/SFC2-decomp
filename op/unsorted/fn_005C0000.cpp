@@ -2,36 +2,47 @@
 #include <string>
 #include <stdlib.h>
 
+#include "unsorted/fn_00460e13_class.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tIdiom.h"
 
+// HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for a map
+// position, as those of unsorted/fn_005BF000.cpp do. No class is known for them; nothing in the
+// bodies reads ecx, so __stdcall stands in.
 
+// FUNCTION: STARFLEETOP 0x005c008d
+tIdiom __stdcall fn_005c008d( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
 
+	stream << "There have been reports of phaser malfunctions in sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
 
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
 
+	stream << "Berichte \xfc" "ber Phaser-Funktionsst\xf6rungen in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 1, stream.str() );
 
+	return idiom;
+}
 
+// FUNCTION: STARFLEETOP 0x005c0233
+tIdiom __stdcall fn_005c0233( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
 
+	stream << "Distress call sent out from sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
 
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
 
+	stream << "Notruf aus Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") empfangen.";
+	idiom.fn_005d39b7( 1, stream.str() );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	return idiom;
+}
 
 void fn_004bd431();
 

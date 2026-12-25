@@ -17,9 +17,7 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 
 // Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
 // tClientCharacter.cpp.
-// MATCH-ONLY: the original sets no unwind state before the guard's release; the SDK declares no
-// throw().
-inline void tOptex::Leave() throw()
+inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{
@@ -67,22 +65,9 @@ struct fn_0058dbc3_settings
 	tShipSettings	m_00;
 };
 
-// HYPOTHESIS: the pointer at +0xd0 is a wrapper with an inline delete: the destructor holds the
-// member's address in a register while it deletes. The class is not recovered.
-template< class T >
-struct fn_0058da82_pointer
-{
-	void fn_delete()
-	{
-		if( m_00 )
-		{
-			delete m_00;
-			m_00 = NULL;
-		}
-	}
-
-	T*	m_00;
-};
+// The tree's destructor (0x0058ef73) is in unsorted/fn_0058E2B1.cpp.
+#include "unsorted/fn_0058ef73_elem.h"
+template<> fn_0058ef73_tree::~_Tree();
 
 // Name from the exe's RTTI (.?AVtShipRelayS@@).
 // Base tRelay from the destructor (0x0058da82), which ends in tRelay's.
@@ -101,8 +86,8 @@ public:
 	// 0x0058dbe6, in the place of tDataHandler's slot 4.
 	virtual void	fn_slot4( void );
 
-	fn_0058da82_pointer<fn_0058b434_owner>	m_d0;
-	fn_0042b004_map			m_d4;
+	fn_0058b434_owner*		m_d0;
+	fn_0058ef73_tree		m_d4;
 	tCurrentTime			m_e8;
 	int						m_118;
 	fn_005717f7_vector		m_11c;
@@ -121,7 +106,8 @@ tShipRelayS::~tShipRelayS()
 {
 	tOptex::tGuard guard( &m_b8 );
 
-	m_d0.fn_delete();
+	delete m_d0;
+	m_d0 = NULL;
 }
 
 // FUNCTION: STARFLEETOP 0x0058db7d
