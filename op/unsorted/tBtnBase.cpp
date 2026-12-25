@@ -2,6 +2,7 @@
 // Functions: 0x00698ac0 to 0x00698bf0, 5 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+#define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit only calls the destructor
 #include <string.h>
 #include "unsorted/tBtnBase.h"
 #include "unsorted/tEvtMgr.h"

@@ -354,11 +354,11 @@ public:
 	int field_60;
 };
 
-// The opening braces share the signature's line, so the listing's first line record of each
-// destructor quotes a text no unit has.
+// The opening braces share the signature's line: each first line record quotes a text no unit has.
+#ifndef TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// seen by tBtnBase.cpp alone, which only calls it
 inline tObjBase::~tObjBase() {
 }
-
+#endif
 // A unit that only calls a derived class's destructor defines TVISOBJECT_OUT_OF_LINE_DESTRUCTOR and
 // emits no copy of this one.
 #ifndef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
