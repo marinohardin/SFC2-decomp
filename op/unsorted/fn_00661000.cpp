@@ -9,7 +9,7 @@
 iTruth tSoundPart::Test_tSoundPart( void )
 {
     try { tSoundPart *test = tSoundPart::Search_tSoundPart(); }
-    catch (...) {}
+    catch (tPartBindingException) { return kFalse; }
     return kTrue;
 }
 
