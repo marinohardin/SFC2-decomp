@@ -388,3 +388,6 @@ address	base symbol	new symbol
 # The library's string compare: the exact 0x0040651e, compare(const basic_string&), calls it at 0x00406539 on its own string with
 # (0, length, pointer, length), the header's body for it, and its own body is the header's source for this overload.
 0x004067db	?fn_004067db@fn_004067db_String@@QBEHIIPBDI@Z	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z
+# tPoint3's constructor: its inline definition in the SDK's header has this body and returns this. 0x0042f230, 0x004ec2a9 and
+# 0x004fe1f1, all exact, call it on the argument slot of the point they pass by value.
+0x0041c983	?fn_0041c983@fn_0041c983_Triple@@QAEPAU1@MMM@Z	??0tPoint3@@QAE@MMM@Z

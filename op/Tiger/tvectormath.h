@@ -18,8 +18,8 @@ struct tPoint3
 {
 public:
 	float	x, y, z;
-
 public:
+	// FUNCTION: STARFLEETOP 0x0041c983
 	inline tPoint3(const float aX, const float aY, const float aZ)
 	{
 		x = aX; y = aY; z = aZ;
