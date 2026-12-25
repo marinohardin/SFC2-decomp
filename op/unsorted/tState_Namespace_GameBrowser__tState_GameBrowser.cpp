@@ -71,16 +71,16 @@ void fn_004d32ef( long arg1, long arg2, long arg3 );
 extern const char *g_00844c38;
 extern const char *g_00844c30;
 
-// HYPOTHESIS: a node of the list fn_00432cce returns: the next node, a session's name and two
-// numbers of its record.
-struct fn_00465a67_node
-{
-	fn_00465a67_node	*next;
-	char				name[0xdc - 0x4];
-	short				field_0xdc;
-	short				field_0xde;
-	fn_004309ad_Object	field_0xe0;	// the session's settings
-};
+// The node of the session list, shared with the unit of 0x00474887.
+#include "unsorted/fn_00465a67_node.h"
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
 // functions and the control name it fills suggest the browser's game details. Only the two
