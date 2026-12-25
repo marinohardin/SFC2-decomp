@@ -28,6 +28,7 @@ public:
 	void fn_0046b742();
 	void fn_0046b776();
 	void fn_0046b800( int value );
+	void fn_0046b96f();
 	void fn_0046b830( int param1 );
 	int fn_0046b995();
 	void fn_0046bacc();

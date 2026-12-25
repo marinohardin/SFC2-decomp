@@ -17,7 +17,8 @@ public:
 	char pad04[0x08];
 	int m0c;
 	std::string m10;
-	char pad20[0x08];
+	int m20;	// HYPOTHESIS: the column and row (0x0046be61)
+	int m24;
 	bool m28;
 };
 

@@ -89,6 +89,9 @@ public:
 	void fn_00465b48( char *name );
 	// HYPOTHESIS: 0x004656cd calls it on this object; the return type is not known.
 	void fn_00465bf5();
+	void fn_004661f0();
+	// HYPOTHESIS: 0x004661f0 calls it on this object; the return type is not known.
+	void fn_00465a67( int param_1 );
 	// No destructor is declared: 0x00466247 stores no vtable, so it is the implicit one.
 	tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
@@ -380,6 +383,28 @@ void fn_004661d4_Object::fn_004661eb()
 {
 	field_0x78 = false;
 }
+
+namespace tState_Namespace_GameBrowser
+{
+
+// HYPOTHESIS: a member of this class, from its place among these functions and its store at 0x138.
+// FUNCTION: STARFLEETOP 0x004661f0
+void tState_GameBrowser::fn_004661f0()
+{
+	int state;
+	while ((state = gNetControl.fn_00431e3c()) != 0)
+	{
+		switch (state)
+		{
+		case 2:
+			field_0x138 = true;
+			fn_00465a67( 0 );
+			break;
+		}
+	}
+}
+
+}	// namespace tState_Namespace_GameBrowser
 
 // FUNCTION: STARFLEETOP 0x00466227
 tState_Namespace_GameBrowser::tState_GameBrowser g_0090d600;

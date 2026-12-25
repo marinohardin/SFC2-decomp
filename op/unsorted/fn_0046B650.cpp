@@ -156,6 +156,18 @@ void fn_0046b6ac_Object::fn_0046b800( int value )
 	m10 = true;
 }
 
+#include "Source/Scripting/ScriptMapData.h"
+
+// HYPOTHESIS: a member of the class above, from its use of m00, m08 and m0a; m00 is then the
+// script's map data.
+// FUNCTION: STARFLEETOP 0x0046b96f
+void fn_0046b6ac_Object::fn_0046b96f()
+{
+	tMapObjectPoint size = ((const tScriptMapData*)m00)->mGetMapDimension();
+	m08 = (short)size.fX;
+	m0a = (short)size.fY;
+}
+
 // MATCH-ONLY: the library vector of pointers that the fn_005717f7_vector member stands for (its
 // destructor is the folded 0x00571a7a); its size, index and clear are used.
 // HYPOTHESIS: the elements are tObjects; the bytes show only a virtual destructor in slot 0.
@@ -272,6 +284,29 @@ void fn_0046bc50_Object::fn_0046bc72( int index, int param1, int param2 )
 		tMapObject* object = (tMapObject*)fn_0046bacc_objects( m1c )[i];
 		if ( object->m0c == index && object->m28 )
 			fn_0046be61( param1, param2, object );
+	}
+}
+
+#include "unsorted/tListBox_Base.h"
+#include "unsorted/fn_004D3143.h"
+
+void fn_004d334f( long arg1 );
+
+// HYPOTHESIS: names by the object's m0c.
+extern const char* g_00846c00[];
+
+// HYPOTHESIS: the first two parameters are the surface and the clip rectangle, declared int as
+// 0x0046bc50 passes them on.
+// MATCH-ONLY: the result of 0x004d334f is used, though its claim returns nothing.
+// FUNCTION: STARFLEETOP 0x0046be61
+void fn_0046bc50_Object::fn_0046be61( int param1, int param2, tMapObject* object )
+{
+	tPoint point = ((fn_0046b6ac_Object*)this)->fn_0046bdbf( object->m20, object->m24 );
+	c_00677060_Result* asset = g_00c69100.fn_00677060( ((long (*)( long ))&fn_004d334f)( (long)g_00846c00[object->m0c] ) );
+	if ( asset ) {
+		c_tScrollBar_FieldA8* image = g_00c69100.fn_00677380( asset->field_128[0] );
+		if ( image )
+			((tSurface*)param1)->fn_00675280( image, point.x, point.y, (const tRect*)param2, 0, 1 );
 	}
 }
 

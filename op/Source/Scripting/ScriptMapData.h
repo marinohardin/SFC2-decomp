@@ -25,6 +25,7 @@ class tScriptMapData
 {
 public:
 	const tMapItemList& mGetItemList() const;
+	tMapObjectPoint mGetMapDimension() const;
 
 protected:
 	tMapObjectPoint fMapDimension;
