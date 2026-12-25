@@ -36,6 +36,7 @@ public:
 	tPushBtnAsset();
 	virtual ~tPushBtnAsset();
 	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	tSpriteCntl field_118;
 };
@@ -49,8 +50,11 @@ class tPushRectAsset : public tButtonAsset
 public:
 	tPushRectAsset();
 	virtual ~tPushRectAsset();
+	virtual tStream& vfunction5( tStream& s );
 
-	int field_118;
+	// HYPOTHESIS: a width and a height, as in tBoundAsset; 0x00679af0 writes them as two shorts.
+	short field_118;
+	short field_11A;
 };
 
 inline tPushRectAsset::tPushRectAsset()

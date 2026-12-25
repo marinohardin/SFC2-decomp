@@ -1,11 +1,11 @@
 //	tSpriteCntl.cpp: tSpriteCntl.
 // Unit:      unsorted/tSpriteCntl.cpp (original file unknown)
 
-#include "unsorted/tSpriteCntl.h"
+#include "unsorted/tSpriteCntl_dtor.h"
 
-// FUNCTION: STARFLEETOP 0x004c196d
-// FUNCTION: STARFLEETOP 0x004c1919
-tSpriteCntl::~tSpriteCntl()
+// MATCH-ONLY: never called; it makes VC6 emit 0x004c1919 and its deleting destructor, claimed on
+// the inline definition in the header.
+void fn_004c1919_emit( tSpriteCntl* p )
 {
-	fn_006861a0();
+	p->tSpriteCntl::~tSpriteCntl();
 }

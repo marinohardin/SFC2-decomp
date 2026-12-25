@@ -6,6 +6,10 @@
 
 #include "unsorted/tAsset.h"
 #include "unsorted/fn_00678ea0_tree.h"
+#ifdef c_00678500_calls	// MATCH-ONLY: ~tPushBtnAsset calls the two out-of-line copies
+#include "unsorted/fn_006791a0_vector.h"
+#include "unsorted/fn_00679a30_tree.h"
+#endif
 
 // MATCH-ONLY: tAsset.h declares c_00678500 as bytes, because declaring its members there lowers
 // the factory fn_00676a30. The destructors 0x0067a650, 0x0067a8e0 and 0x0067abe0 need them.
@@ -25,8 +29,12 @@ struct c_00678500_members
 	{
 		void _Destroy( entry* first, entry* last )
 		{
+#ifdef c_00678500_calls
+			( (fn_006791a0_vector*)this )->fn_006791a0( (fn_006791a0_vector::entry*)first, (fn_006791a0_vector::entry*)last );
+#else
 			for( ; first != last; ++first )
 				first->~entry();
+#endif
 		}
 		void deallocate( entry* p ) { operator delete( p ); }
 		~vector()
@@ -59,12 +67,16 @@ struct c_00678500_members
 		void _Freenode( node* n ) { operator delete( n ); }
 		~tree()
 		{
+#ifdef c_00678500_calls
+			( (fn_00679a30_tree*)this )->fn_00679a30();
+#else
 			erase( iterator( m_head->left ), iterator( m_head ) );
 			_Freenode( m_head );
 			m_head = 0;
 			m_size = 0;
 			_Freenode( m_nil );
 			m_nil = 0;
+#endif
 		}
 		tree( const std::less< tString >& less = std::less< tString >(),
 			const std::allocator< int >& al = std::allocator< int >() )
