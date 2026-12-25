@@ -102,7 +102,13 @@ public:
 	// the original's array member has no source form that VC6 copies inline. The original's
 	// tOfficer field_0xc[7] needs the default constructor's body (0x00445573) to be empty,
 	// in a unit this header's lane does not own.
+	// MATCH-ONLY: 0x00445573's unit asks for the original's array, whose construction is the
+	// compiler's vector constructor; the layout is the same.
+#ifdef SFCOP_OFFICER_ARRAY
+	tOfficer	field_0xc[7];
+#else
 	int8u	field_0xc[7 * 0x28];
+#endif
 };
 
 typedef char tOfficerList_size_is_0x124[ sizeof( tOfficerList ) == 0x124 ? 1 : -1 ];

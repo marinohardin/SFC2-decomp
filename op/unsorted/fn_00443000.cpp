@@ -3,6 +3,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/fn_004432c7_Object.h"
 extern tEntityMgr g_008e1060;
 #include <stdlib.h>
 #include <vector>
@@ -64,6 +65,17 @@ void tNetMsg_kClearPreviousTrigger::fn_0044323c( int a )
 	}
 }
 
+// HYPOTHESIS: the symbol table gives 0x00443270 no class; it reads an entity ID at 0x4 and
+// returns an entry of the ship's system table, as 0x00443333 reads one.
+// FUNCTION: STARFLEETOP 0x00443270
+tIndividualShipSystem *fn_004432c7_Object::fn_00443270( int a )
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f( field_0x4 );
+	// The original has no return for a missing ship; eax still holds the null.
+	if( ship )
+		return ship->field_ad4->vfunction56()[a];
+}
+
 // FUNCTION: STARFLEETOP 0x00443299
 void fn_00443299_Object::fn_00443299( int a )
 {
@@ -120,6 +132,18 @@ int fn_004432c7_Object::fn_00443333( int a, bool b )
 		}
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0044337b
+int tNetMsg_kGetPercentAtMark_Trigger::fn_0044337b( int a )
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f( field_0x4 );
+	// The original has no return for a missing ship; eax still holds the null.
+	if( ship )
+	{
+		tIndividualShipSystem **systems = ship->field_ad4->vfunction56();
+		return systems[a]->vfunction11();
+	}
 }
 
 // HYPOTHESIS: an element of the table below: a value and whether it has been handed out.

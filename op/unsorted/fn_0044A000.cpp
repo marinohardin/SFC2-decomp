@@ -192,6 +192,25 @@ void tShipSystemsExt::vfunction5()
     m94c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0044a506
+void tShipSystemsExt::vfunction6()
+{
+    if ( m94c != 1 )
+    {
+        fn_0044a756();
+        if ( m6ac != 0 && (tEntity*)m6ac == g_008e1060.mGetPlayersControledEntity() )
+        {
+            g_p0096d5d8->fn_00510a85( 1 );
+        }
+    }
+    m94c = 1;
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction105();
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0044a576
 void tShipSystemsExt::vfunction7()
 {
