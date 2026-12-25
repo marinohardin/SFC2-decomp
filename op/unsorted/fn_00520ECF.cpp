@@ -5,20 +5,20 @@
 // MATCH-ONLY: the original zeroes f1c with an inline memset (two stosd).
 #pragma intrinsic(memset)
 
-// HYPOTHESIS: the constructor of a class the exe does not name (RTTI's tAIUnitData is the class in
-// tAIUnitData.h); the members and the vectors' element types are guessed from the stores.
-class tX {
-public:
-	int f0;
-	int f4;
-	int f8;
-	std::vector<int> fc;
-	int f1c[2];
-	int f24;
-	std::vector<char> f28;
-	tX(int a, int b, int c, int d);
-	void fn_00520f16(char v);
-};
+// The class is in unsorted/tX.h; empty lines keep the line numbers.
+#include "unsorted/tX.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00520ecf
 tX::tX(int a, int b, int c, int d)
