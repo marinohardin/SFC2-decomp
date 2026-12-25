@@ -40,6 +40,8 @@ namespace nSwitch
 		void fn_00719050();
 		// HYPOTHESIS: called with the value later given to fn_00719580.
 		void fn_00719200( int32 param_1 );
+		// HYPOTHESIS: called the same way by the map initialize procedure (0x005ada95).
+		void fn_00719360( int32 param_1 );
 		// 0x00719490 returns the address at +0x3c with a plain ret. The value from
 		// 0x00719580 is the next argument of the request constructor.
 		int32 fn_00719580( int32 param_1 );

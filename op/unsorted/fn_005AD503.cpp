@@ -9,8 +9,8 @@
 
 
 
-// HYPOTHESIS: the relay the map initialize procedure is built with; only the virtual its slot 4
-// override calls, slot 8, is known. Its class name is not recovered.
+// HYPOTHESIS: the relay the map initialize procedure is built with; only the virtuals the
+// procedure calls, slots 8 and 9, are known. Its class name is not recovered.
 class fn_005adca2_class
 {
 public:
@@ -23,6 +23,8 @@ public:
 	virtual void vfunction6();
 	virtual void vfunction7();
 	virtual int32 vfunction8( int32 param_1 );
+	// HYPOTHESIS: the address the census request goes to (0x005adb6d).
+	virtual tSmartPtr<nSwitch::tAddress> vfunction9();
 };
 
 #include "unsorted/nAsyncMapProcedures__tInitialize.h"
@@ -51,6 +53,9 @@ using namespace nAsyncMapProcedures;
 #include "unsorted/fn_005b78b9_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
+#include "unsorted/nStoredProcedureArguments__tTakeCensusRequest.h"
+#include "unsorted/nStoredProcedureArguments__tUpdatePoliticalTensionMatrixRequest__tUpdatePoliticalTensionMatrixResponse.h"
+#include "Common/Exceptions/BaseException.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tServCharacter.h"
 
@@ -58,6 +63,8 @@ using namespace nAsyncMapProcedures;
 template<> std::vector< nDatabase::tID >::~vector();
 template<> std::vector< tServCharacter >::~vector();
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+// So is this vector's copy constructor (0x00572ac3), which the matrix's implicit one calls.
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::vector( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& x );
 // The resize is at the end of this unit.
 template<> void std::vector< tMetaMapHex >::resize( size_type _N, const tMetaMapHex& _X );
 
@@ -159,6 +166,59 @@ void nAsyncMapProcedures::tInitialize::fn_005ad831( const nDataStore::tBuffer* b
 		fn_005adcf2();
 		fn_005adb6d();
 	}
+}
+
+// The callback for message 9, the answer to request 0x2d: gives the matrix to the map controller,
+// has the controller work on it and sends the controller's matrix back as an update, whose answer
+// is message 10.
+// MATCH-ONLY: the casts are those of 0x005ad831 above.
+// FUNCTION: STARFLEETOP 0x005ad971
+void nAsyncMapProcedures::tInitialize::fn_005ad971( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	( (tMapCtlrS*)field_44 )->fn_005b9980( (unsigned long)&( (tMetaClientMapQueue&)response ).fn_0058c2e1() );
+	( (tMapCtlrS*)field_44 )->fn_005b9c7a();
+	tPoliticalTensionMatrix matrix = ( (tMapCtlrS*)field_44 )->fn_005b9ec0();
+
+	fn_00719050();
+
+	nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 10 ), matrix );
+	field_1c->fn_00714020( field_4c.Get(), 0x2e, &request );
+}
+
+// The callback for message 10, the answer to the update: on success asks for the matrix again, as
+// message 8; otherwise calls slot 2.
+// MATCH-ONLY: the casts reach the response's result (0x006fd600) and the procedure's address
+// (0x00719490) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005ada95
+void nAsyncMapProcedures::tInitialize::fn_005ada95( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	if( (int32)( (nException::tBaseException&)response ).tBaseException::GetFile() == nSwitch::tResponse::kSuccess )
+	{
+		fn_00719360( 8 );
+		nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ) );
+		field_1c->fn_00714020( field_4c.Get(), 0x2c, &request );
+	}
+	else
+		vfunction3();
+}
+
+// Sends the census request, whose answer is message 11, to the address the relay gives.
+// HYPOTHESIS: what the two values 100 mean is not recovered.
+// MATCH-ONLY: the cast reaches the procedure's address (0x00719490) by the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x005adb6d
+void nAsyncMapProcedures::tInitialize::fn_005adb6d()
+{
+	fn_00719360( 11 );
+	nStoredProcedureArguments::tTakeCensusRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 11 ), 100, 100 );
+	field_1c->fn_00714020( fpMyRelay->vfunction9().Get(), 0xf, &request );
 }
 
 // FUNCTION: STARFLEETOP 0x005adca2
