@@ -53,6 +53,8 @@ public:
 	void fn_0047d23d( unsigned int step );
 	// HYPOTHESIS: the member the constructor binds to the callback at +0x10.
 	void fn_0047d2ec( tServerManager::tServerInitInfo info );
+	// HYPOTHESIS: a member of this state: it sets +0xe17, +0xd20 and +0xe18 and calls slot 12.
+	void fn_0047d477();
 
 	bool field_00c;
 	bool field_00d;

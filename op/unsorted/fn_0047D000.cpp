@@ -18,10 +18,16 @@ public:
 
 #include "unsorted/c_00468677_source.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/tGauge.h"
+#include "unsorted/tMyApp.h"
 #include "unsorted/tState_SingleCampaignScreen.h"
 #include "unsorted/tWinClock.h"
 
 void fn_004d3306( long arg1 );
+
+// HYPOTHESIS: the application object at 0x00898c28 (unsorted/fn_0040C26C.cpp).
+class fn_0040c28c_object;
+extern fn_0040c28c_object g_00898c28;
 
 // HYPOTHESIS: the global 0x0047c3ef passes on too; its type is not known.
 extern char g_00849fe8[];
@@ -77,6 +83,28 @@ void tState_SingleCampaignScreen::fn_0047d23d( unsigned int step )
 	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
 	fn_004d31ed( name, 1, g_00849fe8, 640, 480 );
 	field_e18 = clock.GetCurrentSystemTime();
+}
+
+// Shows how far the start of the server has come: the picture that fits, a minute at least after
+// the last one, and the gauge.
+// FUNCTION: STARFLEETOP 0x0047d2ec
+void tState_SingleCampaignScreen::fn_0047d2ec( tServerManager::tServerInitInfo info )
+{
+	tWinClock clock;
+	int32u now = clock.GetCurrentSystemTime();
+	unsigned int step = info.field_10 * 4 / info.field_11 + 1;
+	if ( now - field_e18 > 60000 && field_d20 < step )
+		fn_0047d23d( step );
+	// HYPOTHESIS: the control 0x10006 is a tGauge, from the members called on it.
+	tGauge *gauge = (tGauge *)fn_004d3446( 0x10006 );
+	if ( gauge )
+	{
+		gauge->fn_004c40f4( info.field_11 );
+		gauge->fn_004c4162( 0.0f );
+		gauge->vfunction41( info.field_10 + 1 );
+		gauge->vfunction42();
+	}
+	( (tMyApp *)&g_00898c28 )->vfunction24();
 }
 
 }
@@ -144,6 +172,28 @@ void fn_0047d3cd_owner::fn_0047d3cd( char *buffer )
 		break;
 	}
 	sprintf( buffer, "%c_MetaLoader%d", kind, m_d20 );
+}
+
+namespace tState_Namespace_SingleCampaignScreen
+{
+
+// Puts the first loading picture in the place of this screen and keeps the time.
+// FUNCTION: STARFLEETOP 0x0047d477
+void tState_SingleCampaignScreen::fn_0047d477()
+{
+	char name[20];
+	field_e17 = true;
+	field_e1c = true;
+	field_e1d = true;
+	fn_004d3340( vfunction13() );
+	field_d20 = 1;
+	( (fn_0047d3cd_owner *)this )->fn_0047d3cd( name );
+	fn_004d31ed( name, 1, g_00849fe8, 640, 480 );
+	( (tMyApp *)&g_00898c28 )->vfunction24();
+	tWinClock clock;
+	field_e18 = clock.GetCurrentSystemTime();
+}
+
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

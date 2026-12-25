@@ -23,14 +23,14 @@ public:
 
 class tServerManager {
 public:
-    // HYPOTHESIS: a string and two flags, as the copy constructor at 0x0047e17c copies them; the
-    // names are not known.
+    // HYPOTHESIS: a string and two byte counts (steps done, all steps), as 0x0047e17c copies them
+    // and 0x0047d2ec divides them; the names are not known.
     class tServerInitInfo
     {
     public:
         std::string field_00;
-        bool field_10;
-        bool field_11;
+        unsigned char field_10;
+        unsigned char field_11;
     };
 
     virtual ~tServerManager();
