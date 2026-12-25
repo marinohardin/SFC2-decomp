@@ -736,14 +736,13 @@ int fn_00426988_Class::fn_00426e7a(int aIndex)
 
 
 // FUNCTION: STARFLEETOP 0x00426e9b
-fn_00426e9b_Class* fn_00426e9b_Class::fn_00426e9b()
+fn_00426e9b_Class::fn_00426e9b_Class()
 {
 	for (int i = 0; i < 20; i++)
 		m54[i] = 0;
 	fn_00426ec0();
 	fn_00426ed2();
 	m50 = 0;
-	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x00426ec0
