@@ -73,6 +73,85 @@ void fn_005720aa_vector::fn_005720aa(tMetaMapDesc *_P, unsigned int _M, const tM
 		_Last += _M; }
 }
 
+#include "unsorted/fn_00571a58_owner.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// The element's construction is claimed below, at 0x005729bf.
+void fn_005729bf(tPoliticalTensionMatrix* _P, const tPoliticalTensionMatrix& _V);
+
+// HYPOTHESIS: the STL vector of tPoliticalTensionMatrix (an allocator byte, then first, last and
+// end), with the library's helpers inlined, as fn_005720aa_vector above.
+struct fn_005722e0_vector
+{
+	char m00;
+	tPoliticalTensionMatrix *_First;
+	tPoliticalTensionMatrix *_Last;
+	tPoliticalTensionMatrix *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	void _Destroy(tPoliticalTensionMatrix *_F, tPoliticalTensionMatrix *_L)
+		{for (; _F != _L; ++_F)
+			_F->~tPoliticalTensionMatrix(); }
+	tPoliticalTensionMatrix *_Ucopy(const tPoliticalTensionMatrix *_F, const tPoliticalTensionMatrix *_L, tPoliticalTensionMatrix *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			fn_005729bf(_P, *_F);
+		return (_P); }
+	void _Ufill(tPoliticalTensionMatrix *_F, unsigned int _N, const tPoliticalTensionMatrix &_X)
+		{for (; 0 < _N; --_N, ++_F)
+			fn_005729bf(_F, _X); }
+	tPoliticalTensionMatrix *_Allocate(int _N, tPoliticalTensionMatrix *)
+		{if (_N < 0)
+			_N = 0;
+		return ((tPoliticalTensionMatrix *)operator new((unsigned int)_N * sizeof (tPoliticalTensionMatrix))); }
+	// HYPOTHESIS: 0x0054e4dc is the matrix's assignment; its declaration takes the source's address.
+	void _Fill(tPoliticalTensionMatrix *_F, tPoliticalTensionMatrix *_L, const tPoliticalTensionMatrix &_X)
+		{for (; _F != _L; ++_F)
+			_F->fn_0054e4dc((unsigned long)&_X); }
+	tPoliticalTensionMatrix *_Copy_backward(tPoliticalTensionMatrix *_F, tPoliticalTensionMatrix *_L, tPoliticalTensionMatrix *_X)
+		{while (_F != _L)
+			(--_X)->fn_0054e4dc((unsigned long)&*--_L);
+		return (_X); }
+};
+
+// HYPOTHESIS: the STL vector's insert(_P, _M, _X), a member of the class its caller 0x00571abc uses;
+// arg is the address of the value, an int as in 0x00571abc, which passes its own on.
+// MATCH-ONLY: the casts name the vector above, which has the element type and helpers.
+// FUNCTION: STARFLEETOP 0x005722e0
+void fn_00571a58_owner::fn_005722e0(fn_00571a58_inner* pos, unsigned int m, int arg)
+{
+	fn_005722e0_vector *v = (fn_005722e0_vector *)this;
+	tPoliticalTensionMatrix *p = (tPoliticalTensionMatrix *)pos;
+	const tPoliticalTensionMatrix &x = *(const tPoliticalTensionMatrix *)arg;
+	if ((unsigned int)(v->_End - v->_Last) < m)
+	{
+		unsigned int n = v->size() + (m < v->size() ? v->size() : m);
+		tPoliticalTensionMatrix *s = v->_Allocate(n, (tPoliticalTensionMatrix *)0);
+		tPoliticalTensionMatrix *q = v->_Ucopy(v->_First, p, s);
+		v->_Ufill(q, m, x);
+		v->_Ucopy(p, v->_Last, q + m);
+		v->_Destroy(v->_First, v->_Last);
+		operator delete(v->_First);
+		v->_End = s + n;
+		v->_Last = s + v->size() + m;
+		v->_First = s;
+	}
+	else if ((unsigned int)(v->_Last - p) < m)
+	{
+		v->_Ucopy(p, v->_Last, p + m);
+		v->_Ufill(v->_Last, m - (v->_Last - p), x);
+		v->_Fill(p, v->_Last, x);
+		v->_Last += m;
+	}
+	else if (0 < m)
+	{
+		v->_Ucopy(v->_Last - m, v->_Last, v->_Last);
+		v->_Copy_backward(p, v->_Last - m, v->_Last);
+		v->_Fill(p, p + m, x);
+		v->_Last += m;
+	}
+}
+
 // HYPOTHESIS: the tree _Insert of 0x005fb867, for an int key; 0x005728e6 copies the value.
 struct fn_005727a2_key
 {
