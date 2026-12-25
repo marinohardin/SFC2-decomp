@@ -19,6 +19,7 @@
 #include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
 #include "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h"
+#include "unsorted/nStoredProcedureArguments__tSetMustPlayRequest.h"
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest__tSetPreparedMissionsIDResponse.h"
 #include "unsorted/nStoredProcedureArguments__tUpdatePreparedMissionRequest__tUpdatePreparedMissionResponse.h"
@@ -207,6 +208,20 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057d899( const nDataStore::tB
 	}
 }
 
+// HYPOTHESIS: gives the match up: calls slot 2, then has the database remove this procedure's
+// prepared missions.
+// FUNCTION: STARFLEETOP 0x0057de99
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057de99()
+{
+	fn_00404e8a( nLog::info, field_1ac ) << "Removing temporary PreparedMissions" << nLog::report;
+	vfunction3();
+
+	nStoredProcedureArguments::tKillPreparedMissionRequest request;
+	request.fKey = field_320.GetID();
+	request.fFlag = false;
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x36, &request );
+}
+
 namespace nAsyncMissionProcedures
 {
 
@@ -214,6 +229,23 @@ namespace nAsyncMissionProcedures
 void nAsyncMissionProcedures::tMatchCharacter::vfunction5()
 {
 	fn_00404e8a( nLog::info, field_1ac ) << "Finished MM" << nLog::report;
+}
+
+// HYPOTHESIS: has the database set the must-play flag of a character.
+// FUNCTION: STARFLEETOP 0x0057df90
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057df90( nDatabase::tID ID, bool param_2 )
+{
+	if( !ID.IsValid() )
+	{
+		nException::tValidationFailed failed( "ID.IsValid()", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_MatchCharacterProcedure.cpp", 603 );
+		failed.ReportException();
+	}
+
+	if( ID.IsValid() )
+	{
+		nStoredProcedureArguments::tSetMustPlayRequest request( ID, param_2 );
+		field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x1c, &request );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0057e070

@@ -91,6 +91,98 @@ int * fn_0057e167_owner::fn_0057e167()
 	return &m_1ac;
 }
 
+#include <map>
+#include <stdlib.h>
+#include "unsorted/fn_0043bb8a_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_00585769_owner.h"
+#include "unsorted/fn_0058581d_owner.h"
+#include "unsorted/fn_00585835_owner.h"
+#include "unsorted/fn_00585d4e_owner.h"
+#include "unsorted/fn_00585d66_owner.h"
+#include "unsorted/fn_00585d7e_owner.h"
+#include "unsorted/fn_00585d96_owner.h"
+#include "unsorted/fn_00585dae_owner.h"
+#include "unsorted/fn_00585dc6_owner.h"
+#include "unsorted/fn_00585dde_owner.h"
+#include "unsorted/fn_00585df6_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// HYPOTHESIS: a roll from 0 to 99 against the chance the settings give the kind; for kind 1 the
+// roll gains a bonus that depends on who holds the hex and on the character's rank.
+// The casts name the callees by the placeholder classes they are claimed on: the settings are one
+// object, and 0x0043bb8a reads the character's dword at +0x140.
+// FUNCTION: STARFLEETOP 0x0057e16e
+bool nAsyncMissionProcedures::tMatchCharacter::fn_0057e16e( int kind )
+{
+	bool result = false;
+	int roll = rand() % 100;
+	int* settings = ( (fn_00598e8d_owner*)field_44 )->fn_00598e8d();
+	int holder = *(const int*)&field_238.fn_0053a2fc().find( 0 )->second;
+
+	switch( kind )
+	{
+	case 1:
+		if( holder == 23 )
+			roll += ( (fn_00585835_owner*)settings )->fn_00585835();
+		else if( holder != ( (fn_005430ad_owner*)&field_4c )->fn_005434a3() )
+			roll += ( (fn_0058581d_owner*)settings )->fn_0058581d();
+		else
+		{
+			int bonus = ( 7 - ( (fn_0043bb8a_owner*)&field_4c )->fn_0043bb8a() ) * 10;
+			if( bonus < 0 )
+				bonus = 0;
+			roll += bonus;
+		}
+		if( field_30c > 0 )
+			roll += ( (fn_00585769_owner*)settings )->fn_00585769();
+		if( roll > 100 - ( (fn_00585d4e_owner*)settings )->fn_00585d4e() )
+			result = true;
+		break;
+
+	case 0:
+		if( roll > 100 - ( (fn_00585d66_owner*)settings )->fn_00585d66() )
+			result = true;
+		break;
+
+	case 2:
+		if( roll > 100 - ( (fn_00585d7e_owner*)settings )->fn_00585d7e() )
+			result = true;
+		break;
+
+	case 3:
+		if( roll > 100 - ( (fn_00585d96_owner*)settings )->fn_00585d96() )
+			result = true;
+		break;
+
+	case 4:
+		if( roll > 100 - ( (fn_00585dae_owner*)settings )->fn_00585dae() )
+			result = true;
+		break;
+
+	case 5:
+		if( roll > 100 - ( (fn_00585dde_owner*)settings )->fn_00585dde() )
+			result = true;
+		break;
+
+	case 7:
+		if( roll > 100 - ( (fn_00585dc6_owner*)settings )->fn_00585dc6() )
+			result = true;
+		break;
+
+	case 6:
+		if( roll > 100 - ( (fn_00585df6_owner*)settings )->fn_00585df6() )
+			result = true;
+		break;
+	}
+
+	return result;
+}
+
 #include <vector>
 #include "unsorted/tServCharacter.h"
 
