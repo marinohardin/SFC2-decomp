@@ -8,7 +8,7 @@
 #include "unsorted/tChannelGroupManagerPart.h"
 #include "unsorted/fn_00435af6_Object.h"
 #include "unsorted/tList_00436293.h"
-#include "unsorted/tQueue.h"
+#include "unsorted/tQueue_twQueueName.h"
 
 class twQueueName;
 
@@ -37,17 +37,8 @@ int fn_00435c0f()
 		+ (int)&g_00903b70 + (int)&g_00903b40 + (int)&g_008ff178 + (int)&g_008ff168;
 }
 
-// HYPOTHESIS: tQueue<twQueueName>::pop is the function claimed as tList_00436293::FUN_00436293,
-// so the destructor is specialised here to call it under that name.
-// FUNCTION: STARFLEETOP 0x00435c4c
-template<>
-inline tQueue<twQueueName>::~tQueue()
-{
-	while (f_04)
-		((tList_00436293 *)this)->FUN_00436293();
-}
-
-// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+// MATCH-ONLY: never called; makes VC6 emit tQueue<twQueueName>'s destructor (0x00435c4c), which is
+// in unsorted/tQueue_twQueueName.h, out of line.
 #pragma inline_depth( 0 )
 void fn_00435c4c_use( tQueue<twQueueName> *queue )
 {
@@ -72,7 +63,7 @@ tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager()
 		throw "Hey! you're leaking!\n";
 }
 
-// The deleting destructor of tQueue<twQueueName>, with the destructor above expanded in it.
+// The deleting destructor of tQueue<twQueueName>, with its destructor expanded in it.
 // FUNCTION: STARFLEETOP 0x00435d9f ??_G?$tQueue@VtwQueueName@@@@UAEPAXI@Z
 
 // The cookie managers' destructors are the compiler's own, with the count maps' expanded in them.

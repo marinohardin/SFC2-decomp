@@ -1,6 +1,7 @@
 #include <windows.h>
 #include "Tiger/tFSCookiePart.h"
 #include "unsorted/twIORequest.h"
+#include "unsorted/tQueue_twQueueName.h"
 
 extern twIORequestQueueManager	*gAsynchManager;
 
