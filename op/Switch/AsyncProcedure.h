@@ -52,7 +52,9 @@ namespace nSwitch
 		// HYPOTHESIS: the procedure's own address, handed to the requests it sends (the news
 		// flash passes it by value to tGetNewsRequest).
 		tSmartPtr<tObject_005d3679> field_3c;
-		int8u field_40[0x4];
+		// HYPOTHESIS: a number 0x0057e0d4 hands to the relay; its meaning is not recovered.
+		int16 field_40;
+		int8u field_42[0x2];
 	};
 
 };

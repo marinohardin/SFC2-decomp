@@ -20,6 +20,7 @@ public:
 	void fn_00588869( const nDataStore::tBuffer* buffer );
 	void fn_00588a3a( const nDataStore::tBuffer* buffer );
 	void fn_00588be3( const nDataStore::tBuffer* buffer );
+	void fn_00588c8f();
 
 protected:
 	// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).

@@ -21,3 +21,15 @@ void nAsyncShipProcedures::tRepairShips::fn_00588be3( const nDataStore::tBuffer*
 	nSwitch::tRequestWithResponse& request = field_4c;
 	field_1c->fn_00714020( request.vfunction8().Get(), request.vfunction9(), &response );
 }
+
+// HYPOTHESIS: a member of this class by the request at +0x4c, to whose sender it sends an empty
+// response; what calls it is not known.
+// FUNCTION: STARFLEETOP 0x00588c8f
+void nAsyncShipProcedures::tRepairShips::fn_00588c8f()
+{
+	vfunction3();
+	nStoredProcedureArguments::tRepairShipsRequest::tRepairShipsResponse response;
+
+	nSwitch::tRequestWithResponse& request = field_4c;
+	field_1c->fn_00714020( request.vfunction8().Get(), request.vfunction9(), &response );
+}

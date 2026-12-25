@@ -3,6 +3,30 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Log/LogStream.h"
+#include "unsorted/nAsyncMissionProcedures__tMatchCharacter.h"
+#include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+#include "unsorted/tMissionMatcherRelayS.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
+// logs and tells the relay.
+// FUNCTION: STARFLEETOP 0x0057e0d4
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057e0d4( nSwitch::tAddress::tStatusChangeInfo info )
+{
+	if( info.field_0 && info.field_0.Get()->fn_00717a90() )
+	{
+		switch( info.field_4 )
+		{
+		case 1:
+			fn_00404e8a( nLog::info, field_1ac ) << "Has disconnected -> Ending..." << nLog::report;
+			( (tMissionMatcherRelayS*)field_48 )->fn_slot12( field_40 );
+			break;
+		}
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0057e152_owner
 {

@@ -44,6 +44,18 @@ void nAsyncMissionProcedures::tInitialize::fn_0057bd39( const nDataStore::tBuffe
 	}
 }
 
+// HYPOTHESIS: the callback for the second message: asks the clock relay's switch for the
+// campaign info, with the address at +0x4c as the destination.
+// MATCH-ONLY: the folded 0x00719490, as above.
+// FUNCTION: STARFLEETOP 0x0057be22
+void nAsyncMissionProcedures::tInitialize::fn_0057be22( const nDataStore::tBuffer* buffer )
+{
+	fn_00719050();
+
+	nStoredProcedureArguments::tCampaignInfoRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 2 ) );
+	field_1c->fn_00714020( (nSwitch::tAddress*)field_4c.Get(), 0x40, &request );
+}
+
 // HYPOTHESIS: the callback for the campaign info: a member of the procedure, not the response's
 // constructor the analysis names. It hands the info to the controller and starts the relay.
 // MATCH-ONLY: 0x00582ccb is claimed on fn_00582ccb_owner, which has the controller's layout.
