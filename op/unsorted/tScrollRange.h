@@ -10,6 +10,10 @@ class tScrollRange : public tValueBase
 {
 public:
 	tScrollRange *fn_00687480( unsigned char flags );
+
+	// HYPOTHESIS: tScrollBox holds two of these 0x2c bytes apart (0x006874c0); what fills the
+	// rest is not known.
+	char m18[0x2c - 0x18];
 };
 
 #endif	// tScrollRange_h

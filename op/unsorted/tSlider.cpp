@@ -1,5 +1,11 @@
 #include "unsorted/tSlider.h"
 
+// FUNCTION: STARFLEETOP 0x00687ba0
+tSlider::tSlider()
+{
+	field_114 = field_118 = field_11C = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00687ea0
 void tSlider::vfunction49()
 {

@@ -16,17 +16,17 @@ inline tNotifier::tNotifier()
 {
 }
 
-// HYPOTHESIS: a tNotifier; only the members the two functions need. The class is declared
-// nowhere else.
-class tScrollNotifier : public tNotifier
-{
-public:
-	tScrollNotifier();
-	virtual ~tScrollNotifier();
-	tScrollNotifier *scalar_deleting_destructor( unsigned char flags );
-	// HYPOTHESIS: called by the constructor with no argument.
-	void fn_00688240();
-};
+// The class is in unsorted/tScrollNotifier.h; empty lines keep the line numbers.
+#include "unsorted/tScrollNotifier.h"
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the original expands the set's constructors and calls the tree's _Init
 // (0x00436a66); at /O2 VC6 expands that too unless the depth stops it. Not restored: the
