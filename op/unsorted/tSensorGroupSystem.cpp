@@ -719,10 +719,13 @@ public:
     virtual int vfunction102(bool* flag); // slot 101
 };
 
+// HYPOTHESIS: not exact by one instruction: the original loads found->fID into ecx and pushes
+// that, where this pushes it from memory. A local or an inline reader for the ID gives the load
+// but takes esi from level.
 // FUNCTION: STARFLEETOP 0x0043e911
 char tSensorGroupSystem::fn_0043e911(int aID)
 {
-    tObject_0042496f* ship = (tObject_0042496f*)gObject_008e1060.fn_0042496f(aID);
+    tObject_0042496f* ship = (tObject_0042496f*)g_008e1060.fn_0042496f(aID);
     vfunction33_result* owner = field_2c->vfunction108();
     float range = 1000.0f;
     float strength = 0.0f;
@@ -731,14 +734,13 @@ char tSensorGroupSystem::fn_0043e911(int aID)
     {
         strength = ship->vfunction63() * 0.1f;
         if (owner != 0)
-            range = gObject_008e1060.fn_004246e4((tEntity*)owner, (tEntity*)ship) * 0.1f;
+            range = g_008e1060.mGetDistanceFromEntities((tEntity*)owner, (tEntity*)ship) * 0.1f;
     }
-    tPhysicalEntity* found = gObject_008e1060.fn_004249c0((tPhysicalEntity*)gObject_008e1060.fn_lookup(aID));
+    tEntity* found = g_008e1060.fn_004249c0(g_008e1060.mFindID(aID));
     if (found != 0)
     {
-        tObject_0042496f* target = (tObject_0042496f*)found;
-        fn_0043e911_state* state = (fn_0043e911_state*)target->field_0xad4->vfunction96();
-        tPhysicalEntity* self = gObject_008e1060.fn_004249d3(field_2c->vfunction108()->field_1c);
+        fn_0043e911_state* state = (fn_0043e911_state*)((tObject_0042496f*)found)->field_0xad4->vfunction96();
+        tPhysicalEntity* self = (tPhysicalEntity*)g_008e1060.fn_004249d3(field_2c->vfunction108()->field_1c);
         if (self != 0 && self->vfunction35(found->fID))
             return 1;
         if (state != 0)
