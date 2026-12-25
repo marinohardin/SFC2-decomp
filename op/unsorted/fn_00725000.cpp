@@ -333,3 +333,14 @@ fn_0074d41f_Object g_00c7fdc5;
 // FUNCTION: STARFLEETOP 0x00725bd0
 // FUNCTION: STARFLEETOP 0x00725bc0
 fn_0074d8ad_Object g_00c7fdc4;
+
+// The includes sit here so the line records of the functions above stay as they are.
+#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32s write
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+
+// FUNCTION: STARFLEETOP 0x00725bf0
+void tDateAndTime::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << fTime;
+}
