@@ -7,8 +7,12 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShieldSystem.h"
 
 extern tEntityMgr g_008e1060;
+
+int fn_00454339(short);
 
 // The specialization is defined in unsorted/fn_00457000.cpp.
 template<>
@@ -86,4 +90,36 @@ bool tTransporterSystem::fn_00456e93()
 	if ((state == 0 || state == 1) && fn_00456e51(target, source) && seen)
 		return true;
 	return false;
+}
+
+// Says whether the shields between the two ships let a transporter through: -1 when the source's
+// shield facing the target is up, 1 when only the target's is, 0 when neither is. Stores the
+// target's shield facing the source.
+// FUNCTION: STARFLEETOP 0x00456f83
+int tTransporterSystem::fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield )
+{
+	int result = 0;
+	*shield = 0;
+
+	int bits = fn_00454339(g_008e1060.fn_004245e1(source, target));
+	int facing = 0;
+	for (; bits; bits >>= 1)
+		facing++;
+	facing--;
+	if (source->fn_004156b8(facing) > 0)
+		result = -1;
+
+	bits = fn_00454339(g_008e1060.fn_004245e1(target, source));
+	facing = 0;
+	for (; bits; bits >>= 1)
+		facing++;
+	facing--;
+
+	tShieldGroup *shields = (tShieldGroup *)target->field_ad4->vfunction93();
+	if (!shields)
+		return 0;
+	*shield = shields->fn_00441226(facing);
+	if (target->fn_004156b8(facing) && result == 0)
+		return 1;
+	return result;
 }
