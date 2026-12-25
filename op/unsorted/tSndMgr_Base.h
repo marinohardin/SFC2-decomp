@@ -10,6 +10,9 @@ public:
 };
 
 // The derived destructor (0x0050ede8) inlines this one as a single vtable store.
+// MATCH-ONLY: the empty destructor is the class's own: the exact deleting destructor expands it
+// to the single vtable store, with nothing else.
+// FUNCTION: STARFLEETOP 0x00484073
 inline tSndMgr_Base::~tSndMgr_Base()
 {
 }
