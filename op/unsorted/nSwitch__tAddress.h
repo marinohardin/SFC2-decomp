@@ -28,6 +28,9 @@ namespace nSwitch
 		// StreamIn calls on a new address; the object is 0x48 bytes.
 		tAddress();
 		tAddress( const tAddress& copy );	// 0x00716d70
+		// HYPOTHESIS: 0x00716be0, called by the object directory's slot 15 (0x00728730) with its
+		// switch's number, the number slot 25 gives out and a flag; the names are not recovered.
+		tAddress( long param_1, int32u param_2, bool param_3 );
 		virtual	~tAddress();	// 0x00716f00
 		void* scalar_deleting_destructor(unsigned char flags);
 
