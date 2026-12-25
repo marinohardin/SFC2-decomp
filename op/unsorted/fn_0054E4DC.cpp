@@ -11,6 +11,7 @@ struct fn_00572ac3_elem;
 void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src );
 
 #include "unsorted/fn_0045beac_object.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
 
 // HYPOTHESIS: the element of the vector assigned below: 0x20 bytes with a virtual destructor first
 // in its vtable, as the assignment strides and destroys; its real type is not known. It is likely
@@ -36,6 +37,23 @@ template<> inline void _Construct( fn_0054e509_elem* _P, const fn_0054e509_elem&
 	fn_0053c357( (fn_00572ac3_elem*)_P, *(const fn_00572ac3_elem*)&_V );
 }
 };
+
+// MATCH-ONLY: the assignment below is specialized before its first use.
+template<>
+std::vector< fn_0054e509_elem >& std::vector< fn_0054e509_elem >::operator=( const std::vector< fn_0054e509_elem >& _X );
+
+// HYPOTHESIS: fn_0054e509_elem is tPoliticalTensionVector (both 0x20 bytes).
+// FUNCTION: STARFLEETOP 0x0054e4dc
+tPoliticalTensionMatrix& tPoliticalTensionMatrix::operator=( const tPoliticalTensionMatrix& other )
+{
+	// The base's assignment, called directly.
+	*(nDatabase::tDatabaseObject*)this = other;
+	// MATCH-ONLY: the casts name the element type the assignment below is claimed with.
+	*(std::vector< fn_0054e509_elem >*)&field_0x48 = *(const std::vector< fn_0054e509_elem >*)&other.field_0x48;
+	field_0x58 = other.field_0x58;
+	field_0x5c = other.field_0x5c;
+	return *this;
+}
 
 // MATCH-ONLY: the library's vector assignment for this element type, written out as the
 // instance's explicit specialization so that it has source lines here.
