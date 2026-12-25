@@ -1,29 +1,43 @@
 #ifndef TMETACLIENTPLAYERLISTPANEL_H
 #define TMETACLIENTPLAYERLISTPANEL_H
 
+#include <vector>
 #include "Switch/Switch.h"
+#include "unsorted/fn_004d2636_object.h"
+#include "unsorted/tMetaClientPanel.h"
+#include "unsorted/tObject_00583828.h"
 
-// HYPOTHESIS: the player list panel. The name is the exe's: RTTI names the nested
-// tMetaClientPlayerListPanel::tAddItem and the creator and tRemoveItem name the outer class.
-// Only the members the units in this lane use are declared; the other fields are filler.
 class fn_00602e18_message;
 
-class tMetaClientPlayerListPanel
+// The player list panel. The name and the base are from the exe's RTTI (vtable 0x007b5ed0).
+// HYPOTHESIS: the members' types follow the constructor (0x006023c4); their names are not known.
+class tMetaClientPlayerListPanel : public tMetaClientPanel
 {
 public:
+	tMetaClientPlayerListPanel();
+	virtual ~tMetaClientPlayerListPanel();
+
 	void fn_00602670();
 	void fn_00602e18(fn_00602e18_message* message );
 	void fn_00603aac( int32 param_1 );
 	void fn_00603bfb( int32u id );
 
 protected:
-	int8u field_00[0xac];
-	tSmartPtr<nSwitch::tAddress> field_ac;
-	int8u field_b0[0x1c];
-	nSwitch::tSwitch* field_cc;
+	fn_004d2636_object field_d8;
+	// +0x13c: the list control that 0x00603978 removes a record from.
+	void* field_13c;
+	int32 field_140;
+	int32 field_144;
+	int32 field_148;
+	int32 field_14c;
+	// +0x150: the records the panel owns; 0x006032e7 deletes them.
+	std::vector< void* > field_150;
+	// +0x160, +0x178, +0x190: three locked lists, each built over a new, empty vector.
+	tObject_00583828 field_160;
+	tObject_00583828 field_178;
+	tObject_00583828 field_190;
 };
 
-// The extent the declared members reach (field_cc ends at 0xd0); not the original's full size.
-typedef char tMetaClientPlayerListPanel_size_is_0xd0[ sizeof( tMetaClientPlayerListPanel ) == 0xd0 ? 1 : -1 ];
+typedef char tMetaClientPlayerListPanel_size_is_0x1a8[ sizeof( tMetaClientPlayerListPanel ) == 0x1a8 ? 1 : -1 ];
 
 #endif
