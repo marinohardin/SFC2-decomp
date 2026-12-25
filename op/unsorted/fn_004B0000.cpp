@@ -124,3 +124,75 @@ void fn_004b00bb_owner::fn_004b01ce( tView3D *view )
 	}
 	view->mEndPrimitive();
 }
+
+// Submits a horizontal line, less the parts inside the rectangles.
+// FUNCTION: STARFLEETOP 0x004b0388
+void fn_004b05f8_owner::fn_004b0388( tView3D *view, float x0, float x1, float y )
+{
+	if ( x0 > x1 )
+	{
+		float swap = x0;
+		x0 = x1;
+		x1 = swap;
+	}
+	for ( int i = 0; i < field_19c; i++ )
+	{
+		tPoint2 low = field_1c[i].field_08;
+		tPoint2 high = field_1c[i].field_10;
+		if ( y > low.y && y < high.y )
+		{
+			if ( x0 >= low.x && x1 <= high.x )
+				return;
+			if ( x0 < low.x && x1 > low.x )
+			{
+				fn_004b0388( view, x0, low.x, y );
+				fn_004b0388( view, low.x, x1, y );
+				return;
+			}
+			if ( x0 < high.x && x1 > high.x )
+			{
+				fn_004b0388( view, high.x, x1, y );
+				fn_004b0388( view, x0, high.x, y );
+				return;
+			}
+		}
+	}
+	view->mVtxCoord( x0, y, 0.0f );
+	view->mVtxCoord( x1, y, 0.0f );
+}
+
+// The same for a vertical line.
+// FUNCTION: STARFLEETOP 0x004b04c0
+void fn_004b05f8_owner::fn_004b04c0( tView3D *view, float y0, float y1, float x )
+{
+	if ( y0 > y1 )
+	{
+		float swap = y0;
+		y0 = y1;
+		y1 = swap;
+	}
+	for ( int i = 0; i < field_19c; i++ )
+	{
+		tPoint2 low = field_1c[i].field_08;
+		tPoint2 high = field_1c[i].field_10;
+		if ( x > low.x && x < high.x )
+		{
+			if ( y0 >= low.y && y1 <= high.y )
+				return;
+			if ( y0 < low.y && y1 > low.y )
+			{
+				fn_004b04c0( view, y0, low.y, x );
+				fn_004b04c0( view, low.y, y1, x );
+				return;
+			}
+			if ( y0 < high.y && y1 > high.y )
+			{
+				fn_004b04c0( view, high.y, y1, x );
+				fn_004b04c0( view, y0, high.y, x );
+				return;
+			}
+		}
+	}
+	view->mVtxCoord( x, y0, 0.0f );
+	view->mVtxCoord( x, y1, 0.0f );
+}
