@@ -17,13 +17,9 @@ tMetaMapMoveRequest::tMetaMapMoveRequest()
 {
 }
 
-// HYPOTHESIS: the body is empty; the original stores no vftable here, as only an implicit
-// destructor does, and the header declares one.
-// FUNCTION: STARFLEETOP 0x0054df33
-// FUNCTION: STARFLEETOP 0x0054df4f
-tMetaMapMoveRequest::~tMetaMapMoveRequest()
-{
-}
+// FUNCTION: STARFLEETOP 0x0054df33 ??_GtMetaMapMoveRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0054df4f ??1tMetaMapMoveRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0054df93
 tMetaMapMoveRequest::tMetaMapMoveRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const tHexPoint& param_4, int32 param_5 )
