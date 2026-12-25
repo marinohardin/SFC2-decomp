@@ -113,6 +113,8 @@ public:
 	// HYPOTHESIS: collects the ship names in use; no caller is known.
 	void fn_004731cb();
 	void fn_00470d4c();
+	// HYPOTHESIS: sends a player's BPV limit; the symbol table gives it to the message it builds.
+	void fn_00473243( int param_1, int param_2 );
 
 	int field_0c;
 	unsigned char field_10;

@@ -23,10 +23,14 @@ public:
 	tState_RunCampaign();
 	// 0x0047ab69, slot 2: the state's update.
 	virtual void vfunction3();
+	// 0x0047aaf4, slot 3: the state's exit.
+	virtual bool vfunction4();
 	virtual void vfunction6( int param_1 );
 	virtual char *vfunction13();
 	// HYPOTHESIS: a member of this class by its place in the unit; the symbol table gives none.
 	void fn_0047a4f5();
+	// HYPOTHESIS: a member too, by the member calls it makes on its own `this`.
+	void fn_0047a4c3();
 	// HYPOTHESIS: members of this class too, by their place and the member they follow.
 	void fn_0047a506();
 	void fn_00479ef6( const std::string &aText );

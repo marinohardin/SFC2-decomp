@@ -36,6 +36,7 @@ int __stdcall FUN_0047301e(int param_1)
 #include "unsorted/tNetMsg_kSetPlayerReady.h"
 #include "unsorted/tNetMsg_kSetPlayerTag.h"
 #include "unsorted/tNetMsg_kSetPlayerTeam.h"
+#include "unsorted/tNetMsg_kSetPlayerBPVLimit.h"
 #include "unsorted/C_004729a6.h"
 #include "unsorted/fn_0040a621_List.h"
 #include "unsorted/fn_00424d28_class.h"
@@ -151,6 +152,19 @@ void tState_Multiplayer::fn_004731cb()
 			if ( entry->m_40[i].m_30.mStrLen() > 0 )
 				names.fn_00424d37( entry->m_40[i].m_30 );
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00473243
+void tState_Multiplayer::fn_00473243( int param_1, int param_2 )
+{
+	long player = ( (long *)&field_14[ 0xc ] )[ param_1 ];
+	if ( player && field_11 )
+	{
+		tNetMsg_kSetPlayerBPVLimit msg;
+		msg.field_0x4 = player;
+		msg.field_0x8 = param_2;
+		gNetControl.mQueueMsg( &msg, 0x36, -1, -1.0 );
 	}
 }
 

@@ -11,6 +11,8 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_004309ad_Object.h"
 #include "unsorted/fn_00432f3b_owner.h"
+#include "unsorted/fn_00538c23_value.h"
+#include "unsorted/fn_005f745f_object.h"
 #include "unsorted/fn_005ee1f6_owner.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/fn_00714170_owner.h"
@@ -27,6 +29,7 @@
 #include "unsorted/s_00844ed0_entry.h"
 
 tMatchedMission *fn_005edc3b();
+fn_005f745f_object *fn_005f72ab();
 bool fn_0046a62d(char *name);
 char fn_0046a713();
 void fn_0052ea02();
@@ -144,6 +147,18 @@ void tState_RunCampaign::fn_00479f71( std::stringstream *aText )
 	field_11e4 += aText->str();
 	tString text( field_11e4.c_str() );
 	field_11a4 = text;
+}
+
+// FUNCTION: STARFLEETOP 0x0047a4c3
+void tState_RunCampaign::fn_0047a4c3()
+{
+	if (gObject_0090b730.fn_0060ca4f() == 5)
+	{
+		if (reinterpret_cast<fn_005ee1f6_owner *>( fn_005edc3b() )->fn_005ee872())
+			fn_0047a506();
+		else
+			fn_0047a4f5();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0047a4f5
@@ -340,6 +355,35 @@ void tState_RunCampaign::fn_0047a961()
 
 // HYPOTHESIS: the object 0x005edc3b returns is the one 0x005ee289 is called on; how the two
 // classes relate is not known.
+// FUNCTION: STARFLEETOP 0x0047aaf4
+bool tState_RunCampaign::vfunction4()
+{
+	if (!field_11fe)
+	{
+		// MATCH-ONLY: 0x005f7635 is claimed with an int parameter; the original builds the
+		// one-word value in the argument's place.
+		typedef void (fn_005f745f_object::*tPut)( fn_00538c23_value );
+		( fn_005f72ab()->*(tPut)&fn_005f745f_object::FUN_005f7635 )( 0 );
+	}
+
+	if (field_1128)
+	{
+		field_112c.fn_0046b742();
+		fn_004d32c4( (const char *)m_1110 );
+	}
+	else
+	{
+		field_112c.fn_0046b731();
+		// MATCH-ONLY: the original passes this in ecx to 0x00479d45, which does not read it and
+		// is claimed as a free function.
+		reinterpret_cast<void (__fastcall *)( void * )>( fn_00479d45 )( this );
+		fn_004d32c4( (const char *)m_1110 );
+		gObject_0092deb4->vfunction107();
+	}
+	field_11fe = false;
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x0047ab69
 void tState_RunCampaign::vfunction3()
 {
