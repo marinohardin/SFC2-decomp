@@ -83,8 +83,10 @@ namespace nSwitch
 		// Slot 27 (0x00729c00): its argument is a byte.
 		virtual void	fn_slot27( int32u arg );
 		// Slot 28 (0x00728f60), slot 29 (0x00729840), slot 30 (0x0072a110).
+		// HYPOTHESIS: slot 28's arguments: 0x00722c20 reads the first as an address and the
+		// second as the object kept for a name.
 		// Slot 29 returns the object kept for a name, or 0 (0x00722940).
-		virtual void	fn_slot28( int32u arg1, int32u arg2 );
+		virtual void	fn_slot28( const tAddress& address, fn_00727a40_owner* entry );
 		virtual fn_00727a40_owner*	fn_slot29( const tUniqueName& name );
 		virtual int32u	fn_slot30( int32u arg );
 		// Slot 31 (0x007296c0).

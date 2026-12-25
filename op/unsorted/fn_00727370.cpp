@@ -39,12 +39,12 @@ int fn_00727690_owner::fn_00727690(int a1)
 	return m_30->fn_00716ff0(a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00727a30_owner
-{
-public:
-	fn_00727a30_owner * fn_00727a30();
-};
+#include "unsorted/fn_00727a30_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727a30
 fn_00727a30_owner * fn_00727a30_owner::fn_00727a30()

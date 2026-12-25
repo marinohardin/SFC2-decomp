@@ -19,6 +19,7 @@ namespace nSwitch
 		virtual ~tCentralObjectDirectory();
 		tCentralObjectDirectory* scalar_deleting_destructor( unsigned char flags );
 		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 );	// 0x00722940
+		virtual void	fn_slot28( const tAddress& address, fn_00727a40_owner* entry );	// 0x00722c20
 		// HYPOTHESIS: a message handler of this class: it calls slot 26 of the object directory's
 		// table and lies between this class's functions and the proxy's.
 		void fn_007230b0( const nDataStore::tBuffer* buffer );
