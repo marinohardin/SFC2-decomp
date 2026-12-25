@@ -38,6 +38,9 @@ protected:
 	void fn_005778c8( const nDataStore::tBuffer* buffer );
 	void fn_00577ab3( const nDataStore::tBuffer* buffer );
 	void fn_00577e43( const nDataStore::tBuffer* buffer );
+	void fn_00578222( const nDataStore::tBuffer* buffer );
+	// 0x00578222 calls it last; its asserts name AsyncMissionProcedures_ChooseMissionProcedure.cpp.
+	void fn_005783e5();
 	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and
 	// the third by value.
 	void fn_00579ed9( const nDatabase::tID& id );
