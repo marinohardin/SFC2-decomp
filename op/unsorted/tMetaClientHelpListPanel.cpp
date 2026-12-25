@@ -99,3 +99,10 @@ void tMetaClientHelpListPanel::fn_00605508( nSwitch::tAsyncProcedure** result )
 
     *result = new nAsyncClientHelpListProcedures::tGetEmpireInfo( this );
 }
+
+// FUNCTION: STARFLEETOP 0x00605794
+void tMetaClientHelpListPanel::fn_slot19()
+{
+    tOptex::tGuard guard( &field_b8 );
+    field_13c->vfunction51();
+}
