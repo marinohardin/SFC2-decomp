@@ -116,11 +116,8 @@ Common/Debug/CallStack.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator
 Common/Thread/Thread.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
 Common/Timer/HeartbeatTimer.cpp	??_G?$tCallback@J@@UAEPAXI@Z
 unsorted/fn_00687000.cpp	??_GtVisObject@@UAEPAXI@Z
-unsorted/fn_00687000.cpp	??1tVisObject@@UAE@XZ
 unsorted/fn_00687690.cpp	??_GtVisObject@@UAEPAXI@Z
-unsorted/fn_00687690.cpp	??1tVisObject@@UAE@XZ
 unsorted/fn_006877D0.cpp	??_GtVisObject@@UAEPAXI@Z
-unsorted/fn_006877D0.cpp	??1tVisObject@@UAE@XZ
 unsorted/fn_006F6000.cpp	??_G?$tCallback@J@@UAEPAXI@Z
 unsorted/fn_006FA000.cpp	??_GtID@nDatabase@@UAEPAXI@Z
 unsorted/fn_0071B690.cpp	??1tOptex@@QAE@XZ
@@ -143,10 +140,8 @@ unsorted/fn_00725000.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocat
 unsorted/fn_0072B000.cpp	??1tOptex@@QAE@XZ
 unsorted/fn_0072C000.cpp	??1tOptex@@QAE@XZ
 unsorted/fn_0072C000.cpp	?Leave@tOptex@@QAEXXZ
-unsorted/tDDTexFmt.cpp	??1tGLPixFmt@@UAE@XZ
 unsorted/tDDTexFmt.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 unsorted/tVisGroup.cpp	??_GtVisObject@@UAEPAXI@Z
-unsorted/tVisGroup.cpp	??1tVisObject@@UAE@XZ
 # Accepted 2026-12-24: copies in units built for speed (/O2). Each equals, byte for byte and in its
 # relocation targets, a copy in the SDK's static libraries; the exe keeps the size-built one.
 Common/DataStore/DataStoreBuffer.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ

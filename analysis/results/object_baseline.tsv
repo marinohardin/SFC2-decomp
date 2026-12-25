@@ -10,7 +10,6 @@
 #         covers the address. Each row is a body that carries the original's symbol and is not held
 #         to its bytes: claim it as a real attempt, or remove it, then delete the row.
 kind	unit	symbol
-copy	-	??0?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAE@PBDH@Z
 copy	-	??0?$fpos@H@std@@QAE@J@Z
 copy	-	??0tCookie@@QAE@ABV0@@Z
 copy	-	??0tPath@@QAE@ABV0@@Z
