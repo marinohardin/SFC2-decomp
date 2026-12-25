@@ -6,7 +6,7 @@
 #include "unsorted/tMetaClientCreator.h"
 #include "unsorted/tMetaClientPanel.h"
 
-class tClientChatData;
+class tMetaClientChatCtlrC;
 namespace nSwitch { class tAsyncProcedure; }
 
 // Name from the exe's RTTI. The constructor is 0x005fc090, the destructor 0x005fc1d1; 0xfc bytes
@@ -24,14 +24,17 @@ public:
 
 protected:
     // +0xd8: deleted by the destructor under the relay's lock.
-    // HYPOTHESIS: the type; the destructor only shows a virtual destructor in slot 0.
-    tClientChatData*    field_d8;
-    // +0xdc: not recovered.
-    int8u               field_dc[0xe8 - 0xdc];
+    // The constructor allocates its 0x190 bytes, tMetaClientChatCtlrC's size.
+    tMetaClientChatCtlrC*   field_d8;
+    // HYPOTHESIS: the types; the constructor clears both.
+    int32u              field_dc;
+    int32u              field_e0;
+    // +0xe4: not recovered.
+    int8u               field_e4[0xe8 - 0xe4];
     // +0xe8: HYPOTHESIS: the name; its destructor is std::string's.
     std::string         field_e8;
-    // +0xf8: not recovered.
-    int32u              field_f8;
+    // +0xf8: the value of the setting "ServerSetup/Clients/ChatClient".
+    long                field_f8;
 };
 
 typedef char tMetaClientChatPanel_size_is_0xfc[sizeof(tMetaClientChatPanel) == 0xfc ? 1 : -1];

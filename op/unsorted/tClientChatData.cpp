@@ -31,6 +31,13 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005f733e
+tClientChatData::tClientChatData()
+{
+	field_40.Enter();
+	field_40.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005f73cb
 // FUNCTION: STARFLEETOP 0x005f73f6
 tClientChatData::~tClientChatData()
