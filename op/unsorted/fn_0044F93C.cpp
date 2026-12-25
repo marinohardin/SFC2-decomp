@@ -4,6 +4,17 @@
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/fn_00510a85_object.h"
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tCommandCombatStyleKill.h"
+#include "unsorted/tCommandHelmDefendEntity.h"
+#include "unsorted/tCommandTacticOverrun.h"
+#include "unsorted/tCommandTacticSnipe.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+extern float g_007962f8;	// 10.0f
+extern float g_0079e0cc;
 
 // FUNCTION: STARFLEETOP 0x0044f93c
 bool tShuttleBaySystem::fn_0044f93c()
@@ -115,6 +126,118 @@ void tShuttleBaySystem::fn_0044fafb(int param_1)
 void tShuttleBaySystem::fn_0044fb0a(int param_1)
 {
     field_328[param_1] = field_1c8[param_1];
+}
+
+// Orders the shuttle in entry param_1 of field_3a8 by the state: 0 overruns the target of the
+// player's ship, 1 defends that target, 2 defends the player's ship, 3 snipes at the target and
+// 4 disengages.
+// FUNCTION: STARFLEETOP 0x0044fb1f
+void tShuttleBaySystem::fn_0044fb1f(int param_1, int param_2)
+{
+    int shuttle = field_3a8[param_1];
+    int player = ((tObject_00525081*)&g_008e1060)->fn_00525081();
+    tEntity* ship = (tEntity*)g_008e1060.fn_0042496f(player);
+    if (ship)
+    {
+        int target = ship->vfunction12();
+        switch (param_2)
+        {
+        case 0:
+        {
+            tCommandTacticOverrun tactic(target, 10);
+            tCommandCombatStyleKill style(10);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&tactic);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&style);
+            fn_0044fad7(param_1);
+            break;
+        }
+        case 3:
+        {
+            tCommandTacticSnipe tactic(target, 10);
+            tCommandCombatStyleKill style(10);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&tactic);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&style);
+            fn_0044fad7(param_1);
+            break;
+        }
+        case 1:
+        {
+            tCommandHelmDefendEntity command(10, target, g_007962f8, g_0079e0cc);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&command);
+            fn_0044fad7(param_1);
+            break;
+        }
+        case 2:
+        {
+            tCommandHelmDefendEntity command(10, player, g_007962f8, g_0079e0cc);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&command);
+            fn_0044fad7(param_1);
+            break;
+        }
+        case 4:
+        {
+            tCommandDisengage command(0, 10);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&command);
+            fn_0044fae6(param_1);
+            break;
+        }
+        }
+    }
+}
+
+// As 0x0044fb1f, for the entries of field_1c8.
+// FUNCTION: STARFLEETOP 0x0044fd2b
+void tShuttleBaySystem::fn_0044fd2b(int param_1, int param_2)
+{
+    int shuttle = field_1c8[param_1];
+    int player = ((tObject_00525081*)&g_008e1060)->fn_00525081();
+    tEntity* ship = (tEntity*)g_008e1060.fn_0042496f(player);
+    if (ship)
+    {
+        int target = ship->vfunction12();
+        switch (param_2)
+        {
+        case 0:
+        {
+            tCommandTacticOverrun tactic(target, 10);
+            tCommandCombatStyleKill style(10);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&tactic);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&style);
+            fn_0044fafb(param_1);
+            break;
+        }
+        case 3:
+        {
+            tCommandTacticSnipe tactic(target, 10);
+            tCommandCombatStyleKill style(10);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&tactic);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&style);
+            fn_0044fafb(param_1);
+            break;
+        }
+        case 1:
+        {
+            tCommandHelmDefendEntity command(10, target, g_007962f8, g_0079e0cc);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&command);
+            fn_0044fafb(param_1);
+            break;
+        }
+        case 2:
+        {
+            tCommandHelmDefendEntity command(10, player, g_007962f8, g_0079e0cc);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&command);
+            fn_0044fafb(param_1);
+            break;
+        }
+        case 4:
+        {
+            tCommandDisengage command(0, 10);
+            g_p0090bed4->fn_00522bdf(shuttle, (tCommandDestination*)&command);
+            fn_0044fb0a(param_1);
+            break;
+        }
+        }
+    }
 }
 
 // HYPOTHESIS: puts the four timers in order: a later one that is ahead of the one before it trades
