@@ -200,34 +200,34 @@ void fn_0058eab0_owner::fn_0058ed28()
 	}
 }
 
-// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
-class fn_0058edf6_list
-{
-public:
-	void fn_005ff7ac();
+#include "unsorted/fn_0058edf6_list.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	m_0;
-	void **	m_4;
-	void **	m_8;
-	void **	m_c;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the receiver is a library vector; 0x0058caac, claimed in unsorted/fn_0058C000.cpp, is its
 // push_back, and the pointers name the values. The element's class is not recovered (see there).
 class fn_0058caac_elem;
 template<> void std::vector< fn_0058caac_elem * >::push_back( fn_0058caac_elem * const& _X );
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x13c whose pointers are handed to the argument, then emptied.
-class fn_0058edf6_owner
-{
-public:
-	void fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 );
+#include "unsorted/fn_0058edf6_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x13c - 0xcc];
-	fn_0058edf6_list	m_13c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058edf6
 void fn_0058edf6_owner::fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 )
@@ -241,34 +241,34 @@ void fn_0058edf6_owner::fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 )
 	m_13c.fn_005ff7ac();
 }
 
-// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
-class fn_0058ee60_list
-{
-public:
-	void fn_005ff7ac();
+#include "unsorted/fn_0058ee60_list.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	m_0;
-	void **	m_4;
-	void **	m_8;
-	void **	m_c;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the receiver is a library vector; 0x0058cb98, claimed in unsorted/fn_0058C000.cpp, is its
 // push_back, and the pointers name the values. The element's class is not recovered (see there).
 class fn_0058cb98_elem;
 template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X );
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x14c whose pointers are handed to the argument, then emptied.
-class fn_0058ee60_owner
-{
-public:
-	void fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 );
+#include "unsorted/fn_0058ee60_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x14c - 0xcc];
-	fn_0058ee60_list	m_14c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058ee60
 void fn_0058ee60_owner::fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 )
