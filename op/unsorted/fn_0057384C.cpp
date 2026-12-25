@@ -61,6 +61,18 @@ void fn_00573a8a_Object::fn_00573978( std::stringstream* param_1, const nDataSto
 	fn_005738ec(param_1, *(const byte* const*)((const char*)param_2 + 0xc), param_2->Size(), param_3);
 }
 
+// HYPOTHESIS: the form of an update: the size and the data, each after its column's name.
+// MATCH-ONLY: the flag is read as one byte, as in 0x005738ec, and the bytes arrive as the long that
+// 0x00573a8a passes.
+// FUNCTION: STARFLEETOP 0x005739a2
+void fn_00573a8a_Object::fn_005739a2( std::stringstream* param_1, std::string param_2, std::string param_3, long param_4, int param_5, int param_6 )
+{
+	fn_00404e8a( fn_00404e8a( fn_00404e8a( *param_1 << " ", param_2 ) << "=" << param_5 << ", ", param_3 ) << "='",
+		fn_00573b22( (const unsigned char*)param_4, param_5 ) ) << "'";
+	if( !(bool&)param_6 )
+		*param_1 << ", ";
+}
+
 // FUNCTION: STARFLEETOP 0x00573a8a
 void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5)
 {
