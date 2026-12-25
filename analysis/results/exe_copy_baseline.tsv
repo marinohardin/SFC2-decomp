@@ -295,3 +295,23 @@ Tiger/twfsys.cpp	??1?$tQueue@VtwQueueName@@@@UAE@XZ
 Tiger/twfsys.cpp	??_G?$tQueue@VtwQueueName@@@@UAEPAXI@Z
 # The notifiee set's _Init: built for size in the game's units and for speed in tScrollNotifier.cpp.
 unsorted/tScrollNotifier.cpp	?_Init@?$_Tree@PAVtNotifiee@@PAV1@U_Kfn@?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@U?$less@PAVtNotifiee@@@4@V?$allocator@PAVtNotifiee@@@4@@std@@IAEXXZ
+# Accepted 2026-12-25 (Wave 24, lane E3): speed copies of size-built destructors and tPath's copy
+# constructor, which the exact functions of these units expand or whose class makes the unit emit.
+unsorted/fn_0068B000.cpp	??0tPath@@QAE@ABV0@@Z
+unsorted/fn_0068B000.cpp	??1tPath@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_00698000.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_00698000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00698000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tBrowser.cpp	??1tVisObject@@UAE@XZ
+unsorted/tBrowser.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tBrowser.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??1tVisObject@@UAE@XZ
+unsorted/tStaticText.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/tStaticText.cpp	??_GtNotifiee@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??_GtVisStateObject@@UAEPAXI@Z
+unsorted/tTextEdit.cpp	??_GtNotifiee@@UAEPAXI@Z
