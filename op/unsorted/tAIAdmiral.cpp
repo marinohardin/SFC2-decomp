@@ -213,8 +213,8 @@ void tAIAdmiral::fn_0051c2a0()
 							break;
 						shipID = gObject_0092deb4->vfunction13(1);
 					}
-					// HYPOTHESIS: the original passes the last argument as a float too; the
-					// constructor's declaration has an int there.
+					// The last argument is a float too: the original loads it with fld and
+					// stores it with fstp.
 					tCommandHelmDefendEntity command(1, shipID, g_00795620, g_00795620);
 					fn_0051c5d1((*it).field_0x4, &command);
 					answered = true;
