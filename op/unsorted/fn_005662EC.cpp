@@ -5,13 +5,13 @@
 
 #include "unsorted/nSwitch__tAddress.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0056682f_owner
-{
-public:
-	int fn_0056682f(int a1);
-	int fn_00566837();
-};
+#include "unsorted/fn_0056682f_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0056682f
 int fn_0056682f_owner::fn_0056682f(int a1)
