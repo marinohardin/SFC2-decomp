@@ -51,14 +51,14 @@ public:
 	virtual void vfunction3( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 };
 
-// HYPOTHESIS: the object at +0xd4 of the score relay (0x005a325d returns its address). 0x005a506d
-// makes the news text about a hex from a name and the hex point; it returns the tIdiom 0x005a61c0
-// takes.
-class fn_005a506d_owner
-{
-public:
-	tIdiom fn_005a506d( std::string name, tHexPoint location );
-};
+#include "unsorted/fn_005a506d_owner.h"
+
+
+
+
+
+
+
 
 // The callback for message 4, the request to place a base: keeps its two identifiers and its last
 // value, and asks for the character the first one names.
