@@ -4,7 +4,14 @@
 
 #include <map>
 
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.h"
+#include "unsorted/nStoredProcedureArguments__tKillShipsRequest.h"
+#include "unsorted/tNotifierAgent.h"
 #include "unsorted/tShip.h"
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector<nDatabase::tID>::~vector();
 
 // HYPOTHESIS: the map is std::map<long, tShip>, whose operator[] is 0x005a1a01 (two
 // temporaries to unwind, as that function has two funclets). The key type is not recovered.
@@ -16,6 +23,22 @@ template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _F, iter
 template<> void fn_005a1a83_tree::_Init();
 
 #include "unsorted/fn_0048350d_Elem.h"
+
+// The callback for message 7, the answer to the ships killed: tells the players about the team's
+// position and its character.
+// HYPOTHESIS: fn_00538c01_owner is the placeholder class of the position 0x005cbff6 is given.
+// FUNCTION: STARFLEETOP 0x005a1231
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a1231( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tKillShipsRequest::tKillShipsResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	fn_00719050();
+
+	tNotifierAgent notifier;
+	notifier.fn_005cbff6( (const fn_00538c01_owner*)&field_68 );
+	notifier.fn_005cbbf9( field_44 );
+}
 
 // HYPOTHESIS: the range insert of the ship vector of unsorted/fn_00483000.cpp.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

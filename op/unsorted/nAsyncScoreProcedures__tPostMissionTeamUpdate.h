@@ -47,6 +47,9 @@ class nAsyncScoreProcedures::tPostMissionTeamUpdate : public nSwitch::tAsyncProc
 		void fn_005a05e4( std::vector<tShip>& ships );
 		void fn_005a069d( std::vector<tShip>& ships );
 		void fn_005a07b7( std::vector<tShip>& ships );
+		// HYPOTHESIS: the class and the signature, from the call in 0x005a0dc9, which hands it two
+		// values it reads from a ship (0x00410223 and 0x0054628e) and uses no result.
+		void fn_005a04ef( int32 param_1, int32 param_2 );
 
 	protected:
 		// The destructor 0x005a030f destroys, last to first: a vector at 0x90, a vector at 0x80,

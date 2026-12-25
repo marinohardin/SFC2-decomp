@@ -3,9 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
+#include <string>
 #include <vector>
 
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/Exceptions/BaseException.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Settings.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/c_00546027.h"
@@ -20,12 +25,14 @@
 #include "unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
+#include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h"
 #include "unsorted/nStoredProcedureArguments__tRequestRemoveBase.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateShipsRequest.h"
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/tCompressedPosition.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/tNotifierAgent.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tShip.h"
 
@@ -36,6 +43,27 @@ template<>
 std::vector< tShip >& std::vector< tShip >::operator=( const std::vector< tShip >& _X );
 template<>
 void std::vector< fn_0048350d_Elem >::insert( iterator pos, const_iterator first, const_iterator last );
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector< nDatabase::tID >::~vector();
+
+// MATCH-ONLY: declared only, so that the members of the map of ships are called out of line; they
+// are specialized in unsorted/fn_005A1231.cpp.
+typedef std::map< long, tShip >::_Imp fn_005a1a83_tree;
+template<> tShip& std::map< long, tShip >::operator[]( const long& _Kv );
+template<> fn_005a1a83_tree::_Tree( const std::less< long >& _Parg, bool _Marg, const std::allocator< tShip >& _Al );
+template<> fn_005a1a83_tree::~_Tree();
+template<> void fn_005a1a83_tree::iterator::_Inc();
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+
+// MATCH-ONLY: the exe folds this getter with nException::tBaseException::GetFile (0x006fd600); the
+// cast calls it under that name.
+inline int32 nSwitch::tResponse::GetResult() const
+{
+	return (int32)( (nException::tBaseException*)this )->tBaseException::GetFile();
+}
 
 int __stdcall fn_00450eed( int param_1 );
 
@@ -192,4 +220,60 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0b3f( const nDataStor
 	( (std::vector< fn_0048350d_Elem >&)ships ).insert( (fn_0048350d_Elem*)ships.end(), (const fn_0048350d_Elem*)field_80.begin(), (const fn_0048350d_Elem*)field_80.end() );
 	nStoredProcedureArguments::tUpdateShipsRequest request( (const std::vector< nDatabase::tDatabaseObjectUpdate >&)ships, (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ) );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 7, &request );
+}
+
+// The callback for message 6, the answer to the ships written back. When field_90 holds every ship
+// of the team it asks for the character to be killed (field_54 set), or hands a number of the
+// ships taken from the settings to 0x005a04ef; otherwise it goes on with 0x005a0383, or tells the
+// players about the character when field_90 is empty.
+// MATCH-ONLY: the ship's assignment (0x0045d230) is declared on the stand-in fn_0048350d_Elem, and
+// 0x0054628e is claimed on c_0054628e; the casts call them under those names. The exe folds the
+// increments of the map's two iterator classes (0x005a1b5d); the cast in the last loop calls it
+// under iterator's name, and const_iterator is what the loop's test needs to match.
+// FUNCTION: STARFLEETOP 0x005a0dc9
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0dc9( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tUpdateShipsRequest::tUpdateShipsResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	fn_00719050();
+
+	if( response.GetResult() == nSwitch::tResponse::kSuccess )
+	{
+		if( field_90.size() == field_58.size() )
+		{
+			if( field_54 )
+			{
+				nStoredProcedureArguments::tKillCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 10 ), field_44 );
+				fn_00719360( 10 );
+				field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x19, &request );
+			}
+			else
+			{
+				std::map< long, tShip > ships;
+				for( std::vector< tShip >::iterator it = field_90.begin(); it != field_90.end(); ++it )
+					(fn_0048350d_Elem&)ships[it->fn_00410223()] = (const fn_0048350d_Elem&)*it;
+
+				long count;
+				fn_005d481f()->GetValue( "Ship/AssignShips/NumberOfShipsReplaced", &count );
+				count = max( 1, min( field_90.size(), count ) );
+
+				int i = 0;
+				for( std::map< long, tShip >::const_iterator ship = ships.begin(); ship != ships.end() && i < count; ++i, ( (fn_005a1a83_tree::iterator*)&ship )->_Inc() )
+					fn_005a04ef( (*ship).second.fn_00410223(), ( (c_0054628e&)(*ship).second ).fn_0054628e() );
+			}
+		}
+		else if( field_90.size() != 0 )
+			fn_005a0383();
+		else
+		{
+			tNotifierAgent notifier;
+			notifier.fn_005cbbf9( field_44 );
+		}
+	}
+	else
+	{
+		nLog::error << "Tried to update ships, but failed" << nLog::report;
+		throw;
+	}
 }

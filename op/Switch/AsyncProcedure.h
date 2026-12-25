@@ -42,6 +42,9 @@ namespace nSwitch
 		// 0x00719580 is the next argument of the request constructor.
 		int32 fn_00719580( int32 param_1 );
 		tAddress* fn_00719490();
+		// HYPOTHESIS: 0x005a0dc9 calls it on its own this with the message kind of the reply it
+		// asks for; the return type is not recovered.
+		void fn_00719360( int32 param_1 );
 
 	protected:
 		int8u field_04[0x18];
