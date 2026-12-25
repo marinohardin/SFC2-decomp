@@ -14,14 +14,14 @@ public:
 	int	m_04;
 };
 
-class fn_007186e0_holder
-{
-public:
-	void fn_007186e0();
+#include "unsorted/fn_007186e0_holder.h"
 
-	char	pad00[4];
-	class fn_007186e0_target	*m_04;
-};
+
+
+
+
+
+
 
 class fn_007186e0_target
 {

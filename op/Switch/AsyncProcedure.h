@@ -11,6 +11,7 @@
 #ifdef ASYNC_PROCEDURE_MEMBERS
 #include <vector>
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_007186e0_holder.h"
 #endif
 
 namespace nDataStore
@@ -62,10 +63,10 @@ namespace nSwitch
 		// calls fn_00714020 on it).
 		tSwitch* field_1c;
 		// HYPOTHESIS: the types of the members from +0x20 on follow the constructor, which sets
-		// them all to zero but +0x34; the vector's element type is not recovered.
+		// them all to zero but +0x34. The destructor deletes the vector's elements through 0x007186e0.
 #ifdef ASYNC_PROCEDURE_MEMBERS
 		int32 field_20;
-		std::vector< int32u > field_24;
+		std::vector< fn_007186e0_holder* > field_24;
 		bool field_34;
 		int32 field_38;
 #else

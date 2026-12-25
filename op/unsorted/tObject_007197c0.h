@@ -1,0 +1,37 @@
+#if !defined( tObject_007197c0_h )
+#define tObject_007197c0_h
+
+#include "Common/BaseTypes.h"
+#include "Common/SmartPtr.h"
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/Thread.h"
+
+// Defined in unsorted/fn_0071C000.cpp.
+template<> tInterlockedScalar<short>::~tInterlockedScalar();
+
+// HYPOTHESIS: the 0x78-byte procedure entry allocated at 0x0071b1b2.
+// Its constructor starts at 0x007197c0. The last argument is reference
+// counted but the concrete type is not recovered.
+namespace nSwitch { class tObject_007197c0
+	{
+	public:
+		tObject_007197c0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
+
+		int16 fn_0071a460();
+		void fn_00719ad0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
+		void fn_00719f30();
+		void fn_00719ca0();
+
+		tOptex field_00;
+		tInterlockedScalar<bool> field_14;
+		tInterlockedScalar<short> field_34;
+		tInterlockedScalar<short> field_54;
+		// HYPOTHESIS: the pointer's type; the constructor sets it to zero and its unwind state
+		// shows that it has a destructor.
+		tConstSmartPtr<tRefCount> field_74;
+	};
+
+	typedef char tObject_007197c0_size_is_0x78[ sizeof( tObject_007197c0 ) == 0x78 ? 1 : -1 ];
+}
+
+#endif

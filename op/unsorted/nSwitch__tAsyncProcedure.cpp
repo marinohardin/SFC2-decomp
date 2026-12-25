@@ -20,6 +20,47 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 {
 }
 
+// The SDK's inline tOptex members this unit expands; Enter stays a call.
+inline tOptex::~tOptex()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections) {
+			::LeaveCriticalSection(&fpSharedInfo->fCriticalSection);
+		} else {
+			--fpSharedInfo->fRecurseCount;
+			if (fpSharedInfo->fRecurseCount > 0) {
+				::InterlockedDecrement(&fpSharedInfo->fLockCount);
+			} else {
+				fpSharedInfo->fThreadId = 0;
+				if (::InterlockedDecrement(&fpSharedInfo->fLockCount) > 0)
+					::SetEvent(fEvent);
+			}
+		}
+	}
+}
+
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave)
+		fOptex->Leave();
+}
+
 namespace nSwitch
 {
 
@@ -46,6 +87,25 @@ void* tAsyncProcedure::scalar_deleting_destructor(unsigned char flags)
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
+// HYPOTHESIS: 0x007186e0 is the destructor of the vector's element; it is called by the name it is
+// claimed with.
+// HYPOTHESIS: every byte agrees; the one difference is the name of the callee 0x00702d80, claimed as
+// tRefCount's destructor and known to the harness under another class's name.
+// FUNCTION: STARFLEETOP 0x007187a0
+tAsyncProcedure::~tAsyncProcedure()
+{
+	tOptex::tGuard guard( &field_08 );
+	for( std::vector< fn_007186e0_holder* >::iterator it = field_24.begin(); it != field_24.end(); ++it )
+	{
+		fn_007186e0_holder* element = *it;
+		if( element != NULL )
+		{
+			element->fn_007186e0();
+			::operator delete( element );
+		}
+	}
 }
 
 }

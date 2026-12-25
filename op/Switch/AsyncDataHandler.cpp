@@ -12,22 +12,22 @@ inline T& tAccessPointer<T, Guard>::operator*()
 	return *fPointer;
 }
 
-// HYPOTHESIS: the 0x78-byte procedure entry allocated at 0x0071b1b2.
-// Its constructor starts at 0x007197c0. The last argument is reference
-// counted but the concrete type is not recovered.
-namespace nSwitch { class tObject_007197c0
-	{
-	public:
-		tObject_007197c0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
+#include "unsorted/tObject_007197c0.h"
 
-		int16 fn_0071a460();
-		void fn_00719f30();
-		void fn_00719ca0();
 
-		tOptex field_00;
-		int8u field_14[0x64];
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0071afa0
 void nSwitch::tAsyncDataHandler::tImpl::fn_0071afa0( nSwitch::tObject_007197c0* procedure )
