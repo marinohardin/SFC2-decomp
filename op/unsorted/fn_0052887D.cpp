@@ -2,6 +2,8 @@
 #include "unsorted/tAIData.h"
 #include "unsorted/tAICaptain.h"
 #include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/tObject_0096eca8.h"
+#include "unsorted/fn_00527c83_Holder.h"
 
 // HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
 void __fastcall fn_005289e7(void* p);
@@ -234,6 +236,20 @@ fn_005288cb_Element* fn_00528a8b_Object::fn_00528a8b(long a, long b, long c)
         element = object->field_14[index] = (fn_005288cb_Element*)(memory ? fn_0052899c(memory, 0, a, b) : 0);
     }
     return element;
+}
+
+// FUNCTION: STARFLEETOP 0x00528dad
+void tObject_0096eca8::fn_00528dad(int aID)
+{
+    fn_005288cb_Object* object = ((fn_00528a8b_Object*)this)->fn_00528e62(aID, 0, 0);
+    if (object)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            if (object->field_0[i])
+                ((fn_00527c83_Holder*)object->field_0[i])->fn_00527c83();
+        }
+    }
 }
 
 // HYPOTHESIS: the ID is an entity ID, and the object returned is the one the entity's AI data
