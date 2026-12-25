@@ -6,19 +6,22 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/Object.h"
 #include "Common/SmartPtr.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/fn_004d2636_object.h"
+#include "unsorted/fn_00556ab0_Member.h"
+#include "unsorted/fn_005f3c4f_tree.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tMetaClientCreator.h"
 #include "unsorted/tMetaClientPanel.h"
 
 // Name from the exe's RTTI; 0x1cc bytes (the creator's operator new). The constructor is 0x005f1d27.
-// Only the members the destructor's rebuilt part uses are placed. The padding also holds members the
-// original destroys: the object at +0xe0 (destructor 0x004d2636), and others at +0x168 (0x00556ab0),
-// +0x17c (0x005f437f, then a tOptex at +0x180) and +0x1a4 (0x005f3c4f), whose classes are not declared.
+// The members are placed from the destructor (0x005f1f46), which destroys each that needs it.
 class tMetaClientShipPanel : public tMetaClientPanel
 {
 public:
     tMetaClientShipPanel();
     virtual ~tMetaClientShipPanel();
+    virtual bool fn_slot3(void);
     virtual void fn_slot4(void);
     // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
     void fn_005f2a58(long unused);
@@ -30,16 +33,24 @@ protected:
     // HYPOTHESIS: the pointees; only their tRefCount at +0xc is seen.
     tSmartPtr<nSwitch::tAddress> field_d8;
     tSmartPtr<nSwitch::tAddress> field_dc;
-    int8u field_e0[0x158 - 0xe0];
+#ifdef tMetaClientShipPanel_field_e0_bytes
+    // MATCH-ONLY: Source/MetaClient/MetaClientShip/MetaClientShipPanel.cpp casts the bytes itself.
+    int8u field_e0[sizeof(fn_004d2636_object)];
+#else
+    fn_004d2636_object field_e0;
+#endif
+    int8u field_144[0x158 - 0x144];
     // HYPOTHESIS: the pointees; only a virtual destructor in slot 0 is seen.
     tObject* field_158;
     tObject* field_15c;
     // HYPOTHESIS: longs, as 0x004d3306 takes them.
     long field_160;
     long field_164;
-    int8u field_168[0x194 - 0x168];
+    fn_00556ab0_Member field_168;
+    // HYPOTHESIS: the wrapped class, from 0x005f437f, which ends its object with 0x00556ab0.
+    tSingleAccessWrapper<fn_00556ab0_Member> field_17c;
     std::vector<nDatabase::tID> field_194;
-    int8u field_1a4[0x1b8 - 0x1a4];
+    fn_005f3c4f_tree field_1a4;
     nDatabase::tID field_1b8;
     int8u field_1c0[0x1cc - 0x1b8 - sizeof(nDatabase::tID)];
 };

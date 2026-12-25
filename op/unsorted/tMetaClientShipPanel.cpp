@@ -2,6 +2,28 @@
 #include "unsorted/fn_005f222a_owner.h"
 #include "Common/MemberCallback.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tObject_0092deb4.h"
+
+// The SDK's inline tOptex destructor, the body unsorted/tClientCharacter.cpp claims (0x004296c8).
+// MATCH-ONLY: the SDK declares no throw(); the original sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
 
 // The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
 // instantiate it; the original inlines it in 0x005f2139.
@@ -31,7 +53,15 @@ void __fastcall fn_005f1f3c(void *object)
 	fn_00556ab0(object);
 }
 
-// The members at +0xe0, +0x168, +0x17c and +0x1a4 are not destroyed yet (see the class).
+// MATCH-ONLY: the wrapper's Delete is claimed as a function of the object pointer (0x005f437f).
+struct fn_005f437f_owner;
+void __fastcall fn_005f437f(fn_005f437f_owner* owner);
+template<> inline void tSingleAccessWrapper< fn_00556ab0_Member >::Delete() { fn_005f437f( (fn_005f437f_owner*) this ); }
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
+
 // FUNCTION: STARFLEETOP 0x005f1f20
 // FUNCTION: STARFLEETOP 0x005f1f46
 tMetaClientShipPanel::~tMetaClientShipPanel()
@@ -49,6 +79,21 @@ tMetaClientShipPanel::~tMetaClientShipPanel()
         delete field_15c;
         field_15c = 0;
     }
+}
+
+// MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x005f2068
+bool tMetaClientShipPanel::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_slot7();
+	{
+		nDatabase::tID id = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba();
+		tNotifierAgent agent;
+		agent.fn_005cc58a( *(const nSwitch::tUniqueName*)fn_slot8(), 5, id );
+	}
+	guard.Leave();
+	return false;
 }
 
 // MATCH-ONLY: the three functions are claimed on a placeholder class with other argument types

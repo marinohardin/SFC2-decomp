@@ -2,6 +2,7 @@
 // Functions: 0x005f2356 to 0x005f2c39, 8 in op/UNITS.tsv
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
+#define tMetaClientShipPanel_field_e0_bytes
 #include "unsorted/tMetaClientShipPanelCreator.h"
 #include "unsorted/fn_004d2636_object.h"
 #include "unsorted/fn_0060a54d_class.h"
