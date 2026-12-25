@@ -15,6 +15,10 @@
 #include "unsorted/fn_0045a7c2_Object.h"
 #include "unsorted/fn_0045d459_Object.h"
 #include "Source/shipsys/tractor.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/fn_0042d5ff_owner.h"
+#include "unsorted/tApplication.h"
+#include "unsorted/tScrollText_Base.h"
 
 extern tEntityMgr g_008e1060;
 extern char g_00917e74;
@@ -34,6 +38,37 @@ public:
 fn_0045a3c1_owner::~fn_0045a3c1_owner()
 {
 	// The body is empty in the original: the compiler destroys the two members.
+}
+
+class fn_0040c28c_object;
+fn_0040c28c_object *fn_0040c28c();
+
+extern tScrollText_Base* g_0096908c;
+extern float g_0079e0cc;
+extern fn_0042d5ff_owner g_008f5340;
+extern fn_0045d459_Object g_0090bed8;
+
+// Clears and places the scrolling text, and tells the other players when this player's model
+// size file has changed since the launch.
+// HYPOTHESIS: the object 0x0040c28c returns is the application, whose display width is read here.
+// FUNCTION: STARFLEETOP 0x0045a3f7
+void fn_004587a5_Object::fn_0045a3f7()
+{
+	if (m12)
+	{
+		m01 = 1;
+		g_0096908c->vfunction2();
+		g_0096908c->vfunction10(0xd2, 0x32, ((tApplication *)fn_0040c28c())->fn_0069a940() - 10, 300);
+		g_0096908c->vfunction11(g_0079e0cc);
+		c_0043127f_node *player = gNetControl.fn_004314f5(gNetControl.fn_00431c79());
+		if (player && player->field_94 && g_008f5340.fn_0042d67b() == true)
+		{
+			tString name(player->field_4);
+			tString text(name + "'s model size file has been modified since launch (possible cheat attempt).");
+			gNetControl.fn_004338f8(text, false, 1);
+		}
+		g_0090bed8.fn_0045d500();
+	}
 }
 
 // HYPOTHESIS: calls slot 2 of every entity in the list.
@@ -82,7 +117,6 @@ void fn_004587a5_Object::fn_0045a51a()
 
 extern fn_00426e9b_Class *g_0090be60;
 extern tObject_00455897 *g_0090be5c;	// the tractor clumps
-extern fn_0045d459_Object g_0090bed8;
 extern int g_008e0824;
 extern int g_00c7c140;
 
