@@ -3,10 +3,11 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <vector>
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00604930_object.h"
 
-// HYPOTHESIS: two vectors at +0x4 and +0x14; their element types are not recovered, and the rest
-// of the class is not either.
+// HYPOTHESIS: two vectors at +0x4 and +0x14 of owned fn_00604930_object pointers, declared as the
+// type their folded destructor (0x00571a7a) is claimed with; the rest of the class is not recovered.
 class tHelpSettings
 {
 public:
@@ -17,8 +18,8 @@ public:
 	void fn_0060496a();
 
 protected:
-	std::vector<void*> field_04;
-	std::vector<void*> field_14;
+	fn_005717f7_vector field_04;
+	fn_005717f7_vector field_14;
 };
 
 // FUNCTION: STARFLEETOP 0x00604831
@@ -36,4 +37,21 @@ tHelpSettings* tHelpSettings::scalar_deleting_destructor( unsigned char flags )
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x006048a2
+tHelpSettings::~tHelpSettings()
+{
+	void** it;
+	if( field_04.m_first != field_04.m_last )
+	{
+		for( it = field_04.m_first; it != field_04.m_last; ++it )
+		{
+			delete (fn_00604930_object*)*it;
+		}
+	}
+	for( it = field_14.m_first; it != field_14.m_last; ++it )
+	{
+		delete (fn_00604930_object*)*it;
+	}
 }

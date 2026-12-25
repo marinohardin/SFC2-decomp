@@ -26,35 +26,35 @@ inline int fn_005541af_owner::body_005541af(int a1)
 
 #include "unsorted/fn_005541af_vector.h"
 
-// HYPOTHESIS: the erase and reserve of the vector of characters that tAddItem lays out. A
-// std::vector<tClientCharacter> here would emit an assignment operator that other units bind to.
-void fn_005540a7( tClientCharacter* _P, const tClientCharacter& _V );
+// The vector and 0x005540a7 are in unsorted/fn_00554004_vector.h; empty lines keep the line numbers.
+#include "unsorted/fn_00554004_vector.h"
 
-class fn_00554004_vector
-{
-public:
-	tClientCharacter* fn_005541c0( tClientCharacter* first, tClientCharacter* last );
-	void fn_005540d4( unsigned int n );
-	tClientCharacter* begin() { return first; }
-	tClientCharacter* end() { return last; }
-	void clear() { fn_005541c0( begin(), end() ); }
 
-	char			m_00;
-	tClientCharacter*	first;
-	tClientCharacter*	last;
-	tClientCharacter*	limit;
 
-	// MATCH-ONLY: the library vector's members that reserve inlines.
-	unsigned int capacity() const { return first == 0 ? 0 : limit - first; }
-	unsigned int size() const { return first == 0 ? 0 : last - first; }
-	tClientCharacter* _Ucopy( const tClientCharacter* _F, const tClientCharacter* _L, tClientCharacter* _P )
-		{for( ; _F != _L; ++_P, ++_F )
-			fn_005540a7( _P, *_F );
-		return _P; }
-	void _Destroy( tClientCharacter* _F, tClientCharacter* _L )
-		{for( ; _F != _L; ++_F )
-			_F->~tClientCharacter(); }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the stream operator for that vector.
 // FUNCTION: STARFLEETOP 0x00554004

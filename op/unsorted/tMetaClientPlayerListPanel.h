@@ -29,11 +29,18 @@ class tMetaClientPlayerListPanel
 #undef tMetaClientPlayerListPanel
 public:
 #ifdef TMETACLIENTPLAYERLISTPANEL_WITH_BASES
+#ifdef TMETACLIENTPLAYERLISTPANEL_WITH_ADD_ITEM
+	// MATCH-ONLY: the nested class hides the vector's name, which 0x00602914 uses unqualified, so
+	// only the unit that defines it (unsorted/tMetaClientPlayerListPanel__tAddItem.cpp) sees it.
+	class tAddItem;
+#endif
 	virtual ~tMetaClientPlayerListPanel();
+	virtual void	fn_slot15( void );				// STARFLEETOP 0x00602bc7
 	virtual void	fn_slot18( void );				// STARFLEETOP 0x00602914
 	// HYPOTHESIS: adds the characters listed to the panel. The symbol table gives the address as
 	// tAddItem's destructor, but 0x00602914 calls it on the panel with the list.
-	void fn_00603a5f( tAddItem* characters );
+	void fn_00603a5f( ::tAddItem* characters );
+	void fn_00602f16( tClientCharacter* character );
 #endif
 	bool fn_006025f4();
 	void fn_00602670();
@@ -60,7 +67,7 @@ protected:
 	// destroys.
 	tSingleAccessWrapper< std::vector< fn_00604423_elem > >	field_160;
 	tSingleAccessWrapper< fn_005717f7_vector >	field_178;
-	tSingleAccessWrapper< tAddItem >	field_190;
+	tSingleAccessWrapper< ::tAddItem >	field_190;
 #else
 	int8u field_00[0xac];
 	tSmartPtr<nSwitch::tAddress> field_ac;

@@ -107,9 +107,21 @@ inline tOptex::~tOptex() throw()
 }
 
 // The folded Lock (0x0042c709) and operator* (0x00604259), claimed in fn_0042C000.cpp and
-// tMetaClientPlayerListPanel__tRemoveItem.cpp.
+// tMetaClientPlayerListPanel__tRemoveItem.cpp, which also claims the two destructors.
+// MATCH-ONLY: the two instances are declared here with those members and no bodies. With the SDK's
+// template VC6 expands the destructors in 0x00602bc7, even where a member specialization is declared.
+template<> class tAccessPointer< int, int >
+{
+public:
+	~tAccessPointer();
+	int& operator*();
+};
+template<> class tAccessPointer< const int, int >
+{
+public:
+	~tAccessPointer();
+};
 template<> tSingleAccessWrapper< std::vector< int > >::iPtr tSingleAccessWrapper< std::vector< int > >::Lock();
-template<> int& tAccessPointer< int, int >::operator*();
 
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
 // unsorted/fn_0042C000.cpp does.
@@ -341,4 +353,109 @@ void tMetaClientPlayerListPanel::fn_00602b51( long message, long sender, long it
 	{
 		fn_00602e18( (fn_00602e18_message*)field_13c->vfunction60( item ) );
 	}
+}
+
+#include "unsorted/fn_00554004_vector.h"
+#include "unsorted/fn_005cf073_owner.h"
+#include "unsorted/fn_005e89fd_layout.h"
+#include "unsorted/fn_005f745f_object.h"
+#include "unsorted/fn_00604423_elem.h"
+#include "unsorted/tClientCharacter.h"
+
+fn_005f745f_object* fn_005f72ab();
+
+// HYPOTHESIS: the library vector's erase( first, last ) for the elements of the list at +0x160.
+class fn_00603e41_vector
+{
+public:
+	fn_00604423_elem* fn_00603e41( fn_00604423_elem* first, fn_00604423_elem* last );
+	fn_00604423_elem* begin() { return field_04; }
+	fn_00604423_elem* end() { return field_08; }
+	void clear() { fn_00603e41( begin(), end() ); }
+
+	int32u	field_00;
+	fn_00604423_elem*	field_04;
+	fn_00604423_elem*	field_08;
+};
+
+// MATCH-ONLY: the SDK's access pointer, tnPointer naming the instance whose destructor the original
+// calls. Lock returns the pointer through a hidden argument, which the constructor passes itself.
+// The original expands operator* but calls its guard's constructor (0x0042a0e4) and destructor
+// (0x00429a18), which the compiler does past its eight levels of inline expansion, hence the
+// forwarding calls (as in unsorted/fn_00635360.cpp); it expands a function that holds a guard only
+// when it is __forceinline (as in unsorted/tServCharacter.cpp).
+template< typename tnPointer, typename tnList >
+class fn_00602bc7_pointer
+{
+public:
+	typedef tSingleAccessWrapper< std::vector< int > > tWrapper;
+	typedef tWrapper::iPtr (tWrapper::*tLock)();
+	typedef void (tWrapper::*tLockInto)( void* result );
+
+	__forceinline fn_00602bc7_pointer( tWrapper& wrapper )	{ ( wrapper.*(tLockInto)(tLock)&tWrapper::Lock )( this ); }
+	__forceinline ~fn_00602bc7_pointer()	{ ( (tnPointer*)this )->~tnPointer(); }
+
+	__forceinline tnList& operator*()	{ return *fn_access2(); }
+	__forceinline void Done()	{ ( (tAccessPointer_0060422e*)this )->Done(); }
+
+protected:
+	__forceinline tnList* fn_access2()	{ return fn_access3(); }
+	__forceinline tnList* fn_access3()	{ return fn_access4(); }
+	__forceinline tnList* fn_access4()	{ return fn_access5(); }
+	__forceinline tnList* fn_access5()	{ return fn_access6(); }
+	__forceinline tnList* fn_access6()	{ return fn_access7(); }
+	__forceinline tnList* fn_access7()	{ return fn_access8(); }
+	__forceinline tnList* fn_access8()
+	{
+		tOptex::tGuard guard( (tOptex*)fAccess );
+		return fPointer;
+	}
+
+	int32u	fAccess[ sizeof( tOptex ) / sizeof( int32u ) ];
+	tnList*	fPointer;
+	const void*	fPointerGuard;
+};
+
+// MATCH-ONLY: the casts name the callees by the symbols they are claimed with.
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the guard's
+// destructor (0x00429a18), which a fuzzy library match in its evidence gives to another class.
+// FUNCTION: STARFLEETOP 0x00602bc7
+void tMetaClientPlayerListPanel::fn_slot15( void )
+{
+	typedef tSingleAccessWrapper< std::vector< int > > tWrapper;
+
+	while( !fn_005f72ab()->FUN_005f76d5() )
+	{
+		fn_005f74a6_entry entry = fn_005f72ab()->FUN_005f74a6();
+		reinterpret_cast<fn_006032e7_object*>( this )->fn_00603c9a( (int)( (fn_005cf073_owner&)entry ).fn_005cf073(),
+			( (tHexPoint&)entry ).fn_005e8f21(), ( (fn_005e89fd_layout&)entry ).fn_005e8f25() );
+	}
+
+	fn_00602bc7_pointer< tAccessPointer< int, int >, fn_00603e41_vector > items( reinterpret_cast<tWrapper&>( field_160 ) );
+	for( fn_00604423_elem* item = (*items).begin(); item != (*items).end(); ++item )
+	{
+		if( item->field_f8 )
+			reinterpret_cast<fn_006032e7_object*>( this )->fn_00603575( (int*)item );
+		else
+			reinterpret_cast<fn_006032e7_object*>( this )->fn_00603713( (fn_0042a480_object*)item );
+	}
+	(*items).clear();
+	items.Done();
+
+	fn_00602bc7_pointer< tAccessPointer_0060422e, std::vector< int* > > records( reinterpret_cast<tWrapper&>( field_178 ) );
+	for( std::vector< int* >::iterator record = (*records).begin(); record != (*records).end(); ++record )
+	{
+		if( *record )
+			reinterpret_cast<fn_006032e7_object*>( this )->fn_0060378d( *record );
+	}
+	reinterpret_cast<fn_00603351_object*>( this )->fn_00603351( (fn_00603351_vector*)&*records );
+	records.Done();
+
+	fn_00602bc7_pointer< tAccessPointer< const int, int >, fn_00554004_vector > characters( reinterpret_cast<tWrapper&>( field_190 ) );
+	for( tClientCharacter* character = (*characters).begin(); character != (*characters).end(); ++character )
+	{
+		fn_00602f16( character );
+	}
+	(*characters).clear();
+	characters.Done();
 }
