@@ -14,6 +14,12 @@ class tNavigatorBox : public tControl, public tVisNotifiee
 public:
 	virtual ~tNavigatorBox();
 	tNavigatorBox *scalar_deleting_destructor( unsigned char flags );
+	virtual void vfunction1( long param_1 );	// 0x00688f30, tNotifiee's slot 0
+	// HYPOTHESIS: a member of tNavigatorBox; 0x00688f30 calls it on the whole object.
+	void fn_006890e0();
+
+	// HYPOTHESIS: set, the notifications are ignored.
+	unsigned char field_114;
 };
 
 #endif	// tNavigatorBox_h

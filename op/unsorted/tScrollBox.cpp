@@ -152,6 +152,23 @@ bool tScrollBox::fn_00688bf0( const tString &name, int value )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x00688c80
+bool tScrollBox::fn_00688c80( const tString &name, int *value )
+{
+	if ( name == "scrollx" )
+	{
+		*value = -field_10C.m18;
+		return true;
+	}
+	if ( name == "scrolly" )
+	{
+		*value = -field_10C.m1a;
+		return true;
+	}
+	*value = 0;
+	return false;
+}
+
 // Adds the notifiee to the part of the box that the name stands for.
 // FUNCTION: STARFLEETOP 0x00688cf0
 void tScrollBox::fn_00671820( tNotifiee *notifiee, tString &name )

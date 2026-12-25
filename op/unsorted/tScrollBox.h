@@ -31,6 +31,9 @@ public:
 	// for any other; it sits where the vftable's slot 26 does, which tObjBase declares without
 	// arguments.
 	bool fn_00688bf0( const tString &name, int value );
+	// HYPOTHESIS: the read counterpart of 0x00688bf0: gives minus the offset for the names "scrollx"
+	// and "scrolly", zero and false for any other.
+	bool fn_00688c80( const tString &name, int *value );
 	virtual void fn_00671820( tNotifiee *notifiee, tString &name );	// 0x00688cf0, tConnector's slot 1
 	// HYPOTHESIS: members of tScrollBox. tScrollRange calls 0x006884a0 when its value changes;
 	// 0x006884c0 returns the position the children are offset by; 0x006883e0 takes a new position.
