@@ -55,6 +55,10 @@ namespace nAsyncScoreProcedures { class tMissionComplete : public nSwitch::tAsyn
 		// HYPOTHESIS: the return types of the two it calls.
 		void fn_0059ecdd();
 		void fn_0059ed42();
+		// HYPOTHESIS: the return type; 0x0059d5a8 passes the characters of field_460.
+		void fn_0059e8bf( std::vector< tServCharacter >& characters );
+		// HYPOTHESIS: the return type; 0x0059d857 sends the value as the battle request's field_2c.
+		int32 fn_0059dac4();
 		// HYPOTHESIS: a member by its use of this; the parameter's meaning is not known.
 		int fn_0059e793( unsigned int value );
 

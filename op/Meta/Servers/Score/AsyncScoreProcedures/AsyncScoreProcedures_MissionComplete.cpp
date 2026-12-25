@@ -11,6 +11,8 @@
 #include "Switch/Switch.h"
 #include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 #include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"
 #include "unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h"
 #include "unsorted/nStoredProcedureArguments__tStoreBattleResultRequest.h"
@@ -20,6 +22,8 @@
 #include "unsorted/fn_005a2b4a_owner.h"
 #include "unsorted/fn_005A4173_Owner.h"
 #include "unsorted/fn_005d2b0b_Object.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/tSpecEntry.h"
 
 namespace std {
 // MATCH-ONLY: the definition is the one in unsorted/fn_0057A000.cpp (0x0057aa2e); declared here so
@@ -68,7 +72,7 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cb25( const nDataStore::tBu
 	{
 #line 100
 		nException::tValidationFailed failed( "! ( ( ! missionComplete.fWasHost ) && ( missionComplete.fMissionCompleteResults.fTeamMissionCompleteResults.size() > 1 ) )", __FILE__, __LINE__ );
-#line 72
+#line 76
 		failed.ReportException();
 	}
 	if( !missionComplete.m_2c && missionComplete.m_30.m_20.size() > 1 )
@@ -107,6 +111,87 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cb25( const nDataStore::tBu
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress().Get(), 9, &request );
 }
 
+// The callback for the characters written back: drops those that pass the test 0x0054340c and are
+// not field_88, hands the rest on and, when field_a8 is set, asks for the political tension matrix.
+// MATCH-ONLY: the check is validate() written out, because its text names the member
+// (fUpdateCharactersResponse), which the shared header still calls field_460.
+// MATCH-ONLY: the exe folds the getter of the response's characters (+0x20) with
+// tSpecEntry::fn_0055d2b3 (0x0055d2b3), and the vector's erase is claimed on fn_0054340c_owner, the
+// same element under another name; the casts call them under those names.
+// FUNCTION: STARFLEETOP 0x0059d5a8
+void nAsyncScoreProcedures::tMissionComplete::fn_0059d5a8( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	input >> field_460;
+	if( field_460.GetResult() != nSwitch::tResponse::kSuccess )
+	{
+#line 370
+		nException::tValidationFailed failed( "fUpdateCharactersResponse.GetResult() == nSwitch::tResponse::kSuccess", __FILE__, __LINE__ );
+#line 131
+		failed.ReportException();
+	}
+	if( field_460.GetResult() != nSwitch::tResponse::kSuccess )
+	{
+		vfunction3();
+		return;
+	}
+
+	std::vector< tServCharacter >::iterator i = ( (std::vector< tServCharacter >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() ).begin();
+	while( i != ( (std::vector< tServCharacter >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() ).end() )
+	{
+		if( i->fn_0054340c() && i->GetID() != field_88 )
+			i = (tServCharacter*)( (std::vector< fn_0054340c_owner >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() ).erase( (fn_0054340c_owner*)i );
+		else
+			++i;
+	}
+	fn_0059e8bf( (std::vector< tServCharacter >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() );
+
+	if( field_a8 )
+	{
+		fn_00719050();
+		nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 5 ) );
+		field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x13, &request );
+	}
+	else
+	{
+		vfunction3();
+		fn_0059ec64();
+	}
+}
+
+// The callback for the political tension matrix: hands it to field_cc and asks for the map hex the
+// mission was on.
+// MATCH-ONLY: the exe folds the getter of the response's matrix (+0x10) with
+// tMetaClientMapQueue::fn_0058c2e1 (0x0058c2e1); the cast calls it under that name.
+// FUNCTION: STARFLEETOP 0x0059d737
+void nAsyncScoreProcedures::tMissionComplete::fn_0059d737( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse response;
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	field_cc.fn_0054e4dc( (unsigned long)&( (tMetaClientMapQueue&)response ).fn_0058c2e1() );
+	fn_00719050();
+	nStoredProcedureArguments::tMetaMapHexRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ), field_58.m_0c );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0xa, &request );
+}
+
+// The callback for the map hex: keeps it, also in the battle's record when field_a8 is set, and
+// sends the map the request to process the battle.
+// FUNCTION: STARFLEETOP 0x0059d857
+void nAsyncScoreProcedures::tMissionComplete::fn_0059d857( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse response;
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	field_130 = response.m_10;
+	if( field_a8 )
+		field_228.fn_0054819c( field_130 );
+	int32 value = fn_0059dac4();
+	fn_00719050();
+	nStoredProcedureArguments::tProcessBattleRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 7 ), field_58.m_0c, value, field_204, field_208, false );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x17, &request );
+}
+
 // FUNCTION: STARFLEETOP 0x0059d9a9
 void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBuffer* pBuffer )
 {
@@ -115,7 +200,7 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 	input >> response;
 #line 468
 	validate( response.GetResult() == nSwitch::tResponse::kSuccess );
-#line 119
+#line 204
 	vfunction3();
 	fn_0059ec64();
 	if( field_a8 )
