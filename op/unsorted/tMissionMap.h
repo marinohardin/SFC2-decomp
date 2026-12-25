@@ -59,6 +59,7 @@ public:
 	void fn_0060ed78(int param_1, tMapPoint aSquare);
 	void fn_0060edf2(int param_1, tMapPoint aSquare);
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
+	void fn_0060f17f(int param_1, tMapPoint aSquare);
 
 protected:
 	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.

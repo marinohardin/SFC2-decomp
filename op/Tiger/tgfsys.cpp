@@ -2160,7 +2160,7 @@ void *OpenForWriteChar( tString &path )
 }
 
 // FUNCTION: STARFLEETOP 0x00633ec0
-int32u twPath::mFree( void )
+inline int32u twPath::mFree( void )
 {
 	if ( f_a4 != INVALID_HANDLE_VALUE )
 	{

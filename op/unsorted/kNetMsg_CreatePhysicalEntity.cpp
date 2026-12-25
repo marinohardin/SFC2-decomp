@@ -8,6 +8,7 @@
 #include "unsorted/kNetMsg_CreatePhysicalEntity.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tMapInfo.h"
 #include "unsorted/tMissionMap.h"
 #include "unsorted/tNetControl.h"
 
@@ -179,5 +180,21 @@ void __stdcall fn_0060eee6(int param_1)
 	msg.field_0x4 = ((tEntityMgr &) gObject_008e1060).mGetNextHostID();
 	msg.field_0x8 = 19;
 	msg.field_0xc = position;
+	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060f17f
+void tMissionMap::fn_0060f17f(int param_1, tMapPoint aSquare)
+{
+	fInfo->field_06++;
+	tPoint3 location = fn_0060f2d9(aSquare);
+	tPoint3 point;
+	point.x = location.x;
+	point.z = location.z;
+	kNetMsg_CreatePhysicalEntity msg;
+	point.y = location.y;
+	msg.field_0x4 = g_008e1060.mGetNextHostID();
+	msg.field_0x8 = 7;
+	msg.field_0xc = point;
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
 }
