@@ -8,19 +8,9 @@
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBtn.h"
 #include "unsorted/tPushToggle.h"	// fn_004cc845_Member
-
-class tAsset;
-
 #include "unsorted/fn_0068a440_Object.h"
 
-
-
-
-
-
-
-
-
+class tAsset;
 
 // The constructor (0x004c933b) runs tValueBtn's (0x004c178f), builds +0x17c (0x0068a440), the
 // tString at +0x1b8 (0x006230d0) and the member at +0x1e4 (0x005298a6), clears +0x1e0 and stores

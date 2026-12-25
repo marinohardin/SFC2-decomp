@@ -3,12 +3,47 @@
 #ifndef tDrawHTML_h
 #define tDrawHTML_h 1
 
-// HYPOTHESIS: only what the deleting destructor needs is declared; the layout is not recovered.
+#include <vector>
+#include "Tiger/tstring.h"
+#include "unsorted/tVisObject.h"	// tRect, tPoint
+#include "unsorted/tTextLine.h"	// fn_0068bb30_Flags, fn_0068bb30_State
+#include "unsorted/tHtmlParser.h"	// fn_00690a60_Value
+
+// HYPOTHESIS: an element of the vector at +0x1c, 0x54 bytes: two strings and four bytes that the
+// destructor does not touch.
+struct fn_0068ef40_Element
+{
+	tString	field_00;
+	tString	field_28;
+	int	field_50;
+};
+
+// HYPOTHESIS: the layout is what the constructor (0x0068d680) sets and the destructor (0x0068ef40)
+// destroys. The class is by its use the parsed page that unsorted/tHtmlParser.h declares as
+// fn_0068d830_Item.
 class tDrawHTML
 {
 public:
+	tDrawHTML();	// 0x0068d680
 	virtual ~tDrawHTML();
 	tDrawHTML *fn_0068ef20( unsigned char flags );
+	void fn_0068d800();	// HYPOTHESIS: empties the page; the destructor calls it first
+
+	std::vector<tHTMLLine*>	field_04;
+	tRect	field_14;	// HYPOTHESIS: the page's area, 250 by 100 at first
+	std::vector<fn_0068ef40_Element>	field_1c;
+	short	field_2c;	// HYPOTHESIS: the open link, which each new segment takes
+	tString	field_30;
+	tString	field_58;
+	int	field_80;	// HYPOTHESIS: the constructor leaves it alone
+	fn_0068bb30_Flags	field_84;
+	fn_0068bb30_State	field_8c;	// HYPOTHESIS: the current font and colours
+	tPoint	field_98;
+	fn_00690a60_Value	field_9c;	// HYPOTHESIS: a colour, as field_a4; the HTML parser copies both
+	unsigned int	field_a0;	// HYPOTHESIS: the constructor leaves it alone
+	fn_00690a60_Value	field_a4;
+	int	field_a8;
+	std::vector<tString>	field_ac;
 };
 
 #endif	// tDrawHTML_h

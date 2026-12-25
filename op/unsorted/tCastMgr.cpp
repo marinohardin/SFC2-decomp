@@ -2,7 +2,7 @@
 // Functions: 0x00675db0 to 0x00677010, 12 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#define c_00684c00_destructor 1	// MATCH-ONLY: the factory's unwind states call one
 #include "Tiger/tFile.h"
 #include "unsorted/tListBox_Base.h"	// HYPOTHESIS: g_00c69100 is declared there for now
 #include "unsorted/c_00692f60_Error.h"

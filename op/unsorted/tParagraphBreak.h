@@ -10,8 +10,8 @@
 class tParagraphBreak : public tHTMLLine
 {
 public:
-	virtual void vfunction5( int a, tPoint *point, int c, int d );	// 0x0068dd10: adds +0x6 to the point's y
-	virtual void vfunction10( std::vector<tHTMLLine*> *lines, int b );	// 0x0068dd20: appends this
+	virtual void vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole );	// 0x0068dd10: adds +0x6 to the point's y
+	virtual void vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width );	// 0x0068dd20: appends this
 
 protected:
 	short field_04;	// HYPOTHESIS: nothing rebuilt reads it

@@ -6,6 +6,8 @@
 #define tAsset_h 1
 
 #include "unsorted/tNetControl.h"	// tString
+#include "unsorted/fn_0068a440_Object.h"
+#include "unsorted/c_00684c00.h"
 #include <vector>
 
 class tStream;
@@ -204,27 +206,6 @@ public:
 	unsigned char field_00[ 0x50 ];
 };
 
-// HYPOTHESIS: a 0x30-byte member of tTextButtonAsset; constructor 0x00684c00.
-class c_00684c00
-{
-public:
-	c_00684c00();
-#ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
-	~c_00684c00();
-#endif
-	// HYPOTHESIS: the stream reader and writer, by their callers 0x00679f20 and 0x00679e10.
-	tStream& fn_00684c30( tStream& s );
-	tStream& fn_00684c90( tStream& s );
-#ifdef c_00684c00_draw	// seen by tTextButton's unit alone
-	// HYPOTHESIS: both as tTextButton calls them: one takes the object at 0x00c69308 when the
-	// asset is loaded (0x00686b50), the other draws the button inside the area (0x006867f0).
-	void fn_00684cf0( const c_00684c00& x );
-	void fn_00684d30( class tObjBase *object, const struct tRect *area );
-#endif
-
-	unsigned char field_00[ 0x30 ];
-};
-
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset
 // (type descriptor 0x00853b50).
 class tControlAsset : public tAsset
@@ -315,17 +296,37 @@ class tTextEditAsset : public tControlAsset
 public:
 	tTextEditAsset();
 	virtual ~tTextEditAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 	void *scalar_deleting_destructor( unsigned char flags );
 
-	// HYPOTHESIS: field names and types unknown.
-	unsigned char field_B0[ 0x14c - 0xb0 ];
+	// HYPOTHESIS: field names and types unknown; the constructor (0x006980b0) shows the members.
+	short field_B0;
+	short field_B2;
+	tString field_B4;
+	fn_0068a440_Object field_DC;
+	c_00684c00 field_118;
+	short field_148;	// HYPOTHESIS: the constructor (0x006980b0) clears it
+	unsigned char field_14A[ 0x14c - 0x14a ];
+};
+
+// HYPOTHESIS: the 0x30-byte element of tTableAsset's vector. Its destructor, expanded in 0x00689740,
+// shows the string at +4; the other two members are unknown.
+class c_00689740_Entry
+{
+public:
+	int field_00;
+	tString field_04;
+	int field_2C;
 };
 
 class tTableAsset : public tAsset
 {
 public:
 	tTableAsset();
-	virtual ~tTableAsset();
+	// The destructor (0x00689740) is implicit: it stores no vtable of its own.
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tTableAsset *scalar_deleting_destructor( unsigned char flags );
 
@@ -337,9 +338,7 @@ public:
 	short field_64;
 	short field_66;
 	int field_68;
-	// HYPOTHESIS: the element type is unknown; the constructor shows a vector's allocator byte
-	// and three null pointers.
-	std::vector<int> field_6C;
+	std::vector<c_00689740_Entry> field_6C;
 };
 
 #endif	// tAsset_h

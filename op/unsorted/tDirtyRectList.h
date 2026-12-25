@@ -5,12 +5,11 @@
 
 #include "unsorted/tVisObject.h"
 
-// The deleting destructor 0x006940c0 expands the destructor, which does what the constructor does.
+// 0x006940a0 is the destructor (it returns no this); the deleting one (0x006940c0) expands it.
 // HYPOTHESIS: the members' types: four shorts and a dword, all cleared.
 class tDirtyRectList
 {
 public:
-	tDirtyRectList();	// 0x006940a0
 	virtual ~tDirtyRectList();
 
 protected:

@@ -17,6 +17,8 @@ class tAsset;
 #ifndef	tbasic_tRect_h
 #define	tbasic_tRect_h	1
 
+struct tPoint;
+
 struct tRect
 {
 	short	left;
@@ -39,6 +41,9 @@ struct tRect
 	inline tRect( const tRect &T ) { left = T.left; top = T.top; right = T.right; bottom = T.bottom; }
 	// 0x006985f0: takes the rectangle given into this one.
 	void fn_006985f0( const tRect *r );
+	// HYPOTHESIS: 0x0068b7d0: gives a point of the rectangle, taken as its top left corner;
+	// tBrowser's drawing (0x0068b320) hands it to the page.
+	tPoint fn_0068b7d0() const;
 	inline void mSet( int sx, int sy, int ex, int ey )
 	{
 		left	= (short)sx;

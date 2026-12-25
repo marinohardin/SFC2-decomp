@@ -4,8 +4,8 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define tButtonAsset_strings 1	// the button asset's members, not bytes
-#define c_00684c00_draw 1	// tAsset.h declares the two members called here
-#define fn_0068a440_Object_draw 1	// and fn_0068a440_Object.h the one called here
+#define fn_0068a440_Object_draw 1	// fn_0068a440_Object.h declares the member called here
+
 #include "unsorted/fn_0068a440_Object.h"
 #include "unsorted/tButtonAsset.h"
 #include "unsorted/tTextButton.h"

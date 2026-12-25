@@ -13,6 +13,7 @@ class tNavigatorBox : public tControl, public tVisNotifiee
 {
 public:
 	virtual ~tNavigatorBox();
+	virtual void vfunction37( tAsset *asset );	// 0x00689260
 	tNavigatorBox *scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction1( long param_1 );	// 0x00688f30, tNotifiee's slot 0
 	// HYPOTHESIS: a member of tNavigatorBox; 0x00688f30 calls it on the whole object.

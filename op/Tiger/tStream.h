@@ -22,6 +22,8 @@ public:
 	tStream&	operator<<( char c );
 	tStream&	operator<<( const tString& s );
 	tStream&	operator>>( const tString& s );
+	// HYPOTHESIS: reads a short, by its use in tTableAsset::vfunction6 (0x00689950).
+	tStream&	fn_00689f00( short& v );
 };
 
 // HYPOTHESIS: the long, short and char writers were inline overloads; the exe has no copy of

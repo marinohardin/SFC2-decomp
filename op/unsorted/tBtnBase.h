@@ -17,9 +17,7 @@ public:
 
 	// HYPOTHESIS: the types and the split of +0x6c, whose low six bits the constructor clears:
 	// 0x00698bf0 tests the low four together and sets the other two one at a time.
-	int field_60;
-	int field_64;
-	int field_68;
+	int field_60[3];	// HYPOTHESIS: one array; the constructor zeroes the three words as one block
 	unsigned int field_6c_0 : 4;
 	unsigned int field_6c_4 : 1;
 	unsigned int field_6c_5 : 1;

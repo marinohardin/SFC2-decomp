@@ -6,6 +6,13 @@
 #include <new>
 #include "unsorted/tHtmlParser.h"
 
+// FUNCTION: STARFLEETOP 0x0068f9c0
+tHtmlParser::tHtmlParser() : f_80( 0x1010a ), f_88( 0 )
+{
+	fn_0068fbf0();
+	f_d8 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0068faf0
 void* tHtmlParserBase::scalar_deleting_destructor(unsigned char flags)
 {

@@ -71,6 +71,7 @@ public:
 	// HYPOTHESIS: set once a valid path is held.
 	unsigned char	fOpened;
 	static tPath gGetPath( tString path, tDir dir );
+	static class tFileSession &mGetFileSession( void );	// 0x00757240
 	static void mInit( void );
 protected:
 	static unsigned char fInitialized;
