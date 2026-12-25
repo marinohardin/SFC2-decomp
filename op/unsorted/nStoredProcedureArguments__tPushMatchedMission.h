@@ -41,6 +41,7 @@ class nStoredProcedureArguments::tPushMatchedMission::tResponse : public nDataSt
 	{
 	public:
 		tResponse();
+		tResponse( tSmartPtr<tObject_005d3679> address, int32 a2, int32 a3, bool a4, nDatabase::tID id );
 		// The destructor is the compiler's own; the original's deleting destructor is
 		// written out in the response's unit.
 		tResponse* scalar_deleting_destructor( unsigned char flags );
