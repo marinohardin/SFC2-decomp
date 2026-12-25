@@ -31,6 +31,8 @@ public:
 	// HYPOTHESIS: takes a team's index, 1 to 5; 0x00482d9a calls 0x004831f7 for team 0.
 	void fn_00483190( int team );
 	void fn_004831f7();
+	// HYPOTHESIS: a member, as 0x004824f6 calls it on this object; its result is tested for zero.
+	int fn_00483290();
 
 	tValueI<tString> field_28[3];
 	tValueI<tString> field_e8[3];

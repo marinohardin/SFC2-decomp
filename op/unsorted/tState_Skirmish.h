@@ -100,6 +100,8 @@ public:
 	void fn_00481f7b( int index, int param_2 );
 	void fn_00482435();
 	void fn_0048249b( int team );
+	bool fn_004824f6();
+	void fn_00482671();	// HYPOTHESIS: a member, as 0x004824f6 calls it on this object.
 	void fn_00482688();
 	void fn_004826c4();
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.

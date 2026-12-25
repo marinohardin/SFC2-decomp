@@ -20,17 +20,21 @@ extern long g_0084aba4[5];
 #include "unsorted/C_0060e11e.h"
 #include "unsorted/fn_0052a2ae_owner.h"
 #include "unsorted/fn_004832a6_owner.h"
+#include "unsorted/tShip.h"
+#include "unsorted/tShipSystemMask.h"
+#include "unsorted/c_00447bbb.h"
+#include "unsorted/c_00546027.h"
 
 C_0060e11e *fn_0060e11e();
 bool fn_004d31ed( const char* name, int arg, void* p, int width, int height );
 long fn_004d338b( long arg1 );
 extern long g_0084abb8[5];
 extern char g_0084a8a0[];
-
-
-
-
-
+bool fn_004d31b2( long arg1, long arg2 );
+void fn_004d32c4( const char* name );
+void fn_004d3340( const char* name );
+// The name of a state ("SelectGame").
+extern const char *g_0084abcc;
 
 // HYPOTHESIS: __stdcall (it does not read ecx); the owner is unknown.
 // FUNCTION: STARFLEETOP 0x00482133
@@ -103,6 +107,27 @@ void tState_Skirmish::fn_0048232a()
 	fn_0048224d();
 }
 
+// HYPOTHESIS: opens the custom skirmish screen, as 0x0048224d opens the advanced one.
+// FUNCTION: STARFLEETOP 0x00482351
+void tState_Skirmish::fn_00482351()
+{
+	field_0x1120 = 0;
+	( (fn_004832a6_owner *)field_0x1154 )->fn_004832a6( 1 );
+	field_0x1118 = "CustomSkmsh";
+	field_0x111c = (long)"SkirmTeam";
+	fn_004d31ed( field_0x1118, 1, g_0084a8a0, 640, 480 );
+	fn_00481c8e( field_0x1288, field_0x128c );
+	fn_0048249b( field_0x11ac );
+	fn_0047ffe0();
+	fn_004d33a8( 0x10027, field_0x1294 );
+	( (tSkirmConnector *)field_0x1154 )->fn_004831f7();
+	fn_004d33a8( 0x1006b, gObject_0092deb4->vfunction27() );
+	fn_004d33a8( 0x10023, gObject_0090b730.fn_0060ca9e() );
+	fn_004821a4();
+	fn_00482435();
+	fn_004d33a8( 0x10038, gObject_0092deb4->vfunction39() );
+}
+
 // FUNCTION: STARFLEETOP 0x00482435
 void tState_Skirmish::fn_00482435()
 {
@@ -125,6 +150,44 @@ void tState_Skirmish::fn_0048249b( int team )
 	fn_004d3564( field_0x1118, (const char *)field_0x111c, field_0x11ac );
 	for ( int i = 0; i < 5; i++ )
 		fn_004d33a8( g_0084aba4[i], field_0x11b0[i] );
+}
+
+// HYPOTHESIS: closes the open screen and goes back to the one under it on the stack of names;
+// false when that is the game selection, which is not a screen of this state.
+// FUNCTION: STARFLEETOP 0x004824f6
+bool tState_Skirmish::fn_004824f6()
+{
+	fn_004d32c4( field_0x1118 );
+	field_0x1118 = *( (c_0045dece *)&field_0x1124 )->mBegin();
+	( (c_0045dece *)&field_0x1124 )->fn_0045df4b();
+	if ( field_0x1118 == g_0084abcc )
+	{
+		( (fn_004832a6_owner *)field_0x1154 )->fn_004832a6( 0 );
+		fn_004d31b2( (long)"MapIcons", 0 );
+		fn_004d3340( "MapIcons" );
+		return false;
+	}
+	if ( field_0x1118 == "CustomSkmsh" )
+		fn_00482351();
+	else if ( field_0x1118 == "CustomSkirmishADV" )
+		fn_0048224d();
+	else if ( field_0x1118 == "shipHull" )
+		fn_004819a4();
+	else if ( field_0x1118 == vfunction13() )
+	{
+		( (fn_004832a6_owner *)field_0x1154 )->fn_004832a6( 0 );
+		fn_004d31b2( (long)"MapIcons", 0 );
+		fn_004d3340( "MapIcons" );
+		if ( ( (tSkirmConnector *)field_0x1154 )->fn_00483290() == 0 )
+			( (tSkirmConnector *)field_0x1154 )->fn_00482f07( 0, 0, true );
+		fn_00482671();
+		fn_004826c4();
+		fn_004d31ed( field_0x1118, 1, g_0084a8a0, 640, 480 );
+		fn_00481c8e( field_0x1288, field_0x128c );
+		fn_004d33a8( 0x10023, gObject_0090b730.fn_0060ca9e() );
+		fn_004d33a8( 0x10038, gObject_0092deb4->vfunction39() );
+	}
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x00482688
@@ -239,6 +302,31 @@ void fn_0048270f_object::fn_004827dc( unsigned char param_1 )
 	}
 }
 
+// HYPOTHESIS: finds the stored ship an entity stands for; __stdcall, as its caller sets no ecx
+// for it. The owner is unknown.
+c_00546027 * __stdcall fn_00482963( tObject_0042496f *entity );
+
+// HYPOTHESIS: gives an entity the damage, the stores and the officers of its stored ship, with the
+// damage state's entry 14 at least 1. __stdcall (it does not read ecx); the owner is unknown.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x004828ad
+void __stdcall fn_004828ad( tObject_0042496f *entity )
+{
+	if ( entity )
+	{
+		c_00546027 *ship = fn_00482963( entity );
+		if ( ship )
+		{
+			tDamageState damage( *(tDamageState *)ship->fn_005462de() );
+			if ( damage.field_0x25[14] == 0 )
+				damage.field_0x25[14] = 1;
+			tShipSystemMask mask;
+			mask.fn_00447aa7( entity );
+			( (c_00447bbb *)&mask )->fn_00447bbb( 0, (c_00447bbb_arg *)&ship->fn_005462e5(), ship->fn_005462ec() );
+			mask.fn_00447b7a( entity );
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00482a18
 // FUNCTION: STARFLEETOP 0x00482a0e
