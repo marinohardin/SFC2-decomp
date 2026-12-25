@@ -5,16 +5,16 @@
 
 #include "Common/Database/DatabaseID.h"
 
-// HYPOTHESIS: the owner of this by-value getter is not known (the symbol table takes the name of
-// the tID it builds); the body copies a tID held at 0xc. The names are placeholders.
-class fn_005419ed_owner
-{
-public:
-	nDatabase::tID fn_005419ed() const;
+#include "unsorted/fn_005419ed_owner.h"
+// The class is in the header above; the blank lines keep the line numbers.
 
-	char m_00[0xc];
-	nDatabase::tID m_0c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005419ed
 nDatabase::tID fn_005419ed_owner::fn_005419ed() const
