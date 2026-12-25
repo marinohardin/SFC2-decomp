@@ -29,7 +29,7 @@ extern float g_00795bf0;
 extern double g_00c7c148;
 extern float g_00799ed0;
 extern float g_00795620;
-extern float g_0079561c;
+
 
 // The class is in unsorted/tEngineGroupSystem.h; empty lines keep the line numbers.
 #include "unsorted/tEngineGroupSystem.h"
@@ -483,12 +483,13 @@ void tShipSystemsExt::vfunction177()
     {
         float current = engines->vfunction85();
         float full = engines->vfunction86();
-        // HYPOTHESIS: the original passes the float itself; tValue's slot 1 is declared with a long.
-        m918.vfunction2( current );
-        if ( full != g_0079561c )
+        // HYPOTHESIS: slot 1 takes a float here; tValue declares a long, so this uses the float view.
+        ((fn_004c45e5_value*)&m918)->vfunction2( current );
+        if ( full != 0.0f )
         {
+            float ratio = current / full;
             tMinMaxFloat* value = &m8f4;
-            value->vfunction3( current / full );
+            value->vfunction3( ratio );
             return;
         }
     }

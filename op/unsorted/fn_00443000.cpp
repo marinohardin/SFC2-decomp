@@ -584,3 +584,102 @@ void tNetMsg_kSetPercentage::fn_0044394c( int a, float b, unsigned char c )
 		break;
 	}
 }
+
+// HYPOTHESIS: scales the health of the same groups of systems by b, rounding when c is set. `this`
+// is the tShipSystemManager whose m08 is field_0x8 here, though the table names the message class.
+// FUNCTION: STARFLEETOP 0x00443c73
+void tNetMsg_kSetPercentage::fn_00443c73( int a, float b, unsigned char c )
+{
+	int i;
+	switch( a )
+	{
+	case -1:
+		break;
+	default:
+		if( a > 0x1c && a <= 0x22 )
+		{
+			tShieldGroup *shields = (tShieldGroup *)((tShipSystemManager *)this)->m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *shield = shields->fn_00441226( a - 0x1d );
+				if( shield )
+				{
+					int level = shield->vfunction56();
+					if( c )
+						level = (int)(level * b + 0.5f);
+					else
+						level = (int)(level * b);
+					shield->vfunction55( level );
+				}
+			}
+		}
+		else
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( a ) );
+			if( system )
+			{
+				int level = system->vfunction56();
+				if( c )
+					level = (int)(level * b + 0.5f);
+				else
+					level = (int)(level * b);
+				system->vfunction55( level );
+			}
+		}
+		break;
+	case -2:
+		for( i = 0x31; i <= 0x49; i++ )
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( i ) );
+			if( system )
+			{
+				int level = system->vfunction56();
+				if( c )
+					level = (int)(level * b + 0.5f);
+				else
+					level = (int)(level * b);
+				system->vfunction55( level );
+			}
+		}
+		break;
+	case -3:
+		{
+			tShieldGroup *shields = (tShieldGroup *)((tShipSystemManager *)this)->m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *systems[6];
+				for( i = 0; i < 6; i++ )
+				{
+					systems[i] = shields->fn_00441226( i );
+					if( systems[i] )
+					{
+						int level = systems[i]->vfunction56();
+						if( c )
+							level = (int)(level * b + 0.5f);
+						else
+							level = (int)(level * b);
+						systems[i]->vfunction55( level );
+					}
+				}
+			}
+		}
+		break;
+	case -4:
+		for( i = 0x13; i <= 0x17; i++ )
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( i ) );
+			if( system )
+			{
+				int level = system->vfunction56();
+				if( c )
+					level = (int)(level * b + 0.5f);
+				else
+					level = (int)(level * b);
+				system->vfunction55( level );
+			}
+		}
+		break;
+	case -5:
+		break;
+	}
+}
