@@ -208,14 +208,13 @@ tCurrentTime& tCurrentTime::operator=( const tCurrentTime& other )
 
 #include "unsorted/fn_0045beac_object.h"
 
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the member's assignment is the library's, for the vector of tensions (0x0045c707);
+// inline, so that the assignment below calls that instance by its own name.
+inline void fn_0045c707_object::fn_0045c707( const fn_0045c707_object& other )
+{
+	typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension > tTensions;
+	*(tTensions *)this = *(const tTensions *)&other;
+}
 
 
 

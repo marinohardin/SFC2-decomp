@@ -103,4 +103,7 @@ template<> tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatr
 template<> tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& value );
 }
 
+// Defined in unsorted/fn_0045C288.cpp (0x0045c707).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::operator=( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& _X );
+
 #endif

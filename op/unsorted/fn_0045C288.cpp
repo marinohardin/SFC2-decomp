@@ -136,6 +136,46 @@ void fn_0045c2be_owner::fn_0045c2be(const fn_0053434b_object *aShip)
 	gNetControl.mQueueMsg(&msg, 0xd, player, -1, -1.0);
 }
 
+// Moves a position 25 units off, to the side or corner that bits 4 to 7 of the number give.
+// FUNCTION: STARFLEETOP 0x0045c65f
+tPoint3 fn_0045c2be_owner::fn_0045c65f(int a1, tPoint3 aPosition)
+{
+	tPoint3 offset;
+	switch (a1 & 0xf0)
+	{
+	case 0x10:
+		offset.mSet(0.0f, -25.0f, 0.0f);
+		break;
+	case 0x20:
+		offset.mSet(0.0f, 25.0f, 0.0f);
+		break;
+	case 0x70:
+		offset.mSet(25.0f, -25.0f, 0.0f);
+		break;
+	case 0x80:
+		// The original's own values: the same as for 0x40.
+		offset.mSet(-25.0f, 25.0f, 0.0f);
+		break;
+	case 0x30:
+		offset.mSet(-25.0f, -25.0f, 0.0f);
+		break;
+	case 0x40:
+		offset.mSet(-25.0f, 25.0f, 0.0f);
+		break;
+	case 0x50:
+		offset.mSet(-25.0f, 0.0f, 0.0f);
+		break;
+	case 0x60:
+		offset.mSet(25.0f, 0.0f, 0.0f);
+		break;
+	default:
+		offset.mSet(0.0f, 0.0f, 0.0f);
+		break;
+	}
+	tPoint3 position(aPosition.x + offset.x, aPosition.y + offset.y, aPosition.z + offset.z);
+	return position;
+}
+
 // HYPOTHESIS: a byte-sized flag; only the read is known.
 extern char g_0090bf20;
 
@@ -143,6 +183,52 @@ extern char g_0090bf20;
 char fn_0045c701()
 {
 	return g_0090bf20;
+}
+
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// MATCH-ONLY: declared here so that the library's _Construct stays a call (0x00427a53).
+namespace std
+{
+void _Construct( tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension *_P, const tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension& _V );
+}
+
+// MATCH-ONLY: the library's vector assignment for the tensions, written out as the instance's
+// explicit specialization so that it has source lines here.
+// FUNCTION: STARFLEETOP 0x0045c707
+template<>
+std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::operator=( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = std::copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		std::copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+// MATCH-ONLY: never called; it makes the compiler emit the assignment above out of line.
+void fn_0045c707_use( std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& a, const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& b )
+{
+	a = b;
 }
 
 #include "unsorted/fn_0045cbfa_list.h"
