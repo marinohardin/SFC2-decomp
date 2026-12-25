@@ -52,6 +52,31 @@ struct fn_00678ea0_tree
 		node* m_node;
 	};
 
+	// The library's inline constructor and _Init, with a nil node per tree.
+	fn_00678ea0_tree( const std::less< tString >& less, bool multi, const std::allocator< int >& al )
+		: m_allocator( al ), m_less( less ), m_multi( multi )
+	{
+		_Init();
+	}
+	static node*& _Left( node* p ) { return p->left; }
+	static node*& _Right( node* p ) { return p->right; }
+	static char& _Isnil( node* p ) { return p->isnil; }
+	node*& _Lmost() { return _Left( m_head ); }
+	node*& _Rmost() { return _Right( m_head ); }
+	iterator begin() { return iterator( _Lmost() ); }
+	iterator end() { return iterator( m_head ); }
+	void _Init()
+	{
+		m_nil = _Buynode( 0, 1 );
+		_Isnil( m_nil ) = 1;
+		_Left( m_nil ) = 0;
+		_Right( m_nil ) = 0;
+		m_head = _Buynode( m_nil, 0 );
+		_Lmost() = m_head;
+		_Rmost() = m_head;
+		m_size = 0;
+	}
+
 	iterator erase( iterator first, iterator last );
 	// MATCH-ONLY: the folded single erase, by the library map's name.
 	void erase( iterator where ) { ( (fn_00684120_tree*)this )->erase( (const fn_00684120_tree::iterator&)where ); }
@@ -91,7 +116,8 @@ struct fn_00678ea0_tree
 		}
 	}
 
-	char	m_pad[4];
+	std::allocator< int >	m_allocator;
+	std::less< tString >	m_less;
 	node*	m_head;
 	node*	m_nil;
 	bool	m_multi;

@@ -20,10 +20,9 @@ public:
 	// MATCH-ONLY: the destructors (tButtonAsset_dtor.h) need the two strings as members; the
 	// other units read the same bytes by offset.
 #ifdef tButtonAsset_strings
-	tString field_B0;
-	unsigned char field_D8[ 0xec - 0xd8 ];
+	fn_0068a440_Object field_B0;	// built by 0x0068a440
 	tString field_EC;
-	unsigned char field_114[ 0x118 - 0x114 ];
+	int field_114;
 #else
 	unsigned char field_B0[ 0x118 - 0xb0 ];
 #endif

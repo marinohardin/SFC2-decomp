@@ -213,11 +213,11 @@ class tControlAsset : public tAsset
 public:
 	tControlAsset();
 	virtual ~tControlAsset();
-
+	virtual void vfunction3( const c_00678500& x );	// 0x00678f50: assigns field_60
 	int field_5C;
 	c_00678500 field_60;
 };
-
+// FUNCTION: STARFLEETOP 0x00678ce0
 inline tControlAsset::tControlAsset()
 {
 	field_5C = 0;

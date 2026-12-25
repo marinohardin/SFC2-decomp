@@ -38,7 +38,16 @@ struct c_00678500_members
 			m_end = 0;
 		}
 
-		char	m_pad[4];
+		vector( const std::allocator< entry >& al = std::allocator< entry >() )
+			: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 ) {}
+		const entry* begin() const { return m_first; }
+		const entry* end() const { return m_last; }
+		unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
+		// The library allocator's form, whose unused count 0x00678f50 needs for its registers.
+		void deallocate( entry* p, unsigned int ) { operator delete( p ); }
+		vector& operator=( const vector& x );	// expanded by 0x00678f50; defined in tControlAsset.cpp
+
+		std::allocator< entry >	m_allocator;
 		entry*	m_first;
 		entry*	m_last;
 		entry*	m_end;
@@ -57,7 +66,13 @@ struct c_00678500_members
 			_Freenode( m_nil );
 			m_nil = 0;
 		}
+		tree( const std::less< tString >& less = std::less< tString >(),
+			const std::allocator< int >& al = std::allocator< int >() )
+			: fn_00678ea0_tree( less, false, al ) {}
+		tree& operator=( const tree& x );	// as vector's
 	};
+
+	c_00678500_members() { field_24 = 0; }
 
 	vector	field_00;
 	tree	field_10;
@@ -65,6 +80,12 @@ struct c_00678500_members
 	tString	field_28;
 };
 typedef char c_00678500_members_size_check[ sizeof( c_00678500_members ) == sizeof( c_00678500 ) ? 1 : -1 ];
+
+// MATCH-ONLY: inline, as the original expands it into 0x00678ce0 and 0x006793d0.
+inline c_00678500::c_00678500()
+{
+	( (c_00678500_members*)this )->c_00678500_members::c_00678500_members();
+}
 
 // MATCH-ONLY: inline, as the original expands it into the derived destructors.
 // FUNCTION: STARFLEETOP 0x006793b0

@@ -7,16 +7,16 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: a record of a string and two dwords with no name in the exe; this is its
-// assignment operator.
-struct fn_0067c580_Record
-{
-	tString	m_name;
-	long	m_28;
-	long	m_2c;
+#include "unsorted/fn_0067c580_Record.h"
 
-	fn_0067c580_Record& fn_0067c580( const fn_0067c580_Record& x );
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a class with a vftable and four dwords, not identified; this is its assignment
 // operator (the vftable pointer is not copied).
