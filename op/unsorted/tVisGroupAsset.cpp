@@ -2,19 +2,18 @@
 
 #include "unsorted/tVisGroupAsset_dtor.h"
 #include "Tiger/tStream.h"
+#include "unsorted/fn_006795f0_write.h"
 #include "unsorted/tVisObject.h"
 
 // FUNCTION: STARFLEETOP 0x0067b2b0
 tStream& tVisGroupAsset::vfunction5( tStream& s )
 {
 	tAsset::vfunction5( s );
-	unsigned long v = field_BC;
-	tStream& t = s << v;
-	int count = (int)field_5C.size();
-	t << (unsigned long)count;
+	tStream& t = fn_006795f0_write( s, field_BC );
+	t << (unsigned long)field_5C.size();
 	for ( std::vector<c_0067b2b0>::iterator it = field_5C.begin(); it != field_5C.end(); ++it )
 		it->fn_slot0( t );
-	// HEADER REQUEST: c_00678500 needs fn_0067f5d0( tStream& ) for the call field_6C.fn_0067f5d0( s ) here.
+	field_6C.fn_0067f5d0( s );
 	return s;
 }
 
