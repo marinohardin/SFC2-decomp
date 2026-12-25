@@ -398,14 +398,7 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 
 
 #include "unsorted/fn_0045cabb_map.h"
-#include "unsorted/fn_0042511e_tree.h"
-
-// MATCH-ONLY: the tree's set-up is claimed as fn_0042511e_tree's (0x0042511e); inline, so the
-// constructor below calls that body and this unit emits no _Init of its own.
-template<> inline void std::map<int, int>::_Imp::_Init()
-{
-	((fn_0042511e_tree*)this)->fn_0042511e();
-}
+#include "unsorted/fn_005fb1e5_erase.h"
 
 // The constructor of std::map<int, int> from its predicate and allocator.
 // FUNCTION: STARFLEETOP 0x0045cabb
