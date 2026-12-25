@@ -2,12 +2,57 @@
 // Functions: 0x0050975f to 0x00509e09, 14 in op/UNITS.tsv
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the global holds an object whose second virtual returns its replacement.
+#include "unsorted/t3DModel.h"
+#include "unsorted/tApp3dBase.h"	// tView3D
+
+// HYPOTHESIS: the global holds an object whose second virtual returns its replacement. It keeps
+// a model: the three slots 0x0050975f calls on field_160 take t3DModel's arguments.
 class fn_00967bc0_Object {
 public:
 	virtual void vfunction0();
 	virtual fn_00967bc0_Object* vfunction1();
+	void fn_0050975f(tView3D *view);
+
+	char pad_004[0x154];
+	tEntry_0042f918 *field_158;
+	int field_15c;
+	t3DModel *field_160;
 };
+
+extern tMatrix gMatrix_00967bc8;	// HYPOTHESIS: an identity matrix
+
+// Draws the model around the camera: the camera matrix without its translation, and no depth test.
+// FUNCTION: STARFLEETOP 0x0050975f
+void fn_00967bc0_Object::fn_0050975f(tView3D *view)
+{
+	t3DModel *model = field_160;
+	if (model != 0) {
+		unsigned char depth = (unsigned char)(view->mGetCaps() & 1);
+		if (depth)
+			view->mEnableZWriteAndTest(0);
+		const tMatrix &current = view->mGetCameraMtx();
+		tMatrix saved = current;
+		tMatrix camera = current;
+		camera.mGetMtx4x4()[0][3] = 0.0f;
+		camera.mGetMtx4x4()[1][3] = 0.0f;
+		camera.mGetMtx4x4()[2][3] = 0.0f;
+		view->mSetCameraMtx(camera);
+		view->mSetModelMtx(gMatrix_00967bc8);
+		unsigned int cull = view->mSetCullMode(1);
+		unsigned int shade = view->mSetShadeMode(3);
+		unsigned char blend = view->mEnableGlobalBlend(0);
+		model->fn_0042e155(5);
+		model->fn_0042e141(3);
+		model->vfunction3(view, field_158, 0.0f, 0);
+		view->mSetCameraMtx(saved);
+		view->mEnableGlobalBlend(blend);
+		view->mSetModelMtx(gMatrix_00967bc8);
+		view->mSetShadeMode(shade);
+		view->mSetCullMode(cull);
+		if (depth)
+			view->mEnableZWriteAndTest(1);
+	}
+}
 
 extern fn_00967bc0_Object* g_00967bc0;
 
