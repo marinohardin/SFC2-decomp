@@ -21,6 +21,16 @@ void fn_004cbdae( const char *spec, int index, const char *name, const tString &
 void fn_004ad78d();
 long fn_004d33a8( long arg1, long arg2 );
 
+// HYPOTHESIS: shows the text of a closed session and queues command 0x12 to this player.
+// FUNCTION: STARFLEETOP 0x004ad78d
+void fn_004ad78d()
+{
+	tString text;
+	fn_004cbd87( "CloseSession", 0, text );
+	g_0096908c->vfunction7( text.mCharStr(), (long)g_007a12dc );
+	gNetControl.mQueueMsg( 0, 0x12, gNetControl.fn_00431c79(), -1, 0.0 );
+}
+
 // HYPOTHESIS: a member of the tactical state, which alone here has a member at +0x4ac. It keeps
 // the value, hands it to 0x004d33a8 and reports it for the player's ship.
 // FUNCTION: STARFLEETOP 0x004ad814

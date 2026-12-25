@@ -33,6 +33,8 @@ public:
     int fn_0043c798();
     void fn_0043c79f(int value);
     void fn_0043c89e();
+    // HYPOTHESIS: a member of this class: 0x004a6cd1 calls it on what the ship systems' slot 82 returns.
+    float fn_0043c955();
 
     // HYPOTHESIS: the names and types are guesses from the functions above; tOfficerSystem
     // ends at +0xb0.
