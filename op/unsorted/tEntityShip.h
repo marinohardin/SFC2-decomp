@@ -429,9 +429,9 @@ public:
 	virtual int vfunction70();
 	// HYPOTHESIS: takes an entity (0x00415ff4 reads its ID at 0x1c and looks it up).
 	virtual int vfunction71(tEntity *aEntity);
-	// HYPOTHESIS: copies a tPoint3 (three dwords) from the entity table's record for the ID at
-	// 0x194 to the address given; 0x00417b2a pops 8 bytes, so it takes a second argument.
-	virtual tPoint3 vfunction72(int param_1);
+	// HYPOTHESIS: copies the point of the tractor clump for the ID at 0x194 to the address
+	// given; 0x00417b2a pops 8 bytes and does not use the second argument.
+	virtual void vfunction72(tPoint3 *param_1, int param_2);
 	virtual void vfunction73(int param_1, int param_2);
 	// HYPOTHESIS: a factor from the cloak system's level (0x00416db7); 1.0 without a cloak.
 	virtual float vfunction74();
