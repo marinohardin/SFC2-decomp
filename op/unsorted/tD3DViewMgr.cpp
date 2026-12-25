@@ -93,6 +93,40 @@ unsigned char tD3DViewMgr::mBeginScene()
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069e3d0
+unsigned char tD3DViewMgr::mEndScene()
+{
+	if (!field_3c28)
+		return 0;
+	if (--field_3c30 != 0)
+	{
+		field_3c30++;
+		return 0;
+	}
+	tD3DBatch *sub = &field_1f4c;
+	if (sub->field_1cb0 != 0)
+		sub->mRealFlush();
+	for (int i = 0; i < 2; i++)
+	{
+		long result = field_7f64->vtbl->EndScene(field_7f64);
+		if (result == 0)
+		{
+			if (field_0x1ee4)
+				field_0x1ee4(field_3c10.mGetBackBuffer(), field_0x1ee8);
+			return 1;
+		}
+		bool restored = true;
+		if (result == DDERR_SURFACELOST && field_3c54)
+		{
+			restored &= mRestoreTextures();
+			restored &= field_3c54->RestoreSurfaces() == 0;
+		}
+		if (!restored)
+			return 0;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0069e490
 unsigned int tD3DViewMgr::mSetPolygonMode(unsigned int mode)
 {

@@ -7,6 +7,9 @@
 #include "Tiger/tatomic.h"
 #include "unsorted/tMouseMgr_Base.h"
 
+class tGLSurface;
+struct tGLRectI;
+
 class tMouseMgr_Ex : public tMouseMgr_Base {
 public:
     // tMouseMgr_Ex::tTimer (RTTI): the mouse manager's timer response, which
@@ -26,16 +29,17 @@ protected:
     friend class tTimer;
     void mAsync();
     void mResetMembers();
+    unsigned char mCopyImage(const tGLRectI &rect, tGLSurface *dest, tGLSurface *source, unsigned int x, unsigned int y, unsigned char transparent, unsigned int color);    // 0x006a2fe0
 public:
     // HYPOTHESIS: the types of the members only mResetMembers (0x006a30e0) places.
     unsigned char m_4[8];
     unsigned char m_c;
     unsigned char m_d;
-    int m_10;
+    tGLSurface *m_10;        // the surface whose bounds are kept at +0x48 (0x006a2fe0)
     tAtomicLock m_lock;      // +0x14
     tTimer m_timer;          // +0x38
     unsigned char m_44;
-    int m_48;
+    int m_48;                // +0x48 to +0x54: a tGLRectI, the bounds of m_10 (0x006a2fe0)
     int m_4c;
     int m_50;
     int m_54;

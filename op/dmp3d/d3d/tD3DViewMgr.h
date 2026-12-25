@@ -29,7 +29,8 @@ struct tD3DViewMgr_DevVtbl
 {
 	void *slots[9];
 	long (__stdcall *BeginScene)(tD3DViewMgr_Dev *dev);    // +0x24
-	void *slots_28[12];
+	long (__stdcall *EndScene)(tD3DViewMgr_Dev *dev);    // +0x28
+	void *slots_2c[11];
 	long (__stdcall *SetState)(tD3DViewMgr_Dev *dev, int what, int value);
 	void *slots_5c[5];
 	long (__stdcall *DrawPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned long flags);    // +0x70
