@@ -17,15 +17,15 @@ extern long g_0084aba4[5];
 
 #include "unsorted/fn_0048270f_object.h"
 // The class is in the header above; empty lines keep the line numbers.
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_0052a2ae_owner.h"
+#include "unsorted/fn_004832a6_owner.h"
 
-
-
-
-
-
-
-
-
+C_0060e11e *fn_0060e11e();
+bool fn_004d31ed( const char* name, int arg, void* p, int width, int height );
+long fn_004d338b( long arg1 );
+extern long g_0084abb8[5];
+extern char g_0084a8a0[];
 
 
 
@@ -46,6 +46,53 @@ void __stdcall fn_00482133( int count )
 		fn_004d34c5( 0x1004d + i, enable );
 		fn_004d34c5( 0x10052 + i, enable );
 	}
+}
+
+// HYPOTHESIS: sets each computer team's controls: off for a team whose own control is set and which
+// the mission has a place for.
+// FUNCTION: STARFLEETOP 0x004821a4
+void tState_Skirmish::fn_004821a4()
+{
+	C_0060e11e *script = fn_0060e11e();
+	for ( int i = 0; i < 5; i++ )
+	{
+		bool enable;
+		if ( script )
+		{
+			int last = ( (fn_0052a2ae_owner *)script )->fn_0052a2ae() - 1;
+			if ( fn_004d338b( g_0084abb8[i] ) && i < last )
+				enable = false;
+			else
+				enable = true;
+		}
+		else
+			enable = !fn_004d338b( g_0084abb8[i] );
+		fn_004d34c5( 0x10066 + i, enable );
+		fn_004d34c5( 0x1005c + i, enable );
+		fn_004d34c5( 0x1002d + i, enable );
+		fn_004d34c5( 0x1004d + i, enable );
+		fn_004d34c5( 0x10052 + i, enable );
+	}
+}
+
+// HYPOTHESIS: opens the advanced skirmish screen and gives its controls their values.
+// FUNCTION: STARFLEETOP 0x0048224d
+void tState_Skirmish::fn_0048224d()
+{
+	field_0x1120 = 1;
+	( (fn_004832a6_owner *)field_0x1154 )->fn_004832a6( 1 );
+	field_0x1118 = "CustomSkirmishADV";
+	field_0x111c = (long)"SkirmishTeamADV";
+	fn_004d31ed( field_0x1118, 1, g_0084a8a0, 640, 480 );
+	fn_0048249b( field_0x11ac );
+	fn_004d33a8( 0x10027, field_0x1294 );
+	fn_0047ffe0();
+	fn_00481c8e( field_0x1288, field_0x128c );
+	( (tSkirmConnector *)field_0x1154 )->fn_004831f7();
+	fn_004d33a8( 0x1006b, gObject_0092deb4->vfunction27() );
+	fn_004d33a8( 0x10023, gObject_0090b730.fn_0060ca9e() );
+	fn_004821a4();
+	fn_004d33a8( 0x10038, gObject_0092deb4->vfunction39() );
 }
 
 // FUNCTION: STARFLEETOP 0x0048232a

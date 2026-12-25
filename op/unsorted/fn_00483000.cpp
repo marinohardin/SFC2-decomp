@@ -100,15 +100,15 @@ void tSkirmConnector::fn_00483190( int team )
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004832a6_owner
-{
-public:
-	void fn_004832a6(char a1);
+#include "unsorted/fn_004832a6_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x1944];
-	char	m_1944;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004832a6
 void fn_004832a6_owner::fn_004832a6(char a1)

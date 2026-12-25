@@ -39,6 +39,8 @@ public:
 	explicit fn_0047f7ab_VectorAndWord( const std::allocator<int>& al = std::allocator<int>() )
 		: fAllocator( al ), fItems( 0 ), fCount( 0 ), fFirst( 0 ), fWord( 0 ) {}
 	~fn_0047f7ab_VectorAndWord() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
+	unsigned int mSize() const { return fWord; }
+	bool mEmpty() const { return mSize() == 0; }
 	std::allocator<int>	fAllocator;
 	void **				fItems;
 	int					fCount;
@@ -88,6 +90,7 @@ public:
 	// HYPOTHESIS: handles a control's id; the four after it are called on this object.
 	void fn_004817ef( int id );
 	void fn_00481aef( long race, long kind );
+	void fn_004821a4();	// HYPOTHESIS: a member, as 0x0048224d calls it on this object; it does not use the object.
 	void fn_0048224d();
 	void fn_0048232a();
 	void fn_00482351();
@@ -150,11 +153,18 @@ public:
 	int				field_0x1214[5];
 	// The object 0x0046b650 initializes (0x4c bytes at least).
 	fn_0046b650_Object	field_0x1228;
-	char			fUnknown_1274[0x18];
+	char			fUnknown_1274[0xc];
+	// HYPOTHESIS: what 0x00481f7b moves the map's area by, across and down.
+	long			field_0x1280;
+	long			field_0x1284;
+	// HYPOTHESIS: the index of the selected entry of the mission list (0x00481f7b).
+	int				field_0x1288;
 	// HYPOTHESIS: 0x00482688 copies the second to the first.
 	long			field_0x128c;
 	long			field_0x1290;
-	char			fUnknown_1294[0x8];
+	// HYPOTHESIS: 0x0048224d gives it to the control 0x10027.
+	long			field_0x1294;
+	char			fUnknown_1298[0x4];
 	unsigned char	field_0x129c;
 	char			fUnknown_129d[0xb];
 	// HYPOTHESIS: the team index 0x004807e7 is given.

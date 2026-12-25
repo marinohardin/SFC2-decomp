@@ -285,3 +285,57 @@ void tState_Skirmish::fn_00481e33( c_00468677_source *control )
 		}
 	}
 }
+
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_0052a2ae_owner.h"
+#include "unsorted/fn_00529e49_owner.h"
+#include "unsorted/fn_0046b6ac_Object.h"
+
+void fn_0060de93( char *aRecord );
+void *fn_0060df6e();
+C_0060e11e *fn_0060e11e();
+void fn_004d32ef( long arg1, long arg2, long arg3 );
+void __stdcall fn_00482133( int count );
+// HYPOTHESIS: a table of three control names; the first shows the mission's title.
+extern const char *g_0084a890[];
+
+// HYPOTHESIS: selects the mission at an index of the queue at +0x1138 and a place in it: loads its
+// script, shows its map and title, and sets the controls its script allows. The script is read as
+// fn_00529e49_owner, the record with a string at +0x24, flags at +0x84 and a vector at +0x8c.
+// MATCH-ONLY: the original loads ecx with this before 0x00482133, as for a member; its claimed
+// symbol is a free __stdcall function, so it is called through a member pointer.
+// FUNCTION: STARFLEETOP 0x00481f7b
+void tState_Skirmish::fn_00481f7b( int index, int param_2 )
+{
+	if (field_0x1138.mEmpty())
+		return;
+	field_0x1288 = index;
+	field_0x128c = param_2;
+	field_0x1198->vfunction69( index );
+	tString name( *(((c_0045dece *)&field_0x1138)->mBegin() + field_0x1288) );
+	fn_0060de93( (char *)&name );
+	if (!fn_0060df6e())
+		return;
+	C_0060e11e *script = fn_0060e11e();
+	if (!script)
+		return;
+	tRect area;
+	fn_004d32ef( (long)"cSkirmishMapArea", (long)&area, (long)field_0x1118 );
+	area.mOffset( field_0x1280, field_0x1284 );
+	tPoint center;
+	center.x = (area.left + area.right) / 2;
+	center.y = (area.top + area.bottom) / 2;
+	((fn_0046b6ac_Object *)&field_0x1228)->fn_0046b6df( &area, (int)&center, (int)&((fn_00529e49_owner *)script)->m_8c[param_2] );
+	((fn_0046b6ac_Object *)&field_0x1228)->fn_0046b800( 1 );
+	field_0x1290 = field_0x128c;
+	tString title( ((fn_00529e49_owner *)script)->m_24 );
+	fn_004d3179( g_0084a890[0], title );
+	union { void (__stdcall *fn)( int ); void (tState_Skirmish::*member)( int ); } a;
+	a.fn = fn_00482133;
+	(this->*a.member)( ((fn_0052a2ae_owner *)script)->fn_0052a2ae() );
+	if (((fn_00529e49_owner *)script)->m_84 & 2)
+		fn_004d34c5( 0x10020, true );
+	else
+		fn_004d34c5( 0x10020, false );
+	fn_00482688();
+}
