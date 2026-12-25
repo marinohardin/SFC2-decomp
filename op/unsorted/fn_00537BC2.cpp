@@ -210,16 +210,14 @@ void tBitmapFontEx::vfunction8( int name )
     fwrite(&field_10, 4, 1, fp);
     fwrite(&field_14, 4, 1, fp);
     fwrite(&field_0C, 4, 1, fp);
-    int i;
-    for (i = 0; i < field_0C; i++) {
-        int *p = (int *)((char *)field_08 + i * 0x18);
-        fwrite(&p[4], 4, 1, fp);
-        fwrite(&p[5], 4, 1, fp);
-        fwrite(&p[1], 4, 1, fp);
-        fwrite(&p[2], 4, 1, fp);
-        fwrite(&p[3], 4, 1, fp);
-        if (p[3] * p[2] != 0) {
-            fwrite((void *)p[0], 1, p[3] * p[2], fp);
+    for (int i = 0; i < field_0C; i++) {
+        fwrite(&field_08[i].m10, 4, 1, fp);
+        fwrite(&field_08[i].m14, 4, 1, fp);
+        fwrite(&field_08[i].m04, 4, 1, fp);
+        fwrite(&field_08[i].m08, 4, 1, fp);
+        fwrite(&field_08[i].m0c, 4, 1, fp);
+        if (field_08[i].m0c * field_08[i].m08 != 0) {
+            fwrite(field_08[i].m00, 1, field_08[i].m0c * field_08[i].m08, fp);
         }
     }
     fflush(fp);

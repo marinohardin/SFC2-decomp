@@ -378,6 +378,36 @@ void __fastcall fn_00522c86(fn_0090bed4_Object *self, int, float param_1)
 #include "unsorted/fn_0051d5d9_Holder.h"
 #include "unsorted/fn_0096e7c8_Object.h"
 
+// HYPOTHESIS: two times in seconds, read as doubles; the current one is copied into the other.
+extern double g_00c7c150;
+extern double g_0096e9c8;
+
+// HYPOTHESIS: starts the calculation the object then waits for; the flag at param_1 is cleared
+// until it is done, or raised at once when nothing was started.
+// FUNCTION: STARFLEETOP 0x00522c93
+char fn_0090bed4_Object::fn_00522c93(char *param_1, char param_2)
+{
+	if (m_16b5) {
+		g_0096e9c8 = g_00c7c150;
+		if (m_16b6 == -1 && ((tAIUnitData *)&m_218)->fn_00520e5d()) {
+			if (param_1 != 0) {
+				m_1688 = param_1;
+				*param_1 = 0;
+			}
+			if (param_2)
+				m_16b4 = 0;
+			else
+				m_16b4 = 1;
+			m_16b6 = ((fn_0051d5d9_Holder*)&g_0096e7c8)->fn_0051d612(0, (fn_0051d612_Source *)&m_218, (long)this, (long)fn_005235e5);
+			bool started = m_16b6 != -1;
+			return started;
+		}
+	}
+	if (param_1 != 0)
+		*param_1 = 1;
+	return 0;
+}
+
 // HYPOTHESIS: drops the pending calculation the object waits for and resets its flags.
 // FUNCTION: STARFLEETOP 0x00522d1f
 void fn_0090bed4_Object::fn_00522d1f()
