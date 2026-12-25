@@ -14,7 +14,7 @@
 #include <vector>
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: the symbol table gives 0x0044255f no class; only the three members it uses are declared.
 class fn_0044255f_Object
 {

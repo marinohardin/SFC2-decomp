@@ -14,7 +14,7 @@ class tObject;
 #include "unsorted/tObject_0092deb4.h"
 #include "Tiger/tFormatStr.h"
 #include "unsorted/tGameState.h"
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
 // of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
 // constructor (0x0043d2ef) for the state's first five value members and expand it for the last two.
@@ -95,7 +95,7 @@ extern double g_0090dab0;
 // HYPOTHESIS: pointers to state names handed to fn_00469e0c; cdecl helpers.
 extern const char *g_00844e88;
 extern const char *g_00844e9c;
-void fn_0040fa40(const std::string &name, int n);
+bool fn_0040fa40(const std::string &name, unsigned short n);
 void fn_0046aa58();
 
 // HYPOTHESIS: tables of control names fn_00469271 registers with fn_004d35e3; cdecl helpers

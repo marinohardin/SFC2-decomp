@@ -40,6 +40,16 @@ tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager()
 	f_04 = 0;
 }
 
+// The manager throws when cookies are still counted; its maps' destructors are the compiler's.
+// FUNCTION: STARFLEETOP 0x00435dcb
+// FUNCTION: STARFLEETOP 0x00435cf2
+template <>
+tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager()
+{
+	if (f_04 != 0)
+		throw "Hey! you're leaking!\n";
+}
+
 // The cookie managers' destructors are the compiler's own, with the count maps' expanded in them.
 // FUNCTION: STARFLEETOP 0x00435de7 ??1?$tCookieManager@VtVolume@@VtwVolume@@@@QAE@XZ
 

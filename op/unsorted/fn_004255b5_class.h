@@ -20,8 +20,8 @@ struct fn_004255b5_class
 	void fn_00425824(tEntity* pEntity, int value);
 	void fn_00425928(tPoint3 aPoint, float aRadius, tEntity* pEntity, int kind, int value);
 	char fn_00425a18(tEntity* a, tEntity* b, char c);
-	// HYPOTHESIS: the callee at 0x00425aad takes the callback at 0x004260fa, both positions and both entities.
-	char fn_00425aad(void (*callback)(), tPoint3 a, tPoint3 b, tEntity* pA, tEntity* pB, int flag);
+	// Walks the cells from a to b; cell, when given, receives the column and row where the walk stopped.
+	char fn_00425aad(char (__fastcall *callback)(tEntity*), tPoint3 a, tPoint3 b, tEntity* pA, tEntity* pB, int* cell);
 	char fn_00425d5f(char (__fastcall *callback)(tEntity*), int col, int row, tPoint3 a, tPoint3 b, float r, fn_00425d5f_words c, tEntity* pA, tEntity* pB);
 	char fn_00425def(tEntity* e, tPoint3 a, tPoint3 b, float r, fn_00425d5f_words c);
 };

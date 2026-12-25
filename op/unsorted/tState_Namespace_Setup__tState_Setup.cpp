@@ -16,7 +16,7 @@
 #include "unsorted/tEntityMgr.h"
 
 class tObject;
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // Pointers to the state names "SingleCampaignSelector" and "SelectGame".
 extern const char *g_00849e98;
 extern const char *g_00849e9c;
