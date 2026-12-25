@@ -259,3 +259,62 @@ float tRealitiveFlightPath::fn_005267d4(float a, float b)
     }
     return g_007b038c;
 }
+
+// HYPOTHESIS: the C library's asin, declared as in unsorted/fn_00498000.cpp.
+extern "C" double fn_007392a4(double);
+
+// HYPOTHESIS: the original keeps heading in the stack slot of the last argument and first in a
+// slot of its own; here the two are the other way round, which moves three more locals.
+// FUNCTION: STARFLEETOP 0x0052687f
+float tRealitiveFlightPath::fn_0052687f(float a, float b, unsigned char index)
+{
+    float result = g_007b038c;
+    float first;
+    float second = result;
+    if (b - 0.00001 < m898[index].m0 && m898[index].m0 < b + 0.00001) {
+        return 0.0f;
+    }
+    short heading = m898[index].m4;
+    if (heading >= 0 && heading <= 20) {
+        first = (m898[index].m0 - b) / field_38[index].field_14;
+        if (first >= 0.0f) {
+            return first;
+        }
+    } else if (heading >= kAngle180 - 20 && heading <= kAngle180) {
+        first = (b - m898[index].m0) / field_38[index].field_14;
+        if (first >= 0.0f) {
+            return first;
+        }
+    } else if (b > 0.00001) {
+        float range = m898[index].m0;
+        double ratio = Sine(heading) * range / b;
+        if (ratio >= 0.0 && ratio <= 1.0) {
+            double radians = fn_007392a4(ratio);
+            short angle = (short)(kAngle180 / kPi * (float)radians);
+            short third = kAngle180 - angle - heading;
+            first = Sine(third) * b / Sine(heading) / field_38[index].field_14;
+            short other = angle - heading;
+            if (other > 0) {
+                second = Sine(other) * b / Sine(heading) / field_38[index].field_14;
+            } else if (other >= 0 && other <= 22) {
+                second = (m898[index].m0 - b) / field_38[index].field_14;
+                if (second < 0.0f) {
+                    second = g_007b038c;
+                }
+            } else if (other >= kAngle180 - 22 && other <= kAngle180) {
+                second = (b - m898[index].m0) / field_38[index].field_14;
+                if (second < 0.0f) {
+                    second = g_007b038c;
+                }
+            }
+            if (second < first && a < second) {
+                return second;
+            }
+            if (a < first) {
+                return first;
+            }
+            result = g_007b038c;
+        }
+    }
+    return result;
+}
