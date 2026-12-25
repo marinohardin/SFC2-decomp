@@ -1,5 +1,31 @@
 #include "unsorted/tPhaserXBank.h"
 
+// The eleven range limits the X bank hands to fn_004d6f22, and its damage table: a row for each
+// step, a column for each range limit.
+extern const float g_00856fa0[];
+extern unsigned char g_00856f5c[6][11];
+
+// FUNCTION: STARFLEETOP 0x004e5c2f
+int tPhaserXBank::fn_004e5c2f(int param_1, int param_2)
+{
+    float range = param_2;
+    int column = 0;
+    while (range >= g_00856fa0[column])
+    {
+        column++;
+        if (column >= 11)
+            return 0;
+    }
+    while (param_1 > 6)
+    {
+        param_1--;
+        column++;
+        if (column >= 11)
+            return 0;
+    }
+    return g_00856f5c[param_1 - 1][column];
+}
+
 // FUNCTION: STARFLEETOP 0x004e5d4b
 int tPhaserXBank::vfunction136(char param_1)
 {
@@ -61,9 +87,6 @@ int tPhaserXBank::vfunction136(char param_1)
     }
     return result;
 }
-
-// HYPOTHESIS: the first entry of the table tPhaserXBank.cpp hands to fn_004d6f22.
-extern const float g_00856fa0[];
 
 // HYPOTHESIS: the original ends in ret 4, so this is a member taking one unused
 // argument, likely a float (unsigned char) virtual of tPhaserXBank, whose class is

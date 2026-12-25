@@ -24,6 +24,12 @@ tFx_Disruptor::tFx_Disruptor()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004ee0aa
+// FUNCTION: STARFLEETOP 0x004ee0c6
+tFx_Disruptor::~tFx_Disruptor()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004ee864
 void tFx_Disruptor::vfunction2(void *a)
 {
