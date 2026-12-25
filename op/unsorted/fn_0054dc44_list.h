@@ -34,6 +34,8 @@ public:
 	// 0x0054dc7e and a size. The destructor the linker kept is named after list<tNewsStory>.
 	fn_0054dc44_list( const std::allocator< char >& allocator = std::allocator< char >() )
 		: field_0( allocator ), head( fn_0054dc7e( 0, 0 ) ), size( 0 ) {}
+	// The copy constructor, claimed in unsorted/fn_005BB000.cpp.
+	fn_0054dc44_list( const fn_0054dc44_list& other );
 	~fn_0054dc44_list() { reinterpret_cast< std::list< tNewsStory >* >( this )->~list(); }
 
 	fn_0054dc44_iterator fn_0054dc44( fn_0054dc44_iterator where, const fn_0054dc44_element& value );

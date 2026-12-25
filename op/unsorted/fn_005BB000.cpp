@@ -7,6 +7,7 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005bc161_tree.h"
 #include "unsorted/fn_005bc1d5_tree.h"
+#include "unsorted/fn_0054dc44_list.h"
 
 #include <map>
 #include <vector>
@@ -341,6 +342,18 @@ void fn_005bc1d5_tree::FUN_005bbe0a()
 	_Head = 0, _Size = 0;
 	::operator delete(_Nil);
 	_Nil = 0;
+}
+
+// HYPOTHESIS: the list's copy constructor, as std::list's: each of the other list's elements is
+// inserted before the new list's first node.
+// FUNCTION: STARFLEETOP 0x005bbecc
+fn_0054dc44_list::fn_0054dc44_list( const fn_0054dc44_list& other )
+	: field_0( other.field_0 ), head( fn_0054dc7e( 0, 0 ) ), size( 0 )
+{
+	fn_0054dc44_iterator where( head->next );
+	fn_0054dc44_node* last = other.head;
+	for( fn_0054dc44_node* node = last->next; node != last; node = node->next )
+		fn_0054dc44( where, *(const fn_0054dc44_element*)node->value );
 }
 
 // FUNCTION: STARFLEETOP 0x005bbf18
