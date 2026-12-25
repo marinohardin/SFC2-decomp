@@ -6,19 +6,24 @@
 
 #include <string>
 
+#include "unsorted/fn_005298A6.h"
+
 // HYPOTHESIS: declared only as far as matched code needs it: the size 0x0046bb9c allocates, the
-// constructor it calls (0x0052998f; the symbol gives the parameter types) and the destructor
-// (0x00529a1d), which destroys the string at +0x10. That is where the SDK's layout puts the
-// spec record of the object's type; the other words are not recovered.
+// constructors (0x00529952; 0x0052998f, whose symbol gives the parameter types) and the destructor
+// (0x00529a1d), which destroys the string at +0x10 (in the object at +0x04). That is where the SDK's
+// layout puts the spec record of the object's type; the other words are not recovered.
 class tMapObject {
 public:
+	tMapObject();
 	tMapObject( int param1, int param2, int param3, bool param4, int param5, int param6, std::string param7 );
 	virtual ~tMapObject();
-	char pad04[0x08];
-	int m0c;
-	std::string m10;
-	char pad20[0x08];
+	fn_005298b0_Object m04;                 // +0x04, its string at +0x10
+	fn_005298a6_Object m20;                 // +0x20
 	bool m28;
+
+	// MATCH-ONLY: the word at +0x0c is m04.m_field8; the property keeps the name 0x0046bc72 reads it by.
+	int mGet0c() const { return m04.m_field8; }
+	__declspec(property(get=mGet0c)) int m0c;
 };
 
 // 0x2c: the size 0x0046bb9c allocates (RTTI class recovery: 44).

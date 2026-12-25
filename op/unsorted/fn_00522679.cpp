@@ -204,17 +204,17 @@ char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunct
 	return 0;
 }
 
-// FUNCTION: STARFLEETOP 0x005229b9
 // HYPOTHESIS: the header declares this member as void; the original returns 0 in al, so it stands
 // as a fastcall until the header's return type is changed.
+// HYPOTHESIS: this build schedules two instruction pairs the other way round (mov ecx/push eax
+// before 0x0051c668, test eax/pops after 0x00410231).
+// FUNCTION: STARFLEETOP 0x005229b9
 char __fastcall fn_005229b9(fn_0090bed4_Object *self, int, tEntity *pEntity)
 {
 	vfunction33_result *pOwner = (vfunction33_result *)pEntity;
-	tObject_0051c668 *pObject = (tObject_0051c668 *)self->fn_00523543(pOwner->field_60);
-	if (pObject != 0) {
-		int value = ((const tShip *)pOwner)->fn_00410223();
-		pObject->fn_0051c668(value);
-	}
+	tAIAdmiral *pAdmiral = (tAIAdmiral *)self->fn_00523543(pOwner->field_60);
+	if (pAdmiral != 0)
+		pAdmiral->fn_0051c668(((const tShip *)pOwner)->fn_00410223());
 	int id = pOwner->fn_00410231();
 	tObject_008e1090 *p = (id < 0 || id >= 0x4000) ? 0 : g_008e1090[id];
 	if (p != 0)
