@@ -157,6 +157,8 @@ tCreateShipsRequest::tCreateShipsRequest()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00557aee ??_GtCreateShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00557b0a
 tCreateShipsRequest::tCreateShipsRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, int32u param_3, fn_005578b0_Vector params, nDatabase::tID id )
 	: nSwitch::tRequestWithResponse( address, param_2 ),

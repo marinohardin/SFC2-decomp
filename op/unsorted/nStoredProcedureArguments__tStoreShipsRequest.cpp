@@ -13,13 +13,10 @@ tStoreShipsRequest::tStoreShipsRequest()
 {
 }
 
-// HYPOTHESIS: the original's destructor is implicit and stores no vftable before the member
-// destructors; this explicit empty one adds that store.
-// FUNCTION: STARFLEETOP 0x0055aa3e
-// FUNCTION: STARFLEETOP 0x0055aa5a
-tStoreShipsRequest::~tStoreShipsRequest()
-{
-}
+// The destructor is the implicit one, compiled with the vftable from the constructor above.
+// FUNCTION: STARFLEETOP 0x0055aa3e ??_GtStoreShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0055aa5a ??1tStoreShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0055aa9e
 tStoreShipsRequest::tStoreShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, std::vector<tShip> param_3, nDatabase::tID param_4 )
