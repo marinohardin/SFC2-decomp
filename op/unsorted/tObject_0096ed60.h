@@ -15,6 +15,7 @@ class fn_0052e3a5_owner;
 class fn_0052dadd_owner;
 struct tShipSystemsInfo;
 struct fn_0052c900_ship;
+struct fn_0052c48f_message;
 
 // HYPOTHESIS: a ship the mission asks for, 0x48 bytes; 0x0052ea12 copies one into the record below
 // and 0x0045c2be takes it. Only the members 0x0052ea12 reads are placed.
@@ -78,6 +79,13 @@ public:
 	int32 fn_0052ca48(char *aText);
 	// HYPOTHESIS: fills the caller's record from the mission; false when there is none.
 	bool fn_0052c03b(C_0052ccf9 *aRecord);
+	// HYPOTHESIS: puts a timer in the vector at +0x34: a key, the clock it runs on (0 or 1), a time.
+	void fn_0052c2d2(fn_0052dadd_owner aKey, int aClock, float aTime);
+	// HYPOTHESIS: reports event 0x20 for every timer that has run out, and frees its entry.
+	void fn_0052c3ae();
+	// HYPOTHESIS: hands a mission text to the communications officers of the player's ships. The
+	// code reads no object, so it could also be a __stdcall free function.
+	void fn_0052c48f(fn_0052c48f_message *aMessage);
 	// HYPOTHESIS: clears the flag of every entry of the vector at +0x34 that has this key.
 	void fn_0052c36b(fn_0052dadd_owner aKey);
 	// HYPOTHESIS: marks a player as ready and, when all are, sends message 0x44.

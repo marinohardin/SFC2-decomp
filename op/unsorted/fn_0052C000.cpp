@@ -101,13 +101,77 @@ C_0052ccf9 &C_0052ccf9::fn_0052c08f(C_0052ccf9 *aRecord)
 	return *this;
 }
 
-// HYPOTHESIS: an entry of the vector at +0x34: a flag and a 12-byte key, 0x18 bytes in all.
+#include <stdio.h>
+#include <vector>
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/fn_0045d459_Object.h"
+#include "unsorted/fn_0052db00_owner.h"
+#include "unsorted/fn_0052dbb6_owner.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tCommunicationsOfficerSystem.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tObject_0092deb4.h"
+
+extern fn_0045d459_Object g_0090bed8;
+extern double g_0090bef0;
+extern tEntityMgr g_008e1060;
+int fn_0046abb9();
+char *fn_0046abf2();
+
+// HYPOTHESIS: an entry of the vector at +0x34: a flag, a 12-byte key, the clock the entry runs on
+// (0 for 0x0045d50a, 1 for the one at 0x0090bef0) and the time it ends; 0x18 bytes in all.
 struct fn_0052c36b_entry
 {
 	char				m_0;
 	fn_0052dadd_owner	m_4;
-	char				m_10[8];
+	int					m_10;
+	float				m_14;
 };
+
+// MATCH-ONLY: 0x0052db00 takes a float last; its claimed declaration says int, and the cast of the
+// member keeps that symbol.
+typedef void (fn_0052db00_owner::*fn_0052c2d2_set)(fn_0052db00_elem, int, float);
+
+// FUNCTION: STARFLEETOP 0x0052c2d2
+void tObject_0096ed60::fn_0052c2d2(fn_0052dadd_owner aKey, int aClock, float aTime)
+{
+	double time = aTime;
+
+	if (m_a8)
+	{
+		if (aClock == 0)
+		{
+			time += g_0090bed8.fn_0045d50a();
+		}
+		else if (aClock == 1)
+		{
+			double now = g_0090bef0;
+			time += now;
+		}
+	}
+
+	fn_0052db00_owner *entry;
+	for (entry = (fn_0052db00_owner *)m_34.begin(); entry != (fn_0052db00_owner *)m_34.end(); ++entry)
+	{
+		if (!entry->m_0)
+		{
+			break;
+		}
+	}
+
+	if (entry == (fn_0052db00_owner *)m_34.end())
+	{
+		fn_0052db00_owner added;
+		(added.*(fn_0052c2d2_set)&fn_0052db00_owner::fn_0052db00)(*(fn_0052db00_elem *)&aKey, aClock, time);
+		((fn_0052dbb6_owner *)&m_34)->fn_0052dbb6((int)&added);
+	}
+	else
+	{
+		(entry->*(fn_0052c2d2_set)&fn_0052db00_owner::fn_0052db00)(*(fn_0052db00_elem *)&aKey, aClock, time);
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0052c36b
 void tObject_0096ed60::fn_0052c36b(fn_0052dadd_owner aKey)
@@ -118,6 +182,110 @@ void tObject_0096ed60::fn_0052c36b(fn_0052dadd_owner aKey)
 		if (entry->m_4.fn_0052dadd(&aKey))
 		{
 			entry->m_0 = 0;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0052c3ae
+void tObject_0096ed60::fn_0052c3ae()
+{
+	double time0 = g_0090bed8.fn_0045d50a();
+	double time1 = g_0090bef0;
+	std::vector<fn_0052c36b_entry> &entries = *(std::vector<fn_0052c36b_entry> *)&m_34;
+
+	if (!m_a8)
+	{
+		m_a8 = true;
+		for (std::vector<fn_0052c36b_entry>::iterator it = entries.begin(); it != entries.end(); ++it)
+		{
+			if (it->m_10 == 0)
+			{
+				it->m_14 += time0;
+			}
+			else if (it->m_10 == 1)
+			{
+				it->m_14 += time1;
+			}
+		}
+	}
+
+	for (unsigned int i = 0; i < ((std::vector<fn_0052c36b_entry> &)m_34).size(); i++)
+	{
+		fn_0052c36b_entry *entry = &((std::vector<fn_0052c36b_entry> &)m_34)[i];
+		if (entry->m_0)
+		{
+			if ((entry->m_10 == 0 && entry->m_14 <= time0) || (entry->m_10 == 1 && entry->m_14 <= time1))
+			{
+				entry->m_0 = 0;
+				fn_0052c7cc((int32)0x20, (int32)entry->m_4.m_0, (int32)entry->m_4.m_4,
+					(int32)entry->m_4.m_8, (int32)0, (int32)0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: the message 0x0052c48f takes; only the members it reads are placed.
+struct fn_0052c48f_message
+{
+	char	m_00[0x08];
+	int32	m_08;			// the id of the officer's entry
+	char	m_0c[0x18 - 0x0c];
+	int32	m_18;			// 1 sets a text, any other value clears one
+	int32	m_1c;			// the text's value, or -1
+	int32	m_20;			// the text's index, or -1
+	int32	m_24;			// set to show the officer's panel
+	char	m_28[0x40 - 0x28];
+	tString	m_40;
+};
+
+// FUNCTION: STARFLEETOP 0x0052c48f
+void tObject_0096ed60::fn_0052c48f(fn_0052c48f_message *aMessage)
+{
+	for (unsigned int i = 0; i < (unsigned int)gObject_0092deb4->vfunction9(); i++)
+	{
+		tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(gObject_0092deb4->vfunction13(i));
+		if (ship)
+		{
+			tCommunicationsOfficerSystem *officer = ship->field_ad4->vfunction80();
+			if (officer)
+			{
+				if (aMessage->m_18 == 1)
+				{
+					officer->fn_0043b0b6(aMessage->m_20, aMessage->m_08, aMessage->m_1c, aMessage->m_40);
+				}
+				else if (aMessage->m_1c == -1 && aMessage->m_20 == -1)
+				{
+					officer->fn_0043b14b(aMessage->m_08);
+				}
+				else
+				{
+					officer->fn_0043b17f(aMessage->m_20, aMessage->m_08, aMessage->m_1c);
+				}
+			}
+		}
+	}
+
+	if (aMessage->m_24)
+	{
+		tEntityShip *player = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+		if (player)
+		{
+			((tObject_0042496f *)player)->fn_004168ff(aMessage->m_08);
+			if (player->field_ad4->vfunction80())
+			{
+				char panel[80];
+				char button[80];
+				sprintf(panel, "tactical%s", fn_0046abf2());
+				sprintf(button, "officerbutton%d", fn_0046abb9());
+				// MATCH-ONLY: the result is read here, but the claimed declaration returns nothing.
+				if (((int (*)(const char *, const char *, int))fn_004d3564)(panel, button, 6) == -1)
+				{
+					fn_004d3564(panel, "officerbutton800", 6);
+				}
+				c_0046aa10_message msg;
+				msg.id = 0x10118;
+				fn_0046aa2b(&msg);
+			}
 		}
 	}
 }
@@ -237,7 +405,9 @@ extern int32 gValue_0090b670;
 #include "unsorted/fn_0084b47c_object.h"
 
 extern fn_0040a621_List g_008949a0;
-extern fn_0084b47c_object *g_0084b47c;
+// MATCH-ONLY: unsorted/tIndividualShipSystem.h declares this pointer with a second class for the same
+// object, whose slot names differ; 0x0052c995 below uses the names of this one.
+#define g_0084b47c ((fn_0084b47c_object *)g_0084b47c)
 
 // HYPOTHESIS: a ship as 0x0052c900 reads it: its team and the name of its class.
 struct fn_0052c900_ship

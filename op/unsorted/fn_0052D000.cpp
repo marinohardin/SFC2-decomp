@@ -228,25 +228,25 @@ bool fn_0052dadd_owner::fn_0052dadd(const fn_0052dadd_owner * a1) const
 	return false;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db00_elem
-{
-public:
-	int	m_0;
-	int	m_4;
-	int	m_8;
-};
+#include "unsorted/fn_0052db00_owner.h"
+// The declarations that stood here are in that header; the blank lines keep the line numbers.
 
-class fn_0052db00_owner
-{
-public:
-	void fn_0052db00(fn_0052db00_elem a1, int a2, int a3);
 
-	char	m_0;
-	fn_0052db00_elem	m_4;
-	int	m_10;
-	int	m_14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db00
 void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
@@ -380,16 +380,16 @@ void fn_0052db7e_owner::fn_0052db7e()
 	m_8 = 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052dbb6_owner
-{
-public:
-	int fn_0052dbb6(int a1);
-	int fn_0052dda9(int, int, int);
+#include "unsorted/fn_0052dbb6_owner.h"
+// The declaration that stood here is in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052dbb6
 int fn_0052dbb6_owner::fn_0052dbb6(int a1)
