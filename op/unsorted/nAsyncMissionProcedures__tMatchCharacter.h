@@ -48,6 +48,9 @@ public:
 	void fn_0057e0d4( nSwitch::tAddress::tStatusChangeInfo info );
 	// HYPOTHESIS: a random test against the setting that belongs to the kind, 0 to 7.
 	bool fn_0057e16e( int kind );
+	// HYPOTHESIS: whether the tension between the hex's holder and the character's own empire is
+	// above the limit the settings give.
+	bool fn_0057e2a1();
 
 private:
 	void* field_44;

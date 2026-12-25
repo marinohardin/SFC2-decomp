@@ -183,6 +183,26 @@ bool nAsyncMissionProcedures::tMatchCharacter::fn_0057e16e( int kind )
 	return result;
 }
 
+#include "unsorted/fn_00586017_owner.h"
+
+// HYPOTHESIS: true when the tension between the holder of the hex and the character's own empire
+// is above the limit the settings give.
+// The casts name the callees by the placeholder classes they are claimed on, as above.
+// FUNCTION: STARFLEETOP 0x0057e2a1
+bool nAsyncMissionProcedures::tMatchCharacter::fn_0057e2a1()
+{
+	tPoliticalTensionVector::tPoliticalTension tension;
+	bool result = false;
+
+	if( field_1c8.fn_0053b478( *(const int*)&field_238.fn_0053a2fc().find( 0 )->second, ( (fn_005430ad_owner*)&field_4c )->fn_005434a3(), tension ) )
+	{
+		if( ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_0058609e() < tension.field_0x14 )
+			result = true;
+	}
+
+	return result;
+}
+
 #include <vector>
 #include "unsorted/tServCharacter.h"
 
