@@ -18,18 +18,18 @@ extern "C" int atexit(void (*func)(void));
 
 
 
-// HYPOTHESIS: a class with a vftable and four dwords, not identified; this is its assignment
-// operator (the vftable pointer is not copied).
-struct fn_0067caf0_Object
-{
-	long	m_04;
-	long	m_08;
-	long	m_0c;
-	long	m_10;
+#include "unsorted/fn_0067caf0_Object.h"
 
-	virtual void vfunction1();
-	fn_0067caf0_Object& fn_0067caf0( const fn_0067caf0_Object& x );
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0067c580
 fn_0067c580_Record& fn_0067c580_Record::fn_0067c580( const fn_0067c580_Record& x )
@@ -40,17 +40,17 @@ fn_0067c580_Record& fn_0067c580_Record::fn_0067c580( const fn_0067c580_Record& x
 	return *this;
 }
 
-// HYPOTHESIS: 0x14-byte elements of a container that is not identified; this is the copy of a
-// range into raw storage.
-struct fn_0067c740_vector
-{
-	struct entry
-	{
-		char	m_pad[0x14];
-	};
+#include "unsorted/fn_0067c740_vector.h"
 
-	entry* fn_0067c740( entry* first, entry* last, entry* dest );
-};
+
+
+
+
+
+
+
+
+
 
 // The element copy 0x0067ca90, which the symbol table takes for tGroupCell's constructor; it is
 // called as a plain function of two pointers.

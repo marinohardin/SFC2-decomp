@@ -10,6 +10,9 @@
 #include "unsorted/fn_006791a0_vector.h"
 #include "unsorted/fn_00679a30_tree.h"
 #endif
+#ifdef c_00678500_shared_calls	// MATCH-ONLY: ~tVisGroupAsset calls the folded begin() and the entry's deleting destructor
+#include "unsorted/fn_006dc5c0_tree.h"
+#endif
 
 // MATCH-ONLY: tAsset.h declares c_00678500 as bytes, because declaring its members there lowers
 // the factory fn_00676a30. The destructors 0x0067a650, 0x0067a8e0 and 0x0067abe0 need them.
@@ -27,10 +30,20 @@ struct c_00678500_members
 	// destructor is past VC6's inline depth and is called instead of ~tString.
 	struct vector
 	{
+#ifdef c_00678500_shared_calls
+		// MATCH-ONLY: levels of inline calls, which put the entry's deleting destructor (0x006848e0,
+		// folded with the pair of the request queue map) past VC6's inline depth, so that it is
+		// called as in the original and not expanded.
+		void destroy1( fn_00684120_tree::value_type* p ) { ( (std::allocator< fn_00684120_tree::value_type >&)m_allocator ).destroy( p ); }
+		void destroy2( fn_00684120_tree::value_type* p ) { destroy1( p ); }
+#endif
 		void _Destroy( entry* first, entry* last )
 		{
 #ifdef c_00678500_calls
 			( (fn_006791a0_vector*)this )->fn_006791a0( (fn_006791a0_vector::entry*)first, (fn_006791a0_vector::entry*)last );
+#elif defined( c_00678500_shared_calls )
+			for( ; first != last; ++first )
+				destroy2( (fn_00684120_tree::value_type*)first );
 #else
 			for( ; first != last; ++first )
 				first->~entry();
@@ -65,10 +78,25 @@ struct c_00678500_members
 	struct tree : public fn_00678ea0_tree
 	{
 		void _Freenode( node* n ) { operator delete( n ); }
+#ifdef c_00678500_shared_calls
+		// MATCH-ONLY: one level of inline calls more (the library's ~_Tree under ~map), without
+		// which VC6 expands the shared begin() (0x006dc5c0).
+		void destroy()
+		{
+			erase( (const iterator&)( (fn_006dc5c0_tree*)this )->begin(), iterator( m_head ) );
+			_Freenode( m_head );
+			m_head = 0;
+			m_size = 0;
+			_Freenode( m_nil );
+			m_nil = 0;
+		}
+#endif
 		~tree()
 		{
 #ifdef c_00678500_calls
 			( (fn_00679a30_tree*)this )->fn_00679a30();
+#elif defined( c_00678500_shared_calls )
+			destroy();
 #else
 			erase( iterator( m_head->left ), iterator( m_head ) );
 			_Freenode( m_head );

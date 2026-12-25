@@ -1,6 +1,6 @@
 // tVisGroupAsset.cpp: the class declaration only; the functions are written one at a time.
 
-#include "unsorted/tVisGroupAsset.h"
+#include "unsorted/tVisGroupAsset_dtor.h"
 #include "Tiger/tStream.h"
 #include "unsorted/tVisObject.h"
 
@@ -59,4 +59,11 @@ void *tVisGroupAsset::vfunction2( int id )
 		obj->vfunction37( this );
 	}
 	return obj;
+}
+
+// MATCH-ONLY: never called; it makes VC6 emit the vftable and with it the deleting destructor
+// 0x0067b5c0, claimed on the inline destructor in the header.
+void fn_0067b5c0_emit( tVisGroupAsset* p )
+{
+	p->tVisGroupAsset::tVisGroupAsset();
 }

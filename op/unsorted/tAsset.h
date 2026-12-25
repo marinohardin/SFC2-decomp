@@ -190,6 +190,7 @@ class c_00678500
 {
 public:
 	c_00678500();
+	tStream& fn_0067f6e0( tStream& s );	// HYPOTHESIS: the stream reader, by its caller 0x0067aef0
 
 	unsigned char field_00[ 0x50 ];
 };

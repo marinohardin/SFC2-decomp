@@ -50,6 +50,7 @@ public:
 
 typedef char tVisGroupAsset_size_is_0xc0[ sizeof( tVisGroupAsset ) == 0xc0 ? 1 : -1 ];
 
+// FUNCTION: STARFLEETOP 0x0067acf0
 inline tVisGroupAsset::tVisGroupAsset()
 {
 }
