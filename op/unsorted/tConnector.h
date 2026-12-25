@@ -6,13 +6,16 @@
 #define tConnector_h 1
 
 class tValueBase;
+class tNotifiee;
+class tString;
 
 class tConnector
 {
 public:
 	tConnector();
 	virtual ~tConnector();
-	virtual void fn_00671820( long a, int b );
+	// tScrollBox's override (0x00688cf0) adds the notifiee to the value the name stands for.
+	virtual void fn_00671820( tNotifiee *notifiee, tString &name );
 	// The shared body (0x00401038) is `ret 4`: one argument.
 	virtual void fn_00401038( long a );
 	// HYPOTHESIS: the argument's type is not known; 0x00496462 passes the object it connects.

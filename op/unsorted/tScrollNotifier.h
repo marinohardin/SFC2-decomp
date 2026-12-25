@@ -23,6 +23,8 @@ public:
 	// HYPOTHESIS: a position that tScrollBox (0x00688a40) adds to a child's.
 	short m18;
 	short m1a;
+	// HYPOTHESIS: an inline read of both as a point; 0x00688bf0 goes through a temporary.
+	tPoint get_m18() const { return tPoint( m18, m1a ); }
 	char m1c[0x20 - 0x1c];
 	// HYPOTHESIS: the width and height of the box's rectangle, and the box; tScrollBox
 	// (0x00688730) sets all three.

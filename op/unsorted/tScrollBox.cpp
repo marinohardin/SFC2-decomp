@@ -135,3 +135,36 @@ int tScrollBox::fn_00688bb0( const tString &name )
 {
 	return name == "scrollx" || name == "scrolly";
 }
+
+// FUNCTION: STARFLEETOP 0x00688bf0
+bool tScrollBox::fn_00688bf0( const tString &name, int value )
+{
+	if ( name == "scrollx" )
+	{
+		fn_006883e0( -value, field_10C.get_m18().y );
+		return true;
+	}
+	if ( name == "scrolly" )
+	{
+		fn_006883e0( field_10C.get_m18().x, -value );
+		return true;
+	}
+	return false;
+}
+
+// Adds the notifiee to the part of the box that the name stands for.
+// FUNCTION: STARFLEETOP 0x00688cf0
+void tScrollBox::fn_00671820( tNotifiee *notifiee, tString &name )
+{
+	if ( name == "" || name == "box" )
+		field_10C.fn_00671300( notifiee );
+	else if ( name == "vertical" )
+		field_164.fn_00671300( notifiee );
+	else if ( name == "horizontal" )
+		field_138.fn_00671300( notifiee );
+	else if ( !g_00c69414 )
+	{
+		( (fn_006c9980_Message)LogThreadEvent )( "ScrollBox does not know '%s'\n", name.mCharStr() );
+		g_00c693a0.mSay( "ScrollBox does not know '%s'\n", name.mCharStr() );
+	}
+}

@@ -12,6 +12,7 @@ class tNavRect : public tControl
 public:
 	virtual ~tNavRect();
 	tNavRect *fn_00689040( unsigned char flags );
+	virtual void vfunction8( const tRect *area );	// 0x00688e40
 };
 
 #endif	// tNavRect_h

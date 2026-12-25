@@ -27,10 +27,16 @@ public:
 	// HYPOTHESIS: true for the names "scrollx" and "scrolly"; it sits where the vftable's slot 25
 	// does, but tObjBase declares that slot without the argument.
 	int fn_00688bb0( const tString &name );
+	// HYPOTHESIS: moves the content to minus the value for the names "scrollx" and "scrolly", false
+	// for any other; it sits where the vftable's slot 26 does, which tObjBase declares without
+	// arguments.
+	bool fn_00688bf0( const tString &name, int value );
+	virtual void fn_00671820( tNotifiee *notifiee, tString &name );	// 0x00688cf0, tConnector's slot 1
 	// HYPOTHESIS: members of tScrollBox. tScrollRange calls 0x006884a0 when its value changes;
-	// 0x006884c0 returns the position the children are offset by.
+	// 0x006884c0 returns the position the children are offset by; 0x006883e0 takes a new position.
 	void fn_006884a0();
 	tPoint fn_006884c0();
+	void fn_006883e0( short x, short y );
 
 	tScrollNotifier field_10C;
 	tScrollRange field_138;
