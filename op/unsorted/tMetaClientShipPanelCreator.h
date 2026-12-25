@@ -22,6 +22,7 @@ public:
     virtual void fn_slot4(void);
     // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
     void fn_005f2a58(long unused);
+    void fn_005f2736();
 
 protected:
     void fn_005f294e();
@@ -33,7 +34,10 @@ protected:
     // HYPOTHESIS: the pointees; only a virtual destructor in slot 0 is seen.
     tObject* field_158;
     tObject* field_15c;
-    int8u field_160[0x194 - 0x160];
+    // HYPOTHESIS: longs, as 0x004d3306 takes them.
+    long field_160;
+    long field_164;
+    int8u field_168[0x194 - 0x168];
     std::vector<nDatabase::tID> field_194;
     int8u field_1a4[0x1b8 - 0x1a4];
     nDatabase::tID field_1b8;

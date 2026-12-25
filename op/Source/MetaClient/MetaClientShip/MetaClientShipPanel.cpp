@@ -3,6 +3,10 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tMetaClientShipPanelCreator.h"
+#include "unsorted/fn_004d2636_object.h"
+#include "unsorted/fn_0060a54d_class.h"
+
+void fn_004d3306( long arg1 );
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -37,6 +41,30 @@ inline void tOptex::Leave() throw()
 			}
 		}
 	}
+}
+
+// HYPOTHESIS: the object at +0x158, of which only a call through slot 5 of its vtable is seen.
+class fn_005f2736_object
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+};
+
+// FUNCTION: STARFLEETOP 0x005f2736
+void tMetaClientShipPanel::fn_005f2736()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	reinterpret_cast< fn_005f2736_object* >( field_158 )->vfunction5();
+	reinterpret_cast< fn_004d2636_object* >( field_e0 )->fn_004d290d();
+	fn_004d3306( field_160 );
+	fn_004d3306( field_164 );
+	fn_00607d61()->fn_0060a672();
 }
 
 // FUNCTION: STARFLEETOP 0x005f2a58

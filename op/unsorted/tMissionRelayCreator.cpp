@@ -5,6 +5,8 @@
 
 #include "unsorted/tMetaClientCreator.h"
 
+#include "unsorted/tMissionRelayC.h"
+
 // The name string of unsorted/fn_005F0823.cpp.
 extern std::string g_00c395f0;
 
@@ -31,4 +33,10 @@ tMissionRelayCreator::tMissionRelayCreator( void* param_1 )
 // FUNCTION: STARFLEETOP 0x005f08ab
 tMissionRelayCreator::~tMissionRelayCreator()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x005f08b6
+tMissionRelayC* tMissionRelayCreator::fn_005f08b6()
+{
+	return new tMissionRelayC( field_44 );
 }

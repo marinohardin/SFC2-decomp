@@ -1,0 +1,36 @@
+//	unsorted/tMissionRelayC.h
+//
+//	Used by Source/MetaClient/MetaClientMission/MissionRelayC.cpp and unsorted/tMissionRelayCreator.cpp.
+
+#if !defined( tMissionRelayC_h )
+#define tMissionRelayC_h
+
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tRelay.h"
+
+class fn_005efe60_object;
+
+class tMissionRelayC : public tRelay
+{
+public:
+	// HYPOTHESIS: the argument's type, from the creator's member.
+	tMissionRelayC( void* param_1 );    // 0x005efd2a
+	virtual ~tMissionRelayC();
+	// HYPOTHESIS: slot 3 of the vtable (0x007b546c); kept as a new virtual under its old symbol.
+	virtual bool vfunction4();
+	void fn_005f0306( int32u value );
+
+protected:
+	int32u field_d0;
+	nSwitch::tAddress field_d4;
+	int32u field_11c;
+	nSwitch::tAddress field_120;
+	int32u field_168;
+	// HYPOTHESIS: the pointee; a type of its own, so the wrapper's destructor is not 0x0042c72f's.
+	tSingleAccessWrapper<fn_005efe60_object> field_16c;
+};
+
+typedef char tMissionRelayC_size_is_0x184[sizeof(tMissionRelayC) == 0x184 ? 1 : -1];
+
+#endif
