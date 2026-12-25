@@ -97,6 +97,24 @@ unsigned char tBasicFileCRT::mOpenForRead(const char* name)
     return mFile != 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0066d0b0
+unsigned char tBasicFileCRT::mOpenForWrite(const char* name)
+{
+    char path[512];
+
+    mClose();
+    if (fn_0066cfa0_isAbsolute(name)) {
+        strcpy(path, name);
+    } else {
+        strcpy(path, fStartDir);
+        strcat(path, "/");
+        strcat(path, name);
+    }
+    fn_0066cfa0_toBackslashes(path);
+    mFile = fopen(path, "wb");
+    return mFile != 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0066d1c0
 unsigned char tBasicFileCRT::mClose()
 {
