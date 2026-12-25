@@ -54,6 +54,9 @@ template<> tShip& std::map< long, tShip >::operator[]( const long& _Kv );
 template<> fn_005a1a83_tree::_Tree( const std::less< long >& _Parg, bool _Marg, const std::allocator< tShip >& _Al );
 template<> fn_005a1a83_tree::~_Tree();
 template<> void fn_005a1a83_tree::iterator::_Inc();
+#include "unsorted/fn_005a1b95_insert.h"
+template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _P );
+extern template class std::_Tree< long, std::pair< const long, tShip >, std::map< long, tShip >::_Kfn, std::less< long >, std::allocator< tShip > >;
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
