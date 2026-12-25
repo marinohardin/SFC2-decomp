@@ -1,9 +1,25 @@
 // Unit:      unsorted/fn_0067E000.cpp
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 
+#define TRADIOGROUP_UNCALLED_MEMBERS	// MATCH-ONLY: see unsorted/tFleetEntry.h
 #include "unsorted/tVisGroup.h"
 #include "unsorted/tVisGroupAsset.h"
 #include "unsorted/tUIStage.h"
+#include "unsorted/tSeqScene.h"
+#include "unsorted/tFleetEntry.h"
+#include "unsorted/tValueBase.h"
+
+// MATCH-ONLY: the original inlines this into 0x0067e8c0; the copy at 0x004a0384 is not claimed.
+inline void tNotifiee::fn_004a0384()
+{
+	if ( field_0x4 )
+		field_0x4->fn_00671410( this );
+	field_0x4 = 0;
+}
+
+// HYPOTHESIS: 0x0067e940 looks for the button with an id among the children that start at the
+// one given.
+tVisGroup *fn_0067e940( tVisObject *pFirst, int *pId );
 
 extern tMainStage* g_00c690d0;
 
@@ -27,5 +43,59 @@ void tVisGroup::vfunction37( tAsset *asset )
 		// HYPOTHESIS: the children answer slot 39, which only tVisGroup declares so far.
 		for ( tVisObject *child = field_24; child; child = child->field_04 )
 			( (tVisGroup*) child )->vfunction40();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0067e3f0
+void tSeqScene::vfunction37( tAsset *asset )
+{
+	field_48 = asset->field_04;
+	tCastItem *item = dynamic_cast< tCastItem * >( asset );
+	if ( item )
+		fn_0067e430( item->field_04, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0067e870
+void tRadioGroup::fn_0067e870( int param_1 )
+{
+	field_68.fn_0067f090( this, 2, 0 );
+	if ( field_0x4 )
+	{
+		tValue< long > *value = dynamic_cast< tValue< long > * >( field_0x4 );
+		if ( value )
+		{
+			long selected = vfunction20();
+			value->vfunction2( selected );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0067e8c0
+void tRadioGroup::vfunction37( tAsset *asset )
+{
+	tVisGroup::vfunction37( asset );
+	tRadioGroupAsset *groupAsset = dynamic_cast< tRadioGroupAsset * >( asset );
+	if ( groupAsset && groupAsset->field_C0.mStrLen() )
+	{
+		m08 = groupAsset->field_C0;
+		fn_Rejoin();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0067e9b0
+void tRadioGroup::fn_0067e9b0( int id )
+{
+	if ( id != field_10c && id >= 1 )
+	{
+		int wanted = id;
+		tVisGroup *button = fn_0067e940( field_24, &wanted );
+		if ( button )
+		{
+			fn_0067e790( (tVisGroup*) field_104 );
+			fn_0067e790( button );
+			field_104 = (int) button;
+			field_108 = field_10c;
+			field_10c = id;
+		}
 	}
 }
