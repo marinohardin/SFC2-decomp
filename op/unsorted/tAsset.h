@@ -214,6 +214,8 @@ public:
 	tControlAsset();
 	virtual ~tControlAsset();
 	virtual void vfunction3( const c_00678500& x );	// 0x00678f50: assigns field_60
+	virtual tStream& vfunction5( tStream& s );	// 0x00684a30
+	virtual tStream& vfunction6( tStream& s );	// 0x00684a50
 	int field_5C;
 	c_00678500 field_60;
 };

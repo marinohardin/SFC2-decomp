@@ -15,6 +15,8 @@ class tButtonAsset : public tControlAsset
 public:
 	tButtonAsset();
 	virtual ~tButtonAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	// HYPOTHESIS: field names and types unknown.
 	// MATCH-ONLY: the destructors (tButtonAsset_dtor.h) need the two strings as members; the
@@ -33,6 +35,7 @@ class tPushBtnAsset : public tButtonAsset
 public:
 	tPushBtnAsset();
 	virtual ~tPushBtnAsset();
+	virtual tStream& vfunction5( tStream& s );
 
 	tSpriteCntl field_118;
 };

@@ -15,6 +15,10 @@ public:
 	virtual ~tSpriteCntl();
 	// HYPOTHESIS: a member of this class (the destructor calls it on itself first).
 	void fn_006861a0();
+#ifdef tSpriteCntl_stream	// MATCH-ONLY: one more member here changes the code of 0x0048eb9f
+	// tPushBtnAsset's stream writer (0x00679760) ends with it and returns what it returns.
+	class tStream& fn_006852e0( class tStream& s );
+#endif
 	// t2DMapControl::vfunction42 (0x004ce6bf) calls 0x00685fc0 on its tSpriteCntl at +0x114
 	// with the control; tVariableBtn::vfunction48 (0x004d519f) calls 0x004c99f4, 0x006860f0 and
 	// 0x00685fc0 in turn on its member at +0x144, passing another button's member at +0x11c to the
