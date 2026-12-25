@@ -36,7 +36,8 @@ namespace nSwitch { class tObject_007197c0;
 		int8u field_04[0x1c];
 		tProcedures field_20;
 		tSingleAccessWrapper< std::vector<int16> > field_38;
-		int8u field_50[4];
+		// HYPOTHESIS: the work item slot 3 queues on the thread pool.
+		tCallback<int32>* field_50;
 	};
 
 	typedef char tImpl_size_is_0x54[ sizeof( tAsyncDataHandler::tImpl ) == 0x54 ? 1 : -1 ];

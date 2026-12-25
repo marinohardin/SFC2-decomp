@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0071B000.cpp
-// Functions: 0x0071b4b0 to 0x0071b4b0, 1 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/AsyncDataHandlerImpl.h"
+
+// FUNCTION: STARFLEETOP 0x0071b4b0
+void nSwitch::tAsyncDataHandler::tImpl::fn_slot3( int16 id )
+{
+	tThreadPool::Instance()->QueueWorkItem( field_50, id );
+}
