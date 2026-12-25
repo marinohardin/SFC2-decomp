@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <vector>
 
+#include "unsorted/C_004729a6.h"
 #include "unsorted/tState_Multiplayer.h"
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_0047da06_slots.h"
@@ -219,8 +220,82 @@ void fn_00471a9a()
 	}
 }
 
+extern const char *g_00847e78;	// HYPOTHESIS: the name of the "HostSettings" control group
+// HYPOTHESIS: control numbers and names, one for each of the six players or of a player's six ships.
+extern long g_00848500[ 6 ];
+extern long g_00848518[ 6 ];
+extern long g_00848530[ 6 ];
+extern long g_00848548[ 6 ];
+extern long g_00848560[ 6 ];
+extern long g_00848578[ 6 ];
+extern long g_00848590[ 6 ];
+extern const char *g_008485f0[ 6 ];
+extern const char *g_00848608[ 6 ];
+
+long fn_004d33a8( long arg1, long arg2 );
+void fn_004d3455( long arg1 );
+void fn_004d346f( const char *name, const char *group );
+
 namespace tState_Namespace_Multiplayer
 {
+
+// HYPOTHESIS: sets the controls for the players there are; before field_21fc is set it also
+// empties the player's six ships.
+// FUNCTION: STARFLEETOP 0x00471be3
+void tState_Multiplayer::fn_00471be3()
+{
+	int i;
+	if ( !field_21fc )
+		fn_00471f15();
+	else
+		fn_00471e9f();
+	fn_00472136();
+	for ( i = 0; i < sizeof( g_00848500 ) / sizeof( g_00848500[ 0 ] ); i++ )
+	{
+		fn_004d34c5( g_00848500[ i ], i >= field_2204 );
+		fn_004d34c5( g_00848518[ i ], i >= field_2204 );
+	}
+	if ( !field_21fc )
+	{
+		gObject_0092deb4->vfunction2( 0, -1 );
+		for ( i = 0; i < sizeof( g_00848530 ) / sizeof( g_00848530[ 0 ] ); i++ )
+		{
+			( (C_004729a6_ship *)field_1fa4_entries )[ i ].m_00 = false;
+			( (C_004729a6_ship *)field_1fa4_entries )[ i ].m_04 = -1;
+			( (C_004729a6_ship *)field_1fa4_entries )[ i ].m_08 = "";
+			( (C_004729a6_ship *)field_1fa4_entries )[ i ].m_30 = "";
+			field_978[ i ] = tString( "" );
+			field_af8[ i ] = tString( "" );
+			fn_004d33a8( g_00848530[ i ], 0 );
+			fn_004d34c5( g_00848530[ i ], true );
+			for ( int j = 0; j < 6; j++ )
+				( (int ( * )[ 6 ])field_d94 )[ j ][ i ] = 0;
+		}
+	}
+	field_c78 = tString( "" );
+	field_cb8 = tString( "" );
+	field_cf8 = tString( "" );
+	for ( i = 0; i < 6; i++ )
+	{
+		fn_004d346f( g_008485f0[ i ], (const char *)field_0c );
+		fn_004d346f( g_00848608[ i ], (const char *)field_0c );
+	}
+	if ( !field_11 )
+		fn_004d3340( g_00847e78 );
+	else
+	{
+		for ( i = 0; i < 6; i++ )
+		{
+			fn_004d3455( g_00848548[ i ] );
+			fn_004d3455( g_00848560[ i ] );
+			fn_004d3455( g_00848578[ i ] );
+			fn_004d3455( g_00848590[ i ] );
+		}
+		fn_004d3455( 0x10005 );
+		fn_004d3455( 0x10025 );
+	}
+	fn_0047339f();
+}
 
 // FUNCTION: STARFLEETOP 0x00471e9f
 void tState_Multiplayer::fn_00471e9f()

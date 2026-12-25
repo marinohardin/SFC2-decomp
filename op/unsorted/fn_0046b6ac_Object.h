@@ -39,6 +39,7 @@ public:
 	void fn_0046c0bd( tSurface* surface, const tRect* clip );
 	bool fn_0046c167( int delta );
 	unsigned char fn_0046c18e( const tRect* target, int delta );
+	void fn_0046c34f( tSurface* surface, const tRect* clip );
 	void fn_0046bb9c(fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 );
 	int m00;
 	tMapDisplay::tMapFrame* m04;

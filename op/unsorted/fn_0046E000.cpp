@@ -5,7 +5,9 @@
 
 #include <string>
 
-// The specialization defined further down, declared before its first use.
+// The specializations defined further down, declared before their first use.
+template <>
+bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim );
 template <>
 std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >& std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::assign( const wchar_t* _S, size_type _N );
 
@@ -54,6 +56,45 @@ std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >&
 		_Eos( _N );
 	}
 	return (*this);
+}
+
+// The original's _Grow has no _FROZEN reference-count test, as in std::string's (0x00403dae).
+// FUNCTION: STARFLEETOP 0x0046eb99
+template <>
+bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim )
+{
+	if (max_size() < _N)
+		_Xlen();
+	if (_Trim)
+		_Len = 0;
+	else if (_N < _Len)
+		_Len = _N;
+	if (_Ptr == 0 || _Refcnt( _Ptr ) == 0)
+	{
+		if (_N == 0)
+		{
+			if (_Trim)
+				_Tidy( true );
+			else if (_Ptr != 0)
+				_Eos( 0 );
+			return (false);
+		}
+		if (_Trim)
+		{
+			if (_Res <= 0x1f && _Res >= _N)
+				return (true);
+			_Tidy( true );
+		}
+		else if (_Res >= _N)
+			return (true);
+	}
+	else if (_N == 0)
+	{
+		_Tidy( true );
+		return (false);
+	}
+	_Copy( _N );
+	return (true);
 }
 
 // MATCH-ONLY: a helper that is never called; it uses the two specializations above, so that VC6

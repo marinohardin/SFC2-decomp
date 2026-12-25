@@ -113,3 +113,38 @@ int fn_0046c31b_owner::fn_0046c31b( const fn_0046c31b_owner& other ) const
 {
 	return m00 == other.m00 && m02 == other.m02 && m04 == other.m04 && m06 == other.m06;
 }
+
+// HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of m0c, m54 and the rectangles. It
+// draws one step of the change between the small rectangle (m3c) and the map (m34): m54 is 1 while
+// it opens, 2 while it closes and 0 when it is still.
+// FUNCTION: STARFLEETOP 0x0046c34f
+void fn_0046b6ac_Object::fn_0046c34f( tSurface* surface, const tRect* clip )
+{
+	if ( m0c == 0 )
+		return;
+	switch ( m54 ) {
+	case 2:
+		if ( fn_0046c18e( &m3c, -10 ) ) {
+			if ( fn_0046c167( -20 ) )
+				m54 = 0;
+			fn_0046c055( surface, clip, (int)&m44 );
+		}
+		else
+			fn_0046bf4d( surface, clip, (int)&m44 );
+		m10 = true;
+		return;
+	case 1:
+		if ( fn_0046c167( 20 ) ) {
+			if ( fn_0046c18e( &m34, 10 ) )
+				m54 = 0;
+			fn_0046bf4d( surface, clip, (int)&m44 );
+		}
+		else
+			fn_0046c055( surface, clip, (int)&m44 );
+		m10 = true;
+		break;
+	case 0:
+		fn_0046c0bd( surface, clip );
+		break;
+	}
+}
