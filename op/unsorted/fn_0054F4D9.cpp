@@ -6,13 +6,13 @@
 #include "Switch/Switch.h"
 #include "unsorted/tObject_005d27f1.h"
 
-// HYPOTHESIS: 0x005d2b0b is a member of the object fn_005d27f1 returns, in the form of the three
-// declared in unsorted/tObject_005d27f1.h; it is reached through this cast.
-class fn_005d2b0b_Object
-{
-public:
-	tSmartPtr<nSwitch::tAddress> fn_005d2b0b();
-};
+#include "unsorted/fn_005d2b0b_Object.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // HYPOTHESIS: the class is not known; it is the object at +0x4c of another (0x0057e9db adds 0x4c
 // and jumps here) and sends a message to the address while its byte at +0x3c is set.
