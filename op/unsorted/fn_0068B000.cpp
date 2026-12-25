@@ -11,6 +11,8 @@
 #include "Tiger/tsay.h"
 #include "Tiger/tgthread.h"
 
+// HYPOTHESIS: writes the path into the string, as a "file://" address.
+void fn_0068ae30( tString &s, tPath path );
 fn_0068d830_Item *fn_006903f0( fn_0068ff60_Root *root );
 fn_0068ff60_Root *fn_00690340( char *text, tString &name, fn_0068ff60_Root *root, tDir dir );
 
@@ -94,4 +96,13 @@ void tBrowser::vfunction9( short left, short top, short right, short bottom )
 	field_34.mSet( left, top, right, bottom );
 	// HYPOTHESIS: the browser is the root object of the HTML parse (fn_0068ff60_Root.h).
 	( (fn_0068ff60_Root *)this )->fn_0068b7f0( fn_006903f0( (fn_0068ff60_Root *)this ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0068b920
+void tBrowser::vfunction42( tPath path )
+{
+	tString	s;
+
+	fn_0068ae30( s, path );
+	vfunction43( s );
 }

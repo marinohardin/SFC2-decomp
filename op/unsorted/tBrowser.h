@@ -44,6 +44,9 @@ public:
 	virtual void vfunction41();	// HYPOTHESIS: 0x0068b120, claimed as fn_0068b120 below
 	// HYPOTHESIS: 0x0068b920: takes the path of the page loaded; 0x0068b3d0 passes it by value.
 	virtual void vfunction42( tPath path );
+	// HYPOTHESIS: 0x00726ca0, a body shared with other classes; 0x0068b920 hands it the string
+	// that fn_0068ae30 made of the path.
+	virtual void vfunction43( tString &s );
 	void fn_0068b9c0( tString &anchor );	// HYPOTHESIS: goes to the anchor named after the page's "#"
 	// 0x0068b200: an event of type 4 over a link of the page loads the link's target.
 	virtual bool vfunction31( c_tListBox_Base_Event *event );
