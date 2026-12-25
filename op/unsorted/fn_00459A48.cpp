@@ -9,6 +9,7 @@
 #include "unsorted/fn_0090bed8_type.h"
 #include <stdio.h>
 #include "unsorted/fn_005fb1e5_erase.h"
+#include "unsorted/fn_0045cabb_map.h"
 
 extern int g_00842c70;	// the ShowNetCommands setting; negative until it is read
 extern int g_00842c74;	// the StoreNetCommands setting; negative until it is read

@@ -311,6 +311,31 @@ fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X
 
 
 
+#include "unsorted/fn_0045cabb_map.h"
+#include "unsorted/fn_0042511e_tree.h"
+
+// MATCH-ONLY: the tree's set-up is claimed as fn_0042511e_tree's (0x0042511e); inline, so the
+// constructor below calls that body and this unit emits no _Init of its own.
+template<> inline void std::map<int, int>::_Imp::_Init()
+{
+	((fn_0042511e_tree*)this)->fn_0042511e();
+}
+
+// The constructor of std::map<int, int> from its predicate and allocator.
+// FUNCTION: STARFLEETOP 0x0045cabb
+template<> std::map<int, int>::map(const std::less<int>& pred, const std::allocator<int>& al)
+	: _Tr(pred, false, al)
+{
+}
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the constructor above.
+#pragma inline_depth( 0 )
+void fn_0045cabb_use(const std::less<int>& pred, const std::allocator<int>& al)
+{
+	std::map<int, int> map(pred, al);
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x0045cade
 int *fn_0045cade_object::fn_0045cade(char *key)
 {
