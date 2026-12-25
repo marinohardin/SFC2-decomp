@@ -88,15 +88,15 @@ tOutput::tOutput( int32u initSize )
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00576da6_owner
-{
-public:
-	int * fn_00576da6();
+#include "unsorted/fn_00576da6_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0x64];
-	int	m_64;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00576da6
 int * fn_00576da6_owner::fn_00576da6()

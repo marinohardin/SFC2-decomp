@@ -69,8 +69,8 @@ public:
 	virtual void vfunction37();
 	// HYPOTHESIS: takes an int: 0x005352d5 passes one, and 0x0047ff4e pushes a 0.
 	// MATCH-ONLY: tState_Skirmish's partial 0x0047ff4e is written without the argument and scores
-	// lower with a default one, so only the units of 0x005352d5 and 0x0046f197 see it.
-#if defined( fn_00535000_cpp ) || defined( tState_Multiplayer_cpp )
+	// lower with a default one, so only the units of 0x005352d5, 0x0046f197 and 0x0047f141 see it.
+#if defined( fn_00535000_cpp ) || defined( tState_Multiplayer_cpp ) || defined( fn_0047F000_cpp )
 	virtual void vfunction38(int n);
 #else
 	virtual void vfunction38();

@@ -33,7 +33,13 @@ public:
         bool field_11;
     };
 
+    // HYPOTHESIS: the constructor (0x005d3cc3) and 0x005d4523 take one argument each, of a type not
+    // known; 0x0047f141 passes 0 to both.
+    tServerManager(int param_1);
     virtual ~tServerManager();
+    void fn_005d428b();
+    void fn_005d449a();
+    void fn_005d4523(int param_1);
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
     // destructor is used here.

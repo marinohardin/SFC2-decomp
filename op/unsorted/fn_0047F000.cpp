@@ -1,3 +1,4 @@
+#define fn_0047F000_cpp	// MATCH-ONLY: see vfunction38 in unsorted/tObject_0092deb4.h
 #include <string>
 #include "Common/Object.h"
 #include "unsorted/tState_Skirmish.h"
@@ -104,6 +105,99 @@ public:
 
 extern fn_0090e008_object *g_0090e008;
 
+#include "Common/Settings.h"
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Tiger/tstring.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_00576da6_owner.h"
+#include "unsorted/fn_00898c24_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tMyApp.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tServerManager.h"
+
+tSettings *fn_005d481f();
+
+// HYPOTHESIS: the cursor of each race, "starrow" first.
+extern const char *g_0084a458[];
+
+// The game's application object, a tMyApp; unsorted/fn_0040C26C.cpp declares it with this class.
+class fn_0040c28c_object;
+extern fn_0040c28c_object g_00898c28;
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare:
+// 0x0047f141 stores no exception state before the call that destroys the access pointer's tOptex.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/tCharacterCtlrS.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e *>(this)->Done();
+}
+
+// Loads the chosen campaign and starts the server for it.
+// FUNCTION: STARFLEETOP 0x0047f141
+void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047f141()
+{
+    m_0xa5 = true;
+    if (!m_0xa7)
+    {
+        gObject_0090b730.fn_0060ca42(4);
+        fn_005d481f()->SelectProfile(std::string("SinglePlayer"));
+
+        tSFCFileDatabaseMgr *databaseMgr = fn_00576475();
+        if (databaseMgr->Load(m_0x3c))
+        {
+            // The cast names 0x00576da6 by its claim, which is written on a view of the manager.
+            tCampaignInfo &campaign = *(tCampaignInfo *)((fn_00576da6_owner *)databaseMgr)->fn_00576da6();
+            tString name(campaign.m_e4);
+            gObject_0092deb4->vfunction4(name);
+            gObject_0092deb4->vfunction38(campaign.m_f4);
+            gObject_0092deb4->vfunction26(campaign.m_bc);
+            g_00898c24->vfunction9(g_0084a458[campaign.m_f4]);
+            m_0xa6 = true;
+            m_0x0d = true;
+
+            // MATCH-ONLY: 0x0047f05d ignores the object the original loads into ecx for it, and is
+            // claimed as a plain function.
+            union { std::string (__stdcall *plain)(int); std::string (tState_SingleCampaignSelector::*member)(int); } loading;
+            loading.plain = ::fn_0047f05d;
+            m_0x10 = (this->*loading.member)(gObject_0092deb4->vfunction39());
+            fn_004d31ed(m_0x10.c_str(), 1, 0, 640, 480);
+            ((tMyApp *)&g_00898c28)->vfunction24();
+
+            (*gObject_0092deb4->fn_004d16b2()).FUN_0042a535(name.mCharStr());
+            (*gObject_0092deb4->fn_004d16b2()).FUN_0042a5ad(name.mCharStr());
+
+            if (g_0090e008 == 0)
+            {
+                g_0090e008 = (fn_0090e008_object *)new tServerManager(0);
+                ((tServerManager *)g_0090e008)->fn_005d428b();
+                ((tServerManager *)g_0090e008)->fn_005d4523(0);
+                ((tServerManager *)g_0090e008)->fn_005d449a();
+            }
+            m_0xad = true;
+        }
+    }
+}
+
 // HYPOTHESIS: a member of the single campaign selector (it calls 0x0047ebca on its own object).
 // FUNCTION: STARFLEETOP 0x0047f41e
 void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_0047f41e()
@@ -111,6 +205,10 @@ void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_
     fn_00576475()->Delete(m_0x3c);
     fn_0047ebca();
 }
+
+// MATCH-ONLY: the four getters ignore the object the original loads into ecx for them, and are
+// claimed as plain functions.
+typedef const std::string &(__fastcall *fn_004bdcb7_call)(c_005cf073_Object *object);
 
 // FUNCTION: STARFLEETOP 0x0047f439
 void c_0047f439_Owner::fn_0047f439(int code)
@@ -120,26 +218,22 @@ void c_0047f439_Owner::fn_0047f439(int code)
     switch (code) {
     case 5: {
         const char *p = s.c_str();
-        fn_004bdc4d();
-        fn_0047f62e(p, fn_004bdcbd());
+        fn_0047f62e(p, ((fn_004bdcb7_call)fn_004bdcbd)(fn_004bdc4d()));
         break;
     }
     case 6: {
         const char *p = s.c_str();
-        fn_004bdc4d();
-        fn_0047f62e(p, fn_004bdcc3());
+        fn_0047f62e(p, ((fn_004bdcb7_call)fn_004bdcc3)(fn_004bdc4d()));
         break;
     }
     case 9: {
         const char *p = s.c_str();
-        fn_004bdc4d();
-        fn_0047f62e(p, fn_004bdcc9());
+        fn_0047f62e(p, ((fn_004bdcb7_call)fn_004bdcc9)(fn_004bdc4d()));
         break;
     }
     default: {
         const char *p = s.c_str();
-        fn_004bdc4d();
-        fn_0047f62e(p, fn_004bdcb7());
+        fn_0047f62e(p, ((fn_004bdcb7_call)fn_004bdcb7)(fn_004bdc4d()));
         break;
     }
     }
