@@ -41,6 +41,8 @@ public:
 	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
 	// header still has it as void vfunction76()). The second argument is popped and never read.
 	virtual float vfunction76(float amount, int param_2);
+	// Slot 71's override (0x0045600f), with the base's signature.
+	virtual float vfunction72();
 	// vftable slot 38 (body at 0x0045604d): the periodic update.
 	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a member of this class: it lies between this class's functions, reads +0xb0 and

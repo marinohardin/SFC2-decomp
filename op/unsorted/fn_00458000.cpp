@@ -16,10 +16,11 @@ struct fn_004584d9_Header
     long m78;
 };
 
-// HYPOTHESIS: slot 38 of the object at 0x0092deb4 takes one argument here; tObject_0092deb4.h
-// declares it with none. The cast calls through a vcall thunk, so fn_0045860b stays partial until
-// the header declares the argument and the call is written directly.
-typedef void (tObject_0092deb4::*tSlot38)(long a);
+
+
+
+
+
 
 #include "unsorted/fn_0045849e_Object.h"
 // The declaration that stood here is in that header; the blank lines keep this unit's
@@ -118,7 +119,7 @@ bool fn_0045849e_Object::fn_00458562(const char* aName)
 int fn_0045849e_Object::fn_0045860b()
 {
     if (m00 == 2) {
-        (gObject_0092deb4->*(tSlot38)&tObject_0092deb4::vfunction38)(m04);
+        reinterpret_cast<fn_0047da06_slots*>(gObject_0092deb4)->vfunction38(m04);
         if (m08) {
             m08->mClose();
             m08->mDispose();

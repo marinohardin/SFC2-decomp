@@ -167,6 +167,19 @@ float tTransporterSystem::vfunction76(float amount, int param_2)
 	return amount;
 }
 
+// FUNCTION: STARFLEETOP 0x0045600f
+float tTransporterSystem::vfunction72()
+{
+	float result = 0.0f;
+	if (field_45) {
+		int working = fn_00455db3();
+		for (int i = 0; i < working; i += 5)
+			result += 0.5f;
+		return result;
+	}
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x0045604d
 void tTransporterSystem::vfunction39(float param_1)
 {
