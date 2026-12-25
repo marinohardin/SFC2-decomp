@@ -14,11 +14,11 @@
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/tAddressMgr.h"
 
-// MATCH-ONLY: never called; VC6 emits the library's ~locale here, so that it is known not to throw
-// when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
-void fn_0057b07e_locale_use( std::locale* locale )
+// MATCH-ONLY: never called; VC6 emits the library string's _Tidy here, so that it is known not to
+// throw when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_0057b07e_tidy_use( std::string* text )
 {
-	locale->~locale();
+	text->~basic_string();
 }
 
 using nException::tBaseException;
