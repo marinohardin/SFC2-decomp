@@ -45,14 +45,13 @@ public:
 	nSwitch::tSwitch* field_1c;
 };
 
-// HYPOTHESIS: the element of tMissionComplete's field_214: a character and the medal it is awarded.
-struct fn_0059ed42_elem
-{
-	fn_0059ed42_elem( const nDatabase::tID& id, int32 medal ) : m_00( id ), m_10( medal ) {}
+#include "unsorted/fn_0059ed42_elem.h"
 
-	nDatabase::tID m_00;
-	int32 m_10;
-};
+
+
+
+
+
 
 // For each team of the mission whose character is among those given: asks for the bases it lost to
 // be removed and the character to be killed, or keeps an update of the team for later.
