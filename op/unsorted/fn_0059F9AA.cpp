@@ -13,7 +13,13 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0054d080_owner.h"
+#include "unsorted/fn_005a2b4a_owner.h"
+#include "unsorted/fn_005a325d_owner.h"
+#include "unsorted/fn_005a616c_class.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexUpdateRequest.h"
+#include "unsorted/nStoredProcedureArguments__tRequestBaseTransitionVictoryPointAdjustment.h"
 #include "unsorted/nStoredProcedureArguments__tRequestPlaceBase.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
@@ -43,6 +49,15 @@ public:
 	virtual void vfunction1();
 	virtual void vfunction2();
 	virtual void vfunction3( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+};
+
+// HYPOTHESIS: the object at +0xd4 of the score relay (0x005a325d returns its address). 0x005a506d
+// makes the news text about a hex from a name and the hex point; it returns the tIdiom 0x005a61c0
+// takes.
+class fn_005a506d_owner
+{
+public:
+	tIdiom fn_005a506d( std::string name, tHexPoint location );
 };
 
 // The callback for message 4, the request to place a base: keeps its two identifiers and its last
@@ -134,6 +149,49 @@ void nAsyncScoreProcedures::tPlaceBase::fn_0059fd53( const nDataStore::tBuffer* 
 	else
 	{
 		nLog::error << "Tried to update a character, but failed" << nLog::report;
+		throw;
+	}
+}
+
+// The callback for message 7, the map hex asked for: stores field_68 in the hex and writes it back.
+// MATCH-ONLY: the exe folds the getter of the response's hex (+0x10) with
+// tMetaClientMapQueue::fn_0058c2e1 (0x0058c2e1); the cast calls it under that name.
+// FUNCTION: STARFLEETOP 0x0059fe58
+void nAsyncScoreProcedures::tPlaceBase::fn_0059fe58( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+	fn_00719050();
+
+	tMetaMapHex hex( (const tMetaMapHex&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() );
+	hex.fn_0053a546( field_68 );
+
+	nStoredProcedureArguments::tMetaMapHexUpdateRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ), hex );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0xc, &request );
+}
+
+// The callback for message 8, the answer to the hex written back: reports the news and asks the map
+// to adjust the victory points for the base.
+// HYPOTHESIS: fn_005a2b4a_owner and fn_005a325d_owner are both placeholder classes of the relay.
+// FUNCTION: STARFLEETOP 0x0059ff99
+void nAsyncScoreProcedures::tPlaceBase::fn_0059ff99( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+	fn_00719050();
+
+	if( response.GetResult() == nSwitch::tResponse::kSuccess )
+	{
+		fn_005a616c_class().fn_005a61c0( ( (fn_005a506d_owner*)( (fn_005a325d_owner*)field_44 )->fn_005a325d() )->fn_005a506d( ( (fn_005a2b4a_owner*)field_44 )->fn_005a2b6d( field_6c ), field_70.m_18 ), 0, 3, 3, 0 );
+
+		nStoredProcedureArguments::tRequestBaseTransitionVictoryPointAdjustment request( field_70.m_18, field_68, field_6c, 0 );
+		field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0xe, &request );
+	}
+	else
+	{
+		nLog::error << "Tried to update a hex, but failed" << nLog::report;
 		throw;
 	}
 }

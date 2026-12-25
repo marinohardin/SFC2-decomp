@@ -111,17 +111,17 @@ void fn_005a3003_owner::fn_005a31fe( nAsyncScoreProcedures::tRemoveBase **out )
 	*out = new nAsyncScoreProcedures::tRemoveBase();
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
-class fn_005a325d_owner
-{
-public:
-	int *fn_005a325d();
+#include "unsorted/fn_005a325d_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x8];
-	int	m_d4;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a325d
 int *fn_005a325d_owner::fn_005a325d()
