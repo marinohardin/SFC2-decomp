@@ -17,6 +17,7 @@ namespace nAsyncNewsProcedures { class tTurnBreak : public nSwitch::tAsyncProced
 		virtual void vfunction5();
 		// HYPOTHESIS: the callback the constructor registers for message 1.
 		void fn_005a5b55( const nDataStore::tBuffer* buffer );
+		void fn_005a5baf();
 
 	protected:
 		nStoredProcedureArguments::tTurnAnnouncement field_44;
