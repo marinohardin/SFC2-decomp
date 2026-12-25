@@ -203,6 +203,59 @@ inline std::vector< tObject* >& fn_0046bacc_objects( fn_005717f7_vector& v )
 	return *(std::vector< tObject* >*)&v;
 }
 
+#include "Tiger/tstring.h"
+#include "unsorted/tHelpMgr_Base.h"
+#include "unsorted/tMapObject.h"
+
+int fn_0046aa04();
+int fn_0046aa0a();
+
+extern tHelpMgr_Base *g_009252b4;
+// HYPOTHESIS: names by the object's type: m04 in 0x0046b995, m0c in 0x0046be61.
+extern const char* g_00846c00[];
+
+// MATCH-ONLY: tRect::mPointInside, which the original inlines here; tVisObject.h declares it out of
+// line for the unit that claims its copy at 0x004c855e.
+inline unsigned char fn_0046b995_inside( const tRect& rect, int x, int y )
+{
+	return ( ( rect.left <= (short)x ) && ( rect.top <= (short)y )
+		&& ( rect.right > (short)x ) && ( rect.bottom > (short)y ) );
+}
+
+// HYPOTHESIS: a member of the class above, from its use of m04, m10 and the vector at 0x1c. It
+// hands the help manager the name of the object under the mouse, or an empty string.
+// FUNCTION: STARFLEETOP 0x0046b995
+void fn_0046b6ac_Object::fn_0046b995()
+{
+	if ( !m04 )
+		return;
+	if ( m10 ) {
+		m10 = false;
+		((tVisObject*)m04)->fn_0045f4c2();
+	}
+	tString name;
+	if ( m0c == 1 ) {
+		int x = fn_0046aa04();
+		int y = fn_0046aa0a();
+		if ( fn_0046b995_inside( m34, x, y ) ) {
+			std::vector< tMapObject* >& objects = *(std::vector< tMapObject* >*)&m1c;
+			int i = objects.size();
+			while ( i-- != 0 ) {
+				if ( !objects[i]->m28 )
+					continue;
+				tPoint point = fn_0046bdbf( objects[i]->m20, objects[i]->m24 );
+				tRect rect( -5, -5, 5, 5 );
+				rect.mOffset( point.x, point.y );
+				if ( fn_0046b995_inside( rect, x, y ) ) {
+					name = g_00846c00[objects[i]->m04];
+					break;
+				}
+			}
+		}
+	}
+	g_009252b4->fn_004c51fb( name.mCharStr() );
+}
+
 // HYPOTHESIS: a member of the class above, from its adjacency and its use of the vector at 0x1c.
 
 // FUNCTION: STARFLEETOP 0x0046bacc
@@ -314,13 +367,32 @@ void fn_0046bc50_Object::fn_0046bc72( int index, int param1, int param2 )
 	}
 }
 
+// HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of m08, m0a and the rectangle at
+// 0x34; it draws the lines of the map's grid, every second one when the cells are small.
+// FUNCTION: STARFLEETOP 0x0046bcbc
+void fn_0046b6ac_Object::fn_0046bcbc( tSurface* surface, const tRect* clip )
+{
+	if ( m0a == 0 || m08 == 0 )
+		return;
+
+	int step = m34.mWidth() / m08 < 10 ? 2 : 1;
+	tPoint first = fn_0046bdbf( 0, 0 );
+	for ( int row = 0; row < m0a; row += step ) {
+		tPoint last = fn_0046bdbf( m08 - 1, row );
+		surface->fn_006757f0( 0x18c6, first.x, last.y, last.x, last.y, 1, clip );
+	}
+
+	step = m34.mHeight() / m0a < 10 ? 2 : 1;
+	for ( int column = 0; column < m08; column += step ) {
+		tPoint last = fn_0046bdbf( column, m0a - 1 );
+		surface->fn_006757f0( 0x18c6, last.x, first.y, last.x, last.y, 1, clip );
+	}
+}
+
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/fn_004D3143.h"
 
 void fn_004d334f( long arg1 );
-
-// HYPOTHESIS: names by the object's m0c.
-extern const char* g_00846c00[];
 
 // HYPOTHESIS: the first two parameters are the surface and the clip rectangle, declared int as
 // 0x0046bc50 passes them on.
@@ -339,6 +411,8 @@ void fn_0046bc50_Object::fn_0046be61( int param1, int param2, tMapObject* object
 
 // HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of the rectangle at 0x34; it maps
 // a cell to the point at its middle, with the shorts at 0x08 and 0x0a as the numbers of cells.
+// HYPOTHESIS: partial: the original loads bottom and top after the division for the width; this
+// build schedules the two loads before it. The instructions are otherwise the same.
 // FUNCTION: STARFLEETOP 0x0046bdbf
 tPoint fn_0046b6ac_Object::fn_0046bdbf( int column, int row )
 {

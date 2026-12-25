@@ -10,6 +10,7 @@
 #include "unsorted/tReconnector.h"
 #include "unsorted/tPlayingTeamInfo.h"
 #include "unsorted/fn_005d97a8_object.h"
+#include "unsorted/fn_0046b6ac_Object.h"
 
 // HYPOTHESIS: derives from tGameState (12 bytes: vtable, the list link, the number). The vtable
 // at 0x0079f9f0 has 22 slots: tGameState's 19, which this class overrides at slots 1, 2, 3, 5, 12
@@ -18,16 +19,6 @@
 // The members are placed by the offsets the constructor (0x0047f7b5) and the recovered bodies use.
 // The object is a static (constructed at 0x00482a0e, pointer kept at 0x00915540), so no
 // allocation size records its size: no size check is written. Members not seen are left as gaps.
-// HYPOTHESIS: the object 0x0046b650 initializes; the original class is not known.
-class fn_0046b650_Object
-{
-public:
-	fn_0046b650_Object();
-	~fn_0046b650_Object();	// 0x0046b6ac
-	void fn_0046b731();
-	int fn_0046b995();
-	char			fUnknown_00[0x4c];
-};
 
 // HYPOTHESIS: 0x14 bytes at 0x1124 and 0x1138: an allocator byte, three words and a count, all
 // zeroed by the constructor; the original class is not known. Its destructor is 0x005d97a8, claimed
@@ -143,9 +134,9 @@ public:
 	// second to 1, and 0x004804c5 reads the first as the number of ships less one.
 	int				field_0x1200[5];
 	int				field_0x1214[5];
-	// The object 0x0046b650 initializes (0x4c bytes at least).
-	fn_0046b650_Object	field_0x1228;
-	char			fUnknown_1274[0x18];
+	// The object 0x0046b650 initializes (0x58 bytes).
+	fn_0046b6ac_Object	field_0x1228;
+	char			fUnknown_1280[0xc];
 	// HYPOTHESIS: 0x00482688 copies the second to the first.
 	long			field_0x128c;
 	long			field_0x1290;
