@@ -166,6 +166,7 @@ public:
 	tBrowserAsset();
 	virtual ~tBrowserAsset();
 	virtual tStream& vfunction5( tStream& s );	// 0x0067bde0
+	virtual tStream& vfunction6( tStream& s );	// 0x0067be90
 
 	tString field_60;	// HYPOTHESIS: a name
 	int field_88;
@@ -181,6 +182,8 @@ class tGenericBmpAsset : public tBmpAsset
 public:
 	tGenericBmpAsset();
 	virtual ~tGenericBmpAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067c1a0
+	virtual tStream& vfunction6( tStream& s );	// 0x0067c260
 
 	tString field_70;	// HYPOTHESIS: a name
 };
