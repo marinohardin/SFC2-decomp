@@ -235,7 +235,7 @@ public:
 		{
 			_Erase( _Right( next ) );
 			next = _Left( next );
-			((fn_007225a0_object *)&_Value( root ))->fn_007225a0( 0 );	// the pair's deleting destructor
+			std::_Destroy( &_Value( root ) );	// calls the pair's deleting destructor (0x007225a0)
 			_Freenode( root );
 		}
 	}
