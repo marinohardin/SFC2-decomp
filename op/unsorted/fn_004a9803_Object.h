@@ -16,6 +16,8 @@ public:
 	unsigned short fn_004380e2( bool param_1 );
 	// 0x00437a2f reads the count as a signed word and the choice as a byte.
 	void fn_00437a2f( short param_1, bool param_2 );
+	// HYPOTHESIS: (count, team, the attacker kept at +0xa0); its caller is not written yet.
+	bool fn_00437a72( short param_1, int param_2, int param_3 );
 	float fn_00438105();
 
 	// HYPOTHESIS: the roles of the members.

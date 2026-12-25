@@ -8,6 +8,12 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kCaptureShip.h"
 #include "unsorted/tBridgeGroupSystem.h"
+#include "unsorted/tBridgeSystem.h"
+#include "unsorted/tFlagBridgeSystem.h"
+#include "unsorted/tEmergencyBridgeSystem.h"
+#include "unsorted/tAuxilliaryControlSystem.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tAuctionItem.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "Tiger/tcrandsequence.h"
 
@@ -266,6 +272,115 @@ void fn_004a9803_Object::fn_00437a2f( short param_1, bool param_2 )
 		field_94 = count;
 	else
 		field_9c = count;
+}
+
+// MATCH-ONLY: the scale 32.0f at 0x007961b0, read as a global that a call could change, as
+// 0x00438070 needs it; a literal was not tried here.
+extern float g_007961b0;
+
+// HYPOTHESIS: adds boarding parties of a team to the owner's side or to the attackers' side.
+// FUNCTION: STARFLEETOP 0x00437a72
+bool fn_004a9803_Object::fn_00437a72( short param_1, int param_2, int param_3 )
+{
+	short count = (short)(param_1 * g_007961b0);
+	vfunction33_result *ship = field_2c->vfunction108();
+	if( ship )
+	{
+		int team = ship->field_60;
+		int relation = gObject_0090be60->fn_00427581( team, param_2 );
+		bool friendly = relation == 1 || relation == 2 || relation == 3;
+		int total;
+		if( friendly )
+		{
+			total = (int)(field_94 + count);
+		}
+		else
+		{
+			// The callee is a one-line setter of the dword at +0xa0 that the linker shares.
+			if( field_9c == 0.0f && count > 0 )
+				reinterpret_cast< tAuctionItem * >( this )->fn_00420f3c( param_3 );
+			total = (int)(field_9c + count);
+		}
+		if( friendly )
+			field_94 = total;
+		else
+			field_9c = total;
+		return true;
+	}
+	return false;
+}
+
+// HYPOTHESIS: takes damage off the four bridges, the emergency bridge first; returns whether all
+// of them are marked at +0x80.
+// FUNCTION: STARFLEETOP 0x00437b32
+int tBridgeGroupSystem::fn_00437b32( int param_1 )
+{
+	int first = field_b0 ? field_b0->vfunction10() : 0;
+	int second = field_b4 ? field_b4->vfunction10() : 0;
+	int third = field_b8 ? field_b8->vfunction10() : 0;
+	int fourth = field_bc ? field_bc->vfunction10() : 0;
+	if( param_1 > 0 && first + second + third + fourth > 0 )
+	{
+		if( third > 0 && !static_cast< tEmergencyBridgeSystem * >( field_b8 )->field_80 )
+		{
+			if( param_1 >= third )
+			{
+				static_cast< tEmergencyBridgeSystem * >( field_b8 )->field_80 = true;
+				param_1 -= third;
+			}
+			else
+			{
+				field_b8->vfunction53( param_1 );
+				param_1 = 0;
+			}
+		}
+		if( fourth > 0 && param_1 > 0 && !static_cast< tAuxilliaryControlSystem * >( field_bc )->field_80 )
+		{
+			if( param_1 >= fourth )
+			{
+				static_cast< tAuxilliaryControlSystem * >( field_bc )->field_80 = true;
+				param_1 -= fourth;
+			}
+			else
+			{
+				field_bc->vfunction53( param_1 );
+				param_1 = 0;
+			}
+		}
+		if( first > 0 && param_1 > 0 && !static_cast< tBridgeSystem * >( field_b0 )->field_80 )
+		{
+			if( param_1 >= first )
+			{
+				static_cast< tBridgeSystem * >( field_b0 )->field_80 = true;
+				param_1 -= first;
+			}
+			else
+			{
+				field_b0->vfunction53( param_1 );
+				param_1 = 0;
+			}
+		}
+		if( second > 0 && param_1 > 0 && !static_cast< tFlagBridgeSystem * >( field_b4 )->field_80 )
+		{
+			// The original damages field_b0 here, not field_b4.
+			if( param_1 >= second )
+				static_cast< tFlagBridgeSystem * >( field_b4 )->field_80 = true;
+			else
+				field_b0->vfunction53( param_1 );
+		}
+	}
+	else if( first + second + third + fourth <= 0 )
+	{
+		if( field_b4 )
+			static_cast< tFlagBridgeSystem * >( field_b4 )->field_80 = true;
+		if( field_b0 )
+			static_cast< tBridgeSystem * >( field_b0 )->field_80 = true;
+		if( field_b8 )
+			static_cast< tEmergencyBridgeSystem * >( field_b8 )->field_80 = true;
+		if( field_bc )
+			static_cast< tAuxilliaryControlSystem * >( field_bc )->field_80 = true;
+	}
+	return reinterpret_cast< fn_00437cdd_owner * >( this )->fn_00437cdd();
 }
 
 // FUNCTION: STARFLEETOP 0x00437cdd
