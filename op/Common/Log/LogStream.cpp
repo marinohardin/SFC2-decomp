@@ -249,6 +249,28 @@ void tLogStream::tStreamBuf::LockAccess( bool lock )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006febb0
+void tLogStream::tStreamBuf::RunCommand()
+{
+	if( fCommand == "%%" )
+	{
+		Report();
+	}
+	else if( !fLockType )
+	{
+		if( fCommand == "%warning%" )
+			fEventType = tLog::kWarningEvent;
+		else if( fCommand == "%error%" )
+			fEventType = tLog::kErrorEvent;
+		else if( fCommand == "%info%" )
+			fEventType = tLog::kInformationEvent;
+		else if( fCommand == "%audit_success%" )
+			fEventType = tLog::kAuditSuccess;
+		else if( fCommand == "%audit_fail%" )
+			fEventType = tLog::kAuditFailure;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006feda0
 void tLogStream::tStreamBuf::SetEventType( tLog::tEventType eventType )
 {
