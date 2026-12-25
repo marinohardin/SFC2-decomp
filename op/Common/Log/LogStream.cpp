@@ -49,9 +49,8 @@ tLogStream::tStreamBuf::tStreamBuf( tLog* eventLog )
 	, fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
 {}
 
-// MATCH-ONLY: the destructor (0x006fe620) is implicit; its two inlined basic_string::_Tidy calls
-// lack the toolchain's _FROZEN test (0x00708820), so it is unclaimed.
 // FUNCTION: STARFLEETOP 0x006fe600
+// FUNCTION: STARFLEETOP 0x006fe620
 tLogStream::tStreamBuf::~tStreamBuf()
 {}
 

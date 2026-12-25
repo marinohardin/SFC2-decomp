@@ -289,6 +289,28 @@ void tDatabaseObject::RemoveFromDB()
 		fLockEvent->Signal();
 }
 
+// FUNCTION: STARFLEETOP 0x006fb250
+bool tDatabaseObject::Lock( int32u lockId )
+{
+	tOptex::tGuard guard( &fAccess );
+
+// MATCH-ONLY: the validate below carries line 192 in the exe; the file's own numbering resumes after it.
+#line 192
+	validate( fLockEvent );
+#line 301
+	if( fLockID == 0 )
+	{
+		AddReference();
+		fLockEvent->Reset();
+		fLockID = lockId;
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
 #line 213
 // FUNCTION: STARFLEETOP 0x006fb3f0
 void tDatabaseObject::UnLock()
