@@ -73,7 +73,7 @@ extern float g_00796ebc;
 // FUNCTION: STARFLEETOP 0x00414bfa
 void tEntityShip::fn_00414bfa(tNetMsg *aMsg)
 {
-	// HYPOTHESIS: the original passes the centre as a short
+	// HYPOTHESIS: the original calls a member (mov ecx, esi before the second call), its centre a short
 	bool (__stdcall *angleTest)(short, short, int) = (bool (__stdcall *)(short, short, int))fn_00414bab;
 	double now = g_00c7c148;
 	double last = field_ac0;
