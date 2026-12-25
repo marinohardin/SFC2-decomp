@@ -9,7 +9,10 @@
 #if !defined( nSwitch__tUniqueName_h )
 #define nSwitch__tUniqueName_h
 
+#include <vector>
+
 #include "Common/DataStore/Streamable.h"
+#include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: an array of characters: its address is passed to strlen.
 extern const char g_00860c24[];
@@ -36,8 +39,11 @@ namespace nSwitch
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		// HYPOTHESIS: members not recovered.
-		int8u field_0c[0x24];
+		// The destructor 0x00715750 locks and destroys the optex and frees the vector.
+		// HYPOTHESIS: the members' names and the vector's element type; its elements have no
+		// destructor.
+		tOptex fAccess;
+		std::vector<int8u> field_20;
 	};
 
 };
