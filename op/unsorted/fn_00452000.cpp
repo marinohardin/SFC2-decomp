@@ -4,6 +4,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tShip.h"
 #include "unsorted/tHexPoint.h"
+#include "unsorted/fn_00452794_erase.h"
 
 // Empties the hold items (tStoresState's destructor calls it).
 // MATCH-ONLY: the original's erase is the one claimed for vector<tHexPoint> (0x00452794), whose

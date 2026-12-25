@@ -11,6 +11,7 @@
 #include "unsorted/tCommandTacticOverrun.h"
 #include "unsorted/tCommandTacticSnipe.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_00450af3_tree.h"	// MATCH-ONLY: the claimed assignment of the notifiees' set
 
 extern tEntityMgr g_008e1060;
 extern float g_007962f8;	// 10.0f

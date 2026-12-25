@@ -10,6 +10,7 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/fn_00454fc9_Object.h"
+#include "unsorted/fn_00450af3_tree.h"	// MATCH-ONLY: the claimed assignment of the notifiees' set
 
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
