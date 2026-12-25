@@ -222,6 +222,8 @@ void fn_00471a9a()
 
 extern const char *g_00847e78;	// HYPOTHESIS: the name of the "HostSettings" control group
 // HYPOTHESIS: control numbers and names, one for each of the six players or of a player's six ships.
+extern long g_008484b8[ 6 ];
+extern long g_008484e8[ 6 ];
 extern long g_00848500[ 6 ];
 extern long g_00848518[ 6 ];
 extern long g_00848530[ 6 ];
@@ -310,6 +312,41 @@ void tState_Multiplayer::fn_00471e9f()
 		fn_004d34e8( (long)g_008485c0[ i ], field_0c, 1 );
 		fn_004d34e8( (long)g_008485d8[ i ], field_0c, 1 );
 	}
+}
+
+// HYPOTHESIS: empties the six players' values and resets their controls.
+// FUNCTION: STARFLEETOP 0x00471f15
+void tState_Multiplayer::fn_00471f15()
+{
+	for ( int i = 0; i < 6; i++ )
+	{
+		field_98[ i ] = tString( "" );
+		fn_004d34c5( g_008484a0[ i ], true );
+		fn_004d33a8( g_008484a0[ i ], 0 );
+		if ( field_11 && i < field_2208 && !( field_2200 & 4 ) )
+			fn_004d34e8( (long)g_008485a8[ i ], field_0c, 0 );
+		else
+			fn_004d34e8( (long)g_008485a8[ i ], field_0c, 1 );
+		fn_004d33a8( g_008484e8[ i ], 0 );
+		fn_004d34e8( (long)g_008485c0[ i ], field_0c, 1 );
+		fn_004d34e8( (long)g_008485d8[ i ], field_0c, 1 );
+		for ( int j = 0; j < 6; j++ )
+			fn_004d33a8( g_008484b8[ j ], fn_0046f24b( j ) );
+		field_218[ i ] = tString( "0" );
+		( (int *)field_398 )[ i ] = 0;
+		field_3b0[ i ] = tString( "" );
+		field_530[ i ] = 0;
+		field_8d8[ 0x18 + i ] = 0;
+		if ( field_11 )
+		{
+			fn_004d3455( g_00848548[ i ] );
+			fn_004d3455( g_00848560[ i ] );
+			fn_004d3455( g_00848578[ i ] );
+			fn_004d3455( g_00848590[ i ] );
+		}
+	}
+	*(int *)&field_1f78[ 4 ] = 0;
+	*(int *)&field_1f78[ 8 ] = 0;
 }
 
 }	// namespace tState_Namespace_Multiplayer

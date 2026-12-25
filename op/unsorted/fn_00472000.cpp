@@ -10,6 +10,14 @@
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kSetPlayerFleetInfo.h"
+#include <string>
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_004309ad_Object.h"
+#include "unsorted/fn_0045d3ad_Object.h"
+#include "unsorted/fn_0090bed8_type.h"
+
+const char *fn_0060e0cf( short aIndex );
+C_0060e11e *fn_0060e11e();
 
 // HYPOTHESIS: six control numbers, one for each of a player's ships.
 extern long g_00848530[6];
@@ -52,6 +60,57 @@ void tState_Multiplayer::fn_00472136()
 	{
 		*(fn_00472136_block *)field_14 = *(fn_00472136_block *)(session + 0xe0);
 		fn_00472356();
+	}
+}
+
+// HYPOTHESIS: takes over the session's settings and shows them: the players, the name, the script
+// and the game speed.
+// FUNCTION: STARFLEETOP 0x00472161
+void tState_Multiplayer::fn_00472161()
+{
+	char *session = gNetControl.fn_00432cea();
+	if (session)
+	{
+		*(fn_004309ad_Object *)field_14 = *(fn_004309ad_Object *)(session + 0xe0);
+		tString text;
+		short players = *(short *)(session + 0xde);
+		text.mAppendInt32s(players, 1);
+		text += "/";
+		field_2208 = *(short *)(session + 0xdc);
+		text.mAppendInt32s(field_2208, 1);
+		field_cf8 = text;
+		if (((fn_004309ad_Object *)field_14)->m_0 != field_21cc)
+		{
+			{
+				tString title(session + 4);
+				field_c78 = title;
+			}
+			field_2200 = 0x1fe;
+			const char *name = fn_0060e0cf(((fn_004309ad_Object *)field_14)->m_0);
+			if (name)
+			{
+				field_21d4 = name;
+				C_0060e11e *script = fn_0060e11e();
+				if (script)
+				{
+					field_2204 = *(int *)&script->m_48[0x68 - 0x48];
+					{
+						tString scenario(((const std::string *)script->m_14)->c_str());
+						field_cb8 = scenario;
+					}
+					field_2200 = *(int *)&script->m_48[0x84 - 0x48];
+				}
+			}
+			field_21cc = ((fn_004309ad_Object *)field_14)->m_0;
+			text = "";
+			text.mAppendInt32s(((fn_004309ad_Object *)field_14)->m_3, 1);
+			field_d38 = text;
+			((fn_0045d3ad_Object *)&g_0090bed8)->fn_0045d432(field_d38.m18.mGetInt32s());
+			int level = ((fn_004309ad_Object *)field_14)->m_4;
+			if (level == 3)
+				level = 4;
+			gObject_0090b730.fn_0060ca83(level);
+		}
 	}
 }
 
