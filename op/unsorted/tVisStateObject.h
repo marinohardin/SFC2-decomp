@@ -16,7 +16,7 @@ class tVisStateObject : public tVisObject
 {
 public:
 	// 0x004cc126, defined in fn_004CC000.cpp; tControl's constructor (0x00684a70) expands it.
-#ifdef TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: for the unit of 0x00684a70 alone; the others call it
+#ifdef TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: seen by the unit of 0x00684a70 alone; tSFCStatic's constructor calls it
 	tVisStateObject()
 	{
 		field_68 = 0;

@@ -92,6 +92,8 @@ bool tControl::vfunction31( c_tListBox_Base_Event *event )
 			}
 			switch ( event->field_00 )
 			{
+			default:
+				return inside;
 			case 7:
 				if ( inside )
 				{
