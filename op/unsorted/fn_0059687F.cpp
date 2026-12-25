@@ -73,3 +73,17 @@ void nAsyncCharacterProcedures::tInitialize::fn_00596b24( const nDataStore::tBuf
 	fn_00719050();
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x13, &request );
 }
+
+// The callback for the characters: gives the ones found, if any, to the controller.
+// MATCH-ONLY: the casts reach the response's folded getter, as in 0x005969e7.
+// FUNCTION: STARFLEETOP 0x00596c25
+void nAsyncCharacterProcedures::tInitialize::fn_00596c25( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	input >> response;
+	fn_00719050();
+
+	if( ( (std::vector<tServCharacter>&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() ).size() > 0 )
+		( (tCharacterCtlrS*)field_48 )->fn_00598f0a( (std::vector<tServCharacter>&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() );
+}
