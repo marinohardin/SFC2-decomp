@@ -1,3 +1,6 @@
+// MATCH-ONLY: tDroneRack.h declares vfunction134 for this unit only.
+#define TDRONERACK_DECLARES_SLOT_134 1
+
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
 #include "unsorted/tDroneRack.h"
 #include "unsorted/tNetMsg_kCreateSeeker.h"
@@ -5,6 +8,8 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tEntityShip.h"
 
 extern long g_0083bb28;
 extern int g_0085600c[];
@@ -60,6 +65,17 @@ void tDroneRack::fn_004db420(float param_1)
 		field_47c -= launched;
 		vfunction103();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x004db5fd
+bool tDroneRack::vfunction134()
+{
+	// HYPOTHESIS: the object at 0x2c is the owner's tShipSystems, as in vfunction136.
+	int docked = ((tShipSystems *)field_2c)->vfunction4();
+	tEntityShip *ship = (tEntityShip *)((tShipSystems *)field_2c)->vfunction108();
+	if (!docked && ship && !ship->fn_00419c87())
+		return false;
+	return field_47c - g_0083bb28 > 0 && vfunction106() > 0 && vfunction64();
 }
 
 // FUNCTION: STARFLEETOP 0x004db65f

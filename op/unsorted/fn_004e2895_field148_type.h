@@ -15,6 +15,13 @@ public:
     void fn_0050bfaa();
     void fn_004d6fd4();
     void fn_004d6f22(const void* table, unsigned char count);
+#ifdef FN_004E2895_TABLE_COPIES	// MATCH-ONLY: two more members seen by every unit change 0x004dae0e
+    // HYPOTHESIS: 0x004d6eec copies the count and that many entries from another table and
+    // leaves this in eax.
+    fn_004e2895_field148_type& fn_004d6eec(const fn_004e2895_field148_type& other);
+    // HYPOTHESIS: 0x004d6fef appends another table's entries when fewer than 50 result.
+    void fn_004d6fef(const fn_004e2895_field148_type& other);
+#endif
     // HYPOTHESIS: takes a float and returns an int; tBaseWeapon calls it on its member at 0x148.
     int fn_004d7099(float param_1);
 
