@@ -309,7 +309,7 @@ public:
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );
-    virtual void vfunction145();
+    virtual bool vfunction145( int param_1, unsigned int param_2, int param_3, int param_4, int param_5 );
     virtual int vfunction146( int, int );
     virtual tIndividualShipSystemList* vfunction147();
     virtual void vfunction150( float param_1 );

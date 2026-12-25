@@ -159,7 +159,7 @@ public:
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );
-    virtual void vfunction145();
+    virtual bool vfunction145( int param_1, unsigned int param_2, int param_3, int param_4, int param_5 );
     virtual int vfunction146(int, int);
     virtual tIndividualShipSystemList* vfunction147();
     virtual int vfunction148( int param_1 );
@@ -187,8 +187,8 @@ public:
     tShipSystemsFighter( int param_1 );
     // HYPOTHESIS: 0x00444926 calls it on this with two floats and uses the float it returns.
     float fn_004447ce( float param_1, float param_2 );
+    // Slot 169 (+0x2a4), the 170th: 0x0044524b calls vfunction173 through +0x2b0.
     virtual ~tShipSystemsFighter();
-    virtual void vfunction170();
     virtual void vfunction171();
     virtual void vfunction172( int param_1, std::string param_2 );
     virtual void vfunction173( int param_1 );

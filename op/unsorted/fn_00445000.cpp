@@ -9,8 +9,10 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/fn_0090be9c_type.h"
 
 extern tEntityMgr g_008e1060;
+extern double g_0090bef0;
 
 // HYPOTHESIS: the types; the original loads the float at 0x007959cc and pops two dword
 // arguments it does not read.
@@ -156,6 +158,45 @@ float tShipSystemsFighter::vfunction125()
 int tShipSystemsFighter::vfunction142()
 {
     return ((tIndividualShipSystem**)m5c4)[12]->vfunction56() * m82c - m820 * 128;
+}
+
+// HYPOTHESIS: the parameter types; param_2 is an amount (compared unsigned) that fills m820 up to
+// m82c, each fill counting one loss for slot 173. The first and last parameters are not read.
+// FUNCTION: STARFLEETOP 0x0044524b
+bool tShipSystemsFighter::vfunction145( int param_1, unsigned int param_2, int param_3, int param_4, int param_5 )
+{
+    int count = 0;
+    if ( g_0090bef0 > m830 || param_4 == 16 )
+    {
+        m14++;
+        vfunction153();
+    }
+    vfunction154( param_2 );
+    g_0090be9c->vfunction3( param_3 );
+    for ( int i = m808 - 1; i >= 0; i-- )
+    {
+        if ( param_2 == 0 )
+            break;
+        if ( param_2 >= (unsigned int)( m82c - m820 ) )
+        {
+            if ( param_4 == 8 || param_4 == 11 )
+                param_2 += m820 - m82c;
+            else
+                param_2 = 0;
+            m820 = 0;
+            count++;
+        }
+        else
+        {
+            m820 += param_2;
+            param_2 = 0;
+        }
+    }
+    if ( count > 0 )
+    {
+        vfunction173( count );
+    }
+    return false;
 }
 
 // HYPOTHESIS: m808 counts groups of five entries in 0x31..0x49 of m5c4; slot 99 is called on

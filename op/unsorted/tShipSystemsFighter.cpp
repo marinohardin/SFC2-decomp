@@ -16,18 +16,18 @@ extern double g_00c7c148;
 
 // The class is in unsorted/tShipSystemsFighter.h; empty lines keep the line numbers.
 
+// MATCH-ONLY: the constructor (0x00444046) has the constructors of tValueBase and tNotifier
+// expanded inline, which unsorted/tValueBase.h declares out of line, and calls the set's
+// (0x004d1b74); the pragma keeps that call.
+#pragma inline_depth( 0 )
+inline tNotifier::tNotifier()
+{
+}
+#pragma inline_depth()
 
-
-
-
-
-
-
-
-
-
-
-
+inline tValueBase::tValueBase()
+{
+}
 
 
 
@@ -240,7 +240,7 @@ tShipSystemsFighter::~tShipSystemsFighter()
     tIndividualShipSystemList* list = &m44;
     list->vfunction24();
 }
-
+// HYPOTHESIS: the last stores. Not exact: the original pops edi after it stores m830, the rebuilt code before.
 // FUNCTION: STARFLEETOP 0x00444046
 tShipSystemsFighter::tShipSystemsFighter( int param_1 )
 {
