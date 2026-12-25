@@ -12,16 +12,15 @@ int fn_0046a5cd();
 // HYPOTHESIS: a table of control names registered with fn_004d35e3, like those of the network states.
 extern s_00844ed0_entry g_00843e70[12];
 
-// HYPOTHESIS: the symbol table gives this member function no class; only the members used here
-// are declared, and their types are read from the accesses.
-class fn_0045d908_Object {
-public:
-	void fn_0045d908();
+#include "unsorted/fn_0045d908_Object.h"
+// The class is in unsorted/fn_0045d908_Object.h; empty lines keep the line numbers.
 
-	char m00[0x1128];
-	int m1128;
-	int m112c;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0045d908
 void fn_0045d908_Object::fn_0045d908()
