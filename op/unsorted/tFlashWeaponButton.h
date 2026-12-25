@@ -16,6 +16,8 @@ public:
 	tFlashWeaponButton();
 	// 0x004c9e5b (ret 4): tObjBase's slot 7.
 	virtual void vfunction8( const tRect *area );
+	// 0x004c9e28 (ret 4): stops the flashing, then runs tVariableBtn's slot 42.
+	virtual void vfunction43( tPoint pt );
 	// 0x004c9de1: tFlashPToggle's slot 29 (0x004c92bf), with the tFlasher part at +0x208.
 	virtual void vfunction30();
 };

@@ -17,6 +17,16 @@ void tFlashWeaponButton::vfunction30()
 		fn_006849d0( image );
 }
 
+// FUNCTION: STARFLEETOP 0x004c9e28
+void tFlashWeaponButton::vfunction43( tPoint pt )
+{
+	// MATCH-ONLY: the original calls through the tFlasher part at +0x208 without the base
+	// conversion's null check, as tFlashVarButton::vfunction43 does.
+	tFlasher *flasher = (tFlasher *)((char *)&this->tFlasher::field_8 - 8);
+	flasher->vfunction2( false );
+	tVariableBtn::vfunction43( pt );
+}
+
 // FUNCTION: STARFLEETOP 0x004c9e5b
 void tFlashWeaponButton::vfunction8( const tRect *area )
 {

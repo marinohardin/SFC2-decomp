@@ -6,11 +6,10 @@ tFlashPToggle::tFlashPToggle()
 	field_40 |= 8;
 }
 
-// MATCH-ONLY: the original ~tFlashPToggle at 0x004c9273 stores only the tFlasher vftable (through this+0x188, null-checked) and tail-jumps to ~tPushToggle; this empty body stores all three vftables, so only the deleting form matches
-// FUNCTION: STARFLEETOP 0x004c9257
-tFlashPToggle::~tFlashPToggle()
-{
-}
+// The implicit destructor is compiled here, with the vftable the constructor refers to.
+// FUNCTION: STARFLEETOP 0x004c9257 ??_GtFlashPToggle@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004c9273 ??1tFlashPToggle@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004c928c
 void tFlashPToggle::vfunction43( tPoint pt )
