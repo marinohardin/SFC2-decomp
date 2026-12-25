@@ -20,7 +20,18 @@ inline tOptex::tGuard::~tGuard()
 
 #include "Common/MemberCallback.h"
 #include "unsorted/tMetaClientPanel.h"
+#define TMETACLIENTPLAYERLISTPANEL_WITH_BASES
 #include "unsorted/tMetaClientPlayerListPanel.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_005541af_vector.h"
+#include "unsorted/fn_006032e7_object.h"
+#include "unsorted/fn_00603351_object.h"
+#include "unsorted/fn_00603351_vector.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tRemoveItem.h"
+#include "unsorted/tRemoveItem_0060435f.h"
+#include "unsorted/tRemoveItem_00604390.h"
 #include "unsorted/tListBox_Base.h"
 #include "unsorted/tNotifierAgent.h"
 
@@ -75,6 +86,69 @@ public:
 	virtual const nSwitch::tUniqueName& vfunction8();
 };
 
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it at 0x00602585.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/fn_0042C000.cpp).
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// The folded Lock (0x0042c709) and operator* (0x00604259), claimed in fn_0042C000.cpp and
+// tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> tSingleAccessWrapper< std::vector< int > >::iPtr tSingleAccessWrapper< std::vector< int > >::Lock();
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// MATCH-ONLY: the casts name each wrapper's Delete by the symbol it is claimed with.
+template<> inline tSingleAccessWrapper< std::vector< fn_00604423_elem > >::~tSingleAccessWrapper()
+{
+	reinterpret_cast<tRemoveItem*>( this )->fn_0060432e();
+}
+
+template<> inline tSingleAccessWrapper< fn_005717f7_vector >::~tSingleAccessWrapper()
+{
+	reinterpret_cast<tRemoveItem_0060435f*>( this )->fn_0060435f();
+}
+
+template<> inline tSingleAccessWrapper< tAddItem >::~tSingleAccessWrapper()
+{
+	reinterpret_cast<tRemoveItem_00604390*>( this )->fn_00604390();
+}
+
+// MATCH-ONLY: the casts name the callees by the symbols they are claimed with.
+// FUNCTION: STARFLEETOP 0x006024be
+// FUNCTION: STARFLEETOP 0x006024da
+tMetaClientPlayerListPanel::~tMetaClientPlayerListPanel()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	field_13c = 0;
+	reinterpret_cast<fn_006032e7_object*>( this )->fn_006032e7();
+
+	tSingleAccessWrapper< std::vector< int > >::iPtr list = reinterpret_cast<tSingleAccessWrapper< std::vector< int > >&>( field_178 ).Lock();
+	reinterpret_cast<fn_00603351_object*>( this )->fn_00603351( (fn_00603351_vector*)&*(tAccessPointer< int, int >&)list );
+	reinterpret_cast<tAccessPointer_0060422e&>( list ).Done();
+}
+
 // FUNCTION: STARFLEETOP 0x006025f4
 bool tMetaClientPlayerListPanel::fn_006025f4()
 {
@@ -102,9 +176,9 @@ void tMetaClientPlayerListPanel::fn_00602670()
 }
 
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
-// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
-// release, so the compiler knew Leave cannot throw; here that takes the throw().
-inline void tOptex::Leave() throw()
+// claimed in unsorted/tClientCharacter.cpp. With the body in view the compiler knows Leave cannot
+// throw once it has compiled it: after the destructor, which still sets an unwind state before it.
+inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{
@@ -178,6 +252,77 @@ void fn_00602784_owner::fn_006028b0( nAsyncClientPlayerListProcedures::tCharacte
 {
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncClientPlayerListProcedures::tCharacterReceived( this );
+}
+
+// HYPOTHESIS: the 18 colours of the list box's text, three bytes each: red, green and blue.
+struct fn_00602914_color
+{
+	unsigned char	red;
+	unsigned char	green;
+	unsigned char	blue;
+};
+
+extern const fn_00602914_color g_007b5e78[18];
+
+int fn_00607906( int param_1, int param_2, int param_3 );
+
+// MATCH-ONLY: 0x00607906 is claimed with int parameters; the bytes pushed here are not widened, so
+// the original's prototype took bytes. The cast keeps the claimed name.
+typedef int (*fn_00607906_bytes)( unsigned char, unsigned char, unsigned char );
+
+// HYPOTHESIS: not exact: the original keeps this in edi and the colour and record pointers in esi;
+// the rebuilt code has the two registers the other way round. The instructions are the same.
+// FUNCTION: STARFLEETOP 0x00602914
+void tMetaClientPlayerListPanel::fn_slot18( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	field_13c = (tListBox_Base*)fn_004d3446( 0x1000d );
+	field_13c->vfunction51();
+	( (c_00468677_source*)field_13c )->vfunction67( 1, 0 );
+
+	field_140 = 0;
+	field_144 = 18;
+	field_148 = 18;
+	field_14c = 18;
+
+	c_tListBox_Base_Colors colors = field_13c->vfunction63( -1 );
+	for( int i = 0; i < 18; i++ )
+	{
+		colors.field_10 = 0;
+		colors.field_11[0] = 1;
+
+		colors.field_00 = ( (fn_00607906_bytes)fn_00607906 )( g_007b5e78[i].red, g_007b5e78[i].green, g_007b5e78[i].blue );
+		colors.field_04 = ( (fn_00607906_bytes)fn_00607906 )( 0, 0, 0 );
+		colors.field_0C = ( (fn_00607906_bytes)fn_00607906 )( g_007b5e78[i].red, g_007b5e78[i].green, g_007b5e78[i].blue );
+		field_13c->vfunction62( field_140 + i, &colors );
+
+		colors.field_00 = ( (fn_00607906_bytes)fn_00607906 )( g_007b5e78[i].red / 2, g_007b5e78[i].green / 2, g_007b5e78[i].blue / 2 );
+		colors.field_04 = ( (fn_00607906_bytes)fn_00607906 )( 0, 0, 0 );
+		colors.field_0C = ( (fn_00607906_bytes)fn_00607906 )( g_007b5e78[i].red / 2, g_007b5e78[i].green / 2, g_007b5e78[i].blue / 2 );
+		field_13c->vfunction62( field_148 + i, &colors );
+	}
+
+	// MATCH-ONLY: a cast at each use; through one named reference the compiler keeps the pointers
+	// of the test for the loop, where the original loads them again.
+	if( reinterpret_cast<std::vector< void* >&>( field_150 ).empty() )
+	{
+		fn_005d3c14();
+	}
+	else
+	{
+		tAddItem characters;
+		for( std::vector< void* >::iterator it = reinterpret_cast<std::vector< void* >&>( field_150 ).begin();
+			it != reinterpret_cast<std::vector< void* >&>( field_150 ).end(); ++it )
+		{
+			// HYPOTHESIS: the record holds a character object at +8, as in 0x006033b4.
+			if( *it )
+			{
+				( (fn_005541af_vector*)&characters )->fn_005541af( (int)( (int*)*it + 2 ) );
+			}
+		}
+		fn_00603a5f( &characters );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00602afd
