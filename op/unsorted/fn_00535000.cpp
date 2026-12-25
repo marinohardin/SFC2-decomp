@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#define fn_00535000_cpp	// MATCH-ONLY: see vfunction38 in unsorted/tObject_0092deb4.h
+
 #include "Tiger/tstring.h"
 #include "unsorted/tSetupScript.h"
 #include "unsorted/fn_00534f60_owner.h"

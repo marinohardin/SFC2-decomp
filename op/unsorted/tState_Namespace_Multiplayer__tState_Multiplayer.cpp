@@ -1,6 +1,6 @@
 // tState_Multiplayer: a game state of the multiplayer screens.
 // Evidence:  class (RTTI; original file unknown)
-#define tState_Multiplayer_cpp	// MATCH-ONLY: see vfunction38 in unsorted/tObject_0092deb4.h
+
 #include "unsorted/tState_Multiplayer.h"
 
 using namespace tState_Namespace_Multiplayer;

@@ -1,4 +1,4 @@
-#define fn_0047F000_cpp	// MATCH-ONLY: see vfunction38 in unsorted/tObject_0092deb4.h
+
 #include <string>
 #include "Common/Object.h"
 #include "unsorted/tState_Skirmish.h"

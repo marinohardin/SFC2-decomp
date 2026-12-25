@@ -13,7 +13,12 @@
 #include "unsorted/tRepairBtn.h"
 #include "unsorted/fn_00c7c120_Object.h"
 
+class fn_004d3ef7_object;
+
 void fn_004d3306( long arg1 );
+fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
+// HYPOTHESIS: the names of the six buttons of the repair queue.
+extern const char *g_apsz0084c5c8[6];
 extern bool g_b0090e004;
 extern tEntityMgr g_008e1060;
 // HYPOTHESIS: the names of the system types ("PHOTON" first), indexed by a system's slot 12.
@@ -26,6 +31,7 @@ extern tVisObject *g_00916f44;
 class tEngineeringPanel : public tArea3Panel
 {
 public:
+	tEngineeringPanel();
 	virtual ~tEngineeringPanel();
 	virtual void vfunction2();
 	virtual void vfunction4();
@@ -36,13 +42,31 @@ public:
 	char m_sz10[0x40];	// HYPOTHESIS: names the destructor passes to 0x004d3306
 	char m_sz50[0x40];
 	tVisGroup *m_p90;	// HYPOTHESIS: the ship's schematic, made by 0x0048a77a
-	int m_n94;
+	tVarButtonGroup *m_p94;	// HYPOTHESIS: the group "A3_RepairQueue"
 	// HYPOTHESIS: the buttons of the repair queue; 0x0048b92a calls tSystemButton's slots 47, 48
 	// and 50 on them.
 	tRepairBtn *m_ap98[6];
 	int m_nb0;	// HYPOTHESIS: the number of systems shown in the queue
 	double m_db8;	// HYPOTHESIS: the time of the next update
 };
+
+// FUNCTION: STARFLEETOP 0x0048b638
+tEngineeringPanel::tEngineeringPanel()
+{
+	m_n08 = 4;
+	m_psz04 = "A3_ENGINEER";
+	m_p90 = 0;
+	m_p94 = dynamic_cast<tVarButtonGroup *>( (tVisObject *)
+		fn_004d3232( (long) "A3_RepairQueue", (long) "A3_TEMPLATE", (long) g_00916f44, 0, 0 ) );
+	if (m_p94)
+	{
+		for (int i = 0; i < 6; i++)
+			m_ap98[i] = dynamic_cast<tRepairBtn *>( m_p94->fn_004bec6b( g_apsz0084c5c8[i] ) );
+	}
+	vfunction5();
+	vfunction2();
+	m_db8 = 0.0;
+}
 
 // FUNCTION: STARFLEETOP 0x0048b714
 // FUNCTION: STARFLEETOP 0x0048b730

@@ -68,13 +68,7 @@ public:
 	virtual int vfunction36(char *className); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
 	// HYPOTHESIS: takes an int: 0x005352d5 passes one, and 0x0047ff4e pushes a 0.
-	// MATCH-ONLY: tState_Skirmish's partial 0x0047ff4e is written without the argument and scores
-	// lower with a default one, so only the units of 0x005352d5, 0x0046f197 and 0x0047f141 see it.
-#if defined( fn_00535000_cpp ) || defined( tState_Multiplayer_cpp ) || defined( fn_0047F000_cpp )
 	virtual void vfunction38(int n);
-#else
-	virtual void vfunction38();
-#endif
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
 	virtual int vfunction39();
 	// HYPOTHESIS: 0x0060c1c7 passes slots 40, 42, 44 and 46 an int it reads from a record.
