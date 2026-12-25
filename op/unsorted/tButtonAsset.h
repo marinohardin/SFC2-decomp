@@ -85,6 +85,8 @@ class tValueBtnAsset : public tButtonAsset
 public:
 	tValueBtnAsset();
 	virtual ~tValueBtnAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	short field_118;
 	tSpriteCntl field_11C;
