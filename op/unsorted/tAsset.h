@@ -194,7 +194,7 @@ public:
 	unsigned char field_00[ 0x50 ];
 };
 
-// HYPOTHESIS: a 0x34-byte member of tTextButtonAsset; constructor 0x00684c00.
+// HYPOTHESIS: a 0x30-byte member of tTextButtonAsset; constructor 0x00684c00.
 class c_00684c00
 {
 public:
@@ -202,8 +202,11 @@ public:
 #ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
 	~c_00684c00();
 #endif
+	// HYPOTHESIS: the stream reader and writer, by their callers 0x00679f20 and 0x00679e10.
+	tStream& fn_00684c30( tStream& s );
+	tStream& fn_00684c90( tStream& s );
 
-	unsigned char field_00[ 0x34 ];
+	unsigned char field_00[ 0x30 ];
 };
 
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset
