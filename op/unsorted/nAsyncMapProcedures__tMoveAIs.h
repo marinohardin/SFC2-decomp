@@ -48,6 +48,8 @@ public:
 	void OnBattleProcessed( const nDataStore::tBuffer* buffer );
 	// HYPOTHESIS: a member; OnBattleProcessed calls it on this object.
 	void fn_005aea1f();
+	// HYPOTHESIS: a member; 0x005ae831 calls it on this object.
+	void fn_005aedc3();
 
 protected:
 	std::vector<fn_005bb6fc_element> field_44;
