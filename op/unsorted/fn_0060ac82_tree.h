@@ -285,6 +285,13 @@ inline fn_005d9441_tree::value_type &fn_005d9441_tree::_Value(node *_P) { return
 inline tObject_006e3000_shared* const &fn_005d9441_tree::_Kfn::operator()(const value_type& _X) const { return (_X.first.mPtr); }
 inline tObject_006e3000_shared* const &fn_005d9441_tree::_Key(node *_P) { return (_Kfn()(_Value(_P))); }
 
+// MATCH-ONLY: the shared _Buynode and _Dec, by map<char, long>'s names.
+inline fn_005d9441_tree::node *fn_005d9441_tree::FUN_00613bc0(node *_Parg, char _Carg)
+{
+	return ((node *)((tTree_00613bc0_access *)this)->fn_00613bc0(_Parg, _Carg));
+}
+inline void fn_005d9441_tree::iterator::FUN_006d40d0() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
+
 // HYPOTHESIS: the STL's _Construct(pointer, value); the code is shared with
 // other trees.
 void FUN_006e4860(fn_005d9441_tree::value_type *_P, const fn_005d9441_tree::value_type& _V);

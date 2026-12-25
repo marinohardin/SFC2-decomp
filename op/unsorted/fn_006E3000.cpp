@@ -896,23 +896,29 @@ inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
 		{_Y = _X;
 		_Ans = key_compare(_Kfn()(_V), _Key(_X));
 		_X = _Ans ? _Left(_X) : _Right(_X); }
-	if (m0c[0])
-		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
-	iterator _P = iterator(_Y);
-	if (!_Ans)
-		;
-	else if (_P == begin())
-		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
-	else
-		_P._Dec();
-	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+	// MATCH-ONLY: the library returns _Insert's result here when _Multi is set; the original has one
+	// block for that return and the last one, which VC6 gives with this flag.
+	bool _Ins = true;
+	iterator _P;
+	if (!m0c[0])
+		{_P = iterator(_Y);
+		if (!_Ans)
+			;
+		else if (_P == begin())
+			return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
+		else
+			_P._Dec();
+		_Ins = key_compare(_Key(_P._Mynode()), _Kfn()(_V)); }
+	if (_Ins)
 		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
-// Not exact: the original's first return of _Insert (_Multi) jumps to the block of the last one, VC6
-// here repeats that block; the rest is the same. The library's own std::map gives the same repeat.
+// Not exact, as 0x006dc090: the last key comparison goes through a bool here (setb, test), the
+// original branches on it, and the _Insert at begin() takes its result's address in eax, the original
+// in ecx. With the library's three returns both are right, but VC6 repeats the first block. A goto to
+// one shared block, or the flag cleared under an if, gives _V's register to the key.
 // FUNCTION: STARFLEETOP 0x006e3bc0
 fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
 {
@@ -1004,6 +1010,10 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e3cf0(iterator _P, const nod
 
 // HYPOTHESIS: the SDK STL's _Tree::insert(const value_type&) of the second
 // tree, with the first _Insert inlined and the last kept out of line.
+// Not exact, as 0x006d2bf0: the original's two later returns of _Insert share one block, VC6 here
+// repeats it. Tried: one inline helper for both, _Insert defined in this unit (same score); a goto
+// to the last block, the flag of 0x006e3bc0, a local for each result, one return with a
+// conditional (all lower).
 // FUNCTION: STARFLEETOP 0x006e3f40
 fn_005d9441_tree::_Pairib fn_005d9441_tree::FUN_006e3f40(const value_type& _V)
 {
