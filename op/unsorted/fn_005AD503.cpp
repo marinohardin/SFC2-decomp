@@ -43,6 +43,30 @@ using namespace nAsyncMapProcedures;
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Meta/Servers/Map/MapCtlrS.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0054b3b5_Vec.h"
+#include "unsorted/fn_005b789c_owner.h"
+#include "unsorted/fn_005b78b9_owner.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/tServCharacter.h"
+
+// These destructors are out of line (0x0053d691, 0x0053f4ea, 0x0045275f).
+template<> std::vector< nDatabase::tID >::~vector();
+template<> std::vector< tServCharacter >::~vector();
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+// The resize is at the end of this unit.
+template<> void std::vector< tMetaMapHex >::resize( size_type _N, const tMetaMapHex& _X );
+
+// MATCH-ONLY: the vector's destructor is called by the name 0x0054b3b5 is claimed under, as in
+// unsorted/fn_00565000.cpp.
+template<> inline std::vector< tMetaMapHex >::~vector()
+{
+	( (fn_0054b3b5_Vec*)this )->fn_0054b3b5();
+}
 
 // FUNCTION: STARFLEETOP 0x005ad503
 void nAsyncMapProcedures::tInitialize::fn_005ad503( int32 param_1, int32 param_2 )
@@ -51,6 +75,90 @@ void nAsyncMapProcedures::tInitialize::fn_005ad503( int32 param_1, int32 param_2
 	fn_00719200( 6 );
 	nStoredProcedureArguments::tAllMetaMapHexesRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ) );
 	field_1c->fn_00714020( (nSwitch::tAddress*)field_4c.Get(), 0x27, &request );
+}
+
+// The callback for message 6, every hex of the map: hands them to the map controller in rows and
+// asks the character relay for the characters.
+// HYPOTHESIS: the original copies each hex once more after storing it and does not use the copy;
+// what that copy was for is not recovered.
+// MATCH-ONLY: the casts reach the map's width and height (0x005b789c, 0x005b78b9) and the
+// procedure's address (0x00719490) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005ad580
+void nAsyncMapProcedures::tInitialize::fn_005ad580( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tAllMetaMapHexesRequest::tResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00719050();
+
+	int width = ( (fn_005b789c_owner*)field_44 )->fn_005b789c();
+	int height = ( (fn_005b78b9_owner*)field_44 )->fn_005b78b9();
+	std::vector< tMetaMapHex > hexes;
+	hexes.resize( width * height, tMetaMapHex( false ) );
+	for( std::vector< tMetaMapHex >::iterator hex = response.m_0c.begin(); hex != response.m_0c.end(); ++hex )
+	{
+		int index = hex->fn_00539f50() * width + hex->fn_00539f04();
+		hexes[index] = *hex;
+		tMetaMapHex copy( hexes[index] );
+	}
+	field_44->fn_005b75fa( hexes );
+
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 7 ), false );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress(), 7, &request );
+}
+
+// The callback for message 7, the characters: hands each to the map controller and asks for the
+// political tension matrix.
+// MATCH-ONLY: the casts reach the response's characters (+0x10, 0x0058c2e1) and the procedure's
+// address (0x00719490) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005ad744
+void nAsyncMapProcedures::tInitialize::fn_005ad744( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	input >> response;
+
+	fn_00719050();
+
+	for( std::vector< tServCharacter >::iterator character = ( (std::vector< tServCharacter >&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() ).begin();
+		character != ( (std::vector< tServCharacter >&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() ).end(); ++character )
+	{
+		field_44->fn_005b8a41( (fn_005430ad_owner&)*character, false );
+	}
+
+	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ) );
+	field_1c->fn_00714020( field_4c.Get(), 0x2c, &request );
+}
+
+// The callback for message 8, the political tension matrix: gives it to the map controller. When it
+// holds no vectors, sends the request 0x2d, whose answer is message 9; otherwise goes on.
+// HYPOTHESIS: field_44 is the map controller, which 0x005b9980 is claimed on.
+// MATCH-ONLY: the casts reach the response's matrix (+0x10, 0x0058c2e1) and the procedure's address
+// (0x00719490) by the names the symbol table has; 0x005b9980 takes the matrix's address as a number.
+// FUNCTION: STARFLEETOP 0x005ad831
+void nAsyncMapProcedures::tInitialize::fn_005ad831( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	tPoliticalTensionMatrix matrix;
+	matrix = (const tPoliticalTensionMatrix&)( (tMetaClientMapQueue&)response ).fn_0058c2e1();
+	if( matrix.field_0x48.size() == 0 )
+	{
+		fn_00719050();
+		( (tMapCtlrS*)field_44 )->fn_005b9980( (unsigned long)&matrix );
+
+		nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ) );
+		field_1c->fn_00714020( field_4c.Get(), 0x2d, &request );
+	}
+	else
+	{
+		( (tMapCtlrS*)field_44 )->fn_005b9980( (unsigned long)&matrix );
+		fn_005adcf2();
+		fn_005adb6d();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005adca2

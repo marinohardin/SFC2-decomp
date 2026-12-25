@@ -47,6 +47,9 @@ class nAsyncMapProcedures::tInitialize : public nSwitch::tAsyncProcedure
 		void fn_005adbfe( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: 0x005ad450 passes the values 0x005b789c and 0x005b78b9 return.
 		void fn_005ad503( int32 param_1, int32 param_2 );
+		// HYPOTHESIS: 0x005ad831 calls both, with no arguments, once it has a tension matrix.
+		void fn_005adb6d();
+		void fn_005adcf2();
 	protected:
 		// +0x44: slot 5 calls 0x005b76c9 on it.
 		fn_005b76c9_class* field_44;
