@@ -18,12 +18,12 @@
 bool fn_0046a62d( char *name );
 void fn_0046a741();
 
-// HYPOTHESIS: the class of the object 0x00607150 returns; only the member used here is declared.
-class fn_00607150_class
-{
-public:
-	bool fn_006071da();
-};
+// fn_00607150_class is in unsorted/fn_00607150_class.h; empty lines keep the line numbers.
+#include "unsorted/fn_00607150_class.h"
+
+
+
+
 fn_00607150_class *fn_00607150();
 
 // The writable text "Auto1.rec".

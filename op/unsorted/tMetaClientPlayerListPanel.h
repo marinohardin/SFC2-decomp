@@ -19,6 +19,9 @@ public:
 
 	// Name from the exe's RTTI (vtable 0x007b5f48); defined in fn_00603000.cpp.
 	class tRemoveItem;
+	// Name from the exe's RTTI (vtable 0x007b5f58); defined in
+	// tMetaClientPlayerListPanel__tRemoveItem.cpp.
+	class tAddRemoveItem;
 
 	void fn_00602670();
 	void fn_00602e18(fn_00602e18_message* message );
