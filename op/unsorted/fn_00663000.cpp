@@ -54,3 +54,39 @@ unsigned long tSafeArray<tClassTrackingInfo>::mGetIndexFromRealIndex( unsigned l
 		return 0;
 	return ( f08[index] << 16 ) + index;
 }
+
+// The allocation lines belong to the array template's header, whose path is in the exe.
+#define kArrayFile "D:\\work\\QSI\\Projects\\QSIInc\\Tiger\\tindexedarray.h"
+
+// FUNCTION: STARFLEETOP 0x006632f0
+template <>
+void tSafeArray<tClassTrackingInfo>::mAddMoreRoom( long newSize )
+{
+	// HYPOTHESIS: 0 asks for one grow step more; any other size is rounded up to a grow step.
+	if ( newSize == 0 )
+		newSize = f10 + f14;
+	else
+	{
+		newSize += f14 - 1;
+		newSize -= newSize % f14;
+	}
+
+	if ( f10 == 0 )
+	{
+#line 713
+		f04 = (tClassTrackingInfo **) BindPart( tMemoryPart )->mAllocate( newSize * sizeof( tClassTrackingInfo * ), __LINE__, kArrayFile );
+		f08 = (unsigned short *) BindPart( tMemoryPart )->mAllocate( newSize * sizeof( unsigned short ), __LINE__, kArrayFile );
+#line 80 "fn_00663000.cpp"
+	}
+	else
+	{
+		f04 = (tClassTrackingInfo **) BindPart( tMemoryPart )->vfunction8( f04, newSize * sizeof( tClassTrackingInfo * ) );
+		f08 = (unsigned short *) BindPart( tMemoryPart )->vfunction8( f08, newSize * sizeof( unsigned short ) );
+	}
+
+	for ( ; f10 < (unsigned long) newSize; f10++ )
+	{
+		f04[f10] = NULL;
+		f08[f10] = 1;
+	}
+}
