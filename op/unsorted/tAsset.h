@@ -215,6 +215,12 @@ public:
 	// HYPOTHESIS: the stream reader and writer, by their callers 0x00679f20 and 0x00679e10.
 	tStream& fn_00684c30( tStream& s );
 	tStream& fn_00684c90( tStream& s );
+#ifdef c_00684c00_draw	// seen by tTextButton's unit alone
+	// HYPOTHESIS: both as tTextButton calls them: one takes the object at 0x00c69308 when the
+	// asset is loaded (0x00686b50), the other draws the button inside the area (0x006867f0).
+	void fn_00684cf0( const c_00684c00& x );
+	void fn_00684d30( class tObjBase *object, const struct tRect *area );
+#endif
 
 	unsigned char field_00[ 0x30 ];
 };

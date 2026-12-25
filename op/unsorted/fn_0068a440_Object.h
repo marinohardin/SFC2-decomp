@@ -26,6 +26,11 @@ public:
 
 	// HYPOTHESIS: the argument's type; 0x00686220 calls it twice on its copy, with a global each time.
 	void fn_0068a3d0( int a );
+#ifdef fn_0068a440_Object_draw	// seen by tTextButton's unit alone
+	// HYPOTHESIS: draws a text with this object's font and colours: tTextButton::vfunction8
+	// (0x006867f0) passes itself, its text, its rectangle and the area.
+	void fn_0068a7f0( class tObjBase *object, const tString &text, struct tRect rect, const struct tRect *area );
+#endif
 
 	tString field_0;
 	int field_28;
