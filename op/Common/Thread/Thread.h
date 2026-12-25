@@ -147,6 +147,7 @@ public:
 // Setup
 	tCallStack( bool recordCurStack = true );
 	virtual ~tCallStack();
+	tCallStack& operator=( const tCallStack& copy );
 
 // Operations
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
