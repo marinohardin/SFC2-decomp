@@ -58,6 +58,13 @@ using namespace nAsyncMapProcedures;
 #include "Common/Exceptions/BaseException.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tServCharacter.h"
+#include "Common/Settings.h"
+#include "unsorted/fn_005b776b_owner.h"
+#include "unsorted/fn_005c42b0_Holder.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
 
 // These destructors are out of line (0x0053d691, 0x0053f4ea, 0x0045275f).
 template<> std::vector< nDatabase::tID >::~vector();
@@ -221,12 +228,48 @@ void nAsyncMapProcedures::tInitialize::fn_005adb6d()
 	field_1c->fn_00714020( fpMyRelay->vfunction9().Get(), 0xf, &request );
 }
 
+// The callback for message 11, the answer to the census: calls slot 2, hands the controller the
+// number its object at 0x005b776b holds, and asks for a move.
+// HYPOTHESIS: the request is sent as the constructor leaves it.
+// MATCH-ONLY: the casts reach the controller's object (0x005b776b) and its number (0x005c42b0) by
+// the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005adbfe
+void nAsyncMapProcedures::tInitialize::fn_005adbfe( const nDataStore::tBuffer* buffer )
+{
+	vfunction3();
+	( (tMapCtlrS*)field_44 )->fn_005bb8c4( ( (fn_005c42b0_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c42b0() );
+	( (tMapCtlrS*)field_44 )->fn_005bb9d5( ( (fn_005c42b0_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c42b0() );
+
+	nStoredProcedureArguments::tMetaMapMoveRequest request;
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x31, &request );
+}
+
 // FUNCTION: STARFLEETOP 0x005adca2
 void tInitialize::vfunction5()
 {
 	tNotifierAgent agent;
 	agent.fn_005cc09f( fpMyRelay->vfunction8( 8 ) );
 	field_44->fn_005b76c9();
+}
+
+// Sends the two messages the flags ask for to the map relay, then gives the controller the
+// settings' news ranges.
+// FUNCTION: STARFLEETOP 0x005adcf2
+void nAsyncMapProcedures::tInitialize::fn_005adcf2()
+{
+	if( field_1c8 )
+		field_1c->fn_00714000( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x18, NULL );
+	if( field_1c9 )
+		field_1c->fn_00714000( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x1d, NULL );
+
+	( (tMapCtlrS*)field_44 )->fn_005b9610();
+
+	float low;
+	float high;
+	fn_005d481f()->GetValue( "MetaMap/Politics/LowNewsRangeUpTo", &low );
+	fn_005d481f()->GetValue( "MetaMap/Politics/HighNewsRangeNotBelow", &high );
+	( (tMapCtlrS*)field_44 )->fn_005ba77c( low, high );
+	( (tMapCtlrS*)field_44 )->fn_005ba598();
 }
 
 #include <vector>

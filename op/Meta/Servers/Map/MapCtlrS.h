@@ -104,6 +104,14 @@ public:
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
 	void fn_005b9549( tMetaMapHex hex );
+	// HYPOTHESIS: the five below are taken to be this class's: the map initialize procedure calls
+	// them on the controller (0x005adcf2, 0x005adbfe). The two numbers of 0x005ba77c are the
+	// settings' news ranges; the other two take the value 0x005c42b0 returns.
+	void fn_005b9610();
+	void fn_005ba598();
+	void fn_005ba77c( float low, float high );
+	void fn_005bb8c4( int param_1 );
+	void fn_005bb9d5( int param_1 );
 	// HYPOTHESIS: 0x005aafca takes the vector it returns.
 	fn_005aae14_vector fn_005b9727();
 	void fn_005b9980( unsigned long param_1 );
