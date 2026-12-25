@@ -10,6 +10,8 @@
 #include "unsorted/tEmpireEconomicStatus.h"
 #include "unsorted/tDistanceToEmpireBase.h"
 
+tThreadState *fn_005d4c97();
+
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. 0x005b676a sets no unwind state before
 // the guard's release, so the compiler knew Leave cannot throw; here that takes the throw().
 inline void tOptex::Leave() throw()
@@ -68,6 +70,17 @@ inline tOptex::~tOptex() throw()
 			::CloseHandle( fFileMapping );
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005b65f8
+tEmpireEconomicStatus::tEmpireEconomicStatus() :
+	m0c( -2 ),
+	m10( -1 ),
+	m14( 0 ),
+	field_18( fn_005d4c97()->DefaultThreadObjectUse() )
+{
+	field_18.Enter();
+	field_18.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b6689

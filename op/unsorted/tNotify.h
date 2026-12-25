@@ -24,8 +24,7 @@ public:
 	// callers from 0x005cc16d on pass 0, a constant, an object ID, a name by value and a word.
 	tNotify( int32 category, int32 notifyEvent, int32 extraID, nSwitch::tUniqueName nameToNotify,
 		int32 dataID );										// STARFLEETOP 0x00547616
-	// The copy constructor: it copies the base and each member from its argument.
-	tNotify( const tNotify& copy );							// STARFLEETOP 0x0055ed0f
+	// The copy constructor (0x0055ed0f) is the compiler's own.
 	virtual ~tNotify();										// STARFLEETOP 0x00547687
 
 	// HYPOTHESIS: compares the category, event, extra ID, name and data ID, as an operator==

@@ -148,6 +148,9 @@ void fn_0055ece2(tNotify* _P, const tNotify& _V)
 	new ((void*)_P) tNotify(_V);
 }
 
+// The compiler's own copy constructor of tNotify, emitted for the construct helper above.
+// FUNCTION: STARFLEETOP 0x0055ed0f ??0tNotify@@QAE@ABV0@@Z
+
 // HYPOTHESIS: the library's vector::reserve for tNotify.
 // FUNCTION: STARFLEETOP 0x0055ed77
 void fn_0055eec6_vector::fn_0055ed77( unsigned int _N )

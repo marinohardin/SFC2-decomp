@@ -1,4 +1,5 @@
 #include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
+#include "unsorted/fn_005c427c_Owner.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -6,6 +7,13 @@ inline tOptex::tGuard::~tGuard()
 	{
 		fOptex->Leave();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005a7c44
+tEconomyRelayS::tEconomyRelayS()
+	: field_d0( 0 ), field_d4( 1 )
+{
+	((fn_005c427c_Owner*)&field_d8)->fn_005a8373();
 }
 
 // The original enters and leaves the optex at +0xb8 (waiting for a thread still holding it),
