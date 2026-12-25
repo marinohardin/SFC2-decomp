@@ -11,6 +11,8 @@ inline tButton::~tButton()
 {
 }
 
+// The deleting destructor is emitted with the vftables the destructor stores.
+// FUNCTION: STARFLEETOP 0x004c198f
 // FUNCTION: STARFLEETOP 0x004c18a1
 tValueBtn::~tValueBtn()
 {

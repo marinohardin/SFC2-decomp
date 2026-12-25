@@ -402,6 +402,33 @@ void fn_004bbab9()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004bbb67
+void fn_004bbb67()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay)
+			bay->fn_0045013d();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bbb8f
+void fn_004bbb8f()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay)
+		{
+			bay->fn_0044f93c();
+			g_0084b47c->vfunction7(0x3e, -1);
+		}
+	}
+}
+
 // HYPOTHESIS: when the player's ship ID is in the player's team list and that ship qualifies,
 // marks it as controlled by the player again.
 // FUNCTION: STARFLEETOP 0x004bbbc6
