@@ -16,6 +16,8 @@ public:
 	// 0x00698300) go on with the stream they return.
 	tStream& fn_00684c30( tStream& s );
 	tStream& fn_00684c90( tStream& s );
+	// HYPOTHESIS: the argument's type; tTextEdit (0x00697230) passes the address of a global.
+	void fn_00684cf0( void *a );
 
 	unsigned char field_00[ 0x30 ];
 };

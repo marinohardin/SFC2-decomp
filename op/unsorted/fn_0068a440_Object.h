@@ -17,6 +17,10 @@ class fn_0068a440_Object
 {
 public:
 	fn_0068a440_Object();	// 0x0068a440
+	// HYPOTHESIS: a copy; tTextEdit (0x00697230) builds a temporary from its asset's +0xdc with it.
+	fn_0068a440_Object( const fn_0068a440_Object &other );	// 0x0068a470
+	// HYPOTHESIS: the argument's type; tTextEdit (0x00697230) passes two global words.
+	void fn_0068a3d0( int a );
 	// HYPOTHESIS: the stream writer and reader, by their use in tTextEditAsset's slots 5 and 6
 	// (0x00698300, 0x006983d0); what they return is not used there.
 	void fn_0068a4e0( tStream& s );
@@ -26,9 +30,12 @@ public:
 		const tRect *area );
 
 	tString field_0;
-	unsigned char field_28[ 0x38 - 0x28 ];
+	// HYPOTHESIS: four words, their meaning unknown; tTextEdit's slot 37 (0x00697230) copies them
+	// as an array: with four members of their own VC6 orders the copy differently.
+	int field_28[ 4 ];
 	short field_38;	// HYPOTHESIS: clear when the string names the notifier to follow (0x0068ac60)
-	unsigned char field_3a[ 0x3c - 0x3a ];
 };
+
+typedef char fn_0068a440_Object_size_is_0x3c[ sizeof( fn_0068a440_Object ) == 0x3c ? 1 : -1 ];
 
 #endif	// fn_0068a440_Object_h

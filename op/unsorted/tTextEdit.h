@@ -8,7 +8,7 @@
 #include "unsorted/fn_0068a440_Object.h"
 #include "unsorted/c_00684c00.h"
 
-// HYPOTHESIS: only what the constructor and the destructors need; the slots are not declared.
+// HYPOTHESIS: only the members the functions written so far need.
 // Vftables 0x007b8b1c, and 0x007b8bdc for the tVisNotifiee part at +0xe4.
 class tTextEdit : public tControl, public tVisNotifiee
 {
@@ -16,18 +16,30 @@ public:
 	tTextEdit();	// 0x00697160
 	virtual ~tTextEdit();	// 0x00698480
 	void *scalar_deleting_destructor( unsigned char flags );
+	virtual void vfunction37( tAsset *asset );	// 0x00697230
+	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x00697b70: handles the keys (type 8)
+	virtual void vfunction44( tPoint pt );	// 0x00697cb0
+
+	// HYPOTHESIS: turns an x inside the control into a position in the text.
+	short fn_006974f0( int x );
+	// HYPOTHESIS: what they do is unknown; the key handler (0x00697b70) calls them with the key
+	// and returns what they return. The last two may set the flag that asks for 0x00697790.
+	bool fn_006975a0( int key );
+	bool fn_00697790();
+	bool fn_006978b0( int key, int *flag );
+	bool fn_00697a40( int key, int *flag );
 
 	// HYPOTHESIS: names and types unknown; the constructor builds the first four and clears the rest.
 	fn_0068a440_Object field_114;
 	c_00684c00 field_150;
 	c_00684c00 field_180;
 	tString field_1b0;
-	short field_1d8;
-	short field_1da;
+	short field_1d8;	// HYPOTHESIS: one end of the selection
+	short field_1da;	// HYPOTHESIS: the other end
 	bool field_1dc;
 	bool field_1dd;
-	unsigned char field_1de[ 0x1e0 - 0x1de ];	// the constructor leaves these alone
-	short field_1e0;
+	short field_1de;	// the constructor leaves it alone; 0x00697cb0 sets it to field_1e0
+	short field_1e0;	// HYPOTHESIS: the caret's position
 	short field_1e2;
 };
 
