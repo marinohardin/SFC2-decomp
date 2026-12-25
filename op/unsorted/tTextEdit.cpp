@@ -45,6 +45,20 @@ void tTextEdit::vfunction37( tAsset *asset )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00697560
+void tTextEdit::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+		vfunction15( false );
+		// falls through
+	case 3:
+		fn_00697400( fn_00697380() );
+		break;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00697b70
 bool tTextEdit::vfunction31( c_tListBox_Base_Event *event )
 {
@@ -102,5 +116,22 @@ void tTextEdit::vfunction44( tPoint pt )
 			field_1dd = true;
 			field_1de = field_1e0;
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697da0
+void tTextEdit::vfunction46( tPoint pt )
+{
+	// The cast: the original tests the low byte of slot 10's result.
+	if ( field_1dd && (unsigned char)vfunction10() )
+	{
+		int x = pt.x - field_34.left;
+		field_1e0 = x >= 0 ? fn_006974f0( x ) : fn_006974f0( 0 );
+		if ( field_1e0 >= field_1de )
+			field_1da = field_1e0;
+		if ( field_1e0 <= field_1de )
+			field_1d8 = field_1e0;
+		if ( field_0C && !field_34.mIsEmpty() )
+			field_0C->vfunction32( &field_34 );
 	}
 }

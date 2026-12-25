@@ -3,6 +3,7 @@
 #ifndef tTextEdit_h
 #define tTextEdit_h 1
 
+#define TCONTROL_SLOT46_TAKES_POINT	// MATCH-ONLY: see tControl.h
 #include "unsorted/tControl.h"
 #include "unsorted/tFleetEntry.h"	// tVisNotifiee
 #include "unsorted/fn_0068a440_Object.h"
@@ -19,6 +20,12 @@ public:
 	virtual void vfunction37( tAsset *asset );	// 0x00697230
 	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x00697b70: handles the keys (type 8)
 	virtual void vfunction44( tPoint pt );	// 0x00697cb0
+	virtual void vfunction46( tPoint pt );	// 0x00697da0
+	virtual void vfunction1( long param_1 );	// 0x00697560, the tVisNotifiee part's
+
+	// HYPOTHESIS: the types; 0x00697560 hands the first's result to the second.
+	int fn_00697380();
+	void fn_00697400( int value );
 
 	// HYPOTHESIS: turns an x inside the control into a position in the text.
 	short fn_006974f0( int x );
@@ -34,12 +41,12 @@ public:
 	c_00684c00 field_150;
 	c_00684c00 field_180;
 	tString field_1b0;
-	short field_1d8;	// HYPOTHESIS: one end of the selection
-	short field_1da;	// HYPOTHESIS: the other end
+	unsigned short field_1d8;	// HYPOTHESIS: one end of the selection
+	unsigned short field_1da;	// HYPOTHESIS: the other end
 	bool field_1dc;
 	bool field_1dd;
-	short field_1de;	// the constructor leaves it alone; 0x00697cb0 sets it to field_1e0
-	short field_1e0;	// HYPOTHESIS: the caret's position
+	unsigned short field_1de;	// the constructor leaves it alone; 0x00697cb0 sets it to field_1e0
+	unsigned short field_1e0;	// HYPOTHESIS: the caret's position
 	short field_1e2;
 };
 

@@ -46,7 +46,13 @@ public:
 	virtual void vfunction43( tPoint pt );	// 0x00401038, an empty function with one argument
 	virtual void vfunction44( tPoint pt );	// 0x00685ee0
 	virtual void vfunction45( tPoint pt );	// 0x00685f10
+	// MATCH-ONLY: the slot takes a point (tTextEdit's 0x00697da0), but declaring that everywhere
+	// changes the code VC6 generates for 0x0048eb9f and 0x004caa09.
+#ifdef TCONTROL_SLOT46_TAKES_POINT
+	virtual void vfunction46( tPoint pt );	// 0x00401038
+#else
 	virtual void vfunction46();	// 0x00401038
+#endif
 	virtual void vfunction47();	// 0x00685f40
 
 	// The bodies of slots 44, 45, 47 and 39, called directly by tPushBtnBase (0x006866f0,
