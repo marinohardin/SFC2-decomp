@@ -5,9 +5,28 @@
 
 #include "Common/Callback.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/Exceptions/Validate.h"
 
 namespace nDataStore
 {
+
+// The game's out-of-line copy of the SDK's inline constructor.
+// The check names the original's file and line.
+// FUNCTION: STARFLEETOP 0x00560226
+inline tInput::tInput( const tBuffer* buffer ) :
+	fInputFlags( fDefaultInputFlags ),
+	fCleanUpBuffer( false ),
+	fGetPos( 0 ),
+	fBuffer( buffer )
+{
+	// MATCH-ONLY: validate( fBuffer ) written out with the original's file and line. A #line with
+	// this path makes the compiler stop without a message.
+	if( !(fBuffer) )
+	{
+		nException::tValidationFailed failed( "fBuffer", "..\\..\\Common\\DataStore\\DataStoreInput.cpp", 43 );
+		failed.ReportException();
+	}
+}
 
 // The game's out-of-line copy of the SDK's inline Close.
 // FUNCTION: STARFLEETOP 0x0056027f
@@ -45,3 +64,11 @@ tCallback<tnResult>::~tCallback()
 
 // MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
 template class tCallback< const nDataStore::tBuffer* >;
+
+// MATCH-ONLY: never called; makes VC6 emit the inline constructor above.
+#pragma inline_depth( 0 )
+void fn_00560226_use( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+}
+#pragma inline_depth()

@@ -58,7 +58,6 @@ void fn_0055e064_tree::fn_0055e064( fn_0055e064_node* node )
 struct fn_0055e1cd_elem
 {
 	fn_0055e1cd_elem(const fn_0055e1cd_elem&);
-
 	std::string first;
 	bool second;
 };
@@ -176,6 +175,18 @@ public:
 	void fn_00556fd0(fn_0055e326_node* x);
 	void fn_00558526(fn_0055e326_node* x);
 };
+
+// HYPOTHESIS: the library map's operator[]; the pair it inserts is the value_type of a string key
+// and a flag, and fn_0055e27c is the tree's insert.
+// HYPOTHESIS: the rebuild resets the exception state before the pair is destroyed and reads the
+// node before that; the original does not reset it and reads the node afterwards.
+// FUNCTION: STARFLEETOP 0x0055e1fd
+bool* fn_0055e1fd_elem::fn_0055e1fd(int a1)
+{
+	fn_0055e326_iterator p = ((fn_0055e326_map*)this)->fn_0055e27c(
+		(fn_0055e326_key*)&std::pair<const std::string, bool>(*(const std::string*)a1, false)).first;
+	return &((std::pair<const std::string, bool>*)&p.m_0x00->m_0x0c)->second;
+}
 
 // HYPOTHESIS: the tree's single-element insert, as 0x004d2cca, for a string key.
 // FUNCTION: STARFLEETOP 0x0055e27c
