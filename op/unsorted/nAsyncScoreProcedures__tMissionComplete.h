@@ -61,6 +61,10 @@ namespace nAsyncScoreProcedures { class tMissionComplete : public nSwitch::tAsyn
 		int32 fn_0059dac4();
 		// HYPOTHESIS: a member by its use of this; the parameter's meaning is not known.
 		int fn_0059e793( unsigned int value );
+		// HYPOTHESIS: a member by its use of this; the parameter is a rank by the message it logs.
+		std::string fn_0059e496( long rank );
+		// HYPOTHESIS: the return type; the parameter is a victory level by the message it logs.
+		float fn_0059e81b( int level );
 
 	protected:
 		std::string field_44;

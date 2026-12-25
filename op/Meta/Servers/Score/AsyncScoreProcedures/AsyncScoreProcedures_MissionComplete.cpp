@@ -210,6 +210,48 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 	}
 }
 
+// The name of a rank, from the server's settings.
+// HYPOTHESIS: scored short of exact because the analysis ends the function at 0x0059e678, which is
+// the switch's default case, followed by the common return and the jump table (to 0x0059e71f).
+// HYPOTHESIS: a member, since it reads field_54 and field_44 through this; 0x0059e71f, which calls
+// it through the free declaration above, passes its own this on and is then a member too.
+// FUNCTION: STARFLEETOP 0x0059e496
+std::string nAsyncScoreProcedures::tMissionComplete::fn_0059e496( long rank )
+{
+	std::string name;
+	switch( rank )
+	{
+	case 0:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A42a6();
+		break;
+	case 1:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4309();
+		break;
+	case 2:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A436c();
+		break;
+	case 3:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A43d5();
+		break;
+	case 4:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A443e();
+		break;
+	case 5:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A44a7();
+		break;
+	case 6:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4510();
+		break;
+	case 7:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4579();
+		break;
+	default:
+		fn_00404e8a( nLog::error, field_44 ) << "Could not find the rank name for rank #: " << rank << nLog::report;
+		name = "Mystery Rank";
+	}
+	return name;
+}
+
 // FUNCTION: STARFLEETOP 0x0059e71f
 long __stdcall fn_0059e71f(long rank)
 {
@@ -241,4 +283,26 @@ int nAsyncScoreProcedures::tMissionComplete::fn_0059e793( unsigned int value )
 double __stdcall fn_0059e7f6(double x, double scale)
 {
     return 1.0 / (fn_00739f20(-(x / scale)) + 1.0);
+}
+
+// The value the server's settings give for a victory level; 0.0 for an unknown one (-1).
+// HYPOTHESIS: the getters 0x005a4257 and 0x005a426f return vectors; only the first's size and
+// element size (0x10) are used, so its element type is a guess.
+// MATCH-ONLY: the check is validate() written out, because its text names the settings' members.
+// FUNCTION: STARFLEETOP 0x0059e81b
+float nAsyncScoreProcedures::tMissionComplete::fn_0059e81b( int level )
+{
+	if( level == -1 )
+	{
+		fn_00404e8a( nLog::info, field_44 ) << "Received an unknown victory level. Using 0.0" << nLog::report;
+		return 0.0f;
+	}
+	if( !( ( (std::vector<std::string>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4257() )->size() > level ) )
+	{
+#line 880
+		nException::tValidationFailed failed( "fpDataValidatorS->GetSettings().GetVictoryLevelIndxs().size() > level", __FILE__, __LINE__ );
+#line 303
+		failed.ReportException();
+	}
+	return (*(std::vector<float>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A426f())[level];
 }
