@@ -381,3 +381,7 @@ address	base symbol	new symbol
 0x00407d08	?vfunction3@tDynamicMemoryFreeList@@UAEPAXXZ	?mGetFirstListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ
 0x004088d6	?vfunction3@tListMember@@UAEPAV1@XZ	?mGetLastListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ
 0x0043666d	?vfunction17@tDynamicMemoryFreeList@@UAEJXZ	?mNumberOfMembers@tDynamicMemoryFreeListViaHandles@@UAEJXZ
+# Its callers push the last argument as a float (fld, push ecx, fstp, at 0x0044fc20, 0x0044fc6e, 0x0044fe2c and 0x0044fe7a).
+0x0052467d	??0tCommandHelmDefendEntity@@QAE@HHMH@Z	??0tCommandHelmDefendEntity@@QAE@HHMM@Z
+# A constructor: its caller is a new expression (0x004588b6 to 0x004588e0), which allocates, tests the result and calls it on the new object.
+0x00426e9b	?fn_00426e9b@fn_00426e9b_Class@@QAEPAV1@XZ	??0fn_00426e9b_Class@@QAE@XZ
