@@ -1,6 +1,7 @@
 // tVisGroupAsset.cpp: the class declaration only; the functions are written one at a time.
 
 #include "unsorted/tVisGroupAsset_dtor.h"
+#include "unsorted/c_00678500_assign.h"
 #include "Tiger/tStream.h"
 #include "unsorted/fn_006795f0_write.h"
 #include "unsorted/tVisObject.h"
@@ -17,13 +18,10 @@ tStream& tVisGroupAsset::vfunction5( tStream& s )
 	return s;
 }
 
-// HYPOTHESIS: c_00678500 is still declared as bytes in tAsset.h, so its implicit operator=
-// copies 0x50 bytes; the original's is the member-wise one (vector of 0x30-byte entries at +0,
-// map keyed by tString at +0x10, int at +0x24, tString at +0x28).
 // FUNCTION: STARFLEETOP 0x0067b390
 void tVisGroupAsset::vfunction3( const c_00678500& x )
 {
-	field_6C = x;
+	(c_00678500_members&)field_6C = (const c_00678500_members&)x;
 }
 
 // FUNCTION: STARFLEETOP 0x0067b580

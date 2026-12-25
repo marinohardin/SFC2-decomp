@@ -60,6 +60,7 @@ class tRadioGroupAsset : public tVisGroupAsset
 public:
 	tRadioGroupAsset();
 	virtual ~tRadioGroupAsset();
+	virtual tStream& vfunction6( tStream& s );	// 0x0067b5e0
 
 	tString field_C0;	// HYPOTHESIS: a name
 };
