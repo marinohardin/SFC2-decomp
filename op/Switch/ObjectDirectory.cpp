@@ -5,6 +5,14 @@
 
 #include "Switch/ObjectDirectory.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/OSVersion.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_00717300_owner.h"
+#include "unsorted/fn_00725570_owner.h"
+#include "unsorted/fn_00727a40_owner.h"
+#include "unsorted/tJobManager.h"
+
+#include <list>
 
 // MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
 // declares it; the original inlines it.
@@ -34,8 +42,258 @@ inline nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAdd
 	return fObject;
 }
 
+// The SDK's inline tOptex members, which Optex.h only declares.
+inline tOptex::~tOptex()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
+}
+
+// MATCH-ONLY: the SDK's inline tOptex::tGuard, tAccessPointer and tSingleAccessWrapper members,
+// which their headers only declare; the original expands some of their calls.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Done() const
+{
+	fPointerOptex.Leave();
+}
+
+template< typename tnPtrType, typename tnPtrGuard >
+inline tAccessPointer<tnPtrType,tnPtrGuard>::tAccessPointer( tnPtrType* pointer, const tnPtrGuard* pointerGuard ) :
+	fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() ),
+	fPointer( pointer ),
+	fPointerGuard( pointerGuard )
+{
+}
+
+template< typename tPtrType >
+inline tSingleAccessWrapper<tPtrType>::iPtr tSingleAccessWrapper<tPtrType>::Lock()
+{
+	fPointerOptex.Enter();
+	return iPtr( fpPointer, this );
+}
+
+template< typename tnPtr >
+inline tnPtr* tSmartPtr<tnPtr>::operator->() const
+{
+	return fObject;
+}
+
+template< typename tnPtrType, typename tnPtrGuard >
+inline void tAccessPointer<tnPtrType,tnPtrGuard>::Done()
+{
+	tOptex::tGuard lock( &fAccess );
+	if( fPointer != NULL )
+	{
+		fPointerGuard->Done();
+		fPointer = NULL;
+	}
+}
+
+template< typename tnPtrType, typename tnPtrGuard >
+inline tnPtrType* tAccessPointer<tnPtrType,tnPtrGuard>::operator->()
+{
+	tOptex::tGuard lock( &fAccess );
+	return fPointer;
+}
+
+// MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) and Done (0x0072cae0) the original shares,
+// folded, with the directory's own wrappers; the evidence names only this one.
+typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > iJobs;
+// MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
+typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > iSharedMap;
+
+// MATCH-ONLY: the map's iterator step, by the copy the original calls.
+template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
+{
+	( (fn_00725570_owner*)this )->fn_00725570();
+}
+
 namespace nSwitch
 {
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: what differs is what VC6 expands: the original calls the conversion of f_c0 to long
+// (0x007226f0) and the Done of names, and expands the Done of addresses; this build does the
+// reverse of each. That f_fc holds smart pointers is a guess from the inlining it brings.
+// FUNCTION: STARFLEETOP 0x00728120
+void tObjectDirectory::fn_slot11( int32u arg )
+{
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef std::vector< tSmartPtr<tAddress> > iAddresses;
+	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
+	typedef tSingleAccessWrapper< iAddresses >::iPtr iAddressesPtr;
+
+	f_c0 = arg;
+
+	iJobs::iPtr names = ( (iJobs&)f_e4 ).Lock();
+	for( iSharedMap::iterator it = ( (iSharedMap*)( (iNamesPtr&)names ).operator->() )->begin(); (iNames::iterator&)it != ( (iNamesPtr&)names )->end(); ( (iNames::iterator&)it )++ )
+	{
+		fn_00727a40_owner* pNameInfo = ( (iNames::iterator&)it )->second;
+		if( !pNameInfo )
+		{
+			nException::tValidationFailed failed( "pNameInfo", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 169 );
+			failed.ReportException();
+		}
+
+		tSmartPtr<tAddress> address = pNameInfo->fn_00727a40();
+		if( ( (const fn_00717300_owner*)address.operator->() )->fn_00717300() == f_c0 )
+			address->fn_00717ec0( arg );
+	}
+
+	iJobs::iPtr addresses = ( (iJobs&)f_fc ).Lock();
+	for( iAddresses::iterator i = ( (iAddressesPtr&)addresses )->begin(); i != ( (iAddressesPtr&)addresses )->end(); i++ )
+	{
+		(*i)->fn_00717ec0( arg );
+	}
+	addresses.Done();
+}
+
+// FUNCTION: STARFLEETOP 0x00728430
+void tObjectDirectory::fn_slot12( tSmartPtr<tAddress> arg )
+{
+	if( !arg.Get() )
+	{
+		nException::tValidationFailed failed( "pCentralID.IsValid()", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 192 );
+		failed.ReportException();
+	}
+
+	f_e0 = arg.Get();
+}
+
 // FUNCTION: STARFLEETOP 0x007284f0
 void tObjectDirectory::fn_slot13( void )
 {
