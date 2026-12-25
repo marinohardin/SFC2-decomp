@@ -18,10 +18,7 @@ public:
 	tAuctionItem();
 	// HYPOTHESIS: the double is the item's price or bid; the ship is read from the call order.
 	tAuctionItem( double arg5, tShip* ship );
-	// MATCH-ONLY: the original declares no destructor; its implicit one is 0x00544c24, left
-	// unclaimed. This declared one is kept only so the scalar deleting destructor 0x00544c08
-	// has a destructor definition to be claimed on.
-	virtual ~tAuctionItem();
+	// No destructor is declared: the original's (0x00544c24) is the compiler's implicit one.
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
