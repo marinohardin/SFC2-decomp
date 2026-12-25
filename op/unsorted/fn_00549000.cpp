@@ -42,3 +42,25 @@ void fn_00549df6_owner::fn_00549df6(int a1)
 {
 	m_13c = a1;
 }
+
+#include "unsorted/tCampaignInfo.h"
+
+// Defined in unsorted/fn_0042D000.cpp (0x0042d2ac).
+template<> std::string::size_type std::string::find_first_of( const char* _S, size_type _P, size_type _N ) const;
+
+// Splits the server's "mapname" text at its spaces into the three texts at +0x68, +0x78 and +0x88.
+// FUNCTION: STARFLEETOP 0x00549e1a
+void tCampaignInfo::fn_00549e1a(const std::string &text)
+{
+	std::string::size_type first = text.find_first_of( " " );
+	if( first == std::string::npos )
+		throw;
+	m_68 = text.substr( 0, first );
+
+	std::string::size_type second = text.find_first_of( " ", first );
+	if( second == std::string::npos )
+		throw;
+	m_78 = text.substr( first + 1, second + 1 );
+
+	m_88 = text.substr( m_78.size() + second + 1 );
+}
