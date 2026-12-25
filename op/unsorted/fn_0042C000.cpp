@@ -27,8 +27,8 @@ void fn_0042c948(void* dest, const void* src);
 
 
 
-
-
+// tShipCache's implicit destructor; the copy constructor below emits the class's vftable.
+// FUNCTION: STARFLEETOP 0x0042a863 ??1tShipCache@tServCharacter@@UAE@XZ
 
 
 
@@ -712,7 +712,8 @@ template<> tInput& operator>>( tInput& input, std::vector< tServCharacter::tShip
 
 
 // HYPOTHESIS: the key of fn_0042c360_Value is a pair of ints compared as std::pair's operator<
-// (first, then second). Unclaimed: 0x0042c8f7 is folded with other compares (0x0042c4e6, 0x005ea63f).
+// (first, then second). The same body is folded with other compares (0x0042c4e6, 0x005ea63f).
+// FUNCTION: STARFLEETOP 0x0042c8f7
 bool fn_0042c8f7(const fn_0042c360_Value& left, const fn_0042c360_Value& right)
 {
 	const int* x = (const int*)left.m00_data;
@@ -807,6 +808,9 @@ tServCharacter::tShipCache::tShipCache( const tShipCache& other )
 	field_48( other.field_48 )
 {
 }
+
+// The implicit destructor's deleting one.
+// FUNCTION: STARFLEETOP 0x0042cb29 ??_GtShipCache@tServCharacter@@UAEPAXI@Z
 
 // The game's out-of-line copy of the library's vector::reserve (<vector>) for the ship caches of
 // tServCharacter, called by the stream operator 0x0042c863.

@@ -11,6 +11,7 @@
 #include "unsorted/tAIWeaponOfficer.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_00514f8b_owner.h"
+#include "unsorted/fn_005249c5_List.h"
 
 void __stdcall fn_005248bf(float, float);
 
@@ -251,6 +252,21 @@ short* __stdcall fn_00428bcc( int index )
 	return g_008f5280[index];
 }
 
+// HYPOTHESIS: field_20dc is the fn_005249c5_List 0x004287d9 builds, and the second half of each
+// g_008f5280 entry is an int.
+// FUNCTION: STARFLEETOP 0x00428bda
+int fn_004288d1_Object::fn_00428bda( int aID, int aTargetID )
+{
+	return *(int *)&g_008f5280[((fn_005249c5_List *)field_20dc)->fn_005249c5( aID, aTargetID )][2];
+}
+
+// MATCH-ONLY: the whole argument slot is passed on; a plain tAngle would be sign-extended.
+// FUNCTION: STARFLEETOP 0x00428bf7
+int fn_004288d1_Object::fn_00428bf7( tAngle aDirection )
+{
+	return *(int *)&g_008f5280[((fn_00524986_RangeList *)field_20dc)->fn_00524986( *(unsigned int *)&aDirection )][2];
+}
+
 #include "unsorted/fn_00428cb5_owner.h"
 
 // FUNCTION: STARFLEETOP 0x00428c10
@@ -285,6 +301,12 @@ int fn_00428cb5_owner::fn_00428cb5()
 char fn_00428cbc_owner::fn_00428cbc()
 {
 	return m_168;
+}
+
+// FUNCTION: STARFLEETOP 0x00428cc3
+int8u tObject_00429103::fn_00428cc3( int param_1, float param_2 )
+{
+	return ((fn_004d703f_Array *)field_174[param_1])->fn_004d7099( param_2 );
 }
 
 // FUNCTION: STARFLEETOP 0x00428ce4

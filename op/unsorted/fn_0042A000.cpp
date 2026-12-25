@@ -361,11 +361,10 @@ void fn_0042a480_object::FUN_0042a7bf( const std::vector< fn_0054185f_ship >& sh
 	caches.Done();
 }
 
-// MATCH-ONLY: the class's implicit destructor (0x0042a863, unclaimed), written out for its deleting one.
-// FUNCTION: STARFLEETOP 0x0042cb29
-tServCharacter::tShipCache::~tShipCache()
-{
-}
+// tShipCache's implicit destructor (0x0042a863) and its deleting one (0x0042cb29) are claimed in
+// fn_0042C000.cpp, which emits the class's vftable.
+
+
 
 // FUNCTION: STARFLEETOP 0x0042a8b7
 void fn_0042a480_object::FUN_0042a8b7( const tMetaMapHex& hex )

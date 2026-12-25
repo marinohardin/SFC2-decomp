@@ -27,6 +27,15 @@ tNode_0042f467::tNode_0042f467(const char *name, int length)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0042f467
+tNode_0042f467::~tNode_0042f467()
+{
+	if (mPoints != 0)
+		delete[] mPoints;
+	if (mName != 0)
+		delete mName;
+}
+
 // HYPOTHESIS: a free function with no caller; the name is copied into g_008f5910 first.
 // FUNCTION: STARFLEETOP 0x0042f806
 bool fn_0042f806(const char *name)
