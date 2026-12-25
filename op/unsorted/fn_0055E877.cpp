@@ -12,16 +12,16 @@
 template<>
 std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
-// HYPOTHESIS: a class with a ship vector at +0x2c and a dword at +0x3c, which
-// its getters return; its name and the fields' types are not recovered.
-class fn_0055e87b_owner {
-public:
-	std::vector< tShip > fn_0055e87b();
-	long& fn_0055e89a();
-	char fn_0055e87b_pad0[0x2c];
-	std::vector< tShip > fValue2c;
-	long fValue3c;
-};
+#include "unsorted/fn_0055e87b_owner.h"
+// The class is in that header; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055e87b
 std::vector< tShip > fn_0055e87b_owner::fn_0055e87b()
