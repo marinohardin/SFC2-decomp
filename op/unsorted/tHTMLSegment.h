@@ -5,6 +5,10 @@
 
 #include "Tiger/tstring.h"
 
+struct tPoint;
+struct tRect;
+class tSurface;
+
 // Vftable 0x007b8858, six slots. HYPOTHESIS: only the slots a unit here needs are declared, with
 // guessed argument types; the layout is partly recovered.
 class tHTMLSegment
@@ -12,7 +16,8 @@ class tHTMLSegment
 public:
 	virtual ~tHTMLSegment();
 	virtual void vfunction2( int a, int b );	// 0x0068edf0
-	tHTMLSegment *fn_0068ee10( unsigned char flags );
+	virtual void vfunction3( tSurface *surface, tPoint *point, const tRect *area );
+	tHTMLSegment *fn_0068ee10(unsigned char flags );
 
 	// HYPOTHESIS: the string is the base's, from tTextSegment's destructor; the members after it
 	// are read by the derived segments and may partly belong to them.
