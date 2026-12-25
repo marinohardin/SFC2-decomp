@@ -6,6 +6,7 @@
 
 #include <vector>
 #include "unsorted/tGameState.h"
+#include "unsorted/tCampaignState.h"	// c_0045dece
 #include "unsorted/tShipUI.h"
 #include "unsorted/tReconnector.h"
 #include "unsorted/tPlayingTeamInfo.h"
@@ -32,6 +33,11 @@ public:
 	~fn_0047f7ab_VectorAndWord() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
 	unsigned int mSize() const { return fWord; }
 	bool mEmpty() const { return mSize() == 0; }
+	// HYPOTHESIS: the queue's begin, end and range erase, claimed on c_0045dece (0x0045df74).
+	c_0045dece_iterator mBegin() { return c_0045dece_iterator( fFirst, (c_0045dece *)this ); }
+	c_0045dece_iterator mEnd() { return c_0045dece_iterator( fWord + fFirst, (c_0045dece *)this ); }
+	c_0045dece_iterator fn_0045df74( const c_0045dece_iterator &first, const c_0045dece_iterator &last )
+		{ return ( (c_0045dece *)this )->fn_0045df74( first, last ); }
 	std::allocator<int>	fAllocator;
 	void **				fItems;
 	int					fCount;

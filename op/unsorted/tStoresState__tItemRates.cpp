@@ -47,6 +47,9 @@ tOutput& operator<<( tOutput& output, const std::vector<tStoresState::tFighterIn
 
 // FUNCTION: STARFLEETOP 0x00451276 ??_GtItemRates@tStoresState@@UAEPAXI@Z
 
+// The implicit destructor, as the deleting destructor above calls it.
+// FUNCTION: STARFLEETOP 0x00451292 ??1tItemRates@tStoresState@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004512c7
 void tStoresState::tItemRates::StreamOut( nDataStore::tOutput& output ) const
 {

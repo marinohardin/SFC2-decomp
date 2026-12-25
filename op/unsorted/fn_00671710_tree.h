@@ -7,9 +7,14 @@
 #include <memory>
 
 #include "unsorted/fn_004253c2_iterator.h"
+#include "unsorted/fn_00425066_tree.h"
 #include "unsorted/fn_004cb90a_tree.h"
 
 struct fn_004832eb_owner;
+
+struct fn_0047f8af_empty
+{
+};
 
 // HYPOTHESIS: a library tree (<xtree>) whose single-element erase is 0x004cb68b and whose _Erase is
 // 0x004cb9f2, both written on fn_004cb90a_tree; 0x00482c00 files a value object in it by name.
@@ -28,6 +33,16 @@ public:
 		node *_Ptr;
 	};
 
+	// HYPOTHESIS: as tConnector's constructor (0x0047f8af) builds it: two empty objects (the
+	// allocator and the comparison), the flag, then 0x0042509e makes the nodes.
+	fn_00671710_tree( const fn_0047f8af_empty &aLess = fn_0047f8af_empty(),
+		const fn_0047f8af_empty &aAlloc = fn_0047f8af_empty() )
+	{
+		( (char *)this )[0] = *(const char *)&aAlloc;
+		( (char *)this )[1] = *(const char *)&aLess;
+		mMulti = false;
+		( (fn_00425066_tree *)this )->fn_0042509e();
+	}
 	~fn_00671710_tree();
 
 	// MATCH-ONLY: 0x00482c00 reaches the map's operator[] (0x004832eb) through this view of it.

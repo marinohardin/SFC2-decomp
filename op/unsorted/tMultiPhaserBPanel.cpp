@@ -18,6 +18,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 };
 
 // FUNCTION: STARFLEETOP 0x00494fba
@@ -36,6 +37,24 @@ void tMultiPhaserBPanel::vfunction8()
 	}
 	fn_004d3564( "A6_PHASERB", "PhaserBRadio", mode );
 	static tObject_0040ce21 marker( "A6 multi phaser" );
+}
+
+// FUNCTION: STARFLEETOP 0x00495053
+tBaseWeapon *tMultiPhaserBPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	int tries = 0;
+	while ( pWeapon == 0 )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 0x1a )
+			pWeapon = 0;
+		if ( ++tries > 100 )
+			break;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x0049508f

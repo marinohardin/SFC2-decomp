@@ -47,6 +47,31 @@ long tSupplyDockShipInfo::fn_00487cd1()
 	return total;
 }
 
+// MATCH-ONLY: slot 4 of tSupplyDockItem (vfunction5) returns a long, but is declared void on the
+// class; this view calls it with the return value.
+class tSupplyDockItemCostView
+{
+public:
+	virtual long vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual long vfunction5( tStoresState *stores );
+};
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c use; sums slot 4 over the item panels.
+// FUNCTION: STARFLEETOP 0x00487cf8
+long tSupplyDockShipInfo::fn_00487cf8( tStoresState *stores )
+{
+	long total = 0;
+	for( long i = 0; i < 4; i++ )
+	{
+		if( m15c[i] )
+			total += ((tSupplyDockItemCostView *)m15c[i])->vfunction5( stores );
+	}
+	return total;
+}
+
 // HYPOTHESIS: each pointer is the first argument to the panel's slot 0.
 extern void *g_0084bc40[4];
 

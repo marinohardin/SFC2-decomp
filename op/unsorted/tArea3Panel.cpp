@@ -38,6 +38,15 @@ extern const char *g_0084fdcc[25];
 extern const char *g_0084fe78[4];
 extern const char *g_0084fe98[];
 
+// HYPOTHESIS: the player's entity is kept at +0x0c, which tArea3Panel does not declare: the
+// derived panels declare their own members from +0x08.
+// FUNCTION: STARFLEETOP 0x0048a724
+tArea3Panel::tArea3Panel()
+{
+	*(tObject_00423831_entity **)((char *)this + 0xc) =
+		g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+}
+
 // FUNCTION: STARFLEETOP 0x0048a74a
 void tArea3Panel::vfunction2()
 {

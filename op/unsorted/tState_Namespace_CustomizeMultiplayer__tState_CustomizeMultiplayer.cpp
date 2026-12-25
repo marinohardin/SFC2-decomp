@@ -42,6 +42,7 @@ void *fn_0060e061( int param_1, int param_2, void *param_3 );
 void fn_004d3306( long arg1 );
 // Defined in fn_004D3143.cpp; its header does not declare it yet.
 bool fn_004d37c1( long arg1 );
+void fn_004d32ef( long arg1, long arg2, long arg3 );
 // HYPOTHESIS: a table of control names (every other word) and a table of five names.
 extern const char *g_00844664[];
 extern const char *g_00844688[];
@@ -322,6 +323,24 @@ void tState_CustomizeMultiplayer::fn_004620cf( int param_1 )
 			fn_004d34e8( (long)g_00844700[i], (long)field_0x118, 1 );
 }
 
+// It selects a map by its index and shows it in the map area.
+// FUNCTION: STARFLEETOP 0x004625f8
+void tState_CustomizeMultiplayer::fn_004625f8( int param_1 )
+{
+	C_00472518 &settings = gObject_0090b730.fn_0060c97e();
+	settings.m_04 = param_1;
+	gObject_0090b730.fn_0060c883( settings );
+	C_0060e11e *script = fn_0060e11e();
+	if (!script)
+		return;
+	tRect area;
+	fn_004d32ef( (long)"cMultiplayerMapArea", (long)&area, (long)field_0x118 );
+	area.mOffset( field_0x174, field_0x178 );
+	tPoint center( (area.left + area.right) / 2, (area.top + area.bottom) / 2 );
+	field_0x11c.fn_0046b6df( &area, (int)&center, (int)&script->m_90[param_1] );
+	field_0x11c.fn_0046b800( 1 );
+}
+
 // HYPOTHESIS: a member by the value objects it shares with fn_00462854.
 // FUNCTION: STARFLEETOP 0x004626c8
 void tState_CustomizeMultiplayer::fn_004626c8()
@@ -483,6 +502,9 @@ void tState_CustomizeMultiplayer::fn_00462da4( int param_1 )
 	field_0x114->vfunction70( param_1 );
 	fn_004625f8( field_0x184 );
 }
+
+// The destructor is implicit.
+// FUNCTION: STARFLEETOP 0x00462dfb ??1tState_CustomizeMultiplayer@tState_Namespace_CustomizeMultiplayer@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00462ee2
 tState_CustomizeMultiplayer::tState_CustomizeMultiplayer()

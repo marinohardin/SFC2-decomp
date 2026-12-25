@@ -49,6 +49,20 @@ bool tVarButtonGroup::fn_004bec5f( c_tListBox_Base_Event *event )
 	return ( (tVisGroup*) this )->tVisGroup::vfunction31( event );
 }
 
+// FUNCTION: STARFLEETOP 0x004bec6b
+tVarImageBtn *tVarButtonGroup::fn_004bec6b( const char *name )
+{
+	tString wanted( name );
+	// HYPOTHESIS: the reduced declaration does not derive from tVisGroup yet, hence the cast.
+	for ( tVisObject *child = ( (tVisGroup*) this )->field_24; child; child = child->field_04 )
+	{
+		tVarImageBtn *button = dynamic_cast< tVarImageBtn * >( (tObjBase*) child );
+		if ( button && wanted == button->m08 )
+			return button;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004becea
 void tVarButtonGroup::fn_004becea( const char *prefix )
 {

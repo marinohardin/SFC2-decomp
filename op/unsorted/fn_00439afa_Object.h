@@ -1,4 +1,4 @@
-//	fn_00439afa_Object.h: the object 0x00439afa builds from a ship.
+//	fn_00439afa_Object.h: the object 0x00439afa builds from a ship (fn_00439AFA.cpp defines it).
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_00439afa_Object_h

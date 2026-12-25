@@ -15,6 +15,8 @@ public:
 	void fn_00457338(int param_1);
 	// HYPOTHESIS: a member of this class, from the members it fills; its one argument is not read.
 	void fn_00457d23(int param_1);
+	// HYPOTHESIS: the parameter's meaning; 0x00448efd passes 2.
+	void fn_00457fb4(int param_1);
 
 	long field_0;		// HYPOTHESIS: 0x0044a5a1 stores what tShipSystemsExt::vfunction108 returns
 	bool field_4;

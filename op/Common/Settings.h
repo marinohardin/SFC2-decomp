@@ -17,7 +17,7 @@ class tSettings
 public:
 	tSettings( std::string name, bool flag = true );
 	virtual ~tSettings();
-	void SelectProfile( const std::string& name );
+	void SelectProfile( const std::string& name );	// 0x006f6c60
 	void GetValue( const std::string& name, long* value );
 	void GetList( const std::string& name, std::vector<std::string>* list, std::vector<std::string>* defaultList );
 	void GetList( const std::string& name, std::vector< long >* values, std::vector< std::string >* strings );

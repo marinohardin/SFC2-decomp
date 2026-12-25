@@ -1,5 +1,14 @@
 #include "unsorted/tVisObject.h"
 #include "Tiger/tstring.h"
+// MATCH-ONLY: this unit sees tMapFrame's base (the header says why the others do not).
+#define TMAPFRAME_FROM_TOBJBASE
+#include "unsorted/tMapDisplay__tMapFrame.h"
+
+// FUNCTION: STARFLEETOP 0x0046c3ed
+tMapDisplay::tMapFrame::tMapFrame( fn_0046b6ac_Object* owner )
+{
+	field_60 = owner;
+}
 
 // FUNCTION: STARFLEETOP 0x0046c408
 void tObjBase::vfunction1( unsigned int n )
@@ -49,3 +58,8 @@ tRect tObjBase::vfunction34( tRect r )
 {
 	return r;
 }
+
+// The compiler-made deleting destructors of the frame and of its base.
+// FUNCTION: STARFLEETOP 0x0046c4a0 ??_GtMapFrame@tMapDisplay@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0046c4c3 ??_GtObjBase@@UAEPAXI@Z

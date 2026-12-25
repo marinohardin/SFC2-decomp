@@ -21,6 +21,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 
 	unsigned char field_14;		// HYPOTHESIS: which of the plasma radios the panel uses
 };
@@ -135,6 +136,24 @@ void tMultiPlasmaPanel::vfunction8()
 	fn_004d357b( (long)"A6_PLASMA", (long)"PlasmaType", size );
 	fn_004d3564( "A6_PLASMA", g_0084d1f4[field_14], mode );
 	fn_004d3564( "A6_PLASMA", "PlasmaType", type );
+}
+
+// HYPOTHESIS: the original ends with a second `xor eax, eax` exit for no weapon after the return;
+// this form leaves through the one return with the null already in eax.
+// FUNCTION: STARFLEETOP 0x00495a02
+tBaseWeapon *tMultiPlasmaPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon;
+	do
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( !pWeapon )
+			break;
+		int type = pWeapon->vfunction13();
+		if ( type < 13 || type > 20 )
+			pWeapon = 0;
+	} while ( !pWeapon );
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x00495a39

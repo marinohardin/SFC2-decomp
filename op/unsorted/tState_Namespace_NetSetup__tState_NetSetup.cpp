@@ -14,6 +14,17 @@ class tObject;
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tEntityMgr.h"
 
+// MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
+// of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
+// constructor (0x0043d2ef) for the state's first five value members and expand it for the last two.
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
 // HYPOTHESIS: cdecl functions shared with tState_GameConnections; their names are not known.
 void fn_004be81f(int arg);
 #include "unsorted/fn_004D3143.h"
@@ -806,10 +817,7 @@ tState_Namespace_NetSetup::tState_NetSetup g_tState_NetSetup;
 
 
 
-// HYPOTHESIS: as in tState_GameConnections, the original calls the out-of-line tValueI<tString>
-// constructor (0x0043d2ef) for m1c to m11c and expands it inline for m15c and m19c (EH states
-// 1-5 then 5-8, m1f8 9, m208 10); this build expands all seven, so 0x0047792f is left
-// unclaimed.
+// FUNCTION: STARFLEETOP 0x0047792f
 tState_NetSetup::tState_NetSetup()
 {
 }

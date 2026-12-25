@@ -9,6 +9,9 @@
 struct tNetMsg_kSetPlayerBPVLimit: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+	// HYPOTHESIS: the player and the limit, from 0x00473243's stores.
+	int field_0x4;
+	int field_0x8;
 };
 
 #endif

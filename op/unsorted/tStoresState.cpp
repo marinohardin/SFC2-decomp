@@ -6,6 +6,7 @@
 #define DATASTORE_OUT_OF_LINE_READ_STRING
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ
+#define DATASTORE_OUT_OF_LINE_PUT
 
 #include "unsorted/tStoresState.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -96,6 +97,21 @@ void tStoresState::StreamOut( nDataStore::tOutput& output ) const
 		output << (int8u) m182[i] << (int8u) m17e[i] << (int8u) m17a[i] << (int8u) m186[i];
 		output << m18c[i] << m1cc[i];
 	}
+}
+
+namespace nDataStore
+{
+
+// MATCH-ONLY: Put is declared inline in Common/DataStore, so the compiler emits its out-of-line
+// copy (0x004521e6) only for a use it cannot inline; this pointer is that use.
+void (tOutput::*gEmitOutputPut)( byte ) = &tOutput::Put;
+
+// FUNCTION: STARFLEETOP 0x004521e6
+void tOutput::Put( byte data )
+{
+	fBuffer->Put( data );
+}
+
 }
 
 // FUNCTION: STARFLEETOP 0x00452202

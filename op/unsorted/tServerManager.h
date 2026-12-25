@@ -35,7 +35,7 @@ public:
         unsigned char field_11;
     };
 
-    // HYPOTHESIS: 0x005d3cc3, given the campaign record to run (0x0045fd54), or 0 (0x0047d5a6).
+    // HYPOTHESIS: 0x005d3cc3, given the campaign record to run (0x0045fd54), or 0 (0x0047d5a6, 0x0047f141).
     tServerManager( const fn_0045e63a_record* record );
     virtual ~tServerManager();
 

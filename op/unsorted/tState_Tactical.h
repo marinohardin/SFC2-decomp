@@ -87,6 +87,8 @@ struct fn_004b7f9e_Rect {
 	int bottom;
 	void fn_004b7f9e(const fn_004b7f9e_Rect *other);
 	void fn_004b99a4(fn_004b7f9e_Rect *out, const fn_004b7f9e_Rect *other) const;
+	// HYPOTHESIS: inlined in 0x004b3809; the name is this project's own.
+	bool Contains(int x, int y) const { return left <= x && top <= y && right > x && bottom > y; }
 };
 
 // HYPOTHESIS: the 0xb0-byte object built by 0x004afd4d (tState_Tactical's field_360, and the
@@ -510,6 +512,11 @@ public:
 // tCameraMgrEx holds it at +0xc8 and the next camera at +0xf4.
 typedef char tCamera_TopDownOrthographic_size_is_0x2c[ sizeof( tCamera_TopDownOrthographic ) == 0x2c ? 1 : -1 ];
 
+// The one deleting destructor the five camera kinds share; it calls their folded destructor at
+// 0x004af2cd.
+// MATCH-ONLY: the empty definition stands for the class's implicit destructor, folded there with
+// the other kinds'.
+// FUNCTION: STARFLEETOP 0x004af2b1
 inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
 }

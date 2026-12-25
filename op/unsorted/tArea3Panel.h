@@ -15,7 +15,7 @@ class tArea3Panel
 public:
 	tArea3Panel();
 	// Inline: tFleetPanel's destructor (0x0048c05c) ends with this body.
-	virtual ~tArea3Panel() { fn_004d3340(m_psz04); }
+	virtual ~tArea3Panel();
 	// HYPOTHESIS: the vtable slot between the destructor and 0x0048a9c1.
 	virtual void vfunction2();
 	// HYPOTHESIS: the base handler at 0x0048a9c1 that 0x0048c3a6 falls back to.
@@ -37,5 +37,11 @@ public:
 // is the out-of-line copy t2DMapPanel's and tEnergyPanel's deleting destructor (0x0048ddcf)
 // call; it lies in tEnergyPanel.cpp's address range.
 typedef char tArea3Panel_size_is_0x8[ sizeof( tArea3Panel ) == 0x8 ? 1 : -1 ];
+
+// FUNCTION: STARFLEETOP 0x0048a754
+inline tArea3Panel::~tArea3Panel()
+{
+	fn_004d3340(m_psz04);
+}
 
 #endif // tArea3Panel_h

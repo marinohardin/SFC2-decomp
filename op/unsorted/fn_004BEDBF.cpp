@@ -11,3 +11,8 @@ tMultiSelGroup *fn_004bedc4( void )
 {
 	return new tMultiSelGroup;
 }
+
+// The destructor is the implicit one, a jump to tVisGroup's.
+// FUNCTION: STARFLEETOP 0x004bee05 ??_GtMultiSelGroup@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004bee21 ??1tMultiSelGroup@@UAE@XZ

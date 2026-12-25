@@ -185,3 +185,8 @@ tVarButtonGroup::tVarButtonGroup()
 {
 	field_40 |= 8;
 }
+
+// The destructor is the implicit one: it stores no vftable.
+// FUNCTION: STARFLEETOP 0x004beb6f ??_GtVarButtonGroup@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004beb8b ??1tVarButtonGroup@@UAE@XZ

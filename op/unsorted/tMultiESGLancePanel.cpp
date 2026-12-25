@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tMultiplePanel.h"
+#include "unsorted/tMultiMaulerPanel.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
 
@@ -37,6 +38,24 @@ void tMultiESGLancePanel::vfunction8()
 			mode = 0;
 	}
 	fn_004d3564( "A6_ESGLANCE", "ESGLanceRadio", mode );
+}
+
+// FUNCTION: STARFLEETOP 0x00495498
+tBaseWeapon *tMultiMaulerPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	int tries = 0;
+	while ( pWeapon == 0 )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 0x18 )
+			pWeapon = 0;
+		if ( ++tries > 100 )
+			break;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x004954d4

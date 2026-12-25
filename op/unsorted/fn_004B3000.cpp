@@ -4,6 +4,7 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/fn_00456213_owner.h"
+#include "unsorted/fn_004b2f8b_SubState.h"
 
 extern tEntityMgr g_008e1060;
 extern double g_00c7c148;	// the current time
@@ -127,6 +128,49 @@ void tState_Tactical::fn_004b37ce( long *event )
 		field_470 = 0;
 		g_00898c24->vfunction10( gObject_0092deb4->vfunction39() );
 		break;
+	}
+}
+
+// Passes an input event on: to the sub-state first, then to the handler of the picking mode in
+// field_470 while the event is inside the view; a click outside it ends the picking.
+// FUNCTION: STARFLEETOP 0x004b3809
+void tState_Tactical::vfunction17( int *param_1 )
+{
+	if ( field_48c && field_478.vfunction3()
+		&& !( (fn_004b2f8b_SubState *)field_478.vfunction3() )->vfunction8( (long *)param_1 ) )
+	{
+		if ( !( (fn_004b7f9e_Rect *)field_1f0 )->Contains( param_1[6], param_1[7] ) )
+		{
+			if ( param_1[0] == 2 && field_470 )
+			{
+				field_470 = 0;
+				g_00898c24->vfunction10( gObject_0092deb4->vfunction39() );
+			}
+		}
+		else
+		{
+			switch ( field_470 )
+			{
+			case 4:
+				fn_004b37ce( (long *)param_1 );
+				break;
+			case 3:
+				fn_004b3793( (long *)param_1 );
+				break;
+			case 2:
+				fn_004b3758( (long *)param_1 );
+				break;
+			case 1:
+				fn_004b362e( (long *)param_1 );
+				break;
+			case 0:
+				fn_004b35db( (long *)param_1 );
+				break;
+			default:
+				fn_004b35db( (long *)param_1 );
+				break;
+			}
+		}
 	}
 }
 

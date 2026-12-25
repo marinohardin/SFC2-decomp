@@ -57,26 +57,26 @@ public:
 	int field_0x4;
 };
 
-// HYPOTHESIS: the symbol table gives 0x00442325 no class and no caller is known; only the members
-// it uses are declared. The erase it calls is that of a vector of void pointers.
-class fn_00442325_Object
-{
-public:
-	// HYPOTHESIS: an element of the vector: two IDs, an amount to compare with, and the direction.
-	struct Data
-	{
-		int field_0x0;
-		int field_0x4;
-		int field_0x8;
-		bool field_0xc;
-	};
-	void fn_00442325();
+#include "unsorted/fn_00442325_Object.h"
 
-	char m_pad0[0x4];
-	int field_0x4;
-	int field_0x8;
-	std::vector<void*> field_0xc;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_0040a5f5_Object.h"
 // fn_0040a5f5_Object is in that header; empty lines keep the line numbers.

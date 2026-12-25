@@ -6,6 +6,7 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_0046018d_class.h"
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004602b2_class.h"
 #include "unsorted/fn_004d2797_owner.h"
 #include "unsorted/fn_004d27fa_owner.h"
 #include "unsorted/fn_0060b3f4_Object.h"
@@ -32,6 +33,10 @@ extern char *g_0084412c;
 extern bool g_0090e010;
 
 bool fn_004d31b2( long arg1, long arg2 );
+
+// Defined in unsorted/fn_0045F000.cpp (0x0045f368) and fn_004D3143.cpp; no header declares them.
+void fn_0045f368();
+void fn_004d3306( long arg1 );
 
 #include "unsorted/fn_005d5643_object.h"
 #include "unsorted/fn_0042511e_tree.h"
@@ -118,9 +123,13 @@ fn_0045e63a_record::fn_0045e63a_record() :
 {
 }
 
+// The record's implicit destructor, which the constructor's temporary above makes this unit emit.
+// FUNCTION: STARFLEETOP 0x0045e63a ??1fn_0045e63a_record@@UAE@XZ
+
 namespace tState_Namespace_CampaignSelector
 {
 
+// FUNCTION: STARFLEETOP 0x0045e558
 // FUNCTION: STARFLEETOP 0x0045e681
 tState_CampaignSelector::~tState_CampaignSelector()
 {
@@ -167,6 +176,26 @@ bool tState_CampaignSelector::vfunction2()
 		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a480();
 	if (fn_005d5643()->fn_005d5c03() == 0)
 		fn_0045f571();
+	return true;
+}
+
+// The casts name 0x0045f368, 0x00460610, 0x0046052c and 0x0046018d by their claims; 0x0045f368 is
+// called with this state in ecx.
+// FUNCTION: STARFLEETOP 0x0045f1e4
+bool tState_CampaignSelector::vfunction4()
+{
+	delete m_e8;
+	m_e8 = 0;
+	m_2c.fn_004d290d();
+	// MATCH-ONLY: 0x0045f368 is claimed as a free function; the cast passes this.
+	((void (__fastcall *)(tState_CampaignSelector *))&fn_0045f368)(this);
+	reinterpret_cast<fn_004602b2_class *>( this )->fn_00460610();
+	reinterpret_cast<fn_004602b2_class *>( this )->fn_0046052c();
+	fn_004d3306( (long)g_008440f0 );
+	fn_004d32c4( vfunction13() );
+	m_a4 = 0;
+	if (!m_e4)
+		reinterpret_cast<fn_0046018d_class *>( this )->fn_0046018d();
 	return true;
 }
 
