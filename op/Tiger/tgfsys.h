@@ -193,8 +193,11 @@ public:
 
 // HYPOTHESIS: inline, as most callers expand it; the exe's out-of-line copy comes from callers
 // that do not (twDir::mGetNamedDir, STARFLEETOP 0x00631b30), in Tiger/twfsys.cpp's range.
+// MATCH-ONLY: a unit whose original calls that copy defines TVOLUME_OUT_OF_LINE_COPY.
+#ifndef TVOLUME_OUT_OF_LINE_COPY
 // FUNCTION: STARFLEETOP 0x00633e40
 inline tVolume::tVolume( const tVolume &other ): tCookie( other ) { fSession = other.fSession; }
+#endif
 
 // HYPOTHESIS: a volume iterator cookie with its session, like tVolume: tSession::mAddCookie sets
 // the session cookie at +0x0c.

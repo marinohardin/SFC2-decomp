@@ -1,5 +1,6 @@
 #include <windows.h>
 
+#define TVOLUME_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00636250 calls the copy (0x00633e40)
 #include "Tiger/tFSCookiePart.h"
 #include "unsorted/fn_006353f0_tree.h"
 
@@ -21,6 +22,51 @@ void fn_emit_tPathIterator_copy( tPathIterator &iterator )
 #pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
+
+// MATCH-ONLY: tgVolume::mCookie (STARFLEETOP 0x00634e50, unsorted/tgVolume.cpp) as the volume's
+// mMake has it expanded inline.
+inline tVolume fn_00636250_mCookie( tgVolume &volume, tVolume &cookie )
+{
+	volume.f_34 = cookie;
+	return volume.f_34;
+}
+
+// MATCH-ONLY: a new cookie, with the constructor of tVolume from a cookie written as
+// tVolIterator's is: the original has it expanded inline here, where the one in Tiger/tgfsys.h calls
+// tCookie's (STARFLEETOP 0x00635770).
+inline void fn_00636250_new( tVolume &volume, int32u cookie )
+{
+	volume.fCookie = cookie;
+	volume.fSession.fCookie = tSession::kInvalidCookie;
+}
+
+// HYPOTHESIS: the volume's instance, with the volume iterator's code (STARFLEETOP 0x006358e0).
+// MATCH-ONLY: unsorted/fn_00635360.cpp has an inline form of it for 0x006354c0, which expands it.
+// FUNCTION: STARFLEETOP 0x00636250
+template<> tVolume tCookieManager<tVolume,twVolume>::mMake( twVolume &item )
+{
+	tVolume	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		fn_00636250_new( ret, f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		fn_00636250_mCookie( item, ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+		// MATCH-ONLY: three inline calls with no effect on the code, for their share of the inline
+		// budget, as in the volume iterator's instance: without them VC6 expands the cookie's
+		// assignment, which the original calls.
+		ret != ret;
+		ret != ret;
+		ret != ret;
+	}
+	return ret;
+}
 
 // FUNCTION: STARFLEETOP 0x00636770
 iTruth twDir::operator==( const twDir &other )
