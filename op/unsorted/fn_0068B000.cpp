@@ -10,6 +10,8 @@
 #include "Tiger/tFileSession.h"
 #include "Tiger/tsay.h"
 #include "Tiger/tgthread.h"
+#include "unsorted/tRulerBreak.h"
+#include "unsorted/tSurface.h"
 
 // HYPOTHESIS: writes the path into the string, as a "file://" address.
 void fn_0068ae30( tString &s, tPath path );
@@ -105,4 +107,11 @@ void tBrowser::vfunction42( tPath path )
 
 	fn_0068ae30( s, path );
 	vfunction43( s );
+}
+
+// FUNCTION: STARFLEETOP 0x0068bac0
+void tRulerBreak::fn_0068bac0( tSurface *surface, tPoint *point, const tRect *area, bool whole )
+{
+	surface->fn_006757f0( 0, point->x, point->y, point->x + field_08, point->y, 1, area );
+	point->y += field_06;
 }

@@ -16,7 +16,9 @@ public:
 	virtual void vfunction2( int a, int b );	// 0x0068d110
 	tTextSegment *fn_0068ee30( unsigned char flags );
 
-	char pad_38[0x44 - 0x38];
+	int field_38;	// HYPOTHESIS: the constructor sets it to 0x1010a
+	int field_3c;
+	int field_40;
 	tString field_44;
 };
 

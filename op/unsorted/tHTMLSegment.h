@@ -15,6 +15,9 @@ class tTextSegment;
 class tHTMLSegment
 {
 public:
+#ifdef THTMLSEGMENT_INLINE_CONSTRUCTOR
+	tHTMLSegment();
+#endif
 	virtual ~tHTMLSegment();
 	virtual void vfunction2( int a, int b );	// 0x0068edf0
 	virtual void vfunction3( tSurface *surface, tPoint *point, const tRect *area );
@@ -43,6 +46,16 @@ public:
 #ifdef THTMLSEGMENT_INLINE_DESTRUCTOR
 inline tHTMLSegment::~tHTMLSegment()
 {
+}
+#endif
+
+// MATCH-ONLY: the original expands this constructor in tTextSegment's constructor; a unit that
+// expands it defines THTMLSEGMENT_INLINE_CONSTRUCTOR.
+#ifdef THTMLSEGMENT_INLINE_CONSTRUCTOR
+inline tHTMLSegment::tHTMLSegment()
+{
+	field_04 = 0;
+	field_30 = field_32 = field_34 = field_36 = 0;
 }
 #endif
 

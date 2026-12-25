@@ -9,7 +9,10 @@
 class tFillObj : public tObjBase
 {
 public:
-	void *m60;
+	// 0x00694070: fills the area with the colour while shown.
+	void fn_00694070( const tRect *area );
+
+	void *m60;	// HYPOTHESIS: 0x00694070 passes it as the fill's colour
 };
 
 #endif	// tFillObj_h
