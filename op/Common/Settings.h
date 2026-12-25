@@ -24,6 +24,9 @@ public:
 	void GetValue( const std::string& name, std::string* value );
 	void GetValue( const std::string& name, float* value );
 
+protected:
+	void CreateProfileList();	// 0x006f6d90
+
 private:
 	// HYPOTHESIS: member names; the types and offsets are the constructor's and destructor's.
 	tGFSection* fSection;	// +0x04, new tGFSection in SelectProfile (0x006f6c60)
