@@ -2124,3 +2124,6 @@ unsigned char tChannelGroupManagerPart::mClearAttachments(unsigned long aHandle)
     }
     return 0;
 }
+
+// The deleting destructor of the group array, emitted with its vtable here.
+// FUNCTION: STARFLEETOP 0x00660fd0 ??_G?$tSafeArray@VtChannelGroup@@@@UAEPAXI@Z
