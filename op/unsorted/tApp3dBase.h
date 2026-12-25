@@ -132,7 +132,7 @@ public:
 	virtual void vfunction80(void *);
 	virtual void vfunction81(int, void **, bool);
 	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);
-	virtual tTexInfo *vfunction83(int, void *, int, int, int);
+	virtual tGLSurface *mCreateTexture(long, const tGLPixFmt &, unsigned long, unsigned long, const tGLRgbQuad *);    // +0x148
 	virtual tTexInfo *vfunction84(int);
 	// +0x150 takes a texture handle and its surface (tSFCTexMgrEx::vfunction4).
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150

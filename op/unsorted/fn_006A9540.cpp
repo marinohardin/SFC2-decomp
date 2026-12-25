@@ -1,4 +1,5 @@
 #define tvectormath_spark_members
+#define tView3DExt_typed_members   // MATCH-ONLY: points and lights with constructors (tView3DExt.h)
 #include <math.h>
 #include "unsorted/tView3DExt.h"
 
@@ -117,4 +118,50 @@ tPoint3 tView3DExt::mCalcLightColor( const tPoint3 &point, const tPoint3 &normal
 	if ( color.z > 1.0f )
 		color.z = 1.0f;
 	return color;
+}
+
+// FUNCTION: STARFLEETOP 0x006a9c60
+tView3DExt::tView3DExt()
+	: field_0x55c( tMatrix::kIdentity4x4 ),
+	  field_0x5a0( tMatrix::kIdentity4x4 ),
+	  field_0x5e4( tMatrix::kIdentity4x4 ),
+	  field_0x628( tMatrix::kIdentity4x4 ),
+	  field_0x66c( tMatrix::kIdentity4x4 ),
+	  field_0x6b0( tMatrix::kIdentity4x4 ),
+	  field_0x738( 1.0f, 0.0f, 0.0f ),
+	  field_0x744( 0.0f, 0.0f, 0.0f ),
+	  field_0x750( 0.0f, 0.0f, 0.0f )
+{
+	mVtxCache = NULL;
+	mVtxCacheSize = 0;
+	mVtxCacheEnd = NULL;
+	field_0x10 = 0;
+	field_0x554 = NULL;
+	field_0x558 = NULL;
+	field_0x75c = 0.0f;
+	field_0x760 = 0.0f;
+	field_0x764 = 0.0f;
+	field_0x768 = 0.0f;
+	field_0x76c = 0.0f;
+	field_0x770 = 0.0f;
+	fClipMin.x = 0.0f;
+	fClipMin.y = 0.0f;
+	fClipMax.x = 0.0f;
+	fClipMax.y = 0.0f;
+	field_0x1ebc = 7;
+	field_0x1ec0 = 0;
+	field_0x1ec4 = 1;
+	field_0x1ec8 = 1;
+	field_0x1ecc = 5;
+	field_0x1ed0 = 1;
+	mSetGlobalBlend( 1.0f );
+	field_0x1ed8 = false;
+	field_0x1edc = NULL;
+	field_0x1ee4 = NULL;
+	field_0x1ee0 = NULL;
+	field_0x1ee8 = NULL;
+	field_0x774 = -1;
+	field_0x1eec.mInit();
+	for ( int i = 0; i < 0x40; i++ )
+		field_0x1778[i] = false;
 }

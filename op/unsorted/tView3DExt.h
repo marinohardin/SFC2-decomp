@@ -8,6 +8,9 @@
 
 #include "Tiger/tvectormath.h"
 #include "unsorted/tApp3dBase.h"
+#if defined( tView3DExt_typed_members )
+#include "unsorted/tGLLightDesc.h"
+#endif
 
 class tGLSurface;
 typedef void (*fn_006a9f20_Callback)(tGLSurface *, void *);    // the begin and end callbacks (SDK signature)
@@ -16,10 +19,9 @@ typedef void (*fn_006a9f20_Callback)(tGLSurface *, void *);    // the begin and 
 // there, and no method of this class touches a byte beyond it. No member is named in the exe,
 // so the fields carry their offsets, and their types are what the uses prove.
 //
-// The constructor (0x006a9c60) inlines tView3D's, which writes the members from +0x55c up to
-// +0x1778 before the vtable pointer is switched to this class: those probably belong to
-// tView3D, whose declaration (tApp3dBase.h) is a stand-in that holds none. They are all
-// declared here until tView3D is recovered, so tView3D stays 4 bytes (its vtable pointer).
+// The constructor (0x006a9c60) inlines tView3D's, which stores only its vtable pointer, then
+// constructs the members from +0x55c up to +0x1778 before it stores this class's vtable
+// pointer, as VC6 does for a class's own members. tView3D is 4 bytes (its vtable pointer).
 //
 // The vtable is 0x007b9388. Slots 0..85 override tView3D's (tApp3dBase.h declares them);
 // slots 86 and up are new here. Slots 85 and 95 hold a shared "return 0" function
@@ -208,9 +210,18 @@ public:
 	tMatrix				field_0x66c;
 	tMatrix				field_0x6b0;
 	tMatrix				field_0x6f4;    // vfunction59, vfunction58
+	// MATCH-ONLY: the unit of the constructor (fn_006A9540.cpp) defines tView3DExt_typed_members
+	// before its first include and sees the points and lights with the constructors 0x006a9c60
+	// runs. The other units still read the same bytes as plain arrays.
+#if defined( tView3DExt_typed_members )
+	tPoint3				field_0x738;
+	tPoint3				field_0x744;
+	tPoint3				field_0x750;
+#else
 	float				field_0x738[3];    // vfunction36, starts as (1, 0, 0)
 	float				field_0x744[3];
 	float				field_0x750[3];
+#endif
 	float				field_0x75c;    // viewport, set from integers by vfunction17
 	float				field_0x760;
 	float				field_0x764;
@@ -220,7 +231,11 @@ public:
 	int					field_0x774;    // vfunction5's argument
 	// 0x40 lights of 0x40 bytes; the constructor calls a constructor that does nothing (0x006a9ea0).
 	// +0x00 is the type, +0x28 a range.
+#if defined( tView3DExt_typed_members )
+	tGLLightDesc		field_0x778[0x40];
+#else
 	char				field_0x778[0x40][0x40];
+#endif
 	char				field_0x1778[0x40];    // vfunction39
 	float				field_0x17b8[0x40][3];
 	float				field_0x1ab8[0x40][3];

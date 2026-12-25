@@ -49,8 +49,8 @@ struct tD3DViewMgr_Dev
 // 0x006aa6d0), as its sibling tSWView3D's does, and its own members start where tView3DExt
 // ends (0x1f4c). The overrides declared here are those whose SDK symbols agree with the
 // signature tView3D gives the slot; the SDK names the others too (mAddRef 0x0069e2a0, mDispose
-// 0x0069e2b0, mBlendFunc 0x0069e700, mGetDstBlendCaps 0x0069e9b0, mCreateTexture 0x006a8930)
-// but tView3D declares those slots with other placeholder signatures.
+// 0x0069e2b0, mBlendFunc 0x0069e700, mGetDstBlendCaps 0x0069e9b0) but
+// tView3D declares those slots with other placeholder signatures; mCreateTexture is fn_006a8930.
 // The size is 0x8010, the allocation the view's creator makes (tView3DExt.h).
 class tD3DViewMgr : public tView3DExt {
 public:

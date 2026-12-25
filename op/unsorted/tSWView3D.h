@@ -53,13 +53,20 @@ public:
 	virtual unsigned char mEnableZWrite(unsigned char);    // +0xc4 0x0069fe20, sets field_5fc5
 	virtual unsigned char mEnableZTest(unsigned char);    // +0xc8 0x0069fe40, sets field_5fc6
 	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);    // +0x144 0x006b2230
-	virtual tTexInfo *vfunction83(int, void *, int, int, int);    // +0x148 0x006b2280
+	virtual tGLSurface *mCreateTexture(long, const tGLPixFmt &, unsigned long, unsigned long, const tGLRgbQuad *);    // +0x148 0x006b2280
 	virtual tTexInfo *vfunction84(int);    // +0x14c 0x006b2500
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150 0x006b23c0
 	virtual tGLSurfMgr *mGetSurfMgr();    // +0x154 0x0069f480, returns field_1f68
 	virtual bool vfunction98(int, int, int, bool);    // +0x184 0x006b1050
 	virtual bool vfunction99(int);    // +0x188 0x006b1660
 	virtual bool vfunction100(int, int);    // +0x18c 0x006b1230
+
+	// MATCH-ONLY: mCreateTexture by its earlier placeholder name and types, which mLoadTexture
+	// (0x006b23c0) still calls.
+	tTexInfo *vfunction83(int handle, void *format, int width, int height, int palette)
+	{
+		return (tTexInfo *)mCreateTexture(handle, *(const tGLPixFmt *)format, width, height, (const tGLRgbQuad *)palette);
+	}
 
 	// Members the virtuals above call: not virtual, read and write this class's fields.
 	void fn_006adf80(int, void *, void *, void *);    // 0x006adf80, draws a triangle: a texture slot and three vertices
