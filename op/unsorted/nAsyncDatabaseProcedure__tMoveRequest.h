@@ -15,8 +15,14 @@ public:
 	tMoveRequest( tAsyncDatabase* pDB );
 	virtual ~tMoveRequest();
 
-	nStoredProcedureArguments::tMetaMapMoveRequest m_48; char m_88[0x8];
+	nStoredProcedureArguments::tMetaMapMoveRequest m_48;
+	// HYPOTHESIS: 0x00566837 gives the response this value, or 2 when it is zero.
+	int32 m_88;
+	// HYPOTHESIS: a flag; when it is set 0x00566837 hands m_90 to the database's vfunction58.
+	bool m_8c;
 	tServCharacter m_90;
+	// HYPOTHESIS: the third value of the response 0x00566837 sends.
+	int32 m_1f0;
 
 protected:
 	// HYPOTHESIS: the callback the constructor registers for message 0x2f; the parameter is the

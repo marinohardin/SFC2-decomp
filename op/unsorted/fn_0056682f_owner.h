@@ -5,8 +5,11 @@
 #if !defined( fn_0056682f_owner_h )
 #define fn_0056682f_owner_h
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0056682f_owner
+#include "unsorted/nAsyncDatabaseProcedure__tMoveRequest.h"
+
+// HYPOTHESIS: a placeholder for nAsyncDatabaseProcedure::tMoveRequest, whose constructor
+// registers 0x0056682f and whose members 0x00566837 uses; derived from it to reach them.
+class fn_0056682f_owner : public nAsyncDatabaseProcedure::tMoveRequest
 {
 public:
 	int fn_0056682f(int a1);
