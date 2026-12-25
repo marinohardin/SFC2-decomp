@@ -90,8 +90,6 @@ void tStoresState::tMissileInfo::fn_00451904( long count )
 	fn_00451bc8();
 }
 
-// HYPOTHESIS: the first loop differs only in the array its pointer walks: the original steps
-// through m7e and reaches the other three from it, this build steps through mb0.
 // FUNCTION: STARFLEETOP 0x0045193a
 long tStoresState::tMissileInfo::fn_0045193a( long count )
 {
@@ -110,10 +108,8 @@ long tStoresState::tMissileInfo::fn_0045193a( long count )
 	{
 		if ( mb0[i] != 0 )
 		{
-			short racks = m7e[i];
-
-			most[i] = mb0[i] / fn_00451763() * ( m10 + 1 ) * racks;
-			m12 += racks;
+			most[i] = mb0[i] / fn_00451763() * ( m10 + 1 ) * m7e[i];
+			m12 += m7e[i];
 			m14 += most[i];
 			m1a[i] = 0;
 			m4c[i] = 0;

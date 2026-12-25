@@ -107,11 +107,11 @@ void *fn_0060df6e();
 // HYPOTHESIS: the library's _Sort_0 over those names; the last argument only carries the type.
 void fn_00463381( fn_00463381_elem *first, fn_00463381_elem *last, fn_00463381_elem *type );
 
-// HYPOTHESIS: the 0x2c-byte element of the vector at C_0060e11e +0x8c; 0x0055e877 returns its string.
-struct fn_00462b0d_elem
-{
-	char m_00[0x2c];
-};
+#include "unsorted/fn_00462b0d_elem.h"
+// The struct is in unsorted/fn_00462b0d_elem.h; empty lines keep the line numbers.
+
+
+
 
 namespace tState_Namespace_CustomizeMultiplayer
 {

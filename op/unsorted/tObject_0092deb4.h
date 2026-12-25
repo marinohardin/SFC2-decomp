@@ -4,6 +4,7 @@
 #ifndef tObject_0092deb4_h
 #define tObject_0092deb4_h 1
 
+struct tPoint3;
 class tString;
 class tShipSystemMask;
 class fn_0042a480_object;
@@ -103,8 +104,8 @@ public:
 	virtual void vfunction61();
 	virtual void vfunction62();
 	virtual void vfunction63();
-	virtual void vfunction64();
-	virtual void vfunction65();
+	virtual void vfunction64(tPoint3 aPoint);	// HYPOTHESIS: 0x0045a8e2 passes a point of the map.
+	virtual tPoint3 vfunction65();	// HYPOTHESIS: returns a point; 0x0045a9c4 places a ship there.
 	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
 	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.

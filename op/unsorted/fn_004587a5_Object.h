@@ -34,6 +34,14 @@ public:
 	void fn_0045b97d();
 	// HYPOTHESIS: 0x0047c021 calls this and 0x0045a51a on g_0090bf18.
 	void fn_0045a837( const char *aMap, const char *aScript, int a );
+	// HYPOTHESIS: a member, as its neighbours are; it does not use this and its callers are not
+	// written yet. The first two arguments are only passed on.
+	void fn_0045a8e2( int a1, int a2, short aIndex );
+	// HYPOTHESIS: members: 0x0045ac69 and 0x0045acf2 pass their own this on; 0x0045a9c4 does not
+	// use it.
+	void fn_0045a9c4( const char *aClassName, int aID, int aTeam, int aIndex );
+	void fn_0045ac69( const unsigned char *aBuffer );
+	void fn_0045acf2();
 	// HYPOTHESIS: 0x00426f1a passes a team record's +0x4c and +0x50 and keeps the result as a race.
 	int fn_0045ba1b( unsigned int aKind, unsigned int aMask );
 	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );

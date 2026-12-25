@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_0045cabb_map.h"
 
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types.
 // HYPOTHESIS: key and value are int; the insert it calls (0x0057f946) does not tell 4-byte types apart.

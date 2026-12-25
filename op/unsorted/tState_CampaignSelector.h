@@ -42,6 +42,10 @@ public:
 	// HYPOTHESIS: a member of this class: it uses the members at +0x2c and +0xa4 and calls
 	// 0x0046018d on itself.
 	bool fn_0045f400();
+	// HYPOTHESIS: members of this class: they use the members at +0x18, +0x2c, +0xa4 and +0xec and
+	// call 0x0046018d, 0x004601db, 0x004602b2 and 0x00460539 on themselves.
+	void fn_0045fd54();
+	void fn_0045fecc( int code );
 
 	bool m_0c;
 	bool m_0d;

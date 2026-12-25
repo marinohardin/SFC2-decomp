@@ -8,11 +8,11 @@
 #include "unsorted/tShip.h"
 
 // HYPOTHESIS: the element of this vector is a ship (0x434 bytes, _Construct at 0x00427c1d) whose
-// assignment is the out-of-line 0x0045d230; tShip.h declares none, so a stand-in carries it.
+// assignment is the out-of-line tShip::operator= (0x0045d230), which the inline one below calls.
 class fn_0048350d_Elem : public tShip
 {
 public:
-	fn_0048350d_Elem& operator=( const fn_0048350d_Elem& );
+	fn_0048350d_Elem& operator=( const fn_0048350d_Elem& source ) { tShip::operator=( source ); return *this; }
 };
 
 // MATCH-ONLY: declared only, so that the library's _Construct stays a call.
