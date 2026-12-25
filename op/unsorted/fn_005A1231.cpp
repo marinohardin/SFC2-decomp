@@ -5,10 +5,23 @@
 #include <map>
 
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/Exceptions/BaseException.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tKillCharactersRequest__tKillCharactersResponse.h"
 #include "unsorted/nStoredProcedureArguments__tKillShipsRequest.h"
+#include "unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
+#include "unsorted/tAddressMgr.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tSpecEntry.h"	// tSpecEntry, whose name 0x0055d2b3 has
 
 // MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
 template<> std::vector<nDatabase::tID>::~vector();
@@ -24,6 +37,13 @@ template<> void fn_005a1a83_tree::_Init();
 
 #include "unsorted/fn_0048350d_Elem.h"
 
+// MATCH-ONLY: the exe folds this getter with nException::tBaseException::GetFile (0x006fd600); the
+// cast calls it under that name.
+inline int32 nSwitch::tResponse::GetResult() const
+{
+	return (int32)( (nException::tBaseException*)this )->tBaseException::GetFile();
+}
+
 // The callback for message 7, the answer to the ships killed: tells the players about the team's
 // position and its character.
 // HYPOTHESIS: fn_00538c01_owner is the placeholder class of the position 0x005cbff6 is given.
@@ -38,6 +58,103 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a1231( const nDataStor
 	tNotifierAgent notifier;
 	notifier.fn_005cbff6( (const fn_00538c01_owner*)&field_68 );
 	notifier.fn_005cbbf9( field_44 );
+}
+
+// The callback for message 10, the answer to the character killed: tells the players about it.
+// MATCH-ONLY: the exe folds the getter of the response's identifiers (+0x10) with
+// tMetaClientMapQueue::fn_0058c2e1 (0x0058c2e1); the casts call it under that name.
+// FUNCTION: STARFLEETOP 0x005a12dd
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a12dd( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tKillCharactersRequest::tKillCharactersResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	fn_00719050();
+
+	if( response.GetResult() == nSwitch::tResponse::kSuccess && ( (std::vector< nDatabase::tID >&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() ).size() > 0 )
+	{
+		tNotifierAgent notifier;
+		notifier.fn_005cbce6( ( (std::vector< nDatabase::tID >&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() )[0] );
+		notifier.fn_005cbfb0();
+	}
+	else
+		nLog::error << "Tried to kill somebody, but it didn't work." << nLog::report;
+}
+
+// The callback for message 8, the team's character: sets a flag on it and sends it back to be
+// written.
+// MATCH-ONLY: the exe folds the getter of the response's characters (+0x10) with
+// tMetaClientMapQueue::fn_0058c2e1 (0x0058c2e1), and tAsyncProcedure::fn_00719490 with
+// tThreadPool::GetThreadCount (0x00719490); the casts call them under those names.
+// HYPOTHESIS: fn_005430ad_owner is the placeholder class unsorted/fn_00543000.cpp gives the
+// character record.
+// FUNCTION: STARFLEETOP 0x005a13cb
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a13cb( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	fn_00719050();
+
+	std::vector< tServCharacter >& characters = (std::vector< tServCharacter >&)( (tMetaClientMapQueue&)response ).fn_0058c2e1();
+	if( characters.size() == 0 )
+	{
+		nLog::error << "Tried to get a character for update, but did'nt get back any characters" << nLog::report;
+		throw;
+	}
+	if( characters.size() > 1 )
+	{
+		nLog::error << "Tried to get a character for update, but got too many characters back" << nLog::report;
+		throw;
+	}
+	fn_005430ad_owner* character = (fn_005430ad_owner*)&characters[0];
+	if( character->GetID() != field_44 )
+	{
+		nLog::error << "Tried to get a character for update, but got the wrong one" << nLog::report;
+		throw;
+	}
+	character->fn_00543bc3( true );
+
+	nStoredProcedureArguments::tUpdateCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ) );
+	request.fn_00553ba5( characters );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress().Get(), 0xa, &request );
+}
+
+// The callback for message 9, the answer to the character written back: goes on with the ships
+// left in field_90 and asks the map to assign the character's combat damage prestige.
+// MATCH-ONLY: the exe folds the getter of the response's characters (+0x20) with
+// tSpecEntry::fn_0055d2b3 (0x0055d2b3); the cast calls it under that name.
+// FUNCTION: STARFLEETOP 0x005a1576
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a1576( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	fn_00719050();
+
+	if( response.GetResult() == nSwitch::tResponse::kSuccess )
+	{
+		if( field_90.size() != 0 )
+			fn_005a0383();
+
+		tServCharacter& character = ( (std::vector< tServCharacter >&)( (tSpecEntry&)response ).fn_0055d2b3() )[0];
+		if( character.GetID() != field_44 )
+		{
+			nLog::error << "Came back with a success, but the character vector is wrong" << nLog::report;
+			throw;
+		}
+
+		{
+			nStoredProcedureArguments::tRequestAssignCombatDamagePrestige request( character.GetID() );
+			field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x16, &request );
+		}
+		vfunction3();
+	}
+	else
+	{
+		nLog::error << "Tried to update a character, but failed" << nLog::report;
+		throw;
+	}
 }
 
 // HYPOTHESIS: the range insert of the ship vector of unsorted/fn_00483000.cpp.
