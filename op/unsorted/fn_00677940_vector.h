@@ -12,7 +12,7 @@ class tLanguageTag;
 
 // MATCH-ONLY: whole-class specializations that only declare, so that VC6 calls the copies the
 // original shares and emits none of its own: the assignment (0x004cab61), capacity() (0x0068ed80),
-// size() (0x00677940), _Destroy (0x006dfe40), _Ucopy (0x0068eda0) and copy (0x00687860).
+// size() (0x00677940), _Destroy (0x006dfe40) and _Ucopy (0x0068eda0).
 namespace std
 {
 template<> class vector< void* >
@@ -38,7 +38,6 @@ protected:
 	allocator< tCoopThread* > _Alloc;
 	tCoopThread **_First, **_Last, **_End;
 };
-unsigned long* copy( unsigned long* _F, unsigned long* _L, unsigned long* _X );
 }
 typedef std::vector< tCoopThread* > fn_00677940_vector;
 typedef std::vector< tSmartPtr< tLanguageTag > > fn_0068ed80_vector;

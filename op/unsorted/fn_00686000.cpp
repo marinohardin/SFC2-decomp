@@ -9,16 +9,16 @@
 
 #include "unsorted/fn_00677940_vector.h"
 // The vector declarations are in that header; empty lines keep the line numbers.
+#define fn_0068a440_Object_expands_copy 1	// 0x00686220 expands the copy constructor
+#include "Common/Database/Database.h"
 
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the folded copy (0x00687860), under the name the symbol table has for it.
+namespace std
+{
+nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
+	nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X );
+}
+typedef nDatabase::tDatabase::tLockInfo **fn_00687860_iterator;
 
 
 
@@ -129,7 +129,7 @@ struct fn_006863b0_vector : public std::vector< tCoopThread * >
 		else if( ( (const fn_00677940_vector *)&_X )->size() <= ( (const fn_0068ed80_vector *)this )->capacity() )
 		{
 			const_iterator _S = _X.begin() + size();
-			std::copy( (unsigned long *)_X.begin(), (unsigned long *)_S, (unsigned long *)_First );
+			std::copy( (fn_00687860_iterator)_X.begin(), (fn_00687860_iterator)_S, (fn_00687860_iterator)_First );
 			_Ucopy( _S, _X.end(), _Last );
 			_Last = _First + _X.size();
 		}

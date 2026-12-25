@@ -177,7 +177,8 @@ public:
 	std::vector<unsigned short>	f_94;
 	std::vector<tCoopThread*>	f_a4;
 	// HYPOTHESIS: one entry per open anchor tag, 0 for a link and 1 for a named anchor (fn_00690a60).
-	std::stack<unsigned long, std::vector<unsigned long> >	f_b4;
+	// MATCH-ONLY: the element type is the one the symbol table knows the folded vector members under.
+	std::stack<tCoopThread*, std::vector<tCoopThread*> >	f_b4;
 	short	f_c4;
 	short	f_c6;
 	short	f_c8;

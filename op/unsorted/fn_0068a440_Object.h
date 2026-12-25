@@ -19,8 +19,10 @@ class fn_0068a440_Object
 {
 public:
 	fn_0068a440_Object();	// 0x0068a440
+#ifndef fn_0068a440_Object_expands_copy	// MATCH-ONLY: 0x00686220 expands the compiler's own copy
 	// HYPOTHESIS: a copy; tTextEdit (0x00697230) builds a temporary from its asset's +0xdc with it.
 	fn_0068a440_Object( const fn_0068a440_Object &other );	// 0x0068a470
+#endif
 	// HYPOTHESIS: the argument's type; tTextEdit (0x00697230) passes two global words.
 	void fn_0068a3d0( int a );
 	// HYPOTHESIS: the stream writer and reader, by their use in tTextEditAsset's slots 5 and 6
@@ -40,9 +42,15 @@ public:
 #endif
 
 	tString field_0;
+#ifndef fn_0068a440_Object_expands_copy
 	// HYPOTHESIS: four words, their meaning unknown; tTextEdit's slot 37 (0x00697230) copies them
 	// as an array: with four members of their own VC6 orders the copy differently.
 	int field_28[ 4 ];
+#else
+	// MATCH-ONLY: 0x00686220 copies the last three as one member.
+	int field_28;
+	struct { int field_0, field_4, field_8; } field_2c;
+#endif
 	short field_38;	// HYPOTHESIS: clear when the string names the notifier to follow (0x0068ac60)
 };
 
