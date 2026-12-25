@@ -12,9 +12,9 @@
 
 // Defined in unsorted/fn_0053D691.cpp, unsorted/fn_0042C000.cpp and unsorted/fn_00544000.cpp.
 template<> std::vector< nDatabase::tID >::~vector();
-template<> tSingleAccessWrapper< std::vector< int > >::~tSingleAccessWrapper();
-template<> tSingleAccessWrapper< std::vector< fn_00544725_elem > >::~tSingleAccessWrapper();
-template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete();
+template<> inline void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::SetPointer( std::vector< fn_00544725_elem >* copy ) { Delete(); fpPointer = copy; }	// MATCH-ONLY: still expanded below
+extern template class tSingleAccessWrapper< std::vector< fn_00544725_elem > >;
+extern template class tSingleAccessWrapper< std::vector< int > >;
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
