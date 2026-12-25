@@ -89,6 +89,66 @@ extern char g_00c38459;
 extern float g_007b06e4;
 extern float g_007959c8;
 
+void fn_005387ee();
+
+// Draws an 8-bit coverage bitmap in one colour on a 5-5-5 surface, clipped to a rectangle
+// (left, top, right, bottom); the tables hold level * coverage / 255.
+// FUNCTION: STARFLEETOP 0x00538621
+void fn_00538621( const int *clip, unsigned int color, int x, int y, int pitch, unsigned char *dest, int width, int height, const unsigned char *src )
+{
+	if ( src == 0 || dest == 0 )
+		return;
+	if ( x > clip[2] || x + width <= clip[0] || y > clip[3] || y + height <= clip[1] )
+		return;
+
+	int cols = width;
+	if ( x + width > clip[2] )
+		cols = clip[2] - x;
+	int skipX = 0;
+	if ( x < clip[0] ) {
+		skipX = clip[0] - x;
+		cols -= skipX;
+	}
+	int rows = height;
+	if ( y + height > clip[3] )
+		rows = clip[3] - y;
+	int skipY = 0;
+	if ( y < clip[1] ) {
+		skipY = clip[1] - y;
+		rows -= skipY;
+	}
+
+	unsigned char *destRow = dest + skipY * pitch + skipX * 2;
+	const unsigned char *srcRow = src + skipY * width + skipX;
+	fn_005387ee();
+
+	const unsigned char *red = g_00c36458[( color >> 10 ) & 0x1f];
+	const unsigned char *green = g_00c36458[( color >> 5 ) & 0x1f];
+	const unsigned char *blue = g_00c36458[color & 0x1f];
+
+	while ( rows-- ) {
+		const unsigned char *from = srcRow;
+		unsigned short *to = (unsigned short *)destRow;
+		for ( int i = 0; i < cols; i++ ) {
+			unsigned int a = *from;
+			if ( a != 0 ) {
+				if ( a != 0xff ) {
+					unsigned int d = *to;
+					*to = ( ( g_00c36458[( d >> 10 ) & 0x1f][0xff - a] + red[a] ) << 10 )
+						| ( ( g_00c36458[( d >> 5 ) & 0x1f][0xff - a] + green[a] ) << 5 )
+						| ( g_00c36458[d & 0x1f][0xff - a] + blue[a] );
+				}
+				else
+					*to = (unsigned short)color;
+			}
+			to++;
+			from++;
+		}
+		destRow += pitch;
+		srcRow += width;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005387ee
 void fn_005387ee()
 {
@@ -102,5 +162,62 @@ void fn_005387ee()
 			for ( col = 0; col < 0x100; col++ )
 				g_00c32458[row][col] = (unsigned char)( (float)row * (float)(int)col * g_007b06e4 + g_007959c8 );
 		g_00c38459 = 1;
+	}
+}
+
+// The same for a 5-6-5 surface.
+// FUNCTION: STARFLEETOP 0x00538897
+void fn_00538897( const int *clip, unsigned int color, int x, int y, int pitch, unsigned char *dest, int width, int height, const unsigned char *src )
+{
+	if ( src == 0 || dest == 0 )
+		return;
+	if ( x > clip[2] || x + width <= clip[0] || y > clip[3] || y + height <= clip[1] )
+		return;
+
+	int cols = width;
+	if ( x + width > clip[2] )
+		cols = clip[2] - x;
+	int skipX = 0;
+	if ( x < clip[0] ) {
+		skipX = clip[0] - x;
+		cols -= skipX;
+	}
+	int rows = height;
+	if ( y + height > clip[3] )
+		rows = clip[3] - y;
+	int skipY = 0;
+	if ( y < clip[1] ) {
+		skipY = clip[1] - y;
+		rows -= skipY;
+	}
+
+	unsigned char *destRow = dest + skipY * pitch + skipX * 2;
+	const unsigned char *srcRow = src + skipY * width + skipX;
+	fn_005387ee();
+
+	const unsigned char *red = g_00c36458[( color >> 11 ) & 0x1f];
+	const unsigned char *green = g_00c32458[( color >> 5 ) & 0x3f];
+	const unsigned char *blue = g_00c36458[color & 0x1f];
+
+	while ( rows-- ) {
+		const unsigned char *from = srcRow;
+		unsigned short *to = (unsigned short *)destRow;
+		for ( int i = 0; i < cols; i++ ) {
+			unsigned int a = *from;
+			if ( a != 0 ) {
+				if ( a != 0xff ) {
+					unsigned int d = *to;
+					*to = ( ( g_00c36458[( d >> 11 ) & 0x1f][0xff - a] + red[a] ) << 11 )
+						| ( ( g_00c32458[( d >> 5 ) & 0x3f][0xff - a] + green[a] ) << 5 )
+						| ( g_00c36458[d & 0x1f][0xff - a] + blue[a] );
+				}
+				else
+					*to = (unsigned short)color;
+			}
+			to++;
+			from++;
+		}
+		destRow += pitch;
+		srcRow += width;
 	}
 }
