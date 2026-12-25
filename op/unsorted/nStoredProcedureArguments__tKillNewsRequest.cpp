@@ -6,18 +6,18 @@
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tNewsStory.h"
 
-// HYPOTHESIS: only what the destructor needs is declared: the member at +0x0c.
-namespace nStoredProcedureArguments { class tKillNewsRequest : public nDataStore::tStreamable
-	{
-	public:
-		tKillNewsRequest();
-		tKillNewsRequest( const tNewsStory::tDetailTime& time );
-		virtual ~tKillNewsRequest();
+#include "unsorted/nStoredProcedureArguments__tKillNewsRequest.h"
+// tKillNewsRequest is declared there; empty lines keep the line numbers.
 
-	protected:
-		tNewsStory::tDetailTime field_0c;
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055cc14
 nStoredProcedureArguments::tKillNewsRequest::tKillNewsRequest()
