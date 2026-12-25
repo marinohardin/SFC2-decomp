@@ -13,10 +13,13 @@ namespace nAsyncDatabaseProcedure
 class tTradeInShip : public tAsyncDatabaseProcedure
 {
 public:
+	tTradeInShip( tAsyncDatabase* pAsyncDatabase );
 	virtual ~tTradeInShip();
 
 protected:
+	void fn_00569573( const nDataStore::tBuffer* pBuffer );
 	void fn_0056964b( const nDataStore::tBuffer* pBuffer );
+	void fn_00569abd( const nDataStore::tBuffer* pBuffer );
 
 	// HYPOTHESIS: the address the character update is sent to; the destructor releases it.
 	tSmartPtr<nSwitch::tAddress> m_48;
