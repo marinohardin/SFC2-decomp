@@ -116,13 +116,13 @@ struct fn_0042da9a_node
 	bool m_0x21;
 };
 
-struct fn_0042da9a_iterator
-{
-	fn_0042da9a_iterator() {}
-	fn_0042da9a_iterator(fn_0042da9a_node* p) : m_0x00(p) {}
-	void fn_0042dcfb();
-	fn_0042da9a_node* m_0x00;
-};
+#include "unsorted/fn_0042da9a_iterator.h"
+
+
+
+
+
+
 
 struct fn_0042da9a_result
 {
