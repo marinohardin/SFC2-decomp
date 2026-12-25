@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define fn_00437000_cpp	// MATCH-ONLY: see vfunction73 in unsorted/tObject_0092deb4.h
 #include "unsorted/fn_004a9803_Object.h"
 #include "unsorted/fn_00437d8d_Object.h"
 #include "unsorted/tNetControl.h"
@@ -16,6 +17,16 @@
 #include "unsorted/tAuctionItem.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tAICaptain.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tCommunicationsOfficerSystem.h"
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
+#include "unsorted/tScrollText_Base.h"
 
 extern tNetControl g_008f5b98;
 
@@ -415,4 +426,90 @@ bool fn_00437d8d_Object::fn_00437d8d()
 	if( item && (field_c4 == item->field_60 || field_c4 == -1) )
 		return false;
 	return true;
+}
+
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base *g_0096908c;
+// HYPOTHESIS: data the scrolling text takes by address as its third argument.
+extern const char g_00799738[];
+extern float g_00795bf0;
+
+bool __stdcall fn_004274b8( tID aID, int aValue );
+
+// HYPOTHESIS: the ship changes hands: the two sides' boarding parties change places, the scripts,
+// the officers and the players are told, and the ship goes to the team of the ship with the ID.
+// FUNCTION: STARFLEETOP 0x00437db7
+void tBridgeGroupSystem::fn_00437db7( long param_1 )
+{
+	int count = (int)fFriendlyBParties;
+	fFriendlyBParties = fUnFriendlyBParties;
+	fUnFriendlyBParties = count;
+
+	tEntityShip *ship = (tEntityShip *)field_2c->vfunction108();
+	if( ship )
+	{
+		tEntityShip *captor = (tEntityShip *)g_008e1060.fn_0042496f( param_1 );
+		if( captor )
+		{
+			ship->fn_004102d9( 2, captor->fTeam, 0, 0, 0 );
+			for( unsigned int i = 0; i < gObject_0092deb4->vfunction9(); i++ )
+			{
+				tObject_0042496f *player = (tObject_0042496f *)g_008e1060.fn_0042496f( gObject_0092deb4->vfunction13( i ) );
+				if( player )
+				{
+					tCommunicationsOfficerSystem *officer = (tCommunicationsOfficerSystem *)player->field_0xad4->vfunction81();
+					if( officer )
+					{
+						officer->fn_0043b17f( 1, param_1, -1 );
+						officer->fn_0043b17f( 2, param_1, -1 );
+					}
+				}
+			}
+			( (vfunction33_result *)ship )->fn_00410243( captor->fTeam, 1 );
+			if( field_c4 == captor->fTeam )
+			{
+				tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235c8( (fn_004e2b02_ship_type *)ship );
+				if( captain )
+				{
+					captain->fn_0051f0e1( 0 );
+					int team = ship->fTeam;
+					if( team == gObject_0092deb4->vfunction33() )
+					{
+						g_0096908c->vfunction5( "CaptureWarning", 1, (long)g_00799738, g_00795bf0 );
+						g_0084b47c->vfunction7( 0x2f, -1 );
+						gObject_0090be60->fn_004276bf( field_c4, -ship->field_1c0.m_5dc, 0 );
+					}
+				}
+			}
+			else
+			{
+				tAICaptain *captain = (tAICaptain *)g_p0090bed4->fn_005235c8( (fn_004e2b02_ship_type *)ship );
+				if( captain )
+				{
+					captain->fn_0051f0e1( 1 );
+					int team = ship->fTeam;
+					if( team == gObject_0092deb4->vfunction33() )
+					{
+						g_0084b47c->vfunction7( 0x2f, ship->fID );
+						g_0096908c->vfunction5( "CaptureWarning", 0, (long)g_00799738, g_00795bf0 );
+						gObject_0090be60->fn_004276bf( field_c4, ship->field_1c0.m_5dc, 0 );
+					}
+				}
+			}
+			captor->fn_00419e4a( 0x27 );
+		}
+		if( gObject_0092deb4->vfunction7() == 0 || gObject_0092deb4->vfunction7() == 1 )
+		{
+			// MATCH-ONLY: 0x004274b8 ignores the object the original loads into ecx for it, and is
+			// claimed as a plain function.
+			union
+			{
+				bool ( __stdcall *plain )( tID, int );
+				bool ( tObject_0090be60::*member )( tID, int );
+			} test;
+			test.plain = ::fn_004274b8;
+			if( ( gObject_0090be60->*test.member )( param_1, ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() ) )
+				gObject_0092deb4->vfunction73( 1, gObject_0096ed60.fn_0052ca48( ship->field_87d ), 1 );
+		}
+	}
 }

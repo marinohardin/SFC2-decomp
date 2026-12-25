@@ -5,6 +5,7 @@
 #define fn_004a9803_Object_h 1
 
 class fn_owner_type;
+class tIndividualShipSystem;
 
 class fn_004a9803_Object
 {
@@ -28,6 +29,13 @@ public:
 	short	field_98;	// HYPOTHESIS: the count, in whole units
 	char	pad9a[0x2];
 	float	field_9c;
+	char	pada0[0xb0 - 0xa0];
+	// HYPOTHESIS: the four bridges and the highest strength seen, as tBridgeGroupSystem has them.
+	tIndividualShipSystem	*field_b0;
+	tIndividualShipSystem	*field_b4;
+	tIndividualShipSystem	*field_b8;
+	tIndividualShipSystem	*field_bc;
+	float	field_c0;
 };
 
 #endif	// fn_004a9803_Object_h

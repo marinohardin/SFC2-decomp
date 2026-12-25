@@ -114,7 +114,13 @@ public:
 	virtual void vfunction70();
 	virtual void vfunction71();
 	virtual void vfunction72();
+	// HYPOTHESIS: 0x00437db7 passes a third argument, 1 (0x0052ca48 before it takes only one).
+	// MATCH-ONLY: 0x00423831 is written with two, so only the unit of 0x00437db7 sees the third.
+#ifdef fn_00437000_cpp
+	virtual void vfunction73(int aKind, int aValue, int a3);
+#else
 	virtual void vfunction73(int aKind, int aValue);
+#endif
 	virtual int vfunction74(int a, int b);	// HYPOTHESIS: a count; tState_Medals adds it up over several b for one a (0 to 3).
 	virtual void vfunction75();
 	virtual void vfunction76();

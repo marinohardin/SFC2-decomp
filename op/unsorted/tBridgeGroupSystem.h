@@ -22,6 +22,8 @@ public:
     void fn_00437804();
     // HYPOTHESIS: the types; 0x00437804 passes 2 and tests eax.
     int fn_00437b32(int param_1);
+    // HYPOTHESIS: the ship is captured; the ID is the ship that takes it.
+    void fn_00437db7(long param_1);
 
     // The f names are the labels slot 22 streams the members under.
     long fNumberOfSubShips;
