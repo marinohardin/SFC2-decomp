@@ -1,6 +1,7 @@
 #include <windows.h>
 
 #define TVOLUME_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x00636250 calls the copy (0x00633e40)
+#define TDIR_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x006364e0 calls the copy (0x00633e80)
 #include "Tiger/tFSCookiePart.h"
 #include "unsorted/fn_006353f0_tree.h"
 
@@ -61,6 +62,39 @@ template<> tVolume tCookieManager<tVolume,twVolume>::mMake( twVolume &item )
 		// MATCH-ONLY: three inline calls with no effect on the code, for their share of the inline
 		// budget, as in the volume iterator's instance: without them VC6 expands the cookie's
 		// assignment, which the original calls.
+		ret != ret;
+		ret != ret;
+		ret != ret;
+	}
+	return ret;
+}
+
+// MATCH-ONLY: a new cookie, as fn_00636250_new.
+inline void fn_006364e0_new( tDir &dir, int32u cookie )
+{
+	dir.fCookie = cookie;
+	dir.fSession.fCookie = tSession::kInvalidCookie;
+}
+
+// HYPOTHESIS: the directory's instance, with the volume's code (STARFLEETOP 0x00636250).
+// FUNCTION: STARFLEETOP 0x006364e0
+template<> tDir tCookieManager<tDir,twDir>::mMake( twDir &item )
+{
+	tDir	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		fn_006364e0_new( ret, f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+		// MATCH-ONLY: three inline calls with no effect on the code, for their share of the inline
+		// budget, as in the volume's instance.
 		ret != ret;
 		ret != ret;
 		ret != ret;

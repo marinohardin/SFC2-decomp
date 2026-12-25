@@ -127,8 +127,11 @@ public:
 
 // HYPOTHESIS: inline, as most callers expand it; the exe's out-of-line copy comes from a caller
 // that does not (twDir::mGetDirIterator, STARFLEETOP 0x00632040), not yet recovered.
+// MATCH-ONLY: a unit whose original calls that copy defines TDIR_OUT_OF_LINE_COPY.
+#ifndef TDIR_OUT_OF_LINE_COPY
 // FUNCTION: STARFLEETOP 0x00633e80
 inline tDir::tDir( const tDir &other ): tCookie( other ) { fSession = other.fSession; }
+#endif
 
 // The callers expand the copies and the destructor in line, and the original also holds
 // instances of them (0x00407c3a, 0x00407c5b, 0x00407c8b), claimed on the inline definitions
