@@ -267,12 +267,6 @@ fn_00558621_Pair::fn_00558621_Pair(const fn_00558621_Pair& other)
 {
 }
 
-// FUNCTION: STARFLEETOP 0x005586ed
-fn_00558621_Pair::fn_00558621_Pair(const nDatabase::tID& a, const tShip& b)
-	: first(a), second(b)
-{
-}
-
 // HYPOTHESIS: an iterator of a red-black tree (node: left +0, parent +4, right +8,
 // colour +0x450, is-nil +0x451); the owning class is unknown.
 // HYPOTHESIS: the same iterator and node as fn_00558569_Iterator, fn_00558569_Node in
@@ -339,6 +333,29 @@ struct fn_0055873f_tree
 	iterator fn_005587e4(node *_X, node *_Y, const nDatabase::tID &_V);
 	_Pairib fn_0055873f(const nDatabase::tID &_V);
 };
+
+// HYPOTHESIS: the owner of that tree, a map from tID to tShip.
+class fn_00558656_map
+{
+public:
+	tShip& fn_00558656(const nDatabase::tID& key);
+
+	fn_0055873f_tree m_0x00;
+};
+
+// HYPOTHESIS: the map's operator[], as unsorted/fn_00557000.cpp's 0x00557334.
+// FUNCTION: STARFLEETOP 0x00558656
+tShip& fn_00558656_map::fn_00558656(const nDatabase::tID& key)
+{
+	fn_0055873f_tree::_Pairib r = m_0x00.fn_0055873f(fn_00558621_Pair(key, tShip()).first);
+	return ((fn_00558621_Pair*)&r.first._Node()->_Value)->second;
+}
+
+// FUNCTION: STARFLEETOP 0x005586ed
+fn_00558621_Pair::fn_00558621_Pair(const nDatabase::tID& a, const tShip& b)
+	: first(a), second(b)
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0055873f
 fn_0055873f_tree::_Pairib fn_0055873f_tree::fn_0055873f(const nDatabase::tID &_V)
