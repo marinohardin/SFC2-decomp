@@ -10,6 +10,27 @@
 // HYPOTHESIS: the value this accessor answers lives in a global, not in the application object.
 extern int g_00c69d08;
 
+// HYPOTHESIS: the object fn_0040c28c answers is polymorphic and its second virtual returns a byte;
+// its class is not known.
+class fn_0069a170_Object
+{
+public:
+	virtual void vfunction1();
+	virtual unsigned char vfunction2();
+};
+
+class fn_0040c28c_object;
+fn_0040c28c_object *fn_0040c28c();
+
+// FUNCTION: STARFLEETOP 0x0069a170
+int fn_0069a170()
+{
+	fn_0069a170_Object *object = (fn_0069a170_Object *)fn_0040c28c();
+	if (object && object->vfunction2() == 1)
+		return 1;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0069aa00
 int tApplication::fn_0069aa00()
 {

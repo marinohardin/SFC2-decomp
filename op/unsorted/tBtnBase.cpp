@@ -17,3 +17,10 @@ tBtnBase::tBtnBase()
 }
 
 // FUNCTION: STARFLEETOP 0x00698b00 ??_GtBtnBase@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00698bd0
+void tBtnBase::vfunction37()
+{
+	vfunction18();
+	fn_00698b20( 0, 0, 0, 0 );
+}

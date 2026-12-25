@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "dmp3d/dx6/d3dframe.h"
 #include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tD3DViewSurfMgr.h"
 #include "unsorted/tGLSurface.h"
@@ -127,6 +128,21 @@ unsigned long fn_0069e950(unsigned long flags)
 	if (flags & 0x400)
 		result |= 0x400;
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0069eb90
+unsigned char tD3DViewMgr::mFlip()
+{
+	if (!field_3c28)
+		return 0;
+	if (field_3c2c)
+		return 0;
+	if (field_3c30 > 0)
+		return 0;
+	if (IsIconic(fHWnd))
+		return 0;
+	bool shown = field_3c54->ShowFrame() == 0;
+	return shown;
 }
 
 // FUNCTION: STARFLEETOP 0x0069f1a0

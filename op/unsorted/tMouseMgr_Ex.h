@@ -27,9 +27,32 @@ protected:
     void mAsync();
     void mResetMembers();
 public:
-    unsigned char m_4[0x10]; // HYPOTHESIS: fields +4..+0x13, not touched here
+    // HYPOTHESIS: the types of the members only mResetMembers (0x006a30e0) places.
+    unsigned char m_4[8];
+    unsigned char m_c;
+    unsigned char m_d;
+    int m_10;
     tAtomicLock m_lock;      // +0x14
     tTimer m_timer;          // +0x38
+    unsigned char m_44;
+    int m_48;
+    int m_4c;
+    int m_50;
+    int m_54;
+    int m_58;
+    int m_5c;
+    int m_60;
+    int m_64;
+    int m_68;
+    int m_6c;
+    int m_70;
+    int m_74;
+    int m_78;
+    int m_7c;
+    int m_80;
+    int m_84;
+    int m_88;
+    int m_8c;
 };
 
 #endif	// tMouseMgr_Ex_h
