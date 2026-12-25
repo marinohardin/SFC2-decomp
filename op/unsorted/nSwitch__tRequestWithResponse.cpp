@@ -1,3 +1,8 @@
+#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32 write
+#define DATASTORE_INLINE_BUFFER_INSERT	// MATCH-ONLY: and the library's range insert under it
+#define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tResponse.h"
@@ -63,6 +68,74 @@ inline tSmartPtr<tnPtr>& tSmartPtr<tnPtr>::operator=( const tSmartPtr<tnPtr>& co
 {
 	tConstSmartPtr<tnPtr>::operator=( copy.Get() );
 	return *this;
+}
+
+template< typename tnPtr >
+inline tnPtr* tSmartPtr<tnPtr>::operator=( tnPtr* pPtr )
+{
+	return tConstSmartPtr<tnPtr>::operator=( pPtr );
+}
+
+// MATCH-ONLY: the smart pointer's test and member access, inline in the original as well.
+template< typename tnPtr >
+inline bool tConstSmartPtr<tnPtr>::IsValid() const
+{
+	return fObject != NULL;
+}
+
+template< typename tnPtr >
+inline tnPtr* tSmartPtr<tnPtr>::operator->() const
+{
+	return fObject;
+}
+
+// MATCH-ONLY: the SDK's inline read; DataStoreInput.h only declares it.
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// MATCH-ONLY: leaves no code. Its call below takes a share of VC6's inline budget, so that both
+// std::copy calls of the range insert stay calls, as in the original; what used that budget there
+// is not recovered.
+inline int fn_00716460_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// FUNCTION: STARFLEETOP 0x00716460
+void nSwitch::tRequestWithResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	fn_00716460_budget( (const int*)this );
+	if( !field_0c || ( field_10.IsValid() && field_10->fn_00717a90() ) )
+	{
+		output << field_0c;
+
+		if( field_0c )
+		{
+			output << *field_10 << field_14;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00716660
+void nSwitch::tRequestWithResponse::vfunction3( nDataStore::tInput& input )
+{
+	input >> field_0c;
+
+	if( field_0c )
+	{
+		nSwitch::tAddress* address = new nSwitch::tAddress;
+		input >> *address >> field_14;
+		field_10 = address;
+	}
+
+	if( field_0c )
+	{
+		field_10->fn_00717a90();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00716800

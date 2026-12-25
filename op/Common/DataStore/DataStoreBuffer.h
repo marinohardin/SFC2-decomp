@@ -2,12 +2,10 @@
 //	The byte store behind a data store's input and output. Declarations follow the SDK's header,
 //	without its operator const byte*() (tools/manifest.py cannot read it yet). The original has the
 //	inline functions in DataStoreBuffer.cpp; here they follow the class, only the ones used so far.
-//	MATCH-ONLY: tBuffer::Write, defined inline here and inlined by FileDatabaseMgr.cpp's StreamOut,
-//	is left out where DATASTORE_OUT_OF_LINE_WRITE is defined: tClientCharacter.cpp holds the copy
-//	the compiler emitted out of line (0x0042a0fc), which the harness can claim only from a .cpp.
-//	MATCH-ONLY: tBuffer::Get is left out where DATASTORE_OUT_OF_LINE_BUFFER_GET is defined, for
-//	the same reason: unsorted/fn_0042A000.cpp holds its out-of-line copy (0x0042a31c). Read, left
-//	out by DATASTORE_OUT_OF_LINE_BUFFER_READ; no unit defines it yet, so a consumer keeps its original code.
+//	MATCH-ONLY: Write, Get and Read are left out where DATASTORE_OUT_OF_LINE_WRITE, _BUFFER_GET and
+//	_BUFFER_READ are defined: the harness claims an out-of-line copy only from a .cpp (0x0042a0fc in
+//	tClientCharacter.cpp, 0x0042a31c in unsorted/fn_0042A000.cpp, 0x00428313 in fn_00428313.cpp).
+//	DATASTORE_INLINE_BUFFER_INSERT: for a unit whose original inlines the library's range insert.
 #if !defined( DataStoreBuffer_h )
 #define DataStoreBuffer_h
 #pragma once
@@ -20,7 +18,9 @@
 #ifndef DATASTORE_BUFFER_VECTOR
 #define DATASTORE_BUFFER_VECTOR iBuffer
 #endif
+#ifndef DATASTORE_INLINE_BUFFER_INSERT
 template<> void std::vector< byte >::insert( iterator _P, const_iterator _F, const_iterator _L );	// defined in unsorted/fn_00428417.cpp
+#endif
 namespace nDataStore
 {
 
