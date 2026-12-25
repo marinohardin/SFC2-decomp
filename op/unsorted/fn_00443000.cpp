@@ -374,3 +374,69 @@ void tShipSystemManager::fn_004434c3( int param_1, int param_2 )
 		break;
 	}
 }
+
+#include "unsorted/tNetMsg_kDamageORHealSystem.h"
+
+// HYPOTHESIS: the healing twin of 0x004434c3, with the same groups of systems; `this` is the
+// tShipSystemManager whose m08 is field_0x8 here, though the table names the message class.
+// FUNCTION: STARFLEETOP 0x004437f8
+void tNetMsg_kDamageORHealSystem::fn_004437f8( int a, int b )
+{
+	int i;
+	switch( a )
+	{
+	case -1:
+		break;
+	default:
+		if( a > 0x1c && a <= 0x22 )
+		{
+			tShieldGroup *shields = (tShieldGroup *)((tShipSystemManager *)this)->m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *shield = shields->fn_00441226( a - 0x1d );
+				if( shield )
+					shield->vfunction54( b );
+			}
+		}
+		else
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( a ) );
+			if( system )
+				system->vfunction54( b );
+		}
+		break;
+	case -2:
+		for( i = 0x31; i <= 0x49; i++ )
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( i ) );
+			if( system )
+				system->vfunction54( b );
+		}
+		break;
+	case -3:
+		{
+			tShieldGroup *shields = (tShieldGroup *)((tShipSystemManager *)this)->m08->field_ad4->vfunction93();
+			if( shields )
+			{
+				tShieldSystem *systems[6];
+				for( i = 0; i < 6; i++ )
+				{
+					systems[i] = shields->fn_00441226( i );
+					if( systems[i] )
+						systems[i]->vfunction54( b );
+				}
+			}
+		}
+		break;
+	case -4:
+		for( i = 0x13; i <= 0x17; i++ )
+		{
+			tRepairableShipSystem *system = dynamic_cast<tRepairableShipSystem *>( (tRepairableShipSystem *)((fn_004432c7_Object *)this)->fn_00443270( i ) );
+			if( system )
+				system->vfunction54( b );
+		}
+		break;
+	case -5:
+		break;
+	}
+}
