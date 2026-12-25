@@ -42,6 +42,24 @@ void nAsyncMapProcedures::tInitialize::fn_005ace51( const nDataStore::tBuffer* b
 	field_1c->fn_00714020( field_4c.Get(), 0x40, &request );
 }
 
+#include "unsorted/fn_005b74b8_owner.h"
+
+// The callback for the campaign's info: hands it to the controller and asks for the map's description.
+// FUNCTION: STARFLEETOP 0x005acebc
+void nAsyncMapProcedures::tInitialize::fn_005acebc( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	input >> field_50;
+
+	( (fn_005b74b8_owner*)field_44 )->fn_005b74b8( field_50.m_10 );
+
+	nStoredProcedureArguments::tMetaMapDescRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 3 ), false );
+
+	fn_00719050();
+
+	field_1c->fn_00714020( field_4c.Get(), 0x26, &request );
+}
+
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
 

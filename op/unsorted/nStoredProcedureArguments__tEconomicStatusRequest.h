@@ -34,6 +34,10 @@ namespace nStoredProcedureArguments
 		// operator<<( int32u ) (0x00535919).
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// MATCH-ONLY: tStreamable's slot 2 under its own name, so that a request can be built on
+		// the stack (0x005ab700). In the original 0x0054b5e9 itself is this override; the base
+		// still names it vfunction3.
+		virtual void StreamIn( nDataStore::tInput& input ) { vfunction3( input ); }
 
 		class tEconomicStatusResponse : public nSwitch::tResponse
 		{
