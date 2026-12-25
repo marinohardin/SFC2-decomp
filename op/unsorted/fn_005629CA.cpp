@@ -32,12 +32,6 @@ template<> int& tAccessPointer< int, int >::operator*();
 // Defined in unsorted/fn_005547F6.cpp (0x005547f6).
 template<> std::vector< fn_005629ca_Response::tFleetIconInfo >::~vector();
 
-// MATCH-ONLY: the map's destructor is claimed as a member of fn_0042b270_tree (0x0042b077).
-inline fn_0042b004_map::~fn_0042b004_map()
-{
-	( (fn_0042b270_tree*)this )->fn_0042b077();
-}
-
 namespace nAsyncDatabaseProcedure
 {
 
