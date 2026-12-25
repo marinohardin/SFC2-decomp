@@ -15,3 +15,15 @@ tDatabaseObjectUpdate::tDatabaseObjectUpdate( const tDatabaseObjectUpdate& updat
 }
 
 };
+
+// The game's out-of-line copy of the library's vector copy constructor (<vector>) for the data
+// store buffer's bytes.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054d6c7
+template<> std::vector< byte >::vector( const std::vector< byte >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void *)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
