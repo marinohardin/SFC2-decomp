@@ -24,6 +24,7 @@
 #include "Common/Database/Query.h"
 
 class tAuctionItem;
+class tBattles;
 class tCampaignInfo;
 class tMetaMapDesc;
 class tMetaMapHex;
@@ -127,7 +128,8 @@ namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle : public tAsyncDa
 		virtual void vfunction37( tNewsStory* news );
 		// HYPOTHESIS: the prepared missions to store (0x00567270 passes a tPreparedMissions*).
 		virtual void vfunction38( tPreparedMissions* missions );
-		virtual void vfunction39();
+		// HYPOTHESIS: the battle to store (0x00574398); the slot holds an empty function (ret 4).
+		virtual void vfunction39( tBattles* battle );
 		virtual void vfunction40( tAuctionItem item );
 		virtual void vfunction41( nDatabase::tDatabaseObjectUpdate update );
 		virtual void vfunction42( tServCharacter character );

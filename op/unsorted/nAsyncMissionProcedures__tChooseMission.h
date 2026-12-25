@@ -31,6 +31,10 @@ namespace nAsyncMissionProcedures { class tChooseMission : public nSwitch::tAsyn
 public:
 	virtual ~tChooseMission();
 
+protected:
+	// The constructor (0x0057727b) registers it as a callback.
+	void fn_005778c8( const nDataStore::tBuffer* buffer );
+
 private:
 	int8u field_44[0x8];
 	// HYPOTHESIS: this response by its size and its one member with a destructor, at +0x14.
