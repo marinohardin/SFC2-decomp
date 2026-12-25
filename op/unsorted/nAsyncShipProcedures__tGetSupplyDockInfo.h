@@ -19,6 +19,8 @@ namespace nAsyncShipProcedures { class tGetSupplyDockInfo : public nSwitch::tAsy
 		void fn_00587c36( const nDataStore::tBuffer* buffer );
 		void fn_00587d2d( const nDataStore::tBuffer* buffer );
 		void fn_00587eac( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: what the callbacks do when there is nothing to answer with.
+		void fn_00588050();
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its argument).
