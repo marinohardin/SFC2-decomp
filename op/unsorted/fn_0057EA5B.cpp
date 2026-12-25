@@ -76,3 +76,14 @@ void tTaskAssignTeams::fn_0057eb36( std::vector< nDatabase::tID >& ids )
 		return;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0057eca4
+bool tTaskAssignTeams::fn_0057eca4( const tCharacterScore& score, const std::vector< nDatabase::tID >& ids )
+{
+	for( std::vector< nDatabase::tID >::const_iterator id = ids.begin(); id != ids.end(); ++id )
+	{
+		if( *id == score.m_10 )
+			return true;
+	}
+	return false;
+}

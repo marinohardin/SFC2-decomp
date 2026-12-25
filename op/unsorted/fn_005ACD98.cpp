@@ -33,6 +33,15 @@ void nAsyncMapProcedures::tInitialize::fn_005acd98( const nDataStore::tBuffer* b
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetClockRelayAddress().Get(), 2, &request );
 }
 
+// FUNCTION: STARFLEETOP 0x005ace51
+void nAsyncMapProcedures::tInitialize::fn_005ace51( const nDataStore::tBuffer* buffer )
+{
+	fn_00719050();
+
+	nStoredProcedureArguments::tCampaignInfoRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 2 ) );
+	field_1c->fn_00714020( field_4c.Get(), 0x40, &request );
+}
+
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
 

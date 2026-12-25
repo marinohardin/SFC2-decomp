@@ -13,6 +13,7 @@
 
 class tServCharacter;
 class tTeamInfo;
+class tCharacterScore;
 
 // HYPOTHESIS: the base is not recovered; the members are the constructor's four stores, their
 // types and meanings unknown.
@@ -32,6 +33,10 @@ public:
 	void fn_0057eb36( std::vector< nDatabase::tID >& ids );
 	// HYPOTHESIS: the signature, from the call in 0x0057eb36.
 	void fn_0057eec5( tServCharacter* character, tTeamInfo* team, std::vector< tTeamInfo >& teams );
+
+	// HYPOTHESIS: a member of this class by its place among these; it reads none of the members.
+	// Whether the score's character is in the list; the parameter types are from the offsets.
+	bool fn_0057eca4( const tCharacterScore& score, const std::vector< nDatabase::tID >& ids );
 
 	int32 field_04;
 	int32 field_08;
