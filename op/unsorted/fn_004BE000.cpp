@@ -145,6 +145,19 @@ int fn_004be55e( tString *text )
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004be5e0
+int fn_004be5e0( tString *text, int width )
+{
+	int id = fn_00675ec0( tString( "chatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			return list->fn_004be274( text, width );
+	}
+	return -1;
+}
+
 // FUNCTION: STARFLEETOP 0x004be67d
 tListBox_Base *fn_004be67d( void )
 {
