@@ -22,3 +22,17 @@ void nAsyncMapProcedures::tGetHexForUpdate::fn_005abeeb( const nDataStore::tBuff
 	nStoredProcedureArguments::tMetaMapHexRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 12 ), field_48.m_18 );
 	field_1c->fn_00714020( field_44.Get(), 0x2a, &request );
 }
+
+// The callback for message 12, the hex: passes it on to whoever sent the request kept at +0x48.
+// FUNCTION: STARFLEETOP 0x005abfaa
+void nAsyncMapProcedures::tGetHexForUpdate::fn_005abfaa( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00719050();
+
+	nSwitch::tRequestWithResponse& request = field_48;
+	field_1c->fn_00714020( request.vfunction8().Get(), request.vfunction9(), &response );
+}

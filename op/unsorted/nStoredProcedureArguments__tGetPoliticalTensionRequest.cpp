@@ -16,7 +16,7 @@ nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionRequ
 }
 
 // MATCH-ONLY: the deleting destructor has no source line, so it is written out as a member; with
-// inline expansion off it calls the implicit destructor.
+// inline expansion off it calls the destructor.
 #pragma inline_depth(0)
 // FUNCTION: STARFLEETOP 0x0054ba63
 nStoredProcedureArguments::tGetPoliticalTensionRequest* nStoredProcedureArguments::tGetPoliticalTensionRequest::scalar_deleting_destructor( unsigned char flags )
@@ -33,6 +33,11 @@ nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionRequ
 	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
 	  field_18( param_3 ),
 	  field_1c( param_4 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054badf
+nStoredProcedureArguments::tGetPoliticalTensionRequest::~tGetPoliticalTensionRequest()
 {
 }
 
