@@ -7,6 +7,7 @@
 #include "unsorted/tEntityShip.h"
 #include <limits.h>
 #include <locale>
+#include <locale.h>
 #include <string.h>
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
@@ -34,6 +35,9 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
+
+// Defined below (0x0041ac90), after the operators whose num_put reaches it.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Fput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const char* _S, size_t _Bz, size_t _N);
 
 // MATCH-ONLY: the library's basic_ios<char>::widen, on a class named by its address: other units
 // carry their own copies under the library's name, and those name their callees differently.
@@ -256,6 +260,48 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(
 	if (_Afl != std::ios_base::left)
 		_F = _Rep(_F, _Fill, _M), _M = 0;
 	_F = _Putc(_F, _Str.c_str(), _Str.size());
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
+
+// std::num_put<char>::_Fput: writes a floating-point number's text with its decimal point, trailing
+// zeros and padding. MATCH-ONLY: written as a specialization; getloc and use_facet are called by the
+// names they are claimed under.
+// FUNCTION: STARFLEETOP 0x0041ac90
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Fput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const char* _S, size_t _Bz, size_t _N)
+{
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Bz + _N ? 0 : _X.width() - _Bz - _N;
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left && _Afl != std::ios_base::internal)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	else if (_Afl == std::ios_base::internal)
+	{
+		if (0 < _N && (*_S == '+' || *_S == '-'))
+		{
+			_F = _Putc(_F, _S, 1);
+			++_S, --_N;
+		}
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	}
+	const char* _P = (const char*)memchr(_S, localeconv()->decimal_point[0], _N);
+	if (_P != 0)
+	{
+		const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+		size_t _Nf = _P - _S + 1;
+		_F = _Putc(_F, _S, _Nf - 1);
+		_F = _Rep(_F, _Fac.decimal_point(), 1);
+		_S += _Nf, _N -= _Nf;
+	}
+	if ((_P = (const char*)memchr(_S, 'e', _N)) != 0)
+	{
+		size_t _Nx = _P - _S + 1;
+		_F = _Putc(_F, _S, _Nx - 1);
+		_F = _Rep(_F, '0', _Bz), _Bz = 0;
+		_F = _Putc(_F, _X.flags() & std::ios_base::uppercase ? "E" : "e", 1);
+		_S += _Nx, _N -= _Nx;
+	}
+	_F = _Putc(_F, _S, _N);
+	_F = _Rep(_F, '0', _Bz);
 	_X.width(0);
 	return (_Rep(_F, _Fill, _M));
 }

@@ -58,6 +58,28 @@ tPoint3 &tObject_0042496f::fn_00422cba()
 extern double g_0090bef0;
 extern tCRandomSequence g_0090be68;
 
+// HYPOTHESIS: at most 32 times a second, and only when the ship's vfunction63 is above 59,
+// damages the ship by param_1 with a chance that grows with that value and with param_1.
+// FUNCTION: STARFLEETOP 0x00422d13
+void tEntityControlShip::fn_00422d13(int param_1)
+{
+	double now = g_0090bef0;
+	if (m_60 == 0.0)
+		m_60 = now;
+	tPhysicalEntity *ship = (tPhysicalEntity *)m_04;
+	float speed = ship->vfunction63();
+	if (now >= m_60 + 0.03125 && speed > 59.0f)
+	{
+		m_60 = now;
+		if (g_0090be9c->fn_004105b4() <= (float)((param_1 + 1) * (speed * 0.01) * 0.1))
+		{
+			static tObject_0040ce21 marker("We scratched the paint!");
+			unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
+			ship->vfunction27(-1, 0, param_1, seed, 0);
+		}
+	}
+}
+
 // HYPOTHESIS: at most 32 times a second, damages the ship by param_1 with a chance of one in
 // forty for each point of param_1 plus one.
 // FUNCTION: STARFLEETOP 0x00422e11
