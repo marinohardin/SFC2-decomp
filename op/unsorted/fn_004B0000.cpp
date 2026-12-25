@@ -7,6 +7,7 @@
 
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tEntity.h"
 
 // The bounds the grid's lines are tested against: the least x and y, then the greatest.
 extern float g_00919940;
@@ -15,6 +16,9 @@ extern float g_00919948;
 extern float g_0091994c;
 extern float g_00919950;
 extern float g_00919954;
+// The number of cells along each side of the grid.
+extern int g_00919958;
+extern tMatrix g_00919960;
 
 // HYPOTHESIS: a function pointer at 0x008ac574 that stores the square root of its first argument
 // through its second.
@@ -43,6 +47,22 @@ public:
 	fn_004b00bb_point m_00;
 	fn_004b00bb_point m_08;
 	fn_004b00bb_point m_10;
+};
+
+// HYPOTHESIS: the four bounds from 0x00919940 on, which 0x004b05f8 fills from a local by one
+// copy, member by member; the type is not named.
+struct fn_004b05f8_bounds
+{
+	fn_004b05f8_bounds &operator=( const fn_004b05f8_bounds &other )
+	{
+		low.x = other.low.x;
+		low.y = other.low.y;
+		high.x = other.high.x;
+		high.y = other.high.y;
+		return *this;
+	}
+	tPoint2 low;
+	tPoint2 high;
 };
 
 #define MAX( a, b ) ( ( a ) > ( b ) ? ( a ) : ( b ) )
@@ -195,4 +215,76 @@ void fn_004b05f8_owner::fn_004b04c0( tView3D *view, float y0, float y1, float x 
 	}
 	view->mVtxCoord( x, y0, 0.0f );
 	view->mVtxCoord( x, y1, 0.0f );
+}
+
+// Draws the grid around the point: its border, the lines with the elements' windows left out,
+// then each element's window.
+// FUNCTION: STARFLEETOP 0x004b05f8
+void fn_004b05f8_owner::fn_004b05f8( int *param_1, tPoint3 *point )
+{
+	int count = field_00;
+	float cellX = field_04;
+	float cellY = field_08;
+	fn_004b05f8_bounds bounds;
+	{
+		tPoint2 size;
+		size.x = count * cellX;
+		size.y = count * cellY;
+		bounds.low.x = point->x - size.x * 0.5f;
+		bounds.low.y = point->y - size.y * 0.5f;
+		bounds.high.x = size.x * 0.5f + point->x;
+		bounds.high.y = size.y * 0.5f + point->y;
+	}
+	g_00919954 = cellX;
+	g_00919950 = cellY;
+	g_00919958 = count;
+	*(fn_004b05f8_bounds *)&g_00919940 = bounds;
+
+	field_19c = 0;
+	for ( int slot = 0; slot < 16 && field_19c < 16; slot++ )
+	{
+		tEntity *entity = (tEntity *)gObject_008e1060.fn_slot( slot );
+		if ( !entity )
+			break;
+		if ( entity->vfunction18() == 0x17 )
+		{
+			tPoint3 position = entity->fCurrPos;
+			fn_004b00bb_point center;
+			center.x = position.x;
+			center.y = position.y;
+			( (fn_004b00bb_owner *)&field_1c[field_19c++] )->fn_004b00bb( center );
+		}
+	}
+
+	tView3D *view = (tView3D *)param_1;
+	unsigned int shadeMode = view->mSetShadeMode( 3 );
+	view->mSetModelMtx( g_00919960 );
+	tPoint3 color = field_0c * field_18;
+	view->mVtxColor( color.x, color.y, color.z );
+	view->mPrimitiveTexID( 0 );
+	view->mBeginPrimitive( (ePrimitiveType)1 );
+	view->mVtxCoord( bounds.low.x, bounds.low.y, 0.0f );
+	view->mVtxCoord( bounds.high.x, bounds.low.y, 0.0f );
+	view->mVtxCoord( bounds.high.x, bounds.low.y, 0.0f );
+	view->mVtxCoord( bounds.high.x, bounds.high.y, 0.0f );
+	view->mVtxCoord( bounds.low.x, bounds.high.y, 0.0f );
+	view->mVtxCoord( bounds.high.x, bounds.high.y, 0.0f );
+	view->mVtxCoord( bounds.low.x, bounds.low.y, 0.0f );
+	view->mVtxCoord( bounds.low.x, bounds.high.y, 0.0f );
+	tPoint2 line;
+	line.x = floor( bounds.low.x / cellX - 1.0f ) * cellX;
+	line.y = floor( bounds.low.y / cellY - 1.0f ) * cellY;
+	for ( int i = 0; i < count + 2; i++ )
+	{
+		if ( line.x > bounds.low.x && line.x < bounds.high.x )
+			fn_004b04c0( view, bounds.low.y, bounds.high.y, line.x );
+		if ( line.y > bounds.low.y && line.y < bounds.high.y )
+			fn_004b0388( view, bounds.low.x, bounds.high.x, line.y );
+		line.x += cellX;
+		line.y += cellY;
+	}
+	view->mEndPrimitive();
+	for ( int j = 0; j < field_19c; j++ )
+		( (fn_004b00bb_owner *)&field_1c[j] )->fn_004b01ce( view );
+	view->mSetShadeMode( shadeMode );
 }
