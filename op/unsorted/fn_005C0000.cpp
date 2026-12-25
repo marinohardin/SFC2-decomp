@@ -6,8 +6,10 @@
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tIdiom.h"
 
-// HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for a map
-// position, as those of unsorted/fn_005BF000.cpp do. No class is known for them; nothing in the
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for an
+// empire or a map position, as those of unsorted/fn_005BF000.cpp do. No class is known for them; nothing in the
 // bodies reads ecx, so __stdcall stands in.
 
 // FUNCTION: STARFLEETOP 0x005c008d
@@ -73,6 +75,57 @@ tIdiom __stdcall fn_005c057f( tHexPoint position )
 	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
 
 	stream << "Rebellenstreitkr\xe4" "fte in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") gefasst.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005c0725
+tIdiom __stdcall fn_005c0725( std::string name )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "The ", name ) << " has discovered new terraforming techniques.";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream, name ) << " entdecken neue Terraforming-Techniken.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005c087e
+tIdiom __stdcall fn_005c087e( tHexPoint position )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "Temporal vortex found in sector (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ").";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	stream << "Vor\xfc" "bergehender Wirbel in Sektor (" << position.fn_0055f269() << "," << position.fn_005e8f21() << ") gefunden.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// FUNCTION: STARFLEETOP 0x005c0a24
+tIdiom __stdcall fn_005c0a24()
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	stream << "New alien lifeform discovered to be taking control of the minds of starship crews and making them fight their own race.";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	stream << "Neu entdeckte Lebensform \xfc" "bernimmt Kontrolle \xfc" "ber Gehirne von Raumschiffbesatzungen und zwingt sie, ihr eigenes Volk zu bek\xe4mpfen.";
 	idiom.fn_005d39b7( 1, stream.str() );
 
 	return idiom;
