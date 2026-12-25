@@ -83,13 +83,6 @@ tDatabaseObject::tDatabaseObject( iObjectVersion versionNumber )
 {
 }
 
-// FUNCTION: STARFLEETOP 0x006fa6b0
-tDatabaseObject::~tDatabaseObject()
-{
-	// HYPOTHESIS: the constructor allocates fLockEvent, so the destructor releases it.
-	delete fLockEvent;
-}
-
 // FUNCTION: STARFLEETOP 0x006fa6d0
 tDatabaseObject::tDatabaseObject( const tDatabaseObject& copy )
 	: fAlive( true )
@@ -229,6 +222,20 @@ inline void tOptex::Enter()
 
 namespace nDatabase
 {
+
+// FUNCTION: STARFLEETOP 0x006fa6b0
+// FUNCTION: STARFLEETOP 0x006faa50
+tDatabaseObject::~tDatabaseObject()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	delete fLockEvent;
+
+	if( fReferenceCount > 0 )
+	{
+		nLog::error << "A database object was deleted while it still had refrences" << nLog::report;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x006fac20
 void tDatabaseObject::MakeReadOnly()
