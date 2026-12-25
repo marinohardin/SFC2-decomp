@@ -12,6 +12,19 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/tStatusAccess.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_004d2636_object.h"
+
+class fn_004d27fa_owner;
+class fn_0046d3f3_screen;
+
+// MATCH-ONLY: the methods cast the member at +0x124 to the views their calls are claimed on; the
+// conversions give its address, so that they can.
+class tState_MetaLogon_screens : public fn_004d2636_object
+{
+public:
+	operator fn_004d27fa_owner *() { return (fn_004d27fa_owner *)(void *)this; }
+	operator fn_0046d3f3_screen *() { return (fn_0046d3f3_screen *)(void *)this; }
+};
 
 // The RTTI names two bases, tGameState (at +0) and tStatusAccess (at +0xc, vtable 0x0079f27c).
 // The single global instance is at 0x0090e250 (constructed by 0x0046d090, destroyed by
@@ -84,10 +97,8 @@ public:
 	unsigned char field_118;
 	int field_11c;
 	char field_120[4];
-	// HYPOTHESIS: an object of 0x64 bytes at most: constructed by 0x0045e574 and destroyed by
-	// 0x004d2636 (fn_004d2636_object in unsorted/fn_004D2000.cpp), which is declared in that unit
-	// only. It is not placed here until that class has a header.
-	char field_124[0x64];
+	// The 0x64-byte object 0x0045e574 constructs and 0x004d2636 destroys.
+	tState_MetaLogon_screens field_124;
 	unsigned char field_188;
 	// HYPOTHESIS: a pointer: 0x0046e178 loads it into ecx for a call.
 	void *field_18c;

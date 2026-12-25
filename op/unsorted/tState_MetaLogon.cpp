@@ -23,6 +23,12 @@ extern char *g_008471e4;
 extern char *g_0084724c;
 extern char g_0084731c[];
 
+// FUNCTION: STARFLEETOP 0x0046d1ac
+// FUNCTION: STARFLEETOP 0x0046d1c8
+tState_MetaLogon::~tState_MetaLogon()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0046d2a4
 char *tState_MetaLogon::vfunction13()
 {
