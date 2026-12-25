@@ -9,12 +9,10 @@ tFlashVarButton::tFlashVarButton()
 	field_40 |= 8;
 }
 
-// MATCH-ONLY: see the header. This declared destructor also stores tFlashVarButton's own vftables,
-// which the original's implicit one (0x004ca0d8) does not, so that address is not claimed here.
-// FUNCTION: STARFLEETOP 0x004ca0bc
-tFlashVarButton::~tFlashVarButton()
-{
-}
+// The implicit destructor is compiled here, with the vftable the constructor refers to.
+// FUNCTION: STARFLEETOP 0x004ca0bc ??_GtFlashVarButton@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004ca0d8 ??1tFlashVarButton@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004ca0f1
 void tFlashVarButton::vfunction30()

@@ -7,6 +7,19 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tCloakSystem.h"
+#include "unsorted/tMissionMap.h"
+
+// FUNCTION: STARFLEETOP 0x00514ba4
+bool tAICloakOfficer::vfunction3()
+{
+	tEntityShip *ship = (tEntityShip *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID);
+	if (ship)
+	{
+		if (ship->field_ad4->vfunction95())
+			return g_0090b734->mIsThisABlackHoleMap() ? false : true;
+	}
+	return false;
+}
 
 // FUNCTION: STARFLEETOP 0x00514bd7
 void tAICloakOfficer::fn_00514bd7(char param_1)

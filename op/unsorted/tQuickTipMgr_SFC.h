@@ -43,6 +43,7 @@ public:
 	{
 	public:
 		tQuickTipText( tQuickTipMgr_SFC *owner );
+		virtual ~tQuickTipText();	// 0x004c76ce
 		virtual void vfunction8( const tRect *area );
 		// 0x004c7732: takes the text and places it at a point inside the screen.
 		void fn_004c7732( tString *text, int x, int y );

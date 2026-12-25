@@ -24,4 +24,12 @@ public:
 // The destructor touches the vtable pointer only.
 typedef char tHUDText_Base_size_is_0x4[ sizeof( tHUDText_Base ) == 0x4 ? 1 : -1 ];
 
+// MATCH-ONLY: inline, so tHUDText_SFC's destructor expands it (0x0050a399) and the deleting
+// destructor stores the vftable itself; unsorted/tHUDText_Base.cpp emits the copies.
+// FUNCTION: STARFLEETOP 0x0050a3b0
+// FUNCTION: STARFLEETOP 0x0050a3a9
+inline tHUDText_Base::~tHUDText_Base()
+{
+}
+
 #endif // tHUDText_Base_h

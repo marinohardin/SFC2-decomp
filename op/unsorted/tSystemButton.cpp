@@ -81,3 +81,7 @@ tSystemButton::tSystemButton()
 	field_180 = 0;
 	field_184 = 0;
 }
+
+// The deleting destructor of tVariableBtn (in unsorted/tVariableBtn.cpp's range), emitted here
+// with the vftable the constructor refers to.
+// FUNCTION: STARFLEETOP 0x004d5068 ??_GtVariableBtn@@UAEPAXI@Z

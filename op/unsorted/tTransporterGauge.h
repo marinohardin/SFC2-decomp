@@ -19,6 +19,9 @@ public:
 	// and field_188, draws field_188 into the rectangle at +0x34 cut to the share of field_184 in
 	// field_180 (0x0067d280).
 	virtual void vfunction8( const tRect *area );
+	// 0x004c4b2a, slot 0 of the tNotifiee part at +0x110: the transporter's value was set, changed
+	// or cleared.
+	virtual void vfunction1( long param_1 );
 	virtual void vfunction48( float value );	// 0x004c4c07: stores field_180 when it changes
 	virtual void vfunction49( float value );	// 0x004c4c2a: stores field_184 when it changes
 

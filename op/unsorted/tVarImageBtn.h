@@ -82,6 +82,10 @@ public:
 	// 42, and slot 53 while field_180 is set; tFlashVarButton's slot 42 (0x004ca138) calls it
 	// directly.
 	virtual void vfunction43( tPoint pt );
+#ifndef TVARIABLEBTN_WITHOUT_VFUNCTION48	// MATCH-ONLY: hidden from the unit of 0x0048eb9f, which VC6 compiles differently with it
+	// 0x004d519f: the override of tVarImageBtn's slot 47.
+	virtual void vfunction48( int arg );
+#endif
 	// 0x004d5254: takes the button's system and keeps it also as a weapon, when it is one.
 	virtual void vfunction51( tIndividualShipSystem *system );
 	virtual void vfunction53();

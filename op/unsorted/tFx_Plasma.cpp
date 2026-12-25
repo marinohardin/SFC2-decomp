@@ -26,6 +26,18 @@ extern float g_00966ae8;	// the part of a point's life in which it brightens
 // HYPOTHESIS: 4 sets of texture coordinates, one for each frame of a point.
 extern float g_00966d38[4][4];
 
+void fn_00501b0e();
+
+// HYPOTHESIS: the argument is the kind of plasma that field_3c holds, typed as the table has it.
+// FUNCTION: STARFLEETOP 0x00501bd3
+tFx_Plasma::tFx_Plasma( tBmpSurf *bmp )
+	: field_3c((long)bmp), field_1f94(false)
+{
+	field_0e = 1;
+	fn_00501b0e();
+	field_40 = true;
+}
+
 // FUNCTION: STARFLEETOP 0x00501c2e
 void tFx_Plasma::vfunction11()
 {

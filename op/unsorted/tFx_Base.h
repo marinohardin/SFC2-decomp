@@ -56,6 +56,7 @@ class tView3D;
 class fn_00501dcd_Object
 {
 public:
+	fn_00501dcd_Object() : m_20(false) {}
 	tPoint3 fn_00501dcd() const;
 	void fn_00501e02(tView3D *view, int frame, float scale, long type);	// HYPOTHESIS: the types (as slot 2 passes them)
 

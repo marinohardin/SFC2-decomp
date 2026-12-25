@@ -26,6 +26,16 @@ struct tDropList_Items : public fn_005717f7_vector
 	unsigned int size() const { return m_first == 0 ? 0 : (tDropItem **)m_last - (tDropItem **)m_first; }
 };
 
+// MATCH-ONLY: the original's member at +0x1a0 is a tListData (unsorted/tDropListData.h): the
+// constructor (0x004c16ef) expands tListData's there, before it builds field_1cc. Its five words are
+// declared one by one below, so the bytes that follow them run that constructor.
+struct tDropList_Bytes1bc
+{
+	tDropList_Bytes1bc( void *listData );
+
+	unsigned char field_00[ 0x1cc - 0x1bc ];
+};
+
 class tDropList : public tValueBtn
 {
 public:
@@ -73,7 +83,7 @@ public:
 	std::vector< tString > *field_1b0;
 	int field_1b4;	// the constructor clears it
 	int field_1b8;	// the constructor clears it
-	unsigned char field_1bc[ 0x1cc - 0x1bc ];
+	tDropList_Bytes1bc field_1bc;
 	// HYPOTHESIS: an object of 0x1c bytes whose real class is not known: the constructor builds it
 	// with 0x004c2292, the destructor ends it with 0x005d80e0 and 0x004ce434, 0x004c15d3 sets it up
 	// with 0x004c22b0 and 0x004c1b21 measures an entry with 0x004c22e8.

@@ -33,6 +33,7 @@
 
 #include "unsorted/tState_Tactical.h"
 #include <string.h>
+#include "unsorted/c_0046aa10_msg.h"
 // HYPOTHESIS: the types of these three, as the unit that defines them gives them.
 char fn_0046a75b(unsigned int);
 bool fn_0046a9e2();
@@ -176,6 +177,22 @@ void Object_004c5b85::fn_004c5dbf(Record_004c5b85 *node)
     }
 }
 
+// HYPOTHESIS: the argument points to two ints, an id and the value that replaces it; the int
+// parameter and the cast keep the declared symbol.
+// FUNCTION: STARFLEETOP 0x004c5df6
+bool Record_004c5b85::fn_004c5df6(int a)
+{
+    int *out = (int *)a;
+    if (out[1] == field_04
+        && (!field_08 || (field_08 == 1) == (unsigned char)fn_0046a9f3())
+        && (!field_0c || (field_0c == 1) == fn_0046a9e2())) {
+        out[0] = field_10;
+        out[1] = field_14;
+        return true;
+    }
+    return false;
+}
+
 // HYPOTHESIS: a member of the record; the argument points to a 32-byte block.
 // FUNCTION: STARFLEETOP 0x004c5e52
 bool Record_004c5b85::fn_004c5e52(int *out)
@@ -200,6 +217,20 @@ bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int 
     node->next = this->field_08;
     this->field_08 = node;
     return true;
+}
+
+// HYPOTHESIS: the object is an Object_004c5b85; its third list holds messages to post.
+// FUNCTION: STARFLEETOP 0x004c5f0a
+void __fastcall fn_004c5f0a(void *self)
+{
+    Object_004c5b85 *object = (Object_004c5b85 *)self;
+    if (!object->field_0c) {
+        for (Record_004c5b85 *node = object->field_08; node; node = node->next) {
+            c_0046aa10_message msg;
+            if (node->fn_004c5e52((int *)&msg))
+                fn_0046aa2b(&msg);
+        }
+    }
 }
 
 #include "unsorted/KeyName_00854220.h"

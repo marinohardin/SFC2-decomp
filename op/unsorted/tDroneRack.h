@@ -54,6 +54,10 @@ public:
 
 	virtual void vfunction100();
 	virtual void vfunction102();
+	// HYPOTHESIS: whether a drone can be launched now.
+#ifdef TDRONERACK_DECLARES_SLOT_134	// MATCH-ONLY: declaring it in every unit changes 0x004dae0e
+	virtual bool vfunction134();
+#endif
 	virtual float vfunction109();
 	virtual float vfunction110();
 	virtual float vfunction111();

@@ -8,16 +8,16 @@
 #include <list>
 #include <vector>
 
-// HYPOTHESIS: the eight-byte element of the vector 0x00521db5 assigns to; 0x00521e22 copies it as
-// two dwords. What they hold is not known.
-struct fn_00521e22_elem
-{
-	int field_0;
-	int field_4;
-};
+// The element and 0x00521db5's owner are in unsorted/fn_00521db5_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00521db5_owner.h"
 
-// Defined below; specialised here before its first use.
-template<> void std::vector< fn_00521e22_elem >::insert( iterator _P, const_iterator _F, const_iterator _L );
+
+
+
+
+
+
+
 
 // HYPOTHESIS: signature and calling convention of the callee are unknown.
 void fn_0051cb7d(int a, int b);
@@ -40,17 +40,17 @@ void tObject_00521d73::fn_00521d73(int param_1)
 // HYPOTHESIS: signature and calling convention of the callees are unknown.
 void __stdcall fn_00488e97(int a, int b);
 
-struct fn_00521db5_owner {
-	void fn_00521db5(int param_1, int param_2);
-	// HYPOTHESIS: the owner is the vector itself; this forwards to its range insert (0x00521e22).
-	void fn_00521e22(int a, int b, int c)
-	{
-		((std::vector< fn_00521e22_elem > *)this)->insert((fn_00521e22_elem *)a, (const fn_00521e22_elem *)b, (const fn_00521e22_elem *)c);
-	}
-	int field_0;
-	int field_4;
-	int field_8;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00521db5
 void fn_00521db5_owner::fn_00521db5(int param_1, int param_2)

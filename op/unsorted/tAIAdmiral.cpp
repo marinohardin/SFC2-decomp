@@ -1,3 +1,13 @@
+#include <list>
+#include <vector>
+#include "unsorted/tObject_0051e3ac_entry.h"
+
+// Defined in unsorted/fn_00520000.cpp, fn_005D6000.cpp and fn_0051C000.cpp; declared here, before
+// their first use, so that they stay calls.
+template<> std::list<int>::_Nodeptr std::list<int>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+template<> std::list<int>::~list();
+template<> void std::vector<tObject_0051e3ac_entry>::reserve( size_type _N );
+
 #include "unsorted/tAIAdmiral.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tEntityMgr.h"
@@ -14,6 +24,7 @@
 #include "unsorted/tCommandTacticOverrun.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tObject_004b94dc.h"
 #include <algorithm>
 #include <functional>
 #include <list>
@@ -22,6 +33,22 @@ int __fastcall fn_004b94dc(void *self);
 extern float g_00795620;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
+
+// HYPOTHESIS: every team's value starts at 3, and the vector at +0x98 holds the target entries, as
+// 0x0051c6fc uses it.
+// FUNCTION: STARFLEETOP 0x0051be52
+tAIAdmiral::tAIAdmiral(int aTeam)
+	: field_88(aTeam),
+	  field_a8(0.0),
+	  m_pb0(0),
+	  field_b4(-1),
+	  m_p114(0)
+{
+	fClassification |= 0x800;
+	for (int i = 0; i < 20; i++)
+		field_c4[i] = 3;
+	((std::vector<tObject_0051e3ac_entry> *)&m_vector98)->reserve(10);
+}
 
 // FUNCTION: STARFLEETOP 0x0051bf1a
 int tAIAdmiral::vfunction18()
@@ -146,6 +173,15 @@ tEntity *tAIAdmiral::fn_0051c257(long aID)
 {
 	tEntity *entity = (aID < 0 || aID >= 0x4000) ? 0 : g_008e1090[aID];
 	return (entity != 0 && (entity->fClassification & 0x1000)) ? entity : 0;
+}
+
+// HYPOTHESIS: queues a captain's request on the list at +0xb8, the one 0x0051c2a0 answers. The
+// object is probably the admiral itself; it keeps the class its callers use.
+// FUNCTION: STARFLEETOP 0x0051c280
+void tObject_004b94dc::fn_0051c280(struct tObject_0051c280_arg *aArg)
+{
+	std::list<tObject_0051c280_arg> &requests = *(std::list<tObject_0051c280_arg> *)&((tAIAdmiral *)this)->m_listb8;
+	requests.push_back(*aArg);
 }
 
 // HYPOTHESIS: an inline accessor of the entity's team with no address of its own, seen only inlined

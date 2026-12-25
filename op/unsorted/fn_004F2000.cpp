@@ -12,18 +12,17 @@ public:
 	~fn_004f22ea_static() {}
 };
 
-// HYPOTHESIS: 0x4c bytes, built out of line by 0x004f1d61 from a float.
-class fn_004f22ea_object
-{
-public:
-	fn_004f22ea_object( float value );
+#include "unsorted/tFx_ESGImpact.h"
 
-	char field_00[ 0x4c ];
-};
+// HYPOTHESIS: the return type; the object built is a tFx_ESGImpact.
+class fn_004f22ea_object;
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004f22ea
 fn_004f22ea_object *fn_004f22ea( float value )
 {
 	static fn_004f22ea_static sound( "Slam!!!!!1" );
-	return new fn_004f22ea_object( value );
+	return (fn_004f22ea_object *)new tFx_ESGImpact( value );
 }

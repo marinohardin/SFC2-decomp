@@ -29,8 +29,8 @@ struct fn_004e1e99_arg
 struct fn_004d77ec_type
 {
     unsigned char fn_005da49d();
-    void fn_004d6f77(unsigned char param_1, float param_2);
-    void fn_004d6f96(unsigned char param_1, float param_2);
+    bool fn_004d6f77(unsigned char param_1, float param_2);
+    bool fn_004d6f96(unsigned char param_1, float param_2);
     bool fn_004d6fb5(unsigned char param_1, float param_2);
 };
 
@@ -120,7 +120,7 @@ public:
     virtual bool vfunction134();
     virtual float vfunction135(unsigned char param_1);
     virtual int vfunction136(char param_1);
-    virtual void vfunction137();
+    virtual int vfunction137();
     virtual bool vfunction138();
     // HYPOTHESIS: slots 139 to 143 are typed from their implementations; slot 103 calls
     // slots 144 and 145 (offsets 0x240 and 0x244).

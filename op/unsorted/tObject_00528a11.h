@@ -13,6 +13,15 @@ class tObject_00528a11
 {
 public:
 	tObject_00528a11();
+// MATCH-ONLY: the copy constructor is 0x00514f8b, claimed as fn_00514f8b_owner's member. Only a
+// unit that passes a selector by value asks for this forwarder, so other units' copies keep
+// their form. It needs unsorted/fn_00514f8b_owner.h first.
+#ifdef tObject_00528a11_COPY_00514f8b
+	tObject_00528a11(const tObject_00528a11 &aSource)
+	{
+		((fn_00514f8b_owner *)this)->fn_00514f8b((const fn_00514f8b_owner *)&aSource);
+	}
+#endif
 	tObject_00528a11(int param_1, int param_2, int param_3, int param_4, char param_5);
 	tObject_00528a11(int param_1, int param_2, int param_3, const tPoint3& param_4, char param_5);
 	int field_0x0;                          // +0x0

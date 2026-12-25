@@ -17,7 +17,8 @@ class tFlashPToggle : public tPushToggle, public tFlasher
 {
 public:
 	tFlashPToggle();	// 0x004c920e
-	virtual ~tFlashPToggle();	// 0x004c9273; the deleting form is 0x004c9257
+	// No destructor is declared: the original's (0x004c9273) stores only tFlasher's vftable, as
+	// VC6's implicit one does. The deleting form is 0x004c9257.
 	// 0x004c92bf: tControl's slot 29 inline (field_74's 0x0067f400, then 0x0067d160), then
 	// tFlasher::fn_004ca1e5 with the tSpriteCntl at +0x144; shows the image it picks
 	// (0x006849d0).

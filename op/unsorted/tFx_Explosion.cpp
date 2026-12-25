@@ -18,14 +18,16 @@
 
 // The class was a stand-in with its own slots; empty lines keep the line numbers.
 
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x004f29e1
+tFx_Explosion::tFx_Explosion()
+{
+	field_0e = 1;
+	field_10 = 1.0f;
+	field_20.x = 0.0f;
+	field_20.y = 0.0f;
+	field_20.z = 0.0f;
+	field_2c = 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x004f2a10
 void tFx_Explosion::vfunction12(const tPoint3 &aPoint, const tPoint3 &anotherPoint, float a)
