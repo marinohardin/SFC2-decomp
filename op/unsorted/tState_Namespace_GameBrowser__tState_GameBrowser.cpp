@@ -59,10 +59,14 @@ char* __fastcall fn_0052975b(char* data);
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/fn_00432f3b_owner.h"
+#include "unsorted/fn_00534f60_owner.h"
+#include "unsorted/C_0060e11e.h"
 long __fastcall fn_005e8efa( void* self );
 const char *fn_0060e0cf( short aIndex );
 void fn_0060de93( char *aRecord );
 void *fn_0060df6e();
+C_0060e11e *fn_0060e11e();
+void fn_004d32ef( long arg1, long arg2, long arg3 );
 // HYPOTHESIS: the names of the states 0x00465916 and 0x00465a67 go on to.
 extern const char *g_00844c38;
 extern const char *g_00844c30;
@@ -75,6 +79,7 @@ struct fn_00465a67_node
 	char				name[0xdc - 0x4];
 	short				field_0xdc;
 	short				field_0xde;
+	fn_004309ad_Object	field_0xe0;	// the session's settings
 };
 
 // HYPOTHESIS: the class has no RTTI and no recovered name; its place among this unit's
@@ -115,6 +120,8 @@ public:
 	void fn_00465916();
 	// HYPOTHESIS: 0x004661f0 passes 0; the argument is the first node of the session list, as an int.
 	void fn_00465a67( int param_1 );
+	// HYPOTHESIS: the argument goes on to 0x00432cce; the return type is not known.
+	void fn_00465d0d( int param_1 );
 	// No destructor is declared: 0x00466247 stores no vtable, so it is the implicit one.
 	tState_GameBrowser();
 	virtual void vfunction6( int param_1 );
@@ -442,6 +449,101 @@ void tState_GameBrowser::fn_00465b48( char *name )
 		}
 		field_0x138 = false;
 	}
+}
+
+// It shows the selected game's map. HYPOTHESIS: the list keeps the object 0x0060e11e returns with
+// the index of one of its entries, as 0x004747b7 of tState_IPandIPX uses them.
+// FUNCTION: STARFLEETOP 0x00465bf5
+void tState_GameBrowser::fn_00465bf5()
+{
+	if (field_0xb4->vfunction71() >= 0 && (unsigned int)field_0xb4->vfunction71() < (unsigned int)field_0xb4->vfunction45())
+	{
+		std::pair<void *, int> &item = field_0xc4[field_0xb4->vfunction71()];
+		C_00472518 &settings = gObject_0090b730.fn_0060c97e();
+		settings.m_04 = item.second;
+		gObject_0090b730.fn_0060c883( settings );
+		tRect area;
+		fn_004d32ef( (long)"cGameBrowserMapArea", (long)&area, (long)field_0xd4 );
+		area.mOffset( field_0x130, field_0x134 );
+		tPoint center( (area.left + area.right) / 2, (area.top + area.bottom) / 2 );
+		field_0x0d8.fn_0046b6df( &area, (int)&center, (int)&((C_0060e11e *)item.first)->m_90[item.second] );
+		field_0x0d8.fn_0046b800( 1 );
+	}
+}
+
+// It fills the lists from the network's sessions and restores the selection.
+// FUNCTION: STARFLEETOP 0x00465d0d
+void tState_GameBrowser::fn_00465d0d( int param_1 )
+{
+	fn_00464eb2();
+	bool ready;
+	int sessions = gNetControl.fn_00432cce( &ready, param_1 );
+	if (!ready)
+	{
+		gNetControl.fn_00433c46();
+		fn_00469e0c( g_00844c30 );
+		return;
+	}
+	tString first;
+	tString wanted;
+	int selected = -1;
+	int count = 0;
+	for (fn_00465a67_node *node = (fn_00465a67_node *)sessions; node; node = node->next)
+	{
+		tString unused;
+		if (count == 0)
+			first = node->name;
+		if (count == field_0x13c)
+			wanted = node->name;
+		if (field_0x7c == node->name)
+			selected = count;
+		if (node->field_0xe0.m_0)
+		{
+			const char *script = fn_0060e0cf( node->field_0xe0.m_0 );
+			if (script)
+			{
+				tString text( script );
+				fn_0060de93( (char *)&text );
+				if (fn_0060df6e())
+				{
+					C_00472518 &settings = gObject_0090b730.fn_0060c97e();
+					settings.m_04 = node->field_0xe0.m_2;
+					gObject_0090b730.fn_0060c883( settings );
+					g_00c2f468.fn_005352b7( false, false );
+				}
+				C_0060e11e *entry = fn_0060e11e();
+				short number = node->field_0xdc;
+				fn_00464f13( node->name, number, node->field_0xe0.m_3, entry, node->field_0xe0.m_2 );
+			}
+		}
+		++count;
+	}
+	if (count == 0)
+		field_0x0d8.fn_0046b731();
+	if (field_0x13c != -1)
+	{
+		field_0x7c = wanted;
+		selected = field_0x13c;
+		field_0x13c = -1;
+	}
+	if (selected != -1)
+	{
+		field_0xb8->vfunction70( selected );
+		field_0xbc->vfunction70( selected );
+		field_0xc0->vfunction70( selected );
+		field_0xb4->vfunction70( selected );
+	}
+	else
+	{
+		field_0x7c = first;
+		field_0x138 = true;
+		field_0xb8->vfunction70( 0 );
+		field_0xbc->vfunction70( 0 );
+		field_0xc0->vfunction70( 0 );
+		field_0xb4->vfunction70( 0 );
+	}
+	fn_00465a67( sessions );
+	fn_004656cd();
 }
 
 // HYPOTHESIS: 0x00464d4f passes the state. The tValueI constructors here build the two
