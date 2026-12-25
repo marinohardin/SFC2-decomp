@@ -251,7 +251,8 @@ public:
     virtual void vfunction24(int volume);
     // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.
     virtual int vfunction25();
-    virtual void vfunction26();
+    // HYPOTHESIS: slot 25 (offset 0x64); 0x0045d7c4 passes 0x65 plus the academy entry's index.
+    virtual void vfunction26(int a);
     virtual void vfunction27();
     virtual void vfunction28(int channels);
 };

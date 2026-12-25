@@ -131,15 +131,15 @@ fn_0052b2d1_Member::~fn_0052b2d1_Member()
 {
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052b31f_owner
-{
-public:
-	void fn_0052b31f();
+#include "unsorted/fn_0052b31f_owner.h"
 
-	char	pad00[0x324];
-	int	m_324;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052b31f
 void fn_0052b31f_owner::fn_0052b31f()

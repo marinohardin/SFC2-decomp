@@ -4,6 +4,7 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 #include "unsorted/tObject_0092deb4.h"
 #include "Tiger/tstring.h"
 
@@ -31,6 +32,7 @@ class tState_Academy : public tGameState
 public:
 	tState_Academy();
 	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	virtual char *vfunction13();
 	virtual void vfunction15(c_0046aa10_message *param_1);
@@ -105,6 +107,40 @@ bool tState_Academy::vfunction4()
 	fn_0045d5d6();
 	fn_004d32c4( vfunction13() );
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0045d7c4
+void tState_Academy::vfunction3()
+{
+	c_0046aa10_message msg;
+	while ( fn_0046aa10( &msg ) )
+	{
+		switch ( msg.id )
+		{
+		case 0x10000:
+		case 0x10001:
+		case 0x10002:
+		case 0x10003:
+		case 0x10004:
+		case 0x10005:
+			g_0084b47c->vfunction26( msg.id - 0x10000 + 0x65 );
+			fn_0060dfab( 2, gObject_0092deb4->vfunction39(), msg.id - 0x10000 );
+			fn_00469e0c( "RunAcademyMission" );
+			return;
+		case 0x10006:
+		case 0x10007:
+		case 0x10008:
+		case 0x10009:
+		case 0x1000a:
+		case 0x1000b:
+			fn_0060dfab( 3, gObject_0092deb4->vfunction39(), msg.id - 0x10006 );
+			fn_00469e0c( "RunAcademyMission" );
+			return;
+		case 0x104:
+			fn_00469e0c( "SpaceStation" );
+			return;
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0045d870

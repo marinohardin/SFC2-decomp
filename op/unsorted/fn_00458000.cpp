@@ -24,11 +24,11 @@ typedef void (tObject_0092deb4::*tSlot38)(long a);
 #include "unsorted/fn_0045849e_Object.h"
 // The declaration that stood here is in that header; the blank lines keep this unit's
 // line numbers.
-
-
-
-
-
+#include "unsorted/fn_0045d3ad_Object.h"
+#include "unsorted/fn_0047da06_slots.h"
+#include "unsorted/fn_0052b31f_owner.h"
+#include "unsorted/fn_0090bed8_type.h"
+#include "unsorted/tObject_0096ed60.h"
 
 
 
@@ -76,6 +76,36 @@ int fn_0045849e_Object::fn_004584d9(const char* a1, const char* a2, const char* 
             header.m78 = gObject_0092deb4->vfunction39();
             m08->mWrite(&header, sizeof(header));
             m00 = 1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00458562
+int fn_0045849e_Object::fn_00458562(const char* aName)
+{
+    g_00917e74 = 1;
+    ((fn_0045d3ad_Object*)&g_0090bed8)->fn_0045d3fd(1.0f);
+    ((fn_0052b31f_owner*)&gObject_0096ed60)->fn_0052b31f();
+    if (m00 == 0) {
+        // The original reads m78 unset when a file is already open.
+        fn_004584d9_Header header;
+        if (m08 == 0) {
+            m08 = tBasicFile::mNewBasicFile();
+            if (m08) {
+                if (m08->mOpenForRead(aName)) {
+                    m04 = gObject_0092deb4->vfunction39();
+                    m08->mRead(&header, sizeof(header));
+                    if (header.m00 != g_00842c20)
+                        fn_004584ad();
+                } else
+                    fn_004584ad();
+            }
+        }
+        if (m08) {
+            reinterpret_cast<fn_0047da06_slots*>(gObject_0092deb4)->vfunction38(header.m78);
+            m00 = 2;
             return 1;
         }
     }
