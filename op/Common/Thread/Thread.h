@@ -163,7 +163,7 @@ protected:
 	{
 		kMaxStackTrace = 200
 	};
-
+	struct tCompactStackPred;
 // Fields
 	int32u			fCallStackSize;
 	std::string		fCallStack[ kMaxStackTrace ];

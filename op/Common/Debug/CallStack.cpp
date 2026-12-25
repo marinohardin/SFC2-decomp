@@ -8,6 +8,14 @@
 #include "Common/Thread/Thread.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/Exceptions/Validate.h"
+#include <algorithm>
+
+// Tells which lines of a stack CompactStack drops.
+struct tCallStack::tCompactStackPred
+{
+	bool operator()( const std::string& line );
+};
 
 // FUNCTION: STARFLEETOP 0x00711450
 tCallStack::tCallStack( bool recordCurStack )
@@ -90,4 +98,21 @@ void tCallStack::ClearStackInfo()
 	}
 
 	fCallStackSize = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00711ef0
+void tCallStack::CompactStack()
+{
+	std::string* newEnd = std::remove_if( fCallStack, fCallStack + fCallStackSize, tCompactStackPred() );
+#line 169 "F:\\Projects\\Taldren\\Projects\\Common\\Debug\\CallStack.cpp"
+	validate( newEnd - fCallStack >= 0 );
+#line 110 "op/Common/Debug/CallStack.cpp"
+
+	int32u newSize = newEnd - fCallStack;
+	for( int32u i = newSize; i < fCallStackSize; i++ )
+	{
+		fCallStack[i].erase();
+	}
+
+	fCallStackSize = newSize;
 }
