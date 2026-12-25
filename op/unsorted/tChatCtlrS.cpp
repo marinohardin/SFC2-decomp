@@ -5,8 +5,8 @@
 
 // The class is in unsorted/tChatCtlrS.h; empty lines keep the line numbers.
 #include "unsorted/tChatCtlrS.h"
-
-
+class tObject;
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 
 
 

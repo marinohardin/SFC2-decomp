@@ -14,7 +14,7 @@ class tObject;
 #include "unsorted/tObject_0092deb4.h"
 #include "Tiger/tFormatStr.h"
 #include "unsorted/tGameState.h"
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
 // of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
 // constructor (0x0043d2ef) for the state's first five value members and expand it for the last two.

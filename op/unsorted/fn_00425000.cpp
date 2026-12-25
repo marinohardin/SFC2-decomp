@@ -6,13 +6,13 @@
 #include "Tiger/tvectormath.h"
 #include "unsorted/tObject_0040ce21.h"
 class tObject;
-
+class fn_005bbd03_elem;
 // fn_00425066_tree is in unsorted/fn_00425066_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_00425066_tree.h"
 
-
+#include <algorithm>
 #include <vector>
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0042500f
@@ -376,9 +376,8 @@ struct fn_00412f08_point
 
 extern void fn_00425f71(unsigned int* first, unsigned int* last, int v);
 extern unsigned int* fn_00425f08(fn_004255b5_vector* v, unsigned int* first, unsigned int* last);
-// HYPOTHESIS: std::unique over the unsigned ints of the vector; 0x005bbd03 is the helper that
-// takes the count of the kept elements and the address of a null pointer.
-extern void fn_005bbd03(int n, unsigned int** p);
+
+
 
 // HYPOTHESIS: the static at 0x008f5184 is built by 0x0040ce21 from a string; its class is unknown.
 struct fn_0040ce21_object
@@ -623,51 +622,44 @@ char fn_004255b5_class::fn_00425def(tEntity* e, tPoint3 a, tPoint3 b, float r, f
 // FUNCTION: STARFLEETOP 0x00425eb6
 fn_0042556b_table g_fn_0042556b_table;
 
-// HYPOTHESIS: the destructor at 0x00425ed6 releases the element array.
+// HYPOTHESIS: the destructor releases the element array.
 fn_0042556b_table::~fn_0042556b_table() throw()
 {
 	operator delete(fElements);
 }
 
-// MATCH-ONLY: the search for the first adjacent equal pair, written as the library's helper.
-inline unsigned int* fn_00425f08_adjacent_find(unsigned int* first, unsigned int* last)
+// The library's vector range erase for a pointer element, claimed where the linker kept it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00425ed6
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L )
 {
-	if (first == last)
-		return last;
-	unsigned int* next = first;
-	while (++next != last) {
-		if (*first == *next)
-			return first;
-		first = next;
-	}
-	return last;
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00425ed6_use( std::vector< tObject* >& v )
+{
+	tObject** (std::vector< tObject* >::*range_erase)( tObject**, tObject** ) = &std::vector< tObject* >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
 }
 
 // FUNCTION: STARFLEETOP 0x00425f08
 unsigned int* fn_00425f08(fn_004255b5_vector* v, unsigned int* first, unsigned int* last)
 {
-	unsigned int* a = first;
-	if (first != last) {
-		unsigned int* next = a;
-		while (++next != last) {
-			if (*a == *next)
-				goto found;
-			a = next;
-		}
-	}
-	a = last;
-found:
+	unsigned int* a = std::adjacent_find(first, last);
 	if (a != last) {
-		unsigned int* b = a + 1;
-		unsigned int* out = b;
-		for (; b != last; b++) {
-			if (*a != *b) {
+		unsigned int* prev = a;
+		unsigned int* out = ++a;
+		for (unsigned int* b = out; b != last; ++b) {
+			if (*prev != *b) {
 				*out = *b;
-				a = out++;
+				prev = out++;
 			}
 		}
-		unsigned int* p = 0;
-		fn_005bbd03(out - first, &p);
+		// MATCH-ONLY: the folded copy of the library's assign is claimed under this element type.
+		((std::vector<fn_005bbd03_elem*>*)v)->assign(out - first, 0);
 	}
 	return v->fFirst;
 }
