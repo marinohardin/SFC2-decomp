@@ -156,11 +156,11 @@ void tCallStack::BuildCallStack()
 	{
 		STACKFRAME frame;
 		memset( &frame, 0, sizeof( frame ) );
-		frame.AddrPC.Offset = context.Eip;
 		frame.AddrPC.Mode = AddrModeFlat;
+		frame.AddrPC.Offset = context.Eip;
 		frame.AddrStack.Offset = context.Esp;
-		frame.AddrStack.Mode = AddrModeFlat;
 		frame.AddrFrame.Offset = context.Ebp;
+		frame.AddrStack.Mode = AddrModeFlat;
 		frame.AddrFrame.Mode = AddrModeFlat;
 
 		for( int32u i = 0; i < kMaxStackTrace; i++ )
