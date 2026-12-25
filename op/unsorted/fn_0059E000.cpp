@@ -48,6 +48,8 @@ public:
 // HYPOTHESIS: the element of tMissionComplete's field_214: a character and the medal it is awarded.
 struct fn_0059ed42_elem
 {
+	fn_0059ed42_elem( const nDatabase::tID& id, int32 medal ) : m_00( id ), m_10( medal ) {}
+
 	nDatabase::tID m_00;
 	int32 m_10;
 };
@@ -151,4 +153,56 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059ed42()
 		nStoredProcedureArguments::tAwardMedal request( it->m_00, it->m_10 );
 		nSwitch::tSwitch::fn_00713b20()->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress().Get(), 0xd, &request );
 	}
+}
+
+// Awards the character each medal whose flag is set.
+// HYPOTHESIS: field_214 is a std::vector of the element above: 0x0059f0af is its push_back and
+// 0x0059f0c0 its insert of one element. The cast is needed while the header declares it otherwise.
+// FUNCTION: STARFLEETOP 0x0059edcc
+void nAsyncScoreProcedures::tMissionComplete::fn_0059edcc( const nDatabase::tID& id, int32u medals )
+{
+	if( medals & 0x20 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x20 ) );
+	if( medals & 0x40 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x40 ) );
+	if( medals & 0x80 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x80 ) );
+	if( medals & 0x100 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x100 ) );
+	if( medals & 0x200 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x200 ) );
+	if( medals & 0x400 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x400 ) );
+	if( medals & 0x800 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x800 ) );
+	if( medals & 0x1000 )
+		( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, 0x1000 ) );
+}
+
+// Awards the character the one medal that goes with the value.
+// FUNCTION: STARFLEETOP 0x0059efe8
+void nAsyncScoreProcedures::tMissionComplete::fn_0059efe8( const nDatabase::tID& id, int32 level )
+{
+	int32 medal;
+	switch( level )
+	{
+	case 1:
+		medal = 1;
+		break;
+	case 3:
+		medal = 2;
+		break;
+	case 4:
+		medal = 4;
+		break;
+	case 6:
+		medal = 8;
+		break;
+	case 7:
+		medal = 0x10;
+		break;
+	default:
+		return;
+	}
+	( (std::vector< fn_0059ed42_elem >&)field_214 ).push_back( fn_0059ed42_elem( id, medal ) );
 }

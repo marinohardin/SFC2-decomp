@@ -19,7 +19,7 @@
 #include "unsorted/tServCharacter.h"
 
 // HYPOTHESIS: the member tMissionComplete holds at +0x214, a std::vector by its default
-// constructor, which 0x0059c810 has inline; the element type is not known.
+// constructor, which 0x0059c810 has inline; its element is in unsorted/fn_0059E000.cpp.
 class c_0059f07c
 {
 public:
@@ -55,6 +55,10 @@ namespace nAsyncScoreProcedures { class tMissionComplete : public nSwitch::tAsyn
 		// HYPOTHESIS: the return types of the two it calls.
 		void fn_0059ecdd();
 		void fn_0059ed42();
+		// HYPOTHESIS: members by their use of this; the return types. The second parameters are a
+		// set of medal flags and a value that selects one medal.
+		void fn_0059edcc( const nDatabase::tID& id, int32u medals );
+		void fn_0059efe8( const nDatabase::tID& id, int32 level );
 		// HYPOTHESIS: the return type; 0x0059d5a8 passes the characters of field_460.
 		void fn_0059e8bf( std::vector< tServCharacter >& characters );
 		// HYPOTHESIS: the return type; 0x0059d857 sends the value as the battle request's field_2c.
