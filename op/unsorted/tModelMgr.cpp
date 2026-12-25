@@ -2,10 +2,10 @@
 #include <map>
 #include "Common/Crypto/CRC32.h"
 
-// MATCH-ONLY: the list's destructor is a specialization in fn_0042D5FF.cpp.
-template<> std::list<long>::~list();
-// MATCH-ONLY: the list's node allocation is one too.
-template<> std::list<long>::_Nodeptr std::list<long>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+// The list's destructor and node allocation.
+#include "unsorted/fn_0042d8e8_list.h"
+
+
 
 // The base is tCRC32 by RTTI; the constructor calls tCRC32's and stores the vtable 0x007983cc.
 class tModelMgr : public tCRC32

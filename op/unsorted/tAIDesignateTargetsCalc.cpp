@@ -15,17 +15,15 @@
 
 #include "unsorted/tAIDesignateTargetsCalc.h"
 // The class is in unsorted/tAIDesignateTargetsCalc.h; empty lines keep the line numbers.
+#include "unsorted/fn_00521dd9_list.h"
+#include "unsorted/fn_00522077_list.h"
 
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the node allocation the lists at +0x149c share (0x005220b1), called by the name it is
+// claimed under.
+template<> inline std::list<void*>::_Nodeptr std::list<void*>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	return (_Nodeptr)( (fn_00522077_list*)this )->fn_005220b1( (fn_00522077_node*)_Narg, (fn_00522077_node*)_Parg );
+}
 
 
 

@@ -3,6 +3,7 @@
 
 #include <list>
 
+#include "unsorted/fn_0042d8e8_list.h"
 #include "unsorted/fn_0050de56_element.h"
 
 struct fn_0050cc11_entry;
@@ -12,9 +13,6 @@ struct fn_0050cc11_name
 {
 	int	field_0[4];
 };
-
-// MATCH-ONLY: the node allocation is a specialization in fn_0042D5FF.cpp.
-template<> std::list<long>::_Nodeptr std::list<long>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
 
 // MATCH-ONLY: reaches the protected node allocation by the name its callers use.
 struct fn_0050cc11_name_access : public std::list<long>
