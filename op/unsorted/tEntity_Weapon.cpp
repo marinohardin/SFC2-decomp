@@ -1,3 +1,4 @@
+#define TPOINT3_OUT_OF_CLASS_CONSTRUCTOR	// MATCH-ONLY: this unit holds the constructor's claim
 #include "unsorted/tEntity_Weapon.h"
 
 // FUNCTION: STARFLEETOP 0x0041c1ef
