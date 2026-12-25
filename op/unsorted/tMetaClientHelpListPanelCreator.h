@@ -39,6 +39,10 @@ public:
     virtual void fn_slot4( void );
     // HYPOTHESIS: the argument's type, from the callback slot 4 passes.
     void fn_00605508( nSwitch::tAsyncProcedure** result );
+    // Slot 14 (0x006057df).
+    virtual void fn_slot14( long, long, long, long, long, long, long, long );
+    // HYPOTHESIS: the argument's type, from the word slot 14 passes on.
+    void fn_00605988( long param_1 );
     // Slot 19 (0x00605794).
     virtual void fn_slot19( void );
 

@@ -1,6 +1,10 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tHelpTopic.cpp
-// Functions: 0x00604e68 to 0x00604e68, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tHelpTopic.h"
+
+// FUNCTION: STARFLEETOP 0x00604e68
+tHelpTopic::tHelpTopic( const std::string& param_1, const std::string& param_2 ) :
+	field_04( param_1 ),
+	field_14( param_2 )
+{
+}

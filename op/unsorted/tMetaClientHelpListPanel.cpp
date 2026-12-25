@@ -106,3 +106,15 @@ void tMetaClientHelpListPanel::fn_slot19()
     tOptex::tGuard guard( &field_b8 );
     field_13c->vfunction51();
 }
+
+// HYPOTHESIS: the words are a window message, its sender and its arguments.
+// FUNCTION: STARFLEETOP 0x006057df
+void tMetaClientHelpListPanel::fn_slot14( long message, long sender, long param_3, long, long, long, long, long )
+{
+    tOptex::tGuard guard( &field_b8 );
+
+    if( message == WM_LBUTTONUP && sender == reinterpret_cast<long>( field_13c ) )
+    {
+        fn_00605988( param_3 );
+    }
+}
