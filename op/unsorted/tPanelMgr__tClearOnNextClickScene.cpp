@@ -403,12 +403,12 @@ void fn_0060b19d_open::fn_0060b19d_use( const value_type& value )
 }
 #pragma inline_depth()
 
-// HYPOTHESIS: only the copy constructor (0x0060b30e) is declared.
-class tPanelMgr::tClearOnNextClickScene
-{
-public:
-	tClearOnNextClickScene( const tClearOnNextClickScene& other );
-};
+// The class is in unsorted/tPanelMgr__tClearOnNextClickScene.h; empty lines keep the line numbers.
+#include "unsorted/tPanelMgr__tClearOnNextClickScene.h"
+
+
+
+
 
 // HYPOTHESIS: the library's _Construct for that class.
 // FUNCTION: STARFLEETOP 0x0060b2e1

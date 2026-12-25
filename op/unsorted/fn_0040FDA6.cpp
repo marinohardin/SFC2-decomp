@@ -1,22 +1,22 @@
-class tControlMgr
-{
-public:
-	class tEntityControlCreator;
-};
+// The class is in unsorted/tControlMgr__tEntityControlCreator.h; empty lines keep the line numbers.
+#include "unsorted/tControlMgr__tEntityControlCreator.h"
 
-// HYPOTHESIS: slot names, parameter types and the link member; slot 0 is the destructor.
-class tControlMgr::tEntityControlCreator
-{
-public:
-	virtual ~tEntityControlCreator();
-	virtual void *vfunction1(void *a);
-	virtual char *vfunction2();
 
-	tEntityControlCreator *m04;
-};
 
-// HYPOTHESIS: the head of the list of creators.
-extern tControlMgr::tEntityControlCreator *g_008e07d0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int fn_0040f9ea(char *a, char *b);
 

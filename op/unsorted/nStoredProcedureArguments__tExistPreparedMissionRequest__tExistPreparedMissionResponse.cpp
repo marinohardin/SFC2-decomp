@@ -12,30 +12,28 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tExistPreparedMissionRequest.h"
 
-// HYPOTHESIS: the base is what 0x005507c5 streams first; the byte at +0x10 is taken as a bool.
-namespace nStoredProcedureArguments { class tExistPreparedMissionRequest::tExistPreparedMissionResponse : public tDateAndTime
-{
-public:
-	void fn_005507c5( nDataStore::tOutput& output ) const;
-	void fn_005507f0( nDataStore::tInput& input );
+// The class is in unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h; empty lines keep the line numbers.
+#include "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h"
 
-protected:
-	bool field_10;
-}; }
 
+
+
+
+
+// MATCH-ONLY: the cast names the base's StreamOut, whose body the linker shares with
+// tDateAndTime's, by the name the symbol table has for it.
 // FUNCTION: STARFLEETOP 0x005507c5
 void nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse::fn_005507c5( nDataStore::tOutput& output ) const
 {
-	tDateAndTime::StreamOut( output );
+	((const tDateAndTime*)this)->tDateAndTime::StreamOut( output );
 	output << field_10;
 }
 
-// HYPOTHESIS: the call to nSwitch::tResponse::StreamIn suggests tResponse is the real base; the
-// declaration above keeps tDateAndTime, whose StreamOut the linker shares with tResponse's.
-// MATCH-ONLY: the cast names that call.
+
+
 // FUNCTION: STARFLEETOP 0x005507f0
 void nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse::fn_005507f0( nDataStore::tInput& input )
 {
-	((nSwitch::tResponse*)this)->tResponse::StreamIn( input );
+	this->tResponse::StreamIn( input );
 	field_10 = input.Get() != 0;
 }
