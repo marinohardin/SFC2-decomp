@@ -156,6 +156,33 @@ void fn_0046b6ac_Object::fn_0046b800( int value )
 	m10 = true;
 }
 
+// HYPOTHESIS: the parameter is the address of a point, declared int as 0x0046b6df passes it on.
+// FUNCTION: STARFLEETOP 0x0046b830
+void fn_0046b6ac_Object::fn_0046b830( int param1 )
+{
+	const tPoint* point = (const tPoint*)param1;
+	m2c = point->x;
+	m30 = point->y;
+	fn_0046b96f();
+
+	m3c.left = m2c - m08 / 4;
+	m3c.right = m2c + m08 / 4;
+	m3c.top = m30 - m0a / 4;
+	m3c.bottom = m30 + m0a / 4;
+
+	int size = ( m12.mWidth() < m12.mHeight() ? m12.mWidth() : m12.mHeight() ) - 10;
+	m34.left = ( m12.mWidth() - size ) / 2 + m12.left;
+	m34.top = ( m12.mHeight() - size ) / 2 + m12.top;
+	m34.right = m34.left + size;
+	m34.bottom = m34.top + size;
+
+	m50 = m3c.left - m12.left;
+	m50 = m50 > m3c.top - m12.top ? m50 : m3c.top - m12.top;
+	m50 = m50 > m12.right - m3c.right ? m50 : m12.right - m3c.right;
+	m50 = m50 > m12.bottom - m3c.bottom ? m50 : m12.bottom - m3c.bottom;
+	fn_0046b776();
+}
+
 #include "Source/Scripting/ScriptMapData.h"
 
 // HYPOTHESIS: a member of the class above, from its use of m00, m08 and m0a; m00 is then the
