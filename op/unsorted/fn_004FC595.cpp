@@ -1,6 +1,8 @@
+#include <math.h>
 #include <stdlib.h>
 
-#include "Tiger/tvectormath.h"
+#include "unsorted/tFx_IonStorm.h"
+#include "unsorted/fn_008cc620_object.h"
 
 float fn_004fc632();
 
@@ -28,17 +30,6 @@ float fn_004fc632()
 {
 	return rand() * (1.0f / RAND_MAX);
 }
-
-// HYPOTHESIS: the object fn_004fc595 sets up; neither its name nor its members' names are known.
-struct fn_004fc649_Object
-{
-	tPoint3 pos;
-	tPoint3 vel;
-	float lastTime;
-	float nextTime;
-
-	void fn_004fc649();
-};
 
 // FUNCTION: STARFLEETOP 0x004fc649
 void fn_004fc649_Object::fn_004fc649()
@@ -70,4 +61,19 @@ void fn_004fc649_Object::fn_004fc649()
 	lastTime = g_0092f61c;
 	if (lastTime > nextTime)
 		nextTime = fn_004fc632() * 10.0f + lastTime;
+}
+
+extern long g_00857d80;	// the texture's handle, negative until it is loaded
+extern int g_00946224;	// the number of storms made so far
+
+// FUNCTION: STARFLEETOP 0x004fc73c
+tFx_IonStorm::tFx_IonStorm()
+{
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = 0.0f;
+	static int radius = (int)sqrt(50.0 * 50.0 + 50.0 * 50.0);
+	m_94 = radius;
+	field_30 = g_00946224++;
+	if (g_00857d80 < 0)
+		g_00857d80 = g_008cc620->vfunction2("assets/textures/ion_storm.bmp", 1, 0, 0);
 }

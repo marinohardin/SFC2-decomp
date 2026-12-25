@@ -31,13 +31,20 @@ extern char g_00967479;
 extern long g_009672d0;
 extern long g_009672d4;
 
-// HYPOTHESIS: 64 cells of five floats from 0x00966dcc, each cell holding a, b, c, d and a
-// result that sits in the first float of the next cell.
-extern float g_00966dcc[325];
-extern float g_007959c8;
-extern float g_007a0adc;
-extern float g_007a09c0;
+// HYPOTHESIS: 64 cells of five floats: two points (the first a little wider) and a brightness.
+struct fn_00503354_Cell
+{
+	float field_00;
+	float field_04;
+	float field_08;
+	float field_0c;
+	float field_10;
+};
+extern fn_00503354_Cell g_00966dd0[8][8];
 
+// HYPOTHESIS: u and v are doubles. The one remaining difference: the original reads the constants
+// 5.0 and 1.0 as floats, this build as doubles; with u and v as floats the constants match, but
+// the compiler no longer keeps both values on the floating-point stack.
 // FUNCTION: STARFLEETOP 0x00503354
 void fn_00503354()
 {
@@ -47,19 +54,22 @@ void fn_00503354()
 		g_009672d4 = g_008cc620->vfunction2( "assets/textures/ppd-wave-hit.bmp", 1, 0, 0 );
 		for( int i = 0; i < 8; i++ )
 		{
-			float y = ( (float)( i - 4 ) + g_007959c8 ) * g_007a0adc;
+			float y = ( i - 4 + 0.5f ) * 0.125f;
 			for( int j = 0; j < 8; j++ )
 			{
-				float *p = &g_00966dcc[( i * 8 + j ) * 5];
-				float x = ( (float)( j - 4 ) + g_007959c8 ) * g_007a0adc;
-				p[1] = x * g_007a09c0;
-				p[2] = y;
-				p[3] = x;
-				p[4] = y;
+				float x = ( j - 4 + 0.5f ) * 0.125f;
+				g_00966dd0[i][j].field_00 = x * 1.125f;
+				g_00966dd0[i][j].field_04 = y;
+				g_00966dd0[i][j].field_08 = x;
+				g_00966dd0[i][j].field_0c = y;
 				if( j == 0 || i == 0 || j == 7 || i == 7 )
-					p[5] = 0;
+					g_00966dd0[i][j].field_10 = 0.0f;
 				else
-					p[5] = sqrt( 1.0 - ( p[3] * p[3] + y * y ) * 5.0 );
+				{
+					double u = g_00966dd0[i][j].field_08;
+					double v = g_00966dd0[i][j].field_0c;
+					g_00966dd0[i][j].field_10 = sqrt( 1.0f - ( u * u + v * v ) * 5.0f );
+				}
 			}
 		}
 	}
