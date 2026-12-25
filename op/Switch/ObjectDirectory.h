@@ -60,8 +60,8 @@ namespace nSwitch
 		// the same argument in the table at +0xe4, whose nodes have room for a tUniqueName.
 		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
 							const tAddress* arg4 );
-		// Slot 16 (0x00728a90).
-		virtual void	fn_slot16( int32u arg1, int32u arg2 );
+		// Slot 16 (0x00728a90): slot 15 for a handler that already has an address.
+		virtual void	fn_slot16( const tUniqueName& name, tDataHandler *handler );
 		// Slot 17 (0x00729480).
 		virtual void	fn_slot17( int32u arg );
 		// Slot 18 (0x00729260).

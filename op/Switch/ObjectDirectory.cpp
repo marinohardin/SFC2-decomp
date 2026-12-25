@@ -326,6 +326,14 @@ tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot15( const tUniqueName& nam
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x00728a90
+void tObjectDirectory::fn_slot16( const tUniqueName& name, tDataHandler *handler )
+{
+	fn_slot30( (int32u)handler->fn_slot9().Get() );
+	tSmartPtr<tAddress> result = fn_slot15( name, (int32u)handler, false, handler->fn_slot9().Get() );
+	fn_00718510( fn_00716040( nLog::info, (int32u*)&name ) << " is made public under ", result.Get() ) << nLog::report;
+}
+
 // FUNCTION: STARFLEETOP 0x007296a0
 void tObjectDirectory::fn_slot20( void )
 {
