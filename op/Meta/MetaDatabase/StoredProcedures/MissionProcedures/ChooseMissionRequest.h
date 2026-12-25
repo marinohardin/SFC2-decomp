@@ -71,7 +71,7 @@ namespace nStoredProcedureArguments
 		// 0x0054ff2c (ret 0x14): the reply address and one dword go to tRequestWithResponse's
 		// constructor (0x00716370); the selections are copied (0x00550092), then +0x28, +0x2c.
 		tChooseMissionRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, const std::vector<tMissionSelection>& selections, int32u value, bool flag );
-		virtual ~tChooseMissionRequest();
+		// No destructor is declared: 0x0054fef7 stores no vtable, as VC6's implicit one.
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
