@@ -8,6 +8,7 @@
 #include "unsorted/tOfficerSystem.h"
 #include "unsorted/tVisGroup.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
 #include "unsorted/tDamageControlSystem.h"
 #include "unsorted/tRepairBtn.h"
@@ -16,6 +17,7 @@
 class fn_004d3ef7_object;
 
 void fn_004d3306( long arg1 );
+void fn_004d3416( long arg1 );
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 // HYPOTHESIS: the names of the six buttons of the repair queue.
 extern const char *g_apsz0084c5c8[6];
@@ -34,6 +36,7 @@ public:
 	tEngineeringPanel();
 	virtual ~tEngineeringPanel();
 	virtual void vfunction2();
+	virtual void vfunction3( int *param_1 );
 	virtual void vfunction4();
 	virtual void vfunction5();
 
@@ -87,6 +90,36 @@ void tEngineeringPanel::vfunction2()
 		fn_004d3331( m_sz10 );
 		fn_004d3331( m_sz50 );
 		fn_004d3331( "A3_RepairQueue" );
+	}
+}
+
+// Handles a click on one of the panel's controls; the argument points at the control's id.
+// FUNCTION: STARFLEETOP 0x0048b7c5
+void tEngineeringPanel::vfunction3( int *param_1 )
+{
+	switch (*param_1)
+	{
+	case 0x10039:
+		{
+			tObject_0042496f *ship = (tObject_0042496f *) g_008e1060.mGetPlayersControledEntity();
+			if (ship)
+			{
+				tDamageControlSystem *control = ship->field_0xad4->vfunction71();
+				tEngineeringOfficerSystem *officer = (tEngineeringOfficerSystem *) ship->field_0xad4->vfunction77();
+				if (control && officer && officer->fn_004182a8())
+				{
+					control->fn_00438f62();
+					((tEntityShip *) ship)->fn_00419e4a( 0x20 );
+				}
+			}
+		}
+		// Falls through: the base sees every control but 0x10038.
+	default:
+		tArea3Panel::vfunction3( param_1 );
+		break;
+	case 0x10038:
+		fn_004d3416( 0x10038 );
+		break;
 	}
 }
 

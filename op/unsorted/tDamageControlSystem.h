@@ -28,6 +28,9 @@ public:
 	// HYPOTHESIS: a member of this class (it lies between its slots 38 and 73, and 0x0048b92a calls
 	// it on what slot 70 of the ship's systems returns); a yes/no question.
 	bool fn_00438f74();
+	// HYPOTHESIS: likewise a member; 0x0048b7c5 calls it on what the same slot returns, once the
+	// engineering officer has taken a repair off its count.
+	void fn_00438f62();
 
 	// HYPOTHESIS: the types; the constructor clears two bytes and stores a float zero at +0x84.
 	bool field_80;
