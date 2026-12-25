@@ -5,6 +5,7 @@
 
 #include "unsorted/tControl.h"
 #include "unsorted/tGenericBitmap.h"
+#include "unsorted/tSlider.h"
 
 // HYPOTHESIS: tSliderThumb is a tControl, and 0x00687a70, which the symbol table lists as
 // tControl::~tControl (a name it gives two addresses), is its own destructor.
@@ -13,6 +14,8 @@ class tSliderThumb : public tControl
 public:
 	virtual ~tSliderThumb();
 	tSliderThumb *fn_00687a50( unsigned char flags );
+	tRect fn_00687af0();
+	void fn_00687b60( int which );
 };
 
 // The implicit destructor.
@@ -34,4 +37,37 @@ tSliderThumb *tSliderThumb::fn_00687a50( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// HYPOTHESIS: the rectangle is the one of the object before the thumb (+0x4), cut to nothing
+// when the slider at +0xc has no range.
+// FUNCTION: STARFLEETOP 0x00687af0
+tRect tSliderThumb::fn_00687af0()
+{
+	tRect rect( field_04->field_34 );
+	tSlider *slider = dynamic_cast<tSlider *>( (tObjBase *)field_0C );
+	if ( slider && slider->field_11C <= slider->field_118 )
+	{
+		rect.bottom = rect.top;
+		rect.right = rect.left;
+	}
+	return rect;
+}
+
+// HYPOTHESIS: the parent is the slider; 0, 1 and 2 pick its slots 52 to 54.
+// FUNCTION: STARFLEETOP 0x00687b60
+void tSliderThumb::fn_00687b60( int which )
+{
+	switch ( which )
+	{
+	case 0:
+		((tSlider *)field_0C)->vfunction52();
+		break;
+	case 1:
+		((tSlider *)field_0C)->vfunction53();
+		break;
+	case 2:
+		((tSlider *)field_0C)->vfunction54();
+		break;
+	}
 }
