@@ -135,3 +135,27 @@ void nAsyncMapProcedures::tProcessBattle::OnGetPoliticalTensionMatrixUpdated( co
 	}
 	field_1c->fn_00714020( field_1d8.Get(), 0xc, &request );
 }
+
+// The callback for message 27, the answer to the hex's update: on success gives the hex to the map
+// controller; then answers the request to process the battle.
+// MATCH-ONLY: the cast reaches the response's result (0x006fd600) by the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b0ff0
+void nAsyncMapProcedures::tProcessBattle::OnGetHexUpdated( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tMetaMapHexUpdateRequest::tMetaMapHexUpdateResponse updateResponse;
+	nDataStore::tInput input( buffer );
+	input >> updateResponse;
+
+	if( (int32)( (nException::tBaseException&)updateResponse ).tBaseException::GetFile() == nSwitch::tResponse::kSuccess )
+	{
+		( (tMapCtlrS*)field_1c0 )->fn_005b9549( field_90 );
+		( (tMapCtlrS*)field_1c0 )->fn_005b9f79();
+		fn_005b2066();
+	}
+	else
+		nLog::error << "tProcessBattle::OnGetHexUpdated could not update the hex!" << nLog::report;
+
+	nStoredProcedureArguments::tProcessBattleRequest::tProcessBattleRequestResponse response;
+	response.fn_00716310( nSwitch::tResponse::kSuccess );
+	field_1c->fn_00714020( field_44.vfunction8().Get(), field_44.vfunction9(), &response );
+}

@@ -36,6 +36,10 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		// arguments, and use no result.
 		void fn_005b1662();
 		void fn_005b1da0();
+		// HYPOTHESIS: taken to be this class's too: 0x005b0ff0 calls the first with no arguments,
+		// 0x005b113c the second with 2 or 8; neither uses a result.
+		void fn_005b2066();
+		void fn_005b25de( int param_1 );
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;

@@ -123,6 +123,9 @@ public:
 	tPoliticalTensionMatrix fn_005b9ec0();
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
+	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b0ff0) calls it on the
+	// controller after 0x005b9549, with no arguments.
+	void fn_005b9f79();
 	int fn_005baa25( const std::string& param_1 );
 	// HYPOTHESIS: taken to be this class's: same optex, and it indexes the vectors at +0x650.
 	tHexPoint fn_005bb183( int param_1 );
