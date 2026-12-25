@@ -36,7 +36,9 @@ public:
 
 	// HYPOTHESIS: slots 69 to 71 are new in this class (tEntity_Weapon has 69); 0x0041dc7c calls
 	// slot 71 (offset 0x11c).
-	virtual void vfunction70();
+	// HYPOTHESIS: slot 69 takes seven stack arguments (0x0041dccf, ret 0x1c) and passes the first
+	// six to tEntity_Weapon's vfunction67; the last is not read, so its type is not known.
+	virtual char vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, int a7);
 	virtual void vfunction71();
 	virtual void vfunction72();
 

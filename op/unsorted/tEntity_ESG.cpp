@@ -76,6 +76,18 @@ void tEntity_ESG::vfunction5()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0041dccf
+char tEntity_ESG::vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, int a7)
+{
+	char result = tEntity_Weapon::vfunction67(a1, a2, a3, 0x1e, a4, a5, a6, 0.0f);
+	tObject_00423831_entity *entity = g_008e1060.fn_0042496f(field_0x1c4);
+	if (field_0x1f0)
+		((tFx_Base *)field_0x1f0)->vfunction15(tPoint3(0.25f, 0.25f, 0.25f));
+	field_0x25c = 1.0f - fn_004dda7b() / (fn_004dda7b() + fn_004dda6f((unsigned char)((vfunction33_result *)entity)->fn_0041021f()));
+	g_0084b47c->vfunction7(0x1e, field_0x1c4);
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x0041dd82
 void tEntity_ESG::vfunction11(tSFCStream &s, int32u mode)
 {
