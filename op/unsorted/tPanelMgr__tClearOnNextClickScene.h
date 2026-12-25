@@ -10,7 +10,7 @@
 class tPanelMgr::tClearOnNextClick
 {
 public:
-	virtual bool vfunction1() = 0;
+	virtual int vfunction1() = 0;
 };
 
 // Vftable 0x007b6310, one slot; no destructor is in it. Both constructors store the base's table,
@@ -22,7 +22,7 @@ public:
 	tClearOnNextClickScene( const std::string& name );	// 0x0060a7ce
 	tClearOnNextClickScene( const tClearOnNextClickScene& other );	// 0x0060b30e
 	// 0x0060a80b: 0x004d3306 on the string's characters.
-	virtual bool vfunction1();
+	virtual int vfunction1();
 	const std::string& fn_0060a827() const;	// HYPOTHESIS: returns this + 0x4
 
 protected:

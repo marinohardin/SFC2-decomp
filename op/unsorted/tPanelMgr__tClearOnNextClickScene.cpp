@@ -11,6 +11,24 @@ inline fn_004bcd69_class::fn_004bcd69_class()
 {
 }
 
+#include "unsorted/tPanelMgr__tClearOnNextClickScene.h"
+
+void fn_004d3306( long arg1 );
+
+// FUNCTION: STARFLEETOP 0x0060a7ce
+tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene( const std::string& name )
+	: field_04( name )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0060a80b
+int tPanelMgr::tClearOnNextClickScene::vfunction1()
+{
+	// MATCH-ONLY: the original uses the byte 0x004d3306 leaves in al, so it returns a value there;
+	// its claimed definition returns void, and the cast keeps that symbol.
+	return ( (bool (*)( long ))fn_004d3306 )( (long)fn_0060a827().c_str() );
+}
+
 // FUNCTION: STARFLEETOP 0x0060a82b
 tValue<tListData>::tValue()
 	: m18()
@@ -415,6 +433,12 @@ void fn_0060b19d_open::fn_0060b19d_use( const value_type& value )
 void fn_0060b2e1( tPanelMgr::tClearOnNextClickScene* _P, const tPanelMgr::tClearOnNextClickScene& _V )
 {
 	new ((void*)_P) tPanelMgr::tClearOnNextClickScene( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0060b30e
+tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene( const tClearOnNextClickScene& other )
+	: field_04( other.field_04 )
+{
 }
 
 // MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6
