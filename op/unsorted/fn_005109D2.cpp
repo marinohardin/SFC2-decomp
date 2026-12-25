@@ -16,6 +16,7 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
     return false;
 }
 
+#define TINDIVIDUALSHIPSYSTEM_SLOT9_TAKES_VOICE	// MATCH-ONLY: 0x00510b55 calls the slot with arguments
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tApplication.h"
 
