@@ -28,6 +28,39 @@ public:
 	unsigned int	f_08;
 };
 
+// The specialization defined further down, declared before its first use.
+template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M );
+
+// FUNCTION: STARFLEETOP 0x0055d00d
+template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type _P, size_type _M )
+{
+	if( _X.size() < _P )
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if( _M < _N )
+		_N = _M;
+	if( this == &_X )
+		erase( (size_type)( _P + _N ) ), erase( 0, _P );
+	else if( 0 < _N && _N == _X.size() && _Refcnt( _X.c_str() ) < _FROZEN - 1
+		&& allocator == _X.allocator )
+	{
+		_Tidy( true );
+		_Ptr = (wchar_t*)_X.c_str();
+		_Len = _X.size();
+		_Res = _X.capacity();
+		++_Refcnt( _Ptr );
+	}
+	else if( _Grow( _N, true ) )
+	{
+		std::char_traits<wchar_t>::copy( _Ptr, &_X.c_str()[_P], _N );
+		_Eos( _N );
+	}
+	return (*this);
+}
+
+// MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
+std::wstring& (std::wstring::*g_fn_0055d00d)( const std::wstring&, std::wstring::size_type, std::wstring::size_type ) = &std::wstring::assign;
+
 // FUNCTION: STARFLEETOP 0x0055d0ee
 template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M )
 {

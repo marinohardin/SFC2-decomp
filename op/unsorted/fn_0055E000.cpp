@@ -6,8 +6,12 @@
 #include <new>
 
 #define DATASTORE_OUT_OF_LINE_STRING_WRITE	// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
+#define DATASTORE_OUT_OF_LINE_GET	// MATCH-ONLY: the original calls the out-of-line tInput::Get (0x0042a309)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
+#include "unsorted/fn_0055e1fd_elem.h"
 
 // HYPOTHESIS: the _Erase of the tree whose range erase is 0x0055dca2; the node's value, at +0xc,
 // is destroyed by 0x005f762d.
@@ -91,6 +95,26 @@ nDataStore::tOutput& fn_0055e09c( nDataStore::tOutput& output, const std::string
 	}
 
 	return output;
+}
+
+// FUNCTION: STARFLEETOP 0x0055e108
+nDataStore::tInput& fn_0055e108( nDataStore::tInput& input, std::string* value )
+{
+	fn_0055e1fd_elem* map = (fn_0055e1fd_elem*)value;	// HYPOTHESIS: the parameter is the map, as in 0x0055e09c.
+	map->fn_0055e268();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		std::string first;
+		bool second;
+		input >> first >> second;
+		*map->fn_0055e1fd( (int)&first ) = second;
+	}
+
+	return input;
 }
 
 // FUNCTION: STARFLEETOP 0x0055e1a0

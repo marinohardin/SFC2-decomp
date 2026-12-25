@@ -8,7 +8,12 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tNewsStory.h"
+
+// The specializations defined further down, declared before their first use.
+template<> void std::list< tNewsStory >::clear();
+template<> std::list< tNewsStory >::iterator std::list< tNewsStory >::insert( iterator _P, const tNewsStory& _X );
 
 // FUNCTION: STARFLEETOP 0x0055ca3e
 nDataStore::tOutput& fn_0055ca3e( nDataStore::tOutput& output, const std::list< tNewsStory >& value )
@@ -24,6 +29,24 @@ nDataStore::tOutput& fn_0055ca3e( nDataStore::tOutput& output, const std::list< 
 	}
 
 	return output;
+}
+
+// FUNCTION: STARFLEETOP 0x0055ca94
+nDataStore::tInput& fn_0055ca94( nDataStore::tInput& input, std::list< tNewsStory >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		tNewsStory story;
+		input >> *static_cast< nDataStore::tStreamable* >( &story );
+		value.push_back( story );
+	}
+
+	return input;
 }
 
 // MATCH-ONLY: the library's members of the news story list, written out as specializations with
@@ -68,10 +91,4 @@ template<> void _Construct( tNewsStory* _P, const tNewsStory& _V )
 	new ( (void*)_P ) tNewsStory( _V );
 }
 
-// MATCH-ONLY: emits the specialized members, which the unit's stream operators use once written.
 }
-
-// MATCH-ONLY: pointers to the two public members, so that they are emitted until the unit's
-// stream operators, which use them, are written.
-void (std::list<tNewsStory>::*g_fn_0055cb3e)() = &std::list<tNewsStory>::clear;
-std::list<tNewsStory>::iterator (std::list<tNewsStory>::*g_fn_0055cb65)( std::list<tNewsStory>::iterator, const tNewsStory& ) = &std::list<tNewsStory>::insert;

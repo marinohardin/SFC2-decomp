@@ -13,6 +13,9 @@
 #include "unsorted/fn_005d91cc_object.h"
 #include "unsorted/tObject_005d6a66.h"
 
+// Defined in unsorted/fn_0055D000.cpp (0x0055d00d); declared before its first use.
+template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type _P, size_type _M );
+
 class fn_0045e63a_record;
 class fn_0046de28_object;
 class fn_005d5870_session;
