@@ -1,19 +1,19 @@
 #include "unsorted/tCampaignInfo.h"
 
-// HYPOTHESIS: the library's vector<std::string> copy constructor, written on a class of the
-// vector's layout (allocator byte, first, last, end).
-class fn_0046180d_Vector
-{
-public:
-    fn_0046180d_Vector(const fn_0046180d_Vector& _X);
-    char _A;
-    std::string* _First;
-    std::string* _Last;
-    std::string* _End;
-    // MATCH-ONLY: the library writes this as a conditional expression, which folds into the
-    // allocation's clamp; the original keeps the two zero paths apart.
-    unsigned int size() const { if (_First == 0) return 0; return _Last - _First; }
-};
+#include "unsorted/fn_0046180d_Vector.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
 template<> inline std::vector<std::string>::vector(const std::vector<std::string>& _X)
