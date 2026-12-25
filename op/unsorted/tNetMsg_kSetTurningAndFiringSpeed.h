@@ -7,13 +7,13 @@
 #include "Source/network/NetMsgClass.h"
 
 // mGetMap (0x00459a06) returns the map at 0x00843050, whose entries are (size, offset):
-// 4@4, 4@8. What each field means is not known; the types follow the sizes.
+// 4@4, 4@8. Both are floats: 0x004bb3b3 stores them from the FPU and adds 0.1 to them.
 struct tNetMsg_kSetTurningAndFiringSpeed: public tNetMsg
 {
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
 
-	int field_0x4;
-	int field_0x8;
+	float field_0x4;
+	float field_0x8;
 };
 
 // The map ends at 0xc; the next 4-byte boundary is the object's size.

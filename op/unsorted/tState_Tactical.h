@@ -226,6 +226,9 @@ public:
 	void fn_004baf7a(int direction);
 	// HYPOTHESIS: the shared empty body (one ret); 0x004baf7a calls it with this in ecx.
 	void fn_005d80e0();
+	// HYPOTHESIS: a member, as it keeps ecx for its call of 0x005d80e0. The signs of the two
+	// arguments step the turning and the firing speed by a tenth.
+	void fn_004bb3b3(int turning, int firing);
 	// HYPOTHESIS: the class, from its use of the float at +0x494 of this.
 	void fn_004bb497();
 	// HYPOTHESIS: selects the player's next (aDirection above zero) or previous target of a kind:
