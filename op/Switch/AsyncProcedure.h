@@ -3,7 +3,15 @@
 
 #include "Common/BaseTypes.h"
 #include "Common/Callback.h"
+#include "Common/SmartPtr.h"
 #include "unsorted/tAddressMgr.h"
+
+// MATCH-ONLY: a unit that builds the members of tAsyncProcedure defines ASYNC_PROCEDURE_MEMBERS
+// first; the others see padding of the same size, so that they do not pull in <windows.h> with tOptex.
+#ifdef ASYNC_PROCEDURE_MEMBERS
+#include <vector>
+#include "Common/Thread/Optex.h"
+#endif
 
 namespace nDataStore
 {
@@ -16,8 +24,9 @@ namespace nSwitch
 	class tSwitch;
 
 	// Name from the exe's RTTI (.?AVtAsyncProcedure@nSwitch@@). Layout to 0x44 from the
-	// derived procedures, which store their first member there.
-	class tAsyncProcedure
+	// derived procedures, which store their first member there; the base from the constructor
+	// (0x007186f0), which calls tRefCount's on the object itself.
+	class tAsyncProcedure : public tRefCount
 	{
 	public:
 		// Name from RTTI; declared here so that its own header can define it.
@@ -44,15 +53,28 @@ namespace nSwitch
 		tAddress* fn_00719490();
 
 	protected:
-		int8u field_04[0x18];
+#ifdef ASYNC_PROCEDURE_MEMBERS
+		tOptex field_08;
+#else
+		int8u field_08[0x14];
+#endif
 		// HYPOTHESIS: the switch the procedure sends through (the map initialize procedure
 		// calls fn_00714020 on it).
 		tSwitch* field_1c;
+		// HYPOTHESIS: the types of the members from +0x20 on follow the constructor, which sets
+		// them all to zero but +0x34; the vector's element type is not recovered.
+#ifdef ASYNC_PROCEDURE_MEMBERS
+		int32 field_20;
+		std::vector< int32u > field_24;
+		bool field_34;
+		int32 field_38;
+#else
 		int8u field_20[0x1c];
+#endif
 		// HYPOTHESIS: the procedure's own address, handed to the requests it sends (the news
 		// flash passes it by value to tGetNewsRequest).
 		tSmartPtr<tObject_005d3679> field_3c;
-		int8u field_40[0x4];
+		int16 field_40;
 	};
 
 };

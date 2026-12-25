@@ -4,8 +4,12 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
+#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u writes
+#define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: the inlined reads throw with the original's file and line
 
 #include "Common/MemberCallback.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/nSwitch__tAddress.h"
 
@@ -55,6 +59,84 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: StreamIn below expands the SDK's inline tOptex::Enter, while fn_00717bf0 and StreamOut
+// call its out-of-line copy (0x00429717). With the body on tOptex itself the unit would emit a
+// second copy of it, so it stands on a class that adds nothing to tOptex, with its own guard.
+class fn_007181a0_optex : public tOptex
+{
+public:
+	void Enter();
+};
+
+inline void fn_007181a0_optex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			::WaitForSingleObject( fEvent, INFINITE );
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+class fn_007181a0_guard
+{
+public:
+	fn_007181a0_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		Enter();
+	}
+
+	~fn_007181a0_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+	void Enter()
+	{
+		fNeedToLeave = true;
+		static_cast< fn_007181a0_optex* >( fOptex )->Enter();
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
 template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}
@@ -101,7 +183,7 @@ int32 tAddress::fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool para
 	{
 #line 240
 		validate( notifyID < fNotifyCallbacks.size() );
-#line 105 "SwitchAddress.cpp"
+#line 187 "SwitchAddress.cpp"
 		fNotifyCallbacks[notifyID] = callback;
 	}
 
@@ -111,6 +193,32 @@ int32 tAddress::fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool para
 	}
 
 	return notifyID;
+}
+
+// FUNCTION: STARFLEETOP 0x007181a0
+void tAddress::StreamIn( nDataStore::tInput& input )
+{
+	fn_007181a0_guard guard( &field_14 );
+
+	if( fTempAddress )
+	{
+		fn_00717580( 0 );
+	}
+
+	input >> field_28 >> field_2c;
+}
+
+// FUNCTION: STARFLEETOP 0x007183c0
+void tAddress::StreamOut( nDataStore::tOutput& output ) const
+{
+	tOptex::tGuard guard( &field_14 );
+
+#line 330
+	validate( fTempAddress == false );
+#line 219 "SwitchAddress.cpp"
+
+	output << field_28;
+	output << field_2c;
 }
 
 }
