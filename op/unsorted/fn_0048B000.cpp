@@ -6,6 +6,9 @@
 #include <stdio.h>
 
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_005253d7_owner.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/fn_00c7c120_Object.h"
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tObject_004274f4.h"
@@ -56,5 +59,74 @@ void fn_0048bb67_object::fn_0048bb67( int selected, long value )
 	{
 		field_0x0[i] = value;
 		field_0xa8[i] = i == selected;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0048bbac
+tObject_0048ba83::~tObject_0048ba83()
+{
+	for ( int i = 0; i < 6; i++ )
+	{
+		char name[64];
+		sprintf( name, "FCtrl_Form%d", i + 1 );
+		fn_004d35bf( name, false );
+		sprintf( name, "FCtrl_High%d", i + 1 );
+		fn_004d35bf( name, false );
+	}
+}
+
+// HYPOTHESIS: the periodic update: the first control that differs from the fleet's formation is
+// the one the player used; a click on the selected formation takes its next variant, 0 to 3.
+// FUNCTION: STARFLEETOP 0x0048bc40
+void tObject_0048ba83::fn_0048bc40()
+{
+	const double &now = g_00c7c120.fn_inline_28();
+	if ( now - field_0x150 < 201234.0 )
+		return;
+
+	fn_0090be9c_type *rate = g_0090be9c;
+	field_0x150 = (double)rate->vfunction7() / (double)rate->field_20 * 109991.0 + now;
+
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( ((tObject_00525081 *)&g_008e1060)->fn_00525081() );
+	if ( !ship )
+		return;
+	tObject_004274f4 *fleet = gObject_0090be60->fn_004274f4( ship->field_0x60 );
+	if ( !fleet )
+		return;
+
+	long value = fleet->field_0x2c;
+	int selected = fleet->field_0x28;
+	for ( int i = 0; i < 6; i++ )
+	{
+		if ( field_0x0[i] != value )
+		{
+			if ( i != selected )
+			{
+				((fn_005253d7_owner *)fleet)->fn_005253d7( i, value );
+				((fn_0048bb67_object *)this)->fn_0048bb67( i, value );
+			}
+			else
+			{
+				long next = field_0x0[i];
+				((fn_005253d7_owner *)fleet)->fn_005253d7( selected, next );
+				((fn_0048bb67_object *)this)->fn_0048bb67( selected, next );
+			}
+			return;
+		}
+		if ( field_0xa8[i] == 1 && i != selected )
+		{
+			((fn_005253d7_owner *)fleet)->fn_005253d7( i, value );
+			((fn_0048bb67_object *)this)->fn_0048bb67( i, value );
+			return;
+		}
+		if ( field_0xa8[i] == 0 && i == selected )
+		{
+			long next = field_0x0[i] + 1;
+			if ( next > 3 )
+				next = 0;
+			((fn_005253d7_owner *)fleet)->fn_005253d7( selected, next );
+			((fn_0048bb67_object *)this)->fn_0048bb67( selected, next );
+			return;
+		}
 	}
 }
