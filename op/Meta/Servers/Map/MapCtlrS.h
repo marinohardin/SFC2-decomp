@@ -97,6 +97,9 @@ public:
 	tMapCtlrS* scalar_deleting_destructor( unsigned char flags );
 	// HYPOTHESIS: 0x005b8e01 uses the same object for the point, ID and move calls.
 	void fn_005b8e01( fn_005430ad_owner& character );
+	// HYPOTHESIS: taken to be this class's: the empire status procedure (0x005abad3) calls it on the
+	// controller with the request's empire and tests AL.
+	bool fn_005b775f( long empire );
 	// HYPOTHESIS: both helpers take the ID and write a tHexPoint, returning a flag in AL.
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
