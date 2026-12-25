@@ -89,6 +89,8 @@ public:
 	// HYPOTHESIS: reads param_4 rows below row param_3, at column param_5, as links from an object
 	// of field_3b8 to another; param_2 is the object the block belongs to.
 	char fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 );
+	// HYPOTHESIS: reads a table's blocks of links, each below a row that names its object.
+	char fn_0050d40c( ParseTabData *param_1 );
 	// HYPOTHESIS: loads the music from a zip and its table
 	void fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
 	// HYPOTHESIS: looks up a music track; sets *param_2 when found.

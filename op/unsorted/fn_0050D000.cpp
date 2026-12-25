@@ -4,17 +4,124 @@
 // Profile:   game-release (harness/units.json)
 
 #include <list>
+#include <stdlib.h>
 #include <string.h>
 
 #include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/fn_0050cc11_entry.h"
 #include "unsorted/fn_0050cc11_type.h"
 #include "unsorted/fn_0050de56_element.h"
 #include "unsorted/tSndMgr_Miles.h"
 #include "unsorted/fn_0050cec5_Owner.h"
 
+// The list's insert is written out in unsorted/fn_0046A000.cpp; declared here so that it stays a call.
+template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
+// Defined below.
+template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X );
+void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 );
 
+// FUNCTION: STARFLEETOP 0x0050d0fa
+char fn_0050cc11_type::fn_0050d0fa( unsigned short param_1, const char *param_2, const char *param_3, long param_4, fn_0050cc11_type *param_5, fn_0050cc11_type *param_6, fn_0050cc11_type *param_7 )
+{
+	fn_0050de56_element element;
 
+	if ( param_4 == 0 )
+	{
+		assert( param_3 );
+		assert( param_2 );
+		assert( strlen( param_3 ) < 16 );
+		assert( strlen( param_2 ) < 16 );
+		strncpy( (char *)&element.field_0[0], param_2, 15 );
+		strncpy( (char *)&element.field_0[4], param_3, 15 );
+		element.field_0[8] = (int)param_7;
+		field_0.push_back( element );
+		return 1;
+	}
+	else if ( param_4 == 1 )
+	{
+		assert( param_3 );
+		assert( param_2 );
+		assert( strlen( param_3 ) < 16 );
+		assert( strlen( param_2 ) < 16 );
+		strncpy( (char *)&element.field_0[0], param_2, 15 );
+		strncpy( (char *)&element.field_0[4], param_3, 15 );
+		element.field_0[8] = (int)param_7;
+		field_c.push_back( element );
+		return 1;
+	}
+	else if ( param_4 == 2 )
+	{
+		fn_0050cc11_entry *entry = 0;
+
+		assert( param_3 );
+		assert( param_2 );
+		assert( strlen( param_3 ) < 16 );
+		assert( strlen( param_2 ) < 16 );
+		for ( std::list<fn_0050cc11_entry*>::iterator it = field_18.begin(); it != field_18.end(); ++it )
+		{
+			if ( (*it)->field_2 == param_1 )
+			{
+				entry = *it;
+				break;
+			}
+		}
+		if ( !entry )
+		{
+			entry = new fn_0050cc11_entry( field_38, param_1, 2, param_5, param_6 );
+			if ( !entry )
+				return 0;
+			( (std::list<int>&)field_18 ).push_back( (const int&)entry );
+		}
+		strncpy( (char *)&element.field_0[0], param_2, 15 );
+		strncpy( (char *)&element.field_0[4], param_3, 15 );
+		element.field_0[8] = (int)param_7;
+		( (std::list<fn_0050de56_element>&)entry->field_8 ).push_back( element );
+		return 1;
+	}
+	else if ( param_4 == 3 )
+		assert( 0 );
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d40c
+char fn_0050cb59_object::fn_0050d40c( ParseTabData *param_1 )
+{
+	char *name;
+	char *text;
+
+	unsigned long row = 0;
+
+	while ( 1 )
+	{
+		if ( row >= param_1->vfunction9() )
+			return 1;
+		fn_0050d503( param_1, &row );
+		param_1->vfunction8( row, 0, &name );
+		param_1->vfunction8( row, 1, &text );
+		int id = atoi( text );
+		++row;
+
+		fn_0050cc11_type *object = 0;
+		for ( std::list<int>::iterator it = field_3b8.begin(); it != field_3b8.end(); ++it )
+		{
+			if ( ( (fn_0050cc11_type*)*it )->field_38 == id )
+			{
+				object = (fn_0050cc11_type*)*it;
+				break;
+			}
+		}
+		assert( object );
+
+		fn_0050d503( param_1, &row );
+		param_1->vfunction8( row, 0, &text );
+		unsigned long count = atoi( text );
+		++row;
+		for ( unsigned long column = 1; fn_0050cef5( param_1, object, row, count, column ); ++column )
+			;
+		row += count + 1;
+	}
+}
 
 // HYPOTHESIS: advances the row until the table has a text in its first column, or runs out.
 // FUNCTION: STARFLEETOP 0x0050d503

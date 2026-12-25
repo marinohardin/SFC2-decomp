@@ -33,13 +33,13 @@ tSndZipInfoMgr::~tSndZipInfoMgr()
 	mDone();
 }
 
-// HYPOTHESIS: an entry of the list at +0x18 below: two values and a list, by its destruction only.
-struct fn_0050cc11_entry
-{
-	int					field_0;
-	int					field_4;
-	std::list<int>	field_8;	// HYPOTHESIS: of int, by the destructor called (0x005d6a72)
-};
+#include "unsorted/fn_0050cc11_entry.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: reaches std::list<int>'s protected _Buynode (0x0052090a), which the linker shares
 // between the lists of 4-byte elements.
