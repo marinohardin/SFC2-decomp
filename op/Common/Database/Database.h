@@ -14,6 +14,7 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Timer/Timer.h"
 #include "Common/MemberCallback.h"
+#include "unsorted/fn_005f3dfb_tree.h"
 
 namespace nDatabase
 {
@@ -92,7 +93,10 @@ protected:
 	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );
 
 	tOptex					fAccess;
-	char					fPad_after_access[0x40 - 4 - sizeof( tOptex )];
+	char					fPad_after_access[0x2c - 4 - sizeof( tOptex )];
+	// The name is the exe's assertion text at 0x00570578. HYPOTHESIS: the type, a map from tID to
+	// tDatabaseObject*, under the tree its find (0x0055b3e1) is claimed on.
+	fn_005f3dfb_tree		fMasterIndex;
 	tDatabaseStorage*		fDatabaseStorage;
 	int32u					fNextLockID;
 	// HYPOTHESIS: fLocks (the SDK's deque of tLockInfo) sits here; the destructor (0x00703cb0)

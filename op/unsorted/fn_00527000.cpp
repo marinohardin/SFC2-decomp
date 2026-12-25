@@ -137,15 +137,15 @@ tShipFlightPath::tShipFlightPath(float a)
     }
 }
 
-// HYPOTHESIS: the class is unknown; the symbol table says tSphere, which is declared only in
-// unsorted/tSphere.cpp; only the pointer at +0x28 is used.
-class fn_00527afe_Holder
-{
-public:
-    char pad[0x28];
-    void* m28;
-    void* fn_00527afe();
-};
+#include "unsorted/fn_00527afe_Holder.h"
+// The class is in unsorted/fn_00527afe_Holder.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00527afe
 void* fn_00527afe_Holder::fn_00527afe()

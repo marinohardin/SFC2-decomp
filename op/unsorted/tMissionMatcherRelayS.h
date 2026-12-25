@@ -30,7 +30,7 @@ public:
 	// callback, as nSwitch::tAsyncDataHandler's slot 11 takes them. The signatures of the other
 	// two are not recovered.
 	virtual void	fn_slot11( int32u arg, tCallback<nSwitch::tAsyncProcedure**>* callback );
-	virtual void	fn_slot12( void );
+	virtual void	fn_slot12( int16 param_1 );	// the argument from 0x0057e0d4
 	virtual void	fn_slot13( void );
 
 protected:

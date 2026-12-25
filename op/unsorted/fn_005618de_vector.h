@@ -26,9 +26,13 @@ public:
 		( (std::vector< nDatabase::tID >*)this )->insert( (nDatabase::tID*)aWhere, aCount, (const nDatabase::tID&)aValue );
 	}
 	fn_005618de_elem *begin() { return f_04; }
+	// The library vector's end and push_back, which 0x00589d9c expands in place.
+	fn_005618de_elem *end() { return f_08; }
+	void push_back( const fn_005618de_elem &aValue ) { fn_005618de( end(), aValue ); }
 
 	char				f_00[4];
 	fn_005618de_elem	*f_04;
+	fn_005618de_elem	*f_08;
 };
 
 #endif

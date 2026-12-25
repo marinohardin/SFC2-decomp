@@ -16,9 +16,10 @@
 namespace nStoredProcedureArguments { class tUpdatePreparedMissionRequest : public nSwitch::tRequestWithResponse
 {
 public:
-	// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are not
-	// recovered.
+	// HYPOTHESIS: 0x0055198d takes no argument; 0x00551a19 takes the three 0x0057d24a hands it.
+	// Parameter names are not recovered.
 	tUpdatePreparedMissionRequest();
+	tUpdatePreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tPreparedMissions& param_3 );
 	// The destructor is the implicit one. 0x005519e4 destroys fData and the base without
 	// storing the vftable, which a written empty destructor does here.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

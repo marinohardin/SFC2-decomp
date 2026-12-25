@@ -18,6 +18,7 @@
 #include "unsorted/tNewsStory.h"
 
 class tAuctionItem;
+class tBattles;
 class tCampaignInfo;
 class tHexPoint;
 class tMetaMapDesc;
@@ -84,7 +85,8 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction37( tNewsStory* news ) = 0;
 		// HYPOTHESIS: stores new prepared missions (0x00567270 passes a tPreparedMissions*).
 		virtual void vfunction38( tPreparedMissions* missions ) = 0;
-		virtual void vfunction39() = 0;
+		// HYPOTHESIS: stores the result of a battle (0x00574398 passes the tBattles of its request).
+		virtual void vfunction39( tBattles* battle ) = 0;
 		virtual void vfunction40( tAuctionItem item ) = 0;
 		virtual void vfunction41( nDatabase::tDatabaseObjectUpdate update ) = 0;
 		// Writes a character back (0x00569c83), taken by value.

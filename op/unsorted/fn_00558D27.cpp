@@ -58,18 +58,18 @@ void nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse:
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 #include "unsorted/tServerWatchdog.h"
 
-// HYPOTHESIS: the class of these accessors is not known. Each passes the member at +0x10 to an
-// accessor that the symbol table knows under another class, so the bodies are probably folded.
-class fn_00558ddd_Object
-{
-	public:
-		c_004280f1* fn_00558ddd();
-		const nDatabase::tID& fn_00558de5() const;
-		char* fn_00558df5();
+#include "unsorted/fn_00558ddd_Object.h"
 
-		char m_00[0x10];
-		char m_10[4];
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00558ddd
 c_004280f1* fn_00558ddd_Object::fn_00558ddd()

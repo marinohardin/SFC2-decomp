@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tCurrentTime.h"
 
-// HYPOTHESIS: the owner is unknown; it holds a tCurrentTime at +0x10 and returns it by value.
-class fn_0054f181_owner
-{
-public:
-	tCurrentTime fn_0054f181() const;
+#include "unsorted/fn_0054f181_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0x10];
-	tCurrentTime	m_10;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054f181
 tCurrentTime fn_0054f181_owner::fn_0054f181() const

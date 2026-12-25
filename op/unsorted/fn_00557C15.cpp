@@ -11,16 +11,16 @@
 #include "unsorted/tMetaSpecLoader.h"
 #include <vector>
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00557dc2_owner
-{
-public:
-	int fn_00557dc2(int a1);
-	int fn_00557e2a(int, int, int);
+#include "unsorted/fn_00557dc2_owner.h"
+// The class is in unsorted/fn_00557dc2_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // The vector members the stream operator uses are only declared, so that they are called.
 template<> std::vector< tMetaSpecLoader::tCreateShipParams >::iterator std::vector< tMetaSpecLoader::tCreateShipParams >::erase( iterator _F, iterator _L );

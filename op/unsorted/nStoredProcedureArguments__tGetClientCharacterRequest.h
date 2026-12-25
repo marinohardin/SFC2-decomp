@@ -47,6 +47,8 @@ namespace nStoredProcedureArguments
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 			int32 fn_0058c2e1();
+			// HYPOTHESIS: the response's character, or null; 0x00587d2d checks it.
+			tClientCharacter* fn_00553d1a();
 
 			tAddItem	field_10;
 		};

@@ -9,15 +9,15 @@
 // The entry's name, a global of the original's.
 extern const char g_0085ca58[];
 
-// HYPOTHESIS: the owner is unknown; it reads one entry of a generic file into its string at +0x58.
-class fn_00549d90_owner
-{
-public:
-	void fn_00549d90( std::istream* stream );
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00549d90_owner.h"
 
-	char		pad00[0x58];
-	std::string	m_58;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00549d90
 void fn_00549d90_owner::fn_00549d90( std::istream* stream )

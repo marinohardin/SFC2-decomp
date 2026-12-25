@@ -36,9 +36,21 @@ public:
 	void fn_0057d4ce( const nDataStore::tBuffer* buffer );
 	void fn_0057d63c( const nDataStore::tBuffer* buffer );
 	void fn_0057d899( const nDataStore::tBuffer* buffer );
+	// HYPOTHESIS: 0x0057d63c calls it with no argument and uses no result.
+	void fn_0057da39();
+	// HYPOTHESIS: 0x0057d24a and 0x0057d4ce call it with no argument when the database's answer
+	// is a failure, and use no result.
+	void fn_0057de99();
+	// The first parameter's name is from the validate text; the second's meaning is not recovered.
+	void fn_0057df90( nDatabase::tID ID, bool param_2 );
 	void fn_0057e070( std::vector<tPoliticalTensionVector>::iterator& position );
 	// The callback for the address's status changes.
 	void fn_0057e0d4( nSwitch::tAddress::tStatusChangeInfo info );
+	// HYPOTHESIS: a random test against the setting that belongs to the kind, 0 to 7.
+	bool fn_0057e16e( int kind );
+	// HYPOTHESIS: whether the tension between the hex's holder and the character's own empire is
+	// above the limit the settings give.
+	bool fn_0057e2a1();
 
 private:
 	void* field_44;
@@ -57,7 +69,7 @@ private:
 	// HYPOTHESIS: not set by the constructor; the ID after them is built at +0x310. 0x0057c354
 	// stores the match event's value at +0x308.
 	long field_308;
-	char field_30c[0x4];
+	long field_30c;	// HYPOTHESIS: 0x0057e16e tests it as a signed number
 	nDatabase::tID field_310;
 	tPreparedMissions field_320;
 };

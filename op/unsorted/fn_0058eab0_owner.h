@@ -2,6 +2,7 @@
 #define fn_0058eab0_owner_h
 
 #include <map>
+#include <string>
 #include <vector>
 
 #include "Common/Database/DatabaseID.h"
@@ -18,6 +19,8 @@ public:
 	// HYPOTHESIS: the rates of a list of ships by their IDs, for repairs and for trading in.
 	void fn_0058e2b1( std::vector< tShip >& ships, std::map< nDatabase::tID, double >& rates );
 	void fn_0058e3fd( std::vector< tShip >& ships, std::map< nDatabase::tID, double >& rates );
+	// HYPOTHESIS: the third of the same form; its map is keyed by strings.
+	void fn_0058e5de( std::vector< tShip >& ships, std::map< std::string, float >& rates );
 	void fn_0058ed28();
 	int fn_0058eab0();
 	void fn_0058ea89( int value );

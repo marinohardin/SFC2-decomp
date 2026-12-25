@@ -24,6 +24,9 @@ struct fn_005f3dfb_iterator
 {
 	fn_005f3dfb_iterator() {}
 	fn_005f3dfb_iterator(fn_005f3dfb_node* p) : node(p) {}
+	// As the library's iterator writes them.
+	bool operator==(const fn_005f3dfb_iterator& x) const { return (node == x.node); }
+	bool operator!=(const fn_005f3dfb_iterator& x) const { return (!(*this == x)); }
 	void fn_0042dcfb();
 	fn_005f3dfb_node* node;
 };
