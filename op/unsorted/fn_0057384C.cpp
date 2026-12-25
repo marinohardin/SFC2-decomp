@@ -6,7 +6,7 @@
 
 #include <string>
 #include <stdio.h>
-
+#include <sstream>
 #include "unsorted/fn_00573a8a_Object.h"
 #include "unsorted/c_005cf073_Object.h"
 #include "unsorted/tDynamicMemoryFreeListViaHandles.h"
@@ -36,6 +36,21 @@ fn_00573a8a_Object *fn_00573882()
 	if ( g_00c38740.get() == 0 )
 		g_00c38740 = c_auto_ptr<c_005cf073_Object>( new c_005cf073_Object );
 	return (fn_00573a8a_Object*)g_00c38740.get();
+}
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+std::string __stdcall fn_00573b22( const unsigned char* param_1, int param_2 );
+
+// HYPOTHESIS: writes the size and the bytes as a quoted hexadecimal text; the flag says that no
+// value follows.
+// MATCH-ONLY: the flag is read as one byte, so it was probably a bool; 0x00573978 is claimed with
+// an int and hands it over unconverted.
+// FUNCTION: STARFLEETOP 0x005738ec
+void fn_00573a8a_Object::fn_005738ec( std::stringstream* param_1, const byte* param_2, int param_3, int param_4 )
+{
+	fn_00404e8a( *param_1 << param_3 << ", '", fn_00573b22( param_2, param_3 ) ) << "'";
+	if( !(bool&)param_4 )
+		*param_1 << ", ";
 }
 
 // HYPOTHESIS: passes the buffer's bytes and size on to 0x005738ec.

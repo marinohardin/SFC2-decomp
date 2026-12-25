@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_0046090a_assign.h"
+#include "unsorted/fn_0054695e_owner.h"
 #include "unsorted/nAsyncDatabaseProcedure__tGetNews.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Settings.h"
@@ -22,6 +23,7 @@ tSettings* fn_005d481f();
 // Defined below, and in unsorted/fn_0055CA3E.cpp.
 template<> std::vector< tNewsStory >::~vector();
 template<> std::list< tNewsStory >::iterator std::list< tNewsStory >::insert( iterator _P, const tNewsStory& _X );
+template<> std::vector< tNewsStory >::iterator std::vector< tNewsStory >::erase( iterator _P );
 
 // MATCH-ONLY: never called. The first makes this unit use std::string::npos before the second makes
 // VC6 emit the assignment (0x0046090a), whose copy would otherwise fold the value.
@@ -72,6 +74,28 @@ void tGetNews::fn_00573220( const nDataStore::tBuffer* pBuffer )
 		response.field_10.push_back( stories[0] );
 	}
 	nSwitch::tSwitch::fn_00713b20()->fn_00714020( request.vfunction8().Get(), ( (tString&)request ).mStrLen(), &response );
+}
+
+// HYPOTHESIS: moves the latest stories into the result, one at a time, until it holds count of
+// them or none is left.
+// MATCH-ONLY: the casts reach the ordering test of two detail times under its claimed name.
+// FUNCTION: STARFLEETOP 0x005734e1
+void tGetNews::fn_005734e1( std::vector< tNewsStory >* stories, std::list< tNewsStory >* result, long count )
+{
+	if( !( count > 0 && stories->size() > 0 && result->size() < count ) )
+		return;
+	while( stories->size() > 0 && result->size() < count )
+	{
+		std::vector< tNewsStory >::iterator latest = stories->begin();
+		tNewsStory::tDetailTime time = latest->fn_0054745f();
+		for( std::vector< tNewsStory >::iterator i = stories->begin(); i != stories->end(); ++i )
+		{
+			if( ((const fn_0054695e_owner*)&latest->fn_0054745f())->fn_0054695e( (const fn_0054695e_owner*)&i->fn_0054745f() ) )
+				latest = i;
+		}
+		result->push_back( *latest );
+		stories->erase( latest );
+	}
 }
 
 }
