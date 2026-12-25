@@ -117,8 +117,9 @@ extern float g_007aa8d0;
 tFx_Photon::tFx_Photon()
 {
 	field_0e = 1;
-	field_3c = 1;
 	field_10 = g_007aa8d0;
+	fn_00500847();
+	field_3c = 1;
 }
 
 float frand();
