@@ -204,6 +204,7 @@ public:
 	void fn_004ad814( int param_1 );	// 0x004b54e2 passes its field_4ac
 	int *fn_004ad878();
 	int *fn_004ad89d();
+	void fn_004ad8c2();
 	void fn_004ada57();
 	// HYPOTHESIS: members, as slot 5 (0x004b66a8) loads this before calling them; the first
 	// argument is the surface that slot is given, the second one a setting it reads.
