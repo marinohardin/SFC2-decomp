@@ -40,6 +40,19 @@ public:
 
 using namespace nAsyncMapProcedures;
 
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+#include "unsorted/nStoredProcedureArguments__tAllMetaMapHexesRequest.h"
+
+// FUNCTION: STARFLEETOP 0x005ad503
+void nAsyncMapProcedures::tInitialize::fn_005ad503( int32 param_1, int32 param_2 )
+{
+	field_44->fn_005b75d2( param_1, param_2 );
+	fn_00719200( 6 );
+	nStoredProcedureArguments::tAllMetaMapHexesRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ) );
+	field_1c->fn_00714020( (nSwitch::tAddress*)field_4c.Get(), 0x27, &request );
+}
+
 // FUNCTION: STARFLEETOP 0x005adca2
 void tInitialize::vfunction5()
 {

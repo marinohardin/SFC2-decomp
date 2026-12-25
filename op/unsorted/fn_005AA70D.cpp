@@ -17,6 +17,15 @@ extern "C" int atexit(void (*func)(void));
 #include "Switch/Switch.h"
 #include "unsorted/tAddressMgr.h"
 
+// HYPOTHESIS: the callback for message 0x1f; the buffer is not read.
+// FUNCTION: STARFLEETOP 0x005aabeb
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aabeb( const nDataStore::tBuffer* buffer )
+{
+	nLog::info << "Fix BaseAIBug: Extra Base AIs deleted" << nLog::report;
+	fn_00719050();
+	fn_005aac18();
+}
+
 // Reads the map's description, sets its CorrectedBaseAIs column and stores it again.
 // MATCH-ONLY: the linker folded tAsyncProcedure::fn_00719490 (0x00719490) with
 // tThreadPool::GetThreadCount, the name the SDK library gives that address; the cast reaches
@@ -35,6 +44,14 @@ void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aaca2( const nDataStore::tBuf
 	response.m_0c.m_50 = true;
 	nStoredProcedureArguments::tMetaMapDescStore request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0x21 ), response.m_0c );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x28, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x005aadda
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aadda( const nDataStore::tBuffer* buffer )
+{
+	nLog::info << "Fix BaseAIBug: Done!" << nLog::report;
+	nLog::info << "Fix BaseAIBug: NOTE: This should only occur ONCE!" << nLog::report;
+	fn_00719050();
 }
 
 // HYPOTHESIS: the vector's members: an allocator byte, then first, last and end.
