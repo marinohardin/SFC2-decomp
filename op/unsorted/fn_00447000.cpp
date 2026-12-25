@@ -229,16 +229,16 @@ struct tObject_00447415_limits
 
 
 
-// 0x0044715d and 0x004472bc differ only in [table+row] against [row+table] addresses. Tried, no
-// change: pointer or byte arithmetic for the row, system declared before i. Worse: inline accessors.
+// 0x004472bc differs only in [table+row] against [row+table] addresses. The same difference in
+// 0x0044715d went away when its loop became `int i = 7; while (i--)`.
 
 // FUNCTION: STARFLEETOP 0x0044715d
 void tShipSystemMask::fn_0044715d(tObject_0042496f *ship)
 {
 	if (ship && ship->field_0xad4)
 	{
-		int i = 6;
-		do
+		int i = 7;
+		while (i--)
 		{
 			tObject_0044715d_system *system = NULL;
 			// HYPOTHESIS: slots 77 and 80 return ship systems too; their classes are declared apart.
@@ -264,7 +264,6 @@ void tShipSystemMask::fn_0044715d(tObject_0042496f *ship)
 				field_0xec->field_0x10[i].field_0x20 = system->vfunction104();
 			}
 		}
-		while (i--);
 	}
 }
 
