@@ -94,6 +94,29 @@ float tObject_00429103::fn_00429220( int param_1, int param_2, float param_3 )
 	return 0.0f;
 }
 
+#include <vector>
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/tMetaMapHex.h"
+
+tThreadState *fn_005d4c97();
+
+// FUNCTION: STARFLEETOP 0x004292ab
+tClientCharacter::tClientCharacter()
+	: m_2c( 0 ),
+	m_40( 0 ),
+	m_44( 0 ),
+	m_48( -1 ),
+	m_4c( 1500 ),
+	m_50( 0 ),
+	m_54( 0 ),
+	m_98( 0 ),
+	m_9c( false ),
+	m_b4( new std::vector<int> ),
+	m_cc( (tObject_005391b0 *)new tMetaMapHex( false ) ),
+	m_e4( fn_005d4c97()->DefaultThreadObjectUse() )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00429403
 inline void tOptex::CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName )
 {

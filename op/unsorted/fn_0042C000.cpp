@@ -875,13 +875,12 @@ tSettings* fn_005d481f();
 // tCampaignInfo, with the stream constructor 0x0042cd23 uses.
 #include "unsorted/tCampaignInfo.h"
 
-
-
-
-
-
-
-
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); tCampaignInfo's destructor calls it under that name.
+template<> inline std::vector<long>::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
 
 
 
@@ -941,13 +940,13 @@ fn_0042cd23_Class::fn_0042cd23_Class()
 	m00 = info.m_48;
 }
 
-// 0x0042ceae is tCampaignInfo's implicit destructor (it stores no vftable). Unclaimed: the class
-// declares a destructor for the claim of 0x004617f1, and a declared one stores the vftables.
-//
-//
-//
-//
-//
+// tCampaignInfo's implicit destructor (it stores no vftable), which the constructor above calls.
+// FUNCTION: STARFLEETOP 0x0042ceae ??1tCampaignInfo@@UAE@XZ
+
+
+
+
+
 
 #include <string>
 
@@ -970,21 +969,21 @@ fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
 // HYPOTHESIS: an unidentified class whose member 0x0042d079 returns a string by value.
 #include "unsorted/fn_0042cfd9_Class.h"
 
-
-
-
+// The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> std::string std::stringstream::str() const;
 
 
 // HYPOTHESIS: the second parameter is never read (ret 0xc with a hidden return pointer); its type
 // is not known.
-// The original calls the string inserter out of line (0x00404e8a, a sputc loop over the string as
-// the SDK's STL writes it); the compiler's own <string> inserter writes c_str() and is inlined, so
-// this build cannot match until the SDK's STL headers are on the include path.
+// The original calls the string inserter out of line; it is called here by the name its body is
+// claimed under (0x00404e8a).
+//
 // FUNCTION: STARFLEETOP 0x0042cfd9
 std::string fn_0042cfd9_Class::fn_0042cfd9( const std::string& prefix, int unused )
 {
 	std::stringstream ss;
-	ss << prefix << fn_0042d079();
+	fn_00404e8a( fn_00404e8a( ss, prefix ), fn_0042d079() );
 	return ss.str();
 }
 
