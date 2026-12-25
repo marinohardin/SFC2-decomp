@@ -13,6 +13,7 @@
 class tTransporterStat : public tValue<tTransData>
 {
 public:
+	tTransporterStat();
 	virtual void vfunction2( tTransData param_1 );
 };
 

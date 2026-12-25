@@ -27,6 +27,8 @@ public:
 	virtual void vfunction7();
 	// HYPOTHESIS: a member of this class, by its address and the members it uses.
 	void fn_004a6069( const char* text );
+	// HYPOTHESIS: a member of this class, by its address and the members it uses.
+	void fn_004a6048();
 
 	// HYPOTHESIS: the results of slots 3, 4 and 6 of m_118 last shown (0x004a6505 compares them);
 	// the third is m_15c.
