@@ -44,6 +44,9 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717d90, called with the number a procedure keeps for the callback it
 		// registered with the address (-1 for none), when the procedure is destroyed.
 		void fn_00717d90( int32 param_1 );
+		// HYPOTHESIS: 0x00717ec0, which the object directory's slot 11 (0x00728120) calls with its
+		// own argument on the addresses it keeps.
+		void fn_00717ec0( int32u param_1 );
 		// HYPOTHESIS: 0x00717950, tested by the map panel (0x005e64ea).
 		bool fn_00717950();
 		// HYPOTHESIS: 0x00717bf0 registers a callback for the address's status changes and
