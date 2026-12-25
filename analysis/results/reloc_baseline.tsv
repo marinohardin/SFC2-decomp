@@ -9,11 +9,9 @@ function	offset	symbol	target	claimed
 0x00404b5e	0x78	?_Save@?$_Tidyfac@V?$ctype@D@std@@@std@@SAPAV?$ctype@D@2@PAV32@@Z	0x004066a3	?fn_004066a3@@YAPAVfn_00402b90_Obj@@PAV1@@Z
 0x00404e8a	0x2f	?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z	0x00404ece	?fn_00404ece@fn_00404ece_Streambuf@@QAEHE@Z
 0x00406419	0x44	?_Incref@facet@locale@std@@QAEXXZ	0x00402b90	?fn_00402b90@fn_00402b90_Obj@@QAEXXZ
-0x0040651e	0x1b	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z	0x004067db	?fn_004067db@fn_004067db_String@@QBEHIIPBDI@Z
 0x0040683e	0x1d	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z
 0x0040683e	0x2c	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z
 0x0040683e	0x3b	?_Maklocstr@std@@YAPADPBDPAD@Z	0x004069bb	?fn_004069bb@@YAPADPBD@Z
-0x00406bdd	0x1a	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z	0x004067db	?fn_004067db@fn_004067db_String@@QBEHIIPBDI@Z
 0x0044ec9a	0xbc	?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z	0x00403d05	?fn_00403d05@fn_00403d05_String@@QBEIPBDII@Z
 0x0046090a	0x12b	?_Construct@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV21@@Z	0x004064d5	?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z
 0x0046090a	0x1a0	?_Construct@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV21@@Z	0x004064d5	?fn_004064d5@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z

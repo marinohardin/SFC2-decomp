@@ -203,3 +203,20 @@ unsorted/nSwitch__tPublishUniqueName.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterato
 unsorted/nSwitch__tPublishUniqueName.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 unsorted/nSwitch__tPublishUniqueName.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 unsorted/nSwitch__tPublishUniqueName.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+# Accepted 2026-12-25: built for speed in some units and for size in others. The speed-built copies equal
+# the SDK's static libraries', except tActionUser's two, which no library holds.
+Common/DataStore/DataStoreBuffer.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Database/DatabaseObject.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Exceptions/OutOfBounds.cpp	??1tOutOfBounds@nException@@UAE@XZ
+unsorted/fn_0071D6B0.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Exceptions/OutOfBounds.cpp	??_GtOutOfBounds@nException@@UAEPAXI@Z
+Common/Database/FileDatabaseMgr.cpp	??_GtDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEPAXI@Z
+Common/DataStore/Streamable.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+unsorted/fn_00687000.cpp	??1tActionUser@@UAE@XZ
+unsorted/fn_00687000.cpp	??_GtActionUser@@UAEPAXI@Z
+# Accepted 2026-12-25: these units need the string _Tidy declared throw(), as the original code of other
+# exact functions in them shows, and that changes how the copies of these destructors unwind.
+unsorted/fn_00427382.cpp	??1tPlayingTeamInfo@@UAE@XZ
+unsorted/fn_0045275F.cpp	??1tFighterInfo@tStoresState@@UAE@XZ
+unsorted/fn_00550000.cpp	??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ

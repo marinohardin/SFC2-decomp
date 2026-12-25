@@ -385,3 +385,6 @@ address	base symbol	new symbol
 0x0052467d	??0tCommandHelmDefendEntity@@QAE@HHMH@Z	??0tCommandHelmDefendEntity@@QAE@HHMM@Z
 # A constructor: its caller is a new expression (0x004588b6 to 0x004588e0), which allocates, tests the result and calls it on the new object.
 0x00426e9b	?fn_00426e9b@fn_00426e9b_Class@@QAEPAV1@XZ	??0fn_00426e9b_Class@@QAE@XZ
+# The library's string compare: the exact 0x0040651e, compare(const basic_string&), calls it at 0x00406539 on its own string with
+# (0, length, pointer, length), the header's body for it, and its own body is the header's source for this overload.
+0x004067db	?fn_004067db@fn_004067db_String@@QBEHIIPBDI@Z	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z

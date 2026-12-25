@@ -167,6 +167,12 @@ bool fn_00406487(char _C, const std::locale& _L)
 
 #include "unsorted/tFighterSpec.h"
 
+#include "unsorted/fn_004067db_compare.h"	// 0x004067db, before its first use
+
+
+
+
+
 
 
 
@@ -349,16 +355,16 @@ fn_00402b90_Obj* fn_0040678d(fn_00402b90_Obj* p)
 
 
 
-// FUNCTION: STARFLEETOP 0x004067db
-int fn_004067db_String::fn_004067db(size_t _P0, size_t _N0, const char* _S, size_t _M) const
-{
-    if (_Len < _P0)
-        std::_Xran();
-    if (_Len - _P0 < _N0)
-        _N0 = _Len - _P0;
-    size_t _Ans = std::char_traits<char>::compare(_Psum(_Ptr, _P0), _S, _N0 < _M ? _N0 : _M);
-    return (_Ans != 0 ? _Ans : _N0 < _M ? -1 : _N0 != _M);
-}
+// 0x004067db, the library's compare(pos, n, const char*, n), is in unsorted/fn_004067db_compare.h.
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's numpunct<char>::_Init instance, written on a stand-in class of
 // the facet's layout (vtable and reference count, then grouping, the two separators and the

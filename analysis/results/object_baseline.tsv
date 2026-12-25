@@ -74,3 +74,16 @@ copy	-	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@st
 copy	-	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 copy	-	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
 copy	-	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+# Accepted 2026-12-25: built for speed in some units and for size in others. The speed-built copies equal
+# the SDK's static libraries', except tActionUser's two, which no library holds.
+copy	-	??1tOutOfBounds@nException@@UAE@XZ
+copy	-	??_GtOutOfBounds@nException@@UAEPAXI@Z
+copy	-	??_GtDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEPAXI@Z
+copy	-	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+copy	-	??1tActionUser@@UAE@XZ
+copy	-	??_GtActionUser@@UAEPAXI@Z
+# Accepted 2026-12-25: these units need the string _Tidy declared throw(), as the original code of other
+# exact functions in them shows, and that changes how the copies of these destructors unwind.
+copy	-	??1tPlayingTeamInfo@@UAE@XZ
+copy	-	??1tFighterInfo@tStoresState@@UAE@XZ
+copy	-	??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
