@@ -13,9 +13,13 @@
 #if !defined( ObjectDirectory_h )
 #define ObjectDirectory_h
 
+#include <map>
+#include <vector>
+
 #include "Common/BaseTypes.h"
 #include "Common/SmartPtr.h"
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
 #include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
@@ -105,24 +109,20 @@ namespace nSwitch
 		// that guards it (0x18 bytes). Each pointer is allocated by the constructor except
 		// the one at +0x12c; the destructor deletes them in the reverse order.
 		// +0xe4: a std::map whose nodes are 0x44 bytes, the last pointer in each node at +0x3c
-		// holding an object the destructor deletes.
-		void		*f_e4;
-		tOptex		f_e8;
+		// holding an object the destructor deletes. HYPOTHESIS: the map's and the vectors' element
+		// types; the constructor shows only their sizes.
+		tSingleAccessWrapper< std::map< tUniqueName, fn_00727a40_owner* > >	f_e4;
 		// +0xfc: a std::vector (0x10 bytes) of 4-byte words.
-		void		*f_fc;
-		tOptex		f_100;
+		tSingleAccessWrapper< std::vector< int32u > >	f_fc;
 		// +0x114: a std::vector of 4-byte words; slot 25 keeps the addresses it hands out here.
-		void		*f_114;
-		tOptex		f_118;
+		tSingleAccessWrapper< std::vector< int32u > >	f_114;
 		// +0x12c: a std::vector of 0x30-byte objects with a virtual destructor, like the member
 		// at tDataHandler +0x7c. The constructor clears it.
-		void		*f_12c;
-		tOptex		f_130;
+		tSingleAccessWrapper< std::vector< tUniqueName > >	f_12c;
 		// +0x144: an interlocked flag, built false; slots 19 and 20 set and clear it.
 		tInterlockedScalar<bool>	f_144;
 		// +0x164: a std::vector (0x10 bytes) of 4-byte words.
-		void		*f_164;
-		tOptex		f_168;
+		tSingleAccessWrapper< std::vector< int32u > >	f_164;
 	};
 
 	typedef char tObjectDirectory_size_is_0x17c[sizeof(tObjectDirectory) == 0x17c ? 1 : -1];
