@@ -45,6 +45,10 @@ inline tOptex::tGuard::~tGuard()
 template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::~_Tree();
 template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >::~_Tree();
 template<> std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >::~_Tree();
+// MATCH-ONLY: keeps this unit from emitting the trees' other members; unsorted/fn_005FB000.cpp holds them.
+extern template class std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >;
+extern template class std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, std::less<int>, std::allocator<int> >;
+extern template class std::_Tree<int, std::pair<const int, std::string>, std::map<int, std::string>::_Kfn, std::less<int>, std::allocator<std::string> >;
 
 // HYPOTHESIS: C functions of the chat library: the first takes the connection, a channel and a
 // message, the second ends the connection.
