@@ -132,7 +132,7 @@ public:
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual int vfunction9();
-	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual int vfunction10(); virtual void vfunction11(); virtual void vfunction12();
 	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
 	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
 	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
@@ -344,6 +344,12 @@ public:
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();
+
+	// HYPOTHESIS: an amount and what it is divided by for a time; 0x0044f412 reads both.
+	char pad004[0x820 - 0x4];
+	int field_820;
+	char pad824[0x82c - 0x824];
+	short field_82c;
 };
 
 // HYPOTHESIS: the object at 0x1bc; 0x004162b9 calls 0x00426563 on it with the view.
