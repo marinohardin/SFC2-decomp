@@ -14,7 +14,7 @@
 # identical, relocations included, to the SDK library's, and the exe holds only the 29-byte /O1 one.
 # The eleven basic_string destructor rows (0x005f762d), approved 2026-12-23: the exe holds two bodies of it, the
 # 8-byte /O1 one claimed and the 64-byte library one at 0x006f96b0; each /O2 copy is identical to the latter.
-# The 36 rows from Common/Database/DatabaseObject.cpp's CommonConstructor to the end, approved 2026-12-24: 28 copies
+# The 36 rows from Common/Database/DatabaseObject.cpp's CommonConstructor to tVisGroup.cpp's ~tVisObject, approved 2026-12-24: 28 copies
 # (tOptex, basic_string, tCallback<long>, tInterlockedScalar<bool>, nDatabase::tID, tGLPixFmt) are identical,
 # relocations included, to the SDK library's. The eight tVisObject destructor copies (0x004c00d1, 0x004c00b5) are in no
 # library; they are the same /O2 form, and ~tTableBox (0x00687690) and ~tGenericBitmap (0x006877d0) expand it.
@@ -147,3 +147,60 @@ unsorted/tDDTexFmt.cpp	??1tGLPixFmt@@UAE@XZ
 unsorted/tDDTexFmt.cpp	??_GtGLPixFmt@@UAEPAXI@Z
 unsorted/tVisGroup.cpp	??_GtVisObject@@UAEPAXI@Z
 unsorted/tVisGroup.cpp	??1tVisObject@@UAE@XZ
+# Accepted 2026-12-24: copies in units built for speed (/O2). Each equals, byte for byte and in its
+# relocation targets, a copy in the SDK's static libraries; the exe keeps the size-built one.
+Common/DataStore/DataStoreBuffer.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/DataStore/DataStoreBuffer.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+Common/DataStore/Streamable.cpp	??0tBaseException@nException@@QAE@ABV01@@Z
+Common/DataStore/Streamable.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Database/DatabaseObject.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Database/DatabaseObject.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+Common/Database/DatabaseObjectUpdate.cpp	??1tBuffer@nDataStore@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??1tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z
+Common/Database/FileDatabaseMgr.cpp	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z
+Common/Database/FileDatabaseMgr.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Database/FileDatabaseMgr.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+Common/DynamicAllocator.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Exceptions/BaseException.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Exceptions/BaseException.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+Common/Exceptions/BaseException.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Exceptions/BaseException.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+Common/Exceptions/Validate.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Exceptions/Validate.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+Common/Exceptions/Validate.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Exceptions/Validate.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+Common/Log/LogStream.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Settings.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Stats/Stats.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Thread/Thread.cpp	??B?$tInterlockedType@_N@@QBE_NXZ
+Common/Thread/Thread.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Thread/ThreadPool.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Thread/ThreadPool.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/fn_00707000.cpp	??_G?$tCallback@K@@UAEPAXI@Z
+unsorted/fn_0071D1F0.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/fn_0071D1F0.cpp	??B?$tInterlockedType@_N@@QBE_NXZ
+unsorted/fn_0071D1F0.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+unsorted/fn_0071D1F0.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_0071D1F0.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/fn_00724000.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/fn_00724000.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+unsorted/fn_00724000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_00724000.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/fn_00725000.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/fn_00725000.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+unsorted/fn_00725000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/fn_00725000.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/nSwitch__tDataHandler.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/nSwitch__tDataHandler.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+unsorted/nSwitch__tDataHandler.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/nSwitch__tDataHandler.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/nSwitch__tPacket.cpp	??1tBuffer@nDataStore@@UAE@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+unsorted/nSwitch__tPublishUniqueName.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+unsorted/nSwitch__tPublishUniqueName.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+unsorted/nSwitch__tPublishUniqueName.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+unsorted/nSwitch__tPublishUniqueName.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+unsorted/nSwitch__tPublishUniqueName.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ

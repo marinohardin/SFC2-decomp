@@ -57,3 +57,21 @@ copy	-	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
 copy	-	??_GtID@nDatabase@@UAEPAXI@Z
 copy	-	??_GtVisObject@@UAEPAXI@Z
 copy	-	?CommonConstructor@tOptex@@IAEXW4eUse@tThreadState@@K_NPBX@Z
+# Accepted 2026-12-24: the same functions, built for speed in some units and for size in others; each
+# speed-built form equals a copy in the SDK's static libraries.
+copy	-	??0tBaseException@nException@@QAE@ABV01@@Z
+copy	-	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+copy	-	??1tBuffer@nDataStore@@UAE@XZ
+copy	-	??1tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAE@XZ
+copy	-	??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@J@Z
+copy	-	??B?$tInterlockedType@_N@@QBE_NXZ
+copy	-	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z
+copy	-	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z
+copy	-	??_G?$tCallback@K@@UAEPAXI@Z
+copy	-	??_GtBaseException@nException@@UAEPAXI@Z
+copy	-	??_GtDatabaseObjectUpdate@nDatabase@@UAEPAXI@Z
+copy	-	??_GtObject@@UAEPAXI@Z
+copy	-	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+copy	-	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+copy	-	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+copy	-	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
