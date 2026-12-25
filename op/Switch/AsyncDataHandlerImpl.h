@@ -33,9 +33,17 @@ namespace nSwitch { class tObject_007197c0;
 		int16 fn_0071b150( int32u arg, tConstSmartPtr<tRefCount> object );
 		tObject_007197c0* fn_0071b2e0( int16 id );
 
-		int8u field_04[0x1c];
+		int32u field_04;
+		// HYPOTHESIS: the element type. The destructor deletes the elements through 0x007186e0; the
+		// member's own destructor (0x0071bba0) is claimed with this type.
+		tSingleAccessWrapper< std::vector<int16> > field_08;
 		tProcedures field_20;
+#if defined( ASYNC_DATA_HANDLER_IMPL_FOLDED )
+		// MATCH-ONLY: the member's destructor (0x0071c040) is claimed with this element type.
+		tSingleAccessWrapper< std::vector< tCallback<unsigned long>* > > field_38;
+#else
 		tSingleAccessWrapper< std::vector<int16> > field_38;
+#endif
 		// HYPOTHESIS: the work item slot 3 queues on the thread pool.
 		tCallback<int32>* field_50;
 	};

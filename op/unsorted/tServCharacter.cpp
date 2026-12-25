@@ -79,11 +79,11 @@ template<> inline void tAccessPointer< std::vector< int >, tVectorWrapper >::Don
 
 // MATCH-ONLY: tOptex::tGuard, whose constructor StreamOut (0x0054231a) calls out of line
 // (0x0042a0e4); Optex.h defines it inline and VC6 would expand it here.
-class fn_0042a0e4_guard : public tOptex::tGuard
-{
-public:
-	fn_0042a0e4_guard( tOptex* optex );
-};
+#include "unsorted/fn_0042a0e4_guard.h"
+
+
+
+
 
 // MATCH-ONLY: the SDK's tAccessPointer::operator*, which StreamOut (0x0054231a) expands once. VC6
 // expands a function that holds a guard only for __forceinline, which it ignores on the

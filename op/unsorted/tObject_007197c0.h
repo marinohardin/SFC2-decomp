@@ -17,6 +17,8 @@ namespace nSwitch { class tObject_007197c0
 	public:
 		tObject_007197c0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 
+		// HYPOTHESIS: the destructor (0x007198a0); tImpl's destructor calls it before operator delete.
+		void fn_007198a0();
 		int16 fn_0071a460();
 		void fn_00719ad0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 		void fn_00719f30();

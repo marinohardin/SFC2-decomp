@@ -127,24 +127,24 @@ void fn_emit_0071c040( fn_0071c040_wrapper* wrapper )
 	wrapper->~fn_0071c040_wrapper();
 }
 
-// HYPOTHESIS: the owner and the node are unknown; the shape (an optex, a flag and a node that holds
-// another optex at +4) is the only evidence.
-class fn_0071c2f0_node
-{
-public:
-	int f00;
-	tOptex fOptex;
-};
+#include "unsorted/fn_0071c2f0_owner.h"
 
-class fn_0071c2f0_owner
-{
-public:
-	~fn_0071c2f0_owner();
 
-	tOptex fOptex;
-	int f14;
-	fn_0071c2f0_node* f18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0071c2f0
 fn_0071c2f0_owner::~fn_0071c2f0_owner()

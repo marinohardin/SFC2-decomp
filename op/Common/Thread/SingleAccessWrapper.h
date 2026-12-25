@@ -49,11 +49,13 @@ protected:
 	mutable tOptex fPointerOptex;
 };
 
+#if !defined( SINGLE_ACCESS_WRAPPER_OUT_OF_LINE_DESTRUCTOR )	// MATCH-ONLY: set by a unit whose original calls the destructor
 template< typename tPtrType >
 inline tSingleAccessWrapper<tPtrType>::~tSingleAccessWrapper()
 {
 	Delete();
 }
+#endif
 
 template< typename tPtrType >
 inline void tSingleAccessWrapper<tPtrType>::SetPointer( tPtrType* copy )
