@@ -567,6 +567,11 @@ tDir twFileSystemPart::mGetSpecialDir(tSession session, eSpecialDir which)
 #pragma inline_depth( 0 )
 void fn_emit_tVolIterator_copy( tVolIterator &iterator )
 { tVolIterator copy( iterator ); }
+// MATCH-ONLY: twIORequestQueueManager::mRequest (0x00634b50) stores no unwind state before it calls
+// tCookie's constructor, as the compiler had already compiled that inline function and knew that it
+// cannot throw. The earlier caller in the original's file is not recovered; this one stands for it.
+void fn_emit_tCookie()
+{ tCookie cookie; }
 #pragma inline_depth()
 
 #include "Tiger/tcglue.h"
