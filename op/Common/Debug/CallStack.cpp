@@ -4,7 +4,9 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
+#define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
 #include "Common/Thread/Thread.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
 // FUNCTION: STARFLEETOP 0x00711450
@@ -46,5 +48,16 @@ void tCallStack::StreamOut( nDataStore::tOutput& output ) const
 	for( int32u i = 0; i < fCallStackSize; i++ )
 	{
 		output << fCallStack[i];
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00711980
+void tCallStack::StreamIn( nDataStore::tInput& input )
+{
+	input >> fCallStackSize;
+
+	for( int32u i = 0; i < fCallStackSize; i++ )
+	{
+		input >> fCallStack[i];
 	}
 }

@@ -68,7 +68,11 @@ byte tBuffer::Get( iPos getPos ) const
 {
 	if( getPos >= Size() )
 	{
+#if defined( DATASTORE_BUFFER_FILE )	// MATCH-ONLY: the exe's file and line as constants, for a unit that emits Read out of line
+		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos, DATASTORE_BUFFER_FILE, 117 );
+#else
 		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos, __FILE__, __LINE__ );
+#endif
 	}
 
 	return fBuffer[getPos];
@@ -83,12 +87,16 @@ void tBuffer::Read( byte* data, int32 size, iPos getPos ) const
 // includes; the exe's exception carries that file and line (0x006fc090). Only a unit that
 // defines DATASTORE_BUFFER_READ_LINE gets them: a unit that emits Read out of line has its
 // source listing open the named file from the unit's folder, which fails outside this one.
+#if defined( DATASTORE_BUFFER_FILE )
+		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, DATASTORE_BUFFER_FILE, 129 );
+#else
 #if defined( DATASTORE_BUFFER_READ_LINE )
 #line 128 "DataStoreBuffer.cpp"
 #endif
 		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, __FILE__, __LINE__ );
 #if defined( DATASTORE_BUFFER_READ_LINE )
-#line 90 "DataStoreBuffer.h"
+#line 99 "DataStoreBuffer.h"
+#endif
 #endif
 	}
 
