@@ -106,29 +106,29 @@ void tState_Skirmish::fn_004817ef( int id )
 // The class is in unsorted/fn_00481a1c_List.h.
 #include "unsorted/fn_00481a1c_List.h"
 extern fn_00481a1c_List g_008949a0;
+long __fastcall fn_005c7fb3( char* param_1 );
 
 // HYPOTHESIS: __stdcall (the caller leaves its two arguments to the callee).
 // FUNCTION: STARFLEETOP 0x00481a1c
 bool __stdcall fn_00481a1c( int a, int b )
 {
 	bool found = false;
-	char *buffer = new char[0x1000];
-	fn_00481a1c_List *list = &g_008949a0;
-	int i = list->fn_0040a6cd( a, b, buffer, 0x80, 0x20 );
-	while (i--)
+	char (*names)[0x20] = new char[0x80][0x20];
+	int count = g_008949a0.fn_0040a6cd( a, b, names[0], 0x80, 0x20 );
+	while (count--)
 	{
 		tShipSpecs specs;
-		if (list->fn_0040a621( buffer + i * 0x20, &specs ))
+		bool exists = g_008949a0.fn_0040a621( names[count], &specs );
+		if (!exists)
+			continue;
+		long value = specs.m_5e0;
+		if (value <= fn_005c7fb3( (char *)&gObject_0090b730 ))
 		{
-			long value = specs.m_5e0;
-			if (value <= gObject_0090b730.fn_005c7fb3())
-			{
-				found = true;
-				break;
-			}
+			found = true;
+			break;
 		}
 	}
-	delete [] buffer;
+	delete [] names;
 	return found;
 }
 
@@ -150,8 +150,6 @@ int __stdcall fn_00481bf2( int id )
 		return -1;
 	}
 }
-
-long __fastcall fn_005c7fb3( char* param_1 );
 
 // HYPOTHESIS: true when the ship type of this name exists and its level is one the game allows.
 // FUNCTION: STARFLEETOP 0x00481c1d
