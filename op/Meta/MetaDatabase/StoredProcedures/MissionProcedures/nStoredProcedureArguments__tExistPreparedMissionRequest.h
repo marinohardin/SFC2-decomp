@@ -27,6 +27,8 @@ public:
 	tExistPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID id, bool flag );
 	// No destructor is declared: 0x00550868 stores no vftable, so it is the implicit one.
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	// Declared so that the class is not abstract; its body still has the name vfunction3.
+	virtual void StreamIn( nDataStore::tInput& input );
 	virtual void vfunction3( nDataStore::tInput& input );
 	// The constructor 0x0055089d copy-constructs this member from a tID argument.
 	nDatabase::tID fKey;
