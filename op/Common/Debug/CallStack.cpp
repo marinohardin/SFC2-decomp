@@ -5,11 +5,23 @@
 
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
+#include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
 #include "Common/Thread/Thread.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
+#include "unsorted/CSymbolEngine.h"
+#include <windows.h>
+#include <imagehlp.h>
 #include <algorithm>
+#include <vector>
+
+extern std::auto_ptr<CSymbolEngine> fSymbolEngine;
+
+// The callback StackWalk asks for a module's base address.
+DWORD __stdcall fn_00712370( HANDLE process, DWORD address );
+// Describes a code address in the text.
+DWORD ConvertAddress( DWORD address, char* text );
 
 // Tells which lines of a stack CompactStack drops.
 struct tCallStack::tCompactStackPred
@@ -118,4 +130,61 @@ void tCallStack::CompactStack()
 	}
 
 	fCallStackSize = newSize;
+}
+
+// FUNCTION: STARFLEETOP 0x007120a0
+void tCallStack::BuildCallStack()
+{
+	HANDLE process = ::GetCurrentProcess();
+
+	if( fSymbolEngine.get() == NULL )
+	{
+		fSymbolEngine = std::auto_ptr<CSymbolEngine>( new CSymbolEngine );
+		::SymSetOptions( ::SymGetOptions() | SYMOPT_LOAD_LINES );
+		fSymbolEngine.get()->field_4 = process;
+		if( !::SymInitialize( process, NULL, FALSE ) )
+		{
+			delete fSymbolEngine.release();
+		}
+	}
+
+	std::vector<DWORD> addresses;
+
+	CONTEXT context;
+	context.ContextFlags = CONTEXT_FULL;
+	if( ::GetThreadContext( ::GetCurrentThread(), &context ) )
+	{
+		STACKFRAME frame;
+		memset( &frame, 0, sizeof( frame ) );
+		frame.AddrPC.Offset = context.Eip;
+		frame.AddrPC.Mode = AddrModeFlat;
+		frame.AddrStack.Offset = context.Esp;
+		frame.AddrStack.Mode = AddrModeFlat;
+		frame.AddrFrame.Offset = context.Ebp;
+		frame.AddrFrame.Mode = AddrModeFlat;
+
+		for( int32u i = 0; i < kMaxStackTrace; i++ )
+		{
+			if( !::StackWalk( IMAGE_FILE_MACHINE_I386, process, process, &frame, &context, NULL,
+				::SymFunctionTableAccess, fn_00712370, NULL ) )
+			{
+				break;
+			}
+
+			if( frame.AddrPC.Offset != 0 )
+				addresses.push_back( frame.AddrPC.Offset );
+		}
+
+		fCallStackSize = 0;
+		for( std::vector<DWORD>::iterator it = addresses.begin(); it != addresses.end(); it++ )
+		{
+			char text[520];
+			ConvertAddress( *it, text );
+			if( fCallStackSize >= kMaxStackTrace )
+				break;
+
+			fCallStack[fCallStackSize] = text;
+			fCallStackSize++;
+		}
+	}
 }

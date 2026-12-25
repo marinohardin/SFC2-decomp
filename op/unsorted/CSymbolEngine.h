@@ -14,9 +14,12 @@ class CSymbolEngine
 public:
 	virtual ~CSymbolEngine();
 	void* scalar_deleting_destructor(unsigned char flags);
+
+	// The process handle tCallStack::BuildCallStack (0x007120a0) also gives to SymInitialize.
+	void*	field_4;
 };
 
-// HYPOTHESIS: 4 bytes; no allocation confirms it.
-typedef char CSymbolEngine_size_is_0x4[ sizeof( CSymbolEngine ) == 0x4 ? 1 : -1 ];
+// BuildCallStack allocates 8 bytes.
+typedef char CSymbolEngine_size_is_0x8[ sizeof( CSymbolEngine ) == 0x8 ? 1 : -1 ];
 
 #endif

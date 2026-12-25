@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+class fn_00714cb0_elem;
 namespace nSwitch { class tSwitchDirectory; }
 
 // RTTI at 0x007bb820. The constructor calls tRefCount at 0x0071d982.
@@ -57,6 +58,12 @@ typedef char nSwitch_tInterSwitchConnection_size_is_0xd0[ sizeof( nSwitch::tInte
 namespace nSwitch { class tSwitchDirectory : public tRefCount
 {
 public:
+	// 0x0071eb90. HYPOTHESIS: the second argument is the default pipe; the tSwitch constructor
+	// (0x007136f0) passes its object directory and an empty pointer.
+	tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe );
+	// HYPOTHESIS: 0x00720d30; the tSwitch constructor hands its result to slot 11 of the object
+	// directory.
+	int32u fn_00720d30();
 	// HYPOTHESIS: public access. The caller tests AL at 0x00713eed.
 	bool fn_0071f160();
 	// HYPOTHESIS: public void member. Initiates shutdown on the connected pipes.

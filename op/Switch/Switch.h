@@ -7,21 +7,25 @@
 #define Switch_h
 
 #include "Common/DataStore/DataStorePre.h"
+#include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
+
+class fn_00714cb0_elem;
 
 namespace nSwitch
 {
 
 	class tUniqueName;
-	class tDataHandler;
+	class tSwitchDirectory;
 
 	// Name from the exe's RTTI (.?AVtSwitch@nSwitch@@).
 	// HYPOTHESIS: fn_00713b20 returns the switch (its assertion reads fSwitch); fn_00714020
 	// streams an object to the destination. Meta/MetaDatabase/AsyncDatabaseProcedures/Single/
 	// AsyncDBSingle.cpp still holds a local copy of this declaration.
-	class tSwitch
+	class tSwitch : public tDataHandler
 	{
 	public:
+		tSwitch();	// 0x007136f0
 		virtual ~tSwitch();
 		// MATCH-ONLY: the compiler's deleting destructor (0x00713850), written out as a member.
 		void* scalar_deleting_destructor(unsigned char flags);
@@ -46,6 +50,23 @@ namespace nSwitch
 		// passes NULL for the object.
 		void fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object );
 		void fn_00714020( tAddress* destination, int flags, const nDataStore::tStreamable* object );
+
+	protected:
+		// The members the constructor fills after tDataHandler's 0xb4 bytes.
+		// +0xb4: a tCentralObjectDirectory. HYPOTHESIS: the smart pointer's functions (0x00714cb0,
+		// 0x00714cd0) are claimed on a placeholder element, so the member has its type.
+		tSmartPtr<fn_00714cb0_elem>	f_b4;
+		// +0xb8
+		tSmartPtr<tSwitchDirectory>	f_b8;
+		// +0xbc: built true.
+		tInterlockedScalar<bool>	f_bc;
+		// HYPOTHESIS: a smart pointer, built empty; the constructor's exception states show a
+		// member with a destructor here. What it points to is not recovered.
+		tSmartPtr<tRefCount>	f_dc;
+		// HYPOTHESIS: three words, built 60, 0 and 0; their types are not recovered.
+		int32	f_e0;
+		int32	f_e4;
+		int32	f_e8;
 	};
 
 };
