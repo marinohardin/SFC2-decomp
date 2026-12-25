@@ -61,8 +61,9 @@ public:
 	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
 	// that this header does not need <string>.
 	char	m_1508[0x10];
-	// HYPOTHESIS: 0x0052c03b calls it on the object's own record with the record it fills.
-	void	fn_0052c08f(C_0052ccf9 *aRecord);
+	// HYPOTHESIS: 0x0052c03b calls it on the object's own record with the record it fills; it
+	// returns this, as an assignment does.
+	C_0052ccf9 &	fn_0052c08f(C_0052ccf9 *aRecord);
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
@@ -104,6 +105,8 @@ public:
 	void fn_0052c995();
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
+	// HYPOTHESIS: loads the script library of this name; false when that fails.
+	bool fn_0052bf92(const char *aName);
 	C_0052ccf9 *fn_0052ccf9();
 	// HYPOTHESIS: takes the first member of the object at 0x00c2f468 (0x005351c1).
 	void fn_0052c03b(fn_0052b2d1_Member *aMember);
@@ -136,7 +139,8 @@ public:
 	const tString &fn_0052da80(int a, int rank);
 	int fn_0052da93(int a, int rank);
 
-	// HYPOTHESIS: only the members 0x0052bf32 writes or reads are placed.
+	// HYPOTHESIS: only the members 0x0052be58, 0x0052bf32 and 0x0052bf92 use are placed; the
+	// arrays have an entry per team (0x0052c5e6, 0x0052c64e).
 	char	m_00[0x34];
 	fn_0052dbc7_owner	m_34;
 	char	m_40[0x44 - 0x40];
@@ -144,6 +148,13 @@ public:
 	fn_0052e3a5_owner *	m_48;
 	char	m_4c[0xa8 - 0x4c];
 	bool	m_a8;
+	bool	m_a9[20];
+	bool	m_bd[20];
+	bool	m_d1[20];
+	int		m_e8[20];
+	int		m_138[20];
+	char	m_188[0x32c - 0x188];
+	bool	m_32c;
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

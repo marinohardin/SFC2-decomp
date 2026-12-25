@@ -36,6 +36,71 @@ bool tObject_0096ed60::fn_0052c03b(C_0052ccf9 *aRecord)
 	return true;
 }
 
+#include "unsorted/tSetupScript.h"
+
+// HYPOTHESIS: the record is the class of tSetupScript's members (0x005297a0 builds it) under a
+// second name, and this is its memberwise assignment, likely the one the compiler writes.
+// MATCH-ONLY: written out, because 0x0052c03b calls it by this name; a plain assignment of the
+// record here only calls the compiler's own copy of this code.
+// FUNCTION: STARFLEETOP 0x0052c08f
+C_0052ccf9 &C_0052ccf9::fn_0052c08f(C_0052ccf9 *aRecord)
+{
+	int i;
+
+	// MATCH-ONLY: cast in place; through two local pointers VC6 swaps base and index in four
+	// addresses.
+#define TO		((fn_0052b2d1_Member *)this)
+#define FROM	((const fn_0052b2d1_Member *)aRecord)
+	TO->m_0 = FROM->m_0;
+	TO->m_10 = FROM->m_10;
+	TO->m_14 = FROM->m_14;
+	TO->m_18 = FROM->m_18;
+	TO->m_1c = FROM->m_1c;
+	TO->m_20 = FROM->m_20;
+	TO->m_24 = FROM->m_24;
+	TO->m_28 = FROM->m_28;
+	for (i = 0; i < 26; i++)
+		TO->m_2c[i] = FROM->m_2c[i];
+	for (i = 0; i < 26; i++)
+		TO->m_94[i] = FROM->m_94[i];
+	TO->m_fc = FROM->m_fc;
+	TO->m_100 = FROM->m_100;
+	TO->m_104 = FROM->m_104;
+	TO->m_108 = FROM->m_108;
+	TO->m_10c = FROM->m_10c;
+	for (i = 0; i < 3; i++)
+		TO->m_110[i] = FROM->m_110[i];
+	for (i = 0; i < 3; i++)
+		TO->m_11c[i] = FROM->m_11c[i];
+	TO->m_1f4 = FROM->m_1f4;
+	for (i = 0; i < 11; i++)
+		TO->m_1f8[i] = FROM->m_1f8[i];
+	TO->m_224 = FROM->m_224;
+	for (i = 0; i < 20; i++)
+		TO->m_228[i] = FROM->m_228[i];
+	TO->m_3b8 = FROM->m_3b8;
+	TO->m_3bc = FROM->m_3bc;
+	for (i = 0; i < 16; i++)
+		TO->m_3c0[i] = FROM->m_3c0[i];
+	TO->m_400 = FROM->m_400;
+	for (i = 0; i < 60; i++)
+		TO->m_404[i] = FROM->m_404[i];
+	TO->m_14e4 = FROM->m_14e4;
+	TO->m_14e8 = FROM->m_14e8;
+	TO->m_14ec = FROM->m_14ec;
+	TO->m_14f0 = FROM->m_14f0;
+	TO->m_14f4 = FROM->m_14f4;
+	TO->m_14f8 = FROM->m_14f8;
+	TO->m_1508 = FROM->m_1508;
+	TO->m_1518 = FROM->m_1518;
+	TO->m_151c = FROM->m_151c;
+	TO->m_1520 = FROM->m_1520;
+	TO->m_1524 = FROM->m_1524;
+#undef FROM
+#undef TO
+	return *this;
+}
+
 // HYPOTHESIS: an entry of the vector at +0x34: a flag and a 12-byte key, 0x18 bytes in all.
 struct fn_0052c36b_entry
 {
