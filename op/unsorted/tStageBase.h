@@ -37,6 +37,12 @@ public:
 	virtual ~tStageBase();	// 0x006935b0
 	// 0x004d3b8d: slot 31, tObjBase's.
 	virtual void vfunction32( const tRect *area );
+	// 0x00694030: slot 1, tObjBase's.
+	virtual bool vfunction2( tObjBase *a );
+	// HYPOTHESIS: two further virtuals of the stages, declared non-virtual here: each takes the
+	// queued events off tEvtMgr; 0x006939b0 hands each to slot 30 first.
+	void fn_00693950();
+	void fn_006939b0();
 
 	char field_60[ 4 ];	// HYPOTHESIS: a pointer to an object the stage owns (0x006935b0)
 	int field_64[ 0x100 ];
