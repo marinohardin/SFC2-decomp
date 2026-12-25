@@ -66,6 +66,7 @@ struct fn_0050ac31_Object
 	};
 
 	void fn_0050ac31(tStream_Base *stream);
+	void fn_0050acb6(tStream_Base *stream);	// the header alone
 };
 
 // Writes the surface to the next screenshot file as a bitmap, then deletes the surface.
@@ -230,6 +231,69 @@ struct fn_0050ad96_Object
 
 	void fn_0050ad96(tStream_Base *stream);
 };
+
+// HYPOTHESIS: inline writers that take the value by copy and are chained, as the shared stack slots show; operator<< is a guess.
+inline tStream_Base& operator<<(tStream_Base& stream, unsigned char value)
+{
+	stream.mByteOutput(&value, sizeof(value));
+	return stream;
+}
+
+inline tStream_Base& operator<<(tStream_Base& stream, unsigned short value)
+{
+	stream.mByteOutput(&value, sizeof(value));
+	return stream;
+}
+
+inline tStream_Base& operator<<(tStream_Base& stream, unsigned long value)
+{
+	stream.mByteOutput(&value, sizeof(value));
+	return stream;
+}
+
+inline tStream_Base& operator<<(tStream_Base& stream, long value)
+{
+	stream.mByteOutput(&value, sizeof(value));
+	return stream;
+}
+
+// FUNCTION: STARFLEETOP 0x0050abac
+void fn_0050abac_Object::fn_0050abac(tStream_Base *stream)
+{
+	*stream << m00[0] << m00[1];
+	*stream << m02;
+	*stream << m06 << m08;
+	*stream << m0a;
+}
+
+// FUNCTION: STARFLEETOP 0x0050ac31
+void fn_0050ac31_Object::fn_0050ac31(tStream_Base *stream)
+{
+	fn_0050acb6(stream);
+	if (m10 == 3) {
+		unsigned long a = masks[0];
+		stream->mByteOutput(&a, 4);
+		unsigned long b = masks[1];
+		stream->mByteOutput(&b, 4);
+		unsigned long c = masks[2];
+		stream->mByteOutput(&c, 4);
+	} else if (m0e <= 8) {
+		int count = m20;
+		if (count == 0)
+			count = 256;
+		for (int i = 0; i < count; i++)
+			((fn_0050ad96_Object*)m28[i])->fn_0050ad96(stream);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0050acb6
+void fn_0050ac31_Object::fn_0050acb6(tStream_Base *stream)
+{
+	*stream << m00 << m04 << m08;
+	*stream << m0c << m0e << m10;
+	*stream << m14 << m18 << m1c;
+	*stream << m20 << m24;
+}
 
 // FUNCTION: STARFLEETOP 0x0050ad96
 void fn_0050ad96_Object::fn_0050ad96(tStream_Base *stream)
