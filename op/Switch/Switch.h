@@ -10,6 +10,8 @@
 #include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+class fn_00713a20_e4_object;
+class fn_00713a20_e8_object;
 class fn_00714cb0_elem;
 
 namespace nSwitch
@@ -17,6 +19,7 @@ namespace nSwitch
 
 	class tUniqueName;
 	class tSwitchDirectory;
+	class tInterSwitchConnection;
 
 	// Name from the exe's RTTI (.?AVtSwitch@nSwitch@@).
 	// HYPOTHESIS: fn_00713b20 returns the switch (its assertion reads fSwitch); fn_00714020
@@ -26,6 +29,8 @@ namespace nSwitch
 	{
 	public:
 		tSwitch();	// 0x007136f0
+		// 0x00713890. The argument is the default pipe the switch directory is built with.
+		tSwitch( tSmartPtr<tInterSwitchConnection> defaultPipe );
 		virtual ~tSwitch();
 		// MATCH-ONLY: the compiler's deleting destructor (0x00713850), written out as a member.
 		void* scalar_deleting_destructor(unsigned char flags);
@@ -63,10 +68,11 @@ namespace nSwitch
 		// HYPOTHESIS: a smart pointer, built empty; the constructor's exception states show a
 		// member with a destructor here. What it points to is not recovered.
 		tSmartPtr<tRefCount>	f_dc;
-		// HYPOTHESIS: three words, built 60, 0 and 0; their types are not recovered.
+		// HYPOTHESIS: built 60; its type is not recovered.
 		int32	f_e0;
-		int32	f_e4;
-		int32	f_e8;
+		// Two objects the destructor (0x00713a20) deletes; their classes are not recovered.
+		fn_00713a20_e4_object	*f_e4;
+		fn_00713a20_e8_object	*f_e8;
 	};
 
 };
