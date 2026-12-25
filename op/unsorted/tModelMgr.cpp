@@ -2,6 +2,9 @@
 #include <map>
 #include "Common/Crypto/CRC32.h"
 
+// MATCH-ONLY: the list's destructor is a specialization in fn_0042D5FF.cpp.
+template<> std::list<long>::~list();
+
 // The base is tCRC32 by RTTI; the constructor calls tCRC32's and stores the vtable 0x007983cc.
 class tModelMgr : public tCRC32
 {
