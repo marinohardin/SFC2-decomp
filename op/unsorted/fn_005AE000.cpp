@@ -10,9 +10,12 @@
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_005b76c9_class.h"
 #include "unsorted/fn_00715500_Object.h"
 #include "unsorted/nAsyncMapProcedures__tMoveAccepted.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/tCurrentTime.h"	// tCurrentTime, whose name 0x0055f269 has
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tSpecEntry.h"
 
 // HYPOTHESIS: the string unsorted/fn_005ADEF0.cpp defines; its name is not known.
@@ -54,4 +57,29 @@ void nAsyncMapProcedures::tMoveAccepted::fn_005ae07c( const nDataStore::tBuffer*
 	nStoredProcedureArguments::tMetaMapMoveRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ),
 		*(const nDatabase::tID*)( (tIDOwner&)field_48 ).fn_0058c2e1(), tHexPoint(), 0 );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x30, &request );
+}
+
+// The callback for message 8, the answer to the move: gives the map controller the character's new
+// hex and passes the result on to the client, with no time left.
+// HYPOTHESIS: field_44 is the map controller, which 0x005b89d8 is claimed on as fn_005b76c9_class.
+// MATCH-ONLY: the casts reach the response's folded getters, as in 0x005ae07c above, and the hex's
+// first coordinate (0x0055f269) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005ae2a5
+void nAsyncMapProcedures::tMoveAccepted::fn_005ae2a5( const nDataStore::tBuffer* buffer )
+{
+	nDataStore::tInput input( buffer );
+	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse moved;
+	input >> moved;
+
+	fn_00719050();
+
+	( (fn_005b76c9_class*)field_44 )->fn_005b89d8( (const nDatabase::tID&)( (tMetaClientMapQueue&)moved ).fn_0058c2e1(),
+		( (tCurrentTime&)( (tSpecEntry&)moved ).fn_0055d2b3() ).fn_0055f269(),
+		( (const tHexPoint&)( (tSpecEntry&)moved ).fn_0055d2b3() ).fn_005e8f21() );
+
+	nStoredProcedureArguments::tMetaMapMoveRequest::tMetaMapMoveResponse response(
+		(const nDatabase::tID&)( (tMetaClientMapQueue&)moved ).fn_0058c2e1(),
+		(const tHexPoint&)( (tSpecEntry&)moved ).fn_0055d2b3(), 0, "" );
+	response.fn_00716310( (int32)( (nException::tBaseException&)moved ).tBaseException::GetFile() );
+	field_1c->fn_00714020( nSwitch::tSwitch::fn_00713b20()->fn_00713fd0( field_90 ).Get(), 4, &response );
 }

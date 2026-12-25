@@ -126,6 +126,9 @@ public:
 	int fn_005baa25( const std::string& param_1 );
 	// HYPOTHESIS: taken to be this class's: same optex, and it indexes the vectors at +0x650.
 	tHexPoint fn_005bb183( int param_1 );
+	// HYPOTHESIS: taken to be this class's: the AI move procedure (0x005ae6ac) calls it on the
+	// controller with a character's number (0x005434a3) and hex, and moves it to the hex returned.
+	tHexPoint fn_005bb2f7( int param_1, const tHexPoint& param_2 );
 	// The callback the constructor builds (tMemberCallback<tMapCtlrS, unsigned long>, RTTI).
 	void fn_005bbb07( unsigned long param_1 );
 	// HYPOTHESIS: the member types follow the destructor; the ranges kept as char arrays are
