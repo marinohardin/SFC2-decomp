@@ -58,6 +58,12 @@ public:
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c1989: the override of tControl's slot 41.
 	virtual void *vfunction41();
+#ifdef fn_tValueBtn_cpp	// MATCH-ONLY: declared in every unit they change 0x0048eb9f
+	// 0x00686ec0 (ret 4): the override of slot 21; wraps the state into 0 to field_140.
+	virtual void vfunction21( int n );
+	// 0x00686e50 (ret 4): the override of tNotifiee's slot 1.
+	virtual void vfunction1( long param_1 );
+#endif
 	// 0x004c96c2: tControl's slot 42, then 0x00685fc0 on field_144.
 	virtual void vfunction42();
 	// 0x00686ef0 (ret 4), described above; the override of tControl's slot 43.

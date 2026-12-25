@@ -37,6 +37,9 @@ tVisObject::tVisObject()
 	field_60 = 0;
 }
 
+// The compiler's deleting destructor of tVisSprite.
+// FUNCTION: STARFLEETOP 0x006870d0 ??_GtVisSprite@@UAEPAXI@Z
+
 // The implicit destructor of tVisSprite, which 0x006870d0 calls.
 // FUNCTION: STARFLEETOP 0x006870f0 ??1tVisSprite@@UAE@XZ
 
@@ -53,4 +56,11 @@ void fn_emit_006870f0( tVisSprite *p )
 // FUNCTION: STARFLEETOP 0x00687140
 tPushRect::~tPushRect()
 {
+}
+
+// MATCH-ONLY: exists only to make this unit emit tVisSprite's vftable, and with it the deleting
+// destructor above; not a function of the original.
+tVisSprite *fn_emit_006870d0()
+{
+	return new tVisSprite;
 }

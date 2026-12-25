@@ -44,3 +44,12 @@ void tTextButton::vfunction37( tAsset *asset )
 		fn_006868e0( button->field_B0 );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00686c20
+bool tTextButton::vfunction48( const tString &text )
+{
+	field_1b4 = text;
+	if ( field_0C && !field_34.mIsEmpty() )
+		field_0C->vfunction32( &field_34 );
+	return true;
+}

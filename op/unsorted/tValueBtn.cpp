@@ -98,3 +98,35 @@ void tValueBtn::vfunction37( tAsset *asset )
 		}
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00686e50
+void tValueBtn::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 2:
+		vfunction15( true );
+		break;
+	case 1:
+		vfunction15( false );
+	case 3:
+		tValue<long> *value = dynamic_cast< tValue<long> * >( field_0x4 );
+		if ( value )
+			vfunction21( value->m18 );
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00686ec0
+void tValueBtn::vfunction21( int n )
+{
+	if ( n < 0 )
+		n = field_140;
+	if ( n > field_140 )
+		n = 0;
+	if ( n != field_70 )
+	{
+		field_70 = n;
+		vfunction42();
+	}
+}
