@@ -158,6 +158,131 @@ void fn_004bf6b9_owner::fn_004cb12a()
 	}
 }
 
+// The control factories, one for each class the interface files name.
+// HYPOTHESIS: 0x004c49e5, 0x004c07a3, 0x004c4886 and 0x004c9c86 are declared from the names they
+// are registered under; the class of the first one is not known.
+class tGauge *fn_004c3dc9();
+class tVertGauge *fn_004c3dfe();
+class tCaptureGauge *fn_004ca3a5();
+class tVariableBtn *fn_004d4fcb();
+class tWeaponButton *fn_004d5913();
+class tA3WeaponButton *fn_004d5ffe();
+class tRepairBtn *fn_004d6978();
+class fn_004c987b_object *fn_004c987b();
+class tA3WpPnlBtn *fn_004c9a43();
+class fn_004d68ec_object *fn_004d68ec();
+class tHitNRunBtn *fn_004d6a4f();
+class tFlashShuttle *fn_004d6bb7();
+class tTransporterButton *fn_004d6da8();
+class tVisObject *fn_004c49e5();
+class tVarButtonGroup *fn_004beaba();
+class tTallyButton *fn_004ca305();
+class tFlashButton *fn_004c9ec0();
+class tFlashPToggle *fn_004c91d9();
+class tFlashWeaponButton *fn_004c9d02();
+class tFlashVarButton *fn_004ca03e();
+class tTallyGroup *fn_004bf2c3();
+class fn_004bf3d3_owner *fn_004bf3d3();
+class tFleetEntry *fn_004c249a();
+class tSFCRadio *fn_004bef4d();
+class tMultiSelGroup *fn_004bedc4();
+class fn_004c9b6b_object *fn_004c9b6b();
+class fn_004c8ea3_object *fn_004c8ea3();
+class tDragBar *fn_004c07a3();
+class tShipSpeedBar *fn_004c0bae();
+class tAmbientLightBar *fn_004c0a12();
+class tPushToggle *fn_004c8f19();
+class tDisableToggle *fn_004c9306();
+class fn_004c9677_object *fn_004c9677();
+class tMultiStateSel *fn_004c96f7();
+class tGameSpeedBar *fn_004c0c2a();
+class tTurnRateBar *fn_004c0dbc();
+class tChargeRateBar *fn_004c0f6e();
+class tSoundVolBar *fn_004c1120();
+class tMusicVolBar *fn_004c122c();
+class tVoiceVolBar *fn_004c1338();
+class tScrollSpeedBar *fn_004c1444();
+class tSpeedGauge *fn_004c444a();
+class tPowerGauge *fn_004c4727();
+class tSystemGauge *fn_004c4886();
+class t2DMapControl *fn_004ce58e();
+class tMetaMapControl *fn_005e2f60();
+class tMouseOverBtn *fn_004c9c86();
+class fn_004ca630_class *fn_004ca5fb();
+class tDropList *fn_004c16ba();
+class tVisObject *fn_004ca902();
+class tSFCFireButton *fn_004caa57();
+class tHKEntry *fn_004cce31();
+class tHKButton *fn_004ccdc0();
+class tSFCPushBtn *fn_004ccb2d();
+class tSFCStatic *fn_004ccb62();
+
+// HYPOTHESIS: files a control factory under the name the interface files use; the return types.
+typedef tVisObject *(*fn_00683b30_factory)();
+void fn_00683b30( const char *name, fn_00683b30_factory factory );
+
+// HYPOTHESIS: registers the game's own controls.
+// FUNCTION: STARFLEETOP 0x004cb14a
+void fn_004cb14a()
+{
+	fn_00683b30( "Gauge", (fn_00683b30_factory) fn_004c3dc9 );
+	fn_00683b30( "VGauge", (fn_00683b30_factory) fn_004c3dfe );
+	fn_00683b30( "CaptureGauge", (fn_00683b30_factory) fn_004ca3a5 );
+	fn_00683b30( "VarButton", (fn_00683b30_factory) fn_004d4fcb );
+	fn_00683b30( "WeapButton", (fn_00683b30_factory) fn_004d5913 );
+	fn_00683b30( "A3WeapStatus", (fn_00683b30_factory) fn_004d5ffe );
+	fn_00683b30( "RepairButton", (fn_00683b30_factory) fn_004d6978 );
+	fn_00683b30( "ArcButton", (fn_00683b30_factory) fn_004c987b );
+	fn_00683b30( "A3WpPnlBtn", (fn_00683b30_factory) fn_004c9a43 );
+	fn_00683b30( "ShieldButton", (fn_00683b30_factory) fn_004d68ec );
+	fn_00683b30( "HitNRunButton", (fn_00683b30_factory) fn_004d6a4f );
+	fn_00683b30( "ShuttleButton", (fn_00683b30_factory) fn_004d6bb7 );
+	fn_00683b30( "TransButton", (fn_00683b30_factory) fn_004d6da8 );
+	fn_00683b30( "TransGauge", (fn_00683b30_factory) fn_004c49e5 );
+	fn_00683b30( "VBtnGrp", (fn_00683b30_factory) fn_004beaba );
+	fn_00683b30( "TallyBtn", (fn_00683b30_factory) fn_004ca305 );
+	fn_00683b30( "FlashBtn", (fn_00683b30_factory) fn_004c9ec0 );
+	fn_00683b30( "FlashPToggle", (fn_00683b30_factory) fn_004c91d9 );
+	fn_00683b30( "FlashWeaponBtn", (fn_00683b30_factory) fn_004c9d02 );
+	fn_00683b30( "FlashVarBtn", (fn_00683b30_factory) fn_004ca03e );
+	fn_00683b30( "TallyGroup", (fn_00683b30_factory) fn_004bf2c3 );
+	fn_00683b30( "MarineGrp", (fn_00683b30_factory) fn_004bf3d3 );
+	fn_00683b30( "FleetEntry", (fn_00683b30_factory) fn_004c249a );
+	fn_00683b30( "SFCRadio", (fn_00683b30_factory) fn_004bef4d );
+	fn_00683b30( "MultiSelGrp", (fn_00683b30_factory) fn_004bedc4 );
+	fn_00683b30( "NonSelectBtn", (fn_00683b30_factory) fn_004c9b6b );
+	fn_00683b30( "QuickChargeBtn", (fn_00683b30_factory) fn_004c8ea3 );
+	fn_00683b30( "DragBar", (fn_00683b30_factory) fn_004c07a3 );
+	fn_00683b30( "ShipSpeedBar", (fn_00683b30_factory) fn_004c0bae );
+	fn_00683b30( "AmbientLightBar", (fn_00683b30_factory) fn_004c0a12 );
+	fn_00683b30( "PushToggle", (fn_00683b30_factory) fn_004c8f19 );
+	fn_00683b30( "DisToggle", (fn_00683b30_factory) fn_004c9306 );
+	fn_00683b30( "MultiStateText", (fn_00683b30_factory) fn_004c9677 );
+	fn_00683b30( "MultiStateSel", (fn_00683b30_factory) fn_004c96f7 );
+	fn_00683b30( "GameSpeedBar", (fn_00683b30_factory) fn_004c0c2a );
+	fn_00683b30( "TurnRateBar", (fn_00683b30_factory) fn_004c0dbc );
+	fn_00683b30( "ChargeRateBar", (fn_00683b30_factory) fn_004c0f6e );
+	fn_00683b30( "SoundVolBar", (fn_00683b30_factory) fn_004c1120 );
+	fn_00683b30( "MusicVolBar", (fn_00683b30_factory) fn_004c122c );
+	fn_00683b30( "VoiceVolBar", (fn_00683b30_factory) fn_004c1338 );
+	fn_00683b30( "ScrollSpeedBar", (fn_00683b30_factory) fn_004c1444 );
+	fn_00683b30( "SpeedGauge", (fn_00683b30_factory) fn_004c444a );
+	fn_00683b30( "PowerGauge", (fn_00683b30_factory) fn_004c4727 );
+	fn_00683b30( "SystemGauge", (fn_00683b30_factory) fn_004c4886 );
+	fn_00683b30( "A3_2DMapCntl", (fn_00683b30_factory) fn_004ce58e );
+	fn_00683b30( "MetaMapCntl", (fn_00683b30_factory) fn_005e2f60 );
+	fn_00683b30( "MouseOverBtn", (fn_00683b30_factory) fn_004c9c86 );
+	fn_00683b30( "CloakBtn", (fn_00683b30_factory) fn_004ca5fb );
+	fn_00683b30( "DropList", (fn_00683b30_factory) fn_004c16ba );
+	fn_00683b30( "QTRect", (fn_00683b30_factory) fn_004ca902 );
+	fn_00683b30( "FireButton", (fn_00683b30_factory) fn_004caa57 );
+	fn_00683b30( "HKEntry", (fn_00683b30_factory) fn_004cce31 );
+	fn_00683b30( "HKButton", (fn_00683b30_factory) fn_004ccdc0 );
+	fn_00683b30( "SFCPushBtn", (fn_00683b30_factory) fn_004ccb2d );
+	fn_00683b30( "SFCStatic", (fn_00683b30_factory) fn_004ccb62 );
+	fn_00683b30( "SFCText", (fn_00683b30_factory) fn_004ccb62 );
+}
+
 // HYPOTHESIS: files a value object under a name, reading the setting "UIDebug" first.
 // FUNCTION: STARFLEETOP 0x004cb4a7
 void fn_004bf6b9_owner::fn_004cb4a7( long arg1, long arg2 )
