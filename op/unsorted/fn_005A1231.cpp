@@ -10,16 +10,19 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005a211e_Iterator.h"
 #include "unsorted/nAsyncScoreProcedures__tPostMissionTeamUpdate.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tKillCharactersRequest__tKillCharactersResponse.h"
 #include "unsorted/nStoredProcedureArguments__tKillShipsRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMissionMatchEvent.h"
 #include "unsorted/nStoredProcedureArguments__tRequestAssignCombatDamagePrestige.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tNotifierAgent.h"
+#include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tShip.h"
 #include "unsorted/tSpecEntry.h"	// tSpecEntry, whose name 0x0055d2b3 has
 
@@ -34,6 +37,13 @@ typedef std::map<long, tShip>::_Imp fn_005a1a83_tree;
 template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::erase( iterator _F, iterator _L );
 // MATCH-ONLY: the constructor below calls the _Init specialized at the end of the unit.
 template<> void fn_005a1a83_tree::_Init();
+// MATCH-ONLY: operator[] calls the insert, and the insert the node insert, specialized below.
+template<> fn_005a1a83_tree::_Pairib fn_005a1a83_tree::insert( const value_type& _V );
+template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
+
+// The construct helper of the tree's value is defined in unsorted/fn_005A2000.cpp.
+struct fn_005a2162_value;
+void fn_005a2162( fn_005a2162_value *p, const fn_005a2162_value &v );
 
 #include "unsorted/fn_0048350d_Elem.h"
 
@@ -157,6 +167,18 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a1576( const nDataStor
 	}
 }
 
+// Slot 4: sends the event about the character's mission, unless field_54 is set.
+// HYPOTHESIS: the meaning of the event's value 3 is not known.
+// FUNCTION: STARFLEETOP 0x005a16d9
+void nAsyncScoreProcedures::tPostMissionTeamUpdate::vfunction5()
+{
+	if( !field_54 )
+	{
+		nStoredProcedureArguments::tMissionMatchEvent event( field_44, 3 );
+		field_1c->fn_00714020( fn_005d27f1()->fn_005d2ff1().Get(), 2, &event );
+	}
+}
+
 // HYPOTHESIS: the range insert of the ship vector of unsorted/fn_00483000.cpp.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x005a176e
@@ -270,6 +292,36 @@ template<> void fn_005a1a83_tree::iterator::_Inc()
 		if ( _Right( _Ptr ) != _P )
 			_Ptr = _P;
 	}
+}
+
+// MATCH-ONLY: the library's insert, written as a specialization so the copy's body sits here; the
+// cast calls the iterator's decrement under the name 0x005a211e is claimed with.
+// HYPOTHESIS: the original's map orders its keys with std::greater<long>, as this insert and the
+// node insert 0x005a1fac compare them; the casts of key_compare keep the tree's claimed names.
+// FUNCTION: STARFLEETOP 0x005a1b95
+template<> fn_005a1a83_tree::_Pairib fn_005a1a83_tree::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = ( (const std::greater<long>&)key_compare )( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	else
+		( (fn_005a211e_Iterator&)_P ).fn_005a211e();
+	if ( ( (const std::greater<long>&)key_compare )( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( _Insert( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
 }
 
 // MATCH-ONLY: the library's single-element erase, written as a specialization so the copy's body
@@ -420,6 +472,82 @@ template<> void fn_005a1a83_tree::_Init()
 	_Head = _Buynode( _Nil, _Red );
 	_Lmost() = _Head, _Rmost() = _Head;
 	_Size = 0;
+}
+
+// MATCH-ONLY: the library's node insert, written as a specialization so the copy's body sits here;
+// the casts call the value's construct helper under the name 0x005a2162 is claimed with.
+// 0x00556fd0 and 0x00558526 are the rotations.
+// FUNCTION: STARFLEETOP 0x005a1fac
+template<> fn_005a1a83_tree::iterator fn_005a1a83_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	fn_005a2162( (fn_005a2162_value*)&_Value( _Z ), (const fn_005a2162_value&)_V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || ( (const std::greater<long>&)key_compare )( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
 }
 
 template class std::map<long, tShip>;
