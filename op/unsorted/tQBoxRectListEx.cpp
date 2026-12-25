@@ -18,3 +18,25 @@ tQBoxRectListEx::~tQBoxRectListEx()
 		field_04 = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00672a60
+char* tQBoxRectListEx::fn_00672a60()
+{
+	field_10 = 0;
+	if( field_08 > 0 )
+	{
+		field_10 = 1;
+		return field_04;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00672a80
+char* tQBoxRectListEx::fn_00672a80()
+{
+	if( field_10 < field_08 )
+	{
+		return field_04 + field_10++ * 16;
+	}
+	return 0;
+}

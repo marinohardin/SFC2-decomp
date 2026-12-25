@@ -20,3 +20,14 @@
 fn_00604930_object::~fn_00604930_object()
 {
 }
+
+#include "unsorted/tLiveHelpTopic.h"
+
+// FUNCTION: STARFLEETOP 0x00604e08
+tLiveHelpTopic::tLiveHelpTopic( std::string param_1, std::string param_2, tCallback<long>* callback,
+	long param_4 ) :
+	tHelpTopic( param_1, param_2 ),
+	m24( callback ),
+	m28( param_4 )
+{
+}
