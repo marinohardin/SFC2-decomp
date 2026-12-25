@@ -24,6 +24,22 @@ struct fn_0045d652_entry
 extern fn_0045d652_entry g_00843980[];
 extern const char *g_00843a78[6];
 
+// MATCH-ONLY: the object at 0x0084b47c as 0x0045d7c4 calls it. Only the slot's place is used; the
+// shared class declares the slot without its argument, which 0x004dae0e needs to match.
+// HYPOTHESIS: slot 25 (offset 0x64) takes one argument, 0x65 plus the academy entry's index.
+class fn_0045d7c4_object
+{
+public:
+	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24();
+	virtual void v25( int a );
+};
+
 namespace tState_Namespace_Academy
 {
 
@@ -123,7 +139,7 @@ void tState_Academy::vfunction3()
 		case 0x10003:
 		case 0x10004:
 		case 0x10005:
-			g_0084b47c->vfunction26( msg.id - 0x10000 + 0x65 );
+			( (fn_0045d7c4_object*)g_0084b47c )->v25( msg.id - 0x10000 + 0x65 );
 			fn_0060dfab( 2, gObject_0092deb4->vfunction39(), msg.id - 0x10000 );
 			fn_00469e0c( "RunAcademyMission" );
 			return;

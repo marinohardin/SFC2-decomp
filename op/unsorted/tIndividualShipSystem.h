@@ -253,8 +253,7 @@ public:
     virtual void vfunction24(int volume);
     // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.
     virtual int vfunction25();
-    // HYPOTHESIS: slot 25 (offset 0x64); 0x0045d7c4 passes 0x65 plus the academy entry's index.
-    virtual void vfunction26(int a);
+    virtual void vfunction26();
     virtual void vfunction27();
     virtual void vfunction28(int channels);
 };
@@ -384,8 +383,7 @@ public:
     // HYPOTHESIS: slot 57 returns an int; tShuttleBaySystem's 0x0044edc8 divides by it.
     virtual int vfunction58();
     virtual void vfunction59(int param_1);
-    // Slot 59: 0x00453b6f compares its signed result to order a list's members.
-    virtual int vfunction60();
+    virtual void vfunction60();
     // HYPOTHESIS: slot 60; stores its argument in the dword at +0x1c.
     virtual void vfunction61(int param_1);
     virtual void vfunction62(); // slot 61
