@@ -98,6 +98,26 @@ float tObject_00429103::fn_00429220( int param_1, int param_2, float param_3 )
 #include "unsorted/tClientCharacter.h"
 #include "unsorted/tMetaMapHex.h"
 
+// The SDK's inline destructor, the same body tClientCharacter.cpp claims as the game's copy
+// (0x004296c8).
+// MATCH-ONLY: with throw(), as in unsorted/fn_0042C000.cpp, so that this unit's copies of the
+// wrappers' destructors store no unwind state before calling it.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
 tThreadState *fn_005d4c97();
 
 // FUNCTION: STARFLEETOP 0x004292ab
