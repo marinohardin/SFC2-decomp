@@ -205,6 +205,7 @@ struct c_tPanelMgr_1b4
 	int m_14;	// 0x00609bb2, 0x00609bce
 };
 struct c_tPanelMgr_22c { virtual ~c_tPanelMgr_22c(); };
+struct c_tPanelMgr_16c { virtual ~c_tPanelMgr_16c(); };
 
 // 0x00469d7b (unsorted/tGameState.cpp): assigns the string at 0x0090db10.
 void fn_00469d7b(const std::string &s);
@@ -261,7 +262,10 @@ public:
     char m_0x0fd[0x03];
     fn_004d290d_object m_0x100;
     bool m_0x164;
-    char m_0x165[0x0b];
+    char m_0x165[0x03];
+    // HYPOTHESIS: a word for the switch and an owned object, both released by vfunction20.
+    int m_0x168;
+    c_tPanelMgr_16c *m_0x16c;
     bool m_0x170;
     char m_0x171[0x03];
     c_tPanelMgr_value40 m_0x174;

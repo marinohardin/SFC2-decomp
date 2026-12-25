@@ -5,16 +5,9 @@
 #include "unsorted/fn_00571a58_owner.h"
 #include <sstream>
 #include "unsorted/tClientCharacter.h"
+#include "unsorted/tMetaClientPlayerListPanel.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }	// The SDK's inline tOptex destructor, as in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp. MATCH-ONLY: the SDK declares no throw(); 0x00603d8f otherwise keeps an unwind state store. One line keeps the line numbers. HYPOTHESIS: it belongs in Common/Thread/Optex.h once every unit agrees.
-// HYPOTHESIS: the 0x1c-byte element the function appends to the wrapped vector; not recovered.
-class fn_00603c9a_entry
-{
-public:
-	fn_00603c9a_entry( int a, int b, int c );
-
-	int8u	field_00[0x1c];
-};
-
 // HYPOTHESIS: the list object at +0x13c; slot 44 returns its count, slot 59 the item at an index.
 class fn_006037fc_list
 {
@@ -405,19 +398,6 @@ void fn_006032e7_object::fn_00603a08( int index, int value )
 	guard.Leave();
 }
 
-// FUNCTION: STARFLEETOP 0x00603c9a
-void fn_006032e7_object::fn_00603c9a( int a, int b, int c )
-{
-	tOptex::tGuard guard( &field_b8 );
-	{
-		fn_0042c709_iptr lock = field_178.Lock();
-		fn_00603c9a_entry* entry = new fn_00603c9a_entry( a, b, c );
-		( (fn_00571a58_owner*)&*lock )->fn_00571a69( (int)&entry );
-		lock.Done();
-	}
-	guard.Leave();
-}
-
 // HYPOTHESIS: the three ints ahead of the string are a base whose inline constructor assigns
 // them in its body: the original stores the kind, then +8, then +4, before the string is built,
 // which one class's initializer list (declaration order) cannot give. Name not recovered.
@@ -446,6 +426,98 @@ public:
 
 	std::string	m_text;
 };
+
+// HYPOTHESIS: the target of a forwarding call with a leading constant 1; its class is not known.
+class fn_00603ef0_target;
+
+void __stdcall fn_00603ef0( fn_00603ef0_target* target, int flag, int arg );
+
+class fn_00603e24_object
+{
+public:
+	void fn_00603e24( int arg );
+
+	int8u				field_00[8];
+	fn_00603ef0_target*	field_08;
+};
+
+// Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
+// tClientCharacter.cpp.
+// MATCH-ONLY: the original sets no unwind state before the guard's release; the SDK declares no
+// throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol; the body is the one
+// unsorted/fn_0042C000.cpp claims at 0x0042c75e.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// Name and base from the exe's RTTI (vtable 0x007b5f48, .?AVtRemoveItem@tMetaClientPlayerListPanel@@).
+// HYPOTHESIS: a character to take off the list, with a flag its constructor clears.
+class tMetaClientPlayerListPanel::tRemoveItem : public tClientCharacter
+{
+public:
+	tRemoveItem() : field_f8( false ) {}
+
+	bool	field_f8;
+};
+
+// Queues the character with this database identifier for removal from the list.
+// HYPOTHESIS: the parameter is the identifier, by the call that stores it in the character.
+// FUNCTION: STARFLEETOP 0x00603b91
+void tMetaClientPlayerListPanel::fn_00603b91( int32 id )
+{
+	tOptex::tGuard guard( &field_b8 );
+	if( id > 0 )
+	{
+		tSingleAccessWrapper< std::vector< int > >::iPtr lock = ( (tSingleAccessWrapper< std::vector< int > >&)field_160 ).Lock();
+		( (fn_00603e24_object&)*(tAccessPointer< int, int >&)lock ).fn_00603e24( (int)&tRemoveItem() );
+		tRemoveItem& item = ( (std::vector< tRemoveItem >&)*(tAccessPointer< int, int >&)lock ).back();
+		tClientCharacter character;
+		( (fn_0042a480_object&)character ).FUN_0042a587( id );
+		item.fn_0042984d( character );
+		( (tAccessPointer_0060422e&)lock ).Done();
+	}
+}
+
+// HYPOTHESIS: the first parameter is the address of the text the node copies.
+// FUNCTION: STARFLEETOP 0x00603c9a
+void fn_006032e7_object::fn_00603c9a( int a, int b, int c )
+{
+	tOptex::tGuard guard( &field_b8 );
+	{
+		tSingleAccessWrapper< std::vector< int > >::iPtr lock = ( (tSingleAccessWrapper< std::vector< int > >&)field_178 ).Lock();
+		fn_00603d4a_node* entry = new fn_00603d4a_node( *(const std::string*)a, b, c );
+		( (fn_00571a58_owner&)*(tAccessPointer< int, int >&)lock ).fn_00571a69( (int)&entry );
+		( (tAccessPointer_0060422e&)lock ).Done();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00603d4a
 fn_00603d4a_node::fn_00603d4a_node( const std::string& text, int a, int b )
@@ -477,20 +549,6 @@ void fn_00603d8f_object::fn_00603d8f( int arg )
 	( (fn_005541af_vector*)&*lock )->fn_005541af( arg );
 	lock.Done();
 }
-
-// HYPOTHESIS: the target of a forwarding call with a leading constant 1; its class is not known.
-class fn_00603ef0_target;
-
-void __stdcall fn_00603ef0( fn_00603ef0_target* target, int flag, int arg );
-
-class fn_00603e24_object
-{
-public:
-	void fn_00603e24( int arg );
-
-	int8u				field_00[8];
-	fn_00603ef0_target*	field_08;
-};
 
 // FUNCTION: STARFLEETOP 0x00603e24
 void fn_00603e24_object::fn_00603e24( int arg )

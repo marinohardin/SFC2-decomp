@@ -17,9 +17,13 @@ public:
 	tMetaClientPlayerListPanel();
 	virtual ~tMetaClientPlayerListPanel();
 
+	// Name from the exe's RTTI (vtable 0x007b5f48); defined in fn_00603000.cpp.
+	class tRemoveItem;
+
 	void fn_00602670();
 	void fn_00602e18(fn_00602e18_message* message );
 	void fn_00603aac( int32 param_1 );
+	void fn_00603b91( int32 id );
 	void fn_00603bfb( int32u id );
 
 protected:
