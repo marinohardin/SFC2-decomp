@@ -43,10 +43,11 @@ public:
 };
 
 // MATCH-ONLY: the call goes through the one name the symbol table has for the shared body, a free
-// function; as a plain out-of-line destructor of this class 0x004b422c is exact.
+// function, called with the object in ecx as an out-of-line destructor of this class would be.
 inline fn_005d80e0_Object::~fn_005d80e0_Object()
 {
-	fn_005d80e0( this );
+	typedef void (__fastcall *fn_005d80e0_Call)( void * );
+	( (fn_005d80e0_Call)fn_005d80e0 )( this );
 }
 
 // HYPOTHESIS: 0x004b550b and the constructor 0x004b4046 are members of one class: both write the

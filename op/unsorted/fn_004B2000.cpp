@@ -91,18 +91,18 @@ struct fn_004b2fe6_Binding
 extern fn_004b2fe6_Binding g_008524d8[];
 
 
-// HYPOTHESIS: the current sub-state of the tactical state; only its sixth slot, which says whether
-// it took the message, is used here. The name is this project's own.
-class fn_004b2f8b_SubState
-{
-public:
-	virtual void vfunction1() = 0;
-	virtual void vfunction2() = 0;
-	virtual void vfunction3() = 0;
-	virtual void vfunction4() = 0;
-	virtual void vfunction5() = 0;
-	virtual bool vfunction6( c_0046aa10_message *msg ) = 0;
-};
+#include "unsorted/fn_004b2f8b_SubState.h"
+
+
+
+
+
+
+
+
+
+
+
 
 namespace tState_Namespace_Tactical
 {

@@ -86,6 +86,8 @@ struct fn_004b7f9e_Rect {
 	int bottom;
 	void fn_004b7f9e(const fn_004b7f9e_Rect *other);
 	void fn_004b99a4(fn_004b7f9e_Rect *out, const fn_004b7f9e_Rect *other) const;
+	// HYPOTHESIS: inlined in 0x004b3809; the name is this project's own.
+	bool Contains(int x, int y) const { return left <= x && top <= y && right > x && bottom > y; }
 };
 
 // HYPOTHESIS: the 0xb0-byte object built by 0x004afd4d (tState_Tactical's field_360, and the
