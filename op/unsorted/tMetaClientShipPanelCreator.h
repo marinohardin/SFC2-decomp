@@ -14,6 +14,8 @@
 #include "unsorted/tMetaClientCreator.h"
 #include "unsorted/tMetaClientPanel.h"
 
+class c_00468677_source;
+
 // Name from the exe's RTTI; 0x1cc bytes (the creator's operator new). The constructor is 0x005f1d27.
 // The members are placed from the destructor (0x005f1f46), which destroys each that needs it.
 class tMetaClientShipPanel : public tMetaClientPanel
@@ -26,6 +28,8 @@ public:
     // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
     void fn_005f2a58(long unused);
     void fn_005f2736();
+    // Slot 18 (0x005f2356).
+    virtual void fn_slot18(void);
 
 protected:
     void fn_005f294e();
@@ -39,7 +43,13 @@ protected:
 #else
     fn_004d2636_object field_e0;
 #endif
-    int8u field_144[0x158 - 0x144];
+    // Names from the validate() strings of 0x005f2356.
+    // HYPOTHESIS: the pointees, as 0x004d3446 returns them.
+    c_00468677_source* fBidListBox_Class;
+    c_00468677_source* fBidListBox_BPV;
+    c_00468677_source* fBidListBox_CurBid;
+    c_00468677_source* fBidListBox_YourBid;
+    c_00468677_source* fBidListBox_Closing;
     // HYPOTHESIS: the pointees; only a virtual destructor in slot 0 is seen.
     tObject* field_158;
     tObject* field_15c;

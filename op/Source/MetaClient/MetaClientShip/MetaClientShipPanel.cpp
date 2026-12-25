@@ -6,8 +6,25 @@
 #include "unsorted/tMetaClientShipPanelCreator.h"
 #include "unsorted/fn_004d2636_object.h"
 #include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004d2797_owner.h"
+#include "unsorted/tObject_0090b730.h"
+#include "Common/Exceptions/Validate.h"
+#include "Common/Timer/Timer.h"
 
 void fn_004d3306( long arg1 );
+bool fn_004d31b2( long arg1, long arg2 );
+
+struct fn_0060810e_entry;
+fn_0060810e_entry* fn_00607dce();
+
+// HYPOTHESIS: the names 0x004d31ed and 0x004d31b2 take for the panel's two layouts; the first pair
+// is for state 5 of the object at 0x0090b730.
+extern const char* g_00877f9c;
+extern const char* g_00877fa0;
+extern const char* g_00877fa4;
+extern const char* g_00877fa8;
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -55,6 +72,75 @@ public:
 	virtual void vfunction4();
 	virtual void vfunction5();
 };
+
+// HYPOTHESIS: the object at +0x158 is a tTimer and the one at +0x15c its callback: slot 1 takes a
+// due time, a period, a callback and a context, as the tTimer overload the compiler puts there.
+// FUNCTION: STARFLEETOP 0x005f2356
+void tMetaClientShipPanel::fn_slot18( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	tMetaClientPanel::fn_slot18();
+
+	if( gObject_0090b730.fn_0060ca4f() == 5 )
+	{
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x11408, "BidButton0", 0 );
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x11409, "BidButton1", 0 );
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x1140a, "BidButton2", 0 );
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x1140b, "BidButton3", 0 );
+
+		field_160 = (long) g_00877f9c;
+		field_164 = (long) g_00877fa0;
+
+		fn_004d31ed( (const char*) field_160, 1, fn_00607dce(), fn_slot17(), fn_slot16() );
+		fn_004d31b2( field_164, (long) fn_00607dce() );
+
+		fBidListBox_Class = fn_004d3446( 0x11400 );
+		fBidListBox_BPV = fn_004d3446( 0x11401 );
+		fBidListBox_CurBid = fn_004d3446( 0x11402 );
+		fBidListBox_YourBid = fn_004d3446( 0x11403 );
+		fBidListBox_Closing = fn_004d3446( 0x11404 );
+
+// The original's line numbers: validate() compiles them in.
+#line 260
+		validate( fBidListBox_Class );
+		validate( fBidListBox_BPV );
+		validate( fBidListBox_CurBid );
+		validate( fBidListBox_YourBid );
+		validate( fBidListBox_Closing );
+
+		fBidListBox_Class->vfunction67( 1, 0 );
+		fBidListBox_BPV->vfunction67( 1, 0 );
+		fBidListBox_CurBid->vfunction67( 1, 0 );
+		fBidListBox_YourBid->vfunction67( 1, 0 );
+		fBidListBox_Closing->vfunction67( 1, 0 );
+	}
+	else
+	{
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x1140c, "BuyShip", 0 );
+
+		field_160 = (long) g_00877fa4;
+		field_164 = (long) g_00877fa8;
+
+		fn_004d31ed( (const char*) field_160, 1, fn_00607dce(), fn_slot17(), fn_slot16() );
+		fn_004d31b2( field_164, (long) fn_00607dce() );
+
+		fBidListBox_Class = fn_004d3446( 0x11405 );
+		fBidListBox_BPV = fn_004d3446( 0x11406 );
+		fBidListBox_CurBid = fn_004d3446( 0x11407 );
+
+		validate( fBidListBox_Class );
+		validate( fBidListBox_BPV );
+		validate( fBidListBox_CurBid );
+
+		fBidListBox_Class->vfunction67( 1, 0 );
+		fBidListBox_BPV->vfunction67( 1, 0 );
+		fBidListBox_CurBid->vfunction67( 1, 0 );
+	}
+
+	reinterpret_cast< tTimer* >( field_158 )->StartTimer( 1, 10000, reinterpret_cast< tTimer::iTimerCallback* >( field_15c ), 0 );
+}
+#line 144"MetaClientShipPanel.cpp"
 
 // FUNCTION: STARFLEETOP 0x005f2736
 void tMetaClientShipPanel::fn_005f2736()
