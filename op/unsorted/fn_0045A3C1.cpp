@@ -39,6 +39,14 @@
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0090b730.h"
 
+// MATCH-ONLY: slot 4 of the object at 0x00967af4, which 0x0045a580 calls with 0 or 0x005ee2ab's
+// result; declared here and not in the shared class, where it changes the code of tDroneRack.cpp.
+class fn_0045a580_type : public fn_00967af4_type
+{
+public:
+	virtual void vfunction5( long a );
+};
+
 extern tEntityMgr g_008e1060;
 extern char g_00917e74;
 
@@ -175,9 +183,9 @@ void fn_004587a5_Object::fn_0045a580()
 	fn_00509970();
 	int state = gObject_0090b730.fn_0060ca4f();
 	if (state != 4 && state != 5)
-		g_00967af4->vfunction5(0);
+		((fn_0045a580_type *)g_00967af4)->vfunction5(0);
 	else
-		g_00967af4->vfunction5(reinterpret_cast<fn_005ee1f6_owner *>(fn_005edc3b())->fn_005ee2ab());
+		((fn_0045a580_type *)g_00967af4)->vfunction5(reinterpret_cast<fn_005ee1f6_owner *>(fn_005edc3b())->fn_005ee2ab());
 }
 
 extern fn_00426e9b_Class *g_0090be60;

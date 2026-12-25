@@ -59,7 +59,6 @@ public:
     virtual void vfunction2();
     virtual void vfunction3();
     virtual bool vfunction4(); // slot 3
-    virtual void vfunction5(long a); // slot 4; HYPOTHESIS: 0x0045a580 passes 0 or 0x005ee2ab's result
 };
 extern fn_00967af4_type* g_00967af4;
 class fn_owner_slot78_result;
