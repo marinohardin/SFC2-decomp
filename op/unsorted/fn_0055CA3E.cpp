@@ -6,7 +6,25 @@
 #include <list>
 #include <new>
 
+#include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tNewsStory.h"
+
+// FUNCTION: STARFLEETOP 0x0055ca3e
+nDataStore::tOutput& fn_0055ca3e( nDataStore::tOutput& output, const std::list< tNewsStory >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::list< tNewsStory >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *static_cast< const nDataStore::tStreamable* >( &*i );
+	}
+
+	return output;
+}
 
 // MATCH-ONLY: the library's members of the news story list, written out as specializations with
 // the headers' bodies so that they have source lines in this unit.

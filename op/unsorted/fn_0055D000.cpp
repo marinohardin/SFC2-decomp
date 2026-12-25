@@ -28,6 +28,27 @@ public:
 	unsigned int	f_08;
 };
 
+// FUNCTION: STARFLEETOP 0x0055d0ee
+template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M )
+{
+	if( _Len < _P0 )
+		_Xran();
+	if( _Len - _P0 < _M )
+		_M = _Len - _P0;
+	if( 0 < _M )
+	{
+		((fn_0055d1a4_string*)this)->fn_0055d1a4();
+		std::char_traits<wchar_t>::move( _Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M );
+		size_type _N;
+		if( _Grow( _N = _Len - _M ) )
+			_Eos( _N );
+	}
+	return (*this);
+}
+
+// MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
+std::wstring& (std::wstring::*g_fn_0055d0ee)( std::wstring::size_type, std::wstring::size_type ) = &std::wstring::erase;
+
 // FUNCTION: STARFLEETOP 0x0055d1a4
 void fn_0055d1a4_string::fn_0055d1a4()
 {
@@ -36,6 +57,23 @@ void fn_0055d1a4_string::fn_0055d1a4()
 	if ( f_04 != 0 )
 		f_04[-1] = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0055d1cb
+template<> std::wstring& std::wstring::append( size_type _M, wchar_t _C )
+{
+	if( (size_type)-1 - _Len <= _M )	// MATCH-ONLY: npos, which VC6 reads from memory in a specialization
+		_Xlen();
+	size_type _N;
+	if( 0 < _M && _Grow( _N = _Len + _M ) )
+	{
+		std::char_traits<wchar_t>::assign( _Ptr + _Len, _M, _C );
+		_Eos( _N );
+	}
+	return (*this);
+}
+
+// MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
+std::wstring& (std::wstring::*g_fn_0055d1cb)( std::wstring::size_type, wchar_t ) = &std::wstring::append;
 
 namespace nStoredProcedureArguments
 {

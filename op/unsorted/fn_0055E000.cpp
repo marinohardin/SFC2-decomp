@@ -5,6 +5,10 @@
 
 #include <new>
 
+#define DATASTORE_OUT_OF_LINE_STRING_WRITE	// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_0052aad3_Iterator.h"
+
 // HYPOTHESIS: the _Erase of the tree whose range erase is 0x0055dca2; the node's value, at +0xc,
 // is destroyed by 0x005f762d.
 #include "unsorted/fn_005f762d_object.h"
@@ -45,16 +49,60 @@ void fn_0055e064_tree::fn_0055e064( fn_0055e064_node* node )
 	}
 }
 
-// HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0055e1cd.
+// HYPOTHESIS: the value of a map from a string to a flag (the library's pair); the library allocator
+// construct() instantiation for it is 0x0055e1a0 and its copy constructor 0x0055e1cd.
 struct fn_0055e1cd_elem
 {
 	fn_0055e1cd_elem(const fn_0055e1cd_elem&);
+
+	std::string first;
+	bool second;
 };
+
+// HYPOTHESIS: the map's tree, as far as its writer reads it; the value is at +0xc of a node.
+struct fn_0055e09c_node
+{
+	fn_0055e09c_node* left;
+	fn_0055e09c_node* parent;
+	fn_0055e09c_node* right;
+	char value[0x14];
+};
+
+struct fn_0055e09c_map
+{
+	char f00[4];
+	fn_0055e09c_node* head;
+	char f08[8];
+	int32u size;
+};
+
+// FUNCTION: STARFLEETOP 0x0055e09c
+nDataStore::tOutput& fn_0055e09c( nDataStore::tOutput& output, const std::string* value )
+{
+	const fn_0055e09c_map* map = (const fn_0055e09c_map*)value;
+	int32u size = map->size;
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	fn_0052aad3_Iterator i;
+	for( i.ptr = (fn_0052aad3_Node*)map->head->left; i.ptr != (fn_0052aad3_Node*)map->head; i.fn_0052aad3() )
+	{
+		const fn_0055e1cd_elem* element = (const fn_0055e1cd_elem*)((fn_0055e09c_node*)i.ptr)->value;
+		output << element->first << element->second;
+	}
+
+	return output;
+}
 
 // FUNCTION: STARFLEETOP 0x0055e1a0
 void fn_0055e1a0(fn_0055e1cd_elem* _P, const fn_0055e1cd_elem& _V)
 {
 	new ((void*)_P) fn_0055e1cd_elem(_V);
+}
+
+// FUNCTION: STARFLEETOP 0x0055e1cd
+fn_0055e1cd_elem::fn_0055e1cd_elem(const fn_0055e1cd_elem& _X)
+	: first(_X.first), second(_X.second)
+{
 }
 
 // HYPOTHESIS: the unique-key tree's _Insert of 0x004d2ebe, for a string key; the value is copied
