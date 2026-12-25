@@ -30,7 +30,7 @@ public:
 
 	// HYPOTHESIS: the string is the base's, from tTextSegment's destructor; the members after it
 	// are read by the derived segments and may partly belong to them.
-	int field_04;
+	short field_04;	// HYPOTHESIS: the link the segment belongs to, which 0x0068e560 copies from the page
 	tString field_08;	// HYPOTHESIS: a text segment's text
 	short field_30;
 	unsigned short field_32;	// HYPOTHESIS: the width; a text segment takes no more text once it is not 0

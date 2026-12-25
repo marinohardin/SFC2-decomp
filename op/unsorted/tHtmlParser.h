@@ -11,7 +11,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
-class fn_0068d830_Item; class fn_0068edd0_owner;
+class fn_0068d830_Item; class fn_0068edd0_owner; class tHTMLLine;
 
 // HYPOTHESIS: a four-byte value at the parser's +0x84 that fn_00690a60 sets from the item at
 // +0x9c. The store is followed by a reload of the item pointer, which a plain int member does
@@ -71,7 +71,14 @@ public:
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
 	void	fn_0068e560( tString &src, int align, tDir dir );
 
-	char	pad_04[0x9c - 0x04];
+	// HYPOTHESIS: the page's lines; the last one is used as a tTextLine (fn_0068e560).
+	std::vector<tHTMLLine*>	f_04;
+	char	pad_14[0x2c - 0x14];
+	// HYPOTHESIS: the open link, which each new segment takes.
+	short	f_2c;
+	// HYPOTHESIS: a name waiting for the next segment, which takes it and leaves it empty.
+	tString	f_30;
+	char	pad_58[0x9c - 0x58];
 	// HYPOTHESIS: state fn_00690a60 copies into the parser at +0x84; its type is not known.
 	int	f_9c;
 	char	pad_a0[0xa4 - 0xa0];

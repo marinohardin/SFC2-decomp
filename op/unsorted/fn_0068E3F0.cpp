@@ -4,6 +4,10 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
+#include <vector>
+#include "unsorted/tHtmlParser.h"
+#include "unsorted/tImageSegment.h"
+#include "unsorted/tTextLine.h"
 
 // HYPOTHESIS: a vector of 0x54-byte elements whose destructor is 0x0068e4e0; not identified.
 class fn_0068e4e0
@@ -22,6 +26,32 @@ public:
 	fn_0068e4e0* m8;
 	fn_0068e4e0* mc;
 };
+
+// FUNCTION: STARFLEETOP 0x0068e560
+void fn_0068d830_Item::fn_0068e560( tString &src, int align, tDir dir )
+{
+	tImageSegment *segment = fn_0068d480( src, align, dir );
+	if ( segment )
+	{
+		segment->field_04 = f_2c;
+		if ( f_30.mStrLen() )
+		{
+			segment->field_08 = f_30;
+			f_30 = "";
+		}
+		tTextLine *line = (tTextLine *)f_04.back();
+		if ( segment->field_32 + line->field_08
+			> (unsigned short)( line->field_22 - line->field_24.field_05 - line->field_24.field_04 ) )
+		{
+			line = line->fn_0068c0f0( 0 );
+			// MATCH-ONLY: the casts name the vectors' folded members by the element types the symbol
+			// table knows them under.
+			( (std::vector<unsigned long> *)&f_04 )->push_back( (unsigned long)(tHTMLLine *)line );
+		}
+		( (std::vector<tCoopThread*> *)&line->field_10 )->push_back( (tCoopThread *)segment );
+		line->fn_0068bd70();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0068ed40
 void fn_0068ed40_Vec::fn_0068ed40()
