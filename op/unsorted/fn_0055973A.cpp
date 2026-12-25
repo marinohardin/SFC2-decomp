@@ -10,6 +10,10 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/fn_004859f4_tree.h"
 
+// The clear of the map's tree (0x005598ce), which the original calls out of line.
+typedef std::map< nDatabase::tID, double >::_Imp fn_005598ce_tree;
+template<> void fn_005598ce_tree::clear();
+
 // HYPOTHESIS: the tree insert(_V) of unsorted/fn_005580F9.cpp's fn_0055873f_tree, for another
 // instance whose node holds its tID at +0x10; fn_00559987 is its _Insert(_X, _Y, _V), and
 // 0x0042c69f its iterator's decrement. The owning class is unknown.
@@ -86,6 +90,28 @@ nDataStore::tInput& fn_0055977b( nDataStore::tInput& input, void* object )
 		 ((fn_00485d0b_tree::iterator*)&i)->_Inc() )
 	{
 		output << (*i).first << (*i).second;
+	}
+
+	return input;
+}
+
+// HYPOTHESIS: reads that map back; the tree's operator[] (0x0055986f) is on the stand-in tree.
+// FUNCTION: STARFLEETOP 0x005597df
+nDataStore::tInput& fn_005597df( nDataStore::tInput& input, void* object )
+{
+	std::map< nDatabase::tID, double >& value = *(std::map< nDatabase::tID, double >*)object;
+
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		nDatabase::tID key;
+		double data;
+		input >> key >> data;
+		((fn_005598e2_tree*)&value)->fn_0055986f( key ) = data;
 	}
 
 	return input;

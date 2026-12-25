@@ -1,6 +1,10 @@
 #ifndef fn_0055b247_tree_h
 #define fn_0055b247_tree_h 1
 
+#include "Common/Database/DatabaseID.h"
+
+#include <string>
+
 // HYPOTHESIS: the range erase of a red-black tree laid out like fn_0053a73a_map's; the owning
 // class is unknown. 0x0055b4ec is its single-element erase, 0x0055b7d8 its subtree erase and
 // 0x0055bbba the iterator's increment.
@@ -33,6 +37,9 @@ public:
 	void fn_0055b1d7();
 	// HYPOTHESIS: _Init(); which of the two trees it belongs to is not known.
 	void fn_0055b31d();
+	// HYPOTHESIS: the clear and the operator[] of the map of strings by tID (0x0055bce5).
+	void fn_0055c0bc();
+	std::string& fn_0055bfc1( const nDatabase::tID& key );
 
 	char	m_00[4];
 	node*	m_head;

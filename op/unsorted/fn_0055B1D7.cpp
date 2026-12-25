@@ -3,8 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include <map>
 #include <string>
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tStoresState.h"
 #include "unsorted/fn_0055b247_tree.h"
@@ -474,6 +476,43 @@ nDataStore::tOutput& fn_0055bc84( nDataStore::tOutput& output, const std::map< n
 	}
 
 	return output;
+}
+
+// MATCH-ONLY: the library declares no throw(); the build otherwise keeps the unwind state store
+// before the string's destruction in the function below (as in unsorted/fn_00461000.cpp).
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0055bce5
+nDataStore::tInput& fn_0055bce5( nDataStore::tInput& input, std::map< nDatabase::tID, std::string >& value )
+{
+	// HYPOTHESIS: the map's clear and operator[] are declared on the stand-in tree.
+	fn_0055b247_tree* tree = (fn_0055b247_tree*)&value;
+	tree->fn_0055c0bc();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		nDatabase::tID key;
+		std::string data;
+		input >> key >> data;
+		// MATCH-ONLY: the string's assignment written out: the exe passes the literal -1 where this
+		// library header's operator= passes npos.
+		std::string& entry = tree->fn_0055bfc1( key );
+		entry.assign( data, 0, (size_t)-1 );
+	}
+
+	return input;
 }
 
 #include <new>
