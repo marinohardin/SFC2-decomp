@@ -6,6 +6,7 @@
 
 #include <windows.h>
 #include "unsorted/fn_0060f640_str.h"
+#include "unsorted/fn_00432c88_Object.h"
 
 // HYPOTHESIS: the 0x180-byte record 0x00432e26 builds and slot 0x30 of field_8D00 fills; its
 // name is not known. field_20 is compared with the 0x1000 that fn_00433d8a sends.
@@ -16,7 +17,7 @@ public:
 	virtual ~c_00432e26() {}
 
 	fn_0060f640_str field_4;
-	GUID field_10;	// HYPOTHESIS: the session's id; 0x00432a9e copies it to a fn_00432c88_Object
+	fn_00432c88_Object field_10;	// HYPOTHESIS: the session's id
 	int field_20;
 	short field_24;	// HYPOTHESIS: 0x00432a9e and 0x00432cea copy both shorts
 	short field_26;

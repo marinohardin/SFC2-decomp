@@ -7,6 +7,9 @@
 #include "unsorted/fn_00437d8d_Object.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kCaptureShip.h"
+#include "unsorted/tBridgeGroupSystem.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "Tiger/tcrandsequence.h"
 
 extern tNetControl g_008f5b98;
 
@@ -199,6 +202,61 @@ public:
 	char	pad04[0x9c];
 	int	field_a0;
 };
+
+// HYPOTHESIS: the losses a number of boarding parties causes, in 32nds: a row for each number from
+// one to ten, a column for each roll of a die.
+extern int g_0083fac0[ 10 ][ 6 ];
+
+// HYPOTHESIS: a round of fighting between the boarding parties: each side rolls once for every ten
+// parties and once for the rest, and the losses come off the other side.
+// FUNCTION: STARFLEETOP 0x00437804
+void tBridgeGroupSystem::fn_00437804()
+{
+	if( fUnFriendlyBParties > 0.0f )
+	{
+		short friendly = (short)( fFriendlyBParties * 0.03125f );
+		short unfriendly = (short)( fUnFriendlyBParties * 0.03125f );
+		if( friendly >= 10 )
+		{
+			unsigned int tens = friendly / 10u;
+			friendly -= tens * 10;
+			do
+			{
+				fUnFriendlyBParties -= g_0083fac0[ 9 ][ ( (tCRandomSequence *)g_0090be9c )->mGetRandomInteger( 6 ) ];
+			}
+			while( --tens );
+		}
+		if( unfriendly >= 10 )
+		{
+			unsigned int tens = unfriendly / 10u;
+			unfriendly -= tens * 10;
+			do
+			{
+				fFriendlyBParties -= g_0083fac0[ 9 ][ ( (tCRandomSequence *)g_0090be9c )->mGetRandomInteger( 6 ) ];
+			}
+			while( --tens );
+		}
+		if( friendly > 0 )
+		{
+			fUnFriendlyBParties -= g_0083fac0[ friendly - 1 ][ ( (tCRandomSequence *)g_0090be9c )->mGetRandomInteger( 6 ) ];
+		}
+		if( unfriendly > 0 )
+		{
+			fFriendlyBParties -= g_0083fac0[ unfriendly - 1 ][ ( (tCRandomSequence *)g_0090be9c )->mGetRandomInteger( 6 ) ];
+			if( fFriendlyBParties <= 0.0f )
+				fFriendlyBParties -= 1.0f;
+		}
+		if( fFriendlyBParties <= 0.0f && fUnFriendlyBParties > 0.0f )
+		{
+			if( fn_00437b32( 2 ) )
+				reinterpret_cast< fn_00437d56_owner * >( this )->fn_00437d56();
+			else
+				fFriendlyBParties = 0.0f;
+		}
+		if( fUnFriendlyBParties < 0.0f )
+			fUnFriendlyBParties = 0.0f;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00437a2f
 void fn_004a9803_Object::fn_00437a2f( short param_1, bool param_2 )

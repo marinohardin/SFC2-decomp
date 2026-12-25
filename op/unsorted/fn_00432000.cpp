@@ -738,21 +738,7 @@ std::vector< c_004329af_entry > *tNetControl::fn_004329af()
 	return 0;
 }
 
-extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
-
-// HYPOTHESIS: a GUID whose first four bytes can also hold a number; the class and its name are
-// not known.
-class fn_00432c88_Object
-{
-public:
-	fn_00432c88_Object( GUID aGuid = g_007bb028, unsigned long aNumber = 0 );
-	// MATCH-ONLY: the original expands the constructor in 0x00432dca and calls its out-of-line copy
-	// (0x00432c88) from 0x00432a9e; this build cannot do both with one constructor.
-	inline fn_00432c88_Object( fn_eInlineTwin, GUID aGuid = g_007bb028, unsigned long aNumber = 0 );
-
-	GUID	m_0;
-};
-
+#include "unsorted/fn_00432c88_Object.h"
 #include "unsorted/fn_004309ad_Object.h"
 #include "unsorted/c_00432e26.h"
 #include "unsorted/tObject_0040ce21.h"
@@ -887,4 +873,17 @@ char *tNetControl::fn_00432cea()
 fn_00432dca_Object::fn_00432dca_Object()
 	: m_cc( fn_kInlineTwin )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00432e26
+c_00432e26::c_00432e26()
+	: field_10( fn_kInlineTwin )
+{
+	field_4.fn_0060f810( 0 );
+	field_10 = fn_00432c88_Object( fn_kInlineTwin );
+	field_20 = 0;
+	field_24 = 0;
+	field_26 = 0;
+	memset( field_28, 0, 0x17c - 0x28 );
+	field_17C = 0;
 }
