@@ -221,3 +221,63 @@ void fn_00538897( const int *clip, unsigned int color, int x, int y, int pitch, 
 		srcRow += width;
 	}
 }
+
+extern char g_00c38458;		// "ASCIICharacterSet"
+long __fastcall fn_005e8efa( void* self );
+
+// Finds how much of a text fits in a width: up to a line feed, or to the last break character before
+// the width runs out, or to the character that no longer fits. Gives the number of characters, their
+// width and where the next line starts (0 at the end of the text).
+// MATCH-ONLY: the cast passes the character in 16 bits, as the original does; 0x0053860e is claimed
+// with an int parameter.
+// FUNCTION: STARFLEETOP 0x00538a69
+void fn_00538a69( tBitmapFontEx *font, unsigned short *text, int length, int maxWidth, unsigned short breakChar, int *outCount, int *outWidth, unsigned short **outNext )
+{
+	int width = 0;
+	int i = 0;
+	int breakWidth;
+	int breakCount = 0;
+	unsigned short *breakNext = 0;
+	unsigned short *next = text;
+	for ( ; i < length; i++ ) {
+		unsigned short c = *next;
+		if ( c == 10 ) {
+			next++;
+			*outWidth = width;
+			*outCount = i;
+			*outNext = next;
+			return;
+		}
+		void *glyph;
+		if ( g_00c38458 )
+			glyph = font->vfunction1( (unsigned char)( (char (*)( unsigned short ))fn_0053860e )( c ) );
+		else
+			glyph = font->vfunction1( c );
+		if ( glyph != 0 ) {
+			int glyphWidth = fn_005e8efa( glyph );
+			if ( c == breakChar ) {
+				breakWidth = width;
+				breakCount = i;
+				breakNext = next + 1;
+			}
+			if ( width + glyphWidth > maxWidth ) {
+				if ( breakNext != 0 ) {
+					*outWidth = breakWidth;
+					*outCount = breakCount;
+					*outNext = breakNext;
+				}
+				else {
+					*outWidth = width;
+					*outCount = i;
+					*outNext = next;
+				}
+				return;
+			}
+			width += glyphWidth;
+		}
+		next++;
+	}
+	*outWidth = width;
+	*outCount = i;
+	*outNext = 0;
+}

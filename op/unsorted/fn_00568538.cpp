@@ -6,8 +6,8 @@
 // The class is declared in unsorted/fn_00568538_object.h; empty lines keep the line numbers.
 #include "unsorted/fn_00568538_object.h"
 
-
-
+// Defined in unsorted/fn_0053E000.cpp (0x0053e0e7).
+template<> std::vector< nDatabase::tID >& std::vector< nDatabase::tID >::operator=( const std::vector< nDatabase::tID >& _X );
 
 
 
