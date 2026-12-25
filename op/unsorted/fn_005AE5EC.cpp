@@ -12,6 +12,7 @@
 #include "unsorted/fn_005aeb4d_element.h"
 #include "unsorted/fn_005b76c9_class.h"
 #include "unsorted/fn_005bbcab_owner.h"
+#include "unsorted/tCurrentTime.h"	// tCurrentTime, whose name 0x0055f269 has
 #include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
 #include "unsorted/nStoredProcedureArguments__tGetAllLoggedOnAICharactersForUpdate__tGetAllLoggedOnAICharactersForUpdateResponse.h"
 #include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"
@@ -115,6 +116,17 @@ void nAsyncMapProcedures::tMoveAIs::fn_005ae831( const nDataStore::tBuffer* buff
 
 	fn_005aedc3();
 	fn_005aea1f();
+}
+
+// Orders two hexes by the first coordinate, then by the second.
+// MATCH-ONLY: the nested conditionals put the blocks in the original's order.
+// MATCH-ONLY: 0x0055f269 is tCurrentTime's accessor in the symbol table; the hex point shares it.
+// FUNCTION: STARFLEETOP 0x005ae9d0
+bool fn_005ae9d0( const tHexPoint& a, const tHexPoint& b )
+{
+	return ( (tCurrentTime&)a ).fn_0055f269() < ( (tCurrentTime&)b ).fn_0055f269()
+		? true
+		: ( ( (tCurrentTime&)a ).fn_0055f269() == ( (tCurrentTime&)b ).fn_0055f269() && a.fn_005e8f21() < b.fn_005e8f21() ? true : false );
 }
 
 // Takes one of the battles at random and sends the map relay the request to process it, whose

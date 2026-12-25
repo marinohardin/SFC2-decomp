@@ -17,11 +17,63 @@
 // two halves of the class.
 namespace std
 {
+template<> void _Iter_swap( tHexPoint* _X, tHexPoint* _Y, tHexPoint* );
+template<> void _Iter_swap( tServCharacter* _X, tServCharacter* _Y, tServCharacter* );
+template<> void iter_swap( tHexPoint* _X, tHexPoint* _Y );
+template<> void iter_swap( tServCharacter* _X, tServCharacter* _Y );
+
+// The library's _Unguarded_partition (<algorithm>) over points.
+// FUNCTION: STARFLEETOP 0x005b004c
+template<> tHexPoint* _Unguarded_partition( tHexPoint* _F, tHexPoint* _L, tHexPoint _Piv, bool (*_P)( const tHexPoint&, const tHexPoint& ) )
+{
+	for (; ; ++_F)
+	{
+		for (; _P(*_F, _Piv); ++_F)
+			;
+		for (; _P(_Piv, *--_L); )
+			;
+		if (_L <= _F)
+			return (_F);
+		iter_swap(_F, _L);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005b00af
 template<> void _Iter_swap( fn_005bb6fc_element* _X, fn_005bb6fc_element* _Y, fn_005bb6fc_element* )
 {
 	fn_005aeb4d_element _Tmp = *(fn_005aeb4d_element*)_X;
 	*_X = *_Y, *_Y = *(fn_005bb6fc_element*)&_Tmp;
+}
+
+// The library's iter_swap over points.
+// MATCH-ONLY: written as specializations, which the original calls out of line.
+// FUNCTION: STARFLEETOP 0x005b0334
+template<> void iter_swap( tHexPoint* _X, tHexPoint* _Y )
+{
+	_Iter_swap(_X, _Y, _Val_type(_X));
+}
+
+// _Unguarded_partition over characters.
+// FUNCTION: STARFLEETOP 0x005b02c6
+template<> tServCharacter* _Unguarded_partition( tServCharacter* _F, tServCharacter* _L, tServCharacter _Piv, bool (*_P)( const tServCharacter&, const tServCharacter& ) )
+{
+	for (; ; ++_F)
+	{
+		for (; _P(*_F, _Piv); ++_F)
+			;
+		for (; _P(_Piv, *--_L); )
+			;
+		if (_L <= _F)
+			return (_F);
+		iter_swap(_F, _L);
+	}
+}
+
+// The library's iter_swap over characters.
+// FUNCTION: STARFLEETOP 0x005b0347
+template<> void iter_swap( tServCharacter* _X, tServCharacter* _Y )
+{
+	_Iter_swap(_X, _Y, _Val_type(_X));
 }
 
 // The same helper over points.

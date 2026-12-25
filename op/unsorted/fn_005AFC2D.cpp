@@ -5,6 +5,7 @@
 
 #include <algorithm>
 
+#include "unsorted/tHexPoint.h"
 #include "unsorted/tServCharacter.h"
 
 // HYPOTHESIS: the library's sort helpers (<algorithm>), instantiated for characters; the
@@ -17,6 +18,14 @@ namespace std
 template<> tServCharacter _Median( tServCharacter _X, tServCharacter _Y, tServCharacter _Z, fn_005afb95_predicate _P );
 template<> tServCharacter* _Unguarded_partition( tServCharacter* _F, tServCharacter* _L, tServCharacter _Piv, fn_005afb95_predicate _P );
 
+// FUNCTION: STARFLEETOP 0x005afd17
+template<> void _Unguarded_insert( tHexPoint* _L, tHexPoint _V, bool (*_P)( const tHexPoint&, const tHexPoint& ) )
+{
+	for (tHexPoint* _M = _L; _P(_V, *--_M); _L = _M)
+		*_L = *_M;
+	*_L = _V;
+}
+
 // FUNCTION: STARFLEETOP 0x005afd6f
 template<> void _Sort( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predicate _P, tServCharacter* )
 {
@@ -27,5 +36,13 @@ template<> void _Sort( tServCharacter* _F, tServCharacter* _L, fn_005afb95_predi
 			_Sort(_M, _L, _P, (tServCharacter*)0), _L = _M;
 		else
 			_Sort(_F, _M, _P, (tServCharacter*)0), _F = _M; }
+}
+
+// FUNCTION: STARFLEETOP 0x005afe7e
+template<> void _Unguarded_insert( tServCharacter* _L, tServCharacter _V, fn_005afb95_predicate _P )
+{
+	for (tServCharacter* _M = _L; _P(_V, *--_M); _L = _M)
+		*_L = *_M;
+	*_L = _V;
 }
 }
