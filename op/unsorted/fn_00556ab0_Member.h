@@ -24,6 +24,12 @@ struct fn_00556ab0_Member
 		( (fn_00556ae8_tree*)this )->fn_00556bc4();
 	}
 	~fn_00556ab0_Member() { fn_00556ab0( this ); }
+	// MATCH-ONLY: the library map's assignment, inline, which hands the tree to its own (0x005f3bbb).
+	fn_00556ab0_Member& operator=( const fn_00556ab0_Member& other )
+	{
+		(fn_00556ae8_tree&)*this = (const fn_00556ae8_tree&)other;
+		return *this;
+	}
 
 	tAllocator field_00;
 	tCompare field_01;

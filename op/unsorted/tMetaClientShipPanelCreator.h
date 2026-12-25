@@ -15,6 +15,7 @@
 #include "unsorted/tMetaClientPanel.h"
 
 class c_00468677_source;
+struct c_0046aa10_message;
 
 // Name from the exe's RTTI; 0x1cc bytes (the creator's operator new). The constructor is 0x005f1d27.
 // The members are placed from the destructor (0x005f1f46), which destroys each that needs it.
@@ -28,11 +29,23 @@ public:
     // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
     void fn_005f2a58(long unused);
     void fn_005f2736();
+    // The exe's vtable holds this in slot 14, which tMetaClientPanel.h declares with eight longs. The
+    // bytes are exact only with one 0x20-byte message passed by value, so it is no override of that
+    // declaration yet.
+    // HYPOTHESIS: the message's type, by its size and members.
+    void fn_005f27ad(c_0046aa10_message msg);
+    // Slot 15 (0x005f289f).
+    virtual void fn_slot15(void);
     // Slot 18 (0x005f2356).
     virtual void fn_slot18(void);
 
 protected:
     void fn_005f294e();
+    // HYPOTHESIS: the parameters' types, from the values 0x005f27ad passes; only the low byte of the
+    // first one's result is read.
+    bool fn_005f2a9e(long control);
+    void fn_005f2c39(long column);
+    void fn_005f2ea0();
 
     // HYPOTHESIS: the pointees; only their tRefCount at +0xc is seen.
     tSmartPtr<nSwitch::tAddress> field_d8;

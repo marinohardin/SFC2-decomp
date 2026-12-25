@@ -41,6 +41,8 @@ public:
 	void fn_00556b5c( const fn_00556ae8_tree& other );
 	// HYPOTHESIS: _Init(), with a nil node per tree.
 	void fn_00556bc4();
+	// HYPOTHESIS: clear(), which 0x005f289f calls on the tree it has just copied.
+	void fn_005573b7();
 
 	// The left and the right rotation.
 	void fn_00556fd0( node* x );

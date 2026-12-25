@@ -154,6 +154,92 @@ void tMetaClientShipPanel::fn_005f2736()
 	fn_00607d61()->fn_0060a672();
 }
 
+#include <string>
+#include "Tiger/tstring.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tPanelMgr.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// The SDK's inline tOptex destructor, the body unsorted/tClientCharacter.cpp claims (0x004296c8).
+// MATCH-ONLY: the SDK declares no throw(); the original sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0058F000.cpp does.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
+
+// The first five messages are the buttons 0x005f2356 adds.
+// FUNCTION: STARFLEETOP 0x005f27ad
+void tMetaClientShipPanel::fn_005f27ad( c_0046aa10_message msg )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	switch( msg.id )
+	{
+	case 0x1140c:
+		fn_005f2c39( 0 );
+		break;
+	case 0x1140b:
+		fn_005f2c39( 6 );
+		break;
+	case 0x1140a:
+		fn_005f2c39( 5 );
+		break;
+	case 0x11409:
+		fn_005f2c39( 3 );
+		break;
+	case 0x11408:
+		fn_005f2c39( 2 );
+		break;
+	case 0x202:
+		if( fn_005f2a9e( msg.m_04 ) && msg.m_0C == 6 && msg.m_08 > -1 )
+		{
+			field_d0->fn_00609ed9( fBidListBox_Class->vfunction68()->mCharStr() );
+		}
+		break;
+	}
+}
+
+// MATCH-ONLY: the exe folds the wrapper's Lock (0x0042c709), the pointer's operator* (0x00604259)
+// and its Done (0x005f4352) with other instantiations; the casts name each by its one symbol.
+// FUNCTION: STARFLEETOP 0x005f289f
+void tMetaClientShipPanel::fn_slot15( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	bool changed = false;
+	tSingleAccessWrapper< std::vector< int > >::iPtr ships = ( (tSingleAccessWrapper< std::vector< int > >&)field_17c ).Lock();
+	if( ( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).m_size != 0 )
+	{
+		changed = true;
+		field_168 = (fn_00556ab0_Member&)*(tAccessPointer< int, int >&)ships;
+		( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).fn_005573b7();
+	}
+	( (tAccessPointer_0060422e&)ships ).Done();
+
+	if( changed )
+	{
+		fn_005f2ea0();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005f2a58
 void tMetaClientShipPanel::fn_005f2a58( long unused )
 {
