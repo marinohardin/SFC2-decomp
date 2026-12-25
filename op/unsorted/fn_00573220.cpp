@@ -24,6 +24,7 @@ tSettings* fn_005d481f();
 template<> std::vector< tNewsStory >::~vector();
 template<> std::list< tNewsStory >::iterator std::list< tNewsStory >::insert( iterator _P, const tNewsStory& _X );
 template<> std::vector< tNewsStory >::iterator std::vector< tNewsStory >::erase( iterator _P );
+namespace std { template<> void _Construct( tNewsStory* _P, const tNewsStory& _V ); }
 
 // MATCH-ONLY: never called. The first makes this unit use std::string::npos before the second makes
 // VC6 emit the assignment (0x0046090a), whose copy would otherwise fold the value.

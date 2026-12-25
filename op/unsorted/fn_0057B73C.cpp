@@ -39,6 +39,17 @@ template<> std::vector< tShip >& std::vector< tShip >::operator=( const std::vec
 
 extern "C" int atexit(void (*func)(void));
 
+// MATCH-ONLY: never called; it makes this unit use std::string::npos before VC6 emits
+// append( const char*, size_type ) (0x0040ed42), whose copy would otherwise fold the value.
+void fn_0040ed42_npos( std::string* to, const std::string* from )
+{
+	*to = *from;
+}
+void fn_0040ed42_use( std::string* to )
+{
+	to->append( "", 1 );
+}
+
 // HYPOTHESIS: the callback for the ships 0x0057b4ac asks for: when the flag is set, picks the ship
 // with the highest value of 0x00410223 and calls 0x00546286 on it, then writes the ships back.
 // HYPOTHESIS: 0x0055c896 gets the ships themselves here; the updates its declaration names come

@@ -28,7 +28,7 @@ template<> std::vector<tShip>::vector( const std::vector<tShip>& _X );
 template<> std::vector<nDatabase::tID>::~vector();
 typedef std::map<std::string, float>::_Imp fn_0058a0b9_tree;
 template<> fn_0058a0b9_tree::_Tree( const std::less<std::string>& _Parg, bool _Marg, const std::allocator<float>& _Al );
-template<> fn_0058a0b9_tree::~_Tree();
+#include "unsorted/fn_00485d7f_tree.h"	// MATCH-ONLY: the tree's destructor (0x00485d47)
 
 unsigned char* __fastcall fn_0055b083( unsigned char* object );	// unsorted/fn_0055B000.cpp
 

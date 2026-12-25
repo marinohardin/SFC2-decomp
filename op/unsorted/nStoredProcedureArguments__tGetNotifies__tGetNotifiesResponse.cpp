@@ -8,15 +8,15 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
-// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
+// MATCH-ONLY: never called; the unwind code of the local makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse fn_0055ea2c_Response;
 
-#pragma inline_depth(0)
-void fn_0055ea2c_use( fn_0055ea2c_Response* response )
+void fn_0055ea2c_call();
+void fn_0055ea2c_use( const fn_0055eb81_Member& value )
 {
-	response->fn_0055ea2c_Response::~fn_0055ea2c_Response();
+	fn_0055ea2c_Response response( value );
+	fn_0055ea2c_call();
 }
-#pragma inline_depth()
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055ea2c ??1tGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAE@XZ
