@@ -5,6 +5,7 @@
 #include "unsorted/tEntityShip.h"
 extern tEntityMgr g_008e1060;
 #include <stdlib.h>
+#include <vector>
 
 // HYPOTHESIS: the symbol table gives 0x00443299 no class; it reads an entity ID at 0x4 as the
 // message classes around it do.
@@ -42,6 +43,24 @@ void tNetMsg_kClearPreviousTrigger::fn_004431d9( int a )
 		tNetMsg_kClearPreviousTrigger msg;
 		msg.field_0x4 = a;
 		gNetControl.mQueueMsg( &msg, 0x5b, g_008e1060.fn_0042370f( field_0x4 ), field_0x4, -1.0 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0044323c
+void tNetMsg_kClearPreviousTrigger::fn_0044323c( int a )
+{
+	// HYPOTHESIS: the object reached here holds a vector of pointers at +0xc, past the message's
+	// own 8 bytes; each element's first word is compared with a.
+	// MATCH-ONLY: the cast is repeated at each use; bound to a local, this leaves its register.
+	for( std::vector<void*>::iterator it = ((std::vector<void*> *)((char *)this + 0xc))->begin(); it != ((std::vector<void*> *)((char *)this + 0xc))->end(); )
+	{
+		if( *(int *)*it == a )
+		{
+			delete (int *)*it;
+			it = ((std::vector<void*> *)((char *)this + 0xc))->erase( it );
+		}
+		else
+			++it;
 	}
 }
 

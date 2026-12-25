@@ -1,4 +1,5 @@
 #include "unsorted/tNetMsg_kGetItemAmountFromStoresAtMark.h"
+#include "unsorted/tNetMsg_kGetItemAmountFromStores.h"
 #include "unsorted/tNetMsg_kClearPreviousStoresTrigger.h"
 #include "unsorted/tNetMsg_kSetItemInStores.h"
 #include "unsorted/tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT.h"
@@ -385,4 +386,23 @@ void tNetMsg_kSetItemInStores::fn_00442a2d( long a, long b, long c )
 	fn_0044282e( a, b, &data, 0 );
 	data.field_0x8 = c;
 	fn_004428a8( &data, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00442a5f
+int tNetMsg_kGetItemAmountFromStores::fn_00442a5f( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	// HYPOTHESIS: the two callees are claimed on other message classes, but run on this object.
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 0 );
+	((tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT *)this)->fn_00442acd( data.field_0x0, data.field_0x4, data.field_0x8, c, 0 );
+	return data.field_0x8;
+}
+
+// FUNCTION: STARFLEETOP 0x00442a96
+int tNetMsg_kGetItemAmountFromStores::fn_00442a96( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 1 );
+	((tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT *)this)->fn_00442acd( data.field_0x0, data.field_0x4, data.field_0x8, c, 1 );
+	return data.field_0x8;
 }
