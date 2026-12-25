@@ -220,3 +220,11 @@ unsorted/fn_00687000.cpp	??_GtActionUser@@UAEPAXI@Z
 unsorted/fn_00427382.cpp	??1tPlayingTeamInfo@@UAE@XZ
 unsorted/fn_0045275F.cpp	??1tFighterInfo@tStoresState@@UAE@XZ
 unsorted/fn_00550000.cpp	??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+# Accepted 2026-12-25: built for speed; each equals the copies already listed for its symbol.
+unsorted/fn_00636000.cpp	??0tCookie@@QAE@ABV0@@Z
+unsorted/fn_00636000.cpp	??1tPath@@UAE@XZ
+unsorted/tReconnector.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+unsorted/tReconnector.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+unsorted/tReconnector.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+# Accepted 2026-12-25: see the same symbol in object_baseline.tsv.
+Tiger/tgfsys.cpp	??1twPath@@QAE@XZ

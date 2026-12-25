@@ -87,3 +87,6 @@ copy	-	??_GtActionUser@@UAEPAXI@Z
 copy	-	??1tPlayingTeamInfo@@UAE@XZ
 copy	-	??1tFighterInfo@tStoresState@@UAE@XZ
 copy	-	??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+# Accepted 2026-12-25: tgfsys.cpp needs the destructor expanded inline, mFree included, for the exact
+# 0x00631d30, and so emits a copy with that body; without it the function falls to 15%.
+copy	-	??1twPath@@QAE@XZ
