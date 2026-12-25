@@ -19,6 +19,9 @@
 #include "Common/Thread/Thread.h"
 #include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tUniqueName.h"
+
+class fn_00727a40_owner;
 
 namespace nSwitch
 {
@@ -49,8 +52,9 @@ namespace nSwitch
 		virtual void	fn_slot13( void );
 		// Slot 14 (0x007288b0): allocates a 0x48-byte address object for the handler passed.
 		virtual tSmartPtr<tAddress>	fn_slot14( tDataHandler *handler );
-		// Slot 15 (0x00728730).
-		virtual int32u*	fn_slot15( int32u *result, int32u arg1, int32u arg2, int32u arg3,
+		// Slot 15 (0x00728730). HYPOTHESIS: the name, as in slots 21 and 29: 0x00722940 looks up
+		// the same argument in the table at +0xe4, whose nodes have room for a tUniqueName.
+		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, int32u arg3,
 							int32u arg4 );
 		// Slot 16 (0x00728a90).
 		virtual void	fn_slot16( int32u arg1, int32u arg2 );
@@ -64,7 +68,7 @@ namespace nSwitch
 		virtual void	fn_slot20( void );
 		// Slot 21 is the exe's pure-virtual stub in this class's table (0x00737f86);
 		// tCentralObjectDirectory (0x00722940) and tProxyObjectDirectory (0x00724250) fill it.
-		virtual int32u*	fn_slot21( int32u *result, int32u arg1, int32u arg2 ) = 0;
+		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 ) = 0;
 		// Slot 22 (0x007299b0) and slot 23 (0x00729cc0, which takes a pointer).
 		virtual void	fn_slot22( int32u arg );
 		virtual void	fn_slot23( int32u *arg );
@@ -79,8 +83,9 @@ namespace nSwitch
 		// Slot 27 (0x00729c00): its argument is a byte.
 		virtual void	fn_slot27( int32u arg );
 		// Slot 28 (0x00728f60), slot 29 (0x00729840), slot 30 (0x0072a110).
+		// Slot 29 returns the object kept for a name, or 0 (0x00722940).
 		virtual void	fn_slot28( int32u arg1, int32u arg2 );
-		virtual int32u	fn_slot29( int32u arg );
+		virtual fn_00727a40_owner*	fn_slot29( const tUniqueName& name );
 		virtual int32u	fn_slot30( int32u arg );
 		// Slot 31 (0x007296c0).
 		virtual void	fn_slot31( void );

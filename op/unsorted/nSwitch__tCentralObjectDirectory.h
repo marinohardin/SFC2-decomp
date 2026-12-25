@@ -11,12 +11,14 @@
 namespace nSwitch
 {
 
-	// HYPOTHESIS: only the members the deleting destructor and the handler need.
+	// HYPOTHESIS: only the members the rebuilt functions need.
 	class tCentralObjectDirectory : public tObjectDirectory
 	{
 	public:
+		tCentralObjectDirectory( tDataHandler *owner );	// 0x00722850
 		virtual ~tCentralObjectDirectory();
 		tCentralObjectDirectory* scalar_deleting_destructor( unsigned char flags );
+		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 );	// 0x00722940
 		// HYPOTHESIS: a message handler of this class: it calls slot 26 of the object directory's
 		// table and lies between this class's functions and the proxy's.
 		void fn_007230b0( const nDataStore::tBuffer* buffer );
