@@ -20,7 +20,6 @@ public:
 	int m_3c;
 };
 
-extern float g_0079561c;
 // HYPOTHESIS: both functions are members of one unknown class (the original spills ecx and reloads it for the call)
 class tAIEntryTable;
 class tAIIdList;
@@ -28,7 +27,7 @@ class tAIIdList;
 class tAIEntryOwner {
 public:
 	int fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b);
-	char fn_00521965(tAIEntry* e);
+	bool fn_00521965(tAIEntry* e);
 };
 
 class tAIIdList {
@@ -117,54 +116,45 @@ char fn_0052197e_owner::fn_00521342(tAIEntryTable* t, char param_2)
 	return result;
 }
 
+// HYPOTHESIS: same instructions as the original, other registers: it keeps t in edi, the first loop's
+// entry pointer and the id in esi, and the list in ebx; here they are esi, edi, ebx and edx.
 // FUNCTION: STARFLEETOP 0x00521450
 int tAIEntryOwner::fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b)
 {
-	tAIEntryTable* tb = t;
-	int i = 0;
-	tAIEntry* p = tb->m_entries;
-	for (; i < tb->m_count; i++, p++) {
-		if (p->m_id != -1) {
-			p->m_10 = p->m_14;
-			if (this->fn_00521965(p)) {
-				p->m_28 = 2;
+	int i;
+	for (i = 0; i < t->m_count; i++) {
+		if (t->m_entries[i].m_id != -1) {
+			t->m_entries[i].m_10 = t->m_entries[i].m_14;
+			if (this->fn_00521965(&t->m_entries[i])) {
+				t->m_entries[i].m_28 = 2;
 			}
 		}
 	}
 	int counts[2];
-	tAIEntry* e;
 	counts[0] = 0;
 	counts[1] = 0;
-	e = tb->m_entries;
-	int j;
-	for (j = 0; j < tb->m_count; j++, e++) {
-		if (e->m_id != -1) {
-			if (e->m_28 == 0) {
-				counts[e->m_38]++;
-			} else {
-				if (e->m_24 == g_0079561c) {
-					continue;
-				}
-				if (e->m_28 == 0) {
-					counts[e->m_38]++;
-				}
-			}
-			if (tb->m_entries[e->m_3c].m_28 != 0) {
-				tAIIdList* l = a;
-				if (e->m_38 != 0) {
-					l = b;
-				}
-				if (l->m_count < 50) {
-					l->m_ids[l->m_count] = e->m_id;
-					l->m_count++;
-				}
+	tAIEntry* e = t->m_entries;
+	for (i = 0; i < t->m_count; i++, e++) {
+		int id = e->m_id;
+		if (id == -1) {
+			continue;
+		}
+		if (e->m_28 != 0 && e->m_24 == 0.0f) {
+			continue;
+		}
+		if (e->m_28 == 0) {
+			counts[e->m_38]++;
+		}
+		if (t->m_entries[e->m_3c].m_28 != 0) {
+			tAIIdList* l = (e->m_38 == 0) ? a : b;
+			int& n = l->m_count;
+			if (n < 50) {
+				l->m_ids[n] = id;
+				n++;
 			}
 		}
 	}
-	if (counts[0] != 0 && counts[1] != 0) {
-		return 0;
-	}
-	return 1;
+	return counts[0] == 0 || counts[1] == 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00521530
