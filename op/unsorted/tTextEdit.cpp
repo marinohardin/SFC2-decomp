@@ -5,6 +5,7 @@
 
 #include "unsorted/tTextEdit.h"
 #include "unsorted/tAsset.h"
+#include "unsorted/fn_006868b0.h"
 
 // HYPOTHESIS: the types; 0x00697230 passes the first two by value and the third by address.
 extern int g_00883600;
@@ -133,5 +134,26 @@ void tTextEdit::vfunction46( tPoint pt )
 			field_1d8 = field_1e0;
 		if ( field_0C && !field_34.mIsEmpty() )
 			field_0C->vfunction32( &field_34 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697fd0
+void tTextEdit::vfunction8( const tRect *area )
+{
+	if ( field_14 )
+	{
+		tRect clip = field_34;
+		clip.mClip( area );
+		if ( !clip.mIsEmpty() )
+		{
+			fn_00697e20( area );
+			tRect place = field_34;
+			place.left += 3;
+			place.right -= 3;
+			field_114.fn_0068a7f0( this, field_1b0, fn_006868b0( &place ), area );
+			// The cast: the original tests the low byte of slot 10's result.
+			if ( (unsigned char)vfunction10() )
+				fn_00697f10( area );
+		}
 	}
 }

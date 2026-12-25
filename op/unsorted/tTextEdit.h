@@ -21,6 +21,7 @@ public:
 	virtual bool vfunction31( c_tListBox_Base_Event *event );	// 0x00697b70: handles the keys (type 8)
 	virtual void vfunction44( tPoint pt );	// 0x00697cb0
 	virtual void vfunction46( tPoint pt );	// 0x00697da0
+	virtual void vfunction8( const tRect *area );	// 0x00697fd0: draws
 	virtual void vfunction1( long param_1 );	// 0x00697560, the tVisNotifiee part's
 
 	// HYPOTHESIS: the types; 0x00697560 hands the first's result to the second.
@@ -35,6 +36,11 @@ public:
 	bool fn_00697790();
 	bool fn_006978b0( int key, int *flag );
 	bool fn_00697a40( int key, int *flag );
+
+	// HYPOTHESIS: what they draw is unknown; 0x00697fd0 calls the first before the text and the
+	// second after it, when slot 10 answers.
+	void fn_00697e20( const tRect *area );
+	void fn_00697f10( const tRect *area );
 
 	// HYPOTHESIS: names and types unknown; the constructor builds the first four and clears the rest.
 	fn_0068a440_Object field_114;

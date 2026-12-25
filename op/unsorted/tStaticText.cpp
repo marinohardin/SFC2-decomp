@@ -13,17 +13,17 @@
 
 class tSurface;
 
-// HYPOTHESIS: an eight-byte value built from a rectangle by its constructor (0x006868b0) and
-// passed by value to 0x0068a700; its members are not known.
-class fn_006868b0
-{
-public:
-	fn_006868b0( const tRect *rect );
-	// HYPOTHESIS: declared, so the value is built in place in the argument.
-	fn_006868b0( const fn_006868b0 &other );
-	int field_00;
-	int field_04;
-};
+// The class is in unsorted/fn_006868b0.h; empty lines keep the line numbers.
+#include "unsorted/fn_006868b0.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a tVisStateObject and, at +0x70, a tVisNotifiee. Only the members the functions
 // here need; the class is declared nowhere else.

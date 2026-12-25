@@ -6,6 +6,7 @@
 #include <windows.h>
 
 #include "unsorted/tApplication.h"
+#include "unsorted/tDMPEvt.h"
 
 // HYPOTHESIS: the value this accessor answers lives in a global, not in the application object.
 extern int g_00c69d08;
@@ -42,6 +43,29 @@ int tApplication::fn_0069aa00()
 void fn_0069aa10(int param_1)
 {
 	throw param_1;
+}
+
+// The last argument is not used.
+// FUNCTION: STARFLEETOP 0x0069ab80
+unsigned char tDMPEvt::mGetLocalMousePos(int *x, int *y, void *a, void *b)
+{
+	POINT point;
+
+	if (x)
+		*x = 0;
+	if (y)
+		*y = 0;
+	if (!a)
+		return 0;
+	if (!GetCursorPos(&point))
+		return 0;
+	if (!ScreenToClient((HWND)a, &point))
+		return 0;
+	if (x)
+		*x = point.x;
+	if (y)
+		*y = point.y;
+	return 1;
 }
 
 // FUNCTION: STARFLEETOP 0x0069ac10

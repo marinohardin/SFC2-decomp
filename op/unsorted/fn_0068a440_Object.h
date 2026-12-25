@@ -9,6 +9,7 @@
 class fn_006868b0;
 class tStream;
 class tSurface;
+class tVisObject;
 struct tRect;
 
 // HYPOTHESIS: the class 0x0068a440 builds, 0x3c bytes: a tString first, then words the
@@ -27,6 +28,9 @@ public:
 	void fn_0068a600( tStream& s );
 	// HYPOTHESIS: draws the text on a surface; tStaticText (0x0068ad70) calls it on its +0xd4.
 	void fn_0068a700( tSurface *surface, const tString &text, fn_006868b0 place, int a,
+		const tRect *area );
+	// HYPOTHESIS: the types; tTextEdit (0x00697fd0) calls it on its +0x114 with itself first.
+	void fn_0068a7f0( tVisObject *object, const tString &text, fn_006868b0 place,
 		const tRect *area );
 
 	tString field_0;
