@@ -46,6 +46,23 @@ tDamageState& tDamageState::fn_00450e41( const tDamageState& source )
 // known, and neither function has a name or class in the symbol table.
 bool __stdcall fn_00450e9c( int param_1 );
 
+// The body of 0x00450e9c, exact when claimed. It is left unclaimed because 0x00450eed still calls
+// it by a free function's name, which this member would leave undefined.
+bool tDamageState::fn_00450e9c( const tDamageState& other ) const
+{
+	for( int i = 0; i < 25; i++ )
+	{
+		if( field_0xc[i] != other.field_0xc[i] || field_0x25[i] != other.field_0x25[i] )
+			return false;
+	}
+	for( int j = 0; j < 25; j++ )
+	{
+		if( field_0x3e[j] != other.field_0x3e[j] || field_0x57[j] != other.field_0x57[j] )
+			return false;
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x00450eed
 int __stdcall fn_00450eed( int param_1 )
 {

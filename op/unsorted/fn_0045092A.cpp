@@ -8,6 +8,7 @@
 #include <new>
 
 #include "unsorted/fn_004832b3_elem.h"
+#include "unsorted/tListIterator_004cf9b3.h"
 
 #include "unsorted/fn_00450ae5_Object.h"
 #include "unsorted/fn_004d1fcf_owner.h"
@@ -122,6 +123,28 @@ struct fn_00450b9d_tree
 	int	m_size;
 };
 
+class tNotifiee;
+
+typedef std::_Tree<tNotifiee*, tNotifiee*, std::set<tNotifiee*>::_Kfn, std::less<tNotifiee*>, std::allocator<tNotifiee*> > fn_00450af3_Tree;
+
+// The set's assignment. The linker folded its range erase with the one at 0x00450b29, and its
+// copy is the one at 0x00450b9d.
+// MATCH-ONLY: a specialization, so that both calls take the names those two are claimed under.
+// FUNCTION: STARFLEETOP 0x00450af3
+template<> fn_00450af3_Tree& fn_00450af3_Tree::operator=( const fn_00450af3_Tree& _X )
+{
+	if( this != &_X )
+	{
+		fn_00450b29_Tree* tree = (fn_00450b29_Tree*)this;
+		tree->erase( tree->begin(), tree->end() );
+		key_compare = _X.key_compare;
+		( (fn_00450b9d_tree*)this )->fn_00450b9d( (const fn_00450b9d_tree&)_X );
+	}
+	return (*this);
+}
+
+void fn_emit_00450af3( fn_00450af3_Tree* to, const fn_00450af3_Tree* from ) { *to = *from; }	// MATCH-ONLY: never called; makes VC6 emit the copy above
+
 // FUNCTION: STARFLEETOP 0x00450b9d
 void fn_00450b9d_tree::fn_00450b9d( const fn_00450b9d_tree& other )
 {
@@ -165,6 +188,50 @@ fn_00450b9d_tree::node* fn_00450b9d_tree::fn_00450c37( node* root, node* parent 
 		s->right = fn_00450c37( root->right, s );
 	}
 	return newroot;
+}
+
+// The erase of a whole subtree of the set of fn_004832b3_elem, which its range erase calls.
+// MATCH-ONLY: the library's body as a specialization, which the harness can claim.
+// FUNCTION: STARFLEETOP 0x00450cb5
+template<> void fn_00450b29_Tree::_Erase( _Nodeptr _X )
+{
+	for( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right(_Y) );
+		_Y = _Left(_Y);
+		_Destval( &_Value(_X) );
+		_Freenode( _X );
+	}
+}
+
+template void fn_00450b29_Tree::_Erase( _Nodeptr );	// MATCH-ONLY: makes VC6 emit the body above
+
+// The library's tree iterator increment, on a tree whose end node is flagged at +0x11.
+// MATCH-ONLY: the iterator under the library's member name, so that the increment is inlined with
+// the node read through this.
+struct fn_00450ce5_iterator
+{
+	fn_00450b9d_tree::node*	_Ptr;
+
+	__forceinline void _Inc()
+	{
+		if( !_Ptr->right->isnil )
+			_Ptr = fn_00450b9d_tree::_Min( _Ptr->right );
+		else
+		{
+			fn_00450b9d_tree::node* _P;
+			while( _Ptr == ( _P = _Ptr->parent )->right )
+				_Ptr = _P;
+			if( _Ptr->right != _P )
+				_Ptr = _P;
+		}
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x00450ce5
+void tListIterator_004cf9b3::fn_00450ce5()
+{
+	((fn_00450ce5_iterator*)this)->_Inc();
 }
 
 // The library's operator+( const string&, const char* ), as the compiler's <string> has it.

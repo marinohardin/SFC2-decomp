@@ -19,6 +19,9 @@ public:
 // Defined in unsorted/fn_00483000.cpp.
 template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem>::_Kfn, std::less<fn_004832b3_elem>, std::allocator<fn_004832b3_elem> >::~_Tree();
 
+// Defined in unsorted/fn_0045092A.cpp.
+template<> void std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem>::_Kfn, std::less<fn_004832b3_elem>, std::allocator<fn_004832b3_elem> >::_Erase( _Nodeptr );
+
 // The library's range erase, which the destructor calls. unsorted/fn_0045092A.cpp emits the exe's copy.
 // MATCH-ONLY: written as an inline specialization so that every unit's copy calls the shared
 // single-element erase by its claimed name.

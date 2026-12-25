@@ -121,14 +121,14 @@ public:
 	virtual bool vfunction107();
 };
 
-// HYPOTHESIS: the class of 0x00457d02 is not known; only the ship pointer at offset 0 is read.
-class fn_00457d02_Object
-{
-public:
-	bool fn_00457d02();
+#include "unsorted/fn_00457d02_Object.h"
 
-	tEntityShip *field_0;
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: asks the object slot 93 of the ship's object at 0xad4 returns, or answers no
 // when there is none.

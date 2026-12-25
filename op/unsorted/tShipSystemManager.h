@@ -18,6 +18,9 @@ public:
 	// bodies folded by the linker); tShipSystemsExt's constructor passes it its argument.
 	void fn_005e4a72( int param_1 );
 
+	// HYPOTHESIS: the parameters and the return type; 0x00448efd calls it with none.
+	void fn_00442c87();
+
 	// HYPOTHESIS: applies damage to a system of the ship whose ID is m04 when the entity
 	// manager's 0x004235f0 accepts the ID, else sends it as net message 0x53 (0x00442f28 is the
 	// same for 0x54 and 0x004437f8). The message dispatcher at 0x00442d16 calls fn_004434c3
