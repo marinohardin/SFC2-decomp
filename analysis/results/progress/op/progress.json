@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated_at": "2026-12-25T00:45:54Z",
+ "generated_at": "2026-12-25T00:55:58Z",
  "text_bytes": 3751936,
  "inputs": {
   "functions_csv": {
@@ -41,7 +41,7 @@
   "matched_set": {
    "path": "analysis/results/matched_set.json",
    "present": true,
-   "sha256": "d869f55670562d8b5ef6619f30019627ea670add2abac25a831dcfba3820b074"
+   "sha256": "58a174ddfff9dabba32ecc400c1d40bb31a0363b8a7b142b5ed77a622d56be58"
   },
   "functional_set": {
    "path": "harness/functional_set.json",
@@ -51,7 +51,7 @@
   "manifest": {
    "path": "op/manifest.tsv",
    "present": true,
-   "sha256": "705346280b1184cf3f78b3484e86df81473d5a4814cb60666d63e6f7e047f52f"
+   "sha256": "25b3a2f1860c23a32a4f8af8a61b1d73021d31914cc306bfb0dc5322af9165e7"
   }
  },
  "function_kinds": {
@@ -84,13 +84,13 @@
    "bytes": 3473446,
    "status": {
     "exact": {
-     "functions": 14806,
-     "pct_functions": 65.1845,
-     "function_bytes": 1631754,
-     "funclet_bytes": 71245,
-     "bytes": 1702999,
-     "pct_bytes": 49.0291,
-     "pct_text": 45.3899
+     "functions": 14805,
+     "pct_functions": 65.1801,
+     "function_bytes": 1631675,
+     "funclet_bytes": 71237,
+     "bytes": 1702912,
+     "pct_bytes": 49.0266,
+     "pct_text": 45.3876
     },
     "functional": {
      "functions": 0,
@@ -120,13 +120,13 @@
      "pct_text": 0.0
     },
     "original-x86": {
-     "functions": 7454,
-     "pct_functions": 32.8168,
-     "function_bytes": 1517326,
-     "funclet_bytes": 87360,
-     "bytes": 1604686,
-     "pct_bytes": 46.1987,
-     "pct_text": 42.7695
+     "functions": 7455,
+     "pct_functions": 32.8212,
+     "function_bytes": 1517405,
+     "funclet_bytes": 87368,
+     "bytes": 1604773,
+     "pct_bytes": 46.2012,
+     "pct_text": 42.7719
     }
    },
    "named": {
@@ -161,9 +161,9 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 3588,
-     "function_bytes": 337392,
-     "pct_functions": 15.7964
+     "functions": 3587,
+     "function_bytes": 337313,
+     "pct_functions": 15.792
     },
     "rtti-class": {
      "functions": 4489,
@@ -171,18 +171,18 @@
      "pct_functions": 19.7631
     },
     "none": {
-     "functions": 11600,
-     "function_bytes": 1658742,
-     "pct_functions": 51.0698
+     "functions": 11601,
+     "function_bytes": 1658821,
+     "pct_functions": 51.0742
     }
    },
    "named_real_symbol": {
-    "functions": 6625,
-    "pct_functions": 29.167
+    "functions": 6624,
+    "pct_functions": 29.1626
    },
    "named_with_class": {
-    "functions": 11114,
-    "pct_functions": 48.9302
+    "functions": 11113,
+    "pct_functions": 48.9258
    }
   },
   "game": {
@@ -192,12 +192,12 @@
    "bytes": 3330375,
    "status": {
     "exact": {
-     "functions": 14793,
-     "pct_functions": 67.836,
-     "function_bytes": 1631093,
-     "funclet_bytes": 71245,
-     "bytes": 1702338,
-     "pct_bytes": 51.1155
+     "functions": 14792,
+     "pct_functions": 67.8314,
+     "function_bytes": 1631014,
+     "funclet_bytes": 71237,
+     "bytes": 1702251,
+     "pct_bytes": 51.1129
     },
     "functional": {
      "functions": 0,
@@ -224,12 +224,12 @@
      "pct_bytes": 0.0
     },
     "original-x86": {
-     "functions": 6560,
-     "pct_functions": 30.0821,
-     "function_bytes": 1383101,
-     "funclet_bytes": 79175,
-     "bytes": 1462276,
-     "pct_bytes": 43.9072
+     "functions": 6561,
+     "pct_functions": 30.0867,
+     "function_bytes": 1383180,
+     "funclet_bytes": 79183,
+     "bytes": 1462363,
+     "pct_bytes": 43.9099
     }
    },
    "named": {
@@ -264,9 +264,9 @@
      "pct_functions": 0.0
     },
     "claim": {
-     "functions": 3587,
-     "function_bytes": 337385,
-     "pct_functions": 16.4488
+     "functions": 3586,
+     "function_bytes": 337306,
+     "pct_functions": 16.4443
     },
     "rtti-class": {
      "functions": 4156,
@@ -274,18 +274,18 @@
      "pct_functions": 19.0581
     },
     "none": {
-     "functions": 11598,
-     "function_bytes": 1658578,
-     "pct_functions": 53.1848
+     "functions": 11599,
+     "function_bytes": 1658657,
+     "pct_functions": 53.1893
     }
    },
    "named_real_symbol": {
-    "functions": 6053,
-    "pct_functions": 27.7571
+    "functions": 6052,
+    "pct_functions": 27.7526
    },
    "named_with_class": {
-    "functions": 10209,
-    "pct_functions": 46.8152
+    "functions": 10208,
+    "pct_functions": 46.8107
    }
   }
  },
@@ -54067,10 +54067,6 @@
   {
    "address": "006870b0",
    "name": "tVisObject::tVisObject"
-  },
-  {
-   "address": "006870f0",
-   "name": "FUN_006870f0"
   },
   {
    "address": "00687140",
