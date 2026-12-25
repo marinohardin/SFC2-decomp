@@ -1,6 +1,7 @@
 #include "Switch/AsyncProcedure.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00571b81_vector.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
@@ -63,11 +64,15 @@ nStoredProcedureArguments::tBidRequest::tBidRequest( tSmartPtr<nSwitch::tAddress
 {
 }
 
-// The original copies param_8 through the vector copy constructor 0x00571b81; its declaration
-// is not on fn_005717f7_vector yet, so this build copies the vector inline.
+// MATCH-ONLY: calls the vector's copy constructor by the name its body is claimed under.
+inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
+{
+	( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
+}
+
 // FUNCTION: STARFLEETOP 0x005563dd
 nStoredProcedureArguments::tBidRequest::tBidRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, nDatabase::tID param_4, int32 param_5, int32 param_6, double param_7, const fn_005717f7_vector& param_8 )
-	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_38( param_5 ), field_3c( param_6 ), field_40( param_7 ), field_48( param_8 )
+	: tRequestWithResponse( replyAddress, param_2 ), field_18( param_3 ), field_28( param_4 ), field_38( param_5 ), field_3c( param_6 ), field_40( param_7 ), field_48( (const fn_00571b81_vector&)param_8 )
 {
 }
 

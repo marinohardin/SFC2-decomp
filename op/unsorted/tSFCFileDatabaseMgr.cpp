@@ -6,6 +6,16 @@
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
 
+// HYPOTHESIS: the path the saved campaigns are kept under; the constructor below hands it to its
+// base as a string.
+extern const char* g_00865b34;
+
+// FUNCTION: STARFLEETOP 0x005764e2
+tSFCFileDatabaseMgr::tSFCFileDatabaseMgr()
+	: nDatabase::tFileDatabaseMgr(g_00865b34), m_0x1dc(false), m_0x1dd(false)
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00576573
 // FUNCTION: STARFLEETOP 0x0057658f
 tSFCFileDatabaseMgr::~tSFCFileDatabaseMgr()
