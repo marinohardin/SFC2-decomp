@@ -13,6 +13,7 @@
 struct HWND__;
 struct _GUID;
 struct _DDSURFACEDESC2;
+struct _DDPIXELFORMAT;
 struct IDirectDraw4;
 class CD3DFramework;
 struct tDDraw;
@@ -110,6 +111,7 @@ protected:
 	unsigned char mInitD3D(HWND__ *, _GUID *, _GUID *, _DDSURFACEDESC2 *, unsigned char, unsigned char);    // 0x0069d3f0
 	void mInitView3D(const tGLRectI *);    // 0x0069df50
 	void mDoneD3D();    // 0x0069e040
+	long mEnumTexFmtsCallback( const _DDPIXELFORMAT &format );    // 0x006a85f0
 	unsigned char mInitTextures();    // 0x006a8770
 	void mDoneTextures();    // 0x006a87a0
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
