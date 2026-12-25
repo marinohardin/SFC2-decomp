@@ -69,6 +69,10 @@ inline void fn_0060ac82_tree::_Rrotate(node *_X)
 // first _Insert expanded and the last kept out of line.
 // Not exact: the original's two later returns of _Insert share one whole call, VC6 here repeats
 // its first pushes; and the last two returns store the pair's bool before its iterator, here after.
+// Tried: a pair that takes its iterator by value and stores its bool first gives the store order of
+// all three returns, but VC6 then repeats the whole block. A goto to one shared block, a joined test
+// or the last comparison repeated in each branch gives ebx to the key, which is read before the
+// loop; with that read made volatile the block is right, but its registers and the loop's order are not.
 // FUNCTION: STARFLEETOP 0x006e4150
 fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
 {
