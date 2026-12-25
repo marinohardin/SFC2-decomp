@@ -14,6 +14,8 @@ class tZipInfoMgr
 {
 	// HYPOTHESIS: the zip file reads the entries and the archive name directly.
 	friend class tBasicFileZipNamespace::tBasicFileZip;
+	// HYPOTHESIS: the font file factory reads the entry count to open the archive once.
+	friend class tFontFileIOBase;
 
 public:
 	tZipInfoMgr();

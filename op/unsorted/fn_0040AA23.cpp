@@ -8,3 +8,15 @@
 // FUNCTION: STARFLEETOP 0x0040aa2d
 // FUNCTION: STARFLEETOP 0x0040aa23
 tZipInfoMgr g_00894a18;
+
+#include "unsorted/tFontFileIOBase.h"
+
+tBasicFile *_NewBasicFileZip( tZipInfoMgr * );
+
+// FUNCTION: STARFLEETOP 0x0040aa43
+tBasicFile* tFontFileIOBase::mNewBasicFile(void)
+{
+    if (g_00894a18.field_10c == 0)
+        g_00894a18.mInit("assets/fonts.zip");
+    return _NewBasicFileZip(&g_00894a18);
+}
