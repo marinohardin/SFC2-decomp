@@ -13,12 +13,12 @@ public:
 	fn_0053e336_owner& fn_0053e336( const fn_0053e336_owner& other );
 };
 
-// HYPOTHESIS: the class is unknown; 0x0053df72 assigns the tTeamSlot.
-class fn_0053df72_owner
-{
-public:
-	fn_0053df72_owner& fn_0053df72( const fn_0053df72_owner& other );
-};
+#include "unsorted/fn_0053df72_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053de56
 fn_0053de56_owner& fn_0053de56_owner::fn_0053de56( const fn_0053de56_owner& other )

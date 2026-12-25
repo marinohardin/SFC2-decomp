@@ -75,6 +75,11 @@ tAIDesignateTargetsCalc::tAIDesignateTargetsCalc( const tAIUnitData& param_1, ch
 		field_14c0[i] = 0;
 }
 
+// The compiler's default constructor closure of the lists at +0x149c, which the constructor above
+// passes to the vector constructor.
+// FUNCTION: STARFLEETOP 0x00520fcd ??_F?$list@PAXV?$allocator@PAX@std@@@std@@QAEXXZ
+
+// FUNCTION: STARFLEETOP 0x00520fb1
 // FUNCTION: STARFLEETOP 0x00520fea
 tAIDesignateTargetsCalc::~tAIDesignateTargetsCalc()
 {

@@ -56,8 +56,7 @@ public:
 	long field_1498;
 	// HYPOTHESIS: the element is one word; std::list<void*>, whose destructor is this one's body
 	// (0x00521dd9), is written out in unsorted/fn_00521D73.cpp.
-	struct tListItem { void* field_00; };
-	std::list<tListItem> field_149c[2];
+	std::list<void*> field_149c[2];
 	long field_14b4;
 	float field_14b8;
 	float field_14bc;
