@@ -29,7 +29,9 @@ namespace nAsyncScoreProcedures { class tPlaceBase : public nSwitch::tAsyncProce
 		void* field_44;
 		nDatabase::tID field_48;
 		nDatabase::tID field_58;
-		int8u field_68[0x8];
+		// HYPOTHESIS: signedness; 0x0059f9aa keeps the request's last value here.
+		int32 field_68;
+		int8u field_6c[0x4];
 		nStoredProcedureArguments::tMetaMapHexRequest field_70;
 	};
 }
