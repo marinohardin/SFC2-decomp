@@ -37,6 +37,7 @@ protected:
 	// The constructor (0x0057727b) registers it as a callback.
 	void fn_005778c8( const nDataStore::tBuffer* buffer );
 	void fn_00577ab3( const nDataStore::tBuffer* buffer );
+	void fn_00577e43( const nDataStore::tBuffer* buffer );
 	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and
 	// the third by value.
 	void fn_00579ed9( const nDatabase::tID& id );

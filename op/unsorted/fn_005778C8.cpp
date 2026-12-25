@@ -13,12 +13,15 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_00553928_owner.h"
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_0053f491_elem.h"
 #include "unsorted/fn_0057a4ab_Ostream.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexTerrainRequest.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/tMissionMatcherCtlrS.h"
 
@@ -130,4 +133,72 @@ void nAsyncMissionProcedures::tChooseMission::fn_00577ab3( const nDataStore::tBu
 	fn_00719050();
 	fn_00404e8a( nLog::info, field_1e4 ) << "Asking for nearby humans to be refreshed" << nLog::report;
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x12, &request );
+}
+
+// Defined in unsorted/fn_0053F000.cpp and unsorted/fn_00540000.cpp.
+template<> std::vector< tServCharacter >::~vector();
+template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M, const tServCharacter& _X );
+
+// Defined in unsorted/fn_0057720D.cpp.
+extern std::string g_00c38768;
+
+// MATCH-ONLY: the assignment from another smart pointer, defined here because SmartPtr.h only
+// declares it; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>& tSmartPtr<tnPtr>::operator=( const tSmartPtr<tnPtr>& copy )
+{
+	operator=( copy.Get() );
+	return *this;
+}
+
+// HYPOTHESIS: the callback for the characters read again from the database (the answer to the
+// request above): adds the flagged ones to the prepared missions, keeps the one the missions
+// belong to and watches its address, then asks for the terrain of the missions' hex.
+// The casts name the callees by the classes they are claimed on, as above.
+// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
+// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2), and the stream and
+// the unique name take each other's order in the frame.
+// FUNCTION: STARFLEETOP 0x00577e43
+void nAsyncMissionProcedures::tChooseMission::fn_00577e43( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_1e4 ) << "Human characters refreshed from db" << nLog::report;
+
+	bool found = false;
+	for( std::vector< tServCharacter >::iterator i = ( (std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->begin();
+		i != ( (std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->end(); ++i )
+	{
+		if( i->fn_005433dd() && !( (fn_005430ad_owner*)i )->fn_00543437() )
+		{
+			( (std::vector< tServCharacter >*)( (fn_0053f25c_owner&)field_580 ).fn_0053f264() )->insert( ( (std::vector< tServCharacter >*)( (fn_0053f25c_owner&)field_580 ).fn_0053f264() )->begin(), *i );
+
+			if( i->GetID() == field_580.GetCharacterID() )
+			{
+				found = true;
+				field_74 = *i;
+
+				std::stringstream stream;
+				fn_00404e8a( stream << "CM (" << (int32u)( (tBaseException&)i->GetID() ).tBaseException::GetFile() << ":", ( (fn_005430ad_owner*)i )->fn_00543459() ) << "): ";
+				field_1e4 = stream.str();
+
+				field_1f8 = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38768, ( (fn_005430ad_owner*)i )->fn_005433a7() ) );
+				field_1fc = field_1f8.Get()->fn_00717bf0( field_1f4, false );
+			}
+		}
+	}
+
+	if( !found )
+	{
+		fn_00404e8a( nLog::info, field_1e4 ) << "Was not refreshed from DB!" << nLog::report;
+		fn_00579ed9( field_1d4 );
+		vfunction3();
+		return;
+	}
+
+	fn_00719050();
+	nStoredProcedureArguments::tMetaMapHexTerrainRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ), ( (fn_0053f25c_owner&)field_580 ).fn_0053f273(), ( (fn_0053f25c_owner&)field_580 ).fn_0053f27a(), field_580.GetCharacterID() );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 5, &request );
 }

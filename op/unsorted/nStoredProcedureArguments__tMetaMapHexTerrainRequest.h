@@ -25,6 +25,10 @@ namespace nStoredProcedureArguments { class tMetaMapHexTerrainRequest : public n
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: the original has only the one slot-2 override (vfunction3 here, because the
+		// base names it so); this declaration keeps the class instantiable until the base declares
+		// tStreamable's StreamIn.
+		virtual	void StreamIn( nDataStore::tInput& input );
 
 		long field_18;
 		long field_1c;
