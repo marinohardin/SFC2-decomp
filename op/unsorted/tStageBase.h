@@ -37,7 +37,9 @@ public:
 
 	char field_60[ 0x464 - sizeof( tObjBase ) ];
 	fn_00694150_owner m464;
-	char field_474[ 0x488 - 0x474 ];
+	char field_474[ 0x480 - 0x474 ];
+	int field_480;	// HYPOTHESIS: the type; 0x00673aa0 tests it against zero
+	int field_484;	// HYPOTHESIS: the type; 0x00673aa0 tests it against zero
 };
 
 typedef char tStageBase_m464_is_at_0x464[ offsetof( tStageBase, m464 ) == 0x464 ? 1 : -1 ];
