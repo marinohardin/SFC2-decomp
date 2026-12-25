@@ -10,6 +10,9 @@ class fn_0050d6a0_Stream;
 struct tTransporterHoldItem : public nDataStore::tStreamable
 {
 	tTransporterHoldItem() {}
+	// HYPOTHESIS: the vector's reader (0x004528e4) stores zero in both members before the vftable,
+	// as an initializer list does; the original may have one constructor with defaults.
+	tTransporterHoldItem( int a, int b ) : m_0c( a ), m_10( b ) {}
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 	int m_0c;

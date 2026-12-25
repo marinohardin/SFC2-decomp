@@ -113,6 +113,9 @@ public:
 // Both are written out below (0x0045298d, 0x00452b18).
 template<> void std::vector< fn_00452b6f_elem >::reserve( size_type _N );
 template<> std::vector< fn_00452b6f_elem >::iterator std::vector< fn_00452b6f_elem >::erase( iterator first, iterator last );
+// Written out below (0x00452a58) and in unsorted/fn_00447000.cpp (0x00447f54).
+template<> void std::vector< tTransporterHoldItem >::reserve( size_type n );
+template<> void std::vector< tTransporterHoldItem >::push_back( const tTransporterHoldItem& _X );
 
 // MATCH-ONLY: the library's _Tidy (0x005da20a), specialized as in unsorted/fn_00461000.cpp: the
 // original's compiler knew that it cannot throw and set no unwind state for the fighter's base while
@@ -151,6 +154,29 @@ tInput& operator>>( tInput& input, std::vector<tStoresState::tFighterInfo>& valu
 		tStoresState::tFighterInfo type;
 		input >> type;
 		((fn_00452a47_owner*)&value)->fn_00452a47( (int)&type );
+	}
+
+	return input;
+}
+
+// The SDK's stream operator for a vector of transporter hold items.
+// MATCH-ONLY: the vector's range erase is the copy claimed for tHexPoint (0x00452794), an element
+// with the same layout, so the cast calls it by that name.
+// FUNCTION: STARFLEETOP 0x004528e4
+template<> tInput& operator>>( tInput& input, std::vector< tTransporterHoldItem >& value )
+{
+	((std::vector< tHexPoint >*)&value)->clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tTransporterHoldItem type( 0, 0 );
+		input >> type;
+		value.push_back( type );
 	}
 
 	return input;

@@ -438,7 +438,9 @@ public:
 	// HYPOTHESIS: copies a tPoint3 (three dwords) from the entity table's record for the ID at
 	// 0x194 to the address given; 0x00417b2a pops 8 bytes, so it takes a second argument.
 	virtual tPoint3 vfunction72(int param_1);
-	virtual void vfunction73(int param_1, int param_2);
+	// HYPOTHESIS: fills the point it is given; 0x004556aa passes a zeroed point and the frame's
+	// time, then scales the point by slot 54's value.
+	virtual void vfunction73(tPoint3 &aPoint, float aElapsed);
 	// HYPOTHESIS: a factor from the cloak system's level (0x00416db7); 1.0 without a cloak.
 	virtual float vfunction74();
 	// HYPOTHESIS: returns the 16-bit value at 0x92e.
