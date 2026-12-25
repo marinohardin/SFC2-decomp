@@ -2,7 +2,7 @@
 // Functions: 0x0055eb16 to 0x0055eec6, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp
 #include <new>
 #include <xmemory>
 #include "unsorted/tNotify.h"
