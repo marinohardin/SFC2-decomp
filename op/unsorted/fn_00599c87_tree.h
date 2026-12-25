@@ -19,6 +19,7 @@ class fn_0059918c_entry
 {
 public:
 	fn_0059918c_entry();
+	fn_0059918c_entry( const fn_0059918c_entry& other );
 	// HYPOTHESIS: the assignment; 0x00715500 is nSwitch::tUniqueName's.
 	fn_0059918c_entry& fn_00599224( const fn_0059918c_entry& other );
 	// MATCH-ONLY: ~tCharacterCtlrS (0x00598d0d) passes the leading dword as the value behind

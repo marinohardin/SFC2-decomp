@@ -371,6 +371,22 @@ void tCharacterCtlrS::fn_00599938( const std::string& name, const fn_0059918c_en
 	( (tAccessPointer_0060422e&)addresses ).Done();
 }
 
+// MATCH-ONLY: as the constructors above; the original copies the key's pointer inline.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) : tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// HYPOTHESIS: the library map's operator[], from an address to its entry.
+// MATCH-ONLY: the cast names the tree's insert (0x00599bec) by the one symbol it has.
+// FUNCTION: STARFLEETOP 0x00599a04
+fn_0059918c_entry &fn_00599c87_tree::fn_00599a04(const tSmartPtr<nSwitch::tAddress> &_K)
+{
+	typedef std::pair<const tSmartPtr<nSwitch::tAddress>, fn_0059918c_entry> value_type;
+	std::pair<iterator, bool> result = fn_00599bec(*(const unsigned long *)&value_type(_K, fn_0059918c_entry()));
+	return (result.first._Ptr->_Value.m04);
+}
+
 // FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
 
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
@@ -398,6 +414,16 @@ void fn_00599c87_tree::iterator::fn_00599b2b()
 		if (_Ptr->_Right != _P)
 			_Ptr = _P;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00599b5d
+fn_0059918c_entry::fn_0059918c_entry( const fn_0059918c_entry& other ) :
+	m00( other.m00 ),
+	m04( other.m04 ),
+	m14( other.m14 ),
+	m44( other.m44 ),
+	m54( other.m54 )
+{
 }
 
 // HYPOTHESIS: the library's tree insert, as 0x005ca812; the key is compared unsigned.
