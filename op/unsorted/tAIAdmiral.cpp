@@ -14,6 +14,7 @@
 #include "unsorted/tCommandTacticOverrun.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tObject_004b94dc.h"
 #include <algorithm>
 #include <functional>
 #include <list>
@@ -146,6 +147,15 @@ tEntity *tAIAdmiral::fn_0051c257(long aID)
 {
 	tEntity *entity = (aID < 0 || aID >= 0x4000) ? 0 : g_008e1090[aID];
 	return (entity != 0 && (entity->fClassification & 0x1000)) ? entity : 0;
+}
+
+// HYPOTHESIS: queues a captain's request on the list at +0xb8, the one 0x0051c2a0 answers. The
+// object is probably the admiral itself; it keeps the class its callers use.
+// FUNCTION: STARFLEETOP 0x0051c280
+void tObject_004b94dc::fn_0051c280(struct tObject_0051c280_arg *aArg)
+{
+	std::list<tObject_0051c280_arg> &requests = *(std::list<tObject_0051c280_arg> *)&((tAIAdmiral *)this)->m_listb8;
+	requests.push_back(*aArg);
 }
 
 // HYPOTHESIS: an inline accessor of the entity's team with no address of its own, seen only inlined

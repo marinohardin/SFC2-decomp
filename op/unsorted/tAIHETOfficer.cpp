@@ -18,6 +18,16 @@ int fn_00454339(short);
 // before the call, so it is probably a member of the object there.
 float __stdcall fn_00528fbc(const tID a, const tID b);
 
+// MATCH-ONLY: the members are stored by offset, as in the function below.
+// FUNCTION: STARFLEETOP 0x00517f43
+tAIHETOfficer::tAIHETOfficer(int aShipID) : tAIOfficer(aShipID)
+{
+	*(float *)((char *)this + 0x14) = 0.0f;
+	*(float *)((char *)this + 0x18) = 0.0f;
+	*(bool *)((char *)this + 0x1c) = false;
+	*(float *)((char *)this + 0x20) = 0.0f;
+}
+
 // HYPOTHESIS: decides on a high energy turn: the damage expected at the target now against the
 // damage after the turn, weighed with the helm officer's chance to make it.
 // MATCH-ONLY: the members at +0x14 to +0x20, read by offset. The object is 0x24 bytes, but
