@@ -14,6 +14,8 @@
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tSoundVolBar.h"
 #include "unsorted/tScrollSpeedBar.h"
+#include "unsorted/tMusicVolBar.h"
+#include "unsorted/tVoiceVolBar.h"
 #include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 #include "unsorted/tObject_0040ce21.h"
 
@@ -80,6 +82,19 @@ void tChargeRateBar::vfunction55( float value )
 // FUNCTION: STARFLEETOP 0x004c0571
 tMinMaxFloat g_00925050;
 
+// MATCH-ONLY: the second guard bit, as in tSoundVolBar's below.
+// FUNCTION: STARFLEETOP 0x004c05a2
+void tMusicVolBar::vfunction55( float value )
+{
+	tDragBar::vfunction55( value );
+	g_0084b47c->vfunction24( (int)value );
+	if ( 0 )
+	{
+		static int unused = (int)value;
+	}
+	static tObject_0040ce21 report( "Party time" );
+}
+
 // HYPOTHESIS: tSoundVolBar's step value (its destructor uses it); name and owner not known.
 // FUNCTION: STARFLEETOP 0x004c0602
 tMinMaxFloat g_00925078;
@@ -111,6 +126,13 @@ void tAmbientLightBar::vfunction55( float value )
 // HYPOTHESIS: tVoiceVolBar's step value, by its place between that class's functions.
 // FUNCTION: STARFLEETOP 0x004c06c3
 tMinMaxFloat g_00925028;
+
+// FUNCTION: STARFLEETOP 0x004c06f4
+void tVoiceVolBar::vfunction55( float value )
+{
+	tDragBar::vfunction55( value );
+	g_0084b47c->vfunction19( (int)value );
+}
 
 // HYPOTHESIS: tScrollSpeedBar's step value (its destructor uses it); name and owner not known.
 // FUNCTION: STARFLEETOP 0x004c0729
