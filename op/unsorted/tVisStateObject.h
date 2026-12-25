@@ -16,6 +16,11 @@ class tVisStateObject : public tVisObject
 {
 public:
 	tVisStateObject();	// 0x004cc126
+	// HYPOTHESIS: non-virtual here; the two look like the class's slots 14 and 16.
+#ifdef TVISSTATEOBJECT_STATE_MEMBERS	// MATCH-ONLY: declared in every unit they change 0x0048eb9f
+	void fn_00685b10( bool a );
+	void fn_00685b70( bool a );
+#endif
 	int field_64;	// HYPOTHESIS: not read by any function written so far
 	int field_68;	// the state flags
 	int field_6c;	// HYPOTHESIS: not read by any function written so far

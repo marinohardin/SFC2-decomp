@@ -238,7 +238,12 @@ public:
 	virtual void vfunction12();	// +0x2c
 	virtual void vfunction13(); virtual bool vfunction14();
 	virtual void vfunction15( bool a );
+#ifdef TVISSTATEOBJECT_STATE_MEMBERS	// MATCH-ONLY: in every unit these signatures change 0x0048eb9f
+	// Slots 16 and 17 as 0x00685b70 calls them.
+	virtual bool vfunction16(); virtual void vfunction17( bool a );
+#else
 	virtual void vfunction16(); virtual void vfunction17();
+#endif
 	virtual void vfunction18();	// 0x0067ce20: hides the object and its children, tells the parent, gives up the capture
 	virtual void vfunction19(); virtual int vfunction20(); virtual void vfunction21( int n );	// HYPOTHESIS: +0x4c reads a control's value and +0x50 sets its state (the fleet entry's 0x004c27a8)
 	virtual void vfunction22();

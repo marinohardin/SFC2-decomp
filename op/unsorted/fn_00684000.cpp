@@ -71,3 +71,30 @@ tVisNotifiee::~tVisNotifiee()
 	if ( g_00c68b94 )
 		g_00c68b94->vfunction3( this, name );
 }
+
+#include "unsorted/tAsset.h"
+#include "Tiger/tStream.h"
+#include "unsorted/tSpriteCntl.h"
+
+// FUNCTION: STARFLEETOP 0x00684a30
+tStream& tControlAsset::vfunction5( tStream& s )
+{
+	tAsset::vfunction5( s );
+	field_60.fn_0067f5d0( s );
+	return s;
+}
+
+// FUNCTION: STARFLEETOP 0x00684a50
+tStream& tControlAsset::vfunction6( tStream& s )
+{
+	tAsset::vfunction6( s );
+	field_60.fn_0067f6e0( s );
+	return s;
+}
+
+// FUNCTION: STARFLEETOP 0x00684bb0
+tSpriteCntl::tSpriteCntl()
+{
+	field_04_0 = 0;
+	field_04_1 = 0;
+}
