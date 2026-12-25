@@ -33,7 +33,7 @@ namespace nStoredProcedureArguments
 			tMissionSelection();
 			// 0x0054fc8b (ret 8): the string copied into +0xc, the flag into +0x1c.
 			tMissionSelection( const std::string& name, bool flag );
-			virtual ~tMissionSelection();
+			// No destructor is declared: 0x00550150 destroys one without storing its vtable.
 			// MATCH-ONLY: the compiler's implicit copy constructor (0x0055021b, used by the
 			// selections vector), written out so that it can carry its address.
 			tMissionSelection( const tMissionSelection& other );

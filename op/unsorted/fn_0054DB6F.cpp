@@ -3,15 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is called out of line (0x00428313)
 #include "unsorted/fn_0054dc44_list.h"
 // The list is in unsorted/fn_0054dc44_list.h; empty lines keep the line numbers.
 #include "unsorted/tDistanceToEmpireBase.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 
-
-
-
-
+// Defined in unsorted/fn_0055CA3E.cpp.
+template<> void std::list< tNewsStory >::clear();
 
 
 
@@ -47,6 +47,27 @@ nDataStore::tOutput& fn_0054db6f( nDataStore::tOutput& output, const void* list 
 	}
 
 	return output;
+}
+
+// HYPOTHESIS: the stream input of that list, under the signature its caller declares.
+// FUNCTION: STARFLEETOP 0x0054dbba
+nDataStore::tInput& fn_0054dbba( nDataStore::tInput& input, void* list )
+{
+	fn_0054dc44_list* items = (fn_0054dc44_list*)list;
+	// MATCH-ONLY: the linker kept the news story list's copy of clear().
+	((std::list< tNewsStory >*)items)->clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		tDistanceToEmpireBase type;
+		input >> type;
+		items->fn_0054dc44( fn_0054dc44_iterator( items->head ), *(const fn_0054dc44_element*)&type );
+	}
+
+	return input;
 }
 
 // FUNCTION: STARFLEETOP 0x0054dc44
