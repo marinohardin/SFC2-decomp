@@ -4,10 +4,9 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
-#include "unsorted/tAsset.h"
+#include "unsorted/c_00678500_members.h"
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x006981c0
 void *tTextEditAsset::scalar_deleting_destructor( unsigned char flags )
 {
@@ -15,4 +14,9 @@ void *tTextEditAsset::scalar_deleting_destructor( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x006981e0
+tTextEditAsset::~tTextEditAsset()
+{
 }

@@ -290,8 +290,11 @@ public:
 	virtual ~tTextEditAsset();
 	void *scalar_deleting_destructor( unsigned char flags );
 
-	// HYPOTHESIS: field names and types unknown.
-	unsigned char field_B0[ 0x14c - 0xb0 ];
+	// HYPOTHESIS: field names and types unknown; the destructor shows the two strings.
+	unsigned char field_B0[ 0xb4 - 0xb0 ];
+	tString field_B4;
+	tString field_DC;
+	unsigned char field_104[ 0x14c - 0x104 ];
 };
 
 class tTableAsset : public tAsset
