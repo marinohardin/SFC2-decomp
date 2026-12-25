@@ -109,21 +109,32 @@ void fn_00423142_List::fn_00423142()
     }
 }
 
+class fn_004232ff_owner;
+struct fn_004232ff_request;
+
+// HYPOTHESIS: a handler with an owner object at +8; the class is unknown.
+struct fn_004232ff_Handler {
+    int fField0;
+    int fField4;
+    fn_004232ff_owner* fOwner;
+    void fn_004232ff(fn_004232ff_request* request);
+};
+
 // HYPOTHESIS: two linked lists (heads at +0 and +4, link at +0x38/+0x3c); the class is unknown.
 struct fn_00423165_List {
     int* fHead;
     int* fOld;
-    void fn_00423405(int* node);
-    void fn_004232ff(int* node);
     void fn_00423165(int* node);
 };
 
+// HYPOTHESIS: the same operations except for registers: the original keeps node in ebx and the
+// second loop's entry in the parameter's stack slot, this build the other way round.
 // FUNCTION: STARFLEETOP 0x00423165
 void fn_00423165_List::fn_00423165(int* cur)
 {
+    int* node = cur;
     int* first = fHead;
     int* old = fOld;
-    int* node = cur;
     fHead = node;
     if (first != 0) {
         node[0xf] = 0;
@@ -134,17 +145,15 @@ void fn_00423165_List::fn_00423165(int* cur)
             }
             old[0xe] = (int)first;
             first[0xf] = (int)old;
-            do {
-                fn_00423405(first);
+            while (first != 0) {
+                ((fn_004232aa_List*)this)->fn_00423405(first);
                 first = (int*)first[0xe];
-            } while (first != 0);
+            }
         } else {
             fOld = first;
-            cur = first;
-            do {
-                fn_00423405(cur);
-                cur = (int*)cur[0xe];
-            } while (cur != 0);
+            for (cur = first; cur != 0; cur = (int*)cur[0xe]) {
+                ((fn_004232aa_List*)this)->fn_00423405(cur);
+            }
             first[0xf] = 0;
         }
     } else {
@@ -152,7 +161,7 @@ void fn_00423165_List::fn_00423165(int* cur)
         fHead[0xf] = 0;
     }
     if (*node == 1) {
-        fn_004232ff(node);
+        ((fn_004232ff_Handler*)this)->fn_004232ff((fn_004232ff_request*)node);
     }
 }
 
@@ -164,17 +173,6 @@ struct fn_00423232_List {
     tEntityControlShip* fOwner;
     void fn_004231e9(tObject_0042310b_entry* node, tObject_0042310b_entry* other);
     void fn_00423232(int* node);
-};
-
-class fn_004232ff_owner;
-struct fn_004232ff_request;
-
-// HYPOTHESIS: a handler with an owner object at +8; the class is unknown.
-struct fn_004232ff_Handler {
-    int fField0;
-    int fField4;
-    fn_004232ff_owner* fOwner;
-    void fn_004232ff(fn_004232ff_request* request);
 };
 
 // HYPOTHESIS: copies the double at +0x30 to the other entry when both turn the same way.

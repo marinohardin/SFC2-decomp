@@ -387,13 +387,9 @@ void fn_00426141_Class::fn_00426563(tView3D* view)
 	}
 }
 
-#include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tObject_0040ce21.h"
 
 int fn_00454339(short);
-
-// HYPOTHESIS: two float tables at 0x00c6c004 and 0x00c6a004 (gSinCosTable), indexed by an angle in 8192 steps.
-extern float g_00c6c004[];
-extern float gSinCosTable[];
 
 // FUNCTION: STARFLEETOP 0x00426886
 void fn_00426141_Class::fn_00426886(unsigned int mask)
@@ -410,13 +406,9 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 		}
 		while (bits != 0);
 	}
-	static fn_0040ce21_type gotcha("Gotcha you SOB!");
+	static tObject_0040ce21 gotcha("Gotcha you SOB!");
 	m20[index] = g_00c7c148;
-	tPoint3 q;
-	q.x = g_00c6c004[mask & 0x1fff] + pos.x;
-	q.y = gSinCosTable[mask & 0x1fff] + pos.y;
-	q.z = pos.z;
-	m50[index] = q - pos;
+	m50[index] = tPoint3(Cosine(mask) + pos.x, Sine(mask) + pos.y, pos.z) - pos;
 	m98[index] = 1;
 }
 
@@ -519,8 +511,9 @@ fn_00426988_Class::fn_00426988_Class(int aID)
 	mdc = 0;
 }
 
-// HYPOTHESIS: the call of 0x00522b29 on g_p0090bed4 is missing below until fn_0090bed4_Object
-// declares that member (header request).
+// Claimed in unsorted/fn_00522679.cpp.
+char __fastcall fn_00522b29(fn_0090bed4_Object *self, int, void *pTeam);
+
 // FUNCTION: STARFLEETOP 0x00426a4d
 fn_00426988_Class::~fn_00426988_Class()
 {
@@ -531,15 +524,18 @@ fn_00426988_Class::~fn_00426988_Class()
 		mc8 = 0;
 		mcc = 0;
 	}
-	// HYPOTHESIS: the vector's size() inlined: the guard on the first pointer and the element count.
-	while (m04 != 0)
+	// HYPOTHESIS: the base is the library's vector of pointers, emptied from the end.
+	while (((std::vector<void*>*)this)->size() > 0)
+		((std::vector<void*>*)this)->pop_back();
+	// MATCH-ONLY: 0x00522b29 is claimed as a free __fastcall function with a dummy edx argument,
+	// which would load edx here; the original calls it as a member with one stack argument.
+	union
 	{
-		void** last = m08;
-		if ((((int)last - (int)m04) >> 2) == 0)
-			break;
-		fn_00603dee(last - 1);
-	}
-	// (call of 0x00522b29 on g_p0090bed4 with this: needs the header member)
+		char (__fastcall *function)(fn_0090bed4_Object *, int, void *);
+		char (fn_0090bed4_Object::*member)(void *pTeam);
+	} call;
+	call.function = fn_00522b29;
+	(g_p0090bed4->*call.member)(this);
 	if (mdc != 0)
 	{
 		delete mdc;
