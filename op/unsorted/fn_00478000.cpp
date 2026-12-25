@@ -327,6 +327,49 @@ extern fn_00478db4_elem *g_0090e008;
 
 
 
+class c_005cf073_Object;
+c_005cf073_Object *fn_004bdc4d();
+const std::string &fn_004bdcb7();
+const std::string &fn_004bdcbd();
+const std::string &fn_004bdcc3();
+const std::string &fn_004bdcc9();
+
+// The getters at 0x004bdcb7 read no `this`, but the original passes the object in ecx.
+typedef const std::string &(__fastcall *fn_004bdcb7_getter)( void * );
+
+// Ends the log-on and shows the message that its result code selects.
+// MATCH-ONLY: 0x00460175 and the four getters are claimed as free functions; the casts pass the
+// object in ecx, as to a member.
+// FUNCTION: STARFLEETOP 0x00478a9e
+void fn_00478db4_owner::fn_00478a9e(int code)
+{
+	std::string text;
+	( (void (__fastcall *)( void * ))::fn_00460175 )( this );
+	switch (code)
+	{
+	default:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcb7 )( fn_004bdc4d() ) );
+		break;
+	case 1:
+		text = "The password you supplied is incorrect.";
+		fn_00479156( text.c_str(), std::string( "" ) );
+		break;
+	case 2:
+		text = "This server is currently full. Please try again later.";
+		fn_00479156( text.c_str(), std::string( "" ) );
+		break;
+	case 5:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcbd )( fn_004bdc4d() ) );
+		break;
+	case 6:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc3 )( fn_004bdc4d() ) );
+		break;
+	case 9:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc9 )( fn_004bdc4d() ) );
+		break;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00478db4
 void fn_00478db4_owner::fn_00478db4()
 {
