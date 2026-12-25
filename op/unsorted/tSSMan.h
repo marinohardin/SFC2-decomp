@@ -21,6 +21,13 @@ public:
 	virtual void *vfunction5(int) = 0;
 };
 
+// MATCH-ONLY: inline, so that tTacticalSubStateMan's destructor stores only this vftable, as the
+// original's 7 bytes at 0x004bc952 do. unsorted/tSSMan.cpp emits the one claimed here.
+// FUNCTION: STARFLEETOP 0x004bc959
+inline tSSMan::~tSSMan()
+{
+}
+
 typedef char tSSMan_size_check[ sizeof( tSSMan ) == 0x4 ? 1 : -1 ];
 
 #endif
