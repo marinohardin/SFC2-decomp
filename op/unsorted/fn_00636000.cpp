@@ -108,6 +108,34 @@ iTruth twDir::operator==( const twDir &other )
 	return f_64 == other.f_64 && f_4c.fCookie == other.f_4c.fCookie;
 }
 
+// HYPOTHESIS: the path's instance, with the volume's code (STARFLEETOP 0x00636250).
+// FUNCTION: STARFLEETOP 0x006367b0
+template<> tPath tCookieManager<tPath,twPath>::mMake( twPath &item )
+{
+	tPath	ret;
+
+	if ( fValues.fn_00621250_count( item ) != 0 )
+	{
+		ret = fValues.fn_00621250_addUse( item );
+		item.fn_006358e0_session().mAddCookie( ret );
+	}
+	else
+	{
+		ret = tPath( f_00++ );
+		item.fn_006358e0_session().mAddCookie( ret );
+		item.mCookie( ret );
+		fValues.fMaps[ret.fCookie & 0xff][ret] = item;
+	}
+	return ret;
+	// MATCH-ONLY: four inline calls that are never reached, for their share of the inline budget, as
+	// in the volume's instance. After the return, they also leave too little of it for the cookie's
+	// copy (0x00407c5b) in the returned path's, which the original calls.
+	ret != ret;
+	ret != ret;
+	ret != ret;
+	ret != ret;
+}
+
 // FUNCTION: STARFLEETOP 0x00636a90
 iTruth twPath::operator==( const twPath &other )
 {

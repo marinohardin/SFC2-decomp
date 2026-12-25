@@ -143,8 +143,8 @@ class tPath: public tCookie
 {
 public:
 	tPath() {}
-	// HYPOTHESIS: a constructor taking the cookie, like tVolIterator's.
-	tPath( int32u cookie ) { fCookie = cookie; }
+	// HYPOTHESIS: a constructor taking the cookie, which hands it to tCookie's, like tVolume's.
+	tPath( int32u cookie ): tCookie( cookie ) {}
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the original stores the
 	// copied session cookie both before and after the tPath vtable pointer.
 	tPath( const tPath &other );
