@@ -45,7 +45,8 @@ public:
     fn_00528532_Object* field_0[5];
     long field_14;
     long field_18;
-    char pad_1c[8];
+    short field_1c;
+    float field_20;
 };
 
 // HYPOTHESIS: the type of the member at +0x1a4, destroyed by 0x005289fc; its 0x10 bytes are what
@@ -367,6 +368,47 @@ fn_005288cb_Object* fn_00528a8b_Object::fn_00528e62(long a, unsigned char* index
     if (!data->field_18)
         data->field_18 = new fn_005288cb_Object;
     return (fn_005288cb_Object*)data->field_18;
+}
+
+#include "unsorted/fn_0052645c_Type.h"
+
+// The definition is in unsorted/tRealitiveFlightPath.cpp.
+short fn_00526ee6(float x, float y);
+
+// HYPOTHESIS: the direction from the first entity to the second, by the first path kept for the
+// pair, or from their positions when there is none.
+// HYPOTHESIS: the original returns a short, and this body is exact with that return type; as the
+// header's unsigned int (which 0x005249e6 depends on) each return widens the angle.
+// FUNCTION: STARFLEETOP 0x00528ed7
+unsigned int tObject_0096eca8::fn_00528ed7(int aID, int aOtherID)
+{
+    fn_005288cb_Element* element = ((fn_00528a8b_Object*)this)->fn_00528a8b(aID, aOtherID, 1);
+    if (element)
+    {
+        for (int i = 0; i < 1; i++)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                if (element->field_0[i * 5 + j])
+                {
+                    tRealitiveFlightPath* path = (tRealitiveFlightPath*)element->field_0[i * 5 + j];
+                    path->vfunction2();
+                    element->field_1c = path->fn_0052628e(0.0f);
+                    element->field_20 = ((fn_0052645c_Type*)path)->fn_0052645c(0.0f);
+                    return element->field_1c;
+                }
+            }
+        }
+        tEntity* entity = g_008e1060.mFindID(aID);
+        tEntity* other = g_008e1060.mFindID(aOtherID);
+        if (entity && other)
+        {
+            tPoint3 direction = other->fCurrPos - entity->fCurrPos;
+            direction.mNormalize();
+            return fn_00526ee6(direction.x, direction.y);
+        }
+    }
+    return 0;
 }
 
 // HYPOTHESIS: a __stdcall free function returning the distance between two entities by ID; the
