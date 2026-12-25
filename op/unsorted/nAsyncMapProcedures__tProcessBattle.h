@@ -32,11 +32,19 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		void fn_005b2451( const nDataStore::tBuffer* buffer );
 		void fn_005b113c( const nDataStore::tBuffer* buffer );
 		void fn_005b1368( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: taken to be this class's: the callbacks call both on the procedure, with no
+		// arguments, and use no result.
+		void fn_005b1662();
+		void fn_005b1da0();
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;
-		// HYPOTHESIS: the constructor does not set these bytes itself.
-		int8u field_80[0x10];
+		// HYPOTHESIS: the constructor does not set these four. 0x005b0d32 has 0x005d987d fill in the
+		// first two from the hex, and keeps the request's +0x30 and +0x34 in the others.
+		int32 field_80;
+		int field_84;
+		int field_88;
+		long field_8c;
 		tMetaMapHex field_90;
 		tPoliticalTensionMatrix field_160;
 		void* field_1c0;
