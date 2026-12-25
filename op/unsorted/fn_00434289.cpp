@@ -176,20 +176,20 @@ void fn_0043458a_use()
 // HYPOTHESIS: the element class of this entry pointer vector is declared in unsorted/fn_0053434B.cpp.
 class fn_00534461_entry;
 
-// HYPOTHESIS: a 0xc-byte element with a virtual destructor, assigned through 0x0060f790; it may
-// be c_004329af_entry of unsorted/tNetControl.h. Its real type is not known.
-struct fn_004345bf_elem
-{
-	virtual ~fn_004345bf_elem();
-	// MATCH-ONLY: the original assigns the element through 0x0060f790, which the casts name.
-	fn_004345bf_elem& operator=( const fn_004345bf_elem& other )
-	{
-		*(CryptoPP::Integer*)this = *(const CryptoPP::Integer*)&other;
-		return *this;
-	}
+// The class is in unsorted/fn_004345bf_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_004345bf_elem.h"
 
-	char	pad04[0x8];
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

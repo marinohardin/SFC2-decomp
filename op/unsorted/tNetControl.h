@@ -48,7 +48,7 @@ public:
 	virtual void fn_vtbl_04();
 	virtual void fn_vtbl_08();
 	virtual void fn_vtbl_0C();
-	virtual void fn_vtbl_10();
+	virtual int fn_vtbl_10( int a, fn_005717f7_vector *b, int c );	// HYPOTHESIS: fn_00432a9e lists the sessions with it; 0 on success
 	// HYPOTHESIS: opens a session (its name, 0x20000000, the password, a count, the settings and
 	// their size); returns 0 on success.
 	virtual int fn_vtbl_14( fn_0060f640_str *a, int b, fn_0060f640_str *c, int d, void *e, int f );
@@ -89,7 +89,7 @@ public:
 	virtual void fn_vtbl_7C();
 	virtual void fn_vtbl_80();
 	virtual void fn_vtbl_84( tSFCCallback *a );	// HYPOTHESIS: fn_00431917 passes the callback
-	virtual void fn_vtbl_88();
+	virtual void fn_vtbl_88( std::vector< c_tNetControl_8CC4_entry > *a, fn_0060f640_str *b );	// HYPOTHESIS: fn_004329af lists the ports with it
 	virtual void fn_vtbl_8C();
 	virtual void fn_vtbl_90();
 	virtual void fn_vtbl_94();
