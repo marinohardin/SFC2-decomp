@@ -6,6 +6,7 @@
 #define tStageBase_h
 
 #include <stddef.h>
+#include "unsorted/fn_006942d0_owner.h"
 #include "unsorted/tVisObject.h"
 
 // HYPOTHESIS: the class of the member at +0x464, by its use a list of dirty rectangles;
@@ -13,6 +14,8 @@
 class fn_00694150_owner
 {
 public:
+	// Expanded in tStageBase's constructor (0x006934f0).
+	fn_00694150_owner() { ( (fn_006942d0_owner *)this )->fn_006942d0(); }
 	// Expanded in tStageBase's destructor (0x006935b0), which stores vftable 0x007b89e8.
 	virtual ~fn_00694150_owner()
 	{
@@ -25,7 +28,7 @@ public:
 	int field_0C;
 };
 
-// HYPOTHESIS: the layout is not recovered past tObjBase; only this member is known. The size is
+// HYPOTHESIS: the members' types; the offsets are the constructor's (0x006934f0). The size is
 // the offset of tMainStage's first member (its constructor, 0x004d3b9f, clears a byte at +0x488).
 class tStageBase : public tObjBase
 {
@@ -35,9 +38,14 @@ public:
 	// 0x004d3b8d: slot 31, tObjBase's.
 	virtual void vfunction32( const tRect *area );
 
-	char field_60[ 0x464 - sizeof( tObjBase ) ];
+	char field_60[ 4 ];	// HYPOTHESIS: a pointer to an object the stage owns (0x006935b0)
+	int field_64[ 0x100 ];
 	fn_00694150_owner m464;
-	char field_474[ 0x488 - 0x474 ];
+	int field_474;
+	int field_478;
+	bool field_47c;
+	int field_480;
+	int field_484;
 };
 
 typedef char tStageBase_m464_is_at_0x464[ offsetof( tStageBase, m464 ) == 0x464 ? 1 : -1 ];

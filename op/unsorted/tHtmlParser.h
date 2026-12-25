@@ -35,9 +35,14 @@ inline fn_00690a60_Value &fn_00690a60_Value::operator=( int value )
 class tCoopThread; class fn_0068bb00_Value
 {
 public:
+	// HYPOTHESIS: inline, read from the store order in the parser's constructor (0x0068f9c0).
+	fn_0068bb00_Value() { f_05 = 0; f_04 = 0; f_00 = 0; f_02 = 0; }
 	void	fn_0068bb00( int align );
 
 	unsigned char	f_00;
+	short	f_02;
+	unsigned char	f_04;
+	unsigned char	f_05;
 };
 
 #include "unsorted/fn_0068ff60_Root.h"
@@ -91,6 +96,8 @@ public:
 class tHtmlParserBase
 {
 public:
+	// Expanded in tHtmlParser's constructor (0x0068f9c0).
+	tHtmlParserBase() { f_04 = 0; f_08 = 0; }
 	virtual	~tHtmlParserBase() {}
 	void*	scalar_deleting_destructor(unsigned char flags);
 
@@ -107,6 +114,8 @@ public:
 	tHtmlParser();
 	void *scalar_deleting_destructor( unsigned char flags );
 
+	// HYPOTHESIS: a parser member; the constructor calls it on itself.
+	void	fn_0068fbf0();
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
@@ -164,7 +173,6 @@ public:
 	int	f_88;
 	// HYPOTHESIS: the current alignment; fn_00690900 passes it on unless an align attribute sets one.
 	fn_0068bb00_Value	f_8c;
-	char	pad_8d[0x92 - 0x8d];
 	unsigned short	f_92;
 	std::vector<unsigned short>	f_94;
 	std::vector<tCoopThread*>	f_a4;

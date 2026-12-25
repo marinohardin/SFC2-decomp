@@ -3,7 +3,7 @@
 
 // The class is in unsorted/tFillObj.h; empty lines keep the line numbers.
 #include "unsorted/tFillObj.h"
-
+#include <string.h>
 
 
 
@@ -21,6 +21,18 @@ public:
 	bool fn_00693ef0( void *arg );
 	void fn_00693e90( tObjBase *obj );
 };
+
+// FUNCTION: STARFLEETOP 0x006934f0
+tStageBase::tStageBase()
+{
+	field_474 = 0;
+	field_478 = 0;
+	field_47c = false;
+	field_480 = 0;
+	field_484 = 0;
+	*(tObjBase **)field_60 = 0;
+	memset( field_64, 0, sizeof( field_64 ) );
+}
 
 // FUNCTION: STARFLEETOP 0x00693590
 // FUNCTION: STARFLEETOP 0x006935b0
