@@ -11,6 +11,13 @@
 
 extern tEntityMgr g_008e1060;
 
+// FUNCTION: STARFLEETOP 0x00515a0d
+tAIFighterOfficer::tAIFighterOfficer(int aShipID)
+	: tAIOfficer(aShipID)
+{
+	*((bool *)this + 0x18) = false;
+}
+
 // MATCH-ONLY: the members at +0x14 and +0x18, read by offset. The object is 0x1c bytes, but
 // declaring them lowers the partial score of tAICaptain's constructor (see the class).
 // FUNCTION: STARFLEETOP 0x00515a29
