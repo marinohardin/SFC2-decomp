@@ -9,8 +9,11 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tAIWeaponOfficer.h"
+#include "unsorted/tObject_0096eca8.h"
+#include "unsorted/fn_00514f8b_owner.h"
 
 void __stdcall fn_005248bf(float, float);
+
 
 extern const float g_00798360;
 
@@ -250,13 +253,17 @@ short* __stdcall fn_00428bcc( int index )
 
 #include "unsorted/fn_00428cb5_owner.h"
 
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00428c10
+void fn_00428cb5_owner::fn_00428c10(int param_1, int param_2)
+{
+	m_134 = param_1;
+	((fn_00514f8b_owner *)&m_13c)->fn_00514f8b( (const fn_00514f8b_owner *)param_2 );
+	m_160 = 0.0f;
+	m_138 = m_13c.field_0x0 == m_134 ? m_13c.field_0x10 : m_13c.field_0x0;
+	m_164 = *(int *)&g_008f5280[m_20dc->fn_005249e6( m_134, (int *)&m_13c, &m_16c )][2];
+	m_168 = ((fn_004d703f_Array *)m_174[m_164])->fn_004d7099( gObject_0096eca8.fn_0052944d( 0.0f, (int *)&m_13c ) );
+	m_170 = fn_00428d19();
+}
 
 // FUNCTION: STARFLEETOP 0x00428cb5
 int fn_00428cb5_owner::fn_00428cb5()
