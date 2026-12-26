@@ -30,6 +30,8 @@ namespace nSwitch
 		// HYPOTHESIS: 0x005d46d3 calls it on no object when everything stops; it lies among the
 		// switch's functions.
 		static void fn_00713da0();
+		// HYPOTHESIS: a test on no object, made before the thread pool's state is asked for.
+		static bool fn_00713de0();
 		// HYPOTHESIS: takes the handler out of the switch; ~tDataHandler passes itself.
 		void fn_00713fb0( tDataHandler* handler );
 		// HYPOTHESIS: returns the address of the handler with this name; 0x005d2bdc and the

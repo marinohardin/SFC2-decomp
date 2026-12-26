@@ -5,6 +5,7 @@
 #if !defined( fn_0090e008_class_h )
 #define fn_0090e008_class_h
 
+#include <string>
 #include <vector>
 
 class fn_005e8f25_object;
@@ -16,7 +17,11 @@ class fn_005d46d3_object;
 class fn_0090e008_class
 {
 public:
+	// HYPOTHESIS: returns the element with this name, or NULL.
+	fn_005d46d3_element* fn_005d46a1( const std::string& name );
 	void fn_005d46d3();
+	// HYPOTHESIS: the argument is unread; what calls it is not known.
+	void fn_005d4778( void* unused );
 	fn_005e8f25_object *fn_005e8f25();
 
 	char	pad00[0x4];
