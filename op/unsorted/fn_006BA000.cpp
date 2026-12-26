@@ -164,6 +164,69 @@ int fn_006ba260(void **connection)
 	return 0;
 }
 
+int fn_006bb690(void **connection);
+int fn_006c0640(void **connection);
+int fn_006bd030(void **connection);
+int fn_006bf820(void **connection, fn_006bf930_request *request);
+int fn_006bfcb0(void **connection, int id);
+int fn_006b9d00(void *object, const char *, const char *, const char *, int, int, void (*callback)(), void *context);
+
+// HYPOTHESIS: pending operations have a result at +0x1c and link at +0x20.
+// FUNCTION: STARFLEETOP 0x006ba580
+int fn_006ba580(void **connection, int id)
+{
+	int *state = (int *)*connection;
+	fn_006bf930_request *request;
+	int result = 0;
+	if (state[0x1bc / 4] == 1) {
+		do {
+			result = fn_006bb690(connection);
+			if (!result && id && state[0x1bc / 4] == 1)
+				fn_006bf550(10);
+			else
+				break;
+		} while (1);
+		if (result && fn_006bfac0(connection, &request, 1))
+			((int *)request)[7] = 4;
+	}
+	if (state[0x1bc / 4] == 3 || state[0x1bc / 4] == 2) {
+		if (!result)
+			result = fn_006ba260(connection);
+		if (!result)
+			result = fn_006c0640(connection);
+	}
+	if (!result)
+		result = fn_006bd030(connection);
+
+	request = (fn_006bf930_request *)state[0x408 / 4];
+	while (request) {
+		if (((int *)request)[7]) {
+			fn_006bf820(connection, request);
+			fn_006bf930_request *done = request;
+			request = (fn_006bf930_request *)((int *)request)[8];
+			fn_006bfa60(connection, done);
+		}
+		else
+			request = (fn_006bf930_request *)((int *)request)[8];
+	}
+	int error = fn_006bfcb0(connection, id);
+	if (error)
+		return error;
+	if (state[0x400 / 4])
+		fn_006bb790(connection, 0);
+	if (state[0x18c / 4] && fn_006bfac0(connection, &request, 1)) {
+		char *nick = _strdup((char *)state + 0x10c);
+		char *email = _strdup((char *)state + 0x12b);
+		char *password = _strdup((char *)state + 0x15e);
+		result = fn_006b9d00(connection, nick, email, password, state[0x108 / 4] != 0,
+			((int *)request)[2] != 0, (void (*)())((int *)request)[3], (void *)((int *)request)[4]);
+		free(nick);
+		free(email);
+		free(password);
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x006ba750
 void fn_006ba750(char *dest, const char *src, int size)
 {
