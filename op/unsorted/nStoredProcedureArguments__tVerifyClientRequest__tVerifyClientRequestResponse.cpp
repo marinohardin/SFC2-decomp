@@ -3,11 +3,14 @@
 namespace nStoredProcedureArguments
 {
 
-// HYPOTHESIS: the original writes no vftable pointer here, so it was probably the compiler's implicit destructor
-// FUNCTION: STARFLEETOP 0x005cfe81
-// FUNCTION: STARFLEETOP 0x005cfe4a
-tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse()
+// FUNCTION: STARFLEETOP 0x005cfe09
+tVerifyClientRequest::tVerifyClientRequestResponse::tVerifyClientRequestResponse() :
+	nSwitch::tResponse( 0 )
 {
 }
 
 }
+
+// FUNCTION: STARFLEETOP 0x005cfe4a ??1tVerifyClientRequestResponse@tVerifyClientRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x005cfe81 ??_GtVerifyClientRequestResponse@tVerifyClientRequest@nStoredProcedureArguments@@UAEPAXI@Z
