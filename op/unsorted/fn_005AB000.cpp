@@ -34,6 +34,14 @@ struct fn_005ab500_elem
 // MATCH-ONLY: declared only, so that it is called out of line (0x005529c6).
 template<> void std::vector<tAICharacterParameters>::push_back( const tAICharacterParameters & _X );
 
+// MATCH-ONLY: the library's size, written out as a specialization so that it has source lines to
+// claim; it stands ahead of its first use, out of address order.
+// FUNCTION: STARFLEETOP 0x005ab496
+template<> inline std::vector<tAICharacterParameters>::size_type std::vector<tAICharacterParameters>::size() const
+{
+	return (_First == 0 ? 0 : _Last - _First);
+}
+
 // Adds the parameters of one base's AI character to field_58: the ship's class and battle value
 // follow from the flags of the element.
 // HYPOTHESIS: the element is a hex point, two sets of flags (+0x14 and +0x18) and the race (+0x1c).
@@ -192,6 +200,12 @@ inline void fn_005ab2e7_destroy( fn_005bc938_elem* f, fn_005bc938_elem* l )
 		f->FUN_005aae47();
 }
 
+// FUNCTION: STARFLEETOP 0x005ab2df
+void nAsyncMapProcedures::tCreateBaseAIs::fn_005ab2df( const nDataStore::tBuffer* )
+{
+	fn_00719050();
+}
+
 // The library's vector assignment.
 // FUNCTION: STARFLEETOP 0x005ab2e7
 fn_005aae14_vector& fn_005aae14_vector::fn_005ab2e7( const fn_005aae14_vector& other )
@@ -221,6 +235,14 @@ fn_005aae14_vector& fn_005aae14_vector::fn_005ab2e7( const fn_005aae14_vector& o
 	}
 	return *this;
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the size specialization above (0x005ab496) out of line.
+#pragma inline_depth( 0 )
+unsigned int fn_005ab496_emit( const std::vector<tAICharacterParameters>& v )
+{
+	return v.size();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: fn_005bc938_elem and fn_005ab500_elem are the same 32-byte element; the
 // construct copies it with the copy constructor 0x005ab500.

@@ -51,6 +51,13 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// HYPOTHESIS: returns -1; what the value stands for is not known.
+// FUNCTION: STARFLEETOP 0x005a8000
+int32 tEconomyRelayS::fn_005a8000()
+{
+	return -1;
+}
+
 // FUNCTION: STARFLEETOP 0x005a8004
 int32 tEconomyRelayS::fn_005a8004()
 {

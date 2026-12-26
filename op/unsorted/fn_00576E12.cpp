@@ -55,6 +55,13 @@ struct fn_00576edb_vector
 	void fn_00576edb(fn_00576edb_elem *_P, unsigned int _M, const fn_00576edb_elem &_X);
 };
 
+// HYPOTHESIS: the list at +0x1cc; fn_00576e12_entry and tCampaignInfo are probably one class.
+// FUNCTION: STARFLEETOP 0x00576e12
+const std::vector<fn_00576e12_entry>& tSFCFileDatabaseMgr::fn_00576e12()
+{
+	return (const std::vector<fn_00576e12_entry>&)m_0x1cc;
+}
+
 // The override in vtable slot 10 of tSFCFileDatabaseMgr: a save without version information gets
 // a default version.
 // FUNCTION: STARFLEETOP 0x00576e19

@@ -76,6 +76,12 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00598ef8
+void tCharacterCtlrS::fn_00598ef8( const tCampaignInfo& info )
+{
+	field_19c = info;
+}
+
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
 // unsorted/tCharacterCtlrS.cpp does.
 template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
