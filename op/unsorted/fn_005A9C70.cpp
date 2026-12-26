@@ -17,6 +17,13 @@
 #include "unsorted/tCurrentTime.h"	// tCurrentTime, whose name 0x0055f269 has
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 
+// MATCH-ONLY: never called; VC6 emits the library string's _Tidy here, so that it is known not to
+// throw when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_005a9c70_tidy_use( std::string* text )
+{
+	text->~basic_string();
+}
+
 // MATCH-ONLY: 0x005a9c70 gets the map's size before the coordinate it compares with it. VC6 does so
 // for the arguments of an inline function; the plain comparison gets the coordinate first.
 inline bool fn_005a9c70_less( int32u value, int32u limit )

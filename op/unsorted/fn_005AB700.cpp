@@ -32,6 +32,13 @@ public:
 #include "unsorted/nStoredProcedureArguments__tEconomicStatusRequest.h"
 #include "unsorted/tDistanceToEmpireBase.h"
 
+// MATCH-ONLY: never called; VC6 emits the library string's _Tidy here, so that it is known not to
+// throw when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_005ab700_tidy_use( std::string* text )
+{
+	text->~basic_string();
+}
+
 // HYPOTHESIS: the request's own getter of the empire, folded with others; claimed as a free function.
 long __fastcall fn_005c7fb3( char* param_1 );
 
