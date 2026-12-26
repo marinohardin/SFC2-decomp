@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0072F000.cpp
 // Functions: 0x0072f020 to 0x0072fff0, 20 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+// HYPOTHESIS: the list head at +0x1c and the link at +0x08 are pointers.
+// FUNCTION: STARFLEETOP 0x0072f7b0
+void __fastcall fn_0072f7b0(char *pool, char *entry)
+{
+	*(char **)(entry + 8) = *(char **)(pool + 0x1c);
+	*(char **)(pool + 0x1c) = entry;
+}
