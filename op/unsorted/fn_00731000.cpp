@@ -65,6 +65,33 @@ int __fastcall fn_00731a00(char *pool, char *block)
 	return 1;
 }
 
+int __fastcall fn_007315d0(char *pool, char **state, int mode, unsigned short kind);
+int __fastcall fn_00731ee0(char *pool);
+
+// HYPOTHESIS: the nine-word iterator records the current block and region.
+// FUNCTION: STARFLEETOP 0x00731e90
+int fn_00731e90(char *pool)
+{
+	char *state[9];
+	int failed = 0;
+	state[0] = 0;
+	for (;;)
+	{
+		int result = fn_007315d0(pool, state, 0, 0);
+		if (result == -1)
+		{
+			failed = 1;
+			continue;
+		}
+		if (result == 1)
+			continue;
+		if (result || !fn_00731ee0(pool))
+			failed = 1;
+		break;
+	}
+	return !failed;
+}
+
 // HYPOTHESIS: the page type in dx selects the validation callback.
 // FUNCTION: STARFLEETOP 0x00731f60
 int __fastcall fn_00731f60(char *region, unsigned short type)
