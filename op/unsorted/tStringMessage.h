@@ -14,18 +14,32 @@ void fn_0040eba7(tString *value, tSFCStream &buf, unsigned char flags, char *nam
 // HYPOTHESIS: a node of a singly linked list, next at +0x04; deleting a node unlinks it, so
 // C_00c3a80c::fn_0060c486 empties the list. Slot 1 returns the node's text (0x0060c51d). It
 // stands for tLogMessage, the base RTTI gives, declared in unsorted/tLogMessage.h.
+#ifdef TSTRINGMESSAGE_ON_TLOGMESSAGE
+// MATCH-ONLY: tStringMessage.cpp alone sets the switch. The constructor calls tLogMessage's, so
+// there the node is derived from tLogMessage, whose members then stand for the node's and the
+// message's.
+#include "unsorted/tLogMessage.h"
+#define m_14 field_14
+
+class C_0060c486 : public tLogMessage
+{
+public:
+#else
 class C_0060c486
 {
 public:
     virtual ~C_0060c486();
+#endif
     virtual tString &vfunction1();
     virtual void vfunction2();
     virtual void vfunction3();
     // HYPOTHESIS: the archive slot (tStringMessage's override 0x0060ce20 archives the text as
     // fMessageText); the argument types are the archive calls' (stream, mode).
     virtual void vfunction4(void *aStream, unsigned aMode);
+#ifndef TSTRINGMESSAGE_ON_TLOGMESSAGE
     C_0060c486 *m_04;
     C_0060c486 *m_08;
+#endif
 };
 
 // HYPOTHESIS: a 0x3c-byte line of text (RTTI name); 0x0060c68a builds one with (5, entry) and
@@ -40,8 +54,10 @@ public:
     virtual ~tStringMessage();
     virtual tString &vfunction1();
     virtual void vfunction4(void *aStream, unsigned aMode);
+#ifndef TSTRINGMESSAGE_ON_TLOGMESSAGE
     char m_0c[8];
     tString m_14;
+#endif
 };
 
 typedef char tStringMessage_size_is_0x3c[sizeof(tStringMessage) == 0x3c ? 1 : -1];
