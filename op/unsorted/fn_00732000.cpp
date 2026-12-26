@@ -271,3 +271,57 @@ void fn_00732f80()
 		fn_007330b0(record);
 	}
 }
+
+extern char *g_00c7fe68;
+extern int g_00c7fe58;
+extern int g_00c7fe5c;
+extern CRITICAL_SECTION g_00c819e0;
+extern HANDLE g_00c7fe64;
+extern const char *g_0088e2c0;
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized);
+
+// HYPOTHESIS: the first record initializes the shared mutex. The links
+// at +0x10 and +0x14 correspond to those released by 0x007330b0.
+// FUNCTION: STARFLEETOP 0x00732fa0
+char *__fastcall fn_00732fa0(char *pool, unsigned long value)
+{
+	char *record = (char *)fn_00732370(0x18);
+	if (!record)
+	{
+		fn_00733b80(pool, 2);
+	}
+	if (!record)
+	{
+failed:
+		return 0;
+	}
+	*(char **)record = pool;
+	*(unsigned long *)(record + 8) = value;
+	*(HANDLE *)(record + 0x0c) = 0;
+	*(unsigned long *)(record + 4) = 0;
+	if (g_00c7fe68)
+	{
+		*(char **)(record + 0x14) = g_00c7fe68;
+		*(char **)(record + 0x10) = *(char **)(g_00c7fe68 + 0x10);
+		*(char **)(*(char **)(g_00c7fe68 + 0x10) + 0x14) = record;
+		*(char **)(g_00c7fe68 + 0x10) = record;
+	}
+	else
+	{
+		int initialized = 0;
+		if (!fn_00733340(&g_00c819e0, &g_00c7fe58) ||
+		    (g_00c7fe64 && WaitForSingleObject(g_00c7fe64, INFINITE) != WAIT_OBJECT_0))
+			goto failed;
+		++g_00c7fe5c;
+		fn_00733190(&g_00c7fe64, g_0088e2c0, &initialized);
+		--g_00c7fe5c;
+		if (g_00c7fe64)
+			ReleaseMutex(g_00c7fe64);
+		LeaveCriticalSection(&g_00c819e0);
+		*(char **)(record + 0x14) = record;
+		*(char **)(record + 0x10) = record;
+		g_00c7fe68 = record;
+	}
+	return record;
+}
