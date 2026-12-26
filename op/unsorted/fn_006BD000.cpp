@@ -65,6 +65,27 @@ int fn_006bd130(void **connection)
 	return state[0x40c / 4] != 0;
 }
 
+void fn_006be930(int *profile);
+
+// FUNCTION: STARFLEETOP 0x006bd190
+void fn_006bd190(void *entry)
+{
+	int *profile = (int *)entry;
+	if (profile[2]) {
+		free((void *)((int *)profile[2])[2]);
+		((int *)profile[2])[2] = 0;
+		free((void *)((int *)profile[2])[3]);
+		((int *)profile[2])[3] = 0;
+		free((void *)profile[2]);
+		profile[2] = 0;
+	}
+	fn_006be930(profile);
+	free((void *)profile[4]);
+	profile[4] = 0;
+	free((void *)profile[6]);
+	profile[6] = 0;
+}
+
 int fn_006ba780(void **connection, const char *message, int report);
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
 void fn_006baa90(void **connection, int code, const char *message);
