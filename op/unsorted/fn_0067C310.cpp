@@ -202,6 +202,75 @@ fn_0067c740_vector::entry* fn_0067c740_vector::fn_0067c740( entry* first, entry*
 	return dest;
 }
 
+#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
+#include "Common/Database/Database.h"
+#include "unsorted/fn_0067aef0_vector.h"
+
+// MATCH-ONLY: the library vector's helpers that insert expands, written out: the element copy is
+// the call to 0x0067ca90, and size() is expanded here where fn_0067aef0_vector's is a call.
+struct fn_0067c780_helpers
+{
+	typedef tGroupCell* iterator;
+
+	static unsigned int size( const fn_0067aef0_vector* v ) { return v->m_first == 0 ? 0 : v->m_last - v->m_first; }
+	static iterator _Ucopy( iterator _F, iterator _L, iterator _P )
+	{
+		for( ; _F != _L; ++_P, ++_F )
+			fn_0067ca90( (fn_0067c740_vector::entry*)_P, (fn_0067c740_vector::entry*)_F );
+		return _P;
+	}
+	static void _Ufill( iterator _F, unsigned int _N, const tGroupCell& _X )
+	{
+		for( ; 0 < _N; --_N, ++_F )
+			fn_0067ca90( (fn_0067c740_vector::entry*)_F, (fn_0067c740_vector::entry*)&_X );
+	}
+	static void fill( iterator _F, iterator _L, const tGroupCell& _X )
+	{
+		for( ; _F != _L; ++_F )
+			*_F = _X;
+	}
+	static iterator copy_backward( iterator _F, iterator _L, iterator _X )
+	{
+		while( _F != _L )
+			*--_X = *--_L;
+		return _X;
+	}
+};
+
+// The library's insert( iterator, size_type, const T& ) (<vector>).
+// FUNCTION: STARFLEETOP 0x0067c780
+void fn_0067aef0_vector::fn_0067c780( iterator where, unsigned int n, const tGroupCell& x )
+{
+	typedef fn_0067c780_helpers h;
+	if( m_end - m_last < n )
+	{
+		unsigned int _N = h::size( this ) + ( n < h::size( this ) ? h::size( this ) : n );
+		iterator _S = allocate( _N );
+		iterator _Q = h::_Ucopy( m_first, where, _S );
+		h::_Ufill( _Q, n, x );
+		h::_Ucopy( where, m_last, _Q + n );
+		destroyRange( m_first, m_last );
+		operator delete( m_first );
+		m_end = _S + _N;
+		m_last = _S + h::size( this ) + n;
+		m_first = _S;
+	}
+	else if( m_last - where < n )
+	{
+		h::_Ucopy( where, m_last, where + n );
+		h::_Ufill( m_last, n - ( m_last - where ), x );
+		h::fill( where, m_last, x );
+		m_last += n;
+	}
+	else if( 0 < n )
+	{
+		h::_Ucopy( m_last - n, m_last, m_last );
+		h::copy_backward( where, m_last - n, m_last );
+		h::fill( where, where + n, x );
+		m_last += n;
+	}
+}
+
 // MATCH-ONLY: the library's _Construct of a tGroupCell, under the signature its caller uses.
 // FUNCTION: STARFLEETOP 0x0067ca90
 void fn_0067ca90( fn_0067c740_vector::entry* dest, fn_0067c740_vector::entry* src )
