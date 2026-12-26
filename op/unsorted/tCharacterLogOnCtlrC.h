@@ -27,11 +27,13 @@ public:
 	tCharacterLogOnCtlrC();
 	virtual ~tCharacterLogOnCtlrC();
 
-	// Like 0x005f0fcf below, with a string for the number.
+	// Like 0x005f0fcf below, with a string for the number; 0x0047e561 calls it too, with two strings
+	// of the character, two empty ones and a double.
 	void fn_005f0f42( const std::string& a1, const std::string& a2, const std::string& a3, const std::string& a4, double a5 );
 	// HYPOTHESIS: what the two do with the number is not recovered; 0x005f0f42 calls the first and
 	// 0x005f0fcf the second, each with its last argument.
-	// HYPOTHESIS: the double at +0x110 less the seconds since the time at +0x10c, never below 0.
+	// HYPOTHESIS: the double at +0x110 less the seconds since the time at +0x10c, never below 0; 0x0047e561
+	// compares it with zero.
 	double fn_005f10a2();
 	void fn_005f113b( double a1 );
 	void fn_005f119f( double a1 );
@@ -42,11 +44,6 @@ public:
 	// character) pass each the answer's character and a code for its result.
 	void fn_005f120d( const tClientCharacter& character, int32 code );
 	void fn_005f1260( const tClientCharacter& character, int32 code );
-
-	// HYPOTHESIS: 0x0047e561 calls the next two on the same object: the first with two strings of the
-	// character, two empty ones and a double; the second returns the double it compares with zero.
-	void fn_005f0f42( const std::string& a1, const std::string& a2, const std::string& a3, const std::string& a4, double a5 );
-	double fn_005f10a2();
 
 protected:
 	tRelay*				field_8;
