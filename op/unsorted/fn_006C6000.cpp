@@ -204,3 +204,11 @@ int fn_006c6910(int chat, int id)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006c6940
+void fn_006c6940(int chat)
+{
+	int *state = (int *)chat;
+	while (state[0x384 / 4])
+		fn_006c6040(chat, (int *)state[0x384 / 4]);
+}
