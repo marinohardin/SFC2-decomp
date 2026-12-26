@@ -9,9 +9,18 @@
 #include "Common/SmartPtr.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
+#include "unsorted/nSwitch__tAddress.h"
 #include <list>
 #include <string>
 #include <vector>
+
+// MATCH-ONLY: a unit that uses the members of tInterSwitchConnection past +0x10 defines
+// SWITCH_CONNECTION_MEMBERS first; the others see padding of the same size, so that they do not
+// take in the data store buffer's inline bodies.
+#ifdef SWITCH_CONNECTION_MEMBERS
+#include "Common/DataStore/DataStoreBuffer.h"
+#include "Common/Thread/Optex.h"
+#endif
 
 class fn_00714cb0_elem;
 namespace nSwitch { class tSwitchDirectory; }
@@ -21,8 +30,20 @@ namespace nSwitch { class tSwitchDirectory; }
 namespace nSwitch { class tInterSwitchConnection : public tRefCount
 {
 public:
-	// Name from RTTI; declared here so that its own header can define it.
-	class tInterSwitchHeader;
+	// Name and base from RTTI, vftable 0x007bb810. No destructor is declared: slot 0 (0x0071d5e0)
+	// is a body the linker shares with other classes.
+	class tInterSwitchHeader : public nDataStore::tStreamable
+	{
+	public:
+		tInterSwitchHeader();	// 0x0071d580
+		// 0x0071d650. HYPOTHESIS: the parameter names; 0x00716d70 copies the first.
+		tInterSwitchHeader( const tAddress& address, int32 param_2 );
+		virtual void StreamOut( nDataStore::tOutput& output ) const;	// 0x0071d6b0, shared
+		virtual void StreamIn( nDataStore::tInput& input );	// 0x0071d8b0, shared
+
+		tAddress field_0c;
+		int32 field_54;	// cleared by the default constructor
+	};
 
 protected:
 	tInterSwitchConnection();	// 0x0071d960
@@ -45,17 +66,36 @@ public:
 	virtual void vfunction8();	// 0x0071ddd0
 	virtual std::string vfunction9() = 0;
 
+	// HYPOTHESIS: a later slot of the table, past the declared prefix, so it is declared without
+	// `virtual`; the constructor calls it directly, with no arguments, and drops any result.
+	void fn_0071e2d0();
+
 private:
 	// HYPOTHESIS: the names; slot 1 stores its arguments in the first two.
 	tSmartPtr< tSwitchDirectory > field_08;
 	long field_0c;
 	// HYPOTHESIS: the derived constructor initializes its first byte at +0xd0.
+#ifdef SWITCH_CONNECTION_MEMBERS
+	// Layout from the constructor 0x0071d960, which leaves +0x28 and +0x88 unset.
+	tOptex field_10;
+	int8u field_24;	// the size of a streamed header
+	int32 field_28;
+	int32 field_2c;
+	tInterSwitchHeader field_30;
+	int32 field_88;
+	nDataStore::tBuffer field_8c;
+	tOptex field_a4;
+	nDataStore::tBuffer field_b8;
+#else
 	char field_10[ 0xc0 ];
+#endif
 };
 
 }
 
 typedef char nSwitch_tInterSwitchConnection_size_is_0xd0[ sizeof( nSwitch::tInterSwitchConnection ) == 0xd0 ? 1 : -1 ];
+// HYPOTHESIS: 0x58, the end of the last member; no allocation confirms it.
+typedef char nSwitch_tInterSwitchHeader_size_is_0x58[ sizeof( nSwitch::tInterSwitchConnection::tInterSwitchHeader ) == 0x58 ? 1 : -1 ];
 
 // RTTI at 0x007bb874 identifies the class and its tRefCount base.
 namespace nSwitch { class tSwitchDirectory : public tRefCount

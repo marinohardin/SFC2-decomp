@@ -116,6 +116,7 @@ public:
 //Operations
 	tType operator=( tType value );
 	tType operator++();
+	tType operator--( int );
 };
 
 // The <bool> instance is 0x005d8e25, left unclaimed: a speed-built unit compiles its own copy,
@@ -136,6 +137,18 @@ inline tType tInterlockedScalar<tType>::operator++()
 	tResourceGuard::tGuard guard( fResourceGuard );
 
 	return( SetVal( (tType)( GetVal() + 1 ) ) );
+}
+
+// HYPOTHESIS: the postfix form; the one use recovered (0x0071cdf0) drops the result, but only this
+// form gives its register allocation.
+template< typename tType >
+inline tType tInterlockedScalar<tType>::operator--( int )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	tType prevValue = GetVal();
+	SetVal( (tType)( prevValue - 1 ) );
+	return( prevValue );
 }
 
 template< typename tType >

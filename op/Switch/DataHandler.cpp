@@ -82,3 +82,22 @@ bool nSwitch::tDataHandler::fn_slot1( void )
 	++f_18;
 	return true;
 }
+
+// Counts a packet out; the last one deletes a handler that is waiting to be deleted.
+// FUNCTION: STARFLEETOP 0x0071cdf0
+void nSwitch::tDataHandler::fn_slot2( void )
+{
+	tOptex::tGuard guard( &f_04 );
+	f_18--;
+	// MATCH-ONLY: validate( fWorkingOnPacketCount >= 0 ), written out as in slot 0.
+	if( !( f_18 >= 0 ) )
+	{
+		nException::tValidationFailed failed( "fWorkingOnPacketCount >= 0", "F:\\Projects\\Taldren\\Projects\\Switch\\DataHandler.cpp", 113 );
+		failed.ReportException();
+	}
+	if( f_18 == 0 && f_38 )
+	{
+		guard.Leave();
+		delete this;
+	}
+}

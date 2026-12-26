@@ -1,6 +1,6 @@
 // Unit:      unsorted/nSwitch__tInterSwitchConnection__tInterSwitchHeader.cpp
 
-#include "unsorted/nSwitch__tInterSwitchConnection__tInterSwitchHeader.h"
+#include "Switch/SwitchDirectory.h"
 
 // FUNCTION: STARFLEETOP 0x0071d580
 nSwitch::tInterSwitchConnection::tInterSwitchHeader::tInterSwitchHeader() :
