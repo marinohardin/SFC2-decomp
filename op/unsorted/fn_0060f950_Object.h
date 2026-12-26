@@ -1,0 +1,173 @@
+//	fn_0060f950_Object.h: the class of the global at 0x00c3b478, which 0x0060f950 constructs and
+//	0x00610000 destroys, and its maps.
+
+#ifndef fn_0060f950_Object_h
+#define fn_0060f950_Object_h
+
+#include <list>
+#include <vector>
+
+#include "unsorted/MapObject.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_0060fd00_tree.h"
+#include "unsorted/fn_006137d0_Tree.h"
+#include "unsorted/fn_006d2e00_tree.h"
+#include "unsorted/fn_00614270_owner.h"
+#include "unsorted/fn_006141b0_class.h"
+#include "unsorted/tJobManager.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/fn_00432c88_Object.h"
+
+// HYPOTHESIS: 0x00613850 is the library's _Init of these trees; which map's is not known, so it
+// keeps its address as its name.
+class fn_00613850_tree : public fn_0060fd00_imp
+{
+public:
+	void	fn_00613850();
+};
+
+// MATCH-ONLY: the library's constructor and destructor as specializations: the constructor calls
+// _Init by its address, always expanded in 0x0060f950, and no copy of the destructor is emitted.
+template<> __forceinline fn_0060fd00_imp::_Tree( const std::less<char>& _Parg, bool _Marg, const std::allocator<eMapObjectType>& _Al )
+	: allocator( _Al ), key_compare( _Parg ), _Multi( _Marg )
+{
+	( (fn_00613850_tree *)this )->fn_00613850();
+}
+template<> fn_0060fd00_imp::~_Tree();
+
+class fn_0060fd00_map : public fn_0060fd00_tree<fn_0060fd00_map>
+{
+public:
+	void	fn_0060fd00();
+	void	fn_006137d0( _Nodeptr root );
+	void	eraseRight( _Nodeptr root ) { fn_006137d0( root ); }
+	// MATCH-ONLY: the library's range erase, which 0x0060f950 expands, with its _Erase by the
+	// claimed name; __forceinline because VC6 leaves the plain form a call there.
+	__forceinline iterator	eraseAll( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+			{
+				// MATCH-ONLY: first++, by the shared _Inc the original calls (0x00613c70).
+				iterator next = first;
+				( (fn_00613c70_tree::iterator *)&first )->_Inc();
+				erase( next );
+			}
+			return first;
+		}
+		else
+		{
+			( (fn_006137d0_Tree *)this )->fn_006137d0( (fn_006137d0_Node *)_Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return begin();
+		}
+	}
+};
+
+class fn_0060fdc0_map : public fn_0060fd00_tree<fn_0060fdc0_map>
+{
+public:
+	void	fn_0060fdc0();
+	void	eraseRight( _Nodeptr root ) { _Erase( root ); }
+};
+
+#include "unsorted/fn_0060fe80_map.h"
+#include "unsorted/fn_0060ff40_map.h"
+
+#ifdef fn_0060f950_Object_DESTRUCTOR
+// MATCH-ONLY: for 0x00610000, which expands the first map's ~_Tree and calls that of the other
+// three: the library's ~_Tree written out, with the range erase (0x00612d10) and the begin()
+// (0x006dc5c0) by the names the symbol table has for them.
+typedef std::map<long, long>::_Imp fn_00612d10_erase_tree;
+template<> fn_00612d10_erase_tree::iterator fn_00612d10_erase_tree::erase( iterator first, iterator last );
+
+class fn_00612d10_tree
+{
+public:
+	typedef fn_00612d10_erase_tree::iterator iterator;
+
+	~fn_00612d10_tree() { destroy(); }
+	iterator	end() { return *(iterator *)&m_head; }
+	void	freeNode( void *node ) { m_allocator.deallocate( node, 1 ); }
+	void	destroy()
+	{
+		( (fn_00612d10_erase_tree *)this )->erase( *(iterator *)&( (fn_006dc5c0_tree *)this )->begin(), end() );
+		freeNode( m_head );
+		m_head = 0, m_size = 0;
+		freeNode( m_nil );
+		m_nil = 0;
+	}
+
+	std::allocator<long>	m_allocator;
+	void	*m_head;
+	void	*m_nil;
+	bool	m_multi;
+	unsigned int	m_size;
+};
+typedef fn_00612d10_tree	fn_0060f950_map5c;
+#else
+typedef fn_0060fd00_map	fn_0060f950_map5c;
+#endif
+
+struct fn_0060f950_Entry;	// HYPOTHESIS: an element of the list at +0xb0; its type is not known
+
+// MATCH-ONLY: the library's ~list, with the erase under its shared name (0x00612ac0).
+typedef std::list< tJobManager::tJob > fn_00612ac0_list;
+template<> fn_00612ac0_list::iterator std::list< tJobManager::tJob >::erase( iterator first, iterator last );
+template<> inline std::list< fn_0060f950_Entry* >::~list()
+{
+	fn_00612ac0_list* self = (fn_00612ac0_list*)this;
+	self->erase( self->begin(), self->end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// HYPOTHESIS: a global at 0x00c3b478 of an unnamed class; its constructor 0x0060f950 and destructor 0x00610000 are out of line.
+// Its vtable (0x007b64a8) has room for the 41 slots of c_tNetControl_8D00, and 0x0060f880 returns
+// the object as one. The members' types are read from the constructor and the destructor; which map
+// is of which type follows the order of the maps' destructors.
+class fn_0060f950_Object : public c_tNetControl_8D00
+{
+public:
+	fn_0060f950_Object();
+	~fn_0060f950_Object();
+	fn_0060f950_Object* fn_0060fce0( unsigned char flags );
+
+	bool				field_04;
+	fn_00432c88_Object	field_08;
+	fn_00614270_owner	field_18;
+	int					field_40;
+	int					field_44;
+	int					field_48;
+	std::vector<c_004329af_entry>	field_4c;
+	fn_0060f950_map5c	field_5c;
+	std::vector<int>	field_70;
+	fn_0060fdc0_map		field_80;
+	fn_0060fe80_map		field_94;
+	int					field_a8;
+	int					field_ac;	// HYPOTHESIS: a block of memory, freed by the destructor
+	std::list<fn_0060f950_Entry*>	field_b0;
+	int					field_bc;
+	fn_0060f640_str		field_c0;
+	fn_0060f640_str		field_cc;
+	fn_006141b0_class	field_d8;
+	fn_0060ff40_map		field_11c;
+	bool				field_130;
+	int					field_134;
+	int					field_138;
+	std::vector<int>	field_13c;
+	int					field_14c;
+	int					field_150;
+	int					field_154;
+	int					field_158;
+	int					field_15c;
+	int					field_160;
+	int					field_164;
+	CRITICAL_SECTION	field_168;
+	CRITICAL_SECTION	field_180;
+	CRITICAL_SECTION	field_198;
+};
+
+#endif // fn_0060f950_Object_h
