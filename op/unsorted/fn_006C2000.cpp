@@ -346,6 +346,23 @@ void fn_006c2a20(int chat, const char *channel, const char *message, int type)
 		fn_006c30f0(state + 6, "UTM %s :%s", channel, message);
 }
 
+int fn_006c2b20(int *buffer);
+void fn_006c2b60(char **block);
+
+// FUNCTION: STARFLEETOP 0x006c2ac0
+int fn_006c2ac0(int *object)
+{
+	memset(object, 0, 0x148);
+	object[0] = -1;
+	if (!fn_006c2b20(object + 0x108 / 4))
+		return 0;
+	if (!fn_006c2b20(object + 0x114 / 4)) {
+		fn_006c2b60((char **)(object + 0x108 / 4));
+		return 0;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
