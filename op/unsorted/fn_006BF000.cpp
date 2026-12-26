@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <stdlib.h>
 
 // FUNCTION: STARFLEETOP 0x006bf550
 void fn_006bf550(int milliseconds)
@@ -33,4 +34,31 @@ fn_006bf5f0_table *fn_006bf5f0(int size, int buckets, int count, int (*hash)(con
 fn_006bf5f0_table *fn_006bf5c0(int size, int buckets, int (*hash)(const void *, int), int (*compare)(const void *, const void *), void (*release)(void *))
 {
 	return fn_006bf5f0(size, buckets, 4, hash, compare, release);
+}
+
+struct fn_006c1510_pool;
+fn_006c1510_pool *fn_006c1510(unsigned long size, unsigned long count, void (*param)(void *));
+
+// HYPOTHESIS: the table stores a pool per bucket and three callbacks.
+struct fn_006bf5f0_table
+{
+	fn_006c1510_pool **buckets;
+	int count;
+	void (*release)(void *);
+	int (*hash)(const void *, int);
+	int (*compare)(const void *, const void *);
+};
+
+// FUNCTION: STARFLEETOP 0x006bf5f0
+fn_006bf5f0_table *fn_006bf5f0(int size, int buckets, int count, int (*hash)(const void *, int), int (*compare)(const void *, const void *), void (*release)(void *))
+{
+	fn_006bf5f0_table *table = (fn_006bf5f0_table *)malloc(sizeof(fn_006bf5f0_table));
+	table->buckets = (fn_006c1510_pool **)malloc(buckets * sizeof(fn_006c1510_pool *));
+	for (int i = 0; i < buckets; ++i)
+		table->buckets[i] = fn_006c1510(size, count, release);
+	table->count = buckets;
+	table->release = release;
+	table->compare = compare;
+	table->hash = hash;
+	return table;
 }
