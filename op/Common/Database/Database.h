@@ -60,6 +60,9 @@ public:
 	class tBlock
 	{
 	public:
+		// The initial values are those ReadObjectsFromFile (0x0070b940) stores; it leaves field_24.
+		tBlock() : field_00( false ), field_04( 0 ), field_08( 0 ), field_20( 0 ) {}
+
 		std::streampos SetStreamPos( std::streampos pos );	// 0x0070b600
 
 		// HYPOTHESIS: inline accessors, whose names are not known. With plain member accesses VC6
@@ -78,6 +81,7 @@ public:
 protected:
 	void ReleaseObjectsFromMemory();	// 0x0070b630
 	void CreateFileA();	// 0x0070b740
+	void ReadObjectsFromFile();	// 0x0070b940
 	void SaveObjectsToFile();	// 0x0070bd10
 
 private:
@@ -134,6 +138,8 @@ private:
 	char					field_30[0x10];
 #endif
 };
+
+std::istream& operator>>( std::istream& input, tStreamDatabaseStorage::tBlock& block );	// 0x0070ac90
 
 typedef char tStreamDatabaseStorage_size_is_0x40[sizeof( tStreamDatabaseStorage ) == 0x40 ? 1 : -1];
 

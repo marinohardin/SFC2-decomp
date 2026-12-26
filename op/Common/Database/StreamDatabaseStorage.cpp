@@ -78,6 +78,39 @@ void tStreamDatabaseStorage::CreateFileA()
 	file.write( (const char*)&field_18, sizeof( field_18 ) );
 }
 
+// FUNCTION: STARFLEETOP 0x0070b940
+void tStreamDatabaseStorage::ReadObjectsFromFile()
+{
+	ReleaseObjectsFromMemory();
+
+	std::ifstream file( field_08.c_str(), std::ios::in | std::ios::binary );
+
+	if( file.is_open() )
+	{
+		char signature[4];
+		file.read( signature, sizeof( signature ) );
+		if( memcmp( signature, g_007bb554, sizeof( signature ) ) != 0 )
+			throw std::string( "bad file signature" );
+
+		int32u count;
+		file.read( (char*)&count, sizeof( count ) );
+		file.read( (char*)&field_18, sizeof( field_18 ) );
+
+		for( int32u i = 0; i < count; i++ )
+		{
+			tBlock block;
+			file >> block;
+
+			if( block.fn_0070b630_get20() == 0 )
+				field_30.push_back( block );
+			else
+				field_1c[block.fn_0070b630_get20()->GetID()] = block;
+		}
+	}
+	else
+		CreateFileA();
+}
+
 // FUNCTION: STARFLEETOP 0x0070bc80
 void tStreamDatabaseStorage::RecoverData( tDatabase* pDatabase )
 {
