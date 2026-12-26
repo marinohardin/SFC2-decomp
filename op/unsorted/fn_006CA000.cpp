@@ -6,6 +6,7 @@
 #include <winsock.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 // HYPOTHESIS: a 0x20-byte buffer of a connection; fn_006ca420 releases it, fn_006ca590 resets it.
 struct fn_006ca420_buffer
@@ -66,6 +67,9 @@ int fn_006ca370(fn_006ca420_buffer *buffer, int extra);
 void fn_006ca420(fn_006ca420_buffer *buffer);
 int fn_006ca450(fn_006ca420_buffer *buffer, const char *data, int length);
 void fn_006ca590(fn_006ca420_buffer *buffer);
+void fn_006ca5f0(fn_006ca080_connection *connection, int, int);
+int fn_006ca6c0(fn_006ca080_connection *connection);
+void fn_006bf560();
 
 // HYPOTHESIS: finds a free entry, growing the table by four when there is none.
 // FUNCTION: STARFLEETOP 0x006ca080
@@ -257,6 +261,44 @@ void fn_006ca420(fn_006ca420_buffer *buffer)
 	}
 }
 
+// HYPOTHESIS: appends bytes to a buffer, growing it as needed; a length of 0 means a whole string.
+// A failure is recorded in the entry that owns the buffer.
+// FUNCTION: STARFLEETOP 0x006ca450
+int fn_006ca450(fn_006ca420_buffer *buffer, const char *data, int length)
+{
+	int newLength;
+
+	if (buffer == 0)
+		return 0;
+	if (data == 0)
+		return 0;
+	if (length < 0)
+		return 0;
+
+	if (length == 0)
+		length = strlen(data);
+	newLength = buffer->field_0c + length;
+	while (newLength + 1 > buffer->field_08)
+	{
+		if (buffer->field_18 != 0)
+		{
+			((fn_006ca080_connection *)buffer->field_00)->field_dc = 1;
+			((fn_006ca080_connection *)buffer->field_00)->field_30 = 2;
+			return 0;
+		}
+		if (!fn_006ca370(buffer, buffer->field_14))
+		{
+			((fn_006ca080_connection *)buffer->field_00)->field_dc = 1;
+			((fn_006ca080_connection *)buffer->field_00)->field_30 = 1;
+			return 0;
+		}
+	}
+	memcpy(buffer->field_04 + buffer->field_0c, data, length);
+	buffer->field_0c = newLength;
+	buffer->field_04[newLength] = 0;
+	return 1;
+}
+
 // HYPOTHESIS: appends a "name: value" line.
 // FUNCTION: STARFLEETOP 0x006ca530
 int fn_006ca530(fn_006ca420_buffer *buffer, const char *name, const char *value)
@@ -293,4 +335,80 @@ void fn_006ca5a0(fn_006ca080_connection *connection)
 	result = connection->field_38(connection->field_04, connection->field_30, data, length, connection->field_3c);
 	if (data != 0 && result == 0)
 		connection->field_a8.field_1c = 1;
+}
+
+// HYPOTHESIS: splits an entry's address and looks its host up.
+// FUNCTION: STARFLEETOP 0x006ca630
+void fn_006ca630(fn_006ca080_connection *connection)
+{
+	hostent *host;
+
+	fn_006ca5f0(connection, 0, 0);
+	fn_006bf560();
+	if (!fn_006ca6c0(connection))
+	{
+		connection->field_dc = 1;
+		connection->field_30 = 3;
+		return;
+	}
+
+	connection->field_18 = inet_addr(connection->field_14);
+	if (connection->field_18 == INADDR_NONE)
+	{
+		host = gethostbyname(connection->field_14);
+		if (host == 0)
+		{
+			connection->field_dc = 1;
+			connection->field_30 = 4;
+			return;
+		}
+		connection->field_18 = *(int *)host->h_addr_list[0];
+	}
+	connection->field_0c = 1;
+	fn_006ca5f0(connection, 0, 0);
+}
+
+// HYPOTHESIS: splits an entry's address into host, port and path; 0x0073a6a6 is taken to be _strdup.
+// FUNCTION: STARFLEETOP 0x006ca6c0
+int fn_006ca6c0(fn_006ca080_connection *connection)
+{
+	char *start;
+	char *end;
+	char saved;
+	int length;
+
+	start = connection->field_10;
+	if (strncmp(start, "http://", 7) == 0)
+		start += 7;
+	length = strcspn(start, ":/");
+	saved = start[length];
+	end = start + length;
+	*end = 0;
+	connection->field_14 = _strdup(start);
+	if (connection->field_14 == 0)
+		return 0;
+	start[length] = saved;
+
+	if (*end == ':')
+	{
+		end++;
+		connection->field_1c = htons((unsigned short)atoi(end));
+		if (connection->field_1c == 0)
+			return 0;
+		do
+		{
+			end++;
+		} while (*end != 0 && *end != '/');
+	}
+	else
+	{
+		connection->field_1c = htons(80);
+	}
+
+	if (*end == 0)
+		end = "/";
+	connection->field_20 = _strdup(end);
+	while ((start = strchr(connection->field_20, ' ')) != 0)
+		*start = '+';
+	return connection->field_20 != 0;
 }
