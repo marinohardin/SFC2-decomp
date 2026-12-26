@@ -39,6 +39,9 @@ public:
     void fn_00605900( const std::string& param_1, long param_2, int32u param_3 );
     // Slot 19 (0x00605794).
     virtual void fn_slot19( void );
+    // HYPOTHESIS: a member of this class (0x00605c6b), called on the relay of the help list's
+    // empire procedure.
+    void fn_00605c6b( long param_1, const std::string& param_2 );
 
 protected:
     fn_004d2636_object field_d8;
