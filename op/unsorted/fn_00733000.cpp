@@ -34,6 +34,16 @@ void fn_00733500()
 extern char g_007bbb84[];
 extern char g_0088e474[][36];
 
+extern DWORD g_00c7fe74;
+
+// FUNCTION: STARFLEETOP 0x00733560
+int fn_00733560()
+{
+	if (!g_00c7fe74)
+		g_00c7fe74 = GetVersion();
+	return g_00c7fe74 < 0x80000000UL;
+}
+
 // FUNCTION: STARFLEETOP 0x00733d10
 char *__fastcall fn_00733d10(unsigned int index)
 {
