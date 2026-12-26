@@ -16,7 +16,7 @@ extern int g_00c7c430;
 extern char g_00c7c56c;
 
 // FUNCTION: STARFLEETOP 0x006b1050
-bool tSWView3D::vfunction98(int a, int b, int c, bool d)
+bool tSWView3D::vfunction98(int a, int b, int c, unsigned char d)
 {
 	if (c < 0 || c >= 0x1000 || !field_5fb0)
 		return false;

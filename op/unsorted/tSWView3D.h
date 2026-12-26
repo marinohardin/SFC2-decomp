@@ -57,7 +57,7 @@ public:
 	virtual tTexInfo *vfunction84(int);    // +0x14c 0x006b2500
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150 0x006b23c0
 	virtual tGLSurfMgr *mGetSurfMgr();    // +0x154 0x0069f480, returns field_1f68
-	virtual bool vfunction98(int, int, int, bool);    // +0x184 0x006b1050
+	virtual bool vfunction98(int, int, int, unsigned char);    // +0x184 0x006b1050
 	virtual bool vfunction99(int);    // +0x188 0x006b1660
 	virtual bool vfunction100(int, int);    // +0x18c 0x006b1230
 

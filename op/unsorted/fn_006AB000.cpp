@@ -2,6 +2,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "dmp3d/dx6/d3denum.h"
+#include "dmp3d/d3d/tD3DViewMgr.h"
 #include "unsorted/tParams.h"
 
 // The device and mode records have no name in the evidence: the offsets are d3denum.h's. A mode's
@@ -50,4 +51,25 @@ unsigned char CanRenderAtMode( D3DEnum_DriverInfo *driver, tParams &params )
 		}
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006ab380
+void tD3DViewMgr::tD3DBatch::mRealFlush()
+{
+	if ( field_1cc0 )
+	{
+		switch ( field_1cbc )
+		{
+		case 4:
+			field_1cc0->vtbl->DrawIndexedPrimitive( field_1cc0, 4, 0x1c4, field_0000, field_1cb0, field_1b00, field_1cb4 * 3, 0x1c );
+			break;
+		case 1:
+			field_1cc0->vtbl->DrawPrimitive( field_1cc0, 1, 0x1c4, field_0000, field_1cb0, 0x1c );
+			break;
+		}
+	}
+	field_1cb0 = 0;
+	field_1cb4 = 0;
+	field_1cb8 = field_0000;
+	field_1cbc = -1;
 }
