@@ -204,6 +204,41 @@ int __fastcall fn_00731a00(char *pool, char *block)
 	return 1;
 }
 
+// HYPOTHESIS: the list is bounded by the number of available slots.
+// A result of -1 means corruption, 0 means the address is on the list.
+// FUNCTION: STARFLEETOP 0x00731c80
+int __fastcall fn_00731c80(char *region, char *pool, char *block)
+{
+	unsigned short size;
+	char *end;
+	if ((region[0x0a] & 7) == 1)
+	{
+		size = *(unsigned short *)(pool + 0x2c);
+		end = *(char **)(region + 0x10);
+	}
+	else
+	{
+		size = *(unsigned short *)(region + 0x20) << 2;
+		end = *(char **)(region + 0x14);
+	}
+	char *entry = *(char **)(region + 0x0c);
+	char *first = region + 0x28;
+	char *last = end - size;
+	unsigned short bytes = (unsigned short)(end - first);
+	unsigned short count = bytes / size;
+	if (bytes % size)
+		return -1;
+	while (entry)
+	{
+		if (entry < first || entry > last || !count-- || (unsigned short)(entry - first) % size)
+			return -1;
+		if (block == entry)
+			return 0;
+		entry = *(char **)entry;
+	}
+	return 1;
+}
+
 int __fastcall fn_007315d0(char *pool, char **state, int mode, unsigned short kind);
 int __fastcall fn_00731ee0(char *pool);
 
