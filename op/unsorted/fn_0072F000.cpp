@@ -172,6 +172,82 @@ done:
 	return before - *(unsigned long *)(pool + 0x34);
 }
 
+extern int g_0088e20c;
+unsigned long fn_0072f550(char *pool, unsigned short kind, unsigned long requested);
+
+// HYPOTHESIS: type 1 requires a fixed block size. All other requests
+// use type 6. Return the number of bytes actually added to the pool.
+// FUNCTION: STARFLEETOP 0x0072f3d0
+unsigned long __stdcall fn_0072f3d0(char *pool, unsigned long requested, int type)
+{
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return (unsigned long)-1;
+	}
+	g_0088e20c = 1;
+	unsigned short kind;
+	switch (type)
+	{
+	case 1:
+		kind = 1;
+		if (!*(unsigned short *)(pool + 0x2c))
+		{
+			fn_00733b80(pool, 4);
+			return (unsigned long)-1;
+		}
+		break;
+	default:
+		kind = 6;
+	}
+	unsigned short lockFlags = *(unsigned short *)(pool + 0x2a);
+	if (lockFlags & 2)
+	{
+		if (lockFlags & 1)
+		{
+			if (!fn_007332b0(pool))
+				return (unsigned long)-1;
+		}
+		else
+			EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		if (!(*(long *)(pool + 0xb8))++)
+		{
+			if (pool[0x2a] & 2)
+			{
+				int spins = 50;
+				while (!g_00c7fe7c)
+				{
+					void **busy = (void **)(pool + 0xc0);
+					if (*busy && poolTakeToken(busy))
+						break;
+					if (!spins--)
+					{
+						fn_00733550();
+						spins = 50;
+					}
+				}
+			}
+		}
+	}
+	unsigned long total = fn_0072f550(pool, kind, requested);
+	if (pool[0x2a] & 2)
+	{
+		if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+		{
+			if (*(char **)(pool + 0xc8))
+				fn_00733610(pool);
+			*(long *)(pool + 0xc0) = 1;
+		}
+		if (pool[0x2a] & 1)
+			fn_007332e0(pool);
+		else
+			LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+	}
+	return total;
+}
+
 extern unsigned long g_00c7fe98;
 unsigned long fn_00732710();
 unsigned long __fastcall fn_00734810(void *memory);
