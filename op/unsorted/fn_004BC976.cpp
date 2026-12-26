@@ -10,6 +10,7 @@
 extern int g_0091a1e0;
 
 #include "unsorted/fn_004bc976_Node.h"
+#include "unsorted/tGameState.h"
 
 
 
@@ -30,4 +31,11 @@ void *tTacticalSubStateMan::vfunction5( int param_1 )
 			return node;
 	}
 	return 0;
+}
+
+// Slots 1 and 3 of tGameState share this body.
+// FUNCTION: STARFLEETOP 0x004bc9a7
+bool tGameState::vfunction2()
+{
+	return true;
 }

@@ -120,6 +120,10 @@ public:
 	// HYPOTHESIS: an out-of-line member of the SDK library range next to tObjBase's (0x0067d6a0);
 	// tVarButtonGroup's slot 36 calls it with 0 once its children are made.
 	void fn_0067d6a0( int a );
+#ifdef TVISGROUP_FN_0048E8DE	// MATCH-ONLY: seen by the unit of 0x0048e8de alone
+	// Hands the group and both values to field_68.
+	void fn_0048e8de( int param_2, int param_3 );
+#endif
 
 	int field_64;	// HYPOTHESIS: the constructor never writes it
 	// The same type sits at tButton +0x74, whose destructor runs 0x0067f490 too.

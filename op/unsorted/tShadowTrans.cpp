@@ -2,6 +2,15 @@
 
 #include "unsorted/tShadowValues.h"
 
+// MATCH-ONLY: never called; makes this unit emit the inline constructor claimed at 0x004a0471 in
+// unsorted/tShadowValues.h; not a function of the original.
+#pragma inline_depth( 0 )
+tShadowTrans *fn_emit_004a0471()
+{
+	return new tShadowTrans;
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x004a6c14
 void tShadowTrans::fn_004a6c14( long param_1 )
 {
