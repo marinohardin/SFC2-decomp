@@ -170,6 +170,86 @@ unsigned char* fn_005ee1f6_owner::fn_005ee30a()
 	return result;
 }
 
+#include "Source/entity/entity_physical.h"
+#include "unsorted/c_00447bbb.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/fn_00419be0_owner.h"
+#include "unsorted/fn_00437d8d_Object.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/tShipSystemMask.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tStoresState.h"
+
+int __fastcall fn_00437550( const char* object );
+
+// MATCH-ONLY: 0x005ee32d turns the answer of 0x00437d8d into a truth value (setne al) before it
+// tests it. The local gives the setne and __forceinline the inlining; the original's form is not known.
+__forceinline bool fn_005ee32d_test( fn_00437d8d_Object* system )
+{
+	bool result;
+	return system && ( result = system->fn_00437d8d() != 0 );
+}
+
+// HYPOTHESIS: finds the ship an entity stands for, as tState_Skirmish's 0x00482963 does: the one
+// with the entity's database ID, in the team with the entity's fleet ID. The fleet ID comes from
+// the ship's system at offset 0x14c instead when 0x00437d8d says so. f_b4 is the mission's vector
+// of teams.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005ee32d
+c_00546027* fn_005ee1f6_owner::fn_005ee32d( tObject_0042496f* entity )
+{
+	int id = ( (fn_00419be0_owner*)entity )->fn_00419be0();
+	fn_00437d8d_Object* system = (fn_00437d8d_Object*)( (tShipSystems*)entity->field_0xad4 )->vfunction84();
+	int fleet;
+	if( !fn_005ee32d_test( system ) )
+		fleet = entity->field_0x60;
+	else
+		fleet = fn_00437550( (const char*)system );
+
+	std::vector< tPlayingTeamInfo >& teams = (std::vector< tPlayingTeamInfo >&)f_b4;
+	for( std::vector< tPlayingTeamInfo >::iterator team = teams.begin(); team != teams.end(); ++team )
+	{
+		if( fleet == team->field_0x28 )
+		{
+			for( std::vector< tShip >::iterator ship = team->field_0x3c.begin(); ship != team->field_0x3c.end(); ++ship )
+			{
+				bool found;
+				{
+					nDatabase::tID shipID( id );
+					found = ship->GetID() == shipID;
+				}
+				if( found )
+					return (c_00546027*)ship;
+			}
+		}
+	}
+	return 0;
+}
+
+// HYPOTHESIS: gives an entity the damage, the stores, the officers and the name of its ship in the
+// mission, as 0x004828ad does.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005ee3f7
+void fn_005ee1f6_owner::fn_005ee3f7( tObject_0042496f* entity )
+{
+	if( entity )
+	{
+		c_00546027* ship = fn_005ee32d( entity );
+		if( ship )
+		{
+			tShipSystemMask mask;
+			mask.fn_00447aa7( entity );
+			( (c_00447bbb*)&mask )->fn_00447bbb( (c_00447bbb_arg*)ship->fn_005462de(), (c_00447bbb_arg*)&ship->fn_005462e5(), ship->fn_005462ec() );
+			ship->fn_005462de()->fn_00451045( 0, 0 );
+			mask.fn_00447b7a( entity );
+			( (tPhysicalEntity*)entity )->vfunction43( (char*)( (const std::string&)( (tAIHelmOfficer*)ship )->fn_005462d0() ).c_str() );
+		}
+	}
+}
+
 // HYPOTHESIS: a __stdcall free function, or a member that does not use this; the type of the
 // object whose byte at +0x33 it clears is not identified.
 // FUNCTION: STARFLEETOP 0x005ee4bf
@@ -178,6 +258,96 @@ void __stdcall fn_005ee4bf( unsigned char* object, bool clear )
 	if ( object != 0 && clear )
 	{
 		object[ 0x33 ] = 0;
+	}
+}
+
+// HYPOTHESIS: adds three small counts of a stores state (+0xf5, +0xf8, +0xfb) to the counts they
+// raise, then loads the missiles; what each count means is not recovered.
+// MATCH-ONLY: the casts reach the getter on the class it is claimed on.
+// FUNCTION: STARFLEETOP 0x005ee4d5
+void fn_005ee1f6_owner::fn_005ee4d5( tStoresState* stores )
+{
+	if( stores )
+	{
+		int third = stores->mfb;
+		int total = stores->mf8;
+		int first = stores->mf5;
+		int missiles = third * 6;
+		total += first;
+		total += third;
+		if( missiles )
+			stores->m0c.m18 += missiles;
+		if( total )
+			stores->mf2 += total;
+		if( first )
+			stores->m112[1] += first;
+
+		tStoresState::tMissileInfo info( *(tStoresState::tMissileInfo*)( (c_00427db2*)stores )->fn_0055e60f() );
+		int count = info.fn_004517e1();
+		int reloads = info.fn_00451c40();
+		info.fn_00451c2d();
+		if( reloads > 0 )
+		{
+			int wanted = count * 2;
+			if( wanted > info.fn_00451cdb() + info.fn_00451cac() )
+			{
+				info.fn_0045193a( wanted );
+				( (tStoresState::tMissileInfo*)( (c_00427db2*)stores )->fn_0055e60f() )->fn_0045154e( &info );
+			}
+		}
+	}
+}
+
+extern float g_007969c0;	// 5.0f
+
+// MATCH-ONLY: 0x005ee4bf is claimed as a free __stdcall function; 0x005ee5d4 loads its own object
+// into ecx for the call, as for a member that does not use this.
+typedef void (fn_005ee1f6_owner::*fn_005ee4bf_member)( unsigned char*, bool );
+inline fn_005ee4bf_member fn_005ee4bf_asMember( void (__stdcall *function)( unsigned char*, bool ) )
+{
+	union
+	{
+		void (__stdcall *function)( unsigned char*, bool );
+		fn_005ee4bf_member member;
+	} call;
+	call.function = function;
+	return call.member;
+}
+
+// HYPOTHESIS: records the damage, the stores and the officers of an entity on its ship in the
+// mission. The object is the one the members of fn_005ee1f6_owner use.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005ee5d4
+void tMatchedMission::fn_005ee5d4( tEntity *pEntity )
+{
+	if( pEntity )
+	{
+		tObject_0042496f* entity = (tObject_0042496f*)pEntity;
+		c_00546027* ship = ( (fn_005ee1f6_owner*)this )->fn_005ee32d( entity );
+		if( ship )
+		{
+			tShipSystemMask mask;
+			tShuttleBaySystem* bay = (tShuttleBaySystem*)( (tShipSystems*)entity->field_0xad4 )->vfunction89();
+			if( bay )
+			{
+				bay->fn_0044ec9a( g_007969c0 );
+				bay->fn_0044f071( g_007969c0 );
+			}
+			mask.fn_00447aa7( entity );
+			tDamageState damage;
+			tStoresState stores;
+			tOfficerList officers;
+			( (fn_005ee1f6_owner*)this )->fn_005ee4d5( (tStoresState*)mask.fn_00447ce4() );
+			( (c_00447bbb*)&mask )->fn_00447c21( (c_00450e41*)&damage, (c_004457b7*)&stores, (c_004526cb*)&officers );
+			bool clear = false;
+			fn_00437d8d_Object* system = (fn_00437d8d_Object*)( (tShipSystems*)entity->field_0xad4 )->vfunction84();
+			if( system )
+				clear = system->fn_00437d8d() != 0;
+			( ( (fn_005ee1f6_owner*)this )->*fn_005ee4bf_asMember( fn_005ee4bf ) )( (unsigned char*)&damage, clear );
+			ship->fn_00546325( (int)&damage );
+			ship->fn_00546480( (int)&stores );
+			ship->fn_00546787( (int)&officers );
+		}
 	}
 }
 
@@ -222,6 +392,63 @@ unsigned char fn_005ee1f6_owner::fn_005ee872()
 	return result;
 }
 
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tObject_0092deb4.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+tMatchedMission* fn_005edc3b();
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00531000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// HYPOTHESIS: the log text names tMissionCtrlC::SetupTeams(), so this may be that member. It tells
+// the setup script about the player's own team and, when f_05 is set, about the teams of kinds
+// 1 and 3 that have their flag set. f_b4 is the mission's vector of teams.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x005ee894
+void fn_005ee1f6_owner::fn_005ee894()
+{
+	tOptex::tGuard guard( &f_19c );
+	std::string name( "" );
+	std::vector< tPlayingTeamInfo >& teams = (std::vector< tPlayingTeamInfo >&)f_b4;
+	for( std::vector< tPlayingTeamInfo >::iterator team = teams.begin(); team != teams.end(); ++team )
+	{
+		int value = team->field_0x1c;
+		int id = team->field_0x28;
+		name = team->field_0xc;
+		if( team->field_0x2c == ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() )
+		{
+			fn_00404e8a( nLog::info << "MNE: tMissionCtrlC::SetupTeams(): Found my team ", name ) << nLog::report;
+			( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a66b( id );
+			( (tSetupScript &)g_00c2f468 ).fn_005352d5( tString( name ), id, value );
+			fn_005eea68( id, team->field_0x3c, team->field_0x54 );
+		}
+		if( f_05 )
+		{
+			switch( team->field_0x4c )
+			{
+			case 1:
+			case 3:
+				if( team->field_0x54 )
+				{
+					( (tSetupScript &)g_00c2f468 ).fn_005353e7( id, 0, value );
+					fn_005eea68( id, team->field_0x3c, team->field_0x54 );
+				}
+				break;
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: hands the name and the ID of each ship to the setup script, as 0x00480abf does. The
 // symbol table calls this nDataStore::tStreamable::~tStreamable, from the vftable the inlined copy
 // of the ID stores.
@@ -246,6 +473,36 @@ void fn_005ee1f6_owner::fn_005eea68( int param_1, const std::vector< class tShip
 	}
 }
 
+// HYPOTHESIS: takes the request that says a mission is ready to play: keeps the number of its IDs and
+// marks (field_0x50) the teams whose ID is among them and whose flag is not set.
+// FUNCTION: STARFLEETOP 0x005eeb64
+void fn_005ee1f6_owner::fn_005eeb64( const nStoredProcedureArguments::tReadyToPlayRequest& request )
+{
+	tOptex::tGuard guard( &f_19c );
+	if( request.fA == 0 )
+	{
+		gObject_0092deb4->vfunction114( 0 );
+		fn_005ef111( 3 );
+		fn_005eeca9( request.fB.size() );
+		if( !request.fB.empty() )
+		{
+			std::vector< tPlayingTeamInfo >& teams = (std::vector< tPlayingTeamInfo >&)*( (fn_005ee1f6_owner*)fn_005edc3b() )->fn_005ee30a();
+			nStoredProcedureArguments::tReadyToPlayRequest copy( request );
+			for( std::vector< tPlayingTeamInfo >::iterator team = teams.begin(); team != teams.end(); ++team )
+			{
+				if( !team->field_0x54 )
+				{
+					for( std::vector< nDatabase::tID >::iterator id = copy.fB.begin(); id != copy.fB.end(); ++id )
+					{
+						if( team->field_0x2c == *id )
+							team->field_0x50 = 1;
+					}
+				}
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005eeca9
 void fn_005ee1f6_owner::fn_005eeca9( unsigned char value )
 {
@@ -256,6 +513,15 @@ void fn_005ee1f6_owner::fn_005eeca9( unsigned char value )
 unsigned char fn_005ee1f6_owner::fn_005eecb6()
 {
 	return f_198;
+}
+
+// FUNCTION: STARFLEETOP 0x005eecbd
+void fn_005ee1f6_owner::fn_005eecbd( const std::string& text )
+{
+	tOptex::tGuard guard( &f_19c );
+	std::stringstream stream;
+	fn_00404e8a( fn_00404e8a( stream, f_14c ), text ) << std::endl;
+	f_14c = stream.str();
 }
 
 // FUNCTION: STARFLEETOP 0x005eed93

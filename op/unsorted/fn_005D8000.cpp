@@ -167,8 +167,8 @@ inline WONAPI::SmartPtr< WONAPI::SendMsgOp >::SmartPtr( WONAPI::SendMsgOp* value
 // MATCH-ONLY: the explicit instantiation makes this unit emit it.
 template class WONAPI::SmartPtr< WONAPI::SendMsgOp >;
 
+// The class is in unsorted/fn_005d8e6f_owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_005d8e6f_owner.h"
-
 
 
 

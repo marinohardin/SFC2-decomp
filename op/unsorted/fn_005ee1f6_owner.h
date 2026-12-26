@@ -9,6 +9,10 @@
 
 #include "Common/Thread/Optex.h"
 
+class c_00546027;
+class tClock;
+class tObject_0042496f;
+class tStoresState;
 namespace nStoredProcedureArguments { class tReadyToPlayRequest; }
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
@@ -29,6 +33,9 @@ public:
 	unsigned char fn_005ee289();
 	long fn_005ee2ab();
 	unsigned char* fn_005ee30a();
+	c_00546027* fn_005ee32d( tObject_0042496f* entity );
+	void fn_005ee3f7( tObject_0042496f* entity );
+	void fn_005ee4d5( tStoresState* stores );
 	void fn_005ee757();
 	void fn_005ee7b7();
 	unsigned char fn_005ee872();
@@ -38,6 +45,7 @@ public:
 	void fn_005eeb64( const nStoredProcedureArguments::tReadyToPlayRequest& request );
 	void fn_005eeca9( unsigned char value );
 	unsigned char fn_005eecb6();
+	void fn_005eecbd( const std::string& text );
 	void fn_005eed93();
 	void fn_005eeda7();
 	void fn_005eee39( long value );
@@ -65,7 +73,10 @@ public:
 	long			f_17c;	// HYPOTHESIS: a state; 0x005ef71a tests it against 3
 	long			f_180;	// HYPOTHESIS: seconds, set from milliseconds by 0x005ef0ad
 	long			f_184;	// HYPOTHESIS: seconds, set from milliseconds by 0x005ef0df
-	unsigned char	f_188[ 0x198 - 0x188 ];
+	long			f_188;	// HYPOTHESIS: set from f_180 by 0x005ef111
+	long			f_18c;	// HYPOTHESIS: set from f_184 by 0x005ef111
+	tClock*			f_190;	// the tWinClock 0x005edca8 makes
+	int32u			f_194;	// HYPOTHESIS: the clock's time when 0x005ef111 last set the state
 	unsigned char	f_198;
 	tOptex			f_19c;
 };

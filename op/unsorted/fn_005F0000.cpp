@@ -47,18 +47,18 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; a vector of int behind a single-access wrapper at +0x16c,
-// guarded by the optex at +0xb8.
-class fn_005f0775_owner
-{
-public:
-	tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > > fn_005f0775();
+#include "unsorted/fn_005f0775_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	pad_after_optex[0x16c - 0xb8 - sizeof( tOptex )];
-	tSingleAccessWrapper< std::vector< int > >	m_16c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f0775
 tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > > fn_005f0775_owner::fn_005f0775()

@@ -5,6 +5,8 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 
+class fn_004d3ef7_object;
+fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 void fn_004d3306( long arg1 );
 
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
@@ -21,19 +23,20 @@ std::string g_00c393b0 = "Briefing_Timer_A";
 // FUNCTION: STARFLEETOP 0x005ecbad
 std::string g_00c39398 = "Briefing_Timer_B";
 
-// HYPOTHESIS: an unnamed class holding a string and the value fn_005eccfd returns (-2 until then);
-// neither the exe nor the symbol table names it.
-class fn_005eccbb_Object
-{
-public:
-    fn_005eccbb_Object();
-    long fn_005eccfd();
-    void fn_005ecc09(char *buffer);
-    void fn_005ecde8();
+#include "unsorted/fn_005eccbb_Object.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-    std::string field_0;
-    long field_10;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the file name of the side's pre-briefing, from a letter for the value at +0x10.
 // FUNCTION: STARFLEETOP 0x005ecc09
@@ -78,6 +81,22 @@ long fn_005eccbb_Object::fn_005eccfd()
     // MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.
     return reinterpret_cast<fn_0042a480_object&>(
         reinterpret_cast<tAccessPointer<int, int>*>( &gObject_0092deb4->fn_004d16b2() )->operator*() ).FUN_0042aa2b();
+}
+
+// HYPOTHESIS: hands the pre-briefing's file name and the two timer names to 0x004d3278, as
+// 0x005eca87 does an ending's, and keeps the file name.
+// FUNCTION: STARFLEETOP 0x005ecd58
+void fn_005eccbb_Object::fn_005ecd58()
+{
+    char buffer[20];
+    fn_005ecc09( buffer );
+    if ( buffer )
+    {
+        fn_004d3278( (long)buffer, 0, 0, 0, 0, 800, 600 );
+        fn_004d3278( (long)g_00c393b0.c_str(), 0, 0, 0, 0, 800, 600 );
+        fn_004d3278( (long)g_00c39398.c_str(), 0, 0, 0, 0, 800, 600 );
+    }
+    field_0 = buffer;
 }
 
 // HYPOTHESIS: keeps the pre-briefing's file name and logs it with the two timer names.

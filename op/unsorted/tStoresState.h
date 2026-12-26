@@ -78,6 +78,8 @@ public:
 		long fn_00451c03();
 		long fn_00451c18();
 		short fn_00451c2d();
+		// HYPOTHESIS: unclaimed; 0x005ee4d5 sign-extends its result from 16 bits.
+		short fn_00451c40();
 		short fn_00451c45();
 		long fn_00451d07( long value );
 		long fn_00451dcd( long value );
