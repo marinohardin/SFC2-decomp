@@ -94,6 +94,42 @@ int fn_007325c0(char *start, unsigned long size)
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x00732650
+int fn_00732650(char *start, unsigned long size, int trim, unsigned long *released)
+{
+	do
+	{
+		MEMORY_BASIC_INFORMATION info;
+		VirtualQuery(start, &info, sizeof(info));
+		if (trim && info.State == MEM_COMMIT)
+		{
+			if (info.AllocationBase == start)
+			{
+				VirtualFree(start, info.RegionSize, MEM_DECOMMIT);
+				trim = 0;
+				continue;
+			}
+		}
+		else
+		{
+			if (info.State != MEM_RESERVE || info.BaseAddress != start)
+				return 0;
+			if (trim && info.AllocationBase != start)
+				trim = 0;
+			else
+			{
+				if (info.AllocationBase != start || !VirtualFree(start, 0, MEM_RELEASE))
+					return 0;
+				if (released)
+					*released += info.RegionSize;
+			}
+		}
+		start += info.RegionSize;
+		size -= size < info.RegionSize ? size : info.RegionSize;
+	} while (size);
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x00732710
 unsigned long fn_00732710()
 {
