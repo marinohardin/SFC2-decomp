@@ -11,6 +11,43 @@ extern HANDLE g_00c7fe60;
 
 extern CRITICAL_SECTION g_00c7fe38;
 
+extern char *g_00c7fe68;
+extern int g_00c7fe58;
+extern int g_00c7fe5c;
+extern CRITICAL_SECTION g_00c819e0;
+extern HANDLE g_00c7fe64;
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+void __fastcall fn_00732390(void *memory);
+
+// HYPOTHESIS: unlink the record from a circular list. Closing the shared
+// mutex is only necessary when removing the sole member.
+// FUNCTION: STARFLEETOP 0x007330b0
+void __fastcall fn_007330b0(char *record)
+{
+	if (record == g_00c7fe68)
+	{
+		if (record == *(char **)(record + 0x10))
+		{
+			if (!fn_00733340(&g_00c819e0, &g_00c7fe58))
+				return;
+			if (g_00c7fe64 && WaitForSingleObject(g_00c7fe64, INFINITE) != WAIT_OBJECT_0)
+				return;
+			++g_00c7fe5c;
+			ReleaseMutex(g_00c7fe64);
+			CloseHandle(g_00c7fe64);
+			g_00c7fe64 = 0;
+			--g_00c7fe5c;
+			LeaveCriticalSection(&g_00c819e0);
+			g_00c7fe68 = 0;
+		}
+		else
+			g_00c7fe68 = *(char **)(record + 0x10);
+	}
+	*(char **)(*(char **)(record + 0x14) + 0x10) = *(char **)(record + 0x10);
+	*(char **)(*(char **)(record + 0x10) + 0x14) = *(char **)(record + 0x14);
+	fn_00732390(record);
+}
+
 // HYPOTHESIS: the handle and initialization flag are stored separately.
 // FUNCTION: STARFLEETOP 0x00733190
 int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
