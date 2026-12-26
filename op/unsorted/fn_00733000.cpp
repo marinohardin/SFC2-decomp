@@ -180,3 +180,35 @@ void fn_00733dd0()
 		LeaveCriticalSection(&g_00c81980);
 	}
 }
+
+extern char *g_0088e7b8;
+int __fastcall fn_00733b80(void *address, int error);
+char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long flags, int extend);
+
+// HYPOTHESIS: flags 0x01 and 0x10 select the root pool's list.
+// FUNCTION: STARFLEETOP 0x00733e20
+char *__fastcall fn_00733e20(char *pool, unsigned long size, unsigned long flags)
+{
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	char **list;
+	if (flags & 0x11)
+	{
+		if (!pool)
+		{
+			LeaveCriticalSection(&g_00c81980);
+			fn_00733b80(0, 17);
+			return 0;
+		}
+		pool = *(char **)(pool + 0xd0);
+		list = (char **)(pool + 0x78);
+	}
+	else
+	{
+		pool = 0;
+		list = &g_0088e7b8;
+	}
+	char *result = fn_00733ea0(pool, list, size, flags, 0);
+	LeaveCriticalSection(&g_00c81980);
+	return result;
+}
