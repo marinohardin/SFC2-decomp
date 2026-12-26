@@ -112,6 +112,118 @@ void fn_006bd250(void **connection)
 	state[0x404 / 4] = 0;
 }
 
+int fn_006bd280(void **connection, int *failed, char *key, char *value);
+#include <ctype.h>
+void fn_006ba750(char *dest, const char *src, int size);
+int *fn_006bdd80(void **connection, int id);
+// MATCH-ONLY: diagnostic shares the folded return at 0x006c9980.
+void LogThreadEvent(char *, long);
+typedef void (*fn_006bd330_Message)(void **, const char *, ...);
+
+// HYPOTHESIS: profile fields follow the keys and copy lengths in 0x006bd330 and 0x006be320.
+struct fn_006be190_info {
+	char *nick, *email, *first, *last, *homepage;
+	int icq;
+	char zip[11], country[3];
+	int day, month, year, sex, mask;
+};
+
+int fn_006be890(void **connection, int *profile, fn_006be190_info *info);
+
+// FUNCTION: STARFLEETOP 0x006bd330
+int fn_006bd330(void **connection, int *done)
+{
+	int *state = (int *)*connection;
+	FILE *file = (FILE *)state[0x404 / 4];
+	int record[7];
+	fn_006be190_info info;
+	char nick[31], email[51], first[31], last[31], homepage[76];
+	char key[256], value[256];
+	int valid = 0, failed, result;
+	memset(record, 0, sizeof(record));
+	memset(&info, 0, sizeof(info));
+	info.nick = nick;
+	info.email = email;
+	info.first = first;
+	info.last = last;
+	info.homepage = homepage;
+	nick[0] = 0;
+	email[0] = 0;
+	first[0] = 0;
+	last[0] = 0;
+	homepage[0] = 0;
+	int ch;
+	do {
+		ch = fgetc(file);
+		if (ch == EOF) {
+			*done = 1;
+			return 0;
+		}
+	} while (ch != '[');
+	if (fscanf(file, "%d]\n", &record[0]) != 1) {
+		*done = 1;
+		return 0;
+	}
+	((fn_006bd330_Message)LogThreadEvent)(connection, "Reading profile %d from disk cache:\n", record[0]);
+	result = fn_006bd280(connection, &failed, key, value);
+	if (result)
+		return result;
+	while (!failed) {
+		((fn_006bd330_Message)LogThreadEvent)(connection, "%d: %s=%s\n", record[0], key, value);
+		if (!strcmp(key, "userid"))
+			record[1] = atoi(value);
+		else if (!strcmp(key, "nick"))
+			fn_006ba750(info.nick, value, 31);
+		else if (!strcmp(key, "email"))
+			fn_006ba750(info.email, value, 51);
+		else if (!strcmp(key, "firstname"))
+			fn_006ba750(info.first, value, 31);
+		else if (!strcmp(key, "lastname"))
+			fn_006ba750(info.last, value, 31);
+		else if (!strcmp(key, "homepage"))
+			fn_006ba750(info.homepage, value, 76);
+		else if (!strcmp(key, "icquin"))
+			info.icq = atoi(value);
+		else if (!strcmp(key, "zipcode"))
+			fn_006ba750(info.zip, value, 11);
+		else if (!strcmp(key, "countrycode"))
+			fn_006ba750(info.country, value, 3);
+		else if (!strcmp(key, "birthday"))
+			info.day = atoi(value);
+		else if (!strcmp(key, "birthmonth"))
+			info.month = atoi(value);
+		else if (!strcmp(key, "birthyear"))
+			info.year = atoi(value);
+		else if (!strcmp(key, "sex")) {
+			if (toupper(value[0]) == 'M')
+				info.sex = 0x500;
+			else if (toupper(value[1] == 'F'))
+				info.sex = 0x501;
+			else
+				info.sex = 0x502;
+		}
+		else if (!strcmp(key, "publicmask"))
+			info.mask = atoi(value);
+		else if (!strcmp(key, "valid"))
+			valid = atoi(value);
+		else
+			((fn_006bd330_Message)LogThreadEvent)(connection, "Unrecognized key: %s=%s\n", key, value);
+		if (failed)
+			break;
+		result = fn_006bd280(connection, &failed, key, value);
+		if (result)
+			return result;
+	}
+	int *profile = fn_006bdd80(connection, record[0]);
+	if (profile) {
+		memcpy(profile, record, sizeof(record));
+		if (valid)
+			fn_006be890(connection, profile, &info);
+	}
+	*done = 0;
+	return 0;
+}
+
 int fn_006ba780(void **connection, const char *message, int report);
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
 void fn_006baa90(void **connection, int code, const char *message);
