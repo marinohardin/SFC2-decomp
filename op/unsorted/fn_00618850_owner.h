@@ -15,7 +15,8 @@ class fn_00618850_owner
 {
 public:
 	fn_00618850_owner(const fn_00618850_elem * a1, int a2, const void * a3, int a4);
-	virtual ~fn_00618850_owner();
+	// MATCH-ONLY: throw(); 0x00618c80 stores no unwind state before it calls this destructor.
+	virtual ~fn_00618850_owner() throw();
 
 	int	m_4;
 	fn_00618850_elem	m_8;

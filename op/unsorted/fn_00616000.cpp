@@ -189,14 +189,14 @@ extern const GUID g_007bb128;
 extern const GUID g_007bb0b8;
 extern const GUID g_007bb0c8;
 
-// HYPOTHESIS: 0x00618920 returns +0x1c (the connection data); 0x00618d60 copies the entries
-// of a vector into its own vector at +0x70.
-class fn_00616700_Provider
-{
-public:
-	void* fn_00618920();
-	void fn_00618d60( std::vector< c_004329af_entry >* pEntries );
-};
+#include "unsorted/fn_00616700_Provider.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 #include "unsorted/fn_00616700_Entry.h"
 

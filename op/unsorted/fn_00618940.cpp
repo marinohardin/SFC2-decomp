@@ -9,7 +9,9 @@
 
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/fn_00616000_Error.h"
+#include "unsorted/fn_00616700_Provider.h"
 #include "unsorted/fn_00618850_owner.h"
+#include "unsorted/Integer.h"
 #include "unsorted/tNetControl.h"
 
 // HYPOTHESIS: the kinds of data an address element holds; the values are DirectPlay's.
@@ -123,10 +125,51 @@ void fn_00618af0_owner::fn_00618b40()
 	m_18 = 0;
 }
 
+// MATCH-ONLY: the library's vector as a specialization that only declares insert (0x00619470): the
+// compiler expands the library's in-class body otherwise.
+template<> class std::vector< CryptoPP::Integer, std::allocator< CryptoPP::Integer > >
+{
+public:
+	typedef CryptoPP::Integer* iterator;
+	typedef unsigned int size_type;
+
+	iterator end() { return ( _Last ); }
+	void insert( iterator _P, size_type _M, const CryptoPP::Integer& _X );
+
+protected:
+	std::allocator< CryptoPP::Integer > allocator;
+	iterator _First, _Last, _End;
+};
+
+// FUNCTION: STARFLEETOP 0x00618bd0
+fn_00616700_Provider::fn_00616700_Provider( const fn_00618850_elem* a1, int a2, const void* a3 )
+	: fn_00618850_owner( a1, a2, a3, 3 )
+{
+}
+
+// The compiler makes the destructor and the deleting one (0x00618c60, not claimed: the symbol table
+// has no vftable of this class to check it by).
+// FUNCTION: STARFLEETOP 0x00618c80 ??1fn_00616700_Provider@@UAE@XZ
+
 // HYPOTHESIS: a global at 0x00c3b638 built from the empty string.
 // The function that registers the destructor with _atexit follows, outside this claim.
 // FUNCTION: STARFLEETOP 0x00618d20
 fn_0060f640_str g_00c3b638 = "";
+
+// Adds a copy of each entry to the provider's own list.
+// MATCH-ONLY: the original assigns through 0x0060f790 and inserts through 0x00619470, which the
+// casts name.
+// FUNCTION: STARFLEETOP 0x00618d60
+void fn_00616700_Provider::fn_00618d60( std::vector< c_004329af_entry >* pEntries )
+{
+	for ( std::vector< c_004329af_entry >::iterator it = pEntries->begin(); it != pEntries->end(); ++it )
+	{
+		fn_00618d60_Entry entry;
+		*(CryptoPP::Integer*)&entry.f0 = *(const CryptoPP::Integer*)&*it;
+		std::vector< CryptoPP::Integer >* pList = (std::vector< CryptoPP::Integer >*)&m_70;
+		pList->insert( pList->end(), 1, *(const CryptoPP::Integer*)&entry );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00618f70
 fn_00618f70_owner::fn_00618f70_owner( const fn_00618850_elem* a1, int a2, const void* a3 )
