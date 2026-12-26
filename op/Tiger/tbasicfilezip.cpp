@@ -1,5 +1,6 @@
 //	tbasicfilezip.cpp: tBasicFileZip, the file interface over a file stored in the data zip.
 
+#define TBASICFILE_DESTRUCTOR_ELSEWHERE	// MATCH-ONLY: the deleting destructor (0x0050ba24) is the copy in unsorted/tBasicFile.cpp
 #include "Tiger/tbasicfilezip.h"
 #include "Tiger/tZipInfoMgr.h"
 

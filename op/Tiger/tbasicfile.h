@@ -14,6 +14,8 @@ public:
 	// base vtable store only (tSoundFileIO's, 0x0066f190).
 #ifdef TBASICFILE_OWN_UNIT	// MATCH-ONLY: unsorted/tBasicFile.cpp; other units' code must not change
 	virtual					~tBasicFile( void );						// defined below
+#elif defined( TBASICFILE_DESTRUCTOR_ELSEWHERE )	// MATCH-ONLY: for a unit that would only emit another copy of it
+	virtual					~tBasicFile( void );
 #else
 	virtual					~tBasicFile( void ) {}
 #endif
