@@ -3,10 +3,75 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string.h>
+
+char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size,
+                            unsigned long flags, unsigned long index);
+char *__fastcall fn_00730540(char *pool, unsigned long flags, unsigned long size);
+void __fastcall fn_00730340(char *block, int *);
+
+// HYPOTHESIS: the size class is stored in the byte before the user
+// pointer. A short tail is released into its own smaller free list.
+// FUNCTION: STARFLEETOP 0x007301b0
+char *__fastcall fn_007301b0(char *pool, unsigned long flags, unsigned long size)
+{
+	if ((unsigned short)size < 4)
+		size = 4;
+	unsigned int index = (unsigned short)size >> 3;
+	char **head = (char **)(pool + 0x1fc) + index;
+	char *block = *head;
+	if (block)
+	{
+		*head = *(char **)block;
+		char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+		++*(unsigned short *)(page + 8);
+		if (flags & 1)
+			memset(block, 0, index * 8 + 7);
+		return block;
+	}
+	unsigned short span = (unsigned short)(index * 8 + 8);
+	char *entry = *(char **)(pool + 0x10);
+	char *page;
+	if (entry)
+	{
+		page = *(char **)(entry + 4);
+		char *&end = *(char **)(page + 0x10);
+		char *&next = *(char **)(page + 0x14);
+		if ((unsigned short)(end - next) >= span)
+			goto take;
+		if (*(unsigned short *)entry && next != end)
+		{
+			if (end - next >= 12)
+			{
+				int tail = ((unsigned short)(end - next) - 8) >> 3;
+				int released = 0;
+				next[-1] = (char)tail;
+				++*(unsigned short *)(page + 8);
+				fn_00730340(next, &released);
+				next += tail * 8 + 8;
+			}
+			*(unsigned short *)entry = 0;
+		}
+	}
+	if (!(flags & 0x10) && fn_0072f7c0(pool, 4, 0xfff0, 0, 0))
+	{
+		page = *(char **)(*(char **)(pool + 0x10) + 4);
+	take:
+		block = *(char **)(page + 0x14);
+		block[-1] = (char)index;
+		*(char **)(page + 0x14) += span;
+		++*(unsigned short *)(page + 8);
+		if (flags & 1)
+			memset(block, 0, index * 8 + 7);
+		return block;
+	}
+	return fn_00730540(pool, flags & ~2UL, size);
+}
+
 // HYPOTHESIS: each 64K page has a descriptor at +0x10, and the
 // byte immediately preceding a block indexes a table of free lists.
 // FUNCTION: STARFLEETOP 0x00730340
-void __fastcall fn_00730340(char *block)
+void __fastcall fn_00730340(char *block, int *)
 {
 	char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
 	char **head = (char **)(*(char **)page + 0x1fc) + (unsigned char)block[-1];
@@ -15,12 +80,8 @@ void __fastcall fn_00730340(char *block)
 	--*(unsigned short *)(page + 8);
 }
 
-#include <string.h>
-
 extern unsigned long g_00c7fe98;
 unsigned long fn_00732710();
-char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size,
-                            unsigned long flags, unsigned long index);
 char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size);
 char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags);
 
