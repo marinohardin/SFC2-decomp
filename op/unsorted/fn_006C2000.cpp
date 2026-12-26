@@ -197,6 +197,14 @@ int fn_006c26b0(int chat, int *message)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006c2710
+extern "C" long fn_006c2710(const char *server, long port, const char *nick, const char *user,
+	const char *real, fn_005ca0ea_callbacks *callbacks, void (*nickError)(int, int, const char *, void *),
+	void (*connected)(), void *param, int blocking)
+{
+	return fn_006c23c0(server, port, nick, user, real, callbacks, nickError, 0, connected, param, blocking);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_006c25e0(int, int);
 
