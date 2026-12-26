@@ -278,6 +278,79 @@ extern int g_00c7fe7c;
 void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
 void fn_00733610(char *pool);
 int __fastcall fn_00733b80(void *address, int error);
+int fn_00733580(char *pool, char *block);
+int __fastcall fn_007332b0(char *pool);
+void __fastcall fn_007332e0(char *pool);
+typedef void (__fastcall *RegionFree)(char *, int *);
+extern RegionFree g_0088e290[];
+
+// HYPOTHESIS: the bottom three bits of the page tag select the free
+// routine. Its output flag suppresses a second deferred-free drain.
+// FUNCTION: STARFLEETOP 0x00730740
+int __stdcall fn_00730740(char *block)
+{
+	char *base = (char *)((unsigned long)block & 0xffff0000);
+	if ((*(unsigned short *)(base + 0x1a) & 0xfff8) != 0xcad0)
+	{
+		fn_00733b80(block, 14);
+		return 0;
+	}
+	char *pool = *(char **)(base + 0x10);
+	int handled = 0;
+	if ((pool[0x2a] & 2) && fn_00733580(pool, block))
+		return 1;
+	unsigned short lockFlags;
+	if (g_00c7fe7c && ((lockFlags = *(unsigned short *)(pool + 0x2a)) & 2))
+	{
+		if (lockFlags & 1)
+		{
+			if (!fn_007332b0(pool))
+				return 0;
+		}
+		else
+			EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		if (!(*(long *)(pool + 0xb8))++)
+		{
+			if (pool[0x2a] & 2)
+			{
+				int spins = 50;
+				while (!g_00c7fe7c)
+				{
+					void **busy = (void **)(pool + 0xc0);
+					if (*busy && poolTakeToken(busy))
+						break;
+					if (!spins--)
+					{
+						fn_00733550();
+						spins = 50;
+					}
+				}
+			}
+		}
+	}
+	g_0088e290[base[0x1a] & 7](block, &handled);
+	if (!handled && !*(long *)(pool + 0xc4))
+	{
+		if (*(char **)(pool + 0xc8))
+			fn_00733610(pool);
+		*(long *)(pool + 0xc0) = 1;
+	}
+	if (g_00c7fe7c && (pool[0x2a] & 2))
+	{
+		if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+		{
+			if (*(char **)(pool + 0xc8))
+				fn_00733610(pool);
+			*(long *)(pool + 0xc0) = 1;
+		}
+		if (pool[0x2a] & 1)
+			fn_007332e0(pool);
+		else
+			LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+	}
+	return 1;
+}
+
 char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsigned long flags);
 
 // HYPOTHESIS: the caller allows a movable allocation only when it
