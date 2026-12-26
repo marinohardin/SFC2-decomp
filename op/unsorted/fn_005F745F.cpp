@@ -13,6 +13,32 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only, and its out-of-line copy (0x004297fa) is
+// claimed in tClientCharacter.cpp. The original sets no unwind state before the guard's release, so
+// the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 // The object at 0x005f745f, its queues and their values are declared in this header; empty lines
 // keep the line numbers.
 #include "unsorted/fn_005f745f_object.h"
@@ -297,8 +323,6 @@ void fn_005f745f_object::FUN_005f7635( int value )
 // FUNCTION: STARFLEETOP 0x005f767d
 fn_005f7a4b_value fn_005f745f_object::FUN_005f767d()
 {
-	// As in 0x005f74a6, the original sets no unwind state before releasing the guard; this form
-	// does, which is the remaining difference.
 	tOptex::tGuard guard( &field_40 );
 
 	fn_005f7a4b_value value( field_2c.FUN_005f7a4b() );
