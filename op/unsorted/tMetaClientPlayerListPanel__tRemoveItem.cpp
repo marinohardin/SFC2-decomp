@@ -49,6 +49,40 @@ std::vector< tMetaClientPlayerListPanel::tAddRemoveItem >::erase( iterator first
 	return first;
 }
 
+// The library's vector insert of a count of copies for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00603ef0
+template<> void std::vector< tMetaClientPlayerListPanel::tAddRemoveItem >::insert( iterator _P, size_type _M, const tMetaClientPlayerListPanel::tAddRemoveItem& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006041a1
 tRemoveItem::~tRemoveItem()
 {
@@ -181,4 +215,5 @@ void _Construct( tMetaClientPlayerListPanel::tAddRemoveItem *_P,
 void fn_emit_00603e41( std::vector<tMetaClientPlayerListPanel::tAddRemoveItem> *items )
 {
 	items->erase( items->begin(), items->end() );
+	items->insert( items->end(), 1, *items->begin() );
 }
