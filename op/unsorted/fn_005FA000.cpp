@@ -2,6 +2,7 @@
 // Functions: 0x005fa004 to 0x005fafd2, 31 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <sstream>
 #include <string>
 #include <vector>
 #include "Common/Thread/Optex.h"
@@ -78,6 +79,10 @@ template<> std::string::size_type std::string::find_first_of( const char* _S, si
 namespace std {
 string operator+( const char* _L, const string& _R );
 }
+
+// The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> std::string std::stringstream::str() const;
 
 // FUNCTION: STARFLEETOP 0x005fa004
 void tMetaClientChatCtlrC::fn_005fa004( const std::string& message, int channel )
@@ -336,6 +341,54 @@ void tMetaClientChatCtlrC::fn_005fa719( int32u context )
 	guard.Leave();
 }
 
+// HYPOTHESIS: the class is tMetaClientChatCtlrC, by the members it calls; the claimed caller
+// 0x005fae90 has this name in its symbol.
+class fn_005fa766_owner
+{
+public:
+	void fn_005fa766(int a1, int a2, int a3, int a4);
+};
+
+// Prints a private message, and answers it when the client is AFK.
+// HYPOTHESIS: a2 is the sender's name and a3 the message, both C strings.
+// MATCH-ONLY: here and in the function below, the casts name the members by the classes they are
+// claimed on.
+// FUNCTION: STARFLEETOP 0x005fa766
+void fn_005fa766_owner::fn_005fa766(int a1, int a2, int a3, int a4)
+{
+	std::stringstream stream;
+	std::string player = ( (fn_005fa6cb_owner*)this )->fn_005f90ae( std::string( (const char*)a2 ) );
+	fn_00404e8a( stream, player ) << " tells you: " << (const char*)a3;
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( stream.str(), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3ea ) );
+
+	if( ( (fn_005fa6c4_owner*)this )->fn_005fa6c4() )
+	{
+		( (tMetaClientChatCtlrC*)this )->fn_005fa530( std::string( (const char*)a2 ) );
+	}
+}
+
+// HYPOTHESIS: the class is tMetaClientChatCtlrC, by the members it calls; the claimed caller
+// 0x005faea9 has this name in its symbol.
+class fn_005fa8b1_owner
+{
+public:
+	void fn_005fa8b1(int a1, int a2);
+};
+
+// Tells the player whether the connection to the chat server was made, which a2 says.
+// FUNCTION: STARFLEETOP 0x005fa8b1
+void fn_005fa8b1_owner::fn_005fa8b1(int a1, int a2)
+{
+	if( a2 )
+	{
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "Welcome to the universe of Star Fleet Command!" ), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f3 ) );
+	}
+	else
+	{
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "Could not connect to chat system, please try again later" ), 0xc8 );
+	}
+}
+
 // HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
 // FUNCTION: STARFLEETOP 0x005fad0d
 void __stdcall fn_005fad0d(int, int, int)
@@ -348,25 +401,11 @@ void __stdcall fn_005fad10(int, int, int, int, int, int)
 {
 }
 
-// HYPOTHESIS: the class of the callee and all argument types are unknown.
-class fn_005fa766_owner
-{
-public:
-	void fn_005fa766(int a1, int a2, int a3, int a4);
-};
-
 // FUNCTION: STARFLEETOP 0x005fae90
 void fn_005fae90(int a1, int a2, int a3, int a4, fn_005fa766_owner * a5)
 {
 	a5->fn_005fa766(a1, a2, a3, a4);
 }
-
-// HYPOTHESIS: the class of the callee and all argument types are unknown.
-class fn_005fa8b1_owner
-{
-public:
-	void fn_005fa8b1(int a1, int a2);
-};
 
 // FUNCTION: STARFLEETOP 0x005faea9
 void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
