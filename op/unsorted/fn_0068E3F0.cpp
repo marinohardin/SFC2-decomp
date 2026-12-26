@@ -11,6 +11,11 @@
 #include "unsorted/tTextLine.h"
 #include "unsorted/tDrawHTML.h"
 
+bool fn_0068ba20( unsigned long fontID );	// unsorted/fn_0068B000.cpp
+
+// MATCH-ONLY: 0x0068f050, declared so that this unit does not emit a copy of it.
+template<> void std::vector<fn_0068ef40_Element>::insert( iterator _P, size_type _M, const fn_0068ef40_Element &_X );
+
 // HYPOTHESIS: a vector of 0x54-byte elements whose destructor is 0x0068e4e0; not identified. It is
 // laid out as fn_0068ef40_Element (unsorted/tDrawHTML.h).
 class fn_0068e4e0
@@ -31,6 +36,23 @@ public:
 	fn_0068e4e0* m8;
 	fn_0068e4e0* mc;
 };
+
+// HYPOTHESIS: opens a link: the page keeps its target and browser, and the segments that follow take
+// its number, counted from 1.
+// FUNCTION: STARFLEETOP 0x0068e3f0
+void fn_0068d830_Item::fn_0068e3f0( tString &href, tString &browser, int c )
+{
+	// HYPOTHESIS: the parsed page is the tDrawHTML (unsorted/tDrawHTML.h).
+	tDrawHTML *page = (tDrawHTML *)this;
+	fn_0068ef40_Element blank;
+	page->field_1c.push_back( blank );
+	fn_0068ef40_Element &link = page->field_1c.back();
+	link.field_00 = href;
+	link.field_28 = browser;
+	link.field_50 = c;
+	f_2c = page->field_1c.size();
+	f_04.back()->vfunction9( (int)&page->field_8c, f_2c, f_30 );
+}
 
 // FUNCTION: STARFLEETOP 0x0068e4e0
 fn_0068e4e0::~fn_0068e4e0()
@@ -68,6 +90,35 @@ void fn_0068d830_Item::fn_0068e560( tString &src, int align, tDir dir )
 		}
 		( (std::vector<tCoopThread*> *)&line->field_10 )->push_back( (tCoopThread *)segment );
 		line->fn_0068bd70();
+	}
+}
+
+// HYPOTHESIS: whether two settings of the font and the colours differ.
+inline bool fn_0068e7b0_Differ( const fn_0068bb30_State &a, const fn_0068bb30_State &b )
+{
+	return a.field_00 != b.field_00 || a.field_04 != b.field_04 || a.field_08 != b.field_08;
+}
+
+// HYPOTHESIS: changes the page's font and colours. A font that lacks the measuring character is
+// compared as the default one, but the settings are stored as given.
+// FUNCTION: STARFLEETOP 0x0068e7b0
+void fn_0068d830_Item::fn_0068e7b0( int *a )
+{
+	fn_0068bb30_State &current = ((tDrawHTML *)this)->field_8c;
+	fn_0068bb30_State state = *(fn_0068bb30_State *)a;
+	if ( fn_0068e7b0_Differ( current, state ) )
+	{
+		if ( !fn_0068ba20( state.field_00 ) )
+		{
+			state.field_00 = ( state.field_00 & ~0xff ) | 0xa;
+			state.field_00 = ( state.field_00 & ~0xff00 ) | 0x100;
+			state.field_00 = ( state.field_00 & ~0xff0000 ) | 0x10000;
+		}
+		if ( fn_0068e7b0_Differ( current, state ) )
+		{
+			current = *(fn_0068bb30_State *)a;
+			f_04.back()->vfunction9( (int)a, f_2c, f_30 );
+		}
 	}
 }
 

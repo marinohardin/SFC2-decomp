@@ -9,13 +9,13 @@
 #include "unsorted/tTextLine.h"	// fn_0068bb30_Flags, fn_0068bb30_State
 #include "unsorted/tHtmlParser.h"	// fn_00690a60_Value
 
-// HYPOTHESIS: an element of the vector at +0x1c, 0x54 bytes: two strings and four bytes that the
-// destructor does not touch.
+// HYPOTHESIS: an element of the vector at +0x1c, 0x54 bytes: two strings and a byte (0x0068e3f0
+// stores one) that the destructor does not touch.
 struct fn_0068ef40_Element
 {
 	tString	field_00;
 	tString	field_28;
-	int	field_50;
+	char	field_50;
 };
 
 struct fn_0068ef40_Allocator : public std::allocator<tString>
