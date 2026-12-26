@@ -64,6 +64,14 @@ inline void tNotifiee::fn_004a0384()
 	field_0x4 = 0;
 }
 
+void fn_006739b0( tNotifiee *aNotifiee, const char *aName );
+
+// FUNCTION: STARFLEETOP 0x00684920
+void tVisNotifiee::fn_00684920( const tString &name )
+{
+	fn_006739b0( this, ((tString &)name).mCharStr() );
+}
+
 // FUNCTION: STARFLEETOP 0x00684940
 tVisNotifiee::~tVisNotifiee()
 {
@@ -75,6 +83,30 @@ tVisNotifiee::~tVisNotifiee()
 #include "unsorted/tAsset.h"
 #include "Tiger/tStream.h"
 #include "unsorted/tSpriteCntl.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+
+// FUNCTION: STARFLEETOP 0x006849d0
+void tVisObject::fn_006849d0( int a )
+{
+	if ( a == field_60 )
+		return;
+	if ( field_60 )
+	{
+		g_00c69100.fn_006773e0( field_60 );
+		field_60 = 0;
+		field_4C = 0;
+	}
+	field_4C = 0;
+	if ( a )
+	{
+		c_tScrollBar_FieldA8 *image = g_00c69100.fn_006770a0( a );
+		if ( image )
+		{
+			field_60 = a;
+			fn_0067cf70( (c_tObjBase_Field4C *)image, ( (unsigned int)field_40 >> 1 ) & 1 );
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00684a30
 tStream& tControlAsset::vfunction5( tStream& s )
@@ -107,4 +139,49 @@ tSpriteCntl::tSpriteCntl()
 {
 	field_04_0 = 0;
 	field_04_1 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00684c00
+c_00684c00::c_00684c00()
+{
+	for ( int i = 0; i < 4; i++ )
+		for ( int j = 0; j < 3; j++ )
+			field_00[ i ][ j ].field_00_29 = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x00684c30
+tStream& c_00684c00::fn_00684c30( tStream& s )
+{
+	for ( int i = 0; i < 4; i++ )
+		for ( int j = 0; j < 3; j++ )
+		{
+			unsigned short* p = (unsigned short*)&field_00[ i ][ j ];
+			s.fn_slot2( p, 4 );
+			if ( s.fSwap )
+			{
+				unsigned short hi = p[1];
+				unsigned short lo = p[0];
+				p[0] = (unsigned short)( ( hi >> 8 ) | ( hi << 8 ) );
+				p[1] = (unsigned short)( ( lo >> 8 ) | ( lo << 8 ) );
+			}
+		}
+	return s;
+}
+
+// FUNCTION: STARFLEETOP 0x00684c90
+tStream& c_00684c00::fn_00684c90( tStream& s )
+{
+	for ( int i = 0; i < 4; i++ )
+		for ( int j = 0; j < 3; j++ )
+			s << *(unsigned long*)&field_00[ i ][ j ];
+	return s;
+}
+
+// FUNCTION: STARFLEETOP 0x00684cf0
+void c_00684c00::fn_00684cf0( const c_00684c00& x )
+{
+	for ( int i = 0; i < 4; i++ )
+		for ( int j = 0; j < 3; j++ )
+			if ( field_00[ i ][ j ].fn_IsSet() )
+				field_00[ i ][ j ] = x.field_00[ i ][ j ];
 }
