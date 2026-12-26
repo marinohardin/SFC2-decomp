@@ -3,7 +3,152 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string.h>
+#include <map>
+#include <vector>
+
 #include "unsorted/fn_00619af0_owner.h"
+#include "unsorted/fn_00614460_Error.h"
+#include "unsorted/Integer.h"
+#include "Common/DataStore/Streamable.h"
+#include "Common/Database/Database.h"
+
+#define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x006111e0
+#include "unsorted/fn_00612a20_class.h"
+#include "unsorted/fn_0060f950_Object.h"
+
+void fn_006123b0( const char* pText );
+char **fn_006d4050(char **node);
+
+// MATCH-ONLY: the folded copy (0x00687860), under the name the symbol table has for it.
+namespace std
+{
+nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
+	nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X );
+}
+
+// MATCH-ONLY: the library's clear of a vector of pointers, with the copy and the empty _Destroy
+// (0x006dfe40) by the names the symbol table has for the folded functions.
+class fn_006111e0_vector : public std::vector<unsigned short>
+{
+public:
+	typedef nDatabase::tDatabase::tLockInfo	**copy_iterator;
+
+	iterator	eraseRange( iterator first, iterator last )
+	{
+		iterator s = (iterator)std::copy( (copy_iterator)last, (copy_iterator)end(), (copy_iterator)first );
+		_Destroy( s, end() );
+		_Last = s;
+		return first;
+	}
+	void	clearAll() { eraseRange( begin(), end() ); }
+};
+
+// HYPOTHESIS: the map at +0x80 holds a record for each player, by its id.
+typedef std::map<long, fn_006141b0_class*>::_Imp fn_006111e0_imp;
+class fn_006111e0_tree : public fn_006111e0_imp
+{
+public:
+	// MATCH-ONLY: the library's _Inc (<xtree>), which 0x006111e0 expands, with the shared _Min by
+	// its claimed name; VC6 leaves a call to a specialization of _Inc itself.
+	class walker : public fn_006111e0_imp::iterator
+	{
+	public:
+		walker( const fn_006111e0_imp::iterator& other ) : fn_006111e0_imp::iterator( other ) {}
+		__forceinline void	next()
+		{
+			if ( !_Isnil( _Right( _Ptr ) ) )
+				_Ptr = (_Nodeptr)fn_006d4050( (char **)_Right( _Ptr ) );
+			else
+			{
+				_Nodeptr _P;
+				while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+					_Ptr = _P;
+				if ( _Right( _Ptr ) != _P )
+					_Ptr = _P;
+			}
+		}
+	};
+	friend class walker;
+};
+
+// MATCH-ONLY: the insert the original calls for the map at +0x11c, under the name the symbol table
+// has for it.
+typedef std::map<const type_info *, nDataStore::tStreamable::tObjectIDInfo>::_Imp fn_0061b7f0_tree;
+template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V );
+
+// MATCH-ONLY: map's operator[], written on that insert.
+class fn_006111e0_map : public std::map<long, long>::_Imp
+{
+public:
+	fn_0061b7f0_tree::_Pairib	insertValue( const value_type& value )
+	{
+		return ( (fn_0061b7f0_tree *)this )->insert( *(const fn_0061b7f0_tree::value_type *)&value );
+	}
+	long&	operator[]( const long& key )
+	{
+		return ( **(iterator *)&insertValue( value_type( key, long() ) ).first ).second;
+	}
+};
+inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
+	int a, int b, int c, bool d, GUID guid, long e, long f, const char* data )
+	: m24( fn_kInlineTwin )
+{
+	if ( data )
+		memcpy( m08, data, sizeof( m08 ) );
+	m38 = id;
+	// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+	*(CryptoPP::Integer*)&m10 = *(const CryptoPP::Integer*)&name;
+	*(CryptoPP::Integer*)&m40 = *(const CryptoPP::Integer*)&other;
+	m4c = a;
+	m50 = b;
+	m1c = c;
+	m20 = d;
+	m24.m_0 = guid;
+	m54 = e;
+	m58 = f;
+}
+
+// HYPOTHESIS: the type of the second handler; its text comes from slot 1, as exception's what().
+// HYPOTHESIS: the same instructions, but where the constructor's arguments are gathered this build
+// stores the map key before it takes the pair's address and the original after, which shifts the
+// registers and the order of the loads up to the constructor's body, and so every later address.
+// FUNCTION: STARFLEETOP 0x006111e0
+long fn_0060f950_Object::fn_006111e0( std::vector< c_0043127f_src* >* list, GUID* guid, int c )
+{
+	long hr = 0;
+	try
+	{
+		if ( guid == 0 )
+			hr = fn_00615140( g_007bb028, 0, 0 );
+		else
+			hr = fn_00615140( *guid, 0x80, 0 );
+		( (fn_006111e0_vector *)list )->clearAll();
+		if ( hr >= 0 )
+		{
+			fn_006111e0_tree* players = (fn_006111e0_tree *)&field_80;
+			for ( fn_006111e0_tree::walker it = players->begin(); it != players->end(); it.next() )
+			{
+				fn_006141b0_class* record = ( *it ).second;
+				fn_00612a20_class* player = new fn_00612a20_class( (unsigned long)record->m00, record->m04, record->m28,
+					record->m34, record->m38, record->m20, record->m24, field_08,
+					( *(fn_006111e0_map *)&field_11c )[ (const long &)record->m00 ], record->m1c, record->m3c );
+				fn_00617fb0( list, (c_0043127f_src *)player );
+			}
+		}
+		else
+			throw fn_00614460_Error( hr, "EnumPlayers failed", fn_00619a20_Context() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( exception& e )
+	{
+		fn_006123b0( e.what() );
+	}
+	return fn_00617960( hr );
+}
 
 // HYPOTHESIS: an error class with vtable 0x007b6600 and no name in the exe. Its bases are a class
 // with vtable 0x007b660c, whose 0x10 bytes after exception fn_00619af0_owner's copy constructor
@@ -66,4 +211,29 @@ public:
 fn_00611580_owner::fn_00611580_owner( const fn_00611580_owner& other )
 	: fn_00619af0_owner( other )
 {
+}
+
+// HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used, as in
+// 0x006104d0.
+inline bool fn_00611670_equal( const fn_0060f640_str& a, const char* b )
+{
+	fn_0060f640_str other( b );
+	return a.fn_0060f6f0( other );
+}
+
+// FUNCTION: STARFLEETOP 0x00611670
+int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
+{
+	std::vector< c_0043127f_src* > list;
+	if ( guid == 0 )
+		fn_vtbl_38( &list, (int)&field_08, 1 );
+	else
+		fn_vtbl_38( &list, (int)guid, 1 );
+	for ( std::vector< c_0043127f_src* >::iterator it = list.begin(); it != list.end(); ++it )
+	{
+		fn_00612a20_class* player = (fn_00612a20_class *)*it;
+		if ( fn_00611670_equal( *name, player->m10.fn_0060f6d0() ) )
+			return player->m1c;
+	}
+	return 0;
 }

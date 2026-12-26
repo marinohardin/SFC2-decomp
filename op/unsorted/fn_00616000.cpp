@@ -95,16 +95,16 @@ public:
 	virtual long __stdcall SendEx( int from, int to, int flags, void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID );
 };
 
-// HYPOTHESIS: thrown with the failing result; its constructor is 0x00614460.
-class fn_00614460_Error
-{
-public:
-	fn_00614460_Error( long hr, const char* pName, const fn_00619a20_Context& context );
-	fn_00614460_Error( const fn_00614460_Error& other );
-	virtual ~fn_00614460_Error();
-	virtual const char* v1();
-	char fData[0x1c];
-};
+#include "unsorted/fn_00614460_Error.h"
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_00614330_Owner.h"
 

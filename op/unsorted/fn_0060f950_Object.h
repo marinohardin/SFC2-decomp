@@ -143,7 +143,15 @@ public:
 	long fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_str* password, int d, void* e, int f );
 	// HYPOTHESIS: slot 11 of the vtable, which changes the session's flags and player limit.
 	long fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e );
-	// HYPOTHESIS: the callees of the two above; the types are from their pushes only.
+	// HYPOTHESIS: slot 14 of the vtable (fn_vtbl_38), which lists the players of the session with the
+	// given id, or of this one when there is none. It does not read the last argument.
+	long fn_006111e0( std::vector< c_0043127f_src* >* list, GUID* guid, int c );
+	// HYPOTHESIS: finds a player by name in the session with the given id; 0 when there is none.
+	int fn_00611670( GUID* guid, fn_0060f640_str* name );
+	// HYPOTHESIS: the callees of 0x006111e0; the types are from its pushes only.
+	long fn_00615140( GUID guid, unsigned long flags, int c );
+	void fn_00617fb0( std::vector< c_0043127f_src* >* list, c_0043127f_src* player );
+	// HYPOTHESIS: the callees of slots 5 and 11; the types are from their pushes only.
 	long fn_00614f10( fn_0060f640_str* name, fn_0060f640_str* password, char* c, int d, void* e, int f );
 	int fn_00615520( fn_0060f640_str* a, fn_0060f640_str* b, int c, int d );
 	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );

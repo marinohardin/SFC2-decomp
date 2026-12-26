@@ -194,18 +194,18 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 	fn_00617960( hr );
 }
 
-// HYPOTHESIS: a class with a virtual destructor and two of the short strings; its name and other
-// members are not recovered.
-class fn_00612a20_class
-{
-public:
-	virtual ~fn_00612a20_class();
+#include "unsorted/fn_00612a20_class.h"
 
-	char			m04[0x10 - 0x04];
-	fn_0060f640_str	m10;
-	char			m1c[0x40 - 0x1c];
-	fn_0060f640_str	m40;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00612a20
 fn_00612a20_class::~fn_00612a20_class()

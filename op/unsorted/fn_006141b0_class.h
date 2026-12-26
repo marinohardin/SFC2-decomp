@@ -18,11 +18,13 @@ public:
 	int				m00;
 	fn_0060f640_str	m04;
 	fn_0060f640_str	m10;
-	char			m1c[0x20 - 0x1c];
+	int				m1c;
 	int				m20;
 	bool			m24;
 	fn_0060f640_str	m28;
-	char			m34[0x44 - 0x34];
+	int				m34;
+	int				m38;
+	char			m3c[6];	// HYPOTHESIS: 0x006111e0 copies six bytes
 };
 
 #endif // fn_006141b0_class_h
