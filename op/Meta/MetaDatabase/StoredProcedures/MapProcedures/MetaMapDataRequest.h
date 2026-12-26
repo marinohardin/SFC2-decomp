@@ -107,4 +107,14 @@ namespace nStoredProcedureArguments
 // 0x1c from a local in the map initialize procedure.
 typedef char nStoredProcedureArguments_tMetaMapDataRequest_size_is_0x1c[ sizeof( nStoredProcedureArguments::tMetaMapDataRequest ) == 0x1c ? 1 : -1 ];
 
+// MATCH-ONLY: the original keeps one body (0x005bd3db) for this vector's destructor and the chat
+// channels', whose elements have the same size and a virtual destructor too; it is claimed under
+// the channels' name (unsorted/fn_005BD000.cpp), so the call goes through that name.
+#include "unsorted/tChatChannel.h"
+typedef std::vector< tChatChannel > fn_005bd3db_vector;
+template<> inline std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::~vector()
+{
+	( (fn_005bd3db_vector*)this )->~fn_005bd3db_vector();
+}
+
 #endif

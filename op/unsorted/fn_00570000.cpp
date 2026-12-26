@@ -233,20 +233,24 @@ void fn_0057013d_owner::fn_005704ae(const nDatabase::tQuery<tPreparedMissions> &
 #include "unsorted/tServCharacter.h"
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
 
+// MATCH-ONLY: the index's find is the game's copy (0x0055b3e1), claimed on the tree of
+// unsorted/fn_005f3dfb_tree.h; declared only, so that it stays a call.
+template<> std::map< nDatabase::tID, nDatabase::tDatabaseObject* >::iterator std::map< nDatabase::tID, nDatabase::tDatabaseObject* >::find( const nDatabase::tID& _Kv );
+
 // HYPOTHESIS: finds the stored character with the first one's ID, hands it to the database's
 // slot 9 and copies it out. Slot 9 with its argument is reached through the stand-in above.
 // HYPOTHESIS: not exact: the original loads object and compares it with the index's end in place
-// (mov eax, [ebp-0x10]; cmp eax, [esi+0x30]); this loads the end and compares it with object. An
-// end() that returns the slot by reference gives that order but swaps edi and ebx.
+// (mov eax, [ebp-0x10]; cmp eax, [esi+0x30]); this loads the end and compares it with object.
+// const_iterator gives the same.
 // FUNCTION: STARFLEETOP 0x00570578
 void fn_0056c414_Database::fn_00570578( tServCharacter* character, tServCharacter* characterStore )
 {
 	tOptex::tGuard guard(&fAccess);
-	fn_005f3dfb_iterator object = ((fn_005f3dfb_tree&)fMasterIndex).fn_0055b3e1(character->GetID());
+	std::map< nDatabase::tID, nDatabase::tDatabaseObject* >::iterator object = fMasterIndex.find(character->GetID());
 #line 268 "../Common/Database/Database.h"
-	validate(object != ((fn_005f3dfb_tree&)fMasterIndex).end());
+	validate(object != fMasterIndex.end());
 #line 248 "fn_00570000.cpp"
-	nDatabase::tDatabaseObject *pObject = *(nDatabase::tDatabaseObject **)object.node->m14;
+	nDatabase::tDatabaseObject *pObject = (*object).second;
 	guard.Leave();
 	((fn_0057013d_owner *)this)->vfunction9(pObject);
 	*characterStore = *(const tServCharacter *)pObject;

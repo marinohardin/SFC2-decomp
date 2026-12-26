@@ -571,3 +571,110 @@ void fn_005ee1f6_owner::fn_005eef89()
 		object->vfunction24( tString( f_15c ) );
 	}
 }
+
+// 0x005edfc5 is here, not with its neighbours in fn_005ED8E5.cpp: it needs Leave known not to throw,
+// as this unit has it, and 0x005edda5 there needs the opposite.
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp). 0x005edfc5 sets no unwind state before the call, so the compiler
+// knew it cannot throw; here that takes the throw().
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+#include "unsorted/fn_0052db22_owner.h"
+#include "unsorted/fn_005edda5_object.h"
+#include "unsorted/fn_0053cf1f_owner.h"
+#include "unsorted/fn_005f0775_owner.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tMissionCompleteResults.h"
+#include "unsorted/tMissionRelayC.h"
+#include "unsorted/tObject_0096ed60.h"
+#include "unsorted/tTeamMissionCompleteResults.h"
+
+// MATCH-ONLY: the range erase is written out in unsorted/fn_0053CD72.cpp (0x0053cf30).
+template<> std::vector< tObject_0053d20b >::iterator std::vector< tObject_0053d20b >::erase( iterator first, iterator last );
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_005C68CE.cpp does.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// HYPOTHESIS: takes no argument; its result is not used here.
+void fn_0052c643();
+
+// HYPOTHESIS: puts a result for every team of the mission into the relay's results, with what the
+// global object at 0x0096ed60 recorded for the team (its first member, a vector), and has the relay
+// send them; the flag says that a record has its last byte set and the one before it clear.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005edfc5
+void tMatchedMission::fn_005edfc5()
+{
+	fn_005edda5_object* self = reinterpret_cast<fn_005edda5_object*>( this );
+	tOptex::tGuard guard( &self->field_19c );
+	{
+		tSingleAccessWrapper< std::vector< int > >::iPtr results = ( (fn_005f0775_owner*)self->field_00 )->fn_005f0775();
+		bool flag = false;
+		( (tMissionCompleteResults&)*(tAccessPointer< int, int >&)results ).m_20.clear();
+
+		tTeamMissionCompleteResults result;
+		for( std::vector< tPlayingTeamInfo >::iterator team = self->field_18.field_9c.begin(); team != self->field_18.field_9c.end(); ++team )
+		{
+			result.field_0x20 = team->field_0x3c;
+			result.field_0xc = team->field_0x28;
+			result.field_0x10 = team->field_0x2c;
+
+			bool found = false;
+			fn_0052db22_owner& records = (fn_0052db22_owner&)gObject_0096ed60;
+			fn_0052db22_elem* record;
+			for( record = records.m_4; record != records.m_8; ++record )
+			{
+				if( record->m_00 == result.field_0xc )
+				{
+					found = true;
+					break;
+				}
+			}
+			fn_0052c643();
+			if( found )
+			{
+				result.field_0x30 = record->m_04;
+				result.field_0x34 = record->m_08;
+				result.field_0x38 = record->m_0c;
+				result.field_0x4c = record->m_10;
+				result.field_0x3c = record->m_14;
+				result.field_0x50 = record->m_24;
+				result.field_0x54 = record->m_28;
+				if( record->m_2d && !record->m_2c )
+					flag = true;
+			}
+			( (fn_0053cf1f_owner&)( (tMissionCompleteResults&)*(tAccessPointer< int, int >&)results ).m_20 ).fn_0053cf1f( (int)&result );
+		}
+		( (tAccessPointer_0060422e&)results ).Done();
+		self->field_04 = false;
+		( (tMissionRelayC*)self->field_00 )->fn_005f04b2( flag );
+	}
+}
