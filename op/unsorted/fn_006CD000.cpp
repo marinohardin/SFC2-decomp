@@ -29,6 +29,40 @@ char fn_006cd070(unsigned char value)
 	return 0;
 }
 
+void fn_006cd210(char* first, char* second);
+
+// HYPOTHESIS: encrypts the data in place with a stream cipher keyed by the first argument.
+// FUNCTION: STARFLEETOP 0x006cd0a0
+void fn_006cd0a0(unsigned char *key, int keyLength, unsigned char *data, int length)
+{
+	unsigned char state[256];
+	unsigned char x;
+	unsigned char y;
+	unsigned char index;
+	short i;
+
+	for (i = 0; i < 256; i++)
+		state[i] = (unsigned char)i;
+	x = 0;
+	y = 0;
+	for (i = 0; i < 256; i++)
+	{
+		y = (key[x] + state[i] + y) % 256;
+		x = (x + 1) % keyLength;
+		fn_006cd210((char *)&state[i], (char *)&state[y]);
+	}
+	x = 0;
+	y = 0;
+	for (i = 0; i < length; i++)
+	{
+		x = (x + data[i] + 1) % 256;
+		y = (state[x] + y) % 256;
+		fn_006cd210((char *)&state[x], (char *)&state[y]);
+		index = (state[x] + state[y]) % 256;
+		data[i] ^= state[index];
+	}
+}
+
 // HYPOTHESIS: the parameter types; only the byte accesses are known.
 // FUNCTION: STARFLEETOP 0x006cd210
 void fn_006cd210(char* first, char* second)

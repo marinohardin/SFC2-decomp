@@ -627,3 +627,70 @@ int fn_006cbc60(fn_006cc070_owner *owner)
 	memmove(g_00c7e208, data, g_00c7ea5c);
 	return 0;
 }
+
+// HYPOTHESIS: the number of field names in the list's heading, and the names themselves (20 at most).
+extern int g_00c7ea08;
+extern char *g_00c7ea0c[20];
+
+int fn_006cc0b0(const char *text, int length, int count);
+void *fn_006cc070(fn_006cc070_owner *owner, char **param_1, int param_2, char *param_3, unsigned long param_4);
+void fn_006bf6a0(fn_006bf5f0_table *table, void *element);
+
+// HYPOTHESIS: reads one item of a list sent as text: the number of fields (state 0), a field's name
+// (1) or a server's values (2). Returns the bytes used, 0 when the item is incomplete, -1 on an error.
+// FUNCTION: STARFLEETOP 0x006cbea0
+int fn_006cbea0(fn_006cc070_owner *owner, char *data, int length)
+{
+	int used;
+	int i;
+	void *server;
+	char *name;
+	char text[64];
+
+	switch (owner->field_9c)
+	{
+	case 2:
+		used = fn_006cc0b0(data, length, g_00c7ea08 + 1);
+		if (used == -1)
+			return 0;
+		server = fn_006cc070(owner, g_00c7ea0c, g_00c7ea08, data, owner->field_90);
+		data[used - 1] = '\\';
+		owner->field_78(owner, 2, owner->field_7c, (fn_006cc0f0_server *)server, 0);
+		return used - 1;
+	case 1:
+		used = fn_006cc0b0(data, length, 2);
+		if (used == -1)
+			return 0;
+		strncpy(text, data + 1, used - 2);
+		text[used - 2] = 0;
+		name = _strdup(text);
+		fn_006bf6a0(owner->field_94, &name);
+		for (i = 0; i < g_00c7ea08; i++)
+		{
+			if (g_00c7ea0c[i] == 0)
+			{
+				g_00c7ea0c[i] = name;
+				if (i == g_00c7ea08 - 1)
+					owner->field_9c = 2;
+				return used - 1;
+			}
+		}
+		return -1;
+	case 0:
+		used = fn_006cc0b0(data, length, 3);
+		if (used == -1)
+			return 0;
+		if (used < 12)
+			return -1;
+		strncpy(text, data + 12, used - 12);
+		text[used - 13] = 0;
+		g_00c7ea08 = atoi(text);
+		if (g_00c7ea08 > 20)
+			break;
+		owner->field_9c = 1;
+		for (i = 0; i < g_00c7ea08; i++)
+			g_00c7ea0c[i] = 0;
+		return used - 1;
+	}
+	return -1;
+}
