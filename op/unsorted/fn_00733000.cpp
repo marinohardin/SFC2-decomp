@@ -131,3 +131,22 @@ char *__fastcall fn_00733d10(unsigned int index)
 		return g_007bbb84;
 	return g_0088e474[index];
 }
+
+extern int g_00c7fe54;
+extern CRITICAL_SECTION g_00c81980;
+extern char g_0088e800[];
+unsigned long *__fastcall fn_00735b90(char *stack, int create);
+void __fastcall fn_00735bf0(char *stack, unsigned long *result);
+
+// HYPOTHESIS: the test is on the address of the shared state itself.
+// FUNCTION: STARFLEETOP 0x00733dd0
+void fn_00733dd0()
+{
+	if (g_0088e800 && fn_00733340(&g_00c81980, &g_00c7fe54))
+	{
+		unsigned long *entry = fn_00735b90(g_0088e800, 0);
+		if (entry && --entry[1] == 0)
+			fn_00735bf0(g_0088e800, entry);
+		LeaveCriticalSection(&g_00c81980);
+	}
+}
