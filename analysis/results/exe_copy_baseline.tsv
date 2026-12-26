@@ -326,3 +326,77 @@ unsorted/fn_006A0000.cpp	??_GtTexBmp@@UAEPAXI@Z
 unsorted/fn_0072DB80.cpp	??1tBuffer@nDataStore@@UAE@XZ
 # nSwitch__tObjectDirectory.cpp: comes with the vftable; no declared form of the destructor removes it.
 unsorted/nSwitch__tObjectDirectory.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+# Accepted 2026-12-26 (Wave 24, the last lanes): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# The constructors below expand tInterlockedScalar<bool>'s, which names the vftable, and the vftable brings the deleting destructor (32 bytes at /O2, the claim 28). Destructor declared only, as a specialization: all functions stay exact, still emitted in each of the four units.
+unsorted/fn_007197C0.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+unsorted/fn_0071C000.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+unsorted/fn_0071E990.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+unsorted/nSwitch__tSwitch.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
+# SwitchDirectory: 0x0071fd50 (exact) expands the base copy constructor and the throw that emits it names it in its tables. Declared only (EXCEPTION_OUT_OF_LINE_BASE_COPY): 0x0071fd50 falls to 55.47. Emitted without a throw (inline_depth( 0 ), an array copy, 10 to 80 copies): 55.47 or not emitted at all.
+Switch/SwitchDirectory.cpp	??0tBaseException@nException@@QAE@ABV01@@Z
+# nSwitch__tInterSwitchConnection: 0x0071db50 expands ~tBuffer for two members. Declared only: 99.9 falls to 11.97.
+unsorted/nSwitch__tInterSwitchConnection.cpp	??1tBuffer@nDataStore@@UAE@XZ
+# nSwitch__tInterSwitchConnection: 0x0071ddd0 (exact) calls Write once and expands it once. Declared only, the expanded use written out as a member, a __forceinline member or in place: 100 falls to 25.53, 25.53 and 25.54 (tBuffer::Get is no longer expanded). The copy is now 32 bytes (was 544), the claim 26.
+unsorted/nSwitch__tInterSwitchConnection.cpp	?Write@tBuffer@nDataStore@@QAEXPBEK@Z
+# ostream sentry and opfx, num_put (Thread.cpp): declared only as specializations in the .cpp: every score kept, copies still emitted (VC6 takes the body from its own header).
+Common/Database/Database.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Database/Database.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+Common/Database/StreamDatabaseStorage.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Thread/Thread.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+Common/Thread/Thread.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+Common/Thread/Thread.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z
+Common/Thread/Thread.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+Common/Thread/Thread.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+unsorted/nDatabase__tDatabaseObject.cpp	??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ
+unsorted/nDatabase__tDatabaseObject.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+# StreamDatabaseStorage.cpp, stream constructors, destructors, open, fpos: declared only as specializations: scores kept, copies still emitted. The ??_D was not tried on its own: it is compiler-made.
+Common/Database/StreamDatabaseStorage.cpp	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+Common/Database/StreamDatabaseStorage.cpp	??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N1@Z
+Common/Database/StreamDatabaseStorage.cpp	??0?$fpos@H@std@@QAE@J@Z
+Common/Database/StreamDatabaseStorage.cpp	??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Database/StreamDatabaseStorage.cpp	??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Database/StreamDatabaseStorage.cpp	??1?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+Common/Database/StreamDatabaseStorage.cpp	??_D?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+Common/Database/StreamDatabaseStorage.cpp	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z
+# tOptex, body left out of the .cpp: ~tOptex in Database.cpp 0x00703cb0 falls to 30.99, in Log.cpp 0x00710140 to 37.29; Leave in Database.cpp: 13 functions fall (0x00703ea0, 0x00704120 and 0x00704a10 to 0). The original expands them there.
+Common/Database/Database.cpp	??1tOptex@@QAE@XZ
+Common/Database/Database.cpp	?Leave@tOptex@@QAEXXZ
+Common/Log/Log.cpp	??1tOptex@@QAE@XZ
+# The deleting destructor comes with the vtable that the expanded copy constructor names. With the copy constructor declared only everywhere it goes, but 0x00704720 falls to 8.92 and 0x0070bf70 to 9.49. Same code as the claim but for /O2 (32 bytes against 28).
+Common/Database/Database.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+Common/Database/StreamDatabaseStorage.cpp	??_GtID@nDatabase@@UAEPAXI@Z
+# The deleting destructor comes with the vtable. ~tGLPixFmt declared only (TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR): scores kept, copy still emitted.
+unsorted/fn_006A8000.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+unsorted/fn_006B2000.cpp	??_GtGLPixFmt@@UAEPAXI@Z
+# nDatabase__tAccessViolationOnNonLockedObject.cpp: the throw that emits 0x00705cd0 names the base copy in its table. Emitted by a plain copy under inline_depth( 0 ) instead: 0x00705cd0 falls from 100 to 54.11 and the base copy is still emitted.
+unsorted/nDatabase__tAccessViolationOnNonLockedObject.cpp	??0tBaseException@nException@@QAE@ABV01@@Z
+# Database.cpp, range erase of the map by allocator (0x007061d0): 176 bytes against 174, one other callee name (fn_00706890 for _Erase). With the library's names expanded: 256 bytes. With _Erase and erase declared only the copy goes and 0x00703b10 is exact, but two calls of 0x00703b10 then name X, claimed as Y.
+Common/Database/Database.cpp	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z
+# vector<byte>::insert: declared only: DatabaseObjectUpdate keeps its scores and still emits both; in CallStack 0x007120a0 falls to 5.84 and it is still emitted.
+Common/Database/DatabaseObjectUpdate.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+Common/Database/DatabaseObjectUpdate.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+Common/Debug/CallStack.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEPBE1@Z
+# Settings.cpp operator+: declared only: 0x006f6d90 falls to 8.01.
+Common/Settings.cpp	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z
+# Settings.cpp string copy constructor: declared only: 0x006f6d90 falls to 0.
+Common/Settings.cpp	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+# CallStack.cpp, declared only, one at a time: default constructor kept scores and ??_F stayed; assign 0x00711550 1.38, 0x00711ba0 17.76; _Tidy 0x00711550 44.90, 0x00711df0 91.33; erase 0x00711550 0, 0x00711980 0, 0x00711ba0 6.09, 0x00711df0 4.42, 0x00711ef0 20.78; _Grow 0x00711ba0 5.07, 0x00711df0 22.0, 0x00711ef0 35.11; _Freeze 0x00711980 29.89, 0x00711df0 0, 0x00711ef0 12.14.
+Common/Debug/CallStack.cpp	??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+Common/Debug/CallStack.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+Common/Debug/CallStack.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+Common/Debug/CallStack.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+Common/Debug/CallStack.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+Common/Debug/CallStack.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+# GenericFile.cpp, declared only: copy 0x00701360 25.0; destructor 0x006fffd0 8.29, 0x00700080 0, 0x00700a40 37.03, 0x00701360 10.78; _Tidy 0x006fffd0 2.17, 0x00700080 0, 0x00700a40 38.71, 0x00701360 0.71; _Grow 0x007007d0 14.91.
+Common/GenericFile.cpp	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+Common/GenericFile.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+Common/GenericFile.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+Common/GenericFile.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Log.cpp string destructor declared only: 0x00710140 falls to 14.66.
+Common/Log/Log.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# LogStream.cpp compare declared only: 0x006febb0 falls to 8.86.
+Common/Log/LogStream.cpp	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z
+# StreamDatabaseStorage.cpp, declared only: destructor 0x0070b3f0 11.8, 0x0070bd10 64.88; _Tidy 0x0070b3f0 57.73, 0x0070b940 0.
+Common/Database/StreamDatabaseStorage.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+Common/Database/StreamDatabaseStorage.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z

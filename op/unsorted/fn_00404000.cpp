@@ -216,19 +216,19 @@ template<> std::basic_ostream<char, std::char_traits<char> >::basic_ostream(std:
 
 // HYPOTHESIS: the out-of-line copy of the library's std::ios::init, written on a stand-in
 // class derived from ios_base (for its protected members) with basic_ios's own fields after it.
-class fn_004043de_Ios : public std::ios_base
-{
-public:
-    void fn_004043de(std::streambuf* _S, bool _Isstd);
-    // HYPOTHESIS: basic_ios's own inline clear and setstate, which add badbit without a buffer.
-    void clear(iostate _St = goodbit, bool _Ex = false)
-        {ios_base::clear((iostate)(_Sb == 0 ? (int)_St | (int)badbit : (int)_St), _Ex); }
-    void setstate(iostate _St, bool _Ex = false)
-        {if (_St != goodbit) clear((iostate)((int)rdstate() | (int)_St), _Ex); }
-    std::streambuf* _Sb;
-    std::ostream* _Tiestr;
-    char _Fillch;
-};
+#include "unsorted/fn_004043de_Ios.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004043de
 void fn_004043de_Ios::fn_004043de(std::streambuf* _S, bool _Isstd)
@@ -370,30 +370,30 @@ void fn_004048dd_Buf::fn_004048dd(char* _G, int _N, int _Mode)
 
 // HYPOTHESIS: a stream buffer's area-pointer setup; +0x4c holds a locale object (constructed by
 // 0x00404184, released by 0x00402b22), +0x50 the area base, 0x00404b1c resets the buffer state.
-class fn_0040499a_Obj
-{
-public:
-    void fn_0040499a(char** _P, int _M);
-    void fn_00404b1c();
-    char pad0[0x0c];
-    char** m0c;
-    char** m10;
-    char pad14[0x08];
-    char** m1c;
-    char** m20;
-    char pad24[0x08];
-    char** m2c;
-    char** m30;
-    char pad34[0x04];
-    int m38;
-    int m3c;
-    int m40;
-    int m44;
-    bool m48;
-    char pad49[0x03];
-    std::locale m4c;
-    char** m50;
-};
+#include "unsorted/fn_0040499a_Obj.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern int g_00c81934;
 

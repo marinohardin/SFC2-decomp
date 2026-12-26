@@ -11,7 +11,7 @@
 #include "unsorted/fn_005717f7_vector.h"
 
 #include "unsorted/fn_005d6617_bytes.h"
-
+#define THREAD_NO_STEPS_OR_STACK_WORK	// MATCH-ONLY: see Thread.h; the declarations swap two register loads in 0x005d6617
 
 
 

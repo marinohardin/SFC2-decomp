@@ -124,3 +124,21 @@ copy	-	??_GtBasicFile@@UAEPAXI@Z
 # tTexBmp's deleting destructor: built for size at 0x004b65f9 and for speed in fn_006A0000.cpp.
 # Without the inline constructor, which emits it there, 0x006a0570 falls from exact to 64%.
 copy	-	??_GtTexBmp@@UAEPAXI@Z
+# Accepted 2026-12-26 (Wave 24, the last lanes): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# tBuffer::Write: see exe_copy_baseline.tsv; /O1 (26 bytes) in tClientCharacter.cpp, /O2 (32 bytes) in nSwitch__tInterSwitchConnection.cpp. The other symbols there have their row.
+copy	-	?Write@tBuffer@nDataStore@@QAEXPBEK@Z
+# The attempt and its score for each symbol: exe_copy_baseline.tsv, same symbol.
+copy	-	??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+copy	-	??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N1@Z
+copy	-	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+copy	-	??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+copy	-	??1?$basic_ifstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+copy	-	??1?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAE@XZ
+copy	-	??_D?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+copy	-	??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+copy	-	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z
+copy	-	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z
+copy	-	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z
+# ostream << unsigned long (Thread.cpp and nSwitch__tInterSwitchConnection.cpp): declared only as a specialization: Thread.cpp keeps its scores; a test file with the same declaration still emits it.
+copy	-	??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@K@Z

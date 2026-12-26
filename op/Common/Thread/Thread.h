@@ -123,9 +123,11 @@ public:
 
 //Operations
 	tType operator=( tType value );
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )	// MATCH-ONLY: set by fn_005D6000.cpp; the declarations swap two register loads in 0x005d6617
 	tType operator++();
 	tType operator++( int );
 	tType operator--( int );
+#endif
 };
 
 // MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_ASSIGN is defined, for the units that call
@@ -142,6 +144,7 @@ inline tType tInterlockedScalar<tType>::operator=( tType value )
 }
 #endif
 
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
 // HYPOTHESIS: the prefix form; the one use recovered (0x0071cc20) drops the result. The cast is
 // for the explicit instances on an enum.
 template< typename tType >
@@ -174,6 +177,7 @@ inline tType tInterlockedScalar<tType>::operator--( int )
 	SetVal( (tType)( prevValue - 1 ) );
 	return( prevValue );
 }
+#endif
 
 template< typename tType >
 inline tInterlockedScalar<tType>::tInterlockedScalar( tType value ) :
@@ -195,15 +199,19 @@ public:
 // Setup
 	tCallStack( bool recordCurStack = true );
 	virtual ~tCallStack();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
 	tCallStack& operator=( const tCallStack& copy );
+#endif
 
 // Operations
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
-	void AddCallstack( const tCallStack& callStack );
 	void ClearStackInfo();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	void AddCallstack( const tCallStack& callStack );
 	void CompactStack();
 	void BuildCallStack();
+#endif
 
 protected:
 // Types
@@ -211,13 +219,17 @@ protected:
 	{
 		kMaxStackTrace = 200
 	};
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
 	struct tCompactStackPred;
+#endif
 // Fields
 	int32u			fCallStackSize;
 	std::string		fCallStack[ kMaxStackTrace ];
 };
 
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
 std::ostream& operator<<( std::ostream& stream, tCallStack& callStack );
+#endif
 
 // CLASS PURPOSE: A class that encapsulates threading
 class tThread

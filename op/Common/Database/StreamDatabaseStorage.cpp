@@ -10,11 +10,7 @@
 
 // MATCH-ONLY: two members of the library's filebuf that the functions below call, forwarded to the
 // copies in unsorted/fn_00404000.cpp by the names they are claimed under.
-class fn_0040499a_Obj
-{
-public:
-	void	fn_0040499a( char** _P, int _M );
-};
+#include "unsorted/fn_0040499a_Obj.h"
 
 template<> inline void std::filebuf::_Init( FILE* _Fp, _Initfl _Which )
 {
@@ -29,11 +25,7 @@ template<> inline std::filebuf* std::filebuf::close()
 // MATCH-ONLY: as above, for the library's ios::init.
 // HYPOTHESIS: the original calls the library's own init and locale constructor; the copies at
 // 0x004043de and 0x00404184 are claimed under other names, which keeps 0x0070b740 short of exact.
-class fn_004043de_Ios
-{
-public:
-	void	fn_004043de( std::streambuf* _S, bool _Isstd );
-};
+#include "unsorted/fn_004043de_Ios.h"
 
 template<> inline void std::basic_ios< char, std::char_traits< char > >::init( std::streambuf* _S, bool _Isstd )
 {
