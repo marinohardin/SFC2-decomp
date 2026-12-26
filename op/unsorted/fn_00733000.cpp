@@ -250,9 +250,56 @@ void fn_00733610(char *pool)
 	*(DWORD *)(pool + 0xc4) = 0;
 }
 
+extern char g_0088e800[];
+int __fastcall fn_00732810(FARPROC proc);
+int __stdcall fn_00733c90(int *report);
+int __fastcall fn_00733d30(char *stack, int *report, int limit);
+void fn_00733dd0();
+
+// HYPOTHESIS: the first two words of the error record are its code
+// and address. The finally handler at 0x00733c8a balances the nesting.
+// FUNCTION: STARFLEETOP 0x00733b80
+int __fastcall fn_00733b80(void *address, int error)
+{
+	int report[36];
+	report[1] = (int)address;
+	report[0] = error;
+	if (!g_0088e800)
+		return 0;
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	typedef int (__stdcall *Handler)(int *);
+	Handler &installed = *(Handler *)g_0088e800;
+	Handler handler;
+	if (installed)
+	{
+		if (fn_00732810((FARPROC)installed))
+			handler = installed;
+		else
+			handler = installed = fn_00733c90;
+	}
+	else
+		handler = 0;
+	LeaveCriticalSection(&g_00c81980);
+	if (!handler)
+		return 0;
+	int result;
+	__try
+	{
+		if (fn_00733d30(g_0088e800, report, 0))
+			result = 0;
+		else
+			result = (*handler)(report);
+	}
+	__finally
+	{
+		fn_00733dd0();
+	}
+	return result;
+}
+
 char *__fastcall fn_00733d10(unsigned int index);
 int __fastcall fn_00735c10(const char *text, int retry, char *state, int *report);
-extern char g_0088e800[];
 
 // HYPOTHESIS: the first word of the report selects both the text and
 // the available responses. The jump table maps 2 and 19 to retry.
@@ -329,7 +376,6 @@ void fn_00733dd0()
 }
 
 extern char *g_0088e7b8;
-int __fastcall fn_00733b80(void *address, int error);
 char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long flags, int extend);
 
 // HYPOTHESIS: flags 0x01 and 0x10 select the root pool's list.
