@@ -29,12 +29,10 @@ tSellShipRequest* tSellShipRequest::scalar_deleting_destructor( unsigned char fl
 // FUNCTION: STARFLEETOP 0x00559e7f
 tSellShipRequest::tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4 )
 	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	  field_18( -1 ),
 	  m_1c( param_3 ),
 	  m_2c( param_4 )
 {
-	// HYPOTHESIS: the original stores -1 here before it copies the tIDs, as an initializer of
-	// a 32-bit member at +0x18; the header still declares it as bytes for fn_0055e613.
-	*reinterpret_cast<int32*>( m_18 ) = -1;
 }
 
 // FUNCTION: STARFLEETOP 0x00559f6e

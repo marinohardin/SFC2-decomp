@@ -133,6 +133,18 @@ struct fn_0059a1f8_view
 	T*	fPtr;
 };
 
+// HYPOTHESIS: the parameter is a flag, not a pointer: only its low byte is read. The symbol is
+// the one the callers already use.
+// FUNCTION: STARFLEETOP 0x0059a1cf
+template<class T>
+tStatCounter<T>::tStatCounter( T* p )
+{
+	// MATCH-ONLY: reads the parameter's low byte.
+	field_0.fOwns = *reinterpret_cast<bool*>( &p );
+	if( field_0.fOwns )
+		field_0.fPtr = new T( 0 );
+}
+
 // FUNCTION: STARFLEETOP 0x0059a1f8
 template<class T>
 tStatCounter<T>& tStatCounter<T>::operator=( const tStatCounter<T>& other )
@@ -199,6 +211,40 @@ void tMemberCallback<tnMemberClass,tnResult>::Callback( tnResult result )
 }
 
 template class tMemberCallback<tCharacterCtlrS, fn_0057a96e_info>;
+
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// HYPOTHESIS: by their layout (a tOptex at +0) and body (Done, then the optex) these two are
+// out-of-line copies of the SDK's tAccessPointer<T, G>::~tAccessPointer; the instantiations are
+// not identified.
+// MATCH-ONLY: the casts name the folded Done (0x005f4352) by its one symbol.
+class fn_0059a34c_object
+{
+public:
+	~fn_0059a34c_object();
+
+	tOptex	field_00;
+};
+
+class fn_0059a377_object
+{
+public:
+	~fn_0059a377_object();
+
+	tOptex	field_00;
+};
+
+// FUNCTION: STARFLEETOP 0x0059a34c
+fn_0059a34c_object::~fn_0059a34c_object()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// FUNCTION: STARFLEETOP 0x0059a377
+fn_0059a377_object::~fn_0059a377_object()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0059a3cf.
 #include "unsorted/fn_0059a3cf_elem.h"

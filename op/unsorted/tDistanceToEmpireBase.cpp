@@ -1,6 +1,7 @@
 // Unit:      unsorted/tDistanceToEmpireBase.cpp
 #include "Common/DataStore/Streamable.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
@@ -154,6 +155,15 @@ void tDistanceToEmpireBase::fn_005b64f9( long value )
 	m18.Enter();
 	m10 = value;
 	m18.Leave();
+}
+
+// HYPOTHESIS: the casts; the two longs go through the writer the linker folded into 0x00535919.
+// FUNCTION: STARFLEETOP 0x005b651a
+void tDistanceToEmpireBase::StreamOut( nDataStore::tOutput& output ) const
+{
+	tOptex::tGuard guard( &((tDistanceToEmpireBase*)this)->m18 );
+	output << (int32u)m0c << (int32u)m10 << m14;
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b6579

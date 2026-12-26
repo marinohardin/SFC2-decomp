@@ -33,6 +33,15 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+// Inline in the SDK; Optex.h declares it only.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
 tThreadState *fn_005d4c97();
 
 // FUNCTION: STARFLEETOP 0x005838ff
@@ -135,4 +144,13 @@ fn_00585bde_owner::~fn_00585bde_owner()
 {
 	fAccess.Enter();
 	fAccess.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x00583c5c
+void fn_00585bde_owner::fn_00583c5c()
+{
+	tOptex::tGuard guard( &fAccess );
+	fn_00585bde();
+	fn_00583c9d();
+	guard.Leave();
 }

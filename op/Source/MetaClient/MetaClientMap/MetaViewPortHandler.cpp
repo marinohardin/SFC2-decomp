@@ -916,6 +916,16 @@ tHexPoint tMetaClientMapPanel::fn_005e7925( long x, long y, int arg )
 	return result;
 }
 
+// HYPOTHESIS: the assignment operator of the hex record: the point at +0x4c is one dword.
+// FUNCTION: STARFLEETOP 0x005e7cf6
+tMetaMapNormalHex& tMetaMapNormalHex::fn_005e7cf6( const tMetaMapNormalHex& other )
+{
+	tMetaMapSprite::operator=( other );
+	*(long*)&m_4c = *(const long*)&other.m_4c;
+	*(fn_0053a6cc_map*)&m_50 = *(const fn_0053a6cc_map*)&other.m_50;
+	return *this;
+}
+
 #line 919 "MetaViewPortHandler.cpp"
 // HYPOTHESIS: the assignment operator, written out: the point at +0x2c is copied as one dword,
 // which the class's two shorts do not give in an implicit one.

@@ -174,7 +174,8 @@ public:
 	// HYPOTHESIS: the element type follows the destructor the exe's destructor calls (0x0054d244),
 	// which may be a folded copy of another vector's.
 	std::vector<nDatabase::tDatabaseObjectUpdate> field_4;
-	unsigned char field_14[ 0x18 - 0x14 ];
+	// The first word of the pair the constructor copies.
+	int field_14;
 	tHexPoint field_18;
 	tHexPoint field_2c;
 	unsigned char field_40[ 0x44 - 0x40 ];

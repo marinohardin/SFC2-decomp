@@ -4,17 +4,16 @@
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tShip.h"
+#include "unsorted/fn_0052486f_Owner.h"
+#include "unsorted/fn_005224d8_holder.h"
+#include "unsorted/tObject_00523644.h"
+#include "unsorted/tAIAdmiral.h"
+#include "unsorted/tAIHelmOfficer.h"
 // FUNCTION: STARFLEETOP 0x00522679
 void __fastcall fn_00522679(char* self)
 {
 	*(char*)(self + 0x16b4) = 0;
 }
-
-// HYPOTHESIS: the objects the table at +0x10 names.
-class tObject_00524883 {
-public:
-	void fn_00524883();
-};
 
 // HYPOTHESIS: a time in seconds, read as a double (tAICaptain.cpp uses it the same way).
 extern double g_0090bef0;
@@ -24,23 +23,24 @@ extern double g_007b0250;
 
 // FUNCTION: STARFLEETOP 0x00522681
 // HYPOTHESIS: the table at +0x10 (16-byte entries: object, time double at +8) and its count at
-// +0x210 are not in the header yet, so they are read by offset.
+// +0x210 are not in the header yet, so they are read through tObject_00523644.
 void fn_0090bed4_Object::fn_00522681()
 {
-	char *self = (char *) this;
 	double now = g_0090bef0;
-	for (int i = 0; i < *(int *) (self + 0x210); i++) {
-		double *when = (double *) (self + 0x18 + i * 16);
-		if (now >= *when) {
-			(*(tObject_00524883 **) (self + 0x10 + i * 16))->fn_00524883();
-			*when = *when + g_007b0250;
+	tObject_00523644 *table = (tObject_00523644 *)((char *)this + 0x10);
+	for (int i = 0; i < table->m_200; i++) {
+		fn_005224d8_holder *entry = &((fn_005224d8_holder *)table->m_0000)[i];
+		if (now >= entry->field_8) {
+			((fn_0052486f_Owner *)entry->field_0)->fn_00524883();
+			entry->field_8 += g_007b0250;
 		}
 	}
-	if (m_16d4 != 0) {
-		float *last = (float *) (self + 0x16cc);
-		if ((float) g_0090bef0 - *last > m_16d0) {
-			*last = (float) g_0090bef0;
-			fn_00523445(m_16d4,m_16d5);
+	if (m_16d4) {
+		double time = g_0090bef0;
+		float current = time;
+		if (current - m_16cc > m_16d0) {
+			m_16cc = current;
+			fn_00523445(m_16d4, m_16d5);
 		}
 	}
 }
@@ -48,14 +48,29 @@ void fn_0090bed4_Object::fn_00522681()
 // HYPOTHESIS: a member of the object above, called on the same object.
 void __fastcall fn_005227c1(char* self);
 
+// HYPOTHESIS: a member of the object above (tAICaptain.h's view of it): makes a new entry,
+// adds it to the table of 32 at +0x10 and returns its object.
+// FUNCTION: STARFLEETOP 0x00522708
+tObject_00524875 *tObject_00522708::fn_00522708()
+{
+	fn_005224d8_holder entry((int)new fn_0052486f_Owner);
+	tObject_00523644 *table = (tObject_00523644 *)((char *)this + 0x10);
+	if (table->m_200 < 32) {
+		((fn_005224d8_holder *)table->m_0000)[table->m_200] = entry;
+		table->m_200++;
+	}
+	fn_005227c1((char *)this);
+	return (tObject_00524875 *)entry.field_0;
+}
+
 // FUNCTION: STARFLEETOP 0x0052277b
-// HYPOTHESIS: the table at +0x10 is a tObject_00523644; its removal call is not reachable from here yet.
+// HYPOTHESIS: removes the entry that names the object, deletes the object and spreads the times again.
 void __fastcall fn_0052277b(char* self, int, void* param_1)
 {
 	if (param_1 != 0) {
-		int count = *(int*)(self + 0x210);
-		for (int i = 0; i < count; i++) {
+		for (int i = 0; i < *(int*)(self + 0x210); i++) {
 			if (*(void**)(self + 0x10 + i * 16) == param_1) {
+				((tObject_00523644 *)(self + 0x10))->fn_00523668(i);
 				break;
 			}
 		}
@@ -64,23 +79,82 @@ void __fastcall fn_0052277b(char* self, int, void* param_1)
 	}
 }
 
+// HYPOTHESIS: the original reads the count again for the loop's entry test (cmp [ecx+0x210], edx);
+// this build reuses the first read, 6 bytes short.
 // FUNCTION: STARFLEETOP 0x005227c1
 void __fastcall fn_005227c1(char* self)
 {
+	// HYPOTHESIS: the layout the accesses show; the step at +8 and a time at +8 of each entry.
+	struct tLayout {
+		char m_pad0000[8];
+		double m_step;
+		fn_005224d8_holder m_entries[32];
+		int m_count;
+	};
+	tLayout* table = (tLayout*)self;
 	int i = 0;
-	if (*(int*)(self + 0x210) >= 0) {
-		*(double*)(self + 8) = g_007b0250 / (double)*(int*)(self + 0x210);
-		if (*(int*)(self + 0x210) > 0) {
-			double* p = (double*)(self + 0x18);
-			double t = g_0090bef0;
-			do {
-				*p = t;
-				t = t + *(double*)(self + 8);
-				i++;
-				p += 2;
-			} while (i < *(int*)(self + 0x210));
+	if (table->m_count >= i) {
+		table->m_step = g_007b0250 / (double)table->m_count;
+		double t = g_0090bef0;
+		for (; i < table->m_count; i++) {
+			table->m_entries[i].field_8 = t;
+			t = t + table->m_step;
 		}
 	}
+}
+
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tObject_0092deb4.h"
+
+void fn_007364c0(char *aDest, const char *aSource);	// strcpy
+void fn_007364d0(char *aDest, const char *aSource);	// strcat
+
+// HYPOTHESIS: the races' names, indexed by the entity's race.
+extern char* g_0083e2ec[];
+
+char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunction33_result* pOwner);
+
+// MATCH-ONLY: 0x0052294d is claimed as a free __fastcall function with a dummy edx argument, which
+// would load edx here; the original calls it as a member with two stack arguments.
+typedef char (fn_0090bed4_Object::*fn_0052294d_member)(tEntity *, vfunction33_result *);
+inline fn_0052294d_member AsMember(char (__fastcall *function)(fn_0090bed4_Object *, int, tEntity *, vfunction33_result *))
+{
+	union
+	{
+		char (__fastcall *function)(fn_0090bed4_Object *, int, tEntity *, vfunction33_result *);
+		fn_0052294d_member member;
+	} call;
+	call.function = function;
+	return call.member;
+}
+
+// FUNCTION: STARFLEETOP 0x0052280a
+// HYPOTHESIS: gives the ship a captain made from the two files of its race; the race is at +0x1cc.
+char fn_0090bed4_Object::fn_0052280a(tEntity *pEntity)
+{
+	vfunction33_result *pShip = (vfunction33_result *)pEntity;
+	if (pShip != 0) {
+		int race = *(int *)((char *)pShip + 0x1cc);
+		char path1[260];
+		char path2[260];
+		fn_007364c0(path1, m_16b8);
+		fn_007364d0(path1, "\\");
+		fn_007364d0(path1, g_0083e2ec[race]);
+		fn_007364c0(path2, m_16bc);
+		fn_007364d0(path2, "\\");
+		fn_007364d0(path2, g_0083e2ec[race]);
+		float scale = *(float *)((char *)this + 0x1b8c);
+		int team = pShip->field_60;
+		int player = gObject_0092deb4->vfunction33();
+		int relation = gObject_0090be60->fn_00427581(team, player);
+		if (relation == 2 || relation == 3 || relation == 1)
+			scale = 1.0f;
+		if (gObject_0090b730.fn_0060ca4f() == 5)
+			scale = 0.5f;
+		tAICaptain *pCaptain = new tAICaptain(scale, (int)path1, (int)path2, pShip->field_1c);
+		return (this->*AsMember(fn_0052294d))(pCaptain, pShip);
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the object 0x00523543 returns for a fleet ID (tObject_0051c7af in fn_00523000.cpp,
@@ -105,17 +179,42 @@ public:
 
 extern tObject_008e1090 *g_008e1090[0x4000];
 
-// FUNCTION: STARFLEETOP 0x005229b9
+void __fastcall fn_00522c46(fn_0090bed4_Object *self, int, tEntity *pEntity);
+
+// HYPOTHESIS: takes the new entity and the one whose fleet ID (+0x60) is looked up; a member of
+// fn_0090bed4_Object whose declaration is not in the header yet, so it stands as a fastcall.
+// HYPOTHESIS: the original calls 0x00522c46 as a member, with no edx; its claim is a fastcall,
+// so this build also clears edx, 2 bytes long.
+// FUNCTION: STARFLEETOP 0x0052294d
+char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunction33_result* pOwner)
+{
+	tID id = ((tEntityMgr*)&gObject_008e1060)->mGetNextHostID();
+	pNew->fID = id;
+	((tEntityMgr*)&gObject_008e1060)->mAddEntity(pNew);
+	pOwner->fn_00410227(id);
+	pOwner->field_5c = 1;
+	tAIAdmiral* pAdmiral = (tAIAdmiral*)self->fn_00523543(pOwner->field_60);
+	if (pAdmiral != 0) {
+		pAdmiral->fn_0051c5f2(id);
+		int ownerID = pOwner->field_1c;
+		if (((tObject_00525081*)&gObject_008e1060)->fn_00525081() == ownerID)
+			fn_00522c46(self, 0, (tEntity*)pOwner);
+		return 1;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the header declares this member as void; the original returns 0 in al, so it stands
 // as a fastcall until the header's return type is changed.
+// HYPOTHESIS: this build schedules two instruction pairs the other way round (mov ecx/push eax
+// before 0x0051c668, test eax/pops after 0x00410231).
+// FUNCTION: STARFLEETOP 0x005229b9
 char __fastcall fn_005229b9(fn_0090bed4_Object *self, int, tEntity *pEntity)
 {
 	vfunction33_result *pOwner = (vfunction33_result *)pEntity;
-	tObject_0051c668 *pObject = (tObject_0051c668 *)self->fn_00523543(pOwner->field_60);
-	if (pObject != 0) {
-		int value = ((const tShip *)pOwner)->fn_00410223();
-		pObject->fn_0051c668(value);
-	}
+	tAIAdmiral *pAdmiral = (tAIAdmiral *)self->fn_00523543(pOwner->field_60);
+	if (pAdmiral != 0)
+		pAdmiral->fn_0051c668(((const tShip *)pOwner)->fn_00410223());
 	int id = pOwner->fn_00410231();
 	tObject_008e1090 *p = (id < 0 || id >= 0x4000) ? 0 : g_008e1090[id];
 	if (p != 0)
@@ -278,6 +377,36 @@ void __fastcall fn_00522c86(fn_0090bed4_Object *self, int, float param_1)
 
 #include "unsorted/fn_0051d5d9_Holder.h"
 #include "unsorted/fn_0096e7c8_Object.h"
+
+// HYPOTHESIS: two times in seconds, read as doubles; the current one is copied into the other.
+extern double g_00c7c150;
+extern double g_0096e9c8;
+
+// HYPOTHESIS: starts the calculation the object then waits for; the flag at param_1 is cleared
+// until it is done, or raised at once when nothing was started.
+// FUNCTION: STARFLEETOP 0x00522c93
+char fn_0090bed4_Object::fn_00522c93(char *param_1, char param_2)
+{
+	if (m_16b5) {
+		g_0096e9c8 = g_00c7c150;
+		if (m_16b6 == -1 && ((tAIUnitData *)&m_218)->fn_00520e5d()) {
+			if (param_1 != 0) {
+				m_1688 = param_1;
+				*param_1 = 0;
+			}
+			if (param_2)
+				m_16b4 = 0;
+			else
+				m_16b4 = 1;
+			m_16b6 = ((fn_0051d5d9_Holder*)&g_0096e7c8)->fn_0051d612(0, (fn_0051d612_Source *)&m_218, (long)this, (long)fn_005235e5);
+			bool started = m_16b6 != -1;
+			return started;
+		}
+	}
+	if (param_1 != 0)
+		*param_1 = 1;
+	return 0;
+}
 
 // HYPOTHESIS: drops the pending calculation the object waits for and resets its flags.
 // FUNCTION: STARFLEETOP 0x00522d1f

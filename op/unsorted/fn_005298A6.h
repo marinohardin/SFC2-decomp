@@ -11,6 +11,11 @@
 class fn_005298a6_Object
 {
 public:
+	// MATCH-ONLY: nothrow for tMapObject.cpp only (0x00529952 has no unwind frame; other units
+	// that build this class keep theirs).
+#ifdef FN_005298A6_NOTHROW
+	__declspec(nothrow)
+#endif
 	fn_005298a6_Object();
 	int m_field0;
 	int m_field4;

@@ -5,6 +5,7 @@
 
 #include "Switch/Switch.h"
 #include "unsorted/tObject_005d27f1.h"
+#include "unsorted/tAddressMgr.h"
 
 #include "unsorted/fn_005d2b0b_Object.h"
 // The class is in the header above; empty lines keep the line numbers.

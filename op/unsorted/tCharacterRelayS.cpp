@@ -24,6 +24,7 @@ inline tOptex::tGuard::~tGuard()
 }
 
 #include "unsorted/tCharacterRelayS.h"
+#include "unsorted/tCharacterCtlrS.h"
 
 
 
@@ -43,8 +44,11 @@ inline tOptex::tGuard::~tGuard()
 
 
 
-
-
+// FUNCTION: STARFLEETOP 0x0059a51c
+tCharacterRelayS::tCharacterRelayS()
+{
+	field_d0 = new tCharacterCtlrS( this );
+}
 
 // FUNCTION: STARFLEETOP 0x0059a583
 // FUNCTION: STARFLEETOP 0x0059a59f

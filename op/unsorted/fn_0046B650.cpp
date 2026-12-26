@@ -243,11 +243,11 @@ void fn_0046b6ac_Object::fn_0046b995()
 			while ( i-- != 0 ) {
 				if ( !objects[i]->m28 )
 					continue;
-				tPoint point = fn_0046bdbf( objects[i]->m20, objects[i]->m24 );
+				tPoint point = fn_0046bdbf( objects[i]->m20.m_field0, objects[i]->m20.m_field4 );
 				tRect rect( -5, -5, 5, 5 );
 				rect.mOffset( point.x, point.y );
 				if ( fn_0046b995_inside( rect, x, y ) ) {
-					name = g_00846c00[objects[i]->m04];
+					name = g_00846c00[objects[i]->m04.m_field0];
 					break;
 				}
 			}
@@ -400,7 +400,7 @@ void fn_004d334f( long arg1 );
 // FUNCTION: STARFLEETOP 0x0046be61
 void fn_0046bc50_Object::fn_0046be61( int param1, int param2, tMapObject* object )
 {
-	tPoint point = ((fn_0046b6ac_Object*)this)->fn_0046bdbf( object->m20, object->m24 );
+	tPoint point = ((fn_0046b6ac_Object*)this)->fn_0046bdbf( object->m20.m_field0, object->m20.m_field4 );
 	c_00677060_Result* asset = g_00c69100.fn_00677060( ((long (*)( long ))&fn_004d334f)( (long)g_00846c00[object->m0c] ) );
 	if ( asset ) {
 		c_tScrollBar_FieldA8* image = g_00c69100.fn_00677380( asset->field_128[0] );

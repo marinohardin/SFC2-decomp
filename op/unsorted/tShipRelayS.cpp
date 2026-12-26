@@ -17,9 +17,7 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 
 // Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
 // tClientCharacter.cpp.
-// MATCH-ONLY: the original sets no unwind state before the guard's release; the SDK declares no
-// throw().
-inline void tOptex::Leave() throw()
+inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{
@@ -53,6 +51,10 @@ inline tOptex::tGuard::~tGuard()
 #include "unsorted/tShipRelayS.h"
 // The class is in unsorted/tShipRelayS.h; empty lines keep the line numbers.
 
+// MATCH-ONLY: the bodies below were written before the base tRelay was known; these are tRelay's
+// names for the slot and the optex they use.
+#define fn_slot13 fn_005d3c14
+#define m_b8 field_b8
 
 
 
@@ -72,6 +74,41 @@ inline tOptex::tGuard::~tGuard()
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0058da61
+// FUNCTION: STARFLEETOP 0x0058da82
+tShipRelayS::~tShipRelayS()
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	delete m_d0;
+	m_d0 = NULL;
+}
 
 // FUNCTION: STARFLEETOP 0x0058db7d
 bool tShipRelayS::fn_slot3( void )

@@ -19,22 +19,23 @@
 
 
 
-// HYPOTHESIS: signature and calling convention of the callee are unknown.
-void fn_0051cb7d(int a, int b);
+#include "unsorted/fn_0051cb7d_element.h"
 
+// The range assign (0x0051cb7d) is defined in fn_0051C000.cpp.
+template<> void std::vector< fn_0051cb7d_element >::assign( const_iterator _F, const_iterator _L );
+
+// HYPOTHESIS: a hand-written assignment: a dword at +4 and two vectors at +8.
 // FUNCTION: STARFLEETOP 0x00521d73
-void tObject_00521d73::fn_00521d73(int param_1)
+tObject_00521d73 *tObject_00521d73::fn_00521d73(int param_1)
 {
 	if (this != (tObject_00521d73*)param_1) {
 		*(int*)((char*)this + 4) = *(int*)(param_1 + 4);
-		int* p = (int*)(param_1 + 0xc);
-		int n = 2;
-		do {
-			fn_0051cb7d(p[0], p[1]);
-			p += 4;
-			n--;
-		} while (n != 0);
+		// HYPOTHESIS: the class's own layout; the header does not declare the members.
+		struct tLayout { int m_0; int m_4; std::vector< fn_0051cb7d_element > m_8[2]; };
+		for (int i = 0; i < 2; i++)
+			((tLayout*)this)->m_8[i].assign(((tLayout*)param_1)->m_8[i].begin(), ((tLayout*)param_1)->m_8[i].end());
 	}
+	return this;
 }
 
 // HYPOTHESIS: signature and calling convention of the callees are unknown.

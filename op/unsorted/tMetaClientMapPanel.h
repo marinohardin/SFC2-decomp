@@ -149,6 +149,8 @@ public:
 	// HYPOTHESIS: 0x005e4dec is this constructor: tMetaClientMapPanelCreator builds a 0x1e4-byte object with it (0x005eb7b8) and it sits just before this class's destructors.
 	tMetaClientMapPanel();
 	virtual ~tMetaClientMapPanel();
+	// Slot 3 (0x005e51db): sends a notice about the player's character.
+	virtual bool fn_slot3( void );
 	// Slot 4 (0x005e5296): registers the callbacks 0 to 8.
 	virtual void fn_slot4( void );
 	// Slot 14 (0x005e57b2): hands the eight words, as a block, to the map control.
@@ -204,6 +206,9 @@ public:
 	void fn_005e7d80( const tHexPoint& position );
 	void fn_005e7f60( const tPoint* point, const tRect* area );
 	void fn_005e800f( const tPoint* point, const tRect* area );
+	void fn_005e8376( long value );
+	// HYPOTHESIS: takes the hex 0x005e7925 filled in for a point; 0x005e800f uses no result of it.
+	void fn_005e843a( tMetaMapNormalHex& hex );
 	void fn_005e620c( long x, long y, bool* changed ); // HYPOTHESIS: 0x005e65e5 tests a position and 0x005e7925 turns it into a hex; argument types are not recovered.
 	bool fn_005e65e5( const tPoint* point, const tRect* area );
 	void fn_005e62c4( const fn_005ea9ce_elem& entry );

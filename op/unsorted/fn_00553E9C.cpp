@@ -47,20 +47,19 @@ inline tClientCharacter* fn_00553f02_ucopy( const tClientCharacter* _F, const tC
 	return _P;
 }
 
-// HYPOTHESIS: the copy constructor of a std::vector<tClientCharacter>; the class is written out
-// with the library vector's layout.
-class fn_00553f02_vector
-{
-public:
-	fn_00553f02_vector( const fn_00553f02_vector& other );
+#include "unsorted/fn_00553f02_vector.h"
+// The class is in fn_00553f02_vector.h; empty lines keep the line numbers.
 
-	unsigned int size() const { return first == 0 ? 0 : last - first; }
+inline unsigned int fn_00553f02_vector::size() const { return first == 0 ? 0 : last - first; }
 
-	char				allocator;
-	tClientCharacter*	first;
-	tClientCharacter*	last;
-	tClientCharacter*	limit;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00553f02
 fn_00553f02_vector::fn_00553f02_vector( const fn_00553f02_vector& other )

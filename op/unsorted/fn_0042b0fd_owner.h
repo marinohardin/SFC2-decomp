@@ -9,6 +9,16 @@
 class fn_0042b0fd_owner
 {
 public:
+	// MATCH-ONLY: sets nothing; tPreparedMissions' copy constructor (0x0054f971) calls the vector's
+	// copy constructor on the member itself.
+	fn_0042b0fd_owner()
+	{
+	}
+	// MATCH-ONLY: the library's constructor from an allocator, inlined by the original (0x0053eb2a).
+	fn_0042b0fd_owner( const std::allocator< nDatabase::tID >& a ) :
+		m_00( a ), m_04( 0 ), m_08( 0 ), m_0c( 0 )
+	{
+	}
 	void fn_0042b0fd( nDatabase::tID *a, nDatabase::tID *b );
 	void fn_0042add2( const nDatabase::tID &id );
 	void fn_0053f46d( const nDatabase::tID *first, const nDatabase::tID *last );

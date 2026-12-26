@@ -5,17 +5,31 @@
 #if !defined( tShipRelayS_h )
 #define tShipRelayS_h
 
-#include "Common/Thread/Optex.h"
-#include "Switch/AsyncDataHandler.h"
+// The members' types, as unsorted/fn_0058d7fa_owner.h declares them.
+#include "unsorted/fn_0058d7fa_owner.h"
+
+// MATCH-ONLY: the settings at +0x160, which 0x0058dbc3 answers as an int& (the type it was
+// written with).
+struct fn_0058dbc3_settings
+{
+	operator int&() { return *reinterpret_cast<int*>( this ); }
+
+	tShipSettings	m_00;
+};
+
+// The tree's destructor (0x0058ef73) is in unsorted/fn_0058E2B1.cpp.
+#include "unsorted/fn_0058ef73_elem.h"
+template<> fn_0058ef73_tree::~_Tree();
 
 // Name from the exe's RTTI (.?AVtShipRelayS@@).
-// HYPOTHESIS: derived from nSwitch::tAsyncDataHandler, through tRelay: the table at 0x007b3344 keeps
-// tAsyncDataHandler's slots 5, 11 and 12 and tRelay's slot 13 (0x005d3c14). tRelay's members are
-// still written out here, under the names the functions below use.
-// The type of what lies at +0x160 is not known; int is a stand-in for it.
-class tShipRelayS : public nSwitch::tAsyncDataHandler
+// Base tRelay from the destructor (0x0058da82), which ends in tRelay's.
+// HYPOTHESIS: fn_0058d7fa_owner is this class too: the members its constructor fills are the ones
+// the destructor ends. Its claimed callers keep that name.
+class tShipRelayS : public tRelay
 {
 public:
+	virtual ~tShipRelayS();
+
 	// HYPOTHESIS: a member of this class by its place between the class's virtuals.
 	int& fn_0058dbc3();
 
@@ -23,12 +37,19 @@ public:
 	virtual bool	fn_slot3( void );
 	// 0x0058dbe6, in the place of tDataHandler's slot 4.
 	virtual void	fn_slot4( void );
-	// HYPOTHESIS: 0x0058db7d calls the slot at +0x34; its signature is not recovered.
-	virtual void	fn_slot13( void );
 
-	tOptex	m_b8;
-	char	padcc[0x160 - 0xb8 - sizeof(tOptex)];
-	int		m_160;
+	fn_0058b434_owner*		m_d0;
+	fn_0058ef73_tree		m_d4;
+	tCurrentTime			m_e8;
+	int						m_118;
+	fn_005717f7_vector		m_11c;
+	fn_005717f7_vector		m_12c;
+	fn_005717f7_vector		m_13c;
+	fn_005717f7_vector		m_14c;
+	fn_005c19a3_Object		m_15c;
+	fn_0058dbc3_settings	m_160;
 };
+
+typedef char tShipRelayS_size_is_0x18c[ sizeof( tShipRelayS ) == 0x18c ? 1 : -1 ];
 
 #endif

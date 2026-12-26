@@ -21,7 +21,7 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057e0d4( nSwitch::tAddress::t
 		{
 		case 1:
 			fn_00404e8a( nLog::info, field_1ac ) << "Has disconnected -> Ending..." << nLog::report;
-			( (tMissionMatcherRelayS*)field_48 )->fn_slot12( field_40 );
+			( (tMissionMatcherRelayS*)field_48 )->fn_0071b660( field_40 );
 			break;
 		}
 	}

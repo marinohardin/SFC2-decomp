@@ -18,6 +18,7 @@
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
 class tIdiom;
+namespace nAsyncMapProcedures { class tMoveRequest; }
 class tMapCtlrS;
 class tMetaMapHex;
 
@@ -108,6 +109,7 @@ public:
 	void fn_005c191b( tMemberCallback_fn_005c191b** out );
 	void fn_005c195f( tMemberCallback_fn_005c195f** out );
 	void* fn_005c19a3();
+	void fn_005c1361( nAsyncMapProcedures::tMoveRequest** out );
 
 	// +0xd0: not recovered.
 	int32u	field_d0;

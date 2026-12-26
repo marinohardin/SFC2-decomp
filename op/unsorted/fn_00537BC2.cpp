@@ -81,14 +81,26 @@ void* __fastcall fn_00537c73(void* self, int, unsigned char flags)
     return self;
 }
 
-// HYPOTHESIS: the original calls 0x00537c73 as a member (no second argument); the fastcall form it
-// is claimed under here loads edx too, two bytes more.
+// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2, its destructor shares the body at
+// 0x004afa40, and 0x00537c73 is its vector deleting destructor.
+class fn_00537bc2_Object
+{
+public:
+    fn_00537bc2_Object() { fn_00537bc2((int *)this); }
+    ~fn_00537bc2_Object() { fn_004afa40(this); }
+
+    unsigned char *m00;     // the pixels, m08 * m0c bytes
+    int m04;
+    int m08;
+    int m0c;
+    int m10;
+    int m14;
+};
+
 // FUNCTION: STARFLEETOP 0x00537cbe
 tBitmapFontEx::~tBitmapFontEx()
 {
-    if (field_08 != 0) {
-        fn_00537c73(field_08, 0, 3);
-    }
+    delete[] field_08;
     if (field_04 != 0) {
         operator delete(field_04);
     }
@@ -149,22 +161,6 @@ void tBitmapFontEx::vfunction4( void *buffer, int size )
 extern "C" void fn_00738a6f( const char *path, char *drive, char *dir, char *name, char *extension );
 void fn_007364c0( char *to, const char *from );
 
-// HYPOTHESIS: the glyph record. Its constructor is 0x00537bc2, its destructor shares the body at
-// 0x004afa40, and 0x00537c73 is its vector deleting destructor.
-class fn_00537bc2_Object
-{
-public:
-    fn_00537bc2_Object() { fn_00537bc2((int *)this); }
-    ~fn_00537bc2_Object() { fn_004afa40(this); }
-
-    unsigned char *m00;     // the pixels, m08 * m0c bytes
-    int m04;
-    int m08;
-    int m0c;
-    int m10;
-    int m14;
-};
-
 // FUNCTION: STARFLEETOP 0x00537d88
 bool tBitmapFontEx::vfunction7( const char *name )
 {
@@ -210,16 +206,14 @@ void tBitmapFontEx::vfunction8( int name )
     fwrite(&field_10, 4, 1, fp);
     fwrite(&field_14, 4, 1, fp);
     fwrite(&field_0C, 4, 1, fp);
-    int i;
-    for (i = 0; i < field_0C; i++) {
-        int *p = (int *)((char *)field_08 + i * 0x18);
-        fwrite(&p[4], 4, 1, fp);
-        fwrite(&p[5], 4, 1, fp);
-        fwrite(&p[1], 4, 1, fp);
-        fwrite(&p[2], 4, 1, fp);
-        fwrite(&p[3], 4, 1, fp);
-        if (p[3] * p[2] != 0) {
-            fwrite((void *)p[0], 1, p[3] * p[2], fp);
+    for (int i = 0; i < field_0C; i++) {
+        fwrite(&field_08[i].m10, 4, 1, fp);
+        fwrite(&field_08[i].m14, 4, 1, fp);
+        fwrite(&field_08[i].m04, 4, 1, fp);
+        fwrite(&field_08[i].m08, 4, 1, fp);
+        fwrite(&field_08[i].m0c, 4, 1, fp);
+        if (field_08[i].m0c * field_08[i].m08 != 0) {
+            fwrite(field_08[i].m00, 1, field_08[i].m0c * field_08[i].m08, fp);
         }
     }
     fflush(fp);

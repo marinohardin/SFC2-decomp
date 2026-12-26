@@ -3,6 +3,23 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_005ccab3_entry.h"
+
+// MATCH-ONLY: the original inlines the smart pointer's copy constructor (SmartPtr.h only
+// declares it).
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005cc836
+fn_005ccab3_entry::fn_005ccab3_entry( tNotify notify_, tSmartPtr<nSwitch::tAddress> address_ ) :
+	notify( notify_ ),
+	address( address_ )
+{
+}
+
 // HYPOTHESIS: argument and return types; only the byte result is visible here.
 // Neither call site cleans the stack, so both functions are __stdcall.
 char __stdcall fn_005476c9(long param_1);

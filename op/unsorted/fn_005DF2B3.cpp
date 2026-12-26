@@ -46,6 +46,40 @@ inline void tOptex::Leave() throw()
 
 #include "unsorted/tMetaClientNewsCtlrC.h"
 
+// FUNCTION: STARFLEETOP 0x005df2b3
+void tMetaClientNewsPanel::fn_005df2b3( const tNewsStory& story )
+{
+	field_d8->fn_005dd3e8( story );
+	field_d8->fn_005dd4bb();
+}
+
+#include "unsorted/fn_004D3143.h"
+
+// The panel's name, defined in unsorted/fn_005DE000.cpp.
+extern std::string g_s00c38af0;
+
+// FUNCTION: STARFLEETOP 0x005df2d0
+void tMetaClientNewsPanel::fn_slot18( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_004d31ed( g_s00c38af0.c_str(), 1, 0, fn_slot17(), fn_slot16() );
+	field_d8->fn_005dd61e();
+	if( !field_d8->fn_005dd4bb() )
+		field_d8->fn_005dd538();
+	guard.Leave();
+}
+
+void fn_004d3306( long arg1 );
+
+// FUNCTION: STARFLEETOP 0x005df35f
+void tMetaClientNewsPanel::fn_slot19( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	field_d8->fn_005dd92c();
+	fn_004d3306( (long) g_s00c38af0.c_str() );
+	guard.Leave();
+}
+
 // HYPOTHESIS: the IDs are the panel's buttons; the other seven arguments are not read.
 // FUNCTION: STARFLEETOP 0x005df3bc
 void tMetaClientNewsPanel::fn_slot14( long id, long, long, long, long, long, long, long )

@@ -14,6 +14,7 @@ public:
 	std::string fn_005c52f6();
 	std::string fn_005c5364();
 	std::string fn_005c53d2();
+	std::string fn_005c5440();
 	std::string fn_005c54ae();
 	std::string fn_005c551c();
 	std::string fn_005c558a();
@@ -130,6 +131,13 @@ std::string fn_005c5062_Holder::fn_005c53d2()
 {
 	tOptex::tGuard guard(&m04);
 	return m434;
+}
+
+// FUNCTION: STARFLEETOP 0x005c5440
+std::string fn_005c5062_Holder::fn_005c5440()
+{
+	tOptex::tGuard guard(&m04);
+	return m444;
 }
 
 // FUNCTION: STARFLEETOP 0x005c54ae

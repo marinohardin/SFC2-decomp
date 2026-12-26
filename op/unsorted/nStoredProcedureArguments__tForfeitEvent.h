@@ -19,7 +19,7 @@ namespace nStoredProcedureArguments { class tForfeitEvent : public nDataStore::t
 		// HYPOTHESIS: the two ints are the coordinates of the hex (0x00550ac3 passes them to
 		// tHexPoint's constructor).
 		tForfeitEvent( nDatabase::tID id, int x, int y );
-		virtual ~tForfeitEvent();
+		// No destructor is declared: 0x00550a7f stores no vtable, as VC6's implicit one.
 
 		// 0x00550a00 and 0x005509e2 stream the members at +0xc and +0x1c through the
 		// tStreamable operators, and nothing else (no base call).

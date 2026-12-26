@@ -10,6 +10,7 @@
 #pragma once
 
 #include <vector>
+#include "unsorted/fn_00553f02_vector.h"
 
 class tClientCharacter;
 
@@ -24,6 +25,12 @@ public:
 	// constructor (0x00595b91) inlines: it copies the empty allocator and clears the pointers.
 	tAddItem( const std::allocator<tClientCharacter>& allocator = std::allocator<tClientCharacter>() ) :
 		field_00( allocator ), field_04( 0 ), field_08( 0 ), field_0c( 0 ) {}
+	// MATCH-ONLY: the copy is the vector's copy constructor (0x00553f02), called on this object;
+	// 0x00553c9e calls it.
+	tAddItem( const tAddItem& other )
+	{
+		((fn_00553f02_vector*)this)->fn_00553f02_vector::fn_00553f02_vector( *(const fn_00553f02_vector*)&other );
+	}
 	~tAddItem();
 
 	std::allocator<tClientCharacter>	field_00;

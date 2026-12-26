@@ -302,25 +302,25 @@ void tAIDesignateTargetsCalc::fn_00521549( long param_1, long param_2, long para
 			pair.field_4 = target;
 			((fn_00488e86_owner*)param_9)->fn_00488e86((int)&pair);
 			fn_00521549(param_1, param_2 + 1, param_3, param_4, param_5, param_6, param_7, param_8, param_9, param_10);
-			((fn_0052203a_vector*)param_9)->fn_0052203a((int*)((TargetPair*)param_9->m_last - 1));
+			((std::vector<fn_00522441_elem>*)param_9)->erase((fn_00522441_elem*)param_9->m_last - 1);
 		}
 	}
 }
 
 #include "unsorted/fn_005717f7_vector.h"
 // HYPOTHESIS: a class of unknown name; only the two vectors destroyed here are known
-class fn_005218c3_owner {
-public:
-	~fn_005218c3_owner();
-	int field_0;
-	int field_4;
-	int field_8;
-	fn_005717f7_vector field_c;
-	int field_1c;
-	int field_20;
-	int field_24;
-	fn_005717f7_vector field_28;
-};
+#include "unsorted/fn_005218c3_owner.h"
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005218c3
 fn_005218c3_owner::~fn_005218c3_owner()

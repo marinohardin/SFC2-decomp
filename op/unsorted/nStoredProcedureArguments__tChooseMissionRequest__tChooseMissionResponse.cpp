@@ -3,6 +3,7 @@
 //	The response to a choose mission request (original file unknown).
 //
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DateAndTime.h"
 
@@ -42,4 +43,15 @@ void tChooseMissionRequest::tChooseMissionResponse::StreamOut( nDataStore::tOutp
 	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
 
 	output << field_10 << field_14 << field_24;
+}
+
+namespace nStoredProcedureArguments
+{
+// FUNCTION: STARFLEETOP 0x0054fe6f
+void tChooseMissionRequest::tChooseMissionResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+
+	field_24 = ( input >> field_10 >> field_14 ).Get() != 0;
+}
 }
