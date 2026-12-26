@@ -303,3 +303,9 @@ int *fn_006c5890(int chat, const char *channel)
 	strcpy(key, channel);
 	return (int *)fn_006bf750((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], key);
 }
+
+// FUNCTION: STARFLEETOP 0x006c58f0
+int fn_006c58f0(int chat, const char *channel)
+{
+	return fn_006c5890(chat, channel) != NULL;
+}
