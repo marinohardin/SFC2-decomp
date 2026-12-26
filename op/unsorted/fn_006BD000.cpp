@@ -350,3 +350,14 @@ int fn_006bde20(void **connection, int id, int **profile)
 		*profile = entry;
 	return entry != 0;
 }
+
+int fn_006bf700(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006bde60
+void fn_006bde60(void **connection, int id)
+{
+	int *state = (int *)*connection;
+	int *profile;
+	if (fn_006bde20(connection, id, &profile))
+		fn_006bf700((fn_006bf5f0_table *)state[0x40c / 4], profile);
+}
