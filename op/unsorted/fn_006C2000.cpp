@@ -363,6 +363,18 @@ int fn_006c2ac0(int *object)
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006c2b20
+int fn_006c2b20(int *buffer)
+{
+	buffer[1] = 0;
+	buffer[2] = 8192;
+	buffer[0] = (int)malloc(buffer[2] + 1);
+	if (!buffer[0])
+		return 0;
+	*(char *)buffer[0] = 0;
+	return 1;
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
