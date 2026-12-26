@@ -392,6 +392,63 @@ unsigned char fn_005ee1f6_owner::fn_005ee872()
 	return result;
 }
 
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tObject_0092deb4.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+tMatchedMission* fn_005edc3b();
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00531000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// HYPOTHESIS: the log text names tMissionCtrlC::SetupTeams(), so this may be that member. It tells
+// the setup script about the player's own team and, when f_05 is set, about the teams of kinds
+// 1 and 3 that have their flag set. f_b4 is the mission's vector of teams.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x005ee894
+void fn_005ee1f6_owner::fn_005ee894()
+{
+	tOptex::tGuard guard( &f_19c );
+	std::string name( "" );
+	std::vector< tPlayingTeamInfo >& teams = (std::vector< tPlayingTeamInfo >&)f_b4;
+	for( std::vector< tPlayingTeamInfo >::iterator team = teams.begin(); team != teams.end(); ++team )
+	{
+		int value = team->field_0x1c;
+		int id = team->field_0x28;
+		name = team->field_0xc;
+		if( team->field_0x2c == ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() )
+		{
+			fn_00404e8a( nLog::info << "MNE: tMissionCtrlC::SetupTeams(): Found my team ", name ) << nLog::report;
+			( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a66b( id );
+			( (tSetupScript &)g_00c2f468 ).fn_005352d5( tString( name ), id, value );
+			fn_005eea68( id, team->field_0x3c, team->field_0x54 );
+		}
+		if( f_05 )
+		{
+			switch( team->field_0x4c )
+			{
+			case 1:
+			case 3:
+				if( team->field_0x54 )
+				{
+					( (tSetupScript &)g_00c2f468 ).fn_005353e7( id, 0, value );
+					fn_005eea68( id, team->field_0x3c, team->field_0x54 );
+				}
+				break;
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: hands the name and the ID of each ship to the setup script, as 0x00480abf does. The
 // symbol table calls this nDataStore::tStreamable::~tStreamable, from the vftable the inlined copy
 // of the ID stores.
@@ -416,6 +473,36 @@ void fn_005ee1f6_owner::fn_005eea68( int param_1, const std::vector< class tShip
 	}
 }
 
+// HYPOTHESIS: takes the request that says a mission is ready to play: keeps the number of its IDs and
+// marks (field_0x50) the teams whose ID is among them and whose flag is not set.
+// FUNCTION: STARFLEETOP 0x005eeb64
+void fn_005ee1f6_owner::fn_005eeb64( const nStoredProcedureArguments::tReadyToPlayRequest& request )
+{
+	tOptex::tGuard guard( &f_19c );
+	if( request.fA == 0 )
+	{
+		gObject_0092deb4->vfunction114( 0 );
+		fn_005ef111( 3 );
+		fn_005eeca9( request.fB.size() );
+		if( !request.fB.empty() )
+		{
+			std::vector< tPlayingTeamInfo >& teams = (std::vector< tPlayingTeamInfo >&)*( (fn_005ee1f6_owner*)fn_005edc3b() )->fn_005ee30a();
+			nStoredProcedureArguments::tReadyToPlayRequest copy( request );
+			for( std::vector< tPlayingTeamInfo >::iterator team = teams.begin(); team != teams.end(); ++team )
+			{
+				if( !team->field_0x54 )
+				{
+					for( std::vector< nDatabase::tID >::iterator id = copy.fB.begin(); id != copy.fB.end(); ++id )
+					{
+						if( team->field_0x2c == *id )
+							team->field_0x50 = 1;
+					}
+				}
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005eeca9
 void fn_005ee1f6_owner::fn_005eeca9( unsigned char value )
 {
@@ -426,6 +513,15 @@ void fn_005ee1f6_owner::fn_005eeca9( unsigned char value )
 unsigned char fn_005ee1f6_owner::fn_005eecb6()
 {
 	return f_198;
+}
+
+// FUNCTION: STARFLEETOP 0x005eecbd
+void fn_005ee1f6_owner::fn_005eecbd( const std::string& text )
+{
+	tOptex::tGuard guard( &f_19c );
+	std::stringstream stream;
+	fn_00404e8a( fn_00404e8a( stream, f_14c ), text ) << std::endl;
+	f_14c = stream.str();
 }
 
 // FUNCTION: STARFLEETOP 0x005eed93

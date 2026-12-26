@@ -12,6 +12,7 @@
 class c_00546027;
 class tObject_0042496f;
 class tStoresState;
+namespace nStoredProcedureArguments { class tReadyToPlayRequest; }
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
 // to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.
@@ -38,8 +39,10 @@ public:
 	void fn_005ee7b7();
 	unsigned char fn_005ee872();
 	void fn_005eea68( int param_1, const std::vector< class tShip > & ships, bool param_3 );
+	void fn_005eeb64( const nStoredProcedureArguments::tReadyToPlayRequest& request );
 	void fn_005eeca9( unsigned char value );
 	unsigned char fn_005eecb6();
+	void fn_005eecbd( const std::string& text );
 	void fn_005eed93();
 	void fn_005eeda7();
 	void fn_005eee39( long value );

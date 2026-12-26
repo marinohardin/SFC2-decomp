@@ -27,6 +27,8 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// Declared so that the class is not abstract; its body still has the name vfunction3.
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		int32u fA;
 		std::vector< nDatabase::tID > fB;
