@@ -14,6 +14,15 @@ char *__stdcall fn_00735170(unsigned long flags)
 	return fn_00735250(0x18, 0, 0, flags, 0, 0, 0, 0, 0);
 }
 
+// FUNCTION: STARFLEETOP 0x00735190
+char *fn_00735190(char *pool)
+{
+	unsigned long flags = *(unsigned short *)(pool + 0x2a) | 0x4000;
+	if (!(flags & 0x11))
+		pool = 0;
+	return fn_00735250(0x18, 0, 0, flags, pool, 0, 0, 0, 0);
+}
+
 // HYPOTHESIS: the count at +0xd8 indexes pairs of words starting at +0x10.
 // FUNCTION: STARFLEETOP 0x00735bf0
 void __fastcall fn_00735bf0(char *stack, unsigned long *result)
