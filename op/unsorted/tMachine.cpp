@@ -10,6 +10,9 @@
 #include "unsorted/c_00678500_assign.h"
 #include "unsorted/c_00c690d0_Object.h"
 #include "unsorted/tControl.h"
+#include "unsorted/tInterpreter.h"
+#include "unsorted/tPushBtnBase.h"
+#include "unsorted/tUIActionBase.h"
 #include "Tiger/tsay.h"
 
 extern c_00c690d0_Object *g_00c690d0;
@@ -99,6 +102,129 @@ bool tMachine::fn_0067f010( tVisGroup *group, int *data )
 		return false;
 	fn_0067f090( group, -2, (*it).second );
 	return true;
+}
+
+// HYPOTHESIS: the object at 0x00c692fc; slot 11 takes the words of an interpreter's answer, the
+// group's id, the interpreter's number and the function to call when it is done.
+class c_00c692fc_Object
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12( int *data, int id, int thread, void (*done)( int, int ) );
+};
+extern c_00c692fc_Object *g_00c692fc;
+void fn_0067ef90( int id, int arg );
+
+// The code starts with a table of big-endian offsets, one for each event.
+inline int fn_0067f090_read( const unsigned char *p )
+{
+	return ( p[ 0 ] << 8 ) + p[ 1 ];
+}
+
+// Runs the code of an event: param_2 is the event, or -1 to go on with the thread numbered
+// param_3, or -2 to start at the offset param_3.
+// HYPOTHESIS: how the table's count is read is not known: the original has its high byte in edx and
+// its low byte in eax, this the other way round (five instructions); the rest is the original's.
+// FUNCTION: STARFLEETOP 0x0067f090
+void tMachine::fn_0067f090( tVisGroup *group, int param_2, int param_3 )
+{
+	tPushBtnBase *button = dynamic_cast< tPushBtnBase * >( (tVisObject *)group );
+	if ( button )
+	{
+		// The notifier its tActionUser (+0x110) follows.
+		tNotifier *notifier = *(tNotifier **)( (char *)button + 0x114 );
+		tUIActionBase *action = dynamic_cast< tUIActionBase * >( notifier );
+		if ( action )
+			action->vfunction3( (char *)button + 0x110, 1, param_2, tString() );	// its tActionUser
+	}
+	if ( !field_54 )
+		return;
+
+	int start = 0;
+	if ( param_2 == -2 )
+	{
+		start = param_3;
+		param_3 = 0;
+	}
+	else if ( param_2 != -1 )
+	{
+		if ( ( (c_tInterpreter_Owner *)group )->fn_0067d930() < 0x99 )
+		{
+			if ( param_2 > 8 )
+				return;
+		}
+		else
+		{
+			int count = fn_0067f090_read( (unsigned char *)field_54 );
+			if ( param_2 > count )
+				return;
+			param_2 += 2;
+		}
+		start = fn_0067f090_read( (unsigned char *)field_54 + param_2 * 2 );
+	}
+	if ( !start && param_2 != -1 )
+		return;
+
+	std::list< tThread * >::iterator it;
+	tInterpreter *thread;
+	tInterpreter_Result result;
+	if ( param_2 == -1 )
+	{
+		if ( !fn_0067f450( it, param_3 ) )
+			return;
+		thread = (tInterpreter *)*it;
+		result = thread->fn_006805d0();
+	}
+	else
+	{
+		thread = new tInterpreter( (c_tInterpreter_Owner *)group, (int)&field_04, (unsigned char *)field_54 );
+		thread->field_04 = field_64++;
+		field_58.push_front( (tThread *)thread );
+		it = field_58.begin();
+		result = thread->fn_00680710( start, param_3 );
+	}
+
+	switch ( result.field_04 )
+	{
+	case 3:
+		if ( !field_68 )
+			return;
+		if ( g_00c692fc )
+			g_00c692fc->vfunction12( result.field_08, ( (c_tInterpreter_Owner *)group )->field_48, thread->field_04, fn_0067ef90 );
+		else
+			field_68 = 0;
+		return;
+	case 2:
+		if ( result.field_14 )
+		{
+			field_68 = result.field_14;
+			int offset = 4;
+			if ( ( (c_tInterpreter_Owner *)group )->fn_0067d930() < 0x99 )
+				offset = 0;
+			if ( !( (unsigned char *)field_54 )[ offset + 0x10 ] && !( (unsigned char *)field_54 )[ offset + 0x11 ] )
+				field_68 = 0;
+			else
+				fn_0067f090( group, 8, 0 );
+		}
+	case 0:
+		delete (tInterpreter *)*it;
+		field_58.erase( it );
+		break;
+	case 4:
+		return;
+	}
+	if ( param_2 == 8 && field_68 )
+		field_68 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0067f400

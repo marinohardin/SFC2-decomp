@@ -23,8 +23,19 @@ public:
     int field_48;    // HYPOTHESIS: the id 0x0067d930 looks up
 };
 
+// HYPOTHESIS: what a run of the interpreter answers; 0x0067f090 copies it as six words and reads
+// the state (0 to 4), the address of the words at +8 and the word at +0x14.
+struct tInterpreter_Result
+{
+    int field_00;
+    int field_04;
+    int field_08[3];
+    int field_14;
+};
+
 class tInterpreter
 {
+    friend class tMachine;    // HYPOTHESIS: 0x0067f090 numbers the interpreter it makes (+4)
 public:
     tInterpreter( c_tInterpreter_Owner *owner, int a, unsigned char *code );
     virtual ~tInterpreter();  // deleting form at 0x00682bf0
@@ -32,6 +43,8 @@ public:
     int fn_00680480();
     void fn_00680550( int value );
     int fn_00680570();
+    tInterpreter_Result fn_006805d0();    // HYPOTHESIS: goes on where the code stopped
+    tInterpreter_Result fn_00680710( int start, int value );    // HYPOTHESIS: runs the code from an offset
 
     iTruth fn_00681aa0( int op, tString *right, tString *left );
     void fn_00681d60( int op );
