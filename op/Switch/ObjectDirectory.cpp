@@ -62,26 +62,6 @@ inline nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAdd
 }
 
 // The SDK's inline tOptex members, which Optex.h only declares.
-inline tOptex::~tOptex()
-{
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections && fpSharedInfo != NULL )
-			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
-		if( fEvent != NULL )
-			::CloseHandle( fEvent );
-		if( fFileMapping == NULL )
-		{
-			delete fpSharedInfo;
-		}
-		else
-		{
-			::UnmapViewOfFile( fpSharedInfo );
-			::CloseHandle( fFileMapping );
-		}
-	}
-}
-
 inline bool tOptex::TryEnter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
@@ -229,11 +209,6 @@ typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > iJobs;
 // MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
 typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > iSharedMap;
 
-// MATCH-ONLY: the map whose insert (0x0072a490) the original shares, folded, with the directory's
-// map of names; declared as a specialization, so that VC6 calls it and emits no copy of it.
-typedef std::map< nDatabase::tID, nDatabase::tDatabaseObject* > iSharedObjects;
-template<> iSharedObjects::_Pairib iSharedObjects::insert( const iSharedObjects::value_type& value );
-
 // MATCH-ONLY: the map's iterator step, by the copy the original calls.
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
 {
@@ -356,7 +331,11 @@ void tObjectDirectory::fn_slot16( const tUniqueName& name, tDataHandler *handler
 	fn_00718510( fn_00716040( nLog::info, (int32u*)&name ) << " is made public under ", result.Get() ) << nLog::report;
 }
 
-// The casts name the callees by the classes that claim them.
+// The casts name the callees by the classes that claim them. The first address is built and never
+// used, as in the original.
+// HYPOTHESIS: every instruction agrees. Two callees' names keep it short of exact: the evidence
+// lists tOptex::tGuard's destructor (0x00429a18) under a library name too, and the map's insert
+// (0x0072a490) under the name of another map, whose copy the original shares, folded.
 // FUNCTION: STARFLEETOP 0x00728b90
 tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot26( const tUniqueName& name, const tAddress& address )
 {
@@ -420,6 +399,28 @@ void tObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 	nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 635 );
 	failed.ReportException();
 }
+}
+
+// MATCH-ONLY: the SDK's inline tOptex destructor, defined after its uses: the original keeps the
+// exception state current for its call (0x00728f1d), as for one that may throw.
+inline tOptex::~tOptex()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
 }
 
 // MATCH-ONLY: the SDK's inline tOptex::Leave, defined after its uses: the original calls it and
