@@ -32,6 +32,7 @@ public:
 	virtual ~tDrawHTML();
 	tDrawHTML *fn_0068ef20( unsigned char flags );
 	void fn_0068d800();	// HYPOTHESIS: empties the page; the destructor calls it first
+	void fn_0068d900();	// HYPOTHESIS: starts a new text line with the page's settings
 
 	std::vector<tHTMLLine*>	field_04;
 	tRect	field_14;	// HYPOTHESIS: the page's area, 250 by 100 at first

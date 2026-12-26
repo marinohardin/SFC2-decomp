@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TTEXTLINE_NOTHROW_CONSTRUCTOR	// MATCH-ONLY: see unsorted/tTextLine.h
+#define THTMLLINE_SHORT_LINK	// MATCH-ONLY: see unsorted/tHTMLLine.h
 #include "unsorted/tDrawHTML.h"
 
 // FUNCTION: STARFLEETOP 0x0068d680
@@ -48,4 +50,16 @@ void fn_0068d830_Item::fn_0068d830( tRect rect )
 	int height = bottom - top;
 	int width = right - left;
 	((tDrawHTML *)this)->field_14.mSet( 0, 0, width < 0 ? 0 : width, height < 0 ? 0 : height );
+}
+
+// FUNCTION: STARFLEETOP 0x0068d900
+void tDrawHTML::fn_0068d900()
+{
+	tTextLine *line = new tTextLine( (int)this, field_14.mWidth() );
+	line->fn_0068bdb0( new tTextSegment, (int)&field_8c );
+	// MATCH-ONLY: the cast names the vector's folded members by the element type the symbol table
+	// knows them under.
+	( (std::vector<tCoopThread *> *)&field_04 )->push_back( (tCoopThread *)line );
+	line->vfunction8( (int)&field_84 );
+	line->vfunction9( (int)&field_8c, field_2c, field_30 );
 }

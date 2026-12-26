@@ -27,3 +27,23 @@ void tTextSegment::fn_0068c940( const fn_0068bb30_State *state )
 	font.mSetFontID( state->field_00 & 0xffffff );
 	field_32 = font.mGetTextWidth( field_44.mWideStr() );
 }
+
+// Splits the text at its last space: this segment keeps the part before it, and the part after it
+// goes to a new segment, which is returned.
+// FUNCTION: STARFLEETOP 0x0068c9d0
+tTextSegment *tTextSegment::fn_0068c9d0()
+{
+	tTextSegment *result = 0;
+	int pos = field_44.rfind( " ", field_44.mStrLen() - 1 );
+	if ( pos >= 0 )
+	{
+		tString part = field_44.substr( pos + 1, field_44.mStrLen() - pos + 1 );
+		field_44 = field_44.substr( 0, pos );
+		fn_0068c940( (fn_0068bb30_State *)&field_38 );
+		result = new tTextSegment;
+		result->vfunction2( (int)&field_38, field_04 );
+		result->field_44 = part;
+		result->fn_0068c940( (fn_0068bb30_State *)&field_38 );
+	}
+	return result;
+}

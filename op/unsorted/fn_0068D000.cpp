@@ -4,11 +4,23 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define THTMLSEGMENT_INLINE_CONSTRUCTOR 1
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "Tiger/tUniFont.h"
+#include "unsorted/tTextLine.h"	// fn_0068bb30_State
 #include "unsorted/tImageSegment.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include "unsorted/tScrollBar.h"	// c_tScrollBar_FieldA8
 
 int fn_00675ec0( const tString &name );
+
+// FUNCTION: STARFLEETOP 0x0068d1c0
+void tTextSegment::fn_0068d1c0( unsigned short c, const fn_0068bb30_State *state )
+{
+	tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	font.mSetFontID( state->field_00 & 0xffffff );
+	field_32 += font.mGetCharWidth( c );
+	field_44 += c;
+}
 
 // HYPOTHESIS: the image's name is the part of src between the last separator and the dot after it.
 // FUNCTION: STARFLEETOP 0x0068d250
