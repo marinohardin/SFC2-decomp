@@ -190,6 +190,13 @@ bool tState_Skirmish::fn_004824f6()
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x00482671
+void tState_Skirmish::fn_00482671()
+{
+	( (tSkirmConnector *)field_0x1154 )->fn_00482d36();
+	field_0x1151 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00482688
 void tState_Skirmish::fn_00482688()
 {

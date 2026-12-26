@@ -52,6 +52,22 @@ void fn_004587a5_Object::fn_0045b97d()
 // hidden result pointer out as a parameter, so the call goes through the by-value type.
 typedef tMatchedMission (fn_00427145_Owner::*fn_0045ba1b_byValue)();
 
+// HYPOTHESIS: the map's entries are the five fields in order.
+// FUNCTION: STARFLEETOP 0x0045ba15
+const tNetMsg::tMapItem *tNetMsg_kTeamScriptDescription::mGetMap(void) const
+{
+	static tNetMsg::tMapItem map[] =
+	{
+		MAKE_NMMI(tNetMsg_kTeamScriptDescription, fTeam),
+		MAKE_NMMI(tNetMsg_kTeamScriptDescription, fRace),
+		MAKE_NMMI(tNetMsg_kTeamScriptDescription, fHumanControlled),
+		MAKE_NMMI(tNetMsg_kTeamScriptDescription, fTeamActorID),
+		MAKE_NMMI(tNetMsg_kTeamScriptDescription, fTeamTag),
+		{	0, 0	}	// Terminator
+	};
+	return map;
+}
+
 // HYPOTHESIS: picks a race at random for a team of the script. The high word of the first argument is
 // the kind of choice and the low word a team; the second is a mask of the races allowed. The kinds
 // go by the race of that team in the mission, by its tensions with the others (friends or enemies)

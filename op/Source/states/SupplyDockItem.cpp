@@ -158,6 +158,9 @@ tSupplyDockShuttles::tSupplyDockShuttles( long arg1, long arg2, long arg3, long 
 // not written yet.
 void fn_004d33d4( long id, tString text );
 
+// The base's implicit destructor, which only destroys the member at +0x10.
+// FUNCTION: STARFLEETOP 0x0048628e ??1tSupplyDockItem@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00486296
 void tSupplyDockShuttles::vfunction3()
 {
