@@ -132,6 +132,35 @@ void fn_00733400()
 	LeaveCriticalSection(&g_00c819c0);
 }
 
+extern char *g_00c7fe6c;
+
+// HYPOTHESIS: a timed-out pool goes on a waiting list at +0x1f8.
+// FUNCTION: STARFLEETOP 0x00733430
+int fn_00733430(char *pool)
+{
+	int result = 1;
+	DWORD timeout = pool && !(pool[0x2a] & 0x10) ? 1000 : INFINITE;
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	if (!g_00c7fe60)
+	{
+		g_00c7fe60 = CreateEventA(0, FALSE, TRUE, 0);
+		if (!g_00c7fe60)
+			result = 0;
+	}
+	LeaveCriticalSection(&g_00c81980);
+	if (result && WaitForSingleObject(g_00c7fe60, timeout) == WAIT_TIMEOUT && pool)
+	{
+		if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+			return 0;
+		*(char **)(pool + 0x1f8) = g_00c7fe6c;
+		g_00c7fe6c = pool;
+		LeaveCriticalSection(&g_00c81980);
+		result = -1;
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x00733500
 void fn_00733500()
 {
