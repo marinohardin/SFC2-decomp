@@ -42,6 +42,7 @@ int fn_006cb690(fn_006cc070_owner *owner);
 int fn_006cb740(fn_006cc070_owner *owner, const char *filter);
 void fn_006cb8e0(fn_006cc070_owner *owner, int param_1);
 void fn_006cb900(int *state);
+int fn_006cc460(fn_006cc070_owner *owner);
 int fn_006cc4f0(fn_006cc070_owner *owner);
 void fn_006ccfc0(unsigned char *data, int length, char *text);
 // HYPOTHESIS: the parameter types; the call shows two pointers, each followed by a length.
@@ -514,5 +515,115 @@ int fn_006cbb10(void *object)
 	case 3:
 		return fn_006cc0f0(owner);
 	}
+	return 0;
+}
+
+// HYPOTHESIS: collects the answers to the broadcast; three seconds after it was sent, closes the
+// socket and goes on to query the servers found.
+// FUNCTION: STARFLEETOP 0x006cbb60
+int fn_006cbb60(fn_006cc070_owner *owner)
+{
+	fd_set set;
+	timeval timeout = {0, 0};
+	char buffer[1500];
+	sockaddr_in from;
+	int fromlen = sizeof(from);
+	int result;
+
+	for (;;)
+	{
+		FD_ZERO(&set);
+		FD_SET(owner->field_88, &set);
+		result = select(FD_SETSIZE, &set, 0, 0, &timeout);
+		if (result == SOCKET_ERROR || result == 0)
+			break;
+		result = recvfrom(owner->field_88, buffer, sizeof(buffer) - 1, 0, (sockaddr *)&from, &fromlen);
+		if (result == SOCKET_ERROR)
+			continue;
+		if (strstr(buffer, "\\final\\") != 0)
+			fn_006cbad0(owner, from.sin_addr.s_addr, ntohs(from.sin_port), 5);
+	}
+	if (GetTickCount() - owner->field_8c > 3000)
+	{
+		closesocket(owner->field_88);
+		owner->field_88 = INVALID_SOCKET;
+		fn_006cb8e0(owner, 3);
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the bytes received from the master server that are not used yet, and their number. The
+// size is the 0x7ff the receive call allows, and one.
+extern char g_00c7e208[0x800];
+extern int g_00c7ea5c;
+
+int fn_006cbea0(fn_006cc070_owner *owner, char *data, int length);
+
+// HYPOTHESIS: receives a part of the master server's list and makes an entry for each address and
+// port in it (six bytes); lists of the kinds 6 and 7 go to fn_006cbea0.
+// FUNCTION: STARFLEETOP 0x006cbc60
+int fn_006cbc60(fn_006cc070_owner *owner)
+{
+	fd_set set;
+	timeval timeout = {0, 0};
+	int result;
+	char *data;
+	unsigned long address;
+	unsigned short port;
+
+	FD_ZERO(&set);
+	FD_SET(owner->field_88, &set);
+	result = select(FD_SETSIZE, &set, 0, 0, &timeout);
+	if (result <= 0)
+		return 0;
+	result = recv(owner->field_88, g_00c7e208 + g_00c7ea5c, sizeof(g_00c7e208) - 1 - g_00c7ea5c, 0);
+	if (result == SOCKET_ERROR || result == 0)
+	{
+		closesocket(owner->field_88);
+		owner->field_88 = INVALID_SOCKET;
+		g_00c7ea5c = 0;
+		fn_006cc460(owner);
+		fn_006cb8e0(owner, 3);
+		return 3;
+	}
+	g_00c7ea5c += result;
+	data = g_00c7e208;
+	while (data - g_00c7e208 <= g_00c7ea5c - 6)
+	{
+		if (strncmp(data, "\\final\\", 7) == 0 || owner->field_74 != 0)
+		{
+			closesocket(owner->field_88);
+			owner->field_88 = INVALID_SOCKET;
+			g_00c7ea5c = 0;
+			if (owner->field_90 != 6 && owner->field_90 != 7)
+				fn_006cb8e0(owner, 3);
+			else
+				fn_006cb8e0(owner, 0);
+			return 0;
+		}
+		if (g_00c7ea5c < 6)
+			break;
+		if (owner->field_90 != 6 && owner->field_90 != 7)
+		{
+			memcpy(&address, data, 4);
+			data += 4;
+			memcpy(&port, data, 2);
+			data += 2;
+			if (fn_006cba70(owner, address, ntohs(port), owner->field_98) == -1)
+				fn_006cbad0(owner, address, ntohs(port), owner->field_90);
+		}
+		else
+		{
+			result = fn_006cbea0(owner, data, g_00c7ea5c - (data - g_00c7e208));
+			if (result < 0)
+				owner->field_74 = 1;
+			else if (result == 0)
+				break;
+			else
+				data += result;
+		}
+	}
+	g_00c7ea5c -= data - g_00c7e208;
+	memmove(g_00c7e208, data, g_00c7ea5c);
 	return 0;
 }
