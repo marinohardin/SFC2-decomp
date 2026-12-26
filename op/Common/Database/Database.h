@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <iosfwd>
 #include <map>
 #include <string>
 #include <vector>
@@ -45,14 +46,39 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 {
 public:
 	tStreamDatabaseStorage( const std::string& name );
+	virtual ~tStreamDatabaseStorage();	// 0x0070b3f0
+
 	virtual void RecoverData( tDatabase* pDatabase );	// 0x0070bc80
-	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
-	// (0x0070ca70); the members are not known, padded to the 4 bytes the tree's node gives it
-	// after the tID (its colour byte is at +0x20, read at 0x00706bab).
+	virtual void Store( const tID& id );	// 0x0070bcf0
+	virtual tID AddToStorage( tDatabaseObject* pObject );	// 0x0070bf70
+	virtual void Free( tID id );	// 0x0070c490
+	virtual void CompactDatabaseFile();	// 0x0070b560
+
+	// The entry of the storage's index and of its free list, 0x28 bytes.
+	// HYPOTHESIS: the members' names and what field_24 is; the offsets and sizes are those
+	// CompactDatabaseFile and ReleaseObjectsFromMemory use, field_08 what SetStreamPos takes.
 	class tBlock
 	{
-		char				fPad_members[4];
+	public:
+		std::streampos SetStreamPos( std::streampos pos );	// 0x0070b600
+
+		// HYPOTHESIS: inline accessors, whose names are not known. With plain member accesses VC6
+		// expands calls in CompactDatabaseFile and ReleaseObjectsFromMemory that the original makes.
+		void fn_0070b560_set00( bool value )	{ field_00 = value; }
+		void fn_0070b560_set04( int32u value )	{ field_04 = value; }
+		tDatabaseObject* fn_0070b630_get20() const	{ return field_20; }
+
+		bool				field_00;
+		int32u				field_04;
+		std::streampos		field_08;
+		tDatabaseObject*	field_20;
+		int32u				field_24;
 	};
+
+protected:
+	void ReleaseObjectsFromMemory();	// 0x0070b630
+	void CreateFileA();	// 0x0070b740
+	void SaveObjectsToFile();	// 0x0070bd10
 
 private:
 	// HYPOTHESIS: a node of the tree whose head is at +0x20, as 0x0070bc80 walks it (the _Isnil
@@ -89,12 +115,27 @@ private:
 		}
 	}
 
-	// HYPOTHESIS: the other members are unknown; padded to the 0x40 bytes the original allocates
-	// for this class (New and Load).
-	char					fPad_04[0x20 - sizeof( tDatabaseStorage )];
-	tObjectNode*			field_20;
-	char					fPad_24[0x40 - 0x24];
+	// MATCH-ONLY: RecoverData walks the index from its head node, the tree's first pointer (+0x20).
+	tObjectNode* fn_0070bc80_head()	{ return *(tObjectNode**)( (char*)&field_1c + 4 ); }
+	__declspec( property( get = fn_0070bc80_head ) ) tObjectNode* field_20;
+
+	// HYPOTHESIS: the members' names; field_18 is not known. The types are those the destructor
+	// (0x0070b3f0) destroys, up to the 0x40 bytes the original allocates (New and Load).
+	bool					field_04;	// the destructor compacts the file when it is set
+	std::string				field_08;
+	int32u					field_18;
+#if !defined( fn_007073a0_OPAQUE_INDEX )
+	std::map< tID, tBlock >	field_1c;
+	std::vector< tBlock >	field_30;
+#else
+	// MATCH-ONLY: unsorted/fn_00707000.cpp specializes the map's pair (0x007073a0) after this class,
+	// which VC6 refuses once a map member has instantiated it.
+	char					field_1c[0x14];
+	char					field_30[0x10];
+#endif
 };
+
+typedef char tStreamDatabaseStorage_size_is_0x40[sizeof( tStreamDatabaseStorage ) == 0x40 ? 1 : -1];
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is

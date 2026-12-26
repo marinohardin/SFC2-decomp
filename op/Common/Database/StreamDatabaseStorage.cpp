@@ -1,8 +1,67 @@
 // Unit:      Common/Database/StreamDatabaseStorage.cpp
 #include "Common/Database/Database.h"
+#include "Common/Database/DatabaseObject.h"
+
+// The index's iterator increment.
+// MATCH-ONLY: written inline, where op/xtree leaves it out of line: ReleaseObjectsFromMemory has it
+// expanded in its first loop, and the other functions here call it (0x0070d680).
+typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock >::_Imp fn_0070d680_tree;
+template<> inline void fn_0070d680_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
 
 namespace nDatabase
 {
+
+// FUNCTION: STARFLEETOP 0x0070b2e0
+// FUNCTION: STARFLEETOP 0x0070b3f0
+tStreamDatabaseStorage::~tStreamDatabaseStorage()
+{
+	if( field_04 )
+		CompactDatabaseFile();
+	else
+		SaveObjectsToFile();
+
+	ReleaseObjectsFromMemory();
+}
+
+// FUNCTION: STARFLEETOP 0x0070b560
+void tStreamDatabaseStorage::CompactDatabaseFile()
+{
+	field_30.clear();
+
+	for( std::map< tID, tBlock >::iterator it = field_1c.begin(); it != field_1c.end(); ++it )
+	{
+		it->second.fn_0070b560_set00( true );
+		it->second.fn_0070b560_set04( 0 );
+		it->second.SetStreamPos( 0 );
+	}
+
+	CreateFileA();
+	SaveObjectsToFile();
+}
+
+// FUNCTION: STARFLEETOP 0x0070b630
+void tStreamDatabaseStorage::ReleaseObjectsFromMemory()
+{
+	for( std::map< tID, tBlock >::iterator it = field_1c.begin(); it != field_1c.end(); it++ )
+	{
+		delete it->second.fn_0070b630_get20();
+	}
+
+	field_1c.clear();
+	field_30.clear();
+}
 
 // FUNCTION: STARFLEETOP 0x0070bc80
 void tStreamDatabaseStorage::RecoverData( tDatabase* pDatabase )

@@ -362,6 +362,9 @@ template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P )
 }
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
+// MATCH-ONLY: the value's destructor (0x0070ca70) carries the name of the storage's block map, whose
+// value is 8-byte aligned; the pack keeps this tree's value at +0xc.
+#pragma pack(push, 4)
 struct fn_00706fa0_Node
 {
     fn_00706fa0_Node* left;
@@ -369,6 +372,7 @@ struct fn_00706fa0_Node
     fn_00706fa0_Node* right;
     std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> value;
 };
+#pragma pack(pop)
 
 class fn_00706fa0_Tree
 {
