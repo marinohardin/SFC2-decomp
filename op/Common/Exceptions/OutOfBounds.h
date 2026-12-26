@@ -18,6 +18,11 @@ namespace nException
 	public:
 		tOutOfBounds( const char* object, int32 min, int32 max, int32 value, const char* file, int32 lineNumber );
 		tOutOfBounds( const tOutOfBounds& other );
+#ifdef EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR
+		// MATCH-ONLY: the compiler's implicit destructor, declared for the units that name it only in
+		// the tables of what they throw; the game's copy is 0x005b3315 (unsorted/nException__tOutOfBounds.cpp).
+		virtual ~tOutOfBounds() throw();
+#endif
 
 		const char* fObject;
 		int32 fMin;
