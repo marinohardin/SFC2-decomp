@@ -485,6 +485,35 @@ void __stdcall fn_005fad10(int, int, int, int, int, int)
 {
 }
 
+// HYPOTHESIS: the class is tMetaClientChatCtlrC, by the members it calls; the claimed caller
+// 0x005faf4d has this name in its symbol.
+class fn_005fad13_owner
+{
+public:
+	void fn_005fad13(int a1, int a2, int a3);
+};
+
+// Tells the player whether the channel was joined, which a2 says, and keeps its name.
+// HYPOTHESIS: a3 is the channel's name, a C string.
+// MATCH-ONLY: the casts name the members by the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x005fad13
+void fn_005fad13_owner::fn_005fad13(int a1, int a2, int a3)
+{
+	if( a2 )
+	{
+		std::stringstream stream;
+		stream << "Communications channel: " << (const char*)a3 << " joined";
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( stream.str(), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f3 ) );
+		( (tMetaClientChatCtlrC*)this )->fn_005f9602( std::string( (const char*)a3 ) );
+	}
+	else
+	{
+		std::stringstream stream;
+		stream << "Failed to join Communications channel: " << (const char*)a3;
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( stream.str(), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f2 ) );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005fae90
 void fn_005fae90(int a1, int a2, int a3, int a4, fn_005fa766_owner * a5)
 {
@@ -529,13 +558,6 @@ void fn_005faf34(int a1, int a2, int a3, int a4, tEntityControlShip * a5)
 {
 	a5->tEntityControlShip::fn_004177c8(a1, a2, a3, a4);
 }
-
-// HYPOTHESIS: the class of the callee and all argument types are unknown.
-class fn_005fad13_owner
-{
-public:
-	void fn_005fad13(int a1, int a2, int a3);
-};
 
 // FUNCTION: STARFLEETOP 0x005faf4d
 void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
