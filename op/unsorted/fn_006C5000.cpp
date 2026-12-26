@@ -190,3 +190,12 @@ int fn_006c5500(const char *name)
 		sum += tolower(c);
 	return sum % 127;
 }
+
+// FUNCTION: STARFLEETOP 0x006c5540
+void fn_006c5540(void *entry)
+{
+	int *state = (int *)entry;
+	free((void *)state[0xd4 / 4]);
+	if (state[0xb0 / 4])
+		fn_006bf660((fn_006bf5f0_table *)state[0xb0 / 4]);
+}
