@@ -27,7 +27,7 @@ public:
 	void fn_006ce5f0(unsigned int timeout);
 	int fn_006ce750(const char* data, int length, int* sent);
 	int fn_006ce800(char* data, int length, int* received);
-	int fn_006ce8c0();
+	void fn_006ce8c0();
 
 	char	pad04[4];
 	CRITICAL_SECTION	m_08;
