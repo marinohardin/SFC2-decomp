@@ -478,3 +478,55 @@ void fn_006c2dd0(int *buffer, int count)
 	memmove((char *)buffer[0], (char *)buffer[0] + count, buffer[1]);
 	((char *)buffer[0])[buffer[1]] = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006c2e00
+void fn_006c2e00(SOCKET socket, int *readable, int *writable, int *error)
+{
+	fd_set readSet, writeSet, errorSet;
+	fd_set *r, *w, *e;
+	if (readable) {
+		readSet.fd_array[0] = socket;
+		readSet.fd_count = 1;
+		r = &readSet;
+	}
+	else
+		r = NULL;
+	if (writable) {
+		writeSet.fd_array[0] = socket;
+		writeSet.fd_count = 1;
+		w = &writeSet;
+	}
+	else
+		w = NULL;
+	if (error) {
+		errorSet.fd_array[0] = socket;
+		errorSet.fd_count = 1;
+		e = &errorSet;
+	}
+	else
+		e = NULL;
+	timeval timeout;
+	timeout.tv_sec = 0;
+	timeout.tv_usec = 0;
+	int count = select(FD_SETSIZE, r, w, e, &timeout);
+	if (count == SOCKET_ERROR)
+		return;
+	if (readable) {
+		if (count > 0 && FD_ISSET(socket, r))
+			*readable = 1;
+		else
+			*readable = 0;
+	}
+	if (writable) {
+		if (count > 0 && FD_ISSET(socket, w))
+			*writable = 1;
+		else
+			*writable = 0;
+	}
+	if (error) {
+		if (count > 0 && FD_ISSET(socket, e))
+			*error = 1;
+		else
+			*error = 0;
+	}
+}
