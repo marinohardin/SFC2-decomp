@@ -85,11 +85,12 @@ struct fn_006cd630_owner
 	void*	m_ec;
 };
 
-// HYPOTHESIS: the types of the second and third parameters, which are only passed on here.
+// HYPOTHESIS: the types of the second and third parameters: an address and the reply's text.
 void fn_006cd6a0(fn_006cd630_owner* owner, void* a2, void* a3, char* buffer);
 
 #include "unsorted/fn_006ccb20_record.h"
 
+void fn_006ccfc0(unsigned char *data, int length, char *text);
 void fn_006cd630(fn_006cd630_owner* owner, void* a2, void* a3);
 void fn_006cd7e0(fn_006cd630_owner* owner, void* a2, void* a3);
 void fn_006cd850(fn_006cd630_owner* owner, void* a2, void* a3);
@@ -215,6 +216,46 @@ void fn_006cd630(fn_006cd630_owner* owner, void* a2, void* a3)
 	fn_006cd6a0(owner, a2, a3, buffer);
 }
 
+// HYPOTHESIS: adds a text to the reply. When the two do not fit in one packet, the reply is sent
+// first; a text too long for any packet is split in front of its last key that fits.
+// FUNCTION: STARFLEETOP 0x006cd6a0
+void fn_006cd6a0(fn_006cd630_owner* owner, void* a2, void* a3, char* buffer)
+{
+	char *at;
+	char *lastKey;
+	int count = 0;
+
+	if (strlen((char *)a3) + strlen(buffer) < 1350)
+	{
+		strcat((char *)a3, buffer);
+		return;
+	}
+	if (strlen(buffer) > 1350)
+	{
+		lastKey = at = buffer;
+		for (; at - buffer < 1350; at++)
+		{
+			if (*at == '\\')
+			{
+				if (count % 2 == 0)
+					lastKey = at;
+				count++;
+			}
+		}
+		if (lastKey == buffer)
+			return;
+		*lastKey = 0;
+		fn_006cd6a0(owner, a2, a3, buffer);
+		*lastKey = '\\';
+		fn_006cd6a0(owner, a2, a3, lastKey);
+	}
+	else
+	{
+		fn_006cd590((fn_006ccb20_record *)owner, (sockaddr_in *)a2, (char *)a3);
+		strcpy((char *)a3, buffer);
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006cd7e0
 void fn_006cd7e0(fn_006cd630_owner* owner, void* a2, void* a3)
 {
@@ -248,6 +289,53 @@ void fn_006cd930(fn_006cd630_owner* owner, void* a2, void* a3, char* text)
 		sprintf(buffer, "\\echo\\%s", text);
 		fn_006cd6a0(owner, a2, a3, buffer);
 	}
+}
+
+// HYPOTHESIS: ends the reply: the answer to a challenge, when one came, then the final key.
+// HYPOTHESIS: not exact: when there is no challenge the original loads buffer into esi before to
+// into edi; this build loads the same two registers in the other order.
+// FUNCTION: STARFLEETOP 0x006cd990
+void fn_006cd990(fn_006ccb20_record *record, sockaddr_in *to, char *buffer, char *value)
+{
+	int length;
+	char data[128];
+	char encoded[200];
+	char text[256];
+
+	if (*value != 0)
+	{
+		if ((length = strlen(value)) > 128)
+			return;
+		strcpy(data, value);
+		fn_006cd0a0((unsigned char *)record->field_48, strlen(record->field_48), (unsigned char *)data, length);
+		fn_006ccfc0((unsigned char *)data, length, encoded);
+		// MATCH-ONLY: the cast hides the "..." of sprintf. Before a variadic call the compiler pops
+		// the arguments of the calls above at once; the original pops them later, as fn_006cb740 does.
+		((int (*)(char *, const char *, const char *))sprintf)(text, "\\validate\\%s", encoded);
+		fn_006cd6a0((fn_006cd630_owner *)record, to, buffer, text);
+	}
+	sprintf(text, "\\final\\");
+	fn_006cd6a0((fn_006cd630_owner *)record, to, buffer, text);
+	fn_006cd590(record, to, buffer);
+}
+
+// HYPOTHESIS: the original calls GetTickCount through its import thunk, not the import
+// pointer, so it saw a prototype without dllimport.
+extern "C" DWORD WINAPI GetTickCount(void);
+
+extern sockaddr_in g_00c7ed70;
+
+// HYPOTHESIS: sends the heartbeat to the master server and records when.
+// FUNCTION: STARFLEETOP 0x006cdaa0
+void fn_006cdaa0(fn_006ccb20_record *record, int param_2)
+{
+	char buffer[256];
+
+	sprintf(buffer, "\\heartbeat\\%d\\gamename\\%s", record->field_e4, record->field_08);
+	if (param_2 != 0)
+		strcat(buffer, "\\statechanged\\");
+	sendto(record->field_04, buffer, strlen(buffer), 0, (sockaddr *)&g_00c7ed70, sizeof(sockaddr_in));
+	record->field_d8 = GetTickCount();
 }
 
 #include "unsorted/fn_006cdd20_owner.h"
