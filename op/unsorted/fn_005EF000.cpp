@@ -111,6 +111,60 @@ void fn_005ee1f6_owner::fn_005ef0df( long milliseconds )
 	f_184 = milliseconds / 1000 + 5;
 }
 
+#include "unsorted/fn_005eccbb_Object.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tWinClock.h"
+
+// HYPOTHESIS: enters a state of the briefing and, while the object at 0x0090b730 is in its state 5,
+// puts up the text and the two countdowns of states 1 and 2, or ends the pre-briefing in state 3.
+// FUNCTION: STARFLEETOP 0x005ef111
+void fn_005ee1f6_owner::fn_005ef111( int state )
+{
+	tOptex::tGuard guard( &f_19c );
+	f_194 = f_190->GetCurrentSystemTime();
+	f_17c = state;
+	if ( gObject_0090b730.fn_0060ca4f() != 5 )
+		return;
+
+	fn_005eccbb_Object briefing;
+	std::string scanners( "          Long range scanners at maximum strength. . ." );
+	std::string analyzing( "          Analyzing warp signatures. . ." );
+	std::string standby( "           Standby for mission briefing. . ." );
+	switch ( f_17c )
+	{
+	case 1:
+		briefing.fn_005ecd58();
+		fn_005eed93();
+		fn_005eecbd( "" );
+		fn_005eecbd( scanners );
+		fn_005eecbd( "" );
+		fn_005eecbd( analyzing );
+		fn_005eecbd( "" );
+		fn_005eeda7();
+		f_188 = f_180;
+		fn_005eee39( f_188 );
+		fn_005eef89();
+		fn_005eeee1( 0 );
+		fn_005ef01b();
+		break;
+	case 2:
+		briefing.fn_005ecd58();
+		fn_005eecbd( "" );
+		fn_005eecbd( standby );
+		fn_005eecbd( "" );
+		fn_005eeda7();
+		fn_005eee39( 0 );
+		fn_005eef89();
+		f_18c = f_184;
+		fn_005eeee1( f_18c );
+		fn_005ef01b();
+		break;
+	case 3:
+		briefing.fn_005ecde8();
+		break;
+	}
+}
+
 #include "unsorted/fn_005ef71a_object.h"
 
 class tMatchedMission;

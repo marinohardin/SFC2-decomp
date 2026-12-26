@@ -23,20 +23,20 @@ std::string g_00c393b0 = "Briefing_Timer_A";
 // FUNCTION: STARFLEETOP 0x005ecbad
 std::string g_00c39398 = "Briefing_Timer_B";
 
-// HYPOTHESIS: an unnamed class holding a string and the value fn_005eccfd returns (-2 until then);
-// neither the exe nor the symbol table names it.
-class fn_005eccbb_Object
-{
-public:
-    fn_005eccbb_Object();
-    long fn_005eccfd();
-    void fn_005ecc09(char *buffer);
-    void fn_005ecd58();
-    void fn_005ecde8();
+#include "unsorted/fn_005eccbb_Object.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
 
-    std::string field_0;
-    long field_10;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the file name of the side's pre-briefing, from a letter for the value at +0x10.
 // FUNCTION: STARFLEETOP 0x005ecc09
