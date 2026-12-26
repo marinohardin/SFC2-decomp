@@ -158,8 +158,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0053aa7a	FUN_0053aa7a	unsorted/tMetaMapHex.cpp	reference-only	99.815	1	1	
 0x0053baaf	FUN_0053baaf	unsorted/fn_0053B000.cpp	structural	65.385	27	0	
 0x0053f34e	FUN_0053f34e	unsorted/fn_0053F000.cpp	structural	64.000	27	0	
-0x00541f81	FUN_00541f81	unsorted/tServCharacter.cpp	reference-only	99.979	1	7	evidence: the source names the table's symbol at 0x004296c8, 0x00429a18 and the scorer knows it elsewhere
-0x0054231a	tServCharacter::vfunction2_for_tStreamable	unsorted/tServCharacter.cpp	reference-only	99.976	1	3	evidence: the source names the table's symbol at 0x004296c8, 0x00429a18 and the scorer knows it elsewhere
 0x0054313e	FUN_0054313e	unsorted/fn_00543000.cpp	structural	60.000	2	0	
 0x00547e67	tBattles::vfunction6_for_tAllocatedClass	unsorted/tBattles.cpp	structural	0.000	477	0	
 0x0054d6ab	tObject::scalar_deleting_destructor	unsorted/tObject.cpp	structural	94.545	1	0	
@@ -177,7 +175,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005896a0	FUN_005896a0	unsorted/fn_005896A0.cpp	structural	87.167	40	0	
 0x005897d4	FUN_005897d4	unsorted/fn_005896A0.cpp	structural	85.118	38	0	
 0x0058a589	FUN_0058a589	unsorted/fn_0058A522.cpp	structural	78.217	39	0	
-0x005995c8	FUN_005995c8	unsorted/fn_00599000.cpp	reference-only	99.857	6	7	unnamed: no symbol yet at 0x005d8703
+0x005995c8	FUN_005995c8	unsorted/fn_00599000.cpp	reference-only	99.952	2	3	unnamed: no symbol yet at 0x005d8703
 0x00599af1	FUN_00599af1	unsorted/fn_00599000.cpp	structural	95.185	3	0	
 0x0059a1cf	FUN_0059a1cf	unsorted/fn_0059A000.cpp	structural	20.588	17	0	
 0x0059e496	FUN_0059e496	Meta/Servers/Score/AsyncScoreProcedures/AsyncScoreProcedures_MissionComplete.cpp	structural	61.333	58	0	
@@ -199,16 +197,19 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005c7f7c	FUN_005c7f7c	unsorted/fn_005C7EAC.cpp	structural	82.500	14	0	
 0x005c7fbb	FUN_005c7fbb	unsorted/fn_005C7EAC.cpp	structural	26.667	3	0	
 0x005ca5da	FUN_005ca5da	unsorted/fn_005CA000.cpp	structural	64.000	27	0	
-0x005cfe4a	nStoredProcedureArguments::tVerifyClientRequest::tVerifyClientRequestResponse::~tVerifyClientRequestResponse	unsorted/nStoredProcedureArguments__tVerifyClientRequest__tVerifyClientRequestResponse.cpp	structural	80.500	8	0	
+0x005cfa62	FUN_005cfa62	unsorted/fn_005CFA62.cpp	structural	82.377	43	0	
 0x005d03d2	FUN_005d03d2	unsorted/fn_005D0000.cpp	order	94.286	2	0	
 0x005d30c2	FUN_005d30c2	unsorted/fn_005D3000.cpp	structural	61.569	20	0	
 0x005d392a	FUN_005d392a	Meta/Servers/Idiom.cpp	structural	83.421	12	0	
+0x005d870f	FUN_005d870f	Meta/WON/WONInterSwitchConnection.cpp	reference-only	99.842	3	3	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
+0x005d887a	FUN_005d887a	unsorted/fn_005D8000.cpp	reference-only	99.922	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
+0x005d8940	FUN_005d8940	unsorted/fn_005D8000.cpp	reference-only	99.933	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
 0x005d9cd3	FUN_005d9cd3	unsorted/fn_005D913F.cpp	reference-only	99.872	2	2	
-0x005d9f33	FUN_005d9f33	unsorted/fn_005D913F.cpp	structural	64.433	39	0	
 0x005da976	FUN_005da976	unsorted/fn_005DA7AE.cpp	structural	60.451	150	0	
 0x005dd92c	FUN_005dd92c	unsorted/fn_005DD3E8.cpp	structural	94.545	3	0	
-0x005ddf18	FUN_005ddf18	unsorted/fn_005DD3E8.cpp	structural	56.447	29	0	
+0x005ddf18	FUN_005ddf18	unsorted/fn_005DD3E8.cpp	structural	67.342	25	0	
 0x005df66b	tMetaClientNewsPanelCreator::vfunction3	unsorted/tMetaClientNewsPanelCreator.cpp	structural	51.304	14	0	
+0x005e08aa	FUN_005e08aa	unsorted/fn_005E08AA.cpp	structural	96.340	6	0	
 0x005eb7b8	tMetaClientMapPanelCreator::vfunction3	unsorted/tMetaClientMapPanelCreator.cpp	structural	51.304	14	0	
 0x005ed86e	tMetaClientMissionPanelCreator::vfunction3	unsorted/tMetaClientMissionPanelCreator.cpp	structural	51.304	14	0	
 0x005f44bd	tMetaClientShipPanelCreator::vfunction3	unsorted/tMetaClientShipPanelCreator.cpp	structural	51.304	14	0	
@@ -231,7 +232,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0060185b	tMessengerRelayCreator::vfunction3	unsorted/tMessengerRelayCreator.cpp	structural	51.304	14	0	
 0x006025f4	tMetaClientPlayerListPanel::vfunction4	unsorted/tMetaClientPlayerListPanel.cpp	structural	76.064	15	0	
 0x00602914	tMetaClientPlayerListPanel::vfunction19	unsorted/tMetaClientPlayerListPanel.cpp	structural	97.468	40	0	
-0x00602bc7	tMetaClientPlayerListPanel::vfunction16	unsorted/tMetaClientPlayerListPanel.cpp	reference-only	99.750	9	9	evidence: the source names the table's symbol at 0x00429a18 and the scorer knows it elsewhere
 0x00603713	FUN_00603713	unsorted/fn_00603000.cpp	structural	93.667	5	0	
 0x00603873	FUN_00603873	unsorted/fn_00603000.cpp	structural	44.790	96	0	
 0x006044ef	tMetaClientPlayerListPanelCreator::vfunction3	unsorted/tMetaClientPlayerListPanelCreator.cpp	structural	51.304	14	0	
@@ -343,19 +343,26 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006f41e0	tThreadPool::Heartbeat	Common/Thread/ThreadPool.cpp	structural	46.670	251	0	
 0x006f4440	tThreadPool::EmptyWorkQue	Common/Thread/ThreadPool.cpp	structural	54.435	99	0	
 0x006f6750	tMemberCallback<nSwitch::tSwitchDirectory,long>::scalar_deleting_destructor	unsorted/fn_006F6000.cpp	reference-only	99.545	1	1	evidence: the source names the table's symbol at 0x006f6730 and the scorer knows it elsewhere
-0x006fe720	nLog::tLogStream::tStreamBuf::xsputn	Common/Log/LogStream.cpp	structural	41.472	171	0	
-0x006ff710	FUN_006ff710	Common/Thread/Thread.cpp	structural	12.094	552	0	
+0x006ff710	FUN_006ff710	Common/Thread/Thread.cpp	structural	78.636	47	0	
 0x00702d60	tRefCount::scalar_deleting_destructor	unsorted/tRefCount.cpp	reference-only	99.545	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
-0x00703cb0	nDatabase::tDatabase::~tDatabase	Common/Database/Database.cpp	structural	8.938	415	0	
+0x00703010	nDatabase::tDatabaseObjectUpdate::StreamOut	Common/Database/DatabaseObjectUpdate.cpp	structural	99.929	3	0	
+0x00703b10	FUN_00703b10	Common/Database/Database.cpp	reference-only	99.872	2	2	evidence: the source names the table's symbol at 0x007064b0, 0x00706890 and the scorer knows it elsewhere
 0x00708140	nDatabase::tFileDatabaseMgr::tDatabaseInfo::StreamIn	Common/Database/FileDatabaseMgr.cpp	structural	22.707	362	0	
+0x0070b740	nDatabase::tStreamDatabaseStorage::CreateFileA	Common/Database/StreamDatabaseStorage.cpp	structural	95.078	10	0	
+0x00714380	nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID	unsorted/fn_00714380.cpp	structural	0.000	350	0	
+0x00716f00	nSwitch::tAddress::~tAddress	unsorted/nSwitch__tAddress.cpp	reference-only	99.936	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
+0x007187a0	nSwitch::tAsyncProcedure::~tAsyncProcedure	unsorted/nSwitch__tAsyncProcedure.cpp	reference-only	99.959	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
+0x0071a5f0	nSwitch::tAsyncDataHandler::tImpl::~tImpl	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	reference-only	99.975	1	2	unnamed: no symbol yet at 0x00719990
 0x0071afa0	FUN_0071afa0	Switch/AsyncDataHandler.cpp	structural	5.648	312	0	
 0x0071b150	FUN_0071b150	Switch/AsyncDataHandler.cpp	structural	22.350	221	0	
 0x0071b2e0	FUN_0071b2e0	Switch/AsyncDataHandler.cpp	structural	0.806	394	0	
-0x0071f1d0	FUN_0071f1d0	Switch/SwitchDirectory.cpp	structural	4.639	410	0	
-0x0071f3b0	FUN_0071f3b0	Switch/SwitchDirectory.cpp	structural	11.050	543	0	
+0x0071db50	nSwitch::tInterSwitchConnection::~tInterSwitchConnection	unsorted/nSwitch__tInterSwitchConnection.cpp	reference-only	99.904	3	3	
+0x0071ef80	nSwitch::tSwitchDirectory::~tSwitchDirectory	unsorted/nSwitch__tSwitchDirectory.cpp	reference-only	99.962	1	3	evidence: the source names the table's symbol at 0x004296c8, 0x00702d80 and the scorer knows it elsewhere
 0x007270e0	nDataStore::tBuffer::~tBuffer	unsorted/nSwitch__tPacket.cpp	reference-only	99.868	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
+0x00727a90	nSwitch::tObjectDirectory::tObjectDirectory	unsorted/nSwitch__tObjectDirectory.cpp	structural	82.217	46	0	
+0x00728120	nSwitch::tObjectDirectory::vfunction12_for_tDataHandler	Switch/ObjectDirectory.cpp	structural	57.951	200	0	
+0x00728b90	nSwitch::tObjectDirectory::vfunction27_for_tDataHandler	Switch/ObjectDirectory.cpp	reference-only	99.979	1	3	unnamed: no symbol yet at 0x0072a490
 0x0072c2d0	FUN_0072c2d0	unsorted/fn_0072C000.cpp	reference-only	99.958	1	1	evidence: the source names the table's symbol at 0x0072c420 and the scorer knows it elsewhere
-0x0072c6f0	FUN_0072c6f0	unsorted/fn_0072C000.cpp	reference-only	99.958	1	1	unnamed: no symbol yet at 0x0072a7e0
 0x00757310	tFile::mInit	Tiger/tFile.cpp	structural	55.955	188	0	
 0x00757880	tFile::mSearchOpen	Tiger/tFile.cpp	structural	87.261	19	0	
 0x007579f0	tFile::mSearchOpen	Tiger/tFile.cpp	structural	25.977	268	0	
