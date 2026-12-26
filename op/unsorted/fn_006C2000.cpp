@@ -448,6 +448,27 @@ void fn_006c2d30(int *object)
 	}
 }
 
+void fn_006c2e00(SOCKET socket, int *readable, int *writable, int *error);
+void fn_006c2dd0(int *buffer, int count);
+
+// FUNCTION: STARFLEETOP 0x006c2d50
+void fn_006c2d50(int *object)
+{
+	while (object[0x118 / 4] > 0) {
+		int writable;
+		fn_006c2e00(object[0], NULL, &writable, NULL);
+		if (!writable)
+			return;
+		int length = object[0x118 / 4];
+		if (length >= 1024)
+			length = 1024;
+		int count = send(object[0], (char *)object[0x114 / 4], length, 0);
+		if (!count || count == SOCKET_ERROR)
+			return;
+		fn_006c2dd0(object + 0x114 / 4, count);
+	}
+}
+
 // HYPOTHESIS: the two words are a character buffer and its length; removes count characters
 // from the front.
 // FUNCTION: STARFLEETOP 0x006c2dd0
