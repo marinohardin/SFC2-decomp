@@ -15,3 +15,11 @@ void *fn_00695150( int zero, int size )
 {
 	return GlobalLock( GlobalAlloc( ( (char)zero ? GMEM_ZEROINIT : 0 ) + GMEM_MOVEABLE | GMEM_DDESHARE, size ) );
 }
+
+// FUNCTION: STARFLEETOP 0x00695180
+int fn_00695180( void *p ) throw()
+{
+	HGLOBAL handle = GlobalHandle( p );
+	GlobalUnlock( handle );
+	return GlobalFree( handle ) == NULL;
+}

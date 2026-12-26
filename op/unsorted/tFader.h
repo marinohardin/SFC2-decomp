@@ -25,15 +25,18 @@ public:
 	int fn_00694e00(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
 	int fn_00694e90( int value );
 	int fn_00694eb0( int value );
+	int fn_00694ed0( unsigned int count );
 	int fn_00694f20( int mode );
 	int fn_00694f60( int mode );
+	int fn_00694fb0( void (*first)(int, int), int second, int third, int mode );
 	int fn_00694ff0( short x, short y );
 	void fn_00695040();
-	void fn_00694880();
+	int fn_00694880();
 	void fn_006948c0();
 
 	void (*field_60)(int, int);
-	unsigned char padding_64[0x6c - 0x64];
+	int field_64;	// HYPOTHESIS: 0x00694fb0 sets +0x60 to +0x68 together; types unknown
+	int field_68;
 	bool field_6C;
 	unsigned char padding_6D[0x84 - 0x6d];
 	int field_84;

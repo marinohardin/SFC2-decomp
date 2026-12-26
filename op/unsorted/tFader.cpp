@@ -3,6 +3,7 @@
 #include "unsorted/tBucket.h"
 #include "unsorted/tApplication.h"
 #include "Tiger/tsay.h"
+#include "Common/Thread/ThreadEvent.h"
 
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
@@ -68,6 +69,21 @@ int tFader::fn_00694790()
 		}
 	}
 	field_A4 = false;
+	return 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00694880
+int tFader::fn_00694880()
+{
+	// The bucket's accessor of +0x4 has the same bytes as the thread event's conversion (0x0070e520).
+	if ( !( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() && !field_A4 )
+		field_104 = true;
+	if ( field_A4 )
+	{
+		int status = fn_00694790();
+		if ( status != 5 )
+			return status;
+	}
 	return 5;
 }
 
@@ -175,6 +191,32 @@ int tFader::fn_00694eb0( int value )
 	return 5;
 }
 
+// FUNCTION: STARFLEETOP 0x00694ed0
+int tFader::fn_00694ed0( unsigned int count )
+{
+	if ( !field_6C )
+		return 3;
+	if ( !field_104 )
+		return 2;
+	if ( (int)count <= field_8C && count > 0 )
+	{
+		field_A8.fn_006994d0( count );
+		return 5;
+	}
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x00694f20
+int tFader::fn_00694f20( int mode )
+{
+	if ( !field_6C )
+		return 3;
+	if ( !field_104 )
+		return 2;
+	field_A8.fn_006994f0( mode );
+	return 5;
+}
+
 // FUNCTION: STARFLEETOP 0x00694f60
 int tFader::fn_00694f60( int mode )
 {
@@ -190,6 +232,20 @@ int tFader::fn_00694f60( int mode )
 		field_104 = false;
 		field_40 = flags | 8;
 		return 5;
+	}
+	return status;
+}
+
+// FUNCTION: STARFLEETOP 0x00694fb0
+int tFader::fn_00694fb0( void (*first)(int, int), int second, int third, int mode )
+{
+	int status = fn_00694f20( mode );
+	if ( status == 5 )
+	{
+		field_60 = first;
+		field_64 = second;
+		field_68 = third;
+		status = fn_00694f60( field_A8.fn_00699560() );
 	}
 	return status;
 }

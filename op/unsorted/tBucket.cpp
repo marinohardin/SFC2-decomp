@@ -14,7 +14,7 @@ extern unsigned int g_00884024;
 extern int g_00c69cf8; // HYPOTHESIS: the constructor stores a 32-bit 1 here.
 extern int g_00c69d00;
 unsigned int fn_00698e70();
-void fn_00695180( void* p ) throw();
+int fn_00695180( void* p ) throw();
 
 // The class is in unsorted/tBucket.h; empty lines keep the line numbers.
 #include "unsorted/tBucket.h"

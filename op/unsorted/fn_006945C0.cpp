@@ -3,7 +3,36 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+#include <string.h>
+
 #include "unsorted/tFader.h"
+
+// FUNCTION: STARFLEETOP 0x006945c0
+void fn_006945c0()
+{
+	char path[MAX_PATH];
+	if ( GetModuleFileName( NULL, path, MAX_PATH - 1 ) )
+	{
+		char *slash = strrchr( path, '\\' );
+		if ( slash )
+		{
+			*slash = '\0';
+			SetCurrentDirectory( path );
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00694610
+int tFader::fn_00694610()
+{
+	int y = field_92;
+	int x = field_90;
+	int bottom = field_88 + y;
+	int right = field_84 + x;
+	vfunction9( x, y, right, bottom );
+	return 5;
+}
 
 // HYPOTHESIS: gives the fader its picture, width by height 16-bit pixels.
 // FUNCTION: STARFLEETOP 0x00694650

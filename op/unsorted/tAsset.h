@@ -93,7 +93,7 @@ inline tCastItem::tCastItem()
 }
 
 // HYPOTHESIS: 0x00695180 releases the buffer held in field_66.
-void fn_00695180( void *p ) throw();
+int fn_00695180( void *p ) throw();
 
 // The original holds a copy of this destructor (0x00677e50) and expands it into ~tBmpAsset;
 // one inline definition, claimed here, so every copy is a COMDAT any copy will do.

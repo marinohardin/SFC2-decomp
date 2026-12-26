@@ -18,7 +18,7 @@ public:
     int fn_00677b60();
 };
 
-void fn_00695180( void *p ) throw();
+int fn_00695180( void *p ) throw();
 
 // FUNCTION: STARFLEETOP 0x00677060
 c_00677060_Result *c_00c69100_Object::fn_00677060( int id )
