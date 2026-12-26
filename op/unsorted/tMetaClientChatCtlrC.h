@@ -61,6 +61,8 @@ public:
 	// HYPOTHESIS: 0x005f7113 calls these on the panel's controller with the chat channels' answer:
 	// the last takes the answer's string, the one before it a flag and a name.
 	void fn_005f969a();
+	// Connects to the chat server; 0x005f969a tests the byte it returns.
+	bool fn_005f97fd();
 	void fn_005f9767();
 	void fn_005f97b2();
 	void fn_005fa1a4( bool value, const std::string& name );

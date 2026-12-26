@@ -7,15 +7,65 @@
 #include <string.h>
 #include "Common/Crypto/CRC32.h"
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/Timer/Timer.h"
 #include "unsorted/fn_005fa6cb_owner.h"
 #include "unsorted/nChat__tServerInfo.h"
+#include "unsorted/c_00546027.h"
 #include "unsorted/fn_00403d05_String.h"
+#include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005f745f_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tMetaClientChatCtlrC.h"
+#include "unsorted/tObject_0092deb4.h"
 
+class fn_005fa766_owner;
+class fn_005fa8b1_owner;
+class fn_005fad13_owner;
+class tCurrentTime;
+
+// The chat library's callbacks, defined in unsorted/fn_005FA000.cpp.
+void fn_005fae90(int a1, int a2, int a3, int a4, fn_005fa766_owner * a5);
+void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3);
+void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4);
+// HYPOTHESIS: the parameters follow those of 0x005ca48e, which the chat server's controller
+// passes in its place.
+void fn_005faebb( int chat, int a2, const char* nick, void* param );
+long __fastcall fn_005c7fb7( tCurrentTime* param_1 );
+
+// HYPOTHESIS: the callbacks handed to 0x006c2710, as fn_005CA000.cpp has them, with the object they
+// are handed in the last word. Only the one that is set here has known parameters.
+struct fn_005f97fd_callbacks
+{
+	void	(*m_00)();
+	void	(*m_04)();
+	void	(*m_08)( int, int, int, int, fn_005fa766_owner* );
+	void	(*m_0c)();
+	void*	m_10;
+};
+
+// HYPOTHESIS: C library calls that connect to the chat server and enter a channel; the parameter
+// types are inferred from the pushes.
+extern "C" long fn_006c2710( const char* server, long port, const char* a3, const char* a4,
+	const char* a5, fn_005f97fd_callbacks* callbacks,
+	void (*a7)( int, int, const char*, void* ), void (*a8)( int, int, fn_005fa8b1_owner* ),
+	void* param, int a10 );
+extern "C" void fn_006c2890( void* connection, const char* channel, int a3,
+	fn_005f8066_callbacks* callbacks, void (*callback)( int, int, int, fn_005fad13_owner* ),
+	void* param, int a7 );
 extern "C" void fn_006c2910( void* connection, const char* channel, const char* message );
 fn_005f745f_object* fn_005f72ab();
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// Source/MetaClient/MetaClientCreator.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
 
 // The exe's operator+( const char *, const string & ) is the plain function fn_0057A000.cpp
 // defines at 0x0057aa2e; declared here so this unit calls it instead of the library's template.
@@ -209,6 +259,25 @@ void tMetaClientChatCtlrC::fn_005f9602( const std::string& name )
 	guard.Leave();
 }
 
+// MATCH-ONLY: the casts name 0x005f935d and 0x005f9f9b by the class they are claimed on.
+// HYPOTHESIS: the members are tTimers and the callbacks they signal, as the constructor stores them.
+// FUNCTION: STARFLEETOP 0x005f969a
+void tMetaClientChatCtlrC::fn_005f969a()
+{
+	tOptex::tGuard guard( &field_16c );
+
+	if( fn_005f97fd() )
+	{
+		( (tTimer*)field_180 )->StartTimer( 300, 300, (tTimer::iTimerCallback*)field_184, 0 );
+		( (tTimer*)field_188 )->StartTimer( 60000, 60000, (tTimer::iTimerCallback*)field_18c, 0 );
+	}
+	else
+	{
+		std::string message( "Chat unavailable; please try again later." );
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( message, ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f2 ) );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005f9767
 void fn_005fa6cb_owner::fn_005f9767()
 {
@@ -223,6 +292,58 @@ void fn_005fa6cb_owner::fn_005f97b2()
 	tOptex::tGuard guard( &m_16c );
 
 	fn_005f9933( m_dc );
+}
+
+// Connects to the chat server; the answer is whether there is a connection.
+// MATCH-ONLY: the server description's getters and the pointer's operator* are folded with other
+// classes'; the casts reach them, and 0x005f908d, under the names they are claimed with.
+// FUNCTION: STARFLEETOP 0x005f97fd
+bool tMetaClientChatCtlrC::fn_005f97fd()
+{
+	tOptex::tGuard guard( &field_16c );
+
+	fn_005f97fd_callbacks callbacks;
+	memset( &callbacks, 0, sizeof( callbacks ) );
+	callbacks.m_08 = fn_005fae90;
+	callbacks.m_10 = this;
+
+	field_88 = (void*)fn_006c2710( ( (const std::string*)( (c_00427db2*)&field_8 )->fn_0055e60f() )->c_str(),
+		fn_005c7fb7( (tCurrentTime*)&field_8 ),
+		( (fn_005fa6cb_owner*)this )->fn_005f908d( field_ec ).c_str(),
+		( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a99a().c_str(),
+		field_ec.c_str(),
+		&callbacks, fn_005faebb, fn_005faea9, this, 1 );
+
+	if( field_88 != NULL )
+	{
+		return true;
+	}
+	return false;
+}
+
+// HYPOTHESIS: the word at +0x88 is the connection and +0x8c the channel callbacks, as
+// tMetaClientChatCtlrC has them.
+// FUNCTION: STARFLEETOP 0x005f9933
+void fn_005fa6cb_owner::fn_005f9933( const std::string & a1 )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	if( *(void**)( pad00 + 0x88 ) == NULL )
+	{
+		return;
+	}
+
+	if( fn_005f916d( a1 ) )
+	{
+		std::string channel = fn_005f93c4( a1 );
+		fn_006c2890( *(void**)( pad00 + 0x88 ), channel.c_str(), 0,
+			(fn_005f8066_callbacks*)( pad00 + 0x8c ), fn_005faf4d, this, 0 );
+	}
+	else
+	{
+		std::string message( "You do not have permission to enter the specified group." );
+		fn_005f9f9b( message, fn_005f935d( 0x3f2 ) );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005f9a21

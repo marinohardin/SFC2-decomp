@@ -23,6 +23,8 @@ public:
 	// +0x88, the map at +0x114 and the optex at +0x16c; no caller is known.
 	std::string fn_005f908d(const std::string & a1);
 	std::string fn_005f90ae(const std::string & a1);
+	// HYPOTHESIS: whether the client may enter the channel named; 0x005f9933 tests a byte.
+	bool fn_005f916d(const std::string & a1);
 	long fn_005f935d(long a1);
 	void fn_005f9767();
 	void fn_005f97b2();
