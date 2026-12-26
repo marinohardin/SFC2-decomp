@@ -355,6 +355,37 @@ int fn_006bfb10(void **connection)
 	return 0;
 }
 
+int fn_006bb1d0(void **connection, fn_006bf930_request *request, const char *message);
+int fn_006bdc80(void **connection, fn_006bf930_request *request, const char *message);
+int fn_006be320(void **connection, fn_006bf930_request *request, const char *message);
+
+// MATCH-ONLY: the diagnostic shares the folded return at 0x006c9980 with LogThreadEvent.
+void LogThreadEvent(char *, long);
+typedef void (*fn_006c9980_Message)(void **, const char *, ...);
+
+// FUNCTION: STARFLEETOP 0x006bfb40
+int fn_006bfb40(void **connection, fn_006bf930_request *request, const char *message)
+{
+	int result = 0;
+	switch (request->type) {
+	case 0:
+		result = fn_006bb1d0(connection, request, message);
+		break;
+	case 1:
+		result = fn_006bdc80(connection, request, message);
+		break;
+	case 2:
+		result = fn_006be320(connection, request, message);
+		break;
+	default:
+		((fn_006c9980_Message)LogThreadEvent)(connection, "gpiProcessOperation was passed an operation with an invalid type (%d)\n", request->type);
+		break;
+	}
+	if (result)
+		request->result = result;
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x006bfbb0
 int fn_006bfbb0(void **connection, int result, int fatal)
 {
