@@ -19,6 +19,7 @@ public:
 	int fn_0052e3e7(const char *aName);
 	int fn_0052e41e(const char *aName);
 	void fn_00531350();
+	void fn_0052ecdf();
 
 	void *	m_00;	// a fn_00531079_target
 	HMODULE	m_04;

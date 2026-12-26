@@ -10,6 +10,7 @@
 #include "unsorted/fn_00534040_insert.h"
 #include <map>
 #include <string>
+#include "Source/Scripting/ScriptMapData.h"
 
 // HYPOTHESIS: the class is not known; only the string it compares, at +0x18, is declared.
 class fn_00533b53_owner
@@ -29,10 +30,24 @@ fn_00533b23_elem::fn_00533b23_elem(const fn_00533b23_elem& other)
 	field_8 = other.field_8;
 }
 
+// FUNCTION: STARFLEETOP 0x00533b3c
+void fn_00533b23_elem::fn_00533b3c(fn_00533b23_elem other)
+{
+	field_0 = other.field_0;
+	field_4 = other.field_4;
+	field_8 = other.field_8;
+}
+
 // FUNCTION: STARFLEETOP 0x00533b53
 int fn_00533b53_owner::fn_00533b53(const std::string& aName)
 {
 	return field_18 == aName;
+}
+
+// FUNCTION: STARFLEETOP 0x00533b6f
+tMapObjectPoint tScriptMapData::mGetMapDimension() const
+{
+	return fMapDimension;
 }
 
 // Splits a one-character code into its group, returned, and its index within the group.
