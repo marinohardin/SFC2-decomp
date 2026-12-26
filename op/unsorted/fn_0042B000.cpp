@@ -78,6 +78,44 @@ std::vector< tHexPoint >::~vector()
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
 void fn_0042b0af_use( std::vector< tHexPoint >* v ) { delete v; }
 
+#include "unsorted/fn_0042c10c_Vector.h"
+
+// The library's vector::push_back of tHexPoint; its insert is claimed on fn_0042c10c_Vector.
+// MATCH-ONLY: written as an inline specialization, as for 0x0042b396.
+// FUNCTION: STARFLEETOP 0x0042b0e4
+template<> inline void std::vector< tHexPoint >::push_back( const tHexPoint& _X )
+{
+	((fn_0042c10c_Vector*)this)->fn_0042c10c( end(), 1, _X );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b0e4_use( std::vector< tHexPoint >* v, const tHexPoint& value )
+{
+	void (std::vector< tHexPoint >::*push)( const tHexPoint& ) = &std::vector< tHexPoint >::push_back;
+	(v->*push)( value );
+}
+
+#include "unsorted/fn_0042c4e6_Tree.h"
+
+// HYPOTHESIS: the value is eight bytes of key and then a tHexPoint, which this destroys.
+// FUNCTION: STARFLEETOP 0x0042b0f5
+void fn_0042c053_Value::fn_0042b0f5()
+{
+	((tHexPoint*)(m00_data + 8))->tHexPoint::~tHexPoint();
+}
+
+#include "unsorted/fn_0042b0fd_owner.h"
+
+// HYPOTHESIS: the library's vector range erase for tIDs, as for 0x0053fa94.
+// FUNCTION: STARFLEETOP 0x0042b0fd
+nDatabase::tID *fn_0042b0fd_owner::fn_0042b0fd( nDatabase::tID *a, nDatabase::tID *b )
+{
+	nDatabase::tID *s = std::copy( b, m_08, a );
+	_Destroy( s, m_08 );
+	m_08 = s;
+	return a;
+}
+
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
 {

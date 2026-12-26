@@ -183,6 +183,8 @@ extern tMetaClientMapQueue g_008930f8;
 // HYPOTHESIS: partial. The instructions agree; only two registers are exchanged: the original
 // keeps this in edi and the field size 0x400 in ebx, this build the other way round. The harness
 // also knows the two calls of 0x004067db as std::string::compare, not by the name of its claim.
+// Tried, same score: one condition for the two continues, the inline step described below, one more
+// library header. Lower: 0x00407d98 inside that inline step, and an inline step for the checksum.
 // FUNCTION: STARFLEETOP 0x004085c2
 long tShipSpecManager::fn_004085c2(char *path)
 {

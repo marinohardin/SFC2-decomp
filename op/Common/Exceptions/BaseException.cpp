@@ -10,7 +10,7 @@ tBaseException::tBaseException( const char* pDescription, const char* pFile, int
 {
 }
 
-// FUNCTION: STARFLEETOP 0x004283fb
+// The deleting destructor (0x004283fb) is claimed in unsorted/nException__tBaseException.cpp.
 // FUNCTION: STARFLEETOP 0x006fd370
 tBaseException::~tBaseException() throw()
 {

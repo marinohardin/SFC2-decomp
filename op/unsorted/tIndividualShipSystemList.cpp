@@ -109,6 +109,53 @@ int tIndividualShipSystem::vfunction17()
     return total;
 }
 
+// HYPOTHESIS: the local names; the value of the whole list, with the systems of kinds 0x46 and
+// 0x42 counted apart: twice the second, but no more than the first.
+// FUNCTION: STARFLEETOP 0x00453cb7
+int tIndividualShipSystemList::fn_00453cb7()
+{
+    float total = 0.0f;
+    tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3();
+    if (pSystem) {
+        // HYPOTHESIS: slot 107's result is declared as a stand-in; the field is tEntityShip's.
+        tEntityShip* owner = (tEntityShip*)pSystem->vfunction43()->vfunction108();
+        bool found = false;
+        float value42 = 0.0f;
+        float value46 = 0.0f;
+        do {
+            float value = (float)pSystem->vfunction17();
+            if (pSystem->vfunction14())
+                value *= 0.81f;
+            else {
+                value *= 0.425f;
+                if (pSystem->vfunction13() == 0x46) {
+                    value46 = value;
+                    value = 0.0f;
+                }
+                else if (pSystem->vfunction13() == 0x42) {
+                    value42 = value;
+                    value = 0.0f;
+                }
+                else if (pSystem->vfunction13() == 0x3d)
+                    found = true;
+            }
+            total += value;
+            pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem);
+        } while (pSystem);
+        value42 *= 2.0f;
+        if (value42 < value46)
+            total += value42;
+        else
+            total += value46;
+        if (found)
+            total *= 1.12f;
+        if (owner->field_934 == 5)
+            total *= 0.825f;
+        return (int)(total * 0.0001f);
+    }
+    return 0;
+}
+
 // MATCH-ONLY: the adding step as one inline; the original has no body of its own for it.
 static inline void fn_00453dc4_add(tMinMaxFloat& value, float amount)
 {

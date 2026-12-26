@@ -233,7 +233,8 @@ int fn_004433a9_Object::fn_0044347d()
 // tRepairableShipSystem, as their target is.
 // HYPOTHESIS: every instruction agrees but the frame: the original gives the two order objects one
 // stack slot (ebp-0x18) and `this` its own; here the second object shares the slot of `this`, so
-// the frame is 4 bytes larger.
+// the frame is 4 bytes larger. Tried, same score: another name for the second object, a block of its
+// own for the first, a for loop in case -2, counters local to the two fill loops, one more header.
 // FUNCTION: STARFLEETOP 0x004434c3
 void tShipSystemManager::fn_004434c3( int param_1, int param_2 )
 {
