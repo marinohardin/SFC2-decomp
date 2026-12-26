@@ -18,6 +18,32 @@ void fn_006c20e0(char *buffer, int length)
 	}
 }
 
+#include <winsock.h>
+
+// FUNCTION: STARFLEETOP 0x006c2120
+int fn_006c2120(char *host, unsigned short port, struct sockaddr_in *saddr, struct hostent **hp)
+{
+	struct hostent *entry;
+	memset(saddr, 0, sizeof(*saddr));
+	saddr->sin_family = AF_INET;
+	saddr->sin_port = htons(port);
+	if (!host)
+		saddr->sin_addr.s_addr = INADDR_ANY;
+	else
+		saddr->sin_addr.s_addr = inet_addr(host);
+	if (saddr->sin_addr.s_addr == INADDR_NONE && strcmp(host, "255.255.255.255")) {
+		entry = gethostbyname(host);
+		if (!entry)
+			return 0;
+		saddr->sin_addr = *(in_addr *)entry->h_addr;
+	}
+	else
+		entry = (hostent *)saddr;
+	if (hp)
+		*hp = entry;
+	return 1;
+}
+
 // HYPOTHESIS: unlinks a node (+4 next, +8 previous) from a list whose head word sits at +4;
 // a null node means the head. Returns the node.
 // FUNCTION: STARFLEETOP 0x006c21d0
