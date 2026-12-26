@@ -4,6 +4,8 @@
 #ifndef tNebula_Global_h
 #define tNebula_Global_h 1
 
+class tView3D;
+
 // The vtable (0x007aad54) holds the deleting destructor (0x005088f7, which inlines the
 // destructor's vtable store) and seven _purecall slots (0x00737f86), so every method after the
 // destructor is pure. Their names are not known; each takes the name of tNebula_GlobalExt's
@@ -13,7 +15,7 @@ class tNebula_Global
 {
 public:
 	virtual ~tNebula_Global();
-	virtual void fn_00508b54( int * ) = 0;					// slot 1
+	virtual void fn_00508b54( tView3D *view ) = 0;			// slot 1
 	virtual void fn_00508f5a( unsigned char ) = 0;			// slot 2
 	virtual unsigned char fn_00508f68( void ) = 0;			// slot 3
 	virtual void fn_00508f6c( int ) = 0;					// slot 4

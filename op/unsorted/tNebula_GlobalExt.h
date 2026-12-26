@@ -17,9 +17,8 @@ class tNebula_GlobalExt : public tNebula_Global
 public:
 	tNebula_GlobalExt();
 	// No destructor of its own: the deleting destructor calls ~tNebula_Global directly.
-	// HYPOTHESIS: draws the backdrop; the argument is a renderer object whose class is not
-	// known (it is called through its vtable at +0x24 to +0x134).
-	virtual void fn_00508b54( int * );					// slot 1
+	// Draws the backdrop: two textured squares at different depths.
+	virtual void fn_00508b54( tView3D *view );			// slot 1
 	virtual void fn_00508f5a( unsigned char );			// slot 2: field_04 = argument != 0
 	virtual unsigned char fn_00508f68( void );			// slot 3: returns field_04
 	virtual void fn_00508f6c( int );					// slot 4: a preset colour 0..5, else 0
