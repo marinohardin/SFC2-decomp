@@ -170,9 +170,54 @@ char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 	return fn_00734860(0, start, size, &g_0088e7d0, &g_00c7fe88);
 }
 
+extern unsigned long g_0088e7d8;
 extern unsigned long g_00c7fe98;
 extern unsigned long g_00c7fe90;
 unsigned long fn_00732710();
+int fn_00734d70(char *pool, char *region, unsigned long size, int track);
+
+// HYPOTHESIS: first try the unpooled chain, then the pool's list,
+// stopping once the tracked number of bytes reaches its target.
+// FUNCTION: STARFLEETOP 0x00734c90
+void fn_00734c90(char *pool)
+{
+	char *head = pool ? *(char **)(pool + 0x78) : g_0088e7b8;
+	char *node = head;
+	if (!pool)
+	{
+		char *entry = *(char **)(g_0088e7d0 + 8);
+		do
+		{
+			char *next = *(char **)(entry + 8);
+			if (*(char **)entry && !(**(char **)entry & 1))
+			{
+				if (!g_00c7fe98)
+					g_00c7fe98 = fn_00732710();
+				fn_00734d70(0, *(char **)entry, g_00c7fe98, 1);
+			}
+			entry = next;
+		} while (entry != g_0088e7d0 && g_00c7fe90 > g_0088e7d8);
+	}
+	do
+	{
+		char *next = *(char **)(node + 8);
+		if (*(char **)node)
+		{
+			if (!g_00c7fe98)
+				g_00c7fe98 = fn_00732710();
+			if (*(unsigned long *)(*(char **)node + 8) > g_00c7fe98)
+			{
+				if (!g_00c7fe98)
+					g_00c7fe98 = fn_00732710();
+				fn_00734d70(pool, *(char **)node, g_00c7fe98, 1);
+			}
+		}
+		if (g_00c7fe90 <= g_0088e7d8)
+			break;
+		node = next;
+	} while (node != head);
+}
+
 int fn_007325c0(char *start, unsigned long size);
 void fn_00734e70(char *pool, char *node);
 
