@@ -59,3 +59,22 @@ int __fastcall fn_00731f60(char *region, unsigned short type)
 	}
 	return result;
 }
+
+int __fastcall fn_00731a00(char *pool, char *block);
+
+// FUNCTION: STARFLEETOP 0x00731fa0
+int __fastcall fn_00731fa0(char *pool)
+{
+	for (unsigned int i = 0; i < 126; ++i)
+	{
+		char *block = ((char **)(pool + 0x1fc))[i];
+		if (block)
+		{
+			if (*(char **)block)
+				block = *(char **)block;
+			if (fn_00731a00(pool, block) == -1)
+				return 0;
+		}
+	}
+	return 1;
+}
