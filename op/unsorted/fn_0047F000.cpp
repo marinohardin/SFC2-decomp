@@ -94,15 +94,15 @@ const std::string &fn_004bdcc9();
 #include "Common/Thread/ThreadPool.h"
 #include "unsorted/tObject_0090b730.h"
 
-// HYPOTHESIS: the object at 0x0090e008; fn_00460000.cpp declares the same global as
-// fn_0090e008_class (a .cpp, not includable), so this unit keeps its own view of it.
-class fn_0090e008_object
-{
-public:
-    void fn_005d46d3();
-};
+// The object at 0x0090e008; empty lines keep the line numbers.
+#include "unsorted/fn_0090e008_class.h"
 
-extern fn_0090e008_object *g_0090e008;
+
+
+
+
+
+
 
 // HYPOTHESIS: a member of the single campaign selector (it calls 0x0047ebca on its own object).
 // FUNCTION: STARFLEETOP 0x0047f41e

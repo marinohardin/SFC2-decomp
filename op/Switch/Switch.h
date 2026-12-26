@@ -27,6 +27,9 @@ namespace nSwitch
 		void* scalar_deleting_destructor(unsigned char flags);
 
 		static tSwitch* fn_00713b20();
+		// HYPOTHESIS: 0x005d46d3 calls it on no object when everything stops; it lies among the
+		// switch's functions.
+		static void fn_00713da0();
 		// HYPOTHESIS: takes the handler out of the switch; ~tDataHandler passes itself.
 		void fn_00713fb0( tDataHandler* handler );
 		// HYPOTHESIS: returns the address of the handler with this name; 0x005d2bdc and the
@@ -36,6 +39,9 @@ namespace nSwitch
 		// passes NULL for the object.
 		void fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object );
 		void fn_00714020( tAddress* destination, int flags, const nDataStore::tStreamable* object );
+		// HYPOTHESIS: the argument is a number 0x005d46d3's object keeps; its meaning is not
+		// recovered.
+		void fn_00714150( int param_1 );
 	};
 
 };

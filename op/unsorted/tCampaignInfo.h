@@ -51,6 +51,8 @@ public:
     void fn_00549f3a(const std::string &text);
     void fn_00549f51(const std::string &text);
     void fn_0054a04e(const std::string &text);
+    // HYPOTHESIS: 0x005db922 compares the campaign infos of two servers with it.
+    bool fn_0054a075(const tCampaignInfo &other);
 
     std::string m_48;
     std::string m_58;

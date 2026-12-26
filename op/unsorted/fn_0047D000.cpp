@@ -361,14 +361,14 @@ void fn_0047da92_owner::fn_0047da92(int a1)
 	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
 }
 
-// HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
-class fn_0047db81_elem
-{
-public:
-	void fn_005d46d3();
-};
+// The object at 0x0090e008; empty lines keep the line numbers.
+#include "unsorted/fn_0090e008_class.h"
 
-extern fn_0047db81_elem * g_0090e008;
+
+
+
+
+
 
 #include "unsorted/fn_0047db81_owner.h" // empty lines keep the line numbers
 
