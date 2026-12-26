@@ -32,9 +32,9 @@ public:
 
 	// HYPOTHESIS: 0x005d09fb files each file's CRC under its name in the map at +0x0c.
 	void fn_005d09fb( const std::vector<std::string>& files );
-	// HYPOTHESIS: 0x005d0aab's parameter types are not known; 0x005d037d passes its own on.
+	// HYPOTHESIS: another verification and a stream, both as ints; 0x005d037d passes its own on.
 	bool fn_005d0aab( int a, int b );
-	// HYPOTHESIS: 0x005d004c passes a path and a second string.
+	// Files the CRCs of a folder's files (param_1) that match a pattern (param_2).
 	void fn_005d0bac( const std::string& param_1, const std::string& param_2 );
 
 protected:
@@ -51,6 +51,6 @@ typedef char tVerification_size_is_0x424[sizeof(tVerification) == 0x424 ? 1 : -1
 // Stream the map out and in; defined in unsorted/fn_005D1000.cpp's range.
 // HYPOTHESIS: the parameter types, from the two calls here.
 nDataStore::tOutput& fn_005d1101( nDataStore::tOutput& output, const std::map<std::string, int, fn_0055dd78_less>& map );
-void fn_005d115f( nDataStore::tInput& input, std::map<std::string, int, fn_0055dd78_less>& map );
+nDataStore::tInput& fn_005d115f( nDataStore::tInput& input, std::map<std::string, int, fn_0055dd78_less>& map );
 
 #endif
