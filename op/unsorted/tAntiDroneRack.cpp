@@ -1,5 +1,7 @@
 #include "unsorted/tAntiDroneRack.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/fn_004d703f_Array.h"
+#include "unsorted/fn_004e20f4_field2c_type.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntity_Weapon.h"
@@ -14,6 +16,11 @@ void fn_0040eb35(float *value, tSFCStream &s, unsigned char mode, char *name);
 extern unsigned char g_00855ae4[];
 extern unsigned char g_00855ae8[];
 extern tEntityMgr g_008e1060;
+extern double g_0079a148;
+// HYPOTHESIS: the rack's longest and shortest range, 40.0f and 10.0f; the original loads them from
+// its read-only data, so they are named ones, not literals.
+extern const float g_007a64fc;
+extern const float g_007a64f8;
 
 // HYPOTHESIS: the table passed with its entry count, of the same kind as tPhaserBank's tables.
 extern const float g_00855aec[];
@@ -215,4 +222,145 @@ float tAntiDroneRack::vfunction79()
 
 	return field_3c = fSecondCharge = fThirdCharge = fFourthCharge =
 		(1.0 - field_480 / field_484) * field_38;
+}
+
+// HYPOTHESIS: the rack's step. It counts the reload and the delay between shots down by the elapsed
+// time (param_1), then looks through the ship's contacts for the target with the highest chance to
+// hit, and of those the nearest, and shoots at it.
+// FUNCTION: STARFLEETOP 0x004d91b5
+void tAntiDroneRack::vfunction39(float param_1)
+{
+	fn_004e2b02_ship_type *owner = (fn_004e2b02_ship_type *)vfunction33();
+	tRepairableShipSystem::vfunction39(param_1);
+	if (!vfunction106())
+	{
+		if (field_480 != field_484)
+			field_480 = field_484;
+		return;
+	}
+
+	field_488 -= param_1;
+	if (field_47c > 0 && field_478 == 0)
+	{
+		field_480 -= param_1;
+		if (field_480 <= 0.0f)
+		{
+			if (field_488 < -1.0)
+				field_488 = -1.0f;
+			long load = field_490 * field_470;
+			if (load > field_47c)
+				load = field_47c;
+			if (load > 0)
+			{
+				field_478 = load;
+				field_47c -= load;
+				field_480 = field_484;
+			}
+		}
+	}
+
+	if (owner->vfunction59() != -1)
+		return;
+	tPhysicalEntity *ship = (tPhysicalEntity *)vfunction33();
+	if (!field_45)
+		return;
+	if (owner && (owner->vfunction32() || (owner->field_ad4 && owner->field_ad4->vfunction44() == true)))
+		return;
+	if (field_488 > 0.0f || field_478 == 0)
+		return;
+
+	field_488 = -1.0f;
+	double now = g_00c7c148;
+	if (now - field_498 < 100000.0 && !field_4a0)
+		return;
+
+	fn_0090be9c_type *source = g_0090be9c;
+	field_498 = (double)source->vfunction7() / (double)source->field_20 * 20000.0 + now;
+	field_4a0 = 0;
+	int *contacts = ship->field_0x180;
+	if (!contacts)
+		return;
+
+	int count = ship->field_0x184;
+	int bestChance = 0;
+	int bestID = -1;
+	float bestDistance = g_007a64fc;
+	int team = ship->fTeam;
+	for (int i = 0; i < count; i++)
+	{
+		tEntity *entity;
+		// HYPOTHESIS: the int at +0x144, inside tBaseWeapon's pad_136, is the owning ship's ID,
+		// as in tPhaserBank's 0x004e301e.
+		int relation = gObject_0090be60->fn_004275ae(*(int *)&pad_136[0x144 - 0x136], contacts[i]);
+		if (relation == 2 || relation == 3 || relation == 4 || relation == 7)
+			entity = 0;
+		else
+			entity = g_008e1060.mFindID(contacts[i]);
+		if (!entity)
+			continue;
+
+		bool valid = false;
+		if (entity->fClassification & 4)
+		{
+			// HYPOTHESIS: the field is read as an int, as in 0x004d8eda.
+			int type = *(int *)((tEntity_Weapon *)entity)->field_0x1bc;
+			if (type >= 37 && type <= 51 && type != 40)
+				valid = true;
+		}
+		else
+		{
+			tEntityShip *other = (tEntityShip *)g_008e1060.fn_0042496f(contacts[i]);
+			if (other && other->fn_00419c87())
+				valid = true;
+		}
+		if (valid)
+		{
+			float distance = g_008e1060.mGetDistanceFromEntities(ship, entity);
+			if (distance < g_007a64fc * 2)
+			{
+				field_4a0 = 1;
+				if (!field_495)
+					field_495 = 1;
+			}
+			if (distance <= g_007a64fc && distance >= g_007a64f8
+				&& !gObject_0090be60->fn_00427623(contacts[i], team))
+			{
+				unsigned char band = ((fn_004d703f_Array *)&field_148)->fn_004d7099(distance);
+				if (g_00855ae4[band] > bestChance || (g_00855ae4[band] == bestChance && distance < bestDistance))
+				{
+					bestID = contacts[i];
+					bestDistance = distance;
+					bestChance = g_00855ae4[band];
+				}
+			}
+		}
+		else if (field_495)
+			field_495 = 0;
+	}
+	if (bestID == -1)
+		return;
+
+	int missed = 0;
+	source = g_0090be9c;
+	int step = 1 - (int)(source->vfunction7() * g_0079a148 / source->field_20);
+	unsigned char band = ((fn_004d703f_Array *)&field_148)->fn_004d7099(bestDistance);
+	tEntityShip *firing = (tEntityShip *)vfunction33();
+	fn_owner_slot79_result *helm = (fn_owner_slot79_result *)firing->field_ad4->vfunction79();
+	if (helm && helm->fn_0043c019())
+		step++;
+	fn_004e5958_slot78_type *slot78 = ((fn_004e20f4_field2c_type *)field_2c)->vfunction78();
+	if (step > 1 && slot78 != 0 && slot78->vfunction100() == 5)
+		step--;
+	if (step > g_00855ae4[band])
+		missed = 1;
+	tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(bestID);
+	if (target)
+		fn_004d962f(bestID, target, missed);
+	field_478--;
+	char racks = vfunction106();
+	if (racks == 0)
+		field_488 = field_48c;
+	else
+		field_488 = field_48c / racks;
+	field_480 = field_484;
 }
