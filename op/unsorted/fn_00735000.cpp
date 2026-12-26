@@ -79,3 +79,37 @@ void __fastcall fn_00735bf0(char *stack, unsigned long *result)
 	result[0] = *(unsigned long *)(stack + index * 8 + 0x10);
 	result[1] = *(unsigned long *)(stack + index * 8 + 0x14);
 }
+
+#include <windows.h>
+
+// 0x0073b0f0 calls the CRT exit path with status 3.
+__declspec(noreturn) void fn_0073b0f0();
+
+// HYPOTHESIS: the last two arguments carry the shared state and the error
+// report. This handler uses only the message and the choice of buttons.
+// FUNCTION: STARFLEETOP 0x00735c10
+int __fastcall fn_00735c10(const char *text, int retry, char *, int *)
+{
+	UINT flags = (retry ? MB_ABORTRETRYIGNORE : MB_OKCANCEL) |
+		MB_DEFBUTTON2 | MB_ICONHAND | MB_TASKMODAL;
+	MessageBeep(0);
+	for (;;)
+	{
+		switch (MessageBoxA(0, text, "SmartHeap Library", flags))
+		{
+		case IDOK:
+		case IDIGNORE:
+			return 0;
+		case IDCANCEL:
+		case IDABORT:
+			fn_0073b0f0();
+		case IDRETRY:
+			return 1;
+		default:
+			if (!(flags & MB_TASKMODAL))
+				return 0;
+			flags &= ~MB_TASKMODAL;
+			flags |= MB_SYSTEMMODAL | MB_ICONHAND;
+		}
+	}
+}
