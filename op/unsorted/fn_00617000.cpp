@@ -10,6 +10,8 @@
 
 #include "unsorted/fn_00616000_Error.h"
 #include "unsorted/fn_006141b0_class.h"
+#include "unsorted/fn_0060f640_str.h"
+#include "unsorted/fn_00432c88_Object.h"
 #include "unsorted/MapObject.h"	// eMapObjectType
 
 void fn_006123b0( const char* pText );
@@ -143,21 +145,130 @@ void fn_006172c0_owner::fn_006172c0( std::map< long, long >* pEntries )
 
 // HYPOTHESIS: the owner is not known. 0x00617cd0 fills four longs of its first argument's
 // record (+0x40 to +0x4c) from a byte buffer through 0x00617d50, which does not use this.
+// Its size and the fields 0x00617bc0 reads fit DirectPlay's DPSESSIONDESC2.
 struct fn_00617cd0_Record
 {
-	char fPad[0x40];
+	long f0;
+	unsigned long f4;	// HYPOTHESIS: the session's flags
+	GUID f8;	// HYPOTHESIS: the session's id
+	GUID f18;
+	unsigned long f28;	// HYPOTHESIS: the most players
+	unsigned long f2c;	// HYPOTHESIS: the current players
+	const char* f30;	// HYPOTHESIS: the session's name
+	const char* f34;
+	long f38;
+	long f3c;
 	long f40;
 	long f44;
 	long f48;
 	long f4c;
 };
 
+// HYPOTHESIS: the 0x180-byte object 0x00617bc0 makes from a record; 0x006185e0 is its constructor.
+class fn_006185e0_class
+{
+public:
+	fn_006185e0_class( fn_0060f640_str name, GUID id, unsigned long flags, unsigned long maxPlayers,
+		unsigned long players, const void* pData, int size );
+	char fPad[0x180];
+};
+
+// HYPOTHESIS: 0x00617960 and 0x00617bc0 do not use this either; they are taken to be members
+// because they sit beside the two that are.
 class fn_00617cd0_owner
 {
 public:
+	long fn_00617960( long hr );
+	void fn_00617bc0( const fn_00617cd0_Record* pRecord, fn_006185e0_class** ppObject );
 	long fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pData, int size );
 	void fn_00617d50( long* pValue, int* pLeft, const void* pData );
 };
+
+// The values fit DirectPlay's results (0x88770000 + n), turned into other codes.
+// HYPOTHESIS: the tests and the order of the cases match. The original's default reads the
+// argument from the stack again, once, and every other way to it jumps there; the rebuilt code
+// keeps the argument in eax, so its table lookups use another register.
+// FUNCTION: STARFLEETOP 0x00617960
+long fn_00617cd0_owner::fn_00617960( long hr )
+{
+	long result;
+	switch ( hr )
+	{
+	case 0:
+		result = 0;
+		break;
+	case 0x887700dc:
+		result = 0x46b;
+		break;
+	case 0x8877014a:
+		result = 0x46e;
+		break;
+	case 0x8877000a:
+		result = 0x46f;
+		break;
+	case 0x88770154:
+		result = 0x470;
+		break;
+	case 0x8877001e:
+		result = 0x401;
+		break;
+	case 0x88770028:
+	case 0x8877003c:
+	case 0x88770096:
+		result = 0x1b;
+		break;
+	case 0x887700f0:
+		result = 0x4da;
+		break;
+	case 0x80070057:
+	case 0x88770078:
+	case 0x88770186:
+		result = 0x16;
+		break;
+	case 0x88770082:
+	case 0x887700fa:
+		result = 2;
+		break;
+	case 0x8877010e:
+		result = 0x834;
+		break;
+	case 0x887700e6:
+		result = 0x834;
+		break;
+	case 0x80004001:
+		result = 1;
+		break;
+	case 0x88770005:
+		result = 6;
+		break;
+	case 0x8877015e:
+		result = 0x14b9;
+		break;
+	case 0x88770168:
+	case 0x88770816:
+		result = 0x1451;
+		break;
+	default:
+		result = hr;
+		break;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x00617bc0
+void fn_00617cd0_owner::fn_00617bc0( const fn_00617cd0_Record* pRecord, fn_006185e0_class** ppObject )
+{
+	unsigned long flags = pRecord->f4;
+	long data[4];
+	data[0] = pRecord->f40;
+	data[1] = pRecord->f44;
+	data[2] = pRecord->f48;
+	data[3] = pRecord->f4c;
+	if ( flags & 0x20 )
+		flags = 0x1000;
+	*ppObject = new fn_006185e0_class( pRecord->f30, fn_00432c88_Object( pRecord->f8 ).m_0, flags,
+		pRecord->f28, pRecord->f2c, data, sizeof( data ) );
+}
 
 // HYPOTHESIS: all but the last call's argument matches: the original forms it with
 // lea eax,[esi+4], the rebuilt code advances esi and pushes it.
@@ -195,6 +306,71 @@ void fn_00617cd0_owner::fn_00617d50( long* pValue, int* pLeft, const void* pData
 			*pLeft = 0;
 		}
 	}
+}
+
+// HYPOTHESIS: the value kept in 0x00617da0's map; +0x20 is a number no two entries share.
+struct fn_00617da0_Entry
+{
+	char fPad[0x20];
+	long f20;
+};
+
+// The library's lower_bound of that map is 0x00613240, in another unit.
+typedef std::map< unsigned long, fn_00617da0_Entry* > fn_00617da0_map;
+template<> fn_00617da0_map::_Imp::const_iterator fn_00617da0_map::_Imp::lower_bound( const unsigned long& _Kv ) const;
+
+// MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
+// 0x00617da0 has it expanded.
+template<> inline void fn_00617da0_map::_Imp::const_iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+// HYPOTHESIS: the owner is not known.
+class fn_00617da0_owner
+{
+public:
+	long fn_00617da0( unsigned long key ) const;
+	char fPad[0x80];
+	fn_00617da0_map f80;
+};
+
+// The number of the key's entry, or the lowest one from 1 that no entry has.
+// FUNCTION: STARFLEETOP 0x00617da0
+long fn_00617da0_owner::fn_00617da0( unsigned long key ) const
+{
+	long number = 0;
+	fn_00617da0_map::const_iterator it = f80.find( key );
+	if ( it != f80.end() )
+	{
+		long found = ( *it ).second->f20;
+		if ( found != 0 )
+			return found;
+	}
+	bool used = true;
+	while ( used )
+	{
+		used = false;
+		++number;
+		for ( it = f80.begin(); it != f80.end(); ++it )
+		{
+			if ( ( *it ).second->f20 == number )
+			{
+				used = true;
+				break;
+			}
+		}
+	}
+	return number;
 }
 
 // HYPOTHESIS: a block handed to 0x006184f0: the owner's +0xd8 twice, the data size, the data.
