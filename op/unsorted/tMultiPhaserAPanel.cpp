@@ -9,15 +9,15 @@
 // HYPOTHESIS: points at "A6_PHASERA", the panel's name.
 extern const char *g_0084d1a0;
 
-// HYPOTHESIS: slots as in tMultiPhaserBPanel: 4 0x00494ec8, 6, 7 0x00494df3 and 8 0x00494e8c
-// overridden.
-class tMultiPhaserAPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	virtual void vfunction8();							// slot 7
-};
+#include "unsorted/tMultiPhaserAPanel.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00494df3
 void tMultiPhaserAPanel::vfunction8()

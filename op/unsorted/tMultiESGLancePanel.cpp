@@ -8,14 +8,14 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tBaseWeapon.h"
 
-// HYPOTHESIS: as tMultiMaulerPanel; only the slots 0x004954d4 uses are declared.
-class tMultiESGLancePanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );
-	virtual void vfunction8();
-	virtual tBaseWeapon *vfunction9( int n );
-};
+#include "unsorted/tMultiESGLancePanel.h"
+
+
+
+
+
+
+
 
 // Defined in unsorted/fn_004D3143.cpp; reads the value of a named radio in a group.
 long fn_004d3551( long arg1, long arg2 );
