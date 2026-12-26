@@ -15,7 +15,8 @@ public:
 
 	char unknown_00[4];
 	std::string m_04;
-	char unknown_14[0x44 - 0x14];
+	std::string m_14;	// 0x0060e173 and 0x0060e219 look an entry up by it
+	char unknown_24[0x44 - 0x24];
 	int m_44;
 	unsigned int m_48;
 	char unknown_4c[0x7c - 0x4c];
