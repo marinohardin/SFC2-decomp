@@ -4,12 +4,16 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <map>
+#define C_00C690D0_OBJECT_FN_00674800 1
+#define TMAINSTAGE_FN_00674A00 1
 #include "unsorted/c_00692f60_Error.h"
 #include "unsorted/c_00c690d0_Object.h"
 #include "unsorted/fn_00685ac0_owner.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include "unsorted/tAsset.h"
 #include "unsorted/tVisGroup.h"
+#include "unsorted/fn_00674980_Owner.h"
+#include "unsorted/tUIStage.h"
 
 // HYPOTHESIS: a string with a word beside it; its copy constructor is all that is known.
 struct fn_00674070_Entry
@@ -129,4 +133,53 @@ tVisGroup *c_00c690d0_Object::fn_00674780( int id )
 		}
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00674800
+tVisObject *c_00c690d0_Object::fn_00674800( int id, c_00c690d0_Object *parent )
+{
+	if ( id == 0 )
+		return 0;
+	tVisObject *found = (tVisObject *)fn_00674750( id );
+	if ( !found )
+		found = fn_00674840( id, parent, 0, 0, -1 );
+	return found;
+}
+
+// FUNCTION: STARFLEETOP 0x00674980
+void fn_00674980_Owner::fn_00674980( tObjBase *object )
+{
+	( (tMainStage *)this )->m488 = true;
+	( (tMainStage *)this )->m4c4.vfunction5( object );
+}
+
+// FUNCTION: STARFLEETOP 0x006749a0
+void tMainStage::fn_006749a0( long arg1 )
+{
+	tVisObject *keep = (tVisObject *)arg1;
+	while ( keep && keep->field_0C != (tVisObject *)this )
+		keep = keep->field_0C;
+	tVisObject *next;
+	for ( tVisObject *child = field_24; child; child = next )
+	{
+		next = child->field_04;
+		if ( child != keep && (int)child != field_480 )
+			child->fn_0067cee0();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00674a00
+void tMainStage::fn_00674a00( tVisObject *object )
+{
+	if ( object == (tVisObject *)this )
+	{
+		fn_006749a0( 0 );
+		return;
+	}
+	tVisObject *next;
+	for ( tVisObject *child = object->field_24; child; child = next )
+	{
+		next = child->field_04;
+		child->fn_0067cee0();
+	}
 }

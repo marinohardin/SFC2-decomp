@@ -5,11 +5,11 @@
 
 // HYPOTHESIS: the elements are the 0x34 bytes the symbol table's name for 0x0067c520 gives
 // (CryptoPP::ProjectivePoint); only the size is used. This copies a range into raw storage.
-namespace CryptoPP { struct ProjectivePoint
-	{
-		char	m_pad[0x34];
-	};
-}
+#include "unsorted/ProjectivePoint.h"
+
+
+
+
 
 struct fn_0067bfc0_vector
 {

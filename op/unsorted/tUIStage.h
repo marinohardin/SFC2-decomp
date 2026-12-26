@@ -75,6 +75,10 @@ public:
 	virtual void vfunction47();
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
+#ifdef TMAINSTAGE_FN_00674A00	// MATCH-ONLY: only the defining unit sees it
+	// HYPOTHESIS: takes out the children of an object; of the stage itself, all but the kept one.
+	void fn_00674a00( tVisObject *object );
+#endif
 	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
 	bool fn_00673aa0( c_tListBox_Base_Event *event );
 	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's

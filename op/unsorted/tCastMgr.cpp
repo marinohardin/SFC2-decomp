@@ -118,13 +118,13 @@ tCastMgr::tCastMgr()
 	fn_00675d90();
 }
 
-// HYPOTHESIS: the SDK's Tiger/tstring.h declares this comparator next to less_ss; op/Tiger is
-// outside this lane, so it is declared here until it moves there.
-class less_ps : public std::binary_function<const tString*, const tString*, bool>
-{	public:
-	bool operator () (const tString* x, const tString* y)
-		const 	{	return ( (*x).mStrCmp( (*y) ) < 0); }
-};
+#include "unsorted/less_ps.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: a global map of names to values at 0x00c69280 (head node at +4); 0x0067bd90 is
 // its lower_bound, inlined here into find.

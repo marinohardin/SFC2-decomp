@@ -18,6 +18,10 @@ public:
 	// HYPOTHESIS: 0x00674840 makes the object of an id under a parent; the last three arguments are not known.
 	tVisObject *fn_00674840( int id, c_00c690d0_Object *parent, int a, int b, int c );
 	void fn_006746d0( int a, int b );
+#ifdef C_00C690D0_OBJECT_FN_00674800	// MATCH-ONLY: only the defining unit sees it
+	// HYPOTHESIS: the object of an id, made under the parent when there is none.
+	tVisObject *fn_00674800( int id, c_00c690d0_Object *parent );
+#endif
 
 	// HYPOTHESIS: the object starts as a tObjBase does (+0x24 is its first child, 0x00674750).
 	char pad_000[ 0x47c ];
