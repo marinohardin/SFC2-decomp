@@ -4,6 +4,144 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tHtmlParser.h"
+#include "unsorted/fn_00692720_vector.h"
+
+// MATCH-ONLY: declared only, so that the call names the folded copy (0x00692790) as the symbol
+// table does.
+namespace std
+{
+template<> void _Construct( pair<const long, long> *_P, const pair<const long, long>& _V );
+}
+
+// HYPOTHESIS: unclaimed callee; the parameter and return widths are those its caller uses.
+short fn_0068f990( unsigned short size );
+
+// HYPOTHESIS: an element of the parser's vector at +0x94, an attribute that a tag replaced: which
+// one it is (1 for the font size) and its old value.
+struct fn_006916f0_Entry
+{
+	fn_006916f0_Entry() { f_00 = 0; }
+
+	unsigned char	f_00;
+	union
+	{
+		unsigned char	f_size;
+		int	f_value;
+	};
+};
+
+// MATCH-ONLY: gives access to the vector's folded _Destroy (0x006dfe40) by the element type the
+// symbol table knows it under.
+struct fn_006916f0_destroy : public std::vector<tCoopThread*>
+{
+	void	destroy( void *first, void *last ) { _Destroy( (tCoopThread **)first, (tCoopThread **)last ); }
+};
+
+// MATCH-ONLY: the library vector's insert, written out so that the calls the original makes out of
+// line name their targets.
+struct fn_006916f0_vector : public fn_00692720_vector
+{
+	typedef entry	*iterator;
+
+	iterator	begin() { return m_first; }
+	iterator	end() { return m_last; }
+	unsigned int	size() const { return m_first == 0 ? 0 : m_last - m_first; }
+	static iterator	allocate( int n )
+	{
+		if ( n < 0 )
+			n = 0;
+		return (iterator)operator new( n * sizeof( entry ) );
+	}
+	static iterator	construct( iterator first, iterator last, iterator dest )
+	{
+		for ( ; first != last; ++dest, ++first )
+			std::_Construct( (std::pair<const long, long> *)dest, *(const std::pair<const long, long> *)first );
+		return dest;
+	}
+	void	insert( iterator p, unsigned int m, const entry &x )
+	{
+		if ( m_end - m_last < m )
+		{
+			unsigned int	n = size() + ( m < size() ? size() : m );
+			iterator	s = allocate( n );
+			iterator	q = construct( m_first, p, s );
+			fn_00692760( q, m, x );
+			fn_00692720( p, m_last, q + m );
+			( (fn_006916f0_destroy *)this )->destroy( m_first, m_last );
+			operator delete( m_first );
+			m_end = s + n;
+			m_last = s + size() + m;
+			m_first = s;
+		}
+		else if ( m_last - p < m )
+		{
+			fn_00692720( p, m_last, p + m );
+			fn_00692760( m_last, m - ( m_last - p ), x );
+			std::fill( p, m_last, x );
+			m_last += m;
+		}
+		else if ( 0 < m )
+		{
+			fn_00692720( m_last - m, m_last, m_last );
+			std::copy_backward( p, m_last - m, m_last );
+			std::fill( p, p + m, x );
+			m_last += m;
+		}
+	}
+	iterator	insert( iterator p, const entry &x )
+	{
+		unsigned int	o = p - begin();
+		insert( p, 1, x );
+		return begin() + o;
+	}
+	void	push_back( const entry &x ) { insert( end(), x ); }
+
+	char	m_allocator;
+	iterator	m_first;
+	iterator	m_last;
+	iterator	m_end;
+};
+
+// MATCH-ONLY: not a function of the original. As the unit's first function to expand the insert,
+// 0x006916f0 gets a copy of its end after each branch; the same text after an earlier expansion
+// shares one end, as the original does. HYPOTHESIS: there another parser function came first.
+void fn_expand_006916f0( fn_006916f0_vector *v, const fn_00692720_vector::entry &x )
+{
+	v->push_back( x );
+}
+
+// Sets the font size, 1 to 7, and keeps the old one: b is 1 to add to it, -1 to subtract from it,
+// and anything else to replace it.
+// FUNCTION: STARFLEETOP 0x006916f0
+void tHtmlParser::fn_006916f0( char size, int b )
+{
+	fn_006916f0_Entry	entry;
+	short	old = fn_0068f990( ( (fn_0068fc50_Bits *)&f_80 )->f_b0 );
+
+	if ( b == 1 )
+	{
+		int	n = old + (unsigned char)size;
+		size = n > 7 ? 7 : n;
+	}
+	else if ( b == -1 )
+	{
+		int	n = old - (unsigned char)size;
+		size = n < 1 ? 1 : n;
+	}
+	else
+	{
+		unsigned char	n = size;
+		if ( n > 7 )
+			n = 7;
+		else if ( n < 1 )
+			n = 1;
+		size = n;
+	}
+	entry.f_size = old;
+	entry.f_00 = 1;
+	( (fn_006916f0_vector *)&f_94 )->push_back( (const fn_00692720_vector::entry &)entry );
+	fn_0068fc80( size );
+}
 
 // FUNCTION: STARFLEETOP 0x00691f80
 void tHtmlParser::fn_00691f80( unsigned short c )
