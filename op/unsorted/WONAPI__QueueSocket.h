@@ -20,6 +20,9 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 		void fn_006cfaa0( fn_0046de63_object* completion );
 		void fn_006cfb50( fn_0046de63_object* completion );
 		void fn_006cfee0( SocketOp* op );
+		// HYPOTHESIS: inline; 0x005d8940 loads the handle as an expanded getter does (a plain
+		// member access compiles differently there). The original's name is not known.
+		unsigned int get_field_20() const { return field_20; }
 
 	private:
 		char field_10[ 0x20 - 0x10 ];
