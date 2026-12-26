@@ -80,3 +80,23 @@ int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int 
 	}
 	return 0;
 }
+
+int fn_00732650(char *start, unsigned long size, int trim, unsigned long *released);
+
+// FUNCTION: STARFLEETOP 0x00734e70
+void fn_00734e70(char *pool, char *node)
+{
+	unsigned long released = 0;
+	if (!pool)
+	{
+		if (*(unsigned long *)(node + 0x0c) > 0x10000)
+			fn_00732650(*(char **)node + 0x10000, *(unsigned long *)(node + 0x0c) - 0x10000, 1, &released);
+		if (released == *(unsigned long *)(node + 0x0c))
+			fn_00734940(0, node);
+		else
+		{
+			*(unsigned long *)(node + 0x0c) -= released;
+			*(unsigned long *)(*(char **)(*(char **)node + 4) + 0x0c) -= released;
+		}
+	}
+}
