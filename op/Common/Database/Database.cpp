@@ -1,12 +1,12 @@
 // Common/Database/Database.cpp
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
-
+#include "Tiger/tstring.h"
 #include <time.h>
 #include <algorithm>
 #include <typeinfo>
-
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "Common/Database/DatabaseObjectUpdate.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
 #include "Common/OSVersion.h"
@@ -17,7 +17,7 @@
 #include "unsorted/fn_00706890_Tree.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
-
+#include "unsorted/nDatabase__tAccessViolationOnNonLockedObject.h"
 inline tOptex::~tOptex()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
@@ -626,6 +626,33 @@ void tDatabase::AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID
 {
 	field_2c[ pActualObject->GetID() ] = pActualObject;
 	field_18[ allocID ].push_back( pActualObject );
+}
+
+// MATCH-ONLY: the update's lock ID (+0x1c) is read through the accessor the original's linker folded,
+// by the name the symbol table gives it (0x00618920).
+// FUNCTION: STARFLEETOP 0x00705ae0
+void tDatabase::UpdateObject( const tDatabaseObjectUpdate& update, bool unlock )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tDatabaseObject* pActualObject = field_2c[ update.GetUpdateID() ];
+
+	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), (int32u)( (tString&)update ).fn_00618920() );
+	if( it != fLocks.end() && *it == pActualObject->GetLockID() && it->field_00 )
+	{
+		update.CommitUpdate( pActualObject );
+		Store( pActualObject );
+		if( unlock )
+			UnLock( pActualObject );
+	}
+	else
+	{
+		const type_info& type = typeid( *pActualObject );
+// MATCH-ONLY: the throw carries line 531 in the exe.
+#line 531
+		throw tAccessViolationOnNonLockedObject( type.name(), __FILE__, __LINE__ );
+#line 655
+	}
 }
 
 }
