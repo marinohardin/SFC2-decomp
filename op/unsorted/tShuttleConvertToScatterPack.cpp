@@ -37,6 +37,8 @@ bool tShuttleConvertToScatterPack::vfunction3()
 
 // HYPOTHESIS: takes the drones one at a time from the fullest rack until six (or three, as
 // in vfunction3) are taken, then completes the conversion.
+// HYPOTHESIS: not exact: the original works out `need` before it stores the count. An if/else, or
+// tObfuscatedNumber's operator= for the store, gives that order but moves the registers.
 // FUNCTION: STARFLEETOP 0x004aa524
 bool tShuttleConvertToScatterPack::vfunction4()
 {
@@ -75,6 +77,7 @@ bool tShuttleConvertToScatterPack::vfunction4()
 
 // HYPOTHESIS: undoing the conversion puts the drones (three or six, as in vfunction3) back
 // into the first drone rack.
+// HYPOTHESIS: not exact: the original keeps `need` in ecx and the key in edx, here they are swapped.
 // FUNCTION: STARFLEETOP 0x004aa60f
 void tShuttleConvertToScatterPack::vfunction5()
 {
@@ -90,10 +93,15 @@ void tShuttleConvertToScatterPack::vfunction5()
 				tDroneRack *rack = dynamic_cast<tDroneRack *>( weapons[i] );
 				if( rack )
 				{
-					short drones = rack->field_480 - g_0083bb28;
-					short need = rack->field_470 == 1 ? 3 : 6;
+					short drones;
+					short need;
+					if( rack->field_470 == 1 )
+						need = 3;
+					else
+						need = 6;
+					drones = rack->field_480 - g_0083bb28;
 					drones += need;
-					rack->field_480 = drones + g_0083bb28;
+					(tObfuscatedNumber &)rack->field_480 = drones;
 					return;
 				}
 			}

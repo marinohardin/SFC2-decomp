@@ -84,15 +84,15 @@ void fn_006cd8c0(fn_006cd630_owner* owner, void* a2, void* a3)
 	fn_006cd6a0(owner, a2, a3, buffer);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006cdd20_owner
-{
-public:
-	void fn_006cdd20(char a1);
+#include "unsorted/fn_006cdd20_owner.h"
 
-	char	pad00[0x3c];
-	char	m_3c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006cdd20
 void fn_006cdd20_owner::fn_006cdd20(char a1)

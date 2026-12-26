@@ -6,10 +6,11 @@
 #define tAsset_h 1
 
 #include "unsorted/tNetControl.h"	// tString
+#include "unsorted/fn_0068a440_Object.h"
+#include "unsorted/c_00684c00.h"
 #include <vector>
 
 class tStream;
-
 class c_00678500;
 
 // HYPOTHESIS: only what tListBox_Base::vfunction37 reads is declared; slot names unknown.
@@ -43,7 +44,6 @@ public:
 #pragma pack(pop)
 };
 typedef char tAsset_size_check[ sizeof( tAsset ) == 0x5c ? 1 : -1 ];
-
 
 // MATCH-ONLY: the original inlines this destructor into the derived ones.
 // FUNCTION: STARFLEETOP 0x00677ca0
@@ -133,6 +133,8 @@ class tStaticTextAsset : public tBoundAsset
 public:
 	tStaticTextAsset();
 	virtual ~tStaticTextAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067bc30
+	virtual tStream& vfunction6( tStream& s );	// 0x0067bca0
 
 	// HYPOTHESIS: the factory builds 0x3c bytes at +0x60 with one constructor (0x0068a440), so
 	// these four are probably one member of a class not declared yet.
@@ -147,7 +149,9 @@ class tGenericRectAsset : public tBoundAsset
 {
 public:
 	tGenericRectAsset();
-	virtual ~tGenericRectAsset();
+	// The destructor is implicit: 0x0067c130 stores no vftable of this class.
+	virtual tStream& vfunction5( tStream& s );	// 0x0067c030
+	virtual tStream& vfunction6( tStream& s );	// 0x0067c0a0
 
 	tString field_60;	// HYPOTHESIS: a name
 };
@@ -161,6 +165,8 @@ class tBrowserAsset : public tBoundAsset
 public:
 	tBrowserAsset();
 	virtual ~tBrowserAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067bde0
+	virtual tStream& vfunction6( tStream& s );	// 0x0067be90
 
 	tString field_60;	// HYPOTHESIS: a name
 	int field_88;
@@ -176,6 +182,8 @@ class tGenericBmpAsset : public tBmpAsset
 public:
 	tGenericBmpAsset();
 	virtual ~tGenericBmpAsset();
+	virtual tStream& vfunction5( tStream& s );	// 0x0067c1a0
+	virtual tStream& vfunction6( tStream& s );	// 0x0067c260
 
 	tString field_70;	// HYPOTHESIS: a name
 };
@@ -190,20 +198,24 @@ class c_00678500
 {
 public:
 	c_00678500();
+	tStream& fn_0067f5d0( tStream& s );	// HYPOTHESIS: the stream writer, by its caller 0x0067b2b0
+	tStream& fn_0067f6e0( tStream& s );	// HYPOTHESIS: the stream reader, by its caller 0x0067aef0
 
+#ifdef fn_00678270_cpp	// MATCH-ONLY: only the constructor's unit sees the members; declared for all, they lower the factory fn_00676a30
+	// HYPOTHESIS: as c_00678500_members.h has them; the names and an entry's last 8 bytes are not known.
+	struct entry
+	{
+		tString	m_string;
+		char	m_pad[ 8 ];
+	};
+
+	std::vector< entry >	field_00;
+	std::map< tString, int >	field_10;
+	int	field_24;
+	tString	field_28;
+#else
 	unsigned char field_00[ 0x50 ];
-};
-
-// HYPOTHESIS: a 0x34-byte member of tTextButtonAsset; constructor 0x00684c00.
-class c_00684c00
-{
-public:
-	c_00684c00();
-#ifndef tButtonAsset_strings	// MATCH-ONLY: the button destructors make no call for it
-	~c_00684c00();
 #endif
-
-	unsigned char field_00[ 0x34 ];
 };
 
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset
@@ -213,11 +225,13 @@ class tControlAsset : public tAsset
 public:
 	tControlAsset();
 	virtual ~tControlAsset();
-
+	virtual void vfunction3( const c_00678500& x );	// 0x00678f50: assigns field_60
+	virtual tStream& vfunction5( tStream& s );	// 0x00684a30
+	virtual tStream& vfunction6( tStream& s );	// 0x00684a50
 	int field_5C;
 	c_00678500 field_60;
 };
-
+// FUNCTION: STARFLEETOP 0x00678ce0
 inline tControlAsset::tControlAsset()
 {
 	field_5C = 0;
@@ -228,6 +242,8 @@ class tSliderAsset : public tControlAsset
 public:
 	tSliderAsset();
 	virtual ~tSliderAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	// HYPOTHESIS: field types and names unknown; tScrollBar::mLoad (0x004c878a) reads these.
 	short field_B0;	// HYPOTHESIS: the bar's width
@@ -248,6 +264,8 @@ class tScrollBoxAsset : public tControlAsset
 public:
 	tScrollBoxAsset();
 	virtual ~tScrollBoxAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	short field_B0;
 	short field_B2;
@@ -267,6 +285,8 @@ class tNavigatorAsset : public tControlAsset
 public:
 	tNavigatorAsset();
 	virtual ~tNavigatorAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 
 	short field_B0;
 	short field_B2;
@@ -288,17 +308,37 @@ class tTextEditAsset : public tControlAsset
 public:
 	tTextEditAsset();
 	virtual ~tTextEditAsset();
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 	void *scalar_deleting_destructor( unsigned char flags );
 
-	// HYPOTHESIS: field names and types unknown.
-	unsigned char field_B0[ 0x14c - 0xb0 ];
+	// HYPOTHESIS: field names and types unknown; the constructor (0x006980b0) shows the members.
+	short field_B0;
+	short field_B2;
+	tString field_B4;
+	fn_0068a440_Object field_DC;
+	c_00684c00 field_118;
+	short field_148;	// HYPOTHESIS: the constructor (0x006980b0) clears it
+	unsigned char field_14A[ 0x14c - 0x14a ];
+};
+
+// HYPOTHESIS: the 0x30-byte element of tTableAsset's vector. Its destructor, expanded in 0x00689740,
+// shows the string at +4; the other two members are unknown.
+class c_00689740_Entry
+{
+public:
+	int field_00;
+	tString field_04;
+	int field_2C;
 };
 
 class tTableAsset : public tAsset
 {
 public:
 	tTableAsset();
-	virtual ~tTableAsset();
+	// The destructor (0x00689740) is implicit: it stores no vtable of its own.
+	virtual tStream& vfunction5( tStream& s );
+	virtual tStream& vfunction6( tStream& s );
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tTableAsset *scalar_deleting_destructor( unsigned char flags );
 
@@ -310,9 +350,7 @@ public:
 	short field_64;
 	short field_66;
 	int field_68;
-	// HYPOTHESIS: the element type is unknown; the constructor shows a vector's allocator byte
-	// and three null pointers.
-	std::vector<int> field_6C;
+	std::vector<c_00689740_Entry> field_6C;
 };
 
 #endif	// tAsset_h

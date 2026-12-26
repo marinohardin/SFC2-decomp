@@ -14,7 +14,6 @@ class tEntity_Astral_Sun : public tEntity_Astral
 {
 public:
 	tEntity_Astral_Sun();
-	virtual ~tEntity_Astral_Sun();
 	virtual void vfunction4(tObject_00413ac3_arg *aObject);
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	virtual int vfunction18();

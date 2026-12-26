@@ -61,6 +61,12 @@ protected:
 	virtual void AddDBInfo(const std::string& name);
 
 public:
+	// HYPOTHESIS: a member of this class by its use of +0x50 and +0x64; it makes a new database
+	// for a campaign and stores the campaign in it. Name and parameter form are not known.
+	// 0x0056c1af passes a campaign information built from the campaign file and saves the database
+	// next, 0x0047d5a6 the selected one; neither uses the result.
+	nDatabase::tDatabase* fn_00576602(const tCampaignInfo& campaignInfo);
+
 	// HYPOTHESIS: 0x00576e12 (7 bytes, next to this class's virtual functions) returns a
 	// member list.
 	const std::vector<fn_00576e12_entry>& fn_00576e12();
@@ -73,6 +79,10 @@ public:
 	// HYPOTHESIS: writes the campaign information to the save directory. Name, return type and
 	// parameter types are inferred from the call in Save (0x0057679e), after fn_00576ad6 above.
 	void fn_00576c0e(tCampaignInfo* campaignInfo, const std::string& path);
+
+
+
+
 
 	// HYPOTHESIS: the entry of the campaign list at an index; name not known.
 	tCampaignInfo& fn_00576daa(int32u dbInfoIndex);

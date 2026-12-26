@@ -35,11 +35,15 @@ public:
     virtual void StreamOut(nDataStore::tOutput& output) const;
     virtual void StreamIn(nDataStore::tInput& input);
     void fn_0058a2e5();
+    // HYPOTHESIS: reads the members from one line of text; the members it fills are this class's.
+    bool fn_0058a589(const std::string& text);
     // 0x0058d0f1 is the memberwise assignment the compiler writes, so it stays undeclared too.
 
-private:
+    // Public: 0x0058c202 compares field_0c and field_40 directly.
     long field_0c;
-    std::string field_10;
+
+    std::string field_10;	// read in place by 0x005897d4
+
     long field_20;
     long field_24;
     long field_28;

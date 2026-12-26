@@ -1,6 +1,194 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00685B10.cpp
 // Functions: 0x00685b10 to 0x00685fc0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#define TVISSTATEOBJECT_STATE_MEMBERS 1
+#include "unsorted/tControl.h"
+#include "unsorted/tEvtMgr.h"
+#include "unsorted/c_tMouseOverBtn_00673ae0_Owner.h"
+#include "unsorted/tAsset.h"
+
+extern c_tMouseOverBtn_00673ae0_Owner *g_00c690d0;
+
+// FUNCTION: STARFLEETOP 0x00685b10
+void tVisStateObject::fn_00685b10( bool a )
+{
+	if ( a )
+	{
+		if ( vfunction14() )
+			goto done;
+		field_68 |= 1;
+	}
+	else
+	{
+		if ( !vfunction14() )
+			goto done;
+		field_68 -= 1;
+	}
+	// MATCH-ONLY: a block, so that the jumps to done skip no initialization.
+	{
+		for ( tObjBase *p = field_24; p; p = p->field_04 )
+			p->vfunction15( a );
+		( (tControl *)this )->vfunction42();
+	}
+done:
+	tObjBase::vfunction15( a );
+}
+
+// FUNCTION: STARFLEETOP 0x00685b70
+void tVisStateObject::fn_00685b70( bool a )
+{
+	if ( a )
+	{
+		if ( vfunction16() )
+			return;
+		field_68 |= 4;
+	}
+	else
+	{
+		if ( !vfunction16() )
+			return;
+		field_68 -= 4;
+	}
+	for ( tObjBase *p = field_24; p; p = p->field_04 )
+		p->vfunction17( a );
+	( (tControl *)this )->vfunction42();
+}
+
+// FUNCTION: STARFLEETOP 0x00685c40
+void tControl::vfunction37( tAsset *asset )
+{
+	field_48 = asset->field_04;
+	tControlAsset *controlAsset = dynamic_cast< tControlAsset * >( asset );
+	if ( controlAsset )
+	{
+		field_64 = controlAsset->field_5C;
+		field_74.fn_0067ed50( controlAsset->field_60 );
+	}
+}
+
+// Bit 2 of field_e0 says the mouse is over the control, bit 1 that it is pressed.
+// FUNCTION: STARFLEETOP 0x00685c80
+bool tControl::vfunction31( c_tListBox_Base_Event *event )
+{
+	if ( !vfunction14() && ( field_40 & 1 ) )
+	{
+		int *data = &event->field_04;
+		int x = event->field_04;
+		int y = event->field_08;
+		if ( event->field_00 == 9 && event->field_10 == this )
+			vfunction43( tPoint( (short)x, (short)y ) );
+		if ( tObjBase::vfunction31( event ) )
+			return true;
+		// HYPOTHESIS: tMachine takes a tVisGroup, as in slot 38 (0x004c0907).
+		if ( event->field_00 == 0x15 )
+			return field_74.fn_0067f010( (tVisGroup *)this, data ) ? true : false;
+		if ( event->field_00 >= 1 && event->field_00 <= 7 )
+		{
+			int id = event->field_0C;
+			bool inside = vfunction36( x, y );
+			if ( inside )
+			{
+				if ( !( field_e0 & 4 ) )
+				{
+					if ( g_00c690d0 )
+						g_00c690d0->fn_00673ae0( this );
+					field_e0 |= 4;
+					vfunction47();
+				}
+			}
+			else if ( field_e0 & 4 )
+			{
+				if ( g_00c690d0 )
+					g_00c690d0->fn_00673ae0( 0 );
+			}
+			switch ( event->field_00 )
+			{
+			default:
+				return inside;
+			case 7:
+				if ( inside )
+				{
+					if ( field_e0 & 2 )
+						inside = true;
+					vfunction46( tPoint( (short)x, (short)y ) );
+				}
+				else if ( field_e0 & 2 )
+				{
+					vfunction46( tPoint( (short)x, (short)y ) );
+					inside = true;
+				}
+				break;
+			case 4:
+				if ( field_e0 & 2 )
+				{
+					field_0C->fn_0067d310( this );
+					field_e0 &= ~2;
+					if ( inside )
+					{
+						c_tListBox_Base_Event click;
+						click.field_00 = 9;
+						click.field_04 = x;
+						click.field_08 = y;
+						click.field_0C = field_48;
+						click.field_10 = this;
+						click.field_14 = id;
+						g_00c69828.fn_006932f0( (fn_006932f0_Event *)&click );
+					}
+					vfunction45( tPoint( (short)x, (short)y ) );
+					inside = true;
+				}
+				break;
+			case 1:
+				if ( inside )
+				{
+					if ( !( field_e0 & 2 ) )
+					{
+						field_e0 = ( field_e0 & ~2 ) | ( ( field_0C->fn_0067d2d0( this ) & 1 ) << 1 );
+						vfunction44( tPoint( (short)x, (short)y ) );
+					}
+					inside = true;
+				}
+				break;
+			}
+			return inside;
+		}
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00685ee0
+void tControl::fn_00685ee0( tPoint pt )
+{
+	field_68 |= 0x10;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 6, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00685f10
+void tControl::fn_00685f10( tPoint pt )
+{
+	field_68 &= ~0x10;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 7, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00685f40
+void tControl::fn_00685f40()
+{
+	if ( field_e0 & 2 )
+		field_68 |= 0x10;
+	field_68 |= 4;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 9, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00685f80
+void tControl::fn_00685f80()
+{
+	field_e0 &= ~4;
+	field_68 &= ~0x14;
+	vfunction42();
+	field_74.fn_0067f090( (tVisGroup *)this, 10, 0 );
+}

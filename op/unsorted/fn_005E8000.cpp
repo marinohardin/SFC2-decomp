@@ -45,6 +45,23 @@ inline void tOptex::Leave() throw()
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as in MetaViewPortHandler.cpp.
 template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
 
+// FUNCTION: STARFLEETOP 0x005e800f
+void tMetaClientMapPanel::fn_005e800f( const tPoint* point, const tRect* area )
+{
+	tOptex::tGuard guard( &field_dc );
+	if( fn_005e64ea() )
+	{
+		tHexPoint position;
+		tMetaMapNormalHex hex;
+		position = fn_005e7925( (long) point, (long) area, (int) &hex );
+		if( position.fn_005b6a5c( 0, 0 ) )
+			fn_005e843a( hex );
+	}
+	else
+		fn_005e80ef();
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005e80ef
 void tMetaClientMapPanel::fn_005e80ef()
 {
@@ -142,30 +159,32 @@ void tMetaClientMapPanel::fn_005e81db( nStoredProcedureArguments::tMetaMapMoveRe
 	}
 }
 
-// HYPOTHESIS: the stream object the original builds on its stack (constructor 0x00576d28,
-// insert 0x00535919, destructor 0x0053b311); its class is not recovered.
-class fn_00576d28_object
-{
-public:
-	fn_00576d28_object( int param );
-	~fn_00576d28_object();
-	void fn_00535919( long value );
-	unsigned char field_0[ 0x1c ];
-};
+#include "Common/DataStore/DataStoreOutput.h"
 
-// HYPOTHESIS: a tMetaClientMapPanel member taking a long; the lane may not edit the class
-// header, so this is a free function over the panel. The members at +0xac (destination
-// address) and +0xcc (switch) are read through offsets.
-// FUNCTION: STARFLEETOP 0x005e8376
-void __stdcall fn_005e8376( tMetaClientMapPanel* panel, long value )
+// The SDK's inline functions of the writer; DataStoreOutput.h declares them only.
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
 {
-	tOptex::tGuard guard( &panel->field_dc );
+	return fBuffer;
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+// HYPOTHESIS: sends the map server a number when it is not the one the player's character has.
+// The linker folded the long write into the float one (0x00535919).
+// MATCH-ONLY: 0x00714000 is declared with a tStreamable, but gets the writer's buffer here.
+// FUNCTION: STARFLEETOP 0x005e8376
+void tMetaClientMapPanel::fn_005e8376( long value )
+{
+	tOptex::tGuard guard( &field_dc );
 	bool changed = value != ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042aa4b();
 	if( changed )
 	{
-		fn_00576d28_object message( 0 );
-		message.fn_00535919( value );
-		( *(nSwitch::tSwitch**) ( (char*) panel + 0xcc ) )->fn_00714000( *(nSwitch::tAddress**) ( (char*) panel + 0xac ), 8, (const nDataStore::tStreamable*) &message );
+		nDataStore::tOutput output( 0UL );
+		output << value;
+		( (nSwitch::tSwitch*) field_cc )->fn_00714000( fMyAddress.Get(), 8, (const nDataStore::tStreamable*) output.GetBuffer() );
 	}
 }
 
@@ -223,7 +242,7 @@ tHexPoint tMetaClientMapPanel::fn_005e8acc( const tHexPoint& position )
 			? limits->top : ( limits->bottom < position.fn_005e8f21() ? limits->bottom : position.fn_005e8f21() ) );
 	return result;
 }
-
+#include "unsorted/fn_0042c4ac_map.h"
 // HYPOTHESIS: the record is an object holding a tHexPoint at +0x18 and a flag at +0x44; its
 // class is not recovered, so it is read through offsets.
 // FUNCTION: STARFLEETOP 0x005e8be0

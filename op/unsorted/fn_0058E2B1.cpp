@@ -78,6 +78,9 @@ inline void tOptex::Leave() throw()
 #include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_0053434b_object.h"
 #include "unsorted/fn_0058efb1_owner.h"
+#include "unsorted/fn_0058d7fa_owner.h"
+#include "unsorted/fn_005cf073_owner.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
@@ -162,6 +165,112 @@ int fn_0058eab0_owner::fn_0058eab0()
 	return m_118;
 }
 
+// Fills the two waiting lists with the ship entries of the class types 3 to 16 and with the fighter
+// entries, the earliest year first.
+// HYPOTHESIS: the class of the types' getter and of the year's getter, as in 0x0058c202.
+// MATCH-ONLY: the casts name the folded getters, push_back and erase as claimed.
+// FUNCTION: STARFLEETOP 0x0058ead3
+void fn_0058d7fa_owner::fn_0058ead3()
+{
+	if( m_d0 != NULL )
+	{
+		std::vector< tSpecEntry >& ships = *(std::vector< tSpecEntry >*)( (fn_005cf073_owner*)m_d0 )->fn_005cf073();
+		std::vector< tFighterSpecEntry >& fighters = (std::vector< tFighterSpecEntry >&)( (tMetaClientMapQueue*)m_d0 )->fn_0058c2e1();
+		long year;
+
+		fn_005717f7_vector waitingShips;
+		if( !ships.empty() )
+		{
+			std::vector< tSpecEntry >::iterator ship;
+			for( ship = ships.begin(); ship != ships.end(); ++ship )
+			{
+				if( ship->fn_00559cb4() > 2 && ship->fn_00559cb4() <= 16 )
+				{
+					year = ( (fn_0053434b_object*)ship )->fn_0053434b();
+					break;
+				}
+			}
+			for( ship = ships.begin(); ship != ships.end(); ++ship )
+			{
+				if( ship->fn_00559cb4() > 2 && ship->fn_00559cb4() <= 16 )
+				{
+					( (fn_00571a58_owner*)&waitingShips )->fn_00571a69( (int)&ship );
+					if( ( (fn_0053434b_object*)ship )->fn_0053434b() < year )
+					{
+						year = ( (fn_0053434b_object*)ship )->fn_0053434b();
+					}
+				}
+			}
+		}
+		while( !( (std::vector< void* >&)waitingShips ).empty() )
+		{
+			long next = year;
+			std::vector< void* >::iterator i = ( (std::vector< void* >&)waitingShips ).begin();
+			while( i != ( (std::vector< void* >&)waitingShips ).end() )
+			{
+				if( ( (fn_0053434b_object*)*i )->fn_0053434b() <= year )
+				{
+					( (fn_00571a58_owner*)&m_11c )->fn_00571a69( (int)i );
+					i = ( (std::vector< void* >&)waitingShips ).erase( i );
+				}
+				else if( i != ( (std::vector< void* >&)waitingShips ).end() )
+				{
+					if( next == year )
+					{
+						next = ( (fn_0053434b_object*)*i )->fn_0053434b();
+					}
+					else if( ( (fn_0053434b_object*)*i )->fn_0053434b() < next )
+					{
+						next = ( (fn_0053434b_object*)*i )->fn_0053434b();
+					}
+					++i;
+				}
+			}
+			year = next;
+		}
+
+		fn_005717f7_vector waitingFighters;
+		if( !fighters.empty() )
+		{
+			year = fighters.begin()->field_40;
+			for( std::vector< tFighterSpecEntry >::iterator fighter = fighters.begin(); fighter != fighters.end(); ++fighter )
+			{
+				( (fn_0058efb1_owner*)&waitingFighters )->fn_0058efb1( (int)&fighter );
+				if( fighter->field_40 < year )
+				{
+					year = fighter->field_40;
+				}
+			}
+		}
+		while( !( (std::vector< void* >&)waitingFighters ).empty() )
+		{
+			long next = year;
+			std::vector< void* >::iterator i = ( (std::vector< void* >&)waitingFighters ).begin();
+			while( i != ( (std::vector< void* >&)waitingFighters ).end() )
+			{
+				if( ( (tFighterSpecEntry*)*i )->field_40 <= year )
+				{
+					( (fn_0058efb1_owner*)&m_12c )->fn_0058efb1( (int)i );
+					i = ( (std::vector< void* >&)waitingFighters ).erase( i );
+				}
+				else if( i != ( (std::vector< void* >&)waitingFighters ).end() )
+				{
+					if( next == year )
+					{
+						next = ( (tFighterSpecEntry*)*i )->field_40;
+					}
+					else if( ( (tFighterSpecEntry*)*i )->field_40 < next )
+					{
+						next = ( (tFighterSpecEntry*)*i )->field_40;
+					}
+					++i;
+				}
+			}
+			year = next;
+		}
+	}
+}
+
 // Moves the ship and fighter entries whose year has come from the waiting lists to the new ones.
 // HYPOTHESIS: the lists hold pointers to tSpecEntry (year at +0x44) and tFighterSpecEntry (+0x40).
 // MATCH-ONLY: the casts name the folded push_back and erase of the pointer vectors as claimed.
@@ -200,34 +309,34 @@ void fn_0058eab0_owner::fn_0058ed28()
 	}
 }
 
-// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
-class fn_0058edf6_list
-{
-public:
-	void fn_005ff7ac();
+#include "unsorted/fn_0058edf6_list.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	m_0;
-	void **	m_4;
-	void **	m_8;
-	void **	m_c;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the receiver is a library vector; 0x0058caac, claimed in unsorted/fn_0058C000.cpp, is its
 // push_back, and the pointers name the values. The element's class is not recovered (see there).
 class fn_0058caac_elem;
 template<> void std::vector< fn_0058caac_elem * >::push_back( fn_0058caac_elem * const& _X );
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x13c whose pointers are handed to the argument, then emptied.
-class fn_0058edf6_owner
-{
-public:
-	void fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 );
+#include "unsorted/fn_0058edf6_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x13c - 0xcc];
-	fn_0058edf6_list	m_13c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058edf6
 void fn_0058edf6_owner::fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 )
@@ -241,34 +350,34 @@ void fn_0058edf6_owner::fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 )
 	m_13c.fn_005ff7ac();
 }
 
-// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
-class fn_0058ee60_list
-{
-public:
-	void fn_005ff7ac();
+#include "unsorted/fn_0058ee60_list.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	m_0;
-	void **	m_4;
-	void **	m_8;
-	void **	m_c;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the receiver is a library vector; 0x0058cb98, claimed in unsorted/fn_0058C000.cpp, is its
 // push_back, and the pointers name the values. The element's class is not recovered (see there).
 class fn_0058cb98_elem;
 template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X );
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x14c whose pointers are handed to the argument, then emptied.
-class fn_0058ee60_owner
-{
-public:
-	void fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 );
+#include "unsorted/fn_0058ee60_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x14c - 0xcc];
-	fn_0058ee60_list	m_14c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058ee60
 void fn_0058ee60_owner::fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 )
@@ -282,17 +391,17 @@ void fn_0058ee60_owner::fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 )
 	m_14c.fn_005ff7ac();
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
-class fn_0058eeca_owner
-{
-public:
-	int *fn_0058eeca();
+#include "unsorted/fn_0058eeca_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0x90];
-	int	m_15c;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058eeca
 int *fn_0058eeca_owner::fn_0058eeca()
@@ -331,10 +440,6 @@ tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_use( std::map< int, tSingle
 
 
 
-// MATCH-ONLY: the range erase (specialized at the end of this file) calls the increment out of
-// line, and the destructor below calls the range erase.
-template<> void fn_0058ef73_tree::iterator::_Inc();
-template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L );
 
 // FUNCTION: STARFLEETOP 0x0058ef73
 template<> std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> >::~_Tree()
@@ -378,29 +483,9 @@ int fn_0058efb1_owner::fn_0058efb1(int a1)
 	return fn_0058f3a6(m_8, 1, a1);
 }
 
-// MATCH-ONLY: the library member claimed at 0x0058f103, by a name of its own: named as the library's, VC6 would emit a second copy here.
-struct fn_0058f103_owner { fn_0058ef73_tree::iterator fn_0058f103( fn_0058ef73_tree::iterator _P ); };
 // FUNCTION: STARFLEETOP 0x0058efc2
 fn_0058efc2_value::~fn_0058efc2_value()
 {
 }
 
-// MATCH-ONLY: the library's range erase of the tree above, which its destructor calls; written
-// as a specialization so the copy's body sits here.
-// FUNCTION: STARFLEETOP 0x0058eff4
-template<> fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L )
-{
-	if ( size() == 0 || _F != begin() || _L != end() )
-	{
-		while ( _F != _L )
-			( (fn_0058f103_owner*)this )->fn_0058f103( _F++ );
-		return ( _F );
-	}
-	else
-	{
-		_Erase( _Root() );
-		_Root() = _Nil, _Size = 0;
-		_Lmost() = _Head, _Rmost() = _Head;
-		return ( begin() );
-	}
-}
+// The tree's range erase (0x0058eff4), which its destructor calls, is in unsorted/fn_0058ef73_elem.h.

@@ -23,3 +23,9 @@ tDrawHTML *tDrawHTML::fn_0068ef20( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x0068ef40
+tDrawHTML::~tDrawHTML()
+{
+	fn_0068d800();
+}

@@ -14,11 +14,15 @@ class tCharacterLogOnRelayC;
 namespace nAsyncClientCharacterProcedures { class tCharacterCreated : public nSwitch::tAsyncProcedure
 	{
 	public:
-		tCharacterCreated( tCharacterLogOnRelayC* relay, void* arg );
+		tCharacterCreated( tCharacterLogOnRelayC* relay, void* ctlr );
 		virtual ~tCharacterCreated();
 
-		// HYPOTHESIS: the members past tAsyncProcedure's 0x44 bytes are not recovered.
-		char	pad44[0x4c - 0x44];
+		// HYPOTHESIS: the callback for the message the constructor registers, 3.
+		void fn_005f0a2a( const nDataStore::tBuffer* buffer );
+
+		// HYPOTHESIS: the constructor's two arguments, kept in this order.
+		void*					field_44;
+		tCharacterLogOnRelayC*	field_48;
 	};
 }
 

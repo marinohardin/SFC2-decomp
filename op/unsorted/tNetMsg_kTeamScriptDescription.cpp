@@ -10,7 +10,14 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/fn_004587a5_Object.h"
+#include <stdlib.h>
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_0045beac_object.h"
+#include "unsorted/fn_0045c8e3_vector.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tObject_0092deb4.h"
 C_0060e11e *fn_0060e11e();
+tMatchedMission *fn_005edc3b();
 
 // HYPOTHESIS: queues one team description per team whose record has +0x1c clear. The symbol
 // table takes it for the destructor from the vtable store of the inlined constructor, but it
@@ -41,6 +48,148 @@ void fn_004587a5_Object::fn_0045b97d()
 	}
 }
 
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter, so the call goes through the by-value type.
+typedef tMatchedMission (fn_00427145_Owner::*fn_0045ba1b_byValue)();
+
+// HYPOTHESIS: picks a race at random for a team of the script. The high word of the first argument is
+// the kind of choice and the low word a team; the second is a mask of the races allowed. The kinds
+// go by the race of that team in the mission, by its tensions with the others (friends or enemies)
+// or by the mission's two races. A mission without that team gives any of the 18 races.
+// FUNCTION: STARFLEETOP 0x0045ba1b
+int fn_004587a5_Object::fn_0045ba1b( unsigned int aKind, unsigned int aMask )
+{
+	gObject_0092deb4->vfunction39();
+	unsigned int team = aKind & 0xffff;
+	unsigned int kind = aKind & 0xffff0000;
+	bool first = false;
+	bool second = false;
+	int race = 26;
+	tMatchedMission *current = fn_005edc3b();
+	tMatchedMission mission;
+	if (current)
+	{
+		mission = (reinterpret_cast<fn_00427145_Owner *>( current )->*reinterpret_cast<fn_0045ba1b_byValue>( &fn_00427145_Owner::fn_00427145 ))();
+		for (std::vector< tPlayingTeamInfo >::iterator it = mission.field_9c.begin(); it != mission.field_9c.end(); ++it)
+		{
+			if (team == it->field_0x28)
+			{
+				if (it->field_0x4c == 2)
+				{
+					first = true;
+					race = it->field_0x1c;
+				}
+				if (it->field_0x4c == 3)
+				{
+					second = true;
+					race = it->field_0x1c;
+				}
+			}
+		}
+	}
+	if (race == 26)
+		return rand() % 18;
+
+	unsigned int mask = 0;
+	int i;
+	for (i = 0; i < 18; i++)
+		mask |= 1 << i;
+
+	typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension > tTensions;
+	tTensions::iterator tension;
+	if (kind == 0x10000)
+		mask &= 1 << race;
+	if (kind == 0x20000)
+	{
+		if (first)
+		{
+			for (tension = mission.field_b4.field_0x10.begin(); tension != mission.field_b4.field_0x10.end(); ++tension)
+			{
+				if ((int)tension->field_0xc >= 0 && (int)tension->field_0xc < 18 && (tension->field_0x14 < 0.5 || tension->field_0x14 > 1.0))
+					mask &= ~(1 << tension->field_0xc);
+			}
+		}
+		if (second)
+		{
+			for (tension = mission.field_d4.field_0x10.begin(); tension != mission.field_d4.field_0x10.end(); ++tension)
+			{
+				if ((int)tension->field_0xc >= 0 && (int)tension->field_0xc < 18 && (tension->field_0x14 < 0.5 || tension->field_0x14 > 1.0))
+					mask &= ~(1 << tension->field_0xc);
+			}
+		}
+	}
+	if (kind == 0x30000)
+		mask &= 1 << mission.field_ac;
+	if (kind == 0x40000)
+	{
+		if (first)
+		{
+			for (tension = mission.field_b4.field_0x10.begin(); tension != mission.field_b4.field_0x10.end(); ++tension)
+			{
+				if ((int)tension->field_0xc >= 0 && (int)tension->field_0xc < 18 && (tension->field_0x14 < 0.0 || tension->field_0x14 > 0.25))
+					mask &= ~(1 << tension->field_0xc);
+			}
+		}
+		if (second)
+		{
+			for (tension = mission.field_d4.field_0x10.begin(); tension != mission.field_d4.field_0x10.end(); ++tension)
+			{
+				if ((int)tension->field_0xc >= 0 && (int)tension->field_0xc < 18 && (tension->field_0x14 < 0.0 || tension->field_0x14 > 0.25))
+					mask &= ~(1 << tension->field_0xc);
+			}
+		}
+	}
+	if (kind == 0x50000)
+		mask &= 1 << mission.field_b0;
+	if (kind == 0x70000)
+		mask &= ~(1 << race);
+
+	unsigned int allowed = mask;
+	if (mask & aMask)
+	{
+		allowed = mask & aMask;
+		if (allowed == 0)
+			allowed = mask;
+	}
+
+	i = rand() % 18;
+	if (allowed)
+	{
+		while (!(allowed & (1 << i)))
+			i = rand() % 18;
+	}
+	return i;
+}
+
+// MATCH-ONLY: the implicit memberwise assignment, written out: the assignments of the vectors are
+// claimed on placeholder classes, which the casts name.
+// FUNCTION: STARFLEETOP 0x0045bd12
+tMatchedMission& tMatchedMission::operator=( const tMatchedMission& other )
+{
+	fObjectID = other.fObjectID;
+	fObjectVersion = other.fObjectVersion;
+	field_0c = other.field_0c;
+	field_1c = other.field_1c;
+	field_2c = other.field_2c;
+	field_30 = other.field_30;
+	field_60 = other.field_60;
+	field_74 = other.field_74;
+	field_84 = other.field_84;
+	((fn_0045c8e3_vector *)&field_9c)->fn_0045c8e3( *(const fn_0045c8e3_vector *)&other.field_9c );
+	field_ac = other.field_ac;
+	field_b0 = other.field_b0;
+	*(fn_0045beac_object *)&field_b4 = *(const fn_0045beac_object *)&other.field_b4;
+	*(fn_0045beac_object *)&field_d4 = *(const fn_0045beac_object *)&other.field_d4;
+	field_f4 = other.field_f4;
+	field_f8 = other.field_f8;
+	field_fc = other.field_fc;
+	field_10c = other.field_10c;
+	field_11c = other.field_11c;
+	field_12c = other.field_12c;
+	field_130 = other.field_130;
+	return *this;
+}
+
 // HYPOTHESIS: the compiler's implicit memberwise assignment, written out.
 // FUNCTION: STARFLEETOP 0x0045be62
 tCurrentTime& tCurrentTime::operator=( const tCurrentTime& other )
@@ -59,14 +208,13 @@ tCurrentTime& tCurrentTime::operator=( const tCurrentTime& other )
 
 #include "unsorted/fn_0045beac_object.h"
 
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the member's assignment is the library's, for the vector of tensions (0x0045c707);
+// inline, so that the assignment below calls that instance by its own name.
+inline void fn_0045c707_object::fn_0045c707( const fn_0045c707_object& other )
+{
+	typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension > tTensions;
+	*(tTensions *)this = *(const tTensions *)&other;
+}
 
 
 

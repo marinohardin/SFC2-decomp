@@ -42,11 +42,15 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tGetClientCharacterResponse();
+			// HYPOTHESIS: 0x00553c9e; 0x0059607d passes it the address of its tAddItem.
+			tGetClientCharacterResponse( const tAddItem& characters );
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
 			int32 fn_0058c2e1();
+			// HYPOTHESIS: the response's character, or null; 0x00587d2d checks it.
+			tClientCharacter* fn_00553d1a();
 
 			tAddItem	field_10;
 		};

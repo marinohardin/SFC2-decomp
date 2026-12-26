@@ -41,7 +41,7 @@ public:
 class tBitmapFontEx : public tBitmapFont
 {
 public:
-	tBitmapFontEx();
+	tBitmapFontEx() throw();	// MATCH-ONLY: throw() for 0x005380e3, which has no exception frame around its new
 	~tBitmapFontEx();
 	// 0x00537cf5: the glyph record (0x18 bytes each, from +0x8) for an index, or none past +0xc.
 	virtual void *vfunction1( unsigned short index );

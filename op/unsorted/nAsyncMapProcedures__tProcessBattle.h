@@ -32,11 +32,30 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		void fn_005b2451( const nDataStore::tBuffer* buffer );
 		void fn_005b113c( const nDataStore::tBuffer* buffer );
 		void fn_005b1368( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: taken to be this class's: the callbacks call both on the procedure, with no
+		// arguments, and use no result.
+		void fn_005b1662();
+		void fn_005b1da0();
+		// HYPOTHESIS: taken to be this class's too: 0x005b0ff0 calls the first with no arguments,
+		// 0x005b113c the second with 2 or 8; neither uses a result.
+		void fn_005b2066();
+		void fn_005b25de( int param_1 );
+		// HYPOTHESIS: taken to be this class's: the first reads this class's members at their offsets
+		// and calls the second on the procedure with its own two arguments, an empire each.
+		void fn_005b1c10( int32 param_1, int32 param_2 );
+		void fn_005b2029( int32 param_1, int32 param_2 );
+		// HYPOTHESIS: taken to be this class's: it reads this class's members at their offsets and
+		// calls 0x005b2029 on the procedure. All three arguments are taken to be empires.
+		void fn_005b1ce0( int32 param_1, int32 param_2, int32 param_3 );
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;
-		// HYPOTHESIS: the constructor does not set these bytes itself.
-		int8u field_80[0x10];
+		// HYPOTHESIS: the constructor does not set these four. 0x005b0d32 has 0x005d987d fill in the
+		// first two from the hex, and keeps the request's +0x30 and +0x34 in the others.
+		int32 field_80;
+		int field_84;
+		int field_88;
+		long field_8c;
 		tMetaMapHex field_90;
 		tPoliticalTensionMatrix field_160;
 		void* field_1c0;

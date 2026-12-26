@@ -19,4 +19,14 @@ void* tBasicFileCRT::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x0066d5b0
+tBasicFileCRT::~tBasicFileCRT()
+{
+	if ( mFile )
+	{
+		fclose( mFile );
+		mFile = NULL;
+	}
+}
+
 }

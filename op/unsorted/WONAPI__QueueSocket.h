@@ -6,6 +6,8 @@
 
 #include "unsorted/fn_005d913f_object.h"
 
+namespace WONAPI { class SocketOp; }
+
 // Name from the exe's RTTI, vftable 0x007b9d24; 0x005d7616 and 0x005d77d2 allocate 0x70 bytes.
 // HYPOTHESIS: the base, whose first dword is then the vftable pointer: the counted pointer's
 // assignment (0x005d91cc) takes the socket. The type of the constructor's parameter is a guess.
@@ -13,6 +15,11 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 	{
 	public:
 		QueueSocket( long param_1 );	// 0x006cf830
+		// HYPOTHESIS: void members of this class; 0x005d7a18 and 0x005d7b4e call them on the
+		// connection's socket, the first two with its completion objects.
+		void fn_006cfaa0( fn_0046de63_object* completion );
+		void fn_006cfb50( fn_0046de63_object* completion );
+		void fn_006cfee0( SocketOp* op );
 
 	private:
 		char field_10[ 0x20 - 0x10 ];

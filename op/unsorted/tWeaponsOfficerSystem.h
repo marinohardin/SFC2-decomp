@@ -15,8 +15,8 @@ class tWeaponsOfficerSystem : public tOfficerSystem
 public:
     // body at 0x0043ccf9 (ret 0x10)
     tWeaponsOfficerSystem(fn_owner_type* param_1, tIndividualShipSystem* param_2, const tShipSystemEntry* param_3, int param_4);
-    // body at 0x0043ce16; scalar deleting destructor 0x0043cdfa.
-    virtual ~tWeaponsOfficerSystem();
+    // No destructor is declared: 0x0043ce16 stores no vftable of this class, as VC6's implicit one
+    // does; its scalar deleting destructor is 0x0043cdfa.
     void fn_0043ce89(bool param_1);
     void fn_0043d046();
     // vftable slot 38 (body at 0x0043d007)

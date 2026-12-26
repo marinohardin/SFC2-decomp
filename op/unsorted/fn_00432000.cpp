@@ -24,15 +24,15 @@ void fn_004321ef_owner::fn_004321ef(char a1)
 	m_11 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004321f9_owner
-{
-public:
-	char fn_004321f9();
+#include "unsorted/fn_004321f9_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	pad00[0x11];
-	char	m_11;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004321f9
 char fn_004321f9_owner::fn_004321f9()
@@ -151,19 +151,18 @@ void tNetControl::fn_004321fd( int n )
 
 extern char g_008f5b88;
 extern int g_008fe934;
-extern float g_0090bf0c;	// HYPOTHESIS: a time scale; its owner is not known
+#include "unsorted/fn_0045d3ad_Object.h"
+#include "unsorted/fn_0090bed8_type.h"
 
-// HYPOTHESIS: the owner is tNetControl itself: the function reads that class's fields through ecx.
-// It is not in tNetControl.h because three units declare 0x00432316 as a free function, and the
-// cast of that name in fn_00434289.cpp's 0x00434439 does not compile beside a member.
-class fn_00432316_owner : public tNetControl
-{
-public:
-	unsigned long fn_00432316();
-};
+#include "unsorted/fn_00432316_owner.h"
+// The class is in unsorted/fn_00432316_owner.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: not exact: the original stores the elapsed time for the fild after it stores
-// field_8CEC, here the two stores are the other way round.
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x00432316
 unsigned long fn_00432316_owner::fn_00432316()
 {
@@ -196,9 +195,8 @@ unsigned long fn_00432316_owner::fn_00432316()
 			now = field_8CD4 - field_8CDC + field_8CD8;
 		}
 		field_8CE0 = now;
-		float scale = g_0090bf0c;
-		field_8CEC = scale;
-		field_8CE8 += (int)( ( now - field_8CE4 ) * scale );
+		field_8CEC = fn_0045d3ad_Object_m34( (fn_0045d3ad_Object *)&g_0090bed8 );
+		field_8CE8 += (unsigned long)( ( now - field_8CE4 ) * field_8CEC );
 		field_8CE4 = now;
 		return field_8CE8;
 	}
@@ -597,6 +595,32 @@ bool tNetControl::fn_004326aa( const tString & s, const tString * t )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x004327a7
+bool tNetControl::fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d )
+{
+	tString s( "baud=" );
+	bool r = false;
+	s += a;
+	s += " parity=";
+	s += c;
+	s += " data=";
+	s += b;
+	s += " stop=";
+	s += d;
+	int status;
+	{
+		fn_0060f640_str x( s.mCharStr( 0 ) );
+		fn_0060f640_str y( name );
+		status = ( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &y, &x, 0 );
+	}
+	if ( status == 0 )
+	{
+		g_008f5b80 |= 4;
+		r = true;
+	}
+	return r;
+}
+
 // FUNCTION: STARFLEETOP 0x0043289d
 bool tNetControl::fn_0043289d()
 {
@@ -605,6 +629,23 @@ bool tNetControl::fn_0043289d()
 		fn_0060f640_str b( 0 );
 		( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
 	}
+	g_008f5b80 |= 4;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0043290e
+bool tNetControl::fn_0043290e( const tString &s )
+{
+	if ( !fn_0043268d() )
+		return false;
+	int r;
+	{
+		fn_0060f640_str a( ( (tString &)s ).mCharStr( 0 ) );
+		fn_0060f640_str b( "DIRECTIP" );
+		r = ( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
+	}
+	if ( r != 0 )
+		return false;
 	g_008f5b80 |= 4;
 	return true;
 }
@@ -667,20 +708,115 @@ void fn_004329a1_owner::fn_004329a1()
 	m_8d00->vfunction36();
 }
 
-extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
+#include "unsorted/c_tNetControl_8CC4_entry.h"
+#include "unsorted/fn_004345bf_elem.h"
+#include "unsorted/tObject_0092deb4.h"
 
-// HYPOTHESIS: a GUID whose first four bytes can also hold a number; the class and its name are
-// not known.
-class fn_00432c88_Object
+extern fn_0060f640_str g_008f5b08;	// HYPOTHESIS: the player's name
+
+// MATCH-ONLY: the casts name the element of the vector whose range erase the linker kept (0x004345bf).
+// FUNCTION: STARFLEETOP 0x004329af
+std::vector< c_004329af_entry > *tNetControl::fn_004329af()
+{
+	if( field_8CC4.size() )
+	{
+		( (std::vector< fn_004345bf_elem > *)&field_8CC4 )->erase( (fn_004345bf_elem *)field_8CC4.begin(), (fn_004345bf_elem *)field_8CC4.end() );
+	}
+	g_008f5b08.fn_0060f810( ( (tString *)gObject_0092deb4->vfunction5() )->mCharStr( 0 ) );
+	{
+		fn_0060f640_str empty( 0 );
+		field_8D00->fn_vtbl_78( &g_008f5b08, &empty );
+	}
+	{
+		fn_0060f640_str name( "" );
+		field_8D00->fn_vtbl_88( &field_8CC4, &name );
+	}
+	if( field_8CC4.size() )
+	{
+		return (std::vector< c_004329af_entry > *)&field_8CC4;
+	}
+	return 0;
+}
+
+#include "unsorted/fn_00432c88_Object.h"
+#include "unsorted/fn_004309ad_Object.h"
+#include "unsorted/c_00432e26.h"
+#include "unsorted/tObject_0040ce21.h"
+
+void fn_007364c0( char *aDest, const char *aSource );
+
+// HYPOTHESIS: a node of the list of sessions at field_8CC0, and the record 0x00432cea returns: the
+// next node, the session's name, its id, two numbers and its settings.
+class fn_00432dca_Object
 {
 public:
-	fn_00432c88_Object( GUID aGuid = g_007bb028, unsigned long aNumber = 0 );
+	fn_00432dca_Object();
+	// MATCH-ONLY: the same twin for this constructor, which 0x00432a9e expands and 0x00432cea calls.
+	fn_00432dca_Object( fn_eInlineTwin ) {}
+	~fn_00432dca_Object() {}
 
-	GUID	m_0;
+	fn_00432dca_Object *	m_0;
+	char					m_4[0xc8];
+	fn_00432c88_Object		m_cc;
+	short					m_dc;
+	short					m_de;
+	fn_004309ad_Object		m_e0;
 };
 
+// HYPOTHESIS: lists the sessions into the nodes of field_8CC0; false when slot 4 of field_8D00
+// gives 0x16.
+// FUNCTION: STARFLEETOP 0x00432a9e
+bool tNetControl::fn_00432a9e( int n )
+{
+	static tObject_0040ce21 marker( "no pain, no gain" );
+
+	fn_0043124e();
+	fn_00432dca_Object *head = 0;
+	fn_00432dca_Object *tail = 0;
+	fn_005717f7_vector list;
+	int result = field_8D00->fn_vtbl_10( 0x20000000, &list, n );
+	if( result )
+	{
+		if( result == 0x16 )
+			return false;
+		else
+			return true;
+	}
+	// The list is declared as fn_005717f7_vector for the name of its destructor.
+	std::vector< c_00432e26 * > &records = *(std::vector< c_00432e26 * > *)&list;
+	int count = records.size();
+	std::vector< c_00432e26 * >::iterator it = records.begin();
+	for( int i = 0; i < count; i++ )
+	{
+		fn_00432dca_Object *node = new fn_00432dca_Object( fn_kInlineTwin );
+		if( !node )
+			return true;
+		c_00432e26 *record = *it;
+		fn_007364c0( node->m_4, record->field_4.fn_0060f6d0() );
+		node->m_cc.m_0 = record->field_10;
+		it++;
+		node->m_dc = record->field_24;
+		node->m_de = record->field_26;
+		node->m_e0 = *(fn_004309ad_Object *)record->field_28;
+		node->m_0 = 0;
+		if( head == 0 )
+			head = node;
+		else
+			tail->m_0 = node;
+		tail = node;
+	}
+	field_8CC0 = (int)head;
+	while( !records.empty() )
+	{
+		delete records.back();
+		// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+		( (std::vector< void * > *)&list )->pop_back();
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x00432c88
-inline fn_00432c88_Object::fn_00432c88_Object( GUID aGuid, unsigned long aNumber )
+fn_00432c88_Object::fn_00432c88_Object( GUID aGuid, unsigned long aNumber )
 	: m_0( g_007bb028 )
 {
 	m_0.Data1 = 0;
@@ -694,12 +830,20 @@ inline fn_00432c88_Object::fn_00432c88_Object( GUID aGuid, unsigned long aNumber
 	}
 }
 
-// MATCH-ONLY: 0x00432dca has the constructor at 0x00432c88 expanded in it, so it is inline;
-// this emits the out-of-line copy. It has no address in the original and is never called.
-#pragma inline_depth( 0 )
-void fn_emit_fn_00432c88_Object()
-{ fn_00432c88_Object object; }
-#pragma inline_depth()
+// MATCH-ONLY: the inline twin of the constructor above, for 0x00432dca.
+inline fn_00432c88_Object::fn_00432c88_Object( fn_eInlineTwin, GUID aGuid, unsigned long aNumber )
+	: m_0( g_007bb028 )
+{
+	m_0.Data1 = 0;
+	if( memcmp( &aGuid, &g_007bb028, sizeof( GUID ) ) )
+	{
+		m_0 = aGuid;
+	}
+	if( aNumber )
+	{
+		m_0.Data1 = aNumber;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00432cce
 int tNetControl::fn_00432cce( bool *ready, int n )
@@ -708,21 +852,38 @@ int tNetControl::fn_00432cce( bool *ready, int n )
 	return field_8CC0;
 }
 
-#include "unsorted/fn_004309ad_Object.h"
-
-// HYPOTHESIS: the record 0x00432cea returns; only the two members its constructor builds are known.
-class fn_00432dca_Object
+// FUNCTION: STARFLEETOP 0x00432cea
+char *tNetControl::fn_00432cea()
 {
-public:
-	fn_00432dca_Object();
+	static fn_00432dca_Object session;
 
-	char					pad00[0xcc];
-	fn_00432c88_Object		m_cc;
-	char					pad_dc[0x4];
-	fn_004309ad_Object		m_e0;
-};
+	c_00432e26 record;
+	if( !field_8D00->fn_vtbl_30( g_008f5b38, &record ) )
+	{
+		fn_007364c0( session.m_4, record.field_4.fn_0060f6d0() );
+		session.m_cc.m_0 = record.field_10;
+		session.m_dc = record.field_24;
+		session.m_de = record.field_26;
+		session.m_e0 = *(fn_004309ad_Object *)record.field_28;
+	}
+	return (char *)&session;
+}
 
 // FUNCTION: STARFLEETOP 0x00432dca
 fn_00432dca_Object::fn_00432dca_Object()
+	: m_cc( fn_kInlineTwin )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00432e26
+c_00432e26::c_00432e26()
+	: field_10( fn_kInlineTwin )
+{
+	field_4.fn_0060f810( 0 );
+	field_10 = fn_00432c88_Object( fn_kInlineTwin );
+	field_20 = 0;
+	field_24 = 0;
+	field_26 = 0;
+	memset( field_28, 0, 0x17c - 0x28 );
+	field_17C = 0;
 }

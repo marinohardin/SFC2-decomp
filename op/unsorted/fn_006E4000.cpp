@@ -69,6 +69,10 @@ inline void fn_0060ac82_tree::_Rrotate(node *_X)
 // first _Insert expanded and the last kept out of line.
 // Not exact: the original's two later returns of _Insert share one whole call, VC6 here repeats
 // its first pushes; and the last two returns store the pair's bool before its iterator, here after.
+// Tried: a pair that takes its iterator by value and stores its bool first gives the store order of
+// all three returns, but VC6 then repeats the whole block. A goto to one shared block, a joined test
+// or the last comparison repeated in each branch gives ebx to the key, which is read before the
+// loop; with that read made volatile the block is right, but its registers and the loop's order are not.
 // FUNCTION: STARFLEETOP 0x006e4150
 fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
 {
@@ -166,13 +170,132 @@ fn_0060ac82_tree::_Pairib fn_0060ac82_tree::FUN_006e4150(const node::value& _V)
 }
 
 // HYPOTHESIS: the library's _Insert (<xtree>) of the timer table, with both rotations expanded.
-// Not exact: the node size is pushed before this goes to esi, here after; allocator::_Charalloc: same.
+// Not exact: the node size is pushed before this goes to esi, here after; allocator::_Charalloc or a static _Buynode: same.
 // FUNCTION: STARFLEETOP 0x006e4360
 fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e4360(node *_X, node *_Y, const node::value& _V)
 {
 	node *_Z = _Buynode(_Y, _Red);
 	_Left(_Z) = _Nil, _Right(_Z) = _Nil;
 	std::_Construct((std::pair<const long, long> *)&_Value(_Z), (const std::pair<const long, long>&)_V);
+	++_Size;
+	if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
+	{
+		_Left(_Y) = _Z;
+		if (_Y == _Head)
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if (_Y == _Lmost())
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right(_Y) = _Z;
+		if (_Y == _Rmost())
+			_Rmost() = _Z;
+	}
+	for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red; )
+		if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+		{
+			_Y = _Right(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Right(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					_Lrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_Rrotate(_Parent(_Parent(_X)));
+			}
+		}
+		else
+		{
+			_Y = _Left(_Parent(_Parent(_X)));
+			if (_Color(_Y) == _Red)
+			{
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Y) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_X = _Parent(_Parent(_X));
+			}
+			else
+			{
+				if (_X == _Left(_Parent(_X)))
+				{
+					_X = _Parent(_X);
+					_Rrotate(_X);
+				}
+				_Color(_Parent(_X)) = _Black;
+				_Color(_Parent(_Parent(_X))) = _Red;
+				_Lrotate(_Parent(_Parent(_X)));
+			}
+		}
+	_Color(_Root()) = _Black;
+	return (iterator(_Z));
+}
+
+inline fn_005d9441_tree::node *fn_005d9441_tree::_Buynode(node *_Parg, char _Carg)
+{
+	node *_S = (node *)operator new(1 * sizeof (node));
+	_Parent(_S) = _Parg;
+	_Color(_S) = _Carg;
+	_S->_Isnil = 0;
+	return (_S);
+}
+
+inline void fn_005d9441_tree::_Lrotate(node *_X)
+{
+	node *_Y = _Right(_X);
+	_Right(_X) = _Left(_Y);
+	if (_Left(_Y) != _Nil)
+		_Parent(_Left(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Left(_Parent(_X)))
+		_Left(_Parent(_X)) = _Y;
+	else
+		_Right(_Parent(_X)) = _Y;
+	_Left(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+inline void fn_005d9441_tree::_Rrotate(node *_X)
+{
+	node *_Y = _Left(_X);
+	_Left(_X) = _Right(_Y);
+	if (_Right(_Y) != _Nil)
+		_Parent(_Right(_Y)) = _X;
+	_Parent(_Y) = _Parent(_X);
+	if (_X == _Root())
+		_Root() = _Y;
+	else if (_X == _Right(_Parent(_X)))
+		_Right(_Parent(_X)) = _Y;
+	else
+		_Left(_Parent(_X)) = _Y;
+	_Right(_Y) = _X;
+	_Parent(_X) = _Y;
+}
+
+// HYPOTHESIS: the library's _Insert (<xtree>) of the second tree, with both rotations expanded.
+// Not exact, as 0x006e4360: the node size is pushed before this goes to esi, here after. The same with
+// allocator::allocate or the parent stored as the node is allocated; an empty lock object is lower.
+// FUNCTION: STARFLEETOP 0x006e45b0
+fn_005d9441_tree::iterator fn_005d9441_tree::FUN_006e45b0(node *_X, node *_Y, const value_type& _V)
+{
+	node *_Z = _Buynode(_Y, _Red);
+	_Left(_Z) = _Nil, _Right(_Z) = _Nil;
+	FUN_006e4860(&_Value(_Z), _V);
 	++_Size;
 	if (_Y == _Head || _X != _Nil || key_compare(_Kfn()(_V), _Key(_Y)))
 	{

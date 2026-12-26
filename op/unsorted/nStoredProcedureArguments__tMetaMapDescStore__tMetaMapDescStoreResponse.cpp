@@ -5,18 +5,18 @@
 #include "unsorted/tMetaMapDesc.h"
 #include "unsorted/fn_0054cec5_owner.h"
 
-namespace nStoredProcedureArguments { class tMetaMapDescStore::tMetaMapDescStoreResponse : public nSwitch::tResponse
-	{
-	public:
-		tMetaMapDescStoreResponse();
-		tMetaMapDescStoreResponse( const tMetaMapDesc& desc );
-		// The destructor is the implicit one: 0x0054ce43 stores no vftable.
+#include "unsorted/nStoredProcedureArguments__tMetaMapDescStore__tMetaMapDescStoreResponse.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	protected:
-		tMetaMapDesc m_10;
-	};
 
-}
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054cdee
 nStoredProcedureArguments::tMetaMapDescStore::tMetaMapDescStoreResponse::tMetaMapDescStoreResponse()

@@ -3,6 +3,7 @@
 
 #ifndef tHexPoint_h
 #define tHexPoint_h 1
+#include <vector>
 #include "Common/DataStore/Streamable.h"
 // tHexPoint is 0x14 bytes on a tStreamable base: RTTI lists nDataStore::tStreamable as its base,
 // its constructors call tStreamable's (0x006f8eb0), 0x005b6a36 jumps to ~tStreamable, and vtable
@@ -43,5 +44,12 @@ public:
 	int m_0c;
 	int m_10;
 };
+
+// Written out in unsorted/fn_0042B000.cpp (0x0042b0af).
+template<>
+std::vector< tHexPoint >::~vector();
+// Written out in unsorted/fn_005A9544.cpp (0x005a9959).
+template<>
+std::vector< tHexPoint >& std::vector< tHexPoint >::operator=( const std::vector< tHexPoint >& _X );
 
 #endif

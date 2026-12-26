@@ -47,7 +47,8 @@ public:
 	// HYPOTHESIS: slots 58 to 77 as tAICaptain's 0x005200c8 calls them to draw lines: 18 and 20
 	// set a state and return the old one, 67 begins a set of lines and says whether to draw
 	// them, 68 ends it, 69 adds a vertex, 76 sets a colour and 77 takes a value.
-	virtual void vfunction58();
+	// HYPOTHESIS: returns the matrix vfunction57 sets; 0x004162b9 compares 0x44 bytes of it.
+	virtual tMatrix *vfunction58();
 	virtual void vfunction59();
 	virtual void vfunction60();
 	virtual void vfunction61();

@@ -54,6 +54,34 @@ int tListBox_Base::fn_004be24a( tString *text )
 	return field_B0->vfunction3( chars, length );
 }
 
+// HYPOTHESIS: the original repeats the first three instructions of the while loop's test (the font,
+// i and the vftable) after i++ and jumps to the push of chars; here the loop jumps to their start.
+// FUNCTION: STARFLEETOP 0x004be274
+int tListBox_Base::fn_004be274( tString *text, int width )
+{
+	if ( fn_004be24a( text ) < width || width <= 0 )
+		return -1;
+
+	tString newline( "\n" );
+	int newlineWidth = field_B0->vfunction3( newline.mWideStr(), 1 );
+	unsigned short *chars = text->fn_00618920();
+	int length = text->mStrLen();
+	int lineWidth = fn_004be23f();
+	int i = 0;
+	while ( field_B0->vfunction3( chars, i ) + newlineWidth < lineWidth && i <= length )
+		i++;
+
+	if ( chars[ i ] != ' ' )
+	{
+		int n = 1;
+		while ( chars[ i - n ] != ' ' )
+			n++;
+		if ( chars[ i - n ] == ' ' )
+			i -= n;
+	}
+	return i;
+}
+
 // FUNCTION: STARFLEETOP 0x004be365
 void fn_004be365( void )
 {
@@ -102,6 +130,32 @@ int fn_004be4df( void )
 			return list->fn_004be23f();
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004be55e
+int fn_004be55e( tString *text )
+{
+	int id = fn_00675ec0( tString( "chatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			return list->fn_004be24a( text );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004be5e0
+int fn_004be5e0( tString *text, int width )
+{
+	int id = fn_00675ec0( tString( "chatscrollbox" ) );
+	if ( id )
+	{
+		tListBox_Chat_Session *list = dynamic_cast< tListBox_Chat_Session * >( g_p00c690d0 ? g_p00c690d0->fn_00674750( id ) : 0 );
+		if ( list )
+			return list->fn_004be274( text, width );
+	}
+	return -1;
 }
 
 // FUNCTION: STARFLEETOP 0x004be67d

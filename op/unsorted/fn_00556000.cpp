@@ -6,16 +6,16 @@
 #include "unsorted/tSpecEntry.h"
 #include "Common/Database/DatabaseID.h"
 
-// HYPOTHESIS: the owner of this by-value getter is not known (the symbol table takes the name of
-// the tID it builds); the body copies a tID held at 0x28. The names are placeholders.
-class fn_00556552_owner
-{
-public:
-	nDatabase::tID fn_00556552() const;
+#include "unsorted/fn_00556552_owner.h"
 
-	char m_00[0x28];
-	nDatabase::tID m_28;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00556552
 nDatabase::tID fn_00556552_owner::fn_00556552() const
@@ -51,13 +51,15 @@ int fn_00556583_owner::fn_00556583()
 
 class tObject;
 class fn_00534461_entry;
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
+// Defined below (0x0055664e).
+template<> void std::vector< float >::reserve( size_type _N );
 
-// HYPOTHESIS: the owner of 0x0055664e, which the stream reader below calls on its vector with the
-// count; not yet claimed.
+// MATCH-ONLY: hands the call in the stream reader below on to the vector's reserve.
 class fn_0055664e_owner
 {
 public:
-	void fn_0055664e( unsigned int count );
+	void fn_0055664e( unsigned int count ) { ((std::vector< float >*)this)->reserve( count ); }
 };
 
 // HYPOTHESIS: the SDK's template stream operators for vectors, instanced for a vector of floats
@@ -95,4 +97,21 @@ nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& 
 	}
 
 	return input;
+}
+
+// The library's vector::reserve for the floats that the reader above fills.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0055664e
+template<> void std::vector< float >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
 }

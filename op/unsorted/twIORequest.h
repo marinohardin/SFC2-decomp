@@ -28,11 +28,15 @@ public:
 	twIORequest( twIORequestType type, tPath path, void *buffer, unsigned long offset, unsigned long size, tPathCallback *callback );
 	// HYPOTHESIS: the copy assigns in its body, as twPath::mRead's argument copy default constructs
 	// the path before it copies the members.
-	twIORequest( const twIORequest &other ) { fn_00634810_copy( other ); }
-	// MATCH-ONLY: one inline level more than the constructor of f_04 has, as in
-	// twIORequestQueue::mAdd (STARFLEETOP 0x00634810) the path's assignment lies past VC6's eight
-	// levels of inline expansion and the path's constructor does not.
-	void	fn_00634810_copy( const twIORequest &other ) { *this = other; }
+	twIORequest( const twIORequest &other )
+	{
+		f_00 = other.f_00;
+		f_04 = other.f_04;
+		f_14 = other.f_14;
+		f_18 = other.f_18;
+		f_1c = other.f_1c;
+		f_20 = other.f_20;
+	}
 	~twIORequest();
 
 	void	mProcessRequest( void );
@@ -81,9 +85,16 @@ public:
 	~twIORequestQueue();
 
 	void	mAdd( twIORequest request );
-	// MATCH-ONLY: two inline levels between mAdd and the queue's push, for the same reason.
-	void	fn_00634810_push( twIORequest &request )	{ fn_00634810_pushItem( request ); }
-	void	fn_00634810_pushItem( twIORequest &request )	{ f_08.push( request ); }
+	// MATCH-ONLY: the first leaves no code. Its call takes a share of VC6's inline budget, so that in
+	// mAdd (STARFLEETOP 0x00634810) the assignment of the request's path stays a call to tCookie's
+	// while the path's constructor is expanded, as in the original; what used that budget there is
+	// not recovered.
+	static int	fn_00634810_budget( const int *p )	{ return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6]; }
+	void	fn_00634810_push( twIORequest &request )
+	{
+		fn_00634810_budget( (const int *)this );
+		f_08.push( request );
+	}
 
 	// HYPOTHESIS: inline, as AsynchIOMain tests the first entry under the mutex into a byte twice.
 	bool	fn_00633fe0_IsEmpty( void );

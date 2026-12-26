@@ -3,6 +3,7 @@
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/AddPreparedMissionRequest.h"
 #include "unsorted/fn_0053f491_elem.h"
 #include "unsorted/fn_0054340c_owner.h"
+#include "unsorted/nSwitch__tAddress.h"
 
 // Defined in unsorted/fn_0054FAE2.cpp (0x0054fae2, 0x0054fb4d) and unsorted/fn_0053E000.cpp
 // (0x0053e07f).
@@ -36,6 +37,15 @@ tAddPreparedMissionRequest::tAddPreparedMissionRequest() :
 }
 
 // FUNCTION: STARFLEETOP 0x0054f8ac ??_GtAddPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0054f8fd
+tAddPreparedMissionRequest::tAddPreparedMissionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const tPreparedMissions& missions, bool flag ) :
+	nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	fPreparedMissions( missions ),
+	fFlag( flag )
+{
+	fObjectVersion = 0;
+}
 
 // MATCH-ONLY: fNearbyHumanIDs is a vector of tIDs whose class here is a placeholder without a copy
 // constructor, so the vector's is called on it, in its place in the member order.

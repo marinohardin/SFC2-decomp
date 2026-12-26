@@ -1,4 +1,5 @@
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tRequestLogonInformation.h"
+#include "unsorted/tMessageDialog.h"
 
 // FUNCTION: STARFLEETOP 0x005e0faa
 // FUNCTION: STARFLEETOP 0x005e0fc6

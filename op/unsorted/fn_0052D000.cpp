@@ -171,6 +171,39 @@ const char * fn_0052da1d_owner::fn_0052da1d()
 	return m_24.c_str();
 }
 
+#include "unsorted/fn_00534950_object.h"
+
+// HYPOTHESIS: the class is unknown: it keeps a fn_00534950_object at +0x50 and, at +0x54, an object
+// whose value at +0x151c both members pass on.
+struct fn_0052da2a_data
+{
+	char	pad00[0x151c];
+	int	m_151c;
+};
+
+class fn_0052da2a_owner
+{
+public:
+	void fn_0052da2a(bool a1);
+	void fn_0052da42(bool a1);
+
+	char	pad00[0x50];
+	fn_00534950_object *	m_50;
+	fn_0052da2a_data *	m_54;
+};
+
+// FUNCTION: STARFLEETOP 0x0052da2a
+void fn_0052da2a_owner::fn_0052da2a(bool a1)
+{
+	m_50->fn_00534e42(m_54->m_151c, a1);
+}
+
+// FUNCTION: STARFLEETOP 0x0052da42
+void fn_0052da2a_owner::fn_0052da42(bool a1)
+{
+	m_50->fn_00534e59(m_54->m_151c, a1);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int gValue_0090b670;
 
@@ -228,25 +261,25 @@ bool fn_0052dadd_owner::fn_0052dadd(const fn_0052dadd_owner * a1) const
 	return false;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052db00_elem
-{
-public:
-	int	m_0;
-	int	m_4;
-	int	m_8;
-};
+#include "unsorted/fn_0052db00_owner.h"
+// The declarations that stood here are in that header; the blank lines keep the line numbers.
 
-class fn_0052db00_owner
-{
-public:
-	void fn_0052db00(fn_0052db00_elem a1, int a2, int a3);
 
-	char	m_0;
-	fn_0052db00_elem	m_4;
-	int	m_10;
-	int	m_14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052db00
 void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
@@ -380,16 +413,16 @@ void fn_0052db7e_owner::fn_0052db7e()
 	m_8 = 0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052dbb6_owner
-{
-public:
-	int fn_0052dbb6(int a1);
-	int fn_0052dda9(int, int, int);
+#include "unsorted/fn_0052dbb6_owner.h"
+// The declaration that stood here is in that header; the blank lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052dbb6
 int fn_0052dbb6_owner::fn_0052dbb6(int a1)

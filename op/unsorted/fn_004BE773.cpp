@@ -2,6 +2,44 @@ extern char *data_00853910[];
 extern char data_00924f58[];
 void __cdecl fn_007364c0(char *, const char *);
 
+#include <stdio.h>
+#include "unsorted/tBitmapFontEx.h"
+
+// HYPOTHESIS: 0x005380e3 finds or makes the font of this name.
+tBitmapFontEx *fn_005380e3( const char *name );
+
+// HYPOTHESIS: returns the font of a name, or of the name and size; failing that the one of the
+// name at 0x00924f58 and the size, then Arial's of the size, and at last "Arial8".
+// FUNCTION: STARFLEETOP 0x004be773
+tBitmapFontEx *fn_004be773( const char *name, int size )
+{
+	char buffer[80];
+	tBitmapFontEx *font = 0;
+
+	if ( name )
+	{
+		font = fn_005380e3( name );
+		if ( !font && size >= 4 && size <= 48 )
+		{
+			sprintf( buffer, "%s%d", name, size );
+			font = fn_005380e3( buffer );
+		}
+	}
+	if ( !font && size >= 4 && size <= 48 )
+	{
+		sprintf( buffer, "%s%d", data_00924f58, size );
+		font = fn_005380e3( buffer );
+	}
+	if ( !font && size >= 4 && size <= 48 )
+	{
+		sprintf( buffer, "Arial%d", size );
+		font = fn_005380e3( buffer );
+	}
+	if ( !font )
+		font = fn_005380e3( "Arial8" );
+	return font;
+}
+
 // FUNCTION: STARFLEETOP 0x004be81f
 void __cdecl fn_004be81f(int value)
 {
@@ -33,6 +71,34 @@ extern double data_00c7c148;
 
 extern tUIStage g_0092e4a0;
 extern c_00c690d0_Object *g_00c690d0;
+
+// HYPOTHESIS: starts a move of the named control by an offset, in the time given (at once for none).
+// FUNCTION: STARFLEETOP 0x004be86a
+bool tObject_004c2669_slot::fn_004be86a( const char *name, float time, int dx, int dy )
+{
+	if ( !fn_004be9e7( name ) )
+		return false;
+
+	tVisObject *object = (tVisObject *)m_n18;
+	m_f00 = object->field_3C.x;
+	m_f04 = object->field_3C.y;
+	m_f10 = dx + m_f00;
+	m_f14 = dy + m_f04;
+	if ( time > 0.0f )
+	{
+		m_f08 = ( m_f10 - m_f00 ) / time;
+		m_f0c = ( m_f14 - m_f04 ) / time;
+	}
+	else
+	{
+		m_f00 = m_f10;
+		m_f04 = m_f14;
+		m_f0c = 0.0f;
+		m_f08 = 0.0f;
+	}
+	( (t_004bea49 *)this )->fn_004bea49();
+	return true;
+}
 
 // HYPOTHESIS: moves the control towards its target by its velocity and the time passed. The
 // original pushes ebx and edi after the first fmul; here they come before it.
@@ -119,3 +185,8 @@ tVarButtonGroup::tVarButtonGroup()
 {
 	field_40 |= 8;
 }
+
+// The destructor is the implicit one: it stores no vftable.
+// FUNCTION: STARFLEETOP 0x004beb6f ??_GtVarButtonGroup@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004beb8b ??1tVarButtonGroup@@UAE@XZ

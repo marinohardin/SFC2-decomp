@@ -16,6 +16,7 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
     return false;
 }
 
+#define TINDIVIDUALSHIPSYSTEM_SLOT9_TAKES_VOICE	// MATCH-ONLY: 0x00510b55 calls the slot with arguments
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tApplication.h"
 
@@ -23,6 +24,7 @@ bool fn_005109d2_Value::fn_005109d2(const fn_005109d2_Value* other) const
 
 #include <list>
 #include "unsorted/tObject_0051c280_arg.h"
+#include "unsorted/tIndividualShipSystem.h"	// g_0084b47c
 
 // MATCH-ONLY: the library member claimed at 0x0051cf6d, by a name of its own: named as the library's, VC6 would emit a second copy here.
 struct fn_0051cf6d_owner { std::list<tObject_0051c280_arg>::iterator fn_0051cf6d( std::list<tObject_0051c280_arg>::iterator _P, const tObject_0051c280_arg& _X ); };
@@ -52,6 +54,8 @@ public:
 };
 
 #include "unsorted/fn_00510f11_record.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tObject_0092deb4.h"
 
 // HYPOTHESIS: the table of voice messages at 0x007ab110, ended by an id of -1.
 struct fn_007ab110_entry {
@@ -147,6 +151,82 @@ void fn_00510a85_object::fn_00510b1b()
 void fn_00510a85_object::fn_00510b46()
 {
     m0c.fn_00511007(m14);
+}
+
+// FUNCTION: STARFLEETOP 0x00510b55
+void fn_00510a85_object::fn_00510b55()
+{
+    if (g_0084b47c->vfunction5(m2c))
+        return;
+    if (m34 > 0) {
+        m34--;
+        return;
+    }
+    m2c = -1;
+    m28 = -1;
+    m34 = 0;
+    m30 = 0;
+    m31 = 0;
+    if (m08 != 0) {
+        tObject_0051c280_arg entry = ((std::list<tObject_0051c280_arg>*)this)->front();
+        if (entry.field_0xc + 1 >= entry.field_0x10) {
+            ((fn_00510f8a_object*)this)->fn_00510f8a();
+            return;
+        }
+        m2c = g_0084b47c->vfunction10(entry.field_0x4, -1);
+        m28 = entry.field_0x0;
+        m34 = 20;
+        if (fn_00510e08(entry.field_0x0))
+            m30 = 1;
+        if (fn_00510e29(entry.field_0x0))
+            m31 = 1;
+        ((fn_00510f8a_object*)this)->fn_00510f8a();
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00510c00
+void fn_00510a85_object::fn_00510c00(int param)
+{
+    if (m24 || param == m28)
+        return;
+    if (fn_00510e08(param) && m30)
+        return;
+    if (fn_00510e29(param) && m31)
+        return;
+    if (fn_00510e82() && fn_00510e08(param))
+        return;
+    if (fn_00510e82() && fn_00510e29(param))
+        return;
+    if (fn_00510ebb() && fn_00510e4a(param))
+        return;
+    if (fn_00510ee6() && fn_00510e75(param))
+        return;
+    int race = gObject_0092deb4->vfunction39();
+    for (fn_00510f11_record* p = (fn_00510f11_record*)m0c.m04; p != (fn_00510f11_record*)m14; p++) {
+        fn_00510f11_record rec = *p;
+        if (rec.m04 == param && rec.m00 == race) {
+            if (rec.m08 > m20)
+                return;
+            if (rec.m08 == 3 && (unsigned int)m08 >= 2)
+                return;
+            if (rec.m08 == 2 && (unsigned int)m08 >= 3)
+                return;
+            tObject_0051c280_arg entry;
+            entry.field_0x0 = param;
+            entry.field_0x8 = rec.m08;
+            entry.field_0xc = 0;
+            entry.field_0x10 = rec.m14;
+            if (rec.m0c == rec.m10) {
+                entry.field_0x4 = rec.m0c;
+            } else {
+                fn_0090be9c_type* source = g_0090be9c;
+                entry.field_0x4 = (int)((double)source->vfunction7() * (rec.m10 - rec.m0c + 1) / source->field_20) + rec.m0c;
+            }
+            ((fn_0051cf6d_owner*)this)->fn_0051cf6d(((std::list<tObject_0051c280_arg>*)this)->end(), entry);
+            ((fn_00510f8a_object*)this)->fn_00510fad();
+            return;
+        }
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00510d8f

@@ -20,6 +20,8 @@ struct fn_004cb90a_tree
 		node* mPtr;
 	};
 	iterator fn_004cb90a( iterator first, iterator last );
+	// HYPOTHESIS: empties the tree; tSFCAppConnector's destructor (0x004cae98) calls it.
+	void fn_004cb8f6();
 	iterator fn_004cb68b( iterator it );
 	void fn_00556fd0( node* x );
 	void fn_00558526( node* x );

@@ -8,3 +8,9 @@
 nStoredProcedureArguments::tCloseBidsRequest::tCloseBidsRequest()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00556722
+nStoredProcedureArguments::tCloseBidsRequest::tCloseBidsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
+	: tRequestWithResponse( replyAddress, param_2 )
+{
+}

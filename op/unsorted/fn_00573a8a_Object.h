@@ -18,7 +18,8 @@ class fn_00573a8a_Object
 public:
 	// HYPOTHESIS: the form of an insert, without the column names.
 	void fn_00573978( std::stringstream* param_1, const nDataStore::tBuffer* param_2, int param_3 );
-	void fn_005739a2( std::stringstream* param_1, std::string param_2, std::string param_3, long param_4, unsigned long param_5, int param_6 );
+	void fn_005738ec( std::stringstream* param_1, const byte* param_2, int param_3, int param_4 );
+	void fn_005739a2( std::stringstream* param_1, std::string param_2, std::string param_3, long param_4, int param_5, int param_6 );
 	void fn_00573a8a( std::stringstream* param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5 );
 };
 

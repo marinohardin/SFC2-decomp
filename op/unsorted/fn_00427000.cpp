@@ -4,6 +4,7 @@
 
 // The class is in unsorted/fn_00427145_Owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/tMatchedMission.h"
 
 
 
@@ -11,13 +12,16 @@
 
 
 
-
+// HYPOTHESIS: the original returns the mission by value (its `and` of the return flag); the
+// callers use this pointer form, whose zeroed local compiles to `mov` instead.
 // FUNCTION: STARFLEETOP 0x00427145
 fn_00427145_Owner *fn_00427145_Owner::fn_00427145(fn_00427145_Owner *p)
 {
     // MATCH-ONLY: unused zeroed local the original's frame shows
     volatile int zero = 0;
-    p->fn_00427160(m18);
+    // MATCH-ONLY: the original returns the mission by value; the callers' declaration passes the
+    // storage, so the copy constructor is called on it by name.
+    ((tMatchedMission*)p)->tMatchedMission::tMatchedMission(*(const tMatchedMission*)m18);
     return p;
 }
 

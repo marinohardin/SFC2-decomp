@@ -6,13 +6,13 @@
 #include "Tiger/tvectormath.h"
 #include "unsorted/tObject_0040ce21.h"
 class tObject;
-
+class fn_005bbd03_elem;
 // fn_00425066_tree is in unsorted/fn_00425066_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_00425066_tree.h"
 
-
+#include <algorithm>
 #include <vector>
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0042500f
@@ -376,9 +376,8 @@ struct fn_00412f08_point
 
 extern void fn_00425f71(unsigned int* first, unsigned int* last, int v);
 extern unsigned int* fn_00425f08(fn_004255b5_vector* v, unsigned int* first, unsigned int* last);
-// HYPOTHESIS: std::unique over the unsigned ints of the vector; 0x005bbd03 is the helper that
-// takes the count of the kept elements and the address of a null pointer.
-extern void fn_005bbd03(int n, unsigned int** p);
+
+
 
 // HYPOTHESIS: the static at 0x008f5184 is built by 0x0040ce21 from a string; its class is unknown.
 struct fn_0040ce21_object
@@ -414,7 +413,7 @@ struct fn_00425d5f_words
 
 
 
-extern void fn_004260fa();
+extern char __fastcall fn_004260fa(tEntity*);
 
 // FUNCTION: STARFLEETOP 0x004255b5
 std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, float r)
@@ -580,6 +579,130 @@ char fn_004255b5_class::fn_00425a18(tEntity* a, tEntity* b, char c)
 	return fn_00425aad(fn_004260fa, posA, posB, a, b, 0);
 }
 
+// MATCH-ONLY: the cast makes the by-value start point a tPoint3, whose copy constructor (0x00412f08) the original calls.
+typedef char (fn_004255b5_class::*fn_00425d5f_call)(char (__fastcall *)(tEntity*), int, int, tPoint3, tPoint3, float, tPoint3, tEntity*, tEntity*);
+
+// FUNCTION: STARFLEETOP 0x00425aad
+char fn_004255b5_class::fn_00425aad(char (__fastcall *callback)(tEntity*), tPoint3 a, tPoint3 b, tEntity* pA, tEntity* pB, int* cell)
+{
+	tPoint3 delta;
+	delta = b - a;
+	float length = delta.mLength();
+	tPoint3 dir;
+	if (length >= 1e-7f)
+		dir.mSet(delta.x / length, delta.y / length, delta.z / length);
+	else
+		dir.x = dir.y = dir.z = 0.0f;
+
+	int col, row, endCol, endRow;
+	this->fn_004259bd(a.x, a.y, (unsigned int*)&col, (unsigned int*)&row);
+	this->fn_004259bd(b.x, b.y, (unsigned int*)&endCol, (unsigned int*)&endRow);
+	int dRow = endRow - row;
+	int dCol = endCol - col;
+
+	if (dCol == 0) {
+		int y = row;
+		int step;
+		int n = dRow;
+		if (n > 0)
+			step = 1;
+		else if (n < 0) {
+			n = -n;
+			step = -1;
+		}
+		n++;
+		// MATCH-ONLY: the test before the loop, here and below, keeps VC6 from merging the two copies of the loop's condition.
+		if (n > 0) {
+			while (n-- > 0) {
+				char ok = (this->*(fn_00425d5f_call)&fn_004255b5_class::fn_00425d5f)(callback, col, y, delta, dir, length, a, pA, pB);
+				if (ok != 1) {
+					if (cell != 0) {
+						cell[0] = col;
+						cell[1] = y;
+					}
+					return ok;
+				}
+				y += step;
+			}
+		}
+		return 1;
+	}
+	if (dRow == 0) {
+		int step;
+		// MATCH-ONLY: written out again instead of using dCol; the registers of both differences depend on it.
+		int n = endCol - col;
+		if (n > 0)
+			step = 1;
+		else if (n < 0) {
+			n = -n;
+			step = -1;
+		}
+		n++;
+		if (n > 0) {
+			while (n-- > 0) {
+				char ok = (this->*(fn_00425d5f_call)&fn_004255b5_class::fn_00425d5f)(callback, col, row, delta, dir, length, a, pA, pB);
+				if (ok != 1) {
+					if (cell != 0) {
+						cell[0] = col;
+						cell[1] = row;
+					}
+					return ok;
+				}
+				col += step;
+			}
+		}
+		return 1;
+	}
+	{
+		int stepCol, stepRow;
+		int absCol = dCol;
+		int absRow = dRow;
+		if (dCol > 0)
+			stepCol = 1;
+		else {
+			stepCol = -1;
+			absCol = -dCol;
+		}
+		if (dRow > 0)
+			stepRow = 1;
+		else {
+			stepRow = -1;
+			absRow = -dRow;
+		}
+		int major, n;
+		if (absRow > absCol) {
+			major = absRow;
+			n = absRow + 1;
+		} else {
+			major = absCol;
+			n = absCol + 1;
+		}
+		int errCol = major >> 1;
+		int errRow = errCol;
+		while (n-- > 0) {
+			errCol += absCol;
+			if (errCol > major) {
+				errCol -= major;
+				col += stepCol;
+			}
+			errRow += absRow;
+			if (errRow > major) {
+				errRow -= major;
+				row += stepRow;
+			}
+			char ok = (this->*(fn_00425d5f_call)&fn_004255b5_class::fn_00425d5f)(callback, col, row, delta, dir, length, a, pA, pB);
+			if (ok != 1) {
+				if (cell != 0) {
+					cell[0] = col;
+					cell[1] = row;
+				}
+				return ok;
+			}
+		}
+	}
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x00425d5f
 char fn_004255b5_class::fn_00425d5f(char (__fastcall *callback)(tEntity*), int col, int row, tPoint3 a, tPoint3 b, float r, fn_00425d5f_words c, tEntity* pA, tEntity* pB)
 {
@@ -623,51 +746,53 @@ char fn_004255b5_class::fn_00425def(tEntity* e, tPoint3 a, tPoint3 b, float r, f
 // FUNCTION: STARFLEETOP 0x00425eb6
 fn_0042556b_table g_fn_0042556b_table;
 
-// HYPOTHESIS: the destructor at 0x00425ed6 releases the element array.
+// HYPOTHESIS: the destructor releases the element array.
 fn_0042556b_table::~fn_0042556b_table() throw()
 {
 	operator delete(fElements);
 }
 
-// MATCH-ONLY: the search for the first adjacent equal pair, written as the library's helper.
-inline unsigned int* fn_00425f08_adjacent_find(unsigned int* first, unsigned int* last)
+// The library's vector range erase for a pointer element, claimed where the linker kept it.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00425ed6
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L )
 {
-	if (first == last)
-		return last;
-	unsigned int* next = first;
-	while (++next != last) {
-		if (*first == *next)
-			return first;
-		first = next;
-	}
-	return last;
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
 }
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00425ed6_use( std::vector< tObject* >& v )
+{
+	tObject** (std::vector< tObject* >::*range_erase)( tObject**, tObject** ) = &std::vector< tObject* >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
+// MATCH-ONLY: the instance is declared with this one member and no body, as in
+// unsorted/fn_005B6F8A.cpp. With the library's template VC6 emits this unit's own copies of
+// assign, insert and erase.
+template<> class std::vector< fn_005bbd03_elem*, std::allocator< fn_005bbd03_elem* > >
+{
+public:
+	void assign( size_t _N, fn_005bbd03_elem* const& _X );
+};
 
 // FUNCTION: STARFLEETOP 0x00425f08
 unsigned int* fn_00425f08(fn_004255b5_vector* v, unsigned int* first, unsigned int* last)
 {
-	unsigned int* a = first;
-	if (first != last) {
-		unsigned int* next = a;
-		while (++next != last) {
-			if (*a == *next)
-				goto found;
-			a = next;
-		}
-	}
-	a = last;
-found:
+	unsigned int* a = std::adjacent_find(first, last);
 	if (a != last) {
-		unsigned int* b = a + 1;
-		unsigned int* out = b;
-		for (; b != last; b++) {
-			if (*a != *b) {
+		unsigned int* prev = a;
+		unsigned int* out = ++a;
+		for (unsigned int* b = out; b != last; ++b) {
+			if (*prev != *b) {
 				*out = *b;
-				a = out++;
+				prev = out++;
 			}
 		}
-		unsigned int* p = 0;
-		fn_005bbd03(out - first, &p);
+		// MATCH-ONLY: the folded copy of the library's assign is claimed under this element type.
+		((std::vector<fn_005bbd03_elem*>*)v)->assign(out - first, 0);
 	}
 	return v->fFirst;
 }

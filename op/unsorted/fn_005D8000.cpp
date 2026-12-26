@@ -12,15 +12,15 @@
 #include "unsorted/tWONMemberCallback.h"
 #include "Common/SmartPtr.h"
 
-// HYPOTHESIS: the class of 0x005d8ab2 is not known; only its callback at +0x12c is read.
-class fn_005d8ab2_owner
-{
-public:
-	void fn_005d8ab2( WONAPI::SmartPtr< WONAPI::AsyncOp > op );
+#include "unsorted/fn_005d8ab2_owner.h"
 
-	char				field_00[ 0x12c ];
-	tCallback<int32>*	field_12c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d8845
 WONAPI::SendMsgOp::SendMsgOp( fn_0046de63_object* data, long param_2 ) :
@@ -64,14 +64,14 @@ inline WONAPI::SmartPtr< WONAPI::SendMsgOp >::SmartPtr( WONAPI::SendMsgOp* value
 // MATCH-ONLY: the explicit instantiation makes this unit emit it.
 template class WONAPI::SmartPtr< WONAPI::SendMsgOp >;
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005d8e6f_owner
-{
-public:
-	int fn_005d8e6f();
+#include "unsorted/fn_005d8e6f_owner.h"
 
-	int	m_0;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d8e6f
 int fn_005d8e6f_owner::fn_005d8e6f()

@@ -4,6 +4,7 @@
 #include "unsorted/tSupplyDockInfo.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tShip.h"
+#include "unsorted/fn_00485d7f_tree.h"	// the destructors of the supply dock's maps (0x00485d47, 0x004859bc)
 
 namespace nDataStore
 {

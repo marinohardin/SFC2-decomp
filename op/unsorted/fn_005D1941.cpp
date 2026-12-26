@@ -98,16 +98,16 @@ void tInfoCtlrS::fn_005d1a5e()
 #include "unsorted/nStoredProcedureArguments__tServerInfoRequest.h"
 #include "unsorted/tObject_005d27f1.h"
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the request sent below.
-class fn_005d1c89_owner
-{
-public:
-	int fn_005d1c89(int a1);
-	int fn_005d1bbe();
+#include "unsorted/fn_005d1c89_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x198];
-	tOptex	m_198;
-};
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the original sets no return value, and 0x005d1c89 returns this call's result.
 #pragma warning(disable: 4716)
@@ -144,17 +144,17 @@ void fn_005d1c4c_owner::fn_005d1c4c()
 struct fn_006ccb20_record;
 void fn_006ccd40(fn_006ccb20_record *record);
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x198 guards the call on the record at +0x2c.
-class fn_005d1c63_owner
-{
-public:
-	void fn_005d1c63(int a1);
+#include "unsorted/fn_005d1c63_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x2c];
-	fn_006ccb20_record *	m_2c;
-	char	pad30[0x168];
-	tOptex	m_198;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d1c63
 void fn_005d1c63_owner::fn_005d1c63(int a1)

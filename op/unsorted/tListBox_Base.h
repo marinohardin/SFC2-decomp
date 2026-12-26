@@ -217,6 +217,8 @@ public:
 	int fn_004be23f();
 	// HYPOTHESIS: the width of a text in the list box's font (0x004be24a).
 	int fn_004be24a( tString *text );
+	// HYPOTHESIS: the same index as fn_004bd443 gives, in a second copy (0x004be274).
+	int fn_004be274( tString *text, int width );
 
 	// HYPOTHESIS: field types and names unknown; +0x6c and +0x70 are the item count and first
 	// visible item (0x004c6225).

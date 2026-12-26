@@ -13,12 +13,35 @@
 #include "Common/DateAndTime.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_0055dca2_tree.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/nChat__tServerInfo.h"
 
 #include <map>
 #include <string>
+
+// MATCH-ONLY: a comparison of its own for the response's map. Its tree's destructor (0x005c8a22) is
+// another body than the one of tVerification's map (0x005d0dd4), so the two are different types.
+struct fn_005c8a22_less : public std::less<std::string> {};
+typedef std::map<std::string, int, fn_005c8a22_less>::_Imp fn_005c8a22_tree;
+
+// MATCH-ONLY: reaches the protected set-up of the tree whose body the constructor calls (0x0055fd14).
+struct fn_0055fd14_access : public fn_0055dd78_tree
+{
+	void init() { _Init(); }
+};
+
+// MATCH-ONLY: the two bodies the linker shares with other trees, called by the names they are
+// claimed under.
+template<> inline void fn_005c8a22_tree::_Init()
+{
+	( (fn_0055fd14_access*)this )->init();
+}
+template<> inline fn_005c8a22_tree::~_Tree()
+{
+	( (fn_0055dca2_tree*)this )->fn_0055dca2_tree::~fn_0055dca2_tree();
+}
 
 namespace nStoredProcedureArguments
 {
@@ -35,7 +58,7 @@ public:
 	{
 	public:
 		tRequestChatServerInfoResponse();
-		virtual ~tRequestChatServerInfoResponse();
+		// The destructor is the compiler's: 0x005c8950 stores no vtable.
 
 		virtual void vfunction2( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
@@ -45,7 +68,7 @@ public:
 		std::string f60;
 		// HYPOTHESIS: the key and value types; the constructor calls the tree's _Init 0x0055fd14,
 		// whose nodes hold a 0x14-byte value.
-		std::map<std::string, int, fn_0055dd78_less> f70;
+		std::map<std::string, int, fn_005c8a22_less> f70;
 	};
 
 	// 0x0055dbdf and 0x0055dc0d; the second hands both arguments to the base.

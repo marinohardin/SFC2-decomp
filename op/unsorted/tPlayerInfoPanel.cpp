@@ -170,6 +170,15 @@ void tPlayerInfoPanel::fn_slot18()
 	guard.Leave();
 }
 
+// FUNCTION: STARFLEETOP 0x005febd1
+void tPlayerInfoPanel::fn_slot19()
+{
+	tOptex::tGuard guard( &field_b8 );
+	field_f8.fn_005ff7ac();
+	field_d8.fn_005ff7ac();
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005fec24
 void tPlayerInfoPanel::fn_slot14( long, long, long, long, long, long, long, long )
 {

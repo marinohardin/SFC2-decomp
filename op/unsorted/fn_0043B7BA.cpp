@@ -9,6 +9,7 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kEnableShipModeChange.h"
+#include "unsorted/fn_0043d96b_owner.h"
 
 // HYPOTHESIS: an engineering officer's member under the class its callers use; the symbol
 // table's name, a destructor of the message, does not fit a function that stores no vftable
@@ -44,4 +45,31 @@ bool tEngineeringOfficerSystem::fn_0043b86a(tIndividualShipSystem *system)
     if (add)
         field_100[field_118++] = (tRepairableShipSystem *)system;
     return add;
+}
+
+// Takes a system out of the repair queue; the repair under way stops when it is the first one.
+// FUNCTION: STARFLEETOP 0x0043b8c3
+bool tEngineeringOfficerSystem::fn_0043b8c3(tIndividualShipSystem *system)
+{
+    bool removed = false;
+    for (int i = 0; i < field_118; i++)
+    {
+        if (field_100[i] == (tRepairableShipSystem *)system)
+        {
+            if (i == 0)
+            {
+                tMinMaxFloat *level = &field_d8;
+                level->vfunction3(0.0f);
+                field_fc = 0.0f;
+                ((fn_0043d96b_owner *)system)->fn_0043d96b();
+            }
+            removed = true;
+            for (; i < field_118 - 1; i++)
+                field_100[i] = field_100[i + 1];
+            field_118--;
+            field_100[field_118] = 0;
+            i = field_118;
+        }
+    }
+    return removed;
 }

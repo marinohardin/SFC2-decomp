@@ -17,8 +17,7 @@ public:
 	tDistanceToEmpireBase( const tDistanceToEmpireBase& other );
 	virtual ~tDistanceToEmpireBase();
 	virtual void StreamIn( nDataStore::tInput& input );
-	// HYPOTHESIS: the class is concrete (0x0054dca2 constructs one in place), so it overrides
-	// this; the override's address is not known.
+	// Slot 2 (0x005b651a).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	long fn_005b649e();
 	void fn_005b64bb( float value );

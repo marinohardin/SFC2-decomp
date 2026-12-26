@@ -7,7 +7,7 @@
 
 // FUNCTION: STARFLEETOP 0x0052430e
 tCommandDestination::tCommandDestination( tObject_00412f08 dest, bool param_2, int param_3 )
-	: tShipCommand( 10, param_3 ), fn_0052430e_base( dest, param_2 )
+	: tShipCommand( 10, param_3 ), field_10( (const tPoint3&)dest ), field_1c( param_2 )
 {
 }
 
@@ -17,3 +17,5 @@ int tCommandDestination::fn_00524343()
 {
 	return (int)new tCommandDestination(*this);
 }
+
+// FUNCTION: STARFLEETOP 0x0052437a ??0tCommandDestination@@QAE@ABV0@@Z

@@ -8,6 +8,7 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_0042ade3.h"
+#include "unsorted/fn_0042c4ac_map.h"
 
 #include "unsorted/fn_0042b270_tree.h"
 // The tree is in unsorted/fn_0042b270_tree.h; empty lines keep the line numbers.
@@ -37,6 +38,20 @@
 
 
 
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0042bd35_Tree.h"
+
+// HYPOTHESIS: the map's index operator, the library's shape; the tree behind the map is seen as
+// fn_0042bd35_Tree for its insert.
+// FUNCTION: STARFLEETOP 0x0042b004
+tHexPoint& fn_0042b004_map::operator[]( const key_type& key )
+{
+	typedef std::pair< const key_type, tHexPoint > value_type;
+	fn_0042bd35_Tree::tPairib result = ((fn_0042bd35_Tree*)this)->fn_0042bd35(
+		(const fn_0042bd35_Tree::tValue&)value_type( key, tHexPoint() ) );
+	return *(tHexPoint*)((char*)result.first.m_node + 0x14);
+}
+
 // HYPOTHESIS: that tree's destructor body, as 0x0042ade3.
 // FUNCTION: STARFLEETOP 0x0042b077
 void fn_0042b270_tree::fn_0042b077()
@@ -48,6 +63,20 @@ void fn_0042b270_tree::fn_0042b077()
 	operator delete( mNil );
 	mNil = 0;
 }
+
+// MATCH-ONLY: the library's destructor of the vector of tHexPoint, written out as the one at
+// 0x0042784e is, so that it has source lines here. tHexPoint.h declares it.
+// FUNCTION: STARFLEETOP 0x0042b0af
+template<>
+std::vector< tHexPoint >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b0af_use( std::vector< tHexPoint >* v ) { delete v; }
 
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
@@ -71,6 +100,21 @@ tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterat
 		}
 	}
 	return first;
+}
+
+// HYPOTHESIS: the library's tree find for the map from a pair of ints to a flag.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042b1d3
+template<> std::map< std::pair< int, int >, bool >::_Imp::iterator std::map< std::pair< int, int >, bool >::_Imp::find( const key_type& _Kv )
+{
+	iterator _P = lower_bound( _Kv );
+	return (_P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P);
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b1d3_use( std::map< std::pair< int, int >, bool >& m, const std::pair< int, int >& k )
+{
+	m.find( k );
 }
 
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
@@ -114,8 +158,6 @@ fn_0042b270_tree::iterator fn_0042b270_tree::fn_0042b270( iterator first, iterat
 	}
 	return first;
 }
-
-#include "unsorted/fn_005430ad_owner.h"
 
 // HYPOTHESIS: the node of that map's tree; 0x1c bytes of value, then the colour and nil flags.
 struct fn_0042b004_map::node
@@ -176,6 +218,94 @@ void fn_0042b004_map::fn_0042b346()
 	h->left = h;
 	m_head->right = m_head;
 	m_size = 0;
+}
+
+// The library's vector::insert( iterator, size_type, const T& ) for bytes.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as the
+// library's template is, so that a linker takes it beside the copies other units emit.
+// FUNCTION: STARFLEETOP 0x0042b396
+template<> inline void std::vector< unsigned char >::insert( iterator _P, size_type _M, const unsigned char& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b396_use( std::vector< unsigned char >* v, const unsigned char& value )
+{
+	void (std::vector< unsigned char >::*insert)( unsigned char*, unsigned int, const unsigned char& ) = &std::vector< unsigned char >::insert;
+	(v->*insert)( v->end(), 1, value );
+}
+
+#include "Common/Database/DatabaseID.h"
+
+// MATCH-ONLY: declared only, so that the library's _Construct stays a call (0x0042c986).
+namespace std { template<> void _Construct( nDatabase::tID* _P, const nDatabase::tID& _V ); }
+
+// The library's vector::insert( iterator, size_type, const T& ) for database IDs.
+// MATCH-ONLY: written as an inline specialization, as for 0x0042b396.
+// FUNCTION: STARFLEETOP 0x0042b50c
+template<> inline void std::vector< nDatabase::tID >::insert( iterator _P, size_type _M, const nDatabase::tID& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b50c_use( std::vector< nDatabase::tID >* v, const nDatabase::tID& value )
+{
+	void (std::vector< nDatabase::tID >::*insert)( nDatabase::tID*, unsigned int, const nDatabase::tID& ) = &std::vector< nDatabase::tID >::insert;
+	(v->*insert)( v->end(), 1, value );
 }
 
 // HYPOTHESIS: a map insert of the same shape as 0x005ea14b, keyed on std::pair<int, int>; the tree
@@ -431,47 +561,7 @@ void fn_0042baff_vector::fn_0042baff(tServCharacter::tShipCache *_P, unsigned in
 
 
 
-class fn_0042bd35_Tree
-{
-public:
-	struct tValue
-	{
-		std::pair<int, int> first;
-		char m_08[20];
-	};
-	struct tNode
-	{
-		tNode* m_left;
-		tNode* m_parent;
-		tNode* m_right;
-		tValue m_value;
-	};
-	struct iterator
-	{
-		iterator() {}
-		iterator(tNode* node) : m_node(node) {}
-		tNode* m_node;
-	};
-	struct tPairib
-	{
-		tPairib(const iterator& f, bool s) : first(f), second(s) {}
-		iterator first;
-		bool second;
-	};
-
-	tPairib fn_0042bd35(const tValue& v);
-	// MATCH-ONLY: calls the callee under its own class and types.
-	iterator Insert(tNode* x, tNode* y, const tValue& v)
-	{
-		return iterator((tNode*)((fn_0042c4e6_Tree*)this)->fn_0042c4e6((fn_0042c053_Node*)x,
-			(fn_0042c053_Node*)y, (const fn_0042c053_Value&)v).m00_node);
-	}
-
-	int m_00;
-	tNode* m_head;
-	tNode* m_nil;
-	bool m_multi;
-};
+// The class is in unsorted/fn_0042bd35_Tree.h.
 
 // FUNCTION: STARFLEETOP 0x0042bd35
 fn_0042bd35_Tree::tPairib fn_0042bd35_Tree::fn_0042bd35(const tValue& v)

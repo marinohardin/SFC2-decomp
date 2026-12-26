@@ -50,7 +50,7 @@ public:
 	// and compares the result with 1000.
 	float fn_0052954f(float param_1, float param_2, int *param_3);
 	// HYPOTHESIS: the argument types; 0x00515ea9 passes an entity ID, then 0, 4 and 0.
-	tObject_00528ddb *fn_00528ddb(int aID, int param_2, int param_3, int param_4);
+	tObject_00528ddb *fn_00528ddb(int aID, int param_2, int param_3, char param_4);
 	// HYPOTHESIS: takes an entity ID; 0x0051692e passes the helm officer's ship ID.
 	void fn_00528dad(int aID);
 	// HYPOTHESIS: a distance between two entities; 0x0052008f passes the captain's ship ID

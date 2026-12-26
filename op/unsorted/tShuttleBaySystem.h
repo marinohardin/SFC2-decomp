@@ -147,6 +147,8 @@ public:
     void fn_0044ea7e();
     // HYPOTHESIS: the class, from the calls with the bay as `this`; the result is unused by some.
     bool fn_00450021();
+    // HYPOTHESIS: launches the first shuttle field_148 marks; takes one off field_a0's value.
+    bool fn_0045013d();
     // HYPOTHESIS: the class of 0x0044f559 and the types of its last two arguments.
     void fn_0044f559(int param_1, int param_2, int param_3);
     bool fn_0044f93c();
@@ -172,6 +174,9 @@ public:
     // HYPOTHESIS: the class, from its use of this; clears entry param_1 of field_138 and
     // field_3a8 for the ship of ID param_2.
     void fn_0044f39b(int param_1, int param_2);
+    // HYPOTHESIS: as fn_0044f39b, for the 32 entries: counts the ship back into field_a0 and
+    // resets entry param_1 of field_248, field_1c8 and field_148.
+    void fn_0044f2c7(int param_1, int param_2);
     void fn_0044f412(class tEntityShip* ship);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);

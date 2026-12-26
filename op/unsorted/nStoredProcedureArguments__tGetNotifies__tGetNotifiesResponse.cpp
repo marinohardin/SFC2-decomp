@@ -5,17 +5,18 @@
 
 #include "unsorted/nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse.h"
 #include "Common/DateAndTime.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
-// MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
+// MATCH-ONLY: never called; the unwind code of the local makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse fn_0055ea2c_Response;
 
-#pragma inline_depth(0)
-void fn_0055ea2c_use( fn_0055ea2c_Response* response )
+void fn_0055ea2c_call();
+void fn_0055ea2c_use( const fn_0055eb81_Member& value )
 {
-	response->fn_0055ea2c_Response::~fn_0055ea2c_Response();
+	fn_0055ea2c_Response response( value );
+	fn_0055ea2c_call();
 }
-#pragma inline_depth()
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055ea2c ??1tGetNotifiesResponse@tGetNotifies@nStoredProcedureArguments@@UAE@XZ
@@ -28,7 +29,7 @@ nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::tGetNotifiesRespo
 
 // HYPOTHESIS: the stream operators of the member at +0x10; its element type is not recovered.
 nDataStore::tOutput& fn_0055ebb9( nDataStore::tOutput& output, const fn_0055eb81_Member& member );
-void fn_0055ec2e( nDataStore::tInput& input, fn_0055eb81_Member& member );
+nDataStore::tInput& fn_0055ec2e( nDataStore::tInput& input, fn_0055eb81_Member& member );
 
 // FUNCTION: STARFLEETOP 0x0055ea9f
 void nStoredProcedureArguments::tGetNotifies::tGetNotifiesResponse::StreamOut( nDataStore::tOutput& output ) const

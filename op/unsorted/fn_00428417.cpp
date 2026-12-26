@@ -9,8 +9,12 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tAIWeaponOfficer.h"
+#include "unsorted/tObject_0096eca8.h"
+#include "unsorted/fn_00514f8b_owner.h"
+#include "unsorted/fn_005249c5_List.h"
 
 void __stdcall fn_005248bf(float, float);
+float __fastcall fn_00528a88(const float* value);
 
 extern const float g_00798360;
 
@@ -168,6 +172,36 @@ fn_004287c3_Holder::fn_004287c3_Holder()
 {
 }
 
+#include "unsorted/fn_00524933.h"
+
+// HYPOTHESIS: 8-byte entries; the element type is unknown.
+extern short g_008f5280[][4];
+
+// MATCH-ONLY: the original has a member array of fn_004e2895_field148_type at +0x174; the shared
+// header keeps its bytes, so the elements are constructed here in place.
+// FUNCTION: STARFLEETOP 0x004287d9
+fn_004288d1_Object::fn_004288d1_Object( tEntityShip *pShip )
+	: fn_004288d1_Data( pShip )
+{
+	int i;
+	for( i = 0; i < 10; i++ )
+	{
+		((fn_004e2895_field148_type *)field_174[i])->fn_004e2895_field148_type::fn_004e2895_field148_type();
+	}
+	fn_00524933_Entry *entries[10];
+	for( i = 0; i < 10; i++ )
+	{
+		entries[i] = (fn_00524933_Entry *)g_008f5280[i];
+	}
+	field_20dc = (fn_004afa40_Array *)new fn_00524933( entries, 10 );
+	for( i = 0; i < 25; i++ )
+	{
+		field_6c[i] = 0;
+		field_d0[i] = 0;
+		field_08[i] = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00428888
 fn_004288d1_Object::~fn_004288d1_Object()
 {
@@ -212,24 +246,40 @@ void fn_004288d1_Object::fn_00428b63()
 	}
 }
 
-// HYPOTHESIS: 8-byte entries; the element type is unknown.
-extern short g_008f5280[][4];
-
 // FUNCTION: STARFLEETOP 0x00428bcc
 short* __stdcall fn_00428bcc( int index )
 {
 	return g_008f5280[index];
 }
 
+// HYPOTHESIS: field_20dc is the fn_005249c5_List 0x004287d9 builds, and the second half of each
+// g_008f5280 entry is an int.
+// FUNCTION: STARFLEETOP 0x00428bda
+int fn_004288d1_Object::fn_00428bda( int aID, int aTargetID )
+{
+	return *(int *)&g_008f5280[((fn_005249c5_List *)field_20dc)->fn_005249c5( aID, aTargetID )][2];
+}
+
+// MATCH-ONLY: the whole argument slot is passed on; a plain tAngle would be sign-extended.
+// FUNCTION: STARFLEETOP 0x00428bf7
+int fn_004288d1_Object::fn_00428bf7( tAngle aDirection )
+{
+	return *(int *)&g_008f5280[((fn_00524986_RangeList *)field_20dc)->fn_00524986( *(unsigned int *)&aDirection )][2];
+}
+
 #include "unsorted/fn_00428cb5_owner.h"
 
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00428c10
+void fn_00428cb5_owner::fn_00428c10(int param_1, int param_2)
+{
+	m_134 = param_1;
+	((fn_00514f8b_owner *)&m_13c)->fn_00514f8b( (const fn_00514f8b_owner *)param_2 );
+	m_160 = 0.0f;
+	m_138 = m_13c.field_0x0 == m_134 ? m_13c.field_0x10 : m_13c.field_0x0;
+	m_164 = *(int *)&g_008f5280[m_20dc->fn_005249e6( m_134, (int *)&m_13c, &m_16c )][2];
+	m_168 = ((fn_004d703f_Array *)m_174[m_164])->fn_004d7099( gObject_0096eca8.fn_0052944d( 0.0f, (int *)&m_13c ) );
+	m_170 = fn_00428d19();
+}
 
 // FUNCTION: STARFLEETOP 0x00428cb5
 int fn_00428cb5_owner::fn_00428cb5()
@@ -253,8 +303,131 @@ char fn_00428cbc_owner::fn_00428cbc()
 	return m_168;
 }
 
+// FUNCTION: STARFLEETOP 0x00428cc3
+int8u tObject_00429103::fn_00428cc3( int param_1, float param_2 )
+{
+	return ((fn_004d703f_Array *)field_174[param_1])->fn_004d7099( param_2 );
+}
+
 // FUNCTION: STARFLEETOP 0x00428ce4
 int8u tObject_00429103::fn_00428ce4( int param_1, int param_2, int8u param_3 )
 {
 	return field_6c[param_1]->field_24.fn_004d7099( ((fn_004d703f_Array *)field_174[param_2])->fn_004d707c( param_3 ) );
+}
+
+// HYPOTHESIS: m_168 is the range bracket the target is in; this returns how long until it enters
+// the one below or above, and keeps which one that is.
+// FUNCTION: STARFLEETOP 0x00428d19
+float fn_00428cb5_owner::fn_00428d19()
+{
+	if( m_168 != 0xff )
+	{
+		int8u lower = 0xff;
+		if( m_168 > 0 )
+		{
+			lower = m_168 - 1;
+		}
+		int8u upper = m_168 + 1;
+		float below = g_00798360;
+		float above = g_00798360;
+		if( lower != 0xff )
+		{
+			float range = ((fn_004d703f_Array *)m_174[m_164])->fn_004d707c( lower ) - 1.0f;
+			below = gObject_0096eca8.fn_0052954f( m_160, range, (int *)&m_13c );
+		}
+		if( upper < ((fn_004d77ec_type *)m_174[m_164])->fn_005da49d() )
+		{
+			float range = ((fn_004d703f_Array *)m_174[m_164])->fn_004d707c( m_168 ) + 1.0f;
+			above = gObject_0096eca8.fn_0052954f( m_160, range, (int *)&m_13c );
+		}
+		if( below != g_00798360 && below < above )
+		{
+			m_169 = lower;
+			return below;
+		}
+		if( above != g_00798360 )
+		{
+			m_169 = upper;
+			return above;
+		}
+	}
+	m_169 = 0xff;
+	return g_00798360;
+}
+
+// FUNCTION: STARFLEETOP 0x00428e53
+bool fn_00428cb5_owner::fn_00428e53(fn_004285dd_Holder *param_1)
+{
+	if( m_170 == g_00798360 && m_16c == g_00798360 )
+	{
+		return false;
+	}
+	float step;
+	if( m_170 < m_16c )
+	{
+		param_1->m_00 = 2;
+		param_1->m_04 = m_170;
+		param_1->m_08 = m_164;
+		param_1->m_0c = m_169;
+		m_160 = m_170;
+		m_168 = param_1->m_0c;
+		m_170 += fn_00428d19();
+	}
+	else
+	{
+		param_1->m_00 = 3;
+		param_1->m_04 = m_16c;
+		param_1->m_08 = *(int *)&g_008f5280[m_20dc->fn_00524a9c( &step )][2];
+		m_164 = param_1->m_08;
+		float range = gObject_0096eca8.fn_0052944d( param_1->m_04, (int *)&m_13c );
+		if( range != -1.0f )
+		{
+			m_168 = ((fn_004d703f_Array *)m_174[m_164])->fn_004d7099( range );
+			param_1->m_0c = m_168;
+			m_170 = param_1->m_04 + fn_00428d19();
+		}
+		else
+		{
+			m_168 = 0xff;
+			param_1->m_0c = -1;
+			m_170 = g_00798360;
+		}
+		m_16c += step;
+		m_160 = param_1->m_04;
+	}
+	if( m_16c > g_00798360 || m_16c > fn_00528a88( (const float *)&gObject_0096eca8 ) )
+	{
+		m_16c = g_00798360;
+	}
+	if( m_170 > g_00798360 || m_170 > fn_00528a88( (const float *)&gObject_0096eca8 ) )
+	{
+		m_170 = g_00798360;
+	}
+	param_1->m_10 = 0.0f;
+	for( short i = 0; i < 25; i++ )
+	{
+		param_1->m_14[i] = 0.0f;
+		if( ((tObject_00429103 *)this)->field_08[i] && param_1->m_0c != -1 )
+		{
+			float value = -1.0f;
+			int count = ((tObject_00429103 *)this)->fn_004290ee( i );
+			for( int j = 0; j < count; j++ )
+			{
+				if( ((tObject_00429103 *)this)->fn_00429103( param_1->m_04, i, j ) )
+				{
+					if( value == -1.0f )
+					{
+						value = ((tObject_00429103 *)this)->fn_00429130( i, m_138, param_1->m_08, param_1->m_0c, param_1->m_04 );
+						if( value <= 0.0f )
+						{
+							break;
+						}
+					}
+					param_1->m_14[i] += value;
+					param_1->m_10 += value;
+				}
+			}
+		}
+	}
+	return true;
 }

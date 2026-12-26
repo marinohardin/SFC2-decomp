@@ -203,9 +203,9 @@ void fn_00696db0( int color, int x1, int y1, int x2, int y2, const tRect *clip, 
 // FUNCTION: STARFLEETOP 0x006757f0
 bool tSurface::fn_006757f0( int color, int x1, int y1, int x2, int y2, int a, const tRect *clip )
 {
+	tRect r;
 	int dx = x2 - x1;
 	int dy = y2 - y1;
-	tRect r;
 	if ( field_60 == 0 )
 		return false;
 
@@ -224,10 +224,12 @@ bool tSurface::fn_006757f0( int color, int x1, int y1, int x2, int y2, int a, co
 	{
 		if ( dx == 0 )
 			fn_00696db0( color, x1 + i, y1, x1 + i, y2, &r, field_60, field_70, field_64.mHeight(), field_74 );
-		else if ( dy == 0 || dy < dx )
+		else if ( dy == 0 )
 			fn_00696db0( color, x1, y1 + i, x2, y2 + i, &r, field_60, field_70, field_64.mHeight(), field_74 );
-		else
+		else if ( dy >= dx )
 			fn_00696db0( color, x1 + i, y1, x2 + i, y2, &r, field_60, field_70, field_64.mHeight(), field_74 );
+		else
+			fn_00696db0( color, x1, y1 + i, x2, y2 + i, &r, field_60, field_70, field_64.mHeight(), field_74 );
 	}
 	return true;
 }

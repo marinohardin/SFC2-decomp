@@ -1,3 +1,10 @@
+#include <string>
+
+// The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp, declared before the headers
+// below use the class.
+template <>
+bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim );
+
 #include "unsorted/tState_MetaLogon.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -10,18 +17,24 @@
 #include "unsorted/fn_004d27fa_owner.h"
 #include "unsorted/fn_004d2420_holder.h"
 
-// HYPOTHESIS: the original also calls 0x0045e574 (the constructor of the 0x64-byte object at
-// +0x124) just before the store below; that class has no constructor declared in its header
-// yet, so this attempt is partial.
+void fn_0060c41e();
+
 // FUNCTION: STARFLEETOP 0x0046d0b0
 tState_MetaLogon::tState_MetaLogon()
+	: field_188( 0 )
 {
-	field_188 = 0;
+	fn_0060c41e();
 }
 
 extern char *g_008471e4;
 extern char *g_0084724c;
 extern char g_0084731c[];
+
+// FUNCTION: STARFLEETOP 0x0046d1ac
+// FUNCTION: STARFLEETOP 0x0046d1c8
+tState_MetaLogon::~tState_MetaLogon()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x0046d2a4
 char *tState_MetaLogon::vfunction13()

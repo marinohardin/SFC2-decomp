@@ -7,12 +7,16 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/fn_00450ae5_Object.h"
+#include "unsorted/tObject_0096eca8.h"
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: declared as fn_0052887D.cpp defines it. The original loads ecx with 0x0096eca8
-// before the call, so it is probably a member of the object there.
-float __stdcall fn_00528fbc(const tID a, const tID b);
+// FUNCTION: STARFLEETOP 0x00515a0d
+tAIFighterOfficer::tAIFighterOfficer(int aShipID)
+	: tAIOfficer(aShipID)
+{
+	*((bool *)this + 0x18) = false;
+}
 
 // MATCH-ONLY: the members at +0x14 and +0x18, read by offset. The object is 0x1c bytes, but
 // declaring them lowers the partial score of tAICaptain's constructor (see the class).
@@ -41,7 +45,7 @@ void tAIFighterOfficer::vfunction2(int *param_1, int param_2)
 	}
 	if (fField08 && param_2 != -1)
 	{
-		if (fn_00528fbc(fShipID, param_2) < 400.0f)
+		if (gObject_0096eca8.fn_00528fbc(fShipID, param_2) < 400.0f)
 		{
 			for (i = 0; i < 4; i++)
 			{

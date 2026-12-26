@@ -17,7 +17,8 @@ public:
 	virtual void vfunction2( long param_1 );
 	virtual void vfunction3( long param_1 );
 	virtual void vfunction4( long param_1 );
-	virtual void vfunction5();
+	// HYPOTHESIS: slot 4 takes the minimum and the maximum, as tMinMaxFloat's slot 5 does.
+	virtual void fn_006716a0( long aMin, long aMax );
 
 	long m1c;
 	long m20;

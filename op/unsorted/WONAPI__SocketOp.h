@@ -45,6 +45,7 @@ namespace WONAPI { template< class T > class SmartPtr
 namespace WONAPI { class AsyncOp
 	{
 	public:
+		AsyncOp();	// 0x006e03d0
 		virtual ~AsyncOp();	// 0x006e0440
 
 	private:
@@ -89,6 +90,12 @@ namespace WONAPI { class fn_006e16c0_object
 	};
 }
 
+// MATCH-ONLY: unused; with three declarations fewer above this point VC6 swaps two reloads in
+// 0x005d6617.
+typedef char fn_005d6617_pad1;
+typedef char fn_005d6617_pad2;
+typedef char fn_005d6617_pad3;
+
 // The classes below declare no destructor: the original's store no vftable.
 // HYPOTHESIS: what each smart pointer points at.
 // 0x005d7d05 is SocketOp's: SendBytesOp's destructor calls it, and SocketOp is SendBytesOp's base
@@ -99,8 +106,11 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 		SocketOp( long param_1 );	// 0x005d7fc3
 
 	protected:
-		char field_3c[ 0x4c - 0x3c ];
+		// HYPOTHESIS: the types and meaning of the members; only the constructor's stores are known.
+		bool field_3c;
+		long field_40[ 3 ];
 		SmartPtr< fn_0046de63_Object > field_4c;
+		bool field_50[ 3 ];
 	};
 }
 
@@ -113,14 +123,11 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 			SocketOp( param_2 ),
 			field_54( address )
 		{
-			field_51 = true;
-			field_52 = true;
+			field_50[ 1 ] = true;
+			field_50[ 2 ] = true;
 		}
 
 	private:
-		bool field_50;
-		bool field_51;
-		bool field_52;
 		fn_006cf290_object field_54;
 	};
 }
@@ -131,8 +138,6 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 		SendBytesOp( fn_0046de63_object* data, long param_2 );	// 0x005d825f
 
 	private:
-		bool field_50;
-		bool field_51;
 		fn_006e16c0_object field_54;
 		SmartPtr< fn_0046de63_Object > field_60;
 	};
@@ -155,7 +160,6 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
 
 	private:
-		char field_50[ 0x04 ];
 		WriteBuffer field_54;
 		SmartPtr< fn_0046de63_Object > field_68;
 		char field_6c[ 0x78 - 0x6c ];
@@ -172,6 +176,8 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 ) {}
 		// HYPOTHESIS: makes a new receive operation over the same object at +0x4c.
 		RecvMsgOp* fn_005d7bf0();
+		// HYPOTHESIS: returns its own reference to the object at +0x9c.
+		SmartPtr< fn_0046de63_Object > fn_005d86d8();
 
 	private:
 		SmartPtr< fn_0046de63_Object > field_9c;

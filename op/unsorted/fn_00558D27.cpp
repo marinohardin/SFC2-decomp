@@ -7,31 +7,15 @@
 #include "unsorted/tSupplyDockInfo.h"
 #include "unsorted/tShip.h"
 
-// MATCH-ONLY: the destructors the original calls out of line.
-typedef std::map<std::string, double>::_Imp fn_00558d27_doubleTree;
-typedef std::map<std::string, float>::_Imp fn_00558d27_floatTree;
-template<> fn_00558d27_doubleTree::~_Tree();
-template<> fn_00558d27_floatTree::~_Tree();
-template<> std::vector<tShip>::~vector();
+// The destructor is the compiler's.
+// FUNCTION: STARFLEETOP 0x00558d27 ??1tSupplyDockInfo@@UAE@XZ
 
-// HYPOTHESIS: the three containers are std::map<std::string, double> twice and
-// std::map<std::string, float>, from the tree destructors their destruction calls.
-inline fn_004857c8_Table::~fn_004857c8_Table()
-{
-	((fn_00558d27_doubleTree*)this)->~_Tree();
-}
+// FUNCTION: STARFLEETOP 0x00558d83 ??_GtSupplyDockInfo@@UAEPAXI@Z
 
-inline fn_00485818_Table::~fn_00485818_Table()
+// MATCH-ONLY: never called; the implicit copy constructor makes this unit emit the vftable.
+tSupplyDockInfo* fn_00558d27_use( const tSupplyDockInfo& info )
 {
-	((fn_00558d27_floatTree*)this)->~_Tree();
-}
-
-// HYPOTHESIS: the original stores no vftable before the member destructors, as the compiler's
-// implicit destructor would not; the deleting destructor needs this definition.
-// FUNCTION: STARFLEETOP 0x00558d83
-// FUNCTION: STARFLEETOP 0x00558d27
-tSupplyDockInfo::~tSupplyDockInfo()
-{
+	return new tSupplyDockInfo( info );
 }
 
 #include "unsorted/tGetNearestBaseResponse.h"
@@ -58,18 +42,18 @@ void nStoredProcedureArguments::tGetNearestBaseRequest::tGetNearestBaseResponse:
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
 #include "unsorted/tServerWatchdog.h"
 
-// HYPOTHESIS: the class of these accessors is not known. Each passes the member at +0x10 to an
-// accessor that the symbol table knows under another class, so the bodies are probably folded.
-class fn_00558ddd_Object
-{
-	public:
-		c_004280f1* fn_00558ddd();
-		const nDatabase::tID& fn_00558de5() const;
-		char* fn_00558df5();
+#include "unsorted/fn_00558ddd_Object.h"
 
-		char m_00[0x10];
-		char m_10[4];
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00558ddd
 c_004280f1* fn_00558ddd_Object::fn_00558ddd()

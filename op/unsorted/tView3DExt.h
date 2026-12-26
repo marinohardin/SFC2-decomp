@@ -156,7 +156,7 @@ public:
 	virtual void mPrimitiveTexID(int);    // 0x006ad3e0
 	virtual void mSubmitVertices(int, const tPoint3 *);    // 0x006abf80
 	virtual void vfunction80(void *);    // 0x006abfb0
-	virtual void vfunction81(int, void **, bool);    // 0x006ac5a0
+	virtual unsigned char vfunction81(int, void **, bool);    // 0x006ac5a0
 
 	// New slots.
 	virtual void mResetCounts();    // slot 86, 0x006aa6e0 clears the counters
@@ -170,7 +170,7 @@ public:
 	virtual unsigned long mGetTrueCountTris();
 	virtual int vfunction96();    // slot 95, not this class's (0x0069f470)
 	virtual bool vfunction97(int, int, void **, bool);    // slot 96, 0x006abfc0 draws a list
-	virtual bool vfunction98(int, int, int, bool) = 0;    // slot 97, pure here (+0x184); both implementations return a bool
+	virtual bool vfunction98(int, int, int, unsigned char) = 0;    // slot 97, pure here (+0x184); both implementations return a bool
 
 	// The clip rectangle mSetViewport writes (public statics, SDK symbols).
 	static tPoint2 fClipMin;

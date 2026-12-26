@@ -22,6 +22,8 @@ public:
 	~fn_005a32a1_Object();
 	// HYPOTHESIS: no argument and no result; called under tDataValidatorS's lock.
 	void	fn_005a37c3();
+	// HYPOTHESIS: no argument and no result, from the call in fn_005a37c3; not yet written.
+	void	fn_005a3804();
 
 	tOptex	field_00;
 	std::vector<std::string>	field_14;

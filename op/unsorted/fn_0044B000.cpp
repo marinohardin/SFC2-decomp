@@ -4,6 +4,7 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "Source/entity/entity_physical.h"
+#include "unsorted/fn_004a9803_Object.h"
 #include <stdio.h>
 
 int fn_00454339(short);
@@ -84,6 +85,24 @@ void tShipSystemsExt::vfunction176( int param_1 )
 
 // HYPOTHESIS: a random named point of the ship's model ("A1" to "A3" style: a letter from the
 // bit index of param_1 and a number from 1 to 3); the slot returns int* in the class header.
+// HYPOTHESIS: the meaning; slot 84 returns the marines' counts as an int, as in 0x004509ac.
+// FUNCTION: STARFLEETOP 0x0044b5fe
+void tShipSystemsExt::vfunction175( int param_1 )
+{
+    fn_004a9803_Object* marines = (fn_004a9803_Object*)vfunction84();
+    if (marines != 0)
+    {
+        int count = marines->fn_004380e2(1);
+        if (count > 2)
+        {
+            int spare = count - param_1 - 2;
+            if (spare < 0)
+                param_1 += spare;
+            marines->fn_0043800f(param_1);
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x0044b637
 int* tShipSystemsExt::vfunction157( short param_1 )
 {

@@ -381,3 +381,16 @@ address	base symbol	new symbol
 0x00407d08	?vfunction3@tDynamicMemoryFreeList@@UAEPAXXZ	?mGetFirstListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ
 0x004088d6	?vfunction3@tListMember@@UAEPAV1@XZ	?mGetLastListMemberHandle@tDynamicMemoryFreeListViaHandles@@UAEJXZ
 0x0043666d	?vfunction17@tDynamicMemoryFreeList@@UAEJXZ	?mNumberOfMembers@tDynamicMemoryFreeListViaHandles@@UAEJXZ
+# Its callers push the last argument as a float (fld, push ecx, fstp, at 0x0044fc20, 0x0044fc6e, 0x0044fe2c and 0x0044fe7a).
+0x0052467d	??0tCommandHelmDefendEntity@@QAE@HHMH@Z	??0tCommandHelmDefendEntity@@QAE@HHMM@Z
+# A constructor: its caller is a new expression (0x004588b6 to 0x004588e0), which allocates, tests the result and calls it on the new object.
+0x00426e9b	?fn_00426e9b@fn_00426e9b_Class@@QAEPAV1@XZ	??0fn_00426e9b_Class@@QAE@XZ
+# The library's string compare: the exact 0x0040651e, compare(const basic_string&), calls it at 0x00406539 on its own string with
+# (0, length, pointer, length), the header's body for it, and its own body is the header's source for this overload.
+0x004067db	?fn_004067db@fn_004067db_String@@QBEHIIPBDI@Z	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z
+# tPoint3's constructor: its inline definition in the SDK's header has this body and returns this. 0x0042f230, 0x004ec2a9 and
+# 0x004fe1f1, all exact, call it on the argument slot of the point they pass by value.
+0x0041c983	?fn_0041c983@fn_0041c983_Triple@@QAEPAU1@MMM@Z	??0tPoint3@@QAE@MMM@Z
+# The copy constructor of tPoliticalTensionMatrix's vector: the matrix's own copy constructor (0x00572a6d, exact), its one caller,
+# calls it at 0x00572a93 on the member at +0x48, a vector of tPoliticalTensionVector.
+0x00572ac3	??0?$vector@Ufn_00572ac3_elem@@V?$allocator@Ufn_00572ac3_elem@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VtPoliticalTensionVector@tPoliticalTensionMatrix@@V?$allocator@VtPoliticalTensionVector@tPoliticalTensionMatrix@@@std@@@std@@QAE@ABV01@@Z

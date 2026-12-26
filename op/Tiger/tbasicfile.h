@@ -12,7 +12,13 @@ class tBasicFile
 public:
 	// HYPOTHESIS: the destructor is inline and empty; derived destructors end with the
 	// base vtable store only (tSoundFileIO's, 0x0066f190).
+#ifdef TBASICFILE_OWN_UNIT	// MATCH-ONLY: unsorted/tBasicFile.cpp; other units' code must not change
+	virtual					~tBasicFile( void );						// defined below
+#elif defined( TBASICFILE_DESTRUCTOR_ELSEWHERE )	// MATCH-ONLY: for a unit that would only emit another copy of it
+	virtual					~tBasicFile( void );
+#else
 	virtual					~tBasicFile( void ) {}
+#endif
 	virtual unsigned char	mOpenForRead( const char *name );			// +0x04
 	virtual unsigned char	mOpenForWrite( const char *name );			// +0x08
 	virtual unsigned char	mIsOpen( void );							// +0x0c
@@ -42,6 +48,22 @@ public:
 
 	// Name from the SDK library symbol matched to 0x00627140.
 	static tBasicFile		*mNewBasicFile( void );
+
+#ifdef TBASICFILE_OWN_UNIT
+	// HYPOTHESIS: the slot at +0x34, which tBasicFileCache and tBasicFileMirror inherit and
+	// tSoundFileIOBase declares as mReadAsync. It is declared here without virtual, so that the
+	// derived classes keep their slots. It reads nothing: it reports zero bytes to the callback.
+	unsigned char			fn_0050b98a( void *buffer, unsigned long size,
+										 void (*callback)( void *, unsigned long ), void *data );
+#endif
 };
+
+#ifdef TBASICFILE_OWN_UNIT
+// MATCH-ONLY: out of the class for the claim; unsorted/tBasicFile.cpp emits it.
+// FUNCTION: STARFLEETOP 0x0050ba24
+inline tBasicFile::~tBasicFile( void )
+{
+}
+#endif
 
 #endif	// tbasicfile_h

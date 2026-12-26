@@ -129,18 +129,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: an object with a lock at +0x14 and two words after it; its class is not known.
-class fn_00717300_owner
-{
-public:
-	int32u fn_00717300() const;
-	int32u fn_00717440() const;
+#include "unsorted/fn_00717300_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char field_00[0x14];
-	mutable tOptex field_14;
-	int32u field_28;
-	int32u field_2c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00717300
 int32u fn_00717300_owner::fn_00717300() const

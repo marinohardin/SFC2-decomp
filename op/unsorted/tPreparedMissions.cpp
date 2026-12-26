@@ -46,15 +46,18 @@ inline nDataStore::tBuffer::~tBuffer()
 }
 
 #include "unsorted/fn_0053ec2d_Object.h"
+#include "unsorted/fn_0053f491_elem.h"
+#include "unsorted/fn_0054340c_owner.h"
 
+// Defined in unsorted/fn_0053F000.cpp.
+template<> void std::vector< fn_0053f491_elem >::assign( const_iterator _F, const_iterator _L );
 
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x0053eb2a
+tPreparedMissions::tPreparedMissions()
+	: fHaveTriggeredMission( false ), fNearbyHumanIDs( std::allocator< nDatabase::tID >() ), fNumHumanPlayers( 0 ), fX( 0 ), fY( 0 )
+{
+	fObjectVersion = 1;
+}
 
 // FUNCTION: STARFLEETOP 0x0053ec2d
 fn_0053ec2d_Object::fn_0053ec2d_Object( unsigned long a, bool b )
@@ -104,6 +107,24 @@ void tPreparedMissions::StreamIn( nDataStore::tInput& input )
 		}
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0053edc7
+tPreparedMissions& tPreparedMissions::operator=( const tPreparedMissions& other )
+{
+	if( this != &other )
+	{
+		tDatabaseObject::operator=( other );
+		fCharacterID = other.fCharacterID;
+		fMissionProfiles.assign( other.fMissionProfiles.begin(), other.fMissionProfiles.end() );
+		fHaveTriggeredMission = other.fHaveTriggeredMission;
+		fNearbyCharacters.assign( other.fNearbyCharacters.begin(), other.fNearbyCharacters.end() );
+		fNearbyHumanIDs.fn_0053f46d( other.fNearbyHumanIDs.m_04, other.fNearbyHumanIDs.m_08 );
+		fNumHumanPlayers = other.fNumHumanPlayers;
+		fX = other.fX;
+		fY = other.fY;
+	}
+	return *this;
 }
 
 // FUNCTION: STARFLEETOP 0x0053ee4c

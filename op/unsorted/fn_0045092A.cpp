@@ -8,6 +8,7 @@
 #include <new>
 
 #include "unsorted/fn_004832b3_elem.h"
+#include "unsorted/tListIterator_004cf9b3.h"
 
 #include "unsorted/fn_00450ae5_Object.h"
 #include "unsorted/fn_004d1fcf_owner.h"
@@ -84,43 +85,9 @@ typedef std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem
 
 void fn_emit_00450b29( fn_00450b29_Tree* tree ) { tree->erase( tree->begin(), tree->end() ); }	// MATCH-ONLY: never called; makes VC6 emit the range erase above
 
-// HYPOTHESIS: a hand-written tree as fn_0053a6cc_map's, with a four-byte value (the node's flag is
-// at +0x11); owner unknown. This copies another tree's nodes.
-struct fn_00450b9d_tree
-{
-	struct node
-	{
-		node*	left;
-		node*	parent;
-		node*	right;
-		int	value;
-		char	color;
-		char	isnil;
-	};
+#include "unsorted/fn_00450af3_tree.h"
 
-	void fn_00450b9d( const fn_00450b9d_tree& other );
-	node* fn_00450c37( node* root, node* parent );
-	static node* _Buynode( node* parent, char color )
-	{
-		node* s = (node*)operator new( sizeof( node ) );
-		s->isnil = 0;
-		s->parent = parent;
-		s->color = color;
-		return s;
-	}
-
-	static node* _Min( node* p ) { while( !p->left->isnil ) p = p->left; return p; }
-	static node* _Max( node* p ) { while( !p->right->isnil ) p = p->right; return p; }
-	node*& _Root() const { return m_head->parent; }
-	node*& _Lmost() const { return m_head->left; }
-	node*& _Rmost() const { return m_head->right; }
-
-	int	m_00;
-	node*	m_head;
-	node*	m_nil;
-	int	m_0c;
-	int	m_size;
-};
+void fn_emit_00450af3( fn_00450af3_Tree* to, const fn_00450af3_Tree* from ) { *to = *from; }	// MATCH-ONLY: never called; makes VC6 emit the copy above
 
 // FUNCTION: STARFLEETOP 0x00450b9d
 void fn_00450b9d_tree::fn_00450b9d( const fn_00450b9d_tree& other )
@@ -165,6 +132,50 @@ fn_00450b9d_tree::node* fn_00450b9d_tree::fn_00450c37( node* root, node* parent 
 		s->right = fn_00450c37( root->right, s );
 	}
 	return newroot;
+}
+
+// The erase of a whole subtree of the set of fn_004832b3_elem, which its range erase calls.
+// MATCH-ONLY: the library's body as a specialization, which the harness can claim.
+// FUNCTION: STARFLEETOP 0x00450cb5
+template<> void fn_00450b29_Tree::_Erase( _Nodeptr _X )
+{
+	for( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+	{
+		_Erase( _Right(_Y) );
+		_Y = _Left(_Y);
+		_Destval( &_Value(_X) );
+		_Freenode( _X );
+	}
+}
+
+template void fn_00450b29_Tree::_Erase( _Nodeptr );	// MATCH-ONLY: makes VC6 emit the body above
+
+// The library's tree iterator increment, on a tree whose end node is flagged at +0x11.
+// MATCH-ONLY: the iterator under the library's member name, so that the increment is inlined with
+// the node read through this.
+struct fn_00450ce5_iterator
+{
+	fn_00450b9d_tree::node*	_Ptr;
+
+	__forceinline void _Inc()
+	{
+		if( !_Ptr->right->isnil )
+			_Ptr = fn_00450b9d_tree::_Min( _Ptr->right );
+		else
+		{
+			fn_00450b9d_tree::node* _P;
+			while( _Ptr == ( _P = _Ptr->parent )->right )
+				_Ptr = _P;
+			if( _Ptr->right != _P )
+				_Ptr = _P;
+		}
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x00450ce5
+void tListIterator_004cf9b3::fn_00450ce5()
+{
+	((fn_00450ce5_iterator*)this)->_Inc();
 }
 
 // The library's operator+( const string&, const char* ), as the compiler's <string> has it.

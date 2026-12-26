@@ -1,3 +1,4 @@
+#define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x0071d170 calls the <bool> assignment (0x005d8e25)
 #include "Switch/DataHandler.h"
 #include "Switch/Switch.h"
 #include "Common/Thread/ThreadPool.h"
@@ -12,6 +13,38 @@ template< typename tnPtr >
 inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 	tConstSmartPtr<tnPtr>( copy )
 {
+}
+
+// MATCH-ONLY: the SDK's smart pointer assignments, defined here because SmartPtr.h only
+// declares them; the original inlines them.
+template< typename tnPtr >
+inline tnPtr* tConstSmartPtr<tnPtr>::operator=( const tnPtr* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject != NULL )
+		{
+			fObject->Release();
+		}
+
+		if( pPtr )
+		{
+			fObject = const_cast<tnPtr*>( pPtr );
+			fObject->AddRef();
+		}
+		else
+		{
+			fObject = NULL;
+		}
+	}
+
+	return fObject;
+}
+
+template< typename tnPtr >
+inline tnPtr* tSmartPtr<tnPtr>::operator=( tnPtr* pPtr )
+{
+	return tConstSmartPtr<tnPtr>::operator=( pPtr );
 }
 
 // The destructor of f_04 is inlined into ~tDataHandler.
@@ -59,7 +92,7 @@ nSwitch::tDataHandler::~tDataHandler()
 // The object at +0x7c is declared in a header shared with fn_00725000.cpp, whose vector
 // insert 0x007255c0 calls the same member.
 #include "unsorted/fn_00715500_Object.h"
-
+#include "unsorted/fn_00713f90_owner.h"
 
 
 
@@ -86,14 +119,24 @@ void nSwitch::tDataHandler::fn_0071d090( int32u arg )
 	((fn_00715500_Object*)&f_7c)->fn_00715500( arg );
 }
 
+// MATCH-ONLY: the <bool> assignment of Thread.h under a name of its own, which 0x0071d0a0 expands.
+class fn_0071d0a0_flag : public tInterlockedScalar<bool>
+{
+public:
+	bool fn_set( bool value )
+	{
+		tResourceGuard::tGuard guard( fResourceGuard );
+
+		return( SetVal( value ) );
+	}
+};
+
 // HYPOTHESIS: sets the interlocked flag at +0x58, then replaces the smart pointer at +0xac.
 // FUNCTION: STARFLEETOP 0x0071d0a0
-void nSwitch::tDataHandler::fn_0071d0a0( tSmartPtr<tAddress> address )
+void nSwitch::tDataHandler::fn_0071d0a0( tConstSmartPtr<tAddress> address )
 {
-	f_58 = true;
-	// HYPOTHESIS: the original inlined the smart pointer's pointer assignment here; SmartPtr.h
-	// declares it without a body, so the build calls it out of line.
-	fMyAddress = address.Get();
+	( (fn_0071d0a0_flag&)f_58 ).fn_set( true );
+	fMyAddress = const_cast<tAddress*>( address.Get() );
 }
 
 // FUNCTION: STARFLEETOP 0x0071d170
@@ -107,7 +150,8 @@ void nSwitch::tDataHandler::fn_0071d170( void )
 // FUNCTION: STARFLEETOP 0x0071d1a0
 tSmartPtr<nSwitch::tAddress> nSwitch::tDataHandler::fn_slot7( void )
 {
-	nSwitch::tSwitch::fn_00713b20();
+	// HYPOTHESIS: 0x00713f90 is a member of the switch that takes the name and the handler.
+	( (fn_00713f90_owner*)nSwitch::tSwitch::fn_00713b20() )->fn_00713f90( (int)&f_7c, (int)this );
 	return fMyAddress;
 }
 

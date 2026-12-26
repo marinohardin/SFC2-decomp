@@ -9,7 +9,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_0092deb4.h"
-
+class tObject; template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 namespace tState_Namespace_Setup
 {
 
@@ -108,21 +108,20 @@ bool tState_SelectGame::vfunction2()
 	return true;
 }
 
-// HYPOTHESIS: differs only in register choice: the original keeps this in esi and the walking
-// pointer in edi, the rebuilt code the other way round.
 // FUNCTION: STARFLEETOP 0x0047b9f4
 bool tState_SelectGame::vfunction4()
 {
 	for (int i = 0; i < 12; i++)
 		fn_004d35fa( g_00849da0[i][1] );
 	fn_004d32c4( vfunction13() );
-	// The vector's two erase bodies are folded with those of other pointer vectors.
-	while (!reinterpret_cast<std::vector<void*> &>( field_14 ).empty())
+	while (!((std::vector< void * > *)&field_14)->empty())
 	{
-		fn_004d32c4( (const char *)reinterpret_cast<std::vector<void*> &>( field_14 ).back() );
-		reinterpret_cast<std::vector<void*> &>( field_14 ).pop_back();
+		fn_004d32c4( (const char *)*(field_14.m_last - 1) );
+		// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+		((std::vector< void * > *)&field_14)->pop_back();
 	}
-	reinterpret_cast<std::vector<tObject*> &>( field_14 ).clear();
+	// MATCH-ONLY: the same for the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	((std::vector< tObject * > *)&field_14)->erase( (tObject **)field_14.m_first, (tObject **)field_14.m_last );
 	return true;
 }
 

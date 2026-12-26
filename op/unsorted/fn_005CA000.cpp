@@ -24,6 +24,9 @@
 #include "unsorted/fn_005c97f4_owner.h"
 #include "unsorted/fn_005c98fa_owner.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
+#include "unsorted/fn_0055e1fd_elem.h"
+
+#include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/nChat__tChannelSeed.h"
 #include "unsorted/tChatCtlrS.h"
 #include "unsorted/tCurrentTime.h"
@@ -31,6 +34,12 @@
 #include "unsorted/tSpecEntry.h"
 
 extern "C" int atexit(void (*func)(void));
+
+// Defined below, at 0x005cacee.
+namespace std
+{
+bool __cdecl operator==(const char* _L, const string& _R);
+}
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8).
@@ -128,6 +137,29 @@ long fn_005c954a_owner::fn_005ca0ea()
 		&callbacks, fn_005ca48e, fn_005ca457, this, 1 );
 }
 
+// HYPOTHESIS: the object's class is unknown; 0x005ca342 takes five dword arguments, of which the
+// second, third and fourth are used as strings.
+class fn_005ca342_owner
+{
+public:
+	void fn_005ca193(bool a1, const std::string& a2);
+	void fn_005ca342(int a1, int a2, int a3, int a4, int a5);
+
+	char	pad00[0xf0];
+	std::string	m_f0;
+	std::string	m_100;
+	std::string	m_110;
+	fn_0055e1fd_elem	m_120;
+};
+
+// HYPOTHESIS: the string is handed to 0x0055e1fd by address, as the int its other caller's
+// declaration takes.
+// FUNCTION: STARFLEETOP 0x005ca193
+void fn_005ca342_owner::fn_005ca193(bool a1, const std::string& a2)
+{
+	*m_120.fn_0055e1fd((int)&a2) = a1;
+}
+
 // FUNCTION: STARFLEETOP 0x005ca1ab
 unsigned long tChatCtlrS::fn_005ca1ab( const std::string& name )
 {
@@ -169,20 +201,6 @@ void tChatCtlrS::fn_005ca294( int32u context )
 		}
 	}
 }
-
-// HYPOTHESIS: the object's class is unknown; the callee takes five dword arguments, of which the
-// second, third and fourth are used as strings.
-class fn_005ca342_owner
-{
-public:
-	void fn_005ca193(int a1, const std::string& a2);
-	void fn_005ca342(int a1, int a2, int a3, int a4, int a5);
-
-	char	pad00[0xf0];
-	std::string	m_f0;
-	std::string	m_100;
-	std::string	m_110;
-};
 
 // FUNCTION: STARFLEETOP 0x005ca342
 void fn_005ca342_owner::fn_005ca342(int a1, int a2, int a3, int a4, int a5)
@@ -643,6 +661,29 @@ fn_005ca79e_tree::iterator fn_005ca79e_tree::fn_005cab50(fn_005ca79e_node* x, fn
 template<> tSingleAccessWrapper<int>::~tSingleAccessWrapper()
 {
 	reinterpret_cast<tSingleAccessWrapper<std::vector<tChatChannel> >*>(this)->Delete();
+}
+
+// HYPOTHESIS: another instantiation of the SDK's tAccessPointer destructor (it calls the folded Done
+// and destroys a tOptex at +0x0); the instantiation written here is arbitrary.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the cast names the
+// folded Done by its one symbol.
+// FUNCTION: STARFLEETOP 0x005cacc3
+template<> tAccessPointer<int, tSingleAccessWrapper<int> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// The game's out-of-line copy of the library's std::operator==( const char*, const std::string& ); its
+// compare is the copy 0x004067db.
+// MATCH-ONLY: written as a plain overload, which VC6 gives the instance's symbol, so the copy's body
+// sits in this unit (VC6 cannot resolve the specialization).
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005cacee
+bool __cdecl operator==(const char* _L, const string& _R)
+{
+	return ( _R.compare(_L) == 0 );
+}
 }
 
 #include "unsorted/fn_00571b81_vector.h"

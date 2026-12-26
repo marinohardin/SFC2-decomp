@@ -6,6 +6,8 @@
 // tsay.h carries tpart.h and the part binding macros.
 #include "Tiger/tsay.h"
 
+class	tTimerResponse;
+
 class	tClockPart : public tPart
 {
 	public:
@@ -20,6 +22,11 @@ class	tClockPart : public tPart
 
 		// HYPOTHESIS: the first virtual after tPart's is twClock::mGetMicroseconds (vtable +0x18).
 		virtual		double	mGetMicroseconds	( void ) = 0;
+		// tMouseMgr_Ex sets its timer through vtable +0x1c (three arguments) and forgets it
+		// through +0x20. HYPOTHESIS: the four-argument mSetTimer is twClock's own; an overload
+		// declared here would sit beside this one, before mForgetTimer.
+		virtual		void	mSetTimer			( long, long, tTimerResponse * ) = 0;
+		virtual		void	mForgetTimer		( tTimerResponse * ) = 0;
 };
 
 // FUNCTION: STARFLEETOP 0x004c466a

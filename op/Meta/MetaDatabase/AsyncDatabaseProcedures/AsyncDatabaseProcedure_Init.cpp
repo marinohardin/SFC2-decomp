@@ -6,7 +6,15 @@
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDatabaseProcedure_Init.h"
 #include "Common/MemberCallback.h"
 #include "Common/Exceptions/Validate.h"
-
+#include "Common/Settings.h"
+#include "unsorted/fn_00549d90_owner.h"
+#include "unsorted/fn_00549df6_owner.h"
+#include "unsorted/fn_0054a64b_owner.h"
+#include "unsorted/fn_00574fc1_owner.h"
+#include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabase.h"
+#include "unsorted/tCampaignInfo.h"
+#include <fstream>
+#include "unsorted/fn_00404230_open.h"	// MATCH-ONLY: the claimed basic_filebuf::open
 // The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
 // units that instantiate them.
 template< typename tnResult >
@@ -18,15 +26,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
-
-
-
-// The original's assertions record the validates on lines 34 and 35.
-
-
-
-
-
+// The original's assertions record the validates on lines 34, 35 and 82.
 // FUNCTION: STARFLEETOP 0x00573e8e
 nAsyncDatabaseProcedure::tInit::tInit( tAsyncDatabase* pDB, void* relay ) : tAsyncDatabaseProcedure( pDB ),
 	field_48( relay )
@@ -42,4 +42,61 @@ nAsyncDatabaseProcedure::tInit::tInit( tAsyncDatabase* pDB, void* relay ) : tAsy
 // FUNCTION: STARFLEETOP 0x00573f51
 nAsyncDatabaseProcedure::tInit::~tInit()
 {
+}
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+// MATCH-ONLY: defined in unsorted/fn_0047D000.cpp (0x0047dd68); declared before its first use.
+template<> std::vector<tCampaignInfo>::~vector();
+
+// HYPOTHESIS: the callback that starts the database: stores the campaign file's info when the
+// database has none, brings it up to date with the file and the settings, and tells the relay.
+// FUNCTION: STARFLEETOP 0x00573f6d
+void nAsyncDatabaseProcedure::tInit::fn_00573f6d( const nDataStore::tBuffer* pBuffer )
+{
+	fn_00719050();
+
+	std::vector<tCampaignInfo> dbCampaignInfo;
+	fpAsyncDatabase->vfunction20( &dbCampaignInfo, 0 );
+	std::vector<tCampaignInfo>::iterator campaignInfo = dbCampaignInfo.begin();
+
+	std::string path;
+	std::string fileName;
+	std::istream* file = NULL;
+
+	fn_005d481f()->GetValue( "Assets/Paths/Campaigns", &path );
+	if( fn_005d481f()->CheckSectionName( "ServerSetup/Settings/CampaignFile" ) )
+	{
+		fn_005d481f()->GetValue( "ServerSetup/Settings/CampaignFile", &fileName );
+		path += fileName;
+		file = new std::ifstream( path.c_str(), std::ios::in | std::ios::binary );
+	}
+
+	if( campaignInfo == dbCampaignInfo.end() )
+	{
+		tCampaignInfo newCampaignInfo( *file );
+		fpAsyncDatabase->vfunction35( &newCampaignInfo );
+
+		fpAsyncDatabase->vfunction20( &dbCampaignInfo, 0 );
+		campaignInfo = dbCampaignInfo.begin();
+		validate( campaignInfo != dbCampaignInfo.end() );
+	}
+
+	if( file )
+	{
+		((fn_00549d90_owner*)campaignInfo)->fn_00549d90( file );
+		delete file;
+	}
+
+	long playersMax = 0;
+	long playersLoggedOnMax = 0;
+	fn_005d481f()->GetValue( "Character/General/PlayersMax", &playersMax );
+	fn_005d481f()->GetValue( "Character/General/PlayersLoggedOnMax", &playersLoggedOnMax );
+	((fn_00549df6_owner*)campaignInfo)->fn_00549df6( playersMax );
+	((fn_0054a64b_owner*)campaignInfo)->fn_0054a64b( playersLoggedOnMax );
+	fpAsyncDatabase->vfunction48( campaignInfo );
+
+	tCampaignInfo currentCampaignInfo;
+	fpAsyncDatabase->vfunction2( &currentCampaignInfo );
+	((fn_00574fc1_owner*)field_48)->fn_00574fc1();
 }

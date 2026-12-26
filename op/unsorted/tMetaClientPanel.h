@@ -51,9 +51,11 @@ public:
 protected:
 	// HYPOTHESIS: the panel manager; tMetaClientMissionPanel's slot 14 (0x005ed106) calls 0x00609ecc on it.
 	tPanelMgr*	field_d0;
-	// +0xd4: not recovered. tPlayerInfoPanel's first member is at +0xd8.
-	// HYPOTHESIS: the size, from that member and the 0xdc bytes of tMetaClientNewsPanel.
-	int8u	field_d4[0xd8 - 0xd4];
+	// Two flags the constructor clears and sets; slot 20 stores its argument in the second.
+	// tPlayerInfoPanel's first member is at +0xd8.
+	// HYPOTHESIS: the types, from the byte stores.
+	bool	field_d4;
+	bool	field_d5;
 };
 
 typedef char tMetaClientPanel_size_is_0xd8[sizeof(tMetaClientPanel) == 0xd8 ? 1 : -1];

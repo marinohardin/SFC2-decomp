@@ -21,6 +21,8 @@ public:
 	// Virtual: the constructor stores the class's vftable (STARFLEETOP 0x0079934c).
 	virtual ~tFileSystemCookieManager();
 	tFSSession	*mResolve( tSession &session );
+	// Out of line in the exe (STARFLEETOP 0x006354c0).
+	tVolume	mMake( tVolumeType &volume );
 	// Out of line in the exe (STARFLEETOP 0x006357d0), as twDir::mGetPathIterator calls it.
 	tPath	mMake( tPathType &path );
 	// HYPOTHESIS: the directory overload, which twDir::mGetDirIterator (STARFLEETOP 0x00632040) has
@@ -73,5 +75,8 @@ typedef char tFSCookiePart_size_is_0x544c[ sizeof( tFSCookiePart ) == 0x544c ? 1
 // Specialized in unsorted/fn_00635360.cpp (STARFLEETOP 0x00635b40 and 0x00635de0).
 template<> tDirIterator tCookieManager<tDirIterator,tDirIterParent>::mMake( tDirIterParent &item );
 template<> tPathIterator tCookieManager<tPathIterator,tPathIterParent>::mMake( tPathIterParent &item );
+
+// Specialized in unsorted/fn_00435C0F.cpp (STARFLEETOP 0x00435cf2).
+template<> tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager();
 
 #endif	// tFSCookiePart_h

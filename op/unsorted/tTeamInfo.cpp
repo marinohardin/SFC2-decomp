@@ -8,6 +8,7 @@
 #include "unsorted/tMissionProfile.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 
 // HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x0053dec1
@@ -23,6 +24,31 @@ tTeamInfo::tTeamInfo( const tTeamInfo& source )
 	  field_60( source.field_60 )
 {
 }
+
+#include "unsorted/fn_0053df72_owner.h"
+
+// HYPOTHESIS: the compiler's implicit memberwise copy assignment of tTeamSlot, written out under
+// the name its caller (0x0053de56) uses.
+// FUNCTION: STARFLEETOP 0x0053df72
+fn_0053df72_owner& fn_0053df72_owner::fn_0053df72( const fn_0053df72_owner& other )
+{
+	tTeamSlot* to = (tTeamSlot*)this;
+	const tTeamSlot* from = (const tTeamSlot*)&other;
+
+	to->fObjectID = from->fObjectID;
+	to->fObjectVersion = from->fObjectVersion;
+	to->field_0xc = from->field_0xc;
+	to->field_0x10 = from->field_0x10;
+	to->field_0x14 = from->field_0x14;
+	to->field_0x18 = from->field_0x18;
+	to->field_0x1c = from->field_0x1c;
+	to->field_0x2c = from->field_0x2c;
+	return *this;
+}
+
+// The compiler's deleting destructor, emitted with the vftable the constructors here store.
+// FUNCTION: STARFLEETOP 0x0053dfc1 ??_GtTeamInfo@@UAEPAXI@Z
+
 
 // FUNCTION: STARFLEETOP 0x00540bff
 tTeamInfo::tTeamInfo()

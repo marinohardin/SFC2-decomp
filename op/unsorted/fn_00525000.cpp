@@ -47,6 +47,7 @@ struct fn_00525bd0_elem
 
 // Defined below; declared here so that it stays a call.
 template<> std::list<fn_00525b71_elem>::iterator std::list<fn_00525b71_elem>::insert( iterator _P, const fn_00525b71_elem& _X );
+template<> std::list<fn_00525bd0_elem>::iterator std::list<fn_00525bd0_elem>::insert( iterator _P, const fn_00525bd0_elem& _X );
 // Defined in unsorted/fn_0046A000.cpp; declared here so that it stays a call.
 template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
 
@@ -508,16 +509,16 @@ int tObject_00525081::fn_00525338()
 	return self->m_30;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005253d7_owner
-{
-public:
-	void fn_005253d7(int a1, int a2);
+// The class is in unsorted/fn_005253d7_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005253d7_owner.h"
 
-	char	pad00[0x28];
-	int	m_28;
-	int	m_2c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005253d7
 void fn_005253d7_owner::fn_005253d7(int a1, int a2)
@@ -775,6 +776,84 @@ void tObject_004274f4::fn_005257b2()
 		}
 	}
 	fn_0052559e();
+}
+
+// HYPOTHESIS: whether a ship may fire on a target, counting the damage the formation has already
+// promised against it. The arguments are the ship's ID, the target's ID, the damage, where to
+// store the strength left and, read as a byte, a flag that makes the test stricter.
+// FUNCTION: STARFLEETOP 0x005259b2
+bool tObject_00525270::fn_005259b2(int aShipID, int param_2, int param_3, int *param_4, int param_5)
+{
+	fn_005257b2_owner * self = (fn_005257b2_owner *)this;
+	tEntityShip * target = (tEntityShip *)g_008e1060.fn_0042496f(param_2);
+	if (!target) {
+		return false;
+	}
+	*param_4 = (target->vfunction23() + 127) >> 7;
+	tEntityShip * other = (tEntityShip *)g_008e1060.fn_0042496f(param_2);
+	if (!other) {
+		return false;
+	}
+	bool weak = other->vfunction24() < 0.15;
+	for (std::list<fn_00525b71_elem>::iterator it = self->m_0.begin(); it != self->m_0.end(); ++it) {
+		if ((*it).field_00 == aShipID) {
+			if (!((*it).field_04 & 2) || (*it).field_18 || (*it).field_19) {
+				return true;
+			}
+			if ((*it).field_0c == 3) {
+				return false;
+			}
+			if ((*it).field_08 == 3 || (*it).field_08 == 1) {
+				std::list<fn_00525bd0_elem>::iterator rated;
+				for (rated = self->m_c.begin(); rated != self->m_c.end(); ++rated) {
+					if ((*rated).field_00 == param_2) {
+						break;
+					}
+				}
+				if (rated == self->m_c.end()) {
+					fn_00525bd0_elem elem;
+					elem.field_00 = param_2;
+					elem.field_04 = elem.field_08 = (int)(((target->vfunction23() + 127) >> 7) * 1.2);
+					elem.field_14 = target->vfunction24();
+					elem.field_0c = 0;
+					elem.field_10 = fn_005254a3(target);
+					self->m_c.push_back(elem);
+					rated = --self->m_c.end();
+				}
+				if ((*it).field_08 == 3) {
+					if ((*rated).field_08 < 0) {
+						return false;
+					}
+					if (param_3 > (*rated).field_08 - 20 || (*rated).field_14 < 0.25) {
+						bool allowed = false;
+						if ((*rated).field_10 && (*rated).field_0c <= 0) {
+							allowed = (*rated).field_10;
+						}
+						if (!allowed) {
+							return false;
+						}
+					}
+					if (*(bool *)&param_5 && !(*rated).field_10) {
+						return false;
+					}
+				} else {
+					if ((*rated).field_08 < -5 && !weak) {
+						return false;
+					}
+					if (*(bool *)&param_5 && (*rated).field_08 < 20 && !weak && (*rated).field_0c > 0) {
+						return false;
+					}
+				}
+				(*rated).field_08 -= param_3;
+				*param_4 = (*rated).field_08;
+				(*rated).field_0c += param_3;
+				return true;
+			} else {
+				return false;
+			}
+		}
+	}
+	return true;
 }
 
 int* __stdcall fn_00525bac(int* a, int* b);

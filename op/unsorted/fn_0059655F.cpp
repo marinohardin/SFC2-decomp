@@ -9,20 +9,19 @@
 #include "Switch/Switch.h"
 
 #include "unsorted/nAsyncCharacterProcedures__tGetLoggedOnAICharactersAnyForUpdate.h"
+#include "Common/Thread/ThreadPool.h"
 
+// MATCH-ONLY: GetThreadCount is folded with tAsyncProcedure::fn_00719490; the cast names it.
+// FUNCTION: STARFLEETOP 0x0059655f
+void nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate::fn_0059655f( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	input >> *(nSwitch::tRequestWithResponse*)field_44;
 
-
-
-
-
-
-
-
-
-
-
-
-
+	nStoredProcedureArguments::tGetAllLoggedOnAICharactersForUpdate request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0xd ) );
+	fn_00719050();
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x1b, &request );
+}
 
 // FUNCTION: STARFLEETOP 0x0059661f
 void nAsyncCharacterProcedures::tGetLoggedOnAICharactersAnyForUpdate::fn_0059661f( const nDataStore::tBuffer* pBuffer )

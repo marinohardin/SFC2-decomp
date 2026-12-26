@@ -2,12 +2,13 @@
 // Functions: 0x0055eb16 to 0x0055eec6, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp
 #include <new>
 #include <xmemory>
 #include "unsorted/tNotify.h"
 #include "unsorted/fn_0055f15e_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include <vector>
 
@@ -77,13 +78,6 @@ nDataStore::tOutput& fn_0055ebb9( nDataStore::tOutput& output, const fn_0055eb81
 	return output;
 }
 
-// HYPOTHESIS: the library's _Construct for a tNotify element.
-// FUNCTION: STARFLEETOP 0x0055ece2
-void fn_0055ece2(tNotify* _P, const tNotify& _V)
-{
-	new ((void*)_P) tNotify(_V);
-}
-
 // HYPOTHESIS: the library's vector::insert(iterator, size_type, const T&) for tNotify; the
 // vector's class is not recovered.
 class fn_0055eec6_vector
@@ -98,6 +92,11 @@ public:
 	tNotify*	last;
 	tNotify*	limit;
 
+	// MATCH-ONLY: the library vector's clear, inlined by 0x0055ec2e.
+	tNotify* begin() { return first; }
+	tNotify* end() { return last; }
+	void clear() { fn_0055ee63( begin(), end() ); }
+
 	// MATCH-ONLY: the library vector's members that reserve inlines.
 	unsigned int capacity() const { return first == 0 ? 0 : limit - first; }
 	unsigned int size() const { return first == 0 ? 0 : last - first; }
@@ -109,6 +108,48 @@ public:
 		{for( ; _F != _L; ++_F )
 			_F->~tNotify(); }
 };
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0055ee52_owner
+{
+public:
+	int fn_0055ee52(int a1);
+	int fn_0055eec6(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+// HYPOTHESIS: the stream input of the same member, the library vector's operator>> for tNotify.
+// FUNCTION: STARFLEETOP 0x0055ec2e
+nDataStore::tInput& fn_0055ec2e( nDataStore::tInput& input, fn_0055eb81_Member& member )
+{
+	((fn_0055eec6_vector*)&member)->clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	((fn_0055eec6_vector*)&member)->fn_0055ed77( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tNotify type;
+		input >> type;
+		((fn_0055ee52_owner*)&member)->fn_0055ee52( (int)&type );
+	}
+
+	return input;
+}
+
+// HYPOTHESIS: the library's _Construct for a tNotify element.
+// FUNCTION: STARFLEETOP 0x0055ece2
+void fn_0055ece2(tNotify* _P, const tNotify& _V)
+{
+	new ((void*)_P) tNotify(_V);
+}
+
+// The compiler's own copy constructor of tNotify, emitted for the construct helper above.
+// FUNCTION: STARFLEETOP 0x0055ed0f ??0tNotify@@QAE@ABV0@@Z
 
 // HYPOTHESIS: the library's vector::reserve for tNotify.
 // FUNCTION: STARFLEETOP 0x0055ed77
@@ -125,17 +166,6 @@ void fn_0055eec6_vector::fn_0055ed77( unsigned int _N )
 		first = _S;
 	}
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0055ee52_owner
-{
-public:
-	int fn_0055ee52(int a1);
-	int fn_0055eec6(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
 
 // FUNCTION: STARFLEETOP 0x0055ee52
 int fn_0055ee52_owner::fn_0055ee52(int a1)

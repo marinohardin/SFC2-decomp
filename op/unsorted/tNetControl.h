@@ -16,7 +16,7 @@ class c_0043127f_src_name;
 class fn_0060f640_str;
 class tSFCCallback;
 struct tNetMsg;
-struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
+struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in c_tNetControl_8CC4_entry.h
 
 // HYPOTHESIS: an entry of the port list fn_004329af returns; 0x0060f6d0 returns its name.
 // tNetControl.cpp declares a class with the same getter only inside that unit.
@@ -48,7 +48,7 @@ public:
 	virtual void fn_vtbl_04();
 	virtual void fn_vtbl_08();
 	virtual void fn_vtbl_0C();
-	virtual void fn_vtbl_10();
+	virtual int fn_vtbl_10( int a, fn_005717f7_vector *b, int c );	// HYPOTHESIS: fn_00432a9e lists the sessions with it; 0 on success
 	// HYPOTHESIS: opens a session (its name, 0x20000000, the password, a count, the settings and
 	// their size); returns 0 on success.
 	virtual int fn_vtbl_14( fn_0060f640_str *a, int b, fn_0060f640_str *c, int d, void *e, int f );
@@ -89,7 +89,7 @@ public:
 	virtual void fn_vtbl_7C();
 	virtual void fn_vtbl_80();
 	virtual void fn_vtbl_84( tSFCCallback *a );	// HYPOTHESIS: fn_00431917 passes the callback
-	virtual void fn_vtbl_88();
+	virtual void fn_vtbl_88( std::vector< c_tNetControl_8CC4_entry > *a, fn_0060f640_str *b );	// HYPOTHESIS: fn_004329af lists the ports with it
 	virtual void fn_vtbl_8C();
 	virtual void fn_vtbl_90();
 	virtual void fn_vtbl_94();
@@ -155,7 +155,7 @@ public:
 	// 0x00472136 ten bytes at +0xe0.
 	char *fn_00432cea();
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
-	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
+	bool fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	bool fn_0043289d();	// sets al on return
 	bool fn_00432a9e( int n );	// HYPOTHESIS: argument and return types, from 0x00432cce's push and store
 	// HYPOTHESIS: sets the player's field_6C, then the byte at 0x008f5b89 under the lock.
@@ -200,7 +200,10 @@ public:
 	unsigned char fn_004343b4( const char *a, const char *b, int c );
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
 	int fn_00432cce( bool *ready, int n );
-	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference
+	bool fn_0043290e( const tString &s );	// sets al on return
+	// Vtable slots 5 and 6, declared plain as 0x00433f49 is; 0x00469979 calls them to pause and resume.
+	void fn_00434289();
+	void fn_004342ad();
 	// HYPOTHESIS: each sets its own flag and then field_8D04; names are unknown.
 	float fn_004343a3();	// HYPOTHESIS: returns field_C when field_8 is set, else zero
 	void fn_0043454b( const tString &s );	// HYPOTHESIS: sets field_8D08 and then field_8D04

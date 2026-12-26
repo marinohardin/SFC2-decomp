@@ -154,10 +154,10 @@ void fn_005585a1(void* where, int32u value)
 	new (where) fn_00558621_Pair(*(const fn_00558621_Pair*)value);
 }
 
-// FUNCTION: STARFLEETOP 0x00558621
-fn_00558621_Pair::~fn_00558621_Pair()
-{
-}
+// The pair's implicit destructor, which 0x005584ee calls.
+// FUNCTION: STARFLEETOP 0x00558621 ??1fn_00558621_Pair@@QAE@XZ
+
+
 
 // HYPOTHESIS: the same container as fn_005580fe_Container; erases the whole range
 // FUNCTION: STARFLEETOP 0x005586d9

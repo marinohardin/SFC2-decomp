@@ -27,8 +27,8 @@ void fn_0042c948(void* dest, const void* src);
 
 
 
-
-
+// tShipCache's implicit destructor; the copy constructor below emits the class's vftable.
+// FUNCTION: STARFLEETOP 0x0042a863 ??1tShipCache@tServCharacter@@UAE@XZ
 
 
 
@@ -302,44 +302,44 @@ fn_0042c360_Iterator fn_0042c360_Tree::fn_0042c360(fn_0042c360_Node* x, fn_0042c
 	return it;
 }
 
-// HYPOTHESIS: the key of another library map/set: a pair of ints compared as std::pair's
-// operator< (first, then second), inlined into the tree's lower bound.
-struct fn_0042c4ac_Key
-{
-	int first;
-	int second;
-};
+#include "unsorted/fn_0042c4ac_Tree.h"
+// The key, node and tree are in that header; empty lines keep the line numbers.
 
-// MATCH-ONLY: stands for the inlined key_compare; the original's name is not known.
-inline bool operator<(const fn_0042c4ac_Key& x, const fn_0042c4ac_Key& y)
-{
-	return x.first < y.first || !(y.first < x.first) && x.second < y.second;
-}
 
-// HYPOTHESIS: the tree's 0x1c-byte node, key at +0x0c.
-struct fn_0042c4ac_Node
-{
-	fn_0042c4ac_Node* m00_left;
-	fn_0042c4ac_Node* m04_parent;
-	fn_0042c4ac_Node* m08_right;
-	fn_0042c4ac_Key m0c_key;
-	int m14_mapped;
-	char m18_color;
-	char m19_isnil;
-};
 
-// HYPOTHESIS: the tree: head node at +0x04, nil node at +0x08, size at +0x10.
-class fn_0042c4ac_Tree
-{
-public:
-	fn_0042c4ac_Node* fn_0042c4ac(const fn_0042c4ac_Key& kv) const;
 
-	char m00_pad[0x4];
-	fn_0042c4ac_Node* m04_head;
-	fn_0042c4ac_Node* m08_nil;
-	char m0c_pad[0x4];
-	unsigned int m10_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the tree's lower bound (first node whose key is not less than kv).
 // FUNCTION: STARFLEETOP 0x0042c4ac
@@ -712,7 +712,8 @@ template<> tInput& operator>>( tInput& input, std::vector< tServCharacter::tShip
 
 
 // HYPOTHESIS: the key of fn_0042c360_Value is a pair of ints compared as std::pair's operator<
-// (first, then second). Unclaimed: 0x0042c8f7 is folded with other compares (0x0042c4e6, 0x005ea63f).
+// (first, then second). The same body is folded with other compares (0x0042c4e6, 0x005ea63f).
+// FUNCTION: STARFLEETOP 0x0042c8f7
 bool fn_0042c8f7(const fn_0042c360_Value& left, const fn_0042c360_Value& right)
 {
 	const int* x = (const int*)left.m00_data;
@@ -807,6 +808,9 @@ tServCharacter::tShipCache::tShipCache( const tShipCache& other )
 	field_48( other.field_48 )
 {
 }
+
+// The implicit destructor's deleting one.
+// FUNCTION: STARFLEETOP 0x0042cb29 ??_GtShipCache@tServCharacter@@UAEPAXI@Z
 
 // The game's out-of-line copy of the library's vector::reserve (<vector>) for the ship caches of
 // tServCharacter, called by the stream operator 0x0042c863.
@@ -914,7 +918,6 @@ tSettings* fn_005d481f();
 
 
 
-
 // HYPOTHESIS: an unidentified class whose first member is a string, filled from the campaign file.
 #include "unsorted/fn_0042cd23_Class.h"
 
@@ -937,13 +940,13 @@ fn_0042cd23_Class::fn_0042cd23_Class()
 	m00 = info.m_48;
 }
 
-// 0x0042ceae is tCampaignInfo's implicit destructor (it stores no vftable). Unclaimed: the class
-// declares a destructor for the claim of 0x004617f1, and a declared one stores the vftables.
-//
-//
-//
-//
-//
+// tCampaignInfo's implicit destructor (it stores no vftable), which the constructor above calls.
+// FUNCTION: STARFLEETOP 0x0042ceae ??1tCampaignInfo@@UAE@XZ
+
+
+
+
+
 
 #include <string>
 
@@ -966,21 +969,21 @@ fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
 // HYPOTHESIS: an unidentified class whose member 0x0042d079 returns a string by value.
 #include "unsorted/fn_0042cfd9_Class.h"
 
-
-
-
+// The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> std::string std::stringstream::str() const;
 
 
 // HYPOTHESIS: the second parameter is never read (ret 0xc with a hidden return pointer); its type
 // is not known.
-// The original calls the string inserter out of line (0x00404e8a, a sputc loop over the string as
-// the SDK's STL writes it); the compiler's own <string> inserter writes c_str() and is inlined, so
-// this build cannot match until the SDK's STL headers are on the include path.
+// The original calls the string inserter out of line; it is called here by the name its body is
+// claimed under (0x00404e8a).
+//
 // FUNCTION: STARFLEETOP 0x0042cfd9
 std::string fn_0042cfd9_Class::fn_0042cfd9( const std::string& prefix, int unused )
 {
 	std::stringstream ss;
-	ss << prefix << fn_0042d079();
+	fn_00404e8a( fn_00404e8a( ss, prefix ), fn_0042d079() );
 	return ss.str();
 }
 

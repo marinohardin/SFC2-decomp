@@ -99,26 +99,26 @@ tPoint3 tHypermass<24>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 24 instance of 0x004fa58f (row stride 24 cells).
-// HYPOTHESIS: the type of s, as in 0x004fb7df. Only the products x * s and y * s differ: the
-// original loads x and y first, this loads s.
+// HYPOTHESIS: s first holds half the grid, then the sine, as in 0x004fc104.
 // FUNCTION: STARFLEETOP 0x004fb34c
 template<>
 tPoint2 tHypermass<24>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float x = ((int) param_3 - n * 0.5f) * field_10;
+	float s = n * 0.5f;
+	float x = ((int) param_3 - s) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - n * 0.5f) * field_10;
+	float y = ((int) param_2 - s) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	float s = (float) sin(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	s = (float) sin(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	double c = fn_00737fa4(field_1c[param_2 * 24 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
 	p.x = x * s - y * c;
-	p.y = y * s + x * c;
+	p.y = x * c + y * s;
 	return p;
 }
 
@@ -222,26 +222,26 @@ tPoint3 tHypermass<28>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 28 instance of 0x004fa58f (row stride 28 cells).
-// HYPOTHESIS: the type of s. Only the products x * s and y * s differ: the original loads x and y
-// first, this loads s. A double s gives the original's order, but spills s as eight bytes.
+// HYPOTHESIS: s first holds half the grid, then the sine, as in 0x004fb34c.
 // FUNCTION: STARFLEETOP 0x004fb7df
 template<>
 tPoint2 tHypermass<28>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float x = ((int) param_3 - n * 0.5f) * field_10;
+	float s = n * 0.5f;
+	float x = ((int) param_3 - s) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - n * 0.5f) * field_10;
+	float y = ((int) param_2 - s) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	float s = (float) sin(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	s = (float) sin(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	double c = fn_00737fa4(field_1c[param_2 * 28 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
 	p.x = x * s - y * c;
-	p.y = y * s + x * c;
+	p.y = x * c + y * s;
 	return p;
 }
 
@@ -345,26 +345,26 @@ tPoint3 tHypermass<32>::fn_004fa526(unsigned int param_2, unsigned int param_3)
 }
 
 // The N = 32 instance of 0x004fa58f (row stride 32 cells).
-// HYPOTHESIS: the type of s, as in 0x004fb7df. Only the products x * s and y * s differ: the
-// original loads x and y first, this loads s.
+// HYPOTHESIS: s first holds half the grid, then the sine, as in 0x004fb34c.
 // FUNCTION: STARFLEETOP 0x004fbc70
 template<>
 tPoint2 tHypermass<32>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float x = ((int) param_3 - n * 0.5f) * field_10;
+	float s = n * 0.5f;
+	float x = ((int) param_3 - s) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - n * 0.5f) * field_10;
+	float y = ((int) param_2 - s) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	float s = (float) sin(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	s = (float) sin(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	double c = fn_00737fa4(field_1c[param_2 * 32 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
 	p.x = x * s - y * c;
-	p.y = y * s + x * c;
+	p.y = x * c + y * s;
 	return p;
 }
 

@@ -7,7 +7,8 @@
 
 #include <string>
 
-class fn_0042cfd9_Class
+// HYPOTHESIS: a string-like class; 0x0042d079 passes this itself to the string inserter.
+class fn_0042cfd9_Class : public std::string
 {
 public:
 	std::string fn_0042cfd9( const std::string& prefix, int unused );

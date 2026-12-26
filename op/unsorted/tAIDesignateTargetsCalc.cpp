@@ -15,17 +15,15 @@
 
 #include "unsorted/tAIDesignateTargetsCalc.h"
 // The class is in unsorted/tAIDesignateTargetsCalc.h; empty lines keep the line numbers.
+#include "unsorted/fn_00521dd9_list.h"
+#include "unsorted/fn_00522077_list.h"
 
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the node allocation the lists at +0x149c share (0x005220b1), called by the name it is
+// claimed under.
+template<> inline std::list<void*>::_Nodeptr std::list<void*>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	return (_Nodeptr)( (fn_00522077_list*)this )->fn_005220b1( (fn_00522077_node*)_Narg, (fn_00522077_node*)_Parg );
+}
 
 
 
@@ -75,6 +73,11 @@ tAIDesignateTargetsCalc::tAIDesignateTargetsCalc( const tAIUnitData& param_1, ch
 		field_14c0[i] = 0;
 }
 
+// The compiler's default constructor closure of the lists at +0x149c, which the constructor above
+// passes to the vector constructor.
+// FUNCTION: STARFLEETOP 0x00520fcd ??_F?$list@PAXV?$allocator@PAX@std@@@std@@QAEXXZ
+
+// FUNCTION: STARFLEETOP 0x00520fb1
 // FUNCTION: STARFLEETOP 0x00520fea
 tAIDesignateTargetsCalc::~tAIDesignateTargetsCalc()
 {

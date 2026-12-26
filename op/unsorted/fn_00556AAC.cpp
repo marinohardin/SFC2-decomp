@@ -8,15 +8,15 @@
 #include <algorithm>
 #include "Common/Database/DatabaseID.h"
 
-// HYPOTHESIS: the owner is unknown; only the float at +0x28 is read.
-class fn_00556aac_owner
-{
-public:
-	float fn_00556aac();
+#include "unsorted/fn_00556aac_owner.h"
+// The class is in the header included above; empty lines keep the line numbers.
 
-	char	pad00[0x28];
-	float	m_28;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00556aac
 float fn_00556aac_owner::fn_00556aac()
@@ -280,4 +280,23 @@ void fn_00556ae8_tree::fn_00556f98( node* root )
 		( (fn_005572ff_Pair*)( (char*)root + 0x10 ) )->~fn_005572ff_Pair();
 		::operator delete( root );
 	}
+}
+
+// HYPOTHESIS: the tree's left rotation; many trees share this body.
+// FUNCTION: STARFLEETOP 0x00556fd0
+void fn_00556ae8_tree::fn_00556fd0( node* x )
+{
+	node* y = x->right;
+	x->right = y->left;
+	if( y->left != m_nil )
+		y->left->parent = x;
+	y->parent = x->parent;
+	if( x == m_head->parent )
+		m_head->parent = y;
+	else if( x == x->parent->left )
+		x->parent->left = y;
+	else
+		x->parent->right = y;
+	y->left = x;
+	x->parent = y;
 }

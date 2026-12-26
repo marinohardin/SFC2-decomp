@@ -70,6 +70,27 @@ void nSwitch::tProxyObjectDirectory::fn_00725180( const nDataStore::tBuffer* buf
 	fn_00716040( nLog::info, (int32u*)&message.field_0c ) << " replaced with SwitchID: " << message.field_3c.fn_00717300() << " and ObjectID: " << message.field_3c.fn_00717440() << nLog::report;
 }
 
+// HYPOTHESIS: the meaning of the message numbers; the second argument is the message's buffer.
+// FUNCTION: STARFLEETOP 0x007254a0
+void nSwitch::tProxyObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
+{
+	switch( arg1 )
+	{
+	default:
+		tObjectDirectory::fn_slot5( arg1, arg2 );
+		break;
+	case 5:
+		fn_00725340( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 4:
+		fn_00725180( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 3:
+		fn_00724fc0( (const nDataStore::tBuffer*)arg2 );
+		break;
+	}
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725520 is not defined in a unit yet.
 void fn_00725520();
 
@@ -333,3 +354,14 @@ fn_0074d41f_Object g_00c7fdc5;
 // FUNCTION: STARFLEETOP 0x00725bd0
 // FUNCTION: STARFLEETOP 0x00725bc0
 fn_0074d8ad_Object g_00c7fdc4;
+
+// The includes sit here so the line records of the functions above stay as they are.
+#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32s write
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DateAndTime.h"
+
+// FUNCTION: STARFLEETOP 0x00725bf0
+void tDateAndTime::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << fTime;
+}

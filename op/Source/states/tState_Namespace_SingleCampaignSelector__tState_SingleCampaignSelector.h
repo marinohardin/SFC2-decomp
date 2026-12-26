@@ -15,6 +15,7 @@ namespace tState_Namespace_SingleCampaignSelector { class tState_SingleCampaignS
 {
 public:
 	tState_SingleCampaignSelector();
+	virtual ~tState_SingleCampaignSelector();
 	virtual bool vfunction2();
 	virtual bool vfunction4();
 	void fn_0047eb28();
@@ -37,8 +38,7 @@ public:
 	tListBox_Select *m_0x34;
 	tListBox_Select *m_0x38;
 	int m_0x3c;
-	// HYPOTHESIS: the constructor calls 0x0045e574 on this member; its header does not declare
-	// that constructor yet, so the call is missing from this build.
+	// The constructor (0x0047e24a) calls 0x0045e574 on this member.
 	fn_004d290d_object m_0x40;
 	bool m_0xa4;
 	bool m_0xa5;

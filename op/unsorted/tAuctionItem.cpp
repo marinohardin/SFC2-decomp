@@ -76,11 +76,10 @@ tAuctionItem::tAuctionItem()
 	fn_00544d20( nDatabase::tID(), "", 0, 0, 1.0 );
 }
 
-// 0x00544c24, the implicit destructor, is left unclaimed (see the declaration).
-// FUNCTION: STARFLEETOP 0x00544c08
-tAuctionItem::~tAuctionItem()
-{
-}
+// The destructor is the compiler's; the constructors emit the vftable that holds its deleting form.
+// FUNCTION: STARFLEETOP 0x00544c08 ??_GtAuctionItem@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00544c24 ??1tAuctionItem@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00544c79
 tAuctionItem::tAuctionItem( double arg5, tShip* ship )

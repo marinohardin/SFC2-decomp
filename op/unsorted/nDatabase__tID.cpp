@@ -10,6 +10,7 @@
 #include "unsorted/fn_0055bf8c_Pair.h"
 
 #include "unsorted/fn_0055beb5_elem.h"
+#include "unsorted/fn_0055c1a4_tree.h"
 
 // FUNCTION: STARFLEETOP 0x0055beb5
 fn_0055beb5_elem::fn_0055beb5_elem( const fn_0055beb5_elem& source ) : first( source.first ), second( source.second )
@@ -26,6 +27,24 @@ fn_0055bf8c_Pair::~fn_0055bf8c_Pair()
 {
 }
 
+// HYPOTHESIS: the operator[] of the map from tID to string whose tree insert is 0x0055c1a4.
+class fn_0055bfc1_map
+{
+public:
+	std::string& fn_0055bfc1( const nDatabase::tID& key );
+
+	fn_0055c1a4_tree m_0x00;
+};
+
+// HYPOTHESIS: the original sets no exception state for the key while the string of the temporary
+// pair is destroyed; this build sets one.
+// FUNCTION: STARFLEETOP 0x0055bfc1
+std::string& fn_0055bfc1_map::fn_0055bfc1( const nDatabase::tID& key )
+{
+	fn_0055c1a4_tree::_Pairib r = m_0x00.fn_0055c1a4( fn_0055beb5_elem( key, std::string() ).first );
+	return ((fn_0055beb5_elem*)&r.first._Ptr->_Value)->second;
+}
+
 #include "unsorted/fn_0055c249_tree.h"
 
 // HYPOTHESIS: the map's value type, a (tID, tStoresState) pair as fn_0055bf8c_Pair, whose
@@ -37,15 +56,15 @@ struct fn_0055c152_Pair
 	tStoresState second;
 };
 
-// HYPOTHESIS: the operator[] of the map from tID to tStoresState whose tree insert is 0x0055c249;
-// the insert is declared on the pair's first member, and the node's value is the whole pair.
-class fn_0055c039_map
-{
-public:
-	tStoresState& fn_0055c039( const nDatabase::tID& key );
+// fn_0055c039_map is in unsorted/fn_0055c039_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055c039_map.h"
 
-	fn_0055c249_tree m_0x00;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055c039
 tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )

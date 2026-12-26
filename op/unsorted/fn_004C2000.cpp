@@ -92,6 +92,42 @@ int fn_004c229e_owner::fn_004c22e8( const tString &text )
 	return 0;
 }
 
+#include <windows.h>
+#include <wchar.h>
+#include "unsorted/tDropItem.h"
+#include "unsorted/tListBox_Base.h"	// fn_005381a3, c_00c68c24_Object
+
+// Draws the text on one line, centred between the rectangle's top and bottom.
+// FUNCTION: STARFLEETOP 0x004c230c
+void fn_004c2095_twin::fn_004c230c( tSurface *surface, const tRect *area, const tRect *rect, const tString *text )
+{
+	// HYPOTHESIS: the object is the one fn_004c229e_owner.h describes; its members are named there.
+	fn_004c229e_owner *self = (fn_004c229e_owner *)this;
+	tRect visible( *rect );
+	visible.mClip( area );
+	if ( !visible.mIsEmpty() )
+	{
+		RECT clip;
+		clip.left = visible.left;
+		clip.top = visible.top;
+		clip.right = visible.right;
+		clip.bottom = visible.bottom;
+		unsigned short *string = ((tString *)text)->mWideStr();
+		int length = wcslen( string );
+		int color = self->m_0c;
+		tBitmapFontEx *font = (tBitmapFontEx *)self->m_00.field_00;
+		int offsetX = self->m_04;
+		int offsetY = self->m_08;
+		int style = self->m_18;
+		int x = rect->left;
+		int height = font->vfunction5();
+		int y = rect->top + ( ( rect->mHeight() - height + 1 ) >> 1 );
+		int target = g_p00c68c24->fn_00673840();
+		fn_005381a3( target, font, rect->mWidth(), x + offsetX, y + offsetY, color, style, 4, string, length,
+			&clip, 0, 1 );
+	}
+}
+
 // MATCH-ONLY: takes the address of tRect::mClip so that this unit emits its out-of-line copy
 // (0x004c2410).
 void (tRect::*fn_004c2410_mClip())( const tRect * )

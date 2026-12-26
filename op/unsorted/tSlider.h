@@ -20,6 +20,8 @@ public:
 	virtual ~tSlider();	// slot 3; the deleting form is 0x0068a270, the body 0x0068a290
 	// MATCH-ONLY: the deleting destructor, written out in its unit.
 	tSlider *scalar_deleting_destructor( unsigned char flags );
+	virtual void vfunction1( long code );	// tNotifiee's slot 0
+	virtual void vfunction21( int n );
 	virtual void vfunction48();
 	virtual void vfunction49();
 	virtual void vfunction50();
@@ -37,7 +39,6 @@ public:
 
 	// HYPOTHESIS: the slots of the tVisNotifiee at +0xe4 (vftable 0x007b8584; this points at +0xe4
 	// when they run): slot 0 is 0x006881c0, slot 1 is 0x0068a330.
-	void fn_006881c0();
 	void fn_0068a330();
 	// HYPOTHESIS: unclassed in the symbol table; it lies between tSlider's constructor and its
 	// slot functions.

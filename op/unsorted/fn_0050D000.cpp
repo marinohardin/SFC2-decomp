@@ -4,17 +4,127 @@
 // Profile:   game-release (harness/units.json)
 
 #include <list>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "Tiger/tbasic.h"
 #include "Tiger/tbasicfile.h"
+#include "unsorted/fn_0050cc11_entry.h"
 #include "unsorted/fn_0050cc11_type.h"
 #include "unsorted/fn_0050de56_element.h"
 #include "unsorted/tSndMgr_Miles.h"
 #include "unsorted/fn_0050cec5_Owner.h"
 
+// The list's insert is written out in unsorted/fn_0046A000.cpp; declared here so that it stays a call.
+template<> std::list<int>::iterator std::list<int>::insert( iterator _P, const int& _X );
+// Defined below.
+template<> std::list<fn_0050de56_element>::iterator std::list<fn_0050de56_element>::insert( iterator _P, const fn_0050de56_element& _X );
+void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 );
+void __cdecl fn_007364c0(char *aDest, const char *aSource);
+void __cdecl fn_007364d0(char *aDest, const char *aSource);
 
+// FUNCTION: STARFLEETOP 0x0050d0fa
+char fn_0050cc11_type::fn_0050d0fa( unsigned short param_1, const char *param_2, const char *param_3, long param_4, fn_0050cc11_type *param_5, fn_0050cc11_type *param_6, fn_0050cc11_type *param_7 )
+{
+	fn_0050de56_element element;
 
+	if ( param_4 == 0 )
+	{
+		assert( param_3 );
+		assert( param_2 );
+		assert( strlen( param_3 ) < 16 );
+		assert( strlen( param_2 ) < 16 );
+		strncpy( (char *)&element.field_0[0], param_2, 15 );
+		strncpy( (char *)&element.field_0[4], param_3, 15 );
+		element.field_0[8] = (int)param_7;
+		field_0.push_back( element );
+		return 1;
+	}
+	else if ( param_4 == 1 )
+	{
+		assert( param_3 );
+		assert( param_2 );
+		assert( strlen( param_3 ) < 16 );
+		assert( strlen( param_2 ) < 16 );
+		strncpy( (char *)&element.field_0[0], param_2, 15 );
+		strncpy( (char *)&element.field_0[4], param_3, 15 );
+		element.field_0[8] = (int)param_7;
+		field_c.push_back( element );
+		return 1;
+	}
+	else if ( param_4 == 2 )
+	{
+		fn_0050cc11_entry *entry = 0;
+
+		assert( param_3 );
+		assert( param_2 );
+		assert( strlen( param_3 ) < 16 );
+		assert( strlen( param_2 ) < 16 );
+		for ( std::list<fn_0050cc11_entry*>::iterator it = field_18.begin(); it != field_18.end(); ++it )
+		{
+			if ( (*it)->field_2 == param_1 )
+			{
+				entry = *it;
+				break;
+			}
+		}
+		if ( !entry )
+		{
+			entry = new fn_0050cc11_entry( field_38, param_1, 2, param_5, param_6 );
+			if ( !entry )
+				return 0;
+			( (std::list<int>&)field_18 ).push_back( (const int&)entry );
+		}
+		strncpy( (char *)&element.field_0[0], param_2, 15 );
+		strncpy( (char *)&element.field_0[4], param_3, 15 );
+		element.field_0[8] = (int)param_7;
+		( (std::list<fn_0050de56_element>&)entry->field_8 ).push_back( element );
+		return 1;
+	}
+	else if ( param_4 == 3 )
+		assert( 0 );
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d40c
+char fn_0050cb59_object::fn_0050d40c( ParseTabData *param_1 )
+{
+	char *name;
+	char *text;
+
+	unsigned long row = 0;
+
+	while ( 1 )
+	{
+		if ( row >= param_1->vfunction9() )
+			return 1;
+		fn_0050d503( param_1, &row );
+		param_1->vfunction8( row, 0, &name );
+		param_1->vfunction8( row, 1, &text );
+		int id = atoi( text );
+		++row;
+
+		fn_0050cc11_type *object = 0;
+		for ( std::list<int>::iterator it = field_3b8.begin(); it != field_3b8.end(); ++it )
+		{
+			if ( ( (fn_0050cc11_type*)*it )->field_38 == id )
+			{
+				object = (fn_0050cc11_type*)*it;
+				break;
+			}
+		}
+		assert( object );
+
+		fn_0050d503( param_1, &row );
+		param_1->vfunction8( row, 0, &text );
+		unsigned long count = atoi( text );
+		++row;
+		for ( unsigned long column = 1; fn_0050cef5( param_1, object, row, count, column ); ++column )
+			;
+		row += count + 1;
+	}
+}
 
 // HYPOTHESIS: advances the row until the table has a text in its first column, or runs out.
 // FUNCTION: STARFLEETOP 0x0050d503
@@ -29,8 +139,106 @@ void fn_0050d503( ParseTabData *param_1, unsigned long *param_2 )
 	}
 }
 
-// HYPOTHESIS: a class with a list at +0x08 of elements that start with a name; no caller shows
-// which class it is.
+// FUNCTION: STARFLEETOP 0x0050d539
+char fn_0050cb59_object::fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 )
+{
+	ParseTabData table;
+	char result = 0;
+
+	field_3c4 = param_1;
+	field_60.mInit( param_2 );
+	field_2b4 = tBasicFile::mNewBasicFile();
+	if ( field_2b4 && tBasicFile::mInit( 1 ) )
+	{
+		result = field_2b4->mOpenForRead( param_2 );
+		if ( result )
+		{
+			table.field_0012 = 1;
+			result = table.vfunction1( param_3 );
+			if ( result )
+			{
+				result = fn_0050ccaa( &table );
+				if ( result )
+					result = fn_0050d40c( &table );
+			}
+		}
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d5ec
+void fn_0050cb59_object::fn_0050d5ec( unsigned short param_1, char *param_2 )
+{
+	field_2 = 1;
+	*param_2 = 0;
+	if ( field_3c4->vfunction6() )
+	{
+		if ( field_c )
+		{
+			if ( field_c->field_38 == param_1 )
+				return;
+		}
+		else if ( param_1 == field_0 )
+			return;
+	}
+
+	fn_0050cc11_type *object = 0;
+	for ( std::list<int>::iterator it = field_3b8.begin(); it != field_3b8.end(); ++it )
+	{
+		if ( ( (fn_0050cc11_type*)*it )->field_38 == param_1 )
+		{
+			object = (fn_0050cc11_type*)*it;
+			break;
+		}
+	}
+	if ( object )
+	{
+		field_4 = 0;
+		if ( !field_3c4->vfunction6() )
+		{
+			field_8 = object;
+			field_0 = param_1;
+			field_10[0].field_4 = object;
+			field_10[0].field_8 = 0;
+			field_10[0].field_c = 0;
+			field_10[0].field_10 = 1;
+			field_10[0].field_14 = 0;
+			field_10[0].field_18 = 0;
+			field_10[0].field_1c = 0;
+			field_10[0].field_24 = 0;
+			field_10[0].field_25 = 0;
+			object->field_34 = object->field_30 = object->field_24.begin();
+			const char *name = fn_0050dbd4( 0 );
+			if ( name )
+				fn_0050d9b9( name, 0 );
+			*param_2 = 1;
+		}
+		else
+		{
+			field_10[0].field_24 = 0;
+			field_10[0].field_25 = 0;
+			if ( !field_8 )
+			{
+				field_8 = object;
+				object->field_34 = object->field_30 = object->field_24.begin();
+				field_0 = param_1;
+			}
+			// MATCH-ONLY: the name comes back in param_2's own stack slot, as in the original; a
+			// local of its own is given param_1's slot.
+			const char *&next = (const char *&)param_2;
+			fn_0050cc11_type *link = field_8->fn_0050d709( param_1, field_2b8, &next, 1 );
+			if ( link )
+			{
+				field_c = object;
+				field_10[0].field_c = next;
+				field_10[0].field_8 = link;
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: a class with a list at +0x08 of elements that start with a name: fn_0050cc11_entry,
+// whose list 0x0050d709 searches with it.
 class fn_0050d7a1_type
 {
 public:
@@ -40,6 +248,42 @@ protected:
 	char							pad_0[0x8];
 	std::list<fn_0050de56_element>	field_8;
 };
+
+// FUNCTION: STARFLEETOP 0x0050d709
+fn_0050cc11_type *fn_0050cc11_type::fn_0050d709( unsigned short param_1, const char *param_2, const char **param_3, char param_4 )
+{
+	std::list<fn_0050cc11_entry*>::iterator it;
+
+	for ( it = field_18.begin(); it != field_18.end(); ++it )
+	{
+		if ( (*it)->field_2 == param_1 )
+		{
+			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->fn_0050d7a1( param_2 );
+			if ( element )
+			{
+				*param_3 = (const char *)&element->field_0[4];
+				return (fn_0050cc11_type*)element->field_0[8];
+			}
+		}
+	}
+	if ( param_4 )
+	{
+		for ( it = field_18.begin(); it != field_18.end(); ++it )
+		{
+			fn_0050de56_element *element = ( (fn_0050d7a1_type*)*it )->fn_0050d7a1( param_2 );
+			if ( element )
+			{
+				fn_0050cc11_type *next = (*it)->field_18;
+				if ( next->fn_0050d709( param_1, (const char *)&element->field_0[4], param_3, 0 ) )
+				{
+					*param_3 = (const char *)&element->field_0[4];
+					return (fn_0050cc11_type*)element->field_0[8];
+				}
+			}
+		}
+	}
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x0050d7a1
 fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
@@ -55,6 +299,60 @@ fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
 		}
 	}
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0050d7ed
+char fn_0050cb59_object::fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 )
+{
+	unsigned long read = 0;
+
+	if ( (char)fn_0050d91b( param_4 ) )
+	{
+		*param_3 = param_2;
+		if ( param_2 > field_10[param_4].field_1c )
+			*param_3 = field_10[param_4].field_1c;
+		if ( !field_10[param_4].field_0->mSeekSet( field_10[param_4].field_20 ) )
+		{
+			field_10[param_4].field_0 = 0;
+			field_10[param_4].field_4 = 0;
+			field_0 = 0xffff;
+			field_8 = 0;
+			return 0;
+		}
+		read = field_10[param_4].field_0->mRead( param_1, *param_3 );
+		field_10[param_4].field_20 += *param_3;
+		field_10[param_4].field_1c -= *param_3;
+		if ( field_10[param_4].field_1c == 0 )
+		{
+			const char *name = fn_0050dbd4( param_4 );
+			if ( name && fn_0050d9b9( name, param_4 ) )
+			{
+				unsigned long more = 0;
+				param_1 = (char *)param_1 + *param_3;
+				if ( *param_3 < param_2 )
+					more = field_10[param_4].field_0->mRead( param_1, param_2 - *param_3 );
+				read += more;
+				*param_3 = param_2;
+				field_10[param_4].field_20 += more;
+				field_10[param_4].field_1c -= more;
+			}
+			else
+			{
+				field_10[param_4].field_0 = 0;
+				field_10[param_4].field_4 = 0;
+				field_0 = 0xffff;
+				field_8 = 0;
+			}
+		}
+	}
+	if ( read != *param_3 )
+	{
+		field_10[param_4].field_0 = 0;
+		field_10[param_4].field_4 = 0;
+		field_0 = 0xffff;
+		field_8 = 0;
+	}
+	return read == *param_3;
 }
 
 // FUNCTION: STARFLEETOP 0x0050d8f0
@@ -102,6 +400,87 @@ void fn_0050d976( tBasicFile *param_1, unsigned short param_2 )
 	}
 }
 
+// MATCH-ONLY: serve 0x0050d9b9. With the element's file called directly there, VC6 keeps the size 4
+// in ebx and spills this; through an inline function each size stays an immediate.
+inline unsigned long element_read( fn_0050d91b_element &element, void *buffer, unsigned long size )
+{
+	return element.field_0->mRead( buffer, size );
+}
+inline unsigned char element_seek( fn_0050d91b_element &element, long position )
+{
+	return element.field_0->mSeekSet( position );
+}
+
+// FUNCTION: STARFLEETOP 0x0050d9b9
+char fn_0050cb59_object::fn_0050d9b9( const char *param_1, unsigned short param_2 )
+{
+	char id[5] = "1234";
+	unsigned long size;
+	unsigned long read;
+	char path[512];
+	char message[512];
+
+	assert( param_2 < 2 );
+	fn_007364c0( path, param_1 );
+	if ( !strstr( path, "." ) )
+		fn_007364d0( path, ".wav" );
+
+	const tSndZipInfoMgr::tSndZipEntry *entry = field_60.fn_0066cec0( path );
+	if ( !entry )
+	{
+		sprintf( message, "Could not open music file: %s\n", param_1 );
+		return 0;
+	}
+	field_10[param_2].field_0 = field_2b4;
+	if ( element_seek( field_10[param_2], entry->field_4 ) )
+	{
+		sprintf( message, "Next Music Played: %s\n", param_1 );
+		element_read( field_10[param_2], id, 4 );
+		element_read( field_10[param_2], &size, 4 );
+		if ( !strcmp( id, "RIFF" ) )
+		{
+			element_read( field_10[param_2], id, 4 );
+			if ( !strcmp( id, "WAVE" ) )
+			{
+				bool more = true;
+				while ( more )
+				{
+					read = element_read( field_10[param_2], id, 4 );
+					read += element_read( field_10[param_2], &size, 4 );
+					if ( !strcmp( id, "data" ) )
+					{
+						field_10[param_2].field_20 = field_10[param_2].field_14 = field_10[param_2].field_0->mFilePos();
+						field_10[param_2].field_1c = field_10[param_2].field_18 = size;
+						return 1;
+					}
+					else if ( !strcmp( id, "fmt " ) )
+					{
+						unsigned short format;
+						unsigned short channels;
+						unsigned long rate;
+						unsigned long bytesPerSec;
+						unsigned short blockAlign;
+						unsigned short bits;
+
+						element_read( field_10[param_2], &format, 2 );
+						element_read( field_10[param_2], &channels, 2 );
+						element_read( field_10[param_2], &rate, 4 );
+						element_read( field_10[param_2], &bytesPerSec, 4 );
+						element_read( field_10[param_2], &blockAlign, 2 );
+						element_read( field_10[param_2], &bits, 2 );
+						if ( size > 16 )
+							fn_0050d976( field_10[param_2].field_0, size - 16 );
+					}
+					else
+						fn_0050d976( field_10[param_2].field_0, size );
+					more = read == 8;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the list's node allocator, defined below.
 int* __stdcall fn_0050de91(int* a, int* b);
 
@@ -118,8 +497,6 @@ protected:
 	std::list<fn_0050de56_element>::iterator	field_30;
 	std::list<fn_0050de56_element>::iterator	field_34;
 };
-
-void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
 // FUNCTION: STARFLEETOP 0x0050dbd4
 const char *fn_0050cb59_object::fn_0050dbd4( long param_1 )

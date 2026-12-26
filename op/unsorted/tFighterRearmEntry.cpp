@@ -4,7 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <stdio.h>
-
+#define TRADIOGROUP_WITHOUT_ASSET_SLOT	// MATCH-ONLY: see unsorted/tFleetEntry.h
+#define TVARIABLEBTN_WITHOUT_VFUNCTION48	// MATCH-ONLY: see tVarImageBtn.h
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tVisGroup.h"
 #include "unsorted/tGauge.h"

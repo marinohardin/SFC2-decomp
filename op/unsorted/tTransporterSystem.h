@@ -41,6 +41,8 @@ public:
 	// HYPOTHESIS: vftable slot 75, declared as in tCloakSystem and tShuttleBaySystem (the base
 	// header still has it as void vfunction76()). The second argument is popped and never read.
 	virtual float vfunction76(float amount, int param_2);
+	// Slot 71's override (0x0045600f), with the base's signature.
+	virtual float vfunction72();
 	// vftable slot 38 (body at 0x0045604d): the periodic update.
 	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a member of this class: it lies between this class's functions, reads +0xb0 and
@@ -66,6 +68,8 @@ public:
 	// HYPOTHESIS: a member of this class: 0x0051842c calls it on the ship's
 	// transporters, with no argument, and sends the units only when it returns true.
 	bool fn_00456e93();
+	// HYPOTHESIS: 0x00456e93 compares the result with 0 and 1, as 0x00456c50 does fn_00456f83's.
+	int fn_00456f6d( tEntityShip *source, tEntityShip *target );
 	// HYPOTHESIS: -1, 0 or 1; 1 when the target's shield facing the source, which it stores, is up.
 	int fn_00456f83( tEntityShip *source, tEntityShip *target, tShieldSystem **shield );
 	// HYPOTHESIS: a member of this class: tAITBombOfficer's 0x0051b5cc calls it on the ship's

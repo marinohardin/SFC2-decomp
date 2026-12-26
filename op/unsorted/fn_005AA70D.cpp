@@ -16,6 +16,43 @@ extern "C" int atexit(void (*func)(void));
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapDescRequest.h"
+#include <vector>
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector<nDatabase::tID>::~vector();
+
+// The callback for message 0x1d: asks for every character (an empty list of identifiers).
+// MATCH-ONLY: the cast to tThreadPool; see 0x005aaca2.
+// FUNCTION: STARFLEETOP 0x005aa70d
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aa70d( const nDataStore::tBuffer* buffer )
+{
+	fn_00719050();
+	nLog::info << "Fix BaseAIBug: Requesting all characters" << nLog::report;
+
+	std::vector<nDatabase::tID> ids;
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0x1e ), ids, false );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x12, &request );
+}
+
+// HYPOTHESIS: the callback for message 0x1f; the buffer is not read.
+// FUNCTION: STARFLEETOP 0x005aabeb
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aabeb( const nDataStore::tBuffer* buffer )
+{
+	nLog::info << "Fix BaseAIBug: Extra Base AIs deleted" << nLog::report;
+	fn_00719050();
+	fn_005aac18();
+}
+
+// Asks for the map's description; 0x005aaca2 takes the answer.
+// MATCH-ONLY: the cast to tThreadPool; see 0x005aaca2.
+// FUNCTION: STARFLEETOP 0x005aac18
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aac18()
+{
+	nStoredProcedureArguments::tMetaMapDescRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0x20 ), true );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x26, &request );
+}
 
 // Reads the map's description, sets its CorrectedBaseAIs column and stores it again.
 // MATCH-ONLY: the linker folded tAsyncProcedure::fn_00719490 (0x00719490) with
@@ -35,6 +72,14 @@ void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aaca2( const nDataStore::tBuf
 	response.m_0c.m_50 = true;
 	nStoredProcedureArguments::tMetaMapDescStore request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0x21 ), response.m_0c );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x28, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x005aadda
+void nAsyncMapProcedures::tCorrectBaseAIBug::fn_005aadda( const nDataStore::tBuffer* buffer )
+{
+	nLog::info << "Fix BaseAIBug: Done!" << nLog::report;
+	nLog::info << "Fix BaseAIBug: NOTE: This should only occur ONCE!" << nLog::report;
+	fn_00719050();
 }
 
 // HYPOTHESIS: the vector's members: an allocator byte, then first, last and end.

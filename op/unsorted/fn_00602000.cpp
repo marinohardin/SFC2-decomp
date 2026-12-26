@@ -39,3 +39,16 @@ tThreadState *fn_005d4c97();
 // FUNCTION: STARFLEETOP 0x0060239d
 // FUNCTION: STARFLEETOP 0x0060237c
 tOptex g_00c3a138 = DEFAULT_THREAD_USE;
+
+// FUNCTION: STARFLEETOP 0x006023c4
+tMetaClientPlayerListPanel::tMetaClientPlayerListPanel()
+	: field_13c( 0 ),
+	field_140( 0 ),
+	field_144( 0 ),
+	field_148( 0 ),
+	field_14c( 0 ),
+	field_160( new std::vector< void* > ),
+	field_178( new std::vector< void* > ),
+	field_190( new std::vector< void* > )
+{
+}

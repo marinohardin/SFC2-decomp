@@ -5,13 +5,13 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0092deb4.h"
 // The class and gNetControl (0x008f5b98) are declared in tNetControl.h, which other units include.
-// HYPOTHESIS: field_8CC4's 0xc-byte element; 0x0043458a calls its virtual destructor on each.
-struct c_tNetControl_8CC4_entry
-{
-	virtual ~c_tNetControl_8CC4_entry();
-	int m_04;
-	int m_08;
-};
+#include "unsorted/c_tNetControl_8CC4_entry.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00431044
 tNetControl::tNetControl()

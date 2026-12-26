@@ -1,45 +1,21 @@
 #include <list>
 
-// HYPOTHESIS: the symbol table gives std::vector<tObject_0051e3ac_entry>::erase(first, last);
-// that element type is declared only inside tAICaptain.cpp, so a reduced layout stands in here
-// (16-byte elements, first at +4, last at +8) until it has a shared header.
-struct fn_005208d2_Elem {
-    int a;
-    int b;
-    int c;
-    int d;
-};
+#include <vector>
+#include "unsorted/tObject_0051e3ac_entry.h"
 
-struct fn_005208d2_Vec {
-    int field_0;
-    fn_005208d2_Elem* first;
-    fn_005208d2_Elem* last;
-    fn_005208d2_Elem* fn_005208d2(fn_005208d2_Elem* dest, fn_005208d2_Elem* src);
-};
-
-// MATCH-ONLY: stands for the copy and destroy helpers the original inlined; they take the
-// position by reference.
-inline fn_005208d2_Elem* fn_005208d2_Copy(fn_005208d2_Elem* f, fn_005208d2_Elem* l, fn_005208d2_Elem* d)
+// The library vector's range erase for the target entries.
+// MATCH-ONLY: the library's body written as an inline specialization, so that it has source lines.
+// FUNCTION: STARFLEETOP 0x005208d2
+template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _F, iterator _L )
 {
-    for (; f != l; ++f, ++d) {
-        *d = *f;
-    }
-    return d;
+    iterator _S = copy( _L, end(), _F );
+    _Destroy( _S, end() );
+    _Last = _S;
+    return (_F);
 }
 
-inline void fn_005208d2_Destroy(fn_005208d2_Elem*& f, fn_005208d2_Elem* l)
-{
-    f = l;
-}
-
-// Unclaimed: the symbol is std::vector erase of a type declared in tAICaptain.cpp
-fn_005208d2_Elem* fn_005208d2_Vec::fn_005208d2(fn_005208d2_Elem* dest, fn_005208d2_Elem* src)
-{
-    fn_005208d2_Elem* i = fn_005208d2_Copy(src, last, dest);
-    fn_005208d2_Destroy(src, last);
-    last = i;
-    return dest;
-}
+// MATCH-ONLY: never called; it makes VC6 emit the specialization above.
+std::vector<tObject_0051e3ac_entry>::iterator (std::vector<tObject_0051e3ac_entry>::*g_fn_005208d2)( std::vector<tObject_0051e3ac_entry>::iterator, std::vector<tObject_0051e3ac_entry>::iterator ) = &std::vector<tObject_0051e3ac_entry>::erase;
 
 // The library's std::list<int>::_Buynode: a 0xc-byte node, linked to itself where no link is given.
 // MATCH-ONLY: the library's body written as an inline specialization, so that it has source lines.
@@ -62,14 +38,8 @@ void fn_0052090a_use()
 
 // FUNCTION: STARFLEETOP 0x00520966
 tAIData::tAIData(char param_1, int param_2)
+    : field_4(0), field_8(0), field_c(0), m_10(param_1), field_14(param_2), field_18(0), field_1c(0)
 {
-    field_4 = 0;
-    field_8 = 0;
-    field_c = 0;
-    m_10 = param_1;
-    field_14 = param_2;
-    field_18 = 0;
-    field_1c = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x005209db

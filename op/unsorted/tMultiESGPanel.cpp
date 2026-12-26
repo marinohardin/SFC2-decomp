@@ -3,6 +3,7 @@
 
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tMultiplePanel.h"
+#include "unsorted/tBaseWeapon.h"
 #include "unsorted/tESG2.h"
 #include "unsorted/tObject_0040ce21.h"
 
@@ -18,6 +19,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4, 0x00493d19
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7, 0x00493c58
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8, 0x00493ccf
 };
 
 // The mode the weapons share is worked out and then not used, as in the original.
@@ -35,6 +37,22 @@ void tMultiESGPanel::vfunction8()
 		if( mode != other )
 			mode = 0;
 	}
+}
+
+// The next ESG weapon from the index on.
+// FUNCTION: STARFLEETOP 0x00493ccf
+tBaseWeapon *tMultiESGPanel::vfunction9( int n )
+{
+	tBaseWeapon *weapon = 0;
+	while( !weapon )
+	{
+		weapon = tMultiplePanel::vfunction9( n );
+		if( !weapon )
+			return 0;
+		if( weapon->vfunction13() != 0x15 )
+			weapon = 0;
+	}
+	return weapon;
 }
 
 // FUNCTION: STARFLEETOP 0x00493d01

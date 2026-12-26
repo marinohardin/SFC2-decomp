@@ -15,13 +15,70 @@
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tMissionProfile.h"
+#include "unsorted/tNewsStory.h"
+#include "unsorted/tObject_00583828.h"
 #include "unsorted/tServCharacter.h"
 
 // The destructor is specialized in unsorted/fn_00583000.cpp.
 template<> std::vector<fn_0053d60f_arg>::~vector();
 
+// The out-of-line copy is in unsorted/fn_00583000.cpp (0x00583292).
+template<> std::list<tServCharacter>::_Nodeptr std::list<tServCharacter>::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg );
+
 class fn_0053f25c_owner;
 class tMissionMatcherRelayS;
+
+// The destructor is out of line in the original (0x0057a5be, in unsorted/fn_0057A000.cpp).
+template<> std::list<tNewsStory>::~list();
+
+// MATCH-ONLY: the list of tServCharacter at +0x1d0, for 0x00582a19 and 0x00582b09. It is built and
+// destroyed as std::list is: an allocator byte, a head node from 0x00583292 and a size. The
+// destructor the linker kept is named after list<tNewsStory>, so it is called by that name, as
+// fn_0054dc44_list in unsorted/fn_0054dc44_list.h does.
+class fn_00582a19_list
+{
+public:
+    struct tNode
+    {
+        tNode* next;
+        tNode* prev;
+        char value[sizeof( tServCharacter )];
+    };
+
+    fn_00582a19_list( const std::allocator<tServCharacter>& allocator = std::allocator<tServCharacter>() )
+        : field_0( allocator ), head( fn_00583292( 0, 0 ) ), size( 0 ) {}
+    __forceinline ~fn_00582a19_list() { ( (std::list<tNewsStory>*)this )->~list(); }
+
+    tNode* fn_00583292( tNode* next, tNode* prev );
+
+    std::allocator<tServCharacter> field_0;
+    tNode* head;
+    int size;
+};
+
+// MATCH-ONLY: the wrapper of the campaign info (tSingleAccessWrapper<tCampaignInfo>), for
+// 0x00582a19 and 0x00582b09. The exe folds its constructor from a pointer with the one claimed as
+// tObject_00583828's, so the member is built through that name (which builds the optex too) and
+// destroyed as the SDK's is, as fn_005c8efd_wrapper in unsorted/tChatCtlrS.h does.
+class fn_00582a19_wrapper
+{
+public:
+    class tLock
+    {
+    public:
+        tLock( void* pointer ) { ( (tObject_00583828*)( (void**)this - 1 ) )->tObject_00583828::tObject_00583828( pointer ); }
+        __forceinline ~tLock() { ( (tOptex*)this )->~tOptex(); }
+
+        char m_00[sizeof( tOptex )];
+    };
+
+    fn_00582a19_wrapper( tCampaignInfo* pointer ) : m_04( pointer ) {}
+    __forceinline ~fn_00582a19_wrapper() { Delete(); }
+    void Delete() { ( (tSingleAccessWrapper<tCampaignInfo>*)this )->Delete(); }
+
+    void* m_00;
+    tLock m_04;
+};
 
 // The members are placed by the constructor (0x00582a19) and the destructor (0x00582b09).
 class tMissionMatcherCtlrS : public tObject
@@ -57,7 +114,7 @@ public:
     // HYPOTHESIS: a list of tServCharacter: the constructor's _Buynode (0x00583292) allocates
     // 0x168 bytes, which is two links and 0x160 bytes, and the list's erase (0x00583342) calls the
     // value's virtual destructor. Its destructor is 0x0057a5be.
-    std::list<tServCharacter> field_1d0;
+    fn_00582a19_list field_1d0;
     // 0x00582be3 sets it to 0, 1 or 2 from its first argument.
     int field_1dc;
     // 0x00582be3 stores its second argument here.
@@ -66,7 +123,7 @@ public:
     std::vector<fn_0053d60f_arg> field_1e4;
     tCurrentTime field_1f4;
     // The constructor (0x00583828) takes a new tCampaignInfo.
-    tSingleAccessWrapper<tCampaignInfo> field_224;
+    fn_00582a19_wrapper field_224;
 };
 
 // 0x005861a2 allocates 0x23c bytes for it.

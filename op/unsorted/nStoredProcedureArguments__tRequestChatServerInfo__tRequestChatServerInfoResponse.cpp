@@ -11,3 +11,8 @@ tRequestChatServerInfo::tRequestChatServerInfoResponse::tRequestChatServerInfoRe
 	: nSwitch::tResponse( 0 )
 {
 }
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x005c8950 ??1tRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x005c89a2 ??_GtRequestChatServerInfoResponse@tRequestChatServerInfo@nStoredProcedureArguments@@UAEPAXI@Z

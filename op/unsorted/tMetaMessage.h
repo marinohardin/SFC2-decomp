@@ -23,7 +23,7 @@ public:
 	tMetaMessage( const tMetaMessage& other );
 	// HYPOTHESIS: the fourth argument (ret 0x10) is never read; its type is not known.
 	tMetaMessage( const std::string& text, const nDatabase::tID& id, int32 value, int32 unused );
-	virtual ~tMetaMessage();
+	// The destructor (0x0055f61e) is the compiler's own: it stores no vftable.
 	// HYPOTHESIS: the compiler's copy assignment (0x005ce8ca), written out so that it can carry
 	// its address.
 	tMetaMessage& operator=( const tMetaMessage& other );

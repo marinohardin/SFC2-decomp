@@ -3,41 +3,44 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: a vector of 8-byte elements; field_8 is the end pointer, the function removes one element.
-struct fn_0052203a_vector {
-	int field_0;
-	int* field_4;
-	int* field_8;
-	void fn_0052203a(int* pos);
-};
+#include "unsorted/fn_0052203a_vector.h"
 
+
+
+
+// The library's vector::erase( iterator ) for an 8-byte element.
+// HYPOTHESIS: the element type, by its size.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0052203a
-void fn_0052203a_vector::fn_0052203a(int* pos)
+template<> std::vector< fn_00522441_elem >::iterator std::vector< fn_00522441_elem >::erase( iterator _P )
 {
-	struct Elem { int a; int b; };
-	Elem* dest = (Elem*)pos;
-	Elem* last = (Elem*)field_8;
-	for (Elem* first = dest + 1; first != last; ++first, ++dest)
-		*dest = *first;
-	pos = (int*)(last = (Elem*)field_8 - 1);
-	field_8 = (int*)last;
+	copy( _P + 1, end(), _P );
+	_Destroy( _Last - 1, _Last );
+	--_Last;
+	return (_P);
 }
 
-// HYPOTHESIS: a doubly linked list container whose insert allocates a node, links it before pos and copies the value.
-struct fn_00522077_node {
-	fn_00522077_node* field_0;
-	fn_00522077_node* field_4;
-	int field_8;
-};
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_0052203a_user( std::vector< fn_00522441_elem > *v )
+{
+	v->erase( v->begin() );
+}
 
-struct fn_00522077_list {
-	int field_0;
-	int field_4;
-	int field_8;
-	fn_00522077_node* fn_005220b1(fn_00522077_node* next, fn_00522077_node* prev);
-	static void fn_005223af(int* dest, int value);
-	void fn_00522077(fn_00522077_node** result, fn_00522077_node* pos, int value);
-};
+// The list is in unsorted/fn_00522077_list.h; empty lines keep the line numbers.
+#include "unsorted/fn_00522077_list.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00522077
 void fn_00522077_list::fn_00522077(fn_00522077_node** result, fn_00522077_node* pos, int value)
@@ -59,7 +62,31 @@ fn_00522077_node* fn_00522077_list::fn_005220b1(fn_00522077_node* next, fn_00522
 	return node;
 }
 
-#include <vector>
+#include <list>
+#include "unsorted/fn_005218c3_owner.h"
+
+template<> std::list< fn_005218c3_owner >::iterator std::list< fn_005218c3_owner >::erase( iterator _P );
+
+// The library's list::erase( iterator ) for the value whose destructor is 0x005218c3.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005220d5
+template<> std::list< fn_005218c3_owner >::iterator std::list< fn_005218c3_owner >::erase( iterator _P )
+{
+	_Nodeptr _S = (_P++)._Mynode();
+	_Acc::_Next(_Acc::_Prev(_S)) = _Acc::_Next(_S);
+	_Acc::_Prev(_Acc::_Next(_S)) = _Acc::_Prev(_S);
+	allocator.destroy(&_Acc::_Value(_S));
+	_Freenode(_S);
+	--_Size;
+	return (_P);
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_005220d5_user( std::list< fn_005218c3_owner > *l )
+{
+	l->erase( l->begin() );
+}
+
 #include "unsorted/fn_0051cb7d_element.h"
 
 // The library's vector::insert( iterator, size_type, const T& ), which the push_back at 0x00521e11 calls.
@@ -117,4 +144,24 @@ fn_005223dc_value::fn_005223dc_value(int arg)
 	  field_24(((fn_005223dc_value*)arg)->field_24),
 	  field_28(((fn_005223dc_value*)arg)->field_28)
 {
+}
+
+#include "unsorted/tAIManager.h"
+#include "unsorted/fn_0090bed4_Object.h"
+
+// FUNCTION: STARFLEETOP 0x005224f3
+tAIManager::tAIManager()
+	: field_8( 0.0 ),
+	  field_1688( 0 ),
+	  field_16b4( 0 ),
+	  field_16b5( 0 ),
+	  field_16b6( -1 ),
+	  field_16cc( 0.0f ),
+	  field_16d0( 0.0f ),
+	  field_16d4( 0 ),
+	  field_16d5( 1 ),
+	  field_16d8( 0 ),
+	  field_1b8c( 1.0f )
+{
+	( (fn_0090bed4_Object*)this )->fn_00523222();
 }

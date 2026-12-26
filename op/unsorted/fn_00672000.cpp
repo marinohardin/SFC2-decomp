@@ -84,6 +84,7 @@ void fn_00672130_set::fn_00672130()
 
 #include "unsorted/fn_004253c2_iterator.h"
 #include "unsorted/fn_004cb90a_tree.h"
+#include "unsorted/fn_00425066_tree.h"
 
 // HYPOTHESIS: the value the call at 0x00672850 destroys; its class is not known.
 struct fn_00672850_type
@@ -186,22 +187,22 @@ char **fn_00672510(char **node)
 	return node;
 }
 
-// HYPOTHESIS: a tree's lower bound by an unsigned long key; the class is not known.
-struct fn_00672780_node
-{
-	fn_00672780_node* m00;
-	fn_00672780_node* m04;
-	fn_00672780_node* m08;
-	unsigned long m0c;
-};
+// The tree is in unsorted/fn_00672780_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_00672780_tree.h"
 
-struct fn_00672780_tree
-{
-	char m00[4];
-	fn_00672780_node* m04;
-	fn_00672780_node* m08;
-	fn_00672780_node* fn_00672780(const unsigned long& key);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00672780
 fn_00672780_node* fn_00672780_tree::fn_00672780(const unsigned long& key)
@@ -219,6 +220,17 @@ fn_00672780_node* fn_00672780_tree::fn_00672780(const unsigned long& key)
 		}
 	}
 	return y;
+}
+
+// HYPOTHESIS: the scalar deleting destructor of the value in the tree of fn_006721f0_tree, a
+// tString first (its implicit destructor is 0x004bd853); written as a member, as its caller uses it.
+// FUNCTION: STARFLEETOP 0x00672850
+void* fn_00672850_type::fn_00672850( unsigned int flags )
+{
+	( (fn_00425066_value*)this )->~fn_00425066_value();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // HYPOTHESIS: notes the time and the value given; the type of the value is not known.

@@ -10,18 +10,18 @@
 #include "unsorted/nAsyncCharacterProcedures__tKillCharacters.h"
 #include "unsorted/nAsyncCharacterProcedures__tUpdateCharacters.h"
 
-// Name from the exe's RTTI. HYPOTHESIS: the constructor's parameters, as in tConnectPlayer.
-namespace nAsyncCharacterProcedures { class tCreateCharacter : public nSwitch::tAsyncProcedure
-	{
-	public:
-		tCreateCharacter( void* relay, void* ctlr );	// 0x00593477
-		virtual ~tCreateCharacter();	// 0x005936c9
+#include "unsorted/nAsyncCharacterProcedures__tCreateCharacter.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	protected:
-		// HYPOTHESIS: the rest of the 0x3e0 bytes 0x0059ab26 allocates.
-		int8u field_44[0x3e0 - 0x44];
-	};
-}
+
+
+
+
+
+
+
+
+
 
 // Name from the exe's RTTI. HYPOTHESIS: the constructor's parameters, as in tConnectPlayer.
 namespace nAsyncCharacterProcedures { class tCreateAICharacter : public nSwitch::tAsyncProcedure

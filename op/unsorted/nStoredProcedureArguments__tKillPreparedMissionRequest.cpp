@@ -12,6 +12,8 @@ nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionRequ
 	fObjectVersion = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00550e2a ??1tKillPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00550e5f
 void nStoredProcedureArguments::tKillPreparedMissionRequest::StreamOut( nDataStore::tOutput& output ) const
 {

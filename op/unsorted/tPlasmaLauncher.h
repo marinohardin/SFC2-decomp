@@ -33,7 +33,7 @@ public:
     virtual int vfunction136(char param_1);
     virtual float vfunction142(char param_1, unsigned char param_2);
     virtual float vfunction143(char param_1, unsigned char param_2);
-    virtual void vfunction137();
+    virtual int vfunction137();
     // 0x004e83f3 (slot 147, declared by tBaseWeapon) resets the part at 0x148 and fills it with
     // a table of one entry (300.0f); 0x004e88c6, the one slot past the end of tBaseWeapon's
     // vftable, takes a flag byte and a value and returns an int, a count or 0x20, 4 or 8.
@@ -51,6 +51,8 @@ public:
     void fn_004e8e88(float param_1);
     // HYPOTHESIS: takes the number of torpedoes; 0x004e8e88 calls it before it reads field_474.
     void fn_004e8fe4(int param_1);
+    // HYPOTHESIS: launches the torpedo; 0x004e8423 passes it the float fn_004d786e returns.
+    void fn_004e917f(float param_1);
 
     // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     // HYPOTHESIS: a flag, cleared by the constructor.

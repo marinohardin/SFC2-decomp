@@ -6,6 +6,45 @@
 #include <vector>
 #include "unsorted/tFighterSpecEntry.h"
 #include "unsorted/tSpecEntry.h"
+#include "unsorted/fn_0058b434_owner.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/c_0054628e.h"
+#include "unsorted/fn_0053434b_object.h"
+
+long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
+
+class fn_0058cb98_elem;
+template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X );
+
+// Collects the fighters of the ship's race whose year has come: first the ship entries of type 1,
+// turned into fighter entries, then the fighter entries.
+// HYPOTHESIS: the owner (its two lists and its clock) and what the byte at +0x17a of the stores means.
+// MATCH-ONLY: the casts name the folded getters and the vector's push_back as they are claimed.
+// FUNCTION: STARFLEETOP 0x0058c202
+void fn_0058b434_owner::fn_0058c202( const tShip& param_1, std::vector< tFighterSpecEntry >& param_2 )
+{
+	if( ( (c_00546027*)&param_1 )->fn_005462e5().field_17a[0] )
+	{
+		for( std::vector< tSpecEntry >::iterator ship = field_00.begin(); ship != field_00.end(); ++ship )
+		{
+			if( reinterpret_cast<tCurrentTime*>( ship )->fn_0055f269() == ( (c_0054628e*)&param_1 )->fn_0054628e()
+				&& ship->fn_00559cb4() == 1
+				&& reinterpret_cast<fn_0053434b_object*>( ship )->fn_0053434b() <= fn_005c7f5d( &field_20 ) )
+			{
+				( (std::vector< fn_0058cb98_elem * >&)param_2 ).push_back( (fn_0058cb98_elem * const&)tFighterSpecEntry( ship ) );
+			}
+		}
+
+		for( std::vector< tFighterSpecEntry >::iterator fighter = field_10.begin(); fighter != field_10.end(); ++fighter )
+		{
+			if( fighter->field_0c == ( (c_0054628e*)&param_1 )->fn_0054628e()
+				&& fighter->field_40 <= fn_005c7f5d( &field_20 ) )
+			{
+				( (std::vector< fn_0058cb98_elem * >&)param_2 ).push_back( (fn_0058cb98_elem * const&)*fighter );
+			}
+		}
+	}
+}
 
 // HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy
 // constructor (under the _Construct at 0x0058d097); its class and its owner are not recovered.

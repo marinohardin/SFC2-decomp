@@ -12,6 +12,11 @@
 #include "unsorted/fn_00598e8d_owner.h"
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tServCharacter.h"
+#include "unsorted/fn_0058b243_owner.h"
+#include "Common/Log/LogStream.h"
+#include "Switch/AsyncProcedure.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // FUNCTION: STARFLEETOP 0x0057ea5b
 void tTaskAssignTeams::fn_0057ea5b()
@@ -20,6 +25,32 @@ void tTaskAssignTeams::fn_0057ea5b()
 	fn_0057eab3();
 	fn_0057eb36( ids );
 	fn_0057ecda( ids );
+}
+
+// Gives the mission's primary team (the first whose slot is of kind 2) to the character the
+// mission is chosen for, and counts it.
+// HYPOTHESIS: the object at +0x0c is the tChooseMission procedure (its members' offsets agree); the
+// casts name the classes the members' functions are claimed on.
+// FUNCTION: STARFLEETOP 0x0057eab3
+void tTaskAssignTeams::fn_0057eab3()
+{
+	tMissionProfile* profile = (tMissionProfile*)( (fn_0057a481_object*)field_0c )->fn_0057a481();
+	std::vector< tTeamInfo >::iterator team = profile->field_0c.field_10.begin();
+	for( ; team != profile->field_0c.field_10.end(); ++team )
+	{
+		if( team->field_60.field_0x10 == 2 )
+			break;
+	}
+
+	if( team == profile->field_0c.field_10.end() )
+	{
+		fn_00404e8a( nLog::error, *(const std::string*)( (fn_0057a481_object*)field_0c )->fn_0057a4a4() ) << "AssignPrimaryTeamToSlot() has a potential mission with no PrimaryTeam" << nLog::report;
+		( (nSwitch::tAsyncProcedure*)field_0c )->vfunction3();
+		return;
+	}
+
+	fn_0057eec5( (tServCharacter*)( (fn_0058b243_owner*)field_0c )->fn_0058b243(), team, profile->field_0c.field_10 );
+	( (fn_0053f25c_owner*)field_04 )->fn_0053f2d6( ( (fn_0053f25c_owner*)field_04 )->fn_0053f26c() + 1 );
 }
 
 // HYPOTHESIS: gives the first team whose slot is of kind 3 to the character with the best score,
@@ -75,4 +106,15 @@ void tTaskAssignTeams::fn_0057eb36( std::vector< nDatabase::tID >& ids )
 		}
 		return;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0057eca4
+bool tTaskAssignTeams::fn_0057eca4( const tCharacterScore& score, const std::vector< nDatabase::tID >& ids )
+{
+	for( std::vector< nDatabase::tID >::const_iterator id = ids.begin(); id != ids.end(); ++id )
+	{
+		if( *id == score.m_10 )
+			return true;
+	}
+	return false;
 }

@@ -159,29 +159,28 @@ std::vector<tString>::~vector()
 	_First = 0, _Last = 0, _End = 0;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// The tree of unsorted/fn_00425000.cpp, for its fn_004250ee; empty lines keep the line numbers.
+// The trees of unsorted/fn_00425000.cpp and unsorted/fn_004CB000.cpp.
 #include "unsorted/fn_00425066_tree.h"
+#include "unsorted/fn_004cb90a_tree.h"
 
-
-
+// HYPOTHESIS: the range erase of the tree in fn_00424e71_map, as 0x00424f9b below; its _Erase is
+// 0x00425066 and its single-element erase 0x004cb68b.
+// FUNCTION: STARFLEETOP 0x00424f27
+fn_00424e71_map::iterator fn_00424e71_map::fn_00424f27(iterator first, iterator last)
+{
+	if (fSize != 0 && first.fNode == fHead->left && last.fNode == fHead) {
+		((fn_00425066_tree*)this)->fn_00425066((fn_00425066_tree::node*)fHead->parent);
+		fHead->parent = fNil;
+		fSize = 0;
+		fHead->left = fHead;
+		fHead->right = fHead;
+		return iterator(fHead->left);
+	} else {
+		while (first != last)
+			((fn_004cb90a_tree*)this)->fn_004cb68b(*(fn_004cb90a_tree::iterator*)&(first++));
+		return first;
+	}
+}
 
 
 // HYPOTHESIS: the range erase of the tree in fn_00424ea9_map; erasing everything empties the tree at

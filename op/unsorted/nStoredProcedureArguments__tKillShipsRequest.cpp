@@ -15,6 +15,9 @@
 // Defined in unsorted/fn_0053E000.cpp (0x0053e07f).
 template<> std::vector< nDatabase::tID >::vector( const std::vector< nDatabase::tID >& x );
 
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector< nDatabase::tID >::~vector();
+
 namespace nStoredProcedureArguments
 {
 
@@ -33,6 +36,8 @@ tKillShipsRequest* tKillShipsRequest::scalar_deleting_destructor( unsigned char 
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x005592be ??1tKillShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00559302
 tKillShipsRequest::tKillShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, nDatabase::tID param_3, const std::vector<nDatabase::tID>& param_4 )

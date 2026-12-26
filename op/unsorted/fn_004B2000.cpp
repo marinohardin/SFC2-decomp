@@ -43,6 +43,33 @@ void fn_004b2cd3_View::fn_004b2cd3(float fov, float distance, float width, float
 	m08 = 0;
 }
 
+// Takes the view's origin and builds the three planes a screen point is tested against, from
+// the origin and its neighbours one unit along x and y, transformed and scaled.
+// FUNCTION: STARFLEETOP 0x004b2d5c
+void fn_004b2cd3_View::fn_004b2d5c(tPoint3 *point, tMatrix *matrix)
+{
+	m00 = point->x;
+	m04 = point->y;
+	m08 = point->z;
+	tPoint3 origin = *point;
+	tPoint3 right(origin.x + 1.0f, origin.y, origin.z);
+	tPoint3 up(origin.x, origin.y + 1.0f, origin.z);
+	matrix->mTransform(origin);
+	matrix->mTransform(right);
+	matrix->mTransform(up);
+	right = right - origin;
+	up = up - origin;
+	origin.x *= m30;
+	right.x *= m30;
+	up.x *= m30;
+	origin.y *= m34;
+	right.y *= m34;
+	up.y *= m34;
+	m0c = origin % up;
+	m18 = right % origin;
+	m24 = up % right;
+}
+
 // FUNCTION: STARFLEETOP 0x004b2eb9
 bool fn_004b2cd3_View::fn_004b2eb9(int sx, int sy, tPoint2 *out)
 {
@@ -91,18 +118,18 @@ struct fn_004b2fe6_Binding
 extern fn_004b2fe6_Binding g_008524d8[];
 
 
-// HYPOTHESIS: the current sub-state of the tactical state; only its sixth slot, which says whether
-// it took the message, is used here. The name is this project's own.
-class fn_004b2f8b_SubState
-{
-public:
-	virtual void vfunction1() = 0;
-	virtual void vfunction2() = 0;
-	virtual void vfunction3() = 0;
-	virtual void vfunction4() = 0;
-	virtual void vfunction5() = 0;
-	virtual bool vfunction6( c_0046aa10_message *msg ) = 0;
-};
+#include "unsorted/fn_004b2f8b_SubState.h"
+
+
+
+
+
+
+
+
+
+
+
 
 namespace tState_Namespace_Tactical
 {

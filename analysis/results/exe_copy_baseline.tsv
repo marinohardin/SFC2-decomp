@@ -203,3 +203,126 @@ unsorted/nSwitch__tPublishUniqueName.cpp	?_Iput@?$num_put@DV?$ostreambuf_iterato
 unsorted/nSwitch__tPublishUniqueName.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
 unsorted/nSwitch__tPublishUniqueName.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 unsorted/nSwitch__tPublishUniqueName.cpp	?opfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE_NXZ
+# Accepted 2026-12-25: built for speed in some units and for size in others. The speed-built copies equal
+# the SDK's static libraries', except tActionUser's two, which no library holds.
+Common/DataStore/DataStoreBuffer.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Database/DatabaseObject.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Database/FileDatabaseMgr.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Exceptions/OutOfBounds.cpp	??1tOutOfBounds@nException@@UAE@XZ
+unsorted/fn_0071D6B0.cpp	??1tOutOfBounds@nException@@UAE@XZ
+Common/Exceptions/OutOfBounds.cpp	??_GtOutOfBounds@nException@@UAEPAXI@Z
+Common/Database/FileDatabaseMgr.cpp	??_GtDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEPAXI@Z
+Common/DataStore/Streamable.cpp	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z
+unsorted/fn_00687000.cpp	??1tActionUser@@UAE@XZ
+unsorted/fn_00687000.cpp	??_GtActionUser@@UAEPAXI@Z
+# Accepted 2026-12-25: these units need the string _Tidy declared throw(), as the original code of other
+# exact functions in them shows, and that changes how the copies of these destructors unwind.
+unsorted/fn_00427382.cpp	??1tPlayingTeamInfo@@UAE@XZ
+unsorted/fn_0045275F.cpp	??1tFighterInfo@tStoresState@@UAE@XZ
+unsorted/fn_00550000.cpp	??1tMissionSelection@tChooseMissionRequest@nStoredProcedureArguments@@UAE@XZ
+# Accepted 2026-12-25: built for speed; each equals the copies already listed for its symbol.
+unsorted/fn_00636000.cpp	??0tCookie@@QAE@ABV0@@Z
+unsorted/fn_00636000.cpp	??1tPath@@UAE@XZ
+unsorted/tReconnector.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+unsorted/tReconnector.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
+unsorted/tReconnector.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+# Accepted 2026-12-25: see the same symbol in object_baseline.tsv.
+Tiger/tgfsys.cpp	??1twPath@@QAE@XZ
+# Accepted 2026-12-25: built for speed; see the same symbols in object_baseline.tsv.
+unsorted/fn_00672000.cpp	?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z
+unsorted/fn_00687000.cpp	??_GtNotifiee@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00687690.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_006877D0.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tFader.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tObjBase.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tReconnector.cpp	?_Erase@?$_Tree@Vfn_004832b3_elem@@V1@U_Kfn@?$set@Vfn_004832b3_elem@@U?$less@Vfn_004832b3_elem@@@std@@V?$allocator@Vfn_004832b3_elem@@@3@@std@@U?$less@Vfn_004832b3_elem@@@4@V?$allocator@Vfn_004832b3_elem@@@4@@std@@IAEXPAU_Node@12@@Z
+unsorted/tStageBase.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tSurface.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tVisGroup.cpp	??_GtObjBase@@UAEPAXI@Z
+# Accepted 2026-12-25 (Wave 24, lanes G1 and E2):
+# Control family: built for size (game-release) in the units that claim them and for speed
+# (sdk-release) in the others, whose exact functions expand or reference them.
+unsorted/fn_00684000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00684000.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_00684000.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_00684000.cpp	??_GtNotifiee@@UAEPAXI@Z
+unsorted/fn_00684000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00684000.cpp	??_GtSpriteCntl@@UAEPAXI@Z
+unsorted/fn_00684000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_00684000.cpp	??_GtVisStateObject@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??1tButton@@UAE@XZ
+unsorted/fn_00687000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_00687000.cpp	??1tPushBtnBase@@UAE@XZ
+unsorted/fn_00687000.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_00687000.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_00687000.cpp	??_GtPushBtnBase@@UAEPAXI@Z
+unsorted/fn_006873C0.cpp	??1tControl@@UAE@XZ
+unsorted/fn_006873C0.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_006873C0.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_006873C0.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_006873C0.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_006873C0.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tNavigatorBox.cpp	??1tControl@@UAE@XZ
+unsorted/tNavigatorBox.cpp	??1tVisObject@@UAE@XZ
+unsorted/tNavigatorBox.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/tNavigatorBox.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/tNavigatorBox.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tNavigatorBox.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tPushBtnAsset.cpp	??1tSpriteCntl@@UAE@XZ
+unsorted/tPushBtnAsset.cpp	??_GtSpriteCntl@@UAEPAXI@Z
+unsorted/tSlider.cpp	??_GtNotifiee@@UAEPAXI@Z
+unsorted/tValueBtnAsset.cpp	??1tSpriteCntl@@UAE@XZ
+unsorted/tValueBtnAsset.cpp	??_GtSpriteCntl@@UAEPAXI@Z
+# Library stream members: built for size in the game's units and for speed in sdk-release ones, as
+# the accepted _Iput and operator<<(long).
+Common/Exceptions/BaseException.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+Common/Exceptions/BaseException.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+Common/Exceptions/Validate.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+Common/Exceptions/Validate.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+unsorted/fn_0071D1F0.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+unsorted/fn_0071D1F0.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+unsorted/fn_00724000.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+unsorted/fn_00724000.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+unsorted/fn_00725000.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+unsorted/fn_00725000.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+unsorted/nSwitch__tDataHandler.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+unsorted/nSwitch__tDataHandler.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+unsorted/nSwitch__tPublishUniqueName.cpp	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z
+unsorted/nSwitch__tPublishUniqueName.cpp	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z
+# The queue's destructors: built for size in the game's units and for speed in twfsys.cpp.
+Tiger/twfsys.cpp	??1?$tQueue@VtwQueueName@@@@UAE@XZ
+Tiger/twfsys.cpp	??_G?$tQueue@VtwQueueName@@@@UAEPAXI@Z
+# The notifiee set's _Init: built for size in the game's units and for speed in tScrollNotifier.cpp.
+unsorted/tScrollNotifier.cpp	?_Init@?$_Tree@PAVtNotifiee@@PAV1@U_Kfn@?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@U?$less@PAVtNotifiee@@@4@V?$allocator@PAVtNotifiee@@@4@@std@@IAEXXZ
+# Accepted 2026-12-25 (Wave 24, lane E3): speed copies of size-built destructors and tPath's copy
+# constructor, which the exact functions of these units expand or whose class makes the unit emit.
+unsorted/fn_0068B000.cpp	??0tPath@@QAE@ABV0@@Z
+unsorted/fn_0068B000.cpp	??1tPath@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_00698000.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_00698000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00698000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tBrowser.cpp	??1tVisObject@@UAE@XZ
+unsorted/tBrowser.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tBrowser.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??1tVisObject@@UAE@XZ
+unsorted/tStaticText.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/tStaticText.cpp	??_GtNotifiee@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/tStaticText.cpp	??_GtVisStateObject@@UAEPAXI@Z
+unsorted/tTextEdit.cpp	??_GtNotifiee@@UAEPAXI@Z
+# Accepted 2026-12-25 (Wave 24): built for speed; see ??_GtBasicFile in object_baseline.tsv.
+Tiger/tsound_fileio.cpp	??_GtBasicFile@@UAEPAXI@Z
+unsorted/fn_0066D000.cpp	??_GtBasicFile@@UAEPAXI@Z
+unsorted/tBasicSoundFileZip.cpp	??_GtBasicFile@@UAEPAXI@Z
+# Accepted 2026-12-25 (Wave 24): built for speed; see ??_GtTexBmp in object_baseline.tsv.
+unsorted/fn_006A0000.cpp	??_GtTexBmp@@UAEPAXI@Z
+# Accepted 2026-12-26 (Wave 24): built for speed; both symbols have their row in object_baseline.tsv.
+# fn_0072DB80.cpp: declared only, 0x0072db80 falls from exact to 25%.
+unsorted/fn_0072DB80.cpp	??1tBuffer@nDataStore@@UAE@XZ
+# nSwitch__tObjectDirectory.cpp: comes with the vftable; no declared form of the destructor removes it.
+unsorted/nSwitch__tObjectDirectory.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z

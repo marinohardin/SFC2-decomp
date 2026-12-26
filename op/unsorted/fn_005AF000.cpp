@@ -6,22 +6,22 @@
 #include "unsorted/nAsyncMapProcedures__tMoveAIs.h"
 #include "unsorted/tHexPoint.h"
 
-// HYPOTHESIS: a member of unidentified type, assigned through 0x0053e0e7.
-class fn_0053e0e7_object
-{
-public:
-	void fn_0053e0e7( const fn_0053e0e7_object &other );
-};
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005af139_object.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 
-// HYPOTHESIS: two nested pairs ending in a vector of database IDs (~vector<tID> is 0x0053d691);
-// the implicit pair assignment and copy give the original's code. The owning class is not identified.
-class fn_005af139_object
+// The order of the characters' sort (0x005afb95): by the hex's first coordinate, then its second.
+// FUNCTION: STARFLEETOP 0x005af00b
+bool fn_005af00b( const tServCharacter& a, const tServCharacter& b )
 {
-public:
-	~fn_005af139_object();
-
-	std::pair< int, std::pair< int, std::vector< nDatabase::tID > > > field_00;
-};
+	if( ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_0055f269() < ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_0055f269() )
+		return true;
+	if( ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_0055f269() == ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_0055f269()
+		&& ( (const fn_005430ad_owner&)a ).fn_005434b1().fn_005e8f21() < ( (const fn_005430ad_owner&)b ).fn_005434b1().fn_005e8f21() )
+		return true;
+	else
+		return false;
+}
 
 // FUNCTION: STARFLEETOP 0x005af139
 fn_005af139_object::~fn_005af139_object()
@@ -36,15 +36,7 @@ fn_005af139_object::~fn_005af139_object()
 
 
 
-// HYPOTHESIS: the owner of a vector of those at +0x84; the class is not identified.
-class fn_005af141_object
-{
-public:
-	bool fn_005af141( int value );
-
-	int field_00[0x21];
-	std::vector< fn_005b69e9_element > field_84;
-};
+#include "unsorted/fn_005af141_object.h"
 
 // MATCH-ONLY: the search as an inlined helper, so that the end is read before the start.
 inline fn_005b69e9_element* fn_005af141_find(fn_005b69e9_element* first, fn_005b69e9_element* last, int value )
@@ -151,6 +143,8 @@ void fn_005af266_use( std::vector<fn_005af139_object> * objects )
 
 // The range erase of the same class, defined at its address below; the resize calls it.
 template<> fn_005af139_object* std::vector<fn_005af139_object>::erase( fn_005af139_object* _F, fn_005af139_object* _L );
+// The insert (0x005af317), which the resize calls too, is in this header.
+#include "unsorted/fn_005af317_insert.h"
 
 // The library's vector::resize for the same class.
 // MATCH-ONLY: written as a specialization so the body sits in this unit.
@@ -173,12 +167,6 @@ void fn_005af299_use( std::vector<fn_005af139_object> * objects, const fn_005af1
 void fn_005af306_vector::push_back( const fn_005af306_element& _X )
 {
 	insert( end(), 1, _X );
-}
-
-// The library's copy for the same class, defined at its address below; the erase calls it.
-namespace std
-{
-template<> fn_005af139_object* copy( fn_005af139_object* _F, fn_005af139_object* _L, fn_005af139_object* _X );
 }
 
 // The library's vector::erase( iterator, iterator ) for the class of 0x005af139.
@@ -366,16 +354,6 @@ fn_005bb6fc_element &fn_005bb6fc_element::operator=( const fn_005bb6fc_element &
 	field_18[1] = other.field_18[1];
 	return *this;
 }
-
-// HYPOTHESIS: a word and the member assigned through 0x0053e0e7; the class is not identified.
-class fn_005afaa6_object
-{
-public:
-	fn_005afaa6_object &operator=( const fn_005afaa6_object &other );
-
-	int field_00;
-	fn_0053e0e7_object field_04;
-};
 
 // FUNCTION: STARFLEETOP 0x005afaa6
 fn_005afaa6_object &fn_005afaa6_object::operator=( const fn_005afaa6_object &other )

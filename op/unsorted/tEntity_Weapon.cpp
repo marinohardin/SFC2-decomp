@@ -1,3 +1,4 @@
+#define TPOINT3_OUT_OF_CLASS_CONSTRUCTOR	// MATCH-ONLY: this unit holds the constructor's claim
 #include "unsorted/tEntity_Weapon.h"
 
 // FUNCTION: STARFLEETOP 0x0041c1ef
@@ -43,21 +44,21 @@ void* tEntity_Weapon::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
-// HYPOTHESIS: a three-float setter; the class is unknown (likely tPoint3::mSet's out-of-line copy).
-struct fn_0041c983_Triple
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit tPoint3's inline constructor, which
+// 0x0042f230, 0x004ec2a9 and 0x004fe1f1 call to build the point they pass by value.
+#pragma inline_depth( 0 )
+void fn_0041c983_use( tPoint3 *aPoint )
 {
-	float	a, b, c;
-	fn_0041c983_Triple *fn_0041c983(float aA, float aB, float aC);
-};
-
-// FUNCTION: STARFLEETOP 0x0041c983
-fn_0041c983_Triple *fn_0041c983_Triple::fn_0041c983(float aA, float aB, float aC)
-{
-	a = aA;
-	b = aB;
-	c = aC;
-	return this;
+	*aPoint = tPoint3( 0.0f, 0.0f, 0.0f );
 }
+#pragma inline_depth()
+
+// The constructor (0x0041c983) is claimed in Tiger/tvectormath.h.
+
+
+
+
+
 
 // HYPOTHESIS: the stream archive helpers; see Source/entity/entity_physical.cpp.
 void fn_0040ed22(tSFCStream &s, unsigned char mode);

@@ -253,7 +253,8 @@ fn_0055fe12_value fn_005f745f_object::FUN_005f75a3()
 
 // HYPOTHESIS: the destructor the compiler would generate; the original has an out-of-line copy
 // for the unwind of 0x005f75a3.
-// Unclaimed: 0x005f762d is called from 0x005f7897 under another declaration; claimed again once the two are one.
+// MATCH-ONLY: the entries' destructor is the string's body (0x005f762d); 0x005f7897, 0x005f7902 and 0x005f7c4b call it by that name.
+typedef std::string fn_005f762d_string;
 inline fn_0055fe12_value::~fn_0055fe12_value()
 {
 }
@@ -384,7 +385,7 @@ void fn_005f77c6_object::FUN_005f7897()
 			block -= field_08;
 		}
 		fn_005f74a6_entry* p = field_04[block] + off % 170;
-		p->~fn_005f74a6_entry();
+		( (fn_005f762d_string*) p )->~fn_005f762d_string();
 		if ( --field_10 == 0 ) {
 			field_0c = 0;
 		}
@@ -405,7 +406,7 @@ void fn_005f7961_object::FUN_005f7902()
 {
 	if ( field_10 != 0 ) {
 		fn_0055fe12_value* p = field_04[field_0c / 204] + field_0c % 204;
-		p->~fn_0055fe12_value();
+		( (fn_005f762d_string*) p )->~fn_005f762d_string();
 		if ( field_08 * 204 <= ++field_0c ) {
 			field_0c = 0;
 		}
@@ -558,7 +559,7 @@ void fn_005f7961_object::FUN_005f7c4b()
 			block -= field_08;
 		}
 		fn_0055fe12_value* p = field_04[block] + off % 204;
-		p->~fn_0055fe12_value();
+		( (fn_005f762d_string*) p )->~fn_005f762d_string();
 		if ( --field_10 == 0 ) {
 			field_0c = 0;
 		}

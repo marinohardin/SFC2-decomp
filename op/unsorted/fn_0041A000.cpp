@@ -7,6 +7,7 @@
 #include "unsorted/tEntityShip.h"
 #include <limits.h>
 #include <locale>
+#include <locale.h>
 #include <string.h>
 #include "unsorted/fn_00402b73_Src.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
@@ -29,8 +30,14 @@ typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter
 // The library's use_facet for numpunct<char>, by the name it is claimed under in fn_00406000.cpp.
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
 
+// Defined below (0x0041a8b2), after the operators whose num_put holds it in its vftable.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const;
+
 // Defined below (0x0041af9d), after the operator whose num_put reaches it.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, char* _S, size_t _N);
+
+// Defined below (0x0041ac90), after the operators whose num_put reaches it.
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Fput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const char* _S, size_t _Bz, size_t _N);
 
 // MATCH-ONLY: the library's basic_ios<char>::widen, on a class named by its address: other units
 // carry their own copies under the library's name, and those name their callees differently.
@@ -110,8 +117,34 @@ void tEntityShip::fn_0041a164()
 	}
 }
 
+// HYPOTHESIS: the library's operator<<(int). Not exact: the analysis splits off the tail after
+// the catch block (0x0041a2a9), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization; getloc is called by the name 0x00402b73 is claimed under.
+// FUNCTION: STARFLEETOP 0x0041a1c9
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( int _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( ((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
+		fmtflags _Bfl = flags() & basefield;
+		long _Y = ( _Bfl == oct || _Bfl == hex ) ? (long)(unsigned int)_X : (long)_X;
+		_TRY_IO_BEGIN
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _Y ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a1c9_use( std::ostream &stream, int value ) { stream << value; }
+#pragma inline_depth()
+
 // HYPOTHESIS: the library's operator<<(long). Not exact: the analysis splits off the tail after
-// the catch block. MATCH-ONLY: written as a specialization.
+// the catch block (0x0041a3bc), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization; getloc is called by the name 0x00402b73 is claimed under.
 // FUNCTION: STARFLEETOP 0x0041a2f0
 template<>
 inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( long _X )
@@ -119,7 +152,7 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 	iostate _St = goodbit;
 	const sentry _Ok( *this );
 	if ( _Ok )
-		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		{const _Nput &_Fac = std::use_facet( ((const fn_00402b73_Src *)((const char *)this + (*(const int **)this)[1]))->fn_00402b73(), (_Nput *)0, true );
 		_TRY_IO_BEGIN
 		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
 			_St |= badbit;
@@ -175,6 +208,103 @@ template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx()
 #pragma inline_depth( 0 )
 void fn_0041a652_use( std::ostream &stream ) { stream.opfx(); }
 #pragma inline_depth()
+
+namespace std
+{
+// HYPOTHESIS: the library's operator<<(ostream&, char). Not exact: the analysis splits off the tail
+// after the catch block (0x0041a786), so the rebuilt tail scores as extra. MATCH-ONLY: written as a
+// specialization.
+// FUNCTION: STARFLEETOP 0x0041a682
+template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( basic_ostream<char, char_traits<char> >& _O, char _C )
+{
+	std::ios_base::iostate _St = std::ios_base::goodbit;
+	const std::basic_ostream<char, std::char_traits<char> >::sentry _Ok( _O );
+	if ( _Ok )
+		{size_t _M = _O.width() <= 1 ? 0 : _O.width() - 1;
+		_TRY_IO_BEGIN
+		if ( ( _O.flags() & std::ios_base::adjustfield ) != std::ios_base::left )
+			for ( ; _St == std::ios_base::goodbit && 0 < _M; --_M )
+				if ( _O.rdbuf()->sputc( _O.fill() ) == EOF )
+					_St |= std::ios_base::badbit;
+		if ( _St == std::ios_base::goodbit && _O.rdbuf()->sputc( _C ) == EOF )
+			_St |= std::ios_base::badbit;
+		for ( ; _St == std::ios_base::goodbit && 0 < _M; --_M )
+			if ( _O.rdbuf()->sputc( _O.fill() ) == EOF )
+				_St |= std::ios_base::badbit;
+		_CATCH_IO_( _O )}
+	_O.width( 0 );
+	_O.setstate( _St );
+	return _O;
+}
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0041a682_use( std::ostream &stream, char value ) { stream << value; }
+#pragma inline_depth()
+
+// std::num_put<char>::do_put(bool), as the library header writes it. MATCH-ONLY: written as a
+// specialization; getloc and use_facet are called by the names they are claimed under.
+// FUNCTION: STARFLEETOP 0x0041a8b2
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const
+{
+	const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+	std::string _Str;
+	if (!(_X.flags() & std::ios_base::boolalpha))
+		_Str.append(1, (char)(_V ? '1' : '0'));
+	else if (_V)
+		_Str = _Fac.truename();
+	else
+		_Str = _Fac.falsename();
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Str.size() ? 0 : _X.width() - _Str.size();
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	_F = _Putc(_F, _Str.c_str(), _Str.size());
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
+
+// std::num_put<char>::_Fput: writes a floating-point number's text with its decimal point, trailing
+// zeros and padding. MATCH-ONLY: written as a specialization; getloc and use_facet are called by the
+// names they are claimed under.
+// FUNCTION: STARFLEETOP 0x0041ac90
+template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Fput(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, const char* _S, size_t _Bz, size_t _N)
+{
+	size_t _M = _X.width() <= 0 || (size_t)_X.width() <= _Bz + _N ? 0 : _X.width() - _Bz - _N;
+	std::ios_base::fmtflags _Afl = _X.flags() & std::ios_base::adjustfield;
+	if (_Afl != std::ios_base::left && _Afl != std::ios_base::internal)
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	else if (_Afl == std::ios_base::internal)
+	{
+		if (0 < _N && (*_S == '+' || *_S == '-'))
+		{
+			_F = _Putc(_F, _S, 1);
+			++_S, --_N;
+		}
+		_F = _Rep(_F, _Fill, _M), _M = 0;
+	}
+	const char* _P = (const char*)memchr(_S, localeconv()->decimal_point[0], _N);
+	if (_P != 0)
+	{
+		const std::numpunct<char>& _Fac = fn_004060d8(((const fn_00402b73_Src&)_X).fn_00402b73(), 0, true);
+		size_t _Nf = _P - _S + 1;
+		_F = _Putc(_F, _S, _Nf - 1);
+		_F = _Rep(_F, _Fac.decimal_point(), 1);
+		_S += _Nf, _N -= _Nf;
+	}
+	if ((_P = (const char*)memchr(_S, 'e', _N)) != 0)
+	{
+		size_t _Nx = _P - _S + 1;
+		_F = _Putc(_F, _S, _Nx - 1);
+		_F = _Rep(_F, '0', _Bz), _Bz = 0;
+		_F = _Putc(_F, _X.flags() & std::ios_base::uppercase ? "E" : "e", 1);
+		_S += _Nx, _N -= _Nx;
+	}
+	_F = _Putc(_F, _S, _N);
+	_F = _Rep(_F, '0', _Bz);
+	_X.width(0);
+	return (_Rep(_F, _Fill, _M));
+}
 
 // The library's num_put<char>::_Ifmt: builds the printf format of an integer. MATCH-ONLY: written as
 // a specialization.

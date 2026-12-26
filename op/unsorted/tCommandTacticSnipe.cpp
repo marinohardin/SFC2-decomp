@@ -1,16 +1,16 @@
 //	tCommandTacticSnipe.cpp: tCommandTacticSnipe, a command derived from tShipCommand.
 // Evidence:  class (RTTI; original file unknown)
 
-#include "tShipCommand.h"
+// The class is in unsorted/tCommandTacticSnipe.h; empty lines keep the line numbers.
+#include "unsorted/tCommandTacticSnipe.h"
 
-class tCommandTacticSnipe : public tShipCommand
-{
-public:
-	tCommandTacticSnipe(int param_1, int param_2);
-	virtual int vfunction1();               // 0x0052426f
 
-	int field_10;                           // +0x10, the first constructor argument
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052424e
 tCommandTacticSnipe::tCommandTacticSnipe(int param_1, int param_2)

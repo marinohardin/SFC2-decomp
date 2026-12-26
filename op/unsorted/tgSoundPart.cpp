@@ -104,6 +104,13 @@ long tgSoundPart::vfunction128()
     return (long)field_0xb0;
 }
 
+// HYPOTHESIS: slot 90 queues a delay command (slot 89) for slot 125's value plus delay.
+// FUNCTION: STARFLEETOP 0x004357e3
+unsigned char tgSoundPart::vfunction90(long channel, double delay, unsigned char immediate)
+{
+    return mAddDelayCommand(channel, vfunction125() + delay, immediate);
+}
+
 // HYPOTHESIS: slot 25 returns the truth at 0x12a.
 // FUNCTION: STARFLEETOP 0x0043580d
 unsigned char tgSoundPart::vfunction25()

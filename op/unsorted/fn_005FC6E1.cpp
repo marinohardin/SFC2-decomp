@@ -39,15 +39,15 @@ int fn_005fc79c()
 	return g_00879398;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005fc7bc_owner
-{
-public:
-	int fn_005fc7bc();
+// The class is in a header of its own; empty lines keep the line numbers.
+#include "unsorted/fn_005fc7bc_owner.h"
 
-	char	pad00[0xf8];
-	int	m_f8;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fc7bc
 int fn_005fc7bc_owner::fn_005fc7bc()

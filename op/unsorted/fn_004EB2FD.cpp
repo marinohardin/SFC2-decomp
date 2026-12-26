@@ -4,6 +4,9 @@
 
 int fn_00453c60(const char* param_1, int param_2, int param_3);
 
+// The class declares no destructor: the compiler's, a jump to tBaseWeapon's at 0x004d8da6.
+// FUNCTION: STARFLEETOP 0x004d8da6 ??1tTRBeam@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004eb2fd
 tTRBeam::tTRBeam(int param_1, fn_004e1e99_arg* param_2)
 	: tBaseWeapon(param_1)
@@ -21,3 +24,5 @@ tTRBeam::tTRBeam(int param_1, fn_004e1e99_arg* param_2)
 	field_38 = 4.0f;
 	field_110 = 13;
 }
+
+// FUNCTION: STARFLEETOP 0x004eb3c7 ??_GtTRBeam@@UAEPAXI@Z

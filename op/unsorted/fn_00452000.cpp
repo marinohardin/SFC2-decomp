@@ -3,6 +3,18 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/fn_00452794_erase.h"
+
+// Empties the hold items (tStoresState's destructor calls it).
+// MATCH-ONLY: the original's erase is the one claimed for vector<tHexPoint> (0x00452794), whose
+// elements have the hold item's size; the cast calls it by that name.
+// FUNCTION: STARFLEETOP 0x004525bb
+void tStoresState::fn_004525bb()
+{
+	if( mfc.size() != 0 )
+		((std::vector<tHexPoint>*)&mfc)->clear();
+}
 
 // FUNCTION: STARFLEETOP 0x004525e8
 tOfficer::tOfficer() : field_0x1c( 1 ), field_0x20( 0 ), field_0x24( 0 )

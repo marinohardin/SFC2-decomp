@@ -1,4 +1,5 @@
 #include "unsorted/tNetMsg_kGetItemAmountFromStoresAtMark.h"
+#include "unsorted/tNetMsg_kGetItemAmountFromStores.h"
 #include "unsorted/tNetMsg_kClearPreviousStoresTrigger.h"
 #include "unsorted/tNetMsg_kSetItemInStores.h"
 #include "unsorted/tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT.h"
@@ -14,7 +15,7 @@
 #include <vector>
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 // HYPOTHESIS: the symbol table gives 0x0044255f no class; only the three members it uses are declared.
 class fn_0044255f_Object
 {
@@ -57,32 +58,32 @@ public:
 	int field_0x4;
 };
 
-// HYPOTHESIS: the symbol table gives 0x00442325 no class and no caller is known; only the members
-// it uses are declared. The erase it calls is that of a vector of void pointers.
-class fn_00442325_Object
-{
-public:
-	// HYPOTHESIS: an element of the vector: two IDs, an amount to compare with, and the direction.
-	struct Data
-	{
-		int field_0x0;
-		int field_0x4;
-		int field_0x8;
-		bool field_0xc;
-	};
-	void fn_00442325();
+#include "unsorted/fn_00442325_Object.h"
 
-	char m_pad0[0x4];
-	int field_0x4;
-	int field_0x8;
-	std::vector<void*> field_0xc;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_0040a5f5_Object.h"
 // fn_0040a5f5_Object is in that header; empty lines keep the line numbers.
-
-
-
+#include "unsorted/tDroneRack.h"
+#include "unsorted/tNetMsg_kRemoveItemFromStores.h"
+#include "unsorted/tNetMsg_kAddItemToStores.h"
 
 
 
@@ -160,6 +161,82 @@ void tNetMsg_kClearPreviousStoresTrigger::fn_004423ac( int a, int b )
 		if( *(int *)*it == a )
 			delete (int *)*it;
 	((std::vector<tObject *> *)((char *)this + 0xc))->clear();
+}
+
+// HYPOTHESIS: totals the drones aboard the ship's racks; value is (type, kind, amount), and the
+// first rack counted gives the type and the kind.
+// FUNCTION: STARFLEETOP 0x004423e1
+void fn_00442588_Object::fn_004423e1( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tDroneRack **weapons = (tDroneRack **)ship->field_0xad4->vfunction58();
+	for( int i = 0; i < 25; i++ )
+	{
+		// HYPOTHESIS: slot 28 says that the weapon is a drone rack.
+		if( weapons[i] && weapons[i]->vfunction29() )
+		{
+			int amount = value[2];
+			tDroneRack *rack = weapons[i];
+			if( amount == 0 )
+			{
+				unsigned char kind = rack->field_471;
+				value[0] = rack->field_470 != 0;
+				switch( kind )
+				{
+				case 0:
+					value[1] = 0;
+					break;
+				case 1:
+					value[1] = 2;
+					break;
+				case 2:
+					value[1] = 4;
+					break;
+				}
+			}
+			if( direct )
+				value[2] = rack->field_4b8 + amount;
+			else
+				value[2] = rack->field_480 - g_0083bb28 + rack->field_47c - g_0083bb28 + amount;
+		}
+	}
+}
+
+// HYPOTHESIS: shares an amount of drones out among the ship's racks.
+// FUNCTION: STARFLEETOP 0x0044249d
+void fn_00442588_Object::fn_0044249d( int *value, bool direct )
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+	tDroneRack **weapons = (tDroneRack **)ship->field_0xad4->vfunction58();
+	int count = 0;
+	int i;
+	for( i = 0; i < 25; i++ )
+		if( weapons[i] && weapons[i]->vfunction29() )
+			count++;
+	if( count )
+	{
+		int share = value[2] / count;
+		for( i = 0; i < 25; i++ )
+		{
+			if( weapons[i] && weapons[i]->vfunction29() )
+			{
+				tDroneRack *rack = weapons[i];
+				if( direct )
+				{
+					rack->field_4b8 = share;
+					rack->fn_004db152();
+				}
+				else if( rack->field_470 == value[0] && rack->field_471 == value[1] )
+				{
+					long amount = value[2] * rack->field_4b8;
+					if( amount > rack->field_4b8 * 5 )
+						amount = rack->field_4b8 * 5;
+					// HYPOTHESIS: 0x0044255f is claimed on a class of its own, but runs on the rack.
+					((fn_0044255f_Object *)rack)->fn_0044255f( amount );
+				}
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0044255f
@@ -378,6 +455,54 @@ void tNetMsg_kSetItemInStores::fn_004428a8( Data *data, bool b )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00442913
+void tNetMsg_kRemoveItemFromStores::fn_00442913( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	// HYPOTHESIS: the two callees are claimed on another message class, but run on this object.
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 0 );
+	if( b != 2 && a != 2 )
+	{
+		data.field_0x8 -= c;
+		if( data.field_0x8 < 0 )
+			data.field_0x8 = 0;
+		((tNetMsg_kSetItemInStores *)this)->fn_004428a8( &data, 0 );
+	}
+	else
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+		tEngineeringOfficerSystem *system = (tEngineeringOfficerSystem *)ship->field_0xad4->vfunction77();
+		int count = system->field_b0 - c;
+		if( count < 0 )
+			count = 0;
+		system->field_b0 = count;
+		system->field_b4.vfunction3( (float)count );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004429a1
+void tNetMsg_kAddItemToStores::fn_004429a1( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 0 );
+	data.field_0x8 += c;
+	if( b != 2 && a != 2 )
+	{
+		data.field_0x8 = c;
+		((tNetMsg_kSetItemInStores *)this)->fn_004428a8( &data, 0 );
+	}
+	else
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
+		tEngineeringOfficerSystem *system = (tEngineeringOfficerSystem *)ship->field_0xad4->vfunction77();
+		int count = system->field_b0 + c;
+		if( count < 0 )
+			count = 0;
+		system->field_b0 = count;
+		system->field_b4.vfunction3( (float)count );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00442a2d
 void tNetMsg_kSetItemInStores::fn_00442a2d( long a, long b, long c )
 {
@@ -385,4 +510,23 @@ void tNetMsg_kSetItemInStores::fn_00442a2d( long a, long b, long c )
 	fn_0044282e( a, b, &data, 0 );
 	data.field_0x8 = c;
 	fn_004428a8( &data, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00442a5f
+int tNetMsg_kGetItemAmountFromStores::fn_00442a5f( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	// HYPOTHESIS: the two callees are claimed on other message classes, but run on this object.
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 0 );
+	((tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT *)this)->fn_00442acd( data.field_0x0, data.field_0x4, data.field_0x8, c, 0 );
+	return data.field_0x8;
+}
+
+// FUNCTION: STARFLEETOP 0x00442a96
+int tNetMsg_kGetItemAmountFromStores::fn_00442a96( int a, int b, int c )
+{
+	tNetMsg_kSetItemInStores::Data data;
+	((tNetMsg_kSetItemInStores *)this)->fn_0044282e( a, b, &data, 1 );
+	((tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT *)this)->fn_00442acd( data.field_0x0, data.field_0x4, data.field_0x8, c, 1 );
+	return data.field_0x8;
 }

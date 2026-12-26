@@ -43,6 +43,7 @@ public:
 	tState_Medals();
 	virtual bool vfunction2();	// slot 1
 	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
 	virtual void vfunction15( c_0046aa10_message *msg );	// slot 14
 	void fn_0046ca2f(long param_1, long param_2);
@@ -180,6 +181,16 @@ void tState_Medals::fn_0046ca2f(long param_1, long param_2)
 	{
 		obj->fn_0067cd70(m_14, m_18);
 	}
+}
+
+// The cast names 0x0046c62a by its claim.
+// FUNCTION: STARFLEETOP 0x0046ca64
+bool tState_Medals::vfunction4()
+{
+	gObject_0092deb4->vfunction102(m_0c.m00);
+	((fn_0046c52a_Object *)this)->fn_0046c62a();
+	fn_004d32c4(vfunction13());
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0046ca91

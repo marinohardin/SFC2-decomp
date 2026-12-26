@@ -15,6 +15,9 @@ void fn_005d80e0( void * );
 class fn_004c2095_member : public t_004ce434
 {
 public:
+	fn_004c2095_member() {}
+	// Runs the owner's out-of-line constructor (0x004c2292); unsorted/fn_004C1565.cpp defines it.
+	fn_004c2095_member( void *owner );
 	~fn_004c2095_member() { fn_004ce434(); }
 };
 
@@ -24,6 +27,9 @@ public:
 class fn_004c229e_owner
 {
 public:
+	// 0x004c2292, out of line. unsorted/tDropItem.h declares the same body as fn_004c2095_twin's
+	// constructor; the unit that builds one here (unsorted/fn_004C1565.cpp) defines this inline.
+	fn_004c229e_owner();
 	// Expanded in tDropList's destructor (0x004c19c7).
 	~fn_004c229e_owner();
 

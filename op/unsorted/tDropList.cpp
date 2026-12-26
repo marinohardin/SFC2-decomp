@@ -5,10 +5,19 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tDropListData.h"
 #include "unsorted/tDropItem.h"
-
 class tObject;
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 class fn_00534461_entry;
 template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
+// FUNCTION: STARFLEETOP 0x004c19ab ??_GtDropList@@UAEPAXI@Z
+
+// MATCH-ONLY: never called; it makes this unit emit the class's vtable, and with it the deleting
+// destructor (0x004c19ab), which the original's unit got from the constructor (0x004c16ef).
+tDropList *tDropList_emit_vtable( const tDropList& list )
+{
+	return new tDropList( list );
+}
+
 // The original declares no destructor: the one at 0x004c19c7 stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x004c19c7 ??1tDropList@@UAE@XZ
 

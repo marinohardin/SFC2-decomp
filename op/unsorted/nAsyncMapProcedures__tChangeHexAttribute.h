@@ -9,6 +9,8 @@
 #include "Switch/AsyncProcedure.h"
 #include "unsorted/nStoredProcedureArguments__tRequestChangeHexAttribute__tPlayLoad.h"
 
+class tMetaMapHex;
+
 namespace nAsyncMapProcedures { class tChangeHexAttribute : public nSwitch::tAsyncProcedure
 	{
 	public:
@@ -19,6 +21,8 @@ namespace nAsyncMapProcedures { class tChangeHexAttribute : public nSwitch::tAsy
 		void fn_005a9c70( const nDataStore::tBuffer* buffer );
 		void fn_005a9de7( const nDataStore::tBuffer* buffer );
 		void fn_005a9fe1( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: applies the change to the hex; the first argument is the request's second number.
+		void fn_005aa099( long param_1, const nStoredProcedureArguments::tRequestChangeHexAttribute::tPlayLoad& change, tMetaMapHex& hex );
 
 	protected:
 		void* field_44;

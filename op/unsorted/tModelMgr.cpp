@@ -2,6 +2,11 @@
 #include <map>
 #include "Common/Crypto/CRC32.h"
 
+// The list's destructor and node allocation.
+#include "unsorted/fn_0042d8e8_list.h"
+
+
+
 // The base is tCRC32 by RTTI; the constructor calls tCRC32's and stores the vtable 0x007983cc.
 class tModelMgr : public tCRC32
 {

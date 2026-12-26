@@ -36,7 +36,7 @@ public:
     virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
     virtual float vfunction135(unsigned char param_1);
     virtual int vfunction136(char param_1);
-    virtual void vfunction137();
+    virtual int vfunction137();
     virtual bool vfunction138();
     virtual float vfunction143(char param_1, unsigned char param_2);
     // Slot 149 (offset 0x250) is the one slot past tBaseWeapon's vftable; 0x004e55e9 calls it

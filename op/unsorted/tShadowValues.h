@@ -164,6 +164,12 @@ class tValue<tTransData> : public tValueBase
 {
 public:
 	virtual void vfunction2( tTransData param_1 );
+	// An inline read of the whole value, as tValue<T>'s: tTransporterGauge::vfunction1 (0x004c4b2a)
+	// copies all of it to read the integer.
+	operator tTransData() const { return m18; }
+	// HYPOTHESIS: inline reads of the first two floats, by offset, as tMinMaxFloat's.
+	float get_m1c() const { return m18.m04; }
+	float get_m20() const { return m18.m08; }
 
 	tTransData m18;
 };

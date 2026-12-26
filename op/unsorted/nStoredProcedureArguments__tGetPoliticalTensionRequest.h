@@ -13,8 +13,12 @@ namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest : public
 		tGetPoliticalTensionRequest();
 		// HYPOTHESIS: the parameter names; the last two are the members at +0x18 and +0x1c.
 		tGetPoliticalTensionRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32 param_3, int32 param_4 );
+		virtual ~tGetPoliticalTensionRequest();
 		// Slot 1 of the vftable.
 		void fn_0054baea( nDataStore::tOutput& output ) const;
+		// HYPOTHESIS: the original has only the one slot-2 override (fn_0054bb10 below); this
+		// declaration keeps the class instantiable until the base declares tStreamable's StreamIn.
+		virtual	void StreamIn( nDataStore::tInput& input );
 
 		// HYPOTHESIS: a stream-in by its body, in vftable slot 2 (vfunction3's) of this class and of
 		// tScrapShipsRequest.

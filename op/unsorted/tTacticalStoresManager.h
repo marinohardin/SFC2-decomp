@@ -6,6 +6,8 @@
 
 #include "unsorted/fn_005717f7_vector.h"	// includes <vector>
 
+class tObject_0041018e_arg;
+
 // HYPOTHESIS: 0x1c bytes; tShipSystemsExt holds one at +0x984 with its next member at +0x9a0.
 class tTacticalStoresManager
 {
@@ -17,6 +19,10 @@ public:
 	// HYPOTHESIS: a 10-byte setter at 0x005e4a72 that tShipSystemManager shares (identical
 	// bodies folded by the linker); tShipSystemsExt's constructor passes it its argument.
 	void fn_005e4a72( int param_1 );
+
+	// HYPOTHESIS: the receiving end of the stores messages (0x5f to 0x66), by the handlers it
+	// calls on the same object; the arguments are those of tEntity's vfunction7.
+	bool fn_00441dfd( tObject_0041018e_arg *header, const unsigned char *buffer );
 
 	int m04;
 	// not set by the constructor

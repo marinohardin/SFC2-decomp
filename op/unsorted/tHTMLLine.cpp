@@ -4,13 +4,13 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
+#define THTMLLINE_INLINE_DESTRUCTOR
 #include "unsorted/tHTMLLine.h"
 
-// MATCH-ONLY: inline in this unit only, so that the call below expands it as the original's
-// deleting destructor does; tRulerBreak's destructor calls it out of line.
-inline tHTMLLine::~tHTMLLine()
-{
-}
+// The inline destructor is in unsorted/tHTMLLine.h; empty lines keep the line numbers.
+
+
+
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x0068eef0

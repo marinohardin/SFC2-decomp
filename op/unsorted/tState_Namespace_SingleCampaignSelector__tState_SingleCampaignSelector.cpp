@@ -36,6 +36,12 @@ bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3306( long arg1 );
 void fn_0047f621();
 
+// FUNCTION: STARFLEETOP 0x0047e2ed
+// FUNCTION: STARFLEETOP 0x0047e309
+tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::~tState_SingleCampaignSelector()
+{
+}
+
 // The casts name 0x0047f4ff, 0x004d2797 and 0x004d27fa by their claims, which are written on
 // views of this state and of its member at +0x40.
 // FUNCTION: STARFLEETOP 0x0047e363

@@ -15,11 +15,11 @@
 // The class is in unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h; empty lines keep the line numbers.
 #include "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h"
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x005507a9
+nStoredProcedureArguments::tExistPreparedMissionRequest::tExistPreparedMissionResponse::tExistPreparedMissionResponse( int32 param_1 )
+	: tResponse( param_1 ), field_10( false )
+{
+}
 // MATCH-ONLY: the cast names the base's StreamOut, whose body the linker shares with
 // tDateAndTime's, by the name the symbol table has for it.
 // FUNCTION: STARFLEETOP 0x005507c5

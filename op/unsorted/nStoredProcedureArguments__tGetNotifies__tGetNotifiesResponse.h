@@ -18,12 +18,19 @@
 
 void __fastcall fn_0055eb81( void* object );
 
-// HYPOTHESIS: a container that 0x0055eb81 destroys.
+struct fn_0055eb81_Allocator {};
+
+// HYPOTHESIS: a container that 0x0055eb81 destroys, laid out as a VC6 std::vector<tNotify>
+// (unsorted/fn_0055EB16.cpp); 0x00572e56 builds an empty one in place, copying the allocator.
 struct fn_0055eb81_Member
 {
-	int8u field_00[0x10];
+	fn_0055eb81_Allocator field_00;
+	void* field_04;
+	void* field_08;
+	void* field_0c;
 	~fn_0055eb81_Member() { fn_0055eb81( this ); }
-	fn_0055eb81_Member() {}
+	fn_0055eb81_Member( const fn_0055eb81_Allocator& allocator = fn_0055eb81_Allocator() ) :
+		field_00( allocator ), field_04( 0 ), field_08( 0 ), field_0c( 0 ) {}
 	// HYPOTHESIS: the copy constructor at 0x0055eb16.
 	fn_0055eb81_Member( const fn_0055eb81_Member& other );
 };

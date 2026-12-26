@@ -16,7 +16,7 @@ class fn_00534461_entry;
 template<> void std::vector< fn_00534461_entry* >::insert( iterator _P, size_type _M, fn_00534461_entry* const& _X );
 #include "unsorted/tMapDisplay__tMapFrame.h"
 // The class is in unsorted/tMapDisplay__tMapFrame.h; empty lines keep the line numbers.
-
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
 
 
 
@@ -156,12 +156,104 @@ void fn_0046b6ac_Object::fn_0046b800( int value )
 	m10 = true;
 }
 
+// HYPOTHESIS: the parameter is the address of a point, declared int as 0x0046b6df passes it on.
+// FUNCTION: STARFLEETOP 0x0046b830
+void fn_0046b6ac_Object::fn_0046b830( int param1 )
+{
+	const tPoint* point = (const tPoint*)param1;
+	m2c = point->x;
+	m30 = point->y;
+	fn_0046b96f();
+
+	m3c.left = m2c - m08 / 4;
+	m3c.right = m2c + m08 / 4;
+	m3c.top = m30 - m0a / 4;
+	m3c.bottom = m30 + m0a / 4;
+
+	int size = ( m12.mWidth() < m12.mHeight() ? m12.mWidth() : m12.mHeight() ) - 10;
+	m34.left = ( m12.mWidth() - size ) / 2 + m12.left;
+	m34.top = ( m12.mHeight() - size ) / 2 + m12.top;
+	m34.right = m34.left + size;
+	m34.bottom = m34.top + size;
+
+	m50 = m3c.left - m12.left;
+	m50 = m50 > m3c.top - m12.top ? m50 : m3c.top - m12.top;
+	m50 = m50 > m12.right - m3c.right ? m50 : m12.right - m3c.right;
+	m50 = m50 > m12.bottom - m3c.bottom ? m50 : m12.bottom - m3c.bottom;
+	fn_0046b776();
+}
+
+#include "Source/Scripting/ScriptMapData.h"
+
+// HYPOTHESIS: a member of the class above, from its use of m00, m08 and m0a; m00 is then the
+// script's map data.
+// FUNCTION: STARFLEETOP 0x0046b96f
+void fn_0046b6ac_Object::fn_0046b96f()
+{
+	tMapObjectPoint size = ((const tScriptMapData*)m00)->mGetMapDimension();
+	m08 = (short)size.fX;
+	m0a = (short)size.fY;
+}
+
 // MATCH-ONLY: the library vector of pointers that the fn_005717f7_vector member stands for (its
 // destructor is the folded 0x00571a7a); its size, index and clear are used.
 // HYPOTHESIS: the elements are tObjects; the bytes show only a virtual destructor in slot 0.
 inline std::vector< tObject* >& fn_0046bacc_objects( fn_005717f7_vector& v )
 {
 	return *(std::vector< tObject* >*)&v;
+}
+
+#include "Tiger/tstring.h"
+#include "unsorted/tHelpMgr_Base.h"
+#include "unsorted/tMapObject.h"
+
+int fn_0046aa04();
+int fn_0046aa0a();
+
+extern tHelpMgr_Base *g_009252b4;
+// HYPOTHESIS: names by the object's type: m04 in 0x0046b995, m0c in 0x0046be61.
+extern const char* g_00846c00[];
+
+// MATCH-ONLY: tRect::mPointInside, which the original inlines here; tVisObject.h declares it out of
+// line for the unit that claims its copy at 0x004c855e.
+inline unsigned char fn_0046b995_inside( const tRect& rect, int x, int y )
+{
+	return ( ( rect.left <= (short)x ) && ( rect.top <= (short)y )
+		&& ( rect.right > (short)x ) && ( rect.bottom > (short)y ) );
+}
+
+// HYPOTHESIS: a member of the class above, from its use of m04, m10 and the vector at 0x1c. It
+// hands the help manager the name of the object under the mouse, or an empty string.
+// FUNCTION: STARFLEETOP 0x0046b995
+void fn_0046b6ac_Object::fn_0046b995()
+{
+	if ( !m04 )
+		return;
+	if ( m10 ) {
+		m10 = false;
+		((tVisObject*)m04)->fn_0045f4c2();
+	}
+	tString name;
+	if ( m0c == 1 ) {
+		int x = fn_0046aa04();
+		int y = fn_0046aa0a();
+		if ( fn_0046b995_inside( m34, x, y ) ) {
+			std::vector< tMapObject* >& objects = *(std::vector< tMapObject* >*)&m1c;
+			int i = objects.size();
+			while ( i-- != 0 ) {
+				if ( !objects[i]->m28 )
+					continue;
+				tPoint point = fn_0046bdbf( objects[i]->m20.m_field0, objects[i]->m20.m_field4 );
+				tRect rect( -5, -5, 5, 5 );
+				rect.mOffset( point.x, point.y );
+				if ( fn_0046b995_inside( rect, x, y ) ) {
+					name = g_00846c00[objects[i]->m04.m_field0];
+					break;
+				}
+			}
+		}
+	}
+	g_009252b4->fn_004c51fb( name.mCharStr() );
 }
 
 // HYPOTHESIS: a member of the class above, from its adjacency and its use of the vector at 0x1c.
@@ -245,17 +337,17 @@ void fn_0046b6ac_Object::fn_0046bb9c( fn_0046bb58_Object item, int param2, int p
 	}
 }
 
-// HYPOTHESIS: the symbol table gives no class for 0x0046bc72 or 0x0046be61. The vector at 0x1c
-// suggests the class above, but 0x0046bc50 is recorded under this name; the two arguments' types
-// are not known. The vector's elements are taken to be tMapObjects, as 0x0046bb9c adds them.
-class fn_0046bc50_Object {
-public:
-	void fn_0046bc50( int param1, int param2 );
-	void fn_0046bc72( int index, int param1, int param2 );
-	void fn_0046be61( int param1, int param2, tMapObject* object );
-	char pad00[0x1c];
-	fn_005717f7_vector m1c;
-};
+// The class is in unsorted/fn_0046bc50_Object.h; empty lines keep the line numbers.
+#include "unsorted/fn_0046bc50_Object.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0046bc50
 void fn_0046bc50_Object::fn_0046bc50( int param1, int param2 )
@@ -275,8 +367,52 @@ void fn_0046bc50_Object::fn_0046bc72( int index, int param1, int param2 )
 	}
 }
 
+// HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of m08, m0a and the rectangle at
+// 0x34; it draws the lines of the map's grid, every second one when the cells are small.
+// FUNCTION: STARFLEETOP 0x0046bcbc
+void fn_0046b6ac_Object::fn_0046bcbc( tSurface* surface, const tRect* clip )
+{
+	if ( m0a == 0 || m08 == 0 )
+		return;
+
+	int step = m34.mWidth() / m08 < 10 ? 2 : 1;
+	tPoint first = fn_0046bdbf( 0, 0 );
+	for ( int row = 0; row < m0a; row += step ) {
+		tPoint last = fn_0046bdbf( m08 - 1, row );
+		surface->fn_006757f0( 0x18c6, first.x, last.y, last.x, last.y, 1, clip );
+	}
+
+	step = m34.mHeight() / m0a < 10 ? 2 : 1;
+	for ( int column = 0; column < m08; column += step ) {
+		tPoint last = fn_0046bdbf( column, m0a - 1 );
+		surface->fn_006757f0( 0x18c6, last.x, first.y, last.x, last.y, 1, clip );
+	}
+}
+
+#include "unsorted/tListBox_Base.h"
+#include "unsorted/fn_004D3143.h"
+
+void fn_004d334f( long arg1 );
+
+// HYPOTHESIS: the first two parameters are the surface and the clip rectangle, declared int as
+// 0x0046bc50 passes them on.
+// MATCH-ONLY: the result of 0x004d334f is used, though its claim returns nothing.
+// FUNCTION: STARFLEETOP 0x0046be61
+void fn_0046bc50_Object::fn_0046be61( int param1, int param2, tMapObject* object )
+{
+	tPoint point = ((fn_0046b6ac_Object*)this)->fn_0046bdbf( object->m20.m_field0, object->m20.m_field4 );
+	c_00677060_Result* asset = g_00c69100.fn_00677060( ((long (*)( long ))&fn_004d334f)( (long)g_00846c00[object->m04.m_field8] ) );
+	if ( asset ) {
+		c_tScrollBar_FieldA8* image = g_00c69100.fn_00677380( asset->field_128[0] );
+		if ( image )
+			((tSurface*)param1)->fn_00675280( image, point.x, point.y, (const tRect*)param2, 0, 1 );
+	}
+}
+
 // HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of the rectangle at 0x34; it maps
 // a cell to the point at its middle, with the shorts at 0x08 and 0x0a as the numbers of cells.
+// HYPOTHESIS: partial: the original loads bottom and top after the division for the width; this
+// build schedules the two loads before it. The instructions are otherwise the same.
 // FUNCTION: STARFLEETOP 0x0046bdbf
 tPoint fn_0046b6ac_Object::fn_0046bdbf( int column, int row )
 {

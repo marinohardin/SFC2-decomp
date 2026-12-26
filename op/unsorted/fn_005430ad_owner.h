@@ -11,6 +11,7 @@
 #include <map>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_0042b0fd_owner.h"
+#include "unsorted/fn_0042b270_tree.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include <string>
 #include <time.h>
@@ -48,6 +49,12 @@ struct fn_0042b004_map
 	bool	m_multi;
 	unsigned int	m_size;
 };
+
+// MATCH-ONLY: the map's destructor is claimed as a member of fn_0042b270_tree (0x0042b077).
+inline fn_0042b004_map::~fn_0042b004_map()
+{
+	( (fn_0042b270_tree*)this )->fn_0042b077();
+}
 
 // HYPOTHESIS: 0x005419e4 is a bool query on the 0x4c-byte elements of the vector the member
 // at +0xf0 guards; the element type is not recovered.

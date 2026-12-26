@@ -43,6 +43,21 @@ void tEntity_DriftingSeeker::vfunction72()
 	}
 }
 
+#include "Tiger/tcrandsequence.h"
+#include "unsorted/fn_0090be9c_type.h"
+
+// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6; the drift is
+// two random angles between -1024 and 1024.
+// FUNCTION: STARFLEETOP 0x0042064d
+char tEntity_DriftingSeeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a6, char a7, float a8)
+{
+	char result = tEntity_Seeker::vfunction67(a1, a2, a3, a4, a5, a6, a7, a8);
+	field_0x288 = (int)(-1024 - ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(-2048));
+	field_0x28c = (int)(-1024 - ((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(-2048));
+	vfunction72();
+	return result;
+}
+
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/fn_004255b5_class.h"
 

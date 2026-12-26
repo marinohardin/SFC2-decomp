@@ -60,6 +60,18 @@ void tEntityShip::fn_0041994b()
 	}
 }
 
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kDeepScan.h"
+
+// HYPOTHESIS: the command 0x27 is the one tPhysicalEntity's message handler reads as a deep scan.
+// FUNCTION: STARFLEETOP 0x004199c4
+void tEntityShip::vfunction76(int param_1)
+{
+	tNetMsg_kDeepScan msg;
+	msg.fID = fID;
+	gNetControl.mQueueMsg(&msg, 0x27, param_1, 0.0);
+}
+
 // HYPOTHESIS: a tEntityShip member; for each of 25 hardpoints the object at 0xad4 reports, it
 // looks up "HardPoint<n>" on the object at 0x88 and hands the point found to 0x00419a83.
 // FUNCTION: STARFLEETOP 0x004199f4
@@ -153,15 +165,15 @@ void tEntityShip::fn_00419aa0(int aKind)
 	field_a40 = aKind;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00419be0_owner
-{
-public:
-	int fn_00419be0();
+#include "unsorted/fn_00419be0_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xa08];
-	int	m_a08;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00419be0
 int fn_00419be0_owner::fn_00419be0()

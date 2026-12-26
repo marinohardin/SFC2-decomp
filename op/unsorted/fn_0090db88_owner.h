@@ -7,13 +7,15 @@
 class fn_0090db88_owner
 {
 public:
-	void fn_0046995a();
+	bool fn_0046995a();	// HYPOTHESIS: 0x005e08aa tests the byte it returns.
 	void fn_0046995e();
+	// Pauses the game when the argument is set, else resumes it; the calls nest.
 	void fn_00469979(int param_1);
 
 	int m_00;
 	char pad04[0x18];
 	char m_1c;	// HYPOTHESIS: a flag 0x0046995e sets
+	int m_20;	// the count of nested pauses (0x00469979)
 };
 
 #endif	// fn_0090db88_owner_h

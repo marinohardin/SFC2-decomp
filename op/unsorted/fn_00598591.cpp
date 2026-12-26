@@ -5,9 +5,50 @@
 
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include <vector>
+#include "unsorted/nAsyncCharacterProcedures__tUpdateCharacters.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tAddressMgr.h"
 
 // MATCH-ONLY: the original calls _Construct for this element (0x0054d5ad) out of line.
 namespace std { template<> void _Construct( nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V ); }
+
+// Specialized below; declared here so that its first use calls it.
+template<> std::vector< nDatabase::tDatabaseObjectUpdate >& std::vector< nDatabase::tDatabaseObjectUpdate >::operator=( const std::vector< nDatabase::tDatabaseObjectUpdate >& _X );
+
+// The callback for the request: reads it and sends its updates on to the address the procedure
+// holds.
+// MATCH-ONLY: the casts reach two folded getters under the names the symbol table has:
+// tAsyncProcedure::fn_00719490 is tThreadPool::GetThreadCount there, and the requests' updates
+// (their +0x18, 0x0055e877) are tGetCharactersRequest's.
+// FUNCTION: STARFLEETOP 0x00598591
+void nAsyncCharacterProcedures::tUpdateCharacters::fn_00598591( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	input >> field_50;
+	fn_00719050();
+
+	nStoredProcedureArguments::tUpdateCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0xb ) );
+	(std::vector< nDatabase::tDatabaseObjectUpdate >&)( (nStoredProcedureArguments::tGetCharactersRequest&)request ).fn_0055e877() = (const std::vector< nDatabase::tDatabaseObjectUpdate >&)( (nStoredProcedureArguments::tGetCharactersRequest&)field_50 ).fn_0055e877();
+	field_1c->fn_00714020( field_4c.Get(), 0x18, &request );
+}
+
+// The callback for the answer: sends the response on to the request's reply address.
+// FUNCTION: STARFLEETOP 0x00598650
+void nAsyncCharacterProcedures::tUpdateCharacters::fn_00598650( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+
+	fn_00719050();
+	nSwitch::tRequestWithResponse* request = &field_50;
+	field_1c->fn_00714020( request->vfunction8().Get(), request->vfunction9(), &response );
+}
 
 // The library's vector::operator= for database object updates.
 // HYPOTHESIS: the element type, from its 0x38 bytes.

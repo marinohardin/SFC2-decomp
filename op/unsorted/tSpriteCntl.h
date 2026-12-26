@@ -15,6 +15,12 @@ public:
 	virtual ~tSpriteCntl();
 	// HYPOTHESIS: a member of this class (the destructor calls it on itself first).
 	void fn_006861a0();
+#ifdef tSpriteCntl_stream	// MATCH-ONLY: one more member here changes the code of 0x0048eb9f
+	// tPushBtnAsset's stream writer (0x00679760) ends with it and returns what it returns.
+	class tStream& fn_006852e0( class tStream& s );
+	// HYPOTHESIS: its stream reader (0x00679820) ends with this one in the same way.
+	class tStream& fn_006852a0( class tStream& s );
+#endif
 	// t2DMapControl::vfunction42 (0x004ce6bf) calls 0x00685fc0 on its tSpriteCntl at +0x114
 	// with the control; tVariableBtn::vfunction48 (0x004d519f) calls 0x004c99f4, 0x006860f0 and
 	// 0x00685fc0 in turn on its member at +0x144, passing another button's member at +0x11c to the
@@ -29,9 +35,15 @@ public:
 	unsigned char field_04_0 : 1;
 	unsigned char field_04_1 : 1;
 	// HYPOTHESIS: vectors of pointers, from the folded destructor 0x00571a7a.
+#ifdef tSpriteCntl_stream	// MATCH-ONLY: ~tPushBtnAsset expands the library vector's destructor
+	std::vector<void*> field_08;
+	std::vector<void*> field_18;
+	std::vector<void*> field_28;
+#else
 	fn_005717f7_vector field_08;
 	fn_005717f7_vector field_18;
 	fn_005717f7_vector field_28;
+#endif
 };
 
 #endif	// tSpriteCntl_h

@@ -20,6 +20,8 @@ class tDatabase;
 class tFileDatabaseMgr
 {
 public:
+    // 0x00708740; HYPOTHESIS: the parameter's name.
+    tFileDatabaseMgr(std::string path);
     virtual ~tFileDatabaseMgr();
 
     class tDatabaseInfo : public nDataStore::tStreamable

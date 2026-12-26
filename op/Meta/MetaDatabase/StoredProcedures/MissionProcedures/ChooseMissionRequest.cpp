@@ -9,10 +9,10 @@
 // The classes are in ChooseMissionRequest.h; empty lines keep the line numbers. The elements
 // stream through the vector operator>> emitted at 0x00550150.
 
+// Defined in unsorted/fn_00550000.cpp.
+namespace nDataStore { template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection >& value ); }
+
 using namespace nStoredProcedureArguments;
-
-
-
 
 
 

@@ -27,6 +27,8 @@ public:
 
 	iterator fn_005f3d32(iterator first, iterator last);
 	void fn_005f3c4f();
+	// MATCH-ONLY: lets an owner hold the tree as a member; the destructor itself is 0x005f3c4f.
+	~fn_005f3c4f_tree() { fn_005f3c4f(); }
 	iterator fn_005f3ea0(iterator where);
 	void fn_005f410b(fn_005f3c4f_node* root);
 

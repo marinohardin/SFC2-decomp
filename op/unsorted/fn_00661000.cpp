@@ -9,14 +9,14 @@
 iTruth tSoundPart::Test_tSoundPart( void )
 {
     try { tSoundPart *test = tSoundPart::Search_tSoundPart(); }
-    catch (...) {}
+    catch (tPartBindingException) { return kFalse; }
     return kTrue;
 }
 
 // FUNCTION: STARFLEETOP 0x00661220
 iTruth tAudioFileInfoPart::Test_tAudioFileInfoPart( void )
 {
-    try { tAudioFileInfoPart *test = tAudioFileInfoPart::Search_tAudioFileInfoPart(); return kTrue; }
-    catch (...) {}
+    try { tAudioFileInfoPart *test = tAudioFileInfoPart::Search_tAudioFileInfoPart(); }
+    catch (tPartBindingException) { return kFalse; }
     return kTrue;
 }

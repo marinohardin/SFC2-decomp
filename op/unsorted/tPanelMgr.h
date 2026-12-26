@@ -21,6 +21,10 @@
 #include "unsorted/tMetaClientPlayerListPanelCreator.h"
 #include "unsorted/tMetaClientHelpListPanelCreator.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0042511e_tree.h"
+#include "unsorted/tDropListData.h"
+#include "unsorted/tMetaClientBriefing.h"
+#include "unsorted/tValueI.h"
 #include <string>
 #include <vector>
 #include "Tiger/tstring.h"
@@ -28,10 +32,33 @@
 // value per key; only its index operator (0x0060a8f0), its clear (0x0060ab15) and its iterator's
 // increment (0x0052e144) are known. The layout is that of a balanced tree: a head node at +0x04
 // whose left link is the first node; each node holds its key at +0x0c and its value at +0x10.
-// Its node and iterator are defined after it, out of the class.
-struct fn_0060a8f0_container {
-    struct node;
+// Its iterator is defined after it, out of the class.
+struct c_tPanelMgr_tree_node {
+    c_tPanelMgr_tree_node *left;
+    c_tPanelMgr_tree_node *parent;
+    c_tPanelMgr_tree_node *right;
+    int first;
+    void *second;
+};
+
+// MATCH-ONLY: the library's _Tree below its map: the two inline constructors, one inside the other,
+// are what the compiler counts when it decides which later members' constructors to call
+// (0x00607dd4). The set-up is claimed as fn_0042511e_tree's (0x0042511e).
+struct c_tPanelMgr_tree {
+    explicit c_tPanelMgr_tree(const std::less<int> &pred, bool multi, const std::allocator<int> &al)
+        : m_alloc(al), m_comp(pred), m_multi(multi) { ((fn_0042511e_tree *)this)->fn_0042511e(); }
+    std::allocator<int> m_alloc;
+    std::less<int> m_comp;
+    c_tPanelMgr_tree_node *m_head;
+    c_tPanelMgr_tree_node *m_nil;
+    bool m_multi;
+};
+
+struct fn_0060a8f0_container : public c_tPanelMgr_tree {
+    typedef c_tPanelMgr_tree_node node;
     class iterator;
+    explicit fn_0060a8f0_container(const std::less<int> &pred = std::less<int>(), const std::allocator<int> &al = std::allocator<int>())
+        : c_tPanelMgr_tree(pred, false, al) {}
     ~fn_0060a8f0_container();	// 0x0060a919
     void *&fn_0060a8f0(const int &key);
     void fn_0060ab15();
@@ -39,17 +66,6 @@ struct fn_0060a8f0_container {
     iterator fn_0053aa7a(const int &key);
     inline iterator begin();
     inline iterator end();
-    char m_0x00[0x04];
-    node *m_head;
-    char m_0x08[0x08];
-};
-
-struct fn_0060a8f0_container::node {
-    node *left;
-    node *parent;
-    node *right;
-    int first;
-    void *second;
 };
 
 class fn_0060a8f0_container::iterator {
@@ -69,6 +85,9 @@ inline fn_0060a8f0_container::iterator fn_0060a8f0_container::end() { return ite
 // values (an allocator byte, then first, last and end-of-storage pointers); only its append
 // (0x00571a69) and its destructor (0x00571a7a, shared with the member at +0x1e0) are known.
 struct fn_00571a69_vector {
+    // MATCH-ONLY: the library vector's default constructor, inline.
+    explicit fn_00571a69_vector(const std::allocator<void *> &al = std::allocator<void *>())
+        : m_allocator(al), m_first(0), m_last(0), m_end(0) {}
     ~fn_00571a69_vector();
     void fn_00571a69(void *const &value);
     // HYPOTHESIS: erase(first, last), returning the iterator after the erased range.
@@ -77,7 +96,7 @@ struct fn_00571a69_vector {
     void **end() { return m_last; }
     void clear() { fn_00425ed6(begin(), end()); }
     unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
-    char m_allocator;
+    std::allocator<void *> m_allocator;
     void **m_first;
     void **m_last;
     void **m_end;
@@ -87,6 +106,9 @@ struct fn_00571a69_vector {
 // destructor, 0x00571a7a) but is erased through its own function (0x00425f12), so it is taken to
 // be a vector of another element type. Its append is assumed to be 0x00571a69 as well.
 struct fn_00425f12_vector {
+    // MATCH-ONLY: the library vector's default constructor, inline.
+    explicit fn_00425f12_vector(const std::allocator<void *> &al = std::allocator<void *>())
+        : m_allocator(al), m_first(0), m_last(0), m_end(0) {}
     ~fn_00425f12_vector();	// HYPOTHESIS: 0x00571a7a, as for the one at +0x1d0
     void fn_00571a69(void *const &value);
     // HYPOTHESIS: erase(first, last), returning the iterator after the erased range.
@@ -95,7 +117,7 @@ struct fn_00425f12_vector {
     void **end() { return m_last; }
     void clear() { fn_00425f12(begin(), end()); }
     unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
-    char m_allocator;
+    std::allocator<void *> m_allocator;
     void **m_first;
     void **m_last;
     void **m_end;
@@ -104,9 +126,11 @@ struct fn_00425f12_vector {
 // HYPOTHESIS: the container at tPanelMgr+0x204 is keyed by an int and holds one 32-bit value per
 // key, like the one at +0x1f0 but with its own index operator (0x0060a951), clear (0x0060ac16)
 // and iterator increment (0x0052e1ab); its layout is taken to be that of the one at +0x1f0.
-struct fn_0060a951_container {
-    typedef fn_0060a8f0_container::node node;
+struct fn_0060a951_container : public c_tPanelMgr_tree {
+    typedef c_tPanelMgr_tree_node node;
     class iterator;
+    explicit fn_0060a951_container(const std::less<int> &pred = std::less<int>(), const std::allocator<int> &al = std::allocator<int>())
+        : c_tPanelMgr_tree(pred, false, al) {}
     ~fn_0060a951_container();	// 0x0060a97a
     void *&fn_0060a951(const int &key);
     void fn_0060ac16();
@@ -114,9 +138,6 @@ struct fn_0060a951_container {
     iterator fn_0053aa7a(const int &key);
     inline iterator begin();
     inline iterator end();
-    char m_0x00[0x04];
-    node *m_head;
-    char m_0x08[0x08];
 };
 
 class fn_0060a951_container::iterator {
@@ -146,6 +167,9 @@ struct fn_0060b3b0_element {
 // HYPOTHESIS: the vector at tPanelMgr+0x280, laid out like the one at +0x1d0 but of 20-byte
 // elements; only its erase (0x0060abb1) is known.
 struct fn_0060abb1_vector {
+    // MATCH-ONLY: the library vector's default constructor, inline.
+    explicit fn_0060abb1_vector(const std::allocator<fn_0060b3b0_element> &al = std::allocator<fn_0060b3b0_element>())
+        : m_allocator(al), m_first(0), m_last(0), m_end(0) {}
     ~fn_0060abb1_vector();	// 0x0060a9b2
     // HYPOTHESIS: erase(first, last), returning the iterator after the erased range.
     fn_0060b3b0_element *fn_0060abb1(fn_0060b3b0_element *first, fn_0060b3b0_element *last);
@@ -164,7 +188,7 @@ struct fn_0060abb1_vector {
         fn_inline_each(begin(), end());
         fn_0060abb1(begin(), end());
     }
-    char m_allocator;
+    std::allocator<fn_0060b3b0_element> m_allocator;
     fn_0060b3b0_element *m_first;
     fn_0060b3b0_element *m_last;
     fn_0060b3b0_element *m_end;
@@ -193,18 +217,31 @@ struct fn_0046aa10_message {
     int m_0x1c;
 };
 
-// HYPOTHESIS: value objects at +0x4c (0x2c bytes each), +0x174 and +0x234 (with a tString at
-// +0x18); the member at +0x1b4 (destroyed by 0x0060a8b8) and the object at +0x22c (deleted
-// through its virtual destructor) are otherwise unknown.
-struct c_tPanelMgr_value2c : public tValueBase { char m_18[0x14]; };
-struct c_tPanelMgr_value40 : public tValueBase { tString m_18; };
+// HYPOTHESIS: the member at +0x1b4 is a tree, set up by 0x0042511e and destroyed by 0x0060a8b8; the
+// word after it is known from three functions.
 struct c_tPanelMgr_1b4
 {
+	// MATCH-ONLY: the library map's constructor, inline, as for the container at +0x1f0.
+	explicit c_tPanelMgr_1b4(const std::less<int> &pred = std::less<int>(), const std::allocator<int> &al = std::allocator<int>())
+	{
+		*(std::allocator<int> *)&m_00[0] = al;
+		*(std::less<int> *)&m_00[1] = pred;
+		*(bool *)&m_00[0xc] = false;
+		((fn_0042511e_tree *)this)->fn_0042511e();
+	}
 	~c_tPanelMgr_1b4();
 	char m_00[0x14];
 	int m_14;	// 0x00609bb2, 0x00609bce
 };
+// HYPOTHESIS: two 16-bit words the constructor (0x00607dd4) clears together.
+struct c_tPanelMgr_27a
+{
+	c_tPanelMgr_27a() : m_00(0), m_02(0) {}
+	short m_00;
+	short m_02;
+};
 struct c_tPanelMgr_22c { virtual ~c_tPanelMgr_22c(); };
+struct c_tPanelMgr_16c { virtual ~c_tPanelMgr_16c(); };
 
 // 0x00469d7b (unsorted/tGameState.cpp): assigns the string at 0x0090db10.
 void fn_00469d7b(const std::string &s);
@@ -242,6 +279,7 @@ public:
     void fn_00609e57(int arg);
     void fn_006099f1();
     void fn_006094c7();
+    void fn_00609ed4();	// a jump to 0x006094c7
     void fn_0060a690();
     void fn_006091ef(int arg);
     void fn_00609cfc(fn_0046aa10_message msg);
@@ -252,19 +290,24 @@ public:
     // at +0x218.
     void fn_00609ecc();
     void fn_00609ed9(const std::string &name);
+    // HYPOTHESIS: tPanelMgr's, like its neighbours; 0x005ebc34 passes it a campaign event's string.
+    void fn_00609ef7(const std::string &name);
     fn_005ed4ad_object *fn_0060a500();
     // HYPOTHESIS: 0x00424ee1 destroys 0x28-byte elements by a virtual destructor: strings.
     std::vector<tString> m_0x00c[4];
-    c_tPanelMgr_value2c m_0x04c[4];
+    tDropListData m_0x04c[4];
     // HYPOTHESIS: a flag, cleared by vfunction4.
     bool m_0x0fc;
     char m_0x0fd[0x03];
     fn_004d290d_object m_0x100;
     bool m_0x164;
-    char m_0x165[0x0b];
+    char m_0x165[0x03];
+    // HYPOTHESIS: a word for the switch and an owned object, both released by vfunction20.
+    int m_0x168;
+    c_tPanelMgr_16c *m_0x16c;
     bool m_0x170;
     char m_0x171[0x03];
-    c_tPanelMgr_value40 m_0x174;
+    tValueI<tString> m_0x174;
     c_tPanelMgr_1b4 m_0x1b4;
     int m_0x1cc;
     fn_00571a69_vector m_0x1d0;
@@ -281,11 +324,14 @@ public:
     int m_0x220;
     bool m_0x224;
     bool m_0x225;
-    char m_0x226[0x06];
-    c_tPanelMgr_22c *m_0x22c;
+    char m_0x226[0x02];
+    int m_0x228;
+    tMetaClientBriefing *m_0x22c;
     char m_0x230[0x04];
-    c_tPanelMgr_value40 m_0x234;
-    char m_0x274[0x0c];
+    tValueI<tString> m_0x234;
+    char m_0x274[0x06];
+    c_tPanelMgr_27a m_0x27a;
+    char m_0x27e[0x02];
     fn_0060abb1_vector m_0x280;
     bool m_0x290;
 };

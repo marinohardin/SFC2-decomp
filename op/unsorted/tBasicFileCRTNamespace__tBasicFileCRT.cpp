@@ -55,6 +55,66 @@ inline tBasicFileCRT::tBasicFileCRT() : mFile( 0 )
 {
 }
 
+// Turns forward slashes into backslashes in place.
+// HYPOTHESIS: an inline helper of the original source, the counterpart of the one 0x0066d370
+// expands; the name is this project's own.
+static inline void fn_0066cfa0_toBackslashes(char* path)
+{
+    char* src = path;
+    char* dst = path;
+    for (;;) {
+        char c = *src++;
+        if (c == '/')
+            c = '\\';
+        *dst++ = c;
+        if (!c)
+            break;
+    }
+}
+
+// HYPOTHESIS: an inline helper of the original source: true for "/..." and "x:/...". The name
+// is this project's own.
+static inline bool fn_0066cfa0_isAbsolute(const char* name)
+{
+    return name[0] == '/' || (name[0] && name[1] == ':' && name[2] == '/');
+}
+
+// FUNCTION: STARFLEETOP 0x0066cfa0
+unsigned char tBasicFileCRT::mOpenForRead(const char* name)
+{
+    char path[512];
+
+    mClose();
+    if (fn_0066cfa0_isAbsolute(name)) {
+        strcpy(path, name);
+    } else {
+        strcpy(path, fStartDir);
+        strcat(path, "/");
+        strcat(path, name);
+    }
+    fn_0066cfa0_toBackslashes(path);
+    mFile = fopen(path, "rb");
+    return mFile != 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0066d0b0
+unsigned char tBasicFileCRT::mOpenForWrite(const char* name)
+{
+    char path[512];
+
+    mClose();
+    if (fn_0066cfa0_isAbsolute(name)) {
+        strcpy(path, name);
+    } else {
+        strcpy(path, fStartDir);
+        strcat(path, "/");
+        strcat(path, name);
+    }
+    fn_0066cfa0_toBackslashes(path);
+    mFile = fopen(path, "wb");
+    return mFile != 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0066d1c0
 unsigned char tBasicFileCRT::mClose()
 {

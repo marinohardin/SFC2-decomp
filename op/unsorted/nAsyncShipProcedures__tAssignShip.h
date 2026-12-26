@@ -22,11 +22,16 @@ namespace nAsyncShipProcedures { class tAssignShip : public nSwitch::tAsyncProce
 		void fn_00586b66( const nDataStore::tBuffer* buffer );
 		void fn_00586d0d( const nDataStore::tBuffer* buffer );
 		void fn_00586eae( const nDataStore::tBuffer* buffer );
+		// Asks for the ship to be created; the callbacks for messages 8 and 9 end in it.
+		void fn_00587100();
 
 	protected:
 		nStoredProcedureArguments::tRequestAssignShip field_44;
-		// HYPOTHESIS: not set by the constructor.
-		char field_7c[8];
+		// HYPOTHESIS: neither is set by the constructor. The callback for message 8 (0x005869aa)
+		// sets the value at +0x80; when it is 1, 0x00587100 multiplies two values of the request
+		// by the factor at +0x7c, which the callback for message 9 (0x00586ab4) sets.
+		float field_7c;
+		int32 field_80;
 		int32 field_84;
 	};
 }

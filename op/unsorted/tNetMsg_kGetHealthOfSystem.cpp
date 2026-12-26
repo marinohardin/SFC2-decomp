@@ -10,18 +10,18 @@
 
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: one int at 0x4, from the stores of the two functions below; its name is unknown.
-struct tNetMsg_kGetHealthOfSystem: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
+#include "unsorted/tNetMsg_kGetHealthOfSystem.h"
 
-	// HYPOTHESIS: the symbol table calls 0x00443089 and 0x004430f9 destructors, but they take
-	// an argument; each runs locally or sends the message on.
-	void fn_00443089( int a );
-	void fn_004430f9( int a );
 
-	int field_0x4;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00443089
 void tNetMsg_kGetHealthOfSystem::fn_00443089( int a )

@@ -36,6 +36,11 @@ inline int32u tPerformanceCounter::GetElapsedMicroseconds() const
 }
 
 #include "Common/Exceptions/Validate.h"
+// MATCH-ONLY: a unit that never builds a tPerformanceCounter may leave the constructor's body out;
+// the pinned compiler stops without a message on AsyncMissionProcedures_MatchCharacterProcedure.cpp
+// when it reads that file there.
+#if !defined( PERFORMANCECOUNTER_NO_CONSTRUCTOR_BODY )
 #include "Common/Timer/PerformanceCounter.inl"
+#endif
 
 #endif

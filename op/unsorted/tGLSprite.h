@@ -14,7 +14,7 @@ class tGLSprite
 {
 public:
 	tGLSprite() : field_04( (tGLPixFmt::ePixFmtID)0 ) { mResetDataMembers(); }
-	virtual ~tGLSprite() { mDone(); }    // +0x00 0x004b6447, the body is 0x004b6413
+	virtual ~tGLSprite();    // +0x00 0x004b6447, the body is 0x004b6413
 
 	// Compresses the surface's bits (CompressSprite, 0x006b5ff0) for the given pixel format.
 	virtual unsigned char mSetImageData( const tGLPixFmt& pixFmt, tGLSurface *surface, unsigned char param_3, unsigned int param_4 );    // +0x04 0x006a6800
@@ -42,6 +42,14 @@ protected:
 	unsigned char	field_58;
 	void		*field_5c;    // field_44 row pointers, then the rows
 };
+
+// Inline in the original; unsorted/fn_004B63A2.cpp emits the one claimed here.
+// FUNCTION: STARFLEETOP 0x004b6447
+// FUNCTION: STARFLEETOP 0x004b6413
+inline tGLSprite::~tGLSprite()
+{
+	mDone();
+}
 
 typedef char tGLSprite_size_is_0x60[ sizeof( tGLSprite ) == 0x60 ? 1 : -1 ];
 

@@ -27,19 +27,19 @@ class tCurrentTime;
 long __fastcall fn_005c7fb3(char* param_1);
 long __fastcall fn_005c7fb7(tCurrentTime* param_1);
 
-namespace nStoredProcedureArguments { class tGetPoliticalTensionRequest::tGetPoliticalTensionResponse : public nSwitch::tResponse
-	{
-	public:
-		tGetPoliticalTensionResponse();
-		// HYPOTHESIS: the parameter types; the bytes show two objects passed by address.
-		tGetPoliticalTensionResponse( const tGetPoliticalTensionRequest& request, tPoliticalTensionMatrix& matrix );
-		virtual ~tGetPoliticalTensionResponse();
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
+#include "unsorted/tGetPoliticalTensionResponse.h"
 
-		std::string field_10;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054b855
 nStoredProcedureArguments::tGetPoliticalTensionRequest::tGetPoliticalTensionResponse::tGetPoliticalTensionResponse()

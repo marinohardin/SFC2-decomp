@@ -15,6 +15,7 @@ public:
 
 protected:
 	void fn_00562fc3( const nDataStore::tBuffer* pBuffer );
+	void fn_00562fea( const nDataStore::tBuffer* pBuffer );
 };
 
 }

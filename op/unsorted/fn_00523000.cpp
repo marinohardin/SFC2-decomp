@@ -25,26 +25,6 @@ public:
 	tObject_005235a7 *fn_0051c210(fn_004e2b02_ship_type *pShip);
 };
 
-// FUNCTION: STARFLEETOP 0x0052294d
-// HYPOTHESIS: takes the new entity and the one whose fleet ID (+0x60) is looked up; a member of
-// fn_0090bed4_Object whose declaration is not in the header yet, so it stands as a fastcall.
-char __fastcall fn_0052294d(fn_0090bed4_Object* self, int, tEntity* pNew, vfunction33_result* pOwner)
-{
-	tID id = ((tEntityMgr*)&gObject_008e1060)->mGetNextHostID();
-	pNew->fID = id;
-	gObject_008e1060.mAddEntity(pNew);
-	pOwner->fn_00410227(id);
-	pOwner->field_5c = 1;
-	tObject_0051c7af* pObject = self->fn_00523543(pOwner->field_60);
-	if (pObject == 0)
-		return 0;
-	pObject->fn_0051c5f2(id);
-	int ownerID = pOwner->field_1c;
-	if (gObject_008e1060.fn_00525081() == ownerID)
-		self->fn_00522c46((tEntity*)pOwner);
-	return 1;
-}
-
 // FUNCTION: STARFLEETOP 0x00523027
 bool fn_0090bed4_Object::fn_00523027(int param_1, int param_2)
 {
@@ -211,15 +191,19 @@ tAIData *fn_0090bed4_Object::fn_0052327e(int param_1, char param_2)
 			if (!param_2 && m_16dc[pData->m_10 * 12] != 0)
 				m_16dc[pData->m_10 * 12] = 0;
 			return pData;
+		} else {
+			unsigned char slot = fn_00523370(param_1, param_2);
+			if (slot != 0xff) {
+				tAIData *pNew = new tAIData(slot, param_1);
+				((vfunction33_result *) pObject)->fn_00410239((int) pNew);
+				return pNew;
+			} else {
+				return NULL;
+			}
 		}
-		char slot = fn_00523370(param_1, param_2);
-		if (slot != -1) {
-			pData = new tAIData(slot, param_1);
-			pObject->fn_00410239(pData);
-			return pData;
-		}
+	} else {
+		return NULL;
 	}
-	return NULL;
 }
 
 // FUNCTION: STARFLEETOP 0x00523344
@@ -402,24 +386,24 @@ void fn_0090bed4_Object::fn_005235e5(fn_0090bed4_Object *pThis, char param_2, in
 }
 
 // HYPOTHESIS: a 16-byte element whose constructor is 0x005224e8; its fields are unknown.
-class tObject_005224e8
-{
-public:
-	tObject_005224e8();
+#include "unsorted/tObject_005224e8.h"
 
-	char m_pad0000[0x10];
-};
+
+
+
+
+
 
 // HYPOTHESIS: 0x00523644 constructs 32 of the elements above and clears the count after them.
-class tObject_00523644
-{
-public:
-	tObject_00523644();
-	void fn_00523668(int index);
+#include "unsorted/tObject_00523644.h"
 
-	tObject_005224e8 m_0000[32];
-	int m_200;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00523644
 tObject_00523644::tObject_00523644()

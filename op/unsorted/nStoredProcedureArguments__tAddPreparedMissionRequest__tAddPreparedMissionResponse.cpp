@@ -19,3 +19,5 @@ tAddPreparedMissionRequest::tAddPreparedMissionResponse::tAddPreparedMissionResp
 };
 
 // FUNCTION: STARFLEETOP 0x0054f819 ??_GtAddPreparedMissionResponse@tAddPreparedMissionRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0054f835 ??1tAddPreparedMissionResponse@tAddPreparedMissionRequest@nStoredProcedureArguments@@UAE@XZ

@@ -107,25 +107,27 @@ extern const float g_007aa55c = 0.046875f;
 extern const float g_007aa560 = 2.0f;
 
 // HYPOTHESIS: a member of the N = 12 instance, like 0x004fa526; returns cell (row, column)
-// turned by an angle from its weight and the clock.
+// turned by an angle from its weight and the clock. s first holds half the grid, then the sine,
+// as in 0x004fc104.
 // FUNCTION: STARFLEETOP 0x004fa58f
 template<>
 tPoint2 tHypermass<12>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float x = ((int) param_3 - n * 0.5f) * field_10;
+	float s = n * 0.5f;
+	float x = ((int) param_3 - s) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - n * 0.5f) * field_10;
+	float y = ((int) param_2 - s) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	float s = (float) sin(field_1c[param_2 * 12 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	s = (float) sin(field_1c[param_2 * 12 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	double c = fn_00737fa4(field_1c[param_2 * 12 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
 	p.x = x * s - y * c;
-	p.y = y * s + x * c;
+	p.y = x * c + y * s;
 	return p;
 }
 
@@ -244,19 +246,20 @@ template<>
 tPoint2 tHypermass<16>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float x = ((int) param_3 - n * 0.5f) * field_10;
+	float s = n * 0.5f;
+	float x = ((int) param_3 - s) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - n * 0.5f) * field_10;
+	float y = ((int) param_2 - s) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	float s = (float) sin(field_1c[param_2 * 16 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	s = (float) sin(field_1c[param_2 * 16 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	double c = fn_00737fa4(field_1c[param_2 * 16 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
 	p.x = x * s - y * c;
-	p.y = y * s + x * c;
+	p.y = x * c + y * s;
 	return p;
 }
 
@@ -365,19 +368,20 @@ template<>
 tPoint2 tHypermass<20>::fn_004fa58f(unsigned int param_2, unsigned int param_3)
 {
 	int n = field_04;
-	float x = ((int) param_3 - n * 0.5f) * field_10;
+	float s = n * 0.5f;
+	float x = ((int) param_3 - s) * field_10;
 	x *= g_007aa558;
-	float y = ((int) param_2 - n * 0.5f) * field_10;
+	float y = ((int) param_2 - s) * field_10;
 	y *= g_007aa55c;
 	if (param_2 >= n)
 		param_2 -= n;
 	if (param_3 >= n)
 		param_3 -= n;
-	float s = (float) sin(field_1c[param_2 * 20 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
+	s = (float) sin(field_1c[param_2 * 20 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	double c = fn_00737fa4(field_1c[param_2 * 20 + param_3][3] * g_007aa554 + g_0092f61c * g_007aa550);
 	tPoint2 p;
 	p.x = x * s - y * c;
-	p.y = y * s + x * c;
+	p.y = x * c + y * s;
 	return p;
 }
 

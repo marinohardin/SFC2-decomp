@@ -20,10 +20,14 @@ public:
 	float	x, y, z;
 
 public:
+#ifdef TPOINT3_OUT_OF_CLASS_CONSTRUCTOR	// MATCH-ONLY: for its claim, in tEntity_Weapon.cpp alone; in every unit it changes 0x004dae0e
+	inline tPoint3(const float aX, const float aY, const float aZ);
+#else
 	inline tPoint3(const float aX, const float aY, const float aZ)
 	{
 		x = aX; y = aY; z = aZ;
 	}
+#endif
 	inline tPoint3(const tPoint3 &p);	// defined below the struct
 	inline tPoint3()
 	{
@@ -67,6 +71,14 @@ public:
 	unsigned char operator!=(const tPoint3 &a) const;    // STARFLEETOP 0x0069b350
 #endif
 };
+
+#ifdef TPOINT3_OUT_OF_CLASS_CONSTRUCTOR
+// FUNCTION: STARFLEETOP 0x0041c983
+inline tPoint3::tPoint3(const float aX, const float aY, const float aZ)
+{
+	x = aX; y = aY; z = aZ;
+}
+#endif
 
 // Out of line in unsorted/fn_00412F08.cpp.
 // FUNCTION: STARFLEETOP 0x00412f08

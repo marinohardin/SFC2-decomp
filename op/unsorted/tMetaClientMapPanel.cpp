@@ -9,6 +9,8 @@
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tRequestLogonInformation.h"
 #include "unsorted/nAsyncClientMapProcedures__tTurnBreak.h"
 #include "unsorted/nAsyncClientMapProcedures__tPlayerChange.h"
+#include "unsorted/nAsyncClientMapProcedures__tInitialize.h"
+#include "unsorted/nAsyncClientMapProcedures__tReceiveMapData.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tMoveResponse.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tGetEmpireInfo.h"
 #include "Source/MetaClient/MetaClientMap/AsyncClientMapProcedures/nAsyncClientMapProcedures__tUpdateFleetIcons.h"
@@ -92,6 +94,50 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+// MATCH-ONLY: the SDK's inline tOptex destructor, as in MetaViewPortHandler.cpp; defined before its
+// first use so the compiler knows it cannot throw and sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tNotifierAgent.h"
+#include "Common/Thread/AccessPointer.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as in MetaViewPortHandler.cpp.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
+
+// HYPOTHESIS: the word slot 8 returns the address of starts the relay's tUniqueName.
+// FUNCTION: STARFLEETOP 0x005e51db
+bool tMetaClientMapPanel::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_dc );
+	fn_005d3c14();
+	{
+		tNotifierAgent agent;
+		agent.fn_005cc58a( *(const nSwitch::tUniqueName*) fn_slot8(), 7, ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+	}
+	guard.Leave();
+	return false;
+}
+
 // HYPOTHESIS: seven of the callbacks are claimed with the type of the procedure they make, hence
 // the casts.
 // FUNCTION: STARFLEETOP 0x005e5296
@@ -117,6 +163,22 @@ void tMetaClientMapPanel::fn_005e5430( nAsyncClientMapProcedures::tTurnBreak** o
 {
 	tOptex::tGuard guard( &field_dc );
 	*out = new nAsyncClientMapProcedures::tTurnBreak( this );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430; the relay's class is the one the constructor takes.
+// FUNCTION: STARFLEETOP 0x005e5497
+void tMetaClientMapPanel::fn_005e5497( nSwitch::tAsyncProcedure** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tInitialize( reinterpret_cast<fn_005e5bd7_class*>( this ) );
+}
+
+// HYPOTHESIS: a member of the panel, as 0x005e5430.
+// FUNCTION: STARFLEETOP 0x005e54fb
+void tMetaClientMapPanel::fn_005e54fb( nSwitch::tAsyncProcedure** out )
+{
+	tOptex::tGuard guard( &field_dc );
+	*out = new nAsyncClientMapProcedures::tReceiveMapData( this );
 }
 
 // HYPOTHESIS: a member of the panel, as 0x005e5430 (it locks the optex at +0xdc).

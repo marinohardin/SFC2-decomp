@@ -509,7 +509,7 @@ void tHtmlParser::fn_00690a60()
 	else
 	{
 		f_40->fn_0068e8e0( anchor );
-		f_b4.push( 1 );
+		f_b4.push( (tCoopThread*)1 );
 	}
 }
 

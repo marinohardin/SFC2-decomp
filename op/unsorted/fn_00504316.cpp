@@ -26,21 +26,19 @@ void fn_00504316()
 
 
 
-// HYPOTHESIS: a one-byte registration object whose constructor (0x0040ce21) takes a string.
-class fn_0040ce21_holder
-{
-public:
-	fn_0040ce21_holder(const char* s);
-};
+#include "unsorted/tObject_0040ce21.h"
+
+
+
+
 
 extern const char g_00857bb0[];
 
 // FUNCTION: STARFLEETOP 0x00504339
-void fn_00504339()
+tFx_Probe *fn_00504339()
 {
-	static fn_0040ce21_holder holder(g_00857bb0);
-	tFx_Probe* probe = 0;
-	probe = new tFx_Probe;
+	static tObject_0040ce21 marker(g_00857bb0);
+	return new tFx_Probe;
 }
 
 // FUNCTION: STARFLEETOP 0x00504399

@@ -12,6 +12,8 @@ class tAccessPointer_0060422e
 {
 public:
 	tOptex	field_00;
+	void*	field_14;	// the guarded pointer
+	const void*	field_18;	// the wrapper that guards it
 	~tAccessPointer_0060422e();
 	void Done();
 };

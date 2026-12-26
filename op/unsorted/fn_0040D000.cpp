@@ -30,6 +30,8 @@ void fn_0040d3ab(tMinMaxFloat& value, tSFCStream& stream);
 void fn_0040d3ee(tMinMaxFloat& value, tSFCStream& stream);
 void fn_007364c0(char* dst, const char* src);
 void fn_007364d0(char* dst, const char* src);
+void fn_0040d924(int* p, tSFCStream& buf);
+void fn_0040d9bf(unsigned int* p, tSFCStream& buf);
 
 // HYPOTHESIS: parameter names and that the stream and the value are passed as references.
 // FUNCTION: STARFLEETOP 0x0040d0b2
@@ -67,6 +69,35 @@ void fn_0040d153(tMinMaxFloat* value, int param_1, int param_3)
 		fn_0040d172(value, param_1);
 	else
 		fn_0040d1b5(value, param_1);
+}
+
+// HYPOTHESIS: the second parameter is the stream; the floats are written as the 4-byte values
+// they are stored as.
+// FUNCTION: STARFLEETOP 0x0040d172
+void fn_0040d172(tMinMaxFloat* value, int param_1)
+{
+	int num;
+
+	num = *(int*)&value->m20;
+	fn_0040d924(&num, *(tSFCStream*)param_1);
+	num = *(int*)&value->m1c;
+	fn_0040d924(&num, *(tSFCStream*)param_1);
+	num = *(int*)&value->m18;
+	fn_0040d924(&num, *(tSFCStream*)param_1);
+}
+
+// HYPOTHESIS: the object is a tMinMaxInt, as in fn_0040d24d.
+// FUNCTION: STARFLEETOP 0x0040d1b5
+void fn_0040d1b5(tMinMaxFloat* value, int param_1)
+{
+	unsigned int num;
+
+	fn_0040d9bf(&num, *(tSFCStream*)param_1);
+	((tMinMaxInt*)value)->vfunction4(num);
+	fn_0040d9bf(&num, *(tSFCStream*)param_1);
+	((tMinMaxInt*)value)->vfunction3(num);
+	fn_0040d9bf(&num, *(tSFCStream*)param_1);
+	((tMinMaxInt*)value)->vfunction2(num);
 }
 
 // HYPOTHESIS: the third parameter of the caller is the stream; the floats are passed to the

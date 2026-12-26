@@ -13,6 +13,9 @@
 #include "unsorted/fn_005d91cc_object.h"
 #include "unsorted/tObject_005d6a66.h"
 
+// Defined in unsorted/fn_0055D000.cpp (0x0055d00d); declared before its first use.
+template<> std::wstring& std::wstring::assign( const std::wstring& _X, size_type _P, size_type _M );
+
 class fn_0045e63a_record;
 class fn_0046de28_object;
 class fn_005d5870_session;
@@ -46,6 +49,11 @@ public:
 	int fn_005d5d03();
 	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
 	int fn_005d5a0f();
+	// HYPOTHESIS: the numbers it puts in field_028 are ports: one configured value, or the default
+	// ones. The return types of the two members it calls are not known; it ignores them.
+	void fn_005d56b0( bool a1, bool a2 );
+	void fn_005d5fb4();
+	void fn_005d5d47();
 	// HYPOTHESIS: stops the session and deletes it and its listener.
 	void fn_005d5870();
 	// HYPOTHESIS: deletes field_1a8; the result is the address of field_0c4.

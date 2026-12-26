@@ -16,7 +16,7 @@ struct fn_00558621_Pair
 	fn_00558621_Pair(const fn_00558621_Pair& other);
 	// 0x005586ed; the symbol table names it nDatabase::tID::tID.
 	fn_00558621_Pair(const nDatabase::tID& a, const tShip& b);
-	~fn_00558621_Pair();
+	// The destructor (0x00558621) is implicit.
 };
 
 #endif // fn_00558621_Pair_h

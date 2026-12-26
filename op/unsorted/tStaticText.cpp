@@ -3,16 +3,62 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: only the members the deleting destructor needs; the class is declared nowhere else.
-class tStaticText
-{
-public:
-	virtual ~tStaticText();
-	tStaticText *scalar_deleting_destructor( unsigned char flags );
-};
+#define fn_tStaticText_cpp	// MATCH-ONLY: shows this unit tVisStateObject's inline twin constructor
+#include "unsorted/tVisStateObject.h"
+#include "unsorted/tFleetEntry.h"	// tVisNotifiee
+#include "unsorted/fn_0068a440_Object.h"
+#include "unsorted/tAsset.h"
+#include "unsorted/tValueI.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+class tSurface;
+
+// The class is in unsorted/fn_006868b0.h; empty lines keep the line numbers.
+#include "unsorted/fn_006868b0.h"
+
+
+
+
+
+
+
+
+
+
+// The class is in unsorted/tStaticText.h; empty lines keep the line numbers.
+#include "unsorted/tStaticText.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0068a840
+tStaticText::tStaticText() : tVisStateObject( fn_kInlineTwin )
+{
+	field_A0 = 0;
+	field_A4 = 0;
+	field_A8 = 0x80000000;
+}
+
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x0068a900
 tStaticText *tStaticText::scalar_deleting_destructor( unsigned char flags )
 {
@@ -20,4 +66,60 @@ tStaticText *tStaticText::scalar_deleting_destructor( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0068a920
+tString tStaticText::fn_0068a920()
+{
+	if ( field_0x4 )
+	{
+		tValueI<tString> *string = dynamic_cast< tValueI<tString> * >( field_0x4 );
+		if ( string )
+			return string->m18;
+
+		tValue<long> *integer = dynamic_cast< tValue<long> * >( field_0x4 );
+		if ( integer )
+		{
+			tString text;
+			text.mAppendInt32s( (long)*integer, 1 );
+			return text;
+		}
+	}
+	return g_0083b344;
+}
+
+// FUNCTION: STARFLEETOP 0x0068aa90
+tStaticText::~tStaticText()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0068ac60
+void tStaticText::vfunction37( tAsset *asset )
+{
+	tStaticTextAsset *text = dynamic_cast< tStaticTextAsset * >( asset );
+	// The original tests the asset here, not the result of the cast (as in 0x004cc48a).
+	if ( asset )
+	{
+		field_34.mSet( 0, 0, text->field_5C, text->field_5E );
+		field_48 = asset->field_04;
+		// HYPOTHESIS: the asset's members from +0x60 are one text object (tAsset.h).
+		fn_0068ab30( *(const fn_0068a440_Object *)&text->field_60 );
+		if ( field_D4.field_38 == 0 )
+			m08 = field_D4.field_0;
+		if ( m08.mStrLen() )
+			fn_00684920( m08 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068ad70
+void tStaticText::vfunction8( const tRect *area )
+{
+	if ( field_AC.mStrLen() && field_14 )
+		field_D4.fn_0068a700( field_14, field_AC, fn_006868b0( &field_34 ), 0, area );
+}
+
+// FUNCTION: STARFLEETOP 0x0068adc0
+void tStaticText::vfunction24( const tString &s )
+{
+	fn_0068acf0( s );
 }

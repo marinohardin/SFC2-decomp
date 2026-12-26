@@ -26,6 +26,9 @@ struct fn_005f74a6_entry
 class fn_005f77c6_object
 {
 public:
+	// MATCH-ONLY: the library container's default constructor, inline.
+	explicit fn_005f77c6_object( const std::allocator<fn_005f74a6_entry>& al = std::allocator<fn_005f74a6_entry>() )
+		: field_00( al ), field_04( 0 ), field_08( 0 ), field_0c( 0 ), field_10( 0 ) {}
 	void FUN_005f77c6( const fn_005f74a6_entry& value );
 	fn_005f74a6_entry& FUN_005f77a7();
 	void FUN_005f7897();
@@ -37,7 +40,7 @@ public:
 	// HYPOTHESIS: reports a length error (the analysis names it for length_error)
 	void FUN_005f7f20();
 
-	byte field_00[0x04];
+	std::allocator<fn_005f74a6_entry> field_00;
 	fn_005f74a6_entry** field_04; // HYPOTHESIS: the map of blocks of 170 entries
 	unsigned int field_08; // HYPOTHESIS: the map size
 	unsigned int field_0c; // HYPOTHESIS: the index of the first entry
@@ -49,6 +52,9 @@ public:
 class fn_005f7961_object
 {
 public:
+	// MATCH-ONLY: the library container's default constructor, inline.
+	explicit fn_005f7961_object( const std::allocator<fn_0055fe12_value>& al = std::allocator<fn_0055fe12_value>() )
+		: field_00( al ), field_04( 0 ), field_08( 0 ), field_0c( 0 ), field_10( 0 ) {}
 	void FUN_005f7961( const fn_0055fe12_value& value );
 	void FUN_005f7902();
 	void FUN_005f7c9d( unsigned int count ); // HYPOTHESIS: grows the block map
@@ -59,7 +65,7 @@ public:
 	// HYPOTHESIS: reports a length error (the analysis names it for length_error)
 	void FUN_005f7f7a();
 
-	byte field_00[0x04];
+	std::allocator<fn_0055fe12_value> field_00;
 	fn_0055fe12_value** field_04; // HYPOTHESIS: the map of blocks of 204 values
 	unsigned int field_08; // HYPOTHESIS: the map size
 	unsigned int field_0c; // HYPOTHESIS: the index of the first value

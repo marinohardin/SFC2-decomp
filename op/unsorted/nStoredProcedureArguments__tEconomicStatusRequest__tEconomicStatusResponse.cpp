@@ -18,6 +18,8 @@ tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse()
 
 // FUNCTION: STARFLEETOP 0x0054b44f ??_GtEconomicStatusResponse@tEconomicStatusRequest@nStoredProcedureArguments@@UAEPAXI@Z
 
+// FUNCTION: STARFLEETOP 0x0054b46b ??1tEconomicStatusResponse@tEconomicStatusRequest@nStoredProcedureArguments@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0054b4a0
 tEconomicStatusRequest::tEconomicStatusResponse::tEconomicStatusResponse( const tEmpireEconomicStatus& status, int32u param_2, int32u param_3 )
 	: nSwitch::tResponse( 0 ),

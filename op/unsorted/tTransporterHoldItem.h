@@ -10,6 +10,9 @@ class fn_0050d6a0_Stream;
 struct tTransporterHoldItem : public nDataStore::tStreamable
 {
 	tTransporterHoldItem() {}
+	// HYPOTHESIS: the vector's reader (0x004528e4) stores zero in both members before the vftable,
+	// as an initializer list does; the original may have one constructor with defaults.
+	tTransporterHoldItem( int a, int b ) : m_0c( a ), m_10( b ) {}
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );
 	int m_0c;
@@ -28,6 +31,18 @@ inline tTransporterHoldItem& tTransporterHoldItem::operator=( const tTransporter
 	m_0c = other.m_0c;
 	m_10 = other.m_10;
 	return *this;
+}
+
+#include <vector>
+#include "unsorted/tHexPoint.h"
+
+// MATCH-ONLY: the linker shares the body at 0x0042b0af between this vector's destructor and the
+// vector of tHexPoint's (both elements are 0x14 bytes with a virtual destructor), and it is claimed
+// under tHexPoint's name; the cast calls it by that name.
+typedef std::vector< tHexPoint > fn_0042b0af_type;
+template<> inline std::vector< tTransporterHoldItem >::~vector()
+{
+	( (fn_0042b0af_type *)this )->fn_0042b0af_type::~fn_0042b0af_type();
 }
 
 #endif

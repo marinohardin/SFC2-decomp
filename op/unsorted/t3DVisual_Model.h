@@ -17,7 +17,13 @@ struct tEntry_0042f918
 	tEntry_0042f918() {}
 
 	unsigned char mFlags;
-	char m01[0x13];
+	char m01[3];
+	// HYPOTHESIS: a colour's four bytes; 0x0042f51a sets each to 0xff when a texture loads.
+	unsigned char m04;
+	unsigned char m05;
+	unsigned char m06;
+	unsigned char m07;
+	char m08[0xc];
 	int m14;
 	int m18;
 	int m1c;

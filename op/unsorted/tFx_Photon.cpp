@@ -43,7 +43,7 @@ void tFx_Photon::vfunction2(void *a)
 	float r = g_0092f61c * 8.0f;
 	tMatrix model;
 	model.mIdentity();
-	model.mRotZRadians(2.0 * ((r - (int)r) * 3.14159265359));
+	model.mRotZRadians((r - (int)r) * kPi * 2.0);
 	model.mPostTranslate(pos.x, pos.y, pos.z);
 	view->mSetModelMtx(model);
 

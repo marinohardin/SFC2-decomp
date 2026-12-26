@@ -5,7 +5,7 @@
 #define tAIAdmiral_h 1
 
 #include "unsorted/tEntity.h"
-#include "unsorted/fn_005d6a72_list.h"
+#include <list>
 #include "unsorted/fn_005717f7_vector.h"
 
 class tObject_00423831_entity;
@@ -18,6 +18,38 @@ class fn_005257b2_Object
 {
 public:
 	void fn_005257b2();
+};
+
+// The node allocator of the list below, in unsorted/fn_005D6000.cpp.
+int* __stdcall fn_005d6b3c(int* a, int* b);
+
+// HYPOTHESIS: the list of the captains' requests (0x0051c280). The exe has one destructor for every
+// list of plain elements, claimed as std::list<int>'s (0x005d6a72), so this one has the library's
+// constructor (the allocator copied, an empty head node, no elements) and hands on its destruction.
+class fn_005d6b3c_list
+{
+public:
+	fn_005d6b3c_list(const std::allocator<int>& a = std::allocator<int>())
+		: m00(a), m04((int)(this->*fn_005d6b3c_member(fn_005d6b3c))(0, 0)), m08(0)
+	{
+	}
+	// MATCH-ONLY: the original calls 0x005d6b3c as a member of the list (its this in ecx, not
+	// read); it is claimed as a free function, so the call goes through a member pointer.
+	typedef int* (fn_005d6b3c_list::*fn_005d6b3c_method)(int*, int*);
+	static fn_005d6b3c_method fn_005d6b3c_member(int* (__stdcall *function)(int*, int*))
+	{
+		union
+		{
+			int* (__stdcall *function)(int*, int*);
+			fn_005d6b3c_method member;
+		} cast;
+		cast.function = function;
+		return cast.member;
+	}
+	~fn_005d6b3c_list() { typedef std::list<int> int_list; ((int_list*)this)->~int_list(); }
+	std::allocator<int> m00;
+	int m04;
+	int m08;
 };
 
 // HYPOTHESIS: a 0x1a0-byte record of the vectors 0x00522e86 walks: up to 50 pairs of IDs, their
@@ -85,14 +117,15 @@ public:
 	// HYPOTHESIS: the team the constructor is given; 0x0051bf99 passes it as the first team of the relation test.
 	int field_88;
 	// HYPOTHESIS: member types from the destructor's calls (0x005d6a72, 0x00571a7a); offsets from its this+N.
-	fn_005d6a72_list m_list8c;
+	std::list<int> m_list8c;
 	fn_005717f7_vector m_vector98;
-	char m_pad00a8[0xb0 - 0xa8];
+	// HYPOTHESIS: a double, by the constructor's 8-byte store of 0.
+	double field_a8;
 	// HYPOTHESIS: the team's vector of target records (0x0051bfdc), one of the pair at +0x1694 of
 	// the object at 0x0090bed4, and the index of the record picked from its sorted copy, -1 for none.
 	std::vector<fn_0051bfdc_Record> *m_pb0;
 	int field_b4;
-	fn_005d6a72_list m_listb8;
+	fn_005d6b3c_list m_listb8;
 	// HYPOTHESIS: one value for each team, indexed by team (0x0051bf99, 0x0051bfce); 20 fills the gap to m_p114.
 	int field_c4[20];
 	fn_005257b2_Object *m_p114;

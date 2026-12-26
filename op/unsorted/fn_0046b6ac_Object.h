@@ -18,7 +18,6 @@ class tSurface;
 // HYPOTHESIS: 0x0046b800 is also a member, from its adjacency and its store of the flag at 0x10.
 // HYPOTHESIS: 0x0046b650 is its constructor: it builds the vector that 0x0046b6ac destroys. The
 // four-short members are taken to be tRect from the order its default constructor stores them.
-// tState_Skirmish.h declares the same object as fn_0046b650_Object.
 class fn_0046b6ac_Object {
 public:
 	fn_0046b6ac_Object();
@@ -28,14 +27,19 @@ public:
 	void fn_0046b742();
 	void fn_0046b776();
 	void fn_0046b800( int value );
+	void fn_0046b96f();
 	void fn_0046b830( int param1 );
-	int fn_0046b995();
+	void fn_0046b995();
 	void fn_0046bacc();
+	void fn_0046bcbc( tSurface* surface, const tRect* clip );
 	tPoint fn_0046bdbf( int column, int row );
 	void fn_0046bb11();
 	void fn_0046bf4d( tSurface* surface, const tRect* clip, int param3 );
 	void fn_0046c055( tSurface* surface, const tRect* clip, int param3 );
+	void fn_0046c0bd( tSurface* surface, const tRect* clip );
 	bool fn_0046c167( int delta );
+	unsigned char fn_0046c18e( const tRect* target, int delta );
+	void fn_0046c34f( tSurface* surface, const tRect* clip );
 	void fn_0046bb9c(fn_0046bb58_Object item, int param2, int param3, bool param4, int param5 );
 	int m00;
 	tMapDisplay::tMapFrame* m04;

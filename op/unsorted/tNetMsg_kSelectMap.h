@@ -14,7 +14,8 @@ struct tNetMsg_kSelectMap: public tNetMsg
 {
 	tNetMsg_kSelectMap();
 	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int field_4;
+	short field_4;	// 0x0045a837 stores a word here, its last argument less one
+	short field_6;
 	int field_8;
 	int field_C;
 	tString field_10;

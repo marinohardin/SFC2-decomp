@@ -797,6 +797,11 @@ private:
 			_Refcnt( _Ptr ) = _FROZEN;
 	}
 	// Room for _N characters; false when the string is then empty. _Trim lets a large buffer go.
+	// MATCH-ONLY: left without its body where XSTRING_OUT_OF_LINE_GROW is defined, for the units that
+	// call the game's copy (0x00403dae) and must emit none of their own.
+#ifdef XSTRING_OUT_OF_LINE_GROW
+	bool _Grow( size_type _N, bool _Trim = false );
+#else
 	bool _Grow( size_type _N, bool _Trim = false )
 	{
 		if ( max_size() < _N )
@@ -836,6 +841,7 @@ private:
 			return ( true );
 		}
 	}
+#endif
 	static const _E* __cdecl _Nullstr()
 	{
 		static const _E _C = _E( 0 );

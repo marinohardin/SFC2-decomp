@@ -20,14 +20,20 @@ namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch
 		// Defined below by its qualified name: many classes declare a tResponse.
 		class tResponse;
 
-		// Constructors 0x00551023, 0x005510b5 and 0x005ec09e and destructor 0x00551080 (RTTI
-		// rows); their arguments are not recovered.
-		virtual ~tPushMatchedMission();
+		// Constructors 0x00551023, 0x005510b5 and 0x005ec09e (the implicit copy) and destructor
+		// 0x00551080 (RTTI rows). 0x005510b5 takes the mission by value and the long at +0x14c.
+		tPushMatchedMission();
+		tPushMatchedMission( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, tMatchedMission param_3, long param_4 );
+		// The destructor is implicit: 0x00551080 stores no vtable pointer.
 
 		// Slot 2 (0x00551138), the StreamIn slot that nSwitch::tRequestWithResponse still calls
 		// vfunction3: it streams m_18 in through the tStreamable operator>>, then, at object
 		// version 1, the long at +0x14c, which version 0 sets to 30000.
 		virtual void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: the original has only the one slot-2 override (vfunction3 here, because the
+		// base names it so); this declaration keeps the class instantiable (0x005ebfbe builds one)
+		// until the base declares tStreamable's StreamIn.
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		// HYPOTHESIS: a tMatchedMission, from its size alone.
 		tMatchedMission m_18;
@@ -41,6 +47,7 @@ class nStoredProcedureArguments::tPushMatchedMission::tResponse : public nDataSt
 	{
 	public:
 		tResponse();
+		tResponse( tSmartPtr<tObject_005d3679> address, int32 a2, int32 a3, bool a4, nDatabase::tID id );
 		// The destructor is the compiler's own; the original's deleting destructor is
 		// written out in the response's unit.
 		tResponse* scalar_deleting_destructor( unsigned char flags );

@@ -34,7 +34,7 @@ public:
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction13();
 	virtual float vfunction14();
-	virtual void vfunction15(long a, long b, long c);	// HYPOTHESIS: the argument types (an empty `ret 0xc`)
+	virtual void vfunction15(tPoint3 a);	// an empty `ret 0xc`; 0x0041dccf builds a point of three 0.25 in place
 
 	tFx_Base	*field_04;
 	tFx_Base	*field_08;
@@ -56,6 +56,7 @@ class tView3D;
 class fn_00501dcd_Object
 {
 public:
+	fn_00501dcd_Object() : m_20(false) {}
 	tPoint3 fn_00501dcd() const;
 	void fn_00501e02(tView3D *view, int frame, float scale, long type);	// HYPOTHESIS: the types (as slot 2 passes them)
 

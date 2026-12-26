@@ -48,6 +48,7 @@ public:
 	fn_00426988_Class(int aID);
 	~fn_00426988_Class();
 	void fn_00603dee(void** p);
+	void fn_00426aef(int aID, bool aFlag);
 	void fn_00426b63(int aID);
 	bool fn_00426bac(int aID);
 	fn_00524daa_Class* fn_00426bcc();

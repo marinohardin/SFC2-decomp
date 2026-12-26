@@ -8,8 +8,12 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/fn_0046090a_assign.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// Defined in unsorted/fn_0042A000.cpp.
+template<> std::vector< tServCharacter::tShipCache >& std::vector< tServCharacter::tShipCache >::operator=( const std::vector< tServCharacter::tShipCache >& _X );
 // Defined in unsorted/fn_0053D691.cpp.
 template<> std::vector< nDatabase::tID >::~vector();
 nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd_owner &value );
@@ -52,7 +56,7 @@ tServCharacter::tServCharacter( const tServCharacter& other )
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
 // copy (0x004296c8). It stands after the destructor above, which sets an unwind state before each
-// call of it, and before StreamOut, which sets none before its last one.
+// call of it, and before operator= and StreamOut, which set none before some of them.
 inline tOptex::~tOptex()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
@@ -77,16 +81,16 @@ template<> inline void tAccessPointer< std::vector< int >, tVectorWrapper >::Don
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
-// MATCH-ONLY: tOptex::tGuard, whose constructor StreamOut (0x0054231a) calls out of line
-// (0x0042a0e4); Optex.h defines it inline and VC6 would expand it here.
+// MATCH-ONLY: tOptex::tGuard, whose constructor operator= (0x00541f81) and StreamOut (0x0054231a)
+// call out of line (0x0042a0e4); Optex.h defines it inline and VC6 would expand it here.
 #include "unsorted/fn_0042a0e4_guard.h"
 
 
 
 
 
-// MATCH-ONLY: the SDK's tAccessPointer::operator*, which StreamOut (0x0054231a) expands once. VC6
-// expands a function that holds a guard only for __forceinline, which it ignores on the
+// MATCH-ONLY: the SDK's tAccessPointer::operator*, which operator= (0x00541f81) and StreamOut
+// (0x0054231a) each expand once. VC6 expands a function that holds a guard only for __forceinline, which it ignores on the
 // template's own member, so the body sits in a derived class.
 class fn_0054231a_pointer : public tVectorWrapper::iPtr
 {
@@ -97,6 +101,61 @@ public:
 		return *fPointer;
 	}
 };
+
+// The casts name the folded Lock and operator* by the types they are claimed with, and the wrapped
+// vectors by the types their assignments are claimed with. The original assigns the vector at
+// +0x5c twice.
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the guard's
+// destructor (0x00429a18), as for StreamOut below.
+// FUNCTION: STARFLEETOP 0x00541f81
+tServCharacter& tServCharacter::operator=( const tServCharacter& other )
+{
+	if( this == &other )
+		return *this;
+
+	tDatabaseObject::operator=( other );
+
+	if( !other.fn_005433e8() )
+	{
+		field_5c.Delete();
+		field_5c.SetPointer( new std::vector< fn_00544725_elem > );
+		(std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock()
+			= (const std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)other.field_5c ).Lock();
+		field_48 = other.field_48;
+		field_58 = other.field_58;
+		(std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock()
+			= (const std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)other.field_5c ).Lock();
+		field_74 = other.field_74;
+		field_84 = other.field_84;
+		field_94 = other.field_94;
+		field_98 = other.field_98;
+		field_ac = other.field_ac;
+		field_c0 = other.field_c0;
+	}
+
+	field_d0 = other.field_d0;
+	field_f0.Delete();
+	field_f0.SetPointer( new std::vector< int > );
+	(std::vector< tShipCache >&)*(fn_0054231a_pointer&)field_f0.Lock()
+		= (const std::vector< tShipCache >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)other.field_f0 ).Lock();
+	field_e0 = other.field_e0;
+	field_108 = other.field_108;
+	field_130 = other.field_130;
+	field_10c = other.field_10c;
+	field_138 = other.field_138;
+	field_13c = other.field_13c;
+	field_110 = other.field_110;
+	field_140 = other.field_140;
+	field_118 = other.field_118;
+	field_11c = other.field_11c;
+	field_148 = other.field_148;
+	field_14c = other.field_14c;
+	field_144 = other.field_144;
+	field_134 = other.field_134;
+	field_114 = other.field_114;
+
+	return *this;
+}
 
 // MATCH-ONLY: the SDK's inline signed and float writes. The unsigned one is left without its body,
 // so that the last writes of each statement call the copy at 0x00535919 as the original does.

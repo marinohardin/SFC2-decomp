@@ -5,6 +5,17 @@
 
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
+#include "unsorted/fn_00570754_owner.h"
+
+// HYPOTHESIS: the path the saved campaigns are kept under; the constructor below hands it to its
+// base as a string.
+extern const char* g_00865b34;
+
+// FUNCTION: STARFLEETOP 0x005764e2
+tSFCFileDatabaseMgr::tSFCFileDatabaseMgr()
+	: nDatabase::tFileDatabaseMgr(g_00865b34), m_0x1dc(false), m_0x1dd(false)
+{
+}
 
 // FUNCTION: STARFLEETOP 0x00576573
 // FUNCTION: STARFLEETOP 0x0057658f
@@ -17,6 +28,21 @@ void tSFCFileDatabaseMgr::SetPath(const std::string& path)
 {
 	m_0x1cc.clear();
 	tFileDatabaseMgr::SetPath(path);
+}
+
+// FUNCTION: STARFLEETOP 0x00576602
+nDatabase::tDatabase* tSFCFileDatabaseMgr::fn_00576602(const tCampaignInfo& campaignInfo)
+{
+	tDatabaseInfo info;
+	info.fField0c = campaignInfo.m_d4;
+	tFileDatabaseMgr::New(info);
+
+	// MATCH-ONLY: the casts name the class 0x00570754 is claimed on.
+	tCampaignInfo* newCampaignInfo = new tCampaignInfo(campaignInfo);
+	((fn_00570754_owner*)fField50)->fn_00570754((fn_00571018_object*)newCampaignInfo);
+	m_0x64 = *newCampaignInfo;
+
+	return fField50;
 }
 
 // MATCH-ONLY: instantiating these two here makes this unit emit its own std::string::append,

@@ -26,7 +26,7 @@ char *tState_Multiplayer::vfunction13()
 #include "unsorted/tNetMsg_kSetPlayerRace.h"
 
 #include "unsorted/fn_0042d5ff_owner.h"
-
+#include "unsorted/fn_00432316_owner.h"
 
 
 
@@ -190,6 +190,41 @@ void fn_0046f160()
 		}
 		i++;
 	} while ( i < 6 );
+}
+
+class tObject;
+void fn_004d32c4( const char *arg1 );
+void fn_00471a9a();
+
+// HYPOTHESIS: field_1f68 holds the names of the screens to leave, read as the library's vector of
+// pointers, whose erase is 0x00603dee.
+inline std::vector< void * > &fn_0046f197_names( fn_005717f7_vector &v )
+{
+	return *(std::vector< void * > *)&v;
+}
+
+// FUNCTION: STARFLEETOP 0x0046f197
+bool tState_Multiplayer::vfunction4()
+{
+	gObject_0092deb4->vfunction114( 1 );
+	if ( field_21fc )
+	{
+		fn_004d32c4( (const char *)field_0c );
+		return true;
+	}
+	( this->*fn_0046ed6a_state( fn_00471a9a ) )();
+	fn_004d3306( (long)"systemicons" );
+	fn_004d32c4( (const char *)field_0c );
+	while ( fn_0046f197_names( field_1f68 ).size() )
+	{
+		fn_004d32c4( (const char *)fn_0046f197_names( field_1f68 ).back() );
+		fn_0046f197_names( field_1f68 ).pop_back();
+	}
+	// MATCH-ONLY: the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	( (std::vector< tObject * > *)&field_1f68 )->erase( (tObject **)fn_0046f197_names( field_1f68 ).begin(), (tObject **)fn_0046f197_names( field_1f68 ).end() );
+	( gNetControl.*fn_0046ed6a_net( fn_004311f6 ) )();
+	gObject_0092deb4->vfunction38( field_21d0 );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0046f24b
@@ -356,7 +391,6 @@ done:
 // HYPOTHESIS: the section and key strings at 0x0083a2fc and 0x00849144 (their text is not recovered).
 extern char g_sz0083a2fc[];
 extern char g_sz00849144[];
-unsigned long fn_00432316();
 char *_itoa( int value, char *str, int radix );
 
 // FUNCTION: STARFLEETOP 0x004714b7
@@ -365,9 +399,10 @@ void tState_Multiplayer::vfunction6( int param_1 )
 	static int value = g_p008cc580->vfunction5( g_sz0083a2fc, g_sz00849144, 0 );
 	if ( value > 0 )
 	{
-		char buffer[ 0x34 ];
-		double now = (double)(unsigned long)fn_00432316();
-		tString text( _itoa( (int)now, buffer, 10 ) );
+		char buffer[ 50 ];
+		double now = ( (fn_00432316_owner *)&gNetControl )->fn_00432316();
+		_itoa( (int)now, buffer, 10 );
+		tString text( buffer );
 		field_e24 = text;
 	}
 }

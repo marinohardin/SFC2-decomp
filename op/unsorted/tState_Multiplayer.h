@@ -21,7 +21,11 @@ public:
 	// body at 0x0047296f
 	~fn_0047296f_entry();
 
-	char m00[0x5c];
+	// HYPOTHESIS: the two strings the destructor destroys, as C_004729a6_ship's.
+	char m00[8];
+	tString m08;
+	tString m30;
+	char m58[4];
 };
 
 namespace tState_Namespace_Multiplayer
@@ -65,6 +69,8 @@ public:
 	// HYPOTHESIS: 0x00472e88 makes an object (stored through the first argument) and returns its index.
 	int fn_00472e88( char **param_1, int param_2 );
 	void fn_00472356();
+	// HYPOTHESIS: takes the number of a player's control; adds a computer player's team or removes it.
+	void fn_004725e5( int param_1 );
 	// 0x00472136 copies 10 bytes from +0xe0 of the record 0x00432cea returns to +0x14, then
 	// calls fn_00472356.
 	void fn_00472136();
@@ -113,6 +119,8 @@ public:
 	// HYPOTHESIS: collects the ship names in use; no caller is known.
 	void fn_004731cb();
 	void fn_00470d4c();
+	// HYPOTHESIS: sends a player's BPV limit; the symbol table gives it to the message it builds.
+	void fn_00473243( int param_1, int param_2 );
 
 	int field_0c;
 	unsigned char field_10;

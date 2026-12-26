@@ -12,7 +12,9 @@
 
 
 
-fn_0060a59e_class* fn_00607d61();
+#include "unsorted/tAddressMgr.h"
+class fn_0060a54d_class;
+fn_0060a54d_class* fn_00607d61();
 
 // HYPOTHESIS: the message the panel handles; its class is not recovered. A type word at +0 and
 // a tID source at +8.
@@ -46,15 +48,16 @@ void tMetaClientPlayerListPanel::fn_00602e18( fn_00602e18_message* message )
 	if ( message )
 	{
 		// HYPOTHESIS: the original's validate text reads chatPanel.
-		nSwitch::tAddress* chatPanel = fn_00607d61()->fn_0060a59e();
+		nSwitch::tAddress* chatPanel = ( (fn_0060a59e_class*)fn_00607d61() )->fn_0060a59e();
 #line 361
 		validate( chatPanel );
 		switch ( message->field_00 )
 		{
 		case 2:
 		{
-			tGetClientCharacterRequest request( field_ac, 4, message->field_08.FUN_0042a9ba(), 1 );
-			field_cc->fn_00714020( fn_00607d61()->fn_0060a59e(), 8, &request );
+			fn_0042a480_object& character = message->field_08;
+			tGetClientCharacterRequest request( fMyAddress, 4, character.FUN_0042a9ba(), 1 );
+			( (nSwitch::tSwitch*)field_cc )->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress(), 8, &request );
 		}
 		}
 	}

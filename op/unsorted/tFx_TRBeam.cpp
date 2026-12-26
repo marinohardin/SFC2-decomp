@@ -5,6 +5,11 @@
 #include "unsorted/tFx_ESGLance.h"
 #include "unsorted/tApp3dBase.h"
 
+// The class has no destructor of its own; the constructor below emits its vftable.
+// FUNCTION: STARFLEETOP 0x004ec3e8 ??1tFx_TRBeam@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x004ed97d ??_GtFx_TRBeam@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00508115
 tFx_TRBeam::tFx_TRBeam()
 {

@@ -10,6 +10,28 @@
 
 extern tOSDisplayMgr &gOSDisplayMgr;    // 0x00c7c680
 
+// FUNCTION: STARFLEETOP 0x006b2ad0
+unsigned char tGDISurfMgr::mInitWindowed( unsigned int kBitDepth, unsigned int kBackWidth, unsigned int kBackHeight, void *pWnd, void * )
+{
+	mDone();
+
+	if ( !IsWindow( (HWND)pWnd ) )
+	{
+		field_0004 = 12;
+	}
+	else if ( mInitBackBuffer( kBitDepth, kBackWidth, kBackHeight ) )
+	{
+		field_0010 = (HWND)pWnd;
+		field_0004 = 0;
+		return 1;
+	}
+
+	return 0;
+}
+
+// MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
+// epilogue out twice. The original's file has mEnumDispModes (0x006b2860) and mInitFullScreenBitBlt
+// (0x006b2890) before it; once one of them is written here, this moves back above mInitWindowed.
 // FUNCTION: STARFLEETOP 0x006b29c0
 unsigned char tGDISurfMgr::mInitBackBuffer( unsigned int kBitDepth, unsigned int kBackWidth, unsigned int kBackHeight )
 {
@@ -41,29 +63,12 @@ unsigned char tGDISurfMgr::mInitBackBuffer( unsigned int kBitDepth, unsigned int
 	tGLPixFmt pixFmt( (tGLPixFmt::ePixFmtID)0 );
 	pixFmt.mSetFormatRGB( kBitDepth, redMask, greenMask, blueMask, 0 );
 	field_000c = mCreateSurface( pixFmt, kBackWidth, kBackHeight, 1 );
-	if ( field_000c )
-		return 1;
-	mDone();
-	return 0;
-}
-
-// FUNCTION: STARFLEETOP 0x006b2ad0
-unsigned char tGDISurfMgr::mInitWindowed( unsigned int kBitDepth, unsigned int kBackWidth, unsigned int kBackHeight, void *pWnd, void * )
-{
-	mDone();
-
-	if ( !IsWindow( (HWND)pWnd ) )
+	if ( !field_000c )
 	{
-		field_0004 = 12;
+		mDone();
+		return 0;
 	}
-	else if ( mInitBackBuffer( kBitDepth, kBackWidth, kBackHeight ) )
-	{
-		field_0010 = (HWND)pWnd;
-		field_0004 = 0;
-		return 1;
-	}
-
-	return 0;
+	return 1;
 }
 
 // Inline: mTrueRelease (0x006b3200) holds the destructor with this body expanded in it.

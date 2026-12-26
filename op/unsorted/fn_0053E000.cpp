@@ -33,6 +33,15 @@ std::vector< nDatabase::tID > fn_0053e07f_use( const std::vector< nDatabase::tID
 	return x;
 }
 
+// The library's vector assignment for nDatabase::tID (0x0053e0e7) is in this header.
+#include "unsorted/fn_0053e0e7_assign.h"
+
+// MATCH-ONLY: never called; it makes the compiler emit the assignment above out of line.
+void fn_0053e0e7_use( std::vector< nDatabase::tID >& a, const std::vector< nDatabase::tID >& b )
+{
+	a = b;
+}
+
 // The compiler's implicit copy assignment of tDateAndTime.
 // FUNCTION: STARFLEETOP 0x0053e29e ??4tDateAndTime@@QAEAAV0@ABV0@@Z
 //

@@ -10,6 +10,7 @@
 #include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+class fn_005d8703_ptr;
 class fn_00713a20_e4_object;
 class fn_00713a20_e8_object;
 class fn_00714cb0_elem;
@@ -57,6 +58,12 @@ namespace nSwitch
 		// passes NULL for the object.
 		void fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object );
 		void fn_00714020( tAddress* destination, int flags, const nDataStore::tStreamable* object );
+		// HYPOTHESIS: takes an address's switch ID and returns the reference-counted object whose
+		// text 0x0059a17e waits for.
+		fn_005d8703_ptr fn_00714190( int32u switchID );
+		// HYPOTHESIS: 0x00609c09 passes a word kept beside an object it then deletes; its type is
+		// not recovered.
+		void fn_00714150( int param_1 );
 
 	protected:
 		// The members the constructor fills after tDataHandler's 0xb4 bytes.

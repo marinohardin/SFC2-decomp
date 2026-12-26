@@ -16,6 +16,10 @@ namespace nAsyncChatPanelProcedures { class tInitialize : public nSwitch::tAsync
 		tInitialize( void* relay, void* param_2 );
 		virtual ~tInitialize();
 		virtual void vfunction5();
+		// HYPOTHESIS: the handlers the constructor registers for the messages 0, 2 and 1.
+		void fn_005f6ef7( const nDataStore::tBuffer* pBuffer );
+		void fn_005f6fa2( const nDataStore::tBuffer* pBuffer );
+		void fn_005f7113( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to (the constructor stores its first argument).

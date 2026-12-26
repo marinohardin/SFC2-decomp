@@ -14,12 +14,14 @@ public:
 	fn_0060f640_str( const char * s );
 	// HYPOTHESIS: 0x0060f670, between this class's functions, is its copy constructor.
 	fn_0060f640_str( const fn_0060f640_str & other );
-	~fn_0060f640_str();
+	virtual ~fn_0060f640_str();
 	fn_0060f640_str &fn_0060f810( const char * s );
 	const char *fn_0060f6d0();
 	int fn_0060f6e0();	// HYPOTHESIS: zero when the string is empty
+	bool fn_0060f6f0( const fn_0060f640_str & other ) const;
 
-	char	pad00[0xc];
+	char*	m04;
+	int	m08;
 };
 
 #endif // fn_0060f640_str_h

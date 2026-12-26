@@ -21,19 +21,18 @@ inline tOptex::tGuard::~tGuard()
 // The database object and its storage are in unsorted/fn_00571018_object.h; empty lines keep the line numbers.
 #include "unsorted/fn_00571018_object.h"
 #include "unsorted/fn_00715ac0_object.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized as unsorted/fn_00461000.cpp does: the
+// original sets no unwind state before it destroys a string.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
 
 
 
@@ -240,9 +239,9 @@ bool fn_00571648_owner::fn_0057165f(int a)
 	return less;
 }
 // HYPOTHESIS: unrecovered class pair: a polymorphic base (vtable 0x007b2ba0) whose destructor
-// adds no unwind state, two longs at +8 and +0xc, and in the derived class (vtable 0x007b2b98)
-// a std::string at +0x10 copied from the by-value parameter. The base's virtual slots are not
-// recovered.
+// adds no unwind state, two longs at +8 and +0xc, and further down the chain a std::string
+// at +0x10 copied from the by-value parameter (see fn_00571676_value below). The base's
+// virtual slots are not recovered.
 class fn_00571676_base {
 public:
 	fn_00571676_base(long a, long b) : fn_00571676_a(a), fn_00571676_b(b) {}
@@ -251,16 +250,24 @@ public:
 	long fn_00571676_a;
 	long fn_00571676_b;
 };
-class fn_00571676_owner : public fn_00571676_base {
+// HYPOTHESIS: the string sits in a middle class (its vtable 0x007b2ba0), and the outer class
+// (0x007b2b98) adds no member.
+class fn_00571676_value : public fn_00571676_base {
+public:
+	fn_00571676_value(long a, long b, const std::string& s) : fn_00571676_base(a, b), fn_00571676_str(s) {}
+	virtual void vfunction0();
+	std::string fn_00571676_str;
+};
+class fn_00571676_owner : public fn_00571676_value {
 public:
 	fn_00571676_owner(long a, long b, std::string s);
-	std::string fn_00571676_str;
+	virtual void vfunction0();
 	bool fn_005716e0(int a);
 };
 
 // FUNCTION: STARFLEETOP 0x00571676
 fn_00571676_owner::fn_00571676_owner(long a, long b, std::string s)
-	: fn_00571676_base(a, b), fn_00571676_str(s)
+	: fn_00571676_value(a, b, s)
 {
 }
 // HYPOTHESIS: stand-in for the callee's object type; the call is a thiscall.
@@ -274,9 +281,8 @@ public:
 bool fn_00571676_owner::fn_005716e0(int a)
 {
 	typedef std::string (fn_005716e0_target::*fn_get_t)();
-	if ((((fn_005716e0_target*)(fn_00571676_b + a))->*(*(fn_get_t*)&fn_00571676_a))() == fn_00571676_str)
-		return true;
-	return false;
+	bool same = (((fn_005716e0_target*)(fn_00571676_b + a))->*(*(fn_get_t*)&fn_00571676_a))() == fn_00571676_str;
+	return same ? true : false;
 }
 // HYPOTHESIS: stands in for tHexPoint (0x14 bytes, copy constructor 0x005b6973, destructor 0x005b6a36), declared only inside unsorted/tClientCharacter.cpp; the symbols differ until it moves to a header.
 class fn_00571734_point {
@@ -615,8 +621,8 @@ void fn_00571a58_owner::fn_00571aab(int arg)
 	fn_005720aa(fn_00571a58_ptr, 1, arg);
 }
 
-// HYPOTHESIS: a forwarding member like 0x00571a58; 0x005722e0 takes the object at +8, a constant 1 and the argument.
-void __stdcall fn_005722e0(fn_00571a58_inner* inner, int flag, int arg);
+// HYPOTHESIS: a forwarding member like 0x00571a58; 0x005722e0 is the insert for tPoliticalTensionMatrix,
+// a member of the same class (fn_00571a58_owner.h).
 
 // FUNCTION: STARFLEETOP 0x00571abc
 void fn_00571a58_owner::fn_00571abc(int arg)
@@ -624,8 +630,8 @@ void fn_00571a58_owner::fn_00571abc(int arg)
 	fn_005722e0(fn_00571a58_ptr, 1, arg);
 }
 
-// HYPOTHESIS: a forwarding member like 0x00571a58; 0x0057253a takes the object at +8, a constant 1 and the argument.
-void __stdcall fn_0057253a(fn_00571a58_inner* inner, int flag, int arg);
+// HYPOTHESIS: a forwarding member like 0x00571a58; 0x0057253a is the insert for tNewsStory,
+// a member of the same class (fn_00571a58_owner.h).
 
 // FUNCTION: STARFLEETOP 0x00571acd
 void fn_00571a58_owner::fn_00571acd(int arg)

@@ -4,7 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
-#include "unsorted/fn_007225a0_object.h"
+#include "unsorted/tLanguageTag.h"
 extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/fn_006d2e00_tree.h"
@@ -20,7 +20,7 @@ struct fn_00721040_impl : public fn_00613c70_tree
 		{
 			_Erase( _Right( next ) );
 			next = _Left( next );
-			((fn_007225a0_object *)&_Value( root ))->fn_007225a0( 0 );	// the pair's deleting destructor
+			std::_Destroy( &_Value( root ) );	// calls the pair's deleting destructor (0x007225a0)
 			_Freenode( root );
 		}
 	}

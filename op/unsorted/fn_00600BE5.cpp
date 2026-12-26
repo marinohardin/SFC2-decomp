@@ -3,24 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: an owning-pointer holder (auto_ptr style); class and names are not known.
-class fn_00600be5_target
-{
-public:
-	virtual void vfunction0();
-	virtual ~fn_00600be5_target();
-};
+#include "unsorted/fn_00600be5_holder.h"
+// The classes are in the header; empty lines keep the line numbers.
 
-struct fn_00600be5_holder
-{
-	~fn_00600be5_holder();
-	fn_00600be5_holder& fn_00600be5(fn_00600be5_holder& other);
-	bool m_owns;
-	fn_00600be5_target* m_ptr;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00600be5
-fn_00600be5_holder& fn_00600be5_holder::fn_00600be5(fn_00600be5_holder& other)
+fn_00600be5_holder& fn_00600be5_holder::fn_00600be5(fn_00600be5_holder& other) throw()
 {
 	if (m_ptr != other.m_ptr)
 	{

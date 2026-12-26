@@ -6,6 +6,7 @@
 
 #include <list>
 
+class tEntity;
 class tObject_005235a7;
 class fn_004e2b02_ship_type;
 class tCommandDestination;
@@ -23,12 +24,15 @@ public:
 // to its 0x00521d73. Its size is unknown.
 class tObject_00521d73 {
 public:
-	void fn_00521d73(int param_1);
+	// HYPOTHESIS: assigns from the object whose address is the argument; returns this.
+	tObject_00521d73 *fn_00521d73(int param_1);
 };
 
 // HYPOTHESIS: updated through 0x00522681.
 class fn_0090bed4_Object {
 public:
+	// HYPOTHESIS: the constructor, 0x005224f3: 0x0045884c calls it on 0x1ba8 new bytes.
+	fn_0090bed4_Object();
 	// HYPOTHESIS: virtual, from the call through slot 0 in 0x00458928; it takes the vftable word.
 	virtual ~fn_0090bed4_Object();
 	void fn_00522681();
@@ -42,7 +46,7 @@ public:
 	// HYPOTHESIS: forgets an entity for a new team; 0x00410243 calls it.
 	void fn_00522b94(struct vfunction33_result *pEntity, int aTeam);
 	// HYPOTHESIS: both take an entity; tEntity::vfunction16 (0x004101e4) picks one by its team.
-	void fn_0052280a(class tEntity *pEntity);
+	char fn_0052280a(tEntity *pEntity);
 	void fn_00522c66(class tEntity *pEntity);
 	// HYPOTHESIS: takes an entity; tEntity::vfunction17 (0x0041020c) calls it.
 	void fn_00522c46(class tEntity *pEntity);
@@ -53,8 +57,8 @@ public:
 	void fn_00522bdf(int param_1, tCommandDestination *pDestination);
 	// HYPOTHESIS: takes a float taken from the table of doubles at 0x008552d0.
 	void fn_00522c86(float param_1);
-	// HYPOTHESIS: 0x0052ec40 passes the address of a flag it waits for, and 1.
-	void fn_00522c93(char *param_1, int param_2);
+	// HYPOTHESIS: 0x0052ec40 passes the address of a flag it waits for, and 1; true when started.
+	char fn_00522c93(char *param_1, char param_2);
 	// HYPOTHESIS: 0x0052ea12 passes two values of a ship of the mission and two of its type.
 	void fn_00522d5f(int param_1, int param_2, float param_3, int param_4);
 	bool fn_00523027(int param_1, int param_2);
@@ -99,7 +103,7 @@ public:
 	char *m_16bc;
 	// HYPOTHESIS: IDs that 0x00523027 looks up through 0x00523574.
 	std::list<int> m_16c0;
-	char m_pad16cc[0x16d0 - 0x16cc];
+	float m_16cc;	// HYPOTHESIS: the time 0x00522681 last called 0x00523445.
 	// HYPOTHESIS: a factor and two settings 0x005233cb picks from the count below.
 	float m_16d0;
 	char m_16d4;
@@ -109,6 +113,7 @@ public:
 	unsigned int m_16d8;
 	// HYPOTHESIS: a 100-byte table 0x00523222 fills with 0xff.
 	char m_16dc[100];
+	char m_pad1740[0x1ba8 - 0x1740];
 };
 
 extern fn_0090bed4_Object *g_p0090bed4;

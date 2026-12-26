@@ -12,6 +12,10 @@
 #include "unsorted/tTurn.h"
 #include "unsorted/tAuctionItem.h"
 #include <vector>
+#include "Common/Database/Evaluator.h"
+#include "unsorted/fn_005598e2_tree.h"
+
+class tNotify;
 
 using nDatabase::tDatabaseObject;
 
@@ -89,6 +93,25 @@ void fn_0056edfe_owner::fn_0056edfe()
 	m_0c = 0;
 }
 
+typedef std::vector< nDatabase::tEval<tNotify>* > fn_0056ee33_vector;
+
+// The library's constructor of a query's vector of evaluators.
+// MATCH-ONLY: written as a specialization so the copy has a source line in this unit, and called
+// under inline_depth(0) so that it is emitted out of line.
+// FUNCTION: STARFLEETOP 0x0056ee33
+template<>
+std::vector< nDatabase::tEval<tNotify>* >::vector( const std::allocator< nDatabase::tEval<tNotify>* >& _Al )
+	: allocator( _Al ), _First( 0 ), _Last( 0 ), _End( 0 )
+{}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above, and not the destructor.
+#pragma inline_depth( 0 )
+void fn_0056ee33_use( void* p )
+{
+	new( p ) std::vector< nDatabase::tEval<tNotify>* >;
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the library's single erase for this element, as for 0x0053f546.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0056ee4b
@@ -111,6 +134,20 @@ void fn_0056ee4b_use( std::vector< tAuctionItem >& v )
 {
 	tAuctionItem* (std::vector< tAuctionItem >::*single_erase)( tAuctionItem* ) = &std::vector< tAuctionItem >::erase;
 	(v.*single_erase)( v.begin() );
+}
+
+// HYPOTHESIS: the tree's _Lbound, as 0x0055973a calls it.
+// FUNCTION: STARFLEETOP 0x0056eeb2
+fn_005598e2_tree::node *fn_005598e2_tree::fn_0056eeb2(const nDatabase::tID &_Kv) const
+{
+	node *_X = _Head->_Parent;
+	node *_Y = _Head;
+	while (_X != _Nil)
+		if (_X->_Value < _Kv)
+			_X = _X->_Right;
+		else
+			_Y = _X, _X = _X->_Left;
+	return (_Y);
 }
 
 // The class is in unsorted/fn_0056ef05_owner.h; empty lines keep the line numbers.
@@ -142,7 +179,7 @@ void fn_0056ef05_owner::fn_0056ef05(const nDatabase::tQuery<tTurn> &query, fn_00
 	// member template); the named #line gives __FILE__ that header until it is rebuilt there.
 #line 210 "../Common/Database/Database.h"
 	validate(allocID != kInvalidAllocatorID);
-#line 112 "fn_0056E000.cpp"
+#line 183 "fn_0056E000.cpp"
 	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
 	bool lockFailed = false;
 	fn_00571a7a_vector holdResult;

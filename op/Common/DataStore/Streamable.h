@@ -43,6 +43,11 @@ public:
 	};
 
 	tStreamable( iObjectVersion versionNumber = 0 );
+#if defined( STREAMABLE_OUT_OF_LINE_COPY )
+	// MATCH-ONLY: the compiler's implicit copy constructor (0x00578cac), declared so that the unit
+	// of 0x005bbd62 calls it, as the original does there, and does not expand it.
+	tStreamable( const tStreamable& other );
+#endif
 	virtual ~tStreamable();
 	void* scalar_deleting_destructor( unsigned char flags );
 

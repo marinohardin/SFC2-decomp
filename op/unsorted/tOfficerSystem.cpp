@@ -23,6 +23,14 @@ tString* tOfficerSystem::vfunction106()
     return &field_88;
 }
 
+// MATCH-ONLY: the compiler emits the class's vftable, and with it 0x0043a4c0 and 0x0043a4dc,
+// only in a unit that constructs or destroys the class; the constructor (0x0043a2b3) is not
+// written yet, so this is a use for this one.
+void fn_destroy_officer_system(tOfficerSystem* pOfficer)
+{
+    pOfficer->tOfficerSystem::~tOfficerSystem();
+}
+
 // FUNCTION: STARFLEETOP 0x0043a536
 unsigned tOfficerSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {

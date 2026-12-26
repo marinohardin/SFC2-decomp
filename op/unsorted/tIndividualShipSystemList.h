@@ -22,7 +22,9 @@ public:
     // tDynamicMemoryFreeList's functions in slots 1 to 21. Slot 22 adds a member (tShieldGroup
     // slot 108).
     virtual ~tIndividualShipSystemList();
-    virtual void vfunction22(class tIndividualShipSystem* pSystem);
+    // Slot 22 (0x00453b6f): inserts before the first member of a lower slot-59 value, else
+    // appends.
+    virtual bool vfunction22(tIndividualShipSystem* pSystem);
     // Slot 23 (0x004373f7): removes its argument through mRemoveFromList (slot 13); when that returns 1, deletes
     // the system (its slot 0 with 1) and returns true, else false.
     virtual bool vfunction23(tIndividualShipSystem* pSystem);

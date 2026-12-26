@@ -11,7 +11,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
-class fn_0068d830_Item;
+class fn_0068d830_Item; class fn_0068edd0_owner; class tHTMLLine;
 
 // HYPOTHESIS: a four-byte value at the parser's +0x84 that fn_00690a60 sets from the item at
 // +0x9c. The store is followed by a reload of the item pointer, which a plain int member does
@@ -35,9 +35,14 @@ inline fn_00690a60_Value &fn_00690a60_Value::operator=( int value )
 class tCoopThread; class fn_0068bb00_Value
 {
 public:
+	// HYPOTHESIS: inline, read from the store order in the parser's constructor (0x0068f9c0).
+	fn_0068bb00_Value() { f_05 = 0; f_04 = 0; f_00 = 0; f_02 = 0; }
 	void	fn_0068bb00( int align );
 
 	unsigned char	f_00;
+	short	f_02;
+	unsigned char	f_04;
+	unsigned char	f_05;
 };
 
 #include "unsorted/fn_0068ff60_Root.h"
@@ -50,6 +55,9 @@ public:
 	virtual	~fn_0068d830_Item();
 
 	void	fn_0068d830( tRect rect );
+	// HYPOTHESIS: draws the page on the surface at a point, inside the area (0x0068b320); the
+	// flag is bit 0 of the browser's +0x64.
+	void	fn_0068d7a0( tSurface *surface, tPoint point, const tRect *area, unsigned char flag );
 	void	fn_0068db60();
 	void	fn_0068db40( int a );
 	// HYPOTHESIS: the arguments point into the parser at +0x80 and +0x8c (fn_00690a20).
@@ -59,12 +67,23 @@ public:
 	void	fn_0068e3f0( tString &href, tString &browser, int c );
 	void	fn_0068e8e0( tString &name );
 	void	fn_0068e530();
+	// HYPOTHESIS: appends one wide character to the page (fn_00691f80).
+	void	fn_0068e910( unsigned short c );
 	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
 	int	fn_0068ed20();
+	// HYPOTHESIS: the link under a point of the page, 0 when there is none (0x0068b200).
+	fn_0068edd0_owner	*fn_0068ebe0( tPoint point );
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
 	void	fn_0068e560( tString &src, int align, tDir dir );
 
-	char	pad_04[0x9c - 0x04];
+	// HYPOTHESIS: the page's lines; the last one is used as a tTextLine (fn_0068e560).
+	std::vector<tHTMLLine*>	f_04;
+	char	pad_14[0x2c - 0x14];
+	// HYPOTHESIS: the open link, which each new segment takes.
+	short	f_2c;
+	// HYPOTHESIS: a name waiting for the next segment, which takes it and leaves it empty.
+	tString	f_30;
+	char	pad_58[0x9c - 0x58];
 	// HYPOTHESIS: state fn_00690a60 copies into the parser at +0x84; its type is not known.
 	int	f_9c;
 	char	pad_a0[0xa4 - 0xa0];
@@ -77,6 +96,8 @@ public:
 class tHtmlParserBase
 {
 public:
+	// Expanded in tHtmlParser's constructor (0x0068f9c0).
+	tHtmlParserBase() { f_04 = 0; f_08 = 0; }
 	virtual	~tHtmlParserBase() {}
 	void*	scalar_deleting_destructor(unsigned char flags);
 
@@ -93,6 +114,8 @@ public:
 	tHtmlParser();
 	void *scalar_deleting_destructor( unsigned char flags );
 
+	// HYPOTHESIS: a parser member; the constructor calls it on itself.
+	void	fn_0068fbf0();
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
@@ -131,9 +154,12 @@ public:
 	void	fn_00690fb0();
 	void	fn_00690fc0();
 	void	fn_00691080();
+	void	fn_00691f80( unsigned short c );
 
 	tString	f_10;
-	char	pad_10[0x3c - 0x10 - sizeof(tString)];
+	// HYPOTHESIS: clear, fn_00691f80 drops the text.
+	char	f_38;
+	char	pad_39[0x3c - 0x39];
 	// HYPOTHESIS: flags; fn_006904d0 clears bit 0 when it is done.
 	int	f_3c;
 	fn_0068d830_Item	*f_40;
@@ -147,12 +173,12 @@ public:
 	int	f_88;
 	// HYPOTHESIS: the current alignment; fn_00690900 passes it on unless an align attribute sets one.
 	fn_0068bb00_Value	f_8c;
-	char	pad_8d[0x92 - 0x8d];
 	unsigned short	f_92;
 	std::vector<unsigned short>	f_94;
 	std::vector<tCoopThread*>	f_a4;
 	// HYPOTHESIS: one entry per open anchor tag, 0 for a link and 1 for a named anchor (fn_00690a60).
-	std::stack<unsigned long, std::vector<unsigned long> >	f_b4;
+	// MATCH-ONLY: the element type is the one the symbol table knows the folded vector members under.
+	std::stack<tCoopThread*, std::vector<tCoopThread*> >	f_b4;
 	short	f_c4;
 	short	f_c6;
 	short	f_c8;

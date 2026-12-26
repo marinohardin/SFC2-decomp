@@ -127,8 +127,11 @@ public:
 
 // HYPOTHESIS: inline, as most callers expand it; the exe's out-of-line copy comes from a caller
 // that does not (twDir::mGetDirIterator, STARFLEETOP 0x00632040), not yet recovered.
+// MATCH-ONLY: a unit whose original calls that copy defines TDIR_OUT_OF_LINE_COPY.
+#ifndef TDIR_OUT_OF_LINE_COPY
 // FUNCTION: STARFLEETOP 0x00633e80
 inline tDir::tDir( const tDir &other ): tCookie( other ) { fSession = other.fSession; }
+#endif
 
 // The callers expand the copies and the destructor in line, and the original also holds
 // instances of them (0x00407c3a, 0x00407c5b, 0x00407c8b), claimed on the inline definitions
@@ -140,8 +143,8 @@ class tPath: public tCookie
 {
 public:
 	tPath() {}
-	// HYPOTHESIS: a constructor taking the cookie, like tVolIterator's.
-	tPath( int32u cookie ) { fCookie = cookie; }
+	// HYPOTHESIS: a constructor taking the cookie, which hands it to tCookie's, like tVolume's.
+	tPath( int32u cookie ): tCookie( cookie ) {}
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the original stores the
 	// copied session cookie both before and after the tPath vtable pointer.
 	tPath( const tPath &other );
@@ -176,6 +179,9 @@ public:
 	// 0x0061f2f0) returns an empty tVolume that stores the invalid session after the vtable
 	// pointer, while tgVolume::tgVolume (STARFLEETOP 0x00622500) does not.
 	tVolume( int ) { fSession = tSession(); }
+	// HYPOTHESIS: a constructor taking the cookie, which hands it to tCookie's (STARFLEETOP
+	// 0x00635770), as tFileSystemCookieManager::mMake (STARFLEETOP 0x006354c0) makes a new cookie.
+	tVolume( int32u cookie ): tCookie( cookie ) {}
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the argument copy in
 	// tVolIterator::mAdd (STARFLEETOP 0x0061f1d0) stores the session cookie after the tVolume
 	// vtable pointer.
@@ -190,8 +196,11 @@ public:
 
 // HYPOTHESIS: inline, as most callers expand it; the exe's out-of-line copy comes from callers
 // that do not (twDir::mGetNamedDir, STARFLEETOP 0x00631b30), in Tiger/twfsys.cpp's range.
+// MATCH-ONLY: a unit whose original calls that copy defines TVOLUME_OUT_OF_LINE_COPY.
+#ifndef TVOLUME_OUT_OF_LINE_COPY
 // FUNCTION: STARFLEETOP 0x00633e40
 inline tVolume::tVolume( const tVolume &other ): tCookie( other ) { fSession = other.fSession; }
+#endif
 
 // HYPOTHESIS: a volume iterator cookie with its session, like tVolume: tSession::mAddCookie sets
 // the session cookie at +0x0c.

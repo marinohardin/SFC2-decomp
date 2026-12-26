@@ -271,6 +271,9 @@ public:
     void fn_00449c3a( tSFCStream& buf, int param_2 );
     // 0x0044acb5: as tShipSystemsFighter::fn_004447ce, on m78c and m7b0.
     float fn_0044acb5( float param_1, float param_2 );
+    // 0x0044ade9 and 0x0044aed3 read the shield group at +0x5f4 through ecx, so they are members.
+    float fn_0044ade9( float param_1, float param_2 );
+    float fn_0044aed3( float param_1, float param_2 );
     // 0x0044a756 and 0x0044a833 read m6ac through ecx, so they are members. HYPOTHESIS: each plays
     // a sound for the player's ship, chosen by the ship's kind (+0x86c).
     void fn_0044a756();
@@ -309,7 +312,7 @@ public:
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );
-    virtual void vfunction145();
+    virtual bool vfunction145( int param_1, unsigned int param_2, int param_3, int param_4, int param_5 );
     virtual int vfunction146( int, int );
     virtual tIndividualShipSystemList* vfunction147();
     virtual void vfunction150( float param_1 );

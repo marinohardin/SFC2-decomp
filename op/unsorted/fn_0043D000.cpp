@@ -79,14 +79,21 @@ char fn_0043d2e8_owner::fn_0043d2e8()
 // FUNCTION: STARFLEETOP 0x0043d2ef ??0?$tValueI@VtString@@@@QAE@XZ
 
 
-// MATCH-ONLY: never called; an array of the class makes the compiler emit the constructor above.
-// Not a function of the original.
+// MATCH-ONLY: never called; the implicit destructor is generated here, with inlining on, as in the
+// unit that claims it (0x0043ac79).
+void fn_0043ac79_use( tValueI<tString> *value )
+{
+	value->tValueI<tString>::~tValueI<tString>();
+}
 
-
+// MATCH-ONLY: never called; a new with inlining off makes the compiler emit the constructor above
+// and the scalar deleting destructor claimed below. Not a function of the original.
+#pragma inline_depth(0)
 tValueI<tString> *fn_emit_tValueI_tString()
 {
-	return new tValueI<tString>[2];
+	return new tValueI<tString>;
 }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x0043d344
 template<>
@@ -94,3 +101,6 @@ tValueI<tString>::operator tString()
 {
 	return m18;
 }
+
+// Emitted with the vftable the array above stores.
+// FUNCTION: STARFLEETOP 0x0043d35f ??_G?$tValueI@VtString@@@@UAEPAXI@Z

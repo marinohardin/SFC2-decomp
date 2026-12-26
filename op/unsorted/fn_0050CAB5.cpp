@@ -33,13 +33,13 @@ tSndZipInfoMgr::~tSndZipInfoMgr()
 	mDone();
 }
 
-// HYPOTHESIS: an entry of the list at +0x18 below: two values and a list, by its destruction only.
-struct fn_0050cc11_entry
-{
-	int					field_0;
-	int					field_4;
-	std::list<int>	field_8;	// HYPOTHESIS: of int, by the destructor called (0x005d6a72)
-};
+#include "unsorted/fn_0050cc11_entry.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: reaches std::list<int>'s protected _Buynode (0x0052090a), which the linker shares
 // between the lists of 4-byte elements.
@@ -202,7 +202,7 @@ fn_0050cc11_type::fn_0050cc11_type( unsigned short param_1, const char *param_2 
 	field_30 = field_24.begin();
 	field_34 = field_30;
 }
-
+// HYPOTHESIS: 55.12%; the original loads field_28 before taking buf's address, pops the call's arguments and keeps a frame pointer.
 // FUNCTION: STARFLEETOP 0x0050cec5
 void fn_0050cec5_Owner::fn_0050cec5(const char *aName)
 {
@@ -211,8 +211,6 @@ void fn_0050cec5_Owner::fn_0050cec5(const char *aName)
 	field_24.fn_0050deb5(&aName, field_28, buf);
 }
 
-// HYPOTHESIS: 95.78%; only the block order at the end differs. The original places the `return 1`
-// block after the three throws of the loop, so the loop closes with a ja over a jmp.
 // FUNCTION: STARFLEETOP 0x0050cef5
 char fn_0050cb59_object::fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *param_2, unsigned long param_3, unsigned long param_4, unsigned long param_5 )
 {
@@ -251,31 +249,39 @@ char fn_0050cb59_object::fn_0050cef5( ParseTabData *param_1, fn_0050cc11_type *p
 		}
 		assert( from );
 
-		for ( unsigned long i = 1; i <= param_4; ++i )
+		unsigned long i = 1;
+		if ( i <= param_4 )
 		{
-			if ( !param_1->vfunction8( param_3 + i, param_5, &text ) || !*text )
-				continue;
-			param_1->vfunction8( param_3 + i, 0, &condition );
-			assert( condition );
-			if ( kind == 2 && stricmp( buffer, name ) != 0 )
+			// The loop leaves by a break at its end: a for loop puts the return before the throws.
+			while ( 1 )
 			{
-				fn_007364c0( buffer, text );
-				char *end = strstr( buffer, "_" );
-				assert( end );
-				*end = 0;
-				for ( it = field_3b8.begin(); it != field_3b8.end(); ++it )
+				if ( param_1->vfunction8( param_3 + i, param_5, &text ) && *text )
 				{
-					if ( stricmp( ( (fn_0050cc11_type*)*it )->field_3a, buffer ) == 0 )
+					param_1->vfunction8( param_3 + i, 0, &condition );
+					assert( condition );
+					if ( kind == 2 && stricmp( buffer, name ) != 0 )
 					{
-						to = (fn_0050cc11_type*)*it;
-						break;
+						fn_007364c0( buffer, text );
+						char *end = strstr( buffer, "_" );
+						assert( end );
+						*end = 0;
+						for ( it = field_3b8.begin(); it != field_3b8.end(); ++it )
+						{
+							if ( stricmp( ( (fn_0050cc11_type*)*it )->field_3a, buffer ) == 0 )
+							{
+								to = (fn_0050cc11_type*)*it;
+								break;
+							}
+						}
 					}
+					else
+						to = from;
+					assert( to );
+					param_2->fn_0050d0fa( from->field_38, condition, text, kind, param_2, from, to );
 				}
+				if ( ++i > param_4 )
+					break;
 			}
-			else
-				to = from;
-			assert( to );
-			param_2->fn_0050d0fa( from->field_38, condition, text, kind, param_2, from, to );
 		}
 		return 1;
 	}

@@ -16,6 +16,10 @@ namespace nAsyncClientMissionProcedures { class tDisplayCampaignEvent : public n
 
 		// The callback the constructor registers (0x005eba8f).
 		void fn_005eba8f( const nDataStore::tBuffer* pBuffer );
+		// What 0x005eba8f calls when the event's first value is 4, 8 and 2.
+		void fn_005ebb29();
+		void fn_005ebc34();
+		void fn_005ebda5();
 
 	protected:
 		void* field_44;

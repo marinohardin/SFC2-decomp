@@ -31,6 +31,8 @@ public:
 	virtual char *vfunction13();
 	// HYPOTHESIS: the return type; 0x00478301 calls it on the state.
 	void fn_00479234();
+	// HYPOTHESIS: a member of this state; it clears the value bound to "CDKey" at +0x60.
+	void fn_0047926b();
 
 	// HYPOTHESIS: a member of this state, whose code it follows and whose strings it shares;
 	// the symbol table names it after the tValueI<tString> constructor it expands.
@@ -39,7 +41,11 @@ public:
 	// HYPOTHESIS: members called when the state is entered (0x00477c6e), the first with the kind
 	// slot 39 of the object at 0x0092deb4 returns, the second with zero.
 	void fn_004785e4(int kind);
-	void fn_00478559(int param_1);
+	// The second returns the race it leaves chosen, and shows its text with 0x0047863f.
+	int fn_00478559(int param_1);
+	void fn_0047863f();
+	// Hands the character's name and the CD key to the log-on controller at 0x0090e00c.
+	void fn_00478792();
 
 	std::string field_0c;
 	bool field_1c;
@@ -61,7 +67,8 @@ public:
 	bool field_141;
 	std::string field_144;
 	std::string field_154;
-	char pad_164[0x17c - 0x164];
+	char pad_164[0x178 - 0x164];
+	int field_178;
 	bool field_17c;
 };
 

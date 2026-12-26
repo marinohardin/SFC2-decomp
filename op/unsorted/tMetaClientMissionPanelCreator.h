@@ -19,6 +19,8 @@ public:
     virtual ~tMetaClientMissionPanel();
 
     virtual void fn_slot14( long id, long, long, long, long, long, long, long );
+    // HYPOTHESIS: 0x005ed188 overrides tMetaClientPanel's slot 15 (vtable order).
+    virtual void fn_slot15( void );
     virtual void fn_slot18( void );
     void fn_005ed1b7();
     virtual void fn_slot19( void );

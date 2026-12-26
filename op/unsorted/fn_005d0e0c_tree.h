@@ -31,6 +31,8 @@ public:
 	iterator fn_005d0e0c(iterator first, iterator last);
 	iterator fn_0055dd78(iterator where);
 	void fn_005d0f7f(fn_005d0e0c_node* n);
+	// HYPOTHESIS: 0x005d115f calls it on the map before it reads the entries: the tree's clear.
+	void fn_005d0e80();
 	iterator begin() { return iterator(m_head->left); }
 
 	char m_00[4];

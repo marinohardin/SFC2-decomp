@@ -5,12 +5,21 @@
 
 #include "unsorted/tControl.h"
 
+// The destructor is inline, as the units of the derived controls also expand it.
 // FUNCTION: STARFLEETOP 0x004c096f
 // FUNCTION: STARFLEETOP 0x004c0861
-tControl::~tControl()
+inline tControl::~tControl()
 {
 	fn_00686060();
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+#pragma inline_depth( 0 )
+void fn_004c0861_use( tControl *control )
+{
+	control->tControl::~tControl();
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x004c08f9
 int tControl::vfunction20()

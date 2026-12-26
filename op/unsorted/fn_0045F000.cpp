@@ -245,6 +245,47 @@ void tState_CampaignSelector::fn_0045f571()
 
 }
 
+#include "unsorted/c_005cf073_Object.h"
+#include "unsorted/fn_004601db_class.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tServerManager.h"
+
+// HYPOTHESIS: the text shown while the chosen campaign's server is reached.
+extern char *g_00844134;
+
+// The units that call it through a view of their own name its class by that view.
+extern tServerManager *g_0090e008;
+
+namespace tState_Namespace_CampaignSelector
+{
+
+// Makes the server manager for the chosen campaign and shows a waiting text for two minutes.
+// FUNCTION: STARFLEETOP 0x0045fd54
+void tState_CampaignSelector::fn_0045fd54()
+{
+	if ( m_18 != -1 && g_0090e008 == 0 )
+	{
+		// MATCH-ONLY: 0x004d269b ignores the object the original loads into ecx for it, and is
+		// claimed as a plain function.
+		union { bool ( __stdcall *plain )( int, int, char ); bool ( fn_004d2636_object::*member )( int, int, char ); } enable;
+		enable.plain = ::fn_004d269b;
+
+		m_a4 = 2;
+		( m_2c.*enable.member )( (int)g_00844118, (int)g_00844128, false );
+		( m_2c.*enable.member )( (int)g_00844118, (int)g_00844130, false );
+		gObject_0090b730.fn_0060ca42( 5 );
+		// MATCH-ONLY: the original expands the library's operator[], which fn_00460b73_class lacks;
+		// the member is read as the library's vector.
+		g_0090e008 = new tServerManager( &reinterpret_cast<std::vector<fn_0045e63a_record> &>( m_ec )[m_18] );
+		g_0090e008->fn_005d428b();
+		// The casts name 0x004601db and 0x004602b2 by their claims, which are written on views of
+		// this state.
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_004602b2( reinterpret_cast<fn_004601db_class *>( this )->fn_004601db( g_00844134 ), 120, false );
+	}
+}
+
+}
+
 // HYPOTHESIS: what creator.vfunction2 makes; only the slot of its virtual destructor (10) is known.
 class fn_0045fe71_object
 {
@@ -282,4 +323,54 @@ void fn_0045fe71_owner::fn_0045fe71()
 	}
 	tSecurityRelayCreator creator;
 	m_100 = (fn_0045fe71_object *)creator.vfunction2();
+}
+
+c_005cf073_Object *fn_004bdc4d();
+const std::string &fn_004bdcb7();
+const std::string &fn_004bdcbd();
+const std::string &fn_004bdcc3();
+
+namespace tState_Namespace_CampaignSelector
+{
+
+// Drops the server manager and shows the message for the code it failed with.
+// The casts name 0x0046018d and 0x00460539 by their claims, which are written on views of this
+// state.
+// FUNCTION: STARFLEETOP 0x0045fecc
+void tState_CampaignSelector::fn_0045fecc( int code )
+{
+	// MATCH-ONLY: 0x004bdcb7, 0x004bdcbd and 0x004bdcc3 ignore the object the original loads into
+	// ecx for them, and are claimed as plain functions.
+	union uName { const std::string &( *plain )(); const std::string &( c_005cf073_Object::*member )(); };
+	uName other;
+	uName five;
+	uName six;
+	other.plain = ::fn_004bdcb7;
+	five.plain = ::fn_004bdcbd;
+	six.plain = ::fn_004bdcc3;
+
+	std::string text;
+	reinterpret_cast<fn_0046018d_class *>( this )->fn_0046018d();
+	switch ( code )
+	{
+	default:
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_00460539( text.c_str(), ( fn_004bdc4d()->*other.member )() );
+		break;
+	case 1:
+		text = "The password you supplied is incorrect.";
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_00460539( text.c_str(), std::string( "" ) );
+		break;
+	case 2:
+		text = "This server is currently full. Please try again later.";
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_00460539( text.c_str(), std::string( "" ) );
+		break;
+	case 5:
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_00460539( text.c_str(), ( fn_004bdc4d()->*five.member )() );
+		break;
+	case 6:
+		reinterpret_cast<fn_004602b2_class *>( this )->fn_00460539( text.c_str(), ( fn_004bdc4d()->*six.member )() );
+		break;
+	}
+}
+
 }

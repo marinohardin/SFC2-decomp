@@ -21,19 +21,29 @@ public:
     fn_006cf2d0_object m_178;
 };
 
+class fn_0045e63a_record;
+
 class tServerManager {
 public:
-    // HYPOTHESIS: a string and two flags, as the copy constructor at 0x0047e17c copies them; the
-    // names are not known.
+    // HYPOTHESIS: a string and two byte counts (steps done, all steps), as 0x0047e17c copies them
+    // and 0x0047d2ec divides them; the names are not known.
     class tServerInitInfo
     {
     public:
         std::string field_00;
-        bool field_10;
-        bool field_11;
+        unsigned char field_10;
+        unsigned char field_11;
     };
 
+    // HYPOTHESIS: 0x005d3cc3, given the campaign record to run (0x0045fd54), or 0 (0x0047d5a6, 0x0047f141).
+    tServerManager( const fn_0045e63a_record* record );
     virtual ~tServerManager();
+
+    // HYPOTHESIS: members of this class, which 0x0047d5a6 calls on the object it has just built;
+    // the last takes the callback that shows how far the start has come.
+    void fn_005d428b();
+    void fn_005d449a();
+    void fn_005d4523( tCallback<tServerInitInfo>* callback );
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
     // destructor is used here.

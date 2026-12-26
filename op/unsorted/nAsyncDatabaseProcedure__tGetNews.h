@@ -3,6 +3,11 @@
 
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
 
+#include <list>
+#include <vector>
+
+class tNewsStory;
+
 namespace nAsyncDatabaseProcedure
 {
 
@@ -15,6 +20,9 @@ public:
 
 protected:
 	void fn_00573220( const nDataStore::tBuffer* pBuffer );
+	// HYPOTHESIS: a member, since 0x00573220 passes this; the parameters are what it hands over:
+	// the stories read, the response's list and a number from the settings.
+	void fn_005734e1( std::vector< tNewsStory >* stories, std::list< tNewsStory >* result, long count );
 };
 
 }

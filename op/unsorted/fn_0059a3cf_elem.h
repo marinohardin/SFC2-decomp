@@ -6,6 +6,7 @@
 #define fn_0059a3cf_elem_h
 
 #include "Common/SmartPtr.h"
+#include "unsorted/fn_00599c87_tree.h"
 
 // HYPOTHESIS: a reference counted object with 0x0c bytes of another base before tRefCount.
 struct fn_0059a3cf_base
@@ -19,18 +20,13 @@ class fn_0059a3cf_refobject : public fn_0059a3cf_base, public tRefCount
 {
 };
 
-// HYPOTHESIS: the member at +0x04, known by its copy constructor at 0x00599b5d.
-struct fn_00599b5d
-{
-	fn_00599b5d(const fn_00599b5d&);
-};
-
+// The member at +0x04 is the tree's entry: 0x00599b5d copies it here and in the tree's 0x00599a04.
 struct fn_0059a3cf_elem
 {
 	fn_0059a3cf_elem(const fn_0059a3cf_elem&);
 
 	tConstSmartPtr<fn_0059a3cf_refobject>	m_00;
-	fn_00599b5d	m_04;
+	fn_0059918c_entry	m_04;
 };
 
 void fn_0059a3a2(fn_0059a3cf_elem* _P, const fn_0059a3cf_elem& _V);

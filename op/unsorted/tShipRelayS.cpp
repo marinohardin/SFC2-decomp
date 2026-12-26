@@ -17,9 +17,7 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 
 // Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
 // tClientCharacter.cpp.
-// MATCH-ONLY: the original sets no unwind state before the guard's release; the SDK declares no
-// throw().
-inline void tOptex::Leave() throw()
+inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{
@@ -50,28 +48,67 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// Name from the exe's RTTI (.?AVtShipRelayS@@).
-// HYPOTHESIS: derived from nSwitch::tAsyncDataHandler, through tRelay: the table at 0x007b3344 keeps
-// tAsyncDataHandler's slots 5, 11 and 12 and tRelay's slot 13 (0x005d3c14). tRelay's members are
-// still written out here, under the names the functions below use.
-// The type of what lies at +0x160 is not known; int is a stand-in for it.
-class tShipRelayS : public nSwitch::tAsyncDataHandler
+#include "unsorted/tShipRelayS.h"
+// The class is in unsorted/tShipRelayS.h; empty lines keep the line numbers.
+
+// MATCH-ONLY: the bodies below were written before the base tRelay was known; these are tRelay's
+// names for the slot and the optex they use.
+#define fn_slot13 fn_005d3c14
+#define m_b8 field_b8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0058da61
+// FUNCTION: STARFLEETOP 0x0058da82
+tShipRelayS::~tShipRelayS()
 {
-public:
-	// HYPOTHESIS: a member of this class by its place between the class's virtuals.
-	int& fn_0058dbc3();
+	tOptex::tGuard guard( &m_b8 );
 
-	// 0x0058db7d, in the place of tDataHandler's slot 3.
-	virtual bool	fn_slot3( void );
-	// 0x0058dbe6, in the place of tDataHandler's slot 4.
-	virtual void	fn_slot4( void );
-	// HYPOTHESIS: 0x0058db7d calls the slot at +0x34; its signature is not recovered.
-	virtual void	fn_slot13( void );
-
-	tOptex	m_b8;
-	char	padcc[0x160 - 0xb8 - sizeof(tOptex)];
-	int		m_160;
-};
+	delete m_d0;
+	m_d0 = NULL;
+}
 
 // FUNCTION: STARFLEETOP 0x0058db7d
 bool tShipRelayS::fn_slot3( void )

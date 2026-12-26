@@ -21,9 +21,9 @@ public:
 
 #include "Tiger/tTagInfo.h"
 // The tag classes are in Tiger/tTagInfo.h; empty lines keep the line numbers.
-
-
-
+void _dmpFree(void *p);
+// HYPOTHESIS: the bag's operator delete is inline; tTagBag's deleting destructor calls _dmpFree.
+inline void tItemBag::operator delete(void *ptr) { _dmpFree(ptr); }
 
 
 
@@ -159,7 +159,7 @@ public:
 class tTagBag : public tItemBag {
 public:
     tTagBag() {}
-    virtual ~tTagBag();
+
 
     long mAddItem(tTagInfo* data, char* label)
     {
@@ -291,6 +291,10 @@ void tFormatStr::mGenFormattedStr(tString &param_1, tString param_2)
     mAssembleFormattedString(numTokens, tokens);
     param_1 = *m08;
 }
+
+// FUNCTION: STARFLEETOP 0x0062ceb0 ??_GtTagBag@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x0062ced0 ??1tTagBag@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0062cee0
 void tFormatStr::mTag(char *param_1, long param_2)

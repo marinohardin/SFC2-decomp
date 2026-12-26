@@ -1,6 +1,8 @@
 // Unit:      unsorted/fn_0060CE78.cpp
 // Functions: 0x0060ce78 to 0x0060cfe2, 8 in op/UNITS.tsv
 #include "Tiger/tstring.h"
+#include "unsorted/tTexMgrBmp.h"
+#include "unsorted/tTexBmpZip.h"
 // HYPOTHESIS: the 0x1d4-byte object built by the constructor at 0x0060cfe2; neither RTTI nor the
 // symbol table names its class, and only its size is known from the allocation.
 class fn_0060cfe2_Object
@@ -19,7 +21,6 @@ public:
 
 #include "unsorted/fn_0060ceba_Object.h"
 // The class is in unsorted/fn_0060ceba_Object.h; empty lines keep the line numbers.
-
 
 
 
@@ -64,6 +65,17 @@ void fn_0060ceba_Object::fn_0060cf1a(int param_1)
 void fn_0060ceba_Object::fn_0060cf28(int param_1)
 {
 	field_00->fn_0060d1bb(param_1);
+}
+
+// HYPOTHESIS: the argument is the address of a tString; 0x0060ce78 only passes it on.
+// FUNCTION: STARFLEETOP 0x0060cf36
+fn_0060cfe2_Object::fn_0060cfe2_Object(int param_1)
+{
+	field_0c = *(const tString*)param_1;
+	field_34 = "";
+	field_44 = "";
+	field_08 = new tTexBmp;
+	field_00 = 0;
 }
 
 // HYPOTHESIS: the default constructor; the three strings are set to the empty literal at 0x008930a4 and the

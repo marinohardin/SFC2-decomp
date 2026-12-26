@@ -15,12 +15,19 @@
 class tQuickTipMgr_Base
 {
 public:
-	virtual ~tQuickTipMgr_Base();	// 0x004c7a47
+	virtual ~tQuickTipMgr_Base();
 	virtual void vfunction2() = 0;
 	virtual void vfunction3() = 0;
 	virtual void vfunction4() = 0;
 	virtual bool vfunction5( tString *text, int x, int y ) = 0;
 };
+
+// Expanded in tQuickTipMgr_SFC's destructor (0x004c7a14); unsorted/tQuickTipMgr_Base.cpp emits the
+// out-of-line copy.
+// FUNCTION: STARFLEETOP 0x004c7a47
+inline tQuickTipMgr_Base::~tQuickTipMgr_Base()
+{
+}
 
 typedef char tQuickTipMgr_Base_size_is_0x4[ sizeof( tQuickTipMgr_Base ) == 0x4 ? 1 : -1 ];
 
@@ -36,6 +43,7 @@ public:
 	{
 	public:
 		tQuickTipText( tQuickTipMgr_SFC *owner );
+		virtual ~tQuickTipText();	// 0x004c76ce
 		virtual void vfunction8( const tRect *area );
 		// 0x004c7732: takes the text and places it at a point inside the screen.
 		void fn_004c7732( tString *text, int x, int y );

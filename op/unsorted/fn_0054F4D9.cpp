@@ -5,29 +5,23 @@
 
 #include "Switch/Switch.h"
 #include "unsorted/tObject_005d27f1.h"
+#include "unsorted/tAddressMgr.h"
 
-// HYPOTHESIS: 0x005d2b0b is a member of the object fn_005d27f1 returns, in the form of the three
-// declared in unsorted/tObject_005d27f1.h; it is reached through this cast.
-class fn_005d2b0b_Object
-{
-public:
-	tSmartPtr<nSwitch::tAddress> fn_005d2b0b();
-};
 
-// HYPOTHESIS: the class is not known; it is the object at +0x4c of another (0x0057e9db adds 0x4c
-// and jumps here) and sends a message to the address while its byte at +0x3c is set.
-class fn_0054f4d9_owner
-{
-public:
-	void fn_0054f4d9();
+#include "unsorted/fn_0054f4d9_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char field_00[0x3c];
-	bool field_3c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054f4d9
 void fn_0054f4d9_owner::fn_0054f4d9()
 {
 	if ( field_3c )
-		nSwitch::tSwitch::fn_00713b20()->fn_00714000( ( (fn_005d2b0b_Object *)fn_005d27f1() )->fn_005d2b0b().Get(), 5, 0 );
+		nSwitch::tSwitch::fn_00713b20()->fn_00714000( ( (tAddressMgr *)fn_005d27f1() )->GetClockRelayAddress().Get(), 5, 0 );
 }

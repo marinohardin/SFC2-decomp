@@ -2,17 +2,17 @@
 // Functions: 0x0054e899 to 0x0054e899, 1 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-#include "unsorted/tHexPoint.h"
+#include "unsorted/fn_0054e899_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// HYPOTHESIS: the owner is unknown; it holds a tHexPoint at +0x18 and returns it by value.
-class fn_0054e899_owner
-{
-public:
-	tHexPoint fn_0054e899() const;
 
-	char	pad00[0x18];
-	tHexPoint	m_18;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054e899
 tHexPoint fn_0054e899_owner::fn_0054e899() const

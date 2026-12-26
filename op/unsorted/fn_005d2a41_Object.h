@@ -18,6 +18,7 @@ class fn_005d2a41_Object
 {
 public:
 	fn_005d2a41_Object();
+	~fn_005d2a41_Object();	// 0x005d28c1
 	void fn_005d2a41();
 	void fn_005d2a58();
 	void fn_005d2b03();

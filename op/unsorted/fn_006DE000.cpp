@@ -3,6 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/fn_006d6200_Value.h"
+#include "unsorted/fn_006dbcb0_Value.h"
+#include "unsorted/fn_006de330_type.h"
+#include "unsorted/fn_006de350_type.h"
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_006de910_owner
 {
@@ -12,7 +18,6 @@ public:
 	unsigned int fn_006de970();
 	unsigned int fn_006de9a0();
 	void fn_006de9d0(fn_006de910_owner* other);
-	unsigned int fn_006e0920();
 
 	char	pad00[0x2c];
 	int	m_2c;
@@ -23,6 +28,26 @@ public:
 	int	m_98;
 };
 
+// HYPOTHESIS: a deleting destructor written out, as its callers name it.
+// FUNCTION: STARFLEETOP 0x006de330
+void* fn_006de330_type::fn_006de330(unsigned int flags)
+{
+	((fn_006dbcb0_Value*)this)->fn_006dbcb0();
+	if (flags & 1)
+		operator delete(this);
+	return this;
+}
+
+// HYPOTHESIS: a deleting destructor written out, as its callers name it.
+// FUNCTION: STARFLEETOP 0x006de350
+void* fn_006de350_type::fn_006de350(unsigned int flags)
+{
+	((fn_006d6200_Value*)this)->fn_006d6200();
+	if (flags & 1)
+		operator delete(this);
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x006de910
 void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
 {
@@ -31,13 +56,14 @@ void fn_006de910_owner::fn_006de910(int a1, int a2, int a3)
 	m_98 = a3;
 }
 
-// HYPOTHESIS: same class as 0x006de910, which writes these two members
+// HYPOTHESIS: same class as 0x006de910, which writes these two members. In these three the
+// original jumps to 0x006e0920 for its second call; this build calls it and returns.
 // FUNCTION: STARFLEETOP 0x006de940
 unsigned int fn_006de910_owner::fn_006de940()
 {
 	unsigned int limit = m_90;
-	if (m_2c != 1 && fn_006e0920() < limit)
-		return fn_006e0920();
+	if (m_2c != 1 && ((fn_006e0520_owner*)this)->fn_006e0920() < limit)
+		return ((fn_006e0520_owner*)this)->fn_006e0920();
 	return limit;
 }
 
@@ -45,8 +71,8 @@ unsigned int fn_006de910_owner::fn_006de940()
 unsigned int fn_006de910_owner::fn_006de970()
 {
 	unsigned int limit = m_94;
-	if (m_2c != 1 && fn_006e0920() < limit)
-		return fn_006e0920();
+	if (m_2c != 1 && ((fn_006e0520_owner*)this)->fn_006e0920() < limit)
+		return ((fn_006e0520_owner*)this)->fn_006e0920();
 	return limit;
 }
 
@@ -55,8 +81,8 @@ unsigned int fn_006de910_owner::fn_006de970()
 unsigned int fn_006de910_owner::fn_006de9a0()
 {
 	unsigned int limit = m_98;
-	if (m_2c != 1 && fn_006e0920() < limit)
-		return fn_006e0920();
+	if (m_2c != 1 && ((fn_006e0520_owner*)this)->fn_006e0920() < limit)
+		return ((fn_006e0520_owner*)this)->fn_006e0920();
 	return limit;
 }
 

@@ -51,6 +51,130 @@ void fn_0054a068_owner::fn_0054a068(int a1)
 	m_138 = a1;
 }
 
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_0054a6d1_owner.h"
+#include "unsorted/fn_0054a771_owner.h"
+#include "unsorted/fn_0054a7d1_owner.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tShip.h"
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a890_owner
+{
+public:
+	std::string fn_0054a890();
+};
+
+// Compares two campaign infos.
+// HYPOTHESIS: the casts. A getter whose code is shared with another class's getter is claimed
+// under that class, and three of those return a text member by its address.
+// FUNCTION: STARFLEETOP 0x0054a075
+bool tCampaignInfo::fn_0054a075(tCampaignInfo &other)
+{
+	if( (const std::string&)( (tShip*)this )->fn_0055658b() == (const std::string&)( (tShip*)&other )->fn_0055658b()
+		&& ( (fn_0054a6d1_owner*)this )->fn_0054a6d1() == ( (fn_0054a6d1_owner*)&other )->fn_0054a6d1() )
+	{
+		if( *(std::string*)( (fn_0053f25c_owner*)this )->fn_0053f25c() == *(std::string*)( (fn_0053f25c_owner*)&other )->fn_0053f25c()
+		&& ( (fn_0054a771_owner*)this )->fn_0054a771() == ( (fn_0054a771_owner*)&other )->fn_0054a771()
+		&& ( (fn_0054a7d1_owner*)this )->fn_0054a7d1() == ( (fn_0054a7d1_owner*)&other )->fn_0054a7d1()
+		&& *(std::string*)( (tSpecEntry*)this )->fn_0054a889() == *(std::string*)( (tSpecEntry*)&other )->fn_0054a889()
+		&& ( (fn_0054a890_owner*)this )->fn_0054a890() == ( (fn_0054a890_owner*)&other )->fn_0054a890()
+		&& ( (tObject_00543551*)this )->fn_0054a8c8() == ( (tObject_00543551*)&other )->fn_0054a8c8()
+		&& fn_0054a8cf() == other.fn_0054a8cf()
+		&& *(std::string*)( (tBaseWeapon*)this )->tBaseWeapon::vfunction121() == *(std::string*)( (tBaseWeapon*)&other )->tBaseWeapon::vfunction121()
+		&& fn_0054a8d4() == other.fn_0054a8d4() )
+			return true;
+	}
+
+	return false;
+}
+
+// Orders two campaign infos by the getters the comparison above uses.
+// HYPOTHESIS: the casts, for the same reason.
+// FUNCTION: STARFLEETOP 0x0054a27f
+bool tCampaignInfo::fn_0054a27f(tCampaignInfo &other)
+{
+	if( (const std::string&)( (tShip*)this )->fn_0055658b() != (const std::string&)( (tShip*)&other )->fn_0055658b() )
+	{
+		if( (const std::string&)( (tShip*)this )->fn_0055658b() < (const std::string&)( (tShip*)&other )->fn_0055658b() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a6d1_owner*)this )->fn_0054a6d1() != ( (fn_0054a6d1_owner*)&other )->fn_0054a6d1() )
+	{
+		if( ( (fn_0054a6d1_owner*)this )->fn_0054a6d1() < ( (fn_0054a6d1_owner*)&other )->fn_0054a6d1() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (tObject_00543551*)this )->fn_0054a8c8() != ( (tObject_00543551*)&other )->fn_0054a8c8() )
+	{
+		if( ( (tObject_00543551*)this )->fn_0054a8c8() < ( (tObject_00543551*)&other )->fn_0054a8c8() )
+			return true;
+		else
+			return false;
+	}
+	if( *(std::string*)( (fn_0053f25c_owner*)this )->fn_0053f25c() != *(std::string*)( (fn_0053f25c_owner*)&other )->fn_0053f25c() )
+	{
+		if( *(std::string*)( (fn_0053f25c_owner*)this )->fn_0053f25c() < *(std::string*)( (fn_0053f25c_owner*)&other )->fn_0053f25c() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a771_owner*)this )->fn_0054a771() != ( (fn_0054a771_owner*)&other )->fn_0054a771() )
+	{
+		if( ( (fn_0054a771_owner*)this )->fn_0054a771() < ( (fn_0054a771_owner*)&other )->fn_0054a771() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a7d1_owner*)this )->fn_0054a7d1() != ( (fn_0054a7d1_owner*)&other )->fn_0054a7d1() )
+	{
+		if( ( (fn_0054a7d1_owner*)this )->fn_0054a7d1() < ( (fn_0054a7d1_owner*)&other )->fn_0054a7d1() )
+			return true;
+		else
+			return false;
+	}
+	if( *(std::string*)( (tSpecEntry*)this )->fn_0054a889() != *(std::string*)( (tSpecEntry*)&other )->fn_0054a889() )
+	{
+		if( *(std::string*)( (tSpecEntry*)this )->fn_0054a889() < *(std::string*)( (tSpecEntry*)&other )->fn_0054a889() )
+			return true;
+		else
+			return false;
+	}
+	if( ( (fn_0054a890_owner*)this )->fn_0054a890() != ( (fn_0054a890_owner*)&other )->fn_0054a890() )
+	{
+		if( ( (fn_0054a890_owner*)this )->fn_0054a890() < ( (fn_0054a890_owner*)&other )->fn_0054a890() )
+			return true;
+		else
+			return false;
+	}
+	if( fn_0054a8cf() != other.fn_0054a8cf() )
+	{
+		if( fn_0054a8cf() < other.fn_0054a8cf() )
+			return true;
+		else
+			return false;
+	}
+	if( *(std::string*)( (tBaseWeapon*)this )->tBaseWeapon::vfunction121() != *(std::string*)( (tBaseWeapon*)&other )->tBaseWeapon::vfunction121() )
+	{
+		if( *(std::string*)( (tBaseWeapon*)this )->tBaseWeapon::vfunction121() < *(std::string*)( (tBaseWeapon*)&other )->tBaseWeapon::vfunction121() )
+			return true;
+		else
+			return false;
+	}
+	if( fn_0054a8d4() != other.fn_0054a8d4() )
+	{
+		if( fn_0054a8d4() < other.fn_0054a8d4() )
+			return true;
+		else
+			return false;
+	}
+
+	return false;
+}
+
 // HYPOTHESIS: tClientCharacter.h declares this accessor on tObject_00543551 without placing its
 // members, so it reads the int at +0x13c by offset.
 // FUNCTION: STARFLEETOP 0x0054a61d
@@ -178,15 +302,15 @@ int fn_0054a69f_owner::fn_0054a69f()
 	return r;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a6b5_owner
-{
-public:
-	void fn_0054a6b5();
+#include "unsorted/fn_0054a6b5_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x140];
-	int	m_140;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054a6b5
 void fn_0054a6b5_owner::fn_0054a6b5()
@@ -302,13 +426,6 @@ tStoresState* tSpecEntry::fn_0054a889()
 	return &field_0xf8;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a890_owner
-{
-public:
-	std::string fn_0054a890();
-};
-
 // FUNCTION: STARFLEETOP 0x0054a890
 std::string fn_0054a890_owner::fn_0054a890()
 {
@@ -359,11 +476,14 @@ nDataStore::tOutput& fn_0054a96f( nDataStore::tOutput& output, const std::vector
 	return output;
 }
 
-// HYPOTHESIS: the callee is unnamed; it reads as the vector's reserve.
+// Defined below (0x0054abc5).
+template<> void std::vector< long >::reserve( size_type _N );
+
+// MATCH-ONLY: hands the call in the reader below on to the vector's reserve.
 class fn_0054abc5_owner
 {
 public:
-	void fn_0054abc5( int32u size );
+	void fn_0054abc5( int32u size ) { ((std::vector< long >*)this)->reserve( size ); }
 };
 
 // HYPOTHESIS: the vector reader that pairs with the writer above; the casts name the folded
@@ -387,4 +507,75 @@ nDataStore::tInput& fn_0054a9c5( nDataStore::tInput& input, std::vector< long >&
 	}
 
 	return input;
+}
+
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here, after
+// 0x0054a6d1 and before the function below, which keeps no unwind state for its returned copy.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// Returns the next piece of a text up to the separator and moves the position past it; the piece is
+// empty at the end of the text.
+// HYPOTHESIS: the cast. The original compares the position as a signed number.
+// FUNCTION: STARFLEETOP 0x0054aa2a
+std::string fn_0054aa2a( const std::string& text, const std::string& separator, std::string::size_type& position )
+{
+	int count = 0;
+	std::string piece;
+
+	std::string::const_iterator i = text.begin();
+	for( int skip = 0; skip < (int)position && i != text.end(); skip++ )
+		i++;
+
+	while( i != text.end() )
+	{
+		std::string::const_iterator s = separator.begin();
+		while( s != separator.end() && *i == *s )
+			s++;
+		if( s != separator.end() )
+			break;
+		i++;
+		count++;
+	}
+
+	while( i != text.end() )
+	{
+		piece.append( 1, *i );
+		i++;
+		count++;
+
+		std::string::const_iterator s = separator.begin();
+		while( s != separator.end() && *i != *s )
+			s++;
+		if( s != separator.end() )
+			break;
+	}
+
+	position += count;
+	return piece;
+}
+
+// The library's vector::reserve for the list of longs that the reader above fills.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054abc5
+template<> void std::vector< long >::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
 }

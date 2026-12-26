@@ -21,7 +21,9 @@ namespace nSwitch { class tUniqueNameReplaced : public nDataStore::tStreamable
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072eaa0
 
 	protected:
-		// HYPOTHESIS: the handler 0x00725180 reads both members; how the original reaches them is unknown.
+		// HYPOTHESIS: the handler 0x00725180 reads both members and 0x00722c20 sets them; how the
+		// original reaches them is unknown.
+		friend class tCentralObjectDirectory;
 		friend class tProxyObjectDirectory;
 
 		tUniqueName field_0c;

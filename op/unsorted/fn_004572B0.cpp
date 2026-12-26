@@ -121,14 +121,14 @@ public:
 	virtual bool vfunction107();
 };
 
-// HYPOTHESIS: the class of 0x00457d02 is not known; only the ship pointer at offset 0 is read.
-class fn_00457d02_Object
-{
-public:
-	bool fn_00457d02();
+#include "unsorted/fn_00457d02_Object.h"
 
-	tEntityShip *field_0;
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: asks the object slot 93 of the ship's object at 0xad4 returns, or answers no
 // when there is none.
@@ -139,4 +139,110 @@ bool fn_00457d02_Object::fn_00457d02()
 	if (!system)
 		return false;
 	return system->vfunction107();
+}
+
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShieldSystem.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tESG2.h"
+
+// Fills the record from the ship's systems: the officers, the shields, the sensors and a letter
+// for the state and the load of each of the first ten weapons.
+// FUNCTION: STARFLEETOP 0x00457d23
+void fn_004572d6_Object::fn_00457d23(int param_1)
+{
+	field_8[0] = (unsigned char)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction159(1);
+	field_8[1] = (unsigned char)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction159(0);
+	field_8[2] = (unsigned char)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction159(4);
+	field_8[3] = (unsigned char)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction159(3);
+	field_8[4] = (unsigned char)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction159(2);
+	field_1c = (long)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction32()->m18;
+
+	tShieldGroup *shields = (tShieldGroup *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction94();
+	if (shields)
+	{
+		field_20 = shields->field_5c->vfunction108();
+		field_21 = shields->field_60->vfunction108();
+		field_22 = shields->field_64->vfunction108();
+		field_23 = shields->field_68->vfunction108();
+		field_24 = shields->field_6c->vfunction108();
+		field_25 = shields->field_70->vfunction108();
+	}
+
+	tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction85();
+	if (sensors)
+	{
+		field_28 = (long)sensors->fn_0043e75a();
+		field_2c = (long)sensors->fn_0043e761();
+	}
+	field_30 = (long)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction28()->m18;
+
+	for (int i = 0; i + 0x31 <= 0x3a; i++)
+	{
+		tBaseWeapon *weapon = (tBaseWeapon *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction148(i + 0x31);
+		if (weapon)
+		{
+			if (!weapon->vfunction64())
+				field_34[i] = 'O';
+			else
+			{
+				if (weapon->fWeaponType == 0x1e)
+					field_54 = ((tESG2 *)weapon)->vfunction151();
+				switch ((unsigned char)weapon->vfunction66())
+				{
+				case 0:
+					field_34[i] = 'N';
+					break;
+				case 1:
+					field_34[i] = 'V';
+					break;
+				case 2:
+					field_34[i] = 'U';
+					break;
+				case 3:
+					field_34[i] = 'P';
+					break;
+				case 7:
+					field_34[i] = 'Z';
+					break;
+				case 8:
+					field_34[i] = 'E';
+					break;
+				case 10:
+					field_34[i] = 'D';
+					break;
+				}
+				if (weapon->fWeaponType >= 0 && weapon->fWeaponType <= 4)
+				{
+					switch (weapon->fProjectileType)
+					{
+					case 0:
+						field_3f[i] = 'R';
+						break;
+					case 1:
+						field_3f[i] = 'S';
+						break;
+					case 2:
+						field_3f[i] = 'G';
+						break;
+					case 3:
+						field_3f[i] = 'F';
+						break;
+					default:
+						field_3f[i] = 'N';
+						break;
+					}
+				}
+			}
+		}
+		else
+		{
+			field_34[i] = 0;
+			field_3f[i] = 0;
+		}
+	}
+
+	field_4c = (long)(((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction113() * 100.0f);
+	field_50 = (long)(((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction126()->m18 * 100.0f);
 }

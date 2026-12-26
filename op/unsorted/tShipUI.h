@@ -23,12 +23,11 @@ class tShipUI
 public:
 	tShipUI();
 	virtual ~tShipUI();
-	// HYPOTHESIS: three arguments; the split of the pushes between this call and the two
-	// virtual calls inside its argument list is read from the register use at the call
-	// sites, not from the callee. Types unknown. The callee itself reads four stack words
-	// (+0x8 to +0x14 above ebp) and ends with ret 0x10, so the declaration (and the symbol
-	// the callers' evidence gives, three ints) disagrees with it; it stays at three so the
-	// callers, which compile exact, keep their bytes.
+	// 0x004cd1db (ret 0x10): lists the vessels of a race and hull class and shows the first.
+	void fn_004cd1db( int a, int b, int c, int d );
+	// MATCH-ONLY: the same function with three arguments, never defined: tCampaignState.cpp calls
+	// it so in two places. HYPOTHESIS: there the text "HULL_TEMPLATE" is this function's third
+	// argument, not the second of the virtual call inside the argument list.
 	void fn_004cd1db( int a, int b, int id );
 	void fn_004cd2c9();
 	void fn_004cd2f6();
@@ -52,7 +51,8 @@ public:
 	void *				m_1020;
 	// 0x004cd1db stores its third argument here.
 	int					m_1024;
-	char				m_pad_1028[0x1100 - 0x1028];
+	// The number of weapons of each system type; 0x004cd48a clears and counts them.
+	int					m_1028[0x36];
 	unsigned char		m_1100;
 	char				m_pad_1101[0x3];
 };

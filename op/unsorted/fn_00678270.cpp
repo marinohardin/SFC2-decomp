@@ -1,21 +1,13 @@
+#include <windows.h>
+#include <map>
 #include <vector>
 #include <utility>
 #include "Tiger/tstring.h"
-
-// HYPOTHESIS: class unknown. 0x10..0x24 is a std::map<tString, int> in the original, whose
-// constructor is inlined there; the build does not inline it (see the notes in the handoff).
-class fn_00678500_Class
-{
-public:
-    std::vector<int> field_0;
-    char pad10[0x14];
-    int field_24;
-    tString field_28;
-    fn_00678500_Class();
-};
+#define fn_00678270_cpp	// tAsset.h: the members of c_00678500
+#include "unsorted/tAsset.h"
 
 // FUNCTION: STARFLEETOP 0x00678500
-fn_00678500_Class::fn_00678500_Class()
+c_00678500::c_00678500()
 {
     field_24 = 0;
 }
@@ -42,27 +34,82 @@ void fn_006785c0_StringVector::fn_006785c0()
     field_C = field_8 = field_4 = 0;
 }
 
-// HYPOTHESIS: the original is the clear-and-free teardown of a tree whose layout (head at +4,
-// nil at +8, size at +0x10) the standard map here does not have; this is a placeholder attempt.
+#include "unsorted/twIORequest.h"
+#include "unsorted/fn_00678aa0_Tree.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+
+typedef std::map<twQueueName, twIORequestQueue *>::_Imp fn_00684120_tree;
+
+// MATCH-ONLY: declared as specializations, so that VC6 calls them and does not expand them.
+template<> void fn_00684120_tree::iterator::_Inc();
+template<> fn_00684120_tree::iterator fn_00684120_tree::erase( iterator _P );
+
+// HYPOTHESIS: a library tree whose key and value types are not known. Its _Inc (0x00684840) and
+// single erase (0x00684120) are folded with the map of request queues, so its clear is written on
+// that map's tree. The tree at 0x00679a30 is of the same shape.
+class fn_00678600_TreeImp : public fn_00684120_tree
+{
+public:
+    // MATCH-ONLY: three more levels of inline calls, which put the value's deleting destructor past
+    // VC6's inline depth, so that it is called as in the original and not expanded.
+    void destroyValue1( _Nodeptr node ) { _Destval( &_Value( node ) ); }
+    void destroyValue2( _Nodeptr node ) { destroyValue1( node ); }
+    void destroyValue3( _Nodeptr node ) { destroyValue2( node ); }
+    // MATCH-ONLY: the library's _Erase and range erase, which the original expanded here.
+    void eraseNodes( _Nodeptr root )
+    {
+        for ( _Nodeptr next = root; next != _Nil; root = next )
+        {
+            ( (fn_00678aa0_Tree *)this )->fn_00678aa0( (fn_00678aa0_Node *)_Right( next ) );
+            next = _Left( next );
+            destroyValue3( root );
+            _Freenode( root );
+        }
+    }
+    fn_006dc5c0_tree::iterator eraseRange( iterator first, iterator last )
+    {
+        if ( size() == 0 || first != begin() || last != end() )
+        {
+            while ( first != last )
+                erase( first++ );
+            return *(fn_006dc5c0_tree::iterator *)&first;
+        }
+        else
+        {
+            eraseNodes( _Root() );
+            _Root() = _Nil, _Size = 0;
+            _Lmost() = _Head, _Rmost() = _Head;
+            // The range erase returns begin(), whose copy is folded between all trees.
+            return ( (fn_006dc5c0_tree *)this )->begin();
+        }
+    }
+    // MATCH-ONLY: the library's ~_Tree. Without its nesting of inline calls (_Freenode's among
+    // them) VC6 expands the shared begin() too.
+    void destroy()
+    {
+        eraseRange( begin(), end() );
+        _Freenode( _Head );
+        _Head = 0, _Size = 0;
+        _Freenode( _Nil );
+        _Nil = 0;
+    }
+};
+
 class fn_00678600_Tree
 {
 public:
     int field_0;
-    int field_4;
-    int field_8;
+    void* field_4;    // the head node
+    void* field_8;    // the nil node
     int field_C;
-    int field_10;
+    int field_10;     // the size
     ~fn_00678600_Tree();
 };
 
 // FUNCTION: STARFLEETOP 0x00678600
 fn_00678600_Tree::~fn_00678600_Tree()
 {
-    operator delete((void *)field_4);
-    field_4 = 0;
-    field_10 = 0;
-    operator delete((void *)field_8);
-    field_8 = 0;
+    ((fn_00678600_TreeImp *)this)->destroy();
 }
 
 #include "unsorted/fn_006786d0_Tree.h"

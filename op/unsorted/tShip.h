@@ -102,7 +102,13 @@ public:
 	// the original's array member has no source form that VC6 copies inline. The original's
 	// tOfficer field_0xc[7] needs the default constructor's body (0x00445573) to be empty,
 	// in a unit this header's lane does not own.
+	// MATCH-ONLY: 0x00445573's unit asks for the original's array, whose construction is the
+	// compiler's vector constructor; the layout is the same.
+#ifdef SFCOP_OFFICER_ARRAY
+	tOfficer	field_0xc[7];
+#else
 	int8u	field_0xc[7 * 0x28];
+#endif
 };
 
 typedef char tOfficerList_size_is_0x124[ sizeof( tOfficerList ) == 0x124 ? 1 : -1 ];
@@ -124,8 +130,15 @@ public:
 	// 0x00545806: a new ship of a specification, with the turn it was created and its name
 	// (0x0058be95).
 	tShip( tSpecEntry* spec, int32s turnCreated, const std::string& name );
-	// HYPOTHESIS: the exe holds the destructor out of line (0x0042801a); 0x0056e095 calls it.
+	// No destructor is declared: the one at 0x0042801a, which 0x0056e095 calls, stores no
+	// vftable, so it is the compiler's own.
+	// MATCH-ONLY: declared all the same where TSHIP_IMPLICIT_DESTRUCTOR is not defined, so that only
+	// the unit that claims it, unsorted/fn_00427382.cpp, emits a copy.
+#if !defined( TSHIP_IMPLICIT_DESTRUCTOR )
 	virtual ~tShip();
+#endif
+	// 0x0045d230: copies the base and every member, the parts through their own assignments.
+	tShip& operator=( const tShip& source );
 
 	// vtable slot 1 of the tStreamable base (0x0054595b).
 	virtual void StreamOut( nDataStore::tOutput& output ) const;

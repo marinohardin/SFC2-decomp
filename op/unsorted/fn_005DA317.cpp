@@ -8,37 +8,37 @@
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
-typedef std::string fn_005da3d9_String;
+#include "unsorted/fn_005da4a8_Object.h"
+#include "unsorted/tPatch.h"
+// The classes are in the two headers; empty lines keep the line numbers.
 
-// HYPOTHESIS: the two owned objects; only their first two virtual slots are known.
-class fn_005da3d9_Owned
-{
-public:
-    virtual ~fn_005da3d9_Owned();
-    virtual void fn_005da44a_slot1(int, int, void*, int);
-};
 
-// HYPOTHESIS: the object 0x005da4a8 is called on; the table gives no class for it. The five
-// stack arguments are passed through unchanged and their types are not known. It is taken to
-// be the class of 0x005da3d9 and 0x005da44a too: 0x005da44a passes its this to 0x005da502.
-class fn_005da4a8_Object
-{
-public:
-    ~fn_005da4a8_Object();
-    void fn_005da44a();
-    void fn_005da4a8(int, int, int, int, int);
 
-    bool field_00;
-    bool field_01;
-    bool field_02;
-    fn_005da3d9_String field_04;
-    fn_005da3d9_String field_14;
-    int field_24;
-    fn_005da3d9_String field_28;
-    unsigned long field_38;
-    fn_005da3d9_Owned* field_3c;
-    fn_005da3d9_Owned* field_40;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_005da502(int a, int b, int c, int d, int e, fn_005da4a8_Object* object);
 int fn_006c99b0(int, const char*, int, void (*)(int, int, int, int, int, fn_005da4a8_Object*), int, fn_005da4a8_Object*);
@@ -59,25 +59,25 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-// HYPOTHESIS: the class is named by the RTTI of its callback, tMemberCallback<tPatch, unsigned
-// long> (0x007b4bf0); the member names are not recovered. fn_005da4a8_Object is this class under
-// the name its other members were claimed with.
-class tPatch
-{
-public:
-    tPatch(const std::string& param_1);
 
-    bool field_00;
-    bool field_01;
-    bool field_02;
-    std::string field_04;
-    std::string field_14;
-    int field_24;
-    std::string field_28;
-    unsigned long field_38;
-    tTimer* field_3c;
-    tCallback<unsigned long>* field_40;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005da317
 tPatch::tPatch(const std::string& param_1) :

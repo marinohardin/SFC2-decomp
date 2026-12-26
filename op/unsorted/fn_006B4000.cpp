@@ -1,5 +1,13 @@
 #include "dmp3d/glsurface/tDDSurfMgr.h"
 #include <d3d.h>
+#include "dmp3d/glsurface/tDDSurfMgr_inline.h"
+
+// MATCH-ONLY: in view here, so that the deleting destructor this unit emits with the vtable expands
+// it, as the claimed one (0x006b3440) does.
+inline void tDDSurfMgr::mDone()
+{
+	TDDSURFMGR_DONE_BODY
+}
 
 // 0x00c7c614: the one manager dmpCreateDDSurfMgr (0x006b4fe0) hands out.
 static tDDSurfMgr *gDDSurfMgr;

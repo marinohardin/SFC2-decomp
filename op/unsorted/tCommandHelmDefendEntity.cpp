@@ -4,7 +4,7 @@
 #include "unsorted/tCommandHelmDefendEntity.h"
 
 // FUNCTION: STARFLEETOP 0x0052467d
-tCommandHelmDefendEntity::tCommandHelmDefendEntity(int param_1, int param_2, float param_3, int param_4)
+tCommandHelmDefendEntity::tCommandHelmDefendEntity(int param_1, int param_2, float param_3, float param_4)
 	: tShipCommand(0xe, param_1)
 {
 	field_10 = param_2;

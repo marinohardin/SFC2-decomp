@@ -14,10 +14,11 @@ public:
 	tReconnector();
 	virtual ~tReconnector();
 	virtual void fn_00671900( unsigned long a, long b );
-	virtual void fn_006719e0( unsigned char a );
+	virtual void fn_006719e0( unsigned long a );
 
-	// HYPOTHESIS: the object connected; 0x00671880 compares it with its argument and stores it.
-	void *m28;
+	// HYPOTHESIS: the object connected; 0x00671880 compares it with its argument and stores it,
+	// and 0x00671900 calls its second virtual function, tConnector's 0x00671820.
+	tConnector *m28;
 	// The destructor (0x0049640b, 0x004b422c) ends it with the tree destructor 0x004832b3.
 	std::set<fn_004832b3_elem> m2c;
 };

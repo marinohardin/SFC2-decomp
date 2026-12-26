@@ -5,14 +5,22 @@
 #ifndef tConnector_h
 #define tConnector_h 1
 
+#include <vector>
+
+#include "unsorted/fn_00671710_tree.h"
+
 class tValueBase;
+class fn_004d35bf_object;
+class tNotifiee;
+class tString;
 
 class tConnector
 {
 public:
 	tConnector();
 	virtual ~tConnector();
-	virtual void fn_00671820( long a, int b );
+	// tScrollBox's override (0x00688cf0) adds the notifiee to the value the name stands for.
+	virtual void fn_00671820( tNotifiee *notifiee, tString &name );
 	// The shared body (0x00401038) is `ret 4`: one argument.
 	virtual void fn_00401038( long a );
 	// HYPOTHESIS: the argument's type is not known; 0x00496462 passes the object it connects.
@@ -21,7 +29,9 @@ public:
 	// classes' registration steps call it once per value (0x004a743a, 0x004a9695).
 	void fn_00482c00( tValueBase *aValue, const char *aName );
 
-	char m04[0x28 - 0x04];
+	fn_00671710_tree m04;	// the value objects by name
+	// HYPOTHESIS: the objects the destructor deletes; 0x004cb5bd takes one out of them.
+	std::vector<fn_004d35bf_object *> m18;
 };
 typedef char tConnector_size_is_0x28[ sizeof( tConnector ) == 0x28 ? 1 : -1 ];
 

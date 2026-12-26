@@ -19,7 +19,8 @@ namespace nAsyncScoreProcedures { class tRemoveBase : public nSwitch::tAsyncProc
 
 	protected:
 		tHexPoint field_44;
-		// HYPOTHESIS: the rest of the 0x60 bytes 0x005a31fe allocates.
-		char field_tail[0x60 - 0x44 - sizeof( tHexPoint )];
+		// HYPOTHESIS: signedness; 0x005a22cd keeps the request's two numbers here.
+		int32 field_58;
+		int32 field_5c;
 	};
 }

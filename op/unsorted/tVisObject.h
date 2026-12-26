@@ -39,6 +39,11 @@ struct tRect
 	inline tRect( const tRect &T ) { left = T.left; top = T.top; right = T.right; bottom = T.bottom; }
 	// 0x006985f0: takes the rectangle given into this one.
 	void fn_006985f0( const tRect *r );
+#ifdef fn_tBrowser_cpp	// MATCH-ONLY: declared in every unit it changes 0x0048eb9f and 0x0048e7be
+	// HYPOTHESIS: 0x0068b7d0: gives a point of the rectangle, taken as its top left corner;
+	// tBrowser's drawing (0x0068b320) hands it to the page.
+	struct tPoint fn_0068b7d0() const;
+#endif
 	inline void mSet( int sx, int sy, int ex, int ey )
 	{
 		left	= (short)sx;
@@ -238,7 +243,12 @@ public:
 	virtual void vfunction12();	// +0x2c
 	virtual void vfunction13(); virtual bool vfunction14();
 	virtual void vfunction15( bool a );
+#ifdef TVISSTATEOBJECT_STATE_MEMBERS	// MATCH-ONLY: in every unit these signatures change 0x0048eb9f
+	// Slots 16 and 17 as 0x00685b70 calls them.
+	virtual bool vfunction16(); virtual void vfunction17( bool a );
+#else
 	virtual void vfunction16(); virtual void vfunction17();
+#endif
 	virtual void vfunction18();	// 0x0067ce20: hides the object and its children, tells the parent, gives up the capture
 	virtual void vfunction19(); virtual int vfunction20(); virtual void vfunction21( int n );	// HYPOTHESIS: +0x4c reads a control's value and +0x50 sets its state (the fleet entry's 0x004c27a8)
 	virtual void vfunction22();
@@ -344,17 +354,17 @@ public:
 	int field_60;
 };
 
-// The opening braces share the signature's line, so the listing's first line record of each
-// destructor quotes a text no unit has.
+// The opening braces share the signature's line: each first line record quotes a text no unit has.
+#ifndef TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// seen by tBtnBase.cpp alone, which only calls it
 inline tObjBase::~tObjBase() {
 }
-
+#endif
 // A unit that only calls a derived class's destructor defines TVISOBJECT_OUT_OF_LINE_DESTRUCTOR and
 // emits no copy of this one.
 #ifndef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 // FUNCTION: STARFLEETOP 0x004c00b5
 // FUNCTION: STARFLEETOP 0x004c00d1
-// The exe holds a second, speed-built body at 0x006870f0; it stays unclaimed: one symbol, one address.
+// The second, speed-built body at 0x006870f0 is tVisSprite's implicit one (fn_00687000.cpp).
 inline tVisObject::~tVisObject() {
 	if ( field_60 )
 		fn_006849d0( 0 );

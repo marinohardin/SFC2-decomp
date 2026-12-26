@@ -1,6 +1,7 @@
 #include "unsorted/tAsset.h"
 #include "Tiger/tStream.h"
 
+// FUNCTION: STARFLEETOP 0x00678160
 tBoundAsset::tBoundAsset()
 {
 	field_5E = 0;

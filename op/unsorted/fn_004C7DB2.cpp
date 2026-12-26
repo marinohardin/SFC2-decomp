@@ -12,6 +12,15 @@ inline tButton::~tButton()
 
 // FUNCTION: STARFLEETOP 0x004c7e19
 // FUNCTION: STARFLEETOP 0x004c7db7
-tPushBtnBase::~tPushBtnBase()
+inline tPushBtnBase::~tPushBtnBase()
 {
 }
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line. It is inline, as
+// unsorted/fn_00687000.cpp also expands it.
+#pragma inline_depth( 0 )
+void fn_004c7db7_use( tPushBtnBase *button )
+{
+	button->tPushBtnBase::~tPushBtnBase();
+}
+#pragma inline_depth()

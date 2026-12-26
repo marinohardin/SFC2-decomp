@@ -1,19 +1,19 @@
 #include "unsorted/tCampaignInfo.h"
 
-// HYPOTHESIS: the library's vector<std::string> copy constructor, written on a class of the
-// vector's layout (allocator byte, first, last, end).
-class fn_0046180d_Vector
-{
-public:
-    fn_0046180d_Vector(const fn_0046180d_Vector& _X);
-    char _A;
-    std::string* _First;
-    std::string* _Last;
-    std::string* _End;
-    // MATCH-ONLY: the library writes this as a conditional expression, which folds into the
-    // allocation's clamp; the original keeps the two zero paths apart.
-    unsigned int size() const { if (_First == 0) return 0; return _Last - _First; }
-};
+#include "unsorted/fn_0046180d_Vector.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
 template<> inline std::vector<std::string>::vector(const std::vector<std::string>& _X)
@@ -55,13 +55,13 @@ tCampaignInfo::tCampaignInfo(const tCampaignInfo &other)
 {
 }
 
-// MATCH-ONLY: the destructor's own code (0x0042ceae) is the member and base destructors the
-// compiler runs; its recorded boundary stops after 18 bytes, so it is claimed only through the
-// deleting destructor, which is exact.
-// FUNCTION: STARFLEETOP 0x004617f1
-tCampaignInfo::~tCampaignInfo()
-{
-}
+// The deleting destructor of the class's implicit destructor (0x0042ceae, claimed in
+// unsorted/fn_0042C000.cpp).
+// FUNCTION: STARFLEETOP 0x004617f1 ??_GtCampaignInfo@@UAEPAXI@Z
+
+
+
+
 
 #include <vector>
 #include <stdlib.h>

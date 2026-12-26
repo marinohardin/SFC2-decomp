@@ -29,77 +29,17 @@ bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
 // The class and the database it holds are in unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h; empty lines keep the line numbers.
 
-namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; }	// defined in unsorted/fn_00570000.cpp
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; template<> bool tQuery<tPreparedMissions>::operator()( const tPreparedMissions* value ) const; }	// defined in unsorted/fn_00570000.cpp
+#include "unsorted/c_0054628e.h"
+struct fn_0056ce15_owner : public c_0054628e, public std::unary_function<int, int> {};	// MATCH-ONLY: two bases give its member pointers the size of tShip's, so that vfunction10 can cast one
+#include "unsorted/fn_00557334_map.h"
+#include "unsorted/fn_005598e2_tree.h"
+template<> void std::map<nDatabase::tID, tAuctionItem>::_Imp::clear();	// 0x005573b7, which the original calls out of line
+typedef nDatabase::tMemberEval<tShip, int, std::equal_to<int> > fn_0056ce15_eval;	// HYPOTHESIS: the accessor 0x0054628e is claimed on a placeholder class, so its address is cast
+// MATCH-ONLY: leaves no code. Its calls at the end of vfunction10 take shares of VC6's inline budget,
+// so that the character query's destructor there stays a call, as in the original, while the ship
+// query's is expanded; what used that budget is not recovered.
+inline int fn_0056ce15_budget( const int* p ) { return p[0] + p[1] * p[2] + p[3] * p[4]; }
 
 
 
@@ -187,7 +127,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 
 	*campaignInfo = *DBcampaignInfo;
 }
-#line 191
+#line 131
 // HYPOTHESIS: the parameters' meaning is read from the code: a query that matches any of the
 // IDs, run with fn_0056f19b when the flag is set and with fn_0056f05f otherwise.
 // FUNCTION: STARFLEETOP 0x0056c7c0
@@ -333,7 +273,67 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction9( std::vector<nDat
 	}
 }
 
+// HYPOTHESIS: the parameters' meaning is read from the code: the unowned ships of a character's
+// race are put up for auction, each at its rate times the factor, and their items given back.
+// MATCH-ONLY: the casts name the callees by the one symbol each is claimed with.
+// FUNCTION: STARFLEETOP 0x0056ce15
+void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction10( nDatabase::tID characterID, float factor, std::vector<float>* rates, std::map<nDatabase::tID, tAuctionItem>* items )
+{
+	items->clear();
 
+	std::vector<tServCharacter> characters;
+	nDatabase::tQuery<tServCharacter> characterQuery;
+	nDatabase::tMemberEval<tServCharacter, const nDatabase::tID&, std::equal_to<nDatabase::tID> > characterEval( &tServCharacter::GetID, characterID );
+	characterQuery.AddEval( &characterEval );
+	fDatabase->fn_0056f19b( characterQuery, &characters );
+	if( characters.size() != 1 )
+	{
+		return;
+	}
+
+	int race = ( (fn_005430ad_owner*)&characters[0] )->fn_005434a3();
+	std::vector<tShip> ships;
+	nDatabase::tID noID;
+	nDatabase::tQuery<tShip> shipQuery;
+	fn_0056ce15_eval raceEval( (fn_0056ce15_eval::iAccessor)(int (fn_0056ce15_owner::*)())&c_0054628e::fn_0054628e, race );
+	nDatabase::tMemberEval<tShip, const nDatabase::tID&, std::equal_to<nDatabase::tID> > ownerEval( &tShip::fn_0055658b, noID );
+	shipQuery.AddEval( &raceEval );
+	shipQuery.AddEval( &ownerEval );
+	fDatabase->fn_0056f3e0( shipQuery, &ships );
+	if( ships.size() == 0 )
+	{
+		return;
+	}
+
+	std::vector<nDatabase::tID> ids;
+	std::vector<tAuctionItem> storedItems;
+	for( std::vector<tShip>::iterator i = ships.begin(); i != ships.end(); i++ )
+	{
+		ids.push_back( i->GetID() );
+	}
+	vfunction11( ids, &storedItems, 1 );
+	for( std::vector<tAuctionItem>::iterator item = storedItems.begin(); item != storedItems.end(); item++ )
+	{
+		( (fn_00557334_map*)items )->fn_00557334( item->fn_005455b7() ) = *item;
+	}
+
+	for( std::vector<tShip>::iterator ship = ships.begin(); ship != ships.end(); ship++ )
+	{
+		fn_005598e2_tree::iterator found = ( (fn_005598e2_tree*)items )->fn_0055973a( ship->GetID() );
+		if( found == ( (fn_005598e2_tree*)items )->end() )
+		{
+			int index = ship->fn_00546292();
+			float rate = 1.0f;
+			if( index > -1 && index < rates->size() )
+			{
+				rate = (*rates)[index];
+			}
+			( (fn_00557334_map*)items )->fn_00557334( ship->GetID() ) = tAuctionItem( rate * factor, ship );
+		}
+	}
+	fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race );
+	fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race ); fn_0056ce15_budget( &race );
+}
 
 // FUNCTION: STARFLEETOP 0x0056d1b7
 void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction11( std::vector<nDatabase::tID> ids, std::vector<tAuctionItem>* items, int lock )

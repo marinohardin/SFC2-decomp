@@ -18,17 +18,17 @@ const char* tServCharacter::SQLFieldNames() const
 		"MoveCompletes, MoveDestinationX, MoveDestinationY ) ";
 }
 
-// HYPOTHESIS: the element class of this vector is not known: 0x10 bytes with a virtual
-// destructor, a dword at +4, a byte at +8 and a dword at +0xc, which the assignment copies.
-class fn_00544725_elem
-{
-public:
-	virtual ~fn_00544725_elem();
+#include "unsorted/fn_00544725_elem.h"
 
-	int m_04;
-	char m_08;
-	int m_0c;
-};
+
+
+
+
+
+
+
+
+
 
 #include <vector>
 
@@ -196,7 +196,12 @@ tAccessPointer_005448f0::~tAccessPointer_005448f0()
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/fn_00402d77_Obj.h"
+#include "unsorted/fn_00404044_Vector.h"
 
 // HYPOTHESIS: the vector writer instantiated for std::string (the size, then each string).
 namespace nDataStore
@@ -223,6 +228,59 @@ inline tOutput& operator<<( tOutput& output, const std::vector< std::string >& v
 // MATCH-ONLY: never called; it makes VC6 emit 0x0054491b out of line. HYPOTHESIS: a caller in the
 // original used it so.
 tOutput& (*g_fn_0054491b)( tOutput&, const std::vector< std::string >& ) = &operator<<;
+}
+
+// Defined at its address, below.
+template<> void std::vector< std::string >::reserve( size_type _N );
+
+// The SDK's template stream operator for a vector (DataStoreInput.h), for strings.
+// MATCH-ONLY: the casts name the erase (0x00404044) and the push_back (0x00402d77) as they are
+// claimed.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x00544970
+template<>
+tInput& operator>>( tInput& input, std::vector< std::string >& value )
+{
+	((fn_00404044_Vector*)&value)->fn_00404044( value.begin(), value.end() );
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		std::string type;
+		input >> type;
+		((fn_00402d77_Obj*)&value)->fn_00402d77( type );
+	}
+
+	return input;
+}
+
+}
+
+// Defined in unsorted/fn_00406000.cpp: the library's _Construct for a string.
+void fn_004064d5( std::string* _P, const std::string& _V );
+
+// The library's vector::reserve for strings.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit; the loop is the
+// library's _Ucopy, whose _Construct is claimed as fn_004064d5.
+// FUNCTION: STARFLEETOP 0x00544a0d
+template<> void std::vector< std::string >::reserve( size_type _N )
+{
+	if (capacity() < _N)
+		{iterator _S = allocator.allocate(_N, (void *)0);
+		iterator _P = _S;
+		for (const_iterator _F = _First, _L = _Last; _F != _L; ++_P, ++_F)
+			fn_004064d5(_P, *_F);
+		_Destroy(_First, _Last);
+		allocator.deallocate(_First, _End - _First);
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S; }
 }
 
 extern "C" int atexit( void ( *func )( void ) );

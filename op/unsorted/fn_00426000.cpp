@@ -58,102 +58,102 @@ void fn_00426116()
 	g_008f5230 = 1;
 }
 
-// HYPOTHESIS: the game object handed to the constructor of the class at 0x00426141; only its
-// virtual at slot 13 (returns a float) and the int at +0x86c are used here.
-class fn_00426141_Game
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12();
-	virtual float vfunction13();
-	char pad0004[0x30];
-	tPoint3 m34;
-	char pad0040[0x82c];
-	int m86c;
-};
+#include "unsorted/fn_00426141_Class.h"
 
-// HYPOTHESIS: a 36-byte element of the 17 x 33 grid.
-class fn_00426141_Cell
-{
-public:
-	float m00[9];
-	fn_00426141_Cell& fn_0042642c(const fn_00426141_Cell& other);
-};
 
-// HYPOTHESIS: three floats set together.
-class fn_00426141_Color
-{
-public:
-	float r;
-	float g;
-	float b;
-	void Set(float nr, float ng, float nb);
-	// MATCH-ONLY: the original copies the three floats as dwords
-	fn_00426141_Color& operator=(const tPoint3& p)
-	{
-		*(int*)&r = *(const int*)&p.x;
-		*(int*)&g = *(const int*)&p.y;
-		*(int*)&b = *(const int*)&p.z;
-		return *this;
-	}
-};
 
-inline void fn_00426141_Color::Set(float nr, float ng, float nb)
-{
-	r = nr;
-	g = ng;
-	b = nb;
-}
 
-// HYPOTHESIS: a vertex: position, normal, then four colour bytes at +0x20 (layout from the accesses
-// in 0x00426469 only).
-#pragma pack(push)
-#pragma pack(1)
-struct fn_00426469_Vertex
-{
-	tPoint3 pos;
-	tPoint3 normal;
-	char pad18[8];
-	unsigned char b;
-	unsigned char g;
-	unsigned char r;
-	unsigned char a;
-};
-#pragma pack(pop)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 float fn_0042653f(float);
 
-// HYPOTHESIS: the class whose constructor is at 0x00426141 (name and size unknown).
-class fn_00426141_Class
-{
-public:
-	fn_00426141_Class(fn_00426141_Game* game);
-	fn_00426141_Cell* fn_0042636b(fn_00426141_Cell* out, int i, int j);
-	void fn_0042630b();
-	void fn_00426469(int index, tPoint3* p, fn_00426469_Vertex* v);
-	void fn_00426563(tView3D* view);
-	void fn_00426886(unsigned int mask);
 
-	fn_00426141_Game* m00;
-	float m04[6];
-	double m20[6];
-	fn_00426141_Color m50[6];
-	char m98[8];
-	float ma0;
-	fn_00426141_Color ma4;
-	fn_00426141_Cell mb0[17][33];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00426141
 fn_00426141_Class::fn_00426141_Class(fn_00426141_Game* game)
@@ -387,13 +387,9 @@ void fn_00426141_Class::fn_00426563(tView3D* view)
 	}
 }
 
-#include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/tObject_0040ce21.h"
 
 int fn_00454339(short);
-
-// HYPOTHESIS: two float tables at 0x00c6c004 and 0x00c6a004 (gSinCosTable), indexed by an angle in 8192 steps.
-extern float g_00c6c004[];
-extern float gSinCosTable[];
 
 // FUNCTION: STARFLEETOP 0x00426886
 void fn_00426141_Class::fn_00426886(unsigned int mask)
@@ -410,13 +406,9 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 		}
 		while (bits != 0);
 	}
-	static fn_0040ce21_type gotcha("Gotcha you SOB!");
+	static tObject_0040ce21 gotcha("Gotcha you SOB!");
 	m20[index] = g_00c7c148;
-	tPoint3 q;
-	q.x = g_00c6c004[mask & 0x1fff] + pos.x;
-	q.y = gSinCosTable[mask & 0x1fff] + pos.y;
-	q.z = pos.z;
-	m50[index] = q - pos;
+	m50[index] = tPoint3(Cosine(mask) + pos.x, Sine(mask) + pos.y, pos.z) - pos;
 	m98[index] = 1;
 }
 
@@ -426,6 +418,11 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 #include "unsorted/fn_0090bed4_Object.h"
 
 #include "unsorted/fn_00426988_Class.h"
+#include "unsorted/tObject_0042772f.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+
+extern tEntityMgr g_008e1060;
 
 
 
@@ -519,8 +516,9 @@ fn_00426988_Class::fn_00426988_Class(int aID)
 	mdc = 0;
 }
 
-// HYPOTHESIS: the call of 0x00522b29 on g_p0090bed4 is missing below until fn_0090bed4_Object
-// declares that member (header request).
+// Claimed in unsorted/fn_00522679.cpp.
+char __fastcall fn_00522b29(fn_0090bed4_Object *self, int, void *pTeam);
+
 // FUNCTION: STARFLEETOP 0x00426a4d
 fn_00426988_Class::~fn_00426988_Class()
 {
@@ -531,19 +529,37 @@ fn_00426988_Class::~fn_00426988_Class()
 		mc8 = 0;
 		mcc = 0;
 	}
-	// HYPOTHESIS: the vector's size() inlined: the guard on the first pointer and the element count.
-	while (m04 != 0)
+	// HYPOTHESIS: the base is the library's vector of pointers, emptied from the end.
+	while (((std::vector<void*>*)this)->size() > 0)
+		((std::vector<void*>*)this)->pop_back();
+	// MATCH-ONLY: 0x00522b29 is claimed as a free __fastcall function with a dummy edx argument,
+	// which would load edx here; the original calls it as a member with one stack argument.
+	union
 	{
-		void** last = m08;
-		if ((((int)last - (int)m04) >> 2) == 0)
-			break;
-		fn_00603dee(last - 1);
-	}
-	// (call of 0x00522b29 on g_p0090bed4 with this: needs the header member)
+		char (__fastcall *function)(fn_0090bed4_Object *, int, void *);
+		char (fn_0090bed4_Object::*member)(void *pTeam);
+	} call;
+	call.function = fn_00522b29;
+	(g_p0090bed4->*call.member)(this);
 	if (mdc != 0)
 	{
 		delete mdc;
 		mdc = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00426aef
+void fn_00426988_Class::fn_00426aef(int aID, bool aFlag)
+{
+	((tObject_0042772f*)this)->fn_0042772f(aID);
+	g_p0090bed4->fn_00522f7c(aID, 1, -1);
+	tEntityShip* ship = (tEntityShip*)g_008e1060.fn_0042496f(aID);
+	if (ship != 0 && !ship->fn_00419ca5())
+	{
+		fn_00524daa_Class* obj = fn_00426bcc();
+		bool skip = aFlag && !ship->field_a14;
+		if (obj != 0 && !skip)
+			obj->fn_00524dfa(aID);
 	}
 }
 
@@ -736,14 +752,13 @@ int fn_00426988_Class::fn_00426e7a(int aIndex)
 
 
 // FUNCTION: STARFLEETOP 0x00426e9b
-fn_00426e9b_Class* fn_00426e9b_Class::fn_00426e9b()
+fn_00426e9b_Class::fn_00426e9b_Class()
 {
 	for (int i = 0; i < 20; i++)
 		m54[i] = 0;
 	fn_00426ec0();
 	fn_00426ed2();
 	m50 = 0;
-	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x00426ec0

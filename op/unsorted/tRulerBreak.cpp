@@ -18,6 +18,17 @@
 
 
 
+class tCoopThread;
+
+// FUNCTION: STARFLEETOP 0x0068e200
+void tRulerBreak::vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width )
+{
+	field_08 = field_0c * width / 100;
+	// MATCH-ONLY: the cast names the vector's folded members (0x00675000, 0x0068eda0) by the element
+	// type the symbol table knows them under.
+	( (std::vector<tCoopThread*> *)lines )->push_back( (tCoopThread *)this );
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, which calls the tHTMLLine
 // destructor directly.
 // FUNCTION: STARFLEETOP 0x0068e3d0

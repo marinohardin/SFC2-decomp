@@ -37,6 +37,10 @@ public:
 
 	// HYPOTHESIS: slot 62, returns the float at +0x260 (0x0041e09b).
 	virtual float vfunction63();
+	// Overrides tEntity_Weapon's slot 65 (0x0041e95a): the angle to the target, or of fDirection.
+	virtual short vfunction66(char aValue);
+	// Overrides tEntity_Weapon's slot 66 (0x0041e0c9); 0x0042064d passes its own arguments on.
+	virtual char vfunction67(int, int, int, int, char, int *, char, float);
 	// HYPOTHESIS: returns the "fActive" byte at +0x275 (0x0041e0a2); a plain byte load, so
 	// the return type is char, not bool.
 	virtual char vfunction70();
@@ -126,6 +130,7 @@ public:
 	// HYPOTHESIS: the entity kind, as in tEntity_Seeker; the drifting seeker answers 0xe.
 	virtual int vfunction18();
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
+	virtual char vfunction67(int, int, int, int, char, int *, char, float);
 	// Slot 71, the first this class adds (0x004205ad).
 	virtual void vfunction72();
 

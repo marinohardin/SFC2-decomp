@@ -18,17 +18,17 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 	fpMemberFunction( pMemberFunction )
 {}
 
-// HYPOTHESIS: a database procedure whose class is not identified; its callback is the function at
-// 0x00561192.
-class fn_00561106_object : public nAsyncDatabaseProcedure::tAsyncDatabaseProcedure
-{
-public:
-	fn_00561106_object( nAsyncDatabaseProcedure::tAsyncDatabase* pDB );
-	virtual ~fn_00561106_object();
+#include "unsorted/fn_00561106_object.h"
+// The class is in the header; empty lines keep the line numbers.
 
-protected:
-	void fn_00561192( const nDataStore::tBuffer* pBuffer );
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00561106
 fn_00561106_object::fn_00561106_object( nAsyncDatabaseProcedure::tAsyncDatabase* pDB ) : nAsyncDatabaseProcedure::tAsyncDatabaseProcedure( pDB )

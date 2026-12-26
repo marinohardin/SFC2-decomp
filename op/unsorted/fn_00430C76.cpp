@@ -13,8 +13,8 @@ extern "C" int atexit(void (*func)(void));
 
 extern tOptex g_008fe8d8;
 
-// MATCH-ONLY: the library vector's range erase and clear(), written out for 0x00430c76, 0x00430ccb
-// and 0x00430d0d: the original expanded them, which /O1 leaves as a call for std::vector<void*>.
+// MATCH-ONLY: the library vector's range erase, written out for 0x00430c76, 0x00430ccb and
+// 0x00430d0d: the original expanded it, which /O1 leaves as a call for std::vector<void*>.
 struct fn_00430c76_vector : public fn_005717f7_vector
 {
 	__forceinline void** begin() { return m_first; }
@@ -24,17 +24,15 @@ struct fn_00430c76_vector : public fn_005717f7_vector
 		for( ; first != last; ++first )
 			m_allocator.destroy( first );
 	}
-	__forceinline void erase( void** first, void** last )
+	__forceinline void** erase( void** first, void** last )
 	{
 		void** s = std::copy( last, end(), first );
 		_Destroy( s, end() );
 		m_last = s;
+		return first;
 	}
-	__forceinline void clear() { erase( begin(), end() ); }
 };
 
-// HYPOTHESIS: not exact: in the erase's copy the original keeps the source in eax and the
-// destination in ecx; here they are swapped, and the dead store that follows moves up one place.
 // FUNCTION: STARFLEETOP 0x00430c76
 void tSFCCallback::fn_00430c76()
 {
@@ -43,25 +41,23 @@ void tSFCCallback::fn_00430c76()
 	{
 		delete *i;
 	}
-	((fn_00430c76_vector*)&field_04)->clear();
+	((fn_00430c76_vector*)&field_04)->erase( ((fn_00430c76_vector*)&field_04)->begin(), ((fn_00430c76_vector*)&field_04)->end() );
 	g_008fe8d8.Leave();
 }
 
-// HYPOTHESIS: not exact: the same register swap as 0x00430c76.
 // FUNCTION: STARFLEETOP 0x00430ccb
 void tSFCCallback::fn_00430ccb()
 {
 	g_008fe8d8.Enter();
-	((fn_00430c76_vector*)&field_14)->clear();
+	((fn_00430c76_vector*)&field_14)->erase( ((fn_00430c76_vector*)&field_14)->begin(), ((fn_00430c76_vector*)&field_14)->end() );
 	g_008fe8d8.Leave();
 }
 
-// HYPOTHESIS: not exact: the same register swap as 0x00430c76.
 // FUNCTION: STARFLEETOP 0x00430d0d
 void tSFCCallback::fn_00430d0d()
 {
 	g_008fe8d8.Enter();
-	((fn_00430c76_vector*)&field_24)->clear();
+	((fn_00430c76_vector*)&field_24)->erase( ((fn_00430c76_vector*)&field_24)->begin(), ((fn_00430c76_vector*)&field_24)->end() );
 	g_008fe8d8.Leave();
 }
 
@@ -153,13 +149,11 @@ void tSFCCallback::vfunction2( int param_1, int param_2 )
 }
 
 // MATCH-ONLY: the cast names the pointer vector whose erase the linker kept (0x00603dee).
-// HYPOTHESIS: not exact: the original keeps result in the parameter's stack slot ([ebp+8]); here it
-// gets a slot of its own, which moves the guard and the prologue.
 // FUNCTION: STARFLEETOP 0x00430dea
 int tSFCCallback::fn_00430dea( int* param_1 )
 {
-	int result = 0;
 	*param_1 = 0;
+	int result = 0;
 
 	tOptex::tGuard guard( &g_008fe8d8 );
 

@@ -94,6 +94,23 @@ inline tSafeArray<T>::~tSafeArray()
     mDeleteAll();
 }
 
+template <class T>
+inline tStandardMemoryArray<T>::~tStandardMemoryArray()
+{
+    if (field_08)
+    {
+        BindPart(tMemoryPart)->vfunction10(field_08);
+        field_08 = NULL;
+    }
+    if (field_28)
+    {
+        BindPart(tMemoryPart)->vfunction10(field_28);
+        field_28 = NULL;
+    }
+    field_0c = 0;
+    field_10 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00657770
 tAudioFileInfoPart::tAudioFileInfoPart()
 {
@@ -264,3 +281,8 @@ void tAudioFileInfoPart::mFreeAsynchReadInfo(long param_1)
     g_00c669c8 = g_00c669c0 / g_00c66968;
     field_2c->fn_Free(param_1);
 }
+
+// The deleting destructors of the two array templates, emitted with their vtables here.
+// FUNCTION: STARFLEETOP 0x00658520 ??_G?$tSafeArray@VtBasicAudioFile@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x006586b0 ??_G?$tStandardMemoryArray@UtAsynchReadInfo@@@@UAEPAXI@Z

@@ -8,6 +8,8 @@
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_00725570_owner.h"
 #include "unsorted/fn_0072bba0_Tree.h"
+#include "unsorted/tLanguageTag.h"
+#include "Common/SmartPtr.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -214,4 +216,23 @@ void fn_004bd431();
 void fn_0072d480()
 {
 	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: tLanguageTag.h declares no base; the calls show a tRefCount at offset 0.
+// FUNCTION: STARFLEETOP 0x0072d490
+template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguageTag* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+			( (tRefCount*)fObject )->Release();
+		if( pPtr )
+		{
+			fObject = const_cast<tLanguageTag*>( pPtr );
+			( (tRefCount*)fObject )->AddRef();
+		}
+		else
+			fObject = NULL;
+	}
+	return fObject;
 }

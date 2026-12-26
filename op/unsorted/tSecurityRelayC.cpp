@@ -44,7 +44,11 @@ inline tOptex::tGuard::~tGuard()
 
 
 
-
+// FUNCTION: STARFLEETOP 0x00606cde
+tSecurityRelayC::tSecurityRelayC() :
+	field_d0( 0 )
+{
+}
 
 // FUNCTION: STARFLEETOP 0x00606d26
 // FUNCTION: STARFLEETOP 0x00606d42

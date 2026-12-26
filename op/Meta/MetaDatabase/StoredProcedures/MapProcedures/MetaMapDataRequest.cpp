@@ -17,7 +17,7 @@ namespace nDataStore
 {
 template<> tOutput& operator<<( tOutput& output, const std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value );
 }
-
+#include "unsorted/fn_0054c6bb_vector.h"
 
 
 namespace nStoredProcedureArguments

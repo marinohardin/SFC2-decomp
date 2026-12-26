@@ -15,7 +15,34 @@
 class tVisStateObject : public tVisObject
 {
 public:
-	tVisStateObject();	// 0x004cc126
+	// 0x004cc126, defined in fn_004CC000.cpp; tControl's constructor (0x00684a70) expands it.
+#ifdef TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: seen by the unit of 0x00684a70 alone; tSFCStatic's constructor calls it
+	tVisStateObject()
+	{
+		field_68 = 0;
+		field_64 = 0;
+		field_6c = 0;
+	}
+#else
+	tVisStateObject();
+#endif
+#ifdef fn_tStaticText_cpp
+	// MATCH-ONLY: the inline twin of the constructor, which tStaticText's (0x0068a840) expands; an
+	// inline definition of the constructor itself would clash with the out-of-line one. Only
+	// tStaticText.cpp sees it: the added declarations change the code VC6 generates for 0x0048eb9f.
+	enum fn_eInlineTwin { fn_kInlineTwin };
+	tVisStateObject( fn_eInlineTwin )
+	{
+		field_68 = 0;
+		field_64 = 0;
+		field_6c = 0;
+	}
+#endif
+	// HYPOTHESIS: non-virtual here; the two look like the class's slots 14 and 16.
+#ifdef TVISSTATEOBJECT_STATE_MEMBERS	// MATCH-ONLY: declared in every unit they change 0x0048eb9f
+	void fn_00685b10( bool a );
+	void fn_00685b70( bool a );
+#endif
 	int field_64;	// HYPOTHESIS: not read by any function written so far
 	int field_68;	// the state flags
 	int field_6c;	// HYPOTHESIS: not read by any function written so far

@@ -9,6 +9,8 @@
 //	MATCH-ONLY: the int32u, int32s and double writes are defined only where
 //	DATASTORE_INLINE_NUMBER_WRITE is defined (tMetaMapHex.cpp, whose StreamOut inlines them);
 //	tAuctionItem.cpp's and tMetaMapDesc.cpp's StreamOut call the exe's out-of-line copies.
+//	MATCH-ONLY: tOutput::Put is left out where DATASTORE_OUT_OF_LINE_PUT is defined:
+//	unsorted/tStoresState.cpp holds the copy the compiler emitted out of line (0x004521e6).
 #if !defined( DataStoreOutput_h )
 #define DataStoreOutput_h
 
@@ -93,16 +95,18 @@ bool tOutput::CheckFlags( iOutputFlags flags ) const
 	}
 }
 
+#ifndef DATASTORE_OUT_OF_LINE_PUT
 void tOutput::Put( byte data )
 {
 	fBuffer->Put( data );
 }
+#endif
 
 void tOutput::Write( const byte* data, int32 size )
 {
 	fBuffer->Write( data, size );
 }
-#ifndef DATASTORE_OUT_OF_LINE_WRITE
+#if !defined( DATASTORE_OUT_OF_LINE_WRITE ) && !defined( DATASTORE_OUT_OF_LINE_STRING_WRITE )	// MATCH-ONLY: the second keeps tBuffer::Write inline (0x0055e09c)
 tOutput& tOutput::operator<<( const std::string& string )
 {
 	int32u size = string.size();

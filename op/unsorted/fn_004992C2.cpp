@@ -3,7 +3,10 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <math.h>
+#include "Tiger/tvectormath.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/fn_008cc620_object.h"
 
 // HYPOTHESIS: the class named in RTTI (vtable 0x007a0ac4, four slots); its bases there,
 // tHydranBaseRedicle and tTargetRedicle, are left out, and only the members used here are declared.
@@ -25,6 +28,33 @@ extern long g_0084ee74[3];
 extern float g_0084ee64;	// HYPOTHESIS: the ring's outer radius
 extern float g_00917624;
 extern float g_00917520[32][2];	// HYPOTHESIS: the ring's unit circle
+
+extern char g_009176e0;
+// HYPOTHESIS: the targeting reticle's texture handles: plain, then two with noise.
+extern long g_0084ee68[3];
+const float g_007a0a68 = 1.0f / 32.0f;
+
+extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
+
+// FUNCTION: STARFLEETOP 0x00499529
+void fn_00499529()
+{
+	if( !g_009176e0 )
+	{
+		g_0084ee68[0] = g_008cc620->vfunction2( "assets/textures/TargetingRedicles.bmp", 1, 0, 0 );
+		g_0084ee68[1] = g_008cc620->vfunction2( "assets/textures/TargetingRedicles-noise1.bmp", 1, 0, 0 );
+		g_0084ee68[2] = g_008cc620->vfunction2( "assets/textures/TargetingRedicles-noise2.bmp", 1, 0, 0 );
+		g_0084ee74[0] = g_008cc620->vfunction2( "assets/textures/HydranRedicleCircle.bmp", 1, 0, 0 );
+		g_0084ee74[1] = g_008cc620->vfunction2( "assets/textures/HydranRedicleCircle-noise1.bmp", 1, 0, 0 );
+		g_0084ee74[2] = g_008cc620->vfunction2( "assets/textures/HydranRedicleCircle-noise2.bmp", 1, 0, 0 );
+		for( int i = 0; i < 32; i++ )
+		{
+			g_00917520[i][0] = sin( i * g_007a0a68 * kPi * 2.0 );
+			g_00917520[i][1] = fn_00737fa4( i * g_007a0a68 * kPi * 2.0 );
+		}
+	}
+	g_009176e0 = 1;
+}
 
 // FUNCTION: STARFLEETOP 0x00499661
 void tHydranRedicle::fn_00499661( tView3D *view )

@@ -62,4 +62,15 @@ public:
 
 typedef char tScrollText_Base_size_is_0x4[sizeof(tScrollText_Base) == 0x4 ? 1 : -1];
 
+// MATCH-ONLY: inline, so tScrollText_SFC's destructor expands it (0x0050b459) and the deleting
+// destructor stores the vftable itself; unsorted/tScrollText_Base.cpp emits the copies. Only those
+// two units define the macro: an inline body in every includer changes other units' code.
+#ifdef tScrollText_Base_INLINE_DTOR
+// FUNCTION: STARFLEETOP 0x0050b470
+// FUNCTION: STARFLEETOP 0x0050b469
+inline tScrollText_Base::~tScrollText_Base()
+{
+}
+#endif
+
 #endif

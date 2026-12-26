@@ -20,6 +20,12 @@ extern double g_007aa438;
 extern float g_0093457c;
 extern float g_00934580;
 
+// FUNCTION: STARFLEETOP 0x004f616a
+// FUNCTION: STARFLEETOP 0x004f6186
+tFx_HeavyPhoton::~tFx_HeavyPhoton()
+{
+}
+
 // HYPOTHESIS: the element's constructor, as 0x005008f4.
 // FUNCTION: STARFLEETOP 0x004f6191
 fn_004f6213_element::fn_004f6213_element()

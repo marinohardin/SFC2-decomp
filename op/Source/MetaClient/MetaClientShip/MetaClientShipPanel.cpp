@@ -2,7 +2,29 @@
 // Functions: 0x005f2356 to 0x005f2c39, 8 in op/UNITS.tsv
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
+#define tMetaClientShipPanel_field_e0_bytes
 #include "unsorted/tMetaClientShipPanelCreator.h"
+#include "unsorted/fn_004d2636_object.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/c_00468677_source.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004d2797_owner.h"
+#include "unsorted/tObject_0090b730.h"
+#include "Common/Exceptions/Validate.h"
+#include "Common/Timer/Timer.h"
+
+void fn_004d3306( long arg1 );
+bool fn_004d31b2( long arg1, long arg2 );
+
+struct fn_0060810e_entry;
+fn_0060810e_entry* fn_00607dce();
+
+// HYPOTHESIS: the names 0x004d31ed and 0x004d31b2 take for the panel's two layouts; the first pair
+// is for state 5 of the object at 0x0090b730.
+extern const char* g_00877f9c;
+extern const char* g_00877fa0;
+extern const char* g_00877fa4;
+extern const char* g_00877fa8;
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
 inline tOptex::tGuard::~tGuard()
@@ -36,6 +58,185 @@ inline void tOptex::Leave() throw()
 				::SetEvent( fEvent );
 			}
 		}
+	}
+}
+
+// HYPOTHESIS: the object at +0x158, of which only a call through slot 5 of its vtable is seen.
+class fn_005f2736_object
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+};
+
+// HYPOTHESIS: the object at +0x158 is a tTimer and the one at +0x15c its callback: slot 1 takes a
+// due time, a period, a callback and a context, as the tTimer overload the compiler puts there.
+// FUNCTION: STARFLEETOP 0x005f2356
+void tMetaClientShipPanel::fn_slot18( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	tMetaClientPanel::fn_slot18();
+
+	if( gObject_0090b730.fn_0060ca4f() == 5 )
+	{
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x11408, "BidButton0", 0 );
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x11409, "BidButton1", 0 );
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x1140a, "BidButton2", 0 );
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x1140b, "BidButton3", 0 );
+
+		field_160 = (long) g_00877f9c;
+		field_164 = (long) g_00877fa0;
+
+		fn_004d31ed( (const char*) field_160, 1, fn_00607dce(), fn_slot17(), fn_slot16() );
+		fn_004d31b2( field_164, (long) fn_00607dce() );
+
+		fBidListBox_Class = fn_004d3446( 0x11400 );
+		fBidListBox_BPV = fn_004d3446( 0x11401 );
+		fBidListBox_CurBid = fn_004d3446( 0x11402 );
+		fBidListBox_YourBid = fn_004d3446( 0x11403 );
+		fBidListBox_Closing = fn_004d3446( 0x11404 );
+
+// The original's line numbers: validate() compiles them in.
+#line 260
+		validate( fBidListBox_Class );
+		validate( fBidListBox_BPV );
+		validate( fBidListBox_CurBid );
+		validate( fBidListBox_YourBid );
+		validate( fBidListBox_Closing );
+
+		fBidListBox_Class->vfunction67( 1, 0 );
+		fBidListBox_BPV->vfunction67( 1, 0 );
+		fBidListBox_CurBid->vfunction67( 1, 0 );
+		fBidListBox_YourBid->vfunction67( 1, 0 );
+		fBidListBox_Closing->vfunction67( 1, 0 );
+	}
+	else
+	{
+		reinterpret_cast< fn_004d2797_owner* >( field_e0 )->fn_004d2797( 0x1140c, "BuyShip", 0 );
+
+		field_160 = (long) g_00877fa4;
+		field_164 = (long) g_00877fa8;
+
+		fn_004d31ed( (const char*) field_160, 1, fn_00607dce(), fn_slot17(), fn_slot16() );
+		fn_004d31b2( field_164, (long) fn_00607dce() );
+
+		fBidListBox_Class = fn_004d3446( 0x11405 );
+		fBidListBox_BPV = fn_004d3446( 0x11406 );
+		fBidListBox_CurBid = fn_004d3446( 0x11407 );
+
+		validate( fBidListBox_Class );
+		validate( fBidListBox_BPV );
+		validate( fBidListBox_CurBid );
+
+		fBidListBox_Class->vfunction67( 1, 0 );
+		fBidListBox_BPV->vfunction67( 1, 0 );
+		fBidListBox_CurBid->vfunction67( 1, 0 );
+	}
+
+	reinterpret_cast< tTimer* >( field_158 )->StartTimer( 1, 10000, reinterpret_cast< tTimer::iTimerCallback* >( field_15c ), 0 );
+}
+#line 144"MetaClientShipPanel.cpp"
+
+// FUNCTION: STARFLEETOP 0x005f2736
+void tMetaClientShipPanel::fn_005f2736()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	reinterpret_cast< fn_005f2736_object* >( field_158 )->vfunction5();
+	reinterpret_cast< fn_004d2636_object* >( field_e0 )->fn_004d290d();
+	fn_004d3306( field_160 );
+	fn_004d3306( field_164 );
+	fn_00607d61()->fn_0060a672();
+}
+
+#include <string>
+#include "Tiger/tstring.h"
+#include "unsorted/c_0046aa10_msg.h"
+#include "unsorted/tPanelMgr.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// The SDK's inline tOptex destructor, the body unsorted/tClientCharacter.cpp claims (0x004296c8).
+// MATCH-ONLY: the SDK declares no throw(); the original sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0058F000.cpp does.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
+
+// The first five messages are the buttons 0x005f2356 adds.
+// FUNCTION: STARFLEETOP 0x005f27ad
+void tMetaClientShipPanel::fn_005f27ad( c_0046aa10_message msg )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	switch( msg.id )
+	{
+	case 0x1140c:
+		fn_005f2c39( 0 );
+		break;
+	case 0x1140b:
+		fn_005f2c39( 6 );
+		break;
+	case 0x1140a:
+		fn_005f2c39( 5 );
+		break;
+	case 0x11409:
+		fn_005f2c39( 3 );
+		break;
+	case 0x11408:
+		fn_005f2c39( 2 );
+		break;
+	case 0x202:
+		if( fn_005f2a9e( msg.m_04 ) && msg.m_0C == 6 && msg.m_08 > -1 )
+		{
+			field_d0->fn_00609ed9( fBidListBox_Class->vfunction68()->mCharStr() );
+		}
+		break;
+	}
+}
+
+// MATCH-ONLY: the exe folds the wrapper's Lock (0x0042c709), the pointer's operator* (0x00604259)
+// and its Done (0x005f4352) with other instantiations; the casts name each by its one symbol.
+// FUNCTION: STARFLEETOP 0x005f289f
+void tMetaClientShipPanel::fn_slot15( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	bool changed = false;
+	tSingleAccessWrapper< std::vector< int > >::iPtr ships = ( (tSingleAccessWrapper< std::vector< int > >&)field_17c ).Lock();
+	if( ( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).m_size != 0 )
+	{
+		changed = true;
+		field_168 = (fn_00556ab0_Member&)*(tAccessPointer< int, int >&)ships;
+		( (fn_00556ae8_tree&)*(tAccessPointer< int, int >&)ships ).fn_005573b7();
+	}
+	( (tAccessPointer_0060422e&)ships ).Done();
+
+	if( changed )
+	{
+		fn_005f2ea0();
 	}
 }
 

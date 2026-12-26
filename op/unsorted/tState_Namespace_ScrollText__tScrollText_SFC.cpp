@@ -1,3 +1,4 @@
+#define tScrollText_Base_INLINE_DTOR	// MATCH-ONLY: see unsorted/tScrollText_Base.h
 #include "unsorted/tState_Namespace_ScrollText__tScrollText_SFC.h"
 #include "unsorted/tHUDText_SFC.h"
 #include "unsorted/tGLPixFmt.h"
@@ -86,6 +87,27 @@ struct fn_0050b505_Line
 	double	field_20;
 	float	field_28;
 };
+
+// Removes the first line of the list and frees its text. HUD text and scrolling text share this
+// copy; the list is at +0x4 and +0x8 in both.
+namespace tState_Namespace_HUDText
+{
+// FUNCTION: STARFLEETOP 0x0050b4d9
+void tHUDText_SFC::fn_0050b4d9()
+{
+	fn_0050b505_Line* line = (fn_0050b505_Line*) field_4;
+	if( line )
+	{
+		fn_0050b505_Line* next = line->field_00;
+		field_4 = (long) next;
+		if( field_8 == (long) line )
+			field_8 = (long) next;
+		if( line->field_08 )
+			delete (void*) line->field_08;
+		delete line;
+	}
+}
+}
 
 // MATCH-ONLY: the double 'time' sets ecx for 0x0050b4d9 after delta's store (0x0050b5c3), and the
 // first loop's own variable 'moved' makes the sum at 0x0050b622 load the line's height before it

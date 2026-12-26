@@ -5,8 +5,8 @@
 
 #include "unsorted/tTigerQ3BltPart.h"
 
-// HYPOTHESIS: 0x00694490 releases what the part holds; it may be a member function.
-void fn_00694490();
+// 0x00694490, which releases what the part holds, is a member (unsorted/tTigerQ3BltPart.h).
+//
 
 // FUNCTION: STARFLEETOP 0x00673960
 // FUNCTION: STARFLEETOP 0x00673880

@@ -4,6 +4,8 @@
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/fn_00452b6f_elem.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
 
 void fn_0040ecfd(char* text, tSFCStream& buf, unsigned char flags);
 void fn_0040ed22(tSFCStream& buf, unsigned char flags);
@@ -20,6 +22,26 @@ extern tINIFile* g_0090b514;
 
 // HYPOTHESIS: the section name used when none is given
 extern const char g_0083ad7c[];
+
+// The element is a tStoresState::tFighterInfo, and the body is what its implicit
+// assignment does.
+// FUNCTION: STARFLEETOP 0x00452de1
+fn_00452b6f_elem& fn_00452b6f_elem::fn_00452de1( const fn_00452b6f_elem& other )
+{
+	tStoresState::tFighterInfo& to = *(tStoresState::tFighterInfo*)this;
+	const tStoresState::tFighterInfo& from = *(const tStoresState::tFighterInfo*)&other;
+	to.fObjectID = from.fObjectID;
+	to.fObjectVersion = from.fObjectVersion;
+	to.m0c = from.m0c;
+	to.m1c = from.m1c;
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x00452e16
+tStoresState::tFighterInfo::tFighterInfo( const tFighterInfo& other )
+	: nDataStore::tStreamable( other ), m0c( other.m0c ), m1c( other.m1c )
+{
+}
 
 // HYPOTHESIS: the callee pops its arguments; __stdcall, or a member that does not read this
 // FUNCTION: STARFLEETOP 0x00452ebd

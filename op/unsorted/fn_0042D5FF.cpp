@@ -116,13 +116,13 @@ struct fn_0042da9a_node
 	bool m_0x21;
 };
 
-struct fn_0042da9a_iterator
-{
-	fn_0042da9a_iterator() {}
-	fn_0042da9a_iterator(fn_0042da9a_node* p) : m_0x00(p) {}
-	void fn_0042dcfb();
-	fn_0042da9a_node* m_0x00;
-};
+#include "unsorted/fn_0042da9a_iterator.h"
+
+
+
+
+
+
 
 struct fn_0042da9a_result
 {
@@ -147,6 +147,32 @@ public:
 	void fn_00558526(fn_0042da9a_node* x);
 };
 
+
+
+
+#include "unsorted/fn_0042d8e8_list.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+template class std::list<long>;	// MATCH-ONLY: makes VC6 emit the destructor above
+
 // HYPOTHESIS: the subscript of a map from a string to a float, over the tree above.
 // FUNCTION: STARFLEETOP 0x0042d920
 float& fn_0042da9a_map::fn_0042d920(const std::string& key)
@@ -166,6 +192,18 @@ fn_0042d9ec_tree::~fn_0042d9ec_tree()
 	operator delete( mNil );
 	mNil = 0;
 }
+
+// 0x0042d9c8, the node allocation, is in unsorted/fn_0042d8e8_list.h.
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042d9ec
 fn_0042d9ec_tree::iterator fn_0042d9ec_tree::fn_0042d9ec( iterator first, iterator last )

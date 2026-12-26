@@ -49,9 +49,20 @@ public:
 	virtual unsigned char	mOpenForWrite( tString& name, unsigned char flag );
 	virtual unsigned char	mOpenForWrite( tPath path, unsigned char flag );
 	virtual long	mWrite( const void* buffer, long size );
+	// The vtable holds twelve here too. HYPOTHESIS: the three that share their neighbour's body
+	// (mWriteUlong, mWriteUshort, mWriteChar) are named after the reads.
 	virtual unsigned char	mWriteLong( const long* value );
+	virtual unsigned char	mWriteUlong( const unsigned long* value );
 	virtual unsigned char	mWriteShort( const short* value );
+	virtual unsigned char	mWriteUshort( const unsigned short* value );
 	virtual unsigned char	mWriteByte( const unsigned char* value );
+	virtual unsigned char	mWriteChar( const char* value );
+	virtual unsigned char	mWrite32s( long* value );
+	virtual unsigned char	mWrite32u( unsigned long* value );
+	virtual unsigned char	mWrite16s( short* value );
+	virtual unsigned char	mWrite16u( unsigned short* value );
+	virtual unsigned char	mWrite8s( signed char* value );
+	virtual unsigned char	mWrite8u( unsigned char* value );
 	// HYPOTHESIS: the path the file object holds, at +0x04 after the vtable pointer.
 	tPath	fPath;
 	// HYPOTHESIS: the original's offsets place the open flag at +0x1c; the 8 bytes before it are
@@ -60,6 +71,7 @@ public:
 	// HYPOTHESIS: set once a valid path is held.
 	unsigned char	fOpened;
 	static tPath gGetPath( tString path, tDir dir );
+	static class tFileSession &mGetFileSession( void );	// 0x00757240
 	static void mInit( void );
 protected:
 	static unsigned char fInitialized;

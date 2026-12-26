@@ -2,7 +2,7 @@
 // Evidence:  class (RTTI; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#define tvectormath_spark_members
+#define tvectormath_all_members
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/tObject_00918888.h"
@@ -81,34 +81,22 @@ public:
 
 
 
-// HYPOTHESIS: the view the result of 0x0046aa46 points at; slot 16 sets a rectangle.
-class fn_0046aa46_view
+// HYPOTHESIS: the state's viewport rectangle (field_1e0), whose sizes are never negative.
+struct fn_004ab70a_Rect
 {
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void vfunction15();
-	virtual void vfunction16(int w, int h, int x, int y);
+	int Width() const { int width = right - left; return width >= 0 ? width : 0; }
+	int Height() const { int height = bottom - top; return height >= 0 ? height : 0; }
+	int left;
+	int top;
+	int right;
+	int bottom;
 };
 
-// MATCH-ONLY: until tMatrix declares these two members (0x0069b450 takes a matrix and is called
-// on the matrix being built; 0x0069c7c0 takes three floats), the calls go through these.
-void __fastcall fn_0069b450( tMatrix *self, int unused, tMatrix *other );
-void __fastcall fn_0069c7c0( tMatrix *self, int unused, float x, float y, float z );
 
+
+// MATCH-ONLY: 0x005d80e0 is claimed as a free function; 0x004b9a3a calls it with this in ecx.
+void fn_005d80e0( void * );
+typedef void (__fastcall *fn_005d80e0_Call)( void * );
 
 extern fn_00918838_object *g_00918838;
 extern fn_00918838_object *g_0091883c;
@@ -192,24 +180,24 @@ public:
 	virtual void vfunction2( int *view );
 };
 
-extern fn_00967af4_slots *g_00967af4;
-
-void fn_00509aaf( int *view );
+extern class fn_00967af4_type *g_00967af4;
+class fn_00509aaf_View;
+void fn_00509aaf( fn_00509aaf_View *view );
 #include "unsorted/fn_0050a25d.h"
-void fn_004ecfb3( int *view );
-void fn_00509e09( int *view, tPoint3 point );
+void fn_004ecfb3( tView3D *view );
+void fn_00509e09( fn_00509aaf_View *view, char arg );	// MATCH-ONLY: the claim's type; 0x004b9a3a passes a tPoint3
 
 unsigned int fn_0046aa46();
 void fn_0046aa58();
 void fn_0050c6f5();
-void fn_004adc89();
+#include "unsorted/fn_00510a85_object.h"
 void fn_004d3e88();
 void fn_004af94b();
 #include "unsorted/fn_0052ea0a.h"
 bool fn_00434584();
 
-extern "C" unsigned long __stdcall timeGetTime();
-extern "C" void __stdcall Sleep( unsigned long ms );
+extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime();
+extern "C" __declspec( dllimport ) void __stdcall Sleep( unsigned long ms );
 
 extern unsigned char g_009186c0;
 extern unsigned char g_009186c1;
@@ -503,21 +491,21 @@ void __cdecl fn_004ab699( unsigned char *rgba )
 	rgba[0] = r;
 }
 
-// HYPOTHESIS: the object at 0x009199c8, whose slot 9 takes a mode.
-class fn_009199c8_object
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9( int mode );
-};
+#include "unsorted/fn_009199c8_object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern fn_009199c8_object *g_009199c8;
 extern int g_009186bc;
@@ -540,6 +528,32 @@ void __cdecl fn_004ab6bc( int kind )
 		g_009199c8->vfunction9( 3 );
 		break;
 	}
+}
+
+// MATCH-ONLY: 0x00434584 and 0x004af94b are claimed as free functions that take nothing; slot 4
+// (0x004ab70a) loads an object into ecx for each.
+typedef bool (tNetControl::*tNetControlFlag)();
+inline tNetControlFlag NetControlFlag( bool (*function)() )
+{
+	union
+	{
+		bool (*function)();
+		tNetControlFlag member;
+	} flag;
+	flag.function = function;
+	return flag.member;
+}
+
+typedef void (tState_Namespace_Tactical::tState_Tactical::*tStateMember)();
+inline tStateMember StateMember( void (*function)() )
+{
+	union
+	{
+		void (*function)();
+		tStateMember member;
+	} state;
+	state.function = function;
+	return state.member;
 }
 
 namespace tState_Namespace_Tactical
@@ -573,7 +587,7 @@ bool tState_Tactical::vfunction4()
 	if ( g_00918860 )
 		g_00918860 = g_00918860->vfunction1();
 	g_00969088->vfunction1();
-	g_0084b47c->vfunction11( 0 );
+	g_0084b47c->vfunction11();
 	Sleep( 5000 );
 	fn_0050c6f5();
 	g_0084b47c->vfunction20( 100.0, 0 );
@@ -581,43 +595,26 @@ bool tState_Tactical::vfunction4()
 	while ( g_0084b47c->vfunction5() && timeGetTime() - start < 5000 )
 		Sleep( 1 );
 	g_0084b47c->vfunction19( 0x1c );
-	fn_004adc89();
-	fn_0046aa46_view *view = (fn_0046aa46_view *) fn_0046aa46();
+	g_p0096d5d8->fn_004adc89();
+	tView3D *view = (tView3D *) fn_0046aa46();
 	if ( view )
 	{
-		int w = field_1e0[2] - field_1e0[0];
-		if ( w < 0 )
-			w = 0;
-		if ( w != 0 )
-		{
-			int h = field_1e0[3] - field_1e0[1];
-			if ( h < 0 )
-				h = 0;
-			int w2 = field_1e0[2] - field_1e0[0];
-			if ( w2 < 0 )
-				w2 = 0;
-			view->vfunction16( w2, h, field_1e0[0], field_1e0[1] );
-		}
+		if ( ( (fn_004ab70a_Rect *) field_1e0 )->Width() != 0 )
+			view->mSetViewport( ( (fn_004ab70a_Rect *) field_1e0 )->Width(), ( (fn_004ab70a_Rect *) field_1e0 )->Height(), field_1e0[0], field_1e0[1] );
 	}
 	fn_004d3e88();
-	// HYPOTHESIS: the two objects are a tValueBase and a tReconnector, destroyed in place.
-	tValueBase *a = (tValueBase *) field_244;
-	if ( a )
+	if ( field_244 )
 	{
-		a->~tValueBase();
-		delete a;
+		delete (fn_004b550b_owner *) field_244;
 		field_244 = 0;
 	}
-	tReconnector *b = (tReconnector *) field_248;
-	if ( b )
+	if ( field_248 )
 	{
-		b->~tReconnector();
-		delete b;
+		delete (fn_00496330_object *) field_248;
 		field_248 = 0;
 	}
-	fn_004af94b();
-	int race = gObject_0092deb4->vfunction39();
-	switch ( race )
+	(this->*StateMember( fn_004af94b ))();
+	switch ( gObject_0092deb4->vfunction39() )
 	{
 	case 0:
 	case 16:
@@ -659,7 +656,7 @@ bool tState_Tactical::vfunction4()
 		break;
 	}
 	fn_0052ea0a();
-	if ( fn_00434584() )
+	if ( (gNetControl.*NetControlFlag( fn_00434584 ))() )
 	{
 		gNetControl.fn_00431821();
 		fn_0046aa58();
@@ -814,8 +811,8 @@ void tState_Tactical::vfunction9( int *param_1 )
 		{
 			tMatrix screen;
 			screen.mTranslate( (float)field_1f0[0] + halfWidth, (float)field_1f0[1] + halfHeight, 0.0f );
-			fn_0069c7c0( &screen, 0, halfWidth, -halfHeight, 1.0f );
-			fn_0069b450( &screen, 0, (tMatrix *)&view->mGetProjMtx() );
+			screen.mScale( halfWidth, -halfHeight, 1.0f );
+			screen.mMult( view->mGetProjMtx() );
 
 
 			field_31c = screen;
@@ -829,7 +826,7 @@ void tState_Tactical::vfunction9( int *param_1 )
 		( (fn_0092f478_object *)field_360 )->fn_004afec0( &target, kind, &field_294 );
 		if ( g_00850bd4 != 0 && !g_b008930a2 )
 		{
-			fn_00509aaf( param_1 );
+			fn_00509aaf( (fn_00509aaf_View *)param_1 );
 			( (fn_004bc3e1_owner *)&field_1ac )->fn_004bc3e1( param_1 );
 			fn_0050a25d( param_1 );
 			if ( haveTarget )
@@ -837,9 +834,9 @@ void tState_Tactical::vfunction9( int *param_1 )
 				if ( g_b00850b62 && gObject_00918888->vfunction8() != 5 )
 					( (fn_004b05f8_owner *)&field_0c )->fn_004b05f8( param_1, &target );
 				if ( gObject_00918888->vfunction8() != 5 )
-					fn_00509e09( param_1, target );
+					( (void (*)( fn_00509aaf_View *, tPoint3 ))fn_00509e09 )( (fn_00509aaf_View *)param_1, target );
 			}
-			tGameState::vfunction3();
+			( (fn_005d80e0_Call)::fn_005d80e0 )( this );
 			fn_004ba05b( param_1 );
 			fn_004ba5ea( param_1 );
 			// HYPOTHESIS: the settings block the view's slot 32 takes; only these fields are set
@@ -871,8 +868,8 @@ void tState_Tactical::vfunction9( int *param_1 )
 			if ( view->mGetMaxNumLights() > 1 )
 				view->mEnableLight( 1, false );
 			fn_004ba7c7( param_1 );
-			fn_004ecfb3( param_1 );
-			g_00967af4->vfunction2( param_1 );
+			fn_004ecfb3( view );
+			( (fn_00967af4_slots *)g_00967af4 )->vfunction2( param_1 );
 		}
 		fn_004ba9eb( param_1 );
 	}

@@ -23,6 +23,7 @@ struct fn_005d9441_tree
 		value_type &operator*() const;
 		// HYPOTHESIS: the shared out-of-line copy of _Dec.
 		void FUN_006d40d0();
+		void _Dec() { FUN_006d40d0(); }
 		bool operator==(const iterator& _X) const { return (_Ptr == _X._Ptr); }
 		node *_Mynode() const { return (_Ptr); }
 		node *_Ptr;
@@ -41,6 +42,10 @@ struct fn_005d9441_tree
 	void FUN_00556fd0(node *_X);
 	// HYPOTHESIS: _Rrotate(node); the code is shared with other trees.
 	void FUN_00558526(node *_X);
+	// _Buynode and the two rotations again, as the unit that defines _Insert expands them.
+	node *_Buynode(node *_Parg, char _Carg);
+	void _Lrotate(node *_X);
+	void _Rrotate(node *_X);
 
 	// HYPOTHESIS: the key is the reference's pointer, compared unsigned.
 	std::less<tObject_006e3000_shared*> key_compare;
@@ -52,6 +57,8 @@ struct fn_005d9441_tree
 
 	enum _Redbl {_Red, _Black};
 	iterator begin();
+	static node *_Max(node *_P);
+	static node *_Min(node *_P);
 	static node *&_Left(node *_P);
 	static node *&_Parent(node *_P);
 	static node *&_Right(node *_P);
@@ -266,6 +273,7 @@ struct fn_005d9441_tree::node
 	node *_Left;
 	node *_Parent;
 	node *_Right;
+	typedef value_type value;
 	value_type _Value;
 	char _Color;
 	char _Isnil;
@@ -276,6 +284,8 @@ inline fn_005d9441_tree::value_type &fn_005d9441_tree::iterator::operator*() con
 	return (_Ptr->_Value);
 }
 
+inline fn_005d9441_tree::node *fn_005d9441_tree::_Max(node *_P) { while (!_P->_Right->_Isnil) _P = _P->_Right; return (_P); }
+inline fn_005d9441_tree::node *fn_005d9441_tree::_Min(node *_P) { while (!_P->_Left->_Isnil) _P = _P->_Left; return (_P); }
 inline fn_005d9441_tree::iterator fn_005d9441_tree::begin() { return (iterator(_Head->_Left)); }
 inline fn_005d9441_tree::node *&fn_005d9441_tree::_Left(node *_P) { return (_P->_Left); }
 inline fn_005d9441_tree::node *&fn_005d9441_tree::_Parent(node *_P) { return (_P->_Parent); }
@@ -284,6 +294,13 @@ inline char &fn_005d9441_tree::_Color(node *_P) { return (_P->_Color); }
 inline fn_005d9441_tree::value_type &fn_005d9441_tree::_Value(node *_P) { return (_P->_Value); }
 inline tObject_006e3000_shared* const &fn_005d9441_tree::_Kfn::operator()(const value_type& _X) const { return (_X.first.mPtr); }
 inline tObject_006e3000_shared* const &fn_005d9441_tree::_Key(node *_P) { return (_Kfn()(_Value(_P))); }
+
+// MATCH-ONLY: the shared _Buynode and _Dec, by map<char, long>'s names.
+inline fn_005d9441_tree::node *fn_005d9441_tree::FUN_00613bc0(node *_Parg, char _Carg)
+{
+	return ((node *)((tTree_00613bc0_access *)this)->fn_00613bc0(_Parg, _Carg));
+}
+inline void fn_005d9441_tree::iterator::FUN_006d40d0() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
 
 // HYPOTHESIS: the STL's _Construct(pointer, value); the code is shared with
 // other trees.

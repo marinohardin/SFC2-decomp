@@ -1,6 +1,11 @@
 #include <windows.h>
 #include <string.h>
 
+#include "unsorted/tApp3dBase.h"
+#include "unsorted/tGLDC.h"
+#include "unsorted/tGLSurface.h"
+#include "unsorted/tGLSurfMgr.h"
+
 // HYPOTHESIS: the name and return type are not known; clears the window to black and writes the
 // text in white at its centre.
 // FUNCTION: STARFLEETOP 0x004014e1
@@ -16,6 +21,30 @@ void fn_004014e1( HWND window, const char *text )
 	SetTextColor( dc, RGB( 255, 255, 255 ) );
 	TextOut( dc, ( rect.right + rect.left ) / 2, ( rect.bottom + rect.top ) / 2, text, strlen( text ) );
 	ReleaseDC( window, dc );
+}
+
+class fn_0040163a_Object;
+int __fastcall fn_0040163a( fn_0040163a_Object *object );	// a surface's width
+int __fastcall fn_0040164c( fn_0040163a_Object *object );	// and its height
+
+// HYPOTHESIS: the text's background and foreground colours; constness is not known.
+extern tGLRgbQuad g_00795630;
+extern tGLRgbQuad g_00795634;
+
+// Writes the text at the centre of the view's front buffer.
+// FUNCTION: STARFLEETOP 0x0040156f
+void fn_0040156f( tView3D *view, const char *text )
+{
+	tGLSurface *surface = view->mGetSurfMgr()->mGetFrontBuffer();
+	surface->mLock();
+
+	tGLDC dc;
+	dc.mSetSurface( surface );
+	dc.mSetTextAlign( 0x3e );
+	dc.mSetBgColor( g_00795630 );
+	dc.mSetFgColor( g_00795634 );
+	dc.mTextOut( fn_0040163a( (fn_0040163a_Object *) surface ) / 2, fn_0040164c( (fn_0040163a_Object *) surface ) / 2, text, -1, 1 );
+	surface->mUnlock();
 }
 
 // HYPOTHESIS: the class is not known. Only that slot 4 of its vftable returns a rectangle with
@@ -82,4 +111,52 @@ void fn_00401672()
 void fn_0040169a()
 {
 	g_008930f0 = 0;
+}
+
+// The thread fn_00401672 starts: until the flag is cleared it blinks a message at the centre of
+// the view's front buffer, and adds a second line after about ten seconds.
+// HYPOTHESIS: g_008930ec is the view: tApp3dBase::vfunction11 passes its view to fn_0040165f.
+// FUNCTION: STARFLEETOP 0x004016a5
+DWORD WINAPI fn_004016a5( LPVOID argument )
+{
+	if( g_008930ec != 0 )
+	{
+		tGLSurface *surface = ( (tView3D *) g_008930ec )->mGetSurfMgr()->mGetFrontBuffer();
+		int ticks = 0;
+		int shown = 0;
+
+		while( g_008930f0 )
+		{
+			surface->mLock();
+
+			tGLDC dc;
+			dc.mSetSurface( surface );
+			dc.mSetTextAlign( 0x3e );
+			dc.mSetBgColor( g_00795630 );
+			if( ticks > 6 )
+			{
+				if( ticks > 20 )
+				{
+					dc.mSetFgColor( g_00795634 );
+					dc.mTextOut( fn_0040163a( (fn_0040163a_Object *) surface ) / 2, fn_0040164c( (fn_0040163a_Object *) surface ) / 2 + 10,
+						"It appears that someone lost connection.  This might take a bit...", -1, 1 );
+				}
+				if( shown )
+				{
+					dc.mSetFgColor( g_00795634 );
+					shown = 0;
+				}
+				else
+				{
+					dc.mSetFgColor( g_00795630 );
+					shown = 1;
+				}
+				dc.mTextOut( fn_0040163a( (fn_0040163a_Object *) surface ) / 2, fn_0040164c( (fn_0040163a_Object *) surface ) / 2, "Please Wait", -1, 1 );
+			}
+			surface->mUnlock();
+			Sleep( 500 );
+			ticks++;
+		}
+	}
+	return 0;
 }

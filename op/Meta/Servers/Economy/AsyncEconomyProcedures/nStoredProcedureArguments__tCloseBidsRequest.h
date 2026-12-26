@@ -14,6 +14,8 @@
 namespace nStoredProcedureArguments { class tCloseBidsRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		class tCloseBidsResponse;
+
 		// 0x00556710 calls tRequestWithResponse's constructor without arguments and sets the vtable.
 		tCloseBidsRequest();
 		tCloseBidsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );

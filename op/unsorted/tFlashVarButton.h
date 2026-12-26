@@ -17,10 +17,8 @@ class tFlashVarButton : public tVariableBtn, public tFlasher
 {
 public:
 	tFlashVarButton();	// 0x004ca073
-	// MATCH-ONLY: the original declares no destructor (the implicit one, 0x004ca0d8, stores only
-	// tFlasher's vftable); this declared one stands in so the deleting form (0x004ca0bc) has a
-	// definition to sit on.
-	virtual ~tFlashVarButton();
+	// No destructor is declared: the original's (0x004ca0d8) stores only tFlasher's vftable, as
+	// VC6's implicit one does. The deleting form is 0x004ca0bc.
 	// 0x004ca0f1: tControl's slot 29 inline (field_74's 0x0067f400, then 0x0067d160), then
 	// tFlasher::fn_004ca1e5 with the tSpriteCntl at +0x144; shows the image it picks
 	// (0x006849d0).

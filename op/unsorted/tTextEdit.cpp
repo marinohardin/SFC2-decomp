@@ -1,6 +1,159 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tTextEdit.cpp
 // Functions: 0x00697160 to 0x00697fd0, 19 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include "unsorted/tTextEdit.h"
+#include "unsorted/tAsset.h"
+#include "unsorted/fn_006868b0.h"
+
+// HYPOTHESIS: the types; 0x00697230 passes the first two by value and the third by address.
+extern int g_00883600;
+extern int g_00c69cf4;
+extern c_00684c00 g_00c69c98;
+
+// FUNCTION: STARFLEETOP 0x00697160
+tTextEdit::tTextEdit()
+{
+	field_1d8 = field_1da = 0;
+	field_1e0 = 0;
+	field_1e2 = 0;
+	field_1dc = false;
+	field_1dd = false;
+}
+
+// FUNCTION: STARFLEETOP 0x00697230
+void tTextEdit::vfunction37( tAsset *asset )
+{
+	tControl::vfunction37( asset );
+	tTextEditAsset *text = dynamic_cast< tTextEditAsset * >( asset );
+	if ( text )
+	{
+		field_34.mSet( 0, 0, text->field_B0, text->field_B2 );
+		{
+			// The original destroys the copy before it goes on.
+			fn_0068a440_Object copy( text->field_DC );
+			field_114 = copy;
+		}
+		field_114.fn_0068a3d0( g_00c69cf4 );
+		field_114.fn_0068a3d0( g_00883600 );
+		field_150 = text->field_118;
+		field_150.fn_00684cf0( g_00c69c98 );
+		field_1e2 = text->field_148;
+		m08 = text->field_B4;
+		if ( m08.mStrLen() )
+			fn_00684920( m08 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697560
+void tTextEdit::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+		vfunction15( false );
+		// falls through
+	case 3:
+		fn_00697400( fn_00697380() );
+		break;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697b70
+bool tTextEdit::vfunction31( c_tListBox_Base_Event *event )
+{
+	if ( event->field_00 != 8 )
+		return tControl::vfunction31( event );
+
+	// The cast: the original tests the low byte of slot 10's result.
+	if ( (unsigned char)vfunction10() )
+	{
+		int key = event->field_04 & 0xffff;
+		if ( key != 9 && key != 13 && key != 27 )
+		{
+			bool result;
+			int printable = key >= 32 && key != 127;
+			int flag = printable && field_1d8 != field_1da;
+			if ( field_1d8 != field_1da )
+				result = fn_00697a40( key, &flag );
+			else if ( !flag )
+				result = fn_006978b0( key, &flag );
+			if ( flag )
+				result = fn_00697790();
+			if ( printable )
+				result = fn_006975a0( key );
+			if ( result && field_0C && !field_34.mIsEmpty() )
+				field_0C->vfunction32( &field_34 );
+			return result;
+		}
+		field_1da = field_1d8 = field_1e0;
+		if ( field_0C && !field_34.mIsEmpty() )
+			field_0C->vfunction32( &field_34 );
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00697cb0
+void tTextEdit::vfunction44( tPoint pt )
+{
+	if ( !field_1dc && !field_1dd )
+	{
+		// The casts: the original tests the low byte of slot 10's result.
+		if ( !(unsigned char)vfunction10() )
+		{
+			if ( vfunction2( this ) )
+				vfunction12();
+			field_1d8 = 0;
+			field_1da = field_1e0;
+		}
+		else
+			field_1d8 = field_1da = field_1e0;
+		if ( (unsigned char)vfunction10() )
+		{
+			field_1e0 = fn_006974f0( pt.x - field_34.left );
+			if ( field_0C && !field_34.mIsEmpty() )
+				field_0C->vfunction32( &field_34 );
+			field_1dd = true;
+			field_1de = field_1e0;
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697da0
+void tTextEdit::vfunction46( tPoint pt )
+{
+	// The cast: the original tests the low byte of slot 10's result.
+	if ( field_1dd && (unsigned char)vfunction10() )
+	{
+		int x = pt.x - field_34.left;
+		field_1e0 = x >= 0 ? fn_006974f0( x ) : fn_006974f0( 0 );
+		if ( field_1e0 >= field_1de )
+			field_1da = field_1e0;
+		if ( field_1e0 <= field_1de )
+			field_1d8 = field_1e0;
+		if ( field_0C && !field_34.mIsEmpty() )
+			field_0C->vfunction32( &field_34 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697fd0
+void tTextEdit::vfunction8( const tRect *area )
+{
+	if ( field_14 )
+	{
+		tRect clip = field_34;
+		clip.mClip( area );
+		if ( !clip.mIsEmpty() )
+		{
+			fn_00697e20( area );
+			tRect place = field_34;
+			place.left += 3;
+			place.right -= 3;
+			field_114.fn_0068a7f0( this, field_1b0, fn_006868b0( &place ), area );
+			// The cast: the original tests the low byte of slot 10's result.
+			if ( (unsigned char)vfunction10() )
+				fn_00697f10( area );
+		}
+	}
+}

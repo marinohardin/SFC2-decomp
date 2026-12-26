@@ -7,6 +7,12 @@
 #include "Tiger/tpart.h"
 #include "unsorted/tSafeArray.h"
 
+// The specialisations of unsorted/fn_00663000.cpp, declared for the units that call them.
+class tClassTrackingInfo;
+template <> void tSafeArray<tClassTrackingInfo>::mRemoveItemAtThisIndex( unsigned long );
+template <> unsigned long tSafeArray<tClassTrackingInfo>::mGetNextItemIndex( unsigned long );
+template <> unsigned long tSafeArray<tClassTrackingInfo>::mGetIndexFromRealIndex( unsigned long );
+
 // HYPOTHESIS: the enum's name is from the SDK library symbols; its values are not recovered.
 enum eAudioPreemptType
 {
@@ -155,6 +161,8 @@ class tClassTrackingInfo
 class tAudioPriorityManagerPart : public tPart
 {
 	public:
+		// HYPOTHESIS: written, not implicit: 0x00435a05 stores the class's vftable.
+		virtual		~tAudioPriorityManagerPart	( void );
 		virtual		iTruth	mIsReady	( void );
 		virtual		void	mActivate	( void );
 		virtual		void	mDeactivate	( void );

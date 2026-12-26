@@ -1,6 +1,9 @@
 // tObjBase.cpp: the class declaration only; the functions are written one at a time.
 
+#include <string.h>
 #include "unsorted/tObjBase.h"
+#include "unsorted/tSurface.h"
+#include "Tiger/tstring.h"
 
 // FUNCTION: STARFLEETOP 0x0067cb70
 tObjBase::tObjBase()
@@ -75,23 +78,17 @@ void tObjBase::vfunction7( int x, int y )
 // FUNCTION: STARFLEETOP 0x0067cd70
 void tObjBase::fn_0067cd70( int dx, int dy )
 {
-	if ( dy || dx )
+	if ( dx || dy )
 	{
-		tVisObject *parent = field_0C;
-		if ( parent && fn_RectNotEmpty( &field_34 ) )
-			parent->vfunction32( &field_34 );
+		if ( field_0C && !field_34.mIsEmpty() )
+			field_0C->vfunction32( &field_34 );
 		field_3C.x += (short)dx;
 		field_3C.y += (short)dy;
-		field_34.left += (short)dx;
-		field_34.right += (short)dx;
-		field_34.top += (short)dy;
-		field_34.bottom += (short)dy;
-		tRect *r = &field_34;
+		field_34.mOffset( dx, dy );
 		for ( tVisObject *child = field_24; child; child = child->field_04 )
 			child->fn_0067cd70( dx, dy );
-		parent = field_0C;
-		if ( parent && fn_RectNotEmpty( r ) )
-			parent->vfunction32( r );
+		if ( field_0C && !field_34.mIsEmpty() )
+			field_0C->vfunction32( &field_34 );
 	}
 }
 
@@ -195,6 +192,55 @@ extern int g_00c692d4;
 void fn_0067d030( int colour )
 {
 	g_00c692d4 = colour;
+}
+
+// HYPOTHESIS: returns the name of an asset's id.
+tString fn_0067d950( int id );
+
+// MATCH-ONLY: the original inlined this setter; it has no address of its own.
+inline void fn_SetField50( tObjBase *object, int colour )
+{
+	object->field_50 = colour;
+}
+
+// FUNCTION: STARFLEETOP 0x0067d040
+void tObjBase::vfunction8( const tRect *area )
+{
+	if ( field_5C == -1 )
+	{
+		tString name = fn_0067d950( field_48 );
+		if ( strstr( name.mCharStr( 0 ), "VERTICALS_" ) || strstr( name.mCharStr( 0 ), "HORIZONTALS_" ) )
+			field_5C = 1;
+		else
+			field_5C = 0;
+	}
+	if ( field_10 )
+	{
+		if ( field_4C && field_14 )
+		{
+			// HYPOTHESIS: the shape at +0x4c and the image 0x00675280 takes are one type in the original.
+			if ( field_50 )
+				field_14->fn_00675280( (c_tScrollBar_FieldA8 *)field_4C, field_3C.x, field_3C.y, area, field_50, 0 );
+			else
+				field_14->fn_00675280( (c_tScrollBar_FieldA8 *)field_4C, field_3C.x, field_3C.y, area, 0, 1 );
+		}
+		for ( tVisObject *child = field_28; child; child = child->field_08 )
+		{
+			if ( child->field_40 & 1 )
+			{
+				if ( child == field_28 && field_5C == 1 )
+				{
+					fn_SetField50( child, g_00c692d4 );
+					child->vfunction8( area );
+				}
+				else
+				{
+					fn_SetField50( child, 0 );
+					child->vfunction8( area );
+				}
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0067d160

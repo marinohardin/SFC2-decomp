@@ -4,6 +4,7 @@
 
 #include "unsorted/tVerification.h"
 #include "Common/DataStore/DataStoreOutput.h"	// MATCH-ONLY: VC6 needs the type fn_005d1101 returns
+#include "Common/DataStore/DataStoreInput.h"	// MATCH-ONLY: and the one fn_005d115f returns
 
 template<> void fn_0055dd78_tree::_Init();
 

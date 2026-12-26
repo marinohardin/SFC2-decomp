@@ -24,6 +24,7 @@
 #include "Common/Database/Query.h"
 
 class tAuctionItem;
+class tBattles;
 class tCampaignInfo;
 class tMetaMapDesc;
 class tMetaMapHex;
@@ -38,7 +39,9 @@ class tTurn;
 // 0x0056bfa8); its virtual slots are tDatabase's. The functions below are instances of its
 // member templates (the exe's assertions name Database.h), which Common/Database/Database.h
 // does not declare yet; this stand-in holds them until it does.
-class fn_0056c414_Database : public nDatabase::tDatabase { public:
+class fn_0056c414_Database : public nDatabase::tDatabase
+{
+public:
 	// 0x0056ef05, the tTurn query, is declared in unsorted/fn_0056ef05_owner.h.
 	void fn_0056f05f( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result, bool lock );
 	void fn_0056f19b( nDatabase::tQuery<tServCharacter>& query, std::vector<tServCharacter>* result );
@@ -95,7 +98,7 @@ namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle : public tAsyncDa
 		virtual void vfunction7( std::vector<tServCharacter>* characters );
 		virtual void vfunction8( std::vector<tServCharacter>* characters, int lock );
 		virtual void vfunction9( std::vector<nDatabase::tID> ids, std::vector<tShip>* ships, int lock );
-		virtual void vfunction10();
+		virtual void vfunction10( nDatabase::tID characterID, float factor, std::vector<float>* rates, std::map<nDatabase::tID, tAuctionItem>* items );
 		virtual void vfunction11( std::vector<nDatabase::tID> ids, std::vector<tAuctionItem>* items, int lock );
 		virtual void vfunction12( std::vector<tAuctionItem>* items );
 		virtual void vfunction13( tHexPoint point, std::vector<tMetaMapHex>* hexes, int lock );
@@ -125,7 +128,8 @@ namespace nAsyncDatabaseProcedure { class tAsyncDatabaseSingle : public tAsyncDa
 		virtual void vfunction37( tNewsStory* news );
 		// HYPOTHESIS: the prepared missions to store (0x00567270 passes a tPreparedMissions*).
 		virtual void vfunction38( tPreparedMissions* missions );
-		virtual void vfunction39();
+		// HYPOTHESIS: the battle to store (0x00574398); the slot holds an empty function (ret 4).
+		virtual void vfunction39( tBattles* battle );
 		virtual void vfunction40( tAuctionItem item );
 		virtual void vfunction41( nDatabase::tDatabaseObjectUpdate update );
 		virtual void vfunction42( tServCharacter character );

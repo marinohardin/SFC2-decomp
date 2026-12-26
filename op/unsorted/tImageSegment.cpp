@@ -3,18 +3,35 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <ctype.h>
 #include <new>
+#include "Tiger/tgfsys.h"
+#define THTMLSEGMENT_INLINE_DESTRUCTOR
+#include "unsorted/tHTMLSegment.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+#include "unsorted/tSurface.h"
 
-// HYPOTHESIS: only what the deleting destructor needs is declared; the layout is not recovered.
-class tImageSegment
-{
-public:
-	virtual ~tImageSegment();
-	tImageSegment *fn_0068d3d0( unsigned char flags );
-};
+// The class is in unsorted/tImageSegment.h; empty lines keep the line numbers.
+#include "unsorted/tImageSegment.h"
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: spells out the compiler-generated deleting destructor; it stands above the
+// destructor's definition, so the call stays out of line.
 // FUNCTION: STARFLEETOP 0x0068d3d0
 tImageSegment *tImageSegment::fn_0068d3d0( unsigned char flags )
 {
@@ -22,4 +39,71 @@ tImageSegment *tImageSegment::fn_0068d3d0( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0068d3f0
+tImageSegment::~tImageSegment()
+{
+	if ( field_68 )
+	{
+		switch ( field_60 )
+		{
+			case 1:
+				g_00c69100.fn_006773e0( field_64 );
+				break;
+			case 2:
+				::operator delete( field_68 );
+				break;
+		}
+	}
+}
+
+// HYPOTHESIS: makes the segment for an image file, its kind chosen by the file name's extension;
+// 0 when the name has none or an unknown one.
+// FUNCTION: STARFLEETOP 0x0068d480
+tImageSegment *fn_0068d480( tString &src, int align, tDir dir )
+{
+	int length = src.mStrLen();
+	int pos = src.rfind( "." );
+	if ( pos >= 0 && pos < length )
+	{
+		int kind;
+		pos++;
+		tString extension = src.substr( pos, length - pos );
+
+		for ( int i = 0; i < extension.mStrLen(); i++ )
+			extension[ i ] = toupper( extension[ i ] );
+
+		if ( extension == "SPR" )
+			kind = 1;
+		else if ( extension == "JPG" || extension == "JPEG" )
+			kind = 2;
+		else
+			return 0;
+
+		return new tImageSegment( src, align, kind, dir );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0068d610
+void tImageSegment::vfunction3( tSurface *surface, tPoint *point, const tRect *area )
+{
+	if ( field_60 > 0 )
+	{
+		if ( field_60 <= 2 )
+		{
+			if ( field_68 )
+			{
+				surface->fn_00675280( field_68, point->x, point->y - field_36, area, 0, 1 );
+				point->x += field_32;
+			}
+			else
+				point->x += field_32;
+		}
+		else
+			point->x += field_32;
+	}
+	else
+		point->x += field_32;
 }

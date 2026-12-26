@@ -22,6 +22,9 @@ public:
 	void fn_0043bfd7();	// sets field_b1 and reports it
 	void fn_0043bff8();
 	void fn_0043c020();
+	// HYPOTHESIS: a member of this class, from its offsets and calls; no caller is known. It steps
+	// the manoeuvre 0x0043bdb6 starts by the elapsed time.
+	void fn_0043c108(float param_1);
 	// HYPOTHESIS: returns a float 0x0043bdb6 stores in field_d0.
 	float fn_0043c50f();
 	// HYPOTHESIS: both return a float; 0x00517f6e uses the first as a fraction up to 1.

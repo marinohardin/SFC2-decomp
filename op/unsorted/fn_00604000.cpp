@@ -12,16 +12,16 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the element type is not known; a stand-in of 0xfc bytes with a virtual destructor.
-class fn_00604423_elem
-{
-public:
-	virtual ~fn_00604423_elem();
-	bool operator<( const fn_00604423_elem & other ) const;
-	bool operator==( const fn_00604423_elem & other ) const;
+// The element is in unsorted/fn_00604423_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_00604423_elem.h"
 
-	char	pad04[0xfc - 0x4];
-};
+
+
+
+
+
+
+
 
 template<> std::vector<fn_00604423_elem>::~vector();
 

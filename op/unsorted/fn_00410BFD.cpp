@@ -47,6 +47,9 @@ void fn_0040ec4c(double *aValue, tSFCStream &s, unsigned char mode, char *aText)
 void fn_007364c0(char *aDest, const char *aSource);
 tObject_00413a8d_arg *fn_0042f39a(const char *aName);
 
+// The destructor is the compiler's.
+// FUNCTION: STARFLEETOP 0x00410c3c ??_GtEntity_Astral_Sun@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00410c63
 void tEntity_Astral_Sun::vfunction68(int a)
 {

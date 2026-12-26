@@ -9,9 +9,13 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
 #include "unsorted/tSecurityOfficerSystem.h"
+#include "unsorted/tButtonAsset.h"
+#include "unsorted/tUIStage.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.
 extern tEntityMgr g_008e1060;
+extern tUIStage g_0092e4a0;
 
 bool fn_0046a9e2();
 char fn_0046a9f3();
@@ -72,6 +76,35 @@ void tVariableBtn::vfunction1( long param_1 )
 		{
 			vfunction54( stat->m18.m04 );
 		}
+	}
+}
+
+// HYPOTHESIS: 0x004d4687 returns the asset's id; tUIStage.h declares it with another type.
+// FUNCTION: STARFLEETOP 0x004d519f
+void tVariableBtn::vfunction48( int arg )
+{
+	if ( arg )
+	{
+		int id = (int)g_0092e4a0.fn_004d4687( arg );
+		tAsset *asset = (tAsset *)g_00c69100.fn_00677060( id );
+		tValueBtnAsset *btn = dynamic_cast< tValueBtnAsset * >( asset );
+		if ( btn )
+		{
+			field_48 = id;
+			field_17c = false;
+			vfunction50();
+			vfunction15( false );
+			field_140 = btn->field_118;
+			field_144.fn_004c99f4( &btn->field_11C );
+			field_144.fn_006860f0( this );
+			field_144.fn_00685fc0( this );
+		}
+	}
+	else
+	{
+		field_17c = true;
+		tControl::vfunction18();
+		vfunction15( true );
 	}
 }
 

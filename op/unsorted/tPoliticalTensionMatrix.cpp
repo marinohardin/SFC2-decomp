@@ -10,6 +10,13 @@
 #include "unsorted/fn_00573a8a_Object.h"
 #include "unsorted/tStoresState.h"
 
+// MATCH-ONLY: never called; VC6 emits the library string's _Tidy here, so that it is known not to
+// throw when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_0053ae53_tidy_use( std::string* text )
+{
+	text->~basic_string();
+}
+
 // Defined in unsorted/fn_0053B000.cpp (0x0053bc67) and unsorted/fn_00427382.cpp (0x004277ae).
 template<> std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_elem >::erase( iterator first, iterator last );
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::~vector();

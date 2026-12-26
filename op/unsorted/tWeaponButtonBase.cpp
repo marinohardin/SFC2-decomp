@@ -11,6 +11,7 @@
 void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
 extern tUIStage g_0092e4a0;
+extern const char *g_008558c8[];
 
 // FUNCTION: STARFLEETOP 0x004d542f
 tWeaponButtonBase::tWeaponButtonBase()
@@ -18,6 +19,38 @@ tWeaponButtonBase::tWeaponButtonBase()
 {
 	field_1c8 = field_1cc = 0;
 	field_1d0 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004d546e
+void tWeaponButtonBase::vfunction48( int arg )
+{
+	// HYPOTHESIS: the argument is the weapon's image name; the slot is declared with an int.
+	const char *name = (const char *)arg;
+	if (name != 0)
+		strncpy( field_1d4, name, 0x1e );
+	else
+		field_1d4[0] = 0;
+	vfunction61();
+	if (name != 0)
+	{
+		if (field_1c0 < 0)
+			field_1c0 = 0;
+		// HYPOTHESIS: 0x004d4687 takes the name and returns the asset's id; tUIStage.h declares
+		// both with other types.
+		tValueBtnAsset *asset = (tValueBtnAsset *)g_00c69100.fn_00677060( (unsigned int)g_0092e4a0.fn_004d4687( (long)g_008558c8[field_1c0] ) );
+		// HYPOTHESIS: the sprite control's first vector holds image ids.
+		field_1cc = (c_tScrollBar_FieldA8 *)g_00c69100.fn_00677380( (unsigned int)asset->field_11C.field_08.m_first[0] );
+		if (field_1cc != 0)
+		{
+			tRect area;
+			area.left = field_3C.x - field_1cc->field_04;
+			area.top = field_3C.y - field_1cc->field_06;
+			area.right = area.left + field_1cc->field_00;
+			area.bottom = area.top + field_1cc->field_02;
+			field_34.fn_004c000f( &area );
+			fn_0045f4c2();
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004d554e
@@ -159,6 +192,24 @@ void tWeaponButtonBase::vfunction59( float value )
 	if (value != field_1b8)
 	{
 		field_1b8 = value;
+		fn_0045f4c2();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004d58aa
+void tWeaponButtonBase::vfunction56( int n )
+{
+	if (n != field_1c0 && n >= 0 && n <= 4)
+	{
+		field_1c0 = n;
+		if (field_1c8)
+		{
+			// HYPOTHESIS: 0x004d4687 takes the name and returns the asset's id; tUIStage.h declares
+			// both with other types.
+			tValueBtnAsset *asset = (tValueBtnAsset *)g_00c69100.fn_00677060( (unsigned int)g_0092e4a0.fn_004d4687( (long)g_008558c8[n] ) );
+			// HYPOTHESIS: the sprite control's first vector holds image ids.
+			field_1cc = (c_tScrollBar_FieldA8 *)g_00c69100.fn_00677380( (unsigned int)asset->field_11C.field_08.m_first[0] );
+		}
 		fn_0045f4c2();
 	}
 }

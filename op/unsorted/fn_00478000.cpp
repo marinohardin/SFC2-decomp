@@ -1,6 +1,7 @@
 //	fn_00478000.cpp: functions by 4 KB page, 0x0047835f to 0x00478f66.
 // Evidence:  page (original file unknown)
 
+#include <map>
 #include <string>
 #include "unsorted/fn_00406003_append.h"
 #include <time.h>
@@ -119,6 +120,48 @@ public:
 	int	m_bc;
 };
 
+// The tree of a std::map<long, long>; its find is defined with 0x0047936e.
+typedef std::map<long, long>::_Imp fn_004793a8_tree;
+template<> fn_004793a8_tree::iterator fn_004793a8_tree::find( const long& _Kv );
+
+namespace tState_Namespace_Race
+{
+
+// Steps to the next race (1 to 18) that field_c0 holds, forwards or backwards; zero keeps the
+// current one when it is there.
+// FUNCTION: STARFLEETOP 0x00478559
+int tState_PersonalCampaignSetup::fn_00478559(int param_1)
+{
+	int count = 18;
+	int race = field_a0.m18;
+	int step;
+	if (param_1 == 0)
+		step = 1;
+	else
+	{
+		step = param_1 < 0 ? -1 : 1;
+		race += step;
+	}
+	for (; count != 0; count--)
+	{
+		if (race > 18)
+			race = 1;
+		if (race < 1)
+			race = 18;
+		std::map<long, long>::iterator it = ( (std::map<long, long> *)&field_c0 )->find(race - 1);
+		if (it != ( (std::map<long, long> *)&field_c0 )->end())
+		{
+			( (fn_004785e4_owner *)this )->fn_004785e4(race - 1);
+			fn_0047863f();
+			break;
+		}
+		race += step;
+	}
+	return field_a0.m18;
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x004785e4
 void fn_004785e4_owner::fn_004785e4(int a1)
 {
@@ -129,6 +172,124 @@ void fn_004785e4_owner::fn_004785e4(int a1)
 	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction38(index);
 	fn_004be81f(index);
 	g_00898c24->vfunction9(g_008496ec[index]);
+}
+
+void fn_004cbd87( const char *spec, int index, tString &result );
+
+extern char g_00844dd0[];
+extern const char g_00843190[];
+// HYPOTHESIS: for each race, the name of its group of strings.
+extern const char *g_00849754[];
+
+namespace tState_Namespace_Race
+{
+
+// FUNCTION: STARFLEETOP 0x0047863f
+void tState_PersonalCampaignSetup::fn_0047863f()
+{
+	if (field_bc < 0 || field_bc != field_a0.m18)
+	{
+		tString text( g_00844dd0 );
+		tString line;
+		int race = field_a0.m18;
+		int index = race - 1;
+		int i;
+		switch (index)
+		{
+		case 4:
+			for (i = 0; i < 5; i++)
+			{
+				fn_004cbd87( g_00849754[4], i, line );
+				text += line;
+				text += g_00843190;
+			}
+			break;
+		case 2:
+		case 3:
+		case 5:
+			for (i = 0; i < 5; i++)
+			{
+				fn_004cbd87( g_00849754[index], i, line );
+				text += line;
+				text += g_00843190;
+			}
+			break;
+		case 0:
+		case 1:
+		case 16:
+			for (i = 0; i < 5; i++)
+			{
+				fn_004cbd87( g_00849754[index], i, line );
+				text += line;
+				text += g_00843190;
+			}
+			break;
+		}
+		fn_004d3179( g_0079f470, text );
+	}
+}
+
+}
+
+#include "Common/Thread/AccessPointer.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tCharacterLogOnCtlrC.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare:
+// 0x00478792 stores no exception state before the calls that destroy the access pointers' tOptex.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0052C000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+extern tCharacterLogOnCtlrC *g_0090e00c;
+extern char *g_0084974c;
+
+namespace tState_Namespace_Race
+{
+
+// FUNCTION: STARFLEETOP 0x00478792
+void tState_PersonalCampaignSetup::fn_00478792()
+{
+	if (field_13c == 0)
+	{
+		field_13c = 2;
+		gObject_0090b730.fn_0060ca42( 5 );
+		if (g_0090e00c == 0)
+			g_0090e00c = new tCharacterLogOnCtlrC;
+
+		tString name( field_20 );
+		gObject_0092deb4->vfunction4( name );
+		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ad( name.mCharStr() );
+		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a5ff( gObject_0092deb4->vfunction39() );
+		g_0090e00c->fn_005f0fcf( ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a99a(),
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042aa0b(), field_60.m18.mCharStr(),
+			( *gObject_0092deb4->fn_004d16b2() ).FUN_0042aa2b(), field_178 );
+
+		( (fn_00478db4_owner *)this )->fn_00478ec6(
+			( (fn_00478db4_owner *)this )->fn_00478def( g_0084974c ), 120, true );
+	}
+}
+
 }
 
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
@@ -165,6 +326,49 @@ extern fn_00478db4_elem *g_0090e008;
 
 
 
+
+class c_005cf073_Object;
+c_005cf073_Object *fn_004bdc4d();
+const std::string &fn_004bdcb7();
+const std::string &fn_004bdcbd();
+const std::string &fn_004bdcc3();
+const std::string &fn_004bdcc9();
+
+// The getters at 0x004bdcb7 read no `this`, but the original passes the object in ecx.
+typedef const std::string &(__fastcall *fn_004bdcb7_getter)( void * );
+
+// Ends the log-on and shows the message that its result code selects.
+// MATCH-ONLY: 0x00460175 and the four getters are claimed as free functions; the casts pass the
+// object in ecx, as to a member.
+// FUNCTION: STARFLEETOP 0x00478a9e
+void fn_00478db4_owner::fn_00478a9e(int code)
+{
+	std::string text;
+	( (void (__fastcall *)( void * ))::fn_00460175 )( this );
+	switch (code)
+	{
+	default:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcb7 )( fn_004bdc4d() ) );
+		break;
+	case 1:
+		text = "The password you supplied is incorrect.";
+		fn_00479156( text.c_str(), std::string( "" ) );
+		break;
+	case 2:
+		text = "This server is currently full. Please try again later.";
+		fn_00479156( text.c_str(), std::string( "" ) );
+		break;
+	case 5:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcbd )( fn_004bdc4d() ) );
+		break;
+	case 6:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc3 )( fn_004bdc4d() ) );
+		break;
+	case 9:
+		fn_00479156( text.c_str(), ( (fn_004bdcb7_getter)fn_004bdcc9 )( fn_004bdc4d() ) );
+		break;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00478db4
 void fn_00478db4_owner::fn_00478db4()
@@ -210,4 +414,49 @@ void fn_00478db4_owner::fn_00478ec6(const std::string &text, int seconds, bool e
 	m_d4.fn_004d269b(g_00849740, "AcceptYesNo", false);
 	m_d4.fn_004d269b(g_00849740, "ExitYesNo", exit);
 	fn_00478f66();
+}
+
+#include <sstream>
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_005e89fd_layout.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// HYPOTHESIS: the text pieces of the countdown line; their contents are not recovered.
+extern const char g_00844538[];
+extern const char g_0083b8cc[];
+
+// Shows the seconds left with the message, and returns them.
+// HYPOTHESIS: the object 0x005e8f25 returns holds a std::string at +0x48.
+// FUNCTION: STARFLEETOP 0x00478f66
+double fn_00478db4_owner::fn_00478f66()
+{
+	double remaining = 0;
+	if (m_170 != 0)
+	{
+		double elapsed = difftime(time(0), (time_t)m_168);
+		remaining = m_170 - elapsed;
+		if (remaining <= 0)
+			remaining = 0;
+		if (remaining == 0)
+			fn_00479149();
+		else
+		{
+			long &shown = m_178;
+			int total = (int)remaining;
+			if (total != shown)
+			{
+				shown = total;
+				int minutes = total / 60;
+				int seconds = total % 60;
+				std::stringstream stream;
+				fn_00404e8a( fn_00404e8a( stream, *(const std::string *)( ( (fn_005e89fd_layout *)g_0090e008 )->fn_005e8f25() + 0x48 ) )
+					<< g_00843190 << minutes << g_00844538 << (seconds < 10 ? "0" : "") << seconds << g_0083b8cc, m_154 );
+				( (fn_004d27fa_owner *)&m_d4 )->fn_004d288f( "BigYesNoMessage" )->fn_004d2573( stream.str() );
+			}
+		}
+	}
+	else
+		( (fn_004d27fa_owner *)&m_d4 )->fn_004d288f( "BigYesNoMessage" )->fn_004d2573( m_154 );
+	return remaining;
 }

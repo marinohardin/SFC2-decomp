@@ -5,6 +5,8 @@
 #include "unsorted/fn_004e2b02_ship_type.h"
 #include "unsorted/fn_00510a85_object.h"
 #include "unsorted/tEntityShip.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_00439afa_Object.h"
 #include "unsorted/fn_0040a621_List.h"
 
 extern fn_0040a621_List g_008949a0;
@@ -317,28 +319,18 @@ int tShuttleBaySystem::vfunction17()
         + field_4dc * field_f4 + field_4d8 * field_e8;
 }
 
-// HYPOTHESIS: a 0x28-byte object built from a ship by 0x00439afa; 0x0044ea7e reads a count at
-// +0x10 and never frees it. Its class is not known.
-class tObject_00439afa
-{
-public:
-    tObject_00439afa(fn_004e2b02_ship_type* ship);
-
-    char pad00[0x10];
-    int field_10;
-    char pad14[0x28 - 0x14];
-};
-
 // HYPOTHESIS: a float constant at 0x00797058, a fraction the counts are scaled by.
 extern float g_00797058;
 
+// HYPOTHESIS: the code agrees, but the original compares the list's size in memory and places the
+// two blocks for a missing ship and a missing slot 86 result after the call of fn_0044fb1f.
 // FUNCTION: STARFLEETOP 0x0044ea7e
 void tShuttleBaySystem::fn_0044ea7e()
 {
     std::list<int>::iterator it;
     for (it = field_80.begin(); it != field_80.end(); ++it)
     {
-        if (gObject_008e1060.fn_0042496f(*it))
+        if (((tEntityMgr*)&gObject_008e1060)->fn_0042496f(*it))
             it = field_80.erase(it);
     }
     if (field_80.size() > 0)
@@ -350,10 +342,11 @@ void tShuttleBaySystem::fn_0044ea7e()
     {
         if (field_3a8[i] != -1)
         {
-            fn_004e2b02_ship_type* ship = gObject_008e1060.fn_0042496f(field_3a8[i]);
+            fn_004e2b02_ship_type* ship =
+                (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_3a8[i]);
             if (ship)
             {
-                tObject_00439afa* info = new tObject_00439afa(ship);
+                fn_00439afa_Object* info = new fn_00439afa_Object(ship);
                 fn_004e2b02_ad4_slot86_result* bay = ship->field_ad4->vfunction87();
                 if (bay == 0)
                     field_138[i] = 0;
@@ -382,7 +375,8 @@ void tShuttleBaySystem::fn_0044ea7e()
     {
         if (field_1c8[i] > 0)
         {
-            fn_004e2b02_ship_type* ship = gObject_008e1060.fn_0042496f(field_1c8[i]);
+            fn_004e2b02_ship_type* ship =
+                (fn_004e2b02_ship_type*)((tEntityMgr*)&gObject_008e1060)->fn_0042496f(field_1c8[i]);
             if (!ship)
             {
                 field_1c8[i] = -1;

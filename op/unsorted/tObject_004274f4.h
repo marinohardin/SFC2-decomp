@@ -30,6 +30,11 @@ public:
 	// the formation's update and ends with 0x0052559e.
 	void fn_0052559e();
 	void fn_005257b2();
+
+	// HYPOTHESIS: 0x005253d7 sets these two and 0x0048ba83 hands them to 0x0048bb67.
+	char field_0x0[0x28];
+	int field_0x28;
+	int field_0x2c;
 };
 
 #endif // tObject_004274f4_h

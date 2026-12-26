@@ -142,6 +142,8 @@ tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse()
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x005579c7 ??_GtCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x005579e3
 tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse( const tCreateShipsRequest* pRequest, const std::vector<nDatabase::tID>& ids )
 	// HYPOTHESIS: tResponse's argument, declared int32, is the request answered.
@@ -156,6 +158,8 @@ tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse( const tCreateSh
 tCreateShipsRequest::tCreateShipsRequest()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00557aee ??_GtCreateShipsRequest@nStoredProcedureArguments@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00557b0a
 tCreateShipsRequest::tCreateShipsRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, int32u param_3, fn_005578b0_Vector params, nDatabase::tID id )

@@ -5,6 +5,8 @@
 
 #include "unsorted/tTransporterGauge.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tActualPlayer.h"	// tTransporterStat
+#include "unsorted/tListBox_Base.h"	// g_00c69100
 
 // HYPOTHESIS: a float constant in the original's read-only data; 0x004c4a6e draws no share below it.
 extern float g_007a166c;
@@ -46,6 +48,34 @@ void tTransporterGauge::vfunction8( const tRect *area )
 		r.top = r.bottom - share * field_17c;
 		r.mClip( area );
 		field_14->fn_00675280( field_188, field_3C.x, field_3C.y, &r, 0, 1 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004c4b2a
+void tTransporterGauge::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 2:
+		vfunction15( 1 );
+		break;
+	case 1:
+		vfunction15( 0 );
+		// HYPOTHESIS: the image's id is the first of the sprite control's vector at +0x14c.
+		field_188 = g_00c69100.fn_00677380( (int)(*(std::vector< void * > *)&field_144.field_08)[ 0 ] );
+		field_17c = field_34.mHeight();
+		// falls through
+	case 3:
+		{
+			tTransporterStat *stat = dynamic_cast<tTransporterStat *>( field_0x4 );
+			if ( stat )
+			{
+				vfunction21( ( (tTransData)*stat ).m00 );
+				vfunction48( stat->get_m1c() );
+				vfunction49( stat->get_m20() );
+			}
+		}
+		break;
 	}
 }
 

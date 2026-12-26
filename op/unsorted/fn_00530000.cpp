@@ -9,6 +9,7 @@
 #include "unsorted/C_00530b76.h"
 #include "unsorted/c_0043127f_node.h"
 #include "unsorted/fn_004255b5_class.h"
+#include "unsorted/fn_00534212_Object.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tNetControl.h"
@@ -19,6 +20,9 @@
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.
 extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: 128 objects, each made the first time 0x00530a10 is given its index.
+extern fn_00534212_Object *g_0096f0d8[128];
 
 void fn_00530a10(int a1, int a2);
 void fn_00530a98(int a1);
@@ -162,5 +166,19 @@ void __stdcall fn_005309cd(int a1, int a2, int aKind)
 	case 0:
 		fn_00530a10(a1, a2);
 		break;
+	}
+}
+
+// HYPOTHESIS: copies an object into the slot of an index, and makes the slot's object first when
+// there is none. The second argument is the object's address, which 0x005309cd passes as a number.
+// FUNCTION: STARFLEETOP 0x00530a10
+void fn_00530a10(int a1, int a2)
+{
+	if (a1 >= 0 && a1 < 128)
+	{
+		fn_00534212_Object *source = (fn_00534212_Object *)a2;
+		if (g_0096f0d8[a1] == 0)
+			g_0096f0d8[a1] = new fn_00534212_Object(source->m_c00, 0, 0, 0x485a);
+		g_0096f0d8[a1]->fn_00534283(*source);
 	}
 }

@@ -14,6 +14,9 @@ class tTigerQ3Glue
 public:
 	tTigerQ3Glue();
 	virtual ~tTigerQ3Glue();
+	// HYPOTHESIS: the vftable's second and third slots; the type of their argument is not known.
+	virtual void fn_00672f80( void *arg1 );
+	virtual void fn_006734b0( void *arg1 );
 
 	int field_04[5];	// HYPOTHESIS: the types
 };

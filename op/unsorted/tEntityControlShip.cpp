@@ -213,16 +213,15 @@ short ArcTangent(float x, float y);
 
 
 
-// HYPOTHESIS: a global block of four shorts and 32 floats that every new
-// ship controller resets.
-class tObject_008e0f54 {
-public:
-    short m_00;
-    short m_02;
-    short m_04;
-    short m_06;
-    float m_08[32];
-};
+#include "unsorted/tObject_008e0f54.h"
+// The class is in unsorted/tObject_008e0f54.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 extern tObject_008e0f54 g_008e0f54;
 

@@ -15,6 +15,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 };
 
 // FUNCTION: STARFLEETOP 0x00495548
@@ -47,6 +48,22 @@ void tMultiPhotonPanel::vfunction8()
 			mode = 0;
 	}
 	fn_004d3564( "A6_PHOTON", "PhotonRadio", mode );
+}
+
+// HYPOTHESIS: the original ends with a second `xor eax, eax` exit for no weapon after the return;
+// this form leaves through the one return with the null already in eax.
+// FUNCTION: STARFLEETOP 0x004955fc
+tBaseWeapon *tMultiPhotonPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon;
+	while ( ( pWeapon = tMultiplePanel::vfunction9( n ) ) != 0 )
+	{
+		if ( pWeapon->vfunction13() )
+			pWeapon = 0;
+		if ( pWeapon )
+			break;
+	}
+	return pWeapon;
 }
 
 // FUNCTION: STARFLEETOP 0x0049562d

@@ -40,7 +40,25 @@ int tEntity_ESG::vfunction18()
 	return 0xb;
 }
 
-// FUNCTION: STARFLEETOP 0x0041dbf4 ??_GtEntity_ESG@@UAEPAXI@Z
+// HYPOTHESIS: the ints at +0x1f0 and +0x1f4 are effects (tFx_Base); slot 10 ends them.
+// FUNCTION: STARFLEETOP 0x0041dbf4
+// FUNCTION: STARFLEETOP 0x0041dc10
+tEntity_ESG::~tEntity_ESG()
+{
+	tFx_Base *&lance = *(tFx_Base **)&field_0x1f0;
+	if (lance)
+	{
+		lance->vfunction10();
+		lance = 0;
+	}
+	tFx_Base *&other = *(tFx_Base **)&field_0x1f4;
+	if (other)
+	{
+		other->vfunction10();
+		other = 0;
+	}
+	vfunction72();
+}
 
 // FUNCTION: STARFLEETOP 0x0041dc7c
 void tEntity_ESG::vfunction5()
@@ -58,6 +76,18 @@ void tEntity_ESG::vfunction5()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0041dccf
+char tEntity_ESG::vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, int a7)
+{
+	char result = tEntity_Weapon::vfunction67(a1, a2, a3, 0x1e, a4, a5, a6, 0.0f);
+	tObject_00423831_entity *entity = g_008e1060.fn_0042496f(field_0x1c4);
+	if (field_0x1f0)
+		((tFx_Base *)field_0x1f0)->vfunction15(tPoint3(0.25f, 0.25f, 0.25f));
+	field_0x25c = 1.0f - fn_004dda7b() / (fn_004dda7b() + fn_004dda6f((unsigned char)((vfunction33_result *)entity)->fn_0041021f()));
+	g_0084b47c->vfunction7(0x1e, field_0x1c4);
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x0041dd82
 void tEntity_ESG::vfunction11(tSFCStream &s, int32u mode)
 {
@@ -68,21 +98,36 @@ void tEntity_ESG::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040e691(s);
 }
 
-// HYPOTHESIS: the mode byte at +0x1c0 selects a kind 0 to 3 for slot 14 of the object at
-// 0x0084b47c, whose int result goes to +0x254. The header has no member at +0x1c0 and no slot 14
-// yet (HEADER REQUEST filed), so this body is incomplete and slot 13 stands in.
+// The mode byte at +0x1c0 selects a kind 0 to 3 for the call at offset 0x38 of the object at
+// 0x0084b47c, whose result goes to +0x254.
 // FUNCTION: STARFLEETOP 0x0041ddbd
 void tEntity_ESG::vfunction71()
 {
-	char mode = ((char *)this)[0x1c0];
-	if (mode == 1)
-		g_0084b47c->vfunction14(0, field_0x1c4);
-	else if (mode == 2)
-		g_0084b47c->vfunction14(1, field_0x1c4);
-	else if (mode == 4)
-		g_0084b47c->vfunction14(2, field_0x1c4);
-	else if (mode == 0)
-		g_0084b47c->vfunction14(3, field_0x1c4);
+	if (field_0x1c0 == 1)
+		field_0x254 = g_0084b47c->vfunction15(0, field_0x1c4);
+	else if (field_0x1c0 == 2)
+		field_0x254 = g_0084b47c->vfunction15(1, field_0x1c4);
+	else if (field_0x1c0 == 4)
+		field_0x254 = g_0084b47c->vfunction15(2, field_0x1c4);
+	else if (field_0x1c0 == 0)
+		field_0x254 = g_0084b47c->vfunction15(3, field_0x1c4);
+}
+
+// FUNCTION: STARFLEETOP 0x0041de27
+void tEntity_ESG::vfunction72()
+{
+	if (field_0x254)
+	{
+		if (field_0x1c0 == 1)
+			g_0084b47c->vfunction16(field_0x254, 0, field_0x1c4);
+		else if (field_0x1c0 == 2)
+			g_0084b47c->vfunction16(field_0x254, 1, field_0x1c4);
+		else if (field_0x1c0 == 4)
+			g_0084b47c->vfunction16(field_0x254, 2, field_0x1c4);
+		else if (field_0x1c0 == 0)
+			g_0084b47c->vfunction16(field_0x254, 3, field_0x1c4);
+		field_0x254 = 0;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0041dea0

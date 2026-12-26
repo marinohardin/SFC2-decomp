@@ -28,18 +28,18 @@ fn_00526d57_Element* fn_00526d57_Element::fn_00527908()
     return this;
 }
 
-// HYPOTHESIS: the class is unknown; the callee works on this and the address of the member at +0x48 is returned.
-class fn_00527958_Holder
-{
-public:
-    char pad[0x3c];
-    int m3c;
-    char pad2[0x08];
-    int m48;
-    void fn_00527972();
-    int* fn_00527958();
-    int* fn_00527965();
-};
+#include "unsorted/fn_00527958_Holder.h"
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00527958
 int* fn_00527958_Holder::fn_00527958()
@@ -137,15 +137,15 @@ tShipFlightPath::tShipFlightPath(float a)
     }
 }
 
-// HYPOTHESIS: the class is unknown; the symbol table says tSphere, which is declared only in
-// unsorted/tSphere.cpp; only the pointer at +0x28 is used.
-class fn_00527afe_Holder
-{
-public:
-    char pad[0x28];
-    void* m28;
-    void* fn_00527afe();
-};
+#include "unsorted/fn_00527afe_Holder.h"
+// The class is in unsorted/fn_00527afe_Holder.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00527afe
 void* fn_00527afe_Holder::fn_00527afe()
@@ -185,6 +185,29 @@ void fn_00527b07_Holder::fn_00527b07(long a, long b, long c)
     m10 = a;
     m14 = b;
     m18 = c;
+}
+
+// FUNCTION: STARFLEETOP 0x00527b1f
+char fn_0052635d_Type::fn_00527b1f(float a, float* b, float* c)
+{
+    char found = -1;
+    float first = 0.0f;
+    float last = 0.0f;
+    for (unsigned char i = 0; i < m34; i++) {
+        last = first + ((tShipFlightPath*)this)->field_38[i].field_10;
+        if (first - 0.00001 <= a && a - 0.00001 <= last) {
+            found = i;
+            break;
+        }
+        first = last;
+    }
+    if (b) {
+        *b = first;
+    }
+    if (c) {
+        *c = last;
+    }
+    return found;
 }
 
 // FUNCTION: STARFLEETOP 0x00527ba5
@@ -238,16 +261,16 @@ float* fn_00527a2c_Holder::fn_00527c51(float* param_1)
     return param_1;
 }
 
-// HYPOTHESIS: the class is unknown; only the double at +0x20 and the virtual in slot 1 are used.
-class fn_00527c83_Holder
-{
-public:
-    virtual void vfunction1();
-    virtual void vfunction2();
-    char pad[0x18];
-    double m20;
-    void fn_00527c83();
-};
+#include "unsorted/fn_00527c83_Holder.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00527c83
 void fn_00527c83_Holder::fn_00527c83()

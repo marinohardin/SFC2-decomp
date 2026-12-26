@@ -20,7 +20,6 @@ public:
 	int m_3c;
 };
 
-extern float g_0079561c;
 // HYPOTHESIS: both functions are members of one unknown class (the original spills ecx and reloads it for the call)
 class tAIEntryTable;
 class tAIIdList;
@@ -28,7 +27,7 @@ class tAIIdList;
 class tAIEntryOwner {
 public:
 	int fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b);
-	char fn_00521965(tAIEntry* e);
+	bool fn_00521965(tAIEntry* e);
 };
 
 class tAIIdList {
@@ -117,54 +116,45 @@ char fn_0052197e_owner::fn_00521342(tAIEntryTable* t, char param_2)
 	return result;
 }
 
+// HYPOTHESIS: same instructions as the original, other registers: it keeps t in edi, the first loop's
+// entry pointer and the id in esi, and the list in ebx; here they are esi, edi, ebx and edx.
 // FUNCTION: STARFLEETOP 0x00521450
 int tAIEntryOwner::fn_00521450(tAIEntryTable* t, tAIIdList* a, tAIIdList* b)
 {
-	tAIEntryTable* tb = t;
-	int i = 0;
-	tAIEntry* p = tb->m_entries;
-	for (; i < tb->m_count; i++, p++) {
-		if (p->m_id != -1) {
-			p->m_10 = p->m_14;
-			if (this->fn_00521965(p)) {
-				p->m_28 = 2;
+	int i;
+	for (i = 0; i < t->m_count; i++) {
+		if (t->m_entries[i].m_id != -1) {
+			t->m_entries[i].m_10 = t->m_entries[i].m_14;
+			if (this->fn_00521965(&t->m_entries[i])) {
+				t->m_entries[i].m_28 = 2;
 			}
 		}
 	}
 	int counts[2];
-	tAIEntry* e;
 	counts[0] = 0;
 	counts[1] = 0;
-	e = tb->m_entries;
-	int j;
-	for (j = 0; j < tb->m_count; j++, e++) {
-		if (e->m_id != -1) {
-			if (e->m_28 == 0) {
-				counts[e->m_38]++;
-			} else {
-				if (e->m_24 == g_0079561c) {
-					continue;
-				}
-				if (e->m_28 == 0) {
-					counts[e->m_38]++;
-				}
-			}
-			if (tb->m_entries[e->m_3c].m_28 != 0) {
-				tAIIdList* l = a;
-				if (e->m_38 != 0) {
-					l = b;
-				}
-				if (l->m_count < 50) {
-					l->m_ids[l->m_count] = e->m_id;
-					l->m_count++;
-				}
+	tAIEntry* e = t->m_entries;
+	for (i = 0; i < t->m_count; i++, e++) {
+		int id = e->m_id;
+		if (id == -1) {
+			continue;
+		}
+		if (e->m_28 != 0 && e->m_24 == 0.0f) {
+			continue;
+		}
+		if (e->m_28 == 0) {
+			counts[e->m_38]++;
+		}
+		if (t->m_entries[e->m_3c].m_28 != 0) {
+			tAIIdList* l = (e->m_38 == 0) ? a : b;
+			int& n = l->m_count;
+			if (n < 50) {
+				l->m_ids[n] = id;
+				n++;
 			}
 		}
 	}
-	if (counts[0] != 0 && counts[1] != 0) {
-		return 0;
-	}
-	return 1;
+	return counts[0] == 0 || counts[1] == 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00521530
@@ -204,20 +194,133 @@ public:
 	int m_counts[50];
 };
 
+#include "unsorted/tAIDesignateTargetsCalc.h"
+#include "unsorted/tX.h"
+#include "unsorted/fn_00488e86_owner.h"
+#include "unsorted/fn_00521db5_owner.h"
+#include "unsorted/fn_0052203a_vector.h"
+#include "unsorted/fn_00522077_list.h"
+
+void __stdcall fn_00521b5d(tAIEntryTable* t, float* sums);
+
+// MATCH-ONLY: the list's push_back, inline; the insert it calls (0x00522077) is claimed on this class.
+inline void fn_00522077_push_back(fn_00522077_list* list, const tX& value)
+{
+	fn_00522077_node* end = (fn_00522077_node*)list->field_4;
+	fn_00522077_node* inserted;
+	list->fn_00522077(&inserted, end, (int)&value);
+}
+
+// MATCH-ONLY: the vector's range assign, inline; 0x00521db5 is claimed on this class.
+inline void fn_00521db5_assign(fn_005717f7_vector& pairs, void** first, void** last)
+{
+	((fn_00521db5_owner*)&pairs)->fn_00521db5((int)first, (int)last);
+}
+
+// MATCH-ONLY: the original loads this into ecx for the calls to 0x00521530 and 0x00521b5d, which
+// are claimed as free functions.
+union fn_00521530_call {
+	unsigned int (__stdcall *plain)(unsigned int);
+	unsigned int (tAIDesignateTargetsCalc::*member)(unsigned int);
+};
+union fn_00521b5d_call {
+	void (__stdcall *plain)(tAIEntryTable*, float*);
+	void (tAIDesignateTargetsCalc::*member)(tAIEntryTable*, float*);
+};
+
+// The casts reach the callees through the classes they are claimed on: this calculation's members
+// (0x005218f9, 0x00521342, 0x00521450), its lists' insert and the pair vectors' members.
+// FUNCTION: STARFLEETOP 0x00521549
+void tAIDesignateTargetsCalc::fn_00521549( long param_1, long param_2, long param_3, tAIUnitData::IdList* param_4,
+	tAIUnitData::CommandList* param_5, tAIUnitData::IdList* param_6,
+	tAIUnitData::CommandList* param_7, tAIUnitData::tList* param_8,
+	fn_005717f7_vector* param_9, long param_10 )
+{
+	fn_00521530_call other;
+	other.plain = fn_00521530;
+
+	fn_0051da47();
+	if (param_4->Count() == 0) {
+		if (param_6->Count() > 0) {
+			fn_00521549((this->*other.member)(param_1), 0, param_3, param_6, param_7, param_4, param_5, param_8, param_9, param_10);
+		}
+		return;
+	}
+	if (param_2 >= param_4->Count()) {
+		tX node(param_1, param_3, field_1498++, param_10);
+		fn_00521db5_assign(node.fc, param_9->m_first, param_9->m_last);
+		fn_00522077_push_back((fn_00522077_list*)&field_149c[param_1], node);
+		tX* added = (tX*)&field_149c[param_1].back();
+		if (param_10) {
+			((tX*)param_10)->fn_00520f16((char)(int)added);
+		}
+		if (param_1 == 0 && param_6->Count() != 0) {
+			fn_005717f7_vector targets;
+			fn_00521549((this->*other.member)(0), 0, param_3, param_6, param_7, param_4, param_5, param_8, &targets, (long)added);
+			return;
+		}
+		tAIUnitData::tList units(*param_8);
+		for (int i = 0; i < units.field_c80; i++) {
+			units.field_0[i].field_3c = -1;
+		}
+		((fn_005218f9_owner*)this)->fn_005218f9((tAIEntryTable*)&units, (fn_005218f9_node*)added);
+		char done = 0;
+		tAIUnitData::IdList first;
+		tAIUnitData::IdList second;
+		if (((fn_0052197e_owner*)this)->fn_00521342((tAIEntryTable*)&units, 1)) {
+			done = ((tAIEntryOwner*)this)->fn_00521450((tAIEntryTable*)&units, (tAIIdList*)&first, (tAIIdList*)&second);
+		}
+		while (!done && first.Count() == 0 && second.Count() == 0) {
+			((fn_0052197e_owner*)this)->fn_00521342((tAIEntryTable*)&units, 0);
+			done = ((tAIEntryOwner*)this)->fn_00521450((tAIEntryTable*)&units, (tAIIdList*)&first, (tAIIdList*)&second);
+			if (param_3 >= field_1588) {
+				done = 1;
+			}
+			param_3 += 6;
+		}
+		added->f8 = param_3;
+		if (done) {
+			fn_00521b5d_call total;
+			total.plain = fn_00521b5d;
+			(this->*total.member)((tAIEntryTable*)&units, (float*)added->f1c);
+		} else {
+			fn_005717f7_vector targets;
+			if (param_1 == 0) {
+				fn_00521549(0, 0, param_3, &first, param_5, &second, param_7, &units, &targets, (long)added);
+			} else {
+				fn_00521549(0, 0, param_3, &first, param_7, &second, param_5, &units, &targets, (long)added);
+			}
+		}
+		return;
+	}
+	tAIUnitData::Entry* unit = &param_8->field_0[param_4->field_0[param_2]];
+	for (int i = 0; i < param_5->Count(); i++) {
+		int target = param_5->field_0[i].field_0;
+		if (param_8->field_0[target].field_28 == 0) {
+			TargetPair pair;
+			pair.field_0 = unit->field_0;
+			pair.field_4 = target;
+			((fn_00488e86_owner*)param_9)->fn_00488e86((int)&pair);
+			fn_00521549(param_1, param_2 + 1, param_3, param_4, param_5, param_6, param_7, param_8, param_9, param_10);
+			((std::vector<fn_00522441_elem>*)param_9)->erase((fn_00522441_elem*)param_9->m_last - 1);
+		}
+	}
+}
+
 #include "unsorted/fn_005717f7_vector.h"
 // HYPOTHESIS: a class of unknown name; only the two vectors destroyed here are known
-class fn_005218c3_owner {
-public:
-	~fn_005218c3_owner();
-	int field_0;
-	int field_4;
-	int field_8;
-	fn_005717f7_vector field_c;
-	int field_1c;
-	int field_20;
-	int field_24;
-	fn_005717f7_vector field_28;
-};
+#include "unsorted/fn_005218c3_owner.h"
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005218c3
 fn_005218c3_owner::~fn_005218c3_owner()
@@ -389,35 +492,27 @@ void fn_00521b98_owner::fn_00521b98(fn_00521b98_owner* o)
 	}
 }
 
-// MATCH-ONLY: helper the original inlined (a container's size())
-inline unsigned int fn_00521bc8_size(fn_00521b98_payload** first, fn_00521b98_payload** last)
-{
-	if (first == 0) {
-		return 0;
-	}
-	return ((unsigned int)((char*)last - (char*)first) & 0xfffffffc);
-}
+// HYPOTHESIS: the payload with the library vector that its field_2c and field_30 belong to.
+struct fn_00521bc8_payload {
+	char pad0[0x28];
+	std::vector<fn_00521b98_payload*> field_28;
+};
 
 // FUNCTION: STARFLEETOP 0x00521bc8
 void fn_00521b98_owner::fn_00521bc8(fn_00521b98_payload* p)
 {
-	if (fn_00521bc8_size(p->field_2c, p->field_30)) {
-		fn_00521b98_payload** it = p->field_2c;
-		fn_00521b98_payload** best = p->field_30;
+	if (((fn_00521bc8_payload*)p)->field_28.size() != 0) {
+		std::vector<fn_00521b98_payload*>::iterator best = ((fn_00521bc8_payload*)p)->field_28.end();
 		float bestDiff = 0.0f;
-		if (it != best) {
-			do {
-				fn_00521bc8(*it);
-				fn_00521b98_payload* c = *it;
-				float diff = c->field_1c - c->field_20;
-				if (best == p->field_30 || (c->field_4 == 0 && bestDiff < diff) || (c->field_4 == 1 && diff < bestDiff)) {
-					best = it;
-					bestDiff = diff;
-				}
-				it++;
-			} while (it != p->field_30);
+		for (std::vector<fn_00521b98_payload*>::iterator it = ((fn_00521bc8_payload*)p)->field_28.begin(); it != ((fn_00521bc8_payload*)p)->field_28.end(); it++) {
+			fn_00521bc8(*it);
+			float diff = (*it)->field_1c - (*it)->field_20;
+			if (best == ((fn_00521bc8_payload*)p)->field_28.end() || ((*it)->field_4 == 0 && diff > bestDiff) || ((*it)->field_4 == 1 && diff < bestDiff)) {
+				bestDiff = diff;
+				best = it;
+			}
 		}
-		if (best != p->field_30) {
+		if (best != ((fn_00521bc8_payload*)p)->field_28.end()) {
 			p->field_1c = (*best)->field_1c;
 			p->field_20 = (*best)->field_20;
 		}

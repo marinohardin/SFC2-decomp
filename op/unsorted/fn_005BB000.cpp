@@ -3,14 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#define STREAMABLE_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x005bbd62 calls tStreamable's copy constructor (0x00578cac)
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005bc161_tree.h"
 #include "unsorted/fn_005bc1d5_tree.h"
+#include "unsorted/fn_0054dc44_list.h"
 
 #include <map>
 #include <vector>
 #include "unsorted/tAICharacterParameters.h"
+#include "unsorted/fn_005a9959_assign.h"
 
+// The copy claimed in unsorted/fn_0042C000.cpp.
+namespace std { template<> void _Construct( nDatabase::tID* _P, const nDatabase::tID& _V ); }
 // The copies claimed in unsorted/fn_00552000.cpp.
 template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X );
 template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
@@ -48,12 +53,11 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the class of the callee 0x005a9959 and its argument type are unknown.
-class fn_005a9959_object
-{
-public:
-	void fn_005a9959( int value );
-};
+#include "unsorted/fn_005a9959_object.h"
+
+
+
+
 
 #include "unsorted/fn_005bbcab_owner.h"
 
@@ -86,6 +90,27 @@ tHexPoint tMapCtlrS::fn_005bb183( int param_1 )
 		point = tHexPoint( rand() % m_40, rand() % m_44 );
 	}
 	return point;
+}
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// MATCH-ONLY: the map's value is read as the integer it is used as, as in unsorted/fn_005B7000.cpp.
+// FUNCTION: STARFLEETOP 0x005bb704
+int tMapCtlrS::fn_005bb704( int param_1, tMetaMapHex* param_2 )
+{
+	unsigned char count = 0;
+	std::vector< tHexPoint > points = param_2->fn_00539ff1( m_40, m_44 );
+	for( unsigned int i = 0; i < points.size(); i++ )
+	{
+		tMetaMapHex hex = ( (fn_005b77ce_owner*)this )->fn_005b77ce( points[i].fn_0055f269(), points[i].fn_005e8f21() );
+		if( param_1 == *(int32*)&( *hex.fn_0053a2fc().find( 0 ) ).second )
+		{
+			count++;
+		}
+	}
+	return count;
 }
 
 // FUNCTION: STARFLEETOP 0x005bb7d9
@@ -131,6 +156,137 @@ void fn_005bbbcb_Object::fn_005bb86e( std::vector<nDatabase::tID>* param_1 )
 	owner->m_624.fn_0053f5d9( owner->m_624.end(), param_1->begin(), param_1->end() );
 }
 
+#include "Switch/Switch.h"
+#include "unsorted/fn_00555541_owner.h"
+#include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "unsorted/nStoredProcedureArguments__tKillCharactersRequest.h"
+
+// The copies claimed in unsorted/fn_00552000.cpp, unsorted/fn_0053D691.cpp and unsorted/fn_0053E000.cpp.
+template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L );
+template<> std::vector< nDatabase::tID >::~vector();
+template<> std::vector< nDatabase::tID >::vector( const std::vector< nDatabase::tID >& x );
+
+// FUNCTION: STARFLEETOP 0x005bb8c4
+void tMapCtlrS::fn_005bb8c4( unsigned int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	nStoredProcedureArguments::tCreateAICharactersRequest request;
+	unsigned int count = m_614.size();
+	if( count <= 0 )
+	{
+		return;
+	}
+
+	if( count > param_1 )
+	{
+		std::vector<tAICharacterParameters>::iterator first = m_614.begin() + ( count - param_1 );
+		request.fn_00551ef4( first, m_614.end() );
+		m_614.erase( first, m_614.end() );
+	}
+	else
+	{
+		request.fn_00551ec0( m_614 );
+		m_614.clear();
+	}
+
+	m_60c->fn_00714020( m_610.Get(), 4, &request );
+}
+
+// HYPOTHESIS: the number of IDs sent beyond the caller's, doubled while the vector grows, and the
+// vector's size at the previous call.
+extern int g_0087011c;
+extern unsigned int g_00c388b0;
+
+// HYPOTHESIS: the casts: the request's two setters are claimed on fn_00555541_owner and the
+// vector's erase (0x0042b0fd) is known on fn_0042b0fd_owner.
+// FUNCTION: STARFLEETOP 0x005bb9d5
+void tMapCtlrS::fn_005bb9d5( unsigned int param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	nStoredProcedureArguments::tKillCharactersRequest request;
+	unsigned int limit = param_1 + g_0087011c;
+	unsigned int count = m_624.size();
+	if( count == 0 )
+	{
+		return;
+	}
+
+	if( count > limit )
+	{
+		unsigned int kept = count - limit;
+		std::vector< nDatabase::tID >::iterator first = m_624.begin() + kept;
+		( (fn_00555541_owner*)&request )->fn_00555575( first, m_624.end() );
+		( (fn_0042b0fd_owner*)&m_624 )->fn_0042b0fd( first, m_624.end() );
+	}
+	else
+	{
+		( (fn_00555541_owner*)&request )->fn_00555541( m_624 );
+		( (fn_0042b0fd_owner*)&m_624 )->clear();
+	}
+
+	if( m_624.size() > g_00c388b0 )
+	{
+		g_0087011c *= 2;
+	}
+	g_00c388b0 = count;
+
+	m_60c->fn_00714020( m_610.Get(), 0xb, &request );
+}
+
+#include "unsorted/fn_005b76c9_class.h"
+#include "unsorted/fn_005bc5a0_tree.h"
+#include "unsorted/fn_005c45e7_Holder.h"
+#include "unsorted/fn_005c4607_Holder.h"
+#include "unsorted/tAddressMgr.h"
+#include "unsorted/tCurrentTime.h"
+#include "unsorted/tObject_005d27f1.h"
+
+// HYPOTHESIS: the casts: the settings' two numbers are read by functions claimed on classes of
+// their own, and the object 0x005d27f1 returns is tAddressMgr, whose method is called on it.
+// FUNCTION: STARFLEETOP 0x005bbb07
+void tMapCtlrS::fn_005bbb07( unsigned long param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	fn_005bb8c4( ( (fn_005c45e7_Holder*)&m_d0 )->FUN_005c45e7() );
+	fn_005bb9d5( ( (fn_005c4607_Holder*)&m_d0 )->FUN_005c4607() );
+
+	if( m_634 % m_640 == 0 && rand() % 100 < m_644 )
+	{
+		m_60c->fn_00714000( ( (tAddressMgr*)fn_005d27f1() )->GetMapRelayAddress().Get(), 0x1b, NULL );
+	}
+	m_634++;
+}
+
+long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
+
+// HYPOTHESIS: the casts: the caller knows this tMapCtlrS as fn_005bbbcb_Object, and the turn
+// announcement's tCurrentTime by the type the folded accessor 0x0055e60f returns.
+// FUNCTION: STARFLEETOP 0x005bbbcb
+bool fn_005bbbcb_Object::fn_005bbbcb( c_004280f1* param_1 )
+{
+	tMapCtlrS* ctlr = (tMapCtlrS*)this;
+	tOptex::tGuard guard( &ctlr->m_18 );
+
+	bool result = false;
+	if( fn_005c7f5d( (tCurrentTime*)param_1 ) != ctlr->m_63c )
+	{
+		if( ctlr->m_638++ % ctlr->m_648 == 0 )
+		{
+			result = true;
+		}
+		ctlr->m_63c = fn_005c7f5d( (tCurrentTime*)param_1 );
+	}
+	if( ctlr->m_64c )
+	{
+		ctlr->m_64c = false;
+		result = true;
+	}
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x005bbc61
 void fn_005bbcab_owner::fn_005bbc61( int value )
 {
@@ -171,6 +327,15 @@ template<> void std::vector<fn_005bbd03_elem *>::assign( size_type _N, const val
 // MATCH-ONLY: never read; taking the address makes VC6 emit the function above.
 void (std::vector<fn_005bbd03_elem *>::*fn_005bbd03_use)( std::vector<fn_005bbd03_elem *>::size_type, fn_005bbd03_elem * const & ) = &std::vector<fn_005bbd03_elem *>::assign;
 
+// HYPOTHESIS: the library's std::map operator[] for a map of IDs, with the map's insert expanded in
+// it; the casts name the tree's insert (0x005bc5a0) and the value by the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x005bbd62
+fn_005bbd62_value& fn_005bbd62_owner::fn_005bbd62( const nDatabase::tID& id )
+{
+	fn_005bc5a0_tree::_Pairib ans = ( (fn_005bc5a0_tree*)this )->FUN_005bc5a0( fn_005bc091_entry( id, fn_005bc50f_record() ).m00 );
+	return *(fn_005bbd62_value*)ans.first._Ptr->m10;
+}
+
 // FUNCTION: STARFLEETOP 0x005bbe0a
 void fn_005bc1d5_tree::FUN_005bbe0a()
 {
@@ -179,6 +344,18 @@ void fn_005bc1d5_tree::FUN_005bbe0a()
 	_Head = 0, _Size = 0;
 	::operator delete(_Nil);
 	_Nil = 0;
+}
+
+// HYPOTHESIS: the list's copy constructor, as std::list's: each of the other list's elements is
+// inserted before the new list's first node.
+// FUNCTION: STARFLEETOP 0x005bbecc
+fn_0054dc44_list::fn_0054dc44_list( const fn_0054dc44_list& other )
+	: field_0( other.field_0 ), head( fn_0054dc7e( 0, 0 ) ), size( 0 )
+{
+	fn_0054dc44_iterator where( head->next );
+	fn_0054dc44_node* last = other.head;
+	for( fn_0054dc44_node* node = last->next; node != last; node = node->next )
+		fn_0054dc44( where, *(const fn_0054dc44_element*)node->value );
 }
 
 // FUNCTION: STARFLEETOP 0x005bbf18

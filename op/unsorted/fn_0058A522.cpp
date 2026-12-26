@@ -5,6 +5,10 @@
 
 #include <string.h>
 #include <string>
+#include <sstream>
+
+#include "unsorted/tFighterSpecEntry.h"
+#include "unsorted/fn_00402a26_Istream.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -31,6 +35,34 @@ int __stdcall fn_0058a544(char *name, char **names, int count, int defaultIndex)
 		}
 	}
 	return defaultIndex;
+}
+
+std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str);
+std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);
+
+// The library's extractions as this tree names them: a string (0x00404f00), a long (0x00402a26).
+#define READ_STRING(s, x) fn_00404f00((std::istream&)(s), x)
+#define READ_LONG(s, x) ((fn_00402a26_Istream&)(s)).fn_00402a26(x)
+
+// Reads the members from one line of text.
+// HYPOTHESIS: one instruction is missing, the mov ecx, esi before the call of 0x0058a522: that
+// function is a member of this class, but is claimed as a free one.
+// FUNCTION: STARFLEETOP 0x0058a589
+bool tFighterSpecEntry::fn_0058a589(const std::string& text)
+{
+	std::stringstream stream;
+	std::string name;
+
+	fn_00404e8a(stream, text);
+	READ_LONG(READ_STRING(READ_STRING(stream, name), field_10), field_20);
+	for (int i = 0; i < 5; i++)
+		READ_LONG(READ_STRING(READ_STRING(READ_LONG((std::istream&)stream, field_70[i].field_00), field_70[i].field_04),
+			field_70[i].field_14), field_70[i].field_24);
+	READ_STRING(READ_STRING(READ_LONG(READ_LONG(READ_LONG(READ_LONG(READ_LONG(READ_LONG(READ_LONG(
+		READ_LONG(READ_LONG(READ_LONG((std::istream&)stream, field_24), field_28), field_2c), field_30), field_34),
+		field_38), field_3c), field_40), field_44), field_48), field_50), field_60);
+	field_0c = fn_0058a522(name);
+	return true;
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

@@ -10,15 +10,15 @@
 #include "unsorted/fn_0059a137_Iterator.h"
 #include "unsorted/fn_0059a172_Object.h"
 #include "unsorted/fn_0059a3cf_elem.h"
-
-
-
-
-
-
-
-
-
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_0057a96e_info.h"
+#include "unsorted/fn_0059a17e_object.h"
+#include "unsorted/fn_005d8703_ptr.h"
+#include "unsorted/fn_00717300_owner.h"
+#include "unsorted/nStoredProcedureArguments__tDisconnectAuthenticatedClient.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tObject_005d27f1.h"
 
 
 
@@ -168,6 +168,225 @@ void tCharacterCtlrS::fn_0059942a( std::vector<tServCharacter>& characters )
 	guard.Leave();
 }
 
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is
+// 0x004296c8, claimed in tClientCharacter.cpp); with throw() no unwind state is set before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release in the last two functions, so the compiler knew Leave cannot throw; here that takes
+// the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+typedef tSingleAccessWrapper< std::vector< int > > tVectorWrapper;
+
+// Defined in unsorted/fn_0042C000.cpp, unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp and
+// unsorted/fn_005D8000.cpp.
+template<> tVectorWrapper::iPtr tVectorWrapper::Lock();
+template<> int& tAccessPointer< int, int >::operator*();
+template<> tRefCount* tSmartPtr< tRefCount >::operator=( tRefCount* pPtr );
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/tCharacterCtlrS.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// MATCH-ONLY: the original's smart pointer constructors are inline (SmartPtr.h only declares them).
+template< typename tnPtr >
+inline tConstSmartPtr<tnPtr>::tConstSmartPtr() :
+	fObject( NULL )
+{
+}
+
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr()
+{
+}
+
+// MATCH-ONLY: the original calls ~tGuard (0x00429a18) out of line in 0x005995c8 and expands it in
+// the functions above, which need its body in view. Each level here adds one to the depth of the
+// expansion, so that ~tGuard lies past the compiler's limit of eight.
+template< int tnDepth >
+class fn_005995c8_level : public fn_005995c8_level< tnDepth - 1 >
+{
+};
+
+template<>
+class fn_005995c8_level< 0 > : public tOptex::tGuard
+{
+};
+
+// MATCH-ONLY: tOptex::tGuard, whose constructor 0x005995c8 calls out of line (0x0042a0e4); Optex.h
+// defines it inline and VC6 would expand it here.
+class fn_005995c8_guard : public fn_005995c8_level< 5 >
+{
+public:
+	fn_005995c8_guard( tOptex* optex );
+};
+
+// MATCH-ONLY: the SDK's tAccessPointer::operator->, which 0x005995c8 expands. VC6 expands a
+// function that holds a guard only for __forceinline, as in unsorted/tServCharacter.cpp.
+class fn_005995c8_pointer : public tVectorWrapper::iPtr
+{
+public:
+	__forceinline fn_00599c87_tree* operator->()
+	{
+		fn_005995c8_guard lock( &fAccess );
+		return (fn_00599c87_tree*)fPointer;
+	}
+};
+
+// HYPOTHESIS: the status's values: 0 connects the character's address, 1 loses it.
+// MATCH-ONLY: the casts name the folded or separately claimed callees by their one symbol.
+// HYPOTHESIS: every byte agrees; what the harness counts as different is two callees' names:
+// ~tGuard (0x00429a18), which a fuzzy library match in its evidence gives to another class, and the
+// destructor of the smart pointer fn_00714190 returns (0x005d8703), whose class is not recovered.
+// FUNCTION: STARFLEETOP 0x005995c8
+void tCharacterCtlrS::fn_005995c8( fn_0057a96e_info info )
+{
+	if( field_320 > 0 )
+		field_320--;
+
+	nSwitch::tAddress* address = (nSwitch::tAddress*)info.field_0.Get();
+	if( address != NULL && address->fn_00717a90() )
+	{
+		switch( info.field_4 )
+		{
+		case 0:
+			{
+				tVectorWrapper::iPtr addresses = ( (tVectorWrapper&)field_304 ).Lock();
+				fn_00599c87_tree::iterator it;
+				( (tObject_004cf9b3*)( (fn_005995c8_pointer&)addresses ).operator->() )->fn_00599af1(
+					(tListIterator_004cf9b3*)&it, (char* const&)tConstSmartPtr< nSwitch::tAddress >( address ) );
+				if( it != ( (fn_005995c8_pointer&)addresses )->end() )
+				{
+					if( ( (fn_00717300_owner*)address )->fn_00717300() != 0 )
+					{
+						fn_005d8703_ptr connection;
+						(tSmartPtr< tRefCount >&)connection = nSwitch::tSwitch::fn_00713b20()->fn_00714190( ( (fn_00717300_owner*)address )->fn_00717300() ).Get();
+						it._Ptr->_Value.m04.m44 = ( (fn_0059a17e_object*)connection.Get() )->fn_0059a17e();
+					}
+					field_198->fn_0059b2a7( it._Ptr->_Value.m04.m04, it._Ptr->_Value.m04.m44 );
+				}
+				( (tAccessPointer_0060422e&)addresses ).Done();
+			}
+			break;
+		case 1:
+			{
+				tVectorWrapper::iPtr addresses = ( (tVectorWrapper&)field_304 ).Lock();
+				fn_00599c87_tree::iterator it;
+				( (tObject_004cf9b3*)( (fn_005995c8_pointer&)addresses ).operator->() )->fn_00599af1(
+					(tListIterator_004cf9b3*)&it, (char* const&)tConstSmartPtr< nSwitch::tAddress >( address ) );
+				if( it != ( (fn_005995c8_pointer&)addresses )->end() )
+				{
+					field_198->fn_0059b389( it._Ptr->_Value.m04.m04 );
+					if( !it._Ptr->_Value.m04.m44.empty() )
+					{
+						nStoredProcedureArguments::tDisconnectAuthenticatedClient request( it._Ptr->_Value.m04.m44 );
+						nSwitch::tSwitch::fn_00713b20()->fn_00714020( fn_005d27f1()->fn_005d34d7().Get(), 4, &request );
+					}
+				}
+				( (tAccessPointer_0060422e&)addresses ).Done();
+			}
+			break;
+		}
+	}
+}
+
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709), operator* (0x00604259) and Done
+// (0x005f4352) each by its one symbol, here and in the next function.
+// FUNCTION: STARFLEETOP 0x0059987a
+bool tCharacterCtlrS::fn_0059987a( const std::string& name, fn_0059918c_entry& entry )
+{
+	tOptex::tGuard guard( &field_08 );
+	bool found = false;
+	tVectorWrapper::iPtr addresses = ( (tVectorWrapper&)field_304 ).Lock();
+
+	for( fn_00599c87_tree::iterator it = ( (fn_00599c87_tree&)*(tAccessPointer< int, int >&)addresses ).begin();
+		it != ( (fn_00599c87_tree&)*(tAccessPointer< int, int >&)addresses ).end(); it.fn_00599b2b() )
+	{
+		if( it._Ptr->_Value.m04.m04 == name )
+		{
+			found = true;
+			entry.fn_00599224( it._Ptr->_Value.m04 );
+			break;
+		}
+	}
+	( (tAccessPointer_0060422e&)addresses ).Done();
+	return found;
+}
+
+// FUNCTION: STARFLEETOP 0x00599938
+void tCharacterCtlrS::fn_00599938( const std::string& name, const fn_0059918c_entry& entry )
+{
+	tOptex::tGuard guard( &field_08 );
+	tVectorWrapper::iPtr addresses = ( (tVectorWrapper&)field_304 ).Lock();
+
+	for( fn_00599c87_tree::iterator it = ( (fn_00599c87_tree&)*(tAccessPointer< int, int >&)addresses ).begin();
+		it != ( (fn_00599c87_tree&)*(tAccessPointer< int, int >&)addresses ).end(); it.fn_00599b2b() )
+	{
+		if( it._Ptr->_Value.m04.m04 == name )
+		{
+			it._Ptr->_Value.m04.fn_00599224( entry );
+			break;
+		}
+	}
+	( (tAccessPointer_0060422e&)addresses ).Done();
+}
+
+// MATCH-ONLY: as the constructors above; the original copies the key's pointer inline.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) : tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// HYPOTHESIS: the library map's operator[], from an address to its entry.
+// MATCH-ONLY: the cast names the tree's insert (0x00599bec) by the one symbol it has.
+// FUNCTION: STARFLEETOP 0x00599a04
+fn_0059918c_entry &fn_00599c87_tree::fn_00599a04(const tSmartPtr<nSwitch::tAddress> &_K)
+{
+	typedef std::pair<const tSmartPtr<nSwitch::tAddress>, fn_0059918c_entry> value_type;
+	std::pair<iterator, bool> result = fn_00599bec(*(const unsigned long *)&value_type(_K, fn_0059918c_entry()));
+	return (result.first._Ptr->_Value.m04);
+}
+
 // FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
 
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
@@ -195,6 +414,16 @@ void fn_00599c87_tree::iterator::fn_00599b2b()
 		if (_Ptr->_Right != _P)
 			_Ptr = _P;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00599b5d
+fn_0059918c_entry::fn_0059918c_entry( const fn_0059918c_entry& other ) :
+	m00( other.m00 ),
+	m04( other.m04 ),
+	m14( other.m14 ),
+	m44( other.m44 ),
+	m54( other.m54 )
+{
 }
 
 // HYPOTHESIS: the library's tree insert, as 0x005ca812; the key is compared unsigned.

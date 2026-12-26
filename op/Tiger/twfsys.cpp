@@ -1,5 +1,6 @@
 // Tiger/twfsys.cpp
 
+#define TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE	// MATCH-ONLY: 0x006340b0 calls mResolve (0x00636ad0)
 #include <windows.h>
 #include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
@@ -8,7 +9,6 @@
 // eSpecialDir (Tiger/tFileSession.h) and twFileSystemPart (Tiger/tFSSession.h) are declared in
 // headers, as the exe's global part instance needs the class too. The values 4 to 6 of the enum
 // are the ones mGetSpecialDir tests.
-
 
 
 
@@ -567,6 +567,11 @@ tDir twFileSystemPart::mGetSpecialDir(tSession session, eSpecialDir which)
 #pragma inline_depth( 0 )
 void fn_emit_tVolIterator_copy( tVolIterator &iterator )
 { tVolIterator copy( iterator ); }
+// MATCH-ONLY: twIORequestQueueManager::mRequest (0x00634b50) stores no unwind state before it calls
+// tCookie's constructor, as the compiler had already compiled that inline function and knew that it
+// cannot throw. The earlier caller in the original's file is not recovered; this one stands for it.
+void fn_emit_tCookie_twfsys()
+{ tCookie cookie; }
 #pragma inline_depth()
 
 #include "Tiger/tcglue.h"
@@ -574,6 +579,65 @@ void fn_emit_tVolIterator_copy( tVolIterator &iterator )
 
 // Named by the exe's symbol; defined in tgfsys.cpp.
 unsigned long AsynchIOMain(void *data);
+void *OpenForWrite(tString &path);
+void *OpenForRead(tString &path);
+
+// The write calls mResolve out of line; the read has it expanded.
+// FUNCTION: STARFLEETOP 0x006340b0
+void twIORequest::mProcessRequest( void )
+{
+    BOOL done;
+    DWORD transferred;
+    try
+    {
+        switch (f_00)
+        {
+        case fn_twIORequestType_0:
+        {
+            twPath &path = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.fn_006340b0_mResolve(f_04);
+            if (path.f_a8 < 2)
+            {
+                path.mEnsureFileClosed();
+                path.f_a4 = OpenForRead(path.f_7c);
+                path.f_a8 = 2;
+                if (path.f_a4 == INVALID_HANDLE_VALUE)
+                    path.f_a8 = 0;
+            }
+            HANDLE file = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.fn_006340b0_mResolve(f_04).f_a4;
+            SetFilePointer(file, f_18, NULL, FILE_BEGIN);
+            done = ReadFile(file, f_14, f_1c, &transferred, NULL);
+            break;
+        }
+        case fn_twIORequestType_1:
+        {
+            twPath *path = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.mResolve(f_04);
+            if (path->f_a8 < 3)
+            {
+                path->mEnsureFileClosed();
+                path->f_a4 = OpenForWrite(path->f_7c);
+                path->f_a8 = 3;
+                if (path->f_a4 == INVALID_HANDLE_VALUE)
+                    path->f_a8 = 0;
+            }
+            HANDLE file = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.mResolve(f_04)->f_a4;
+            SetFilePointer(file, f_18, NULL, FILE_BEGIN);
+            done = WriteFile(file, f_14, f_1c, &transferred, NULL);
+            break;
+        }
+        }
+        if (!done)
+            throw "Error writing to file.";
+        if (transferred != f_1c)
+            throw "Incorrect number of bytes written to file.";
+        if (f_20)
+            f_20->fn_006340b0_vfunction0(f_04, 0, transferred);
+    }
+    catch (...)
+    {
+        if (f_20)
+            f_20->fn_006340b0_vfunction0(f_04, transferred != f_1c, transferred);
+    }
+}
 
 // The original inlines gCopyCharStr (out of line at 0x00631930) at both name copies below; under
 // /O2 alone it is written out.

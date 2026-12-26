@@ -14,12 +14,17 @@ long __fastcall fn_005e8efa( void* self );
 class tEntityMgr;
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: partial. The original also loops i = 0..2 over a tShipSystemMask copied from slot 85
-// of *0x0092deb4 and handed to 0x00482f3b on the object at this+0x1154; the copy constructor
-// 0x004456a1 and that slot's signature are not declared in headers this lane may edit.
+#include "unsorted/tSkirmConnector.h"
+
+// Gives the connector the system masks of the local player's three ships.
 // FUNCTION: STARFLEETOP 0x0047feb1
 void tState_Skirmish::fn_0047feb1()
 {
+	for (int i = 0; i < 3; i++)
+	{
+		tShipSystemMask mask = *gObject_0092deb4->vfunction85( i );
+		((tSkirmConnector *)field_0x1154)->fn_00482f3b( field_0x12a8, i, mask );
+	}
 	gObject_0092deb4->vfunction86();
 	gObject_0092deb4->vfunction109();
 }
@@ -27,26 +32,25 @@ void tState_Skirmish::fn_0047feb1()
 // FUNCTION: STARFLEETOP 0x0047ff4e
 void tState_Skirmish::fn_0047ff4e()
 {
-	int *p = (int *)((char *)this + 0x11d8);
-	for (int n = 5; n != 0; n--)
+	int i;
+	for (i = 0; i < 5; i++)
 	{
-		p[15] = 1;
-		p[0] = 0;
-		p[5] = 2;
-		p[10] = 0;
-		p[-5] = 0;
-		p++;
+		field_0x1214[i] = 1;
+		field_0x11d8[i] = 0;
+		field_0x11ec[i] = 2;
+		field_0x1200[i] = 0;
+		field_0x11c4[i] = 0;
 	}
-	for (int i = 0; i < 6; i++)
+	for (i = 0; i < 6; i++)
 	{
 		for (int j = 0; j < 3; j++)
-			fn_00482ed3(i, j, -1);
+			((tState_Skirmish *)field_0x1154)->fn_00482ed3( i, j, -1 );
 	}
-	fn_00482ed3(0, 0, 0);
+	((tState_Skirmish *)field_0x1154)->fn_00482ed3( 0, 0, 0 );
 	field_0x10 = 0;
-	gObject_0092deb4->vfunction38();
-	fn_00482ed3(1, 0, 1);
-	*(int *)((char *)this + 0x11c4) = 2;
+	gObject_0092deb4->vfunction38( field_0x10 );
+	((tState_Skirmish *)field_0x1154)->fn_00482ed3( 1, 0, 1 );
+	field_0x11c4[0] = 2;
 }
 
 long fn_004d33a8( long arg1, long arg2 );
@@ -61,41 +65,35 @@ void tState_Skirmish::fn_0047ffe0()
 }
 
 void fn_004d3306( long arg1 );
-// HYPOTHESIS: a table of control names (every other word) and a table of three names.
-extern const char *g_0084a654[];
-extern const char *g_0084a890[];
-// HYPOTHESIS: a stdcall helper taking an output slot, an iterator pair and a range's end.
-int __stdcall fn_0045df74( int *arg1, int arg2, void *arg3, int arg4, void *arg5 );
+// HYPOTHESIS: a table of 72 controls, of which only the name is seen, and a table of three names.
+struct g_0084a650_entry
+{
+	int m_00;
+	const char *m_04;
+};
+extern g_0084a650_entry g_0084a650[72];
+extern const char *g_0084a890[3];
 
 // FUNCTION: STARFLEETOP 0x00480016
 bool tState_Skirmish::vfunction4()
 {
-	int local[2];
-	if (field_0x129c != 0)
+	if (field_0x129c)
 	{
 		fn_004d32c4( field_0x1118 );
 		return true;
 	}
 	field_0x1120 = 0;
-	const char **p;
-	for (p = g_0084a654; (int)p < (int)&g_0084a654[0x90]; p += 2)
-		fn_004d35fa( *p );
-	for (p = g_0084a890; (int)p < (int)&g_0084a890[3]; p++)
-	{
-		tValueBase *v = fn_004d35bf( *p, 0 );
-		if (v != 0)
-			delete v;
-	}
+	int i;
+	for (i = 0; i < 72; i++)
+		fn_004d35fa( g_0084a650[i].m_04 );
+	for (i = 0; i < 3; i++)
+		delete fn_004d35bf( g_0084a890[i], false );
 	field_0x1228.fn_0046b731();
 	fn_004d3306( (long)"MapIcons" );
 	fn_004d32c4( field_0x1118 );
 	fn_004d3306( (long)"systemicons" );
-	fn_0047f7ab_VectorAndWord *v1 = &field_0x1124;
-	int w1 = v1->fWord;
-	fn_0045df74( local, ((int *)v1)[3], v1, w1 + ((int *)v1)[3], v1 );
-	fn_0047f7ab_VectorAndWord *v2 = &field_0x1138;
-	int w2 = v2->fWord;
-	fn_0045df74( local, ((int *)v2)[3], v2, w2 + ((int *)v2)[3], v2 );
+	field_0x1124.fn_0045df74( field_0x1124.mBegin(), field_0x1124.mEnd() );
+	field_0x1138.fn_0045df74( field_0x1138.mBegin(), field_0x1138.mEnd() );
 	return true;
 }
 

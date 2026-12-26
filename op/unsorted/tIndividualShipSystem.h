@@ -226,7 +226,12 @@ public:
     // HYPOTHESIS: slot 7; 0x004550e7 passes it that handle, then clears it.
     virtual void vfunction8(int handle);
     virtual void vfunction9();
+#ifdef TINDIVIDUALSHIPSYSTEM_SLOT9_TAKES_VOICE	// MATCH-ONLY: declared in every unit it changes 0x004dae0e
+    // HYPOTHESIS: slot 9 (offset 0x24); 0x00510b55 passes it a voice message and -1, keeps the handle.
+    virtual int vfunction10(int event, int value);
+#else
     virtual void vfunction10();
+#endif
     virtual void vfunction11();
     virtual void vfunction12();
     virtual int vfunction13(int value); // slot 12; 0x00454930 keeps the result as slot 13's handle
@@ -236,7 +241,9 @@ public:
     // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
-    virtual void vfunction16();
+    // Slot 15 (offset 0x3c); 0x0041de27 passes it what slot 14 returned, the same kind and ID.
+    // HYPOTHESIS: the argument names and the return type.
+    virtual void vfunction16(int handle, int kind, int id);
     // Slots 16, 18, 23 and 27; tState_Startup (0x00484340) passes them the "Sound" settings
     // GlobalVolume, VoiceVolume, MusicVolume and MaxChannels.
     virtual void vfunction17(int volume);

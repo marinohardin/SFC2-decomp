@@ -20,6 +20,11 @@ public:
 	virtual float vfunction3_for_tPriorityPowerRequest(int *param_1, int param_2, float param_3);
 	// HYPOTHESIS: a member; returns a float that its callers discard.
 	float fn_00512172();
+	// MATCH-ONLY: an inline store that takes the double by value; the original reads the clock
+	// again for the store, which a plain assignment does not give. Its real form is not known.
+	void set_0x404(double aTime) { field_0x404 = (float)aTime; }
+	// HYPOTHESIS: the name is the analysis's slot, as on the other weapon officers.
+	int vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3);
 
 	float field_0x400;              // +0x400
 	float field_0x404;              // +0x404, HYPOTHESIS: the time of the last update
@@ -84,12 +89,10 @@ float tAIESGOfficer::vfunction3_for_tPriorityPowerRequest(int *param_1, int para
 // fraction (slot 132 over slot 134) and clears it when nothing is missing.
 float tAIESGOfficer::fn_00512172()
 {
-	// HYPOTHESIS: the original compares the two loaded values (fcompp) and reads the time again
-	// for the store; this form gives neither.
-	float now = g_0090bef0;
+	double now = g_0090bef0;
 	if (field_0x404 != now)
 	{
-		field_0x404 = g_0090bef0;
+		set_0x404(g_0090bef0);
 		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
 		field_0x418 = ((tShipSystems *)ship->field_0xad4)->vfunction134();
 		float missing = 1.0 - ((tShipSystems *)ship->field_0xad4)->vfunction132() / field_0x418;
@@ -103,4 +106,12 @@ float tAIESGOfficer::fn_00512172()
 		field_0x41c = field_0x418 * field_0x400;
 	}
 	return field_0x400;
+}
+
+// FUNCTION: STARFLEETOP 0x00512228
+int tAIESGOfficer::vfunction6_for_tAIOfficer(int *param_1, char param_2, int param_3)
+{
+	if (param_2)
+		return tAIWeaponOfficer::vfunction6_for_tAIOfficer(param_1, param_2, param_3);
+	return 0;
 }

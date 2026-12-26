@@ -16,12 +16,10 @@ extern int g_008558c4;	// HYPOTHESIS: the id of the first image of the "SELECT_B
 tWeaponButton::tWeaponButton()
 	: field_200( 0 )
 {
-	// Not matched: the original computes the member's address before its first load through it; here
-	// the first load goes through the object, and the two callee-saved registers swap.
-	int **images = &g_00c69100.fn_00677060( (int)g_0092e4a0.fn_004d4687( (long)"SELECT_BORDER" ) )->field_128;
-	g_008558c4 = ( *images )[ 0 ];
+	c_00677060_Result *asset = g_00c69100.fn_00677060( (int)g_0092e4a0.fn_004d4687( (long)"SELECT_BORDER" ) );
+	g_008558c4 = asset->field_128[0];
 	field_204 = (c_tObjBase_Field4C *)g_00c69100.fn_00677380( g_008558c4 );
-	field_1d0 = g_00c69100.fn_00677380( ( *images )[ 1 ] );
+	field_1d0 = g_00c69100.fn_00677380( asset->field_128[1] );
 	field_1b8 = 1.0f;
 }
 

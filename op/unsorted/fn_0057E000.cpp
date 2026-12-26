@@ -3,6 +3,39 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Log/LogStream.h"
+#include "unsorted/nAsyncMissionProcedures__tMatchCharacter.h"
+#include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+#include "unsorted/tMissionMatcherRelayS.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// MATCH-ONLY: the relay's slot 12 (0x0071b660) with a 16-bit argument: the original pushes field_40
+// without extending it, and the slot is declared with an int32u.
+class fn_0057e0d4_relay : public nSwitch::tDataHandler
+{
+public:
+	virtual void	fn_slot11( void );
+	virtual void	fn_slot12( int16 arg );
+};
+
+// HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
+// logs and tells the relay.
+// FUNCTION: STARFLEETOP 0x0057e0d4
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057e0d4( nSwitch::tAddress::tStatusChangeInfo info )
+{
+	if( info.field_0 && info.field_0.Get()->fn_00717a90() )
+	{
+		switch( info.field_4 )
+		{
+		case 1:
+			fn_00404e8a( nLog::info, field_1ac ) << "Has disconnected -> Ending..." << nLog::report;
+			( (fn_0057e0d4_relay*)field_48 )->fn_slot12( field_40 );
+			break;
+		}
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0057e152_owner
 {
@@ -65,6 +98,118 @@ public:
 int * fn_0057e167_owner::fn_0057e167()
 {
 	return &m_1ac;
+}
+
+#include <map>
+#include <stdlib.h>
+#include "unsorted/fn_0043bb8a_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_00585769_owner.h"
+#include "unsorted/fn_0058581d_owner.h"
+#include "unsorted/fn_00585835_owner.h"
+#include "unsorted/fn_00585d4e_owner.h"
+#include "unsorted/fn_00585d66_owner.h"
+#include "unsorted/fn_00585d7e_owner.h"
+#include "unsorted/fn_00585d96_owner.h"
+#include "unsorted/fn_00585dae_owner.h"
+#include "unsorted/fn_00585dc6_owner.h"
+#include "unsorted/fn_00585dde_owner.h"
+#include "unsorted/fn_00585df6_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// HYPOTHESIS: a roll from 0 to 99 against the chance the settings give the kind; for kind 1 the
+// roll gains a bonus that depends on who holds the hex and on the character's rank.
+// The casts name the callees by the placeholder classes they are claimed on: the settings are one
+// object, and 0x0043bb8a reads the character's dword at +0x140.
+// FUNCTION: STARFLEETOP 0x0057e16e
+bool nAsyncMissionProcedures::tMatchCharacter::fn_0057e16e( int kind )
+{
+	bool result = false;
+	int roll = rand() % 100;
+	int* settings = ( (fn_00598e8d_owner*)field_44 )->fn_00598e8d();
+	int holder = *(const int*)&field_238.fn_0053a2fc().find( 0 )->second;
+
+	switch( kind )
+	{
+	case 1:
+		if( holder == 23 )
+			roll += ( (fn_00585835_owner*)settings )->fn_00585835();
+		else if( holder != ( (fn_005430ad_owner*)&field_4c )->fn_005434a3() )
+			roll += ( (fn_0058581d_owner*)settings )->fn_0058581d();
+		else
+		{
+			int bonus = ( 7 - ( (fn_0043bb8a_owner*)&field_4c )->fn_0043bb8a() ) * 10;
+			if( bonus < 0 )
+				bonus = 0;
+			roll += bonus;
+		}
+		if( field_30c > 0 )
+			roll += ( (fn_00585769_owner*)settings )->fn_00585769();
+		if( roll > 100 - ( (fn_00585d4e_owner*)settings )->fn_00585d4e() )
+			result = true;
+		break;
+
+	case 0:
+		if( roll > 100 - ( (fn_00585d66_owner*)settings )->fn_00585d66() )
+			result = true;
+		break;
+
+	case 2:
+		if( roll > 100 - ( (fn_00585d7e_owner*)settings )->fn_00585d7e() )
+			result = true;
+		break;
+
+	case 3:
+		if( roll > 100 - ( (fn_00585d96_owner*)settings )->fn_00585d96() )
+			result = true;
+		break;
+
+	case 4:
+		if( roll > 100 - ( (fn_00585dae_owner*)settings )->fn_00585dae() )
+			result = true;
+		break;
+
+	case 5:
+		if( roll > 100 - ( (fn_00585dde_owner*)settings )->fn_00585dde() )
+			result = true;
+		break;
+
+	case 7:
+		if( roll > 100 - ( (fn_00585dc6_owner*)settings )->fn_00585dc6() )
+			result = true;
+		break;
+
+	case 6:
+		if( roll > 100 - ( (fn_00585df6_owner*)settings )->fn_00585df6() )
+			result = true;
+		break;
+	}
+
+	return result;
+}
+
+#include "unsorted/fn_00586017_owner.h"
+
+// HYPOTHESIS: true when the tension between the holder of the hex and the character's own empire
+// is above the limit the settings give.
+// The casts name the callees by the placeholder classes they are claimed on, as above.
+// FUNCTION: STARFLEETOP 0x0057e2a1
+bool nAsyncMissionProcedures::tMatchCharacter::fn_0057e2a1()
+{
+	tPoliticalTensionVector::tPoliticalTension tension;
+	bool result = false;
+
+	if( field_1c8.fn_0053b478( *(const int*)&field_238.fn_0053a2fc().find( 0 )->second, ( (fn_005430ad_owner*)&field_4c )->fn_005434a3(), tension ) )
+	{
+		if( ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_0058609e() < tension.field_0x14 )
+			result = true;
+	}
+
+	return result;
 }
 
 #include <vector>

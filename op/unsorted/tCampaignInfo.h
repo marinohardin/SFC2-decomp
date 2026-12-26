@@ -13,6 +13,21 @@
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tCurrentTime.h"
 
+// MATCH-ONLY: left out of fn_005D6000.cpp, where the two declarations swap two register loads in
+// 0x005d6617.
+#ifndef TCAMPAIGNINFO_NO_VECTOR_HELPERS
+// Defined in unsorted/fn_00604EFD.cpp.
+template<>
+std::vector<long> &std::vector<long>::operator=(const std::vector<long> &_X);
+
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); tCampaignInfo's destructor calls it under that name.
+template<> inline std::vector<long>::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+#endif
+
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
 // the destructor is at 0x0042ceae, and the members are placed by the assignment at 0x00460736;
 // their names are not known. 0x0056c414 reads the starting date index at +0xb8 and the clock at
@@ -27,9 +42,9 @@ public:
     // HYPOTHESIS: 0x00461528 copies a campaign info through the base's copy constructor
     // (0x006fa6d0) and then each text member.
     tCampaignInfo(const tCampaignInfo &other);
-    // HYPOTHESIS: the original declares no destructor: 0x0042ceae stores no vftable, as only the
-    // implicit one does. It is declared for the claim of the deleting destructor 0x004617f1.
-    ~tCampaignInfo();
+    // No destructor is declared: 0x0042ceae stores no vftable, as only the implicit one does. It
+    // and the deleting destructor 0x004617f1 are claimed by symbol in the units that hold their
+    // addresses.
     // Overrides, as the SDK's tDatabaseObject declares them; the executable's vtables hold
     // tCampaignInfo's own code at: tStreamable's StreamOut 0x00548cf8 and StreamIn 0x00548e75
     // (slot 0 of that vtable, 0x00461927, is the destructor's thunk), and the allocated-class
@@ -51,6 +66,11 @@ public:
     void fn_00549f3a(const std::string &text);
     void fn_00549f51(const std::string &text);
     void fn_0054a04e(const std::string &text);
+    // HYPOTHESIS: 0x0054a075 compares two objects through tCampaignInfo's getters; 0x0054a8cf is
+    // one of them, a jump to the shared getter 0x00543514. 0x0054a27f orders two the same way.
+    bool fn_0054a075(tCampaignInfo &other);
+    bool fn_0054a27f(tCampaignInfo &other);
+    int fn_0054a8cf();
 
     std::string m_48;
     std::string m_58;

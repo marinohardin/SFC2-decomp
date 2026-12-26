@@ -100,15 +100,30 @@ void tSkirmConnector::fn_00483190( int team )
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004832a6_owner
+// HYPOTHESIS: shows the first team's three ship names and presence flags in controls of their own,
+// while the flag at 0x1944 is set.
+// FUNCTION: STARFLEETOP 0x004831f7
+void tSkirmConnector::fn_004831f7()
 {
-public:
-	void fn_004832a6(char a1);
+	if (field_1944)
+	{
+		for (int slot = 0; slot < 3; slot++)
+		{
+			field_28[slot] = field_1c0[slot].mCharStr();
+			fn_004d33a8( 0x10009 + slot, field_520[slot] );
+		}
+	}
+}
 
-	char	pad00[0x1944];
-	char	m_1944;
-};
+#include "unsorted/fn_004832a6_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004832a6
 void fn_004832a6_owner::fn_004832a6(char a1)
@@ -397,80 +412,121 @@ void fn_00483784_use( std::vector< tPlayingTeamInfo >* v, const tPlayingTeamInfo
 	(v->*insert)( v->end(), 1, value );
 }
 
-// The library's tree _Insert (<xtree>) for that map.
+// The library's vector::insert( iterator, size_type, const T& ) for the 0x50-byte name record.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// FUNCTION: STARFLEETOP 0x00483c15
-template<> std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type & _V )
+// FUNCTION: STARFLEETOP 0x004839ba
+template<> void std::vector< fn_004635ea_Object >::insert( iterator _P, size_type _M, const fn_004635ea_Object& _X )
 {
-	_Nodeptr _Z = _Buynode( _Y, _Red );
-	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
-	_Consval( &_Value( _Z ), _V );
-	++_Size;
-	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	if( _End - _Last < _M )
 	{
-		_Left( _Y ) = _Z;
-		if ( _Y == _Head )
-		{
-			_Root() = _Z;
-			_Rmost() = _Z;
-		}
-		else if ( _Y == _Lmost() )
-			_Lmost() = _Z;
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
 	}
-	else
+	else if( _Last - _P < _M )
 	{
-		_Right( _Y ) = _Z;
-		if ( _Y == _Rmost() )
-			_Rmost() = _Z;
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
 	}
-	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
-		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
-		{
-			_Y = _Right( _Parent( _Parent( _X ) ) );
-			if ( _Color( _Y ) == _Red )
-			{
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Y ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_X = _Parent( _Parent( _X ) );
-			}
-			else
-			{
-				if ( _X == _Right( _Parent( _X ) ) )
-				{
-					_X = _Parent( _X );
-					_Lrotate( _X );
-				}
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_Rrotate( _Parent( _Parent( _X ) ) );
-			}
-		}
-		else
-		{
-			_Y = _Left( _Parent( _Parent( _X ) ) );
-			if ( _Color( _Y ) == _Red )
-			{
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Y ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_X = _Parent( _Parent( _X ) );
-			}
-			else
-			{
-				if ( _X == _Left( _Parent( _X ) ) )
-				{
-					_X = _Parent( _X );
-					_Rrotate( _X );
-				}
-				_Color( _Parent( _X ) ) = _Black;
-				_Color( _Parent( _Parent( _X ) ) ) = _Red;
-				_Lrotate( _Parent( _Parent( _X ) ) );
-			}
-		}
-	_Color( _Root() ) = _Black;
-	return ( iterator( _Z ) );
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
 }
+
+// MATCH-ONLY: never called; the specialization of 0x004839ba is inline, and this makes VC6 emit it.
+void fn_004839ba_use( std::vector< fn_004635ea_Object >* v, const fn_004635ea_Object& value )
+{
+	void (std::vector< fn_004635ea_Object >::*insert)( fn_004635ea_Object*, unsigned int, const fn_004635ea_Object& ) = &std::vector< fn_004635ea_Object >::insert;
+	(v->*insert)( v->end(), 1, value );
+}
+
+#include "unsorted/fn_00483c15_insert.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The library's tree iterator decrement (<xtree>) for that map, which insert above calls.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

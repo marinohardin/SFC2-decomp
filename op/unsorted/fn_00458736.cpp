@@ -13,11 +13,11 @@ extern int g_00842c40[6][2];
 #include "Source/shipsys/tractor.h"
 #include "unsorted/fn_0051d5d9_Holder.h"
 #include "unsorted/tEntityNameManager.h"
-#include "unsorted/tDynamicMemoryFreeList.h"
+#include "unsorted/tShipSpecManager.h"
 #include "unsorted/fn_00426e9b_Class.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tNetControl.h"
-
+#include "unsorted/fn_0090be9c_type.h"
 
 
 
@@ -77,9 +77,27 @@ void fn_0050c7c6();	// HYPOTHESIS: 0x004589a0 calls it with no arguments
 
 extern fn_0051d5d9_Holder g_0096e7c8;
 extern tEntityNameManager g_008f5118;
-extern tDynamicMemoryFreeList g_008949a0;
+extern tShipSpecManager g_008949a0;
 extern fn_00426e9b_Class *g_0090be60;
 extern tNetControl g_008f5b98;
+
+// Sets the game's objects up: the random numbers, the network, the ship list, the names, the
+// teams and the object at 0x0090bed4.
+// FUNCTION: STARFLEETOP 0x0045884c
+bool fn_004587a5_Object::fn_0045884c()
+{
+	static tObject_0040ce21 report("Starting a new day?");
+	g_0090be9c = (fn_0090be9c_type *)&g_0090bea0;
+	g_008f5b98.fn_004315ee();
+	g_008949a0.fn_00407a31("assets/specs", "shiplist.txt");
+	g_008f5118.fn_00424cfa();
+	g_0090be60 = new fn_00426e9b_Class;
+	g_p0090bed4 = new fn_0090bed4_Object;
+	g_0090be5c = 0;
+	m10[0] = 1;
+	m10[1] = 0;
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x00458928
 void fn_004587a5_Object::fn_00458928()

@@ -51,10 +51,12 @@ namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedu
 		tSmartPtr<tObject_005d3679> field_4c;
 		tPoliticalTensionMatrix field_50;
 		fn_005bbbcb_Object* field_b0;
-		// The storage of an nStoredProcedureArguments::tTurnAnnouncement: the constructor calls
-		// 0x0054f40b on it. Declared as bytes because 0x005b49ab casts the member itself to a
-		// pointer; as a tTurnAnnouncement that body has to take its address (&field_b4).
-		char field_b4[ sizeof( nStoredProcedureArguments::tTurnAnnouncement ) ];
+		// The announcement, which the constructor builds in place (0x0054f40b).
+		nStoredProcedureArguments::tTurnAnnouncement field_b4_object;
+		// MATCH-ONLY: the announcement's address under the name 0x005b49ab casts to a pointer;
+		// takes no space. With &field_b4 in that body the member can have the name itself.
+		char* field_b4_address() { return (char*)&field_b4_object; }
+		__declspec( property( get = field_b4_address ) ) char* field_b4;
 	};
 }
 

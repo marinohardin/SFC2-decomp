@@ -13,12 +13,13 @@
 #include "Switch/SwitchDirectory.h"
 #include "unsorted/fn_005d91cc_object.h"
 #include "unsorted/fn_006cf290_object.h"
+#include "unsorted/WONAPI__SocketOp.h"
 
 // HYPOTHESIS: the 0x14 bytes the constructor 0x005d7616 copies to +0xf4 in one block move; the
 // other constructor (0x005d77d2) builds the member with 0x006cf290, so it is that class.
 typedef fn_006cf290_object fn_005d7616_param;
 
-// HYPOTHESIS: what +0x12c, +0x21ec and +0x21f0 point at: the destructor 0x005d7d3e deletes each
+// HYPOTHESIS: what +0x21ec and +0x21f0 point at: the destructor 0x005d7d3e deletes each
 // through slot 0 and first calls slot 5 of the one at +0x21ec. The classes are not recovered, nor
 // whether they are one.
 class fn_005d7d3e_object
@@ -57,6 +58,13 @@ protected:
 
 	// HYPOTHESIS: returns nothing; the constructor ignores EAX.
 	void fn_005d7a18();
+	// HYPOTHESIS: the access of the members below, and that they return nothing. 0x005d8476 and
+	// 0x005d8afc are the completions of a receive and of a close that 0x005d7a18 makes, 0x005d8a2d
+	// its work item.
+	void fn_005d7b4e();
+	void fn_005d8476( WONAPI::SmartPtr< WONAPI::AsyncOp > op );
+	void fn_005d8a2d( int32 context );
+	void fn_005d8afc( WONAPI::SmartPtr< WONAPI::AsyncOp > op );
 	void fn_005d8940();	// HYPOTHESIS: returns nothing
 
 	bool						field_d0;	// HYPOTHESIS: the type
@@ -70,7 +78,7 @@ protected:
 	fn_005d91cc_object			field_120;
 	fn_005d91cc_object			field_124;
 	fn_005d91cc_object			field_128;
-	fn_005d7d3e_object*			field_12c;
+	tCallback< int32 >*			field_12c;	// 0x005d7a18 makes it, over 0x005d8a2d
 	tInterlockedScalar< bool >	field_130;
 	tInterlockedScalar< bool >	field_150;
 	tInterlockedScalar< bool >	field_170;

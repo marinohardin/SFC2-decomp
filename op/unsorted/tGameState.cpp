@@ -205,7 +205,7 @@ public:
 fn_0040c28c_object *fn_0040c28c();
 extern fn_0090db70_owner g_0090db70;
 int fn_00464be8();
-void fn_00469ab8(tString *a);
+bool fn_00469ab8(tString *a);
 extern tString g_0090db48;
 
 // FUNCTION: STARFLEETOP 0x00469e75

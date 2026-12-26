@@ -15,6 +15,7 @@ class fn_0052e3a5_owner;
 class fn_0052dadd_owner;
 struct tShipSystemsInfo;
 struct fn_0052c900_ship;
+struct fn_0052c48f_message;
 
 // HYPOTHESIS: a ship the mission asks for, 0x48 bytes; 0x0052ea12 copies one into the record below
 // and 0x0045c2be takes it. Only the members 0x0052ea12 reads are placed.
@@ -61,8 +62,9 @@ public:
 	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
 	// that this header does not need <string>.
 	char	m_1508[0x10];
-	// HYPOTHESIS: 0x0052c03b calls it on the object's own record with the record it fills.
-	void	fn_0052c08f(C_0052ccf9 *aRecord);
+	// HYPOTHESIS: 0x0052c03b calls it on the object's own record with the record it fills; it
+	// returns this, as an assignment does.
+	C_0052ccf9 &	fn_0052c08f(C_0052ccf9 *aRecord);
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
@@ -77,6 +79,13 @@ public:
 	int32 fn_0052ca48(char *aText);
 	// HYPOTHESIS: fills the caller's record from the mission; false when there is none.
 	bool fn_0052c03b(C_0052ccf9 *aRecord);
+	// HYPOTHESIS: puts a timer in the vector at +0x34: a key, the clock it runs on (0 or 1), a time.
+	void fn_0052c2d2(fn_0052dadd_owner aKey, int aClock, float aTime);
+	// HYPOTHESIS: reports event 0x20 for every timer that has run out, and frees its entry.
+	void fn_0052c3ae();
+	// HYPOTHESIS: hands a mission text to the communications officers of the player's ships. The
+	// code reads no object, so it could also be a __stdcall free function.
+	void fn_0052c48f(fn_0052c48f_message *aMessage);
 	// HYPOTHESIS: clears the flag of every entry of the vector at +0x34 that has this key.
 	void fn_0052c36b(fn_0052dadd_owner aKey);
 	// HYPOTHESIS: marks a player as ready and, when all are, sends message 0x44.
@@ -85,6 +94,12 @@ public:
 	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
 	void fn_0052c64e(int32 aTeam, int32 aRace);
+	// HYPOTHESIS: as 0x0052c64e, with the second flag set.
+	void fn_0052c670(int32 aTeam, int32 aRace);
+	// HYPOTHESIS: passes four values to the mission script; false when there is none.
+	bool fn_0052c6ac(int a1, int a2, int a3, int a4);
+	// HYPOTHESIS: hands a value to the mission script.
+	void fn_0052c8e4(int a1);
 	// HYPOTHESIS: builds a ship-system event and sends it; the symbol table calls 0x0052c6cf
 	// tNetMsg::~tNetMsg (from the message's vtable), but it takes 13 arguments.
 	void fn_0052c6cf(int32 aTeam, int32 aShipID, int32 aAction, int32 aInt0, int32 aInt1,
@@ -104,6 +119,8 @@ public:
 	void fn_0052c995();
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
+	// HYPOTHESIS: loads the script library of this name; false when that fails.
+	bool fn_0052bf92(const char *aName);
 	C_0052ccf9 *fn_0052ccf9();
 	// HYPOTHESIS: takes the first member of the object at 0x00c2f468 (0x005351c1).
 	void fn_0052c03b(fn_0052b2d1_Member *aMember);
@@ -136,7 +153,8 @@ public:
 	const tString &fn_0052da80(int a, int rank);
 	int fn_0052da93(int a, int rank);
 
-	// HYPOTHESIS: only the members 0x0052bf32 writes or reads are placed.
+	// HYPOTHESIS: only the members 0x0052be58, 0x0052bf32 and 0x0052bf92 use are placed; the
+	// arrays have an entry per team (0x0052c5e6, 0x0052c64e).
 	char	m_00[0x34];
 	fn_0052dbc7_owner	m_34;
 	char	m_40[0x44 - 0x40];
@@ -144,6 +162,13 @@ public:
 	fn_0052e3a5_owner *	m_48;
 	char	m_4c[0xa8 - 0x4c];
 	bool	m_a8;
+	bool	m_a9[20];
+	bool	m_bd[20];
+	bool	m_d1[20];
+	int		m_e8[20];
+	int		m_138[20];
+	char	m_188[0x32c - 0x188];
+	bool	m_32c;
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

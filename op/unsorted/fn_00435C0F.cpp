@@ -7,6 +7,10 @@
 #include "Tiger/twCoopThreadPart.h"
 #include "unsorted/tChannelGroupManagerPart.h"
 #include "unsorted/fn_00435af6_Object.h"
+#include "unsorted/tList_00436293.h"
+#include "unsorted/tQueue_twQueueName.h"
+
+class twQueueName;
 
 extern fn_00435af6_Object g_008ff168;
 extern tChannelGroupManagerPart g_00903b40;
@@ -33,12 +37,34 @@ int fn_00435c0f()
 		+ (int)&g_00903b70 + (int)&g_00903b40 + (int)&g_008ff178 + (int)&g_008ff168;
 }
 
+// MATCH-ONLY: never called; makes VC6 emit tQueue<twQueueName>'s destructor (0x00435c4c), which is
+// in unsorted/tQueue_twQueueName.h, out of line.
+#pragma inline_depth( 0 )
+void fn_00435c4c_use( tQueue<twQueueName> *queue )
+{
+	queue->tQueue<twQueueName>::~tQueue();
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x00435c66
 template <>
 tFileSystemCookieManager<twVolume,twDir,twPath>::tFileSystemCookieManager()
 {
 	f_04 = 0;
 }
+
+// The manager throws when cookies are still counted; its maps' destructors are the compiler's.
+// FUNCTION: STARFLEETOP 0x00435dcb
+// FUNCTION: STARFLEETOP 0x00435cf2
+template <>
+tFileSystemCookieManager<twVolume,twDir,twPath>::~tFileSystemCookieManager()
+{
+	if (f_04 != 0)
+		throw "Hey! you're leaking!\n";
+}
+
+// The deleting destructor of tQueue<twQueueName>, with its destructor expanded in it.
+// FUNCTION: STARFLEETOP 0x00435d9f ??_G?$tQueue@VtwQueueName@@@@UAEPAXI@Z
 
 // The cookie managers' destructors are the compiler's own, with the count maps' expanded in them.
 // FUNCTION: STARFLEETOP 0x00435de7 ??1?$tCookieManager@VtVolume@@VtwVolume@@@@QAE@XZ

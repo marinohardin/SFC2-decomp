@@ -6,6 +6,8 @@
 
 #include <memory>
 
+namespace nStoredProcedureArguments { class tRequestPostMissionTeamUpdate; }
+
 // HYPOTHESIS: container clear of 0x54-byte elements with a virtual destructor; names are placeholders.
 class fn_00565382_Elem
 {
@@ -24,6 +26,9 @@ public:
 	// nAsyncScoreProcedures::tMissionComplete's destructor calls it for its member at +0xbc.
 	~fn_00565382_Vec() { fn_00565382(); }
 	void fn_00565382();
+	// HYPOTHESIS: the vector's push_back; 0x0059e8bf gives it such a request, which has the
+	// element's size.
+	void fn_0059f06b( const nStoredProcedureArguments::tRequestPostMissionTeamUpdate& value );
 	std::allocator< int > m0;
 	fn_00565382_Elem* m4;
 	fn_00565382_Elem* m8;

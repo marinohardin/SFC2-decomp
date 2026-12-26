@@ -52,6 +52,9 @@ protected:
 	tType fValue;
 };
 
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR is defined, for the units that call
+// the game's copy of the <bool> instance (0x005d8ef2) and must emit none of their own.
+#ifndef INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8ef2
 template< typename tType >
@@ -59,6 +62,7 @@ inline tInterlockedType<tType>::tInterlockedType( const tType& value )
 {
 	fValue = value;
 }
+#endif
 
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8f12
@@ -120,8 +124,11 @@ public:
 	tType operator--( int );
 };
 
-// The <bool> instance is 0x005d8e25, left unclaimed: a speed-built unit compiles its own copy,
-// and no SDK library holds one to compare it with.
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_ASSIGN is defined, for the units that call
+// the game's copy of the <bool> instance (0x005d8e25) and must emit none of their own.
+#ifndef INTERLOCKED_OUT_OF_LINE_ASSIGN
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8e25
 template< typename tType >
 inline tType tInterlockedScalar<tType>::operator=( tType value )
 {
@@ -129,6 +136,7 @@ inline tType tInterlockedScalar<tType>::operator=( tType value )
 
 	return( SetVal( value ) );
 }
+#endif
 
 // HYPOTHESIS: the prefix form; the one use recovered (0x0071cc20) drops the result. The cast is
 // for the explicit instances on an enum.

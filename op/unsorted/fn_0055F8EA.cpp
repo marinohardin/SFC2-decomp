@@ -1,5 +1,8 @@
 #define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the string write is the out-of-line copy in tClientCharacter.cpp (0x0042a116)
+#define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: the original calls 0x00535998
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls 0x0042a397
 #include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
 // The class is in unsorted/nStoredProcedureArguments__tVerifyClientRequest.h; empty lines keep the line numbers.
 
 
@@ -28,6 +31,16 @@ void tVerifyClientRequest::tVerifyClientRequestResponse::vfunction2( nDataStore:
 {
 	tDateAndTime::StreamOut( output );
 	output << m10 << m14;
+}
+
+// The read of the time is the body nSwitch::tResponse shares (0x00716280).
+// MATCH-ONLY: the typedef names that class where the request's nested tResponse hides it.
+typedef nSwitch::tResponse fn_00716280_reader;
+// FUNCTION: STARFLEETOP 0x0055f911
+void tVerifyClientRequest::tVerifyClientRequestResponse::vfunction3( nDataStore::tInput& input )
+{
+	((fn_00716280_reader*)this)->fn_00716280_reader::StreamIn( input );
+	input >> m10 >> m14;
 }
 
 // FUNCTION: STARFLEETOP 0x0055f939

@@ -9,13 +9,18 @@
 #if !defined( tMapRelayS_h )
 #define tMapRelayS_h
 
+#include <string>
+
 #include "Common/Object.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tRelay.h"
 #include "unsorted/fn_005cf073_owner.h"
 
 namespace nAsyncMapProcedures { class tCreateBaseAIs; }
+class tIdiom;
+namespace nAsyncMapProcedures { class tMoveRequest; }
 class tMapCtlrS;
+class tMetaMapHex;
 
 // The objects the factories build; the classes are declared in unsorted/fn_005C1000.cpp.
 class tMemberCallback_tInitialize;
@@ -55,6 +60,12 @@ class fn_005c19a3_Object : public fn_005cf073_owner {
 public:
 	fn_005c19a3_Object() { fn_005cf073(); }
 	~fn_005c19a3_Object();
+	// HYPOTHESIS: the battle procedure (0x005b1c10) calls it on the object 0x005c19a3 returns, with
+	// the result of 0x005bac96 and the hex, and passes its result on as a tIdiom.
+	tIdiom fn_005bdc65( std::string param_1, tMetaMapHex hex );
+	// HYPOTHESIS: the battle procedure (0x005b1ce0) calls it on the same object, with the results of
+	// two calls of 0x005bac96 around the hex, and passes its result on as a tIdiom.
+	tIdiom fn_005bde4e( std::string param_1, tMetaMapHex hex, std::string param_3 );
 
 	int32u	field_00;
 };
@@ -98,6 +109,7 @@ public:
 	void fn_005c191b( tMemberCallback_fn_005c191b** out );
 	void fn_005c195f( tMemberCallback_fn_005c195f** out );
 	void* fn_005c19a3();
+	void fn_005c1361( nAsyncMapProcedures::tMoveRequest** out );
 
 	// +0xd0: not recovered.
 	int32u	field_d0;

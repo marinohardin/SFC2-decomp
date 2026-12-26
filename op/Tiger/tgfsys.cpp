@@ -342,7 +342,7 @@
 
 // MATCH-ONLY: declared with its reason in Tiger/tCountMap.h.
 template <class tCookieType, class tObjectType>
-inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolve( tCookieType &cookie )
+inline tCountMap<tCookieType,tObjectType,std::less<tCookieType> >::iterator tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mFind( tCookieType &cookie )
 {
 	int32u	index = cookie.fCookie & 0xff;
 	tMap::iterator it( fValues.fMaps[index].fHead );
@@ -350,20 +350,17 @@ inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mResolv
 	for ( ; it.fNode != 0; it++ )
 		if ( !( (*it).fKey != cookie ) )
 			break;
+	return it;
+}
+
+template <class tCookieType, class tObjectType>
+inline tObjectType &tCookieManager<tCookieType,tObjectType>::fn_0061d8b0_mCheckedIndex( tMap::iterator it, tCookieType &cookie )
+{
 	if ( it.fNode == 0 || it.fNode->fCount == 0 )
 		throw "Use of invalid cookie to resolve an item";
 	return fValues.fn_0061d8b0_index( cookie );
 }
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -936,13 +933,13 @@ tString &tVolume::mGetName( void )
 	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061ed50_mResolve( *this ).mGetName();
 }
 
-// The original frame is 4 bytes larger than this build's, as in tVolume::mGetName: the thrown
-// string and operator++'s result have separate slots there. The slot is not recovered; the
-// instructions otherwise agree.
+// MATCH-ONLY: the resolve in its two halves; Tiger/tCountMap.h has the reason.
+//
 // FUNCTION: STARFLEETOP 0x0061d8b0
 tString tVolume::mGetSortName( void )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies.fn_0061d8b0_mResolve( *this ).mGetSortName();
+	tCookieManager<tVolume,twVolume>	&cookies = BindPart( tFSCookiePart )->fFSCookies.fVolumeCookies;
+	return cookies.fn_0061d8b0_mCheckedIndex( cookies.fn_0061d8b0_mFind( *this ), *this ).mGetSortName();
 }
 
 // The original holds this in ebx and the part search's index in ebp, where this build swaps the
@@ -1010,13 +1007,13 @@ tDir tDir::mGetNamedDir( tString &name )
 	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061e160_mResolve( *this ).mGetNamedDir( name );
 }
 
-// As tVolume::mGetSortName (STARFLEETOP 0x0061d8b0). The original frame is 4 bytes larger (operator++'s
-// result has its own slot). Tried: search in a helper, by value or reference, or its result named (no change);
-// test in one, alone or with operator[] (4 too many); it declared, then assigned (4 fewer); a count helper.
+// MATCH-ONLY: the resolve in its two halves, as in tVolume::mGetSortName (STARFLEETOP 0x0061d8b0);
+// Tiger/tCountMap.h has the reason.
 // FUNCTION: STARFLEETOP 0x0061e3a0
 tPath tDir::mGetNamedFile( tString &name )
 {
-	return BindPart( tFSCookiePart )->fFSCookies.fDirCookies.fn_0061d8b0_mResolve( *this ).mGetNamedFile( name );
+	tCookieManager<tDir,twDir>	&cookies = BindPart( tFSCookiePart )->fFSCookies.fDirCookies;
+	return cookies.fn_0061d8b0_mCheckedIndex( cookies.fn_0061d8b0_mFind( *this ), *this ).mGetNamedFile( name );
 }
 
 // MATCH-ONLY: the form of the resolve; Tiger/tCountMap.h has the reason.
@@ -2160,7 +2157,7 @@ void *OpenForWriteChar( tString &path )
 }
 
 // FUNCTION: STARFLEETOP 0x00633ec0
-int32u twPath::mFree( void )
+inline int32u twPath::mFree( void )
 {
 	if ( f_a4 != INVALID_HANDLE_VALUE )
 	{
@@ -2202,71 +2199,6 @@ unsigned long AsynchIOMain( void *data )
 	return 0;
 }
 
-// Named by the exe's symbols; defined after mProcessRequest.
-void *OpenForWrite( tString &path );
-void *OpenForRead( tString &path );
-
-template <>
-twPath &tCookieManager<tPath,twPath>::fn_00636ad0_mResolve( tPath &cookie );
-
-// FUNCTION: STARFLEETOP 0x006340b0
-void twIORequest::mProcessRequest( void )
-{
-	BOOL	done;
-	DWORD	transferred;
-	try
-	{
-		switch ( f_00 )
-		{
-			case fn_twIORequestType_0:
-			{
-				twPath	&path = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_006340b0_mResolve( f_04 );
-				if ( path.f_a8 < 2 )
-				{
-					path.mEnsureFileClosed();
-					path.f_a4 = OpenForRead( path.f_7c );
-					path.f_a8 = 2;
-					if ( path.f_a4 == INVALID_HANDLE_VALUE )
-						path.f_a8 = 0;
-				}
-				HANDLE	file = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_006340b0_mResolve( f_04 ).f_a4;
-				SetFilePointer( file, f_18, NULL, FILE_BEGIN );
-				done = ReadFile( file, f_14, f_1c, &transferred, NULL );
-				break;
-			}
-			case fn_twIORequestType_1:
-			{
-				// MATCH-ONLY: the original calls mResolve out of line here (STARFLEETOP 0x00636ad0).
-				twPath	&path = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_00636ad0_mResolve( f_04 );
-
-				if ( path.f_a8 < 3 )
-				{
-					path.mEnsureFileClosed();
-					path.f_a4 = OpenForWrite( path.f_7c );
-					path.f_a8 = 3;
-					if ( path.f_a4 == INVALID_HANDLE_VALUE )
-						path.f_a8 = 0;
-				}
-				HANDLE	file = BindPart( tFSCookiePart )->fFSCookies.fPathCookies.fn_00636ad0_mResolve( f_04 ).f_a4;
-				SetFilePointer( file, f_18, NULL, FILE_BEGIN );
-				done = WriteFile( file, f_14, f_1c, &transferred, NULL );
-				break;
-			}
-		}
-		if ( !done )
-			throw "Error in asynchronous I/O.";
-		if ( transferred != f_1c )
-			throw "Incorrect number of bytes transferred.";
-		if ( f_20 )
-			f_20->fn_006340b0_vfunction0( f_04, 0, transferred );
-	}
-	catch ( ... )
-	{
-		if ( f_20 )
-			f_20->fn_006340b0_vfunction0( f_04, 1, 0 );
-	}
-}
-
 // FUNCTION: STARFLEETOP 0x006344a0
 void *OpenForWrite( tString &path )
 {
@@ -2298,12 +2230,4 @@ void *OpenForRead( tString &path )
 		file = CreateFileA( g_00c3caec, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL );
 	}
 	return file;
-}
-
-template <>
-twPath &tCookieManager<tPath,twPath>::fn_00636ad0_mResolve( tPath &cookie )
-{
-	if ( fValues.count( cookie ) == 0 )
-		throw "Use of invalid cookie to resolve an item";
-	return fValues[cookie];
 }

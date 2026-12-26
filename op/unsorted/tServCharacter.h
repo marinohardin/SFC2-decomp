@@ -40,10 +40,7 @@ public:
 		tShipCache();
 		tShipCache( const fn_0054185f_ship& ship );
 		tShipCache( const tShipCache& other );
-		// HYPOTHESIS: the original declared no destructor; its implicit one (no vtable store)
-		// builds byte for byte, but the harness cannot claim a function with no source line, so
-		// this declared one (which stores the vtable) stands in for it.
-		virtual ~tShipCache();
+		// No destructor is declared: the original's (0x0042a863) is the implicit one.
 
 		tShipCache& operator=( const tShipCache& other );
 
@@ -62,8 +59,8 @@ public:
 		float field_48;
 	};
 
-	// body at 0x00541a72. HYPOTHESIS: the argument's type; 0x0055508c passes 0.
-	tServCharacter( int param_1 = 0 );
+	// body at 0x00541a72; it hands the argument to 0x00543671, which sets bit 2 of the flags.
+	tServCharacter( bool param_1 = false );
 	tServCharacter( const tServCharacter& other );	// body at 0x00541e73
 	// HYPOTHESIS: the exe holds the destructor out of line (0x00541d4f); 0x0056e006 calls it.
 	virtual ~tServCharacter();

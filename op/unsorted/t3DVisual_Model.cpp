@@ -684,7 +684,7 @@ int t3DVisual_Model::vfunction29(int param_1)
 }
 
 // HYPOTHESIS: 0x0042f51a takes the one value 0x004304e4 passes on.
-void fn_0042f51a(int param_1);
+t3DVisual_Model *fn_0042f51a(int param_1);
 
 // FUNCTION: STARFLEETOP 0x004304e4
 void fn_004304e4(int param_1)

@@ -3,8 +3,8 @@
 
 // The class is in unsorted/tFillObj.h; empty lines keep the line numbers.
 #include "unsorted/tFillObj.h"
-
-
+#include <string.h>
+#include "unsorted/tEvtMgr.h"
 
 
 
@@ -22,6 +22,18 @@ public:
 	void fn_00693e90( tObjBase *obj );
 };
 
+// FUNCTION: STARFLEETOP 0x006934f0
+tStageBase::tStageBase()
+{
+	field_474 = 0;
+	field_478 = 0;
+	field_47c = false;
+	field_480 = 0;
+	field_484 = 0;
+	*(tObjBase **)field_60 = 0;
+	memset( field_64, 0, sizeof( field_64 ) );
+}
+
 // FUNCTION: STARFLEETOP 0x00693590
 // FUNCTION: STARFLEETOP 0x006935b0
 tStageBase::~tStageBase()
@@ -34,6 +46,25 @@ tStageBase::~tStageBase()
 	{
 		delete object;
 		object = 0;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00693950
+void tStageBase::fn_00693950()
+{
+	c_tListBox_Base_Event event;
+	while ( g_00c69828.fn_00693350( (fn_006932f0_Event *)&event ) )
+		g_00c69828.vfunction4( (fn_006932f0_Event *)&event );
+}
+
+// FUNCTION: STARFLEETOP 0x006939b0
+void tStageBase::fn_006939b0()
+{
+	c_tListBox_Base_Event event;
+	while ( g_00c69828.fn_00693350( (fn_006932f0_Event *)&event ) )
+	{
+		vfunction31( &event );
+		g_00c69828.vfunction4( (fn_006932f0_Event *)&event );
 	}
 }
 
@@ -67,4 +98,22 @@ void fn_00693ef0_Owner::fn_00693fc0( int a, int b, int c, int d, short *r, int m
 			fn_006969c0( a, b, c, d, r[0], r[1], r[2], r[3], *(int *)( p + 0x60 ), *(int *)( p + 0x70 ), w < 0 ? 0 : w, *(char *)( p + 0x74 ), m );
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00694030
+bool tStageBase::vfunction2( tObjBase *a )
+{
+	if ( field_30 )
+	{
+		if ( vfunction3() )
+		{
+			if ( a != this )
+				field_30 = a;
+			return true;
+		}
+		return false;
+	}
+	if ( a != this )
+		field_30 = a;
+	return true;
 }

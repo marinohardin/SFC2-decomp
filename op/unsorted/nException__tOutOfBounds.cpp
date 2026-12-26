@@ -9,4 +9,10 @@ tOutOfBounds::tOutOfBounds( const tOutOfBounds& other )
 {
 }
 
+// The destructor the compiler writes (a jump to ~tBaseException) and its deleting destructor.
+// FUNCTION: STARFLEETOP 0x005b3315 ??1tOutOfBounds@nException@@UAE@XZ
+
+// The deleting destructor, in the same vftable.
+// FUNCTION: STARFLEETOP 0x005b334d ??_GtOutOfBounds@nException@@UAEPAXI@Z
+
 }

@@ -93,7 +93,7 @@ public:
 	tHexPoint m_70;
 	tHexPoint m_84;
 	int m_98;
-	int m_9c;
+	bool m_9c;
 	tObject_0042ade3 m_a0;
 	tSingleAccessWrapper<std::vector<int> > m_b4; // HYPOTHESIS: element type not recovered
 	tSingleAccessWrapper<tObject_005391b0> m_cc;

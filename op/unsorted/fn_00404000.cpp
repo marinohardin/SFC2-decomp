@@ -38,14 +38,14 @@ int fn_00404034_Counters::fn_00404034()
 #include <string>
 #include <iostream>
 
-// HYPOTHESIS: std::vector<std::string>::erase(first, last); the vector's end pointer sits at +8.
-class fn_00404044_Vector
-{
-public:
-    char pad_00[0x08];
-    std::string* _Last;
-    std::string* fn_00404044(std::string* _F, std::string* _L);
-};
+#include "unsorted/fn_00404044_Vector.h"
+// The class is in the header; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's copy and _Destroy, inlined by the original.
 inline std::string* fn_00404044_Copy(std::string* _F, std::string* _L, std::string* _X)
@@ -734,8 +734,10 @@ int fn_00404ece_Streambuf::fn_00404ece(unsigned char c)
     return c;
 }
 
+// HYPOTHESIS: the library's operator>>(istream&, string&), written as a plain function. Every byte
+// the analysis gives it matches; its tail after the catch funclet is listed as 0x00404fee, so the
+// rebuilt tail scores as extra.
 // FUNCTION: STARFLEETOP 0x00404f00
-// HYPOTHESIS: the library's operator>>(istream&, string&), written as a plain function.
 std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
 {
     using namespace std;
@@ -746,7 +748,7 @@ std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X)
     const std::istream::sentry _Ok(_I);
     if (_Ok)
     {
-        const _Ctype& _Fac = std::use_facet(_I.getloc(), (_Ctype *)0, true);
+        const _Ctype& _Fac = fn_00404b5e(_I.getloc(), 0, true);
         _TRY_IO_BEGIN
         std::string::size_type _N = 0 < _I.width() && _I.width() < _X.max_size()
             ? _I.width() : _X.max_size();

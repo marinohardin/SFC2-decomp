@@ -1,3 +1,4 @@
+#define TCAMPAIGNINFO_NO_VECTOR_HELPERS	// MATCH-ONLY: see tCampaignInfo.h; this file copies no campaign info
 #include "unsorted/tEntity.h"
 
 // The tree of unsorted/fn_005EA000.cpp, whose iterator this tree shares, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
@@ -20,8 +21,7 @@
 
 
 
-
-
+#define DATASTORE_NO_VECTOR_COPY	// MATCH-ONLY: see DataStoreBuffer.h; the declaration swaps two register loads in 0x005d6617
 #define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ
@@ -94,11 +94,11 @@ public:
 };
 
 #include "unsorted/fn_005d6617_owner.h"
-
-
-
-
-
+#include "Common/Log/LogStream.h"
+#include "Common/MemberCallback.h"
+#include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/fn_005da4a8_Object.h"
+#include "unsorted/tPatch.h"
 
 
 
@@ -127,14 +127,43 @@ bool fn_005d6852( const fn_005d70c1_element& a, const fn_005d70c1_element& b );
 
 
 
+// FUNCTION: STARFLEETOP 0x005d6353
+void fn_005d6617_owner::fn_005d6353( const std::string& param_1 )
+{
+	tGuard guard( this );
+	if( m_5c )
+		m_5c->vfunction0( param_1.c_str() );
+	guard.Leave();
+}
 
+// The callback constructor is inlined in the function below.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>(
+	tnMemberClass* pMemberClass, iMemberFunction pMemberFunction )
+	: fpMemberClass( pMemberClass ), fpMemberFunction( pMemberFunction )
+{
+}
 
+// HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
+class tWonLogon {};
 
+// HYPOTHESIS: the text the patch object is made with, through the pointer at 0x00874000.
+extern const char* g_00874000;
 
-
-
-
-
+// HYPOTHESIS: starts the patch object and the timer that polls it through 0x005d6999.
+// MATCH-ONLY: the casts: the members of both objects are claimed on placeholder classes.
+// FUNCTION: STARFLEETOP 0x005d63de
+void fn_005d6617_owner::fn_005d63de()
+{
+	m_180 = (tObject_005da4a0*)new tPatch( g_00874000 );
+	( (fn_005da4a8_Object*)m_180 )->fn_005da44a();
+	if( !m_1ac )
+		m_1ac = new tHeartbeatTimer;
+	if( !m_1b0 )
+		m_1b0 = new tMemberCallback<tWonLogon,unsigned long>( (tWonLogon*)this,
+			reinterpret_cast<void (tWonLogon::*)( unsigned long )>( &fn_005d6617_owner::fn_005d6999 ) );
+	m_1ac->StartTimer( 500, 500, m_1b0, 0 );
+}
 
 // HYPOTHESIS: ends and frees the object at +0x180, after 0x005d5870; the name is not known.
 // FUNCTION: STARFLEETOP 0x005d64f4
@@ -153,6 +182,39 @@ void fn_005d6617_owner::fn_005d64f4()
 	guard.Leave();
 }
 
+// HYPOTHESIS: the text at 0x00874380, logged when the operation failed.
+extern const char g_00874380[];
+
+// HYPOTHESIS: an operation's answer: on success, or status 0x2740, goes on with the next entry of
+// m_28, and after the last one sets the status at +0x124.
+// MATCH-ONLY: the argument is 0x005d6617's pointer class; only the count and the status at +0x30
+// are used. With WONAPI::SmartPtr here VC6 swaps two reloads in 0x005d6617.
+// FUNCTION: STARFLEETOP 0x005d6553
+void fn_005d6617_owner::fn_005d6553( fn_005d6617_pointer operation )
+{
+	tGuard guard( this );
+	if( operation->m_30 != 0 && operation->m_30 != 0x2740 )
+	{
+		nLog::error << g_00874380 << nLog::report;
+		m_124.fn_005d6ef7( operation->m_30 );
+		m_64.fn_005d6ef7( operation->m_30 );
+	}
+	else
+	{
+		m_24++;
+		if( m_24 >= m_28.size() )
+		{
+			m_124.fn_005d6ef7( 0 );
+			fn_005d60f0();
+		}
+		else
+		{
+			fn_005d6258();
+		}
+	}
+	guard.Leave();
+}
+
 // HYPOTHESIS: the directory's answer: reads the campaign each listed server published, keeps it with
 // the server's address and time, and sorts the list. The symbol table's name for it, tBuffer's
 // destructor, is wrong: it takes an argument and locks its object as a tOptex.
@@ -163,7 +225,7 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	m_e4.fn_005d6ef7( request->m_30 );
 	if( request->m_30 == 0 )
 	{
-		std::string name( typeid( tCampaignInfo ).name() );
+		std::string name = typeid( tCampaignInfo ).name();
 		for( std::list<fn_006e87b0_object*>::iterator it = request->m_104.begin(); it != request->m_104.end(); ++it )
 		{
 			fn_006e87b0_object* entry = *it;
@@ -200,22 +262,48 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	guard.Leave();
 }
 
-// HYPOTHESIS: two calls of 0x006e5790 that differ in its flag; neither class nor result is known.
+// HYPOTHESIS: the counted pointer to a data block that 0x006e5790 returns; 0x005d6872 reads the
+// block's text and releases it. The class's name is not known.
 class fn_006e5790_result
 {
 public:
-	~fn_006e5790_result();
+	~fn_006e5790_result() { if( m_00 ) ( (fn_0046de63_Object*)m_00 )->fn_0046de63(); }
+	const char* data() const { return m_00 ? (const char*)m_00->m08 : 0; }
 
-	char m_00[4];
+	fn_0046de63_object* m_00;
 };
 
+// HYPOTHESIS: a finished operation: its status, and whether it carries each of the two texts its
+// two calls of 0x006e5790 return.
 class fn_005d6967_object
 {
 public:
 	fn_006e5790_result fn_006e5790( int flag );
 	fn_006e5790_result fn_005d6967();
 	fn_006e5790_result fn_005d6980();
+
+	char m_00[0x30];
+	long m_30;
+	char m_34[0x5c];
+	bool m_90;
+	bool m_91;
 };
+
+// HYPOTHESIS: an operation's answer: keeps its two texts and its status.
+// FUNCTION: STARFLEETOP 0x005d6872
+void fn_005d6617_owner::fn_005d6872( WONAPI::SmartPtr< fn_005d6967_object > operation )
+{
+	tGuard guard( this );
+	if( operation.get()->m_30 == 0 )
+	{
+		if( operation.get()->m_90 )
+			m_184 = operation.get()->fn_005d6967().data();
+		if( operation.get()->m_91 )
+			m_194 = operation.get()->fn_005d6980().data();
+	}
+	m_a4.fn_005d6ef7( operation.get()->m_30 );
+	guard.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x005d6967
 fn_006e5790_result fn_005d6967_object::fn_005d6967()
@@ -515,8 +603,6 @@ template class tInterlockedScalar< WONAPI::WONStatus >;
 
 // Names from the exe's RTTI; the members are not recovered.
 class tWONInterSwitchConnection;
-// HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
-class tWonLogon {};
 
 #include "unsorted/tWONMemberCallback.h"
 // The classes are in unsorted/tWONMemberCallback.h; empty lines keep the line numbers.
@@ -591,4 +677,11 @@ public:
 int fn_005d6fea_String::fn_005d6fea(const fn_005d6fea_String& other) const
 {
 	return fn_005d700c(0, m_len, other.c_str(), other.size());
+}
+
+// MATCH-ONLY: tCampaignInfo.h's destructor helper, here after its last use: before 0x005d6617 the
+// declaration swaps two register loads in it.
+template<> inline std::vector<long>::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
 }

@@ -9,6 +9,8 @@
 #include "unsorted/tSensorGroupSystem.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tScrollText_Base.h"
+#include "unsorted/fn_00454fc9_Object.h"
+#include "unsorted/fn_00450af3_tree.h"	// MATCH-ONLY: the claimed assignment of the notifiees' set
 
 // The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
 extern double g_00799728;
@@ -147,9 +149,7 @@ void tTractorSystem::vfunction63()
         field_128 = 0;
         if (field_13c)
         {
-            // HYPOTHESIS: the original calls vftable slot 36 virtually here; the header's
-            // four-argument signature for that slot does not allow the call.
-            g_0084b47c->vfunction14(field_13c, fn_0045371c());
+            g_0084b47c->vfunction14(field_13c, vfunction37());
             field_13c = 0;
         }
     }
@@ -181,6 +181,21 @@ extern tEntityMgr g_008e1060;
 extern tScrollText_Base* g_0096908c;
 extern const char g_0079e298[];
 extern float g_00795bf0;
+
+// FUNCTION: STARFLEETOP 0x00454864
+float tTractorSystem::vfunction72()
+{
+    int working = vfunction10();
+    float result;
+    if (field_45 && working > 0) {
+        ((fn_00454fc9_Object*)this)->fn_00454fe1();
+        result = g_008428f4[field_c4.m18] + field_108;
+    } else {
+        ((fn_00454fc9_Object*)this)->fn_00454fe1();
+        result = field_108.m18;
+    }
+    return field_40 = result;
+}
 
 // FUNCTION: STARFLEETOP 0x004548b1
 bool tTractorSystem::fn_004548b1()

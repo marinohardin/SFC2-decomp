@@ -8,6 +8,12 @@
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tDroneRack.h"
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
+#include "unsorted/fn_004572d6_Object.h"
+#include "unsorted/fn_00442325_Object.h"
+#include "unsorted/fn_00457d02_Object.h"
+
+void fn_005d80e0( void * );
+typedef void (__fastcall *fn_005d80e0_Call)( void * );
 
 // FUNCTION: STARFLEETOP 0x00448bfe
 float tShipSystemsFighter::vfunction121()
@@ -144,6 +150,34 @@ void tShipSystemsExt::vfunction150( float param_1 )
 int tShipSystemsExt::vfunction151()
 {
     return m04.fn_00453cb7();
+}
+
+// FUNCTION: STARFLEETOP 0x00448efd
+void tShipSystemsExt::vfunction52()
+{
+    m968.fn_00442c87();
+    ((fn_00442325_Object*)&m984)->fn_00442325();
+    if( m964 != 0 && ((fn_00457d02_Object*)m964)->fn_00457d02() )
+    {
+        switch( vfunction4() )
+        {
+        case 2:
+            if( !m964->field_4 && m964->field_5 )
+            {
+                m964->fn_00457fb4( 2 );
+                fn_004572d6_Object* object = m964;
+                if( object != 0 )
+                {
+                    // MATCH-ONLY: the empty body at 0x005d80e0, called with the object in ecx, as a
+                    // destructor is.
+                    ((fn_005d80e0_Call)fn_005d80e0)( object );
+                    operator delete( object );
+                }
+                m964 = 0;
+            }
+            break;
+        }
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00448f70

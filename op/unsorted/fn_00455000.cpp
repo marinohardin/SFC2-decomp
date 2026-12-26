@@ -6,6 +6,7 @@
 #include "Source/shipsys/tractor.h"
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
 #include "unsorted/tMemoryPart.h"
 
 extern tEntityMgr g_008e1060;
@@ -58,5 +59,41 @@ void tObject_0045565f::fn_0045565f()
 		field_0x0 = 0;
 		field_0x4 = 0;
 		field_0x8 = 0;
+	}
+}
+
+// The clump's movement: the average of its ships' movements, weighted by slot 54's value.
+// HYPOTHESIS: a clump that holds a ship of kind 7 or 8 (field_a40) does not move.
+// FUNCTION: STARFLEETOP 0x004556aa
+void tObject_0045565f::fn_004556aa(float aElapsed)
+{
+	bool fixed = false;
+	int i = field_0x4;
+	field_0x10.mSet(0.0f, 0.0f, 0.0f);
+	float total = 0.0f;
+	if (i > 0)
+	{
+		for (; i > 0; i--)
+		{
+			tPoint3 point(0.0f, 0.0f, 0.0f);
+			tID id = field_0x0[i - 1];
+			tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_004249d3(id);
+			tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+			if (ship)
+			{
+				if (ship->field_a40 == 7 || ship->field_a40 == 8)
+					fixed = true;
+				ship->vfunction73(&point, aElapsed);
+				float weight = ship->vfunction55();
+				field_0x10 = field_0x10 + point * weight;
+				total += weight;
+			}
+			else if (entity)
+				total += entity->vfunction55();
+		}
+		if (total != 0.0 && !fixed)
+			field_0x10 = field_0x10 * (1.0f / total);
+		else
+			field_0x10.mSet(0.0f, 0.0f, 0.0f);
 	}
 }

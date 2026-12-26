@@ -10,6 +10,11 @@
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tMissionCompleteResults.h"
+
+// The assignment of the ships is claimed on its specialization in fn_0045D000.cpp.
+template<>
+std::vector< tShip >& std::vector< tShip >::operator=( const std::vector< tShip >& _X );
 
 // MATCH-ONLY: the vector's copy constructor is the library's, written out in the unit that holds
 // its copy (0x00427bb2); declared here so that it is called, not inlined.
@@ -38,6 +43,28 @@ std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
 
 
+
+// HYPOTHESIS: tObject_0053d20b is tTeamMissionCompleteResults; this is its compiler-made
+// memberwise assignment, written out.
+// FUNCTION: STARFLEETOP 0x0053d20b
+tObject_0053d20b& tObject_0053d20b::operator=( const tObject_0053d20b& other )
+{
+	tTeamMissionCompleteResults* to = reinterpret_cast<tTeamMissionCompleteResults*>( this );
+	const tTeamMissionCompleteResults& from = reinterpret_cast<const tTeamMissionCompleteResults&>( other );
+	static_cast<nDataStore::tStreamable&>( *to ) = from;
+	to->field_0xc = from.field_0xc;
+	to->field_0x10 = from.field_0x10;
+	to->field_0x20 = from.field_0x20;
+	to->field_0x30 = from.field_0x30;
+	to->field_0x34 = from.field_0x34;
+	to->field_0x38 = from.field_0x38;
+	// MATCH-ONLY: operator= would push npos from memory; the original pushes the constant.
+	to->field_0x3c.assign( from.field_0x3c, 0, -1 );
+	to->field_0x4c = from.field_0x4c;
+	to->field_0x50 = from.field_0x50;
+	to->field_0x54 = from.field_0x54;
+	return *this;
+}
 
 // HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x0053d27e

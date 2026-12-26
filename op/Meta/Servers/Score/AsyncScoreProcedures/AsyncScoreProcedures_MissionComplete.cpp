@@ -1,19 +1,39 @@
+#include <sstream>
 #include <string>
+#include <time.h>
+#include <vector>
 
 #include "Common/Settings.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/nAsyncScoreProcedures__tMissionComplete.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
+#include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 #include "unsorted/nStoredProcedureArguments__tProcessBattleRequest.h"
+#include "unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h"
 #include "unsorted/nStoredProcedureArguments__tStoreBattleResultRequest.h"
+#include "unsorted/nStoredProcedureArguments__tToggleTimeRequest.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/tObject_005d27f1.h"
+#include "unsorted/fn_005a2b4a_owner.h"
+#include "unsorted/fn_005A4173_Owner.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/tSpecEntry.h"
 
 namespace std {
 // MATCH-ONLY: the definition is the one in unsorted/fn_0057A000.cpp (0x0057aa2e); declared here so
 // this unit does not instantiate a second, different copy from the library header's template.
 string operator+( const char* _L, const string& _R );
 }
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0053d691).
+template<> std::vector< nDatabase::tID >::~vector();
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
@@ -32,6 +52,145 @@ inline int32 nSwitch::tResponse::GetResult() const
 	return (int32)( (nException::tBaseException*)this )->tBaseException::GetFile();
 }
 
+// The callback for the mission's results: keeps them, sends the clock its request and asks for the
+// characters of the teams that took part.
+// MATCH-ONLY: the check is validate() written out, because its text names the response's members
+// (fWasHost, fMissionCompleteResults, fTeamMissionCompleteResults), which the shared headers
+// still call m_2c, m_30 and m_20.
+// MATCH-ONLY: tAsyncProcedure::fn_00719490 is folded with tThreadPool::GetThreadCount (0x00719490)
+// and tID::GetObjectID with nException::tBaseException::GetFile (0x006fd600); the casts call them
+// under those names.
+// HYPOTHESIS: each team's result holds a tID at 0x10 (fPad_04[3]), as in 0x00551605.
+// FUNCTION: STARFLEETOP 0x0059cb25
+void nAsyncScoreProcedures::tMissionComplete::fn_0059cb25( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tReadyToPlayRequest::tResponse missionComplete;
+	nDataStore::tInput input( pBuffer );
+	input >> missionComplete;
+	if( !missionComplete.m_2c && missionComplete.m_30.m_20.size() > 1 )
+	{
+#line 100
+		nException::tValidationFailed failed( "! ( ( ! missionComplete.fWasHost ) && ( missionComplete.fMissionCompleteResults.fTeamMissionCompleteResults.size() > 1 ) )", __FILE__, __LINE__ );
+#line 76
+		failed.ReportException();
+	}
+	if( !missionComplete.m_2c && missionComplete.m_30.m_20.size() > 1 )
+		missionComplete.fn_00551605();
+
+	field_58 = missionComplete.m_30;
+	field_88 = missionComplete.m_0c;
+	field_98 = missionComplete.m_1c;
+	field_a8 = missionComplete.m_2c;
+
+	std::stringstream stream;
+	fn_00404e8a( stream << "MC (" << (int32u)( (nException::tBaseException&)field_88 ).tBaseException::GetFile() << ":", field_98 )
+		<< ( field_a8 ? ") hosted" : ") reports" ) << " battle at hex(" << field_58.m_0c.fn_0055f269() << "," << field_58.m_0c.fn_005e8f21() << ") ";
+	field_44 = stream.str();
+	fn_00404e8a( nLog::info, field_44 ) << "Processing..." << nLog::report;
+
+	if( ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A41a9() )
+	{
+		nStoredProcedureArguments::tToggleTimeRequest request( true );
+		field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetClockRelayAddress().Get(), 3, &request );
+	}
+
+	if( field_a8 )
+	{
+		field_228.fn_0054815d( 0 );
+		field_228.fn_00548167( time( NULL ) );
+		field_228.fn_00548171( field_88 );
+		field_228.fn_00548192( field_58.m_20.size() );
+		field_228.fn_005481ab( field_58 );
+	}
+
+	fn_00719050();
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 3 ), false );
+	for( std::vector< tObject_0053d20b >::iterator i = field_58.m_20.begin(); i != field_58.m_20.end(); ++i )
+		const_cast< std::vector< nDatabase::tID >& >( request.fn_0055e877() ).push_back( *reinterpret_cast< const nDatabase::tID* >( &i->fPad_04[3] ) );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress().Get(), 9, &request );
+}
+
+// The callback for the characters written back: drops those that pass the test 0x0054340c and are
+// not field_88, hands the rest on and, when field_a8 is set, asks for the political tension matrix.
+// MATCH-ONLY: the check is validate() written out, because its text names the member
+// (fUpdateCharactersResponse), which the shared header still calls field_460.
+// MATCH-ONLY: the exe folds the getter of the response's characters (+0x20) with
+// tSpecEntry::fn_0055d2b3 (0x0055d2b3), and the vector's erase is claimed on fn_0054340c_owner, the
+// same element under another name; the casts call them under those names.
+// FUNCTION: STARFLEETOP 0x0059d5a8
+void nAsyncScoreProcedures::tMissionComplete::fn_0059d5a8( const nDataStore::tBuffer* pBuffer )
+{
+	nDataStore::tInput input( pBuffer );
+	input >> field_460;
+	if( field_460.GetResult() != nSwitch::tResponse::kSuccess )
+	{
+#line 370
+		nException::tValidationFailed failed( "fUpdateCharactersResponse.GetResult() == nSwitch::tResponse::kSuccess", __FILE__, __LINE__ );
+#line 131
+		failed.ReportException();
+	}
+	if( field_460.GetResult() != nSwitch::tResponse::kSuccess )
+	{
+		vfunction3();
+		return;
+	}
+
+	std::vector< tServCharacter >::iterator i = ( (std::vector< tServCharacter >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() ).begin();
+	while( i != ( (std::vector< tServCharacter >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() ).end() )
+	{
+		if( i->fn_0054340c() && i->GetID() != field_88 )
+			i = (tServCharacter*)( (std::vector< fn_0054340c_owner >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() ).erase( (fn_0054340c_owner*)i );
+		else
+			++i;
+	}
+	fn_0059e8bf( (std::vector< tServCharacter >&)( (tSpecEntry&)field_460 ).fn_0055d2b3() );
+
+	if( field_a8 )
+	{
+		fn_00719050();
+		nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 5 ) );
+		field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x13, &request );
+	}
+	else
+	{
+		vfunction3();
+		fn_0059ec64();
+	}
+}
+
+// The callback for the political tension matrix: hands it to field_cc and asks for the map hex the
+// mission was on.
+// MATCH-ONLY: the exe folds the getter of the response's matrix (+0x10) with
+// tMetaClientMapQueue::fn_0058c2e1 (0x0058c2e1); the cast calls it under that name.
+// FUNCTION: STARFLEETOP 0x0059d737
+void nAsyncScoreProcedures::tMissionComplete::fn_0059d737( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse response;
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	field_cc.fn_0054e4dc( (unsigned long)&( (tMetaClientMapQueue&)response ).fn_0058c2e1() );
+	fn_00719050();
+	nStoredProcedureArguments::tMetaMapHexRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ), field_58.m_0c );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0xa, &request );
+}
+
+// The callback for the map hex: keeps it, also in the battle's record when field_a8 is set, and
+// sends the map the request to process the battle.
+// FUNCTION: STARFLEETOP 0x0059d857
+void nAsyncScoreProcedures::tMissionComplete::fn_0059d857( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tMetaMapHexRequest::tMetaMapHexResponse response;
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	field_130 = response.m_10;
+	if( field_a8 )
+		field_228.fn_0054819c( field_130 );
+	int32 value = fn_0059dac4();
+	fn_00719050();
+	nStoredProcedureArguments::tProcessBattleRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 7 ), field_58.m_0c, value, field_204, field_208, false );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x17, &request );
+}
+
 // FUNCTION: STARFLEETOP 0x0059d9a9
 void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBuffer* pBuffer )
 {
@@ -40,7 +199,7 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 	input >> response;
 #line 468
 	validate( response.GetResult() == nSwitch::tResponse::kSuccess );
-#line 44
+#line 204
 	vfunction3();
 	fn_0059ec64();
 	if( field_a8 )
@@ -48,6 +207,48 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 		nStoredProcedureArguments::tStoreBattleResultRequest request( field_228 );
 		field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x41, &request );
 	}
+}
+
+// The name of a rank, from the server's settings.
+// HYPOTHESIS: scored short of exact because the analysis ends the function at 0x0059e678, which is
+// the switch's default case, followed by the common return and the jump table (to 0x0059e71f).
+// HYPOTHESIS: a member, since it reads field_54 and field_44 through this; 0x0059e71f, which calls
+// it through the free declaration above, passes its own this on and is then a member too.
+// FUNCTION: STARFLEETOP 0x0059e496
+std::string nAsyncScoreProcedures::tMissionComplete::fn_0059e496( long rank )
+{
+	std::string name;
+	switch( rank )
+	{
+	case 0:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A42a6();
+		break;
+	case 1:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4309();
+		break;
+	case 2:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A436c();
+		break;
+	case 3:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A43d5();
+		break;
+	case 4:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A443e();
+		break;
+	case 5:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A44a7();
+		break;
+	case 6:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4510();
+		break;
+	case 7:
+		name = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4579();
+		break;
+	default:
+		fn_00404e8a( nLog::error, field_44 ) << "Could not find the rank name for rank #: " << rank << nLog::report;
+		name = "Mystery Rank";
+	}
+	return name;
 }
 
 // FUNCTION: STARFLEETOP 0x0059e71f
@@ -59,9 +260,48 @@ long __stdcall fn_0059e71f(long rank)
     return value;
 }
 
+// HYPOTHESIS: the getters 0x005a4208 and 0x005a4220 return vectors; only the first's size and
+// element size (0x10) are used, so its element type is a guess.
+// FUNCTION: STARFLEETOP 0x0059e793
+int nAsyncScoreProcedures::tMissionComplete::fn_0059e793( unsigned int value )
+{
+	int result = -1;
+	unsigned int count = ( (std::vector<std::string>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4208() )->size();
+	for( unsigned int i = 0; i < count; i++ )
+	{
+		if( value >= (*(std::vector<unsigned int>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4220())[i] )
+			result++;
+	}
+	if( result > 7 )
+		result = 7;
+	return result;
+}
+
 // HYPOTHESIS: parameter names and meaning; the shape is a logistic curve of x / scale.
 // FUNCTION: STARFLEETOP 0x0059e7f6
 double __stdcall fn_0059e7f6(double x, double scale)
 {
     return 1.0 / (fn_00739f20(-(x / scale)) + 1.0);
+}
+
+// The value the server's settings give for a victory level; 0.0 for an unknown one (-1).
+// HYPOTHESIS: the getters 0x005a4257 and 0x005a426f return vectors; only the first's size and
+// element size (0x10) are used, so its element type is a guess.
+// MATCH-ONLY: the check is validate() written out, because its text names the settings' members.
+// FUNCTION: STARFLEETOP 0x0059e81b
+float nAsyncScoreProcedures::tMissionComplete::fn_0059e81b( int level )
+{
+	if( level == -1 )
+	{
+		fn_00404e8a( nLog::info, field_44 ) << "Received an unknown victory level. Using 0.0" << nLog::report;
+		return 0.0f;
+	}
+	if( !( ( (std::vector<std::string>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4257() )->size() > level ) )
+	{
+#line 880
+		nException::tValidationFailed failed( "fpDataValidatorS->GetSettings().GetVictoryLevelIndxs().size() > level", __FILE__, __LINE__ );
+#line 303
+		failed.ReportException();
+	}
+	return (*(std::vector<float>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A426f())[level];
 }

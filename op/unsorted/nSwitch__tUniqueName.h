@@ -35,6 +35,9 @@ namespace nSwitch
 		virtual ~tUniqueName();
 		void* scalar_deleting_destructor(unsigned char flags);
 
+		// HYPOTHESIS: the ordering of the maps keyed by a name; 0x00715c00, by the trees that call it.
+		bool operator<( const tUniqueName& compare ) const;
+
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 

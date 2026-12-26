@@ -38,6 +38,7 @@ tSchematicPanel::tSchematicPanel()
 	fn_004d3340(g_00843fa4);
 }
 
+// FUNCTION: STARFLEETOP 0x004a5daa
 // FUNCTION: STARFLEETOP 0x004a5dc6
 tSchematicPanel::~tSchematicPanel()
 {
@@ -132,6 +133,17 @@ void tSchematicPanel::vfunction6()
 	fn_004d3306((long) m_psz18);
 	fn_004d3306((long) m_psz58);
 	m_115 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004a6048
+void tSchematicPanel::fn_004a6048()
+{
+	if (m_118)
+	{
+		m_118->fn_00401038(0);
+		m_04 = -1;
+		m_08 = -2;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004a6069

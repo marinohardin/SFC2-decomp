@@ -2362,8 +2362,8 @@ long	twSoundPart::mGetHardwareInformation( long info )
 }
 
 // The original takes the vtable in edx for mInitDirectSound and in eax for the failing
-// mReleaseControl; this build swaps the two. Tried: the test turned round with the failure last, the
-// window in a local (both no change); a failure block per test, or one reached by goto (worse).
+// mReleaseControl; this build swaps the two. Tried, no change: the test turned round with the failure
+// last, both tests nested, the window in a local. Worse: a failure block per test, a goto, a truth local.
 // FUNCTION: STARFLEETOP 0x00646010
 iTruth	twSoundPart::mInit( tInitSoundPartInfo* initInfo )
 {

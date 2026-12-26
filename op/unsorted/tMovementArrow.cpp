@@ -1,6 +1,7 @@
 #include <string>
 
 #include "unsorted/tMetaMapControl.h"
+#include "unsorted/fn_005eb3c5_class.h"
 
 void fn_004d3306( long arg1 );
 void fn_004d3340( const char* name );
@@ -9,6 +10,13 @@ fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, lon
 
 // Defined in unsorted/fn_005EA000.cpp.
 extern std::string g_00c391e8;
+
+// FUNCTION: STARFLEETOP 0x005eac36
+tMovementArrow::tMovementArrow( const fn_005eb3c5_class &pair )
+	: field_14( pair.field_0 ), field_18( pair.field_4 ), field_2c( pair.field_18 ), field_44( pair.field_2c ), field_50( true )
+{
+	fn_005eacad();
+}
 
 // FUNCTION: STARFLEETOP 0x005eacad
 void tMovementArrow::fn_005eacad()

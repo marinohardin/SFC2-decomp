@@ -17,6 +17,7 @@ class tCloakSystem;
 class tCommunicationsOfficerSystem;
 class tEngineeringOfficerSystem;
 class tHelmOfficerSystem;
+class tScienceOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -132,7 +133,7 @@ public:
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual int vfunction9();
-	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual int vfunction10(); virtual void vfunction11(); virtual void vfunction12();
 	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
 	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
 	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
@@ -296,7 +297,10 @@ public:
 	// HYPOTHESIS: the ship's communications officer system or 0; tCommunicationsPanel's constructor
 	// (0x0048ab3a) calls 0x0043b1eb, in that class's range, on the result (+0x140).
 	virtual tCommunicationsOfficerSystem *vfunction80();
-	virtual void vfunction81(); virtual void vfunction82();
+	virtual void vfunction81();
+	// HYPOTHESIS: the ship's science officer system or 0; 0x0041677d calls 0x0043c798, a member
+	// of that class, on the result (+0x148).
+	virtual tScienceOfficerSystem *vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
 	// HYPOTHESIS: returns the ship's sensor group; 0x00415ff4 calls 0x0043eca6 on it.
@@ -306,7 +310,7 @@ public:
 	virtual void vfunction87();
 	// HYPOTHESIS: returns an object holding four entity IDs; 0x00416085 reads them.
 	virtual fn_00416085_Object *vfunction88();
-	virtual void vfunction89();
+	virtual class tEngineGroupSystem *vfunction89();	// HYPOTHESIS: the ship's engine group or 0; 0x0044394c calls 0x00439555 on it.
 	virtual void vfunction90(); virtual void vfunction91(); virtual void vfunction92();
 	// HYPOTHESIS: returns an object whose slot 97 0x00415672 calls.
 	virtual void *vfunction93();
@@ -344,13 +348,18 @@ public:
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();
+
+	// HYPOTHESIS: an amount and what it is divided by for a time; 0x0044f412 reads both.
+	char pad004[0x820 - 0x4];
+	int field_820;
+	char pad824[0x82c - 0x824];
+	short field_82c;
 };
 
-// HYPOTHESIS: the object at 0x1bc; 0x004162b9 calls 0x00426563 on it with the view.
+// HYPOTHESIS: the object at 0x1bc; 0x004162b9 calls 0x00426563 on it as a fn_00426141_Class.
 class tObject_00426563_1bc
 {
 public:
-	void fn_00426563(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: the object is a fn_00426141_Class (declared only in fn_00426000.cpp), whose
 	// member this is; declared here until that class has a header.
 	void fn_00426886(unsigned int aMask);
@@ -361,6 +370,7 @@ public:
 class fn_004288d1_Object : public fn_004288d1_Data
 {
 public:
+	fn_004288d1_Object( tEntityShip *pShip );	// 0x004287d9
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
 	void fn_00428b63();
@@ -420,7 +430,7 @@ public:
 	virtual float vfunction65();
 	// HYPOTHESIS: the original returns a 16-bit angle (0x004155ed ends with xor ax, ax).
 	virtual short vfunction66(char param_1);
-	virtual void vfunction67(void *param_1);
+	virtual void vfunction67(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: a truth value: 0x004160ee ends in mov al, 1 or xor al, al.
 	virtual bool vfunction68();
 	// HYPOTHESIS: a truth value: 0x00416944 tests it as a byte.
@@ -429,10 +439,12 @@ public:
 	virtual int vfunction70();
 	// HYPOTHESIS: takes an entity (0x00415ff4 reads its ID at 0x1c and looks it up).
 	virtual int vfunction71(tEntity *aEntity);
-	// HYPOTHESIS: copies a tPoint3 (three dwords) from the entity table's record for the ID at
-	// 0x194 to the address given; 0x00417b2a pops 8 bytes, so it takes a second argument.
-	virtual tPoint3 vfunction72(int param_1);
-	virtual void vfunction73(int param_1, int param_2);
+	// HYPOTHESIS: copies the point of the tractor clump for the ID at 0x194 to the address
+	// given; 0x00417b2a pops 8 bytes and does not use the second argument.
+	virtual void vfunction72(tPoint3 *param_1, float param_2);
+	// HYPOTHESIS: the same for a free ship: the way it goes in the time given (0x00417bc6);
+	// 0x004556aa passes a zeroed point, then scales the point by slot 54's value.
+	virtual void vfunction73(tPoint3 *param_1, float param_2);
 	// HYPOTHESIS: a factor from the cloak system's level (0x00416db7); 1.0 without a cloak.
 	virtual float vfunction74();
 	// HYPOTHESIS: returns the 16-bit value at 0x92e.
@@ -497,6 +509,9 @@ public:
 	int fn_00415672(int param_1);
 	int fn_004156b8(int param_1);
 	fn_004288d1_Object *fn_004156e3();
+	// HYPOTHESIS: a member of this class, by the members it sets: it gives the ship its control, the
+	// visuals of the model named and of its broken form, and the object at 0x1bc.
+	void fn_004156f9(const char *aName);
 	int fn_004157ee(int param_1, int param_2, int param_3);
 	// HYPOTHESIS: whether a system of type 0x15 has any charge; the largest goes to *aLargest.
 	bool fn_0041584e(int *aLargest);
@@ -564,7 +579,7 @@ public:
 	tPoint3 field_8f4;
 	tPoint3 field_900;
 	tPoint3 field_90c;
-	char pad918[0x928 - 0x918];
+	tPoint3 field_918; float field_924;	// HYPOTHESIS: a test point and its signed radius (0x00422737)
 	short field_928;
 	short field_92a;
 	short field_92c;
@@ -576,7 +591,8 @@ public:
 	float field_940;
 	int field_944;
 	float field_948[12];
-	char pad978[0x980 - 0x978];
+	// HYPOTHESIS: the time 0x00428b63 was last called on the object at 0xa44 (0x00415e63).
+	double field_978;
 	tMatrix field_980;
 	tMatrix field_9c4;
 	int field_a08;

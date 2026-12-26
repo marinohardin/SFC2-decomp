@@ -306,7 +306,7 @@ public:
 		return it.fNode != 0 && it.fNode->fCount != 0;
 	}
 
-
+#ifndef TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE
 	// The search is written out here rather than through mFind: tVolume::mGetName (STARFLEETOP
 	// 0x0061d7a0) keeps the iterator in this function's scope, where an inlined mFind's local
 	// would share its slot with the thrown string.
@@ -321,13 +321,16 @@ public:
 			throw "Use of invalid cookie to resolve an item";
 		return fValues.fMaps[cookie.fCookie & 0xff][cookie];
 	}
-
+#endif
 	// MATCH-ONLY: mResolve as tVolume::mGetSortName (STARFLEETOP 0x0061d8b0) has it, with the
 	// bucket index held in a local for the search (the original folds the index's increment into
-	// the lea), the comparison taken as a truth value and operator[] expanded inline. Defined in
-	// Tiger/tgfsys.cpp, its only user: unsorted/twPath.cpp instantiates the class, and this body
-	// would need a default twPath and emit a second ~tPath there.
-	tObjectType &fn_0061d8b0_mResolve( tCookieType &cookie );
+	// the lea), the comparison taken as a truth value and operator[] expanded inline. It is in two
+	// halves the function calls directly, the search as the other's argument: only that gives the
+	// thrown string and operator++'s result separate stack slots, with the new pair in the string's.
+	// Defined in Tiger/tgfsys.cpp, their only user: unsorted/twPath.cpp instantiates the class, and
+	// these bodies would need a default twPath and emit a second ~tPath there.
+	tMap::iterator	fn_0061d8b0_mFind( tCookieType &cookie );
+	tObjectType &fn_0061d8b0_mCheckedIndex( tMap::iterator it, tCookieType &cookie );
 
 	// MATCH-ONLY: mResolve as tFileSession::mGetAppPath (STARFLEETOP 0x0061c070) has it, calling
 	// the out-of-line tCountMap::find where tFileSession::mGetNamedVolume has the search expanded
@@ -374,9 +377,9 @@ public:
 	// read, with the value map's out-of-line count and operator[].
 	tObjectType &fn_006340b0_mResolve( tCookieType &cookie )
 	{
-		if ( fValues.count( cookie ) == 0 )
-			throw "Use of invalid cookie to resolve an item";
-		return fValues[cookie];
+		if ( fValues.count( cookie ) != 0 )
+			return fValues[cookie];
+		throw "Use of invalid cookie to resolve an item";
 	}
 
 	// MATCH-ONLY: mResolve as twFileSystemPart::mGetNamedVolume (STARFLEETOP 0x0062e7c0) has it:
@@ -409,10 +412,10 @@ public:
 		return map[cookie];
 	}
 
-	// MATCH-ONLY: the out-of-line mResolve of tCookieManager<tPath,twPath> (STARFLEETOP
-	// 0x00636ad0), defined after the class so that its callers cannot inline it.
-	tObjectType &fn_00636ad0_mResolve( tCookieType &cookie );
-
+#ifdef TCOOKIEMANAGER_OUT_OF_LINE_RESOLVE	// MATCH-ONLY: a unit whose original calls 0x00636ad0 defines it.
+	// The exe's symbol for the out-of-line instance returns a pointer.
+	tObjectType	*mResolve( tCookieType &cookie );
+#endif
 	// MATCH-ONLY: mResolve as tDir::mGetPathIterator (STARFLEETOP 0x0061e160) has it, with the
 	// cookie's map held in a local for operator[].
 	tObjectType &fn_0061e160_mResolve( tCookieType &cookie )

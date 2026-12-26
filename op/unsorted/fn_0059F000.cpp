@@ -2,16 +2,15 @@
 // The class is in unsorted/nStoredProcedureArguments__tRequestPostMissionTeamUpdate.h; empty lines keep the line numbers.
 #include "unsorted/nAsyncScoreProcedures__tPlaceBase.h"
 #include "Common/MemberCallback.h"
+#include "Common/DateAndTime.h"
+#include "unsorted/fn_00485d3d_value.h"
+#include <utility>
+#include <vector>
 
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the vector's copy constructor is the library's, written out in the unit that holds
+// its copy (0x00427bb2); declared here so that it is called, not inlined.
+template<>
+std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
 
 
@@ -79,6 +78,34 @@ struct fn_0059f0f0_vector
 	void fn_0059f0f0(fn_0059f5fc_elem *_P, unsigned int _M, const fn_0059f5fc_elem &_X);
 };
 
+#include "unsorted/fn_0059ed42_elem.h"
+
+// MATCH-ONLY: the library's destructor of the vector of those elements, written out so that the
+// claim has a line of its own; fn_emit_0059f07c makes this unit emit it.
+// FUNCTION: STARFLEETOP 0x0059f07c
+template<>
+inline std::vector< fn_0059ed42_elem >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// The one-element insert (0x0059f0c0) of the same vector is in unsorted/fn_0059ed42_elem.h.
+
+// MATCH-ONLY: these exist only to make this unit emit 0x0059f07c and 0x0059f0c0 out of line; they
+// are not functions of the original.
+#pragma inline_depth( 0 )
+void fn_emit_0059f07c( std::vector< fn_0059ed42_elem >* v )
+{
+	v->~vector();
+}
+void fn_emit_0059f0c0( std::vector< fn_0059ed42_elem >* v, const fn_0059ed42_elem& value )
+{
+	v->insert( v->end(), value );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the STL vector's insert(_P, _M, _X).
 // FUNCTION: STARFLEETOP 0x0059f0f0
 void fn_0059f0f0_vector::fn_0059f0f0(fn_0059f5fc_elem *_P, unsigned int _M, const fn_0059f5fc_elem &_X)
@@ -106,8 +133,42 @@ void fn_0059f0f0_vector::fn_0059f0f0(fn_0059f5fc_elem *_P, unsigned int _M, cons
 		_Last += _M; }
 }
 
+// 0x0059f326 is in unsorted/fn_0059ed42_elem.h.
+// MATCH-ONLY: never called; makes VC6 emit the insert 0x0059f326 of that header.
+void fn_0059f326_use( std::vector< fn_0059f326_elem >* v, const fn_0059f326_elem& value )
+{
+	void (std::vector< fn_0059f326_elem >::*insert)( fn_0059f326_elem*, unsigned int, const fn_0059f326_elem& ) = &std::vector< fn_0059f326_elem >::insert;
+	(v->*insert)( v->begin(), 1, value );
+}
+
+// FUNCTION: STARFLEETOP 0x0059f59e
+void fn_0059f59e(fn_0059f5fc_elem *_P, const fn_0059f5fc_elem &_V)
+{
+	new ((void*)_P) nStoredProcedureArguments::tRequestPostMissionTeamUpdate(
+		*reinterpret_cast< const nStoredProcedureArguments::tRequestPostMissionTeamUpdate* >( &_V ) );
+}
+
+// HYPOTHESIS: the element is tRequestPostMissionTeamUpdate, and this is its assignment, written
+// out member by member.
+// FUNCTION: STARFLEETOP 0x0059f5fc
+fn_0059f5fc_elem &fn_0059f5fc_elem::fn_0059f5fc(const fn_0059f5fc_elem &_X)
+{
+	nStoredProcedureArguments::tRequestPostMissionTeamUpdate* to =
+		reinterpret_cast< nStoredProcedureArguments::tRequestPostMissionTeamUpdate* >( this );
+	const nStoredProcedureArguments::tRequestPostMissionTeamUpdate& from =
+		*reinterpret_cast< const nStoredProcedureArguments::tRequestPostMissionTeamUpdate* >( &_X );
+	( (nSwitch::tRequestWithResponse*)to )->operator=( from );
+	to->field_18 = from.field_18;
+	to->field_28 = from.field_28;
+	to->field_2c = from.field_2c;
+	to->field_3c = from.field_3c;
+	to->field_50 = from.field_50;
+	return *this;
+}
+
 // HYPOTHESIS: only the order of two instructions differs: the original loads field_2c's source
-// address before its destination, and this loads the destination first.
+// address before its destination, and this loads the destination first. The original's order comes
+// out when field_18 and field_28 are one member, a std::pair of a tID and a bool.
 // FUNCTION: STARFLEETOP 0x0059f653
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate( const tRequestPostMissionTeamUpdate& copy )
 	: nSwitch::tRequestWithResponse( copy ), field_18( copy.field_18 ), field_28( copy.field_28 ), field_2c( copy.field_2c ), field_3c( copy.field_3c ), field_50( copy.field_50 )
@@ -131,6 +192,19 @@ nSwitch::tRequestWithResponse& nSwitch::tRequestWithResponse::operator=( const t
 	field_10 = copy.field_10;
 	field_14 = copy.field_14;
 	return *this;
+}
+
+// MATCH-ONLY: the original's smart pointer copy is inline (SmartPtr.h only declares it).
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0059f71d
+nSwitch::tRequestWithResponse::tRequestWithResponse( const tRequestWithResponse& copy )
+	: nDataStore::tStreamable( copy ), field_0c( copy.field_0c ), field_10( copy.field_10 ), field_14( copy.field_14 )
+{
 }
 
 // The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.

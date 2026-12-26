@@ -9,12 +9,30 @@
 #include "unsorted/fn_00460e13_class.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tIdiom.h"
+#include "unsorted/tMetaMapHex.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // HYPOTHESIS: each returns a news text in English (index 0) and German (index 1) for an
 // empire or a map position. The buffer's str is called by the one symbol its body (0x00460e13) has.
 // No class is known for them; nothing in the bodies reads ecx, so __stdcall stands in.
+
+// FUNCTION: STARFLEETOP 0x005be272
+tIdiom __stdcall fn_005be272( std::string empire, tMetaMapHex hex )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "Sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") has been attacked by the ", empire ) << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") wurde von den ", empire ) << " angegriffen.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
 
 // HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
 // (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2).

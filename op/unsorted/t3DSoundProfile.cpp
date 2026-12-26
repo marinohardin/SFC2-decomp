@@ -3,6 +3,12 @@
 // FUNCTION: STARFLEETOP 0x00646260
 void t3DSoundProfile::mSet3DSoundOrientation(float aX, float aY, float aZ) { f3DSoundOrientation.x = aX; f3DSoundOrientation.y = aY; f3DSoundOrientation.z = aZ; }
 
+// FUNCTION: STARFLEETOP 0x00646280
+void t3DSoundProfile::mSet3DSoundVelocity(tPoint3* aPoint) { f3DSoundVelocity.x = aPoint->x; f3DSoundVelocity.y = aPoint->y; f3DSoundVelocity.z = aPoint->z; }
+
+// FUNCTION: STARFLEETOP 0x006462a0
+void t3DSoundProfile::mSet3DSoundVelocity(float aX, float aY, float aZ) { f3DSoundVelocity.x = aX; f3DSoundVelocity.y = aY; f3DSoundVelocity.z = aZ; }
+
 // FUNCTION: STARFLEETOP 0x006462d0
 void t3DSoundProfile::mSet3DSoundConeAngleForNoAttenuation(float anAngle) { f3DSoundConeAngleForNoAttenuation = anAngle; }
 

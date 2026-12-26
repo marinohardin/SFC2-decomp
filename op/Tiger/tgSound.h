@@ -107,6 +107,14 @@ public:
     long fSoundType;
 };
 
+// Inline: ~tSoundChannel (0x00646660) has it expanded. The compiler generates the vector deleting
+// destructor (0x00658990) from this definition; taudiochannel.cpp and tSoundChannelFormat.cpp emit them.
+// FUNCTION: STARFLEETOP 0x00658990
+// FUNCTION: STARFLEETOP 0x00646570
+inline tSoundChannelFormat::~tSoundChannelFormat()
+{
+}
+
 // t3DSoundProfile (tgsound.h in the original). Vtable 0x007b6fe8, 22 slots; slot names are the SDK
 // library's symbols (?mSet3DSoundPosition@t3DSoundProfile@@UAEXMMM@Z and the rest). Each vector's
 // three setters are declared pointer, by value, then x y z: MSVC lays an overload set out in
@@ -699,7 +707,7 @@ public:
     // The exe's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mAddUpdateListenerPositionFunction(void (*function)(unsigned long), long data, double interval);
     virtual unsigned char mAddDelayCommand(long channel, double delay, unsigned char immediate);
-    virtual void vfunction90();
+    virtual unsigned char vfunction90(long channel, double delay, unsigned char immediate);
     // The exe's symbol for tgSoundPart's override gives the signature.
     virtual unsigned char mFadeToVolume(long channel, long volume, double timeToTake, unsigned char immediate);
     // The exe's symbol for tgSoundPart's override gives the signature.
@@ -868,6 +876,7 @@ public:
     // multiplies the channel's volume by it.
     virtual double vfunction124();
     virtual double vfunction125();
+    virtual unsigned char vfunction90(long channel, double delay, unsigned char immediate);
     virtual void vfunction126();
     virtual void vfunction127();
     virtual long vfunction128();

@@ -1,6 +1,6 @@
 // Unit:      unsorted/fn_00427382.cpp
 // Functions: 0x00427382 to 0x00427fb2, 37 in op/UNITS.tsv
-
+#define TSHIP_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: see unsorted/tShip.h
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/tEntity.h"
@@ -644,12 +644,12 @@ tShip::tShip( const tShip& source )
 {
 }
 
-// MATCH-ONLY: the implicit destructor, written out; not inlined into the deleting destructor,
-// whose call the linker bound to the copy at 0x0042801a.
-// FUNCTION: STARFLEETOP 0x00427d96
-inline tShip::~tShip()
-{
-}
+// The class declares no destructor: the original's stores no vftable, so it is the compiler's own
+// and both forms are claimed by symbol.
+// FUNCTION: STARFLEETOP 0x00427d96 ??_GtShip@@UAEPAXI@Z
+
+
+
 
 // 0x00427db2 is tStoresState's implicit copy constructor: the original declares none, and
 // tShip's copy constructor above calls it. It has no source line of its own.
@@ -657,16 +657,18 @@ inline tShip::~tShip()
 //
 //
 
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the library's _Tidy (0x005da20a) with throw(): tShip's implicit destructor keeps no
+// unwind state before its two string members are destroyed.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if (!_Built || _Ptr == 0)
+		;
+	else if (_Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN)
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
 
 
 
@@ -696,6 +698,8 @@ tOfficerList::tOfficerList( const tOfficerList& source )
 		new ( &field_0xc[i * 0x28] ) tOfficer( ( (const tOfficer *)source.field_0xc )[i] );
 }
 
+// FUNCTION: STARFLEETOP 0x0042801a ??1tShip@@UAE@XZ
+
 // HYPOTHESIS: the original's member is seven tOfficer, destroyed by the compiler's vector
 // destructor iterator under an EH frame; with the raw storage in tShip.h they are destroyed in
 // a loop here instead.
@@ -706,3 +710,7 @@ tOfficerList::~tOfficerList()
 	for ( int i = 7; i-- > 0; )
 		( (tOfficer *)&field_0xc[i * 0x28] )->tOfficer::~tOfficer();
 }
+
+// 0x004280f1 is tMissileInfo's implicit copy constructor: the original declares none, and
+// tStoresState's implicit copy constructor (0x00427db2) calls it.
+// FUNCTION: STARFLEETOP 0x004280f1 ??0tMissileInfo@tStoresState@@QAE@ABV01@@Z

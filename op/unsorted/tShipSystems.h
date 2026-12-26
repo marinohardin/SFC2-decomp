@@ -173,7 +173,7 @@ public:
     virtual int vfunction142() = 0;
     virtual char vfunction143() = 0;
     virtual void vfunction144( char param_1 ) = 0;
-    virtual void vfunction145() = 0;
+    virtual bool vfunction145( int param_1, unsigned int param_2, int param_3, int param_4, int param_5 ) = 0;	// 0x0044524b clears al, ret 0x14
     virtual int vfunction146(int, int) = 0;
     virtual tIndividualShipSystemList* vfunction147() = 0;
     virtual int vfunction148( int param_1 ) = 0;

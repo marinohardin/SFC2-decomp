@@ -9,6 +9,7 @@
 // at 0x005ccbc8. The reference count is at +0xc in the pointed-to object.
 struct fn_005ccab3_entry
 {
+	fn_005ccab3_entry( tNotify notify_, tSmartPtr<nSwitch::tAddress> address_ );	// 0x005cc836
 	~fn_005ccab3_entry();
 
 	tNotify notify;

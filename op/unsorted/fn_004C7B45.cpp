@@ -34,7 +34,7 @@ tObjBase *fn_004c7c18( fn_004c7b45_Object *button, unsigned char *target );
 
 
 #include "unsorted/tScrollBarButton.h"
-
+#include "unsorted/tListBox_Base.h"	// g_00c69100
 
 
 
@@ -83,6 +83,30 @@ void fn_004c7b45_Object::fn_004c7b45()
 	}
 }
 
+// The twin of 0x004c692a: searches the chain at +0x8, then the chain at +0x4.
+// HYPOTHESIS: the parameters' types; the body reads a tVisObject and the tString of a name.
+// FUNCTION: STARFLEETOP 0x004c7c18
+tObjBase *fn_004c7c18( fn_004c7b45_Object *button, unsigned char *target )
+{
+	if ( button )
+	{
+		tVisObject *node;
+		for ( node = ( (tVisObject *)button )->field_08; node; node = node->field_08 )
+		{
+			c_00677060_Result *found = g_00c69100.fn_00677060( node->field_48 );
+			if ( found && found->field_08.mStrLen() && found->field_08 == *(tString *)target )
+				return node;
+		}
+		for ( node = ( (tVisObject *)button )->field_04; node; node = node->field_04 )
+		{
+			c_00677060_Result *found = g_00c69100.fn_00677060( node->field_48 );
+			if ( found && found->field_08.mStrLen() && found->field_08 == *(tString *)target )
+				return node;
+		}
+	}
+	return 0;
+}
+
 // The members set here are at the offsets 0x004c7b45 uses.
 // FUNCTION: STARFLEETOP 0x004c7ca6
 tScrollBarButton::tScrollBarButton()
@@ -105,6 +129,11 @@ void *tPushBtnBase::vfunction41()
 // the second vftable (0x007a3d48) at +0x110.
 // FUNCTION: STARFLEETOP 0x004c7cf2
 tPushBtn::tPushBtn() : field_140()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004c7d36
+tPushBtnBase::tPushBtnBase()
 {
 }
 

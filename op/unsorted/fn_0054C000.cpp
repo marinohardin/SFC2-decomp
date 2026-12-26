@@ -8,50 +8,50 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
-// The library's _Construct(_P, _V) at 0x0054ca35 is claimed on the element's stand-in of
-// unsorted/fn_0054CACB.cpp; here the same elements are tClientHex.
-class fn_0054cacb_elem;
-namespace std { void _Construct(fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V); }
+#include "unsorted/fn_0054c6bb_vector.h"
 
-typedef nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex fn_0054c6bb_elem;
 
-// HYPOTHESIS: an STL vector of 44-byte elements (an allocator byte, then first, last and end).
-struct fn_0054c6bb_vector
-{
-	char m00;
-	fn_0054c6bb_elem *_First;
-	fn_0054c6bb_elem *_Last;
-	fn_0054c6bb_elem *_End;
 
-	unsigned int size() const
-		{return (_First == 0 ? 0 : _Last - _First); }
-	void _Destroy(fn_0054c6bb_elem *_F, fn_0054c6bb_elem *_L)
-		{for (; _F != _L; ++_F)
-			_F->~fn_0054c6bb_elem(); }
-	fn_0054c6bb_elem *_Ucopy(const fn_0054c6bb_elem *_F, const fn_0054c6bb_elem *_L,
-		fn_0054c6bb_elem *_P)
-		{for (; _F != _L; ++_P, ++_F)
-			std::_Construct((fn_0054cacb_elem*)_P, *(const fn_0054cacb_elem*)_F);
-		return (_P); }
-	void _Ufill(fn_0054c6bb_elem *_F, unsigned int _N, const fn_0054c6bb_elem &_X)
-		{for (; 0 < _N; --_N, ++_F)
-			std::_Construct((fn_0054cacb_elem*)_F, *(const fn_0054cacb_elem*)&_X); }
-	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
-	fn_0054c6bb_elem *_Allocate(int _N, fn_0054c6bb_elem *)
-		{if (_N < 0)
-			_N = 0;
-		return ((fn_0054c6bb_elem *)operator new((unsigned int)_N * sizeof (fn_0054c6bb_elem))); }
-	void _Fill(fn_0054c6bb_elem *_F, fn_0054c6bb_elem *_L, const fn_0054c6bb_elem &_X)
-		{for (; _F != _L; ++_F)
-			_F->operator=(_X); }
-	fn_0054c6bb_elem *_Copy_backward(fn_0054c6bb_elem *_F, fn_0054c6bb_elem *_L,
-		fn_0054c6bb_elem *_X)
-		{while (_F != _L)
-			(--_X)->operator=(*--_L);
-		return (_X); }
-	// HYPOTHESIS: insert(_P, _M, _X).
-	void fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, const fn_0054c6bb_elem &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the STL vector's insert(_P, _M, _X).
 // FUNCTION: STARFLEETOP 0x0054c6bb
@@ -80,6 +80,27 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 		_Last += _M; }
 }
 
+// The resize (0x0054c64f) is in unsorted/fn_0054c6bb_vector.h.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; makes VC6 emit the resize.
+void fn_0054c64f_use( std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& v, const nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex& x )
+{
+	v.resize( 1, x );
+}
+
 // The callees that the unit of 0x0054cacb claims.
 #include "unsorted/fn_0054cb8b_owner.h"
 
@@ -96,9 +117,6 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 
 
 template<> void std::vector< fn_0054cacb_elem >::reserve( size_type _N );
-
-// The vector's erase is only declared, so that it is called.
-template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L );
 
 // MATCH-ONLY: the library's erase, written out as a specialization so the copy's body sits here.
 // FUNCTION: STARFLEETOP 0x0054c8f1

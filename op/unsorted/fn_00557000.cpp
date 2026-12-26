@@ -1,13 +1,17 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_00557000.cpp
 // Functions: 0x00557011 to 0x0055763a, 13 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_005572ff_Pair.h"
 #include <new>
 
 #include "unsorted/fn_00557011_Iterator.h"
+#include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
 
 
 
@@ -42,6 +46,118 @@ void fn_00557011_Iterator::fn_00557011()
 		if (ptr->right != node)
 			ptr = node;
 	}
+}
+
+// HYPOTHESIS: the stream output of the map from tID to tAuctionItem: the count, then each pair.
+// FUNCTION: STARFLEETOP 0x00557049
+nDataStore::tOutput& fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value )
+{
+	int32u count = value.field_10;
+	output.Write( (const byte*)&count, sizeof( count ) );
+	fn_00557011_Node* head = (fn_00557011_Node*)value.field_04;
+	fn_00557011_Iterator i;
+	for( i.ptr = head->left; i.ptr != (fn_00557011_Node*)value.field_04; i.fn_00557011() )
+	{
+		const tAuctionItem* second = &( (const fn_005572ff_Pair*)( (char*)i.ptr + 0x10 ) )->second;
+		output << ( (const fn_005572ff_Pair*)( (char*)i.ptr + 0x10 ) )->first << *second;
+	}
+	return output;
+}
+
+// The map, its tree and the node are in unsorted/fn_00557334_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_00557334_map.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: the stream input of that map: the count, then each key and item.
+// FUNCTION: STARFLEETOP 0x005570b5
+nDataStore::tInput& fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& value )
+{
+	( (fn_00557334_map*)&value )->fn_005573b7();
+
+	int32u count = 0;
+	input.Read( (byte*)&count, sizeof( count ) );
+
+	for( int32u i = 0; i < count; i++ )
+	{
+		nDatabase::tID first;
+		tAuctionItem second;
+		input >> first >> second;
+		( (fn_00557334_map*)&value )->fn_00557334( first ) = second;
+	}
+
+	return input;
 }
 
 // HYPOTHESIS: the library allocator's construct() instantiation for fn_005572ff_Pair. Its callers
@@ -79,82 +195,6 @@ void fn_005572ff_use( fn_005572ff_Pair* pair )
 
 // The destructor is implicit.
 // FUNCTION: STARFLEETOP 0x005572ff ??1fn_005572ff_Pair@@QAE@XZ
-
-// HYPOTHESIS: the tree insert(_V) of fn_0055873f_tree (unsorted/fn_005580F9.cpp), for another
-// instance: here the key sits at +0x10 of the node, after four bytes of unknown use.
-// fn_0055763a is the iterator's decrement and fn_005574c2 the _Insert(_X, _Y, _V).
-// HYPOTHESIS: the node of that tree: the colour and the nil flag sit at +0xc8 and +0xc9.
-struct fn_0055763a_Node
-{
-	fn_0055763a_Node* left;
-	fn_0055763a_Node* parent;
-	fn_0055763a_Node* right;
-	char pad0c[0xc8 - 0x0c];
-	char color;
-	char isnil;
-};
-
-class fn_0055763a_Iterator
-{
-public:
-	void fn_0055763a();
-
-	fn_0055763a_Node* ptr;
-};
-
-struct fn_0055741d_tree
-{
-	struct node
-	{
-		node *_Left;
-		node *_Parent;
-		node *_Right;
-		char _Pad[4];
-		nDatabase::tID _Value;
-		// HYPOTHESIS: the rest of the value, up to the colour and is-nil bytes.
-		char _Rest[0xc8 - 0x10 - sizeof(nDatabase::tID)];
-		char _Color;
-		char _Isnil;
-		char _Tail[0xd0 - 0xca];
-	};
-	class iterator : public fn_0055763a_Iterator
-	{
-	public:
-		iterator() {}
-		iterator(node *_P) { ptr = (fn_0055763a_Node*)_P; }
-		iterator &operator--() { fn_0055763a(); return (*this); }
-		bool operator==(const iterator &_X) const { return (ptr == _X.ptr); }
-		node *_Node() const { return ((node *)ptr); }
-	};
-	struct _Pairib
-	{
-		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
-		iterator first;
-		bool second;
-	};
-
-	char m00[0x4];
-	node *_Head;
-	node *_Nil;
-	bool _Multi;
-	unsigned int _Size;
-
-	iterator begin() { return (iterator(_Head->_Left)); }
-	// The left and the right rotation.
-	void fn_00556fd0(node *_X);
-	void fn_00558526(node *_X);
-	iterator fn_005574c2(node *_X, node *_Y, const nDatabase::tID &_V);
-	_Pairib fn_0055741d(const nDatabase::tID &_V);
-};
-
-// HYPOTHESIS: the owner of that tree, a map from tID to tAuctionItem.
-class fn_00557334_map
-{
-public:
-	tAuctionItem& fn_00557334(const nDatabase::tID& key);
-
-	fn_0055741d_tree m_0x00;
-};
 
 // HYPOTHESIS: the map's operator[], as 0x0055c039.
 // FUNCTION: STARFLEETOP 0x00557334

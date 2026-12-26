@@ -5,6 +5,8 @@
 
 #include "Tiger/tstring.h"
 #include "unsorted/tPushBtnBase.h"
+#include "unsorted/tAsset.h"	// c_00684c00
+#include "unsorted/fn_0068a440_Object.h"
 
 class tTextButton : public tPushBtnBase
 {
@@ -13,15 +15,15 @@ public:
 	virtual void vfunction8( const tRect *area );	// slot 7, 0x006867f0: draws
 	virtual void vfunction37( tAsset *asset );	// slot 36, 0x00686b50
 	virtual bool vfunction48( const tString &text );	// slot 47, new here: 0x00686c20
+	// HYPOTHESIS: takes the text with its font and colours; 0x00686b50 passes the asset's +0xb0.
+	void fn_006868e0( const fn_0068a440_Object &text );
 
 protected:
-	// HYPOTHESIS: an object of 0x30 bytes copied whole from the asset's +0x118 (0x00686b50);
-	// 0x00684cf0 and 0x00684d30 are called on it.
-	int field_140[ 12 ];
+	c_00684c00 field_140;	// copied whole from the asset's +0x118 (0x00686b50)
 	tRect field_170;	// 0x006867f0 moves it by the button's own corner
-	// HYPOTHESIS: an object that starts with this string: 0x006867f0 calls 0x0068a7f0 on it.
-	tString field_178;
-	int field_1a0[ 5 ];
+	// HYPOTHESIS: the class, from the size and the string it starts with; 0x006867f0 calls
+	// 0x0068a7f0 on it.
+	fn_0068a440_Object field_178;
 	tString field_1b4;	// the text 0x00686c20 sets
 };
 

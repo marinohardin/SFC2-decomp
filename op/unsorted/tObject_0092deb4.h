@@ -4,6 +4,7 @@
 #ifndef tObject_0092deb4_h
 #define tObject_0092deb4_h 1
 
+struct tPoint3;
 class tString;
 class tShipSystemMask;
 class fn_0042a480_object;
@@ -43,7 +44,7 @@ public:
 	// HYPOTHESIS: takes an index below vfunction9's count.
 	virtual void vfunction15(int index);
 	virtual void vfunction16(int player, unsigned int index);	// HYPOTHESIS: 0x00472ba9 calls it for another player's ship, slot 15 for its own.
-	virtual void vfunction17();
+	virtual void vfunction17(int player);	// HYPOTHESIS: 0x004725e5 passes the player whose team it removes.
 	virtual void vfunction18();
 	virtual char *vfunction19(int index);
 	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
@@ -68,13 +69,7 @@ public:
 	virtual int vfunction36(char *className); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
 	// HYPOTHESIS: takes an int: 0x005352d5 passes one, and 0x0047ff4e pushes a 0.
-	// MATCH-ONLY: tState_Skirmish's partial 0x0047ff4e is written without the argument and scores
-	// lower with a default one, so only the unit of 0x005352d5 sees it.
-#ifdef fn_00535000_cpp
 	virtual void vfunction38(int n);
-#else
-	virtual void vfunction38();
-#endif
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
 	virtual int vfunction39();
 	// HYPOTHESIS: 0x0060c1c7 passes slots 40, 42, 44 and 46 an int it reads from a record.
@@ -103,8 +98,8 @@ public:
 	virtual void vfunction61();
 	virtual void vfunction62();
 	virtual void vfunction63();
-	virtual void vfunction64();
-	virtual void vfunction65();
+	virtual void vfunction64(tPoint3 aPoint);	// HYPOTHESIS: 0x0045a8e2 passes a point of the map.
+	virtual tPoint3 vfunction65();	// HYPOTHESIS: returns a point; 0x0045a9c4 places a ship there.
 	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
 	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
@@ -114,7 +109,14 @@ public:
 	virtual void vfunction70();
 	virtual void vfunction71();
 	virtual void vfunction72();
+	// HYPOTHESIS: takes three arguments: 0x00416a0e and 0x00437db7 push a 1 before the two, and
+	// 0x0052ca48, called in between, takes one. tEntityMgr's 0x00423831 is written with two and waits
+	// for that unit.
+#if defined( tEntityShip_cpp ) || defined( fn_00437000_cpp )
+	virtual void vfunction73(int aKind, int aValue, int a3);
+#else
 	virtual void vfunction73(int aKind, int aValue);
+#endif
 	virtual int vfunction74(int a, int b);	// HYPOTHESIS: a count; tState_Medals adds it up over several b for one a (0 to 3).
 	virtual void vfunction75();
 	virtual void vfunction76();
@@ -145,7 +147,7 @@ public:
 	virtual void vfunction99(unsigned int index, int a, int b, int c);	// HYPOTHESIS: 0x00472d0e passes a ship's index, 0, 0 and 1.
 	virtual void vfunction100();
 	virtual void vfunction101();
-	virtual void vfunction102();
+	virtual void vfunction102(int n);	// HYPOTHESIS: 0x0046ca64 passes the number tState_Medals steps.
 	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
 	virtual void vfunction104(int n);	// HYPOTHESIS: 0x0046cca2 passes slot 105's number, changed by a step.
 	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result

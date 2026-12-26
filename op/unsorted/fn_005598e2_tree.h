@@ -1,0 +1,62 @@
+//	fn_005598e2_tree.h: the tree of a map by tID whose find is 0x0055973a.
+
+#ifndef fn_005598e2_tree_h
+#define fn_005598e2_tree_h 1
+
+#include "Common/Database/DatabaseID.h"
+#include "unsorted/fn_0042c4e6_Tree.h"
+
+// HYPOTHESIS: the tree insert(_V) of unsorted/fn_005580F9.cpp's fn_0055873f_tree, for another
+// instance whose node holds its tID at +0x10; fn_00559987 is its _Insert(_X, _Y, _V), and
+// 0x0042c69f its iterator's decrement. The owning class is unknown.
+struct fn_005598e2_tree
+{
+	struct node
+	{
+		node *_Left;
+		node *_Parent;
+		node *_Right;
+		char m0c[4];
+		nDatabase::tID _Value;
+		// HYPOTHESIS: the rest of the 0x18-byte, 8-byte-aligned value of unsorted/fn_00558F02.cpp's
+		// fn_00558fc6_Node, then the colour and is-nil bytes and the padding of that alignment.
+		char _Rest[0x28 - 0x10 - sizeof(nDatabase::tID)];
+		char _Color;
+		char _Isnil;
+		char m2a[0x30 - 0x2a];
+	};
+	class iterator : public fn_0042c69f_Iterator
+	{
+	public:
+		iterator() {}
+		iterator(node *_P) { m00_node = (fn_0042c053_Node *)_P; }
+		iterator &operator--() { fn_0042c69f(); return (*this); }
+		bool operator==(const iterator &_X) const { return (m00_node == _X.m00_node); }
+		node *_Node() const { return ((node *)m00_node); }
+	};
+	struct _Pairib
+	{
+		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
+		iterator first;
+		bool second;
+	};
+
+	char m00[0x4];
+	node *_Head;
+	node *_Nil;
+	bool _Multi;
+	unsigned int _Size;
+
+	iterator begin() { return (iterator(_Head->_Left)); }
+	iterator end() { return (iterator(_Head)); }
+	// HYPOTHESIS: the find (0x0055973a) and _Lbound (0x0056eeb2) of a tree with the same key offset.
+	iterator fn_0055973a(const nDatabase::tID &_Kv);
+	node *fn_0056eeb2(const nDatabase::tID &_Kv) const;
+	void fn_00556fd0(node *_X);
+	void fn_00558526(node *_X);
+	iterator fn_00559987(node *_X, node *_Y, const nDatabase::tID &_V);
+	_Pairib fn_005598e2(const nDatabase::tID &_V);
+	double &fn_0055986f(const nDatabase::tID &_Kv);
+};
+
+#endif	// fn_005598e2_tree_h

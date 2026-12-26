@@ -25,14 +25,32 @@
 #include "unsorted/tPreparedMissions.h"
 #include "unsorted/tServCharacter.h"
 
+class tMissionMatcherCtlrS;
+
 // HYPOTHESIS: member layout from the destructor 0x005776a5.
 namespace nAsyncMissionProcedures { class tChooseMission : public nSwitch::tAsyncProcedure
 {
 public:
 	virtual ~tChooseMission();
 
+protected:
+	// The constructor (0x0057727b) registers it as a callback.
+	void fn_005778c8( const nDataStore::tBuffer* buffer );
+	void fn_00577ab3( const nDataStore::tBuffer* buffer );
+	void fn_00577e43( const nDataStore::tBuffer* buffer );
+	void fn_00578222( const nDataStore::tBuffer* buffer );
+	// 0x00578222 calls it last; its asserts name AsyncMissionProcedures_ChooseMissionProcedure.cpp.
+	void fn_005783e5();
+	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and
+	// the third by value.
+	void fn_00579ed9( const nDatabase::tID& id );
+	void fn_0057a1c7( nDatabase::tID id, int32 param_2 );
+	void fn_0057a2d6( nDatabase::tID id );
+
 private:
-	int8u field_44[0x8];
+	// 0x00577ab3 calls 0x0058319a on it.
+	tMissionMatcherCtlrS* field_44;
+	int8u field_48[0x4];
 	// HYPOTHESIS: this response by its size and its one member with a destructor, at +0x14.
 	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse field_4c;
 	tServCharacter field_74;

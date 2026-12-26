@@ -18,6 +18,7 @@
 #include "unsorted/tNewsStory.h"
 
 class tAuctionItem;
+class tBattles;
 class tCampaignInfo;
 class tHexPoint;
 class tMetaMapDesc;
@@ -27,6 +28,8 @@ class tPoliticalTensionMatrix;
 class tPreparedMissions;
 class tShip;
 class tServCharacter;
+struct fn_00556ab0_Member;
+struct fn_005717f7_vector;
 
 namespace nAsyncDatabaseProcedure
 {
@@ -49,7 +52,7 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction8( std::vector<tServCharacter>* characters, int lock ) = 0;
 		// Reads ships by ID (0x005682b2).
 		virtual void vfunction9( std::vector<nDatabase::tID> ids, std::vector<tShip>* ships, int lock ) = 0;
-		virtual void vfunction10() = 0;
+		virtual void vfunction10( nDatabase::tID characterID, float factor, std::vector<float>* rates, std::map<nDatabase::tID, tAuctionItem>* items ) = 0;
 		virtual void vfunction11( std::vector<nDatabase::tID> ids, std::vector<tAuctionItem>* items, int lock ) = 0;
 		virtual void vfunction12( std::vector<tAuctionItem>* items ) = 0;
 		virtual void vfunction13( tHexPoint point, std::vector<tMetaMapHex>* hexes, int lock ) = 0;
@@ -80,7 +83,8 @@ namespace nAsyncDatabaseProcedure
 		virtual void vfunction37( tNewsStory* news ) = 0;
 		// HYPOTHESIS: stores new prepared missions (0x00567270 passes a tPreparedMissions*).
 		virtual void vfunction38( tPreparedMissions* missions ) = 0;
-		virtual void vfunction39() = 0;
+		// HYPOTHESIS: stores the result of a battle (0x00574398 passes the tBattles of its request).
+		virtual void vfunction39( tBattles* battle ) = 0;
 		virtual void vfunction40( tAuctionItem item ) = 0;
 		virtual void vfunction41( nDatabase::tDatabaseObjectUpdate update ) = 0;
 		// Writes a character back (0x00569c83), taken by value.

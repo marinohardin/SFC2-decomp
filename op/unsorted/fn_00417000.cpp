@@ -8,8 +8,17 @@
 #include "unsorted/tEntity_Mine.h"
 #include "unsorted/tEntity_Transporter.h"
 #include "unsorted/tObject_0040ce21.h"
+#include "Source/shipsys/tractor.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/fn_004255b5_class.h"
 
 extern tEntityMgr g_008e1060;
+extern tObject_00455897 *g_0090be5c;	// the tractor clumps
+extern fn_004255b5_class gObject_008f5170;
+extern tScrollText_Base *g_0096908c;
+extern const char g_00796e90[];
+extern float g_00795bf0;
 
 // HYPOTHESIS: turns three angles by the ship's rates (30 steps to the unit of time), up to their
 // targets. The first block stores its target in the second value, as the original does.
@@ -162,6 +171,48 @@ void tEntityShip::fn_004177cb(float param_1, float param_2, float param_3, float
 	field_92a = (short)(fn_00737fa4(x) * maxX * field_a34[0]);
 	field_92c = (short)(fn_00737fa4(y) * maxY * field_a34[1]);
 	field_92e = (short)(fn_00737fa4(z) * maxZ * field_a34[2]);
+}
+
+// FUNCTION: STARFLEETOP 0x00417b2a
+void tEntityShip::vfunction72(tPoint3 *param_1, float param_2)
+{
+	tObject_0045565f *item = g_0090be5c->fn_00455a40(field_0x194);
+	if (item)
+		*param_1 = item->field_0x10;
+}
+
+// HYPOTHESIS: runs down the time the ship has left after its death, or moves the ship by its own
+// speed (or its tractor clump's) and the push at 0x198, and keeps the speed it made.
+// FUNCTION: STARFLEETOP 0x00417bc6
+void tEntityShip::vfunction6(float aValue)
+{
+	if (field_a8c && (field_a90 -= aValue) < 0.0f)
+	{
+		fn_004165b7();
+		return;
+	}
+	if (aValue > 0.0f)
+	{
+		tPoint3 move;
+		if (field_0x194 == -1)
+			vfunction73(&move, aValue);
+		else
+			vfunction72(&move, aValue);
+		tPoint3 position = fCurrPos;
+		move = move + field_0x198;
+		field_0x198.mSet(0.0f, 0.0f, 0.0f);
+		if (vfunction59() >= 0 && vfunction63() >= 4.01f * 10.0)
+		{
+			int id = fID;
+			if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+				g_0096908c->vfunction5("WeaselWarning", 1, (long)g_00796e90, g_00795bf0);
+			vfunction61();
+		}
+		field_ac8 = (int)(move.mLength() / aValue * 100.0f) * 0.01f;
+		position = position + move;
+		fn_00417d3f(position);
+		gObject_008f5170.fn_004257b4(this);
+	}
 }
 
 // HYPOTHESIS: keeps the current position as the last one and moves the entity to the point.

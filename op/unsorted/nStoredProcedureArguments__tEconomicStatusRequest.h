@@ -34,6 +34,9 @@ namespace nStoredProcedureArguments
 		// operator<<( int32u ) (0x00535919).
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// MATCH-ONLY: slot 2 is 0x0054b5e9, claimed as vfunction3 above; the slot's own name is
+		// declared too, so that the class is not abstract (0x005869aa builds one).
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		class tEconomicStatusResponse : public nSwitch::tResponse
 		{

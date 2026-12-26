@@ -44,23 +44,23 @@ inline bool tConstSmartPtr<tnPtr>::IsValid() const
 	return fObject != NULL;
 }
 
-// HYPOTHESIS: the pointee's destructor is 0x005d28c1; its class is not known.
+// MATCH-ONLY: the pointee is a fn_005d2a41_Object; this name reaches its destructor, 0x005d28c1.
 class fn_005d28c1_object
 {
 public:
-	void fn_005d28c1();
+	void fn_005d28c1() { ( (fn_005d2a41_Object*)this )->~fn_005d2a41_Object(); }
 };
 
-// HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
-class fn_005d3794_object
-{
-public:
-	fn_005d3794_object& operator=( const fn_005d3794_object& other );
-	~fn_005d3794_object();
+#include "unsorted/fn_005d3794_object.h"
 
-	char m_flag;
-	fn_005d28c1_object* m_value;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: not exact only because the symbol table ends the function at 0x005d315c, inside the
 // call at 0x005d315a. The 154 bytes before that agree; the rebuilt 209 end at the next function,

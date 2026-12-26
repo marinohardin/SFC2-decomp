@@ -34,9 +34,10 @@ namespace nSwitch
 		// HYPOTHESIS: the constructor 0x00716a30, which the push matched mission response's
 		// StreamIn calls on a new address; the object is 0x48 bytes.
 		tAddress();
-		// HYPOTHESIS: 0x00716d70, which the switch's handler 0x00714380 calls on a new address with
-		// the one in the message.
-		tAddress( const tAddress& copy );
+		tAddress( const tAddress& copy );	// 0x00716d70, which 0x005ec491 calls to pass an address by value
+		// HYPOTHESIS: 0x00716be0, called by the object directory's slot 15 (0x00728730) with its
+		// switch's number, the number slot 25 gives out and a flag; the names are not recovered.
+		tAddress( long param_1, int32u param_2, bool param_3 );
 		virtual	~tAddress();	// 0x00716f00
 		void* scalar_deleting_destructor(unsigned char flags);
 
@@ -53,6 +54,9 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717d90, called with the number a procedure keeps for the callback it
 		// registered with the address (-1 for none), when the procedure is destroyed.
 		void fn_00717d90( int32 param_1 );
+		// HYPOTHESIS: 0x00717ec0, which the object directory's slot 11 (0x00728120) calls with its
+		// own argument on the addresses it keeps.
+		void fn_00717ec0( int32u param_1 );
 		// HYPOTHESIS: 0x00717950, tested by the map panel (0x005e64ea).
 		bool fn_00717950();
 		// HYPOTHESIS: 0x00717bf0 registers a callback for the address's status changes and
@@ -86,5 +90,8 @@ namespace nSwitch
 	};
 
 };
+
+// Defined in unsorted/fn_00551000.cpp (0x005513ca).
+template<> nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAddress* pPtr );
 
 #endif
