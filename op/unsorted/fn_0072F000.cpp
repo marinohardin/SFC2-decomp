@@ -12,6 +12,20 @@ unsigned long fn_0072f110(void *memory)
 	return fn_00731300(memory) & ~3UL;
 }
 
+int __fastcall fn_0072f5b0(char *pool);
+
+// FUNCTION: STARFLEETOP 0x0072f780
+char *__fastcall fn_0072f780(char *pool)
+{
+	char *entry = *(char **)(pool + 0x1c);
+	if (!entry && !fn_0072f5b0(pool))
+		return 0;
+	entry = *(char **)(pool + 0x1c);
+	*(char **)(pool + 0x1c) = *(char **)(entry + 8);
+	*(int *)(entry + 4) = -1;
+	return entry;
+}
+
 // HYPOTHESIS: the list head at +0x1c and the link at +0x08 are pointers.
 // FUNCTION: STARFLEETOP 0x0072f7b0
 void __fastcall fn_0072f7b0(char *pool, char *entry)
