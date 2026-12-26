@@ -225,7 +225,7 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	m_e4.fn_005d6ef7( request->m_30 );
 	if( request->m_30 == 0 )
 	{
-		std::string name( typeid( tCampaignInfo ).name() );
+		std::string name = typeid( tCampaignInfo ).name();
 		for( std::list<fn_006e87b0_object*>::iterator it = request->m_104.begin(); it != request->m_104.end(); ++it )
 		{
 			fn_006e87b0_object* entry = *it;
