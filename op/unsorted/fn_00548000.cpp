@@ -3,7 +3,7 @@
 class tCampaignInfo;
 
 // MATCH-ONLY: defined in unsorted/fn_0054A000.cpp.
-template<> tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate();
+template<> tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate(); template<> void tClassAllocator<tCampaignInfo>::mAssignAllocID( iAllocatorID allocID );
 
 // Constructor at 0x0054a8db initializes the allocator at 0x00c384fc.
 // FUNCTION: STARFLEETOP 0x005484a7

@@ -38,6 +38,11 @@ nStoredProcedureArguments::tToggleTimeRequest::tToggleTimeRequest( bool param_1 
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0054f352
+nStoredProcedureArguments::tToggleTimeRequest::~tToggleTimeRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054f35d
 void nStoredProcedureArguments::tToggleTimeRequest::StreamOut( nDataStore::tOutput& output ) const
 {

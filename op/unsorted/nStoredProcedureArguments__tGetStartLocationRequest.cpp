@@ -28,3 +28,8 @@ nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationRequest( t
 	, field_18( param_3 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0054bcc5
+nStoredProcedureArguments::tGetStartLocationRequest::~tGetStartLocationRequest()
+{
+}

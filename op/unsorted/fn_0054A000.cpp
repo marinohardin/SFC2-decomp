@@ -441,6 +441,13 @@ int tObject_00543551::fn_0054a8c8() const
 }
 
 template<> tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate();
+template<> void tClassAllocator<tCampaignInfo>::mAssignAllocID( iAllocatorID allocID );
+
+// FUNCTION: STARFLEETOP 0x0054a8d4
+const std::string &tCampaignInfo::fn_0054a8d4()
+{
+	return m_158;
+}
 
 // MATCH-ONLY: the SDK's template constructor, written out as this instance's explicit
 // specialization so that its annotation names the one instance; the body is the template's.
@@ -460,6 +467,15 @@ tAllocatedClass* tClassAllocator<tCampaignInfo>::mAllocate()
 	pClass->mSetAllocatorID( fAllocID );
 
 	return pClass;
+}
+
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054a963
+template<>
+void tClassAllocator<tCampaignInfo>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
 }
 
 // HYPOTHESIS: the vector writer for tCampaignInfo's list; the cast names the unsigned write, as

@@ -195,7 +195,7 @@ void fn_0054757c()
 	atexit(fn_004bd431);
 }
 
-template<> tAllocatedClass* tClassAllocator<tNotify>::mAllocate();
+template<> tAllocatedClass* tClassAllocator<tNotify>::mAllocate(); template<> void tClassAllocator<tNotify>::mAssignAllocID( iAllocatorID allocID );
 // HYPOTHESIS: the SDK's allocator idiom for the notify class; the global sits at 0x00c384e0
 // and its constructor is 0x00547a2f.
 // FUNCTION: STARFLEETOP 0x0054759a

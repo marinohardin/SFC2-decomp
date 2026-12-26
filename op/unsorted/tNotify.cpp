@@ -193,6 +193,8 @@ unsigned long __fastcall fn_00547a28(const void *pObject)
 	return *(const unsigned long *)((const byte *)pObject + 0x84);
 }
 
+template<> void tClassAllocator<tNotify>::mAssignAllocID( iAllocatorID allocID );
+
 // MATCH-ONLY: the SDK's template constructor, written out as this instance's explicit
 // specialization so that its annotation names the one instance; the body is the template's.
 // FUNCTION: STARFLEETOP 0x00547a2f
@@ -215,6 +217,15 @@ tAllocatedClass* tClassAllocator<tNotify>::mAllocate()
 	return pClass;
 }
 
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x00547ab7
+template<>
+void tClassAllocator<tNotify>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
+}
+
 #include <stdlib.h>
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not
@@ -232,3 +243,6 @@ void fn_00547b19()
 {
 	atexit(fn_004bd431);
 }
+
+// The adjustor thunk of the deleting destructor, in the tStreamable vftable.
+// FUNCTION: STARFLEETOP 0x00547b25 ??_EtNotify@@W7AEPAXI@Z
