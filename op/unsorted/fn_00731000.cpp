@@ -39,6 +39,30 @@ int fn_00731340(unsigned int size, int checkMode)
 	return 0;
 }
 
+char *fn_00731380();
+
+// HYPOTHESIS: +0xd0 identifies the first pool, +0xcc the next pool.
+// FUNCTION: STARFLEETOP 0x007313f0
+unsigned long __stdcall fn_007313f0(char *pool)
+{
+	unsigned long total = 0;
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return (unsigned long)-1;
+	}
+	if (*(char **)(pool + 0xd0))
+		pool = *(char **)(pool + 0xd0);
+	do
+	{
+		total += *(unsigned long *)(pool + 0x34);
+		pool = *(char **)(pool + 0xcc);
+	} while (pool && pool != *(char **)(pool + 0xd0));
+	return total;
+}
+
 // HYPOTHESIS: walk at two rates to detect a cycle in this free list.
 // FUNCTION: STARFLEETOP 0x00731a00
 int __fastcall fn_00731a00(char *pool, char *block)
