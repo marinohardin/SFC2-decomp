@@ -10,6 +10,11 @@
 #include "unsorted/tCharacterLogOnCtlrC.h"
 #include "unsorted/tMatchedMission.h"
 #include "unsorted/tObject_0090b730.h"
+#include "unsorted/fn_00576a95_owner.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/tMetaClientPanel.h"
+#include <map>
 
 extern bool g_00c3a688;
 extern tCharacterLogOnCtlrC *g_0090e00c;
@@ -20,6 +25,56 @@ tMatchedMission *fn_005edc3b();
 
 // HYPOTHESIS: the index of the save chosen in the panel; only this store is known.
 extern int g_0084587c;
+
+extern void *g_0087b684;	// points to "InitialMeta"
+extern void *g_0087b68c;	// points to "MetaMainNavigatorRadio"
+// HYPOTHESIS: the names of the navigator's buttons, by the panel's number; the first is "MetaMain_Map".
+extern void *g_0087b6b8[];
+
+int __stdcall fn_004d269b( int a, int b, char c );
+void fn_004d3564( const char *psz1, const char *psz2, int n );
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// MATCH-ONLY: tMetaClientPanel with its slot 14 taking the message whole; the class declares the
+// same eight words one by one, and the original copies them as one object here.
+class fn_00609cfc_panel : public tRelay
+{
+public:
+	virtual void fn_slot14( fn_0046aa10_message msg );
+};
+
+// Saves the current game under the name typed in the panel, then lists the saved games again with
+// that one selected. An empty name stands for the current game's own.
+// FUNCTION: STARFLEETOP 0x006099f1
+void tPanelMgr::fn_006099f1()
+{
+	tSFCFileDatabaseMgr *databaseMgr = fn_00576475();
+	const std::vector<nDatabase::tFileDatabaseMgr::tDatabaseInfo> &list = databaseMgr->GetListOfDatabases( true );
+	nDatabase::tFileDatabaseMgr::tDatabaseInfo info = databaseMgr->GetCurDBInfo();
+
+	if( m_0x174 == "" )
+		m_0x174 = info.fField0c;
+
+	std::string name = m_0x174.m18.mCharStr();
+	databaseMgr->FilterName( &name );
+	m_0x174 = name.c_str();
+	databaseMgr->Save( name );
+	// The cast names the assignment 0x00576a95 by its claim.
+	( (fn_00576a95_owner *)&info )->fn_00576a95( databaseMgr->GetCurDBInfo() );
+
+	m_0x1b4.m_14 = 0;
+	for( std::vector<nDatabase::tFileDatabaseMgr::tDatabaseInfo>::const_iterator it = list.begin(); it != list.end(); ++it )
+	{
+		if( it->fField0c == info.fField0c )
+			break;
+		m_0x1b4.m_14++;
+	}
+	fn_006094a3();
+	fn_006094c7();
+}
 
 // FUNCTION: STARFLEETOP 0x00609bb2
 void tPanelMgr::fn_00609bb2()
@@ -87,6 +142,54 @@ bool tPanelMgr::vfunction21()
 		return true;
 	}
 	return false;
+}
+
+// Hands a message to the current panel of each of the two maps and to every panel of the list.
+// FUNCTION: STARFLEETOP 0x00609cfc
+void tPanelMgr::fn_00609cfc(fn_0046aa10_message msg)
+{
+	// The casts name the find 0x0053aa7a by its claim.
+	fn_0053aa7a_tree::iterator first = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( *(const long *)&m_0x218 );
+	if( first !=( (fn_0053aa7a_tree *)&m_0x1f0 )->end() )
+		( (fn_00609cfc_panel *)m_0x1f0.fn_0060a8f0( m_0x218 ) )->fn_slot14( msg );
+	fn_0053aa7a_tree::iterator second = ( (fn_0053aa7a_tree *)&m_0x204 )->find( *(const long *)&m_0x220 );
+	if( second !=( (fn_0053aa7a_tree *)&m_0x204 )->end() )
+		( (fn_00609cfc_panel *)m_0x204.fn_0060a951( m_0x220 ) )->fn_slot14( msg );
+	for( void **it = m_0x1e0.begin(); it != m_0x1e0.end(); ++it )
+		( (fn_00609cfc_panel *)*it )->fn_slot14( msg );
+}
+
+// Switches the navigator's button of a panel on or off; when the current panel's goes off, the
+// navigator returns to its first button.
+// HYPOTHESIS: a member of tPanelMgr, the object fn_00607d61 returns; it is claimed on the class
+// its caller names.
+// FUNCTION: STARFLEETOP 0x00609dcb
+void fn_0060a54d_class::fn_00609dcb( tMetaClientPanel* panel, bool arg )
+{
+	tPanelMgr *mgr = (tPanelMgr *)this;
+
+	if( mgr->m_0x0fc )
+	{
+		for( fn_0060a8f0_container::iterator it = mgr->m_0x1f0.begin(); it != mgr->m_0x1f0.end(); ( (fn_0052e144_Iterator &)it ).fn_0052e144() )
+		{
+			if( (*it).second == panel )
+			{
+				// MATCH-ONLY: 0x004d269b ignores the object the original loads into ecx for it, and
+				// is claimed as a plain function.
+				union { int ( __stdcall *plain )( int, int, char ); int ( fn_004d290d_object::*member )( int, int, char ); } enable;
+				enable.plain = ::fn_004d269b;
+
+				int index = (*it).first;
+				( mgr->m_0x100.*enable.member )( (int)g_0087b68c, (int)g_0087b6b8[index], arg );
+				if( !arg && index == mgr->m_0x218 )
+				{
+					fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, 1 );
+					mgr->fn_0060a690();
+				}
+				break;
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00609ea3
