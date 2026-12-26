@@ -8,7 +8,7 @@
 
 // The class is in unsorted/fn_004572d6_Object.h; empty lines keep the line numbers.
 #include "unsorted/fn_004572d6_Object.h"
-
+#include "unsorted/tINIMgr.h"
 
 
 
@@ -67,6 +67,86 @@ fn_004572d6_Object::fn_004572d6_Object()
 // HYPOTHESIS: the name of the global string and the parameter names; it is the file name handed
 // to WritePrivateProfileString. __stdcall follows from the callee popping its three arguments.
 extern tString g_0090b600;
+
+// Reads the ship's red alert settings back from the INI file, from the section named after it.
+// FUNCTION: STARFLEETOP 0x00457338
+void fn_004572d6_Object::fn_00457338(int param_1)
+{
+	tString fileName(g_0090b600);
+	tINIMgr ini;
+	char section[64];
+	char key[64];
+	long value;
+
+	ini.fn_0040cf12(fileName.mCharStr());
+	sprintf(section, "%s", ((tEntityShip *)field_0)->field_87d);
+	sprintf(key, "%s", "RedAlertOverride");
+	field_5 = GetPrivateProfileInt(section, key, 0, fileName.mCharStr());
+	if (field_5)
+	{
+		value = field_8[0];
+		sprintf(key, "%s", "RedAlertEnginePriority");
+		field_8[0] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[1];
+		sprintf(key, "%s", "RedAlertWeaponPriority");
+		field_8[1] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[2];
+		sprintf(key, "%s", "RedAlertShieldPriority");
+		field_8[2] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[3];
+		sprintf(key, "%s", "RedAlertTractorPriority");
+		field_8[3] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[4];
+		sprintf(key, "%s", "RedAlertEWPriority");
+		field_8[4] = ini.fn_0040cf58((int)section, (int)key, value);
+		((tEntityShip *)field_0)->field_ad4->vfunction93();
+		value = field_1c;
+		sprintf(key, "%s", "RedAlertShieldReinforcement");
+		field_1c = ini.fn_0040cf58((int)section, (int)key, value);
+		sprintf(key, "%s", "RedAlertShield1");
+		field_20 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield2");
+		field_21 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield3");
+		field_22 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield4");
+		field_23 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield5");
+		field_24 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield6");
+		field_25 = ini.fn_0040cf58((int)section, (int)key, 0);
+		value = field_28;
+		sprintf(key, "%s", "RedAlertECM");
+		field_28 = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_2c;
+		sprintf(key, "%s", "RedAlertECCM");
+		field_2c = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_30;
+		sprintf(key, "%s", "RedAlertSpeed");
+		field_30 = ini.fn_0040cf58((int)section, (int)key, value);
+		for (int i = 0; i < 10; i++)
+		{
+			sprintf(key, "%s%i", "RedAlertWeapon", i + 1);
+			ini.fn_0040d025((int)section, (int)key, 0, (int)&field_34[i], 1);
+		}
+		for (int j = 0; j < 10; j++)
+		{
+			sprintf(key, "%s%i", "RedAlertProjectileType", j + 1);
+			ini.fn_0040d025((int)section, (int)key, 0, (int)&field_3f[j], 1);
+		}
+		value = field_4c;
+		sprintf(key, "%s", "RedAlertPhaserCap");
+		field_4c = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_50;
+		sprintf(key, "%s", "RedAlertESGCap");
+		field_50 = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_54;
+		sprintf(key, "%s", "RedAlertESGRadius");
+		field_54 = ini.fn_0040cf58((int)section, (int)key, value);
+		ini.fn_0040cf4b();
+		ini.fn_0040cf2e();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00457841
 void __stdcall fn_00457841(const char *section, const char *key, int value)
