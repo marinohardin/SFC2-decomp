@@ -113,6 +113,20 @@ fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f4143(fn_005f3dfb_node* x, fn_005f3
 	return fn_005f3dfb_iterator(z);
 }
 
+// HYPOTHESIS: the tree's _Lbound, as 0x005f3dba calls it.
+// FUNCTION: STARFLEETOP 0x005f428d
+fn_005f3dfb_node* fn_005f3dfb_tree::fn_005f428d(const nDatabase::tID& key) const
+{
+	fn_005f3dfb_node* x = m_head->parent;
+	fn_005f3dfb_node* y = m_head;
+	while (x != m_nil)
+		if (x->value < key)
+			x = x->right;
+		else
+			y = x, x = x->left;
+	return (y);
+}
+
 // HYPOTHESIS: the wrapper of 0x005f437f (a pointer at +0, a tOptex at +4), as the class of
 // 0x005ea858; its Delete is called with ecx only.
 struct fn_005f437f_owner;
