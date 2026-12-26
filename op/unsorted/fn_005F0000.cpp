@@ -48,17 +48,29 @@ inline void tOptex::Leave() throw()
 }
 
 #include "unsorted/fn_005f0775_owner.h"
-// The class is in the header above; empty lines keep the line numbers.
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tMissionCompleteResults.h"
 
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
 
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_005EE000.cpp does.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
 
-
-
-
-
-
-
-
+// MATCH-ONLY: the guarded object is a tMissionCompleteResults (0x005edfc5 uses it as one); the cast
+// names the folded operator* by its one symbol.
+// FUNCTION: STARFLEETOP 0x005f06f5
+void fn_005f0775_owner::fn_005f06f5( const tMatchedMission& mission )
+{
+	tOptex::tGuard guard( &m_b8 );
+	tSingleAccessWrapper< std::vector< int > >::iPtr results = m_16c.Lock();
+	( (tMissionCompleteResults&)*(tAccessPointer< int, int >&)results ).m_0c = mission.field_60;
+}
 
 // FUNCTION: STARFLEETOP 0x005f0775
 tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > > fn_005f0775_owner::fn_005f0775()

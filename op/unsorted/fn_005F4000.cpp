@@ -9,6 +9,7 @@ extern "C" int atexit(void (*func)(void));
 #include "unsorted/fn_00485d3d_value.h"
 #include "unsorted/fn_005f3c4f_tree.h"
 #include "unsorted/fn_005f3dfb_tree.h"
+#include "unsorted/fn_00557334_map.h"
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
 // without it the build stores an unwind state the original does not.
@@ -113,6 +114,34 @@ fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f4143(fn_005f3dfb_node* x, fn_005f3
 	return fn_005f3dfb_iterator(z);
 }
 
+// HYPOTHESIS: the tree's _Lbound, as 0x005f3dba calls it.
+// FUNCTION: STARFLEETOP 0x005f428d
+fn_005f3dfb_node* fn_005f3dfb_tree::fn_005f428d(const nDatabase::tID& key) const
+{
+	fn_005f3dfb_node* x = m_head->parent;
+	fn_005f3dfb_node* y = m_head;
+	while (x != m_nil)
+		if (x->value < key)
+			x = x->right;
+		else
+			y = x, x = x->left;
+	return (y);
+}
+
+// HYPOTHESIS: the _Ubound of the tree of 0x00557334's map.
+// FUNCTION: STARFLEETOP 0x005f42c2
+fn_0055741d_tree::node* fn_0055741d_tree::fn_005f42c2(const nDatabase::tID& key) const
+{
+	node* x = _Head->_Parent;
+	node* y = _Head;
+	while (x != _Nil)
+		if (key < x->_Value)
+			y = x, x = x->_Left;
+		else
+			x = x->_Right;
+	return (y);
+}
+
 // HYPOTHESIS: the wrapper of 0x005f437f (a pointer at +0, a tOptex at +4), as the class of
 // 0x005ea858; its Delete is called with ecx only.
 struct fn_005f437f_owner;
@@ -145,6 +174,18 @@ public:
 tObject_005f4327::~tObject_005f4327()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: the guarding wrapper holds its tOptex at +4.
+// FUNCTION: STARFLEETOP 0x005f4352
+void tAccessPointer_0060422e::Done()
+{
+	field_00.Enter();
+	if (field_14 != NULL) {
+		((tOptex*)((char*)field_18 + 4))->Leave();
+		field_14 = NULL;
+	}
+	field_00.Leave();
 }
 
 // HYPOTHESIS: a pointer at +0 and a tOptex at +4, as the class of 0x005ea887; neither it nor the

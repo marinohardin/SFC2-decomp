@@ -6,6 +6,8 @@
 #if !defined( tCharacterLogOnRelayC_h )
 #define tCharacterLogOnRelayC_h
 
+#include <string>
+
 #include "unsorted/tRelay.h"
 
 namespace nAsyncClientCharacterProcedures { class tCharacterCreated; }
@@ -21,6 +23,11 @@ public:
 	void fn_005f1409( nAsyncClientCharacterProcedures::tCharacterCreated** out );
 	void fn_005f144d( nAsyncClientCharacterProcedures::tCharacterLoggedOn** out );
 	virtual void fn_slot4( void );	// slot 4 0x005f13b1
+	// The controller (0x005f0f42, 0x005f0fcf) calls these on the relay it makes. The first hands its
+	// arguments to tCharacterRequest's constructor 0x0055596a.
+	// HYPOTHESIS: the second's types are those its caller 0x005f0fcf takes.
+	void fn_005f1491( const std::string& a1, const std::string& a2, const std::string& a3, const std::string& a4 );
+	void fn_005f15a5( const std::string& a1, const std::string& a2, const std::string& a3, int a4 );
 	// HYPOTHESIS: the type of the member is not recovered.
 	void*	field_d0;
 };

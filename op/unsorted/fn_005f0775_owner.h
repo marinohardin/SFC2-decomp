@@ -9,11 +9,15 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 
+class tMatchedMission;
+
 // HYPOTHESIS: the owner is unknown; a vector of int behind a single-access wrapper at +0x16c,
 // guarded by the optex at +0xb8.
 class fn_005f0775_owner
 {
 public:
+	// HYPOTHESIS: the argument's class; it has a tHexPoint at +0x60, as tMatchedMission does.
+	void fn_005f06f5( const tMatchedMission& mission );
 	tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > > fn_005f0775();
 
 	char	pad00[0xb8];
