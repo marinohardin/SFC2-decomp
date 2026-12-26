@@ -3,6 +3,43 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "unsorted/tDrawHTML.h"
+#include "unsorted/tFontDraw.h"
+#include "unsorted/tSurface.h"
+
+// HYPOTHESIS: the parser's first virtual function takes a character of the text. tHtmlParserBase
+// declares only its destructor, so the call goes through this stand-in for the vftable.
+class fn_00692620_Slots
+{
+public:
+	virtual void vfunction1( unsigned short c );
+};
+
+// Parses a wide text into a new page: tags, entities and plain characters.
+// FUNCTION: STARFLEETOP 0x00692620
+fn_0068d830_Item *tHtmlParser::fn_00692620( iBasicStringElement *text )
+{
+	f_04 = (char *)text;
+	f_08 = text;
+	f_38 = 0;
+	f_3c = 1;
+	f_40 = (fn_0068d830_Item *)new tDrawHTML;
+	while ( *f_08 )
+	{
+		if ( *f_08 == '<' )
+			fn_006920a0();
+		else if ( *f_08 == '&' )
+			fn_0068f760();
+		else
+		{
+			( (fn_00692620_Slots *)this )->vfunction1( *f_08 );
+			f_08++;
+		}
+	}
+	return f_40;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_006926e0_owner
 {
@@ -58,6 +95,93 @@ void fn_00692720_vector::fn_00692760( entry *dest, unsigned int count, const ent
 {
 	for( ; 0 < count; --count, ++dest )
 		std::_Construct( dest, value );
+}
+
+unsigned int fn_00692e40( unsigned int value );
+// HYPOTHESIS: unclaimed callee; how the text is aligned, from the same value as the font.
+tFontDraw::eFontDrawFmt fn_00692e50( int font );
+
+// HYPOTHESIS: inline helpers of the next two functions: a rectangle in ints, and its clipping.
+inline void fn_006927e0_Set( tGLRectI &to, int left, int top, int right, int bottom )
+{
+	to.left = left;
+	to.top = top;
+	to.right = right;
+	to.bottom = bottom;
+}
+
+inline bool fn_006927e0_IsEmpty( const tGLRectI &rect )
+{
+	return rect.left >= rect.right || rect.top >= rect.bottom;
+}
+
+inline void fn_006927e0_Clip( tGLRectI &to, int left, int top, int right, int bottom )
+{
+	if ( to.left < left )
+		to.left = left;
+	if ( to.top < top )
+		to.top = top;
+	if ( to.right > right )
+		to.right = right;
+	if ( to.bottom > bottom )
+		to.bottom = bottom;
+}
+
+// Draws a text at a position, clipped to the surface and to the area.
+// FUNCTION: STARFLEETOP 0x006927e0
+bool tSurface::fn_006927e0( int x, int y, int color, int font, const unsigned short *text, const tRect *area )
+{
+	void *pixels = field_60;
+	if ( !pixels )
+		return false;
+	tGLRectI clip;
+	if ( area )
+	{
+		fn_006927e0_Set( clip, area->left, area->top, area->right, area->bottom );
+		fn_006927e0_Clip( clip, field_64.left, field_64.top, field_64.right, field_64.bottom );
+	}
+	else
+		fn_006927e0_Set( clip, field_64.left, field_64.top, field_64.right, field_64.bottom );
+	if ( fn_006927e0_IsEmpty( clip ) )
+		return false;
+	tUniFont uniFont( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	uniFont.mSetFontID( fn_00692e40( font ) );
+	tFontDraw::mDrawString( 16, field_70, pixels, clip, x, y, color, text, uniFont, 0, 1, -1 );
+	return true;
+}
+
+// Draws a text inside a rectangle, broken into lines of its width.
+// FUNCTION: STARFLEETOP 0x00692950
+bool tSurface::fn_00692950( const tRect *rect, int color, int font, const unsigned short *text, const tRect *area )
+{
+	if ( !field_60 )
+		return false;
+	tGLRectI clip;
+	if ( area )
+	{
+		fn_006927e0_Set( clip, area->left, area->top, area->right, area->bottom );
+		fn_006927e0_Clip( clip, field_64.left, field_64.top, field_64.right, field_64.bottom );
+	}
+	else
+		fn_006927e0_Set( clip, field_64.left, field_64.top, field_64.right, field_64.bottom );
+	// The original tests the address of the parameter, not the parameter, so this never runs.
+	if ( !&rect )
+		( (tRect *)rect )->mSet( field_64.left, field_64.top, field_64.right, field_64.bottom );
+	tGLRectI box;
+	fn_006927e0_Set( box, rect->left, rect->top, rect->right, rect->bottom );
+	fn_006927e0_Clip( clip, box.left, box.top, box.right, box.bottom );
+	if ( fn_006927e0_IsEmpty( clip ) )
+		return false;
+	void *pixels = field_60;
+	int x = box.left;
+	int y = box.top;
+	int width = box.right - box.left;
+	width = width >= 0 ? width : 0;
+	tUniFont uniFont( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	tFontDraw::eFontDrawFmt format = fn_00692e50( font );
+	uniFont.mSetFontID( fn_00692e40( font ) );
+	tFontDraw::mDrawString( 16, field_70, pixels, clip, x, y, color, text, uniFont, width, format, &box, 1, -1 );
+	return true;
 }
 
 // HYPOTHESIS: the name of the argument; the body only shows that its top byte is cleared.

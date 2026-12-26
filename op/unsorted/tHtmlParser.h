@@ -141,6 +141,9 @@ public:
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
+	// HYPOTHESIS: unclaimed; fn_00692620 calls the first at a '<' and the second at a '&'.
+	void	fn_006920a0();
+	void	fn_0068f760();
 	bool	fn_0068f660();
 	void	fn_0068f6b0( tString &name );
 	// HYPOTHESIS: reads an attribute value like fn_0068f6b0; fn_00691530 uses it for align.
