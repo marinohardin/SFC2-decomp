@@ -200,7 +200,7 @@ class fn_005ed4ad_object {
 public:
     bool fn_005ed4ad();
     bool fn_005ed4b8();
-    void fn_005ed50e(int param_1, int param_2);
+    void fn_005ed50e( int param_1, bool param_2 );
 };
 
 // HYPOTHESIS: a 32-byte message that fn_0046aa10 fills in: an id, one parameter, and six more

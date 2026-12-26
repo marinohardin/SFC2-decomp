@@ -38,6 +38,8 @@ public:
     void fn_005ed6d1();
 
 protected:
+    // MATCH-ONLY: 0x005ed50e is this class's, but its caller names it on tPanelMgr's stand-in.
+    friend class fn_005ed4ad_object;
     // The object 0x005ed21c calls 0x005ef938 and 0x005ef958 on; its strings are at +0xdc.
     fn_005ef938_object field_d8;
     bool field_154;
