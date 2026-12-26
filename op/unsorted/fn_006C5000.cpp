@@ -407,3 +407,19 @@ void fn_006c5b80(int chat, const char *nick, const char *channel)
 		fn_006bf700((fn_006bf5f0_table *)entry[0xb0 / 4], key);
 	}
 }
+
+void fn_006bf7a0(fn_006bf5f0_table *table, void (*func)(void *, void *), void *arg);
+void fn_006c5c70(void *entry, void *data);
+
+// FUNCTION: STARFLEETOP 0x006c5bf0
+void fn_006c5bf0(int chat, const char *nick, void (*callback)(int, const char *, const char *, void *), void *param)
+{
+	char key[184];
+	int args[4];
+	strcpy(key, nick);
+	args[0] = chat;
+	args[1] = (int)key;
+	args[2] = (int)callback;
+	args[3] = (int)param;
+	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5c70, args);
+}
