@@ -12,6 +12,11 @@
 #include <vector>
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_007186e0_holder.h"
+// MATCH-ONLY: a unit whose destructor expands ~tOptex may name another type of the same size here
+// (unsorted/fn_00429a18_guard.h).
+#ifndef ASYNC_PROCEDURE_OPTEX
+#define ASYNC_PROCEDURE_OPTEX tOptex
+#endif
 #endif
 
 namespace nDataStore
@@ -60,7 +65,7 @@ namespace nSwitch
 
 	protected:
 #ifdef ASYNC_PROCEDURE_MEMBERS
-		tOptex field_08;
+		ASYNC_PROCEDURE_OPTEX field_08;
 #else
 		int8u field_08[0x14];
 #endif

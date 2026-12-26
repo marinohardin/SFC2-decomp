@@ -4,8 +4,10 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define ASYNC_PROCEDURE_MEMBERS	// MATCH-ONLY: the members of tAsyncProcedure instead of padding
+#define ASYNC_PROCEDURE_OPTEX fn_004296c8_optex	// MATCH-ONLY: ~tAsyncProcedure expands ~tOptex
 
 #include <new>
+#include "unsorted/fn_00429a18_guard.h"
 #include "Common/Thread/ThreadState.h"
 #include "Switch/AsyncProcedure.h"
 #include "Switch/Switch.h"
@@ -20,23 +22,7 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 {
 }
 
-// The SDK's inline tOptex members this unit expands; Enter stays a call.
-inline tOptex::~tOptex()
-{
-	if (fUse != tThreadState::kIgnoreThreadObject) {
-		if (fUseCriticalSections && fpSharedInfo != NULL)
-			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
-		if (fEvent != NULL)
-			::CloseHandle(fEvent);
-		if (fFileMapping == NULL) {
-			delete fpSharedInfo;
-		} else {
-			::UnmapViewOfFile(fpSharedInfo);
-			::CloseHandle(fFileMapping);
-		}
-	}
-}
-
+// The SDK's inline tOptex::Leave, which this unit expands; Enter stays a call.
 inline void tOptex::Leave()
 {
 	if (fUse != tThreadState::kIgnoreThreadObject) {
@@ -53,12 +39,6 @@ inline void tOptex::Leave()
 			}
 		}
 	}
-}
-
-inline tOptex::tGuard::~tGuard()
-{
-	if (fNeedToLeave)
-		fOptex->Leave();
 }
 
 namespace nSwitch
@@ -96,7 +76,7 @@ void* tAsyncProcedure::scalar_deleting_destructor(unsigned char flags)
 // FUNCTION: STARFLEETOP 0x007187a0
 tAsyncProcedure::~tAsyncProcedure()
 {
-	tOptex::tGuard guard( &field_08 );
+	fn_00429a18_guard guard( (tOptex*)&field_08 );
 	for( std::vector< fn_007186e0_holder* >::iterator it = field_24.begin(); it != field_24.end(); ++it )
 	{
 		fn_007186e0_holder* element = *it;
