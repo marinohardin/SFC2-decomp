@@ -156,8 +156,6 @@ public:
 	virtual void vfunction2( tConstSmartPtr<tLanguageTag> param_1, int param_2 );
 };
 
-// HYPOTHESIS: every byte agrees; the one difference is a callee's name. A fuzzy library match gives
-// the guard's destructor (0x00429a18, claimed in unsorted/tClientCharacter.cpp) to another class.
 // FUNCTION: STARFLEETOP 0x0071eb90
 nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe ) :
 	field_10( 0 ),
