@@ -293,3 +293,13 @@ int *fn_006c5870(int chat, const char *channel)
 		return NULL;
 	return entry + 0x80 / 4;
 }
+
+void *fn_006bf750(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006c5890
+int *fn_006c5890(int chat, const char *channel)
+{
+	char key[348];
+	strcpy(key, channel);
+	return (int *)fn_006bf750((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], key);
+}
