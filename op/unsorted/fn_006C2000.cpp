@@ -178,6 +178,25 @@ int fn_006c25e0(int chat, int id)
 	return fn_006c5330(chat, id);
 }
 
+extern int g_00888368;
+extern int g_008881f8[];
+
+// HYPOTHESIS: command names alternate with handler pointers in this table.
+// FUNCTION: STARFLEETOP 0x006c26b0
+int fn_006c26b0(int chat, int *message)
+{
+	for (int i = 0; i < g_00888368; i++) {
+		if (!stricmp((char *)message[5], (char *)g_008881f8[2 * i])) {
+			typedef void (*Handler)(int, int *);
+			Handler handler = (Handler)g_008881f8[2 * i + 1];
+			if (handler)
+				handler(chat, message);
+			return 1;
+		}
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_006c25e0(int, int);
 
