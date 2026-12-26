@@ -533,8 +533,8 @@ void tObjectDirectory::fn_slot28( const tAddress& address, fn_00727a40_owner* en
 }
 
 // The casts name the callees by the classes that claim them.
-// HYPOTHESIS: every instruction agrees. The call of tOptex::tGuard's destructor (0x00429a18) alone
-// keeps it short of exact: the evidence lists that address under a library name too.
+// HYPOTHESIS: the element types; the smart pointers' shared members go by the names the symbol table
+// gives them, for tLanguageTag.
 // FUNCTION: STARFLEETOP 0x00729260
 void tObjectDirectory::fn_slot18( const tAddress& dest, int32 arg2, const nDataStore::tBuffer* arg3 )
 {
@@ -607,8 +607,8 @@ void tObjectDirectory::fn_slot20( void )
 }
 
 // The casts name the callees by the classes that claim them.
-// HYPOTHESIS: every instruction agrees. The call of tOptex::tGuard's destructor (0x00429a18) alone
-// keeps it short of exact: the evidence lists that address under a library name too.
+// HYPOTHESIS: the element types; the smart pointers' shared members go by the names the symbol table
+// gives them, for tLanguageTag.
 // FUNCTION: STARFLEETOP 0x007296c0
 void tObjectDirectory::fn_slot31( void )
 {
