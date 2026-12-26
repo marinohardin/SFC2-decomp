@@ -396,3 +396,14 @@ void fn_006c5aa0(int chat, const char *nick, const char *channel, int mode, cons
 		fn_006bf6a0((fn_006bf5f0_table *)entry[0xb0 / 4], member);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c5b80
+void fn_006c5b80(int chat, const char *nick, const char *channel)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (entry) {
+		char key[184];
+		strcpy(key, nick);
+		fn_006bf700((fn_006bf5f0_table *)entry[0xb0 / 4], key);
+	}
+}
