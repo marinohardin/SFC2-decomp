@@ -4,6 +4,8 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 extern HANDLE g_00c7fe60;
 
@@ -20,6 +22,14 @@ int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
 	}
 	WaitForSingleObject(*mutex, INFINITE);
 	return 1;
+}
+
+// HYPOTHESIS: the pool address is combined with the thread ID to seed the name.
+// FUNCTION: STARFLEETOP 0x00733250
+void __fastcall fn_00733250(char *pool, char *name)
+{
+	srand(GetCurrentThreadId() ^ (unsigned int)pool);
+	sprintf(name, "SHI%lX", (unsigned long)(rand() * rand()));
 }
 
 // FUNCTION: STARFLEETOP 0x00733300
