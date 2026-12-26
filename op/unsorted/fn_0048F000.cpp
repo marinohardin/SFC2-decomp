@@ -30,10 +30,13 @@
 #include "unsorted/tTransporterPanel.h"
 
 #include "unsorted/tEmptyPanelA6.h"
+#include "unsorted/tMultiplePanel.h"
 
-
-
-
+// FUNCTION: STARFLEETOP 0x0048f67f
+void tMultiplePanel::vfunction6()
+{
+	vfunction8();
+}
 
 // The panel area 6 shows.
 extern tArea6Panel *g_00917084;

@@ -185,6 +185,14 @@ void tEntityShip::fn_00414d96()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00414f41
+int tEntityShip::fn_00414f41()
+{
+	if (field_ad4)
+		return field_ad4->vfunction150();
+	return 0;
+}
+
 // HYPOTHESIS: a range of angles. The three arguments are compared as signed words,
 // and the callers pop them (0x00417261 and 0x00421e8a).
 // FUNCTION: STARFLEETOP 0x00415450

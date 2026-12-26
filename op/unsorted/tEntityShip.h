@@ -344,7 +344,9 @@ public:
 	virtual void *vfunction147(int aIndex);
 	virtual void vfunction148();
 	// HYPOTHESIS: takes a float (0x004432c7 passes its argument on).
-	virtual void vfunction149(float aValue); virtual void vfunction150();
+	virtual void vfunction149(float aValue);
+	// HYPOTHESIS: returns an integer 0x00414f41 passes on.
+	virtual int vfunction150();
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();
