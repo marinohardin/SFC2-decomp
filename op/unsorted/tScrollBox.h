@@ -40,10 +40,14 @@ public:
 	void fn_006884a0();
 	// HYPOTHESIS: tScrollNotifier (0x00688270) calls these two when its position changes, the first
 	// with the distance moved.
-	void fn_00688470( int dx, int dy );
+	void fn_00688470( short dx, short dy );
 	void fn_00688630();
 	tPoint fn_006884c0();
 	void fn_006883e0( short x, short y );
+	// HYPOTHESIS: passes the position and the content's size on to the notifier at +0x10c.
+	void fn_00688410( short x, short y, short width, short height );
+	// HYPOTHESIS: moves the content by the distance given.
+	void fn_00688440( short dx, short dy );
 
 	tScrollNotifier field_10C;
 	tScrollRange field_138;

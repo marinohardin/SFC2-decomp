@@ -5,6 +5,14 @@
 
 #include "unsorted/tScrollBox.h"
 
+// FUNCTION: STARFLEETOP 0x00688240
+void tScrollNotifier::fn_00688240()
+{
+	m28 = 0;
+	m20 = *(tPoint *)&m18 = m1c = tPoint( 0, 0 );	// MATCH-ONLY: m18 and m1a are set as one point
+	m24 = false;
+}
+
 // FUNCTION: STARFLEETOP 0x00688270
 void tScrollNotifier::fn_00688270( short x, short y, bool param_3 )
 {
@@ -39,6 +47,21 @@ void tScrollNotifier::fn_00688270( short x, short y, bool param_3 )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00688350
+void tScrollNotifier::fn_00688350( short x, short y, short width, short height )
+{
+	if ( m24 )
+		return;
+
+	m18 = x;
+	m1a = y;
+	m1c.x = width;
+	m1c.y = height;
+	m24 = true;
+	fn_006712c0( 3, 0 );
+	m24 = false;
+}
+
 // FUNCTION: STARFLEETOP 0x006883a0
 void tScrollRange::vfunction2( long param_1 )
 {
@@ -46,4 +69,39 @@ void tScrollRange::vfunction2( long param_1 )
 	tMinMaxInt::vfunction2( param_1 );
 	if ( old != m18 && m28 )
 		m28->fn_006884a0();
+}
+
+// FUNCTION: STARFLEETOP 0x006883e0
+void tScrollBox::fn_006883e0( short x, short y )
+{
+	field_10C.fn_00688270( x, y, true );
+	fn_00688630();
+}
+
+// FUNCTION: STARFLEETOP 0x00688410
+void tScrollBox::fn_00688410( short x, short y, short width, short height )
+{
+	field_10C.fn_00688350( x, y, width, height );
+	fn_00688630();
+}
+
+// FUNCTION: STARFLEETOP 0x00688440
+void tScrollBox::fn_00688440( short dx, short dy )
+{
+	fn_006883e0( field_10C.m18 - dx, field_10C.m1a - dy );
+}
+
+// FUNCTION: STARFLEETOP 0x00688470
+void tScrollBox::fn_00688470( short dx, short dy )
+{
+	for ( tVisObject *child = field_24; child; child = child->field_04 )
+		child->fn_0067cd70( dx, dy );
+}
+
+// FUNCTION: STARFLEETOP 0x006884a0
+void tScrollBox::fn_006884a0()
+{
+	int x = -field_138.m18;
+	int y = -field_164.m18;
+	field_10C.fn_00688270( x, y, true );
 }

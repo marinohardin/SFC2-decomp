@@ -20,6 +20,8 @@ public:
 	// HYPOTHESIS: a member of tScrollNotifier: it moves the position at +0x18 inside the limits,
 	// tells the notifiees and has the box at +0x28 follow.
 	void fn_00688270( short x, short y, bool param_3 );
+	// HYPOTHESIS: sets the position and the content's size from four values and tells the notifiees.
+	void fn_00688350( short x, short y, short width, short height );
 
 	// HYPOTHESIS: tScrollBox's next member starts 0x2c bytes after its tScrollNotifier
 	// (0x006874c0); what fills the rest is not known.
