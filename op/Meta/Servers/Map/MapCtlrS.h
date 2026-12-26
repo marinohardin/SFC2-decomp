@@ -5,6 +5,7 @@
 #if !defined( MapCtlrS_h )
 #define MapCtlrS_h
 
+#include <list>
 #include <vector>
 #include <string>
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -22,6 +23,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 
 class tChatChannel;
+class tNewsStory;
 class tObject_005391b0;
 namespace nSwitch { class tSwitch; }
 
@@ -101,7 +103,12 @@ public:
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
 	void fn_005b9549( tMetaMapHex hex );
+	// HYPOTHESIS: this and 0x005b9ec0 are taken to be this class's, from their place among its
+	// functions. 0x005b3556 assigns the list, which it destroys as list<tNewsStory>, and the
+	// matrix to the hex terrain response.
+	std::list< tNewsStory > fn_005b9779( tHexPoint location );
 	void fn_005b9980( unsigned long param_1 );
+	tPoliticalTensionMatrix fn_005b9ec0();
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
 	int fn_005baa25( const std::string& param_1 );
