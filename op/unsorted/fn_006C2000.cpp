@@ -530,3 +530,19 @@ void fn_006c2e00(SOCKET socket, int *readable, int *writable, int *error)
 			*error = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c2fe0
+int fn_006c2fe0(int *buffer, int length)
+{
+	int size = buffer[1] + length;
+	if (size > buffer[2]) {
+		size += 8192;
+		size -= size % 8192;
+		char *data = (char *)realloc((void *)buffer[0], size + 1);
+		if (!data)
+			return 0;
+		buffer[0] = (int)data;
+		buffer[2] = size;
+	}
+	return 1;
+}
