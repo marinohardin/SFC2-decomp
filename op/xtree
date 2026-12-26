@@ -767,6 +767,8 @@ void _Tree<_K, _Ty, _Kfn, _Pr, _A>::iterator::_Inc()
 			_Ptr = _Min( _Right( _Ptr ) );
 	}
 
+// MATCH-ONLY: left out for the units that call the game's copies and must emit none of their own.
+#ifndef XTREE_OUT_OF_LINE_ERASE
 template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
 _Tree<_K, _Ty, _Kfn, _Pr, _A>::iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::erase( iterator _P )
 {
@@ -890,6 +892,7 @@ _Tree<_K, _Ty, _Kfn, _Pr, _A>::iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::erase( it
 	--_Size;
 	return ( _P );
 }
+#endif
 
 }
 

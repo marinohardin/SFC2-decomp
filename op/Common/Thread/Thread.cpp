@@ -1,5 +1,5 @@
 // Common/Thread/Thread.cpp
-
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
 #include <process.h>
 
 #include "Common/Thread/Thread.h"

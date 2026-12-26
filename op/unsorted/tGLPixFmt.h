@@ -59,12 +59,14 @@ public:
 	unsigned long field_0038;
 };
 
+#ifndef TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: defined by a unit that only calls it
 // The original expands this in its callers; unsorted/tSfcApp3d.cpp (0x0040b3bf) emits the copy.
 // FUNCTION: STARFLEETOP 0x0040b4c6
 // FUNCTION: STARFLEETOP 0x0040b4bf
 inline tGLPixFmt::~tGLPixFmt()
 {
 }
+#endif
 
 // MATCH-ONLY: the body of operator()( r, g, b, a ) for the callers that expand it in place
 // (0x006aedb0 and Gouraud, 0x006b0320). The original has one operator, expanded there and also

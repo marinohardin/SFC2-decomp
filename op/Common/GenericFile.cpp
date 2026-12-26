@@ -2,7 +2,7 @@
 // Functions: 0x006ffcc0 to 0x00702880, 37 in op/UNITS.tsv
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
-
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #include "Common/GenericFile.h"
 
 // FUNCTION: STARFLEETOP 0x006ffe60

@@ -1,8 +1,30 @@
 // Unit:      Common/Database/StreamDatabaseStorage.cpp
+#define DATABASEID_OUT_OF_LINE_COPY	// MATCH-ONLY: the ID's copy constructor is the out-of-line copy in unsorted/fn_00564870.cpp (0x00564909)
+#define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00404230_open.h"
+
+// MATCH-ONLY: two members of the library's filebuf that the functions below call, forwarded to the
+// copies in unsorted/fn_00404000.cpp by the names they are claimed under.
+class fn_0040499a_Obj
+{
+public:
+	void	fn_0040499a( char** _P, int _M );
+};
+
+template<> inline void std::filebuf::_Init( FILE* _Fp, _Initfl _Which )
+{
+	( (fn_0040499a_Obj *)this )->fn_0040499a( (char **)_Fp, _Which );
+}
+
+template<> inline std::filebuf* std::filebuf::close()
+{
+	return (std::filebuf *)( (fn_00404230_Obj *)this )->fn_00404267();
+}
 
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
@@ -149,7 +171,7 @@ tID tStreamDatabaseStorage::AddToStorage( tDatabaseObject* pObject )
 	block.fn_0070bf70_set20( pObject );
 	field_1c[id] = block;
 
-	return id;
+	return tID( id, 0 );
 }
 
 // FUNCTION: STARFLEETOP 0x0070c400

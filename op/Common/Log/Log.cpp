@@ -2,7 +2,7 @@
 // Functions: 0x0070ff30 to 0x00710cc0, 12 in op/UNITS.tsv
 // Evidence:  sdk-member (an SDK library object compiled from this file has these functions)
 // Profile:   sdk-release (harness/units.json)
-
+#define XSTRING_OUT_OF_LINE_ASSIGN_CHARS	// MATCH-ONLY: assign( const char*, n ) of basic_string is called, never emitted here
 #include "Common/Log/Log.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
