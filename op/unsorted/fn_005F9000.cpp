@@ -17,6 +17,8 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_00403d05_String.h"
 #include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_0046180d_Vector.h"
+#include "unsorted/fn_00556ae8_tree.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005c8eb0_owner.h"
@@ -181,6 +183,23 @@ template< typename tParam, typename tClass >
 tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) );
 void FUN_005fb9d1( const std::pair<const tChatChannel*, const tChatChannel*>& channels, const tMemberCallback< tMetaClientChatCtlrC, const tChatChannel& >& callback );
 void FUN_005fba36( const std::pair<const std::string*, const std::string*>& strings, const tMemberCallback< tMetaClientChatCtlrC, const std::string& >& callback );
+const std::string* FUN_005fba75( const std::pair<const std::string*, const std::string*>& strings, const std::string& value );
+template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::operator[]( const int& _Kv );
+// MATCH-ONLY: VC6 emits the map's insert here too, whatever is declared; the string vector's copy
+// constructor and the tree's rotations it reaches are called by the names they are claimed under.
+template<> inline std::vector<std::string>::vector( const std::vector<std::string>& _X )
+{
+	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
+}
+typedef std::map<int, std::vector<std::string> >::_Imp fn_005fb3df_tree;
+template<> inline void fn_005fb3df_tree::_Lrotate( _Nodeptr _X )
+{
+	( (fn_00556ae8_tree*)this )->fn_00556fd0( (fn_00556ae8_tree::node*)_X );
+}
+template<> inline void fn_005fb3df_tree::_Rrotate( _Nodeptr _X )
+{
+	( (fn_00556ae8_tree*)this )->fn_00558526( (fn_00556ae8_tree::node*)_X );
+}
 
 // The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
@@ -446,6 +465,54 @@ void tMetaClientChatCtlrC::fn_005f9bed( const tChatChannel& channel )
 	}
 	fn_00404e8a( stream, *(const std::string*)( (c_00427db2*)&channel )->fn_0055e60f() );
 	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( fn_005c8caf( stream.str(), std::string( "#" ) ), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3ef ) );
+}
+
+// Splits the text typed into the command it starts with and the rest; plain text is 0x3eb.
+// HYPOTHESIS: the strings under 0x3e8 are the characters that open a command.
+// MATCH-ONLY: the cast names the iterator's folded increment (0x0052aad3) by its claim.
+// FUNCTION: STARFLEETOP 0x005f9d8c
+void tMetaClientChatCtlrC::fn_005f9d8c( const std::string& text, std::string* message, int* channel )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	*channel = 0x3eb;
+	*message = text;
+
+	if( text.empty() )
+	{
+		return;
+	}
+
+	const std::string* found = FUN_005fba75( fn_005f9a6d_range< std::string >( ( *(fn_005f9b09_map*)&field_128 )[0x3e8] ), text.substr( 0, 1 ) );
+	if( found != ( *(fn_005f9b09_map*)&field_128 )[0x3e8].end() )
+	{
+		for( fn_005f9b09_map::const_iterator it = ( (fn_005f9b09_map*)&field_128 )->begin(); it != ( (fn_005f9b09_map*)&field_128 )->end(); ( (fn_0052aad3_Iterator&)it ).fn_0052aad3() )
+		{
+			if( ( *it ).first != 0x3e8 && fn_005f9ea5( ( *it ).first, text, message, channel ) )
+			{
+				break;
+			}
+		}
+	}
+}
+
+// MATCH-ONLY: the cast names the string's find (0x00403d05) by its claim.
+// FUNCTION: STARFLEETOP 0x005f9ea5
+bool tMetaClientChatCtlrC::fn_005f9ea5( int command, const std::string& text, std::string* message, int* channel )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	fn_005f9b09_map& commands = *(fn_005f9b09_map*)&field_128;
+	for( const std::string* it = commands[command].begin(); it != commands[command].end(); ++it )
+	{
+		if( ( (const fn_00403d05_String&)text ).fn_00403d05( it->c_str(), 0, it->size() ) != std::string::npos )
+		{
+			*channel = command;
+			*message = text.substr( text.size() - 1 < it->size() + 1 ? text.size() - 1 : it->size() + 1 );
+			return true;
+		}
+	}
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x005f9f9b

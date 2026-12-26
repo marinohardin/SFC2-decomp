@@ -87,6 +87,11 @@ public:
 	void fn_005f9d8c( const std::string& text, std::string* message, int* channel );
 	void fn_005fa004( const std::string& message, int channel );
 	void fn_005fa076( const std::string& message, int channel );
+	// Whether the text holds one of a command's strings; the text after it and the command are
+	// stored through the last two.
+	bool fn_005f9ea5( int command, const std::string& text, std::string* message, int* channel );
+	// HYPOTHESIS: the parameter follows 0x005fa076's call.
+	void fn_005fa2d7( const std::string& message );
 
 protected:
 	tMetaClientChatPanel*			field_4;

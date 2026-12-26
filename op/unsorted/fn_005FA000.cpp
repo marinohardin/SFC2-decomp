@@ -7,6 +7,8 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/tBattles.h"
 #include "unsorted/tEntityControlShip.h"
+#include "unsorted/fn_005fa6cb_owner.h"
+#include "unsorted/tMetaClientChatCtlrC.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -32,6 +34,38 @@ template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::ope
 
 
 
+
+// Carries out the command 0x005f9d8c found in the text typed.
+// MATCH-ONLY: the casts name 0x005f9933 and 0x005f9a21 by the class they are claimed on.
+// FUNCTION: STARFLEETOP 0x005fa076
+void tMetaClientChatCtlrC::fn_005fa076( const std::string& message, int channel )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	switch( channel )
+	{
+	case 0x3ea:
+		fn_005fa2d7( message );
+		break;
+	case 0x3ec:
+		( (fn_005fa6cb_owner*)this )->fn_005f9933( message );
+		break;
+	case 0x3ed:
+		( (fn_005fa6cb_owner*)this )->fn_005f9a21( message );
+		break;
+	case 0x3ee:
+		fn_005fa649( !field_fc );
+		break;
+	case 0x3ef:
+		fn_005f9a6d();
+		break;
+	case 0x3f0:
+		fn_005f9b09();
+		break;
+	}
+
+	guard.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x005fa55e
 void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& value )
