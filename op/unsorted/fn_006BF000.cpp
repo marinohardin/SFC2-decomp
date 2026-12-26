@@ -331,3 +331,23 @@ int fn_006bfb10(void **connection)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006bfbb0
+int fn_006bfbb0(void **connection, int result, int fatal)
+{
+	int *state = (int *)*connection;
+	if (fatal == 1)
+		state[0x400 / 4] = 1;
+	void *callback = (void *)state[0x190 / 4];
+	void *param = (void *)state[0x194 / 4];
+	if (!callback)
+		return 1;
+	int *data = (int *)malloc(16);
+	if (data) {
+		data[0] = result;
+		data[3] = fatal;
+		data[1] = state[0x3fc / 4];
+		data[2] = (int)state;
+	}
+	return fn_006bfc20(connection, callback, param, data, 0, 1);
+}
