@@ -5,6 +5,7 @@
 
 #include <winsock.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "unsorted/fn_006ca080_connection.h"
 #include "unsorted/fn_006cc070_owner.h"
@@ -14,6 +15,16 @@ void fn_006bf550(int);
 void fn_006cbb10(int *);
 void fn_006c1560(fn_006c1510_pool *pool);
 void fn_006bf660(fn_006bf5f0_table *table);
+void fn_006bf560();
+fn_006c1510_pool *fn_006c1510(unsigned long size, unsigned long count, void (*param)(void *));
+fn_006bf5f0_table *fn_006bf5f0(int size, int buckets, int count, int (*hash)(const void *, int), int (*compare)(const void *, const void *), void (*release)(void *));
+void fn_006cc510(void *element);
+int fn_006cca60(const void *element, int buckets);
+int fn_006ccae0(const void *a, const void *b);
+void fn_006ccb10(void *element);
+int fn_006ca450(fn_006ca420_buffer *buffer, const char *data, int length);
+void fn_006ca5f0(fn_006ca080_connection *connection, int, int);
+int fn_006cacb0(fn_006ca080_connection *connection, char *data, int *length);
 int fn_006cb9a0(fn_006cc070_owner *owner);
 int fn_006cb9f0(fn_006cc070_owner *owner, int, int, int);
 
@@ -103,6 +114,45 @@ int fn_006cb080(fn_006ca080_connection *connection, char *data, int length)
 	return fn_006cb1f0(connection, data, length);
 }
 
+// HYPOTHESIS: hands received bytes to the entry's buffer (0), its file (1) or its progress callback only (2).
+// For any other kind both locals stay unset: the original loads them from an argument's stack slot.
+// FUNCTION: STARFLEETOP 0x006cb1f0
+int fn_006cb1f0(fn_006ca080_connection *connection, char *data, int length)
+{
+	char *bytes;
+	int count;
+
+	connection->field_e0 += length;
+	if (connection->field_e0 == connection->field_e4 || connection->field_110)
+		connection->field_dc = 1;
+
+	if (connection->field_08 == 0)
+	{
+		if (!fn_006ca450(&connection->field_a8, data, length))
+			return 0;
+		bytes = connection->field_a8.field_04;
+		count = connection->field_a8.field_0c;
+	}
+	else if (connection->field_08 == 1)
+	{
+		if ((int)fwrite(data, 1, length, connection->field_28) != length)
+		{
+			connection->field_dc = 1;
+			connection->field_30 = 13;
+			return 0;
+		}
+		bytes = data;
+		count = length;
+	}
+	else if (connection->field_08 == 2)
+	{
+		bytes = data;
+		count = length;
+	}
+	fn_006ca5f0(connection, (int)bytes, count);
+	return 1;
+}
+
 // HYPOTHESIS: the argument is an unknown record holding hexadecimal text at +0xf4.
 // FUNCTION: STARFLEETOP 0x006cb2f0
 int fn_006cb2f0(char *record)
@@ -125,6 +175,56 @@ void fn_006cb320(fn_006cb320_record *record, const char *data, int length)
 		record->field_100 += length;
 		record->field_f4[record->field_100] = 0;
 	}
+}
+
+// HYPOTHESIS: receives the reply's body until no bytes are waiting or the entry is done.
+// FUNCTION: STARFLEETOP 0x006cb380
+void fn_006cb380(fn_006ca080_connection *connection)
+{
+	char data[8192];
+	int length;
+	int result;
+
+	while (!connection->field_dc)
+	{
+		length = sizeof(data);
+		result = fn_006cacb0(connection, data, &length);
+		if (result == 3 || result == 1)
+			return;
+		if (result == 2)
+		{
+			connection->field_dc = 1;
+			return;
+		}
+		if (!fn_006cb080(connection, data, length))
+			return;
+	}
+}
+
+class fn_005db409_owner;
+
+// HYPOTHESIS: makes the record of unsorted/fn_006cc070_owner.h, with a number of query slots. The
+// signature is the one its caller 0x005daf4f uses; the sixth argument is not read.
+// FUNCTION: STARFLEETOP 0x006cb410
+void* fn_006cb410( const char* a1, const char* a2, const char* a3, int count, void (*callback)( int, int, fn_005db409_owner*, int, int ), int a6, void* context )
+{
+	fn_006cc070_owner *owner = (fn_006cc070_owner *)malloc(sizeof(fn_006cc070_owner));
+
+	owner->field_00 = 0;
+	owner->field_04 = fn_006c1510(4, 0x40, fn_006cc510);
+	owner->field_94 = fn_006bf5f0(4, 500, 4, fn_006cca60, fn_006ccae0, fn_006ccb10);
+	owner->field_6c = count;
+	owner->field_08 = (fn_006cc0f0_slot *)malloc(count * sizeof(fn_006cc0f0_slot));
+	memset(owner->field_08, 0, count * sizeof(fn_006cc0f0_slot));
+	strcpy(owner->field_0c, a1);
+	strcpy(owner->field_2c, a3);
+	strcpy(owner->field_4c, a2);
+	owner->field_78 = (fn_006cc0f0_callback)callback;
+	owner->field_7c = (unsigned long)context;
+	owner->field_80 = "";
+	owner->field_98 = 0;
+	fn_006bf560();
+	return owner;
 }
 
 // HYPOTHESIS: releases the record of unsorted/fn_006cc070_owner.h and ends Winsock.

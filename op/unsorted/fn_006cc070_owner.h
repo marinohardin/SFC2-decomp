@@ -17,17 +17,21 @@ struct fn_006cc070_owner
 	unsigned long field_00;
 	fn_006c1510_pool *field_04;
 	fn_006cc0f0_slot *field_08;
-	unsigned char pad_0c[0x6c - 0x0c];
+	char field_0c[0x20];				// HYPOTHESIS: three texts, one block of 0x20 each
+	char field_2c[0x20];
+	char field_4c[0x20];
 	int field_6c;
 	int field_70;
 	int field_74;
 	fn_006cc0f0_callback field_78;
 	unsigned long field_7c;
-	unsigned char pad_80[0x88 - 0x80];
+	const char *field_80;
+	unsigned char pad_84[0x88 - 0x84];
 	unsigned int field_88;				// HYPOTHESIS: the broadcast socket
 	unsigned char pad_8c[0x94 - 0x8c];
 	fn_006bf5f0_table *field_94;
 	int field_98;
+	unsigned char pad_9c[0xa0 - 0x9c];
 };
 
 #endif
