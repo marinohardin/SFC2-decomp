@@ -71,6 +71,25 @@ class fn_00619a20_Context;
 
 
 
+// FUNCTION: STARFLEETOP 0x00619a50
+fn_00619af0_owner::fn_00619af0_owner( const char* pName, const fn_00619a20_Context& context )
+	: exception( pName ), fn_00619a20_Context( context )
+{
+	if ( context.fD )
+	{
+		OutputDebugString( pName );
+		OutputDebugString( "\n" );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00619ab0
+fn_00619af0_owner::fn_00619af0_owner( const fn_00619af0_owner& other )
+	: exception( other )
+{
+	// MATCH-ONLY: through the first field; a conversion to the base adds a null test.
+	fn_00619a20_Context::operator=( *(const fn_00619a20_Context*)&other.fA );
+}
+
 // FUNCTION: STARFLEETOP 0x00619af0
 fn_00619af0_owner::~fn_00619af0_owner()
 {

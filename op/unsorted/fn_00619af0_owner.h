@@ -3,10 +3,23 @@
 
 #include <exception>
 
-class fn_00619a20_Context;
+// The context's constructor (0x00619a20) zeroes three longs and a byte.
+// HYPOTHESIS: its name and the field names are unknown; 0x00619a50 writes the message to the
+// debugger when the byte is set.
+class fn_00619a20_Context
+{
+public:
+	// MATCH-ONLY: throw(); 0x00619ab0 has no unwind frame around this call.
+	fn_00619a20_Context() throw();
+	long fA;
+	long fB;
+	long fC;
+	char fD;
+};
 
-// HYPOTHESIS: a std::exception class with vtable 0x007b6640 and no name in the exe.
-class fn_00619af0_owner : public exception
+// HYPOTHESIS: a std::exception class with vtable 0x007b6640 and no name in the exe. The context is
+// a second base: 0x00619ab0 constructs it before it stores the vftable.
+class fn_00619af0_owner : public exception, public fn_00619a20_Context
 {
 public:
 	// HYPOTHESIS: 0x00619a50; the argument types come from its callers' throw sites.

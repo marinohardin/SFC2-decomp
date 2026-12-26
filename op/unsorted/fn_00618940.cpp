@@ -195,3 +195,6 @@ fn_00618f70_owner::fn_00618f70_owner( const fn_00618850_elem* a1, int a2, const 
 {
 	fn_00619080();
 }
+
+// The compiler's implicit destructor.
+// FUNCTION: STARFLEETOP 0x00619010 ??1fn_00618f70_owner@@UAE@XZ
