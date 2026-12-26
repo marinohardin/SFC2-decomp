@@ -46,8 +46,11 @@ public:
 	virtual std::string vfunction9() = 0;
 
 private:
+	// HYPOTHESIS: the names; slot 1 stores its arguments in the first two.
+	tSmartPtr< tSwitchDirectory > field_08;
+	long field_0c;
 	// HYPOTHESIS: the derived constructor initializes its first byte at +0xd0.
-	char field_08[ 0xc8 ];
+	char field_10[ 0xc0 ];
 };
 
 }

@@ -46,6 +46,8 @@ namespace nSwitch
 		void fn_00714ac0( void* message );
 
 		static tSwitch* fn_00713b20();
+		// HYPOTHESIS: puts the handler into the switch and returns its address.
+		tSmartPtr<tAddress> fn_00713f00( tDataHandler* handler );
 		// HYPOTHESIS: takes the handler out of the switch; ~tDataHandler passes itself.
 		void fn_00713fb0( tDataHandler* handler );
 		// HYPOTHESIS: returns the address of the handler with this name; 0x005d2bdc and the

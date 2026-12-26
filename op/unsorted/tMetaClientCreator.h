@@ -17,6 +17,8 @@ public:
     // copies into its own member.
     tCreateHandler(const tUniqueName &name);
     virtual ~tCreateHandler();
+    virtual void *vfunction2();
+    virtual void vfunction3() = 0;
 
     char m_0x04[0x30];
 };

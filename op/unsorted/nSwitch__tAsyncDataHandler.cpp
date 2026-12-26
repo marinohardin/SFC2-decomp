@@ -2,6 +2,12 @@
 
 #include "Switch/AsyncDataHandlerImpl.h"
 
+// FUNCTION: STARFLEETOP 0x0071b530
+nSwitch::tAsyncDataHandler::tAsyncDataHandler()
+{
+	field_b4 = new tImpl( this );
+}
+
 // FUNCTION: STARFLEETOP 0x0071b5a0
 // FUNCTION: STARFLEETOP 0x0071b5c0
 nSwitch::tAsyncDataHandler::~tAsyncDataHandler()

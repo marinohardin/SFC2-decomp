@@ -22,6 +22,7 @@ namespace nSwitch { class tObject_007197c0;
 		// Name from RTTI, spelled as there; declared here so that its own header can define it.
 		class tAsyncDataHandlerExcpetion;
 
+		tImpl( tAsyncDataHandler* handler );	// 0x0071a490
 		virtual ~tImpl();	// slot 0
 		virtual void fn_slot1( int32u arg, tCallback<tAsyncProcedure**>* callback );
 		virtual void fn_slot2( int32u arg1, int32u arg2 );
