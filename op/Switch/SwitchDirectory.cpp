@@ -31,7 +31,7 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 }
 
 // MATCH-ONLY: tOptex::tGuard with its destructor in view. The original expands that destructor in
-// Done only and calls it (0x00429a18) everywhere else in 0x0071f1d0.
+// Done only and calls it (0x00429a18) everywhere else in 0x0071f1d0 and 0x0071f3b0.
 class fn_0071f1d0_guard
 {
 public:
@@ -75,9 +75,9 @@ public:
 		tResourceGuard::tGuard guard( fResourceGuard );
 		fn_00722760( value );
 	}
+	// MATCH-ONLY: the scalar's conversion to its value, a call (0x007226f0) in 0x0071f3b0.
+	nSwitch::tSwitchDirectory::eShutdownMode fn_007226f0() const;
 };
-
-
 
 
 
@@ -123,13 +123,14 @@ void nSwitch::tSwitchDirectory::fn_0071f1d0()
 		fpDefaultPipe.Get()->vfunction4();
 }
 
+// HYPOTHESIS: every byte agrees; the difference is the guard destructor's name, as in 0x0071f1d0.
 // FUNCTION: STARFLEETOP 0x0071f3b0
 bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 {
-	if( fShutdownMode == kShutdownComplete )
+	if( ( (const fn_00722760_scalar&)fShutdownMode ).fn_007226f0() == kShutdownComplete )
 		return true;
 
-	if( fShutdownMode != kShutingDown )
+	if( ( (const fn_00722760_scalar&)fShutdownMode ).fn_007226f0() != kShutingDown )
 	{
 		nException::tValidationFailed failed( "fShutdownMode == kShutingDown", __FILE__, 140 );
 		failed.ReportException();
@@ -138,24 +139,26 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 	bool done = true;
 	if( fCentralSwitch )
 	{
-		tSingleAccessWrapper< PipeList >::iPtr pipes = field_58.Lock();
-		PipeList::iterator it = pipes->begin();
-		while( done && it != pipes->end() )
+		fn_0071bcf0_wrapper::iPtr pipes = ( (fn_0071bcf0_wrapper&)field_58 ).Lock();
+		for( PipeList::iterator it = ( (PipeList*)pipes.operator->() )->begin(); done && it != ( (PipeList*)pipes.operator->() )->end(); ++it )
 		{
 			if( it->Get() )
 				done = it->Get()->vfunction5();
-			++it;
 		}
 		pipes.Done();
 	}
-	if( !done )
-		return false;
-	if( fpDefaultPipe.Get() )
-		done = fpDefaultPipe.Get()->vfunction5();
-	if( done && field_10 > 0 )
-		done = false;
 	if( done )
-		fShutdownMode = kShutdownComplete;
+	{
+		if( fpDefaultPipe.Get() )
+			done = fpDefaultPipe.Get()->vfunction5();
+	}
+	if( done )
+	{
+		if( field_10 > 0 )
+			done = false;
+		else
+			fShutdownMode = kShutdownComplete;
+	}
 	return done;
 }
 
