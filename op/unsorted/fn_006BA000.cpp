@@ -37,6 +37,28 @@ void fn_006ba750(char *dest, const char *src, int size)
 }
 
 // HYPOTHESIS: a field ends at the first character of its key.
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
+int fn_006bfbb0(void **connection, int result, int fatal);
+
+// FUNCTION: STARFLEETOP 0x006ba780
+int fn_006ba780(void **connection, const char *message, int report)
+{
+	int *state = (int *)*connection;
+	char code[16];
+	if (!strncmp(message, "\\error\\", 7)) {
+		if (fn_006ba840(connection, message, "\\err\\", code, sizeof(code)))
+			state[0x3fc / 4] = atoi(code);
+		if (!fn_006ba840(connection, message, "\\errmsg\\", (char *)state, 256))
+			*(char *)state = 0;
+		if (report) {
+			int fatal = strstr(message, "\\fatal\\") != 0;
+			fn_006bfbb0(connection, 4, fatal ? 1 : 0);
+		}
+		return 1;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006ba840
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length)
 {
