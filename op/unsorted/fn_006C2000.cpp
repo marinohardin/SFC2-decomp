@@ -382,6 +382,35 @@ void fn_006c2b60(char **block)
 	delete *block;
 }
 
+// FUNCTION: STARFLEETOP 0x006c2b70
+int fn_006c2b70(int *object, const char *server, long port)
+{
+	sockaddr_in address;
+	strncpy((char *)object + 8, server, 255);
+	unsigned long ip = inet_addr(server);
+	if (ip == INADDR_NONE) {
+		hostent *host = gethostbyname(server);
+		if (!host)
+			return 0;
+		ip = *(unsigned long *)host->h_addr;
+	}
+	memset(&address, 0, sizeof(address));
+	address.sin_family = AF_INET;
+	address.sin_addr.s_addr = ip;
+	address.sin_port = htons((u_short)port);
+	object[0] = socket(AF_INET, SOCK_STREAM, 0);
+	if (object[0] == -1)
+		return 0;
+	int keepAlive = 1;
+	setsockopt(object[0], SOL_SOCKET, SO_KEEPALIVE, (const char *)&keepAlive, sizeof(keepAlive));
+	if (connect(object[0], (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR) {
+		closesocket(object[0]);
+		return 0;
+	}
+	object[1] = 1;
+	return 1;
+}
+
 void fn_006c2d50(int *object);
 void fn_006c2f60(int *object);
 
