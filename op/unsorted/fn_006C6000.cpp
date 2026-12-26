@@ -173,3 +173,12 @@ void fn_006c6320(int chat, int *request)
 		prev = item;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c6380
+void fn_006c6380(int *request)
+{
+	free((void *)request[7]);
+	free((void *)request[2]);
+	free((void *)request[3]);
+	free(request);
+}
