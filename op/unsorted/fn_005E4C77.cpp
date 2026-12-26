@@ -20,6 +20,16 @@ void fn_005e4d1c_use( tMetaMapSprite* p, const tMetaMapSprite& sprite )
 	new ((void*)p) tMetaMapSprite( sprite );
 }
 
+// MATCH-ONLY: never called; it makes VC6 emit tMetaMapNormalIcon's implicit copy constructor
+// (0x005e4cd5).
+void fn_005e4cd5_use( tMetaMapNormalIcon* p, const tMetaMapNormalIcon& icon )
+{
+	new ((void*)p) tMetaMapNormalIcon( icon );
+}
+
+// The copy constructor is implicit, as is the one of tMetaMapSprite below.
+// FUNCTION: STARFLEETOP 0x005e4cd5 ??0tMetaMapNormalIcon@@QAE@ABV0@@Z
+
 // The copy constructor is implicit: it stores the vftable after the members.
 // FUNCTION: STARFLEETOP 0x005e4d1c ??0tMetaMapSprite@@QAE@ABV0@@Z
 
@@ -42,6 +52,18 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 	fpMemberClass( pMemberClass ),
 	fpMemberFunction( pMemberFunction )
 {}
+
+// HYPOTHESIS: the elements are compared as tMetaMapNormalIcon: position, flag word and type.
+// FUNCTION: STARFLEETOP 0x005e4db9
+bool fn_005ea9ce_pred::operator()( const fn_005ea9ce_elem& elem )
+{
+	tMetaMapNormalIcon& mine = reinterpret_cast< tMetaMapNormalIcon& >( m_00 );
+	const tMetaMapNormalIcon& other = reinterpret_cast< const tMetaMapNormalIcon& >( elem );
+	if( mine.field_18.fn_005b69e9( other.field_18 ) && mine.field_4c == other.field_4c &&
+		mine.field_14 == other.field_14 )
+		return true;
+	return false;
+}
 
 // HYPOTHESIS: the third wrapper holds the same kind of vector as the second; 0x005e6469 calls the
 // folded push_back on it.

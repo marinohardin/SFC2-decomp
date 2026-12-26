@@ -258,3 +258,12 @@ bool fn_005ef938_object::fn_005efa59()
 	}
 	return false;
 }
+
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/tPanelMgr.h"
+
+// FUNCTION: STARFLEETOP 0x005efaf1
+void fn_005ef938_object::fn_005efaf1( int index )
+{
+	((tPanelMgr*)fn_00607d61())->fn_0060a500()->fn_005ed50e( index, 1 );
+}
