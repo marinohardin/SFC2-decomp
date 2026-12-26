@@ -30,6 +30,13 @@ public:
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
+	// HYPOTHESIS: 0x005d09fb files each file's CRC under its name in the map at +0x0c.
+	void fn_005d09fb( const std::vector<std::string>& files );
+	// HYPOTHESIS: 0x005d0aab's parameter types are not known; 0x005d037d passes its own on.
+	bool fn_005d0aab( int a, int b );
+	// HYPOTHESIS: 0x005d004c passes a path and a second string.
+	void fn_005d0bac( const std::string& param_1, const std::string& param_2 );
+
 protected:
 	// The constructor 0x005d0933 builds +0x0c with a map's _Tree::_Init (0x0055fd14) and +0x20 with
 	// tCRC32's constructor; the destructor 0x005d098d destroys them in reverse. The map's nodes are

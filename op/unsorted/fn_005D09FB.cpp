@@ -8,6 +8,8 @@
 #include "unsorted/fn_005f762d_object.h"
 #include "unsorted/fn_005d0e0c_tree.h"
 #include "unsorted/fn_004d2b75_map.h"
+#include "unsorted/tExtractor.h"
+#include "unsorted/tVerification.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
 
@@ -48,6 +50,21 @@ public:
 	int& fn_005d0d65(const std::string& key);
 	fn_005d0d65_result fn_005d0ed5(const fn_005d0d65_pair& value);
 };
+
+// HYPOTHESIS: returns a string made from another; the parameter's type is not known.
+std::string fn_005d11f8( const std::string& text );
+
+// FUNCTION: STARFLEETOP 0x005d09fb
+void tVerification::fn_005d09fb( const std::vector<std::string>& files )
+{
+	for( std::vector<std::string>::const_iterator file = files.begin(); file != files.end(); ++file )
+	{
+		tExtractor extractor;
+		std::string name = fn_005d11f8( extractor.GetFilenameFromFullPath( *file ) );
+
+		( (fn_005d0d65_map*)&field_0c )->fn_005d0d65( name ) = field_20.CalcFileCRC( *file );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x005d0d65
 int& fn_005d0d65_map::fn_005d0d65(const std::string& key)

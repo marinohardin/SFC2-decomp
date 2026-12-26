@@ -3,13 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: only the destructor is declared; the bytes show nothing else of the class.
-class tExtractor
-{
-public:
-	virtual ~tExtractor();
-	void* scalar_deleting_destructor(unsigned char flags);
-};
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/tExtractor.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0070e6c0
 void* tExtractor::scalar_deleting_destructor(unsigned char flags)
