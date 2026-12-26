@@ -142,6 +142,34 @@ void __fastcall fn_0072fe80(char *page, unsigned short size, unsigned long bytes
 	*(char **)block = 0;
 }
 
+// HYPOTHESIS: the two links at offsets 2 and 6 form a circular free list.
+// The low two bits of the size word are reserved for flags.
+// FUNCTION: STARFLEETOP 0x0072ff10
+unsigned short __fastcall fn_0072ff10(char *page, unsigned long size)
+{
+	char *first = page + 0x26;
+	char *last = first + ((page - first + size - 10) & 0xfff8);
+	*(unsigned short *)last = 1;
+	*(char **)(page + 0x0c) = first;
+	*(char **)(last + 2) = *(char **)(last + 6) = last;
+	*(char **)(page + 0x10) = last;
+	*(unsigned short *)(page + 0x14) = 16;
+	if ((page[0x0a] & 7) != 2)
+	{
+		unsigned short limit = *(unsigned short *)(*(char **)page + 0x2e) >> 2;
+		if (limit > 16)
+			*(unsigned short *)(page + 0x14) = (limit + 7) & 0xfff8;
+	}
+	unsigned short available = (unsigned short)(last - first);
+	*(unsigned short *)(last - 2) = available;
+	*(unsigned short *)first = available | 2;
+	*(char **)(first + 6) = last;
+	*(char **)(first + 2) = *(char **)(last + 2);
+	*(char **)(*(char **)(last + 2) + 6) = first;
+	*(char **)(last + 2) = first;
+	return *(unsigned short *)first & 0xfffc;
+}
+
 // HYPOTHESIS: a region with a 40-byte header. The result is returned in ax.
 // FUNCTION: STARFLEETOP 0x0072ff90
 unsigned short __fastcall fn_0072ff90(char *region, unsigned long size)
