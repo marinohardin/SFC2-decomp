@@ -12,6 +12,138 @@ int __fastcall fn_00734150(void *memory)
 	return fn_00734160(0, memory);
 }
 
+#include <windows.h>
+
+extern CRITICAL_SECTION g_00c81980;
+extern int g_00c7fe54;
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+extern unsigned long g_00c7fe98;
+extern unsigned long g_00c7fe8c;
+extern unsigned long g_00c7fe90;
+extern unsigned long g_0088e7d8;
+unsigned long fn_00732710();
+int fn_00732500(char *pool, char *start, unsigned long size, unsigned long flags, int trim);
+int fn_00734d70(char *pool, char *region, unsigned long size, int track);
+void fn_00734c90(char *pool);
+char *__fastcall fn_00734820(char *pool, char *start, unsigned long size);
+void __fastcall fn_00734940(char *pool, char *node);
+
+static inline unsigned long RegionPageSize()
+{
+	if (!g_00c7fe98)
+		g_00c7fe98 = fn_00732710();
+	return g_00c7fe98;
+}
+
+static inline char *FreeRegionEntry(char *base)
+{
+	char *entry = *(char **)base;
+	return ((unsigned long)entry & 1) ? 0 : entry;
+}
+
+// HYPOTHESIS: return a segment to the pool, coalescing contiguous
+// reservations. A marker of 16 identifies a standalone allocation.
+// FUNCTION: STARFLEETOP 0x00734160
+int __fastcall fn_00734160(char *pool, void *memory)
+{
+	int result = 1;
+	char *node = 0;
+	char *region = (char *)memory - 16;
+	unsigned long trim = 0;
+	if (pool)
+		pool = (pool[0x2a] & 0x11) ? *(char **)(pool + 0xd0) : 0;
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	unsigned long span = *(unsigned long *)region & ~1UL;
+	if (*(unsigned long *)(region + 0xc) == 16)
+	{
+		result = fn_00732500(pool, region, span, 0x2000, 0);
+		if (result)
+			g_00c7fe8c -= span;
+	}
+	else
+	{
+		unsigned long committed = *(unsigned long *)(region + 8);
+		g_00c7fe90 += committed;
+		char *next = *(char **)(region + 4) ? 0 : region + span;
+		if (*(unsigned long *)(region + 0xc))
+		{
+			char *prev = region - *(unsigned long *)(region + 0xc);
+			node = FreeRegionEntry(prev);
+			committed += *(unsigned long *)(prev + 8);
+			if (*(unsigned long *)(prev + 8) < *(unsigned long *)(node + 0xc))
+				trim = *(unsigned long *)(node + 0xc) + span;
+			else
+				*(unsigned long *)(prev + 8) += *(unsigned long *)(region + 8);
+			*(unsigned long *)(node + 0xc) += span;
+			span = *(unsigned long *)(node + 0xc);
+			if (*(char **)(region + 4))
+			{
+				*(char **)(*(char **)node + 4) = *(char **)(region + 4);
+				*(char **)(region + 4) = 0;
+				char *base = *(char **)node;
+				**(char ***)(base + 4) = base;
+			}
+			region = *(char **)node;
+		}
+		if (next)
+		{
+			if (!(*next & 1))
+			{
+				if (trim)
+					trim += *(unsigned long *)(next + 8);
+				else if (committed < span)
+					trim = span + *(unsigned long *)(next + 8);
+				else
+					*(unsigned long *)(region + 8) += *(unsigned long *)(next + 8);
+				committed += *(unsigned long *)(next + 8);
+				if (node)
+				{
+					unsigned long extra = *(unsigned long *)(FreeRegionEntry(next) + 0xc);
+					*(unsigned long *)(node + 0xc) += extra;
+					fn_00734940(pool, FreeRegionEntry(next));
+				}
+				else
+				{
+					node = FreeRegionEntry(next);
+					*(char **)node = region;
+					*(unsigned long *)(node + 0xc) += span;
+				}
+				span = *(unsigned long *)(node + 0xc);
+				if (*(char **)(next + 4))
+				{
+					*(char **)(region + 4) = *(char **)(next + 4);
+					*(char **)(next + 4) = 0;
+					**(char ***)(region + 4) = region;
+				}
+				next = *(char **)(region + 4) ? 0 : region + span;
+			}
+			if (next)
+				*(unsigned long *)(next + 0xc) = span;
+		}
+		if (!node)
+			node = fn_00734820(pool, region, span);
+		*(char **)region = node;
+		if (trim)
+		{
+			*(unsigned long *)(*(char **)node + 8) = trim;
+			if (fn_00734d70(pool, *(char **)node, RegionPageSize(), 0))
+			{
+				g_00c7fe90 += RegionPageSize() - committed;
+				if (trim != committed)
+				{
+					g_00c7fe8c += trim - RegionPageSize();
+					g_00c7fe8c += RegionPageSize() - committed;
+				}
+			}
+		}
+		if (g_00c7fe90 > g_0088e7d8)
+			fn_00734c90(pool);
+	}
+	LeaveCriticalSection(&g_00c81980);
+	return result;
+}
+
 #include <string.h>
 
 int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags);
@@ -59,7 +191,6 @@ char *__fastcall fn_00734820(char *pool, char *start, unsigned long size)
 	return fn_00734860(0, start, size, &g_0088e7b8, &g_00c7fe88);
 }
 
-extern unsigned long g_00c7fe8c;
 int __fastcall fn_00733b80(void *address, int error);
 char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *actual, unsigned long flags);
 
@@ -165,7 +296,6 @@ extern char *g_0088e7d0;
 extern unsigned long g_0088e7d4;
 extern unsigned long g_0088e7dc;
 extern int g_0088e7e4;
-extern unsigned long g_00c7fe90;
 char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size);
 int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
 
@@ -279,10 +409,6 @@ char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 	return fn_00734860(0, start, size, &g_0088e7d0, &g_00c7fe88);
 }
 
-extern unsigned long g_0088e7d8;
-extern unsigned long g_00c7fe98;
-unsigned long fn_00732710();
-int fn_00734d70(char *pool, char *region, unsigned long size, int track);
 
 // HYPOTHESIS: first try the unpooled chain, then the pool's list,
 // stopping once the tracked number of bytes reaches its target.
@@ -387,7 +513,6 @@ void fn_00734e70(char *pool, char *node)
 	}
 }
 
-int fn_00732500(char *pool, char *start, unsigned long size, unsigned long flags, int trim);
 
 // HYPOTHESIS: the requested length may change while extending the committed range.
 // FUNCTION: STARFLEETOP 0x00734ee0
@@ -417,19 +542,7 @@ failed:
 	return 0;
 }
 
-#include <windows.h>
-
-extern CRITICAL_SECTION g_00c81980;
-extern int g_00c7fe54;
-int fn_00733340(CRITICAL_SECTION *section, int *initialized);
 int fn_00732ce0(char *pool, unsigned long flags, LPSECURITY_ATTRIBUTES security);
-
-static inline unsigned long RegionPageSize()
-{
-	if (!g_00c7fe98)
-		g_00c7fe98 = fn_00732710();
-	return g_00c7fe98;
-}
 
 // HYPOTHESIS: the first extent contains the 16-byte header and leaves
 // room for at least one aligned 64K region.
