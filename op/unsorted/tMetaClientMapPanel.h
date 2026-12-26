@@ -206,6 +206,7 @@ public:
 	void fn_005e7d80( const tHexPoint& position );
 	void fn_005e7f60( const tPoint* point, const tRect* area );
 	void fn_005e800f( const tPoint* point, const tRect* area );
+	void fn_005e8376( long value );
 	// HYPOTHESIS: takes the hex 0x005e7925 filled in for a point; 0x005e800f uses no result of it.
 	void fn_005e843a( tMetaMapNormalHex& hex );
 	void fn_005e620c( long x, long y, bool* changed ); // HYPOTHESIS: 0x005e65e5 tests a position and 0x005e7925 turns it into a hex; argument types are not recovered.
