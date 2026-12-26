@@ -126,6 +126,14 @@ double &fn_005598e2_tree::fn_0055986f(const nDatabase::tID &_Kv)
 	return (*reinterpret_cast<double *>(_Ib.first._Node()->_Rest));
 }
 
+// The clear of the map's tree, over the range erase of fn_004859f4_tree.
+// FUNCTION: STARFLEETOP 0x005598ce
+template<> void fn_005598ce_tree::clear()
+{
+	fn_004859f4_tree* tree = (fn_004859f4_tree*)this;
+	tree->fn_004859f4( tree->begin(), fn_004859f4_tree::iterator( tree->m_head ) );
+}
+
 // FUNCTION: STARFLEETOP 0x005598e2
 fn_005598e2_tree::_Pairib fn_005598e2_tree::fn_005598e2(const nDatabase::tID &_V)
 {

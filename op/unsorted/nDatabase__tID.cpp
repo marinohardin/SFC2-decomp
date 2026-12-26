@@ -11,6 +11,8 @@
 
 #include "unsorted/fn_0055beb5_elem.h"
 #include "unsorted/fn_0055c1a4_tree.h"
+#include "unsorted/fn_0055b247_tree.h"
+#include "unsorted/fn_0055b36d_tree.h"
 
 // FUNCTION: STARFLEETOP 0x0055beb5
 fn_0055beb5_elem::fn_0055beb5_elem( const fn_0055beb5_elem& source ) : first( source.first ), second( source.second )
@@ -73,9 +75,21 @@ tStoresState& fn_0055c039_map::fn_0055c039( const nDatabase::tID& key )
 	return ((fn_0055c152_Pair*)&r.first._Ptr->_Value)->second;
 }
 
+// FUNCTION: STARFLEETOP 0x0055c0bc
+void fn_0055b247_tree::fn_0055c0bc()
+{
+	erase( iterator( m_head->left ), iterator( m_head ) );
+}
+
 // FUNCTION: STARFLEETOP 0x0055c0d0
 fn_0055beb5_elem::fn_0055beb5_elem( const nDatabase::tID& a, const std::string& b ) : first( a ), second( b )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x0055c13e
+void fn_0055b36d_tree::fn_0055c13e()
+{
+	erase( iterator( m_head->left ), iterator( m_head ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0055c152
