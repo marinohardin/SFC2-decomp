@@ -231,49 +231,81 @@ fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterato
 	}
 }
 
+#include "unsorted/fn_005ccdef_owner.h"
 
+// MATCH-ONLY: the library's _Destroy(), _Ufill() and fill() for the 0x8c-byte entries, for the insert
+// 0x005cd590, written out so that each call has the one symbol its address has.
+inline void fn_005cd590_destroy( fn_005cd525_elem* _F, fn_005cd525_elem* _L )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005ccab3_entry*)_F)->~fn_005ccab3_entry();
+}
 
+inline void fn_005cd590_ufill( fn_005cd525_elem* _F, unsigned int _N, const fn_005cd525_elem& _X )
+{
+	for ( ; 0 < _N; --_N, ++_F )
+		fn_005cdd54( (fn_005cddb9_elem*)_F, *(const fn_005cddb9_elem*)&_X );
+}
 
+inline void fn_005cd590_assign( fn_005ccab3_entry& _P, const fn_005ccab3_entry& _X )
+{
+	((fn_0055f15e_owner*)&_P.notify)->fn_0055f15e( *(const fn_0055f15e_owner*)&_X.notify );
+	_P.address = (nSwitch::tAddress*)_X.address;
+}
 
+inline void fn_005cd590_fill( fn_005cd525_elem* _F, fn_005cd525_elem* _L, const fn_005cd525_elem& _X )
+{
+	for ( ; _F != _L; ++_F )
+		fn_005cd590_assign( *(fn_005ccab3_entry*)_F, *(const fn_005ccab3_entry*)&_X );
+}
 
+fn_005ccab3_entry* fn_005cdc96( fn_005ccab3_entry* first, fn_005ccab3_entry* last, fn_005ccab3_entry* dest );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the library's vector insert of a count of copies, for the 0x8c-byte entries: the
+// position, the count and the entry. No path sets a return value; the int is the one the exact
+// caller 0x005ccdef hands on.
+// FUNCTION: STARFLEETOP 0x005cd590
+int fn_005ccdef_owner::fn_005cd590(int where, int count, int value)
+{
+#define _This ((fn_005cd525_layout*)this)
+#define _P ((fn_005cd525_elem*)where)
+#define _M ((unsigned int)count)
+#define _X (*(const fn_005cd525_elem*)value)
+	if ( (unsigned int)( _This->limit - _This->last ) < _M )
+	{
+		unsigned int _N = _This->size() + ( _M < _This->size() ? _This->size() : _M );
+		fn_005cd525_elem* _S = fn_005cd525_layout::allocate( _N );
+		fn_005cd525_elem* _Q = fn_005cd525_ucopy( _This->first, _P, _S );
+		fn_005cd590_ufill( _Q, _M, _X );
+		fn_005cd525_ucopy( _P, _This->last, _Q + _M );
+		fn_005cd590_destroy( _This->first, _This->last );
+		operator delete( _This->first );
+		_This->limit = _S + _N;
+		_This->last = _S + _This->size() + _M;
+		_This->first = _S;
+	}
+	else if ( (unsigned int)( _This->last - _P ) < _M )
+	{
+		fn_005cd525_ucopy( _P, _This->last, _P + _M );
+		fn_005cd590_ufill( _This->last, _M - ( _This->last - _P ), _X );
+		fn_005cd590_fill( _P, _This->last, _X );
+		_This->last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		fn_005cd525_ucopy( _This->last - _M, _This->last, _This->last );
+		fn_005cdc96( (fn_005ccab3_entry*)_P, (fn_005ccab3_entry*)( _This->last - _M ), (fn_005ccab3_entry*)_This->last );
+		fn_005cd590_fill( _P, _P + _M, _X );
+		_This->last += _M;
+	}
+	// MATCH-ONLY: never reached; without a return statement VC6 refuses the function.
+	if ( 0 )
+		return 0;
+#undef _This
+#undef _P
+#undef _M
+#undef _X
+}
 
 // HYPOTHESIS: the tree's single-element insert, as 0x004d2c20, for an int key.
 // FUNCTION: STARFLEETOP 0x005cd814
