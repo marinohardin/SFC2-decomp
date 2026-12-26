@@ -155,6 +155,83 @@ unsigned long __stdcall fn_007313f0(char *pool)
 	return total;
 }
 
+#include <windows.h>
+
+extern int g_00c7fe7c;
+void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
+void fn_00733610(char *pool);
+int __fastcall fn_007332b0(char *pool);
+void __fastcall fn_007332e0(char *pool);
+int __fastcall fn_007315d0(char *pool, char **state, int mode, int resume);
+
+// HYPOTHESIS: preserve the requested pool in state[1] and resume
+// from the current pool in state[8] when walking a linked set.
+// FUNCTION: STARFLEETOP 0x00731450
+int __stdcall fn_00731450(char *pool, char **state)
+{
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return -2;
+	}
+	if (!state[0])
+		state[1] = pool;
+	if (*(char **)(pool + 0xd0))
+		pool = state[0] ? state[8] : *(char **)(pool + 0xd0);
+	for (;;)
+	{
+		unsigned short lockFlags = *(unsigned short *)(pool + 0x2a);
+		if (lockFlags & 2)
+		{
+			if (lockFlags & 1)
+			{
+				if (!fn_007332b0(pool))
+					return -2;
+			}
+			else
+				EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+			if (!(*(long *)(pool + 0xb8))++)
+			{
+				if (pool[0x2a] & 2)
+				{
+					int spins = 50;
+					while (!g_00c7fe7c)
+					{
+						void **busy = (void **)(pool + 0xc0);
+						if (*busy && poolTakeToken(busy))
+							break;
+						if (!spins--)
+						{
+							fn_00733550();
+							spins = 50;
+						}
+					}
+				}
+			}
+		}
+		int result = fn_007315d0(pool, state, 1, 0);
+		if (pool[0x2a] & 2)
+		{
+			if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+			{
+				if (*(char **)(pool + 0xc8))
+					fn_00733610(pool);
+				*(long *)(pool + 0xc0) = 1;
+			}
+			if (pool[0x2a] & 1)
+				fn_007332e0(pool);
+			else
+				LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		}
+		if (result || *(char **)(pool + 0xcc) == *(char **)(pool + 0xd0))
+			return result;
+		pool = *(char **)(pool + 0xcc);
+		state[0] = 0;
+	}
+}
+
 int __fastcall fn_00731750(char *page, char **state);
 int __fastcall fn_00731800(char *region, char **state, int check);
 int __fastcall fn_00731900(char *region, char **state, int check);
@@ -543,13 +620,6 @@ int __fastcall fn_00731c80(char *region, char *pool, char *block)
 
 int __fastcall fn_00731ee0(char *pool);
 
-#include <windows.h>
-
-extern int g_00c7fe7c;
-void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
-void fn_00733610(char *pool);
-int __fastcall fn_007332b0(char *pool);
-void __fastcall fn_007332e0(char *pool);
 int fn_00731e90(char *pool);
 
 // HYPOTHESIS: traverse each pool once, holding its lock during the walk.
