@@ -47,3 +47,44 @@ int fn_006bd030(void **connection)
 	}
 	return 0;
 }
+
+int fn_006ba780(void **connection, const char *message, int report);
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
+void fn_006baa90(void **connection, int code, const char *message);
+int fn_006bfbb0(void **connection, int result, int fatal);
+int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type);
+
+// FUNCTION: STARFLEETOP 0x006bdc80
+int fn_006bdc80(void **connection, fn_006bf930_request *request, const char *message)
+{
+	char text[16];
+	if (fn_006ba780(connection, message, 1))
+		return 4;
+	if (strncmp(message, "\\npr\\", 5)) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	if (!fn_006ba840(connection, message, "\\profileid\\", text, 16)) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	int id = atoi(text);
+	void *callback = (void *)((int *)request)[3];
+	void *param = (void *)((int *)request)[4];
+	if (callback) {
+		int *reply = (int *)malloc(8);
+		if (!reply) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		reply[0] = 0;
+		reply[1] = id;
+		int result = fn_006bfc20(connection, callback, param, reply, request, 0);
+		if (result)
+			return result;
+	}
+	fn_006bfa60(connection, request);
+	return 0;
+}
