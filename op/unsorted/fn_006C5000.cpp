@@ -354,3 +354,12 @@ void fn_006c5a10(int chat, const char *channel)
 	if (entry)
 		entry[0xd8 / 4] = 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006c5a40
+int fn_006c5a40(int chat, const char *channel)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (!entry)
+		return 0;
+	return entry[0xd8 / 4];
+}
