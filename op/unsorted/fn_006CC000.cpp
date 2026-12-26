@@ -622,17 +622,16 @@ void fn_006ccd60(fn_006ccb20_record *record)
 		return;
 	FD_ZERO(&set);
 	FD_SET(record->field_00, &set);
-	for (;;)
+	while (1)
 	{
 		result = select(FD_SETSIZE, &set, 0, 0, &timeout);
 		if (result == SOCKET_ERROR || result == 0)
-			break;
-		int length = recvfrom(record->field_00, g_00c7ea68, sizeof(g_00c7ea68) - 1, 0, (sockaddr *)&from, &fromlen);
-		if (length != SOCKET_ERROR)
-		{
-			g_00c7ea68[length] = 0;
-			fn_006cd230(record, g_00c7ea68, &from);
-		}
+			return;
+		result = recvfrom(record->field_00, g_00c7ea68, sizeof(g_00c7ea68) - 1, 0, (sockaddr *)&from, &fromlen);
+		if (result == SOCKET_ERROR)
+			continue;
+		g_00c7ea68[result] = 0;
+		fn_006cd230(record, g_00c7ea68, &from);
 	}
 }
 
