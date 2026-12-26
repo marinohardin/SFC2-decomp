@@ -36,7 +36,7 @@ class tWeaponButtonBase : public tVariableBtn
 public:
 	tWeaponButtonBase();
 	// Inline: the destructors of the derived classes store the vftables themselves.
-	virtual ~tWeaponButtonBase() {}
+	virtual ~tWeaponButtonBase();
 	// 0x004d546e: the override of tVarImageBtn's slot 47; tWeaponButton's (0x004d5cc7) calls it.
 	virtual void vfunction48( int arg );
 	// 0x004d57ba (ret 4): the override of tVariableBtn's slot 53.
@@ -65,6 +65,12 @@ public:
 	c_tScrollBar_FieldA8 *field_1d0;
 	char field_1d4[0x1fc - 0x1d4];
 };
+
+// unsorted/fn_004D6000.cpp emits it.
+// FUNCTION: STARFLEETOP 0x004d6078
+inline tWeaponButtonBase::~tWeaponButtonBase()
+{
+}
 
 class tA3WeaponButton : public tWeaponButtonBase
 {

@@ -58,6 +58,13 @@ tFx_Base::tFx_Base()
 	field_0c = 0;
 }
 
+// Slot 11: the base ignores the two points and the value.
+// FUNCTION: STARFLEETOP 0x004ecdb2
+void tFx_Base::vfunction12(const tPoint3 &p, const tPoint3 &p2, float a)
+{
+	vfunction5();
+}
+
 // FUNCTION: STARFLEETOP 0x004ecdba
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.

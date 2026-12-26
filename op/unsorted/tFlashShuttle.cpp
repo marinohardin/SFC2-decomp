@@ -34,3 +34,8 @@ tFlashShuttle::tFlashShuttle()
 {
 	field_40 |= 8;
 }
+
+// The adjustor thunks of the deleting destructor, in the other bases' vftables.
+// FUNCTION: STARFLEETOP 0x004d6e73 ??_EtFlashShuttle@@WBBA@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004d6e7e ??_EtFlashShuttle@@WBJA@AEPAXI@Z

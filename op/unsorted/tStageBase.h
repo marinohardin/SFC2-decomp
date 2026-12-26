@@ -43,6 +43,7 @@ public:
 	// queued events off tEvtMgr; 0x006939b0 hands each to slot 30 first.
 	void fn_00693950();
 	void fn_006939b0();
+	void fn_004d3c51();	// 0x004d3c51
 	void fn_00694130();	// 0x00694130: slot 46 of the vftable 0x007b8924
 
 	char field_60[ 4 ];	// HYPOTHESIS: a pointer to an object the stage owns (0x006935b0)

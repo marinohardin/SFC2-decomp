@@ -40,3 +40,6 @@ void tHitNRunBtn::vfunction43( tPoint pt )
 		}
 	}
 }
+
+// The adjustor thunk of the deleting destructor, in the other base's vftable.
+// FUNCTION: STARFLEETOP 0x004d6e89 ??_EtHitNRunBtn@@WBBA@AEPAXI@Z
