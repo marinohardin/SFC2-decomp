@@ -40,6 +40,12 @@ inline tOptex::tGuard::~tGuard()
 namespace nDatabase
 {
 
+// FUNCTION: STARFLEETOP 0x007038e0
+tDatabase::tLockInfo::tLockInfo( int32u lockID, long param_2, tDatabaseObject* pObject )
+	: field_00( true ), field_04( lockID ), field_08( param_2 ), field_0c( pObject )
+{
+}
+
 // The release of the container at +0x48 and the two maps' erase calls that follow the guard are
 // not modelled yet (the member types are padding in Database.h).
 // FUNCTION: STARFLEETOP 0x00703af0

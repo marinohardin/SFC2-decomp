@@ -79,6 +79,58 @@ tGFSection& tGFSection::Copy( tGFSection& other )
 	return *this;
 }
 
+// FUNCTION: STARFLEETOP 0x00700d90
+void tGFSection::Empty()
+{
+	tGFItem* next;
+
+	for( tGFItem* item = GetFirst(); item != 0; item = next )
+	{
+		next = item->GetNext();
+		DeleteItem( item->GetName(), item->GetType() );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00700de0
+tGFItem* tGFSection::GetFirst( eGFItemType type )
+{
+	for( tGFItem* item = GetFirst(); item != 0; item = item->GetNext() )
+	{
+		if( item->GetType() == type )
+		{
+			return item;
+		}
+	}
+
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00700e20
+int tGFSection::GetEntryCount()
+{
+	int count = 0;
+
+	for( tGFEntry* entry = GetFirstEntry(); entry != 0; entry = entry->GetNextEntry() )
+	{
+		count++;
+	}
+
+	return count;
+}
+
+// FUNCTION: STARFLEETOP 0x00700e40
+int tGFSection::GetSectionCount()
+{
+	int count = 0;
+
+	for( tGFSection* section = GetFirstSection(); section != 0; section = section->GetNextSection() )
+	{
+		count++;
+	}
+
+	return count;
+}
+
 // MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
 // string's _Tidy stays a call for the value's constructor and for GetEntryValue's unused answer
 // and is expanded in the value's destructor, as in the original; what used that budget is not recovered.

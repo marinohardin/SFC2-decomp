@@ -126,4 +126,16 @@ tDatabase* tFileDatabaseMgr::Load(const tDatabaseInfo& info)
 }
 #line 128
 
+// FUNCTION: STARFLEETOP 0x00709580
+tDatabase* tFileDatabaseMgr::Load(int32 index)
+{
+    const tDatabaseInfo* info = GetDBInfo(index);
+    if (info)
+    {
+        return Load(*info);
+    }
+
+    return NULL;
+}
+
 } // namespace nDatabase

@@ -21,6 +21,11 @@ inline nDataStore::tBuffer::~tBuffer()
 namespace nDatabase
 {
 
+// FUNCTION: STARFLEETOP 0x00702e70
+tDatabaseObjectUpdate::tDatabaseObjectUpdate()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00702ef0
 tDatabaseObjectUpdate::tDatabaseObjectUpdate( const tDatabaseObject& object )
 {
