@@ -124,6 +124,37 @@ void fn_00733610(char *pool)
 	*(DWORD *)(pool + 0xc4) = 0;
 }
 
+char *__fastcall fn_00733d10(unsigned int index);
+int __fastcall fn_00735c10(const char *text, int retry, char *state, int *report);
+extern char g_0088e800[];
+
+// HYPOTHESIS: the first word of the report selects both the text and
+// the available responses. The jump table maps 2 and 19 to retry.
+// FUNCTION: STARFLEETOP 0x00733c90
+int __stdcall fn_00733c90(int *report)
+{
+	int code = *report;
+	if (!g_0088e800)
+		return 0;
+	int retry;
+	switch (code)
+	{
+	case 2: case 19:
+		retry = 1;
+		break;
+	case 3: case 4: case 5: case 6: case 7: case 8:
+	case 9: case 10: case 11: case 12: case 13: case 14:
+	case 16: case 17: case 18:
+		retry = 0;
+		break;
+	default:
+		retry = 0;
+		code = 1;
+	}
+	char *text = fn_00733d10(code);
+	return fn_00735c10(text, retry, g_0088e800, report);
+}
+
 // FUNCTION: STARFLEETOP 0x00733d10
 char *__fastcall fn_00733d10(unsigned int index)
 {
@@ -134,7 +165,6 @@ char *__fastcall fn_00733d10(unsigned int index)
 
 extern int g_00c7fe54;
 extern CRITICAL_SECTION g_00c81980;
-extern char g_0088e800[];
 unsigned long *__fastcall fn_00735b90(char *stack, int create);
 void __fastcall fn_00735bf0(char *stack, unsigned long *result);
 
