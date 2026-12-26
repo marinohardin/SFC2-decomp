@@ -10,6 +10,11 @@ namespace nDatabase { class tAccessViolationOnNonLockedObject : public nExceptio
 	{
 	public:
 		tAccessViolationOnNonLockedObject( const char* pDescription, const char* pFile, int32 lineNumber );
+#ifdef ACCESSVIOLATION_OUT_OF_LINE_COPY
+		// MATCH-ONLY: the compiler's implicit copy constructor (0x00705cd0), declared for the unit that names
+		// it only in the table of what it throws.
+		tAccessViolationOnNonLockedObject( const tAccessViolationOnNonLockedObject& other );
+#endif
 
 	protected:
 		const char* field_14;	// the constructor's first argument

@@ -1,4 +1,7 @@
 // Common/Database/Database.cpp
+#define DATABASEID_OUT_OF_LINE_COPY	// MATCH-ONLY: the ID's copy constructor is the out-of-line copy in unsorted/fn_00564870.cpp (0x00564909)
+#define ACCESSVIOLATION_OUT_OF_LINE_COPY	// MATCH-ONLY: as above, for the copy constructor at 0x00705cd0
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are the copies in unsorted/fn_00706000.cpp
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #include "Tiger/tstring.h"
 #include <time.h>
@@ -127,8 +130,7 @@ public:
 	void	init()	{ _Init(); }
 };
 
-// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase is called by the name it is
-// claimed under.
+// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase goes by the name it is claimed under.
 class fn_00703b10_tree : public fn_007061d0_tree
 {
 public:
@@ -145,8 +147,7 @@ public:
 };
 
 // MATCH-ONLY: the library's range erases, which the original expanded in the maps' destructors and
-// called in the database's. They end in the begin() the original shares between its trees
-// (0x006dc5c0), and call the single-element erase by the name it is claimed under.
+// called in the database's. They end in the begin() the original's trees share (0x006dc5c0).
 template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _F, iterator _L )
 {
 	if ( size() == 0 || _F != begin() || _L != end() )
@@ -265,8 +266,7 @@ tDatabase::tDatabase( tDatabaseStorage* storage )
 }
 
 // The destructors of the database's two maps are the compiler's own.
-// HYPOTHESIS: 0x00703b10 has the original's instructions; the SDK library's names for its calls to
-// 0x00706890 and 0x007064b0 are this map's _Erase and erase, which are claimed under other names.
+// HYPOTHESIS: 0x00703b10 is exact but for two names: this map's _Erase and erase are claimed under others.
 // FUNCTION: STARFLEETOP 0x00703b10 ??1?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x00703be0 ??1?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@std@@QAE@XZ
@@ -496,7 +496,7 @@ void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
 		std::vector< tDatabaseObject* >::iterator end = std::remove( objects.begin(), objects.end(), pActualObject );
 		objects.resize( end - objects.begin() );
 
-		fDatabaseStorage->Free( pActualObject->GetID() );
+		fDatabaseStorage->Free( tID( pActualObject->GetID(), 0 ) );
 		UnLock( pActualObject->GetID() );
 		fMasterIndex.erase( pActualObject->GetID() );
 

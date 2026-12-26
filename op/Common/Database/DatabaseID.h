@@ -21,6 +21,13 @@ public:
 	// Setup
 	tID();
 	tID( int32u objectID );
+#ifdef DATABASEID_OUT_OF_LINE_COPY
+	// MATCH-ONLY: the compiler's implicit copy constructor, declared for the units whose original calls
+	// it; the one copy the game kept is 0x00564909 (unsorted/fn_00564870.cpp).
+	tID( const tID& copy );
+	// The same constructor for the calls the original expands.
+	tID( const tID& copy, int ) : nDataStore::tStreamable( copy ), fObjectID( copy.fObjectID ) {}
+#endif
 	virtual ~tID();
 
 	// Operations
