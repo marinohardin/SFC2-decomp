@@ -17,18 +17,15 @@
 // HYPOTHESIS: the kinds of data an address element holds; the values are DirectPlay's.
 extern const GUID g_007bb068;	// the port
 extern const GUID g_007bb078;	// the internet address
+extern const GUID g_007bb088;	// the modem
+extern const GUID g_007bb098;	// the phone number
 extern const GUID g_007bb0a8;	// the service provider
-// HYPOTHESIS: DirectPlay's service providers for TCP/IP and IPX.
+// HYPOTHESIS: DirectPlay's service providers for the modem, TCP/IP and IPX.
+extern const GUID g_007bb0d8;
 extern const GUID g_007bb0f8;
 extern const GUID g_007bb108;
 
-// HYPOTHESIS: one element of a compound address; its size and fields fit DirectPlay's.
-struct fn_00618990_Element
-{
-	GUID f0;
-	unsigned long f10;
-	const void* f14;
-};
+#include "unsorted/fn_00618990_Element.h"
 
 // HYPOTHESIS: three kinds of 0x00618850's class (vftables 0x007b6630, 0x007b6634, 0x007b663c),
 // told apart by the number each gives its base; their names are not known.
@@ -54,15 +51,7 @@ public:
 	fn_00618990_Element m_28[3];
 };
 
-class fn_00618f70_owner : public fn_00618850_owner
-{
-public:
-	fn_00618f70_owner( const fn_00618850_elem* a1, int a2, const void* a3 );
-	void fn_00619080();
-
-	char fPad[0x4c];
-	std::vector< c_004329af_entry > m_70;
-};
+#include "unsorted/fn_00618f70_owner.h"
 
 // FUNCTION: STARFLEETOP 0x00618950
 fn_00618950_owner::fn_00618950_owner( const fn_00618850_elem* a1, int a2, const void* a3 )
@@ -169,6 +158,35 @@ void fn_00616700_Provider::fn_00618d60( std::vector< c_004329af_entry >* pEntrie
 		std::vector< CryptoPP::Integer >* pList = (std::vector< CryptoPP::Integer >*)&m_70;
 		pList->insert( pList->end(), 1, *(const CryptoPP::Integer*)&entry );
 	}
+}
+
+// Lists the parts of a modem address: the provider, the modem and the phone number.
+// MATCH-ONLY: the original assigns the strings through 0x0060f790, which the casts name.
+// FUNCTION: STARFLEETOP 0x00618df0
+void fn_00616700_Provider::fn_00618df0( fn_0060f640_str& modem, fn_0060f640_str& phone )
+{
+	*(CryptoPP::Integer*)&m_80 = *(const CryptoPP::Integer*)&modem;
+	*(CryptoPP::Integer*)&m_8c = *(const CryptoPP::Integer*)&phone;
+	m_24 = 0;
+
+	m_28[m_24].f0 = g_007bb0a8;
+	m_28[m_24].f10 = sizeof( GUID );
+	m_28[m_24].f14 = &g_007bb0d8;
+	m_24++;
+
+	m_28[m_24].f0 = g_007bb088;
+	m_28[m_24].f10 = modem.fn_0060f6e0() + 1;
+	m_28[m_24].f14 = modem.fn_0060f6d0();
+	m_24++;
+
+	m_28[m_24].f0 = g_007bb098;
+	m_28[m_24].f10 = phone.fn_0060f6e0() + 1;
+	m_28[m_24].f14 = phone.fn_0060f6d0();
+	m_24++;
+
+	if ( m_24 > 3 )
+		throw fn_00616000_Error( "Too many address elements", fn_00619a20_Context() );
+	m_18 = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x00618f70

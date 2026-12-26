@@ -3,7 +3,33 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+#include <stdio.h>
 #include <exception>
+#include <vector>
+
+#include "unsorted/fn_00618f70_owner.h"
+
+// Lists the serial ports that can be opened, COM1 to COM4.
+// FUNCTION: STARFLEETOP 0x00619080
+void fn_00618f70_owner::fn_00619080()
+{
+	m_70.clear();
+	for ( int i = 1; i < 5; i++ )
+	{
+		char name[12];
+		sprintf( name, "COM%d", i );
+		HANDLE port = CreateFile( name, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0 );
+		if ( port != INVALID_HANDLE_VALUE )
+		{
+			CloseHandle( port );
+			fn_00619a00_owner entry;
+			entry.m00.f0.fn_0060f810( name );
+			entry.m0c = i;
+			m_70.push_back( entry );
+		}
+	}
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00619190_owner
@@ -23,25 +49,7 @@ int * fn_00619190_owner::fn_00619190()
 
 // HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
 #include "unsorted/Integer.h"
-// The class is in the header above; empty lines keep the line numbers.
-
-
-
-
-
-
-
-
-
-// HYPOTHESIS: an unnamed class holding an Integer and a flag; 0x00619a00 is its assignment.
-class fn_00619a00_owner
-{
-public:
-	fn_00619a00_owner &operator=( const fn_00619a00_owner &other );
-
-	CryptoPP::Integer	m00;
-	bool	m0c;
-};
+#include "unsorted/fn_00619a00_owner.h"
 
 // FUNCTION: STARFLEETOP 0x00619a00
 fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other )

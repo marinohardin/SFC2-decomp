@@ -8,6 +8,7 @@
 
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/fn_00618850_owner.h"
+#include "unsorted/fn_00618990_Element.h"
 
 class c_004329af_entry;
 
@@ -27,8 +28,10 @@ public:
 	fn_00616700_Provider( const fn_00618850_elem* a1, int a2, const void* a3 );
 	void* fn_00618920();
 	void fn_00618d60( std::vector< c_004329af_entry >* pEntries );
+	void fn_00618df0( fn_0060f640_str& modem, fn_0060f640_str& phone );
 
-	char fPad[0x4c];
+	unsigned char m_24;	// HYPOTHESIS: the number of elements in use
+	fn_00618990_Element m_28[3];
 	std::vector< fn_00618d60_Entry > m_70;
 	fn_0060f640_str m_80;
 	fn_0060f640_str m_8c;
