@@ -366,3 +366,80 @@ void fn_006baae0(char *dest, int length)
 		dest[i] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[(unsigned)rand() % 62];
 	dest[i] = 0;
 }
+
+int fn_006bf590(SOCKET socket, unsigned long blocking);
+
+// FUNCTION: STARFLEETOP 0x006bab30
+int fn_006bab30(void **connection, fn_006bf930_request *request)
+{
+	int *state = (int *)*connection;
+	sockaddr_in address;
+	hostent *host;
+	if (!state[0x108 / 4]) {
+		state[0x1e8 / 4] = socket(AF_INET, SOCK_STREAM, 0);
+		if (state[0x1e8 / 4] == -1) {
+			fn_006baa90(connection, 5, "There was an error creating a socket.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (!fn_006bf590(state[0x1e8 / 4], 0)) {
+			fn_006baa90(connection, 5, "There was an error making a socket non-blocking.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		memset(&address, 0, sizeof(address));
+		address.sin_family = AF_INET;
+		if (bind(state[0x1e8 / 4], (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR) {
+			fn_006baa90(connection, 5, "There was an error binding a socket.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (listen(state[0x1e8 / 4], 5) == SOCKET_ERROR) {
+			fn_006baa90(connection, 5, "There was an error listening on a socket.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		int size = sizeof(address);
+		if (getsockname(state[0x1e8 / 4], (sockaddr *)&address, &size) == SOCKET_ERROR) {
+			fn_006baa90(connection, 5, "There was an error getting a socket's addres.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		state[0x1ec / 4] = address.sin_port;
+	}
+	else {
+		state[0x1e8 / 4] = -1;
+		state[0x1ec / 4] = 0;
+	}
+	state[0x1b8 / 4] = socket(AF_INET, SOCK_STREAM, 0);
+	if (state[0x1b8 / 4] == -1) {
+		fn_006baa90(connection, 5, "There was an error creating a socket.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	if (!fn_006bf590(state[0x1b8 / 4], 0)) {
+		fn_006baa90(connection, 5, "There was an error making a socket non-blocking.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	host = gethostbyname("gpcm.gamespy.com");
+	if (!host) {
+		fn_006baa90(connection, 5, "Could not resolve connection mananger host name.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	memset(&address, 0, sizeof(address));
+	address.sin_family = AF_INET;
+	address.sin_addr = *(in_addr *)host->h_addr;
+	address.sin_port = htons(29900);
+	if (connect(state[0x1b8 / 4], (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR &&
+		WSAGetLastError() != WSAEWOULDBLOCK && WSAGetLastError() != WSAEINPROGRESS) {
+		WSAGetLastError();
+		fn_006baa90(connection, 5, "There was an error connecting a socket.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	((int *)request)[5] = 1;
+	state[0x1bc / 4] = 1;
+	return 0;
+}
