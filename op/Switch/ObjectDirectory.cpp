@@ -3,6 +3,7 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   sdk-release (harness/units.json)
 
+#define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: slot 20 calls the <bool> assignment (0x005d8e25)
 #include "Switch/ObjectDirectory.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
@@ -22,6 +23,14 @@
 #include "unsorted/tLanguageTag.h"
 
 #include <list>
+
+// MATCH-ONLY: Thread.h's assignment, which the original expands for a long.
+template<> inline long tInterlockedScalar<long>::operator=( long value )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	return( SetVal( value ) );
+}
 
 // MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
 // declares it; the original inlines it.
@@ -98,92 +107,8 @@ inline fn_0072a7e0_vector::iterator fn_0072a7e0_vector::erase( iterator _P )
 	return _P;
 }
 
-// The SDK's inline tOptex members, which Optex.h only declares.
-inline bool tOptex::TryEnter()
-{
-	if( fUse == tThreadState::kIgnoreThreadObject )
-	{
-		return false;
-	}
-
-	if( fUseCriticalSections )
-	{
-		return false;
-	}
-
-	int32u threadId = ::GetCurrentThreadId();
-
-	bool thisThreadOwnsTheOptex = false;
-	int32u spinCount = fpSharedInfo->fSpinCount;
-
-	do
-	{
-		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
-
-		if( thisThreadOwnsTheOptex )
-		{
-			fpSharedInfo->fThreadId = threadId;
-			fpSharedInfo->fRecurseCount = 1;
-		}
-		else
-		{
-			if( fpSharedInfo->fThreadId == threadId )
-			{
-				::InterlockedIncrement( &fpSharedInfo->fLockCount );
-				fpSharedInfo->fRecurseCount++;
-				thisThreadOwnsTheOptex = TRUE;
-			}
-		}
-	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
-
-	return( thisThreadOwnsTheOptex );
-}
-
-inline void tOptex::Wait()
-{
-	::WaitForSingleObject( fEvent, INFINITE );
-}
-
-inline void tOptex::Enter()
-{
-	if( fUse == tThreadState::kIgnoreThreadObject )
-	{
-		return;
-	}
-
-	if( fUseCriticalSections )
-	{
-		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
-		return;
-	}
-
-	if( TryEnter() )
-	{
-		return;
-	}
-
-	int32u threadId = ::GetCurrentThreadId();
-
-	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
-	{
-		fpSharedInfo->fThreadId = threadId;
-		fpSharedInfo->fRecurseCount = 1;
-	}
-	else
-	{
-		if( fpSharedInfo->fThreadId == threadId )
-		{
-			fpSharedInfo->fRecurseCount++;
-		}
-		else
-		{
-			Wait();
-
-			fpSharedInfo->fThreadId = threadId;
-			fpSharedInfo->fRecurseCount = 1;
-		}
-	}
-}
+// Declared only: the original calls the game's copy (0x00461164).
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
 
 // MATCH-ONLY: the SDK's inline tAccessPointer and tSingleAccessWrapper members,
 // which their headers only declare; the original expands some of their calls.
@@ -231,6 +156,163 @@ inline tnPtrType* tAccessPointer<tnPtrType,tnPtrGuard>::operator->()
 	tOptex::tGuard lock( &fAccess );
 	return fPointer;
 }
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that
+// the calls the original keeps at the ends of 0x00729260, 0x00729480, 0x007296c0, 0x00729840 and
+// 0x007299b0 (tOptex's destructor, its guard) stay calls; what used that budget is not recovered.
+inline int fn_00729480_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// MATCH-ONLY: the guard, the access pointer's members and its destructor under names of their own.
+// The original expands ~tGuard in some places and calls the game's copy (0x00429a18) in others;
+// where it expands it, the functions below use these, so the unit emits no ~tGuard of its own.
+class fn_00729480_guard
+{
+public:
+	__forceinline fn_00729480_guard( tOptex* optex ) : fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+	__forceinline ~fn_00729480_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+private:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+template< typename tnPtrType >
+class fn_00729480_pointer
+{
+public:
+	fn_00729480_pointer( fn_00729480_pointer* )
+	{
+	}
+	~fn_00729480_pointer()
+	{
+		Done();
+	}
+	__forceinline tnPtrType* operator->()
+	{
+		fn_00729480_guard lock( (tOptex*)&fAccess );
+		return fPointer;
+	}
+	__forceinline void Done()
+	{
+		fn_00729480_guard lock( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		tnPtrType*		fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	tAccess			fAccess;
+	tnPtrType*		fPointer;
+	const tWrapper*	fPointerGuard;
+};
+
+// MATCH-ONLY: the same guard where the original expands its constructor and calls the destructor.
+class fn_007299b0_guard
+{
+public:
+	__forceinline fn_007299b0_guard( tOptex* optex ) : fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+	__forceinline ~fn_007299b0_guard()
+	{
+		( (tOptex::tGuard*)this )->tGuard::~tGuard();
+	}
+
+private:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+template< typename tnPtrType >
+class fn_007299b0_pointer
+{
+public:
+	__forceinline tnPtrType* operator->()
+	{
+		fn_007299b0_guard lock( (tOptex*)fAccess );
+		return fPointer;
+	}
+
+private:
+	int32u		fAccess[ sizeof( tOptex ) / 4 ];
+	tnPtrType*	fPointer;
+};
+
+// MATCH-ONLY: as fn_00729480_pointer, but the guard in its destructor is the SDK's, whose
+// constructor and destructor the original calls there.
+template< typename tnPtrType >
+class fn_007296c0_pointer
+{
+public:
+	fn_007296c0_pointer( fn_007296c0_pointer* )
+	{
+	}
+	~fn_007296c0_pointer()
+	{
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		tOptex::tGuard lock( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		tnPtrType*		fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	tAccess			fAccess;
+	tnPtrType*		fPointer;
+	const tWrapper*	fPointerGuard;
+};
 
 // MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) and Done (0x0072cae0) the original shares,
 // folded, with the directory's own wrappers; the evidence names only this one.
@@ -456,7 +538,7 @@ void tObjectDirectory::fn_slot28( const tAddress& address, fn_00727a40_owner* en
 // FUNCTION: STARFLEETOP 0x00729260
 void tObjectDirectory::fn_slot18( const tAddress& dest, int32 arg2, const nDataStore::tBuffer* arg3 )
 {
-	typedef tSingleAccessWrapper< std::vector< tSmartPtr<tPacket> > >::iPtr iPacketsPtr;
+	typedef fn_00729480_pointer< std::vector< tSmartPtr<tPacket> > > iPacketsPtr;
 
 	if( !( ( (const fn_00717300_owner&)dest ).fn_00717300() == f_c0 || ( (const fn_00717300_owner&)dest ).fn_00717300() == -1 ) )
 	{
@@ -470,24 +552,22 @@ void tObjectDirectory::fn_slot18( const tAddress& dest, int32 arg2, const nDataS
 		iJobs::iPtr packets = ( (iJobs&)f_164 ).Lock();
 		( (iPacketsPtr&)packets )->push_back( packet );
 		( (iPacketsPtr&)packets ).Done();
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
+		fn_00729480_budget( (const int*)this );
 	}
 	else
 		fn_slot17( packet.Get() );
-}
-
-// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that tOptex's
-// destructor at the end of 0x00729480 stays a call, as in the original; what used that budget is
-// not recovered.
-inline int fn_00729480_budget( const int* p )
-{
-	return p[0] + p[1] * p[2] + p[3] * p[4];
 }
 
 // The casts name the callees by the classes that claim them.
 // FUNCTION: STARFLEETOP 0x00729480
 void tObjectDirectory::fn_slot17( tPacket* packet )
 {
-	typedef tSingleAccessWrapper< std::vector< tDataHandler* > >::iPtr iHandlersPtr;
+	typedef fn_00729480_pointer< std::vector< tDataHandler* > > iHandlersPtr;
 
 	fn_00729480_budget( (const int*)packet );
 	fn_00729480_budget( (const int*)packet );
@@ -497,7 +577,11 @@ void tObjectDirectory::fn_slot17( tPacket* packet )
 		failed.ReportException();
 	}
 
-	iJobs::iPtr handlers = ( (iJobs&)f_114 ).Lock();
+	// MATCH-ONLY: Lock returns its pointer through a hidden argument; written out here, it can build
+	// the pointer class above in place.
+	typedef iHandlersPtr* (iJobs::*iHandlersLock)( iHandlersPtr* );
+	iJobs::iPtr (iJobs::*lock)() = &iJobs::Lock;
+	iHandlersPtr handlers = ( ( (iJobs&)f_114 ).*(iHandlersLock)lock )( &handlers );
 	if( !( ( (const fn_00717300_owner&)packet->field_8 ).fn_00717440() < ( (iHandlersPtr&)handlers )->size() ) )
 	{
 		nException::tValidationFailed failed( "packet->fAddress.GetObjectID() < pLocalObjectHandlers->size()", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 411 );
@@ -529,10 +613,13 @@ void tObjectDirectory::fn_slot20( void )
 void tObjectDirectory::fn_slot31( void )
 {
 	typedef std::vector< tSmartPtr<tLanguageTag> > iPackets;
-	typedef tSingleAccessWrapper< iPackets >::iPtr iPacketsPtr;
+	typedef fn_00729480_pointer< iPackets > iPacketsPtr;
 
 	fn_00729480_budget( (const int*)this );
-	iJobs::iPtr packets = ( (iJobs&)f_164 ).Lock();
+	fn_00729480_budget( (const int*)this );
+	typedef fn_007296c0_pointer< iPackets >* (iJobs::*iOwnerLock)( fn_007296c0_pointer< iPackets >* );
+	iJobs::iPtr (iJobs::*lock)() = &iJobs::Lock;
+	fn_007296c0_pointer< iPackets > packets = ( ( (iJobs&)f_164 ).*(iOwnerLock)lock )( &packets );
 	iPackets::iterator it = ( (iPacketsPtr&)packets )->begin();
 	while( it != ( (iPacketsPtr&)packets )->end() )
 	{
@@ -540,6 +627,13 @@ void tObjectDirectory::fn_slot31( void )
 		( (iPacketsPtr&)packets )->erase( it );
 	}
 	( (iPacketsPtr&)packets ).Done();
+	fn_00729480_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
 }
 
 // The casts name the callees by the classes that claim them.
@@ -549,8 +643,9 @@ void tObjectDirectory::fn_slot31( void )
 fn_00727a40_owner* tObjectDirectory::fn_slot29( const tUniqueName& name )
 {
 	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
-	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
+	typedef fn_00729480_pointer< iNames > iNamesPtr;
 
+	fn_00729480_budget( (const int*)this );
 	fn_00729480_budget( (const int*)this );
 	iJobs::iPtr names =( (iJobs&)f_e4 ).Lock();
 	iNames::iterator it = ( (iNamesPtr&)names )->find( name );
@@ -571,10 +666,12 @@ fn_00727a40_owner* tObjectDirectory::fn_slot29( const tUniqueName& name )
 void tObjectDirectory::fn_slot22( int32u arg )
 {
 	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
-	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
+	typedef fn_007299b0_pointer< iNames > iNamesPtr;
 
 	std::vector< int32u > closed;
-	iJobs::iPtr names = ( (iJobs&)f_e4 ).Lock();
+	typedef fn_007296c0_pointer< iNames >* (iJobs::*iOwnerLock)( fn_007296c0_pointer< iNames >* );
+	iJobs::iPtr (iJobs::*lock)() = &iJobs::Lock;
+	fn_007296c0_pointer< iNames > names = ( ( (iJobs&)f_e4 ).*(iOwnerLock)lock )( &names );
 	for( iNames::iterator it = ( (iNamesPtr&)names )->begin(); it != ( (iNamesPtr&)names )->end(); it++ )
 	{
 		fn_00727a40_owner* pNameInfo = it->second;
@@ -594,7 +691,7 @@ void tObjectDirectory::fn_slot22( int32u arg )
 	{
 		fn_slot27( ( (iNames::iterator&)*i )->second );
 	}
-	( (iNamesPtr&)names ).Done();
+	( (fn_00729480_pointer< iNames >&)names ).Done();
 }
 
 // FUNCTION: STARFLEETOP 0x00729c00
@@ -618,65 +715,4 @@ void tObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 	nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 635 );
 	failed.ReportException();
 }
-}
-
-// MATCH-ONLY: the SDK's inline tOptex::tGuard destructor, defined after its uses: the original
-// restores the exception state before its call (0x007286ee, 0x007291ee), as for one that may throw.
-inline tOptex::tGuard::~tGuard()
-{
-	if( fNeedToLeave )
-	{
-		fOptex->Leave();
-	}
-}
-
-// MATCH-ONLY: the SDK's inline tOptex destructor, defined after its uses: the original keeps the
-// exception state current for its call (0x00728f1d), as for one that may throw.
-inline tOptex::~tOptex()
-{
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections && fpSharedInfo != NULL )
-			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
-		if( fEvent != NULL )
-			::CloseHandle( fEvent );
-		if( fFileMapping == NULL )
-		{
-			delete fpSharedInfo;
-		}
-		else
-		{
-			::UnmapViewOfFile( fpSharedInfo );
-			::CloseHandle( fFileMapping );
-		}
-	}
-}
-
-// MATCH-ONLY: the SDK's inline tOptex::Leave, defined after its uses: the original calls it and
-// keeps the exception state of the guard around the call (0x007286ce).
-inline void tOptex::Leave()
-{
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections )
-		{
-			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
-		}
-		else
-		{
-			--fpSharedInfo->fRecurseCount;
-			if( fpSharedInfo->fRecurseCount > 0 )
-			{
-				::InterlockedDecrement( &fpSharedInfo->fLockCount );
-			}
-			else
-			{
-				fpSharedInfo->fThreadId = 0;
-				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
-				{
-					::SetEvent( fEvent );
-				}
-			}
-		}
-	}
 }

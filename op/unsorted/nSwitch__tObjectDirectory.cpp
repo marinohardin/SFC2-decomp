@@ -3,7 +3,14 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR	// MATCH-ONLY: the constructor below calls the <bool> one (0x005d8ef2)
 #include "Switch/ObjectDirectory.h"
+
+// MATCH-ONLY: Thread.h's constructor, which the original expands for a long.
+template<> inline tInterlockedType<long>::tInterlockedType( const long& value )
+{
+	fValue = value;
+}
 
 // MATCH-ONLY: the SDK's wrapper and smart pointer constructors, defined here because their
 // headers only declare them; the original inlines them.

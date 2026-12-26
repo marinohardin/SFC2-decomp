@@ -1,3 +1,4 @@
+#define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x0071d170 calls the <bool> assignment (0x005d8e25)
 #include "Switch/DataHandler.h"
 #include "Switch/Switch.h"
 #include "Common/Thread/ThreadPool.h"
@@ -118,11 +119,23 @@ void nSwitch::tDataHandler::fn_0071d090( int32u arg )
 	((fn_00715500_Object*)&f_7c)->fn_00715500( arg );
 }
 
+// MATCH-ONLY: the <bool> assignment of Thread.h under a name of its own, which 0x0071d0a0 expands.
+class fn_0071d0a0_flag : public tInterlockedScalar<bool>
+{
+public:
+	bool fn_set( bool value )
+	{
+		tResourceGuard::tGuard guard( fResourceGuard );
+
+		return( SetVal( value ) );
+	}
+};
+
 // HYPOTHESIS: sets the interlocked flag at +0x58, then replaces the smart pointer at +0xac.
 // FUNCTION: STARFLEETOP 0x0071d0a0
 void nSwitch::tDataHandler::fn_0071d0a0( tConstSmartPtr<tAddress> address )
 {
-	f_58 = true;
+	( (fn_0071d0a0_flag&)f_58 ).fn_set( true );
 	fMyAddress = const_cast<tAddress*>( address.Get() );
 }
 
