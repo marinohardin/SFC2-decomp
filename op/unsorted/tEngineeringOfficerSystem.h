@@ -17,6 +17,8 @@ public:
     // field_b4. The first two hand on to a system of the owner's.
     void fn_0043b7ba();
     void fn_0043b7d1();
+    // HYPOTHESIS: given no class by the symbol table; it reads the same system as the two above.
+    char fn_0043b7e8();
     // Takes one off the count of repairs; false when there is none left.
     bool fn_004182a8();
     // HYPOTHESIS: the symbol table gives 0x0043b86a no class. It lies between this class's
