@@ -91,12 +91,17 @@ template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}
 
-// The library's pop_back; the lock entries have no destructor to run.
+// The library's pop_back; the destroy leaves no code, since the lock entries have no destructor.
 template< class _Ty, class _A >
 inline void std::deque<_Ty, _A>::pop_back()
 {
 	if( !empty() )
 	{
+		size_type _Newoff = _Offset + _Size - 1;
+		size_type _Block = _Newoff / ( 4096 / sizeof( _Ty ) );
+		if( _Mapsize <= _Block )
+			_Block -= _Mapsize;
+		_Alval.destroy( _Map[ _Block ] + _Newoff % ( 4096 / sizeof( _Ty ) ) );
 		if( --_Size == 0 )
 		{
 			_Offset = 0;
@@ -215,6 +220,19 @@ template<> inline void tObjectVector::resize( size_type _N, nDatabase::tDatabase
 		( (fn_00571a58_owner *)this )->fn_005de471( (fn_00571a58_inner *)end(), _N - size(), (int)&_X );
 	else if ( _N < ( (tCoopThreadVector *)this )->size() )
 		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: the vector's _Destroy by the name the symbol table knows the folded copy
+// (0x006dfe40) under, for the push_back in AddObjectToDBIndex (0x00705900).
+class fn_00705900_vector : public tCoopThreadVector
+{
+public:
+	void	destroyRange( iterator _F, iterator _L )	{ _Destroy( _F, _L ); }
+};
+
+template<> __forceinline void tObjectVector::_Destroy( iterator _F, iterator _L )
+{
+	( (fn_00705900_vector *)this )->destroyRange( (tCoopThread **)_F, (tCoopThread **)_L );
 }
 
 namespace nDatabase
@@ -472,7 +490,7 @@ void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
 		validate_throw( pActualObject->IsLocked(), nException::tBaseException( "Attempt to delete DB object failed because is was not locked!", __FILE__, __LINE__ ) );
 		const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
 		validate_throw( allocID != kInvalidAllocatorID, nException::tBaseException( "Attempt to delete DB object failed allocID was invalid", __FILE__, __LINE__ ) );
-#line 476
+#line 494
 
 		std::vector< tDatabaseObject* >& objects = field_18[ allocID ];
 		std::vector< tDatabaseObject* >::iterator end = std::remove( objects.begin(), objects.end(), pActualObject );
@@ -513,7 +531,7 @@ void tDatabase::Lock( tDatabaseObject* pObject )
 // MATCH-ONLY: the validate carries line 279 in the exe.
 #line 279
 			validate( fAccess.CurThreadOwnsOptex() == false );
-#line 517
+#line 535
 			tWaitForObject::Wait( *pLockEvent, INFINITE );
 		}
 	} while( pObject->Lock( lockID ) == false );
@@ -555,7 +573,7 @@ void tDatabase::UnLock( const tID& id )
 // MATCH-ONLY: the validate carries line 447 in the exe.
 #line 447
 	validate( pActualObject );
-#line 559
+#line 577
 
 	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), pActualObject->GetLockID() );
 	if( it != fLocks.end() )
@@ -564,6 +582,50 @@ void tDatabase::UnLock( const tID& id )
 		pActualObject->UnLock();
 		CompactLocks();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00705690
+void tDatabase::CompactLocks()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	std::deque< tLockInfo >::iterator it = fLocks.begin();
+	while( it != fLocks.end() && it->field_00 == false )
+	{
+		fLocks.pop_front();
+		it = fLocks.begin();
+	}
+
+	std::deque< tLockInfo >::reverse_iterator rit = fLocks.rbegin();
+	while( rit != fLocks.rend() && rit->field_00 == false )
+	{
+		fLocks.pop_back();
+		rit = fLocks.rbegin();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00705780
+void tDatabase::RecoverObjectFromStorage( tDatabaseObject* pActualObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+// MATCH-ONLY: the validates carry lines 490, 492 and 493 in the exe.
+#line 490
+	validate( pActualObject );
+	const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
+	validate( allocID != kInvalidAllocatorID );
+	validate( pActualObject->GetID().IsValid() );
+#line 619
+
+	pActualObject->SetLockID( 0 );
+	AddObjectToDBIndex( pActualObject, allocID );
+}
+
+// FUNCTION: STARFLEETOP 0x00705900
+void tDatabase::AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID )
+{
+	field_2c[ pActualObject->GetID() ] = pActualObject;
+	field_18[ allocID ].push_back( pActualObject );
 }
 
 }

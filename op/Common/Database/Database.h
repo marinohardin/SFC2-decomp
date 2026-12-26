@@ -105,6 +105,7 @@ public:
 	virtual void UnLock( tDatabaseObject* pObject );	// 0x00705320
 	virtual void UnLock( const tID& id );	// 0x007054a0
 	virtual void UpdateObject( const tDatabaseObjectUpdate& update, bool unlock = true );
+	void RecoverObjectFromStorage( tDatabaseObject* pActualObject );	// 0x00705780
 protected:
 	virtual const tDatabaseObject* GetObjectA( const tID& id ) const;	// 0x00704120
 	virtual void Lock( tDatabaseObject* pObject );	// 0x00704a10
@@ -113,7 +114,7 @@ protected:
 	virtual void CompactLocks();	// 0x00705690
 
 	void OnTick( int32u context );	// 0x00703ea0
-	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );
+	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );	// 0x00705900
 
 	mutable tOptex			fAccess;	// GetObjectA, a const member, locks it
 	// The two maps' types are those the SDK library match gives their destructors (0x00703b10

@@ -134,6 +134,22 @@ namespace std
 			return iterator( _Offset + _Size, this );
 		}
 
+		// PORT: the compiler's own reverse_iterator takes the value type as well; the standard's
+		// takes the iterator alone.
+#if defined( _MSC_VER ) && _MSC_VER < 1300
+		typedef std::reverse_iterator<iterator, _Ty> reverse_iterator;
+#else
+		typedef std::reverse_iterator<iterator> reverse_iterator;
+#endif
+		reverse_iterator rbegin()
+		{
+			return reverse_iterator( end() );
+		}
+		reverse_iterator rend()
+		{
+			return reverse_iterator( begin() );
+		}
+
 		deque()
 			: _Mybase(), _Map( 0 ), _Mapsize( 0 ), _Offset( 0 ), _Size( 0 )
 		{}
@@ -168,7 +184,7 @@ namespace std
 		{
 			if( !empty() )
 			{
-				if( _Mapsize * 512 <= ++_Offset )
+				if( _Mapsize * ( 4096 / sizeof( _Ty ) ) <= ++_Offset )
 				{
 					_Offset = 0;
 				}
