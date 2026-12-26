@@ -211,3 +211,14 @@ void fn_006c5570(int chat)
 	if (state[0x380 / 4])
 		fn_006c1560((fn_006c1510_pool *)state[0x380 / 4]);
 }
+
+void fn_006c15e0(fn_006c1510_pool *pool, void *element);
+
+// FUNCTION: STARFLEETOP 0x006c55a0
+void fn_006c55a0(int chat, const char *channel)
+{
+	char entry[348];
+	memset(entry, 0, sizeof(entry));
+	strcpy(entry, channel);
+	fn_006c15e0((fn_006c1510_pool *)((int *)chat)[0x380 / 4], entry);
+}
