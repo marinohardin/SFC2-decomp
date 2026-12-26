@@ -520,7 +520,7 @@ int fn_006cdfe0()
 
 #include "unsorted/fn_00727a30_owner.h"
 
-// HYPOTHESIS: the next six lie in the address page of unsorted/fn_006CE000.cpp but were
+// HYPOTHESIS: the functions below lie in the address page of unsorted/fn_006CE000.cpp but were
 // compiled in this file: the original gives the lock's stack room to other locals, which this
 // compiler does only when it has seen the body of fn_006cdf60.
 
@@ -703,4 +703,44 @@ void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 	wait.tv_usec = (timeout % 1000) * 1000;
 	lock.fn_unlock();
 	::select(FD_SETSIZE, 0, &writeSet, 0, &wait);
+}
+
+// HYPOTHESIS: sends the data and gives the number of bytes that went out. 100001 is also the
+// answer when only a part was sent.
+// FUNCTION: STARFLEETOP 0x006ce750
+int fn_006cdf80_owner::fn_006ce750(const char* data, int length, int* sent)
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+		return 100011;
+	int count = ::send(m_20, data, length, 0);
+	if (count < 0)
+		return fn_006cdf60();
+	if (sent != 0)
+		*sent = count;
+	if (count < length)
+		return 100001;
+	return 0;
+}
+
+// HYPOTHESIS: receives data and gives the number of bytes that came in. 100015 is the answer
+// when nothing came because the other side closed, 100001 when the count is not length.
+// FUNCTION: STARFLEETOP 0x006ce800
+int fn_006cdf80_owner::fn_006ce800(char* data, int length, int* received)
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+		return 100011;
+	int count = ::recv(m_20, data, length, 0);
+	if (count < 0)
+		return fn_006cdf60();
+	if (count == 0)
+		return 100015;
+	if (received != 0)
+		*received = count;
+	if (count != length)
+		return 100001;
+	return 0;
 }
