@@ -274,6 +274,7 @@ public:
 
     void fn_0060a6fd();
     void fn_0060a796();
+    void fn_006093aa();
     void fn_006094a3();
     void fn_0060907d();
     void fn_00609107();
