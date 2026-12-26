@@ -20,6 +20,17 @@ void fn_007364d0(char *aDest, const char *aSource) throw();
 void fn_0040ec85(int size, void* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit call for a global; neither the global nor its class is identified.
+void fn_004078d2();
+
+// FUNCTION: STARFLEETOP 0x004078c6
+void fn_004078c6()
+{
+	atexit(fn_004078d2);
+}
+
 // HYPOTHESIS: a global std::string at 0x008931b0; its name is not known.
 // FUNCTION: STARFLEETOP 0x00407933
 // FUNCTION: STARFLEETOP 0x00407900

@@ -25,6 +25,17 @@ tEntityNameManager::~tEntityNameManager()
 	fn_00424d0d();
 }
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit call for a global; neither the global nor its class is identified.
+void fn_00424cf0();
+
+// FUNCTION: STARFLEETOP 0x00424ce4
+void fn_00424ce4()
+{
+	atexit(fn_00424cf0);
+}
+
 // HYPOTHESIS: a member of this class: it sits among its functions, reads the untouched bytes at
 // +0x44 as a flag and calls vtable slot 3, mLoadStringFile's file-name form.
 // FUNCTION: STARFLEETOP 0x00424cfa
