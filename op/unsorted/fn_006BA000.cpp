@@ -114,6 +114,38 @@ int fn_006ba8b0(void **connection, SOCKET socket, int *state)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006ba9e0
+int fn_006ba9e0(void **connection, const char *text, int *offset, char *key, char *value)
+{
+	text += *offset;
+	const char *start = text;
+	int ch, count;
+	if (*text++ != '\\') {
+failed:
+		fn_006baa90(connection, 1, "Parse Error.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	count = 0;
+	while ((ch = *text++) != '\\') {
+		if (!ch || count == 511)
+			goto failed;
+		*key++ = ch;
+		++count;
+	}
+	*key = 0;
+	count = 0;
+	while ((ch = *text++) != '\\' && ch) {
+		if (count == 511)
+			goto failed;
+		*value++ = ch;
+		++count;
+	}
+	*value = 0;
+	*offset += text - start - 1;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006baa90
 void fn_006baa90(void **connection, int code, const char *message)
 {
