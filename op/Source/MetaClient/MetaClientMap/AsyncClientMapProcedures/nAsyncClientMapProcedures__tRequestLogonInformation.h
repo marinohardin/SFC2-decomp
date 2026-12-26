@@ -10,16 +10,7 @@
 #include "Switch/AsyncProcedure.h"
 
 class fn_005e5bd7_class;
-
-// HYPOTHESIS: the object the procedure owns at +0x48; its class is not identified. The
-// destructor (0x005e0fc6) deletes it through slot 1 of its vftable, so slot 0 is another
-// virtual.
-class fn_005e0fc6_owned
-{
-public:
-	virtual void vfunction0();
-	virtual ~fn_005e0fc6_owned();
-};
+class tMessageDialog;
 
 namespace nAsyncClientMapProcedures { class tRequestLogonInformation : public nSwitch::tAsyncProcedure
 	{
@@ -37,11 +28,14 @@ namespace nAsyncClientMapProcedures { class tRequestLogonInformation : public nS
 		// HYPOTHESIS: the callbacks for the messages the constructor registers, 5 and 6.
 		void fn_005e100b( const nDataStore::tBuffer* buffer );
 		void fn_005e10a6( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: a member, as 0x005e10a6 calls it on itself after it changes the dialog.
+		void fn_005e151a();
 
 	protected:
 		void* field_44;
-		fn_005e0fc6_owned* field_48;
-		// HYPOTHESIS: the types; the constructor (0x005e0f0d) sets both to 0.
+		// The dialog 0x005e10a6 shows while the logon is retried; the destructor deletes it.
+		tMessageDialog* field_48;
+		// The number of retries the server's request allows, and the number made.
 		int32 field_4c;
 		int32 field_50;
 	};

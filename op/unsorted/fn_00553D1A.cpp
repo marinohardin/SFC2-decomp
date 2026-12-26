@@ -3,23 +3,23 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <vector>
+#include "unsorted/fn_00553d1a_owner.h"
+// The classes are in the header above; empty lines keep the line numbers.
 
-// HYPOTHESIS: neither the owner nor the element is known; the bytes give a vector at 0x10 whose
-// elements are 0xf8 bytes.
-struct fn_00553d1a_elem
-{
-	char pad00[0xf8];
-};
 
-class fn_00553d1a_owner
-{
-public:
-	fn_00553d1a_elem* fn_00553d1a();
 
-	char pad00[0x10];
-	std::vector< fn_00553d1a_elem > m_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00553d1a
 fn_00553d1a_elem* fn_00553d1a_owner::fn_00553d1a()
