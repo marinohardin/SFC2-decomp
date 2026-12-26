@@ -43,6 +43,11 @@ tCharacterLogOnRelayCreator* tCharacterLogOnRelayCreator::scalar_deleting_destru
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x005f17a2
+tCharacterLogOnRelayCreator::~tCharacterLogOnRelayCreator()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005f17ad
 tCharacterLogOnRelayC* tCharacterLogOnRelayCreator::fn_005f17ad()
 {

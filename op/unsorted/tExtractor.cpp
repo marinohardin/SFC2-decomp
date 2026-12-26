@@ -11,6 +11,11 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x0070e6b0
+tExtractor::tExtractor()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0070e6c0
 void* tExtractor::scalar_deleting_destructor(unsigned char flags)
 {
@@ -20,4 +25,9 @@ void* tExtractor::scalar_deleting_destructor(unsigned char flags)
 	if (flags & 1)
 		::operator delete(this);
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0070e6e0
+tExtractor::~tExtractor()
+{
 }

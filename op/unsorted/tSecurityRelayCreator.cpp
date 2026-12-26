@@ -38,6 +38,11 @@ tSecurityRelayCreator* tSecurityRelayCreator::scalar_deleting_destructor( unsign
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x00607098
+tSecurityRelayCreator::~tSecurityRelayCreator()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x006070a3
 tSecurityRelayC *tSecurityRelayCreator::fn_006070a3()
 {

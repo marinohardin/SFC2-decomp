@@ -5,6 +5,11 @@
 
 #include "unsorted/tMetaClientBriefing.h"
 
+// FUNCTION: STARFLEETOP 0x00600396
+tMetaClientBriefing::tMetaClientBriefing()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0060039f
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
@@ -14,4 +19,9 @@ tMetaClientBriefing* tMetaClientBriefing::scalar_deleting_destructor( unsigned c
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x006003bb
+tMetaClientBriefing::~tMetaClientBriefing()
+{
 }

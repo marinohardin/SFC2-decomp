@@ -2,6 +2,11 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
+// FUNCTION: STARFLEETOP 0x0054eeb2
+nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054eee0
 nStoredProcedureArguments::tTakeCensusRequest::tTakeCensusRequest(tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, int32 param_3, int32 param_4)
 	: nSwitch::tRequestWithResponse(replyAddress, param_2)

@@ -4,10 +4,14 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d41f_Object.h"
+#include "unsorted/tBrowser.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdcd; its name is not known.
+// FUNCTION: STARFLEETOP 0x00726bb0
+fn_0074d41f_Object g_00c7fdcd;
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00726bd0 is not defined in a unit yet.
 void fn_00726bd0();
 
@@ -31,3 +35,9 @@ fn_0074d41f_Object g_00c7fdd1;
 // FUNCTION: STARFLEETOP 0x00726c80
 // FUNCTION: STARFLEETOP 0x00726c70
 fn_0074d8ad_Object g_00c7fdd0;
+
+// HYPOTHESIS: the original's body is empty and shared with other classes.
+// FUNCTION: STARFLEETOP 0x00726ca0
+void tBrowser::vfunction43( tString &s )
+{
+}
