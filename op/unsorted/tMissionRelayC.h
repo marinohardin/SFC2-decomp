@@ -10,6 +10,7 @@
 #include "unsorted/tRelay.h"
 
 class fn_005efe60_object;
+namespace nStoredProcedureArguments { class tPushMatchedMission; }
 
 class tMissionRelayC : public tRelay
 {
@@ -20,6 +21,9 @@ public:
 	// HYPOTHESIS: slot 3 of the vtable (0x007b546c); kept as a new virtual under its old symbol.
 	virtual bool vfunction4();
 	void fn_005f0306( int32u value );
+	// HYPOTHESIS: this class's, from its place in the unit; 0x005ebfbe passes it the request it has
+	// read, by value, and the answer of 0x005ee15c.
+	void fn_005f032d( nStoredProcedureArguments::tPushMatchedMission request, bool accepted );
 
 protected:
 	int32u field_d0;

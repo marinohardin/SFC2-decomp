@@ -8,6 +8,7 @@
 #include "Common/Log/LogStream.h"
 #include "Common/Thread/AccessPointer.h"
 #include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_005cf073_owner.h"
 #include "unsorted/fn_005eca87_class.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/nAsyncClientMissionProcedures__tDisplayCampaignEvent.h"
@@ -21,6 +22,7 @@
 // HYPOTHESIS: the object at 0x00898c28 is the application, as in unsorted/fn_0040C26C.cpp.
 class fn_0040c28c_object;
 extern fn_0040c28c_object g_00898c28;
+extern char g_00c38458;		// "ASCIICharacterSet"
 
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
@@ -80,4 +82,42 @@ void nAsyncClientMissionProcedures::tDisplayCampaignEvent::fn_005ebb29()
 			( (tPanelMgr*)fn_00607d61() )->fn_00609ed4();
 		}
 	}
+}
+
+// Shows the event when its second value is the player's; otherwise passes its name on and gives
+// a message.
+// MATCH-ONLY: the casts name the folded getter of the name's string (0x005cf073) by its one symbol.
+// FUNCTION: STARFLEETOP 0x005ebc34
+void nAsyncClientMissionProcedures::tDisplayCampaignEvent::fn_005ebc34()
+{
+	bool own = ( (const tHexPoint&)field_4c ).fn_005e8f21() == ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa4b();
+
+	if( own )
+		fn_005ebb29();
+	else
+	{
+		fn_005eca87_class name( ( (const tHexPoint&)field_4c ).fn_005e8f21(), ( (const tHexPoint&)field_4c ).fn_0055f269() );
+		if( !( (std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() )->empty() )
+			( (tPanelMgr*)fn_00607d61() )->fn_00609ef7( *(std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() );
+
+		if( g_00c38458 )
+			fn_00607d61()->fn_0060a4b8( std::string( "Dr\374cken Sie die Leertaste, um fortzufahren..." ), 0xff );
+		else
+			fn_00607d61()->fn_0060a4b8( std::string( "Hit spacebar to continue..." ), 0xff );
+	}
+}
+
+// Passes the event's name on and gives a message.
+// FUNCTION: STARFLEETOP 0x005ebda5
+void nAsyncClientMissionProcedures::tDisplayCampaignEvent::fn_005ebda5()
+{
+	const tHexPoint& event = (const tHexPoint&)field_4c;
+	fn_005eca87_class name( event.fn_005e8f21(), event.fn_0055f269() );
+	if( !( (std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() )->empty() )
+		( (tPanelMgr*)fn_00607d61() )->fn_00609ef7( *(std::string*)( (fn_005cf073_owner&)name ).fn_005cf073() );
+
+	if( g_00c38458 )
+		fn_00607d61()->fn_0060a4b8( std::string( "Dr\374cken Sie die Leertaste, um fortzufahren..." ), 0xff );
+	else
+		fn_00607d61()->fn_0060a4b8( std::string( "Hit spacebar to continue..." ), 0xff );
 }
