@@ -11,7 +11,7 @@ namespace CryptoPP { class PolynomialMod2; }
 namespace CryptoPP { class GF2NP
 {
 public:
-	virtual bool IsUnit( const PolynomialMod2& a ) const;
+	virtual bool IsUnit( const CryptoPP::PolynomialMod2& a ) const;
 };
 }
 

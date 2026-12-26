@@ -20,14 +20,15 @@ void fn_0040eba7(tString *value, tSFCStream &buf, unsigned char flags, char *nam
 // message's.
 #include "unsorted/tLogMessage.h"
 #define m_14 field_14
+#endif
 
-class C_0060c486 : public tLogMessage
-{
-public:
-#else
 class C_0060c486
+#ifdef TSTRINGMESSAGE_ON_TLOGMESSAGE
+    : public tLogMessage
+#endif
 {
 public:
+#ifndef TSTRINGMESSAGE_ON_TLOGMESSAGE
     virtual ~C_0060c486();
 #endif
     virtual tString &vfunction1();

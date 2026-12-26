@@ -65,7 +65,6 @@ public:
 	// HYPOTHESIS: 0x005ff35b passes it such an index and what a ship cache answers. The function
 	// pops four words, so its real form is the second one: the 100.0 and 0.0 that 0x005ff35b's text
 	// hands to 0x00541a1a are its last two arguments. The first form is only for that call.
-	void fn_005ff505( long index, float value );
 	void fn_005ff505( long index, float value, float param_3, float param_4 );
 
 protected:

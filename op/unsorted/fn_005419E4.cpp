@@ -34,15 +34,15 @@ nDatabase::tID fn_005419ed_owner::fn_005419ed() const
 	return m_0c;
 }
 
-// HYPOTHESIS: the owning class is not known; only the float at +0x48 is read.
-class fn_00541a1a_owner
-{
-public:
-	float fn_00541a1a() const;
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00541a1a_owner.h"
 
-	char	pad_00[0x48];
-	float	field_48;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00541a1a
 float fn_00541a1a_owner::fn_00541a1a() const

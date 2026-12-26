@@ -153,13 +153,13 @@ inline unsigned int fn_005ff141_size( const fn_005717f7_vector& ids )
 	return ids.m_first == 0 ? 0 : ids.m_last - ids.m_first;
 }
 
-// HYPOTHESIS: a member of tServCharacter::tShipCache, declared apart because that header is widely
-// included; it takes two floats and answers one.
-class fn_00541a1a_owner
-{
-public:
-	float fn_00541a1a( float param_1, float param_2 );
-};
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_00541a1a_owner.h"
+
+
+
+
+
 
 // MATCH-ONLY: the depth of 1 expands the pointers' and guards' members and leaves the tOptex and
 // tGuard members they reach as calls. The casts name the folded operator* (0x00604259) by its one
@@ -207,7 +207,7 @@ void tPlayerInfoPanel::fn_005ff35b()
 	for( std::vector< tServCharacter::tShipCache >::iterator ship = ( (std::vector< tServCharacter::tShipCache >&)*(tAccessPointer< int, int >&)ships ).begin();
 		ship != ( (std::vector< tServCharacter::tShipCache >&)*(tAccessPointer< int, int >&)ships ).end() && i < 3; ++ship, ++i )
 	{
-		fn_005ff505( i, ( (fn_00541a1a_owner*)ship )->fn_00541a1a( 100.0f, 0.0f ) );
+		fn_005ff505( i, ( (fn_00541a1a_owner*)ship )->fn_00541a1a(), 100.0f, 0.0f );
 		fn_005ff5bb( i );
 	}
 }
