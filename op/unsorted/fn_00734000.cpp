@@ -162,6 +162,115 @@ void fn_00734990(char *pool, unsigned long reserved, unsigned long committed)
 
 extern char *g_0088e7d0;
 
+extern unsigned long g_0088e7d4;
+extern unsigned long g_0088e7dc;
+extern int g_0088e7e4;
+extern unsigned long g_00c7fe90;
+char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size);
+int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
+
+// HYPOTHESIS: a set low bit stores the size directly instead of a
+// descriptor. Extend the last reservation or link a new one at the end.
+// FUNCTION: STARFLEETOP 0x00734a20
+char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, unsigned long flags)
+{
+	unsigned long need = (size + 0xffff) & 0xffff0000;
+	char **head, **freeList;
+	if (pool)
+	{
+		head = (char **)(pool + 0x8c);
+		freeList = (char **)(pool + 0x74);
+	}
+	else
+	{
+		if (!(flags & 0x80) && g_00c7fe8c + need > g_0088e7dc && !fn_00733b80(0, 19))
+			return 0;
+		head = &g_0088e7d0;
+		freeList = &g_00c7fe88;
+	}
+	if (!start && !fn_00734860(pool, 0, need, 0, freeList))
+		return 0;
+	if (g_0088e7e4)
+	{
+		if (!previous)
+			previous = *(char **)(*head + 4);
+		if (previous == *head)
+			previous = 0;
+	}
+	char *region;
+	for (;;)
+	{
+		char *address = start;
+		if (!address)
+		{
+			if (previous)
+			{
+				address = *(char **)previous;
+				unsigned long value = *(unsigned long *)address;
+				address += (value & 1) ? value & ~1UL : *(unsigned long *)(value + 0xc);
+			}
+			size = need > g_0088e7d4 ? need : g_0088e7d4;
+		}
+		else
+			size = need;
+		region = fn_007323b0(pool, address, need, &size, flags);
+		if (region)
+			break;
+		if (start)
+			return 0;
+		if (previous)
+		{
+			previous = *(char **)(previous + 4);
+			if (previous == *head)
+				previous = 0;
+		}
+		if (!address)
+			return 0;
+	}
+	region = (char *)(((unsigned long)region + 0xffff) & 0xffff0000);
+	size &= 0xffff0000;
+	if (previous)
+	{
+		char *base = *(char **)previous;
+		if (!(*base & 1))
+		{
+			char *node = (*base & 1) ? 0 : *(char **)base;
+			unsigned long current = *(unsigned long *)(base + 8);
+			unsigned long reserved = *(unsigned long *)(node + 0xc);
+			if (current < reserved && !fn_00734e10(base, current, reserved, 1))
+				base = 0;
+			if (base == *(char **)previous)
+			{
+				region = base;
+				*(unsigned long *)(node + 0xc) += size;
+				*(unsigned long *)(region + 8) += size;
+			}
+		}
+		if (region != *(char **)previous)
+		{
+			char *node = fn_00734820(pool, region, size);
+			*(char **)region = node;
+			*(long *)(region + 0xc) = 0;
+			*(unsigned long *)(region + 8) = *(unsigned long *)(node + 0xc);
+			*(char **)(region + 4) = *(char **)(*(char **)previous + 4);
+			*(char **)(*(char **)previous + 4) = 0;
+			**(char ***)(region + 4) = region;
+		}
+		*(unsigned long *)(previous + 0xc) += size;
+	}
+	else
+	{
+		char *node = fn_00734820(pool, region, size);
+		*(char **)region = node;
+		*(char **)(region + 4) = fn_00734c50(pool, region, size);
+		*(unsigned long *)(region + 8) = *(unsigned long *)(node + 0xc);
+		*(long *)(region + 0xc) = 0;
+	}
+	g_00c7fe90 += size;
+	g_00c7fe8c += size;
+	return (*region & 1) ? 0 : *(char **)region;
+}
+
 // FUNCTION: STARFLEETOP 0x00734c50
 char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 {
@@ -172,7 +281,6 @@ char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 
 extern unsigned long g_0088e7d8;
 extern unsigned long g_00c7fe98;
-extern unsigned long g_00c7fe90;
 unsigned long fn_00732710();
 int fn_00734d70(char *pool, char *region, unsigned long size, int track);
 
@@ -279,7 +387,6 @@ void fn_00734e70(char *pool, char *node)
 	}
 }
 
-extern unsigned long g_0088e7dc;
 int fn_00732500(char *pool, char *start, unsigned long size, unsigned long flags, int trim);
 
 // HYPOTHESIS: the requested length may change while extending the committed range.
