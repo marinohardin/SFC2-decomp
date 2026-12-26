@@ -129,6 +129,40 @@ namespace WONAPI { template<> class SmartPtr< SendMsgOp >
 		SendMsgOp* m_value;
 	};
 }
+
+// The reference the receive operations hand out: the library's code expands the release in its
+// destructor.
+namespace WONAPI { template<> class SmartPtr< fn_0046de63_Object >
+	{
+	public:
+		SmartPtr() : m_value( 0 ) {}
+		SmartPtr( fn_0046de63_Object* value ) :
+			m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
+		{
+		}
+		SmartPtr( const SmartPtr& other ) :
+			m_value( other.m_value ?
+				( ::InterlockedIncrement( reinterpret_cast< LONG* >( other.m_value ) + 1 ), other.m_value ) : 0 )
+		{
+		}
+		fn_0046de63_Object* get() const { return m_value; }
+		~SmartPtr()
+		{
+			if( m_value )
+				fn_release( m_value );
+		}
+		// MATCH-ONLY: the body of 0x0046de63, which is claimed in another unit, for the places that
+		// expand it.
+		static void fn_release( fn_0046de63_Object* object )
+		{
+			if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )
+				delete object;
+		}
+
+	private:
+		fn_0046de63_Object* m_value;
+	};
+}
 #endif
 
 // MATCH-ONLY: unused; with three declarations fewer above this point VC6 swaps two reloads in
@@ -210,6 +244,16 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 		{
 			field_50[ 1 ] = true;
 		}
+
+	protected:
+		// MATCH-ONLY: the constructor without data, as 0x006cedb0 expands it: it calls SocketOp's.
+		SendBytesOp( fn_0046de63_Object* socket ) :
+			SocketOp( reinterpret_cast< long >( socket ) ),
+			field_54( 0, 0 ),
+			field_60( 0 )
+		{
+			field_50[ 1 ] = true;
+		}
 #endif
 
 	private:
@@ -227,9 +271,20 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 	public:
 		// HYPOTHESIS: the parameters' names.
 		SendMsgOp( fn_0046de63_object* data, long param_2 );	// 0x005d8845
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+		SendMsgOp( fn_0046de63_object* data, fn_0046de63_Object* socket ) :
+			SendBytesOp( socket ),
+			field_64( reinterpret_cast< SendMsgOp* >( data ) )
+		{
+		}
+#endif
 
 	private:
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+		SmartPtr< SendMsgOp > field_64;
+#else
 		SmartPtr< fn_0046de63_Object > field_64;
+#endif
 	};
 }
 
@@ -263,5 +318,25 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		char field_a0[ 0x04 ];
 	};
 }
+
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+// Name and base from the exe's RTTI; 0x006cefc0 expands the constructor and allocates 0x6c bytes.
+// HYPOTHESIS: the parameter and the members' types; only the constructor's stores are known.
+namespace WONAPI { class RecvCRMsgOp : public WONAPI::SocketOp
+	{
+	public:
+		RecvCRMsgOp( fn_0046de63_Object* socket ) :
+			SocketOp( reinterpret_cast< long >( socket ) ),
+			field_54( 0 )
+		{
+			field_50[ 0 ] = true;
+		}
+
+	private:
+		WriteBuffer field_54;
+		SmartPtr< fn_0046de63_Object > field_68;
+	};
+}
+#endif
 
 #endif

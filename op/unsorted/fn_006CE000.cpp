@@ -59,6 +59,43 @@ public:
 	fn_006e0520_owner* mPtr;
 };
 
+// HYPOTHESIS: the caller's counted pointer that receives the data.
+// MATCH-ONLY: two classes for what is surely one: 0x006cee90 expands the release of the old object
+// and 0x006cefc0 calls it (0x0046de63, whose body is in another unit).
+class fn_006cee90_ref
+{
+public:
+	fn_006cee90_ref& operator=(fn_0046de63_Object* object)
+	{
+		if (mPtr != object)
+		{
+			if (mPtr)
+				WONAPI::SmartPtr< fn_0046de63_Object >::fn_release(mPtr);
+			mPtr = object ? (::InterlockedIncrement(reinterpret_cast<LONG*>(object) + 1), object) : 0;
+		}
+		return *this;
+	}
+
+	fn_0046de63_Object* mPtr;
+};
+
+class fn_006cefc0_ref
+{
+public:
+	fn_006cefc0_ref& operator=(fn_0046de63_Object* object)
+	{
+		if (mPtr != object)
+		{
+			if (mPtr)
+				mPtr->fn_0046de63();
+			mPtr = object ? (::InterlockedIncrement(reinterpret_cast<LONG*>(object) + 1), object) : 0;
+		}
+		return *this;
+	}
+
+	fn_0046de63_Object* mPtr;
+};
+
 // HYPOTHESIS: the socket that runs the operations; its class is unknown, and it is counted, since
 // the operations hold a counted pointer to it.
 class fn_006ceb80_owner : public fn_0046de63_Object
@@ -66,6 +103,9 @@ class fn_006ceb80_owner : public fn_0046de63_Object
 public:
 	int fn_006ceb80(const fn_006cf290_object& address, int a2);
 	int fn_006cec70(fn_0046de63_object* data, int a2);
+	int fn_006cedb0(fn_0046de63_object* data, int a2);
+	int fn_006cee90(fn_006cee90_ref& data, int a2);
+	int fn_006cefc0(fn_006cefc0_ref& data, int a2);
 };
 
 // HYPOTHESIS: connects to the address and gives the operation's result. The operation
@@ -105,4 +145,37 @@ public:
 WONAPI::SmartPtr< fn_0046de63_Object > fn_006ced70_owner::fn_006ced70()
 {
 	return field_68;
+}
+
+// HYPOTHESIS: sends the data as a message and gives the operation's result.
+// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006ceb80. The
+// same with operator new declared throw().
+// FUNCTION: STARFLEETOP 0x006cedb0
+int fn_006ceb80_owner::fn_006cedb0(fn_0046de63_object* data, int a2)
+{
+	fn_006ceb80_ref op(reinterpret_cast<fn_006e0520_owner*>(new WONAPI::SendMsgOp(data, this)));
+	op->fn_006e0900(a2);
+	return op->m30;
+}
+
+// HYPOTHESIS: receives a message into data and gives the operation's result.
+// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0.
+// FUNCTION: STARFLEETOP 0x006cee90
+int fn_006ceb80_owner::fn_006cee90(fn_006cee90_ref& data, int a2)
+{
+	fn_006ceb80_ref op(reinterpret_cast<fn_006e0520_owner*>(new WONAPI::RecvMsgOp(0, this)));
+	if ((unsigned char)op->fn_006e0900(a2))
+		data = reinterpret_cast<WONAPI::RecvMsgOp*>(op.mPtr)->fn_005d86d8().get();
+	return op->m30;
+}
+
+// HYPOTHESIS: as 0x006cee90, with the operation RecvCRMsgOp, which fn_006ced70_owner is.
+// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0.
+// FUNCTION: STARFLEETOP 0x006cefc0
+int fn_006ceb80_owner::fn_006cefc0(fn_006cefc0_ref& data, int a2)
+{
+	fn_006ceb80_ref op(reinterpret_cast<fn_006e0520_owner*>(new WONAPI::RecvCRMsgOp(this)));
+	if ((unsigned char)op->fn_006e0900(a2))
+		data = reinterpret_cast<fn_006ced70_owner*>(op.mPtr)->fn_006ced70().get();
+	return op->m30;
 }
