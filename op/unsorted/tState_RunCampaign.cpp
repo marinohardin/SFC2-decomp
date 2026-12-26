@@ -61,6 +61,16 @@ void fn_emit_00479bbe( tState_RunCampaign *state )
 
 // FUNCTION: STARFLEETOP 0x00479bbe ??1tState_RunCampaign@@UAE@XZ
 
+// HYPOTHESIS: the atexit registration of the global state object; the destructor wrapper at 0x00479c50
+// is not defined in a unit yet.
+void fn_00479c50();
+
+// FUNCTION: STARFLEETOP 0x00479c44
+void fn_00479c44()
+{
+	atexit(fn_00479c50);
+}
+
 // HYPOTHESIS: __stdcall and the void* return follow the other state getters (0x00473c34).
 // FUNCTION: STARFLEETOP 0x00479c5a
 void* __stdcall fn_00479c5a()
