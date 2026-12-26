@@ -22,6 +22,9 @@ public:
 	int fn_006ce030();
 	int fn_006ce1e0(unsigned short port, bool reuseAddress);
 	int fn_006ce330(const fn_006ce330_address& address);
+	int fn_006ce420(int backlog);
+	int fn_006ce4c0(unsigned int timeout);
+	void fn_006ce5f0(unsigned int timeout);
 	int fn_006ce8c0();
 
 	char	pad04[4];

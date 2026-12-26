@@ -520,7 +520,7 @@ int fn_006cdfe0()
 
 #include "unsorted/fn_00727a30_owner.h"
 
-// HYPOTHESIS: the next three lie in the address page of unsorted/fn_006CE000.cpp but were
+// HYPOTHESIS: the next six lie in the address page of unsorted/fn_006CE000.cpp but were
 // compiled in this file: the original gives the lock's stack room to other locals, which this
 // compiler does only when it has seen the body of fn_006cdf60.
 
@@ -625,4 +625,82 @@ int fn_006cdf80_owner::fn_006ce330(const fn_006ce330_address& address)
 	if (::connect(m_20, (sockaddr*)((fn_00727a30_owner*)&address)->fn_00727a30(), sizeof(sockaddr)) == SOCKET_ERROR)
 		return fn_006cdf60();
 	return 0;
+}
+
+// HYPOTHESIS: makes the socket listen. 100011 is the answer for a socket that is not open,
+// 100014 the one for a datagram socket; their names are unknown.
+// FUNCTION: STARFLEETOP 0x006ce420
+int fn_006cdf80_owner::fn_006ce420(int backlog)
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+		return 100011;
+	if (m_24 == 1)
+		return 100014;
+	if (::listen(m_20, backlog) != 0)
+		return fn_006cdf60();
+	return 0;
+}
+
+// HYPOTHESIS: waits at most timeout milliseconds for a connection to be made or to fail.
+// FUNCTION: STARFLEETOP 0x006ce4c0
+int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+		return 100011;
+	SOCKET s = m_20;
+	lock.fn_unlock();
+
+	fd_set writeSet;
+	fd_set exceptSet;
+	FD_ZERO(&writeSet);
+	FD_ZERO(&exceptSet);
+	FD_SET(s, &writeSet);
+	FD_SET(s, &exceptSet);
+
+	timeval wait;
+	wait.tv_sec = timeout / 1000;
+	wait.tv_usec = (timeout % 1000) * 1000;
+	int ready = ::select(FD_SETSIZE, 0, &writeSet, &exceptSet, &wait);
+
+	int error = 0;
+	int length = sizeof(error);
+	::getsockopt(m_20, SOL_SOCKET, SO_ERROR, (char*)&error, &length);
+	if (error != 0)
+		return error;
+	if (FD_ISSET(s, &exceptSet))
+	{
+		if (error == 0)
+			return 100016;
+		return error;
+	}
+	if (ready != 1)
+		return 100001;
+	return 0;
+}
+
+// HYPOTHESIS: waits at most timeout milliseconds until the socket can be written to.
+// FUNCTION: STARFLEETOP 0x006ce5f0
+void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
+{
+	if (timeout == 0)
+		return;
+
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+		return;
+
+	fd_set writeSet;
+	FD_ZERO(&writeSet);
+	FD_SET(m_20, &writeSet);
+
+	timeval wait;
+	wait.tv_sec = timeout / 1000;
+	wait.tv_usec = (timeout % 1000) * 1000;
+	lock.fn_unlock();
+	::select(FD_SETSIZE, 0, &writeSet, 0, &wait);
 }

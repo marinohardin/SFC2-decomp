@@ -13,6 +13,7 @@ public:
 	fn_006cdde0_owner(CRITICAL_SECTION* section);
 	~fn_006cdde0_owner();
 	void fn_006cdde0();
+	void fn_unlock();
 
 	CRITICAL_SECTION* mSection;
 	unsigned int mCount;
@@ -31,6 +32,14 @@ inline fn_006cdde0_owner::~fn_006cdde0_owner()
 		::LeaveCriticalSection(mSection);
 		--mCount;
 	}
+}
+
+// HYPOTHESIS: leaves the section before the end of the scope, as fn_006e0530_lock's member does:
+// 0x006ce4c0 and 0x006ce5f0 leave it once there, and nothing is left of the destructor's loop.
+inline void fn_006cdde0_owner::fn_unlock()
+{
+	::LeaveCriticalSection(mSection);
+	mCount = 0;
 }
 
 #endif	// fn_006cdde0_owner_h
