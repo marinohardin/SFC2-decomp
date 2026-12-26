@@ -181,3 +181,36 @@ void fn_00734e70(char *pool, char *node)
 		}
 	}
 }
+
+extern unsigned long g_0088e7dc;
+int fn_00732500(char *pool, char *start, unsigned long size, unsigned long flags, int trim);
+char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *actual, unsigned long flags);
+int __fastcall fn_00733b80(void *address, int error);
+
+// HYPOTHESIS: the requested length may change while extending the committed range.
+// FUNCTION: STARFLEETOP 0x00734ee0
+int fn_00734ee0(char *pool, char *start, unsigned long size, unsigned long *requested, unsigned long flags)
+{
+	if (*requested <= size)
+	{
+		if (*requested < size)
+		{
+			if (!fn_00732500(pool, start + *requested, size - *requested, flags, 1))
+				goto failed;
+			g_00c7fe8c += *requested - size;
+		}
+	}
+	else
+	{
+		unsigned long extra = *requested - size;
+		if (!(flags & 0x80) && g_00c7fe8c + extra > g_0088e7dc && !fn_00733b80(0, 19))
+			goto failed;
+		if (!fn_007323b0(pool, start + size, extra, &extra, flags))
+			goto failed;
+		*requested = size + extra;
+		g_00c7fe8c += extra;
+	}
+	return 1;
+failed:
+	return 0;
+}
