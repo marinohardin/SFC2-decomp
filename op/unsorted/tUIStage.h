@@ -73,11 +73,20 @@ public:
 	virtual void vfunction45();
 	virtual void vfunction46();
 	virtual void vfunction47();
+#ifdef TMAINSTAGE_FN_00674A00	// MATCH-ONLY: only the defining unit sees them
+	virtual void vfunction48();
+	// HYPOTHESIS: 0x00674840 asks these two for the object of an id before it makes one itself.
+	virtual tVisObject* vfunction49( int id );
+	virtual tVisObject* vfunction50( int id );
+#endif
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
 #ifdef TMAINSTAGE_FN_00674A00	// MATCH-ONLY: only the defining unit sees it
 	// HYPOTHESIS: takes out the children of an object; of the stage itself, all but the kept one.
 	void fn_00674a00( tVisObject *object );
+	// HYPOTHESIS: connects a notifiee to the object of an id; with no such object yet, it files
+	// the pair in the map at +0x48c.
+	void fn_00674a30( class tNotifiee *notifiee, int id, tString &name );
 #endif
 	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
 	bool fn_00673aa0( c_tListBox_Base_Event *event );

@@ -16,7 +16,12 @@ public:
 	void fn_00674250( int id );	// HYPOTHESIS: makes the object of an id
 	tVisGroup *fn_00674780( int id );	// HYPOTHESIS: the same search among the groups
 	// HYPOTHESIS: 0x00674840 makes the object of an id under a parent; the last three arguments are not known.
+#ifdef C_00C690D0_OBJECT_FN_00674800
+	// MATCH-ONLY: hands on to tMainStage's member, the name 0x00674840 is claimed under.
+	inline tVisObject *fn_00674840( int id, c_00c690d0_Object *parent, int a, int b, int c );
+#else
 	tVisObject *fn_00674840( int id, c_00c690d0_Object *parent, int a, int b, int c );
+#endif
 	void fn_006746d0( int a, int b );
 #ifdef C_00C690D0_OBJECT_FN_00674800	// MATCH-ONLY: only the defining unit sees it
 	// HYPOTHESIS: the object of an id, made under the parent when there is none.
