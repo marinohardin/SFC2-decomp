@@ -133,3 +133,11 @@ int fn_006c5330(int chat, int id)
 	}
 	return count;
 }
+
+int fn_006c5430(int chat, int id);
+
+// FUNCTION: STARFLEETOP 0x006c5410
+int fn_006c5410(int chat, int id)
+{
+	return fn_006c5430(chat, id) != -1;
+}
