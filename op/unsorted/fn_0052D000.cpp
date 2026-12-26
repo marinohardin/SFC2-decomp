@@ -181,16 +181,16 @@ struct fn_0052da2a_data
 	int	m_151c;
 };
 
-class fn_0052da2a_owner
-{
-public:
-	void fn_0052da2a(bool a1);
-	void fn_0052da42(bool a1);
+#include "unsorted/fn_0052da2a_owner.h"
 
-	char	pad00[0x50];
-	fn_00534950_object *	m_50;
-	fn_0052da2a_data *	m_54;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052da2a
 void fn_0052da2a_owner::fn_0052da2a(bool a1)

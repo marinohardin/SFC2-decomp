@@ -10,10 +10,13 @@
 // map<char, eMapObjectType>. Each has an _Erase of its own, so the original's maps differ in type;
 // the key and value types are not recovered, and the four are written on that one map's tree.
 // tMap is the class derived from this one that names the map's own _Erase, as eraseRight.
+typedef std::map<char, eMapObjectType>::_Imp fn_0060fd00_imp;
 template<class tMap>
-class fn_0060fd00_tree : public std::map<char, eMapObjectType>::_Imp
+class fn_0060fd00_tree : public fn_0060fd00_imp
 {
 public:
+	// MATCH-ONLY: __forceinline, for 0x0060f950, which expands four of these.
+	__forceinline fn_0060fd00_tree() :fn_0060fd00_imp(std::less<char>(), false, std::allocator<eMapObjectType>() ) {}
 	// MATCH-ONLY: the library's _Erase, which the original expanded here.
 	void	eraseNodes( _Nodeptr root )
 	{

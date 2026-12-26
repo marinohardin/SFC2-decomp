@@ -28,91 +28,91 @@ public:
 
 // HYPOTHESIS: reports the caught error's text (slot 1); the argument type is a guess.
 void fn_006123b0( const char* pText );
-// HYPOTHESIS: a DirectPlay COM interface (this is pushed, methods are __stdcall); slots 7 and 8
-// fit IDirectPlay4::DeletePlayerFromGroup and DestroyGroup.
-class fn_00616000_DirectPlayObject
-{
-public:
-	virtual long __stdcall v0();
-	virtual long __stdcall v1();
-	// HYPOTHESIS: slot 2 fits IUnknown::Release.
-	virtual unsigned long __stdcall Release();
-	virtual long __stdcall v3();
-	virtual long __stdcall v4();
-	virtual long __stdcall v5();
-	virtual long __stdcall v6();
-	virtual long __stdcall v7( int a, int b );
-	virtual long __stdcall v8( int a );
-	virtual long __stdcall v9();
-	virtual long __stdcall v10();
-	virtual long __stdcall v11();
-	virtual long __stdcall v12();
-	virtual long __stdcall v13();
-	// HYPOTHESIS: slot 14 fits IDirectPlay4::GetCaps (caps, flags).
-	virtual long __stdcall GetCaps( void* pCaps, unsigned long flags );
-	virtual long __stdcall v15();
-	virtual long __stdcall v16();
-	virtual long __stdcall v17();
-	// HYPOTHESIS: slot 18 fits IDirectPlay4::GetPlayerAddress (player, data, size).
-	virtual long __stdcall GetPlayerAddress( int player, void* pData, unsigned long* pSize );
-	virtual long __stdcall v19();
-	// HYPOTHESIS: slot 20 fits IDirectPlay4::GetPlayerData (player, data, size, flags).
-	virtual long __stdcall GetPlayerData( int player, void* pData, unsigned long* pSize, unsigned long flags );
-	virtual long __stdcall v21();
-	// HYPOTHESIS: slot 22 fits IDirectPlay4::GetSessionDesc (data, size); 0x8877001e is DPERR_BUFFERTOOSMALL.
-	virtual long __stdcall GetSessionDesc( void* pData, unsigned long* pSize );
-	virtual long __stdcall v23();
-	virtual long __stdcall v24();
-	virtual long __stdcall v25();
-	// HYPOTHESIS: slot 26 fits IDirectPlay4::Send (from, to, flags, data, size); "Send failed".
-	virtual long __stdcall Send( int from, int to, int flags, void* pData, unsigned long size );
-	virtual long __stdcall v27();
-	virtual long __stdcall v28();
-	// HYPOTHESIS: slot 29 fits IDirectPlay4::SetPlayerData (player, data, size, flags).
-	virtual long __stdcall SetPlayerData( int player, void* pData, unsigned long size, unsigned long flags );
-	virtual long __stdcall v30();
-	// HYPOTHESIS: slot 31 fits IDirectPlay4::SetSessionDesc (data, flags).
-	virtual long __stdcall SetSessionDesc( void* pDesc, unsigned long flags );
-	virtual long __stdcall v32();
-	virtual long __stdcall v33();
-	virtual long __stdcall v34();
-	virtual long __stdcall v35();
-	virtual long __stdcall v36();
-	virtual long __stdcall v37();
-	// HYPOTHESIS: slot 38 fits IDirectPlay4::InitializeConnection (connection, flags).
-	virtual long __stdcall InitializeConnection( void* pConnection, unsigned long flags );
-	virtual long __stdcall v39();
-	virtual long __stdcall v40();
-	virtual long __stdcall v41();
-	virtual long __stdcall v42();
-	virtual long __stdcall v43();
-	virtual long __stdcall v44();
-	virtual long __stdcall v45();
-	virtual long __stdcall v46();
-	virtual long __stdcall v47();
-	virtual long __stdcall v48();
-	// HYPOTHESIS: slot 49 fits IDirectPlay4::SendEx; "SendEx failed".
-	virtual long __stdcall SendEx( int from, int to, int flags, void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID );
-};
+#include "unsorted/fn_00616000_DirectPlayObject.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-// HYPOTHESIS: thrown with the failing result; its constructor is 0x00614460.
-class fn_00614460_Error
-{
-public:
-	fn_00614460_Error( long hr, const char* pName, const fn_00619a20_Context& context );
-	fn_00614460_Error( const fn_00614460_Error& other );
-	virtual ~fn_00614460_Error();
-	virtual const char* v1();
-	char fData[0x1c];
-};
 
-// HYPOTHESIS: the global at 0x00c3b62c; 0x00614330 returns a value kept once in +0x154.
-class fn_00614330_Owner
-{
-public:
-	long fn_00614330();
-};
-extern fn_00614330_Owner* g_00c3b62c;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/fn_00614460_Error.h"
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/fn_00614330_Owner.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: a received message: two longs, the data size, then the data.
 struct fn_00616470_Message
@@ -131,53 +131,53 @@ struct fn_006161f0_Message
 	char fData[4];
 };
 
-// HYPOTHESIS: 0x00616540 hands the session description it read to this member function.
-class fn_00613f80_Target
-{
-public:
-	void fn_00613f80( void* pDesc );
-};
+#include "unsorted/fn_00613f80_Target.h"
 
-// HYPOTHESIS: the layout of DirectPlay's DPNAME (size, flags left unwritten, short and long
-// name).
-struct fn_006166c0_Name
-{
-	unsigned long fSize;
-	unsigned long fFlags;
-	const char* fShortName;
-	const char* fLongName;
-};
 
-// HYPOTHESIS: a DirectPlay lobby COM interface; slot 5 fits IDirectPlayLobby::EnumAddress
-// (callback, address, size, context).
-class fn_00616000_LobbyObject
-{
-public:
-	virtual long __stdcall v0();
-	virtual long __stdcall v1();
-	// HYPOTHESIS: slot 2 fits IUnknown::Release.
-	virtual unsigned long __stdcall Release();
-	virtual long __stdcall v3();
-	virtual long __stdcall v4();
-	virtual long __stdcall EnumAddress( int ( __stdcall *pCallback )( const GUID& guid, unsigned long size, const void* pData, void* pContext ), const void* pAddress, unsigned long size, void* pContext );
-	virtual long __stdcall v6();
-	virtual long __stdcall v7();
-	// HYPOTHESIS: slot 8 fits IDirectPlayLobby::GetConnectionSettings (application, data, size).
-	virtual long __stdcall GetConnectionSettings( unsigned long appId, void* pData, unsigned long* pSize );
-	virtual long __stdcall v9();
-	virtual long __stdcall v10();
-	virtual long __stdcall v11();
-	// HYPOTHESIS: slot 12 fits IDirectPlayLobby::SetConnectionSettings (flags, application, data).
-	virtual long __stdcall SetConnectionSettings( unsigned long flags, unsigned long appId, void* pSettings );
-	virtual long __stdcall v13();
-	virtual long __stdcall v14();
-	// HYPOTHESIS: slot 15 fits IDirectPlayLobby3::ConnectEx (flags, interface id, interface, outer).
-	virtual long __stdcall ConnectEx( unsigned long flags, const GUID& riid, void** ppInterface, void* pOuter );
-	virtual long __stdcall v16();
-	virtual long __stdcall v17();
-	// HYPOTHESIS: slot 18 fits IDirectPlayLobby2::WaitForConnectionSettings (flags).
-	virtual long __stdcall WaitForConnectionSettings( unsigned long flags );
-};
+
+
+
+
+#include "unsorted/fn_006166c0_Name.h"
+// The struct is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+#include "unsorted/fn_00616000_LobbyObject.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the address callback 0x00616700 hands to EnumAddress.
 int __stdcall fn_0061a2c0( const GUID& guid, unsigned long size, const void* pData, void* pContext );
@@ -219,71 +219,71 @@ struct fn_00616ee0_Caps
 	unsigned long fTimeout;
 };
 
-struct fn_00616d30_Data
-{
-	long fA;
-	char fB;
-	CryptoPP::Integer fC;
-	long fD;
-	long fE;
-	char fF[6];
-};
+#include "unsorted/fn_00616d30_Data.h"
+// The struct is in the header above; empty lines keep the line numbers.
 
-class fn_00616000_DirectPlayHolder
-{
-public:
-	void fn_006160a0( int a, int b );
-	long fn_00616150( int a );
-	long fn_006161f0( int to, int from, const void* pData, unsigned long size, int flags, long type );
-	long fn_00616330( int from, int to, int flags, const void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID );
-	// HYPOTHESIS: the fifth argument is never read (ret 0x14); its type is unknown.
-	long fn_00616470( long* pA, long* pB, void* pData, unsigned long* pSize, int unused );
-	long fn_00616540( fn_00613f80_Target* pTarget );
-	void fn_00616620( void* pDesc );
-	// HYPOTHESIS: a member that leaves this unread; the arguments' class is a guess from the
-	// shared name getter 0x0060f6d0.
-	fn_006166c0_Name fn_006166c0( c_004329af_entry* pShort, c_004329af_entry* pLong );
-	std::vector< c_004329af_entry >* fn_00616700();
-	void fn_006169a0();
-	void fn_006169e0();
-	void fn_00616aa0();
-	void fn_00616ac0();
-	void fn_00616b70();
-	// HYPOTHESIS: returns the lobby's connection settings in a buffer the caller frees.
-	long fn_00616b90( unsigned long appId, void** ppSettings );
-	long fn_00616c20( unsigned long appId, void* pSettings );
-	// HYPOTHESIS: a true argument waits for settings; false cancels the wait (DPLWAIT_CANCEL).
-	void fn_00616c50( bool wait );
-	long fn_00616c80( unsigned long flags );
-	long fn_00616d30( int player, fn_00616d30_Data* pData );
-	void fn_00616e30( int player, fn_00616d30_Data* pData );
-	// HYPOTHESIS: a true argument asks for the guaranteed caps (DPGETCAPS_GUARANTEED).
-	long fn_00616ee0( bool guaranteed, fn_00616ee0_Caps* pCaps );
-	unsigned long fn_00616fb0();
-	// HYPOTHESIS: takes the provider map; the parameter type is a guess.
-	void fn_00616fd0( std::map< long, long >* pProviders );
-	char fPad[0x18];
-	long f18;
-	char fPad1C[0x28];
-	fn_00616000_DirectPlayObject* fDirectPlayObject;
-	fn_00616000_LobbyObject* fLobby;
-	// HYPOTHESIS: the modem addresses EnumAddress fills.
-	std::vector< c_004329af_entry > fAddresses;
-	// HYPOTHESIS: the insert at 0x006135a0 is map<long, long>'s (an SDK match); the values are
-	// read as pointers.
-	std::map< long, long > fProviders;
-	char fPad6C[0x40];
-	// HYPOTHESIS: a std::list of received messages (head at +0xb4, size at +0xb8).
-	std::list<fn_00616470_Message*> fMessages;
-	char fPadBC[0x7c];
-	bool f138;
-	char fPad139[0x13];
-	long f14c;
-	long f150;
-	long f154;
-	char fPad158[0x10];
-	CRITICAL_SECTION fMessagesLock;
-};
+
+
+
+
+
+
+
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006160a0
 void fn_00616000_DirectPlayHolder::fn_006160a0( int a, int b )

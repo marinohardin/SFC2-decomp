@@ -15,6 +15,12 @@ struct tMapPoint
 	short	x;
 	short	y;
 
+// MATCH-ONLY: only fn_0060E584.cpp defines the switch: the constructor of tMapInfo sets the point
+// before it builds its array of map objects. The other units keep the class without a constructor.
+#ifdef tMapPoint_constructor
+	tMapPoint(short aX, short aY) : x(aX), y(aY) {}
+#endif
+
 	void operator=(tMapPoint rhs)
 	{
 		x = rhs.x;
@@ -48,8 +54,17 @@ public:
 	// HYPOTHESIS: 0x0045c2be calls these three on the map: a square from two numbers, and two
 	// points by an index below 0x14, each with a flag that says whether there is one.
 	tMapPoint fn_0060e904(long a1, long a2);
+	// Whether the square is empty and has nothing near it: 0x0060e904 looks for such a square.
+	bool fn_0060e817(long a1, long a2);
 	tPoint3 fn_0060f257(long aIndex, bool *aFound);
 	tPoint3 fn_0060f295(long aIndex, bool *aFound);
+	// HYPOTHESIS: the square a point lies in (perhaps the SDK's m3DToMapPoint).
+	tMapPoint fn_0060f35f(tPoint3 aLocation);
+	// HYPOTHESIS: each notes the place of one of 0x14 numbered objects; 0x0060ef4e counts from 0x20.
+	void fn_0060ef4e(int a1, tMapPoint aSquare);
+	void fn_0060f200(int aIndex, tMapPoint aSquare);
+	// The first square holding an object equal to the given one, else (-1, -1).
+	tMapPoint fn_0060f55f(const fn_005298b0_Object& aObject);
 	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
 	void fn_0060eaca(int param_1, tMapPoint aSquare);
 	void fn_0060eb88(int param_1, tMapPoint aSquare);
@@ -59,7 +74,15 @@ public:
 	void fn_0060ed78(int param_1, tMapPoint aSquare);
 	void fn_0060edf2(int param_1, tMapPoint aSquare);
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
+#ifdef tMissionMap_fn_0060efbb	// MATCH-ONLY: only the unit that defines it needs <string>
+	// Sends the message that creates a ship of the named class on the square.
+	void fn_0060efbb(std::string aName, tMapPoint aSquare);
+#endif
 	void fn_0060f17f(int param_1, tMapPoint aSquare);
+	// HYPOTHESIS: 0x0060d234 calls these two on the map: the first with the map's height and width,
+	// the second with each object of the script's map and its place. The return types are unknown.
+	void fn_0060e7a5(long a1, long a2);
+	void fn_0060f3df(const fn_005298b0_Object& a1, int a2, int a3);
 
 protected:
 	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.

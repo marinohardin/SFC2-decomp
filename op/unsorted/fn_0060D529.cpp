@@ -3,21 +3,41 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
 #include <vector>
 
 #include "Tiger/tstring.h"
+#include "unsorted/fn_00571a58_owner.h"
 
-// HYPOTHESIS: a global vector; the element type is not recovered.
+class tObject;
+
+#include "unsorted/fn_0060d7c1_Object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: a global vector; the element type is taken from the erase its clear calls.
 // FUNCTION: STARFLEETOP 0x0060d529
-std::vector<void*> g_00c3abe8;
+std::vector<tObject*> g_00c3abe8;
 
-// HYPOTHESIS: a vector of pointers used as a stack; the element type is not recovered.
+// HYPOTHESIS: a vector of pointers used as a stack; the element type is taken from the same erase.
 // FUNCTION: STARFLEETOP 0x0060d577
-std::vector<void*> g_00c3abd0;
+std::vector<tObject*> g_00c3abd0;
 
-// HYPOTHESIS: a global vector; the element type is not recovered.
+// HYPOTHESIS: a global vector; the element type is taken to be that of the other two.
 // FUNCTION: STARFLEETOP 0x0060d5c5
-std::vector<void*> g_00c3abc0;
+std::vector<tObject*> g_00c3abc0;
 
 // MATCH-ONLY: the initializer list is a macro because tools/manifest.py reads a global's
 // definition only as one line without braces.
@@ -37,6 +57,12 @@ tString g_00c3a8f0[18] = SCRIPT_NAMES_00C3A8F0;
 
 // HYPOTHESIS: a 32-bit flag; only the test against zero is seen.
 extern int g_00c3ac3c;
+
+// HYPOTHESIS: a comparison of two names that returns true when they match.
+bool fn_0060e2a9(const char* a, const char* b);
+void fn_0060df57();
+void fn_0060e2bf(void* p);
+unsigned int fn_0060de50(char c, unsigned int crc);
 
 class tSFCStream;
 
@@ -70,6 +96,17 @@ void fn_0060d6cc_Object::fn_0060d6cc(tSFCStream& buf, unsigned char flags)
 void fn_0060d7d9();
 void fn_0060e135();
 
+// FUNCTION: STARFLEETOP 0x0060d757
+void fn_0060d757()
+{
+	for (std::vector<tObject*>::iterator it = g_00c3abe8.begin(); it != g_00c3abe8.end(); ++it)
+		delete (fn_0060d7c1_Object*)*it;
+	g_00c3abe8.clear();
+	g_00c3abd0.clear();
+	fn_0060df57();
+	g_00c3ac3c = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0060d7c6
 void fn_0060d7c6()
 {
@@ -77,6 +114,21 @@ void fn_0060d7c6()
 		fn_0060e135();
 	else
 		fn_0060d7d9();
+}
+
+// HYPOTHESIS: the CRC of the name in upper case, taken from its last character to its first,
+// then over '9'.
+// FUNCTION: STARFLEETOP 0x0060ddd3
+short fn_0060ddd3(char* name)
+{
+	unsigned int crc = 0;
+	tString upper(name);
+	upper.mToUpper();
+	char* chars = upper.mCharStr(0);
+	int length = upper.mStrLen();
+	while (length--)
+		crc = fn_0060de50(chars[length], crc);
+	return fn_0060de50('9', crc);
 }
 
 // HYPOTHESIS: a 16-bit CRC step with polynomial 0x1021; parameter types from the loads.
@@ -106,7 +158,37 @@ void fn_0060de73(int index)
 // vector, so the call to 0x00603dee is taken to be its erase (other units call it fn_00603dee).
 extern void* g_00c3ac40;
 
-void fn_0060e2bf(void* p);
+// FUNCTION: STARFLEETOP 0x0060de93
+void fn_0060de93(char* record)
+{
+	fn_0060d7c1_Object* found = 0;
+	for (int i = 0; i < g_00c3ac3c; i++)
+	{
+		fn_0060d7c1_Object* entry = (fn_0060d7c1_Object*)g_00c3abe8[i];
+		if (fn_0060e2a9(entry->m_04.c_str(), ((tString*)record)->mCharStr(0)))
+		{
+			found = entry;
+			break;
+		}
+	}
+	((fn_00571a58_owner*)&g_00c3abd0)->fn_00571a69((int)&found);
+}
+
+// FUNCTION: STARFLEETOP 0x0060def5
+void fn_0060def5(char* record)
+{
+	fn_0060d7c1_Object* found = 0;
+	for (int i = 0; i < g_00c3ac3c; i++)
+	{
+		fn_0060d7c1_Object* entry = (fn_0060d7c1_Object*)g_00c3abe8[i];
+		if (fn_0060e2a9(entry->m_04.c_str(), ((tString*)record)->mCharStr(0)))
+		{
+			found = entry;
+			break;
+		}
+	}
+	((fn_00571a58_owner*)&g_00c3abc0)->fn_00571a69((int)&found);
+}
 
 // FUNCTION: STARFLEETOP 0x0060df6e
 void* fn_0060df6e()
@@ -119,4 +201,22 @@ void* fn_0060df6e()
 	}
 	fn_0060e2bf(p);
 	return g_00c3ac40;
+}
+
+// HYPOTHESIS: hands on the first entry of this kind and number that has the race's bit.
+// FUNCTION: STARFLEETOP 0x0060dfab
+int fn_0060dfab(int kind, int race, int index)
+{
+	fn_0060d7c1_Object* found = 0;
+	for (int i = 0; i < g_00c3ac3c; i++)
+	{
+		fn_0060d7c1_Object* entry = (fn_0060d7c1_Object*)g_00c3abe8[i];
+		if ((entry->m_48 & (1 << race)) && entry->m_44 == kind && entry->m_7c == index)
+		{
+			found = entry;
+			break;
+		}
+	}
+	fn_0060e2bf(found);
+	return (int)g_00c3ac40;
 }

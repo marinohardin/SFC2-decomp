@@ -99,6 +99,11 @@ public:
 	virtual void fn_vtbl_9C( int a, int b );
 	// HYPOTHESIS: argument type unknown; passed through from fn_00431808.
 	virtual void fn_vtbl_A0( int a );
+#ifdef c_tNetControl_8D00_DESTRUCTOR
+	// MATCH-ONLY: the base destructor whose unwind state 0x0060f950 has; only that unit sets the
+	// switch. One of the slots above holds the virtual one; which is not known.
+	~c_tNetControl_8D00() {}
+#endif
 };
 
 class tNetControl

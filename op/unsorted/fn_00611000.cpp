@@ -3,7 +3,191 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string.h>
+#include <map>
+#include <vector>
+
 #include "unsorted/fn_00619af0_owner.h"
+#include "unsorted/fn_00614330_Owner.h"
+#include "unsorted/fn_00614460_Error.h"
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
+#include "unsorted/Integer.h"
+#include "Common/DataStore/Streamable.h"
+#include "Common/Database/Database.h"
+
+#define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x006111e0
+#include "unsorted/fn_00612a20_class.h"
+#include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/fn_00610860_Object.h"
+
+char* fn_004307c5();
+void fn_006123b0( const char* pText );
+char **fn_006d4050(char **node);
+
+// MATCH-ONLY: the folded copy (0x00687860), under the name the symbol table has for it.
+namespace std
+{
+nDatabase::tDatabase::tLockInfo** copy( nDatabase::tDatabase::tLockInfo** _F,
+	nDatabase::tDatabase::tLockInfo** _L, nDatabase::tDatabase::tLockInfo** _X );
+}
+
+// MATCH-ONLY: the library's clear of a vector of pointers, with the copy and the empty _Destroy
+// (0x006dfe40) by the names the symbol table has for the folded functions.
+class fn_006111e0_vector : public std::vector<unsigned short>
+{
+public:
+	typedef nDatabase::tDatabase::tLockInfo	**copy_iterator;
+
+	iterator	eraseRange( iterator first, iterator last )
+	{
+		iterator s = (iterator)std::copy( (copy_iterator)last, (copy_iterator)end(), (copy_iterator)first );
+		_Destroy( s, end() );
+		_Last = s;
+		return first;
+	}
+	void	clearAll() { eraseRange( begin(), end() ); }
+};
+
+// HYPOTHESIS: the map at +0x80 holds a record for each player, by its id.
+typedef std::map<long, fn_006141b0_class*>::_Imp fn_006111e0_imp;
+class fn_006111e0_tree : public fn_006111e0_imp
+{
+public:
+	// MATCH-ONLY: the library's _Inc (<xtree>), which 0x006111e0 expands, with the shared _Min by
+	// its claimed name; VC6 leaves a call to a specialization of _Inc itself.
+	class walker : public fn_006111e0_imp::iterator
+	{
+	public:
+		walker( const fn_006111e0_imp::iterator& other ) : fn_006111e0_imp::iterator( other ) {}
+		__forceinline void	next()
+		{
+			if ( !_Isnil( _Right( _Ptr ) ) )
+				_Ptr = (_Nodeptr)fn_006d4050( (char **)_Right( _Ptr ) );
+			else
+			{
+				_Nodeptr _P;
+				while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+					_Ptr = _P;
+				if ( _Right( _Ptr ) != _P )
+					_Ptr = _P;
+			}
+		}
+	};
+	friend class walker;
+};
+
+// MATCH-ONLY: the insert the original calls for the map at +0x11c, under the name the symbol table
+// has for it.
+typedef std::map<const type_info *, nDataStore::tStreamable::tObjectIDInfo>::_Imp fn_0061b7f0_tree;
+template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V );
+
+// MATCH-ONLY: map's operator[], written on that insert.
+class fn_006111e0_map : public std::map<long, long>::_Imp
+{
+public:
+	fn_0061b7f0_tree::_Pairib	insertValue( const value_type& value )
+	{
+		return ( (fn_0061b7f0_tree *)this )->insert( *(const fn_0061b7f0_tree::value_type *)&value );
+	}
+	long&	operator[]( const long& key )
+	{
+		return ( **(iterator *)&insertValue( value_type( key, long() ) ).first ).second;
+	}
+};
+inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
+	int a, int b, int c, bool d, GUID guid, long e, long f, const char* data )
+	: m24( fn_kInlineTwin )
+{
+	if ( data )
+		memcpy( m08, data, sizeof( m08 ) );
+	m38 = id;
+	// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+	*(CryptoPP::Integer*)&m10 = *(const CryptoPP::Integer*)&name;
+	*(CryptoPP::Integer*)&m40 = *(const CryptoPP::Integer*)&other;
+	m4c = a;
+	m50 = b;
+	m1c = c;
+	m20 = d;
+	m24.m_0 = guid;
+	m54 = e;
+	m58 = f;
+}
+
+// HYPOTHESIS: the type of the second handler; its text comes from slot 1, as exception's what().
+// HYPOTHESIS: the same instructions, but where the constructor's arguments are gathered this build
+// stores the map key before it takes the pair's address and the original after, which shifts the
+// registers and the order of the loads up to the constructor's body, and so every later address.
+// FUNCTION: STARFLEETOP 0x006111e0
+long fn_0060f950_Object::fn_006111e0( std::vector< c_0043127f_src* >* list, GUID* guid, int c )
+{
+	long hr = 0;
+	try
+	{
+		if ( guid == 0 )
+			hr = fn_00615140( g_007bb028, 0, 0 );
+		else
+			hr = fn_00615140( *guid, 0x80, 0 );
+		( (fn_006111e0_vector *)list )->clearAll();
+		if ( hr >= 0 )
+		{
+			fn_006111e0_tree* players = (fn_006111e0_tree *)&field_80;
+			for ( fn_006111e0_tree::walker it = players->begin(); it != players->end(); it.next() )
+			{
+				fn_006141b0_class* record = ( *it ).second;
+				fn_00612a20_class* player = new fn_00612a20_class( (unsigned long)record->m00, record->m04, record->m28,
+					record->m34, record->m38, record->m20, record->m24, field_08,
+					( *(fn_006111e0_map *)&field_11c )[ (const long &)record->m00 ], record->m1c, record->m3c );
+				fn_00617fb0( list, (c_0043127f_src *)player );
+			}
+		}
+		else
+			throw fn_00614460_Error( hr, "EnumPlayers failed", fn_00619a20_Context() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( exception& e )
+	{
+		fn_006123b0( e.what() );
+	}
+	return fn_00617960( hr );
+}
+
+// HYPOTHESIS: an error class with vtable 0x007b6600 and no name in the exe. Its bases are a class
+// with vtable 0x007b660c, whose 0x10 bytes after exception fn_00619af0_owner's copy constructor
+// copies, and a long at +0x1c.
+class fn_00611530_base : public fn_00619af0_owner
+{
+public:
+	fn_00611530_base( const fn_00611530_base& other )
+		: fn_00619af0_owner( other )
+	{
+	}
+
+	char	m0c[0x10];
+};
+
+// MATCH-ONLY: the long sits in a class of its own with an implicit copy constructor, so that it is
+// copied before the derived vtable is stored.
+class fn_00611530_result : public fn_00611530_base
+{
+public:
+	long	m1c;
+};
+
+class fn_00611530_owner : public fn_00611530_result
+{
+public:
+	fn_00611530_owner( const fn_00611530_owner& other );
+};
+
+// HYPOTHESIS: the compiler's implicit copy constructor, written out.
+// FUNCTION: STARFLEETOP 0x00611530
+fn_00611530_owner::fn_00611530_owner( const fn_00611530_owner& other )
+	: fn_00611530_result( other )
+{
+}
 
 // HYPOTHESIS: an error class with vtable 0x007b660c and no name in the exe, derived as 0x006107f0's.
 class fn_00611560_owner : public fn_00619af0_owner
@@ -31,4 +215,339 @@ public:
 fn_00611580_owner::fn_00611580_owner( const fn_00611580_owner& other )
 	: fn_00619af0_owner( other )
 {
+}
+
+// HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used, as in
+// 0x006104d0.
+inline bool fn_00611670_equal( const fn_0060f640_str& a, const char* b )
+{
+	fn_0060f640_str other( b );
+	return a.fn_0060f6f0( other );
+}
+
+// FUNCTION: STARFLEETOP 0x00611670
+int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
+{
+	std::vector< c_0043127f_src* > list;
+	if ( guid == 0 )
+		fn_vtbl_38( &list, (int)&field_08, 1 );
+	else
+		fn_vtbl_38( &list, (int)guid, 1 );
+	for ( std::vector< c_0043127f_src* >::iterator it = list.begin(); it != list.end(); ++it )
+	{
+		fn_00612a20_class* player = (fn_00612a20_class *)*it;
+		if ( fn_00611670_equal( *name, player->m10.fn_0060f6d0() ) )
+			return player->m1c;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006118a0
+int fn_0060f950_Object::fn_006118a0( int time )
+{
+	unsigned long end = g_00c3b62c->fn_00614330() + time;
+	do
+	{
+		if ( field_130 && field_134 < 100 )
+		{
+			static unsigned long last = g_00c3b62c->fn_00614330();
+			if ( (unsigned long)g_00c3b62c->fn_00614330() > last + 100 )
+			{
+				field_134++;
+				g_00c3b62c->fn_006143c0( field_d8.m00, 0, 1 );
+				last = g_00c3b62c->fn_00614330();
+			}
+		}
+		if ( field_44 )
+			fn_00617eb0();
+	}
+	while ( (unsigned long)g_00c3b62c->fn_00614330() < end );
+	return 0;
+}
+
+// HYPOTHESIS: the id of the group of all players, 0 when there is none.
+inline int fn_00611af0_id( const fn_00614270_owner& group )
+{
+	return (unsigned int)group.field_00 > 0 ? group.field_00 : 0;
+}
+
+// HYPOTHESIS: 0x00616330 is claimed on fn_00616000_DirectPlayHolder, which has this class's layout;
+// the two are to be merged.
+// FUNCTION: STARFLEETOP 0x00611af0
+long fn_0060f950_Object::fn_00611af0( int to, int from, const void* data, unsigned long size, int e, int kind, int g )
+{
+	if ( field_40 == 5 )
+	{
+		fn_00617e60( data, size );
+		return 0;
+	}
+	long hr = 0;
+	if ( e == 0 )
+	{
+		int player;
+		if ( to != 0 )
+		{
+			if ( to != -1 )
+			{
+				player = fn_00618480( to );
+				if ( player == 0 )
+					return 0x834;
+			}
+			else
+				player = !field_138 ? 0 : fn_00611af0_id( field_18 );
+		}
+		else
+		{
+			fn_00617e60( data, size );
+			player = !field_138 ? 0 : fn_00611af0_id( field_18 );
+		}
+		int flags = 0x600;
+		switch ( kind )
+		{
+		case 1:
+		case 2:
+			flags = 0x601;
+			break;
+		case 3:
+			flags = 0x640;
+			break;
+		case 4:
+			flags = 0x620;
+			break;
+		}
+		if ( from != field_d8.m20 )
+			return 0x834;
+		if ( player == field_d8.m00 )
+		{
+			fn_00617e60( data, size );
+			return 0;
+		}
+		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616330( field_d8.m00, player, flags, data, size, 0, 1000, 0, 0 );
+	}
+	return fn_00617960( hr );
+}
+
+// HYPOTHESIS: the two results are DirectPlay's "connecting" and "no connection".
+// FUNCTION: STARFLEETOP 0x00611eb0
+long fn_0060f950_Object::fn_00611eb0()
+{
+	std::vector< void* > list;
+	long hr = fn_006149b0( &list, 0x51, fn_004307c5(), "", 0 );
+	if ( field_bc )
+	{
+		if ( hr == 0 )
+		{
+			fn_006149b0( &list, 0x51, fn_004307c5(), "", 0 );
+			( (fn_00610860_Object *)field_bc )->v3( 0x1450 );
+		}
+		else if ( hr == 0x8877015e )
+			( (fn_00610860_Object *)field_bc )->v3( 0x14b9 );
+		else if ( hr == 0x887700aa )
+			( (fn_00610860_Object *)field_bc )->v3( 0x1451 );
+		else
+			( (fn_00610860_Object *)field_bc )->v3( 0x1451 );
+	}
+	return hr;
+}
+
+#include "unsorted/fn_006724f0_pair.h"
+#include "unsorted/fn_00612b10_vector.h"
+#include "unsorted/fn_00612b50_vector.h"
+#include "unsorted/fn_00614510_owner.h"
+#include "unsorted/fn_00618830_owner.h"
+#include "unsorted/fn_00619190_owner.h"
+
+extern bool g_00c3b630;	// HYPOTHESIS: set once the sessions were looked for over a modem
+extern fn_0060f640_str g_00c3b638;	// the empty string
+void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
+
+// HYPOTHESIS: the string class's other comparison with a C string, expanded as fn_00611670_equal is.
+inline bool fn_00611f90_differs( const fn_0060f640_str& a, const char* b )
+{
+	fn_0060f640_str other( b );
+	return a.fn_0060f770( other );
+}
+
+// MATCH-ONLY: the insert the original calls for the map at +0x5c (0x006135a0).
+typedef std::map<long, long>::_Imp fn_00611f90_tree;
+template<> fn_00611f90_tree::_Pairib fn_00611f90_tree::insert( const value_type& _V );
+
+// MATCH-ONLY: map's operator[] and insert, with the pair's constructor by its shared name.
+class fn_00611f90_map : public std::map<long, long>
+{
+public:
+	__forceinline fn_006724f0_pair	insertValue( const value_type& value )
+	{
+		fn_00611f90_tree::_Pairib result = _Tr.insert( value );
+		return fn_006724f0_pair( *(fn_006dc5c0_tree::iterator *)&result.first, result.second );
+	}
+	__forceinline long&	operator[]( const long& key )
+	{
+		fn_006dc5c0_tree::iterator it = insertValue( value_type( key, long() ) ).first;
+		return ( **(iterator *)&it ).second;
+	}
+};
+
+// HYPOTHESIS: a serial port's name and a flag.
+struct fn_00611f90_port
+{
+	fn_00611f90_port() : m00( 0 ), m0c( false ) {}
+	fn_00611f90_port&	operator=( const fn_00611f90_port& other )
+	{
+		// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+		*(CryptoPP::Integer*)&m00 = *(const CryptoPP::Integer*)&other.m00;
+		m0c = other.m0c;
+		return *this;
+	}
+
+	fn_0060f640_str	m00;
+	bool			m0c;
+};
+
+// MATCH-ONLY: the library's copy and destruction of a vector's elements, by the names of the
+// functions it calls; __forceinline because VC6 leaves the plain form a call.
+inline fn_0060f640_str* fn_00611f90_copy( void* self, const fn_0060f640_str* first, const fn_0060f640_str* last, fn_0060f640_str* dest )
+{
+	return (fn_0060f640_str *)( (fn_00612b10_vector *)self )->fn_00612b10( (CryptoPP::Integer *)first,
+		(CryptoPP::Integer *)last, (CryptoPP::Integer *)dest );
+}
+
+inline void fn_00611f90_destroy( fn_0060f640_str* p )
+{
+	p->fn_0060f640_str::~fn_0060f640_str();
+}
+
+inline void fn_00611f90_destroy( fn_00611f90_port* p )
+{
+	p->m00.fn_0060f640_str::~fn_0060f640_str();
+}
+
+__forceinline fn_00611f90_port* fn_00611f90_copy( void* self, const fn_00611f90_port* first, const fn_00611f90_port* last, fn_00611f90_port* dest )
+{
+	for ( ; first != last; ++dest, ++first )
+		fn_00613d90( (fn_00612b50_vector::entry *)dest, (fn_00612b50_vector::entry *)first );
+	return dest;
+}
+
+// MATCH-ONLY: the library's vector, as far as 0x00611f90 expands it.
+template<class T>
+class fn_00611f90_vector
+{
+public:
+	typedef const T*	const_iterator;
+
+	fn_00611f90_vector( const fn_00611f90_vector& other )
+		: allocator( other.allocator )
+	{
+		_First = allocator.allocate( other.size(), (void *)0 );
+		_Last = fn_00611f90_copy( this, other.begin(), other.end(), _First );
+		_End = _Last;
+	}
+	~fn_00611f90_vector()
+	{
+		destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+	}
+	T*	begin() { return _First; }
+	T*	end() { return _Last; }
+	const_iterator	begin() const { return _First; }
+	const_iterator	end() const { return _Last; }
+	unsigned int	size() const { return _First == 0 ? 0 : _Last - _First; }
+
+private:
+	void	destroy( T* first, T* last )
+	{
+		for ( ; first != last; ++first )
+			fn_00611f90_destroy( first );
+	}
+
+	std::allocator<T>	allocator;
+	T	*_First, *_Last, *_End;
+};
+
+// HYPOTHESIS: the kinds of connection are 0x006104d0's: 1 IP, 2 IPX, 3 modem, 4 serial, 6 DPSim. The
+// type of the handler is a guess from the call through slot 1; 0x006104d0 has the same handler.
+// HYPOTHESIS: the same instructions, but in the map's lookup this build uses eax, ecx and edx where
+// the original uses ecx, edx and eax, and stores the key after the two pushes instead of before. The
+// analysis also records the padding before the jump table as a function (0x0061236d), so the table
+// is not compared.
+// FUNCTION: STARFLEETOP 0x00611f90
+long fn_0060f950_Object::fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* address, int port )
+{
+	if ( g_00c3b630 && field_40 == 3 && fn_00611f90_differs( *address, "HOST" ) )
+		return fn_00617960( fn_00611eb0() );
+	fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611f90_map *)&field_5c )[ field_40 ];
+	try
+	{
+		switch ( field_40 )
+		{
+		case 1:
+		{
+			fn_00619190_owner* target = connection->m_1c;
+			if ( address->fn_0060f6e0() )
+				target->fn_00618990( address->fn_0060f6d0(), port );
+			else
+				target->fn_00618990( "", port );
+			break;
+		}
+		case 2:
+			connection->m_1c->fn_00618b40();
+			break;
+		case 3:
+		{
+			fn_00619190_owner* target = connection->m_1c;
+			fn_00611f90_vector<fn_0060f640_str> modems( *(fn_00611f90_vector<fn_0060f640_str> *)target->fn_00619190() );
+			fn_0060f640_str modem;
+			for ( fn_0060f640_str* it = modems.begin(); it != modems.end(); ++it )
+			{
+				if ( device->fn_0060f6f0( *it ) )
+				{
+					*(CryptoPP::Integer*)&modem = *(const CryptoPP::Integer*)it;
+					break;
+				}
+			}
+			if ( fn_00611670_equal( *address, "HOST" ) )
+				target->fn_00618df0( modem, g_00c3b638 );
+			else
+			{
+				if ( field_bc )
+					( (fn_00610860_Object *)field_bc )->v3( 0x14b8 );
+				target->fn_00618df0( modem, *address );
+			}
+			break;
+		}
+		case 4:
+		{
+			fn_00619190_owner* target = connection->m_1c;
+			fn_00611f90_vector<fn_00611f90_port> ports( *(fn_00611f90_vector<fn_00611f90_port> *)target->fn_00619190() );
+			fn_00611f90_port serial;
+			for ( fn_00611f90_port* it = ports.begin(); it != ports.end(); ++it )
+			{
+				if ( device->fn_0060f6f0( it->m00 ) )
+				{
+					serial = *it;
+					break;
+				}
+			}
+			target->fn_006191a0( &serial, 12, 0, 0, 4 );
+			break;
+		}
+		case 6:
+			( (fn_00614510_owner *)this )->fn_00614510( 1 );
+			break;
+		}
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+		return 2;
+	}
+	long hr = fn_00614630( field_40 );
+	if ( field_40 == 3 && fn_00611f90_differs( *address, "HOST" ) )
+	{
+		hr = fn_00611eb0();
+		if ( !g_00c3b630 )
+			g_00c3b630 = true;
+	}
+	return fn_00617960( hr );
 }
