@@ -155,6 +155,90 @@ unsigned long __stdcall fn_007313f0(char *pool)
 	return total;
 }
 
+int __fastcall fn_00731750(char *page, char **state);
+int __fastcall fn_00731800(char *region, char **state, int check);
+int __fastcall fn_00731900(char *region, char **state, int check);
+int __fastcall fn_00731a50(char *region, char **state);
+int __fastcall fn_00731b90(char *region, char **state, int check);
+
+// HYPOTHESIS: state[7] saves the region list cursor. Bits 12..14
+// in its second word recover the list index when resuming a walk.
+// FUNCTION: STARFLEETOP 0x007315d0
+int __fastcall fn_007315d0(char *pool, char **state, int mode, int resume)
+{
+	char *entry;
+	unsigned short kind;
+	if (!state[0] && !resume)
+	{
+		entry = *(char **)pool;
+		kind = 0;
+		state[8] = pool;
+	}
+	else
+	{
+		entry = state[7];
+		kind = (*(unsigned short *)(entry + 2) >> 12) & 7;
+	}
+	int result = mode;
+	for (;;)
+	{
+		while (!entry)
+		{
+			if (++kind == 7)
+				return 0;
+			entry = ((char **)pool)[kind];
+		}
+		char *region = *(char **)(entry + 4);
+		switch (kind)
+		{
+		case 4:
+			result = fn_00731800(region, state, mode);
+			break;
+		case 5:
+			result = fn_00731900(region, state, mode);
+			break;
+		case 0:
+		case 2:
+			result = fn_00731a50(region, state);
+			mode = 1;
+			break;
+		case 1:
+			result = fn_00731b90(region, state, mode);
+			break;
+		case 3:
+			result = fn_00731750(region, state);
+			mode = 1;
+			break;
+		case 6:
+			if (state[0])
+			{
+				result = 0;
+				break;
+			}
+			state[0] = region;
+			*(long *)(state + 2) = 16;
+			*(long *)(state + 4) = fn_00734810(region);
+			result = 1;
+			state[7] = entry;
+			state[3] = 0;
+			state[5] = 0;
+			state[6] = 0;
+			return result;
+		}
+		if (result)
+		{
+			if (result == -2)
+				fn_00733b80(*(void **)region, 11);
+			state[7] = entry;
+			return result;
+		}
+		state[0] = 0;
+		entry = *(char **)(entry + 8);
+		if (entry == ((char **)pool)[kind])
+			entry = 0;
+	}
+}
+
 // HYPOTHESIS: this iterator visits the one allocation in a type 3 page.
 // Its entry holds the address, size, descriptor and descriptor's byte at +6.
 // FUNCTION: STARFLEETOP 0x00731750
@@ -457,7 +541,6 @@ int __fastcall fn_00731c80(char *region, char *pool, char *block)
 	return 1;
 }
 
-int __fastcall fn_007315d0(char *pool, char **state, int mode, unsigned short kind);
 int __fastcall fn_00731ee0(char *pool);
 
 #include <windows.h>
