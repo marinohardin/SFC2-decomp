@@ -11,6 +11,9 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tMetaClientPanel.h"
+#ifdef TPLAYERINFOPANEL_LOCKED_POINTER
+#include "unsorted/tObject_00583828.h"
+#endif
 
 class tObject_005391b0;
 class c_004280f1;
@@ -59,7 +62,11 @@ protected:
 	std::vector< std::string > field_e8;
 	fn_005717f7_vector field_f8;
 	// HYPOTHESIS: the pointee is the class whose Delete instantiation 0x005ff84a is.
+#ifndef TPLAYERINFOPANEL_LOCKED_POINTER
 	tSingleAccessWrapper< tObject_005391b0 > field_108;
+#else	// MATCH-ONLY: for the constructor's unit, which calls the wrapper's constructor under this name.
+	tObject_00583828 field_108;
+#endif
 };
 
 #endif
