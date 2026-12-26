@@ -12,3 +12,4 @@ fuzzy	006a7760	?mSetDDSurface@tDDSurface@@QAEXPAUIDirectDrawSurface4@@ABU_DDSURF
 fuzzy	006a9c60	??0tView3DExt@@QAE@XZ	exact	1.0	claim	0x0069f3b0
 fuzzy	006ab380	?mRealFlush@tD3DBatch@tD3DViewMgr@@IAEXXZ	exact	1.0	claim	0x0069e490
 fuzzy	006b5c80	?mDone@twDLLMgrBase@@UAEXXZ	fuzzy	0.708	wrong-placement
+fuzzy	0072a7e0	?_Destroy@?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@IAEXPAV?$tSmartPtr@VtLanguageTag@@@@0@Z	exact+ctx	0.823	wrong-placement	

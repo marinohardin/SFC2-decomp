@@ -20977,7 +20977,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072a580	function	fn_0072a580					none
 0x0072a620	function	fn_0072a620					none
 0x0072a640	function	std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert	std::vector<unsigned_long,std::allocator<unsigned_long>_>	?insert@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAKABK@Z	mangled		mangled
-0x0072a7e0	function	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Destroy	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>				mangled
+0x0072a7e0	function	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Destroy	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?_Destroy@?$vector@V?$tSmartPtr@VtPacket@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtPacket@nSwitch@@@@@std@@@std@@IAEXPAV?$tSmartPtr@VtPacket@nSwitch@@@@0@Z	claim		mangled
 0x0072a810	function	fn_0072a810					none
 0x0072aa40	function	fn_0072aa40		?fn_0072aa40@fn_0072aa40_tree@@QAE?AViterator@1@V21@0@Z	claim		none
 0x0072aaf0	function	fn_0072aaf0					none

@@ -21131,7 +21131,7 @@ address,size,name,mangled,demangled,name_source,translation_unit,tu_evidence,hea
 0072a580,158,FUN_0072a580,,,default,,,,0,,function,
 0072a620,28,FUN_0072a620,,,default,,,,0,,function,
 0072a640,412,"std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert",?insert@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAKABK@Z,"ulong * __thiscall insert(vector<unsigned_long,std::allocator<unsigned_long>_> * this, ulong * param_1, ulong * param_2)",sdklib-exact,,,,1,stl,function,sdk-fid-multi;sdklib-exact;sdklib-exact-icf
-0072a7e0,33,"std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Destroy",?_Destroy@?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@IAEXPAV?$tSmartPtr@VtLanguageTag@@@@0@Z,"void __thiscall _Destroy(vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_> * this, tSmartPtr<tLanguageTag> * param_1, tSmartPtr<tLanguageTag> * param_2)",sdk-fid,,,,1,stl,function,sdk-fid
+0072a7e0,33,FUN_0072a7e0,,,default,,,,0,,function,
 0072a810,552,FUN_0072a810,,,default,,,,0,,function,sdk-fid-multi
 0072aa40,174,FUN_0072aa40,,,default,,,,0,,function,sdk-fid-multi
 0072aaf0,82,FUN_0072aaf0,,,default,,,,0,,function,sdk-fid-multi

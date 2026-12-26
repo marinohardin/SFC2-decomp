@@ -95,14 +95,14 @@ inline tSmartPtr<tLanguageTag>& tSmartPtr<tLanguageTag>::operator=( const tSmart
 
 // MATCH-ONLY: the library's vector::erase for the packets' vector, with _Destroy (0x0072a7e0) called
 // through a pointer: VC6 expands a plain call of it in 0x007296c0, where the original does not.
-typedef std::vector< tSmartPtr<tLanguageTag> > fn_0072a7e0_vector;
-typedef void (fn_0072a7e0_vector::*fn_0072a7e0_member)( tSmartPtr<tLanguageTag>*, tSmartPtr<tLanguageTag>* );
-template<>
-inline fn_0072a7e0_vector::iterator fn_0072a7e0_vector::erase( iterator _P )
+class fn_0072a7e0_vector : public std::vector< tSmartPtr<nSwitch::tPacket> > { public: friend class std::vector< tSmartPtr<tLanguageTag> >; };
+typedef void (std::vector< tSmartPtr<nSwitch::tPacket> >::*fn_0072a7e0_member)( tSmartPtr<nSwitch::tPacket>*, tSmartPtr<nSwitch::tPacket>* );
+template<> inline std::vector< tSmartPtr<tLanguageTag> >::iterator std::vector< tSmartPtr<tLanguageTag> >::erase( iterator _P )
+
 {
 	fn_0072a7e0_member destroy = &fn_0072a7e0_vector::_Destroy;
 	copy( _P + 1, end(), _P );
-	( this->*destroy )( _Last - 1, _Last );
+	( ( (fn_0072a7e0_vector*)this )->*destroy )( (tSmartPtr<nSwitch::tPacket>*)( _Last - 1 ), (tSmartPtr<nSwitch::tPacket>*)_Last );
 	--_Last;
 	return _P;
 }

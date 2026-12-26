@@ -118,7 +118,7 @@ RTTI, globals and string literals, taken from the same relocation evidence.
 ### Rows withheld from the committed 2.5.5.2 evidence
 
 The two files the harness reads as evidence (`StarFleetOP_2552_sdklib_fuzzy.tsv` and `_fuzzy_data.tsv`)
-are the script's output minus the 13 rows (12 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
+are the script's output minus the 14 rows (13 and 1) listed in `StarFleetOP_2552_sdklib_withheld.tsv`
 (columns `file` = `fuzzy` or `data`, `address`, `name`, `tier`, `score`, `reason`, `claimed_functions`).
 - `reason` = `claim` (8 rows): the claimed source in `op/` still refers to that address by a
   placeholder symbol or another name, and a row there fails the claim's relocation check, which would
@@ -133,7 +133,7 @@ are the script's output minus the 13 rows (12 and 1) listed in `StarFleetOP_2552
     constructor and `tDDSurface::mSetDDSurface` (for 0x6a8930), and `tD3DViewMgr::tD3DBatch::mRealFlush`
     (for 0x69e490): those claims reach them through stand-in classes, because `tD3DViewMgr` and
     `tGLPixFmt` are declared only inside their own units; they need a shared header first.
-- `reason` = `wrong-placement` (5 rows), where the executable's own bytes contradict the name:
+- `reason` = `wrong-placement` (6 rows), where the executable's own bytes contradict the name:
   - `twDLLMgrBase::mDone` at 0x6b5c80, a fuzzy placement (score 0.708) that libmatch's exact match
     at 0x6b5ca0 contradicts.
   - `tFile::gSetFileCallback` at 0x67d030, a three-instruction setter that any global fits. It sets
@@ -148,6 +148,11 @@ are the script's output minus the 13 rows (12 and 1) listed in `StarFleetOP_2552
     the body differs (ratio 0.08). The 14 bytes test the flag at +0 and, when it is set, jump to
     `tOptex::Leave` (0x4297fa) on the pointer at +4: `tOptex::tGuard`'s destructor, the claim there,
     which `tClientCharacter::StreamIn` calls at 0x42a1d3.
+  - `_Destroy` of the vector of `tSmartPtr<tLanguageTag>` at 0x72a7e0. Several functions have that
+    body but for the destructor they call; this one calls 0x729470. `nSwitch::tObjectDirectory`'s
+    slot 31 (0x7296c0) calls it at 0x729781 to erase from the vector whose elements it hands to slot
+    17, which takes a `tPacket`: that vector's `_Destroy`, the claim there. The name stays at
+    0x7212e0, whose elements' destructor is 0x5d8703.
 
 After a rerun of the commands above, drop the rows of that file (match `file`, `address` and `name`;
 for `claim` rows every row at the address) from the two outputs before committing them. The table
