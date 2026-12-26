@@ -162,6 +162,64 @@ void tHtmlParser::fn_00691940( const tString &name )
 	fn_0068fc50( value );
 }
 
+// The font tag: reads one attribute, the size (a sign makes it relative), the typeface or the color.
+// FUNCTION: STARFLEETOP 0x00691d80
+void tHtmlParser::fn_00691d80()
+{
+	int	sign = 0;
+	tString	value;
+	tString	name;
+
+	if ( !fn_0068f5c0( name ) )
+		return;
+	if ( name == "size" )
+	{
+		if ( fn_0068f660() )
+		{
+			if ( *f_08 == '+' || *f_08 == '-' )
+			{
+				sign = *f_08 == '+' ? 1 : -1;
+				f_08++;
+			}
+			char	size = *f_08++ - '0';
+			fn_006916f0( size, sign );
+		}
+	}
+	else if ( name == "face" )
+	{
+		if ( fn_0068f660() )
+		{
+			fn_0068f6b0( value );
+			fn_00691940( value );
+		}
+	}
+	else if ( name == "color" )
+		fn_00691b70( fn_0068fd00() );
+	else
+		fn_0068f480();
+}
+
+// The end of a font tag: puts back the attribute that the last entry kept.
+// HYPOTHESIS: f_94 is a stack over a vector; the vector's own back() gives other bytes.
+// FUNCTION: STARFLEETOP 0x00691ed0
+void tHtmlParser::fn_00691ed0()
+{
+	typedef std::stack<fn_006916f0_Entry, std::vector<fn_006916f0_Entry> >	tEntries;
+
+	if ( !( (tEntries *)&f_94 )->empty() )
+	{
+		fn_006916f0_Entry	entry = ( (tEntries *)&f_94 )->top();
+		if ( entry.f_00 & 1 )
+			fn_0068fc80( entry.f_size );
+		if ( entry.f_00 & 2 )
+			fn_0068fc50( entry.f_value );
+		if ( entry.f_00 & 4 )
+			fn_0068fcc0( entry.f_value );
+		( (tEntries *)&f_94 )->pop();
+		f_40->fn_0068e7b0( &f_80 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00691f80
 void tHtmlParser::fn_00691f80( unsigned short c )
 {
@@ -174,4 +232,16 @@ void tHtmlParser::fn_00691f80( unsigned short c )
 		f_40->fn_0068e910( c );
 		f_92 = c;
 	}
+}
+
+// Reads an align attribute's value: 1 for center, 2 for right, 0 for anything else.
+// FUNCTION: STARFLEETOP 0x00691fd0
+int tHtmlParser::fn_00691fd0()
+{
+	tString	value;
+
+	if ( !fn_0068f660() )
+		return 0;
+	fn_0068f630( value );
+	return value == "center" ? 1 : value == "right" ? 2 : 0;
 }
