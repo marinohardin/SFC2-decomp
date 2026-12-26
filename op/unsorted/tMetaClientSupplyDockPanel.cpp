@@ -112,6 +112,15 @@ void tMetaClientSupplyDockPanel::fn_005f53fe( nSwitch::tAsyncProcedure** procedu
 	*procedure = new nAsyncClientSupplyDockProcedures::tCharacterChanged( this );
 }
 
+#include "unsorted/nAsyncClientSupplyDockProcedures__tCharacterShipsChanged.h"
+
+// FUNCTION: STARFLEETOP 0x005f5462
+void tMetaClientSupplyDockPanel::fn_005f5462( nSwitch::tAsyncProcedure** procedure )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*procedure = new nAsyncClientSupplyDockProcedures::tCharacterShipsChanged( this );
+}
+
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_0060a54d_class.h"
 
