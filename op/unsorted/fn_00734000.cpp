@@ -23,6 +23,16 @@ extern char *g_00c7fe88;
 extern char *g_0088e7b8;
 void __fastcall fn_00734970(char *, char *, char **, char **);
 
+char *__fastcall fn_00734860(char *pool, char *start, unsigned long size, char **list, char **freeList);
+
+// FUNCTION: STARFLEETOP 0x00734820
+char *__fastcall fn_00734820(char *pool, char *start, unsigned long size)
+{
+	if (pool)
+		return fn_00734860(pool, start, size, (char **)(pool + 0x78), (char **)(pool + 0x74));
+	return fn_00734860(0, start, size, &g_0088e7b8, &g_00c7fe88);
+}
+
 // FUNCTION: STARFLEETOP 0x00734940
 void __fastcall fn_00734940(char *pool, char *node)
 {
