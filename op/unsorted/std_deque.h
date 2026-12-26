@@ -4,6 +4,7 @@
 #if !defined( std_deque_h )
 #define std_deque_h
 
+#include <iterator>
 #include <memory>
 
 // PORT: the game was built with the SDK's replacement STL headers, whose deque keeps a map
@@ -38,7 +39,9 @@ namespace std
 
 		// The exe holds copies of its operator* and operator== (0x00706010, 0x00706040).
 		// Layout: the index at +0, the deque at +4 (0x00703ea0). HYPOTHESIS: the members' names.
+		// The base is what the library's algorithms read the value type from.
 		class iterator
+			: public std::iterator<random_access_iterator_tag, _Ty, ptrdiff_t>
 		{
 		public:
 			iterator( size_type _I, deque<_Ty, _A>* _C )
@@ -69,6 +72,34 @@ namespace std
 				++*this;
 				return _Tmp;
 			}
+			iterator& operator--()
+			{
+				--_Idx;
+				return *this;
+			}
+			iterator& operator+=( ptrdiff_t _N )
+			{
+				_Idx += _N;
+				return *this;
+			}
+			iterator& operator-=( ptrdiff_t _N )
+			{
+				return ( *this += -_N );
+			}
+			iterator operator+( ptrdiff_t _N ) const
+			{
+				iterator _Tmp = *this;
+				return ( _Tmp += _N );
+			}
+			iterator operator-( ptrdiff_t _N ) const
+			{
+				iterator _Tmp = *this;
+				return ( _Tmp -= _N );
+			}
+			ptrdiff_t operator-( const iterator& _X ) const
+			{
+				return ( _Idx - _X._Idx );
+			}
 			bool operator==( const iterator& _X ) const
 			{
 				return ( _Cont == _X._Cont && _Idx == _X._Idx );
@@ -76,6 +107,14 @@ namespace std
 			bool operator!=( const iterator& _X ) const
 			{
 				return ( !( *this == _X ) );
+			}
+			bool operator<( const iterator& _X ) const
+			{
+				return ( _Idx < _X._Idx );
+			}
+			bool operator<=( const iterator& _X ) const
+			{
+				return ( !( _X < *this ) );
 			}
 
 		protected:
@@ -120,6 +159,10 @@ namespace std
 				block -= _Mapsize;
 			}
 			return _Map[block][index];
+		}
+		_Ty& back()
+		{
+			return ( *( end() - 1 ) );
 		}
 		void pop_front()
 		{

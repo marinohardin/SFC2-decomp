@@ -521,4 +521,21 @@ void tDatabase::Lock( tDatabaseObject* pObject )
 	RecordLock( lockID, pObject );
 }
 
+// FUNCTION: STARFLEETOP 0x00704fa0
+void tDatabase::RecordLock( int32u lockID, tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tLockInfo lockInfo( lockID, time( NULL ) + 300, pObject );
+
+	bool needsSort = false;
+	if( fLocks.size() > 0 && !( fLocks.back() < lockInfo ) )
+		needsSort = true;
+
+	fLocks.push_back( lockInfo );
+
+	if( needsSort )
+		std::sort( fLocks.begin(), fLocks.end() );
+}
+
 }
