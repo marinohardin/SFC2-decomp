@@ -538,4 +538,32 @@ void tDatabase::RecordLock( int32u lockID, tDatabaseObject* pObject )
 		std::sort( fLocks.begin(), fLocks.end() );
 }
 
+// FUNCTION: STARFLEETOP 0x00705320
+void tDatabase::UnLock( tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	UnLock( pObject->GetID() );
+}
+
+// FUNCTION: STARFLEETOP 0x007054a0
+void tDatabase::UnLock( const tID& id )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tDatabaseObject* pActualObject = field_2c[ id ];
+// MATCH-ONLY: the validate carries line 447 in the exe.
+#line 447
+	validate( pActualObject );
+#line 559
+
+	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), pActualObject->GetLockID() );
+	if( it != fLocks.end() )
+	{
+		it->field_00 = false;
+		pActualObject->UnLock();
+		CompactLocks();
+	}
+}
+
 }
