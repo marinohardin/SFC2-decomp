@@ -47,6 +47,42 @@ char *fn_0072f150(unsigned long size, unsigned long flags, char *pool)
 	}
 }
 
+int __fastcall fn_0072fb10(char *page, int release);
+extern void (__fastcall *g_00c7fe28)(char *pool, unsigned short mask);
+
+// HYPOTHESIS: trim empty regions and report how far the pool byte count fell.
+// FUNCTION: STARFLEETOP 0x0072f320
+unsigned long __fastcall fn_0072f320(char *pool)
+{
+	unsigned long before = *(unsigned long *)(pool + 0x34);
+	for (unsigned short i = 0; i < 7; ++i)
+	{
+		char *entry = ((char **)pool)[i];
+		if (!entry || i == 3 || i == 4)
+			continue;
+		char *first = 0;
+		do
+		{
+			char *page = *(char **)(entry + 4);
+			char *next = *(char **)(entry + 8);
+			if (!*(unsigned short *)(page + 8))
+			{
+				if (!fn_0072fb10(page, 1))
+					goto done;
+				if (entry == next)
+					next = 0;
+			}
+			else if (!first)
+				first = entry;
+			entry = next;
+		} while (entry != first);
+	}
+	if (g_00c7fe28)
+		g_00c7fe28(pool, 0xffff);
+done:
+	return before - *(unsigned long *)(pool + 0x34);
+}
+
 extern unsigned long g_00c7fe98;
 unsigned long fn_00732710();
 unsigned long __fastcall fn_00734810(void *memory);
