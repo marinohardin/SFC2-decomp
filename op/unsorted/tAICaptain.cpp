@@ -17,7 +17,7 @@
 // cast their stand-in to it.
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tValueBase.h"
-
+#include "unsorted/tAuctionItem.h"
 
 
 
@@ -772,7 +772,7 @@ void tAICaptain::fn_0051e613()
 		g_0096e92c = true;
 	}
 	field_0x3810.field_0x13c = field_0x35b4;
-	field_0x3608.fn_00420f2f(field_0xc8);
+	((tAuctionItem&)field_0x3608).fn_00420f2f(field_0xc8);	// MATCH-ONLY: the shared setter, by the class it is claimed with
 	field_0x37a8.field_0x28 = field_0xc8;
 	float distance = 0.0f;
 	if (target)
@@ -1620,7 +1620,7 @@ void tAICaptain::fn_0051f602()
 			field_0xc8 = result.field_0x0;
 		}
 	}
-	field_0x3608.fn_00420f2f(field_0xc8);
+	((tAuctionItem&)field_0x3608).fn_00420f2f(field_0xc8);	// MATCH-ONLY: the shared setter, by the class it is claimed with
 	ship->vfunction13(field_0xc8);
 }
 
@@ -1634,7 +1634,7 @@ void tAICaptain::fn_0051f958(int aID, char aFlag)
 	if (!ship)
 		return;
 	field_0xc8 = aID;
-	field_0x3608.fn_00420f2f(field_0xc8);
+	((tAuctionItem&)field_0x3608).fn_00420f2f(field_0xc8);	// MATCH-ONLY: the shared setter, by the class it is claimed with
 	ship->vfunction13(field_0xc8);
 	if (aFlag)
 	{

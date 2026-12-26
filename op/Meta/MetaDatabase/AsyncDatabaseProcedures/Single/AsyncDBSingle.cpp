@@ -517,7 +517,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction23( const tNewsStor
 void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction24( nDatabase::tID id, bool byCharacterID, std::vector<tPreparedMissions>* queryResult, int lock )
 {
 	nDatabase::tMemberEval<tPreparedMissions, nDatabase::tID, std::equal_to<nDatabase::tID> > characterEval( &tPreparedMissions::GetCharacterID, id );
-	nDatabase::tMemberEval<tPreparedMissions, const nDatabase::tID&, std::equal_to<nDatabase::tID> > idEval( &tPreparedMissions::fn_00572b2b, id );
+	nDatabase::tMemberEval<tPreparedMissions, const nDatabase::tID&, std::equal_to<nDatabase::tID> > idEval( (const nDatabase::tID& (tPreparedMissions::*)() const)&tNewsStory::fn_00572b2b, id );	// MATCH-ONLY: the shared accessor, by the name of its claim
 	nDatabase::tQuery<tPreparedMissions> query;
 	if( byCharacterID )
 	{
@@ -980,7 +980,7 @@ bool nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction63( tNotify* notify
 bool nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction64( nDatabase::tID id, bool byCharacterID )
 {
 	nDatabase::tMemberEval<tPreparedMissions, nDatabase::tID, std::equal_to<nDatabase::tID> > characterEval( &tPreparedMissions::GetCharacterID, id );
-	nDatabase::tMemberEval<tPreparedMissions, const nDatabase::tID&, std::equal_to<nDatabase::tID> > idEval( &tPreparedMissions::fn_00572b2b, id );
+	nDatabase::tMemberEval<tPreparedMissions, const nDatabase::tID&, std::equal_to<nDatabase::tID> > idEval( (const nDatabase::tID& (tPreparedMissions::*)() const)&tNewsStory::fn_00572b2b, id );	// MATCH-ONLY: the shared accessor, by the name of its claim
 	nDatabase::tQuery<tPreparedMissions> query;
 	if( byCharacterID )
 	{
