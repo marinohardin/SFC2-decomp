@@ -61,6 +61,81 @@ char *fn_0072f150(unsigned long size, unsigned long flags, char *pool)
 	}
 }
 
+#include <windows.h>
+
+extern int g_00c7fe7c;
+void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
+void fn_00733610(char *pool);
+int __fastcall fn_007332b0(char *pool);
+void __fastcall fn_007332e0(char *pool);
+int __fastcall fn_00733b80(void *address, int error);
+unsigned long __fastcall fn_0072f320(char *pool);
+
+// HYPOTHESIS: traverse each pool once, summing the bytes trimmed.
+// Nested calls do not reacquire the deferred-free token.
+// FUNCTION: STARFLEETOP 0x0072f1c0
+unsigned long __stdcall fn_0072f1c0(char *pool)
+{
+	unsigned long result = 0;
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return (unsigned long)-1;
+	}
+	if (*(char **)(pool + 0xd0))
+		pool = *(char **)(pool + 0xd0);
+	do
+	{
+		unsigned short lockFlags = *(unsigned short *)(pool + 0x2a);
+		if (lockFlags & 2)
+		{
+			if (lockFlags & 1)
+			{
+				if (!fn_007332b0(pool))
+					return (unsigned long)-1;
+			}
+			else
+				EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+			if (!(*(long *)(pool + 0xb8))++)
+			{
+				if (pool[0x2a] & 2)
+				{
+					int spins = 50;
+					while (!g_00c7fe7c)
+					{
+						void **busy = (void **)(pool + 0xc0);
+						if (*busy && poolTakeToken(busy))
+							break;
+						if (!spins--)
+						{
+							fn_00733550();
+							spins = 50;
+						}
+					}
+				}
+			}
+		}
+		result += fn_0072f320(pool);
+		if (pool[0x2a] & 2)
+		{
+			if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+			{
+				if (*(char **)(pool + 0xc8))
+					fn_00733610(pool);
+				*(long *)(pool + 0xc0) = 1;
+			}
+			if (pool[0x2a] & 1)
+				fn_007332e0(pool);
+			else
+				LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		}
+		pool = *(char **)(pool + 0xcc);
+	} while (pool && pool != *(char **)(pool + 0xd0));
+	return result;
+}
+
 int __fastcall fn_0072fb10(char *page, int release);
 extern void (__fastcall *g_00c7fe28)(char *pool, unsigned short mask);
 
@@ -159,13 +234,6 @@ unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags)
 	entry[0x14] = flags & 2;
 	return 0;
 }
-
-#include <windows.h>
-
-extern int g_00c7fe7c;
-void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
-void fn_00733610(char *pool);
-int __fastcall fn_00733b80(void *address, int error);
 
 // HYPOTHESIS: kind 3 holds a single allocation after a 40-byte
 // header. On failure the handler can request another allocation.
