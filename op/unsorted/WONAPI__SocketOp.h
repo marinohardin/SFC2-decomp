@@ -198,6 +198,10 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 			}
 		}
 
+		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
+		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
+		virtual ~SocketOp();	// 0x005d7d05
+
 		// HYPOTHESIS: 0x006cff90 sets the operation's socket itself.
 		friend class QueueSocket;
 #endif
@@ -255,6 +259,8 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 			field_50[ 1 ] = true;
 		}
 
+		virtual ~SendBytesOp();	// 0x005d82ed; declared as ~SocketOp is
+
 	protected:
 		// MATCH-ONLY: the constructor without data, as 0x006cedb0 expands it: it calls SocketOp's.
 		SendBytesOp( fn_0046de63_Object* socket ) :
@@ -287,6 +293,7 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 			field_64( reinterpret_cast< SendMsgOp* >( data ) )
 		{
 		}
+		virtual ~SendMsgOp();	// 0x005d8342; declared as ~SocketOp is
 #endif
 
 	private:
@@ -302,6 +309,9 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+		virtual ~RecvBytesOp();	// 0x005d7c9c; declared as ~SocketOp is
+#endif
 
 	private:
 		WriteBuffer field_54;
@@ -318,6 +328,9 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 	{
 	public:
 		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 ) {}
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+		virtual ~RecvMsgOp();	// 0x005d7c60; declared as ~SocketOp is
+#endif
 		// HYPOTHESIS: makes a new receive operation over the same object at +0x4c.
 		RecvMsgOp* fn_005d7bf0();
 		// HYPOTHESIS: returns its own reference to the object at +0x9c.
