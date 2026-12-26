@@ -31,6 +31,17 @@ unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags)
 	return 0;
 }
 
+void __fastcall fn_0072fe80(char *, unsigned short, unsigned long);
+
+// FUNCTION: STARFLEETOP 0x0072fe50
+unsigned short __fastcall fn_0072fe50(char *pool, char *page, unsigned long size)
+{
+	*(char **)(page + 0x0c) = 0;
+	*(char **)(page + 0x10) = page + 0x28;
+	fn_0072fe80(page, *(unsigned short *)(pool + 0x2c), size);
+	return 1;
+}
+
 // HYPOTHESIS: a region with a 40-byte header. The result is returned in ax.
 // FUNCTION: STARFLEETOP 0x0072ff90
 unsigned short __fastcall fn_0072ff90(char *region, unsigned long size)
