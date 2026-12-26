@@ -48,6 +48,23 @@ int fn_006bd030(void **connection)
 	return 0;
 }
 
+struct fn_006bf5f0_table;
+fn_006bf5f0_table *fn_006bf5c0(int size, int buckets, int (*hash)(const void *, int),
+	int (*compare)(const void *, const void *), void (*release)(void *));
+int fn_006bd180(const void *entry, int buckets);
+int fn_006ccb00(const void *a, const void *b);
+void fn_006bd190(void *entry);
+
+// FUNCTION: STARFLEETOP 0x006bd130
+int fn_006bd130(void **connection)
+{
+	int *state = (int *)*connection;
+	state[0x414 / 4] = 0;
+	state[0x410 / 4] = 0;
+	state[0x40c / 4] = (int)fn_006bf5c0(28, 32, fn_006bd180, fn_006ccb00, fn_006bd190);
+	return state[0x40c / 4] != 0;
+}
+
 int fn_006ba780(void **connection, const char *message, int report);
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
 void fn_006baa90(void **connection, int code, const char *message);
