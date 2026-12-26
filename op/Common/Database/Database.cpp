@@ -398,4 +398,12 @@ void tDatabase::Store( const tDatabaseObject* pObject )
 	fDatabaseStorage->Store( pObject->GetID() );
 }
 
+// FUNCTION: STARFLEETOP 0x007045a0
+void tDatabase::Store( const tDatabaseObject& object )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	fDatabaseStorage->Store( object.GetID() );
+}
+
 }
