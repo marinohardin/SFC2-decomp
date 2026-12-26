@@ -45,6 +45,8 @@ public:
 	void fn_005f5462( nSwitch::tAsyncProcedure** procedure );
 
 	void fn_005f6055();
+	void fn_005f61db();
+	void fn_005f6364();
 
 protected:
 	// +0xd8: the 0x64-byte object whose destructor is 0x004d2636 (tMetaClientShipPanel holds

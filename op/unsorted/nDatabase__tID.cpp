@@ -27,14 +27,14 @@ fn_0055bf8c_Pair::~fn_0055bf8c_Pair()
 {
 }
 
-// HYPOTHESIS: the operator[] of the map from tID to string whose tree insert is 0x0055c1a4.
-class fn_0055bfc1_map
-{
-public:
-	std::string& fn_0055bfc1( const nDatabase::tID& key );
+// fn_0055bfc1_map is in unsorted/fn_0055bfc1_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_0055bfc1_map.h"
 
-	fn_0055c1a4_tree m_0x00;
-};
+
+
+
+
+
 
 // HYPOTHESIS: the original sets no exception state for the key while the string of the temporary
 // pair is destroyed; this build sets one.
