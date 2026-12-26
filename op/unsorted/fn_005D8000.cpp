@@ -4,9 +4,12 @@
 // Profile:   game-release (harness/units.json)
 
 #include <winsock2.h>
+#include <sstream>
 #include <string>
+#include "Common/MemberCallback.h"
 #include "Common/Thread/Thread.h"
 #include "Common/Thread/ThreadPool.h"
+#include "Common/Timer/HeartbeatTimer.h"
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/tWONMemberCallback.h"
@@ -94,6 +97,29 @@ void tWONInterSwitchConnection::fn_005d8940()
 		<< ": SendConnectionRequest" << nLog::report;
 }
 
+// The SDK's template body, which the header leaves to the units that instantiate it.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{
+}
+
+// Opens the connection and starts the timer that asks for it every two seconds.
+// MATCH-ONLY: the casts: the header keeps the timer and its callback as an unnamed class, and
+// 0x005d8d1d is claimed with a long where the callback's type (vftable 0x007b4b9c) has an
+// unsigned long.
+// FUNCTION: STARFLEETOP 0x005d8a2d
+void tWONInterSwitchConnection::fn_005d8a2d( int32 context )
+{
+	fn_005d7b4e();
+	field_21ec = reinterpret_cast< fn_005d7d3e_object* >( new tHeartbeatTimer );
+	field_21f0 = reinterpret_cast< fn_005d7d3e_object* >( new tMemberCallback< tWONInterSwitchConnection, unsigned long >( this,
+		reinterpret_cast< void (tWONInterSwitchConnection::*)( unsigned long ) >( &tWONInterSwitchConnection::fn_005d8d1d ) ) );
+	reinterpret_cast< tHeartbeatTimer* >( field_21ec )->StartTimer( 0, 2000,
+		reinterpret_cast< tTimer::iTimerCallback* >( field_21f0 ), 0 );
+}
+
 // HYPOTHESIS: the argument's pointed-at class.
 // FUNCTION: STARFLEETOP 0x005d8ab2
 void fn_005d8ab2_owner::fn_005d8ab2( WONAPI::SmartPtr< WONAPI::AsyncOp > op )
@@ -115,6 +141,18 @@ void tWONInterSwitchConnection::fn_005d8d1d( long param_1 )
 	{
 		field_21ec->vfunction6();
 	}
+}
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+// HYPOTHESIS: the description of a lobby service error; its parameter's type is not known.
+const char* fn_006e9b60( long error );
+
+// FUNCTION: STARFLEETOP 0x005d8d47
+std::string tWONInterSwitchConnection::fn_005d8d47( const std::string& prefix, long error )
+{
+	std::stringstream stream;
+	fn_00404e8a( stream, prefix ) << "(" << error << ":" << fn_006e9b60( error ) << ")";
+	return stream.str();
 }
 
 // HYPOTHESIS: the pointed-at class. The body is the template's in WONAPI__SocketOp.h.
