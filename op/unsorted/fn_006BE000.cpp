@@ -14,6 +14,53 @@ int fn_006be010(int *profile)
 	return profile && !profile[3] && !profile[2] && !profile[6] && !profile[4];
 }
 
+// FUNCTION: STARFLEETOP 0x006be040
+int fn_006be040(int day, int month, int year)
+{
+	if (!day && !month && !year)
+		return 1;
+	if (day < 0 || month < 0 || year < 0)
+		return 0;
+	switch (month) {
+	case 0:
+		if (day)
+			return 0;
+		break;
+	case 1:
+	case 3:
+	case 5:
+	case 7:
+	case 8:
+	case 10:
+	case 12:
+		if (day > 31)
+			return 0;
+		break;
+	case 4:
+	case 6:
+	case 9:
+	case 11:
+		if (day > 30)
+			return 0;
+		break;
+	case 2:
+		if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+			if (day > 29)
+				return 0;
+		}
+		else if (day > 28)
+			return 0;
+		break;
+	default:
+		return 0;
+	}
+	if (year < 1900 || year > 2079)
+		return 0;
+	if (year == 2079 && (month > 6 || (month == 6 && day > 6)))
+		return 0;
+	return 1;
+}
+
 int fn_006bea60(void **connection, void *buffer, const char *text);
 int fn_006bea90(void **connection, void *buffer, int value);
 
