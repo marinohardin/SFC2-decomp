@@ -171,6 +171,12 @@ public:
 	void fn_00617fb0( std::vector< c_0043127f_src* >* list, c_0043127f_src* player );
 	// HYPOTHESIS: the callees of slots 5 and 11; the types are from their pushes only.
 	long fn_00614f10( fn_0060f640_str* name, fn_0060f640_str* password, char* c, int d, void* e, int f );
+	// HYPOTHESIS: opens the session the description names (flags 2 to create, 1 to join), then reads
+	// its description back and keeps its id.
+	long fn_00614d70( void* sessionInfo, unsigned long flags );
+	void fn_00618290();
+	// HYPOTHESIS: joins the session with the given id; it does not read this.
+	long fn_00615060( const GUID* guid, char* password );
 	int fn_00615520( fn_0060f640_str* a, fn_0060f640_str* b, int c, int d );
 	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );
 	long fn_00615ff0( int a, int b );

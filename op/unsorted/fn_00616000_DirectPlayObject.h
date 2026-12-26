@@ -40,7 +40,8 @@ public:
 	// HYPOTHESIS: slot 22 fits IDirectPlay4::GetSessionDesc (data, size); 0x8877001e is DPERR_BUFFERTOOSMALL.
 	virtual long __stdcall GetSessionDesc( void* pData, unsigned long* pSize );
 	virtual long __stdcall v23();
-	virtual long __stdcall v24();
+	// HYPOTHESIS: slot 24 fits IDirectPlay4::Open (session, flags); "Open failed".
+	virtual long __stdcall Open( void* pDesc, unsigned long flags );
 	virtual long __stdcall v25();
 	// HYPOTHESIS: slot 26 fits IDirectPlay4::Send (from, to, flags, data, size); "Send failed".
 	virtual long __stdcall Send( int from, int to, int flags, void* pData, unsigned long size );

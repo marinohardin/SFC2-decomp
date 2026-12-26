@@ -287,3 +287,77 @@ void fn_00616000_DirectPlayHolder::fn_00614990()
 		fn_00616aa0();
 	field_40 = 0;
 }
+
+#include <dplay.h>
+#include "unsorted/fn_00613f80_Target.h"
+
+// HYPOTHESIS: the analysis ends this function at 0x00614eee, after its catch blocks. The bytes up
+// to there match this body; the return path after it, and so the result, is not compared.
+// FUNCTION: STARFLEETOP 0x00614d70
+long fn_0060f950_Object::fn_00614d70( void* sessionInfo, unsigned long flags )
+{
+	long hr;
+	if ( !field_04 )
+		flags |= 0x80;
+	try
+	{
+		if ( field_40 == 0 )
+			throw fn_00616000_Error( "fCurrentConnection != kNoConnection", fn_00619a20_Context() );
+		fn_00616000_DirectPlayObject* pObject = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject;
+		if ( pObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		if ( sessionInfo == 0 )
+			throw fn_00616000_Error( "sessionInfo", fn_00619a20_Context() );
+		hr = pObject->Open( sessionInfo, flags );
+		if ( hr >= 0 )
+		{
+			fn_00613f80_Target desc;
+			( (fn_00616000_DirectPlayHolder *)this )->fn_00616540( &desc );
+			field_08.m_0 = *(GUID *)&desc.m08;
+			fn_00618290();
+		}
+		else
+			throw fn_00614460_Error( hr, "Open failed", fn_00619a20_Context() );
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	return hr;
+}
+
+// HYPOTHESIS: the analysis ends this function at 0x0061503a, after its catch block. The bytes up to
+// there match this body; the return path after it, and so the result, is not compared.
+// FUNCTION: STARFLEETOP 0x00614f10
+long fn_0060f950_Object::fn_00614f10( fn_0060f640_str* name, fn_0060f640_str* password, char* c, int d, void* e, int f )
+{
+	long hr;
+	DPSESSIONDESC2 desc;
+	memset( &desc, 0, sizeof( desc ) );
+	desc.dwSize = sizeof( desc );
+	desc.dwFlags = 0x2040;
+	desc.guidApplication = *(GUID *)c;
+	desc.dwMaxPlayers = (unsigned short)d;
+	desc.lpszSessionNameA = (char *)name->fn_0060f6d0();
+	desc.lpszPasswordA = (char *)password->fn_0060f6d0();
+	if ( field_138 )
+		desc.dwFlags |= 0x800;
+	else if ( field_40 == 1 || field_40 == 2 )
+		desc.dwFlags |= 4;
+	try
+	{
+		fn_00617cd0( (fn_00613f80_Target *)&desc, (int)e, f );
+		hr = ( (fn_0060f950_Object *)g_00c3b628 )->fn_00614d70( &desc, 2 );
+		if ( hr < 0 )
+			throw fn_00614460_Error( hr, "mDPCreateSession failed", fn_00619a20_Context() );
+	}
+	catch ( fn_00614460_Error& error )
+	{
+		fn_006123b0( error.v1() );
+	}
+	return hr;
+}
