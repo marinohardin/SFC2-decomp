@@ -30,6 +30,10 @@ public:
 	// HYPOTHESIS: a member of this class, as 0x00478792 calls it on the object it creates, with two
 	// strings and a number of the character, the CD key and a double; the return type is not known.
 	void fn_005f0fcf( const std::string& a1, const std::string& a2, const std::string& a3, int a4, double a5 );
+	// HYPOTHESIS: the callbacks for the server's answers (0x005f0c9a, a log-on, and 0x005f0a2a, a new
+	// character) pass each the answer's character and a code for its result.
+	void fn_005f120d( const tClientCharacter& character, int32 code );
+	void fn_005f1260( const tClientCharacter& character, int32 code );
 
 protected:
 	tRelay*				field_8;
