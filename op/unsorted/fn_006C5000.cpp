@@ -235,3 +235,35 @@ int fn_006c5620(int chat, const char *channel)
 	}
 	return 0;
 }
+
+int fn_006c5600(const void *a, const void *b);
+int fn_006c1780(fn_006c1510_pool *pool, const void *key, int (*compare)(const void *, const void *), int start, int flag);
+void fn_006c16e0(fn_006c1510_pool *pool, int index);
+void fn_006bf6a0(fn_006bf5f0_table *table, void *element);
+int fn_006c57a0(const void *key, int buckets);
+void fn_006c57d0(void *entry);
+
+// FUNCTION: STARFLEETOP 0x006c5680
+void fn_006c5680(int chat, const char *channel, const int *callbacks)
+{
+	char *topic = (char *)malloc(2);
+	if (!topic)
+		return;
+	memcpy(topic, "", 1);
+	int entry[87];
+	memset(entry, 0, sizeof(entry));
+	memcpy(entry + 0x80 / 4, callbacks, 48);
+	strcpy((char *)entry, channel);
+	entry[0xb0 / 4] = (int)fn_006bf5c0(184, 127, fn_006c57a0, fn_006c57b0, fn_006c57d0);
+	if (!entry[0xb0 / 4])
+		return;
+	int *state = (int *)chat;
+	entry[0xd0 / 4] = 0;
+	entry[0xd4 / 4] = (int)topic;
+	entry[0xd8 / 4] = 0;
+	((char *)entry)[0xdc] = 0;
+	int i = fn_006c1780((fn_006c1510_pool *)state[0x380 / 4], entry, fn_006c5600, 0, 0);
+	if (i != -1)
+		fn_006c16e0((fn_006c1510_pool *)state[0x380 / 4], i);
+	fn_006bf6a0((fn_006bf5f0_table *)state[0x37c / 4], entry);
+}
