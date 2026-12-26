@@ -45,6 +45,32 @@ unsigned long __fastcall fn_00735700(unsigned long size)
 	return limit - 16;
 }
 
+// 0x00733540 jumps through the GetCurrentThreadId import at 0x007952b8.
+unsigned long __stdcall fn_00733540();
+
+// HYPOTHESIS: records are pairs of thread ID and nesting depth.
+// FUNCTION: STARFLEETOP 0x00735b90
+unsigned long *__fastcall fn_00735b90(char *stack, int create)
+{
+	unsigned long count = *(unsigned long *)(stack + 0xd8);
+	unsigned long *entry = (unsigned long *)(stack + 0x10);
+	unsigned long id = fn_00733540();
+	while (count--)
+	{
+		if (*entry == id)
+			return entry;
+		entry += 2;
+	}
+	if (create && *(unsigned long *)(stack + 0xd8) < 25)
+	{
+		entry[0] = id;
+		entry[1] = 0;
+		++*(unsigned long *)(stack + 0xd8);
+		return entry;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the count at +0xd8 indexes pairs of words starting at +0x10.
 // FUNCTION: STARFLEETOP 0x00735bf0
 void __fastcall fn_00735bf0(char *stack, unsigned long *result)
