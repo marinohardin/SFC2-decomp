@@ -27,6 +27,15 @@ void fn_006ca5f0(fn_006ca080_connection *connection, int, int);
 int fn_006cacb0(fn_006ca080_connection *connection, char *data, int *length);
 int fn_006cb9a0(fn_006cc070_owner *owner);
 int fn_006cb9f0(fn_006cc070_owner *owner, int, int, int);
+int fn_006cb620(fn_006cc070_owner *owner);
+int fn_006cb690(fn_006cc070_owner *owner);
+int fn_006cb740(fn_006cc070_owner *owner, const char *filter);
+void fn_006cb8e0(fn_006cc070_owner *owner, int param_1);
+void fn_006cb900(int *state);
+int fn_006cc4f0(fn_006cc070_owner *owner);
+void fn_006ccfc0(unsigned char *data, int length, char *text);
+// HYPOTHESIS: the parameter types; the call shows two pointers, each followed by a length.
+void fn_006cd0a0(unsigned char *key, int keyLength, unsigned char *data, int length);
 
 // HYPOTHESIS: only the text at +0xf4 and its length at +0x100 are known.
 struct fn_006cb320_record
@@ -249,6 +258,37 @@ int fn_006cb570(int a1, int a2)
 	return fn_006cb590(a1, a2, 0, 5);
 }
 
+// HYPOTHESIS: asks the master server for a list; 4 means a query is already running. The signature
+// is the one its caller 0x006cb570 uses: a record, a flag, a filter text or 0, and a list kind.
+// FUNCTION: STARFLEETOP 0x006cb590
+int fn_006cb590(int object, int a2, int filter, int kind)
+{
+	fn_006cc070_owner *owner = (fn_006cc070_owner *)object;
+	int result;
+
+	if (owner->field_00 != 0)
+		return 4;
+	owner->field_90 = kind;
+	result = fn_006cb690(owner);
+	if (result != 0)
+		return result;
+	result = fn_006cb740(owner, (const char *)filter);
+	if (result != 0)
+		return result;
+	if (kind != 6 && kind != 7)
+	{
+		result = fn_006cb620(owner);
+		if (result != 0)
+			return result;
+	}
+	owner->field_70 = 0;
+	owner->field_74 = 0;
+	owner->field_98 = fn_006cc4f0(owner);
+	if (a2 == 0)
+		fn_006cb900((int *)owner);
+	return 0;
+}
+
 // HYPOTHESIS: opens one socket per query slot, keeping as many slots as could be opened.
 // FUNCTION: STARFLEETOP 0x006cb620
 int fn_006cb620(fn_006cc070_owner *owner)
@@ -268,6 +308,84 @@ int fn_006cb620(fn_006cc070_owner *owner)
 		owner->field_08[i].field_04 = 0;
 		owner->field_08[i].field_08 = 0;
 	}
+	return 0;
+}
+
+// HYPOTHESIS: connects the socket at +0x88 to the master server.
+// FUNCTION: STARFLEETOP 0x006cb690
+int fn_006cb690(fn_006cc070_owner *owner)
+{
+	sockaddr_in address;
+	hostent *entry;
+
+	address.sin_family = AF_INET;
+	address.sin_port = htons(28900);
+	address.sin_addr.s_addr = inet_addr("master.gamespy.com");
+	if (address.sin_addr.s_addr == INADDR_NONE)
+	{
+		entry = gethostbyname("master.gamespy.com");
+		if (entry == 0)
+			return 2;
+		address.sin_addr.s_addr = *(unsigned long *)entry->h_addr_list[0];
+	}
+	owner->field_88 = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+	if (owner->field_88 == INVALID_SOCKET)
+		return 1;
+	if (connect(owner->field_88, (sockaddr *)&address, sizeof(address)) != 0)
+	{
+		closesocket(owner->field_88);
+		return 3;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: answers the master server's challenge, then sends the request for the list.
+// FUNCTION: STARFLEETOP 0x006cb740
+int fn_006cb740(fn_006cc070_owner *owner, const char *filter)
+{
+	char buffer[256];
+	char text[64];
+	char *challenge;
+	const char *kind;
+	int length;
+
+	length = recv(owner->field_88, buffer, sizeof(buffer) - 1, 0);
+	if (length == SOCKET_ERROR)
+		return 3;
+	buffer[length] = 0;
+	challenge = strstr(buffer, "\\secure\\");
+	if (challenge == 0)
+		return 5;
+	challenge += 8;
+	fn_006cd0a0((unsigned char *)owner->field_2c, 6, (unsigned char *)challenge, 6);
+	fn_006ccfc0((unsigned char *)challenge, 6, text);
+	// MATCH-ONLY: the cast hides the "..." of sprintf. Before a variadic call the compiler pops the
+	// arguments of the two calls above at once; the original pops them after it, as for a call to
+	// a function that is not known to be variadic.
+	((int (*)(char *, const char *, const char *, const char *, const char *))sprintf)(buffer, "\\gamename\\%s\\gamever\\%s\\location\\0\\validate\\%s\\final\\\\queryid\\1.1\\", owner->field_4c, "1.6", text);
+	length = send(owner->field_88, buffer, strlen(buffer), 0);
+	if (length == SOCKET_ERROR || length == 0)
+		return 3;
+	if (owner->field_90 == 6)
+	{
+		kind = "groups";
+		owner->field_9c = 0;
+	}
+	else if (owner->field_90 == 7)
+	{
+		kind = "info2";
+		owner->field_9c = 0;
+	}
+	else
+		kind = "cmp";
+	if (filter != 0)
+		sprintf(buffer, "\\list\\%s\\gamename\\%s\\where\\%s\\final\\", kind, owner->field_0c, filter);
+	else
+		sprintf(buffer, "\\list\\%s\\gamename\\%s\\final\\", kind, owner->field_0c);
+	length = send(owner->field_88, buffer, strlen(buffer), 0);
+	if (length == SOCKET_ERROR || length == 0)
+		return 3;
+	fn_006cb8e0(owner, 1);
 	return 0;
 }
 

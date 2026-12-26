@@ -28,10 +28,11 @@ struct fn_006cc070_owner
 	const char *field_80;
 	unsigned char pad_84[0x88 - 0x84];
 	unsigned int field_88;				// HYPOTHESIS: the broadcast socket
-	unsigned char pad_8c[0x94 - 0x8c];
+	unsigned char pad_8c[0x90 - 0x8c];
+	int field_90;						// HYPOTHESIS: the kind of list asked for
 	fn_006bf5f0_table *field_94;
 	int field_98;
-	unsigned char pad_9c[0xa0 - 0x9c];
+	int field_9c;
 };
 
 #endif
