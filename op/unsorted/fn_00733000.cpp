@@ -106,6 +106,24 @@ int fn_00733560()
 	return g_00c7fe74 < 0x80000000UL;
 }
 
+int __stdcall fn_00730740(char *block);
+
+// HYPOTHESIS: +0xc8 is the head of the deferred-free chain. The current
+// thread's ID is recorded at +0xc4 while draining the chain.
+// FUNCTION: STARFLEETOP 0x00733610
+void fn_00733610(char *pool)
+{
+	char *block = (char *)InterlockedExchange((LONG *)(pool + 0xc8), 0);
+	*(DWORD *)(pool + 0xc4) = GetCurrentThreadId();
+	while (block)
+	{
+		char *next = *(char **)block;
+		fn_00730740(block);
+		block = next;
+	}
+	*(DWORD *)(pool + 0xc4) = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00733d10
 char *__fastcall fn_00733d10(unsigned int index)
 {
