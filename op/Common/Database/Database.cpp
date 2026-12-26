@@ -113,14 +113,6 @@ public:
 	}
 	// Calls the tree's _Buynode (0x00707230), which the original shares between the two maps.
 	void	init()	{ _Init(); }
-	// The library's find, for tDatabase::GetObjectA (0x00704120): the original calls lower_bound
-	// (0x00706ed0), which VC6 expands here unless it is reached through a pointer.
-	const_iterator	findID( const nDatabase::tID& _Kv ) const
-	{
-		const_iterator ( fn_007133b0_tree::*lower )( const nDatabase::tID& ) const = &fn_007133b0_tree::lower_bound;
-		const_iterator _P = ( this->*lower )( _Kv );
-		return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
-	}
 };
 
 // MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase is called by the name it is
@@ -157,7 +149,6 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _
 	fn_006dc5c0_tree::iterator first = ( (fn_006dc5c0_tree *)this )->begin();
 	return *(iterator *)&first;
 }
-
 
 template<> inline fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iterator _L )
 {
@@ -290,7 +281,7 @@ const tDatabaseObject* tDatabase::GetObjectA( const tID& id ) const
 {
 	tOptex::tGuard guard( &fAccess );
 
-	std::map< tID, tDatabaseObject* >::const_iterator it = ( (const fn_00703be0_tree *)&field_2c )->findID( id );
+	std::map< tID, tDatabaseObject* >::const_iterator it = field_2c.find( id );
 	if( it != field_2c.end() )
 		return (*it).second;
 

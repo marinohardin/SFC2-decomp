@@ -400,10 +400,7 @@ public:
 	{
 		return ( iterator( _Lbound( _Kv ) ) );
 	}
-	const_iterator lower_bound( const _K& _Kv ) const
-	{
-		return ( const_iterator( _Lbound( _Kv ) ) );
-	}
+	const_iterator lower_bound( const _K& _Kv ) const;	// a call (0x00706ed0) in the find of 0x00704120
 	iterator upper_bound( const _K& _Kv )
 	{
 		return ( iterator( _Ubound( _Kv ) ) );
@@ -682,6 +679,12 @@ template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
 _Tree<_K, _Ty, _Kfn, _Pr, _A>::_Paircc _Tree<_K, _Ty, _Kfn, _Pr, _A>::equal_range( const _K& _Kv ) const
 {
 	return ( _Paircc( const_iterator( _Lbound( _Kv ) ), const_iterator( _Ubound( _Kv ) ) ) );
+}
+
+template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
+_Tree<_K, _Ty, _Kfn, _Pr, _A>::const_iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::lower_bound( const _K& _Kv ) const
+{
+	return ( const_iterator( _Lbound( _Kv ) ) );
 }
 
 template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
