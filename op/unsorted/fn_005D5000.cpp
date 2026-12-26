@@ -4,8 +4,10 @@
 // Profile:   game-release (harness/units.json)
 
 #include <memory>
+#include "Common/Settings.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/tShip.h"
+#include "unsorted/tObject_0042772f.h"
 #include "unsorted/fn_00460b73_class.h"
 #include "unsorted/fn_005d6617_owner.h"
 #include "unsorted/fn_005da821_owner.h"
@@ -59,9 +61,11 @@ inline int fn_005d5482_budget( const int* p )
 
 // The first function here to release a guard: the compiler has not compiled Leave yet and stores
 // the unwind state ahead of the release, which the functions below do not.
-// This is 0x005d5482, byte for byte, left unclaimed: 0x005d6b1f (unsorted/fn_005D6000.cpp) calls
-// that address as the destructor of tInterlockedType<WONAPI::WONStatus>, which is 0x005d6ee6, and
-// the claim needs that call to name this class first.
+// This is 0x005d5482, byte for byte, left unclaimed: 0x005d6ad5 and 0x005d6b1f
+// (unsorted/fn_005D6000.cpp) call that address as the destructor of
+// tInterlockedType<WONAPI::WONStatus>, and the claim needs those calls to name this class first.
+// The six status calls here give that same name to 0x005d6ee6, which is claimed as
+// tInterlockedScalar<WONAPI::WONStatus>'s.
 fn_005d4ee3_class::~fn_005d4ee3_class()
 {
 	tOptex::tGuard guard( this );
@@ -116,6 +120,41 @@ fn_005d4ee3_class *fn_005d5643()
 	if ( g_00c38958.get() == 0 )
 		( (fn_005d6ad5_owner*)&g_00c38958 )->fn_005d6ad5( std::auto_ptr<fn_005d4ee3_class>( new fn_005d4ee3_class ) );
 	return g_00c38958.get();
+}
+
+tSettings *fn_005d481f();
+
+// HYPOTHESIS: the text at 0x00874244, the name of a setting.
+extern const char g_00874244[];
+
+// FUNCTION: STARFLEETOP 0x005d56b0
+void fn_005d4ee3_class::fn_005d56b0( bool a1, bool a2 )
+{
+	tOptex::tGuard guard( this );
+	if( ( (fn_005d6ef7_object*)( (fn_005d580b_owner*)(tOptex*)this )->fn_005d580b() )->fn_005d479b() != 0 )
+	{
+		( (fn_005d6ef7_object*)&field_064 )->fn_005d6ef7( 100000 );
+		*(int*)field_024 = 0;
+		if( a2 )
+		{
+			if( fn_005d481f()->CheckSectionName( g_00874244 ) )
+			{
+				long port;
+				fn_005d481f()->GetValue( g_00874244, &port );
+				( (tObject_0042772f*)&field_028 )->fn_0042772f( *(int*)&port);
+			}
+		}
+		else
+		{
+			for( int i = 0; i < 10; i++ )
+				( (tObject_0042772f*)&field_028 )->fn_0042772f( i + 2300 );
+			( (tObject_0042772f*)&field_028 )->fn_0042772f( 47624 );
+		}
+		fn_005d5fb4();
+		fn_005d5a0f();
+		if( a1 )
+			fn_005d5d47();
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005d580b

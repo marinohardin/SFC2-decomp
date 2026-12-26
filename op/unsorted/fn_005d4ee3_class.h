@@ -46,6 +46,11 @@ public:
 	int fn_005d5d03();
 	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
 	int fn_005d5a0f();
+	// HYPOTHESIS: the numbers it puts in field_028 are ports: one configured value, or the default
+	// ones. The return types of the two members it calls are not known; it ignores them.
+	void fn_005d56b0( bool a1, bool a2 );
+	void fn_005d5fb4();
+	void fn_005d5d47();
 	// HYPOTHESIS: stops the session and deletes it and its listener.
 	void fn_005d5870();
 	// HYPOTHESIS: deletes field_1a8; the result is the address of field_0c4.

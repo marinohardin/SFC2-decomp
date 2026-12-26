@@ -37,6 +37,13 @@ public:
 	fn_0045e63a_record* m_end;
 };
 
+// HYPOTHESIS: the object 0x005d6353 hands a text to; only its first virtual slot is known.
+class fn_005d6353_listener
+{
+public:
+	virtual void vfunction0( const std::string& text ) = 0;
+};
+
 // HYPOTHESIS: the logon object of WonLogon.cpp, a tOptex first; its members are placed by their
 // offsets.
 class fn_005d6617_owner : public tOptex
@@ -52,7 +59,8 @@ public:
 
 	char m_pad[0x4c - sizeof( tOptex )];
 	fn_005d6bd4_vector m_4c;
-	char m_5c[0x8];
+	fn_005d6353_listener* m_5c;
+	char m_60[0x4];
 	fn_005d6ef7_object m_64;
 	char m_84[0x60];
 	fn_005d6ef7_object m_e4;

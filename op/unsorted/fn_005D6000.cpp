@@ -127,14 +127,14 @@ bool fn_005d6852( const fn_005d70c1_element& a, const fn_005d70c1_element& b );
 
 
 
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x005d6353
+void fn_005d6617_owner::fn_005d6353( const std::string& param_1 )
+{
+	tGuard guard( this );
+	if( m_5c )
+		m_5c->vfunction0( param_1.c_str() );
+	guard.Leave();
+}
 
 // HYPOTHESIS: ends and frees the object at +0x180, after 0x005d5870; the name is not known.
 // FUNCTION: STARFLEETOP 0x005d64f4
