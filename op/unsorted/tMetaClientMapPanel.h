@@ -209,6 +209,8 @@ public:
 	void fn_005e8376( long value );
 	// HYPOTHESIS: takes the hex 0x005e7925 filled in for a point; 0x005e800f uses no result of it.
 	void fn_005e843a( tMetaMapNormalHex& hex );
+	// HYPOTHESIS: 0x005e09cd passes a map data hex's two bytes, its position, its number and its four values.
+	void fn_005e6131( int param_1, int param_2, long x, long y, long param_5, float param_6, float param_7, float param_8, float param_9 );
 	void fn_005e620c( long x, long y, bool* changed ); // HYPOTHESIS: 0x005e65e5 tests a position and 0x005e7925 turns it into a hex; argument types are not recovered.
 	bool fn_005e65e5( const tPoint* point, const tRect* area );
 	void fn_005e62c4( const fn_005ea9ce_elem& entry );

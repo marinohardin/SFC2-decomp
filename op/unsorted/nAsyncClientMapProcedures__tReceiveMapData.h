@@ -21,6 +21,8 @@ namespace nAsyncClientMapProcedures { class tReceiveMapData : public nSwitch::tA
 		// HYPOTHESIS: shows a hex at its two coordinates; whether the hex is passed by reference or
 		// by pointer is not known.
 		void fn_005e09cd( nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex& hex, int32 x, int32 y );
+		// HYPOTHESIS: the value's share of the largest one on a logarithmic scale, from 0 to 1.
+		float fn_005e0dcb( float value, float largest );
 
 	protected:
 		void* field_44;
