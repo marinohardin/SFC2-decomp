@@ -17,14 +17,49 @@ void tStageBase::fn_00694130()
 }
 
 
-// HYPOTHESIS: an entry of a list: the next one, and the pointer that points at this one.
+// HYPOTHESIS: an entry of a list: the next one, the pointer that points at this one, and the
+// rectangle that 0x00694150 stores.
 struct fn_00694290_Entry
 {
 	fn_00694290_Entry *next;
 	fn_00694290_Entry **link;
+	tRect rect;
 };
 
+void *fn_00695120( int zero, int size );
 void fn_00695140( void *entry );
+
+// FUNCTION: STARFLEETOP 0x00694150
+bool fn_00694150_owner::fn_00694150( const tRect *area )
+{
+	if ( area == 0 )
+		return false;
+	if ( area->mIsEmpty() )
+		return false;
+
+	tRect clip;
+	if ( !area->mIsEnclosedBy( &field_04 ) )
+	{
+		clip.left	= area->left < field_04.left ? field_04.left : area->left;
+		clip.top	= area->top < field_04.top ? field_04.top : area->top;
+		clip.right	= area->right > field_04.right ? field_04.right : area->right;
+		clip.bottom	= area->bottom > field_04.bottom ? field_04.bottom : area->bottom;
+		if ( clip.mIsEmpty() )
+			return false;
+		area = &clip;
+	}
+
+	fn_00694290_Entry *entry = (fn_00694290_Entry *)fn_00695120( 0, sizeof( fn_00694290_Entry ) );
+	if ( entry == 0 )
+		return false;
+	entry->rect = *area;
+	entry->next = (fn_00694290_Entry *)field_0C;
+	entry->link = 0;
+	field_0C = (int)entry;
+	if ( entry->next != 0 )
+		entry->next->link = &entry->next;
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x00694290
 void fn_006942d0_owner::fn_00694290( void* entry )

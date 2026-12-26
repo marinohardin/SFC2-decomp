@@ -39,6 +39,7 @@ public:
 	virtual void vfunction32( const tRect *area );
 	// 0x00694030: slot 1, tObjBase's.
 	virtual bool vfunction2( tObjBase *a );
+	void fn_00693640();	// 0x00693640: makes the stage's surface over the blit part's bits
 	// HYPOTHESIS: two further virtuals of the stages, declared non-virtual here: each takes the
 	// queued events off tEvtMgr; 0x006939b0 hands each to slot 30 first.
 	void fn_00693950();

@@ -5,8 +5,8 @@
 #include "unsorted/tFillObj.h"
 #include <string.h>
 #include "unsorted/tEvtMgr.h"
-
-
+#include "unsorted/tSurface.h"
+#include "unsorted/tTigerQ3BltPart.h"
 
 // HYPOTHESIS: the owner's class and layout are not recovered; +0x14 points at a record whose
 // +0x64 holds four shorts.
@@ -48,6 +48,20 @@ tStageBase::~tStageBase()
 		delete object;
 		object = 0;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00693640
+void tStageBase::fn_00693640()
+{
+	int width = BindPart( tBltPart )->get_field_18();
+	int height = BindPart( tBltPart )->get_field_1c();
+	tSurface *surface = new tSurface( BindPart( tBltPart )->get_field_10(), 0, 0, width, height,
+		BindPart( tBltPart )->get_field_14(), 0, BindPart( tBltPart )->get_field_0d() != 0 );
+	*(tObjBase **)field_60 = surface;
+	field_14 = surface;
+	field_10 = (c_tObjBase_Field10 *)this;
+	( (fn_006942d0_owner *)&m464 )->fn_006942d0();
+	m464.field_04.mSet( 0, 0, width, height );
 }
 
 // FUNCTION: STARFLEETOP 0x00693950

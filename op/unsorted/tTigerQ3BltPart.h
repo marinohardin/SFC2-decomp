@@ -8,12 +8,28 @@
 
 #include "Tiger/tpart.h"
 
-// HYPOTHESIS: only the destructor is declared: it is inline, as the derived destructor 0x00673880
+// HYPOTHESIS: of the virtuals only the destructor is declared: it is inline, as the derived destructor 0x00673880
 // stores this class's vftable and calls tPart's. The further virtuals are not declared yet.
 class tBltPart : public tPart
 {
 public:
 	virtual ~tBltPart();
+	GenAbstractBinding( tBltPart );
+
+	// 0x00693640 reads +0xd to +0x1c through this class. HYPOTHESIS: the types, and the inline
+	// members, whose names are not known: it takes each value before the next part lookup.
+	char get_field_0d() const { return field_0d; }
+	char *get_field_10() const { return field_10; }
+	unsigned int get_field_14() const { return field_14; }
+	unsigned int get_field_18() const { return field_18; }
+	int get_field_1c() const { return field_1c; }
+
+	char field_0c;
+	char field_0d;
+	char *field_10;	// the bits
+	unsigned int field_14;	// HYPOTHESIS: the pitch in bytes
+	unsigned int field_18;	// the width
+	int field_1c;	// the height
 };
 
 // FUNCTION: STARFLEETOP 0x00673920
@@ -22,8 +38,8 @@ inline tBltPart::~tBltPart()
 {
 }
 
-// Layout from the constructor 0x006943d0. HYPOTHESIS: the types, and that the members before
-// +0x24 are this class's and not the base's.
+// Layout from the constructor 0x006943d0. HYPOTHESIS: the types, and that the members at
+// +0x20 and +0x22 are this class's and not the base's.
 class tTigerQ3BltPart : public tBltPart
 {
 public:
@@ -40,12 +56,6 @@ public:
 	unsigned char fn_00694500( int arg1 );
 	unsigned char fn_00694530( int arg1, int arg2, int width, int height, int x, int y );
 
-	char field_0c;
-	char field_0d;
-	char *field_10;	// the bits
-	unsigned int field_14;	// HYPOTHESIS: the pitch in bytes
-	unsigned int field_18;
-	int field_1c;
 	short field_20;
 	short field_22;
 	int field_24[0x100];
