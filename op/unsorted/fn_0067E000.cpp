@@ -5,10 +5,19 @@
 #include "unsorted/tVisGroup.h"
 #include "unsorted/tValueBtn.h"
 #include "unsorted/tVisGroupAsset.h"
+#define TMAINSTAGE_FN_00674A00 1	// MATCH-ONLY: 0x0067ea20 calls slot 49 of the stage
 #include "unsorted/tUIStage.h"
 #include "unsorted/tSeqScene.h"
 #include "unsorted/tFleetEntry.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+#include "unsorted/tCastMgr.h"
+#include "unsorted/tBufferStream.h"
+#include "unsorted/fn_00679a30_tree.h"
+#include "unsorted/fn_006791a0_vector.h"
+#include "unsorted/fn_006848e0_object.h"
+#include "unsorted/fn_006785c0_StringVector.h"
+#include "unsorted/fn_0067d9b0_Object.h"
 
 // MATCH-ONLY: the original inlines this into 0x0067e8c0; the copy at 0x004a0384 is not claimed.
 inline void tNotifiee::fn_004a0384()
@@ -54,6 +63,122 @@ void tSeqScene::vfunction37( tAsset *asset )
 	tCastItem *item = dynamic_cast< tCastItem * >( asset );
 	if ( item )
 		fn_0067e430( item->field_04, 0 );
+}
+
+tStream& fn_0067d9b0( tStream& stream, fn_0067d9b0_Object& object );
+void *fn_00695150( int zero, int size );
+
+// HYPOTHESIS: the original expands the read of a 4-byte value here; its name is not known.
+inline tStream& fn_0067e430_read( tStream& stream, int& value )
+{
+	unsigned short *p = (unsigned short *)&value;
+	stream.fn_slot2( p, 4 );
+	if ( stream.fSwap )
+	{
+		unsigned short b = p[1];
+		unsigned short a = p[0];
+		p[0] = (unsigned short)( ( b >> 8 ) | ( b << 8 ) );
+		p[1] = (unsigned short)( ( a >> 8 ) | ( a << 8 ) );
+	}
+	return stream;
+}
+
+// HYPOTHESIS: the constructor of the map in c_00678500 (0x0067eaa0), out of line here.
+struct fn_0067eaa0_map
+{
+	void fn_0067eaa0( const std::less< tString >& less, const std::allocator< int >& al );
+
+	char	m_pad[ 0x14 ];
+};
+
+// MATCH-ONLY: c_00678500 with the library's containers written out, as this function expands and
+// calls their members; tAsset.h declares the class as bytes.
+struct fn_0067e430_Desc
+{
+	struct vector
+	{
+		typedef fn_006791a0_vector::entry entry;
+
+		vector( const std::allocator< entry >& al = std::allocator< entry >() )
+			: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 ) {}
+		~vector()
+		{
+			for ( entry *last = m_last, *first = m_first; first != last; ++first )
+				( (fn_006848e0_object *)first )->fn_006848e0( 0 );
+			operator delete( m_first );
+			m_first = 0;
+			m_last = 0;
+			m_end = 0;
+		}
+
+		std::allocator< entry >	m_allocator;
+		entry	*m_first;
+		entry	*m_last;
+		entry	*m_end;
+	};
+	struct map
+	{
+		map( const std::less< tString >& less = std::less< tString >(),
+			const std::allocator< int >& al = std::allocator< int >() )
+		{
+			( (fn_0067eaa0_map *)this )->fn_0067eaa0( less, al );
+		}
+		~map() { ( (fn_00679a30_tree *)this )->fn_00679a30(); }
+
+		char	m_pad[ 0x14 ];
+	};
+
+	fn_0067e430_Desc() { field_24 = 0; }
+
+	std::vector< fn_006791a0_vector::entry >	field_00;
+	map	field_10;
+	int	field_24;
+	tString	field_28;
+};
+typedef char fn_0067e430_Desc_size_check[ sizeof( fn_0067e430_Desc ) == sizeof( c_00678500 ) ? 1 : -1 ];
+
+// Reads the sequence of a cast item: the head, a run of frames of 9-byte entries that stays in the
+// item's data, two names and the machine's description.
+// FUNCTION: STARFLEETOP 0x0067e430
+bool tSeqScene::fn_0067e430( int param_1, bool param_2 )
+{
+	void *data = ( (tCastMgr *)&g_00c69100 )->fn_00677460( param_1 );
+	if ( !data )
+		return false;
+	tBufferStream stream( data );
+	vfunction42();
+	fn_0067e430_Desc desc;
+	fn_0067d9b0_Object head;
+	fn_0067d9b0( stream, head );
+	field_E0 = head.field_00;
+	field_E4 = head.field_02;
+	field_F4 = (short)head.field_04;
+	field_F8 = (short)head.field_06;
+	field_FC = head.field_08;
+	field_DC = (int)fn_00695150( 1, field_E0 * field_E4 * 12 );
+	if ( !field_DC )
+	{
+		vfunction42();
+		( (tCastMgr *)&g_00c69100 )->fn_006777f0( param_1 );
+		return false;
+	}
+	field_D8 = field_D4 = (int)stream.fn_position();
+	for ( unsigned int i = 0; i < (unsigned int)field_E0; i++ )
+	{
+		unsigned char count;
+		( (tStream&)stream ).fn_slot2( &count, 1 );
+		stream.fn_skip( count );
+	}
+	fn_0067e430_read( stream, field_100 );
+	fn_0067e430_read( stream >> field_130 >> field_104, field_12C );
+	fn_0067e430_read( stream, field_64 );
+	( (c_00678500 *)&desc )->fn_0067f6e0( stream );
+	field_68.fn_0067ed50( *(c_00678500 *)&desc );
+	field_48 = param_1;
+	vfunction43();
+	if ( param_2 )
+		vfunction40();
+	return true;
 }
 
 // HYPOTHESIS: the slots of tRadioGroup's vftable past tVisObject's: slot 41 (0x0067e870) takes one
@@ -188,4 +313,35 @@ void tRadioGroup::fn_0067e9b0( int id )
 			field_10c = id;
 		}
 	}
+}
+
+tVisObject *fn_00685320( int kind, int id );	// HYPOTHESIS: makes the object of an asset's kind
+
+// The group of an id: the one the stage makes, or else a new one of the kind its asset names.
+// FUNCTION: STARFLEETOP 0x0067ea20
+tVisObject* fn_0067ea20( int id )
+{
+	tVisObject *object = 0;
+	if ( id )
+	{
+		if ( g_00c690d0 )
+			object = g_00c690d0->vfunction50( id );
+		if ( !object )
+		{
+			tAsset *asset = (tAsset *)g_00c69100.fn_00677060( id );
+			if ( asset )
+			{
+				tVisObject *made = fn_00685320( (unsigned short)asset->field_30, id );
+				if ( made )
+				{
+					made->field_48 = id;
+					tVisGroup *group = dynamic_cast< tVisGroup * >( made );
+					if ( !group )
+						delete made;
+					return group;
+				}
+			}
+		}
+	}
+	return object;
 }

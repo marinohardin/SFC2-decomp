@@ -16,16 +16,16 @@
 extern short g_00882e16;
 tString* fn_00675f70( int id );
 
-// HYPOTHESIS: the six words 0x0067d9b0 reads from a stream; the original's type is not known.
-struct fn_0067d9b0_Object
-{
-	unsigned short field_00;
-	unsigned short field_02;
-	unsigned short field_04;
-	unsigned short field_06;
-	unsigned short field_08;
-	unsigned short field_0A;
-};
+#include "unsorted/fn_0067d9b0_Object.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the original expands the read of a word here; its name is not known.
 inline void fn_0067d9b0_read( tStream& stream, unsigned short& value )

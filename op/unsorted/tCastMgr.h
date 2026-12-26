@@ -126,6 +126,7 @@ public:
 	void fn_00675d90() throw();
 	int fn_00675f90( unsigned int limit, int base );
 	unsigned char fn_00675fe0( unsigned int pos );
+	void *fn_00677460( unsigned int id );	// HYPOTHESIS: counts a use of a sprite list and returns its data; 0x006777f0 ends it
 	void fn_006777f0( unsigned int id );
 
 	char	field_04[0x104];

@@ -132,17 +132,17 @@ c_00678500::c_00678500()
     field_24 = 0;
 }
 
-// HYPOTHESIS: the original is an instantiated std::vector<tString> member (its clear-and-free
-// code); written here as a plain class because the annotation cannot sit on a template member.
-class fn_006785c0_StringVector
-{
-public:
-    int field_0;
-    std::pair<const tString, int>* field_4;
-    std::pair<const tString, int>* field_8;
-    std::pair<const tString, int>* field_C;
-    void fn_006785c0();
-};
+#include "unsorted/fn_006785c0_StringVector.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006785c0
 void fn_006785c0_StringVector::fn_006785c0()
