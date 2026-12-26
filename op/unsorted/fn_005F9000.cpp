@@ -3,11 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
 #include <string.h>
 #include "Common/Crypto/CRC32.h"
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005fa6cb_owner.h"
 #include "unsorted/nChat__tServerInfo.h"
+#include "unsorted/fn_00403d05_String.h"
+#include "unsorted/fn_0055fe12_value.h"
+#include "unsorted/fn_005f745f_object.h"
+
+extern "C" void fn_006c2910( void* connection, const char* channel, const char* message );
+fn_005f745f_object* fn_005f72ab();
 
 // The exe's operator+( const char *, const string & ) is the plain function fn_0057A000.cpp
 // defines at 0x0057aa2e; declared here so this unit calls it instead of the library's template.
@@ -95,8 +102,26 @@ inline void tOptex::Leave() throw()
 	}
 }
 
+// MATCH-ONLY: the value's destructor is inline where it is used, as in fn_005F745F.cpp.
+inline fn_0055fe12_value::~fn_0055fe12_value()
+{
+}
+
 // HYPOTHESIS: the callee takes two strings and returns one.
 std::string __cdecl fn_005c8caf( const std::string & a1, const std::string & a2 );
+
+// FUNCTION: STARFLEETOP 0x005f908d
+std::string fn_005fa6cb_owner::fn_005f908d( const std::string & a1 )
+{
+	return a1 + *(std::string*)( pad00 + 0x78 );
+}
+
+// FUNCTION: STARFLEETOP 0x005f90ae
+std::string fn_005fa6cb_owner::fn_005f90ae( const std::string & a1 )
+{
+	const std::string& separator = *(std::string*)( pad00 + 0x78 );
+	return a1.substr( 0, ( (const fn_00403d05_String&)a1 ).fn_00403d05( separator.c_str(), 0, separator.size() ) );
+}
 
 // HYPOTHESIS: a CRC of a name, as 0x005ca1ab's; no this pointer is read, so a free __stdcall
 // function.
@@ -109,6 +134,15 @@ unsigned long __stdcall fn_005f90e9( const std::string& name )
 	unsigned long result = crc.UpdateCRC( tCRC32::kDefaultSeed, buffer, name.size() );
 	delete[] buffer;
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x005f935d
+long fn_005fa6cb_owner::fn_005f935d( long a1 )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	std::map<long, float>::iterator it = ( (std::map<long, float>*)( pad00 + 0x114 ) )->find( a1 );
+	return it == ( (std::map<long, float>*)( pad00 + 0x114 ) )->end() ? 0 : *(long*)&( *it ).second;
 }
 
 // HYPOTHESIS: the owner's +0x68 is a string and the optex at +0x16c guards the call, as in
@@ -140,4 +174,40 @@ void fn_005fa6cb_owner::fn_005f9514( const std::string & a1 )
 	*(std::string*)( pad00 + 0xbc ) = a1;
 
 	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005f9767
+void fn_005fa6cb_owner::fn_005f9767()
+{
+	tOptex::tGuard guard( &m_16c );
+
+	fn_005f9933( *(std::string*)( pad00 + 0xbc ) );
+}
+
+// FUNCTION: STARFLEETOP 0x005f97b2
+void fn_005fa6cb_owner::fn_005f97b2()
+{
+	tOptex::tGuard guard( &m_16c );
+
+	fn_005f9933( m_dc );
+}
+
+// FUNCTION: STARFLEETOP 0x005f9a21
+void fn_005fa6cb_owner::fn_005f9a21( const std::string & a1 )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	void* connection = *(void**)( pad00 + 0x88 );
+	if( connection != NULL && !a1.empty() )
+	{
+		fn_006c2910( connection, a1.c_str(), "" );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005f9f9b
+void fn_005fa6cb_owner::fn_005f9f9b( const std::string & a1, int a2 )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	fn_005f72ab()->FUN_005f755c( fn_0055fe12_value( a1, a2 ) );
 }
