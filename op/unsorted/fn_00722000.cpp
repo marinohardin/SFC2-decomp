@@ -181,10 +181,10 @@ template<>
 inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlockedType( const nSwitch::tSwitchDirectory::eShutdownMode& value );
 
 // MATCH-ONLY: serves the two tInterlockedScalar deleting destructors; each explicit
-// specialization gives the claim a destructor definition in this unit, as for 0x005d8ec8.
+// specialization gives the claim a destructor definition in this unit, inline as for 0x005d8ec8.
 // FUNCTION: STARFLEETOP 0x00722560
 template<>
-tInterlockedScalar< unsigned long >::~tInterlockedScalar()
+inline tInterlockedScalar< unsigned long >::~tInterlockedScalar()
 {
 }
 
@@ -194,7 +194,7 @@ template class tInterlockedScalar< unsigned long >;
 // MATCH-ONLY: as above, for the eShutdownMode instance.
 // FUNCTION: STARFLEETOP 0x00722580
 template<>
-tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
+inline tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
 {
 }
 

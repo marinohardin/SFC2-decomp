@@ -50,13 +50,13 @@ struct fn_00721040_impl : public fn_00613c70_tree
 	}
 };
 
-// HYPOTHESIS: a library tree (map or set); 0x00721040 is its destructor. Its key and value types
-// are not known, so its members are not declared.
-class fn_00721040_tree
-{
-public:
-	void fn_00721040();
-};
+// The class is in unsorted/fn_00721040_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_00721040_tree.h"
+
+
+
+
+
 
 // The tree's destructor.
 // FUNCTION: STARFLEETOP 0x00721040

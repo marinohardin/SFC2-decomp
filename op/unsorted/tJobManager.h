@@ -3,11 +3,15 @@
 
 // The SDK's job manager, whose instantiations of the access templates are the copies the
 // executable keeps for the ones used here.
-// HYPOTHESIS: the category's contents; only its name is used.
+// HYPOTHESIS: the contents of the job and the category; only their names are used.
 class tJobManager
 {
 public:
-	class tJob;
+	class tJob
+	{
+	public:
+		int field_00;
+	};
 	class tJobCategory
 	{
 	public:
