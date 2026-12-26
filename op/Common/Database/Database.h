@@ -7,17 +7,22 @@
 
 #pragma once
 
+#include <map>
 #include <string>
+#include <vector>
 
 #include "Common/BaseTypes.h"
+#include "Common/Database/DatabaseID.h"
 #include "Common/DynamicAllocator.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Timer/Timer.h"
 #include "Common/MemberCallback.h"
+#include "unsorted/std_deque.h"	// the game's own std::deque
 
 namespace nDatabase
 {
 
+class tDatabase;
 class tDatabaseObject;
 class tDatabaseObjectUpdate;
 
@@ -29,6 +34,11 @@ class tDatabaseStorage
 {
 public:
 	virtual ~tDatabaseStorage();
+
+	virtual void vfunction1();
+	// Slot 2, called by tDatabase's constructor (0x00703940) with the database.
+	// HYPOTHESIS: the name is that of tStreamDatabaseStorage's member with this parameter.
+	virtual void RecoverData( tDatabase* pDatabase );
 };
 
 class tStreamDatabaseStorage : public tDatabaseStorage
@@ -53,8 +63,7 @@ private:
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
 // slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. Slots 1, 3 to 5, 8 and 9
 // are not named yet; slot 8 returns a long (read at 0x005715f0). The members are those the
-// constructor (0x00703940) and the rebuilt member templates read: the optex at +0x4 and the
-// storage at +0x40; the rest is padding up to the size New allocates (0x68).
+// constructor (0x00703940) initializes, up to the size New allocates (0x68).
 class tDatabase
 {
 public:
@@ -89,15 +98,17 @@ public:
 	virtual void vfunction9();
 
 protected:
+	void OnTick( int32u context );	// 0x00703ea0
 	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );
 
 	tOptex					fAccess;
-	char					fPad_after_access[0x40 - 4 - sizeof( tOptex )];
+	// The two maps' types are those the SDK library match gives their destructors (0x00703be0
+	// and 0x00703b10); their names are not recovered.
+	std::map< tID, tDatabaseObject* >	field_18;
+	std::map< iAllocatorID, std::vector< tDatabaseObject* > >	field_2c;
 	tDatabaseStorage*		fDatabaseStorage;
 	int32u					fNextLockID;
-	// HYPOTHESIS: fLocks (the SDK's deque of tLockInfo) sits here; the destructor (0x00703cb0)
-	// releases a container at +0x48 with its count at +0x58, not modelled yet.
-	char					fPad_locks[0x5c - 0x48];
+	std::deque< tLockInfo >	fLocks;
 	tTimer*					fAlarm;
 	tMemberCallback< tDatabase, int32u >*	fAlarmCB;
 	bool					fSingleThreaded;

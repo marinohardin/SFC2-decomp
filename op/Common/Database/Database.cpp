@@ -1,6 +1,11 @@
 // Common/Database/Database.cpp
 
 #include "Common/Database/Database.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/fn_00706890_Tree.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_007133b0_tree.h"
 
 inline void tOptex::Leave()
 {
@@ -37,6 +42,111 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+// MATCH-ONLY: the library's _Erase and range erase of the map by ID, which the original expanded in
+// its destructor; the range erase ends in the begin() the original shares between its trees
+// (0x006dc5c0).
+class fn_00703be0_tree : public fn_007133b0_tree
+{
+public:
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			_Erase( _Right( next ) );
+			next = _Left( next );
+			std::_Destroy( &_Value( root ) );
+			_Freenode( root );
+		}
+	}
+	// Calls the tree's _Buynode (0x00707230), which the original shares between the two maps.
+	void	init()	{ _Init(); }
+	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				erase( first++ );
+			return *(fn_006dc5c0_tree::iterator *)&first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return ( (fn_006dc5c0_tree *)this )->begin();
+		}
+	}
+};
+
+// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase and its single-element
+// erase are called by the names they are claimed under.
+class fn_00703b10_tree : public fn_007061d0_tree
+{
+public:
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			( (fn_00706890_Tree *)this )->fn_00706890( (fn_00706890_Node *)_Right( next ) );
+			next = _Left( next );
+			std::_Destroy( &_Value( root ) );
+			_Freenode( root );
+		}
+	}
+	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				( (fn_007064b0_tree *)this )->erase( (fn_007064b0_tree::iterator&)first++ );
+			return *(fn_006dc5c0_tree::iterator *)&first;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return ( (fn_006dc5c0_tree *)this )->begin();
+		}
+	}
+};
+
+// MATCH-ONLY: the library's bodies, on the range erases above.
+template<> inline fn_007133b0_tree::~_Tree()
+{
+	( (fn_00703be0_tree *)this )->eraseRange( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+template<> inline fn_007061d0_tree::~_Tree()
+{
+	( (fn_00703b10_tree *)this )->eraseRange( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+template<> inline void fn_007061d0_tree::_Init()
+{
+	( (fn_00703be0_tree *)this )->init();
+}
+
 namespace nDatabase
 {
 
@@ -46,8 +156,33 @@ tDatabase::tLockInfo::tLockInfo( int32u lockID, long param_2, tDatabaseObject* p
 {
 }
 
-// The release of the container at +0x48 and the two maps' erase calls that follow the guard are
-// not modelled yet (the member types are padding in Database.h).
+// FUNCTION: STARFLEETOP 0x00703940
+tDatabase::tDatabase( tDatabaseStorage* storage )
+	: fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() ),
+	fDatabaseStorage( storage ),
+	fNextLockID( 1 ),
+	fAlarm( NULL ),
+	fAlarmCB( NULL )
+{
+	fDatabaseStorage->RecoverData( this );
+
+	fAlarm = new tHeartbeatTimer;
+	fAlarmCB = new tMemberCallback< tDatabase, int32u >( this, &tDatabase::OnTick );
+	fAlarm->StartTimer( 60000, 60000, fAlarmCB, 0 );
+
+	if( tThreadPool::Instance()->GetMaxThreads() == 1 )
+		fSingleThreaded = true;
+	else
+		fSingleThreaded = false;
+}
+
+// The destructors of the database's two maps are the compiler's own.
+// HYPOTHESIS: 0x00703b10 has the original's instructions; the SDK library's names for its calls to
+// 0x00706890 and 0x007064b0 are this map's _Erase and erase, which are claimed under other names.
+// FUNCTION: STARFLEETOP 0x00703b10 ??1?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE@XZ
+
+// FUNCTION: STARFLEETOP 0x00703be0 ??1?$map@VtID@nDatabase@@PAVtDatabaseObject@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@PAVtDatabaseObject@nDatabase@@@5@@std@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00703af0
 // FUNCTION: STARFLEETOP 0x00703cb0
 tDatabase::~tDatabase()
