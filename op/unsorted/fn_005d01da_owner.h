@@ -21,6 +21,8 @@ public:
 	void fn_005d01ff();
 	void fn_005d0314( const std::string& text );
 	bool fn_005d037d( int a, int b );
+	// HYPOTHESIS: 0x005cf599 puts the string it returns in the answer to a challenge request.
+	std::string fn_005d024a();
 
 	char	pad00[4];
 	fn_005d0aab_object*	m_04;

@@ -13,11 +13,18 @@
 
 #include "unsorted/fn_005ccd8e_elem.h"
 
+namespace nSwitch { class tDataHandler; }
+class tNotify;
+
 class tNotifyCtrlS
 {
 public:
 	tNotifyCtrlS();
 	virtual ~tNotifyCtrlS();
+
+	// HYPOTHESIS: the parameter's type; 0x005cb723 hands it the notification of the request and
+	// tests the byte it returns.
+	bool fn_005cc942( const tNotify& notify );
 
 protected:
 	std::vector<nSwitch::tDataHandler*>	m04;

@@ -6,15 +6,15 @@
 #include "unsorted/nStoredProcedureArguments__tRegisterForNotify.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-// HYPOTHESIS: only the member at +0x10, which the destructor destroys, is declared.
-namespace nStoredProcedureArguments { class tRegisterForNotify::tRegisterForNotifyResponse : public nSwitch::tResponse
-	{
-	public:
-		tRegisterForNotifyResponse();
-		tRegisterForNotifyResponse( const tNotify& notify );
-		tNotify field_10;
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tRegisterForNotify__tRegisterForNotifyResponse.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055f292
 nStoredProcedureArguments::tRegisterForNotify::tRegisterForNotifyResponse::tRegisterForNotifyResponse()

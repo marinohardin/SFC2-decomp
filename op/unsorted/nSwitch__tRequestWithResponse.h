@@ -52,9 +52,9 @@ namespace nSwitch { class tRequestWithResponse : public nDataStore::tStreamable
 		// tSwitch::fn_00714000 and fn_00714020, if the byte at +0xc is set.
 		virtual void vfunction5( nSwitch::tResponse& response );
 		virtual void vfunction6( nSwitch::tResponse& response );
-		// HYPOTHESIS: slot 6 is not recovered; it is declared so that the next two land at
-		// vftable offsets 0x1c and 0x20.
-		virtual void vfunction7();
+		// Slot 6, vftable offset 0x18: 0x005cb723 tests the byte it returns before it sends its
+		// response. HYPOTHESIS: whether a response is expected.
+		virtual bool vfunction7();
 		// Virtual: 0x00569356 calls them through the vftable (0x00565464 binds them statically
 		// on a local request). The first returns, held by a smart pointer, the address the
 		// response goes to; the second returns the flags nSwitch::tSwitch::fn_00714020 sends
