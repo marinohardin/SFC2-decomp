@@ -1,6 +1,9 @@
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32 write
-#define DATASTORE_INLINE_BUFFER_INSERT	// MATCH-ONLY: and the library's range insert under it
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
+#define VECTOR_BYTE_INLINE_RANGE_INSERT	// MATCH-ONLY: StreamOut expands the library's range insert
+#include "unsorted/fn_00428430_vector.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"

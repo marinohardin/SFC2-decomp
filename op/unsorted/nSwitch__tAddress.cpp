@@ -4,38 +4,12 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
+#define SWITCH_ADDRESS_OPTEX fn_004296c8_optex	// MATCH-ONLY: ~tAddress expands ~tOptex
 
 #include <new>
+#include "unsorted/fn_00429a18_guard.h"
 #include "Common/Callback.h"
 #include "unsorted/nSwitch__tAddress.h"
-
-// HYPOTHESIS: the SDK defines this destructor inline in its header; the original inlines it
-// into ~tAddress.
-inline tOptex::~tOptex()
-{
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections && fpSharedInfo != NULL )
-		{
-			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
-		}
-
-		if( fEvent != NULL )
-		{
-			::CloseHandle( fEvent );
-		}
-
-		if( fFileMapping == NULL )
-		{
-			delete fpSharedInfo;
-		}
-		else
-		{
-			::UnmapViewOfFile( fpSharedInfo );
-			::CloseHandle( fFileMapping );
-		}
-	}
-}
 
 namespace nSwitch
 {

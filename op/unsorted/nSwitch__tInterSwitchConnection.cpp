@@ -2,8 +2,42 @@
 
 #define SWITCH_CONNECTION_MEMBERS	// MATCH-ONLY: the members of tInterSwitchConnection instead of padding
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: 0x0071ddd0 inlines the int32u writes
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: 0x0071e2d0 calls tBuffer::Read (0x00428313)
+#define DATASTORE_EXPANDED_BUFFER_CTOR	// MATCH-ONLY: 0x0071d960 expands the constructor for its members and calls it (0x0053b216) for the output
 #define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: the inlined read throws with the original's file and line
 
+#include <ios>
+
+// MATCH-ONLY: the library's char output stream with its members only declared, as in
+// unsorted/nSwitch__tInvalidSwitchID.cpp: vfunction12 and 0x0071e2d0 call the game's copies
+// (0x0041a2f0, 0x0053f34e, 0x00461164).
+namespace std
+{
+template<> class basic_ostream<char, char_traits<char> > : virtual public basic_ios<char, char_traits<char> >
+{
+public:
+	explicit basic_ostream( basic_streambuf<char, char_traits<char> >* _S, bool _Isstd = false, bool _Doinit = true );
+	virtual ~basic_ostream();
+
+	basic_ostream& operator<<( basic_ostream& ( __cdecl *_F )( basic_ostream& ) )
+	{
+		return ( *_F )( *this );
+	}
+	basic_ostream& operator<<( long _X );
+	basic_ostream& operator<<( unsigned long _X );
+	basic_ostream& put( char _X );
+	basic_ostream& flush();
+};
+
+template<> ostream& operator<<( ostream& _O, const char* _X );
+}
+
+#define SWITCH_CONNECTION_OPTEX fn_004296c8_optex	// MATCH-ONLY: the destructor expands ~tOptex
+#include "unsorted/fn_00429a18_guard.h"
+#define VECTOR_BYTE_OWN_CLEAR	// MATCH-ONLY: clear is defined below
+#include "unsorted/fn_00428430_vector.h"
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -13,14 +47,12 @@
 #include "unsorted/fn_0053f5ad_owner.h"
 #include "unsorted/sfcstreams.h"
 
-// Defined in unsorted/fn_0053B000.cpp.
-template<> void std::vector< unsigned char >::reserve( size_type _N );
-
 // MATCH-ONLY: the SDK's inline members of the buffer and its writer, which their headers only
 // declare; the constructor 0x0071d960 expands them.
-inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+// MATCH-ONLY: the constructor is under its second signature; the output's buffer below calls the game's copy (0x0053b216).
+inline nDataStore::tBuffer::tBuffer( eExpanded )
 {
-	fBuffer.reserve( initSize );
+	fBuffer.reserve( 0 );
 }
 
 inline nDataStore::tBuffer::~tBuffer()
@@ -29,7 +61,7 @@ inline nDataStore::tBuffer::~tBuffer()
 
 // The library's vector<unsigned char>::clear, which the buffer's Clear expands. MATCH-ONLY:
 // specialized because the range erase it calls is claimed on fn_0053f5ad_owner (0x0053f5ad).
-template<> inline void std::vector< int8u >::clear()
+inline void std::vector< int8u >::clear()
 {
 	( (fn_0053f5ad_owner*)this )->fn_0053f5ad( (char*)begin(), (char*)end() );
 }
@@ -175,87 +207,16 @@ inline nSwitch::tSwitchDirectory* tSmartPtr<nSwitch::tSwitchDirectory>::operator
 	return fObject;
 }
 
-// The SDK's inline members of tOptex and its guard, as in unsorted/fn_0071B690.cpp; Optex.h only
-// declares them. The destructor 0x0071db50 expands ~tOptex; Enter, Leave and the _Destroy of the
-// buffers' vectors stay calls there because the compiler stops expanding, which needs the bodies of
-// Enter, TryEnter and Leave in view.
-inline tOptex::~tOptex()
+// MATCH-ONLY: the SDK's inline members of tOptex and its guard, under names of their own: this unit expands them in
+// some places and calls the game's copies (0x00429717, 0x004297fa, 0x00429785) in others.
+class fn_0071e090_optex : public tOptex
 {
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections && fpSharedInfo != NULL )
-		{
-			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
-		}
+public:
+	void Enter();
+	void Leave();
+};
 
-		if( fEvent != NULL )
-		{
-			::CloseHandle( fEvent );
-		}
-
-		if( fFileMapping == NULL )
-		{
-			delete fpSharedInfo;
-		}
-		else
-		{
-			::UnmapViewOfFile( fpSharedInfo );
-			::CloseHandle( fFileMapping );
-		}
-	}
-}
-
-namespace OSSPECIFIC
-{
-	extern LONG (*OS_InterlockedCompareExchange)( LPLONG Destination, LONG Exchange, LONG Comperand );
-}
-
-inline bool tOptex::TryEnter()
-{
-	if( fUse == tThreadState::kIgnoreThreadObject )
-	{
-		return false;
-	}
-
-	if( fUseCriticalSections )
-	{
-		return false;
-	}
-
-	int32u threadId = ::GetCurrentThreadId();
-
-	bool thisThreadOwnsTheOptex = false;
-	int32u spinCount = fpSharedInfo->fSpinCount;
-
-	do
-	{
-		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
-
-		if( thisThreadOwnsTheOptex )
-		{
-			fpSharedInfo->fThreadId = threadId;
-			fpSharedInfo->fRecurseCount = 1;
-		}
-		else
-		{
-			if( fpSharedInfo->fThreadId == threadId )
-			{
-				::InterlockedIncrement( &fpSharedInfo->fLockCount );
-				fpSharedInfo->fRecurseCount++;
-				thisThreadOwnsTheOptex = TRUE;
-			}
-		}
-	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
-
-	return( thisThreadOwnsTheOptex );
-}
-
-inline void tOptex::Wait()
-{
-	::WaitForSingleObject( fEvent, INFINITE );
-}
-
-inline void tOptex::Enter()
+inline void fn_0071e090_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -288,7 +249,7 @@ inline void tOptex::Enter()
 		}
 		else
 		{
-			Wait();
+			::WaitForSingleObject( fEvent, INFINITE );
 
 			fpSharedInfo->fThreadId = threadId;
 			fpSharedInfo->fRecurseCount = 1;
@@ -296,7 +257,7 @@ inline void tOptex::Enter()
 	}
 }
 
-inline void tOptex::Leave()
+inline void fn_0071e090_optex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
 	{
@@ -323,18 +284,56 @@ inline void tOptex::Leave()
 	}
 }
 
-inline tOptex::tGuard::~tGuard()
+// tOptex::tGuard as 0x0071ddd0 has it: a call to Enter, and Leave expanded.
+class fn_0071ddd0_guard
 {
-	if( fNeedToLeave )
+public:
+	fn_0071ddd0_guard( tOptex* optex ) : fOptex( optex )
 	{
-		fOptex->Leave();
+		fNeedToLeave = true;
+		fOptex->Enter();
 	}
-}
+	~fn_0071ddd0_guard()
+	{
+		if( fNeedToLeave )
+		{
+			( (fn_0071e090_optex*)fOptex )->Leave();
+		}
+	}
+
+private:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// tOptex::tGuard as 0x0071e090 has it: both expanded.
+class fn_0071e090_guard
+{
+public:
+	fn_0071e090_guard( tOptex* optex ) : fOptex( optex )
+	{
+		fNeedToLeave = true;
+		( (fn_0071e090_optex*)fOptex )->Enter();
+	}
+	~fn_0071e090_guard()
+	{
+		if( fNeedToLeave )
+		{
+			( (fn_0071e090_optex*)fOptex )->Leave();
+		}
+	}
+
+private:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
 
 // FUNCTION: STARFLEETOP 0x0071d960
 nSwitch::tInterSwitchConnection::tInterSwitchConnection() :
 	field_0c( -2 ),
-	field_2c( 4 )
+	field_2c( 4 ),
+	field_8c( nDataStore::tBuffer::kExpanded ),
+	field_b8( nDataStore::tBuffer::kExpanded )
 {
 	nDataStore::tOutput output;
 	output << field_30;
@@ -350,8 +349,8 @@ nSwitch::tInterSwitchConnection::tInterSwitchConnection() :
 nSwitch::tInterSwitchConnection::~tInterSwitchConnection()
 {
 	// Taking both locks waits for any thread that still holds one of them.
-	tOptex::tGuard guard( &field_a4 );
-	tOptex::tGuard guard2( &field_10 );
+	fn_00429a18_guard guard( (tOptex*)&field_a4 );
+	fn_00429a18_guard guard2( (tOptex*)&field_10 );
 }
 
 // FUNCTION: STARFLEETOP 0x0071dd50
@@ -364,7 +363,7 @@ void nSwitch::tInterSwitchConnection::vfunction2( tSmartPtr< tSwitchDirectory > 
 // FUNCTION: STARFLEETOP 0x0071ddd0
 void nSwitch::tInterSwitchConnection::vfunction8( const tAddress& address, int32 param_2, const nDataStore::tBuffer* buffer )
 {
-	tOptex::tGuard guard( &field_a4 );
+	fn_0071ddd0_guard guard( (tOptex*)&field_a4 );
 
 	field_b8.Clear();
 
@@ -396,7 +395,7 @@ void nSwitch::tInterSwitchConnection::vfunction10()
 // FUNCTION: STARFLEETOP 0x0071e090
 void nSwitch::tInterSwitchConnection::vfunction11( int32u size, const byte* data )
 {
-	tOptex::tGuard guard( &field_10 );
+	fn_0071e090_guard guard( (tOptex*)&field_10 );
 
 	if( !field_08 )
 	{

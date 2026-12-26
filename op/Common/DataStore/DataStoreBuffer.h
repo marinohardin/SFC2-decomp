@@ -38,6 +38,11 @@ public:
 	typedef int32u iBufferSize;
 
 	inline tBuffer( iBufferSize initSize = 0 );
+#ifdef DATASTORE_EXPANDED_BUFFER_CTOR	// MATCH-ONLY: the constructor under a second signature, for a unit that both expands and calls it
+	enum eExpanded { kExpanded };
+	inline tBuffer( eExpanded );
+#endif
+#line 35
 	inline ~tBuffer();
 
 	inline void Clear();

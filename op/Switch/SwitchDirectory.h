@@ -22,6 +22,11 @@
 #ifdef SWITCH_CONNECTION_MEMBERS
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "Common/Thread/Optex.h"
+// MATCH-ONLY: a unit whose destructor expands ~tOptex may name another type of the same size here
+// (unsorted/fn_00429a18_guard.h).
+#ifndef SWITCH_CONNECTION_OPTEX
+#define SWITCH_CONNECTION_OPTEX tOptex
+#endif
 #endif
 
 class fn_00714cb0_elem;
@@ -93,14 +98,14 @@ private:
 	// HYPOTHESIS: the derived constructor initializes its first byte at +0xd0.
 #ifdef SWITCH_CONNECTION_MEMBERS
 	// Layout from the constructor 0x0071d960, which leaves +0x28 and +0x88 unset.
-	tOptex field_10;
+	SWITCH_CONNECTION_OPTEX field_10;
 	int8u field_24;	// the size of a streamed header
 	int32u field_28;	// the size of the packet that follows, read by 0x0071e2d0
 	int32u field_2c;	// the receive state; 0x0071e2d0 compares it unsigned
 	tInterSwitchHeader field_30;
 	int32u field_88;	// the bytes the current state waits for
 	nDataStore::tBuffer field_8c;
-	tOptex field_a4;
+	SWITCH_CONNECTION_OPTEX field_a4;
 	nDataStore::tBuffer field_b8;
 #else
 	char field_10[ 0xc0 ];

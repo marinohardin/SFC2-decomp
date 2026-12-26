@@ -3,8 +3,9 @@
 #include "Switch/DataHandler.h"
 #include "Switch/Switch.h"
 #include "Common/Exceptions/Validate.h"
+#include "unsorted/fn_00429a18_guard.h"
 
-// The unit expands the optex's Leave and the scoped lock's destructor inline.
+// The unit expands the optex's Leave and, as fn_00429a18_guard, the scoped lock's destructor inline.
 inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
@@ -32,20 +33,12 @@ inline void tOptex::Leave()
 	}
 }
 
-inline tOptex::tGuard::~tGuard()
-{
-	if( fNeedToLeave )
-	{
-		fOptex->Leave();
-	}
-}
-
 // Asks the handler to delete itself: at once when no packet is being worked on, otherwise after
 // the last one. The flag the argument points to is set by the destructor.
 // FUNCTION: STARFLEETOP 0x0071ca10
 void nSwitch::tDataHandler::fn_slot0( int32u arg )
 {
-	tOptex::tGuard guard( &f_04 );
+	fn_00429a18_guard guard( &f_04 );
 	f_b0 = (bool*)arg;
 	if( f_b0 != NULL )
 	{
@@ -74,7 +67,7 @@ void nSwitch::tDataHandler::fn_slot0( int32u arg )
 // FUNCTION: STARFLEETOP 0x0071cc20
 bool nSwitch::tDataHandler::fn_slot1( void )
 {
-	tOptex::tGuard guard( &f_04 );
+	fn_00429a18_guard guard( &f_04 );
 	if( f_38 )
 	{
 		return false;
@@ -87,7 +80,7 @@ bool nSwitch::tDataHandler::fn_slot1( void )
 // FUNCTION: STARFLEETOP 0x0071cdf0
 void nSwitch::tDataHandler::fn_slot2( void )
 {
-	tOptex::tGuard guard( &f_04 );
+	fn_00429a18_guard guard( &f_04 );
 	f_18--;
 	// MATCH-ONLY: validate( fWorkingOnPacketCount >= 0 ), written out as in slot 0.
 	if( !( f_18 >= 0 ) )

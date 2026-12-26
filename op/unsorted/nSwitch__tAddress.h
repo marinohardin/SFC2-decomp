@@ -15,6 +15,11 @@
 #ifdef SWITCH_ADDRESS_MEMBERS
 #include <vector>
 #include "Common/Thread/Optex.h"
+// MATCH-ONLY: a unit whose destructor expands ~tOptex may name another type of the same size here
+// (unsorted/fn_00429a18_guard.h).
+#ifndef SWITCH_ADDRESS_OPTEX
+#define SWITCH_ADDRESS_OPTEX tOptex
+#endif
 #endif
 
 template< typename tnResult > class tCallback;
@@ -78,7 +83,7 @@ namespace nSwitch
 		// 0x00717440; assertions' texts name fNotifyCallbacks and fTempAddress, the other names are
 		// not recovered.
 #ifdef SWITCH_ADDRESS_MEMBERS
-		mutable tOptex field_14;
+		mutable SWITCH_ADDRESS_OPTEX field_14;
 		int32u field_28;
 		int32u field_2c;
 		bool fTempAddress;
