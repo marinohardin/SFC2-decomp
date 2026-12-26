@@ -14,12 +14,12 @@ namespace nDataStore
 
 namespace nAsyncClientSecurityProcedures { class tInitialize; }
 
-// HYPOTHESIS: the relay the procedure was built with; its class is not identified.
-class fn_005f6799_owner
-{
-public:
-	void fn_005f6799();
-};
+// The relay the procedure was built with; empty lines keep the line numbers.
+#include "unsorted/fn_005f6799_owner.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f4827
 void nAsyncClientSupplyDockProcedures::tCharacterShipsChanged::fn_005f4827( const nDataStore::tBuffer* buffer )

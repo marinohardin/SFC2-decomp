@@ -68,16 +68,16 @@ tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >
 	return ((tSingleAccessWrapper< fn_0042a480_object > *)((char *)this + 0x85a4))->Lock();
 }
 
-// HYPOTHESIS: the owner is unknown; a second single-access wrapper at +0x85bc, whose element type is
-// not recovered (its Lock is 0x0042c709).
-class fn_004d16cf_owner
-{
-public:
-	tSingleAccessWrapper< std::vector< int > >::iPtr fn_004d16cf();
+// The owner of 0x004d16cf is in unsorted/fn_004d16cf_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_004d16cf_owner.h"
 
-	char	pad00[0x85bc];
-	tSingleAccessWrapper< std::vector< int > >	m_85bc;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d16cf
 tSingleAccessWrapper< std::vector< int > >::iPtr fn_004d16cf_owner::fn_004d16cf()
