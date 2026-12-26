@@ -222,3 +222,16 @@ void fn_006c55a0(int chat, const char *channel)
 	strcpy(entry, channel);
 	fn_006c15e0((fn_006c1510_pool *)((int *)chat)[0x380 / 4], entry);
 }
+
+// FUNCTION: STARFLEETOP 0x006c5620
+int fn_006c5620(int chat, const char *channel)
+{
+	int *state = (int *)chat;
+	int count = fn_006cc900((fn_006c1510_pool *)state[0x380 / 4]);
+	for (int i = 0; i < count; i++) {
+		const char *name = (const char *)fn_006c15c0((fn_006c1510_pool *)state[0x380 / 4], i);
+		if (!stricmp(name, channel))
+			return 1;
+	}
+	return 0;
+}
