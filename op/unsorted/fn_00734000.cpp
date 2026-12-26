@@ -309,3 +309,66 @@ int fn_00734ee0(char *pool, char *start, unsigned long size, unsigned long *requ
 failed:
 	return 0;
 }
+
+#include <windows.h>
+
+extern CRITICAL_SECTION g_00c81980;
+extern int g_00c7fe54;
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+int fn_00732ce0(char *pool, unsigned long flags, LPSECURITY_ATTRIBUTES security);
+
+static inline unsigned long RegionPageSize()
+{
+	if (!g_00c7fe98)
+		g_00c7fe98 = fn_00732710();
+	return g_00c7fe98;
+}
+
+// HYPOTHESIS: the first extent contains the 16-byte header and leaves
+// room for at least one aligned 64K region.
+// FUNCTION: STARFLEETOP 0x00734fa0
+char *__fastcall fn_00734fa0(unsigned long size, unsigned long available, unsigned long flags,
+                    char *start, LPSECURITY_ATTRIBUTES security)
+{
+	if (flags & 0x4000)
+		return fn_00733e20(start, size, flags);
+	if ((flags & 0x1000) && size > 0xfff0)
+		size = 0xfff0;
+	size += 16;
+	if ((unsigned long)start & (RegionPageSize() - 1))
+	{
+		if (available < 0x10000)
+			return 0;
+		unsigned long extent = RegionPageSize();
+		available -= extent - ((unsigned long)start & (RegionPageSize() - 1));
+		unsigned long align = RegionPageSize();
+		start = (char *)((align + (unsigned long)start - 1) & ~(RegionPageSize() - 1));
+	}
+	unsigned long offset = (unsigned long)start & 0xffff;
+	if (offset && size <= 0x10000 - offset)
+		size = 0x10000 - offset;
+	else
+		size = (size + 0xffff) & 0xffff0000;
+	if (available < size + 0x10000)
+		return 0;
+	available = (available - size) & 0xffff0000;
+	unsigned long rest = available;
+	available += size;
+	if (available < rest)
+		return 0;
+	if (!(flags & 0x20))
+	{
+		if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+			return 0;
+		start = fn_007323b0(start, start, size, &size, 0);
+		LeaveCriticalSection(&g_00c81980);
+		if (!start)
+			return 0;
+	}
+	if (flags & 0x100)
+		memset(start, 0, size);
+	fn_00734990(start, available, size);
+	if ((flags & 1) && !fn_00732ce0(start + 16, flags, security))
+		return 0;
+	return start + 16;
+}
