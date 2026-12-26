@@ -249,3 +249,19 @@ int fn_006c6970(int chat, int type, const char *first, const char *second, void 
 	}
 	return request[8];
 }
+
+// FUNCTION: STARFLEETOP 0x006c6a40
+int fn_006c6a40(int chat, const char *channel, void (*callback)(void *, int, const char *, void *),
+	void *param, void *events, const char *password)
+{
+	char *data = (char *)malloc(308);
+	if (!data)
+		return 0;
+	memset(data, 0, 308);
+	memcpy(data, events, 48);
+	strcpy(data + 52, password);
+	int id = fn_006c6970(chat, 1, channel, NULL, (void *)callback, NULL, param, data);
+	if (!id)
+		free(data);
+	return id;
+}
