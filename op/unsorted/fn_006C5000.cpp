@@ -331,3 +331,18 @@ void fn_006c5950(int chat, const char *channel, const int *mode)
 		memcpy(entry + 0xb4 / 4, mode, 28);
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c5990
+void fn_006c5990(int chat, const char *channel, const char *topic)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (!entry)
+		return;
+	free((void *)entry[0xd4 / 4]);
+	if (!topic)
+		topic = "";
+	int length = strlen(topic) + 1;
+	entry[0xd4 / 4] = (int)malloc(length);
+	if (entry[0xd4 / 4])
+		memcpy((void *)entry[0xd4 / 4], topic, length);
+}
