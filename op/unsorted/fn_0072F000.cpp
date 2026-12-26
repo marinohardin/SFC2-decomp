@@ -300,6 +300,79 @@ void __fastcall fn_0072f7b0(char *pool, char *entry)
 	*(char **)(pool + 0x1c) = entry;
 }
 
+int __fastcall fn_00734160(char *pool, void *memory);
+
+// HYPOTHESIS: remove the empty region from its live ring, then
+// either recycle it as type 6 or release its backing allocation.
+// FUNCTION: STARFLEETOP 0x0072fb10
+int __fastcall fn_0072fb10(char *page, int release)
+{
+	unsigned short kind = (unsigned char)page[0xa] & 7;
+	char *entry = *(char **)(page + 4);
+	char *pool = *(char **)page;
+	if (entry == *(char **)(entry + 8))
+		((char **)pool)[kind] = 0;
+	else
+	{
+		*(char **)(*(char **)(entry + 0xc) + 8) = *(char **)(entry + 8);
+		*(char **)(*(char **)(entry + 8) + 0xc) = *(char **)(entry + 0xc);
+		if (((char **)pool)[kind] == entry)
+			((char **)pool)[kind] = *(char **)(entry + 8);
+	}
+	if (kind == 5)
+	{
+		if (*(char **)(page + 0x1c) == page)
+			((char **)(*(char **)page + 0x1fc))[*(unsigned long *)(page + 0x20)] = 0;
+		else
+		{
+			char **head = (char **)(*(char **)page + 0x1fc) + *(unsigned long *)(page + 0x20);
+			if (*head == page)
+				*head = *(char **)(page + 0x1c);
+			*(char **)(*(char **)(page + 0x18) + 0x1c) = *(char **)(page + 0x1c);
+			*(char **)(*(char **)(page + 0x1c) + 0x18) = *(char **)(page + 0x18);
+		}
+	}
+	*(unsigned short *)(page + 8) = 0;
+	*(unsigned short *)(page + 0xa) = 0xcad6;
+	*(unsigned short *)(entry + 2) = (*(unsigned short *)(entry + 2) & 0xefff) | 0x6000;
+	unsigned long size = fn_00734810(page);
+	if (kind == 3 && size > 0xfff0)
+		goto discard;
+	if (*(unsigned long *)(pool + 0x34) - size > *(unsigned long *)(pool + 0x38) &&
+	    (release || *(unsigned long *)(pool + 0x48) + size > *(unsigned long *)(pool + 0x44)))
+		goto discard;
+	{
+		char *head = *(char **)(pool + 0x18);
+		if (!head)
+		{
+			*(char **)(entry + 0xc) = entry;
+			*(char **)(entry + 8) = entry;
+			*(char **)(pool + 0x18) = entry;
+		}
+		else
+		{
+			*(char **)(entry + 0xc) = head;
+			*(char **)(entry + 8) = *(char **)(head + 8);
+			*(char **)(*(char **)(head + 8) + 0xc) = entry;
+			*(char **)(head + 8) = entry;
+		}
+		*(unsigned long *)(pool + 0x48) += size;
+		return 0;
+	}
+discard:
+	fn_0072f7b0(pool, entry);
+	*(unsigned long *)(pool + 0x34) -= size;
+	*(unsigned short *)(page + 0xa) = 0;
+	if (!release && !*(long *)(pool + 0xc4))
+	{
+		if (*(char **)(pool + 0xc8))
+			fn_00733610(pool);
+		*(long *)(pool + 0xc0) = 1;
+	}
+	fn_00734160(*(char **)page, page);
+	return 1;
+}
+
 // HYPOTHESIS: the argument in edx supplies the flag at +0x14.
 // FUNCTION: STARFLEETOP 0x0072fcb0
 unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags)
