@@ -3,6 +3,20 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: this inline lock primitive returns the prior flag in EAX.
+// VC6's imported API would emit an additional external call.
+static inline int poolTakeToken(void **word)
+{
+	void **volatile slot = word;
+	__asm
+	{
+		mov ecx, slot
+		mov eax, 1
+		xor edx, edx
+		lock cmpxchg [ecx], edx
+	}
+}
+
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -250,13 +264,169 @@ void fn_00733610(char *pool)
 	*(DWORD *)(pool + 0xc4) = 0;
 }
 
+extern CRITICAL_SECTION g_00c819a0;
+extern int g_00c7fe80;
+extern unsigned long g_0088e330[67];
+char *fn_00735190(char *pool);
+void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
+
+static __forceinline int TryPool(char *pool)
+{
+	if (g_00c7fe7c)
+		return 1;
+	void **busy = (void **)(pool + 0xc0);
+	return *(void *volatile *)busy && poolTakeToken(busy);
+}
+
+static __forceinline void ReleaseSharedSlot(char **slot)
+{
+	--*(long *)(*slot + 0x1f4);
+	--g_00c7fe80;
+	*slot = 0;
+}
+
+// HYPOTHESIS: pick a subpool for a thread, sharing the least-assigned
+// pool when at capacity. Borrow another slot on contention or raise
+// the capacity to the next value in the table at 0x0088e330.
+// FUNCTION: STARFLEETOP 0x00733660
+char *fn_00733660(char *pool)
+{
+	if (g_00c7fe7c)
+		return pool;
+	char *root = *(char **)(pool + 0xd0);
+	char **slots = (char **)(root + 0xd4);
+	int &count = *(int *)(root + 0x1e8);
+	int &capacity = *(int *)(root + 0x1ec);
+	for (;;)
+	{
+		char **slot = slots + GetCurrentThreadId() % 67;
+		char *candidate = *slot;
+		if (candidate)
+		{
+			if (TryPool(candidate))
+				return candidate;
+		}
+		else
+		{
+	assign:
+			EnterCriticalSection(&g_00c819a0);
+			if (!*slot)
+			{
+				if (count >= capacity)
+				{
+					char *p = root;
+					char *best = root;
+					do
+					{
+						if (*(long *)(p + 0x1f4) < *(long *)(best + 0x1f4))
+							best = p;
+						p = *(char **)(p + 0xcc);
+					} while (p != root);
+					++*(long *)(best + 0x1f4);
+					++g_00c7fe80;
+					*slot = best;
+				}
+				else
+				{
+					candidate = fn_00735190(root);
+					if (candidate)
+					{
+						++count;
+						*(long *)(candidate + 0x1f4) = 0;
+						*(char **)(candidate + 0xd0) = root;
+						*slot = candidate;
+						if (slot == slots + GetCurrentThreadId() % 67)
+						{
+							*(DWORD *)(candidate + 0x1e0) = GetCurrentThreadId();
+							*(char ***)(candidate + 0x1e4) = slot;
+						}
+						else
+							*(DWORD *)(candidate + 0x1e0) = 0;
+						*(char **)(candidate + 0xcc) = *(char **)(root + 0xcc);
+						*(char **)(root + 0xcc) = candidate;
+						*(unsigned short *)(candidate + 0x2c) = *(unsigned short *)(root + 0x2c);
+						*(unsigned short *)(candidate + 0x2e) = *(unsigned short *)(root + 0x2e);
+						*(unsigned short *)(candidate + 0x30) = *(unsigned short *)(root + 0x30);
+						*(unsigned short *)(candidate + 0x32) = *(unsigned short *)(root + 0x32);
+						*(unsigned long *)(candidate + 0x38) = *(unsigned long *)(root + 0x38);
+						*(unsigned long *)(candidate + 0x3c) = *(unsigned long *)(root + 0x3c);
+						*(unsigned long *)(candidate + 0x38) = *(unsigned long *)(root + 0x38);
+						*(unsigned long *)(candidate + 0x40) = *(unsigned long *)(root + 0x40);
+						*(unsigned long *)(candidate + 0x44) = *(unsigned long *)(root + 0x44);
+					}
+				}
+			}
+			LeaveCriticalSection(&g_00c819a0);
+			candidate = *slot;
+			if (candidate && TryPool(candidate))
+				return candidate;
+		}
+		char *first = *slot ? *(char **)(*slot + 0xcc) : root;
+		candidate = first;
+		do
+		{
+			if (TryPool(candidate))
+				return candidate;
+			candidate = *(char **)(candidate + 0xcc);
+		} while (candidate != first);
+		if (count < capacity)
+		{
+			EnterCriticalSection(&g_00c819a0);
+			if (count < capacity)
+			{
+				if (*slot && *(long *)(*slot + 0x1f4) && *(char ***)(*slot + 0x1e4) != slot)
+					ReleaseSharedSlot(slot);
+				else
+				{
+					slot = (char **)(root + 0xd0);
+					int remaining = 66;
+					if (g_00c7fe80)
+					{
+						do
+						{
+							++slot;
+							if (*slot && *(long *)(*slot + 0x1f4) && *(char ***)(*slot + 0x1e4) != slot)
+							{
+								ReleaseSharedSlot(slot);
+								break;
+							}
+						} while (remaining--);
+					}
+					else
+					{
+						do
+						{
+							if (!*++slot)
+								break;
+						} while (remaining--);
+					}
+				}
+			}
+			LeaveCriticalSection(&g_00c819a0);
+			if (!*slot)
+				goto assign;
+		}
+		if (*slot && capacity < *(int *)(root + 0x1f0) && count >= capacity)
+		{
+			EnterCriticalSection(&g_00c819a0);
+			if (count >= capacity)
+			{
+				capacity = g_0088e330[capacity];
+				if (*(long *)(*slot + 0x1f4) && *(char ***)(*slot + 0x1e4) != slot)
+					ReleaseSharedSlot(slot);
+			}
+			LeaveCriticalSection(&g_00c819a0);
+		}
+		else
+			fn_00733550();
+	}
+}
+
 extern int g_0088e440;
 extern char g_0088e444[];
 extern char g_0088e460[];
 extern int g_00c7fe78;
-extern CRITICAL_SECTION g_00c819a0;
 extern DWORD (WINAPI *g_00c7fe84)(LPCRITICAL_SECTION section, DWORD count);
-extern unsigned long g_0088e330[67];
 
 // HYPOTHESIS: optional spin counts are obtained from KERNEL32 at run
 // time. Pool slots are indexed by the current thread ID modulo 67.
