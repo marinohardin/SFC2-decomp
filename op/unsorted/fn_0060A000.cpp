@@ -8,6 +8,7 @@
 #define FN_0060A54D_CLASS_NAMES 1	// the class with fn_0060a077
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/SharedEnums.h"
 #include "unsorted/fn_005f745f_object.h"
 #include "unsorted/tMetaClientPanel.h"
 #include "unsorted/tMetaClientMapPanel.h"
@@ -61,6 +62,57 @@ std::string fn_0060a54d_class::fn_0060a077( int param_1 )
 		return "Undefined Rank";
 	default:
 		return "Uknown Rank";
+	}
+}
+
+// The name of a ship's class.
+// FUNCTION: STARFLEETOP 0x0060a21f
+std::string fn_0060a54d_class::fn_0060a21f( int param_1 )
+{
+	switch( param_1 )
+	{
+	case kNoClassType:
+		return "NoClassType";
+	case kClassShuttle:
+		return "Shuttle";
+	case kClassPseudoFighter:
+		return "PF";
+	case kClassFreighter:
+		return "Freighter";
+	case kClassCarrier:
+		return "Carrier";
+	case kClassFrigate:
+		return "Frigate";
+	case kClassDestroyer:
+		return "Destroyer";
+	case kClassWarDestroyer:
+		return "War Destroyer";
+	case kClassLightCruiser:
+		return "Light Cruiser";
+	case kClassNewHeavyCruiser:
+		return "New Hvy Cruiser";
+	case kClassHeavyCruiser:
+		return "Heavy Cruiser";
+	case kClassHeavyBattlecruiser:
+		return "Hvy Btl Cruiser";
+	case kClassDreadnought:
+		return "Dreadnought";
+	case kClassBattleship:
+		return "Battleship";
+	case kClassBaseStation:
+		return "Base Station";
+	case kClassBattleStation:
+		return "Battle Station";
+	case kClassStarBase:
+		return "Starbase";
+	case kClassMonster:
+		return "Monster";
+	case kClassPlanets:
+		return "Planets";
+	case kClassSpecial:
+		return "Special";
+	default:
+		return "Unknown";
 	}
 }
 
