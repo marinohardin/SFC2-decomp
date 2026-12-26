@@ -92,6 +92,10 @@ public:
 	bool fn_005f9ea5( int command, const std::string& text, std::string* message, int* channel );
 	// HYPOTHESIS: the parameter follows 0x005fa076's call.
 	void fn_005fa2d7( const std::string& message );
+	// HYPOTHESIS: the parameter follows what 0x005fa649 and 0x005fa719 pass.
+	void fn_005fa117( const std::string& text );
+	// HYPOTHESIS: no caller is known; the string is taken for the name to answer.
+	void fn_005fa530( const std::string& name );
 
 protected:
 	tMetaClientChatPanel*			field_4;

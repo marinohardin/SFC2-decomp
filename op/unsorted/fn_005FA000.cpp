@@ -35,6 +35,41 @@ template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::ope
 
 
 
+// HYPOTHESIS: the C library calls that send a chat message; 0x006c2950 is declared as
+// unsorted/fn_005CA000.cpp declares it, 0x006c2a20 follows its pushes.
+extern "C" void fn_006c2950( int32 chat, const char* channel, const char* message, int a4 );
+extern "C" void fn_006c2a20( int32 chat, const char* name, const char* message, int a4 );
+
+// FUNCTION: STARFLEETOP 0x005fa004
+void tMetaClientChatCtlrC::fn_005fa004( const std::string& message, int channel )
+{
+	field_16c.Enter();
+
+	if( !field_88 )
+	{
+		field_16c.Leave();
+		return;
+	}
+
+	int type;
+	switch( channel )
+	{
+	case 0x3e9:
+		type = 1;
+		break;
+	case 0x3eb:
+		type = 0;
+		break;
+	default:
+		goto leave;
+	}
+
+	fn_006c2950( (int32)field_88, field_cc.c_str(), message.c_str(), type );
+
+leave:
+	field_16c.Leave();
+}
+
 // Carries out the command 0x005f9d8c found in the text typed.
 // MATCH-ONLY: the casts name 0x005f9933 and 0x005f9a21 by the class they are claimed on.
 // FUNCTION: STARFLEETOP 0x005fa076
@@ -67,6 +102,15 @@ void tMetaClientChatCtlrC::fn_005fa076( const std::string& message, int channel 
 	guard.Leave();
 }
 
+// FUNCTION: STARFLEETOP 0x005fa530
+void tMetaClientChatCtlrC::fn_005fa530( const std::string& name )
+{
+	if( field_88 )
+	{
+		fn_006c2a20( (int32)field_88, name.c_str(), "I'm sorry, but I'm AFK (Away From Keyboard) right now.", 0 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005fa55e
 void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& value )
 {
@@ -75,6 +119,24 @@ void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& valu
 	m_58 = value;
 
 	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005fa649
+void tMetaClientChatCtlrC::fn_005fa649( bool value )
+{
+	field_fc = value;
+
+	std::string text;
+	if( field_fc )
+	{
+		text = field_13c;
+	}
+	else
+	{
+		text = field_14c;
+	}
+
+	fn_005fa117( text );
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -147,6 +209,16 @@ void fn_005fa6f0_owner::fn_005fa6f0(int a1)
 	m_16c.Enter();
 	fn_006c2840(m_88);
 	m_16c.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005fa719
+void tMetaClientChatCtlrC::fn_005fa719( int32u context )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	fn_005fa117( field_15c );
+
+	guard.Leave();
 }
 
 // HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
