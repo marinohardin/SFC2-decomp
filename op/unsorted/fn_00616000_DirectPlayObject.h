@@ -1,0 +1,75 @@
+//	fn_00616000_DirectPlayObject.h: the DirectPlay interface the game calls.
+// Evidence:  calls (original name and file unknown)
+
+#ifndef fn_00616000_DirectPlayObject_h
+#define fn_00616000_DirectPlayObject_h 1
+
+// HYPOTHESIS: a DirectPlay COM interface (this is pushed, methods are __stdcall); slots 7 and 8
+// fit IDirectPlay4::DeletePlayerFromGroup and DestroyGroup.
+class fn_00616000_DirectPlayObject
+{
+public:
+	virtual long __stdcall v0();
+	virtual long __stdcall v1();
+	// HYPOTHESIS: slot 2 fits IUnknown::Release.
+	virtual unsigned long __stdcall Release();
+	virtual long __stdcall v3();
+	virtual long __stdcall v4();
+	virtual long __stdcall v5();
+	virtual long __stdcall v6();
+	virtual long __stdcall v7( int a, int b );
+	virtual long __stdcall v8( int a );
+	virtual long __stdcall v9();
+	virtual long __stdcall v10();
+	virtual long __stdcall v11();
+	virtual long __stdcall v12();
+	virtual long __stdcall v13();
+	// HYPOTHESIS: slot 14 fits IDirectPlay4::GetCaps (caps, flags).
+	virtual long __stdcall GetCaps( void* pCaps, unsigned long flags );
+	virtual long __stdcall v15();
+	virtual long __stdcall v16();
+	virtual long __stdcall v17();
+	// HYPOTHESIS: slot 18 fits IDirectPlay4::GetPlayerAddress (player, data, size).
+	virtual long __stdcall GetPlayerAddress( int player, void* pData, unsigned long* pSize );
+	virtual long __stdcall v19();
+	// HYPOTHESIS: slot 20 fits IDirectPlay4::GetPlayerData (player, data, size, flags).
+	virtual long __stdcall GetPlayerData( int player, void* pData, unsigned long* pSize, unsigned long flags );
+	virtual long __stdcall v21();
+	// HYPOTHESIS: slot 22 fits IDirectPlay4::GetSessionDesc (data, size); 0x8877001e is DPERR_BUFFERTOOSMALL.
+	virtual long __stdcall GetSessionDesc( void* pData, unsigned long* pSize );
+	virtual long __stdcall v23();
+	virtual long __stdcall v24();
+	// HYPOTHESIS: slot 25 fits IDirectPlay4::Receive (from, to, flags, data, size).
+	virtual long __stdcall Receive( long* pFrom, long* pTo, unsigned long flags, void* pData, unsigned long* pSize );
+	// HYPOTHESIS: slot 26 fits IDirectPlay4::Send (from, to, flags, data, size); "Send failed".
+	virtual long __stdcall Send( int from, int to, int flags, void* pData, unsigned long size );
+	virtual long __stdcall v27();
+	virtual long __stdcall v28();
+	// HYPOTHESIS: slot 29 fits IDirectPlay4::SetPlayerData (player, data, size, flags).
+	virtual long __stdcall SetPlayerData( int player, void* pData, unsigned long size, unsigned long flags );
+	virtual long __stdcall v30();
+	// HYPOTHESIS: slot 31 fits IDirectPlay4::SetSessionDesc (data, flags).
+	virtual long __stdcall SetSessionDesc( void* pDesc, unsigned long flags );
+	virtual long __stdcall v32();
+	virtual long __stdcall v33();
+	virtual long __stdcall v34();
+	virtual long __stdcall v35();
+	virtual long __stdcall v36();
+	virtual long __stdcall v37();
+	// HYPOTHESIS: slot 38 fits IDirectPlay4::InitializeConnection (connection, flags).
+	virtual long __stdcall InitializeConnection( void* pConnection, unsigned long flags );
+	virtual long __stdcall v39();
+	virtual long __stdcall v40();
+	virtual long __stdcall v41();
+	virtual long __stdcall v42();
+	virtual long __stdcall v43();
+	virtual long __stdcall v44();
+	virtual long __stdcall v45();
+	virtual long __stdcall v46();
+	virtual long __stdcall v47();
+	virtual long __stdcall v48();
+	// HYPOTHESIS: slot 49 fits IDirectPlay4::SendEx; "SendEx failed".
+	virtual long __stdcall SendEx( int from, int to, int flags, void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID );
+};
+
+#endif	// fn_00616000_DirectPlayObject_h

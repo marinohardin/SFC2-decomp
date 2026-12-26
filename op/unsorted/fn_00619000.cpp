@@ -280,12 +280,12 @@ fn_00616000_Error::fn_00616000_Error( const char* pName, const fn_00619a20_Conte
 {
 }
 
-// HYPOTHESIS: a sibling error class with vtable 0x007b6618; its thrower is unknown.
-class fn_00619b30_Error : public fn_00619af0_owner
-{
-public:
-	fn_00619b30_Error( const char* pName, const fn_00619a20_Context& context );
-};
+#include "unsorted/fn_00619b50_Error.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00619b30
 fn_00619b30_Error::fn_00619b30_Error( const char* pName, const fn_00619a20_Context& context )
@@ -293,15 +293,31 @@ fn_00619b30_Error::fn_00619b30_Error( const char* pName, const fn_00619a20_Conte
 {
 }
 
-// HYPOTHESIS: an error class derived from fn_00619b30_Error, vtable 0x007b660c, with no name in the exe.
-class fn_00619b50_Error : public fn_00619b30_Error
-{
-public:
-	fn_00619b50_Error( const char* pName, const fn_00619a20_Context& context );
-};
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00619b50
 fn_00619b50_Error::fn_00619b50_Error( const char* pName, const fn_00619a20_Context& context )
 	: fn_00619b30_Error( pName, context )
 {
+}
+
+#include "unsorted/fn_00613f80_Target.h"
+
+class tCoopThread;
+
+// DirectPlay's session callback: adds each session it reports to the caller's list.
+// FUNCTION: STARFLEETOP 0x00619bc0
+int __stdcall fn_00619bc0( const void* pDesc, unsigned long* pTimeout, unsigned long flags, void* pContext )
+{
+	if ( flags & 1 )
+		return 0;
+	// MATCH-ONLY: the cast names the vector's folded members (0x00675000, 0x0068eda0) by the element
+	// type the symbol table knows them under.
+	( (std::vector< tCoopThread* >*)pContext )->push_back( (tCoopThread*)new fn_00613f80_Target( pDesc ) );
+	return 1;
 }

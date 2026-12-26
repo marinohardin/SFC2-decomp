@@ -98,6 +98,10 @@ public:
 	void fn_00616fd0( std::map< long, long >* pProviders );
 	void fn_00617eb0();
 	void fn_00617fb0( std::vector< fn_00617fb0_Player* >* pPlayers, fn_00617fb0_Player* pPlayer );
+	void fn_0061a610();
+	void fn_0061a6f0( void* pData );	// HYPOTHESIS: handles a message from the system
+	// HYPOTHESIS: handles a message from another player.
+	void fn_0061b050( void* pData, long from, long to, unsigned long size );
 	char fPad[0x14];
 	long f18;
 	char fPad1C[0x28];
@@ -108,7 +112,9 @@ public:
 	// HYPOTHESIS: the insert at 0x006135a0 is map<long, long>'s (an SDK match); the values are
 	// read as pointers.
 	std::map< long, long > fProviders;
-	char fPad6C[0x40];
+	char fPad70[0x38];
+	unsigned long fA8;	// HYPOTHESIS: the size of the buffer at +0xac
+	void* fAC;	// HYPOTHESIS: the buffer 0x0061a610 receives messages into
 	// HYPOTHESIS: a std::list of received messages (head at +0xb4, size at +0xb8).
 	std::list<fn_00616470_Message*> fMessages;
 	char fPadBC[0x1c];
@@ -120,7 +126,9 @@ public:
 	long f150;
 	long f154;
 	float f158;	// HYPOTHESIS: the bytes sent per second
-	char fPad15C[0xc];
+	HANDLE f15c;	// HYPOTHESIS: signalled when messages are waiting
+	HANDLE f160;	// HYPOTHESIS: signalled to end the receiving thread
+	HANDLE f164;	// HYPOTHESIS: the receiving thread, 0x0061a550
 	CRITICAL_SECTION fMessagesLock;
 };
 
