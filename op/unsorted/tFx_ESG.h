@@ -14,6 +14,7 @@ class tFx_ESG : public tFx_Base
 {
 public:
 	tFx_ESG(float a, int b);
+	virtual void vfunction2(void *a);    // 0x004f0f3d, vftable 0x007aa128, slot 2
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
 	float	field_20;
