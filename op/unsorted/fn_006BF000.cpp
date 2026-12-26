@@ -351,3 +351,29 @@ int fn_006bfbb0(void **connection, int result, int fatal)
 	}
 	return fn_006bfc20(connection, callback, param, data, 0, 1);
 }
+
+// FUNCTION: STARFLEETOP 0x006bfc20
+int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type)
+{
+	fn_006bfc20_entry **state = (fn_006bfc20_entry **)*connection;
+	fn_006bfc20_entry *entry = (fn_006bfc20_entry *)malloc(sizeof(fn_006bfc20_entry));
+	if (!entry) {
+		fn_006baac0(connection, "Out of memory.");
+		return 1;
+	}
+	entry->callback = callback;
+	entry->param = param;
+	entry->data = data;
+	if (request)
+		entry->id = request->id;
+	else
+		entry->id = 0;
+	entry->next = 0;
+	entry->type = type;
+	if (!state[0x41c / 4])
+		state[0x41c / 4] = entry;
+	if (state[0x420 / 4])
+		state[0x420 / 4]->next = entry;
+	state[0x420 / 4] = entry;
+	return 0;
+}
