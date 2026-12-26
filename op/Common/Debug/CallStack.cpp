@@ -3,6 +3,10 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   sdk-release (harness/units.json)
 
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: Read is the copy in unsorted/fn_00428313.cpp; the expanded one is below
+#define DATASTORE_OUT_OF_LINE_READ_INT32U	// MATCH-ONLY: defined below, on the expanded read
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u write
 #define DATASTORE_BUFFER_FILE ".\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and lines
 #include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
@@ -15,6 +19,33 @@
 #include <imagehlp.h>
 #include <algorithm>
 #include <vector>
+
+// MATCH-ONLY: tBuffer::Read under another name, where the original expands it (0x00711980); a call of Read
+// itself would make this unit emit a second copy of 0x00428313.
+class fn_00711980_buffer : public nDataStore::tBuffer
+{
+public:
+	void	ReadExpanded( byte* data, int32 size, nDataStore::iPos getPos ) const
+	{
+		if( getPos + size > Size() )
+		{
+			throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, DATASTORE_BUFFER_FILE, 129 );
+		}
+
+		iBuffer::const_iterator start = fBuffer.begin() + getPos;
+		iBuffer::const_iterator end = start + size;
+
+		std::copy( start, end, data );
+	}
+};
+
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32u& value )
+{
+	( (const fn_00711980_buffer*)fBuffer )->ReadExpanded( (byte*)&value, sizeof( value ), fGetPos );
+	fGetPos += sizeof( value );
+
+	return *this;
+}
 
 extern std::auto_ptr<CSymbolEngine> fSymbolEngine;
 
