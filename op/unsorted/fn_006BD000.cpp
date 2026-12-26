@@ -224,6 +224,31 @@ int fn_006bd330(void **connection, int *done)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006bda10
+int fn_006bda10(void **connection)
+{
+	int failed;
+	int result = fn_006bd200(connection, 0, &failed);
+	if (result)
+		return result;
+	if (failed) {
+		((fn_006bd330_Message)LogThreadEvent)(connection, "Failed to open the disk cache file.\n");
+		return 0;
+	}
+	int count = 0;
+	for (;;) {
+		result = fn_006bd330(connection, &failed);
+		if (result)
+			return result;
+		if (failed)
+			break;
+		count++;
+	}
+	((fn_006bd330_Message)LogThreadEvent)(connection, "Loaded %d profiles from disk cache.\n", count);
+	fn_006bd250(connection);
+	return 0;
+}
+
 int fn_006ba780(void **connection, const char *message, int report);
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
 void fn_006baa90(void **connection, int code, const char *message);
