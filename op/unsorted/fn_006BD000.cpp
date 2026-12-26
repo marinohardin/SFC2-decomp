@@ -393,3 +393,24 @@ int fn_006bdec0(void **connection, const char *nick, const char *email, int **ou
 	*out = NULL;
 	return 0;
 }
+
+int fn_006bdff0(void *entry, void *context);
+void *fn_006bf7e0(fn_006bf5f0_table *table, int (*func)(void *, void *), void *arg);
+
+// HYPOTHESIS: the traversal adapter takes the connection, function and argument in that order.
+struct fn_006bdfb0_context {
+	void **connection;
+	int (*callback)(void **, int *, void *);
+	void *param;
+};
+
+// FUNCTION: STARFLEETOP 0x006bdfb0
+int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void *param)
+{
+	int *state = (int *)*connection;
+	fn_006bdfb0_context context;
+	context.connection = connection;
+	context.callback = callback;
+	context.param = param;
+	return !fn_006bf7e0((fn_006bf5f0_table *)state[0x40c / 4], fn_006bdff0, &context);
+}
