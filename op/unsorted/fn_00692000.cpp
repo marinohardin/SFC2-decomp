@@ -99,7 +99,6 @@ void fn_00692720_vector::fn_00692760( entry *dest, unsigned int count, const ent
 }
 
 unsigned int fn_00692e40( unsigned int value );
-// HYPOTHESIS: unclaimed callee; how the text is aligned, from the same value as the font.
 tFontDraw::eFontDrawFmt fn_00692e50( int font );
 
 // HYPOTHESIS: inline helpers of the next two functions: a rectangle in ints, and its clipping.
@@ -219,6 +218,25 @@ bool tSurface::fn_00692b40( const tRect *rect, int dx, int dy, int color, int fo
 	return true;
 }
 
+// HYPOTHESIS: the width of a text in a font.
+// FUNCTION: STARFLEETOP 0x00692d40
+int fn_00692d40( const unsigned short *text, int font )
+{
+	tUniFont uniFont( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	uniFont.mSetFontID( fn_00692e40( font ) );
+	return uniFont.mGetTextWidth( text );
+}
+
+// HYPOTHESIS: the height of a text in a font, taken from its first character.
+// FUNCTION: STARFLEETOP 0x00692dc0
+int fn_00692dc0( const unsigned short *text, int font )
+{
+	tUniFont uniFont( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	unsigned short c = *text;
+	uniFont.mSetFontID( fn_00692e40( font ) );
+	return uniFont.mGetFontHeight( c );
+}
+
 // HYPOTHESIS: the name of the argument; the body only shows that its top byte is cleared.
 // FUNCTION: STARFLEETOP 0x00692e40
 unsigned int fn_00692e40( unsigned int value )
@@ -226,7 +244,39 @@ unsigned int fn_00692e40( unsigned int value )
 	return value & 0xffffff;
 }
 
-#include "Tiger/tstring.h"
+// HYPOTHESIS: how a text is aligned, from the top byte of the same value as the font.
+// FUNCTION: STARFLEETOP 0x00692e50
+tFontDraw::eFontDrawFmt fn_00692e50( int font )
+{
+	switch ( font >> 24 )
+	{
+	case 1:
+		return tFontDraw::eLeft;
+	case 2:
+		return tFontDraw::eCenter;
+	case 3:
+		return tFontDraw::eRight;
+	case 4:
+		return tFontDraw::eJustify;
+	}
+	return tFontDraw::eLeft;
+}
+
+#include "unsorted/c_00692f60_Error.h"
+
+// FUNCTION: STARFLEETOP 0x00692f00
+c_00692f60_Error::c_00692f60_Error( const char *text, short a )
+{
+	f_00 = text;
+	f_28 = a;
+}
+
+// FUNCTION: STARFLEETOP 0x00692f60
+c_00692f60_Error::c_00692f60_Error( const tString &text, short a )
+{
+	f_00 = text;
+	f_28 = a;
+}
 
 // HYPOTHESIS: unclaimed callee; the parameter types follow what is passed to it here.
 void fn_00693020( char *a, char *b, int c );

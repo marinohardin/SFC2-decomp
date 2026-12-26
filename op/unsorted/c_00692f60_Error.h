@@ -10,9 +10,11 @@
 class c_00692f60_Error
 {
 public:
-	c_00692f60_Error( const tString &text, int a );
-	virtual ~c_00692f60_Error();
-	unsigned char data[ 0x28 ];
+	c_00692f60_Error( const char *text, short a );
+	c_00692f60_Error( const tString &text, short a );
+	~c_00692f60_Error();
+	tString f_00;	// HYPOTHESIS: the message
+	short f_28;	// HYPOTHESIS: a code; the constructors store 16 bits
 };
 
 // HYPOTHESIS: the object at 0x00c690d0; 0x006740f0 returns the text of an error id.
