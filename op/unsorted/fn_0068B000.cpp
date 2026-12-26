@@ -15,6 +15,10 @@
 #include "unsorted/tSurface.h"
 #include "unsorted/tHtmlParser.h"
 #include "unsorted/tScrollBox.h"
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "Tiger/tUniFont.h"
+
+extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 
 // HYPOTHESIS: writes the path into the string, as a "file://" address.
 void fn_0068ae30( tString &s, tPath path );
@@ -171,6 +175,16 @@ void tBrowser::fn_0068b9c0( tString &anchor )
 				box->fn_006883e0( 0, -y );
 		}
 	}
+}
+
+// HYPOTHESIS: whether the font given has the character the lines are measured with.
+// FUNCTION: STARFLEETOP 0x0068ba20
+bool fn_0068ba20( unsigned long fontID )
+{
+	tUniFont	font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+
+	font.mSetFontID( fontID & 0xffffff );
+	return font.mGetCharInfo( g_00883626 ) != 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0068bac0

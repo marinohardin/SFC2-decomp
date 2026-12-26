@@ -131,6 +131,16 @@ void tTextLine::fn_0068bc40( int a, int b )
 		field_2c = *state;
 }
 
+// FUNCTION: STARFLEETOP 0x0068bd70
+void tTextLine::fn_0068bd70()
+{
+	field_08 = 0;
+	field_20 = 0;
+	field_06 = 0;
+	for ( std::vector<tTextSegment *>::iterator it = field_10.begin(); it != field_10.end(); ++it )
+		fn_0068bc40( (int)*it, 0 );
+}
+
 // FUNCTION: STARFLEETOP 0x0068bfd0
 void tTextLine::vfunction9( int a, int b, tString &c )
 {
@@ -145,6 +155,16 @@ void tTextLine::vfunction9( int a, int b, tString &c )
 		field_10.back()->field_08 = c;
 		c = "";
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068c0f0
+tTextLine *tTextLine::fn_0068c0f0( int a )
+{
+	tTextLine *line = new tTextLine( field_0c, field_22 );
+	line->vfunction8( (int)&field_24 );
+	if ( a )
+		line->fn_0068bdb0( (tTextSegment *)a, 0 );
+	return line;
 }
 
 // FUNCTION: STARFLEETOP 0x0068c260
