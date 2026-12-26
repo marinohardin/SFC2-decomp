@@ -87,6 +87,17 @@ class fn_007134c0_Object;
 // tWinClockGlobal's does; 0x00713460 clears its two members.
 extern std::auto_ptr<tSwitchThreadState> g_p00c7fd70;
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00713480 is not defined in a unit yet.
+void fn_00713480();
+
+// FUNCTION: STARFLEETOP 0x00713470
+void fn_00713470()
+{
+	atexit(fn_00713480);
+}
+
 // FUNCTION: STARFLEETOP 0x007134c0
 fn_007134c0_Object* fn_007134c0()
 {

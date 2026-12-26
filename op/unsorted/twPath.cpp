@@ -40,6 +40,9 @@ void fn_emit_tCookie()
 }
 #pragma inline_depth()
 
+// The destructor is the compiler's own.
+// FUNCTION: STARFLEETOP 0x00621670 ??1tgPath@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00621cb0
 // FUNCTION: STARFLEETOP 0x00621cd0
 tCountMap<tSession,tFSSession,std::less<tSession> >::tMapPair::~tMapPair()

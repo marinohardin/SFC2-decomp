@@ -7,6 +7,10 @@
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a global tMyHud3D at 0x009199d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004b09a2
+tMyHud3D g_009199d0;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004b09b8 is not defined in a unit yet.
 void fn_004b09b8();
 

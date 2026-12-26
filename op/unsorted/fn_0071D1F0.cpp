@@ -1,5 +1,6 @@
 #include "Switch/DataHandler.h"
 #include "Common/Log/LogStream.h"
+#include "unsorted/fn_0074d41f_Object.h"
 
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
@@ -25,6 +26,10 @@ void nSwitch::tDataHandler::fn_0071d220( tRefCount* packet )
 	packet->Release();
 	fn_slot2();
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fda9; its name is not known.
+// FUNCTION: STARFLEETOP 0x0071d2d0
+fn_0074d41f_Object g_00c7fda9;
 
 #include "unsorted/fn_0074d8ad_Object.h"
 

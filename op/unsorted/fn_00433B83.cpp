@@ -23,6 +23,23 @@ extern fn_0060f640_str g_008f5b08;
 extern fn_0060f640_str g_008f5b20;
 extern bool g_008f5b91;
 
+#include "Tiger/tstring.h"
+// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
+class fn_00433b83_owner
+{
+public:
+	char m_00[0xc];
+	tString m_0c;
+
+	void fn_00433b83();
+};
+
+// FUNCTION: STARFLEETOP 0x00433b83
+void fn_00433b83_owner::fn_00433b83()
+{
+	m_0c.tString::~tString();
+}
+
 // FUNCTION: STARFLEETOP 0x00433b8b
 void tNetControl::fn_00433b8b( int aPlayer, tString aLine, bool aNoName, int aValue, tString *aText )
 {
@@ -189,6 +206,12 @@ bool tNetControl::fn_00433eb7()
 	if( flag )
 		g_008f5b80 = 0xc;
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00433f3e
+void tNetControl::fn_00433f3e()
+{
+	field_8D00->fn_vtbl_70();
 }
 
 // FUNCTION: STARFLEETOP 0x00433f49

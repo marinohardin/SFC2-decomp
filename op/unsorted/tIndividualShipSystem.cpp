@@ -224,6 +224,15 @@ tEntity* tIndividualShipSystem::vfunction34()
     return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0045371c
+int tIndividualShipSystem::fn_0045371c()
+{
+	vfunction33_result *result = vfunction33();
+	if( !result )
+		return -1;
+	return result->field_1c;
+}
+
 // FUNCTION: STARFLEETOP 0x00453730
 int tIndividualShipSystem::vfunction38()
 {

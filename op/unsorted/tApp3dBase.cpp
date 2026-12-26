@@ -32,6 +32,7 @@ tApp3dBase::tApp3dBase()
 	m_field8 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0040103b
 // FUNCTION: STARFLEETOP 0x00401057
 tApp3dBase::~tApp3dBase()
 {

@@ -114,6 +114,29 @@ void* nSwitch::tSwitch::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
+// HYPOTHESIS: a counted object whose count is at +0xb4; its class is not known.
+struct fn_00713870_object
+{
+	char field_00[0xb4];
+	tRefCount field_b4;
+};
+
+// HYPOTHESIS: a pointer that releases the object it holds; its class is not known.
+class fn_00713870_owner
+{
+public:
+	void fn_00713870();
+
+	fn_00713870_object* field_00;
+};
+
+// FUNCTION: STARFLEETOP 0x00713870
+void fn_00713870_owner::fn_00713870()
+{
+	if ( field_00 )
+		field_00->field_b4.Release();
+}
+
 // MATCH-ONLY: the original assigns to f_b4 itself and expands the assignment here; the
 // constructor above calls that assignment out of line (0x00714cd0), so this one goes through
 // a cast to the class it allocates.

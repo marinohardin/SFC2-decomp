@@ -1,4 +1,10 @@
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c3a6a1; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060b59c
+// FUNCTION: STARFLEETOP 0x0060b592
+fn_0074d41f_Object g_00c3a6a1;
 
 // FUNCTION: STARFLEETOP 0x0060b5c6
 // FUNCTION: STARFLEETOP 0x0060b5bc

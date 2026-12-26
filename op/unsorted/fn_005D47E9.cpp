@@ -17,6 +17,7 @@
 
 
 
+extern "C" int atexit(void (*func)(void));
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c388f8;
 extern int g_00c388fc;
@@ -34,6 +35,14 @@ void fn_005d47e9_owner::fn_005d47e9()
 	g_00c388fc = 0;
 }
 
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005d4804 is not defined in a unit yet.
+void fn_005d4804();
+
+// FUNCTION: STARFLEETOP 0x005d47f8
+void fn_005d47f8()
+{
+	atexit(fn_005d4804);
+}
 // HYPOTHESIS: the two globals above are one std::auto_ptr (owner flag, then the pointer).
 // FUNCTION: STARFLEETOP 0x005d481f
 tSettings *fn_005d481f()

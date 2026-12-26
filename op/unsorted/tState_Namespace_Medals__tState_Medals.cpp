@@ -351,6 +351,7 @@ void tState_Medals::fn_0046cfb5()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0046d01b
 // FUNCTION: STARFLEETOP 0x0046d011
 tState_Medals g_0090e1d8;
 

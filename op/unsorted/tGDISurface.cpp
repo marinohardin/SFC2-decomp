@@ -18,6 +18,12 @@ tGDISurface::~tGDISurface()
 		DeleteDC( field_0068 );
 }
 
+// FUNCTION: STARFLEETOP 0x006b2710
+const tGLRgbQuad *tGDISurface::mGetPalette()
+{
+	return field_0064;
+}
+
 // FUNCTION: STARFLEETOP 0x006b2720
 unsigned char tGDISurface::mSetPaletteEntries( unsigned long start, unsigned long count, const tGLRgbQuad *entries )
 {

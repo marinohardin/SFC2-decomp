@@ -24,6 +24,12 @@ tServerWatchdog::~tServerWatchdog()
 	vfunction5();
 }
 
+// FUNCTION: STARFLEETOP 0x005d4ba5
+void tServerWatchdog::vfunction4( void )
+{
+	field_74 = vfunction2();
+}
+
 // FUNCTION: STARFLEETOP 0x005d4bb2
 void tServerWatchdog::vfunction5()
 {
@@ -43,4 +49,10 @@ void tServerWatchdog::vfunction5()
 		handler = NULL;
 		fn_00716040( nLog::info << "Shutdown complete ", address ) << nLog::report;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005d4c2e
+bool tServerWatchdog::vfunction8( void )
+{
+	return field_74 ? true : false;
 }

@@ -5,6 +5,24 @@
 
 #include <vector>
 
+#include "unsorted/tHelpSettings.h"
+
+template<> std::vector< long >& std::vector< long >::operator=( const std::vector< long >& _X );
+
+// MATCH-ONLY: the casts name the folded assignment by the element type it is claimed with.
+// FUNCTION: STARFLEETOP 0x00604efd
+void tHelpSettings::fn_00604efd( fn_005717f7_vector* topics )
+{
+	*(std::vector< long >*)topics = *(std::vector< long >*)&field_04;
+}
+
+// MATCH-ONLY: the casts name the folded assignment by the element type it is claimed with.
+// FUNCTION: STARFLEETOP 0x00604f0d
+void tHelpSettings::fn_00604f0d( fn_005717f7_vector* topics )
+{
+	*(std::vector< long >*)topics = *(std::vector< long >*)&field_14;
+}
+
 // MATCH-ONLY: the library's vector assignment for this element type, written out as the
 // instance's explicit specialization so that it has source lines here, as in
 // unsorted/fn_004CAB61.cpp.

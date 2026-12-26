@@ -37,6 +37,10 @@ extern tMatrix gMatrix_0092f528;
 extern tMatrix gMatrix_0092f5b8;
 extern tEntityMgr g_008e1060;
 
+// HYPOTHESIS: a global redicle at 0x00917908; its name is not known.
+// FUNCTION: STARFLEETOP 0x0049d093
+tLyranOutlinedRedicle g_00917908;
+
 // FUNCTION: STARFLEETOP 0x0049d0bf
 void tLyranOutlinedRedicle::fn_00498ebf(tEntity *entity, tView3D *view, int value)
 {

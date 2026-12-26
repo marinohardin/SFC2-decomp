@@ -178,6 +178,9 @@ extern "C" int atexit(void (*func)(void));
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bc550 is not defined in a unit yet.
 void fn_004bc550();
 
+// HYPOTHESIS: a global at 0x0091a0d0; its name is not known.
+// FUNCTION: STARFLEETOP 0x004bc53a
+fn_004bcf06_owner g_0091a0d0;
 // FUNCTION: STARFLEETOP 0x004bc544
 void fn_004bc544()
 {

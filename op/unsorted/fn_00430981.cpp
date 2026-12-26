@@ -1,7 +1,13 @@
 #include <vector>
 
+#include "Common/Thread/Optex.h"
+#include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
 
+// HYPOTHESIS: a global at 0x008fe8d8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00430997
+// FUNCTION: STARFLEETOP 0x00430981
+tOptex g_008fe8d8;
 // HYPOTHESIS: probably the constructor of an unidentified class (this in ecx, returned in eax);
 // written __fastcall with byte offsets. The widths of the stores are the original's, the member
 // meanings are unknown.
@@ -19,6 +25,10 @@ void* __fastcall fn_004309ad( void* object )
 	return object;
 }
 
+// HYPOTHESIS: a global at 0x008f5b98; its name is not known.
+// FUNCTION: STARFLEETOP 0x004309ec
+// FUNCTION: STARFLEETOP 0x004309e2
+tNetControl g_008f5b98;
 #include "unsorted/fn_0060f640_str.h"
 
 // HYPOTHESIS: a player's packet queue, two pointers. It has a destructor: the owner's
@@ -72,6 +82,7 @@ fn_00430ae7_Object::~fn_00430ae7_Object()
 }
 
 // HYPOTHESIS: a global std::vector; the element type is unknown.
+// FUNCTION: STARFLEETOP 0x00430ad1
 // FUNCTION: STARFLEETOP 0x00430ab4
 std::vector<void*> g_008f5af8;
 

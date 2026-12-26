@@ -53,6 +53,10 @@ inline bool tConstSmartPtr<tnPtr>::IsValid() const
 #include "unsorted/fn_005d3794_object.h"
 
 extern fn_005d3794_object g_00c388d8;
+// HYPOTHESIS: the global the function below fills; its name is not known.
+// FUNCTION: STARFLEETOP 0x005d27ca
+// FUNCTION: STARFLEETOP 0x005d27bb
+fn_005d3794_object g_00c388d8;
 
 
 

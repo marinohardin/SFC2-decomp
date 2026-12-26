@@ -119,6 +119,21 @@ unsigned char fn_004d77ec_type::fn_005da49d()
     return *(unsigned char*)this;
 }
 
+// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
+class fn_005da4a0_owner
+{
+public:
+	unsigned char m_00;
+	unsigned char m_01;
+	unsigned char fn_005da4a0();
+};
+
+// FUNCTION: STARFLEETOP 0x005da4a0
+unsigned char fn_005da4a0_owner::fn_005da4a0()
+{
+	return m_01;
+}
+
 // HYPOTHESIS: probably a getter of the same table as 0x005da49d; only the byte at offset 2 is
 // known, and no class evidence ties it there.
 // FUNCTION: STARFLEETOP 0x005da4a4

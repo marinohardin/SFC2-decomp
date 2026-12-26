@@ -40,6 +40,10 @@ extern float g_00917690[4];	// the markers' texture coordinates
 extern bool g_0091a230;
 extern int g_0091a234;
 
+// HYPOTHESIS: the reticle object at 0x009174e8; the class is the one its vftable names.
+// FUNCTION: STARFLEETOP 0x0049a1d4
+tHydranOutlinedRedicle g_009174e8;
+
 // FUNCTION: STARFLEETOP 0x0049a200
 void tHydranOutlinedRedicle::vfunction2( tView3D *aView )
 {

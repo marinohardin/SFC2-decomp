@@ -13,6 +13,10 @@ extern "C" int atexit(void (*func)(void));
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00538c6f is not defined in a unit yet.
 void fn_00538c6f();
 
+// HYPOTHESIS: the allocator of tMetaMapDesc at 0x00c3845c; its name is not known.
+// FUNCTION: STARFLEETOP 0x00538c59
+tClassAllocator<tMetaMapDesc> g_00c3845c;
+
 // FUNCTION: STARFLEETOP 0x00538c63
 void fn_00538c63()
 {

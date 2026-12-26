@@ -3,9 +3,16 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/tVisObject.h"	// tPoint
 #include "unsorted/tParagraphBreak.h"
 
 class tCoopThread;
+
+// FUNCTION: STARFLEETOP 0x0068dd10
+void tParagraphBreak::vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole )
+{
+	point->y += field_06;
+}
 
 // FUNCTION: STARFLEETOP 0x0068dd20
 void tParagraphBreak::vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width )

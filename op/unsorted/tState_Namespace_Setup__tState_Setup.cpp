@@ -219,6 +219,7 @@ bool tState_Namespace_Setup::tState_Setup::fn_0047c08a()
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x0047c10a
 // FUNCTION: STARFLEETOP 0x0047c100
 tState_Namespace_Setup::tState_Setup g_009132a8;
 

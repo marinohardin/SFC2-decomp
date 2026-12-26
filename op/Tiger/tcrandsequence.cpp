@@ -37,6 +37,7 @@ tCRandomSequence::tCRandomSequence(int8u bitSize, int32u initialSeed, int32u his
 	fLargestValue = fModulusM + 1;
 }
 
+// FUNCTION: STARFLEETOP 0x0066c0e0
 // FUNCTION: STARFLEETOP 0x0066c1a0
 tCRandomSequence::~tCRandomSequence(void)
 {

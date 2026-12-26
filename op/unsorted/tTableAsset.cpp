@@ -56,6 +56,13 @@ tStream& tTableAsset::vfunction5( tStream& s )
 	return s;
 }
 
+// HYPOTHESIS: swaps the two bytes of the value.
+// FUNCTION: STARFLEETOP 0x00689930
+void fn_00689930( short &value )
+{
+	value = (short)( ( (unsigned short)value >> 8 ) | ( value << 8 ) );
+}
+
 // FUNCTION: STARFLEETOP 0x00689950
 tStream& tTableAsset::vfunction6( tStream& s )
 {

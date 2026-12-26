@@ -1,3 +1,4 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
 // Unit:      unsorted/fn_0072E880.cpp
 // Functions: 0x0072e880 to 0x0072eaa0, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
@@ -5,8 +6,27 @@
 
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "Common/Database/DatabaseObjectUpdate.h"
+#include "unsorted/nSwitch__tUniqueNameReplaced.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x0072e880
+const tID& tDatabaseObjectUpdate::GetUpdateID() const
+{
+	return field_0c;
+}
+
+}
 
 extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fded; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072e8d0
+fn_0074d41f_Object g_00c7fded;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072e8f0 is not defined in a unit yet.
 void fn_0072e8f0();
@@ -41,3 +61,15 @@ fn_0074d41f_Object g_00c7fdf5;
 // FUNCTION: STARFLEETOP 0x0072ea50
 // FUNCTION: STARFLEETOP 0x0072ea40
 fn_0074d8ad_Object g_00c7fdf4;
+
+// FUNCTION: STARFLEETOP 0x0072ea70
+void nSwitch::tUniqueNameReplaced::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0c << field_3c;
+}
+
+// FUNCTION: STARFLEETOP 0x0072eaa0
+void nSwitch::tUniqueNameReplaced::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c >> field_3c;
+}
