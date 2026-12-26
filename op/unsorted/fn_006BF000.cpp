@@ -318,3 +318,16 @@ int fn_006bfac0(void **connection, fn_006bf930_request **out, int id)
 		*out = 0;
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006bfb10
+int fn_006bfb10(void **connection)
+{
+	int *state = (int *)*connection;
+	fn_006bf930_request *item = (fn_006bf930_request *)state[0x408 / 4];
+	while (item) {
+		if (item->field_08 && item->type != 3)
+			return 1;
+		item = item->next;
+	}
+	return 0;
+}
