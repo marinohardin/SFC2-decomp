@@ -280,3 +280,23 @@ void fn_006bf9e0(void **connection, fn_006bf930_request *request)
 	request->data = 0;
 	free(request);
 }
+
+// FUNCTION: STARFLEETOP 0x006bfa60
+void fn_006bfa60(void **connection, fn_006bf930_request *request)
+{
+	int *state = (int *)*connection;
+	fn_006bf930_request *prev = 0;
+	fn_006bf930_request *item = (fn_006bf930_request *)state[0x408 / 4];
+	while (item) {
+		if (item == request) {
+			if (!prev)
+				state[0x408 / 4] = (int)item->next;
+			else
+				prev->next = request->next;
+			fn_006bf9e0(connection, request);
+			return;
+		}
+		prev = item;
+		item = item->next;
+	}
+}
