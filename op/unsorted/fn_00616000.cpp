@@ -131,12 +131,12 @@ struct fn_006161f0_Message
 	char fData[4];
 };
 
-// HYPOTHESIS: 0x00616540 hands the session description it read to this member function.
-class fn_00613f80_Target
-{
-public:
-	void fn_00613f80( void* pDesc );
-};
+#include "unsorted/fn_00613f80_Target.h"
+
+
+
+
+
 
 // HYPOTHESIS: the layout of DirectPlay's DPNAME (size, flags left unwritten, short and long
 // name).

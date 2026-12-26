@@ -111,6 +111,7 @@ typedef fn_00612d10_tree	fn_0060f950_map5c;
 typedef fn_0060fd00_map	fn_0060f950_map5c;
 #endif
 
+class fn_00613f80_Target;
 struct fn_0060f950_Entry;	// HYPOTHESIS: an element of the list at +0xb0; its type is not known
 
 // MATCH-ONLY: the library's ~list, with the erase under its shared name (0x00612ac0).
@@ -137,6 +138,19 @@ public:
 	// HYPOTHESIS: slot 2 of the vtable, which 0x004325a9 calls with a connection's name; returns 0
 	// on success and 8 when a connection is already chosen.
 	int fn_006104d0( fn_0060f640_str* name );
+	// HYPOTHESIS: slot 5 of the vtable, which opens a session: its name, a value this does not
+	// read, the password, a count, the settings and their size. Returns 0 on success.
+	long fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_str* password, int d, void* e, int f );
+	// HYPOTHESIS: slot 11 of the vtable, which changes the session's flags and player limit.
+	long fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e );
+	// HYPOTHESIS: the callees of the two above; the types are from their pushes only.
+	long fn_00614f10( fn_0060f640_str* name, fn_0060f640_str* password, char* c, int d, void* e, int f );
+	int fn_00615520( fn_0060f640_str* a, fn_0060f640_str* b, int c, int d );
+	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );
+	void fn_00615ff0( int a, int b );
+	long fn_00617960( long hr );
+	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
+	void fn_00618560();
 
 	bool				field_04;
 	fn_00432c88_Object	field_08;
@@ -159,7 +173,7 @@ public:
 	fn_0060ff40_map		field_11c;
 	bool				field_130;
 	int					field_134;
-	int					field_138;
+	bool				field_138;
 	std::vector<int>	field_13c;
 	int					field_14c;
 	int					field_150;

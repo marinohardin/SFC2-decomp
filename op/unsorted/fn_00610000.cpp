@@ -13,6 +13,8 @@
 #define fn_0060f950_Object_DESTRUCTOR	// MATCH-ONLY: for 0x00610000
 #include "unsorted/fn_0060f950_Object.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
+#include "unsorted/fn_00613f80_Target.h"
+#include "unsorted/Integer.h"
 #include "unsorted/fn_00616000_Error.h"
 #include "unsorted/fn_00618830_owner.h"
 
@@ -138,4 +140,74 @@ public:
 fn_006107f0_owner::fn_006107f0_owner( const fn_006107f0_owner& other )
 	: fn_00619af0_owner( other )
 {
+}
+
+char* fn_004307c5();
+
+// HYPOTHESIS: the object at +0xbc; only its slot 3 is known, which takes a message number.
+class fn_00610860_Object
+{
+public:
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3( int message );
+};
+
+// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790), which the
+// casts name.
+// FUNCTION: STARFLEETOP 0x00610860
+long fn_0060f950_Object::fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_str* password, int d, void* e, int f )
+{
+	if ( field_40 == 5 )
+	{
+		field_d8.m00 = 0;
+		*(CryptoPP::Integer*)&field_d8.m04 = *(const CryptoPP::Integer*)&field_c0;
+		field_d8.m10.fn_0060f810( "" );
+		field_d8.m24 = true;
+		field_d8.m20 = 1;
+		return 0;
+	}
+	long hr = fn_00614f10( name, password, fn_004307c5(), d, e, f );
+	if ( hr == 0 && field_c0.fn_0060f6e0() )
+	{
+		field_d8.m00 = 0;
+		field_d8.m04.fn_0060f810( "" );
+		field_d8.m10.fn_0060f810( "" );
+		field_d8.m24 = false;
+		field_d8.m20 = 0;
+		int found = fn_00615520( &field_c0, &field_cc, 1, 0 );
+		if ( found == 0 )
+			hr = 0x8877003c;
+	}
+	if ( field_138 && hr == 0 )
+	{
+		{
+			fn_0060f640_str group( "InternalSessionGroup" );
+			hr = fn_00615ec0( group, 0x1000, &field_18 );
+		}
+		fn_00615ff0( field_18.field_00, field_d8.m00 );
+	}
+	if ( hr == 0 && field_bc )
+		( (fn_00610860_Object *)field_bc )->v3( 0x1450 );
+	fn_00618560();
+	return fn_00617960( hr );
+}
+
+// MATCH-ONLY: 0x00616620 is claimed as void, but the original uses its result; the cast reads it.
+// FUNCTION: STARFLEETOP 0x00610f50
+long fn_0060f950_Object::fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e )
+{
+	typedef long (fn_00616000_DirectPlayHolder::*tSetDesc)( void* );
+	fn_00613f80_Target desc;
+	long hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616540( &desc );
+	if ( hr == 0 )
+	{
+		if ( a == 0x1000 )
+			desc.m04 |= 0x24;
+		desc.m28 = c;
+		fn_00617cd0( &desc, d, e );
+		hr = ( ( (fn_00616000_DirectPlayHolder *)this )->*(tSetDesc)&fn_00616000_DirectPlayHolder::fn_00616620 )( &desc );
+	}
+	return fn_00617960( hr );
 }

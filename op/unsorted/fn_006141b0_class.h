@@ -15,10 +15,12 @@ public:
 	fn_006141b0_class();	// 0x00614120
 	~fn_006141b0_class();
 
-	char			m00[0x04];
+	int				m00;
 	fn_0060f640_str	m04;
 	fn_0060f640_str	m10;
-	char			m1c[0x28 - 0x1c];
+	char			m1c[0x20 - 0x1c];
+	int				m20;
+	bool			m24;
 	fn_0060f640_str	m28;
 	char			m34[0x44 - 0x34];
 };
