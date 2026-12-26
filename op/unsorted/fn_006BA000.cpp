@@ -28,3 +28,10 @@ void fn_006ba060(void **connection)
 	free(state);
 	*connection = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006ba750
+void fn_006ba750(char *dest, const char *src, int size)
+{
+	strncpy(dest, src, size);
+	dest[size - 1] = 0;
+}
