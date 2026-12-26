@@ -62,6 +62,8 @@ public:
 	// HYPOTHESIS: hand the name at this index of field_e8 to fn_004d3331 and fn_004d3340.
 	void fn_005ff5bb( long index );
 	void fn_005ff61b( long index );
+	// HYPOTHESIS: 0x005ff35b passes it such an index and what a ship cache answers.
+	void fn_005ff505( long index, float value );
 
 protected:
 	fn_005717f7_vector field_d8;
