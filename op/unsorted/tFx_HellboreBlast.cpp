@@ -54,7 +54,7 @@ bool tFx_HellboreBlast::vfunction9()
 	return field_2c8;
 }
 
-// FUNCTION: STARFLEETOP 0x004f78ca??_GtFx_HellboreBlast@@UAEPAXI@Z
+// FUNCTION: STARFLEETOP 0x004f78ca ??_GtFx_HellboreBlast@@UAEPAXI@Z
 
 // The implicit destructor, which the compiler emits in this unit: a claim by symbol, with no body.
 // FUNCTION: STARFLEETOP 0x004f78e6 ??1tFx_HellboreBlast@@UAE@XZ
