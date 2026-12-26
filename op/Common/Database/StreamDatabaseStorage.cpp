@@ -26,6 +26,20 @@ template<> inline std::filebuf* std::filebuf::close()
 	return (std::filebuf *)( (fn_00404230_Obj *)this )->fn_00404267();
 }
 
+// MATCH-ONLY: as above, for the library's ios::init.
+// HYPOTHESIS: the original calls the library's own init and locale constructor; the copies at
+// 0x004043de and 0x00404184 are claimed under other names, which keeps 0x0070b740 short of exact.
+class fn_004043de_Ios
+{
+public:
+	void	fn_004043de( std::streambuf* _S, bool _Isstd );
+};
+
+template<> inline void std::basic_ios< char, std::char_traits< char > >::init( std::streambuf* _S, bool _Isstd )
+{
+	( (fn_004043de_Ios *)this )->fn_004043de( _S, _Isstd );
+}
+
 // The four bytes every database file starts with.
 extern const char g_007bb554[4];
 
