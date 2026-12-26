@@ -278,7 +278,94 @@ unsigned long fn_0072f550(char *pool, unsigned short kind, unsigned long request
 	return total;
 }
 
-int __fastcall fn_0072f5b0(char *pool);
+int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags);
+char *__fastcall fn_00733e20(char *pool, unsigned long size, unsigned long flags);
+
+// HYPOTHESIS: refill the free list of 16-byte region descriptors.
+// The first slab is part of the pool, later slabs have a 4-byte link.
+// FUNCTION: STARFLEETOP 0x0072f5b0
+int __fastcall fn_0072f5b0(char *pool)
+{
+	unsigned long previous = 0;
+	char *slab = 0;
+	char *begin = 0;
+	char *last = 0;
+	unsigned long extent;
+	unsigned long &used = *(unsigned long *)(pool + 0x34);
+	unsigned short &flags = *(unsigned short *)(pool + 0x2a);
+	if (*(char **)(pool + 0x5f0))
+	{
+		previous = fn_00734810(pool);
+		if (previous < 0xfff0)
+		{
+			unsigned long target = previous + (unsigned short)previous;
+			if (target >= 0xfff0)
+				target = 0xfff0;
+			if (fn_007344b0(pool, pool, target, flags | 0x1080))
+			{
+				used -= previous;
+				begin = pool + 0x5fc + ((previous - 0x5fc) / 16) * 16;
+			}
+		}
+	}
+	else
+	{
+		used -= fn_00734810(pool);
+		begin = pool + 0x5ec;
+	}
+	if (begin)
+	{
+		extent = fn_00734810(pool);
+		last = pool + 0x5ec + ((extent - 0x5fc) / 16) * 16;
+	}
+	else
+	{
+		slab = *(char **)(pool + 0x5e8);
+		if (slab)
+		{
+			previous = fn_00734810(slab);
+			if (previous < 0xfff0 &&
+			    fn_007344b0(pool, slab, previous + (unsigned short)previous, flags | 0x1080))
+			{
+				begin = slab + 0x14 + ((previous - 0x14) / 16) * 16;
+				goto external;
+			}
+		}
+		{
+			previous = 0;
+			if (!g_00c7fe98)
+				g_00c7fe98 = fn_00732710();
+			unsigned long size = g_00c7fe98 - 16;
+			slab = fn_00733e20(pool, size, flags | 0x1080);
+			while (!slab)
+			{
+				if (!fn_00733b80(pool, 2))
+					return *(char **)(pool + 0x1c) != 0;
+				slab = fn_00733e20(pool, size, flags | 0x1080);
+			}
+			*(char **)slab = *(char **)(pool + 0x5e8);
+			*(char **)(pool + 0x5e8) = slab;
+			begin = slab + 4;
+		}
+	}
+	if (!last)
+	{
+	external:
+		used -= previous;
+		extent = fn_00734810(slab);
+		last = slab + 4 + ((extent - 0x14) / 16) * 16;
+	}
+	used += extent;
+	char *head = *(char **)(pool + 0x1c);
+	do
+	{
+		*(unsigned short *)(begin + 2) |= 0x7000;
+		*(char **)(begin + 8) = head;
+		head = begin;
+	} while ((begin += 16) - 16 < last);
+	*(char **)(pool + 0x1c) = head;
+	return 1;
+}
 
 // FUNCTION: STARFLEETOP 0x0072f780
 char *__fastcall fn_0072f780(char *pool)
