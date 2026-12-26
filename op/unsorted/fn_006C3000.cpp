@@ -175,3 +175,15 @@ int fn_006c38a0(char *prefix, int *message)
 		message[4] = 0;
 	return 1;
 }
+
+struct fn_006c1510_pool;
+fn_006c1510_pool *fn_006c1510(unsigned long size, unsigned long count, void (*param)(void *));
+void fn_006c3a30(void *entry);
+
+// FUNCTION: STARFLEETOP 0x006c3a00
+int fn_006c3a00(int chat)
+{
+	fn_006c1510_pool *pool = fn_006c1510(24, 128, fn_006c3a30);
+	((int *)chat)[0x390 / 4] = (int)pool;
+	return pool != NULL;
+}
