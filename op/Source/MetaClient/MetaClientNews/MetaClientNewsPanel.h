@@ -35,6 +35,9 @@ public:
 	// Slot 18 (0x005df2d0): loads the panel's controls and fills them.
 	virtual void	fn_slot18( void );
 
+	// Slot 19 (0x005df35f).
+	virtual void	fn_slot19( void );
+
 	void fn_005df230();
 
 	// HYPOTHESIS: the result of the last call is unused here; no caller is known.

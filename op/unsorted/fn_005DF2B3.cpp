@@ -69,6 +69,17 @@ void tMetaClientNewsPanel::fn_slot18( void )
 	guard.Leave();
 }
 
+void fn_004d3306( long arg1 );
+
+// FUNCTION: STARFLEETOP 0x005df35f
+void tMetaClientNewsPanel::fn_slot19( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	field_d8->fn_005dd92c();
+	fn_004d3306( (long) g_s00c38af0.c_str() );
+	guard.Leave();
+}
+
 // HYPOTHESIS: the IDs are the panel's buttons; the other seven arguments are not read.
 // FUNCTION: STARFLEETOP 0x005df3bc
 void tMetaClientNewsPanel::fn_slot14( long id, long, long, long, long, long, long, long )
