@@ -62,3 +62,21 @@ char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 		return fn_00734860(pool, start, size, (char **)(pool + 0x8c), (char **)(pool + 0x74));
 	return fn_00734860(0, start, size, &g_0088e7d0, &g_00c7fe88);
 }
+
+char *fn_00732530(char *start, unsigned long size);
+extern unsigned long g_00c7fe8c;
+extern unsigned long g_00c7fe90;
+
+// FUNCTION: STARFLEETOP 0x00734e10
+int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track)
+{
+	if (fn_00732530(region + oldSize, newSize - oldSize))
+	{
+		if (track)
+			g_00c7fe90 += newSize - oldSize;
+		g_00c7fe8c += newSize - oldSize;
+		*(unsigned long *)(region + 8) = newSize;
+		return 1;
+	}
+	return 0;
+}
