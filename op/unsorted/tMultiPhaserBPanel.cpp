@@ -11,15 +11,15 @@ long fn_004d3551( long arg1, long arg2 );
 // The panel's name, a pointer to a string.
 extern const char *g_0084d1a4;
 
-// vtable 0x007a02ac: slots 4 0x0049508f, 6, 7 0x00494fba and 8 0x00495053 overridden.
-class tMultiPhaserBPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8
-};
+#include "unsorted/tMultiPhaserBPanel.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00494fba
 void tMultiPhaserBPanel::vfunction8()

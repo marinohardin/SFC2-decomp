@@ -5,19 +5,19 @@
 
 #include "Common/Thread/Optex.h"
 
-// HYPOTHESIS: the owner is unknown; a lock at +0x118 guards the words at +0x104 and +0x108.
-class fn_005f105c_owner
-{
-public:
-	long fn_005f105c();
-	long fn_005f107f();
+// The class is in unsorted/fn_005f105c_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005f105c_owner.h"
 
-	char	pad00[0x104];
-	long	m_104;
-	long	m_108;
-	char	pad10c[0x118 - 0x10c];
-	tOptex	m_118;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f105c
 long fn_005f105c_owner::fn_005f105c()
@@ -37,16 +37,16 @@ long fn_005f105c_owner::fn_005f107f()
 	return result;
 }
 
-// HYPOTHESIS: the owner is unknown; a lock at +0x118 guards the bytes at +0xc.
-class fn_005f10f4_owner
-{
-public:
-	unsigned char* fn_005f10f4();
+// The class is in unsorted/fn_005f10f4_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005f10f4_owner.h"
 
-	char			pad00[0xc];
-	unsigned char	m_0c[0x118 - 0xc];
-	tOptex			m_118;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f10f4
 unsigned char* fn_005f10f4_owner::fn_005f10f4()

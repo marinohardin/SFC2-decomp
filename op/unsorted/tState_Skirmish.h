@@ -132,10 +132,13 @@ public:
 	// and the second at 0x1138.
 	fn_0047f7ab_VectorAndWord	field_0x1124;
 	fn_0047f7ab_VectorAndWord	field_0x1138;
-	char			fUnknown_114c[0x5];
+	// HYPOTHESIS: 0x0047fa30 clears these two; their meanings are not known.
+	long			field_0x114c;
+	unsigned char	field_0x1150;
 	// HYPOTHESIS: flags; bit 1 asks 0x00482688 to have the connector restore its saved ships.
 	unsigned char	field_0x1151;
-	char			fUnknown_1152[0x2];
+	unsigned char	field_0x1152;
+	unsigned char	field_0x1153;
 	// HYPOTHESIS: an object the destructor deletes through its virtual destructor.
 	void *			field_0x1154;
 	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x40 bytes); the rest up to the next member is not recovered.
@@ -168,7 +171,11 @@ public:
 	long			field_0x1294;
 	char			fUnknown_1298[0x4];
 	unsigned char	field_0x129c;
-	char			fUnknown_129d[0xb];
+	char			fUnknown_129d[0x3];
+	// HYPOTHESIS: 0x0047fa30 clears these two; their meanings are not known.
+	long			field_0x12a0;
+	unsigned char	field_0x12a4;
+	char			fUnknown_12a5[0x3];
 	// HYPOTHESIS: the team index 0x004807e7 is given.
 	int				field_0x12a8;
 	// HYPOTHESIS: the object that builds ships and holds the clock (0x004804c5).

@@ -5,15 +5,15 @@
 #include "unsorted/tMultiplePanel.h"
 #include "unsorted/tBaseWeapon.h"
 
-// vtable 0x007a048c: slots 4 0x00494a1d, 6, 7 0x00494913 and 8 0x004949c7 overridden.
-class tMultiHeavyPhotonPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8
-};
+#include "unsorted/tMultiHeavyPhotonPanel.h"
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: points at "A6_PHOTONH", the panel's name.
 extern const char *g_0084d1ac;

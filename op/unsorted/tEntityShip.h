@@ -110,9 +110,19 @@ public:
 	// HYPOTHESIS: a rotation; tTractorPanel's constructor (0x00492f2f) shows it plus one under the
 	// name "mTractorRotate", and field_c4's value under "mTractorPower".
 	int field_14c;
+#ifdef tTractorSystem_ALLOCATED_SIZE
+	// MATCH-ONLY: 0x00449080 allocates 0x158 bytes. Only its unit sets the switch, so that the
+	// many other units that include this header see no change.
+	// HYPOTHESIS: eight more bytes at the end; no use of them is known.
+	char pad150[0x158 - 0x150];
+#endif
 };
+#ifdef tTractorSystem_ALLOCATED_SIZE
+typedef char tTractorSystem_size_is_0x158[ sizeof( tTractorSystem ) == 0x158 ? 1 : -1 ];
+#else
 // HYPOTHESIS: the size (8-byte aligned).
 typedef char tTractorSystem_size_is_0x150[ sizeof( tTractorSystem ) == 0x150 ? 1 : -1 ];
+#endif
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
 // three floats from it, at 0x18, 0x1c and 0x20.
@@ -344,7 +354,9 @@ public:
 	virtual void *vfunction147(int aIndex);
 	virtual void vfunction148();
 	// HYPOTHESIS: takes a float (0x004432c7 passes its argument on).
-	virtual void vfunction149(float aValue); virtual void vfunction150();
+	virtual void vfunction149(float aValue);
+	// HYPOTHESIS: returns an integer 0x00414f41 passes on.
+	virtual int vfunction150();
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();

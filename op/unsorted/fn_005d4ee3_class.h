@@ -58,6 +58,8 @@ public:
 	void fn_005d5870();
 	// HYPOTHESIS: deletes field_1a8; the result is the address of field_0c4.
 	int fn_005d5984();
+	// HYPOTHESIS: 0x0046d4d2 passes no argument and ignores any result.
+	void fn_005d5b53();
 
 	char field_014[0x4];
 	fn_005d91cc_object field_018;

@@ -20,15 +20,15 @@ public:
 
 	long field_0;		// HYPOTHESIS: 0x0044a5a1 stores what tShipSystemsExt::vfunction108 returns
 	bool field_4;
-	bool field_5;
+	unsigned char field_5;	// HYPOTHESIS: this and field_20 to field_25 take the low byte of an int in 0x00457338, which a bool would not
 	long field_8[5];
 	long field_1c;
-	bool field_20;
-	bool field_21;
-	bool field_22;
-	bool field_23;
-	bool field_24;
-	bool field_25;
+	unsigned char field_20;
+	unsigned char field_21;
+	unsigned char field_22;
+	unsigned char field_23;
+	unsigned char field_24;
+	unsigned char field_25;
 	long field_28;
 	long field_2c;
 	long field_30;

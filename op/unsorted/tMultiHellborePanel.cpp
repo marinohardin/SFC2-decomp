@@ -9,15 +9,15 @@
 // HYPOTHESIS: points at "A6_HELLBORE", the panel's name.
 extern const char *g_0084d17c;
 
-// vtable 0x007a03c4: slots 4 0x004944a5, 6, 7 0x0049437e and 8 0x00494443 overridden.
-class tMultiHellborePanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8
-};
+#include "unsorted/tMultiHellborePanel.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0049437e
 void tMultiHellborePanel::vfunction8()

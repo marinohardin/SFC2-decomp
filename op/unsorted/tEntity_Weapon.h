@@ -45,7 +45,9 @@ public:
 	char field_0x1c1[0x3];
 	// HYPOTHESIS: an ID; the constructor sets it to -1, and slot 67 (vfunction68 above) returns it.
 	tID field_0x1c4;
-	char field_0x1c8[0x10];
+	char field_0x1c8[0x4];
+	// Archived as "fOffset".
+	tPoint3 field_0x1cc;
 	int field_0x1d8;
 	char field_0x1dc[0x4];
 	// HYPOTHESIS: a time; 0x0041d280 subtracts it from the clock and divides by +0x1e8.
@@ -54,7 +56,10 @@ public:
 	double field_0x1e8;
 	int field_0x1f0;
 	int field_0x1f4;
-	char field_0x1f8[0x4c];
+	char field_0x1f8[0x28];
+	// HYPOTHESIS: a colour; 0x0041c271 sets it by the weapon's type.
+	tPoint3 field_0x220;
+	char field_0x22c[0x18];
 	char field_0x244;
 	char field_0x245;
 	char field_0x246[0x2];

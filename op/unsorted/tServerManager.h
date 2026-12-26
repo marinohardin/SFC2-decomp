@@ -42,7 +42,7 @@ public:
     // HYPOTHESIS: members of this class, which 0x0047d5a6 calls on the object it has just built;
     // the last takes the callback that shows how far the start has come.
     void fn_005d428b();
-    void fn_005d449a();
+    bool fn_005d449a(); // 0x0047e561 tests al
     void fn_005d4523( tCallback<tServerInitInfo>* callback );
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
