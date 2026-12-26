@@ -68,3 +68,12 @@ void fn_006baac0(void **connection, const char *message)
 {
 	fn_006ba750((char *)*connection, message, 256);
 }
+
+// FUNCTION: STARFLEETOP 0x006baae0
+void fn_006baae0(char *dest, int length)
+{
+	int i;
+	for (i = 0; i < length; ++i)
+		dest[i] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[(unsigned)rand() % 62];
+	dest[i] = 0;
+}
