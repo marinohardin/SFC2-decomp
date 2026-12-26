@@ -309,3 +309,15 @@ int fn_006c58f0(int chat, const char *channel)
 {
 	return fn_006c5890(chat, channel) != NULL;
 }
+
+// FUNCTION: STARFLEETOP 0x006c5910
+int fn_006c5910(int chat, const char *channel, int *mode)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (!entry)
+		return 0;
+	if (!entry[0xd0 / 4])
+		return 0;
+	memcpy(mode, entry + 0xb4 / 4, 28);
+	return 1;
+}
