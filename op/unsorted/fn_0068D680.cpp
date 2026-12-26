@@ -5,7 +5,9 @@
 
 #define TTEXTLINE_NOTHROW_CONSTRUCTOR	// MATCH-ONLY: see unsorted/tTextLine.h
 #define THTMLLINE_SHORT_LINK	// MATCH-ONLY: see unsorted/tHTMLLine.h
+#define THTMLLINE_COMMON_MEMBERS	// MATCH-ONLY: see unsorted/tHTMLLine.h
 #include "unsorted/tDrawHTML.h"
+#include "unsorted/tParagraphBreak.h"
 
 // FUNCTION: STARFLEETOP 0x0068d680
 tDrawHTML::tDrawHTML() : field_98( 0, 0 )
@@ -83,4 +85,15 @@ void tDrawHTML::fn_0068db40( bool force )
 {
 	if ( force || fn_0068d880() )
 		fn_0068d900();
+}
+
+// FUNCTION: STARFLEETOP 0x0068db60
+void tDrawHTML::fn_0068db60()
+{
+	if ( fn_0068d880() )
+	{
+		// MATCH-ONLY: the cast names the vector's folded members, as in 0x0068d900.
+		( (std::vector<tCoopThread *> *)&field_04 )->push_back( (tCoopThread *)new tParagraphBreak );
+		fn_0068d900();
+	}
 }

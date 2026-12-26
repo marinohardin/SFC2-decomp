@@ -34,6 +34,17 @@ public:
 	virtual void vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width ) = 0;
 	// MATCH-ONLY: the deleting destructor spelled out (unsorted/tHTMLLine.cpp).
 	tHTMLLine *fn_0068eef0( unsigned char flags );
+#ifdef THTMLLINE_COMMON_MEMBERS
+	// HYPOTHESIS: the three members every line class starts with are the base's, and its inline
+	// constructor clears them: read from what else the compiler still expands in 0x0068db60 and
+	// 0x0068e030. MATCH-ONLY: tTextLine's claimed constructor names the first as its own member, so
+	// only the units that make a break ask for them here.
+	tHTMLLine() : field_04( 0 ), field_06( 0 ), field_08( 0 ) {}
+
+	char field_04;
+	unsigned short field_06;	// HYPOTHESIS: the height
+	unsigned short field_08;	// HYPOTHESIS: the width
+#endif
 };
 
 // MATCH-ONLY: the original expands the empty destructor in tHTMLLine's deleting destructor and in

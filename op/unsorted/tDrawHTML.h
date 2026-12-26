@@ -37,7 +37,8 @@ public:
 	void fn_0068d900();	// HYPOTHESIS: starts a new text line with the page's settings
 	// HYPOTHESIS: starts a new line when forced or wanted.
 	void fn_0068db40( bool force );
-	void fn_0068db60();	// HYPOTHESIS: ends the current line; not written yet
+	void fn_0068db60();	// HYPOTHESIS: ends the current line and adds a paragraph break
+	void fn_0068e030();	// HYPOTHESIS: adds a ruler as wide as the page
 	// HYPOTHESIS: the five change the margins of the lines that follow; each returns the settings.
 	fn_0068bb30_Flags *fn_0068ded0();
 	fn_0068bb30_Flags *fn_0068df00();

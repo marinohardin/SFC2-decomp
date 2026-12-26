@@ -65,9 +65,11 @@ public:
 	// HYPOTHESIS: appends the character; it always returns 0, and the type is taken from fn_0068bdb0.
 	tTextLine *fn_0068c140( unsigned short c, const fn_0068bb30_State *state );
 
+#ifndef THTMLLINE_COMMON_MEMBERS	// MATCH-ONLY: see unsorted/tHTMLLine.h
 	char field_04;
 	unsigned short field_06;	// HYPOTHESIS: the height
 	unsigned short field_08;	// HYPOTHESIS: the width of the segments
+#endif
 	int field_0c;
 	// HYPOTHESIS: the line's segments, which it owns; the last one is used as a tTextSegment.
 	std::vector<tTextSegment *> field_10;
