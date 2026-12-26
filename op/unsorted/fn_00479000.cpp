@@ -29,8 +29,8 @@ void fn_00479149()
 }
 
 // Shows an error text on the named panel, or on the general one when no name is given.
-// HYPOTHESIS: one operand differs. The original reads the name's length through `this` (+0x14), this
-// build through the reference; testing m_0c itself instead swaps esi and edi.
+// HYPOTHESIS: one operand differs: the original reads the length through `this` (+0x14). Testing m_0c swaps
+// esi and edi (95.88%), also with no reference, length() == 0, an early return, or the reference first or inner.
 // FUNCTION: STARFLEETOP 0x00479156
 void fn_00478db4_owner::fn_00479156(const std::string &text, const std::string &name)
 {
