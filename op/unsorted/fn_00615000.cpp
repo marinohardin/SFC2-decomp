@@ -18,6 +18,7 @@ template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator _P );
 #include "unsorted/fn_00614460_Error.h"
 #include "unsorted/fn_00616d30_Data.h"
 #include "unsorted/fn_006166c0_Name.h"
+#include "unsorted/fn_006172c0_owner.h"
 #include "unsorted/fn_00672780_tree.h"
 #include "Common/DataStore/Streamable.h"
 #include <dplay.h>
@@ -320,6 +321,63 @@ void fn_0060f950_Object::fn_00615d00( int player, fn_0060f640_str* shortName )
 	{
 		fn_006123b0( e.v1() );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00615e00
+long fn_0060f950_Object::fn_00615e00( GUID guid, unsigned long flags )
+{
+	long hr;
+	( (fn_006172c0_owner *)this )->fn_006172c0( (std::map< long, long > *)&field_94 );
+	try
+	{
+		fn_00616000_DirectPlayObject* pObject = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject;
+		if ( pObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		return pObject->EnumGroups( &guid, fn_0061a180, &field_94, flags );
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	return hr;
+}
+
+// MATCH-ONLY: 0x006166c0 is claimed with pointers, but the original binds a temporary string to its
+// second argument, as a reference does.
+static __forceinline c_004329af_entry* nameEntry( const fn_0060f640_str& name )
+{
+	return (c_004329af_entry *)&name;
+}
+
+// HYPOTHESIS: the analysis ends this function at 0x00615fcd, after its catch blocks. The bytes up to
+// there match this body; the return path after it is not compared.
+// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+// FUNCTION: STARFLEETOP 0x00615ec0
+long fn_0060f950_Object::fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c )
+{
+	long hr;
+	unsigned long group;
+	fn_006166c0_Name groupName = ( (fn_00616000_DirectPlayHolder *)this )->fn_006166c0( (c_004329af_entry *)&name, nameEntry( 0 ) );
+	try
+	{
+		fn_00616000_DirectPlayObject* pObject = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject;
+		if ( pObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		hr = pObject->CreateGroup( &group, &groupName, 0, 0, b );
+		if ( hr < 0 )
+			throw fn_00614460_Error( hr, "CreateGroup failed", fn_00619a20_Context() );
+		c->field_00 = group;
+		*(CryptoPP::Integer *)&c->field_04 = *(const CryptoPP::Integer *)&name;
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	return hr;
 }
 
 // HYPOTHESIS: adds a player to a group (slot 3 fits IDirectPlay4::AddPlayerToGroup). The bytes

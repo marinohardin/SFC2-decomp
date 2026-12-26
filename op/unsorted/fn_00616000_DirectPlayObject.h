@@ -18,14 +18,17 @@ public:
 	virtual long __stdcall v3( int a, int b );
 	// HYPOTHESIS: slot 4 fits IDirectPlay4::Close.
 	virtual long __stdcall Close();
-	virtual long __stdcall v5();
+	// HYPOTHESIS: slot 5 fits IDirectPlay4::CreateGroup (group, name, data, size, flags);
+	// "CreateGroup failed".
+	virtual long __stdcall CreateGroup( unsigned long* pGroup, void* pName, void* pData, unsigned long size, unsigned long flags );
 	virtual long __stdcall v6();
 	virtual long __stdcall v7( int a, int b );
 	virtual long __stdcall v8( int a );
 	// HYPOTHESIS: slot 9 fits IDirectPlay4::DestroyPlayer (player); "DestroyPlayer failed".
 	virtual long __stdcall DestroyPlayer( unsigned long player );
 	virtual long __stdcall v10();
-	virtual long __stdcall v11();
+	// HYPOTHESIS: slot 11 fits IDirectPlay4::EnumGroups (session, callback, context, flags).
+	virtual long __stdcall EnumGroups( GUID* pSession, int ( __stdcall *pCallback )( unsigned long player, unsigned long type, const void* pName, unsigned long flags, void* pContext ), void* pContext, unsigned long flags );
 	// HYPOTHESIS: slot 12 fits IDirectPlay4::EnumPlayers (session, callback, context, flags);
 	// "mDPEnumPlayers failed".
 	virtual long __stdcall EnumPlayers( GUID* pSession, int ( __stdcall *pCallback )( unsigned long player, unsigned long type, const void* pName, unsigned long flags, void* pContext ), void* pContext, unsigned long flags );

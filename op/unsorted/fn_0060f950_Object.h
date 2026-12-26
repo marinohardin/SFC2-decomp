@@ -191,6 +191,9 @@ public:
 	void fn_00617210( fn_0060fdc0_map* players );
 	void fn_0061a610();
 	int fn_00615520( fn_0060f640_str* a, fn_0060f640_str* b, int c, int d );
+	// HYPOTHESIS: lists the groups of the session with the given id into the map at +0x94.
+	long fn_00615e00( GUID guid, unsigned long flags );
+	// HYPOTHESIS: creates a group with the given name and flags, and keeps its id and name.
 	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );
 	long fn_00615ff0( int a, int b );
 	long fn_00617960( long hr );

@@ -17,12 +17,12 @@ public:
 	~fn_00614270_Entry();
 };
 
-// HYPOTHESIS: the owner is not known; a member, as 0x00616fd0 is.
-class fn_006172c0_owner
-{
-public:
-	void fn_006172c0( std::map< long, long >* pEntries );
-};
+#include "unsorted/fn_006172c0_owner.h"
+
+
+
+
+
 
 // The map type the executable's one copy of erase (0x00612e70) is named for.
 typedef std::map< char, eMapObjectType > fn_00612e70_map;
