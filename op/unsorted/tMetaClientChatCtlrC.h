@@ -72,6 +72,13 @@ public:
 	// HYPOTHESIS: the callback the constructor puts at +0x18c; the one at +0x184 is claimed as
 	// fn_005fa6f0_owner::fn_005fa6f0.
 	void fn_005fa719( int32u context );
+	// HYPOTHESIS: replaces the channel at +0xcc by the one named; no caller is known.
+	void fn_005f9602( const std::string& name );
+	// HYPOTHESIS: 0x005f9569 passes the first the text typed and two locals it fills, and the
+	// other two those locals.
+	void fn_005f9d8c( const std::string& text, std::string* message, int* channel );
+	void fn_005fa004( const std::string& message, int channel );
+	void fn_005fa076( const std::string& message, int channel );
 
 protected:
 	tMetaClientChatPanel*			field_4;

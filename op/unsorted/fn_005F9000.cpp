@@ -12,6 +12,7 @@
 #include "unsorted/fn_00403d05_String.h"
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005f745f_object.h"
+#include "unsorted/tMetaClientChatCtlrC.h"
 
 extern "C" void fn_006c2910( void* connection, const char* channel, const char* message );
 fn_005f745f_object* fn_005f72ab();
@@ -172,6 +173,38 @@ void fn_005fa6cb_owner::fn_005f9514( const std::string & a1 )
 	tOptex::tGuard guard( &m_16c );
 
 	*(std::string*)( pad00 + 0xbc ) = a1;
+
+	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005f9569
+void tMetaClientChatCtlrC::fn_005f9569( const std::string& text )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	if( field_88 )
+	{
+		std::string message;
+		int channel;
+		fn_005f9d8c( text, &message, &channel );
+		fn_005fa004( message, channel );
+		fn_005fa076( message, channel );
+	}
+
+	guard.Leave();
+}
+
+// MATCH-ONLY: the casts name 0x005f93c4 and 0x005f9a21 by the class they are claimed on.
+// FUNCTION: STARFLEETOP 0x005f9602
+void tMetaClientChatCtlrC::fn_005f9602( const std::string& name )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	if( name != ( (fn_005fa6cb_owner*)this )->fn_005f93c4( field_dc ) )
+	{
+		( (fn_005fa6cb_owner*)this )->fn_005f9a21( field_cc );
+		field_cc = name;
+	}
 
 	guard.Leave();
 }
