@@ -9,6 +9,22 @@
 
 extern "C" int atexit(void (*func)(void));
 
+// The library's unique (<algorithm>) for the server list's entries, and the helpers it and
+// _Unguarded_partition call: _Unique_copy (0x005dc347) and _Iter_swap (0x005dc621).
+// MATCH-ONLY: written as specializations so the bodies sit in this unit.
+namespace std
+{
+template<> fn_005dc089_elem* _Unique_copy( fn_005dc089_elem* _F, fn_005dc089_elem* _L, fn_005dc089_elem* _X, forward_iterator_tag );
+template<> void _Iter_swap( fn_005dc089_elem* _X, fn_005dc089_elem* _Y, fn_005dc089_elem* );
+
+// FUNCTION: STARFLEETOP 0x005dc040
+template<> fn_005dc089_elem* unique( fn_005dc089_elem* _F, fn_005dc089_elem* _L )
+{
+	_F = adjacent_find(_F, _L);
+	return (unique_copy(_F, _L, _F));
+}
+}
+
 // HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
 // FUNCTION: STARFLEETOP 0x005dc089
 void fn_005dc089(fn_005dc089_value* dest, const fn_005dc089_value& src)
@@ -93,3 +109,38 @@ void fn_emit_fn_005dc089_value(void* dest, const fn_005dc089_value& src)
 	new (dest) fn_005dc089_value(src);
 }
 #pragma inline_depth()
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005dc347
+template<> fn_005dc089_elem* _Unique_copy( fn_005dc089_elem* _F, fn_005dc089_elem* _L, fn_005dc089_elem* _X, forward_iterator_tag )
+{
+	fn_005dc089_elem* _Fb = _F;
+	for (*_X++ = *_Fb; ++_F != _L; )
+		if (!(*_Fb == *_F))
+			_Fb = _F, *_X++ = *_Fb;
+	return (_X);
+}
+
+// FUNCTION: STARFLEETOP 0x005dc5b6
+template<> fn_005dc089_elem* _Unguarded_partition( fn_005dc089_elem* _F, fn_005dc089_elem* _L, fn_005dc089_elem _Piv )
+{
+	for (; ; ++_F)
+	{
+		for (; *_F < _Piv; ++_F)
+			;
+		for (; _Piv < *--_L; )
+			;
+		if (_L <= _F)
+			return (_F);
+		iter_swap(_F, _L);
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005dc621
+template<> void _Iter_swap( fn_005dc089_elem* _X, fn_005dc089_elem* _Y, fn_005dc089_elem* )
+{
+	fn_005dc089_elem _Tmp = *_X;
+	*_X = *_Y, *_Y = _Tmp;
+}
+}

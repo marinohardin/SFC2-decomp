@@ -464,3 +464,14 @@ template<> void std::vector< fn_005dc089_elem >::insert( fn_005dc089_elem* _P, u
 		_Last += _M;
 	}
 }
+
+// The library's range erase for the same vector.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005dbfc3
+template<> fn_005dc089_elem* std::vector< fn_005dc089_elem >::erase( fn_005dc089_elem* _F, fn_005dc089_elem* _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}

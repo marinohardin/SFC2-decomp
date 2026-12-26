@@ -26,6 +26,15 @@ struct fn_005dc089_elem
 		(fn_005db910_owner&)*this = (const fn_005db910_owner&)source;
 		return *this;
 	}
+	// The equality and the order std::unique and std::sort use.
+	bool operator==( const fn_005dc089_elem& other ) const
+	{
+		return ((fn_005db910_owner*)this)->fn_005db922( (fn_005db910_owner&)other );
+	}
+	bool operator<( const fn_005dc089_elem& other ) const
+	{
+		return ((fn_005db910_owner*)this)->fn_005dba35( (fn_005db910_owner&)other );
+	}
 	char field_00[0x16c];
 };
 
