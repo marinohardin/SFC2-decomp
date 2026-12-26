@@ -64,3 +64,16 @@ unsigned short __fastcall fn_0072ff90(char *region, unsigned long size)
 	*(char **)(region + 0x14) = region + 0x28;
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x0072ffb0
+unsigned short __fastcall fn_0072ffb0(char *page, unsigned long size, unsigned long count)
+{
+	char *first = page + 0x28;
+	unsigned long stride = count * 4;
+	unsigned long blocks = (page - first + size) / stride;
+	*(char **)(page + 0x14) = first;
+	*(unsigned long *)(page + 0x20) = count;
+	*(char **)(page + 0x0c) = 0;
+	*(char **)(page + 0x10) = first + blocks * stride;
+	return 1;
+}
