@@ -515,3 +515,81 @@ unsigned short __fastcall fn_0072ffb0(char *page, unsigned long size, unsigned l
 	*(char **)(page + 0x10) = first + blocks * stride;
 	return 1;
 }
+
+char *fn_00733660(char *pool);
+char *__fastcall fn_00730540(char *pool, unsigned long flags, unsigned long size);
+typedef char *(__fastcall *SmallAllocator)(char *, unsigned long, unsigned long);
+extern SmallAllocator g_0088e2ac[];
+
+// HYPOTHESIS: the thresholds at +0x2e and +0x32 select the small,
+// medium and single-allocation paths. The small table includes
+// 0x007301b0 and 0x00730370 at indices 1 and 2.
+// FUNCTION: STARFLEETOP 0x0072fff0
+char *__stdcall fn_0072fff0(char *pool, unsigned long size, unsigned long flags)
+{
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return 0;
+	}
+	if (pool[0x2a] & 2)
+		pool = fn_00733660(pool);
+	unsigned short lockFlags;
+	if (g_00c7fe7c && ((lockFlags = *(unsigned short *)(pool + 0x2a)) & 2))
+	{
+		if (lockFlags & 1)
+		{
+			if (!fn_007332b0(pool))
+				return 0;
+		}
+		else
+			EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		if (!(*(long *)(pool + 0xb8))++)
+		{
+			if (pool[0x2a] & 2)
+			{
+				int spins = 50;
+				while (!g_00c7fe7c)
+				{
+					void **busy = (void **)(pool + 0xc0);
+					if (*busy && poolTakeToken(busy))
+						break;
+					if (!spins--)
+					{
+						fn_00733550();
+						spins = 50;
+					}
+				}
+			}
+		}
+	}
+	char *block;
+	if (size <= *(unsigned short *)(pool + 0x2e))
+		block = g_0088e2ac[*(long *)(pool + 0x54)](pool, flags, size);
+	else if (size <= *(unsigned short *)(pool + 0x32))
+		block = fn_00730540(pool, flags & ~2UL, size);
+	else
+		block = fn_0072fcd0(pool, flags & ~2UL, size);
+	if (g_00c7fe7c && (pool[0x2a] & 2))
+	{
+		if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+		{
+			if (*(char **)(pool + 0xc8))
+				fn_00733610(pool);
+			*(long *)(pool + 0xc0) = 1;
+		}
+		if (pool[0x2a] & 1)
+			fn_007332e0(pool);
+		else
+			LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+	}
+	if (!*(long *)(pool + 0xc4))
+	{
+		if (*(char **)(pool + 0xc8))
+			fn_00733610(pool);
+		*(long *)(pool + 0xc0) = 1;
+	}
+	return block;
+}
