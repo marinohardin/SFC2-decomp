@@ -44,11 +44,11 @@ inline bool tConstSmartPtr<tnPtr>::IsValid() const
 	return fObject != NULL;
 }
 
-// HYPOTHESIS: the pointee's destructor is 0x005d28c1; its class is not known.
+// MATCH-ONLY: the pointee is a fn_005d2a41_Object; this name reaches its destructor, 0x005d28c1.
 class fn_005d28c1_object
 {
 public:
-	void fn_005d28c1();
+	void fn_005d28c1() { ( (fn_005d2a41_Object*)this )->~fn_005d2a41_Object(); }
 };
 
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.

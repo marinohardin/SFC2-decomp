@@ -5,13 +5,14 @@
 
 #include "Switch/Switch.h"
 #include "unsorted/tObject_005d27f1.h"
+#include "unsorted/tAddressMgr.h"
 
-// HYPOTHESIS: 0x005d2b0b is a member of the object fn_005d27f1 returns, in the form of the three
-// declared in unsorted/tObject_005d27f1.h; it is reached through this cast.
+// MATCH-ONLY: the object fn_005d27f1 returns is the tAddressMgr; this name reaches 0x005d2b0b,
+// tAddressMgr::GetClockRelayAddress.
 class fn_005d2b0b_Object
 {
 public:
-	tSmartPtr<nSwitch::tAddress> fn_005d2b0b();
+	tSmartPtr<nSwitch::tAddress> fn_005d2b0b() { return ( (tAddressMgr*)this )->GetClockRelayAddress(); }
 };
 
 // HYPOTHESIS: the class is not known; it is the object at +0x4c of another (0x0057e9db adds 0x4c

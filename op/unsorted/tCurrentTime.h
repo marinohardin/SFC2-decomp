@@ -37,6 +37,10 @@ public:
 	// HYPOTHESIS: an accessor 0x0056d2cd passes to tAuctionItem::fn_00545560; name not known.
 	long fn_0055f269();
 
+	// HYPOTHESIS: 0x005c7eb6 returns a date text; it takes the object in ecx and the text's address
+	// on the stack, so it is a member. Its name is not known.
+	std::string fn_005c7eb6();
+
 	// HYPOTHESIS: the assignment 0x0045be62 copies 0x30 bytes: five longs from +0xc and four
 	// more from +0x20 in a loop, likely the four starting dates. The members' names are not known.
 	long fField0c;

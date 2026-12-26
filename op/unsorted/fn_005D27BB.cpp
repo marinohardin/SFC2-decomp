@@ -7,6 +7,7 @@
 
 #include <typeinfo.h>
 
+class tClockRelayS;
 class tShipRelayS;
 class tEconomyRelayS;
 class tDataBaseHandler;
@@ -91,6 +92,12 @@ fn_005d2a41_Object::fn_005d2a41_Object() :
 	fn_005d2a58();
 }
 
+// FUNCTION: STARFLEETOP 0x005d28c1
+fn_005d2a41_Object::~fn_005d2a41_Object()
+{
+	fn_005d2b03();
+}
+
 // FUNCTION: STARFLEETOP 0x005d2a41
 void fn_005d2a41_Object::fn_005d2a41()
 {
@@ -127,6 +134,21 @@ void fn_005d2a41_Object::fn_005d2b03()
 {
 	m_00 = false;
 	fn_005d2a58();
+}
+
+// The name: this returns the address of tClockRelayS, and the original's validate text
+// "tAddressMgr::Instance()->GetClockRelayAddress()" names the getter. The cast is explained at
+// 0x005d2d7e below.
+// FUNCTION: STARFLEETOP 0x005d2b0b
+tSmartPtr<nSwitch::tAddress> tAddressMgr::GetClockRelayAddress()
+{
+	fn_005d2a41_Object* object = (fn_005d2a41_Object*)this;
+	if( !object->m_08.IsValid() )
+	{
+		object->m_08 = object->m_04->fn_00713fd0( typeid( tClockRelayS ) );
+	}
+
+	return object->m_08;
 }
 
 // FUNCTION: STARFLEETOP 0x005d2bdc
