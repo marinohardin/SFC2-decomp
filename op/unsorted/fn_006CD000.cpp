@@ -88,6 +88,125 @@ struct fn_006cd630_owner
 // HYPOTHESIS: the types of the second and third parameters, which are only passed on here.
 void fn_006cd6a0(fn_006cd630_owner* owner, void* a2, void* a3, char* buffer);
 
+#include "unsorted/fn_006ccb20_record.h"
+
+void fn_006cd630(fn_006cd630_owner* owner, void* a2, void* a3);
+void fn_006cd7e0(fn_006cd630_owner* owner, void* a2, void* a3);
+void fn_006cd850(fn_006cd630_owner* owner, void* a2, void* a3);
+void fn_006cd8c0(fn_006cd630_owner* owner, void* a2, void* a3);
+void fn_006cd930(fn_006cd630_owner* owner, void* a2, void* a3, char* text);
+
+char *fn_006cd490(char *text, char *key);
+void fn_006cd590(fn_006ccb20_record *record, sockaddr_in *to, char *buffer);
+// HYPOTHESIS: the parameter types; the call passes the text built so far and the value of the
+// last key.
+void fn_006cd990(fn_006ccb20_record *record, sockaddr_in *to, char *buffer, char *value);
+
+// HYPOTHESIS: the names of the eight queries, and a ninth entry the loop does not reach.
+extern char *g_00888724[9];
+extern int g_00c7eb68;
+extern char g_00c7eb6c[2][256];
+
+// HYPOTHESIS: answers a datagram: each query name found in it adds its part of the reply.
+// fn_006cd630_owner is the same record with its four callbacks typed.
+// FUNCTION: STARFLEETOP 0x006cd230
+void fn_006cd230(fn_006ccb20_record *record, char *buffer, sockaddr_in *from)
+{
+	char reply[1400] = "";
+	char value[256] = "";
+	char *found;
+	int i;
+
+	record->field_dc++;
+	record->field_e0 = 0;
+	if (record->field_e8 > 0)
+		record->field_e8 = 0;
+	for (i = 1; i <= 8; i++)
+	{
+		found = fn_006cd490(buffer, g_00888724[i - 1]);
+		if (found == 0)
+			continue;
+		switch (i - 1)
+		{
+		case 0:
+			fn_006cd630((fn_006cd630_owner *)record, from, reply);
+			break;
+		case 1:
+			fn_006cd7e0((fn_006cd630_owner *)record, from, reply);
+			break;
+		case 2:
+			fn_006cd850((fn_006cd630_owner *)record, from, reply);
+			break;
+		case 3:
+			fn_006cd8c0((fn_006cd630_owner *)record, from, reply);
+			break;
+		case 4:
+			fn_006cd630((fn_006cd630_owner *)record, from, reply);
+			fn_006cd7e0((fn_006cd630_owner *)record, from, reply);
+			fn_006cd850((fn_006cd630_owner *)record, from, reply);
+			fn_006cd8c0((fn_006cd630_owner *)record, from, reply);
+			break;
+		case 5:
+			fn_006cd630((fn_006cd630_owner *)record, from, reply);
+			fn_006cd590(record, from, reply);
+			fn_006cd7e0((fn_006cd630_owner *)record, from, reply);
+			fn_006cd590(record, from, reply);
+			fn_006cd850((fn_006cd630_owner *)record, from, reply);
+			fn_006cd590(record, from, reply);
+			fn_006cd8c0((fn_006cd630_owner *)record, from, reply);
+			break;
+		case 6:
+			fn_006cd930((fn_006cd630_owner *)record, from, reply, found);
+			break;
+		case 7:
+			strcpy(value, found);
+			break;
+		}
+	}
+	fn_006cd990(record, from, reply, value);
+}
+
+// HYPOTHESIS: the value that follows a key in a backslash-separated text, 0 when the key is
+// missing. Two static buffers take turns, so two results can be used at once.
+// FUNCTION: STARFLEETOP 0x006cd490
+char *fn_006cd490(char *text, char *key)
+{
+	char name[256] = "\\";
+	char *from;
+	char *to;
+
+	g_00c7eb68 ^= 1;
+	strcat(name, key);
+	strcat(name, "\\");
+	from = strstr(text, name);
+	if (from == 0)
+		return 0;
+	from += strlen(name);
+	to = g_00c7eb6c[g_00c7eb68];
+	while (*from && *from != '\\')
+		*to++ = *from++;
+	*to = 0;
+	return g_00c7eb6c[g_00c7eb68];
+}
+
+// HYPOTHESIS: the original calls sendto through its import thunk, not the import pointer, so
+// it saw a prototype without dllimport.
+extern "C" int WINAPI sendto(SOCKET s, const char *buf, int len, int flags, const struct sockaddr *to, int tolen);
+
+// HYPOTHESIS: sends the text built so far with its query number, and empties it.
+// FUNCTION: STARFLEETOP 0x006cd590
+void fn_006cd590(fn_006ccb20_record *record, sockaddr_in *to, char *buffer)
+{
+	char id[80];
+
+	if (strlen(buffer) == 0)
+		return;
+	sprintf(id, "\\queryid\\%d.%d", record->field_dc, ++record->field_e0);
+	strcat(buffer, id);
+	sendto(record->field_00, buffer, strlen(buffer), 0, (sockaddr *)to, sizeof(sockaddr_in));
+	buffer[0] = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006cd630
 void fn_006cd630(fn_006cd630_owner* owner, void* a2, void* a3)
 {

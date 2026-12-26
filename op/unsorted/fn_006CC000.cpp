@@ -501,25 +501,25 @@ unsigned int fn_006cca80(char *s, unsigned int size)
 	return hash % size;
 }
 
-// HYPOTHESIS: a reporting record of 0xf0 bytes: the socket twice, two names, four values
-// passed in, state words, the bound port and a flag.
-struct fn_006ccb20_record
-{
-	SOCKET field_00;
-	SOCKET field_04;
-	char field_08[0x40];
-	char field_48[0x80];
-	unsigned long field_c8;
-	unsigned long field_cc;
-	unsigned long field_d0;
-	unsigned long field_d4;
-	unsigned long field_d8;
-	int field_dc;
-	int field_e0;
-	int field_e4;
-	char field_e8;
-	unsigned long field_ec;
-};
+#include "unsorted/fn_006ccb20_record.h"
+// The struct is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_006bf560();
 int fn_006ccf20(char *host, int port, sockaddr_in *address, hostent **param_4);
