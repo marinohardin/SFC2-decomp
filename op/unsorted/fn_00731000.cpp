@@ -325,6 +325,50 @@ int __fastcall fn_00731a00(char *pool, char *block)
 	return 1;
 }
 
+// HYPOTHESIS: tagged live blocks end in a pointer and a two-byte
+// suffix. A free block uses all 14 size bits and has no suffix.
+// FUNCTION: STARFLEETOP 0x00731a50
+int __fastcall fn_00731a50(char *region, char **state)
+{
+	char *block = state[0];
+	char *&end = *(char **)(region + 0x10);
+	if (block)
+	{
+		block -= 2;
+		unsigned short tag = *(unsigned short *)block;
+		block += (tag & 1) ? (tag & 0x7ffc) : (tag & 0xfffc);
+		if (block < region + 0x26 || block > end)
+			return -2;
+	}
+	else
+	{
+		unsigned long extent = (unsigned short)(end - region + 9);
+		if (extent > 0xffff || !fn_00732740(region, extent, 0x1002) || fn_00734810(region) - 1 < extent)
+			return -2;
+		block = region + 0x26;
+	}
+	if (block == end)
+		return 0;
+	state[0] = block + 2;
+	*(int *)(state + 2) = (region[0xa] & 7) ? 2 : 4;
+	unsigned short &tag = *(unsigned short *)block;
+	*(int *)(state + 3) = tag & 1;
+	if (*(int *)(state + 3))
+	{
+		*(long *)(state + 4) = (tag & 0x7ffc) - ((tag & 0x8000) ? 6 : 0) - 2;
+		state[5] = (tag & 0x8000) ? *(char **)(block + (tag & 0x7ffc) - 6) : 0;
+		*(int *)(state + 6) = (tag & 0x8000)
+			? (unsigned char)(*(char **)(block + (tag & 0x7ffc) - 6))[6] : 0;
+	}
+	else
+	{
+		*(long *)(state + 4) = (tag & 0xfffc) - 2;
+		state[5] = 0;
+		state[6] = 0;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: a type 1 region consists of the pool's fixed-length blocks.
 // FUNCTION: STARFLEETOP 0x00731b90
 int __fastcall fn_00731b90(char *region, char **state, int check)
