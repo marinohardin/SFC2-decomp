@@ -120,6 +120,26 @@ int fn_006be810(void **connection, int profile, int id)
 
 void fn_006baac0(void **connection, const char *message);
 
+// HYPOTHESIS: the cache block begins with five separately allocated strings.
+// FUNCTION: STARFLEETOP 0x006be930
+void fn_006be930(int *profile)
+{
+	if (profile[3]) {
+		free(((char **)profile[3])[0]);
+		((char **)profile[3])[0] = NULL;
+		free(((char **)profile[3])[1]);
+		((char **)profile[3])[1] = NULL;
+		free(((char **)profile[3])[2]);
+		((char **)profile[3])[2] = NULL;
+		free(((char **)profile[3])[3]);
+		((char **)profile[3])[3] = NULL;
+		free(((char **)profile[3])[4]);
+		((char **)profile[3])[4] = NULL;
+		free((void *)profile[3]);
+		profile[3] = 0;
+	}
+}
+
 // HYPOTHESIS: the first three buffer fields hold data, capacity and used length.
 struct fn_006be9b0_buffer {
 	char *data;
