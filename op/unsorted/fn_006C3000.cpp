@@ -112,3 +112,66 @@ int *fn_006c32c0(int *object)
 		return NULL;
 	return object + 0x120 / 4;
 }
+
+// FUNCTION: STARFLEETOP 0x006c38a0
+int fn_006c38a0(char *prefix, int *message)
+{
+	char *user = NULL, *host = NULL;
+	int nickLength = 0, userLength = 0, hostLength = 0;
+	if (!prefix || !*prefix)
+		return 0;
+	char *p = prefix;
+	while (*p) {
+		if (*p != '!') {
+			p++;
+			nickLength++;
+		}
+		else {
+			user = ++p;
+			while (*p) {
+				if (*p != '@') {
+					p++;
+					userLength++;
+				}
+				else {
+					host = ++p;
+					while (*p) {
+						p++;
+						hostLength++;
+					}
+				}
+			}
+		}
+	}
+	if (nickLength) {
+		char *src = prefix;
+		message[2] = (int)malloc(nickLength + 1);
+		if (message[2]) {
+			memcpy((void *)message[2], src, nickLength);
+			((char *)message[2])[nickLength] = 0;
+		}
+	}
+	else
+		message[2] = 0;
+	if (userLength) {
+		char *src = user;
+		message[3] = (int)malloc(userLength + 1);
+		if (message[3]) {
+			memcpy((void *)message[3], src, userLength);
+			((char *)message[3])[userLength] = 0;
+		}
+	}
+	else
+		message[3] = 0;
+	if (hostLength) {
+		char *src = host;
+		message[4] = (int)malloc(hostLength + 1);
+		if (message[4]) {
+			memcpy((void *)message[4], src, hostLength);
+			((char *)message[4])[hostLength] = 0;
+		}
+	}
+	else
+		message[4] = 0;
+	return 1;
+}
