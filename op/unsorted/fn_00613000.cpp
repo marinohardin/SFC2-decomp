@@ -8,7 +8,7 @@
 #include <new>
 #include "unsorted/Integer.h"
 #include "unsorted/fn_00613850_tree.h"
-
+#include "unsorted/fn_00612b50_vector.h"
 
 
 
@@ -215,11 +215,52 @@ unsigned short* fn_00613d00( unsigned short* first, unsigned short* last, unsign
 	return dest;
 }
 
+// HYPOTHESIS: the 0x10-byte element of 0x00612b50's vector: a string and a byte.
+struct fn_00613d90_value
+{
+	fn_0060f640_str	m_00;
+	char			m_0c;
+};
+
+// HYPOTHESIS: the library allocator construct() instantiation for that element.
+// FUNCTION: STARFLEETOP 0x00613d90
+void fn_00613d90( fn_00612b50_vector::entry* _P, fn_00612b50_vector::entry* _V )
+{
+	new ( (void*)_P ) fn_00613d90_value( *(const fn_00613d90_value*)_V );
+}
+
 // HYPOTHESIS: the library allocator construct() instantiation for the string class at 0x0060f640.
 // FUNCTION: STARFLEETOP 0x00613e50
 void fn_00613e50( fn_0060f640_str* _P, const fn_0060f640_str& _V )
 {
 	new ( (void*)_P ) fn_0060f640_str( _V );
+}
+
+// HYPOTHESIS: the library allocator construct() instantiation for the 0x10-byte elements.
+// FUNCTION: STARFLEETOP 0x00613ea0
+void fn_00613ea0( fn_00613be0_entry* _P, const fn_00613be0_entry& _V )
+{
+	new ( (void*)_P ) fn_00613be0_entry( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x00613f20
+fn_00613f80_Target::fn_00613f80_Target()
+{
+	m50 = false;
+	memset( this, 0, sizeof( *this ) );
+	m40 = 0;
+	m44 = 0;
+	m48 = 0;
+	m4c = 0;
+	m00 = 0x50;
+}
+
+// FUNCTION: STARFLEETOP 0x00613f50
+fn_00613f80_Target::fn_00613f80_Target( void* pDesc )
+{
+	m50 = false;
+	memset( this, 0, sizeof( *this ) );
+	fn_00613f80( pDesc );
 }
 
 // FUNCTION: STARFLEETOP 0x00613f80

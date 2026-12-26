@@ -20,6 +20,7 @@ class fn_00613f80_Target
 {
 public:
 	fn_00613f80_Target();	// 0x00613f20
+	fn_00613f80_Target( void* pDesc );	// 0x00613f50
 	~fn_00613f80_Target();	// 0x006140e0
 	fn_00613f80_Target& fn_00613f80( void* pDesc );
 

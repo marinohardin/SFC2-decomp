@@ -17,7 +17,9 @@ public:
 	int				field_00;
 	fn_0060f640_str	field_04;
 	fn_0060f640_str	field_10;
-	char			pad1c[0x28 - 0x1c];
+	int				field_1c;
+	int				field_20;
+	char			pad24[0x28 - 0x24];
 };
 
 #endif // fn_00614270_owner_h
