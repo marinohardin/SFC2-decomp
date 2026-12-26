@@ -4,7 +4,9 @@
 // Profile:   game-release (harness/units.json)
 
 #include <windows.h>
+#include <sstream>
 #include <string>
+#include <vector>
 
 #include "Common/CommandLineArgs.h"
 #include "Common/DataStore/DataStoreInput.h"
@@ -20,6 +22,7 @@
 #include "unsorted/nStoredProcedureArguments__tVerifyClientRequest.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tBaseWeapon.h"
+#include "unsorted/tExtractor.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tObject_005d27f1.h"
@@ -32,6 +35,16 @@ extern std::string g_00c3a398;
 
 // Defined in unsorted/fn_005D1000.cpp: the text in lower case.
 std::string fn_005d11f8( const std::string& text );
+
+// The string inserter (unsorted/fn_00404000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// Claimed in unsorted/fn_0042D000.cpp (0x0042d292).
+template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
+
+// The copies unsorted/fn_00402000.cpp (0x00402d42) and unsorted/fn_005FB000.cpp (0x005fb124) define.
+template<> std::vector<std::string>::~vector();
+template<> std::vector<std::string>::iterator std::vector<std::string>::insert( iterator _P, const std::string& _X );
 
 // HYPOTHESIS: makes the answer (the last argument) from the key and the server's challenge.
 extern "C" void fn_006c2200( const char* key, const char* challenge, char* answer );
@@ -116,4 +129,40 @@ void nAsyncClientSecurityProcedures::tInitialize::fn_0060690e( const nDataStore:
 	{
 		( (tBaseWeapon*)field_44 )->tBaseWeapon::vfunction145( 2 );
 	}
+}
+
+// MATCH-ONLY: leaves no code. Its calls below, after the block, change the shares of VC6's inline
+// budget, so that both streams' `vbase destructor' (0x00401fd2) is expanded, as in the original;
+// what changed that budget there is not recovered.
+inline int fn_006069d2_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// Files the CRCs of the executable, the scripts, and the fighter and ship lists.
+// FUNCTION: STARFLEETOP 0x006069d2
+void nAsyncClientSecurityProcedures::tInitialize::fn_006069d2()
+{
+	{
+		tExtractor extractor;
+		std::vector<std::string> files;
+
+		files.push_back( extractor.GetFullyQualifiedExecutablePath() );
+		field_48.fn_005d09fb( files );
+
+		std::stringstream scripts;
+		fn_00404e8a( scripts, extractor.GetRawPathFromPathAndFilename( extractor.GetFullyQualifiedExecutablePath() ) );
+		scripts << "\\Assets\\Scripts";
+		field_48.fn_005d0bac( scripts.str(), "*.scr" );
+
+		std::stringstream specs;
+		fn_00404e8a( specs, extractor.GetRawPathFromPathAndFilename( extractor.GetFullyQualifiedExecutablePath() ) );
+		specs << "\\Assets\\specs";
+		field_48.fn_005d0bac( specs.str(), "ftrlist.txt" );
+		field_48.fn_005d0bac( specs.str(), "shiplist.txt" );
+	}
+	fn_006069d2_budget( (const int*)this );
+	fn_006069d2_budget( (const int*)this );
+	fn_006069d2_budget( (const int*)this );
+	fn_006069d2_budget( (const int*)this );
 }
