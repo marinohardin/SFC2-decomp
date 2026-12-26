@@ -53,6 +53,34 @@ void __fastcall fn_00734970(char *, char *node, char **, char **head)
 	*head = node;
 }
 
+// HYPOTHESIS: a pool's built-in free-list entries start at +0x78,
+// +0x8c and +0xa0, the last two acting as sentinels.
+// FUNCTION: STARFLEETOP 0x00734990
+void fn_00734990(char *pool, unsigned long reserved, unsigned long committed)
+{
+	unsigned long extent = reserved;
+	*(unsigned long *)pool = committed | 1;
+	*(unsigned long *)(pool + 0x08) = committed;
+	*(char **)(pool + 4) = 0;
+	*(char **)(pool + 0x0c) = 0;
+	*(unsigned long *)(pool + 0x80) = committed - 16;
+	char *node = pool + 0x8c;
+	*(char **)(pool + 0x88) = node;
+	*(char **)(pool + 0x94) = node;
+	*(char **)node = 0;
+	*(char **)(pool + 0x90) = node;
+	*(char **)(pool + 0x78) = pool;
+	*(unsigned long *)(pool + 0x7c) = extent - 16;
+	*(char **)(pool + 0x84) = 0;
+	*(unsigned long *)(pool + 0x98) = 0;
+	char *&head = *(char **)(pool + 0x9c);
+	head = pool + 0xa0;
+	*(unsigned long *)(head + 0x0c) = 0;
+	*(char **)head = 0;
+	*(char **)(head + 4) = head;
+	*(char **)(head + 8) = head;
+}
+
 extern char *g_0088e7d0;
 
 // FUNCTION: STARFLEETOP 0x00734c50
