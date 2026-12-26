@@ -27,7 +27,7 @@ namespace nSwitch
 		// HYPOTHESIS: the constructor 0x00716a30, which the push matched mission response's
 		// StreamIn calls on a new address; the object is 0x48 bytes.
 		tAddress();
-		tAddress( const tAddress& copy );	// 0x00716d70
+		tAddress( const tAddress& copy );	// 0x00716d70, which 0x005ec491 calls to pass an address by value
 		// HYPOTHESIS: 0x00716be0, called by the object directory's slot 15 (0x00728730) with its
 		// switch's number, the number slot 25 gives out and a flag; the names are not recovered.
 		tAddress( long param_1, int32u param_2, bool param_3 );

@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include <string>
 
-// HYPOTHESIS: the owner is unknown; it holds a string at +0x10 that this member returns by copy.
-class fn_0054ba13_owner
-{
-public:
-	std::string fn_0054ba13() const;
+// The class is in unsorted/fn_0054ba13_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0054ba13_owner.h"
 
-	char	pad00[0x10];
-	std::string	m_10;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0054ba13
 std::string fn_0054ba13_owner::fn_0054ba13() const

@@ -64,14 +64,14 @@ inline WONAPI::SmartPtr< WONAPI::SendMsgOp >::SmartPtr( WONAPI::SendMsgOp* value
 // MATCH-ONLY: the explicit instantiation makes this unit emit it.
 template class WONAPI::SmartPtr< WONAPI::SendMsgOp >;
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005d8e6f_owner
-{
-public:
-	int fn_005d8e6f();
+#include "unsorted/fn_005d8e6f_owner.h"
 
-	int	m_0;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d8e6f
 int fn_005d8e6f_owner::fn_005d8e6f()

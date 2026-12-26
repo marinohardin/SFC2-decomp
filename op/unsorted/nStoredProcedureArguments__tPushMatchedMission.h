@@ -30,6 +30,10 @@ namespace nStoredProcedureArguments { class tPushMatchedMission : public nSwitch
 		// vfunction3: it streams m_18 in through the tStreamable operator>>, then, at object
 		// version 1, the long at +0x14c, which version 0 sets to 30000.
 		virtual void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: the original has only the one slot-2 override (vfunction3 here, because the
+		// base names it so); this declaration keeps the class instantiable (0x005ebfbe builds one)
+		// until the base declares tStreamable's StreamIn.
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		// HYPOTHESIS: a tMatchedMission, from its size alone.
 		tMatchedMission m_18;

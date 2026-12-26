@@ -11,6 +11,7 @@
 #include "unsorted/fn_005717f7_vector.h"
 
 class tNewsStory;
+namespace nAsyncClientNewsProcedure { class tGetNewsResponse; }
 
 class tMetaClientNewsCtlrC
 {
@@ -80,6 +81,9 @@ public:
 	friend class fn_005dd5a9_class;
 	// HYPOTHESIS: 0x005dda37 is claimed on the placeholder 0x005dda1c is claimed on.
 	friend class fn_005dda1c_owner;
+	// HYPOTHESIS: the news response's callback (0x005dc753) calls the protected fn_005dd3e8 for each
+	// story it receives.
+	friend class nAsyncClientNewsProcedure::tGetNewsResponse;
 
 protected:
 	void fn_005dd45c( fn_005717f7_vector& stories );

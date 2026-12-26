@@ -8,16 +8,16 @@ std::string g_00c39388 = "MissionRelayNameC";
 class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 
-// HYPOTHESIS: an unnamed class that begins with a string; 0x005ec9b0 writes a name of at most
-// 19 characters for its two arguments.
-class fn_005eca87_class
-{
-public:
-	fn_005eca87_class( int param_1, int param_2 );
-	void fn_005ec9b0( int param_1, char *name, int param_2 );
+#include "unsorted/fn_005eca87_class.h"
 
-	std::string field_0;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005eca87
 fn_005eca87_class::fn_005eca87_class( int param_1, int param_2 )

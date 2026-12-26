@@ -279,6 +279,7 @@ public:
     void fn_00609e57(int arg);
     void fn_006099f1();
     void fn_006094c7();
+    void fn_00609ed4();	// a jump to 0x006094c7
     void fn_0060a690();
     void fn_006091ef(int arg);
     void fn_00609cfc(fn_0046aa10_message msg);
@@ -289,6 +290,8 @@ public:
     // at +0x218.
     void fn_00609ecc();
     void fn_00609ed9(const std::string &name);
+    // HYPOTHESIS: tPanelMgr's, like its neighbours; 0x005ebc34 passes it a campaign event's string.
+    void fn_00609ef7(const std::string &name);
     fn_005ed4ad_object *fn_0060a500();
     // HYPOTHESIS: 0x00424ee1 destroys 0x28-byte elements by a virtual destructor: strings.
     std::vector<tString> m_0x00c[4];
