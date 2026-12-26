@@ -371,34 +371,34 @@ char fn_006cdd30_owner::fn_006cdd30()
 	return m_3c;
 }
 
-// HYPOTHESIS: the same counted critical-section lock as fn_006e0530_lock in
-// unsorted/fn_006E0000.cpp (same layout and release loop), likely its out-of-line
-// destructor; kept apart until that class moves to a shared header.
-class fn_006cdde0_owner
-{
-public:
-	fn_006cdde0_owner(CRITICAL_SECTION* section);
-	~fn_006cdde0_owner();
-	void fn_006cdde0();
+#include "unsorted/fn_006cdde0_owner.h"
 
-	CRITICAL_SECTION* mSection;
-	unsigned int mCount;
-};
 
-inline fn_006cdde0_owner::fn_006cdde0_owner(CRITICAL_SECTION* section)
-{
-	mSection = section;
-	::EnterCriticalSection(mSection);
-	mCount = 1;
-}
 
-inline fn_006cdde0_owner::~fn_006cdde0_owner()
-{
-	while (mCount > 0) {
-		::LeaveCriticalSection(mSection);
-		--mCount;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an entry of the list below; only the two slots its callers use are known.
 class fn_006cdd40_entry
@@ -490,15 +490,15 @@ int fn_006cdf60()
 	return error;
 }
 
-// HYPOTHESIS: the owner is unknown; the member at 0x20 is taken to be a socket.
-class fn_006cdf80_owner
-{
-public:
-	int fn_006cdf80();
+#include "unsorted/fn_006cdf80_owner.h"
 
-	char	pad00[0x20];
-	SOCKET	m_20;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006cdf80
 int fn_006cdf80_owner::fn_006cdf80()
@@ -515,5 +515,114 @@ int fn_006cdfe0()
 	if (::WSAStartup(MAKEWORD(1, 1), &data) != 0) {
 		return fn_006cdf60();
 	}
+	return 0;
+}
+
+#include "unsorted/fn_00727a30_owner.h"
+
+// HYPOTHESIS: the next three lie in the address page of unsorted/fn_006CE000.cpp but were
+// compiled in this file: the original gives the lock's stack room to other locals, which this
+// compiler does only when it has seen the body of fn_006cdf60.
+
+// HYPOTHESIS: opens a socket of the object's kind and makes it non-blocking.
+// HYPOTHESIS: not exact: the original does not load ecx again for the virtual call, since
+// fn_006cdf80 leaves it alone; this build loads it (2 bytes).
+// FUNCTION: STARFLEETOP 0x006ce030
+int fn_006cdf80_owner::fn_006ce030()
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if ((char)fn_006cdf80())
+		fn_vfunction1();
+
+	switch (m_24)
+	{
+	case 0:
+		m_20 = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+		break;
+	case 1:
+		m_20 = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+		break;
+	}
+	if (m_20 == INVALID_SOCKET)
+		return fn_006cdf60();
+
+	BOOL broadcast;
+	if (m_24 == 0)
+	{
+		linger option;
+		option.l_onoff = 0;
+		if (::setsockopt(m_20, SOL_SOCKET, SO_LINGER, (char*)&option, sizeof(option)) == SOCKET_ERROR)
+			return fn_006cdf60();
+	}
+	if (m_24 == 1)
+	{
+		broadcast = TRUE;
+		if (::setsockopt(m_20, SOL_SOCKET, SO_BROADCAST, (char*)&broadcast, sizeof(broadcast)) == SOCKET_ERROR)
+			return fn_006cdf60();
+	}
+
+	u_long nonBlocking = 1;
+	if (::ioctlsocket(m_20, FIONBIO, &nonBlocking) == SOCKET_ERROR)
+		return fn_006cdf60();
+	return 0;
+}
+
+// HYPOTHESIS: binds the socket to a port of any local address, opening it first if need be.
+// HYPOTHESIS: not exact: the original does not load ecx again for the call of fn_006ce030, since
+// fn_006cdf80 leaves it alone; this build loads it (2 bytes).
+// FUNCTION: STARFLEETOP 0x006ce1e0
+int fn_006cdf80_owner::fn_006ce1e0(unsigned short port, bool reuseAddress)
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+	{
+		int error = fn_006ce030();
+		if (error != 0)
+			return error;
+	}
+
+	if (reuseAddress)
+	{
+		BOOL reuse = TRUE;
+		if (::setsockopt(m_20, SOL_SOCKET, SO_REUSEADDR, (char*)&reuse, sizeof(reuse)) != 0)
+			return fn_006cdf60();
+	}
+
+	sockaddr address;
+	if (m_24 == 1 || m_24 == 0)
+	{
+		sockaddr_in internet;
+		memset(&internet, 0, sizeof(internet));
+		internet.sin_family = AF_INET;
+		internet.sin_addr.s_addr = ::htonl(INADDR_ANY);
+		internet.sin_port = ::htons(port);
+		memcpy(&address, &internet, sizeof(internet));
+	}
+	if (::bind(m_20, &address, sizeof(address)) != 0)
+		return fn_006cdf60();
+	return 0;
+}
+
+// HYPOTHESIS: connects the socket to the address, opening it first if need be.
+// FUNCTION: STARFLEETOP 0x006ce330
+int fn_006cdf80_owner::fn_006ce330(const fn_006ce330_address& address)
+{
+	fn_006cdde0_owner lock(&m_08);
+
+	if (m_24 == 0 && m_3d)
+		fn_006ce8c0();
+	if (m_20 == INVALID_SOCKET)
+	{
+		int error = fn_006ce030();
+		if (error != 0)
+			return error;
+	}
+
+	m_28 = address;
+	m_3d = true;
+	if (::connect(m_20, (sockaddr*)((fn_00727a30_owner*)&address)->fn_00727a30(), sizeof(sockaddr)) == SOCKET_ERROR)
+		return fn_006cdf60();
 	return 0;
 }
