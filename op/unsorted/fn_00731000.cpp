@@ -142,6 +142,42 @@ unsigned long __stdcall fn_007313f0(char *pool)
 	return total;
 }
 
+// HYPOTHESIS: this iterator visits the one allocation in a type 3 page.
+// Its entry holds the address, size, descriptor and descriptor's byte at +6.
+// FUNCTION: STARFLEETOP 0x00731750
+int __fastcall fn_00731750(char *page, char **state)
+{
+	if (state[0])
+		return 0;
+	state[0] = page + 0x28;
+	unsigned long &size = *(unsigned long *)(state + 4);
+	unsigned long remaining = fn_00734810(page) - 0x28;
+	size = remaining;
+	if (*(unsigned long *)(page + 0x10))
+	{
+		state[0] += *(unsigned long *)(page + 0x10);
+		size = remaining - *(unsigned long *)(page + 0x10);
+	}
+	state[5] = *(char **)(page + 0x0c);
+	if (state[5] && *(char **)state[5] != state[0])
+		return -2;
+	char *descriptor = *(char **)(page + 0x0c);
+	*(unsigned long *)(state + 6) = descriptor ? (unsigned char)descriptor[6] : 0;
+	*(int *)(state + 3) = 1;
+	switch ((unsigned char)page[0x14])
+	{
+	case 0:
+		*(int *)(state + 2) = 4;
+		break;
+	case 2:
+		*(int *)(state + 2) = 2;
+		break;
+	default:
+		return -2;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: walk at two rates to detect a cycle in this free list.
 // FUNCTION: STARFLEETOP 0x00731a00
 int __fastcall fn_00731a00(char *pool, char *block)
