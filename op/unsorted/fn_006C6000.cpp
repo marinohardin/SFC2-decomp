@@ -212,3 +212,40 @@ void fn_006c6940(int chat)
 	while (state[0x384 / 4])
 		fn_006c6040(chat, (int *)state[0x384 / 4]);
 }
+
+#include <string.h>
+
+// FUNCTION: STARFLEETOP 0x006c6970
+int fn_006c6970(int chat, int type, const char *first, const char *second, void *callback,
+	void *alternate, void *param, void *data)
+{
+	int *request = (int *)malloc(40);
+	if (!request)
+		return 0;
+	memset(request, 0, 40);
+	request[0] = type;
+	request[1] = fn_006bf540() + 30000;
+	request[4] = (int)callback;
+	request[5] = (int)alternate;
+	request[6] = (int)param;
+	request[7] = (int)data;
+	if (first)
+		request[2] = (int)_strdup(first);
+	else
+		request[2] = 0;
+	if (second)
+		request[3] = (int)_strdup(second);
+	else
+		request[3] = 0;
+	int *state = (int *)chat;
+	request[8] = fn_006c68e0(chat);
+	if (!state[0x384 / 4]) {
+		state[0x384 / 4] = (int)request;
+		state[0x388 / 4] = (int)request;
+	}
+	else {
+		((int *)state[0x388 / 4])[9] = (int)request;
+		state[0x388 / 4] = (int)request;
+	}
+	return request[8];
+}
