@@ -98,3 +98,6 @@ void tPushToggle::vfunction8( const tRect *area )
 	// MATCH-ONLY: the cast, as above.
 	field_17c.fn_004cca05( field_14, area, &field_34, ((tControl *)(tVisObject *)this)->field_70 );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cacdb ??_EtPushToggle@@WBBA@AEPAXI@Z

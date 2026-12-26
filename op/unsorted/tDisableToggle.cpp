@@ -119,3 +119,6 @@ void tDisableToggle::vfunction43( tPoint pt )
 	if ( field_0x4 )
 		((tActionBase *)field_0x4)->vfunction2( this, 1 );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cacc5 ??_EtDisableToggle@@WBBA@AEPAXI@Z

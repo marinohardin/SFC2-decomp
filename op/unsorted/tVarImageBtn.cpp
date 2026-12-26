@@ -12,6 +12,13 @@ tVarImageBtn::tVarImageBtn()
 	vfunction18();
 }
 
+// FUNCTION: STARFLEETOP 0x004c990d
+void tVarImageBtn::vfunction8( const tRect *area )
+{
+	if ( !field_17c )
+		tObjBase::vfunction8( area );
+}
+
 // FUNCTION: STARFLEETOP 0x004c9922
 void tVarImageBtn::vfunction49( bool a )
 {
@@ -20,4 +27,11 @@ void tVarImageBtn::vfunction49( bool a )
 		tControl::vfunction18();
 	else
 		vfunction50();
+}
+
+// FUNCTION: STARFLEETOP 0x004c9942
+void tVarImageBtn::vfunction50()
+{
+	if ( !field_17c )
+		fn_0067ce90();
 }
