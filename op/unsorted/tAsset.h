@@ -327,6 +327,9 @@ public:
 class c_00689740_Entry
 {
 public:
+#ifdef C_00689740_ENTRY_CONSTRUCTOR	// MATCH-ONLY: only 0x00689590, which expands it, sees it
+	c_00689740_Entry() { field_2C = 0; field_00 = 0; }
+#endif
 	int field_00;
 	tString field_04;
 	int field_2C;

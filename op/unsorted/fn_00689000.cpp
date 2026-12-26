@@ -9,9 +9,10 @@
 // The class is in unsorted/tNavRect.h; empty lines keep the line numbers.
 #include "unsorted/tNavRect.h"
 #include "unsorted/tNavigatorBox.h"
+#define C_00689740_ENTRY_CONSTRUCTOR 1	// MATCH-ONLY: see tAsset.h
 #include "unsorted/tAsset.h"
 #include "unsorted/tScrollNotifier.h"
-
+#include "unsorted/fn_006795f0_write.h"
 
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
@@ -120,4 +121,58 @@ void tNavigatorBox::fn_006893c0()
 		notifier->fn_00688270( -( content.x * dx / width ), -( content.y * dy / height ), false );
 		field_114 = 0;
 	}
+}
+
+// Writes tTableAsset's vector: the count, then each element.
+// FUNCTION: STARFLEETOP 0x00689480
+tStream& fn_00689480( tStream& s, std::vector<c_00689740_Entry>& v )
+{
+	fn_006795f0_write( s, v.size() );
+	for ( std::vector<c_00689740_Entry>::iterator it = v.begin(); it != v.end(); ++it )
+		fn_006795f0_write( fn_006795f0_write( s, it->field_00 ) << it->field_04, it->field_2C );
+	return s;
+}
+
+void fn_00676a00( unsigned short* p );
+
+// MATCH-ONLY: declared here so that 0x00689590 calls the library's insert (0x00689f30) and this
+// unit does not emit a copy of it.
+template<> void std::vector<c_00689740_Entry>::insert( c_00689740_Entry* where, unsigned int n, const c_00689740_Entry& x );
+
+// MATCH-ONLY: the original expands the long's reader twice in 0x00689590 and calls its swap
+// (0x00676a00) the third time; this is the expanded form.
+static inline tStream& fn_00689590_read( tStream& s, int& v )
+{
+	s.fn_slot2( &v, 4 );
+	if ( s.fSwap )
+	{
+		unsigned short hi = ( (unsigned short*)&v )[1];
+		unsigned short lo = ( (unsigned short*)&v )[0];
+		hi = (unsigned short)( ( hi >> 8 ) | ( hi << 8 ) );
+		lo = (unsigned short)( ( lo >> 8 ) | ( lo << 8 ) );
+		( (unsigned short*)&v )[0] = hi;
+		( (unsigned short*)&v )[1] = lo;
+	}
+	return s;
+}
+
+// Reads what 0x00689480 writes, and appends it to the vector.
+// FUNCTION: STARFLEETOP 0x00689590
+tStream& fn_00689590( tStream& s, std::vector<c_00689740_Entry>& v )
+{
+	int count;
+	fn_00689590_read( s, count );
+	for ( ; count; --count )
+	{
+		c_00689740_Entry entry;
+		v.push_back( entry );
+		c_00689740_Entry& e = v.back();
+		fn_00689590_read( s, e.field_00 );
+		unsigned short* p = (unsigned short*)&e.field_2C;
+		tStream& t = s >> e.field_04;
+		t.fn_slot2( p, 4 );
+		if ( t.fSwap )
+			fn_00676a00( p );
+	}
+	return s;
 }

@@ -3,9 +3,9 @@
 
 // HYPOTHESIS: swaps the two bytes of a short; the other writers expand the same code.
 void fn_00689930( short& v );
-// HYPOTHESIS: the stream operators of field_6C's vector; their return types are not known.
-void fn_00689480( tStream& s, std::vector<c_00689740_Entry>& v );
-void fn_00689590( tStream& s, std::vector<c_00689740_Entry>& v );
+// HYPOTHESIS: the stream operators of field_6C's vector.
+tStream& fn_00689480( tStream& s, std::vector<c_00689740_Entry>& v );
+tStream& fn_00689590( tStream& s, std::vector<c_00689740_Entry>& v );
 
 // HYPOTHESIS: field_5C and field_5E are one member, a pair of shorts with inline stream operators:
 // only their second short goes through the out-of-line helpers 0x00689930 and 0x00689f00.
