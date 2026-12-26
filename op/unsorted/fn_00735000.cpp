@@ -217,6 +217,112 @@ int __stdcall fn_00735750(char *pool, unsigned short size)
 	return result;
 }
 
+extern int g_00c7fe54;
+extern CRITICAL_SECTION g_00c81980;
+extern char *g_00c7fe6c;
+extern char *g_00c7fe9c;
+int fn_00733430(char *pool);
+int fn_00733340(CRITICAL_SECTION *section, int *initialized);
+void __fastcall fn_00735af0(char *pool);
+int __fastcall fn_00734150(void *memory);
+void __fastcall fn_00733290(char *pool);
+int __fastcall fn_00732a40(char *pool, int mode);
+void fn_00733500();
+
+// HYPOTHESIS: shared pools have a separate release path. For ordinary
+// pools, clear tags before releasing the regions, slabs and the pool.
+// FUNCTION: STARFLEETOP 0x00735900
+int __fastcall fn_00735900(char *pool)
+{
+	int clear = 1;
+	int status = fn_00733430(pool);
+	if (status == -1)
+		goto success;
+	if (!status)
+		return 0;
+	for (;;)
+	{
+		char *first = *(char **)(pool + 0xd0);
+		if (first)
+			pool = first;
+		else
+			first = pool;
+		if (pool[0x2a] & 0x11)
+		{
+			for (char *p = *(char **)(first + 0xcc); p != first; p = *(char **)(p + 0xcc))
+				fn_00735af0(p);
+		}
+		do
+		{
+			char *next = *(char **)(pool + 0xcc);
+			g_00c7fe9c = pool;
+			if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+				return 0;
+			if (pool[0x2a] & 0x11)
+			{
+				clear = !fn_00732a40(pool, 0);
+				g_00c7fe9c = 0;
+				LeaveCriticalSection(&g_00c81980);
+				break;
+			}
+			fn_00735af0(pool);
+			if (clear)
+				*(unsigned short *)(pool + 0x28) = 0;
+			for (int i = 0; i < 7; ++i)
+			{
+				char *entry = ((char **)pool)[i];
+				if (!entry)
+					continue;
+				do
+				{
+					if (clear)
+						*(unsigned short *)(*(char **)(entry + 4) + 0xa) = 0;
+					fn_00734150(*(char **)(entry + 4));
+					entry = *(char **)(entry + 8);
+				} while (entry != ((char **)pool)[i]);
+			}
+			char *item = *(char **)(pool + 0x5e8);
+			while (item)
+			{
+				char *link = *(char **)item;
+				fn_00734150(item);
+				item = link;
+			}
+			item = *(char **)(pool + 0x24);
+			while (item)
+			{
+				char *link = *(char **)item;
+				fn_00734150(item);
+				item = link;
+			}
+			unsigned short mode = *(unsigned short *)(pool + 0x2a);
+			if (mode & 2)
+			{
+				if (mode & 1)
+					fn_00733290(pool);
+				else
+					DeleteCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+			}
+			g_00c7fe9c = 0;
+			LeaveCriticalSection(&g_00c81980);
+			fn_00734150(pool);
+			pool = next;
+		} while (pool != first);
+		if (!g_00c7fe6c)
+			goto shutdown;
+		if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+			break;
+		pool = g_00c7fe6c;
+		g_00c7fe6c = *(char **)(pool + 0x1f8);
+		LeaveCriticalSection(&g_00c81980);
+	}
+	return 0;
+shutdown:
+	fn_00733500();
+success:
+	return 1;
+}
+
 unsigned long __stdcall fn_00733540();
 
 // HYPOTHESIS: records are pairs of thread ID and nesting depth.
