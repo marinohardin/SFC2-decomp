@@ -116,11 +116,11 @@ int tPhaserXBank::vfunction136(char param_1)
     return result;
 }
 
-// HYPOTHESIS: the original ends in ret 4, so this is a member taking one unused
-// argument, likely a float (unsigned char) virtual of tPhaserXBank, whose class is
-// declared only in tPhaserXBank.cpp; written free until it can move there.
+// HYPOTHESIS: the range within which the bank fires at a target with param_1 left to do to it;
+// the X bank always answers with the first limit of its table. Its one known caller, 0x004e5e8c,
+// passes an int and has the bank in ecx.
 // FUNCTION: STARFLEETOP 0x004e5e83
-float fn_004e5e83()
+float tPhaserXBank::fn_004e5e83(int param_1)
 {
     return g_00856fa0[0];
 }

@@ -21,6 +21,8 @@ public:
     int fn_004e5c2f(int param_1, int param_2);
     // HYPOTHESIS: called on this with the float returned by fn_004d786e.
     void fn_004e5c80(float param_1);
+    // HYPOTHESIS: the range within which the bank fires at a target; 0x004e5e8c calls it.
+    float fn_004e5e83(int param_1);
     virtual int vfunction101(int param_1, int param_2);
     virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     virtual void vfunction105(int param_1);
