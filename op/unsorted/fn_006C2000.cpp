@@ -287,6 +287,20 @@ extern "C" void fn_006c2890(int chat, const char *channel, int key, void *events
 	}
 }
 
+void fn_006c57e0(int chat, const char *channel);
+
+// FUNCTION: STARFLEETOP 0x006c2910
+extern "C" void fn_006c2910(long chat, const char *channel, const char *reason)
+{
+	int *state = (int *)chat;
+	if (!state[0])
+		return;
+	if (!reason)
+		reason = "";
+	fn_006c30f0(state + 6, "PART %s :%s", channel, reason);
+	fn_006c57e0(chat, channel);
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
