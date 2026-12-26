@@ -1,6 +1,30 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_006BA000.cpp
 // Functions: 0x006ba060 to 0x006baf20, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include <stdlib.h>
+#include <string.h>
+
+struct fn_006bf5f0_table;
+void fn_006bf660(fn_006bf5f0_table *table);
+int fn_006bb790(void **connection, int flag);
+int fn_006bdc30(void **connection);
+
+// MATCH-ONLY: this diagnostic shares the folded return at 0x006c9980.
+void LogThreadEvent(char *, long);
+typedef void (*fn_006ba060_Message)(void **, const char *, ...);
+
+// FUNCTION: STARFLEETOP 0x006ba060
+void fn_006ba060(void **connection)
+{
+	int *state = (int *)*connection;
+	fn_006bb790(connection, 1);
+	if (state[0x100 / 4] && fn_006bdc30(connection))
+		((fn_006ba060_Message)LogThreadEvent)(connection, "Error saving profiles to disk.");
+	free((void *)state[0x444 / 4]);
+	state[0x444 / 4] = 0;
+	fn_006bf660((fn_006bf5f0_table *)state[0x40c / 4]);
+	free(state);
+	*connection = 0;
+}
