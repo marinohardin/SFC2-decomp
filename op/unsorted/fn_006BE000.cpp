@@ -37,3 +37,39 @@ int fn_006be760(void **connection, void *buffer)
 	}
 	return 0;
 }
+
+void fn_006baac0(void **connection, const char *message);
+
+// HYPOTHESIS: the first three buffer fields hold data, capacity and used length.
+struct fn_006be9b0_buffer {
+	char *data;
+	int capacity;
+	int length;
+	int offset;
+};
+
+// FUNCTION: STARFLEETOP 0x006be9b0
+int fn_006be9b0(void **connection, void *buffer, const char *text, int length)
+{
+	if (!text)
+		return 0;
+	fn_006be9b0_buffer *b = (fn_006be9b0_buffer *)buffer;
+	int capacity = b->capacity;
+	int used = b->length;
+	char *data = b->data;
+	if (capacity - used < length) {
+		capacity += length < 4096 ? 4096 : length;
+		data = (char *)realloc(data, capacity + 1);
+		if (!data) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+	}
+	char *dest = data + used;
+	memcpy(dest, text, length);
+	dest[length] = 0;
+	b->length += length;
+	b->capacity = capacity;
+	b->data = data;
+	return 0;
+}
