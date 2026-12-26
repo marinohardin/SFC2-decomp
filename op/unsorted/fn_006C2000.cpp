@@ -220,6 +220,27 @@ extern "C" void fn_006c2750(int chat, const char *nick)
 	strcpy((char *)state + 0x160, nick);
 }
 
+void fn_006c6940(int chat);
+int fn_006c3040(int *object, const char *text);
+
+// FUNCTION: STARFLEETOP 0x006c27d0
+extern "C" void fn_006c27d0(long chat)
+{
+	int *state = (int *)chat;
+	fn_006c6940(chat);
+	if (state[0x36c / 4])
+		((void (*)(int, const char *, void *))state[0x36c / 4])(chat, "", (void *)state[0x378 / 4]);
+	if (state[0]) {
+		fn_006c3040(state + 6, "QUIT :Later!");
+		fn_006c2d30(state + 6);
+	}
+	fn_006c5570(chat);
+	fn_006c3a40(chat);
+	fn_006c2c50(state + 6);
+	free(state);
+	fn_006bf580();
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_006c25e0(int, int);
 
