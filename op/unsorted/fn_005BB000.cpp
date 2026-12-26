@@ -14,6 +14,8 @@
 #include "unsorted/tAICharacterParameters.h"
 #include "unsorted/fn_005a9959_assign.h"
 
+// The copy claimed in unsorted/fn_0042C000.cpp.
+namespace std { template<> void _Construct( nDatabase::tID* _P, const nDatabase::tID& _V ); }
 // The copies claimed in unsorted/fn_00552000.cpp.
 template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X );
 template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
