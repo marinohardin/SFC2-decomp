@@ -103,6 +103,21 @@ int fn_006be760(void **connection, void *buffer)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006be810
+int fn_006be810(void **connection, int profile, int id)
+{
+	int *state = (int *)*connection;
+	void *buffer = state + 0x1d8 / 4;
+	fn_006bea60(connection, buffer, "\\getprofile\\\\sesskey\\");
+	fn_006bea90(connection, buffer, state[0x180 / 4]);
+	fn_006bea60(connection, buffer, "\\profileid\\");
+	fn_006bea90(connection, buffer, profile);
+	fn_006bea60(connection, buffer, "\\id\\");
+	fn_006bea90(connection, buffer, id);
+	fn_006bea60(connection, buffer, "\\final\\");
+	return 0;
+}
+
 void fn_006baac0(void **connection, const char *message);
 
 // HYPOTHESIS: the first three buffer fields hold data, capacity and used length.
