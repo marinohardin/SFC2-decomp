@@ -29,6 +29,37 @@ void fn_0068ff60_Root::fn_006926e0( tDir dir )
 	((fn_006926e0_owner *)this)->body_006926e0(((int *)&dir)[0], ((int *)&dir)[1], ((int *)&dir)[2], ((int *)&dir)[3]);
 }
 
+#include <memory>
+
+// HYPOTHESIS: the library vector's _Ucopy and _Ufill for an 8-byte element of two words; the
+// element type and the owning class are not known.
+struct fn_00692720_vector
+{
+	struct entry
+	{
+		int	f_00;
+		int	f_04;
+	};
+
+	entry *fn_00692720( const entry *first, const entry *last, entry *dest );
+	void fn_00692760( entry *dest, unsigned int count, const entry &value );
+};
+
+// FUNCTION: STARFLEETOP 0x00692720
+fn_00692720_vector::entry *fn_00692720_vector::fn_00692720( const entry *first, const entry *last, entry *dest )
+{
+	for( ; first != last; ++dest, ++first )
+		std::_Construct( dest, *first );
+	return dest;
+}
+
+// FUNCTION: STARFLEETOP 0x00692760
+void fn_00692720_vector::fn_00692760( entry *dest, unsigned int count, const entry &value )
+{
+	for( ; 0 < count; --count, ++dest )
+		std::_Construct( dest, value );
+}
+
 // HYPOTHESIS: the name of the argument; the body only shows that its top byte is cleared.
 // FUNCTION: STARFLEETOP 0x00692e40
 unsigned int fn_00692e40( unsigned int value )

@@ -47,6 +47,14 @@ public:
 
 #include "unsorted/fn_0068ff60_Root.h"
 
+// HYPOTHESIS: the parser's +0x80 is made of byte fields; 0x0068fc80 sets the lowest.
+struct fn_0068fc50_Bits
+{
+	unsigned int	f_b0 : 8;
+	unsigned int	f_b1 : 8;
+	unsigned int	f_b2 : 16;
+};
+
 // HYPOTHESIS: the parse result returned by tHtmlParser::fn_00692620; deleted through its
 // virtual destructor when the parse built no root.
 class fn_0068d830_Item
@@ -105,7 +113,7 @@ public:
 	char	*f_04;
 	// HYPOTHESIS: the read position in the wide text; fn_00690900 reads and steps it.
 	unsigned short	*f_08;
-	char	pad_0c[0x10 - 0x0c];
+	int	f_0c;
 };
 
 class tHtmlParser: public tHtmlParserBase
@@ -116,6 +124,9 @@ public:
 
 	// HYPOTHESIS: a parser member; the constructor calls it on itself.
 	void	fn_0068fbf0();
+	void	fn_0068fc80( unsigned char c );
+	void	fn_0068fcc0( int value );
+	void	fn_0068fce0();
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
@@ -182,7 +193,11 @@ public:
 	short	f_c4;
 	short	f_c6;
 	short	f_c8;
-	char	pad_ca[0xd8 - 0xca];
+	char	pad_ca[0xcc - 0xca];
+	// HYPOTHESIS: three values fn_0068fbf0 clears; their types are not known.
+	int	f_cc;
+	int	f_d0;
+	int	f_d4;
 	// HYPOTHESIS: set, fn_006904d0 does nothing.
 	char	f_d8;
 	char	pad_d9[0xdc - 0xd9];
