@@ -29,6 +29,9 @@ typedef std::ostreambuf_iterator<char, std::char_traits<char> > fn_0041af9d_Iter
 
 // The library's use_facet for numpunct<char>, by the name it is claimed under in fn_00406000.cpp.
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
+// Defined in fn_00405000.cpp (0x00405f49, 0x00405f60).
+template<> std::string std::numpunct<char>::falsename() const;
+template<> std::string std::numpunct<char>::truename() const;
 
 // Defined below (0x0041a8b2), after the operators whose num_put holds it in its vftable.
 template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::do_put(fn_0041af9d_Iter _F, std::ios_base& _X, char _Fill, bool _V) const;
