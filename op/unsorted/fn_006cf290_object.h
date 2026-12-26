@@ -21,6 +21,7 @@ public:
 	// MATCH-ONLY: throw(), as 0x006cf490 sets no unwind state for its second string before the call.
 	bool fn_006cf410(const std::string &text, long value) throw();
 	bool fn_006cf600(const std::string &text, long value);
+	void fn_006cf5a0(const void *data);
 #endif
 
 	unsigned long	m_00[4];

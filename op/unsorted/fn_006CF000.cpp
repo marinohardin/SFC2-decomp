@@ -97,6 +97,30 @@ fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 		return fn_006cf2d0_object();
 }
 
+// Takes the host as a dotted address or a name; false when the name is not known.
+// HYPOTHESIS: not exact: the original clears eax before it copies this to esi and stores the first
+// zero before it saves edi; VC6 here copies this first.
+// FUNCTION: STARFLEETOP 0x006cf410
+bool fn_006cf290_object::fn_006cf410(const std::string &text, long value) throw()
+{
+	memset(m_00, 0, sizeof(m_00));
+	sockaddr_in *in = (sockaddr_in *)m_00;
+	m_10 = 0;
+	unsigned long address = inet_addr(text.c_str());
+	if (address == INADDR_NONE)
+	{
+		hostent *host = gethostbyname(text.c_str());
+		if (host == 0)
+			return false;
+		address = *(unsigned long *)host->h_addr_list[0];
+	}
+	in->sin_family = AF_INET;
+	in->sin_addr.s_addr = address;
+	in->sin_port = htons((u_short)value);
+	m_10 = 1;
+	return true;
+}
+
 // Reads a text of the form "host:port".
 // HYPOTHESIS: not exact: the original pushes the find's 1 before it copies this to ebx, here after,
 // as at 0x006cf2f0; and the strings' count bytes are read into cl there, into al here.
@@ -114,6 +138,17 @@ bool fn_006cf290_object::fn_006cf490(const std::string &text)
 		return false;
 	}
 	return fn_006cf410(text.substr(0, pos), atoi(text.substr(pos + 1).c_str()));
+}
+
+// The six bytes are the port and the address, as they stand in the socket address.
+// FUNCTION: STARFLEETOP 0x006cf5a0
+void fn_006cf290_object::fn_006cf5a0(const void *data)
+{
+	memset(m_00, 0, sizeof(m_00));
+	sockaddr *address = (sockaddr *)m_00;
+	address->sa_family = AF_INET;
+	memcpy(address->sa_data, data, 6);
+	m_10 = 1;
 }
 
 // FUNCTION: STARFLEETOP 0x006cf5d0
