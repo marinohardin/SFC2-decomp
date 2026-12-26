@@ -219,16 +219,16 @@ void fn_005ccd8e_vector::fn_005ccd8e(unsigned int count, const fn_005ccd8e_elem&
 		fn_005cd17c( begin() + count, end() );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005ccdef_owner
-{
-public:
-	int fn_005ccdef(int a1);
-	int fn_005cd590(int, int, int);
+// The class is in unsorted/fn_005ccdef_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005ccdef_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ccdef
 int fn_005ccdef_owner::fn_005ccdef(int a1)

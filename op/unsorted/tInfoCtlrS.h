@@ -18,10 +18,13 @@ struct fn_006ccb20_record;
 class tInfoCtlrS
 {
 public:
+	tInfoCtlrS();
 	virtual ~tInfoCtlrS();
 
 	void fn_005d198b();
 	void fn_005d1a5e();
+	// HYPOTHESIS: the third timer's callback; only its address is used, by the constructor.
+	void fn_005d1c91( int32u context );
 	void fn_005d1ca5( char* buffer, int length );
 	void fn_005d1ea0( char* buffer, int length );
 	void fn_005d212f( char* buffer, int length );
@@ -39,6 +42,8 @@ protected:
 	tTimer::iTimerCallback*	m1b0;
 	tTimer*				m1b4;
 	tTimer::iTimerCallback*	m1b8;
+	tTimer*				m1bc;
+	tTimer::iTimerCallback*	m1c0;
 };
 
 #endif

@@ -19,6 +19,10 @@ public:
 	tNotifyCtrlS();
 	virtual ~tNotifyCtrlS();
 
+	// HYPOTHESIS: a member by its use of this; 0x005cb8d2 passes the event's three fields. The
+	// parameter types are those tNotifyEvent streams.
+	void fn_005ccaf2( int32 category, int8u notifyEvent, int32 extraID );
+
 protected:
 	std::vector<nSwitch::tDataHandler*>	m04;
 	nSwitch::tSwitch*	m14;

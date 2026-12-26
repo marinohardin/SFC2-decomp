@@ -3,11 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <windows.h>
+#include <sstream>
 #include <string>
+#include "unsorted/c_00546027.h"
+#include "unsorted/fn_00402d77_Obj.h"
+#include "unsorted/fn_0052aad3_Iterator.h"
+#include "unsorted/fn_005d0d65_map.h"
 #include "unsorted/fn_0055fe12_value.h"
 #include "unsorted/fn_005f762d_object.h"
 #include "unsorted/fn_005d0e0c_tree.h"
 #include "unsorted/fn_004d2b75_map.h"
+#include "unsorted/tExtractor.h"
+#include "unsorted/tVerification.h"
 
 void fn_0055fde5(fn_0055fe12_value* _P, const fn_0055fe12_value& _V);
 
@@ -42,12 +50,98 @@ struct fn_005d0d65_result
 	bool second;
 };
 
-class fn_005d0d65_map
+// HYPOTHESIS: returns a string made from another; the parameter's type is not known.
+std::string fn_005d11f8( const std::string& text );
+
+// The string inserter (unsorted/fn_00404000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
+template<> std::vector<std::string>::~vector();
+
+// FUNCTION: STARFLEETOP 0x005d09fb
+void tVerification::fn_005d09fb( const std::vector<std::string>& files )
 {
-public:
-	int& fn_005d0d65(const std::string& key);
-	fn_005d0d65_result fn_005d0ed5(const fn_005d0d65_pair& value);
-};
+	for( std::vector<std::string>::const_iterator file = files.begin(); file != files.end(); ++file )
+	{
+		tExtractor extractor;
+		std::string name = fn_005d11f8( extractor.GetFilenameFromFullPath( *file ) );
+
+		( (fn_005d0d65_map*)&field_0c )->fn_005d0d65( name ) = field_20.CalcFileCRC( *file );
+	}
+}
+
+// Compares this verification's files with another's and reports each that is missing or differs.
+// HYPOTHESIS: the parameters are the other verification and the stream the report goes to; they
+// stay ints because 0x005d037d, which passes its own on, is claimed with ints.
+// MATCH-ONLY: 0x0055e60f is one folded body, claimed on another class; here it returns the map at
+// +0x0c, whose find is 0x005d0e94, claimed on a placeholder class.
+// FUNCTION: STARFLEETOP 0x005d0aab
+bool tVerification::fn_005d0aab( int a, int b )
+{
+	typedef std::map<std::string, int, fn_0055dd78_less> tMap;
+
+	c_00427db2* other = (c_00427db2*)a;
+	std::stringstream& report = *(std::stringstream*)b;
+	bool result = true;
+	const tMap& map = *(const tMap*)( (c_00427db2*)this )->fn_0055e60f();
+
+	for( tMap::const_iterator it = map.begin(); it != map.end(); ( (fn_0052aad3_Iterator*)&it )->fn_0052aad3() )
+	{
+		std::string name = it->first;
+		fn_004d2b75_map* entries = (fn_004d2b75_map*)other->fn_0055e60f();
+		fn_004d2b75_map::fn_iterator found = entries->fn_005d0e94( name );
+
+		if( (tMap::const_iterator&)found == ( (const tMap*)other->fn_0055e60f() )->end() )
+		{
+			fn_00404e8a( report, name ) << "| Missing File |" << " ";
+			result = false;
+		}
+		else if( ( (tMap::const_iterator&)found )->second != it->second )
+		{
+			fn_00404e8a( report, name ) << "| Found Bad CRC |" << " ";
+			result = false;
+		}
+	}
+
+	return result;
+}
+
+// Files the CRC of every file of a folder that matches a pattern and is not empty.
+// MATCH-ONLY: the cast names the push_back the original calls (0x00402d77), claimed on a
+// placeholder class.
+// FUNCTION: STARFLEETOP 0x005d0bac
+void tVerification::fn_005d0bac( const std::string& param_1, const std::string& param_2 )
+{
+	std::vector<std::string> files;
+	std::stringstream pattern;
+	WIN32_FIND_DATAA found;
+
+	fn_00404e8a( fn_00404e8a( pattern, param_1 ) << "\\", param_2 );
+	HANDLE find = FindFirstFileA( pattern.str().c_str(), &found );
+	bool more = true;
+
+	do
+	{
+		if( find != INVALID_HANDLE_VALUE && found.nFileSizeLow > 0 )
+		{
+			std::stringstream name;
+
+			fn_00404e8a( name, param_1 ) << "\\" << found.cFileName;
+			( (fn_00402d77_Obj*)&files )->fn_00402d77( name.str() );
+		}
+		if( !FindNextFileA( find, &found ) )
+		{
+			if( GetLastError() == ERROR_NO_MORE_FILES || find == INVALID_HANDLE_VALUE )
+			{
+				more = false;
+			}
+		}
+	}
+	while( more && find != INVALID_HANDLE_VALUE );
+	FindClose( find );
+	fn_005d09fb( files );
+}
 
 // FUNCTION: STARFLEETOP 0x005d0d65
 int& fn_005d0d65_map::fn_005d0d65(const std::string& key)

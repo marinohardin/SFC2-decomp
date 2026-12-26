@@ -45,21 +45,21 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: only the members the destructor releases are declared. The three pointers are
-// owned and have a virtual destructor first in their vtable; tObject stands for their types,
-// which are not recovered.
-class tSecurityCtlrS
-{
-public:
-	virtual ~tSecurityCtlrS();
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/tSecurityCtlrS.h"
 
-protected:
-	tObject*	m04;
-	std::string	m08;
-	tObject*	m18;
-	tObject*	m1c;
-	tOptex		m20;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005cff98
 // FUNCTION: STARFLEETOP 0x005cffb4

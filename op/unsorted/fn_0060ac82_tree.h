@@ -57,6 +57,8 @@ struct fn_005d9441_tree
 
 	enum _Redbl {_Red, _Black};
 	iterator begin();
+	static node *_Max(node *_P);
+	static node *_Min(node *_P);
 	static node *&_Left(node *_P);
 	static node *&_Parent(node *_P);
 	static node *&_Right(node *_P);
@@ -282,6 +284,8 @@ inline fn_005d9441_tree::value_type &fn_005d9441_tree::iterator::operator*() con
 	return (_Ptr->_Value);
 }
 
+inline fn_005d9441_tree::node *fn_005d9441_tree::_Max(node *_P) { while (!_P->_Right->_Isnil) _P = _P->_Right; return (_P); }
+inline fn_005d9441_tree::node *fn_005d9441_tree::_Min(node *_P) { while (!_P->_Left->_Isnil) _P = _P->_Left; return (_P); }
 inline fn_005d9441_tree::iterator fn_005d9441_tree::begin() { return (iterator(_Head->_Left)); }
 inline fn_005d9441_tree::node *&fn_005d9441_tree::_Left(node *_P) { return (_P->_Left); }
 inline fn_005d9441_tree::node *&fn_005d9441_tree::_Parent(node *_P) { return (_P->_Parent); }

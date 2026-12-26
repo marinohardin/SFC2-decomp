@@ -22,6 +22,13 @@ namespace std
 	template <class T> class allocator
 	{
 	public:
+		T* allocate(unsigned int _N, const void*)
+		{
+			int _M = (int)_N;
+			if (_M < 0)
+				_M = 0;
+			return ((T*)operator new((unsigned int)_M * sizeof(T)));
+		}
 		void deallocate(void* _P, unsigned int) { operator delete(_P); }
 	};
 	template <class C, class Tr, class A> class basic_string
@@ -124,4 +131,32 @@ void std::basic_string<C, Tr, A>::_Tidy(bool _Built)
 	else
 		_Al.deallocate(_Ptr - 1, _Res + 2);
 	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// The library's _Copy, 0x005da242. Unclaimed: the table splits off its tail after the catch block
+// (0x005da2a0), so the harness compares this whole body against the first 94 bytes only.
+template <class C, class Tr, class A>
+void std::basic_string<C, Tr, A>::fn_005da242(unsigned int _N)
+{
+	unsigned int _Ns = _N | 0x1f;
+	if (max_size() < _Ns)
+		_Ns = _N;
+	C* _S;
+	try
+	{
+		_S = _Al.allocate(_Ns + 2, (void*)0);
+	}
+	catch (...)
+	{
+		_Ns = _N;
+		_S = _Al.allocate(_Ns + 2, (void*)0);
+	}
+	if (0 < _Len)
+		Tr::copy(_S + 1, _Ptr, _Len);
+	unsigned int _Olen = _Len;
+	_Tidy(true);
+	_Ptr = _S + 1;
+	_Refcnt(_Ptr) = 0;
+	_Res = _Ns;
+	_Eos(_Olen);
 }

@@ -18,6 +18,11 @@ namespace nAsyncMessengerProcedures { class tRelayMessage : public nSwitch::tAsy
 		void fn_005ce91d( const nDataStore::tBuffer* buffer );
 		void fn_005ceaf3( const nDataStore::tBuffer* buffer );
 		void fn_005cec58( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: what 0x005ce7f5 goes on with: the ID of the kept message, or none.
+		void fn_005ced4e( const nDatabase::tID& id );
+		void fn_005cedec();
+		// HYPOTHESIS: goes on with a character's name; 0x005ce91d and 0x005cec58 pass a temporary.
+		void fn_005cee85( const std::string& name );
 
 		tMetaMessage field_44;
 		// HYPOTHESIS: the type; the constructor clears four bytes.

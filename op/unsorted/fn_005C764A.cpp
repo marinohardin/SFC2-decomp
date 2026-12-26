@@ -8,10 +8,10 @@
 tThreadState *fn_005d4c97();
 
 #include "unsorted/fn_005c764f_Tree.h"
+#include "Common/Settings.h"
 
-
-
-
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
 
 
 
@@ -290,6 +290,18 @@ void fn_005c799e_Object::fn_005c7a0d()
 	tOptex::tGuard guard(&field_00);
 	fn_005c7baf();
 	fn_005c7a4e();
+	guard.Leave();
+}
+
+// HYPOTHESIS: a member of the same object: it reads the clock's four settings under the lock.
+// FUNCTION: STARFLEETOP 0x005c7a4e
+void fn_005c799e_Object::fn_005c7a4e()
+{
+	tOptex::tGuard guard(&field_00);
+	fn_005d481f()->GetValue( "Time/Clock/DelayBeforeFirstTurn", (long*)&field_1c );
+	fn_005d481f()->GetValue( "Time/Clock/TurnsPerYear", (long*)&field_14 );
+	fn_005d481f()->GetValue( "Time/Clock/MilliSecondsPerTurn", (long*)&field_18 );
+	fn_005d481f()->GetValue( "Time/Clock/TimeStopWhenInTactical", (long*)&field_20 );
 	guard.Leave();
 }
 

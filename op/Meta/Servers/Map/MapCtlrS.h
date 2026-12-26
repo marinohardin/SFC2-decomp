@@ -104,14 +104,12 @@ public:
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
 	void fn_005b9549( tMetaMapHex hex );
-	// HYPOTHESIS: the five below are taken to be this class's: the map initialize procedure calls
+	// HYPOTHESIS: the three below are taken to be this class's: the map initialize procedure calls
 	// them on the controller (0x005adcf2, 0x005adbfe). The two numbers of 0x005ba77c are the
-	// settings' news ranges; the other two take the value 0x005c42b0 returns.
+	// settings' news ranges.
 	void fn_005b9610();
 	void fn_005ba598();
 	void fn_005ba77c( float low, float high );
-	void fn_005bb8c4( int param_1 );
-	void fn_005bb9d5( int param_1 );
 	// HYPOTHESIS: 0x005aafca takes the vector it returns.
 	fn_005aae14_vector fn_005b9727();
 	void fn_005b9980( unsigned long param_1 );
@@ -135,6 +133,13 @@ public:
 	// HYPOTHESIS: taken to be this class's: the AI move procedure (0x005ae6ac) calls it on the
 	// controller with a character's number (0x005434a3) and hex, and moves it to the hex returned.
 	tHexPoint fn_005bb2f7( int param_1, const tHexPoint& param_2 );
+	// HYPOTHESIS: taken to be this class's, with the two below: the same optex, map size and
+	// vectors. It counts the hexes around param_2 whose value under the key 0 is param_1.
+	int fn_005bb704( int param_1, tMetaMapHex* param_2 );
+	// HYPOTHESIS: each sends the last elements of a vector (+0x614, +0x624) to the address at
+	// +0x610 and erases them; the argument limits their number.
+	void fn_005bb8c4( unsigned int param_1 );
+	void fn_005bb9d5( unsigned int param_1 );
 	// The callback the constructor builds (tMemberCallback<tMapCtlrS, unsigned long>, RTTI).
 	void fn_005bbb07( unsigned long param_1 );
 	// HYPOTHESIS: the member types follow the destructor; the ranges kept as char arrays are
@@ -169,7 +174,8 @@ public:
 	tSmartPtr< nSwitch::tAddress > m_610;
 	std::vector< tAICharacterParameters > m_614;
 	std::vector< nDatabase::tID > m_624;
-	int m_634;
+	// 0x005bbb07 divides it as an unsigned number.
+	unsigned int m_634;
 	int m_638;
 	int m_63c;
 	// The settings' three numbers at +0x48c, +0x490 and +0x494.

@@ -18,6 +18,12 @@ class tWONMemberCallback : public WONAPI::RefCount
 {
 public:
 	tWONMemberCallback() {}
+	tWONMemberCallback( tnObject* object, void (tnObject::*method)( tnArgument ) ) :
+		m_count( 0 ),
+		m_object( object ),
+		m_method( method )
+	{
+	}
 	~tWONMemberCallback();
 	void fn_005d6f55( tnArgument argument );
 	void fn_005d8e72( tnArgument argument );
