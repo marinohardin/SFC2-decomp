@@ -96,6 +96,81 @@ void __fastcall fn_00730340(char *block, int *)
 
 extern unsigned long g_00c7fe98;
 unsigned long fn_00732710();
+unsigned long __fastcall fn_00734810(void *memory);
+int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags);
+
+// HYPOTHESIS: type 5 groups blocks by their rounded size in words.
+// Try extending a short page before requesting a fresh one.
+// FUNCTION: STARFLEETOP 0x00730370
+char *__fastcall fn_00730370(char *pool, unsigned long flags, unsigned short size)
+{
+	unsigned long index = (unsigned short)(size + 3) >> 2;
+	char *grow = 0;
+	for (;;)
+	{
+		char **head = (char **)(pool + 0x1fc) + index;
+		char *first = *head;
+		char *page = first;
+		if (page)
+		{
+			do
+			{
+				char *block = *(char **)(page + 0xc);
+				if (block)
+					*(char **)(page + 0xc) = *(char **)block;
+				else if (*(char **)(page + 0x14) < *(char **)(page + 0x10))
+				{
+					block = *(char **)(page + 0x14);
+					*(char **)(page + 0x14) += index * 4;
+				}
+				else
+				{
+					if (!grow && fn_00734810(page) < 0xfff0)
+						grow = page;
+					page = *(char **)(page + 0x1c);
+					continue;
+				}
+				*head = page;
+				++*(unsigned short *)(page + 8);
+				if (flags & 1)
+					memset(block, 0, index * 4);
+				return block;
+			} while (page != first);
+		}
+		if (!index)
+		{
+			index = 1;
+			continue;
+		}
+		if (grow)
+		{
+			unsigned long old = fn_00734810(grow);
+			if (!g_00c7fe98)
+				g_00c7fe98 = fn_00732710();
+			if (fn_007344b0(pool, grow, old + g_00c7fe98 - 16, 0x1000))
+			{
+				unsigned long extent = fn_00734810(grow);
+				if (extent > old)
+				{
+					char *next = *(char **)(grow + 0x14);
+					unsigned long stride = index * 4;
+					*(char **)(grow + 0x10) = next + (grow + extent - next) / stride * stride;
+					*(unsigned long *)(pool + 0x34) += extent - old;
+					*head = grow;
+					continue;
+				}
+			}
+		}
+		if (flags & 0x10)
+			break;
+		if (!g_00c7fe98)
+			g_00c7fe98 = fn_00732710();
+		if (!fn_0072f7c0(pool, 5, g_00c7fe98 - 16, 0, index))
+			break;
+	}
+	return fn_00730540(pool, flags & ~2UL, size);
+}
+
 char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size);
 char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags);
 
@@ -203,9 +278,7 @@ extern int g_00c7fe7c;
 void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
 void fn_00733610(char *pool);
 int __fastcall fn_00733b80(void *address, int error);
-unsigned long __fastcall fn_00734810(void *memory);
 char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsigned long flags);
-int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags);
 
 // HYPOTHESIS: the caller allows a movable allocation only when it
 // supplies an output pointer. The user block starts after the header.
