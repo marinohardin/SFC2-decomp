@@ -25,6 +25,54 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 {
 }
 
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tObject_0092deb4.h"
+
+// MATCH-ONLY: the SDK destructor, with throw() for the unwind states of
+// the access pointer in slot 3, as in tMetaClientShipPanel.cpp.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: name the folded Done and operator* at 0x005f4352 and
+// 0x00604259 with the same specializations as the ship panel.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// FUNCTION: STARFLEETOP 0x005f5155
+bool tMetaClientSupplyDockPanel::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	{
+		nDatabase::tID id = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba();
+		tNotifierAgent agent;
+		agent.fn_005cc58a( *(const nSwitch::tUniqueName*)fn_slot8(), 4, id );
+		agent.fn_005cc5ff( *(const nSwitch::tUniqueName*)fn_slot8(), 5, id );
+	}
+	guard.Leave();
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x005f5222
 void tMetaClientSupplyDockPanel::fn_slot4( void )
 {
