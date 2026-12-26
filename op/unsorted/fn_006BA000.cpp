@@ -62,3 +62,9 @@ void fn_006baa90(void **connection, int code, const char *message)
 	fn_006ba750((char *)state, message, 256);
 	state[0x3fc / 4] = code;
 }
+
+// FUNCTION: STARFLEETOP 0x006baac0
+void fn_006baac0(void **connection, const char *message)
+{
+	fn_006ba750((char *)*connection, message, 256);
+}
