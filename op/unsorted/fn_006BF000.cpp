@@ -377,3 +377,30 @@ int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_0
 	state[0x420 / 4] = entry;
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006bfdb0
+void fn_006bfdb0(void **connection, fn_006bfc20_entry *entry)
+{
+	((void (*)(void **, void *, void *))entry->callback)(connection, entry->data, entry->param);
+	if (entry->type == 2) {
+		free(((void **)entry->data)[2]);
+		((void **)entry->data)[2] = 0;
+	}
+	else if (entry->type == 3) {
+		int *data = (int *)entry->data;
+		for (int i = 0; i < data[14]; ++i) {
+			free(((void **)data[15])[i]);
+			((void **)data[15])[i] = 0;
+		}
+		free((void *)data[15]);
+		data[15] = 0;
+	}
+	else if (entry->type == 4) {
+		void **data = (void **)entry->data;
+		free(data[3]);
+		data[3] = 0;
+	}
+	free(entry->data);
+	entry->data = 0;
+	free(entry);
+}
