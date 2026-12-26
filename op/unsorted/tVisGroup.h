@@ -12,6 +12,7 @@
 #include <map>
 #ifdef TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: see tMachine
 #include "unsorted/c_00678500_members.h"
+#include "unsorted/fn_0067eba0_tree.h"
 class tThread;
 #endif
 
@@ -26,9 +27,15 @@ struct c_tMachine_Field04
 	{
 		field_24 = 0;
 	}
+	~c_tMachine_Field04();	// 0x0067eba0
 
+#ifdef TMACHINE_WRITTEN_OUT_MEMBERS
+	c_00678500_members::vector	field_00;
+	fn_0067eba0_tree	field_10;
+#else
 	std::vector< void * >	field_00;
 	std::map< tString, int, less_ss >	field_10;
+#endif
 	int	field_24;
 	tString	field_28;
 };

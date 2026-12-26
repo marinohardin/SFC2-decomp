@@ -7,6 +7,7 @@
 #define TMACHINE_SPELLED_DELETING_DESTRUCTOR	// MATCH-ONLY: declares the member defined below
 #define TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: the members as the destructor expands them
 #include "unsorted/tVisGroup.h"
+#include "unsorted/c_00678500_assign.h"
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor; written before the destructor
 // below was.
@@ -17,6 +18,27 @@ void *tMachine::scalar_deleting_destructor( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// The bytes are the members' destructors, which the compiler expands here.
+// FUNCTION: STARFLEETOP 0x0067eba0
+c_tMachine_Field04::~c_tMachine_Field04()
+{
+}
+
+// Takes the asset's description and keeps a copy of its string as a plain character array.
+// FUNCTION: STARFLEETOP 0x0067ed50
+void tMachine::fn_0067ed50( const c_00678500 &desc )
+{
+	field_04 = (const c_00678500_members&)desc;
+	unsigned int size = field_04.field_28.mStrLen() + 1;
+	if ( size > 1 )
+	{
+		field_54 = (int) new char[ size ];
+		memcpy( (char*) field_54, field_04.field_28.mCharStr( 0 ), size );
+	}
+	else
+		field_54 = 0;
 }
 
 // HYPOTHESIS: what the list at +0x58 points to: an object whose first virtual is its destructor.
