@@ -11,8 +11,13 @@
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/tObject_005d27f1.h"
+#include "unsorted/tRelayMessageRequest.h"
+
+// HYPOTHESIS: the string "MessengerRelayNameC", defined in unsorted/fn_005CE66D.cpp.
+extern std::string g_00c388b8;
 
 // HYPOTHESIS: the callback for message 5, the answer with all characters: goes on with the name of
 // each.
@@ -45,6 +50,25 @@ void nAsyncMessengerProcedures::tRelayMessage::fn_005ced4e( const nDatabase::tID
 {
 	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 3 ), id, false );
 	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->fn_005d2d7e().Get(), 0x14, &request );
+}
+
+// HYPOTHESIS: asks for all characters; the answer comes back as message 5.
+// MATCH-ONLY: the cast to tThreadPool, as in 0x005ced4e.
+// FUNCTION: STARFLEETOP 0x005cedec
+void nAsyncMessengerProcedures::tRelayMessage::fn_005cedec()
+{
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 5 ), true );
+	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->fn_005d2d7e().Get(), 0x14, &request );
+}
+
+// HYPOTHESIS: sends the kept message to the messenger relay of the character with the name.
+// FUNCTION: STARFLEETOP 0x005cee85
+void nAsyncMessengerProcedures::tRelayMessage::fn_005cee85( const std::string& name )
+{
+	nSwitch::tUniqueName relayName( g_00c388b8, name );
+	tSmartPtr<nSwitch::tAddress> address = nSwitch::tSwitch::fn_00713b20()->fn_00713fd0( relayName );
+	nStoredProcedureArguments::tRelayMessageRequest request( field_44 );
+	field_1c->fn_00714020( address.Get(), 2, &request );
 }
 
 extern "C" int atexit(void (*func)(void));
