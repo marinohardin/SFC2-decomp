@@ -4,6 +4,67 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <map>
+
+#include "unsorted/fn_0060f640_str.h"
+
+extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
+
+// HYPOTHESIS: the value kept in 0x006181d0's map: a number and a name.
+struct fn_006181d0_Entry
+{
+	long f0;
+	fn_0060f640_str f4;
+};
+
+typedef std::map< long, fn_006181d0_Entry* > fn_006181d0_map;
+
+// MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
+// 0x006181d0 has it expanded.
+template<> inline void fn_006181d0_map::_Imp::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
+// HYPOTHESIS: the owner is not known; 0x00615e00 is a member of it that fills the map.
+class fn_006181d0_owner
+{
+public:
+	long fn_006181d0( const fn_0060f640_str& name );
+	void fn_00615e00( GUID id, int a );
+	char fPad[0x94];
+	fn_006181d0_map f94;
+};
+
+// The number of the entry with this name, or 0.
+// FUNCTION: STARFLEETOP 0x006181d0
+long fn_006181d0_owner::fn_006181d0( const fn_0060f640_str& name )
+{
+	long number = 0;
+	if ( f94.size() == 0 )
+		fn_00615e00( g_007bb028, 0 );
+	fn_006181d0_map::iterator it = f94.begin();
+	while ( it != f94.end() )
+	{
+		fn_006181d0_Entry* pEntry = ( *it ).second;
+		if ( pEntry->f4.fn_0060f6f0( name ) )
+		{
+			number = pEntry->f0;
+			break;
+		}
+		++it;
+	}
+	return number;
+}
 
 // HYPOTHESIS: the thread procedure 0x006182b0 starts with its this.
 unsigned long __stdcall fn_0061a550( void* pArg );

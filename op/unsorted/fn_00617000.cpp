@@ -3,11 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
 #include <map>
 #include <stdlib.h>
 #include <string.h>
 #include <vector>
 
+#include "unsorted/fn_00614330_Owner.h"
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
 #include "unsorted/fn_00616000_Error.h"
 #include "unsorted/fn_006141b0_class.h"
 #include "unsorted/fn_0060f640_str.h"
@@ -401,4 +404,69 @@ void fn_00617e60_owner::fn_00617e60( const void* pData, unsigned long size )
 	pBlock->fSize = size;
 	memcpy( pBlock->fData, pData, size );
 	fn_006184f0( pBlock );
+}
+
+// Once a second: the rate from the bytes sent since the last time, less those still queued.
+// FUNCTION: STARFLEETOP 0x00617eb0
+void fn_00616000_DirectPlayHolder::fn_00617eb0()
+{
+	unsigned long now = g_00c3b62c->fn_00614330();
+	if ( (unsigned long)f154 + 1000 < now )
+	{
+		float sent = 0.0f;
+		unsigned long messages = 0;
+		unsigned long bytes = 0;
+		if ( v38( &messages, &bytes ) == 0 )
+		{
+			if ( (unsigned long)f14c < bytes )
+				sent = 0.0f;
+			else
+				sent = (unsigned long)f14c - bytes;
+		}
+		f158 = ( (unsigned long)f150 + sent ) / ( ( now - f154 ) * 0.001f );
+		f14c = (unsigned long)f14c - sent;
+		f150 = 0;
+		f154 = g_00c3b62c->fn_00614330();
+	}
+}
+
+// HYPOTHESIS: a player; the list 0x00617fb0 adds it to is kept in the order of +0x1c.
+struct fn_00617fb0_Player
+{
+	char fPad[0x1c];
+	unsigned long f1c;
+	char fPad20[0x18];
+	long f38;
+};
+
+// MATCH-ONLY: the vector's members by the names the executable's one copy of each is known under.
+class tCoopThread;
+typedef std::vector< tCoopThread* > fn_00617fb0_vector;
+
+// FUNCTION: STARFLEETOP 0x00617fb0
+void fn_00616000_DirectPlayHolder::fn_00617fb0( std::vector< fn_00617fb0_Player* >* pPlayers, fn_00617fb0_Player* pPlayer )
+{
+	std::vector< fn_00617fb0_Player* >::iterator it = pPlayers->begin();
+	int count = pPlayers->size();
+	for ( int i = 0; i < count; ++it, ++i )
+	{
+		fn_00617fb0_Player* pOther = *it;
+		if ( pOther->f1c >= pPlayer->f1c )
+		{
+			if ( pOther->f1c == pPlayer->f1c )
+			{
+				fn_006123b0( "Error: player should not have same id" );
+				if ( v16() )
+				{
+					long data[2];
+					data[0] = pPlayer->f38;
+					data[1] = ( (fn_00617da0_owner*)this )->fn_00617da0( 0 );
+					fn_006161f0( 0, fD8, data, sizeof( data ), 1, 4 );
+				}
+				return;
+			}
+			break;
+		}
+	}
+	( (fn_00617fb0_vector*)pPlayers )->insert( (fn_00617fb0_vector::iterator)it, (tCoopThread* const&)pPlayer );
 }
