@@ -74,6 +74,10 @@ public:
 	void fn_0060ed78(int param_1, tMapPoint aSquare);
 	void fn_0060edf2(int param_1, tMapPoint aSquare);
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
+#ifdef tMissionMap_fn_0060efbb	// MATCH-ONLY: only the unit that defines it needs <string>
+	// Sends the message that creates a ship of the named class on the square.
+	void fn_0060efbb(std::string aName, tMapPoint aSquare);
+#endif
 	void fn_0060f17f(int param_1, tMapPoint aSquare);
 	// HYPOTHESIS: 0x0060d234 calls these two on the map: the first with the map's height and width,
 	// the second with each object of the script's map and its place. The return types are unknown.
