@@ -6,7 +6,51 @@
 int __fastcall fn_00732060(char *region);
 int __fastcall fn_00732110(char *region);
 
-unsigned long fn_00731270(void *memory);
+unsigned long __fastcall fn_00734810(void *memory);
+
+// HYPOTHESIS: the lower three bits of the page tag select one of six
+// representations of the size of the allocation.
+// FUNCTION: STARFLEETOP 0x00731270
+unsigned long fn_00731270(void *memory)
+{
+	char *block = (char *)memory;
+	char *page = (char *)((unsigned long)memory & 0xffff0000);
+	unsigned long size;
+	switch (page[0x1a] & 7)
+	{
+	case 4:
+		size = (unsigned char)block[-1] * 8 + 7;
+		break;
+	case 5:
+		size = *(unsigned long *)(page + 0x30) * 4;
+		break;
+	case 0:
+	case 2:
+		{
+			unsigned short tag = *(unsigned short *)(block - 2);
+			size = (tag & 0x7ffc) - 2;
+			if (tag & 0x8000)
+				size -= 6;
+			break;
+		}
+	case 1:
+		size = *(unsigned short *)(*(char **)(page + 0x10) + 0x2c);
+		break;
+	case 3:
+		{
+			char *region = page + 0x10;
+			size = fn_00734810(region) - 0x28;
+			if (*(unsigned long *)(region + 0x10))
+				size -= *(unsigned long *)(region + 0x10);
+			break;
+		}
+	default:
+		size = (unsigned long)-1;
+		break;
+	}
+	return size;
+}
+
 int __fastcall fn_00733b80(void *address, int error);
 
 // FUNCTION: STARFLEETOP 0x00731300
