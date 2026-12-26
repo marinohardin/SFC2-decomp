@@ -94,6 +94,25 @@ int fn_00732ce0(char *pool, unsigned long flags, LPSECURITY_ATTRIBUTES security)
 	return 1;
 }
 
+// HYPOTHESIS: start, limit and result are process addresses.
+// The API reports region lengths in bytes on this 32-bit target.
+// FUNCTION: STARFLEETOP 0x00732ef0
+char *__fastcall fn_00732ef0(HANDLE process, char *start, unsigned long size, char *limit, unsigned long *found)
+{
+	MEMORY_BASIC_INFORMATION info;
+	while (start < limit)
+	{
+		VirtualQueryEx(process, start, &info, sizeof(info));
+		if (info.State == MEM_FREE && info.RegionSize >= size)
+		{
+			*found = info.RegionSize;
+			return start;
+		}
+		start += (info.RegionSize + 0xffff) & 0xffff0000;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00732f60_owner
 {
