@@ -26,6 +26,50 @@ void fn_emit_006877d0( tGenericBitmap *p )
 	p->tGenericBitmap::~tGenericBitmap();
 }
 
+// HYPOTHESIS: tDragObject (RTTI), the base of tSliderThumb and tNavRect, whose vftables both hold
+// 0x00687950 and 0x00687920 in slots 43 and 44.
+class tDragObject : public tControl
+{
+public:
+	virtual void vfunction44( tPoint pt );
+	virtual void vfunction45( tPoint pt );
+	virtual tRect vfunction48();
+	virtual void vfunction49( int which );
+
+	tPoint field_e4;	// HYPOTHESIS: the position when the drag began
+	tPoint field_e8;	// HYPOTHESIS: the point the drag began at
+};
+
+// FUNCTION: STARFLEETOP 0x006878c0
+void tSliderThumb::fn_006878c0( int *x, int *y )
+{
+	tRect rect = vfunction48();
+	if ( *y > rect.bottom )
+		*y = rect.bottom;
+	if ( *y < rect.top )
+		*y = rect.top;
+	if ( *x > rect.right )
+		*x = rect.right;
+	if ( *x < rect.left )
+		*x = rect.left;
+}
+
+// FUNCTION: STARFLEETOP 0x00687920
+void tDragObject::vfunction45( tPoint pt )
+{
+	vfunction49( 2 );
+	tControl::vfunction45( pt );
+}
+
+// FUNCTION: STARFLEETOP 0x00687950
+void tDragObject::vfunction44( tPoint pt )
+{
+	field_e4 = field_3C;
+	field_e8 = pt;
+	vfunction49( 0 );
+	tControl::vfunction44( pt );
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x00687a50

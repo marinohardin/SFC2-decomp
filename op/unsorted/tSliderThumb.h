@@ -19,6 +19,9 @@ public:
 	// HYPOTHESIS: a member of tSliderThumb: it calls slot 47, the first past tControl's, for a
 	// rectangle and holds the position given inside it.
 	void fn_006878c0( int *x, int *y );
+	// HYPOTHESIS: slots 47 and 48; their bodies are claimed as fn_00687af0 and fn_00687b60.
+	virtual tRect vfunction48();
+	virtual void vfunction49( int which );
 
 	// HYPOTHESIS: the meaning of these is not known; tDragBar::fn_004bfde4 allocates 0xec bytes.
 	int field_e4;

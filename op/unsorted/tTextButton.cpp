@@ -9,6 +9,7 @@
 #include "unsorted/fn_0068a440_Object.h"
 #include "unsorted/tButtonAsset.h"
 #include "unsorted/tTextButton.h"
+#include "unsorted/fn_006868b0.h"
 
 // HYPOTHESIS: the type: 0x30 bytes lie between this and the next known global, 0x00c69338.
 extern c_00684c00 g_00c69308;
@@ -25,6 +26,15 @@ void tTextButton::vfunction8( const tRect *area )
 		rect.mOffset( 1, 1 );
 	field_178.fn_0068a7f0( this, field_1b4, rect, area );
 	tObjBase::vfunction8( area );
+}
+
+// FUNCTION: STARFLEETOP 0x006868b0
+fn_006868b0::fn_006868b0( const tRect *rect )
+{
+	field_00 = rect->left;
+	field_02 = rect->top;
+	field_04 = rect->right;
+	field_06 = rect->bottom;
 }
 
 // FUNCTION: STARFLEETOP 0x00686b50

@@ -6,6 +6,12 @@
 #define tSpriteCntl_stream 1
 #include "unsorted/tSpriteCntl.h"
 #include "Tiger/tStream.h"
+#include "Tiger/tstring.h"
+#include "unsorted/fn_00685a90_owner.h"
+#include "unsorted/fn_00685ac0_owner.h"
+#include "unsorted/tVisObject.h"
+
+long fn_004d406d( const char* name );
 
 // HYPOTHESIS: the elements' type; writes a vector, its length first, and returns the stream.
 // FUNCTION: STARFLEETOP 0x00685090
@@ -59,4 +65,30 @@ class tStream& tSpriteCntl::fn_006852a0( class tStream& s )
 {
 	fn_00685140( fn_00685140( fn_00685140( s, field_08 ), field_18 ), field_28 );
 	return s;
+}
+
+// FUNCTION: STARFLEETOP 0x006852e0
+class tStream& tSpriteCntl::fn_006852e0( class tStream& s )
+{
+	fn_00685090( fn_00685090( fn_00685090( s, field_08 ), field_18 ), field_28 );
+	return s;
+}
+
+// Finds the child of the name given by the id the name is turned into.
+// FUNCTION: STARFLEETOP 0x00685a90
+tVisObject* fn_00685a90_owner::fn_00685a90( const tString& arg1 )
+{
+	return ( (fn_00685ac0_owner*)this )->fn_00685ac0( fn_004d406d( ( (tString&)arg1 ).mCharStr( 0 ) ) );
+}
+
+// HYPOTHESIS: the object is a tObjBase; searches it and then its children for the id at +0x48.
+// FUNCTION: STARFLEETOP 0x00685ac0
+tVisObject* fn_00685ac0_owner::fn_00685ac0( long id )
+{
+	tVisObject* found = 0;
+	if ( ( (tVisObject*)this )->field_48 == id )
+		found = (tVisObject*)this;
+	for ( tVisObject* child = ( (tVisObject*)this )->field_24; child && !found; child = (tVisObject*)child->field_04 )
+		found = ( (fn_00685ac0_owner*)child )->fn_00685ac0( id );
+	return found;
 }
