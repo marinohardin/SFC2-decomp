@@ -128,3 +128,32 @@ int fn_006bb930(void **connection, fn_006bf930_request *request)
 	((int *)request)[5] = 1;
 	return 0;
 }
+
+// HYPOTHESIS: search data contains two buffers, followed by criteria and traversal flags.
+// FUNCTION: STARFLEETOP 0x006bbaa0
+int fn_006bbaa0(void **connection, int **out, int type)
+{
+	int *data = (int *)malloc(0xec);
+	if (!data) {
+		fn_006baac0(connection, "Out of memory.");
+		return 1;
+	}
+	data[0] = type;
+	data[1] = -1;
+	data[2] = 0;
+	data[4] = 0;
+	data[5] = 0;
+	data[3] = 0;
+	data[8] = 0;
+	data[9] = 0;
+	data[7] = 4096;
+	data[6] = (int)malloc(data[7] + 1);
+	if (!data[6]) {
+		fn_006baac0(connection, "Out of memory.");
+		return 1;
+	}
+	data[0xe4 / 4] = 0;
+	data[0xe8 / 4] = 0;
+	*out = data;
+	return 0;
+}
