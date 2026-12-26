@@ -135,3 +135,99 @@ void *fn_006bf7e0(fn_006bf5f0_table *table, int (*func)(void *, void *), void *a
 	}
 	return 0;
 }
+
+// HYPOTHESIS: a request linked at +0x408 in the connection, and a callback
+// queued at +0x41c. The callback record carries the request ID, not its address.
+struct fn_006bf930_request
+{
+	int type;
+	void *data;
+	int field_08;
+	void *callback;
+	void *param;
+	int field_14;
+	int id;
+	int result;
+	fn_006bf930_request *next;
+};
+
+struct fn_006bfc20_entry
+{
+	void *callback;
+	void *param;
+	void *data;
+	int type;
+	int id;
+	fn_006bfc20_entry *next;
+};
+
+void fn_006baac0(void **connection, const char *message);
+int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type);
+
+// FUNCTION: STARFLEETOP 0x006bf820
+int fn_006bf820(void **connection, fn_006bf930_request *request)
+{
+	int *state = (int *)*connection;
+	void *callback = request->callback;
+	void *param = request->param;
+	if (!callback)
+		return 0;
+
+	int *data;
+	switch (request->type) {
+	case 0: {
+		data = (int *)malloc(8);
+		if (!data) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		data[0] = request->result;
+		if (state[0x3fc / 4] == 0x201) {
+			data[1] = state[0x188 / 4];
+			state[0x188 / 4] = 0;
+		}
+		int result = fn_006bfc20(connection, callback, param, data, request, 0);
+		if (result)
+			return result;
+		break;
+	}
+	case 1: {
+		data = (int *)malloc(8);
+		if (!data) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		data[0] = request->result;
+		int result = fn_006bfc20(connection, callback, param, data, request, 0);
+		if (result)
+			return result;
+		break;
+	}
+	case 2: {
+		data = (int *)malloc(0x10c);
+		if (!data) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		data[0] = request->result;
+		int result = fn_006bfc20(connection, callback, param, data, request, 0);
+		if (result)
+			return result;
+		break;
+	}
+	case 3: {
+		data = (int *)malloc(16);
+		if (!data) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		data[0] = request->result;
+		data[3] = 0;
+		int result = fn_006bfc20(connection, callback, param, data, request, 0);
+		if (result)
+			return result;
+		break;
+	}
+	}
+	return 0;
+}
