@@ -131,64 +131,64 @@ void tDDSurfMgr::mResetDataMembers() throw()
     m75c = 1;
 }
 
+// The destructor's body and mDone's are in this header; empty lines keep the line numbers.
+#include "dmp3d/glsurface/tDDSurfMgr_inline.h"
 // FUNCTION: STARFLEETOP 0x006b3440 ??_GtDDSurfMgr@@UAEPAXI@Z
-inline tDDSurfMgr::~tDDSurfMgr()
-{
-    mDone();
-    fMaster = NULL;
-}
 
 // FUNCTION: STARFLEETOP 0x006b37b0
 inline void tDDSurfMgr::mDone()
 {
-    fFlag4 = 0;
-    // HYPOTHESIS: the base call; tDDSurfMgr.h does not declare the base yet, hence the cast.
-    ((tGLSurfMgr*)this)->tGLSurfMgr::mDone();
-
-    if (m620)
-    {
-        m620->mRelease();
-        m620 = NULL;
-    }
-    if (m6a4)
-    {
-        m6a4->mRelease();
-        m6a4 = NULL;
-    }
-    if (m758)
-    {
-        m758->Release();
-        m758 = NULL;
-    }
-    if (m72c)
-    {
-        m72c->Release();
-        m72c = NULL;
-    }
-    if (fDDFront)
-    {
-        fDDFront->Release();
-        fDDFront = NULL;
-    }
-    if (m738)
-        mRestoreDisplayMode();
-    if (fDD2)
-    {
-        fDD2->Release();
-        fDD2 = NULL;
-    }
-    if (fDD)
-    {
-        fDD->Release();
-        fDD = NULL;
-    }
-
-    if (fHWnd && fOldWndProc && IsWindow(fHWnd))
-        SetWindowLong(fHWnd, GWL_WNDPROC, (LONG)fOldWndProc);
-    fOldWndProc = NULL;
-
-    mResetDataMembers();
+    TDDSURFMGR_DONE_BODY
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
