@@ -1,6 +1,7 @@
 // Unit:      Common/Database/StreamDatabaseStorage.cpp
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00404230_open.h"
 
 // The four bytes every database file starts with.
@@ -167,6 +168,32 @@ bool tStreamDatabaseStorage::FindBlockInFreeList( tBlock& block, int32u size )
 	}
 
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0070c490
+void tStreamDatabaseStorage::Free( tID id )
+{
+	tBlock& block = field_1c[id];
+
+	if( std::streampos( 0 ) != block.field_08 )
+	{
+		std::ofstream file( field_08.c_str(), std::ios::in | std::ios::out | std::ios::binary );
+
+		int32u size = block.fn_0070c400_get04() | 0x80000000;
+		file.seekp( block.fn_0070c400_get08() );
+		file.write( (const char*)&size, sizeof( size ) );
+
+		field_30.push_back( block );
+	}
+
+	block.fn_0070b630_get20()->Kill();
+
+	int32u eraseCount = field_1c.erase( id );
+	if( !(eraseCount == 1) )
+	{
+		nException::tValidationFailed failed( "eraseCount == 1", "F:\\Projects\\Taldren\\Projects\\Common\\Database\\StreamDatabaseStorage.cpp", 479 );
+		failed.ReportException();
+	}
 }
 
 }
