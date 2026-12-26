@@ -77,6 +77,43 @@ int fn_006ba840(void **connection, const char *text, const char *key, char *valu
 	return 1;
 }
 
+#include <winsock.h>
+
+void fn_006baa90(void **connection, int code, const char *message);
+
+// FUNCTION: STARFLEETOP 0x006ba8b0
+int fn_006ba8b0(void **connection, SOCKET socket, int *state)
+{
+	fd_set writeSet, exceptSet;
+	timeval timeout;
+	FD_ZERO(&writeSet);
+	FD_SET(socket, &writeSet);
+	FD_ZERO(&exceptSet);
+	FD_SET(socket, &exceptSet);
+	timeout.tv_usec = timeout.tv_sec = 0;
+	int result = select(FD_SETSIZE, 0, &writeSet, &exceptSet, &timeout);
+	if (result == SOCKET_ERROR) {
+		((fn_006ba060_Message)LogThreadEvent)(connection, "Error connecting\n");
+		fn_006baa90(connection, 5, "There was an error checking for a completed connection.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	if (result > 0) {
+		if (FD_ISSET(socket, &exceptSet)) {
+			((fn_006ba060_Message)LogThreadEvent)(connection, "Connection rejected\n");
+			*state = 4;
+			return 0;
+		}
+		if (FD_ISSET(socket, &writeSet)) {
+			((fn_006ba060_Message)LogThreadEvent)(connection, "Connection accepted\n");
+			*state = 3;
+			return 0;
+		}
+	}
+	*state = 0;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006baa90
 void fn_006baa90(void **connection, int code, const char *message)
 {
