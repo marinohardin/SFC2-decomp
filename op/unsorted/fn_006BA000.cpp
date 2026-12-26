@@ -443,3 +443,74 @@ int fn_006bab30(void **connection, fn_006bf930_request *request)
 	state[0x1bc / 4] = 1;
 	return 0;
 }
+
+void fn_0073a510(char *text);
+int fn_006bf930(void **connection, int type, void *data, fn_006bf930_request **out, int flags, void *callback, void *param);
+
+// HYPOTHESIS: the final word in the operation data distinguishes the connection modes.
+// FUNCTION: STARFLEETOP 0x006bad30
+int fn_006bad30(void **connection, const char *nick, const char *email, const char *password,
+	int firewall, int mode, int blocking, void *callback, void *param)
+{
+	int *state = (int *)*connection;
+	int result;
+	if (state[0x1bc / 4] == 4) {
+		result = fn_006ba0f0(connection);
+		if (result)
+			return result;
+	}
+	if (state[0x1bc / 4]) {
+		fn_006baac0(connection, "Invalid connection.");
+		return 2;
+	}
+	if (!nick || !*nick) {
+		fn_006baac0(connection, "Invalid nick.");
+		return 2;
+	}
+	if (!email || !*email) {
+		fn_006baac0(connection, "Invalid email.");
+		return 2;
+	}
+	if (!password || !*password) {
+		fn_006baac0(connection, "Invalid password.");
+		return 2;
+	}
+	switch (firewall) {
+	case 1:
+		state[0x108 / 4] = 1;
+		break;
+	case 0:
+		state[0x108 / 4] = 0;
+		break;
+	default:
+		fn_006baac0(connection, "Invalid firewall.");
+		return 2;
+	}
+
+	fn_006ba750((char *)state + 0x10c, nick, 31);
+	fn_006ba750((char *)state + 0x12b, email, 51);
+	fn_006ba750((char *)state + 0x15e, password, 31);
+	fn_0073a510((char *)state + 0x12b);
+	int *data = (int *)malloc(200);
+	if (!data) {
+		fn_006baac0(connection, "Out of memory.");
+		return 1;
+	}
+	data[49] = mode;
+	fn_006bf930_request *request;
+	result = fn_006bf930(connection, 0, data, &request, blocking, callback, param);
+	if (result)
+		return result;
+	result = fn_006bab30(connection, request);
+	if (result) {
+		fn_006bf820(connection, request);
+		fn_006bb790(connection, 0);
+		return result;
+	}
+	if (((int *)request)[2]) {
+		result = fn_006ba580(connection, ((int *)request)[6]);
+		if (result)
+			return result;
+	}
+	return 0;
+}
