@@ -149,27 +149,38 @@ protected:
 private:
 	// HYPOTHESIS: private void member. The directory caller checks no result.
 	void fn_00720220();
+	// HYPOTHESIS: void members taking a long, the type of the callbacks the constructor
+	// (0x0071eb90) makes of them.
+	void fn_00720250( long value );
+	void fn_0071ff00( long value );
 
-	char field_08[ 0x8 ];
+	// HYPOTHESIS: the object the wrapper at +0xd0 holds; defined with the constructor.
+	class fn_0071eb90_map;
+
+	// The constructor allocates a tMemberCallback<tSwitchDirectory,long> for each.
+	tCallback< long >* field_08;
+	tCallback< long >* field_0c;
 	// Constructor vtable 0x007bb888. The two callbacks adjust this count.
 	tInterlockedScalar< unsigned long > field_10;
 	// The constructor sets the tInterlockedScalar<long> vtable at offset 0x30.
 	tInterlockedScalar< long > field_30;
-	char field_50[ 0x4 ];
+	// The constructor's first argument.
+	tSmartPtr< fn_00714cb0_elem > field_50;
 	// Assertion at 0x0088d7e8. The constructor passes this directory to pipe slot 1.
 	tSmartPtr< tInterSwitchConnection > fpDefaultPipe;
 	// HYPOTHESIS: 0x0071f1d0 locks a vector with four-byte entries. 0x0071ff00
 	// clears an entry by smart pointer assignment before releasing the lock.
 	typedef std::vector< tSmartPtr< tInterSwitchConnection > > PipeList;
 	tSingleAccessWrapper< PipeList > field_58;
-	char field_70[ 0x20 ];
+	// The constructor counts it up when it adds a pipe to the list, and keeps the old value at +0x30.
+	tInterlockedScalar< long > field_70;
 	// Bool scalar vtable 0x007b4adc at +0x90. The check at 0x0071ff00 names it at 0x0088d988.
 	tInterlockedScalar< bool > fCentralSwitch;
 	// Nested enum from RTTI at 0x007bb87c. Spelling from the assertion at 0x0088d838.
 	// HYPOTHESIS: the completed state has value 2 (0x0071f3b0).
 	enum eShutdownMode { kShutingDown = 1, kShutdownComplete = 2 };
 	tInterlockedScalar< eShutdownMode > fShutdownMode;
-	char field_d0[ 0x18 ];
+	tSingleAccessWrapper< fn_0071eb90_map > field_d0;
 	// The constructor creates the list at +0xe8; registration passes tCallback<long> objects.
 	std::list< tCallback< long >* > field_e8;
 };

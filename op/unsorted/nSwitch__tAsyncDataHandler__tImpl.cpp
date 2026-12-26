@@ -20,19 +20,19 @@
 
 namespace nDatabase { class tDatabaseObject; }
 
-// The SDK's job manager, whose instantiations of the access templates are the copies the
-// executable keeps for the ones used here.
-// HYPOTHESIS: the category's contents; only its name is used.
-class tJobManager
-{
-public:
-	class tJob;
-	class tJobCategory
-	{
-	public:
-		int field_00;
-	};
-};
+// The class is in unsorted/tJobManager.h; empty lines keep the line numbers.
+#include "unsorted/tJobManager.h"
+
+
+
+
+
+
+
+
+
+
+
 
 typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > tFoldedWrapper;
 typedef tSingleAccessWrapper< std::vector< tCallback<unsigned long>* > > tFoldedCallbacks;

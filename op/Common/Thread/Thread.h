@@ -116,6 +116,7 @@ public:
 //Operations
 	tType operator=( tType value );
 	tType operator++();
+	tType operator++( int );
 	tType operator--( int );
 };
 
@@ -137,6 +138,17 @@ inline tType tInterlockedScalar<tType>::operator++()
 	tResourceGuard::tGuard guard( fResourceGuard );
 
 	return( SetVal( (tType)( GetVal() + 1 ) ) );
+}
+
+// The postfix form: 0x0071eb90 keeps the value from before the change.
+template< typename tType >
+inline tType tInterlockedScalar<tType>::operator++( int )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	tType prevValue = GetVal();
+	SetVal( (tType)( prevValue + 1 ) );
+	return( prevValue );
 }
 
 // HYPOTHESIS: the postfix form; the one use recovered (0x0071cdf0) drops the result, but only this
