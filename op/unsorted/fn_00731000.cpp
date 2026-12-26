@@ -325,6 +325,46 @@ int __fastcall fn_00731a00(char *pool, char *block)
 	return 1;
 }
 
+// HYPOTHESIS: a type 1 region consists of the pool's fixed-length blocks.
+// FUNCTION: STARFLEETOP 0x00731b90
+int __fastcall fn_00731b90(char *region, char **state, int check)
+{
+	unsigned short size = *(unsigned short *)(state[8] + 0x2c);
+	char *&end = *(char **)(region + 0x10);
+	char *block;
+	if (state[0])
+	{
+		block = state[0] + size;
+		if (block != end && (block < region + 0x28 || block > end))
+			return -2;
+	}
+	else
+	{
+		unsigned long extent = (unsigned short)(end - region - 1);
+		if (extent > 0xffff || !fn_00732740(region, extent, 0x1002) || fn_00734810(region) - 1 < extent)
+			return -2;
+		char *entry = *(char **)(region + 0x0c);
+		if (entry && (entry < region + 0x28 || entry > end - size))
+			return -2;
+		block = region + 0x28;
+	}
+	if (block == end)
+		return 0;
+	state[0] = block;
+	*(int *)(state + 2) = 1;
+	*(unsigned long *)(state + 4) = size;
+	state[5] = 0;
+	state[6] = 0;
+	if (check)
+	{
+		int result = fn_00731c80(region, state[8], block);
+		*(int *)(state + 3) = result;
+		if (result == -1)
+			return -2;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: the list is bounded by the number of available slots.
 // A result of -1 means corruption, 0 means the address is on the list.
 // FUNCTION: STARFLEETOP 0x00731c80
