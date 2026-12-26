@@ -15,14 +15,14 @@ void *fn_006c15c0(fn_006c1510_pool *pool, int index);
 struct fn_006cc0f0_server;
 struct fn_006bf5f0_table;
 
-// HYPOTHESIS: one query slot per socket: the server it waits on, when it was sent and where to.
-struct fn_006cc0f0_slot
-{
-	SOCKET field_00;
-	fn_006cc0f0_server *field_04;
-	unsigned long field_08;
-	sockaddr_in field_0c;
-};
+#include "unsorted/fn_006cc0f0_slot.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a server entry; field_06 holds its ping (9999 until measured), field_08 its query kind.
 struct fn_006cc0f0_server

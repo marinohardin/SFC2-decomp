@@ -37,7 +37,7 @@ struct fn_006ca080_connection
 	FILE *field_28;
 	int field_2c;
 	int field_30;
-	int field_34;
+	void (*field_34)(int, int, int, int, int, int, void *);	// progress report
 	int (*field_38)(int, int, char *, int, void *);	// called with the result
 	void *field_3c;				// passed back to field_38
 	SOCKET field_40;
@@ -70,6 +70,7 @@ void fn_006ca590(fn_006ca420_buffer *buffer);
 void fn_006ca5f0(fn_006ca080_connection *connection, int, int);
 int fn_006ca6c0(fn_006ca080_connection *connection);
 void fn_006bf560();
+int fn_006ca8c0(SOCKET socket, int *, int *, int *);
 
 // HYPOTHESIS: finds a free entry, growing the table by four when there is none.
 // FUNCTION: STARFLEETOP 0x006ca080
@@ -337,6 +338,15 @@ void fn_006ca5a0(fn_006ca080_connection *connection)
 		connection->field_a8.field_1c = 1;
 }
 
+// HYPOTHESIS: reports an entry's state and progress to its second callback.
+// FUNCTION: STARFLEETOP 0x006ca5f0
+void fn_006ca5f0(fn_006ca080_connection *connection, int param_1, int param_2)
+{
+	if (connection->field_34 != 0)
+		connection->field_34(connection->field_04, connection->field_0c, param_1, param_2,
+			connection->field_e0, connection->field_e4, (void *)connection->field_3c);
+}
+
 // HYPOTHESIS: splits an entry's address and looks its host up.
 // FUNCTION: STARFLEETOP 0x006ca630
 void fn_006ca630(fn_006ca080_connection *connection)
@@ -411,4 +421,24 @@ int fn_006ca6c0(fn_006ca080_connection *connection)
 	while ((start = strchr(connection->field_20, ' ')) != 0)
 		*start = '+';
 	return connection->field_20 != 0;
+}
+
+// HYPOTHESIS: moves an entry on once 0x006ca8c0 reports its socket ready; 5 is the failure state.
+// FUNCTION: STARFLEETOP 0x006cab60
+void fn_006cab60(fn_006ca080_connection *connection)
+{
+	int ready;
+
+	if (!fn_006ca8c0(connection->field_40, &ready, 0, 0))
+	{
+		connection->field_dc = 1;
+		connection->field_30 = 5;
+		connection->field_44 = WSAGetLastError();
+		return;
+	}
+	if (ready)
+	{
+		connection->field_0c = 4;
+		fn_006ca5f0(connection, 0, 0);
+	}
 }

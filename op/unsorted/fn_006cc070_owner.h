@@ -23,7 +23,9 @@ struct fn_006cc070_owner
 	int field_74;
 	fn_006cc0f0_callback field_78;
 	unsigned long field_7c;
-	unsigned char pad_80[0x94 - 0x80];
+	unsigned char pad_80[0x88 - 0x80];
+	unsigned int field_88;				// HYPOTHESIS: the broadcast socket
+	unsigned char pad_8c[0x94 - 0x8c];
 	fn_006bf5f0_table *field_94;
 	int field_98;
 };
