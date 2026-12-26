@@ -10,6 +10,7 @@
 #include "unsorted/nAsyncShipProcedures__tGetSupplyDockInfo.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_00485d7f_tree.h"	// the destructors of the supply dock's maps (0x00485d47, 0x004859bc)
 #include "unsorted/fn_00558ddd_Object.h"
 #include "unsorted/fn_0058eab0_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
