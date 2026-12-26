@@ -86,6 +86,24 @@ void fn_006bd190(void *entry)
 	profile[6] = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006bd200
+int fn_006bd200(void **connection, int writing, int *failed)
+{
+	int *state = (int *)*connection;
+	FILE *file;
+	if (writing)
+		file = fopen("gp.info", "wt");
+	else
+		file = fopen("gp.info", "rt");
+	if (!file) {
+		*failed = 1;
+		return 0;
+	}
+	state[0x404 / 4] = (int)file;
+	*failed = 0;
+	return 0;
+}
+
 int fn_006ba780(void **connection, const char *message, int report);
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
 void fn_006baa90(void **connection, int code, const char *message);
