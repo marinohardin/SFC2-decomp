@@ -12,11 +12,18 @@
 
 // HYPOTHESIS: a message the cache keeps, 0x20 bytes: whether it has an object, the flags it is
 // sent with, and the object, whose class is not recovered (0x00728f60 sends it on).
+// HYPOTHESIS: the destructor (0x0072db80) destroys a tBuffer at +8.
+// MATCH-ONLY: only the unit of that destructor declares the buffer; 0x00728f60 reads the bytes
+// as the object.
 struct fn_0072dd20_entry
 {
 	bool	field_00;
 	int32	field_04;
+#ifdef FN_0072DD20_ENTRY_BUFFER
+	nDataStore::tBuffer	field_08;
+#else
 	int8u	field_08[0x20 - 0x08];
+#endif
 };
 
 // HYPOTHESIS: only the members the rebuilt functions need. The base is the class the directory's
