@@ -117,9 +117,36 @@ char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 	return fn_00734860(0, start, size, &g_0088e7d0, &g_00c7fe88);
 }
 
-char *fn_00732530(char *start, unsigned long size);
+extern unsigned long g_00c7fe98;
 extern unsigned long g_00c7fe8c;
 extern unsigned long g_00c7fe90;
+unsigned long fn_00732710();
+int fn_007325c0(char *start, unsigned long size);
+void fn_00734e70(char *pool, char *node);
+
+// HYPOTHESIS: trim an unpooled region, accounting for both counters when tracked.
+// FUNCTION: STARFLEETOP 0x00734d70
+int fn_00734d70(char *pool, char *region, unsigned long size, int track)
+{
+	if (pool)
+		return 0;
+	unsigned long limit = g_00c7fe98;
+	if (!limit)
+		limit = g_00c7fe98 = fn_00732710();
+	unsigned long &oldSize = *(unsigned long *)(region + 8);
+	if (oldSize > limit && !fn_007325c0(region + size, oldSize - size))
+		return 0;
+	if (track)
+		g_00c7fe90 += size - oldSize;
+	g_00c7fe8c += size - oldSize;
+	char *previous = *(char **)(region + 4);
+	oldSize = size;
+	if (previous && !(*(unsigned long *)region & 1))
+		fn_00734e70(0, *(char **)region);
+	return 1;
+}
+
+char *fn_00732530(char *start, unsigned long size);
 
 // FUNCTION: STARFLEETOP 0x00734e10
 int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track)
