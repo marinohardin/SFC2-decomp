@@ -7,6 +7,7 @@
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
 #include "Common/OSVersion.h"
+#include "Switch/Switch.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_00717300_owner.h"
 #include "unsorted/fn_00725570_owner.h"
@@ -14,6 +15,7 @@
 #include "unsorted/fn_00727690_objm30.h"
 #include "unsorted/fn_00727690_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
+#include "unsorted/nSwitch__tMessageCache.h"
 #include "unsorted/tJobManager.h"
 
 #include <list>
@@ -148,16 +150,8 @@ inline void tOptex::Enter()
 	}
 }
 
-// MATCH-ONLY: the SDK's inline tOptex::tGuard, tAccessPointer and tSingleAccessWrapper members,
+// MATCH-ONLY: the SDK's inline tAccessPointer and tSingleAccessWrapper members,
 // which their headers only declare; the original expands some of their calls.
-inline tOptex::tGuard::~tGuard()
-{
-	if( fNeedToLeave )
-	{
-		fOptex->Leave();
-	}
-}
-
 template< typename tPtrType >
 inline void tSingleAccessWrapper<tPtrType>::Done() const
 {
@@ -213,6 +207,13 @@ typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > iS
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
 {
 	( (fn_00725570_owner*)this )->fn_00725570();
+}
+
+// MATCH-ONLY: names the folded Done (0x0072cae0) by the symbol the evidence has for it.
+typedef std::vector< fn_0072dd20_entry > iMessages;
+template<> inline tAccessPointer< iMessages, tSingleAccessWrapper< iMessages > >::~tAccessPointer()
+{
+	reinterpret_cast<iJobs::iPtr*>(this)->Done();
 }
 
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
@@ -378,6 +379,42 @@ tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot26( const tUniqueName& nam
 	return static_cast<tAddress*>( pNameInfo->fn_00727a40() );
 }
 
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: every instruction agrees. The six calls of tOptex::tGuard's destructor (0x00429a18)
+// alone keep it short of exact: the evidence lists that address under a library name too.
+// FUNCTION: STARFLEETOP 0x00728f60
+void tObjectDirectory::fn_slot28( const tAddress& address, fn_00727a40_owner* entry )
+{
+	typedef tSingleAccessWrapper< std::vector< tDataHandler* > >::iPtr iHandlersPtr;
+
+	if( const_cast<tAddress&>( address ).fn_00717950() )
+	{
+		tConstSmartPtr<tAddress> current = entry->fn_00727a40();
+		if( const_cast<tAddress*>( current.Get() )->fn_00717950() )
+			fn_00718510( fn_00718510( nLog::warning, &address ) << " was replaced by ", current.Get() ) << " and it is temp? " <<nLog::report;
+
+		iJobs::iPtr handlers = ( (iJobs&)f_114 ).Lock();
+		tMessageCache* messageCache = dynamic_cast<tMessageCache*>( ( (iHandlersPtr&)handlers )->begin()[( (const fn_00717300_owner&)address ).fn_00717440()] );
+		if( !messageCache )
+		{
+			nException::tValidationFailed failed( "messageCache", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 356 );
+			failed.ReportException();
+		}
+		messageCache->fn_slot11( current );
+		( (iHandlersPtr&)handlers ).Done();
+
+		tSingleAccessWrapper< iMessages >::iPtr messages = messageCache->fn_0072dd20();
+		for( iMessages::iterator it = messages->begin(); it != messages->end(); it++ )
+		{
+			const nDataStore::tStreamable* object = NULL;
+			if( it->field_00 )
+				object = (const nDataStore::tStreamable*)it->field_08;
+			tSwitch::fn_00713b20()->fn_00714000( const_cast<tAddress*>( current.Get() ), it->field_04, object );
+		}
+		messages.Done();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x007296a0
 void tObjectDirectory::fn_slot20( void )
 {
@@ -399,6 +436,16 @@ void tObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 	nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 635 );
 	failed.ReportException();
 }
+}
+
+// MATCH-ONLY: the SDK's inline tOptex::tGuard destructor, defined after its uses: the original
+// restores the exception state before its call (0x007286ee, 0x007291ee), as for one that may throw.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
 }
 
 // MATCH-ONLY: the SDK's inline tOptex destructor, defined after its uses: the original keeps the
