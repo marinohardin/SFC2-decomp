@@ -7,6 +7,45 @@ extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/fn_004859f4_tree.h"
 #include "unsorted/fn_00485d7f_tree.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_005f4706_owner.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/fn_0060a60e_owner.h"
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18); the header cannot define it while that unit does.
+inline tOptex::tGuard::~tGuard()
+{
+	if (fNeedToLeave) {
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: the object 0x0060a60e returns; only its tenth virtual function is known, which
+// returns an address.
+class fn_005f6615_source
+{
+public:
+	virtual void vf00();
+	virtual void vf01();
+	virtual void vf02();
+	virtual void vf03();
+	virtual void vf04();
+	virtual void vf05();
+	virtual void vf06();
+	virtual void vf07();
+	virtual void vf08();
+	virtual tSmartPtr<nSwitch::tAddress> vf09();
+};
+
+// FUNCTION: STARFLEETOP 0x005f6615
+void fn_005f4706_target::fn_005f6615()
+{
+	tOptex::tGuard lock( &field_b8 );
+	fn_005f6615_source* source = (fn_005f6615_source*) ( (fn_0060a60e_owner*) fn_00607d61() )->fn_0060a60e();
+	field_cc->fn_00714000( source->vf09().Get(), 4, NULL );
+	lock.Leave();
+}
 
 // FUNCTION: STARFLEETOP 0x005f6a3f
 fn_004859f4_tree& fn_004859f4_tree::operator=( const fn_004859f4_tree& other )
@@ -200,6 +239,18 @@ void __fastcall fn_005f6c0c(fn_005f6c0c_owner* owner)
 		owner->m_00 = NULL;
 	}
 	owner->m_04.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005f6c3d
+void __fastcall fn_005f6c3d(void* owner)
+{
+	fn_005f6c0c_owner* wrapper = reinterpret_cast<fn_005f6c0c_owner*>(owner);
+	wrapper->m_04.Enter();
+	if (wrapper->m_00 != NULL) {
+		::operator delete(wrapper->m_00);
+		wrapper->m_00 = NULL;
+	}
+	wrapper->m_04.Leave();
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

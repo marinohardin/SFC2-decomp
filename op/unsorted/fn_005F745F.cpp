@@ -136,6 +136,8 @@ public:
 
 class fn_005f7a6a_object;
 
+#include "unsorted/c_0045dece_iterator.h"
+
 // HYPOTHESIS: a position in fn_005f7a6a_object, as fn_005f7c17_iterator; 0x005f7efa reads the
 // value it points at.
 class fn_005f7efa_iterator
@@ -155,7 +157,11 @@ public:
 		fn_005f7efa_iterator tmp = *this;
 		return tmp -= n;
 	}
-	fn_005f7a4b_value& FUN_005f7efa();
+	// MATCH-ONLY: inline, so that 0x005f7a4b calls the one name 0x0045dd02 uses.
+	fn_005f7a4b_value& FUN_005f7efa()
+	{
+		return *(fn_005f7a4b_value*) reinterpret_cast<c_0045dece_iterator*>( this )->fn_005f7efa();
+	}
 
 	int fIndex;
 	fn_005f7a6a_object* fOwner;
@@ -680,16 +686,19 @@ void fn_005f7a6a_object::FUN_005f7dea( unsigned int count )
 	field_08 += count;
 }
 
-// Unclaimed: 0x005f7efa is called from 0x0045dd02 under another declaration; claimed again once the two are one.
-fn_005f7a4b_value& fn_005f7efa_iterator::FUN_005f7efa()
+// HYPOTHESIS: the queue behind the iterator is the one of fn_005f7a6a_object; the two classes
+// have the same block map and map size.
+// FUNCTION: STARFLEETOP 0x005f7efa
+const char** c_0045dece_iterator::fn_005f7efa()
 {
-	unsigned int off = fIndex;
+	unsigned int off = m_pos;
+	fn_005f7a6a_object* owner = reinterpret_cast<fn_005f7a6a_object*>( m_owner );
 	unsigned int block = off / 1024;
 	unsigned int index = off - block * 1024;
-	if ( fOwner->field_08 <= block ) {
-		block -= fOwner->field_08;
+	if ( owner->field_08 <= block ) {
+		block -= owner->field_08;
 	}
-	return fOwner->field_04[block][index];
+	return (const char**) ( owner->field_04[block] + index );
 }
 
 // 0x005f7f79 and 0x005f7fd3 are not functions of their own: each is the one `pop esi` after the
