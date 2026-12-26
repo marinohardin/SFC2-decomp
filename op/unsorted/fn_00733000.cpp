@@ -12,3 +12,15 @@ void fn_00733500()
 {
 	SetEvent(g_00c7fe60);
 }
+
+// HYPOTHESIS: the entry size is 36 bytes. Entry two has a separate address.
+extern char g_007bbb84[];
+extern char g_0088e474[][36];
+
+// FUNCTION: STARFLEETOP 0x00733d10
+char *__fastcall fn_00733d10(unsigned int index)
+{
+	if (index == 2)
+		return g_007bbb84;
+	return g_0088e474[index];
+}
