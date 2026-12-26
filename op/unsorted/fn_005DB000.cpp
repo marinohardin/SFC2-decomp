@@ -24,7 +24,7 @@
 #include "unsorted/tServerListAquisition.h"
 
 // HYPOTHESIS: free functions on one pointer; its type is unknown.
-void fn_006cbb10( void* object );
+int fn_006cbb10( void* object );
 void fn_006cb530( void* object );
 struct fn_006cc070_owner;
 int fn_006cc480( fn_006cc070_owner* owner );

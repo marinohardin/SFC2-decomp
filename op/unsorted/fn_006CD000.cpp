@@ -4,6 +4,8 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <winsock2.h>
+#include <stdio.h>
+#include <string.h>
 
 // HYPOTHESIS: the digit of a base-64 value, 0 for a value out of range.
 // FUNCTION: STARFLEETOP 0x006cd070
@@ -82,6 +84,17 @@ void fn_006cd8c0(fn_006cd630_owner* owner, void* a2, void* a3)
 	char buffer[1400] = "";
 	owner->m_d4(buffer, sizeof(buffer), owner->m_ec);
 	fn_006cd6a0(owner, a2, a3, buffer);
+}
+
+// HYPOTHESIS: sends the text back behind an echo key, when it fits.
+// FUNCTION: STARFLEETOP 0x006cd930
+void fn_006cd930(fn_006cd630_owner* owner, void* a2, void* a3, char* text)
+{
+	if (strlen(text) <= 1350) {
+		char buffer[1400];
+		sprintf(buffer, "\\echo\\%s", text);
+		fn_006cd6a0(owner, a2, a3, buffer);
+	}
 }
 
 #include "unsorted/fn_006cdd20_owner.h"

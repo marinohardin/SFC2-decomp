@@ -28,7 +28,7 @@ struct fn_006cc070_owner
 	const char *field_80;
 	unsigned char pad_84[0x88 - 0x84];
 	unsigned int field_88;				// HYPOTHESIS: the broadcast socket
-	unsigned char pad_8c[0x90 - 0x8c];
+	unsigned long field_8c;				// HYPOTHESIS: the tick count when the broadcast was sent
 	int field_90;						// HYPOTHESIS: the kind of list asked for
 	fn_006bf5f0_table *field_94;
 	int field_98;

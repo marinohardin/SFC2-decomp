@@ -12,7 +12,17 @@
 #include "unsorted/fn_006cc0f0_slot.h"
 
 void fn_006bf550(int);
-void fn_006cbb10(int *);
+int fn_006cbb10(void *object);
+int fn_006cbb60(fn_006cc070_owner *owner);
+int fn_006cbc60(fn_006cc070_owner *owner);
+int fn_006cc0f0(fn_006cc070_owner *owner);
+struct fn_006cc530_record;
+void *fn_006c15c0(fn_006c1510_pool *pool, int index);
+void fn_006c15e0(fn_006c1510_pool *pool, void *element);
+fn_006cc530_record *fn_006cc730(unsigned long address, unsigned short port, int param_3, fn_006bf5f0_table *table);
+unsigned long fn_006cc900(fn_006cc530_record *record);
+int fn_006cc910(fn_006cc0f0_server *server);
+extern "C" DWORD WINAPI GetTickCount(void);
 void fn_006c1560(fn_006c1510_pool *pool);
 void fn_006bf660(fn_006bf5f0_table *table);
 void fn_006bf560();
@@ -442,4 +452,67 @@ int fn_006cb9a0(fn_006cc070_owner *owner)
 	if (owner->field_88 == INVALID_SOCKET)
 		return 1;
 	return setsockopt(owner->field_88, SOL_SOCKET, SO_BROADCAST, (const char *)&on, sizeof(on)) != 0;
+}
+
+// HYPOTHESIS: broadcasts the status request to each port of a range.
+// FUNCTION: STARFLEETOP 0x006cb9f0
+int fn_006cb9f0(fn_006cc070_owner *owner, int first, int last, int step)
+{
+	sockaddr_in address;
+	short port;
+
+	address.sin_family = AF_INET;
+	address.sin_addr.s_addr = INADDR_BROADCAST;
+	for (port = first; port <= last; port += step)
+	{
+		address.sin_port = htons(port);
+		sendto(owner->field_88, "\\status\\", 8, 0, (sockaddr *)&address, sizeof(address));
+	}
+	fn_006cb8e0(owner, 2);
+	owner->field_8c = GetTickCount();
+	return 0;
+}
+
+// HYPOTHESIS: the index of the server with this address and port among the first count, or -1.
+// FUNCTION: STARFLEETOP 0x006cba70
+int fn_006cba70(fn_006cc070_owner *owner, unsigned long address, int port, int count)
+{
+	int i;
+
+	for (i = 0; i < count; i++)
+	{
+		fn_006cc530_record *record = *(fn_006cc530_record **)fn_006c15c0(owner->field_04, i);
+		if (port == fn_006cc910((fn_006cc0f0_server *)record) && fn_006cc900(record) == address)
+			return i;
+	}
+	return -1;
+}
+
+// HYPOTHESIS: creates a server entry and appends it to the pool.
+// FUNCTION: STARFLEETOP 0x006cbad0
+fn_006cc530_record *fn_006cbad0(fn_006cc070_owner *owner, unsigned long address, unsigned short port, int param_3)
+{
+	fn_006cc530_record *record = fn_006cc730(address, port, param_3, owner->field_94);
+	fn_006c15e0(owner->field_04, &record);
+	return record;
+}
+
+// HYPOTHESIS: runs one step of the query named by the state word.
+// FUNCTION: STARFLEETOP 0x006cbb10
+int fn_006cbb10(void *object)
+{
+	fn_006cc070_owner *owner = (fn_006cc070_owner *)object;
+
+	switch (owner->field_00)
+	{
+	case 0:		// MATCH-ONLY: written out, it gives the original's four-entry jump table.
+		return 0;
+	case 1:
+		return fn_006cbc60(owner);
+	case 2:
+		return fn_006cbb60(owner);
+	case 3:
+		return fn_006cc0f0(owner);
+	}
+	return 0;
 }
