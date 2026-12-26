@@ -346,3 +346,11 @@ void fn_006c5990(int chat, const char *channel, const char *topic)
 	if (entry[0xd4 / 4])
 		memcpy((void *)entry[0xd4 / 4], topic, length);
 }
+
+// FUNCTION: STARFLEETOP 0x006c5a10
+void fn_006c5a10(int chat, const char *channel)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (entry)
+		entry[0xd8 / 4] = 1;
+}
