@@ -411,3 +411,30 @@ int fn_005ef938_object::fn_005efa6e( std::string name, bool flag )
 	}
 	return -1;
 }
+
+#include "unsorted/tMessageDialog.h"
+#include "unsorted/tPanelMgr.h"
+
+extern char g_00c38458;		// "ASCIICharacterSet"
+tMessageDialogGlobal* fn_00600ab8();
+
+// HYPOTHESIS: forfeits the mission of that place: tells the player what it cost, in English or in
+// German, and answers the missions offered with it, not accepted.
+// FUNCTION: STARFLEETOP 0x005efb0d
+void fn_005ef938_object::fn_005efb0d( int index )
+{
+	fn_00600ab8()->fn_0060072f( 5, 1 );
+	if ( !g_00c38458 )
+	{
+		fn_00600ab8()->fn_00600922( &std::string( "Forfeit Mission" ) );
+		fn_00600ab8()->fn_00600857( &std::string( "In forfeiting, you have lost your most powerful ship and suffered a loss of prestige." ) );
+	}
+	else
+	{
+		fn_00600ab8()->fn_00600922( &std::string( "Forfeit Mission" ) );
+		fn_00600ab8()->fn_00600857( &std::string( "Indem Sie aufgeben, verlieren Sie Ihr m\344chtigstes Schiff und Sie haben auch an Prestige verloren." ) );
+	}
+	( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+	fn_00600ab8()->fn_0060072f( 0, 0 );
+	( (tPanelMgr*) fn_00607d61() )->fn_0060a500()->fn_005ed50e( index, false );
+}
