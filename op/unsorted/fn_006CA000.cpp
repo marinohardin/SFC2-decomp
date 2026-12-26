@@ -70,6 +70,7 @@ void fn_006ca590(fn_006ca420_buffer *buffer);
 void fn_006ca5f0(fn_006ca080_connection *connection, int, int);
 int fn_006ca6c0(fn_006ca080_connection *connection);
 void fn_006bf560();
+int fn_006bf590(SOCKET socket, int);
 int fn_006ca8c0(SOCKET socket, int *, int *, int *);
 
 // HYPOTHESIS: finds a free entry, growing the table by four when there is none.
@@ -421,6 +422,183 @@ int fn_006ca6c0(fn_006ca080_connection *connection)
 	while ((start = strchr(connection->field_20, ' ')) != 0)
 		*start = '+';
 	return connection->field_20 != 0;
+}
+
+// HYPOTHESIS: opens an entry's socket, connects it, and moves the entry on.
+// FUNCTION: STARFLEETOP 0x006ca7a0
+void fn_006ca7a0(fn_006ca080_connection *connection)
+{
+	int result;
+	int writable;
+	int failed;
+	SOCKADDR_IN address;
+
+	if (connection->field_40 == INVALID_SOCKET)
+	{
+		connection->field_40 = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+		if (connection->field_40 == INVALID_SOCKET)
+		{
+			connection->field_dc = 1;
+			connection->field_30 = 5;
+			connection->field_44 = WSAGetLastError();
+			return;
+		}
+		if (!fn_006bf590(connection->field_40, 0))
+		{
+			connection->field_dc = 1;
+			connection->field_30 = 5;
+			connection->field_44 = WSAGetLastError();
+			return;
+		}
+
+		memset(&address, 0, sizeof(address));
+		address.sin_family = AF_INET;
+		address.sin_port = connection->field_1c;
+		address.sin_addr.s_addr = connection->field_18;
+		if (connect(connection->field_40, (SOCKADDR *)&address, sizeof(address)) == SOCKET_ERROR)
+		{
+			result = WSAGetLastError();
+			if (result != WSAEWOULDBLOCK && result != WSAEINPROGRESS)
+			{
+				connection->field_dc = 1;
+				connection->field_30 = 6;
+				connection->field_44 = result;
+				return;
+			}
+		}
+	}
+
+	result = fn_006ca8c0(connection->field_40, 0, &writable, &failed);
+	if (!result || failed)
+	{
+		connection->field_dc = 1;
+		connection->field_30 = 6;
+		if (!result)
+			connection->field_44 = WSAGetLastError();
+	}
+	connection->field_0c = 2;
+	fn_006ca5f0(connection, 0, 0);
+}
+
+// HYPOTHESIS: asks, without waiting, whether a socket can be read, can be written or has failed.
+// FUNCTION: STARFLEETOP 0x006ca8c0
+int fn_006ca8c0(SOCKET socket, int *readable, int *writable, int *failed)
+{
+	fd_set readSet;
+	fd_set writeSet;
+	fd_set exceptSet;
+	fd_set *reads;
+	fd_set *writes;
+	fd_set *excepts;
+	timeval timeout;
+	int count;
+
+	if (readable != 0)
+	{
+		FD_ZERO(&readSet);
+		FD_SET(socket, &readSet);
+		reads = &readSet;
+	}
+	else
+	{
+		reads = 0;
+	}
+	if (writable != 0)
+	{
+		FD_ZERO(&writeSet);
+		FD_SET(socket, &writeSet);
+		writes = &writeSet;
+	}
+	else
+	{
+		writes = 0;
+	}
+	if (failed != 0)
+	{
+		FD_ZERO(&exceptSet);
+		FD_SET(socket, &exceptSet);
+		excepts = &exceptSet;
+	}
+	else
+	{
+		excepts = 0;
+	}
+
+	timeout.tv_sec = 0;
+	timeout.tv_usec = 0;
+	count = select(FD_SETSIZE, reads, writes, excepts, &timeout);
+	if (count == SOCKET_ERROR)
+		return 0;
+
+	if (readable != 0)
+	{
+		if (count > 0 && FD_ISSET(socket, reads))
+			*readable = 1;
+		else
+			*readable = 0;
+	}
+	if (writable != 0)
+	{
+		if (count > 0 && FD_ISSET(socket, writes))
+			*writable = 1;
+		else
+			*writable = 0;
+	}
+	if (failed != 0)
+	{
+		if (count > 0 && FD_ISSET(socket, excepts))
+			*failed = 1;
+		else
+			*failed = 0;
+	}
+	return 1;
+}
+
+// HYPOTHESIS: writes an entry's request once, then sends as much of it as the socket takes.
+// FUNCTION: STARFLEETOP 0x006caa30
+void fn_006caa30(fn_006ca080_connection *connection)
+{
+	int writable;
+	int failed;
+	int sent;
+	char *data;
+	int length;
+	fn_006ca420_buffer *buffer;
+
+	if (connection->field_48.field_0c == 0)
+	{
+		buffer = &connection->field_48;
+		fn_006ca450(buffer, "GET ", 0);
+		fn_006ca450(buffer, connection->field_20, 0);
+		fn_006ca450(buffer, " HTTP/1.1\r\n", 0);
+		fn_006ca530(buffer, "Host", connection->field_14);
+		fn_006ca530(buffer, "User-Agent", "GameSpyHTTP/1.0");
+		if (connection->field_24 != 0)
+			fn_006ca450(buffer, connection->field_24, 0);
+		fn_006ca450(buffer, "\r\n", 2);
+	}
+
+	while (fn_006ca8c0(connection->field_40, 0, &writable, &failed) && !failed)
+	{
+		if (!writable)
+			return;
+		data = connection->field_48.field_04 + connection->field_48.field_10;
+		length = connection->field_48.field_0c - connection->field_48.field_10;
+		sent = send(connection->field_40, data, length, 0);
+		if (sent == SOCKET_ERROR)
+			break;
+		connection->field_48.field_10 += sent;
+		if (connection->field_48.field_10 >= connection->field_48.field_0c)
+		{
+			connection->field_0c = 3;
+			fn_006ca5f0(connection, 0, 0);
+			return;
+		}
+	}
+
+	connection->field_dc = 1;
+	connection->field_30 = 5;
+	connection->field_44 = WSAGetLastError();
 }
 
 // HYPOTHESIS: moves an entry on once 0x006ca8c0 reports its socket ready; 5 is the failure state.
