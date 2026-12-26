@@ -401,7 +401,7 @@ void fn_004d334f( long arg1 );
 void fn_0046bc50_Object::fn_0046be61( int param1, int param2, tMapObject* object )
 {
 	tPoint point = ((fn_0046b6ac_Object*)this)->fn_0046bdbf( object->m20.m_field0, object->m20.m_field4 );
-	c_00677060_Result* asset = g_00c69100.fn_00677060( ((long (*)( long ))&fn_004d334f)( (long)g_00846c00[object->m0c] ) );
+	c_00677060_Result* asset = g_00c69100.fn_00677060( ((long (*)( long ))&fn_004d334f)( (long)g_00846c00[object->m04.m_field8] ) );
 	if ( asset ) {
 		c_tScrollBar_FieldA8* image = g_00c69100.fn_00677380( asset->field_128[0] );
 		if ( image )

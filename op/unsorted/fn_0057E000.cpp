@@ -10,6 +10,15 @@
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
+// MATCH-ONLY: the relay's slot 12 (0x0071b660) with a 16-bit argument: the original pushes field_40
+// without extending it, and the slot is declared with an int32u.
+class fn_0057e0d4_relay : public nSwitch::tDataHandler
+{
+public:
+	virtual void	fn_slot11( void );
+	virtual void	fn_slot12( int16 arg );
+};
+
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
 // logs and tells the relay.
 // FUNCTION: STARFLEETOP 0x0057e0d4
@@ -21,7 +30,7 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057e0d4( nSwitch::tAddress::t
 		{
 		case 1:
 			fn_00404e8a( nLog::info, field_1ac ) << "Has disconnected -> Ending..." << nLog::report;
-			( (tMissionMatcherRelayS*)field_48 )->fn_0071b660( field_40 );
+			( (fn_0057e0d4_relay*)field_48 )->fn_slot12( field_40 );
 			break;
 		}
 	}
