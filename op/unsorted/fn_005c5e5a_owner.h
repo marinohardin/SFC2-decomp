@@ -38,6 +38,8 @@ public:
 	void fn_005c6b96();
 	void fn_005c6bde();
 	bool fn_005c6d63( const nSwitch::tUniqueName& name, int32u turns );
+	// HYPOTHESIS: sets the clock position at +0x100; 0x005c5aec passes the campaign info's.
+	void fn_005c6e71( const tCurrentTime& time );
 	void fn_005c6ea1();
 	void fn_005c6f12();
 	// HYPOTHESIS: the argument is not read; its type is not known.
