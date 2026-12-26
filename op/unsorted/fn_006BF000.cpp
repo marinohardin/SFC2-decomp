@@ -25,3 +25,12 @@ int fn_006bf590(SOCKET socket, unsigned long blocking)
 	blocking = !blocking;
 	return ioctlsocket(socket, FIONBIO, &blocking) == 0;
 }
+
+struct fn_006bf5f0_table;
+fn_006bf5f0_table *fn_006bf5f0(int size, int buckets, int count, int (*hash)(const void *, int), int (*compare)(const void *, const void *), void (*release)(void *));
+
+// FUNCTION: STARFLEETOP 0x006bf5c0
+fn_006bf5f0_table *fn_006bf5c0(int size, int buckets, int (*hash)(const void *, int), int (*compare)(const void *, const void *), void (*release)(void *))
+{
+	return fn_006bf5f0(size, buckets, 4, hash, compare, release);
+}
