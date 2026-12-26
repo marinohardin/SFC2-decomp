@@ -411,6 +411,29 @@ int fn_006c2b70(int *object, const char *server, long port)
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006c2c50
+void fn_006c2c50(int *object)
+{
+	if (object[0] != -1) {
+		shutdown(object[0], 2);
+		closesocket(object[0]);
+	}
+	object[1] = 2;
+	fn_006c2b60((char **)(object + 0x108 / 4));
+	fn_006c2b60((char **)(object + 0x114 / 4));
+	free((void *)object[0x120 / 4]);
+	free((void *)object[0x124 / 4]);
+	free((void *)object[0x128 / 4]);
+	free((void *)object[0x12c / 4]);
+	free((void *)object[0x130 / 4]);
+	free((void *)object[0x134 / 4]);
+	free((void *)object[0x138 / 4]);
+	free((void *)object[0x13c / 4]);
+	for (int i = 0; i < object[0x144 / 4]; i++)
+		free(((void **)object[0x140 / 4])[i]);
+	free((void *)object[0x140 / 4]);
+}
+
 void fn_006c2d50(int *object);
 void fn_006c2f60(int *object);
 
