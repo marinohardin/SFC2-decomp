@@ -444,3 +444,17 @@ void fn_006c5cb0(int chat, void *callback, void *param)
 	args[2] = (int)param;
 	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5cf0, args);
 }
+
+void fn_006c5f90(void *entry, void *data);
+
+// FUNCTION: STARFLEETOP 0x006c5f10
+void fn_006c5f10(int chat, const char *nick, const char *user, const char *host)
+{
+	char key[184];
+	int args[3];
+	strcpy(key, nick);
+	args[0] = (int)key;
+	args[1] = (int)user;
+	args[2] = (int)host;
+	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5f90, args);
+}
