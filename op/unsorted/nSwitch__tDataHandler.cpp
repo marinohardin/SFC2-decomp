@@ -14,6 +14,38 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 {
 }
 
+// MATCH-ONLY: the SDK's smart pointer assignments, defined here because SmartPtr.h only
+// declares them; the original inlines them.
+template< typename tnPtr >
+inline tnPtr* tConstSmartPtr<tnPtr>::operator=( const tnPtr* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject != NULL )
+		{
+			fObject->Release();
+		}
+
+		if( pPtr )
+		{
+			fObject = const_cast<tnPtr*>( pPtr );
+			fObject->AddRef();
+		}
+		else
+		{
+			fObject = NULL;
+		}
+	}
+
+	return fObject;
+}
+
+template< typename tnPtr >
+inline tnPtr* tSmartPtr<tnPtr>::operator=( tnPtr* pPtr )
+{
+	return tConstSmartPtr<tnPtr>::operator=( pPtr );
+}
+
 // The destructor of f_04 is inlined into ~tDataHandler.
 inline tOptex::~tOptex()
 {
@@ -91,8 +123,6 @@ void nSwitch::tDataHandler::fn_0071d090( int32u arg )
 void nSwitch::tDataHandler::fn_0071d0a0( tSmartPtr<tAddress> address )
 {
 	f_58 = true;
-	// HYPOTHESIS: the original inlined the smart pointer's pointer assignment here; SmartPtr.h
-	// declares it without a body, so the build calls it out of line.
 	fMyAddress = address.Get();
 }
 
