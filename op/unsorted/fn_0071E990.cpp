@@ -103,6 +103,7 @@ template<> class tConstSmartPtr<tLanguageTag>
 {
 public:
 	tConstSmartPtr( const tLanguageTag* pObject );
+	~tConstSmartPtr();
 
 protected:
 	tLanguageTag* fObject;
@@ -146,9 +147,17 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
-// HYPOTHESIS: every byte agrees; the differences are the names of two callees. A fuzzy library match
-// gives the guard's destructor (0x00429a18) to another class, and the pointer to this object that
-// vfunction2 takes is built by the shared body 0x007227b0 under the name of its own type.
+// MATCH-ONLY: the connection's slot 1 (vfunction2) with its first argument, the pointer to this object, under
+// the name of the shared constructor (0x007227b0).
+class fn_0071eb90_connection
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction2( tConstSmartPtr<tLanguageTag> param_1, int param_2 );
+};
+
+// HYPOTHESIS: every byte agrees; the one difference is a callee's name. A fuzzy library match gives
+// the guard's destructor (0x00429a18, claimed in unsorted/tClientCharacter.cpp) to another class.
 // FUNCTION: STARFLEETOP 0x0071eb90
 nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe ) :
 	field_10( 0 ),
@@ -174,7 +183,7 @@ nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objec
 	{
 		// MATCH-ONLY: the smart pointer's access is folded with tSFCStream::mGetVersionNumber
 		// (0x006d2800), the name the linked program's call has.
-		( (tInterSwitchConnection*)( (tSFCStream*)&fpDefaultPipe )->mGetVersionNumber() )->vfunction2( this, 0 );
+		( (fn_0071eb90_connection*)( (tSFCStream*)&fpDefaultPipe )->mGetVersionNumber() )->vfunction2( (tLanguageTag*)this, 0 );
 		fpDefaultPipe.Get()->vfunction7();
 	}
 }
