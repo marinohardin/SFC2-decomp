@@ -62,8 +62,11 @@ public:
 	// HYPOTHESIS: hand the name at this index of field_e8 to fn_004d3331 and fn_004d3340.
 	void fn_005ff5bb( long index );
 	void fn_005ff61b( long index );
-	// HYPOTHESIS: 0x005ff35b passes it such an index and what a ship cache answers.
+	// HYPOTHESIS: 0x005ff35b passes it such an index and what a ship cache answers. The function
+	// pops four words, so its real form is the second one: the 100.0 and 0.0 that 0x005ff35b's text
+	// hands to 0x00541a1a are its last two arguments. The first form is only for that call.
 	void fn_005ff505( long index, float value );
+	void fn_005ff505( long index, float value, float param_3, float param_4 );
 
 protected:
 	fn_005717f7_vector field_d8;

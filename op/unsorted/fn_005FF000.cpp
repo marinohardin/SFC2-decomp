@@ -223,6 +223,21 @@ void tPlayerInfoPanel::fn_005ff451()
 }
 #pragma inline_depth()
 
+// HYPOTHESIS: gives the gauge at this index of field_f8 its two limits and its value, then
+// refreshes it.
+// FUNCTION: STARFLEETOP 0x005ff505
+void tPlayerInfoPanel::fn_005ff505( long index, float value, float param_3, float param_4 )
+{
+	tOptex::tGuard guard( &field_b8 );
+	if( fn_005ff141_size( field_f8 ) != 0 )
+	{
+		( (tGauge*)field_f8.m_first[index] )->fn_004c4162( param_4 );
+		( (tGauge*)field_f8.m_first[index] )->fn_004c40f4( param_3 );
+		( (tGauge*)field_f8.m_first[index] )->vfunction41( value );
+		( (tGauge*)field_f8.m_first[index] )->vfunction42();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005ff5bb
 void tPlayerInfoPanel::fn_005ff5bb( long index )
 {
