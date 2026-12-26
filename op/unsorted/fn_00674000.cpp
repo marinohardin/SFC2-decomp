@@ -24,6 +24,7 @@ extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message, ... );
 
 tVisObject *fn_00683dd0( const char *name );	// HYPOTHESIS: makes the object of a class name
+int fn_00675ec0( const tString &name );	// HYPOTHESIS: the asset id of a name
 tVisObject *fn_00685320( int kind, int id );	// HYPOTHESIS: makes the object of an asset's kind
 
 inline tVisObject *c_00c690d0_Object::fn_00674840( int id, c_00c690d0_Object *parent, int a, int b, int c )
@@ -295,4 +296,27 @@ void tMainStage::fn_00674a30( class tNotifiee *notifiee, int id, tString &name )
 	}
 	else
 		( (fn_00674a30_map *)&m48c )->insert( fn_00674a30_map::value_type( id, notifiee ) );
+}
+
+// HYPOTHESIS: connects a notifiee to the object a name gives; what follows the first '.' names the
+// part of the object to connect to.
+// FUNCTION: STARFLEETOP 0x00674c20
+bool fn_00674c20( tNotifiee *aNotifiee, const char *aName )
+{
+	tString part;
+	tString name( aName );
+	unsigned int dot = name.find( '.' );
+	if ( dot < (unsigned int)name.mStrLen() )
+	{
+		part = name.substr( dot + 1 );
+		name = name.substr( 0, dot );
+	}
+	int id = fn_00675ec0( name );
+	if ( id )
+	{
+		if ( g_00c690d0 )
+			( (tMainStage *)g_00c690d0 )->fn_00674a30( aNotifiee, id, part );
+		return true;
+	}
+	return false;
 }
