@@ -20,6 +20,7 @@ class fn_00617e60_owner
 public:
 	void fn_00617e60( const void* pData, unsigned long size );
 	void fn_006184f0( fn_00617e60_Block* pBlock );
+	void fn_00618560();
 	char fPad[0xb0];
 	std::list< fn_00617e60_Block* > fB0;
 	char fPadBC[0x1c];

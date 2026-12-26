@@ -10,6 +10,8 @@
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/fn_00617da0_owner.h"
 #include "unsorted/fn_00617e60_owner.h"
+#include "unsorted/fn_00616700_Entry.h"
+#include "unsorted/fn_00618850_owner.h"
 
 extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
 
@@ -170,6 +172,30 @@ void fn_00617e60_owner::fn_006184f0( fn_00617e60_Block* pBlock )
 	LeaveCriticalSection( &f168 );
 }
 
+// Deletes the blocks kept in the list and empties it.
+// FUNCTION: STARFLEETOP 0x00618560
+void fn_00617e60_owner::fn_00618560()
+{
+	EnterCriticalSection( &f168 );
+	for ( std::list< fn_00617e60_Block* >::iterator it = fB0.begin(); it != fB0.end(); ++it )
+		delete *it;
+	fB0.clear();
+	LeaveCriticalSection( &f168 );
+}
+
+// FUNCTION: STARFLEETOP 0x00618780
+fn_00616700_Entry::fn_00616700_Entry()
+	: f18( 0 ), fProvider( 0 ), f20( 0 )
+{
+}
+
+// MATCH-ONLY: the cast gives the provider the virtual destructor of its base class.
+// FUNCTION: STARFLEETOP 0x006187d0
+fn_00616700_Entry::~fn_00616700_Entry()
+{
+	delete (fn_00618850_owner*)fProvider;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00618830_owner
 {
@@ -203,29 +229,6 @@ void fn_00618840_owner::fn_00618840(char a1)
 }
 
 #include <string.h>
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence (vftable 0x007b662c).
-class fn_00618850_elem
-{
-public:
-	int	m_0;
-	int	m_4;
-	int	m_8;
-	int	m_c;
-};
-
-class fn_00618850_owner
-{
-public:
-	fn_00618850_owner(const fn_00618850_elem * a1, int a2, const void * a3, int a4);
-	virtual ~fn_00618850_owner();
-
-	int	m_4;
-	fn_00618850_elem	m_8;
-	char	m_18;
-	void *	m_1c;
-	int	m_20;
-};
 
 // FUNCTION: STARFLEETOP 0x00618850
 fn_00618850_owner::fn_00618850_owner(const fn_00618850_elem * a1, int a2, const void * a3, int a4)

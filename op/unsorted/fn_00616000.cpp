@@ -198,15 +198,14 @@ public:
 	void fn_00618d60( std::vector< c_004329af_entry >* pEntries );
 };
 
-// HYPOTHESIS: the value kept in the map under key 3 (the modem); +0x1c holds its provider.
-class fn_00616700_Entry
-{
-public:
-	// HYPOTHESIS: 0x006187d0 is its destructor; 0x00616fd0 calls it before deleting the entry.
-	~fn_00616700_Entry();
-	char fPad[0x1c];
-	fn_00616700_Provider* fProvider;
-};
+#include "unsorted/fn_00616700_Entry.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the player data 0x00616d30 reads (0x24 bytes); the implicit assignment copies
 // the members one by one and the trailing bytes in a loop.
