@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#define fn_00692000_cpp	// MATCH-ONLY: see unsorted/tSurface.h
 #include "unsorted/tDrawHTML.h"
 #include "unsorted/tFontDraw.h"
 #include "unsorted/tSurface.h"
@@ -177,6 +178,40 @@ bool tSurface::fn_00692950( const tRect *rect, int color, int font, const unsign
 	int y = box.top;
 	int width = box.right - box.left;
 	width = width >= 0 ? width : 0;
+	tUniFont uniFont( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	tFontDraw::eFontDrawFmt format = fn_00692e50( font );
+	uniFont.mSetFontID( fn_00692e40( font ) );
+	tFontDraw::mDrawString( 16, field_70, pixels, clip, x, y, color, text, uniFont, width, format, &box, 1, -1 );
+	return true;
+}
+
+// Draws a text inside a rectangle, starting at an offset from its top left corner.
+// FUNCTION: STARFLEETOP 0x00692b40
+bool tSurface::fn_00692b40( const tRect *rect, int dx, int dy, int color, int font, const unsigned short *text, const tRect *area )
+{
+	if ( !field_60 )
+		return false;
+	tGLRectI clip;
+	if ( area )
+	{
+		fn_006927e0_Set( clip, area->left, area->top, area->right, area->bottom );
+		fn_006927e0_Clip( clip, field_64.left, field_64.top, field_64.right, field_64.bottom );
+	}
+	else
+		fn_006927e0_Set( clip, field_64.left, field_64.top, field_64.right, field_64.bottom );
+	// As in 0x00692950, the original tests the address of the parameter.
+	if ( !&rect )
+		( (tRect *)rect )->mSet( field_64.left, field_64.top, field_64.right, field_64.bottom );
+	tGLRectI box;
+	fn_006927e0_Set( box, rect->left, rect->top, rect->right, rect->bottom );
+	fn_006927e0_Clip( clip, box.left, box.top, box.right, box.bottom );
+	if ( fn_006927e0_IsEmpty( clip ) )
+		return false;
+	void *pixels = field_60;
+	int x = box.left + dx;
+	int y = box.top + dy;
+	int width = box.right - box.left;
+	width = ( width >= 0 ? width : 0 ) - dx;
 	tUniFont uniFont( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
 	tFontDraw::eFontDrawFmt format = fn_00692e50( font );
 	uniFont.mSetFontID( fn_00692e40( font ) );

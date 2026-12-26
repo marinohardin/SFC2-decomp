@@ -28,6 +28,11 @@ public:
 	// HYPOTHESIS: 0x00692950 draws a text in a rectangle, in a colour and a font.
 	bool fn_00692950( const tRect *rect, int color, int font, const unsigned short *text, const tRect *area );
 
+#ifdef fn_00692000_cpp	// MATCH-ONLY: seen by its own unit alone, so that no other unit's code changes
+	// HYPOTHESIS: 0x00692b40 does the same, starting at an offset inside the rectangle.
+	bool fn_00692b40( const tRect *rect, int dx, int dy, int color, int font, const unsigned short *text, const tRect *area );
+#endif
+
 	void *field_60;
 	tRect field_64;
 	tPoint field_6C;
