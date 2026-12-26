@@ -134,6 +134,9 @@ public:
 	fn_0060f950_Object();
 	~fn_0060f950_Object();
 	fn_0060f950_Object* fn_0060fce0( unsigned char flags );
+	// HYPOTHESIS: slot 2 of the vtable, which 0x004325a9 calls with a connection's name; returns 0
+	// on success and 8 when a connection is already chosen.
+	int fn_006104d0( fn_0060f640_str* name );
 
 	bool				field_04;
 	fn_00432c88_Object	field_08;

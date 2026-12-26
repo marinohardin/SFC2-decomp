@@ -13,6 +13,8 @@
 #define fn_0060f950_Object_DESTRUCTOR	// MATCH-ONLY: for 0x00610000
 #include "unsorted/fn_0060f950_Object.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
+#include "unsorted/fn_00616000_Error.h"
+#include "unsorted/fn_00618830_owner.h"
 
 extern c_tNetControl_8D00 *g_00c3b628;
 
@@ -58,6 +60,69 @@ fn_0060f950_Object::~fn_0060f950_Object()
 	DeleteCriticalSection( &field_180 );
 	DeleteCriticalSection( &field_198 );
 	CoUninitialize();
+}
+
+void fn_006123b0( const char* pText );
+
+typedef std::map<long, long> fn_006104d0_map;
+
+// MATCH-ONLY: for 0x006104d0, which calls the library's insert (0x006135a0) and expands the rest.
+template<> fn_006104d0_map::_Imp::_Pairib fn_006104d0_map::_Imp::insert( const value_type& _V );
+
+// HYPOTHESIS: the string class's comparison with a C string, expanded wherever it is used: the
+// original builds a named string, compares and destroys it before it tests the result.
+inline bool fn_006104d0_equal( const fn_0060f640_str& a, const char* b )
+{
+	fn_0060f640_str other( b );
+	return a.fn_0060f6f0( other );
+}
+
+// MATCH-ONLY: map's operator[] for 0x006104d0, written as the tree's insert; through the map, VC6
+// leaves calls to the library's small functions that the original does not have.
+inline long& fn_006104d0_at( fn_006104d0_map::_Imp& tree, const long& key )
+{
+	fn_006104d0_map::_Imp::_Pairib result = tree.insert( fn_006104d0_map::value_type( key, long() ) );
+	return ( *result.first ).second;
+}
+
+// HYPOTHESIS: the map at +0x5c holds a description for each kind of connection (0x006135a0 is
+// map<long, long>'s insert). An unknown name leaves the pointer unset, as in the original.
+// FUNCTION: STARFLEETOP 0x006104d0
+int fn_0060f950_Object::fn_006104d0( fn_0060f640_str* name )
+{
+	if ( field_40 )
+		return 8;
+	fn_00618830_owner *connectionDescription;
+	if ( fn_006104d0_equal( *name, "IP" ) )
+		connectionDescription = (fn_00618830_owner *)fn_006104d0_at( *(fn_006104d0_map::_Imp *)&field_5c, 1 );
+	else if ( fn_006104d0_equal( *name, "IPX" ) )
+		connectionDescription = (fn_00618830_owner *)fn_006104d0_at( *(fn_006104d0_map::_Imp *)&field_5c, 2 );
+	else if ( fn_006104d0_equal( *name, "Modem" ) )
+		connectionDescription = (fn_00618830_owner *)fn_006104d0_at( *(fn_006104d0_map::_Imp *)&field_5c, 3 );
+	else if ( fn_006104d0_equal( *name, "Serial" ) )
+		connectionDescription = (fn_00618830_owner *)fn_006104d0_at( *(fn_006104d0_map::_Imp *)&field_5c, 4 );
+	else if ( fn_006104d0_equal( *name, "Null" ) )
+	{
+		field_40 = 5;
+		return 0;
+	}
+	else if ( fn_006104d0_equal( *name, "DPSim" ) )
+		connectionDescription = (fn_00618830_owner *)fn_006104d0_at( *(fn_006104d0_map::_Imp *)&field_5c, 6 );
+	try
+	{
+		if ( connectionDescription == 0 )
+			throw fn_00616000_Error( "connectionDescription", fn_00619a20_Context() );
+		if ( !connectionDescription->fn_00618830() )
+			throw fn_00616000_Error( "connectionDescription->mIsValid()", fn_00619a20_Context() );
+		if ( field_40 == 0 )
+			field_40 = connectionDescription->m_18;
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+		return 2;
+	}
+	return 0;
 }
 
 // HYPOTHESIS: the error class with vtable 0x007b65f0, which has no name in the exe. It is the class
