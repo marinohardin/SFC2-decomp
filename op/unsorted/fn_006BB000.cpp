@@ -157,3 +157,26 @@ int fn_006bbaa0(void **connection, int **out, int type)
 	*out = data;
 	return 0;
 }
+
+int fn_006bf930(void **connection, int type, void *data, fn_006bf930_request **out, int flags, void *callback, void *param);
+int fn_006ba580(void **connection, int id);
+
+// FUNCTION: STARFLEETOP 0x006bbb40
+int fn_006bbb40(void **connection, int *data, int blocking, void *callback, void *param)
+{
+	int *state = (int *)*connection;
+	state[0x1f4 / 4]++;
+	fn_006bf930_request *request;
+	int result = fn_006bf930(connection, 3, data, &request, blocking, callback, param);
+	if (result)
+		return result;
+	result = fn_006bb930(connection, request);
+	if (result)
+		return result;
+	if (((int *)request)[2]) {
+		result = fn_006ba580(connection, ((int *)request)[6]);
+		if (result)
+			return result;
+	}
+	return 0;
+}
