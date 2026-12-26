@@ -1,3 +1,6 @@
+#include <windows.h>
+#include <string.h>
+
 #include "unsorted/twView3DMgrDLL.h"
 #include "unsorted/tApp3dBase.h"
 #include "unsorted/twDLLMgrBase.h"
@@ -9,6 +12,18 @@ extern twDLLMgrBase gDLLMgr;
 // 0x006a2f10, the release function behind tBaseItemBag's operator delete. Declared here: in
 // texBmp.h it moves the code of mReadPCX (0x006a5f50).
 void _dmpFree( void *ptr );
+
+int tView3D_GetVersion();    // 0x006b5fe0
+
+// The SDK library's symbol of 0x006a66d0.
+unsigned char EnumCallback( twDLLMgrBase::tDLLInfo *info, void *data );
+
+// The caller's callback, which EnumCallback calls.
+extern unsigned char (*g_00c7c1e4)( tView3DInfo *, void * );
+// The names of the DLL's version, information and creation functions.
+extern const char *g_00884b30;
+extern const char *g_00884b34;
+extern const char *g_00884b38;
 
 // The last unlock releases the pixel and palette buffers that mLock filled.
 // FUNCTION: STARFLEETOP 0x006a6500
@@ -36,6 +51,43 @@ unsigned char tTexBmp::mUnlock( void )
 		}
 	}
 	return true;
+}
+
+// Looks for the view DLLs in the default folders, then in a dmp3d folder beside the current one,
+// then in \work\dmp3d.
+// FUNCTION: STARFLEETOP 0x006a65d0
+void twView3DMgrDLL::mActivate( void )
+{
+	if( !gDLLMgr.mInit( 0, "dmp3dDLL_Release", "dmp3d_*.dll" ) )
+	{
+		char path[260];
+		if( GetCurrentDirectoryA( sizeof( path ) - 1, path ) )
+		{
+			char *slash = strrchr( path, '\\' );
+			if( slash )
+			{
+				strcpy( slash, "\\dmp3d" );
+				if( !gDLLMgr.mInit( path, "dmp3dDLL_Release", "dmp3d_*.dll" ) )
+					gDLLMgr.mInit( "\\work\\dmp3d", "dmp3dDLL_Release", "dmp3d_*.dll" );
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006a6690
+unsigned char twView3DMgrDLL::mEnumerate( unsigned char (*param_1)( tView3DInfo *, void * ), void *param_2 )
+{
+	g_00c7c1e4 = param_1;
+	return gDLLMgr.mEnumerate( g_00884b34, EnumCallback, param_2, g_00884b30, tView3D_GetVersion() );
+}
+
+// FUNCTION: STARFLEETOP 0x006a6710
+tView3D *twView3DMgrDLL::mCreateView3D( tView3DInfo *pInfo )
+{
+	tView3D *view = (tView3D *)gDLLMgr.mCreateInterface( g_00884b38, pInfo->field_0104 );
+	if( view != 0 )
+		pInfo->field_0108 = view;
+	return view;
 }
 
 // FUNCTION: STARFLEETOP 0x006a6740

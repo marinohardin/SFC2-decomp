@@ -24,9 +24,8 @@ tCommandLineArgs::tCommandLineArgs()
 {
 }
 
-// MATCH-ONLY: the destructor (0x006fdd40) is implicit: its body is the member destructors. Its
-// inlined basic_string::_Tidy calls lack the toolchain's _FROZEN test (0x00708820), so it is unclaimed.
 // FUNCTION: STARFLEETOP 0x006fdd20
+// FUNCTION: STARFLEETOP 0x006fdd40
 tCommandLineArgs::~tCommandLineArgs()
 {
 }

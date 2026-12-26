@@ -11,31 +11,31 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/fn_00571ade_pair.h"
 
-// The tree whose iterator's _Inc (0x007133b0) the original shares between its trees.
-typedef std::map<nDatabase::tID, nDatabase::tDatabaseObject*>::_Imp fn_007133b0_tree;
-template<> void fn_007133b0_tree::iterator::_Inc();
+// The trees and their shared members are declared in unsorted/fn_007133b0_tree.h; empty lines keep
+// the line numbers.
+#include "unsorted/fn_007133b0_tree.h"
 
-// HYPOTHESIS: the library's single-element tree erase, for the tree of the value 0x00571ade
-// destroys; the original's key and compare are not shown by the erase.
-typedef std::set<fn_00571ade_pair>::_Imp fn_007064b0_tree;
 
-// MATCH-ONLY: its iterator's _Inc, by the shared copy the original calls.
-template<> inline void fn_007064b0_tree::iterator::_Inc()
-{
-	( (fn_007133b0_tree::iterator *)this )->_Inc();
-}
 
-// The database's index of objects by allocator, by the SDK library's names for 0x007061d0,
-// 0x007064b0 (its single-element erase) and 0x00706890 (its subtree erase).
-typedef std::map<long, std::vector<nDatabase::tDatabaseObject*> >::_Imp fn_007061d0_tree;
-template<> void fn_007061d0_tree::iterator::_Inc();
-template<> fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _P );
 
-// MATCH-ONLY: the original calls the value's destructor (0x00571ade) directly.
-template<> inline void fn_007061d0_tree::_Destval( _Tptr _P )
-{
-	( (fn_00571ade_pair *)_P )->~fn_00571ade_pair();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The library's range erase of that tree.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -191,23 +191,23 @@ template<> fn_007064b0_tree::iterator fn_007064b0_tree::erase( iterator _P )
 	return ( _P );
 }
 
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-struct fn_00706890_Node
-{
-    fn_00706890_Node* left;
-    fn_00706890_Node* parent;
-    fn_00706890_Node* right;
-    fn_00571ade_pair value;
-};
+// The tree is in unsorted/fn_00706890_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_00706890_Tree.h"
 
-class fn_00706890_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_00706890_Node* field_8;
-    void fn_00706890(fn_00706890_Node* node);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00706890
 void fn_00706890_Tree::fn_00706890(fn_00706890_Node* node)
@@ -220,13 +220,13 @@ void fn_00706890_Tree::fn_00706890(fn_00706890_Node* node)
     }
 }
 
-// MATCH-ONLY: the original's copy of the value's destructor (0x0070ca70) carries the name of the storage's
-// block map, whose value has the same code.
-typedef std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> fn_0070ca70_pair;
-template<> inline void fn_007133b0_tree::_Destval( _Tptr _P )
-{
-	( (fn_0070ca70_pair *)_P )->~fn_0070ca70_pair();
-}
+
+
+
+
+
+
+
 
 // The library's single-element tree erase, for the map from IDs to database objects: the node's value is
 // an ID and four bytes (its colour is at +0x20), and the step it calls is that map's (0x007133b0).
@@ -362,6 +362,9 @@ template<> fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _P )
 }
 
 // HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
+// MATCH-ONLY: the value's destructor (0x0070ca70) carries the name of the storage's block map, whose
+// value is 8-byte aligned; the pack keeps this tree's value at +0xc.
+#pragma pack(push, 4)
 struct fn_00706fa0_Node
 {
     fn_00706fa0_Node* left;
@@ -369,6 +372,7 @@ struct fn_00706fa0_Node
     fn_00706fa0_Node* right;
     std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock> value;
 };
+#pragma pack(pop)
 
 class fn_00706fa0_Tree
 {

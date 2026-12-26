@@ -55,6 +55,12 @@ fn_0074d8ad_Object g_00c7f880;
 namespace nDatabase
 {
 
+// FUNCTION: STARFLEETOP 0x006fa3f0
+tID::tID()
+	: fObjectID( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x006fa410
 tID::tID( int32u objectID )
 {

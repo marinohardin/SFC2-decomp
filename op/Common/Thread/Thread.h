@@ -196,10 +196,10 @@ public:
 // Operations
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
+	void AddCallstack( const tCallStack& callStack );
 	void ClearStackInfo();
-	void BuildCallStack();
-	void AddCallstack( const tCallStack& other );
 	void CompactStack();
+	void BuildCallStack();
 
 protected:
 // Types
@@ -212,6 +212,8 @@ protected:
 	int32u			fCallStackSize;
 	std::string		fCallStack[ kMaxStackTrace ];
 };
+
+std::ostream& operator<<( std::ostream& stream, tCallStack& callStack );
 
 // CLASS PURPOSE: A class that encapsulates threading
 class tThread

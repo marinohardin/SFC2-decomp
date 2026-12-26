@@ -7,18 +7,23 @@
 
 #pragma once
 
+#include <iosfwd>
+#include <map>
 #include <string>
+#include <vector>
 
 #include "Common/BaseTypes.h"
+#include "Common/Database/DatabaseID.h"
 #include "Common/DynamicAllocator.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Timer/Timer.h"
 #include "Common/MemberCallback.h"
-#include "unsorted/fn_005f3dfb_tree.h"
+#include "unsorted/std_deque.h"	// the game's own std::deque
 
 namespace nDatabase
 {
 
+class tDatabase;
 class tDatabaseObject;
 class tDatabaseObjectUpdate;
 
@@ -30,32 +35,127 @@ class tDatabaseStorage
 {
 public:
 	virtual ~tDatabaseStorage();
+
+	virtual void vfunction1();
+	// Slot 2, called by tDatabase's constructor (0x00703940) with the database.
+	// HYPOTHESIS: the name is that of tStreamDatabaseStorage's member with this parameter.
+	virtual void RecoverData( tDatabase* pDatabase );
 };
 
 class tStreamDatabaseStorage : public tDatabaseStorage
 {
 public:
 	tStreamDatabaseStorage( const std::string& name );
-	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
-	// (0x0070ca70); the members are not known, padded to the 4 bytes the tree's node gives it
-	// after the tID (its colour byte is at +0x20, read at 0x00706bab).
+	virtual ~tStreamDatabaseStorage();	// 0x0070b3f0
+
+	virtual void RecoverData( tDatabase* pDatabase );	// 0x0070bc80
+	virtual void Store( const tID& id );	// 0x0070bcf0
+	virtual tID AddToStorage( tDatabaseObject* pObject );	// 0x0070bf70
+	virtual void Free( tID id );	// 0x0070c490
+	virtual void CompactDatabaseFile();	// 0x0070b560
+
+	// The entry of the storage's index and of its free list, 0x28 bytes.
+	// HYPOTHESIS: the members' names and what field_24 is; the offsets and sizes are those
+	// CompactDatabaseFile and ReleaseObjectsFromMemory use, field_08 what SetStreamPos takes.
 	class tBlock
 	{
-		char				fPad_members[4];
+	public:
+		// The initial values are those ReadObjectsFromFile (0x0070b940) stores; it leaves field_24.
+		tBlock() : field_00( false ), field_04( 0 ), field_08( 0 ), field_20( 0 ) {}
+
+		std::streampos SetStreamPos( std::streampos pos );	// 0x0070b600
+
+		// HYPOTHESIS: inline accessors, whose names are not known. With plain member accesses VC6
+		// expands calls in CompactDatabaseFile and ReleaseObjectsFromMemory that the original makes.
+		void fn_0070b560_set00( bool value )	{ field_00 = value; }
+		void fn_0070b560_set04( int32u value )	{ field_04 = value; }
+		tDatabaseObject* fn_0070b630_get20() const	{ return field_20; }
+		bool fn_0070bd10_get00() const	{ return field_00; }
+		int32u fn_0070c400_get04() const	{ return field_04; }
+		std::streampos fn_0070c400_get08() const	{ return field_08; }
+		void fn_0070c400_set08( std::streampos value )	{ field_08 = value; }
+		void fn_0070bf70_set20( tDatabaseObject* value )	{ field_20 = value; }
+
+		bool				field_00;
+		int32u				field_04;
+		std::streampos		field_08;
+		tDatabaseObject*	field_20;
+		int32u				field_24;
 	};
 
+protected:
+	void ReleaseObjectsFromMemory();	// 0x0070b630
+	void CreateFileA();	// 0x0070b740
+	void ReadObjectsFromFile();	// 0x0070b940
+	void SaveObjectsToFile();	// 0x0070bd10
+	void SaveBlock( std::ofstream& file, tBlock& block );	// 0x0070c100
+	bool FindBlockInFreeList( tBlock& block, int32u size );	// 0x0070c400
+
 private:
-	// HYPOTHESIS: members unknown; padded to the 0x40 bytes the original allocates for this
-	// class (New and Load).
-	char					fPad_members[0x40 - sizeof( tDatabaseStorage )];
+	// HYPOTHESIS: a node of the tree whose head is at +0x20, as 0x0070bc80 walks it (the _Isnil
+	// form of VC6's _Tree). Only the object pointer in its value is known.
+	struct tObjectNode
+	{
+		tObjectNode*		_Left;
+		tObjectNode*		_Parent;
+		tObjectNode*		_Right;
+		char				field_0c[0x34];
+		tDatabaseObject*	field_40;
+		char				field_44[4];
+		char				_Color;
+		char				_Isnil;
+	};
+
+	// The increment of that tree's iterator.
+	static void Inc( tObjectNode*& _Ptr )
+	{
+		if ( !_Ptr->_Right->_Isnil )
+		{
+			tObjectNode* _P = _Ptr->_Right;
+			while ( !_P->_Left->_Isnil )
+				_P = _P->_Left;
+			_Ptr = _P;
+		}
+		else
+		{
+			tObjectNode* _P;
+			while ( _Ptr == (_P = _Ptr->_Parent)->_Right )
+				_Ptr = _P;
+			if ( _Ptr->_Right != _P )
+				_Ptr = _P;
+		}
+	}
+
+	// MATCH-ONLY: RecoverData walks the index from its head node, the tree's first pointer (+0x20).
+	tObjectNode* fn_0070bc80_head()	{ return *(tObjectNode**)( (char*)&field_1c + 4 ); }
+	__declspec( property( get = fn_0070bc80_head ) ) tObjectNode* field_20;
+
+	// HYPOTHESIS: the members' names; field_18 is not known. The types are those the destructor
+	// (0x0070b3f0) destroys, up to the 0x40 bytes the original allocates (New and Load).
+	bool					field_04;	// the destructor compacts the file when it is set
+	std::string				field_08;
+	int32u					field_18;
+#if !defined( fn_007073a0_OPAQUE_INDEX )
+	std::map< tID, tBlock >	field_1c;
+	std::vector< tBlock >	field_30;
+#else
+	// MATCH-ONLY: unsorted/fn_00707000.cpp specializes the map's pair (0x007073a0) after this class,
+	// which VC6 refuses once a map member has instantiated it.
+	char					field_1c[0x14];
+	char					field_30[0x10];
+#endif
 };
+
+std::istream& operator>>( std::istream& input, tStreamDatabaseStorage::tBlock& block );	// 0x0070ac90
+
+typedef char tStreamDatabaseStorage_size_is_0x40[sizeof( tStreamDatabaseStorage ) == 0x40 ? 1 : -1];
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
-// slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. Slots 1, 3 to 5, 8 and 9
-// are not named yet; slot 8 returns a long (read at 0x005715f0). The members are those the
-// constructor (0x00703940) and the rebuilt member templates read: the optex at +0x4 and the
-// storage at +0x40; the rest is padding up to the size New allocates (0x68).
+// slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. GetObjectA, RecordLock
+// and CompactLocks are slots 8, 11 and 12 of the vtable at 0x007bb4a4. Slots 1, 3 to 5, 9 and
+// 10 are not named here yet. The members are those the constructor (0x00703940) initializes, up
+// to the size New allocates (0x68).
 class tDatabase
 {
 public:
@@ -69,15 +169,17 @@ public:
 		bool operator<( int32u lockID ) const;	// 0x00703920
 		bool operator==( int32u lockID ) const;	// 0x00703930
 
-	protected:
-		bool				field_00;	// the constructor sets it
+		// HYPOTHESIS: public, since tDatabase::OnTick (0x00703ea0) uses them directly.
+		bool				field_00;	// the constructor sets it, OnTick clears it on a timeout
 		int32u				field_04;	// what the operators compare
-		long				field_08;
+		long				field_08;	// OnTick compares it with the current time
 		tDatabaseObject*	field_0c;
 	};
 
 	tDatabase( tDatabaseStorage* storage );
 	virtual ~tDatabase();
+
+	void RecoverObjectFromStorage( tDatabaseObject* pObject );	// 0x00705780
 
 	virtual void vfunction1();
 	virtual void RemoveObjectFromDB( tDatabaseObject* pObject );
@@ -86,22 +188,28 @@ public:
 	virtual void vfunction5();
 	virtual void UnLock( tDatabaseObject* pObject );
 	virtual void UpdateObject( const tDatabaseObjectUpdate& update, bool unlock = true );
-	virtual long vfunction8( long param_1 );
+protected:
+	virtual const tDatabaseObject* GetObjectA( const tID& id ) const;	// 0x00704120
+public:
 	virtual void vfunction9();
 
 protected:
+	virtual void vfunction10();
+	virtual void RecordLock( int32u lockID, tDatabaseObject* pObject );	// 0x00704fa0
+	virtual void CompactLocks();	// 0x00705690
+
+	void OnTick( int32u context );	// 0x00703ea0
 	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );
 
-	tOptex					fAccess;
-	char					fPad_after_access[0x2c - 4 - sizeof( tOptex )];
-	// The name is the exe's assertion text at 0x00570578. HYPOTHESIS: the type, a map from tID to
-	// tDatabaseObject*, under the tree its find (0x0055b3e1) is claimed on.
-	fn_005f3dfb_tree		fMasterIndex;
+	mutable tOptex			fAccess;	// GetObjectA, a const member, locks it
+	// The two maps' types are those the SDK library match gives their destructors (0x00703b10
+	// and 0x00703be0), in the order ~tDatabase shows. The first one's name is not recovered; the
+	// second's is the exe's assertion text at 0x00570578.
+	std::map< iAllocatorID, std::vector< tDatabaseObject* > >	field_18;
+	std::map< tID, tDatabaseObject* >	fMasterIndex;
 	tDatabaseStorage*		fDatabaseStorage;
 	int32u					fNextLockID;
-	// HYPOTHESIS: fLocks (the SDK's deque of tLockInfo) sits here; the destructor (0x00703cb0)
-	// releases a container at +0x48 with its count at +0x58, not modelled yet.
-	char					fPad_locks[0x5c - 0x48];
+	std::deque< tLockInfo >	fLocks;
 	tTimer*					fAlarm;
 	tMemberCallback< tDatabase, int32u >*	fAlarmCB;
 	bool					fSingleThreaded;

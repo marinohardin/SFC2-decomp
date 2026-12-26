@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_00571ade_pair.h"
+#define fn_007073a0_OPAQUE_INDEX	// MATCH-ONLY: the pair specialized below must not be instantiated yet
 #include "Common/Database/Database.h"
 
 namespace nDatabase { class tID; }

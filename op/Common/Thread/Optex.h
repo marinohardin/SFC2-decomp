@@ -39,6 +39,8 @@ public:
 	void Enter();
 	bool TryEnter();
 	void Leave();
+	// HYPOTHESIS: an inline test that the calling thread holds the optex; name not recovered.
+	bool fn_006fea44();
 
 protected:
 	void CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName );

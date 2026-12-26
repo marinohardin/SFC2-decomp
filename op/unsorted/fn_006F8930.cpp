@@ -3,10 +3,26 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define DATASTORE_BUFFER_READ_LINE	// MATCH-ONLY: StreamIn's inlined read throws with the original's line
+#include "Common/DateAndTime.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x006f8930
+void tDateAndTime::StreamIn( nDataStore::tInput& input )
+{
+	input >> fTime;
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

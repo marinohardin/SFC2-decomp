@@ -13,6 +13,7 @@
 struct HWND__;
 struct _GUID;
 struct _DDSURFACEDESC2;
+struct _DDPIXELFORMAT;
 struct IDirectDraw4;
 class CD3DFramework;
 struct tDDraw;
@@ -20,14 +21,16 @@ class tTexFace;
 struct tTexFormat;
 struct tTexSlot;
 struct tTexNode;
+struct IDirect3DTexture2;
 
 // HYPOTHESIS: the Direct3D device at +0x7f64, used through its C interface (explicit this
-// argument, stdcall slots); only the slots 0x0069e490 and 0x006ab380 call are named.
+// argument, stdcall slots); only the slots 0x0069e490, 0x006a8860 and 0x006ab380 call are named.
 struct tD3DViewMgr_Dev;
 
 struct tD3DViewMgr_DevVtbl
 {
-	void *slots[9];
+	void *slots[8];
+	long (__stdcall *EnumTextureFormats)(tD3DViewMgr_Dev *dev, long (__stdcall *callback)(_DDPIXELFORMAT *, void *), void *data);    // +0x20
 	long (__stdcall *BeginScene)(tD3DViewMgr_Dev *dev);    // +0x24
 	long (__stdcall *EndScene)(tD3DViewMgr_Dev *dev);    // +0x28
 	void *slots_2c[11];
@@ -35,6 +38,8 @@ struct tD3DViewMgr_DevVtbl
 	void *slots_5c[5];
 	long (__stdcall *DrawPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned long flags);    // +0x70
 	long (__stdcall *DrawIndexedPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned short *indices, unsigned long indexCount, unsigned long flags);    // +0x74
+	void *slots_78[8];
+	long (__stdcall *SetTexture)(tD3DViewMgr_Dev *dev, unsigned long stage, IDirect3DTexture2 *texture);    // +0x98
 };
 
 struct tD3DViewMgr_Dev
@@ -46,8 +51,8 @@ struct tD3DViewMgr_Dev
 // 0x006aa6d0), as its sibling tSWView3D's does, and its own members start where tView3DExt
 // ends (0x1f4c). The overrides declared here are those whose SDK symbols agree with the
 // signature tView3D gives the slot; the SDK names the others too (mAddRef 0x0069e2a0, mDispose
-// 0x0069e2b0, mBlendFunc 0x0069e700, mGetDstBlendCaps 0x0069e9b0, mCreateTexture 0x006a8930)
-// but tView3D declares those slots with other placeholder signatures.
+// 0x0069e2b0, mBlendFunc 0x0069e700, mGetDstBlendCaps 0x0069e9b0) but
+// tView3D declares those slots with other placeholder signatures; mCreateTexture is fn_006a8930.
 // The size is 0x8010, the allocation the view's creator makes (tView3DExt.h).
 class tD3DViewMgr : public tView3DExt {
 public:
@@ -113,9 +118,11 @@ protected:
 	unsigned char mInitD3D(HWND__ *, _GUID *, _GUID *, _DDSURFACEDESC2 *, unsigned char, unsigned char);    // 0x0069d3f0
 	void mInitView3D(const tGLRectI *);    // 0x0069df50
 	void mDoneD3D();    // 0x0069e040
+	long mEnumTexFmtsCallback( const _DDPIXELFORMAT &format );    // 0x006a85f0
+	static long __stdcall _mEnumTexFmtsCallback(_DDPIXELFORMAT *, void *);    // 0x006a8740
 	unsigned char mInitTextures();    // 0x006a8770
-	void mDoneTextures();    // 0x006a87a0
 	unsigned char mRestoreTextures();    // 0x006a93a0
+	void mDoneTextures();    // 0x006a87a0
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
 
 	static long __stdcall mWndProcStub(HWND__ *, unsigned int, unsigned int, long);    // 0x0069ed10

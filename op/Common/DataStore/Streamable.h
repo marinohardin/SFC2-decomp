@@ -33,7 +33,7 @@ public:
 		// MATCH-ONLY: the SDK header has no copy constructor; the compiler's implicit one
 		// (thrown by value in operator>>) is written out so that it can carry its address.
 		tCRCFailed( const tCRCFailed& other );
-		virtual ~tCRCFailed();
+		// MATCH-ONLY: no destructor declared; the original's (0x006f8cd0) is the implicit one.
 
 		virtual void ReportException( const char* caughtDescription = NULL );
 

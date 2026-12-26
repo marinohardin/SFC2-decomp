@@ -1,6 +1,7 @@
 // Common/Log/LogStream.cpp
 
 #include "Common/BaseTypes.h"
+#include "Common/OSVersion.h"
 #include "Common/Thread/ThreadState.h"
 
 #include "Common/Log/LogStream.h"
@@ -49,15 +50,11 @@ tLogStream::tStreamBuf::tStreamBuf( tLog* eventLog )
 	, fAccess( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
 {}
 
-// MATCH-ONLY: the destructor (0x006fe620) is implicit; its two inlined basic_string::_Tidy calls
-// lack the toolchain's _FROZEN test (0x00708820), so it is unclaimed.
 // FUNCTION: STARFLEETOP 0x006fe600
+// FUNCTION: STARFLEETOP 0x006fe620
 tLogStream::tStreamBuf::~tStreamBuf()
 {}
 
-// The inlined basic_string::_Grow calls of assign and append lack the toolchain's _FROZEN test
-// (the library difference noted at 0x00708820), and the original's assign clears the length
-// before growing.
 // FUNCTION: STARFLEETOP 0x006fe720
 std::streamsize tLogStream::tStreamBuf::xsputn( const char* text, std::streamsize n )
 {
@@ -70,10 +67,12 @@ std::streamsize tLogStream::tStreamBuf::xsputn( const char* text, std::streamsiz
 	{
 		fCommand.assign( text, n );
 		RunCommand();
-		return n;
+	}
+	else
+	{
+		fEventBuffer.append( text, n );
 	}
 
-	fEventBuffer.append( text, n );
 	return n;
 }
 
@@ -97,6 +96,179 @@ void tLogStream::tStreamBuf::Report()
 	fLog->LogReport( fEventType, fEventBuffer.c_str(), 0, 0x400f0001, NULL );
 	fEventBuffer.erase();
 	LockAccess( false );
+}
+
+}
+
+// HYPOTHESIS: the SDK defines these members inline; LockAccess below expands all of them. The
+// name of the owner test is not recovered, so it carries the address of its expansion.
+inline bool tOptex::fn_006fea44()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fpSharedInfo->fThreadId == ::GetCurrentThreadId() )
+	{
+		return true;
+	}
+
+	return false;
+}
+
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
+}
+
+namespace nLog
+{
+
+// FUNCTION: STARFLEETOP 0x006fea30
+void tLogStream::tStreamBuf::LockAccess( bool lock )
+{
+	if( lock )
+	{
+		if( !fAccess.fn_006fea44() )
+		{
+			fAccess.Enter();
+		}
+	}
+	else
+	{
+		fAccess.Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006febb0
+void tLogStream::tStreamBuf::RunCommand()
+{
+	if( fCommand == "%%" )
+	{
+		Report();
+	}
+	else if( !fLockType )
+	{
+		if( fCommand == "%warning%" )
+			fEventType = tLog::kWarningEvent;
+		else if( fCommand == "%error%" )
+			fEventType = tLog::kErrorEvent;
+		else if( fCommand == "%info%" )
+			fEventType = tLog::kInformationEvent;
+		else if( fCommand == "%audit_success%" )
+			fEventType = tLog::kAuditSuccess;
+		else if( fCommand == "%audit_fail%" )
+			fEventType = tLog::kAuditFailure;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x006feda0

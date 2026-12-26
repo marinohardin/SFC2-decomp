@@ -83,13 +83,6 @@ tDatabaseObject::tDatabaseObject( iObjectVersion versionNumber )
 {
 }
 
-// FUNCTION: STARFLEETOP 0x006fa6b0
-tDatabaseObject::~tDatabaseObject()
-{
-	// HYPOTHESIS: the constructor allocates fLockEvent, so the destructor releases it.
-	delete fLockEvent;
-}
-
 // FUNCTION: STARFLEETOP 0x006fa6d0
 tDatabaseObject::tDatabaseObject( const tDatabaseObject& copy )
 	: fAlive( true )
@@ -230,6 +223,20 @@ inline void tOptex::Enter()
 namespace nDatabase
 {
 
+// FUNCTION: STARFLEETOP 0x006fa6b0
+// FUNCTION: STARFLEETOP 0x006faa50
+tDatabaseObject::~tDatabaseObject()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	delete fLockEvent;
+
+	if( fReferenceCount > 0 )
+	{
+		nLog::error << "A database object was deleted while it still had refrences" << nLog::report;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006fac20
 void tDatabaseObject::MakeReadOnly()
 {
@@ -280,6 +287,28 @@ void tDatabaseObject::RemoveFromDB()
 	fLockID = 0;
 	if( fLockEvent != NULL )
 		fLockEvent->Signal();
+}
+
+// FUNCTION: STARFLEETOP 0x006fb250
+bool tDatabaseObject::Lock( int32u lockId )
+{
+	tOptex::tGuard guard( &fAccess );
+
+// MATCH-ONLY: the validate below carries line 192 in the exe; the file's own numbering resumes after it.
+#line 192
+	validate( fLockEvent );
+#line 301
+	if( fLockID == 0 )
+	{
+		AddReference();
+		fLockEvent->Reset();
+		fLockID = lockId;
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 }
 
 #line 213

@@ -400,10 +400,7 @@ public:
 	{
 		return ( iterator( _Lbound( _Kv ) ) );
 	}
-	const_iterator lower_bound( const _K& _Kv ) const
-	{
-		return ( const_iterator( _Lbound( _Kv ) ) );
-	}
+	const_iterator lower_bound( const _K& _Kv ) const;	// defined below: 0x00704120 calls it (0x00706ed0)
 	iterator upper_bound( const _K& _Kv )
 	{
 		return ( iterator( _Ubound( _Kv ) ) );
@@ -682,6 +679,21 @@ template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
 _Tree<_K, _Ty, _Kfn, _Pr, _A>::_Paircc _Tree<_K, _Ty, _Kfn, _Pr, _A>::equal_range( const _K& _Kv ) const
 {
 	return ( _Paircc( const_iterator( _Lbound( _Kv ) ), const_iterator( _Ubound( _Kv ) ) ) );
+}
+
+template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
+_Tree<_K, _Ty, _Kfn, _Pr, _A>::const_iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::lower_bound( const _K& _Kv ) const
+{
+	// MATCH-ONLY: _Lbound written out. 0x00706ed0 holds the search itself, and only with the loop
+	// here does VC6 leave this a call in tDatabase::GetObjectA (0x00704120).
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_Y = _X, _X = _Left( _X );
+	return ( const_iterator( _Y ) );
 }
 
 template<class _K, class _Ty, class _Kfn, class _Pr, class _A>

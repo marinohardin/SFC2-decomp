@@ -9,8 +9,8 @@
 
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tGLSurface.h"
+#include "unsorted/tGLRectI.h"
 
-struct tGLRectI;
 
 // The vtable is 0x007b9780 (21 slots). Names and signatures are the SDK library's symbols at the
 // addresses below.
@@ -46,7 +46,7 @@ public:
 	virtual unsigned char mGetPaletteEntries( unsigned long start, unsigned long count, tGLRgbQuad *entries );    // +0x40 0x006b27c0
 
 	int field_0004;    // the reference count, 1 from the constructor
-	long field_0008[4];    // the bounds: 0, 0, width, height (mGetBounds returns them)
+	tGLRectI field_0008;    // the bounds: 0, 0, width, height (mGetBounds returns them)
 	tGLPixFmt field_0018;    // mGetPixFmt returns it
 	int field_0054;    // the lock count
 	void *field_0058;    // the pixels, handed out while locked

@@ -51,6 +51,8 @@ tThread::~tThread()
 
 #include "Common/Thread/WaitForObject.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
+#include <stdio.h>
 
 inline void tOptex::Leave()
 {
@@ -87,6 +89,76 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// HYPOTHESIS: the unit's switches; no symbol names them. The first two record and compact the call
+// stack of the thread that starts the work, the third catches what the work item throws, the last
+// shows the call stack of the caught exception in a message box.
+extern bool g_00c7fc46;
+extern bool g_00c7fc47;
+extern bool g_00c7fc48;
+extern bool g_00c7fc49;
+
+// The thread's own tThread, at offset 4 of the thread-local block. A placeholder name: the
+// variable's address is not in the symbol table.
+__declspec(thread) tThread* g_tls_0004;
+
+// The call stack recorded with the last exception (Common/FunctionWrapper.cpp).
+namespace nFunctionWrapper
+{
+	std::string GetExceptionCallstack();
+}
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Clear)();	// MATCH-ONLY: the SDK's empty nFunctionWrapper::ClearExceptionCallstack, folded with LogThreadEvent (0x006c9980)
+
+// MATCH-ONLY: the string inserter as the original's library writes it (the out-of-line copy is
+// 0x00404e8a), inlined in the handlers of 0x006ff710; the compiler's own <string> inserts c_str()
+// instead, and is chosen unless the call is qualified.
+inline std::ostream& operator<<( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->sputc( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
+
+// FUNCTION: STARFLEETOP 0x006ff250
+bool tThread::StartWork( iThreadCallback* workItem, int32 context )
+{
+	tOptex::tGuard guard( &fStartUpGuard );
+
+	// The validate reports line 0x3d of the original file.
+#line 61
+	validate( workItem );
+#line 133
+	if( fAlive == true && !fWorking )
+	{
+		fWorking = true;
+		fWorkItem = workItem;
+		fContext = context;
+		if( g_00c7fc46 )
+		{
+			if( g_tls_0004 != NULL )
+			{
+				tCallStack callStack( true );
+				callStack.AddCallstack( g_tls_0004->fCallStackOfCallingThread );
+				fCallStackOfCallingThread = callStack;
+			}
+			else
+			{
+				fCallStackOfCallingThread.ClearStackInfo();
+				fCallStackOfCallingThread.BuildCallStack();
+			}
+			if( g_00c7fc47 )
+			{
+				fCallStackOfCallingThread.CompactStack();
+			}
+		}
+		fWorktimeEvent.Signal();
+		return true;
+	}
+	return false;
+}
+
 // The validate below reports line 0x73 of the original file.
 #line 103
 // FUNCTION: STARFLEETOP 0x006ff4f0
@@ -104,7 +176,7 @@ void tThread::StopThread( int32u waitTime )
 		validate( result.Ready() );
 	}
 }
-
+#line 180
 // HYPOTHESIS: table at 0x0088c358 maps ThreadPriority to Win32 priority values.
 extern int g_0088c358[];
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority( void* thread, int priority );
@@ -144,10 +216,8 @@ bool tThread::Alive() const
 
 #include "Common/Thread/WaitForObject.h"
 
-// HYPOTHESIS: names of the two statics at 0x00c7fc48 and 0x00c7fc46.
-extern bool g_00c7fc48;
-extern bool g_00c7fc46;
-
+// HYPOTHESIS: short of exact in the tail only: the analysis starts a function of its own at
+// 0x006ff9dc, the code after the catch funclets, so the rebuilt tail scores as extra.
 // FUNCTION: STARFLEETOP 0x006ff710
 void tThread::fn_006ff710()
 {
@@ -166,13 +236,45 @@ void tThread::fn_006ff710()
 				{
 					fWorkItem->Callback( fContext );
 				}
+				catch( nException::tBaseException& exception )
+				{
+					char message[ 256 ];
+					sprintf( message, "Exception caught in tThread::Work() [Thread ID %d], and was thrown out.", ::GetCurrentThreadId() );
+					exception.ReportException( message );
+
+					const std::string callStack = nFunctionWrapper::GetExceptionCallstack();
+					::operator<<( nLog::error, callStack ) << nLog::report;
+					if( g_00c7fc49 )
+					{
+						::MessageBoxA( NULL, callStack.c_str(), "Error", MB_OKCANCEL );
+					}
+					( (fn_006c9980_Clear)LogThreadEvent )();
+				}
 				catch( ... )
 				{
-					// HYPOTHESIS: the original's handler formats a message into a 256 byte buffer
-					// (its frame has one); its content is not recovered.
-					char message[ 256 ];
-					message[ 0 ] = '\0';
-					OutputDebugStringA( message );
+					try
+					{
+						nLog::error << "tThread::Work() [Thread ID " << ::GetCurrentThreadId()
+							<< "] unhandled exception, closing down." << nLog::report;
+						if( g_tls_0004 != NULL )
+						{
+							g_tls_0004->fCallStackOfCallingThread.CompactStack();
+							nLog::error << g_tls_0004->fCallStackOfCallingThread << nLog::report;
+						}
+
+						const std::string callStack = nFunctionWrapper::GetExceptionCallstack();
+						::operator<<( nLog::error, callStack ) << nLog::report;
+						if( g_00c7fc49 )
+						{
+							::MessageBoxA( NULL, callStack.c_str(), "Error", MB_OKCANCEL );
+						}
+						( (fn_006c9980_Clear)LogThreadEvent )();
+					}
+					catch( ... )
+					{
+					}
+					HANDLE process = ::GetCurrentProcess();
+					::TerminateProcess( process, 1 );
 				}
 			}
 			else
@@ -187,4 +289,12 @@ void tThread::fn_006ff710()
 		fWorking = false;
 	}
 	fShutdownCompleteEvent.Signal();
+}
+
+// FUNCTION: STARFLEETOP 0x006ffa70
+unsigned int __stdcall tThread::ThreadProc( void* param )
+{
+	g_tls_0004 = (tThread*)param;
+	g_tls_0004->fn_006ff710();
+	return 0;
 }

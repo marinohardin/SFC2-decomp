@@ -132,8 +132,8 @@ public:
 	virtual void vfunction80(void *);
 	virtual unsigned char vfunction81(int, void **, bool);
 	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);
-	virtual tTexInfo *vfunction83(int, void *, int, int, int);
-	virtual tTexInfo *vfunction84(int);
+	virtual tGLSurface *mCreateTexture(long, const tGLPixFmt &, unsigned long, unsigned long, const tGLRgbQuad *);    // +0x148
+	virtual tGLSurface *mGetTexture(long);    // +0x14c
 	// +0x150 takes a texture handle and its surface (tSFCTexMgrEx::vfunction4).
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150
 	// +0x154 takes no arguments (tSWView3D's 0x0069f480 is 7 bytes); tSfcApp3d passes its

@@ -11,6 +11,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/Database/DatabaseObject.h"
 #include "Common/Database/Database.h"
+#include "unsorted/fn_005f3dfb_tree.h"
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tMetaMapHex.h"
 #include "Common/Database/Query.h"
@@ -241,9 +242,9 @@ void fn_0057013d_owner::fn_005704ae(const nDatabase::tQuery<tPreparedMissions> &
 void fn_0056c414_Database::fn_00570578( tServCharacter* character, tServCharacter* characterStore )
 {
 	tOptex::tGuard guard(&fAccess);
-	fn_005f3dfb_iterator object = fMasterIndex.fn_0055b3e1(character->GetID());
+	fn_005f3dfb_iterator object = ((fn_005f3dfb_tree&)fMasterIndex).fn_0055b3e1(character->GetID());
 #line 268 "../Common/Database/Database.h"
-	validate(object != fMasterIndex.end());
+	validate(object != ((fn_005f3dfb_tree&)fMasterIndex).end());
 #line 248 "fn_00570000.cpp"
 	nDatabase::tDatabaseObject *pObject = *(nDatabase::tDatabaseObject **)object.node->m14;
 	guard.Leave();
