@@ -4,6 +4,7 @@
 #include <stdlib.h>
 
 #include "unsorted/ParseSFCSoundTable.h"
+#include "unsorted/tEntity.h"
 #include "unsorted/fn_0050e501_owner.h"
 
 // FUNCTION: STARFLEETOP 0x0050df10
@@ -35,6 +36,13 @@ void ParseTabData::vfunction5( char param_1 )
 void ParseTabData::vfunction6( char param_1 )
 {
 	field_0012 = param_1;
+}
+
+// HYPOTHESIS: the pointer at +0x14 is what slot 8 answers; its two types are not reconciled.
+// FUNCTION: STARFLEETOP 0x0050df7a
+tObject_004b14db_slot8 *tEntity::vfunction8()
+{
+	return (tObject_004b14db_slot8 *)fField14;
 }
 
 // FUNCTION: STARFLEETOP 0x0050df7e

@@ -301,6 +301,14 @@ fn_0050de56_element *fn_0050d7a1_type::fn_0050d7a1( const char *param_1 )
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x0050d7d8
+long fn_0050cb59_object::fn_0050d7d8()
+{
+	if ( field_c && field_c != field_8 )
+		return field_c->field_38;
+	return field_0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050d7ed
 char fn_0050cb59_object::fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 )
 {

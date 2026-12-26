@@ -42,6 +42,14 @@ tAIData::tAIData(char param_1, int param_2)
 {
 }
 
+#include "unsorted/tETrait.h"
+
+// FUNCTION: STARFLEETOP 0x0052099d
+int tETrait::vfunction5( int aMode, tPoint3 *aPoint, float *aValue )
+{
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x005209db
 const char* tAIData::vfunction5()
 {
