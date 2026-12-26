@@ -250,6 +250,76 @@ void fn_00733610(char *pool)
 	*(DWORD *)(pool + 0xc4) = 0;
 }
 
+extern int g_0088e440;
+extern char g_0088e444[];
+extern char g_0088e460[];
+extern int g_00c7fe78;
+extern CRITICAL_SECTION g_00c819a0;
+extern DWORD (WINAPI *g_00c7fe84)(LPCRITICAL_SECTION section, DWORD count);
+extern unsigned long g_0088e330[67];
+
+// HYPOTHESIS: optional spin counts are obtained from KERNEL32 at run
+// time. Pool slots are indexed by the current thread ID modulo 67.
+// FUNCTION: STARFLEETOP 0x00733a00
+int fn_00733a00(char *pool)
+{
+	*(char **)(pool + 0xc8) = 0;
+	*(volatile int *)(pool + 0xc0) = 1;
+	unsigned short mode = *(volatile unsigned short *)(pool + 0x2a);
+	*(volatile int *)(pool + 0xc4) = 0;
+	if (!(mode & 2))
+	{
+		*(char **)(pool + 0xcc) = *(char **)(pool + 0xd0) = pool;
+		return 0;
+	}
+	if (!(mode & 0x4000))
+	{
+		if (g_0088e440)
+		{
+			g_00c7fe78 = fn_00733510();
+			g_00c7fe84 = (DWORD (WINAPI *)(LPCRITICAL_SECTION, DWORD))
+				GetProcAddress(GetModuleHandleA(g_0088e460), g_0088e444);
+			InitializeCriticalSection(&g_00c819a0);
+			if (g_00c7fe78 > 1)
+			{
+				g_00c7fe7c = 1;
+				*(long *)(pool + 0x1ec) = *(long *)(pool + 0x1f0) = 1;
+				g_00c7fe84 = 0;
+			}
+			else if (g_00c7fe84)
+			{
+				g_00c7fe84(&g_00c81980, 4000);
+				g_00c7fe84(&g_00c819a0, 100);
+			}
+			g_0088e440 = 0;
+		}
+		if (!g_00c7fe7c)
+		{
+			int i = g_00c7fe78 * 2;
+			if (i > 66)
+				i = 66;
+			*(long *)(pool + 0x1ec) = g_0088e330[i];
+			*(long *)(pool + 0x1f0) = g_0088e330[3];
+		}
+		*(long *)(pool + 0x1f4) = 0;
+		char **slot = (char **)(pool + 0xd4) + GetCurrentThreadId() % 67;
+		*slot = pool;
+		*(DWORD *)(pool + 0x1e0) = GetCurrentThreadId();
+		*(char ***)(pool + 0x1e4) = slot;
+		*(char **)(pool + 0xd0) = *(char **)(pool + 0xcc) = pool;
+		*(long *)(pool + 0x1e8) = 1;
+	}
+	else
+	{
+		*(char **)(pool + 0xcc) = 0;
+		*(DWORD *)(pool + 0x1e0) = 0;
+		*(char ***)(pool + 0x1e4) = 0;
+	}
+	if (g_00c7fe84)
+		g_00c7fe84((CRITICAL_SECTION *)(pool + 0xa0), 4000);
+	return 1;
+}
+
 extern char g_0088e800[];
 int __fastcall fn_00732810(FARPROC proc);
 int __stdcall fn_00733c90(int *report);
