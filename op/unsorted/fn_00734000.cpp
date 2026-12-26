@@ -59,6 +59,59 @@ char *__fastcall fn_00734820(char *pool, char *start, unsigned long size)
 	return fn_00734860(0, start, size, &g_0088e7b8, &g_00c7fe88);
 }
 
+extern unsigned long g_00c7fe8c;
+int __fastcall fn_00733b80(void *address, int error);
+char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *actual, unsigned long flags);
+
+// HYPOTHESIS: a 64K allocation supplies 16-byte list nodes. With no
+// destination list all its nodes are returned to the free chain.
+// FUNCTION: STARFLEETOP 0x00734860
+char *__fastcall fn_00734860(char *pool, char *start, unsigned long size, char **list, char **freeList)
+{
+	char *node = *freeList;
+	if (node)
+	{
+		if (!list)
+			return node;
+		*freeList = *(char **)(node + 4);
+	}
+	else
+	{
+		unsigned long bytes = 0x10000;
+		node = fn_007323b0(pool, 0, 0x10000, &bytes, 0);
+		if (!node)
+		{
+			fn_00733b80(0, 2);
+			return 0;
+		}
+		g_00c7fe8c += bytes;
+		node = (char *)(((unsigned long)node + 15) & ~15UL);
+		char *last = node + (bytes & ~15UL) - 16;
+		char *next = list ? node + 16 : node;
+		char *head = 0;
+		do
+		{
+			*(char **)(next + 4) = head;
+			head = next;
+			next += 16;
+		} while (head < last);
+		*freeList = head;
+	}
+	if (list)
+	{
+		char *after = *(char **)(*list + 8);
+		*(unsigned long *)(node + 0x0c) = size;
+		*(char **)node = start;
+		while (*(char **)after > start)
+			after = *(char **)(after + 8);
+		*(char **)(node + 8) = after;
+		*(char **)(node + 4) = *(char **)(after + 4);
+		*(char **)(*(char **)(after + 4) + 8) = node;
+		*(char **)(after + 4) = node;
+	}
+	return node;
+}
+
 // FUNCTION: STARFLEETOP 0x00734940
 void __fastcall fn_00734940(char *pool, char *node)
 {
@@ -118,7 +171,6 @@ char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
 }
 
 extern unsigned long g_00c7fe98;
-extern unsigned long g_00c7fe8c;
 extern unsigned long g_00c7fe90;
 unsigned long fn_00732710();
 int fn_007325c0(char *start, unsigned long size);
@@ -184,8 +236,6 @@ void fn_00734e70(char *pool, char *node)
 
 extern unsigned long g_0088e7dc;
 int fn_00732500(char *pool, char *start, unsigned long size, unsigned long flags, int trim);
-char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *actual, unsigned long flags);
-int __fastcall fn_00733b80(void *address, int error);
 
 // HYPOTHESIS: the requested length may change while extending the committed range.
 // FUNCTION: STARFLEETOP 0x00734ee0
