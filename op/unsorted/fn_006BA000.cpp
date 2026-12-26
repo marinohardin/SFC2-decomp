@@ -35,3 +35,22 @@ void fn_006ba750(char *dest, const char *src, int size)
 	strncpy(dest, src, size);
 	dest[size - 1] = 0;
 }
+
+// HYPOTHESIS: a field ends at the first character of its key.
+// FUNCTION: STARFLEETOP 0x006ba840
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length)
+{
+	char delimiter = *key;
+	const char *start = strstr(text, key);
+	if (!start)
+		return 0;
+	start += strlen(key);
+	int i;
+	for (i = 0; i < length - 1; ++i) {
+		if (!start[i] || start[i] == delimiter)
+			break;
+		value[i] = start[i];
+	}
+	value[i] = 0;
+	return 1;
+}
