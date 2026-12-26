@@ -12,6 +12,41 @@ unsigned long fn_0072f110(void *memory)
 	return fn_00731300(memory) & ~3UL;
 }
 
+extern unsigned long g_0088e2b8;
+extern char *g_00c7fe34;
+extern void (*g_00c7fe24)();
+char *fn_00731380();
+char *__stdcall fn_0072fff0(char *pool, unsigned long size, unsigned long flags);
+int fn_00731340(unsigned int size, int checkMode);
+
+// HYPOTHESIS: the callback at 0x00c7fe24 handles a failed allocation.
+// FUNCTION: STARFLEETOP 0x0072f150
+char *fn_0072f150(unsigned long size, unsigned long flags, char *pool)
+{
+	if (!size)
+		size = 1;
+	if (g_0088e2b8 & 8)
+		flags |= 1;
+	if (!g_00c7fe34)
+		fn_00731380();
+	for (;;)
+	{
+		if (!pool)
+			pool = g_00c7fe34;
+		if (pool)
+		{
+			char *block = fn_0072fff0(pool, size, flags);
+			if (block)
+				return block;
+		}
+		if (fn_00731340(size, 0))
+			continue;
+		if (!g_00c7fe24)
+			return 0;
+		g_00c7fe24();
+	}
+}
+
 extern unsigned long g_00c7fe98;
 unsigned long fn_00732710();
 unsigned long __fastcall fn_00734810(void *memory);
