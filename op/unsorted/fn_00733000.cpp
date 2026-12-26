@@ -9,6 +9,14 @@ extern HANDLE g_00c7fe60;
 
 extern CRITICAL_SECTION g_00c7fe38;
 
+// FUNCTION: STARFLEETOP 0x00733300
+int fn_00733300()
+{
+	InitializeCriticalSection(&g_00c7fe38);
+	EnterCriticalSection(&g_00c7fe38);
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x00733320
 void fn_00733320()
 {
