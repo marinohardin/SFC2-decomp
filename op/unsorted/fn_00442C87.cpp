@@ -125,3 +125,21 @@ bool tShipSystemManager::fn_00442d16( tObject_0041018e_arg *header, const unsign
 	}
 	return false;
 }
+
+extern char g_00840a6c[];
+
+// HYPOTHESIS: returns the address of the class's static map (0x00840a6c).
+// FUNCTION: STARFLEETOP 0x00442e97
+const tNetMsg::tMapItem *tNetMsg_kSetPercentage::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_00840a6c;
+}
+
+extern char g_00840a7c[];
+
+// HYPOTHESIS: returns the address of the class's static map (0x00840a7c).
+// FUNCTION: STARFLEETOP 0x00442e9d
+const tNetMsg::tMapItem *tNetMsg_kGetHealthOfSystem::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_00840a7c;
+}

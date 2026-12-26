@@ -39,6 +39,30 @@ void fn_0043c6a2_owner::fn_0043c6a2()
 	m_fc = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0043c6aa
+void tHelmOfficerSystem::fn_0043c6aa()
+{
+	field_fc = 3;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c6b5
+void tHelmOfficerSystem::fn_0043c6b5()
+{
+	field_fc = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c6c0
+void tHelmOfficerSystem::fn_0043c6c0()
+{
+	field_fc = 2;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c6cb
+void tHelmOfficerSystem::fn_0043c6cb()
+{
+	field_fc = 4;
+}
+
 // FUNCTION: STARFLEETOP 0x0043c6d6
 void tHelmOfficerSystem::fn_0043c6d6()
 {

@@ -131,6 +131,10 @@ public:
 		void vfunction3( nDataStore::tInput& input );
 		// HYPOTHESIS: a rate by index; 0x0045147a multiplies a fighter's value by it.
 		double fn_0045139e( long index );
+		// HYPOTHESIS: the same for the rates at +0x30, and the setters of the two arrays.
+		double fn_004513a9( long index );
+		void fn_004513b4( long index, double value );
+		void fn_004513c3( long index, double value );
 		// Finds a fighter by name, steps by -1, 0 or 1 to a neighbour in the list (it wraps) and
 		// writes that one's name and value back.
 		bool fn_004513d2( std::string& name, long* value, long step );
