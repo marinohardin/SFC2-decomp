@@ -579,3 +579,21 @@ template<> void std::vector< long >::reserve( size_type _N )
 		_First = _S;
 	}
 }
+
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not
+// defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0054ac9c
+void fn_0054ac9c()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0054aca8
+void fn_0054aca8()
+{
+	atexit(fn_004bd431);
+}

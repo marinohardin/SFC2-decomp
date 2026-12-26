@@ -167,6 +167,24 @@ tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate()
 
 	return pClass;
 }
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not
+// defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00547570
+void fn_00547570()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0054757c
+void fn_0054757c()
+{
+	atexit(fn_004bd431);
+}
+
 template<> tAllocatedClass* tClassAllocator<tNotify>::mAllocate();
 // HYPOTHESIS: the SDK's allocator idiom for the notify class; the global sits at 0x00c384e0
 // and its constructor is 0x00547a2f.
