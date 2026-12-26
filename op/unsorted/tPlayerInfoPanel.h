@@ -17,6 +17,7 @@
 
 class tObject_005391b0;
 class c_004280f1;
+class tCurrentTime;
 
 namespace nSwitch
 {
@@ -56,6 +57,11 @@ public:
 	void fn_005ff451();
 	// HYPOTHESIS: the turn-break procedure passes it what 0x0055e60f answers; a result, if any, is unused.
 	void fn_005fed42( c_004280f1* param_1 );
+	// HYPOTHESIS: answers a copy of the time field_108 guards, so that member wraps a tCurrentTime.
+	tCurrentTime fn_005fecdf();
+	// HYPOTHESIS: hand the name at this index of field_e8 to fn_004d3331 and fn_004d3340.
+	void fn_005ff5bb( long index );
+	void fn_005ff61b( long index );
 
 protected:
 	fn_005717f7_vector field_d8;

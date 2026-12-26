@@ -9,7 +9,24 @@
 #include "unsorted/tPlayerInfoPanel.h"
 #include "unsorted/nAsyncClientPlayerProcedures__tInitialize.h"
 
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tVisObject.h"
+#include "unsorted/tGauge.h"
+
 class tObject_005391b0;
+
+// HYPOTHESIS: what Delete destroys, through a virtual destructor in the first slot; the exe folds
+// this Delete for wrappers of several classes, so the one named here is a stand-in.
+class fn_005ff84a_pointee
+{
+public:
+	virtual ~fn_005ff84a_pointee();
+};
+
+template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();
+
+void fn_004d3331( const char *name );
+void fn_004d3340( const char *name );
 
 extern "C" int atexit(void (*func)(void));
 
@@ -20,29 +37,6 @@ inline tOptex::tGuard::~tGuard()
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
-	}
-}
-
-inline void tOptex::Leave() throw()
-{
-	if( fUse != tThreadState::kIgnoreThreadObject )
-	{
-		if( fUseCriticalSections )
-		{
-			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
-		}
-		else if( --fpSharedInfo->fRecurseCount > 0 )
-		{
-			::InterlockedDecrement( &fpSharedInfo->fLockCount );
-		}
-		else
-		{
-			fpSharedInfo->fThreadId = 0;
-			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
-			{
-				::SetEvent( fEvent );
-			}
-		}
 	}
 }
 
@@ -91,6 +85,58 @@ public:
 	tOptex	fPointerOptex;
 };
 
+// FUNCTION: STARFLEETOP 0x005ff5bb
+void tPlayerInfoPanel::fn_005ff5bb( long index )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_004d3331( field_e8[index].c_str() );
+}
+
+// FUNCTION: STARFLEETOP 0x005ff61b
+void tPlayerInfoPanel::fn_005ff61b( long index )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_004d3340( field_e8[index].c_str() );
+}
+
+// FUNCTION: STARFLEETOP 0x005ff67b
+void* tPlayerInfoPanel::fn_005ff67b( void* param_1 )
+{
+	field_b8.Enter();
+	tGauge* gauge = dynamic_cast<tGauge *>( (tVisObject *)param_1 );
+	if( !gauge )
+	{
+		for( tObjBase* child = ( (tVisObject *)param_1 )->field_24; child && !gauge; child = child->field_04 )
+			gauge = dynamic_cast<tGauge *>( child );
+	}
+	field_b8.Leave();
+	return gauge;
+}
+
+// MATCH-ONLY: defined here so the three functions above call Leave out of line.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005ff6e1
 void tPlayerInfoPanel::fn_005ff6e1( nSwitch::tAsyncProcedure** result )
 {
@@ -121,6 +167,18 @@ tAccessPointer_005ff7f4::~tAccessPointer_005ff7f4()
 tAccessPointer_005ff81f::~tAccessPointer_005ff81f()
 {
 	((tAccessPointer_0060422e*)this)->Done();
+}
+
+// FUNCTION: STARFLEETOP 0x005ff84a
+template<> void tSingleAccessWrapper<tObject_005391b0>::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer )
+	{
+		delete (fn_005ff84a_pointee*)fpPointer;
+		fpPointer = 0;
+	}
+	fPointerOptex.Leave();
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

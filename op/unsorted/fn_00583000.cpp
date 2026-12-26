@@ -318,7 +318,7 @@ int fn_00583281_owner::fn_005835f2(int a1, int a2, int a3)
 
 #include "Common/Thread/SingleAccessWrapper.h"
 
-class tObject_005391b0;
+class tObject_005391b0; template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in unsorted/fn_005FF000.cpp
 
 // MATCH-ONLY: the destructor restated with throw(), as unsorted/fn_0059A000.cpp does: the original
 // stores no try state before calling it. Its body is the one at 0x004296c8.

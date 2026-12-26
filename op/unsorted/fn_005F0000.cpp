@@ -8,7 +8,7 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 
-class tObject_005391b0;
+class tObject_005391b0; template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in unsorted/fn_005FF000.cpp
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in
 // unsorted/fn_005EA000.cpp; the original sets no unwind state before calling it.
