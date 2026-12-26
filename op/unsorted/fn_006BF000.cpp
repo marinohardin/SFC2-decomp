@@ -300,3 +300,21 @@ void fn_006bfa60(void **connection, fn_006bf930_request *request)
 		item = item->next;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006bfac0
+int fn_006bfac0(void **connection, fn_006bf930_request **out, int id)
+{
+	int *state = (int *)*connection;
+	fn_006bf930_request *item = (fn_006bf930_request *)state[0x408 / 4];
+	while (item) {
+		if (item->id == id) {
+			if (out)
+				*out = item;
+			return 1;
+		}
+		item = item->next;
+	}
+	if (out)
+		*out = 0;
+	return 0;
+}
