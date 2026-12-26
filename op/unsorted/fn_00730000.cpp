@@ -352,6 +352,101 @@ int __stdcall fn_00730740(char *block)
 }
 
 unsigned long fn_00731270(void *memory);
+unsigned short __fastcall fn_00730c80(char **result, char *block, unsigned long size, unsigned long flags);
+char *__stdcall fn_0072fff0(char *pool, unsigned long size, unsigned long flags);
+
+// HYPOTHESIS: flag 8 forbids moving the block. Otherwise a failed
+// in-place resize is retried as an allocation and prefix copy.
+// FUNCTION: STARFLEETOP 0x00730a00
+char *__stdcall fn_00730a00(char *block, unsigned long size, unsigned long flags)
+{
+	char *page = (char *)((unsigned long)block & 0xffff0000);
+	if ((*(volatile unsigned short *)(page + 0x1a) & 0xfff8) != 0xcad0)
+	{
+		fn_00733b80(block, 14);
+		return 0;
+	}
+	struct PageFlags { unsigned short kind : 3; };
+	unsigned short kind = ((PageFlags *)(page + 0x1a))->kind;
+	char *pool = *(char **)(page + 0x10);
+	unsigned short copy;
+	if (kind != 3 && size && (pool[0x2a] & 2) && !g_00c7fe7c)
+	{
+		void **busy = (void **)(pool + 0xc0);
+		if (!*(void *volatile *)busy || !poolTakeToken(busy))
+		{
+			unsigned long old = fn_00731270(block);
+			copy = (unsigned short)(size < old ? size : old);
+			goto resize;
+		}
+	}
+	unsigned short lockFlags;
+	if (g_00c7fe7c && ((lockFlags = *(unsigned short *)(pool + 0x2a)) & 2))
+	{
+		if (lockFlags & 1)
+		{
+			if (!fn_007332b0(pool))
+				return 0;
+		}
+		else
+			EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		if (!(*(long *)(pool + 0xb8))++)
+		{
+			if (pool[0x2a] & 2)
+			{
+				int spins = 50;
+				while (!g_00c7fe7c)
+				{
+					void **busy = (void **)(pool + 0xc0);
+					if (*busy && poolTakeToken(busy))
+						break;
+					if (!spins--)
+					{
+						fn_00733550();
+						spins = 50;
+					}
+				}
+			}
+		}
+	}
+	copy = fn_00730c80((flags & 8) ? 0 : &block, block, size, flags);
+	if (kind != 3 && size && !*(long *)(pool + 0xc4))
+	{
+		if (*(char **)(pool + 0xc8))
+			fn_00733610(pool);
+		*(long *)(pool + 0xc0) = 1;
+	}
+	if (g_00c7fe7c && (pool[0x2a] & 2))
+	{
+		if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+		{
+			if (*(char **)(pool + 0xc8))
+				fn_00733610(pool);
+			*(long *)(pool + 0xc0) = 1;
+		}
+		if (pool[0x2a] & 1)
+			fn_007332e0(pool);
+		else
+			LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+	}
+resize:
+	if (!copy)
+		return block;
+	if (!(flags & 8))
+	{
+		char *newBlock = fn_0072fff0(pool, size, flags);
+		if (newBlock)
+		{
+			memcpy(newBlock, block, copy);
+			fn_00730740(block);
+		}
+		return newBlock;
+	}
+	if (size)
+		fn_00733b80(pool, 5);
+	return 0;
+}
+
 int __fastcall fn_007310b0(char *block, unsigned long size);
 int __fastcall fn_00730f10(char *page, char **result, unsigned long size, unsigned long flags);
 
