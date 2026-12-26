@@ -148,6 +148,19 @@ public:
 	long fn_006111e0( std::vector< c_0043127f_src* >* list, GUID* guid, int c );
 	// HYPOTHESIS: finds a player by name in the session with the given id; 0 when there is none.
 	int fn_00611670( GUID* guid, fn_0060f640_str* name );
+	// HYPOTHESIS: starts COM and reads the network settings from the game's settings file. Returns 0
+	// on success.
+	int fn_00611770();
+	// HYPOTHESIS: handles messages for at least the given time, in the unit of 0x00614330.
+	int fn_006118a0( int time );
+	// HYPOTHESIS: sends data to a player (0 for all with this one, -1 for all others). It does not
+	// read the last argument.
+	long fn_00611af0( int to, int from, const void* data, unsigned long size, int e, int kind, int g );
+	// HYPOTHESIS: the callees of those three; the types are from their pushes only.
+	void fn_00617e60( const void* data, unsigned long size );
+	void fn_00617eb0();
+	int fn_006183a0( const char* section, const char* key );
+	int fn_00618480( int player );
 	// HYPOTHESIS: the callees of 0x006111e0; the types are from its pushes only.
 	long fn_00615140( GUID guid, unsigned long flags, int c );
 	void fn_00617fb0( std::vector< c_0043127f_src* >* list, c_0043127f_src* player );
@@ -181,7 +194,7 @@ public:
 	fn_0060ff40_map		field_11c;
 	bool				field_130;
 	int					field_134;
-	bool				field_138;
+	unsigned char		field_138;	// 0x00611770 stores the low byte of an int
 	std::vector<int>	field_13c;
 	int					field_14c;
 	int					field_150;

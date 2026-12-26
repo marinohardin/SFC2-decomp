@@ -8,7 +8,9 @@
 #include <vector>
 
 #include "unsorted/fn_00619af0_owner.h"
+#include "unsorted/fn_00614330_Owner.h"
 #include "unsorted/fn_00614460_Error.h"
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
 #include "unsorted/Integer.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/Database.h"
@@ -236,4 +238,89 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 			return player->m1c;
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006118a0
+int fn_0060f950_Object::fn_006118a0( int time )
+{
+	unsigned long end = g_00c3b62c->fn_00614330() + time;
+	do
+	{
+		if ( field_130 && field_134 < 100 )
+		{
+			static unsigned long last = g_00c3b62c->fn_00614330();
+			if ( (unsigned long)g_00c3b62c->fn_00614330() > last + 100 )
+			{
+				field_134++;
+				g_00c3b62c->fn_006143c0( field_d8.m00, 0, 1 );
+				last = g_00c3b62c->fn_00614330();
+			}
+		}
+		if ( field_44 )
+			fn_00617eb0();
+	}
+	while ( (unsigned long)g_00c3b62c->fn_00614330() < end );
+	return 0;
+}
+
+// HYPOTHESIS: the id of the group of all players, 0 when there is none.
+inline int fn_00611af0_id( const fn_00614270_owner& group )
+{
+	return (unsigned int)group.field_00 > 0 ? group.field_00 : 0;
+}
+
+// HYPOTHESIS: 0x00616330 is claimed on fn_00616000_DirectPlayHolder, which has this class's layout;
+// the two are to be merged.
+// FUNCTION: STARFLEETOP 0x00611af0
+long fn_0060f950_Object::fn_00611af0( int to, int from, const void* data, unsigned long size, int e, int kind, int g )
+{
+	if ( field_40 == 5 )
+	{
+		fn_00617e60( data, size );
+		return 0;
+	}
+	long hr = 0;
+	if ( e == 0 )
+	{
+		int player;
+		if ( to != 0 )
+		{
+			if ( to != -1 )
+			{
+				player = fn_00618480( to );
+				if ( player == 0 )
+					return 0x834;
+			}
+			else
+				player = !field_138 ? 0 : fn_00611af0_id( field_18 );
+		}
+		else
+		{
+			fn_00617e60( data, size );
+			player = !field_138 ? 0 : fn_00611af0_id( field_18 );
+		}
+		int flags = 0x600;
+		switch ( kind )
+		{
+		case 1:
+		case 2:
+			flags = 0x601;
+			break;
+		case 3:
+			flags = 0x640;
+			break;
+		case 4:
+			flags = 0x620;
+			break;
+		}
+		if ( from != field_d8.m20 )
+			return 0x834;
+		if ( player == field_d8.m00 )
+		{
+			fn_00617e60( data, size );
+			return 0;
+		}
+		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616330( field_d8.m00, player, flags, data, size, 0, 1000, 0, 0 );
+	}
+	return fn_00617960( hr );
 }
