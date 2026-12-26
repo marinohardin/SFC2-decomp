@@ -48,3 +48,6 @@ void tHKEntry::vfunction8( const tRect *area )
 	}
 	tSFCStatic::vfunction8( area );
 }
+
+// The adjustor thunk of the deleting destructor, in another base's vftable.
+// FUNCTION: STARFLEETOP 0x004ccea4 ??_EtHKEntry@@WHA@AEPAXI@Z
