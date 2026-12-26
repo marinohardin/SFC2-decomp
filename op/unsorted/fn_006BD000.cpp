@@ -335,3 +335,18 @@ int *fn_006bdd80(void **connection, int id)
 		return profile;
 	return NULL;
 }
+
+void *fn_006bf750(fn_006bf5f0_table *table, void *key);
+
+// HYPOTHESIS: the callback compares only the first field of a seven-word profile.
+// FUNCTION: STARFLEETOP 0x006bde20
+int fn_006bde20(void **connection, int id, int **profile)
+{
+	int *state = (int *)*connection;
+	int key[7];
+	key[0] = id;
+	int *entry = (int *)fn_006bf750((fn_006bf5f0_table *)state[0x40c / 4], key);
+	if (profile)
+		*profile = entry;
+	return entry != 0;
+}
