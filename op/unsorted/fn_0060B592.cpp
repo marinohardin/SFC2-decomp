@@ -5,6 +5,7 @@
 fn_0074d8ad_Object g_00c3a6a0;
 
 #include "unsorted/fn_0060b5e6_Object.h"
+#include "unsorted/fn_005d0e0c_tree.h"	// the destructor of the map in it (0x005d0dd4)
 #include "unsorted/c_0060b6d0.h"
 
 
