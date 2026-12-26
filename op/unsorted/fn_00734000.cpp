@@ -19,6 +19,19 @@ unsigned long __fastcall fn_00734810(void *memory)
 	return ((unsigned long *)memory)[-2] - 16;
 }
 
+extern char *g_00c7fe88;
+extern char *g_0088e7b8;
+void __fastcall fn_00734970(char *, char *, char **, char **);
+
+// FUNCTION: STARFLEETOP 0x00734940
+void __fastcall fn_00734940(char *pool, char *node)
+{
+	if (pool)
+		fn_00734970(pool, node, (char **)(pool + 0x78), (char **)(pool + 0x74));
+	else
+		fn_00734970(0, node, &g_0088e7b8, &g_00c7fe88);
+}
+
 // HYPOTHESIS: next and previous links at +4 and +8. Only the second
 // register argument and the second stack argument are read.
 // FUNCTION: STARFLEETOP 0x00734970
