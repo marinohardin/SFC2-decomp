@@ -7,8 +7,10 @@
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
 #include "Switch/SwitchDirectory.h"
 #include "unsorted/fn_0053f5ad_owner.h"
+#include "unsorted/sfcstreams.h"
 
 // Defined in unsorted/fn_0053B000.cpp.
 template<> void std::vector< unsigned char >::reserve( size_type _N );
@@ -144,6 +146,32 @@ inline tSmartPtr<nSwitch::tSwitchDirectory>& tSmartPtr<nSwitch::tSwitchDirectory
 		}
 	}
 	return *this;
+}
+
+// MATCH-ONLY: the SDK's smart pointer constructor and pointer assignment, which SmartPtr.h only
+// declares; vfunction12 and vfunction10 inline them.
+inline tSmartPtr<nSwitch::tInterSwitchConnection>::tSmartPtr( nSwitch::tInterSwitchConnection* pObject ) :
+	tConstSmartPtr<nSwitch::tInterSwitchConnection>( pObject )
+{
+}
+
+inline nSwitch::tSwitchDirectory* tSmartPtr<nSwitch::tSwitchDirectory>::operator=( nSwitch::tSwitchDirectory* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+		{
+			fObject->Release();
+		}
+		if( pPtr )
+		{
+			fObject = pPtr;
+			pPtr->AddRef();
+			return fObject;
+		}
+		fObject = 0;
+	}
+	return fObject;
 }
 
 // The SDK's inline members of tOptex and its guard, as in unsorted/fn_0071B690.cpp; Optex.h only
@@ -354,6 +382,16 @@ void nSwitch::tInterSwitchConnection::vfunction8( const tAddress& address, int32
 	vfunction14( field_b8.Size(), fn_0071ddd0_bytes( field_b8 ) );
 }
 
+// FUNCTION: STARFLEETOP 0x0071e060
+void nSwitch::tInterSwitchConnection::vfunction10()
+{
+	if( field_0c != -2 && field_08 )
+	{
+		field_08.Get()->fn_0071fa30( field_0c );
+		field_08 = (tSwitchDirectory*)0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0071e090
 void nSwitch::tInterSwitchConnection::vfunction11( int32u size, const byte* data )
 {
@@ -370,4 +408,19 @@ void nSwitch::tInterSwitchConnection::vfunction11( int32u size, const byte* data
 		size -= used;
 		data += used;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0071e220
+void nSwitch::tInterSwitchConnection::vfunction12()
+{
+	// MATCH-ONLY: the smart pointer's access is folded with tSFCStream::mGetVersionNumber
+	// (0x006d2800), the name the linked program's call has.
+	nLog::report( nLog::info << "Connection assigned to switch ID: "
+		<< ( (tSwitchDirectory*)( (tSFCStream*)&field_08 )->mGetVersionNumber() )->fn_0071f640( this ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0071e2a0
+int32 nSwitch::tInterSwitchConnection::vfunction13()
+{
+	return field_88 - field_8c.Size();
 }

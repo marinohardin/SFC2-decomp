@@ -9,7 +9,7 @@
 
 #include "Switch/SwitchDirectory.h"
 // The classes are in Switch/SwitchDirectory.h; empty lines keep the line numbers.
-
+#include "unsorted/nSwitch__tInvalidSwitchID.h"
 
 
 
@@ -161,6 +161,15 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 {
 	field_30 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0071fd50 ??0tInvalidSwitchID@nSwitch@@QAE@ABV01@@Z
+
+// MATCH-ONLY: emits the compiler's copy constructor of tInvalidSwitchID (0x0071fd50), which the
+// original's unit has for what it throws; no throwing function of this unit is written yet.
+void fn_0071fd50_emit( const nSwitch::tInvalidSwitchID& error )
+{
+	throw error;
 }
 
 // FUNCTION: STARFLEETOP 0x0071fe60

@@ -68,19 +68,19 @@ public:
 	// buffer, which may be null, and hands the bytes to slot 13.
 	virtual void vfunction8( const tAddress& address, int32 param_2, const nDataStore::tBuffer* buffer );
 	virtual std::string vfunction9() = 0;
-	// HYPOTHESIS: slots 9, 11 and 12 are declared for their places only, without arguments or result.
+	// The names of slots 9, 11 and 12 say nothing: 0x0071e060, 0x0071e220, 0x0071e2a0.
 	virtual void vfunction10();
 	// 0x0071e090. HYPOTHESIS: the parameter names. It hands the bytes to 0x0071e510 piece by piece.
 	virtual void vfunction11( int32u size, const byte* data );
 	virtual void vfunction12();
-	virtual void vfunction13();
+	virtual int32 vfunction13();	// 0x0071e2a0
 	// HYPOTHESIS: slot 13, called by 0x0071ddd0 with a buffer's size and bytes; pure, and without a
 	// result, because no body or use of one is known here.
 	virtual void vfunction14( int32u size, const byte* data ) = 0;
+	// Slot 14: the constructor calls it directly, with no arguments, and drops any result.
+	virtual void fn_0071e2d0();
+	virtual void vfunction16();	// 0x0071e590
 
-	// HYPOTHESIS: a later slot of the table, past the declared prefix, so it is declared without
-	// `virtual`; the constructor calls it directly, with no arguments, and drops any result.
-	void fn_0071e2d0();
 	// HYPOTHESIS: takes bytes from the front of the data and returns how many it took.
 	int32u fn_0071e510( int32u size, const byte* data );
 
@@ -134,6 +134,13 @@ public:
 	std::list< tCallback< long >* >::iterator fn_0071fe60( tCallback< long >* callback );
 	// HYPOTHESIS: public void member. The removal wrapper passes the saved registration iterator.
 	void fn_0071fed0( std::list< tCallback< long >* >::iterator it );
+	// HYPOTHESIS: the parameter names. 0x0071e25d passes a connection by smart pointer and
+	// streams the result as a switch ID.
+	long fn_0071f640( tSmartPtr< tInterSwitchConnection > connection );
+	// HYPOTHESIS: takes the switch ID a connection held.
+	void fn_0071fa30( long switchID );
+	// HYPOTHESIS: it takes the header's two fields and the received bytes.
+	void fn_0071fd90( const tAddress& address, int32 param_2, const nDataStore::tBuffer& buffer );
 
 protected:
 	// Slot 0 is the deleting destructor. HYPOTHESIS: protected as in tRefCount.
