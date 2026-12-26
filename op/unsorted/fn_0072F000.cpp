@@ -3,6 +3,20 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: this inline lock primitive returns the prior flag in EAX.
+// VC6's imported API would emit an additional external call.
+static inline int poolTakeToken(void **word)
+{
+	void **volatile slot = word;
+	__asm
+	{
+		mov ecx, slot
+		mov eax, 1
+		xor edx, edx
+		lock cmpxchg [ecx], edx
+	}
+}
+
 // HYPOTHESIS: the low two bits of the returned value are flags.
 unsigned long __stdcall fn_00731300(void *memory);
 
@@ -144,6 +158,63 @@ unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags)
 	*(unsigned short *)(entry + 8) = 1;
 	entry[0x14] = flags & 2;
 	return 0;
+}
+
+#include <windows.h>
+
+extern int g_00c7fe7c;
+void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
+void fn_00733610(char *pool);
+int __fastcall fn_00733b80(void *address, int error);
+
+// HYPOTHESIS: kind 3 holds a single allocation after a 40-byte
+// header. On failure the handler can request another allocation.
+// FUNCTION: STARFLEETOP 0x0072fcd0
+char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size)
+{
+	size += 0x28;
+	char *page;
+	while (!(page = fn_0072f7c0(pool, 3, size, flags, 0)))
+	{
+		int retry = fn_0072f320(pool);
+		if (!g_00c7fe98)
+			g_00c7fe98 = fn_00732710();
+		unsigned long quantum = g_00c7fe98;
+		if (!g_00c7fe98)
+			g_00c7fe98 = fn_00732710();
+		if (*(unsigned long *)(pool + 0x34) + ((quantum + size - 1) & ~(g_00c7fe98 - 1)) <=
+		    *(unsigned long *)(pool + 0x3c) && !retry)
+		{
+			if (!*(long *)(pool + 0xc4))
+			{
+				if (*(char **)(pool + 0xc8))
+					fn_00733610(pool);
+				*(long *)(pool + 0xc0) = 1;
+			}
+			if (fn_00733b80(pool, 2))
+				retry = 1;
+			if (pool[0x2a] & 2)
+			{
+				int spins = 50;
+				while (!g_00c7fe7c)
+				{
+					void **busy = (void **)(pool + 0xc0);
+					if (*busy && poolTakeToken(busy))
+						break;
+					if (!spins--)
+					{
+						fn_00733550();
+						spins = 50;
+					}
+				}
+			}
+			if (*(char **)(pool + 0xc8))
+				fn_00733610(pool);
+		}
+		if (!retry)
+			return 0;
+	}
+	return page + 0x28;
 }
 
 void __fastcall fn_0072fe80(char *, unsigned short, unsigned long);
