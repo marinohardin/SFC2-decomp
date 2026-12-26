@@ -321,3 +321,8 @@ unsorted/fn_0066D000.cpp	??_GtBasicFile@@UAEPAXI@Z
 unsorted/tBasicSoundFileZip.cpp	??_GtBasicFile@@UAEPAXI@Z
 # Accepted 2026-12-25 (Wave 24): built for speed; see ??_GtTexBmp in object_baseline.tsv.
 unsorted/fn_006A0000.cpp	??_GtTexBmp@@UAEPAXI@Z
+# Accepted 2026-12-26 (Wave 24): built for speed; both symbols have their row in object_baseline.tsv.
+# fn_0072DB80.cpp: declared only, 0x0072db80 falls from exact to 25%.
+unsorted/fn_0072DB80.cpp	??1tBuffer@nDataStore@@UAE@XZ
+# nSwitch__tObjectDirectory.cpp: comes with the vftable; no declared form of the destructor removes it.
+unsorted/nSwitch__tObjectDirectory.cpp	??_G?$tInterlockedScalar@_N@@UAEPAXI@Z
