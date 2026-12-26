@@ -138,6 +138,85 @@ unsigned long __fastcall fn_00735700(unsigned long size)
 }
 
 // 0x00733540 jumps through the GetCurrentThreadId import at 0x007952b8.
+
+// HYPOTHESIS: a pool cannot change the fixed block size after
+// creating any type 1 region. The size is rounded up to eight bytes.
+// FUNCTION: STARFLEETOP 0x00735750
+int __stdcall fn_00735750(char *pool, unsigned short size)
+{
+	unsigned long rounded = size ? (size + 7) & 0xfff8 : 0;
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return 0;
+	}
+	if (*(char **)(pool + 0xd0))
+		pool = *(char **)(pool + 0xd0);
+	int result;
+	do
+	{
+		unsigned short lockFlags = *(unsigned short *)(pool + 0x2a);
+		if (lockFlags & 2)
+		{
+			if (lockFlags & 1)
+			{
+				if (!fn_007332b0(pool))
+					return 0;
+			}
+			else
+				EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+			if (!(*(long *)(pool + 0xb8))++)
+			{
+				if (pool[0x2a] & 2)
+				{
+					int spins = 50;
+					while (!g_00c7fe7c)
+					{
+						void **busy = (void **)(pool + 0xc0);
+						if (*busy && poolTakeToken(busy))
+							break;
+						if (!spins--)
+						{
+							fn_00733550();
+							spins = 50;
+						}
+					}
+				}
+			}
+		}
+		if (rounded < size || rounded > (unsigned short)(*(unsigned short *)(pool + 0x30) - 0x28) ||
+		    rounded > 0xffff)
+		{
+			fn_00733b80(pool, 3);
+			result = 0;
+		}
+		else if (*(char **)(pool + 4))
+			result = 0;
+		else
+		{
+			*(unsigned short *)(pool + 0x2c) = (unsigned short)rounded;
+			result = 1;
+		}
+		if (pool[0x2a] & 2)
+		{
+			if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+			{
+				if (*(char **)(pool + 0xc8))
+					fn_00733610(pool);
+				*(long *)(pool + 0xc0) = 1;
+			}
+			if (pool[0x2a] & 1)
+				fn_007332e0(pool);
+			else
+				LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		}
+		pool = *(char **)(pool + 0xcc);
+	} while (pool && pool != *(char **)(pool + 0xd0));
+	return result;
+}
+
 unsigned long __stdcall fn_00733540();
 
 // HYPOTHESIS: records are pairs of thread ID and nesting depth.
