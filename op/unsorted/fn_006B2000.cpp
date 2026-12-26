@@ -2,7 +2,7 @@
 // Functions: 0x006b20d0 to 0x006b2520, 6 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor is the copy in unsorted/tSfcApp3d.cpp (0x0040b4bf)
 #include "unsorted/tGDISurface.h"
 #include "unsorted/tSWView3D.h"
 #include "unsorted/tTexInfo.h"
