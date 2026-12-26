@@ -78,6 +78,92 @@ int fn_006ba0f0(void **connection)
 	return 0;
 }
 
+int fn_006be760(void **connection, void *buffer);
+int fn_006bebe0(void **connection, unsigned int socket, void *buffer, int *closed, int flag, const char *tag);
+int fn_006beac0(void **connection, unsigned int socket, void *buffer, int *count, int *closed, const char *tag);
+int fn_006bfac0(void **connection, fn_006bf930_request **out, int id);
+int fn_006bfb40(void **connection, fn_006bf930_request *request, const char *message);
+int fn_006ba780(void **connection, const char *message, int report);
+void fn_006bf550(int milliseconds);
+int fn_006bfb10(void **connection);
+void fn_006baa90(void **connection, int code, const char *message);
+int fn_006bfbb0(void **connection, int result, int fatal);
+void fn_006baac0(void **connection, const char *message);
+int fn_006bee50(void **connection, char *message);
+
+// HYPOTHESIS: the input at +0x1c0 is split into commands at the final marker.
+// FUNCTION: STARFLEETOP 0x006ba260
+int fn_006ba260(void **connection)
+{
+	int *state = (int *)*connection;
+	int closed = 0;
+	int count;
+	int result;
+	for (;;) {
+		fn_006be760(connection, state + 0x1d8 / 4);
+		result = fn_006bebe0(connection, state[0x1b8 / 4], state + 0x1d8 / 4, &closed, 1, "CM");
+		if (result)
+			return result;
+		result = fn_006beac0(connection, state[0x1b8 / 4], state + 0x1c0 / 4, &count, &closed, "CM");
+		if (result) {
+			if (result == 3) {
+				fn_006baa90(connection, 5, "There was an error reading from the server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			return result;
+		}
+		char *end;
+		while ((end = strstr((char *)state[0x1c0 / 4], "\\final\\")) != 0) {
+			*end = 0;
+			((fn_006ba060_Message)LogThreadEvent)(connection, "CMD: %s\n", (char *)state[0x1c0 / 4]);
+			count = end - (char *)state[0x1c0 / 4];
+			if (count > state[0x1d4 / 4]) {
+				state[0x1d4 / 4] += count < 4096 ? 4096 : count;
+				char *temp = (char *)realloc((void *)state[0x1d0 / 4], state[0x1d4 / 4] + 1);
+				if (!temp) {
+					fn_006baac0(connection, "Out of memory.");
+					return 1;
+				}
+				state[0x1d0 / 4] = (int)temp;
+			}
+			memcpy((void *)state[0x1d0 / 4], (void *)state[0x1c0 / 4], count + 1);
+			end += 7;
+			state[0x1c8 / 4] -= end - (char *)state[0x1c0 / 4];
+			memmove((void *)state[0x1c0 / 4], end, state[0x1c8 / 4] + 1);
+			char *field = strstr((char *)state[0x1d0 / 4], "\\id\\");
+			if (field) {
+				int id = atoi(field + 4);
+				fn_006bf930_request *request;
+				if (!fn_006bfac0(connection, &request, id))
+					((fn_006ba060_Message)LogThreadEvent)(connection, "No matching operation found for id %d\n", id);
+				else {
+					result = fn_006bfb40(connection, request, (char *)state[0x1d0 / 4]);
+					if (result)
+						return result;
+				}
+			}
+			else if (fn_006ba780(connection, (char *)state[0x1d0 / 4], 1))
+				return 4;
+			else if (!strncmp((char *)state[0x1d0 / 4], "\\bm\\", 4)) {
+				result = fn_006bee50(connection, (char *)state[0x1d0 / 4]);
+				if (result)
+					return result;
+			}
+			else if (strncmp((char *)state[0x1d0 / 4], "\\ka\\", 10))
+				((fn_006ba060_Message)LogThreadEvent)(connection, "Received an unrecognized, unsolicited message.\n");
+		}
+		if (closed) {
+			state[0x1bc / 4] = 4;
+			break;
+		}
+		if (!fn_006bfb10(connection))
+			break;
+		fn_006bf550(10);
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006ba750
 void fn_006ba750(char *dest, const char *src, int size)
 {
