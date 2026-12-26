@@ -95,21 +95,44 @@ inline tSingleAccessWrapper<tPtrType>::tSingleAccessWrapper( tPtrType* pointer )
 }
 
 // MATCH-ONLY: the linker shares one body (0x007227b0) between the smart pointers whose object
-// starts with its tRefCount, and the symbol table names it for tLanguageTag; the two constructors
-// below call it by that name.
+// starts with its tRefCount, and the symbol table names it for tLanguageTag, as it does their
+// destructor (0x00729470). The class is specialized with only those two members, so that both stay
+// calls; the constructor of the default pipe's pointer below calls the first by that name.
+template<> class tConstSmartPtr<tLanguageTag>
+{
+public:
+	tConstSmartPtr( const tLanguageTag* pObject );
+
+protected:
+	tLanguageTag* fObject;
+};
+
+template<> class tSmartPtr<tLanguageTag> : public tConstSmartPtr<tLanguageTag>
+{
+public:
+	tSmartPtr( tLanguageTag* pObject ) : tConstSmartPtr<tLanguageTag>( pObject ) {}
+	~tSmartPtr();
+};
+
 typedef tConstSmartPtr<tLanguageTag> fn_007227b0_ptr;
-template<> tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject );
-template<> tConstSmartPtr<tLanguageTag>::~tConstSmartPtr();
 
-template<> __forceinline tConstSmartPtr<nSwitch::tInterSwitchConnection>::tConstSmartPtr( const nSwitch::tInterSwitchConnection* pObject )
+template<> inline tConstSmartPtr<nSwitch::tInterSwitchConnection>::tConstSmartPtr( const nSwitch::tInterSwitchConnection* pObject )
 {
 	( (fn_007227b0_ptr*)this )->fn_007227b0_ptr::tConstSmartPtr( (const tLanguageTag*)pObject );
 }
 
-template<> __forceinline tConstSmartPtr<nSwitch::tSwitchDirectory>::tConstSmartPtr( const nSwitch::tSwitchDirectory* pObject )
+// MATCH-ONLY: the library's push_back, whose single-element insert (0x00720d50) the original calls;
+// VC6 would expand the library's own here. No symbol names the insert, so it is a member of a
+// class that adds nothing to the vector.
+class fn_00720d50_vector : public std::vector< tSmartPtr<nSwitch::tInterSwitchConnection> >
 {
-	( (fn_007227b0_ptr*)this )->fn_007227b0_ptr::tConstSmartPtr( (const tLanguageTag*)pObject );
-}
+public:
+	iterator fn_00720d50( iterator _P, const tSmartPtr<nSwitch::tInterSwitchConnection>& _X );
+	void push_back( const tSmartPtr<nSwitch::tInterSwitchConnection>& _X )
+	{
+		fn_00720d50( end(), _X );
+	}
+};
 
 // MATCH-ONLY: the pipe list's Lock and its pointer's Done are bodies the linker shares; the symbol
 // table names them for the job manager's list.
@@ -122,6 +145,9 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
+// HYPOTHESIS: every byte agrees; the differences are the names of two callees. A fuzzy library match
+// gives the guard's destructor (0x00429a18) to another class, and the pointer to this object that
+// vfunction2 takes is built by the shared body 0x007227b0 under the name of its own type.
 // FUNCTION: STARFLEETOP 0x0071eb90
 nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe ) :
 	field_10( 0 ),
@@ -140,7 +166,7 @@ nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objec
 	{
 		fCentralSwitch = true;
 		fn_0071bcf0_wrapper::iPtr pipes = ( (fn_0071bcf0_wrapper&)field_58 ).Lock();
-		( (PipeList*)(void*)pipes.operator->() )->push_back( (const tSmartPtr< tInterSwitchConnection >&)(const fn_007227b0_ptr&)fn_007227b0_ptr( (const tLanguageTag*)0 ) );
+		( (fn_00720d50_vector*)(void*)pipes.operator->() )->push_back( (const tSmartPtr< tInterSwitchConnection >&)(const tSmartPtr< tLanguageTag >&)tSmartPtr< tLanguageTag >( 0 ) );
 		field_30 = field_70++;
 	}
 	else

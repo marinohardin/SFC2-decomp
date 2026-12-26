@@ -76,7 +76,7 @@ protected:
 	static bool		fTreatWindows98As95;
 };
 
-#if !defined( OPTEX_OUT_OF_LINE_CONSTRUCTOR )	// MATCH-ONLY: set by a unit whose original calls the constructor
+#if !defined( OPTEX_OUT_OF_LINE_CONSTRUCTOR )	// MATCH-ONLY: set by a unit whose original calls the constructor (0x007212c0)
 inline tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
 {
 	CommonConstructor( use, spinCount, false, NULL );
