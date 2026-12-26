@@ -149,3 +149,27 @@ void fn_006c6040(int chat, int *request)
 	else if (request[0] == 15)
 		fn_006c6320(chat, request);
 }
+
+#include <stdlib.h>
+
+void fn_006c6380(int *request);
+
+// FUNCTION: STARFLEETOP 0x006c6320
+void fn_006c6320(int chat, int *request)
+{
+	int *state = (int *)chat;
+	int *prev = NULL;
+	for (int *item = (int *)state[0x384 / 4]; item; item = (int *)item[9]) {
+		if (item == request) {
+			if ((int *)state[0x384 / 4] == item)
+				state[0x384 / 4] = item[9];
+			if ((int *)state[0x388 / 4] == item)
+				state[0x388 / 4] = (int)prev;
+			if (prev)
+				prev[9] = item[9];
+			fn_006c6380(item);
+			return;
+		}
+		prev = item;
+	}
+}
