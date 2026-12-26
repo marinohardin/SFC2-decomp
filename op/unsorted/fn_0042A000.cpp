@@ -177,16 +177,16 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: a 0x14-byte value with no destructor, made by the static 0x006cf310 and turned into
-// a string by 0x006cf6a0; neither the class nor its members are known yet.
-class fn_006cf310_object
-{
-public:
-	static fn_006cf310_object FUN_006cf310();
-	std::string FUN_006cf6a0() const;
+// The 0x14-byte value made by the static 0x006cf310 and turned into a string by 0x006cf6a0. The
+// static builds it with 0x006cf2d0 and 0x006cf290, so it is the class of those constructors.
+#define FN_006CF2D0_TEXT_MEMBERS
+#include "unsorted/fn_006cf2d0_object.h"
+typedef fn_006cf2d0_object fn_006cf310_object;
 
-	byte field_00[0x14];
-};
+
+
+
+
 
 // The class is declared in a header, which the logon information procedure also includes.
 #include "unsorted/fn_0042a480_object.h"

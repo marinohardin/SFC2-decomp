@@ -14,6 +14,11 @@ class fn_006cf2d0_object : public fn_006cf290_object
 public:
     fn_006cf2d0_object() {}
     fn_006cf2d0_object(const std::string &text, long value);
+
+#ifdef FN_006CF2D0_TEXT_MEMBERS	// MATCH-ONLY: the declarations swap two register loads in 0x005d6617
+    static fn_006cf2d0_object FUN_006cf310();
+    std::string FUN_006cf6a0() const;
+#endif
 };
 
 #endif
