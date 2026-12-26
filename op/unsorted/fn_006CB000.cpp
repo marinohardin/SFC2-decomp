@@ -6,6 +6,7 @@
 #include <winsock.h>
 #include <stdio.h>
 #include <string.h>
+#include "unsorted/fn_006ca080_connection.h"
 #include "unsorted/fn_006cc070_owner.h"
 #include "unsorted/fn_006cc0f0_slot.h"
 
@@ -23,6 +24,84 @@ struct fn_006cb320_record
 	char field_f4[0x0c];
 	int field_100;
 };
+
+int fn_006cb1f0(fn_006ca080_connection *connection, char *data, int length);
+int fn_006cb2f0(char *record);
+void fn_006cb320(fn_006cb320_record *record, const char *data, int length);
+
+// HYPOTHESIS: takes received bytes, undoing the chunked encoding when the reply uses it.
+// FUNCTION: STARFLEETOP 0x006cb080
+int fn_006cb080(fn_006ca080_connection *connection, char *data, int length)
+{
+	if (connection->field_f0)
+	{
+		while (length > 0)
+		{
+			if (connection->field_108 == 0)
+			{
+				char *end = strchr(data, '\n');
+				if (end != 0)
+				{
+					fn_006cb320((fn_006cb320_record *)connection, data, end - data - 1);
+					end++;
+					length -= end - data;
+					data = end;
+					connection->field_104 = fn_006cb2f0((char *)connection);
+					if (connection->field_104 == -1)
+					{
+						connection->field_dc = 1;
+						connection->field_30 = 7;
+						return 0;
+					}
+					if (connection->field_104 == 0)
+						connection->field_108 = 3;
+					else
+						connection->field_108 = 1;
+				}
+				else
+				{
+					fn_006cb320((fn_006cb320_record *)connection, data, length);
+					return 1;
+				}
+			}
+			else if (connection->field_108 == 1)
+			{
+				int count = min(connection->field_104, length);
+				if (!fn_006cb1f0(connection, data, count))
+					return 0;
+				data += count;
+				length -= count;
+				connection->field_104 -= count;
+				if (connection->field_104 == 0)
+					connection->field_108 = 2;
+			}
+			else if (connection->field_108 == 2)
+			{
+				char *end = strchr(data, '\n');
+				if (end == 0)
+					return 1;
+				end++;
+				length -= end - data;
+				data = end;
+				connection->field_f4[0] = 0;
+				connection->field_100 = 0;
+				connection->field_104 = 0;
+				connection->field_108 = 0;
+			}
+			else if (connection->field_108 == 3)
+			{
+				connection->field_dc = 1;
+				return 1;
+			}
+			else
+			{
+				return 0;
+			}
+		}
+		return 1;
+	}
+	return fn_006cb1f0(connection, data, length);
+}
 
 // HYPOTHESIS: the argument is an unknown record holding hexadecimal text at +0xf4.
 // FUNCTION: STARFLEETOP 0x006cb2f0

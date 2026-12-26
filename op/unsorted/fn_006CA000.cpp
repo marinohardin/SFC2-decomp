@@ -7,58 +7,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
+#include "unsorted/fn_006ca080_connection.h"
 
-// HYPOTHESIS: a 0x20-byte buffer of a connection; fn_006ca420 releases it, fn_006ca590 resets it.
-struct fn_006ca420_buffer
-{
-	int field_00;
-	char *field_04;				// the bytes
-	int field_08;				// size of the block
-	int field_0c;
-	int field_10;
-	int field_14;
-	int field_18;
-	int field_1c;				// set when the block is not this buffer's to delete
-};
-
-// HYPOTHESIS: one entry of the connection table, laid out as the functions below use it.
-struct fn_006ca080_connection
-{
-	int field_00;				// in use
-	int field_04;				// index in the table
-	int field_08;
-	int field_0c;
-	char *field_10;
-	char *field_14;
-	int field_18;
-	unsigned short field_1c;
-	char *field_20;
-	char *field_24;
-	FILE *field_28;
-	int field_2c;
-	int field_30;
-	void (*field_34)(int, int, int, int, int, int, void *);	// progress report
-	int (*field_38)(int, int, char *, int, void *);	// called with the result
-	void *field_3c;				// passed back to field_38
-	SOCKET field_40;
-	int field_44;
-	fn_006ca420_buffer field_48;
-	fn_006ca420_buffer field_68;
-	fn_006ca420_buffer field_88;
-	fn_006ca420_buffer field_a8;
-	unsigned char pad_c8[0x04];
-	int field_cc;
-	int field_d0;
-	int field_d4;
-	char *field_d8;
-	int field_dc;
-	int field_e0;
-	int field_e4;
-	char *field_e8;
-	int field_ec;
-	unsigned char pad_f0[0x20];
-	int field_110;				// set when the socket is closed or has failed
-};
+// MATCH-ONLY: fn_006cadf0 holds the macro form of isspace, which <ctype.h> gives to C sources only.
+#undef isspace
+#define isspace(c) (MB_CUR_MAX > 1 ? _isctype(c, _SPACE) : _pctype[c] & _SPACE)
 
 extern int g_00c7e1fc;							// entries in the table
 extern int g_00c7e200;							// entries in use
@@ -75,6 +29,7 @@ int fn_006bf590(SOCKET socket, int);
 int fn_006ca8c0(SOCKET socket, int *, int *, int *);
 int fn_006cacb0(fn_006ca080_connection *connection, char *data, int *length);
 int fn_006cad40(fn_006ca080_connection *connection);
+int fn_006cb080(fn_006ca080_connection *connection, char *data, int length);
 
 // HYPOTHESIS: finds a free entry, growing the table by four when there is none.
 // FUNCTION: STARFLEETOP 0x006ca080
@@ -725,4 +680,96 @@ int fn_006cad40(fn_006ca080_connection *connection)
 	connection->field_dc = 1;
 	connection->field_30 = 7;
 	return 0;
+}
+
+// HYPOTHESIS: receives the reply's header lines, follows a redirect, and passes on what comes after them.
+// FUNCTION: STARFLEETOP 0x006cadf0
+void fn_006cadf0(fn_006ca080_connection *connection)
+{
+	char data[4096];
+	int length;
+	int result;
+	int used;
+	int extra;
+	char *end;
+	char *text;
+
+	length = sizeof(data);
+	result = fn_006cacb0(connection, data, &length);
+	if (result == 3)
+		return;
+	if (result == 1)
+	{
+		if (connection->field_88.field_0c == 0)
+			return;
+	}
+	else if (result == 0)
+	{
+		if (!fn_006ca450(&connection->field_88, data, length))
+			return;
+	}
+
+	end = strstr(connection->field_88.field_04, "\r\n\r\n");
+	if (end != 0)
+	{
+		end += 2;
+		*end = 0;
+		extra = connection->field_88.field_0c;
+		connection->field_88.field_0c = end - connection->field_88.field_04;
+		used = connection->field_88.field_0c + 2;
+		extra -= used;
+
+		if (connection->field_d4 / 100 == 3)
+		{
+			if (connection->field_ec > 10)
+			{
+				connection->field_dc = 1;
+				connection->field_30 = 11;
+				return;
+			}
+			text = strstr(connection->field_88.field_04, "Location:");
+			if (text != 0)
+			{
+				text += 9;
+				while (isspace(*text))
+					text++;
+				for (end = text; *end != 0 && !isspace(*end); end++)
+					;
+				*end = 0;
+				connection->field_e8 = _strdup(text);
+				if (connection->field_e8 == 0)
+				{
+					connection->field_dc = 1;
+					connection->field_30 = 1;
+				}
+				return;
+			}
+		}
+
+		text = strstr(connection->field_88.field_04, "Content-Length:");
+		if (text != 0)
+			connection->field_e4 = atoi(text + 16);
+		connection->field_f0 = strstr(connection->field_88.field_04, "Transfer-Encoding: chunked") != 0;
+		if (connection->field_f0)
+		{
+			connection->field_f4[0] = 0;
+			connection->field_100 = 0;
+			connection->field_104 = 0;
+			connection->field_108 = 0;
+		}
+		connection->field_0c = 6;
+		if (text != 0 && connection->field_e4 == 0)
+		{
+			connection->field_dc = 1;
+			return;
+		}
+		if (extra > 0)
+			fn_006cb080(connection, connection->field_88.field_04 + used, extra);
+	}
+	else if (result == 2)
+	{
+		connection->field_dc = 1;
+		connection->field_30 = 7;
+		connection->field_44 = WSAGetLastError();
+	}
 }
