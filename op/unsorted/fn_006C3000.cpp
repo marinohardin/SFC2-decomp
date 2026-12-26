@@ -98,3 +98,17 @@ int fn_006c3230(const char *text, int *message)
 	message[9]++;
 	return 1;
 }
+
+int fn_006c3300(int *object);
+
+// FUNCTION: STARFLEETOP 0x006c32c0
+int *fn_006c32c0(int *object)
+{
+	if (object[1] == 2)
+		return NULL;
+	if (!object[0x10c / 4])
+		return NULL;
+	if (!fn_006c3300(object))
+		return NULL;
+	return object + 0x120 / 4;
+}
