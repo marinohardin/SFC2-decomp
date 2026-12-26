@@ -41,9 +41,10 @@ public:
     virtual ~tInterpreter();  // deleting form at 0x00682bf0
     void* scalar_deleting_destructor(unsigned char flags);
     int fn_00680480();
-    void fn_00680550( int value );
+    void fn_00680550( int value ) throw();    // MATCH-ONLY: throw(), as when VC6 has seen the body: 0x00680650 keeps no state store before the call
     int fn_00680570();
     tInterpreter_Result fn_006805d0();    // HYPOTHESIS: goes on where the code stopped
+    void fn_00680650( int wanted );    // HYPOTHESIS: makes the type on top of the stack the wanted one
     tInterpreter_Result fn_00680710( int start, int value );    // HYPOTHESIS: runs the code from an offset
 
     iTruth fn_00681aa0( int op, tString *right, tString *left );

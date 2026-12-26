@@ -154,3 +154,29 @@ void fn_0067fe30( tVisObject *object, const char *name )
 			scene->fn_0067dda0();
 	}
 }
+
+// The same choice again, with the slot before it on the object and the scene's 0x0067dd90.
+// FUNCTION: STARFLEETOP 0x0067ff90
+void fn_0067ff90( tVisObject *object, const char *name )
+{
+	tString file( name );
+	int32 dot = file.find( '.' );
+	if ( dot >= 0 && dot < file.mStrLen() )
+	{
+		tString extension = file.substr( dot + 1 );
+		if ( extension == "htm" || extension == "html" || extension == "snd")
+		{
+		}
+		else if ( extension == "mpg" || extension == "mpeg" || extension == "mp2" || extension == "mpa")
+		{
+			if ( g_00c692fc )
+				g_00c692fc->vfunction4();
+		}
+	}
+	else
+	{
+		tSeqScene *scene = fn_0067f7a0( name );
+		if ( scene )
+			scene->fn_0067dd90();
+	}
+}
