@@ -24,3 +24,24 @@ int fn_006c3040(int *object, const char *text)
 	object[0x118 / 4]++;
 	return 1;
 }
+
+#include <stdarg.h>
+#include <stdio.h>
+
+extern char g_00c7cdfc[];
+
+// FUNCTION: STARFLEETOP 0x006c30f0
+int fn_006c30f0(int *object, const char *format, ...)
+{
+	if (object[1] == 2)
+		return 1;
+	va_list args;
+	va_start(args, format);
+	int length = vsprintf(g_00c7cdfc, format, args);
+	va_end(args);
+	if (length != -1)
+		g_00c7cdfc[length] = 0;
+	else
+		g_00c7cdfc[4096] = 0;
+	return fn_006c3040(object, g_00c7cdfc);
+}
