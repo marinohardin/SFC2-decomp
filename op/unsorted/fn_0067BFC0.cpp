@@ -11,11 +11,11 @@
 
 
 
-struct fn_0067bfc0_vector
-{
-	CryptoPP::ProjectivePoint* fn_0067bfc0( CryptoPP::ProjectivePoint* first, CryptoPP::ProjectivePoint* last,
-		CryptoPP::ProjectivePoint* dest );
-};
+#include "unsorted/fn_0067bfc0_vector.h"
+
+
+
+
 
 // The out-of-line element copy construction 0x0067c520 (the library's _Construct).
 namespace std {

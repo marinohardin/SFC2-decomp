@@ -7,6 +7,7 @@
 #include "unsorted/tScrollBar.h"	// c_tScrollBar_FieldA8
 #include "unsorted/tCastMgr.h"
 #include "unsorted/c_00692f60_Error.h"
+#include "unsorted/fn_0067bfc0_vector.h"
 
 // HYPOTHESIS: element type unknown; 0x34 bytes per element, vector at this+0.
 struct fn_00677b60_Element
@@ -204,6 +205,129 @@ void c_00c69100_Object::fn_006773e0( int id )
             }
         }
     }
+}
+
+// HYPOTHESIS: ends a use of a sprite list and, with the last one, of the images it names; an
+// entry of type 1 names one image, one of type 2 the image and the two before it.
+// FUNCTION: STARFLEETOP 0x006777f0
+void tCastMgr::fn_006777f0( unsigned int id )
+{
+    if ( id != 0 && id <= field_170.size() )
+    {
+        tCastItem *item = dynamic_cast<tCastItem *>( (tAsset *)field_170[id - 1] );
+        if ( item && item->field_60 != 0 && --item->field_60 == 0 && item->field_66 != 0 )
+        {
+            unsigned char *p = (unsigned char *)item->field_66;
+            unsigned int count = *(unsigned short *)p;
+            p += 0xc;
+            for ( unsigned int i = 0; i < count; i++ )
+            {
+                unsigned char left = *p++;
+                while ( left-- > 0 )
+                {
+                    p++;
+                    unsigned short type = *(unsigned short *)p;
+                    unsigned short image = (unsigned short)fn_00675f90( id, *(unsigned short *)( p + 2 ) );
+                    switch ( type )
+                    {
+                    case 2:
+                        ( (c_00c69100_Object *)this )->fn_006773e0( image );
+                        ( (c_00c69100_Object *)this )->fn_006773e0( image - 1 );
+                        ( (c_00c69100_Object *)this )->fn_006773e0( image - 2 );
+                        break;
+                    case 1:
+                        ( (c_00c69100_Object *)this )->fn_006773e0( image );
+                        break;
+                    }
+                    p += 8;
+                }
+            }
+            fn_00695180( (void *)item->field_66 );
+            item->field_66 = 0;
+        }
+    }
+}
+
+namespace std {
+// The out-of-line element copy construction 0x0067c520 (the library's _Construct).
+void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src );
+// The library's fill (0x0067c3d0) and copy_backward (0x0067c410) of these elements.
+template<> void fill( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L, const CryptoPP::ProjectivePoint& _X );
+template<> CryptoPP::ProjectivePoint* copy_backward( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L,
+    CryptoPP::ProjectivePoint* _X );
+}
+template<> void std::vector<CryptoPP::ProjectivePoint>::_Ufill( CryptoPP::ProjectivePoint* _F, unsigned int _N,
+    const CryptoPP::ProjectivePoint& _X );
+
+// MATCH-ONLY: the original calls _Ufill out of line (0x0067c000); a call through a pointer to it does.
+typedef std::vector<CryptoPP::ProjectivePoint> fn_00677960_vector;
+typedef void ( fn_00677960_vector::*fn_00677960_fill )( CryptoPP::ProjectivePoint*, unsigned int,
+    const CryptoPP::ProjectivePoint& );
+
+// MATCH-ONLY: 0x00677b90 is claimed as a free __stdcall function; the original calls it as a member
+// of the vector (the library's _Destroy) and loads ecx.
+typedef void ( fn_00677960_vector::*fn_00677960_destroy )( CryptoPP::ProjectivePoint*, CryptoPP::ProjectivePoint* );
+void __stdcall fn_00677b90(std::pair<const tString, int>* first, std::pair<const tString, int>* last);
+static inline fn_00677960_destroy fn_00677960_Destroy( void ( __stdcall *function )( std::pair<const tString, int>*,
+    std::pair<const tString, int>* ) )
+{
+    union
+    {
+        void ( __stdcall *function )( std::pair<const tString, int>*, std::pair<const tString, int>* );
+        fn_00677960_destroy member;
+    } destroy;
+    destroy.function = function;
+    return destroy.member;
+}
+
+// MATCH-ONLY: never called; takes the address of the specialization below so that VC6 emits it.
+void fn_00677960_emit( std::vector<CryptoPP::ProjectivePoint> *v, const CryptoPP::ProjectivePoint& x )
+{
+    typedef std::vector<CryptoPP::ProjectivePoint> tVector;
+    CryptoPP::ProjectivePoint* ( tVector::*insert )( CryptoPP::ProjectivePoint*,
+        const CryptoPP::ProjectivePoint& ) = &tVector::insert;
+    ( v->*insert )( 0, x );
+}
+
+// The library's insert of one element, with its insert of a count of elements expanded.
+// FUNCTION: STARFLEETOP 0x00677960
+template<> CryptoPP::ProjectivePoint* std::vector<CryptoPP::ProjectivePoint>::insert( CryptoPP::ProjectivePoint* _P,
+    const CryptoPP::ProjectivePoint& _X )
+{
+    size_type _O = _P - begin();
+    const size_type _M = 1;
+    if ( _End - _Last < _M )
+    {
+        size_type _N = size() + ( _M < size() ? size() : _M );
+        iterator _S = allocator.allocate( _N, (void *)0 );
+        iterator _F = _First;
+        iterator _Q = _S;
+        for ( ; _F != _P; ++_Q, ++_F )
+            std::_Construct( _Q, *_F );
+        std::_Construct( _Q, _X );
+        ( (fn_0067bfc0_vector *)this )->fn_0067bfc0( _P, _Last, _Q + _M );
+        ( this->*fn_00677960_Destroy( fn_00677b90 ) )( _First, _Last );
+        allocator.deallocate( _First, _End - _First );
+        _End = _S + _N;
+        _Last = _S + ( (fn_00677b60_Owner *)this )->fn_00677b60() + _M;
+        _First = _S;
+    }
+    else if ( _Last - _P < _M )
+    {
+        ( (fn_0067bfc0_vector *)this )->fn_0067bfc0( _P, _Last, _P + _M );
+        fn_00677960_fill fill_raw = &fn_00677960_vector::_Ufill;
+        ( this->*fill_raw )( _Last, _M - ( _Last - _P ), _X );
+        std::fill( _P, _Last, _X );
+        _Last += _M;
+    }
+    else
+    {
+        ( (fn_0067bfc0_vector *)this )->fn_0067bfc0( _Last - _M, _Last, _Last );
+        std::copy_backward( _P, _Last - _M, _Last );
+        std::fill( _P, _P + _M, _X );
+        _Last += _M;
+    }
+    return begin() + _O;
 }
 
 // FUNCTION: STARFLEETOP 0x00677b60
