@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x0071eb90 calls tOptex's constructor (0x007212c0)
+#define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
 
 #include "unsorted/fn_0074d8ad_Object.h"
 

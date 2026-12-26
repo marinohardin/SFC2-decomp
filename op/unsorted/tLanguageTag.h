@@ -15,7 +15,10 @@ public:
     void Release();
 };
 
+// MATCH-ONLY: left out where a unit specializes the whole smart pointer (unsorted/fn_0071E990.cpp).
+#ifndef TLANGUAGETAG_OWN_SMART_POINTER
 // Defined in unsorted/fn_00722000.cpp.
 template<> tSmartPtr<tLanguageTag>::tSmartPtr( const tSmartPtr<tLanguageTag>& copy );
+#endif
 
 #endif	// tLanguageTag_h
