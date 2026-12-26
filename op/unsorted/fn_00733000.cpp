@@ -475,3 +475,144 @@ char *__fastcall fn_00733e20(char *pool, unsigned long size, unsigned long flags
 	LeaveCriticalSection(&g_00c81980);
 	return result;
 }
+
+#include <string.h>
+
+extern unsigned long g_00c7fe98;
+extern unsigned long g_00c7fe8c;
+extern unsigned long g_00c7fe90;
+extern unsigned long g_0088e7dc;
+extern unsigned long g_0088e7e0;
+extern char g_0088e7e8[];
+unsigned long fn_00732710();
+char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *actual, unsigned long flags);
+void __fastcall fn_00734940(char *pool, char *node);
+char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, unsigned long flags);
+int fn_00734d70(char *pool, char *region, unsigned long size, int track);
+int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
+
+static inline unsigned long PoolPageSize()
+{
+	if (!g_00c7fe98)
+		g_00c7fe98 = fn_00732710();
+	return g_00c7fe98;
+}
+
+// HYPOTHESIS: two sizes are maintained, page-rounded committed bytes
+// and a 64K-rounded reservation. The low bit tags a size, not a node.
+// FUNCTION: STARFLEETOP 0x00733ea0
+char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long flags, int extend)
+{
+	char *region = 0;
+	unsigned long request = size;
+	if ((flags & 0x1000) && request > 0xfff0)
+		request = 0xfff0;
+	request += 16;
+	unsigned long pageSize = PoolPageSize();
+	unsigned long need = (request + pageSize - 1) & ~(PoolPageSize() - 1);
+	size = need;
+	unsigned long span = (need + 0xffff) & 0xffff0000;
+	if (need < g_0088e7e0 || extend || pool)
+	{
+		char *node = g_0088e7e8;
+		char *entry = *list;
+		for (;;)
+		{
+			do
+			{
+				if (*(unsigned long *)(entry + 0xc) >= need)
+				{
+					node = entry;
+					break;
+				}
+				entry = *(char **)(entry + 4);
+			} while (entry != *list);
+			char *base = *(char **)node;
+			if (!base)
+				goto acquire;
+			unsigned long current = *(unsigned long *)(base + 8);
+			if (current >= need || fn_00734e10(base, current, need, 1))
+				break;
+			entry = *(char **)(node + 4);
+			node = g_0088e7e8;
+			if (entry == *list)
+				goto acquire;
+		}
+		if (!node)
+		{
+		acquire:
+			node = fn_00734a20(pool, 0, 0, span, flags & ~0x2100UL);
+		}
+		if (node)
+		{
+			region = *(char **)node;
+			unsigned long old = *(unsigned long *)(region + 8);
+			*(unsigned long *)region = span | 1;
+			unsigned long committed = old;
+			if (committed >= span)
+				committed = span;
+			*(unsigned long *)(region + 8) = committed;
+			if (!*(char **)(region + 4))
+			{
+				char *end = region + *(unsigned long *)(node + 0xc);
+				if (end)
+					*(unsigned long *)(end + 0xc) = *(unsigned long *)(node + 0xc) - span;
+			}
+			if (*(unsigned long *)(region + 8) > need && !fn_00734d70(pool, region, need, 1))
+				size = *(unsigned long *)(region + 8);
+			char *tail = region + span;
+			if (*(unsigned long *)(node + 0xc) > span &&
+			    (old > span || fn_00734e10(tail, 0, PoolPageSize(), 1)))
+			{
+				*(char **)node = tail;
+				*(unsigned long *)(node + 0xc) -= span;
+				if (*(char **)(region + 4))
+				{
+					*(char **)(tail + 4) = *(char **)(region + 4);
+					*(char **)(region + 4) = 0;
+					**(char ***)(tail + 4) = tail;
+				}
+				else
+					*(char **)(tail + 4) = 0;
+				*(char **)tail = node;
+				if (old > span)
+					*(unsigned long *)(tail + 8) = old - span;
+				*(long *)(tail + 0xc) = 0;
+			}
+			else
+			{
+				*(char **)region = 0;
+				*(unsigned long *)region = *(unsigned long *)(node + 0xc) | 1;
+				fn_00734940(pool, node);
+			}
+			g_00c7fe90 -= *(unsigned long *)(region + 8);
+			need = size;
+			if (region)
+				goto complete;
+		}
+	}
+	if (!pool)
+	{
+		size = span;
+		if (!(flags & 0x80) && g_00c7fe8c + span > g_0088e7dc && !fn_00733b80(0, 19))
+			return 0;
+		region = fn_007323b0(0, 0, span, &size, flags | 0x2000);
+		if (region)
+		{
+			*(char **)region = 0;
+			*(unsigned long *)region = size | 1;
+			*(char **)(region + 4) = 0;
+			*(unsigned long *)(region + 8) = size;
+			*(long *)(region + 0xc) = 16;
+			g_00c7fe8c += size;
+		}
+	}
+	if (region)
+	{
+	complete:
+		region += 16;
+		if (flags & 0x100)
+			memset(region, 0, need - 16);
+	}
+	return region;
+}
