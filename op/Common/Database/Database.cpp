@@ -150,19 +150,10 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _
 	return *(iterator *)&first;
 }
 
-// MATCH-ONLY: the library's _Lbound, inline as the original expanded it in lower_bound (0x00706ed0),
-// which then stays a call in tDatabase::GetObjectA (0x00704120).
-template<> inline fn_007133b0_tree::_Nodeptr fn_007133b0_tree::_Lbound( const nDatabase::tID& _Kv ) const
-{
-	_Nodeptr _X = _Root();
-	_Nodeptr _Y = _Head;
-	while ( _X != _Nil )
-		if ( key_compare( _Key( _X ), _Kv ) )
-			_X = _Right( _X );
-		else
-			_Y = _X, _X = _Left( _X );
-	return ( _Y );
-}
+// MATCH-ONLY: declared as a specialization, so that VC6 calls the library's lower_bound (0x00706ed0)
+// in tDatabase::GetObjectA (0x00704120) and emits no copy of it.
+template<> fn_007133b0_tree::iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv );
+template<> fn_007133b0_tree::const_iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv ) const;
 
 template<> inline fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iterator _L )
 {
@@ -271,16 +262,16 @@ void tDatabase::OnTick( int32u context )
 
 	for( std::deque< tLockInfo >::iterator it = fLocks.begin(); it != fLocks.end(); it++ )
 	{
-		if( (*it).field_00 && (*it).field_08 < now )
+		if( (*it).fn_00703ea0_field_00() && (*it).fn_00703ea0_field_08() < now )
 		{
-			if( (*it).field_0c )
-				nLog::info << "Lock timed out!  (" << (*it).field_0c->SQLTableName() << ")" << nLog::report;
+			if( (*it).fn_00703ea0_field_0c() )
+				nLog::info << "Lock timed out!  (" << (*it).fn_00703ea0_field_0c()->SQLTableName() << ")" << nLog::report;
 			else
 				nLog::info << "Lock timed out!  Object deleted." << nLog::report;
 
-			(*it).field_00 = false;
-			if( (*it).field_0c && (*it).field_0c->GetID().IsValid() )
-				(*it).field_0c->UnLock();
+			(*it).fn_00703ea0_clear();
+			if( (*it).fn_00703ea0_field_0c() && (*it).fn_00703ea0_field_0c()->GetID().IsValid() )
+				(*it).fn_00703ea0_field_0c()->UnLock();
 
 			timedOut = true;
 		}
