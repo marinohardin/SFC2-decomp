@@ -63,15 +63,13 @@ protected:
 public:
 	// HYPOTHESIS: a member of this class by its use of +0x50 and +0x64; it makes a new database
 	// for a campaign and stores the campaign in it. Name and parameter form are not known.
+	// 0x0056c1af passes a campaign information built from the campaign file and saves the database
+	// next, 0x0047d5a6 the selected one; neither uses the result.
 	nDatabase::tDatabase* fn_00576602(const tCampaignInfo& campaignInfo);
 
 	// HYPOTHESIS: 0x00576e12 (7 bytes, next to this class's virtual functions) returns a
 	// member list.
 	const std::vector<fn_00576e12_entry>& fn_00576e12();
-
-	// HYPOTHESIS: makes a new database for a campaign. 0x0056c1af passes a campaign information
-	// built from the campaign file and saves the database next, 0x0047d5a6 the selected one; no result is used.
-	void fn_00576602(const tCampaignInfo& campaignInfo);
 
 	// HYPOTHESIS: reads the campaign information of the save directory. Name, return type and
 	// parameter types are inferred from the call in Load (0x0057669f); the symbol table's name
