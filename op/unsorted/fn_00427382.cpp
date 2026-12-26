@@ -1,6 +1,8 @@
 // Unit:      unsorted/fn_00427382.cpp
 // Functions: 0x00427382 to 0x00427fb2, 37 in op/UNITS.tsv
 #define TSHIP_IMPLICIT_DESTRUCTOR	// MATCH-ONLY: see unsorted/tShip.h
+#define SFCOP_OFFICER_ARRAY	// MATCH-ONLY: see unsorted/tShip.h
+#define SFCOP_OFFICER_IMPLICIT	// MATCH-ONLY: see unsorted/tShip.h
 #include "unsorted/tCurrentTime.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/tEntity.h"
@@ -687,33 +689,21 @@ template<> inline void std::string::_Tidy( bool _Built ) throw()
 
 
 
-// HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out. Left implicit,
-// VC6 builds the original's bytes (the array copied in a loop inside this function), but that
-// copy has no source line to claim; the wrapper's copy here is called out of line instead.
-// FUNCTION: STARFLEETOP 0x00427fb2
-tOfficerList::tOfficerList( const tOfficerList& source )
-	: nDataStore::tStreamable( source )
-{
-	for ( int i = 0; i < 7; i++ )
-		new ( &field_0xc[i * 0x28] ) tOfficer( ( (const tOfficer *)source.field_0xc )[i] );
-}
+// 0x00427fb2 is tOfficerList's implicit copy constructor: the original declares none, and
+// tShip's copy constructor above calls it. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x00427fb2 ??0tOfficerList@@QAE@ABV0@@Z
 
 // FUNCTION: STARFLEETOP 0x0042801a ??1tShip@@UAE@XZ
 
-// HYPOTHESIS: the original's member is seven tOfficer, destroyed by the compiler's vector
-// destructor iterator under an EH frame; with the raw storage in tShip.h they are destroyed in
-// a loop here instead.
-// FUNCTION: STARFLEETOP 0x00428190
-// FUNCTION: STARFLEETOP 0x00428096
-tOfficerList::~tOfficerList()
-{
-	for ( int i = 7; i-- > 0; )
-		( (tOfficer *)&field_0xc[i * 0x28] )->tOfficer::~tOfficer();
-}
+// tOfficerList declares no destructor: the original's stores no vftable, so it is the compiler's
+// own and both forms are claimed by symbol.
+// FUNCTION: STARFLEETOP 0x00428096 ??1tOfficerList@@UAE@XZ
 
 // 0x004280f1 is tMissileInfo's implicit copy constructor: the original declares none, and
 // tStoresState's implicit copy constructor (0x00427db2) calls it.
 // FUNCTION: STARFLEETOP 0x004280f1 ??0tMissileInfo@tStoresState@@QAE@ABV01@@Z
+
+// FUNCTION: STARFLEETOP 0x00428190 ??_GtOfficerList@@UAEPAXI@Z
 
 // The compiler's adjustor thunk of tShip's deleting destructor, for the base at +8.
 // FUNCTION: STARFLEETOP 0x004285be ??_EtShip@@W7AEPAXI@Z

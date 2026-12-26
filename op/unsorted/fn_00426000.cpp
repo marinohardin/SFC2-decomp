@@ -633,7 +633,8 @@ void fn_00426988_Class::fn_00426c5e(int aValue)
 }
 
 // HYPOTHESIS: mc4 points to mc8 entries of two ints each; the entry whose first int is aValue
-// is removed by shifting the later ones down.
+// is removed by shifting the later ones down. Not exact: the original tests i, not its copy last,
+// before the loop. Writing mc8-- for mc8 = last brings that test, but swaps the two registers (90%).
 // FUNCTION: STARFLEETOP 0x00426d48
 void fn_00426988_Class::fn_00426d48(int aValue)
 {
