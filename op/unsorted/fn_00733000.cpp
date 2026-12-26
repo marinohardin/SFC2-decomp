@@ -28,6 +28,18 @@ extern CRITICAL_SECTION g_00c819c0;
 extern int g_0088e2bc;
 void fn_00733500();
 
+// FUNCTION: STARFLEETOP 0x00733340
+int fn_00733340(CRITICAL_SECTION *section, int *initialized)
+{
+	if (!*initialized)
+	{
+		InitializeCriticalSection(section);
+		*initialized = 1;
+	}
+	EnterCriticalSection(section);
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x00733400
 void fn_00733400()
 {
