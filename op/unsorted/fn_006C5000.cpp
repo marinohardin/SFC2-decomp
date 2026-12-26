@@ -321,3 +321,13 @@ int fn_006c5910(int chat, const char *channel, int *mode)
 	memcpy(mode, entry + 0xb4 / 4, 28);
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006c5950
+void fn_006c5950(int chat, const char *channel, const int *mode)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (entry) {
+		entry[0xd0 / 4] = 1;
+		memcpy(entry + 0xb4 / 4, mode, 28);
+	}
+}
