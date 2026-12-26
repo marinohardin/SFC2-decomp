@@ -112,6 +112,14 @@ void fn_emit_fn_005dc089_value(void* dest, const fn_005dc089_value& src)
 
 namespace std
 {
+// FUNCTION: STARFLEETOP 0x005dc2c6
+template<> void _Unguarded_insert( fn_005dc089_elem* _L, fn_005dc089_elem _V )
+{
+	for (fn_005dc089_elem* _M = _L; _V < *--_M; _L = _M)
+		*_L = *_M;
+	*_L = _V;
+}
+
 // FUNCTION: STARFLEETOP 0x005dc347
 template<> fn_005dc089_elem* _Unique_copy( fn_005dc089_elem* _F, fn_005dc089_elem* _L, fn_005dc089_elem* _X, forward_iterator_tag )
 {
@@ -120,6 +128,28 @@ template<> fn_005dc089_elem* _Unique_copy( fn_005dc089_elem* _F, fn_005dc089_ele
 		if (!(*_Fb == *_F))
 			_Fb = _F, *_X++ = *_Fb;
 	return (_X);
+}
+
+// FUNCTION: STARFLEETOP 0x005dc3b1
+template<> void _Insertion_sort_1( fn_005dc089_elem* _F, fn_005dc089_elem* _L, fn_005dc089_elem* )
+{
+	if (_F != _L)
+		for (fn_005dc089_elem* _M = _F; ++_M != _L; )
+			{fn_005dc089_elem _V = *_M;
+			if (!(_V < *_F))
+				_Unguarded_insert(_M, _V);
+			else
+				{copy_backward(_F, _M, _M + 1);
+				*_F = _V; }}
+}
+
+// FUNCTION: STARFLEETOP 0x005dc4b0
+template<> fn_005dc089_elem _Median( fn_005dc089_elem _X, fn_005dc089_elem _Y, fn_005dc089_elem _Z )
+{
+	if (_X < _Y)
+		return (_Y < _Z ? _Y : _X < _Z ? _Z : _X);
+	else
+		return (_X < _Z ? _X : _Y < _Z ? _Z : _Y);
 }
 
 // FUNCTION: STARFLEETOP 0x005dc5b6
