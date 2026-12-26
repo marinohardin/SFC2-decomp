@@ -279,6 +279,7 @@ public:
     void fn_00609e57(int arg);
     void fn_006099f1();
     void fn_006094c7();
+    void fn_00609ed4();	// a jump to 0x006094c7
     void fn_0060a690();
     void fn_006091ef(int arg);
     void fn_00609cfc(fn_0046aa10_message msg);
