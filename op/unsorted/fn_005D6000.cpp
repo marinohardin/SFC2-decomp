@@ -1,3 +1,4 @@
+#define TCAMPAIGNINFO_NO_VECTOR_HELPERS	// MATCH-ONLY: see tCampaignInfo.h; this file copies no campaign info
 #include "unsorted/tEntity.h"
 
 // The tree of unsorted/fn_005EA000.cpp, whose iterator this tree shares, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
@@ -20,8 +21,7 @@
 
 
 
-
-
+#define DATASTORE_NO_VECTOR_COPY	// MATCH-ONLY: see DataStoreBuffer.h; the declaration swaps two register loads in 0x005d6617
 #define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ
