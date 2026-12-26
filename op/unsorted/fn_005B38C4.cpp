@@ -49,11 +49,31 @@ template<> void std::vector< tAICharacterParameters >::push_back( const tAIChara
 // The operator* every access pointer shares, claimed in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
 
-// MATCH-ONLY: the cast names this pointer's Done as it is claimed, 0x005ab96a.
-template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+// MATCH-ONLY: the pointer tMapCtlrS::fn_005b9f5c returns, as in unsorted/fn_005AB700.cpp. That function
+// is claimed for the vector of int, whose pointer has another destructor (0x0042c75e); this one
+// builds the result in place, passing the hidden result pointer by hand, and expands the destructor
+// 0x005ab93f.
+class fn_005b9f5c_pointer
 {
-	reinterpret_cast<tAccessPointer_005ab93f*>(this)->fn_005ab96a();
-}
+public:
+	fn_005b9f5c_pointer( tMapCtlrS* ctlr ) : field_00( ctlr ) {}
+	__forceinline ~fn_005b9f5c_pointer()
+	{
+		( (tAccessPointer_005ab93f*)this )->fn_005ab96a();
+	}
+
+	// The tOptex, which the called function constructs with the rest of the pointer.
+	struct tAccess
+	{
+		tAccess( tMapCtlrS* ctlr )
+		{
+			( ctlr->*reinterpret_cast<void (tMapCtlrS::*)( tAccess* )>( &tMapCtlrS::fn_005b9f5c ) )( this );
+		}
+		~tAccess() { ( (tOptex*)this )->~tOptex(); }
+		long pad00[5];
+	} field_00;
+	long pad14[2];
+};
 
 // HYPOTHESIS: the callback for the census request: keeps its two numbers, or the controller's where
 // they are -1, and asks for the characters.
@@ -151,7 +171,7 @@ void nAsyncMapProcedures::tTakeCensus::fn_005b3ad5()
 	( (fn_005bbcab_owner*)field_44 )->fn_005bbc61( (int)&field_b0 );
 
 	float scale = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4d06();
-	tSingleAccessWrapper< std::vector< int > >::iPtr distances = ( (tMapCtlrS*)field_44 )->fn_005b9f5c();
+	fn_005b9f5c_pointer distances( (tMapCtlrS*)field_44 );
 	int total = 0;
 	for( std::vector<tDistanceToEmpireBase>::iterator base = ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).begin();
 		base != ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).end(); ++base )
@@ -235,7 +255,7 @@ inline tOptex::~tOptex()
 void nAsyncMapProcedures::tTakeCensus::fn_005b3dd4( int value, int count )
 {
 	bool found = false;
-	tSingleAccessWrapper< std::vector< int > >::iPtr distances = ( (tMapCtlrS*)field_44 )->fn_005b9f5c();
+	fn_005b9f5c_pointer distances( (tMapCtlrS*)field_44 );
 	std::vector<tDistanceToEmpireBase>::iterator base;
 	for( base = ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).begin();
 		base != ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).end(); ++base )

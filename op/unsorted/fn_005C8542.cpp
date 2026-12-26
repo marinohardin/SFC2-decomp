@@ -20,6 +20,35 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's copy
+// (0x004296c8). MATCH-ONLY: the SDK declares no throw(); without it the pointer's destructor below
+// keeps an unwind state store that the game's copy (0x0042c75e) does not have.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
 // unsorted/tCharacterCtlrS.cpp does.
 template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
