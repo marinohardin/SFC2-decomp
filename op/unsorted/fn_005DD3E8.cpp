@@ -505,15 +505,12 @@ void tMetaClientNewsCtlrC::fn_005dde77( tMenuItem* item )
 }
 
 // HYPOTHESIS: a 0x00BBGGRR color to 5 bits each, red on top. It differs from the original in
-// that the compiler moves the conversion past Leave, where the original converts under the lock.
+// that this build loads the whole color into a register and keeps the lock in ebx, where the
+// original reads its bytes from the stack and keeps the lock in edi.
 // FUNCTION: STARFLEETOP 0x005ddf18
 int tMetaClientNewsCtlrC::fn_005ddf18( long param_1 )
 {
-	fOptex.Enter();
-	short red = (short)((unsigned char)param_1 * 0x1fu / 0xff);
-	short green = (short)((unsigned char)(param_1 >> 8) * 0x1fu / 0xff);
-	short blue = (short)((unsigned char)(param_1 >> 16) * 0x1fu / 0xff);
-	int result = (short)(((red << 5) | green) << 5) | blue;
-	fOptex.Leave();
-	return result;
+	tOptex::tGuard guard( &fOptex );
+	return (short)(((short)(GetGValue( param_1 ) * 0x1fu / 0xff) | ((short)(GetRValue( param_1 ) * 0x1fu / 0xff) << 5)) << 5) |
+		(short)(GetBValue( param_1 ) * 0x1fu / 0xff);
 }

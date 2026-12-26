@@ -27,6 +27,15 @@ c_tScrollBar_FieldA8 *tMovementArrow::fn_005eaddc()
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x005eae11
+bool tMovementArrow::fn_005eae11()
+{
+	fn_005eae7e();
+	if( (unsigned long)field_54->GetCurrentSystemTime() <= (unsigned long)field_48 && !field_51 )
+		return true;
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x005eae34
 void tMovementArrow::fn_005eae34()
 {

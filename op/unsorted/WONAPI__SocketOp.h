@@ -72,6 +72,8 @@ namespace WONAPI { class AsyncOp
 namespace WONAPI { class WriteBuffer
 	{
 	public:
+		// HYPOTHESIS: the parameter's type; its callers pass 4, the size of the length in front.
+		WriteBuffer( unsigned char param_1 );	// 0x006e3280
 		~WriteBuffer();	// 0x006e32d0
 
 	private:

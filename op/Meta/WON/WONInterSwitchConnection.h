@@ -15,6 +15,8 @@
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/WONAPI__SocketOp.h"
 
+class fn_006e19b0_object;
+
 // HYPOTHESIS: the 0x14 bytes the constructor 0x005d7616 copies to +0xf4 in one block move; the
 // other constructor (0x005d77d2) builds the member with 0x006cf290, so it is that class.
 typedef fn_006cf290_object fn_005d7616_param;
@@ -65,7 +67,13 @@ protected:
 	void fn_005d8476( WONAPI::SmartPtr< WONAPI::AsyncOp > op );
 	void fn_005d8a2d( int32 context );
 	void fn_005d8afc( WONAPI::SmartPtr< WONAPI::AsyncOp > op );
-	void fn_005d8940();	// HYPOTHESIS: returns nothing
+	// HYPOTHESIS: these return nothing. Each sends one message: the answer to a ping, one of the
+	// single byte 2, and the connection request.
+	void fn_005d870f( fn_006e19b0_object* message );
+	void fn_005d887a();
+	void fn_005d8940();
+	// The text for an error of the connection: the prefix, the number and its description.
+	std::string fn_005d8d47( const std::string& prefix, long error );
 
 	bool						field_d0;	// HYPOTHESIS: the type
 	std::string					field_d4;

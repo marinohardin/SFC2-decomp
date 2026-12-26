@@ -13,6 +13,8 @@
 #include "unsorted/fn_006d0110_owner.h"
 #include "unsorted/fn_005d8ab2_owner.h"
 #include "unsorted/fn_006cdd20_owner.h"
+#include "unsorted/fn_006e19b0_object.h"
+#include "unsorted/tObject_006e3240.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "Common/MemberCallback.h"
 
@@ -313,6 +315,36 @@ std::string tWONInterSwitchConnection::vfunction9()
 WONAPI::SmartPtr< fn_0046de63_Object > WONAPI::RecvMsgOp::fn_005d86d8()
 {
 	return field_9c.get();
+}
+
+// Answers a ping with the number it carried. The check's text names pingType.
+// HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
+// call the members where they are claimed.
+// HYPOTHESIS: the bytes agree; not exact only because the evidence knows the shared body at
+// 0x006e33f0, called here as the buffer's, under two library names.
+// FUNCTION: STARFLEETOP 0x005d870f
+void tWONInterSwitchConnection::fn_005d870f( fn_006e19b0_object* message )
+{
+	unsigned char pingType[ 2 ];
+	pingType[ 0 ] = message->fn_006e19b0();
+	pingType[ 1 ] = message->fn_006e19b0();
+	// MATCH-ONLY: validate(), written out for the original's file name and line.
+	if( !(pingType[ 0 ] == 1 && pingType[ 1 ] == 5) )
+	{
+		nException::tValidationFailed failed( "pingType[0] == 1 && pingType[1] == 5", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\WON\\WONInterSwitchConnection.cpp", 462 );
+		failed.ReportException();
+	}
+	unsigned long number = message->fn_006e19d0();
+	WONAPI::WriteBuffer buffer( 4 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 3 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 1 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 6 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3430( number );
+	tOptex::tGuard guard( &field_108 );
+	// HYPOTHESIS: the socket's own member; its class is known only by this address.
+	reinterpret_cast< fn_006d0110_owner* >( field_11c.get() )->fn_006d0110( reinterpret_cast< int >(
+		new WONAPI::SendMsgOp( reinterpret_cast< fn_0046de63_object* >(
+			reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().get() ), 0 ) ), -1 );
 }
 
 // MATCH-ONLY: exists only to make this unit emit the implicit destructors above (0x005d7c60,
