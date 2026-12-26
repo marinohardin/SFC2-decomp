@@ -400,7 +400,7 @@ public:
 	{
 		return ( iterator( _Lbound( _Kv ) ) );
 	}
-	const_iterator lower_bound( const _K& _Kv ) const;	// a call (0x00706ed0) in the find of 0x00704120
+	const_iterator lower_bound( const _K& _Kv ) const;	// defined below: 0x00704120 calls it (0x00706ed0)
 	iterator upper_bound( const _K& _Kv )
 	{
 		return ( iterator( _Ubound( _Kv ) ) );

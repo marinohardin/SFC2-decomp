@@ -63,7 +63,8 @@ private:
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
 // slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. GetObjectA, RecordLock
 // and CompactLocks are slots 8, 11 and 12 of the vtable at 0x007bb4a4. Slots 1, 3 to 5, 9 and
-// 10 are not named here yet. The members are those the constructor (0x00703940) initializes, up to the size New allocates (0x68).
+// 10 are not named here yet. The members are those the constructor (0x00703940) initializes, up
+// to the size New allocates (0x68).
 class tDatabase
 {
 public:

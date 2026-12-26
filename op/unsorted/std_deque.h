@@ -37,7 +37,7 @@ namespace std
 		typedef unsigned int size_type;
 
 		// The exe holds copies of its operator* and operator== (0x00706010, 0x00706040).
-		// HYPOTHESIS: the members' names.
+		// Layout: the index at +0, the deque at +4 (0x00703ea0). HYPOTHESIS: the members' names.
 		class iterator
 		{
 		public:
