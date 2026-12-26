@@ -20,6 +20,8 @@ public:
 	// HYPOTHESIS: slot 3 of the vtable (0x007b546c); kept as a new virtual under its old symbol.
 	virtual bool vfunction4();
 	void fn_005f0306( int32u value );
+	// HYPOTHESIS: 0x005edfc5 calls it once it has filled in the teams' results, with a flag.
+	void fn_005f04b2( bool param_1 );
 
 protected:
 	int32u field_d0;

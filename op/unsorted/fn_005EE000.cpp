@@ -170,6 +170,84 @@ unsigned char* fn_005ee1f6_owner::fn_005ee30a()
 	return result;
 }
 
+#include "Source/entity/entity_physical.h"
+#include "unsorted/c_00447bbb.h"
+#include "unsorted/c_00546027.h"
+#include "unsorted/fn_00419be0_owner.h"
+#include "unsorted/fn_00437d8d_Object.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/tShipSystemMask.h"
+#include "unsorted/tShipSystems.h"
+
+int __fastcall fn_00437550( const char* object );
+
+// MATCH-ONLY: 0x005ee32d turns the answer of 0x00437d8d into a truth value (setne al) before it
+// tests it. The local gives the setne and __forceinline the inlining; the original's form is not known.
+__forceinline bool fn_005ee32d_test( fn_00437d8d_Object* system )
+{
+	bool result;
+	return system && ( result = system->fn_00437d8d() != 0 );
+}
+
+// HYPOTHESIS: finds the ship an entity stands for, as tState_Skirmish's 0x00482963 does: the one
+// with the entity's database ID, in the team with the entity's fleet ID. The fleet ID comes from
+// the ship's system at offset 0x14c instead when 0x00437d8d says so. f_b4 is the mission's vector
+// of teams.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005ee32d
+c_00546027* fn_005ee1f6_owner::fn_005ee32d( tObject_0042496f* entity )
+{
+	int id = ( (fn_00419be0_owner*)entity )->fn_00419be0();
+	fn_00437d8d_Object* system = (fn_00437d8d_Object*)( (tShipSystems*)entity->field_0xad4 )->vfunction84();
+	int fleet;
+	if( !fn_005ee32d_test( system ) )
+		fleet = entity->field_0x60;
+	else
+		fleet = fn_00437550( (const char*)system );
+
+	std::vector< tPlayingTeamInfo >& teams = (std::vector< tPlayingTeamInfo >&)f_b4;
+	for( std::vector< tPlayingTeamInfo >::iterator team = teams.begin(); team != teams.end(); ++team )
+	{
+		if( fleet == team->field_0x28 )
+		{
+			for( std::vector< tShip >::iterator ship = team->field_0x3c.begin(); ship != team->field_0x3c.end(); ++ship )
+			{
+				bool found;
+				{
+					nDatabase::tID shipID( id );
+					found = ship->GetID() == shipID;
+				}
+				if( found )
+					return (c_00546027*)ship;
+			}
+		}
+	}
+	return 0;
+}
+
+// HYPOTHESIS: gives an entity the damage, the stores, the officers and the name of its ship in the
+// mission, as 0x004828ad does.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005ee3f7
+void fn_005ee1f6_owner::fn_005ee3f7( tObject_0042496f* entity )
+{
+	if( entity )
+	{
+		c_00546027* ship = fn_005ee32d( entity );
+		if( ship )
+		{
+			tShipSystemMask mask;
+			mask.fn_00447aa7( entity );
+			( (c_00447bbb*)&mask )->fn_00447bbb( (c_00447bbb_arg*)ship->fn_005462de(), (c_00447bbb_arg*)&ship->fn_005462e5(), ship->fn_005462ec() );
+			ship->fn_005462de()->fn_00451045( 0, 0 );
+			mask.fn_00447b7a( entity );
+			( (tPhysicalEntity*)entity )->vfunction43( (char*)( (const std::string&)( (tAIHelmOfficer*)ship )->fn_005462d0() ).c_str() );
+		}
+	}
+}
+
 // HYPOTHESIS: a __stdcall free function, or a member that does not use this; the type of the
 // object whose byte at +0x33 it clears is not identified.
 // FUNCTION: STARFLEETOP 0x005ee4bf
