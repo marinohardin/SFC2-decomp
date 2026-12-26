@@ -311,41 +311,41 @@ void fn_00617cd0_owner::fn_00617d50( long* pValue, int* pLeft, const void* pData
 	}
 }
 
-// HYPOTHESIS: the value kept in 0x00617da0's map; +0x20 is a number no two entries share.
-struct fn_00617da0_Entry
-{
-	char fPad[0x20];
-	long f20;
-};
+#include "unsorted/fn_00617da0_owner.h"
 
-// The library's lower_bound of that map is 0x00613240, in another unit.
-typedef std::map< unsigned long, fn_00617da0_Entry* > fn_00617da0_map;
-template<> fn_00617da0_map::_Imp::const_iterator fn_00617da0_map::_Imp::lower_bound( const unsigned long& _Kv ) const;
 
-// MATCH-ONLY: the library's iterator step written inline, where op/xtree leaves it out of line:
-// 0x00617da0 has it expanded.
-template<> inline void fn_00617da0_map::_Imp::const_iterator::_Inc()
-{
-	if ( !_Isnil( _Right( _Ptr ) ) )
-		_Ptr = _Min( _Right( _Ptr ) );
-	else
-	{
-		_Nodeptr _P;
-		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
-			_Ptr = _P;
-		if ( _Right( _Ptr ) != _P )
-			_Ptr = _P;
-	}
-}
 
-// HYPOTHESIS: the owner is not known.
-class fn_00617da0_owner
-{
-public:
-	long fn_00617da0( unsigned long key ) const;
-	char fPad[0x80];
-	fn_00617da0_map f80;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The number of the key's entry, or the lowest one from 1 that no entry has.
 // FUNCTION: STARFLEETOP 0x00617da0
@@ -376,24 +376,24 @@ long fn_00617da0_owner::fn_00617da0( unsigned long key ) const
 	return number;
 }
 
-// HYPOTHESIS: a block handed to 0x006184f0: the owner's +0xd8 twice, the data size, the data.
-struct fn_00617e60_Block
-{
-	long f0;
-	long f4;
-	unsigned long fSize;
-	char fData[4];
-};
+#include "unsorted/fn_00617e60_owner.h"
 
-// HYPOTHESIS: the owner is not known; 0x006184f0 is a member of it.
-class fn_00617e60_owner
-{
-public:
-	void fn_00617e60( const void* pData, unsigned long size );
-	void fn_006184f0( fn_00617e60_Block* pBlock );
-	char fPad[0xd8];
-	long fD8;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00617e60
 void fn_00617e60_owner::fn_00617e60( const void* pData, unsigned long size )

@@ -5,8 +5,11 @@
 
 #include <windows.h>
 #include <map>
+#include <string.h>
 
 #include "unsorted/fn_0060f640_str.h"
+#include "unsorted/fn_00617da0_owner.h"
+#include "unsorted/fn_00617e60_owner.h"
 
 extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
 
@@ -74,6 +77,7 @@ class fn_006182b0_owner
 {
 public:
 	void fn_006182b0();
+	void fn_00618320();
 	char fPad[0x15c];
 	HANDLE f15c;
 	HANDLE f160;
@@ -92,6 +96,78 @@ void fn_006182b0_owner::fn_006182b0()
 		unsigned long id;
 		f164 = CreateThread( 0, 0, fn_0061a550, this, 0, &id );
 	}
+}
+
+// Lets the thread run to its end, then closes it and the event that stops it.
+// FUNCTION: STARFLEETOP 0x00618320
+void fn_006182b0_owner::fn_00618320()
+{
+	if ( f164 != 0 )
+	{
+		DWORD count = ResumeThread( f164 );
+		while ( count > 0 && count != 0xffffffff )
+			count = ResumeThread( f164 );
+		SetEvent( f160 );
+		WaitForSingleObject( f164, INFINITE );
+		CloseHandle( f164 );
+		f164 = 0;
+	}
+	if ( f160 != 0 )
+	{
+		CloseHandle( f160 );
+		f160 = 0;
+	}
+}
+
+extern char g_0087e2a4[];	// HYPOTHESIS: the file's name after the current directory
+
+// A number from the settings file in the current directory, or 0.
+// FUNCTION: STARFLEETOP 0x006183a0
+UINT __stdcall fn_006183a0( const char* pSection, const char* pKey )
+{
+	char path[MAX_PATH];
+	if ( GetCurrentDirectoryA( MAX_PATH, path ) )
+		strcat( path, g_0087e2a4 );
+	return GetPrivateProfileIntA( pSection, pKey, 0, path );
+}
+
+// This machine's first address.
+// FUNCTION: STARFLEETOP 0x00618420
+bool __stdcall fn_00618420( unsigned long* pAddress )
+{
+	char name[0x104];
+	if ( gethostname( name, sizeof( name ) ) == SOCKET_ERROR )
+		return false;
+	hostent* pHost = gethostbyname( name );
+	if ( pHost == 0 )
+		return false;
+	*pAddress = *(unsigned long*)pHost->h_addr_list[0];
+	return true;
+}
+
+// The first field of the entry with this number, or 0.
+// FUNCTION: STARFLEETOP 0x00618480
+long fn_00617da0_owner::fn_00618480( long number ) const
+{
+	long found = 0;
+	for ( fn_00617da0_map::const_iterator it = f80.begin(); it != f80.end(); ++it )
+	{
+		fn_00617da0_Entry* pEntry = ( *it ).second;
+		if ( pEntry != 0 && pEntry->f20 == number )
+		{
+			found = pEntry->f0;
+			break;
+		}
+	}
+	return found;
+}
+
+// FUNCTION: STARFLEETOP 0x006184f0
+void fn_00617e60_owner::fn_006184f0( fn_00617e60_Block* pBlock )
+{
+	EnterCriticalSection( &f168 );
+	fB0.push_back( pBlock );
+	LeaveCriticalSection( &f168 );
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
