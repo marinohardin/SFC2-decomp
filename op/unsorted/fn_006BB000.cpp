@@ -74,3 +74,57 @@ int fn_006bb700(void **connection, int *profile, void *param)
 	}
 	return 1;
 }
+
+struct fn_006bf930_request;
+void fn_006baac0(void **connection, const char *message);
+int fn_006bf590(SOCKET socket, unsigned long blocking);
+
+// FUNCTION: STARFLEETOP 0x006bb930
+int fn_006bb930(void **connection, fn_006bf930_request *request)
+{
+	int *data = (int *)((int *)request)[1];
+	sockaddr_in address;
+	data[3] = 4096;
+	data[2] = (int)malloc(data[3] + 1);
+	if (!data[2]) {
+		fn_006baac0(connection, "Out of memory.");
+		return 1;
+	}
+	data[1] = socket(AF_INET, SOCK_STREAM, 0);
+	if (data[1] == -1) {
+		fn_006baa90(connection, 5, "There was an error creating a socket.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	if (!fn_006bf590(data[1], 0)) {
+		fn_006baa90(connection, 5, "There was an error making a socket non-blocking.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	memset(&address, 0, sizeof(address));
+	address.sin_family = AF_INET;
+	if (bind(data[1], (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR) {
+		fn_006baa90(connection, 5, "There was an error binding a socket.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	hostent *host = gethostbyname("gpsp.gamespy.com");
+	if (!host) {
+		fn_006baa90(connection, 5, "Could not resolve connection mananger host name.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	memset(&address, 0, sizeof(address));
+	address.sin_family = AF_INET;
+	address.sin_addr = *(in_addr *)host->h_addr;
+	address.sin_port = htons(29901);
+	if (connect(data[1], (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR &&
+		WSAGetLastError() != WSAEWOULDBLOCK && WSAGetLastError() != WSAEINPROGRESS) {
+		WSAGetLastError();
+		fn_006baa90(connection, 5, "There was an error connecting a socket.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	((int *)request)[5] = 1;
+	return 0;
+}
