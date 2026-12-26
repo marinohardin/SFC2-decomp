@@ -22,6 +22,8 @@ public:
 	int fn_00694790();
 	int fn_00694910( tPoint point, int *offset );
 	int fn_00694980( tPoint point );
+	int fn_00694a00();
+	int fn_00694ac0();
 	int fn_00694e00(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
 	int fn_00694e90( int value );
 	int fn_00694eb0( int value );

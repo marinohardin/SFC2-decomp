@@ -3,6 +3,7 @@
 #include "unsorted/tBucket.h"
 #include "unsorted/tApplication.h"
 #include "Tiger/tsay.h"
+#include "Tiger/tclock.h"
 #include "Common/Thread/ThreadEvent.h"
 
 extern tSay g_00c693a0;
@@ -12,12 +13,16 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 extern int g_00883e58;
 extern int g_00c69848;
 extern int g_00c6984c;
-extern int g_00c69850;
+extern int g_00c69850;	// HYPOTHESIS: the milliseconds left for the dissolve (0x00694c30)
+extern double g_00c69840;	// HYPOTHESIS: the clock's time at the last step, in microseconds
 
 // The class is in unsorted/tFader.h.
 #include "unsorted/tFader.h"
 
 void *fn_00695150( int zero, int size );
+unsigned int fn_00698e90();
+void fn_00698eb0( unsigned int range );
+unsigned int fn_00698ee0();
 
 // FUNCTION: STARFLEETOP 0x006946e0
 tFader::tFader()
@@ -129,6 +134,116 @@ int tFader::fn_00694980( tPoint point )
 	if ( fn_00694910( point, &offset ) == 5 )
 		field_94[offset] = *pixel;
 	return 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00694a00
+int tFader::fn_00694a00()
+{
+	int steps = g_00883e58;
+	field_A8.fn_006994b0( 1 );
+	fn_00698eb0( field_8C );
+	while ( steps-- > 0 )
+	{
+		unsigned int index = fn_00698ee0();
+		if ( (int)index < field_8C )
+		{
+			tPoint point;
+			point.x = index % field_84;
+			point.y = ( index - point.x ) / field_84;
+			int status = fn_00694980( point );
+			if ( status != 5 )
+				return status;
+			--field_A0;
+		}
+		if ( !field_A0 )
+		{
+			field_A8.fn_006994b0( 0 );
+			if ( field_60 )
+				field_60( field_64, field_68 );
+			break;
+		}
+	}
+	return 5;
+}
+
+// HYPOTHESIS: the original keeps this in ebx and the index in edi; here the two are swapped, and
+// the first test sits one instruction later. Everything else is the same.
+// FUNCTION: STARFLEETOP 0x00694ac0
+int tFader::fn_00694ac0()
+{
+	int steps = g_00883e58;
+	while ( steps-- )
+	{
+		// The bucket's point count, through the same accessor as in 0x00694880.
+		if ( (int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() <= 0 )
+			break;
+		unsigned int random = fn_00698e90();
+		int index = random % (unsigned int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle();
+		if ( index >= (int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() )
+		{
+			if ( !g_00c69414 )
+			{
+				const char *message = "fader.cpp: index into fBucket too large\n";
+				( (fn_006c9980_Message)LogThreadEvent )( message );
+				g_00c693a0.mSay( message );
+			}
+			field_A0 = 0;
+			field_A8.fn_006994b0( 0 );
+			return 5;
+		}
+
+		tPoint point;
+		point = field_A8.fn_006995e0( index );
+		int status = fn_00694980( point );
+		if ( status != 5 )
+			return status;
+		if ( field_A0 )
+		{
+			field_A8.fn_00699570( index );
+			--field_A0;
+		}
+		else
+		{
+			field_A8.fn_006994c0();
+			tPoint last = field_A8.fn_006995e0( (unsigned int)( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() );
+			field_A8.fn_006995b0( index, last );
+			if ( !( (tThreadEvent *)&field_A8 )->operator tThreadEvent::tHandle() )
+			{
+				if ( field_60 )
+					field_60( field_64, field_68 );
+				return 5;
+			}
+		}
+	}
+	return 5;
+}
+
+// FUNCTION: STARFLEETOP 0x00694c30
+int tFader::fn_00694c30()
+{
+	if ( g_00c69850 )
+	{
+		double now = aClockPart->mGetMicroseconds();
+		int elapsed;
+		if ( field_A0 == field_8C )
+			elapsed = 66;
+		else
+		{
+			elapsed = (int)( ( now - g_00c69840 ) * 0.001 );
+			g_00c69850 -= elapsed;
+		}
+		int frames = g_00c69850 / elapsed;
+		if ( field_A0 > 0 && frames > 0 )
+		{
+			g_00883e58 = field_A0 / frames;
+			g_00c69840 = now;
+		}
+		else
+			g_00c69840 = 0;
+	}
+	if ( field_A8.fn_00699560() == 7 )
+		return fn_00694a00();
+	return fn_00694ac0();
 }
 
 // FUNCTION: STARFLEETOP 0x00694d60
