@@ -95,6 +95,15 @@ void fn_0042b0e4_use( std::vector< tHexPoint >* v, const tHexPoint& value )
 	(v->*push)( value );
 }
 
+#include "unsorted/fn_0042c4e6_Tree.h"
+
+// HYPOTHESIS: the value is eight bytes of key and then a tHexPoint, which this destroys.
+// FUNCTION: STARFLEETOP 0x0042b0f5
+void fn_0042c053_Value::fn_0042b0f5()
+{
+	((tHexPoint*)(m00_data + 8))->tHexPoint::~tHexPoint();
+}
+
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
 {

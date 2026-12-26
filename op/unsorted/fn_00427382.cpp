@@ -714,3 +714,6 @@ tOfficerList::~tOfficerList()
 // 0x004280f1 is tMissileInfo's implicit copy constructor: the original declares none, and
 // tStoresState's implicit copy constructor (0x00427db2) calls it.
 // FUNCTION: STARFLEETOP 0x004280f1 ??0tMissileInfo@tStoresState@@QAE@ABV01@@Z
+
+// The compiler's adjustor thunk of tShip's deleting destructor, for the base at +8.
+// FUNCTION: STARFLEETOP 0x004285be ??_EtShip@@W7AEPAXI@Z
