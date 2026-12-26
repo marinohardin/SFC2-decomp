@@ -678,3 +678,10 @@ int fn_005d6fea_String::fn_005d6fea(const fn_005d6fea_String& other) const
 {
 	return fn_005d700c(0, m_len, other.c_str(), other.size());
 }
+
+// MATCH-ONLY: tCampaignInfo.h's destructor helper, here after its last use: before 0x005d6617 the
+// declaration swaps two register loads in it.
+template<> inline std::vector<long>::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
