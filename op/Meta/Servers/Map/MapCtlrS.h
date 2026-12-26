@@ -102,6 +102,8 @@ public:
 	// HYPOTHESIS: both helpers take the ID and write a tHexPoint, returning a flag in AL.
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
+	// HYPOTHESIS: taken to be this class's, from its place among its functions; 0x005b3ad5 calls it.
+	void fn_005b90b4();
 	void fn_005b9549( tMetaMapHex hex );
 	// HYPOTHESIS: this and 0x005b9ec0 are taken to be this class's, from their place among its
 	// functions. 0x005b3556 assigns the list, which it destroys as list<tNewsStory>, and the
