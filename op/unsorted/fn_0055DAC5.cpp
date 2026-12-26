@@ -59,18 +59,18 @@ void tRequestChatServerInfo::tRequestChatServerInfoResponse::vfunction3( nDataSt
 
 
 
-// HYPOTHESIS: the owner is tRequestChatServerInfo::tRequestChatServerInfoResponse (its
-// nChat::tServerInfo at +0x10) and the argument a const nChat::tServerInfo&; the recorded
-// symbol keeps this name and signature until the rename lands.
-class fn_0055db31_Owner
-{
-public:
-	void fn_0055db31( int param_1 );
+#include "unsorted/fn_0055db31_Owner.h"
 
-protected:
-	char f00[0x10];
-	nChat::tServerInfo f10;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055db31
 void fn_0055db31_Owner::fn_0055db31( int param_1 )
@@ -81,17 +81,17 @@ void fn_0055db31_Owner::fn_0055db31( int param_1 )
 // The implicit assignment operator of nChat::tServerInfo (0x0055db31 calls it).
 // FUNCTION: STARFLEETOP 0x0055db40 ??4tServerInfo@nChat@@QAEAAV01@ABV01@@Z
 
-// HYPOTHESIS: a class holding a string; the class is not known yet.
-class fn_0055dbb1_Owner
-{
-public:
-	void fn_0055dbb1( const std::string& param_1 );
-	const std::string* fn_0055dbd7() const;
+#include "unsorted/fn_0055dbb1_Owner.h"
 
-protected:
-	char f00[0x60];
-	std::string f60;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055dbb1
 void fn_0055dbb1_Owner::fn_0055dbb1( const std::string& param_1 )
@@ -100,23 +100,23 @@ void fn_0055dbb1_Owner::fn_0055dbb1( const std::string& param_1 )
 }
 
 
-// HYPOTHESIS: a class whose member forwards to the member at 0x0055dc6c.
-class fn_0055dc6c_Holder
-{
-public:
-	void fn_0055dc6c( int param_1 );
-};
+#include "unsorted/fn_0055dbc8_Owner.h"
 
-class fn_0055dbc8_Owner
-{
-public:
-	void fn_0055dbc8( int param_1 );
-	fn_0055dc6c_Holder* fn_0055dbdb();
 
-protected:
-	char f00[0x70];
-	fn_0055dc6c_Holder f70;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055dbc8
 void fn_0055dbc8_Owner::fn_0055dbc8( int param_1 )

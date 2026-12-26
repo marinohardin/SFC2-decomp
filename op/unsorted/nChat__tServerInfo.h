@@ -20,6 +20,9 @@ namespace nChat { class tServerInfo : public nDataStore::tStreamable
 		tServerInfo();
 		// The destructor is the compiler's: 0x005c89be stores no vtable, which a written one does.
 
+		// HYPOTHESIS: sets the members in order; no caller is written yet.
+		void fn_005cb2ad( const std::string& param_1, int32 param_2, const std::string& param_3, const std::string& param_4, std::string param_5 );
+
 		// Both stream the members in order: the string at +0x0c (the out-of-line string
 		// operators 0x0042a116 and 0x0042a397), the word at +0x1c (0x00535919, 0x00535998), then
 		// the strings at +0x20, +0x30 and +0x40.
