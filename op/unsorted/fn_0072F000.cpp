@@ -387,7 +387,165 @@ void __fastcall fn_0072f7b0(char *pool, char *entry)
 	*(char **)(pool + 0x1c) = entry;
 }
 
+#include <string.h>
+
+unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags);
+unsigned short __fastcall fn_0072fe50(char *pool, char *page, unsigned long size);
+unsigned short __fastcall fn_0072ff10(char *page, unsigned long size);
+unsigned short __fastcall fn_0072ff90(char *region, unsigned long size);
+unsigned short __fastcall fn_0072ffb0(char *page, unsigned long size, unsigned long count);
 int __fastcall fn_00734160(char *pool, void *memory);
+
+static inline unsigned long AllocatorPageSize()
+{
+	if (!g_00c7fe98)
+		g_00c7fe98 = fn_00732710();
+	return g_00c7fe98;
+}
+
+// HYPOTHESIS: type 6 is the ring of cached regions. Each entry carries
+// a capacity and type. Type 5 also has a ring for its individual size.
+// FUNCTION: STARFLEETOP 0x0072f7c0
+char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size,
+                   unsigned long flags, unsigned long index)
+{
+	int fresh = 0;
+	char *entry;
+	char *page;
+	if (kind != 6)
+	{
+		if (*(unsigned long *)(pool + 0x40) && !*(char **)(pool + 0x18) &&
+		    size <= AllocatorPageSize() - 16)
+			fn_0072f550(pool, 6, *(unsigned long *)(pool + 0x40));
+		char *cached = *(char **)(pool + 0x18);
+		if (cached)
+		{
+			entry = *(char **)(cached + 8);
+			page = *(char **)(entry + 4);
+			unsigned long capacity = fn_00734810(page);
+			if (kind == 5 || size <= capacity)
+			{
+				if (entry == *(char **)(entry + 8))
+					*(char **)(pool + 0x18) = 0;
+				else
+				{
+					*(char **)(*(char **)(entry + 0xc) + 8) = *(char **)(entry + 8);
+					*(char **)(*(char **)(entry + 8) + 0xc) = *(char **)(entry + 0xc);
+				}
+				if (flags & 1)
+					memset(page + 0x28, 0, capacity - 0x28);
+				*(unsigned long *)(pool + 0x48) -= capacity;
+				goto initialize;
+			}
+		}
+	}
+	{
+		unsigned long pageSize = AllocatorPageSize();
+		unsigned long rounded = (size + pageSize - 1) & ~(AllocatorPageSize() - 1);
+		if (*(unsigned long *)(pool + 0x34) + rounded > *(unsigned long *)(pool + 0x3c))
+		{
+			fn_00733b80(pool, 7);
+			return 0;
+		}
+		if (!*(long *)(pool + 0xc4))
+		{
+			if (*(char **)(pool + 0xc8))
+				fn_00733610(pool);
+			*(long *)(pool + 0xc0) = 1;
+		}
+		unsigned long mode = kind == 3 ? ((flags & 1) | 0x20) << 8 : 0x1000;
+		page = fn_00733e20(pool, size, *(unsigned short *)(pool + 0x2a) | mode);
+		if (pool[0x2a] & 2)
+		{
+			int spins = 50;
+			while (!g_00c7fe7c)
+			{
+				void **busy = (void **)(pool + 0xc0);
+				if (*busy && poolTakeToken(busy))
+					break;
+				if (!spins--)
+				{
+					fn_00733550();
+					spins = 50;
+				}
+			}
+		}
+		if (!page)
+			return 0;
+		fresh = 1;
+	}
+initialize:
+	*(char **)page = pool;
+	*(unsigned short *)(page + 0xa) = kind | 0xcad0;
+	*(unsigned short *)(page + 8) = 0;
+	unsigned long extent = fn_00734810(page);
+	switch (kind)
+	{
+	case 5:
+		size = fn_0072ffb0(page, extent, index);
+		break;
+	case 4:
+		size = fn_0072ff90(page, extent);
+		break;
+	case 1:
+		size = fn_0072fe50(pool, page, extent);
+		break;
+	case 3:
+		size = fn_0072fcb0(page, (unsigned char)flags);
+		break;
+	case 6:
+		break;
+	default:
+		size = fn_0072ff10(page, extent);
+	}
+	if (fresh)
+		entry = fn_0072f780(pool);
+	if (!entry)
+	{
+		*(unsigned short *)(page + 0xa) = 0;
+		fn_00734160(*(char **)page, page);
+		return 0;
+	}
+	*(char **)(page + 4) = entry;
+	*(char **)(entry + 4) = page;
+	*(unsigned short *)entry = (unsigned short)size;
+	*(unsigned short *)(entry + 2) = (unsigned short)((kind | 0xfff8) << 12);
+	char *head = ((char **)pool)[kind];
+	if (!head)
+	{
+		*(char **)(entry + 0xc) = entry;
+		*(char **)(entry + 8) = entry;
+	}
+	else
+	{
+		*(char **)(entry + 0xc) = head;
+		*(char **)(entry + 8) = *(char **)(head + 8);
+		*(char **)(*(char **)(head + 8) + 0xc) = entry;
+		*(char **)(head + 8) = entry;
+	}
+	((char **)pool)[kind] = entry;
+	if (kind == 5)
+	{
+		char **bin = (char **)(pool + 0x1fc) + index;
+		char *first = *bin;
+		if (first)
+		{
+			*(char **)(page + 0x18) = first;
+			*(char **)(page + 0x1c) = *(char **)(first + 0x1c);
+			*(char **)(*(char **)(first + 0x1c) + 0x18) = page;
+			*(char **)(first + 0x1c) = page;
+		}
+		else
+		{
+			*(char **)(page + 0x18) = page;
+			*(char **)(page + 0x1c) = page;
+		}
+		*bin = page;
+	}
+	if (fresh)
+		*(unsigned long *)(pool + 0x34) += fn_00734810(page);
+	return page;
+}
 
 // HYPOTHESIS: remove the empty region from its live ring, then
 // either recycle it as type 6 or release its backing allocation.
