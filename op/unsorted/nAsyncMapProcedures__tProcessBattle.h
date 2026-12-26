@@ -36,6 +36,8 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		// 0x005b24fc otherwise, both on this object.
 		void fn_005b2066();
 		void fn_005b24fc();
+		// HYPOTHESIS: the parameter's type; the function stores it at +0x1d4.
+		void fn_005b25de( int32 param_1 );
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;

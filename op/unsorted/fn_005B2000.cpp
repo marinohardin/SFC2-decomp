@@ -15,11 +15,14 @@
 #include "unsorted/nAsyncMapProcedures__tProcessBattle.h"
 #include "unsorted/nAsyncMapProcedures__tProcessMap.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tRequestEmpireStatus__tRequestEmpireStatusResponse.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tAddressMgr.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tMetaMapHex.h"
+#include "unsorted/tNotifierAgent.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -53,7 +56,7 @@ inline int32 nSwitch::tResponse::GetResult() const
 	return (int32)( (nException::tBaseException*)this )->tBaseException::GetFile();
 }
 
-// MATCH-ONLY: in the three functions below tAsyncProcedure::fn_00719490 is folded with
+// MATCH-ONLY: in the functions below tAsyncProcedure::fn_00719490 is folded with
 // tThreadPool::GetThreadCount (0x00719490), the name the SDK library gives the address, and the
 // response's getter (0x0058c2e1) with tMetaClientMapQueue's; the casts reach the bodies under
 // those names.
@@ -137,6 +140,66 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b22f6( const nDataStore::tBuffer
 	{
 		vfunction3();
 	}
+}
+
+// HYPOTHESIS: the callback for the update's answer: notifies the characters it names, then goes on
+// to the empire's status.
+// FUNCTION: STARFLEETOP 0x005b2451
+void nAsyncMapProcedures::tProcessBattle::fn_005b2451( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	if( response.GetResult() != nSwitch::tResponse::kSuccess )
+	{
+		vfunction3();
+	}
+	else
+	{
+		tNotifierAgent agent;
+		agent.fn_005cbe50( (const std::vector<nDatabase::tID>&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() );
+	}
+
+	fn_005b24fc();
+}
+
+// HYPOTHESIS: asks the map relay for the status of the first of the two empires that is set; the
+// values -1 and 0x17 stand for no empire.
+// FUNCTION: STARFLEETOP 0x005b24fc
+void nAsyncMapProcedures::tProcessBattle::fn_005b24fc()
+{
+	if( ( field_1c8 != -1 && field_1c8 != 0x17 ) || ( field_1cc != -1 && field_1cc != 0x17 ) )
+	{
+		int32 empire = field_1c8;
+		if( empire == -1 )
+			empire = field_1cc;
+
+		if( empire != -1 )
+		{
+			nStoredProcedureArguments::tRequestEmpireStatus request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 31 ), empire );
+			fn_00719360( 31 );
+			nSwitch::tSwitch::fn_00713b20()->fn_00714020( tAddressMgr::Instance()->GetMapRelayAddress().Get(), 0x1a, &request );
+		}
+		else
+		{
+			throw;
+		}
+	}
+	else
+	{
+		vfunction3();
+	}
+}
+
+// HYPOTHESIS: keeps the value and asks for the characters again, this time with the flag set.
+// FUNCTION: STARFLEETOP 0x005b25de
+void nAsyncMapProcedures::tProcessBattle::fn_005b25de( int32 param_1 )
+{
+	field_1d4 = param_1;
+
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 32 ), true );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x12, &request );
 }
 
 // FUNCTION: STARFLEETOP 0x005b26c0
