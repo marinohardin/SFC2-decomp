@@ -195,6 +195,47 @@ int fn_00731e90(char *pool)
 	return !failed;
 }
 
+int __fastcall fn_00731f60(char *region, unsigned short type);
+int __fastcall fn_00731fa0(char *pool);
+int __fastcall fn_00731fe0(char *pool);
+
+// FUNCTION: STARFLEETOP 0x00731ee0
+int __fastcall fn_00731ee0(char *pool)
+{
+	int valid = 1;
+	for (unsigned short kind = 0; kind < 7; ++kind)
+	{
+		if (kind == 3)
+			continue;
+		char **head = (char **)pool + kind;
+		char *node = *head;
+		if (node)
+		{
+			do
+			{
+				valid = fn_00731f60(*(char **)(node + 4), kind);
+				if (!valid)
+					goto done;
+				node = *(char **)(node + 8);
+			} while (node != *head);
+			if (!valid)
+				break;
+		}
+	}
+	if (valid)
+	{
+		if (*(unsigned long *)(pool + 0x54) == 2)
+		{
+			if (!fn_00731fe0(pool))
+				return 0;
+		}
+		else if (!fn_00731fa0(pool))
+			return 0;
+	}
+done:
+	return valid;
+}
+
 // HYPOTHESIS: the page type in dx selects the validation callback.
 // FUNCTION: STARFLEETOP 0x00731f60
 int __fastcall fn_00731f60(char *region, unsigned short type)
