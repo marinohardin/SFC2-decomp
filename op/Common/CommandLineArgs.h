@@ -12,6 +12,7 @@ class tCommandLineArgs
 	public:
 		static tCommandLineArgs *Instance(void);
 		void Setup(const std::string &commandLine);
+		bool ParameterPresent(const std::string &parameter) const;	// 0x006fdf20
 
 	private:
 		typedef std::auto_ptr<tCommandLineArgs> iAutoPtr;
