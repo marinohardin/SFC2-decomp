@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_008cc620_object.h"
+#include "unsorted/tLyranRedicle.h"
 
 extern char g_00917aa0;
 // HYPOTHESIS: three crosshair texture handles.

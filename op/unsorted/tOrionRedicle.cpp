@@ -1,4 +1,5 @@
 #include "unsorted/fn_008cc620_object.h"
+#include "unsorted/tOrionRedicle.h"
 
 extern char g_00917c94;
 // HYPOTHESIS: the Orion reticle texture handle.

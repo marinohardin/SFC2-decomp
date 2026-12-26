@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_008cc620_object.h"
+#include "unsorted/tKlingonOutlinedRedicle.h"
 
 extern char g_009178fd;
 // HYPOTHESIS: three targeting reticle texture handles.

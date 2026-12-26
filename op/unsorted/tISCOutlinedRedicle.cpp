@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_008cc620_object.h"
+#include "unsorted/tISCOutlinedRedicle.h"
 
 extern char g_009177bd;
 // HYPOTHESIS: the ISC outlined reticle texture handle.

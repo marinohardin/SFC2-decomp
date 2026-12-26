@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tETrait_Creator_Explosion.h"
 #include "unsorted/tETrait_Explosion.h"
 
 // FUNCTION: STARFLEETOP 0x005370bf

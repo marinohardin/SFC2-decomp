@@ -10,10 +10,10 @@
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tTargetRedicle.h"
 
-// HYPOTHESIS: adds nothing; the vftables of tLyranRedicle and tLyranOutlinedRedicle have one slot.
-class tLyranBaseRedicle : public tTargetRedicle
-{
-};
+#include "unsorted/tLyranBaseRedicle.h"	// the class; empty lines keep the line numbers
+
+
+
 
 class tLyranOutlinedRedicle : public tLyranBaseRedicle
 {
