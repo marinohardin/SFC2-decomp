@@ -5,9 +5,48 @@
 
 #include <memory>
 #include <string>
+#include "Common/Settings.h"
+#include "unsorted/fn_005edda5_object.h"
+#include "unsorted/fn_005ee1f6_owner.h"
 #include "unsorted/tMatchedMission.h"
 #include "unsorted/tMissionRelayCreator.h"
 #include "unsorted/tRelay.h"
+#include "unsorted/tWinClock.h"
+
+// HYPOTHESIS: returns the server settings; the name is not known.
+tSettings *fn_005d481f();
+
+// HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
+tThreadState *fn_005d4c97();
+
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp). 0x005edda5 sets no unwind state before the call, so the compiler
+// knew it cannot throw; here that takes the throw().
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
 
 // MATCH-ONLY: the SDK's inline guard destructor, which Optex.h only declares.
 inline tOptex::tGuard::~tGuard()
@@ -100,6 +139,38 @@ tMatchedMission *fn_005edc3b()
 	return reinterpret_cast<std::auto_ptr<fn_005edca8_class> &>( g_00c39478 ).get();
 }
 
+// HYPOTHESIS: the object 0x005edc3b makes; that function names it fn_005edca8_class, a
+// tMatchedMission, but the mission lies at +0x18 here, so it is no base.
+// FUNCTION: STARFLEETOP 0x005edca8
+fn_005edda5_object::fn_005edda5_object()
+	: field_04( false ),
+	field_17c( 0 ),
+	field_188( 30000 ),
+	field_18c( 30000 ),
+	field_19c( fn_005d4c97()->DefaultThreadObjectUse() )
+{
+	field_00 = 0;
+	field_190 = new tWinClock;
+	field_194 = field_190->GetCurrentSystemTime();
+	field_198 = false;
+}
+
+// FUNCTION: STARFLEETOP 0x005edda5
+fn_005edda5_object::~fn_005edda5_object()
+{
+	tOptex::tGuard guard( &field_19c );
+	if ( field_00 )
+	{
+		delete field_00;
+		field_00 = 0;
+	}
+	if ( field_190 )
+	{
+		delete field_190;
+		field_190 = 0;
+	}
+}
+
 // HYPOTHESIS: the object 0x005edc3b returns holds the mission relay at +0 and its lock at +0x19c,
 // past tMatchedMission's members.
 // FUNCTION: STARFLEETOP 0x005ede6f
@@ -123,5 +194,23 @@ void tMatchedMission::fn_005eded0()
 		delete relay;
 		relay = 0;
 	}
+	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005edf1d
+void fn_005ee1f6_owner::fn_005edf1d()
+{
+	tOptex::tGuard guard( &f_19c );
+	if ( !f_04 )
+	{
+		guard.Leave();
+		return;
+	}
+	long value;
+	fn_005d481f()->GetValue( "ServerSetup/Settings/SinglePlayer", &value );
+	if ( value == 0 )
+		fn_005ee757();
+	else
+		fn_005ee7b7();
 	guard.Leave();
 }

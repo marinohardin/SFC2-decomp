@@ -7,12 +7,12 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: an unnamed class; only its destructor at 0x005edda5 is used here.
-class fn_005edda5_object
-{
-public:
-	~fn_005edda5_object();
-};
+#include "unsorted/fn_005edda5_object.h"
+// The declaration that stood here is in that header; the blank lines keep this unit's
+// line numbers.
+
+
+
 
 // HYPOTHESIS: the layout and body are those of std::auto_ptr, so this may be its destructor.
 class fn_005ef80b_holder
@@ -36,16 +36,16 @@ public:
 
 #include <vector>
 
-// HYPOTHESIS: the element type is not known; a stand-in of 0x3c bytes with a virtual destructor.
-class fn_005ef78c_elem
-{
-public:
-	virtual ~fn_005ef78c_elem();
-	bool operator<( const fn_005ef78c_elem & other ) const;
-	bool operator==( const fn_005ef78c_elem & other ) const;
+#include "unsorted/fn_005ef78c_elem.h"
+// The declaration that stood here is in that header, too.
 
-	char	pad04[0x3c - 0x4];
-};
+
+
+
+
+
+
+
 
 #include "Tiger/tstring.h"
 #include "unsorted/tVisObject.h"
