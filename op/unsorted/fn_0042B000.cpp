@@ -104,6 +104,18 @@ void fn_0042c053_Value::fn_0042b0f5()
 	((tHexPoint*)(m00_data + 8))->tHexPoint::~tHexPoint();
 }
 
+#include "unsorted/fn_0042b0fd_owner.h"
+
+// HYPOTHESIS: the library's vector range erase for tIDs, as for 0x0053fa94.
+// FUNCTION: STARFLEETOP 0x0042b0fd
+nDatabase::tID *fn_0042b0fd_owner::fn_0042b0fd( nDatabase::tID *a, nDatabase::tID *b )
+{
+	nDatabase::tID *s = std::copy( b, m_08, a );
+	_Destroy( s, m_08 );
+	m_08 = s;
+	return a;
+}
+
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
 {
