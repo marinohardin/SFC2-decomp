@@ -57,6 +57,91 @@ int *fn_006c21d0(int *node, int *list)
 	return node;
 }
 
+#include <stdlib.h>
+void fn_006c2320(int chat);
+int fn_006c30f0(int *object, const char *format, ...);
+void fn_006bf560();
+void fn_006bf580();
+void fn_006bf550(int delay);
+int fn_006c5480(int chat);
+int fn_006c3a00(int chat);
+void fn_006c5570(int chat);
+void fn_006c3a40(int chat);
+int fn_006c2ac0(int *object);
+int fn_006c2b70(int *object, const char *server, long port);
+void fn_006c2c50(int *object);
+int fn_006c25e0(int chat, int id);
+extern "C" void fn_006c27d0(long chat);
+struct fn_005ca0ea_callbacks;
+
+// HYPOTHESIS: fn_005ca0ea_callbacks is copied as five words, as supplied by fn_005ca0ea.
+// FUNCTION: STARFLEETOP 0x006c23c0
+long fn_006c23c0(const char *server, long port, const char *nick, const char *user, const char *real,
+	fn_005ca0ea_callbacks *callbacks, void (*nickError)(int, int, const char *, void *),
+	void (*extra)(), void (*connected)(), void *param, int blocking)
+{
+	fn_006bf560();
+	int *state = (int *)malloc(0x398);
+	if (!state)
+		return 0;
+	memset(state, 0, 0x398);
+	strcpy((char *)state + 0x160, nick);
+	if (user)
+		strcpy((char *)state + 0x260, user);
+	strcpy((char *)state + 0x1e0, real);
+	strcpy((char *)state + 0x2e4, server);
+	state[0x364 / 4] = port;
+	memcpy(state + 0x368 / 4, callbacks, 20);
+	state[0x38c / 4] = 1;
+	state[1] = 1;
+	state[0x394 / 4] = 0;
+	if (!fn_006c5480((int)state)) {
+		free(state);
+		fn_006bf580();
+		return 0;
+	}
+	if (!fn_006c3a00((int)state)) {
+		fn_006c5570((int)state);
+		free(state);
+		fn_006bf580();
+		return 0;
+	}
+	if (!fn_006c2ac0(state + 6)) {
+		fn_006c3a40((int)state);
+		fn_006c5570((int)state);
+		free(state);
+		fn_006bf580();
+		return 0;
+	}
+	if (!fn_006c2b70(state + 6, server, port)) {
+		fn_006c2c50(state + 6);
+		fn_006c3a40((int)state);
+		fn_006c5570((int)state);
+		free(state);
+		fn_006bf580();
+		return 0;
+	}
+	state[2] = (int)nickError;
+	state[3] = (int)extra;
+	state[4] = (int)connected;
+	state[5] = (int)param;
+	if (extra)
+		fn_006c30f0(state + 6, "USRIP");
+	else
+		fn_006c2320((int)state);
+	if (blocking) {
+		do {
+			fn_006c25e0((int)state, 0);
+			fn_006bf550(10);
+		} while (state[1]);
+		if (!state[0]) {
+			fn_006c27d0((long)state);
+			state = 0;
+		}
+	}
+	return (long)state;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_006c25e0(int, int);
 
