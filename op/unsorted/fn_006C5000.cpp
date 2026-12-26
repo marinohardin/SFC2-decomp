@@ -267,3 +267,18 @@ void fn_006c5680(int chat, const char *channel, const int *callbacks)
 		fn_006c16e0((fn_006c1510_pool *)state[0x380 / 4], i);
 	fn_006bf6a0((fn_006bf5f0_table *)state[0x37c / 4], entry);
 }
+
+int fn_006bf700(fn_006bf5f0_table *table, void *key);
+
+// FUNCTION: STARFLEETOP 0x006c57e0
+void fn_006c57e0(int chat, const char *channel)
+{
+	char key[348];
+	strcpy(key, channel);
+	int *state = (int *)chat;
+	int i = fn_006c1780((fn_006c1510_pool *)state[0x380 / 4], key, fn_006c5600, 0, 0);
+	if (i != -1)
+		fn_006c16e0((fn_006c1510_pool *)state[0x380 / 4], i);
+	else
+		fn_006bf700((fn_006bf5f0_table *)state[0x37c / 4], key);
+}
