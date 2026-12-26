@@ -148,36 +148,36 @@ struct fn_006166c0_Name
 	const char* fLongName;
 };
 
-// HYPOTHESIS: a DirectPlay lobby COM interface; slot 5 fits IDirectPlayLobby::EnumAddress
-// (callback, address, size, context).
-class fn_00616000_LobbyObject
-{
-public:
-	virtual long __stdcall v0();
-	virtual long __stdcall v1();
-	// HYPOTHESIS: slot 2 fits IUnknown::Release.
-	virtual unsigned long __stdcall Release();
-	virtual long __stdcall v3();
-	virtual long __stdcall v4();
-	virtual long __stdcall EnumAddress( int ( __stdcall *pCallback )( const GUID& guid, unsigned long size, const void* pData, void* pContext ), const void* pAddress, unsigned long size, void* pContext );
-	virtual long __stdcall v6();
-	virtual long __stdcall v7();
-	// HYPOTHESIS: slot 8 fits IDirectPlayLobby::GetConnectionSettings (application, data, size).
-	virtual long __stdcall GetConnectionSettings( unsigned long appId, void* pData, unsigned long* pSize );
-	virtual long __stdcall v9();
-	virtual long __stdcall v10();
-	virtual long __stdcall v11();
-	// HYPOTHESIS: slot 12 fits IDirectPlayLobby::SetConnectionSettings (flags, application, data).
-	virtual long __stdcall SetConnectionSettings( unsigned long flags, unsigned long appId, void* pSettings );
-	virtual long __stdcall v13();
-	virtual long __stdcall v14();
-	// HYPOTHESIS: slot 15 fits IDirectPlayLobby3::ConnectEx (flags, interface id, interface, outer).
-	virtual long __stdcall ConnectEx( unsigned long flags, const GUID& riid, void** ppInterface, void* pOuter );
-	virtual long __stdcall v16();
-	virtual long __stdcall v17();
-	// HYPOTHESIS: slot 18 fits IDirectPlayLobby2::WaitForConnectionSettings (flags).
-	virtual long __stdcall WaitForConnectionSettings( unsigned long flags );
-};
+#include "unsorted/fn_00616000_LobbyObject.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the address callback 0x00616700 hands to EnumAddress.
 int __stdcall fn_0061a2c0( const GUID& guid, unsigned long size, const void* pData, void* pContext );
