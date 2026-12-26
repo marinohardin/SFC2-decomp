@@ -3,6 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: these members of basic_string are called, never emitted here.
+#define XSTRING_OUT_OF_LINE_ERASE
+#define XSTRING_OUT_OF_LINE_FREEZE
+#define XSTRING_OUT_OF_LINE_GROW
 #include <string.h>
 #include <map>
 #include <vector>

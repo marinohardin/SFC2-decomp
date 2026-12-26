@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: the appends, written as the units that claim them write them (0x00406003, 0x0040ed42).
+#include "unsorted/fn_00406003_append.h"
 #include "Common/Thread/Optex.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.

@@ -7,12 +7,13 @@
 #include <stdlib.h>
 #include <winsock2.h>
 
-#define XSTRING_OUT_OF_LINE_GROW	// the original calls the game's copy, 0x00403dae
+// MATCH-ONLY: the original calls the game's copies of these members of basic_string; none is emitted here.
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
+#define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87
+#define XSTRING_OUT_OF_LINE_GROW	// 0x00403dae
+#define XSTRING_OUT_OF_LINE_SUBSTR	// 0x004029e8
+#define XSTRING_OUT_OF_LINE_TIDY	// 0x005da20a
 #include <string>
-
-// MATCH-ONLY: the original calls the game's copy of substr (0x004029e8); without its body here the
-// compiler neither expands it nor writes another.
-template<> std::string std::string::substr(size_type _P, size_type _M) const;
 
 // MATCH-ONLY: the original holds npos as the constant -1; the compiler folds it once it is defined,
 // and selectany lets the copies of other units link beside it.

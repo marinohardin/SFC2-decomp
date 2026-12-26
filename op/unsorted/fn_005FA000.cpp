@@ -5,6 +5,16 @@
 #include <sstream>
 #include <string>
 #include <vector>
+// MATCH-ONLY: the appends, written as the units that claim them write them (0x00406003, 0x0040ed42).
+#include "unsorted/fn_00406003_append.h"
+
+// MATCH-ONLY: the exe's operator+ of two strings (0x00461358) is claimed in unsorted/fn_00461000.cpp;
+// declared as the plain function, so that this unit calls it and emits no copy.
+namespace std
+{
+string operator+( const string& _L, const string& _R );
+}
+
 #include "Common/Thread/Optex.h"
 #include "unsorted/tBattles.h"
 #include "unsorted/tEntityControlShip.h"
