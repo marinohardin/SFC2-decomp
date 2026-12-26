@@ -3,6 +3,36 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+
+// HYPOTHESIS: the thread procedure 0x006182b0 starts with its this.
+unsigned long __stdcall fn_0061a550( void* pArg );
+
+// HYPOTHESIS: the owner is not known: two events and the thread started with this.
+class fn_006182b0_owner
+{
+public:
+	void fn_006182b0();
+	char fPad[0x15c];
+	HANDLE f15c;
+	HANDLE f160;
+	HANDLE f164;
+};
+
+// FUNCTION: STARFLEETOP 0x006182b0
+void fn_006182b0_owner::fn_006182b0()
+{
+	if ( f15c == 0 )
+		f15c = CreateEventA( 0, FALSE, FALSE, 0 );
+	if ( f160 == 0 )
+		f160 = CreateEventA( 0, FALSE, FALSE, 0 );
+	if ( f164 == 0 )
+	{
+		unsigned long id;
+		f164 = CreateThread( 0, 0, fn_0061a550, this, 0, &id );
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00618830_owner
 {

@@ -4,6 +4,8 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <map>
+#include <stdlib.h>
+#include <string.h>
 
 #include "unsorted/fn_00616000_Error.h"
 #include "unsorted/MapObject.h"	// eMapObjectType
@@ -48,4 +50,90 @@ void fn_006172c0_owner::fn_006172c0( std::map< long, long >* pEntries )
 	{
 		fn_006123b0( e.v1() );
 	}
+}
+
+// HYPOTHESIS: the owner is not known. 0x00617cd0 fills four longs of its first argument's
+// record (+0x40 to +0x4c) from a byte buffer through 0x00617d50, which does not use this.
+struct fn_00617cd0_Record
+{
+	char fPad[0x40];
+	long f40;
+	long f44;
+	long f48;
+	long f4c;
+};
+
+class fn_00617cd0_owner
+{
+public:
+	long fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pData, int size );
+	void fn_00617d50( long* pValue, int* pLeft, const void* pData );
+};
+
+// HYPOTHESIS: all but the last call's argument matches: the original forms it with
+// lea eax,[esi+4], the rebuilt code advances esi and pushes it.
+// FUNCTION: STARFLEETOP 0x00617cd0
+long fn_00617cd0_owner::fn_00617cd0( fn_00617cd0_Record* pRecord, const char* pData, int size )
+{
+	if ( size > 0x10 )
+		return 0x401;
+	int left = size;
+	if ( pData != 0 )
+	{
+		const long* pValues = (const long*)pData;
+		fn_00617d50( &pRecord->f40, &left, pValues++ );
+		fn_00617d50( &pRecord->f44, &left, pValues++ );
+		fn_00617d50( &pRecord->f48, &left, pValues );
+		fn_00617d50( &pRecord->f4c, &left, pValues + 1 );
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00617d50
+void fn_00617cd0_owner::fn_00617d50( long* pValue, int* pLeft, const void* pData )
+{
+	*pValue = 0;
+	if ( pData != 0 )
+	{
+		if ( *pLeft >= 4 )
+		{
+			*pValue = *(const long*)pData;
+			*pLeft -= 4;
+		}
+		else if ( *pLeft > 0 )
+		{
+			memcpy( pValue, pData, *pLeft );
+			*pLeft = 0;
+		}
+	}
+}
+
+// HYPOTHESIS: a block handed to 0x006184f0: the owner's +0xd8 twice, the data size, the data.
+struct fn_00617e60_Block
+{
+	long f0;
+	long f4;
+	unsigned long fSize;
+	char fData[4];
+};
+
+// HYPOTHESIS: the owner is not known; 0x006184f0 is a member of it.
+class fn_00617e60_owner
+{
+public:
+	void fn_00617e60( const void* pData, unsigned long size );
+	void fn_006184f0( fn_00617e60_Block* pBlock );
+	char fPad[0xd8];
+	long fD8;
+};
+
+// FUNCTION: STARFLEETOP 0x00617e60
+void fn_00617e60_owner::fn_00617e60( const void* pData, unsigned long size )
+{
+	fn_00617e60_Block* pBlock = (fn_00617e60_Block*)malloc( size + sizeof( fn_00617e60_Block ) );
+	pBlock->f0 = fD8;
+	pBlock->f4 = fD8;
+	pBlock->fSize = size;
+	memcpy( pBlock->fData, pData, size );
+	fn_006184f0( pBlock );
 }
