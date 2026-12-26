@@ -4,13 +4,26 @@
 #define nSwitch__tGetConnectionIP_h 1
 
 #include <string>
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "Common/DataStore/Streamable.h"
+#include "unsorted/nSwitch__tAddress.h"
 
-// Name from the exe's RTTI (.?AVtGetConnectionIP@nSwitch@@).
-namespace nSwitch { class tGetConnectionIP : public tRequestWithResponse
+// Name from the exe's RTTI (.?AVtGetConnectionIP@nSwitch@@). Both constructors call
+// tStreamable's directly and build an address at +0xc.
+namespace nSwitch { class tGetConnectionIP : public nDataStore::tStreamable
 	{
 	public:
 		class tResponse;
+
+		tGetConnectionIP();	// 0x007267f0
+		// HYPOTHESIS: the types of the last two arguments and of the members that keep them.
+		tGetConnectionIP( const tAddress& address, int32 param_2, int32 param_3 );	// 0x00726760
+
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+		tAddress field_0c;
+		int32 field_54;
+		int32 field_58;
 	};
 }
 

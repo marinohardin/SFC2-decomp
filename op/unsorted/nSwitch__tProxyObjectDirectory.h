@@ -33,6 +33,8 @@ namespace nSwitch { class tProxyObjectDirectory : public tObjectDirectory
 		// directory's table and lie between this class's slots 32 (0x00724d70) and 5 (0x007254a0).
 		void fn_00724fc0( const nDataStore::tBuffer* buffer );
 		void fn_00725180( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: a third handler, for message 5; slot 5 passes it this object and the buffer.
+		void fn_00725340( const nDataStore::tBuffer* buffer );
 	};
 }
 

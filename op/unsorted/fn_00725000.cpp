@@ -70,6 +70,27 @@ void nSwitch::tProxyObjectDirectory::fn_00725180( const nDataStore::tBuffer* buf
 	fn_00716040( nLog::info, (int32u*)&message.field_0c ) << " replaced with SwitchID: " << message.field_3c.fn_00717300() << " and ObjectID: " << message.field_3c.fn_00717440() << nLog::report;
 }
 
+// HYPOTHESIS: the meaning of the message numbers; the second argument is the message's buffer.
+// FUNCTION: STARFLEETOP 0x007254a0
+void nSwitch::tProxyObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
+{
+	switch( arg1 )
+	{
+	default:
+		tObjectDirectory::fn_slot5( arg1, arg2 );
+		break;
+	case 5:
+		fn_00725340( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 4:
+		fn_00725180( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 3:
+		fn_00724fc0( (const nDataStore::tBuffer*)arg2 );
+		break;
+	}
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725520 is not defined in a unit yet.
 void fn_00725520();
 
