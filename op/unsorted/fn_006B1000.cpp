@@ -66,6 +66,88 @@ void tSWView3D::mSetPixelFormat(const tGLPixFmt &param_1)
 // 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.
 static const float kFloatToInt = 12582912.0f;    // 0x007b9710
 
+extern const double g_007b96e8;
+
+// HYPOTHESIS: vertex flag 0x08 caches the packed colour and flag 0x02 caches the
+// projected coordinates. Both depth paths use the same colour conversion.
+// MATCH-ONLY: both copies of the conversion are expanded in the draw loop.
+static __forceinline unsigned short PointColor(tView3DExt::tPolyVtx &v, const tGLPixFmt &fmt)
+{
+	if (!(v.field_0x00 & 8))
+	{
+		v.field_0x00 |= 8;
+		union { float f; unsigned long l; short s; } r, g, b;
+		r.f = v.field_0x34 * 255.0f + kFloatToInt;
+		g.f = v.field_0x38 * 255.0f + kFloatToInt;
+		b.f = v.field_0x3c * 255.0f + kFloatToInt;
+		unsigned long color;
+		if (fmt.field_0034 == 2)
+			color = ((((r.s & ~7) << 5) | (g.s & ~7)) << 2) | (b.s >> 3);
+		else if (fmt.field_0034 == 3)
+			color = ((((r.s & ~7) << 5) | (g.s & ~3)) << 3) | (b.s >> 3);
+		else
+			color = (((b.l & 0xff) >> fmt.field_0004[2].field_0004) << fmt.field_0004[2].field_0008) |
+				(((g.l & 0xff) >> fmt.field_0004[1].field_0004) << fmt.field_0004[1].field_0008) |
+				(((r.l & 0xff) >> fmt.field_0004[0].field_0004) << fmt.field_0004[0].field_0008) |
+				((0xffUL >> fmt.field_0004[3].field_0004) << fmt.field_0004[3].field_0008);
+		*(unsigned long *)v.field_0x24 = color;
+	}
+	return *(unsigned short *)v.field_0x24;
+}
+
+// FUNCTION: STARFLEETOP 0x006b1230
+bool tSWView3D::vfunction100(int mode, int count)
+{
+	if (mode)
+		return false;
+	const float minX = fClipMin.x;
+	const float minY = fClipMin.y;
+	const float maxX = fClipMax.x;
+	const float maxY = fClipMax.y;
+	for (int i = 0; i < count; ++i)
+	{
+		tPolyVtx &v = mVtxCache[i];
+		float w = v.field_0x10;
+		if (v.field_0x0c < -w || v.field_0x0c > w ||
+			v.field_0x04 < w * minX || v.field_0x04 > w * maxX ||
+			v.field_0x08 < w * minY || v.field_0x08 > w * maxY)
+			continue;
+		if (!(v.field_0x00 & 2))
+		{
+			v.field_0x00 |= 2;
+			if (!(v.field_0x00 & 0x10))
+			{
+				v.field_0x20 = 1.0f / v.field_0x10;
+				v.field_0x00 |= 0x10;
+			}
+			float *screen = (float *)v.field_0x14;
+			screen[0] = v.field_0x04 * v.field_0x20;
+			screen[1] = v.field_0x08 * v.field_0x20;
+			screen[0] += kFloatToInt;
+			screen[1] += kFloatToInt;
+		}
+		int x = *(short *)v.field_0x14;
+		int y = *(short *)(v.field_0x14 + 4);
+		if (x >= field_1f54 || y >= field_1f58)
+			continue;
+		if (field_5fb4 && field_5fc6)
+		{
+			unsigned short *z = (unsigned short *)((unsigned char *)field_5fb4 + field_5fc0 * y) + x;
+			union { double d; long l; } fixed;
+			fixed.d = v.field_0x20 + g_007b96e8;
+			unsigned long depth = fixed.l >> 3;
+			if (depth < *z)
+				continue;
+			if (field_5fc5)
+				*z = (unsigned short)depth;
+			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = PointColor(v, field_5f6c);
+		}
+		else
+			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = PointColor(v, field_5f6c);
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x006b1c30
 tClut *tClut::mNew( const tGLRgbQuad *param_1 )
 {
