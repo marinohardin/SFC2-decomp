@@ -39,7 +39,42 @@ int fn_00731340(unsigned int size, int checkMode)
 	return 0;
 }
 
-char *fn_00731380();
+extern char *g_00c7fe34;
+extern unsigned long g_0088e2b8;
+extern int g_0088e20c;
+extern unsigned long g_00c7fea0;
+extern unsigned short g_0088e7f8;
+int fn_00733300();
+void fn_00733320();
+char *__stdcall fn_00735170(unsigned long flags);
+unsigned long __stdcall fn_00735590(char *pool, unsigned long size);
+int __stdcall fn_00735750(char *pool, unsigned short size);
+void LogThreadEvent(char *, long);
+typedef void (*fn_00731380_hook)();
+
+// HYPOTHESIS: the two optional sizes configure the default pool.
+// FUNCTION: STARFLEETOP 0x00731380
+char *fn_00731380()
+{
+	if (!fn_00733300())
+		return 0;
+	if (!g_00c7fe34)
+	{
+		// MATCH-ONLY: the no-argument hook shares 0x006c9980 with LogThreadEvent.
+		((fn_00731380_hook)LogThreadEvent)();
+		g_0088e20c = 1;
+		g_00c7fe34 = fn_00735170(g_0088e2b8);
+		if (g_00c7fe34)
+		{
+			if (g_00c7fea0)
+				fn_00735590(g_00c7fe34, g_00c7fea0);
+			if (g_0088e7f8 != 0xffff)
+				fn_00735750(g_00c7fe34, g_0088e7f8);
+		}
+	}
+	fn_00733320();
+	return g_00c7fe34;
+}
 
 // HYPOTHESIS: +0xd0 identifies the first pool, +0xcc the next pool.
 // FUNCTION: STARFLEETOP 0x007313f0
