@@ -389,6 +389,90 @@ void fn_005fa8b1_owner::fn_005fa8b1(int a1, int a2)
 	}
 }
 
+#include <stdlib.h>
+#include "unsorted/fn_004067db_String.h"
+#include "unsorted/fn_005430ad_owner.h"
+
+// HYPOTHESIS: a C library call that changes a chat connection's nick, declared as
+// unsorted/fn_005CA000.cpp declares it.
+extern "C" void fn_006c2750( int chat, const char* nick );
+
+// HYPOTHESIS: the number put behind a nick that is in use.
+extern int g_00c39a0c;
+
+// The library's operator==( const char*, const string& ) (0x005cacee) is in unsorted/fn_005CA000.cpp.
+namespace std
+{
+bool __cdecl operator==(const char* _L, const string& _R);
+}
+
+// Tries a nick that is in use again with a number behind it, and tells the player.
+// FUNCTION: STARFLEETOP 0x005fa96e
+void tMetaClientChatCtlrC::fn_005fa96e( int chat, int a2, const char* nick )
+{
+	std::string name( nick );
+	char buffer[128];
+	name += std::string( _itoa( g_00c39a0c++, buffer, 10 ) );
+	fn_006c2750( chat, name.c_str() );
+
+	std::stringstream stream;
+	fn_00404e8a( stream << "Chat handle in use;  your handle is now: ", name );
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( stream.str(), 0x202020 );
+}
+
+// HYPOTHESIS: the class is tMetaClientChatCtlrC, by the members it calls; the claimed caller
+// 0x005faed1 has this name in its symbol.
+class fn_005faabe_owner
+{
+public:
+	void fn_005faabe(int a1, int a2, int a3, int a4, int a5);
+};
+
+// Prints a channel's message; one of type 2 on the client's own channel is a command that sets or
+// clears the sender's AFK state.
+// HYPOTHESIS: a2 is the channel's name, a3 the sender's and a4 the message, all C strings.
+// MATCH-ONLY: the casts name the members by the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x005faabe
+void fn_005faabe_owner::fn_005faabe(int a1, int a2, int a3, int a4, int a5)
+{
+	std::stringstream stream;
+	std::string player = ( (fn_005fa6cb_owner*)this )->fn_005f90ae( std::string( (const char*)a3 ) );
+
+	switch( a5 )
+	{
+	default:
+		fn_00404e8a( stream, player ) << "* " <<(const char*)a4;
+		break;
+	case 2:
+		if( ( (const fn_004067db_String&)( (fn_005fa6cb_owner*)this )->fn_005fa6cb() ).fn_005bd3b9( (const char*)a2 ) == 0 )
+		{
+			if( (const char*)a4 == *(const std::string*)( (fn_005fa6e9_owner*)this )->fn_005fa6e9() )
+			{
+				( (tMetaClientChatCtlrC*)this )->fn_005fa1a4( true, std::string( (const char*)a3 ) );
+			}
+			else if( (const char*)a4 == *(const std::string*)( (fn_005430ad_owner*)this )->fn_005434d6() )
+			{
+				( (tMetaClientChatCtlrC*)this )->fn_005fa1a4( false, std::string( (const char*)a3 ) );
+			}
+			else if( (const char*)a4 == *(const std::string*)( (char*)this + 0x15c ) )
+			{
+			}
+		}
+		break;
+	case 1:
+		fn_00404e8a( stream, player ) << " " << (const char*)a4;
+		break;
+	case 0:
+		fn_00404e8a( stream, player ) << ": " << (const char*)a4;
+		break;
+	}
+
+	if( stream.str().size() != 0 )
+	{
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( stream.str(), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f1 ) );
+	}
+}
+
 // HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
 // FUNCTION: STARFLEETOP 0x005fad0d
 void __stdcall fn_005fad0d(int, int, int)
@@ -412,13 +496,6 @@ void fn_005faea9(int a1, int a2, fn_005fa8b1_owner * a3)
 {
 	a3->fn_005fa8b1(a1, a2);
 }
-
-// HYPOTHESIS: the class of the callee and all argument types are unknown.
-class fn_005faabe_owner
-{
-public:
-	void fn_005faabe(int a1, int a2, int a3, int a4, int a5);
-};
 
 // FUNCTION: STARFLEETOP 0x005faed1
 void fn_005faed1(int a1, int a2, int a3, int a4, int a5, fn_005faabe_owner * a6)

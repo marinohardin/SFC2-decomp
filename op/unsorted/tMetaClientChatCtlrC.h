@@ -96,6 +96,9 @@ public:
 	void fn_005fa117( const std::string& text );
 	// HYPOTHESIS: no caller is known; the string is taken for the name to answer.
 	void fn_005fa530( const std::string& name );
+	// HYPOTHESIS: the chat library's callback for a nick in use, as 0x005ca48e, whose parameters
+	// these are; the second is not read.
+	void fn_005fa96e( int chat, int a2, const char* nick );
 
 protected:
 	tMetaClientChatPanel*			field_4;
