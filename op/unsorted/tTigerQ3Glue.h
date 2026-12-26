@@ -18,6 +18,10 @@ public:
 	virtual void fn_00672f80( void *arg1 );
 	virtual void fn_006734b0( void *arg1 );
 
+	// HYPOTHESIS: the parameters' types; the callers use the global object at 0x0090db70.
+	bool fn_006734e0( int x, int y, int buttons, int message );
+	bool fn_006735e0( unsigned int key );
+
 	int field_04[5];	// HYPOTHESIS: the types
 };
 

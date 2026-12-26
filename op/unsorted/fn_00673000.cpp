@@ -10,12 +10,18 @@
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/fn_006868b0.h"
+#include "unsorted/tQBoxRectListEx.h"
+#include "unsorted/tEvtMgr.h"
 #include <string.h>
 
 // HYPOTHESIS: the types of the arguments and of the global byte.
 void fn_00673020( void *arg1, int arg2 );
 extern unsigned char g_00c6982c;
 extern tTigerQ3BltPart g_00c68c68;
+extern tQBoxRectListEx g_00c68c10;
+
+bool fn_0069ac10();
+bool fn_0069ac30();
 
 // HYPOTHESIS: the arguments' names. The first copies a rectangle of 16-bit pixels to a surface,
 // the second a block whose pixels it turns from 555 to 565.
@@ -194,11 +200,179 @@ void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int 
 	}
 }
 
+// Copies the rectangles of the list from the blit part's bits to the surface.
+// FUNCTION: STARFLEETOP 0x006733a0
+void fn_006733a0( void *arg1 )
+{
+	tGLSurface *surface = (tGLSurface *)arg1;
+	if ( !surface || surface->mGetPixFmt().field_0038 != 16 || !surface->mLock() )
+		return;
+
+	tGLRectI bounds;
+	bounds.left = 0;
+	bounds.top = 0;
+	bounds.right = fn_RectWidth( surface->mGetBounds() );
+	bounds.bottom = fn_RectHeight( surface->mGetBounds() );
+
+	char *bits = g_00c68c68.field_10;
+	int pitch = g_00c68c68.field_14;
+	for ( tGLRectI *i = (tGLRectI *)g_00c68c10.fn_00672a60(); i; i = (tGLRectI *)g_00c68c10.fn_00672a80() )
+	{
+		tGLRectI r;
+		r.left = i->left < bounds.left ? bounds.left : i->left;
+		r.top = i->top < bounds.top ? bounds.top : i->top;
+		r.right = i->right > bounds.right ? bounds.right : i->right;
+		r.bottom = i->bottom > bounds.bottom ? bounds.bottom : i->bottom;
+		if ( r.left < r.right && r.top < r.bottom )
+			fn_006731d0( surface, &r, bits, pitch );
+	}
+	surface->mUnlock();
+}
+
 // FUNCTION: STARFLEETOP 0x006734b0
 void tTigerQ3Glue::fn_006734b0( void *arg1 )
 {
 	if ( arg1 && field_04[4] && g_00c6982c && field_04[0] )
 		fn_00673020( arg1, field_04[0] );
+}
+
+// Posts a mouse message as an event: its kind, the position, and the buttons and keys held.
+// FUNCTION: STARFLEETOP 0x006734e0
+bool tTigerQ3Glue::fn_006734e0( int x, int y, int buttons, int message )
+{
+	if ( !g_00c6982c )
+		return false;
+
+	int flags = 0;
+	if ( buttons & 1 )
+		flags = 1;
+	if ( buttons & 2 )
+		flags |= 2;
+	if ( buttons & 4 )
+		flags |= 4;
+	if ( buttons & 8 )
+		flags |= 0x100000;
+	if ( buttons & 0x10 )
+		flags |= 0x20000;
+
+	c_tListBox_Base_Event event;
+	switch ( message )
+	{
+		case 2:
+			event.field_00 = 1;
+			flags |= 1;
+			break;
+		case 5:
+			event.field_00 = 2;
+			flags |= 2;
+			break;
+		case 8:
+			event.field_00 = 3;
+			flags |= 4;
+			break;
+		case 3:
+			event.field_00 = 4;
+			flags |= 1;
+			break;
+		case 6:
+			event.field_00 = 5;
+			flags |= 2;
+			break;
+		case 9:
+			event.field_00 = 6;
+			flags |= 4;
+			break;
+		case 1:
+			event.field_00 = 7;
+			break;
+		default:
+			return false;
+	}
+	event.field_04 = x;
+	event.field_08 = y;
+	event.field_0C = flags;
+	g_00c69828.fn_006932f0( (fn_006932f0_Event *)&event );
+	return true;
+}
+
+// Posts a key as an event, with the modifier keys held as flags in the key's high bits.
+// FUNCTION: STARFLEETOP 0x006735e0
+bool tTigerQ3Glue::fn_006735e0( unsigned int key )
+{
+	if ( !g_00c6982c )
+		return false;
+
+	switch ( key )
+	{
+		case 8:
+			key = 8;
+			break;
+		case 9:
+			key = 9;
+			break;
+		case 0xd:
+			key = 0xd;
+			break;
+		case 0x1b:
+			key = 0x1b;
+			break;
+		case 0x20:
+			key = 0x20;
+			break;
+		case 0x100:
+			key = 0xb;
+			break;
+		case 0x101:
+			key = 0xc;
+			break;
+		case 0x102:
+			key = 4;
+			break;
+		case 0x103:
+			key = 1;
+			break;
+		case 0x10a:
+		case 0x10b:
+		case 0x10c:
+		case 0x10d:
+		case 0x10e:
+		case 0x10f:
+		case 0x110:
+		case 0x111:
+		case 0x112:
+		case 0x113:
+		case 0x114:
+		case 0x115:
+			return false;
+		case 0x104:
+			key = 0x1c;
+			break;
+		case 0x105:
+			key = 0x1e;
+			break;
+		case 0x106:
+			key = 0x1d;
+			break;
+		case 0x107:
+			key = 0x1f;
+			break;
+		case 0x108:
+			key = 5;
+			break;
+		case 0x109:
+			key = 0x7f;
+			break;
+	}
+	if ( fn_0069ac10() )
+		key |= 0x100000;
+	if ( fn_0069ac30() )
+		key |= 0x20000;
+
+	c_tListBox_Base_Event event;
+	event.field_00 = 8;
+	event.field_04 = key;
+	g_00c69828.fn_006932f0( (fn_006932f0_Event *)&event );
+	return true;
 }
 
 // HYPOTHESIS: the type of this global is unknown.
