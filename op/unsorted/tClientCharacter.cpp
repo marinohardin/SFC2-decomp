@@ -178,9 +178,9 @@ extern LONG (*OS_InterlockedCompareExchange)(LPLONG Destination, LONG Exchange, 
 
 
 #include "unsorted/tClientCharacter.h"
+template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in unsorted/fn_005FF000.cpp
 // The classes tObject_005391b0, tObject_00543551 and tClientCharacter are in
 // unsorted/tClientCharacter.h; empty lines keep the line numbers.
-
 
 
 

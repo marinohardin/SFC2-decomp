@@ -463,12 +463,12 @@ void tPanelMgr::fn_00608766()
     gObject_0090b730.fn_0060cac6();
 }
 
-// HYPOTHESIS: the object each value in the vector at +0x1e0 points to; only its non-virtual
-// function 0x00607676 (taking no argument) is known.
-class fn_00607676_panel {
-public:
-    void fn_00607676();
-};
+// The objects the vector at +0x1e0 points to are panels; the alias keeps the body below as it was.
+#include "unsorted/tMetaClientPanel.h"
+typedef tMetaClientPanel fn_00607676_panel;
+
+
+
 
 // HYPOTHESIS: two globals passed by value to two free functions; their types are not known.
 extern void *g_0087b69c;

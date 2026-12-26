@@ -23,7 +23,7 @@ public:
 	// HYPOTHESIS: public, since 0x0060556c passes the address of +0x4 on.
 	std::string field_04;
 
-protected:
+	// HYPOTHESIS: public, since 0x00605a2e reads it too.
 	std::string field_14;
 };
 

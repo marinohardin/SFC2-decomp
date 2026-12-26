@@ -48,6 +48,11 @@ public:
 	// HYPOTHESIS: a bool; only that body confirms it.
 	virtual void	fn_slot20( bool arg );
 
+	// HYPOTHESIS: set and clear field_d4 under the optex, then call slot 18 or 19; public, since
+	// tPanelMgr::vfunction4 calls the second.
+	void	fn_0060762b();
+	void	fn_00607676();
+
 protected:
 	// HYPOTHESIS: the panel manager; tMetaClientMissionPanel's slot 14 (0x005ed106) calls 0x00609ecc on it.
 	tPanelMgr*	field_d0;

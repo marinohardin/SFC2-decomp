@@ -574,7 +574,7 @@ template<> tSingleAccessWrapper<std::vector<int> >::iPtr tSingleAccessWrapper<st
 // HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
 // forward-declared here rather than declared a second time.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c6da.
-class tObject_005391b0;
+class tObject_005391b0; template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in unsorted/fn_005FF000.cpp
 
 // FUNCTION: STARFLEETOP 0x0042c72f
 template<> inline tSingleAccessWrapper<tObject_005391b0>::~tSingleAccessWrapper()

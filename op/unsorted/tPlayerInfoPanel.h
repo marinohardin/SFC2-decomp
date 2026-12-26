@@ -11,8 +11,13 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tMetaClientPanel.h"
+#ifdef TPLAYERINFOPANEL_LOCKED_POINTER
+#include "unsorted/tObject_00583828.h"
+#endif
 
 class tObject_005391b0;
+class c_004280f1;
+class tCurrentTime;
 
 namespace nSwitch
 {
@@ -50,13 +55,29 @@ public:
 	void fn_005ff141();
 	void fn_005ff35b();
 	void fn_005ff451();
+	// HYPOTHESIS: the turn-break procedure passes it what 0x0055e60f answers; a result, if any, is unused.
+	void fn_005fed42( c_004280f1* param_1 );
+	// HYPOTHESIS: answers a copy of the time field_108 guards, so that member wraps a tCurrentTime.
+	tCurrentTime fn_005fecdf();
+	// HYPOTHESIS: hand the name at this index of field_e8 to fn_004d3331 and fn_004d3340.
+	void fn_005ff5bb( long index );
+	void fn_005ff61b( long index );
+	// HYPOTHESIS: 0x005ff35b passes it such an index and what a ship cache answers. The function
+	// pops four words, so its real form is the second one: the 100.0 and 0.0 that 0x005ff35b's text
+	// hands to 0x00541a1a are its last two arguments. The first form is only for that call.
+	void fn_005ff505( long index, float value );
+	void fn_005ff505( long index, float value, float param_3, float param_4 );
 
 protected:
 	fn_005717f7_vector field_d8;
 	std::vector< std::string > field_e8;
 	fn_005717f7_vector field_f8;
 	// HYPOTHESIS: the pointee is the class whose Delete instantiation 0x005ff84a is.
+#ifndef TPLAYERINFOPANEL_LOCKED_POINTER
 	tSingleAccessWrapper< tObject_005391b0 > field_108;
+#else	// MATCH-ONLY: for the constructor's unit, which calls the wrapper's constructor under this name.
+	tObject_00583828 field_108;
+#endif
 };
 
 #endif

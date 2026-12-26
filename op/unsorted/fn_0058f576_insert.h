@@ -11,7 +11,7 @@
 
 // HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
 // forward-declared here rather than declared a second time.
-class tObject_005391b0;
+class tObject_005391b0; template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in unsorted/fn_005FF000.cpp
 
 // Both are defined in unsorted/fn_0058F000.cpp (0x0058f6ba, 0x0058f829).
 template<> tSingleAccessWrapper<tObject_005391b0>::tSingleAccessWrapper( const tSingleAccessWrapper<tObject_005391b0>& copy );

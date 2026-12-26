@@ -533,14 +533,14 @@ fn_00603d4a_node::fn_00603d4a_node( const std::string& text, int a, int b )
 
 
 
-class fn_00603d8f_object
-{
-public:
-	void fn_00603d8f( int arg );
+#include "unsorted/fn_00603d8f_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int8u	field_00[0x190];
-	fn_0042c709_wrapper	field_190;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00603d8f
 void fn_00603d8f_object::fn_00603d8f( int arg )
