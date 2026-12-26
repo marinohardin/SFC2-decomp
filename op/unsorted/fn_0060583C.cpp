@@ -158,3 +158,56 @@ void tMetaClientHelpListPanel::fn_00605988( long param_1 )
 		reinterpret_cast<tAccessPointer_0060422e&>( topics ).Done();
 	}
 }
+
+#include <sstream>
+#include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
+#include "unsorted/fn_00607d61_class.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/fn_0060a61e_owner.h"
+#include "unsorted/tLiveHelpTopic.h"
+#include "unsorted/tNewsStory.h"
+
+extern char g_00c38458;		// "ASCIICharacterSet"
+
+// The string inserter (unsorted/fn_00404000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// Claimed in unsorted/fn_0042D000.cpp (0x0042d292).
+template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
+
+// HYPOTHESIS: shows a help topic as a story in the news panel, between a line that opens the
+// library search and one that ends it; a live topic first makes its callback.
+// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
+// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2).
+// FUNCTION: STARFLEETOP 0x00605a2e
+void tMetaClientHelpListPanel::fn_00605a2e( tHelpTopic* topic )
+{
+	tOptex::tGuard guard( &field_b8 );
+	if( field_13c && topic )
+	{
+		switch( topic->vfunction1() )
+		{
+		case 1:
+			( (tLiveHelpTopic*)topic )->fn_00604eef();
+			// falls through
+		case 0:
+			{
+				tMetaClientNewsPanel* panel = ( (fn_0060a61e_owner*)fn_00607d61() )->fn_0060a61e();
+				std::stringstream stream;
+				if( !g_00c38458 )
+				{
+					fn_00404e8a( fn_00404e8a( stream << "<Library Search:  ", topic->field_04 ) << ">  ", topic->field_14 ) << "  <End Search>";
+				}
+				else
+				{
+					fn_00404e8a( fn_00404e8a( stream << "<Suche in Bibliothek:  ", topic->field_04 ) << ">  ", topic->field_14 ) << "  <Suche beenden>";
+				}
+				tNewsStory story( stream.str(), 0, 1, 5, 0xc6d9f4 );
+				fn_00605bf1( panel, std::string( "" ) );
+				panel->fn_005df2b3( story );
+				( (fn_00607d61_class*)fn_00607d61() )->fn_00609e57( 2 );
+			}
+			break;
+		}
+	}
+}

@@ -137,15 +137,15 @@ int fn_00607d61_class::fn_0060a617()
 
 #include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
 
-// HYPOTHESIS: the owner is unknown; a map of panels at +0x1f0 is searched for key 2, the news panel.
-class fn_0060a61e_owner
-{
-public:
-	tMetaClientNewsPanel * fn_0060a61e();
+// The class is in unsorted/fn_0060a61e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0060a61e_owner.h"
 
-	char	pad00[0x1f0];
-	std::map< int, tMetaClientPanel * >	m_1f0;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060a61e
 tMetaClientNewsPanel * fn_0060a61e_owner::fn_0060a61e()

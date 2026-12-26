@@ -13,6 +13,7 @@
 #endif
 #ifdef TMETACLIENTHELPLISTPANEL_WITH_TOPICS
 class tHelpTopic;
+class tMetaClientNewsPanel;
 #endif
 
 namespace nSwitch { class tAsyncProcedure; }
@@ -42,6 +43,9 @@ public:
     // HYPOTHESIS: of this class, and the argument's type: 0x00605988 calls it on itself with the
     // value the map of topics holds.
     void fn_00605a2e( tHelpTopic* topic );
+    // HYPOTHESIS: of this class, no result, and the string's name: 0x00605a2e calls it on itself
+    // with the news panel and an empty string.
+    void fn_00605bf1( tMetaClientNewsPanel* panel, const std::string& text );
 #endif
     // Slot 18 (0x0060556c).
     virtual void fn_slot18( void );
