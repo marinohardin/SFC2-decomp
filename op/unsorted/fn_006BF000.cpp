@@ -17,3 +17,11 @@ void fn_006bf560()
 	WSADATA data;
 	WSAStartup(MAKEWORD(1, 1), &data);
 }
+
+// HYPOTHESIS: the caller's blocking flag is inverted for FIONBIO.
+// FUNCTION: STARFLEETOP 0x006bf590
+int fn_006bf590(SOCKET socket, unsigned long blocking)
+{
+	blocking = !blocking;
+	return ioctlsocket(socket, FIONBIO, &blocking) == 0;
+}
