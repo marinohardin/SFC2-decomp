@@ -43,9 +43,7 @@ template<> inline std::vector< byte >& std::vector< byte >::operator=( const std
 	return *this;
 }
 
-#include "Common/DataStore/DataStoreBuffer.h"
-#include "Common/SmartPtr.h"
-#include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tPacket.h"
 
 // The SDK's inline constructor and destructor, expanded into the packet's below as in the original.
 inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
@@ -56,23 +54,6 @@ inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
 inline nDataStore::tBuffer::~tBuffer()
 {
 }
-
-// HYPOTHESIS: the base and the two members with destructors are the ones 0x007270e0 destroys, at
-// +0, +8 and +0x54; what lies between them is not known. The class declares no destructor: the
-// original's stores no vftable of its own.
-namespace nSwitch { class tPacket : public tRefCount
-{
-public:
-	// HYPOTHESIS: the parameter names; the third may be null.
-	tPacket( const tAddress& address, int32 param_2, const nDataStore::tBuffer* buffer );
-	tPacket* scalar_deleting_destructor( unsigned char flags );
-
-protected:
-	tAddress field_8;
-	int32 field_50;
-	nDataStore::tBuffer field_54;
-	bool field_6c;	// true when the constructor was given a buffer to copy
-}; }
 
 // FUNCTION: STARFLEETOP 0x007270c0
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so

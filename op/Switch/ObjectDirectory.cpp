@@ -16,6 +16,7 @@
 #include "unsorted/fn_00727690_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
 #include "unsorted/nSwitch__tMessageCache.h"
+#include "unsorted/nSwitch__tPacket.h"
 #include "unsorted/tJobManager.h"
 
 #include <list>
@@ -413,6 +414,70 @@ void tObjectDirectory::fn_slot28( const tAddress& address, fn_00727a40_owner* en
 		}
 		messages.Done();
 	}
+}
+
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: every instruction agrees. The call of tOptex::tGuard's destructor (0x00429a18) alone
+// keeps it short of exact: the evidence lists that address under a library name too.
+// FUNCTION: STARFLEETOP 0x00729260
+void tObjectDirectory::fn_slot18( const tAddress& dest, int32 arg2, const nDataStore::tBuffer* arg3 )
+{
+	typedef tSingleAccessWrapper< std::vector< tSmartPtr<tPacket> > >::iPtr iPacketsPtr;
+
+	if( !( ( (const fn_00717300_owner&)dest ).fn_00717300() == f_c0 || ( (const fn_00717300_owner&)dest ).fn_00717300() == -1 ) )
+	{
+		nException::tValidationFailed failed( "dest.GetSwitchID() == fLocalSwitchID || dest.GetSwitchID() == tAddress::kLocalSwitch", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 383 );
+		failed.ReportException();
+	}
+
+	tSmartPtr<tPacket> packet( new tPacket( dest, arg2, arg3 ) );
+	if( f_144 && ( (const fn_00717300_owner&)dest ).fn_00717440() != 0 )
+	{
+		iJobs::iPtr packets = ( (iJobs&)f_164 ).Lock();
+		( (iPacketsPtr&)packets )->push_back( packet );
+		( (iPacketsPtr&)packets ).Done();
+	}
+	else
+		fn_slot17( packet.Get() );
+}
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that tOptex's
+// destructor at the end of 0x00729480 stays a call, as in the original; what used that budget is
+// not recovered.
+inline int fn_00729480_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00729480
+void tObjectDirectory::fn_slot17( tPacket* packet )
+{
+	typedef tSingleAccessWrapper< std::vector< tDataHandler* > >::iPtr iHandlersPtr;
+
+	fn_00729480_budget( (const int*)packet );
+	fn_00729480_budget( (const int*)packet );
+	if( !( ( (const fn_00717300_owner&)packet->field_8 ).fn_00717300() == f_c0 || ( (const fn_00717300_owner&)packet->field_8 ).fn_00717300() == -1 ) )
+	{
+		nException::tValidationFailed failed( "packet->fAddress.GetSwitchID() == fLocalSwitchID || packet->fAddress.GetSwitchID() == tAddress::kLocalSwitch", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 405 );
+		failed.ReportException();
+	}
+
+	iJobs::iPtr handlers = ( (iJobs&)f_114 ).Lock();
+	if( !( ( (const fn_00717300_owner&)packet->field_8 ).fn_00717440() < ( (iHandlersPtr&)handlers )->size() ) )
+	{
+		nException::tValidationFailed failed( "packet->fAddress.GetObjectID() < pLocalObjectHandlers->size()", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 411 );
+		failed.ReportException();
+	}
+
+	tDataHandler* dataHandler = ( *( (iHandlersPtr&)handlers ).operator->() )[( (const fn_00717300_owner&)packet->field_8 ).fn_00717440()];
+	( (iHandlersPtr&)handlers ).Done();
+	if( !dataHandler )
+	{
+		nException::tValidationFailed failed( "dataHandler", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 415 );
+		failed.ReportException();
+	}
+	dataHandler->fn_slot6( (int32u)packet );
 }
 
 // FUNCTION: STARFLEETOP 0x007296a0

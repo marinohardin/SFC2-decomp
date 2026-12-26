@@ -26,9 +26,11 @@
 #include "unsorted/nSwitch__tUniqueName.h"
 
 class fn_00727a40_owner;
+namespace nDataStore { class tBuffer; }
 
 namespace nSwitch
 {
+	class tPacket;
 
 	class tObjectDirectory : public tDataHandler, public tRefCount
 	{
@@ -62,10 +64,11 @@ namespace nSwitch
 							const tAddress* arg4 );
 		// Slot 16 (0x00728a90): slot 15 for a handler that already has an address.
 		virtual void	fn_slot16( const tUniqueName& name, tDataHandler *handler );
-		// Slot 17 (0x00729480).
-		virtual void	fn_slot17( int32u arg );
-		// Slot 18 (0x00729260).
-		virtual void	fn_slot18( int32u arg1, int32u arg2, int32u arg3 );
+		// Slot 17 (0x00729480): hands a packet to the handler its address names.
+		virtual void	fn_slot17( tPacket* packet );
+		// Slot 18 (0x00729260): makes a packet for an address; keeps it in the vector at +0x164
+		// while the flag at +0x144 is set, else passes it to slot 17.
+		virtual void	fn_slot18( const tAddress& dest, int32 arg2, const nDataStore::tBuffer* arg3 );
 		// Slots 19 and 20 (0x00729690, 0x007296a0) set and clear the flag at +0x144; the
 		// second one calls slot 31 before and after.
 		virtual void	fn_slot19( void );
