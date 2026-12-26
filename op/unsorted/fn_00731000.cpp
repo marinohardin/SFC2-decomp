@@ -3,6 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: this inline lock primitive returns the prior flag in EAX.
+// VC6's imported API would emit an additional external call.
+static inline int poolTakeToken(void **slot)
+{
+	__asm
+	{
+		mov ecx, slot
+		mov eax, 1
+		xor edx, edx
+		lock cmpxchg [ecx], edx
+	}
+}
+
 int __fastcall fn_00732060(char *region);
 int __fastcall fn_00732110(char *region);
 
@@ -446,6 +459,80 @@ int __fastcall fn_00731c80(char *region, char *pool, char *block)
 
 int __fastcall fn_007315d0(char *pool, char **state, int mode, unsigned short kind);
 int __fastcall fn_00731ee0(char *pool);
+
+#include <windows.h>
+
+extern int g_00c7fe7c;
+void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
+void fn_00733610(char *pool);
+int __fastcall fn_007332b0(char *pool);
+void __fastcall fn_007332e0(char *pool);
+int fn_00731e90(char *pool);
+
+// HYPOTHESIS: traverse each pool once, holding its lock during the walk.
+// Nested calls do not reacquire the deferred-free token.
+// FUNCTION: STARFLEETOP 0x00731d40
+int __stdcall fn_00731d40(char *pool)
+{
+	if (!pool)
+		pool = fn_00731380();
+	if (*(unsigned short *)(pool + 0x28) != 0xbead)
+	{
+		fn_00733b80(0, 10);
+		return 0;
+	}
+	if (*(char **)(pool + 0xd0))
+		pool = *(char **)(pool + 0xd0);
+	int result;
+	do
+	{
+		unsigned short mode = *(unsigned short *)(pool + 0x2a);
+		if (mode & 2)
+		{
+			if (mode & 1)
+			{
+				if (!fn_007332b0(pool))
+					return 0;
+			}
+			else
+				EnterCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+			if (!(*(long *)(pool + 0xb8))++)
+			{
+				if (pool[0x2a] & 2)
+				{
+					int spins = 50;
+					while (!g_00c7fe7c)
+					{
+						void **busy = (void **)(pool + 0xc0);
+						if (*busy && poolTakeToken(busy))
+							break;
+						if (!spins--)
+						{
+							fn_00733550();
+							spins = 50;
+						}
+					}
+				}
+			}
+		}
+		result = fn_00731e90(pool);
+		if (pool[0x2a] & 2)
+		{
+			if (!--*(long *)(pool + 0xb8) && !*(long *)(pool + 0xc4))
+			{
+				if (*(char **)(pool + 0xc8))
+					fn_00733610(pool);
+				*(long *)(pool + 0xc0) = 1;
+			}
+			if (pool[0x2a] & 1)
+				fn_007332e0(pool);
+			else
+				LeaveCriticalSection((CRITICAL_SECTION *)(pool + 0xa0));
+		}
+		pool = *(char **)(pool + 0xcc);
+	} while (pool && pool != *(char **)(pool + 0xd0));
+	return result;
+}
 
 // HYPOTHESIS: the nine-word iterator records the current block and region.
 // FUNCTION: STARFLEETOP 0x00731e90
