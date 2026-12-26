@@ -23,6 +23,28 @@ char *fn_00735190(char *pool)
 	return fn_00735250(0x18, 0, 0, flags, pool, 0, 0, 0, 0);
 }
 
+extern unsigned long g_00c7fe98;
+unsigned long fn_00732710();
+
+// FUNCTION: STARFLEETOP 0x00735700
+unsigned long __fastcall fn_00735700(unsigned long size)
+{
+	if (size >= 0xfff0)
+		return 0xfff0;
+	if (!g_00c7fe98)
+		g_00c7fe98 = fn_00732710();
+	unsigned long limit = g_00c7fe98;
+	while (size > limit)
+	{
+		limit *= 2;
+		if ((unsigned short)limit == 0)
+			return 0xfff0;
+	}
+	if (limit > 0xfff0)
+		return 0xfff0;
+	return limit - 16;
+}
+
 // HYPOTHESIS: the count at +0xd8 indexes pairs of words starting at +0x10.
 // FUNCTION: STARFLEETOP 0x00735bf0
 void __fastcall fn_00735bf0(char *stack, unsigned long *result)
