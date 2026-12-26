@@ -219,15 +219,15 @@ struct fn_00616ee0_Caps
 	unsigned long fTimeout;
 };
 
-struct fn_00616d30_Data
-{
-	long fA;
-	char fB;
-	CryptoPP::Integer fC;
-	long fD;
-	long fE;
-	char fF[6];
-};
+#include "unsorted/fn_00616d30_Data.h"
+// The struct is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 

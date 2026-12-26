@@ -16,7 +16,8 @@ public:
 	virtual unsigned long __stdcall Release();
 	// HYPOTHESIS: slot 3 fits IDirectPlay4::AddPlayerToGroup (group, player).
 	virtual long __stdcall v3( int a, int b );
-	virtual long __stdcall v4();
+	// HYPOTHESIS: slot 4 fits IDirectPlay4::Close.
+	virtual long __stdcall Close();
 	virtual long __stdcall v5();
 	virtual long __stdcall v6();
 	virtual long __stdcall v7( int a, int b );
@@ -24,7 +25,9 @@ public:
 	virtual long __stdcall v9();
 	virtual long __stdcall v10();
 	virtual long __stdcall v11();
-	virtual long __stdcall v12();
+	// HYPOTHESIS: slot 12 fits IDirectPlay4::EnumPlayers (session, callback, context, flags);
+	// "mDPEnumPlayers failed".
+	virtual long __stdcall EnumPlayers( GUID* pSession, int ( __stdcall *pCallback )( unsigned long player, unsigned long type, const void* pName, unsigned long flags, void* pContext ), void* pContext, unsigned long flags );
 	virtual long __stdcall v13();
 	// HYPOTHESIS: slot 14 fits IDirectPlay4::GetCaps (caps, flags).
 	virtual long __stdcall GetCaps( void* pCaps, unsigned long flags );
@@ -69,11 +72,16 @@ public:
 	virtual long __stdcall v43();
 	virtual long __stdcall v44();
 	virtual long __stdcall v45();
-	virtual long __stdcall v46();
+	// HYPOTHESIS: slot 46 fits IDirectPlay4::GetPlayerFlags (player, flags).
+	virtual long __stdcall GetPlayerFlags( int player, unsigned long* pFlags );
 	virtual long __stdcall v47();
 	virtual long __stdcall v48();
 	// HYPOTHESIS: slot 49 fits IDirectPlay4::SendEx; "SendEx failed".
 	virtual long __stdcall SendEx( int from, int to, int flags, void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID );
+	// HYPOTHESIS: slot 50 fits IDirectPlay4::GetMessageQueue (from, to, flags, messages, bytes).
+	virtual long __stdcall GetMessageQueue( int from, int to, unsigned long flags, unsigned long* pCount, unsigned long* pBytes );
+	// HYPOTHESIS: slot 51 fits IDirectPlay4::CancelMessage (message, flags).
+	virtual long __stdcall CancelMessage( unsigned long message, unsigned long flags );
 };
 
 #endif // fn_00616000_DirectPlayObject_h

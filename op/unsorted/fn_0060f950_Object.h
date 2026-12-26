@@ -177,6 +177,14 @@ public:
 	void fn_00618290();
 	// HYPOTHESIS: joins the session with the given id; it does not read this.
 	long fn_00615060( const GUID* guid, char* password );
+	// HYPOTHESIS: closes the session: cancels the messages, waits until both message queues are
+	// empty, closes the DirectPlay object and forgets the players and the session's id.
+	void fn_00615390( int a );
+	// HYPOTHESIS: its callees; the types are from its pushes only.
+	void fn_00615a00( int a );
+	void fn_00617140( std::vector<int>* list );
+	void fn_00617210( fn_0060fdc0_map* players );
+	void fn_0061a610();
 	int fn_00615520( fn_0060f640_str* a, fn_0060f640_str* b, int c, int d );
 	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );
 	long fn_00615ff0( int a, int b );
