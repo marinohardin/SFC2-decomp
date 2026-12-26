@@ -277,6 +277,92 @@ int fn_00732ce0(char *pool, unsigned long flags, LPSECURITY_ATTRIBUTES security)
 	return 1;
 }
 
+#include <stdlib.h>
+
+int fn_00733560();
+char *__fastcall fn_00732ef0(HANDLE process, char *start, unsigned long size, char *limit, unsigned long *found);
+
+// HYPOTHESIS: find a region usable by all participants in a shared pool.
+// 0x007385eb has the VC6 rand multiplier, additive constant and mask.
+// FUNCTION: STARFLEETOP 0x00732d30
+char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long count, DWORD *ids)
+{
+	char *result = 0;
+	if (!fn_00733560())
+		count = 0;
+	++count;
+	HANDLE *processes = (HANDLE *)fn_00732370(count * sizeof(HANDLE));
+	if (!processes)
+		return 0;
+
+	processes[0] = GetCurrentProcess();
+	char *low, *high;
+	unsigned long i;
+	for (i = count - 1; i; --i)
+	{
+		processes[i] = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, ids[i - 1]);
+		if (!processes[i])
+			goto cleanup;
+	}
+	if (fn_00733560())
+	{
+		SYSTEM_INFO info;
+		GetSystemInfo(&info);
+		low = (char *)info.lpMinimumApplicationAddress;
+		high = (char *)info.lpMaximumApplicationAddress;
+	}
+	else
+	{
+		low = (char *)0x80000000;
+		high = (char *)0xbfffffff;
+	}
+	if (!start)
+	{
+		unsigned long half = (high - low) / 2;
+		start = low + half + (rand() * rand()) % half;
+	}
+	start = (char *)((unsigned long)start & 0xffff0000);
+	{
+		char *first = start;
+		char *cursor = first;
+		do
+		{
+			unsigned long span = high - cursor;
+			HANDLE *process = processes;
+			unsigned long left = count;
+			unsigned long found;
+			char *address;
+			do
+			{
+				address = fn_00732ef0(*process++, cursor, size, high, &found);
+				if (!address)
+					goto advance;
+				span -= address - cursor;
+				cursor = address;
+				if (span >= found)
+					span = found;
+				if (span < size)
+					break;
+			} while (--left);
+			if (address && span >= size)
+				result = address;
+		advance:
+			cursor += span;
+			if (cursor >= high && first != low)
+			{
+				high = first;
+				first = low;
+				cursor = low;
+			}
+		} while (!result && cursor < high);
+	}
+cleanup:
+	for (i = count - 1; i && processes[i]; --i)
+		CloseHandle(processes[i]);
+	fn_00732390(processes);
+	return result;
+}
+
 // HYPOTHESIS: start, limit and result are process addresses.
 // The API reports region lengths in bytes on this 32-bit target.
 // FUNCTION: STARFLEETOP 0x00732ef0
