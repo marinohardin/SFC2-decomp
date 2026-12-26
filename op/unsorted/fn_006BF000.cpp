@@ -122,3 +122,16 @@ void fn_006bf7a0(fn_006bf5f0_table *table, void (*func)(void *, void *), void *a
 	for (int i = 0; i < table->count; ++i)
 		fn_006c1820(table->buckets[i], func, arg);
 }
+
+void *fn_006c1860(fn_006c1510_pool *pool, int (*func)(void *, void *), void *arg);
+
+// FUNCTION: STARFLEETOP 0x006bf7e0
+void *fn_006bf7e0(fn_006bf5f0_table *table, int (*func)(void *, void *), void *arg)
+{
+	for (int i = 0; i < table->count; ++i) {
+		void *result = fn_006c1860(table->buckets[i], func, arg);
+		if (result)
+			return result;
+	}
+	return 0;
+}
