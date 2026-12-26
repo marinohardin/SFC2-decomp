@@ -32,7 +32,18 @@ public:
 	virtual ~tDrawHTML();
 	tDrawHTML *fn_0068ef20( unsigned char flags );
 	void fn_0068d800();	// HYPOTHESIS: empties the page; the destructor calls it first
+	// HYPOTHESIS: says whether a new line is wanted: not after an empty one that follows a break.
+	bool fn_0068d880();
 	void fn_0068d900();	// HYPOTHESIS: starts a new text line with the page's settings
+	// HYPOTHESIS: starts a new line when forced or wanted.
+	void fn_0068db40( bool force );
+	void fn_0068db60();	// HYPOTHESIS: ends the current line; not written yet
+	// HYPOTHESIS: the five change the margins of the lines that follow; each returns the settings.
+	fn_0068bb30_Flags *fn_0068ded0();
+	fn_0068bb30_Flags *fn_0068df00();
+	fn_0068bb30_Flags *fn_0068df30();
+	fn_0068bb30_Flags *fn_0068df70();
+	fn_0068bb30_Flags *fn_0068dfb0();
 
 	std::vector<tHTMLLine*>	field_04;
 	tRect	field_14;	// HYPOTHESIS: the page's area, 250 by 100 at first

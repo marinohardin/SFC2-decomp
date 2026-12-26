@@ -52,6 +52,20 @@ void fn_0068d830_Item::fn_0068d830( tRect rect )
 	((tDrawHTML *)this)->field_14.mSet( 0, 0, width < 0 ? 0 : width, height < 0 ? 0 : height );
 }
 
+// FUNCTION: STARFLEETOP 0x0068d880
+bool tDrawHTML::fn_0068d880()
+{
+	bool wanted = true;
+	if ( field_04.size() > 1 && ((tTextLine *)field_04.back())->field_08 == 0 )
+	{
+		if ( field_04[ field_04.size() - 2 ]->vfunction3() )
+			wanted = false;
+	}
+	if ( field_04.size() <= 1 && ((tTextLine *)field_04.back())->field_08 == 0 )
+		return false;
+	return wanted;
+}
+
 // FUNCTION: STARFLEETOP 0x0068d900
 void tDrawHTML::fn_0068d900()
 {
@@ -62,4 +76,11 @@ void tDrawHTML::fn_0068d900()
 	( (std::vector<tCoopThread *> *)&field_04 )->push_back( (tCoopThread *)line );
 	line->vfunction8( (int)&field_84 );
 	line->vfunction9( (int)&field_8c, field_2c, field_30 );
+}
+
+// FUNCTION: STARFLEETOP 0x0068db40
+void tDrawHTML::fn_0068db40( bool force )
+{
+	if ( force || fn_0068d880() )
+		fn_0068d900();
 }
