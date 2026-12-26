@@ -24,6 +24,7 @@
 
 class fn_00714cb0_elem;
 namespace nSwitch { class tSwitchDirectory; }
+namespace nDataStore { class tBuffer; }
 
 // RTTI at 0x007bb820. The constructor calls tRefCount at 0x0071d982.
 // Only the prefix of the virtual table needed for the default pipe is declared.
@@ -59,16 +60,29 @@ public:
 	virtual void vfunction4() = 0;
 	// Slot 4 is pure. Its WON override at 0x005d80ce tests the flag at +0x170.
 	virtual bool vfunction5() = 0;
-	// HYPOTHESIS: slots 5 to 7 have no arguments or result. Slots 5, 6 and 8 are pure; the WON
+	// HYPOTHESIS: slots 5 and 6 have no arguments or result. Slots 5, 6 and 8 are pure; the WON
 	// overrides are 0x005d80e0 (empty), 0x005d7ed9 and 0x005d837b, which returns a string.
 	virtual void vfunction6() = 0;
 	virtual void vfunction7() = 0;
-	virtual void vfunction8();	// 0x0071ddd0
+	// 0x0071ddd0. HYPOTHESIS: the parameter names. It writes a header made of the first two and the
+	// buffer, which may be null, and hands the bytes to slot 13.
+	virtual void vfunction8( const tAddress& address, int32 param_2, const nDataStore::tBuffer* buffer );
 	virtual std::string vfunction9() = 0;
+	// HYPOTHESIS: slots 9, 11 and 12 are declared for their places only, without arguments or result.
+	virtual void vfunction10();
+	// 0x0071e090. HYPOTHESIS: the parameter names. It hands the bytes to 0x0071e510 piece by piece.
+	virtual void vfunction11( int32u size, const byte* data );
+	virtual void vfunction12();
+	virtual void vfunction13();
+	// HYPOTHESIS: slot 13, called by 0x0071ddd0 with a buffer's size and bytes; pure, and without a
+	// result, because no body or use of one is known here.
+	virtual void vfunction14( int32u size, const byte* data ) = 0;
 
 	// HYPOTHESIS: a later slot of the table, past the declared prefix, so it is declared without
 	// `virtual`; the constructor calls it directly, with no arguments, and drops any result.
 	void fn_0071e2d0();
+	// HYPOTHESIS: takes bytes from the front of the data and returns how many it took.
+	int32u fn_0071e510( int32u size, const byte* data );
 
 private:
 	// HYPOTHESIS: the names; slot 1 stores its arguments in the first two.

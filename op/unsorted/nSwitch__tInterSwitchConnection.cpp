@@ -1,11 +1,14 @@
 // Unit:      unsorted/nSwitch__tInterSwitchConnection.cpp
 
 #define SWITCH_CONNECTION_MEMBERS	// MATCH-ONLY: the members of tInterSwitchConnection instead of padding
+#define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: 0x0071ddd0 inlines the int32u writes
+#define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: the inlined read throws with the original's file and line
 
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "Switch/SwitchDirectory.h"
+#include "unsorted/fn_0053f5ad_owner.h"
 
 // Defined in unsorted/fn_0053B000.cpp.
 template<> void std::vector< unsigned char >::reserve( size_type _N );
@@ -19,6 +22,25 @@ inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
 
 inline nDataStore::tBuffer::~tBuffer()
 {
+}
+
+// The library's vector<unsigned char>::clear, which the buffer's Clear expands. MATCH-ONLY:
+// specialized because the range erase it calls is claimed on fn_0053f5ad_owner (0x0053f5ad).
+template<> inline void std::vector< int8u >::clear()
+{
+	( (fn_0053f5ad_owner*)this )->fn_0053f5ad( (char*)begin(), (char*)end() );
+}
+
+inline void nDataStore::tBuffer::Clear()
+{
+	fBuffer.clear();
+}
+
+// MATCH-ONLY: the buffer's first byte. The SDK's buffer converts itself to const byte*, which its
+// header here does not declare.
+inline const byte* fn_0071ddd0_bytes( const nDataStore::tBuffer& buffer )
+{
+	return ( (const std::vector< byte >*)( (const char*)&buffer + 0x08 ) )->begin();
 }
 
 // MATCH-ONLY: one more inline level around the buffer's allocation, for 0x0071d960: the original
@@ -39,6 +61,29 @@ inline nDataStore::tOutput::tOutput( int32u initSize )
 		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
 		failed.ReportException();
 	}
+}
+
+inline nDataStore::tOutput::tOutput( tBuffer* buffer )
+	: fOutputFlags( fDefaultOutputFlags ), fCleanUpBuffer( false ), fBuffer( buffer )
+{
+	if( !fBuffer )
+	{
+		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 41 );
+		failed.ReportException();
+	}
+}
+
+inline nDataStore::tOutput& nDataStore::tOutput::operator<<( const tBuffer& buffer )
+{
+	int32u size = buffer.Size();
+	Write( (const byte*)&size, sizeof( size ) );
+
+	for( iPos i = 0; i < size; i++ )
+	{
+		Put( buffer.Get( i ) );
+	}
+
+	return *this;
 }
 
 inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
@@ -285,4 +330,44 @@ void nSwitch::tInterSwitchConnection::vfunction2( tSmartPtr< tSwitchDirectory > 
 {
 	field_08 = directory;
 	field_0c = switchID;
+}
+
+// FUNCTION: STARFLEETOP 0x0071ddd0
+void nSwitch::tInterSwitchConnection::vfunction8( const tAddress& address, int32 param_2, const nDataStore::tBuffer* buffer )
+{
+	tOptex::tGuard guard( &field_a4 );
+
+	field_b8.Clear();
+
+	nDataStore::tOutput output( &field_b8 );
+	tInterSwitchHeader header( address, param_2 );
+	output << header;
+	if( buffer )
+	{
+		output << *buffer;
+	}
+	else
+	{
+		output << (int32u)0;
+	}
+
+	vfunction14( field_b8.Size(), fn_0071ddd0_bytes( field_b8 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0071e090
+void nSwitch::tInterSwitchConnection::vfunction11( int32u size, const byte* data )
+{
+	tOptex::tGuard guard( &field_10 );
+
+	if( !field_08 )
+	{
+		return;
+	}
+
+	while( size > 0 )
+	{
+		int32u used = fn_0071e510( size, data );
+		size -= used;
+		data += used;
+	}
 }
