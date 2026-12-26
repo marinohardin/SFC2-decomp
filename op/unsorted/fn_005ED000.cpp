@@ -32,15 +32,15 @@ char fn_005ed4c3_owner::fn_005ed4c3()
 	return m_154;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005ed4ca_owner
-{
-public:
-	char fn_005ed4ca();
+// The class is in unsorted/fn_005ed4ca_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005ed4ca_owner.h"
 
-	char	pad00[0x1a4];
-	char	m_1a4;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005ed4ca
 char fn_005ed4ca_owner::fn_005ed4ca()
