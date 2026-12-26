@@ -19,3 +19,12 @@ void __fastcall fn_0072f7b0(char *pool, char *entry)
 	*(char **)(entry + 8) = *(char **)(pool + 0x1c);
 	*(char **)(pool + 0x1c) = entry;
 }
+
+// HYPOTHESIS: a region with a 40-byte header. The result is returned in ax.
+// FUNCTION: STARFLEETOP 0x0072ff90
+unsigned short __fastcall fn_0072ff90(char *region, unsigned long size)
+{
+	*(char **)(region + 0x10) = region + size;
+	*(char **)(region + 0x14) = region + 0x28;
+	return 1;
+}
