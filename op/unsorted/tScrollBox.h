@@ -48,6 +48,8 @@ public:
 	void fn_00688410( short x, short y, short width, short height );
 	// HYPOTHESIS: moves the content by the distance given.
 	void fn_00688440( short dx, short dy );
+	// HYPOTHESIS: makes the object of an id, places it below the content and adds it.
+	tVisObject *fn_00688aa0( int id );
 
 	tScrollNotifier field_10C;
 	tScrollRange field_138;

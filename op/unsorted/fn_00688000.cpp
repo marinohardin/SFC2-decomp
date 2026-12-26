@@ -105,3 +105,60 @@ void tScrollBox::fn_006884a0()
 	int y = -field_164.m18;
 	field_10C.fn_00688270( x, y, true );
 }
+
+// Measures the children, moves them so that none starts right of or below the box's corner, and
+// returns the distance moved.
+// FUNCTION: STARFLEETOP 0x006884c0
+tPoint tScrollBox::fn_006884c0()
+{
+	tRect bounds( 0, 0, 0, 0 );
+	if ( field_24 )
+	{
+		for ( tVisObject *child = field_24; child; child = child->field_04 )
+		{
+			if ( child == field_24 )
+				bounds = child->field_34;
+			else
+			{
+				if ( child->field_34.left < bounds.left )
+					bounds.left = child->field_34.left;
+				if ( child->field_34.top < bounds.top )
+					bounds.top = child->field_34.top;
+				if ( child->field_34.right > bounds.right )
+					bounds.right = child->field_34.right;
+				if ( child->field_34.bottom > bounds.bottom )
+					bounds.bottom = child->field_34.bottom;
+			}
+		}
+		bounds.mOffset( -field_34.left, -field_34.top );
+	}
+
+	int x = bounds.left;
+	int y = bounds.top;
+	int width = bounds.mWidth();
+	int height = bounds.mHeight();
+	if ( x > 0 )
+		x = 0;
+	if ( y > 0 )
+		y = 0;
+	tPoint moved( x - bounds.left, y - bounds.top );
+	if ( moved.x || moved.y )
+		fn_00688470( moved.x, moved.y );
+	fn_00688410( x, y, width, height );
+	fn_00688630();
+	if ( field_0C && !field_34.mIsEmpty() )
+		field_0C->vfunction32( &field_34 );
+	return moved;
+}
+
+// Gives the two ranges the position, the largest position and the size of the box.
+// FUNCTION: STARFLEETOP 0x00688630
+void tScrollBox::fn_00688630()
+{
+	field_138.fn_006883d0( -field_10C.m18 );
+	field_138.vfunction3( field_10C.m1c.x - field_34.mWidth() < 0 ? 0 : field_10C.m1c.x - field_34.mWidth() );
+	field_138.fn_006716f0( field_34.mWidth() );
+	field_164.fn_006883d0( -field_10C.m1a );
+	field_164.vfunction3( field_10C.m1c.y - field_34.mHeight() < 0 ? 0 : field_10C.m1c.y - field_34.mHeight() );
+	field_164.fn_006716f0( field_34.mHeight() );
+}

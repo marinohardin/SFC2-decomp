@@ -80,6 +80,10 @@ public:
 	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's
 	// 0x004d40b1 and 0x004d42e6 call it on themselves.
 	tVisObject* fn_00674840( int id, tVisGroup* group, int x, int y, int arg5 );
+#ifdef TMAINSTAGE_FN_00674800	// MATCH-ONLY: declared only in the unit that calls it, tScrollBox.cpp
+	// HYPOTHESIS: makes the object of an asset's id; tScrollBox (0x00688aa0) passes 0 as arg2.
+	tVisObject* fn_00674800( int id, int arg2 );
+#endif
 
 	bool m488;
 	c_tMainStage_Field48C m48c;

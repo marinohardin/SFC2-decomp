@@ -15,6 +15,10 @@ public:
 	tScrollRange();	// 0x006873c0
 	tScrollRange *fn_00687480( unsigned char flags );
 	virtual void vfunction2( long param_1 );	// 0x006883a0
+	// HYPOTHESIS: members of tScrollRange: tScrollBox (0x00688630) gives the first minus the
+	// content's position and the second the length of the box's side.
+	void fn_006883d0( long param_1 );
+	void fn_006716f0( long param_1 );
 
 	long m24;	// HYPOTHESIS: not read by any function written so far
 	tScrollBox *m28;	// HYPOTHESIS: the box told when the value changes

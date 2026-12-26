@@ -7,6 +7,7 @@
 #include "Tiger/tsay.h"
 #include "unsorted/tScrollBox.h"
 #include "unsorted/tAsset.h"
+#define TMAINSTAGE_FN_00674800	// MATCH-ONLY: has tUIStage.h declare 0x00674800
 #include "unsorted/tUIStage.h"
 
 extern tMainStage *g_00c690d0;
@@ -109,6 +110,19 @@ tObjBase *tScrollBox::vfunction5( tObjBase *child )
 {
 	child->vfunction7( field_10C.m18 - child->field_34.left + child->field_3C.x + field_34.left,
 		field_10C.m1a - child->field_34.top + child->field_3C.y + field_34.top );
+	tObjBase::vfunction5( child );
+	fn_006884c0();
+	return child;
+}
+
+// Makes the object of an id and adds it below the content.
+// FUNCTION: STARFLEETOP 0x00688aa0
+tVisObject *tScrollBox::fn_00688aa0( int id )
+{
+	tVisObject *child = g_00c690d0 ? g_00c690d0->fn_00674800( id, 0 ) : 0;
+	if ( child )
+		child->vfunction7( field_10C.m18 - child->field_34.left + child->field_3C.x + field_34.left,
+			field_10C.m1c.y - child->field_34.top + field_10C.m1a + child->field_3C.y + field_34.top );
 	tObjBase::vfunction5( child );
 	fn_006884c0();
 	return child;
