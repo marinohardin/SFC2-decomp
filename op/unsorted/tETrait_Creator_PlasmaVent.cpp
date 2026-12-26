@@ -9,7 +9,8 @@
 // MATCH-ONLY: the deleting destructor is compiler-made; the constructor below emits the vftable.
 // FUNCTION: STARFLEETOP 0x0053696a ??_GtETrait_Creator_PlasmaVent@@UAEPAXI@Z
 
-// The constructor, 0x00537b6f: not annotated until the matched set records its score.
+// The original's adds nothing to the base's but the vftable store.
+// FUNCTION: STARFLEETOP 0x00537b6f
 tETrait_Creator_PlasmaVent::tETrait_Creator_PlasmaVent()
 {
 }
