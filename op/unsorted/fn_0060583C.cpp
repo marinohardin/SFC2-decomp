@@ -220,3 +220,73 @@ void tMetaClientHelpListPanel::fn_00605bf1( tMetaClientNewsPanel* panel, const s
 	tNewsStory story( text, 0, 1, 5, 0xc6d9f4 );
 	panel->fn_005df2b3( story );
 }
+
+#include "Common/Settings.h"
+#include "unsorted/fn_0060a5d6_owner.h"
+#include "unsorted/tCurrentTime.h"
+
+// 0x0040c868, the game's settings, in unsorted/fn_0040C832.cpp.
+tSettings *fn_0040c868();
+
+// MATCH-ONLY: the SDK's operator* of the access pointer. The original expands it but calls its
+// guard's constructor (0x0042a0e4) and destructor (0x00429a18), which the compiler does past its
+// eight levels of inline expansion, hence the forwarding calls (as in
+// unsorted/tMetaClientPlayerListPanel.cpp).
+class fn_00605c6b_pointer : public tAccessPointer_0060422e
+{
+public:
+	__forceinline fn_0042a480_object* fn_access1()	{ return fn_access2(); }
+	__forceinline fn_0042a480_object* fn_access2()	{ return fn_access3(); }
+	__forceinline fn_0042a480_object* fn_access3()	{ return fn_access4(); }
+	__forceinline fn_0042a480_object* fn_access4()	{ return fn_access5(); }
+	__forceinline fn_0042a480_object* fn_access5()	{ return fn_access6(); }
+	__forceinline fn_0042a480_object* fn_access6()	{ return fn_access7(); }
+	__forceinline fn_0042a480_object* fn_access7()	{ return fn_access8(); }
+	__forceinline fn_0042a480_object* fn_access8()
+	{
+		tOptex::tGuard guard( &field_00 );
+		return (fn_0042a480_object*)field_14;
+	}
+};
+
+// HYPOTHESIS: shows an empire's political notice in the news panel: the name of the player's own
+// empire and the date, then the name of the empire asked for and the text about it.
+// FUNCTION: STARFLEETOP 0x00605c6b
+void tMetaClientHelpListPanel::fn_00605c6b( long param_1, const std::string& param_2 )
+{
+	tOptex::tGuard guard( &field_b8 );
+	tMetaClientNewsPanel* newsPanel = ( (fn_0060a61e_owner*)fn_00607d61() )->fn_0060a61e();
+	tPlayerInfoPanel* infoPanel = ( (fn_0060a5d6_owner*)fn_00607d61() )->fn_0060a5d6();
+	int empire = ( (fn_00605c6b_pointer&)gObject_0092deb4->fn_004d16b2() ).fn_access1()->FUN_0042aa2b();
+	if( !newsPanel || !infoPanel || empire == param_1 )
+		return;
+
+	tCurrentTime time = infoPanel->fn_005fecdf();
+	std::vector<std::string> empireNames;
+	std::string empireName;
+	fn_0040c868()->GetList( "RaceNames/FullEmpireNames", &empireNames, NULL );
+
+	std::stringstream stream;
+	if( empireNames.size() > empire )
+		empireName = empireNames[empire];
+	else
+		empireName = "???";
+	if( !g_00c38458 )
+	{
+		fn_00404e8a( stream << empireName.c_str() << " political advisory notice  (", time.fn_005c7eb6() ) << ")";
+	}
+	else
+	{
+		fn_00404e8a( stream << empireName.c_str() << " politische Lage (", time.fn_005c7eb6() ) << ")";
+	}
+	fn_00605bf1( newsPanel, stream.str() );
+
+	if( empireNames.size() > param_1 )
+		empireName = empireNames[param_1];
+	else
+		empireName = "???";
+	fn_00605bf1( newsPanel, std::string( "" ) );
+	fn_00605bf1( newsPanel, empireName.c_str() );
+	fn_00605bf1( newsPanel, param_2 );
+	( (fn_00607d61_class*)fn_00607d61() )->fn_00609e57( 2 );
+}
