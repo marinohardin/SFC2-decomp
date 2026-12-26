@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "unsorted/fn_0066c570_owner.h"
 #include "unsorted/tHtmlParser.h"
 #include "unsorted/fn_00692720_vector.h"
 
@@ -17,7 +19,7 @@ template<> void _Construct( pair<const long, long> *_P, const pair<const long, l
 short fn_0068f990( unsigned short size );
 
 // HYPOTHESIS: an element of the parser's vector at +0x94, an attribute that a tag replaced: which
-// one it is (1 for the font size) and its old value.
+// one it is (1 for the font size, 2 for the typeface) and its old value.
 struct fn_006916f0_Entry
 {
 	fn_006916f0_Entry() { f_00 = 0; }
@@ -141,6 +143,23 @@ void tHtmlParser::fn_006916f0( char size, int b )
 	entry.f_00 = 1;
 	( (fn_006916f0_vector *)&f_94 )->push_back( (const fn_00692720_vector::entry &)entry );
 	fn_0068fc80( size );
+}
+
+// Sets the typeface by its name and keeps the old value.
+// HYPOTHESIS: 95.82%; the instructions are the original's, but from the vector's _Destroy call
+// (0x00691a44) on, the scratch registers eax, ecx and edx are handed out in another order.
+// FUNCTION: STARFLEETOP 0x00691940
+void tHtmlParser::fn_00691940( const tString &name )
+{
+	fn_006916f0_Entry	entry;
+	tUniFont	font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	int	value = ( (fn_0066c570_owner *)&font )->fn_0066c570( name ) << 8;
+	int	old = f_80;
+
+	entry.f_value = old;
+	entry.f_00 = 2;
+	( (fn_006916f0_vector *)&f_94 )->push_back( (const fn_00692720_vector::entry &)entry );
+	fn_0068fc50( value );
 }
 
 // FUNCTION: STARFLEETOP 0x00691f80

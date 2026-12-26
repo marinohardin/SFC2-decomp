@@ -131,6 +131,8 @@ public:
 
 	// HYPOTHESIS: a parser member; the constructor calls it on itself.
 	void	fn_0068fbf0();
+	// HYPOTHESIS: unclaimed; the argument is a typeface in bits 8 to 15 (fn_00691940).
+	void	fn_0068fc50( int value );
 	void	fn_0068fc80( unsigned char c );
 	void	fn_0068fcc0( int value );
 	void	fn_0068fce0();
@@ -147,6 +149,7 @@ public:
 	void	fn_006904d0();
 	void	fn_00690900();
 	void	fn_006916f0( char size, int b );
+	void	fn_00691940( const tString &name );
 	bool	fn_0068f5c0( tString &name );
 	int	fn_00691fd0();
 	void	fn_0068f480();
