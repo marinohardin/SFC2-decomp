@@ -180,6 +180,8 @@ unsigned char* fn_005ee1f6_owner::fn_005ee30a()
 #include "unsorted/tPlayingTeamInfo.h"
 #include "unsorted/tShipSystemMask.h"
 #include "unsorted/tShipSystems.h"
+#include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tStoresState.h"
 
 int __fastcall fn_00437550( const char* object );
 
@@ -256,6 +258,96 @@ void __stdcall fn_005ee4bf( unsigned char* object, bool clear )
 	if ( object != 0 && clear )
 	{
 		object[ 0x33 ] = 0;
+	}
+}
+
+// HYPOTHESIS: adds three small counts of a stores state (+0xf5, +0xf8, +0xfb) to the counts they
+// raise, then loads the missiles; what each count means is not recovered.
+// MATCH-ONLY: the casts reach the getter on the class it is claimed on.
+// FUNCTION: STARFLEETOP 0x005ee4d5
+void fn_005ee1f6_owner::fn_005ee4d5( tStoresState* stores )
+{
+	if( stores )
+	{
+		int third = stores->mfb;
+		int total = stores->mf8;
+		int first = stores->mf5;
+		int missiles = third * 6;
+		total += first;
+		total += third;
+		if( missiles )
+			stores->m0c.m18 += missiles;
+		if( total )
+			stores->mf2 += total;
+		if( first )
+			stores->m112[1] += first;
+
+		tStoresState::tMissileInfo info( *(tStoresState::tMissileInfo*)( (c_00427db2*)stores )->fn_0055e60f() );
+		int count = info.fn_004517e1();
+		int reloads = info.fn_00451c40();
+		info.fn_00451c2d();
+		if( reloads > 0 )
+		{
+			int wanted = count * 2;
+			if( wanted > info.fn_00451cdb() + info.fn_00451cac() )
+			{
+				info.fn_0045193a( wanted );
+				( (tStoresState::tMissileInfo*)( (c_00427db2*)stores )->fn_0055e60f() )->fn_0045154e( &info );
+			}
+		}
+	}
+}
+
+extern float g_007969c0;	// 5.0f
+
+// MATCH-ONLY: 0x005ee4bf is claimed as a free __stdcall function; 0x005ee5d4 loads its own object
+// into ecx for the call, as for a member that does not use this.
+typedef void (fn_005ee1f6_owner::*fn_005ee4bf_member)( unsigned char*, bool );
+inline fn_005ee4bf_member fn_005ee4bf_asMember( void (__stdcall *function)( unsigned char*, bool ) )
+{
+	union
+	{
+		void (__stdcall *function)( unsigned char*, bool );
+		fn_005ee4bf_member member;
+	} call;
+	call.function = function;
+	return call.member;
+}
+
+// HYPOTHESIS: records the damage, the stores and the officers of an entity on its ship in the
+// mission. The object is the one the members of fn_005ee1f6_owner use.
+// MATCH-ONLY: the casts reach the classes the callees are claimed on.
+// FUNCTION: STARFLEETOP 0x005ee5d4
+void tMatchedMission::fn_005ee5d4( tEntity *pEntity )
+{
+	if( pEntity )
+	{
+		tObject_0042496f* entity = (tObject_0042496f*)pEntity;
+		c_00546027* ship = ( (fn_005ee1f6_owner*)this )->fn_005ee32d( entity );
+		if( ship )
+		{
+			tShipSystemMask mask;
+			tShuttleBaySystem* bay = (tShuttleBaySystem*)( (tShipSystems*)entity->field_0xad4 )->vfunction89();
+			if( bay )
+			{
+				bay->fn_0044ec9a( g_007969c0 );
+				bay->fn_0044f071( g_007969c0 );
+			}
+			mask.fn_00447aa7( entity );
+			tDamageState damage;
+			tStoresState stores;
+			tOfficerList officers;
+			( (fn_005ee1f6_owner*)this )->fn_005ee4d5( (tStoresState*)mask.fn_00447ce4() );
+			( (c_00447bbb*)&mask )->fn_00447c21( (c_00450e41*)&damage, (c_004457b7*)&stores, (c_004526cb*)&officers );
+			bool clear = false;
+			fn_00437d8d_Object* system = (fn_00437d8d_Object*)( (tShipSystems*)entity->field_0xad4 )->vfunction84();
+			if( system )
+				clear = system->fn_00437d8d() != 0;
+			( ( (fn_005ee1f6_owner*)this )->*fn_005ee4bf_asMember( fn_005ee4bf ) )( (unsigned char*)&damage, clear );
+			ship->fn_00546325( (int)&damage );
+			ship->fn_00546480( (int)&stores );
+			ship->fn_00546787( (int)&officers );
+		}
 	}
 }
 

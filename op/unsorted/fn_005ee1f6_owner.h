@@ -11,6 +11,7 @@
 
 class c_00546027;
 class tObject_0042496f;
+class tStoresState;
 
 // HYPOTHESIS: the class of the members below is not identified (no name or vftable is tied
 // to them). It may be tMatchedMission, whose 0x005ee5d4 (hypothesised) follows in this page.
@@ -32,6 +33,7 @@ public:
 	unsigned char* fn_005ee30a();
 	c_00546027* fn_005ee32d( tObject_0042496f* entity );
 	void fn_005ee3f7( tObject_0042496f* entity );
+	void fn_005ee4d5( tStoresState* stores );
 	void fn_005ee757();
 	void fn_005ee7b7();
 	unsigned char fn_005ee872();
