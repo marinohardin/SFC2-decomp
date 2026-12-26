@@ -104,6 +104,14 @@ int fn_006bd200(void **connection, int writing, int *failed)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006bd250
+void fn_006bd250(void **connection)
+{
+	int *state = (int *)*connection;
+	fclose((FILE *)state[0x404 / 4]);
+	state[0x404 / 4] = 0;
+}
+
 int fn_006ba780(void **connection, const char *message, int report);
 int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
 void fn_006baa90(void **connection, int code, const char *message);
