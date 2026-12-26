@@ -31,6 +31,80 @@ extern "C" int atexit(void (*func)(void));
 
 
 
+#include "unsorted/c_00678500_assign.h"
+#include "unsorted/ProjectivePoint.h"
+#include <algorithm>
+
+// The library's copy( first, last, dest ) for the 0x30-byte entries (c_00678500_assign.h).
+// FUNCTION: STARFLEETOP 0x0067c390
+c_00678500_members::entry* fn_0067c390( const c_00678500_members::entry* first, const c_00678500_members::entry* last, c_00678500_members::entry* dest )
+{
+	for( ; first != last; ++dest, ++first )
+		*(fn_0067c580_Record*)dest = *(const fn_0067c580_Record*)first;
+	return dest;
+}
+
+// HYPOTHESIS: the 0x34 bytes of CryptoPP::ProjectivePoint as these copies read them, a string
+// and three dwords; the names are not known.
+struct fn_0067c520_Record
+{
+	tString	m_name;
+	long	m_28;
+	long	m_2c;
+	long	m_30;
+};
+
+namespace std {
+// The library's fill and copy_backward of these elements (fn_00677000.cpp).
+// FUNCTION: STARFLEETOP 0x0067c3d0
+template<> void fill( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L, const CryptoPP::ProjectivePoint& _X )
+{
+	for( ; _F != _L; ++_F )
+		*(fn_0067c520_Record*)_F = *(const fn_0067c520_Record*)&_X;
+}
+
+// FUNCTION: STARFLEETOP 0x0067c410
+template<> CryptoPP::ProjectivePoint* copy_backward( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L,
+	CryptoPP::ProjectivePoint* _X )
+{
+	while( _F != _L )
+		*(fn_0067c520_Record*)--_X = *(const fn_0067c520_Record*)--_L;
+	return _X;
+}
+}
+
+// HYPOTHESIS: a 0x30-byte entry as 0x0067c460 copies it: the string is built empty and then
+// assigned; the names are not known.
+struct fn_0067c460_Entry
+{
+	fn_0067c460_Entry( const fn_0067c460_Entry& x )
+	{
+		m_name = x.m_name;
+		m_28 = x.m_28;
+		m_2c = x.m_2c;
+	}
+
+	tString	m_name;
+	long	m_28;
+	long	m_2c;
+};
+
+// The library's _Construct of that entry, under the signature its caller uses.
+// FUNCTION: STARFLEETOP 0x0067c460
+void fn_0067c460( fn_006791d0_vector::entry* dest, fn_006791d0_vector::entry* src )
+{
+	new ( (fn_0067c460_Entry*)dest ) fn_0067c460_Entry( *(const fn_0067c460_Entry*)src );
+}
+
+namespace std {
+// The out-of-line element copy construction 0x0067c520 (the library's _Construct).
+// FUNCTION: STARFLEETOP 0x0067c520
+void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src )
+{
+	new ( (fn_0067c520_Record*)dest ) fn_0067c520_Record( *(const fn_0067c520_Record*)&src );
+}
+}
+
 // FUNCTION: STARFLEETOP 0x0067c580
 fn_0067c580_Record& fn_0067c580_Record::fn_0067c580( const fn_0067c580_Record& x )
 {
@@ -41,12 +115,6 @@ fn_0067c580_Record& fn_0067c580_Record::fn_0067c580( const fn_0067c580_Record& x
 }
 
 #include <vector>
-#include "unsorted/ProjectivePoint.h"
-
-namespace std {
-// The out-of-line element copy construction 0x0067c520 (the library's _Construct).
-void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src );
-}
 
 template<> void std::vector<CryptoPP::ProjectivePoint>::reserve( size_type _N );
 

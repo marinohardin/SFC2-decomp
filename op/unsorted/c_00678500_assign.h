@@ -40,7 +40,7 @@ struct fn_006791d0_vector
 };
 
 // The library's copy( first, last, dest ) for the 0x30-byte entries.
-void fn_0067c390( const c_00678500_members::entry* first, const c_00678500_members::entry* last, c_00678500_members::entry* dest );
+c_00678500_members::entry* fn_0067c390( const c_00678500_members::entry* first, const c_00678500_members::entry* last, c_00678500_members::entry* dest );
 
 // MATCH-ONLY: the same copy, for 0x00678f50, which expands it once and calls it once.
 inline c_00678500_members::entry* fn_0067c390_inline( const c_00678500_members::entry* first, const c_00678500_members::entry* last, c_00678500_members::entry* dest )
