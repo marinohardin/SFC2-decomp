@@ -52,3 +52,13 @@ void __fastcall fn_00734970(char *, char *node, char **, char **head)
 	*(char **)(node + 4) = *head;
 	*head = node;
 }
+
+extern char *g_0088e7d0;
+
+// FUNCTION: STARFLEETOP 0x00734c50
+char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size)
+{
+	if (pool)
+		return fn_00734860(pool, start, size, (char **)(pool + 0x8c), (char **)(pool + 0x74));
+	return fn_00734860(0, start, size, &g_0088e7d0, &g_00c7fe88);
+}
