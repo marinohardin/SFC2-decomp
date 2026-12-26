@@ -462,3 +462,65 @@ tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > all
 
 	return idiom;
 }
+
+// HYPOTHESIS: as 0x005bd853, for the empires another one is at war with.
+// FUNCTION: STARFLEETOP 0x005bda5c
+tIdiom __stdcall fn_005bda5c( std::string empire, std::vector< std::string > enemies )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "The ", empire ) << " is at WAR with the ";
+	for( std::vector< std::string >::iterator i = enemies.begin(); i != enemies.end(); ++i )
+	{
+		if( i != enemies.begin() )
+		{
+			if( i + 1 == enemies.end() )
+				stream << ", and the ";
+			else
+				stream << ", the ";
+		}
+		fn_00404e8a( stream, *i );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Die ", empire ) << " befinden sich im Krieg mit den ";
+	for( std::vector< std::string >::iterator j = enemies.begin(); j != enemies.end(); ++j )
+	{
+		if( j != enemies.begin() )
+		{
+			if( j + 1 == enemies.end() )
+				stream << ", und den ";
+			else
+				stream << ", den ";
+		}
+		fn_00404e8a( stream, *j );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+#include "unsorted/tMetaMapHex.h"
+
+// HYPOTHESIS: the same kind of text for a map hex an empire has taken.
+// FUNCTION: STARFLEETOP 0x005bdc65
+tIdiom __stdcall fn_005bdc65( std::string empire, tMetaMapHex hex )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "Sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") has been taken by the ", empire ) << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") wurde von den ", empire ) << " erobert.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
