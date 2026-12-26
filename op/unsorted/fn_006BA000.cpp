@@ -29,6 +29,55 @@ void fn_006ba060(void **connection)
 	*connection = 0;
 }
 
+struct fn_006bf930_request;
+void fn_006bfa60(void **connection, fn_006bf930_request *request);
+// HYPOTHESIS: the callback passed at 0x006ba1f5 clears four fields of its second argument.
+int fn_006ba0d0(void **connection, int *profile, void *param);
+int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void *param);
+
+// FUNCTION: STARFLEETOP 0x006ba0f0
+int fn_006ba0f0(void **connection)
+{
+	int *state = (int *)*connection;
+	((char *)state)[0x10c] = 0;
+	((char *)state)[0x12b] = 0;
+	state[0x1b8 / 4] = -1;
+	state[0x1bc / 4] = 0;
+	state[0x1c4 / 4] = state[0x1cc / 4] = state[0x1c8 / 4] = 0;
+	free((void *)state[0x1c0 / 4]);
+	state[0x1c0 / 4] = 0;
+	state[0x1d4 / 4] = 0;
+	free((void *)state[0x1d0 / 4]);
+	state[0x1d0 / 4] = 0;
+	state[0x1dc / 4] = state[0x1e4 / 4] = state[0x1e0 / 4] = 0;
+	free((void *)state[0x1d8 / 4]);
+	state[0x1d8 / 4] = 0;
+	state[0x428 / 4] = state[0x430 / 4] = state[0x42c / 4] = 0;
+	free((void *)state[0x424 / 4]);
+	state[0x424 / 4] = 0;
+	state[0x438 / 4] = state[0x440 / 4] = state[0x43c / 4] = 0;
+	free((void *)state[0x434 / 4]);
+	state[0x434 / 4] = 0;
+	state[0x1e8 / 4] = -1;
+	state[0x1f0 / 4] = 2;
+	while (state[0x408 / 4])
+		fn_006bfa60(connection, (fn_006bf930_request *)state[0x408 / 4]);
+	state[0x408 / 4] = 0;
+	state[0x414 / 4] = 0;
+	fn_006bdfb0(connection, fn_006ba0d0, 0);
+	state[0x184 / 4] = 0;
+	state[0x188 / 4] = 0;
+	state[0x180 / 4] = 0;
+	state[0x1f4 / 4] = 0;
+	state[0x400 / 4] = 0;
+	state[0x418 / 4] = 0;
+	state[0x18c / 4] = 0;
+	state[0x1f8 / 4] = -1;
+	((char *)state)[0x1fc] = 0;
+	((char *)state)[0x2fc] = 0;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006ba750
 void fn_006ba750(char *dest, const char *src, int size)
 {
