@@ -84,6 +84,9 @@ inline tType& tInterlockedType< tType >::GetVal()
 	return fValue;
 }
 
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_SET_VAL is defined, for the unit that calls
+// the game's copy of the <bool> instance (0x005d8f37) and must emit none of its own.
+#ifndef INTERLOCKED_OUT_OF_LINE_SET_VAL
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8f37
 template< typename tType >
@@ -99,6 +102,7 @@ inline tType tInterlockedType< tType >::SetVal( const tType& newValue )
 
 	return value;
 }
+#endif
 
 template< typename tType >
 inline void tInterlockedType< tType >::OnValChanged( const tType& newValue, const tType& prevValue ) const
