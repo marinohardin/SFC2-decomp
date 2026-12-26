@@ -63,6 +63,29 @@ int fn_00733340(CRITICAL_SECTION *section, int *initialized)
 	return 1;
 }
 
+extern int g_00c7fe54;
+extern CRITICAL_SECTION g_00c81980;
+int fn_00733430(char *pool);
+
+// FUNCTION: STARFLEETOP 0x00733370
+int fn_00733370()
+{
+	int result = 1;
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	if (g_0088e2bc == -1)
+	{
+		InitializeCriticalSection(&g_00c819c0);
+		g_0088e2bc = 0;
+	}
+	LeaveCriticalSection(&g_00c81980);
+	EnterCriticalSection(&g_00c819c0);
+	if (g_0088e2bc++ == 0 && !fn_00733430(0))
+		result = 0;
+	LeaveCriticalSection(&g_00c819c0);
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x00733400
 void fn_00733400()
 {
@@ -163,8 +186,6 @@ char *__fastcall fn_00733d10(unsigned int index)
 	return g_0088e474[index];
 }
 
-extern int g_00c7fe54;
-extern CRITICAL_SECTION g_00c81980;
 unsigned long *__fastcall fn_00735b90(char *stack, int create);
 void __fastcall fn_00735bf0(char *stack, unsigned long *result);
 
