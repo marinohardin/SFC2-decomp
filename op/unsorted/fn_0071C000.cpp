@@ -225,7 +225,7 @@ fn_0071c590_owner::~fn_0071c590_owner()
 // uses the <short> one.
 // FUNCTION: STARFLEETOP 0x0071c6e0
 // FUNCTION: STARFLEETOP 0x0071c700
-tInterlockedScalar<short>::~tInterlockedScalar()
+template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
 {
 }
 

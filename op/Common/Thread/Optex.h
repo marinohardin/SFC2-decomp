@@ -39,10 +39,11 @@ public:
 	void Enter();
 	bool TryEnter();
 	void Leave();
-	// HYPOTHESIS: an inline test that the calling thread holds the optex; name not recovered.
-	bool fn_006fea44();
-	// Named by the assertion string of nDatabase::tDatabase::Lock (0x00704a10).
+#ifdef OPTEX_OWNER_TEST	// MATCH-ONLY: for the units that test it; declared in every unit it changes 0x0048eb9f
+	// Whether the calling thread holds the optex. Named by the assertion string of
+	// nDatabase::tDatabase::Lock (0x00704a10).
 	bool CurThreadOwnsOptex();
+#endif
 
 protected:
 	void CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName );

@@ -146,7 +146,11 @@ private:
 	int32u					field_18;
 #if !defined( fn_007073a0_OPAQUE_INDEX )
 	std::map< tID, tBlock >	field_1c;
+#ifndef DATABASE_RAW_BLOCK_LIST
 	std::vector< tBlock >	field_30;
+#else	// MATCH-ONLY: for units that declare that vector's class themselves (unsorted/fn_0067aef0_vector.h)
+	char	field_30[ 0x10 ];
+#endif
 #else
 	// MATCH-ONLY: unsorted/fn_00707000.cpp specializes the map's pair (0x007073a0) after this class,
 	// which VC6 refuses once a map member has instantiated it.

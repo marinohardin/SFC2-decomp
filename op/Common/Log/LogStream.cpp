@@ -1,4 +1,5 @@
 // Common/Log/LogStream.cpp
+#define OPTEX_OWNER_TEST	// MATCH-ONLY: declares tOptex::CurThreadOwnsOptex
 
 #include "Common/BaseTypes.h"
 #include "Common/OSVersion.h"
@@ -101,8 +102,8 @@ void tLogStream::tStreamBuf::Report()
 }
 
 // HYPOTHESIS: the SDK defines these members inline; LockAccess below expands all of them. The
-// name of the owner test is not recovered, so it carries the address of its expansion.
-inline bool tOptex::fn_006fea44()
+// owner test's name is from the assertion string of nDatabase::tDatabase::Lock (0x00704a10).
+inline bool tOptex::CurThreadOwnsOptex()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -238,7 +239,7 @@ void tLogStream::tStreamBuf::LockAccess( bool lock )
 {
 	if( lock )
 	{
-		if( !fAccess.fn_006fea44() )
+		if( !fAccess.CurThreadOwnsOptex() )
 		{
 			fAccess.Enter();
 		}

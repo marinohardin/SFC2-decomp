@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
 #include "unsorted/tVisGroupAsset_dtor.h"
 #include "unsorted/fn_0067aef0_vector.h"
 #include "unsorted/fn_006795f0_write.h"

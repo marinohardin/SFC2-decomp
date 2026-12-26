@@ -10,6 +10,20 @@
 
 #include <vector>
 
+#include "Tiger/tstring.h"
+
+// Defined in unsorted/fn_00424D28.cpp (0x00424ee1).
+template<> std::vector< tString >::~vector();
+
+// MATCH-ONLY: the original's is the library's own destructor. Its body is the one at 0x00424ee1,
+// which the linker shares and which is claimed under the string vector's name; the cast calls it
+// by that name.
+typedef std::vector< tString > fn_00424ee1_vector;
+template<> inline std::vector< tShipStrength >::~vector()
+{
+	( (fn_00424ee1_vector*)this )->fn_00424ee1_vector::~fn_00424ee1_vector();
+}
+
 // The vtable (0x007b042c) has tStreamable's three slots: the scalar deleting destructor
 // (0x00529bf7), StreamOut (0x00535756) and StreamIn (0x00535782).
 // The size, 0x24, is the distance from it to the next member in tAICharacterParameters (+0x2c to

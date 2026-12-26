@@ -116,9 +116,11 @@ public:
 	tOptex fPointerOptex;
 };
 
-// HYPOTHESIS: every byte of 0x0071a5f0 agrees; what the harness counts as different is the name of
-// the guard's destructor (0x00429a18), which a fuzzy library match in its evidence gives to another
-// class.
+
+// MATCH-ONLY: the destructor calls both copies of tOptex::Enter, the game's (0x00429717) and the SDK
+// library's (0x00719990). One name stands for one address, so the second has a name of its own here.
+class fn_00719990_optex { public: void fn_00719990(); };
+// HYPOTHESIS: every byte of 0x0071a5f0 agrees; that name is what the harness counts as different.
 // FUNCTION: STARFLEETOP 0x0071a5d0
 // FUNCTION: STARFLEETOP 0x0071a5f0
 nSwitch::tAsyncDataHandler::tImpl::~tImpl()
@@ -146,7 +148,7 @@ nSwitch::tAsyncDataHandler::tImpl::~tImpl()
 	{
 		if( *it != NULL )
 		{
-			( (tObject_007197c0*)*it )->field_00.Enter();
+			( (fn_00719990_optex&)( (tObject_007197c0*)*it )->field_00 ).fn_00719990();
 			tObject_007197c0* procedure = (tObject_007197c0*)*it;
 			if( procedure != NULL )
 			{
@@ -301,8 +303,8 @@ __forceinline void fn_0071a8c0_resize( fn_0071a8c0_pointer::tVector* v, size_t n
 	}
 }
 
-// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the guard's
-// destructor (0x00429a18), as for 0x0071a5f0 above.
+
+
 // FUNCTION: STARFLEETOP 0x0071a8c0
 void nSwitch::tAsyncDataHandler::tImpl::fn_slot1( int32u arg, tCallback<tAsyncProcedure**>* callback )
 {

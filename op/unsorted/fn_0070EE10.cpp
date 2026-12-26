@@ -28,7 +28,7 @@ fn_0074d8ad_Object g_00c7fca4;
 void fn_004bd431();
 
 // FUNCTION: STARFLEETOP 0x0070ee80
-void tOptex::SetSpinCount( int32u spinCount )
+inline void tOptex::SetSpinCount( int32u spinCount )
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -74,3 +74,7 @@ fn_0074d41f_Object g_00c7fca9;
 // FUNCTION: STARFLEETOP 0x0070ef80
 // FUNCTION: STARFLEETOP 0x0070ef70
 fn_0074d8ad_Object g_00c7fca8;
+
+// MATCH-ONLY: never called; it makes VC6 emit SetSpinCount above, which is inline as in
+// Common/Thread/Optex.inl.
+void (tOptex::*fn_0070ee80_use)( int32u ) = &tOptex::SetSpinCount;

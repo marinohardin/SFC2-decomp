@@ -37,7 +37,7 @@ int fn_0054d279_owner::fn_0054d279(int a1)
 }
 
 // The element's construction is claimed below, at 0x0054d5ad.
-namespace std { template<> void _Construct( nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V ); }
+namespace std { template<> inline void _Construct( nDatabase::tDatabaseObjectUpdate* _P, const nDatabase::tDatabaseObjectUpdate& _V ); }
 
 // HYPOTHESIS: an STL vector (an allocator byte, then first, last and end).
 struct fn_0054d28a_vector

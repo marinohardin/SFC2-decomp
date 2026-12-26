@@ -30,7 +30,7 @@ void tGetCharactersRequest::StreamOut( nDataStore::tOutput& output ) const
 // FUNCTION: STARFLEETOP 0x00553ed4
 void tGetCharactersRequest::StreamIn( nDataStore::tInput& input )
 {
-	tRequestWithResponse::StreamIn( input );
+	tRequestWithResponse::vfunction3( input );	// slot 2 of the original, 0x00716660
 	( input >> (std::vector< tMissionProfile::tMissionInfo >&)field_18 ) >> field_28;
 }
 

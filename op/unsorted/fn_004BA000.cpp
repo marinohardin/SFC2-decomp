@@ -169,20 +169,20 @@ float fn_004baeb1(float x);
 void fn_004ba2a5(fn_004afa40_Array *list, const tPoint3 *point, float range);
 bool fn_004ba502(const tPoint3 *point1, float range1, const tPoint3 *point2, float range2);
 
-// The 0x40-byte light tView3D::mSetLightDescription takes and tEntity::vfunction22 fills. No
-// member is named in the exe, so the fields carry their offsets.
-// HYPOTHESIS: the types, from the copy in 0x006a9ab0 and the uses in 0x004ba357.
-class tGLLightDesc
-{
-public:
-	int field_00;		// the type: 0 has a direction and no position
-	tPoint3 field_04;	// the direction
-	tPoint3 field_10;	// the position
-	tPoint3 field_1c;	// the colour
-	float field_28;		// the range
-	int field_2c[5];
-};
-typedef char tGLLightDesc_size_is_0x40[sizeof(tGLLightDesc) == 0x40 ? 1 : -1];
+// The 0x40-byte light tView3D::mSetLightDescription takes and tEntity::vfunction22 fills.
+#define TGLLIGHTDESC_NO_CONSTRUCTOR	// MATCH-ONLY: the lights below are built without a call
+#include "unsorted/tGLLightDesc.h"
+
+
+
+
+
+
+
+
+
+
+
 
 namespace tState_Namespace_Tactical
 {

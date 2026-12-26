@@ -400,7 +400,14 @@ public:
 	{
 		return ( iterator( _Lbound( _Kv ) ) );
 	}
-	const_iterator lower_bound( const _K& _Kv ) const;	// defined below: 0x00704120 calls it (0x00706ed0)
+#ifdef XTREE_OUT_OF_CLASS_LOWER_BOUND	// MATCH-ONLY: for units whose original calls it (0x00706ed0); in every unit it changes 0x004dae0e
+	const_iterator lower_bound( const _K& _Kv ) const;
+#else
+	const_iterator lower_bound( const _K& _Kv ) const
+	{
+		return ( const_iterator( _Lbound( _Kv ) ) );
+	}
+#endif
 	iterator upper_bound( const _K& _Kv )
 	{
 		return ( iterator( _Ubound( _Kv ) ) );
@@ -681,6 +688,7 @@ _Tree<_K, _Ty, _Kfn, _Pr, _A>::_Paircc _Tree<_K, _Ty, _Kfn, _Pr, _A>::equal_rang
 	return ( _Paircc( const_iterator( _Lbound( _Kv ) ), const_iterator( _Ubound( _Kv ) ) ) );
 }
 
+#ifdef XTREE_OUT_OF_CLASS_LOWER_BOUND
 template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
 _Tree<_K, _Ty, _Kfn, _Pr, _A>::const_iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::lower_bound( const _K& _Kv ) const
 {
@@ -695,6 +703,7 @@ _Tree<_K, _Ty, _Kfn, _Pr, _A>::const_iterator _Tree<_K, _Ty, _Kfn, _Pr, _A>::low
 			_Y = _X, _X = _Left( _X );
 	return ( const_iterator( _Y ) );
 }
+#endif
 
 template<class _K, class _Ty, class _Kfn, class _Pr, class _A>
 void _Tree<_K, _Ty, _Kfn, _Pr, _A>::const_iterator::_Dec()

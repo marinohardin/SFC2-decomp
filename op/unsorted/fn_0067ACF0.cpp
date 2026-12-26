@@ -5,13 +5,13 @@
 
 // The constructor is inline in unsorted/tVisGroupAsset.h, the destructor in
 // unsorted/tVisGroupAsset_dtor.h.
+#define DATABASE_RAW_BLOCK_LIST	// MATCH-ONLY: fn_0067aef0_vector.h declares the block vector itself
 #include "unsorted/tVisGroupAsset_dtor.h"
 #include "Tiger/tStream.h"
 #include "unsorted/tGroupCell.h"
 #include "unsorted/fn_0067b0b0_owner.h"
 #include "unsorted/fn_0067c740_vector.h"
 #include "unsorted/fn_0067caf0_Object.h"
-
 #include "unsorted/fn_0067aef0_vector.h"
 
 

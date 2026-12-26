@@ -15,6 +15,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
 
 namespace nStoredProcedureArguments
 {
@@ -84,6 +85,17 @@ namespace nStoredProcedureArguments
 	};
 
 };
+
+// Defined in unsorted/fn_0045275F.cpp (0x0045275f).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+
+// MATCH-ONLY: the original's is the library's own destructor. Its body is the one at 0x0045275f,
+// shared as in unsorted/tStoresState__tFighterInfo.h; the cast calls it by its claimed name.
+typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector > fn_0045275f_vector;
+template<> inline std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection >::~vector()
+{
+	( (fn_0045275f_vector*)this )->fn_0045275f_vector::~fn_0045275f_vector();
+}
 
 typedef char nStoredProcedureArguments_tChooseMissionRequest_size_is_0x30[ sizeof( nStoredProcedureArguments::tChooseMissionRequest ) == 0x30 ? 1 : -1 ];
 typedef char nStoredProcedureArguments_tMissionSelection_size_is_0x20[ sizeof( nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection ) == 0x20 ? 1 : -1 ];

@@ -1,4 +1,6 @@
 // Common/Database/Database.cpp
+#define OPTEX_OWNER_TEST	// MATCH-ONLY: declares tOptex::CurThreadOwnsOptex
+#define XTREE_OUT_OF_CLASS_LOWER_BOUND	// MATCH-ONLY: GetObjectA calls it (0x00706ed0)
 #define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 #include "Tiger/tstring.h"
 #include <time.h>
