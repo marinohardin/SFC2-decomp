@@ -60,6 +60,40 @@ int fn_005f5316()
 	return g_00878b10;
 }
 
+// MATCH-ONLY: the callbacks have no unwind-state change before Leave.
+// As in fn_005F2000.cpp, make the SDK inline body and throw() visible here.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+#include "unsorted/nAsyncClientSupplyDockProcedures__tRepairShipsResponse.h"
+
+// FUNCTION: STARFLEETOP 0x005f5336
+void tMetaClientSupplyDockPanel::fn_005f5336( nSwitch::tAsyncProcedure** procedure )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*procedure = new nAsyncClientSupplyDockProcedures::tRepairShipsResponse( this );
+}
+
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_0060a54d_class.h"
 
