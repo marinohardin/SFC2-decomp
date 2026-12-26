@@ -10,6 +10,7 @@ class fn_006942d0_owner
 public:
 	void fn_006942d0();
 	void fn_00694290( void* entry );
+	bool fn_006942f0();
 
 	char	pad00[0xc];
 	void*	m_0c;

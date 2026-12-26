@@ -13,52 +13,10 @@ extern int g_00c69848;
 extern int g_00c6984c;
 extern int g_00c69850;
 
-// RTTI names tFader at 0x00883e60. The constructor at 0x006946e0 calls tObjBase's
-// constructor and installs tFader's vftable, 0x007b8a84. The caller at 0x00674529
-// allocates 0x108 bytes and uses the resulting object as the receiver of these methods.
-class tFader : public tObjBase
-{
-public:
-	tFader();
-	virtual ~tFader();
-	virtual void vfunction8( const tRect *area );	// 0x00694d60: one step of the dissolve
-	int fn_00694c30(); // HYPOTHESIS: no stack arguments and a status in EAX, 5 when it went well.
-	int fn_00694610(); // HYPOTHESIS: no stack arguments and a status value of 5 in EAX.
-	int fn_00694910( tPoint point, int *offset );
-	int fn_00694980( tPoint point );
-	int fn_00694e00(); // HYPOTHESIS: member call with no stack arguments. The callee returns 5 in EAX.
-	int fn_00694e90( int value );
-	int fn_00694eb0( int value );
-	int fn_00694f20( int mode );
-	int fn_00694f60( int mode );
-	int fn_00694ff0( short x, short y );
-	void fn_00695040();
-	void fn_00694880();
-	void fn_006948c0();
+// The class is in unsorted/tFader.h.
+#include "unsorted/tFader.h"
 
-	void (*field_60)(int, int);
-	unsigned char padding_64[0x6c - 0x64];
-	bool field_6C;
-	unsigned char padding_6D[0x84 - 0x6d];
-	int field_84;
-	int field_88;
-	unsigned char padding_8C[0x90 - 0x8c];
-	short field_90;
-	short field_92;
-	unsigned short *field_94;
-	unsigned char padding_98[4];
-	unsigned short *field_9C;
-	unsigned char padding_A0[0xa8 - 0xa0];
-	tBucket field_A8;
-	int field_F0;
-	int field_F4;
-	int field_F8;
-	int field_FC;
-	unsigned short *field_100;
-	bool field_104;
-};
-
-typedef char tFader_size_check[ sizeof( tFader ) == 0x108 ? 1 : -1 ];
+void *fn_00695150( int zero, int size );
 
 // FUNCTION: STARFLEETOP 0x006946e0
 tFader::tFader()
@@ -73,6 +31,44 @@ tFader::tFader()
 	field_6C = false;
 	field_104 = true;
 	field_60 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00694790
+int tFader::fn_00694790()
+{
+	if ( !field_6C )
+		return 3;
+
+	field_A0 = field_8C;
+	if ( field_A8.fn_00699560() != 7 )
+	{
+		tPoint *points = (tPoint *)fn_00695150( 0, field_A8.fn_00699620() * sizeof( tPoint ) );
+		if ( !points )
+		{
+			if ( !g_00c69414 )
+			{
+				const char *message = "error during memory allocation\n";
+				( (fn_006c9980_Message)LogThreadEvent )( message );
+				g_00c693a0.mSay( message );
+			}
+			return 0;
+		}
+
+		int remaining = field_A0;
+		int status = field_A8.fn_00699440( field_84, field_88, &remaining, points );
+		if ( status != 2 )
+		{
+			if ( !g_00c69414 )
+			{
+				const char *message = "error during bucket initialization\n";
+				( (fn_006c9980_Message)LogThreadEvent )( message );
+				g_00c693a0.mSay( message );
+			}
+			return status;
+		}
+	}
+	field_A4 = false;
+	return 5;
 }
 
 // FUNCTION: STARFLEETOP 0x006948c0

@@ -30,6 +30,7 @@ public:
     int fn_006994d0( unsigned int count );
     int fn_006994f0( int mode );
     int fn_00699530();
+    int fn_00699560(); // HYPOTHESIS: a status; tFader (0x00694790) fills the bucket unless it is 7.
     int fn_00699570( unsigned int index );
     int fn_006995b0( unsigned int index, tPoint point );
     tPoint fn_006995e0( unsigned int index );

@@ -84,3 +84,36 @@ void fn_006942d0_owner::fn_006942d0()
 		fn_00694290( m_0c );
 	}
 }
+
+// Joins the overlapping rectangles of the list until none overlap.
+// FUNCTION: STARFLEETOP 0x006942f0
+bool fn_006942d0_owner::fn_006942f0()
+{
+	if ( m_0c == 0 )
+		return false;
+
+restart:
+	fn_00694290_Entry *entry = (fn_00694290_Entry *)m_0c;
+	while ( entry != 0 )
+	{
+		fn_00694290_Entry *next = entry->next;
+		for ( fn_00694290_Entry *other = next; other != 0; other = other->next )
+		{
+			if ( entry->rect.mIntersects( &other->rect ) )
+			{
+				if ( other->rect.left < entry->rect.left )
+					entry->rect.left = other->rect.left;
+				if ( other->rect.top < entry->rect.top )
+					entry->rect.top = other->rect.top;
+				if ( other->rect.right > entry->rect.right )
+					entry->rect.right = other->rect.right;
+				if ( other->rect.bottom > entry->rect.bottom )
+					entry->rect.bottom = other->rect.bottom;
+				fn_00694290( other );
+				goto restart;
+			}
+		}
+		entry = next;
+	}
+	return true;
+}
