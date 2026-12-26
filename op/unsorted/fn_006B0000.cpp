@@ -152,6 +152,199 @@ void Flat( int count, unsigned short *pixels, unsigned long color )
 	}
 }
 
+#include "unsorted/tEdge.h"
+
+extern int g_00c7c504;
+extern unsigned char *g_00c7c40c;
+extern int g_00c7c42c;
+extern int g_00c7c428;
+extern unsigned short *g_00c7c41c;
+extern int g_00c7c430;
+extern long g_00c7c418;
+extern const double g_007b96e0;
+
+inline long DoubleToLong(double value)
+{
+	value += g_007b96e0;
+	return *(long *)&value;
+}
+
+// HYPOTHESIS: a triangle scan converter with depth testing and depth writes.
+// FUNCTION: STARFLEETOP 0x006b05f0
+void fn_006b05f0()
+{
+	long top = tEdge::mSetVtxsRGB();
+	if (top < 0)
+		return;
+	long y = (top + 0x7ffff) >> 19;
+	unsigned char *row = g_00c7c40c + y * g_00c7c504;
+	unsigned char *depthRow = (unsigned char *)g_00c7c41c + y * g_00c7c430;
+	unsigned long flatColor;
+	bool shaded;
+	if (!g_00c7c3c8 && !g_00c7c558 && !g_00c7c550)
+	{
+		shaded = false;
+		flatColor = NativeColor( (unsigned long)g_00c7c3d0.field_002c >> 19,
+			(unsigned long)g_00c7c3d0.field_0030 >> 19, (unsigned long)g_00c7c3d0.field_0034 >> 19 );
+	}
+	else
+		shaded = true;
+
+	for (; y < g_00c7c428; y++)
+	{
+		long x = (g_00c7c3d0.field_0020 + 0x7ffff) >> 19;
+		long end = (g_00c7c510.field_0020 + 0x7ffff) >> 19;
+		if (x < 0)
+			x = 0;
+		if (end > g_00c7c42c)
+			end = g_00c7c42c;
+		int count = end - x;
+		if (count > 0)
+		{
+			long preStep = (x << 19) - g_00c7c3d0.field_0020;
+			long z = g_00c7c3d0.field_0038;
+			if (preStep)
+				z += DoubleToLong((double)g_00c7c418 * preStep * (1.0 / 524288.0));
+			if (shaded)
+			{
+				long r = g_00c7c3d0.field_002c;
+				long g = g_00c7c3d0.field_0030;
+				long b = g_00c7c3d0.field_0034;
+				if (preStep)
+				{
+					r += DoubleToLong((double)g_00c7c3c8 * preStep * (1.0 / 524288.0));
+					g += DoubleToLong((double)g_00c7c558 * preStep * (1.0 / 524288.0));
+					b += DoubleToLong((double)g_00c7c550 * preStep * (1.0 / 524288.0));
+				}
+				unsigned short *depths = (unsigned short *)depthRow + x;
+				unsigned short *pixels = (unsigned short *)row + x;
+				if (g_00c7c56c)
+				{
+					while (count-- > 0)
+					{
+						unsigned long depth = z >> 3;
+						z += g_00c7c418;
+						if (depth > *depths)
+						{
+							*depths = (unsigned short)depth;
+							unsigned long pixel = *pixels;
+							unsigned long color = NativeColor( r >> 19, g >> 19, b >> 19 );
+							unsigned long sum = color + pixel;
+							unsigned long overflow = (sum ^ color ^ pixel) & g_00c7c54c;
+							if (overflow)
+							{
+								sum -= overflow;
+								overflow -= overflow >> 5;
+								sum |= overflow;
+							}
+							*pixels = (unsigned short)sum;
+						}
+						depths++;
+						pixels++;
+						r += g_00c7c3c8;
+						g += g_00c7c558;
+						b += g_00c7c550;
+					}
+				}
+				else
+				{
+					while (count-- > 0)
+					{
+						unsigned long depth = z >> 3;
+						z += g_00c7c418;
+						if (depth > *depths)
+						{
+							*depths = (unsigned short)depth;
+							*pixels = (unsigned short)NativeColor( r >> 19, g >> 19, b >> 19 );
+						}
+						depths++;
+						pixels++;
+						r += g_00c7c3c8;
+						g += g_00c7c558;
+						b += g_00c7c550;
+					}
+				}
+			}
+			else
+			{
+				unsigned short *depths = (unsigned short *)depthRow + x;
+				unsigned short *pixels = (unsigned short *)row + x;
+				if (g_00c7c56c)
+				{
+					while (count-- > 0)
+					{
+						unsigned long depth = z >> 3;
+						z += g_00c7c418;
+						if (depth > *depths)
+						{
+							*depths = (unsigned short)depth;
+							unsigned long pixel = *pixels;
+							unsigned long color = flatColor;
+							unsigned long sum = color + pixel;
+							unsigned long overflow = (sum ^ color ^ pixel) & g_00c7c54c;
+							if (overflow)
+							{
+								sum -= overflow;
+								overflow -= overflow >> 5;
+								sum |= overflow;
+							}
+							*pixels = (unsigned short)sum;
+						}
+						depths++;
+						pixels++;
+					}
+				}
+				else
+				{
+					while (count-- > 0)
+					{
+						unsigned long depth = z >> 3;
+						z += g_00c7c418;
+						if (depth > *depths)
+						{
+							*depths = (unsigned short)depth;
+							*pixels = (unsigned short)flatColor;
+						}
+						depths++;
+						pixels++;
+					}
+				}
+			}
+		}
+		row += g_00c7c504;
+		depthRow += g_00c7c430;
+		// The two edge steps are expanded in the scan converter.
+		if (--g_00c7c510.field_0000 <= 0)
+		{
+			do
+			{
+				if (g_00c7c4b0 == g_00c7c424)
+					return;
+				g_00c7c510.mNewRight();
+			} while (g_00c7c510.field_0000 <= 0);
+		}
+		else
+			g_00c7c510.field_0020 += g_00c7c510.field_0004;
+		if (--g_00c7c3d0.field_0000 <= 0)
+		{
+			do
+			{
+				if (g_00c7c564 == g_00c7c424)
+					return;
+				g_00c7c3d0.mNewLeftRGB();
+			} while (g_00c7c3d0.field_0000 <= 0);
+		}
+		else
+		{
+			g_00c7c3d0.field_0020 += g_00c7c3d0.field_0004;
+			g_00c7c3d0.field_0038 += g_00c7c3d0.field_0008;
+			g_00c7c3d0.field_002c += g_00c7c3d0.field_0014;
+			g_00c7c3d0.field_0030 += g_00c7c3d0.field_0018;
+			g_00c7c3d0.field_0034 += g_00c7c3d0.field_001c;
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006b0b00
 unsigned long tGLPixFmt::operator()( unsigned long r, unsigned long g, unsigned long b, unsigned long a ) const
 {
