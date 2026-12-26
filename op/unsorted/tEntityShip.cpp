@@ -508,6 +508,9 @@ tEntityShip::~tEntityShip()
 		delete field_a24;
 }
 
+// The library's `vbase destructor' of std::ofstream; the local file in ~tEntityShip emits it.
+// FUNCTION: STARFLEETOP 0x00415ad9 ??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+
 // FUNCTION: STARFLEETOP 0x00415aed
 bool tEntityShip::fn_00415aed(tEntityShip *aOther)
 {
