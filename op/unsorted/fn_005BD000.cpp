@@ -303,6 +303,51 @@ template<> std::vector< tChatChannel >::~vector()
 	_First = 0, _Last = 0, _End = 0;
 }
 
+#include <algorithm>
+#include "unsorted/fn_005b6902_owner.h"
+
+// HYPOTHESIS: the ordering the library's sort uses; 0x005b6902 compares the floats at +0x14.
+inline bool operator<( const tEmpireEconomicStatus& a, const tEmpireEconomicStatus& b )
+{
+	return ( (const fn_005b6902_owner&)a ).fn_005b6902( (const fn_005b6902_owner&)b );
+}
+
+// HYPOTHESIS: the library's _Sort and _Insertion_sort_1 (<algorithm>), instantiated for
+// tEmpireEconomicStatus.
+// MATCH-ONLY: written as specializations so their bodies sit in this unit. The assignments call
+// 0x005b676a by the name it is claimed with, copy_backward's loop included.
+namespace std
+{
+// 0x005bd5d7, 0x005bd6c5 and 0x005bd792.
+template<> void _Unguarded_insert( tEmpireEconomicStatus* _L, tEmpireEconomicStatus _V );
+template<> tEmpireEconomicStatus _Median( tEmpireEconomicStatus _X, tEmpireEconomicStatus _Y, tEmpireEconomicStatus _Z );
+template<> tEmpireEconomicStatus* _Unguarded_partition( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus _Piv );
+
+// FUNCTION: STARFLEETOP 0x005bd4f4
+template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
+	{for (; _SORT_MAX < _L - _F; )
+		{tEmpireEconomicStatus* _M = _Unguarded_partition(_F, _L, _Median(tEmpireEconomicStatus(*_F),
+			tEmpireEconomicStatus(*(_F + (_L - _F) / 2)), tEmpireEconomicStatus(*(_L - 1))));
+		if (_L - _M <= _M - _F)
+			_Sort(_M, _L, (tEmpireEconomicStatus*)0), _L = _M;
+		else
+			_Sort(_F, _M, (tEmpireEconomicStatus*)0), _F = _M; }}
+
+// FUNCTION: STARFLEETOP 0x005bd62e
+template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
+	{if (_F != _L)
+		for (tEmpireEconomicStatus* _M = _F; ++_M != _L; )
+			{tEmpireEconomicStatus _V = *_M;
+			if (!(_V < *_F))
+				_Unguarded_insert(_M, _V);
+			else
+				{tEmpireEconomicStatus* _S = _M;
+				tEmpireEconomicStatus* _X = _M + 1;
+				while (_F != _S)
+					(--_X)->fn_005b676a(*--_S);
+				_F->fn_005b676a(_V); }}}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_005bd808(int, int, int);
 
