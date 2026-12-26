@@ -364,11 +364,90 @@ int __fastcall fn_00732810(FARPROC proc)
 	return !IsBadCodePtr(proc);
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_00732f60_owner
+{
+public:
+	int fn_00732f60(int a1, int a2);
+};
+
 char *__fastcall fn_00732fa0(char *pool, unsigned long value);
 int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security);
 
 // HYPOTHESIS: a __fastcall free function on the record; only ecx is evident at the call.
 void __fastcall fn_007330b0(char* record);
+int fn_00733560();
+char *__fastcall fn_00732d30(char *start, unsigned long size, unsigned long count, DWORD *ids);
+void fn_00734990(char *pool, unsigned long reserved, unsigned long committed);
+
+// HYPOTHESIS: the named pool is distinct from any existing mapping.
+// The callback at 0x00732f60 ignores its inputs and returns 1 in this
+// build. Its caller also sets edx to the pool before the call.
+// FUNCTION: STARFLEETOP 0x00732ad0
+char *__fastcall fn_00732ad0(unsigned long initial, unsigned long size, unsigned long flags,
+                    char *start, unsigned long count, DWORD *ids,
+                    LPSECURITY_ATTRIBUTES security, const char *name)
+{
+	char *record = 0;
+	char *previous = 0;
+	if (!name)
+		return 0;
+	initial += 16;
+	if ((flags & 0x1000) && initial > 0xfff0)
+		initial = 0xfff0;
+	size = (size + 0xffff) & 0xffff0000;
+	initial = (initial + 0xffff) & 0xffff0000;
+	if (size <= 0x40000)
+		size = 0x40000;
+	HANDLE mapping = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, name);
+	if (mapping)
+	{
+		CloseHandle(mapping);
+		return 0;
+	}
+	mapping = CreateFileMappingA(INVALID_HANDLE_VALUE, security, SEC_RESERVE | PAGE_READWRITE, 0, size, name);
+	if (!mapping)
+		return 0;
+	char *address = fn_00732d30(start, size, count, ids);
+	char *view = (char *)ids;
+	while (address && address != previous)
+	{
+		view = (char *)MapViewOfFileEx(mapping, FILE_MAP_ALL_ACCESS, 0, 0, size, address);
+		if (!view || !VirtualAlloc(view, initial, MEM_COMMIT, PAGE_READWRITE))
+			break;
+		if (flags & 4)
+			VirtualLock(view, initial);
+		char *pool = view + 16;
+		record = fn_00732fa0(pool, (unsigned long)mapping);
+		if (!record || !fn_007331d0(pool, security))
+			break;
+		if (!fn_00733560() || !count ||
+		    ((fn_00732f60_owner *)name)->fn_00732f60((int)count, (int)ids))
+		{
+			fn_00734990(view, size, initial);
+			return pool;
+		}
+		if (*(HANDLE *)(record + 0xc))
+			CloseHandle(*(HANDLE *)(record + 0xc));
+		fn_007330b0(record);
+		ZeroMemory(view + 0x68, 16);
+		UnmapViewOfFile(view);
+		record = 0;
+		previous = view;
+		view = 0;
+		address = fn_00732d30(0, size, count, ids);
+	}
+	if (record)
+	{
+		if (*(HANDLE *)(record + 0xc))
+			CloseHandle(*(HANDLE *)(record + 0xc));
+		fn_007330b0(record);
+	}
+	if (view)
+		UnmapViewOfFile(view);
+	CloseHandle(mapping);
+	return 0;
+}
 
 // HYPOTHESIS: a set bit requests a named mutex for this record.
 // FUNCTION: STARFLEETOP 0x00732ce0
@@ -389,7 +468,6 @@ int fn_00732ce0(char *pool, unsigned long flags, LPSECURITY_ATTRIBUTES security)
 
 #include <stdlib.h>
 
-int fn_00733560();
 char *__fastcall fn_00732ef0(HANDLE process, char *start, unsigned long size, char *limit, unsigned long *found);
 
 // HYPOTHESIS: find a region usable by all participants in a shared pool.
@@ -491,13 +569,6 @@ char *__fastcall fn_00732ef0(HANDLE process, char *start, unsigned long size, ch
 	}
 	return 0;
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00732f60_owner
-{
-public:
-	int fn_00732f60(int a1, int a2);
-};
 
 // FUNCTION: STARFLEETOP 0x00732f60
 int fn_00732f60_owner::fn_00732f60(int a1, int a2)
