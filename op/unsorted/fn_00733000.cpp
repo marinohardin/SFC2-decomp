@@ -24,6 +24,19 @@ void fn_00733320()
 	DeleteCriticalSection(&g_00c7fe38);
 }
 
+extern CRITICAL_SECTION g_00c819c0;
+extern int g_0088e2bc;
+void fn_00733500();
+
+// FUNCTION: STARFLEETOP 0x00733400
+void fn_00733400()
+{
+	EnterCriticalSection(&g_00c819c0);
+	if (--g_0088e2bc == 0)
+		fn_00733500();
+	LeaveCriticalSection(&g_00c819c0);
+}
+
 // FUNCTION: STARFLEETOP 0x00733500
 void fn_00733500()
 {
