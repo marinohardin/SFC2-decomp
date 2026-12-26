@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tDropItem.h"
+#include "unsorted/tDropList.h"
 #include "unsorted/fn_0046b742_Owner.h"
 #include "unsorted/fn_004b550b_owner.h"
 #include "unsorted/tListBox_Base.h"
@@ -81,6 +82,12 @@ inline fn_004c2095_twin::~fn_004c2095_twin()
 tDropItem::~tDropItem()
 {
 	g_00c690d0->vfunction6( this, true );
+}
+
+// FUNCTION: STARFLEETOP 0x004c217c
+void tDropItem::vfunction43( tPoint pt )
+{
+	field_110->fn_004c1dcb( field_114 );
 }
 
 // FUNCTION: STARFLEETOP 0x004c2190

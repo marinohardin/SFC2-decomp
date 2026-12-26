@@ -23,3 +23,6 @@ tVoiceVolBar::~tVoiceVolBar()
 {
 	g_00925028.fn_00671520();
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c15c8 ??_EtVoiceVolBar@@WOE@AEPAXI@Z

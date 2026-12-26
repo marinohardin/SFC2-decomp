@@ -57,3 +57,6 @@ tTurnRateBar *fn_004c0dbc()
 
 // The adjustor thunk of tShipSpeedBar's deleting destructor, in the second base's vftable.
 // FUNCTION: STARFLEETOP 0x004c15a7 ??_EtShipSpeedBar@@WOE@AEPAXI@Z
+
+// The adjustor thunk of tGameSpeedBar's deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c15bd ??_EtGameSpeedBar@@WOE@AEPAXI@Z
