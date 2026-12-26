@@ -18,6 +18,7 @@
 #include "unsorted/nSwitch__tMessageCache.h"
 #include "unsorted/nSwitch__tPacket.h"
 #include "unsorted/tJobManager.h"
+#include "unsorted/tLanguageTag.h"
 
 #include <list>
 
@@ -62,6 +63,38 @@ inline nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAdd
 			fObject = NULL;
 	}
 	return fObject;
+}
+
+// The assignment 0x007296c0 calls, defined in unsorted/fn_0072D000.cpp.
+template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguageTag* pPtr );
+
+// MATCH-ONLY: the SDK's smart pointer assignment, which the original inlines; SmartPtr.h only
+// declares it.
+template<>
+inline tConstSmartPtr<tLanguageTag>& tConstSmartPtr<tLanguageTag>::operator=( const tConstSmartPtr<tLanguageTag>& copy )
+{
+	operator=( copy.Get() );
+	return *this;
+}
+template<>
+inline tSmartPtr<tLanguageTag>& tSmartPtr<tLanguageTag>::operator=( const tSmartPtr<tLanguageTag>& copy )
+{
+	tConstSmartPtr<tLanguageTag>::operator=( copy );
+	return *this;
+}
+
+// MATCH-ONLY: the library's vector::erase for the packets' vector, with _Destroy (0x0072a7e0) called
+// through a pointer: VC6 expands a plain call of it in 0x007296c0, where the original does not.
+typedef std::vector< tSmartPtr<tLanguageTag> > fn_0072a7e0_vector;
+typedef void (fn_0072a7e0_vector::*fn_0072a7e0_member)( tSmartPtr<tLanguageTag>*, tSmartPtr<tLanguageTag>* );
+template<>
+inline fn_0072a7e0_vector::iterator fn_0072a7e0_vector::erase( iterator _P )
+{
+	fn_0072a7e0_member destroy = &fn_0072a7e0_vector::_Destroy;
+	copy( _P + 1, end(), _P );
+	( this->*destroy )( _Last - 1, _Last );
+	--_Last;
+	return _P;
 }
 
 // The SDK's inline tOptex members, which Optex.h only declares.
@@ -486,6 +519,48 @@ void tObjectDirectory::fn_slot20( void )
 	fn_slot31();
 	f_144 = false;
 	fn_slot31();
+}
+
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: every instruction agrees. The call of tOptex::tGuard's destructor (0x00429a18) alone
+// keeps it short of exact: the evidence lists that address under a library name too.
+// FUNCTION: STARFLEETOP 0x007296c0
+void tObjectDirectory::fn_slot31( void )
+{
+	typedef std::vector< tSmartPtr<tLanguageTag> > iPackets;
+	typedef tSingleAccessWrapper< iPackets >::iPtr iPacketsPtr;
+
+	fn_00729480_budget( (const int*)this );
+	iJobs::iPtr packets = ( (iJobs&)f_164 ).Lock();
+	iPackets::iterator it = ( (iPacketsPtr&)packets )->begin();
+	while( it != ( (iPacketsPtr&)packets )->end() )
+	{
+		fn_slot17( (tPacket*)it->Get() );
+		( (iPacketsPtr&)packets )->erase( it );
+	}
+	( (iPacketsPtr&)packets ).Done();
+}
+
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: every instruction agrees. The two calls of tOptex::tGuard's destructor (0x00429a18)
+// alone keep it short of exact: the evidence lists that address under a library name too.
+// FUNCTION: STARFLEETOP 0x00729840
+fn_00727a40_owner* tObjectDirectory::fn_slot29( const tUniqueName& name )
+{
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
+
+	fn_00729480_budget( (const int*)this );
+	iJobs::iPtr names =( (iJobs&)f_e4 ).Lock();
+	iNames::iterator it = ( (iNamesPtr&)names )->find( name );
+	if( it != ( (iNamesPtr&)names )->end() )
+	{
+		return it->second;
+	}
+	else
+	{
+		return NULL;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0072a2c0
