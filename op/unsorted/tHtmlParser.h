@@ -83,6 +83,11 @@ public:
 	fn_0068edd0_owner	*fn_0068ebe0( tPoint point );
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
 	void	fn_0068e560( tString &src, int align, tDir dir );
+	// HYPOTHESIS: three inline members with byte parameters, read from 0x0068fda0, which loads
+	// the item before it packs each color.
+	void	fn_0068fda0_SetLink( unsigned char r, unsigned char g, unsigned char b ) { f_9c = 0x80000000 | r << 10 | g << 5 | b; }
+	void	fn_0068fda0_SetText( unsigned char r, unsigned char g, unsigned char b ) { f_a4 = 0x80000000 | r << 10 | g << 5 | b; }
+	void	fn_0068fda0_SetBack( unsigned char r, unsigned char g, unsigned char b ) { f_a8 = 0x80000000 | r << 10 | g << 5 | b; }
 
 	// HYPOTHESIS: the page's lines; the last one is used as a tTextLine (fn_0068e560).
 	std::vector<tHTMLLine*>	f_04;
@@ -92,11 +97,13 @@ public:
 	// HYPOTHESIS: a name waiting for the next segment, which takes it and leaves it empty.
 	tString	f_30;
 	char	pad_58[0x9c - 0x58];
-	// HYPOTHESIS: state fn_00690a60 copies into the parser at +0x84; its type is not known.
+	// HYPOTHESIS: the link color, which fn_00690a60 copies into the parser at +0x84.
 	int	f_9c;
 	char	pad_a0[0xa4 - 0xa0];
-	// HYPOTHESIS: state fn_00690de0 restores into the parser at +0x84 when a link closes.
+	// HYPOTHESIS: the text color, which fn_00690de0 restores into the parser at +0x84 when a link closes.
 	int	f_a4;
+	// HYPOTHESIS: the page's bgcolor (0x0068fda0).
+	int	f_a8;
 };
 
 // HYPOTHESIS: the layout is read from the inlined destructor in fn_0068ff60 only. The
@@ -127,6 +134,8 @@ public:
 	void	fn_0068fc80( unsigned char c );
 	void	fn_0068fcc0( int value );
 	void	fn_0068fce0();
+	// HYPOTHESIS: reads a tag's bgcolor, link and text attributes; a parser member by its use of this.
+	void	fn_0068fda0();
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
