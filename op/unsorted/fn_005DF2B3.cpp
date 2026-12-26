@@ -46,6 +46,13 @@ inline void tOptex::Leave() throw()
 
 #include "unsorted/tMetaClientNewsCtlrC.h"
 
+// FUNCTION: STARFLEETOP 0x005df2b3
+void tMetaClientNewsPanel::fn_005df2b3( const tNewsStory& story )
+{
+	field_d8->fn_005dd3e8( story );
+	field_d8->fn_005dd4bb();
+}
+
 // HYPOTHESIS: the IDs are the panel's buttons; the other seven arguments are not read.
 // FUNCTION: STARFLEETOP 0x005df3bc
 void tMetaClientNewsPanel::fn_slot14( long id, long, long, long, long, long, long, long )

@@ -50,6 +50,9 @@ inline bool tConstSmartPtr<tnPtr>::IsValid() const
 }
 
 #include "unsorted/fn_005d2a41_Object.h"
+#include "unsorted/fn_005d3794_object.h"
+
+extern fn_005d3794_object g_00c388d8;
 
 
 
@@ -84,6 +87,16 @@ inline bool tConstSmartPtr<tnPtr>::IsValid() const
 
 
 
+// FUNCTION: STARFLEETOP 0x005d27f1
+tObject_005d27f1* fn_005d27f1()
+{
+	if( !g_00c388d8.m_value )
+	{
+		g_00c388d8 = fn_005d3794_object( (fn_005d28c1_object*)new fn_005d2a41_Object );
+	}
+
+	return (tObject_005d27f1*)g_00c388d8.m_value;
+}
 
 // FUNCTION: STARFLEETOP 0x005d285b
 fn_005d2a41_Object::fn_005d2a41_Object() :

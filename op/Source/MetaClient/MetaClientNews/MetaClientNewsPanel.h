@@ -8,6 +8,7 @@
 #include "unsorted/tMetaClientPanel.h"
 
 class tMetaClientNewsCtlrC;
+class tNewsStory;
 
 // Name from the exe's RTTI (.?AVtMetaClientNewsPanel@@, derived from tMetaClientPanel, which
 // derives from tRelay); 0xdc bytes by the class recovery. Its vtable 0x007b4d2c overrides slots
@@ -32,6 +33,9 @@ public:
 	virtual void	fn_slot15( void );
 
 	void fn_005df230();
+
+	// HYPOTHESIS: the result of the last call is unused here; no caller is known.
+	void fn_005df2b3( const tNewsStory& story );
 
 	// The callbacks slot 4 registers (0x005df484, 0x005df4ee, 0x005df557).
 	// HYPOTHESIS: their argument is the tAsyncProcedure** tMemberCallback hands on, as in

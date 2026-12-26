@@ -15,6 +15,24 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* 
 
 namespace nSwitch { class tAsyncProcedure; }
 
+#include "unsorted/tMessengerRelayS.h"
+
+// The constructor and destructor stand above Leave's body: the original calls it out of line
+// in them.
+// FUNCTION: STARFLEETOP 0x005cf097
+tMessengerRelayS::tMessengerRelayS() :
+	field_d0()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005cf0d1
+// FUNCTION: STARFLEETOP 0x005cf0ed
+tMessengerRelayS::~tMessengerRelayS()
+{
+	field_b8.Enter();
+	field_b8.Leave();
+}
+
 // Inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is claimed in
 // tClientCharacter.cpp.
 // MATCH-ONLY: the original sets no unwind state before the guard's release; the SDK declares no
@@ -41,23 +59,6 @@ inline tOptex::tGuard::~tGuard()
 		fOptex->Leave();
 	}
 }
-
-#include "unsorted/tMessengerRelayS.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // FUNCTION: STARFLEETOP 0x005cf148
 void tMessengerRelayS::fn_slot4()
