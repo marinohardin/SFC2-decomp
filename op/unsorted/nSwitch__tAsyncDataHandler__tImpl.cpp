@@ -174,3 +174,155 @@ nSwitch::tAsyncDataHandler::tImpl::~tImpl()
 	fn_0071a5f0_budget( (const int*)this );
 	fn_0071a5f0_budget( (const int*)this );
 }
+
+class tCoopThread;
+
+// MATCH-ONLY: declares only size, so that the one call to it stays out of line (0x00677940), as in
+// the original.
+template<> class std::vector< tCoopThread*, std::allocator< tCoopThread* > >
+{
+public:
+	size_t size() const;
+};
+
+// MATCH-ONLY: tOptex::tGuard with its destructor expanded, where the original expands it; the
+// guard's own destructor is called (0x00429a18) elsewhere in the same function.
+class fn_0071a8c0_guard
+{
+public:
+	__forceinline fn_0071a8c0_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+
+	__forceinline ~fn_0071a8c0_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// MATCH-ONLY: the optex of the pointer below. Lock builds the whole pointer through its hidden result
+// argument, as for fn_0071a5f0_first, so the optex is bytes here and only its destructor is named.
+class fn_0071a8c0_access
+{
+public:
+	typedef void* ( tFoldedWrapper::*tLock )( void* result );
+
+	__forceinline fn_0071a8c0_access( tFoldedWrapper& wrapper )
+	{
+		tLock lock = (tLock)(tFoldedWrapper::iPtr (tFoldedWrapper::*)())&tFoldedWrapper::Lock;
+		( wrapper.*lock )( this );
+	}
+
+	__forceinline ~fn_0071a8c0_access()
+	{
+		( (tOptex*)this )->~tOptex();
+	}
+
+protected:
+	byte	fAccess[sizeof( tOptex )];
+};
+
+// MATCH-ONLY: the SDK's tAccessPointer, whose members slot 1 expands; see fn_0071a5f0_pointer.
+class fn_0071a8c0_pointer : public fn_0071a8c0_access
+{
+public:
+	typedef std::vector< nDatabase::tDatabaseObject* > tVector;
+
+	__forceinline fn_0071a8c0_pointer( tFoldedWrapper& wrapper )
+		: fn_0071a8c0_access( wrapper )
+	{
+	}
+
+	__forceinline ~fn_0071a8c0_pointer()
+	{
+		fn_0042a0e4_guard lock( (tOptex*)fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+	__forceinline tVector* operator->()
+	{
+		fn_0071a8c0_guard lock( (tOptex*)fAccess );
+		return fPointer;
+	}
+
+	__forceinline tVector& operator*()
+	{
+		tOptex::tGuard lock( (tOptex*)fAccess );
+		return *fPointer;
+	}
+
+	__forceinline void Done()
+	{
+		fn_0071a8c0_guard lock( (tOptex*)fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+protected:
+	tVector*			fPointer;
+	fn_0071c2f0_node*	fPointerGuard;
+};
+
+// MATCH-ONLY: std::vector::size, always expanded: with the inline budget used up, as the erase below
+// needs, VC6 calls the library's own.
+__forceinline size_t fn_0071a8c0_size( const fn_0071a8c0_pointer::tVector* v )
+{
+	return v->begin() == 0 ? 0 : v->end() - v->begin();
+}
+
+// MATCH-ONLY: std::vector::resize, written out so that each folded callee has the element type it
+// is known by.
+__forceinline void fn_0071a8c0_resize( fn_0071a8c0_pointer::tVector* v, size_t n, const unsigned long& x = 0UL )
+{
+	if( v->size() < n )
+	{
+		( (std::vector< unsigned long >*)v )->insert( (unsigned long*)v->end(), n - fn_0071a8c0_size( v ), x );
+	}
+	else if( n < ( (std::vector< tCoopThread* >*)v )->size() )
+	{
+		v->erase( v->begin() + n, v->end() );
+	}
+}
+
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the guard's
+// destructor (0x00429a18), as for 0x0071a5f0 above.
+// FUNCTION: STARFLEETOP 0x0071a8c0
+void nSwitch::tAsyncDataHandler::tImpl::fn_slot1( int32u arg, tCallback<tAsyncProcedure**>* callback )
+{
+	fn_0071a8c0_pointer pCallbacks( (tFoldedWrapper&)field_08 );
+
+	if( pCallbacks->size() < (int16)arg + 1 )
+	{
+		fn_0071a8c0_resize( pCallbacks.operator->(), (int16)arg + 1 );
+	}
+	// MATCH-ONLY: a new expression written out: the original keeps no unwind state for it.
+	fn_007186e0_holder* holder = (fn_007186e0_holder*)::operator new( sizeof( fn_007186e0_holder ) );
+	holder = holder != NULL ? holder->fn_0071a470( arg, callback ) : NULL;
+	(*pCallbacks)[ (int16)arg ] = (nDatabase::tDatabaseObject*)holder;
+	pCallbacks.Done();
+	// MATCH-ONLY: keeps the erase above a call, as in the destructor.
+	fn_0071a5f0_budget( (const int*)this );
+	fn_0071a5f0_budget( (const int*)this );
+	fn_0071a5f0_budget( (const int*)this );
+	fn_0071a5f0_budget( (const int*)this );
+	fn_0071a5f0_budget( (const int*)this );
+	fn_0071a5f0_budget( (const int*)this );
+	fn_0071a5f0_budget( (const int*)this );
+}
