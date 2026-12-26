@@ -301,6 +301,35 @@ extern "C" void fn_006c2910(long chat, const char *channel, const char *reason)
 	fn_006c57e0(chat, channel);
 }
 
+int *fn_006c5870(int chat, const char *channel);
+
+// FUNCTION: STARFLEETOP 0x006c2950
+extern "C" void fn_006c2950(long chat, const char *channel, const char *message, int type)
+{
+	int *state = (int *)chat;
+	if (!state[0] || !message || !*message)
+		return;
+	if (type == 0)
+		fn_006c30f0(state + 6, "PRIVMSG %s :%s", channel, message);
+	else if (type == 1)
+		fn_006c30f0(state + 6, "PRIVMSG %s :\001ACTION %s\001", channel, message);
+	else if (type == 2)
+		fn_006c30f0(state + 6, "NOTICE %s :%s", channel, message);
+	else if (type == 3)
+		fn_006c30f0(state + 6, "UTM %s :%s", channel, message);
+	else
+		return;
+	int *events = fn_006c5870(chat, channel);
+	if (events) {
+		int args[4];
+		args[0] = (int)channel;
+		args[1] = (int)((char *)state + 0x160);
+		args[2] = (int)message;
+		args[3] = type;
+		fn_006c3f80(chat, 4, (void *)events[0], args, (void *)events[11], 0, channel, 16);
+	}
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
