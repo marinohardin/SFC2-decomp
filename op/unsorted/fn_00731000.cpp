@@ -234,3 +234,37 @@ int __fastcall fn_00731fa0(char *pool)
 	}
 	return 1;
 }
+
+// HYPOTHESIS: the page count across all bins must match the list at +0x14.
+// FUNCTION: STARFLEETOP 0x00731fe0
+int __fastcall fn_00731fe0(char *pool)
+{
+	int count = 0;
+	char **bin = (char **)(pool + 0x1fc);
+	for (unsigned int i = 0; i < 251; ++i, ++bin)
+	{
+		char *first = *bin;
+		char *page = first;
+		if (!page)
+			continue;
+		do
+		{
+			unsigned short tag = *(unsigned short *)(page + 0x0a);
+			if ((tag & 0xfff8) != 0xcad0 || (tag & 7) >= 7 || *(unsigned int *)(page + 0x20) != i)
+				return 0;
+			page = *(char **)(page + 0x1c);
+			++count;
+		} while (page != first);
+	}
+	char *first = *(char **)(pool + 0x14);
+	char *page = first;
+	if (page)
+	{
+		do
+		{
+			page = *(char **)(page + 8);
+			--count;
+		} while (page != first);
+	}
+	return count == 0;
+}
