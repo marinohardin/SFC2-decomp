@@ -13,6 +13,7 @@
 #include "unsorted/tMetaClientPanel.h"
 
 class tObject_005391b0;
+class c_004280f1;
 
 namespace nSwitch
 {
@@ -50,6 +51,8 @@ public:
 	void fn_005ff141();
 	void fn_005ff35b();
 	void fn_005ff451();
+	// HYPOTHESIS: the turn-break procedure passes it what 0x0055e60f answers; a result, if any, is unused.
+	void fn_005fed42( c_004280f1* param_1 );
 
 protected:
 	fn_005717f7_vector field_d8;

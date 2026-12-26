@@ -627,7 +627,7 @@ void FUN_005fba36( const std::pair<const std::string*, const std::string*>& stri
 
 // HYPOTHESIS: as for 0x005fba36, the first argument holds the first and past-the-end string at
 // +0 and +4; it is written as a pair of pointers.
-// Unclaimed: 0x005fba75 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fba75
 const std::string* FUN_005fba75( const std::pair<const std::string*, const std::string*>& strings, const std::string& value )
 {
 	return std::find( strings.first, strings.second, value );

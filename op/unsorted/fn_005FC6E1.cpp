@@ -20,6 +20,15 @@ struct fn_0060810e_entry;
 extern tOptex g_00c39a10;
 extern fn_0060810e_entry g_00879390;
 
+int fn_00607906( int param_1, int param_2, int param_3 );
+
+// HYPOTHESIS: a colour with red in the low byte, converted by 0x00607906; no class is known.
+// FUNCTION: STARFLEETOP 0x005fc762
+int __stdcall fn_005fc762( unsigned int color )
+{
+	return (short)fn_00607906( color, color >> 8, color >> 16 );
+}
+
 // FUNCTION: STARFLEETOP 0x005fc781
 fn_0060810e_entry* fn_005fc781()
 {

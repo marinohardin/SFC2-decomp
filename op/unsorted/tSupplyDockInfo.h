@@ -40,6 +40,14 @@ class fn_004857c8_Table
 		}
 		~fn_004857c8_Table();
 		void fn_004857c8();
+#if defined( SUPPLY_DOCK_INFO_ASSIGN )
+		// MATCH-ONLY: assigns as the map it stands for does, through the tree's assignment (0x005f6a3f).
+		fn_004857c8_Table& operator=(const fn_004857c8_Table& other)
+		{
+			*(fn_004859f4_tree*)this = *(const fn_004859f4_tree*)&other;
+			return *this;
+		}
+#endif
 
 	private:
 		std::allocator<int> m_00;
@@ -61,6 +69,14 @@ class fn_00485818_Table
 		}
 		~fn_00485818_Table();
 		void fn_00485818();
+#if defined( SUPPLY_DOCK_INFO_ASSIGN )
+		// MATCH-ONLY: as above, through the other tree's assignment (0x005f6a7b).
+		fn_00485818_Table& operator=(const fn_00485818_Table& other)
+		{
+			*(fn_00485d7f_tree*)this = *(const fn_00485d7f_tree*)&other;
+			return *this;
+		}
+#endif
 
 	private:
 		std::allocator<int> m_00;
