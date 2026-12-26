@@ -20,8 +20,8 @@ inline int32 nSwitch::tResponse::GetResult() const
 {
 	return (int32)( (nException::tBaseException*)this )->tBaseException::GetFile();
 }
-// Defined in unsorted/fn_0053E000.cpp (0x0053e0e7).
-template<> std::vector< nDatabase::tID >& std::vector< nDatabase::tID >::operator=( const std::vector< nDatabase::tID >& _X );
+// The IDs' vector assignment (0x0053e0e7).
+#include "unsorted/fn_0053e0e7_assign.h"
 
 
 

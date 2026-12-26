@@ -3,6 +3,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tServCharacter.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 
 // The game's out-of-line copy of the library's inline _Construct (<xmemory>) for a mission
 // profile, which vector< tMissionProfile > uses to copy an element into place.

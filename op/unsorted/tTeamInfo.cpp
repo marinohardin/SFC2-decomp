@@ -8,6 +8,7 @@
 #include "unsorted/tMissionProfile.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 
 // HYPOTHESIS: the compiler's implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x0053dec1

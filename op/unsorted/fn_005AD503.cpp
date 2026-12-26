@@ -71,7 +71,7 @@ template<> std::vector< nDatabase::tID >::~vector();
 template<> std::vector< tServCharacter >::~vector();
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
 // So is this vector's copy constructor (0x00572ac3), which the matrix's implicit one calls.
-template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::vector( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& x );
+#include "unsorted/fn_00572ac3_vector.h"
 // The resize is at the end of this unit.
 template<> void std::vector< tMetaMapHex >::resize( size_type _N, const tMetaMapHex& _X );
 

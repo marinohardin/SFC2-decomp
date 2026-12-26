@@ -10,6 +10,7 @@
 #include "Common/Thread/ThreadPool.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 
 // HYPOTHESIS: the callback for the request: asks the database for the ships the request names.
 // MATCH-ONLY: the casts reach the folded getters under the names the symbol table has (0x0055e877,

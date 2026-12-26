@@ -9,6 +9,7 @@
 #include "Meta/Servers/Map/MapCtlrS.h"
 #include "Switch/Switch.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005a9959_assign.h"
 #include "unsorted/fn_005aeb4d_element.h"
 #include "unsorted/fn_005b76c9_class.h"
 #include "unsorted/fn_005bbcab_owner.h"

@@ -8,6 +8,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "Switch/Switch.h"
 #include "Common/Thread/ThreadPool.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 
 // The callback for the client's request: asks the database for the characters it names.
 // MATCH-ONLY: the linker folded tAsyncProcedure::fn_00719490 (0x00719490) with

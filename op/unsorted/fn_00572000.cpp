@@ -5,8 +5,16 @@
 
 extern "C" int atexit(void (*func)(void));
 
+#include "unsorted/fn_0046090a_assign.h"
 #include "unsorted/tMetaMapDesc.h"
 #include "unsorted/fn_0054cec5_owner.h"
+
+// MATCH-ONLY: never called; it makes this unit use std::string::npos before VC6 emits the
+// strings' vector assignment (0x0046090a), whose copy would otherwise fold the value.
+void fn_005720aa_npos( std::string* to, const std::string* from )
+{
+	*to = *from;
+}
 
 // The element's construction is claimed below, at 0x00572992.
 void fn_00572992(tMetaMapDesc* _P, const tMetaMapDesc& _V);
@@ -450,29 +458,7 @@ void fn_00572a61()
 // The matrix's implicit copy constructor, which the construct() at 0x005729bf makes the compiler emit.
 // FUNCTION: STARFLEETOP 0x00572a6d ??0tPoliticalTensionMatrix@@QAE@ABV0@@Z
 
-#include <vector>
-
-// HYPOTHESIS: the out-of-line element copy construction 0x0053c357 (the library's _Construct),
-// claimed with a placeholder for its 0x20-byte element.
-struct fn_00572ac3_elem;
-void fn_0053c357( fn_00572ac3_elem* dst, const fn_00572ac3_elem& src );
-
-// MATCH-ONLY: the library's copy constructor of the matrix's vector at +0x48, which the matrix's copy
-// constructor above calls, as an explicit specialization so that it has source lines here.
-// FUNCTION: STARFLEETOP 0x00572ac3
-template<>
-std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::vector( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& x )
-	: allocator( x.allocator )
-{
-	_First = allocator.allocate( x.size(), (void*)0 );
-	tPoliticalTensionMatrix::tPoliticalTensionVector* last = x._Last;
-	tPoliticalTensionMatrix::tPoliticalTensionVector* src = x._First;
-	tPoliticalTensionMatrix::tPoliticalTensionVector* dst = _First;
-	for( ; src != last; ++dst, ++src )
-		fn_0053c357( (fn_00572ac3_elem*)dst, *(const fn_00572ac3_elem*)src );
-	_Last = dst;
-	_End = dst;
-}
+#include "unsorted/fn_00572ac3_vector.h"
 
 
 

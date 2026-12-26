@@ -9,6 +9,7 @@
 #include "Common/Thread/AccessPointer.h"
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 #include "unsorted/fn_005af139_object.h"
 #include "unsorted/fn_005af141_object.h"
 #include "unsorted/fn_005b69e9_element.h"
@@ -30,6 +31,8 @@ template<> void _Sort_0( tServCharacter* _F, tServCharacter* _L, fn_005afb95_pre
 template<> std::vector< nDatabase::tID >::~vector();
 template<> std::vector< fn_005af139_object >::~vector();
 template<> void std::vector< fn_005af139_object >::resize( size_type _N, const fn_005af139_object& _X );
+template<> std::vector< fn_005af139_object >::iterator std::vector< fn_005af139_object >::erase( iterator _F, iterator _L );
+#include "unsorted/fn_005af317_insert.h"
 
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();

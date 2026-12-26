@@ -10,6 +10,7 @@
 #include <map>
 #include <vector>
 #include "unsorted/tAICharacterParameters.h"
+#include "unsorted/fn_005a9959_assign.h"
 
 // The copies claimed in unsorted/fn_00552000.cpp.
 template<> std::vector<tAICharacterParameters>& std::vector<tAICharacterParameters>::operator=( const std::vector<tAICharacterParameters>& _X );

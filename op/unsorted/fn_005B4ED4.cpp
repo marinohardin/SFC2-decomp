@@ -12,6 +12,7 @@
 #include "Meta/Servers/Map/MapCtlrS.h"
 #include "Switch/Switch.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/fn_00572ac3_vector.h"
 
 // The callback for the request: reads it and sends its matrix on to the address the procedure
 // holds.

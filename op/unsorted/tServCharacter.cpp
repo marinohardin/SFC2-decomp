@@ -9,6 +9,7 @@
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/fn_0046090a_assign.h"
+#include "unsorted/fn_0053e0e7_assign.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
 // Defined in unsorted/fn_0042A000.cpp.

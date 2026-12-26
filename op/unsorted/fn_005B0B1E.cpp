@@ -27,7 +27,7 @@ void fn_005d987d( tMetaMapHex* param_1, int param_2, float* param_3, int* param_
 
 // The destructor (0x0045275f) and the copy constructor (0x00572ac3) are out of line.
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
-template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::vector( const std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >& x );
+#include "unsorted/fn_00572ac3_vector.h"
 
 // The callback for message 23, the request to process a battle: asks the map relay for the
 // political tension matrix, or logs a battle that has no location and ends the procedure.
