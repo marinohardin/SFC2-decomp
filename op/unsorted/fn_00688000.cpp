@@ -5,6 +5,40 @@
 
 #include "unsorted/tScrollBox.h"
 
+// FUNCTION: STARFLEETOP 0x00688270
+void tScrollNotifier::fn_00688270( short x, short y, bool param_3 )
+{
+	if ( m24 )
+		return;
+
+	int width = m20.x;
+	int height = m20.y;
+	if ( m1c.x + x < width )
+		x = width - get_m1c().x;
+	if ( m1c.y + y < height )
+		y = height - get_m1c().y;
+	if ( x > 0 )
+		x = 0;
+	if ( y > 0 )
+		y = 0;
+
+	int dx = x - m18;
+	int dy = y - m1a;
+	if ( dx || dy )
+	{
+		*(tPoint *)&m18 = tPoint( x, y );	// MATCH-ONLY: m18 and m1a are set as one point
+		m24 = true;
+		fn_006712c0( 3, 0 );
+		if ( m28 )
+		{
+			m28->fn_00688470( dx, dy );
+			if ( !param_3 )
+				m28->fn_00688630();
+		}
+		m24 = false;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006883a0
 void tScrollRange::vfunction2( long param_1 )
 {

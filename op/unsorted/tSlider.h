@@ -9,6 +9,8 @@
 #include "unsorted/tControl.h"
 #include "unsorted/tFleetEntry.h"	// tVisNotifiee
 
+class tSliderThumb;
+
 // tSlider is a tControl (0xe4 bytes) and a tVisNotifiee (0x30 bytes at +0xe4: vftable 0x007b8584,
 // 0x007a1eec and 0x007a0ecc before the constructor ends, the word at +0xe8 cleared, a tString
 // constructed at +0xec by 0x006230d0). Slots 1 to 47 are tControl's (tControl.h); the slot n of
@@ -41,8 +43,8 @@ public:
 	// when they run): slot 0 is 0x006881c0, slot 1 is 0x0068a330.
 	void fn_0068a330();
 	// HYPOTHESIS: unclassed in the symbol table; it lies between tSlider's constructor and its
-	// slot functions.
-	void fn_00687c30();
+	// slot functions. It loads the slider from its asset, with the thumb given or a new one.
+	void fn_00687c30( tAsset *asset, tSliderThumb *param_2 );
 
 	int field_114;	// 0 in the constructor
 	int field_118;	// 0 in the constructor

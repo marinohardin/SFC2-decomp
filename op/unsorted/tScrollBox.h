@@ -38,6 +38,10 @@ public:
 	// HYPOTHESIS: members of tScrollBox. tScrollRange calls 0x006884a0 when its value changes;
 	// 0x006884c0 returns the position the children are offset by; 0x006883e0 takes a new position.
 	void fn_006884a0();
+	// HYPOTHESIS: tScrollNotifier (0x00688270) calls these two when its position changes, the first
+	// with the distance moved.
+	void fn_00688470( int dx, int dy );
+	void fn_00688630();
 	tPoint fn_006884c0();
 	void fn_006883e0( short x, short y );
 
