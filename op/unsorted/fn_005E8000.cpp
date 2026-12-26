@@ -45,6 +45,23 @@ inline void tOptex::Leave() throw()
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as in MetaViewPortHandler.cpp.
 template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
 
+// FUNCTION: STARFLEETOP 0x005e800f
+void tMetaClientMapPanel::fn_005e800f( const tPoint* point, const tRect* area )
+{
+	tOptex::tGuard guard( &field_dc );
+	if( fn_005e64ea() )
+	{
+		tHexPoint position;
+		tMetaMapNormalHex hex;
+		position = fn_005e7925( (long) point, (long) area, (int) &hex );
+		if( position.fn_005b6a5c( 0, 0 ) )
+			fn_005e843a( hex );
+	}
+	else
+		fn_005e80ef();
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005e80ef
 void tMetaClientMapPanel::fn_005e80ef()
 {
