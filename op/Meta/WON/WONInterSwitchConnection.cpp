@@ -180,6 +180,19 @@ void tWONInterSwitchConnection::vfunction7()
 	reinterpret_cast< fn_006d0110_owner* >( field_11c.m00 )->fn_006d0110( reinterpret_cast< int >( op ), -1 );
 }
 
+// HYPOTHESIS: the argument is the address of a counted object, passed as a long.
+// FUNCTION: STARFLEETOP 0x005d7fc3
+WONAPI::SocketOp::SocketOp( long param_1 ) :
+	field_3c( false ),
+	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
+{
+	for( int i = 0; i < 3; i++ )
+	{
+		field_50[ i ] = false;
+		field_40[ i ] = -1;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x005d802f ??_GConnectOp@WONAPI@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x005d804b
@@ -207,7 +220,7 @@ WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
 	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
 	field_60( reinterpret_cast< fn_0046de63_Object* >( data ) )
 {
-	field_51 = true;
+	field_50[ 1 ] = true;
 }
 
 // FUNCTION: STARFLEETOP 0x005d82d1 ??_GSendBytesOp@WONAPI@@UAEPAXI@Z
@@ -236,6 +249,12 @@ std::string tWONInterSwitchConnection::vfunction9()
 		   << (int32u)address.sin_addr.S_un.S_un_b.s_b3 << "."
 		   << (int32u)address.sin_addr.S_un.S_un_b.s_b4;
 	return stream.str();
+}
+
+// FUNCTION: STARFLEETOP 0x005d86d8
+WONAPI::SmartPtr< fn_0046de63_Object > WONAPI::RecvMsgOp::fn_005d86d8()
+{
+	return field_9c.get();
 }
 
 // MATCH-ONLY: exists only to make this unit emit the implicit destructors above (0x005d7c60,
