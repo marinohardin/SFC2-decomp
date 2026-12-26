@@ -21,16 +21,16 @@ struct fn_00612b10_vector
 	CryptoPP::Integer* fn_00612b10( CryptoPP::Integer* first, CryptoPP::Integer* last, CryptoPP::Integer* dest );
 };
 
-// HYPOTHESIS: the same helper for a 0x10-byte element copied by 0x00613d90; its type is unknown.
-struct fn_00612b50_vector
-{
-	struct entry
-	{
-		char	m_pad[0x10];
-	};
+#include "unsorted/fn_00612b50_vector.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	entry* fn_00612b50( entry* first, entry* last, entry* dest );
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the same helper for a 0xc-byte element copied by 0x00613e50; its type is unknown.
 struct fn_00612be0_vector

@@ -8,7 +8,20 @@
 #include <exception>
 #include <vector>
 
+#include "unsorted/fn_00612b50_vector.h"
 #include "unsorted/fn_00618f70_owner.h"
+
+// HYPOTHESIS: the library's _Construct for a port, named as 0x00612b50 names it.
+void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
+
+// MATCH-ONLY: sends the vector's element copies to that one symbol.
+template<> inline void std::allocator< fn_00619a00_owner >::construct( pointer _P, const fn_00619a00_owner& _V )
+{
+	fn_00613d90( (fn_00612b50_vector::entry*)_P, (fn_00612b50_vector::entry*)&_V );
+}
+
+// The library's fill insert for a port is defined below, at 0x00619750.
+template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, size_type _M, const fn_00619a00_owner& _X );
 
 // Lists the serial ports that can be opened, COM1 to COM4.
 // FUNCTION: STARFLEETOP 0x00619080
@@ -176,12 +189,47 @@ void fn_00618f70_owner::fn_006191a0( const fn_00619a00_owner* pPort, int baudRat
 	m_18 = 0;
 }
 
+// MATCH-ONLY: the library's insert( iterator, size_type, const T& ) for a port, written as a
+// specialization so that the copy's body has source lines in this unit; inline, so that VC6 compiles
+// it at the end, as an instance, where it can expand the assignment 0x00619a00.
+// FUNCTION: STARFLEETOP 0x00619750
+template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, size_type _M, const fn_00619a00_owner& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
 // HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
 #include "unsorted/Integer.h"
 #include "unsorted/fn_00619a00_owner.h"
 
 // FUNCTION: STARFLEETOP 0x00619a00
-fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other )
+inline fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other )
 {
 	m00 = other.m00;
 	m0c = other.m0c;
