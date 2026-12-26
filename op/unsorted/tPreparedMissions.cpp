@@ -201,3 +201,6 @@ const char* tPreparedMissions::SQLFieldNames() const
 {
 	return " ( ID, Locked, LockID, CharacterID, MissionProfilesSize, MissionProfiles, HaveTriggeredMission, NearbyCharactersSize, NearbyCharacters, NearbyHumanIDsSize, NearbyHumanIDs, NumHumanPlayers, X, Y ) ";
 }
+
+// The adjustor thunk of the deleting destructor, in the stream base's vftable.
+// FUNCTION: STARFLEETOP 0x00540bf7 ??_EtPreparedMissions@@W7AEPAXI@Z

@@ -166,3 +166,6 @@ void tPoliticalTensionMatrix::SQLFillInsertStream( std::stringstream* SQL, bool 
 
 	*SQL << ", " << field_0x58 * 100.0f << ", " << field_0x5c * 100.0f << ")";
 }
+
+// The adjustor thunk of the deleting destructor, in the stream base's vftable.
+// FUNCTION: STARFLEETOP 0x0053c5b7 ??_EtPoliticalTensionMatrix@@W7AEPAXI@Z

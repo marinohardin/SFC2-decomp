@@ -145,6 +145,7 @@ fn_0040651e_type* tNewsStory::fn_00547450( int ascii ) const
 }
 
 template<> tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate();
+template<> void tClassAllocator<tNewsStory>::mAssignAllocID( iAllocatorID allocID );
 
 // HYPOTHESIS: the SDK's allocator idiom for the news story class (its global is in
 // unsorted/fn_00546000.cpp).
@@ -166,6 +167,15 @@ tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate()
 	pClass->mSetAllocatorID( fAllocID );
 
 	return pClass;
+}
+
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054751a
+template<>
+void tClassAllocator<tNewsStory>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
 }
 #include <stdlib.h>
 

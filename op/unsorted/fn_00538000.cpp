@@ -51,6 +51,14 @@ void __fastcall fn_00537bd8( int* self );
 void fn_007364c0( char *to, const char *from );
 void fn_007364d0( char *to, const char *from );
 
+extern int g_00c3244c;	// the head of the list of fonts
+
+// FUNCTION: STARFLEETOP 0x005380dd
+tBitmapFontEx *fn_005380dd()
+{
+	return (tBitmapFontEx *)g_00c3244c;
+}
+
 // Finds the font of this name, or loads it and links it to the others; the caller gets a reference.
 // HYPOTHESIS: the extension (g_0085af60) is read off the game's font files, not off the exe's bytes.
 // FUNCTION: STARFLEETOP 0x005380e3
