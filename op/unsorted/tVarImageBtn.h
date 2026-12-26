@@ -73,6 +73,9 @@ class tVariableBtn : public tSystemButton
 {
 public:
 	tVariableBtn();	// 0x004d5000
+#ifdef fn_tSystemButton_cpp	// MATCH-ONLY: declared for the unit that writes the deleting destructor out
+	void* scalar_deleting_destructor( unsigned int flags );	// 0x004d5068
+#endif
 	// 0x004d50a0: tNotifiee's slot 0, on the part at +0x110.
 	virtual void vfunction1( long param_1 );
 	// 0x004d5084: tObjBase's slot 7 (0x0067d040) with the area while field_17c is clear, else

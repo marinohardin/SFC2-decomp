@@ -82,6 +82,14 @@ tSystemButton::tSystemButton()
 	field_184 = 0;
 }
 
-// The deleting destructor of tVariableBtn (in unsorted/tVariableBtn.cpp's range), emitted here
-// with the vftable the constructor refers to.
-// FUNCTION: STARFLEETOP 0x004d5068 ??_GtVariableBtn@@UAEPAXI@Z
+// The deleting destructor of tVariableBtn (in unsorted/tVariableBtn.cpp's range).
+// MATCH-ONLY: spells out the compiler-generated deleting destructor: the original calls
+// tVarImageBtn's destructor (0x004d6dfd) directly, where VC6 here calls the implicit one between.
+// FUNCTION: STARFLEETOP 0x004d5068
+void* tVariableBtn::scalar_deleting_destructor( unsigned int flags )
+{
+	this->tVarImageBtn::~tVarImageBtn();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}

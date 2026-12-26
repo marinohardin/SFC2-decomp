@@ -179,16 +179,16 @@ void tMapRelayS::fn_005c13e8( tMemberCallback_tCharacterLoggedOn** out )
 
 // HYPOTHESIS: the object built at 0x005b431c (the symbol table calls it
 // tMemberCallback<nAsyncMapProcedures::tTurnBreak, nDataStore::tBuffer const*>); size unknown.
-class tMemberCallback_tTurnBreak {
-public:
-	tMemberCallback_tTurnBreak( tMapRelayS* a, void* b );
-	char pad00[0xf4];
-};
+class tMemberCallback_tTurnBreak;	// built as nAsyncMapProcedures::tTurnBreak; empty lines keep the line numbers
+#include "unsorted/nAsyncMapProcedures__tTurnBreak.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c142b
 void tMapRelayS::fn_005c142b( tMemberCallback_tTurnBreak** out )
 {
-	*out = new tMemberCallback_tTurnBreak( this, m_d4 );
+	*out = (tMemberCallback_tTurnBreak*) new nAsyncMapProcedures::tTurnBreak( this, m_d4 );
 }
 
 // HYPOTHESIS: the object built at 0x005ac897 (the symbol table calls it

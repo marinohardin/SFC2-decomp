@@ -48,8 +48,13 @@ template<> std::vector<tShip>::~vector();
 template<> std::vector<tServCharacter>::~vector();
 
 // MATCH-ONLY: the vector's destructor (0x0056ad13) is claimed below under a placeholder class; the
-// cast calls it by that name.
-template<> inline std::vector<tAuctionItem>::~vector()
+// cast calls it by that name. The allocator gives this unit's vector a name of its own, so that
+// the unit does not define the destructor of std::vector<tAuctionItem> too.
+struct fn_0056a9d5_Allocator : public std::allocator<tAuctionItem>
+{
+};
+typedef std::vector<tAuctionItem, fn_0056a9d5_Allocator> fn_0056a9d5_Vector;
+template<> inline fn_0056a9d5_Vector::~vector()
 {
 	( (fn_0056ad13_owner*)this )->fn_0056ad13();
 }
@@ -74,9 +79,9 @@ void nAsyncDatabaseProcedure::tCloseBids::fn_0056a9d5( const nDataStore::tBuffer
 	input >> request;
 
 	fn_00719050();
-	std::vector<tAuctionItem> items;
-	fpAsyncDatabase->vfunction12( &items );
-	for( std::vector<tAuctionItem>::iterator it = items.begin(); it != items.end(); ++it )
+	fn_0056a9d5_Vector items;
+	fpAsyncDatabase->vfunction12( (std::vector<tAuctionItem>*)&items );
+	for( fn_0056a9d5_Vector::iterator it = items.begin(); it != items.end(); ++it )
 	{
 		std::vector<nDatabase::tID> shipIDs;
 		std::vector<tShip> ships;
