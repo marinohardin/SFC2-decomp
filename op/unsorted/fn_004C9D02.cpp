@@ -42,3 +42,8 @@ tA3WeaponButton::~tA3WeaponButton()
 {
 }
 #pragma inline_depth()
+
+// The adjustor thunks of tFlashWeaponButton's deleting destructor, in the other bases' vftables.
+// FUNCTION: STARFLEETOP 0x004cad33 ??_EtFlashWeaponButton@@WBBA@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004cad3e ??_EtFlashWeaponButton@@WCAI@AEPAXI@Z

@@ -107,7 +107,7 @@ public:
 	fn_004d3ef7_object* fn_004d4728( long arg1, long arg2 );
 	long fn_004d4877( long arg1, long arg2 );
 	long fn_004d48e1( long arg1, long arg2, long arg3 );
-	void fn_004d4a9e( long arg1 );
+	bool fn_004d4a9e( long arg1 );
 	// HYPOTHESIS: finds the asset named arg1 in the group named arg3 (with none, in the template
 	// scene of 0x004d3fd6), writes its rectangle to arg2 and returns whether it was found.
 	bool fn_004d3f45( long arg1, long arg2, long arg3 );

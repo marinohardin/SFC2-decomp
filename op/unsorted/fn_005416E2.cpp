@@ -14,6 +14,7 @@ template<> tClassAllocator<tServCharacter>::tClassAllocator();
 extern "C" int atexit(void (*func)(void));
 
 template<> tAllocatedClass* tClassAllocator<tTurn>::mAllocate();
+template<> void tClassAllocator<tTurn>::mAssignAllocID( iAllocatorID allocID );
 
 // FUNCTION: STARFLEETOP 0x005416e2
 template<>
@@ -33,6 +34,15 @@ tAllocatedClass* tClassAllocator<tTurn>::mAllocate()
 	pClass->mSetAllocatorID( fAllocID );
 
 	return pClass;
+}
+
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x00541767
+template<>
+void tClassAllocator<tTurn>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

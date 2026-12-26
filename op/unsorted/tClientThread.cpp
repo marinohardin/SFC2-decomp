@@ -3,6 +3,13 @@
 
 #include "Tiger/tgthread.h"
 
+// Slot 3, a body the linker folded with others; it lies beside tSndMgr_Miles's functions.
+// FUNCTION: STARFLEETOP 0x0050ed76
+bool tClientThread::mUnknown_0c( void )
+{
+	return field_04;
+}
+
 // FUNCTION: STARFLEETOP 0x0051d97a
 // FUNCTION: STARFLEETOP 0x0051d969
 tClientThread::~tClientThread( void )

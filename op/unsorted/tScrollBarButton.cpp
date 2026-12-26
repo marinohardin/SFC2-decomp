@@ -74,3 +74,6 @@ void tScrollBarButton::vfunction43( tPoint pt )
 	field_180 = 0;
 	field_17C = 0;
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c8e76 ??_EtPushBtn@@WBBA@AEPAXI@Z

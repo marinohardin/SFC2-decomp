@@ -29,6 +29,10 @@ public:
 	// 0x004c9922 (slot 48, ret 4): stores field_17c; calls 0x00686080 when set, else slot 49.
 	virtual void vfunction49( bool a );
 	virtual void vfunction50();	// 0x004c9942
+#ifndef TVARIABLEBTN_WITHOUT_VFUNCTION48	// MATCH-ONLY: as for vfunction48 below; VC6 compiles 0x0048eb9f differently with it
+	// 0x004c990d: tObjBase's slot 7 with the area while field_17c is clear.
+	virtual void vfunction8( const tRect *area );
+#endif
 
 	// The constructor sets it to 1; tVariableBtn's slot 7 (0x004d5084) draws the button only
 	// while it is clear, and calls 0x00686080 instead.

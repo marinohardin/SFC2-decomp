@@ -79,3 +79,6 @@ bool tSFCFireButton::vfunction50()
 tSFCFireButton::~tSFCFireButton()
 {
 }
+
+// The adjustor thunk of the deleting destructor, in another base's vftable.
+// FUNCTION: STARFLEETOP 0x004cad54 ??_EtSFCFireButton@@WBBA@AEPAXI@Z

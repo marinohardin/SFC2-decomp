@@ -51,6 +51,11 @@ tClockWatchdog* tClockWatchdog::scalar_deleting_destructor( unsigned char flags 
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x005c7d0f
+tClockWatchdog::~tClockWatchdog()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005c7d1a
 fn_005c64b0_owner *tClockWatchdog::fn_005c7d1a()
 {

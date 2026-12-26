@@ -51,3 +51,8 @@ tHullGroupSystem* tHullGroupSystem::scalar_deleting_destructor( unsigned char fl
         ::operator delete( this );
     return this;
 }
+
+// FUNCTION: STARFLEETOP 0x00439e55
+tHullGroupSystem::~tHullGroupSystem()
+{
+}

@@ -11,12 +11,12 @@
 #include "unsorted/fn_004321ef_owner.h"
 // The class is in unsorted/fn_004321ef_owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_0045849e_Object.h"
-
-
-
-
-
-
+#include "unsorted/fn_004321e7_owner.h"
+// FUNCTION: STARFLEETOP 0x004321e7
+void fn_004321e7_owner::fn_004321e7()
+{
+	m_string.tString::~tString();
+}
 
 // FUNCTION: STARFLEETOP 0x004321ef
 void fn_004321ef_owner::fn_004321ef(char a1)

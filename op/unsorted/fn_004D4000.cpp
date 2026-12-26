@@ -26,6 +26,7 @@ public:
 #include "unsorted/fn_004d4d08_tree.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100
 #include "unsorted/tVisGroupAsset.h"
+#include "unsorted/c_0092e4a0_Object.h"
 
 void fn_0046abd1( int *param_1, int *param_2 );
 void fn_007364c0( char *aDest, const char *aSource );
@@ -274,6 +275,12 @@ bool tUIStage::fn_004d4648( tVisObject* arg1 )
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x004d467a
+int c_0092e4a0_Object::fn_004d467a( const char *name )
+{
+	return fn_004d406d( name );
+}
+
 // FUNCTION: STARFLEETOP 0x004d4687
 tVisObject* tUIStage::fn_004d4687( long arg1 )
 {
@@ -297,6 +304,13 @@ void tUIStage::fn_004d46e3( long arg1 )
 	tObjBase* object = g_p00c690d0 ? g_p00c690d0->fn_00674750( (int)id ) : 0;
 	if ( object )
 		object->field_0C->fn_0067d870( (tVisObject*)object, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x004d4712
+void tUIStage::fn_004d4712( long arg1 )
+{
+	if ( arg1 )
+		( (tVisObject*)arg1 )->field_0C->fn_0067d870( (tVisObject*)arg1, 0 );
 }
 
 // FUNCTION: STARFLEETOP 0x004d4728
@@ -433,6 +447,13 @@ fn_004d3ef7_object* tUIStage::fn_004d4a02( long arg1, long arg2, long arg3, long
 		}
 	}
 	return object;
+}
+
+// FUNCTION: STARFLEETOP 0x004d4a9e
+bool tUIStage::fn_004d4a9e( long arg1 )
+{
+	fn_004d459c( arg1 );
+	return true;
 }
 
 // Writes the name with the prefix of the player's race before it.

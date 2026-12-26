@@ -53,6 +53,17 @@ void fn_0053e29e_use( tDateAndTime& a, const tDateAndTime& b )
 	(a.*assign)( b );
 }
 
+// The compiler's implicit copy assignment of tStreamable.
+// FUNCTION: STARFLEETOP 0x0053e2b9 ??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z
+//
+
+// MATCH-ONLY: never called; taking the address makes the compiler emit the assignment above.
+void fn_0053e2b9_use( nDataStore::tStreamable& a, const nDataStore::tStreamable& b )
+{
+	nDataStore::tStreamable& (nDataStore::tStreamable::*assign)( const nDataStore::tStreamable& ) = &nDataStore::tStreamable::operator=;
+	(a.*assign)( b );
+}
+
 namespace std
 {
 template<> inline void _Construct( tCharacterScore* _P, const tCharacterScore& _V );

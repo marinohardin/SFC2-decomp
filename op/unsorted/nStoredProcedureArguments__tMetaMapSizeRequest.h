@@ -15,6 +15,7 @@ namespace nStoredProcedureArguments
 	class tMetaMapSizeRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		tMetaMapSizeRequest();	// 0x0054e0c8
 		// HYPOTHESIS: the reply address, as tGetNewsRequest takes it.
 		tMetaMapSizeRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 );
 

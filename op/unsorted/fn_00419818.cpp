@@ -168,12 +168,11 @@ void tEntityShip::fn_00419aa0(int aKind)
 #include "unsorted/fn_00419be0_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
 
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x00419bd3
+void fn_00419be0_owner::fn_00419bd3(int aValue)
+{
+	m_a08 = aValue;
+}
 
 // FUNCTION: STARFLEETOP 0x00419be0
 int fn_00419be0_owner::fn_00419be0()
@@ -264,6 +263,15 @@ void tEntityShip::vfunction25(tID aID)
 
 void fn_007364c0(char *aDest, const char *aSource);
 extern char g_0083d19c[];
+
+// HYPOTHESIS: the class of the object at 0x14 declares only its destructor; the byte at 0x5c is
+// reached by offset.
+// FUNCTION: STARFLEETOP 0x00419d71
+void tEntityShip::fn_00419d71(char aFlag)
+{
+	if (fField14)
+		((char *)fField14)[0x5c] = aFlag;
+}
 
 // HYPOTHESIS: a tEntityShip member, by the string at 0x87d it sets; a name with the two-character
 // prefix at 0x0083d19c loses a trailing digit.

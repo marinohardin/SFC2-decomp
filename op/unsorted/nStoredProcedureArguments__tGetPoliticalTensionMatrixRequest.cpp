@@ -8,6 +8,16 @@
 
 using namespace nStoredProcedureArguments;
 
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0054e29f
+tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixRequest()
+{
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x0054e2b1
 tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
 {

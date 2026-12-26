@@ -101,6 +101,20 @@ template<> const std::num_get<char, fn_004055d4_Iter>& use_facet(const std::loca
 }
 }
 
+// The library's own falsename and truename, as its header writes them.
+// MATCH-ONLY: specializations, so that they have a line here to claim.
+// FUNCTION: STARFLEETOP 0x00405f49
+template<> std::string std::numpunct<char>::falsename() const
+{
+    return (do_falsename());
+}
+
+// FUNCTION: STARFLEETOP 0x00405f60
+template<> std::string std::numpunct<char>::truename() const
+{
+    return (do_truename());
+}
+
 // FUNCTION: STARFLEETOP 0x00405f77
 template<> std::string& std::string::assign(size_type _N, char _C)
 {

@@ -10,6 +10,23 @@
 
 #include "unsorted/fn_0054c6bb_vector.h"
 
+// HYPOTHESIS: a signed byte getter of a class that is not identified (no vtable slot, no caller
+// recorded), so it is written as a __fastcall function taking the object.
+// FUNCTION: STARFLEETOP 0x0054c645
+int __fastcall fn_0054c645( const void* pObject )
+{
+	return *( (const signed char*)pObject + 0x18 );
+}
+
+// HYPOTHESIS: a signed byte getter of a class that is not identified (no vtable slot, no caller
+// recorded), so it is written as a __fastcall function taking the object.
+// FUNCTION: STARFLEETOP 0x0054c64a
+int __fastcall fn_0054c64a( const void* pObject )
+{
+	return *( (const signed char*)pObject + 0x19 );
+}
+
+
 
 
 

@@ -17,6 +17,8 @@ public:
 	bool vfunction19(int);
 	// HYPOTHESIS: a vtable slot that answers true.
 	bool fn_004350bb();
+	// HYPOTHESIS: answers false; the body is shared by other vftables.
+	bool fn_0046c44f();
 	// 0x00637810: answers true; the body is shared by several vftables.
 	bool fn_00637810();
 

@@ -29,3 +29,6 @@ void tRadioGroup::vfunction21(int n)
 
 // The implicit destructor.
 // FUNCTION: STARFLEETOP 0x004bf048 ??1tRadioGroup@@UAE@XZ
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004bf510 ??_EtRadioGroup@@WNE@AEPAXI@Z

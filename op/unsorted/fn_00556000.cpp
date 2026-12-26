@@ -62,6 +62,28 @@ public:
 	void fn_0055664e( unsigned int count ) { ((std::vector< float >*)this)->reserve( count ); }
 };
 
+// HYPOTHESIS: the class is unknown; only the double the getter returns is declared.
+class fn_00556587_owner
+{
+public:
+	double fn_00556587();
+
+	char m_00[0x40];
+	double m_40;
+};
+
+// FUNCTION: STARFLEETOP 0x00556587
+double fn_00556587_owner::fn_00556587()
+{
+	return m_40;
+}
+
+// FUNCTION: STARFLEETOP 0x0055658b
+const nDatabase::tID& tShip::fn_0055658b() const
+{
+	return field_0x48;
+}
+
 // HYPOTHESIS: the SDK's template stream operators for vectors, instanced for a vector of floats
 // held as fn_005717f7_vector; the bodies are the templates'.
 // FUNCTION: STARFLEETOP 0x0055658f

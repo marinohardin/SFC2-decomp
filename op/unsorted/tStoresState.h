@@ -78,13 +78,13 @@ public:
 		long fn_00451c03();
 		long fn_00451c18();
 		short fn_00451c2d();
-		// HYPOTHESIS: unclaimed; 0x005ee4d5 sign-extends its result from 16 bits.
+		// HYPOTHESIS: 0x005ee4d5 sign-extends its result from 16 bits.
 		short fn_00451c40();
 		short fn_00451c45();
 		long fn_00451d07( long value );
 		long fn_00451dcd( long value );
-		// HYPOTHESIS: unclaimed; each answers the value it allows in place of the one asked for.
-		char fn_00451b29( long value );
+		// HYPOTHESIS: each answers the value it allows in place of the one asked for.
+		long fn_00451b29( long value );
 		short fn_00451b40( long value );
 		void fn_00451904( long count );
 		long fn_0045193a( long count );
@@ -131,6 +131,10 @@ public:
 		void vfunction3( nDataStore::tInput& input );
 		// HYPOTHESIS: a rate by index; 0x0045147a multiplies a fighter's value by it.
 		double fn_0045139e( long index );
+		// HYPOTHESIS: the same for the rates at +0x30, and the setters of the two arrays.
+		double fn_004513a9( long index );
+		void fn_004513b4( long index, double value );
+		void fn_004513c3( long index, double value );
 		// Finds a fighter by name, steps by -1, 0 or 1 to a neighbour in the list (it wraps) and
 		// writes that one's name and value back.
 		bool fn_004513d2( std::string& name, long* value, long step );

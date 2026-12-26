@@ -751,6 +751,9 @@ class tgSoundPart : public tSoundPart
 public:
     tgSoundPart();
     void* scalar_deleting_destructor(unsigned char flags);
+#ifdef TGSOUNDPART_FN_0043571B
+    void fn_0043571b();    // MATCH-ONLY: only unsorted/tgSoundPart.cpp declares it.
+#endif
     virtual iTruth mIsReady();
     virtual void mActivate();
     virtual void mDeactivate();

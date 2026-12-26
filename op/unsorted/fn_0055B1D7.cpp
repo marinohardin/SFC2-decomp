@@ -205,11 +205,11 @@ fn_0055b36d_tree::iterator fn_0055b36d_tree::erase( iterator first, iterator las
 	}
 }
 
-// HYPOTHESIS: the two trees' node values, at +0xc; only their destroying calls are known.
-struct fn_0055bf76_value
-{
-	void fn_0055bf76();
-};
+#include "unsorted/fn_0055bf76_value.h"
+
+
+
+
 
 #include "unsorted/fn_0055dd78_erase.h"
 

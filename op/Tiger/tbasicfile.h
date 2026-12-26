@@ -61,6 +61,7 @@ public:
 #ifdef TBASICFILE_OWN_UNIT
 // MATCH-ONLY: out of the class for the claim; unsorted/tBasicFile.cpp emits it.
 // FUNCTION: STARFLEETOP 0x0050ba24
+// FUNCTION: STARFLEETOP 0x0050ba1d
 inline tBasicFile::~tBasicFile( void )
 {
 }

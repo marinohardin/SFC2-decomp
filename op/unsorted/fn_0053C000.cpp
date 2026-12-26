@@ -25,6 +25,7 @@ template<> std::vector< fn_0053bf12_elem >::iterator std::vector< fn_0053bf12_el
 template<> void std::vector< fn_0053bf12_elem >::reserve( size_type _N );
 
 template<> tAllocatedClass* tClassAllocator<tPoliticalTensionMatrix>::mAllocate();
+template<> void tClassAllocator<tPoliticalTensionMatrix>::mAssignAllocID( iAllocatorID allocID );
 
 // FUNCTION: STARFLEETOP 0x0053c136
 template<>
@@ -44,6 +45,15 @@ tAllocatedClass* tClassAllocator<tPoliticalTensionMatrix>::mAllocate()
 	pClass->mSetAllocatorID( fAllocID );
 
 	return pClass;
+}
+
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0053c1bb
+template<>
+void tClassAllocator<tPoliticalTensionMatrix>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
 }
 
 #include "Common/DataStore/DataStoreOutput.h"

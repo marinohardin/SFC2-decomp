@@ -22,3 +22,6 @@ tChargeRateBar::~tChargeRateBar()
 	fn_004d35bf( "DesireChargeRate", false );
 	fn_004d35bf( "ChargeRate", false );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c157b ??_EtChargeRateBar@@WOE@AEPAXI@Z

@@ -334,7 +334,37 @@ template<> void _Sort_0( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, t
 		_Insertion_sort(_F, _F + _SORT_MAX);
 		for (_F += _SORT_MAX; _F != _L; ++_F)
 			_Unguarded_insert(_F, tEmpireEconomicStatus(*_F)); }}
+}
 
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005bd4c4
+void fn_005bd4c4()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005bd4d0
+void fn_005bd4d0()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005bd4dc
+void fn_005bd4dc()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005bd4e8
+void fn_005bd4e8()
+{
+	atexit(fn_004bd431);
+}
+
+namespace std
+{
 // FUNCTION: STARFLEETOP 0x005bd4f4
 template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
 	{for (; _SORT_MAX < _L - _F; )

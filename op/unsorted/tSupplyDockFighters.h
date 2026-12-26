@@ -40,6 +40,8 @@ public:
 	std::string fn_0048719b( std::string name );
 	std::string fn_00487236( std::string name );
 
+	virtual bool fn_004c788a( long arg1, long arg2 );	// 0x004c788a, slot 19
+
 	long m7c[4];
 	long m8c[4];
 };

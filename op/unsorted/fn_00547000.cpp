@@ -145,6 +145,7 @@ fn_0040651e_type* tNewsStory::fn_00547450( int ascii ) const
 }
 
 template<> tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate();
+template<> void tClassAllocator<tNewsStory>::mAssignAllocID( iAllocatorID allocID );
 
 // HYPOTHESIS: the SDK's allocator idiom for the news story class (its global is in
 // unsorted/fn_00546000.cpp).
@@ -167,7 +168,34 @@ tAllocatedClass* tClassAllocator<tNewsStory>::mAllocate()
 
 	return pClass;
 }
-template<> tAllocatedClass* tClassAllocator<tNotify>::mAllocate();
+
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054751a
+template<>
+void tClassAllocator<tNewsStory>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
+}
+#include <stdlib.h>
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not
+// defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00547570
+void fn_00547570()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0054757c
+void fn_0054757c()
+{
+	atexit(fn_004bd431);
+}
+
+template<> tAllocatedClass* tClassAllocator<tNotify>::mAllocate(); template<> void tClassAllocator<tNotify>::mAssignAllocID( iAllocatorID allocID );
 // HYPOTHESIS: the SDK's allocator idiom for the notify class; the global sits at 0x00c384e0
 // and its constructor is 0x00547a2f.
 // FUNCTION: STARFLEETOP 0x0054759a

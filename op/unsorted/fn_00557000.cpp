@@ -204,6 +204,13 @@ tAuctionItem& fn_00557334_map::fn_00557334(const nDatabase::tID& key)
 	return ((fn_005572ff_Pair*)&r.first._Node()->_Value)->second;
 }
 
+// HYPOTHESIS: the tree's clear.
+// FUNCTION: STARFLEETOP 0x005573b7
+void fn_00556ae8_tree::fn_005573b7()
+{
+	erase( iterator( m_head->left ), iterator( m_head ) );
+}
+
 // FUNCTION: STARFLEETOP 0x005573cb
 fn_005572ff_Pair::fn_005572ff_Pair(const nDatabase::tID& a, const tAuctionItem& b)
 	: first(a), second(b)

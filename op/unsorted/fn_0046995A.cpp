@@ -14,6 +14,13 @@
 #include "Tiger/tstring.h"
 #include <string.h>
 
+// HYPOTHESIS: the low byte of the count of nested pauses; the callers test it as a flag.
+// FUNCTION: STARFLEETOP 0x0046995a
+bool fn_0090db88_owner::fn_0046995a()
+{
+	return *(bool *)&m_20;
+}
+
 // FUNCTION: STARFLEETOP 0x0046995e
 void fn_0090db88_owner::fn_0046995e()
 {

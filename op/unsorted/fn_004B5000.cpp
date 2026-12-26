@@ -12,6 +12,7 @@
 class fn_004d3ef7_object;
 fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 long fn_004d33a8( long arg1, long arg2 );
+void fn_004d3306( long arg1 );
 void fn_004d353e( long arg1, long arg2 );
 
 extern tEntityMgr g_008e1060;
@@ -70,6 +71,15 @@ bool tVarButtonGroup::fn_004b54ba()
 		return true;
 	}
 	return false;
+}
+
+// HYPOTHESIS: a character array at 0x00853180; its contents and name are not known.
+extern char g_00853180[];
+
+// FUNCTION: STARFLEETOP 0x004b54d6
+void fn_004b54d6()
+{
+	fn_004d3306( (long)g_00853180 );
 }
 
 // FUNCTION: STARFLEETOP 0x004b54e2

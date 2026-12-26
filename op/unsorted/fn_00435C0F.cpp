@@ -6,13 +6,13 @@
 #include "Tiger/tFSCookiePart.h"
 #include "Tiger/twCoopThreadPart.h"
 #include "unsorted/tChannelGroupManagerPart.h"
-#include "unsorted/fn_00435af6_Object.h"
+#include "unsorted/twView3DMgrDLL.h"
 #include "unsorted/tList_00436293.h"
 #include "unsorted/tQueue_twQueueName.h"
 
 class twQueueName;
 
-extern fn_00435af6_Object g_008ff168;
+extern twView3DMgrDLL g_008ff168;
 extern tChannelGroupManagerPart g_00903b40;
 extern twCoopThreadPart g_00903d90;
 // HYPOTHESIS: globals no unit defines yet; only their addresses are used here, so their types

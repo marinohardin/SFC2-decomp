@@ -45,3 +45,16 @@ void tGetCharacterPrestige::fn_00561d18( const nDataStore::tBuffer* pBuffer )
 	}
 	field_1c->fn_00714020( request.vfunction8().Get(), ( (tString&)request ).mStrLen(), &response );
 }
+
+#include "Common/MemberCallback.h"
+#include "unsorted/tServerListAquisition.h"
+#include "unsorted/tState_CampaignSelector.h"
+
+// The SDK's template body, written out as this instance's explicit specialization so that the
+// annotation names the one instance.
+// FUNCTION: STARFLEETOP 0x00561e8d
+template<>
+void tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >::Callback( const tServerListAquisition::tServerInfo& result )
+{
+	(fpMemberClass->*fpMemberFunction)( result );
+}

@@ -12,6 +12,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/fn_00486000_value.h"
+#include "unsorted/fn_00485d7f_tree.h"
 
 // The increment of the tree of unsorted/fn_00486000.cpp's map (0x00486096).
 typedef std::map<nDatabase::tID, fn_00486000_value>::_Imp fn_0048605e_tree;
@@ -183,6 +184,13 @@ tStoresState::tItemRates &fn_0055a62f_tree::fn_0055a54c(const nDatabase::tID &_K
 {
 	_Pairib _Ib = fn_0055a62f(fn_0055a5dd_Pair(_Kv, tStoresState::tItemRates()).first);
 	return (*reinterpret_cast<tStoresState::tItemRates *>(reinterpret_cast<char *>(_Ib.first._Ptr) + 0x20));
+}
+
+// FUNCTION: STARFLEETOP 0x0055a5c9
+void fn_0055a62f_tree::fn_0055a5c9()
+{
+	fn_00485d7f_tree* tree = (fn_00485d7f_tree*)this;
+	tree->fn_00485d7f( tree->begin(), fn_00485d7f_tree::iterator( tree->m_head ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0055a5dd

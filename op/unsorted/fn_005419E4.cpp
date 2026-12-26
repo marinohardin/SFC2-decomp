@@ -20,20 +20,34 @@ extern template class tSingleAccessWrapper< std::vector< int > >;
 tSettings* fn_005d481f();
 
 #include "unsorted/fn_005419ed_owner.h"
+#include "unsorted/fn_0053434b_object.h"
 
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the low bit of what 0x0053434b reads from the element.
+// FUNCTION: STARFLEETOP 0x005419e4
+bool fn_005419e4_entry::fn_005419e4() const
+{
+	return ( ( (const fn_0053434b_object*)this )->fn_0053434b() & 1 ) != 0;
+}
 // FUNCTION: STARFLEETOP 0x005419ed
 nDatabase::tID fn_005419ed_owner::fn_005419ed() const
 {
 	return m_0c;
+}
+
+// HYPOTHESIS: the owning class is not known; only the float at +0x48 is read.
+class fn_00541a1a_owner
+{
+public:
+	float fn_00541a1a() const;
+
+	char	pad_00[0x48];
+	float	field_48;
+};
+
+// FUNCTION: STARFLEETOP 0x00541a1a
+float fn_00541a1a_owner::fn_00541a1a() const
+{
+	return field_48 * 100.0f;
 }
 
 extern "C" int atexit(void (*func)(void));

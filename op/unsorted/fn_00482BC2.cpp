@@ -181,6 +181,20 @@ tShipSystemMask fn_00482eef_Object::fn_00482f85( int a, int b )
 	return ((tSkirmConnector *)this)->field_534[a * 3 + (char)b];
 }
 
+// HYPOTHESIS: the class is taken from the unit and the offset of field_1a8.
+// FUNCTION: STARFLEETOP 0x00482fb6
+void tSkirmConnector::fn_00482fb6( int index, int value )
+{
+	field_1a8[index] = value;
+}
+
+// HYPOTHESIS: the class is taken from the unit and the offset of field_1a8.
+// FUNCTION: STARFLEETOP 0x00482fc8
+int tSkirmConnector::fn_00482fc8( int index )
+{
+	return field_1a8[index];
+}
+
 // HYPOTHESIS: clears a team's ship.
 // FUNCTION: STARFLEETOP 0x00482fd6
 void tSkirmConnector::fn_00482fd6( int team, int slot )

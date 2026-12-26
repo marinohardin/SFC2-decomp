@@ -3,6 +3,7 @@
 // MATCH-ONLY: this unit sees tMapFrame's base (the header says why the others do not).
 #define TMAPFRAME_FROM_TOBJBASE
 #include "unsorted/tMapDisplay__tMapFrame.h"
+#include "unsorted/tApplication.h"
 
 // FUNCTION: STARFLEETOP 0x0046c3ed
 tMapDisplay::tMapFrame::tMapFrame( fn_0046b6ac_Object* owner )
@@ -28,6 +29,13 @@ int tObjBase::vfunction10()
 		return 1;
 	}
 	return 0;
+}
+
+// HYPOTHESIS: the class is the one the symbol table gives for the vftable slot.
+// FUNCTION: STARFLEETOP 0x0046c44f
+bool tApplication::fn_0046c44f()
+{
+	return false;
 }
 
 // HYPOTHESIS: the data at 0x00c692a8 is a global object of unknown type.
@@ -61,5 +69,8 @@ tRect tObjBase::vfunction34( tRect r )
 
 // The compiler-made deleting destructors of the frame and of its base.
 // FUNCTION: STARFLEETOP 0x0046c4a0 ??_GtMapFrame@tMapDisplay@@UAEPAXI@Z
+
+// The frame's implicit destructor, which only stores the base's vftable.
+// FUNCTION: STARFLEETOP 0x0046c4bc ??1tMapFrame@tMapDisplay@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0046c4c3 ??_GtObjBase@@UAEPAXI@Z

@@ -17,3 +17,6 @@ inline tButton::~tButton()
 tValueBtn::~tValueBtn()
 {
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c246d ??_EtValueBtn@@WBBA@AEPAXI@Z

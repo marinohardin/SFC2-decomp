@@ -26,6 +26,9 @@ public:
 	void fn_00482f07( int team, char slot, bool value );
 	void fn_00482f3b( int team, char slot, tShipSystemMask mask );
 	void fn_00482fd6( int team, int slot );
+	// HYPOTHESIS: set and get one of the six numbers; no caller is recovered.
+	void fn_00482fb6( int index, int value );
+	int fn_00482fc8( int index );
 	// HYPOTHESIS: gives a team its race's default ship; no caller is recovered.
 	void fn_0048301f( int team, int race );
 	// HYPOTHESIS: takes a team's index, 1 to 5; 0x00482d9a calls 0x004831f7 for team 0.

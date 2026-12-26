@@ -10,3 +10,11 @@ tFlasher* fn_004c451a_use()
 {
 	return new tFlasher;
 }
+
+// MATCH-ONLY: a local beside a call, so that the unwind code takes the destructor out of line
+// and the compiler emits 0x004c4513 here; the deleting destructor alone expands it.
+void fn_004c4513_use()
+{
+	tFlasher flasher;
+	fn_004c451a_use();
+}

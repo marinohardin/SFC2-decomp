@@ -284,3 +284,6 @@ void tA3WeaponButton::fn_004d683d(int param_1, int param_2)
 		field_204[param_1]->vfunction51(param_2);
 	}
 }
+
+// The adjustor thunk of the deleting destructor, in the other base's vftable.
+// FUNCTION: STARFLEETOP 0x004d6e94 ??_EtA3WeaponButton@@WBBA@AEPAXI@Z

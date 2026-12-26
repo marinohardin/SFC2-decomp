@@ -30,6 +30,14 @@ extern "C" int atexit(void (*func)(void));
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004b669e is not defined in a unit yet.
 void fn_004b669e();
 
+// Frees the sprite's image (slot 2).
+// FUNCTION: STARFLEETOP 0x004b6642
+void fn_00919f00_object::fn_004b6642()
+{
+	tGLSprite *sprite = &field_00;
+	sprite->mDone();
+}
+
 // FUNCTION: STARFLEETOP 0x004b666e
 tTexBmpZip::tTexBmpZip( tZipInfoMgr *zipInfoMgr )
 {

@@ -122,6 +122,10 @@ class tgFileSystemPart: public tPart
 public:
 	// FUNCTION: STARFLEETOP 0x00620fa0
 	GenAbstractBinding( tgFileSystemPart );
+#ifdef TGFILESYSTEMPART_INLINE_DESTRUCTOR
+	// MATCH-ONLY: written out inline so that unsorted/tgFileSystemPart.cpp expands it.
+	virtual ~tgFileSystemPart() {}
+#endif
 
 	virtual tVolIterator	mGetVolIterator( tSession session ) = 0;
 	virtual tVolume			mGetNamedVolume( tSession session, tString name ) = 0;

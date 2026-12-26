@@ -19,6 +19,9 @@ public:
 	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
+	// 0x004f78bb and 0x004f78c3 clear and read field_2c8.
+	virtual bool vfunction9();
+	virtual void vfunction11();
 	// HYPOTHESIS: a member of this class (it lies between the class's other functions).
 	void fn_004f798e(tView3D *view, float angle, float t);
 	// HYPOTHESIS: a member too (it pops its own arguments and never reads this).

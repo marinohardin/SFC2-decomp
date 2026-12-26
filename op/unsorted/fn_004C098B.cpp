@@ -38,3 +38,6 @@ tAmbientLightBar *fn_004c0a12()
 {
 	return new tAmbientLightBar;
 }
+
+// The adjustor thunk of tDragBar's deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c1591 ??_EtDragBar@@WOE@AEPAXI@Z

@@ -134,13 +134,23 @@ struct tPoint
 
 	tPoint() {}
 
+// MATCH-ONLY: the unit that claims the out-of-line copy sees the body outside the class.
+#if defined( TPOINT_CTOR_CLAIMED )
+	tPoint( short _x, short _y );
+#else
 	tPoint( short _x, short _y ) : x( _x ), y( _y ) {}
+#endif
 	tPoint( const tPoint& point );
 };
 
 // The copy is out of line in the exe at 0x004c1d5f (a COMDAT, first emitted by tDropList's unit,
 // where 0x004c1b21 passes a tPoint by value); 0x0068c7e0 and 0x00694980 call it too.
 inline tPoint::tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
+
+#if defined( TPOINT_CTOR_CLAIMED )
+// FUNCTION: STARFLEETOP 0x005e0d3a
+inline tPoint::tPoint( short _x, short _y ) : x( _x ), y( _y ) {}
+#endif
 
 #endif	// tbasic_tPoint_h
 

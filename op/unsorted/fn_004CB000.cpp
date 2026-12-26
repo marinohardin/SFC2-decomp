@@ -403,6 +403,12 @@ fn_004cb90a_tree::iterator fn_004cb90a_tree::fn_004cb68b( iterator it )
 		( (fn_00425066_value*)( (char*)y + 0xc ) )->~fn_00425066_value() )
 }
 
+// FUNCTION: STARFLEETOP 0x004cb8f6
+void fn_004cb90a_tree::fn_004cb8f6()
+{
+	fn_004cb90a( iterator( mHead->left ), iterator( mHead ) );
+}
+
 // FUNCTION: STARFLEETOP 0x004cb90a
 fn_004cb90a_tree::iterator fn_004cb90a_tree::fn_004cb90a( iterator first, iterator last )
 {

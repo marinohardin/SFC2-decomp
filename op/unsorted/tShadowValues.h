@@ -42,7 +42,7 @@ public:
 class tShadowFloat : public tNotifiee
 {
 public:
-	tShadowFloat() { m08 = 0; }
+	tShadowFloat();
 	virtual void vfunction1( long param_1 );
 	// HYPOTHESIS: slot 2 sets the target; tActualPlayer::vfunction27 passes 0 to it. The
 	// shared body is 0x004a037a.
@@ -50,6 +50,12 @@ public:
 
 	tMinMaxFloat *m08;
 };
+
+// FUNCTION: STARFLEETOP 0x004a03bc
+inline tShadowFloat::tShadowFloat()
+{
+	m08 = 0;
+}
 
 // tShadowDragBar (RTTI, vtable 0x007a0e34): a tShadowFloat that copies only the value, and only
 // on code 3.
@@ -66,7 +72,7 @@ class tShadowGaugeStr : public tShadowFloat
 public:
 	tShadowGaugeStr() { m0c[0] = 0; }
 	virtual void vfunction1( long param_1 );
-	virtual void vfunction4( const char *param_1 ) { strcat( m0c, param_1 ); }
+	virtual void vfunction4( const char *param_1 );
 
 	char m0c[0x48];
 };
@@ -89,12 +95,18 @@ public:
 class tShadowTStr : public tNotifiee
 {
 public:
-	tShadowTStr() { m08[0] = 0; }
+	tShadowTStr();
 	virtual void vfunction1( long param_1 );
-	virtual void vfunction3( const char *param_1 ) { strcat( m08, param_1 ); }
+	virtual void vfunction3( const char *param_1 );
 
 	char m08[0x48];
 };
+
+// FUNCTION: STARFLEETOP 0x004a03cd
+inline tShadowTStr::tShadowTStr()
+{
+	m08[0] = 0;
+}
 
 // tShadowIntStr (RTTI, vtable 0x007a0dcc): a tShadowTStr showing a tValue<long>.
 class tShadowIntStr : public tShadowTStr
@@ -117,13 +129,20 @@ public:
 class tRadioShadow : public tNotifiee
 {
 public:
-	tRadioShadow() { m08[0] = 0; m51[0] = 0; }
+	tRadioShadow();
 	virtual void vfunction3( const char *param_1, const char *param_2, long param_3 );
 
 	char m08[0x49];
 	char m51[0x49];
 	long m9c;
 };
+
+// FUNCTION: STARFLEETOP 0x004a041e
+inline tRadioShadow::tRadioShadow()
+{
+	m08[0] = 0;
+	m51[0] = 0;
+}
 
 // FUNCTION: STARFLEETOP 0x004a0432
 inline void tRadioShadow::vfunction3( const char *param_1, const char *param_2, long param_3 )
@@ -140,7 +159,7 @@ class tShadowMinMaxRadio : public tRadioShadow
 {
 public:
 	virtual void vfunction1( long param_1 );
-	virtual void vfunction4( tMinMaxInt *param_1 ) { ma0 = param_1; }
+	virtual void vfunction4( tMinMaxInt *param_1 );
 
 	tMinMaxInt *ma0;
 };
@@ -180,7 +199,7 @@ public:
 class tShadowTrans : public tNotifiee
 {
 public:
-	tShadowTrans() { m18 = 0; }
+	tShadowTrans();
 	virtual void vfunction1( long param_1 );
 	virtual void vfunction3( tValue<tTransData> *param_1 ) { m18 = param_1; }
 
@@ -191,6 +210,12 @@ public:
 	tTransData m08;
 	tValue<tTransData> *m18;
 };
+
+// FUNCTION: STARFLEETOP 0x004a0471
+inline tShadowTrans::tShadowTrans()
+{
+	m18 = 0;
+}
 
 typedef char tShadowTrans_size_is_0x1c[ sizeof( tShadowTrans ) == 0x1c ? 1 : -1 ];
 typedef char tShadowInt_size_is_0xc[ sizeof( tShadowInt ) == 0xc ? 1 : -1 ];

@@ -5,6 +5,7 @@
 #include "unsorted/tFx_ADDBlast.h"
 #include "unsorted/tFx_MineBlast.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tAuctionItem.h"
 
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -95,6 +96,20 @@ void tEntity_ADDBlast::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ec85(8, &field_0x88, s, mode, "fBirthTime");
 	fn_0040eb35(&field_0x98, s, mode, "fScale");
 	fn_0040e691(s);
+}
+
+// HYPOTHESIS: one-line setters the linker shares, also in slots 23 and 24 of the blast's
+// vftable; defined on the class their callers name.
+// FUNCTION: STARFLEETOP 0x00420f2f
+void tAuctionItem::fn_00420f2f( int value )
+{
+	fInt_9c = value;
+}
+
+// FUNCTION: STARFLEETOP 0x00420f3c
+void tAuctionItem::fn_00420f3c( int32u value )
+{
+	fInt_a0 = value;
 }
 
 // FUNCTION: STARFLEETOP 0x00420f49

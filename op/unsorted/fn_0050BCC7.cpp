@@ -29,6 +29,14 @@ struct fn_0050bcd4_entry
 	long field_4;
 };
 
+// FUNCTION: STARFLEETOP 0x0050bcc7
+fn_0050bcd4_object::fn_0050bcd4_object()
+{
+	field_0 = 0;
+	field_4 = 0;
+	field_8 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0050bcd4
 fn_0050bcd4_object::~fn_0050bcd4_object()
 {

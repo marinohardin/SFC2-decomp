@@ -24,6 +24,10 @@ typedef std::istreambuf_iterator<char, std::char_traits<char> > fn_004055d4_Iter
 const std::numpunct<char>& fn_004060d8(const std::locale& _L, const std::numpunct<char>*, bool _Cfacet);
 int fn_0040619c(fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, size_t _N, const char* _S);
 
+// Defined in fn_00405000.cpp (0x00405f49, 0x00405f60).
+template<> std::string std::numpunct<char>::falsename() const;
+template<> std::string std::numpunct<char>::truename() const;
+
 // Defined below (0x004058c8), after the do_get overloads that call it.
 template<> inline int std::num_get<char, fn_004055d4_Iter>::_Getifld(char* _Ac, fn_004055d4_Iter& _F, fn_004055d4_Iter& _L, std::ios_base::fmtflags _Fl, const std::locale& _Loc);
 

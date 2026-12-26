@@ -28,14 +28,14 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 	return ( _P );
 }
 
-// HYPOTHESIS: a 20-byte value whose destructor is 0x005ccf51, keyed by a 4-byte integer; its members
-// are not recovered.
-struct fn_005ccf51_value
-{
-	long first;
-	char m04[0x10];
-	~fn_005ccf51_value();
-};
+// The value of the tree below is in unsorted/fn_005ccf51_value.h; empty lines keep the line numbers.
+#include "unsorted/fn_005ccf51_value.h"
+
+
+
+
+
+
 
 struct fn_005cd8af_kfn
 {

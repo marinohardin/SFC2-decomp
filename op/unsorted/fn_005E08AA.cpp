@@ -1,5 +1,6 @@
 // Unit:      unsorted/fn_005E08AA.cpp
 
+#define TPOINT_CTOR_CLAIMED	// MATCH-ONLY: 0x005e0d3a is claimed on the constructor (unsorted/tVisObject.h)
 #include <math.h>
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tHexPoint.h"

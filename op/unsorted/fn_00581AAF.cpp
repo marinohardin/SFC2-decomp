@@ -20,6 +20,23 @@ namespace std
 template<> void _Random_shuffle( char* _F, char* _L, int* );
 };
 
+// HYPOTHESIS: the owner is unknown; it calls two functions on its own address. The symbol table
+// labels both as tID's destructor, but that symbol is 0x006fa430, so they keep their addresses.
+class fn_00581aaf_object
+{
+public:
+	void fn_00581aaf();
+	void fn_00581eb2();
+	void fn_00582480();
+};
+
+// FUNCTION: STARFLEETOP 0x00581aaf
+void fn_00581aaf_object::fn_00581aaf()
+{
+	fn_00581eb2();
+	fn_00582480();
+}
+
 // Adds each character to the mission's profile and gives it the team whose slot is its own.
 // HYPOTHESIS: the object at +0x10 is the procedure tTaskAssignTeams takes at +0x0c; the casts name
 // the classes the members' functions are claimed on.

@@ -9,7 +9,12 @@
 namespace nStoredProcedureArguments
 {
 
-// The destructor is the compiler's own; the deleting destructor is written out.
+// FUNCTION: STARFLEETOP 0x0055febf
+tCampaignInfoRequest::tCampaignInfoRequest()
+{
+}
+
+// The deleting destructor is written out.
 // FUNCTION: STARFLEETOP 0x0055fed1
 tCampaignInfoRequest* tCampaignInfoRequest::scalar_deleting_destructor( unsigned char flags )
 {
@@ -22,6 +27,11 @@ tCampaignInfoRequest* tCampaignInfoRequest::scalar_deleting_destructor( unsigned
 // FUNCTION: STARFLEETOP 0x0055feed
 tCampaignInfoRequest::tCampaignInfoRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0055ff41
+tCampaignInfoRequest::~tCampaignInfoRequest()
 {
 }
 

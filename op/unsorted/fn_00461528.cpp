@@ -145,3 +145,6 @@ void fn_0046191b()
 {
     atexit(fn_004bd431);
 }
+
+// The adjustor thunk of the deleting destructor, in the stream base's vftable.
+// FUNCTION: STARFLEETOP 0x00461927 ??_EtCampaignInfo@@W7AEPAXI@Z

@@ -280,11 +280,11 @@ void fn_005d9281_tree::fn_005d9411(node *n)
 
 // HYPOTHESIS: the value a node of fn_005d92b9_object holds at +0x0c; 0x005d6a66 destroys it
 // in place.
-class fn_005d6a66_value
-{
-public:
-    void fn_005d6a66();
-};
+#include "unsorted/fn_005d6a66_value.h"
+
+
+
+
 
 // HYPOTHESIS: the library's red-black tree erase; 0x00556fd0 and 0x00558526 are its left
 // and right rotations. The tree is the one fn_006E3000.cpp names fn_005d9441_tree.
