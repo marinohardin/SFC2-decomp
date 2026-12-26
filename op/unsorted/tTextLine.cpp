@@ -16,13 +16,12 @@
 
 // The classes are in unsorted/tTextLine.h; empty lines keep the line numbers.
 #include "unsorted/tTextLine.h"
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "Tiger/tUniFont.h"
 
+extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 
-
-
-
-
-
+short fn_0068baa0( tUniFont *font );
 
 
 
@@ -99,6 +98,37 @@ tTextLine::~tTextLine()
 {
 	for ( std::vector<tTextSegment *>::iterator it = field_10.begin(); it != field_10.end(); ++it )
 		delete *it;
+}
+
+// Grows the line's height, base line and width for a segment, and the height and base line for a
+// text's settings, which the line keeps when it has none yet.
+// HYPOTHESIS: a is the address of the segment and b that of the settings (fn_0068bb30_State).
+// FUNCTION: STARFLEETOP 0x0068bc40
+void tTextLine::fn_0068bc40( int a, int b )
+{
+	const tTextSegment *segment = (const tTextSegment *)a;
+	const fn_0068bb30_State *state = (const fn_0068bb30_State *)b;
+	if ( !state && !segment )
+		return;
+	if ( segment )
+	{
+		if ( (unsigned short)segment->field_34 > field_06 )
+			field_06 = segment->field_34;
+		if ( segment->field_36 > field_20 )
+			field_20 = segment->field_36;
+		field_08 += segment->field_32;
+	}
+	if ( state )
+	{
+		tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+		font.mSetFontID( state->field_00 & 0xffffff );
+		field_06 = (unsigned short)font.mGetFontHeight( g_00883626 ) > field_06
+			? (unsigned short)font.mGetFontHeight( g_00883626 ) : field_06;
+		field_20 = (unsigned short)fn_0068baa0( &font ) > field_20
+			? (unsigned short)fn_0068baa0( &font ) : field_20;
+	}
+	if ( field_2c.field_00 == 0 && state )
+		field_2c = *state;
 }
 
 // FUNCTION: STARFLEETOP 0x0068bfd0
