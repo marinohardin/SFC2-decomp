@@ -67,6 +67,8 @@ struct fn_0055741d_tree
 	unsigned int _Size;
 
 	iterator begin() { return (iterator(_Head->_Left)); }
+	// HYPOTHESIS: the tree's _Ubound.
+	node* fn_005f42c2(const nDatabase::tID& key) const;
 	// The left and the right rotation.
 	void fn_00556fd0(node *_X);
 	void fn_00558526(node *_X);

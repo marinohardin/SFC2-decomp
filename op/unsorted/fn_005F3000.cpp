@@ -76,6 +76,7 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_00557334_map.h"
+#include "unsorted/fn_005598e2_tree.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tAuctionItem.h"
 #include "unsorted/tMetaClientShipPanelCreator.h"	// tMetaClientShipPanel
@@ -144,6 +145,10 @@ template<> inline tAccessPointer< tMetaMapHex, tSingleAccessWrapper< tMetaMapHex
 {
 	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
 }
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
 
 // Passes slot 20 whether the character's hex lists the character's number (or the character's own
 // test holds) and has a planet or a star base, and 0x0042a3f3 says no.
@@ -171,6 +176,17 @@ void tMetaClientShipPanel::fn_005f395e()
 	fn_slot20( !( ( (fn_0042a3f3_object*)&character )->*test )() && found && ( hex.fn_0053a33c() > 0 || hex.fn_0053a35c() > 0 ) );
 }
 
+// Stores the ships of the answer into the wrapped tree.
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709) and operator* (0x00604259) by their one
+// symbol; the container's inline assignment hands the tree to its own (0x005f3bbb).
+// FUNCTION: STARFLEETOP 0x005f3a83
+void tMetaClientShipPanel::fn_005f3a83( const fn_00556ab0_Member* ships )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	(fn_00556ab0_Member&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)field_17c ).Lock() = *ships;
+}
+
 // Stores the item bid on among the panel's ships, or erases it when the answer's number is 3.
 // MATCH-ONLY: the casts name the map's functions by the class they are claimed with.
 // FUNCTION: STARFLEETOP 0x005f3afb
@@ -192,6 +208,24 @@ void tMetaClientShipPanel::fn_005f3afb( const tAuctionItem* item, int result )
 	}
 }
 
+// HYPOTHESIS: the library's at() of a vector of 16-byte elements, taken to be the panel's
+// vector of database IDs.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005f3b8e
+template<> std::vector<nDatabase::tID>::reference std::vector<nDatabase::tID>::at( size_type _P )
+{
+	if( size() <= _P )
+		_Xran();
+	return ( *( begin() + _P ) );
+}
+// MATCH-ONLY: exists only to make this unit emit the function above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005f3b8e( std::vector<nDatabase::tID>* v )
+{
+	v->at( 0 );
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x005f3bbb
 fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
 {
@@ -205,6 +239,14 @@ fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
 	return *this;
 }
 
+// HYPOTHESIS: a map's operator[] over that tree; the node's value is the key and an integer.
+// FUNCTION: STARFLEETOP 0x005f3bf1
+int& fn_005f3dfb_tree::fn_005f3bf1( const nDatabase::tID& key )
+{
+	fn_005f3dfb_result r = fn_005f3dfb( std::pair<nDatabase::tID, int>( key, 0 ).first );
+	return *(int*)( (char*)r.first.node + 0x1c );
+}
+
 // FUNCTION: STARFLEETOP 0x005f3c4f
 void fn_005f3c4f_tree::fn_005f3c4f()
 {
@@ -213,6 +255,23 @@ void fn_005f3c4f_tree::fn_005f3c4f()
 	m_head = 0, m_size = 0;
 	::operator delete(m_nil);
 	m_nil = 0;
+}
+
+// HYPOTHESIS: the library's erase of a key: the equal range, its length, then the range erase.
+// MATCH-ONLY: the casts name the tree's lower bound and range erase by the classes they are
+// claimed with.
+// FUNCTION: STARFLEETOP 0x005f3ce1
+unsigned int fn_00557334_map::fn_005f3ce1( const nDatabase::tID& key )
+{
+	fn_00556ae8_tree::iterator last( (fn_00556ae8_tree::node*)m_0x00.fn_005f42c2( key ) );
+	fn_00556ae8_tree::iterator first( (fn_00556ae8_tree::node*)( (const fn_005598e2_tree&)m_0x00 ).fn_0056eeb2( key ) );
+	unsigned int count = 0;
+	{
+		for( fn_00556ae8_tree::iterator it = first; it != last; ( (fn_00557011_Iterator&)it ).fn_00557011() )
+			++count;
+	}
+	( (fn_00556ae8_tree&)m_0x00 ).erase( first, last );
+	return count;
 }
 
 // HYPOTHESIS: the library's tree range erase; 0x005f410b erases a subtree and 0x005f3ea0 one

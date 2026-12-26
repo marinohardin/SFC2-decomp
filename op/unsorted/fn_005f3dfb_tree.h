@@ -42,6 +42,8 @@ class fn_005f3dfb_tree
 {
 public:
 	fn_005f3dfb_result fn_005f3dfb(const nDatabase::tID& value);
+	// HYPOTHESIS: a map's operator[] over this tree.
+	int& fn_005f3bf1(const nDatabase::tID& key);
 	fn_005f3dfb_iterator fn_005f4143(fn_005f3dfb_node* x, fn_005f3dfb_node* y, const nDatabase::tID& value);
 	fn_005f3dfb_iterator end() { return fn_005f3dfb_iterator(m_head); }
 	// HYPOTHESIS: the find (0x005f3dba) and lower bound (0x005f428d) of a tree with the same key offset.

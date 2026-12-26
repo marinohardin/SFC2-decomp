@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/MemberCallback.h"
+#include "Common/Log/LogStream.h"
+#include "unsorted/nAsyncClientSupplyDockProcedures__tCharacterShipsChanged.h"
 
 namespace nDataStore
 {
@@ -11,6 +13,21 @@ namespace nDataStore
 }
 
 namespace nAsyncClientSecurityProcedures { class tInitialize; }
+
+// HYPOTHESIS: the relay the procedure was built with; its class is not identified.
+class fn_005f6799_owner
+{
+public:
+	void fn_005f6799();
+};
+
+// FUNCTION: STARFLEETOP 0x005f4827
+void nAsyncClientSupplyDockProcedures::tCharacterShipsChanged::fn_005f4827( const nDataStore::tBuffer* buffer )
+{
+	nLog::info << "MetaClient: kCharacterShipsChanged" << nLog::report;
+	fn_00719050();
+	( (fn_005f6799_owner*)field_44 )->fn_005f6799();
+}
 
 // MATCH-ONLY: serves 0x005f4855, the deleting destructor; the explicit specialization gives
 // the claim a destructor definition, inline so that the deleting destructor expands it.
