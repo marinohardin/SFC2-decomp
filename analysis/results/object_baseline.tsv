@@ -118,3 +118,6 @@ copy	-	??1?$tQueue@VtwQueueName@@@@UAE@XZ
 copy	-	??_G?$tQueue@VtwQueueName@@@@UAEPAXI@Z
 # The notifiee set's _Init: built for size in the game's units and for speed in tScrollNotifier.cpp.
 copy	-	?_Init@?$_Tree@PAVtNotifiee@@PAV1@U_Kfn@?$set@PAVtNotifiee@@U?$less@PAVtNotifiee@@@std@@V?$allocator@PAVtNotifiee@@@3@@std@@U?$less@PAVtNotifiee@@@4@V?$allocator@PAVtNotifiee@@@4@@std@@IAEXXZ
+# tBasicFile's deleting destructor: built for size at 0x0050ba24 and for speed in the sound file units.
+# Without the inline ~tBasicFile, 0x0066f190 falls to 87%, 0x0066d5b0 to 73% and 0x006285b0 to 68%.
+copy	-	??_GtBasicFile@@UAEPAXI@Z
