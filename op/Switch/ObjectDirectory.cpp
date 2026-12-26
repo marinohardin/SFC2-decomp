@@ -10,7 +10,9 @@
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_00717300_owner.h"
 #include "unsorted/fn_00725570_owner.h"
+#include "unsorted/fn_00727680_owner.h"
 #include "unsorted/fn_00727690_objm30.h"
+#include "unsorted/fn_00727690_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
 #include "unsorted/tJobManager.h"
 
@@ -332,6 +334,49 @@ void tObjectDirectory::fn_slot16( const tUniqueName& name, tDataHandler *handler
 	fn_slot30( (int32u)handler->fn_slot9().Get() );
 	tSmartPtr<tAddress> result = fn_slot15( name, (int32u)handler, false, handler->fn_slot9().Get() );
 	fn_00718510( fn_00716040( nLog::info, (int32u*)&name ) << " is made public under ", result.Get() ) << nLog::report;
+}
+
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00728b90
+tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot26( const tUniqueName& name, const tAddress& address )
+{
+	typedef tSingleAccessWrapper< std::map< tUniqueName, fn_00727a40_owner* > >::iPtr iNamesPtr;
+	typedef tSingleAccessWrapper< std::vector< tDataHandler* > >::iPtr iHandlersPtr;
+
+	bool isNew = false;
+	tAddress unused;
+
+	iJobs::iPtr names = ( (iJobs&)f_e4 ).Lock();
+	fn_00727a40_owner*& entry = ( *( (iNamesPtr&)names ).operator->() )[name];
+	if( !entry )
+	{
+		isNew = true;
+		entry = new fn_00727a40_owner;
+	}
+	fn_00727a40_owner* pNameInfo = entry;
+
+	const fn_00717300_owner& number = (const fn_00717300_owner&)address;
+	if( number.fn_00717300() == f_c0 || number.fn_00717300() == -1 )
+	{
+		iJobs::iPtr handlers = ( (iJobs&)f_114 ).Lock();
+		tDataHandler* object = ( *( (iHandlersPtr&)handlers ).operator->() )[number.fn_00717440()];
+		( (iHandlersPtr&)handlers ).Done();
+		if( !object )
+		{
+			nException::tValidationFailed failed( "object", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 320 );
+			failed.ReportException();
+		}
+		object->fn_0071d0a0( pNameInfo->fn_00727a40().Get() );
+	}
+
+	tAddress oldAddress( *pNameInfo->fn_00727a40().Get() );
+	( (fn_00727680_owner*)pNameInfo )->fn_00727680( (int)&name );
+	( (fn_00727690_owner*)pNameInfo )->fn_00727690( (int)&address );
+	( (iNamesPtr&)names ).Done();
+
+	if( !isNew )
+		fn_slot28( oldAddress, pNameInfo );
+	return pNameInfo->fn_00727a40().Get();
 }
 
 // FUNCTION: STARFLEETOP 0x007296a0

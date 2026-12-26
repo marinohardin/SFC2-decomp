@@ -19,6 +19,8 @@ public:
 	// its nodes, after a 4-byte key.
 	typedef std::map< int32u, nSwitch::tAddress > iAddresses;
 
+	// 0x007273e0, called on the 0x4c bytes the directory's slot 26 (0x00728b90) allocates.
+	fn_00727a40_owner();
 	tSmartPtr<nSwitch::tAddress> fn_00727a40();
 	// HYPOTHESIS: 0x007276a0 takes the second argument of the directory's slot 21 (0x00722940).
 	void fn_007276a0( int32u arg );
@@ -27,6 +29,8 @@ public:
 
 	char	pad00[0x30];
 	tSmartPtr<nSwitch::tAddress>	m_30;
+	// HYPOTHESIS: members not recovered; the size is the allocation's (0x00728c55).
+	char	pad34[0x4c - 0x34];
 };
 
 #endif	// fn_00727a40_owner_h

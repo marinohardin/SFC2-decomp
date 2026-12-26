@@ -4,12 +4,12 @@
 // Profile:   sdk-release (harness/units.json)
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00727680_owner
-{
-public:
-	int fn_00727680(int a1);
-	int fn_00715500(int);
-};
+#include "unsorted/fn_00727680_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727680
 int fn_00727680_owner::fn_00727680(int a1)
@@ -24,14 +24,14 @@ int fn_00727680_owner::fn_00727680(int a1)
 
 
 
-class fn_00727690_owner
-{
-public:
-	int fn_00727690(int a1);
+#include "unsorted/fn_00727690_owner.h"
 
-	char	pad00[0x30];
-	fn_00727690_objm30 *	m_30;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727690
 int fn_00727690_owner::fn_00727690(int a1)
