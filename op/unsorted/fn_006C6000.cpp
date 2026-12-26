@@ -194,3 +194,13 @@ int fn_006c68e0(int chat)
 		state[0x38c / 4]++;
 	return id;
 }
+
+// FUNCTION: STARFLEETOP 0x006c6910
+int fn_006c6910(int chat, int id)
+{
+	for (int *item = (int *)((int *)chat)[0x384 / 4]; item; item = (int *)item[9]) {
+		if (item[8] == id)
+			return 1;
+	}
+	return 0;
+}
