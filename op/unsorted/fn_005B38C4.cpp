@@ -24,6 +24,8 @@
 #include "unsorted/tAccessPointer_005ab93f.h"
 #include "unsorted/tAICharacterParameters.h"
 #include "unsorted/tDistanceToEmpireBase.h"
+#include "unsorted/tEmpireEconomicStatus.h"
+#include "unsorted/fn_00463046_owner.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include <algorithm>
 #include <stdlib.h>
@@ -38,6 +40,11 @@ namespace std
 template<> void _Random_shuffle( tAICharacterParameters* _F, tAICharacterParameters* _L, int* );
 template<> void _Random_shuffle( nDatabase::tID* _F, nDatabase::tID* _L, int* );
 };
+
+// The library's vector members for ship strengths and AI parameters, claimed in
+// unsorted/fn_00462000.cpp (0x00462fd8) and unsorted/fn_00552000.cpp (0x005529c6).
+template<> std::vector< tShipStrength >::vector( const std::vector< tShipStrength >& _X );
+template<> void std::vector< tAICharacterParameters >::push_back( const tAICharacterParameters& _X );
 
 // The operator* every access pointer shares, claimed in unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
@@ -195,5 +202,116 @@ void nAsyncMapProcedures::tTakeCensus::fn_005b3d32( int value, int count )
 			nDatabase::tID id = i->GetID();
 			field_88.push_back( id );
 		}
+	}
+}
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8).
+// MATCH-ONLY: with the body in view the compiler knows it cannot throw, so 0x005b3dd4 sets no
+// unwind state before the call, as in the original. 0x005b3ad5 above does set one: with throw(),
+// as other units write it, that store is lost there too.
+inline tOptex::~tOptex()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// HYPOTHESIS: adds count characters of an empire to the vector at +0x78. Each has a random hex of
+// that empire, two random numbers and one ship whose battle value lies between two limits, which
+// scale with the empire's economic status.
+// MATCH-ONLY: the casts name the controller's functions by the classes they are claimed on, the
+// folded operator* (0x00604259) and the ship vector's push_back (0x00463046) by their one symbol.
+// FUNCTION: STARFLEETOP 0x005b3dd4
+void nAsyncMapProcedures::tTakeCensus::fn_005b3dd4( int value, int count )
+{
+	bool found = false;
+	tSingleAccessWrapper< std::vector< int > >::iPtr distances = ( (tMapCtlrS*)field_44 )->fn_005b9f5c();
+	std::vector<tDistanceToEmpireBase>::iterator base;
+	for( base = ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).begin();
+		base != ( (std::vector<tDistanceToEmpireBase>&)*(tAccessPointer< int, int >&)distances ).end(); ++base )
+	{
+		if( base->fn_005b649e() == value )
+		{
+			found = true;
+			break;
+		}
+	}
+	( (tAccessPointer_005ab93f&)distances ).fn_005ab96a();
+
+	float offset = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4d4f();
+	float status = !found ? 1.0f : offset - ( (tEmpireEconomicStatus*)base )->fn_005b681f();
+
+	for( int i = 0; i < count; i++ )
+	{
+		int range = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4e1c();
+		int second = rand() % range - range / 2 + range;
+		int first;
+		switch( rand() % 6 )
+		{
+		case 0:
+			first = 0;
+			break;
+		case 1:
+			first = 1;
+			break;
+		case 2:
+			first = 2;
+			break;
+		case 3:
+		case 4:
+			first = 3;
+			break;
+		case 5:
+			first = 4;
+			break;
+		default:
+			first = 3;
+			break;
+		}
+
+		tHexPoint point = ( (tMapCtlrS*)field_44 )->fn_005bb183( value );
+
+		// The original never uses these three results.
+		float unusedLow = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4dca();
+		float unusedHigh = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4df3();
+		int unusedRoll = rand();
+
+		int battleValue = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4d2f();
+		float low = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4d78();
+		float high = ( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_44 )->fn_005b776b() )->FUN_005c4da1();
+		int minValue = battleValue * low * status;
+		int maxValue = battleValue * high * status;
+
+		int roll = 0;
+		for( int j = 0; j < 3; j++ )
+			roll += rand() % 6;
+		float curve = roll;
+		curve = curve * curve * ( 1.0 / 18.0 );
+		int shipValue = ( maxValue - minValue ) * curve + minValue;
+
+		int minClass = 2;
+		int maxClass = 12;
+		if( value == 17 )
+		{
+			minClass = 17;
+			maxClass = 17;
+		}
+		tShipStrength ship( (eClassTypes)minClass, (eClassTypes)maxClass, minValue, shipValue );
+		std::vector<tShipStrength> ships;
+		( (fn_00463046_owner*)&ships )->fn_00463046( (int)&ship );
+		tStrength strength( ships );
+
+		tAICharacterParameters character( value, point, first, second, strength, ( (std::vector<tAICharacterParameters>&)field_78 ).size() + 100, 0, false, false );
+		( (std::vector<tAICharacterParameters>&)field_78 ).push_back( character );
 	}
 }

@@ -34,7 +34,7 @@ public:
 	bool fn_005b3a55( int wanted, int present, int value );
 	void fn_005b3ad5();
 	void fn_005b3d32( int value, int count );
-	// HYPOTHESIS: adds count characters of that empire to the vector at +0x78 (not rebuilt yet).
+	// HYPOTHESIS: adds count characters of that empire to the vector at +0x78.
 	void fn_005b3dd4( int value, int count );
 	void fn_005b4142();
 
