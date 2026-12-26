@@ -3,10 +3,17 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#include <winsock2.h>
+#include <windows.h>
 
 // FUNCTION: STARFLEETOP 0x006bf550
 void fn_006bf550(int milliseconds)
 {
 	Sleep(milliseconds);
+}
+
+// FUNCTION: STARFLEETOP 0x006bf560
+void fn_006bf560()
+{
+	WSADATA data;
+	WSAStartup(MAKEWORD(1, 1), &data);
 }
