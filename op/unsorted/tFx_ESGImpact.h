@@ -11,6 +11,7 @@ class tFx_ESGImpact : public tFx_Base
 {
 public:
 	tFx_ESGImpact(float a);	// 0x004f1d61
+	virtual void vfunction2(void *a);	// 0x004f1e81
 	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 
 	tPoint3	field_20;
