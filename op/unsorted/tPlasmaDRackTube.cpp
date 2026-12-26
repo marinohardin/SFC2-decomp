@@ -3,12 +3,20 @@
 
 #include "unsorted/tPlasmaDRackTube.h"
 #include "unsorted/fn_0040ce21_type.h"
+#include "unsorted/fn_004d703f_Array.h"
+#include "unsorted/fn_004e2b02_ship_type.h"
+#include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tEntity_Weapon.h"
+#include "unsorted/tHexPoint.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tObject_0090be60.h"
 
 extern tEntityMgr g_008e1060;
+// HYPOTHESIS: the rack's longest range, 160.0f; the original loads it from its read-only data, so it
+// is a named one, not a literal.
+extern const float g_007a8fe8;
 
 void fn_0040e9df(long *value, tSFCStream &s, unsigned char mode, char *name);
 void fn_0040eac3(unsigned char *value, tSFCStream &s, unsigned char mode, char *name);
@@ -182,4 +190,170 @@ void tPlasmaDRackTube::vfunction148()
 int tPlasmaDRackTube::vfunction136(char param_1)
 {
 	return 0x20;
+}
+
+// HYPOTHESIS: the rack's step. It counts the reload and the delay between shots down by the elapsed
+// time (param_1), then looks through the ship's contacts for the nearest seeker or fighter that no
+// other plasma-D torpedo is after, and launches at it.
+// MATCH-ONLY: the casts into the class's padding members.
+// HYPOTHESIS: not exact, by one register: near the end of the loop this keeps the address of
+// contacts[i] in ebx from the fn_00427623 call to the store into bestID, where the original loads it
+// into eax twice (3 bytes more).
+// FUNCTION: STARFLEETOP 0x004e9ecb
+void tPlasmaDRackTube::vfunction39(float param_1)
+{
+	fn_004e2b02_ship_type *ship = (fn_004e2b02_ship_type *)vfunction33();
+	tPhysicalEntity *owner = (tPhysicalEntity *)ship;
+	tRepairableShipSystem::vfunction39(param_1);
+	if (!vfunction106())
+	{
+		if (*(float *)&pad471[0x480 - 0x471] != *(float *)&pad471[0x484 - 0x471])
+			*(float *)&pad471[0x480 - 0x471] = *(float *)&pad471[0x484 - 0x471];
+		return;
+	}
+
+	field_488 -= param_1;
+	field_48c += param_1;
+	if (*(int *)&pad471[0x47c - 0x471] > 0 && *(int *)&pad471[0x478 - 0x471] == 0)
+	{
+		*(float *)&pad471[0x480 - 0x471] -= param_1;
+		if (*(float *)&pad471[0x480 - 0x471] <= 0.0f)
+		{
+			*(float *)&pad471[0x480 - 0x471] = -1.0f;
+			int load = field_494 * *(int *)&field_470;
+			if (load > *(int *)&pad471[0x47c - 0x471])
+				load = *(int *)&pad471[0x47c - 0x471];
+			if (load > 0)
+			{
+				*(int *)&pad471[0x478 - 0x471] = load;
+				*(int *)&pad471[0x47c - 0x471] -= load;
+				*(float *)&pad471[0x480 - 0x471] = *(float *)&pad471[0x484 - 0x471];
+			}
+		}
+	}
+
+	if (ship->vfunction59() != -1)
+		return;
+	if (!field_45)
+		return;
+	if (ship && ship->vfunction32())
+		return;
+	if (field_488 > 0.0f || *(int *)&pad471[0x478 - 0x471] == 0)
+		return;
+	fn_owner_slot79_result *helm = field_2c->vfunction80();
+	if (helm && helm->fn_0043c019())
+		return;
+	if (ship && ship->field_ad4 && ship->field_ad4->vfunction44() == true)
+		return;
+
+	if (field_488 < -1.0)
+		field_488 = -1.0f;
+	double now = g_00c7c148;
+	if (now - field_4a0 < 100000.0 && !field_4a8)
+		return;
+
+	fn_0090be9c_type *source = g_0090be9c;
+	field_4a0 = (double)source->vfunction7() / (double)source->field_20 * 20000.0 + now;
+	field_4a8 = 0;
+	int *contacts = owner->field_0x180;
+	if (!contacts)
+		return;
+
+	int count = owner->field_0x184;
+	int bestID = -1;
+	float bestDistance = g_007a8fe8;
+	int team = owner->fTeam;
+	for (int i = 0; i < count; i++)
+	{
+		tEntity *entity;
+		// HYPOTHESIS: the int at +0x144, inside tBaseWeapon's pad_136, is the owning ship's ID,
+		// as in tPhaserBank's 0x004e301e.
+		int relation = gObject_0090be60->fn_004275ae(*(int *)&pad_136[0x144 - 0x136], contacts[i]);
+		if (relation == 2 || relation == 3 || relation == 4 || relation == 7)
+			entity = 0;
+		else
+			entity = g_008e1060.mFindID(contacts[i]);
+		if (!entity)
+			continue;
+
+		bool seeker = false;
+		bool fighter = false;
+		if (entity->fClassification & 4)
+		{
+			// HYPOTHESIS: the field is read as an int, as in 0x004e9d36.
+			int type = *(int *)((tEntity_Weapon *)entity)->field_0x1bc;
+			if (type >= 37 && type <= 51 && type != 40)
+				seeker = true;
+		}
+		else
+		{
+			tEntityShip *other = (tEntityShip *)g_008e1060.fn_0042496f(contacts[i]);
+			if (other && (other->fn_00419c87() || other->field_874 == 1) && !other->vfunction32())
+				fighter = true;
+		}
+
+		// MATCH-ONLY: the cast to tHexPoint; 0x005e8f21 is claimed as its accessor. Here it
+		// returns the last entity of the list.
+		for (tEntity *e = g_008e1060.fn_0055f269();
+			e && e != (tEntity *)((tHexPoint *)&g_008e1060)->fn_005e8f21(); e = e->fPrev)
+		{
+			tEntity_Weapon *target = g_008e1060.mCastToWeapon(entity);
+			if (target)
+			{
+				if (target->field_0x244 == 1)
+					goto next;
+			}
+			else if (seeker)
+				goto next;
+			tEntity_Weapon *weapon = g_008e1060.mCastToWeapon(e);
+			// HYPOTHESIS: the int at +0x1bc is a weapon entity's type; 5 is this rack's torpedo.
+			if (weapon && *(int *)weapon->field_0x1bc == 5)
+			{
+				tID id = entity->fID;
+				if (weapon->vfunction12() == id)
+					goto next;
+			}
+		}
+
+		if (vfunction132((int)entity) && (seeker || fighter))
+		{
+			float distance = g_008e1060.mGetDistanceFromEntities(owner, entity);
+			if (distance < g_007a8fe8)
+			{
+				field_4a8 = 1;
+				if (!field_499)
+					field_499 = 1;
+			}
+			if (owner->vfunction14() + 70.0f > distance
+				&& !gObject_0090be60->fn_00427623(contacts[i], team))
+			{
+				((fn_004d703f_Array *)&field_148)->fn_004d7099(distance);
+				if (distance < bestDistance)
+				{
+					bestID = contacts[i];
+					bestDistance = distance;
+				}
+			}
+		}
+		else if (field_499)
+			field_499 = 0;
+next:	;
+	}
+	if (bestID == -1)
+		return;
+
+	tEntity *target = (tEntity *)g_008e1060.fn_004249d3(bestID);
+	if (target)
+		fn_004ea379(bestID, (int)target);
+	tEntity_Weapon *weapon = g_008e1060.mCastToWeapon(target);
+	if (weapon)
+		weapon->field_0x244 = 1;
+	--*(int *)&pad471[0x478 - 0x471];
+	char racks = vfunction106();
+	if (racks == 0)
+		field_488 = 0.03125f;
+	else
+		field_488 = 0.03125f / racks;
+	*(float *)&pad471[0x480 - 0x471] = *(float *)&pad471[0x484 - 0x471];
+	field_48c = 0.0f;
 }
