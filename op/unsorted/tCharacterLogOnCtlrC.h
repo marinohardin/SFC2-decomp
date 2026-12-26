@@ -31,6 +31,11 @@ public:
 	// strings and a number of the character, the CD key and a double; the return type is not known.
 	void fn_005f0fcf( const std::string& a1, const std::string& a2, const std::string& a3, int a4, double a5 );
 
+	// HYPOTHESIS: 0x0047e561 calls the next two on the same object: the first with two strings of the
+	// character, two empty ones and a double; the second returns the double it compares with zero.
+	void fn_005f0f42( const std::string& a1, const std::string& a2, const std::string& a3, const std::string& a4, double a5 );
+	double fn_005f10a2();
+
 protected:
 	tRelay*				field_8;
 	tClientCharacter	field_c;
