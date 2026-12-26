@@ -250,6 +250,17 @@ int fn_006c2840(int a1)
 	return fn_006c25e0(a1, 0);
 }
 
+int fn_006c6910(int chat, int id);
+int fn_006c5410(int chat, int id);
+
+// FUNCTION: STARFLEETOP 0x006c2850
+int fn_006c2850(int chat, int id)
+{
+	if (fn_006c6910(chat, id) || fn_006c5410(chat, id))
+		return 1;
+	return 0;
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
