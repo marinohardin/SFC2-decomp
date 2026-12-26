@@ -180,3 +180,43 @@ int fn_006bbb40(void **connection, int *data, int blocking, void *callback, void
 	}
 	return 0;
 }
+
+void fn_006ba750(char *dest, const char *src, int size);
+void fn_0073a510(char *text);
+
+// FUNCTION: STARFLEETOP 0x006bbbb0
+int fn_006bbbb0(void **connection, const char *nick, const char *email, const char *first,
+	const char *last, int id, int skip, int blocking, void *callback, void *param)
+{
+	if ((!nick || !*nick) && (!email || !*email) && (!first || !*first) &&
+		(!last || !*last) && !id) {
+		fn_006baac0(connection, "No search criteria.");
+		return 2;
+	}
+	int *data;
+	int result = fn_006bbaa0(connection, &data, 1);
+	if (result)
+		return result;
+	if (!nick)
+		((char *)data)[0x28] = 0;
+	else
+		fn_006ba750((char *)data + 0x28, nick, 31);
+	if (!email)
+		((char *)data)[0x47] = 0;
+	else
+		fn_006ba750((char *)data + 0x47, email, 51);
+	fn_0073a510((char *)data + 0x47);
+	if (!first)
+		((char *)data)[0x7a] = 0;
+	else
+		fn_006ba750((char *)data + 0x7a, first, 31);
+	if (!last)
+		((char *)data)[0x99] = 0;
+	else
+		fn_006ba750((char *)data + 0x99, last, 31);
+	data[0xd8 / 4] = id;
+	if (skip < 0)
+		skip = 0;
+	data[0xdc / 4] = skip;
+	return fn_006bbb40(connection, data, blocking, callback, param);
+}
