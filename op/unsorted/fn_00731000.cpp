@@ -6,6 +6,24 @@
 int __fastcall fn_00732060(char *region);
 int __fastcall fn_00732110(char *region);
 
+// HYPOTHESIS: the two getters at 0x0073b008 and 0x0073b002 return
+// a mode flag and the allocation failure handler, respectively.
+typedef int (*fn_00731340_handler)(unsigned int);
+int fn_0073b008();
+fn_00731340_handler fn_0073b002();
+
+// FUNCTION: STARFLEETOP 0x00731340
+int fn_00731340(unsigned int size, int checkMode)
+{
+	if (!checkMode || fn_0073b008())
+	{
+		fn_00731340_handler handler = fn_0073b002();
+		if (handler && handler(size))
+			return 1;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the page type in dx selects the validation callback.
 // FUNCTION: STARFLEETOP 0x00731f60
 int __fastcall fn_00731f60(char *region, unsigned short type)
