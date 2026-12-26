@@ -12,6 +12,36 @@ unsigned long fn_0072f110(void *memory)
 	return fn_00731300(memory) & ~3UL;
 }
 
+extern unsigned long g_00c7fe98;
+unsigned long fn_00732710();
+unsigned long __fastcall fn_00734810(void *memory);
+char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size,
+                            unsigned long flags, unsigned long index);
+
+// HYPOTHESIS: type 6 uses the cached system page size less the region header.
+// FUNCTION: STARFLEETOP 0x0072f550
+unsigned long fn_0072f550(char *pool, unsigned short kind, unsigned long requested)
+{
+	unsigned long total = 0;
+	while (total < requested)
+	{
+		unsigned long size;
+		if (kind == 6)
+		{
+			if (!g_00c7fe98)
+				g_00c7fe98 = fn_00732710();
+			size = g_00c7fe98 - 16;
+		}
+		else
+			size = *(unsigned short *)(pool + 0x30);
+		char *region = fn_0072f7c0(pool, kind, size, 0, 0);
+		if (!region)
+			break;
+		total += fn_00734810(region);
+	}
+	return total;
+}
+
 int __fastcall fn_0072f5b0(char *pool);
 
 // FUNCTION: STARFLEETOP 0x0072f780
