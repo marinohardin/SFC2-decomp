@@ -79,3 +79,11 @@ int fn_006bea60(void **connection, void *buffer, const char *text)
 {
 	return fn_006be9b0(connection, buffer, text, strlen(text));
 }
+
+// FUNCTION: STARFLEETOP 0x006bea90
+int fn_006bea90(void **connection, void *buffer, int value)
+{
+	char text[16];
+	sprintf(text, "%d", value);
+	return fn_006bea60(connection, buffer, text);
+}
