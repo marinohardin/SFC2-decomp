@@ -175,6 +175,9 @@ tEntity *tAIAdmiral::fn_0051c257(long aID)
 	return (entity != 0 && (entity->fClassification & 0x1000)) ? entity : 0;
 }
 
+// The list's insert (0x0051cf6d), which push_back calls.
+#include "unsorted/fn_0051cf6d_insert.h"
+
 // HYPOTHESIS: queues a captain's request on the list at +0xb8, the one 0x0051c2a0 answers. The
 // object is probably the admiral itself; it keeps the class its callers use.
 // FUNCTION: STARFLEETOP 0x0051c280
