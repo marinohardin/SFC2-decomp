@@ -3,6 +3,20 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: this inline lock primitive returns the prior flag in EAX.
+// VC6's imported API would emit an additional external call.
+static inline int poolTakeToken(void **word)
+{
+	void **volatile slot = word;
+	__asm
+	{
+		mov ecx, slot
+		mov eax, 1
+		xor edx, edx
+		lock cmpxchg [ecx], edx
+	}
+}
+
 #include <string.h>
 
 char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size,
@@ -181,4 +195,84 @@ char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flag
 		memset(block + 2, 0, size - 2);
 	++*(unsigned short *)(page + 8);
 	return block + 2;
+}
+
+#include <windows.h>
+
+extern int g_00c7fe7c;
+void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
+void fn_00733610(char *pool);
+int __fastcall fn_00733b80(void *address, int error);
+unsigned long __fastcall fn_00734810(void *memory);
+char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsigned long flags);
+int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags);
+
+// HYPOTHESIS: the caller allows a movable allocation only when it
+// supplies an output pointer. The user block starts after the header.
+// FUNCTION: STARFLEETOP 0x00730f10
+int __fastcall fn_00730f10(char *page, char **result, unsigned long size, unsigned long flags)
+{
+	int ok = 1;
+	char *entry = *(char **)(page + 4);
+	char *pool = *(char **)page;
+	int held = *(long *)(page + 0xc) != 0;
+	unsigned long previous = fn_00734810(page);
+	size += 0x28;
+	unsigned short lockFlags = *(unsigned short *)(pool + 0x2a);
+	unsigned long mode = lockFlags | ((flags & 5) << 8);
+	if (!held && (lockFlags & 2))
+	{
+		int spins = 50;
+		while (!g_00c7fe7c)
+		{
+			void **busy = (void **)(pool + 0xc0);
+			if (*busy && poolTakeToken(busy))
+				break;
+			if (!spins--)
+			{
+				fn_00733550();
+				spins = 50;
+			}
+		}
+	}
+	char *block;
+	if (result)
+	{
+		mode |= 0x2000;
+		block = fn_00734420(pool, page, size, mode);
+		while (!block && fn_00733b80(pool, 2))
+			block = fn_00734420(pool, page, size, mode);
+		if (block)
+		{
+			if (block != page)
+			{
+				*(char **)(entry + 4) = block;
+				*result = block + 0x28;
+			}
+		}
+		else
+		{
+			*result = block;
+			ok = 0;
+			goto done;
+		}
+	}
+	else
+	{
+		if (!fn_007344b0(pool, page, size, mode | 0x2000))
+		{
+			ok = 0;
+			goto done;
+		}
+		block = page;
+	}
+	*(unsigned long *)(pool + 0x34) += fn_00734810(block) - previous;
+done:
+	if (!held && !*(long *)(pool + 0xc4))
+	{
+		if (*(char **)(pool + 0xc8))
+			fn_00733610(pool);
+		*(long *)(pool + 0xc0) = 1;
+	}
+	return ok;
 }
