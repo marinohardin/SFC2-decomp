@@ -9,6 +9,19 @@ extern HANDLE g_00c7fe60;
 
 extern CRITICAL_SECTION g_00c7fe38;
 
+// HYPOTHESIS: the handle and initialization flag are stored separately.
+// FUNCTION: STARFLEETOP 0x00733190
+int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
+{
+	if (!*initialized)
+	{
+		*mutex = CreateMutexA(0, FALSE, name);
+		*initialized = 1;
+	}
+	WaitForSingleObject(*mutex, INFINITE);
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x00733300
 int fn_00733300()
 {
