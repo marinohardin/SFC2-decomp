@@ -61,6 +61,24 @@ int fn_006be040(int day, int month, int year)
 	return 1;
 }
 
+void fn_006baac0(void **connection, const char *message);
+
+// FUNCTION: STARFLEETOP 0x006be130
+int fn_006be130(void **connection, int packed, int *day, int *month, int *year)
+{
+	int d = (packed >> 24) & 255;
+	int m = (packed >> 16) & 255;
+	int y = packed & 65535;
+	if (!fn_006be040(d, m, y)) {
+		fn_006baac0(connection, "Invalid date.");
+		return 2;
+	}
+	*day = d;
+	*month = m;
+	*year = y;
+	return 0;
+}
+
 int fn_006bea60(void **connection, void *buffer, const char *text);
 int fn_006bea90(void **connection, void *buffer, int value);
 
