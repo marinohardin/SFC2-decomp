@@ -11,24 +11,31 @@
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_00723b90_node
-{
-	fn_00723b90_node* _Left;
-	fn_00723b90_node* _Parent;
-	fn_00723b90_node* _Right;
-	char value[0x4c];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_00723b90_owner.h"
+#include "unsorted/nSwitch__tCentralObjectDirectory.h"
 
-class fn_00723b90_owner
+namespace nSwitch
 {
-public:
-	void fn_00723b90();
-
-	fn_00723b90_node* _Ptr;
-};
+// FUNCTION: STARFLEETOP 0x00723ac0
+void tCentralObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
+{
+	switch( arg1 )
+	{
+	default:
+		tObjectDirectory::fn_slot5( arg1, arg2 );
+		break;
+	case 2:
+		fn_007232f0( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 1:
+		fn_00723700( (const nDataStore::tBuffer*)arg2 );
+		break;
+	case 0:
+		fn_007230b0( (const nDataStore::tBuffer*)arg2 );
+		break;
+	}
+}
+}
 
 // FUNCTION: STARFLEETOP 0x00723b90
 void fn_00723b90_owner::fn_00723b90()

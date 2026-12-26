@@ -13,15 +13,24 @@
 #if !defined( ObjectDirectory_h )
 #define ObjectDirectory_h
 
+#include <map>
+#include <vector>
+
 #include "Common/BaseTypes.h"
 #include "Common/SmartPtr.h"
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
 #include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/nSwitch__tUniqueName.h"
+
+class fn_00727a40_owner;
+namespace nDataStore { class tBuffer; }
 
 namespace nSwitch
 {
+	class tPacket;
 
 	class tObjectDirectory : public tDataHandler, public tRefCount
 	{
@@ -49,22 +58,24 @@ namespace nSwitch
 		virtual void	fn_slot13( void );
 		// Slot 14 (0x007288b0): allocates a 0x48-byte address object for the handler passed.
 		virtual tSmartPtr<tAddress>	fn_slot14( tDataHandler *handler );
-		// Slot 15 (0x00728730).
-		virtual int32u*	fn_slot15( int32u *result, int32u arg1, int32u arg2, int32u arg3,
-							int32u arg4 );
-		// Slot 16 (0x00728a90).
-		virtual void	fn_slot16( int32u arg1, int32u arg2 );
-		// Slot 17 (0x00729480).
-		virtual void	fn_slot17( int32u arg );
-		// Slot 18 (0x00729260).
-		virtual void	fn_slot18( int32u arg1, int32u arg2, int32u arg3 );
+		// Slot 15 (0x00728730). HYPOTHESIS: the name, as in slots 21 and 29: 0x00722940 looks up
+		// the same argument in the table at +0xe4, whose nodes have room for a tUniqueName.
+		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
+							const tAddress* arg4 );
+		// Slot 16 (0x00728a90): slot 15 for a handler that already has an address.
+		virtual void	fn_slot16( const tUniqueName& name, tDataHandler *handler );
+		// Slot 17 (0x00729480): hands a packet to the handler its address names.
+		virtual void	fn_slot17( tPacket* packet );
+		// Slot 18 (0x00729260): makes a packet for an address; keeps it in the vector at +0x164
+		// while the flag at +0x144 is set, else passes it to slot 17.
+		virtual void	fn_slot18( const tAddress& dest, int32 arg2, const nDataStore::tBuffer* arg3 );
 		// Slots 19 and 20 (0x00729690, 0x007296a0) set and clear the flag at +0x144; the
 		// second one calls slot 31 before and after.
 		virtual void	fn_slot19( void );
 		virtual void	fn_slot20( void );
 		// Slot 21 is the exe's pure-virtual stub in this class's table (0x00737f86);
 		// tCentralObjectDirectory (0x00722940) and tProxyObjectDirectory (0x00724250) fill it.
-		virtual int32u*	fn_slot21( int32u *result, int32u arg1, int32u arg2 ) = 0;
+		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 ) = 0;
 		// Slot 22 (0x007299b0) and slot 23 (0x00729cc0, which takes a pointer).
 		virtual void	fn_slot22( int32u arg );
 		virtual void	fn_slot23( int32u *arg );
@@ -72,15 +83,26 @@ namespace nSwitch
 		virtual tSmartPtr<tAddress>	fn_slot24( void );
 		// Slot 25 (0x00728520): finds a free place in the vector at +0x114, or appends, stores
 		// the argument there and returns its index (assertion text "newObjectID >
-		// tAddress::kInvalid").
+		// tAddress::kInvalidObject && newObjectID < pLocalObjectHandlers->size()").
 		virtual int32u	fn_slot25( int32u arg );
-		// Slot 26 (0x00728b90).
-		virtual int32u*	fn_slot26( int32u *result, int32u arg1, int32u arg2 );
-		// Slot 27 (0x00729c00): its argument is a byte.
-		virtual void	fn_slot27( int32u arg );
+		// Slot 26 (0x00728b90): slot 15 (0x00728730) keeps its result, a smart pointer returned by
+		// value, and passes the name and the address it hands out.
+		virtual tSmartPtr<tAddress>	fn_slot26( const tUniqueName& name, const tAddress& address );
+		// MATCH-ONLY: the same slot with the result as the hidden argument, the form the message
+		// handlers (0x007230b0, 0x00724fc0, 0x00725180) call it in; the original has the one above.
+		int32u*	fn_slot26( int32u *result, int32u arg1, int32u arg2 )
+		{
+			typedef int32u* (tDataHandler::*iSlot26)( int32u *result, int32u arg1, int32u arg2 );
+			return ( this->*( *(iSlot26**)this )[26] )( result, arg1, arg2 );
+		}
+		// Slot 27 (0x00729c00): puts a new message cache in slot 15 under the object's name.
+		virtual void	fn_slot27( fn_00727a40_owner* entry );
 		// Slot 28 (0x00728f60), slot 29 (0x00729840), slot 30 (0x0072a110).
-		virtual void	fn_slot28( int32u arg1, int32u arg2 );
-		virtual int32u	fn_slot29( int32u arg );
+		// HYPOTHESIS: slot 28's arguments: 0x00722c20 reads the first as an address and the
+		// second as the object kept for a name.
+		// Slot 29 returns the object kept for a name, or 0 (0x00722940).
+		virtual void	fn_slot28( const tAddress& address, fn_00727a40_owner* entry );
+		virtual fn_00727a40_owner*	fn_slot29( const tUniqueName& name );
 		virtual int32u	fn_slot30( int32u arg );
 		// Slot 31 (0x007296c0).
 		virtual void	fn_slot31( void );
@@ -98,24 +120,20 @@ namespace nSwitch
 		// that guards it (0x18 bytes). Each pointer is allocated by the constructor except
 		// the one at +0x12c; the destructor deletes them in the reverse order.
 		// +0xe4: a std::map whose nodes are 0x44 bytes, the last pointer in each node at +0x3c
-		// holding an object the destructor deletes.
-		void		*f_e4;
-		tOptex		f_e8;
+		// holding an object the destructor deletes. HYPOTHESIS: the map's and the vectors' element
+		// types; the constructor shows only their sizes.
+		tSingleAccessWrapper< std::map< tUniqueName, fn_00727a40_owner* > >	f_e4;
 		// +0xfc: a std::vector (0x10 bytes) of 4-byte words.
-		void		*f_fc;
-		tOptex		f_100;
+		tSingleAccessWrapper< std::vector< int32u > >	f_fc;
 		// +0x114: a std::vector of 4-byte words; slot 25 keeps the addresses it hands out here.
-		void		*f_114;
-		tOptex		f_118;
+		tSingleAccessWrapper< std::vector< int32u > >	f_114;
 		// +0x12c: a std::vector of 0x30-byte objects with a virtual destructor, like the member
 		// at tDataHandler +0x7c. The constructor clears it.
-		void		*f_12c;
-		tOptex		f_130;
+		tSingleAccessWrapper< std::vector< tUniqueName > >	f_12c;
 		// +0x144: an interlocked flag, built false; slots 19 and 20 set and clear it.
 		tInterlockedScalar<bool>	f_144;
 		// +0x164: a std::vector (0x10 bytes) of 4-byte words.
-		void		*f_164;
-		tOptex		f_168;
+		tSingleAccessWrapper< std::vector< int32u > >	f_164;
 	};
 
 	typedef char tObjectDirectory_size_is_0x17c[sizeof(tObjectDirectory) == 0x17c ? 1 : -1];

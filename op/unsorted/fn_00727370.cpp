@@ -4,12 +4,12 @@
 // Profile:   sdk-release (harness/units.json)
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00727680_owner
-{
-public:
-	int fn_00727680(int a1);
-	int fn_00715500(int);
-};
+#include "unsorted/fn_00727680_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727680
 int fn_00727680_owner::fn_00727680(int a1)
@@ -24,14 +24,14 @@ int fn_00727680_owner::fn_00727680(int a1)
 
 
 
-class fn_00727690_owner
-{
-public:
-	int fn_00727690(int a1);
+#include "unsorted/fn_00727690_owner.h"
 
-	char	pad00[0x30];
-	fn_00727690_objm30 *	m_30;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727690
 int fn_00727690_owner::fn_00727690(int a1)
@@ -39,12 +39,12 @@ int fn_00727690_owner::fn_00727690(int a1)
 	return m_30->fn_00716ff0(a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00727a30_owner
-{
-public:
-	fn_00727a30_owner * fn_00727a30();
-};
+#include "unsorted/fn_00727a30_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727a30
 fn_00727a30_owner * fn_00727a30_owner::fn_00727a30()
@@ -62,16 +62,16 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 {
 }
 
-// HYPOTHESIS: the owner is unknown. The member at +0x30 is a smart pointer to an object whose
-// tRefCount sits at +0xc; that the object is an nSwitch::tAddress is a guess from that offset.
-class fn_00727a40_owner
-{
-public:
-	tSmartPtr<nSwitch::tAddress> fn_00727a40();
+#include "unsorted/fn_00727a40_owner.h"
 
-	char	pad00[0x30];
-	tSmartPtr<nSwitch::tAddress>	m_30;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00727a40
 tSmartPtr<nSwitch::tAddress> fn_00727a40_owner::fn_00727a40()

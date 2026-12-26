@@ -21,10 +21,10 @@ namespace nSwitch { class tProxyObjectDirectory : public tObjectDirectory
 		virtual void	fn_slot11( int32u arg );	// 0x007245b0
 		virtual void	fn_slot12( tSmartPtr<tAddress> arg );	// 0x007245d0
 		virtual void	fn_slot13( void );	// 0x00724940
-		virtual int32u*	fn_slot15( int32u *result, int32u arg1, int32u arg2, int32u arg3,
-							int32u arg4 );	// 0x00724000
-		virtual int32u*	fn_slot21( int32u *result, int32u arg1, int32u arg2 );	// 0x00724250
-		virtual void	fn_slot27( int32u arg );	// 0x00724450
+		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
+							const tAddress* arg4 );	// 0x00724000
+		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 );	// 0x00724250
+		virtual void	fn_slot27( fn_00727a40_owner* entry );	// 0x00724450
 		// HYPOTHESIS: the argument's type; slot 32 returns with ret 4, slot 33 with ret.
 		virtual void	fn_slot32( int32u arg );	// 0x00724d70
 		virtual void	fn_slot33( void );	// 0x00724bb0
@@ -33,6 +33,8 @@ namespace nSwitch { class tProxyObjectDirectory : public tObjectDirectory
 		// directory's table and lie between this class's slots 32 (0x00724d70) and 5 (0x007254a0).
 		void fn_00724fc0( const nDataStore::tBuffer* buffer );
 		void fn_00725180( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: a third handler, for message 5; slot 5 passes it this object and the buffer.
+		void fn_00725340( const nDataStore::tBuffer* buffer );
 	};
 }
 

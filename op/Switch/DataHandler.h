@@ -58,7 +58,8 @@ namespace nSwitch { class tDataHandler
 		void	fn_0071d090( int32u arg );
 
 		// Not in the vtable (0x0071d0a0): sets the flag at +0x58 and the smart pointer at +0xac.
-		void	fn_0071d0a0( tSmartPtr<tAddress> address );
+		// The argument is a const pointer: its one caller (0x00728d8e) copies a tSmartPtr into it.
+		void	fn_0071d0a0( tConstSmartPtr<tAddress> address );
 
 		// Not in the vtable (0x0071d170): calls 0x005d8e25, then drops the smart pointer at +0xac.
 		void	fn_0071d170( void );

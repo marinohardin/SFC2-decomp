@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/nSwitch__tInvalidSwitchID.h"
+#include "Common/Log/LogStream.h"
 
 // The deleting destructor and the implicit destructor, emitted with the constructor's vftable.
 // FUNCTION: STARFLEETOP 0x00705d10 ??_GtInvalidSwitchID@nSwitch@@UAEPAXI@Z
@@ -15,4 +16,12 @@ nSwitch::tInvalidSwitchID::tInvalidSwitchID( int32 switchID, const char* pFile, 
 	: nException::tBaseException( "", pFile, lineNumber ),
 	  field_14( switchID )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00726e70
+void nSwitch::tInvalidSwitchID::ReportException( const char* caughtDescription ) throw()
+{
+	nLog::error << "An Invalid SwitchID, " << field_14 << " was used" << std::endl
+		<< "Exception Caught: " << caughtDescription << std::endl
+		<< "in " << fpFileName << "(" << fLineNumber << ")" << nLog::report;
 }
