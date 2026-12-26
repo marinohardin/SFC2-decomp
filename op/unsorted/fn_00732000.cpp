@@ -71,6 +71,29 @@ int __fastcall fn_00732810(FARPROC proc)
 	return !IsBadCodePtr(proc);
 }
 
+char *__fastcall fn_00732fa0(char *pool, unsigned long value);
+int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security);
+
+// HYPOTHESIS: a __fastcall free function on the record; only ecx is evident at the call.
+void __fastcall fn_007330b0(char* record);
+
+// HYPOTHESIS: a set bit requests a named mutex for this record.
+// FUNCTION: STARFLEETOP 0x00732ce0
+int fn_00732ce0(char *pool, unsigned long flags, LPSECURITY_ATTRIBUTES security)
+{
+	char *record = fn_00732fa0(pool, 0);
+	if (!record)
+		return 0;
+	if ((flags & 2) && !fn_007331d0(pool, security))
+	{
+		if (*(HANDLE *)(record + 0x0c))
+			CloseHandle(*(HANDLE *)(record + 0x0c));
+		fn_007330b0(record);
+		return 0;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00732f60_owner
 {
@@ -92,9 +115,6 @@ char* fn_00732f70()
 {
 	return fn_00733170() + 4;
 }
-
-// HYPOTHESIS: a __fastcall free function on the record; only ecx is evident at the call.
-void __fastcall fn_007330b0(char* record);
 
 // FUNCTION: STARFLEETOP 0x00732f80
 void fn_00732f80()
