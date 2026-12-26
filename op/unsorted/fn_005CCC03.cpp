@@ -290,6 +290,19 @@ void fn_005cd4b1_tree::fn_005ccf19()
 	m_nil = 0;
 }
 
+// The destructor of the tree value: destroys the vector held after the key.
+// MATCH-ONLY: the vector's destructor is called, not expanded, and the member is raw bytes so that
+// the value's other users see no vector.
+#include "unsorted/fn_005ccf51_value.h"
+#pragma inline_depth( 0 )
+// FUNCTION: STARFLEETOP 0x005ccf51
+fn_005ccf51_value::~fn_005ccf51_value()
+{
+	typedef std::vector<fn_005ccea0_object*> tVector;
+	( (tVector*)m04 )->tVector::~tVector();
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the STL vector's insert(_P, _M, _X).
 // FUNCTION: STARFLEETOP 0x005ccf59
 void fn_005ccd8e_vector::fn_005ccf59( iterator _P, unsigned int _M, const fn_005ccd8e_elem& _X )

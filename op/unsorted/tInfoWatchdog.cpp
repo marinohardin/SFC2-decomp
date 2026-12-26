@@ -44,6 +44,11 @@ tInfoWatchdog* tInfoWatchdog::scalar_deleting_destructor( unsigned char flags )
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x005d2750
+tInfoWatchdog::~tInfoWatchdog()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005d275b
 fn_005d23c3_owner *tInfoWatchdog::fn_005d275b()
 {

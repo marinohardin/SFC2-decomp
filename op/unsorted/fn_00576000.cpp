@@ -58,14 +58,15 @@ namespace nSwitch
 	class tAsyncProcedure;
 }
 
-// The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
-template< typename tnResult >
-tCallback<tnResult>::~tCallback()
-{}
-
 // The deleting destructor of tCallback<nSwitch::tAsyncProcedure**>.
 // ~tCallback is expanded in it, so no source line leads to it.
 // FUNCTION: STARFLEETOP 0x005760f0 ??_G?$tCallback@PAPAVtAsyncProcedure@nSwitch@@@@UAEPAXI@Z
+
+// The SDK's template body, which Common/Callback.h leaves to the units that instantiate it.
+// FUNCTION: STARFLEETOP 0x005d07c4
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
 
 // MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
 template class tCallback< nSwitch::tAsyncProcedure** >;

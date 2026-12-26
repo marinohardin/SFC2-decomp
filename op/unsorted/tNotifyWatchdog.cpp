@@ -38,6 +38,11 @@ tNotifyWatchdog* tNotifyWatchdog::scalar_deleting_destructor( unsigned char flag
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x005ce602
+tNotifyWatchdog::~tNotifyWatchdog()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005ce60d
 fn_005ce1c5_owner *tNotifyWatchdog::fn_005ce60d()
 {

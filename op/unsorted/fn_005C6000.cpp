@@ -143,12 +143,24 @@ void fn_005c63ea()
 	atexit(fn_004bd431);
 }
 
+// HYPOTHESIS: the default constructor, of an empty entry.
+// FUNCTION: STARFLEETOP 0x005c63f6
+fn_005c6e0f_entry::fn_005c6e0f_entry()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005c6406
 fn_005c6e0f_entry::fn_005c6e0f_entry( const nSwitch::tUniqueName& relay, int32u turns ) :
 	name( relay ),
 	field_34( turns )
 {
 	address = nSwitch::tSwitch::fn_00713b20()->fn_00713fd0( name ).Get();
+}
+
+// FUNCTION: STARFLEETOP 0x005c6478
+bool fn_005c6e0f_entry::fn_005c6478( int32u turn )
+{
+	return turn % field_34 ? false : true;
 }
 
 // FUNCTION: STARFLEETOP 0x005c648c
