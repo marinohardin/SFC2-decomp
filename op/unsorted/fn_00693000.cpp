@@ -1,6 +1,50 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00693000.cpp
 // Functions: 0x00693020 to 0x00693020, 1 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include <windows.h>
+
+void fn_006728c0();
+void fn_006728d0();
+
+// HYPOTHESIS: the original keeps the third argument on the stack and reads it again for the last
+// return, using one saved register; this build holds it in a second one.
+// FUNCTION: STARFLEETOP 0x00693020
+int fn_00693020( char *a, char *b, int c )
+{
+	UINT type;
+	switch ( c )
+	{
+	case 1:
+		type = MB_ICONWARNING | MB_OKCANCEL;
+		break;
+	case 2:
+		type = MB_ICONQUESTION | MB_YESNO;
+		break;
+	case 3:
+		type = MB_ICONQUESTION | MB_YESNOCANCEL;
+		break;
+	case 0:
+		type = MB_ICONWARNING;
+		break;
+	default:
+		type = MB_ICONWARNING;
+		break;
+	}
+	fn_006728c0();
+	int answer = MessageBoxA( 0, b, a, type );
+	fn_006728d0();
+	switch ( answer )
+	{
+	case IDOK:
+		return 0;
+	case IDCANCEL:
+		return 1;
+	case IDYES:
+		return 2;
+	case IDNO:
+		return 3;
+	}
+	return c;
+}

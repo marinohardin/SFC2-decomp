@@ -7,9 +7,11 @@
 #include "unsorted/tEvtMgr.h"
 #include "unsorted/c_00692f60_Error.h"
 
-extern int g_00c69418;
-extern int g_00c69820;
-extern int g_00c69824;
+// HYPOTHESIS: a ring of 32 events at 0x00c69420, with its write and read positions and its count.
+extern c_tListBox_Base_Event g_00c69420[32];
+extern unsigned int g_00c69418;
+extern unsigned int g_00c69820;
+extern unsigned int g_00c69824;
 
 // HYPOTHESIS: the class of the objects an event of type 0x15 owns is not recovered; only its
 // virtual destructor in slot 0 is used.
@@ -64,6 +66,41 @@ bool tEvtMgr::fn_00693150(int arg1, bool arg2)
 	field_04 = false;
 	field_08 = arg1;
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x006932f0
+bool tEvtMgr::fn_006932f0(fn_006932f0_Event *event)
+{
+	if ( g_00c69824 < 31 )
+	{
+		g_00c69824++;
+		g_00c69420[g_00c69418] = *(c_tListBox_Base_Event *)event;
+		if ( ++g_00c69418 >= 32 )
+			g_00c69418 = 0;
+		return true;
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x00693350
+bool tEvtMgr::fn_00693350(fn_006932f0_Event *event)
+{
+	c_tListBox_Base_Event *record = (c_tListBox_Base_Event *)event;
+	if ( !field_04 )
+	{
+		record->field_00 = 0;
+		return false;
+	}
+	if ( g_00c69824 != 0 )
+	{
+		g_00c69824--;
+		*record = g_00c69420[g_00c69820];
+		if ( ++g_00c69820 >= 32 )
+			g_00c69820 = 0;
+		return true;
+	}
+	record->field_00 = 0;
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x006933d0

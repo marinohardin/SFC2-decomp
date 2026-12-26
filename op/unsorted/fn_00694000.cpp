@@ -17,6 +17,30 @@ void tStageBase::fn_00694130()
 }
 
 
+// HYPOTHESIS: an entry of a list: the next one, and the pointer that points at this one.
+struct fn_00694290_Entry
+{
+	fn_00694290_Entry *next;
+	fn_00694290_Entry **link;
+};
+
+void fn_00695140( void *entry );
+
+// FUNCTION: STARFLEETOP 0x00694290
+void fn_006942d0_owner::fn_00694290( void* entry )
+{
+	fn_00694290_Entry *e = (fn_00694290_Entry *)entry;
+	fn_00694290_Entry *next = e->next;
+	fn_00694290_Entry **link = e->link;
+	if ( next != 0 )
+		next->link = link;
+	if ( link != 0 )
+		*link = next;
+	else
+		m_0c = next;
+	fn_00695140( e );
+}
+
 // FUNCTION: STARFLEETOP 0x006942d0
 void fn_006942d0_owner::fn_006942d0()
 {

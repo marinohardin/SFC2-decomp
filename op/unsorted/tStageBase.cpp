@@ -16,10 +16,11 @@ public:
 	char pad_00[0x10];
 	void *m10;
 	char *m14;
-	char pad_18[0x4];
+	char pad_18[0x474 - 0x18];
+	tObjBase *m474;	// HYPOTHESIS: this is tStageBase's field_474
 	void fn_00693fc0( int a, int b, int c, int d, short *r, int m );
 	bool fn_00693ef0( void *arg );
-	void fn_00693e90( tObjBase *obj );
+	tObjBase *fn_00693e90( tObjBase *obj );
 };
 
 // FUNCTION: STARFLEETOP 0x006934f0
@@ -66,6 +67,25 @@ void tStageBase::fn_006939b0()
 		vfunction31( &event );
 		g_00c69828.vfunction4( (fn_006932f0_Event *)&event );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00693e90
+tObjBase *fn_00693ef0_Owner::fn_00693e90( tObjBase *obj )
+{
+	tObjBase *previous = m474;
+	m474 = obj;
+	if ( obj != 0 )
+	{
+		obj->field_44 = 0x7fffffff;
+		obj->vfunction35( (c_tObjBase_Field10 *)this );
+		if ( obj->field_0C != 0 )
+		{
+			const tRect &r = obj->field_34;
+			if ( r.left < r.right && r.top < r.bottom )
+				obj->field_0C->vfunction32( &r );
+		}
+	}
+	return previous;
 }
 
 // FUNCTION: STARFLEETOP 0x00693ef0

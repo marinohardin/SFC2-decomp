@@ -20,7 +20,7 @@ public:
 	virtual void vfunction4(fn_006932f0_Event *event);
 
 	// HYPOTHESIS: 0x006932f0 is called on the global at 0x00c69828; it posts the event.
-	void fn_006932f0(fn_006932f0_Event *event);
+	bool fn_006932f0(fn_006932f0_Event *event);
 	// HYPOTHESIS: clears +0x4 and keeps the first value in +0x8, after asking the player when the
 	// second is set; false when the answer is no. 0x004d3e92 passes it 0 and 1.
 	bool fn_00693150(int arg1, bool arg2);

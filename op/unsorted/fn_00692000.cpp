@@ -278,8 +278,8 @@ c_00692f60_Error::c_00692f60_Error( const tString &text, short a )
 	f_28 = a;
 }
 
-// HYPOTHESIS: unclaimed callee; the parameter types follow what is passed to it here.
-void fn_00693020( char *a, char *b, int c );
+// HYPOTHESIS: the parameter types follow what is passed to it here (body: fn_00693000.cpp).
+int fn_00693020( char *a, char *b, int c );
 
 // FUNCTION: STARFLEETOP 0x00692ff0
 void fn_00692ff0( tString &a, tString &b, int c )
