@@ -11,6 +11,9 @@
 #include "unsorted/tObject_00479331.h"
 #include "unsorted/tVisObject.h"
 
+// MATCH-ONLY: defined in unsorted/fn_0047D000.cpp (0x0047dda0).
+namespace std { template<> void vector<tCampaignInfo>::push_back( const tCampaignInfo &value ); }
+
 // HYPOTHESIS: the table of controls this state registers, in the entry type the other states use. In
 // the exe's data the first word of each entry is a number (0x104, 0x10000, 0x10003...) and the second
 // points to the control's name, so the field names of the shared type do not fit.

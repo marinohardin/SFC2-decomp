@@ -42,7 +42,7 @@ public:
 class tShadowFloat : public tNotifiee
 {
 public:
-	tShadowFloat() { m08 = 0; }
+	tShadowFloat();
 	virtual void vfunction1( long param_1 );
 	// HYPOTHESIS: slot 2 sets the target; tActualPlayer::vfunction27 passes 0 to it. The
 	// shared body is 0x004a037a.
@@ -50,6 +50,12 @@ public:
 
 	tMinMaxFloat *m08;
 };
+
+// FUNCTION: STARFLEETOP 0x004a03bc
+inline tShadowFloat::tShadowFloat()
+{
+	m08 = 0;
+}
 
 // tShadowDragBar (RTTI, vtable 0x007a0e34): a tShadowFloat that copies only the value, and only
 // on code 3.
@@ -89,12 +95,18 @@ public:
 class tShadowTStr : public tNotifiee
 {
 public:
-	tShadowTStr() { m08[0] = 0; }
+	tShadowTStr();
 	virtual void vfunction1( long param_1 );
 	virtual void vfunction3( const char *param_1 ) { strcat( m08, param_1 ); }
 
 	char m08[0x48];
 };
+
+// FUNCTION: STARFLEETOP 0x004a03cd
+inline tShadowTStr::tShadowTStr()
+{
+	m08[0] = 0;
+}
 
 // tShadowIntStr (RTTI, vtable 0x007a0dcc): a tShadowTStr showing a tValue<long>.
 class tShadowIntStr : public tShadowTStr

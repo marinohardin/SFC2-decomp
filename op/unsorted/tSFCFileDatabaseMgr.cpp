@@ -7,6 +7,9 @@
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include "unsorted/fn_00570754_owner.h"
 
+// MATCH-ONLY: defined in unsorted/fn_0047D000.cpp (0x0047dda0).
+namespace std { template<> void vector<tCampaignInfo>::push_back( const tCampaignInfo &value ); }
+
 // HYPOTHESIS: the path the saved campaigns are kept under; the constructor below hands it to its
 // base as a string.
 extern const char* g_00865b34;
