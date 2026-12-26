@@ -240,6 +240,32 @@ void tMetaClientShipPanel::fn_slot15( void )
 	}
 }
 
+#include "Switch/Switch.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
+#include "unsorted/tObject_0092deb4.h"
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as above.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
+
+// Asks for the ships on auction for the player's character.
+// MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.
+// FUNCTION: STARFLEETOP 0x005f294e
+void tMetaClientShipPanel::fn_005f294e()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	nStoredProcedureArguments::tGetAuctionShipsRequest request( fMyAddress, 2, ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+// The original's line number: validate() compiles it in.
+#line 407
+	validate( fEconomyRelayID );
+	( (nSwitch::tSwitch*)field_cc )->fn_00714020( fEconomyRelayID, 2, &request );
+}
+#line 268"MetaClientShipPanel.cpp"
+
 // FUNCTION: STARFLEETOP 0x005f2a58
 void tMetaClientShipPanel::fn_005f2a58( long unused )
 {

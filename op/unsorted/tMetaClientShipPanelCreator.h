@@ -18,6 +18,64 @@ class c_00468677_source;
 class tAuctionItem;
 struct c_0046aa10_message;
 
+#ifdef tMetaClientShipPanel_constructor	// MATCH-ONLY: set by unsorted/fn_005F1CDF.cpp alone
+#include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/tObject_00583828.h"
+
+struct fn_005f437f_owner;
+void __fastcall fn_005f437f(fn_005f437f_owner* owner);
+
+// MATCH-ONLY: the panel's wrapper at +0x17c. The exe folds its constructor from a pointer with the
+// one claimed as tObject_00583828's, which builds the optex too, so the member is built through
+// that name, as unsorted/tChatCtlrS.h does.
+class fn_005f1d27_wrapper
+{
+public:
+    class tLock
+    {
+    public:
+        tLock(void* pointer) { ((tObject_00583828*)((void**)this - 1))->tObject_00583828::tObject_00583828(pointer); }
+        __forceinline ~tLock() { ((tOptex*)this)->~tOptex(); }
+
+        char field_00[sizeof(tOptex)];
+    };
+
+    fn_005f1d27_wrapper(fn_00556ab0_Member* pointer) : field_04(pointer) {}
+    __forceinline ~fn_005f1d27_wrapper() { fn_005f437f((fn_005f437f_owner*)this); }
+
+    void* field_00;
+    tLock field_04;
+};
+
+// MATCH-ONLY: opens the tree's protected _Init (0x0055fd14) to the constructor below.
+struct fn_005f1d27_access : fn_0055dd78_tree
+{
+    void fn_Init() { _Init(); }
+};
+
+// MATCH-ONLY: the panel's tree at +0x1a4 (fn_005f3c4f_tree) with the library tree's constructor
+// written out, as fn_00556ab0_Member's is; its _Init is folded with the string map's.
+struct fn_005f1d27_tree
+{
+    struct tAllocator {};
+    struct tCompare {};
+
+    explicit fn_005f1d27_tree(const tCompare& compare = tCompare(), bool multi = false, const tAllocator& allocator = tAllocator())
+        : field_00(allocator), field_01(compare), field_0c(multi)
+    {
+        ((fn_005f1d27_access*)this)->fn_Init();
+    }
+    ~fn_005f1d27_tree() { ((fn_005f3c4f_tree*)this)->fn_005f3c4f(); }
+
+    tAllocator field_00;
+    tCompare field_01;
+    void* field_04;
+    void* field_08;
+    bool field_0c;
+    unsigned int field_10;
+};
+#endif
+
 // Name from the exe's RTTI; 0x1cc bytes (the creator's operator new). The constructor is 0x005f1d27.
 // The members are placed from the destructor (0x005f1f46), which destroys each that needs it.
 class tMetaClientShipPanel : public tMetaClientPanel
@@ -35,6 +93,9 @@ public:
     // HYPOTHESIS: the parameters' types, from the values 0x005f18dc passes.
     void fn_005f395e();
     void fn_005f3afb(const tAuctionItem* item, int result);
+    // Called by the callback for the answer to the ships request (0x005f1c04).
+    // HYPOTHESIS: the parameter's type, from the response's container that 0x005f1c04 passes.
+    void fn_005f3a83(const fn_00556ab0_Member* ships);
     // The exe's vtable holds this in slot 14, which tMetaClientPanel.h declares with eight longs. The
     // bytes are exact only with one 0x20-byte message passed by value, so it is no override of that
     // declaration yet.
@@ -54,7 +115,8 @@ protected:
     void fn_005f2ea0();
 
     // HYPOTHESIS: the pointees; only their tRefCount at +0xc is seen.
-    tSmartPtr<nSwitch::tAddress> field_d8;
+    // The first one's name from the validate() string of 0x005f294e.
+    tSmartPtr<nSwitch::tAddress> fEconomyRelayID;
     tSmartPtr<nSwitch::tAddress> field_dc;
 #ifdef tMetaClientShipPanel_field_e0_bytes
     // MATCH-ONLY: Source/MetaClient/MetaClientShip/MetaClientShipPanel.cpp casts the bytes itself.
@@ -76,12 +138,20 @@ protected:
     long field_160;
     long field_164;
     fn_00556ab0_Member field_168;
+#ifdef tMetaClientShipPanel_constructor
+    // MATCH-ONLY: two members under classes whose constructors 0x005f1d27 can expand.
+    fn_005f1d27_wrapper field_17c;
+    std::vector<nDatabase::tID> field_194;
+    fn_005f1d27_tree field_1a4;
+#else
     // HYPOTHESIS: the wrapped class, from 0x005f437f, which ends its object with 0x00556ab0.
     tSingleAccessWrapper<fn_00556ab0_Member> field_17c;
     std::vector<nDatabase::tID> field_194;
     fn_005f3c4f_tree field_1a4;
+#endif
     nDatabase::tID field_1b8;
-    int8u field_1c0[0x1cc - 0x1b8 - sizeof(nDatabase::tID)];
+    // HYPOTHESIS: a long; only the constructor's store of 0 is seen.
+    long field_1c8;
 };
 
 typedef char tMetaClientShipPanel_size_is_0x1cc[sizeof(tMetaClientShipPanel) == 0x1cc ? 1 : -1];
