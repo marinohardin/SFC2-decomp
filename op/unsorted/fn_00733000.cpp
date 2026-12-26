@@ -129,6 +129,43 @@ int fn_00733560()
 	return g_00c7fe74 < 0x80000000UL;
 }
 
+extern int g_00c7fe7c;
+
+// MATCH-ONLY: VC6 has no inline compare-exchange intrinsic for this
+// target. Use the original locked operation, returning the old value.
+static inline void *poolCompareExchange(void **slot, void *value, void *expected)
+{
+	__asm
+	{
+		mov ecx, slot
+		mov edx, value
+		mov eax, expected
+		lock cmpxchg [ecx], edx
+	}
+}
+
+// HYPOTHESIS: a drain in this thread precludes a deferred free.
+// The original inlines both atomic comparisons as lock cmpxchg.
+// FUNCTION: STARFLEETOP 0x00733580
+int fn_00733580(char *pool, char *block)
+{
+	if (g_00c7fe7c)
+		return 0;
+	void **busy = (void **)(pool + 0xc0);
+	if (*busy && poolCompareExchange(busy, 0, (void *)1))
+		return 0;
+	if (*(DWORD *)(pool + 0xc4) && *(DWORD *)(pool + 0xc4) == GetCurrentThreadId())
+		return 0;
+	void **head = (void **)(pool + 0xc8);
+	void *old;
+	do
+	{
+		old = *head;
+		*(void **)block = old;
+	} while (poolCompareExchange(head, block, old) != old);
+	return 1;
+}
+
 int __stdcall fn_00730740(char *block);
 
 // HYPOTHESIS: +0xc8 is the head of the deferred-free chain. The current
