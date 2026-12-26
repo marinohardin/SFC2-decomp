@@ -82,6 +82,10 @@ public:
 #ifdef TMACHINE_SPELLED_DELETING_DESTRUCTOR	// MATCH-ONLY: seen by the unit of 0x0067eb80 alone; declaring it in every unit changes 0x0048e7be
 	void *scalar_deleting_destructor( unsigned char flags );
 #endif
+#ifdef TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: the list's element type is this variant's
+	// HYPOTHESIS: points the iterator at the thread of an id and says whether there is one.
+	bool fn_0067f450( std::list< tThread * >::iterator &it, int id );
+#endif
 };
 
 // HYPOTHESIS: tFleetEntry.h still declares a reduced tVisGroup of its own; it must include this
