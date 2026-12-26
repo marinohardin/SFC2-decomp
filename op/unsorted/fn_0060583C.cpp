@@ -211,3 +211,12 @@ void tMetaClientHelpListPanel::fn_00605a2e( tHelpTopic* topic )
 		}
 	}
 }
+
+// HYPOTHESIS: shows a text as a story in the news panel.
+// FUNCTION: STARFLEETOP 0x00605bf1
+void tMetaClientHelpListPanel::fn_00605bf1( tMetaClientNewsPanel* panel, const std::string& text )
+{
+	tOptex::tGuard guard( &field_b8 );
+	tNewsStory story( text, 0, 1, 5, 0xc6d9f4 );
+	panel->fn_005df2b3( story );
+}

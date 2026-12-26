@@ -72,15 +72,15 @@ nSwitch::tAddress* fn_0060a59e_class::fn_0060a59e()
 
 #include "unsorted/tPlayerInfoPanel.h"
 
-// HYPOTHESIS: the same owner as 0x0060a59e; the vector is searched for the player info panel.
-class fn_0060a5d6_owner
-{
-public:
-	tPlayerInfoPanel * fn_0060a5d6();
+#include "unsorted/fn_0060a5d6_owner.h"
 
-	char	pad00[0x1e0];
-	std::vector< tMetaClientPanel * >	m_1e0;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060a5d6
 tPlayerInfoPanel * fn_0060a5d6_owner::fn_0060a5d6()
