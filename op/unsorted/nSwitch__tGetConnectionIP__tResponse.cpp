@@ -24,8 +24,8 @@
 
 
 
-
-
+// The implicit destructor, which the constructor below makes the compiler emit.
+// FUNCTION: STARFLEETOP 0x007147a0 ??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ
 
 
 // FUNCTION: STARFLEETOP 0x00726160
