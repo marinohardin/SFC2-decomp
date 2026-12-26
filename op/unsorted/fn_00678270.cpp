@@ -6,6 +6,126 @@
 #define fn_00678270_cpp	// tAsset.h: the members of c_00678500
 #include "unsorted/tAsset.h"
 
+#include "unsorted/less_ps.h"
+#include "unsorted/fn_006d3290_tree.h"	// the shared tree members, by map<char, long>'s names
+
+typedef fn_00675ec0_map::_Imp fn_006782d0_tree;
+
+// MATCH-ONLY: the tree's out-of-line _Insert by its address. VC6 expands the library's own member
+// here even when it is declared as a specialization.
+struct fn_0067b9f0_tree : public fn_006782d0_tree
+{
+	iterator fn_0067b9f0( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
+};
+
+template<> fn_006782d0_tree::_Pairib fn_006782d0_tree::insert( const value_type& _V );
+
+// MATCH-ONLY: never called; the use makes VC6 emit the specialization below.
+void fn_006782d0_emit( fn_006782d0_tree *tree, const fn_006782d0_tree::value_type& value )
+{
+	tree->insert( value );
+}
+
+// The library's insert(const value_type&) (<xtree>), with the first _Insert expanded.
+// HYPOTHESIS: the tree is that of the map at 0x00c69280: the key is a tString pointer compared by
+// mStrCmp, the value 4 bytes.
+// MATCH-ONLY: written as a specialization, with that _Insert written out, so that the members the
+// original shares between its trees are called by the names their addresses have.
+// FUNCTION: STARFLEETOP 0x006782d0
+template<> fn_006782d0_tree::_Pairib fn_006782d0_tree::insert( const value_type& _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+	{
+		_Nodeptr _Z = (_Nodeptr)( (tTree_00613bc0_access *)this )->fn_00613bc0( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		std::_Construct( (std::pair<const long, long> *)&_Value( _Z ), *(const std::pair<const long, long> *)&_V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_006d3290_access *)this )->fn_00613b70( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_006d3290_access *)this )->fn_006d3d60( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_006d3290_access *)this )->fn_006d3d60( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_006d3290_access *)this )->fn_00613b70( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( _Pairib( iterator( _Z ), true ) );
+	}
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return ( _Pairib( ( (fn_0067b9f0_tree *)this )->fn_0067b9f0( _X, _Y, _V ), true ) );
+	else
+		( (tTree_00613bc0::iterator *)&_P )->_Dec();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+		return ( _Pairib( ( (fn_0067b9f0_tree *)this )->fn_0067b9f0( _X, _Y, _V ), true ) );
+	return ( _Pairib( _P, false ) );
+}
+
 // FUNCTION: STARFLEETOP 0x00678500
 c_00678500::c_00678500()
 {
