@@ -45,3 +45,40 @@ int fn_006c30f0(int *object, const char *format, ...)
 		g_00c7cdfc[4096] = 0;
 	return fn_006c3040(object, g_00c7cdfc);
 }
+
+int fn_006c3230(const char *text, int *message);
+
+// FUNCTION: STARFLEETOP 0x006c3150
+int fn_006c3150(const char *text, int *message)
+{
+	char *copy = (char *)malloc(strlen(text) + 1);
+	if (!copy)
+		return 0;
+	strcpy(copy, text);
+	char *tail;
+	if (*copy == ':') {
+		*copy = 0;
+		tail = copy + 1;
+	}
+	else {
+		tail = strstr(copy, " :");
+		if (tail) {
+			*tail = 0;
+			tail += 2;
+		}
+	}
+	char *token = strtok(copy, " ");
+	while (token) {
+		if (!fn_006c3230(token, message)) {
+			free(copy);
+			return 0;
+		}
+		token = strtok(NULL, " ");
+	}
+	if (tail && !fn_006c3230(tail, message)) {
+		free(copy);
+		return 0;
+	}
+	free(copy);
+	return 1;
+}
