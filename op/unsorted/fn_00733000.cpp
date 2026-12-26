@@ -7,6 +7,15 @@
 
 extern HANDLE g_00c7fe60;
 
+extern CRITICAL_SECTION g_00c7fe38;
+
+// FUNCTION: STARFLEETOP 0x00733320
+void fn_00733320()
+{
+	LeaveCriticalSection(&g_00c7fe38);
+	DeleteCriticalSection(&g_00c7fe38);
+}
+
 // FUNCTION: STARFLEETOP 0x00733500
 void fn_00733500()
 {
