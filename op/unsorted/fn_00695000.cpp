@@ -1,4 +1,6 @@
 #include <windows.h>
+#include <string.h>
+#include "unsorted/tScrollBar.h"	// c_tScrollBar_FieldA8
 
 void *fn_00695150( int zero, int size );
 
@@ -22,4 +24,122 @@ int fn_00695180( void *p ) throw()
 	HGLOBAL handle = GlobalHandle( p );
 	GlobalUnlock( handle );
 	return GlobalFree( handle ) == NULL;
+}
+
+// HYPOTHESIS: the functions 0x006951e0 chooses from, by the image's kind and depth; they take its values.
+void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip );
+void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip );
+void fn_00695860( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip );
+void fn_00695970( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip );
+void fn_00695d00( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip, int c );
+void fn_00695ed0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip, int c );
+void fn_00696250( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip, int c );
+void fn_00696350( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip, int c );
+void fn_006966e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip );
+
+// HYPOTHESIS: copies the part of an image inside a rectangle to pixels; only the low byte of the
+// last value is tested, so it was probably a truth value.
+// FUNCTION: STARFLEETOP 0x006951e0
+void fn_006951e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip, int c, int d )
+{
+	if ( image->field_0e == 2 )
+	{
+		switch ( image->field_0a )
+		{
+		case 32:
+			fn_006966e0( image, x, y, left, top, right, bottom, pixels, pitch, height, flip );
+			break;
+		case 16:
+			fn_00695510( image, x, y, left, top, right, bottom, pixels, pitch, height, flip );
+			break;
+		case 8:
+			if ( c )
+			{
+				if ( (char)d )
+					fn_00695ed0( image, x, y, left, top, right, bottom, pixels, pitch, height, flip, c );
+				else
+					fn_00696350( image, x, y, left, top, right, bottom, pixels, pitch, height, flip, c );
+			}
+			else
+				fn_00695970( image, x, y, left, top, right, bottom, pixels, pitch, height, flip );
+			break;
+		}
+	}
+	else if ( image->field_0a == 8 )
+	{
+		if ( c )
+		{
+			if ( (char)d )
+				fn_00695d00( image, x, y, left, top, right, bottom, pixels, pitch, height, flip, c );
+			else
+				fn_00696250( image, x, y, left, top, right, bottom, pixels, pitch, height, flip, c );
+		}
+		else
+			fn_00695860( image, x, y, left, top, right, bottom, pixels, pitch, height, flip );
+	}
+	else if ( image->field_0a == 16 )
+		fn_00695400( image, x, y, left, top, right, bottom, pixels, pitch, height, flip );
+}
+
+// Draws a 16-bit image; the pitch is in bytes, and the last value asks for the rows from the bottom up.
+// HYPOTHESIS: not exact (94%): in the memmove loop the original keeps the row's byte count in ebp and
+// the doubled stride in memory, and this does the reverse. With the width in a local of its own the
+// loop is right, but ebx and ebp change places throughout.
+// FUNCTION: STARFLEETOP 0x00695400
+void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip )
+{
+	int row = top;
+	int stride = (unsigned int)pitch >> 1;
+	if ( flip )
+	{
+		row = height - top - 1;
+		stride = -stride;
+	}
+
+	int imageWidth = image->field_00;
+	unsigned short *src = (unsigned short *)( (char *)image->field_14 + ( top - y ) * ( imageWidth << 1 ) ) + ( left - x );
+	unsigned short *dst = (unsigned short *)( (char *)pixels + row * pitch ) + left;
+	int i, j;
+
+	right -= left;	// from here on the width
+	switch ( image->field_0e )
+	{
+	case 1:
+		stride -= right;
+		imageWidth -= right;
+		for ( j = top; j < bottom; j++ )
+		{
+			i = right;
+			while ( i-- )
+			{
+				if ( !( *src & 0x8000 ) )
+					*dst = *src;
+				dst++;
+				src++;
+			}
+			dst += stride;
+			src += imageWidth;
+		}
+		break;
+	case 0:
+		right <<= 1;
+		for ( j = top; j < bottom; j++ )
+		{
+			memmove( dst, src, right );
+			dst += stride;
+			src += imageWidth;
+		}
+		break;
+	}
 }
