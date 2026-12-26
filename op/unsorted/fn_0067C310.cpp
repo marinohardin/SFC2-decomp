@@ -40,6 +40,48 @@ fn_0067c580_Record& fn_0067c580_Record::fn_0067c580( const fn_0067c580_Record& x
 	return *this;
 }
 
+#include <vector>
+#include "unsorted/ProjectivePoint.h"
+
+namespace std {
+// The out-of-line element copy construction 0x0067c520 (the library's _Construct).
+void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src );
+}
+
+template<> void std::vector<CryptoPP::ProjectivePoint>::reserve( size_type _N );
+
+// MATCH-ONLY: never called; takes the address of the specialization below so that VC6 emits it.
+void fn_0067c5b0_emit( std::vector<CryptoPP::ProjectivePoint>* v )
+{
+	void ( std::vector<CryptoPP::ProjectivePoint>::*reserve )( unsigned int ) =
+		&std::vector<CryptoPP::ProjectivePoint>::reserve;
+	( v->*reserve )( 0 );
+}
+
+// The library's reserve (<vector>).
+// MATCH-ONLY: _Ucopy and _Destroy, which the original expands here, are written out, so that this
+// unit emits no copy of those claimed elsewhere. The element's destructor is folded with the
+// pair's (0x006358d0).
+// FUNCTION: STARFLEETOP 0x0067c5b0
+template<> void std::vector<CryptoPP::ProjectivePoint>::reserve( size_type _N )
+{
+	if ( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _L = _Last;
+		iterator _P = _S;
+		for ( iterator _F = _First; _F != _L; ++_P, ++_F )
+			std::_Construct( _P, *_F );
+		iterator _E = _Last;
+		for ( iterator _D = _First; _D != _E; ++_D )
+			( (std::pair<const tString, int>*)_D )->~pair();
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+
 #include "unsorted/fn_0067c740_vector.h"
 
 

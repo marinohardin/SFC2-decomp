@@ -9,14 +9,14 @@
 #include "unsorted/less_ps.h"
 #include "unsorted/fn_006d3290_tree.h"	// the shared tree members, by map<char, long>'s names
 
-typedef fn_00675ec0_map::_Imp fn_006782d0_tree;
+#include "unsorted/fn_0067b9f0_tree.h"
 
-// MATCH-ONLY: the tree's out-of-line _Insert by its address. VC6 expands the library's own member
-// here even when it is declared as a specialization.
-struct fn_0067b9f0_tree : public fn_006782d0_tree
-{
-	iterator fn_0067b9f0( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
-};
+
+
+
+
+
+
 
 template<> fn_006782d0_tree::_Pairib fn_006782d0_tree::insert( const value_type& _V );
 
