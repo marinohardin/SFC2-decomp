@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <stdio.h>
+#include "unsorted/fn_006cc070_owner.h"
 
 void fn_006bf550(int);
 void fn_006cbb10(int *);
@@ -25,6 +26,13 @@ int fn_006cb590(int, int, int, int);
 int fn_006cb570(int a1, int a2)
 {
 	return fn_006cb590(a1, a2, 0, 5);
+}
+
+// FUNCTION: STARFLEETOP 0x006cb8e0
+void fn_006cb8e0(fn_006cc070_owner *owner, int param_1)
+{
+	owner->field_00 = param_1;
+	owner->field_78(owner, 1, owner->field_7c, 0, 0);
 }
 
 // HYPOTHESIS: the argument points at a state word that fn_006cbb10 eventually clears.

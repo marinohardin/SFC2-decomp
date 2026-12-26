@@ -87,8 +87,9 @@ class tChannelGroupManagerPart : public tPart
 public:
     tChannelGroupManagerPart();
     virtual ~tChannelGroupManagerPart();
-    // FUNCTION: STARFLEETOP 0x0066bba0
-    GenAbstractBinding( tChannelGroupManagerPart );
+    // GenAbstractBinding(tChannelGroupManagerPart) written out: Test_tChannelGroupManagerPart has its own address in the exe.
+    static tChannelGroupManagerPart *Search_tChannelGroupManagerPart( void );
+    static iTruth Test_tChannelGroupManagerPart( void );
     virtual iTruth mIsValid();
     virtual iTruth mIsReady();
     virtual void mActivate();
@@ -103,5 +104,27 @@ public:
     virtual unsigned char mClearAttachments(unsigned long aHandle); // HYPOTHESIS: slot after mKillRetainedMode
     tSafeArray<tChannelGroup> fChannelGroups; // HYPOTHESIS: name; mAddChannelGroup adds to it
 };
+
+// FUNCTION: STARFLEETOP 0x0066bba0
+inline tChannelGroupManagerPart *tChannelGroupManagerPart::Search_tChannelGroupManagerPart( void )
+{
+    static tChannelGroupManagerPart *partCachePtr = (tChannelGroupManagerPart*) NULL;
+    if (partCachePtr) return partCachePtr;
+    else
+    {
+        for( int idx = 0; idx<tPart::fStaticPartActivateCount; idx++)
+        {
+            tChannelGroupManagerPart *bindResult = dynamic_cast< tChannelGroupManagerPart *>(tPart::fStaticPartActivateList[idx] );
+            if (bindResult)
+            {
+                tPart::mAddToPartCachePtrList( (tPart**)&partCachePtr );
+                partCachePtr = bindResult;
+                return bindResult;
+            }
+        }
+        throw tPartBindingException();
+        return (kFalse);
+    }
+}
 
 #endif

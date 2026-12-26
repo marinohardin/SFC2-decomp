@@ -52,6 +52,83 @@ tTexMgr::~tTexMgr()
 	}
 }
 
+// MATCH-ONLY: mDone (0x006a0770) is written out three times, as in the destructor: the original
+// expands it in place here, and the profile inlines only what is marked so.
+// FUNCTION: STARFLEETOP 0x006a0570
+unsigned char tTexMgr::mInit( const char *zipName )
+{
+	int	i;
+
+	for ( i = 0; i < 0x1000; i++ )
+	{
+		if ( m0000[i] )
+		{
+			delete m0000[i];
+			m0000[i] = 0;
+		}
+	}
+	if ( m4008 )
+	{
+		m4008->mDone();
+		delete m4008;
+		m4008 = 0;
+	}
+
+	if ( zipName )
+	{
+		m4008 = new tZipInfoMgr;
+		if ( !m4008 )
+		{
+			for ( i = 0; i < 0x1000; i++ )
+			{
+				if ( m0000[i] )
+				{
+					delete m0000[i];
+					m0000[i] = 0;
+				}
+			}
+			if ( m4008 )
+			{
+				m4008->mDone();
+				delete m4008;
+				m4008 = 0;
+			}
+			return 0;
+		}
+		if ( !m4008->mInit( zipName ) )
+		{
+			delete m4008;
+			m4008 = 0;
+		}
+	}
+	else
+		m4008 = 0;
+
+	for ( int slot = 0; slot < 0x1000; slot++ )
+	{
+		m0000[slot] = new tTexMgrBmp( m4008 );
+		if ( !m0000[slot] )
+		{
+			for ( i = 0; i < 0x1000; i++ )
+			{
+				if ( m0000[i] )
+				{
+					delete m0000[i];
+					m0000[i] = 0;
+				}
+			}
+			if ( m4008 )
+			{
+				m4008->mDone();
+				delete m4008;
+				m4008 = 0;
+			}
+			return 0;
+		}
+	}
+	return 1;
+}
+
 // HYPOTHESIS: tTexMgrBmp's deleting destructor, by its call to ~tTexBmp (its own is implicit).
 // MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
 #pragma inline_depth(0)

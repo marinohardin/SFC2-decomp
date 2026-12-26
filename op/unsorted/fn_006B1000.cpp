@@ -14,9 +14,10 @@ extern int g_00c7c428;
 extern unsigned short *g_00c7c41c;
 extern int g_00c7c430;
 extern char g_00c7c56c;
+extern unsigned long g_00c7c54c;    // the bits a sum's channels overflow into
 
 // FUNCTION: STARFLEETOP 0x006b1050
-bool tSWView3D::vfunction98(int a, int b, int c, bool d)
+bool tSWView3D::vfunction98(int a, int b, int c, unsigned char d)
 {
 	if (c < 0 || c >= 0x1000 || !field_5fb0)
 		return false;
@@ -29,36 +30,37 @@ bool tSWView3D::vfunction98(int a, int b, int c, bool d)
 	g_00c7c430 = field_5fb8 << 1;
 	g_00c7c56c = field_0x1ed8;
 
-	unsigned short *p;
-	int i;
 	if (!d) {
-		i = 2;
-		void *v0 = mVtxCache + field_0x14[0];
-		void *prev = mVtxCache + field_0x14[1];
-		p = &field_0x14[2];
+		int i = 0;
+		tPolyVtx *v0 = &mVtxCache[field_0x14[i++]];
+		tPolyVtx *prev = &mVtxCache[field_0x14[i++]];
 		do {
-			void *cur = mVtxCache + *p++;
-			i++;
-			fn_006adf80(c, v0, prev, cur);
+			tPolyVtx *cur = &mVtxCache[field_0x14[i++]];
+			mDrawTriangle(c, *v0, *prev, *cur);
 			prev = cur;
 		} while (i < a);
 	} else {
-		unsigned short x = field_0x14[a - 1];
-		i = a - 1;
-		unsigned short y = field_0x14[i - 1];
-		void *v0 = mVtxCache + x;
-		void *prev = mVtxCache + y;
-		i--;
-		i--;
-		p = &field_0x14[i];
+		int i = a - 1;
+		tPolyVtx *v0 = &mVtxCache[field_0x14[i--]];
+		tPolyVtx *prev = &mVtxCache[field_0x14[i--]];
 		do {
-			void *cur = mVtxCache + *p--;
-			i--;
-			fn_006adf80(c, v0, prev, cur);
+			tPolyVtx *cur = &mVtxCache[field_0x14[i--]];
+			mDrawTriangle(c, *v0, *prev, *cur);
 			prev = cur;
 		} while (i >= 0);
 	}
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x006b11a0
+void tSWView3D::mSetPixelFormat(const tGLPixFmt &param_1)
+{
+	field_5f6c = param_1;
+	tClut::mSetPixelFormat(field_5f6c);
+	if (field_5f6c.field_0034 == 2)
+		g_00c7c54c = 0x8420;
+	else if (field_5f6c.field_0034 == 3)
+		g_00c7c54c = 0x10820;
 }
 
 // 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.

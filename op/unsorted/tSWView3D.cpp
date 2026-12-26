@@ -17,46 +17,18 @@ tBasicFile *_NewBasicFileCRT();
 static unsigned long kWhiteRGBA = 0xffffffff;    // HYPOTHESIS: the type; mInit reads it as a tGLRgbQuad
 static unsigned long gNativeWhite;   // the same colour packed for the view's pixel format
 
-// HYPOTHESIS: field_1f68 is an object whose slot +0x2c returns an object with a slot +0x48 that
-// takes the colour at field_1f5c, widened to 32 bits, and the clipped rectangle.
-class fn_0069fb90_Fill {
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual unsigned char Fill(unsigned int, int *);
-};
+// MATCH-ONLY: the original inlined tGLRectI::mHeight (0x006a2240) in mClear; tGLRectI.h only
+// declares it.
+static inline int RectHeight(const tGLRectI &rect)
+{
+	int height = rect.bottom - rect.top;
+	return height < 0 ? 0 : height;
+}
 
-class fn_0069fb90_Surface {
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual fn_0069fb90_Fill *Get();
-};
+static inline bool RectIsEmpty(const tGLRectI &rect)
+{
+	return rect.left >= rect.right || rect.top >= rect.bottom;
+}
 
 // HYPOTHESIS: the device built by 0x006b3260 or 0x006b4fe0; only the slots 0x0069f510 calls are
 // named (slot 5 takes a callback and a value, slots 9 and 2 are called when this function made it).
@@ -383,38 +355,51 @@ unsigned char tSWView3D::mClear(unsigned char e, unsigned char f)
 // FUNCTION: STARFLEETOP 0x0069fb90
 unsigned char tSWView3D::mClear(int a, int b, int c, int d, unsigned char e, unsigned char f)
 {
-	int rect[4];
-	rect[2] = field_1f4c + c;
-	rect[0] = field_1f4c + a;
-	rect[1] = field_1f50 + b;
-	int bottom = field_1f50 + d;
-	if (rect[0] < field_1f4c)
-		rect[0] = field_1f4c;
-	if (rect[1] < field_1f50)
-		rect[1] = field_1f50;
-	if (field_1f54 < rect[2])
-		rect[2] = field_1f54;
-	if (field_1f58 < bottom)
-		bottom = field_1f58;
-	rect[3] = bottom;
-	if (rect[2] <= rect[0] || rect[3] <= rect[1])
+	tGLRectI rect;
+	rect.left = field_1f4c + a;
+	rect.top = field_1f50 + b;
+	rect.right = field_1f4c + c;
+	rect.bottom = field_1f50 + d;
+	// HYPOTHESIS: the four words at +0x1f4c are one tGLRectI; the header declares them singly.
+	const tGLRectI &clip = *(const tGLRectI *)&field_1f4c;
+	if (rect.left < clip.left)
+		rect.left = clip.left;
+	if (rect.top < clip.top)
+		rect.top = clip.top;
+	if (rect.right > clip.right)
+		rect.right = clip.right;
+	if (rect.bottom > clip.bottom)
+		rect.bottom = clip.bottom;
+	if (RectIsEmpty(rect))
 		return false;
 
-	if (e && field_1f68) {
-		fn_0069fb90_Fill *fill = ((fn_0069fb90_Surface *)field_1f68)->Get();
-		fill->Fill(field_1f5c, rect);
-	}
+	if (e && field_1f68)
+		((tGLSurfMgr *)field_1f68)->mGetBackBuffer()->mFillRect(field_1f5c, &rect);
 	if (f && field_5fb4) {
-		unsigned int pitch = field_5fc0;
-		unsigned short *p = field_5fb4 + (field_5fb8 * rect[1] + rect[0]);
-		int rows = rect[3] - rect[1];
-		rows &= (rows < 0) - 1;
-		for (; rows > 0; rows--) {
+		unsigned char *p = (unsigned char *)(field_5fb4 + (field_5fb8 * rect.top + rect.left));
+		int pitch = field_5fc0;
+		int rows = RectHeight(rect);
+		while (rows > 0) {
 			memset(p, 0, pitch);
-			p = (unsigned short *)((char *)p + pitch);
+			p += pitch;
+			rows--;
 		}
 	}
 	return true;
+}
+
+extern int g_00c7c114;    // the references to fMaster
+
+// FUNCTION: STARFLEETOP 0x0069fcf0
+void *tSWView3D::mDispose()
+{
+	if (--g_00c7c114 >= 0 && g_00c7c114 == 0) {
+		if (fMaster) {
+			delete fMaster;
+			fMaster = 0;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0069fd20

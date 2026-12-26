@@ -59,10 +59,10 @@ extern template class std::_Tree< fn_006dbcb0_Value, fn_006dbcb0_Value, std::set
 #include "unsorted/fn_006dd800_Tree.h"
 
 // HYPOTHESIS: the value the call at 0x006de330 destroys; its class is not known.
-struct fn_006de330_type
-{
-	void* fn_006de330( unsigned int flags );
-};
+#include "unsorted/fn_006de330_type.h"
+
+
+
 
 // HYPOTHESIS: a library tree with the erase 0x006dd420; its _Erase is 0x006dd800.
 class fn_006d4a00_tree : public fn_006dd420_tree

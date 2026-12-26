@@ -5,6 +5,45 @@
 
 #include "unsorted/tView3DExt.h"
 
+// FUNCTION: STARFLEETOP 0x006ac5a0
+unsigned char tView3DExt::vfunction81(int count, void **faces, bool param_3)
+{
+	int modes = vfunction96();
+	unsigned char alphaTest = mAlphaTestEnable( 0 );
+	mAlphaTestEnable( alphaTest );
+	if ( !( mGetCaps() & 0x20 ) )
+	{
+		vfunction54( 0 );
+		return vfunction97( 1, count, faces, param_3 );
+	}
+	if ( vfunction53() )
+		return vfunction97( 0, count, faces, param_3 );
+	if ( !alphaTest )
+	{
+		if ( !( modes & 1 ) )
+		{
+			vfunction54( 0 );
+			return vfunction97( 1, count, faces, param_3 );
+		}
+	}
+	else if ( !( modes & 2 ) )
+	{
+		vfunction54( 0 );
+		return vfunction97( 1, count, faces, param_3 );
+	}
+	vfunction54( 2 );
+	vfunction97( 2, count, faces, param_3 );
+	unsigned char lighting = mEnableLighting( 0 );
+	unsigned char blend = mBlendEnable( 1 );
+	vfunction42( 1, 4 );
+	vfunction54( 1 );
+	unsigned char result = vfunction97( 1, count, faces, param_3 );
+	mBlendEnable( blend );
+	mEnableLighting( lighting );
+	vfunction54( 0 );
+	return result;
+}
+
 // FUNCTION: STARFLEETOP 0x006ac780
 void tView3DExt::tPrimitive::mInit()
 {
@@ -49,10 +88,6 @@ unsigned char tView3DExt::mEndPrimitive()
 	return result;
 }
 
-// HYPOTHESIS: a free function of two ints returning a vertex count.
-int fn_006b8190( int, int );
-extern float g_0079561c;    // 0.0f
-
 // FUNCTION: STARFLEETOP 0x006ac830
 void tView3DExt::mFlushPolygon( unsigned long param_1, int param_2, int param_3 )
 {
@@ -62,19 +97,17 @@ void tView3DExt::mFlushPolygon( unsigned long param_1, int param_2, int param_3 
 		field_0x1f2c[3]++;
 	else if ( param_3 > 4 )
 		field_0x1f2c[4]++;
-	int count = fn_006b8190( param_3, param_1 );
-	if ( count > 2 )
+	int count = mClip( param_3, param_1 );
+	if ( count >= 3 )
 	{
 		float area = mGetPolyNormalZ();
-		if ( area != g_0079561c )
+		if ( area != 0.0f )
 		{
-			int back = area > g_0079561c ? 0 : 1;
+			int back = area > 0.0f ? 0 : 1;
 			if ( !field_0x1ec8 || ( ( field_0x1ebc == 7 ) ^ field_0x1ec8 ^ back ) & 1 )
 			{
 				field_0x1f2c[7] += count - 2;
-				// HYPOTHESIS: the original pushes the low byte of the xor unmasked, as for a
-				// char-sized parameter; with vfunction98's bool the & 1 is the closest form.
-				vfunction98( count, 0, param_2, ( field_0x1ec0 ^ back ) & 1 );
+				vfunction98( count, 0, param_2, field_0x1ec0 ^ back );
 			}
 		}
 	}

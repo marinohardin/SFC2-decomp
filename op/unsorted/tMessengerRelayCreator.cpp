@@ -8,8 +8,8 @@ tMessengerRelayCreator::~tMessengerRelayCreator()
 {
 }
 
-// FUNCTION: STARFLEETOP 0x0060185b
 // HYPOTHESIS: the original returns the new object; the base declares the slot as void.
+// FUNCTION: STARFLEETOP 0x0060185b
 void tMessengerRelayCreator::vfunction3()
 {
     new tMessengerRelayC;

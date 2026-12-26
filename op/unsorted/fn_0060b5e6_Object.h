@@ -1,12 +1,16 @@
 #ifndef fn_0060b5e6_Object_h
 #define fn_0060b5e6_Object_h 1
 
+#include "unsorted/fn_005fb14e_tree.h"
+
 // HYPOTHESIS: the object it owns, 0x14 bytes, built by 0x0060b61c.
 class fn_0060b61c_Object
 {
 public:
 	fn_0060b61c_Object();
-	char m_00[0x14];
+	// HYPOTHESIS: a map at +0x0 (its _Init is the folded string-to-int one); the object is used
+	// as c_0060b6d0.
+	std::map<std::string, int, fn_0055dd78_less> m_00;
 };
 
 // HYPOTHESIS: the class of the global at 0x00c3a6b0 is unnamed; its inline constructor clears

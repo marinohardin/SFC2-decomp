@@ -131,8 +131,15 @@ void tDDSurfMgr::mResetDataMembers() throw()
     m75c = 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006b3440 ??_GtDDSurfMgr@@UAEPAXI@Z
+inline tDDSurfMgr::~tDDSurfMgr()
+{
+    mDone();
+    fMaster = NULL;
+}
+
 // FUNCTION: STARFLEETOP 0x006b37b0
-void tDDSurfMgr::mDone()
+inline void tDDSurfMgr::mDone()
 {
     fFlag4 = 0;
     // HYPOTHESIS: the base call; tDDSurfMgr.h does not declare the base yet, hence the cast.
@@ -182,13 +189,6 @@ void tDDSurfMgr::mDone()
 
     mResetDataMembers();
 }
-
-
-
-
-
-
-
 
 
 
@@ -1282,4 +1282,13 @@ bool tDDSurfMgr::mInitBuffers(int a1)
     }
     field_0004 = 0;
     return true;
+}
+
+// MATCH-ONLY: exists only to make this unit emit the vftable, and with it the inline mDone and the
+// deleting destructor above; not a function of the original. The local object's unwinding also
+// emits the destructor itself, which unsorted/fn_006B4000.cpp calls.
+void fn_emit_006b3440()
+{
+    tDDSurfMgr surfMgr;
+    surfMgr.mRestoreDisplayMode();
 }

@@ -41,6 +41,9 @@ namespace nSwitch
 		// HYPOTHESIS: takes an address's switch ID and returns the reference-counted object whose
 		// text 0x0059a17e waits for.
 		fn_005d8703_ptr fn_00714190( int32u switchID );
+		// HYPOTHESIS: 0x00609c09 passes a word kept beside an object it then deletes; its type is
+		// not recovered.
+		void fn_00714150( int param_1 );
 	};
 
 };

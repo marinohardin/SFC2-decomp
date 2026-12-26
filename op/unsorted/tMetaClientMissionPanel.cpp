@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_00607d61_class.h"
+#include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/tMetaClientMissionPanelCreator.h"
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/tSFCPushBtn.h"
@@ -82,6 +84,18 @@ void tMetaClientMissionPanel::fn_slot14( long id, long, long, long, long, long, 
         field_d0->fn_00609ecc();
         field_d8.fn_005efaf1( id - 0x1001c );
         break;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x005ed188
+void tMetaClientMissionPanel::fn_slot15( void )
+{
+    if ( field_d8.fn_005ef99f() )
+    {
+        if ( ( (fn_00607d61_class*) fn_00607d61() )->fn_0060a617() == 1 )
+        {
+            ( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+        }
     }
 }
 

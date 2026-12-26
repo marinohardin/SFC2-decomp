@@ -25,12 +25,15 @@ void fn_00460175()
 
 #include "unsorted/tObject_0090b730.h"
 
-// HYPOTHESIS: the object at 0x0090e008; only the non-virtual call below is known.
-class fn_0090e008_class
-{
-public:
-    void fn_005d46d3();
-};
+// fn_0090e008_class is in its header; empty lines keep the line numbers.
+#include "unsorted/fn_0090e008_class.h"
+
+
+
+
+
+
+
 
 extern fn_0090e008_class *g_0090e008;
 

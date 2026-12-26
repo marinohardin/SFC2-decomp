@@ -61,6 +61,20 @@ bool fn_006071d4()
 	return g_00c3a688;
 }
 
+#include "unsorted/fn_00607150_class.h"
+#include "unsorted/tMatchedMission.h"
+
+tMatchedMission* fn_005edc3b();
+
+// FUNCTION: STARFLEETOP 0x006071da
+bool fn_00607150_class::fn_006071da()
+{
+	bool result = fn_006071d4();
+	if ( result )
+		fn_005edc3b()->fn_005edfc5();
+	return result;
+}
+
 #include "unsorted/c_005cf073_Object.h"
 
 // FUNCTION: STARFLEETOP 0x006071f6

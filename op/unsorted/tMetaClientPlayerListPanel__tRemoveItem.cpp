@@ -16,6 +16,39 @@
 
 
 
+#include <vector>
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/tMetaClientPlayerListPanel.h"
+
+// HYPOTHESIS: a tClientCharacter followed by a flag byte, by its copy (0x006042c7) and the
+// assignment inlined in the vector's erase (0x00603e41); the members' names are not known.
+class tMetaClientPlayerListPanel::tAddRemoveItem : public tClientCharacter
+{
+public:
+	tAddRemoveItem(const tAddRemoveItem &other) : tClientCharacter(other), field_f8(other.field_f8) {}
+
+	tAddRemoveItem &operator=(const tAddRemoveItem &other)
+	{
+		fn_0042984d(other);
+		field_f8 = other.field_f8;
+		return *this;
+	}
+
+	char field_f8;
+};
+
+// The library's vector range erase for this element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00603e41
+template<> std::vector< tMetaClientPlayerListPanel::tAddRemoveItem >::iterator
+std::vector< tMetaClientPlayerListPanel::tAddRemoveItem >::erase( iterator first, iterator last )
+{
+	tMetaClientPlayerListPanel::tAddRemoveItem *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
 // FUNCTION: STARFLEETOP 0x006041a1
 tRemoveItem::~tRemoveItem()
 {
@@ -126,4 +159,26 @@ int& tAccessPointer< int, int >::operator*()
 template<> tAccessPointer< const int, int >::~tAccessPointer()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// The library's _Construct for one element.
+// MATCH-ONLY: written as a specialization so it has source lines here.
+namespace std {
+// FUNCTION: STARFLEETOP 0x006042c7
+void _Construct( tMetaClientPlayerListPanel::tAddRemoveItem *_P,
+	const tMetaClientPlayerListPanel::tAddRemoveItem &_V )
+{
+	new ((void *)_P) tMetaClientPlayerListPanel::tAddRemoveItem( _V );
+}
+}
+
+// FUNCTION: STARFLEETOP 0x0060430d ??_GtAddRemoveItem@tMetaClientPlayerListPanel@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00604329 ??1tAddRemoveItem@tMetaClientPlayerListPanel@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the library and compiler-made functions above;
+// not a function of the original.
+void fn_emit_00603e41( std::vector<tMetaClientPlayerListPanel::tAddRemoveItem> *items )
+{
+	items->erase( items->begin(), items->end() );
 }

@@ -68,3 +68,6 @@ int32u tCRandomSequence::mGenerateNumber(void)
 
 	return fLastValueGenerated;
 }
+
+// The deleting destructor of the base class, with the header's inline destructor expanded in it.
+// FUNCTION: STARFLEETOP 0x0066c240 ??_GtSequencePart@@UAEPAXI@Z

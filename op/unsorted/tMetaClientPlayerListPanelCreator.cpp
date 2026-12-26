@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tMetaClientPlayerListPanelCreator.h"
+#include "unsorted/tMetaClientPlayerListPanel.h"
 
 // FUNCTION: STARFLEETOP 0x0060445b
 tMetaClientPlayerListPanelCreator::tMetaClientPlayerListPanelCreator()
@@ -18,4 +19,12 @@ tMetaClientPlayerListPanelCreator::tMetaClientPlayerListPanelCreator()
 // FUNCTION: STARFLEETOP 0x006044e4
 tMetaClientPlayerListPanelCreator::~tMetaClientPlayerListPanelCreator()
 {
+}
+
+// HYPOTHESIS: not exact: the original returns the new panel (a null-checked result is left in
+// eax); the base declares the slot as void, so it is discarded here.
+// FUNCTION: STARFLEETOP 0x006044ef
+void tMetaClientPlayerListPanelCreator::vfunction3()
+{
+	new tMetaClientPlayerListPanel;
 }

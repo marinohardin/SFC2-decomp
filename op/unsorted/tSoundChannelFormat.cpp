@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tSoundChannelFormat.cpp
-// Functions: 0x00646570 to 0x00646650, 15 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// The destructor, claimed in Tiger/tgSound.h.
+
+#include "Tiger/tgSound.h"
+
+// MATCH-ONLY: never called; the array new makes this unit emit the destructor (0x00646570). The
+// original's function that emitted it here is not recovered.
+void fn_00646570_emit() { new tSoundChannelFormat[2]; }

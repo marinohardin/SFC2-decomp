@@ -12,6 +12,8 @@ inline tChannelAttributes::~tChannelAttributes() {}
 void t3DSoundProfile::mSet3DSoundOrientation(tPoint3* aPoint) { f3DSoundOrientation.x = aPoint->x; f3DSoundOrientation.y = aPoint->y; f3DSoundOrientation.z = aPoint->z; }
 // FUNCTION: STARFLEETOP 0x006462c0
 tPoint3* t3DSoundProfile::vfunction13() { return &f3DSoundVelocity; }
+// FUNCTION: STARFLEETOP 0x00646310 ??_Gt3DSoundProfile@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00646340
 void tChannelAttributes::mSet3DSoundPosition(tPoint3* aPoint) { t3DSoundProfile* profile = &m3DSoundProfile; profile->mSet3DSoundPosition(aPoint); }
 // FUNCTION: STARFLEETOP 0x00646360

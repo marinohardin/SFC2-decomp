@@ -67,10 +67,10 @@ void fn_006d6b60_tree::fn_006d6b60()
 #include "unsorted/fn_006dd840_Tree.h"
 
 // HYPOTHESIS: the value the call at 0x006de350 destroys; its class is not known.
-struct fn_006de350_type
-{
-	void* fn_006de350( unsigned int flags );
-};
+#include "unsorted/fn_006de350_type.h"
+
+
+
 
 // HYPOTHESIS: a library tree with the erase 0x006d34a0; its _Erase is 0x006dd840.
 class fn_006d6c20_tree : public fn_006d34a0_tree

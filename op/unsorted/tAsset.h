@@ -201,7 +201,21 @@ public:
 	tStream& fn_0067f5d0( tStream& s );	// HYPOTHESIS: the stream writer, by its caller 0x0067b2b0
 	tStream& fn_0067f6e0( tStream& s );	// HYPOTHESIS: the stream reader, by its caller 0x0067aef0
 
+#ifdef fn_00678270_cpp	// MATCH-ONLY: only the constructor's unit sees the members; declared for all, they lower the factory fn_00676a30
+	// HYPOTHESIS: as c_00678500_members.h has them; the names and an entry's last 8 bytes are not known.
+	struct entry
+	{
+		tString	m_string;
+		char	m_pad[ 8 ];
+	};
+
+	std::vector< entry >	field_00;
+	std::map< tString, int >	field_10;
+	int	field_24;
+	tString	field_28;
+#else
 	unsigned char field_00[ 0x50 ];
+#endif
 };
 
 // RTTI: tControlAsset's bases are tAsset; tSliderAsset's are tControlAsset and tAsset

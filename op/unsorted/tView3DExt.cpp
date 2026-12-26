@@ -1,4 +1,4 @@
-#define tvectormath_spark_members
+#define tvectormath_all_members
 #include <math.h>
 #include "unsorted/tView3DExt.h"
 
@@ -283,41 +283,47 @@ void tView3DExt::mGetViewport(int *a, int *b, int *c, int *d)
 		*d = (int)field_0x760;
 }
 
-// The three factors of the field-of-view angle are separate constants in the original.
-extern double g_007a1648;    // pi
-extern double g_007a13a8;    // 1/180
-extern double g_007977c8;    // 0.5
+// HYPOTHESIS: an inlined helper with no address of its own; the name is descriptive. Written in
+// the caller, the compiler folds the 1/180 and the 0.5 that the original multiplies by in turn.
+static inline double DegreesToRadians(double degrees)
+{
+	return degrees * kPi / 180.0;
+}
 
+// HYPOTHESIS: every instruction is the original's, but six stores are scheduled elsewhere: the
+// original clears fIdentity first and writes row 3 and f3x4 in the last division's delay, where
+// this body writes them with the other constant cells, before the first multiplication.
 // FUNCTION: STARFLEETOP 0x006aa0e0
 void tView3DExt::mCreatePerspective(tMatrix &m, float fov, float zNear, float zFar)
 {
-	float top = (float)tan(fov * g_007977c8 * g_007a13a8 * g_007a1648) * zNear;
+	double radians = DegreesToRadians(fov);
+	float top = tan(radians * 0.5) * zNear;
 	float bottom = -top;
 	float right = field_0x764 / field_0x768 * top;
 	float left = -right;
-	tMtx4x4 &mtx = m.mGetMtx4x4();
 	float depth = zFar - zNear;
 	float width = right - left;
 	float height = top - bottom;
 	float twoNear = zNear + zNear;
-	mtx[0][0] = twoNear / width;
-	mtx[0][1] = 0.0f;
-	mtx[0][2] = (left + right) / width;
-	mtx[0][3] = 0.0f;
-	mtx[1][0] = 0.0f;
-	mtx[1][1] = twoNear / height;
-	mtx[1][2] = (bottom + top) / height;
-	mtx[1][3] = 0.0f;
-	mtx[2][0] = 0.0f;
-	mtx[2][1] = 0.0f;
-	mtx[2][2] = -((zNear + zFar) / depth);
-	mtx[2][3] = -((zNear * zFar + zNear * zFar) / depth);
-	mtx[3][0] = 0.0f;
-	mtx[3][1] = 0.0f;
-	mtx[3][2] = -1.0f;
-	mtx[3][3] = 0.0f;
-	// HYPOTHESIS: the original ends with m->mSet3x4Flag(kFalse) (the byte at +0x41 cleared last,
-	// m kept live to the end); tMatrix in Tiger/tvectormath.h does not declare that SDK member yet.
+	m.mGetMtx4x4()[0][0] = twoNear / width;
+	m.mGetMtx4x4()[0][1] = 0.0f;
+	m.mGetMtx4x4()[0][2] = (left + right) / width;
+	m.mGetMtx4x4()[0][3] = 0.0f;
+	m.mGetMtx4x4()[1][0] = 0.0f;
+	m.mGetMtx4x4()[1][1] = twoNear / height;
+	m.mGetMtx4x4()[1][2] = (bottom + top) / height;
+	m.mGetMtx4x4()[1][3] = 0.0f;
+	m.mGetMtx4x4()[2][0] = 0.0f;
+	m.mGetMtx4x4()[2][1] = 0.0f;
+	m.mGetMtx4x4()[2][2] = -((zNear + zFar) / depth);
+	m.mGetMtx4x4()[2][3] = -((zNear * zFar + zNear * zFar) / depth);
+	m.mGetMtx4x4()[3][0] = 0.0f;
+	m.mGetMtx4x4()[3][1] = 0.0f;
+	m.mGetMtx4x4()[3][2] = -1.0f;
+	m.mGetMtx4x4()[3][3] = 0.0f;
+	// HYPOTHESIS: the original clears tMatrix's f3x4 (+0x41) through an inline setter that
+	// Tiger/tvectormath.h does not declare.
+	((unsigned char *)&m)[0x41] = kFalse;
 }
 
 // FUNCTION: STARFLEETOP 0x006aa1c0
@@ -345,38 +351,72 @@ void tView3DExt::mSetOrthoIdentity(float zNear, float zFar)
 }
 
 // FUNCTION: STARFLEETOP 0x006aa2c0
-void tView3DExt::mCreateOrtho(tMatrix &m, float left, float right, float bottom, float top, float zNear, float zFar)
+void tView3DExt::mCreateOrtho(tMatrix &m, float left, float top, float right, float bottom, float zNear, float zFar)
 {
-	// HYPOTHESIS: the original builds m with tMatrix's 12-float (3x4) constructor, which also sets the
-	// 3x4 flag (the byte at +0x41); tMatrix in Tiger/tvectormath.h does not declare that constructor yet.
-	// MATCH-ONLY: the constant cells come first, as the inlined constructor's stores do.
+	tPoint3 scale;
+	tPoint3 offset;
+	float width = right - left;
+	scale.x = 2.0 / width;
+	float height = top - bottom;
+	scale.y = 2.0 / height;
+	float depth = zFar - zNear;
+	scale.z = -2.0 / depth;
+	offset.x = -((left + right) / width);
+	offset.y = -((top + bottom) / height);
+	offset.z = -((zNear + zFar) / depth);
 	tMtx4x4 &mtx = m.mGetMtx4x4();
+	mtx[0][0] = scale.x;
 	mtx[0][1] = 0.0f;
 	mtx[0][2] = 0.0f;
+	mtx[0][3] = offset.x;
 	mtx[1][0] = 0.0f;
+	mtx[1][1] = scale.y;
 	mtx[1][2] = 0.0f;
+	mtx[1][3] = offset.y;
 	mtx[2][0] = 0.0f;
 	mtx[2][1] = 0.0f;
+	mtx[2][2] = scale.z;
+	mtx[2][3] = offset.z;
 	mtx[3][0] = 0.0f;
 	mtx[3][1] = 0.0f;
 	mtx[3][2] = 0.0f;
 	mtx[3][3] = 1.0f;
-	mtx[0][3] = -((right + left) / (right - left));
-	mtx[1][1] = 2.0f / (top - bottom);
-	mtx[1][3] = -((top + bottom) / (top - bottom));
-	mtx[2][2] = -2.0f / (zFar - zNear);
-	mtx[0][0] = 2.0f / (right - left);
-	mtx[2][3] = -((zFar + zNear) / (zFar - zNear));
+	// HYPOTHESIS: the original sets tMatrix's f3x4 (+0x41) through an inline setter that
+	// Tiger/tvectormath.h does not declare.
+	((unsigned char *)&m)[0x41] = kTrue;
 }
 
-// HYPOTHESIS: the bytes pass x, y, x + w, y + h; mCreateOrtho's parameter names (left, right, bottom,
-// top) may then be in the wrong order.
 // FUNCTION: STARFLEETOP 0x006aa390
 void tView3DExt::mCreateOrthoIdentity(tMatrix &m, float zNear, float zFar)
 {
 	float y = field_0x760;
 	float x = field_0x75c;
 	mCreateOrtho(m, x, y, x + field_0x764, y + field_0x768, zNear, zFar);
+}
+
+// FUNCTION: STARFLEETOP 0x006aa3f0
+void tView3DExt::mSetProjMtx(const tMatrix &m)
+{
+	field_0x55c = m;
+	tMtx4x4 &mtx = field_0x5a0.mGetMtx4x4();
+	mtx[0][0] = field_0x76c;
+	mtx[0][1] = 0.0f;
+	mtx[0][2] = 0.0f;
+	mtx[0][3] = field_0x75c + field_0x76c;
+	mtx[1][0] = 0.0f;
+	mtx[1][1] = -field_0x770;
+	mtx[1][2] = 0.0f;
+	mtx[1][3] = field_0x760 + field_0x770;
+	mtx[2][0] = 0.0f;
+	mtx[2][1] = 0.0f;
+	mtx[2][2] = 1.0f;
+	mtx[2][3] = 0.0f;
+	mtx[3][0] = 0.0f;
+	mtx[3][1] = 0.0f;
+	mtx[3][2] = 0.0f;
+	mtx[3][3] = 1.0f;
+	field_0x5a0.mMult(field_0x55c);
+	field_0x5a0.mMult(field_0x5e4, field_0x628);
 }
 
 // FUNCTION: STARFLEETOP 0x006aa490
@@ -405,8 +445,6 @@ void tView3DExt::mGetCameraPosition(tPoint3 &p)
 	field_0x628.mInverseTransform(p, origin);
 }
 
-// HYPOTHESIS: the original calls 0x0069cc40 (another tMatrix member taking an output point and an
-// input point) where this body calls mInverseTransform three times; tMatrix declares no member for it yet.
 // FUNCTION: STARFLEETOP 0x006aa550
 void tView3DExt::mSetModelMtx(const tMatrix &m)
 {
@@ -417,27 +455,24 @@ void tView3DExt::mSetModelMtx(const tMatrix &m)
 	field_0x628.mMult(product, m);
 	static tPoint3 origin(0.0f, 0.0f, 0.0f);
 	product.mInverseTransform(*(tPoint3 *)field_0x744, origin);
-	m.mInverseTransform(*(tPoint3 *)field_0x750, *(tPoint3 *)field_0x738);
-	for (int i = 0; i < 0x40; i++) {
+	m.mInverseTransform3x3(*(tPoint3 *)field_0x750, *(tPoint3 *)field_0x738);
+	for (unsigned int i = 0; i < 0x40; i++) {
 		if (field_0x1778[i] == 0)
 			return;
-		char *light = field_0x778[i];
-		tPoint3 *pos = (tPoint3 *)(light + 0x10);
-		tPoint3 *dir = (tPoint3 *)(light + 4);
-		switch (*(int *)light) {
+		switch (*(int *)&field_0x778[i][0x00]) {
 		case 1:
 		case 3:
 		case 5:
-			m.mInverseTransform(*(tPoint3 *)field_0x17b8[i], *pos);
+			m.mInverseTransform(*(tPoint3 *)field_0x17b8[i], *(tPoint3 *)&field_0x778[i][0x10]);
 			break;
 		case 2:
 		case 4:
 		case 6:
-			m.mInverseTransform(*(tPoint3 *)field_0x1ab8[i], *dir);
-			m.mInverseTransform(*(tPoint3 *)field_0x17b8[i], *pos);
+			m.mInverseTransform3x3(*(tPoint3 *)field_0x1ab8[i], *(tPoint3 *)&field_0x778[i][0x04]);
+			m.mInverseTransform(*(tPoint3 *)field_0x17b8[i], *(tPoint3 *)&field_0x778[i][0x10]);
 			break;
 		default:
-			m.mInverseTransform(*(tPoint3 *)field_0x1ab8[i], *dir);
+			m.mInverseTransform3x3(*(tPoint3 *)field_0x1ab8[i], *(tPoint3 *)&field_0x778[i][0x04]);
 		}
 	}
 }
@@ -513,48 +548,4 @@ unsigned long tView3DExt::mGetTrueCountLines()
 unsigned long tView3DExt::mGetTrueCountTris()
 {
 	return field_0x1f2c[7];
-}
-
-// HYPOTHESIS: tView3D declares vfunction42/53/54 without the arguments this function passes
-// (HEADER REQUEST pending); the member-pointer casts give those calls their real shapes, and the
-typedef bool (tView3D::*tVFn41)(bool);    // one for mBlendEnable keeps the shape these bytes match
-typedef void (tView3D::*tVFn42)(int, int);
-typedef bool (tView3D::*tVFn53)();
-typedef void (tView3D::*tVFn54)(int);
-
-// FUNCTION: STARFLEETOP 0x006ac5a0
-void tView3DExt::vfunction81(int a, void **b, bool c)
-{
-	tVFn41 f41 = (tVFn41)&tView3D::mBlendEnable;
-	tVFn42 f42 = (tVFn42)&tView3D::vfunction42;
-	tVFn53 f53 = (tVFn53)&tView3D::vfunction53;
-	tVFn54 f54 = (tVFn54)&tView3D::vfunction54;
-	int saved = vfunction96();
-	unsigned char old = mAlphaTestEnable(false);
-	mAlphaTestEnable(old);
-	if ((mGetCaps() & 0x20) == 0) {
-		(this->*f54)(0);
-		vfunction97(1, a, b, c);
-		return;
-	}
-	if ((this->*f53)()) {
-		vfunction97(0, a, b, c);
-		return;
-	}
-	unsigned char flags;
-	if (old ? (flags & 2) == 0 : (flags & 1) == 0) {
-		(this->*f54)(0);
-		vfunction97(1, a, b, c);
-		return;
-	}
-	(this->*f54)(2);
-	vfunction97(2, a, b, c);
-	unsigned char lit = mEnableLighting(false);
-	bool prev = (this->*f41)(true);
-	(this->*f42)(1, 4);
-	(this->*f54)(1);
-	vfunction97(1, a, b, c);
-	(this->*f41)(prev);
-	mEnableLighting(lit);
-	(this->*f54)(0);
 }

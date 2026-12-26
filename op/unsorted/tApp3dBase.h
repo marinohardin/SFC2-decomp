@@ -91,7 +91,7 @@ public:
 	virtual unsigned char mEnableLight(unsigned long, unsigned char);
 	virtual unsigned char mIsBlendEnabled();
 	virtual unsigned char mBlendEnable(unsigned char);
-	virtual void vfunction42();
+	virtual unsigned char vfunction42(int, int);    // +0xa4, HYPOTHESIS: the two blend factors
 	virtual unsigned long mGetSrcBlendCaps();
 	virtual void vfunction44();
 	virtual float mSetGlobalBlend(float);
@@ -102,7 +102,7 @@ public:
 	virtual unsigned char mEnableZWrite(unsigned char);
 	virtual unsigned char mEnableZTest(unsigned char);
 	virtual void vfunction52();
-	virtual void vfunction53();
+	virtual unsigned char vfunction53();    // +0xd0
 	virtual unsigned char vfunction54(unsigned char);    // +0xd4
 	virtual void mSetCameraMtx(const tMatrix &);
 	virtual const tMatrix &mGetCameraMtx();
@@ -130,7 +130,7 @@ public:
 	virtual void mPrimitiveTexID(int);
 	virtual void mSubmitVertices(int, const tPoint3 *);
 	virtual void vfunction80(void *);
-	virtual void vfunction81(int, void **, bool);
+	virtual unsigned char vfunction81(int, void **, bool);
 	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);
 	virtual tTexInfo *vfunction83(int, void *, int, int, int);
 	virtual tTexInfo *vfunction84(int);
