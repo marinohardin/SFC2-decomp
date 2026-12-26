@@ -203,3 +203,12 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
 	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
+
+// Sets the operation that receives and starts it.
+// FUNCTION: STARFLEETOP 0x006cfee0
+void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
+	fn_006cff90();
+}

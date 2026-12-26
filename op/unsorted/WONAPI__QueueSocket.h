@@ -20,6 +20,8 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 		void fn_006cfaa0( fn_0046de63_object* completion );
 		void fn_006cfb50( fn_0046de63_object* completion );
 		void fn_006cfee0( SocketOp* op );
+		// HYPOTHESIS: void; 0x006cfee0 calls it on the socket once the operation is set.
+		void fn_006cff90();
 		// HYPOTHESIS: inline; 0x005d8940 loads the handle as an expanded getter does (a plain
 		// member access compiles differently there). The original's name is not known.
 		unsigned int get_field_20() const { return field_20; }
@@ -38,9 +40,11 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 		// set; kept as plain pointers here.
 		fn_0046de63_object* field_54;
 		fn_0046de63_object* field_58;
+		// HYPOTHESIS: a counted pointer to the receive operation that 0x006cfee0 sets.
+		SocketOp* field_5c;
 
 	private:
-		char field_5c[ 0x70 - 0x5c ];
+		char field_60[ 0x70 - 0x60 ];
 	};
 }
 
