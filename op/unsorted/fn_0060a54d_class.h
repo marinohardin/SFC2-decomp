@@ -23,11 +23,15 @@ public:
 	// HYPOTHESIS: the parameter types, from tMetaClientPanel's slot 20.
 	void fn_00609dcb( tMetaClientPanel* panel, bool arg );
 	void fn_0060a4b8( const std::string& message, long param_2 );
-#ifdef FN_0060A54D_CLASS_NAMES	// MATCH-ONLY: only unsorted/fn_005FECA4.cpp sets it; other units keep the class as it was
+#ifdef FN_0060A54D_CLASS_NAMES	// MATCH-ONLY: only unsorted/fn_005FECA4.cpp and fn_00602F16.cpp set it; other units keep the class as it was
 	// HYPOTHESIS: the names for a number of the character (0x0042aa6b) and for a ship's number
 	// (0x005e8f29); the class and the types follow the calls and the use of the results.
 	std::string fn_0060a077( int param_1 );
 	std::string fn_0060a21f( int param_1 );
+#endif
+#ifdef FN_0060A54D_CLASS_EMPIRE_NAME	// MATCH-ONLY: only unsorted/fn_00602F16.cpp sets it
+	// HYPOTHESIS: the name for the character's number 0x0042aa4b answers, shown after "Empire : ".
+	std::string fn_00609f3f( int param_1 );
 #endif
 };
 
