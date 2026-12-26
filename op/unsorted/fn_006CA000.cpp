@@ -56,7 +56,8 @@ struct fn_006ca080_connection
 	int field_e4;
 	char *field_e8;
 	int field_ec;
-	unsigned char pad_f0[0x24];
+	unsigned char pad_f0[0x20];
+	int field_110;				// set when the socket is closed or has failed
 };
 
 extern int g_00c7e1fc;							// entries in the table
@@ -72,6 +73,8 @@ int fn_006ca6c0(fn_006ca080_connection *connection);
 void fn_006bf560();
 int fn_006bf590(SOCKET socket, int);
 int fn_006ca8c0(SOCKET socket, int *, int *, int *);
+int fn_006cacb0(fn_006ca080_connection *connection, char *data, int *length);
+int fn_006cad40(fn_006ca080_connection *connection);
 
 // HYPOTHESIS: finds a free entry, growing the table by four when there is none.
 // FUNCTION: STARFLEETOP 0x006ca080
@@ -619,4 +622,107 @@ void fn_006cab60(fn_006ca080_connection *connection)
 		connection->field_0c = 4;
 		fn_006ca5f0(connection, 0, 0);
 	}
+}
+
+// HYPOTHESIS: receives the reply's first line; what follows it goes to the next buffer.
+// FUNCTION: STARFLEETOP 0x006cabc0
+void fn_006cabc0(fn_006ca080_connection *connection)
+{
+	char data[1024];
+	int length;
+	int result;
+	int lineLength;
+	int used;
+	int extra;
+	char *end;
+
+	length = sizeof(data);
+	result = fn_006cacb0(connection, data, &length);
+	if (result == 3 || result == 1)
+		return;
+	if (result == 2)
+	{
+		connection->field_dc = 1;
+		connection->field_30 = 7;
+		connection->field_44 = WSAGetLastError();
+		return;
+	}
+
+	if (!fn_006ca450(&connection->field_68, data, length))
+		return;
+	end = strstr(connection->field_68.field_04, "\r\n");
+	if (end != 0)
+	{
+		*end = 0;
+		lineLength = end - connection->field_68.field_04;
+		used = lineLength + 2;
+		extra = connection->field_68.field_0c - used;
+		connection->field_68.field_0c = lineLength;
+		if (extra != 0)
+			fn_006ca450(&connection->field_88, connection->field_68.field_04 + used, extra);
+		if (fn_006cad40(connection))
+		{
+			connection->field_0c = 5;
+			fn_006ca5f0(connection, 0, 0);
+		}
+	}
+}
+
+// HYPOTHESIS: receives into a block and ends it with a zero. 0: bytes came, 1: none waiting,
+// 2: the other side closed, 3: the socket failed.
+// FUNCTION: STARFLEETOP 0x006cacb0
+int fn_006cacb0(fn_006ca080_connection *connection, char *data, int *length)
+{
+	int result;
+
+	result = recv(connection->field_40, data, *length - 1, 0);
+	if (result == SOCKET_ERROR)
+	{
+		result = WSAGetLastError();
+		if (result != WSAEWOULDBLOCK && result != WSAEINPROGRESS)
+		{
+			connection->field_dc = 1;
+			connection->field_30 = 5;
+			connection->field_44 = result;
+			connection->field_110 = 1;
+			return 3;
+		}
+		return 1;
+	}
+	if (result == 0)
+	{
+		connection->field_110 = 1;
+		return 2;
+	}
+	data[result] = 0;
+	*length = result;
+	return 0;
+}
+
+// HYPOTHESIS: reads the version and the status out of the reply's first line, and keeps its text.
+// FUNCTION: STARFLEETOP 0x006cad40
+int fn_006cad40(fn_006ca080_connection *connection)
+{
+	int count;
+	int offset;
+	char *text;
+
+	count = sscanf(connection->field_68.field_04, "HTTP/%d.%d %d %n",
+		&connection->field_cc, &connection->field_d0, &connection->field_d4, &offset);
+	text = connection->field_68.field_04 + offset;
+	if (count == 3 && *text != 0 && connection->field_cc >= 1
+		&& connection->field_d4 >= 100 && connection->field_d4 < 600)
+	{
+		connection->field_d8 = _strdup(text);
+		if (connection->field_d8 == 0)
+		{
+			connection->field_dc = 1;
+			connection->field_30 = 1;
+			return 0;
+		}
+		return 1;
+	}
+	connection->field_dc = 1;
+	connection->field_30 = 7;
+	return 0;
 }
