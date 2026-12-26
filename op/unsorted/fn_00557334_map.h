@@ -81,6 +81,9 @@ public:
 	tAuctionItem& fn_00557334(const nDatabase::tID& key);
 	// HYPOTHESIS: the map's clear(), from its one known caller, 0x005570b5.
 	void fn_005573b7();
+	// HYPOTHESIS: the map's erase of a key, from its one known caller, 0x005f3afb, which drops the
+	// count the library's returns.
+	unsigned int fn_005f3ce1(const nDatabase::tID& key);
 
 	fn_0055741d_tree m_0x00;
 };

@@ -72,38 +72,125 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 
 
 #include "unsorted/fn_005f3c4f_tree.h"
+#include "unsorted/fn_0042a3f3_object.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_00557334_map.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tAuctionItem.h"
+#include "unsorted/tMetaClientShipPanelCreator.h"	// tMetaClientShipPanel
+#include "unsorted/tObject_0092deb4.h"
 
+// MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
 
+// The SDK's inline tOptex destructor, the body unsorted/tClientCharacter.cpp claims (0x004296c8).
+// MATCH-ONLY: the SDK declares no throw(); the original sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
 
+// MATCH-ONLY: the casts name the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
+template<> inline tAccessPointer< tMetaMapHex, tSingleAccessWrapper< tMetaMapHex > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
 
+// Passes slot 20 whether the character's hex lists the character's number (or the character's own
+// test holds) and has a planet or a star base, and 0x0042a3f3 says no.
+// HYPOTHESIS: the map's value is an integer word, as in 0x005b8bb0.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) and the iterator's increment
+// (0x0052e144) by their one symbol; 0x0042a3f3 is claimed as void, but this caller tests al.
+// FUNCTION: STARFLEETOP 0x005f395e
+void tMetaClientShipPanel::fn_005f395e()
+{
+	tOptex::tGuard guard( &field_b8 );
 
+	bool (fn_0042a3f3_object::*test)() = (bool (fn_0042a3f3_object::*)()) &fn_0042a3f3_object::FUN_0042a3f3;
+	fn_0042a480_object& character = (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2();
+	tMetaMapHex& hex = (tMetaMapHex&)*(tAccessPointer< int, int >&)character.FUN_0042ab08();
 
+	bool found = false;
+	for( std::map< int32, float >::iterator it = hex.fn_0053a2fc().begin(); it != hex.fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+	{
+		if( *(const int32*)&( *it ).second == character.FUN_0042aa4b() || character.FUN_0042a45f() )
+		{
+			found = true;
+		}
+	}
 
+	fn_slot20( !( ( (fn_0042a3f3_object*)&character )->*test )() && found && ( hex.fn_0053a33c() > 0 || hex.fn_0053a35c() > 0 ) );
+}
 
+// Stores the item bid on among the panel's ships, or erases it when the answer's number is 3.
+// MATCH-ONLY: the casts name the map's functions by the class they are claimed with.
+// FUNCTION: STARFLEETOP 0x005f3afb
+void tMetaClientShipPanel::fn_005f3afb( const tAuctionItem* item, int result )
+{
+	tOptex::tGuard guard( &field_b8 );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	if( item->fn_005455b7().IsValid() )
+	{
+		if( result == 3 )
+		{
+			( (fn_00557334_map&)field_168 ).fn_005f3ce1( item->fn_005455b7() );
+		}
+		else
+		{
+			( (fn_00557334_map&)field_168 ).fn_00557334( item->fn_005455b7() ) = *item;
+		}
+		fn_005f2ea0();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x005f3bbb
 fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
