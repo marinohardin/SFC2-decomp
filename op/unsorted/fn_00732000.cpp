@@ -11,6 +11,51 @@ extern unsigned long g_00c7fe50;
 int __fastcall fn_00731c80(char *region, char *pool, char *block);
 int __fastcall fn_00733b80(void *address, int error);
 
+// HYPOTHESIS: the sentinel has only its low bit set. The remaining
+// entries have a nonzero extent and the second bit set.
+// FUNCTION: STARFLEETOP 0x00732060
+int __fastcall fn_00732060(char *region)
+{
+	char *head = *(char **)(region + 0x10);
+	char *block = head;
+	char *fast = head;
+	char *slow = head;
+	int found = 0;
+	do
+	{
+		if (*(char **)(*(char **)(block + 2) + 6) != block ||
+		    *(char **)(*(char **)(block + 6) + 2) != block)
+			break;
+		unsigned short tag = *(unsigned short *)block;
+		if (block == head)
+		{
+			if ((tag & 0xfffc) || !(tag & 1))
+				break;
+		}
+		else if ((tag & 1) || !(tag & 2) || !(tag & 0xfffc))
+			break;
+		if (fast != head && (fast = *(char **)(fast + 2)) != head)
+		{
+			fast = *(char **)(fast + 2);
+			slow = *(char **)(slow + 2);
+			if (fast == slow)
+				break;
+		}
+		if (block == *(char **)(region + 0x0c))
+			found = 1;
+		block = *(char **)(block + 2);
+		if (block == head)
+			goto complete;
+	} while (1);
+invalid:
+	fn_00733b80(*(char **)region, 12);
+	return 0;
+complete:
+	if (!found)
+		goto invalid;
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x00732110
 int __fastcall fn_00732110(char *region)
 {
