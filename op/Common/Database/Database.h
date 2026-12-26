@@ -70,6 +70,11 @@ public:
 		void fn_0070b560_set00( bool value )	{ field_00 = value; }
 		void fn_0070b560_set04( int32u value )	{ field_04 = value; }
 		tDatabaseObject* fn_0070b630_get20() const	{ return field_20; }
+		bool fn_0070bd10_get00() const	{ return field_00; }
+		int32u fn_0070c400_get04() const	{ return field_04; }
+		std::streampos fn_0070c400_get08() const	{ return field_08; }
+		void fn_0070c400_set08( std::streampos value )	{ field_08 = value; }
+		void fn_0070bf70_set20( tDatabaseObject* value )	{ field_20 = value; }
 
 		bool				field_00;
 		int32u				field_04;
@@ -83,6 +88,8 @@ protected:
 	void CreateFileA();	// 0x0070b740
 	void ReadObjectsFromFile();	// 0x0070b940
 	void SaveObjectsToFile();	// 0x0070bd10
+	void SaveBlock( std::ofstream& file, tBlock& block );	// 0x0070c100
+	bool FindBlockInFreeList( tBlock& block, int32u size );	// 0x0070c400
 
 private:
 	// HYPOTHESIS: a node of the tree whose head is at +0x20, as 0x0070bc80 walks it (the _Isnil

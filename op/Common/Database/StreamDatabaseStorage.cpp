@@ -120,4 +120,53 @@ void tStreamDatabaseStorage::RecoverData( tDatabase* pDatabase )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0070bd10
+void tStreamDatabaseStorage::SaveObjectsToFile()
+{
+	std::ofstream file( field_08.c_str(), std::ios::in | std::ios::out | std::ios::binary );
+
+	for( std::map< tID, tBlock >::iterator it = field_1c.begin(); it != field_1c.end(); ++it )
+	{
+		if( it->second.fn_0070bd10_get00() )
+			SaveBlock( file, it->second );
+	}
+
+	int32u count = field_1c.size() + field_30.size();
+	file.seekp( sizeof( g_007bb554 ) );
+	file.write( (const char*)&count, sizeof( count ) );
+	file.write( (const char*)&field_18, sizeof( field_18 ) );
+}
+
+// FUNCTION: STARFLEETOP 0x0070bf70
+tID tStreamDatabaseStorage::AddToStorage( tDatabaseObject* pObject )
+{
+	tID id( ++field_18 );
+	pObject->SetID( id );
+
+	tBlock block;
+	block.fn_0070b560_set00( true );
+	block.fn_0070bf70_set20( pObject );
+	field_1c[id] = block;
+
+	return id;
+}
+
+// FUNCTION: STARFLEETOP 0x0070c400
+bool tStreamDatabaseStorage::FindBlockInFreeList( tBlock& block, int32u size )
+{
+	for( std::vector< tBlock >::iterator it = field_30.begin(); it != field_30.end(); ++it )
+	{
+		int32u blockSize = it->fn_0070c400_get04();
+		if( blockSize >= size )
+		{
+			block.fn_0070b560_set04( blockSize );
+			block.fn_0070c400_set08( it->fn_0070c400_get08() );
+			field_30.erase( it );
+			return true;
+		}
+	}
+
+	return false;
+}
+
 }
