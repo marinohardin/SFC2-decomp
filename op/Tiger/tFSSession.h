@@ -123,7 +123,7 @@ public:
 	// FUNCTION: STARFLEETOP 0x00620fa0
 	GenAbstractBinding( tgFileSystemPart );
 #ifdef TGFILESYSTEMPART_INLINE_DESTRUCTOR
-	// MATCH-ONLY: written out inline so that unsorted/tgFileSystemPart.cpp expands it.
+	// MATCH-ONLY: written out inline so that unsorted/twFileSystemPart.cpp expands it.
 	virtual ~tgFileSystemPart() {}
 #endif
 

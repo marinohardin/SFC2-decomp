@@ -66,8 +66,6 @@ public:
 	char field_1d4[0x1fc - 0x1d4];
 };
 
-// unsorted/fn_004D6000.cpp emits it.
-// FUNCTION: STARFLEETOP 0x004d6078
 inline tWeaponButtonBase::~tWeaponButtonBase()
 {
 }
@@ -110,5 +108,14 @@ public:
 	// HYPOTHESIS: as many entries as field_204.
 	int field_238[10];
 };
+
+#ifndef TA3WEAPONBUTTON_OWN_UNIT	// MATCH-ONLY: unsorted/tA3WeaponButton.cpp has the same definition, to claim it
+// The class's destructor adds no code: it stores only tWeaponButtonBase's vftables, whose empty
+// destructor it expands (0x004d6078).
+// HYPOTHESIS: the original's was implicit or empty in the class.
+inline tA3WeaponButton::~tA3WeaponButton()
+{
+}
+#endif
 
 #endif

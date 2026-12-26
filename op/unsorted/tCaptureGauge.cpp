@@ -46,6 +46,9 @@ tCaptureGauge::tCaptureGauge()
 
 // FUNCTION: STARFLEETOP 0x004ca414 ??_GtCaptureGauge@@UAEPAXI@Z
 
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x004c96e2 ??1tCaptureGauge@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004ca430
 void tCaptureGauge::vfunction1( long param_1 )
 {

@@ -51,13 +51,6 @@ class	twClock : public tClockPart
 		static	int16s					fNumberOfRunningTimers;
 };
 
-// MATCH-ONLY: the class's implicit or inline empty destructor, written out to carry the claim;
-// the original's deleting destructor calls ~tClockPart directly, so it adds no code of its own.
-// FUNCTION: STARFLEETOP 0x00434ef2
-inline twClock::~twClock( void )
-{
-}
-
 typedef char twClockResponderDesc_size_is_0x14[ sizeof( twClockResponderDesc ) == 0x14 ? 1 : -1 ];
 // HYPOTHESIS: 0x20 bytes: tClockPart ends at +0x0c (tPart's size) and the double is at +0x18.
 typedef char twClock_size_is_0x20[ sizeof( twClock ) == 0x20 ? 1 : -1 ];

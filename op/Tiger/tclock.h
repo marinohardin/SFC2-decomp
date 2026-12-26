@@ -15,7 +15,11 @@ class	tClockPart : public tPart
 		static tClockPart *Search_tClockPart( void );
 		static iTruth Test_tClockPart( void );
 
+#ifdef TCLOCKPART_INLINE_DESTRUCTOR	// MATCH-ONLY: unsorted/twClock.cpp expands it.
+		virtual				~tClockPart			( void ) {}
+#else
 		virtual				~tClockPart			( void );
+#endif
 
 		// RTTI .?AVTimerException@tClockPart@@: one catchable type, thrown as a 1-byte temporary.
 		class	TimerException {};
