@@ -18,6 +18,10 @@ public:
 	virtual void vfunction1( long param_1 );	// 0x00688f30, tNotifiee's slot 0
 	// HYPOTHESIS: a member of tNavigatorBox; 0x00688f30 calls it on the whole object.
 	void fn_006890e0();
+	// HYPOTHESIS: members of tNavigatorBox, by their use of +0x24, +0x34, +0xe8 and +0x114: the first
+	// adds the tNavRect, the second scrolls the content to where it was moved.
+	void fn_00688f90();
+	void fn_006893c0();
 
 	// HYPOTHESIS: set, the notifications are ignored.
 	unsigned char field_114;

@@ -27,20 +27,20 @@ void fn_emit_006877d0( tGenericBitmap *p )
 	p->tGenericBitmap::~tGenericBitmap();
 }
 
-// HYPOTHESIS: tDragObject (RTTI), the base of tSliderThumb and tNavRect, whose vftables both hold
-// 0x00687950 and 0x00687920 in slots 43 and 44.
-class tDragObject : public tControl
-{
-public:
-	virtual void vfunction44( tPoint pt );
-	virtual void vfunction45( tPoint pt );
-	virtual void vfunction46( tPoint pt );
-	virtual tRect vfunction48();
-	virtual void vfunction49( int which );
+// The class is in unsorted/tDragObject.h; empty lines keep the line numbers.
+#include "unsorted/tDragObject.h"
 
-	tPoint field_e4;	// HYPOTHESIS: the position when the drag began
-	tPoint field_e8;	// HYPOTHESIS: the point the drag began at
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006878c0
 void tSliderThumb::fn_006878c0( int *x, int *y )
