@@ -97,6 +97,23 @@ bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_
 	return (true);
 }
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0046ed35
+void fn_0046ed35()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0046ed41
+void fn_0046ed41()
+{
+	atexit(fn_004bd431);
+}
+
 // MATCH-ONLY: a helper that is never called; it uses the two specializations above, so that VC6
 // emits them: with inlining off, so that it calls the constructor instead of expanding it.
 #pragma inline_depth( 0 )

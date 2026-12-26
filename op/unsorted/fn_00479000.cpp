@@ -17,6 +17,17 @@ extern "C" int atexit(void (*func)(void));
 
 extern const char *g_00849744;	// "General_Error"
 
+// HYPOTHESIS: pointers to panel names.
+extern char *g_00849740;
+extern const char *g_0084973c;
+void fn_004d3306( long arg1 );
+
+// FUNCTION: STARFLEETOP 0x00479149
+void fn_00479149()
+{
+	fn_004d32c4( g_00849740 );
+}
+
 // Shows an error text on the named panel, or on the general one when no name is given.
 // HYPOTHESIS: one operand differs. The original reads the name's length through `this` (+0x14), this
 // build through the reference; testing m_0c itself instead swaps esi and edi.
@@ -59,6 +70,12 @@ void tState_PersonalCampaignSetup::fn_0047926b()
 	( (fn_004d27fa_owner *)&field_d4 )->fn_004d288f( "BigYesNoMessage" )->fn_004d2521( g_00849750 );
 }
 
+}
+
+// FUNCTION: STARFLEETOP 0x004792fa
+void fn_004792fa()
+{
+	fn_004d3306( (long)g_0084973c );
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.

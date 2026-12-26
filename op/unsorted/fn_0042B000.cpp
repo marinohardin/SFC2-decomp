@@ -78,6 +78,23 @@ std::vector< tHexPoint >::~vector()
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
 void fn_0042b0af_use( std::vector< tHexPoint >* v ) { delete v; }
 
+#include "unsorted/fn_0042c10c_Vector.h"
+
+// The library's vector::push_back of tHexPoint; its insert is claimed on fn_0042c10c_Vector.
+// MATCH-ONLY: written as an inline specialization, as for 0x0042b396.
+// FUNCTION: STARFLEETOP 0x0042b0e4
+template<> inline void std::vector< tHexPoint >::push_back( const tHexPoint& _X )
+{
+	((fn_0042c10c_Vector*)this)->fn_0042c10c( end(), 1, _X );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042b0e4_use( std::vector< tHexPoint >* v, const tHexPoint& value )
+{
+	void (std::vector< tHexPoint >::*push)( const tHexPoint& ) = &std::vector< tHexPoint >::push_back;
+	(v->*push)( value );
+}
+
 // FUNCTION: STARFLEETOP 0x0042b15f
 tObject_0042ade3::iterator tObject_0042ade3::fn_0042b15f( iterator first, iterator last )
 {
