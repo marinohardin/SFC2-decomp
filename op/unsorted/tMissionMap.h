@@ -58,6 +58,13 @@ public:
 	bool fn_0060e817(long a1, long a2);
 	tPoint3 fn_0060f257(long aIndex, bool *aFound);
 	tPoint3 fn_0060f295(long aIndex, bool *aFound);
+	// HYPOTHESIS: the square a point lies in (perhaps the SDK's m3DToMapPoint).
+	tMapPoint fn_0060f35f(tPoint3 aLocation);
+	// HYPOTHESIS: each notes the place of one of 0x14 numbered objects; 0x0060ef4e counts from 0x20.
+	void fn_0060ef4e(int a1, tMapPoint aSquare);
+	void fn_0060f200(int aIndex, tMapPoint aSquare);
+	// The first square holding an object equal to the given one, else (-1, -1).
+	tMapPoint fn_0060f55f(const fn_005298b0_Object& aObject);
 	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
 	void fn_0060eaca(int param_1, tMapPoint aSquare);
 	void fn_0060eb88(int param_1, tMapPoint aSquare);

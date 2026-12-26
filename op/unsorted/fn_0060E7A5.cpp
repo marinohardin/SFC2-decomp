@@ -121,3 +121,10 @@ tMapPoint tMissionMap::fn_0060e904(long a1, long a2)
 	}
 	return square;
 }
+
+// FUNCTION: STARFLEETOP 0x0060e9bc
+const tMapObjectType& tMissionMap::mGetMapData(tPoint3 locationIn3D)
+{
+	tMapPoint square = fn_0060f35f(locationIn3D);
+	return mGetMapData(square.x, square.y);
+}

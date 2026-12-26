@@ -183,6 +183,34 @@ void __stdcall fn_0060eee6(int param_1)
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
 }
 
+// FUNCTION: STARFLEETOP 0x0060ef4e
+void tMissionMap::fn_0060ef4e(int a1, tMapPoint aSquare)
+{
+	a1 -= 0x20;
+	fInfo->field_1e8[a1]++;
+	fInfo->field_08[a1] = fn_0060f2d9(aSquare);
+}
+
+// MATCH-ONLY: the slots of the object at 0x00967af4 as this function calls them. The header's
+// class gives slot 2 no parameter, and changing it there moves code in other units.
+class fn_0060ef9c_type
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3(int a1);
+	virtual bool vfunction4();
+};
+extern class fn_00967af4_type *g_00967af4;
+
+// HYPOTHESIS: neither argument is read and ecx is not either, so it stands as a stdcall.
+// FUNCTION: STARFLEETOP 0x0060ef9c
+void __stdcall fn_0060ef9c(int, tMapPoint)
+{
+	if (!((fn_0060ef9c_type *)g_00967af4)->vfunction4())
+		((fn_0060ef9c_type *)g_00967af4)->vfunction3(1);
+}
+
 // FUNCTION: STARFLEETOP 0x0060f17f
 void tMissionMap::fn_0060f17f(int param_1, tMapPoint aSquare)
 {
