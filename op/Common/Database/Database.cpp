@@ -478,7 +478,7 @@ void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
 {
 	tOptex::tGuard guard( &fAccess );
 
-	tDatabaseObject* pActualObject = field_2c[ pObject->GetID() ];
+	tDatabaseObject* pActualObject = fMasterIndex[ pObject->GetID() ];
 
 // MATCH-ONLY: the throws carry lines 223, 228 and 230 in the exe.
 #line 223
@@ -498,7 +498,7 @@ void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
 
 		fDatabaseStorage->Free( pActualObject->GetID() );
 		UnLock( pActualObject->GetID() );
-		field_2c.erase( pActualObject->GetID() );
+		fMasterIndex.erase( pActualObject->GetID() );
 
 		pObject->RemoveFromDB();
 	}
@@ -569,7 +569,7 @@ void tDatabase::UnLock( const tID& id )
 {
 	tOptex::tGuard guard( &fAccess );
 
-	tDatabaseObject* pActualObject = field_2c[ id ];
+	tDatabaseObject* pActualObject = fMasterIndex[ id ];
 // MATCH-ONLY: the validate carries line 447 in the exe.
 #line 447
 	validate( pActualObject );
@@ -624,7 +624,7 @@ void tDatabase::RecoverObjectFromStorage( tDatabaseObject* pActualObject )
 // FUNCTION: STARFLEETOP 0x00705900
 void tDatabase::AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID )
 {
-	field_2c[ pActualObject->GetID() ] = pActualObject;
+	fMasterIndex[ pActualObject->GetID() ] = pActualObject;
 	field_18[ allocID ].push_back( pActualObject );
 }
 
@@ -635,7 +635,7 @@ void tDatabase::UpdateObject( const tDatabaseObjectUpdate& update, bool unlock )
 {
 	tOptex::tGuard guard( &fAccess );
 
-	tDatabaseObject* pActualObject = field_2c[ update.GetUpdateID() ];
+	tDatabaseObject* pActualObject = fMasterIndex[ update.GetUpdateID() ];
 
 	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), (int32u)( (tString&)update ).fn_00618920() );
 	if( it != fLocks.end() && *it == pActualObject->GetLockID() && it->field_00 )
