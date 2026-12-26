@@ -21,6 +21,18 @@ void __fastcall fn_00732390(void* memory)
 	HeapFree(GetProcessHeap(), 0, memory);
 }
 
+int fn_007325c0(char *start, unsigned long size);
+int fn_00732650(char *start, unsigned long size, int trim, unsigned long *released);
+
+// HYPOTHESIS: the pool and mode arguments are unused in this version.
+// FUNCTION: STARFLEETOP 0x00732500
+int fn_00732500(char *, char *start, unsigned long size, unsigned long, int trim)
+{
+	if (!fn_007325c0(start, size))
+		return 0;
+	return fn_00732650(start, size, trim, 0);
+}
+
 // FUNCTION: STARFLEETOP 0x00732710
 unsigned long fn_00732710()
 {
