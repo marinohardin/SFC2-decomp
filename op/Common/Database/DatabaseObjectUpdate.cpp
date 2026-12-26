@@ -5,6 +5,13 @@
 
 #include "Common/Database/DatabaseObjectUpdate.h"
 
+// The SDK's inline constructor of the buffer, expanded into the constructor below as in the
+// original.
+inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+{
+	fBuffer.reserve( initSize );
+}
+
 // The SDK's inline destructor of the buffer, expanded into the destructor below as in the
 // original.
 inline nDataStore::tBuffer::~tBuffer()
@@ -13,6 +20,12 @@ inline nDataStore::tBuffer::~tBuffer()
 
 namespace nDatabase
 {
+
+// FUNCTION: STARFLEETOP 0x00702ef0
+tDatabaseObjectUpdate::tDatabaseObjectUpdate( const tDatabaseObject& object )
+{
+	RecordUpdate( object );
+}
 
 // FUNCTION: STARFLEETOP 0x0054d716
 // FUNCTION: STARFLEETOP 0x00702f80

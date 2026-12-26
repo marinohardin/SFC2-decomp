@@ -19,6 +19,12 @@ tGFItem* tGFItem::GetNext( eGFItemType type )
 	return 0;
 }
 
+// HYPOTHESIS: inline, as tGFSection's constructor expands it.
+inline tGFItem::tGFItem()
+	: field_0014( 0 ), field_0018( 0 )
+{
+}
+
 // HYPOTHESIS: only the members are destroyed. inline, as the derived destructors expand it.
 // FUNCTION: STARFLEETOP 0x006fffd0
 // FUNCTION: STARFLEETOP 0x00700040
@@ -31,6 +37,13 @@ inline tGFItem::~tGFItem()
 // FUNCTION: STARFLEETOP 0x00700080
 tGFEntry::~tGFEntry()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x007007d0
+tGFSection::tGFSection()
+{
+	field_0004 = "";
+	field_001c = 0;
 }
 
 // FUNCTION: STARFLEETOP 0x007008d0
@@ -64,4 +77,47 @@ tGFSection& tGFSection::Copy( tGFSection& other )
 	}
 
 	return *this;
+}
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
+// string's _Tidy stays a call for the value's constructor and for GetEntryValue's unused answer
+// and is expanded in the value's destructor, as in the original; what used that budget is not recovered.
+inline int fn_00701360_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// FUNCTION: STARFLEETOP 0x00701360
+tGFItem* tGFSection::AddItem( tGFItem* item )
+{
+	std::string value;
+	tGFEntry::eGFEntryType type;
+
+	if( item != 0 )
+	{
+		// The values are GetType's answers (Common/GenericFile.h).
+		switch( (int)item->GetType() )
+		{
+		case 0:
+			( (tGFEntry*)item )->GetEntryValue( &value, &type );
+			return AddEntry( item->GetName(), value, type );
+
+		case 1:
+			{
+				tGFSection* section = AddSection( item->GetName() );
+				if( section != 0 )
+				{
+					for( tGFItem* child = ( (tGFSection*)item )->GetFirst(); child != 0; child = child->GetNext() )
+					{
+						section->AddItem( child );
+					}
+				}
+				return section;
+			}
+		}
+	}
+
+	fn_00701360_budget( (const int*)item );
+	fn_00701360_budget( (const int*)item );
+	return 0;
 }
