@@ -81,6 +81,62 @@ void __fastcall fn_00732390(void* memory)
 	HeapFree(GetProcessHeap(), 0, memory);
 }
 
+// HYPOTHESIS: pool+0x6c is the reserved extent, +0x70 the part in
+// use. Without a pool, retry a failed reservation at half the size.
+// FUNCTION: STARFLEETOP 0x007323b0
+char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *actual, unsigned long flags)
+{
+	char *region;
+	if (pool)
+	{
+		if (pool == start)
+			return (char *)VirtualAlloc(start, *actual, MEM_COMMIT, PAGE_READWRITE);
+		unsigned long remaining = *(unsigned long *)(pool + 0x6c) - *(unsigned long *)(pool + 0x70);
+		if (remaining < size)
+			return 0;
+		*actual = (*actual + 0xffff) & 0xffff0000;
+		if (remaining < *actual)
+			*actual = remaining;
+		region = pool + *(unsigned long *)(pool + 0x70);
+		if (!(pool[0x2a] & 0x20))
+			region = (char *)VirtualAlloc(region, *actual, MEM_COMMIT, PAGE_READWRITE);
+		if (!region)
+			return 0;
+		if (pool[0x2a] & 4)
+			VirtualLock(region, *actual);
+		*(unsigned long *)(pool + 0x70) += *actual;
+	}
+	else
+	{
+		unsigned long amount = *actual;
+		unsigned long mode = MEM_RESERVE | MEM_COMMIT;
+		if (start)
+		{
+			MEMORY_BASIC_INFORMATION info;
+			VirtualQuery(start, &info, sizeof(info));
+			if (info.State != MEM_FREE || info.RegionSize < size)
+				return 0;
+			if (info.RegionSize < *actual)
+				amount = info.RegionSize;
+		}
+		else if (flags & 0x2000)
+			mode |= 0x100000;
+		do
+		{
+			region = (char *)VirtualAlloc(start, amount, mode, PAGE_READWRITE);
+			if (region)
+				break;
+			amount >>= 1;
+		} while (amount >= size);
+		if (!region)
+			return 0;
+		*actual = amount;
+	}
+	if (flags & 4)
+		VirtualLock(region, *actual);
+	return region;
+}
+
 int fn_007325c0(char *start, unsigned long size);
 int fn_00732650(char *start, unsigned long size, int trim, unsigned long *released);
 
