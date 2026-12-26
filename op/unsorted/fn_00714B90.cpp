@@ -14,7 +14,7 @@ namespace nSwitch
 {
 
 // FUNCTION: STARFLEETOP 0x00714b90
-void tSwitch::fn_00714b90( int32 type, void* message )
+void nSwitch::tSwitch::fn_00714b90( int32 type, void* message )
 {
 	switch( type )
 	{

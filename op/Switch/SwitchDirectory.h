@@ -30,12 +30,12 @@
 #endif
 
 class fn_00714cb0_elem;
-namespace nSwitch { class tSwitchDirectory; }
+namespace nSwitch { class tSwitchDirectory; class tInterSwitchConnection; }
 namespace nDataStore { class tBuffer; }
 
 // RTTI at 0x007bb820. The constructor calls tRefCount at 0x0071d982.
 // Only the prefix of the virtual table needed for the default pipe is declared.
-namespace nSwitch { class tInterSwitchConnection : public tRefCount
+class nSwitch::tInterSwitchConnection : public tRefCount	// named in full, so that tools/manifest.py names the nested class right
 {
 public:
 	// Name and base from RTTI, vftable 0x007bb810. No destructor is declared: slot 0 (0x0071d5e0)
@@ -112,7 +112,7 @@ private:
 #endif
 };
 
-}
+
 
 typedef char nSwitch_tInterSwitchConnection_size_is_0xd0[ sizeof( nSwitch::tInterSwitchConnection ) == 0xd0 ? 1 : -1 ];
 // HYPOTHESIS: 0x58, the end of the last member; no allocation confirms it.

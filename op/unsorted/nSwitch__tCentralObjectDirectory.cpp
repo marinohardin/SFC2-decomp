@@ -44,7 +44,7 @@ namespace nSwitch
 {
 
 // FUNCTION: STARFLEETOP 0x00722850
-tCentralObjectDirectory::tCentralObjectDirectory( tDataHandler *owner )
+tCentralObjectDirectory::tCentralObjectDirectory( tDataHandler* owner )
 	: tObjectDirectory( owner )
 {
 	f_e0 = f_bc;

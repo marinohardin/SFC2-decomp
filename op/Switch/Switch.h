@@ -26,7 +26,7 @@ namespace nSwitch
 	// HYPOTHESIS: fn_00713b20 returns the switch (its assertion reads fSwitch); fn_00714020
 	// streams an object to the destination. Meta/MetaDatabase/AsyncDatabaseProcedures/Single/
 	// AsyncDBSingle.cpp still holds a local copy of this declaration.
-	class tSwitch : public tDataHandler
+} namespace nSwitch { class tSwitch : public tDataHandler	// one line, so that tools/manifest.py sees the namespace
 	{
 	public:
 		tSwitch();	// 0x007136f0

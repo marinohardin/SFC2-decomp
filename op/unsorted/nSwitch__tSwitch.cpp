@@ -92,7 +92,7 @@ namespace nSwitch
 {
 
 // FUNCTION: STARFLEETOP 0x007136f0
-tSwitch::tSwitch()
+nSwitch::tSwitch::tSwitch()
 	: f_bc( true ),
 	  f_e0( 60 ),
 	  f_e4( 0 ),
@@ -104,7 +104,7 @@ tSwitch::tSwitch()
 }
 
 // FUNCTION: STARFLEETOP 0x00713850
-void* tSwitch::scalar_deleting_destructor(unsigned char flags)
+void* nSwitch::tSwitch::scalar_deleting_destructor(unsigned char flags)
 {
 	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
 	// harness annotates a function by definition and cannot name the generated one.
@@ -118,7 +118,7 @@ void* tSwitch::scalar_deleting_destructor(unsigned char flags)
 // constructor above calls that assignment out of line (0x00714cd0), so this one goes through
 // a cast to the class it allocates.
 // FUNCTION: STARFLEETOP 0x00713890
-tSwitch::tSwitch( tSmartPtr<tInterSwitchConnection> defaultPipe )
+nSwitch::tSwitch::tSwitch( tSmartPtr<tInterSwitchConnection> defaultPipe )
 	: f_bc( false ),
 	  f_e0( 60 ),
 	  f_e4( 0 ),
@@ -129,7 +129,7 @@ tSwitch::tSwitch( tSmartPtr<tInterSwitchConnection> defaultPipe )
 }
 
 // FUNCTION: STARFLEETOP 0x00713a20
-tSwitch::~tSwitch()
+nSwitch::tSwitch::~tSwitch()
 {
 	if( f_e4 )
 	{
