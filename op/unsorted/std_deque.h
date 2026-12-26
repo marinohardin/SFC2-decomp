@@ -54,6 +54,10 @@ namespace std
 				}
 				return _Cont->_Map[block][index];
 			}
+			_Ty* operator->() const
+			{
+				return ( &**this );
+			}
 			iterator& operator++()
 			{
 				++_Idx;

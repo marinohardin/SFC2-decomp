@@ -113,6 +113,14 @@ public:
 	}
 	// Calls the tree's _Buynode (0x00707230), which the original shares between the two maps.
 	void	init()	{ _Init(); }
+	// The library's find, for tDatabase::GetObjectA (0x00704120): the original calls lower_bound
+	// (0x00706ed0), which VC6 expands here unless it is reached through a pointer.
+	const_iterator	findID( const nDatabase::tID& _Kv ) const
+	{
+		const_iterator ( fn_007133b0_tree::*lower )( const nDatabase::tID& ) const = &fn_007133b0_tree::lower_bound;
+		const_iterator _P = ( this->*lower )( _Kv );
+		return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
+	}
 };
 
 // MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase is called by the name it is
@@ -150,10 +158,6 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _
 	return *(iterator *)&first;
 }
 
-// MATCH-ONLY: declared as a specialization, so that VC6 calls the library's lower_bound (0x00706ed0)
-// in tDatabase::GetObjectA (0x00704120) and emits no copy of it.
-template<> fn_007133b0_tree::iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv );
-template<> fn_007133b0_tree::const_iterator fn_007133b0_tree::lower_bound( const nDatabase::tID& _Kv ) const;
 
 template<> inline fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iterator _L )
 {
@@ -262,16 +266,16 @@ void tDatabase::OnTick( int32u context )
 
 	for( std::deque< tLockInfo >::iterator it = fLocks.begin(); it != fLocks.end(); it++ )
 	{
-		if( (*it).fn_00703ea0_field_00() && (*it).fn_00703ea0_field_08() < now )
+		if( it->field_00 && it->field_08 < now )
 		{
-			if( (*it).fn_00703ea0_field_0c() )
-				nLog::info << "Lock timed out!  (" << (*it).fn_00703ea0_field_0c()->SQLTableName() << ")" << nLog::report;
+			if( it->field_0c )
+				nLog::info << "Lock timed out!  (" << it->field_0c->SQLTableName() << ")" << nLog::report;
 			else
 				nLog::info << "Lock timed out!  Object deleted." << nLog::report;
 
-			(*it).fn_00703ea0_clear();
-			if( (*it).fn_00703ea0_field_0c() && (*it).fn_00703ea0_field_0c()->GetID().IsValid() )
-				(*it).fn_00703ea0_field_0c()->UnLock();
+			it->field_00 = false;
+			if( it->field_0c && it->field_0c->GetID().IsValid() )
+				it->field_0c->UnLock();
 
 			timedOut = true;
 		}
@@ -286,7 +290,7 @@ const tDatabaseObject* tDatabase::GetObjectA( const tID& id ) const
 {
 	tOptex::tGuard guard( &fAccess );
 
-	std::map< tID, tDatabaseObject* >::const_iterator it = field_2c.find( id );
+	std::map< tID, tDatabaseObject* >::const_iterator it = ( (const fn_00703be0_tree *)&field_2c )->findID( id );
 	if( it != field_2c.end() )
 		return (*it).second;
 

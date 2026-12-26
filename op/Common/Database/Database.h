@@ -77,14 +77,7 @@ public:
 		bool operator<( int32u lockID ) const;	// 0x00703920
 		bool operator==( int32u lockID ) const;	// 0x00703930
 
-		// HYPOTHESIS: the inline accessors tDatabase::OnTick (0x00703ea0) reads the entry through;
-		// its calls to the deque iterator's operator* need them. Their names are not recovered.
-		bool fn_00703ea0_field_00() const { return field_00; }
-		long fn_00703ea0_field_08() const { return field_08; }
-		tDatabaseObject* fn_00703ea0_field_0c() const { return field_0c; }
-		void fn_00703ea0_clear() { field_00 = false; }
-
-	protected:
+		// HYPOTHESIS: public, since tDatabase::OnTick (0x00703ea0) uses them directly.
 		bool				field_00;	// the constructor sets it, OnTick clears it on a timeout
 		int32u				field_04;	// what the operators compare
 		long				field_08;	// OnTick compares it with the current time
