@@ -330,6 +330,22 @@ extern "C" void fn_006c2950(long chat, const char *channel, const char *message,
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006c2a20
+void fn_006c2a20(int chat, const char *channel, const char *message, int type)
+{
+	int *state = (int *)chat;
+	if (!state[0] || !message || !*message)
+		return;
+	if (type == 0)
+		fn_006c30f0(state + 6, "PRIVMSG %s :%s", channel, message);
+	else if (type == 1)
+		fn_006c30f0(state + 6, "PRIVMSG %s :\001ACTION %s\001", channel, message);
+	else if (type == 2)
+		fn_006c30f0(state + 6, "NOTICE %s :%s", channel, message);
+	else if (type == 3)
+		fn_006c30f0(state + 6, "UTM %s :%s", channel, message);
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
