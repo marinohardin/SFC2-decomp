@@ -3,6 +3,7 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
 #define tMetaClientShipPanel_field_e0_bytes
+#define DATABASEID_OUT_OF_LINE_COPY	// MATCH-ONLY: 0x005f2c39 calls the copy (0x00564909)
 #include "unsorted/tMetaClientShipPanelCreator.h"
 #include "unsorted/fn_004d2636_object.h"
 #include "unsorted/fn_0060a54d_class.h"
@@ -140,7 +141,7 @@ void tMetaClientShipPanel::fn_slot18( void )
 
 	reinterpret_cast< tTimer* >( field_158 )->StartTimer( 1, 10000, reinterpret_cast< tTimer::iTimerCallback* >( field_15c ), 0 );
 }
-#line 144"MetaClientShipPanel.cpp"
+#line 145"MetaClientShipPanel.cpp"
 
 // FUNCTION: STARFLEETOP 0x005f2736
 void tMetaClientShipPanel::fn_005f2736()
@@ -264,7 +265,7 @@ void tMetaClientShipPanel::fn_005f294e()
 	validate( fEconomyRelayID );
 	( (nSwitch::tSwitch*)field_cc )->fn_00714020( fEconomyRelayID, 2, &request );
 }
-#line 268"MetaClientShipPanel.cpp"
+#line 269"MetaClientShipPanel.cpp"
 
 // FUNCTION: STARFLEETOP 0x005f2a58
 void tMetaClientShipPanel::fn_005f2a58( long unused )
@@ -273,3 +274,119 @@ void tMetaClientShipPanel::fn_005f2a58( long unused )
 
 	fn_005f294e();
 }
+
+#include "unsorted/tVisObject.h"
+
+// Keeps the selection of the list box the message came from, for all of them.
+// MATCH-ONLY: the casts name 0x0045f4c2 by the class it is claimed with.
+// FUNCTION: STARFLEETOP 0x005f2a9e
+bool tMetaClientShipPanel::fn_005f2a9e( long control )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	if( control == (long) fBidListBox_Class )
+		field_1c8 = fBidListBox_Class->vfunction70();
+	else if( control == (long) fBidListBox_BPV )
+		field_1c8 = fBidListBox_BPV->vfunction70();
+	else if( control == (long) fBidListBox_CurBid )
+		field_1c8 = fBidListBox_CurBid->vfunction70();
+	else if( gObject_0090b730.fn_0060ca4f() == 5 )
+	{
+		if( control == (long) fBidListBox_YourBid )
+			field_1c8 = fBidListBox_YourBid->vfunction70();
+		else if( control == (long) fBidListBox_Closing )
+			field_1c8 = fBidListBox_Closing->vfunction70();
+		else
+			return false;
+	}
+	else
+		return false;
+
+	if( !field_194.empty() )
+	{
+		field_1b8 = field_194.at( field_1c8 );
+	}
+
+	fBidListBox_Class->vfunction69( field_1c8 );
+	fBidListBox_BPV->vfunction69( field_1c8 );
+	fBidListBox_CurBid->vfunction69( field_1c8 );
+	if( gObject_0090b730.fn_0060ca4f() == 5 )
+	{
+		fBidListBox_YourBid->vfunction69( field_1c8 );
+		fBidListBox_Closing->vfunction69( field_1c8 );
+	}
+
+	( (tVisObject*) fBidListBox_Class )->fn_0045f4c2();
+	( (tVisObject*) fBidListBox_BPV )->fn_0045f4c2();
+	( (tVisObject*) fBidListBox_CurBid )->fn_0045f4c2();
+	if( gObject_0090b730.fn_0060ca4f() == 5 )
+	{
+		( (tVisObject*) fBidListBox_YourBid )->fn_0045f4c2();
+		( (tVisObject*) fBidListBox_Closing )->fn_0045f4c2();
+	}
+
+	fn_005f34de();
+	return true;
+}
+
+#include "unsorted/fn_005598e2_tree.h"
+#include "unsorted/nStoredProcedureArguments__tBidRequest.h"
+
+// MATCH-ONLY: the SDK's operator->, which 0x005f2c39 expands once, with calls to its guard's
+// constructor (0x0042a0e4) and destructor (0x00429a18): the forwarding calls take the compiler past
+// its eight levels of inline expansion, as in unsorted/tMetaClientPlayerListPanel.cpp.
+class fn_005f2c39_pointer : public tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >
+{
+public:
+	__forceinline fn_0042a480_object* operator->()	{ return fn_access2(); }
+
+protected:
+	__forceinline fn_0042a480_object* fn_access2()	{ return fn_access3(); }
+	__forceinline fn_0042a480_object* fn_access3()	{ return fn_access4(); }
+	__forceinline fn_0042a480_object* fn_access4()	{ return fn_access5(); }
+	__forceinline fn_0042a480_object* fn_access5()	{ return fn_access6(); }
+	__forceinline fn_0042a480_object* fn_access6()	{ return fn_access7(); }
+	__forceinline fn_0042a480_object* fn_access7()	{ return fn_access8(); }
+	__forceinline fn_0042a480_object* fn_access8()
+	{
+		tOptex::tGuard guard( &fAccess );
+		return fPointer;
+	}
+};
+
+// MATCH-ONLY: the library map's find, which hands the key to its tree's.
+inline fn_005598e2_tree::iterator fn_005f2c39_find( fn_005598e2_tree& tree, const nDatabase::tID& key )
+{
+	return tree.fn_0055973a( key );
+}
+
+// Bids for the selected ship, unless the character has three ships already.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) and the tree's find (0x0055973a) by
+// the symbols they are claimed with.
+// FUNCTION: STARFLEETOP 0x005f2c39
+void tMetaClientShipPanel::fn_005f2c39( long column )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	std::vector< nDatabase::tID > ships;
+	( (fn_005f2c39_pointer&)gObject_0092deb4->fn_004d16b2() )->FUN_0042ab25( ships );
+
+	if( fBidListBox_Class && !field_194.empty() && ships.size() < 3 )
+	{
+		unsigned int selected = fBidListBox_Class->vfunction70();
+		if( selected < field_194.size() )
+		{
+			if( fn_005f2c39_find( (fn_005598e2_tree&)field_168, field_194.at( selected ) )._Node() !=( (fn_005598e2_tree&)field_168 ).end()._Node() )
+			{
+				nStoredProcedureArguments::tBidRequest request( fMyAddress, 4, field_194.at( selected ),
+					( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba(),
+					( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa2b(), column );
+// The original's line number: validate() compiles it in.
+#line 573
+				validate( fEconomyRelayID );
+				( (nSwitch::tSwitch*)field_cc )->fn_00714020( fEconomyRelayID, 3, &request );
+			}
+		}
+	}
+}
+#line 393"MetaClientShipPanel.cpp"

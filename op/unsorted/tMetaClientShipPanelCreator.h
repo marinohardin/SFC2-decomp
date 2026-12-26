@@ -113,6 +113,8 @@ protected:
     bool fn_005f2a9e(long control);
     void fn_005f2c39(long column);
     void fn_005f2ea0();
+    // Called by 0x005f2a9e once the selection has changed.
+    void fn_005f34de();
 
     // HYPOTHESIS: the pointees; only their tRefCount at +0xc is seen.
     // The first one's name from the validate() string of 0x005f294e.
