@@ -21,7 +21,6 @@
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/fn_005a2b4a_owner.h"
 #include "unsorted/fn_005A4173_Owner.h"
-#include "unsorted/fn_005d2b0b_Object.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
 #include "unsorted/tSpecEntry.h"
 
@@ -92,7 +91,7 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cb25( const nDataStore::tBu
 	if( ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A41a9() )
 	{
 		nStoredProcedureArguments::tToggleTimeRequest request( true );
-		field_1c->fn_00714020( ( (fn_005d2b0b_Object*)fn_005d27f1() )->fn_005d2b0b().Get(), 3, &request );
+		field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetClockRelayAddress().Get(), 3, &request );
 	}
 
 	if( field_a8 )

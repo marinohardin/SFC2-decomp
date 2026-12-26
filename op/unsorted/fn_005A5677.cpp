@@ -8,7 +8,7 @@
 #include "Common/Settings.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
-#include "unsorted/fn_005d2b0b_Object.h"
+#include "unsorted/tAddressMgr.h"
 #include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
 #include "unsorted/tObject_005d27f1.h"
 
@@ -27,7 +27,7 @@ void nAsyncNewsProcedures::tInitialize::fn_005a5677( const nDataStore::tBuffer* 
 	fn_005d481f()->GetValue( "News/General/TurnFrequency", &turnFrequency );
 
 	nStoredProcedureArguments::tRegisterForTurnBreakRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ), *(const nSwitch::tUniqueName*)reinterpret_cast<nSwitch::tDataHandler*>( fRelay )->fn_slot8(), turnFrequency );
-	field_1c->fn_00714020( ( (fn_005d2b0b_Object*)fn_005d27f1() )->fn_005d2b0b().Get(), 2, &request );
+	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetClockRelayAddress().Get(), 2, &request );
 }
 
 // HYPOTHESIS: the relay is a data handler; slot 7 registers its name with the switch and returns

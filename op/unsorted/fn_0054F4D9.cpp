@@ -7,13 +7,6 @@
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tAddressMgr.h"
 
-#include "unsorted/fn_005d2b0b_Object.h"
-// The class is in the header above; empty lines keep the line numbers.
-
-
-
-
-
 
 #include "unsorted/fn_0054f4d9_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
@@ -30,5 +23,5 @@
 void fn_0054f4d9_owner::fn_0054f4d9()
 {
 	if ( field_3c )
-		nSwitch::tSwitch::fn_00713b20()->fn_00714000( ( (fn_005d2b0b_Object *)fn_005d27f1() )->fn_005d2b0b().Get(), 5, 0 );
+		nSwitch::tSwitch::fn_00713b20()->fn_00714000( ( (tAddressMgr *)fn_005d27f1() )->GetClockRelayAddress().Get(), 5, 0 );
 }
