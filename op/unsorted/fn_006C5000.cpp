@@ -178,3 +178,15 @@ int fn_006c5480(int chat)
 	}
 	return 1;
 }
+
+#include <ctype.h>
+
+// FUNCTION: STARFLEETOP 0x006c5500
+int fn_006c5500(const char *name)
+{
+	int sum = 0;
+	int c;
+	while ((c = *name++) != 0)
+		sum += tolower(c);
+	return sum % 127;
+}
