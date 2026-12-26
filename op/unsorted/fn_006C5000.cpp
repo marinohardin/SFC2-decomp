@@ -432,3 +432,15 @@ void fn_006c5c70(void *entry, void *data)
 		((void (*)(int, const char *, const char *, void *))args[2])(
 			args[0], (const char *)args[1], (const char *)entry, (void *)args[3]);
 }
+
+void fn_006c5cf0(void *entry, void *data);
+
+// FUNCTION: STARFLEETOP 0x006c5cb0
+void fn_006c5cb0(int chat, void *callback, void *param)
+{
+	int args[3];
+	args[0] = chat;
+	args[1] = (int)callback;
+	args[2] = (int)param;
+	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5cf0, args);
+}
