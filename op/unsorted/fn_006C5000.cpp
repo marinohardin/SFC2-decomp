@@ -199,3 +199,15 @@ void fn_006c5540(void *entry)
 	if (state[0xb0 / 4])
 		fn_006bf660((fn_006bf5f0_table *)state[0xb0 / 4]);
 }
+
+void fn_006c1560(fn_006c1510_pool *pool);
+
+// FUNCTION: STARFLEETOP 0x006c5570
+void fn_006c5570(int chat)
+{
+	int *state = (int *)chat;
+	if (state[0x37c / 4])
+		fn_006bf660((fn_006bf5f0_table *)state[0x37c / 4]);
+	if (state[0x380 / 4])
+		fn_006c1560((fn_006c1510_pool *)state[0x380 / 4]);
+}
