@@ -43,15 +43,69 @@ fn_00614330_Owner::fn_00614330_Owner()
 		field_0c = true;
 }
 
+#include "unsorted/fn_00614460_Error.h"
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
+#include "unsorted/fn_00616000_DirectPlayObject.h"
 
+// HYPOTHESIS: gives the text of a DirectPlay result.
+fn_0060f640_str fn_006173a0( long hr );
+void fn_006123b0( const char* pText );
 
+// HYPOTHESIS: the connection callback 0x00614520 hands to EnumConnections.
+int __stdcall fn_00619dc0( const GUID* pId, void* pConnection, unsigned long size, const void* pName, unsigned long flags, void* pContext );
 
-
-
-
+// The name is not used: the base always gets the same text.
+// HYPOTHESIS: the analysis ends this function at 0x006144f1, after its catch block. The bytes up
+// to there match this body; the return path after it is not compared.
+// FUNCTION: STARFLEETOP 0x00614460
+fn_00614460_Error::fn_00614460_Error( long hr, const char* pName, const fn_00619a20_Context& context )
+	: fn_00619b50_Error( "Windows API Call Failed", fn_00619a20_Context() ), fResult( hr )
+{
+	if ( context.fD )
+	{
+		try
+		{
+			fn_006123b0( fn_006173a0( hr ).fn_0060f6d0() );
+		}
+		catch ( ... )
+		{
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00614510
 void fn_00614510_owner::fn_00614510(char a1)
 {
 	m_4 = a1;
+}
+
+// HYPOTHESIS: the analysis ends this function at 0x0061460b, after its catch blocks. The bytes up
+// to there match this body; the return path after it, and so the result, is not compared.
+// FUNCTION: STARFLEETOP 0x00614520
+long fn_00616000_DirectPlayHolder::fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders )
+{
+	long hr;
+	if ( fDirectPlayObject == 0 )
+		fn_006169e0();
+	std::map< long, long >* pProviders = &fProviders;
+	fn_00616fd0( pProviders );
+	try
+	{
+		if ( pProviders == 0 )
+			throw fn_00616000_Error( "&fConnectionDescriptions", fn_00619a20_Context() );
+		hr = fDirectPlayObject->EnumConnections( pApplication, fn_00619dc0, pProviders, 1 );
+		if ( hr < 0 )
+			throw fn_00614460_Error( hr, "EnumConnections failed", fn_00619a20_Context() );
+		fn_00616700();
+		*ppProviders = pProviders;
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	return hr;
 }

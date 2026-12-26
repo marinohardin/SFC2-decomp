@@ -21,6 +21,8 @@ struct fn_00616ee0_Caps;
 class fn_00616000_DirectPlayHolder
 {
 public:
+	// HYPOTHESIS: lists the connections an application can use and hands out the map of them.
+	long fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders );
 	void fn_006160a0( int a, int b );
 	long fn_00616150( int a );
 	long fn_006161f0( int to, int from, const void* pData, unsigned long size, int flags, long type );

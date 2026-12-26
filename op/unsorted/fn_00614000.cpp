@@ -4,6 +4,8 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_00613f80_Target.h"
+#define fn_006141b0_class_RECORD	// MATCH-ONLY: for 0x00614120
+#include "unsorted/fn_006141b0_class.h"
 
 // FUNCTION: STARFLEETOP 0x006140e0
 fn_00613f80_Target::~fn_00613f80_Target()
@@ -22,4 +24,10 @@ fn_00613f80_Target::~fn_00613f80_Target()
 		}
 		m50 = false;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00614120
+fn_006141b0_class::fn_006141b0_class()
+	: m00( 0 )
+{
 }
