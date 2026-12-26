@@ -231,3 +231,33 @@ int fn_006bf820(void **connection, fn_006bf930_request *request)
 	}
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006bf930
+int fn_006bf930(void **connection, int type, void *data, fn_006bf930_request **out, int flags, void *callback, void *param)
+{
+	int *state = (int *)*connection;
+	fn_006bf930_request *request = (fn_006bf930_request *)malloc(sizeof(fn_006bf930_request));
+	if (!request) {
+		fn_006baac0(connection, "Out of memory.");
+		return 1;
+	}
+
+	request->type = type;
+	request->data = data;
+	request->field_08 = flags;
+	request->field_14 = 0;
+	if (type == 0)
+		request->id = 1;
+	else {
+		request->id = state[0x1f0 / 4]++;
+		if (state[0x1f0 / 4] < 2)
+			state[0x1f0 / 4] = 2;
+	}
+	request->result = 0;
+	request->callback = callback;
+	request->param = param;
+	request->next = (fn_006bf930_request *)state[0x408 / 4];
+	state[0x408 / 4] = (int)request;
+	*out = request;
+	return 0;
+}
