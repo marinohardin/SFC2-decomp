@@ -18,13 +18,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/fn_00432c88_Object.h"
 
-// HYPOTHESIS: 0x00613850 is the library's _Init of these trees; which map's is not known, so it
-// keeps its address as its name.
-class fn_00613850_tree : public fn_0060fd00_imp
-{
-public:
-	void	fn_00613850();
-};
+#include "unsorted/fn_00613850_tree.h"
 
 // MATCH-ONLY: the library's constructor and destructor as specializations: the constructor calls
 // _Init by its address, always expanded in 0x0060f950, and no copy of the destructor is emitted.

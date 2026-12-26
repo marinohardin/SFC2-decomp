@@ -55,6 +55,13 @@ public:
 	std::vector<fn_00612be0_vector::entry> field_0;
 };
 
+// HYPOTHESIS: the library vector's _Destroy for the string class at 0x0060f640; the element type
+// is read from its size and its virtual destructor.
+struct fn_00612bb0_vector
+{
+	void fn_00612bb0( fn_0060f640_str* first, fn_0060f640_str* last );
+};
+
 void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
 void fn_00613e50( fn_00612be0_vector::entry* dest, fn_00612be0_vector::entry* src );
 
@@ -232,6 +239,13 @@ fn_00612b50_vector::entry* fn_00612b50_vector::fn_00612b50( entry* first, entry*
 int fn_00612b90_Owner::fn_00612b90()
 {
 	return field_0.capacity();
+}
+
+// FUNCTION: STARFLEETOP 0x00612bb0
+void fn_00612bb0_vector::fn_00612bb0( fn_0060f640_str* first, fn_0060f640_str* last )
+{
+	for( ; first != last; ++first )
+		first->~fn_0060f640_str();
 }
 
 // FUNCTION: STARFLEETOP 0x00612be0
