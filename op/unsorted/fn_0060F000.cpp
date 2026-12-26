@@ -3,6 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: 0x0060f3df calls 0x0060efbb, which takes a string.
+#define tMissionMap_fn_0060efbb
+#include <string>
+
+#include "unsorted/fn_0052afe4_Object.h"
+#include "unsorted/tBattles.h"
 #include "unsorted/tMapInfo.h"
 #include "unsorted/tMissionMap.h"
 
@@ -69,6 +75,94 @@ tMapPoint tMissionMap::fn_0060f35f(tPoint3 aLocation)
 	square.x = (short)(fInfo->field_00.y / 2 - *(int *)&y);
 	square.y = (short)(fInfo->field_00.x / 2 - *(int *)&x);
 	return square;
+}
+
+void __stdcall fn_0060eee6(int param_1);
+void __stdcall fn_0060ef9c(int, tMapPoint);
+
+// MATCH-ONLY: the original loads ecx with the map before 0x0060eee6 and 0x0060ef9c, as for members;
+// their claimed symbols are free __stdcall functions, so they are called through a member pointer.
+union fn_0060eee6_call
+{
+	void (__stdcall *plain)(int);
+	void (tMissionMap::*member)(tMapPoint);
+};
+union fn_0060ef9c_call
+{
+	void (__stdcall *plain)(int, tMapPoint);
+	void (tMissionMap::*member)(int, tMapPoint);
+};
+
+// Puts an object on a square of the map and creates what it stands for.
+// FUNCTION: STARFLEETOP 0x0060f3df
+void tMissionMap::fn_0060f3df(const fn_005298b0_Object& a1, int a2, int a3)
+{
+	tMapPoint square;
+	square.x = (short)a2;
+	square.y = (short)a3;
+	a2 = a2 * 256 + a3;
+	((fn_0052b011_Object &)fInfo->field_238[a2]).fn_0052b011((const fn_0052b011_Object &)a1);
+	switch (a1.m_field0)
+	{
+	case kObjectNebula:
+		{
+			fn_0060ef9c_call call;
+			call.plain = fn_0060ef9c;
+			(this->*call.member)(a1.m_field4, square);
+		}
+		break;
+	case kObjectBlackHole:
+		fn_0060eb88(a1.m_field4, square);
+		break;
+	case kObjectFissure:
+		fn_0060ec84(a1.m_field4, square);
+		break;
+	case kObjectOrganian:
+		fn_0060ecfe(a1.m_field4, square);
+		break;
+	case kObjectPulsar:
+		fn_0060ed78(a1.m_field4, square);
+		break;
+	case kObjectWormHole:
+		fn_0060ec0a(a1.m_field4, square);
+		break;
+	case kObjectSun:
+		fn_0060f17f(a1.m_field4, square);
+		break;
+	case kObjectPlanet:
+		// HYPOTHESIS: an empty member the linker folded with others, under its claimed name.
+		// MATCH-ONLY: the original pushes the square whole; that name takes a bool in its place.
+		{
+			int whole = *(int *)&square;
+			((tBattles *)this)->tBattles::SQLFillUpdateStream((std::stringstream *)a1.m_field4, (bool &)whole);
+		}
+		break;
+	case kObjectAsteroid:
+		fn_0060eaca(a1.m_field4, square);
+		break;
+	case kObjectDustCloud:
+		fn_0060ee6c(a1.m_field4, square);
+		break;
+	case kObjectCorpse:
+		fn_0060edf2(a1.m_field4, square);
+		break;
+	case kObjectShipStart:
+		fn_0060f200(a1.m_field4, square);
+		break;
+	case kObjectShipEnd:
+		fn_0060ef4e(a1.m_field4, square);
+		break;
+	case kObjectAssigned:
+		fn_0060efbb(a1.m_fieldC, square);
+		break;
+	case kObjectIonStorm:
+		{
+			fn_0060eee6_call call;
+			call.plain = fn_0060eee6;
+			(this->*call.member)(square);
+		}
+		break;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0060f55f
