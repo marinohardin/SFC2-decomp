@@ -73,3 +73,18 @@ void fn_006bf660(fn_006bf5f0_table *table)
 	free(table->buckets);
 	free(table);
 }
+
+int fn_006c1780(fn_006c1510_pool *pool, const void *key, int (*compare)(const void *, const void *), int start, int flag);
+void fn_006c15e0(fn_006c1510_pool *pool, void *element);
+void fn_006c1750(fn_006c1510_pool *pool, void *element, int index);
+
+// FUNCTION: STARFLEETOP 0x006bf6a0
+void fn_006bf6a0(fn_006bf5f0_table *table, void *element)
+{
+	int bucket = table->hash(element, table->count);
+	int index = fn_006c1780(table->buckets[bucket], element, table->compare, 0, 0);
+	if (index == -1)
+		fn_006c15e0(table->buckets[bucket], element);
+	else
+		fn_006c1750(table->buckets[bucket], element, index);
+}
