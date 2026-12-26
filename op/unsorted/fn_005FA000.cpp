@@ -7,6 +7,7 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/tBattles.h"
 #include "unsorted/tEntityControlShip.h"
+#include "unsorted/fn_005f745f_object.h"
 #include "unsorted/fn_005fa6cb_owner.h"
 #include "unsorted/tMetaClientChatCtlrC.h"
 
@@ -15,6 +16,32 @@ inline tOptex::tGuard::~tGuard()
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release in 0x005fa2d7, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -39,6 +66,18 @@ template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::ope
 // unsorted/fn_005CA000.cpp declares it, 0x006c2a20 follows its pushes.
 extern "C" void fn_006c2950( int32 chat, const char* channel, const char* message, int a4 );
 extern "C" void fn_006c2a20( int32 chat, const char* name, const char* message, int a4 );
+
+fn_005f745f_object* fn_005f72ab();
+std::string fn_005d11f8( const std::string& text );
+
+// The library's string::find_first_of (0x0042d2ac) is in unsorted/fn_0042D000.cpp.
+template<> std::string::size_type std::string::find_first_of( const char* _S, size_type _P, size_type _N ) const;
+
+// The exe's operator+( const char *, const string & ) is the plain function fn_0057A000.cpp
+// defines at 0x0057aa2e; declared here so this unit calls it instead of the library's template.
+namespace std {
+string operator+( const char* _L, const string& _R );
+}
 
 // FUNCTION: STARFLEETOP 0x005fa004
 void tMetaClientChatCtlrC::fn_005fa004( const std::string& message, int channel )
@@ -100,6 +139,82 @@ void tMetaClientChatCtlrC::fn_005fa076( const std::string& message, int channel 
 	}
 
 	guard.Leave();
+}
+
+// HYPOTHESIS: sends the text to the client's own channel; what the last argument, 2, selects is
+// not known.
+// MATCH-ONLY: here and in the two functions below, the casts name the members by the class they
+// are claimed on.
+// FUNCTION: STARFLEETOP 0x005fa117
+void tMetaClientChatCtlrC::fn_005fa117( const std::string& text )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	if( field_88 )
+	{
+		fn_006c2950( (int32)field_88, ( (fn_005fa6cb_owner*)this )->fn_005fa6cb().c_str(), text.c_str(), 2 );
+	}
+
+	guard.Leave();
+}
+
+// Queues a player's AFK state, and tells the client when the player is itself.
+// FUNCTION: STARFLEETOP 0x005fa1a4
+void tMetaClientChatCtlrC::fn_005fa1a4( bool value, const std::string& name )
+{
+	std::string player = ( (fn_005fa6cb_owner*)this )->fn_005f90ae( name );
+	int state = 0;
+
+	if( value )
+	{
+		state = 2;
+		if( player == field_ec )
+		{
+			( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "You are now AFK ( Away From Keyboard )" ), 0x202020 );
+		}
+	}
+	else
+	{
+		if( player == field_ec )
+		{
+			( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "You are no longer AFK ( Away From Keyboard )" ), 0x202020 );
+		}
+	}
+
+	fn_005f72ab()->FUN_005f745f( fn_005f74a6_entry( player, state, 3 ) );
+}
+
+// Sends a private message: the text is the player's name, a space and what to tell the player.
+// FUNCTION: STARFLEETOP 0x005fa2d7
+void tMetaClientChatCtlrC::fn_005fa2d7( const std::string& message )
+{
+	tOptex::tGuard guard( &field_16c );
+
+	if( !field_88 )
+	{
+		return;
+	}
+
+	std::string name;
+	std::string::size_type end = message.find_first_of( " ", 1 );
+	if( end == std::string::npos )
+	{
+		return;
+	}
+
+	name = message.substr( 0, end );
+	std::string text = message.substr( end );
+
+	if( fn_005d11f8( name ) == fn_005d11f8( field_ec ) )
+	{
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "You can't talk to yourself" ), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f2 ) );
+	}
+	else
+	{
+		std::string player = ( (fn_005fa6cb_owner*)this )->fn_005f908d( name );
+		fn_006c2a20( (int32)field_88, player.c_str(), text.c_str(), 0 );
+		( (fn_005fa6cb_owner*)this )->fn_005f9f9b( "You tell " + name + ": " + text, ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3eb ) );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x005fa530
