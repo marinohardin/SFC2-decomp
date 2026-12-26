@@ -161,32 +161,6 @@ tMetaClientPlayerListPanel::~tMetaClientPlayerListPanel()
 	reinterpret_cast<tAccessPointer_0060422e&>( list ).Done();
 }
 
-// FUNCTION: STARFLEETOP 0x006025f4
-bool tMetaClientPlayerListPanel::fn_006025f4()
-{
-	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
-	{
-		tNotifierAgent agent;
-		agent.fn_005cc09f( ( (fn_006025f4_number*)this )->vfunction8( 2 ) );
-		agent.fn_005cc106( ( (fn_006025f4_name*)this )->vfunction8(), 3 );
-	}
-	return false;
-}
-
-// HYPOTHESIS: the panel's registration of its four procedure factories, as 0x005f5222. The panel
-// is not declared far enough to show its base or its lock, hence the casts.
-// FUNCTION: STARFLEETOP 0x00602670
-void tMetaClientPlayerListPanel::fn_00602670()
-{
-	typedef tMemberCallback< tMetaClientPlayerListPanel, nSwitch::tAsyncProcedure** > tFactory;
-	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
-	((tMetaClientPanel*)this)->fn_0071b620( 0, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_00602784 ) ) );
-	((tMetaClientPanel*)this)->fn_0071b620( 2, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_006027e8 ) ) );
-	((tMetaClientPanel*)this)->fn_0071b620( 3, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_0060284c ) ) );
-	((tMetaClientPanel*)this)->fn_0071b620( 4, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_006028b0 ) ) );
-	guard.Leave();
-}
-
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
 // claimed in unsorted/tClientCharacter.cpp. With the body in view the compiler knows Leave cannot
 // throw once it has compiled it: after the destructor, which still sets an unwind state before it.
@@ -211,6 +185,32 @@ inline void tOptex::Leave()
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006025f4
+bool tMetaClientPlayerListPanel::fn_006025f4()
+{
+	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
+	{
+		tNotifierAgent agent;
+		agent.fn_005cc09f( ( (fn_006025f4_number*)this )->vfunction8( 2 ) );
+		agent.fn_005cc106( ( (fn_006025f4_name*)this )->vfunction8(), 3 );
+	}
+	return false;
+}
+
+// HYPOTHESIS: the panel's registration of its four procedure factories, as 0x005f5222. The panel
+// is not declared far enough to show its base or its lock, hence the casts.
+// FUNCTION: STARFLEETOP 0x00602670
+void tMetaClientPlayerListPanel::fn_00602670()
+{
+	typedef tMemberCallback< tMetaClientPlayerListPanel, nSwitch::tAsyncProcedure** > tFactory;
+	tOptex::tGuard guard( (tOptex*)( (char*)this + 0xb8 ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 0, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_00602784 ) ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 2, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_006027e8 ) ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 3, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_0060284c ) ) );
+	((tMetaClientPanel*)this)->fn_0071b620( 4, new tFactory( this, reinterpret_cast< tFactory::iMemberFunction >( &fn_00602784_owner::fn_006028b0 ) ) );
+	guard.Leave();
 }
 
 struct fn_0060810e_entry;
