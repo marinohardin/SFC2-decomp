@@ -4,6 +4,8 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define TVISSTATEOBJECT_STATE_MEMBERS 1
+#define tSpriteCntl_stream 1
+#include "unsorted/tSpriteCntl.h"
 #include "unsorted/tControl.h"
 #include "unsorted/tEvtMgr.h"
 #include "unsorted/c_tMouseOverBtn_00673ae0_Owner.h"
@@ -191,4 +193,42 @@ void tControl::fn_00685f80()
 	field_68 &= ~0x14;
 	vfunction42();
 	field_74.fn_0067f090( (tVisGroup *)this, 10, 0 );
+}
+
+// Shows the control's image for its state and value; field_08 holds the images for want of others.
+// FUNCTION: STARFLEETOP 0x00685fc0
+void tSpriteCntl::fn_00685fc0( class tControl *control )
+{
+	int index = control->field_70;
+	void *image = 0;
+	if ( control->vfunction14() )
+	{
+		int count = field_18.size();
+		if ( count )
+		{
+			if ( index < count && index >= 0 )
+				image = field_18[ index ];
+			else
+				image = field_18[ 0 ];
+		}
+	}
+	else if ( control->vfunction16() )
+	{
+		int count = field_28.size();
+		if ( count && index < count && index >= 0 )
+			image = field_28[ index ];
+	}
+	if ( !image )
+	{
+		int count = field_08.size();
+		if ( count )
+		{
+			if ( index < count && index >= 0 )
+				image = field_08[ index ];
+			else
+				image = field_08[ 0 ];
+		}
+	}
+	if ( image )
+		control->fn_006849d0( (int)image );
 }
