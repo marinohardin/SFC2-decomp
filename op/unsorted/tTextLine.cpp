@@ -18,6 +18,7 @@
 #include "unsorted/tTextLine.h"
 #define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
 #include "Tiger/tUniFont.h"
+#include "unsorted/tDrawHTML.h"
 
 extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 
@@ -141,6 +142,20 @@ void tTextLine::fn_0068bd70()
 		fn_0068bc40( (int)*it, 0 );
 }
 
+// HYPOTHESIS: b is the address of the settings (fn_0068bb30_State), as for fn_0068bc40.
+// FUNCTION: STARFLEETOP 0x0068bdb0
+tTextLine *tTextLine::fn_0068bdb0( tTextSegment *segment, int b )
+{
+	if ( segment && ( segment->vfunction4() || field_08 )
+		&& field_08 + segment->field_32 > (unsigned short)( field_22 - field_24.fn_0068c260_Margins() ) )
+		return fn_0068c0f0( (int)segment );
+	fn_0068bc40( (int)segment, b );
+	// MATCH-ONLY: the casts name the vector's folded members (0x00675000, 0x0068eda0) by the element
+	// type the symbol table knows them under.
+	( (std::vector<tCoopThread *> *)&field_10 )->push_back( (tCoopThread *&)segment );
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0068bfd0
 void tTextLine::vfunction9( int a, int b, tString &c )
 {
@@ -165,6 +180,28 @@ tTextLine *tTextLine::fn_0068c0f0( int a )
 	if ( a )
 		line->fn_0068bdb0( (tTextSegment *)a, 0 );
 	return line;
+}
+
+// HYPOTHESIS: field_0c is the address of the page (tDrawHTML), whose settings and open link a new
+// segment takes.
+// FUNCTION: STARFLEETOP 0x0068c140
+tTextLine *tTextLine::fn_0068c140( unsigned short c, const fn_0068bb30_State *state )
+{
+	tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	font.mSetFontID( state->field_00 & 0xffffff );
+	field_08 += font.mGetCharWidth( c );
+	if ( field_10.size() == 0 || !field_10.back()->vfunction4() )
+	{
+		tTextSegment *segment = new tTextSegment;
+		tDrawHTML *page = (tDrawHTML *)field_0c;
+		short link = page->field_2c;
+		segment->vfunction2( (int)&page->field_8c, link );
+		// MATCH-ONLY: the cast names the folded insert (0x0071b780) by its one symbol.
+		( (std::vector<unsigned long> *)&field_10 )->push_back( (unsigned long)segment );
+	}
+	tTextSegment *last = field_10.back();
+	last->fn_0068d1c0( c, state );
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0068c260

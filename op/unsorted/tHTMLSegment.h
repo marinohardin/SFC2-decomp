@@ -21,7 +21,7 @@ public:
 	virtual ~tHTMLSegment();
 	virtual void vfunction2( int a, short b );	// 0x0068edf0
 	virtual void vfunction3( tSurface *surface, tPoint *point, const tRect *area );
-	virtual void vfunction4();	// HYPOTHESIS: nothing rebuilt calls it; its types are not known
+	virtual bool vfunction4();	// HYPOTHESIS: whether the segment takes characters (0x0068c140)
 	// HYPOTHESIS: two ways to break the segment at a width, as 0x0068c4a0 calls them: they return
 	// the part that fits (or 0) and set the flag when the line can be broken here.
 	virtual tTextSegment *vfunction5( int width, bool *broken );

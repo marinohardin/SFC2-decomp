@@ -22,6 +22,7 @@ public:
 	virtual tTextSegment *vfunction5( int width, bool *broken );	// 0x0068caf0
 	virtual tTextSegment *vfunction6( int width, bool *broken );	// 0x0068cdc0
 	void fn_0068c940( const fn_0068bb30_State *state );	// HYPOTHESIS: measures the text again
+	void fn_0068d1c0( unsigned short c, const fn_0068bb30_State *state );	// HYPOTHESIS: appends the character
 	tTextSegment *fn_0068ee30( unsigned char flags );
 
 	// HYPOTHESIS: the three are one fn_0068bb30_State (unsorted/tTextLine.h): the font and its

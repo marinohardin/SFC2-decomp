@@ -49,8 +49,12 @@ public:
 	tTextLine *fn_0068bb90( unsigned char flags );
 	void fn_0068bc40( int a, int b );
 	void fn_0068bd70();	// HYPOTHESIS: measures the line again after its segments changed
-	void fn_0068bdb0( tTextSegment *segment, int b );	// HYPOTHESIS: appends the segment
+	// HYPOTHESIS: appends the segment; one that does not fit goes to a new line, which is returned
+	// (0 otherwise).
+	tTextLine *fn_0068bdb0( tTextSegment *segment, int b );
 	tTextLine *fn_0068c0f0( int a );	// HYPOTHESIS: makes an empty line with this one's settings
+	// HYPOTHESIS: appends the character; it always returns 0, and the type is taken from fn_0068bdb0.
+	tTextLine *fn_0068c140( unsigned short c, const fn_0068bb30_State *state );
 
 	char field_04;
 	unsigned short field_06;	// HYPOTHESIS: the height

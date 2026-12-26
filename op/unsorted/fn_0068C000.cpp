@@ -4,7 +4,10 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/tVisObject.h"	// tPoint
-#include "unsorted/tHTMLSegment.h"
+#include "unsorted/tTextSegment.h"
+#include "unsorted/tTextLine.h"	// fn_0068bb30_State
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "Tiger/tUniFont.h"
 
 // FUNCTION: STARFLEETOP 0x0068c8e0
 short tHTMLSegment::fn_0068c8e0( tPoint point, unsigned short base, short *offset )
@@ -14,4 +17,13 @@ short tHTMLSegment::fn_0068c8e0( tPoint point, unsigned short base, short *offse
 		return field_04;
 	*offset += field_32;
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0068c940
+void tTextSegment::fn_0068c940( const fn_0068bb30_State *state )
+{
+	tString::iterator it;	// as in the original, nothing uses it
+	tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	font.mSetFontID( state->field_00 & 0xffffff );
+	field_32 = font.mGetTextWidth( field_44.mWideStr() );
 }
