@@ -5,16 +5,16 @@
 
 #include "unsorted/fn_0060f640_str.h"
 
-// HYPOTHESIS: the class is not known; its destructor destroys two strings, at +0x04 and +0x10.
-class fn_00614270_owner
-{
-public:
-	~fn_00614270_owner();
+#include "unsorted/fn_00614270_owner.h"
 
-	int				field_00;
-	fn_0060f640_str	field_04;
-	fn_0060f640_str	field_10;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00614270
 fn_00614270_owner::~fn_00614270_owner()

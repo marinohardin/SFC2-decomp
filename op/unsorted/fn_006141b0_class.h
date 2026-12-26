@@ -1,0 +1,26 @@
+//	fn_006141b0_class.h: the class whose destructor is STARFLEETOP 0x006141b0.
+
+#ifndef fn_006141b0_class_h
+#define fn_006141b0_class_h
+
+#include "unsorted/fn_0060f640_str.h"
+
+// HYPOTHESIS: a class with three of the short strings; the symbol table calls it twVolume, a name
+// another class in Tiger/tFSSession.h has. The other members are not recovered.
+// HYPOTHESIS: 0x00614120, just before the destructor, is its constructor; the member 0x0060f950
+// builds with it at +0xd8 has room for 0x44 bytes.
+class fn_006141b0_class
+{
+public:
+	fn_006141b0_class();	// 0x00614120
+	~fn_006141b0_class();
+
+	char			m00[0x04];
+	fn_0060f640_str	m04;
+	fn_0060f640_str	m10;
+	char			m1c[0x28 - 0x1c];
+	fn_0060f640_str	m28;
+	char			m34[0x44 - 0x34];
+};
+
+#endif // fn_006141b0_class_h

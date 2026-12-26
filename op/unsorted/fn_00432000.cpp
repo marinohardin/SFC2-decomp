@@ -737,7 +737,7 @@ std::vector< c_004329af_entry > *tNetControl::fn_004329af()
 	}
 	return 0;
 }
-
+#define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x00432dca
 #include "unsorted/fn_00432c88_Object.h"
 #include "unsorted/fn_004309ad_Object.h"
 #include "unsorted/c_00432e26.h"
@@ -830,20 +830,20 @@ fn_00432c88_Object::fn_00432c88_Object( GUID aGuid, unsigned long aNumber )
 	}
 }
 
-// MATCH-ONLY: the inline twin of the constructor above, for 0x00432dca.
-inline fn_00432c88_Object::fn_00432c88_Object( fn_eInlineTwin, GUID aGuid, unsigned long aNumber )
-	: m_0( g_007bb028 )
-{
-	m_0.Data1 = 0;
-	if( memcmp( &aGuid, &g_007bb028, sizeof( GUID ) ) )
-	{
-		m_0 = aGuid;
-	}
-	if( aNumber )
-	{
-		m_0.Data1 = aNumber;
-	}
-}
+// The inline twin of the constructor above is in fn_00432c88_Object.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00432cce
 int tNetControl::fn_00432cce( bool *ready, int n )

@@ -106,13 +106,13 @@ public:
 	char fData[0x1c];
 };
 
-// HYPOTHESIS: the global at 0x00c3b62c; 0x00614330 returns a value kept once in +0x154.
-class fn_00614330_Owner
-{
-public:
-	long fn_00614330();
-};
-extern fn_00614330_Owner* g_00c3b62c;
+#include "unsorted/fn_00614330_Owner.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: a received message: two longs, the data size, then the data.
 struct fn_00616470_Message
