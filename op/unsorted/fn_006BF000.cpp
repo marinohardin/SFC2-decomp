@@ -261,3 +261,22 @@ int fn_006bf930(void **connection, int type, void *data, fn_006bf930_request **o
 	*out = request;
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006bf9e0
+void fn_006bf9e0(void **connection, fn_006bf930_request *request)
+{
+	int *state = (int *)*connection;
+	if (request->type == 3) {
+		int *data = (int *)request->data;
+		--state[0x1f4 / 4];
+		shutdown(data[1], 2);
+		closesocket(data[1]);
+		free((void *)data[6]);
+		data[6] = 0;
+		free((void *)data[2]);
+		data[2] = 0;
+	}
+	free(request->data);
+	request->data = 0;
+	free(request);
+}
