@@ -142,6 +142,42 @@ long fn_006c23c0(const char *server, long port, const char *nick, const char *us
 	return (long)state;
 }
 
+void fn_006c2d30(int *object);
+int *fn_006c32c0(int *object);
+int fn_006c26b0(int chat, int *message);
+void fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+void fn_006c6000(int chat);
+int fn_006c5330(int chat, int id);
+
+// FUNCTION: STARFLEETOP 0x006c25e0
+int fn_006c25e0(int chat, int id)
+{
+	int *state = (int *)chat;
+	if (state[7] == 1) {
+		fn_006c2d30(state + 6);
+		if (state[7] == 2) {
+			state[0] = 0;
+			state[1] = 0;
+			if (state[0x36c / 4]) {
+				const char *reason = "Disconnected";
+				fn_006c3f80(chat, 1, (void *)state[0x36c / 4], &reason, (void *)state[0x378 / 4], 0, 0, 4);
+			}
+		}
+		else {
+			int *message;
+			while ((message = fn_006c32c0(state + 6)) != 0) {
+				if (state[0x368 / 4]) {
+					char *text = (char *)message[0];
+					fn_006c3f80(chat, 0, (void *)state[0x368 / 4], &text, (void *)state[0x378 / 4], 0, 0, 4);
+				}
+				fn_006c26b0(chat, message);
+			}
+		}
+	}
+	fn_006c6000(chat);
+	return fn_006c5330(chat, id);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_006c25e0(int, int);
 
