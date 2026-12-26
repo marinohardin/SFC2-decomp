@@ -6,6 +6,21 @@
 int __fastcall fn_00732060(char *region);
 int __fastcall fn_00732110(char *region);
 
+unsigned long fn_00731270(void *memory);
+int __fastcall fn_00733b80(void *address, int error);
+
+// FUNCTION: STARFLEETOP 0x00731300
+unsigned long __stdcall fn_00731300(void *memory)
+{
+	char *page = (char *)((unsigned long)memory & 0xffff0000);
+	if ((*(unsigned short *)(page + 0x1a) & 0xfff8) != 0xcad0)
+	{
+		fn_00733b80(memory, 14);
+		return (unsigned long)-1;
+	}
+	return fn_00731270(memory);
+}
+
 // HYPOTHESIS: the two getters at 0x0073b008 and 0x0073b002 return
 // a mode flag and the allocation failure handler, respectively.
 typedef int (*fn_00731340_handler)(unsigned int);
