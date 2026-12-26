@@ -1,6 +1,7 @@
 //	Functions of the page at 0x006099f1.
 // Evidence:  page (original file unknown)
 
+#define FN_0060A54D_CLASS_EMPIRE_NAME 1	// the class with fn_00609f3f
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -239,4 +240,22 @@ void tPanelMgr::fn_00609ef7( const std::string &name )
 {
 	// The cast names 0x0060a9e5 by its claim; it takes the scene's address.
 	( (fn_0060a9e5_owner *)&m_0x280 )->fn_0060a9e5( (int)&tClearOnNextClickScene( name ) );
+}
+
+#include "Common/Settings.h"
+#include "unsorted/c_00692f60_Error.h"	// g_0083b344
+
+tSettings *fn_0040c868();
+
+// The full name of an empire from the settings; empty when the number is past the list.
+// FUNCTION: STARFLEETOP 0x00609f3f
+std::string fn_0060a54d_class::fn_00609f3f( int param_1 )
+{
+	std::string name;
+	std::vector<std::string> names;
+
+	fn_0040c868()->GetList( "RaceNames/FullEmpireNames", &names, 0 );
+	if( names.size() > param_1 )
+		return names[param_1];
+	return g_0083b344;
 }

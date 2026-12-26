@@ -5,6 +5,7 @@
 
 #include <map>
 
+#define FN_0060A54D_CLASS_NAMES 1	// the class with fn_0060a077
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/fn_005f745f_object.h"
@@ -24,6 +25,43 @@ template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
 // MATCH-ONLY: the value's destructor, inline as in unsorted/fn_005F745F.cpp.
 inline fn_0055fe12_value::~fn_0055fe12_value()
 {
+}
+
+extern char g_00c38458;		// "ASCIICharacterSet"
+
+// The name of a rank.
+// FUNCTION: STARFLEETOP 0x0060a077
+std::string fn_0060a54d_class::fn_0060a077( int param_1 )
+{
+	switch( param_1 )
+	{
+	case 0:
+		return "Ensign";
+	case 1:
+		return "Lieutenant";
+	case 2:
+		if( !g_00c38458 )
+			return "Lt. Commander";
+		return "Lieutenant Commander";
+	case 3:
+		return "Captain";
+	case 4:
+		return "Commodore";
+	case 5:
+		if( !g_00c38458 )
+			return "Rear Admiral";
+		return "Konteradmiral";
+	case 6:
+		return "Admiral";
+	case 7:
+		if( !g_00c38458 )
+			return "Fleet Admiral";
+		return "Flottenadmiral";
+	case -1:
+		return "Undefined Rank";
+	default:
+		return "Uknown Rank";
+	}
 }
 
 // Queues a message with its colour.
