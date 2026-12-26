@@ -12,6 +12,9 @@ class c_tMouseOverBtn_00673ae0_Owner
 {
 public:
 	void fn_00673ae0( tObjBase *object );
+
+	char pad_000[ 0x538 ];
+	tObjBase *field_538;	// HYPOTHESIS: the object the mouse is over (0x00673ae0)
 };
 
 #endif	// c_tMouseOverBtn_00673ae0_Owner_h
