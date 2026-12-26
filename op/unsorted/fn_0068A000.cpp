@@ -9,6 +9,7 @@
 #include "unsorted/fn_0068a440_Object.h"
 #include "unsorted/fn_006868b0.h"
 #include "unsorted/tVisObject.h"
+#include "unsorted/fn_006795f0_write.h"
 
 // HYPOTHESIS: the 0x30 bytes 0x0068a340 copy-constructs in place; neither the class nor its
 // members' meaning is known.
@@ -76,6 +77,24 @@ fn_0068a440_Object::fn_0068a440_Object( const fn_0068a440_Object &other )
 	*(fn_0068a470_Words *)&field_28[ 1 ] = *(const fn_0068a470_Words *)&other.field_28[ 1 ];
 	field_38 = other.field_38;
 	field_0 = other.field_0;
+}
+
+// HYPOTHESIS: the writer of the last three words (colours, perhaps) returns the stream it was
+// given, where the long's writer returns what slot 3 does.
+static inline tStream& fn_0068a4e0_write( tStream& s, int v )
+{
+	fn_006795f0_write( s, v );
+	return s;
+}
+
+// Writes the text, the four words and the short.
+// FUNCTION: STARFLEETOP 0x0068a4e0
+tStream& fn_0068a440_Object::fn_0068a4e0( tStream& s )
+{
+	fn_006795f0_write( s << field_0, field_28[ 0 ] );
+	fn_0068a4e0_write( fn_0068a4e0_write( fn_0068a4e0_write( s, field_28[ 1 ] ), field_28[ 2 ] ),
+		field_28[ 3 ] );
+	return s << (unsigned short)field_38;
 }
 
 // FUNCTION: STARFLEETOP 0x0068a7f0
