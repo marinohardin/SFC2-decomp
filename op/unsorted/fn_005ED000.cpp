@@ -132,6 +132,13 @@ void tMetaClientMissionPanel::fn_005ed4d9()
 	field_1a4 = false;
 }
 
+// FUNCTION: STARFLEETOP 0x005ed4f7
+void tMetaClientPanel::fn_slot18()
+{
+	field_b8.Enter();
+	field_b8.Leave();
+}
+
 // HYPOTHESIS: the object is the mission panel; tPanelMgr names it separately. Answers the missions
 // offered with the one chosen (-1 for none) and the character's database identifier.
 // MATCH-ONLY: the cast names the folded operator* (0x00604259) by its one symbol.

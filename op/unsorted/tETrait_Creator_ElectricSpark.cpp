@@ -4,9 +4,16 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tETrait_Creator_ElectricSpark.h"
+#include "unsorted/tETrait_ElectricSpark.h"
 
 // The original's adds nothing to the base's but the vftable store.
 // FUNCTION: STARFLEETOP 0x00536eae
 tETrait_Creator_ElectricSpark::tETrait_Creator_ElectricSpark()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00536ec6
+tETrait_ElectricSpark *tETrait_Creator_ElectricSpark::fn_00536ec6()
+{
+	return new tETrait_ElectricSpark();
 }

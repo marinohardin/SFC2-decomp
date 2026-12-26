@@ -16,14 +16,14 @@ inline tOptex::tGuard::~tGuard()
 
 #include "unsorted/fn_00598e8d_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
-
-
-
-
-
-
-
-
+#include "unsorted/tMissionMatcherCtlrS.h"
+// FUNCTION: STARFLEETOP 0x00598e77
+bool tMissionMatcherCtlrS::CheckIntegrity() const
+{
+	field_08.Enter();
+	field_08.Leave();
+	return true;
+}
 
 // FUNCTION: STARFLEETOP 0x00598e8d
 int *fn_00598e8d_owner::fn_00598e8d()
