@@ -51,6 +51,8 @@ public:
 
 		// HYPOTHESIS: called by 0x0058b3b9 on the new settings; not identified.
 		void fn_0058ac34();
+		// HYPOTHESIS: the second step of 0x0058ac34, at 0x0058ac45; not identified.
+		void fn_0058ac45();
 
 	protected:
 		// The destructor 0x0058aa27 calls std::vector<std::string>'s destructor on each.
