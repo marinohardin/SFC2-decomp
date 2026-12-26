@@ -44,7 +44,7 @@ public:
 	tTextLine( int a, short b );
 #endif
 	virtual ~tTextLine();
-	virtual void vfunction4( int a );	// 0x0068ef10
+	virtual void vfunction4( short a );	// 0x0068ef10
 	virtual void vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole );	// 0x0068c260
 	virtual short vfunction6( tPoint point );	// 0x0068c7e0
 	virtual int vfunction7( const tString &a );	// 0x0068c890

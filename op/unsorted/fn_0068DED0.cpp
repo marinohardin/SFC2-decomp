@@ -60,3 +60,13 @@ fn_0068bb30_Flags *tDrawHTML::fn_0068dfb0()
 	field_04.back()->vfunction8( (int)flags );
 	return flags;
 }
+
+// FUNCTION: STARFLEETOP 0x0068dff0
+fn_0068bb30_Flags *tDrawHTML::fn_0068dff0()
+{
+	fn_0068db40( true );
+	field_04.back()->vfunction4( field_98.y );
+	if ( field_98.y > 0 )
+		field_98.y++;
+	return &field_84;
+}

@@ -18,7 +18,7 @@ public:
 	virtual ~tHTMLLine();
 	virtual bool vfunction2();	// 0x00673900: returns false
 	virtual bool vfunction3();	// 0x00673940: returns true
-	virtual void vfunction4( int a );	// 0x006d1e40: empty
+	virtual void vfunction4( short a );	// 0x006d1e40: empty; short, as 0x0068dff0 passes one
 	virtual void vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole ) = 0;
 	virtual short vfunction6( tPoint point );	// 0x0068eec0: returns 0
 	virtual int vfunction7( const tString &a );	// 0x0068eed0: returns -1

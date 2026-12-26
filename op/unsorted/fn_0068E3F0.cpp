@@ -3,18 +3,23 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define THTMLLINE_SHORT_LINK	// MATCH-ONLY: see unsorted/tHTMLLine.h
 #include <new>
 #include <vector>
 #include "unsorted/tHtmlParser.h"
 #include "unsorted/tImageSegment.h"
 #include "unsorted/tTextLine.h"
+#include "unsorted/tDrawHTML.h"
 
-// HYPOTHESIS: a vector of 0x54-byte elements whose destructor is 0x0068e4e0; not identified.
+// HYPOTHESIS: a vector of 0x54-byte elements whose destructor is 0x0068e4e0; not identified. It is
+// laid out as fn_0068ef40_Element (unsorted/tDrawHTML.h).
 class fn_0068e4e0
 {
 public:
 	~fn_0068e4e0();
-	char pad[0x54];
+	tString	field_00;
+	tString	field_28;
+	int	field_50;
 };
 
 class fn_0068ed40_Vec
@@ -26,6 +31,19 @@ public:
 	fn_0068e4e0* m8;
 	fn_0068e4e0* mc;
 };
+
+// FUNCTION: STARFLEETOP 0x0068e4e0
+fn_0068e4e0::~fn_0068e4e0()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0068e530
+void fn_0068d830_Item::fn_0068e530()
+{
+	f_2c = 0;
+	// HYPOTHESIS: the parsed page is the tDrawHTML (unsorted/tDrawHTML.h).
+	f_04.back()->vfunction9( (int)&((tDrawHTML *)this)->field_8c, 0, f_30 );
+}
 
 // FUNCTION: STARFLEETOP 0x0068e560
 void fn_0068d830_Item::fn_0068e560( tString &src, int align, tDir dir )
@@ -51,6 +69,47 @@ void fn_0068d830_Item::fn_0068e560( tString &src, int align, tDir dir )
 		( (std::vector<tCoopThread*> *)&line->field_10 )->push_back( (tCoopThread *)segment );
 		line->fn_0068bd70();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068e860
+void fn_0068d830_Item::fn_0068e860( fn_0068bb00_Value *a, bool force )
+{
+	fn_0068bb30_Flags &flags = ((tDrawHTML *)this)->field_84;
+	if ( flags.field_00 != a->f_00 || flags.field_04 != a->f_04 || flags.field_05 != a->f_05
+		|| flags.field_02 != a->f_02 )
+	{
+		flags = *(fn_0068bb30_Flags *)a;
+		if ( force || ((tTextLine *)f_04.back())->field_08 == 0 )
+			f_04.back()->vfunction8( (int)a );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068e8e0
+void fn_0068d830_Item::fn_0068e8e0( tString &name )
+{
+	f_04.back()->vfunction9( (int)&((tDrawHTML *)this)->field_8c, f_2c, name );
+}
+
+// FUNCTION: STARFLEETOP 0x0068ecd0
+int fn_0068d830_Item::fn_0068ecd0( tString &name )
+{
+	int height = 0;
+	for ( std::vector<tHTMLLine *>::iterator it = f_04.begin(); it != f_04.end(); ++it )
+	{
+		if ( (*it)->vfunction7( name ) >= 0 )
+			return height;
+		height += ((tTextLine *)*it)->field_06;
+	}
+	return -1;
+}
+
+// FUNCTION: STARFLEETOP 0x0068ed20
+short fn_0068d830_Item::fn_0068ed20()
+{
+	short height = 0;
+	for ( std::vector<tHTMLLine *>::iterator it = f_04.begin(); it != f_04.end(); ++it )
+		height += ((tTextLine *)*it)->field_06;
+	return height;
 }
 
 // FUNCTION: STARFLEETOP 0x0068ed40

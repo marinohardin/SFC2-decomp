@@ -62,7 +62,7 @@ public:
 	void	fn_0068db40( int a );
 	// HYPOTHESIS: the arguments point into the parser at +0x80 and +0x8c (fn_00690a20).
 	void	fn_0068e7b0( int *a );
-	void	fn_0068e860( fn_0068bb00_Value *a, int b );
+	void	fn_0068e860( fn_0068bb00_Value *a, bool b );
 	// HYPOTHESIS: a link target and the browser it opens in (fn_00690a60).
 	void	fn_0068e3f0( tString &href, tString &browser, int c );
 	void	fn_0068e8e0( tString &name );
@@ -70,7 +70,7 @@ public:
 	// HYPOTHESIS: appends one wide character to the page (fn_00691f80).
 	void	fn_0068e910( unsigned short c );
 	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
-	int	fn_0068ed20();
+	short	fn_0068ed20();
 	// HYPOTHESIS: the height at which the anchor named sits in the page, negative when there is none.
 	int	fn_0068ecd0( tString &name );
 	// HYPOTHESIS: the link under a point of the page, 0 when there is none (0x0068b200).

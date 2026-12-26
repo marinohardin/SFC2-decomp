@@ -45,6 +45,8 @@ public:
 	fn_0068bb30_Flags *fn_0068df30();
 	fn_0068bb30_Flags *fn_0068df70();
 	fn_0068bb30_Flags *fn_0068dfb0();
+	// HYPOTHESIS: a list item: a new line that takes the number at +0x9a, stepped when in use.
+	fn_0068bb30_Flags *fn_0068dff0();
 
 	std::vector<tHTMLLine*>	field_04;
 	tRect	field_14;	// HYPOTHESIS: the page's area, 250 by 100 at first
