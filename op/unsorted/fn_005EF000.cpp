@@ -165,6 +165,72 @@ void fn_005ee1f6_owner::fn_005ef111( int state )
 	}
 }
 
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/fn_00607d61_class.h"
+
+// HYPOTHESIS: once a second, counts down state 1 or 2 of the briefing while the object at 0x0090b730
+// is in its state 5: puts up the count, says at 2 that some players did not connect, and ends the
+// pre-briefing below 0.
+// FUNCTION: STARFLEETOP 0x005ef462
+void fn_005ee1f6_owner::fn_005ef462()
+{
+	tOptex::tGuard guard( &f_19c );
+	long now = f_190->GetCurrentSystemTime();
+	std::string missing( "           Some players did not connect. . ." );
+	if ( now - (long) f_194 > 1000 )
+	{
+		if ( gObject_0090b730.fn_0060ca4f() == 5 )
+		{
+			switch ( f_17c )
+			{
+			case 1:
+				if ( --f_188 < 0 )
+				{
+					fn_005eccbb_Object briefing;
+					briefing.fn_005ecde8();
+					fn_005ef111( 0 );
+					( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+				}
+				else if ( f_188 == 2 )
+				{
+					fn_005eecbd( "" );
+					fn_005eecbd( missing );
+					fn_005eecbd( "" );
+					fn_005eeda7();
+				}
+				else
+				{
+					fn_005eee39( f_188 );
+					fn_005eef89();
+				}
+				break;
+			case 2:
+				if ( --f_18c < 0 )
+				{
+					fn_005eccbb_Object briefing;
+					briefing.fn_005ecde8();
+					fn_005ef111( 0 );
+					( (fn_00607d61_class*) fn_00607d61() )->fn_00609e57( 0 );
+				}
+				else if ( f_18c == 2 )
+				{
+					fn_005eecbd( "" );
+					fn_005eecbd( missing );
+					fn_005eecbd( "" );
+					fn_005eeda7();
+				}
+				else
+				{
+					fn_005eeee1( f_18c );
+					fn_005ef01b();
+				}
+				break;
+			}
+		}
+		f_194 = now;
+	}
+}
+
 #include "unsorted/fn_005ef71a_object.h"
 
 class tMatchedMission;
@@ -302,6 +368,19 @@ void fn_005ef938_object::fn_005ef969()
 	}
 }
 
+// HYPOTHESIS: true when all seven names are empty.
+// FUNCTION: STARFLEETOP 0x005ef99f
+bool fn_005ef938_object::fn_005ef99f()
+{
+	int i;
+	for (i = 0; i < 7; i++)
+	{
+		if (std::string(m_names[i]) != std::string(""))
+			break;
+	}
+	return i == 7 ? true : false;
+}
+
 // FUNCTION: STARFLEETOP 0x005efa59
 bool fn_005ef938_object::fn_005efa59()
 {
@@ -311,4 +390,24 @@ bool fn_005ef938_object::fn_005efa59()
 			return true;
 	}
 	return false;
+}
+
+char fn_0040503b( const std::string& param_1, char* param_2 );
+
+// HYPOTHESIS: puts the name and its flag in the first empty place but the last, and returns the
+// place, or -1.
+// FUNCTION: STARFLEETOP 0x005efa6e
+int fn_005ef938_object::fn_005efa6e( std::string name, bool flag )
+{
+	m_0 = true;
+	for (int i = 0; i < 7; i++)
+	{
+		if (fn_0040503b(m_names[i], "") && i + 1 < 7)
+		{
+			m_names[i] = name;
+			m_flags[i] = flag;
+			return i;
+		}
+	}
+	return -1;
 }

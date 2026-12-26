@@ -16,8 +16,8 @@ public:
 	void fn_005ef938(std::string& name, int index);
 	void fn_005ef958(bool& flag, int index);
 	bool fn_005efa59();
-	// HYPOTHESIS: adds a name and its flag; 0x005ed3af passes the name by value.
-	void fn_005efa6e( std::string name, bool flag );
+	// HYPOTHESIS: adds a name and its flag, returns the place; 0x005ed3af passes the name by value.
+	int fn_005efa6e( std::string name, bool flag );
 	void fn_005efaf1( int index );
 	void fn_005efb0d( int index );
 	void fn_005ef969();
