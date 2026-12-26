@@ -182,3 +182,15 @@ void fn_006c6380(int *request)
 	free((void *)request[3]);
 	free(request);
 }
+
+// FUNCTION: STARFLEETOP 0x006c68e0
+int fn_006c68e0(int chat)
+{
+	int *state = (int *)chat;
+	int id = state[0x38c / 4];
+	if (id == 0x7fffffff)
+		state[0x38c / 4] = 1;
+	else
+		state[0x38c / 4]++;
+	return id;
+}
