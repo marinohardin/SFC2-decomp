@@ -56,6 +56,27 @@ unsigned short __fastcall fn_0072fe50(char *pool, char *page, unsigned long size
 	return 1;
 }
 
+// HYPOTHESIS: the unlinked tail of the page is split into equal blocks.
+// Available space is truncated to 16 bits before the signed remainder.
+// FUNCTION: STARFLEETOP 0x0072fe80
+void __fastcall fn_0072fe80(char *page, unsigned short size, unsigned long bytes)
+{
+	char *first = *(char **)(page + 0x10);
+	bytes += page - first;
+	int available = (unsigned short)bytes;
+	*(char **)(page + 0x0c) = first;
+	available -= available % size;
+	*(char **)(page + 0x10) = first + available;
+	char *last = *(char **)(page + 0x10) - size;
+	char *block = first;
+	while (block < last)
+	{
+		*(char **)block = block + size;
+		block += size;
+	}
+	*(char **)block = 0;
+}
+
 // HYPOTHESIS: a region with a 40-byte header. The result is returned in ax.
 // FUNCTION: STARFLEETOP 0x0072ff90
 unsigned short __fastcall fn_0072ff90(char *region, unsigned long size)
