@@ -141,3 +141,14 @@ int fn_006c5410(int chat, int id)
 {
 	return fn_006c5430(chat, id) != -1;
 }
+
+// FUNCTION: STARFLEETOP 0x006c5430
+int fn_006c5430(int chat, int id)
+{
+	int count = fn_006cc900((fn_006c1510_pool *)((int *)chat)[0x390 / 4]);
+	for (int i = 0; i < count; i++) {
+		if (((int *)fn_006c15c0((fn_006c1510_pool *)((int *)chat)[0x390 / 4], i))[4] == id)
+			return i;
+	}
+	return -1;
+}
