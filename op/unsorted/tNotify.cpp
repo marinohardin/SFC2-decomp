@@ -55,6 +55,14 @@ tNotify::tNotify()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00547616
+tNotify::tNotify( int32 category, int32 notifyEvent, int32 extraID,
+	nSwitch::tUniqueName nameToNotify, int32 dataID )
+	: field_48( category ), field_4c( notifyEvent ), field_50( extraID ),
+	  field_54( nameToNotify ), field_84( dataID )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005475fa
 // FUNCTION: STARFLEETOP 0x00547687
 tNotify::~tNotify()
