@@ -17,7 +17,7 @@ struct fn_0055e064_tree
 	void fn_0055e064( fn_0055e064_node* node );
 
 	char pad00[0x8];
-	fn_0055e064_node* nil;
+	fn_0055e064_node* m_nil;	// not nil, which Tiger/tbasic.h defines as a macro
 };
 
 #endif // fn_0055e064_tree_h

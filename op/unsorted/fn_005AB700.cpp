@@ -5,27 +5,6 @@
 
 #include "Common/Thread/Optex.h"
 
-// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
-// copy (0x004296c8). The original sets no unwind state before calling it.
-// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
-// (as in unsorted/fn_005C8700.cpp).
-// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
-inline tOptex::~tOptex() throw()
-{
-	if (fUse != tThreadState::kIgnoreThreadObject) {
-		if (fUseCriticalSections && fpSharedInfo != NULL)
-			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
-		if (fEvent != NULL)
-			::CloseHandle(fEvent);
-		if (fFileMapping == NULL) {
-			delete fpSharedInfo;
-		} else {
-			::UnmapViewOfFile(fpSharedInfo);
-			::CloseHandle(fFileMapping);
-		}
-	}
-}
-
 #include "unsorted/tAccessPointer_005ab93f.h"
 // The class is in the header above; empty lines keep the line numbers.
 

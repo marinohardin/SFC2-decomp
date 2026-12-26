@@ -40,7 +40,7 @@
 void fn_0055e064_tree::fn_0055e064( fn_0055e064_node* node )
 {
 	fn_0055e064_node* next = node;
-	if( node != nil )
+	if( node != m_nil )
 	{
 		do
 		{
@@ -49,7 +49,7 @@ void fn_0055e064_tree::fn_0055e064( fn_0055e064_node* node )
 			((fn_005f762d_object*)( node + 1 ))->~fn_005f762d_object();
 			::operator delete( node );
 			node = next;
-		} while( next != nil );
+		} while( next != m_nil );
 	}
 }
 
