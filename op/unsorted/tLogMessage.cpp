@@ -5,20 +5,20 @@
 
 #include "Tiger/tstring.h"
 
-// HYPOTHESIS: member names are not known; +0x4 and +0x8 behave as the links of a doubly linked
-// list (the destructor takes the message out of it).
-class tLogMessage
-{
-public:
-	tLogMessage();
-	virtual ~tLogMessage();
+#include "unsorted/tLogMessage.h"	// the class; empty lines keep the line numbers
 
-	tLogMessage *field_04;
-	tLogMessage *field_08;
-	int field_0C;
-	int field_10;
-	tString field_14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The symbol table lists this address as a destructor; the code constructs the object (it sets the
 // vftable, constructs field_14 and returns this).

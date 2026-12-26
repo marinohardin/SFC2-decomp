@@ -438,12 +438,12 @@ void fn_004d3564(const char *psz1, const char *psz2, int n);
 
 
 
-// HYPOTHESIS: the RTTI names the class 0x004c2b66 casts to; its bases are not recovered, only
-// that it derives from tObjBase.
-class tMultiStateText : public tVisObject
-{
-public:
-};
+#include "unsorted/tMultiStateText.h"	// the class; empty lines keep the line numbers
+
+
+
+
+
 
 // tSFCStatic, the class 0x004c2ba1 casts to, is in unsorted/tSFCStatic.h; empty lines keep the
 // line numbers.
