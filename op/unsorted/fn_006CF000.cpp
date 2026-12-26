@@ -185,7 +185,10 @@ bool fn_006cf780_object::fn_006cf780(const fn_006cf780_object &other) const
 
 #define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
 #include "unsorted/fn_006cee90_ref.h"
+#include "unsorted/fn_006cefc0_ref.h"
 #include "unsorted/fn_006cdde0_owner.h"
+#include "unsorted/tObject_006e3000_shared.h"
+#include "unsorted/tWONMemberCallback.h"
 #include "unsorted/WONAPI__QueueSocket.h"
 
 // HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
@@ -211,4 +214,102 @@ void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
 	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
 	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
 	fn_006cff90();
+}
+
+// Names and bases from the exe's RTTI; the members are what 0x006cff90 stores.
+// HYPOTHESIS: the count belongs to RefCount, whose shared declaration does not hold it.
+namespace WONAPI { template< class T > class CompletionBase : public WONAPI::RefCount
+	{
+	public:
+		CompletionBase() : m_count( 0 ) {}
+		virtual ~CompletionBase();
+		// HYPOTHESIS: slot 1 runs the completion; its name is not known.
+		virtual void vfunction2( T argument ) = 0;
+
+	private:
+		long m_count;
+	};
+}
+
+// HYPOTHESIS: the copy constructor of SmartPtr< RefCount >, which the original calls here.
+namespace WONAPI { class fn_006dbaf0_object
+	{
+	public:
+		fn_006dbaf0_object( const SmartPtr< RefCount >& other );	// 0x006dbaf0
+
+	private:
+		RefCount* m_value;
+	};
+}
+
+namespace WONAPI { template< class T, class P > class ParamCompletion : public WONAPI::CompletionBase< T >
+	{
+	public:
+		ParamCompletion( void (*function)( T, P ), const P& param ) :
+			m_function( function ),
+			m_param( param )
+		{
+		}
+		virtual ~ParamCompletion();
+		virtual void vfunction2( T argument );
+
+	private:
+		void (*m_function)( T, P );
+		fn_006dbaf0_object m_param;
+	};
+}
+
+// HYPOTHESIS: what runs when a receive operation ends; the parameter is the socket.
+void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
+
+// MATCH-ONLY: the original ends the temporary pointer inside the branch that new takes when it has
+// memory, as for a parameter taken by value and expanded, which VC6 here never expands; this class,
+// which stores no vftable of its own, gives the pointer that scope.
+class __declspec(novtable) fn_006cff90_completion :
+	public WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >
+{
+public:
+	fn_006cff90_completion( void (*function)( WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > ),
+		WONAPI::RefCount& object ) :
+		WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >(
+			function, WONAPI::SmartPtr< WONAPI::RefCount >( object ) )
+	{
+	}
+};
+
+// HYPOTHESIS: the operation's pointer to its socket, as fn_006cee90_ref but for an object that is
+// there: the original takes the new reference with no test for null.
+class fn_006cff90_ref
+{
+public:
+	void set( fn_0046de63_Object& object )
+	{
+		if( mPtr != &object )
+		{
+			if( mPtr )
+				WONAPI::SmartPtr< fn_0046de63_Object >::fn_release( mPtr );
+			::InterlockedIncrement( reinterpret_cast< LONG* >( &object ) + 1 );
+			mPtr = &object;
+		}
+	}
+
+	fn_0046de63_Object* mPtr;
+};
+
+// Starts the receive operation, unless there is none or it is already pending.
+// HYPOTHESIS: not exact: while the temporary pointer is released the original's unwind state is 1,
+// the new's memory only; here it is 5, the finished completion, and is stored before the pointer's
+// test, not after it. A constructor called on the memory from another class gives state 1, but
+// then VC6 loads the pointer before it stores the vftable.
+// FUNCTION: STARFLEETOP 0x006cff90
+void WONAPI::QueueSocket::fn_006cff90()
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	if (field_5c == 0 || field_5c->field_30 == 100000)
+		return;
+
+	reinterpret_cast<fn_006cefc0_ref&>(field_5c->field_20) = reinterpret_cast<fn_0046de63_Object*>(
+		new fn_006cff90_completion(::fn_006cfc00, reinterpret_cast<RefCount&>(*this)));
+	reinterpret_cast<fn_006cff90_ref&>(field_5c->field_4c).set(reinterpret_cast<fn_0046de63_Object&>(*this));
+	reinterpret_cast<tObject_006e3000_shared*>(field_5c)->fn_006e08f0(-1);
 }

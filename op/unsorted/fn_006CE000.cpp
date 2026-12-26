@@ -79,22 +79,22 @@ public:
 
 
 
-class fn_006cefc0_ref
-{
-public:
-	fn_006cefc0_ref& operator=(fn_0046de63_Object* object)
-	{
-		if (mPtr != object)
-		{
-			if (mPtr)
-				mPtr->fn_0046de63();
-			mPtr = object ? (::InterlockedIncrement(reinterpret_cast<LONG*>(object) + 1), object) : 0;
-		}
-		return *this;
-	}
+#include "unsorted/fn_006cefc0_ref.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	fn_0046de63_Object* mPtr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the socket that runs the operations; its class is unknown, and it is counted, since
 // the operations hold a counted pointer to it.

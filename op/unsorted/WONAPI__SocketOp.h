@@ -29,6 +29,13 @@ namespace WONAPI { template< class T > class SmartPtr
 				( ::InterlockedIncrement( reinterpret_cast< LONG* >( other.m_value ) + 1 ), other.m_value ) : 0 )
 		{
 		}
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+		// HYPOTHESIS: from an object that is there; 0x006cff90 takes a reference with no test for null.
+		explicit SmartPtr( T& object ) :
+			m_value( ( ::InterlockedIncrement( reinterpret_cast< LONG* >( &object ) + 1 ), &object ) )
+		{
+		}
+#endif
 		T* get() const { return m_value; }
 		~SmartPtr()
 		{
@@ -190,6 +197,9 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 				field_40[ i ] = -1;
 			}
 		}
+
+		// HYPOTHESIS: 0x006cff90 sets the operation's socket itself.
+		friend class QueueSocket;
 #endif
 
 	protected:
