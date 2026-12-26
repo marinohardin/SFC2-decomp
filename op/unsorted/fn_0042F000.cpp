@@ -6,6 +6,15 @@
 #include "unsorted/tModel0.h"
 #include "unsorted/t3DVisual_Model.h"
 
+// FUNCTION: STARFLEETOP 0x0042f0f0
+fn_0042f100_Member::fn_0042f100_Member()
+{
+    field_00 = false;
+    field_04 = 0;
+    field_08 = 0;
+    field_0c = 0;
+}
+
 // HYPOTHESIS: the destructor tModel0.h declares for the member tModel0 holds at +0x2c.
 // FUNCTION: STARFLEETOP 0x0042f100
 fn_0042f100_Member::~fn_0042f100_Member()

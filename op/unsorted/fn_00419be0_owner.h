@@ -8,6 +8,7 @@
 class fn_00419be0_owner
 {
 public:
+	void fn_00419bd3(int aValue);
 	int fn_00419be0();
 
 	char	pad00[0xa08];

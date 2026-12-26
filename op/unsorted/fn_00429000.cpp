@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <windows.h>
+#include <stdlib.h>
 #include "Common/Thread/Optex.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
@@ -25,6 +26,25 @@ inline void tOptex::SetSpinCount( int32u spinCount )
 	{
 		::InterlockedExchange( (long*) &fpSharedInfo->fSpinCount, spinCount );
 	}
+}
+
+// HYPOTHESIS: a free function; no caller is known and it does not use this.
+// FUNCTION: STARFLEETOP 0x004290da
+int __stdcall fn_004290da( short param_1 )
+{
+	return abs( param_1 - 0x2000 );
+}
+
+// FUNCTION: STARFLEETOP 0x004290ee
+int8u tObject_00429103::fn_004290ee( int param_1 )
+{
+	fn_00429103_Table *table = field_08[param_1];
+	int8u count;
+	if( table )
+		count = table->field_00;
+	else
+		count = 0;
+	return count;
 }
 
 // FUNCTION: STARFLEETOP 0x00429103
