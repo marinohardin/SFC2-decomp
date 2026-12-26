@@ -7,3 +7,6 @@ tTallyGroup::tTallyGroup()
 }
 
 // FUNCTION: STARFLEETOP 0x004bf341 ??1tTallyGroup@@UAE@XZ
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004bf526 ??_EtTallyGroup@@WNE@AEPAXI@Z

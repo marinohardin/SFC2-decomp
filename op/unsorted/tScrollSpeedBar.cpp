@@ -22,3 +22,6 @@ tScrollSpeedBar::~tScrollSpeedBar()
 {
 	g_00925000.fn_00671520();
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c1565 ??_EtScrollSpeedBar@@WOE@AEPAXI@Z

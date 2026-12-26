@@ -78,3 +78,6 @@ tSFCRadio *fn_004bef4d()
 {
 	return new tSFCRadio;
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004bf51b ??_EtSFCRadio@@WNE@AEPAXI@Z
