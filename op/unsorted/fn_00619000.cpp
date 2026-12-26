@@ -47,6 +47,135 @@ int * fn_00619190_owner::fn_00619190()
 	return &m_70;
 }
 
+#include "unsorted/fn_00616000_Error.h"
+
+// HYPOTHESIS: the kinds of data an address element holds; the values are DirectPlay's.
+extern const GUID g_007bb058;	// the serial port
+extern const GUID g_007bb0a8;	// the service provider
+// HYPOTHESIS: DirectPlay's service provider for the serial connection.
+extern const GUID g_007bb0e8;
+
+// Lists the parts of a serial address: the provider, and the port with its settings, which arrive
+// as positions in lists.
+// FUNCTION: STARFLEETOP 0x006191a0
+void fn_00618f70_owner::fn_006191a0( const fn_00619a00_owner* pPort, int baudRate, int parity, int stopBits, int flowControl )
+{
+	m_80.f0 = pPort->m0c;
+
+	switch ( baudRate )
+	{
+	case 0:
+		m_80.f4 = CBR_110;
+		break;
+	case 1:
+		m_80.f4 = CBR_300;
+		break;
+	case 2:
+		m_80.f4 = CBR_600;
+		break;
+	case 3:
+		m_80.f4 = CBR_1200;
+		break;
+	case 4:
+		m_80.f4 = CBR_2400;
+		break;
+	case 5:
+		m_80.f4 = CBR_4800;
+		break;
+	case 6:
+		m_80.f4 = CBR_9600;
+		break;
+	case 7:
+		m_80.f4 = CBR_14400;
+		break;
+	case 8:
+		m_80.f4 = CBR_19200;
+		break;
+	case 9:
+		m_80.f4 = CBR_38400;
+		break;
+	case 10:
+		m_80.f4 = CBR_56000;
+		break;
+	case 11:
+		m_80.f4 = CBR_57600;
+		break;
+	case 12:
+		m_80.f4 = CBR_115200;
+		break;
+	case 13:
+		m_80.f4 = CBR_128000;
+		break;
+	case 14:
+		m_80.f4 = CBR_256000;
+		break;
+	}
+
+	switch ( stopBits )
+	{
+	case 0:
+		m_80.f8 = ONESTOPBIT;
+		break;
+	case 1:
+		m_80.f8 = ONE5STOPBITS;
+		break;
+	case 2:
+		m_80.f8 = TWOSTOPBITS;
+		break;
+	}
+
+	switch ( parity )
+	{
+	case 0:
+		m_80.fC = NOPARITY;
+		break;
+	case 1:
+		m_80.fC = EVENPARITY;
+		break;
+	case 2:
+		m_80.fC = ODDPARITY;
+		break;
+	case 3:
+		m_80.fC = MARKPARITY;
+		break;
+	}
+
+	switch ( flowControl )
+	{
+	case 0:
+		m_80.f10 = 0;
+		break;
+	case 1:
+		m_80.f10 = 1;
+		break;
+	case 2:
+		m_80.f10 = 2;
+		break;
+	case 3:
+		m_80.f10 = 3;
+		break;
+	case 4:
+		m_80.f10 = 4;
+		break;
+	}
+
+	m_24 = 0;
+
+	m_28[m_24].f0 = g_007bb0a8;
+	m_28[m_24].f10 = sizeof( GUID );
+	m_28[m_24].f14 = &g_007bb0e8;
+	m_24++;
+
+	m_28[m_24].f0 = g_007bb058;
+	m_28[m_24].f10 = sizeof( m_80 );
+	m_28[m_24].f14 = &m_80;
+	m_24++;
+
+	if ( m_24 > 3 )
+		throw fn_00616000_Error( "Too many address elements", fn_00619a20_Context() );
+	m_18 = 0;
+}
+
 // HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
 #include "unsorted/Integer.h"
 #include "unsorted/fn_00619a00_owner.h"
