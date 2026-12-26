@@ -18,7 +18,9 @@
 #define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x006111e0
 #include "unsorted/fn_00612a20_class.h"
 #include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/fn_00610860_Object.h"
 
+char* fn_004307c5();
 void fn_006123b0( const char* pText );
 char **fn_006d4050(char **node);
 
@@ -323,4 +325,27 @@ long fn_0060f950_Object::fn_00611af0( int to, int from, const void* data, unsign
 		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616330( field_d8.m00, player, flags, data, size, 0, 1000, 0, 0 );
 	}
 	return fn_00617960( hr );
+}
+
+// HYPOTHESIS: the two results are DirectPlay's "connecting" and "no connection".
+// FUNCTION: STARFLEETOP 0x00611eb0
+long fn_0060f950_Object::fn_00611eb0()
+{
+	std::vector< void* > list;
+	long hr = fn_006149b0( &list, 0x51, fn_004307c5(), "", 0 );
+	if ( field_bc )
+	{
+		if ( hr == 0 )
+		{
+			fn_006149b0( &list, 0x51, fn_004307c5(), "", 0 );
+			( (fn_00610860_Object *)field_bc )->v3( 0x1450 );
+		}
+		else if ( hr == 0x8877015e )
+			( (fn_00610860_Object *)field_bc )->v3( 0x14b9 );
+		else if ( hr == 0x887700aa )
+			( (fn_00610860_Object *)field_bc )->v3( 0x1451 );
+		else
+			( (fn_00610860_Object *)field_bc )->v3( 0x1451 );
+	}
+	return hr;
 }

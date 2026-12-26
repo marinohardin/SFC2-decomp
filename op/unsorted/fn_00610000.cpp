@@ -144,15 +144,15 @@ fn_006107f0_owner::fn_006107f0_owner( const fn_006107f0_owner& other )
 
 char* fn_004307c5();
 
-// HYPOTHESIS: the object at +0xbc; only its slot 3 is known, which takes a message number.
-class fn_00610860_Object
-{
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3( int message );
-};
+#include "unsorted/fn_00610860_Object.h"
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790), which the
 // casts name.

@@ -156,7 +156,13 @@ public:
 	// HYPOTHESIS: sends data to a player (0 for all with this one, -1 for all others). It does not
 	// read the last argument.
 	long fn_00611af0( int to, int from, const void* data, unsigned long size, int e, int kind, int g );
-	// HYPOTHESIS: the callees of those three; the types are from their pushes only.
+	// HYPOTHESIS: looks for sessions, a second time when the first search succeeds, and tells the
+	// object at +0xbc how it went. Returns the first search's result.
+	long fn_00611eb0();
+	// HYPOTHESIS: its callee, which lists the sessions; the types are from its pushes only, and the
+	// list's elements are not known beyond having no destructor.
+	long fn_006149b0( std::vector< void* >* list, unsigned long flags, char* c, const char* d, int e );
+	// HYPOTHESIS: the callees of the three before it; the types are from their pushes only.
 	void fn_00617e60( const void* data, unsigned long size );
 	void fn_00617eb0();
 	int fn_006183a0( const char* section, const char* key );
