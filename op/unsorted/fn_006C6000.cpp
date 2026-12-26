@@ -17,3 +17,135 @@ void fn_006c6000(int chat)
 			fn_006c6040(chat, request);
 	}
 }
+
+void fn_006c63b0(int chat, int *request, int *args);
+void fn_006c6320(int chat, int *request);
+
+// HYPOTHESIS: the timeout path for type 8 only populates slots 1 through 3.
+
+// FUNCTION: STARFLEETOP 0x006c6040
+void fn_006c6040(int chat, int *request)
+{
+	if (request[0] == 0) {
+		int args[5];
+		args[0] = 0;
+		args[1] = 0;
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 1) {
+		int args[2];
+		args[0] = 0;
+		args[1] = request[2];
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 2) {
+		int args[3];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 3) {
+		int args[5];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 4) {
+		int args[7];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		args[5] = 0;
+		args[6] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 10) {
+		int args[4];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = 0;
+		args[3] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 11) {
+		int args[5];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 5) {
+		int args[3];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 6) {
+		int args[4];
+		args[0] = 0;
+		args[1] = request[3];
+		args[2] = request[2];
+		args[3] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 7) {
+		fn_006c63b0(chat, request, 0);
+	}
+	else if (request[0] == 8) {
+		int args[4];
+		args[1] = request[2];
+		args[2] = 0;
+		args[3] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 9) {
+		int args[3];
+		args[0] = 0;
+		args[1] = request[2];
+		args[2] = request[3];
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 12) {
+		int args[5];
+		args[0] = 0;
+		args[1] = 0;
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 13) {
+		int args[6];
+		args[0] = 0;
+		args[1] = 0;
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		args[5] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 14) {
+		int args[6];
+		args[0] = 0;
+		args[1] = 0;
+		args[2] = 0;
+		args[3] = 0;
+		args[4] = 0;
+		args[5] = 0;
+		fn_006c63b0(chat, request, args);
+	}
+	else if (request[0] == 15)
+		fn_006c6320(chat, request);
+}
