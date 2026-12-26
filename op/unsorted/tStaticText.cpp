@@ -93,6 +93,32 @@ tStaticText::~tStaticText()
 {
 }
 
+// HYPOTHESIS: their types, as in unsorted/fn_00686000.cpp.
+extern int g_00c6939c;
+extern int g_00883600;
+
+int fn_00674170( const tString &text );	// HYPOTHESIS: makes an id for a text that names none
+
+// FUNCTION: STARFLEETOP 0x0068ab30
+void tStaticText::fn_0068ab30( const fn_0068a440_Object &text )
+{
+	{
+		// The original destroys the copy before it goes on.
+		fn_0068a440_Object copy( text );
+		field_D4 = copy;
+	}
+	field_D4.fn_0068a3d0( g_00c6939c );
+	field_D4.fn_0068a3d0( g_00883600 );
+	if ( field_D4.field_38 == 0 && field_D4.field_0.mStrLen() )
+		field_D4.field_38 = fn_00674170( field_D4.field_0 );
+	if ( field_D4.field_38 )
+	{
+		int id = field_D4.field_38;
+		static tString sEmpty( g_0083b344 );
+		field_AC = g_00c690d0 ? g_00c690d0->fn_006740f0( id ) : sEmpty;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0068ac60
 void tStaticText::vfunction37( tAsset *asset )
 {

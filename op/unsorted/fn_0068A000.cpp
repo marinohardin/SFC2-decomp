@@ -8,7 +8,8 @@
 #include "unsorted/tSlider.h"
 #include "unsorted/fn_0068a440_Object.h"
 #include "unsorted/fn_006868b0.h"
-#include "unsorted/tVisObject.h"
+#define fn_0068A000_cpp	// MATCH-ONLY: tSurface.h declares 0x00692b40 for this unit
+#include "unsorted/tSurface.h"
 #include "unsorted/fn_006795f0_write.h"
 
 // HYPOTHESIS: the 0x30 bytes 0x0068a340 copy-constructs in place; neither the class nor its
@@ -95,6 +96,75 @@ tStream& fn_0068a440_Object::fn_0068a4e0( tStream& s )
 	fn_0068a4e0_write( fn_0068a4e0_write( fn_0068a4e0_write( s, field_28[ 1 ] ), field_28[ 2 ] ),
 		field_28[ 3 ] );
 	return s << (unsigned short)field_38;
+}
+
+// Reads what 0x0068a4e0 writes.
+// FUNCTION: STARFLEETOP 0x0068a600
+void fn_0068a440_Object::fn_0068a600( tStream& s )
+{
+	unsigned short* p = (unsigned short*)&field_28[ 0 ];
+	tStream& t = s >> field_0;
+	t.fn_slot2( p, 4 );
+	if ( t.fSwap )
+	{
+		unsigned short hi = p[1];
+		unsigned short lo = p[0];
+		p[0] = (unsigned short)( ( hi >> 8 ) | ( hi << 8 ) );
+		p[1] = (unsigned short)( ( lo >> 8 ) | ( lo << 8 ) );
+	}
+	p = (unsigned short*)&field_28[ 1 ];
+	s.fn_slot2( p, 4 );
+	if ( s.fSwap )
+	{
+		unsigned short hi = p[1];
+		unsigned short lo = p[0];
+		p[0] = (unsigned short)( ( hi >> 8 ) | ( hi << 8 ) );
+		p[1] = (unsigned short)( ( lo >> 8 ) | ( lo << 8 ) );
+	}
+	p = (unsigned short*)&field_28[ 2 ];
+	s.fn_slot2( p, 4 );
+	if ( s.fSwap )
+	{
+		unsigned short hi = p[1];
+		unsigned short lo = p[0];
+		p[0] = (unsigned short)( ( hi >> 8 ) | ( hi << 8 ) );
+		p[1] = (unsigned short)( ( lo >> 8 ) | ( lo << 8 ) );
+	}
+	p = (unsigned short*)&field_28[ 3 ];
+	s.fn_slot2( p, 4 );
+	if ( s.fSwap )
+	{
+		unsigned short hi = p[1];
+		unsigned short lo = p[0];
+		p[0] = (unsigned short)( ( hi >> 8 ) | ( hi << 8 ) );
+		p[1] = (unsigned short)( ( lo >> 8 ) | ( lo << 8 ) );
+	}
+	unsigned short* q = (unsigned short*)&field_38;
+	s.fn_slot2( q, 2 );
+	if ( s.fSwap )
+		*q = (unsigned short)( ( *q >> 8 ) | ( *q << 8 ) );
+}
+
+// Draws the text in the colour of the state, or in the first colour when the state has none.
+// FUNCTION: STARFLEETOP 0x0068a700
+void fn_0068a440_Object::fn_0068a700( tSurface *surface, const tString &text, fn_006868b0 place, int a,
+	const tRect *area )
+{
+	if ( text.mStrLen() && surface )
+	{
+		tRect visible( *(const tRect *)&place );
+		visible.mClip( area );
+		if ( !visible.mIsEmpty() )
+		{
+			unsigned int color = field_28[ 1 + a ];
+			if ( color == 0 )
+				color = field_28[ 1 ];
+			if ( !( color & 0x80000000 ) )
+				color &= 0xff;
+			surface->fn_00692b40( (const tRect *)&place, 0, 0, (unsigned short)color, field_28[ 0 ],
+				( (tString &)text ).mWideStr(), area );
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068a7f0
