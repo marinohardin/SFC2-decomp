@@ -1,5 +1,8 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is defined below, with the original's file and line
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is defined below, with the original's file and line
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: StreamIn calls the game's tBuffer::Read (0x00428313)
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: StreamIn calls the game's std::string::_Grow (0x00403dae)
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tGetConnectionIP.h"
@@ -7,9 +10,9 @@
 namespace nDataStore
 {
 
-// MATCH-ONLY: both are inline in the SDK's DataStoreBuffer.cpp, which its header includes; they
-// are defined here so StreamIn inlines them with the original's file and lines, written as the
-// constants the exe holds (as Common/DataStore/DataStoreBuffer.cpp does for Get).
+// MATCH-ONLY: inline in the SDK's DataStoreBuffer.cpp, which its header includes; it is defined
+// here so StreamIn inlines it with the original's file and line, written as the constants the exe
+// holds (as Common/DataStore/DataStoreBuffer.cpp does).
 inline byte tBuffer::Get( iPos getPos ) const
 {
 	if( getPos >= Size() )
@@ -20,18 +23,38 @@ inline byte tBuffer::Get( iPos getPos ) const
 	return fBuffer[getPos];
 }
 
-inline void tBuffer::Read( byte* data, int32 size, iPos getPos ) const
+// MATCH-ONLY: tBuffer::Read under a name of its own, for the read StreamIn expands; the read of
+// the string's size calls the game's copy (0x00428313).
+class fn_00726570_buffer : public tBuffer
 {
-	if( getPos + size > Size() )
+public:
+	inline void fn_read( byte* data, int32 size, iPos getPos ) const
 	{
-		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, "..\\Common\\DataStore\\DataStoreBuffer.cpp", 129 );
+		if( getPos + size > Size() )
+		{
+			throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, "..\\Common\\DataStore\\DataStoreBuffer.cpp", 129 );
+		}
+
+		iBuffer::const_iterator start = fBuffer.begin() + getPos;
+		iBuffer::const_iterator end = start + size;
+
+		std::copy( start, end, data );
 	}
+};
 
-	iBuffer::const_iterator start = fBuffer.begin() + getPos;
-	iBuffer::const_iterator end = start + size;
+// MATCH-ONLY: operator>>( int32u& ) and Read of tInput around it.
+class fn_00726570_input : public tInput
+{
+public:
+	inline tInput& fn_read( int32u& value )
+	{
+		( (const fn_00726570_buffer*)fBuffer )->fn_read( (byte*)&value, sizeof( value ), fGetPos );
 
-	std::copy( start, end, data );
-}
+		fGetPos += sizeof( value );
+
+		return *this;
+	}
+};
 
 }
 
@@ -57,5 +80,5 @@ nSwitch::tGetConnectionIP::tResponse* nSwitch::tGetConnectionIP::tResponse::scal
 // FUNCTION: STARFLEETOP 0x00726570
 void nSwitch::tGetConnectionIP::tResponse::StreamIn( nDataStore::tInput& input )
 {
-	input >> (int32u&)m_0c >> m_10;
+	( (nDataStore::fn_00726570_input&)input ).fn_read( (int32u&)m_0c ) >> m_10;
 }
