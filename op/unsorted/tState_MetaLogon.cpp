@@ -5,6 +5,19 @@
 template <>
 bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim );
 
+#include "unsorted/tValueBase.h"
+
+// MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
+// of line for other units' sake. 0x0046d4d2 calls tValueI<tString>'s constructor (0x0043d2ef) only
+// with both inline here.
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
 #include "unsorted/tState_MetaLogon.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -159,6 +172,132 @@ extern char *g_00847248;
 inline std::vector< void * > &fn_0046d9cf_names( fn_005717f7_vector &v )
 {
 	return *(std::vector< void * > *)&v;
+}
+
+#include "Common/Settings.h"
+#include "unsorted/c_008cc580.h"
+#include "unsorted/fn_0042d5ff_owner.h"
+#include "unsorted/fn_004d2797_owner.h"
+#include "unsorted/fn_0060b3f4_Object.h"
+#include "unsorted/tObject_0090b730.h"
+#include "unsorted/tShip.h"
+
+// HYPOTHESIS: seven pairs of control names; g_008471f4 above is the second word of the first pair.
+extern const char *g_008471f0[7][2];
+extern c_008cc580 *g_008cc580;
+extern fn_0042d5ff_owner g_008f5340;
+extern char g_00c38458;		// "ASCIICharacterSet"
+tSettings *fn_005d481f();
+
+// The texts 0x0046d4d2 passes on, by address.
+extern const char g_0079f258[];
+extern const char g_008443b0[];
+extern const char g_008443d0[];
+extern const char g_0084452c[];
+extern const char g_00845728[];
+extern const char g_00847280[];
+extern const char g_008475f8[];
+extern const char g_0084761c[];
+extern const char g_00847638[];
+extern const char g_00847654[];
+extern const char g_00847660[];
+extern const char g_00847688[];
+extern const char g_008476ac[];
+extern const char g_008476b8[];
+extern const char g_008476c0[];
+extern const char g_0090e434[];
+
+#include "unsorted/tAccessPointer_0060422e.h"
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00478000.cpp does.
+template<> inline tAccessPointer<fn_0042a480_object, tSingleAccessWrapper<fn_0042a480_object> >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// MATCH-ONLY: leaves no code. Its calls at the end of 0x0046d4d2 take shares of VC6's inline budget,
+// so that tValueI<tString>'s constructor (0x0043d2ef) stays a call there, as in the original; what
+// used that budget is not recovered.
+inline int fn_0046d4d2_budget( const int *p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// FUNCTION: STARFLEETOP 0x0046d4d2
+bool tState_MetaLogon::vfunction2()
+{
+	field_118 = 0;
+	field_20 = 0;
+	field_24 = 0;
+	field_21 = 0;
+	field_22 = 0;
+	field_23 = 0;
+	field_11c = 1;
+	field_28 = tString();
+	field_111 = 0;
+	g_008f5340.fn_0042d5ff();
+	for (int i = 0; i < 7; i++)
+		fn_004d35e3( g_008471f0[i][0], g_008471f0[i][1], 0 );
+	fn_004d35ac( &field_50, g_00847240 );
+	fn_004d35ac( &field_90, g_00847244 );
+	fn_004d35ac( &field_d0, g_00847248 );
+	fn_004d35ac( new tValueI< tString >, g_0084724c );
+	((fn_004d2797_owner *)(void *)&field_124)->fn_004d2797( 0x10008, g_0084452c, 0 );
+	((fn_004d2797_owner *)(void *)&field_124)->fn_004d2797( 0x10007, g_008443d0, 0 );
+	((fn_004d27fa_owner *)field_124)->fn_004d27fa( g_008443b0 );
+
+	char text1[0x100];
+	char text2[0x100];
+	char text3[0x100];
+	g_008cc580->fn_vtbl_20( g_008476c0, g_008476b8, 0, text1, sizeof( text1 ) );
+	g_008cc580->fn_vtbl_20( g_008476c0, g_00847280, 0, text2, sizeof( text2 ) );
+	g_008cc580->fn_vtbl_20( g_008476c0, g_008476ac, 0, text3, sizeof( text3 ) );
+	field_50 = tString( text1 ) + g_0090e434;
+	field_90 = tString( text2 ) + g_0090e434;
+	field_d0 = tString( text3 ) + g_0090e434;
+
+	if (!g_00c38458)
+		fn_0046d2aa( g_00847688 );
+	else
+		fn_0046d2aa( g_00847660 );
+	field_114 = (int)vfunction13();
+	fn_004d31ed( vfunction13(), 1, g_00847228, 640, 480 );
+	fn_004d3564( vfunction13(), g_0079f258, gObject_0092deb4->vfunction27() + 1 );
+	field_110 = 0;
+	fn_004d34c5( 0x10002, 1 );
+	fn_004d34c5( 0x10001, 1 );
+	gObject_0090b730.fn_0060ca42( 5 );
+	fn_005d481f()->SelectProfile( g_00847654 );
+	fn_0060b3f4()->fn_0060b47b();
+
+	char name[0x100];
+	g_008cc580->fn_vtbl_20( g_008476c0, g_00845728, 0, name, sizeof( name ) );
+	if (strlen( name ) == 0)
+		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a480();
+	else
+		( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a4f7( name );
+	( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a480();
+
+	fn_005d5643()->fn_005d56b0( field_11c != 0, false );
+	// The callee is the folded setter 0x005d58e4, claimed on tShip.
+	((tShip *)fn_005d5643())->fn_005d58e4( (int)(tStatusAccess *)this );
+	fn_005d5643()->fn_005d5984();
+	if (field_11c)
+	{
+		if (!g_00c38458)
+			fn_0046d2aa( g_00847638 );
+		else
+			fn_0046d2aa( g_0084761c );
+	}
+	fn_0046d2aa( g_008475f8 );
+	fn_005d5643()->fn_005d5b53();
+	field_21 = 1;
+	fn_0046d3f3();
+	fn_0046d4d2_budget( &field_11c );
+	fn_0046d4d2_budget( &field_11c );
+	fn_0046d4d2_budget( &field_11c );
+	fn_0046d4d2_budget( &field_11c );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0046d9cf
