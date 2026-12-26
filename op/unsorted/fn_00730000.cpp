@@ -17,6 +17,62 @@ void __fastcall fn_00730340(char *block)
 
 #include <string.h>
 
+extern unsigned long g_00c7fe98;
+unsigned long fn_00732710();
+char *__fastcall fn_0072f7c0(char *pool, unsigned short kind, unsigned long size,
+                            unsigned long flags, unsigned long index);
+char *__fastcall fn_0072fcd0(char *pool, unsigned long flags, unsigned long size);
+char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags);
+
+// HYPOTHESIS: bits 4 and 5 disable expansion and large allocations,
+// respectively. After growing the list, try just the newly added node.
+// FUNCTION: STARFLEETOP 0x00730540
+char *__fastcall fn_00730540(char *pool, unsigned long flags, unsigned long size)
+{
+	unsigned short kind = (unsigned short)(flags & 2);
+	unsigned short need = (unsigned short)((size + 9) & 0xfff8);
+	if (need <= 16)
+		need = 16;
+	char *node = ((char **)pool)[kind];
+	char *end;
+	if (!node)
+		goto expand;
+	end = node;
+scan:
+	do
+	{
+		if (need <= *(unsigned short *)node)
+		{
+			char *block = fn_00730660(*(char **)(node + 4), need, flags);
+			if (block)
+			{
+				((char **)pool)[kind] = node;
+				return block;
+			}
+		}
+		node = *(char **)(node + 8);
+	} while (node != end);
+expand:
+	if (!(flags & 0x10) && fn_0072f7c0(pool, kind, *(unsigned short *)(pool + 0x30), 0, 0))
+	{
+		node = ((char **)pool)[kind];
+		end = *(char **)(node + 8);
+		goto scan;
+	}
+	if (!(flags & 0x20))
+	{
+		if (!g_00c7fe98)
+			g_00c7fe98 = fn_00732710();
+		unsigned long quantum = g_00c7fe98;
+		if (!g_00c7fe98)
+			g_00c7fe98 = fn_00732710();
+		unsigned long rounded = (unsigned short)(need + quantum - 1) & (unsigned short)~(g_00c7fe98 - 1);
+		if (*(unsigned long *)(pool + 0x34) + rounded <= *(unsigned long *)(pool + 0x3c))
+			return fn_0072fcd0(pool, flags, need);
+	}
+	return 0;
+}
+
 // HYPOTHESIS: walk the circular list starting at the saved cursor.
 // A block too small to split is removed whole. Otherwise use its tail.
 // FUNCTION: STARFLEETOP 0x00730660
