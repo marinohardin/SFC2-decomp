@@ -351,6 +351,108 @@ int __stdcall fn_00730740(char *block)
 	return 1;
 }
 
+unsigned long fn_00731270(void *memory);
+int __fastcall fn_007310b0(char *block, unsigned long size);
+int __fastcall fn_00730f10(char *page, char **result, unsigned long size, unsigned long flags);
+
+// HYPOTHESIS: a zero return means no copy is required. Otherwise the
+// result limits the prefix to copy to a replacement block.
+// FUNCTION: STARFLEETOP 0x00730c80
+unsigned short __fastcall fn_00730c80(char **result, char *block, unsigned long size, unsigned long flags)
+{
+	char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+	if (!size)
+	{
+		fn_00733b80(*(char **)page, 4);
+		if (result)
+		{
+			*result = 0;
+			return 0;
+		}
+		return 1;
+	}
+	unsigned short pageFlags = *(unsigned short *)(page + 0xa);
+	switch (pageFlags & 7)
+	{
+	case 4:
+	case 5:
+		{
+			unsigned short old;
+			unsigned long index, wanted;
+			if (((unsigned char)pageFlags & 7) == 4)
+			{
+				index = (unsigned char)block[-1];
+				old = (unsigned short)(index * 8 + 7);
+				wanted = (size > 4 ? size : 4) >> 3;
+			}
+			else
+			{
+				index = *(unsigned long *)(page + 0x20);
+				old = (unsigned short)(index * 4);
+				wanted = (unsigned short)(size + 3) >> 2;
+			}
+			if ((flags & 8) ? size <= old :
+			    size <= *(unsigned short *)(*(char **)page + 0x2e) && index == wanted)
+			{
+				if ((flags & 1) && (unsigned short)size < old)
+					memset(block + (unsigned short)size, 0, old - (unsigned short)size);
+				break;
+			}
+			return (unsigned short)(size < old ? size : old);
+		}
+	case 0:
+	case 2:
+		{
+			unsigned short &tag = *(unsigned short *)(block - 2);
+			unsigned short old = (tag & 0x7ffc) - 2;
+			if (tag & 0x8000)
+				old -= 6;
+			if (size > old && size > *(unsigned short *)(*(char **)page + 0x32))
+				return old;
+			if (!fn_007310b0(block - 2, size))
+				return old;
+			if (flags & 1)
+			{
+				unsigned short now = (tag & 0x7ffc) - 2;
+				if ((unsigned short)size > old)
+					memset(block + old, 0, now - old);
+				else if ((unsigned short)size < now)
+					memset(block + (unsigned short)size, 0, now - (unsigned short)size);
+			}
+			break;
+		}
+	case 1:
+		{
+			unsigned short old = *(unsigned short *)(*(char **)page + 0x2c);
+			if (size > old)
+				return old;
+			if ((flags & 1) && (unsigned short)size < old)
+				memset(block + (unsigned short)size, 0, old - (unsigned short)size);
+			break;
+		}
+	case 3:
+		if ((!result || size > *(unsigned short *)(*(char **)page + 0x32)) && !*(long *)(page + 0x10))
+		{
+			if (!fn_00730f10(page, result, size, flags) && !result)
+				return 1;
+			break;
+		}
+		else
+		{
+			unsigned long old = fn_00731270(block);
+			return (unsigned short)(size < old ? size : old);
+		}
+	default:
+		if (result)
+		{
+			*result = 0;
+			return 0;
+		}
+		return 1;
+	}
+	return 0;
+}
+
 char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsigned long flags);
 
 // HYPOTHESIS: the caller allows a movable allocation only when it
