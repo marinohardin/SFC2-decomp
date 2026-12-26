@@ -21,17 +21,17 @@ inline tOptex::tGuard::~tGuard()
 
 template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::operator=( const std::vector< fn_0055d86e_elem >& _X );
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x16c guards the vector at +0x58.
-class fn_005fa55e_owner
-{
-public:
-	void fn_005fa55e( const std::vector< fn_0055d86e_elem >& value );
+#include "unsorted/fn_005fa55e_owner.h"
 
-	char	pad00[0x58];
-	std::vector< fn_0055d86e_elem >	m_58;
-	char	pad68[0x104];
-	tOptex	m_16c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fa55e
 void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& value )

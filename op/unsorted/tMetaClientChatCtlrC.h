@@ -32,6 +32,13 @@ public:
 	// HYPOTHESIS: the parameters follow the panel's calls: 0x005fc4d3 passes the text typed, 0x005fc618 1 or 0.
 	void fn_005f9569( const std::string& text );
 	void fn_005fa649( bool value );
+	// HYPOTHESIS: 0x005f7113 calls these on the panel's controller with the chat channels' answer:
+	// the last takes the answer's string, the one before it a flag and a name.
+	void fn_005f969a();
+	void fn_005f9767();
+	void fn_005f97b2();
+	void fn_005fa1a4( bool value, const std::string& name );
+	void fn_005fa5a8( const std::string& name );
 
 protected:
 	// +0x04: not recovered.
