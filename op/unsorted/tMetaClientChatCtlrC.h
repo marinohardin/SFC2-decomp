@@ -76,6 +76,12 @@ public:
 	void fn_005fa719( int32u context );
 	// HYPOTHESIS: replaces the channel at +0xcc by the one named; no caller is known.
 	void fn_005f9602( const std::string& name );
+	// Print the channels and the commands to the panel; the last two are the callbacks they hand
+	// to each channel and to each of a command's strings.
+	void fn_005f9a6d();
+	void fn_005f9b09();
+	void fn_005f9bdc( const std::string& text );
+	void fn_005f9bed( const tChatChannel& channel );
 	// HYPOTHESIS: 0x005f9569 passes the first the text typed and two locals it fills, and the
 	// other two those locals.
 	void fn_005f9d8c( const std::string& text, std::string* message, int* channel );

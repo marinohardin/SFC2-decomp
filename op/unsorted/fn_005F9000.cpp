@@ -4,8 +4,11 @@
 // Profile:   game-release (harness/units.json)
 
 #include <map>
+#include <sstream>
 #include <string.h>
+#include <utility>
 #include "Common/Crypto/CRC32.h"
+#include "Common/MemberCallback.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Timer/Timer.h"
@@ -14,7 +17,9 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/fn_00403d05_String.h"
 #include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/fn_0055fe12_value.h"
+#include "unsorted/fn_005c8eb0_owner.h"
 #include "unsorted/fn_005f745f_object.h"
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tMetaClientChatCtlrC.h"
@@ -160,6 +165,26 @@ inline fn_0055fe12_value::~fn_0055fe12_value()
 
 // HYPOTHESIS: the callee takes two strings and returns one.
 std::string __cdecl fn_005c8caf( const std::string & a1, const std::string & a2 );
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::~tMemberCallback()
+{}
+
+// Defined in unsorted/fn_005FB000.cpp.
+template< typename tParam, typename tClass >
+tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) );
+void FUN_005fb9d1( const std::pair<const tChatChannel*, const tChatChannel*>& channels, const tMemberCallback< tMetaClientChatCtlrC, const tChatChannel& >& callback );
+void FUN_005fba36( const std::pair<const std::string*, const std::string*>& strings, const tMemberCallback< tMetaClientChatCtlrC, const std::string& >& callback );
+
+// The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+template<> std::string std::stringstream::str() const;
 
 // FUNCTION: STARFLEETOP 0x005f908d
 std::string fn_005fa6cb_owner::fn_005f908d( const std::string & a1 )
@@ -356,6 +381,71 @@ void fn_005fa6cb_owner::fn_005f9a21( const std::string & a1 )
 	{
 		fn_006c2910( connection, a1.c_str(), "" );
 	}
+}
+
+// HYPOTHESIS: the range 0x005fb9d1 and 0x005fba36 take is made from the whole vector by an inline
+// constructor: the callback, the later argument, is made before the vector's ends are read.
+template< typename tnElement >
+struct fn_005f9a6d_range
+	: public std::pair< const tnElement*, const tnElement* >
+{
+	fn_005f9a6d_range( const std::vector< tnElement >& elements )
+		: std::pair< const tnElement*, const tnElement* >( elements.begin(), elements.end() )
+	{}
+};
+
+// MATCH-ONLY: here and in the two functions below, the casts name 0x005f935d and 0x005f9f9b by the
+// class they are claimed on.
+// FUNCTION: STARFLEETOP 0x005f9a6d
+void tMetaClientChatCtlrC::fn_005f9a6d()
+{
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "Available channels ( * == current channel ): " ), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3ef ) );
+
+	FUN_005fb9d1( fn_005f9a6d_range< tChatChannel >( field_58 ), CreateCallback( this, &tMetaClientChatCtlrC::fn_005f9bed ) );
+}
+
+// HYPOTHESIS: the map at +0x128 holds a vector of strings under each number, not a string: the
+// words at +0x14 and +0x18 of a node are handed on as the ends of a range of strings.
+typedef std::map< int, std::vector< std::string > > fn_005f9b09_map;
+
+// Prints the strings of every command but 0x3e8.
+// MATCH-ONLY: the cast names the iterator's folded increment (0x0052aad3) by its claim.
+// FUNCTION: STARFLEETOP 0x005f9b09
+void tMetaClientChatCtlrC::fn_005f9b09()
+{
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( std::string( "Available commands: " ), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3f0 ) );
+
+	for( fn_005f9b09_map::const_iterator it = ( (fn_005f9b09_map*)&field_128 )->begin(); it != ( (fn_005f9b09_map*)&field_128 )->end(); ( (fn_0052aad3_Iterator&)it ).fn_0052aad3() )
+	{
+		if( ( *it ).first == 0x3e8 )
+		{
+			continue;
+		}
+		FUN_005fba36( fn_005f9a6d_range< std::string >( ( *it ).second ), CreateCallback( this, &tMetaClientChatCtlrC::fn_005f9bdc ) );
+	}
+}
+
+// Prints one channel's name, marked when it is the current one; the client's own is left out.
+// MATCH-ONLY: the casts name the channel's folded getters by the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x005f9bed
+void tMetaClientChatCtlrC::fn_005f9bed( const tChatChannel& channel )
+{
+	if( *(const std::string*)( (c_00427db2*)&channel )->fn_0055e60f() == "#" + field_dc )
+	{
+		return;
+	}
+
+	std::stringstream stream;
+	if( ( (fn_005c8eb0_owner*)&channel )->fn_005c8eb0() == field_cc )
+	{
+		stream << "( * ) ";
+	}
+	else
+	{
+		stream << "(   ) ";
+	}
+	fn_00404e8a( stream, *(const std::string*)( (c_00427db2*)&channel )->fn_0055e60f() );
+	( (fn_005fa6cb_owner*)this )->fn_005f9f9b( fn_005c8caf( stream.str(), std::string( "#" ) ), ( (fn_005fa6cb_owner*)this )->fn_005f935d( 0x3ef ) );
 }
 
 // FUNCTION: STARFLEETOP 0x005f9f9b
