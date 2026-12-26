@@ -26,7 +26,7 @@ public:
 	virtual void vfunction37( tAsset *asset );
 	// HYPOTHESIS: takes the text to show, with its font and colours (a tStaticTextAsset's +0x60).
 	void fn_0068ab30( const fn_0068a440_Object &text );
-	void fn_0068acf0( tString text );
+	bool fn_0068acf0( tString text );	// returns true always
 
 	int field_A0;
 	int field_A4;

@@ -47,6 +47,9 @@ public:
 	// HYPOTHESIS: 0x00726ca0, a body shared with other classes; 0x0068b920 hands it the string
 	// that fn_0068ae30 made of the path.
 	virtual void vfunction43( tString &s );
+#ifdef TBROWSER_SLOT_44	// MATCH-ONLY: only the unit of 0x0068b8a0 calls it
+	virtual void vfunction44( void *value );	// HYPOTHESIS: the slot after vfunction43
+#endif
 	void fn_0068b9c0( tString &anchor );	// HYPOTHESIS: goes to the anchor named after the page's "#"
 	// 0x0068b200: an event of type 4 over a link of the page loads the link's target.
 	virtual bool vfunction31( c_tListBox_Base_Event *event );

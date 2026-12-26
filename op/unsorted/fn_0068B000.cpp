@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TBROWSER_SLOT_44	// MATCH-ONLY: shows this unit the slot 0x0068b8a0 calls
 #include "unsorted/tBrowser.h"
 #include "unsorted/fn_0068ff60_Root.h"
 #include "unsorted/fn_0046b742_Owner.h"
@@ -12,6 +13,8 @@
 #include "Tiger/tgthread.h"
 #include "unsorted/tRulerBreak.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tHtmlParser.h"
+#include "unsorted/tScrollBox.h"
 
 // HYPOTHESIS: writes the path into the string, as a "file://" address.
 void fn_0068ae30( tString &s, tPath path );
@@ -92,12 +95,52 @@ tBrowser *fn_0068b3d0( tString page, tString name, tBrowser *browser )
 	return result;
 }
 
+// MATCH-ONLY: inlined twice into 0x0068b7f0; written out there, the coordinates load as words
+// where the original extends them to int.
+static inline void fn_setArea( tBrowser *browser, int left, int top, int right, int bottom )
+{
+	browser->tObjBase::vfunction9( left, top, right, bottom );
+}
+
+// HYPOTHESIS: the browser is the root object of the HTML parse; takes the parsed page, drops
+// the old one and takes the page's height.
+// HYPOTHESIS: the original sign-extends the first call's coordinates to int and stores the
+// page before it loads the top edge for the second; this form loads words and swaps the two.
+// FUNCTION: STARFLEETOP 0x0068b7f0
+void fn_0068ff60_Root::fn_0068b7f0( fn_0068d830_Item *item )
+{
+	tBrowser	*browser = (tBrowser *)this;
+
+	if ( browser->field_90 )
+		delete browser->field_90;
+	browser->field_90 = 0;
+	fn_setArea( browser, browser->field_34.left, browser->field_34.top, browser->field_34.right,
+		browser->field_34.top );
+	if ( item )
+	{
+		browser->field_90 = item;
+		fn_setArea( browser, browser->field_34.left, browser->field_34.top, browser->field_34.right,
+			browser->field_34.top + (short)item->fn_0068ed20() );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0068b860
 void tBrowser::vfunction9( short left, short top, short right, short bottom )
 {
 	field_34.mSet( left, top, right, bottom );
 	// HYPOTHESIS: the browser is the root object of the HTML parse (fn_0068ff60_Root.h).
 	( (fn_0068ff60_Root *)this )->fn_0068b7f0( fn_006903f0( (fn_0068ff60_Root *)this ) );
+}
+
+// HYPOTHESIS: loads the page into the browser (or a new one) and hands the first value to the
+// browser the page was loaded into; the value's type is not known.
+// FUNCTION: STARFLEETOP 0x0068b8a0
+void fn_0068b8a0( void *value, const char *page, tBrowser *browser )
+{
+	tBrowser	*result = fn_0068b3d0( page, "", browser );
+
+	if ( result )
+		result->vfunction44( value );
 }
 
 // FUNCTION: STARFLEETOP 0x0068b920
@@ -107,6 +150,27 @@ void tBrowser::vfunction42( tPath path )
 
 	fn_0068ae30( s, path );
 	vfunction43( s );
+}
+
+// FUNCTION: STARFLEETOP 0x0068b9c0
+void tBrowser::fn_0068b9c0( tString &anchor )
+{
+	if ( field_90 )
+	{
+		int	y = field_90->fn_0068ecd0( anchor );
+		if ( y >= 0 )
+		{
+			tScrollBox	*box = 0;
+			for ( tObjBase *object = field_0C; object; object = object->field_0C )
+			{
+				box = dynamic_cast< tScrollBox * >( object );
+				if ( box )
+					break;
+			}
+			if ( box )
+				box->fn_006883e0( 0, -y );
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068bac0

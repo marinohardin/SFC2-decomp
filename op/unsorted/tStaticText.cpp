@@ -137,6 +137,15 @@ void tStaticText::vfunction37( tAsset *asset )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0068acf0
+bool tStaticText::fn_0068acf0( tString text )
+{
+	field_AC = text;
+	if ( field_0C && !field_34.mIsEmpty() )
+		field_0C->vfunction32( &field_34 );
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x0068ad70
 void tStaticText::vfunction8( const tRect *area )
 {
