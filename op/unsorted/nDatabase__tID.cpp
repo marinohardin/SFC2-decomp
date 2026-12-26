@@ -13,6 +13,7 @@
 #include "unsorted/fn_0055c1a4_tree.h"
 #include "unsorted/fn_0055b247_tree.h"
 #include "unsorted/fn_0055b36d_tree.h"
+#include "unsorted/fn_0055bf76_value.h"
 
 // FUNCTION: STARFLEETOP 0x0055beb5
 fn_0055beb5_elem::fn_0055beb5_elem( const fn_0055beb5_elem& source ) : first( source.first ), second( source.second )
@@ -22,6 +23,16 @@ fn_0055beb5_elem::fn_0055beb5_elem( const fn_0055beb5_elem& source ) : first( so
 // FUNCTION: STARFLEETOP 0x0055bf23
 fn_0055bf8c_Pair::fn_0055bf8c_Pair( const fn_0055bf8c_Pair& source ) : first( source.first ), second( source.second )
 {
+}
+
+// HYPOTHESIS: the value is the (tID, string) pair of fn_0055beb5_elem, by its members.
+// FUNCTION: STARFLEETOP 0x0055bf76
+void fn_0055bf76_value::fn_0055bf76()
+{
+	// MATCH-ONLY: the members' destructors in turn; the pair's own is not expanded here.
+	((fn_0055beb5_elem*)this)->second.~basic_string();
+	using nDatabase::tID;
+	((fn_0055beb5_elem*)this)->first.tID::~tID();
 }
 
 // FUNCTION: STARFLEETOP 0x0055bf8c

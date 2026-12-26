@@ -19,4 +19,9 @@ tServerInfoRequest* tServerInfoRequest::scalar_deleting_destructor( unsigned cha
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x0055fe93
+tServerInfoRequest::~tServerInfoRequest()
+{
+}
+
 }

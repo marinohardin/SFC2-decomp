@@ -160,6 +160,7 @@ tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, con
 {}
 
 // MATCH-ONLY: serves 0x00461450, which VC6 emits with the class's vftable.
+template<> void tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >::Callback( const tServerListAquisition::tServerInfo& result );	// 0x00561e8d
 template class tMemberCallback< tState_Namespace_CampaignSelector::tState_CampaignSelector, const tServerListAquisition::tServerInfo& >;
 
 // The campaign record's implicit copy assignment, which the copy_backward above calls.

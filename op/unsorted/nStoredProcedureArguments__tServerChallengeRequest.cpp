@@ -28,3 +28,8 @@ nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeRequest( tSm
 	: tRequestWithResponse( replyAddress, param_2 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0055f8a6
+nStoredProcedureArguments::tServerChallengeRequest::~tServerChallengeRequest()
+{
+}
