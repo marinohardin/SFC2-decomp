@@ -79,12 +79,17 @@ void tMetaClientMissionPanel::fn_005ed469( nSwitch::tAddress address, int32u par
 	field_1a0 = param_2;
 }
 
+// FUNCTION: STARFLEETOP 0x005ed4ad
+bool fn_005ed4ad_object::fn_005ed4ad()
+{
+	return ( (fn_005ef938_object*)( (char*)this + 0xd8 ) )->fn_005ef99f();
+}
 
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x005ed4b8
+bool fn_005ed4ad_object::fn_005ed4b8()
+{
+	return ( (fn_005ef938_object*)( (char*)this + 0xd8 ) )->fn_005efa59();
+}
 
 // FUNCTION: STARFLEETOP 0x005ed4c3
 char fn_005ed4c3_owner::fn_005ed4c3()

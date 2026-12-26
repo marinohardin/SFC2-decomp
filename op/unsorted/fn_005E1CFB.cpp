@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_005e1cfb_owner.h"
+#include "unsorted/tMetaClientMapPanel.h"
 
 class fn_00534461_entry;
 // MATCH-ONLY: defined in unsorted/fn_0053434B.cpp (0x00534e70).
@@ -57,4 +58,11 @@ void fn_005e1cfb_owner::fn_005e1dc8()
 {
 	field_14.fn_005e1e97( field_04.size() - 1, 0, 0 );
 	field_28 = true;
+}
+
+// MATCH-ONLY: the cast reaches the iterator's getter under the name it is claimed with.
+// FUNCTION: STARFLEETOP 0x005e1df2
+int fn_005e1cfb_owner::fn_005e1df2()
+{
+	return field_04[ ( (tMetaClientMapQueue*)&field_14 )->fn_0055f269() ];
 }

@@ -29,6 +29,12 @@ tMetaMapNormalHex::tMetaMapNormalHex( nDatabase::tID id, int type, const tHexPoi
 }
 
 // HYPOTHESIS: the point at +0x4c, which 0x005e4882 stores as one dword over m_4c and m_4e.
+// FUNCTION: STARFLEETOP 0x005e4882
+void tMetaMapNormalHex::fn_005e4882( const tPoint &point )
+{
+	*(int*)&m_4c = *(const int*)&point;
+}
+
 // FUNCTION: STARFLEETOP 0x005e488e
 const tPoint &tMetaMapNormalHex::fn_005e488e()
 {

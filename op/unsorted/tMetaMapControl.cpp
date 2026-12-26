@@ -911,3 +911,7 @@ std::vector<c_tScrollBar_FieldA8 *>::iterator std::vector<c_tScrollBar_FieldA8 *
 // compiler emits in this unit: a claim by symbol, with no body (harness/SRC_LAYOUT.md).
 // FUNCTION: STARFLEETOP 0x005e4638 ??1tMetaMapNormalHex@@QAE@XZ
 //
+
+// The tVisNotifiee part's thunk to the deleting destructor, compiler-made.
+// FUNCTION: STARFLEETOP 0x005e469e ??_EtMetaMapControl@@WBBA@AEPAXI@Z
+//

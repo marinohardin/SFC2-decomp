@@ -20,6 +20,13 @@ tMetaMapSprite::tMetaMapSprite( nDatabase::tID id, int type, const tHexPoint &po
 	fn_005e4777();
 }
 
+// FUNCTION: STARFLEETOP 0x005e4777
+void tMetaMapSprite::fn_005e4777()
+{
+	field_40 = false;
+	field_44 = 2;
+}
+
 // HYPOTHESIS: the argument, unread here, is the control's +0x1c8 that 0x005e3935 passes.
 // FUNCTION: STARFLEETOP 0x005e4783
 int tMetaMapSprite::vfunction0( int param_1 )
