@@ -92,6 +92,13 @@ bool tTransporterSystem::fn_00456e93()
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x00456f6d
+int tTransporterSystem::fn_00456f6d( tEntityShip *source, tEntityShip *target )
+{
+	tShieldSystem *shield;
+	return fn_00456f83( source, target, &shield );
+}
+
 // Says whether the shields between the two ships let a transporter through: -1 when the source's
 // shield facing the target is up, 1 when only the target's is, 0 when neither is. Stores the
 // target's shield facing the source.

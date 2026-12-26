@@ -78,13 +78,13 @@ public:
 		long fn_00451c03();
 		long fn_00451c18();
 		short fn_00451c2d();
-		// HYPOTHESIS: unclaimed; 0x005ee4d5 sign-extends its result from 16 bits.
+		// HYPOTHESIS: 0x005ee4d5 sign-extends its result from 16 bits.
 		short fn_00451c40();
 		short fn_00451c45();
 		long fn_00451d07( long value );
 		long fn_00451dcd( long value );
-		// HYPOTHESIS: unclaimed; each answers the value it allows in place of the one asked for.
-		char fn_00451b29( long value );
+		// HYPOTHESIS: each answers the value it allows in place of the one asked for.
+		long fn_00451b29( long value );
 		short fn_00451b40( long value );
 		void fn_00451904( long count );
 		long fn_0045193a( long count );

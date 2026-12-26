@@ -93,6 +93,13 @@ void fn_00454fc9_Object::fn_00455058(float value)
 	fn_00454fe1();
 }
 
+// FUNCTION: STARFLEETOP 0x00455083
+float tTractorSystem::vfunction70()
+{
+	field_34 = 0.0f;
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x0045508f
 unsigned tTractorSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
@@ -107,6 +114,13 @@ unsigned tTractorSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned in
 	else if ((aFlags & 0x40) > 0)
 		aFlags = vfunction24((int)&s, aFlags, mode);
 	return aFlags;
+}
+
+// HYPOTHESIS: drops the second argument.
+// FUNCTION: STARFLEETOP 0x004550d5
+float tTractorSystem::vfunction90(float param_1, int param_2)
+{
+	return tRepairableShipSystem::vfunction90(param_1, 0);
 }
 
 // HYPOTHESIS: at intervals, lets go when the ship cannot hold a beam, brings the beams in line
