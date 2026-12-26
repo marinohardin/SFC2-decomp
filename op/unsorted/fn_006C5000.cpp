@@ -97,3 +97,39 @@ void fn_006c5090(int chat, int *entry)
 	}
 	fn_006c3a90(entry);
 }
+
+#include <string.h>
+
+struct fn_006c1510_pool;
+int fn_006cc900(fn_006c1510_pool *pool);
+void *fn_006c15c0(fn_006c1510_pool *pool, int index);
+void fn_006c1730(fn_006c1510_pool *pool, int index);
+int fn_006c58f0(int chat, const char *channel);
+int fn_006c5a40(int chat, const char *channel);
+
+// FUNCTION: STARFLEETOP 0x006c5330
+int fn_006c5330(int chat, int id)
+{
+	int *state = (int *)chat;
+	int i = 0;
+	int count;
+	while ((count = fn_006cc900((fn_006c1510_pool *)state[0x390 / 4])) > i) {
+		int *entry = (int *)fn_006c15c0((fn_006c1510_pool *)state[0x390 / 4], i);
+		if (entry[5] && !fn_006c58f0(chat, (const char *)entry[5])) {
+			fn_006c3a90(entry);
+			fn_006c1730((fn_006c1510_pool *)state[0x390 / 4], i);
+		}
+		else if ((entry[5] && !fn_006c5a40(chat, (const char *)entry[5])) || (id && entry[4] != id))
+			i++;
+		else {
+			int copy[6];
+			memcpy(copy, entry, sizeof(copy));
+			fn_006c1730((fn_006c1510_pool *)state[0x390 / 4], i);
+			fn_006c5090(chat, copy);
+			count = id;
+			if (count)
+				break;
+		}
+	}
+	return count;
+}
