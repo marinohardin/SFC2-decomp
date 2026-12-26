@@ -102,10 +102,10 @@ protected:
 	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );
 
 	tOptex					fAccess;
-	// The two maps' types are those the SDK library match gives their destructors (0x00703be0
-	// and 0x00703b10); their names are not recovered.
-	std::map< tID, tDatabaseObject* >	field_18;
-	std::map< iAllocatorID, std::vector< tDatabaseObject* > >	field_2c;
+	// The two maps' types are those the SDK library match gives their destructors (0x00703b10
+	// and 0x00703be0), in the order ~tDatabase shows; their names are not recovered.
+	std::map< iAllocatorID, std::vector< tDatabaseObject* > >	field_18;
+	std::map< tID, tDatabaseObject* >	field_2c;
 	tDatabaseStorage*		fDatabaseStorage;
 	int32u					fNextLockID;
 	std::deque< tLockInfo >	fLocks;

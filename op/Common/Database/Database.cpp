@@ -7,6 +7,32 @@
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
 
+inline tOptex::~tOptex()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
 inline void tOptex::Leave()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
@@ -54,9 +80,20 @@ template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}
 
-// MATCH-ONLY: the library's _Erase and range erase of the map by ID, which the original expanded in
-// its destructor; the range erase ends in the begin() the original shares between its trees
-// (0x006dc5c0).
+// The library's pop_back; the lock entries have no destructor to run.
+template< class _Ty, class _A >
+inline void std::deque<_Ty, _A>::pop_back()
+{
+	if( !empty() )
+	{
+		if( --_Size == 0 )
+		{
+			_Offset = 0;
+		}
+	}
+}
+
+// MATCH-ONLY: the library's _Erase of the map by ID, which the original expanded in its destructor.
 class fn_00703be0_tree : public fn_007133b0_tree
 {
 public:
@@ -72,26 +109,10 @@ public:
 	}
 	// Calls the tree's _Buynode (0x00707230), which the original shares between the two maps.
 	void	init()	{ _Init(); }
-	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
-	{
-		if ( size() == 0 || first != begin() || last != end() )
-		{
-			while ( first != last )
-				erase( first++ );
-			return *(fn_006dc5c0_tree::iterator *)&first;
-		}
-		else
-		{
-			eraseNodes( _Root() );
-			_Root() = _Nil, _Size = 0;
-			_Lmost() = _Head, _Rmost() = _Head;
-			return ( (fn_006dc5c0_tree *)this )->begin();
-		}
-	}
 };
 
-// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase and its single-element
-// erase are called by the names they are claimed under.
+// MATCH-ONLY: as fn_00703be0_tree, for the map by allocator; its _Erase is called by the name it is
+// claimed under.
 class fn_00703b10_tree : public fn_007061d0_tree
 {
 public:
@@ -105,28 +126,45 @@ public:
 			_Freenode( root );
 		}
 	}
-	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
-	{
-		if ( size() == 0 || first != begin() || last != end() )
-		{
-			while ( first != last )
-				( (fn_007064b0_tree *)this )->erase( (fn_007064b0_tree::iterator&)first++ );
-			return *(fn_006dc5c0_tree::iterator *)&first;
-		}
-		else
-		{
-			eraseNodes( _Root() );
-			_Root() = _Nil, _Size = 0;
-			_Lmost() = _Head, _Rmost() = _Head;
-			return ( (fn_006dc5c0_tree *)this )->begin();
-		}
-	}
 };
+
+// MATCH-ONLY: the library's range erases, which the original expanded in the maps' destructors and
+// called in the database's. They end in the begin() the original shares between its trees
+// (0x006dc5c0), and call the single-element erase by the name it is claimed under.
+template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			erase( _F++ );
+		return ( _F );
+	}
+	( (fn_00703be0_tree *)this )->eraseNodes( _Root() );
+	_Root() = _Nil, _Size = 0;
+	_Lmost() = _Head, _Rmost() = _Head;
+	fn_006dc5c0_tree::iterator first = ( (fn_006dc5c0_tree *)this )->begin();
+	return *(iterator *)&first;
+}
+
+template<> inline fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			( (fn_007064b0_tree *)this )->erase( (fn_007064b0_tree::iterator&)_F++ );
+		return ( _F );
+	}
+	( (fn_00703b10_tree *)this )->eraseNodes( _Root() );
+	_Root() = _Nil, _Size = 0;
+	_Lmost() = _Head, _Rmost() = _Head;
+	fn_006dc5c0_tree::iterator first = ( (fn_006dc5c0_tree *)this )->begin();
+	return *(iterator *)&first;
+}
 
 // MATCH-ONLY: the library's bodies, on the range erases above.
 template<> inline fn_007133b0_tree::~_Tree()
 {
-	( (fn_00703be0_tree *)this )->eraseRange( begin(), end() );
+	erase( begin(), end() );
 	_Freenode( _Head );
 	_Head = 0, _Size = 0;
 	_Freenode( _Nil );
@@ -135,7 +173,7 @@ template<> inline fn_007133b0_tree::~_Tree()
 
 template<> inline fn_007061d0_tree::~_Tree()
 {
-	( (fn_00703b10_tree *)this )->eraseRange( begin(), end() );
+	erase( begin(), end() );
 	_Freenode( _Head );
 	_Head = 0, _Size = 0;
 	_Freenode( _Nil );
@@ -190,12 +228,17 @@ tDatabase::~tDatabase()
 	tOptex::tGuard guard( &fAccess );
 
 	if( fAlarm )
+	{
 		fAlarm->StopTimer();
-	delete fAlarm;
-	fAlarm = NULL;
+		delete fAlarm;
+		fAlarm = NULL;
+	}
 
-	delete fAlarmCB;
-	fAlarmCB = NULL;
+	if( fAlarmCB )
+	{
+		delete fAlarmCB;
+		fAlarmCB = NULL;
+	}
 
 	delete fDatabaseStorage;
 }
