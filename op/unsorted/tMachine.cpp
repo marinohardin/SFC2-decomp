@@ -104,24 +104,24 @@ bool tMachine::fn_0067f010( tVisGroup *group, int *data )
 	return true;
 }
 
-// HYPOTHESIS: the object at 0x00c692fc; slot 11 takes the words of an interpreter's answer, the
-// group's id, the interpreter's number and the function to call when it is done.
-class c_00c692fc_Object
-{
-public:
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12( int *data, int id, int thread, void (*done)( int, int ) );
-};
+#include "unsorted/c_00c692fc_Object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern c_00c692fc_Object *g_00c692fc;
 void fn_0067ef90( int id, int arg );
 

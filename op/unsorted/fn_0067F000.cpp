@@ -9,11 +9,14 @@
 #include "unsorted/c_00678500_members.h"
 #include "unsorted/c_00c690d0_Object.h"
 #include "unsorted/tSeqScene.h"
+#include "unsorted/c_00c692fc_Object.h"
+#include "unsorted/tMPEGPart.h"
 
 void fn_00676a00( unsigned short* p );
 int fn_00675ec0( const tString& name );
 
 extern c_00c690d0_Object *g_00c690d0;
+extern c_00c692fc_Object *g_00c692fc;
 
 // HYPOTHESIS: the writer (0x00683120) and the reader (0x00683400) of the map at +0x10 of
 // c_00678500, and the reader of the vector at its start (0x00683230), which returns the stream.
@@ -96,4 +99,58 @@ tSeqScene* fn_0067f7a0( const char* name )
 		}
 	}
 	return 0;
+}
+
+// For a name with an MPEG extension, hands the object at 0x00c692fc to the part and
+// forgets it; for a name without an extension, calls the sequence scene.
+// FUNCTION: STARFLEETOP 0x0067fc40
+void fn_0067fc40( tVisObject *object, const char *name )
+{
+	tString file( name );
+	int32 dot = file.find( '.' );
+	if ( dot >= 0 && dot < file.mStrLen() )
+	{
+		tString extension = file.substr( dot + 1 );
+		if ( extension == "htm" || extension == "html" || extension == "snd")
+		{
+		}
+		else if ( extension == "mpg" || extension == "mpeg" || extension == "mp2" || extension == "mpa")
+		{
+			if ( g_00c692fc )
+				BindPart( tMPEGPart )->vfunction7( g_00c692fc );
+			g_00c692fc = 0;
+		}
+	}
+	else
+	{
+		tSeqScene *scene = fn_0067f7a0( name );
+		if ( scene )
+			scene->fn_0067dde0();
+	}
+}
+
+// The same choice as 0x0067fc40, with a call on the object itself and the scene's 0x0067dda0.
+// FUNCTION: STARFLEETOP 0x0067fe30
+void fn_0067fe30( tVisObject *object, const char *name )
+{
+	tString file( name );
+	int32 dot = file.find( '.' );
+	if ( dot >= 0 && dot < file.mStrLen() )
+	{
+		tString extension = file.substr( dot + 1 );
+		if ( extension == "htm" || extension == "html" || extension == "snd")
+		{
+		}
+		else if ( extension == "mpg" || extension == "mpeg" || extension == "mp2" || extension == "mpa")
+		{
+			if ( g_00c692fc )
+				g_00c692fc->vfunction5();
+		}
+	}
+	else
+	{
+		tSeqScene *scene = fn_0067f7a0( name );
+		if ( scene )
+			scene->fn_0067dda0();
+	}
 }
