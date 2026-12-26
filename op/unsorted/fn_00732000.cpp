@@ -8,6 +8,21 @@
 // HYPOTHESIS: the type and name of this cached system page size.
 extern unsigned long g_00c7fe50;
 
+int __fastcall fn_00731c80(char *region, char *pool, char *block);
+int __fastcall fn_00733b80(void *address, int error);
+
+// FUNCTION: STARFLEETOP 0x00732110
+int __fastcall fn_00732110(char *region)
+{
+	char *head = *(char **)(region + 0x0c);
+	if (head && *(char **)head && fn_00731c80(region, *(char **)region, *(char **)head) == -1)
+	{
+		fn_00733b80(*(char **)region, 12);
+		return 0;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: __fastcall free functions; the argument arrives in ecx.
 // FUNCTION: STARFLEETOP 0x00732370
 void* __fastcall fn_00732370(unsigned long size)
