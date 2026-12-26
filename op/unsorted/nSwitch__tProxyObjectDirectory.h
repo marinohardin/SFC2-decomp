@@ -24,7 +24,7 @@ namespace nSwitch { class tProxyObjectDirectory : public tObjectDirectory
 		virtual tSmartPtr<tAddress>	fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
 							const tAddress* arg4 );	// 0x00724000
 		virtual tConstSmartPtr<tAddress>	fn_slot21( const tUniqueName& name, int32u arg2 );	// 0x00724250
-		virtual void	fn_slot27( int32u arg );	// 0x00724450
+		virtual void	fn_slot27( fn_00727a40_owner* entry );	// 0x00724450
 		// HYPOTHESIS: the argument's type; slot 32 returns with ret 4, slot 33 with ret.
 		virtual void	fn_slot32( int32u arg );	// 0x00724d70
 		virtual void	fn_slot33( void );	// 0x00724bb0

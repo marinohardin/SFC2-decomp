@@ -95,8 +95,8 @@ namespace nSwitch
 			typedef int32u* (tDataHandler::*iSlot26)( int32u *result, int32u arg1, int32u arg2 );
 			return ( this->*( *(iSlot26**)this )[26] )( result, arg1, arg2 );
 		}
-		// Slot 27 (0x00729c00): its argument is a byte.
-		virtual void	fn_slot27( int32u arg );
+		// Slot 27 (0x00729c00): puts a new message cache in slot 15 under the object's name.
+		virtual void	fn_slot27( fn_00727a40_owner* entry );
 		// Slot 28 (0x00728f60), slot 29 (0x00729840), slot 30 (0x0072a110).
 		// HYPOTHESIS: slot 28's arguments: 0x00722c20 reads the first as an address and the
 		// second as the object kept for a name.

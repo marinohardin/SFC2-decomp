@@ -24,6 +24,8 @@ public:
 	tSmartPtr<nSwitch::tAddress> fn_00727a40();
 	// HYPOTHESIS: 0x007276a0 takes the second argument of the directory's slot 21 (0x00722940).
 	void fn_007276a0( int32u arg );
+	// HYPOTHESIS: 0x00727890 takes the argument of the directory's slot 22 (0x007299b0).
+	void fn_00727890( int32u arg );
 	// HYPOTHESIS: 0x00727a70 locks a map of addresses and returns the access pointer.
 	tSingleAccessWrapper< iAddresses >::iPtr fn_00727a70();
 

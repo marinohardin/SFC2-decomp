@@ -24,14 +24,25 @@ struct fn_0072dd20_entry
 namespace nSwitch { class tMessageCache : public tDataHandler
 	{
 	public:
+		// HYPOTHESIS: 0x0072d730, called on the 0xe4 bytes the directory's slot 27 (0x00729c00)
+		// allocates.
+		tMessageCache();
 		virtual ~tMessageCache();
 		tMessageCache* scalar_deleting_destructor( unsigned char flags );
+
+		// HYPOTHESIS: slot 5, pure in the base, is filled here, as the directory's slot 27
+		// allocates this class.
+		virtual void	fn_slot5( int32u arg1, int32u arg2 );
 
 		// Slot 11 (+0x2c): takes the address that replaced the one the messages were sent to.
 		virtual void	fn_slot11( tConstSmartPtr<tAddress> address );
 
 		// 0x0072dd20: locks the messages and returns the access pointer.
 		tSingleAccessWrapper< std::vector< fn_0072dd20_entry > >::iPtr	fn_0072dd20();
+
+	protected:
+		// HYPOTHESIS: members not recovered; the size is the allocation's (0x00729c1b).
+		char	padb4[0xe4 - 0xb4];
 	};
 
 };

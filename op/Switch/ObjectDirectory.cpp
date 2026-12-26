@@ -14,6 +14,7 @@
 #include "unsorted/fn_00727680_owner.h"
 #include "unsorted/fn_00727690_objm30.h"
 #include "unsorted/fn_00727690_owner.h"
+#include "unsorted/fn_00727a30_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
 #include "unsorted/nSwitch__tMessageCache.h"
 #include "unsorted/nSwitch__tPacket.h"
@@ -561,6 +562,47 @@ fn_00727a40_owner* tObjectDirectory::fn_slot29( const tUniqueName& name )
 	{
 		return NULL;
 	}
+}
+
+// The casts name the callees by the classes that claim them.
+// HYPOTHESIS: every instruction agrees. The four calls of tOptex::tGuard's destructor (0x00429a18)
+// alone keep it short of exact: the evidence lists that address under a library name too.
+// FUNCTION: STARFLEETOP 0x007299b0
+void tObjectDirectory::fn_slot22( int32u arg )
+{
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
+
+	std::vector< int32u > closed;
+	iJobs::iPtr names = ( (iJobs&)f_e4 ).Lock();
+	for( iNames::iterator it = ( (iNamesPtr&)names )->begin(); it != ( (iNamesPtr&)names )->end(); it++ )
+	{
+		fn_00727a40_owner* pNameInfo = it->second;
+		if( !pNameInfo )
+		{
+			nException::tValidationFailed failed( "pNameInfo", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 500 );
+			failed.ReportException();
+		}
+
+		if( ( (const fn_00717300_owner*)pNameInfo->fn_00727a40().operator->() )->fn_00717300() == arg )
+			closed.push_back( (const int32u&)it );
+		else
+			pNameInfo->fn_00727890( arg );
+	}
+
+	for( std::vector< int32u >::iterator i = closed.begin(); i != closed.end(); i++ )
+	{
+		fn_slot27( ( (iNames::iterator&)*i )->second );
+	}
+	( (iNamesPtr&)names ).Done();
+}
+
+// FUNCTION: STARFLEETOP 0x00729c00
+void tObjectDirectory::fn_slot27( fn_00727a40_owner* entry )
+{
+	tMessageCache* messageCache = new tMessageCache;
+	fn_slot15( *(const tUniqueName*)( (fn_00727a30_owner*)entry )->fn_00727a30(), (int32u)messageCache, true, NULL );
+	fn_00716040( nLog::info, (int32u*)( (fn_00727a30_owner*)entry )->fn_00727a30() ) << " closed" << nLog::report;
 }
 
 // FUNCTION: STARFLEETOP 0x0072a2c0
