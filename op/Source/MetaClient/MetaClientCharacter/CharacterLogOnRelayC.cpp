@@ -76,3 +76,38 @@ void tCharacterLogOnRelayC::fn_005f144d( nAsyncClientCharacterProcedures::tChara
 {
 	*out = new nAsyncClientCharacterProcedures::tCharacterLoggedOn( this, field_d0 );
 }
+
+#include "Switch/Switch.h"
+#include "unsorted/nAsyncCharacterProcedures__tLogOnCharacter.h"
+#include "unsorted/tAddressMgr.h"
+#include "unsorted/tObject_005d27f1.h"
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18); the header cannot define it while that unit does.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// Sends the character server a character request, under the relay's lock.
+// HYPOTHESIS: the member at +0xcc is the switch, as in tMetaClientPlayerListPanel (0x00602e18).
+// MATCH-ONLY: validate() written out: its text names tAddressMgr::Instance(), and 0x005d27f1 is
+// claimed as the free function fn_005d27f1.
+// FUNCTION: STARFLEETOP 0x005f1491
+void tCharacterLogOnRelayC::fn_005f1491( const std::string& a1, const std::string& a2, const std::string& a3, const std::string& a4 )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	nStoredProcedureArguments::tCharacterRequest request( fMyAddress, 2, a1, a2, a3, a4 );
+	if( !( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress() )
+	{
+#line 100
+		nException::tValidationFailed failed( "tAddressMgr::Instance()->GetCharacterRelayAddress()", __FILE__, __LINE__ );
+		failed.ReportException();
+	}
+	( (nSwitch::tSwitch*)field_cc )->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress(), 2, &request );
+}
+#line 114 "CharacterLogOnRelayC.cpp"

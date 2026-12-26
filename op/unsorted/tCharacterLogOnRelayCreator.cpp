@@ -10,21 +10,21 @@
 // The name string of unsorted/fn_005F171A.cpp.
 extern std::string g_00c39640;
 
-// HYPOTHESIS: derives from tMetaClientCreator, as its constructor shows; the argument's type and
-// the member at +0x44 are guesses.
-class tCharacterLogOnRelayCreator : public tMetaClientCreator
-{
-public:
-	tCharacterLogOnRelayCreator( void* param_1 );
-	virtual ~tCharacterLogOnRelayCreator();
-	virtual void vfunction3();
-	tCharacterLogOnRelayCreator* scalar_deleting_destructor( unsigned char flags );
-	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
-	// bytes are evidence.
-	tCharacterLogOnRelayC* fn_005f17ad();
+#include "unsorted/tCharacterLogOnRelayCreator.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	void* field_44;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005f1766
 tCharacterLogOnRelayCreator::tCharacterLogOnRelayCreator( void* param_1 )

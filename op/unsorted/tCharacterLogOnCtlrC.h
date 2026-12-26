@@ -27,6 +27,12 @@ public:
 	tCharacterLogOnCtlrC();
 	virtual ~tCharacterLogOnCtlrC();
 
+	// Like 0x005f0fcf below, with a string for the number.
+	void fn_005f0f42( const std::string& a1, const std::string& a2, const std::string& a3, const std::string& a4, double a5 );
+	// HYPOTHESIS: what the two do with the number is not recovered; 0x005f0f42 calls the first and
+	// 0x005f0fcf the second, each with its last argument.
+	void fn_005f113b( double a1 );
+	void fn_005f119f( double a1 );
 	// HYPOTHESIS: a member of this class, as 0x00478792 calls it on the object it creates, with two
 	// strings and a number of the character, the CD key and a double; the return type is not known.
 	void fn_005f0fcf( const std::string& a1, const std::string& a2, const std::string& a3, int a4, double a5 );
