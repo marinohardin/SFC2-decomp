@@ -32,6 +32,10 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		void fn_005b2451( const nDataStore::tBuffer* buffer );
 		void fn_005b113c( const nDataStore::tBuffer* buffer );
 		void fn_005b1368( const nDataStore::tBuffer* buffer );
+		// HYPOTHESIS: 0x005b2066 asks for the characters when the value at +0x1d0 is set and calls
+		// 0x005b24fc otherwise, both on this object.
+		void fn_005b2066();
+		void fn_005b24fc();
 
 	protected:
 		nStoredProcedureArguments::tProcessBattleRequest field_44;
