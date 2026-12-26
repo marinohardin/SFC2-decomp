@@ -27,14 +27,14 @@ public:
 	char m_pad[0x4c];
 };
 
-class fn_00574fdf_owner
-{
-public:
-	void fn_00574fdf(fn_00574fdf_object** out);
+#include "unsorted/fn_00574FC1_callbacks.h"
 
-	char	pad00[0xd0];
-	void	*m_d0;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00574fdf
 void fn_00574fdf_owner::fn_00574fdf(fn_00574fdf_object** out)
