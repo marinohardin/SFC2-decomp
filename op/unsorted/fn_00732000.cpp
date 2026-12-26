@@ -48,6 +48,30 @@ int fn_00732500(char *, char *start, unsigned long size, unsigned long, int trim
 	return fn_00732650(start, size, trim, 0);
 }
 
+// FUNCTION: STARFLEETOP 0x00732530
+char *fn_00732530(char *start, unsigned long size)
+{
+	char *current = start;
+	if (!VirtualAlloc(current, size, MEM_COMMIT, PAGE_READWRITE))
+	{
+		do
+		{
+			MEMORY_BASIC_INFORMATION info;
+			VirtualQuery(current, &info, sizeof(info));
+			unsigned long available = info.RegionSize + ((char *)info.BaseAddress - current);
+			unsigned long bytes = size < available ? size : available;
+			if (info.State != MEM_COMMIT)
+			{
+				if (info.State == MEM_FREE || !VirtualAlloc(current, bytes, MEM_COMMIT, PAGE_READWRITE))
+					return 0;
+			}
+			current += bytes;
+			size -= bytes;
+		} while (size);
+	}
+	return start;
+}
+
 // FUNCTION: STARFLEETOP 0x007325c0
 int fn_007325c0(char *start, unsigned long size)
 {
