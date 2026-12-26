@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <new>
+#include <string>
 #include "unsorted/fn_0060b5e6_Object.h"
 #include "unsorted/fn_0052aa9b_value.h"
 #include "unsorted/fn_0052a30b_elem.h"
@@ -12,6 +13,9 @@
 struct fn_0060be49_elem
 {
 	fn_0060be49_elem(const fn_0060be49_elem&);
+
+	long m_00;
+	std::string m_04;
 };
 
 void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V);
@@ -426,4 +430,11 @@ fn_0060bcd8_iterator fn_0060bcd8_map::fn_0060bcd8(fn_0060bcd8_node* x, fn_0060bc
 void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V)
 {
 	new ((void*)_P) fn_0060be49_elem(_V);
+}
+
+// HYPOTHESIS: the element is a pair of a 4-byte key and a string.
+// FUNCTION: STARFLEETOP 0x0060be49
+fn_0060be49_elem::fn_0060be49_elem(const fn_0060be49_elem& other)
+	: m_00(other.m_00), m_04(other.m_04)
+{
 }

@@ -268,6 +268,26 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 	erase( begin(), end() );
 }
 
+// HYPOTHESIS: the library's vector erase of a range, of the 20-byte elements, copied and destroyed as
+// nChat::tChannelSeed.
+// MATCH-ONLY: automatic inlining off, so the elements' destructor is called, as at 0x0060a9b2.
+#pragma auto_inline(off)
+// FUNCTION: STARFLEETOP 0x0060abb1
+fn_0060b3b0_element *fn_0060abb1_vector::fn_0060abb1(fn_0060b3b0_element *first, fn_0060b3b0_element *last)
+{
+	typedef nChat::tChannelSeed tChannelSeed;
+	tChannelSeed* dest = (tChannelSeed*)first;
+	tChannelSeed* end = (tChannelSeed*)m_last;
+	for (tChannelSeed* s = (tChannelSeed*)last; s != end; ++dest, ++s)
+		*dest = *s;
+	end = (tChannelSeed*)m_last;
+	for (tChannelSeed* p = dest; p != end; ++p)
+		p->tChannelSeed::~tChannelSeed();
+	m_last = (fn_0060b3b0_element*)dest;
+	return first;
+}
+#pragma auto_inline()
+
 // HYPOTHESIS: the tree of 0x0060aa8d, by its range erase at 0x0060aa19.
 // MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
 // FUNCTION: STARFLEETOP 0x0060ac22

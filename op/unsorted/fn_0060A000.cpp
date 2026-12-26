@@ -18,6 +18,7 @@ long fn_004d3551( long, long );
 
 extern void *g_0087b684;	// points to "InitialMeta"
 extern void *g_0087b68c;	// points to "MetaMainNavigatorRadio"
+extern void *g_0087b690;	// points to "MetaSideBarRadio"
 
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
 typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
@@ -343,6 +344,30 @@ void tPanelMgr::fn_0060a6fd()
 {
 	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( *(const long *)&m_0x218 );
 	if (it != ( (fn_0053aa7a_tree *)&m_0x1f0 )->end()) {
+		(*(tMetaClientPanel **)&(*it).second)->fn_00607676();
+	}
+}
+
+// Changes to the panel of the side bar's selected button.
+// FUNCTION: STARFLEETOP 0x0060a730
+void tPanelMgr::fn_0060a730()
+{
+	long key = fn_004d3551( (long)g_0087b684, (long)g_0087b690 ) - 1;
+	// The casts name the find 0x0053aa7a by its claim.
+	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x204 )->find( key );
+	if (it != ( (fn_0053aa7a_tree *)&m_0x204 )->end() && key != m_0x220) {
+		fn_0060a796();
+		m_0x220 = key;
+		(*(tMetaClientPanel **)&(*it).second)->fn_0060762b();
+	}
+}
+
+// Leaves the current side bar panel.
+// FUNCTION: STARFLEETOP 0x0060a796
+void tPanelMgr::fn_0060a796()
+{
+	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x204 )->find( *(const long *)&m_0x220 );
+	if (it != ( (fn_0053aa7a_tree *)&m_0x204 )->end()) {
 		(*(tMetaClientPanel **)&(*it).second)->fn_00607676();
 	}
 }
