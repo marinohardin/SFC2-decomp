@@ -224,6 +224,29 @@ char *__fastcall fn_00733d10(unsigned int index)
 }
 
 unsigned long *__fastcall fn_00735b90(char *stack, int create);
+
+// HYPOTHESIS: report 2 allows one extra nested call to the handler.
+// FUNCTION: STARFLEETOP 0x00733d30
+int __fastcall fn_00733d30(char *stack, int *report, int limit)
+{
+	if (report && report[0] == 2)
+		++limit;
+	if (!fn_00733340(&g_00c81980, &g_00c7fe54))
+		return 0;
+	unsigned long *entry = fn_00735b90(stack, 1);
+	if (!entry)
+	{
+		LeaveCriticalSection(&g_00c81980);
+		fn_00735c10("\r\nMemory errors in too many threads concurrently.\n\r", 0, stack, 0);
+		return 1;
+	}
+	int depth = entry[1]++;
+	LeaveCriticalSection(&g_00c81980);
+	if (depth == limit + 1)
+		fn_00735c10("\r\nSmartHeap error handler recursively re-entered.\n\r", 0, stack, 0);
+	return depth > limit;
+}
+
 void __fastcall fn_00735bf0(char *stack, unsigned long *result);
 
 // HYPOTHESIS: the test is on the address of the shared state itself.
