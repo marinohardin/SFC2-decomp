@@ -11,15 +11,15 @@
 #include <map>
 #include <string>
 
-// HYPOTHESIS: the class is not known; only the string it compares, at +0x18, is declared.
-class fn_00533b53_owner
-{
-public:
-	int fn_00533b53(const std::string& aName);
+#include "unsorted/fn_00533b53_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char		field_00[0x18];
-	std::string	field_18;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00533b23
 fn_00533b23_elem::fn_00533b23_elem(const fn_00533b23_elem& other)

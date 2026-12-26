@@ -60,6 +60,10 @@ public:
 	void fn_0060edf2(int param_1, tMapPoint aSquare);
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
 	void fn_0060f17f(int param_1, tMapPoint aSquare);
+	// HYPOTHESIS: 0x0060d234 calls these two on the map: the first with the map's height and width,
+	// the second with each object of the script's map and its place. The return types are unknown.
+	void fn_0060e7a5(long a1, long a2);
+	void fn_0060f3df(const fn_005298b0_Object& a1, int a2, int a3);
 
 protected:
 	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.
