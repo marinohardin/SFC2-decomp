@@ -113,3 +113,12 @@ void *fn_006bf750(fn_006bf5f0_table *table, void *key)
 		return 0;
 	return fn_006c15c0(table->buckets[bucket], index);
 }
+
+void fn_006c1820(fn_006c1510_pool *pool, void (*func)(void *, void *), void *arg);
+
+// FUNCTION: STARFLEETOP 0x006bf7a0
+void fn_006bf7a0(fn_006bf5f0_table *table, void (*func)(void *, void *), void *arg)
+{
+	for (int i = 0; i < table->count; ++i)
+		fn_006c1820(table->buckets[i], func, arg);
+}
