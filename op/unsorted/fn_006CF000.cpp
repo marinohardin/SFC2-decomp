@@ -182,3 +182,24 @@ bool fn_006cf780_object::fn_006cf780(const fn_006cf780_object &other) const
 {
 	return memcmp(m_02, other.m_02, sizeof(m_02)) < 0;
 }
+
+#define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
+#include "unsorted/fn_006cee90_ref.h"
+#include "unsorted/fn_006cdde0_owner.h"
+#include "unsorted/WONAPI__QueueSocket.h"
+
+// HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
+// members.
+// FUNCTION: STARFLEETOP 0x006cfaa0
+void WONAPI::QueueSocket::fn_006cfaa0( fn_0046de63_object* completion )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	reinterpret_cast<fn_006cee90_ref&>(field_54) = reinterpret_cast<fn_0046de63_Object*>(completion);
+}
+
+// FUNCTION: STARFLEETOP 0x006cfb50
+void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
+}

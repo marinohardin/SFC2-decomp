@@ -31,7 +31,16 @@ namespace WONAPI { class QueueSocket : public fn_0046de63_object
 		unsigned int field_20;	// the socket handle: 0x005d837b passes it to getpeername
 
 	private:
-		char field_24[ 0x70 - 0x24 ];
+		char field_24[ 0x54 - 0x24 ];
+
+	public:
+		// HYPOTHESIS: counted pointers to the completion objects that 0x006cfaa0 and 0x006cfb50
+		// set; kept as plain pointers here.
+		fn_0046de63_object* field_54;
+		fn_0046de63_object* field_58;
+
+	private:
+		char field_5c[ 0x70 - 0x5c ];
 	};
 }
 
