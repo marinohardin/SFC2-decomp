@@ -3,6 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// HYPOTHESIS: the low two bits of the returned value are flags.
+unsigned long __stdcall fn_00731300(void *memory);
+
+// FUNCTION: STARFLEETOP 0x0072f110
+unsigned long fn_0072f110(void *memory)
+{
+	return fn_00731300(memory) & ~3UL;
+}
+
 // HYPOTHESIS: the list head at +0x1c and the link at +0x08 are pointers.
 // FUNCTION: STARFLEETOP 0x0072f7b0
 void __fastcall fn_0072f7b0(char *pool, char *entry)
