@@ -18,6 +18,9 @@ class c_tInterpreter_Owner
 {
 public:
     unsigned short fn_0067d930();
+
+    char field_00[0x48];
+    int field_48;    // HYPOTHESIS: the id 0x0067d930 looks up
 };
 
 class tInterpreter

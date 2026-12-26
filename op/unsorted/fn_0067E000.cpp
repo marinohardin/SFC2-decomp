@@ -3,6 +3,7 @@
 
 #define TRADIOGROUP_UNCALLED_MEMBERS	// MATCH-ONLY: see unsorted/tFleetEntry.h
 #include "unsorted/tVisGroup.h"
+#include "unsorted/tValueBtn.h"
 #include "unsorted/tVisGroupAsset.h"
 #include "unsorted/tUIStage.h"
 #include "unsorted/tSeqScene.h"
@@ -69,6 +70,23 @@ public:
 	virtual void vfunction42( tPoint pt );
 };
 
+// HYPOTHESIS: tells the button it was pressed, with the event type 9.
+// FUNCTION: STARFLEETOP 0x0067e790
+void tRadioGroup::fn_0067e790( tVisGroup *pButton )
+{
+	if ( pButton )
+	{
+		c_tListBox_Base_Event event;
+		event.field_00 = 9;
+		event.field_04 = 0;
+		event.field_08 = 0;
+		event.field_0C = pButton->field_48;
+		event.field_10 = pButton;
+		event.field_14 = 1;
+		pButton->vfunction31( &event );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0067e7d0
 bool tRadioGroup::vfunction31_for_tVisGroup(int *param_1)
 {
@@ -128,6 +146,30 @@ void tRadioGroup::vfunction37( tAsset *asset )
 		m08 = groupAsset->field_C0;
 		fn_Rejoin();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0067e940
+tVisGroup *fn_0067e940( tVisObject *pFirst, int *pId )
+{
+	while ( pFirst->field_04 )
+		pFirst = pFirst->field_04;
+	for ( ; pFirst; pFirst = pFirst->field_08 )
+	{
+		tValueBtn *button = dynamic_cast< tValueBtn * >( (tObjBase*) pFirst );
+		if ( button )
+		{
+			if ( *pId == 1 )
+				return (tVisGroup*) (tObjBase*) button;
+			--*pId;
+		}
+		if ( pFirst->field_24 )
+		{
+			tVisGroup *found = fn_0067e940( pFirst->field_24, pId );
+			if ( found )
+				return found;
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0067e9b0

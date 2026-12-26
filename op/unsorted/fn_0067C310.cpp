@@ -150,6 +150,34 @@ template<> void std::vector<CryptoPP::ProjectivePoint>::reserve( size_type _N )
 	}
 }
 
+template<> CryptoPP::ProjectivePoint* std::vector<CryptoPP::ProjectivePoint>::erase( CryptoPP::ProjectivePoint* _F,
+	CryptoPP::ProjectivePoint* _L );
+
+// MATCH-ONLY: never called; takes the address of the specialization below so that VC6 emits it.
+void fn_0067c690_emit( std::vector<CryptoPP::ProjectivePoint>* v )
+{
+	CryptoPP::ProjectivePoint* ( std::vector<CryptoPP::ProjectivePoint>::*erase )( CryptoPP::ProjectivePoint*,
+		CryptoPP::ProjectivePoint* ) = &std::vector<CryptoPP::ProjectivePoint>::erase;
+	( v->*erase )( 0, 0 );
+}
+
+// The library's erase of a range (<vector>).
+// MATCH-ONLY: copy and _Destroy, which the original expands here, are written out, as in reserve.
+// FUNCTION: STARFLEETOP 0x0067c690
+template<> CryptoPP::ProjectivePoint* std::vector<CryptoPP::ProjectivePoint>::erase( CryptoPP::ProjectivePoint* _F,
+	CryptoPP::ProjectivePoint* _L )
+{
+	iterator _S = _F;
+	iterator _M = end();
+	for( iterator _P = _L; _P != _M; ++_S, ++_P )
+		*(fn_0067c520_Record*)_S = *(const fn_0067c520_Record*)_P;
+	iterator _E = _Last;
+	for( iterator _D = _S; _D != _E; ++_D )
+		( (std::pair<const tString, int>*)_D )->~pair();
+	_Last = _S;
+	return _F;
+}
+
 #include "unsorted/fn_0067c740_vector.h"
 
 
