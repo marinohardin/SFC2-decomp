@@ -39,7 +39,9 @@ namespace nAsyncMapProcedures { class tProcessBattle : public nSwitch::tAsyncPro
 		// HYPOTHESIS: taken to be this class's too: 0x005b0ff0 calls the first with no arguments,
 		// 0x005b113c the second with 2 or 8; neither uses a result.
 		void fn_005b2066();
-		void fn_005b25de( int param_1 );
+		void fn_005b25de( int32 param_1 );
+		// HYPOTHESIS: 0x005b2066 calls it, on this object, when the value at +0x1d0 is not set.
+		void fn_005b24fc();
 		// HYPOTHESIS: taken to be this class's: the first reads this class's members at their offsets
 		// and calls the second on the procedure with its own two arguments, an empire each.
 		void fn_005b1c10( int32 param_1, int32 param_2 );

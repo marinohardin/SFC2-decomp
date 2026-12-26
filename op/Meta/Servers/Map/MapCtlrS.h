@@ -5,6 +5,7 @@
 #if !defined( MapCtlrS_h )
 #define MapCtlrS_h
 
+#include <list>
 #include <vector>
 #include <string>
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -22,6 +23,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 
 class tChatChannel;
+class tNewsStory;
 class tObject_005391b0;
 namespace nSwitch { class tSwitch; }
 
@@ -103,6 +105,8 @@ public:
 	// HYPOTHESIS: both helpers take the ID and write a tHexPoint, returning a flag in AL.
 	bool fn_005b919c( int id, tHexPoint& point );
 	bool fn_005b8f68( int id, tHexPoint& point );
+	// HYPOTHESIS: taken to be this class's, from its place among its functions; 0x005b3ad5 calls it.
+	void fn_005b90b4();
 	void fn_005b9549( tMetaMapHex hex );
 	// HYPOTHESIS: the three below are taken to be this class's: the map initialize procedure calls
 	// them on the controller (0x005adcf2, 0x005adbfe). The two numbers of 0x005ba77c are the
@@ -112,6 +116,10 @@ public:
 	void fn_005ba77c( float low, float high );
 	// HYPOTHESIS: 0x005aafca takes the vector it returns.
 	fn_005aae14_vector fn_005b9727();
+	// HYPOTHESIS: this and 0x005b9ec0 are taken to be this class's, from their place among its
+	// functions. 0x005b3556 assigns the list, which it destroys as list<tNewsStory>, and the
+	// matrix to the hex terrain response.
+	std::list< tNewsStory > fn_005b9779( tHexPoint location );
 	void fn_005b9980( unsigned long param_1 );
 	// HYPOTHESIS: taken to be this class's: the map initialize procedure (0x005ad971) calls it on
 	// the controller between 0x005b9980 and 0x005b9ec0, with no arguments.

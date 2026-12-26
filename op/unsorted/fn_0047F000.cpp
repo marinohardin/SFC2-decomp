@@ -95,15 +95,15 @@ const std::string &fn_004bdcc9();
 #include "Common/Thread/ThreadPool.h"
 #include "unsorted/tObject_0090b730.h"
 
-// HYPOTHESIS: the object at 0x0090e008; fn_00460000.cpp declares the same global as
-// fn_0090e008_class (a .cpp, not includable), so this unit keeps its own view of it.
-class fn_0090e008_object
-{
-public:
-    void fn_005d46d3();
-};
+// The object at 0x0090e008; empty lines keep the line numbers.
+#include "unsorted/fn_0090e008_class.h"
 
-extern fn_0090e008_object *g_0090e008;
+
+
+
+
+
+
 
 #include "Common/Settings.h"
 #include "Common/Thread/Optex.h"
@@ -188,7 +188,7 @@ void tState_Namespace_SingleCampaignSelector::tState_SingleCampaignSelector::fn_
 
             if (g_0090e008 == 0)
             {
-                g_0090e008 = (fn_0090e008_object *)new tServerManager(0);
+                g_0090e008 = (fn_0090e008_class *)new tServerManager(0);
                 ((tServerManager *)g_0090e008)->fn_005d428b();
                 ((tServerManager *)g_0090e008)->fn_005d4523(0);
                 ((tServerManager *)g_0090e008)->fn_005d449a();

@@ -29,7 +29,7 @@ namespace nStoredProcedureArguments
 // FUNCTION: STARFLEETOP 0x0055f8ea
 void tVerifyClientRequest::tVerifyClientRequestResponse::vfunction2( nDataStore::tOutput& output ) const
 {
-	tDateAndTime::StreamOut( output );
+	( (const tDateAndTime*)this )->tDateAndTime::StreamOut( output );	// MATCH-ONLY: the linker shares this body with nSwitch::tResponse::StreamOut.
 	output << m10 << m14;
 }
 

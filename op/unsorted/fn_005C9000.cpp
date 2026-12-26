@@ -98,15 +98,15 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005c94c0_owner
-{
-public:
-	int * fn_005c94c0();
+#include "unsorted/fn_005c94c0_owner.h"
 
-	char	pad00[0x120];
-	int	m_120;
-};
+
+
+
+
+
+
+
 
 #include "unsorted/fn_005c9767_owner.h"
 
@@ -123,17 +123,17 @@ int * fn_005c94c0_owner::fn_005c94c0()
 	return &m_120;
 }
 
-// HYPOTHESIS: the owner is unknown; a tOptex at +0x14c guards the address of the sub-object it returns.
-class fn_005c94c7_owner
-{
-public:
-	char * fn_005c94c7();
+#include "unsorted/fn_005c94c7_owner.h"
 
-	char	pad00[0x2c];
-	char	m_2c;
-	char	pad2d[0x14c - 0x2d];
-	tOptex	m_14c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c94c7
 char * fn_005c94c7_owner::fn_005c94c7()
@@ -142,17 +142,17 @@ char * fn_005c94c7_owner::fn_005c94c7()
 	return &m_2c;
 }
 
-// HYPOTHESIS: the owner is unknown; a tOptex at +0x14c guards the address of the sub-object it returns.
-class fn_005c94e7_owner
-{
-public:
-	char * fn_005c94e7();
+#include "unsorted/fn_005c94e7_owner.h"
 
-	char	pad00[0x7c];
-	char	m_7c;
-	char	pad7d[0x14c - 0x7d];
-	tOptex	m_14c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c94e7
 char * fn_005c94e7_owner::fn_005c94e7()
@@ -161,17 +161,17 @@ char * fn_005c94e7_owner::fn_005c94e7()
 	return &m_7c;
 }
 
-// HYPOTHESIS: the owner is unknown; a tOptex at +0x14c guards the address of the sub-object it returns.
-class fn_005c9507_owner
-{
-public:
-	char * fn_005c9507();
+#include "unsorted/fn_005c9507_owner.h"
 
-	char	pad00[0xcc];
-	char	m_cc;
-	char	padcd[0x14c - 0xcd];
-	tOptex	m_14c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c9507
 char * fn_005c9507_owner::fn_005c9507()
@@ -180,17 +180,17 @@ char * fn_005c9507_owner::fn_005c9507()
 	return &m_cc;
 }
 
-// HYPOTHESIS: the owner is unknown; a tOptex at +0x14c guards the address of the sub-object it returns.
-class fn_005c952a_owner
-{
-public:
-	char * fn_005c952a();
+#include "unsorted/fn_005c952a_owner.h"
 
-	char	pad00[0x8];
-	char	m_8;
-	char	pad9[0x14c - 0x9];
-	tOptex	m_14c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c952a
 char * fn_005c952a_owner::fn_005c952a()
@@ -303,21 +303,21 @@ void fn_005c9767_owner::fn_005c9767(const tChatChannel & a1)
 	( (std::vector< tChatChannel > &)*(tAccessPointer< int, int > &)( (tSingleAccessWrapper< std::vector< int > > &)m_134 ).Lock() ).push_back( a1 );
 }
 
-// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
-#include "unsorted/fn_0055e1fd_elem.h"
+#include "unsorted/fn_005c97df_owner.h"
 
 
 
 
 
-class fn_005c97df_owner
-{
-public:
-	void fn_005c97df(int a1);
 
-	char	pad00[0x120];
-	fn_0055e1fd_elem	m_120;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c97df
 void fn_005c97df_owner::fn_005c97df(int a1)

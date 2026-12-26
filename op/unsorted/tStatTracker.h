@@ -31,7 +31,15 @@ class tStatCounter
 {
 public:
 	tStatCounter( T* p = 0 );
+	// HYPOTHESIS: the copy 0x005d4a81 expands: an empty counter, then the assignment.
+	tStatCounter( const tStatCounter& other ) : field_0( 0 ) { *this = other; }
+	// MATCH-ONLY: throw() in the one unit that asks for it: 0x005d4a81 sets no unwind frame around
+	// the call, and 0x005d49ad no longer matches when its unit sees it.
+#if defined( SFCOP_STATCOUNTER_ASSIGN_NOTHROW )
+	tStatCounter& operator=( const tStatCounter& other ) throw();
+#else
 	tStatCounter& operator=( const tStatCounter& other );
+#endif
 	// HYPOTHESIS: the increment 0x005992f5 expands on its counter. It loads the value, adds one and
 	// stores it; without the volatile the compiler increments it in place.
 	T operator++() { return ++*(volatile T*)field_0.get(); }

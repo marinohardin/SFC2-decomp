@@ -223,6 +223,33 @@ template<> void tSingleAccessWrapper<std::vector<tChatChannel> >::Delete()
 	fPointerOptex.Leave();
 }
 
+#include <new>
+#include "unsorted/fn_005bc50f_record.h"
+
+// HYPOTHESIS: a (tID, fn_005bc50f_record) pair, as fn_0055a5dd_Pair: its 0x3c bytes would fill
+// the node of 0x005bd1f0's tree from +0x0c to the colour at +0x48. The symbol table names its
+// copy constructor nDatabase::tID::tID.
+struct fn_005bd366_Pair
+{
+	fn_005bd366_Pair(const fn_005bd366_Pair& other);
+	nDatabase::tID first;
+	fn_005bc50f_record second;
+};
+
+// HYPOTHESIS: the library's construct helper for the pair, the node's value in FUN_005bd0a6.
+// FUNCTION: STARFLEETOP 0x005bd2bd
+void fn_005bd2bd(void* dest, const void* src)
+{
+	new (dest) fn_005bd366_Pair(*(const fn_005bd366_Pair*)src);
+}
+
+// HYPOTHESIS: the library's construct helper for tEmpireEconomicStatus.
+// FUNCTION: STARFLEETOP 0x005bd2ea
+void fn_005bd2ea(void* dest, const void* src)
+{
+	new (dest) tEmpireEconomicStatus(*(const tEmpireEconomicStatus*)src);
+}
+
 // HYPOTHESIS: the library's _Construct for an 8-byte element copied as two dwords; the element type
 // and its caller are not identified.
 // FUNCTION: STARFLEETOP 0x005bd317
@@ -249,23 +276,22 @@ void fn_005bd32e(fn_005bd32e_value* dest, const fn_005bd32e_value& src)
 	new ((void*)dest) fn_005bd32e_value(src);
 }
 
-#include "unsorted/fn_005bc50f_record.h"
-
-// HYPOTHESIS: a (tID, fn_005bc50f_record) pair, as fn_0055a5dd_Pair: its 0x3c bytes would fill
-// the node of 0x005bd1f0's tree from +0x0c to the colour at +0x48. The symbol table names its
-// copy constructor nDatabase::tID::tID.
-struct fn_005bd366_Pair
-{
-	fn_005bd366_Pair(const fn_005bd366_Pair& other);
-	nDatabase::tID first;
-	fn_005bc50f_record second;
-};
-
 // HYPOTHESIS: the implicit memberwise copy constructor, written out.
 // FUNCTION: STARFLEETOP 0x005bd366
 fn_005bd366_Pair::fn_005bd366_Pair(const fn_005bd366_Pair& other)
 	: first(other.first), second(other.second)
 {
+}
+
+#include "unsorted/fn_004067db_String.h"
+
+// The out-of-line copy of the string's compare( const char* ).
+// FUNCTION: STARFLEETOP 0x005bd3b9
+int fn_004067db_String::fn_005bd3b9(const char* _S) const
+{
+	// MATCH-ONLY: the scorer knows 0x004067db as std::string::compare here, so the call is made
+	// through the library's type.
+	return ((const std::string*)this)->compare( 0, _Len, _S, std::char_traits<char>::length( _S ) );
 }
 
 // The library's vector destructor for chat channels.
@@ -275,6 +301,93 @@ template<> std::vector< tChatChannel >::~vector()
 	_Destroy( _First, _Last );
 	allocator.deallocate( _First, _End - _First );
 	_First = 0, _Last = 0, _End = 0;
+}
+
+#include <algorithm>
+#include "unsorted/fn_005b6902_owner.h"
+
+// HYPOTHESIS: the ordering the library's sort uses; 0x005b6902 compares the floats at +0x14.
+inline bool operator<( const tEmpireEconomicStatus& a, const tEmpireEconomicStatus& b )
+{
+	return ( (const fn_005b6902_owner&)a ).fn_005b6902( (const fn_005b6902_owner&)b );
+}
+
+// HYPOTHESIS: the library's _Sort and _Insertion_sort_1 (<algorithm>), instantiated for
+// tEmpireEconomicStatus.
+// MATCH-ONLY: written as specializations so their bodies sit in this unit. The assignments call
+// 0x005b676a by the name it is claimed with, copy_backward's loop included.
+namespace std
+{
+// 0x005bd5d7, 0x005bd6c5 and 0x005bd792.
+template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* );
+template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* );
+template<> void _Unguarded_insert( tEmpireEconomicStatus* _L, tEmpireEconomicStatus _V );
+template<> tEmpireEconomicStatus _Median( tEmpireEconomicStatus _X, tEmpireEconomicStatus _Y, tEmpireEconomicStatus _Z );
+template<> tEmpireEconomicStatus* _Unguarded_partition( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus _Piv );
+
+// FUNCTION: STARFLEETOP 0x005bd410
+template<> void _Sort_0( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
+	{if (_L - _F <= _SORT_MAX)
+		_Insertion_sort(_F, _L);
+	else
+		{_Sort(_F, _L, (tEmpireEconomicStatus*)0);
+		_Insertion_sort(_F, _F + _SORT_MAX);
+		for (_F += _SORT_MAX; _F != _L; ++_F)
+			_Unguarded_insert(_F, tEmpireEconomicStatus(*_F)); }}
+
+// FUNCTION: STARFLEETOP 0x005bd4f4
+template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
+	{for (; _SORT_MAX < _L - _F; )
+		{tEmpireEconomicStatus* _M = _Unguarded_partition(_F, _L, _Median(tEmpireEconomicStatus(*_F),
+			tEmpireEconomicStatus(*(_F + (_L - _F) / 2)), tEmpireEconomicStatus(*(_L - 1))));
+		if (_L - _M <= _M - _F)
+			_Sort(_M, _L, (tEmpireEconomicStatus*)0), _L = _M;
+		else
+			_Sort(_F, _M, (tEmpireEconomicStatus*)0), _F = _M; }}
+
+// FUNCTION: STARFLEETOP 0x005bd5d7
+template<> void _Unguarded_insert( tEmpireEconomicStatus* _L, tEmpireEconomicStatus _V )
+	{for (tEmpireEconomicStatus* _M = _L; _V < *--_M; _L = _M)
+		_L->fn_005b676a(*_M);
+	_L->fn_005b676a(_V); }
+
+// FUNCTION: STARFLEETOP 0x005bd62e
+template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
+	{if (_F != _L)
+		for (tEmpireEconomicStatus* _M = _F; ++_M != _L; )
+			{tEmpireEconomicStatus _V = *_M;
+			if (!(_V < *_F))
+				_Unguarded_insert(_M, _V);
+			else
+				{tEmpireEconomicStatus* _S = _M;
+				tEmpireEconomicStatus* _X = _M + 1;
+				while (_F != _S)
+					(--_X)->fn_005b676a(*--_S);
+				_F->fn_005b676a(_V); }}}
+
+// FUNCTION: STARFLEETOP 0x005bd6c5
+template<> tEmpireEconomicStatus _Median( tEmpireEconomicStatus _X, tEmpireEconomicStatus _Y, tEmpireEconomicStatus _Z )
+	{if (_X < _Y)
+		return (_Y < _Z ? _Y : _X < _Z ? _Z : _X);
+	else
+		return (_X < _Z ? _X : _Y < _Z ? _Z : _Y); }
+}
+
+// Defined below; the partition swaps through it.
+int fn_005bd7f5(int a1, int a2);
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005bd792
+template<> tEmpireEconomicStatus* _Unguarded_partition( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus _Piv )
+	{for (; ; ++_F)
+		{for (; *_F < _Piv; ++_F)
+			;
+		for (; _Piv < *--_L; )
+			;
+		if (_L <= _F)
+			return (_F);
+		fn_005bd7f5((int)_F, (int)_L); }}
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -296,4 +409,118 @@ int fn_005bd808(int a1, int a2, int)
 	tEmpireEconomicStatus tmp = *(tEmpireEconomicStatus*)a1;
 	((tEmpireEconomicStatus*)a1)->fn_005b676a(*(tEmpireEconomicStatus*)a2);
 	((tEmpireEconomicStatus*)a2)->fn_005b676a(tmp);
+}
+#pragma warning( default : 4716 )
+
+#include <sstream>
+#include <string>
+#include "unsorted/fn_00460e13_class.h"
+#include "unsorted/tIdiom.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// HYPOTHESIS: returns a news text in English (index 0) and German (index 1) that lists the
+// empires another one is allied with. No class is known for it; nothing in the body reads ecx,
+// so __stdcall stands in, as in unsorted/fn_005BE000.cpp.
+// FUNCTION: STARFLEETOP 0x005bd853
+tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > allies )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "The ", empire ) << " is in ALLIANCE with the ";
+	for( std::vector< std::string >::iterator i = allies.begin(); i != allies.end(); ++i )
+	{
+		if( i != allies.begin() )
+		{
+			if( i + 1 == allies.end() )
+				stream << ", and the ";
+			else
+				stream << ", the ";
+		}
+		fn_00404e8a( stream, *i );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Die ", empire ) << " sind Verb\xfcndetet der ";
+	for( std::vector< std::string >::iterator j = allies.begin(); j != allies.end(); ++j )
+	{
+		if( j != allies.begin() )
+		{
+			if( j + 1 == allies.end() )
+				stream << ", und der ";
+			else
+				stream << ", der ";
+		}
+		fn_00404e8a( stream, *j );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+// HYPOTHESIS: as 0x005bd853, for the empires another one is at war with.
+// FUNCTION: STARFLEETOP 0x005bda5c
+tIdiom __stdcall fn_005bda5c( std::string empire, std::vector< std::string > enemies )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "The ", empire ) << " is at WAR with the ";
+	for( std::vector< std::string >::iterator i = enemies.begin(); i != enemies.end(); ++i )
+	{
+		if( i != enemies.begin() )
+		{
+			if( i + 1 == enemies.end() )
+				stream << ", and the ";
+			else
+				stream << ", the ";
+		}
+		fn_00404e8a( stream, *i );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Die ", empire ) << " befinden sich im Krieg mit den ";
+	for( std::vector< std::string >::iterator j = enemies.begin(); j != enemies.end(); ++j )
+	{
+		if( j != enemies.begin() )
+		{
+			if( j + 1 == enemies.end() )
+				stream << ", und den ";
+			else
+				stream << ", den ";
+		}
+		fn_00404e8a( stream, *j );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
+}
+
+#include "unsorted/tMetaMapHex.h"
+
+// HYPOTHESIS: the same kind of text for a map hex an empire has taken.
+// FUNCTION: STARFLEETOP 0x005bdc65
+tIdiom __stdcall fn_005bdc65( std::string empire, tMetaMapHex hex )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "Sector (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") has been taken by the ", empire ) << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Sektor (" << hex.fn_00539f04() << "," << hex.fn_00539f50() << ") wurde von den ", empire ) << " erobert.";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
 }

@@ -25,7 +25,7 @@ void fn_00460175()
 
 #include "unsorted/tObject_0090b730.h"
 
-// fn_0090e008_class is in its header; empty lines keep the line numbers.
+// The object at 0x0090e008; empty lines keep the line numbers.
 #include "unsorted/fn_0090e008_class.h"
 
 
@@ -35,7 +35,7 @@ void fn_00460175()
 
 
 
-extern fn_0090e008_class *g_0090e008;
+
 
 #include "unsorted/fn_0046018d_class.h"
 

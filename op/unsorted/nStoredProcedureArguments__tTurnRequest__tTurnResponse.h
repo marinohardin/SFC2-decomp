@@ -1,6 +1,7 @@
 //	nStoredProcedureArguments__tTurnRequest__tTurnResponse.h
 //
-//	The response to a turn request: the tResponse base (0x10 bytes) and the campaign info.
+//	The answer to tTurnRequest: the tResponse base, then the campaign info at +0x10.
+//	Constructors 0x0054f551 and 0x0054f5db.
 //
 #if !defined( nStoredProcedureArguments__tTurnRequest__tTurnResponse_h )
 #define nStoredProcedureArguments__tTurnRequest__tTurnResponse_h

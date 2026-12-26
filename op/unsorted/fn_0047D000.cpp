@@ -263,9 +263,9 @@ void fn_0047d56b_owner::fn_0047d56b()
 tSettings *fn_005d481f();
 
 // HYPOTHESIS: the object at 0x0090e008 is a tServerManager, which 0x0047d5a6 builds; the class
-// here is the view 0x0047db81 has of it.
-class fn_0047db81_elem;
-extern fn_0047db81_elem *g_0090e008;
+// in the header is the view the units that shut it down have of it.
+#include "unsorted/fn_0090e008_class.h"
+
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare,
 // as in unsorted/fn_00478000.cpp.
@@ -326,7 +326,7 @@ void tState_SingleCampaignScreen::fn_0047d5a6()
 			{
 				gObject_0090b730.fn_0060ca42( 4 );
 				fn_005d481f()->SelectProfile( "SinglePlayer" );
-				g_0090e008 = (fn_0047db81_elem *)new tServerManager( 0 );
+				g_0090e008 = (fn_0090e008_class *)new tServerManager( 0 );
 				( (tServerManager *)g_0090e008 )->fn_005d428b();
 				fn_0047d477();
 				( (fn_0047d51f_owner *)this )->fn_0047d51f();
@@ -581,14 +581,14 @@ void fn_0047dd24_owner::fn_0047dac2( int code )
 	}
 }
 
-// HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
-class fn_0047db81_elem
-{
-public:
-	void fn_005d46d3();
-};
+// The object at 0x0090e008; empty lines keep the line numbers.
+#include "unsorted/fn_0090e008_class.h"
 
-extern fn_0047db81_elem * g_0090e008;
+
+
+
+
+
 
 #include "unsorted/fn_0047db81_owner.h" // empty lines keep the line numbers
 

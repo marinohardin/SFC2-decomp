@@ -86,25 +86,11 @@ public:
 struct fn_006cc530_record;
 unsigned long fn_006cc900( fn_006cc530_record* record );
 struct fn_006cc0f0_server;
+char* fn_006cc8f0( fn_006cc0f0_server* server );
 char* fn_006cc920( fn_006cc0f0_server* server, char* key, char* fallback );
 int fn_006cc9e0( fn_006cc0f0_server* server, char* key, int fallback );
 
-// HYPOTHESIS: a wrapper whose first member is a server entry, followed by a campaign info
-// (0x005db873 constructs the member at +4, 0x005db882 destroys it). It may be the class of
-// the argument of 0x0046062e, which calls 0x005db919 beside this.
-class fn_005db910_owner
-{
-public:
-	fn_005db910_owner();
-	fn_005db910_owner( fn_006cc530_record* const& record );
-	~fn_005db910_owner();
-	// HYPOTHESIS: 0x005db524 gives its result to the campaign info as a text.
-	std::string fn_005db88a();
-	unsigned long fn_005db910();
-
-	fn_006cc530_record*	m_00;
-	tCampaignInfo	m_04;
-};
+#include "unsorted/fn_005db910_owner.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005dbd01_owner
@@ -117,25 +103,18 @@ public:
 	int	m_8;
 };
 
-// HYPOTHESIS: a vector element of 0x16c bytes, copied by the _Construct at 0x005dc089. It is the
-// class above under a second name: 0x005db1d5 fills the vector with that class's default.
-struct fn_005dc089_elem
-{
-	fn_005dc089_elem( const fn_005dc089_elem& source );
-	// The class above's own assignment, which keeps the vector's erase out of line.
-	fn_005dc089_elem& operator=( const fn_005dc089_elem& source )
-	{
-		(fn_005db910_owner&)*this = (const fn_005db910_owner&)source;
-		return *this;
-	}
-	char field_00[0x16c];
-};
+#include "unsorted/fn_005dc089_elem.h"
+
+void fn_005dc089( fn_005dc089_value* dest, const fn_005dc089_value& src );
 
 // The library's functions for this element that are called out of line: _Construct (0x005dc089),
 // unique (0x005dc040) and _Sort_0 (0x005dc123, the body of std::sort).
 namespace std
 {
-template<> void _Construct( fn_005dc089_elem* _P, const fn_005dc089_elem& _V );
+template<> inline void _Construct( fn_005dc089_elem* _P, const fn_005dc089_elem& _V )
+{
+	fn_005dc089( (fn_005dc089_value*)_P, (const fn_005dc089_value&)_V );
+}
 template<> fn_005dc089_elem* unique( fn_005dc089_elem* _F, fn_005dc089_elem* _L );
 template<> void _Sort_0( fn_005dc089_elem* _F, fn_005dc089_elem* _L, fn_005dc089_elem* );
 }
@@ -339,6 +318,18 @@ fn_005db910_owner::~fn_005db910_owner()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x005db88a
+std::string fn_005db910_owner::fn_005db88a()
+{
+	return fn_006cc920( (fn_006cc0f0_server*)m_00, "hostname", "No name for server" );
+}
+
+// FUNCTION: STARFLEETOP 0x005db8d3
+std::string fn_005db910_owner::fn_005db8d3()
+{
+	return fn_006cc8f0( (fn_006cc0f0_server*)m_00 );
+}
+
 // HYPOTHESIS: returns the entry's address.
 // FUNCTION: STARFLEETOP 0x005db910
 unsigned long fn_005db910_owner::fn_005db910()
@@ -346,7 +337,58 @@ unsigned long fn_005db910_owner::fn_005db910()
 	return fn_006cc900( m_00 );
 }
 
-// MATCH-ONLY: the library's copy constructor of this vector, written out so that it has a
+// FUNCTION: STARFLEETOP 0x005db922
+bool fn_005db910_owner::fn_005db922( fn_005db910_owner& other )
+{
+	if( fn_005db88a() == other.fn_005db88a()
+		&& fn_005db8d3() == other.fn_005db8d3()
+		&& fn_005db910() == other.fn_005db910()
+		&& fn_005db919() == other.fn_005db919()
+		&& m_04.fn_0054a075( *other.fn_0060a827() ) )
+	{
+		return true;
+	}
+	return false;
+}
+
+// Orders two servers by name, by the next text, by the two numbers, then by the campaign info.
+// FUNCTION: STARFLEETOP 0x005dba35
+bool fn_005db910_owner::fn_005dba35( fn_005db910_owner& other )
+{
+	if( fn_005db88a() != other.fn_005db88a() )
+	{
+		if( fn_005db88a() < other.fn_005db88a() )
+			return true;
+		return false;
+	}
+	if( fn_005db8d3() != other.fn_005db8d3() )
+	{
+		if( fn_005db8d3() < other.fn_005db8d3() )
+			return true;
+		return false;
+	}
+	if( fn_005db910() != other.fn_005db910() )
+	{
+		if( fn_005db910() < other.fn_005db910() )
+			return true;
+		return false;
+	}
+	if( fn_005db919() != other.fn_005db919() )
+	{
+		if( fn_005db919() < other.fn_005db919() )
+			return true;
+		return false;
+	}
+	if( !m_04.fn_0054a075( *other.fn_0060a827() ) )
+	{
+		if( m_04.fn_0054a27f( *other.fn_0060a827() ) )
+			return true;
+		return false;
+	}
+	return false;
+}
+
+// MATCH-ONLY: the library's copy constructor of this vector,written out so that it has a
 // definition to carry its address.
 // FUNCTION: STARFLEETOP 0x005dbc24
 template<>
@@ -387,4 +429,49 @@ void fn_005dbc8f_use( std::vector< fn_005dc089_elem >* v, const fn_005dc089_elem
 int fn_005dbd01_owner::fn_005dbd01(int a1)
 {
 	return fn_005dbd12(m_8, 1, a1);
+}
+
+// The library's vector::insert( iterator, size_type, const T& ), which the push_back above calls.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005dbd12
+template<> void std::vector< fn_005dc089_elem >::insert( fn_005dc089_elem* _P, unsigned int _M, const fn_005dc089_elem& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		std::fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		std::copy_backward( _P, _Last - _M, _Last );
+		std::fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// The library's range erase for the same vector.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005dbfc3
+template<> fn_005dc089_elem* std::vector< fn_005dc089_elem >::erase( fn_005dc089_elem* _F, fn_005dc089_elem* _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
 }

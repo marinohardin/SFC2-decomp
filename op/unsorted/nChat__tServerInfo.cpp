@@ -18,6 +18,17 @@ nChat::tServerInfo::tServerInfo()
 
 // FUNCTION: STARFLEETOP 0x005cb291 ??_GtServerInfo@nChat@@UAEPAXI@Z
 
+// HYPOTHESIS: sets every member; the last string comes by value.
+// FUNCTION: STARFLEETOP 0x005cb2ad
+void nChat::tServerInfo::fn_005cb2ad( const std::string& param_1, int32 param_2, const std::string& param_3, const std::string& param_4, std::string param_5 )
+{
+	field_0c = param_1;
+	field_1c = param_2;
+	field_20 = param_3;
+	field_30 = param_4;
+	field_40 = param_5;
+}
+
 // FUNCTION: STARFLEETOP 0x005cb32d
 void nChat::tServerInfo::StreamOut( nDataStore::tOutput& output ) const
 {

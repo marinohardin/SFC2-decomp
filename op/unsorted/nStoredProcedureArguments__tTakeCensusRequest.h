@@ -16,6 +16,7 @@
 namespace nStoredProcedureArguments { class tTakeCensusRequest : public nSwitch::tRequestWithResponse
     {
     public:
+        tTakeCensusRequest();
         // HYPOTHESIS: the parameters' meanings are not recovered.
         tTakeCensusRequest(tSmartPtr<tObject_005d3679> replyAddress, int32 param_2, int32 param_3, int32 param_4);
         virtual ~tTakeCensusRequest();

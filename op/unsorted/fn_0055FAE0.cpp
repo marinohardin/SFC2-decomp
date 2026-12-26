@@ -32,21 +32,21 @@ void tVerifyClientRequest::vfunction3( nDataStore::tInput& input )
 
 }
 
-// HYPOTHESIS: one object owns the three accessors (adjacent bodies). Its class is not known: no
-// symbol, RTTI or caller names it. The member sizes are only the gaps between the offsets.
-class fn_0055fc9d_Object
-{
-public:
-	void* fn_0055fc9d();
-	void* fn_0055fca4();
-	void* fn_0055fcab();
+#include "unsorted/fn_0055fc9d_Object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-private:
-	char m000[0x43c];
-	char m43c[0x10];
-	char m44c[0xf8];
-	char m544[1];
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055fc9d
 void* fn_0055fc9d_Object::fn_0055fc9d()

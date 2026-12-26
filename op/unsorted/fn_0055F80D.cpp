@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include <string>
 
-// HYPOTHESIS: the owner is unknown; it holds a string at +0x10 that this member assigns.
-class fn_0055f80d_owner
-{
-public:
-	void fn_0055f80d(const std::string &text);
+#include "unsorted/fn_0055f80d_owner.h"
 
-	char	pad00[0x10];
-	std::string	m_10;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055f80d
 void fn_0055f80d_owner::fn_0055f80d(const std::string &text)

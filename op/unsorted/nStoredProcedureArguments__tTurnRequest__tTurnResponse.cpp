@@ -1,9 +1,8 @@
 // Unit:      unsorted/nStoredProcedureArguments__tTurnRequest__tTurnResponse.cpp
 
-#include "unsorted/nStoredProcedureArguments__tTurnRequest.h"
-#include "unsorted/nSwitch__tResponse.h"
-#include "unsorted/tCampaignInfo.h"
 #include "unsorted/nStoredProcedureArguments__tTurnRequest__tTurnResponse.h"
+
+// The class is in the header above; empty lines keep the line numbers.
 
 
 
