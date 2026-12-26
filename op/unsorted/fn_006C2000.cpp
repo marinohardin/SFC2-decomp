@@ -5,6 +5,19 @@
 
 #include <string.h>
 
+extern char g_00c7cbc0[8];
+
+// FUNCTION: STARFLEETOP 0x006c20e0
+void fn_006c20e0(char *buffer, int length)
+{
+	char *key = g_00c7cbc0;
+	for (int i = 0; i < length; i++) {
+		buffer[i] ^= *key++;
+		if (!*key)
+			key = g_00c7cbc0;
+	}
+}
+
 // HYPOTHESIS: unlinks a node (+4 next, +8 previous) from a list whose head word sits at +4;
 // a null node means the head. Returns the node.
 // FUNCTION: STARFLEETOP 0x006c21d0
