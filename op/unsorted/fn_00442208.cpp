@@ -334,16 +334,16 @@ void fn_00442588_Object::fn_004426ff( int *value, bool direct )
 		system->fn_0040a5f5( value[2] );
 }
 
-// HYPOTHESIS: all but the conversion of the flag 0x0043d2e8 returns matches: the original moves
-// it to cl and widens it there, the build widens it in al's register and then moves it.
 // FUNCTION: STARFLEETOP 0x0044273d
 void fn_00442588_Object::fn_0044273d( int *value, bool direct )
 {
 	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f( field_0x4 );
 	fn_0043d2e8_owner *system = (fn_0043d2e8_owner *)ship->field_0xad4->vfunction79();
-	int on = direct ? ship->field_0x86c == 2 : system->fn_0043d2e8() != 0;
+	if( direct )
+		value[2] = ship->field_0x86c == 2;
+	else
+		value[2] = system->fn_0043d2e8() != 0;
 	value[1] = 0;
-	value[2] = on;
 	value[0] = 5;
 }
 

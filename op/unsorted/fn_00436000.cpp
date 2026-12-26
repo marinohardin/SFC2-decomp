@@ -268,16 +268,16 @@ tCountMap<tPath,twPath,std::less<tPath> >::tCountMap()
 	fTail = 0;
 }
 
-// HYPOTHESIS: the generic destructor is defined only inside op/Tiger/tAudioFile.cpp, so this unit
-// writes the game's instance as a specialisation of the same body. The original tail-jumps to an
-// out-of-line copy of mDeleteAll placed after this function.
-// FUNCTION: STARFLEETOP 0x004363b3
-// FUNCTION: STARFLEETOP 0x004363a8
-template <> inline
-tSafeArray<tClassTrackingInfo>::~tSafeArray()
-{
-	mDeleteAll();
-}
+// The destructor (0x004363a8) and its deleting form (0x004363b3) are claimed in this header, which
+// unsorted/tAudioPriorityManagerPart.cpp needs too; empty lines keep the line numbers.
+#include "unsorted/tSafeArray_tClassTrackingInfo.h"
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; the destructor is inline, so the deleting form expands it, and this
 // makes VC6 emit the out-of-line copy (0x004363a8).
