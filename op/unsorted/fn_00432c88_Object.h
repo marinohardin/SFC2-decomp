@@ -5,6 +5,7 @@
 #define fn_00432c88_Object_h 1
 
 #include <windows.h>
+#include <string.h>
 #include "Tiger/tstring.h"	// fn_eInlineTwin
 
 extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
@@ -24,5 +25,20 @@ public:
 
 	GUID	m_0;
 };
+
+// MATCH-ONLY: the inline twin of the constructor 0x00432c88, for 0x00432dca and 0x006185e0.
+inline fn_00432c88_Object::fn_00432c88_Object( fn_eInlineTwin, GUID aGuid, unsigned long aNumber )
+	: m_0( g_007bb028 )
+{
+	m_0.Data1 = 0;
+	if( memcmp( &aGuid, &g_007bb028, sizeof( GUID ) ) )
+	{
+		m_0 = aGuid;
+	}
+	if( aNumber )
+	{
+		m_0.Data1 = aNumber;
+	}
+}
 
 #endif	// fn_00432c88_Object_h

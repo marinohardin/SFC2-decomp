@@ -12,8 +12,8 @@
 #include "unsorted/fn_00617e60_owner.h"
 #include "unsorted/fn_00616700_Entry.h"
 #include "unsorted/fn_00618850_owner.h"
-
-extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
+#include "unsorted/Integer.h"
+#include "unsorted/tNetSessionBase.h"
 
 // HYPOTHESIS: the value kept in 0x006181d0's map: a number and a name.
 struct fn_006181d0_Entry
@@ -181,6 +181,26 @@ void fn_00617e60_owner::fn_00618560()
 		delete *it;
 	fB0.clear();
 	LeaveCriticalSection( &f168 );
+}
+
+// MATCH-ONLY: the original assigns the name through 0x0060f790, which the casts name.
+// FUNCTION: STARFLEETOP 0x006185e0
+tNetSessionBase::tNetSessionBase( fn_0060f640_str name, GUID id, unsigned long flags, unsigned long maxPlayers,
+		unsigned long players, const void* pData, int size )
+	: field_10( fn_kInlineTwin )
+{
+	*(CryptoPP::Integer*)&field_04 = *(const CryptoPP::Integer*)&name;
+	field_10.m_0 = id;
+	field_20 = flags;
+	field_24 = (unsigned short)maxPlayers;
+	field_26 = (unsigned short)players;
+	memset( field_28, 0, sizeof( field_28 ) );
+	field_17C = 0;
+	if ( size <= (int)sizeof( field_28 ) )
+	{
+		memcpy( field_28, pData, size );
+		field_17C = (short)size;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00618780
