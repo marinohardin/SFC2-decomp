@@ -29,23 +29,23 @@ public:
 	bool fn_005d0aab( int a, int b );
 };
 
-// HYPOTHESIS: the owner is unknown; the timer and its callback are used as tInfoCtlrS uses its
-// own, and the optex at +0x20 guards both functions that use them.
-class fn_005d01da_owner
-{
-public:
-	void fn_005d01da();
-	void fn_005d01ff();
-	void fn_005d0314( const std::string& text );
-	bool fn_005d037d( int a, int b );
+#include "unsorted/fn_005d01da_owner.h"
 
-	char	pad00[4];
-	fn_005d0aab_object*	m_04;
-	char	pad08[0x10];
-	tTimer*	m_18;
-	tTimer::iTimerCallback*	m_1c;
-	tOptex	m_20;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d01da
 void fn_005d01da_owner::fn_005d01da()

@@ -319,9 +319,21 @@ inline bool operator<( const tEmpireEconomicStatus& a, const tEmpireEconomicStat
 namespace std
 {
 // 0x005bd5d7, 0x005bd6c5 and 0x005bd792.
+template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* );
+template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* );
 template<> void _Unguarded_insert( tEmpireEconomicStatus* _L, tEmpireEconomicStatus _V );
 template<> tEmpireEconomicStatus _Median( tEmpireEconomicStatus _X, tEmpireEconomicStatus _Y, tEmpireEconomicStatus _Z );
 template<> tEmpireEconomicStatus* _Unguarded_partition( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus _Piv );
+
+// FUNCTION: STARFLEETOP 0x005bd410
+template<> void _Sort_0( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
+	{if (_L - _F <= _SORT_MAX)
+		_Insertion_sort(_F, _L);
+	else
+		{_Sort(_F, _L, (tEmpireEconomicStatus*)0);
+		_Insertion_sort(_F, _F + _SORT_MAX);
+		for (_F += _SORT_MAX; _F != _L; ++_F)
+			_Unguarded_insert(_F, tEmpireEconomicStatus(*_F)); }}
 
 // FUNCTION: STARFLEETOP 0x005bd4f4
 template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
@@ -332,6 +344,12 @@ template<> void _Sort( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEm
 			_Sort(_M, _L, (tEmpireEconomicStatus*)0), _L = _M;
 		else
 			_Sort(_F, _M, (tEmpireEconomicStatus*)0), _F = _M; }}
+
+// FUNCTION: STARFLEETOP 0x005bd5d7
+template<> void _Unguarded_insert( tEmpireEconomicStatus* _L, tEmpireEconomicStatus _V )
+	{for (tEmpireEconomicStatus* _M = _L; _V < *--_M; _L = _M)
+		_L->fn_005b676a(*_M);
+	_L->fn_005b676a(_V); }
 
 // FUNCTION: STARFLEETOP 0x005bd62e
 template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* )
@@ -346,6 +364,23 @@ template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicSta
 				while (_F != _S)
 					(--_X)->fn_005b676a(*--_S);
 				_F->fn_005b676a(_V); }}}
+}
+
+// Defined below; the partition swaps through it.
+int fn_005bd7f5(int a1, int a2);
+
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x005bd792
+template<> tEmpireEconomicStatus* _Unguarded_partition( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus _Piv )
+	{for (; ; ++_F)
+		{for (; *_F < _Piv; ++_F)
+			;
+		for (; _Piv < *--_L; )
+			;
+		if (_L <= _F)
+			return (_F);
+		fn_005bd7f5((int)_F, (int)_L); }}
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
