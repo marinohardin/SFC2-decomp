@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x0071eb90 calls tOptex's constructor (0x007212c0)
+
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
