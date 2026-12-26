@@ -44,6 +44,10 @@ public:
 	// Slot 3, called by tDatabase::Store (0x00704420) with the object's ID.
 	// HYPOTHESIS: the name is that of tStreamDatabaseStorage's member in this slot.
 	virtual void Store( const tID& id );
+	// Slots 4 and 5; tDatabase::RemoveObjectFromDB (0x00704720) calls the second.
+	// HYPOTHESIS: the names and signatures are those of tStreamDatabaseStorage's members there.
+	virtual tID AddToStorage( tDatabaseObject* pObject );
+	virtual void Free( tID id );
 };
 
 class tStreamDatabaseStorage : public tDatabaseStorage
@@ -66,10 +70,10 @@ private:
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
-// slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. GetObjectA, RecordLock
-// and CompactLocks are slots 8, 11 and 12 of the vtable at 0x007bb4a4, Flush is slot 1 and the
-// two Stores slots 3 and 4. Slots 5, 9 and 10 are not named here yet. The members are those the
-// constructor (0x00703940) initializes, up to the size New allocates (0x68).
+// slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. UnLock( const tID& ),
+// GetObjectA, Lock, RecordLock and CompactLocks are slots 5, 8, 9, 11 and 12 of the vtable at
+// 0x007bb4a4, Flush is slot 1 and the two Stores slots 3 and 4. Slot 10 is not named here yet.
+// The members are those the constructor (0x00703940) initializes, up to the size New allocates (0x68).
 class tDatabase
 {
 public:
@@ -98,15 +102,12 @@ public:
 	// The compiler lays overloads out in reverse: the first is slot 4, the second slot 3.
 	virtual void Store( const tDatabaseObject* pObject );	// 0x00704420
 	virtual void Store( const tDatabaseObject& object );	// 0x007045a0
-	virtual void vfunction5();
-	virtual void UnLock( tDatabaseObject* pObject );
+	virtual void UnLock( tDatabaseObject* pObject );	// 0x00705320
+	virtual void UnLock( const tID& id );	// 0x007054a0
 	virtual void UpdateObject( const tDatabaseObjectUpdate& update, bool unlock = true );
 protected:
 	virtual const tDatabaseObject* GetObjectA( const tID& id ) const;	// 0x00704120
-public:
-	virtual void vfunction9();
-
-protected:
+	virtual void Lock( tDatabaseObject* pObject );	// 0x00704a10
 	virtual void vfunction10();
 	virtual void RecordLock( int32u lockID, tDatabaseObject* pObject );	// 0x00704fa0
 	virtual void CompactLocks();	// 0x00705690

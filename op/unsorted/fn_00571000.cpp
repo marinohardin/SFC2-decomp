@@ -64,7 +64,7 @@ public:
 	void fn_00571304(fn_00571304_object* pObject);
 	void fn_0057147a(fn_0057147a_object* pObject);
 	void fn_005715f0(long a, fn_00571018_owner* b);
-	long vfunction8(long a) { return (long)GetObjectA(*(const nDatabase::tID*)a); }	// MATCH-ONLY: slot 8, as 0x005715f0 calls it.
+	long vfunction8(long a) { return (long)GetObjectA(*(const nDatabase::tID*)a); }	void vfunction9() { ((fn_00571018_object*)this)->vfunction9(); }	// MATCH-ONLY: slots 8 and 9, as 0x005715f0 calls them; its second object is a database object.
 	fn_00571018_storage* fn_00571018_storage_ptr() { return (fn_00571018_storage*)fDatabaseStorage; }	// HYPOTHESIS: the storage's slot 4 is AddToStorage; the base's storage class is empty.
 };
 

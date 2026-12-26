@@ -41,6 +41,8 @@ public:
 	void Leave();
 	// HYPOTHESIS: an inline test that the calling thread holds the optex; name not recovered.
 	bool fn_006fea44();
+	// Named by the assertion string of nDatabase::tDatabase::Lock (0x00704a10).
+	bool CurThreadOwnsOptex();
 
 protected:
 	void CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName );

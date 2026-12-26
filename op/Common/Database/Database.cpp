@@ -1,13 +1,19 @@
 // Common/Database/Database.cpp
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
 
 #include <time.h>
+#include <algorithm>
+#include <typeinfo>
 
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
 #include "Common/OSVersion.h"
 #include "Common/Thread/ThreadPool.h"
+#include "Common/Thread/WaitForObject.h"
 #include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_00706890_Tree.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
@@ -188,6 +194,27 @@ template<> inline fn_007061d0_tree::~_Tree()
 template<> inline void fn_007061d0_tree::_Init()
 {
 	( (fn_00703be0_tree *)this )->init();
+}
+
+// MATCH-ONLY: the vector of objects reaches three bodies the original's linker shares between its
+// vectors of pointers, by the names they carry in the symbol table: the destructor (0x00571a7a), the
+// insert of m copies (0x005de471) and size (0x00677940).
+typedef std::vector< nDatabase::tDatabaseObject* > tObjectVector;
+class tCoopThread;
+typedef std::vector< tCoopThread* > tCoopThreadVector;
+template<> tCoopThreadVector::size_type tCoopThreadVector::size() const;
+
+template<> inline tObjectVector::~vector()
+{
+	( (fn_005717f7_vector *)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
+template<> inline void tObjectVector::resize( size_type _N, nDatabase::tDatabaseObject* const& _X )
+{
+	if ( size() < _N )
+		( (fn_00571a58_owner *)this )->fn_005de471( (fn_00571a58_inner *)end(), _N - size(), (int)&_X );
+	else if ( _N < ( (tCoopThreadVector *)this )->size() )
+		erase( begin() + _N, end() );
 }
 
 namespace nDatabase
@@ -404,6 +431,94 @@ void tDatabase::Store( const tDatabaseObject& object )
 	tOptex::tGuard guard( &fAccess );
 
 	fDatabaseStorage->Store( object.GetID() );
+}
+
+}
+
+inline bool tOptex::CurThreadOwnsOptex()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( fpSharedInfo->fThreadId == threadId )
+	{
+		return true;
+	}
+
+	return false;
+}
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x00704720
+void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tDatabaseObject* pActualObject = field_2c[ pObject->GetID() ];
+
+// MATCH-ONLY: the throws carry lines 223, 228 and 230 in the exe.
+#line 223
+	validate_throw( pActualObject != NULL, nException::tBaseException( "Attempt to delete DB object failed because is was not in the master list (deleted already?)!", __FILE__, __LINE__ ) );
+	pActualObject->AddReference();
+
+	try
+	{
+		validate_throw( pActualObject->IsLocked(), nException::tBaseException( "Attempt to delete DB object failed because is was not locked!", __FILE__, __LINE__ ) );
+		const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
+		validate_throw( allocID != kInvalidAllocatorID, nException::tBaseException( "Attempt to delete DB object failed allocID was invalid", __FILE__, __LINE__ ) );
+#line 476
+
+		std::vector< tDatabaseObject* >& objects = field_18[ allocID ];
+		std::vector< tDatabaseObject* >::iterator end = std::remove( objects.begin(), objects.end(), pActualObject );
+		objects.resize( end - objects.begin() );
+
+		fDatabaseStorage->Free( pActualObject->GetID() );
+		UnLock( pActualObject->GetID() );
+		field_2c.erase( pActualObject->GetID() );
+
+		pObject->RemoveFromDB();
+	}
+	catch( ... )
+	{
+		pActualObject->RemoveReference();
+		throw;
+	}
+
+	pActualObject->RemoveReference();
+}
+
+// FUNCTION: STARFLEETOP 0x00704a10
+void tDatabase::Lock( tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+	int32u lockID = fNextLockID++;
+	guard.Leave();
+
+	tThreadEvent* pLockEvent = pObject->GetLockEvent();
+
+	do
+	{
+		if( fSingleThreaded && pObject->IsLocked() )
+		{
+			tThreadPool::Instance()->EmptyWorkQue( true );
+		}
+		else
+		{
+// MATCH-ONLY: the validate carries line 279 in the exe.
+#line 279
+			validate( fAccess.CurThreadOwnsOptex() == false );
+#line 517
+			tWaitForObject::Wait( *pLockEvent, INFINITE );
+		}
+	} while( pObject->Lock( lockID ) == false );
+
+	RecordLock( lockID, pObject );
 }
 
 }
