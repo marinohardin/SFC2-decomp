@@ -1,6 +1,10 @@
 // Unit:      Common/Database/StreamDatabaseStorage.cpp
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_00404230_open.h"
+
+// The four bytes every database file starts with.
+extern const char g_007bb554[4];
 
 // The index's iterator increment.
 // MATCH-ONLY: written inline, where op/xtree leaves it out of line: ReleaseObjectsFromMemory has it
@@ -61,6 +65,17 @@ void tStreamDatabaseStorage::ReleaseObjectsFromMemory()
 
 	field_1c.clear();
 	field_30.clear();
+}
+
+// FUNCTION: STARFLEETOP 0x0070b740
+void tStreamDatabaseStorage::CreateFileA()
+{
+	std::ofstream file( field_08.c_str(), std::ios::out | std::ios::trunc | std::ios::binary );
+
+	file.write( g_007bb554, sizeof( g_007bb554 ) );
+	int32u count = 0;
+	file.write( (const char*)&count, sizeof( count ) );
+	file.write( (const char*)&field_18, sizeof( field_18 ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0070bc80
