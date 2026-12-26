@@ -6,6 +6,12 @@
 #include "unsorted/tETrait_Creator_Explosion_Debris.h"
 #include "unsorted/tETrait_Explosion_Debris.h"
 
+// The original's adds nothing to the base's but the vftable store.
+// FUNCTION: STARFLEETOP 0x005372d9
+tETrait_Creator_Explosion_Debris::tETrait_Creator_Explosion_Debris()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005372f1
 tETrait_Explosion_Debris* fn_005372f1()
 {

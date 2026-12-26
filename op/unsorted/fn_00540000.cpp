@@ -287,6 +287,21 @@ template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M
 	}
 }
 
+// HYPOTHESIS: each registers at exit the cleanup at 0x004bd431 for a global, as 0x0041b33f.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00540bdf
+void fn_00540bdf()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x00540beb
+void fn_00540beb()
+{
+	atexit(fn_004bd431);
+}
+
 // The game's instantiation of the SDK's vector write for character scores (tTeamInfo::StreamOut,
 // 0x00540cc1).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; inline, as

@@ -201,6 +201,21 @@ void __stdcall fn_0053080e(int aPlayer, const char *aText, int a3, int a4);
 
 
 
+// HYPOTHESIS: each registers at exit the cleanup at 0x004bd431 for a global, as 0x0041b33f.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0052e222
+void fn_0052e222()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0052e22e
+void fn_0052e22e()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0052e2aa
 fn_0052e3a5_owner::fn_0052e3a5_owner(int a1)
 	: m_58(0)
