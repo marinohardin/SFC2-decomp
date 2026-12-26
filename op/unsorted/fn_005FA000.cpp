@@ -94,18 +94,18 @@ int * fn_005fa6e9_owner::fn_005fa6e9()
 
 int fn_006c2840(int a1);
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x16c guards the word at +0x88. The argument
-// is not used.
-class fn_005fa6f0_owner
-{
-public:
-	void fn_005fa6f0(int a1);
+#include "unsorted/fn_005fa6f0_owner.h"
 
-	char	pad00[0x88];
-	int	m_88;
-	char	pad8c[0xe0];
-	tOptex	m_16c;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fa6f0
 void fn_005fa6f0_owner::fn_005fa6f0(int a1)
@@ -211,17 +211,17 @@ void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
 #include "unsorted/fn_005fb14e_tree.h"
 #include "unsorted/fn_005fb71d_insert.h"
 
-// HYPOTHESIS: the operator[] of the map from string to int whose tree insert is 0x005fb2cd.
-class fn_005faf63_map
-{
-public:
-	typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn,
-		std::less<std::string>, std::allocator<int> > tTree;
+#include "unsorted/fn_005faf63_map.h"
 
-	int& fn_005faf63(const std::string& key);
 
-	tTree m_0x00;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005faf63
 int& fn_005faf63_map::fn_005faf63(const std::string& key)

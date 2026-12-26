@@ -1,6 +1,7 @@
 #ifndef TMETACLIENTCHATCTLRC_H
 #define TMETACLIENTCHATCTLRC_H
 
+#include <iosfwd>
 #include <map>
 #include <string>
 #include <vector>
@@ -10,10 +11,35 @@
 #include "unsorted/nChat__tServerInfo.h"
 #include "unsorted/tChatChannel.h"
 
+class fn_005faabe_owner;
+class tBattles;
+class tEntityControlShip;
 class tMetaClientChatPanel;
 
+// HYPOTHESIS: the chat library's callbacks, with the object they are handed in the last word, as
+// tChatCtlrS's at +0x4c. The constructor 0x005f8066 clears and fills it. Four are functions the
+// linker folded at 0x005faf34 and two at 0x005faeed. Their parameters are not known, only that no
+// two are one function (the constructor stores each address by itself), so the types of the first
+// parameters here merely differ.
+struct fn_005f8066_callbacks
+{
+	void	(*m_00)( int, int, int, int, int, fn_005faabe_owner* );
+	void	(*m_04)( int, int, int, int, tEntityControlShip* );
+	void	(*m_08)( long, int, int, int, tEntityControlShip* );
+	void	(*m_0c)( int, int, int, int, int, int, int );
+	void	(*m_10)( long, long, int, int, tEntityControlShip* );
+	void	(*m_14)( long, int, int, int );
+	void	(*m_18)( int, int, int, int );
+	void	(*m_1c)( long, long, long, int, tEntityControlShip* );
+	void	(*m_20)( std::stringstream*, bool, tBattles* );
+	void*	m_24;
+	void*	m_28;
+	void*	m_2c;
+};
+
 // HYPOTHESIS: the objects tMetaClientChatCtlrC owns at +0x180 to +0x18c; its destructor only shows
-// a virtual destructor in slot 0. They may be of four classes.
+// a virtual destructor in slot 0. Its constructor (0x005f8066) stores tHeartbeatTimers at +0x180 and
+// +0x188, and the callbacks they signal (tMemberCallback, vftable 0x007b5874) at +0x184 and +0x18c.
 class fn_005f8375_member
 {
 public:
@@ -26,7 +52,7 @@ public:
 class tMetaClientChatCtlrC
 {
 public:
-	// HYPOTHESIS: 0x005f8066; 0x005fc090 passes the panel and a string of the client's character.
+	// 0x005f8066; 0x005fc090 passes the panel and a string of the client's character.
 	tMetaClientChatCtlrC( tMetaClientChatPanel* panel, const std::string& name );
 	virtual ~tMetaClientChatCtlrC();
 	// HYPOTHESIS: the parameters follow the panel's calls: 0x005fc4d3 passes the text typed, 0x005fc618 1 or 0.
@@ -39,24 +65,28 @@ public:
 	void fn_005f97b2();
 	void fn_005fa1a4( bool value, const std::string& name );
 	void fn_005fa5a8( const std::string& name );
+	// The constructor calls the first three.
+	void fn_005f8558();
+	void fn_005f8b14();
+	void fn_005f8c0b();
+	// HYPOTHESIS: the callback the constructor puts at +0x18c; the one at +0x184 is claimed as
+	// fn_005fa6f0_owner::fn_005fa6f0.
+	void fn_005fa719( int32u context );
 
 protected:
-	// +0x04: not recovered.
-	int8u							field_4[0x8 - 0x4];
+	tMetaClientChatPanel*			field_4;
 	nChat::tServerInfo				field_8;
 	std::vector< tChatChannel >		field_58;
 	std::string						field_68;
 	std::string						field_78;
 	// +0x88: HYPOTHESIS: the connection that 0x006c2910 and 0x006c27d0 take first.
 	void*							field_88;
-	// +0x8c: not recovered.
-	int8u							field_8c[0xbc - 0x8c];
+	fn_005f8066_callbacks			field_8c;
 	std::string						field_bc;
 	std::string						field_cc;
 	std::string						field_dc;
 	std::string						field_ec;
-	// +0xfc: not recovered.
-	int8u							field_fc[0x100 - 0xfc];
+	bool							field_fc;
 	std::map< std::string, int >	field_100;
 	std::map< int, int >			field_114;
 	std::map< int, std::string >	field_128;
