@@ -34,3 +34,7 @@ tFlashShuttle::tFlashShuttle()
 {
 	field_40 |= 8;
 }
+
+// FUNCTION: STARFLEETOP 0x004d6c76 ??_GtFlashShuttle@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004d6c92 ??1tFlashShuttle@@UAE@XZ
