@@ -115,6 +115,7 @@ public:
 
 //Operations
 	tType operator=( tType value );
+	tType operator++();
 };
 
 // The <bool> instance is 0x005d8e25, left unclaimed: a speed-built unit compiles its own copy,
@@ -125,6 +126,16 @@ inline tType tInterlockedScalar<tType>::operator=( tType value )
 	tResourceGuard::tGuard guard( fResourceGuard );
 
 	return( SetVal( value ) );
+}
+
+// HYPOTHESIS: the prefix form; the one use recovered (0x0071cc20) drops the result. The cast is
+// for the explicit instances on an enum.
+template< typename tType >
+inline tType tInterlockedScalar<tType>::operator++()
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	return( SetVal( (tType)( GetVal() + 1 ) ) );
 }
 
 template< typename tType >
