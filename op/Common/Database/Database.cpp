@@ -150,6 +150,20 @@ template<> inline fn_007133b0_tree::iterator fn_007133b0_tree::erase( iterator _
 	return *(iterator *)&first;
 }
 
+// MATCH-ONLY: the library's _Lbound, inline as the original expanded it in lower_bound (0x00706ed0),
+// which then stays a call in tDatabase::GetObjectA (0x00704120).
+template<> inline fn_007133b0_tree::_Nodeptr fn_007133b0_tree::_Lbound( const nDatabase::tID& _Kv ) const
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_Y = _X, _X = _Left( _X );
+	return ( _Y );
+}
+
 template<> inline fn_007061d0_tree::iterator fn_007061d0_tree::erase( iterator _F, iterator _L )
 {
 	if ( size() == 0 || _F != begin() || _L != end() )
@@ -255,7 +269,7 @@ void tDatabase::OnTick( int32u context )
 	long now = time( NULL );
 	bool timedOut = false;
 
-	for( std::deque< tLockInfo >::iterator it = fLocks.begin(); it != fLocks.end(); ++it )
+	for( std::deque< tLockInfo >::iterator it = fLocks.begin(); it != fLocks.end(); it++ )
 	{
 		if( (*it).field_00 && (*it).field_08 < now )
 		{

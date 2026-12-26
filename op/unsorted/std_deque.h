@@ -36,13 +36,15 @@ namespace std
 		typedef _Deque_val<_Ty, _A> _Mybase;
 		typedef unsigned int size_type;
 
-		class const_iterator
+		// The exe holds copies of its operator* and operator== (0x00706010, 0x00706040).
+		// HYPOTHESIS: the members' names.
+		class iterator
 		{
 		public:
-			const_iterator( size_type _I, const deque<_Ty, _A>* _C )
+			iterator( size_type _I, deque<_Ty, _A>* _C )
 				: _Idx( _I ), _Cont( _C )
 			{}
-			const _Ty& operator*() const
+			_Ty& operator*() const
 			{
 				size_type block = _Idx / _Blocksize;
 				size_type index = _Idx - block * _Blocksize;
@@ -52,11 +54,22 @@ namespace std
 				}
 				return _Cont->_Map[block][index];
 			}
-			bool operator==( const const_iterator& _X ) const
+			iterator& operator++()
+			{
+				++_Idx;
+				return *this;
+			}
+			iterator operator++( int )
+			{
+				iterator _Tmp = *this;
+				++*this;
+				return _Tmp;
+			}
+			bool operator==( const iterator& _X ) const
 			{
 				return ( _Cont == _X._Cont && _Idx == _X._Idx );
 			}
-			bool operator!=( const const_iterator& _X ) const
+			bool operator!=( const iterator& _X ) const
 			{
 				return ( !( *this == _X ) );
 			}
@@ -64,27 +77,10 @@ namespace std
 		protected:
 			enum { _Blocksize = 4096 / sizeof( _Ty ) };
 
-			size_type				_Idx;
-			const deque<_Ty, _A>*	_Cont;
+			size_type			_Idx;
+			deque<_Ty, _A>*		_Cont;
 		};
-		friend class const_iterator;
-
-		class iterator : public const_iterator
-		{
-		public:
-			iterator( size_type _I, const deque<_Ty, _A>* _C )
-				: const_iterator( _I, _C )
-			{}
-			_Ty& operator*() const
-			{
-				return ( (_Ty&)**(const const_iterator*)this );
-			}
-			iterator& operator++()
-			{
-				++_Idx;
-				return *this;
-			}
-		};
+		friend class iterator;
 
 		iterator begin()
 		{
