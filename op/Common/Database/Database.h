@@ -35,10 +35,15 @@ class tDatabaseStorage
 public:
 	virtual ~tDatabaseStorage();
 
-	virtual void vfunction1();
+	// Slot 1, called by tDatabase::Flush (0x00704290).
+	// HYPOTHESIS: the name is that of tStreamDatabaseStorage's member in this slot.
+	virtual void Flush();
 	// Slot 2, called by tDatabase's constructor (0x00703940) with the database.
 	// HYPOTHESIS: the name is that of tStreamDatabaseStorage's member with this parameter.
 	virtual void RecoverData( tDatabase* pDatabase );
+	// Slot 3, called by tDatabase::Store (0x00704420) with the object's ID.
+	// HYPOTHESIS: the name is that of tStreamDatabaseStorage's member in this slot.
+	virtual void Store( const tID& id );
 };
 
 class tStreamDatabaseStorage : public tDatabaseStorage
@@ -62,9 +67,9 @@ private:
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
 // slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. GetObjectA, RecordLock
-// and CompactLocks are slots 8, 11 and 12 of the vtable at 0x007bb4a4. Slots 1, 3 to 5, 9 and
-// 10 are not named here yet. The members are those the constructor (0x00703940) initializes, up
-// to the size New allocates (0x68).
+// and CompactLocks are slots 8, 11 and 12 of the vtable at 0x007bb4a4, Flush is slot 1 and the
+// two Stores slots 3 and 4. Slots 5, 9 and 10 are not named here yet. The members are those the
+// constructor (0x00703940) initializes, up to the size New allocates (0x68).
 class tDatabase
 {
 public:
@@ -88,10 +93,11 @@ public:
 	tDatabase( tDatabaseStorage* storage );
 	virtual ~tDatabase();
 
-	virtual void vfunction1();
+	virtual void Flush();	// 0x00704290
 	virtual void RemoveObjectFromDB( tDatabaseObject* pObject );
-	virtual void vfunction3();
-	virtual void vfunction4();
+	// The compiler lays overloads out in reverse: the first is slot 4, the second slot 3.
+	virtual void Store( const tDatabaseObject* pObject );	// 0x00704420
+	virtual void Store( const tDatabaseObject& object );	// 0x007045a0
 	virtual void vfunction5();
 	virtual void UnLock( tDatabaseObject* pObject );
 	virtual void UpdateObject( const tDatabaseObjectUpdate& update, bool unlock = true );

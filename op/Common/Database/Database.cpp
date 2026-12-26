@@ -5,6 +5,7 @@
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
 #include "Common/Log/LogStream.h"
+#include "Common/OSVersion.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Timer/HeartbeatTimer.h"
 #include "unsorted/fn_00706890_Tree.h"
@@ -286,6 +287,115 @@ const tDatabaseObject* tDatabase::GetObjectA( const tID& id ) const
 		return (*it).second;
 
 	return NULL;
+}
+
+}
+
+// HYPOTHESIS: Enter, TryEnter and Wait are inline (Flush expands all three) but defined only
+// here, after GetObjectA, which still calls the out-of-line Enter.
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x00704290
+void tDatabase::Flush()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	fDatabaseStorage->Flush();
+}
+
+// FUNCTION: STARFLEETOP 0x00704420
+void tDatabase::Store( const tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	fDatabaseStorage->Store( pObject->GetID() );
 }
 
 }
