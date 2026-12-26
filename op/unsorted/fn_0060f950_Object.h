@@ -173,7 +173,7 @@ public:
 	long fn_00614f10( fn_0060f640_str* name, fn_0060f640_str* password, char* c, int d, void* e, int f );
 	int fn_00615520( fn_0060f640_str* a, fn_0060f640_str* b, int c, int d );
 	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );
-	void fn_00615ff0( int a, int b );
+	long fn_00615ff0( int a, int b );
 	long fn_00617960( long hr );
 	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
 	void fn_00618560();

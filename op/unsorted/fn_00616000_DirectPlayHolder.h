@@ -23,6 +23,7 @@ class fn_00616000_DirectPlayHolder
 public:
 	// HYPOTHESIS: lists the connections an application can use and hands out the map of them.
 	long fn_00614520( const GUID* pApplication, std::map< long, long >** ppProviders );
+	void fn_00614990();
 	void fn_006160a0( int a, int b );
 	long fn_00616150( int a );
 	long fn_006161f0( int to, int from, const void* pData, unsigned long size, int flags, long type );
@@ -55,7 +56,8 @@ public:
 	void fn_00616fd0( std::map< long, long >* pProviders );
 	char fPad[0x18];
 	long f18;
-	char fPad1C[0x28];
+	char fPad1C[0x24];
+	long field_40;	// HYPOTHESIS: cleared by 0x00614990 when it releases the object
 	fn_00616000_DirectPlayObject* fDirectPlayObject;
 	fn_00616000_LobbyObject* fLobby;
 	// HYPOTHESIS: the modem addresses EnumAddress fills.

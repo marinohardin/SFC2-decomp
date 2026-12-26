@@ -14,7 +14,8 @@ public:
 	virtual long __stdcall v1();
 	// HYPOTHESIS: slot 2 fits IUnknown::Release.
 	virtual unsigned long __stdcall Release();
-	virtual long __stdcall v3();
+	// HYPOTHESIS: slot 3 fits IDirectPlay4::AddPlayerToGroup (group, player).
+	virtual long __stdcall v3( int a, int b );
 	virtual long __stdcall v4();
 	virtual long __stdcall v5();
 	virtual long __stdcall v6();

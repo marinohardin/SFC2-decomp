@@ -43,6 +43,50 @@ fn_00614330_Owner::fn_00614330_Owner()
 		field_0c = true;
 }
 
+// FUNCTION: STARFLEETOP 0x00614330
+long fn_00614330_Owner::fn_00614330()
+{
+	if ( field_0c )
+	{
+		LARGE_INTEGER* pCount = (LARGE_INTEGER *)pad18;
+		QueryPerformanceCounter( pCount );
+		return (long)( pCount->QuadPart * 1000 / ((LARGE_INTEGER *)&field_10)->QuadPart );
+	}
+	return timeGetTime();
+}
+
+extern long g_00c3b634;
+
+// FUNCTION: STARFLEETOP 0x00614380
+long fn_00614330_Owner::fn_00614380()
+{
+	g_00c3b634 = fn_00614330();
+	return fn_00614330() - field_08;
+}
+
+// HYPOTHESIS: the message sent: the time, a zero and the caller's value.
+struct fn_006143c0_Message
+{
+	long	field_0;
+	long	field_4;
+	int		field_8;
+};
+
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
+
+extern c_tNetControl_8D00 *g_00c3b628;
+
+// FUNCTION: STARFLEETOP 0x006143c0
+void fn_00614330_Owner::fn_006143c0( int a, int b, int c )
+{
+	fn_006143c0_Message message;
+	message.field_0 = fn_00614330();
+	message.field_8 = c;
+	message.field_4 = 0;
+	if ( a )
+		( (fn_00616000_DirectPlayHolder *)g_00c3b628 )->fn_006161f0( b, a, &message, sizeof( message ), 0, 2 );
+}
+
 #include "unsorted/fn_00614460_Error.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 #include "unsorted/fn_00616000_DirectPlayObject.h"
@@ -108,4 +152,12 @@ long fn_00616000_DirectPlayHolder::fn_00614520( const GUID* pApplication, std::m
 		fn_006123b0( e.v1() );
 	}
 	return hr;
+}
+
+// FUNCTION: STARFLEETOP 0x00614990
+void fn_00616000_DirectPlayHolder::fn_00614990()
+{
+	if ( field_40 )
+		fn_00616aa0();
+	field_40 = 0;
 }
