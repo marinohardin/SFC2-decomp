@@ -39,6 +39,32 @@ int fn_00731340(unsigned int size, int checkMode)
 	return 0;
 }
 
+// HYPOTHESIS: walk at two rates to detect a cycle in this free list.
+// FUNCTION: STARFLEETOP 0x00731a00
+int __fastcall fn_00731a00(char *pool, char *block)
+{
+	char *fast = ((char **)(pool + 0x1fc))[(unsigned char)block[-1]];
+	char *slow = fast;
+	while (slow)
+	{
+		if (block == slow)
+			return 0;
+		slow = *(char **)slow;
+		if (!slow)
+			break;
+		if (fast && (fast = *(char **)fast) != 0)
+		{
+			fast = *(char **)fast;
+			if (fast == slow)
+			{
+				fn_00733b80(pool, 12);
+				return -1;
+			}
+		}
+	}
+	return 1;
+}
+
 // HYPOTHESIS: the page type in dx selects the validation callback.
 // FUNCTION: STARFLEETOP 0x00731f60
 int __fastcall fn_00731f60(char *region, unsigned short type)
