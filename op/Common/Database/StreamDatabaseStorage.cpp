@@ -1,6 +1,16 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      Common/Database/StreamDatabaseStorage.cpp
-// Functions: 0x0070ac90 to 0x0070c490, 20 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   sdk-release (harness/units.json)
+#include "Common/Database/Database.h"
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x0070bc80
+void tStreamDatabaseStorage::RecoverData( tDatabase* pDatabase )
+{
+	for ( tObjectNode* node = field_20->_Left; node != field_20; Inc( node ) )
+	{
+		pDatabase->RecoverObjectFromStorage( node->field_40 );
+	}
+}
+
+}

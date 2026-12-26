@@ -138,4 +138,24 @@ tDatabase* tFileDatabaseMgr::Load(int32 index)
     return NULL;
 }
 
+// FUNCTION: STARFLEETOP 0x007098a0
+void tFileDatabaseMgr::Delete(int32 index)
+{
+    const tDatabaseInfo* info = GetDBInfo(index);
+    if (info)
+    {
+        Delete(*info);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00709a10
+void tFileDatabaseMgr::CloseCurDB()
+{
+    if (fField50)
+    {
+        delete fField50;
+        fField50 = NULL;
+    }
+}
+
 } // namespace nDatabase

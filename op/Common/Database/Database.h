@@ -45,6 +45,7 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 {
 public:
 	tStreamDatabaseStorage( const std::string& name );
+	virtual void RecoverData( tDatabase* pDatabase );	// 0x0070bc80
 	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
 	// (0x0070ca70); the members are not known, padded to the 4 bytes the tree's node gives it
 	// after the tID (its colour byte is at +0x20, read at 0x00706bab).
@@ -54,9 +55,45 @@ public:
 	};
 
 private:
-	// HYPOTHESIS: members unknown; padded to the 0x40 bytes the original allocates for this
-	// class (New and Load).
-	char					fPad_members[0x40 - sizeof( tDatabaseStorage )];
+	// HYPOTHESIS: a node of the tree whose head is at +0x20, as 0x0070bc80 walks it (the _Isnil
+	// form of VC6's _Tree). Only the object pointer in its value is known.
+	struct tObjectNode
+	{
+		tObjectNode*		_Left;
+		tObjectNode*		_Parent;
+		tObjectNode*		_Right;
+		char				field_0c[0x34];
+		tDatabaseObject*	field_40;
+		char				field_44[4];
+		char				_Color;
+		char				_Isnil;
+	};
+
+	// The increment of that tree's iterator.
+	static void Inc( tObjectNode*& _Ptr )
+	{
+		if ( !_Ptr->_Right->_Isnil )
+		{
+			tObjectNode* _P = _Ptr->_Right;
+			while ( !_P->_Left->_Isnil )
+				_P = _P->_Left;
+			_Ptr = _P;
+		}
+		else
+		{
+			tObjectNode* _P;
+			while ( _Ptr == (_P = _Ptr->_Parent)->_Right )
+				_Ptr = _P;
+			if ( _Ptr->_Right != _P )
+				_Ptr = _P;
+		}
+	}
+
+	// HYPOTHESIS: the other members are unknown; padded to the 0x40 bytes the original allocates
+	// for this class (New and Load).
+	char					fPad_04[0x20 - sizeof( tDatabaseStorage )];
+	tObjectNode*			field_20;
+	char					fPad_24[0x40 - 0x24];
 };
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
@@ -87,6 +124,8 @@ public:
 
 	tDatabase( tDatabaseStorage* storage );
 	virtual ~tDatabase();
+
+	void RecoverObjectFromStorage( tDatabaseObject* pObject );	// 0x00705780
 
 	virtual void vfunction1();
 	virtual void RemoveObjectFromDB( tDatabaseObject* pObject );
