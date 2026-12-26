@@ -15,6 +15,12 @@ struct tMapPoint
 	short	x;
 	short	y;
 
+// MATCH-ONLY: only fn_0060E584.cpp defines the switch: the constructor of tMapInfo sets the point
+// before it builds its array of map objects. The other units keep the class without a constructor.
+#ifdef tMapPoint_constructor
+	tMapPoint(short aX, short aY) : x(aX), y(aY) {}
+#endif
+
 	void operator=(tMapPoint rhs)
 	{
 		x = rhs.x;
@@ -48,6 +54,8 @@ public:
 	// HYPOTHESIS: 0x0045c2be calls these three on the map: a square from two numbers, and two
 	// points by an index below 0x14, each with a flag that says whether there is one.
 	tMapPoint fn_0060e904(long a1, long a2);
+	// Whether the square is empty and has nothing near it: 0x0060e904 looks for such a square.
+	bool fn_0060e817(long a1, long a2);
 	tPoint3 fn_0060f257(long aIndex, bool *aFound);
 	tPoint3 fn_0060f295(long aIndex, bool *aFound);
 	// 0x0060eaca does read its first argument: the kind of the first entity it sends.
