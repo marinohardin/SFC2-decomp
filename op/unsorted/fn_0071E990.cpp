@@ -99,13 +99,14 @@ inline tSingleAccessWrapper<tPtrType>::tSingleAccessWrapper( tPtrType* pointer )
 // below call it by that name.
 typedef tConstSmartPtr<tLanguageTag> fn_007227b0_ptr;
 template<> tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject );
+template<> tConstSmartPtr<tLanguageTag>::~tConstSmartPtr();
 
-template<> inline tConstSmartPtr<nSwitch::tInterSwitchConnection>::tConstSmartPtr( const nSwitch::tInterSwitchConnection* pObject )
+template<> __forceinline tConstSmartPtr<nSwitch::tInterSwitchConnection>::tConstSmartPtr( const nSwitch::tInterSwitchConnection* pObject )
 {
 	( (fn_007227b0_ptr*)this )->fn_007227b0_ptr::tConstSmartPtr( (const tLanguageTag*)pObject );
 }
 
-template<> inline tConstSmartPtr<nSwitch::tSwitchDirectory>::tConstSmartPtr( const nSwitch::tSwitchDirectory* pObject )
+template<> __forceinline tConstSmartPtr<nSwitch::tSwitchDirectory>::tConstSmartPtr( const nSwitch::tSwitchDirectory* pObject )
 {
 	( (fn_007227b0_ptr*)this )->fn_007227b0_ptr::tConstSmartPtr( (const tLanguageTag*)pObject );
 }
@@ -121,16 +122,6 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
-// HYPOTHESIS: 0x14 bytes: a map, whose tree's constructor the symbol table names at 0x00720fd0 for
-// these types, and four bytes the constructor below leaves unset.
-namespace nSwitch { class tSwitchDirectory::fn_0071eb90_map : public std::map< char, eMapObjectType >
-{
-public:
-	int32 field_10;
-};
-
-}
-
 // FUNCTION: STARFLEETOP 0x0071eb90
 nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe ) :
 	field_10( 0 ),
@@ -143,13 +134,13 @@ nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objec
 {
 	field_08 = new tMemberCallback<tSwitchDirectory,long>( this, &tSwitchDirectory::fn_00720250 );
 	field_0c = new tMemberCallback<tSwitchDirectory,long>( this, &tSwitchDirectory::fn_0071ff00 );
-	field_d0.SetPointer( new fn_0071eb90_map );
+	field_d0.SetPointer( new std::map< char, eMapObjectType > );
 
 	if( !fpDefaultPipe.Get() )
 	{
 		fCentralSwitch = true;
 		fn_0071bcf0_wrapper::iPtr pipes = ( (fn_0071bcf0_wrapper&)field_58 ).Lock();
-		( (PipeList*)(void*)pipes.operator->() )->push_back( tSmartPtr< tInterSwitchConnection >( 0 ) );
+		( (PipeList*)(void*)pipes.operator->() )->push_back( (const tSmartPtr< tInterSwitchConnection >&)(const fn_007227b0_ptr&)fn_007227b0_ptr( (const tLanguageTag*)0 ) );
 		field_30 = field_70++;
 	}
 	else

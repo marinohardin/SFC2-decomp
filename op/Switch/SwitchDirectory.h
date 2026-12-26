@@ -9,8 +9,10 @@
 #include "Common/SmartPtr.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
+#include "unsorted/MapObject.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include <list>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -154,9 +156,6 @@ private:
 	void fn_00720250( long value );
 	void fn_0071ff00( long value );
 
-	// HYPOTHESIS: the object the wrapper at +0xd0 holds; defined with the constructor.
-	class fn_0071eb90_map;
-
 	// The constructor allocates a tMemberCallback<tSwitchDirectory,long> for each.
 	tCallback< long >* field_08;
 	tCallback< long >* field_0c;
@@ -180,7 +179,9 @@ private:
 	// HYPOTHESIS: the completed state has value 2 (0x0071f3b0).
 	enum eShutdownMode { kShutingDown = 1, kShutdownComplete = 2 };
 	tInterlockedScalar< eShutdownMode > fShutdownMode;
-	tSingleAccessWrapper< fn_0071eb90_map > field_d0;
+	// HYPOTHESIS: a map, by its size and by the constructor its allocation calls (0x00720fd0), which
+	// the symbol table names for these types; the original's key and value are not recovered.
+	tSingleAccessWrapper< std::map< char, eMapObjectType > > field_d0;
 	// The constructor creates the list at +0xe8; registration passes tCallback<long> objects.
 	std::list< tCallback< long >* > field_e8;
 };
