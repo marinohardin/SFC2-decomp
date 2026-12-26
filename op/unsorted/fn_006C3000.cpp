@@ -82,3 +82,19 @@ int fn_006c3150(const char *text, int *message)
 	free(copy);
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x006c3230
+int fn_006c3230(const char *text, int *message)
+{
+	char **args = (char **)realloc((void *)message[8], (message[9] + 1) * sizeof(char *));
+	if (!args)
+		return 0;
+	message[8] = (int)args;
+	char *copy = (char *)malloc(strlen(text) + 1);
+	if (!copy)
+		return 0;
+	strcpy(copy, text);
+	((char **)message[8])[message[9]] = copy;
+	message[9]++;
+	return 1;
+}
