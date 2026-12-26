@@ -52,4 +52,30 @@ template<> inline void fn_0058ef73_tree::_Erase( _Nodeptr _X )
 	}
 }
 
+// The tree's increment, which the range erase below calls out of line.
+template<> void fn_0058ef73_tree::iterator::_Inc();
+
+// MATCH-ONLY: the library member claimed at 0x0058f103, by a name of its own: named as the library's, VC6 would emit a second copy in each unit.
+struct fn_0058f103_owner { fn_0058ef73_tree::iterator fn_0058f103( fn_0058ef73_tree::iterator _P ); };
+
+// MATCH-ONLY: the library's range erase of the tree above, which its destructor calls; written
+// as an inline specialization, so that every unit that emits it has the same copy.
+// FUNCTION: STARFLEETOP 0x0058eff4
+template<> inline fn_0058ef73_tree::iterator fn_0058ef73_tree::erase( iterator _F, iterator _L )
+{
+	if ( size() == 0 || _F != begin() || _L != end() )
+	{
+		while ( _F != _L )
+			( (fn_0058f103_owner*)this )->fn_0058f103( _F++ );
+		return ( _F );
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = _Nil, _Size = 0;
+		_Lmost() = _Head, _Rmost() = _Head;
+		return ( begin() );
+	}
+}
+
 #endif
