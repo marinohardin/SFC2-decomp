@@ -239,6 +239,66 @@ int __fastcall fn_00731800(char *region, char **state, int check)
 	return 1;
 }
 
+int __fastcall fn_00731c80(char *region, char *pool, char *block);
+
+// HYPOTHESIS: state[0] is the iterator, state[8] the owning pool.
+// A final free span starts at the frontier held at region + 0x14.
+// FUNCTION: STARFLEETOP 0x00731900
+int __fastcall fn_00731900(char *region, char **state, int check)
+{
+	char *block;
+	char *&end = *(char **)(region + 0x10);
+	char *&frontier = *(char **)(region + 0x14);
+	if (state[0])
+	{
+		if (state[0] == frontier)
+			block = end;
+		else
+		{
+			block = state[0] + *(unsigned long *)(region + 0x20) * 4;
+			if ((block != end && block < region + 0x28) || block > frontier)
+				return -2;
+		}
+	}
+	else
+	{
+		unsigned long extent = (unsigned short)(end - region - 1);
+		if (extent > 0xffff || !fn_00732740(region, extent, 0x1002) || fn_00734810(region) - 1 < extent)
+			return -2;
+		block = region + 0x28;
+		if (frontier < block || frontier > end)
+			return -2;
+	}
+	if (block == end)
+		return 0;
+	if (block == frontier)
+	{
+		long span = end - frontier;
+		*(int *)(state + 3) = 0;
+		*(long *)(state + 4) = span;
+		check = 0;
+	}
+	else
+	{
+		unsigned long index = *(unsigned long *)(region + 0x20);
+		if (index >= 251)
+			return -2;
+		*(unsigned long *)(state + 4) = index * 4;
+	}
+	state[0] = block;
+	*(int *)(state + 2) = 4;
+	state[5] = 0;
+	state[6] = 0;
+	if (check)
+	{
+		int result = fn_00731c80(region, state[8], block);
+		*(int *)(state + 3) = result;
+		if (result == -1)
+			return -2;
+	}
+	return 1;
+}
+
 // HYPOTHESIS: walk at two rates to detect a cycle in this free list.
 // FUNCTION: STARFLEETOP 0x00731a00
 int __fastcall fn_00731a00(char *pool, char *block)
