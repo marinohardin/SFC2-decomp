@@ -75,6 +75,25 @@ nDatabase::tDatabase* tSFCFileDatabaseMgr::New(const tDatabaseInfo& info)
 	throw "Should not get here";
 }
 
+// MATCH-ONLY: the library's push_back for tDatabaseInfo, written out as the explicit
+// specialization so that it has source lines here: it passes the end (+8), a count of one and
+// the value to the insert at 0x00576edb, under the name that function is claimed with.
+// FUNCTION: STARFLEETOP 0x00576eca
+template<>
+void std::vector< fn_00576edb_elem >::push_back( const fn_00576edb_elem& _X )
+{
+	((fn_00576edb_vector*)this)->fn_00576edb( end(), 1, _X );
+}
+
+// MATCH-ONLY: never called; VC6 keeps the specialization of 0x00576eca inline and emits it only
+// for a caller in this unit that does not expand it.
+#pragma inline_depth( 0 )
+void fn_00576eca_emit( std::vector< fn_00576edb_elem >& v, const fn_00576edb_elem& x )
+{
+	v.push_back( x );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the STL vector's insert(_P, _M, _X).
 // FUNCTION: STARFLEETOP 0x00576edb
 void fn_00576edb_vector::fn_00576edb(fn_00576edb_elem *_P, unsigned int _M, const fn_00576edb_elem &_X)

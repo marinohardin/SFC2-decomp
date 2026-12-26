@@ -167,8 +167,8 @@ fn_005598e2_tree::node *fn_005598e2_tree::fn_0056eeb2(const nDatabase::tID &_Kv)
 
 
 
-
-
+// FUNCTION: STARFLEETOP 0x0056eef5
+void nDatabase::tQuery<tTurn>::fn_0056f04f(void *value) { m_results.fn_00571a69(value); }
 
 // FUNCTION: STARFLEETOP 0x0056ef05
 void fn_0056ef05_owner::fn_0056ef05(const nDatabase::tQuery<tTurn> &query, fn_00571a58_owner *result, bool mustLockAll)

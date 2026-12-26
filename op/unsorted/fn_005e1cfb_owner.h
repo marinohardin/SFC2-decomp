@@ -13,6 +13,7 @@ class fn_005e1cfb_owner
 public:
 	fn_005e1cfb_owner * fn_005e1cfb(int a1);
 	int fn_005e1d0d(int);
+	void fn_005e1d82(long value);
 	int fn_005e1d92();
 	void fn_005e1dc8();
 	int fn_005e1df2();

@@ -17,9 +17,8 @@
 
 
 
-
-
-
+// FUNCTION: STARFLEETOP 0x0054f305
+nStoredProcedureArguments::tToggleTimeRequest::tToggleTimeRequest() {}
 
 
 // FUNCTION: STARFLEETOP 0x0054f319

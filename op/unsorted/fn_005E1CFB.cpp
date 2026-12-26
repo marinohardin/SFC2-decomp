@@ -5,9 +5,9 @@
 
 #include "unsorted/fn_005e1cfb_owner.h"
 
-
-
-
+class fn_00534461_entry;
+// MATCH-ONLY: defined in unsorted/fn_0053434B.cpp (0x00534e70).
+template<> void std::vector< fn_00534461_entry* >::push_back( fn_00534461_entry* const& _X );
 
 
 
@@ -28,6 +28,13 @@ int fn_005e1cfb_owner::fn_005e1d0d(int a1)
 	field_2c = other.field_2c;
 	field_34 = other.field_34;
 	return (int)( field_30 = new tWinClock );
+}
+
+// HYPOTHESIS: the body matches a push_back of a pointer vector, so the member at +4 takes it.
+// FUNCTION: STARFLEETOP 0x005e1d82
+void fn_005e1cfb_owner::fn_005e1d82(long value)
+{
+	((std::vector< fn_00534461_entry* >*)&field_04)->push_back((fn_00534461_entry* const&)value);
 }
 
 // FUNCTION: STARFLEETOP 0x005e1d92
