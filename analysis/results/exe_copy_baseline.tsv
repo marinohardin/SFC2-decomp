@@ -319,3 +319,5 @@ unsorted/tTextEdit.cpp	??_GtNotifiee@@UAEPAXI@Z
 Tiger/tsound_fileio.cpp	??_GtBasicFile@@UAEPAXI@Z
 unsorted/fn_0066D000.cpp	??_GtBasicFile@@UAEPAXI@Z
 unsorted/tBasicSoundFileZip.cpp	??_GtBasicFile@@UAEPAXI@Z
+# Accepted 2026-12-25 (Wave 24): built for speed; see ??_GtTexBmp in object_baseline.tsv.
+unsorted/fn_006A0000.cpp	??_GtTexBmp@@UAEPAXI@Z

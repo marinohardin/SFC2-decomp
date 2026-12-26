@@ -121,3 +121,6 @@ copy	-	?_Init@?$_Tree@PAVtNotifiee@@PAV1@U_Kfn@?$set@PAVtNotifiee@@U?$less@PAVtN
 # tBasicFile's deleting destructor: built for size at 0x0050ba24 and for speed in the sound file units.
 # Without the inline ~tBasicFile, 0x0066f190 falls to 87%, 0x0066d5b0 to 73% and 0x006285b0 to 68%.
 copy	-	??_GtBasicFile@@UAEPAXI@Z
+# tTexBmp's deleting destructor: built for size at 0x004b65f9 and for speed in fn_006A0000.cpp.
+# Without the inline constructor, which emits it there, 0x006a0570 falls from exact to 64%.
+copy	-	??_GtTexBmp@@UAEPAXI@Z
