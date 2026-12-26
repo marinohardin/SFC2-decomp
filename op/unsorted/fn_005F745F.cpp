@@ -392,15 +392,12 @@ void fn_005f77c6_object::FUN_005f77c6( const fn_005f74a6_entry& value )
 	if ( field_04[block] == 0 ) {
 		field_04[block] = (fn_005f74a6_entry*) operator new( 170 * sizeof( fn_005f74a6_entry ) );
 	}
-	unsigned int index = off % 170;
 	try {
 		++field_10;
-		fn_005f74a6_entry* p = field_04[block] + index;
+		fn_005f74a6_entry* p = field_04[block] + off % 170;
 		new( p ) fn_005f74a6_entry( value );
 	} catch ( ... ) {
-		// HYPOTHESIS: the original's catch funclet (0x005f7886) is 17 bytes, the size of a member
-		// call through this, not of this decrement; its callee is not known.
-		--field_10;
+		FUN_005f7897();
 		throw;
 	}
 }
@@ -460,14 +457,12 @@ void fn_005f7961_object::FUN_005f7961( const fn_0055fe12_value& value )
 	if ( field_04[block] == 0 ) {
 		field_04[block] = (fn_0055fe12_value*) operator new( 204 * sizeof( fn_0055fe12_value ) );
 	}
-	unsigned int index = off % 204;
 	try {
 		++field_10;
-		fn_0055fe12_value* p = field_04[block] + index;
+		fn_0055fe12_value* p = field_04[block] + off % 204;
 		new( p ) fn_0055fe12_value( value );
 	} catch ( ... ) {
-		// HYPOTHESIS: as in 0x005f77c6, the original's catch funclet (0x005f7a21) is not known.
-		--field_10;
+		FUN_005f7c4b();
 		throw;
 	}
 }
