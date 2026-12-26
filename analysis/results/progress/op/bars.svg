@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="236" viewBox="0 0 1000 236" role="img" aria-label="Functions: 67.83% byte-exact, 2.08% partial; Code: 51.11% byte-exact, 4.98% partial" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Functions: 67.83% byte-exact, 2.08% partial; Code: 51.11% byte-exact, 4.98% partial</title>
+<rect width="1000" height="236" rx="12" fill="#0d1117"/>
+<text x="28" y="50" font-size="20" font-weight="600" fill="#f0f6fc">Functions</text>
+<text x="28" y="71" font-size="13" fill="#8b949e">21,807 total</text>
+<clipPath id="pct_functions"><rect x="200" y="34" width="580" height="30" rx="6"/></clipPath><g clip-path="url(#pct_functions)">
+<rect x="200" y="34" width="580" height="30" fill="#484f58"/>
+<rect x="200.0" y="34" width="393.4" height="30" fill="#2ea043"><title>Functions: 67.83% byte-exact</title></rect>
+<rect x="593.4" y="34" width="12.1" height="30" fill="#d29922"><title>Functions: 2.08% partial</title></rect>
+</g>
+<text x="798" y="50" font-size="14" fill="#8b949e"><tspan font-size="20" font-weight="700" fill="#3fb950">67.83%</tspan> byte-exact</text>
+<text x="798" y="71" font-size="13" fill="#e3b341">+2.08% partial</text>
+<text x="28" y="124" font-size="20" font-weight="600" fill="#f0f6fc">Code</text>
+<text x="28" y="145" font-size="13" fill="#8b949e">3.33 MB total</text>
+<clipPath id="pct_bytes"><rect x="200" y="108" width="580" height="30" rx="6"/></clipPath><g clip-path="url(#pct_bytes)">
+<rect x="200" y="108" width="580" height="30" fill="#484f58"/>
+<rect x="200.0" y="108" width="296.5" height="30" fill="#2ea043"><title>Code: 51.11% byte-exact</title></rect>
+<rect x="496.5" y="108" width="28.9" height="30" fill="#d29922"><title>Code: 4.98% partial</title></rect>
+</g>
+<text x="798" y="124" font-size="14" fill="#8b949e"><tspan font-size="20" font-weight="700" fill="#3fb950">51.11%</tspan> byte-exact</text>
+<text x="798" y="145" font-size="13" fill="#e3b341">+4.98% partial</text>
+<rect x="28" y="196" width="14" height="14" rx="3" fill="#2ea043"/><text x="50" y="208" font-size="14" fill="#c9d1d9">Byte-exact</text>
+<rect x="150" y="196" width="14" height="14" rx="3" fill="#d29922"/><text x="172" y="208" font-size="14" fill="#c9d1d9">Partial</text>
+<rect x="248" y="196" width="14" height="14" rx="3" fill="#484f58"/><text x="270" y="208" font-size="14" fill="#c9d1d9">Not written yet</text>
+<text x="972" y="208" font-size="12" text-anchor="end" fill="#8b949e">game code only, library code left out</text>
+</svg>

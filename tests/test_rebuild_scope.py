@@ -36,6 +36,15 @@ def test_images_and_progress_output_alone_skip_the_rebuild():
     ]) == 'skip'
 
 
+def test_the_chart_script_and_its_tests_alone_skip_the_rebuild():
+    assert rebuild_scope.classify([
+        'tools/progress_chart.py',
+        'tests/test_progress_chart.py',
+        'README.md',
+        'analysis/results/progress/op/treemap.svg',
+    ]) == 'skip'
+
+
 def test_any_source_tool_or_result_change_keeps_the_rebuild():
     for path in (
         'op/Common/DynamicAllocator.cpp',
@@ -48,8 +57,8 @@ def test_any_source_tool_or_result_change_keeps_the_rebuild():
         'analysis/results/boundary_errors.tsv',
         'analysis/results/progress.json',
         'analysis/results/progress/op/eh_funclet_parents.tsv',
-        'tools/progress_chart.py',
         'scripts/progress.py',
+        'scripts/rebuild_scope.py',
         'ghidra/exports/functions.csv',
         'scripts/check.sh',
         'tests/test_manifest.py',

@@ -4,8 +4,9 @@
     python3 scripts/rebuild_scope.py BASE
 
 Prints `rebuild` or `skip` for the files that differ between BASE and the working tree, untracked
-files included. `skip` only when every changed file is documentation or repository metadata that
-no build, harness or gate reads; any other file, or no changed file at all, is `rebuild`.
+files included. `skip` only when every changed file is documentation, repository metadata or the
+chart script, which no build, harness or gate reads; any other file, or no changed file at all, is
+`rebuild`.
 """
 import fnmatch
 import subprocess
@@ -16,6 +17,8 @@ import sys
 # Images are never read by a build; if a resource script ever pulls one in, take its folder off
 # this list. analysis/results/progress/ is read only by scripts/progress.py and
 # tools/progress_chart.py, whose gate runs whatever this says, but for the files in READ_BY_REBUILD.
+# tools/progress_chart.py only draws the README's pictures from progress.json; the test step runs
+# its tests on every change. scripts/progress.py works out the figures and is a gate: never list it.
 DOC_ONLY = (
     '*.md',
     '*.svg',
@@ -29,6 +32,8 @@ DOC_ONLY = (
     '.github/CODEOWNERS',
     '.github/hotspots.txt',
     'LICENSE*',
+    'tools/progress_chart.py',
+    'tests/test_progress_chart.py',
 )
 
 # Files under a DOC_ONLY folder that the rebuild does read: the harness takes the end of a function
