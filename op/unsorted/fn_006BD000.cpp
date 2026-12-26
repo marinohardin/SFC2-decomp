@@ -308,3 +308,30 @@ int fn_006bdc80(void **connection, fn_006bf930_request *request, const char *mes
 	fn_006bfa60(connection, request);
 	return 0;
 }
+
+void fn_006bf6a0(fn_006bf5f0_table *table, void *element);
+int fn_006bde20(void **connection, int id, int **profile);
+
+// FUNCTION: STARFLEETOP 0x006bdd80
+int *fn_006bdd80(void **connection, int id)
+{
+	int *table = (int *)*connection + 0x40c / 4;
+	int *profile;
+	if (id <= 0)
+		return NULL;
+	if (fn_006bde20(connection, id, &profile))
+		return profile;
+	int record[7];
+	memset(record, 0, sizeof(record));
+	record[0] = id;
+	record[1] = 0;
+	record[3] = 0;
+	record[4] = 0;
+	record[6] = 0;
+	record[5] = 0;
+	fn_006bf6a0((fn_006bf5f0_table *)table[0], record);
+	table[1]++;
+	if (fn_006bde20(connection, id, &profile))
+		return profile;
+	return NULL;
+}
