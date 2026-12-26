@@ -6,6 +6,29 @@
 #include <windows.h>
 #include <stdlib.h>
 
+// HYPOTHESIS: the outgoing message buffer starts at +0x1d8 in the connection.
+void fn_006ba750(char *dest, const char *src, int size);
+int fn_006bea60(void **connection, void *buffer, const char *text);
+int fn_006bea90(void **connection, void *buffer, int value);
+
+// FUNCTION: STARFLEETOP 0x006bf490
+int fn_006bf490(void **connection, int profile, const char *message)
+{
+	int *state = (int *)*connection;
+	char text[3501];
+	fn_006ba750(text, message, sizeof(text));
+	void *buffer = state + 0x1d8 / 4;
+	fn_006bea60(connection, buffer, "\\bm\\");
+	fn_006bea60(connection, buffer, "\\sesskey\\");
+	fn_006bea90(connection, buffer, state[0x180 / 4]);
+	fn_006bea60(connection, buffer, "\\t\\");
+	fn_006bea90(connection, buffer, profile);
+	fn_006bea60(connection, buffer, "\\msg\\");
+	fn_006bea60(connection, buffer, text);
+	fn_006bea60(connection, buffer, "\\final\\");
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006bf550
 void fn_006bf550(int milliseconds)
 {
