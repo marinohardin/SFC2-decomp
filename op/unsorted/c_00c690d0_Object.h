@@ -6,13 +6,27 @@
 
 #include "unsorted/tObjBase.h"
 
+class tVisGroup;
+
 // HYPOTHESIS: the object at 0x00c690d0; 0x00674750 returns the object of an id.
 class c_00c690d0_Object
 {
 public:
 	tObjBase *fn_00674750( int id );
 	void fn_00674250( int id );	// HYPOTHESIS: makes the object of an id
-	tObjBase *fn_00674780( int id );	// HYPOTHESIS: the same search among the groups
+	tVisGroup *fn_00674780( int id );	// HYPOTHESIS: the same search among the groups
+	// HYPOTHESIS: 0x00674840 makes the object of an id under a parent; the last three arguments are not known.
+	tVisObject *fn_00674840( int id, c_00c690d0_Object *parent, int a, int b, int c );
+	void fn_006746d0( int a, int b );
+
+	// HYPOTHESIS: the object starts as a tObjBase does (+0x24 is its first child, 0x00674750).
+	char pad_000[ 0x47c ];
+	char field_47C;
+	tObjBase *field_480;	// HYPOTHESIS: a child that 0x006746d0 takes out and deletes
+	tObjBase *field_484;
+	char pad_488[ 0x52c - 0x488 ];
+	void (*field_52C)( int, int );	// HYPOTHESIS: a callback 0x006746d0 calls once
+	int field_530;	// HYPOTHESIS: the value handed to it
 };
 
 #endif	// c_00c690d0_Object_h
