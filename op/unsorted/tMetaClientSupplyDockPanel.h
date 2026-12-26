@@ -21,7 +21,9 @@
 #include "unsorted/fn_004d290d_object.h"
 #include "unsorted/tMetaClientPanel.h"
 
-class tMetaClientSupplyDockPanel : public tMetaClientPanel
+class tSupplyDockShipInfo;
+
+class tMetaClientSupplyDockPanel :public tMetaClientPanel
 {
 public:
 	tMetaClientSupplyDockPanel();
@@ -42,13 +44,23 @@ public:
 	void fn_005f53fe( nSwitch::tAsyncProcedure** procedure );
 	void fn_005f5462( nSwitch::tAsyncProcedure** procedure );
 
+	void fn_005f6055();
+
 protected:
 	// +0xd8: the 0x64-byte object whose destructor is 0x004d2636 (tMetaClientShipPanel holds
 	// one at +0xe0). HYPOTHESIS: its place, which only the destructor 0x005f500e shows.
 	fn_004d290d_object	field_d8;
-	// +0x13c to +0x150: not recovered. The constructor stores at +0x144 a new block of three
-	// pointers, each set to 0.
-	int8u	field_13c[0x150 - 0x13c];
+	// +0x13c: not recovered.
+	int8u	field_13c[0x140 - 0x13c];
+	// Named by the assertion text of 0x005f6055. HYPOTHESIS: a smart pointer, as
+	// tMetaClientShipPanel's fEconomyRelayID.
+	tSmartPtr<nSwitch::tAddress>	fShipRelay;
+	// The constructor stores at +0x144 a new block of three pointers, each set to 0; +0x148 is the
+	// index of the ship shown.
+	tSupplyDockShipInfo**	field_144;
+	int32	field_148;
+	// HYPOTHESIS: the number of ships, which 0x005f59f7 checks an index against.
+	int32	field_14c;
 	// +0x150: a tSingleAccessWrapper (its Delete is 0x005f6c0c, then a tOptex at +4) whose
 	// pointee is ended by 0x005580fe. Held as bytes until that class is in a header.
 	int8u	field_150[0x168 - 0x150];
