@@ -7,6 +7,17 @@
 #include "unsorted/tSpriteCntl.h"
 #include "Tiger/tStream.h"
 
+// HYPOTHESIS: the elements' type; writes a vector, its length first, and returns the stream.
+// FUNCTION: STARFLEETOP 0x00685090
+tStream& fn_00685090( tStream& s, const std::vector<void*>& v )
+{
+	unsigned long n = v.size();
+	s << n;
+	for ( unsigned long i = 0; i < n; i++ )
+		s << (unsigned long)v[ i ];
+	return s;
+}
+
 // HYPOTHESIS: reads a vector from the stream and returns the stream.
 tStream& fn_00685140( tStream& s, std::vector<void*>& v );
 

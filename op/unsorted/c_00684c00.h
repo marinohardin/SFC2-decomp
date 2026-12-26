@@ -4,7 +4,7 @@
 #ifndef c_00684c00_h
 #define c_00684c00_h 1
 
-class tObjBase;
+class tVisStateObject;
 class tStream;
 struct tRect;
 
@@ -35,8 +35,8 @@ public:
 	// HYPOTHESIS: takes the global object handed to it when an asset is loaded (0x00686b50,
 	// 0x00697230).
 	void fn_00684cf0( const c_00684c00& x );
-	// HYPOTHESIS: draws the object inside the area (0x006867f0).
-	void fn_00684d30( tObjBase *object, const tRect *area );
+	// Draws the object's frame inside the area (0x006867f0); it reads the state flags at +0x68.
+	void fn_00684d30( tVisStateObject *object, const tRect *area );
 
 	c_00684c00_Element field_00[ 4 ][ 3 ];	// HYPOTHESIS: the two dimensions, from the nested loops
 };

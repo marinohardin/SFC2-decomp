@@ -8,7 +8,7 @@
 
 #include "unsorted/fn_00684500_Tree.h"
 #define TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x00684a70 expands its base's constructor
-
+#define TVISSTATEOBJECT_STATE_MEMBERS 1	// tObjBase's slot 15 returns a bool
 
 
 
@@ -184,4 +184,74 @@ void c_00684c00::fn_00684cf0( const c_00684c00& x )
 		for ( int j = 0; j < 3; j++ )
 			if ( field_00[ i ][ j ].fn_IsSet() )
 				field_00[ i ][ j ] = x.field_00[ i ][ j ];
+}
+
+#include "unsorted/tSurface.h"
+
+// HYPOTHESIS: an inline of the original's: a word without the top bit is an index of eight bits.
+static inline unsigned short fn_ElementColor( unsigned int color )
+{
+	return (unsigned short)( ( color & 0x80000000 ) ? color : ( color & 0xff ) );
+}
+
+// FUNCTION: STARFLEETOP 0x00684d30
+void c_00684c00::fn_00684d30( tVisStateObject *object, const tRect *area )
+{
+	tRect rect( object->field_34 );
+	tSurface *surface = object->field_14;
+	if ( !surface )
+		return;
+
+	int state = 0;
+	if ( object->vfunction14() )
+		state = 2;
+	else
+	{
+		if ( object->vfunction16() || (unsigned char)object->vfunction10() )
+			state = 3;
+		if ( object->field_68 & 0x10 )
+			state = 1;
+	}
+
+	tRect r( object->field_34 );
+	const unsigned int *colors = (const unsigned int *)field_00[ state ];
+	surface->fn_006755b0( fn_ElementColor( colors[ 0 ] ), &rect, area, 1, 0, 0 );
+	if ( state == 1 )
+	{
+		r.right--;
+		r.bottom--;
+		surface->fn_006757f0( 0, r.right, r.top, r.left, r.top, 1, area );
+		surface->fn_006757f0( 0, r.left, r.top, r.left, r.bottom, 1, area );
+		r.left++;
+		r.top++;
+		r.right--;
+		r.bottom--;
+		unsigned int color = *(const unsigned int *)&field_00[ 1 ][ 1 ];
+		surface->fn_006757f0( fn_ElementColor( color ), r.right, r.top, r.left, r.top, 1, area );
+		surface->fn_006757f0( fn_ElementColor( color ), r.left, r.top, r.left, r.bottom, 1, area );
+		r.right++;
+		r.bottom++;
+		color = *(const unsigned int *)&field_00[ 1 ][ 2 ];
+		surface->fn_006757f0( fn_ElementColor( color ), r.right, r.bottom, r.left, r.bottom, 1, area );
+		surface->fn_006757f0( fn_ElementColor( color ), r.right, r.top, r.right, r.bottom, 1, area );
+	}
+	else
+	{
+		r.right -= 2;
+		r.bottom -= 2;
+		unsigned int color = colors[ 1 ];
+		surface->fn_006757f0( fn_ElementColor( color ), r.right, r.top, r.left, r.top, 1, area );
+		surface->fn_006757f0( fn_ElementColor( color ), r.left, r.top, r.left, r.bottom, 1, area );
+		r.left++;
+		r.top++;
+		color = colors[ 2 ];
+		surface->fn_006757f0( fn_ElementColor( color ), r.right, r.bottom, r.left, r.bottom, 1, area );
+		surface->fn_006757f0( fn_ElementColor( color ), r.right, r.top, r.right, r.bottom, 1, area );
+		r.left--;
+		r.top--;
+		r.right++;
+		r.bottom++;
+		surface->fn_006757f0( 0, r.right, r.bottom, r.left, r.bottom, 1, area );
+		surface->fn_006757f0( 0, r.right, r.top, r.right, r.bottom, 1, area );
+	}
 }
