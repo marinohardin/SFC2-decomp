@@ -143,3 +143,110 @@ void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 		break;
 	}
 }
+
+// Draws a 16-bit image of runs, blended by the image's opacity (field_0c, 0 to 255). The rows' offsets
+// come first, then the runs: a count, with 0x4000 for one repeated pixel and 0x8000 for a gap.
+// HYPOTHESIS: not exact (94%): in the last loop, which blends a run of different pixels, the original
+// loads the opacity through cx, then the source pixel, then the old one; this loads the opacity
+// through si and the old pixel first. The rest of the function is the same.
+// FUNCTION: STARFLEETOP 0x00695510
+void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip )
+{
+	int *offsets = (int *)image->field_14;
+	unsigned short *data = (unsigned short *)( offsets + image->field_02 );
+	int row = top;
+	int stride = ( (unsigned int)pitch >> 1 ) - right + left;
+	if ( flip )
+	{
+		row = height - top - 1;
+		stride = -stride;
+	}
+
+	unsigned short *dst = (unsigned short *)( (char *)pixels + row * pitch ) + left;
+
+	for ( int j = top; j < bottom; j++ )
+	{
+		unsigned short *src = data + offsets[ j - y ];
+		int count;
+		for ( int i = x; i < right; i += count )
+		{
+			int repeat = *src & 0x4000;
+			int gap = *src & 0x8000;
+			count = *src & 0x3fff;
+			src++;
+			int end = i + count;
+			if ( end >= left )
+			{
+				int start;
+				int n;
+				if ( i < left )
+				{
+					start = left - i;
+					if ( !repeat )
+						src += start;
+				}
+				else
+					start = 0;
+				if ( end > right )
+					count = right - i;
+
+				if ( !gap && image->field_0c )
+				{
+					if ( repeat )
+					{
+						if ( image->field_0c == 255 )
+						{
+							for ( n = start; n < count; n++ )
+								*dst++ = *src;
+						}
+						else
+						{
+							int red = ( ( *src >> 10 ) & 0x1f ) * image->field_0c >> 8;
+							int green = ( ( *src >> 5 ) & 0x1f ) * image->field_0c >> 8;
+							int blue = ( *src & 0x1f ) * image->field_0c >> 8;
+							unsigned short rest = 255 - image->field_0c;
+							for ( n = start; n < count; n++ )
+							{
+								*dst = ( ( ( ( *dst >> 10 ) & 0x1f ) * rest >> 8 ) + red ) << 10
+									| ( ( ( ( *dst >> 5 ) & 0x1f ) * rest >> 8 ) + green ) << 5
+									| ( ( ( *dst & 0x1f ) * rest >> 8 ) + blue );
+								dst++;
+							}
+						}
+						src++;
+					}
+					else if ( image->field_0c == 255 )
+					{
+						n = count - start;
+						memcpy( dst, src, n * 2 );
+						dst += n;
+						src += n;
+					}
+					else
+					{
+						for ( n = start; n < count; n++ )
+						{
+							dst++;
+							short alpha = image->field_0c;
+							unsigned short rest = 255 - alpha;
+							unsigned int color = *src;
+							unsigned int old = dst[ -1 ];
+							dst[ -1 ] = ( ( (int)( ( color >> 10 ) & 0x1f ) * alpha >> 8 ) + ( (int)( ( old >> 10 ) & 0x1f ) * rest >> 8 ) ) << 10
+								| ( ( (int)( ( color >> 5 ) & 0x1f ) * alpha >> 8 ) + ( (int)( ( old >> 5 ) & 0x1f ) * rest >> 8 ) ) << 5
+								| ( ( (int)( color & 0x1f ) * alpha >> 8 ) + ( (int)( old & 0x1f ) * rest >> 8 ) );
+							src++;
+						}
+					}
+				}
+				else
+					dst += count - start;
+			}
+			else if ( !repeat )
+				src += count;
+			else if ( !gap )
+				src++;
+		}
+		dst += stride;
+	}
+}
