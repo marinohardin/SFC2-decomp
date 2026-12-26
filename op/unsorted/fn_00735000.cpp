@@ -3,6 +3,17 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// HYPOTHESIS: the two factory callers pass sizes, flags and a possible
+// parent pool. The types of the trailing zero arguments are unknown.
+char *__fastcall fn_00735250(unsigned long, unsigned long, unsigned long, unsigned long,
+	char *, unsigned long, unsigned long, unsigned long, unsigned long);
+
+// FUNCTION: STARFLEETOP 0x00735170
+char *__stdcall fn_00735170(unsigned long flags)
+{
+	return fn_00735250(0x18, 0, 0, flags, 0, 0, 0, 0, 0);
+}
+
 // HYPOTHESIS: the count at +0xd8 indexes pairs of words starting at +0x10.
 // FUNCTION: STARFLEETOP 0x00735bf0
 void __fastcall fn_00735bf0(char *stack, unsigned long *result)
