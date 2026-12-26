@@ -12,6 +12,32 @@ int __fastcall fn_00734150(void *memory)
 	return fn_00734160(0, memory);
 }
 
+#include <string.h>
+
+int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned long flags);
+char *__fastcall fn_00733e20(char *pool, unsigned long size, unsigned long flags);
+unsigned long __fastcall fn_00734810(void *memory);
+
+// HYPOTHESIS: resize in place if possible, otherwise move the preserved prefix.
+// FUNCTION: STARFLEETOP 0x00734420
+char *__fastcall fn_00734420(char *pool, char *block, unsigned long size, unsigned long flags)
+{
+	if (pool)
+		pool = (pool[0x2a] & 0x11) ? *(char **)(pool + 0xd0) : 0;
+	if (fn_007344b0(pool, block, size, flags))
+		return block;
+	char *result = fn_00733e20(pool, size, flags);
+	if (result)
+	{
+		unsigned long oldSize = fn_00734810(block);
+		if (size >= oldSize)
+			size = oldSize;
+		memcpy(result, block, size);
+		fn_00734160(pool, block);
+	}
+	return result;
+}
+
 // HYPOTHESIS: the allocation size includes a 16-byte header. The pointer arrives in ecx.
 // FUNCTION: STARFLEETOP 0x00734810
 unsigned long __fastcall fn_00734810(void *memory)
