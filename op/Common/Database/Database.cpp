@@ -1,16 +1,23 @@
 // Common/Database/Database.cpp
-
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#include "Tiger/tstring.h"
 #include <time.h>
-
+#include <algorithm>
+#include <typeinfo>
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "Common/Database/DatabaseObjectUpdate.h"
+#include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
+#include "Common/OSVersion.h"
 #include "Common/Thread/ThreadPool.h"
+#include "Common/Thread/WaitForObject.h"
 #include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/fn_00571a58_owner.h"
 #include "unsorted/fn_00706890_Tree.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_007133b0_tree.h"
-
+#include "unsorted/nDatabase__tAccessViolationOnNonLockedObject.h"
 inline tOptex::~tOptex()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
@@ -84,12 +91,17 @@ template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
 {}
 
-// The library's pop_back; the lock entries have no destructor to run.
+// The library's pop_back; the destroy leaves no code, since the lock entries have no destructor.
 template< class _Ty, class _A >
 inline void std::deque<_Ty, _A>::pop_back()
 {
 	if( !empty() )
 	{
+		size_type _Newoff = _Offset + _Size - 1;
+		size_type _Block = _Newoff / ( 4096 / sizeof( _Ty ) );
+		if( _Mapsize <= _Block )
+			_Block -= _Mapsize;
+		_Alval.destroy( _Map[ _Block ] + _Newoff % ( 4096 / sizeof( _Ty ) ) );
 		if( --_Size == 0 )
 		{
 			_Offset = 0;
@@ -189,6 +201,40 @@ template<> inline void fn_007061d0_tree::_Init()
 	( (fn_00703be0_tree *)this )->init();
 }
 
+// MATCH-ONLY: the vector of objects reaches three bodies the original's linker shares between its
+// vectors of pointers, by the names they carry in the symbol table: the destructor (0x00571a7a), the
+// insert of m copies (0x005de471) and size (0x00677940).
+typedef std::vector< nDatabase::tDatabaseObject* > tObjectVector;
+class tCoopThread;
+typedef std::vector< tCoopThread* > tCoopThreadVector;
+template<> tCoopThreadVector::size_type tCoopThreadVector::size() const;
+
+template<> inline tObjectVector::~vector()
+{
+	( (fn_005717f7_vector *)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
+template<> inline void tObjectVector::resize( size_type _N, nDatabase::tDatabaseObject* const& _X )
+{
+	if ( size() < _N )
+		( (fn_00571a58_owner *)this )->fn_005de471( (fn_00571a58_inner *)end(), _N - size(), (int)&_X );
+	else if ( _N < ( (tCoopThreadVector *)this )->size() )
+		erase( begin() + _N, end() );
+}
+
+// MATCH-ONLY: the vector's _Destroy by the name the symbol table knows the folded copy
+// (0x006dfe40) under, for the push_back in AddObjectToDBIndex (0x00705900).
+class fn_00705900_vector : public tCoopThreadVector
+{
+public:
+	void	destroyRange( iterator _F, iterator _L )	{ _Destroy( _F, _L ); }
+};
+
+template<> __forceinline void tObjectVector::_Destroy( iterator _F, iterator _L )
+{
+	( (fn_00705900_vector *)this )->destroyRange( (tCoopThread **)_F, (tCoopThread **)_L );
+}
+
 namespace nDatabase
 {
 
@@ -286,6 +332,327 @@ const tDatabaseObject* tDatabase::GetObjectA( const tID& id ) const
 		return (*it).second;
 
 	return NULL;
+}
+
+}
+
+// HYPOTHESIS: Enter, TryEnter and Wait are inline (Flush expands all three) but defined only
+// here, after GetObjectA, which still calls the out-of-line Enter.
+inline bool tOptex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void tOptex::Wait()
+{
+	::WaitForSingleObject( fEvent, INFINITE );
+}
+
+inline void tOptex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x00704290
+void tDatabase::Flush()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	fDatabaseStorage->Flush();
+}
+
+// FUNCTION: STARFLEETOP 0x00704420
+void tDatabase::Store( const tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	fDatabaseStorage->Store( pObject->GetID() );
+}
+
+// FUNCTION: STARFLEETOP 0x007045a0
+void tDatabase::Store( const tDatabaseObject& object )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	fDatabaseStorage->Store( object.GetID() );
+}
+
+}
+
+inline bool tOptex::CurThreadOwnsOptex()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( fpSharedInfo->fThreadId == threadId )
+	{
+		return true;
+	}
+
+	return false;
+}
+
+namespace nDatabase
+{
+
+// FUNCTION: STARFLEETOP 0x00704720
+void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tDatabaseObject* pActualObject = field_2c[ pObject->GetID() ];
+
+// MATCH-ONLY: the throws carry lines 223, 228 and 230 in the exe.
+#line 223
+	validate_throw( pActualObject != NULL, nException::tBaseException( "Attempt to delete DB object failed because is was not in the master list (deleted already?)!", __FILE__, __LINE__ ) );
+	pActualObject->AddReference();
+
+	try
+	{
+		validate_throw( pActualObject->IsLocked(), nException::tBaseException( "Attempt to delete DB object failed because is was not locked!", __FILE__, __LINE__ ) );
+		const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
+		validate_throw( allocID != kInvalidAllocatorID, nException::tBaseException( "Attempt to delete DB object failed allocID was invalid", __FILE__, __LINE__ ) );
+#line 494
+
+		std::vector< tDatabaseObject* >& objects = field_18[ allocID ];
+		std::vector< tDatabaseObject* >::iterator end = std::remove( objects.begin(), objects.end(), pActualObject );
+		objects.resize( end - objects.begin() );
+
+		fDatabaseStorage->Free( pActualObject->GetID() );
+		UnLock( pActualObject->GetID() );
+		field_2c.erase( pActualObject->GetID() );
+
+		pObject->RemoveFromDB();
+	}
+	catch( ... )
+	{
+		pActualObject->RemoveReference();
+		throw;
+	}
+
+	pActualObject->RemoveReference();
+}
+
+// FUNCTION: STARFLEETOP 0x00704a10
+void tDatabase::Lock( tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+	int32u lockID = fNextLockID++;
+	guard.Leave();
+
+	tThreadEvent* pLockEvent = pObject->GetLockEvent();
+
+	do
+	{
+		if( fSingleThreaded && pObject->IsLocked() )
+		{
+			tThreadPool::Instance()->EmptyWorkQue( true );
+		}
+		else
+		{
+// MATCH-ONLY: the validate carries line 279 in the exe.
+#line 279
+			validate( fAccess.CurThreadOwnsOptex() == false );
+#line 535
+			tWaitForObject::Wait( *pLockEvent, INFINITE );
+		}
+	} while( pObject->Lock( lockID ) == false );
+
+	RecordLock( lockID, pObject );
+}
+
+// FUNCTION: STARFLEETOP 0x00704fa0
+void tDatabase::RecordLock( int32u lockID, tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tLockInfo lockInfo( lockID, time( NULL ) + 300, pObject );
+
+	bool needsSort = false;
+	if( fLocks.size() > 0 && !( fLocks.back() < lockInfo ) )
+		needsSort = true;
+
+	fLocks.push_back( lockInfo );
+
+	if( needsSort )
+		std::sort( fLocks.begin(), fLocks.end() );
+}
+
+// FUNCTION: STARFLEETOP 0x00705320
+void tDatabase::UnLock( tDatabaseObject* pObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	UnLock( pObject->GetID() );
+}
+
+// FUNCTION: STARFLEETOP 0x007054a0
+void tDatabase::UnLock( const tID& id )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tDatabaseObject* pActualObject = field_2c[ id ];
+// MATCH-ONLY: the validate carries line 447 in the exe.
+#line 447
+	validate( pActualObject );
+#line 577
+
+	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), pActualObject->GetLockID() );
+	if( it != fLocks.end() )
+	{
+		it->field_00 = false;
+		pActualObject->UnLock();
+		CompactLocks();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00705690
+void tDatabase::CompactLocks()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	std::deque< tLockInfo >::iterator it = fLocks.begin();
+	while( it != fLocks.end() && it->field_00 == false )
+	{
+		fLocks.pop_front();
+		it = fLocks.begin();
+	}
+
+	std::deque< tLockInfo >::reverse_iterator rit = fLocks.rbegin();
+	while( rit != fLocks.rend() && rit->field_00 == false )
+	{
+		fLocks.pop_back();
+		rit = fLocks.rbegin();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00705780
+void tDatabase::RecoverObjectFromStorage( tDatabaseObject* pActualObject )
+{
+	tOptex::tGuard guard( &fAccess );
+
+// MATCH-ONLY: the validates carry lines 490, 492 and 493 in the exe.
+#line 490
+	validate( pActualObject );
+	const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
+	validate( allocID != kInvalidAllocatorID );
+	validate( pActualObject->GetID().IsValid() );
+#line 619
+
+	pActualObject->SetLockID( 0 );
+	AddObjectToDBIndex( pActualObject, allocID );
+}
+
+// FUNCTION: STARFLEETOP 0x00705900
+void tDatabase::AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID )
+{
+	field_2c[ pActualObject->GetID() ] = pActualObject;
+	field_18[ allocID ].push_back( pActualObject );
+}
+
+// MATCH-ONLY: the update's lock ID (+0x1c) is read through the accessor the original's linker folded,
+// by the name the symbol table gives it (0x00618920).
+// FUNCTION: STARFLEETOP 0x00705ae0
+void tDatabase::UpdateObject( const tDatabaseObjectUpdate& update, bool unlock )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	tDatabaseObject* pActualObject = field_2c[ update.GetUpdateID() ];
+
+	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), (int32u)( (tString&)update ).fn_00618920() );
+	if( it != fLocks.end() && *it == pActualObject->GetLockID() && it->field_00 )
+	{
+		update.CommitUpdate( pActualObject );
+		Store( pActualObject );
+		if( unlock )
+			UnLock( pActualObject );
+	}
+	else
+	{
+		const type_info& type = typeid( *pActualObject );
+// MATCH-ONLY: the throw carries line 531 in the exe.
+#line 531
+		throw tAccessViolationOnNonLockedObject( type.name(), __FILE__, __LINE__ );
+#line 655
+	}
 }
 
 }

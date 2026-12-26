@@ -138,6 +138,13 @@ tDatabase* tFileDatabaseMgr::Load(int32 index)
     return NULL;
 }
 
+// FUNCTION: STARFLEETOP 0x00709740
+void tFileDatabaseMgr::Delete(const tDatabaseInfo& info)
+{
+    std::string saveDirectory = fField14 + kDatabaseSaveDirectory + "\\" + info.fField0c;
+    DeleteDirectory(saveDirectory.c_str(), true);
+}
+
 // FUNCTION: STARFLEETOP 0x007098a0
 void tFileDatabaseMgr::Delete(int32 index)
 {
