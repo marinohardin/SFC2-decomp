@@ -18,6 +18,160 @@ extern tEntity *g_008e1090[];
 extern signed char g_007a8cb4[];
 extern int g_007a8cbc[];
 
+#include "unsorted/tEntity_Weapon.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tObject_0042772f.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/fn_004e98af_owner.h"
+#include "unsorted/fn_0090bed8_type.h"
+
+extern tEntityMgr g_008e1060;
+extern double g_0090bef0;
+// HYPOTHESIS: the IDs the launchers have fired at in the current step, and that step's time.
+extern std::vector<void*> g_0092f100;
+extern double g_0092f158;
+
+class tObject;
+// Written out in unsorted/fn_00425000.cpp (0x00425ed6).
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
+
+// HYPOTHESIS: the 16-byte record 0x004e98af appends to the ship's list at +0xae0.
+struct fn_004e72fd_elem
+{
+    int field_0;
+    double field_8;
+};
+
+// MATCH-ONLY: the search the launcher's step expands: whether the IDs hold this one.
+inline bool fn_004e72fd_contains(std::vector<void*> &ids, tID id)
+{
+    tID *first = (tID *)ids.begin();
+    tID *last = (tID *)ids.end();
+    for (; first != last; ++first)
+        if (*first == id)
+            return true;
+    return false;
+}
+
+// HYPOTHESIS: the launcher's step. It counts its timers down by the elapsed time (param_1); a
+// plasma I launcher (type 4) then fires at the first of the ship's contacts nearer than 100 that
+// no other torpedo is after.
+// FUNCTION: STARFLEETOP 0x004e72fd
+void tPlasmaLauncher::vfunction39(float param_1)
+{
+    tEntityShip *ship = (tEntityShip *)vfunction33();
+    tRepairableShipSystem::vfunction39(param_1);
+    field_494 -= param_1;
+    if (field_80 == 0 && fWeaponType != 4 && ship->field_874 != 1)
+    {
+        field_c0 += param_1;
+        if (field_c0 >= 9.0f)
+        {
+            field_80 = 1;
+            field_c0 = 9.0f;
+        }
+        field_9c.vfunction3(field_c0 * 0.11111111f);
+    }
+    if (field_488 > 0.0f)
+    {
+        field_488 -= param_1;
+        if (field_488 <= 0.0f)
+        {
+            tBaseWeapon::vfunction80();
+            field_488 = 0.0f;
+        }
+    }
+    if (field_498 > 0.0f)
+    {
+        field_498 -= param_1;
+        if (field_498 <= 0.0f)
+            field_498 = 0.0f;
+    }
+
+    double now = g_00c7c148;
+    if (now - field_4a0 < 100000.0)
+        return;
+    fn_0090be9c_type *source = g_0090be9c;
+    field_4a0 = (double)source->vfunction7() / (double)source->field_20 * 20000.0 + now;
+    if (fWeaponType != 4 || field_494 >= 0.0f)
+        return;
+
+    field_494 = -1.0f;
+    unsigned short charges = fn_004e770a();
+    tEntityShip *owner = (tEntityShip *)vfunction33();
+    if (!owner || !charges || !field_fc)
+        return;
+    if (field_fc == 8)
+        charges--;
+    if (charges <= 0 || vfunction134() != true || owner->vfunction59() != -1 || owner->vfunction32() == true)
+        return;
+
+    int *contacts = owner->field_0x180;
+    if (!contacts)
+        return;
+    int count = owner->field_0x184;
+    if (!count)
+        return;
+    if (g_0090bef0 != g_0092f158)
+    {
+        // MATCH-ONLY: the clock's member (+0x18) read through the object, so that VC6 loads it again.
+        g_0092f158 = *(double *)((char *)&g_0090bed8 + 0x18);
+        // MATCH-ONLY: the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+        std::vector< tObject* > &fired = *(std::vector< tObject* > *)&g_0092f100;
+        fired.erase( fired.begin(), fired.end() );
+    }
+    int team = owner->fTeam;
+    for (int i = 0; i < count; i++)
+    {
+        tEntity *entity = g_008e1060.mFindID(contacts[i]);
+        if (entity && g_008e1060.mGetDistanceFromEntities(owner, entity) < 100.0f)
+        {
+            tEntityShip *other = (tEntityShip *)g_008e1060.fn_0042496f(contacts[i]);
+            if (vfunction132((int)entity) && other
+                && (other->fn_00419c87() || other->field_874 == 1)
+                && !gObject_0090be60->fn_00427623(contacts[i], team))
+            {
+                bool taken = false;
+                // MATCH-ONLY: the cast to tHexPoint; 0x005e8f21 is claimed as its accessor. Here it
+                // returns the last entity of the list.
+                for (tEntity *e = g_008e1060.fn_0055f269();
+                    e && e != (tEntity *)((tHexPoint *)&g_008e1060)->fn_005e8f21(); e = e->fPrev)
+                {
+                    tEntity_Weapon *weapon = g_008e1060.mCastToWeapon(e);
+                    // HYPOTHESIS: the int at +0x1bc is a weapon entity's type, as in 0x004e2cfb.
+                    if (weapon && *(int *)weapon->field_0x1bc == 4)
+                    {
+                        tID id = entity->fID;
+                        if (weapon->vfunction12() == id)
+                        {
+                            taken = true;
+                            break;
+                        }
+                    }
+                }
+                if (!taken)
+                {
+                    if (fn_004e72fd_contains(g_0092f100, entity->fID))
+                        taken = true;
+                }
+                if (!entity->fIsAlive)
+                    taken = true;
+                if (!taken)
+                {
+                    fn_004e72fd_elem record;
+                    record.field_0 = contacts[i];
+                    record.field_8 = now;
+                    ((fn_004e98af_owner *)&owner->field_ae0)->fn_004e98af((int)&record);
+                    vfunction149(0, contacts[i]);
+                    ((tObject_0042772f *)&g_0092f100)->fn_0042772f(contacts[i]);
+                    field_494 = field_48c;
+                    return;
+                }
+            }
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004e770a
 int tPlasmaLauncher::fn_004e770a()
 {
