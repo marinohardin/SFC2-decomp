@@ -91,7 +91,7 @@ nSwitch::tDataHandler::~tDataHandler()
 // The object at +0x7c is declared in a header shared with fn_00725000.cpp, whose vector
 // insert 0x007255c0 calls the same member.
 #include "unsorted/fn_00715500_Object.h"
-
+#include "unsorted/fn_00713f90_owner.h"
 
 
 
@@ -137,7 +137,8 @@ void nSwitch::tDataHandler::fn_0071d170( void )
 // FUNCTION: STARFLEETOP 0x0071d1a0
 tSmartPtr<nSwitch::tAddress> nSwitch::tDataHandler::fn_slot7( void )
 {
-	nSwitch::tSwitch::fn_00713b20();
+	// HYPOTHESIS: 0x00713f90 is a member of the switch that takes the name and the handler.
+	( (fn_00713f90_owner*)nSwitch::tSwitch::fn_00713b20() )->fn_00713f90( (int)&f_7c, (int)this );
 	return fMyAddress;
 }
 
