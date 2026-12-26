@@ -11,21 +11,21 @@
 
 class tObject;
 
-// HYPOTHESIS: the elements of the vector at 0x00c3abe8; the class's name is unknown. Only the
-// destructor (called through 0x0060d7c1) and the members these functions read are declared.
-class fn_0060d7c1_Object
-{
-public:
-	~fn_0060d7c1_Object();
+#include "unsorted/fn_0060d7c1_Object.h"
 
-	char unknown_00[4];
-	std::string m_04;
-	char unknown_14[0x44 - 0x14];
-	int m_44;
-	unsigned int m_48;
-	char unknown_4c[0x7c - 0x4c];
-	int m_7c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a global vector; the element type is taken from the erase its clear calls.
 // FUNCTION: STARFLEETOP 0x0060d529
