@@ -101,12 +101,15 @@ public:
 	~fn_005db910_owner();
 	// HYPOTHESIS: 0x005db524 gives its result to the campaign info as a text.
 	std::string fn_005db88a();
-	// HYPOTHESIS: the return types of the next two are those 0x0046062e uses.
+	// HYPOTHESIS: the return type is the one 0x0046062e uses.
 	std::string fn_005db8d3();
 	unsigned long fn_005db910();
-	long fn_005db919();
+	// 0x005dba35 compares two results as unsigned numbers.
+	unsigned long fn_005db919();
 	// HYPOTHESIS: whether two entries are the same server.
 	bool fn_005db922( fn_005db910_owner& other );
+	// HYPOTHESIS: whether this server sorts before the other one.
+	bool fn_005dba35( fn_005db910_owner& other );
 	// HYPOTHESIS: returns the campaign info, as 0x0046062e uses it.
 	tCampaignInfo* fn_0060a827();
 
@@ -380,7 +383,44 @@ bool fn_005db910_owner::fn_005db922( fn_005db910_owner& other )
 	return false;
 }
 
-// MATCH-ONLY: the library's copy constructor of this vector, written out so that it has a
+// Orders two servers by name, by the next text, by the two numbers, then by the campaign info.
+// FUNCTION: STARFLEETOP 0x005dba35
+bool fn_005db910_owner::fn_005dba35( fn_005db910_owner& other )
+{
+	if( fn_005db88a() != other.fn_005db88a() )
+	{
+		if( fn_005db88a() < other.fn_005db88a() )
+			return true;
+		return false;
+	}
+	if( fn_005db8d3() != other.fn_005db8d3() )
+	{
+		if( fn_005db8d3() < other.fn_005db8d3() )
+			return true;
+		return false;
+	}
+	if( fn_005db910() != other.fn_005db910() )
+	{
+		if( fn_005db910() < other.fn_005db910() )
+			return true;
+		return false;
+	}
+	if( fn_005db919() != other.fn_005db919() )
+	{
+		if( fn_005db919() < other.fn_005db919() )
+			return true;
+		return false;
+	}
+	if( !m_04.fn_0054a075( *other.fn_0060a827() ) )
+	{
+		if( m_04.fn_0054a27f( *other.fn_0060a827() ) )
+			return true;
+		return false;
+	}
+	return false;
+}
+
+// MATCH-ONLY: the library's copy constructor of this vector,written out so that it has a
 // definition to carry its address.
 // FUNCTION: STARFLEETOP 0x005dbc24
 template<>

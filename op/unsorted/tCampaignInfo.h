@@ -53,6 +53,8 @@ public:
     void fn_0054a04e(const std::string &text);
     // HYPOTHESIS: 0x005db922 compares the campaign infos of two servers with it.
     bool fn_0054a075(const tCampaignInfo &other);
+    // HYPOTHESIS: 0x005dba35 orders the campaign infos of two servers with it.
+    bool fn_0054a27f(const tCampaignInfo &other);
 
     std::string m_48;
     std::string m_58;
