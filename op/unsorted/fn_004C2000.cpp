@@ -57,6 +57,13 @@ void fn_004cf594_class::fn_004c2288()
 }
 
 #include "unsorted/fn_004c229e_owner.h"
+#include "unsorted/tDropItem.h"
+
+// FUNCTION: STARFLEETOP 0x004c2292
+fn_004c2095_twin::fn_004c2095_twin()
+	: m_00()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x004c229e
 fn_004c229e_owner * fn_004c229e_owner::fn_004c229e(int a1)

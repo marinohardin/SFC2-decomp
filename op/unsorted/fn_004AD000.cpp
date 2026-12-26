@@ -7,6 +7,8 @@
 #include "unsorted/tEntity.h"
 #include "unsorted/tObject_0096ed60.h"
 #include <float.h>
+#include <list>
+#include "unsorted/fn_00510a85_object.h"
 
 using namespace tState_Namespace_Tactical;
 
@@ -200,6 +202,16 @@ void tState_Tactical::fn_004ada57()
 			fn_004ad78d();
 		}
 	}
+}
+
+// The range erase is 0x00450bff; unsorted/fn_0045092A.cpp defines it.
+template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );
+
+// FUNCTION: STARFLEETOP 0x004adc89
+void fn_00510a85_object::fn_004adc89()
+{
+	std::list<int> *queue = (std::list<int> *)this;
+	queue->erase( queue->begin(), queue->end() );
 }
 
 // HYPOTHESIS: the one camera manager; its name is not known.
