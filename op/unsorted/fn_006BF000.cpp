@@ -458,3 +458,103 @@ void fn_006bfdb0(void **connection, fn_006bfc20_entry *entry)
 	entry->data = 0;
 	free(entry);
 }
+
+// HYPOTHESIS: peer[0] is a connection state, peer[3] the profile ID,
+// and the buffers at +0x18 and +0x38 hold incoming and outgoing text.
+int fn_006c07a0(void **connection, int *peer);
+int fn_006ba8b0(void **connection, SOCKET socket, int *state);
+int fn_006bde20(void **connection, int id, int **profile);
+int fn_006be010(int *profile);
+void fn_006bdea0(void **connection, int *profile);
+int fn_006beac0(void **connection, SOCKET socket, void *buffer, int *count, int *closed, const char *tag);
+int fn_006bebe0(void **connection, SOCKET socket, void *buffer, int *closed, int flag, const char *tag);
+int fn_006c0750(void **connection, int *peer);
+
+// FUNCTION: STARFLEETOP 0x006bfe60
+int fn_006bfe60(void **connection, int *peer)
+{
+	int *state = (int *)*connection;
+	int result;
+	int closed;
+	int status;
+	int count;
+	int *profile;
+	int *other;
+	int release;
+	char *end;
+
+	switch (peer[0]) {
+	case 102:
+		result = fn_006c07a0(connection, peer);
+		if (result)
+			return result;
+		break;
+	case 103:
+		result = fn_006ba8b0(connection, peer[2], &status);
+		if (result)
+			return result;
+		if (status == 4)
+			goto failed;
+		if (status != 3)
+			break;
+		release = 1;
+		if (!fn_006bde20(connection, peer[3], &profile))
+			goto failed;
+		fn_006bea60(connection, peer + 14, "\\auth\\");
+		fn_006bea60(connection, peer + 14, "\\pid\\");
+		fn_006bea90(connection, peer + 14, state[0x188 / 4]);
+		fn_006bea60(connection, peer + 14, "\\nick\\");
+		fn_006bea60(connection, peer + 14, (char *)state + 0x10c);
+		fn_006bea60(connection, peer + 14, "\\sig\\");
+		fn_006bea60(connection, peer + 14, (char *)profile[6]);
+		fn_006bea60(connection, peer + 14, "\\final\\");
+		for (other = (int *)state[0x418 / 4]; other; other = (int *)other[20]) {
+			if (other[3] == peer[3] && other != peer && other[0] <= 103)
+				release = 0;
+		}
+		if (release) {
+			free((void *)profile[6]);
+			profile[6] = 0;
+			if (fn_006be010(profile))
+				fn_006bdea0(connection, profile);
+		}
+		peer[0] = 104;
+		break;
+	case 104:
+		result = fn_006beac0(connection, peer[2], peer + 6, &count, &closed, "PR");
+		if (result)
+			return result;
+		end = strstr((char *)peer[6], "\\final\\");
+		if (end) {
+			*end = 0;
+			if (!strncmp((char *)peer[6], "\\anack\\", 7)) {
+				if (++peer[5] > 1) {
+					fn_006baac0(connection, "Error getting buddy authorization.");
+					return 3;
+				}
+				result = fn_006c0750(connection, peer);
+				if (result)
+					return result;
+			}
+			else if (strncmp((char *)peer[6], "\\aack\\", 6)) {
+				fn_006baac0(connection, "Error parsing buddy message.");
+				return 3;
+			}
+			peer[0] = 105;
+			peer[8] = 0;
+		}
+		break;
+	}
+	if (peer[16] > 0) {
+		result = fn_006bebe0(connection, peer[2], peer + 14, &closed, 1, "PR");
+		if (result)
+			return result;
+		if (closed)
+			peer[0] = 106;
+	}
+	return 0;
+
+failed:
+	fn_006baac0(connection, "Error connecting to a peer.");
+	return 3;
+}
