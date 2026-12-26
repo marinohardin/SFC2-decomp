@@ -29,3 +29,29 @@ int fn_006bb690(void **connection)
 		state[0x1bc / 4] = 2;
 	return 0;
 }
+
+int fn_006be010(int *profile);
+void fn_006bdea0(void **connection, int *profile);
+
+// FUNCTION: STARFLEETOP 0x006bb700
+int fn_006bb700(void **connection, int *profile, void *param)
+{
+	if (profile[2]) {
+		free((void *)((int *)profile[2])[2]);
+		((int *)profile[2])[2] = 0;
+		free((void *)((int *)profile[2])[3]);
+		((int *)profile[2])[3] = 0;
+		free((void *)profile[2]);
+		profile[2] = 0;
+	}
+	free((void *)profile[4]);
+	profile[4] = 0;
+	free((void *)profile[6]);
+	profile[6] = 0;
+	profile[5] = 0;
+	if (fn_006be010(profile)) {
+		fn_006bdea0(connection, profile);
+		return 0;
+	}
+	return 1;
+}
