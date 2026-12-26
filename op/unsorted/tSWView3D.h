@@ -65,10 +65,8 @@ public:
 	// tView3D declares vfunction8 returning bool; declared non-virtual to add no slot.
 	void *mDispose();    // 0x0069fcf0, drops a reference to the shared instance
 
-	// Members the virtuals above call: not virtual, read and write this class's fields.
-	void fn_006adf80(int, void *, void *, void *);    // 0x006adf80, draws a triangle: a texture slot and three vertices
-
 private:
+	void mDrawTriangle(int, tPolyVtx &, tPolyVtx &, tPolyVtx &);    // 0x006adf80, a texture slot and three vertices
 	void mSetPixelFormat(const tGLPixFmt &);    // 0x006b11a0, copies a tGLPixFmt into field_5f6c
 	unsigned char mInit(void *, void *, int, int, const tGLRectI *, unsigned char, unsigned char);    // 0x0069f600, opens the view for mInitFullscreen and mInitWindowed
 
