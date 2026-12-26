@@ -20,6 +20,17 @@ void __fastcall fn_0072f7b0(char *pool, char *entry)
 	*(char **)(pool + 0x1c) = entry;
 }
 
+// HYPOTHESIS: the argument in edx supplies the flag at +0x14.
+// FUNCTION: STARFLEETOP 0x0072fcb0
+unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags)
+{
+	*(unsigned long *)(entry + 0x0c) = 0;
+	*(unsigned long *)(entry + 0x10) = 0;
+	*(unsigned short *)(entry + 8) = 1;
+	entry[0x14] = flags & 2;
+	return 0;
+}
+
 // HYPOTHESIS: a region with a 40-byte header. The result is returned in ax.
 // FUNCTION: STARFLEETOP 0x0072ff90
 unsigned short __fastcall fn_0072ff90(char *region, unsigned long size)
