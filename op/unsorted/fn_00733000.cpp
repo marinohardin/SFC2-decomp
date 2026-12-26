@@ -36,6 +36,20 @@ extern char g_0088e474[][36];
 
 extern DWORD g_00c7fe74;
 
+extern DWORD g_00c7fe70;
+
+// FUNCTION: STARFLEETOP 0x00733510
+DWORD fn_00733510()
+{
+	if (!g_00c7fe70)
+	{
+		SYSTEM_INFO info;
+		GetSystemInfo(&info);
+		g_00c7fe70 = info.dwNumberOfProcessors;
+	}
+	return g_00c7fe70;
+}
+
 // FUNCTION: STARFLEETOP 0x00733560
 int fn_00733560()
 {
