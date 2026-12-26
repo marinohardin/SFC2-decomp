@@ -22,7 +22,8 @@ public:
 	virtual long __stdcall v6();
 	virtual long __stdcall v7( int a, int b );
 	virtual long __stdcall v8( int a );
-	virtual long __stdcall v9();
+	// HYPOTHESIS: slot 9 fits IDirectPlay4::DestroyPlayer (player); "DestroyPlayer failed".
+	virtual long __stdcall DestroyPlayer( unsigned long player );
 	virtual long __stdcall v10();
 	virtual long __stdcall v11();
 	// HYPOTHESIS: slot 12 fits IDirectPlay4::EnumPlayers (session, callback, context, flags);
@@ -39,7 +40,8 @@ public:
 	virtual long __stdcall v19();
 	// HYPOTHESIS: slot 20 fits IDirectPlay4::GetPlayerData (player, data, size, flags).
 	virtual long __stdcall GetPlayerData( int player, void* pData, unsigned long* pSize, unsigned long flags );
-	virtual long __stdcall v21();
+	// HYPOTHESIS: slot 21 fits IDirectPlay4::GetPlayerName (player, data, size).
+	virtual long __stdcall GetPlayerName( int player, void* pData, unsigned long* pSize );
 	// HYPOTHESIS: slot 22 fits IDirectPlay4::GetSessionDesc (data, size); 0x8877001e is DPERR_BUFFERTOOSMALL.
 	virtual long __stdcall GetSessionDesc( void* pData, unsigned long* pSize );
 	virtual long __stdcall v23();
@@ -52,7 +54,8 @@ public:
 	virtual long __stdcall v28();
 	// HYPOTHESIS: slot 29 fits IDirectPlay4::SetPlayerData (player, data, size, flags).
 	virtual long __stdcall SetPlayerData( int player, void* pData, unsigned long size, unsigned long flags );
-	virtual long __stdcall v30();
+	// HYPOTHESIS: slot 30 fits IDirectPlay4::SetPlayerName (player, name, flags).
+	virtual long __stdcall SetPlayerName( int player, void* pName, unsigned long flags );
 	// HYPOTHESIS: slot 31 fits IDirectPlay4::SetSessionDesc (data, flags).
 	virtual long __stdcall SetSessionDesc( void* pDesc, unsigned long flags );
 	virtual long __stdcall v32();

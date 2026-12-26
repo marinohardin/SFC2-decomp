@@ -4,13 +4,21 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
-#define fn_006141b0_class_RECORD	// MATCH-ONLY: for 0x00615140
+#include <malloc.h>
+#include "unsorted/fn_0060fd00_tree.h"
+// MATCH-ONLY: the shared _Erase (0x00613280) and erase (0x00612e70) 0x00615a00 calls, declared as
+// specializations, so that VC6 calls them and emits no copy of them.
+template<> void fn_0060fd00_imp::_Erase( _Nodeptr _X );
+template<> fn_0060fd00_imp::iterator fn_0060fd00_imp::erase( iterator _P );
+#define fn_006141b0_class_RECORD	// MATCH-ONLY: for 0x00615140 and 0x00615a00
 #include "unsorted/fn_0060f950_Object.h"
 #include "unsorted/fn_00616000_DirectPlayHolder.h"
 #include "unsorted/fn_00616000_DirectPlayObject.h"
 #include "unsorted/fn_00616000_Error.h"
 #include "unsorted/fn_00614460_Error.h"
 #include "unsorted/fn_00616d30_Data.h"
+#include "unsorted/fn_006166c0_Name.h"
+#include "unsorted/fn_00672780_tree.h"
 #include "Common/DataStore/Streamable.h"
 #include <dplay.h>
 
@@ -154,6 +162,164 @@ void fn_0060f950_Object::fn_00615390( int a )
 		fn_00617140( &field_70 );
 	}
 	field_08.m_0 = g_007bb028;
+}
+
+// HYPOTHESIS: the map at +0x80 again, whose key is a player's id.
+// MATCH-ONLY: the library's find and erase of a key, on the tree whose _Erase and erase the original
+// shares; the bounds are 0x00672780 and 0x006727b0, the increment is 0x00613c70.
+class fn_00615a00_map : public fn_0060fd00_imp
+{
+public:
+	__forceinline iterator	lower( const unsigned long& key )
+	{
+		return iterator( (_Nodeptr)( (fn_00672780_tree *)this )->fn_00672780( key ) );
+	}
+	__forceinline iterator	upper( const unsigned long& key )
+	{
+		return iterator( (_Nodeptr)( (fn_00672780_tree *)this )->fn_006727b0( key ) );
+	}
+	__forceinline iterator	findKey( const unsigned long& key )
+	{
+		iterator _P = lower( key );
+		return ( _P == end() || key < ( (fn_00672780_node *)_P._Mynode() )->m0c ? end() : _P );
+	}
+	static __forceinline void	inc( iterator& it ) { ( (fn_00613c70_tree::iterator *)&it )->_Inc(); }
+	static __forceinline iterator	postInc( iterator& it )
+	{
+		iterator _Tmp = it;
+		inc( it );
+		return _Tmp;
+	}
+	__forceinline void	eraseNodes( _Nodeptr _X )
+	{
+		for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+		{
+			_Erase( _Right( _Y ) );
+			_Y = _Left( _Y );
+			_Freenode( _X );
+		}
+	}
+	__forceinline iterator	eraseRange( iterator _F, iterator _L )
+	{
+		if ( size() == 0 || _F != begin() || _L != end() )
+		{
+			while ( _F != _L )
+				erase( postInc( _F ) );
+			return _F;
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+			return begin();
+		}
+	}
+	__forceinline size_type	eraseKey( const unsigned long& key )
+	{
+		iterator last = upper( key );
+		iterator first = lower( key );
+		size_type _N = 0;
+		iterator _F = first;
+		for ( ; _F != last; inc( _F ) )
+			++_N;
+		eraseRange( first, last );
+		return _N;
+	}
+};
+
+// HYPOTHESIS: every byte agrees; the one difference is the name of the callee 0x006141b0, claimed as
+// ~fn_006141b0_class, where a library match names it ~twVolume.
+// FUNCTION: STARFLEETOP 0x00615a00
+void fn_0060f950_Object::fn_00615a00( unsigned long player )
+{
+	try
+	{
+		fn_00616000_DirectPlayObject* pObject = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject;
+		if ( pObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		long hr = pObject->DestroyPlayer( player );
+		if ( hr < 0 )
+			throw fn_00614460_Error( hr, "DestroyPlayer failed", fn_00619a20_Context() );
+		if ( player == field_d8.m00 )
+		{
+			field_d8.m00 = 0;
+			field_d8.m04.fn_0060f810( "" );
+			field_d8.m10.fn_0060f810( "" );
+			field_d8.m20.m04 = false;
+			field_d8.m20.m00 = 0;
+		}
+		fn_00615a00_map::iterator it = ( (fn_00615a00_map *)&field_80 )->findKey( player );
+		if ( it != field_80.end() )
+		{
+			delete ( **(fn_00615140_map::iterator *)&it ).second;
+			( (fn_00615a00_map *)&field_80 )->eraseKey( player );
+		}
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+}
+
+// HYPOTHESIS: every byte agrees; the one difference is the name of the stack probe 0x007363f0, which
+// _alloca calls as __alloca_probe and the symbol table has as __chkstk.
+// FUNCTION: STARFLEETOP 0x00615c10
+void fn_0060f950_Object::fn_00615c10( int player, fn_0060f640_str* shortName, fn_0060f640_str* longName )
+{
+	try
+	{
+		unsigned long size;
+		fn_00616000_DirectPlayObject* pObject = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject;
+		if ( pObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		long hr = pObject->GetPlayerName( player, 0, &size );
+		if ( hr == 0x8877001e && size != 0 )
+		{
+			fn_006166c0_Name* pName = (fn_006166c0_Name *)_alloca( size );
+			hr = ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject->GetPlayerName( player, pName, &size );
+			if ( hr == 0 )
+			{
+				shortName->fn_0060f810( pName->fShortName );
+				longName->fn_0060f810( pName->fLongName );
+			}
+		}
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00615d00
+void fn_0060f950_Object::fn_00615d00( int player, fn_0060f640_str* shortName )
+{
+	try
+	{
+		if ( ( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject == 0 )
+			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
+		fn_0060f640_str oldName;
+		fn_0060f640_str longName;
+		fn_00615c10( player, &oldName, &longName );
+		fn_006166c0_Name name = ( (fn_00616000_DirectPlayHolder *)this )->fn_006166c0( (c_004329af_entry *)shortName, (c_004329af_entry *)&longName );
+		( (fn_00616000_DirectPlayHolder *)this )->fDirectPlayObject->SetPlayerName( player, &name, 0 );
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
+	catch ( fn_00614460_Error& e )
+	{
+		fn_006123b0( e.v1() );
+	}
 }
 
 // HYPOTHESIS: adds a player to a group (slot 3 fits IDirectPlay4::AddPlayerToGroup). The bytes

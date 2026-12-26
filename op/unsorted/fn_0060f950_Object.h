@@ -180,8 +180,13 @@ public:
 	// HYPOTHESIS: closes the session: cancels the messages, waits until both message queues are
 	// empty, closes the DirectPlay object and forgets the players and the session's id.
 	void fn_00615390( int a );
-	// HYPOTHESIS: its callees; the types are from its pushes only.
-	void fn_00615a00( int a );
+	// HYPOTHESIS: destroys a player and forgets its record; the map compares the ids unsigned.
+	void fn_00615a00( unsigned long player );
+	// HYPOTHESIS: reads a player's short and long name.
+	void fn_00615c10( int player, fn_0060f640_str* shortName, fn_0060f640_str* longName );
+	// HYPOTHESIS: sets a player's short name and keeps its long one.
+	void fn_00615d00( int player, fn_0060f640_str* shortName );
+	// HYPOTHESIS: the other callees of 0x00615390; the types are from its pushes only.
 	void fn_00617140( std::vector<int>* list );
 	void fn_00617210( fn_0060fdc0_map* players );
 	void fn_0061a610();

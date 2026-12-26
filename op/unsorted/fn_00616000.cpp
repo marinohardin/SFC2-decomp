@@ -138,15 +138,15 @@ struct fn_006161f0_Message
 
 
 
-// HYPOTHESIS: the layout of DirectPlay's DPNAME (size, flags left unwritten, short and long
-// name).
-struct fn_006166c0_Name
-{
-	unsigned long fSize;
-	unsigned long fFlags;
-	const char* fShortName;
-	const char* fLongName;
-};
+#include "unsorted/fn_006166c0_Name.h"
+// The struct is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
 
 #include "unsorted/fn_00616000_LobbyObject.h"
 // The class is in the header above; empty lines keep the line numbers.
