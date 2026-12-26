@@ -26,6 +26,21 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 {
 }
 
+// MATCH-ONLY: the same for the constructor from a plain pointer.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
+	tConstSmartPtr<tnPtr>( pObject )
+{
+}
+
+// MATCH-ONLY: tInterlockedType<long>'s conversion to long, by address: the original calls its copy
+// at 0x007226f0, and VC6 expands the header's here, even when it is declared as a specialization.
+class fn_007226f0_owner
+{
+public:
+	long fn_007226f0() const;
+};
+
 // MATCH-ONLY: the smart pointer assignment from a plain pointer, which the original inlines;
 // SmartPtr.h only declares it.
 template<>
@@ -214,6 +229,11 @@ typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > iJobs;
 // MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
 typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > iSharedMap;
 
+// MATCH-ONLY: the map whose insert (0x0072a490) the original shares, folded, with the directory's
+// map of names; declared as a specialization, so that VC6 calls it and emits no copy of it.
+typedef std::map< nDatabase::tID, nDatabase::tDatabaseObject* > iSharedObjects;
+template<> iSharedObjects::_Pairib iSharedObjects::insert( const iSharedObjects::value_type& value );
+
 // MATCH-ONLY: the map's iterator step, by the copy the original calls.
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
 {
@@ -340,7 +360,8 @@ void tObjectDirectory::fn_slot16( const tUniqueName& name, tDataHandler *handler
 // FUNCTION: STARFLEETOP 0x00728b90
 tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot26( const tUniqueName& name, const tAddress& address )
 {
-	typedef tSingleAccessWrapper< std::map< tUniqueName, fn_00727a40_owner* > >::iPtr iNamesPtr;
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef tSingleAccessWrapper< iNames >::iPtr iNamesPtr;
 	typedef tSingleAccessWrapper< std::vector< tDataHandler* > >::iPtr iHandlersPtr;
 
 	bool isNew = false;
@@ -355,28 +376,27 @@ tSmartPtr<nSwitch::tAddress> tObjectDirectory::fn_slot26( const tUniqueName& nam
 	}
 	fn_00727a40_owner* pNameInfo = entry;
 
-	const fn_00717300_owner& number = (const fn_00717300_owner&)address;
-	if( number.fn_00717300() == f_c0 || number.fn_00717300() == -1 )
+	if( ( (const fn_00717300_owner&)address ).fn_00717300() == ( (const fn_007226f0_owner&)f_c0 ).fn_007226f0() || ( (const fn_00717300_owner&)address ).fn_00717300() == -1 )
 	{
 		iJobs::iPtr handlers = ( (iJobs&)f_114 ).Lock();
-		tDataHandler* object = ( *( (iHandlersPtr&)handlers ).operator->() )[number.fn_00717440()];
+		tDataHandler* object = ( (iHandlersPtr&)handlers )->begin()[( (const fn_00717300_owner&)address ).fn_00717440()];
 		( (iHandlersPtr&)handlers ).Done();
 		if( !object )
 		{
 			nException::tValidationFailed failed( "object", "F:\\Projects\\Taldren\\Projects\\Switch\\ObjectDirectory.cpp", 320 );
 			failed.ReportException();
 		}
-		object->fn_0071d0a0( pNameInfo->fn_00727a40().Get() );
+		object->fn_0071d0a0( pNameInfo->fn_00727a40() );
 	}
 
-	tAddress oldAddress( *pNameInfo->fn_00727a40().Get() );
+	tAddress oldAddress( *pNameInfo->fn_00727a40() );
 	( (fn_00727680_owner*)pNameInfo )->fn_00727680( (int)&name );
 	( (fn_00727690_owner*)pNameInfo )->fn_00727690( (int)&address );
 	( (iNamesPtr&)names ).Done();
 
 	if( !isNew )
 		fn_slot28( oldAddress, pNameInfo );
-	return pNameInfo->fn_00727a40().Get();
+	return static_cast<tAddress*>( pNameInfo->fn_00727a40() );
 }
 
 // FUNCTION: STARFLEETOP 0x007296a0
