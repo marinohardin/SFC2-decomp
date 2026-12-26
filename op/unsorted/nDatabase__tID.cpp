@@ -49,8 +49,20 @@ public:
 	fn_0055c1a4_tree m_0x00;
 };
 
-// HYPOTHESIS: the original sets no exception state for the key while the string of the temporary
-// pair is destroyed; this build sets one.
+// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized with throw() as in
+// unsorted/fn_0055B1D7.cpp: the original sets no exception state before the two strings of
+// 0x0055bfc1 are destroyed.
+template<> inline void std::string::_Tidy( bool _Built ) throw()
+{
+	if ( !_Built || _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0055bfc1
 std::string& fn_0055bfc1_map::fn_0055bfc1( const nDatabase::tID& key )
 {
