@@ -79,6 +79,31 @@ CryptoPP::Integer &CryptoPP::Integer::operator=( const Integer &t )
 	return *this;
 }
 
+// HYPOTHESIS: the same instructions, but the original places the empty-string block before the
+// copying one and this build places it after.
+// FUNCTION: STARFLEETOP 0x0060f810
+fn_0060f640_str &fn_0060f640_str::fn_0060f810( const char * s )
+{
+	if ( m04 )
+	{
+		::operator delete( m04 );
+		m04 = 0;
+	}
+	int length;
+	if ( s && ( length = strlen( s ) ) != 0 )
+	{
+		m04 = new char[length + 1];
+		m08 = length;
+		memcpy( m04, s, length + 1 );
+	}
+	else
+	{
+		m04 = 0;
+		m08 = 0;
+	}
+	return *this;
+}
+
 // HYPOTHESIS: the parameter is unused; its type follows the caller in tNetControl.cpp.
 // FUNCTION: STARFLEETOP 0x0060f880
 c_tNetControl_8D00 *fn_0060f880( int n )
