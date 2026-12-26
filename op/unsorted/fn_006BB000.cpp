@@ -12,6 +12,25 @@ int fn_006ba8b0(void **connection, SOCKET socket, int *state);
 void fn_006baa90(void **connection, int code, const char *message);
 int fn_006bfbb0(void **connection, int result, int fatal);
 
+int fn_006bea60(void **connection, void *buffer, const char *text);
+
+// FUNCTION: STARFLEETOP 0x006bb140
+int fn_006bb140(void **connection)
+{
+	char *state = (char *)*connection;
+	void *buffer = state + 0x1d8;
+	fn_006bea60(connection, buffer, "\\newuser\\");
+	fn_006bea60(connection, buffer, "\\email\\");
+	fn_006bea60(connection, buffer, state + 0x12b);
+	fn_006bea60(connection, buffer, "\\nick\\");
+	fn_006bea60(connection, buffer, state + 0x10c);
+	fn_006bea60(connection, buffer, "\\password\\");
+	fn_006bea60(connection, buffer, state + 0x15e);
+	fn_006bea60(connection, buffer, "\\id\\1");
+	fn_006bea60(connection, buffer, "\\final\\");
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006bb690
 int fn_006bb690(void **connection)
 {
