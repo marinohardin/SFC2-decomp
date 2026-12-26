@@ -12,15 +12,15 @@
 #include "unsorted/tWONMemberCallback.h"
 #include "Common/SmartPtr.h"
 
-// HYPOTHESIS: the class of 0x005d8ab2 is not known; only its callback at +0x12c is read.
-class fn_005d8ab2_owner
-{
-public:
-	void fn_005d8ab2( WONAPI::SmartPtr< WONAPI::AsyncOp > op );
+#include "unsorted/fn_005d8ab2_owner.h"
 
-	char				field_00[ 0x12c ];
-	tCallback<int32>*	field_12c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d8845
 WONAPI::SendMsgOp::SendMsgOp( fn_0046de63_object* data, long param_2 ) :
