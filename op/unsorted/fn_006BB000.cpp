@@ -220,3 +220,19 @@ int fn_006bbbb0(void **connection, const char *nick, const char *email, const ch
 	data[0xdc / 4] = skip;
 	return fn_006bbb40(connection, data, blocking, callback, param);
 }
+
+// FUNCTION: STARFLEETOP 0x006bbd10
+int fn_006bbd10(void **connection, const char *email, int blocking, void *callback, void *param)
+{
+	if (!email || !*email || strlen(email) >= 51) {
+		fn_006baac0(connection, "Invalid e-mail.");
+		return 2;
+	}
+	int *data;
+	int result = fn_006bbaa0(connection, &data, 2);
+	if (result)
+		return result;
+	fn_006ba750((char *)data + 0x47, email, 51);
+	fn_0073a510((char *)data + 0x47);
+	return fn_006bbb40(connection, data, blocking, callback, param);
+}
