@@ -26,13 +26,29 @@ tOptex g_00c399a8;
 #include "unsorted/fn_00607364_holder.h"
 #include "unsorted/tClientChatData.h"
 
-class tSFCFileDatabaseMgr;
+#include "unsorted/tSFCFileDatabaseMgr.h"
 
-// Defined in unsorted/tPanelMgr__tClearOnNextClickScene.cpp (0x0060a84f).
-// MATCH-ONLY: the original sets no unwind state for the temporary; here that takes the throw().
+// MATCH-ONLY: the SDK library's assignment, as unsorted/tPanelMgr__tClearOnNextClickScene.cpp claims it
+// (0x0060a84f), so that this unit's copy is the original's. The original sets no unwind state for the
+// temporary; here that takes the throw().
 namespace std
 {
-template<> auto_ptr<tSFCFileDatabaseMgr>& auto_ptr<tSFCFileDatabaseMgr>::operator=( const auto_ptr<tSFCFileDatabaseMgr>& other ) throw();
+template<> inline auto_ptr<tSFCFileDatabaseMgr>& auto_ptr<tSFCFileDatabaseMgr>::operator=( const auto_ptr<tSFCFileDatabaseMgr>& other ) throw()
+{
+	if( _Ptr != other.get() )
+	{
+		if( _Owns )
+			delete _Ptr;
+		_Owns = other._Owns;
+		_Ptr = other.release();
+	}
+	else if( other._Owns )
+	{
+		_Owns = true;
+		other.release();
+	}
+	return *this;
+}
 }
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.

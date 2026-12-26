@@ -52,4 +52,7 @@ std::vector< tHexPoint >::~vector();
 template<>
 std::vector< tHexPoint >& std::vector< tHexPoint >::operator=( const std::vector< tHexPoint >& _X );
 
+// Its push_back (0x0042b0e4).
+#include "unsorted/fn_0042c10c_Vector.h"
+
 #endif

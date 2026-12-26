@@ -73,6 +73,24 @@ void tMetaClientSupplyDockPanel::fn_005f6055()
 #include "unsorted/fn_0055c039_map.h"
 #include "unsorted/fn_005f6ab1_object.h"
 
+// MATCH-ONLY: the SDK's inline tOptex destructor. The SDK declares no throw(); the original's copy of
+// the pointer destructor below (0x0042c75e) sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as above.
 template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
 {

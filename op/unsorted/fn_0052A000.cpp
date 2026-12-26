@@ -112,7 +112,7 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 
 
 
-template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L );
+
 
 // FUNCTION: STARFLEETOP 0x0052a30b
 template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::~_Tree()
@@ -248,27 +248,6 @@ void fn_0052a966_tree::fn_0052a5e8( const fn_0052a966_tree& other )
 	else
 	{
 		_Lmost() = m_head, _Rmost() = m_head;
-	}
-}
-
-// MATCH-ONLY: the library member claimed at 0x0060ba35, by a name of its own: named as the library's, VC6 would emit a second copy here.
-struct fn_0060ba35_owner { std::set<fn_0052a30b_elem>::iterator fn_0060ba35( std::set<fn_0052a30b_elem>::iterator _P ); };
-// The game's out-of-line copy of the library's tree range erase; 0x0052aa9b is that tree's _Erase.
-// FUNCTION: STARFLEETOP 0x0052a64a
-template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::iterator std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_elem>::_Kfn, std::less<fn_0052a30b_elem>, std::allocator<fn_0052a30b_elem> >::erase( iterator _F, iterator _L )
-{
-	if ( size() == 0 || _F != begin() || _L != end() )
-	{
-		while ( _F != _L )
-			( (fn_0060ba35_owner*)this )->fn_0060ba35( _F++ );
-		return ( _F );
-	}
-	else
-	{
-		_Erase( _Root() );
-		_Root() = _Nil, _Size = 0;
-		_Lmost() = _Head, _Rmost() = _Head;
-		return ( begin() );
 	}
 }
 

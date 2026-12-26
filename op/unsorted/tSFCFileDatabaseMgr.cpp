@@ -9,8 +9,8 @@
 
 // MATCH-ONLY: defined in unsorted/fn_0047D000.cpp (0x0047dda0).
 namespace std { template<> void vector<tCampaignInfo>::push_back( const tCampaignInfo &value ); }
-// MATCH-ONLY: defined in unsorted/fn_00576E12.cpp (0x00576eca).
-namespace std { template<> void vector<nDatabase::tFileDatabaseMgr::tDatabaseInfo>::push_back( const nDatabase::tFileDatabaseMgr::tDatabaseInfo &value ); }
+// MATCH-ONLY: the push_back of tDatabaseInfo (0x00576eca), as unsorted/fn_00576E12.cpp has it.
+#include "unsorted/fn_00576edb_vector.h"
 // HYPOTHESIS: the path the saved campaigns are kept under; the constructor below hands it to its
 // base as a string.
 extern const char* g_00865b34;

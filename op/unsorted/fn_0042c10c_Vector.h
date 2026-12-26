@@ -23,4 +23,12 @@ public:
 	fn_0042c10c_Elem* m0c_end;
 };
 
+// MATCH-ONLY: the library's insert of a count of values, an inline specialization that calls it by the
+// name it is claimed under, so that every unit's copy of vector::push_back is the exe's (0x0042b0e4,
+// claimed in unsorted/fn_0042B000.cpp); unsorted/tHexPoint.h includes this file.
+template<> inline void std::vector< tHexPoint >::insert( iterator _P, size_type _M, const tHexPoint& _X )
+{
+	( (fn_0042c10c_Vector*)this )->fn_0042c10c( _P, _M, _X );
+}
+
 #endif	// fn_0042c10c_Vector_h

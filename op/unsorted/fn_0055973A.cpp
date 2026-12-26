@@ -12,8 +12,8 @@
 #include "unsorted/fn_004859f4_tree.h"
 
 // The clear of the map's tree (0x005598ce), which the original calls out of line.
-typedef std::map< nDatabase::tID, double >::_Imp fn_005598ce_tree;
-template<> void fn_005598ce_tree::clear();
+#include "unsorted/fn_005598ce_tree.h"
+
 
 // The tree is in unsorted/fn_005598e2_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_005598e2_tree.h"
@@ -124,14 +124,6 @@ double &fn_005598e2_tree::fn_0055986f(const nDatabase::tID &_Kv)
 {
 	_Pairib _Ib = fn_005598e2(std::pair<const nDatabase::tID, double>(_Kv, double()).first);
 	return (*reinterpret_cast<double *>(_Ib.first._Node()->_Rest));
-}
-
-// The clear of the map's tree, over the range erase of fn_004859f4_tree.
-// FUNCTION: STARFLEETOP 0x005598ce
-template<> void fn_005598ce_tree::clear()
-{
-	fn_004859f4_tree* tree = (fn_004859f4_tree*)this;
-	tree->fn_004859f4( tree->begin(), fn_004859f4_tree::iterator( tree->m_head ) );
 }
 
 // FUNCTION: STARFLEETOP 0x005598e2

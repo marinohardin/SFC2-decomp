@@ -197,6 +197,7 @@ bool fn_0042a480_object::FUN_0042a403( int bit )
 	return ( field_98 & ( 1 << bit ) ) ? true : false;
 }
 #include "unsorted/fn_0042c4ac_map.h"
+#include "unsorted/fn_0042b0fd_owner.h"
 // FUNCTION: STARFLEETOP 0x0042a41a
 bool fn_0042a480_object::FUN_0042a41a()
 {
@@ -477,7 +478,7 @@ void fn_0042a480_object::FUN_0042ab25( std::vector< db::tID >& ids )
 {
 	tOptex::tGuard guard( &field_e4 );
 
-	ids.clear();
+	( (fn_0042b0fd_owner&)ids ).clear();	// MATCH-ONLY: the erase by the name of its claim
 
 	tSingleAccessWrapper< std::vector< tServCharacter::tShipCache > >::iPtr caches = FUN_0042aaeb();
 	for( std::vector< tServCharacter::tShipCache >::iterator it = (*caches).begin(); it != (*caches).end(); ++it )

@@ -12,6 +12,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #define FN_0058CBA9_INLINE_INSERTS
 #include "unsorted/fn_0058cba9_insert.h"
+#include "unsorted/fn_005598ce_tree.h"	// the clear of the rates
 
 inline tOptex::tGuard::~tGuard()
 {

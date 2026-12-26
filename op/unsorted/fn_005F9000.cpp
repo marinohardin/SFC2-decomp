@@ -185,21 +185,7 @@ void FUN_005fb9d1( const std::pair<const tChatChannel*, const tChatChannel*>& ch
 void FUN_005fba36( const std::pair<const std::string*, const std::string*>& strings, const tMemberCallback< tMetaClientChatCtlrC, const std::string& >& callback );
 const std::string* FUN_005fba75( const std::pair<const std::string*, const std::string*>& strings, const std::string& value );
 template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::operator[]( const int& _Kv );
-// MATCH-ONLY: VC6 emits the map's insert here too, whatever is declared; the string vector's copy
-// constructor and the tree's rotations it reaches are called by the names they are claimed under.
-template<> inline std::vector<std::string>::vector( const std::vector<std::string>& _X )
-{
-	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
-}
-typedef std::map<int, std::vector<std::string> >::_Imp fn_005fb3df_tree;
-template<> inline void fn_005fb3df_tree::_Lrotate( _Nodeptr _X )
-{
-	( (fn_00556ae8_tree*)this )->fn_00556fd0( (fn_00556ae8_tree::node*)_X );
-}
-template<> inline void fn_005fb3df_tree::_Rrotate( _Nodeptr _X )
-{
-	( (fn_00556ae8_tree*)this )->fn_00558526( (fn_00556ae8_tree::node*)_X );
-}
+#include "unsorted/fn_005fb3df_tree.h"	// what the insert the map emits here calls
 
 // The string inserter (unsorted/fn_00404000.cpp) and str() (unsorted/fn_0042D000.cpp).
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );

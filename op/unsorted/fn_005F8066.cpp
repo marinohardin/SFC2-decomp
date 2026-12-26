@@ -11,6 +11,7 @@
 #include "unsorted/fn_0042511e_tree.h"
 #include "unsorted/fn_005fa6f0_owner.h"
 #include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_005fb1e5_erase.h"
 #include "unsorted/tMetaClientChatCtlrC.h"
 
 tThreadState *fn_005d4c97();
