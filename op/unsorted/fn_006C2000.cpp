@@ -205,6 +205,21 @@ extern "C" long fn_006c2710(const char *server, long port, const char *nick, con
 	return fn_006c23c0(server, port, nick, user, real, callbacks, nickError, 0, connected, param, blocking);
 }
 
+// FUNCTION: STARFLEETOP 0x006c2750
+extern "C" void fn_006c2750(int chat, const char *nick)
+{
+	int *state = (int *)chat;
+	if (state[0])
+		return;
+	if (!nick || !*nick || strlen(nick) >= 128) {
+		if (state[4])
+			((void (*)(int, int, void *))state[4])(chat, 0, (void *)state[5]);
+		return;
+	}
+	fn_006c30f0(state + 6, "NICK :%s", nick);
+	strcpy((char *)state + 0x160, nick);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 int fn_006c25e0(int, int);
 
