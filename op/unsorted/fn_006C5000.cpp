@@ -373,3 +373,26 @@ void fn_006c5a60(int chat, const char *channel, const char *password)
 		((char *)entry)[0x15b] = 0;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x006c5aa0
+void fn_006c5aa0(int chat, const char *nick, const char *channel, int mode, const char *user, const char *host)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (entry) {
+		int member[46];
+		memset(member, 0, sizeof(member));
+		strncpy((char *)member, nick, 128);
+		((char *)member)[127] = 0;
+		if (user && host) {
+			strncpy((char *)member + 128, user, 24);
+			((char *)member)[151] = 0;
+			strncpy((char *)member + 152, host, 24);
+			((char *)member)[175] = 0;
+			member[44] = 1;
+		}
+		else
+			member[44] = 0;
+		member[45] = mode;
+		fn_006bf6a0((fn_006bf5f0_table *)entry[0xb0 / 4], member);
+	}
+}
