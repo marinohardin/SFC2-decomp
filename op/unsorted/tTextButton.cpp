@@ -10,11 +10,18 @@
 #include "unsorted/tButtonAsset.h"
 #include "unsorted/tTextButton.h"
 #include "unsorted/fn_006868b0.h"
+#include "unsorted/c_00692f60_Error.h"	// g_00c690d0, g_0083b344, fn_006741e0
 
 // HYPOTHESIS: the type: 0x30 bytes lie between this and the next known global, 0x00c69338.
 extern c_00684c00 g_00c69308;
+// HYPOTHESIS: their types, as in unsorted/fn_00686000.cpp.
+extern int g_00c69338;
+extern int g_00883600;
 
 int fn_00675ec0( const tString& name );	// defined in unsorted/tCastMgr.cpp
+int fn_00674170( const tString &text );	// HYPOTHESIS: makes an id for a text that names none
+int fn_00692d40( const unsigned short *text, int font );	// HYPOTHESIS: the width of a text in a font
+int fn_00692dc0( const unsigned short *text, int font );	// HYPOTHESIS: its height
 
 // FUNCTION: STARFLEETOP 0x006867f0
 void tTextButton::vfunction8( const tRect *area )
@@ -35,6 +42,47 @@ fn_006868b0::fn_006868b0( const tRect *rect )
 	field_02 = rect->top;
 	field_04 = rect->right;
 	field_06 = rect->bottom;
+}
+
+// FUNCTION: STARFLEETOP 0x006868e0
+void tTextButton::fn_006868e0( const fn_0068a440_Object &text )
+{
+	tString label;
+	{
+		// The original destroys the copy before it goes on.
+		fn_0068a440_Object copy( text );
+		field_178 = copy;
+	}
+	field_178.fn_0068a3d0( g_00c69338 );
+	field_178.fn_0068a3d0( g_00883600 );
+	if ( field_e4.mStrLen() )
+		fn_00684920( field_e4 );
+	if ( field_178.field_38 == 0 )
+	{
+		field_178.field_38 = fn_006741e0( field_178.field_0.mCharStr( 0 ) );
+		if ( field_178.field_38 == 0 && field_178.field_0.mStrLen() )
+			field_178.field_38 = fn_00674170( field_178.field_0 );
+	}
+	if ( field_178.field_38 )
+	{
+		int id = field_178.field_38;
+		static tString sEmpty( g_0083b344 );
+		label = g_00c690d0 ? g_00c690d0->fn_006740f0( id ) : sEmpty;
+	}
+	else
+		label = g_0083b344;
+
+	int width = fn_00692d40( label.mWideStr(), field_178.field_28[ 0 ] );
+	int height = fn_00692dc0( label.mWideStr(), field_178.field_28[ 0 ] );
+	field_34.right = width + 20;
+	field_34.bottom = height + 2;
+	tRect rect( field_34 );
+	rect.mOffset( -rect.left, -rect.top );
+	rect.left += 4;
+	rect.top += ( field_34.bottom - height ) / 2 - 2;
+	rect.right -= 4;
+	field_170 = rect;
+	field_1b4 = label;
 }
 
 // FUNCTION: STARFLEETOP 0x00686b50

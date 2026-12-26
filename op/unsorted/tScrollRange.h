@@ -12,6 +12,7 @@ class tScrollBox;
 class tScrollRange : public tMinMaxInt
 {
 public:
+	tScrollRange();	// 0x006873c0
 	tScrollRange *fn_00687480( unsigned char flags );
 	virtual void vfunction2( long param_1 );	// 0x006883a0
 

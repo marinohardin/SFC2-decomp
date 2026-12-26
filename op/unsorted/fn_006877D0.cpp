@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TCONTROL_SLOT46_TAKES_POINT 1	// MATCH-ONLY: see tControl.h
 #include "unsorted/tControl.h"
 #include "unsorted/tGenericBitmap.h"
 #include "unsorted/tSlider.h"
@@ -33,6 +34,7 @@ class tDragObject : public tControl
 public:
 	virtual void vfunction44( tPoint pt );
 	virtual void vfunction45( tPoint pt );
+	virtual void vfunction46( tPoint pt );
 	virtual tRect vfunction48();
 	virtual void vfunction49( int which );
 
@@ -68,6 +70,20 @@ void tDragObject::vfunction44( tPoint pt )
 	field_e8 = pt;
 	vfunction49( 0 );
 	tControl::vfunction44( pt );
+}
+
+// FUNCTION: STARFLEETOP 0x00687990
+void tDragObject::vfunction46( tPoint pt )
+{
+	if ( (unsigned char)( (unsigned int)field_e0 >> 1 ) & 1 )
+	{
+		int x = field_e4.x - field_e8.x + pt.x;
+		int y = field_e4.y - field_e8.y + pt.y;
+		( (tSliderThumb *)this )->fn_006878c0( &x, &y );
+		vfunction7( x, y );
+		vfunction49( 1 );
+	}
+	tControl::vfunction46( pt );
 }
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
