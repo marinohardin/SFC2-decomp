@@ -346,16 +346,16 @@ void __stdcall fn_00677b90(std::pair<const tString, int>* first, std::pair<const
         first->~tPair();
 }
 
-// HYPOTHESIS: 0x34-byte element: a string followed by a second, zero-initialised field group.
-struct fn_00677bd0_Element
-{
-    tString name;
-    int field_a;
-    int field_b;
-    int field_c;
-    fn_00677bd0_Element();
-    void fn_00677bf0(tStream* stream);
-};
+#include "unsorted/fn_00677bd0_Element.h"
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00677bd0
 fn_00677bd0_Element::fn_00677bd0_Element()

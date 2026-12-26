@@ -261,6 +261,96 @@ void fn_006786d0_Tree::fn_006786d0(fn_006786d0_Node* node)
     }
 }
 
+#include "unsorted/ProjectivePoint.h"
+#include "unsorted/fn_00677bd0_Element.h"
+
+namespace std {
+// The out-of-line element copy construction 0x0067c520 (the library's _Construct).
+void _Construct( CryptoPP::ProjectivePoint* dest, const CryptoPP::ProjectivePoint& src );
+}
+
+typedef std::vector<CryptoPP::ProjectivePoint> fn_00678770_vector;
+
+// MATCH-ONLY: the library's _Ucopy, _Ufill, _Destroy, fill and copy_backward, which the original
+// expands here. Written out, so that this unit emits no copy of those claimed elsewhere.
+static inline CryptoPP::ProjectivePoint* fn_00678770_ucopy( const CryptoPP::ProjectivePoint* _F,
+    const CryptoPP::ProjectivePoint* _L, CryptoPP::ProjectivePoint* _P )
+{
+    for ( ; _F != _L; ++_P, ++_F )
+        std::_Construct( _P, *_F );
+    return _P;
+}
+
+static inline void fn_00678770_ufill( CryptoPP::ProjectivePoint* _F, unsigned int _N, const CryptoPP::ProjectivePoint& _X )
+{
+    for ( ; 0 < _N; --_N, ++_F )
+        std::_Construct( _F, _X );
+}
+
+static inline void fn_00678770_destroy( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L )
+{
+    // The element's destructor is folded with this pair's (0x006358d0).
+    for ( ; _F != _L; ++_F )
+        ( (std::pair<const tString, int>*)_F )->~pair();
+}
+
+// HYPOTHESIS: the elements are those of 0x00677bd0, a string and three 4-byte members: the
+// assignments copy them so.
+static inline void fn_00678770_fill( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L, const CryptoPP::ProjectivePoint& _X )
+{
+    for ( ; _F != _L; ++_F )
+        *(fn_00677bd0_Element*)_F = *(const fn_00677bd0_Element*)&_X;
+}
+
+static inline void fn_00678770_copy_backward( CryptoPP::ProjectivePoint* _F, CryptoPP::ProjectivePoint* _L, CryptoPP::ProjectivePoint* _X )
+{
+    while ( _F != _L )
+        *(fn_00677bd0_Element*)--_X = *(const fn_00677bd0_Element*)--_L;
+}
+
+template<> void std::vector<CryptoPP::ProjectivePoint>::insert( CryptoPP::ProjectivePoint* _P, unsigned int _M, const CryptoPP::ProjectivePoint& _X );
+
+// MATCH-ONLY: never called; takes the address of the specialization below so that VC6 emits it.
+void fn_00678770_emit( fn_00678770_vector* v, const CryptoPP::ProjectivePoint& x )
+{
+    void ( fn_00678770_vector::*insert )( CryptoPP::ProjectivePoint*, unsigned int,
+        const CryptoPP::ProjectivePoint& ) = &fn_00678770_vector::insert;
+    ( v->*insert )( 0, 1, x );
+}
+
+// The library's insert of a count of elements (<vector>).
+// FUNCTION: STARFLEETOP 0x00678770
+template<> void std::vector<CryptoPP::ProjectivePoint>::insert( CryptoPP::ProjectivePoint* _P, unsigned int _M, const CryptoPP::ProjectivePoint& _X )
+{
+    if ( _End - _Last < _M )
+    {
+        size_type _N = size() + ( _M < size() ? size() : _M );
+        iterator _S = allocator.allocate( _N, (void *)0 );
+        iterator _Q = fn_00678770_ucopy( _First, _P, _S );
+        fn_00678770_ufill( _Q, _M, _X );
+        fn_00678770_ucopy( _P, _Last, _Q + _M );
+        fn_00678770_destroy( _First, _Last );
+        allocator.deallocate( _First, _End - _First );
+        _End = _S + _N;
+        _Last = _S + size() + _M;
+        _First = _S;
+    }
+    else if ( _Last - _P < _M )
+    {
+        fn_00678770_ucopy( _P, _Last, _P + _M );
+        fn_00678770_ufill( _Last, _M - ( _Last - _P ), _X );
+        fn_00678770_fill( _P, _Last, _X );
+        _Last += _M;
+    }
+    else if ( 0 < _M )
+    {
+        fn_00678770_ucopy( _Last - _M, _Last, _Last );
+        fn_00678770_copy_backward( _P, _Last - _M, _Last );
+        fn_00678770_fill( _P, _P + _M, _X );
+        _Last += _M;
+    }
+}
+
 #include "unsorted/fn_00678aa0_Tree.h"
 
 
