@@ -101,3 +101,15 @@ int fn_006bf700(fn_006bf5f0_table *table, void *key)
 	fn_006c1730(table->buckets[bucket], index);
 	return 1;
 }
+
+void *fn_006c15c0(fn_006c1510_pool *pool, int index);
+
+// FUNCTION: STARFLEETOP 0x006bf750
+void *fn_006bf750(fn_006bf5f0_table *table, void *key)
+{
+	int bucket = table->hash(key, table->count);
+	int index = fn_006c1780(table->buckets[bucket], key, table->compare, 0, 0);
+	if (index == -1)
+		return 0;
+	return fn_006c15c0(table->buckets[bucket], index);
+}
