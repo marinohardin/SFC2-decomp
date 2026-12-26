@@ -60,13 +60,13 @@ inline nDataStore::tOutput::~tOutput()
 	Close( fCleanUpBuffer );
 }
 
-// HYPOTHESIS: the class of 0x0060583c is not recovered; its lock (+0xb8), address (+0xac) and
-// switch (+0xcc) are where a tRelay keeps them.
-class fn_0060583c_class : public tRelay
-{
-public:
-	void fn_0060583c( long value );
-};
+// The class is in unsorted/fn_0060583c_class.h; empty lines keep the line numbers.
+#include "unsorted/fn_0060583c_class.h"
+
+
+
+
+
 
 // HYPOTHESIS: sends a server a number when it is not the one the player's character has, as
 // 0x005e8376 does.
@@ -81,5 +81,80 @@ void fn_0060583c_class::fn_0060583c( long value )
 		nDataStore::tOutput output( 0UL );
 		output << value;
 		( (nSwitch::tSwitch*) field_cc )->fn_00714000( fMyAddress.Get(), 2, (const nDataStore::tStreamable*) output.GetBuffer() );
+	}
+}
+
+#include <map>
+#define TMETACLIENTHELPLISTPANEL_WITH_TOPICS
+#include "unsorted/tMetaClientHelpListPanelCreator.h"
+#include "unsorted/tListBox_Base.h"
+
+// HYPOTHESIS: adds a topic's name to the list box, drawn in the colours of a key and holding the
+// topic's key.
+// FUNCTION: STARFLEETOP 0x00605900
+void tMetaClientHelpListPanel::fn_00605900( const std::string& param_1, long param_2, int32u param_3 )
+{
+	tOptex::tGuard guard( &field_b8 );
+	if( field_13c )
+	{
+		field_13c->vfunction55( &tString( param_1.c_str() ), param_2, param_3, -1 );
+	}
+}
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/tMetaClientPlayerListPanel.cpp).
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// The folded operator* (0x00604259) and Lock (0x0042c709), claimed in
+// tMetaClientPlayerListPanel__tRemoveItem.cpp and fn_0042C000.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+template<> tSingleAccessWrapper< std::vector< int > >::iPtr tSingleAccessWrapper< std::vector< int > >::Lock();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as above.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// The tree of a std::map<long, long>; its find (0x0047936e) is claimed in fn_00479000.cpp.
+typedef std::map<long, long>::_Imp fn_004793a8_tree;
+template<> fn_004793a8_tree::iterator fn_004793a8_tree::find( const long& _Kv );
+
+// HYPOTHESIS: hands on the topic whose key the list box's item at an index holds.
+// MATCH-ONLY: the casts name the folded Lock, operator*, Done and find by the symbols they are
+// claimed with.
+// FUNCTION: STARFLEETOP 0x00605988
+void tMetaClientHelpListPanel::fn_00605988( long param_1 )
+{
+	if( field_13c && param_1 != -1 )
+	{
+		int key = field_13c->vfunction60( param_1 );
+		tSingleAccessWrapper< std::vector< int > >::iPtr topics = reinterpret_cast<tSingleAccessWrapper< std::vector< int > >&>( field_144 ).Lock();
+		std::map<long, long>::iterator topic = ( (std::map<long, long>&)*(tAccessPointer< int, int >&)topics ).find( key );
+		if( topic != ( (std::map<long, long>&)*(tAccessPointer< int, int >&)topics ).end() )
+		{
+			fn_00605a2e( (tHelpTopic*)( *topic ).second );
+		}
+		reinterpret_cast<tAccessPointer_0060422e&>( topics ).Done();
 	}
 }
