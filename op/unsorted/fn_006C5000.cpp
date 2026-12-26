@@ -363,3 +363,13 @@ int fn_006c5a40(int chat, const char *channel)
 		return 0;
 	return entry[0xd8 / 4];
 }
+
+// FUNCTION: STARFLEETOP 0x006c5a60
+void fn_006c5a60(int chat, const char *channel, const char *password)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (entry) {
+		strncpy((char *)entry + 0xdc, password, 128);
+		((char *)entry)[0x15b] = 0;
+	}
+}
