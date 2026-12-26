@@ -146,15 +146,13 @@ fn_0060abb1_vector::~fn_0060abb1_vector()
 #pragma auto_inline()
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060a9e5_owner
-{
-public:
-	int fn_0060a9e5(int a1);
-	int fn_0060af12(int, int, int);
+#include "unsorted/fn_0060a9e5_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060a9e5
 int fn_0060a9e5_owner::fn_0060a9e5(int a1)

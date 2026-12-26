@@ -14,6 +14,9 @@
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_0060a54d_class.h"
 #include "unsorted/tMetaClientPanel.h"
+#include "unsorted/fn_00607d61_class.h"
+#include "unsorted/tPanelMgr__tClearOnNextClickScene.h"
+#include "unsorted/fn_0060a9e5_owner.h"
 #include <map>
 
 extern bool g_00c3a688;
@@ -192,6 +195,22 @@ void fn_0060a54d_class::fn_00609dcb( tMetaClientPanel* panel, bool arg )
 	}
 }
 
+// Selects a button of the navigator by the panel's number and posts message 0x10000, while the
+// panel manager is active.
+// HYPOTHESIS: a member of tPanelMgr, the object fn_00607d61 returns; it is claimed on the class
+// most of its callers name.
+// FUNCTION: STARFLEETOP 0x00609e57
+void fn_00607d61_class::fn_00609e57( int param_1 )
+{
+	if( ( (tPanelMgr *)this )->m_0x0fc )
+	{
+		fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, param_1 + 1 );
+		c_0046aa10_message msg;
+		msg.id = 0x10000;
+		fn_0046aa2b( &msg );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00609ea3
 void fn_00609ea3()
 {
@@ -212,4 +231,12 @@ void tPanelMgr::fn_00609ed9(const std::string &name)
 {
 	fn_00469d7b(name);
 	fn_00469e0c("VesselLibrary");
+}
+
+// Adds a scene that clears the named string's text on the next click.
+// FUNCTION: STARFLEETOP 0x00609ef7
+void tPanelMgr::fn_00609ef7( const std::string &name )
+{
+	// The cast names 0x0060a9e5 by its claim; it takes the scene's address.
+	( (fn_0060a9e5_owner *)&m_0x280 )->fn_0060a9e5( (int)&tClearOnNextClickScene( name ) );
 }

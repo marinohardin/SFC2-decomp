@@ -6,6 +6,33 @@
 #include <map>
 
 #include "unsorted/tPanelMgr.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/fn_005f745f_object.h"
+#include "unsorted/tMetaClientPanel.h"
+#include "unsorted/tMetaClientMapPanel.h"
+
+fn_005f745f_object* fn_005f72ab();
+long fn_004d3551( long, long );
+
+extern void *g_0087b684;	// points to "InitialMeta"
+extern void *g_0087b68c;	// points to "MetaMainNavigatorRadio"
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// MATCH-ONLY: the value's destructor, inline as in unsorted/fn_005F745F.cpp.
+inline fn_0055fe12_value::~fn_0055fe12_value()
+{
+}
+
+// Queues a message with its colour.
+// HYPOTHESIS: the second argument is a colour, from the values the callers pass.
+// FUNCTION: STARFLEETOP 0x0060a4b8
+void fn_0060a54d_class::fn_0060a4b8( const std::string& message, long param_2 )
+{
+	fn_005f72ab()->FUN_005f755c( fn_0055fe12_value( message, param_2 ) );
+}
 
 // HYPOTHESIS: a member of tPanelMgr, whose callers use it; its container at +0x1f0 is read here as
 // the map of panels, and key 1 is the mission panel.
@@ -24,6 +51,20 @@ fn_005ed4ad_object *tPanelMgr::fn_0060a500()
 	std::map< int, tMetaClientPanel * >::iterator it = self->m_1f0.find( key );
 	if (it != self->m_1f0.end()) {
 		return reinterpret_cast< fn_005ed4ad_object * >( dynamic_cast< tMetaClientMissionPanel * >( it->second ) );
+	}
+	return 0;
+}
+
+// The map panel is the panel with key 0.
+// FUNCTION: STARFLEETOP 0x0060a54d
+tMetaClientMapPanel *fn_0060a54d_class::fn_0060a54d()
+{
+	// The casts name the find 0x0053aa7a by its claim.
+	tPanelMgr *mgr = (tPanelMgr *)this;
+	long key = 0;
+	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&mgr->m_0x1f0 )->find( key );
+	if (it != ( (fn_0053aa7a_tree *)&mgr->m_0x1f0 )->end()) {
+		return dynamic_cast< tMetaClientMapPanel * >( *(tMetaClientPanel **)&(*it).second );
 	}
 	return 0;
 }
@@ -177,4 +218,41 @@ inline char fn_0060a66b_owner::body_0060a66b()
 char fn_00607d61_class::fn_0060a66b()
 {
 	return ((fn_0060a66b_owner *)this)->body_0060a66b();
+}
+
+// Empties the four lists of view labels.
+// FUNCTION: STARFLEETOP 0x0060a672
+void fn_0060a54d_class::fn_0060a672()
+{
+	tPanelMgr *mgr = (tPanelMgr *)this;
+	for (int i = 0; i < 4; i++) {
+		mgr->m_0x00c[i].clear();
+	}
+}
+
+// Changes to the panel of the navigator's selected button.
+// FUNCTION: STARFLEETOP 0x0060a690
+void tPanelMgr::fn_0060a690()
+{
+	long key = fn_004d3551( (long)g_0087b684, (long)g_0087b68c ) - 1;
+	// The casts name the find 0x0053aa7a by its claim.
+	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( key );
+	if (it != ( (fn_0053aa7a_tree *)&m_0x1f0 )->end()) {
+		fn_006094a3();
+		if (key != m_0x218) {
+			fn_0060a6fd();
+			m_0x218 = key;
+			(*(tMetaClientPanel **)&(*it).second)->fn_0060762b();
+		}
+	}
+}
+
+// Leaves the current panel.
+// FUNCTION: STARFLEETOP 0x0060a6fd
+void tPanelMgr::fn_0060a6fd()
+{
+	fn_0053aa7a_tree::iterator it = ( (fn_0053aa7a_tree *)&m_0x1f0 )->find( *(const long *)&m_0x218 );
+	if (it != ( (fn_0053aa7a_tree *)&m_0x1f0 )->end()) {
+		(*(tMetaClientPanel **)&(*it).second)->fn_00607676();
+	}
 }
