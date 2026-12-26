@@ -62,3 +62,14 @@ fn_006bf5f0_table *fn_006bf5f0(int size, int buckets, int count, int (*hash)(con
 	table->hash = hash;
 	return table;
 }
+
+void fn_006c1560(fn_006c1510_pool *pool);
+
+// FUNCTION: STARFLEETOP 0x006bf660
+void fn_006bf660(fn_006bf5f0_table *table)
+{
+	for (int i = 0; i < table->count; ++i)
+		fn_006c1560(table->buckets[i]);
+	free(table->buckets);
+	free(table);
+}
