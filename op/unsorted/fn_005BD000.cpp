@@ -364,6 +364,13 @@ template<> void _Insertion_sort_1( tEmpireEconomicStatus* _F, tEmpireEconomicSta
 				while (_F != _S)
 					(--_X)->fn_005b676a(*--_S);
 				_F->fn_005b676a(_V); }}}
+
+// FUNCTION: STARFLEETOP 0x005bd6c5
+template<> tEmpireEconomicStatus _Median( tEmpireEconomicStatus _X, tEmpireEconomicStatus _Y, tEmpireEconomicStatus _Z )
+	{if (_X < _Y)
+		return (_Y < _Z ? _Y : _X < _Z ? _Z : _X);
+	else
+		return (_X < _Z ? _X : _Y < _Z ? _Z : _Y); }
 }
 
 // Defined below; the partition swaps through it.
@@ -402,4 +409,56 @@ int fn_005bd808(int a1, int a2, int)
 	tEmpireEconomicStatus tmp = *(tEmpireEconomicStatus*)a1;
 	((tEmpireEconomicStatus*)a1)->fn_005b676a(*(tEmpireEconomicStatus*)a2);
 	((tEmpireEconomicStatus*)a2)->fn_005b676a(tmp);
+}
+#pragma warning( default : 4716 )
+
+#include <sstream>
+#include <string>
+#include "unsorted/fn_00460e13_class.h"
+#include "unsorted/tIdiom.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// HYPOTHESIS: returns a news text in English (index 0) and German (index 1) that lists the
+// empires another one is allied with. No class is known for it; nothing in the body reads ecx,
+// so __stdcall stands in, as in unsorted/fn_005BE000.cpp.
+// FUNCTION: STARFLEETOP 0x005bd853
+tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > allies )
+{
+	tIdiom idiom;
+	std::stringstream stream;
+
+	fn_00404e8a( stream << "The ", empire ) << " is in ALLIANCE with the ";
+	for( std::vector< std::string >::iterator i = allies.begin(); i != allies.end(); ++i )
+	{
+		if( i != allies.begin() )
+		{
+			if( i + 1 == allies.end() )
+				stream << ", and the ";
+			else
+				stream << ", the ";
+		}
+		fn_00404e8a( stream, *i );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 0, stream.str() );
+
+	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+
+	fn_00404e8a( stream << "Die ", empire ) << " sind Verb\xfcndetet der ";
+	for( std::vector< std::string >::iterator j = allies.begin(); j != allies.end(); ++j )
+	{
+		if( j != allies.begin() )
+		{
+			if( j + 1 == allies.end() )
+				stream << ", und der ";
+			else
+				stream << ", der ";
+		}
+		fn_00404e8a( stream, *j );
+	}
+	stream << ".";
+	idiom.fn_005d39b7( 1, stream.str() );
+
+	return idiom;
 }
