@@ -1,6 +1,9 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tNetMsg_kReadyToStart.cpp
-// Functions: 0x00459a30 to 0x00459a30, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tNetMsg_kReadyToStart.h"
+
+extern const tNetMsg::tMapItem g_008430b4[];
+
+// FUNCTION: STARFLEETOP 0x00459a30
+const tNetMsg::tMapItem *tNetMsg_kReadyToStart::mGetMap(void) const
+{
+	return g_008430b4;
+}
