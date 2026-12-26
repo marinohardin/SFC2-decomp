@@ -261,6 +261,32 @@ int fn_006c2850(int chat, int id)
 	return 0;
 }
 
+int fn_006c6a40(int chat, const char *channel, void (*callback)(void *, int, const char *, void *),
+	void *param, void *events, const char *password);
+void fn_006c55a0(int chat, const char *channel);
+
+// HYPOTHESIS: the third argument supplies JOIN's optional second string.
+// FUNCTION: STARFLEETOP 0x006c2890
+extern "C" void fn_006c2890(int chat, const char *channel, int key, void *events,
+	void (*callback)(void *, int, const char *, void *), void *param, int blocking)
+{
+	int *state = (int *)chat;
+	if (!state[0])
+		return;
+	const char *password = (const char *)key;
+	if (!password)
+		password = "";
+	fn_006c30f0(state + 6, "JOIN %s %s", channel, password);
+	int id = fn_006c6a40(chat, channel, callback, param, events, password);
+	fn_006c55a0(chat, channel);
+	if (blocking) {
+		do {
+			fn_006c25e0(chat, id);
+			fn_006bf550(10);
+		} while (fn_006c2850(chat, id));
+	}
+}
+
 // HYPOTHESIS: frees the block the first member points to.
 // FUNCTION: STARFLEETOP 0x006c2b60
 void fn_006c2b60(char **block)
