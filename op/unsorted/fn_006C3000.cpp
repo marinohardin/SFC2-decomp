@@ -187,3 +187,20 @@ int fn_006c3a00(int chat)
 	((int *)chat)[0x390 / 4] = (int)pool;
 	return pool != NULL;
 }
+
+int fn_006cc900(fn_006c1510_pool *pool);
+void *fn_006c15c0(fn_006c1510_pool *pool, int index);
+void fn_006c1560(fn_006c1510_pool *pool);
+void fn_006c3a90(int *entry);
+
+// FUNCTION: STARFLEETOP 0x006c3a40
+void fn_006c3a40(int chat)
+{
+	int *state = (int *)chat;
+	if (state[0x390 / 4]) {
+		int count = fn_006cc900((fn_006c1510_pool *)state[0x390 / 4]);
+		for (int i = 0; i < count; i++)
+			fn_006c3a90((int *)fn_006c15c0((fn_006c1510_pool *)state[0x390 / 4], i));
+		fn_006c1560((fn_006c1510_pool *)state[0x390 / 4]);
+	}
+}
