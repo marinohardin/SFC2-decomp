@@ -282,3 +282,14 @@ void fn_006c57e0(int chat, const char *channel)
 	else
 		fn_006bf700((fn_006bf5f0_table *)state[0x37c / 4], key);
 }
+
+int *fn_006c5890(int chat, const char *channel);
+
+// FUNCTION: STARFLEETOP 0x006c5870
+int *fn_006c5870(int chat, const char *channel)
+{
+	int *entry = fn_006c5890(chat, channel);
+	if (!entry)
+		return NULL;
+	return entry + 0x80 / 4;
+}
