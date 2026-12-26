@@ -6,7 +6,7 @@
 #include "unsorted/fn_005d913f_object.h"
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_0060ac82_tree.h"
-
+#include "unsorted/fn_0046de63_Object.h"
 
 
 
@@ -560,7 +560,7 @@ void fn_005d987d(tMetaMapHex *param_1, int param_2, float *param_3, int *param_4
 // HYPOTHESIS: returns the game's settings object; its name and owner are not known.
 tSettings *fn_0040c868();
 
-// Unclaimed: 0x005d9901 calls 0x00402d42 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005d9901
 std::string fn_005d9901(unsigned int param_1)
 {
     std::string unused;
@@ -677,7 +677,7 @@ public:
 inline fn_006ee3d0_result::~fn_006ee3d0_result()
 {
     if (m00)
-        m00->FUN_0046de63();
+        ((fn_0046de63_Object *)m00)->fn_0046de63();
 }
 
 // HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
@@ -794,18 +794,18 @@ extern const char *g_00874874;
 // FUNCTION: STARFLEETOP 0x005d9f33
 char fn_005d9b26_object::fn_005d9f33(HKEY root) const
 {
-    // MATCH-ONLY: the original compares m14 with a zero byte held in a register; the form is a guess.
-    char result = 0;
-    if (m14 == result)
+    // HYPOTHESIS: the original reads m14 by value before the test, as an inlined accessor does;
+    // the accessor's name is not known, so a local stands for it.
+    char held = m14;
+    if (!held)
         return 0;
     fn_006e1db0_object key(root, g_00874874, true, true);
-    if (key.m08)
-    {
-        fn_006ee3d0_result r = fn_005d9db1();
-        if (r.m00)
-            result = key.fn_006e22f0(m00, r.m00->m08, r.m00->m0c);
-    }
-    return result;
+    if (!key.m08)
+        return 0;
+    fn_006ee3d0_result r = fn_005d9db1();
+    if (!r.m00)
+        return 0;
+    return key.fn_006e22f0(m00, r.m00->m08, r.m00->m0c);
 }
 
 // HYPOTHESIS: the inverse of fn_005d9f33: reads the keyed data stored under this object's name
