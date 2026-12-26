@@ -15,6 +15,7 @@
 #include "unsorted/tMetaClientPanel.h"
 
 class c_00468677_source;
+class tAuctionItem;
 struct c_0046aa10_message;
 
 // Name from the exe's RTTI; 0x1cc bytes (the creator's operator new). The constructor is 0x005f1d27.
@@ -29,6 +30,11 @@ public:
     // HYPOTHESIS: the argument is never read; only the four bytes it pops show it.
     void fn_005f2a58(long unused);
     void fn_005f2736();
+    // Called by the panel's callbacks for a changed character (0x005f1a86) and for the answer to a
+    // bid (0x005f18dc); both take the lock at +0xb8, and the second calls 0x005f2ea0.
+    // HYPOTHESIS: the parameters' types, from the values 0x005f18dc passes.
+    void fn_005f395e();
+    void fn_005f3afb(const tAuctionItem* item, int result);
     // The exe's vtable holds this in slot 14, which tMetaClientPanel.h declares with eight longs. The
     // bytes are exact only with one 0x20-byte message passed by value, so it is no override of that
     // declaration yet.

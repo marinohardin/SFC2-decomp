@@ -111,3 +111,25 @@ void tCharacterLogOnRelayC::fn_005f1491( const std::string& a1, const std::strin
 	( (nSwitch::tSwitch*)field_cc )->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress(), 2, &request );
 }
 #line 114 "CharacterLogOnRelayC.cpp"
+
+// Sends the character server the request that carries a number for its last value, under the
+// relay's lock.
+// MATCH-ONLY: validate() written out, as in 0x005f1491.
+// FUNCTION: STARFLEETOP 0x005f15a5
+void tCharacterLogOnRelayC::fn_005f15a5( const std::string& a1, const std::string& a2, const std::string& a3, int a4 )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_slot7();
+	{
+		nStoredProcedureArguments::tCharacterRequest request( fMyAddress, 3, a1, a2, a3, a4, false );
+		if( !( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress() )
+		{
+#line 145
+			nException::tValidationFailed failed( "tAddressMgr::Instance()->GetCharacterRelayAddress()", __FILE__, __LINE__ );
+			failed.ReportException();
+		}
+		( (nSwitch::tSwitch*)field_cc )->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress(), 3, &request );
+	}
+	guard.Leave();
+}
+#line 136 "CharacterLogOnRelayC.cpp"
