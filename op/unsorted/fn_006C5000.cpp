@@ -152,3 +152,29 @@ int fn_006c5430(int chat, int id)
 	}
 	return -1;
 }
+
+#include <stdlib.h>
+
+struct fn_006bf5f0_table;
+fn_006bf5f0_table *fn_006bf5c0(int size, int buckets, int (*hash)(const void *, int),
+	int (*compare)(const void *, const void *), void (*release)(void *));
+void fn_006bf660(fn_006bf5f0_table *table);
+fn_006c1510_pool *fn_006c1510(unsigned long size, unsigned long count, void (*param)(void *));
+int fn_006c54f0(const void *key, int buckets);
+int fn_006c57b0(const void *a, const void *b);
+void fn_006c5540(void *entry);
+
+// FUNCTION: STARFLEETOP 0x006c5480
+int fn_006c5480(int chat)
+{
+	int *state = (int *)chat;
+	state[0x37c / 4] = (int)fn_006bf5c0(348, 127, fn_006c54f0, fn_006c57b0, fn_006c5540);
+	if (!state[0x37c / 4])
+		return 0;
+	state[0x380 / 4] = (int)fn_006c1510(348, 0, NULL);
+	if (!state[0x380 / 4]) {
+		fn_006bf660((fn_006bf5f0_table *)state[0x37c / 4]);
+		return 0;
+	}
+	return 1;
+}
