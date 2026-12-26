@@ -17,17 +17,17 @@
 // original shares between its trees.
 // MATCH-ONLY: declared as specializations, so that VC6 calls them and emits no copy of them.
 template<> void fn_006dc680_tree::iterator::_Dec();
-namespace std
-{
-	template<> struct pair<fn_006dc5c0_tree::iterator, bool>
-	{
-		pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2 );
+#include "unsorted/fn_006724f0_pair.h"
+// The pair is in the header above; empty lines keep the line numbers.
 
-		fn_006dc5c0_tree::iterator first;
-		bool second;
-	};
-}
-typedef std::pair<fn_006dc5c0_tree::iterator, bool> fn_006724f0_pair;
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the set at +0x2c, written on the tree whose _Insert (0x00671ee0) the original shares
 // with it; only the key, a pointer or an unsigned long, is used here.

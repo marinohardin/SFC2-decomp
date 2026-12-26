@@ -17,23 +17,23 @@ namespace std
 template<> void _Construct( CryptoPP::Integer* _P, const CryptoPP::Integer& _V );
 };
 
-// HYPOTHESIS: the library vector's _Ucopy(first, last, dest) for CryptoPP::Integer, as for
-// 0x006791d0; written as a member of a placeholder class.
-struct fn_00612b10_vector
-{
-	CryptoPP::Integer* fn_00612b10( CryptoPP::Integer* first, CryptoPP::Integer* last, CryptoPP::Integer* dest );
-};
+#include "unsorted/fn_00612b10_vector.h"
+#include "unsorted/fn_00612b50_vector.h"
+// The classes are in the headers above; empty lines keep the line numbers.
 
-// HYPOTHESIS: the same helper for a 0x10-byte element copied by 0x00613d90; its type is unknown.
-struct fn_00612b50_vector
-{
-	struct entry
-	{
-		char	m_pad[0x10];
-	};
 
-	entry* fn_00612b50( entry* first, entry* last, entry* dest );
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the same helper for a 0xc-byte element copied by 0x00613e50; its type is unknown.
 struct fn_00612be0_vector

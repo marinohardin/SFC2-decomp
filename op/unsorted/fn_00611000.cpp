@@ -349,3 +349,205 @@ long fn_0060f950_Object::fn_00611eb0()
 	}
 	return hr;
 }
+
+#include "unsorted/fn_006724f0_pair.h"
+#include "unsorted/fn_00612b10_vector.h"
+#include "unsorted/fn_00612b50_vector.h"
+#include "unsorted/fn_00614510_owner.h"
+#include "unsorted/fn_00618830_owner.h"
+#include "unsorted/fn_00619190_owner.h"
+
+extern bool g_00c3b630;	// HYPOTHESIS: set once the sessions were looked for over a modem
+extern fn_0060f640_str g_00c3b638;	// the empty string
+void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
+
+// HYPOTHESIS: the string class's other comparison with a C string, expanded as fn_00611670_equal is.
+inline bool fn_00611f90_differs( const fn_0060f640_str& a, const char* b )
+{
+	fn_0060f640_str other( b );
+	return a.fn_0060f770( other );
+}
+
+// MATCH-ONLY: the insert the original calls for the map at +0x5c (0x006135a0).
+typedef std::map<long, long>::_Imp fn_00611f90_tree;
+template<> fn_00611f90_tree::_Pairib fn_00611f90_tree::insert( const value_type& _V );
+
+// MATCH-ONLY: map's operator[] and insert, with the pair's constructor by its shared name.
+class fn_00611f90_map : public std::map<long, long>
+{
+public:
+	__forceinline fn_006724f0_pair	insertValue( const value_type& value )
+	{
+		fn_00611f90_tree::_Pairib result = _Tr.insert( value );
+		return fn_006724f0_pair( *(fn_006dc5c0_tree::iterator *)&result.first, result.second );
+	}
+	__forceinline long&	operator[]( const long& key )
+	{
+		fn_006dc5c0_tree::iterator it = insertValue( value_type( key, long() ) ).first;
+		return ( **(iterator *)&it ).second;
+	}
+};
+
+// HYPOTHESIS: a serial port's name and a flag.
+struct fn_00611f90_port
+{
+	fn_00611f90_port() : m00( 0 ), m0c( false ) {}
+	fn_00611f90_port&	operator=( const fn_00611f90_port& other )
+	{
+		// MATCH-ONLY: the string's assignment is claimed as CryptoPP::Integer's (0x0060f790).
+		*(CryptoPP::Integer*)&m00 = *(const CryptoPP::Integer*)&other.m00;
+		m0c = other.m0c;
+		return *this;
+	}
+
+	fn_0060f640_str	m00;
+	bool			m0c;
+};
+
+// MATCH-ONLY: the library's copy and destruction of a vector's elements, by the names of the
+// functions it calls; __forceinline because VC6 leaves the plain form a call.
+inline fn_0060f640_str* fn_00611f90_copy( void* self, const fn_0060f640_str* first, const fn_0060f640_str* last, fn_0060f640_str* dest )
+{
+	return (fn_0060f640_str *)( (fn_00612b10_vector *)self )->fn_00612b10( (CryptoPP::Integer *)first,
+		(CryptoPP::Integer *)last, (CryptoPP::Integer *)dest );
+}
+
+inline void fn_00611f90_destroy( fn_0060f640_str* p )
+{
+	p->fn_0060f640_str::~fn_0060f640_str();
+}
+
+inline void fn_00611f90_destroy( fn_00611f90_port* p )
+{
+	p->m00.fn_0060f640_str::~fn_0060f640_str();
+}
+
+__forceinline fn_00611f90_port* fn_00611f90_copy( void* self, const fn_00611f90_port* first, const fn_00611f90_port* last, fn_00611f90_port* dest )
+{
+	for ( ; first != last; ++dest, ++first )
+		fn_00613d90( (fn_00612b50_vector::entry *)dest, (fn_00612b50_vector::entry *)first );
+	return dest;
+}
+
+// MATCH-ONLY: the library's vector, as far as 0x00611f90 expands it.
+template<class T>
+class fn_00611f90_vector
+{
+public:
+	typedef const T*	const_iterator;
+
+	fn_00611f90_vector( const fn_00611f90_vector& other )
+		: allocator( other.allocator )
+	{
+		_First = allocator.allocate( other.size(), (void *)0 );
+		_Last = fn_00611f90_copy( this, other.begin(), other.end(), _First );
+		_End = _Last;
+	}
+	~fn_00611f90_vector()
+	{
+		destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+	}
+	T*	begin() { return _First; }
+	T*	end() { return _Last; }
+	const_iterator	begin() const { return _First; }
+	const_iterator	end() const { return _Last; }
+	unsigned int	size() const { return _First == 0 ? 0 : _Last - _First; }
+
+private:
+	void	destroy( T* first, T* last )
+	{
+		for ( ; first != last; ++first )
+			fn_00611f90_destroy( first );
+	}
+
+	std::allocator<T>	allocator;
+	T	*_First, *_Last, *_End;
+};
+
+// HYPOTHESIS: the kinds of connection are 0x006104d0's: 1 IP, 2 IPX, 3 modem, 4 serial, 6 DPSim. The
+// type of the handler is a guess from the call through slot 1; 0x006104d0 has the same handler.
+// HYPOTHESIS: the same instructions, but in the map's lookup this build uses eax, ecx and edx where
+// the original uses ecx, edx and eax, and stores the key after the two pushes instead of before. The
+// analysis also records the padding before the jump table as a function (0x0061236d), so the table
+// is not compared.
+// FUNCTION: STARFLEETOP 0x00611f90
+long fn_0060f950_Object::fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* address, int port )
+{
+	if ( g_00c3b630 && field_40 == 3 && fn_00611f90_differs( *address, "HOST" ) )
+		return fn_00617960( fn_00611eb0() );
+	fn_00618830_owner* connection = (fn_00618830_owner *)( *(fn_00611f90_map *)&field_5c )[ field_40 ];
+	try
+	{
+		switch ( field_40 )
+		{
+		case 1:
+		{
+			fn_00619190_owner* target = connection->m_1c;
+			if ( address->fn_0060f6e0() )
+				target->fn_00618990( address->fn_0060f6d0(), port );
+			else
+				target->fn_00618990( "", port );
+			break;
+		}
+		case 2:
+			connection->m_1c->fn_00618b40();
+			break;
+		case 3:
+		{
+			fn_00619190_owner* target = connection->m_1c;
+			fn_00611f90_vector<fn_0060f640_str> modems( *(fn_00611f90_vector<fn_0060f640_str> *)target->fn_00619190() );
+			fn_0060f640_str modem;
+			for ( fn_0060f640_str* it = modems.begin(); it != modems.end(); ++it )
+			{
+				if ( device->fn_0060f6f0( *it ) )
+				{
+					*(CryptoPP::Integer*)&modem = *(const CryptoPP::Integer*)it;
+					break;
+				}
+			}
+			if ( fn_00611670_equal( *address, "HOST" ) )
+				target->fn_00618df0( modem, g_00c3b638 );
+			else
+			{
+				if ( field_bc )
+					( (fn_00610860_Object *)field_bc )->v3( 0x14b8 );
+				target->fn_00618df0( modem, *address );
+			}
+			break;
+		}
+		case 4:
+		{
+			fn_00619190_owner* target = connection->m_1c;
+			fn_00611f90_vector<fn_00611f90_port> ports( *(fn_00611f90_vector<fn_00611f90_port> *)target->fn_00619190() );
+			fn_00611f90_port serial;
+			for ( fn_00611f90_port* it = ports.begin(); it != ports.end(); ++it )
+			{
+				if ( device->fn_0060f6f0( it->m00 ) )
+				{
+					serial = *it;
+					break;
+				}
+			}
+			target->fn_006191a0( &serial, 12, 0, 0, 4 );
+			break;
+		}
+		case 6:
+			( (fn_00614510_owner *)this )->fn_00614510( 1 );
+			break;
+		}
+	}
+	catch ( fn_00616000_Error& e )
+	{
+		fn_006123b0( e.v1() );
+		return 2;
+	}
+	long hr = fn_00614630( field_40 );
+	if ( field_40 == 3 && fn_00611f90_differs( *address, "HOST" ) )
+	{
+		hr = fn_00611eb0();
+		if ( !g_00c3b630 )
+			g_00c3b630 = true;
+	}
+	return fn_00617960( hr );
+}

@@ -3,6 +3,8 @@
 #ifndef fn_00618830_owner_h
 #define fn_00618830_owner_h
 
+class fn_00619190_owner;
+
 // HYPOTHESIS: the owner's name is unknown. 0x006104d0 throws "connectionDescription->mIsValid()"
 // when 0x00618830 returns zero.
 class fn_00618830_owner
@@ -12,7 +14,7 @@ public:
 
 	char	pad00[0x18];
 	int	m_18;	// HYPOTHESIS: the kind of connection, which 0x006104d0 copies
-	char	pad1c[0x4];
+	fn_00619190_owner	*m_1c;	// HYPOTHESIS: its address, which 0x00611f90 fills in
 	char	m_20;
 };
 

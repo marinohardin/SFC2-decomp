@@ -162,7 +162,12 @@ public:
 	// HYPOTHESIS: its callee, which lists the sessions; the types are from its pushes only, and the
 	// list's elements are not known beyond having no destructor.
 	long fn_006149b0( std::vector< void* >* list, unsigned long flags, char* c, const char* d, int e );
-	// HYPOTHESIS: the callees of the three before it; the types are from their pushes only.
+	// HYPOTHESIS: fills in the chosen connection's address from the device's name, the address or
+	// phone number and the port, then opens the connection.
+	long fn_00611f90( fn_0060f640_str* device, fn_0060f640_str* address, int port );
+	// HYPOTHESIS: its callee, which takes the kind of connection.
+	long fn_00614630( int kind );
+	// HYPOTHESIS: the callees of 0x00611670, 0x00611770 and 0x006118a0 to 0x00611eb0; the types are from their pushes only.
 	void fn_00617e60( const void* data, unsigned long size );
 	void fn_00617eb0();
 	int fn_006183a0( const char* section, const char* key );

@@ -5,15 +5,15 @@
 
 #include <exception>
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00619190_owner
-{
-public:
-	int * fn_00619190();
+#include "unsorted/fn_00619190_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x70];
-	int	m_70;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00619190
 int * fn_00619190_owner::fn_00619190()
