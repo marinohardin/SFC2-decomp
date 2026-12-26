@@ -16,6 +16,7 @@
 #include <iostream>
 
 extern tEntityMgr g_008e1060;
+extern const float g_00796eac;
 extern const float g_00796eb0;
 extern const float g_0079723c;
 
@@ -48,8 +49,8 @@ struct fn_0041a5f2_ios : std::basic_ios<char, std::char_traits<char> >
 
 extern double g_0090bef0;
 
-// HYPOTHESIS: a tEntityShip member, by the offsets it uses. Not exact: the original takes the
-// address of the value at 0x8b8 after it counts the timer, the rebuilt code before.
+// HYPOTHESIS: a tEntityShip member, by the offsets it uses: it starts one of the four timers at
+// 0xafc and takes 50 from the value at 0x8b8.
 // FUNCTION: STARFLEETOP 0x0041a061
 void tEntityShip::fn_0041a061()
 {
@@ -63,8 +64,8 @@ void tEntityShip::fn_0041a061()
 			{
 				field_af8[i] = true;
 				field_afc[i] = g_00796eb0;
-				float value = fn_inline_8b8() - 50.0f;
 				field_af4++;
+				float value = fn_inline_8b8() - g_00796eac;
 				field_8b8 = value;
 				g_0084b47c->vfunction7(0x97, fID);
 				break;
@@ -164,6 +165,11 @@ inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<cha
 #pragma inline_depth( 0 )
 void fn_0041a2f0_use( std::ostream &stream, long value ) { stream << value; }
 #pragma inline_depth()
+
+// 0x0041a403 is the library's basic_ostream<char>::put, unclaimed: written as the library header has
+// it, with sputc called as fn_00404ece_Streambuf::fn_00404ece, all the instructions the analysis
+// gives it match, but the analysis splits off the tail after the catch block, and the rebuilt tail
+// scored as extra holds it at 37%.
 
 // FUNCTION: STARFLEETOP 0x0041a4ca
 std::ofstream::ofstream(const char* _S, std::ios_base::openmode _M)
