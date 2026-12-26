@@ -5,12 +5,15 @@
 
 #define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32u writes
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
 #define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: the inlined reads throw with the original's file and line
-
+#include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: StreamOut calls the game's range insert (0x00428430)
 #include "Common/MemberCallback.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
+#include "unsorted/fn_00429a18_guard.h"
 #include "unsorted/nSwitch__tAddress.h"
 
 // The original reports this file under its full source path; a #line directive cannot carry it
@@ -48,14 +51,6 @@ inline void tOptex::Leave()
 				}
 			}
 		}
-	}
-}
-
-inline tOptex::tGuard::~tGuard()
-{
-	if( fNeedToLeave )
-	{
-		fOptex->Leave();
 	}
 }
 
@@ -153,7 +148,7 @@ namespace nSwitch
 // FUNCTION: STARFLEETOP 0x00717bf0
 int32 tAddress::fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool param_2 )
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00429a18_guard guard( &field_14 );
 
 	if( field_34 == NULL )
 	{
@@ -183,7 +178,7 @@ int32 tAddress::fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool para
 	{
 #line 240
 		validate( notifyID < fNotifyCallbacks.size() );
-#line 187 "SwitchAddress.cpp"
+#line 182 "SwitchAddress.cpp"
 		fNotifyCallbacks[notifyID] = callback;
 	}
 
@@ -211,11 +206,11 @@ void tAddress::StreamIn( nDataStore::tInput& input )
 // FUNCTION: STARFLEETOP 0x007183c0
 void tAddress::StreamOut( nDataStore::tOutput& output ) const
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00429a18_guard guard( &field_14 );
 
 #line 330
 	validate( fTempAddress == false );
-#line 219 "SwitchAddress.cpp"
+#line 214 "SwitchAddress.cpp"
 
 	output << field_28;
 	output << field_2c;

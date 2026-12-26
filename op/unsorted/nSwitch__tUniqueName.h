@@ -13,6 +13,11 @@
 
 #include "Common/DataStore/Streamable.h"
 #include "Common/Thread/Optex.h"
+// MATCH-ONLY: a unit whose destructor expands ~tOptex may name another type of the same size here
+// (unsorted/fn_00429a18_guard.h).
+#ifndef UNIQUE_NAME_OPTEX
+#define UNIQUE_NAME_OPTEX tOptex
+#endif
 
 // HYPOTHESIS: an array of characters: its address is passed to strlen.
 extern const char g_00860c24[];
@@ -45,7 +50,7 @@ namespace nSwitch
 		// The destructor 0x00715750 locks and destroys the optex and frees the vector.
 		// HYPOTHESIS: the members' names and the vector's element type; its elements have no
 		// destructor.
-		tOptex fAccess;
+		UNIQUE_NAME_OPTEX fAccess;
 		std::vector<int8u> field_20;
 	};
 
