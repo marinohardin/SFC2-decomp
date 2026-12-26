@@ -27,6 +27,10 @@ namespace nStoredProcedureArguments { class tReadyToPlayRequest : public nSwitch
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: the original has only the one slot-2 override (vfunction3 here, because the
+		// base names it so); this declaration keeps the class instantiable (0x005ec491 builds one)
+		// until the base declares tStreamable's StreamIn.
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		int32u fA;
 		std::vector< nDatabase::tID > fB;
