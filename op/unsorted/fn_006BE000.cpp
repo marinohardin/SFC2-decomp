@@ -73,3 +73,9 @@ int fn_006be9b0(void **connection, void *buffer, const char *text, int length)
 	b->data = data;
 	return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x006bea60
+int fn_006bea60(void **connection, void *buffer, const char *text)
+{
+	return fn_006be9b0(connection, buffer, text, strlen(text));
+}
