@@ -368,3 +368,28 @@ void fn_006bdea0(void **connection, int *profile)
 	int *state = (int *)*connection;
 	fn_006bf700((fn_006bf5f0_table *)state[0x40c / 4], profile);
 }
+
+int fn_006bdf10(void **connection, int *profile, void *param);
+
+// HYPOTHESIS: the callback fills the output and marks the search complete.
+struct fn_006bdec0_search {
+	const char *nick;
+	const char *email;
+	int **out;
+	int found;
+};
+
+// FUNCTION: STARFLEETOP 0x006bdec0
+int fn_006bdec0(void **connection, const char *nick, const char *email, int **out)
+{
+	fn_006bdec0_search search;
+	search.nick = nick;
+	search.email = email;
+	search.out = out;
+	search.found = 0;
+	fn_006bdfb0(connection, fn_006bdf10, &search);
+	if (search.found)
+		return search.found;
+	*out = NULL;
+	return 0;
+}
