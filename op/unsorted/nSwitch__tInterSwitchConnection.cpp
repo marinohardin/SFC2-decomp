@@ -5,6 +5,7 @@
 #define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: the inlined read throws with the original's file and line
 
 #include "Common/DataStore/DataStoreBuffer.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
@@ -423,4 +424,104 @@ void nSwitch::tInterSwitchConnection::vfunction12()
 int32 nSwitch::tInterSwitchConnection::vfunction13()
 {
 	return field_88 - field_8c.Size();
+}
+
+// The SDK's inline members of the buffer's reader, which DataStoreInput.h only declares.
+inline nDataStore::tInput::tInput( const tBuffer* buffer )
+	: fInputFlags( fDefaultInputFlags ), fCleanUpBuffer( false ), fGetPos( 0 ), fBuffer( buffer )
+{
+	if( !fBuffer )
+	{
+		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreInput.cpp", 43 );
+		failed.ReportException();
+	}
+}
+
+inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
+{
+	tBuffer* result = 0;
+	if( fBuffer )
+	{
+		if( cleanUpBuffer )
+			delete const_cast<tBuffer*>( fBuffer );
+		else
+			result = const_cast<tBuffer*>( fBuffer );
+		fBuffer = 0;
+	}
+	return result;
+}
+
+// MATCH-ONLY: the library's clear of the buffer's byte vector, with its range erase expanded, as
+// 0x0071e2d0 has it (tBuffer::Clear above calls the erase out of line). The linker shares one empty
+// _Destroy (0x006dfe40) between the vectors of plain values, and the symbol table names it for
+// unsigned short, hence the base class.
+class fn_0071e2d0_vector : public std::vector< int16u >
+{
+public:
+	void fn_0071e2d0_clear()
+	{
+		int16u* last = (int16u*)std::copy( (const byte*)end(), (const byte*)end(), (byte*)begin() );
+		_Destroy( last, end() );
+		_Last = last;
+	}
+};
+
+// MATCH-ONLY: leaves no code. Its call below takes a share of VC6's inline budget, so that std::copy
+// and _Destroy stay calls in the last of the three clears, as in the original; what used that budget
+// there is not recovered.
+inline int fn_0071e2d0_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+inline void fn_0071e2d0_clearBuffer( nDataStore::tBuffer& buffer )
+{
+	( (fn_0071e2d0_vector*)( (char*)&buffer + 0x08 ) )->fn_0071e2d0_clear();
+}
+
+// Moves on to the next state and sets how many bytes it waits for: the header's size, the header,
+// the packet's size, the packet.
+// FUNCTION: STARFLEETOP 0x0071e2d0
+void nSwitch::tInterSwitchConnection::fn_0071e2d0()
+{
+	if( ++field_2c >= 4 )
+	{
+		field_2c = 0;
+	}
+
+	switch( field_2c )
+	{
+	case 0:
+		field_88 = field_24;
+		fn_0071e2d0_clearBuffer( field_8c );
+		break;
+
+	case 1:
+		{
+			nDataStore::tInput input( &field_8c );
+			input >> field_30;
+			fn_0071e2d0_clearBuffer( field_8c );
+			field_88 = sizeof( field_28 );
+		}
+		break;
+
+	case 2:
+		{
+			nDataStore::tInput input( &field_8c );
+			input >> field_28;
+			fn_0071e2d0_clearBuffer( field_8c );
+			field_88 = field_28;
+		}
+		break;
+
+	case 3:
+		vfunction16();
+		break;
+	}
+
+	if( field_88 > 256000 )
+	{
+		nLog::warning << "Recv large packet, size = " << field_88 << nLog::report;
+	}
+	fn_0071e2d0_budget( (const int*)this );
 }

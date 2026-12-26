@@ -93,10 +93,10 @@ private:
 	// Layout from the constructor 0x0071d960, which leaves +0x28 and +0x88 unset.
 	tOptex field_10;
 	int8u field_24;	// the size of a streamed header
-	int32 field_28;
-	int32 field_2c;
+	int32u field_28;	// the size of the packet that follows, read by 0x0071e2d0
+	int32u field_2c;	// the receive state; 0x0071e2d0 compares it unsigned
 	tInterSwitchHeader field_30;
-	int32 field_88;
+	int32u field_88;	// the bytes the current state waits for
 	nDataStore::tBuffer field_8c;
 	tOptex field_a4;
 	nDataStore::tBuffer field_b8;
