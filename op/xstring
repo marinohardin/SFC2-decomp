@@ -49,15 +49,22 @@ public:
 	typedef reverse_iterator<iterator, value_type, reference, pointer, difference_type>
 		reverse_iterator;
 
+	// MATCH-ONLY: each XSTRING_OUT_OF_LINE_ switch leaves one member without its body, for the units
+	// that call the game's copy of it and must emit none of their own.
+
 	// --- construction ------------------------------------------------------------------------
 	explicit basic_string( const _A& _Al = _A() ) : allocator( _Al )
 	{
 		_Tidy();
 	}
+#ifdef XSTRING_OUT_OF_LINE_COPY
+	basic_string( const _Myt& _X );
+#else
 	basic_string( const _Myt& _X ) : allocator( _X.allocator )
 	{
 		_Tidy(), assign( _X, 0, npos );
 	}
+#endif
 	basic_string( const _Myt& _X, size_type _P, size_type _M, const _A& _Al = _A() )
 		: allocator( _Al )
 	{
@@ -81,10 +88,14 @@ public:
 		_Tidy();
 		assign( _F, _L );
 	}
+#ifdef XSTRING_OUT_OF_LINE_DESTRUCTOR
+	~basic_string();
+#else
 	~basic_string()
 	{
 		_Tidy( true );
 	}
+#endif
 	typedef _Tr traits_type;
 	typedef _A allocator_type;
 	// The count byte of a buffer that may not be shared; 0, so no buffer is ever shared.
@@ -172,6 +183,9 @@ public:
 	{
 		return ( assign( _X, 0, npos ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_ASSIGN
+	_Myt& assign( const _Myt& _X, size_type _P, size_type _M );
+#else
 	_Myt& assign( const _Myt& _X, size_type _P, size_type _M )
 	{
 		if ( _X.size() < _P )
@@ -198,6 +212,10 @@ public:
 		}
 		return ( *this );
 	}
+#endif
+#ifdef XSTRING_OUT_OF_LINE_ASSIGN_CHARS
+	_Myt& assign( const _E* _S, size_type _N );
+#else
 	_Myt& assign( const _E* _S, size_type _N )
 	{
 		if ( _Grow( _N, true ) )
@@ -207,6 +225,7 @@ public:
 		}
 		return ( *this );
 	}
+#endif
 	_Myt& assign( const _E* _S )
 	{
 		return ( assign( _S, _Tr::length( _S ) ) );
@@ -298,6 +317,9 @@ public:
 	{
 		replace( _P, _P, _F, _L );
 	}
+#ifdef XSTRING_OUT_OF_LINE_ERASE
+	_Myt& erase( size_type _P0 = 0, size_type _M = npos );
+#else
 	_Myt& erase( size_type _P0 = 0, size_type _M = npos )
 	{
 		if ( _Len < _P0 )
@@ -314,6 +336,7 @@ public:
 		}
 		return ( *this );
 	}
+#endif
 	iterator erase( iterator _P )
 	{
 		size_t _M = _Pdif( _P, begin() );
@@ -742,6 +765,9 @@ public:
 	{
 		return ( compare( _P0, _N0, _S, _Tr::length( _S ) ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_COMPARE
+	int compare( size_type _P0, size_type _N0, const _E* _S, size_type _M ) const;
+#else
 	int compare( size_type _P0, size_type _N0, const _E* _S, size_type _M ) const
 	{
 		if ( _Len < _P0 )
@@ -751,6 +777,7 @@ public:
 		size_type _Ans = _Tr::compare( _Psum( _Ptr, _P0 ), _S, _N0 < _M ? _N0 : _M );
 		return ( _Ans != 0 ? _Ans : _N0 < _M ? -1 : _N0 == _M ? 0 : +1 );
 	}
+#endif
 	_A get_allocator() const
 	{
 		return ( allocator );
@@ -789,6 +816,9 @@ private:
 		_Tr::assign( _Ptr[_Len = _N], _E( 0 ) );
 	}
 	// Makes the buffer this string's own before it is written through an iterator or a reference.
+#ifdef XSTRING_OUT_OF_LINE_FREEZE
+	void _Freeze();
+#else
 	void _Freeze()
 	{
 		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
@@ -796,6 +826,7 @@ private:
 		if ( _Ptr != 0 )
 			_Refcnt( _Ptr ) = _FROZEN;
 	}
+#endif
 	// Room for _N characters; false when the string is then empty. _Trim lets a large buffer go.
 	// MATCH-ONLY: left without its body where XSTRING_OUT_OF_LINE_GROW is defined, for the units that
 	// call the game's copy (0x00403dae) and must emit none of their own.
@@ -863,6 +894,13 @@ private:
 	{
 		return ( ( (unsigned char*)_U )[-1] );
 	}
+#ifdef XSTRING_OUT_OF_LINE_TIDY	// the constructors' call without an argument stays expanded, as the original has it
+	void _Tidy( bool _Built );
+	void _Tidy()
+	{
+		_Ptr = 0, _Len = 0, _Res = 0;
+	}
+#else
 	void _Tidy( bool _Built = false )
 	{
 		if ( !_Built || _Ptr == 0 )
@@ -873,6 +911,7 @@ private:
 			--_Refcnt( _Ptr );
 		_Ptr = 0, _Len = 0, _Res = 0;
 	}
+#endif
 	_E* _Ptr;
 	size_type _Len, _Res;
 };
