@@ -1,6 +1,10 @@
 // Common/Database/Database.cpp
 
+#include <time.h>
+
 #include "Common/Database/Database.h"
+#include "Common/Database/DatabaseObject.h"
+#include "Common/Log/LogStream.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Timer/HeartbeatTimer.h"
 #include "unsorted/fn_00706890_Tree.h"
@@ -241,6 +245,47 @@ tDatabase::~tDatabase()
 	}
 
 	delete fDatabaseStorage;
+}
+
+// FUNCTION: STARFLEETOP 0x00703ea0
+void tDatabase::OnTick( int32u context )
+{
+	tOptex::tGuard guard( &fAccess );
+
+	long now = time( NULL );
+	bool timedOut = false;
+
+	for( std::deque< tLockInfo >::iterator it = fLocks.begin(); it != fLocks.end(); ++it )
+	{
+		if( (*it).field_00 && (*it).field_08 < now )
+		{
+			if( (*it).field_0c )
+				nLog::info << "Lock timed out!  (" << (*it).field_0c->SQLTableName() << ")" << nLog::report;
+			else
+				nLog::info << "Lock timed out!  Object deleted." << nLog::report;
+
+			(*it).field_00 = false;
+			if( (*it).field_0c && (*it).field_0c->GetID().IsValid() )
+				(*it).field_0c->UnLock();
+
+			timedOut = true;
+		}
+	}
+
+	if( timedOut )
+		CompactLocks();
+}
+
+// FUNCTION: STARFLEETOP 0x00704120
+const tDatabaseObject* tDatabase::GetObjectA( const tID& id ) const
+{
+	tOptex::tGuard guard( &fAccess );
+
+	std::map< tID, tDatabaseObject* >::const_iterator it = field_2c.find( id );
+	if( it != field_2c.end() )
+		return (*it).second;
+
+	return NULL;
 }
 
 }

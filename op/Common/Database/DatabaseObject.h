@@ -67,6 +67,9 @@ protected:
 	// it between quotes into the SQL stream; it returns a new string. Not in the SDK header.
 	std::string fn_006fc200( std::string text );
 
+	// The database's lock timeout (0x00703ea0) calls UnLock, which is protected.
+	friend class tDatabase;
+
 //Operations
 	virtual void AttachToDB( const tID& id );
 	virtual void RemoveFromDB();

@@ -61,9 +61,9 @@ private:
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at
 // 0x00703cb0); the other slots follow the stand-ins that call them: RemoveObjectFromDB is
-// slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. Slots 1, 3 to 5, 8 and 9
-// are not named yet; slot 8 returns a long (read at 0x005715f0). The members are those the
-// constructor (0x00703940) initializes, up to the size New allocates (0x68).
+// slot 2, UnLock( tDatabaseObject* ) slot 6 and UpdateObject slot 7. GetObjectA, RecordLock
+// and CompactLocks are slots 8, 11 and 12 of the vtable at 0x007bb4a4. Slots 1, 3 to 5, 9 and
+// 10 are not named here yet. The members are those the constructor (0x00703940) initializes, up to the size New allocates (0x68).
 class tDatabase
 {
 public:
@@ -77,10 +77,10 @@ public:
 		bool operator<( int32u lockID ) const;	// 0x00703920
 		bool operator==( int32u lockID ) const;	// 0x00703930
 
-	protected:
-		bool				field_00;	// the constructor sets it
+		// HYPOTHESIS: public, since tDatabase::OnTick (0x00703ea0) uses them directly.
+		bool				field_00;	// the constructor sets it, OnTick clears it on a timeout
 		int32u				field_04;	// what the operators compare
-		long				field_08;
+		long				field_08;	// OnTick compares it with the current time
 		tDatabaseObject*	field_0c;
 	};
 
@@ -94,14 +94,20 @@ public:
 	virtual void vfunction5();
 	virtual void UnLock( tDatabaseObject* pObject );
 	virtual void UpdateObject( const tDatabaseObjectUpdate& update, bool unlock = true );
-	virtual long vfunction8( long param_1 );
+protected:
+	virtual const tDatabaseObject* GetObjectA( const tID& id ) const;	// 0x00704120
+public:
 	virtual void vfunction9();
 
 protected:
+	virtual void vfunction10();
+	virtual void RecordLock( int32u lockID, tDatabaseObject* pObject );	// 0x00704fa0
+	virtual void CompactLocks();	// 0x00705690
+
 	void OnTick( int32u context );	// 0x00703ea0
 	void AddObjectToDBIndex( tDatabaseObject* pActualObject, iAllocatorID allocID );
 
-	tOptex					fAccess;
+	mutable tOptex			fAccess;	// GetObjectA, a const member, locks it
 	// The two maps' types are those the SDK library match gives their destructors (0x00703b10
 	// and 0x00703be0), in the order ~tDatabase shows; their names are not recovered.
 	std::map< iAllocatorID, std::vector< tDatabaseObject* > >	field_18;
