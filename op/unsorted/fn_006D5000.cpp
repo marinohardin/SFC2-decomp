@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: 0x006d5920 calls the game's std::wstring::erase (0x0055d0ee)
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: and its std::wstring::_Grow (0x0046eb99)
 #define WONAPI_COMPLETIONBASE_EXPANDED
 #include "unsorted/WONAPI__ParamCompletion.h"
 #include "unsorted/fn_006d3b10_tree.h"
@@ -298,3 +300,73 @@ extern const unsigned char g_00888b10[];
 // The function that registers the destructor with _atexit follows, outside this claim.
 // FUNCTION: STARFLEETOP 0x006d5660
 fn_006eed00_Object g_00c7ed90 = g_00888b10;
+
+#include "unsorted/tElement_006d56b0.h"
+
+// MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte: the original
+// keeps that pointer in the register it read the buffer into, which the header's form does not.
+template<> inline void std::basic_string<unsigned char>::_Tidy( bool _Built )
+{
+	unsigned char* p = _Ptr;
+	if( _Built && p != 0 )
+	{
+		--p;
+		if( *p == 0 || *p == _FROZEN )
+			allocator.deallocate( p, _Res + 2 );
+		else
+			--*p;
+	}
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006d56b0
+tElement_006d56b0::~tElement_006d56b0()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x006d57d0
+inline tObject_006d57d0::~tObject_006d57d0()
+{
+}
+
+// MATCH-ONLY: the value of npos, known to the compiler here: the exe has the literal -1 where VC6 reads
+// the header's npos from memory. selectany, as the header's own definition is.
+template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = (std::wstring::size_type)-1;
+
+// MATCH-ONLY: the library's _Tidy with a direct call of operator delete; with the header's form the
+// lock's section is not read again after the copy in 0x006d5920, as the original does.
+template<> inline void std::wstring::_Tidy( bool _Built )
+{
+	if( _Built && _Ptr != 0 )
+	{
+		if( _Refcnt( _Ptr ) != 0 )
+			--_Refcnt( _Ptr );
+		else
+			::operator delete( _Ptr - 1 );
+	}
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// HYPOTHESIS: a class with a lock and a wide string. Whether it is the class of the functions
+// above is not known; only the lock at +8 is the same.
+class fn_006d5920_owner
+{
+public:
+	void fn_006d5920( const std::wstring& value );
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0x70 - 0x20 ];
+	std::wstring field_70;
+};
+
+// Sets the string under the lock.
+// HYPOTHESIS: not exact: the same instructions, but where the old buffer is let go the original has
+// the buffer in eax, its count in dl and the zero in ecx, and this has ecx, al and edx.
+// FUNCTION: STARFLEETOP 0x006d5920
+void fn_006d5920_owner::fn_006d5920( const std::wstring& value )
+{
+	CRITICAL_SECTION* section = &field_08;	// MATCH-ONLY: keeps the section in a register
+	fn_006e0530_lock lock( section );
+	field_70 = value;
+}
