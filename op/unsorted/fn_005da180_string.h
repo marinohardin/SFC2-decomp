@@ -137,6 +137,10 @@ namespace std
 		}
 		// HYPOTHESIS: assign( count, character ).
 		basic_string& fn_006f21b0(unsigned int _N, C _C);
+#ifdef FN_005DA180_STRING_FN_006F2000
+		// HYPOTHESIS: append( count, character ).
+		basic_string& fn_006f2290(unsigned int _M, C _C);
+#endif
 		basic_string& fn_005da0ed(const C* _S, unsigned int _M);
 		basic_string& fn_005da143(const C* _S, unsigned int _N);
 		bool fn_005da180(unsigned int _N, bool _Trim);
@@ -336,6 +340,39 @@ namespace std
 					fn_005da242(_N);
 				}
 				else if (!_Trim && _Res < _N)
+					fn_005da242(_N);
+				return (true);
+			}
+		}
+#endif
+#ifdef FN_005DA180_STRING_FN_006F2000
+		// MATCH-ONLY: _Grow without trimming as 0x006f2290 expands it, with _Tidy in it and _Eos called.
+		bool _GrowAppend(unsigned int _N)
+		{
+			if (_MaxSizeExpanded() < _N)
+				_Xlen();
+			if (_N < _Len)
+				_Len = _N;
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+				if (_N == 0)
+				{
+					_TidyExpanded(true);
+					return (false);
+				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				if (_Ptr != 0)
+					fn_006dbff0(0);
+				return (false);
+			}
+			else
+			{
+				if (_Res < _N)
 					fn_005da242(_N);
 				return (true);
 			}
