@@ -13,6 +13,7 @@ class tNavigatorBox : public tControl, public tVisNotifiee
 {
 public:
 	virtual ~tNavigatorBox();
+	virtual void vfunction8( const tRect *area );	// 0x00689380
 	virtual void vfunction37( tAsset *asset );	// 0x00689260
 	tNavigatorBox *scalar_deleting_destructor( unsigned char flags );
 	virtual void vfunction1( long param_1 );	// 0x00688f30, tNotifiee's slot 0

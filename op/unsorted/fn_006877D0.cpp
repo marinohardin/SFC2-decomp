@@ -97,6 +97,15 @@ tSliderThumb *tSliderThumb::fn_00687a50( unsigned char flags )
 	return this;
 }
 
+// MATCH-ONLY: 0x00687a70 expands this, which another unit defines out of line.
+inline tControl::~tControl() { fn_00686060(); }
+
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x00687a70
+tSliderThumb::~tSliderThumb()
+{
+}
+
 // HYPOTHESIS: the rectangle is the one of the object before the thumb (+0x4), cut to nothing
 // when the slider at +0xc has no range.
 // FUNCTION: STARFLEETOP 0x00687af0

@@ -26,6 +26,15 @@ tNavRect *tNavRect::fn_00689040( unsigned char flags )
 	return this;
 }
 
+// MATCH-ONLY: 0x00689060 expands this, which another unit defines out of line.
+inline tControl::~tControl() { fn_00686060(); }
+
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x00689060
+tNavRect::~tNavRect()
+{
+}
+
 // MATCH-ONLY: tObjBase's first slots as 0x006890e0 calls them. It sign-extends the four corners
 // before the call through +0x20, as for int parameters (0x0046b776 and 0x004c5ad6 do too), while
 // tObjBase::vfunction9 (0x0067cc70) is claimed with short ones.
@@ -102,6 +111,20 @@ void tNavigatorBox::vfunction37( tAsset *asset )
 		}
 		if ( m08.mStrLen() )
 			fn_00684920( m08 );
+	}
+}
+
+// HYPOTHESIS: the original used the copy of its rectangle in a call that is compiled out; which
+// call is not known. MATCH-ONLY: the copy's stores stay only when such a call takes its address.
+// FUNCTION: STARFLEETOP 0x00689380
+void tNavigatorBox::vfunction8( const tRect *area )
+{
+	if ( field_10 )
+	{
+		tRect rect = field_34;
+		if ( 0 )
+			tObjBase::vfunction8( &rect );
+		tObjBase::vfunction8( area );
 	}
 }
 
