@@ -9,8 +9,36 @@
 // into the pi product, so a const variable, as in unsorted/fn_004B2000.cpp.
 const double gObject_007a13a8 = 1.0 / 180.0;
 
+void __stdcall fn_004ae497( tPoint3 *point, float *radius );
+void fn_004af706( const tPoint3 &eye, const tPoint3 &target, const tPoint3 &up, tMatrix &m );
+
 namespace tState_Namespace_Tactical
 {
+
+// FUNCTION: STARFLEETOP 0x004adeb9
+void tCamera_CenteredShip::vfunction3( int arg1 )
+{
+	tPoint3 center;
+	float radius;
+	fn_004ae497( &center, &radius );
+	if( radius != 0.0f && field_0c < radius )
+		field_0c = radius;
+
+	float rotZ = field_04;
+	float rotX = field_08;
+	tMatrix m;
+	m.mTranslate( center.x, center.y, center.z );
+	m.mRotZRadians( rotZ );
+	m.mRotXRadians( rotX );
+
+	tPoint3 eye( 0.0f, 0.0f, field_0c );
+	tPoint3 up( 0.0f, 1.0f, eye.z );
+	m.mTransform( eye );
+	m.mTransform( up );
+	tPoint3 direction = up - eye;
+	// HYPOTHESIS: the argument is the view matrix to build.
+	fn_004af706( eye, center, direction, *(tMatrix *) arg1 );
+}
 
 // FUNCTION: STARFLEETOP 0x004adfa8
 void tCamera_CenteredShip::vfunction4( float arg1 )

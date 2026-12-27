@@ -121,7 +121,12 @@ public:
 		// 0x00487b7d (the symbol table names it a constructor; 0x00487784 passes it its argument
 		// as the source): copies tStreamable's members, the doubles at +0x10 and +0x30 as blocks
 		// of 8 and 6 words and the vector at +0x48 (0x00487fc1), not the padding at +0xc.
+#ifndef tItemRates_IMPLICIT_COPY
+		// MATCH-ONLY: 0x00487b7d is the implicit copy constructor (it stores this class's vtable
+		// after it copies the members). Its unit, unsorted/fn_00487000.cpp, leaves the declaration
+		// out; the others keep it so that they call it out of line.
 		tItemRates( const tItemRates& source );
+#endif
 		// No destructor is declared: 0x00487be4 destroys the vector and the base in line and
 		// stores no vtable, as the implicit destructor does.
 		// HYPOTHESIS: slots 1 and 2 are the stream functions; slot 2 is 0x0045133a, which keeps

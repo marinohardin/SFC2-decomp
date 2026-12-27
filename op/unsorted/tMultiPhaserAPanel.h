@@ -15,6 +15,7 @@ public:
 	virtual void vfunction5( int *p );					// slot 4
 	virtual void vfunction7();							// slot 6
 	virtual void vfunction8();							// slot 7
+	virtual tBaseWeapon *vfunction9( int n );			// slot 8
 };
 
 #endif // tMultiPhaserAPanel_h

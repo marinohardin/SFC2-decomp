@@ -25,6 +25,7 @@ int __fastcall fn_004b94dc(void *self);
 
 // MATCH-ONLY: the library functions claimed below, declared before their first use.
 template<> inline void std::vector<tObject_0051e3ac_entry>::reserve( size_type _N );
+template<> void std::vector<tObject_0051e3ac_entry>::push_back( const tObject_0051e3ac_entry& _X );
 template<> inline std::vector<tObject_0051e3ac_entry>::iterator std::vector<tObject_0051e3ac_entry>::erase( iterator _P );
 template<> inline void std::vector<tObject_0051e3ac_entry>::insert( iterator _P, size_type _M, const tObject_0051e3ac_entry& _X );
 template<> inline std::vector<fn_0051cb7d_element>::iterator std::vector<fn_0051cb7d_element>::erase( iterator _F, iterator _L );
@@ -303,6 +304,14 @@ template<> inline void std::vector<tObject_0051e3ac_entry>::reserve( size_type _
 
 // MATCH-ONLY: never called; it makes VC6 emit the specialization above.
 void (std::vector<tObject_0051e3ac_entry>::*g_fn_0051cba1)( size_t ) = &std::vector<tObject_0051e3ac_entry>::reserve;
+
+// The game's out-of-line copy of the library's vector::push_back (<vector>) for the target entries.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0051cc3b
+template<> void std::vector<tObject_0051e3ac_entry>::push_back( const tObject_0051e3ac_entry& _X )
+{
+	insert( end(), _X );
+}
 
 // The library vector's single erase for the target entries, called by 0x0051c7af.
 // MATCH-ONLY: the library's body as an inline specialization, as 0x0051cb7d.

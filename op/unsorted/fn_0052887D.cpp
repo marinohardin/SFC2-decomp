@@ -7,7 +7,7 @@
 #include "unsorted/fn_00527c83_Holder.h"
 
 // HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
-void __fastcall fn_005289e7(void* p);
+void* __fastcall fn_005289e7(void* p);
 
 // HYPOTHESIS: this is the constructor of an unnamed class (five dwords, a hundred dwords and a
 // member at +0x1a4); with no class to name it is written as a __fastcall function returning
@@ -148,6 +148,17 @@ void __fastcall fn_005289c4(void* p)
     tRealitiveFlightPath** paths = (tRealitiveFlightPath**)p;
     for (int i = 0; i < 5; i++)
         delete paths[i];
+}
+
+// HYPOTHESIS: clears three floats and the dword at +0xc of an unnamed class.
+// FUNCTION: STARFLEETOP 0x005289e7
+void* __fastcall fn_005289e7(void* p)
+{
+    *(long*)((char*)p + 0xc) = 0;
+    ((float*)p)[0] = 0.0f;
+    ((float*)p)[1] = 0.0f;
+    ((float*)p)[2] = 0.0f;
+    return p;
 }
 
 // HYPOTHESIS: this deletes the path kept at +0xc of an unnamed class. The symbol table calls it

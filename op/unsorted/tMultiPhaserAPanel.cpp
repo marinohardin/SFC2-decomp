@@ -37,6 +37,24 @@ void tMultiPhaserAPanel::vfunction8()
 	static tObject_0040ce21 marker( "A6 multi phaserA" );
 }
 
+// FUNCTION: STARFLEETOP 0x00494e8c
+tBaseWeapon *tMultiPhaserAPanel::vfunction9( int n )
+{
+	tBaseWeapon *pWeapon = 0;
+	int tries = 0;
+	while ( pWeapon == 0 )
+	{
+		pWeapon = tMultiplePanel::vfunction9( n );
+		if ( pWeapon == 0 )
+			return 0;
+		if ( pWeapon->vfunction13() != 0x19 )
+			pWeapon = 0;
+		if ( ++tries > 100 )
+			break;
+	}
+	return pWeapon;
+}
+
 long fn_004d3551( long arg1, long arg2 );
 
 // FUNCTION: STARFLEETOP 0x00494ec8

@@ -1,6 +1,12 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+//	fn_004A0482.cpp: functions of the 0x004a0000 page (original file unknown).
 // Unit:      unsorted/fn_004A0482.cpp
-// Functions: 0x004a0482 to 0x004a04a9, 3 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tShadowValues.h"
+
+// FUNCTION: STARFLEETOP 0x004a049e ??1tShadowMinMaxRadio@@UAE@XZ
+
+// MATCH-ONLY: never called; makes VC6 emit the vftable and with it the implicit destructor.
+tShadowMinMaxRadio *fn_004a049e_use()
+{
+	return new tShadowMinMaxRadio;
+}

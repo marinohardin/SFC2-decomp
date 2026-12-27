@@ -1,5 +1,5 @@
 //	fn_00523000.cpp: functions of the 0x00523000 page (original file unknown).
-
+#define TOBJECT_005237DC_DESTROYS_VECTOR 1	// MATCH-ONLY: for 0x0052389f
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tObject_0090be60.h"
 #include "unsorted/tApplication.h"
@@ -562,7 +562,7 @@ tObject_005237dc::tObject_005237dc(int aShipID)
 	}
 }
 
-// Unclaimed: 0x0052389f calls 0x00571a7a under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0052389f
 tObject_005237dc::~tObject_005237dc()
 {
 }
