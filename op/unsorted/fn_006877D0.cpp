@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TCONTROL_SLOT46_TAKES_POINT 1	// MATCH-ONLY: see tControl.h
 #include "unsorted/tControl.h"
 #include "unsorted/tGenericBitmap.h"
 #include "unsorted/tSlider.h"
@@ -26,6 +27,65 @@ void fn_emit_006877d0( tGenericBitmap *p )
 	p->tGenericBitmap::~tGenericBitmap();
 }
 
+// The class is in unsorted/tDragObject.h; empty lines keep the line numbers.
+#include "unsorted/tDragObject.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x006878c0
+void tSliderThumb::fn_006878c0( int *x, int *y )
+{
+	tRect rect = vfunction48();
+	if ( *y > rect.bottom )
+		*y = rect.bottom;
+	if ( *y < rect.top )
+		*y = rect.top;
+	if ( *x > rect.right )
+		*x = rect.right;
+	if ( *x < rect.left )
+		*x = rect.left;
+}
+
+// FUNCTION: STARFLEETOP 0x00687920
+void tDragObject::vfunction45( tPoint pt )
+{
+	vfunction49( 2 );
+	tControl::vfunction45( pt );
+}
+
+// FUNCTION: STARFLEETOP 0x00687950
+void tDragObject::vfunction44( tPoint pt )
+{
+	field_e4 = field_3C;
+	field_e8 = pt;
+	vfunction49( 0 );
+	tControl::vfunction44( pt );
+}
+
+// FUNCTION: STARFLEETOP 0x00687990
+void tDragObject::vfunction46( tPoint pt )
+{
+	if ( (unsigned char)( (unsigned int)field_e0 >> 1 ) & 1 )
+	{
+		int x = field_e4.x - field_e8.x + pt.x;
+		int y = field_e4.y - field_e8.y + pt.y;
+		( (tSliderThumb *)this )->fn_006878c0( &x, &y );
+		vfunction7( x, y );
+		vfunction49( 1 );
+	}
+	tControl::vfunction46( pt );
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x00687a50
@@ -35,6 +95,15 @@ tSliderThumb *tSliderThumb::fn_00687a50( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// MATCH-ONLY: 0x00687a70 expands this, which another unit defines out of line.
+inline tControl::~tControl() { fn_00686060(); }
+
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x00687a70
+tSliderThumb::~tSliderThumb()
+{
 }
 
 // HYPOTHESIS: the rectangle is the one of the object before the thumb (+0x4), cut to nothing

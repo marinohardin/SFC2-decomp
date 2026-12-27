@@ -31,6 +31,11 @@ public:
 	// HYPOTHESIS: 0x00692950 draws a text in a rectangle, in a colour and a font.
 	void fn_00692950( const tRect *rect, int color, int font, const unsigned short *text, const tRect *area );
 
+#ifdef fn_0068A000_cpp	// MATCH-ONLY: seen by the unit of 0x0068a700 alone; many units include this header
+	// HYPOTHESIS: 0x00692b40 does so too; 0x0068a700 passes 0 for the first two integers.
+	void fn_00692b40( const tRect *rect, int a, int b, int color, int font, const unsigned short *text, const tRect *area );
+#endif
+
 	void *field_60;
 	tRect field_64;
 	tPoint field_6C;

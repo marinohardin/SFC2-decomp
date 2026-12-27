@@ -26,9 +26,9 @@ public:
 	// HYPOTHESIS: the argument's type; tTextEdit (0x00697230) passes two global words.
 	void fn_0068a3d0( int a );
 	// HYPOTHESIS: the stream writer and reader, by their use in tTextEditAsset's slots 5 and 6
-	// (0x00698300, 0x006983d0); what they return is not used there.
+	// (0x00698300, 0x006983d0). The reader leaves nothing in eax to return.
 	tStream& fn_0068a4e0( tStream& s );
-	tStream& fn_0068a600( tStream& s );
+	void fn_0068a600( tStream& s );
 	// HYPOTHESIS: draws the text on a surface; tStaticText (0x0068ad70) calls it on its +0xd4.
 	void fn_0068a700( tSurface *surface, const tString &text, fn_006868b0 place, int a,
 		const tRect *area );

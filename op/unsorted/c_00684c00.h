@@ -4,9 +4,19 @@
 #ifndef c_00684c00_h
 #define c_00684c00_h 1
 
-class tObjBase;
+class tVisStateObject;
 class tStream;
 struct tRect;
+
+// HYPOTHESIS: one of the object's twelve words; bit 29 is set by the constructor, and 0x00684cf0
+// takes the other object's word where it is set.
+struct c_00684c00_Element
+{
+	unsigned int field_00_0 : 29;
+	unsigned int field_00_29 : 1;
+
+	bool fn_IsSet() const { return field_00_29; }	// HYPOTHESIS: an inline test; name unknown
+};
 
 // HYPOTHESIS: a 0x30-byte member of tTextButtonAsset, tTextEditAsset, tTextButton and tTextEdit;
 // tTextEdit's constructor (0x00697160) builds two of them side by side, and its unwind states
@@ -25,10 +35,10 @@ public:
 	// HYPOTHESIS: takes the global object handed to it when an asset is loaded (0x00686b50,
 	// 0x00697230).
 	void fn_00684cf0( const c_00684c00& x );
-	// HYPOTHESIS: draws the object inside the area (0x006867f0).
-	void fn_00684d30( tObjBase *object, const tRect *area );
+	// Draws the object's frame inside the area (0x006867f0); it reads the state flags at +0x68.
+	void fn_00684d30( tVisStateObject *object, const tRect *area );
 
-	unsigned char field_00[ 0x30 ];
+	c_00684c00_Element field_00[ 4 ][ 3 ];	// HYPOTHESIS: the two dimensions, from the nested loops
 };
 
 typedef char c_00684c00_size_is_0x30[ sizeof( c_00684c00 ) == 0x30 ? 1 : -1 ];

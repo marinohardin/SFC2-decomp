@@ -1,10 +1,76 @@
 #include "unsorted/tSlider.h"
 #include "unsorted/tMinMaxInt.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+#include "unsorted/tRectShape.h"
+#include "unsorted/tSliderAsset.h"
+#include "unsorted/tSliderThumb.h"
 
 // FUNCTION: STARFLEETOP 0x00687ba0
 tSlider::tSlider()
 {
 	field_114 = field_118 = field_11C = 0;
+}
+
+// HYPOTHESIS: an inline function of the original, without an address; its name and class are not
+// known. Expanded, it puts x and y in the slots of the arguments, as the original does.
+inline void fn_PlaceThumb( tSliderThumb *thumb )
+{
+	int x = thumb->field_3C.x;
+	int y = thumb->field_3C.y;
+	thumb->fn_006878c0( &x, &y );
+	thumb->vfunction7( x, y );
+}
+
+// Builds the slider from its asset, as tDragBar's 0x004bfde4 does: the track's rectangle, a shape
+// of the same size, and the thumb.
+// FUNCTION: STARFLEETOP 0x00687c30
+void tSlider::fn_00687c30( tAsset *asset, tSliderThumb *param_2 )
+{
+	tControl::vfunction37( asset );
+	tSliderAsset *slider = dynamic_cast< tSliderAsset * >( asset );
+	if ( slider == 0 )
+		return;
+
+	tRect track;
+	if ( slider->field_B0 > slider->field_B2 )
+		track.mSet( 0, 0, slider->field_B0, 0 );
+	else
+		track.mSet( 0, 0, 0, slider->field_B2 );
+	m08 = slider->field_B8;
+	field_34 = track;
+
+	tRectShape *shape = new tRectShape;
+	shape->field_34 = track;
+	vfunction5( shape );
+
+	tSliderThumb *thumb = param_2 ? param_2 : new tSliderThumb;
+	c_00677060_Result *found = g_00c69100.fn_00677060( fn_0067cc50( slider->field_B4 ) );
+	if ( found )
+	{
+		thumb->vfunction37( (tAsset *)found );
+		thumb->fn_006849d0( found->field_04 );
+	}
+	vfunction5( thumb );
+
+	fn_PlaceThumb( thumb );
+
+	tPoint origin( thumb->field_3C.x, thumb->field_3C.y );
+	tRect area = thumb->field_34;
+	field_34.left += area.left - origin.x;
+	field_34.top += area.top - origin.y;
+	field_34.right += area.right - origin.x;
+	field_34.bottom += area.bottom - origin.y;
+
+	if ( field_24 )
+	{
+		const tRect &rect = field_24->field_04->field_34;
+		field_120 = rect.mWidth() > rect.mHeight();
+	}
+	else
+		field_120 = true;
+
+	if ( m08.mStrLen() )
+		fn_00684920( m08 );
 }
 
 // FUNCTION: STARFLEETOP 0x00687ea0

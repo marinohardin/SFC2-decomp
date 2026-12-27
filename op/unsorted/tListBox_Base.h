@@ -124,8 +124,11 @@ public:
 	virtual void vfunction13();
 	virtual bool vfunction14();
 	virtual void vfunction15( bool a );
-	virtual void vfunction16();
-	virtual void vfunction17();
+#ifdef TVISSTATEOBJECT_STATE_MEMBERS	// MATCH-ONLY: the signatures tObjBase has under the same switch
+	virtual bool vfunction16(); virtual void vfunction17( bool a );
+#else
+	virtual void vfunction16(); virtual void vfunction17();
+#endif
 	virtual void vfunction18();
 	virtual void vfunction19();
 	virtual int vfunction20();

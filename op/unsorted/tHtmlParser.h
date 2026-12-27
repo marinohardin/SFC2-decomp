@@ -57,12 +57,12 @@ public:
 	void	fn_0068d830( tRect rect );
 	// HYPOTHESIS: draws the page on the surface at a point, inside the area (0x0068b320); the
 	// flag is bit 0 of the browser's +0x64.
-	void	fn_0068d7a0( tSurface *surface, tPoint point, const tRect *area, unsigned char flag );
+	void	fn_0068d7a0( tSurface *surface, tPoint point, const tRect *area, bool flag );
 	void	fn_0068db60();
 	void	fn_0068db40( int a );
 	// HYPOTHESIS: the arguments point into the parser at +0x80 and +0x8c (fn_00690a20).
 	void	fn_0068e7b0( int *a );
-	void	fn_0068e860( fn_0068bb00_Value *a, int b );
+	void	fn_0068e860( fn_0068bb00_Value *a, bool b );
 	// HYPOTHESIS: a link target and the browser it opens in (fn_00690a60).
 	void	fn_0068e3f0( tString &href, tString &browser, int c );
 	void	fn_0068e8e0( tString &name );
@@ -70,7 +70,9 @@ public:
 	// HYPOTHESIS: appends one wide character to the page (fn_00691f80).
 	void	fn_0068e910( unsigned short c );
 	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
-	int	fn_0068ed20();
+	short	fn_0068ed20();
+	// HYPOTHESIS: the height at which the anchor named sits in the page, negative when there is none.
+	int	fn_0068ecd0( tString &name );
 	// HYPOTHESIS: the link under a point of the page, 0 when there is none (0x0068b200).
 	fn_0068edd0_owner	*fn_0068ebe0( tPoint point );
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
@@ -119,8 +121,15 @@ public:
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
+	// HYPOTHESIS: skips the rest of a tag, quoted values included, and its closing bracket.
+	void	fn_0068f440();
+	// HYPOTHESIS: reads an attribute's name; fn_0068f5c0 and fn_0068f630 pass the string to fill.
+	void	fn_0068f530( tString &name );
 	bool	fn_0068f660();
+	// HYPOTHESIS: reads a quoted value, from after the opening quote (fn_0068f480).
+	void	fn_0068f730();
 	void	fn_0068f6b0( tString &name );
+	void	fn_0068f760();
 	// HYPOTHESIS: reads an attribute value like fn_0068f6b0; fn_00691530 uses it for align.
 	void	fn_0068f630( tString &value );
 	void	fn_00690400();

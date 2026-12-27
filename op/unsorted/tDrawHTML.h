@@ -9,13 +9,21 @@
 #include "unsorted/tTextLine.h"	// fn_0068bb30_Flags, fn_0068bb30_State
 #include "unsorted/tHtmlParser.h"	// fn_00690a60_Value
 
-// HYPOTHESIS: an element of the vector at +0x1c, 0x54 bytes: two strings and four bytes that the
-// destructor does not touch.
+// HYPOTHESIS: an element of the vector at +0x1c, 0x54 bytes: two strings and a byte (0x0068e3f0
+// stores one) that the destructor does not touch.
 struct fn_0068ef40_Element
 {
 	tString	field_00;
 	tString	field_28;
-	int	field_50;
+	char	field_50;
+
+	fn_0068ef40_Element() {}
+	// HYPOTHESIS: copies the two strings only, as its expansion in _Construct (0x0068f390) does.
+	fn_0068ef40_Element( const fn_0068ef40_Element &other )
+	{
+		field_00 = other.field_00;
+		field_28 = other.field_28;
+	}
 };
 
 struct fn_0068ef40_Allocator : public std::allocator<tString>
@@ -32,6 +40,21 @@ public:
 	virtual ~tDrawHTML();
 	tDrawHTML *fn_0068ef20( unsigned char flags );
 	void fn_0068d800();	// HYPOTHESIS: empties the page; the destructor calls it first
+	// HYPOTHESIS: says whether a new line is wanted: not after an empty one that follows a break.
+	bool fn_0068d880();
+	void fn_0068d900();	// HYPOTHESIS: starts a new text line with the page's settings
+	// HYPOTHESIS: starts a new line when forced or wanted.
+	void fn_0068db40( bool force );
+	void fn_0068db60();	// HYPOTHESIS: ends the current line and adds a paragraph break
+	void fn_0068e030();	// HYPOTHESIS: adds a ruler as wide as the page
+	// HYPOTHESIS: the five change the margins of the lines that follow; each returns the settings.
+	fn_0068bb30_Flags *fn_0068ded0();
+	fn_0068bb30_Flags *fn_0068df00();
+	fn_0068bb30_Flags *fn_0068df30();
+	fn_0068bb30_Flags *fn_0068df70();
+	fn_0068bb30_Flags *fn_0068dfb0();
+	// HYPOTHESIS: a list item: a new line that takes the number at +0x9a, stepped when in use.
+	fn_0068bb30_Flags *fn_0068dff0();
 
 	std::vector<tHTMLLine*>	field_04;
 	tRect	field_14;	// HYPOTHESIS: the page's area, 250 by 100 at first

@@ -3,11 +3,12 @@
 #ifndef tNavRect_h
 #define tNavRect_h 1
 
-#include "unsorted/tControl.h"
+#include "unsorted/tDragObject.h"
 
-// HYPOTHESIS: tNavRect is a tControl, and 0x00689060, which the symbol table lists as
-// tControl::~tControl (a name it gives two addresses), is its own destructor.
-class tNavRect : public tControl
+// HYPOTHESIS: tNavRect is a tDragObject (0x00688f90 allocates 0xec bytes for it), and 0x00689060,
+// which the symbol table lists as tControl::~tControl (a name it gives two addresses), is its own
+// destructor.
+class tNavRect : public tDragObject
 {
 public:
 	virtual ~tNavRect();
