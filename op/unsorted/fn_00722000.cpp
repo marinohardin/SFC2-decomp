@@ -376,14 +376,14 @@ inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long&
 
 template class tInterlockedType< unsigned long >;
 
-// The eShutdownMode instance of tInterlockedType's SetVal, on the class its callers use.
+// The <long> instance, which the original shares with the shutdown mode's scalar.
 // FUNCTION: STARFLEETOP 0x00722760
-nSwitch::tSwitchDirectory::eShutdownMode fn_00722760_scalar::fn_00722760( const nSwitch::tSwitchDirectory::eShutdownMode& newValue )
+template<> long tInterlockedType<long>::SetVal( const long& newValue )
 {
-	nSwitch::tSwitchDirectory::eShutdownMode& value = GetVal();
+	long& value = GetVal();
 	if( value != newValue )
 	{
-		nSwitch::tSwitchDirectory::eShutdownMode prevValue = value;
+		long prevValue = value;
 		value = newValue;
 		OnValChanged( newValue, prevValue );
 	}

@@ -11,7 +11,9 @@
 class fn_00722760_scalar : public tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >
 {
 public:
-	// Returns the value: 0x00722760 loads it on both paths.
+	// MATCH-ONLY: a stand-in for tInterlockedType<long>'s SetVal (0x00722760, claimed in
+	// unsorted/fn_00722000.cpp), whose body the original shares with this instance; calling that name
+	// directly costs the match of 0x0071f1d0.
 	nSwitch::tSwitchDirectory::eShutdownMode fn_00722760( const nSwitch::tSwitchDirectory::eShutdownMode& newValue );
 	void Set( nSwitch::tSwitchDirectory::eShutdownMode value )
 	{
