@@ -3,7 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: tOptex's constructor (0x007212c0) is defined below
+#define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: tOptex's constructor (0x007212c0) is defined below, inline as in the header
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/tLanguageTag.h"
 extern "C" int atexit(void (*func)(void));
@@ -142,7 +142,7 @@ template<> fn_00613c70_tree::_Pairii fn_00613c70_tree::equal_range( const key_ty
 #include "Common/Thread/Optex.h"
 
 // FUNCTION: STARFLEETOP 0x007212c0
-tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
+inline tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
 {
 	CommonConstructor( use, spinCount, false, NULL );
 }
@@ -428,3 +428,12 @@ void fn_emit_00721ef0( void (fn_00721ef0_wrapper::**member)() )
 {
 	*member = &fn_00721ef0_wrapper::Delete;
 }
+
+// MATCH-ONLY: never called; it makes the compiler emit tOptex's constructor (0x007212c0), which is
+// inline as in every other unit, so that every copy is of one kind.
+#pragma inline_depth( 0 )
+void fn_emit_007212c0( tOptex* optex )
+{
+	new( optex ) tOptex( tThreadState::kUseThreadObject, 0 );
+}
+#pragma inline_depth()
