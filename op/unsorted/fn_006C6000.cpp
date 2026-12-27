@@ -265,3 +265,118 @@ int fn_006c6a40(int chat, const char *channel, void (*callback)(void *, int, con
 		free(data);
 	return id;
 }
+
+// HYPOTHESIS: one parsed channel mode; the layout is taken from the stores below.
+struct fn_006c6ad0_mode
+{
+	int m_type;
+	int m_enable;
+	void *m_param;
+};
+
+// FUNCTION: STARFLEETOP 0x006c6ad0
+fn_006c6ad0_mode *fn_006c6ad0(const char *text, void **params, int count)
+{
+	fn_006c6ad0_mode *modes = NULL;
+	int total = 0;
+	int enable;
+	if (*text == '+')
+		enable = 1;
+	else if (*text == '-')
+		enable = 0;
+	else
+		return NULL;
+	text++;
+	int c;
+	do {
+		int type;
+		int hasParam;
+		c = *text++;
+		switch (c) {
+		case '+':
+			enable = 1;
+			continue;
+		case '-':
+			enable = 0;
+			continue;
+		case '\0':
+			type = 0;
+			hasParam = 0;
+			break;
+		case 'i':
+			type = 2;
+			hasParam = 0;
+			break;
+		case 'l':
+			type = 3;
+			hasParam = 1;
+			break;
+		case 'p':
+			type = 4;
+			hasParam = 0;
+			break;
+		case 's':
+			type = 5;
+			hasParam = 0;
+			break;
+		case 'k':
+			type = 6;
+			hasParam = 1;
+			break;
+		case 'm':
+			type = 7;
+			hasParam = 0;
+			break;
+		case 'n':
+			type = 8;
+			hasParam = 0;
+			break;
+		case 't':
+			type = 9;
+			hasParam = 0;
+			break;
+		case 'o':
+			type = 10;
+			hasParam = 1;
+			break;
+		case 'v':
+			type = 11;
+			hasParam = 1;
+			break;
+		case 'b':
+			type = 1;
+			hasParam = 1;
+			break;
+		case 'u':
+			type = 12;
+			hasParam = 0;
+			break;
+		case 'w':
+			type = 13;
+			hasParam = 0;
+			break;
+		default:
+			continue;
+		}
+		fn_006c6ad0_mode *grown = (fn_006c6ad0_mode *)realloc(modes, (total + 1) * sizeof(*modes));
+		if (!grown) {
+			free(modes);
+			return NULL;
+		}
+		modes = grown;
+		fn_006c6ad0_mode *mode = &modes[total];
+		total++;
+		memset(mode, 0, sizeof(*mode));
+		mode->m_enable = enable;
+		mode->m_type = type;
+		if (hasParam) {
+			if (count > 0) {
+				mode->m_param = *params++;
+				count--;
+			}
+			else
+				mode->m_param = NULL;
+		}
+	} while (c);
+	return modes;
+}

@@ -541,6 +541,42 @@ void fn_006c5cb0(int chat, void *callback, void *param)
 	fn_006bf7a0((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], fn_006c5cf0, args);
 }
 
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+
+// HYPOTHESIS: the arguments of callback type 11; the layout is taken from the stores below.
+struct fn_006c5dd0_args
+{
+	const char *m_channel;
+	const char *m_nick;
+	int m_mode;
+};
+
+// FUNCTION: STARFLEETOP 0x006c5dd0
+void fn_006c5dd0(int chat, const char *nick, const char *channel, int mode, int enable)
+{
+	fn_006c5dd0_args args;
+	char key[348];
+	strcpy(key, channel);
+	int *entry = (int *)fn_006bf750((fn_006bf5f0_table *)((int *)chat)[0x37c / 4], key);
+	if (!entry)
+		return;
+	char memberKey[184];
+	strcpy(memberKey, nick);
+	fn_006c5aa0_member *member = (fn_006c5aa0_member *)fn_006bf750((fn_006bf5f0_table *)entry[0xb0 / 4], memberKey);
+	if (!member)
+		return;
+	if (enable)
+		member->m_b4 |= mode;
+	else
+		member->m_b4 &= ~mode;
+	if (entry[0x9c / 4]) {
+		args.m_channel = channel;
+		args.m_nick = nick;
+		args.m_mode = member->m_b4;
+		fn_006c3f80(chat, 11, (void *)entry[0x9c / 4], &args, (void *)entry[0xac / 4], 0, channel, sizeof(args));
+	}
+}
+
 void fn_006c5f90(void *entry, void *data);
 
 // FUNCTION: STARFLEETOP 0x006c5f10
