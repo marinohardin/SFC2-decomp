@@ -18,11 +18,13 @@ public:
 	fn_006f1ae0_object();
 	void fn_006f1ba0( const std::basic_string<unsigned char>& bytes );	// HYPOTHESIS: the parameter
 	void fn_006f1d30( std::basic_string<unsigned char>& bytes );
+	std::basic_string<char> fn_006f20b0( __int64 value );	// HYPOTHESIS: a string made from the number
 
 	std::basic_string<unsigned char> m_0x00;
 	fn_006f0760_object m_0x10;
 	std::basic_string<unsigned char> m_0xb8;
-	char m_0xc8[0x10];
+	int m_0xc8;	// the next byte of m_0xb8
+	__int64 m_0xd0;	// a count, one more each time m_0xb8 is filled
 };
 
 #endif	// fn_006f1ae0_object_h

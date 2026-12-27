@@ -17,8 +17,12 @@ void operator delete(void*) throw();
 extern const char g_007b4be4;
 
 // MATCH-ONLY: the switch is for unsorted/fn_006F0000.cpp, which expands the copy constructor and
-// calls char_traits' move (0x006dcf50) out of line.
-#ifdef FN_005DA180_STRING_FN_006F0000
+// calls char_traits' move (0x006dcf50) out of line; unsorted/fn_006F1000.cpp calls it too, and the
+// copy (0x006dcf20).
+#ifdef FN_005DA180_STRING_FN_006F1000
+char* fn_006dcf20(char* _X, const char* _Y, unsigned int _N);
+#endif
+#if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006F1000)
 char* fn_006dcf50(char* _X, const char* _Y, unsigned int _N);
 #endif
 
@@ -170,6 +174,63 @@ namespace std
 			}
 			return (*this);
 		}
+		// HYPOTHESIS: assign( string, position, count ) and erase( position, count ).
+		basic_string& fn_006dbde0(const basic_string& _X, unsigned int _P, unsigned int _M);
+		basic_string& fn_006db9e0(unsigned int _P0, unsigned int _M);
+		// MATCH-ONLY: erase as 0x006f1ba0 expands it, with every call in it out of line.
+		basic_string& _EraseCalls(unsigned int _P0 = 0, unsigned int _M = (unsigned int)-1)
+		{
+			if (_Len < _P0)
+				_Xran();
+			if (_Len - _P0 < _M)
+				_M = _Len - _P0;
+			if (0 < _M)
+			{
+				fn_006dc010();
+				fn_006dcf50(_Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M);
+				unsigned int _N = _Len - _M;
+				if (fn_005da180(_N, false))
+					fn_006dbff0(_N);
+			}
+			return (*this);
+		}
+		// MATCH-ONLY: assign as 0x006f1ba0 expands it.
+		basic_string& _AssignExpanded(const basic_string& _X, unsigned int _P = 0, unsigned int _M = (unsigned int)-1)
+		{
+			if (_X.size() < _P)
+				_Xran();
+			unsigned int _N = _X.size() - _P;
+			if (_M < _N)
+				_N = _M;
+			if (this == &_X)
+				_EraseCalls(_P + _N), fn_006db9e0(0, _P);
+			else if (0 < _N && _N == _X.size() && _Refcnt(_X.c_str()) < -1)
+			{
+				_Tidy(true);
+				_Ptr = (C*)_X.c_str();
+				_Len = _X.size();
+				_Res = _X._Res;
+				++_Refcnt(_Ptr);
+			}
+			else if (fn_005da180(_N, true))
+			{
+				fn_006dcf20(_Ptr, &_X.c_str()[_P], _N);
+				fn_006dbff0(_N);
+			}
+			return (*this);
+		}
+		// MATCH-ONLY: operator[] where 0x006f1d30 expands _Freeze and _Grow and calls the rest.
+		C& _AtCalls(unsigned int _P0)
+		{
+			if (_Len < _P0 || _Ptr == 0)
+				return ((C&)*_Nullstr());
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+				_GrowCalls(_Len);
+			if (_Ptr != 0)
+				_Refcnt(_Ptr) = 0;
+			return (_Ptr[_P0]);
+		}
+		unsigned int max_size() const;
 #endif
 		basic_string& assign(unsigned int _N, C _C)
 		{
@@ -225,10 +286,52 @@ namespace std
 			if (_Ptr != 0)
 				_Refcnt(_Ptr) = 0;
 		}
+#ifdef FN_005DA180_STRING_FN_006F1000
+		// MATCH-ONLY: _Grow as 0x006f1d30 expands it, with max_size and _Eos called out of line.
+		bool _GrowCalls(unsigned int _N, bool _Trim = false)
+		{
+			if (max_size() < _N)
+				_Xlen();
+			if (_Trim)
+				_Len = 0;
+			else if (_N < _Len)
+				_Len = _N;
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+				if (_N == 0)
+				{
+					_Tidy(true);
+					return (false);
+				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				if (_Trim)
+					_Tidy(true);
+				else if (_Ptr != 0)
+					fn_006dbff0(0);
+				return (false);
+			}
+			else
+			{
+				if (_Trim && (0x1f < _Res || _Res < _N))
+				{
+					_Tidy(true);
+					fn_005da242(_N);
+				}
+				else if (!_Trim && _Res < _N)
+					fn_005da242(_N);
+				return (true);
+			}
+		}
+#endif
 		// MATCH-ONLY: 0x005da180 as 0x006ee2e0 expands it.
 		bool _Grow(unsigned int _N, bool _Trim)
 		{
-			if (max_size() < _N)
+			if (_MaxSizeExpanded() < _N)
 				_Xlen();
 			if (_Trim)
 				_Len = 0;
@@ -266,7 +369,7 @@ namespace std
 		// MATCH-ONLY: _Grow without trimming, _Tidy expanded in it.
 		bool _GrowExpanded(unsigned int _N)
 		{
-			if (max_size() < _N)
+			if (_MaxSizeExpanded() < _N)
 				_Xlen();
 			if (_N < _Len)
 				_Len = _N;
@@ -297,7 +400,10 @@ namespace std
 			for (; 0 < _N; --_N, ++_X, ++_Y)
 				*_X = *_Y;
 		}
+		static unsigned int _MaxSizeExpanded() { return (unsigned int)-3; }
+#ifndef FN_005DA180_STRING_FN_006F1000
 		unsigned int max_size() const { return (unsigned int)-3; }
+#endif
 		void _Eos(unsigned int _N) { Tr::assign(_Ptr[_Len = _N], C(0)); }
 		unsigned char& _Refcnt(const C* _U) { return (((unsigned char*)_U)[-1]); }
 

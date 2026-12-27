@@ -5,7 +5,7 @@
 
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #define FN_005DA180_STRING_DEFAULT_CONSTRUCTOR	// MATCH-ONLY: for 0x006f1ae0
-#define FN_005DA180_STRING_FN_006F1000	// MATCH-ONLY: the string's erase expanded in 0x006f1980
+#define FN_005DA180_STRING_FN_006F1000	// MATCH-ONLY: the string's members as 0x006f1980, 0x006f1ba0 and 0x006f1d30 expand them
 #include "unsorted/fn_006f07e0_object.h"
 #include "unsorted/fn_006f1ae0_object.h"
 
@@ -43,4 +43,35 @@ void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex,
 fn_006f1ae0_object::fn_006f1ae0_object()
 {
 	fn_006f1ba0( fn_006f1f50( 20 ) );
+}
+
+// Takes the bytes in: digests what the object holds, then the new bytes, and keeps the result.
+// The casts are to the classes that the called members are claimed with.
+// FUNCTION: STARFLEETOP 0x006f1ba0
+void fn_006f1ae0_object::fn_006f1ba0( const std::basic_string<unsigned char>& bytes )
+{
+	if( m_0x00.size() != 0 )
+		( (fn_006f07e0_object&)m_0x10 ).fn_006f0bd0( (std::basic_string<char>&)m_0x00 );
+	( (std::basic_string<char>&)m_0x00 )._AssignExpanded( ( (fn_006f07e0_object&)m_0x10 ).fn_006f08e0( (const std::basic_string<char>&)bytes ) );
+}
+
+// Fills the string with bytes, digest after digest.
+// HYPOTHESIS: not exact in the same two places as 0x006f1980: the order of ecx and the size before
+// the call to 0x005da242, and that ecx loaded once, ahead of the branch to it or to 0x005da20a.
+// FUNCTION: STARFLEETOP 0x006f1d30
+void fn_006f1ae0_object::fn_006f1d30( std::basic_string<unsigned char>& bytes )
+{
+	int size = bytes.size();
+	int i = 0;
+	while( i < size )
+	{
+		if( m_0xb8.size() == 0 || m_0xc8 == m_0xb8.size() )
+		{
+			fn_006f07e0_object& digest = (fn_006f07e0_object&)m_0x10;
+			digest.fn_006f0bd0( (std::basic_string<char>&)m_0x00 );
+			( (std::basic_string<char>&)m_0xb8 ).fn_006dbde0( digest.fn_006f08e0( fn_006f20b0( m_0xd0++ ) ), 0, (unsigned int)-1 );
+			m_0xc8 = 0;
+		}
+		( (std::basic_string<char>&)bytes )._AtCalls( i++ ) = ( (std::basic_string<char>&)m_0xb8 )[m_0xc8++];
+	}
 }
