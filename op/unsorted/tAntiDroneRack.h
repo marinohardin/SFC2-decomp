@@ -17,6 +17,7 @@ public:
 	tAntiDroneRack(int param_1, fn_004e1e99_arg* param_2);
 
 	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
+	virtual void vfunction39(float param_1);	// 0x004d91b5
 	virtual float vfunction79();
 	virtual void vfunction100();
 	virtual void vfunction102();

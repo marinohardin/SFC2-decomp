@@ -91,3 +91,76 @@ void tFx_PPDWave::vfunction2(void *a)
 		}
 	}
 }
+
+extern long g_009672dc;
+extern float g_00967338[4][4];	// HYPOTHESIS: a set of texture coordinates for each of 4 frames
+extern const float g_007aa9a0;	// the width of the beam at its start
+extern const float g_007aa9a4;	// the width of the beam at its end
+
+// Draws the beam as four quads between its start and its end. The first and the fourth
+// start corner hold the same point: that is the original's data.
+// FUNCTION: STARFLEETOP 0x00502eb6
+void tFx_PPDWave::vfunction16(tView3D *view, float length)
+{
+	float scale = field_44 ? 0.15f : 0.85f;
+
+	tPoint3 corner[2][4];	// at the start, then at the end
+	corner[0][0].mSet(g_007aa9a0 * -0.5f, g_007aa9a0 * 0.0625f, 0.0f);
+	corner[0][1].mSet(g_007aa9a0 * 0.5f, g_007aa9a0 * -0.0625f, 0.0f);
+	corner[0][2].mSet(g_007aa9a0 * 0.5f, g_007aa9a0 * 0.0625f, 0.0f);
+	corner[0][3].mSet(g_007aa9a0 * -0.5f, g_007aa9a0 * 0.0625f, 0.0f);
+
+	float width = g_007aa9a4 * scale;
+	corner[1][0].mSet(width * -0.5f, width * -0.0625f, length);
+	corner[1][1].mSet(width * 0.5f, width * -0.0625f, length);
+	corner[1][2].mSet(width * 0.5f, width * 0.0625f, length);
+	corner[1][3].mSet(width * -0.5f, width * 0.0625f, length);
+
+	view->mPrimitiveTexID(g_009672dc);
+
+	float phase = g_0092f61c * 4.0f;
+	phase -= (int)phase;
+	int frame = (int)(4.0f - (phase < 1.0f ? phase * 4.0f : 3.0f));
+
+	view->mSetCullMode(1);
+	view->mVtxColor(field_40, field_40, field_40);
+	view->mBeginPrimitive((ePrimitiveType)7);
+
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][1]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][0]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][0]);
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][1]);
+
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][3]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][2]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][2]);
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][3]);
+
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][2]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][1]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][1]);
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][2]);
+
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][0]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][1]);
+	view->mVtxCoord(corner[0][3]);
+	view->mVtxTexCoord(g_00967338[frame][2], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][3]);
+	view->mVtxTexCoord(g_00967338[frame][0], g_00967338[frame][3]);
+	view->mVtxCoord(corner[1][0]);
+
+	view->mEndPrimitive();
+}

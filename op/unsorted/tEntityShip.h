@@ -393,6 +393,9 @@ public:
 	int fn_00428bda(int aID, int aTargetID);
 	// HYPOTHESIS: the same kind for a direction; 0x0051bccb hands the result to 0x0051a0b1.
 	int fn_00428bf7(tAngle aDirection);
+#ifdef fn_004288d1_Object_fn_00428bcc_member	// MATCH-ONLY: for 0x00519c02, which loads this object into ecx for the call; 0x00428bcc is claimed as a free __stdcall function
+	tAngle *fn_00428bcc(int index);
+#endif
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's

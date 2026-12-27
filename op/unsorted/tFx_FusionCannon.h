@@ -13,6 +13,7 @@ class tFx_FusionCannon : public tFx_Base
 {
 public:
 	tFx_FusionCannon(float a);	// 0x004f46b4
+	virtual void vfunction2(void *a);
 	virtual void vfunction12(const tPoint3 &aPoint, const tPoint3 &anotherPoint, float a);
 
 	float	field_20;	// HYPOTHESIS: a start time (the constructor copies the float at 0x0092f61c)
