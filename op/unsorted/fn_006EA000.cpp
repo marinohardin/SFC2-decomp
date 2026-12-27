@@ -157,18 +157,17 @@ public:
 	void fn_006f1d30( fn_006eaa30_string& bytes );
 };
 
-// HYPOTHESIS: a number held as 32-bit words, the lowest first; only these members are known. The
-// byte at +0x1c is taken as a flag that leaves out the leading zero byte.
-struct fn_006eaa00_object
-{
-	char m_00[0x14];
-	unsigned long* m_14;
-	char m_18[0x2];
-	unsigned short m_1a;
-	char m_1c;
+#include "unsorted/fn_006eaa00_object.h"
 
-	int fn_006ead60( fn_006eaa30_string& bytes ) const;
-};
+
+
+
+
+
+
+
+
+
 
 // The number of bits in use.
 // FUNCTION: STARFLEETOP 0x006eaa00
@@ -229,6 +228,59 @@ void fn_006eabe0( unsigned long* to, const unsigned long* from, unsigned int cou
 		memcpy( to, from, count * 4 );
 	else
 		memmove( to, from, count * 4 );
+}
+
+// Gives the number room for `size` words, its own four where they are enough, clears them unless
+// `from` is already there, and copies in the `used` words of `from`.
+// HYPOTHESIS: the original restores ebp one instruction later, after the last comparison.
+// FUNCTION: STARFLEETOP 0x006eac10
+void fn_006eaa00_object::fn_006eac10( int size, const unsigned long* from, int used )
+{
+	unsigned long* old = m_14;
+	if( size > 4 )
+		m_14 = new unsigned long[size];
+	else
+		m_14 = m_04;
+	if( from != m_14 )
+		memset( m_14, 0, size * 4 );
+	m_18 = size;
+	m_1a = used;
+	if( from && from != m_14 )
+		memcpy( m_14, from, used * 4 );
+	if( old != m_04 )
+		delete[] old;
+}
+
+// FUNCTION: STARFLEETOP 0x006eac90
+void fn_006eaa00_object::fn_006eac90()
+{
+	m_14 = 0;
+	fn_006eac10( 4, 0, 0 );
+	m_1c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006eacf0
+void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from )
+{
+	if( to != from )
+	{
+		to->fn_006eac10( from->m_18, from->m_14, from->m_1a );
+		to->m_1c = from->m_1c;
+	}
+}
+
+// Makes room for more than `size` words, keeping the number where `keep` is set.
+// FUNCTION: STARFLEETOP 0x006ead20
+void fn_006ead20( fn_006eaa00_object* number, int size, bool keep )
+{
+	if( size > number->m_18 )
+	{
+		size += 0x10;
+		if( keep )
+			number->fn_006eac10( size, number->m_14, number->m_1a );
+		else
+			number->fn_006eac10( size, 0, 0 );
+	}
 }
 
 // MATCH-ONLY: the library's std::reverse, iter_swap and all; <algorithm> would bring in its own traits.
