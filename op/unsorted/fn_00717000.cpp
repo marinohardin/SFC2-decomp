@@ -134,13 +134,33 @@ inline void tOptex::Leave()
 	}
 }
 
-inline tOptex::tGuard::~tGuard()
+// MATCH-ONLY: tOptex::tGuard under a name of its own, with the SDK's inline members; under the
+// guard's name the unit would emit a copy of ~tGuard (0x00429a18) unlike the original's.
+class fn_00717170_guard
 {
-	if( fNeedToLeave )
+public:
+	fn_00717170_guard( tOptex* optex )
+		: fOptex( optex )
 	{
-		fOptex->Leave();
+		Enter();
 	}
-}
+	~fn_00717170_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+	void Enter()
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
 
 #include "unsorted/fn_00717300_owner.h"
 #define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
@@ -153,7 +173,7 @@ namespace nSwitch
 // FUNCTION: STARFLEETOP 0x00717170
 void tAddress::fn_00717170( const tAddress& copy )
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00717170_guard guard( &field_14 );
 
 	field_28 = copy.field_28;
 	field_2c = copy.field_2c;
@@ -165,7 +185,7 @@ void tAddress::fn_00717170( const tAddress& copy )
 // FUNCTION: STARFLEETOP 0x00717300
 int32u fn_00717300_owner::fn_00717300() const
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00717170_guard guard( &field_14 );
 
 	return field_28;
 }
@@ -173,7 +193,7 @@ int32u fn_00717300_owner::fn_00717300() const
 // FUNCTION: STARFLEETOP 0x00717440
 int32u fn_00717300_owner::fn_00717440() const
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00717170_guard guard( &field_14 );
 
 	return field_2c;
 }
@@ -281,7 +301,7 @@ void tAddress::fn_00717580( bool param_1 )
 // FUNCTION: STARFLEETOP 0x007176f0
 void tAddress::fn_007176f0( tCallback< tStatusChangeInfo >* callback )
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00717170_guard guard( &field_14 );
 
 	int32 status = fTempAddress ? 1 : 0;
 
@@ -327,7 +347,7 @@ void tAddress::fn_007178f0( long result )
 // FUNCTION: STARFLEETOP 0x00717950
 bool tAddress::fn_00717950()
 {
-	tOptex::tGuard guard( &field_14 );
+	fn_00717170_guard guard( &field_14 );
 
 	return fTempAddress;
 }

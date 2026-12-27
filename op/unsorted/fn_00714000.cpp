@@ -4,55 +4,71 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define SWITCH_UNNAMED_MEMBERS 1
+#include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: declares reserve only (0x0053bbc7)
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "Switch/Switch.h"
 #include "Switch/SwitchDirectory.h"
 
-template<> void std::vector< byte >::reserve( size_type _N );	// defined in unsorted/fn_0053B000.cpp
-
-// The SDK defines these members of the buffer and its writer inline; the send below expands them.
+// The SDK defines the buffer's constructor inline; the send below expands it.
 inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
 {
 	fBuffer.reserve( initSize );
 }
 
-inline nDataStore::tOutput::tOutput( int32u initSize )
-	: fOutputFlags( fDefaultOutputFlags ), fCleanUpBuffer( true )
+// MATCH-ONLY: the writer under a name of its own, with the SDK's inline constructor and destructor,
+// which the original expands; under the writer's name the unit would emit a copy of ~tOutput
+// (0x0053b307) unlike the original's. The check names the original's file and line.
+class fn_00714020_output
 {
-	fBuffer = new tBuffer( initSize );
-	// The inlined SDK assertion retains DataStoreOutput.cpp as its source.
-	if( !fBuffer )
+public:
+	fn_00714020_output( int32u initSize = 0 )
+		: fOutputFlags( tFlags::Get() ), fCleanUpBuffer( true )
 	{
-		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
-		failed.ReportException();
-	}
-}
-
-inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
-{
-	tBuffer* buffer = fBuffer;
-	if( fBuffer != NULL )
-	{
-		if( cleanUpBuffer )
+		fBuffer = new nDataStore::tBuffer( initSize );
+		if( !fBuffer )
 		{
-			delete buffer;
-			buffer = NULL;
+			nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+			failed.ReportException();
 		}
-		fBuffer = NULL;
 	}
-	return buffer;
-}
+	~fn_00714020_output()
+	{
+		Close( fCleanUpBuffer );
+	}
+	nDataStore::tBuffer* Close( bool cleanUpBuffer )
+	{
+		nDataStore::tBuffer* buffer = fBuffer;
+		if( fBuffer != NULL )
+		{
+			if( cleanUpBuffer )
+			{
+				delete buffer;
+				buffer = NULL;
+			}
+			fBuffer = NULL;
+		}
+		return buffer;
+	}
+	nDataStore::tOutput& Get()
+	{
+		return *(nDataStore::tOutput*)this;
+	}
+	const nDataStore::tBuffer* GetBuffer() const
+	{
+		return fBuffer;
+	}
 
-inline nDataStore::tOutput::~tOutput()
-{
-	Close( fCleanUpBuffer );
-}
+private:
+	struct tFlags : public nDataStore::tOutput
+	{
+		static iOutputFlags Get() { return fDefaultOutputFlags; }
+	};
 
-inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
-{
-	return fBuffer;
-}
+	int32u					fOutputFlags;
+	bool					fCleanUpBuffer;
+	nDataStore::tBuffer*	fBuffer;
+};
 
 // FUNCTION: STARFLEETOP 0x00714000
 void nSwitch::tSwitch::fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object )
@@ -66,8 +82,8 @@ void nSwitch::tSwitch::fn_00714000( tAddress* destination, int flags, const nDat
 // FUNCTION: STARFLEETOP 0x00714020
 void nSwitch::tSwitch::fn_00714020( tAddress* destination, int flags, const nDataStore::tStreamable* object )
 {
-	nDataStore::tOutput output;
-	output << *object;
+	fn_00714020_output output;
+	output.Get() << *object;
 	fn_00714000( destination, flags, (const nDataStore::tStreamable*)output.GetBuffer() );
 }
 
