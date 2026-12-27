@@ -4,11 +4,15 @@
 #ifndef fn_006d0110_owner_h
 #define fn_006d0110_owner_h 1
 
+class fn_006cf290_object;
+
 // HYPOTHESIS: the class held at 0x80 is unknown; the call shape is the only evidence.
 class fn_006d0110_owner
 {
 public:
 	void fn_006d0110(int a1, int a2);
+	// HYPOTHESIS: connects to the address within the time; returns an error, or 0.
+	int fn_006ceb80(const fn_006cf290_object& address, unsigned long time);
 };
 
 #endif

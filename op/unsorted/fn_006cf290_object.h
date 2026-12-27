@@ -15,6 +15,9 @@ public:
 
 	void fn_006cf490(const char *text);
 	void fn_006cf5d0(const void *data);
+#ifdef fn_006cf290_object_WITH_HOST	// MATCH-ONLY: for the unit that calls it, which includes <string>
+	void fn_006cf600(const std::string& host, unsigned short port);
+#endif
 
 	unsigned long	m_00[4];
 	unsigned char	m_10;

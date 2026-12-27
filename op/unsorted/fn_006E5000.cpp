@@ -3,14 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <string>
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_005d6967_object.h"
+#include "unsorted/fn_006e5cf0_object.h"
 #include "unsorted/tObject_006e3240.h"
 
 // HYPOTHESIS: a reference-counted owner with two further fields that pick the state it ends in;
@@ -104,55 +105,6 @@ fn_006e5790_result fn_005d6967_object::fn_006e5790( int flag )
 	return fn_006e5790_result( reinterpret_cast< tObject_006e3240& >( buffer ) );
 }
 
-inline fn_006e0520_owner* fn_006e5be0_addref( fn_006e0520_owner* object )
-{
-	InterlockedIncrement( &object->mRefCount );
-	return object;
-}
-
-inline void fn_006e5be0_release( fn_006e0520_owner* object )
-{
-	if( InterlockedDecrement( &object->mRefCount ) <= 0 )
-		delete object;
-}
-
-// HYPOTHESIS: a smart pointer that holds a reference on a fn_006e0520_owner.
-class fn_006e5be0_ref
-{
-public:
-	void set( fn_006e0520_owner* object )
-	{
-		if( mPtr != object )
-		{
-			if( mPtr )
-				fn_006e5be0_release( mPtr );
-			mPtr = object ? fn_006e5be0_addref( object ) : 0;
-		}
-	}
-
-	fn_006e0520_owner* mPtr;
-};
-
-// HYPOTHESIS: a download: the host and the path of its address, the status of the reply and a
-// counted object with a value beside it; the class is not known, nor that these are all one class.
-class fn_006e5cf0_object : public fn_006e0520_owner
-{
-public:
-	void fn_006e5be0( fn_006e0520_owner* object, int value );
-	bool fn_006e5c50( int error );
-	bool fn_006e5c70( const char* line );
-	bool fn_006e5cf0( const char* url );
-
-	char m_3c[0x90];
-	std::string m_cc;
-	std::string m_dc;
-	char m_ec[0x24];
-	int m110;
-	char m_114[4];
-	fn_006e5be0_ref m118;
-	int m11c;
-};
-
 // FUNCTION: STARFLEETOP 0x006e5be0
 void fn_006e5cf0_object::fn_006e5be0( fn_006e0520_owner* object, int value )
 {
@@ -207,5 +159,57 @@ bool fn_006e5cf0_object::fn_006e5cf0( const char* url )
 	}
 	m_cc.assign( host, path - host );
 	m_dc = path;
+	return true;
+}
+
+// The names of the header lines a reply is read for.
+extern const char* g_008893c4[4];
+
+long fn_006e6050( const char* text, int param_2 );
+
+// Reads one header line of a reply.
+// HYPOTHESIS: not exact: the same instructions, but the original orders a few otherwise (ecx before
+// _Copy's argument, as in 0x006e5cf0; this after strchr's), turns the inner loop's end round, tests
+// the first character in memory and gives the expanded _Tidy other registers. No closer:
+// inline helpers for the comparison and the spaces, goto for the flag, assign for =.
+// FUNCTION: STARFLEETOP 0x006e5e90
+bool fn_006e5cf0_object::fn_006e5e90( const char* line )
+{
+	const char* colon = strchr( line, ':' );
+	if( !colon )
+		return true;
+	int field;
+	for( field = 0; field < 4; field++ )
+	{
+		bool match = true;
+		int i = 0;
+		for( const char* text = line; text != colon; text++, i++ )
+		{
+			if( toupper( *text ) != toupper( g_008893c4[field][i] ) )
+			{
+				match = false;
+				break;
+			}
+		}
+		if( match )
+			break;
+	}
+	const char* value;
+	for( value = ++colon; *value == ' '; value++ )
+		;
+	switch( field )
+	{
+	case 0:
+		m_108 = atoi( value );
+		break;
+	case 1:
+		m_f8 = value;
+		break;
+	case 2:
+		m_ec = fn_006e6050( colon, 1 );
+		break;
+	case 3:
+		return fn_006e5cf0( value );
+	}
 	return true;
 }
