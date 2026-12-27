@@ -14,7 +14,8 @@
 
 // Sets the first string to eight 0xff bytes.
 // HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
-// loads ecx and then pushes the 8, this body the other way round.
+// loads ecx and then pushes the 8, this body the other way round. Tried in _Grow without effect: the
+// library's own branches, the second test against _FROZEN, a variable that holds this.
 // FUNCTION: STARFLEETOP 0x006ee2e0
 void fn_006ed560_object::fn_006ee2e0()
 {
@@ -24,8 +25,10 @@ void fn_006ed560_object::fn_006ee2e0()
 
 // Encrypts a byte buffer, its length in front, in blocks of eight bytes, each exclusive-ored with
 // the block before it; an empty result when no key is set.
-// HYPOTHESIS: not exact in one address, the second loop's character: the original loads the string's
-// pointer into eax and adds the index, this body copies the index and adds the pointer.
+// HYPOTHESIS: not exact in one operand, the second loop's read of the data: the original encodes
+// [ecx+edi-4], the data's pointer as the base, this body [edi+ecx-4]. The loop's own variable, which
+// starts at 4, matters: with i from 0 the read is the original's, but the string's address is not. Tried
+// without effect: the pointer less 4, the sum in integers, an unsigned variable, one declared first.
 // FUNCTION: STARFLEETOP 0x006ee3d0
 fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 {
@@ -42,12 +45,12 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 	int i;
 	for (i = 0; i < 4; i++)
 		m1048.fn_006dc010_at(i) ^= ((unsigned char*)&header)[i];
-	for (i = 0; i < 4; i++)
+	for (int pos = 4; pos - 4 < 4; pos++)
 	{
 		int c = 0;
-		if (i < size)
-			c = in[i];
-		m1048.fn_006dc010_at(i + 4) ^= c;
+		if (pos - 4 < size)
+			c = in[pos - 4];
+		m1048.fn_006dc010_at(pos) ^= c;
 	}
 	fn_006ed940((const unsigned char*)m1048.c_str(), out);
 	for (i = 0; i < m1048.size(); i++)
