@@ -8,9 +8,9 @@
 #include <map>
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e0530_lock.h"
-
-
-
+#include <algorithm>
+#include <stdlib.h>
+#include "unsorted/sfcstreams.h"
 
 
 
@@ -132,6 +132,7 @@ inline fn_006e0700_ref& fn_006e0700_ref::operator=(fn_006e0700_elem* object)
 
 void fn_006e0f90(fn_006e0520_owner*);
 void fn_006e2760(fn_006e0520_owner*, DWORD);
+void fn_006e2790(fn_006e0520_owner*);
 
 // HYPOTHESIS: the constructor of the tree of a std::map with 8-byte values; its key and value
 // types are not known, so it is written on a stand-in's tree.
@@ -158,6 +159,28 @@ void fn_006e0270(void* dest, const void* src)
 	if (dest)
 		memcpy(dest, src, 24);
 }
+
+// The library's random_shuffle helper (<algorithm>) over 0x14-byte elements.
+// HYPOTHESIS: the element is fn_006cf290_object, chosen by its size.
+// MATCH-ONLY: written as a specialization so the body sits in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x006e0290
+template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L, int* )
+{
+	const int _RBITS = 15;
+	const int _RMAX = (1U << _RBITS) - 1;
+	fn_006cf290_object* _Next = _F;
+	for (unsigned long _X = 2; ++_Next != _L; ++_X)
+	{
+		unsigned long _Rm = _RMAX;
+		unsigned long _Rn = rand() & _RMAX;
+		for (; _Rm < _X && _Rm != ~0UL; _Rm = _Rm << _RBITS | _RMAX)
+			_Rn = _Rn << _RBITS | _RMAX;
+		iter_swap(_Next, _F + int(_Rn % _X));
+	}
+}
+};
 
 // FUNCTION: STARFLEETOP 0x006e04e0
 void fn_006e0520_owner::fn_006e04e0(int a1)
@@ -193,6 +216,85 @@ void fn_006e0520_owner::fn_006e0530(int a1)
 		fn_006e0f90(this);
 		break;
 	}
+}
+
+// HYPOTHESIS: the counted pointer to the operation that the call below passes by value.
+// MATCH-ONLY: not WONAPI::SmartPtr, whose constructor tests the pointer; the original does not.
+class fn_006e05d0_arg
+{
+public:
+	fn_006e05d0_arg(fn_006e0520_owner* object) : mPtr(object->fn_addref()) {}
+	~fn_006e05d0_arg()
+	{
+		if (mPtr)
+			reinterpret_cast<fn_0046de63_Object*>(mPtr)->fn_0046de63();
+	}
+
+	fn_006e0520_owner* mPtr;
+};
+
+// HYPOTHESIS: the object at +0x20 of the operation, told when the operation has ended; only the
+// slot is known. Its count is the dword at +4.
+class fn_006e05d0_target
+{
+public:
+	virtual ~fn_006e05d0_target();
+	virtual void vfunction1(fn_006e05d0_arg op);
+	fn_006e05d0_target* fn_addref()
+	{
+		::InterlockedIncrement(&mRefCount);
+		return this;
+	}
+	void fn_release()
+	{
+		if (::InterlockedDecrement(&mRefCount) <= 0)
+			delete this;
+	}
+
+	LONG mRefCount;
+};
+
+// HYPOTHESIS: the counted pointer to it, whose release the exe expands.
+class fn_006e05d0_ref
+{
+public:
+	fn_006e05d0_ref(const fn_006e05d0_ref& other)
+		: mPtr(other.mPtr ? other.mPtr->fn_addref() : 0) {}
+	~fn_006e05d0_ref()
+	{
+		if (mPtr)
+			mPtr->fn_release();
+	}
+
+	fn_006e05d0_target* mPtr;
+};
+
+// Ends the operation: drops the object at +0x38 and tells the one at +0x20.
+// MATCH-ONLY: the smart pointer's access is folded with tSFCStream::mGetVersionNumber
+// (0x006d2800), the name the linked program's call has.
+// HYPOTHESIS: not exact in the registers of three temporaries only: from the call of slot 2 the
+// original takes eax, ecx, edx in turn, VC6 here edx, eax, ecx. The same with the pointer at +0x38
+// cleared by an assignment and with the count of the lock lowered by one.
+// FUNCTION: STARFLEETOP 0x006e05d0
+void fn_006e0520_owner::fn_006e05d0()
+{
+	fn_006e0530_lock lock(&mSection);
+	if (!m34)
+		return;
+	m34 = false;
+	if (m38.mPtr) {
+		lock.fn_unlock();
+		fn_006e2790(m38.mPtr);
+		if (m38.mPtr) {
+			reinterpret_cast<fn_0046de63_Object*>(m38.mPtr)->fn_0046de63();
+			m38.mPtr = 0;
+		}
+	} else
+		lock.fn_unlock();
+	fn_vfunction2();
+	fn_006e05d0_ref target(reinterpret_cast<fn_006e05d0_ref&>(m20));
+	if (target.mPtr)
+		((fn_006e05d0_target*)((tSFCStream*)&target)->mGetVersionNumber())->vfunction1(this);
 }
 
 // FUNCTION: STARFLEETOP 0x006e0700

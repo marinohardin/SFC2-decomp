@@ -333,3 +333,116 @@ fn_006dfe90_map::fn_006dfe90_map(const std::less<unsigned long>& pred, const std
 	: fn_006dfe90_base(pred, false, al)
 {
 }
+
+#include <set>
+
+#include "unsorted/fn_006cf780_object.h"
+
+// HYPOTHESIS: the 24-byte value that 0x006e0270 copies; it starts with the object whose six bytes
+// 0x006cf780 compares. Its class is not known.
+struct fn_006e0270_Value
+{
+	fn_006cf780_object	m_key;
+	long				m_08[4];
+};
+
+// HYPOTHESIS: the library's _Construct(pointer, value) for that value.
+void fn_006e0270(void* dest, const void* src);
+
+inline bool operator<( const fn_006e0270_Value& left, const fn_006e0270_Value& right )
+{
+	return left.m_key.fn_006cf780( right.m_key );
+}
+
+typedef std::set<fn_006e0270_Value>::_Imp fn_006dff00_tree;
+
+// The library's tree insert step (link and rebalance, <xtree>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact in one place only, as 0x006dd980 and 0x006ddbd0: the original pushes the
+// node size before it copies this to esi, VC6 here after. The same with a plain operator new, as an
+// inline specialization and as a member of a class template.
+// FUNCTION: STARFLEETOP 0x006dff00
+template<> fn_006dff00_tree::iterator fn_006dff00_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	fn_006e0270( &_Value( _Z ), &_V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+struct fn_006dff00_open : public fn_006dff00_tree
+{
+	void fn_006dff00_use( const fn_006e0270_Value& value );
+};
+
+#pragma inline_depth( 0 )
+void fn_006dff00_open::fn_006dff00_use( const fn_006e0270_Value& value )
+{
+	_Insert( _Nil, _Head, value );
+}
+#pragma inline_depth()
