@@ -17,7 +17,7 @@
 #include "unsorted/fn_006dd900_Tree.h"
 #include "unsorted/fn_006dd940_Tree.h"
 #include "unsorted/fn_006dd420_tree.h"
-
+#include "unsorted/fn_005d6fea_String.h"
 
 
 
@@ -327,6 +327,106 @@ void fn_006dd940_Tree::fn_006dd940(fn_006dd940_Node* node)
 		operator delete(node);
 	}
 }
+
+// HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbcb0 destroys.
+void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V );
+
+// HYPOTHESIS: the value starts with the string that orders the tree; 0x005d6fea compares two.
+inline bool operator<( const fn_006dbcb0_Value& left, const fn_006dbcb0_Value& right )
+{
+	return ( (const fn_005d6fea_String&)left ).fn_005d6fea( (const fn_005d6fea_String&)right ) < 0;
+}
+
+// The library's tree insert step (link and rebalance, <xtree>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact in one place only, as 0x006d3b10: the original pushes the node size before
+// it copies this to esi, VC6 here after. The same with _Buynode written out on a copy of the
+// allocator.
+// FUNCTION: STARFLEETOP 0x006dd980
+template<> fn_006dd420_tree::iterator fn_006dd420_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006dbcb0_Value& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	fn_006de100( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+struct fn_006dd980_open : public fn_006dd420_tree
+{
+	void fn_006dd980_use( const fn_006dbcb0_Value& value );
+};
+
+#pragma inline_depth( 0 )
+void fn_006dd980_open::fn_006dd980_use( const fn_006dbcb0_Value& value )
+{
+	_Insert( _Nil, _Head, value );
+}
+#pragma inline_depth()
 
 #include "unsorted/fn_006dde80_Iterator.h"
 
