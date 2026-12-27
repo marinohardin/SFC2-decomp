@@ -138,6 +138,7 @@ tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
 	return tString(text.mCharStr(0));
 }
 
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0096f0d4;
 
@@ -232,6 +233,13 @@ inline int fn_0052dab9_owner::body_0052dab9(int a1, int a2)
 
 #include "unsorted/fn_0052dab9.h"
 #include "unsorted/tObject_0096ed60.h"
+
+// HYPOTHESIS: as in 0x0052da2a, the pointer at +0x50 lies in m_4c.
+// FUNCTION: STARFLEETOP 0x0052da5a
+const tString &tObject_0096ed60::fn_0052da5a(int a, int rank)
+{
+	return (*(fn_00534950_object **)(m_4c + 4))->fn_00534d93(a, rank);
+}
 
 // The code reads its object through ecx; its fields are placed on fn_0052dab9_owner above,
 // since tObject_0096ed60.h places none of them.
