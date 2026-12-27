@@ -200,6 +200,128 @@ void fn_0072a7e0_vector::_Destroy( tSmartPtr<nSwitch::tPacket>* _F, tSmartPtr<nS
 		( (fn_00729470_ptr*)_F )->~fn_00729470_ptr();
 }
 
+#include "unsorted/fn_0072a810_tree.h"
+
+// MATCH-ONLY: the shared pair constructor (0x006724f0), which the original expands here.
+inline std::pair<fn_006dc5c0_tree::iterator, bool>::pair( const fn_006dc5c0_tree::iterator& _V1, const bool& _V2 ) :
+	first( _V1 ), second( _V2 )
+{
+}
+
+// The two rotations the original shares between its trees, by the names the symbol table has.
+typedef std::map<char, long>::_Imp fn_0072a810_shared;
+template<> void fn_0072a810_shared::_Lrotate( _Nodeptr _X );
+template<> void fn_0072a810_shared::_Rrotate( _Nodeptr _X );
+
+// MATCH-ONLY: reaches the library tree's protected rotations.
+struct fn_0072a810_access : public fn_0072a810_shared
+{
+	void fn_00613b70( void* _X ) { _Lrotate( (_Nodeptr)_X ); }
+	void fn_006d3d60( void* _X ) { _Rrotate( (_Nodeptr)_X ); }
+};
+
+// The library's insert( value ), with its first _Insert expanded; the later two are calls of
+// 0x0072b550.
+// FUNCTION: STARFLEETOP 0x0072a810
+fn_006724f0_pair fn_0072a810_tree::fn_0072a810( const iAddresses::value_type& _V )
+{
+	typedef fn_0072be30_Node* _Nodeptr;
+	typedef const fn_006dc5c0_tree::iterator& iShared;
+
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = key_compare( _Key( _V ), _Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if( _Multi )
+	{
+		// MATCH-ONLY: _Insert( _X, _Y, _V ) written out; the original expanded this call alone.
+		_Nodeptr _Z = fn_0072b7a0( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		fn_0072d010( _Z->value, _V );
+		++_Size;
+		if( _Y == _Head || _X != _Nil || key_compare( _Key( _V ), _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_0072a810_access*)this )->fn_00613b70( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_0072a810_access*)this )->fn_006d3d60( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_0072a810_access*)this )->fn_006d3d60( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_0072a810_access*)this )->fn_00613b70( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return fn_006724f0_pair( (iShared)_Z, true );
+	}
+	fn_0072be30_Iterator _P;
+	_P.node = _Y;
+	if( !_Ans )
+		;
+	else if( _P.node == _Lmost() )
+		return fn_006724f0_pair( (iShared)fn_0072b550( _X, _Y, _V ), true );
+	else
+		_P.fn_0072be30();
+	if( key_compare( _Key( _P.node ), _Key( _V ) ) )
+		return fn_006724f0_pair( (iShared)fn_0072b550( _X, _Y, _V ), true );
+	return fn_006724f0_pair( (iShared)_P, false );
+}
+
 // FUNCTION: STARFLEETOP 0x0072aa40
 fn_0072aa40_tree::iterator fn_0072aa40_tree::fn_0072aa40( iterator first, iterator last )
 {

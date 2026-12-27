@@ -336,26 +336,26 @@ private:
 // the evidence names only this one.
 typedef tSingleAccessWrapper< std::list< tJobManager::tJob > > fn_007276a0_jobs;
 
-// The map of addresses. MATCH-ONLY: the library's insert and operator[], which the original
-// expanded; the tree's insert (0x0072a810) is a call.
-class fn_0072a810_tree
-{
-public:
-	typedef std::map< int32u, nSwitch::tAddress > iAddresses;
+#include "unsorted/fn_0072a810_tree.h"
 
-	fn_006724f0_pair fn_0072a810( const iAddresses::value_type& _V );
 
-	fn_006724f0_pair insert( const iAddresses::value_type& _X )
-	{
-		fn_006724f0_pair _Ans = fn_0072a810( _X );
-		return fn_006724f0_pair( _Ans.first, _Ans.second );
-	}
-	nSwitch::tAddress& operator[]( const int32u& _Kv )
-	{
-		fn_006dc5c0_tree::iterator _P = insert( iAddresses::value_type( _Kv, nSwitch::tAddress() ) ).first;
-		return (*(iAddresses::iterator&)_P).second;
-	}
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Keeps a copy of the address under its switch's number.
 // FUNCTION: STARFLEETOP 0x007276a0

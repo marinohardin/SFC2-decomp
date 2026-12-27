@@ -385,24 +385,24 @@ void fn_0072bba0_Tree::fn_0072bba0(fn_0072bba0_Node* node)
     }
 }
 
-// HYPOTHESIS: the iterator of a std::map tree and its decrement (_Dec): the links are at +0, +4 and
-// +8, the value at +0xc, the colour (red 0) and the nil flag after it. Its class is not known.
-struct fn_0072be30_Node
-{
-    fn_0072be30_Node* left;
-    fn_0072be30_Node* parent;
-    fn_0072be30_Node* right;
-    char value[0x4c];
-    char color;
-    char isnil;
-};
+#include "unsorted/fn_0072be30_Iterator.h"
 
-class fn_0072be30_Iterator
-{
-public:
-    fn_0072be30_Node* node;
-    void fn_0072be30();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0072be30
 void fn_0072be30_Iterator::fn_0072be30()
