@@ -511,3 +511,131 @@ __declspec( naked ) void fn_0062aeda( const float *a, const float *b, float *res
 		ret
 	}
 }
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Multiplies a 3x4 matrix of floats, with an implied last row 0, 0, 0, 1, by a 4x4 matrix:
+// result = a * b.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062af5c): 161 bytes in the original, padded to 176 here.
+__declspec( naked ) void fn_0062af5c( const float *a, const float *b, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	eax
+		push	ebx
+		push	ecx
+		mov		eax, a
+		mov		ebx, b
+		mov		edi, result
+		mov		ecx, 3
+	next_row:
+		movq	mm0, [eax]
+		movq	mm2, [eax + 8]
+		movq	mm1, mm0
+		movq	mm3, mm2
+		punpckldq	mm0, mm1
+		punpckhdq	mm1, mm1
+		punpckldq	mm2, mm3
+		punpckhdq	mm3, mm3
+		movq	mm4, mm0
+		movq	mm5, mm1
+		PFMUL_EBX0( 0 )
+		movq	mm6, mm2
+		PFMUL_EBX( 4, 8 )
+		movq	mm7, mm3
+		PFMUL_EBX( 1, 16 )
+		PFMUL_EBX( 5, 24 )
+		PFMUL_EBX( 2, 32 )
+		PFADD( 0, 1 )
+		PFMUL_EBX( 6, 40 )
+		PFADD( 4, 5 )
+		PFMUL_EBX( 3, 48 )
+		PFMUL_EBX( 7, 56 )
+		add		eax, 16
+		add		edi, 16
+		PFADD( 2, 3 )
+		PFADD( 6, 7 )
+		PFADD( 0, 2 )
+		PFADD( 4, 6 )
+		movq	[edi - 16], mm0
+		movq	[edi - 8], mm4
+		dec		ecx
+		jg		next_row
+
+		// The implied last row of a leaves the last row of b.
+		movq	mm0, [ebx + 48]
+		movq	mm1, [ebx + 56]
+		movq	[edi], mm0
+		movq	[edi + 8], mm1
+		FEMMS
+
+		pop		ecx
+		pop		ebx
+		pop		eax
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Multiplies a 4x4 matrix of floats by a 3x4 matrix with an implied last row 0, 0, 0, 1:
+// result = a * b.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062affd): 130 bytes in the original, padded to 144 here.
+__declspec( naked ) void fn_0062affd( const float *a, const float *b, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	eax
+		push	ebx
+		push	ecx
+		mov		eax, a
+		mov		ebx, b
+		mov		edi, result
+		mov		ecx, 4
+	next_row:
+		movq	mm0, [eax]
+		movd	mm2, [eax + 8]
+		movq	mm1, mm0
+		movd	mm7, [eax + 12]
+		punpckldq	mm0, mm1
+		punpckhdq	mm1, mm1
+		punpckldq	mm2, mm2
+		psllq	mm7, 32
+		movq	mm3, mm0
+		PFMUL_EBX0( 0 )
+		movq	mm4, mm1
+		PFMUL_EBX( 3, 8 )
+		movq	mm5, mm2
+		PFMUL_EBX( 1, 16 )
+		PFMUL_EBX( 4, 24 )
+		PFADD( 0, 1 )
+		PFMUL_EBX( 2, 32 )
+		PFADD( 3, 4 )
+		PFMUL_EBX( 5, 40 )
+		PFADD( 0, 2 )
+		PFADD( 3, 5 )
+		PFADD( 3, 7 )
+		movq	[edi], mm0
+		movq	[edi + 8], mm3
+		add		eax, 16
+		add		edi, 16
+		dec		ecx
+		jg		next_row
+		FEMMS
+
+		pop		ecx
+		pop		ebx
+		pop		eax
+		pop		edi
+		leave
+		ret
+	}
+}
