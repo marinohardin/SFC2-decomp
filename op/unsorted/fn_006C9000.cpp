@@ -252,6 +252,42 @@ int fn_006c9da0( fn_006c9c90_request* request )
 	return result;
 }
 
+// HYPOTHESIS: turns the number in md4 (a status, by its hundreds) into the request's result in m30.
+// FUNCTION: STARFLEETOP 0x006c9e90
+void fn_006c9e90( fn_006c9c90_request* request )
+{
+	switch ( request->md4 / 100 )
+	{
+	case 1:
+		return;
+	case 2:
+		return;
+	case 3:
+		return;
+	case 4:
+		switch ( request->md4 )
+		{
+		case 401:
+			request->m30 = 9;
+			break;
+		case 403:
+			request->m30 = 10;
+			break;
+		case 404:
+		case 410:
+			request->m30 = 11;
+			break;
+		default:
+			request->m30 = 8;
+			break;
+		}
+		break;
+	case 5:
+		request->m30 = 12;
+		break;
+	}
+}
+
 // HYPOTHESIS: takes a free request from the array and sets it up with its first three buffers.
 // FUNCTION: STARFLEETOP 0x006c9f50
 fn_006c9c90_request* fn_006c9f50()
