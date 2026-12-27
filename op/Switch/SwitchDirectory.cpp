@@ -79,14 +79,15 @@ public:
 	}
 	// MATCH-ONLY: the scalar's conversion to its value, a call (0x007226f0) in 0x0071f3b0.
 	nSwitch::tSwitchDirectory::eShutdownMode fn_007226f0() const;
+	// MATCH-ONLY: the scalar's postfix step with the same SetVal, for 0x0071f640.
+	__forceinline long Step()
+	{
+		tResourceGuard::tGuard guard( fResourceGuard );
+		long prevValue = GetVal();
+		fn_00722760( (nSwitch::tSwitchDirectory::eShutdownMode)( prevValue + 1 ) );
+		return prevValue;
+	}
 };
-
-
-
-
-
-
-
 namespace nSwitch
 {
 
@@ -168,6 +169,134 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 {
 	field_30 = value;
+}
+
+}
+
+// What 0x0071f640 needs; the functions above do not see it.
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Switch/ObjectDirectory.h"
+#include "unsorted/fn_00720d50_vector.h"
+#include "unsorted/fn_0071eb90_connection.h"
+#include "unsorted/fn_00727690_objm30.h"
+#include "unsorted/nSwitch__tAssignCentralDirectoryID.h"
+#include "unsorted/nSwitch__tAssignSwitchID.h"
+#include "unsorted/sfcstreams.h"
+#include "unsorted/tLanguageTag.h"
+
+// MATCH-ONLY: declared only, so that the shared constructor (0x007227b0) stays a call.
+template<> tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject );
+template<> tConstSmartPtr<tLanguageTag>::~tConstSmartPtr();
+
+// The SDK defines these members of the writer inline; 0x0071f640 expands them.
+inline nDataStore::tOutput::tOutput( int32u initSize )
+	: fOutputFlags( fDefaultOutputFlags ), fCleanUpBuffer( true )
+{
+	fBuffer = new tBuffer( initSize );
+	// The inlined SDK assertion retains DataStoreOutput.cpp as its source.
+	if( !fBuffer )
+	{
+		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+		failed.ReportException();
+	}
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
+{
+	return fBuffer;
+}
+
+// MATCH-ONLY: the pipe list's access pointer as 0x0071f640 has it: every guard's constructor and
+// destructor is a call, and the pointer's destructor calls the shared Done (0x0072cae0). Without
+// __forceinline here and on Step, VC6 leaves the address's smart pointer destructor a call.
+class fn_0071f640_pointer
+{
+public:
+	fn_0071f640_pointer( fn_0071f640_pointer* )
+	{
+	}
+	__forceinline ~fn_0071f640_pointer()
+	{
+		// By its address, so that the specialization above is not expanded.
+		void (fn_0071bcf0_wrapper::iPtr::*done)() = &fn_0071bcf0_wrapper::iPtr::Done;
+		( ( (fn_0071bcf0_wrapper::iPtr*)this )->*done )();
+	}
+	__forceinline fn_00720d50_vector* operator->()
+	{
+		fn_0042a0e4_guard guard( (tOptex*)&fAccess );
+		return fPointer;
+	}
+	__forceinline void Done()
+	{
+		fn_0042a0e4_guard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		fn_00720d50_vector*	fpPointer;
+		mutable tOptex		fPointerOptex;
+	};
+
+	tAccess				fAccess;
+	fn_00720d50_vector*	fPointer;
+	const tWrapper*		fPointerGuard;
+};
+
+namespace nSwitch
+{
+
+// Adds a connection to the list, gives it the next switch ID and tells it that ID and the address
+// of the central directory. The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x0071f640
+long nSwitch::tSwitchDirectory::fn_0071f640( tSmartPtr< tInterSwitchConnection > connection )
+{
+	tAddress address( -1, 0, false );
+
+	// MATCH-ONLY: Lock returns its pointer through a hidden argument; written out here, it can build
+	// the pointer class above in place.
+	typedef fn_0071f640_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071f640_pointer* );
+	fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+	fn_0071f640_pointer pipes = ( ( (fn_0071bcf0_wrapper&)field_58 ).*(iPipesLock)lock )( &pipes );
+	pipes->push_back( connection );
+	pipes.Done();
+
+	long switchID = ( (fn_00722760_scalar&)field_70 ).Step();
+	// MATCH-ONLY: the smart pointer's access is folded with tSFCStream::mGetVersionNumber
+	// (0x006d2800), the name the linked program's call has.
+	( (fn_0071eb90_connection*)( (tSFCStream*)&connection )->mGetVersionNumber() )->vfunction2( (tLanguageTag*)this, switchID );
+
+	tAssignSwitchID assignSwitchID;
+	assignSwitchID.field_0c = switchID;
+	nDataStore::tOutput switchOutput;
+	switchOutput << assignSwitchID;
+	connection.Get()->vfunction8( address, 0, switchOutput.GetBuffer() );
+
+	tAssignCentralDirectoryID assignDirectory;
+	( (fn_00727690_objm30*)&assignDirectory.field_10 )->fn_00716ff0( (int)( (tObjectDirectory*)field_50.Get() )->fn_slot24().Get() );
+	nDataStore::tOutput directoryOutput;
+	directoryOutput << assignDirectory;
+	connection.Get()->vfunction8( address, 1, directoryOutput.GetBuffer() );
+
+	return switchID;
 }
 
 // FUNCTION: STARFLEETOP 0x0071fa30
