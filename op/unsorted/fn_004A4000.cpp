@@ -5,13 +5,13 @@
 
 #include "unsorted/tShadowBase.h"
 
-// HYPOTHESIS: the owner is unknown: a value object holding a long; the function sets it and
-// returns the object.
-class fn_004a46cd_object : public tValue<long>
-{
-public:
-	fn_004a46cd_object &fn_004a46cd( long value );
-};
+#include "unsorted/fn_004a46cd_object.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004a46cd
 fn_004a46cd_object &fn_004a46cd_object::fn_004a46cd( long value )

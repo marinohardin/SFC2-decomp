@@ -62,8 +62,8 @@ public:
 	virtual void vfunction26();
 	virtual void vfunction27();
 
-	// HYPOTHESIS: a member, from its use of this: it follows a ship, making every shadow member a
-	// notifiee of the value it shows. It may be the body of vfunction4.
+	// Called by vfunction4 with its argument: it follows a ship, making every shadow member a
+	// notifiee of the value it shows.
 	void fn_004a20ad( tEntityShip *aShip );
 	void fn_004a282c();
 

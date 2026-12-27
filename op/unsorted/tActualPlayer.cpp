@@ -1,6 +1,8 @@
 //	tActualPlayer.cpp: tActualPlayer (RTTI, vtable 0x007a0d4c); original file unknown.
 
 #include "unsorted/tActualPlayer.h"
+#include "unsorted/fn_00450af3_tree.h"	// MATCH-ONLY: the claimed assignment of the notifiees' set
+#include "unsorted/fn_004a46cd_object.h"
 #include "unsorted/fn_004a9803_Object.h"
 #include "unsorted/tAntiDroneRack.h"
 #include "unsorted/tBatterySystem.h"
@@ -12,6 +14,7 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tHelmOfficerSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tPlasmaDRackTube.h"
 #include "unsorted/tProbeSystem.h"
 #include "unsorted/tScienceOfficerSystem.h"
@@ -24,6 +27,223 @@
 
 class fn_004a7639_Object;
 void fn_0048f689( fn_004a7639_Object *aObject );
+
+// Slot 3 of the vtable. The argument is the ship 0x004a20ad follows.
+// FUNCTION: STARFLEETOP 0x004a12ba
+void tActualPlayer::vfunction4(int aArg)
+{
+	(tValue<long> &)field_0xbcc = gObject_0092deb4->vfunction39();
+	field_0x1778 = false;
+	field_0x18a0 = 0;
+	field_0x18bc.vfunction3(0.0f);
+	field_0xe74 = field_0x18bc;
+	field_0xe98 = field_0x18bc;
+	field_0xebc = field_0x18bc;
+	field_0xee0 = field_0x18bc;
+	field_0xd54 = field_0x18bc;
+	field_0xd78 = field_0x18bc;
+	field_0xd9c = field_0x18bc;
+	field_0xdc0 = field_0x18bc;
+	field_0xde4 = field_0x18bc;
+	field_0xe08 = field_0x18bc;
+	field_0xe2c = field_0x18bc;
+	field_0xe50 = field_0x18bc;
+	field_0xf04 = field_0x18bc;
+	field_0xc34 = field_0x18bc;
+	field_0xc58 = field_0x18bc;
+	field_0xc7c = field_0x18bc;
+	field_0xca0 = field_0x18bc;
+	field_0x6cc = field_0x18bc;
+	field_0xfdc = field_0x18bc;
+	field_0x1000 = field_0x18bc;
+	field_0x1024 = field_0x18bc;
+	field_0x1048 = field_0x18bc;
+	field_0xf28 = field_0x18bc;
+	field_0xf4c = field_0x18bc;
+	field_0xf70 = field_0x18bc;
+	field_0xf94 = field_0x18bc;
+	field_0x106c = field_0x18bc;
+	field_0x1090 = field_0x18bc;
+	field_0x10b4 = field_0x18bc;
+	field_0x10d8 = field_0x18bc;
+	field_0x10fc = field_0x18bc;
+	field_0x1120 = field_0x18bc;
+	field_0x1144 = field_0x18bc;
+	field_0x1168 = field_0x18bc;
+	field_0x118c = field_0x18bc;
+	field_0x11b0 = field_0x18bc;
+	field_0x11d4 = field_0x18bc;
+	field_0x11f8 = field_0x18bc;
+	field_0x1220 = field_0x18a0;
+	field_0x123c = field_0x18a0;
+	field_0x12f8 = field_0x18bc;
+	field_0x131c = field_0x18bc;
+	field_0x1340 = field_0x18bc;
+	field_0x1364 = field_0x18bc;
+	field_0x1388 = field_0x18bc;
+	field_0x13ac = field_0x18bc;
+	field_0x13d0 = field_0x18bc;
+	field_0x13f4 = field_0x18bc;
+	field_0x1418 = field_0x18bc;
+	field_0x143c = field_0x18bc;
+	field_0x1460 = field_0x18bc;
+	field_0x1484 = field_0x18bc;
+	field_0x14a8 = field_0x18bc;
+	field_0x14cc = field_0x18bc;
+	field_0x14f0 = field_0x18bc;
+	field_0x1514 = field_0x18bc;
+	field_0x1538 = field_0x18bc;
+	field_0x155c = field_0x18bc;
+	field_0x1580 = field_0x18bc;
+	field_0x15a4 = field_0x18bc;
+	field_0x15c8 = field_0x18bc;
+	field_0x15ec = field_0x18bc;
+	field_0x1610 = field_0x18bc;
+	field_0x1634 = field_0x18bc;
+	field_0x1658 = field_0x18bc;
+	field_0x167c = field_0x18bc;
+	field_0x16a0 = field_0x18bc;
+	field_0x16c4 = field_0x18bc;
+	field_0x16e8 = field_0x18bc;
+	field_0x170c = field_0x18bc;
+	field_0x1730 = field_0x18bc;
+	field_0x1754 = field_0x18bc;
+	((fn_004a46cd_object &)field_0xc18).fn_004a46cd(0);
+
+	fn_00482c00((tValueBase *)field_0xbcc, "PlayerRace");
+	fn_00482c00(&field_0xbfc, "WeaponArc");
+	fn_00482c00(&field_0xc18, "WeaponHealth");
+	fn_00482c00(&field_0xc34, "DisruptStatus1");
+	fn_00482c00(&field_0xc58, "DisruptStatus2");
+	fn_00482c00(&field_0xc7c, "DisruptStatus3");
+	fn_00482c00(&field_0xca0, "DisruptStatus4");
+	fn_00482c00(&field_0x6cc, "ShuttleStatus1");
+	fn_00482c00(&field_0xcc4, "ESGStatus1");
+	fn_00482c00(&field_0xce8, "ESGStatus2");
+	fn_00482c00(&field_0xd0c, "ESGStatus3");
+	fn_00482c00(&field_0xd30, "ESGStatus4");
+	fn_00482c00(&field_0xd54, "FusionStatus1");
+	fn_00482c00(&field_0xd78, "FusionStatus2");
+	fn_00482c00(&field_0xd9c, "FusionStatus3");
+	fn_00482c00(&field_0xdc0, "FusionStatus4");
+	fn_00482c00(&field_0xde4, "HellStatus");
+	fn_00482c00(&field_0xe08, "HellStatus2");
+	fn_00482c00(&field_0xe2c, "HellStatus3");
+	fn_00482c00(&field_0xe50, "HellStatus4");
+	fn_00482c00(&field_0xe74, "MissileStatus1");
+	fn_00482c00(&field_0xe98, "MissileStatus2");
+	fn_00482c00(&field_0xebc, "MissileStatus3");
+	fn_00482c00(&field_0xee0, "MissileStatus4");
+	fn_00482c00(&field_0xf04, "MultStatus1");
+	fn_00482c00(&field_0xfdc, "PhotonStatus1");
+	fn_00482c00(&field_0x1000, "PhotonStatus2");
+	fn_00482c00(&field_0x1024, "PhotonStatus3");
+	fn_00482c00(&field_0x1048, "PhotonStatus4");
+	fn_00482c00(&field_0xf28, "PlasmaStatus1");
+	fn_00482c00(&field_0xf4c, "PlasmaStatus2");
+	fn_00482c00(&field_0xf70, "PlasmaStatus3");
+	fn_00482c00(&field_0xf94, "PlasmaStatus4");
+	fn_00482c00(&field_0x106c, "PPDStatus1");
+	fn_00482c00(&field_0x1090, "PPDStatus2");
+	fn_00482c00(&field_0x10b4, "PPDStatus3");
+	fn_00482c00(&field_0x10d8, "PPDStatus4");
+	fn_00482c00(&field_0x118c, "AMDStatus1");
+	fn_00482c00(&field_0x10fc, "PlasmaDStatus1");
+	fn_00482c00(&field_0x12f8, "PhaserAStatus1");
+	fn_00482c00(&field_0x131c, "PhaserAStatus2");
+	fn_00482c00(&field_0x1340, "PhaserAStatus3");
+	fn_00482c00(&field_0x1364, "PhaserAStatus4");
+	fn_00482c00(&field_0x1388, "PhaserBStatus1");
+	fn_00482c00(&field_0x13ac, "PhaserBStatus2");
+	fn_00482c00(&field_0x13d0, "PhaserBStatus3");
+	fn_00482c00(&field_0x13f4, "PhaserBStatus4");
+	fn_00482c00(&field_0x1418, "ESGLanceStatus1");
+	fn_00482c00(&field_0x143c, "ESGLanceStatus2");
+	fn_00482c00(&field_0x1460, "ESGLanceStatus3");
+	fn_00482c00(&field_0x1484, "ESGLanceStatus4");
+	fn_00482c00(&field_0x14a8, "PlasmaXStatus1");
+	fn_00482c00(&field_0x14cc, "PlasmaXStatus2");
+	fn_00482c00(&field_0x14f0, "PlasmaXStatus3");
+	fn_00482c00(&field_0x1514, "PlasmaXStatus4");
+	fn_00482c00(&field_0x1538, "PlasmaEStatus1");
+	fn_00482c00(&field_0x155c, "PlasmaEStatus2");
+	fn_00482c00(&field_0x1580, "PlasmaEStatus3");
+	fn_00482c00(&field_0x15a4, "PlasmaEStatus4");
+	fn_00482c00(&field_0x15c8, "PhotonHStatus1");
+	fn_00482c00(&field_0x15ec, "PhotonHStatus2");
+	fn_00482c00(&field_0x1610, "PhotonHStatus3");
+	fn_00482c00(&field_0x1634, "PhotonHStatus4");
+	fn_00482c00(&field_0x1658, "DisruptHStatus1");
+	fn_00482c00(&field_0x167c, "DisruptHStatus2");
+	fn_00482c00(&field_0x16a0, "DisruptHStatus3");
+	fn_00482c00(&field_0x16c4, "DisruptHStatus4");
+	fn_00482c00(&field_0x16e8, "TRBeamStatus1");
+	fn_00482c00(&field_0x170c, "TRBeamStatus2");
+	fn_00482c00(&field_0x1730, "TRBeamStatus3");
+	fn_00482c00(&field_0x1754, "TRBeamStatus4");
+	fn_00482c00(&field_0x7bc, "ScanPower");
+	fn_00482c00(&field_0x6f0, "CloakPower");
+	fn_00482c00(&field_0x714, "CloakStatus");
+	fn_00482c00(&field_0x52c, "EngineDoubling");
+
+	fn_004a282c();
+	fn_004a20ad((tEntityShip *)aArg);
+
+	fn_00482c00(&field_0x194c, "MovementCost");
+	fn_00482c00(&field_0x19b8, "ShieldPower");
+	fn_00482c00(&field_0x19dc, "ESGCapacitor");
+	fn_00482c00(&field_0x1a00, "ExcessPower");
+	fn_00482c00(&field_0x1a6c, "WeaponPower");
+	fn_00482c00(&field_0x1a90, "TractorPower");
+	fn_00482c00(&field_0x1ab4, "OtherSysPower");
+	fn_00482c00(&field_0x1ad8, "ElecWarPower");
+	fn_00482c00(&field_0x1afc, "HeavyWeaponPower");
+	fn_00482c00(&field_0x1b20, "DesiredTractor");
+	fn_00482c00(&field_0x1b44, "DesiredOtherSys");
+	fn_00482c00(&field_0x1b68, "DesiredElecWar");
+	fn_00482c00(&field_0x1b8c, "SystemPower");
+	fn_00482c00(&field_0x1bb0, "DesireSystemPower");
+	fn_00482c00(&field_0x1a24, "TotalDesiredSystemPower");
+	fn_00482c00(&field_0x1a48, "TotalPowerUsed");
+	fn_00482c00(&field_0x1904, "SpeedPower");
+	fn_00482c00(&field_0x1928, "DesireSpeed");
+	fn_00482c00(&field_0x1970, "DesireShield");
+	fn_00482c00(&field_0x1bd4, "DesiredPhaser");
+	fn_00482c00(&field_0x1bf8, "HealthBar");
+	fn_00482c00(&field_0x1c1c, "BatteryIndicator");
+	fn_00482c00(&field_0x1994, "DesiredESGRate");
+	fn_00482c00(&field_0x1c40, "PowerBar");
+	fn_00482c00(&field_0x1c64, "PlayerShipPower");
+	fn_00482c00(&field_0x1df8, "HETBar");
+	fn_00482c00(&field_0x1c80, "NumMissiles");
+	fn_00482c00(&field_0x1c9c, "NumFighters");
+	fn_00482c00(&field_0x1cb8, "NumShuttles");
+	fn_00482c00(&field_0x1cd4, "NumWeasels");
+	fn_00482c00(field_0x510, "NumPlasma");
+	fn_00482c00(&field_0x1cf0, "NumAwayTeams");
+	fn_00482c00(&field_0x1d0c, "NumBombs");
+	fn_00482c00(&field_0x1d44, "ECMstatus");
+	fn_00482c00(&field_0x1d68, "ECCMstatus");
+	fn_00482c00(&field_0x1d8c, "TargetECM");
+	fn_00482c00(&field_0x1db0, "TargetECCM");
+	fn_00482c00(&field_0x1dd4, "ShieldEnergy");
+	fn_00482c00(&field_0x1d28, "QuickCharge");
+	fn_00482c00(&field_0x1fd4, "TractorReady");
+	fn_00482c00(&field_0x1e5c, "NumProbes");
+	fn_00482c00(&field_0x1e78, "ProbeEnergy");
+	fn_00482c00(&field_0x1e1c, "NumMines");
+	fn_00482c00(&field_0x1e38, "MineTime");
+	fn_00482c00(&field_0xfb8, "PseudoGauge");
+	fn_00482c00(&field_0x1e9c[0], "Transporter1");
+	fn_00482c00(&field_0x1e9c[1], "Transporter2");
+	fn_00482c00(&field_0x1e9c[2], "Transporter3");
+	fn_00482c00(&field_0x1e9c[3], "Transporter4");
+	fn_00482c00(&field_0x1e9c[4], "Transporter5");
+	fn_00482c00(&field_0x1e9c[5], "Transporter6");
+	fn_00482c00(&field_0x1f8c, "NumSpareParts");
+	fn_00482c00(&field_0x1fb0, "RepairProgress");
+	fn_00482c00(&field_0x1ff8, "EngineRepairProg");
+}
 
 // FUNCTION: STARFLEETOP 0x004a203a
 void tActualPlayer::vfunction27()
