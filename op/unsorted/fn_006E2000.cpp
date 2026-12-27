@@ -223,7 +223,7 @@ namespace WONAPI { class Event
 namespace WONAPI { class Thread
 	{
 	public:
-		Thread() { m14 = true; }
+		Thread();	// 0x006d1e00, expanded here
 		~Thread();
 		virtual void fn_vfunction0();
 		virtual void fn_vfunction1( int flags );
@@ -265,6 +265,8 @@ void __cdecl fn_006d1310( void* param );
 extern "C" unsigned long __cdecl fn_0073a7ea( void (__cdecl* start)( void* ), unsigned int stack, void* param );
 
 extern fn_006e27b0_object* g_00c7ef5c;
+
+inline WONAPI::Thread::Thread() { m14 = true; }
 
 inline void WONAPI::Thread::fn_start()
 {

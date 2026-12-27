@@ -102,7 +102,7 @@ fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 // HYPOTHESIS: not exact: the original clears eax before it copies this to esi and stores the first
 // zero before it saves edi; VC6 here copies this first.
 // FUNCTION: STARFLEETOP 0x006cf410
-bool fn_006cf290_object::fn_006cf410(const std::string &text, long value) throw()
+bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short port) throw()
 {
 	memset(m_00, 0, sizeof(m_00));
 	sockaddr_in *in = (sockaddr_in *)m_00;
@@ -117,7 +117,7 @@ bool fn_006cf290_object::fn_006cf410(const std::string &text, long value) throw(
 	}
 	in->sin_family = AF_INET;
 	in->sin_addr.s_addr = address;
-	in->sin_port = htons((u_short)value);
+	in->sin_port = htons(port);
 	m_10 = 1;
 	return true;
 }
@@ -159,16 +159,16 @@ void fn_006cf290_object::fn_006cf5d0(const void *data)
 	m_10 = 1;
 }
 
-// Reads a host whose port may follow a colon; value is the port when none does.
+// Reads a host whose port may follow a colon; port is used when none does.
 // FUNCTION: STARFLEETOP 0x006cf600
-bool fn_006cf290_object::fn_006cf600(const std::string &text, long value)
+bool fn_006cf290_object::fn_006cf600(const std::string &text, unsigned short port)
 {
 	// MATCH-ONLY: text.find( ':' ); the original keeps the character in the first byte of its stack
 	// slot, where VC6 puts a char in the last one.
 	long mark;
 	*(char *)&mark = ':';
 	if (text.find((const char *)&mark, 0, 1) == std::string::npos)
-		return fn_006cf410(text, value);
+		return fn_006cf410(text, port);
 	return fn_006cf490(text);
 }
 

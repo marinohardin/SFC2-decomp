@@ -71,7 +71,6 @@ public:
 	// HYPOTHESIS: inline; 0x005d887a loads the pointer before it pushes the argument after it.
 	tObject_006e15b0* get() const { return mPtr; }
 #ifdef TREF_006E15B0_EXPANDED	// MATCH-ONLY: for the units whose original expands the release
-	tRef_006e15b0() : mPtr(0) {}
 	tRef_006e15b0& operator=(tObject_006e15b0* object)
 	{
 		if (mPtr != object) {
