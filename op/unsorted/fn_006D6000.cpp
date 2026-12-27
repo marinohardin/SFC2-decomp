@@ -5,6 +5,49 @@
 
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_006d6200_Value.h"
+#include "unsorted/fn_006d4b60_owner.h"
+
+// HYPOTHESIS: the counted object the value holds, which deletes itself at its last release.
+class fn_006d6200_counted
+{
+public:
+	virtual ~fn_006d6200_counted();
+	void release()
+	{
+		if( ::InterlockedDecrement( &m_04 ) <= 0 )
+			delete this;
+	}
+
+	LONG m_04;
+};
+
+// Lets go of the counted object in the value's second field.
+// FUNCTION: STARFLEETOP 0x006d6200
+void fn_006d6200_Value::fn_006d6200()
+{
+	if( field_4 )
+		reinterpret_cast< fn_006d6200_counted* >( field_4 )->release();
+}
+
+// HYPOTHESIS: a counted pointer at +0x5c, read under the lock at +8; the class is not known.
+class fn_006d6780_owner
+{
+public:
+	fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780();
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0x5c - 0x20 ];
+	fn_006d4b60_ref< fn_0046de63_Object > field_5c;
+};
+
+// FUNCTION: STARFLEETOP 0x006d6780
+fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780_owner::fn_006d6780()
+{
+	fn_006e0530_lock lock( &field_08 );
+	return field_5c;
+}
 
 // HYPOTHESIS: the SDK library match names 0x006d6b60 ~map of map<char, eMapObjectType>. Its erase
 // and _Erase are copies of their own, so the original's map differs in type; the key and value

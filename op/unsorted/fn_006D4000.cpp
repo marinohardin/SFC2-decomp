@@ -77,44 +77,44 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 }
 }
 
-// HYPOTHESIS: the class of 0x006efb00; only the call is known.
-class fn_006efb00_object
-{
-public:
-	void fn_006efb00( char* begin, unsigned int used, char* current, unsigned int left );
-};
+#include "unsorted/fn_006d43f0_object.h"
 
-// HYPOTHESIS: a shared block of bytes and a position in it; the members' names.
-struct fn_006d43f0_block
-{
-	const void* data() const { return m_08; }
-	long size() const { return m_0c; }
 
-	char m_00[ 0x8 ];
-	char* m_08;
-	int m_0c;
-};
 
-class fn_006d43f0_object
-{
-public:
-	char* data() const { return field_08 ? field_08->m_08 : 0; }
-	unsigned int used() const { return field_08 ? field_0c : 0; }
-	char* current() const { return field_08 ? field_08->m_08 + field_0c : 0; }
-	unsigned int left() const { return field_08 ? field_08->m_0c - field_0c : 0; }
-	bool fn_006d4340();
-	void fn_006d43f0( fn_006efb00_object* target );
 
-	// HYPOTHESIS: the second slot takes the block apart and says whether it could.
-	virtual void fn_vfunction0();
-	virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );
 
-	char m_04[ 0x4 ];
-	fn_006d43f0_block* field_08;
-	unsigned short field_0c;
-	char m_0e[ 0x18 - 0xe ];
-	bool field_18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; for 0x006d4340. VC6 ends the first function of a unit that has an
 // exception frame with a jump to the shared tail, and the later ones with a copy of it, as the
@@ -162,21 +162,21 @@ bool fn_006d43f0_object::fn_006d4340()
 // HYPOTHESIS: not exact: the original tests the block once for the first two arguments and keeps
 // the position in other registers; here each argument tests it again.
 // FUNCTION: STARFLEETOP 0x006d43f0
-void fn_006d43f0_object::fn_006d43f0( fn_006efb00_object* target )
+bool fn_006d43f0_object::fn_006d43f0( fn_006efb00_object* target )
 {
-	target->fn_006efb00( data(), used(), current(), left() );
+	return target->fn_006efb00( data(), used(), current(), left() );
 }
 
-// HYPOTHESIS: something that expires: the time at +0x14, valid only with the flag at +0x18.
-class fn_006d4450_object
-{
-public:
-	bool fn_006d4450( int margin );
+#include "unsorted/fn_006d4450_object.h"
 
-	char m_00[ 0x14 ];
-	int field_14;
-	bool field_18;
-};
+
+
+
+
+
+
+
+
 
 // True when there is no expiry or it falls within the margin from now.
 // FUNCTION: STARFLEETOP 0x006d4450

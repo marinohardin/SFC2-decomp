@@ -329,6 +329,25 @@ inline tObject_006d57d0::~tObject_006d57d0()
 {
 }
 
+// HYPOTHESIS: a counted pointer at +0xd8, read under the lock at +8; the class is not known.
+class fn_006d58c0_owner
+{
+public:
+	fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0();
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0xd8 - 0x20 ];
+	fn_006d4b60_ref< fn_0046de63_Object > field_d8;
+};
+
+// FUNCTION: STARFLEETOP 0x006d58c0
+fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0_owner::fn_006d58c0()
+{
+	fn_006e0530_lock lock( &field_08 );
+	return field_d8;
+}
+
 // MATCH-ONLY: the value of npos, known to the compiler here: the exe has the literal -1 where VC6 reads
 // the header's npos from memory. selectany, as the header's own definition is.
 template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = (std::wstring::size_type)-1;
