@@ -12,6 +12,12 @@
 #define TACTIONUSER_OUT_OF_LINE_CONSTRUCTOR
 #define TRECT_CTOR_CLAIMED	// MATCH-ONLY: 0x00685a70 is claimed on the constructor (unsorted/tVisObject.h)
 #define TMAINSTAGE_FN_00674A00 1// MATCH-ONLY: 0x00685320 calls slot 48 of the stage
+#include <vector>
+// MATCH-ONLY: declared as specializations, so that VC6 calls them and emits no copy; the first is
+// the one name of the folded constructor 0x006dbb20.
+template<> std::vector<unsigned short>::vector( const std::allocator<unsigned short>& );
+template<> std::vector<unsigned short>::~vector();
+
 #include "unsorted/tSpriteCntl.h"
 #include "Tiger/tStream.h"
 #include "Tiger/tstring.h"
@@ -35,11 +41,6 @@
 #include "unsorted/tTextEdit.h"
 #include "unsorted/tGenericRect.h"
 #include "unsorted/tGenericBitmap.h"
-
-// MATCH-ONLY: declared as specializations, so that VC6 calls them and emits no copy; the first is
-// the one name of the folded constructor 0x006dbb20.
-template<> std::vector<unsigned short>::vector( const std::allocator<unsigned short>& );
-template<> std::vector<unsigned short>::~vector();
 
 extern tMainStage* g_00c690d0;
 
