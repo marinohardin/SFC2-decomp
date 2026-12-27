@@ -28,6 +28,9 @@ public:
 	int fn_00697380();
 	void fn_00697400( int value );
 	void fn_006973e0();	// HYPOTHESIS: the set step's caller; its name is not known
+	// HYPOTHESIS: 0x00698550 is tVisObject's slot 24 (the symbol table lists it from the vftable);
+	// it sets the text.
+	virtual void vfunction24( const tString &s );
 
 	// HYPOTHESIS: the width of the first count characters of the text, in its font.
 	int fn_00697470( unsigned short count );
