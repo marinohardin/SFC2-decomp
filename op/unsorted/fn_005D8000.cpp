@@ -224,3 +224,20 @@ template<> tRefCount* tSmartPtr< tRefCount >::operator=( tRefCount* pPtr )
 	}
 	return fObject;
 }
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d8fdd
+void fn_005d8fdd()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d8fe9
+void fn_005d8fe9()
+{
+	atexit(fn_004bd431);
+}
