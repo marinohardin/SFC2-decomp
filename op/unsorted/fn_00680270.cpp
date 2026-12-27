@@ -59,17 +59,16 @@ public:
 	int	field_fe4;
 };
 
-// HYPOTHESIS: the same storage with its two strings, as 0x00680270 makes it: the name first, the
-// text of kind 7 at +0x30.
-struct fn_00680270_value
-{
-	fn_00680270_value() { field_28 = 0; field_2c = 0; }
+#include "unsorted/fn_00680270_value.h"
 
-	tString	field_00;
-	int	field_28;
-	int	field_2c;
-	tString	field_30;
-};
+
+
+
+
+
+
+
+
 
 // The variable of an entry's name, made when there is none; warns when its kind is another.
 // HYPOTHESIS: the entry starts with its name. The map at 0x00c692d8 holds each variable under a
@@ -122,6 +121,72 @@ int *fn_00680420_owner::fn_00680460( short index )
 int fn_00680420_owner::fn_00680480()
 {
 	return field_008[ field_fe4++ ];
+}
+
+// FUNCTION: STARFLEETOP 0x006804a0
+unsigned short tInterpreter::fn_006804a0()
+{
+	unsigned short high = field_08[ field_FE4++ ];
+	return (unsigned short)( ( high << 8 ) + field_08[ field_FE4++ ] );
+}
+
+// FUNCTION: STARFLEETOP 0x006804d0
+int tInterpreter::fn_006804d0()
+{
+	int value = field_08[ field_FE4++ ] << 24;
+	value |= field_08[ field_FE4++ ] << 16;
+	value |= field_08[ field_FE4++ ] << 8;
+	value |= field_08[ field_FE4++ ];
+	return value;
+}
+
+// FUNCTION: STARFLEETOP 0x00680520
+char *tInterpreter::fn_00680520()
+{
+	char *text = (char *)field_08 + field_FE4;
+	field_FE4 += strlen( text ) + 1;
+	return text;
+}
+
+// FUNCTION: STARFLEETOP 0x00680550
+void tInterpreter::fn_00680550( int value ) throw()
+{
+	field_1C[ field_FC0 ] = value;
+	field_FC0++;
+}
+
+// FUNCTION: STARFLEETOP 0x00680590
+tInterpreter_Result tInterpreter::fn_00680590()
+{
+	field_18 = field_FE4;
+	field_14 = 1;
+	field_FCC.field_04 = 4;
+	return field_FCC;
+}
+
+// FUNCTION: STARFLEETOP 0x006805d0
+tInterpreter_Result tInterpreter::fn_006805d0()
+{
+	if ( !field_14 )
+	{
+		if ( !g_00c69414 )
+		{
+			const char *message = "BAD RESUME\n";
+			( (fn_006c9980_Message)LogThreadEvent )( message );
+			g_00c693a0.mSay( message );
+		}
+		tInterpreter_Result &result = field_FCC;
+		result.field_00 = 0;
+		result.field_04 = 0;
+		result.field_14 = 0;
+		result.field_08[0] = 0;
+		return result;
+	}
+	int start = field_18;
+	field_14 = 0;
+	field_18 = 0;
+	field_FE8 = 0;
+	return fn_00680710( start, 0 );
 }
 
 // Takes the type on top of the stack and, when it is not the wanted one, warns, drops the value

@@ -5,12 +5,18 @@
 
 #include <new>
 #include "unsorted/tInterpreter.h"
+#include "unsorted/fn_00680270_value.h"
 
 // The destructor is inline in unsorted/tInterpreter.h; empty lines keep the line numbers.
 
 
 
 
+
+// FUNCTION: STARFLEETOP 0x00682b30
+fn_00680270_value::~fn_00680270_value()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x00682bf0
 void* tInterpreter::scalar_deleting_destructor(unsigned char flags)

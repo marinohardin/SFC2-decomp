@@ -43,6 +43,10 @@ public:
     int fn_00680480();
     void fn_00680550( int value ) throw();    // MATCH-ONLY: throw(), as when VC6 has seen the body: 0x00680650 keeps no state store before the call
     int fn_00680570();
+    unsigned short fn_006804a0();    // HYPOTHESIS: reads two bytes of the code, high first
+    int fn_006804d0();    // HYPOTHESIS: reads four bytes of the code, high first
+    char *fn_00680520();    // HYPOTHESIS: reads a string of the code
+    tInterpreter_Result fn_00680590();    // HYPOTHESIS: stops the code here and answers state 4
     tInterpreter_Result fn_006805d0();    // HYPOTHESIS: goes on where the code stopped
     void fn_00680650( int wanted );    // HYPOTHESIS: makes the type on top of the stack the wanted one
     tInterpreter_Result fn_00680710( int start, int value );    // HYPOTHESIS: runs the code from an offset
@@ -55,9 +59,13 @@ private:
     unsigned char *field_08;    // HYPOTHESIS: the code 0x00680480 reads
     int field_0C;
     int field_10;
-    char field_14[0xfc8 - 0x14];    // HYPOTHESIS: the stack and its count
+    unsigned char field_14;    // HYPOTHESIS: set while the code is stopped
+    int field_18;    // HYPOTHESIS: where it stopped
+    int field_1C[0x3e9];    // HYPOTHESIS: the stack, up to +0xfc0
+    int field_FC0;    // the number of words on the stack
+    int field_FC4;    // HYPOTHESIS: not read by any function written so far
     c_tInterpreter_Owner *field_FC8;
-    char field_FCC[0xfe4 - 0xfcc];
+    tInterpreter_Result field_FCC;
     int field_FE4;    // HYPOTHESIS: the index into the code
     int field_FE8;
     char field_FEC[0xff0 - 0xfec];
