@@ -67,6 +67,10 @@ void fn_0067ff90( tVisObject *object, const char *name );
 // callers gave it returns nothing.
 typedef int (*fn_0067f830_Call)( tVisObject *object, const char *name, int a, int b, int c );
 
+// HYPOTHESIS: the text an empty message starts from, as in unsorted/c_00692f60_Error.h, whose
+// g_00c690d0 has another type than the one here.
+extern const char g_0083b344[];
+
 // HYPOTHESIS: a warning, on the empty debug print and in the log; its arguments are evaluated twice.
 #define fn_00680710_WARN( args ) \
 	if ( !g_00c69414 ) \
@@ -268,7 +272,7 @@ tInterpreter_Result tInterpreter::fn_00680710( int start, int value )
 				}
 				else
 				{
-					fn_00680710_WARN( ( "" ) )
+					fn_00680710_WARN( ( g_0083b344 ) )
 				}
 			}
 			break;
