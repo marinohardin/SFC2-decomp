@@ -8,12 +8,28 @@
 #include <winsock2.h>
 
 // MATCH-ONLY: the original calls the game's copies of these members of basic_string; none is emitted here.
-#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
 #define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87
 #define XSTRING_OUT_OF_LINE_GROW	// 0x00403dae
 #define XSTRING_OUT_OF_LINE_SUBSTR	// 0x004029e8
-#define XSTRING_OUT_OF_LINE_TIDY	// 0x005da20a
 #include <string>
+
+// MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte, as in
+// fn_006D5000.cpp: the original holds that pointer in eax and the count in cl; without the copy of
+// this VC6 takes ecx and al.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	std::string *_Self = this;
+	unsigned char *_P = (unsigned char *)_Self->_Ptr;
+	if( _Built && _P != 0 )
+	{
+		--_P;
+		if( *_P == 0 || *_P == _FROZEN )
+			allocator.deallocate( (char *)_P, _Res + 2 );
+		else
+			--*_P;
+	}
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
 
 // MATCH-ONLY: the original holds npos as the constant -1; the compiler folds it once it is defined,
 // and selectany lets the copies of other units link beside it.
@@ -82,20 +98,15 @@ fn_006cf290_object::fn_006cf290_object(const std::string &text)
 }
 
 // The address of this machine, or an empty one when its name is not known.
-// HYPOTHESIS: not exact: the original keeps 0 in ebx from the start and has one epilogue, VC6 here
-// writes the epilogue three times; the string's count byte is read into cl there, into al here.
-// The same with the branches the other way round and with the string as a temporary.
+// The result in a local gives the one epilogue: tested in the condition itself, VC6 writes out three.
 // FUNCTION: STARFLEETOP 0x006cf310
 fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 {
 	char name[1024];
-	if (gethostname(name, sizeof(name)) == 0)
-	{
-		std::string host(name);
-		return fn_006cf2d0_object(host, 0);
-	}
-	else
-		return fn_006cf2d0_object();
+	int error = gethostname(name, sizeof(name));
+	if (error == 0)
+		return fn_006cf2d0_object(name, 0);
+	return fn_006cf2d0_object();
 }
 
 // Takes the host as a dotted address or a name; false when the name is not known.
@@ -124,7 +135,7 @@ bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short por
 
 // Reads a text of the form "host:port".
 // HYPOTHESIS: not exact: the original pushes the find's 1 before it copies this to ebx, here after,
-// as at 0x006cf2f0; and the strings' count bytes are read into cl there, into al here.
+// as at 0x006cf2f0.
 // FUNCTION: STARFLEETOP 0x006cf490
 bool fn_006cf290_object::fn_006cf490(const std::string &text)
 {

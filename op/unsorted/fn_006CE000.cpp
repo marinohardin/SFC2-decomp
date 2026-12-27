@@ -170,7 +170,9 @@ int fn_006ceb80_owner::fn_006cee90(fn_006cee90_ref& data, int a2)
 }
 
 // HYPOTHESIS: as 0x006cee90, with the operation RecvCRMsgOp, which fn_006ced70_owner is.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0.
+// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0. The
+// same with operator new and the constructor apart, with this from an inline member or read only after
+// the new, as a volatile member, as a __fastcall function, and with <iostream> included first.
 // FUNCTION: STARFLEETOP 0x006cefc0
 int fn_006ceb80_owner::fn_006cefc0(fn_006cefc0_ref& data, int a2)
 {
