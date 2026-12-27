@@ -31,6 +31,9 @@ extern g_00883768_Entry g_00883768[11];
 // HYPOTHESIS: the names of the characters 0xc0 to 0xff, in order.
 extern const char *g_008837c0[64];
 
+// HYPOTHESIS: seven ascending sizes, one for each HTML font size.
+extern short g_008838c2[7];
+
 // The library's vector::insert( iterator, size_type, const T& ) for the parsed page's links.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Destroy is written
 // out, to call the element's destructor by the name it is claimed with (0x0068e4e0).
@@ -209,6 +212,16 @@ void tHtmlParser::fn_0068f6b0( tString &name )
 	}
 }
 
+// HYPOTHESIS: skips a quoted value, from after the opening quote, and its closing quote.
+// FUNCTION: STARFLEETOP 0x0068f730
+void tHtmlParser::fn_0068f730()
+{
+	while ( *f_08 && *f_08 != '"' )
+		f_08++;
+	if ( *f_08 )
+		f_08++;
+}
+
 // HYPOTHESIS: reads a character reference, from its ampersand: a number, or a name from the two
 // tables. One that is not known, too long or not closed gives the ampersand itself.
 // FUNCTION: STARFLEETOP 0x0068f760
@@ -273,4 +286,38 @@ void tHtmlParser::fn_0068f760()
 		*out++ = c;
 		room--;
 	}
+}
+
+// HYPOTHESIS: the value of a colour written in hexadecimal, with or without its number sign.
+// FUNCTION: STARFLEETOP 0x0068f940
+int fn_0068f940( char *text )
+{
+	int	value = 0;
+	int	c;
+
+	if ( *text == '#' )
+		text++;
+	while ( (c = *text++) != 0 )
+	{
+		int	digit;
+
+		if ( c >= '0' && c <= '9' )
+			digit = c - '0';
+		else
+			digit = c - ( 'A' - 10 );
+		value = value * 16 + digit;
+	}
+	return value;
+}
+
+// HYPOTHESIS: the HTML font size, 1 to 7, that holds a size.
+// FUNCTION: STARFLEETOP 0x0068f990
+short fn_0068f990( short size )
+{
+	for ( int i = 1; i < 8; i++ )
+	{
+		if ( size <= g_008838c2[i - 1] )
+			return i;
+	}
+	return 7;
 }
