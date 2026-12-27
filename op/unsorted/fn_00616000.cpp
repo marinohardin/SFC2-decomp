@@ -598,11 +598,9 @@ long fn_00616000_DirectPlayHolder::fn_00616b90( unsigned long appId, void** ppSe
 			return hr;
 		hr = fLobby->GetConnectionSettings( appId, pSettings, &size );
 		if ( hr != 0 )
-		{
 			delete [] pSettings;
-			return hr;
-		}
-		*ppSettings = pSettings;
+		else
+			*ppSettings = pSettings;
 	}
 	return hr;
 }
@@ -682,10 +680,11 @@ long fn_00616000_DirectPlayHolder::fn_00616e30( int player, fn_00616d30_Data* pD
 
 // The analysis ends this function before its catch block (0x00616f7c); the bytes up to there
 // match this body. HYPOTHESIS: the result is returned (both calls load the object once); the
-// catch path's return value is not seen.
+// catch path returns a result that is never set, as in 0x006160a0.
 // FUNCTION: STARFLEETOP 0x00616ee0
 long fn_00616000_DirectPlayHolder::fn_00616ee0( bool guaranteed, fn_00616ee0_Caps* pCaps )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
@@ -699,7 +698,7 @@ long fn_00616000_DirectPlayHolder::fn_00616ee0( bool guaranteed, fn_00616ee0_Cap
 	{
 		fn_006123b0( e.v1() );
 	}
-	return 0;
+	return hr;
 }
 
 // FUNCTION: STARFLEETOP 0x00616fb0
