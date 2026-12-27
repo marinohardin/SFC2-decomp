@@ -18,7 +18,11 @@ class tConnector
 {
 public:
 #ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which expands the constructor
-	__forceinline tConnector() {}
+	// The map's constructor 0x0067eaa0 is called in the initializer: from an inline constructor of
+	// the map, VC6 loads ecx before the second push.
+	__forceinline tConnector()
+		: m04( ( ( (fn_0067eaa0_map *)&m04 )->fn_0067eaa0( std::less< tString >(), std::allocator< int >() ),
+			fn_kInlineTwin ) ) {}
 #else
 	tConnector();
 #endif
