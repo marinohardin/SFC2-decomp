@@ -123,6 +123,49 @@ bool fn_006d1500( fn_006d1500_operation* op )
 	return false;
 }
 
+// Names from the exe's RTTI. HYPOTHESIS: the members and their names; the thread is the object
+// 0x006d12d0 starts and 0x006d1450 stops.
+namespace WONAPI { class Event
+	{
+	public:
+		Event() { m_handle = ::CreateEventA( 0, FALSE, FALSE, 0 ); }
+		virtual ~Event() { ::CloseHandle( m_handle ); }
+
+		HANDLE m_handle;
+	};
+}
+
+namespace WONAPI { class Thread
+	{
+	public:
+		Thread();
+		virtual ~Thread() {}
+
+		Event m_event;
+		HANDLE m_thread;
+		DWORD m_threadId;
+		bool m_stopped;
+	};
+}
+
+// HYPOTHESIS: a thread class with a lock of its own.
+// MATCH-ONLY: novtable, as the original stores no vftable of this class in its destructor. The
+// macro puts it into the class's header line, which tools/manifest.py reads without it.
+#define fn_006d16d0_thread __declspec(novtable) fn_006d16d0_thread
+class fn_006d16d0_thread : public WONAPI::Thread {
+#undef fn_006d16d0_thread
+public:
+	~fn_006d16d0_thread();
+
+	CRITICAL_SECTION m_section;
+};
+
+// FUNCTION: STARFLEETOP 0x006d16d0
+fn_006d16d0_thread::~fn_006d16d0_thread()
+{
+	::DeleteCriticalSection( &m_section );
+}
+
 // HYPOTHESIS: a library tree with the erase 0x006d2e00; its _Erase is 0x006d3ad0.
 class fn_006d1700_tree : public fn_006d2e00_tree
 {
@@ -174,4 +217,11 @@ public:
 void fn_006d1700_tree::fn_006d1700()
 {
 	destroy();
+}
+
+// The event starts unset and the thread stopped.
+// FUNCTION: STARFLEETOP 0x006d1e00
+WONAPI::Thread::Thread()
+{
+	m_stopped = true;
 }

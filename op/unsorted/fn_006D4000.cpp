@@ -4,6 +4,9 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <set>
+#include <new>
+#include <time.h>
+#include <windows.h>
 
 // HYPOTHESIS: the _Min of a tree, as 0x00672510: a node starts with its left pointer and has its
 // nil flag at +0x15; the node's value type is not known.
@@ -13,6 +16,25 @@ char **fn_006d4050(char **node)
 	while (!(*node)[0x15])
 		node = (char **)*node;
 	return node;
+}
+
+// HYPOTHESIS: the value 0x006d4130 copies is a counted pointer, its count at +4 of the object.
+class fn_006d4130_ref
+{
+public:
+	fn_006d4130_ref( long* value ) :
+		m_00( value ? ( ::InterlockedIncrement( value + 1 ), value ) : 0 )
+	{
+	}
+
+	long* m_00;
+};
+
+// The library's _Construct for that value.
+// FUNCTION: STARFLEETOP 0x006d4130
+void fn_006d4130(unsigned long *_P, const unsigned long& _V)
+{
+	new ( (void*)_P ) fn_006d4130_ref( *(long* const*)&_V );
 }
 
 // HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x4 bytes) stands for it.
@@ -51,6 +73,64 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 	for ( ; _F != _L; ++_F )
 		++_N;
 }
+}
+
+// HYPOTHESIS: the class of 0x006efb00; only the call is known.
+class fn_006efb00_object
+{
+public:
+	void fn_006efb00( char* begin, unsigned int used, char* current, unsigned int left );
+};
+
+// HYPOTHESIS: a shared block of bytes and a position in it; the members' names.
+struct fn_006d43f0_block
+{
+	char m_00[ 0x8 ];
+	char* m_08;
+	int m_0c;
+};
+
+class fn_006d43f0_object
+{
+public:
+	char* data() const { return field_08 ? field_08->m_08 : 0; }
+	unsigned int used() const { return field_08 ? field_0c : 0; }
+	char* current() const { return field_08 ? field_08->m_08 + field_0c : 0; }
+	unsigned int left() const { return field_08 ? field_08->m_0c - field_0c : 0; }
+	void fn_006d43f0( fn_006efb00_object* target );
+
+	char m_00[ 0x8 ];
+	fn_006d43f0_block* field_08;
+	unsigned short field_0c;
+};
+
+// Passes the block, split at the position, to the target.
+// HYPOTHESIS: not exact: the original tests the block once for the first two arguments and keeps
+// the position in other registers; here each argument tests it again.
+// FUNCTION: STARFLEETOP 0x006d43f0
+void fn_006d43f0_object::fn_006d43f0( fn_006efb00_object* target )
+{
+	target->fn_006efb00( data(), used(), current(), left() );
+}
+
+// HYPOTHESIS: something that expires: the time at +0x14, valid only with the flag at +0x18.
+class fn_006d4450_object
+{
+public:
+	bool fn_006d4450( int margin );
+
+	char m_00[ 0x14 ];
+	int field_14;
+	bool field_18;
+};
+
+// True when there is no expiry or it falls within the margin from now.
+// FUNCTION: STARFLEETOP 0x006d4450
+bool fn_006d4450_object::fn_006d4450( int margin )
+{
+	if( !field_18 )
+		return true;
+	return field_14 <= time( 0 ) + margin;
 }
 
 #include "unsorted/fn_006dd420_tree.h"
