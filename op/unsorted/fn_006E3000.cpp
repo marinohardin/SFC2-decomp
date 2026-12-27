@@ -78,9 +78,18 @@ inline tRef_006e3000::tRef_006e3000(tObject_006e3000_shared* object)
 	mPtr = object ? object->fn_addref() : 0;
 }
 
+// MATCH-ONLY: the deleting destructor in slot 0 as a plain virtual function: for a delete VC6 tests
+// the pointer first, which 0x006e3000 does not (as 0x006e7910).
+class tObject_006e3000_slot0
+{
+public:
+	virtual void fn_vfunction0(int flags);
+};
+
 inline tRef_006e3000::~tRef_006e3000()
 {
-	mPtr->fn_release();
+	if (::InterlockedDecrement(&mPtr->mRefCount) <= 0)
+		((tObject_006e3000_slot0*)mPtr)->fn_vfunction0(1);
 }
 
 inline tObject_006e3000_shared* tRef_006e3000::operator->() const
@@ -88,20 +97,13 @@ inline tObject_006e3000_shared* tRef_006e3000::operator->() const
 	return mPtr;
 }
 
-class tObject_006e3000_entry;
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_00424ea9_map.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/tObject_005d6a66.h"
+#include "unsorted/tObject_006e36a0.h"
 
-typedef std::multimap<unsigned long, tObject_006e3000_entry*> tTimerMap_006e3000;
-typedef std::map<long, long> tIndexMap_006e3000;
-
-// HYPOTHESIS: one timed entry; m04 is its place in the owner's second map.
-class tObject_006e3000_entry
-{
-public:
-	void fn_005d6a66();
-
-	tObject_006e3000_shared* mObject;
-	tIndexMap_006e3000::iterator m04;
-};
+typedef fn_0060ac82_tree tTimerMap_006e3000;
 
 class tObject_006e3000
 {
@@ -111,50 +113,116 @@ public:
 
 	char m00[0x18];
 	CRITICAL_SECTION mSection;
-	// MATCH-ONLY: the two trees are kept in one record; the original reaches both from one base.
-	struct tTimerTable
-	{
-		tTimerMap_006e3000 mTimers;
-		tIndexMap_006e3000 m44;
-		// The table's own erase (0x006e36a0 below is its out-of-line copy), expanded in place.
-		tTimerMap_006e3000::iterator fn_erase(tTimerMap_006e3000::iterator p)
-		{
-			tObject_006e3000_entry* entry = (*p).second;
-			mTimers.erase(p++);
-			m44.erase(entry->m04);
-			entry->fn_005d6a66();
-			delete entry;
-			return p;
-		}
-	} m30;
-	char m54[0x4];
-	tTimerMap_006e3000 m5c;
-	char m6c[0x18];
+	tObject_006e36a0 m30;
+	char m58[0x4];
+	tObject_006e36a0 m5c;
+	char m84[0x4];
 	unsigned long mLastTick;
 };
 
+// HYPOTHESIS: an object holding a tree of the same layout as the timer table
+// and a flag at +0x28; FUN_006e3830 copies another one into it entry by entry,
+// FUN_006e38a0 taking each key by reference and its value.
+class tObject_006e3830
+{
+public:
+	void FUN_006e3830(tObject_006e3830& param_1);
+	bool FUN_006e38a0(const unsigned long& param_1, tObject_006e3000_shared* const& param_2);
+
+	fn_0060ac82_tree mTree;
+	fn_005d9441_tree m14;
+	char m28;
+};
+
+// MATCH-ONLY: the iterator's increment, by the name 0x0052e144 is claimed with.
+inline void fn_006e3000_inc(fn_0060ac82_tree::iterator& it)
+{
+	((fn_0052e144_Iterator*)&it)->fn_0052e144();
+}
+
+inline fn_00424ea9_map::iterator fn_006e3000_next(fn_0060ac82_tree::iterator& it)
+{
+	fn_00424ea9_map::iterator old = *(fn_00424ea9_map::iterator*)&it;
+	fn_006e3000_inc(it);
+	return old;
+}
+
+// HYPOTHESIS: the maps' erase(iterator), which hands the iterator on to the tree's.
+inline fn_00424ea9_map::iterator fn_006e3000_eraseTimer(fn_0060ac82_tree* tree, fn_00424ea9_map::iterator it)
+{
+	return ((fn_00424ea9_map*)tree)->fn_0060ac82(it);
+}
+
+inline fn_005d9441_tree::iterator fn_006e3000_eraseIndex(fn_005d9441_tree* tree, fn_005d9441_tree::iterator it)
+{
+	return tree->FUN_005d9441(it);
+}
+
+// HYPOTHESIS: calls the object's 0x006e08f0 with its own m28.
+inline void fn_006e3000_fire(tObject_006e3000_shared* object)
+{
+	long value = object->m28;
+	object->fn_006e08f0(value);
+}
+
+// The table's own erase (0x006e36a0 is its out-of-line copy), which 0x006e3000 expands with the
+// increment and the entry's destructor (0x005d6a66) out of line.
+inline fn_0060ac82_tree::iterator fn_006e3000_erase(tObject_006e36a0* table, fn_0060ac82_tree::iterator it)
+{
+	tObject_006dbc40* entry = (*it).second;
+	fn_006e3000_eraseTimer(&table->mTimers, fn_006e3000_next(it));
+	fn_006e3000_eraseIndex(&table->m14, entry->m04);
+	((tObject_005d6a66*)entry)->~tObject_005d6a66();
+	operator delete(entry);
+	return it;
+}
+
+// HYPOTHESIS: the table's clear, with the begin() the original's trees share (0x006dc5c0).
+// MATCH-ONLY: the nesting is what makes VC6 call that begin() instead of expanding it.
+inline void fn_006e3000_clear3(tObject_006e36a0* table, fn_0060ac82_tree::iterator last)
+{
+	fn_006dc5c0_tree::iterator first = ((fn_006dc5c0_tree*)table)->begin();
+	table->FUN_006e3790(*(fn_0060ac82_tree::iterator*)&first, last);
+}
+
+inline void fn_006e3000_clear2(tObject_006e36a0* table)
+{
+	fn_006e3000_clear3(table, table->mTimers.end());
+}
+
+inline void fn_006e3000_clear(tObject_006e36a0* table)
+{
+	fn_006e3000_clear2(table);
+}
+
+// HYPOTHESIS: not exact: the original keeps now in ebx and m5c's end in edi, VC6 here the reverse,
+// and it loads m30's head before it stores mLastTick, VC6 here after. With begin()'s result passed
+// on by value or by reference the two registers are right, but it is then read through eax, not from
+// its own slot. Same bytes with the store in an inline function and with begin() in one; worse with
+// the head in a local and with an iterator for each loop.
 // FUNCTION: STARFLEETOP 0x006e3000
 void tObject_006e3000::FUN_006e3000()
 {
 	tLock_006e3000 lock(&mSection);
+	unsigned long now = ::GetTickCount();
 	// MATCH-ONLY: one iterator serves both loops, as in the original (it lives in memory).
 	tTimerMap_006e3000::iterator it;
-	unsigned long now = ::GetTickCount();
 	if (now < mLastTick) {
-		for (it = m30.mTimers.begin(); it != m30.mTimers.end(); ++it)
+		for (it = m30.mTimers.begin(); it != m30.mTimers.end(); fn_006e3000_inc(it))
 		{
-			tObject_006e3000_shared* shared = (*it).second->mObject;
-			shared->fn_006e08f0(shared->m28);
+			tObject_006dbc40* entry = (*it).second;
+			fn_006e3000_fire(entry->m00);
 		}
-		m30.mTimers.swap(m5c);
-		m5c.clear();
+		((tObject_006e3830*)&m30)->FUN_006e3830(*(tObject_006e3830*)&m5c);
+		fn_006e3000_clear(&m5c);
 	}
 	mLastTick = now;
 	it = m30.mTimers.begin();
 	while (it != m30.mTimers.end() && (*it).first <= mLastTick) {
-		tRef_006e3000 object((*it).second->mObject);
-		object->fn_006e08f0(object->m28);
-		it = m30.fn_erase(it);
+		tObject_006dbc40* entry = (*it).second;
+		tRef_006e3000 object(entry->m00);
+		fn_006e3000_fire(object.mPtr);
+		it = fn_006e3000_erase(&m30, it);
 	}
 }
 
@@ -698,16 +766,17 @@ tObject_006e3640::~tObject_006e3640()
 
 
 
+// HYPOTHESIS: not exact: the original saves edi before it copies this to ebx, VC6 here after. Same
+// bytes with the increment's result in a local; worse with the increment as a statement of its own
+// before the entry is read, and with the body in an inline function that takes this.
 // FUNCTION: STARFLEETOP 0x006e36a0
 fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e36a0(fn_0060ac82_tree::iterator param_1)
 {
 	tObject_006dbc40* entry = (*param_1).second;
-	mTimers.FUN_0060ac82(param_1++);
-	// MATCH-ONLY: the copy loads m04 before the return slot's address.
-	fn_005d9441_tree::iterator where = entry->m04;
-	m14.FUN_005d9441(where);
+	fn_006e3000_eraseTimer(&mTimers, (fn_00424ea9_map::iterator&)(param_1++));
+	fn_006e3000_eraseIndex(&m14, entry->m04);
 	entry->FUN_006dbc40();
-	delete entry;
+	operator delete(entry);
 	return param_1;
 }
 
@@ -766,20 +835,6 @@ public:
 	fn_005d9441_tree::iterator FUN_006e3c80(fn_005d9441_tree::iterator _P);
 
 	fn_005d9441_tree _Tr;
-};
-
-// HYPOTHESIS: an object holding a tree of the same layout as the timer table
-// and a flag at +0x28; FUN_006e3830 copies another one into it entry by entry,
-// FUN_006e38a0 taking each key by reference and its value.
-class tObject_006e3830
-{
-public:
-	void FUN_006e3830(tObject_006e3830& param_1);
-	bool FUN_006e38a0(const unsigned long& param_1, tObject_006e3000_shared* const& param_2);
-
-	fn_0060ac82_tree mTree;
-	fn_005d9441_tree m14;
-	char m28;
 };
 
 // FUNCTION: STARFLEETOP 0x006e3830
