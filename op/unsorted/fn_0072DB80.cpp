@@ -6,6 +6,7 @@
 // MATCH-ONLY: the entry's bytes are its buffer here, so the compiler writes its destructor.
 #define FN_0072DD20_ENTRY_BUFFER
 #include "Common/DataStore/DataStoreBuffer.h"
+#define MESSAGE_CACHE_ADDRESS tConstSmartPtr<tAddress>	// MATCH-ONLY: slot 11 assigns fe0
 #include "unsorted/nSwitch__tMessageCache.h"
 
 // The byte vector's operator= (0x0054d732), defined in unsorted/fn_0054D732.cpp.
@@ -91,6 +92,107 @@ inline void tOptex::Leave()
 }
 
 #include "unsorted/fn_0071f1d0_guard.h"
+
+// MATCH-ONLY: the SDK's smart pointer assignment, defined here because SmartPtr.h only declares
+// it; the original inlines it.
+template< typename tnPtr >
+inline tnPtr* tConstSmartPtr<tnPtr>::operator=( const tnPtr* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject != NULL )
+		{
+			fObject->Release();
+		}
+
+		if( pPtr )
+		{
+			fObject = const_cast<tnPtr*>( pPtr );
+			fObject->AddRef();
+		}
+		else
+		{
+			fObject = NULL;
+		}
+	}
+
+	return fObject;
+}
+
+// MATCH-ONLY: tOptex with its Enter expanded, under a name of its own: the original expands it in
+// slot 11, where VC6 leaves the plain inline member above as a call.
+class fn_0072dbb0_optex : public tOptex
+{
+public:
+	__forceinline void Lock()
+	{
+		if( fUse == tThreadState::kIgnoreThreadObject )
+		{
+			return;
+		}
+
+		if( fUseCriticalSections )
+		{
+			::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+			return;
+		}
+
+		if( TryEnter() )
+		{
+			return;
+		}
+
+		int32u threadId = ::GetCurrentThreadId();
+
+		if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				fpSharedInfo->fRecurseCount++;
+			}
+			else
+			{
+				::WaitForSingleObject( fEvent, INFINITE );
+
+				fpSharedInfo->fThreadId = threadId;
+				fpSharedInfo->fRecurseCount = 1;
+			}
+		}
+	}
+};
+
+// MATCH-ONLY: tOptex::tGuard on that lock.
+class fn_0072dbb0_guard
+{
+public:
+	__forceinline fn_0072dbb0_guard( tOptex* optex ) : fOptex( (fn_0072dbb0_optex*)optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Lock();
+	}
+	__forceinline ~fn_0072dbb0_guard()
+	{
+		if( fNeedToLeave )
+			fOptex->Leave();
+	}
+
+protected:
+	bool				fNeedToLeave;
+	fn_0072dbb0_optex*	fOptex;
+};
+
+// Slot 11: keeps the address that replaced the one the messages were sent to.
+// FUNCTION: STARFLEETOP 0x0072dbb0
+void nSwitch::tMessageCache::fn_slot11( tConstSmartPtr<tAddress> address )
+{
+	fn_0072dbb0_guard guard( &fb4 );
+	fe0 = address.Get();
+}
 
 // MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) the original shares, folded, with the cache's
 // own; the evidence names only this one.
