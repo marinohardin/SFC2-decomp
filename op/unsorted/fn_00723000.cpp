@@ -13,8 +13,8 @@
 #include "unsorted/nSwitch__tCentralObjectDirectory.h"
 #include "unsorted/nSwitch__tFindUniqueName.h"
 
-// The SDK defines these members of the reader and the writer inline; the handler below expands
-// them. The checks name the original's files and lines.
+// The SDK defines these members of the reader inline; the handler below expands them. The check
+// names the original's file and line.
 inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
 	fInputFlags( fDefaultInputFlags ),
 	fCleanUpBuffer( false ),
@@ -49,27 +49,46 @@ inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
 	return buffer;
 }
 
-inline nDataStore::tOutput::tOutput( int32u initSize ) :
-	fOutputFlags( fDefaultOutputFlags ),
-	fCleanUpBuffer( true ),
-	fBuffer( new tBuffer( initSize ) )
+// MATCH-ONLY: the writer under a name of its own, with the SDK's inline constructor and destructor,
+// which the original expands; under the writer's name the unit would emit a copy of ~tOutput
+// (0x0053b307) unlike the original's. The check names the original's file and line.
+class fn_007232f0_output
 {
-	if( !fBuffer )
+public:
+	fn_007232f0_output( int32u initSize ) :
+		fOutputFlags( tFlags::Get() ),
+		fCleanUpBuffer( true ),
+		fBuffer( new nDataStore::tBuffer( initSize ) )
 	{
-		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
-		failed.ReportException();
+		if( !fBuffer )
+		{
+			nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+			failed.ReportException();
+		}
 	}
-}
+	~fn_007232f0_output()
+	{
+		Get().Close( fCleanUpBuffer );
+	}
+	nDataStore::tOutput& Get()
+	{
+		return *(nDataStore::tOutput*)this;
+	}
+	const nDataStore::tBuffer* GetBuffer() const
+	{
+		return fBuffer;
+	}
 
-inline nDataStore::tOutput::~tOutput()
-{
-	Close( fCleanUpBuffer );
-}
+private:
+	struct tFlags : public nDataStore::tOutput
+	{
+		static iOutputFlags Get() { return fDefaultOutputFlags; }
+	};
 
-inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
-{
-	return fBuffer;
-}
+	int32u					fOutputFlags;
+	bool					fCleanUpBuffer;
+	nDataStore::tBuffer*	fBuffer;
+};
 
 namespace nSwitch
 {
@@ -93,8 +112,8 @@ void tCentralObjectDirectory::fn_007232f0( const nDataStore::tBuffer* buffer )
 	( (fn_00715500_Object*)&response.field_0c )->fn_00715500( (int32u)&message.field_18 );
 	( (fn_00727690_objm30*)&response.field_3c )->fn_00716ff0( (int)address.Get() );
 
-	nDataStore::tOutput output( 0UL );
-	output << response;
+	fn_007232f0_output output( 0UL );
+	output.Get() << response;
 	tSwitch::fn_00713b20()->fn_00714000( message.vfunction8().Get(), ( (tString&)message ).mStrLen(), (const nDataStore::tStreamable*)output.GetBuffer() );
 }
 

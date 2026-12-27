@@ -25,50 +25,65 @@ namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
 
-// The SDK defines these members of the writer inline; 0x00724000 expands them. The check names the
-// original's file and line.
-inline nDataStore::tOutput::tOutput( int32u initSize ) :
-	fOutputFlags( fDefaultOutputFlags ),
-	fCleanUpBuffer( true ),
-	fBuffer( new tBuffer( initSize ) )
+// MATCH-ONLY: the writer under a name of its own, with the SDK's inline constructor and destructor,
+// which the original expands; under the writer's name the unit would emit a copy of ~tOutput
+// (0x0053b307) unlike the original's. The check names the original's file and line.
+class fn_00724000_output
 {
-	if( !fBuffer )
+public:
+	fn_00724000_output( int32u initSize ) :
+		fOutputFlags( tFlags::Get() ),
+		fCleanUpBuffer( true ),
+		fBuffer( new nDataStore::tBuffer( initSize ) )
 	{
-		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
-		failed.ReportException();
-	}
-}
-
-inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
-{
-	tBuffer* buffer = fBuffer;
-	if( fBuffer != NULL )
-	{
-		if( cleanUpBuffer )
+		if( !fBuffer )
 		{
-			delete buffer;
-			buffer = NULL;
+			nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+			failed.ReportException();
 		}
-		fBuffer = NULL;
 	}
-	return buffer;
-}
+	~fn_00724000_output()
+	{
+		Close( fCleanUpBuffer );
+	}
+	nDataStore::tBuffer* Close( bool cleanUpBuffer )
+	{
+		nDataStore::tBuffer* buffer = fBuffer;
+		if( fBuffer != NULL )
+		{
+			if( cleanUpBuffer )
+			{
+				delete buffer;
+				buffer = NULL;
+			}
+			fBuffer = NULL;
+		}
+		return buffer;
+	}
+	nDataStore::tOutput& Get()
+	{
+		return *(nDataStore::tOutput*)this;
+	}
+	const nDataStore::tBuffer* GetBuffer() const
+	{
+		return fBuffer;
+	}
 
-inline nDataStore::tOutput::~tOutput()
-{
-	Close( fCleanUpBuffer );
-}
+private:
+	struct tFlags : public nDataStore::tOutput
+	{
+		static iOutputFlags Get() { return fDefaultOutputFlags; }
+	};
 
-inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
-{
-	return fBuffer;
-}
+	int32u					fOutputFlags;
+	bool					fCleanUpBuffer;
+	nDataStore::tBuffer*	fBuffer;
+};
 
-// MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
-// declares it; the original inlines it.
+// The SDK's inline smart pointer constructor; SmartPtr.h only declares it.
 template< typename tnPtr >
-inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
-	tConstSmartPtr<tnPtr>( copy )
+inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
+	tConstSmartPtr<tnPtr>( pObject )
 {
 }
 
@@ -164,12 +179,14 @@ tSmartPtr<nSwitch::tAddress> nSwitch::tProxyObjectDirectory::fn_slot15( const tU
 		( (fn_00727690_objm30*)&message.field_3c )->fn_00716ff0( (int)address.Get() );
 		( (fn_00715500_Object*)&message.field_0c )->fn_00715500( (int32u)&name );
 
-		nDataStore::tOutput output( 0UL );
-		output << message;
+		fn_00724000_output output( 0UL );
+		output.Get() << message;
 		tSwitch::fn_00713b20()->fn_00714000( f_e0.Get(), 0, (const nDataStore::tStreamable*)output.GetBuffer() );
 		fn_00716040( nLog::info << "Central Directory informed of ", (int32u*)&name ) << " going public" << nLog::report;
 	}
-	return address;
+	// MATCH-ONLY: the pointer's constructor, not the copy constructor (0x0054ad3e): the original
+	// expands the copy here and calls it in 0x00724d70.
+	return tSmartPtr<tAddress>( address.Get() );
 }
 
 // Looks a name up; one the directory does not know gets a message cache until its address arrives.

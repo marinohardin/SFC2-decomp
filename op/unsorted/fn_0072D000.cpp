@@ -374,15 +374,15 @@ template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguag
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "unsorted/nSwitch__tMessageCache.h"
 
-// The SDK's inline constructor and destructor of the buffer, expanded as in the original.
+// The SDK's inline constructor of the buffer, expanded as in the original.
 inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
 {
 	fBuffer.reserve( initSize );
 }
 
-inline nDataStore::tBuffer::~tBuffer()
-{
-}
+// MATCH-ONLY: the destructor stays declared only, so that the unit emits no copy of 0x0053b281.
+
+
 
 // The entry's constructor; the symbol table names it for the buffer it expands.
 // FUNCTION: STARFLEETOP 0x0072d4e0
