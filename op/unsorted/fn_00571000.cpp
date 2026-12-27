@@ -535,13 +535,13 @@ fn_005719a7_object* fn_005719a7_object::fn_005719a7(unsigned char flags)
 	return this;
 }
 
-// HYPOTHESIS: the body of a scalar deleting destructor, written as a function: 0x00570309 is the
-// destructor body, flag bit 0 asks for operator delete.
-class fn_005719c3_object {
-public:
-	void fn_00570309();
-	fn_005719c3_object* fn_005719c3(unsigned char flags);
-};
+#include "unsorted/fn_005719c3_object.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005719c3
 fn_005719c3_object* fn_005719c3_object::fn_005719c3(unsigned char flags)

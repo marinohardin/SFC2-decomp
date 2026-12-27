@@ -1052,3 +1052,6 @@ void fn_0053ad69()
 {
 	atexit(fn_004bd431);
 }
+
+// The adjustor thunk the compiler makes for the tStreamable base's vftable.
+// FUNCTION: STARFLEETOP 0x0053ad75 ??_EtMetaMapHex@@W7AEPAXI@Z
