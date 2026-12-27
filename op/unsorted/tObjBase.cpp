@@ -123,12 +123,12 @@ void tVisObject::fn_0067ce90()
 		child->fn_0067ce90();
 }
 
-// HYPOTHESIS: the object at 0x00c690d0; 0x00674980 takes the object.
-class fn_00674980_Owner
-{
-public:
-	void fn_00674980( tObjBase *object );
-};
+#include "unsorted/fn_00674980_Owner.h"
+
+
+
+
+
 
 extern fn_00674980_Owner *g_00c690d0;
 

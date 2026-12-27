@@ -12,6 +12,7 @@
 #include <map>
 #ifdef TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: see tMachine
 #include "unsorted/c_00678500_members.h"
+#include "unsorted/fn_0067eba0_tree.h"
 class tThread;
 #endif
 
@@ -26,9 +27,15 @@ struct c_tMachine_Field04
 	{
 		field_24 = 0;
 	}
+	~c_tMachine_Field04();	// 0x0067eba0
 
+#ifdef TMACHINE_WRITTEN_OUT_MEMBERS
+	c_00678500_members::vector	field_00;
+	fn_0067eba0_tree	field_10;
+#else
 	std::vector< void * >	field_00;
 	std::map< tString, int, less_ss >	field_10;
+#endif
 	int	field_24;
 	tString	field_28;
 };
@@ -74,6 +81,10 @@ public:
 
 #ifdef TMACHINE_SPELLED_DELETING_DESTRUCTOR	// MATCH-ONLY: seen by the unit of 0x0067eb80 alone; declaring it in every unit changes 0x0048e7be
 	void *scalar_deleting_destructor( unsigned char flags );
+#endif
+#ifdef TMACHINE_WRITTEN_OUT_MEMBERS	// MATCH-ONLY: the list's element type is this variant's
+	// HYPOTHESIS: points the iterator at the thread of an id and says whether there is one.
+	bool fn_0067f450( std::list< tThread * >::iterator &it, int id );
 #endif
 };
 

@@ -35,12 +35,12 @@ extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime( void );
 
 extern fn_00925370_Object *g_p00925370;
 extern fn_00925498_Object *g_p00925498;
-// HYPOTHESIS: the object at 0x00c690d0; 0x0067d660 returns the next object for two ids.
-class fn_0067d660_Object
-{
-public:
-	fn_0067d660_Object *fn_0067d660( int, int );
-};
+#include "unsorted/fn_0067d660_Object.h"
+
+
+
+
+
 extern fn_0067d660_Object *g_00c690d0;
 // The class is in unsorted/tHelpMgr_SFC.h.
 

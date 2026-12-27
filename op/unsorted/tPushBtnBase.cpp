@@ -25,12 +25,12 @@ public:
 };
 extern c_tPushBtnBase_00674250_Owner *g_00c690d0;
 
-// HYPOTHESIS: RTTI type descriptor 0x00854a98 (tUIActionBase, derived from tNotifier).
-class tUIActionBase : public tNotifier
-{
-public:
-	virtual ~tUIActionBase();
-};
+#include "unsorted/tUIActionBase.h"
+// The class is in unsorted/tUIActionBase.h; empty lines keep the line numbers.
+
+
+
+
 
 #include "unsorted/tActionBase.h"
 // The notifier the button follows is called through tActionBase's slot 1.
