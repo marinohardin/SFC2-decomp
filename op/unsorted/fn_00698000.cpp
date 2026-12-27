@@ -29,6 +29,9 @@ struct fn_006985f0_access : public std::vector< tCoopThread* >
 	void destroy( void *first, void *last ) { _Destroy( (tCoopThread**)first, (tCoopThread**)last ); }
 };
 
+// HYPOTHESIS: constructs a rectangle at p from x, as the library's _Construct does.
+void fn_00698a90( tRect *p, const tRect &x );
+
 // HYPOTHESIS: the object 0x006985f0 works on is a vector of rectangles, though its callers hand it
 // on as a tRect.
 // MATCH-ONLY: the library vector's members, written out so that the calls the original makes out of
@@ -59,6 +62,23 @@ struct fn_006987e0_vector
 		( (fn_006985f0_access*)this )->destroy( m_last - 1, m_last );
 		--m_last;
 		return where;
+	}
+	unsigned int size() const { return m_first == 0 ? 0 : m_last - m_first; }
+	iterator ucopy( const tRect *first, const tRect *last, iterator dest )
+	{
+		for ( ; first != last; ++dest, ++first )
+			fn_00698a90( dest, *first );
+		return dest;
+	}
+	void destroy( iterator first, iterator last )
+	{
+		for ( ; first != last; ++first )
+			m_allocator.destroy( first );
+	}
+	void ufill( iterator first, unsigned int n, const tRect &x )
+	{
+		for ( ; 0 < n; --n, ++first )
+			fn_00698a90( first, x );
 	}
 	void fn_006987e0( iterator where, unsigned int n, const tRect &x );
 	void push_back( const tRect &x ) { fn_006987e0( end(), 1, x ); }
@@ -120,4 +140,37 @@ void tRect::fn_006985f0( const tRect *r )
 		list.push_back( rect );
 done:
 	;
+}
+
+// The library vector's insert( iterator, size_type, const T & ).
+// FUNCTION: STARFLEETOP 0x006987e0
+void fn_006987e0_vector::fn_006987e0( iterator where, unsigned int n, const tRect &x )
+{
+	if ( (unsigned int)( m_end - m_last ) < n )
+	{
+		unsigned int count = size() + ( n < size() ? size() : n );
+		iterator s = m_allocator.allocate( count, (void*)0 );
+		iterator q = ucopy( m_first, where, s );
+		ufill( q, n, x );
+		ucopy( where, m_last, q + n );
+		destroy( m_first, m_last );
+		m_allocator.deallocate( m_first, m_end - m_first );
+		m_end = s + count;
+		m_last = s + size() + n;
+		m_first = s;
+	}
+	else if ( (unsigned int)( m_last - where ) < n )
+	{
+		ucopy( where, m_last, where + n );
+		ufill( m_last, n - ( m_last - where ), x );
+		std::fill( where, m_last, x );
+		m_last += n;
+	}
+	else if ( 0 < n )
+	{
+		ucopy( m_last - n, m_last, m_last );
+		std::copy_backward( where, m_last - n, m_last );
+		std::fill( where, where + n, x );
+		m_last += n;
+	}
 }
