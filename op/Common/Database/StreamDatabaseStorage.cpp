@@ -3,10 +3,13 @@
 #define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: the block's operator<< calls the game's range insert (0x00428430)
 #include "Common/Database/Database.h"
 #include "Common/Database/DatabaseObject.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00404230_open.h"
+#include <typeinfo.h>
 
 // MATCH-ONLY: two members of the library's filebuf that the functions below call, forwarded to the
 // copies in unsorted/fn_00404000.cpp by the names they are claimed under.
@@ -66,6 +69,23 @@ tStreamDatabaseStorage::~tStreamDatabaseStorage()
 		SaveObjectsToFile();
 
 	ReleaseObjectsFromMemory();
+}
+
+// Writes the object's type name, then the object.
+// MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
+// epilogue out twice. The original's file has operator>> (0x0070ac90) before it; once that is
+// written here, this moves back above the destructor.
+// HYPOTHESIS: 95.61%; only the choice among eax, ecx and edx differs, from the first load of the
+// object on, and the order of a few stores and loads with it. The accessor in the second place too
+// makes the string's _Eos a call; the plain member in the first keeps the block in ebx.
+// FUNCTION: STARFLEETOP 0x0070b080
+nDataStore::tOutput& operator<<( nDataStore::tOutput& output, tStreamDatabaseStorage::tBlock& block )
+{
+	std::string name = typeid( *block.fn_0070b630_get20() ).raw_name();
+
+	output << name << *block.field_20;
+
+	return output;
 }
 
 // FUNCTION: STARFLEETOP 0x0070b560
