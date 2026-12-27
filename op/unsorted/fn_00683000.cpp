@@ -5,6 +5,166 @@
 
 #include "unsorted/fn_006353f0_tree.h"
 #include "unsorted/fn_00684500_Tree.h"
+#include "Tiger/tStream.h"
+#include "unsorted/c_00678500_assign.h"
+
+void fn_00676a00( unsigned short* p );
+
+// HYPOTHESIS: the original expands a 2-byte and a 4-byte swap here, the latter the body of
+// 0x00676a00; their names are not known.
+inline unsigned short fn_00683120_swap2( unsigned short v )
+{
+	return (unsigned short)( ( v >> 8 ) | ( v << 8 ) );
+}
+
+inline void fn_00683120_swap4( unsigned short* p )
+{
+	unsigned short hi = fn_00683120_swap2( p[1] );
+	unsigned short lo = fn_00683120_swap2( p[0] );
+	p[0] = hi;
+	p[1] = lo;
+}
+
+// HYPOTHESIS: the writer of the count, which swaps a copy of the value.
+inline tStream& fn_00683120_writeCount( tStream& s, unsigned long count )
+{
+	unsigned long out = count;
+	if ( s.fSwap )
+		fn_00683120_swap4( (unsigned short*)&out );
+	return s.fn_slot3( &out, 4 );
+}
+
+// HYPOTHESIS: the writer of a 4-byte value; its name is not known.
+inline tStream& fn_00683120_write( tStream& s, int value )
+{
+	if ( s.fSwap )
+		fn_00683120_swap4( (unsigned short*)&value );
+	return s.fn_slot3( &value, 4 );
+}
+
+// Writes the map at +0x10 of c_00678500: the count, then each name and its value.
+// FUNCTION: STARFLEETOP 0x00683120
+tStream& fn_00683120( tStream& s, c_00678500_members::tree& map )
+{
+	fn_00683120_writeCount( s, map.m_size );
+	for ( fn_00678ea0_tree::iterator it = map.begin(); it != map.end(); it.fn_00684840() )
+	{
+		tString name( it.m_node->value.first );
+		fn_00683120_write( s << name, it.m_node->value.second );
+	}
+	return s;
+}
+
+// HYPOTHESIS: the original expands the read of a 4-byte value here; its name is not known.
+inline tStream& fn_00683230_read( tStream& s, int& value )
+{
+	s.fn_slot2( &value, 4 );
+	if ( s.fSwap )
+		fn_00683120_swap4( (unsigned short*)&value );
+	return s;
+}
+
+// HYPOTHESIS: the reader of an entry's value, which calls the swap that the count's read expands.
+inline tStream& fn_00683230_readValue( tStream& s, int& value )
+{
+	s.fn_slot2( &value, 4 );
+	if ( s.fSwap )
+		fn_00676a00( (unsigned short*)&value );
+	return s;
+}
+
+// HYPOTHESIS: the 0x30-byte entry of c_00678500's vector: a name and two numbers, both 0 at first.
+struct fn_00683230_entry
+{
+	fn_00683230_entry() { m_28 = 0; m_2c = 0; }
+
+	tString	m_name;
+	int	m_28;
+	int	m_2c;
+};
+
+// MATCH-ONLY: the library vector's members, written out so that the calls the original makes out of
+// line name their targets.
+struct fn_00683230_vector
+{
+	typedef fn_00683230_entry* iterator;
+
+	iterator begin() { return m_first; }
+	iterator end() { return m_last; }
+	unsigned int capacity() const { return m_first == 0 ? 0 : m_end - m_first; }
+	unsigned int size() { return ( (fn_00679140_vector*)this )->fn_00679170(); }
+	// MATCH-ONLY: __forceinline, since VC6 calls one of these two here where the original expands both.
+	static __forceinline iterator copy( iterator first, iterator last, iterator dest )
+	{
+		for( ; first != last; ++dest, ++first )
+			( (fn_0067c580_Record*)dest )->fn_0067c580( *(const fn_0067c580_Record*)first );
+		return dest;
+	}
+	static __forceinline void destroyRange( iterator first, iterator last )
+	{
+		for( ; first != last; ++first )
+			fn_006848e0_destroy3( (fn_00684120_tree::value_type*)first );
+	}
+	// MATCH-ONLY: the level that puts this loop as deep as the one in erase, so that both call the
+	// entry's deleting destructor (0x006848e0; see c_00678500_assign.h).
+	__forceinline void destroyAll() { destroyRange( m_first, m_last ); }
+	iterator erase( iterator first, iterator last )
+	{
+		iterator s = copy( last, end(), first );
+		destroyRange( s, end() );
+		m_last = s;
+		return first;
+	}
+	void clear() { erase( begin(), end() ); }
+	static iterator allocate( int n )
+	{
+		if( n < 0 )
+			n = 0;
+		return (iterator)operator new( n * sizeof( fn_00683230_entry ) );
+	}
+	// The library allocator's form, whose unused count reserve needs for its registers.
+	static void deallocate( iterator p, unsigned int ) { operator delete( p ); }
+	void reserve( unsigned int n )
+	{
+		if( capacity() < n )
+		{
+			iterator s = allocate( n );
+			( (fn_006791d0_vector*)this )->fn_006791d0( (fn_006791d0_vector::entry*)m_first,
+				(fn_006791d0_vector::entry*)m_last, (fn_006791d0_vector::entry*)s );
+			destroyAll();
+			deallocate( m_first, m_end - m_first );
+			m_end = s + n;
+			m_last = s + size();
+			m_first = s;
+		}
+	}
+	// HYPOTHESIS: the library's insert( where, count, value ).
+	void fn_00683800( iterator where, unsigned int n, const fn_00683230_entry& x );
+	void push_back( const fn_00683230_entry& x ) { fn_00683800( end(), 1, x ); }
+
+	char	m_allocator;
+	iterator	m_first;
+	iterator	m_last;
+	iterator	m_end;
+};
+
+// Reads the vector at the start of c_00678500: the count, then each name and its value.
+// FUNCTION: STARFLEETOP 0x00683230
+tStream& fn_00683230( tStream& s, c_00678500_members::vector& entries )
+{
+	fn_00683230_vector& v = (fn_00683230_vector&)entries;
+	int count;
+	fn_00683230_read( s, count );
+	v.clear();
+	v.reserve( count );
+	fn_00683230_entry entry;
+	for ( int i = 0; i < count; i++ )
+	{
+		fn_00683230_readValue( s >> entry.m_name, entry.m_28 );
+		v.push_back( entry );
+	}
+	return s;
+}
 
 // HYPOTHESIS: a library tree with the erase and _Inc of the map of request queues; its _Erase is
 // 0x00684500, and its value's deleting destructor the one that map's values fold with.
