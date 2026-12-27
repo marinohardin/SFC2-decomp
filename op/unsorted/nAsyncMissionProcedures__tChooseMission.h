@@ -28,6 +28,7 @@
 
 class tHeartbeatTimer;
 class tMissionMatcherCtlrS;
+class tTaskAssignTeams;
 
 // HYPOTHESIS: member layout from the constructor and the destructor 0x005776a5.
 namespace nAsyncMissionProcedures { class tChooseMission : public nSwitch::tAsyncProcedure
@@ -38,6 +39,9 @@ public:
 	virtual ~tChooseMission();
 	// HYPOTHESIS: 0x00579ca9, in this class's vftable; the slot is the one the sibling procedures override.
 	virtual void vfunction5();
+
+	// HYPOTHESIS: a friend: 0x0057ecda calls 0x0057a3c5 on this class.
+	friend class ::tTaskAssignTeams;
 
 protected:
 	// The callbacks for the messages the constructor (0x0057727b) registers, 3 to 12.

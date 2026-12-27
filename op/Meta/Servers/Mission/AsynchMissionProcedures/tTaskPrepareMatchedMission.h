@@ -33,6 +33,9 @@ public:
 	void fn_00581ac0( std::vector< tServCharacter >& characters );
 	std::string fn_00581b70();
 	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
+	// HYPOTHESIS: the signature, from the call in 0x0057eec5, which passes the high half of the
+	// team's first mask and the character's race.
+	void fn_00582842( int32u param_1, int param_2 );
 
 private:
 	int32 field_04;

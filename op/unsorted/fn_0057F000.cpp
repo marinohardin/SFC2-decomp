@@ -175,18 +175,18 @@ bool tTaskAssignTeams::fn_0057f4e3()
 	return added;
 }
 
-// HYPOTHESIS: swaps the three pointers of two vectors (std::vector's swap); the element type and
-// the class are not known.
-class fn_0057f820_vector
-{
-public:
-	void fn_0057f820( fn_0057f820_vector& other );
+#include "unsorted/fn_0057f820_vector.h"
+// The class is in fn_0057f820_vector.h; empty lines keep the line numbers.
 
-	char	m00[0x4];
-	char*	m04_first;
-	char*	m08_last;
-	char*	m0c_end;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057f820
 void fn_0057f820_vector::fn_0057f820( fn_0057f820_vector& other )
