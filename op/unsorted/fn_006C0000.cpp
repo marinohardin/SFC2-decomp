@@ -9,6 +9,8 @@
 #include <time.h>
 #include <winsock.h>
 
+#include "unsorted/fn_006c0900_ctx.h"
+
 // HYPOTHESIS: an entry of the list at +0x48 of a connection; only these words are known.
 struct fn_006c0540_entry
 {
@@ -381,6 +383,28 @@ fn_006c06e0_connection* fn_006c06e0( fn_006c06e0_object** handle, int a2, int a3
 	return connection;
 }
 
+// HYPOTHESIS: what 0x006bf930 hands back; only the word at +0x18, passed to 0x006be810, is known.
+struct fn_006c0750_data
+{
+	char m00[0x18];
+	int m18;
+};
+
+int fn_006bf930( void* handle, int, int, fn_006c0750_data** data, int, int, int );
+int fn_006be810( void* handle, int, int );
+
+// FUNCTION: STARFLEETOP 0x006c0750
+void fn_006c0750( void* handle, fn_006c04f0_argument* argument )
+{
+	fn_006c0750_data* data;
+
+	if ( !fn_006bf930( handle, 2, 0, &data, 0, 0, 0 ) )
+	{
+		if ( !fn_006be810( handle, argument->m0c, data->m18 ) )
+			argument->m0 = 0x65;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006c07a0
 int fn_006c07a0( fn_006c06e0_object** handle, fn_006c06e0_connection* connection )
 {
@@ -426,4 +450,37 @@ int fn_006c07a0( fn_006c06e0_object** handle, fn_006c06e0_connection* connection
 	}
 	connection->m00 = 0x67;
 	return 0;
+}
+
+// HYPOTHESIS: starts a digest (the context of 0x006c14c0).
+// FUNCTION: STARFLEETOP 0x006c0900
+void fn_006c0900( fn_006c0900_ctx* context )
+{
+	context->count[0] = context->count[1] = 0;
+	context->state[0] = 0x67452301;
+	context->state[1] = 0xefcdab89;
+	context->state[2] = 0x98badcfe;
+	context->state[3] = 0x10325476;
+}
+
+void fn_006c0930( fn_006c0900_ctx* context, unsigned char* input, unsigned int inputLen );
+void fn_006c13a0( unsigned char* output, unsigned long* input, unsigned int len );
+void fn_006c1460( unsigned char* output, int value, unsigned int len );
+extern unsigned char g_00887f84[];
+
+// HYPOTHESIS: pads the message, appends its length, writes the digest and clears the context.
+// FUNCTION: STARFLEETOP 0x006c09e0
+void fn_006c09e0( unsigned char* digest, fn_006c0900_ctx* context )
+{
+	unsigned char bits[8];
+	unsigned int index;
+	unsigned int padLen;
+
+	fn_006c13a0( bits, context->count, 8 );
+	index = (unsigned int) ( ( context->count[0] >> 3 ) & 0x3f );
+	padLen = ( index < 56 ) ? ( 56 - index ) : ( 120 - index );
+	fn_006c0930( context, g_00887f84, padLen );
+	fn_006c0930( context, bits, 8 );
+	fn_006c13a0( digest, context->state, 16 );
+	fn_006c1460( (unsigned char*) context, 0, sizeof( *context ) );
 }

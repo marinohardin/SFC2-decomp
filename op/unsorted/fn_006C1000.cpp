@@ -55,12 +55,12 @@ void fn_006c1490(unsigned char *digest, char *output)
 
 // HYPOTHESIS: an 88-byte digest context (four state words, a two-word bit count and a
 // 64-byte block buffer), as the callees below use it.
-struct fn_006c0900_ctx
-{
-	unsigned long state[4];
-	unsigned long count[2];
-	unsigned char buffer[64];
-};
+#include "unsorted/fn_006c0900_ctx.h"
+
+
+
+
+
 
 void fn_006c0900(fn_006c0900_ctx *context);
 void fn_006c0930(fn_006c0900_ctx *context, unsigned char *input, unsigned int inputLen);
