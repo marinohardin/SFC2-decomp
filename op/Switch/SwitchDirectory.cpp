@@ -30,18 +30,18 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
-// MATCH-ONLY: tOptex::tGuard with its destructor in view. The original expands that destructor in
-// Done only and calls it (0x00429a18) everywhere else in 0x0071f1d0 and 0x0071f3b0.
-class fn_0071f1d0_guard
-{
-public:
-	fn_0071f1d0_guard( tOptex* optex ) : fOptex( optex ) { fNeedToLeave = true; fOptex->Enter(); }
-	~fn_0071f1d0_guard() { if( fNeedToLeave ) fOptex->Leave(); }
+#include "unsorted/fn_0071f1d0_guard.h"
 
-protected:
-	bool	fNeedToLeave;
-	tOptex*	fOptex;
-};
+
+
+
+
+
+
+
+
+
+
 
 template<> inline void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done()
 {

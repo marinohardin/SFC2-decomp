@@ -328,3 +328,21 @@ template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguag
 	}
 	return fObject;
 }
+
+#include "unsorted/nSwitch__tMessageCache.h"
+
+// MATCH-ONLY: the SDK's wrapper constructor, defined here because its header only declares it; the
+// original inlines it.
+template< typename tPtrType >
+inline tSingleAccessWrapper<tPtrType>::tSingleAccessWrapper( tPtrType* pointer ) :
+	fpPointer( pointer ),
+	fPointerOptex( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0072d730
+nSwitch::tMessageCache::tMessageCache() :
+	fc8( new std::vector< fn_0072dd20_entry > ),
+	fe0( 0 )
+{
+}

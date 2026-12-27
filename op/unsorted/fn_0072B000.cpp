@@ -512,6 +512,85 @@ void fn_0072bba0_Tree::fn_0072bba0(fn_0072bba0_Node* node)
     }
 }
 
+#include "unsorted/fn_0072bbe0_tree.h"
+
+// The library's _Insert( x, y, value ), with _Buynode and the rotations expanded.
+// FUNCTION: STARFLEETOP 0x0072bbe0
+fn_0072bbe0_tree::iterator fn_0072bbe0_tree::fn_0072bbe0( node* _X, node* _Y, const value_type& _V )
+{
+	node* _Z = (node*)operator new( sizeof( node ) );
+	_Parent( _Z ) = _Y;
+	_Color( _Z ) = _Red;
+	_Z->isnil = false;
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	std::_Construct( (value_type*)_Z->value, _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || _Key( _V ).fn_00715c00( _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return iterator( _Z );
+}
+
 #include "unsorted/fn_0072be30_Iterator.h"
 
 

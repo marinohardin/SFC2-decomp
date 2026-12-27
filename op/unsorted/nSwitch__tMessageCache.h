@@ -48,8 +48,11 @@ namespace nSwitch { class tMessageCache : public tDataHandler
 		tSingleAccessWrapper< std::vector< fn_0072dd20_entry > >::iPtr	fn_0072dd20();
 
 	protected:
-		// HYPOTHESIS: members not recovered; the size is the allocation's (0x00729c1b).
-		char	padb4[0xe4 - 0xb4];
+		// The members as the constructor builds them; the size is the allocation's (0x00729c1b).
+		// HYPOTHESIS: +0xe0 is a 4-byte integer.
+		tOptex	fb4;	// held while 0x0072dd20 locks the messages
+		tSingleAccessWrapper< std::vector< fn_0072dd20_entry > >	fc8;
+		int32	fe0;
 	};
 
 };
