@@ -85,9 +85,9 @@ void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
 // HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
 // sibling's two children the original falls into the rotation (0x006dd5f1) and jumps to the
 // recolouring it shares with the other side (0x006dd69c); VC6 places the whole rotation after the
-// loop here. The same source is exact at 0x007064b0. Tried besides the forms 0x006d2e00 lists: one
-// sibling variable for both halves changes nothing, and a goto into the other half's recolouring
-// keeps VC6's order and swaps eax and ecx in the whole function.
+// loop here. The five copies from 0x006d2e00 to 0x006e96a0 all differ so; the same source is exact
+// at 0x007064b0 and after. 180 forms of the loop (each half's test in six forms, mixed; one shared
+// recolouring; three loops; rotations by pointer; goto for break) all keep VC6's order.
 // FUNCTION: STARFLEETOP 0x006dd420
 template<> fn_006dd420_tree::iterator fn_006dd420_tree::erase( iterator _P )
 {
