@@ -195,6 +195,174 @@ int fn_006c3300(int *object)
 	return 0;
 }
 
+int fn_006c38a0(char *prefix, int *message);
+
+// HYPOTHESIS: the ten words are the whole line, the prefix and its three parts, the command, the
+// middle parameters, the last one, then the array of parameters and its count.
+// FUNCTION: STARFLEETOP 0x006c3500
+int fn_006c3500(char *text, int *message)
+{
+	int prefixLength = 0, commandLength = 0, middleLength = 0, trailingLength = 0;
+	if (!text || !*text)
+		return 0;
+	int length = strlen(text);
+	message[0] = (int)malloc(length + 1);
+	if (!message[0])
+		return 0;
+	memcpy((void *)message[0], text, length);
+	((char *)message[0])[length] = 0;
+	char *p = text;
+	while (*p == '\n' || *p == '\r')
+		p++;
+	if (*p == ':') {
+		p++;
+		message[1] = (int)p;
+		if (*p) {
+			while (*p != ' ' && *p) {
+				prefixLength++;
+				p++;
+			}
+		}
+	}
+	while (*p == ' ')
+		p++;
+	if (*p) {
+		message[5] = (int)p;
+		while (*p != ' ' && *p) {
+			commandLength++;
+			p++;
+		}
+	}
+	while (*p == ' ')
+		p++;
+	if (*p != ':' && *p) {
+		message[6] = (int)p;
+		while (*p != ' ' && *p) {
+			middleLength++;
+			p++;
+		}
+	}
+	while (*p == ' ')
+		p++;
+	if (*p) {
+		message[7] = (int)p;
+		while (*p) {
+			trailingLength++;
+			p++;
+		}
+	}
+	if (prefixLength) {
+		char *src = (char *)message[1];
+		message[1] = (int)malloc(prefixLength + 1);
+		if (message[1]) {
+			memcpy((void *)message[1], src, prefixLength);
+			((char *)message[1])[prefixLength] = 0;
+		}
+		if (!fn_006c38a0((char *)message[1], message)) {
+			if (message[0]) {
+				free((void *)message[0]);
+				message[0] = 0;
+			}
+			if (message[1]) {
+				free((void *)message[1]);
+				message[1] = 0;
+			}
+			return 0;
+		}
+	}
+	else {
+		message[1] = 0;
+		message[2] = 0;
+		message[3] = 0;
+		message[4] = 0;
+	}
+	if (middleLength) {
+		if (!fn_006c3150((char *)message[6], message)) {
+			if (message[0]) {
+				free((void *)message[0]);
+				message[0] = 0;
+			}
+			if (message[1]) {
+				free((void *)message[1]);
+				message[1] = 0;
+			}
+			if (message[2]) {
+				free((void *)message[2]);
+				message[2] = 0;
+			}
+			if (message[3]) {
+				free((void *)message[3]);
+				message[3] = 0;
+			}
+			if (message[4]) {
+				free((void *)message[4]);
+				message[4] = 0;
+			}
+			return 0;
+		}
+	}
+	else if (trailingLength) {
+		if (!fn_006c3150((char *)message[7], message)) {
+			if (message[0]) {
+				free((void *)message[0]);
+				message[0] = 0;
+			}
+			if (message[1]) {
+				free((void *)message[1]);
+				message[1] = 0;
+			}
+			if (message[2]) {
+				free((void *)message[2]);
+				message[2] = 0;
+			}
+			if (message[3]) {
+				free((void *)message[3]);
+				message[3] = 0;
+			}
+			if (message[4]) {
+				free((void *)message[4]);
+				message[4] = 0;
+			}
+			return 0;
+		}
+	}
+	else {
+		message[8] = 0;
+		message[9] = 0;
+	}
+	if (trailingLength) {
+		char *src = (char *)message[7];
+		message[7] = (int)malloc(trailingLength + 1);
+		if (message[7]) {
+			memcpy((void *)message[7], src, trailingLength);
+			((char *)message[7])[trailingLength] = 0;
+		}
+	}
+	else
+		message[7] = 0;
+	if (commandLength) {
+		char *src = (char *)message[5];
+		message[5] = (int)malloc(commandLength + 1);
+		if (message[5]) {
+			memcpy((void *)message[5], src, commandLength);
+			((char *)message[5])[commandLength] = 0;
+		}
+	}
+	else
+		message[5] = 0;
+	if (middleLength) {
+		char *src = (char *)message[6];
+		message[6] = (int)malloc(middleLength + 1);
+		if (message[6]) {
+			memcpy((void *)message[6], src, middleLength);
+			((char *)message[6])[middleLength] = 0;
+		}
+	}
+	else
+		message[6] = 0;
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x006c38a0
 int fn_006c38a0(char *prefix, int *message)
 {
