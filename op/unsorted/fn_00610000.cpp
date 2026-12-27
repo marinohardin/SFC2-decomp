@@ -194,11 +194,9 @@ long fn_0060f950_Object::fn_00610860( fn_0060f640_str* name, int b, fn_0060f640_
 	return fn_00617960( hr );
 }
 
-// MATCH-ONLY: 0x00616620 is claimed as void, but the original uses its result; the cast reads it.
 // FUNCTION: STARFLEETOP 0x00610f50
 long fn_0060f950_Object::fn_00610f50( int a, fn_0060f640_str* b, unsigned short c, int d, int e )
 {
-	typedef long (fn_00616000_DirectPlayHolder::*tSetDesc)( void* );
 	fn_00613f80_Target desc;
 	long hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616540( &desc );
 	if ( hr == 0 )
@@ -207,7 +205,7 @@ long fn_0060f950_Object::fn_00610f50( int a, fn_0060f640_str* b, unsigned short 
 			desc.m04 |= 0x24;
 		desc.m28 = c;
 		fn_00617cd0( &desc, d, e );
-		hr = ( ( (fn_00616000_DirectPlayHolder *)this )->*(tSetDesc)&fn_00616000_DirectPlayHolder::fn_00616620 )( &desc );
+		hr = ( (fn_00616000_DirectPlayHolder *)this )->fn_00616620( &desc );
 	}
 	return fn_00617960( hr );
 }

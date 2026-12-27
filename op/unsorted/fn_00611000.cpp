@@ -159,8 +159,8 @@ long fn_0060f950_Object::fn_006111e0( std::vector< c_0043127f_src* >* list, GUID
 }
 
 // HYPOTHESIS: an error class with vtable 0x007b6600 and no name in the exe. Its bases are a class
-// with vtable 0x007b660c, whose 0x10 bytes after exception fn_00619af0_owner's copy constructor
-// copies, and a long at +0x1c.
+// with vtable 0x007b660c, whose 0x10 bytes after exception are fn_00619af0_owner's context, and a
+// long at +0x1c.
 class fn_00611530_base : public fn_00619af0_owner
 {
 public:
@@ -169,7 +169,7 @@ public:
 	{
 	}
 
-	char	m0c[0x10];
+
 };
 
 // MATCH-ONLY: the long sits in a class of its own with an implicit copy constructor, so that it is

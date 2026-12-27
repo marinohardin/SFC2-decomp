@@ -13,6 +13,22 @@ inline tQueueList<tVolume>::tQueueListObj::~tQueueListObj()
 	delete fItem;
 }
 
+// HYPOTHESIS: the original's add is the template's, as the path list's in unsorted/fn_00620DD0.cpp;
+// it is specialised here like the queues' push.
+// FUNCTION: STARFLEETOP 0x006205e0
+void tQueueList<tVolume>::add( tVolume item )
+{
+	tQueueListObj	*node = new tQueueListObj( item );
+
+	if ( fHead == 0 )
+		fHead = fTail = node;
+	else
+	{
+		fTail->fNext = node;
+		fTail = node;
+	}
+}
+
 // MATCH-ONLY: makes this unit emit the nodes' deleting destructors, claimed below as the compiler
 // writes them; what made the original's copies is not recovered. Not a function of the original.
 void fn_emit_iterator_node_dtors( tVolIterator &volumes, tDirIterator &dirs, tPathIterator &paths,

@@ -5,6 +5,7 @@
 #define fn_00432c88_Object_h 1
 
 #include <windows.h>
+#include <string.h>
 #include "Tiger/tstring.h"	// fn_eInlineTwin
 
 extern const GUID g_007bb028;	// HYPOTHESIS: the null GUID
@@ -27,7 +28,7 @@ public:
 
 #ifdef fn_00432c88_Object_INLINE_TWIN
 // MATCH-ONLY: the inline twin of the constructor 0x00432c88, for the units that expand it
-// (0x00432dca, 0x0060f950) and define this switch above the include.
+// (0x00432dca, 0x0060f950, 0x006185e0) and define this switch above the include.
 inline fn_00432c88_Object::fn_00432c88_Object( fn_eInlineTwin, GUID aGuid, unsigned long aNumber )
 	: m_0( g_007bb028 )
 {

@@ -19,8 +19,6 @@ public:
 	fn_00619b50_Error( const char* pName, const fn_00619a20_Context& context );
 	fn_00619b50_Error( const fn_00619b50_Error& other );
 	virtual ~fn_00619b50_Error();
-	// HYPOTHESIS: the thrown object is 0x1c bytes (0x00611770); as fn_00616000_Error's.
-	char fData[0x10];
 };
 
 #endif	// fn_00619b50_Error_h

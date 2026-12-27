@@ -62,7 +62,7 @@ public:
 	// HYPOTHESIS: these only hold their places after tObjBase's 36 slots (vfunctionN is at offset
 	// 4 * (N - 1)); some may be tStageBase's. 0x004d3c62 shows the calls to 30, 42 and 44, and the
 	// one argument of 44. Return types and other parameters are not known.
-	virtual void vfunction37();
+	virtual bool vfunction37();
 	virtual void vfunction38();
 	virtual void vfunction39();
 	virtual void vfunction40();

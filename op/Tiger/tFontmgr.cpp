@@ -17,15 +17,15 @@ struct fn_00670710_record
 };
 #pragma pack(pop)
 
-// HYPOTHESIS: one entry of the typeface table, a typeface number and its name; the
-// struct's name is not known.
-struct fn_00c681f0_entry {
-    long            field_0;
-    tString         field_4;
-};
+// The entry of the typeface table is tTypefaceName, in unsorted/tTypefaceName.h; empty lines
+// keep the line numbers.
+#include "unsorted/tTypefaceName.h"
+
+
+
 
 // HYPOTHESIS: 56 entries, the bound mGetTypefacebyName scans.
-extern fn_00c681f0_entry gTypefaceTable[56];
+extern tTypefaceName gTypefaceTable[56];
 extern long gTypefaceTableIndex;
 extern long gCustomTypeface;
 

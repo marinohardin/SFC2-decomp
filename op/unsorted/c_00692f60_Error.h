@@ -13,9 +13,9 @@ class c_00692f60_Error
 public:
 	c_00692f60_Error( const char *text, short a );
 	c_00692f60_Error( const tString &text, short a );
-	~c_00692f60_Error();
+	// The destructor is the compiler's: the throw information names 0x006358d0, a jump to ~tString.
 	tString f_00;	// HYPOTHESIS: the message
-	short f_28;	// HYPOTHESIS: a code; the constructors store 16 bits
+	short f_28;	// HYPOTHESIS: a code; the constructors and the copy (0x00674070) store 16 bits
 };
 
 // HYPOTHESIS: the object at 0x00c690d0; 0x006740f0 returns the text of an error id.

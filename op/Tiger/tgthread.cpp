@@ -337,6 +337,8 @@ void	tCoopThreadPart::mSwitchTo( tClientThread* thread )
 	}
 	catch (...)
 	{
+		// HYPOTHESIS: the same deliberate fault as mNewThread's, here when the switch throws.
+		static volatile char	t = *(volatile char*) 0xffffffff;
 	}
 }
 

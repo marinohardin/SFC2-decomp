@@ -50,7 +50,8 @@ public:
 	virtual long __stdcall v23();
 	// HYPOTHESIS: slot 24 fits IDirectPlay4::Open (session, flags); "Open failed".
 	virtual long __stdcall Open( void* pDesc, unsigned long flags );
-	virtual long __stdcall v25();
+	// HYPOTHESIS: slot 25 fits IDirectPlay4::Receive (from, to, flags, data, size).
+	virtual long __stdcall Receive( long* pFrom, long* pTo, unsigned long flags, void* pData, unsigned long* pSize );
 	// HYPOTHESIS: slot 26 fits IDirectPlay4::Send (from, to, flags, data, size); "Send failed".
 	virtual long __stdcall Send( int from, int to, int flags, void* pData, unsigned long size );
 	virtual long __stdcall v27();

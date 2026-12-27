@@ -189,24 +189,23 @@ extern const GUID g_007bb128;
 extern const GUID g_007bb0b8;
 extern const GUID g_007bb0c8;
 
-// HYPOTHESIS: 0x00618920 returns +0x1c (the connection data); 0x00618d60 copies the entries
-// of a vector into its own vector at +0x70.
-class fn_00616700_Provider
+#include "unsorted/fn_00616700_Provider.h"
+// MATCH-ONLY: the original assigns the entry through 0x0060f790, which the casts name.
+inline c_004329af_entry& c_004329af_entry::operator=( const c_004329af_entry& other )
 {
-public:
-	void* fn_00618920();
-	void fn_00618d60( std::vector< c_004329af_entry >* pEntries );
-};
+	*(CryptoPP::Integer*)this = *(const CryptoPP::Integer*)&other;
+	return *this;
+}
 
-// HYPOTHESIS: the value kept in the map under key 3 (the modem); +0x1c holds its provider.
-class fn_00616700_Entry
-{
-public:
-	// HYPOTHESIS: 0x006187d0 is its destructor; 0x00616fd0 calls it before deleting the entry.
-	~fn_00616700_Entry();
-	char fPad[0x1c];
-	fn_00616700_Provider* fProvider;
-};
+
+#include "unsorted/fn_00616700_Entry.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the player data 0x00616d30 reads (0x24 bytes); the implicit assignment copies
 // the members one by one and the trailing bytes in a loop.
@@ -285,18 +284,23 @@ struct fn_00616ee0_Caps
 
 
 
+// HYPOTHESIS: here and in 0x00616620 and 0x00616e30 the catch path returns a result that is never
+// set; the original reads it from the first parameter's slot.
 // FUNCTION: STARFLEETOP 0x006160a0
-void fn_00616000_DirectPlayHolder::fn_006160a0( int a, int b )
+long fn_00616000_DirectPlayHolder::fn_006160a0( int a, int b )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
 			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
-		fDirectPlayObject->v7( a, b );
+		return fDirectPlayObject->v7( a, b );
 	}
-	catch ( ... )
+	catch ( fn_00616000_Error& e )
 	{
+		fn_006123b0( e.v1() );
 	}
+	return hr;
 }
 
 // FUNCTION: STARFLEETOP 0x00616150
@@ -316,6 +320,8 @@ long fn_00616000_DirectPlayHolder::fn_00616150( int a )
 	return a;
 }
 
+// HYPOTHESIS: the code agrees up to 0x00616313; the function list splits the return path after the
+// catch blocks off as 0x00616313 and 0x00616316, and names the stack probe __chkstk.
 // FUNCTION: STARFLEETOP 0x006161f0
 long fn_00616000_DirectPlayHolder::fn_006161f0( int to, int from, const void* pData, unsigned long size, int flags, long type )
 {
@@ -346,6 +352,8 @@ long fn_00616000_DirectPlayHolder::fn_006161f0( int to, int from, const void* pD
 	return hr;
 }
 
+// HYPOTHESIS: the code agrees up to 0x00616451; the function list splits the return path after the
+// catch block off as 0x00616451 and 0x00616454, and names the stack probe __chkstk.
 // FUNCTION: STARFLEETOP 0x00616330
 long fn_00616000_DirectPlayHolder::fn_00616330( int from, int to, int flags, const void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID )
 {
@@ -401,6 +409,8 @@ long fn_00616000_DirectPlayHolder::fn_00616470( long* pA, long* pB, void* pData,
 	return 0;
 }
 
+// HYPOTHESIS: the code agrees up to 0x006165f6; the function list splits the return path after the
+// catch block off as 0x006165f6, and names the stack probe __chkstk.
 // FUNCTION: STARFLEETOP 0x00616540
 long fn_00616000_DirectPlayHolder::fn_00616540( fn_00613f80_Target* pTarget )
 {
@@ -426,18 +436,20 @@ long fn_00616000_DirectPlayHolder::fn_00616540( fn_00613f80_Target* pTarget )
 }
 
 // FUNCTION: STARFLEETOP 0x00616620
-void fn_00616000_DirectPlayHolder::fn_00616620( void* pDesc )
+long fn_00616000_DirectPlayHolder::fn_00616620( void* pDesc )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
 			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
-		fDirectPlayObject->SetSessionDesc( pDesc, 0 );
+		return fDirectPlayObject->SetSessionDesc( pDesc, 0 );
 	}
 	catch ( fn_00616000_Error& e )
 	{
 		fn_006123b0( e.v1() );
 	}
+	return hr;
 }
 
 // FUNCTION: STARFLEETOP 0x006166c0
@@ -450,6 +462,8 @@ fn_006166c0_Name fn_00616000_DirectPlayHolder::fn_006166c0( c_004329af_entry* pS
 	return name;
 }
 
+// HYPOTHESIS: the code agrees up to 0x0061697a; the function list splits the return path after the
+// catch block off as 0x0061697a and 0x0061697d, and names the stack probe __chkstk.
 // FUNCTION: STARFLEETOP 0x00616700
 std::vector< c_004329af_entry >* fn_00616000_DirectPlayHolder::fn_00616700()
 {
@@ -584,11 +598,9 @@ long fn_00616000_DirectPlayHolder::fn_00616b90( unsigned long appId, void** ppSe
 			return hr;
 		hr = fLobby->GetConnectionSettings( appId, pSettings, &size );
 		if ( hr != 0 )
-		{
 			delete [] pSettings;
-			return hr;
-		}
-		*ppSettings = pSettings;
+		else
+			*ppSettings = pSettings;
 	}
 	return hr;
 }
@@ -650,26 +662,29 @@ long fn_00616000_DirectPlayHolder::fn_00616d30( int player, fn_00616d30_Data* pD
 }
 
 // FUNCTION: STARFLEETOP 0x00616e30
-void fn_00616000_DirectPlayHolder::fn_00616e30( int player, fn_00616d30_Data* pData )
+long fn_00616000_DirectPlayHolder::fn_00616e30( int player, fn_00616d30_Data* pData )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
 			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
-		fDirectPlayObject->SetPlayerData( player, pData, sizeof( fn_00616d30_Data ), 2 );
+		return fDirectPlayObject->SetPlayerData( player, pData, sizeof( fn_00616d30_Data ), 2 );
 	}
 	catch ( fn_00616000_Error& e )
 	{
 		fn_006123b0( e.v1() );
 	}
+	return hr;
 }
 
 // The analysis ends this function before its catch block (0x00616f7c); the bytes up to there
 // match this body. HYPOTHESIS: the result is returned (both calls load the object once); the
-// catch path's return value is not seen.
+// catch path returns a result that is never set, as in 0x006160a0.
 // FUNCTION: STARFLEETOP 0x00616ee0
 long fn_00616000_DirectPlayHolder::fn_00616ee0( bool guaranteed, fn_00616ee0_Caps* pCaps )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
@@ -683,7 +698,7 @@ long fn_00616000_DirectPlayHolder::fn_00616ee0( bool guaranteed, fn_00616ee0_Cap
 	{
 		fn_006123b0( e.v1() );
 	}
-	return 0;
+	return hr;
 }
 
 // FUNCTION: STARFLEETOP 0x00616fb0
