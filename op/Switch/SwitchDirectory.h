@@ -153,6 +153,9 @@ public:
 	void fn_0071fd90( const tAddress& address, int32 param_2, const nDataStore::tBuffer& buffer );
 	// HYPOTHESIS: the lookup tSwitch::fn_00714190 passes its switch ID to.
 	fn_005d8703_ptr fn_00720540( int32u switchID );
+	// HYPOTHESIS: public void member; the parameter names. tSwitch::fn_007147f0 passes the two members
+	// of the answer to a request for a connection's IP address.
+	void fn_00720b30( long switchID, const std::string& address );
 
 protected:
 	// Slot 0 is the deleting destructor. HYPOTHESIS: protected as in tRefCount.
