@@ -5,6 +5,13 @@
 
 #include "unsorted/fn_006eaa00_object.h"
 
+namespace WONAPI { class BigInteger; }
+
+void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
+void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
+// HYPOTHESIS: the last parameter's type; its callers here pass 1.
+void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool a4 );
+
 // Sets the number to one.
 // FUNCTION: STARFLEETOP 0x006eb060
 void fn_006eb060( fn_006eaa00_object* number )
@@ -93,4 +100,39 @@ int fn_006eb310( const unsigned long* a, const unsigned long* b, int countA, int
 			return a[i] > b[i] ? 1 : -1;
 	}
 	return 0;
+}
+
+// Adds two signed numbers: the byte at +0x1c is the sign.
+// HYPOTHESIS: not exact in the last call only: the original writes `b` and `a` back to their own
+// argument slots and jumps to 0x006eb9b0; this build pushes the three arguments, calls and returns.
+// FUNCTION: STARFLEETOP 0x006eb610
+void fn_006eb610( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b )
+{
+	fn_006eaa00_object* to = (fn_006eaa00_object*)&result;
+	const fn_006eaa00_object* left = (const fn_006eaa00_object*)&a;
+	const fn_006eaa00_object* right = (const fn_006eaa00_object*)&b;
+	if( left->m_1a == 0 )
+	{
+		fn_006eacf0( to, right );
+		return;
+	}
+	if( right->m_1a == 0 )
+	{
+		fn_006eacf0( to, left );
+		return;
+	}
+	if( left->m_1c )
+	{
+		if( right->m_1c )
+		{
+			fn_006eb9b0( result, a, b );
+			to->m_1c = 1;
+		}
+		else
+			fn_006eba20( result, b, a, true );
+	}
+	else if( right->m_1c )
+		fn_006eba20( result, a, b, true );
+	else
+		fn_006eb9b0( result, a, b );
 }
