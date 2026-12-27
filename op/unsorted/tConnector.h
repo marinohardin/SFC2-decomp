@@ -17,7 +17,11 @@ class tString;
 class tConnector
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which expands the constructor
+	__forceinline tConnector() {}
+#else
 	tConnector();
+#endif
 	virtual ~tConnector();
 	// tScrollBox's override (0x00688cf0) adds the notifiee to the value the name stands for.
 	virtual void fn_00671820( tNotifiee *notifiee, tString &name );

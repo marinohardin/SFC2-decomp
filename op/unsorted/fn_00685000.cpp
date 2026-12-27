@@ -117,7 +117,6 @@ inline tSeqScene::tSeqScene() { fn_0067dbc0(); }
 inline tPushBtnBase::tPushBtnBase() {}
 inline tPushBtn::tPushBtn() {}
 inline tValueBtn::tValueBtn() : tButton( fn_kInlineTwin ) { field_140 = 0; }
-__forceinline tConnector::tConnector() {}
 
 // The object of an id: the one the stage has, or else a new one of the asset's kind.
 // FUNCTION: STARFLEETOP 0x00685320
