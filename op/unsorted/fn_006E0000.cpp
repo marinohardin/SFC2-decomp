@@ -11,10 +11,10 @@
 #include <algorithm>
 #include <stdlib.h>
 #include "unsorted/sfcstreams.h"
-
-
-
-
+#include <list>
+#include "unsorted/fn_006d3b10_tree.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/tObject_006e3640.h"
 
 
 
@@ -371,20 +371,203 @@ fn_006e0700_elem::fn_006e0700_elem(fn_006e0520_owner* owner) : fn_006e0700_holde
 	reinterpret_cast<fn_006e0520_owner*>(this)->fn_006e04e0(2);
 }
 
-// HYPOTHESIS: the class of the global object at 0x00c7ef58 is unknown; it has a
-// virtual destructor and takes the objects passed to 0x006e0f90 and 0x006e0fb0.
-class fn_006e0cd0_owner
+// HYPOTHESIS: the original's scoped lock, as fn_006e0530_lock but with an unsigned count that
+// fn_unlock tests.
+class fn_006e0de0_lock
 {
 public:
-	fn_006e0cd0_owner();	// 0x006e0aa0
-	virtual ~fn_006e0cd0_owner();
-	void fn_006e0cd0(fn_006e0520_owner* object);
-	void fn_006e0de0(fn_006e0520_owner* object);
+	fn_006e0de0_lock(CRITICAL_SECTION* section) : mSection(section), mCount(0) { fn_lock(); }
+	~fn_006e0de0_lock()
+	{
+		while (mCount > 0) {
+			::LeaveCriticalSection(mSection);
+			mCount--;
+		}
+	}
+	void fn_lock()
+	{
+		::EnterCriticalSection(mSection);
+		mCount++;
+	}
+	void fn_unlock()
+	{
+		if (mCount > 0) {
+			::LeaveCriticalSection(mSection);
+			mCount--;
+		}
+	}
 
-	char	pad04[0x30];
+	CRITICAL_SECTION* mSection;
+	unsigned int mCount;
 };
 
+// HYPOTHESIS: the critical section as a member that makes and deletes itself.
+class fn_006e0aa0_section
+{
+public:
+	fn_006e0aa0_section() { ::InitializeCriticalSection(&mSection); }
+	~fn_006e0aa0_section() { ::DeleteCriticalSection(&mSection); }
+
+	CRITICAL_SECTION mSection;
+};
+
+// Name from the exe's RTTI. HYPOTHESIS: the members' and parameters' names.
+namespace WONAPI { class Event
+	{
+	public:
+		Event(bool manual = false, bool signaled = false)
+		{
+			mHandle = ::CreateEventA(0, manual, signaled, 0);
+		}
+		virtual ~Event();	// 0x006e0b50
+
+		HANDLE mHandle;
+	};
+}
+
+// HYPOTHESIS: the counted pointer to an operation, with the constructor and destructor that
+// fn_006e0700_ref does not declare.
+class fn_006e0cd0_ref : public fn_006e0700_ref
+{
+public:
+	fn_006e0cd0_ref(fn_006e0520_owner* object = 0) { mPtr = object ? object->fn_addref() : 0; }
+	fn_006e0cd0_ref(const fn_006e0cd0_ref& other) { mPtr = other.mPtr ? other.mPtr->fn_addref() : 0; }
+	~fn_006e0cd0_ref()
+	{
+		if (mPtr)
+			mPtr->fn_release();
+	}
+	fn_006e0520_owner* get() const { return mPtr; }
+};
+
+typedef std::list<fn_006e0cd0_ref> fn_006e0cd0_list;
+
+// MATCH-ONLY: the list's node maker (0x006d2bc0) and element copy (0x006d4130) are folded with
+// those of other lists. 0x006e0cd0 adds its element through the list whose name the symbol table
+// has for the first. That list is a specialization that only declares _Buynode, so that the unit
+// has no body to expand; insert and push_back are the library's.
+template<class T> class tCallback;
+namespace std
+{
+template<> inline void _Construct(tCallback<long>** _P, tCallback<long>* const& _V)
+{
+	fn_006d4130((fn_006d3b10_tree::value_type*)_P, *(const fn_006d3b10_tree::value_type*)&_V);
+}
+
+template<> class list<tCallback<long>*, allocator<tCallback<long>*> >
+{
+protected:
+	struct _Node;
+	typedef _Node* _Nodeptr;
+	struct _Node
+	{
+		_Nodeptr _Next, _Prev;
+		tCallback<long>* _Value;
+	};
+	struct _Acc
+	{
+		static _Nodeptr& _Next(_Nodeptr _P) { return (_P->_Next); }
+		static _Nodeptr& _Prev(_Nodeptr _P) { return (_P->_Prev); }
+		static tCallback<long>*& _Value(_Nodeptr _P) { return (_P->_Value); }
+	};
+
+public:
+	class iterator
+	{
+	public:
+		iterator(_Nodeptr _P) : _Ptr(_P) {}
+		_Nodeptr _Mynode() const { return (_Ptr); }
+
+	protected:
+		_Nodeptr _Ptr;
+	};
+	iterator end() { return (iterator(_Head)); }
+	iterator insert(iterator _P, tCallback<long>* const& _X)
+	{
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Prev(_S) = _Buynode(_S, _Acc::_Prev(_S));
+		_S = _Acc::_Prev(_S);
+		_Acc::_Next(_Acc::_Prev(_S)) = _S;
+		allocator.construct(&_Acc::_Value(_S), _X);
+		++_Size;
+		return (iterator(_S));
+	}
+	void push_back(tCallback<long>* const& _X) { insert(end(), _X); }
+
+protected:
+	_Nodeptr _Buynode(_Nodeptr _Narg, _Nodeptr _Parg);	// 0x006d2bc0
+
+	std::allocator<tCallback<long>*> allocator;
+	_Nodeptr _Head;
+	size_t _Size;
+};
+}
+
+// Name from the exe's RTTI. The operations that wait to be run: 0x006e0cd0 adds one, 0x006e0de0
+// waits for them and runs them.
+// HYPOTHESIS: the members' types, from their use here.
+namespace WONAPI { class AsyncOpContainer
+	{
+	public:
+		AsyncOpContainer();	// 0x006e0aa0
+		virtual ~AsyncOpContainer();	// 0x006e0b90
+		void fn_006e0cd0(fn_006e0520_owner* object);
+		void fn_006e0de0(DWORD timeout);
+		// MATCH-ONLY: 0x006e0fb0 is claimed with a pointer parameter; it passes the timeout on.
+		void fn_006e0de0(fn_006e0520_owner* timeout) { fn_006e0de0(reinterpret_cast<DWORD>(timeout)); }
+
+	private:
+		fn_006e0aa0_section mSection;
+		Event mEvent;
+		fn_006e0cd0_list mOps;
+		fn_006e0cd0_ref mCurrent;	// the operation being run
+	};
+}
+
+typedef WONAPI::AsyncOpContainer fn_006e0cd0_owner;	// the name the functions below use
+
 extern fn_006e0cd0_owner* g_00c7ef58;
+
+// FUNCTION: STARFLEETOP 0x006e0aa0
+WONAPI::AsyncOpContainer::AsyncOpContainer()
+{
+	mCurrent.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0cd0
+void WONAPI::AsyncOpContainer::fn_006e0cd0(fn_006e0520_owner* object)
+{
+	fn_006e0de0_lock lock(&mSection.mSection);
+	if (object == mCurrent.get())
+		return;
+	((std::list<tCallback<long>*>&)mOps).push_back((tCallback<long>* const&)fn_006e0cd0_ref(object));
+	if (mOps.size() == 1)
+		::SetEvent(mEvent.mHandle);
+}
+
+// FUNCTION: STARFLEETOP 0x006e0de0
+void WONAPI::AsyncOpContainer::fn_006e0de0(DWORD timeout)
+{
+	fn_006e0de0_lock lock(&mSection.mSection);
+	if (mOps.size() == 0) {
+		lock.fn_unlock();
+		::WaitForSingleObject(mEvent.mHandle, timeout);
+		lock.fn_lock();
+	}
+	while (mOps.size() != 0) {
+		// MATCH-ONLY: the assignment and the list's erase by the names their addresses have.
+		((fn_006e7f40_ref&)mCurrent).fn_006e7f40((WONAPI::BlockingSocket*)mOps.front().mPtr);
+		fn_006e0cd0_list::iterator first = mOps.begin();
+		((tObject_006e3640*)&mOps)->FUN_006e3750((std::list<tObject_005d6a66>::iterator&)first);
+		lock.fn_unlock();
+		if (mCurrent.mPtr->m30 == 0x186a0)
+			mCurrent.mPtr->fn_006e0700();
+		if (mCurrent.mPtr->m34)
+			mCurrent.mPtr->fn_006e05d0();
+		lock.fn_lock();
+	}
+	mCurrent.fn_006e0700_ref::operator=((fn_006e0520_owner*)0);
+}
 
 // FUNCTION: STARFLEETOP 0x006e0f00
 void fn_006e0f00()

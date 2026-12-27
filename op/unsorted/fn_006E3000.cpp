@@ -411,16 +411,16 @@ tRef_006e15b0 tObject_006e3240::FUN_006e3570()
 
 
 
-// HYPOTHESIS: FUN_006e3640 is VC6's std::list destructor inlined into the
-// destructor of a class whose first member is the list.
-class tObject_006e3640
-{
-public:
-	~tObject_006e3640();
-	std::list<tObject_005d6a66>::iterator FUN_006e3750(std::list<tObject_005d6a66>::iterator param_1);
+#include "unsorted/tObject_006e3640.h"
+// The declaration that stood here is in that header, shared with fn_006E0000.cpp; the blank lines
+// keep this unit's line numbers.
 
-	std::list<tObject_005d6a66> mList;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006e3640
 tObject_006e3640::~tObject_006e3640()
