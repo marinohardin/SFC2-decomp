@@ -22,9 +22,9 @@ public:
 	// 0x00637810: answers true; the body is shared by several vftables.
 	bool fn_00637810();
 
-	void fn_0069a880(int, int);
+	unsigned char fn_0069a880(int width, int height);
 	// HYPOTHESIS: sets the window title; tMyApp::vfunction2 passes "Starfleet Command".
-	void fn_0069a9a0(const char *);
+	unsigned char fn_0069a9a0(const char *);
 	int fn_0069a940();
 	int fn_0069a970();
 	int fn_0069aa00();

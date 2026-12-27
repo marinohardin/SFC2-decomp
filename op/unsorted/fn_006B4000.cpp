@@ -12,6 +12,9 @@ inline void tDDSurfMgr::mDone()
 // 0x00c7c614: the one manager dmpCreateDDSurfMgr (0x006b4fe0) hands out.
 static tDDSurfMgr *gDDSurfMgr;
 
+extern int g_00c7c608;    // the nesting counter of dmp3d/glsurface/tDDSurfMgr.cpp
+bool fn_0040135f();
+
 // FUNCTION: STARFLEETOP 0x006b4a50
 HRESULT tDDSurfMgr::mSetupPalette()
 {
@@ -67,6 +70,123 @@ unsigned char tDDSurfMgr::mPause( unsigned char a1 )
 		}
 	}
 	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x006b4be0
+LRESULT __stdcall tDDSurfMgr::fn_006b4be0( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam )
+{
+	if (g_00c7c608 && msg == WM_WINDOWPOSCHANGING)
+		((WINDOWPOS *)lParam)->flags |= SWP_NOSIZE | SWP_NOMOVE;
+
+	if (!fFlag4)
+	{
+		if (!fOldWndProc)
+			return DefWindowProc(hwnd, msg, wParam, lParam);
+		return CallWindowProc(fOldWndProc, hwnd, msg, wParam, lParam);
+	}
+
+	if (!fOldWndProc)
+		return DefWindowProc(hwnd, msg, wParam, lParam);
+
+	switch (msg)
+	{
+	case WM_MOVE:
+		{
+			POINT pt = { 0, 0 };
+			ClientToScreen(hwnd, &pt);
+			int dx = pt.x - m748.left;
+			int dy = pt.y - m748.top;
+			m748.left += dx;
+			m748.top += dy;
+			m748.right += dx;
+			m748.bottom += dy;
+		}
+		break;
+
+	case WM_ACTIVATE:
+		{
+			WORD active = LOWORD(wParam);
+			int minimized = HIWORD(wParam);
+			if (active == WA_INACTIVE && fn_0040135f())
+				mPause(1);
+			else if (!minimized && fn_0040135f())
+				mPause(0);
+		}
+		break;
+
+	case WM_ENTERMENULOOP:
+		mPause(1);
+		if (m75c == 1)
+		{
+			DrawMenuBar(hwnd);
+			RedrawWindow(hwnd, NULL, NULL, RDW_FRAME);
+		}
+		break;
+
+	case WM_EXITMENULOOP:
+		mPause(0);
+		break;
+
+	case WM_SETCURSOR:
+		if (fFlag3 && !m75c)
+		{
+			SetCursor(NULL);
+			return 1;
+		}
+		break;
+
+	case WM_PAINT:
+		if (m75c)
+		{
+			char text[] = "Paused";
+			PAINTSTRUCT ps;
+			RECT rect;
+			SIZE size;
+
+			HDC hdc = BeginPaint(hwnd, &ps);
+			GetClientRect(hwnd, &rect);
+			PatBlt(hdc, 0, 0, rect.right - rect.left, rect.bottom - rect.top, BLACKNESS);
+			int oldMode = SetBkMode(hdc, TRANSPARENT);
+			COLORREF oldColor = SetTextColor(hdc, RGB(255, 255, 255));
+			int len = strlen(text);
+			GetTextExtentPoint32(hdc, text, len, &size);
+			TextOut(hdc, (rect.right - size.cx) / 2, (rect.bottom - size.cy) / 2, text, len);
+			SetTextColor(hdc, oldColor);
+			SetBkMode(hdc, oldMode);
+			EndPaint(hwnd, &ps);
+			return 1;
+		}
+		break;
+
+	case WM_GETMINMAXINFO:
+		{
+			MINMAXINFO *info = (MINMAXINFO *)lParam;
+			info->ptMaxSize.x = m760;
+			info->ptMaxSize.y = m764;
+			info->ptMaxPosition.x = 0;
+			info->ptMaxPosition.y = 0;
+			info->ptMaxTrackSize.x = m760;
+			info->ptMaxTrackSize.y = m764;
+			info->ptMinTrackSize.x = m760;
+			info->ptMinTrackSize.y = m764;
+		}
+		return 0;
+
+	case WM_NCPAINT:
+		if (fFlag0 && !m75c)
+			return 0;
+		break;
+
+	case WM_MOVING:
+		if (fFlag0)
+		{
+			GetWindowRect(hwnd, (LPRECT)lParam);
+			return 1;
+		}
+		break;
+	}
+
+	return CallWindowProc(fOldWndProc, hwnd, msg, wParam, lParam);
 }
 
 // FUNCTION: STARFLEETOP 0x006b4fc0

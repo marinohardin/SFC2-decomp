@@ -21,6 +21,28 @@ tBtnBase::tBtnBase()
 
 // FUNCTION: STARFLEETOP 0x00698b00 ??_GtBtnBase@@UAEPAXI@Z
 
+// FUNCTION: STARFLEETOP 0x00698b20
+bool tBtnBase::fn_00698b20( int a, int b, int c, int d )
+{
+	bool found = true;
+	int ids[3] = { a, b, c };
+
+	for ( int i = 0; i < 3; i++ )
+	{
+		int old = field_60[ i ];
+		int id = ids[ i ];
+		if ( old != id && old )
+			g_00c69100.fn_006773e0( old );
+		if ( id && !g_00c69100.fn_006770a0( id ) )
+			found = false;
+		field_60[ i ] = id;
+	}
+
+	field_4C = (c_tObjBase_Field4C *)g_00c69100.fn_00677380( field_60[ field_6c_0 ] );
+	fn_0067cf70( field_4C, d );
+	return found;
+}
+
 // FUNCTION: STARFLEETOP 0x00698bd0
 void tBtnBase::vfunction37()
 {
