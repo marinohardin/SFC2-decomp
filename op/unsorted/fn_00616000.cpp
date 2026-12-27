@@ -190,12 +190,12 @@ extern const GUID g_007bb0b8;
 extern const GUID g_007bb0c8;
 
 #include "unsorted/fn_00616700_Provider.h"
-// The class is in the header above; empty lines keep the line numbers.
-
-
-
-
-
+// MATCH-ONLY: the original assigns the entry through 0x0060f790, which the casts name.
+inline c_004329af_entry& c_004329af_entry::operator=( const c_004329af_entry& other )
+{
+	*(CryptoPP::Integer*)this = *(const CryptoPP::Integer*)&other;
+	return *this;
+}
 
 
 #include "unsorted/fn_00616700_Entry.h"
@@ -409,6 +409,8 @@ long fn_00616000_DirectPlayHolder::fn_00616470( long* pA, long* pB, void* pData,
 	return 0;
 }
 
+// HYPOTHESIS: the code agrees up to 0x006165f6; the function list splits the return path after the
+// catch block off as 0x006165f6, and names the stack probe __chkstk.
 // FUNCTION: STARFLEETOP 0x00616540
 long fn_00616000_DirectPlayHolder::fn_00616540( fn_00613f80_Target* pTarget )
 {
@@ -460,6 +462,8 @@ fn_006166c0_Name fn_00616000_DirectPlayHolder::fn_006166c0( c_004329af_entry* pS
 	return name;
 }
 
+// HYPOTHESIS: the code agrees up to 0x0061697a; the function list splits the return path after the
+// catch block off as 0x0061697a and 0x0061697d, and names the stack probe __chkstk.
 // FUNCTION: STARFLEETOP 0x00616700
 std::vector< c_004329af_entry >* fn_00616000_DirectPlayHolder::fn_00616700()
 {
