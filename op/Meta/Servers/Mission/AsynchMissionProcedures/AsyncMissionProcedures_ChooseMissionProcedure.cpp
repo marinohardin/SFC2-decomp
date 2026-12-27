@@ -3,19 +3,39 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
 
+#define PERFORMANCECOUNTER_NO_CONSTRUCTOR_BODY	// MATCH-ONLY: see Common/Timer/PerformanceCounter.h
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
+#include "Common/Thread/ThreadPool.h"
 #include "Common/Timer/HeartbeatTimer.h"
+#include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0054340c_owner.h"
 #include "unsorted/fn_0057e0d4_relay.h"
+#include "unsorted/fn_00581aaf_object.h"
+#include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
+#include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
 #include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+#include "unsorted/tObject_005d27f1.h"
+#include "unsorted/tTaskAssignTeams.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // Defined in unsorted/fn_0053F000.cpp.
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
+
+// MATCH-ONLY: declared only, so that they are called out of line (0x00552153, 0x005521be and
+// 0x0053f4ea).
+template<> std::vector<tAICharacterParameters>::vector( const std::vector<tAICharacterParameters>& );
+template<> std::vector<tAICharacterParameters>::~vector();
+template<> std::vector<tServCharacter>::~vector();
 
 using nException::tBaseException;
 
@@ -58,6 +78,74 @@ void nAsyncMissionProcedures::tChooseMission::fn_005788c0( unsigned long param_1
 	}
 
 	fn_00578cc7();
+}
+
+// Assigns the mission's teams, once; when that leaves places for AI characters it asks the
+// database to create them, otherwise it prepares the mission at once.
+// HYPOTHESIS: the meaning of field_618 (the step has been taken).
+// MATCH-ONLY: the casts reach the folded getter (0x00719490) and 0x00581aaf under the names the
+// symbol table has; both tasks take their pointers as numbers.
+// FUNCTION: STARFLEETOP 0x00578cc7
+void nAsyncMissionProcedures::tChooseMission::fn_00578cc7()
+{
+	if( !field_618 )
+	{
+		field_618 = true;
+
+		tTaskAssignTeams assignTeams( (int32)&field_580, (int32)field_44, (int32)this, (int32)&field_4f8 );
+		if( assignTeams.fn_0057f4e3() )
+		{
+			fn_00404e8a( nLog::info, field_1e4 ) << "Creating AIs for mission" << nLog::report;
+
+			fn_00719360( 8 );
+			nStoredProcedureArguments::tCreateAICharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 8 ), field_4f8 );
+			field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress().Get(), 4, &request );
+		}
+		else
+		{
+			fn_00404e8a( nLog::info, field_1e4 ) << "No AIs need to be created for mission" << nLog::report;
+
+			tTaskPrepareMatchedMission prepareMission( (int32)field_44, (int32)&field_580, (int32)&field_508, (int32)this );
+			( (fn_00581aaf_object&)prepareMission ).fn_00581aaf();
+			fn_00578f73();
+		}
+	}
+}
+
+// HYPOTHESIS: the callback for the answer to the request above: puts the created characters before
+// the nearby ones, prepares the mission with them and asks for the ships.
+// MATCH-ONLY: the casts reach the folded getter (0x0058c2e1), 0x0053f264 and 0x00581aaf under the
+// names the symbol table has; fn_0054340c_owner is the vector's element under another name.
+// FUNCTION: STARFLEETOP 0x00578e53
+void nAsyncMissionProcedures::tChooseMission::fn_00578e53( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tCreateAICharactersRequest::tCreateAICharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_1e4 ) << "Received created AIs" << nLog::report;
+
+	( (fn_0053f25c_owner&)field_580 ).fn_0053f264()->insert(( (fn_0053f25c_owner&)field_580 ).fn_0053f264()->begin(),
+		( (std::vector< fn_0054340c_owner >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->begin(),
+		( (std::vector< fn_0054340c_owner >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->end() );
+
+	tTaskPrepareMatchedMission prepareMission( (int32)field_44, (int32)&field_580, (int32)&field_508, (int32)this );
+	prepareMission.fn_00581ac0( *(std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() );
+	( (fn_00581aaf_object&)prepareMission ).fn_00581aaf();
+	fn_00578f73();
+}
+
+// Asks the database for the ships whose IDs are in the vector at +0x508.
+// MATCH-ONLY: the casts reach the folded getter (0x00719490) and 0x005d2bdc under the names the
+// symbol table has.
+// FUNCTION: STARFLEETOP 0x00578f73
+void nAsyncMissionProcedures::tChooseMission::fn_00578f73()
+{
+	fn_00404e8a( nLog::info, field_1e4 ) << "Requesting freshest ships" << nLog::report;
+
+	fn_00719360( 9 );
+	nStoredProcedureArguments::tGetShipsRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ), field_508 );
+	field_1c->fn_00714020( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d2bdc().Get(), 3, &request );
 }
 
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it

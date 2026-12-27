@@ -71,6 +71,8 @@ protected:
 	tServCharacter* fn_0057a3c5( nDatabase::tID id );
 	// 0x005788c0 and 0x00578aaf call it last.
 	void fn_00578cc7();
+	// 0x00578cc7 and 0x00578e53 call it last.
+	void fn_00578f73();
 
 private:
 	// 0x00577ab3 calls 0x0058319a on it.
