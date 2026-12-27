@@ -52,12 +52,12 @@
 
 
 
-// HYPOTHESIS: the object at +0x3c of the operation; only the call is known.
-class fn_006e1280_owner
-{
-public:
-	void fn_006e1280();
-};
+#include "unsorted/fn_006e1280_owner.h"
+
+
+
+
+
 
 // Connects to the next address of the list until one answers or the time is up.
 // FUNCTION: STARFLEETOP 0x006df130

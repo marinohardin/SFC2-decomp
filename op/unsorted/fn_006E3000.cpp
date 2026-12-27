@@ -758,15 +758,15 @@ fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e3790(fn_0060ac82_tree::iter
 	return (param_1);
 }
 
-// HYPOTHESIS: a map holding the second tree at +0; its erase(iterator) hands
-// the iterator on to the tree's erase at 0x005d9441.
-class tObject_006e3c80
-{
-public:
-	fn_005d9441_tree::iterator FUN_006e3c80(fn_005d9441_tree::iterator _P);
+#include "unsorted/tObject_006e3c80.h"
 
-	fn_005d9441_tree _Tr;
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an object holding a tree of the same layout as the timer table
 // and a flag at +0x28; FUN_006e3830 copies another one into it entry by entry,
