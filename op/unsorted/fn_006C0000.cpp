@@ -13,7 +13,9 @@
 struct fn_006c0540_entry
 {
 	char* m00;
-	char m04[0xc];
+	int m04;
+	int m08;
+	int m0c;
 	int m10;
 	fn_006c0540_entry* m14;
 };
@@ -38,31 +40,70 @@ struct fn_006c06e0_connection
 	fn_006c06e0_connection* m50;
 };
 
-// HYPOTHESIS: only the head of the connection list, at +0x418, and the string and the number that
-// 0x006c0100 hashes are known.
+// HYPOTHESIS: a callback and its context, passed by value to 0x006bfc20.
+struct fn_006c02f0_callback
+{
+	void (*m0)();
+	void* m4;
+};
+
+// HYPOTHESIS: only the head of the connection list, at +0x418, the callback at +0x1a8, the listening
+// socket at +0x1e8, and the string and the number that 0x006c0100 hashes are known.
 struct fn_006c06e0_object
 {
 	char m000[0x15e];
 	char m15e[0x2a];
 	int m188;
-	char m18c[0x28c];
+	char m18c[0x1c];
+	fn_006c02f0_callback m1a8;
+	char m1b0[0x38];
+	SOCKET m1e8;
+	char m1ec[0x22c];
 	fn_006c06e0_connection* m418;
 };
 
-// HYPOTHESIS: the members 0x006c04f0 and 0x006c0100 use of their second argument, which has the
-// layout of the connection above and is probably the same structure.
+// HYPOTHESIS: the members 0x006c04f0, 0x006c0100 and 0x006c02f0 use of their second argument, which
+// has the layout of the connection above and is probably the same structure.
 struct fn_006c04f0_argument
 {
 	int m0;
 	int m4;
 	SOCKET m08;
 	int m0c;
-	char m10[8];
+	long m10;
+	int m14;
 	char* m18;
 	int m1c;
 	int m20;
 	int m24;
 	char* m28;
+	int m2c;
+	int m30;
+	char m34[0x14];
+	fn_006c0540_entry* m48;
+	fn_006c0540_entry* m4c;
+};
+
+// HYPOTHESIS: the 12 bytes 0x006c02f0 allocates and passes on with the callback at +0x1a8.
+struct fn_006c02f0_message
+{
+	int m0;
+	long m4;
+	char* m8;
+};
+
+// HYPOTHESIS: what 0x006bde20 looks up; only the address and the port, in the structure at +8, are known.
+struct fn_006c07a0_status
+{
+	char m00[0x10];
+	unsigned int m10;
+	unsigned short m14;
+};
+
+struct fn_006c07a0_profile
+{
+	char m0[8];
+	fn_006c07a0_status* m8;
 };
 
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( fn_006c06e0_object** handle, const char* message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
@@ -76,6 +117,15 @@ int fn_006ba840( void* handle, const char* command, const char* key, char* value
 int fn_006bea60( void* handle, char** buffer, const char* text );
 int fn_006beac0( void* handle, SOCKET s, char** buffer, int* received, int* closed, const char* );
 void fn_006c14c0( unsigned char *input, unsigned int inputLen, char *output );
+int fn_006bebe0( void* handle, SOCKET s, char** buffer, int* closed, int, const char* );
+int fn_006bece0( void* handle, char** buffer, char** message );
+int fn_006bfc20( void* handle, fn_006c02f0_callback callback, void* argument, int, int );
+int fn_006bf590( SOCKET s, int );
+int fn_006bde20( fn_006c06e0_object** handle, int id, fn_006c07a0_profile** profile );
+void fn_006baa90( fn_006c06e0_object** handle, int, const char* text );
+void fn_006bfbb0( fn_006c06e0_object** handle, int, int );
+struct fn_006b9c80_object;
+void fn_006baac0( fn_006b9c80_object** handle, const char* text );
 extern const char g_00887f54[];
 
 // FUNCTION: STARFLEETOP 0x006c0100
@@ -128,6 +178,92 @@ int fn_006c0100( void* handle, fn_006c04f0_argument* argument )
 		}
 	}
 	argument->m0 = 0x6a;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006c02f0
+int fn_006c02f0( void* handle, fn_006c04f0_argument* argument )
+{
+	fn_006c06e0_object* object = *(fn_006c06e0_object**) handle;
+	int result;
+	int closed;
+	int received;
+	char* text;
+
+	if ( argument->m30 > 0 )
+	{
+		result = fn_006bebe0( handle, argument->m08, &argument->m28, &closed, 1, g_00887f54 );
+		if ( result )
+			return result;
+		if ( closed )
+		{
+			argument->m0 = 0x6a;
+			return 0;
+		}
+	}
+	if ( argument->m48 )
+	{
+		int last = 0;
+		do
+		{
+			fn_006c0540_entry* entry = argument->m48;
+			result = fn_006bebe0( handle, argument->m08, &entry->m00, &closed, 0, g_00887f54 );
+			if ( result )
+				return result;
+			if ( closed )
+			{
+				argument->m0 = 0x6a;
+				return 0;
+			}
+			if ( entry->m0c != entry->m08 )
+				break;
+			argument->m48 = entry->m14;
+			if ( argument->m4c == entry )
+			{
+				last = 1;
+				argument->m4c = 0;
+			}
+			delete entry->m00;
+			entry->m00 = 0;
+			delete entry;
+		}
+		while ( !last );
+	}
+	result = fn_006beac0( handle, argument->m08, &argument->m18, &received, &closed, g_00887f54 );
+	if ( result )
+		return result;
+	if ( closed )
+	{
+		argument->m0 = 0x6a;
+		return 0;
+	}
+	if ( received > 0 )
+		argument->m10 = time( 0 ) + 300;
+	if ( argument->m20 > 10 )
+	{
+		result = fn_006bece0( handle, &argument->m18, &text );
+		if ( result )
+			return result;
+		if ( text )
+		{
+			fn_006c02f0_callback callback = object->m1a8;
+			if ( callback.m0 )
+			{
+				fn_006c02f0_message* message = (fn_006c02f0_message*) malloc( sizeof( fn_006c02f0_message ) );
+				if ( !message )
+				{
+					fn_006baac0( (fn_006b9c80_object**) handle, "Out of memory." );
+					return 1;
+				}
+				message->m0 = argument->m0c;
+				message->m8 = text;
+				message->m4 = time( 0 );
+				result = fn_006bfc20( handle, callback, message, 0, 2 );
+				if ( result )
+					return result;
+			}
+		}
+	}
 	return 0;
 }
 
@@ -194,6 +330,39 @@ void fn_006c05c0( fn_006c06e0_object** handle, fn_006c06e0_connection* connectio
 	fn_006c0540( handle, connection );
 }
 
+fn_006c06e0_connection* fn_006c06e0( fn_006c06e0_object** handle, int a2, int a3 );
+
+// FUNCTION: STARFLEETOP 0x006c0640
+int fn_006c0640( fn_006c06e0_object** handle )
+{
+	fn_006c06e0_object* object = *handle;
+	fn_006c06e0_connection* connection;
+	fn_006c06e0_connection* next;
+	int result;
+
+	SOCKET s = accept( object->m1e8, 0, 0 );
+	if ( s != INVALID_SOCKET )
+	{
+		connection = fn_006c06e0( handle, -1, 0 );
+		if ( connection )
+		{
+			connection->m00 = 0x68;
+			connection->m08 = s;
+			fn_006bf590( s, 0 );
+		}
+		else
+			closesocket( s );
+	}
+	for ( connection = object->m418; connection; connection = next )
+	{
+		next = connection->m50;
+		result = fn_006c04f0( handle, (fn_006c04f0_argument*) connection );
+		if ( connection->m00 == 0x6a || result || time( 0 ) > connection->m10 )
+			fn_006c05c0( handle, connection );
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006c06e0
 fn_006c06e0_connection* fn_006c06e0( fn_006c06e0_object** handle, int a2, int a3 )
 {
@@ -210,4 +379,51 @@ fn_006c06e0_connection* fn_006c06e0( fn_006c06e0_object** handle, int a2, int a3
 	connection->m50 = object->m418;
 	object->m418 = connection;
 	return connection;
+}
+
+// FUNCTION: STARFLEETOP 0x006c07a0
+int fn_006c07a0( fn_006c06e0_object** handle, fn_006c06e0_connection* connection )
+{
+	fn_006c07a0_profile* profile;
+	struct sockaddr_in address;
+
+	if ( !fn_006bde20( handle, connection->m0c, &profile ) )
+	{
+		fn_006baac0( (fn_006b9c80_object**) handle, "Error connecting to a peer." );
+		return 3;
+	}
+	connection->m08 = socket( AF_INET, SOCK_STREAM, 0 );
+	if ( connection->m08 == INVALID_SOCKET )
+	{
+		fn_006baa90( handle, 5, "There was an error creating a socket." );
+		fn_006bfbb0( handle, 3, 0 );
+		return 3;
+	}
+	if ( !fn_006bf590( connection->m08, 0 ) )
+	{
+		fn_006baa90( handle, 5, "There was an error making a socket non-blocking." );
+		fn_006bfbb0( handle, 3, 0 );
+		return 3;
+	}
+	memset( &address, 0, sizeof( address ) );
+	address.sin_family = AF_INET;
+	if ( bind( connection->m08, (struct sockaddr*) &address, sizeof( address ) ) == SOCKET_ERROR )
+	{
+		fn_006baa90( handle, 5, "There was an error binding a socket." );
+		fn_006bfbb0( handle, 3, 0 );
+		return 3;
+	}
+	memset( &address, 0, sizeof( address ) );
+	address.sin_family = AF_INET;
+	address.sin_addr.s_addr = profile->m8->m10;
+	address.sin_port = profile->m8->m14;
+	if ( connect( connection->m08, (struct sockaddr*) &address, sizeof( address ) ) == SOCKET_ERROR
+		&& WSAGetLastError() != WSAEWOULDBLOCK && WSAGetLastError() != WSAEINPROGRESS )
+	{
+		fn_006baa90( handle, 5, "There was an error connecting a socket." );
+		fn_006bfbb0( handle, 3, 1 );
+		return 3;
+	}
+	connection->m00 = 0x67;
+	return 0;
 }
