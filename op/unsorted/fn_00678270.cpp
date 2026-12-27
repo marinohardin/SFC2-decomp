@@ -144,15 +144,15 @@ c_00678500::c_00678500()
 
 
 
-// FUNCTION: STARFLEETOP 0x006785c0
-void fn_006785c0_StringVector::fn_006785c0()
+// MATCH-ONLY: never called; it makes VC6 emit 0x006785c0, claimed on the inline member in
+// unsorted/fn_006785c0_StringVector.h.
+#pragma inline_depth( 0 )
+void fn_006785c0_emit( fn_006785c0_StringVector* vector )
 {
-    std::pair<const tString, int>* end = field_8;
-    for (std::pair<const tString, int>* p = field_4; p != end; p = (std::pair<const tString, int>*)((char*)p + 0x30))
-        p->~pair();
-    operator delete(field_4);
-    field_C = field_8 = field_4 = 0;
+	vector->fn_006785c0();
 }
+#pragma inline_depth()
+
 
 #include "unsorted/twIORequest.h"
 #include "unsorted/fn_00678aa0_Tree.h"

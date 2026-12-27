@@ -15,7 +15,7 @@
 #include "unsorted/tBufferStream.h"
 #include "unsorted/fn_00679a30_tree.h"
 #include "unsorted/fn_006791a0_vector.h"
-#include "unsorted/fn_006848e0_object.h"
+#define fn_006785c0_STATE_PAIR	// MATCH-ONLY: see the header
 #include "unsorted/fn_006785c0_StringVector.h"
 #include "unsorted/fn_0067d9b0_Object.h"
 
@@ -68,18 +68,29 @@ void tSeqScene::vfunction37( tAsset *asset )
 tStream& fn_0067d9b0( tStream& stream, fn_0067d9b0_Object& object );
 void *fn_00695150( int zero, int size );
 
-// HYPOTHESIS: the original expands the read of a 4-byte value here; its name is not known.
+// HYPOTHESIS: the original expands a 2-byte swap, a 4-byte swap and the read of a 4-byte value here;
+// their names are not known.
+// MATCH-ONLY: __forceinline, as the budget used up in 0x0067e430 below would leave them calls.
+__forceinline unsigned short fn_0067e430_swap2( unsigned short v )
+{
+	return (unsigned short)( ( v >> 8 ) | ( v << 8 ) );
+}
+
+__forceinline void fn_0067e430_swap4( unsigned short* p )
+{
+	unsigned short hi = p[1];
+	unsigned short lo = p[0];
+	hi = fn_0067e430_swap2( hi );
+	lo = fn_0067e430_swap2( lo );
+	p[0] = hi;
+	p[1] = lo;
+}
+
 inline tStream& fn_0067e430_read( tStream& stream, int& value )
 {
-	unsigned short *p = (unsigned short *)&value;
-	stream.fn_slot2( p, 4 );
+	stream.fn_slot2( &value, 4 );
 	if ( stream.fSwap )
-	{
-		unsigned short b = p[1];
-		unsigned short a = p[0];
-		p[0] = (unsigned short)( ( b >> 8 ) | ( b << 8 ) );
-		p[1] = (unsigned short)( ( a >> 8 ) | ( a << 8 ) );
-	}
+		fn_0067e430_swap4( (unsigned short*)&value );
 	return stream;
 }
 
@@ -101,15 +112,7 @@ struct fn_0067e430_Desc
 
 		vector( const std::allocator< entry >& al = std::allocator< entry >() )
 			: m_allocator( al ), m_first( 0 ), m_last( 0 ), m_end( 0 ) {}
-		~vector()
-		{
-			for ( entry *last = m_last, *first = m_first; first != last; ++first )
-				( (fn_006848e0_object *)first )->fn_006848e0( 0 );
-			operator delete( m_first );
-			m_first = 0;
-			m_last = 0;
-			m_end = 0;
-		}
+		~vector() { ( (fn_006785c0_StringVector *)this )->fn_006785c0(); }
 
 		std::allocator< entry >	m_allocator;
 		entry	*m_first;
@@ -130,12 +133,21 @@ struct fn_0067e430_Desc
 
 	fn_0067e430_Desc() { field_24 = 0; }
 
-	std::vector< fn_006791a0_vector::entry >	field_00;
+	vector	field_00;
 	map	field_10;
 	int	field_24;
 	tString	field_28;
 };
 typedef char fn_0067e430_Desc_size_check[ sizeof( fn_0067e430_Desc ) == sizeof( c_00678500 ) ? 1 : -1 ];
+
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the
+// vector's destructor (0x006785c0) stays a call at the return without memory and is expanded at the
+// last one, with the element's (0x006848e0) a call, as in the original; what used that budget is
+// not recovered.
+inline int fn_0067e430_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
 
 // Reads the sequence of a cast item: the head, a run of frames of 9-byte entries that stays in the
 // item's data, two names and the machine's description.
@@ -178,6 +190,14 @@ bool tSeqScene::fn_0067e430( int param_1, bool param_2 )
 	vfunction43();
 	if ( param_2 )
 		vfunction40();
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
+	fn_0067e430_budget( (const int*)this );
 	return true;
 }
 

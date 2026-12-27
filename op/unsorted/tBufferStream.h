@@ -16,9 +16,9 @@ public:
 	tBufferStream( void* buffer ) { fSwap = g_008830d0; field_08 = (char*)buffer; }
 	// HYPOTHESIS: the position and a move of it over 9-byte entries, as 0x0067e430 expands them; the
 	// names are not known.
-	struct fn_entry { char m_pad[ 9 ]; };
+	// MATCH-ONLY: the sum is kept in the count, for its register.
 	char*	fn_position() { return field_08; }
-	void	fn_skip( int count ) { field_08 = (char*)( (fn_entry*)field_08 + count ); }
+	void	fn_skip( int count ) { count += (int)( field_08 + count * 8 ); field_08 = (char*)count; }
 	virtual tStream&	fn_slot2( void* buffer, long size );	// 0x0067eb20: reads
 	virtual tStream&	fn_slot3( void* buffer, long size );	// 0x0067eb50: writes
 
