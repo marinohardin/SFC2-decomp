@@ -43,11 +43,7 @@ copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEA
 copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 copy	-	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
 path	Common/Database/FileDatabaseMgr.cpp	?StreamIn@tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEXAAVtInput@nDataStore@@@Z
-unclaimed	Common/CommandLineArgs.cpp	??1tCommandLineArgs@@EAE@XZ
-unclaimed	Common/DataStore/Streamable.cpp	??1tCRCFailed@tStreamable@nDataStore@@UAE@XZ
-unclaimed	Common/Database/DatabaseObject.cpp	??1tDatabaseObject@nDatabase@@UAE@XZ
 unclaimed	Common/Log/LogStream.cpp	??1tLogStream@nLog@@UAE@XZ
-unclaimed	Common/Log/LogStream.cpp	??1tStreamBuf@tLogStream@nLog@@UAE@XZ
 copy	-	??_GtSoundTimerResponse@@UAEPAXI@Z
 copy	-	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 copy	-	??1tVisObject@@UAE@XZ

@@ -29,7 +29,6 @@ Common/DataStore/Streamable.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$
 Common/Database/Database.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Database/DatabaseObject.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Database/DatabaseObject.cpp	??1tOptex@@QAE@XZ
-Common/Database/DatabaseObject.cpp	?Enter@tOptex@@QAEXXZ
 Common/Database/DatabaseObject.cpp	?TryEnter@tOptex@@QAE_NXZ
 Common/Database/DatabaseObject.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/Database/FileDatabaseMgr.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
@@ -53,12 +52,10 @@ Common/Thread/Thread.cpp	??1tOptex@@QAE@XZ
 Common/Thread/Thread.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/Thread/Thread.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 Common/Thread/ThreadPool.cpp	??1tOptex@@QAE@XZ
-Common/Thread/ThreadPool.cpp	?Enter@tOptex@@QAEXXZ
 Common/Thread/ThreadPool.cpp	?Leave@tOptex@@QAEXXZ
 Common/Thread/ThreadPool.cpp	?TryEnter@tOptex@@QAE_NXZ
 Common/Timer/HeartbeatTimer.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Timer/HeartbeatTimer.cpp	??1tOptex@@QAE@XZ
-Common/Timer/HeartbeatTimer.cpp	?Enter@tOptex@@QAEXXZ
 Tiger/tAudioFile.cpp	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
 Tiger/tFile.cpp	??0tPath@@QAE@ABV0@@Z
 Tiger/tFile.cpp	??1tPath@@UAE@XZ
@@ -73,12 +70,10 @@ unsorted/fn_00460000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$alloca
 unsorted/fn_00460000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 unsorted/fn_0047F000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 unsorted/fn_00601747.cpp	??1tGuard@tOptex@@QAE@XZ
-unsorted/fn_00603000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 unsorted/fn_00620DD0.cpp	??1tPath@@UAE@XZ
 unsorted/fn_0071D1F0.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 unsorted/fn_0071D1F0.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 unsorted/fn_0071D1F0.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
-unsorted/fn_00723700.cpp	??1tOptex@@QAE@XZ
 unsorted/fn_00725000.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
@@ -247,7 +242,6 @@ unsorted/fn_00684000.cpp	??1tVisObject@@UAE@XZ
 unsorted/fn_00684000.cpp	??1tVisStateObject@@UAE@XZ
 unsorted/fn_00684000.cpp	??_GtControl@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtNotifiee@@UAEPAXI@Z
-unsorted/fn_00684000.cpp	??_GtObjBase@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtSpriteCntl@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtVisObject@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtVisStateObject@@UAEPAXI@Z
