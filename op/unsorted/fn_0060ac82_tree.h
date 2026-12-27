@@ -46,6 +46,8 @@ struct fn_005d9441_tree
 	node *_Buynode(node *_Parg, char _Carg);
 	void _Lrotate(node *_X);
 	void _Rrotate(node *_X);
+	// HYPOTHESIS: the STL's _Init().
+	void fn_006e4800();
 
 	// HYPOTHESIS: the key is the reference's pointer, compared unsigned.
 	std::less<tObject_006e3000_shared*> key_compare;
@@ -96,6 +98,7 @@ class tRef_006e38a0
 {
 public:
 	tRef_006e38a0(tObject_006e3000_shared* object);
+	tRef_006e38a0(const tRef_006e38a0& other);
 	~tRef_006e38a0();
 
 	tObject_006e3000_shared* mPtr;
@@ -104,6 +107,11 @@ public:
 inline tRef_006e38a0::tRef_006e38a0(tObject_006e3000_shared* object)
 {
 	mPtr = object ? object->fn_addref() : 0;
+}
+
+inline tRef_006e38a0::tRef_006e38a0(const tRef_006e38a0& other)
+{
+	mPtr = other.mPtr ? other.mPtr->fn_addref() : 0;
 }
 
 inline tRef_006e38a0::~tRef_006e38a0()

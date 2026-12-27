@@ -18,4 +18,14 @@ public:
 	long m28;
 };
 
+// MATCH-ONLY: as <winbase.h> declares it, which this header does not include.
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* lpAddend);
+
+// HYPOTHESIS: the add half of the reference count; the exe inlines it.
+inline tObject_006e3000_shared* tObject_006e3000_shared::fn_addref()
+{
+	::InterlockedIncrement(&mRefCount);
+	return this;
+}
+
 #endif // tObject_006e3000_shared_h

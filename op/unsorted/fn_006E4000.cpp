@@ -363,6 +363,55 @@ fn_005d9441_tree::iterator fn_005d9441_tree::FUN_006e45b0(node *_X, node *_Y, co
 	return (iterator(_Z));
 }
 
+// HYPOTHESIS: the library's _Init (<xtree>) of the second tree; no caller is known, the node
+// layout is the evidence.
+// HYPOTHESIS: not exact: the original pushes the first node's size before this goes to esi, here
+// after, as 0x006e4360. The allocation written out in place of _Buynode: the same.
+// FUNCTION: STARFLEETOP 0x006e4800
+void fn_005d9441_tree::fn_006e4800()
+{
+	_Nil = _Buynode(0, _Black);
+	_Nil->_Isnil = 1;
+	_Left(_Nil) = 0, _Right(_Nil) = 0;
+	_Head = _Buynode(_Nil, _Red);
+	_Left(_Head) = _Head, _Right(_Head) = _Head;
+	_Size = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e4860
+void FUN_006e4860(fn_005d9441_tree::value_type *_P, const fn_005d9441_tree::value_type& _V)
+{
+	new ((void *)_P) fn_005d9441_tree::value_type(_V);
+}
+
+// HYPOTHESIS: the class is unknown; only the offsets and sizes written are known.
+class fn_006e48d0_object
+{
+public:
+	void fn_006e48d0();
+
+	char field_00[0x8c];
+	char field_8c;
+	char pad8d[0x0b];
+	long field_98;
+	char pad9c[0x40];
+	short field_dc;
+	char padde[0x02];
+	long field_e0;
+	char pade4[0x04];
+	char field_e8;
+};
+
+// FUNCTION: STARFLEETOP 0x006e48d0
+void fn_006e48d0_object::fn_006e48d0()
+{
+	field_8c = 2;
+	field_dc = 0;
+	field_e0 = 0;
+	field_e8 = 1;
+	field_98 = -1;
+}
+
 #include "unsorted/fn_0046de63_Object.h"
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/fn_005d90f6_section.h"

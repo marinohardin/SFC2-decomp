@@ -48,12 +48,12 @@ inline tLock_006e3000::~tLock_006e3000()
 
 
 
-// HYPOTHESIS: the add half of the reference count; the exe inlines it.
-inline tObject_006e3000_shared* tObject_006e3000_shared::fn_addref()
-{
-	::InterlockedIncrement(&mRefCount);
-	return this;
-}
+// The add half of the reference count is in the class's header.
+
+
+
+
+
 
 // HYPOTHESIS: the release half of the reference count; the exe inlines it.
 inline void tObject_006e3000_shared::fn_release()
