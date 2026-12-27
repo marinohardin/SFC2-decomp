@@ -24,6 +24,7 @@
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 #include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tTaskAssignTeams.h"
@@ -33,10 +34,11 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 // Defined in unsorted/fn_0053F000.cpp.
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
 
-// MATCH-ONLY: declared only, so that they are called out of line (0x00552153, 0x005521be and
-// 0x0053f4ea).
+// MATCH-ONLY: declared only, so that they are called out of line (0x00552153, 0x005521be,
+// 0x0054fb4d and 0x0053f4ea).
 template<> std::vector<tAICharacterParameters>::vector( const std::vector<tAICharacterParameters>& );
 template<> std::vector<tAICharacterParameters>::~vector();
+template<> std::vector<tServCharacter>::vector( const std::vector<tServCharacter>& );
 template<> std::vector<tServCharacter>::~vector();
 // The same for 0x0048333e and 0x0053d691.
 template<> std::vector<tShip>::~vector();
@@ -197,6 +199,54 @@ void nAsyncMissionProcedures::tChooseMission::fn_005791af()
 		const_cast< std::vector< nDatabase::tID >& >( request.fn_0055e877() ).push_back( team->field_0x2c );
 	fn_00719360( 10 );
 	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress().Get(), 9, &request );
+}
+
+// HYPOTHESIS: the callback for the answer to the request above: marks each character of the mission,
+// the one the prepared missions belong to apart from the others, and writes them all back.
+// MATCH-ONLY: validate() written out, since the casts reach the folded getters (0x006fd600,
+// 0x0058c2e1, 0x00719490) and 0x0053f260 under the names the symbol table has; fn_005430ad_owner is
+// the character's record under another name.
+// FUNCTION: STARFLEETOP 0x005792ad
+void nAsyncMissionProcedures::tChooseMission::fn_005792ad( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_1e4 ) << "Received characters for update" << nLog::report;
+
+	if( ( (tBaseException&)response ).tBaseException::GetFile() != 0 )
+	{
+		nException::tValidationFailed failed( "response.GetResult() == nSwitch::tResponse::kSuccess", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 659 );
+		failed.ReportException();
+	}
+
+	bool found = false;
+	std::vector< tServCharacter > characters( *(std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() );
+	for( std::vector< tServCharacter >::iterator character = characters.begin(); character != characters.end(); ++character )
+	{
+		if( character->GetID() == field_580.GetCharacterID() )
+		{
+			found = true;
+			if( ( (fn_0053f25c_owner&)field_580 ).fn_0053f260() )
+				( (fn_005430ad_owner*)character )->fn_005430b9( true );
+			( (fn_005430ad_owner*)character )->fn_00543634();
+		}
+		else
+			( (fn_005430ad_owner*)character )->fn_0054361f();
+		( (fn_005430ad_owner*)character )->fn_00543bba();
+	}
+
+	if( !found )
+	{
+		nException::tValidationFailed failed( "found", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 687 );
+		failed.ReportException();
+	}
+
+	nStoredProcedureArguments::tUpdateCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 11 ) );
+	request.fn_00553ba5( characters );
+	fn_00719360( 11 );
+	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress().Get(), 10, &request );
 }
 
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
