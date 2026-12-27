@@ -512,3 +512,16 @@ unsorted/fn_006E6000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
 unsorted/fn_006EC000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 # Declared only: 0x006eca40 falls from exact to 76.98%, 0x006ec1c0 from 98.52% to 14.76%; the original calls it in 0x006ec800 and expands it at the same place in 0x006eca40.
 unsorted/fn_006EC000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Accepted 2026-12-27 (Wave 25, trial landing 5): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# ConnectOp, SendBytesOp, RecvMsgOp: come with the vftables that the expanded constructors store. The destructors are declared only in these units (WONAPI_SOCKETOP_DTOR_DECLARED, WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR): still emitted.
+unsorted/fn_006DB000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006DE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006DF000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006DF000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+# Declared only: 0x006e1700 falls from exact to 82.90%.
+unsorted/fn_006E1000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Declared only: 0x006e1840 falls from 88.27% to 3.39%, 0x006e1f90 from 50.24% to 8.54%.
+unsorted/fn_006E1000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+# Declared only: 0x006e1a20 falls from 69.66% to 14.34%, 0x006e1b60 from 91.90% to 19.23%.
+unsorted/fn_006E1000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
