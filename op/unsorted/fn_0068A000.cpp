@@ -41,6 +41,15 @@ tSlider *tSlider::scalar_deleting_destructor( unsigned char flags )
 	return this;
 }
 
+// MATCH-ONLY: 0x0068a290 expands this, which another unit defines out of line.
+inline tControl::~tControl() { fn_00686060(); }
+
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x0068a290
+tSlider::~tSlider()
+{
+}
+
 // HYPOTHESIS: a copy built in place, as the library's construct helper does.
 // FUNCTION: STARFLEETOP 0x0068a340
 void fn_0068a340( fn_0068a340_Value *p, const fn_0068a340_Value &v )
