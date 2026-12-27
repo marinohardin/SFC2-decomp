@@ -371,6 +371,13 @@ void tCharacterCtlrS::fn_00599938( const std::string& name, const fn_0059918c_en
 	( (tAccessPointer_0060422e&)addresses ).Done();
 }
 
+// FUNCTION: STARFLEETOP 0x005999ee
+void tCharacterCtlrS::fn_005999ee( const std::string&, const tClientCharacter& )
+{
+	field_08.Enter();
+	field_08.Leave();
+}
+
 // MATCH-ONLY: as the constructors above; the original copies the key's pointer inline.
 template< typename tnPtr >
 inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) : tConstSmartPtr<tnPtr>( copy )
