@@ -409,3 +409,81 @@ void fn_00695970( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 		dst += stride;
 	}
 }
+
+// One colour in 256 strengths, the full one first, and the colour the table was last made for.
+unsigned int g_00c69854[ 256 ];
+unsigned int g_00c69c54;
+
+void fn_00695e10( unsigned int color );
+
+// Draws an 8-bit image in one colour: each pixel says how far the colour is darkened.
+// HYPOTHESIS: not exact (76%): the steps are the same, but the registers differ. The original keeps the
+// top row in edi, the image and then the pixel in edx, and the source's step in ebx through both loops,
+// with the first loop's row count in memory; this uses ebx, esi and edx, and spills the source's step.
+// FUNCTION: STARFLEETOP 0x00695d00
+void fn_00695d00( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip, int c )
+{
+	fn_00695e10( c );
+
+	int row = top;
+	int stride = (unsigned int)pitch >> 1;
+	if ( flip )
+	{
+		row = height - top - 1;
+		stride = -stride;
+	}
+
+	unsigned char *src = (unsigned char *)image + 0x214 + ( top - y ) * image->field_00 - x + left;
+	unsigned short *dst = (unsigned short *)( (char *)pixels + row * pitch ) + left;
+	int i, j;
+
+	int width = right - left;
+	int skip = image->field_00 - width;
+	stride -= width;
+	switch ( image->field_0e )
+	{
+	case 1:
+		for ( j = top; j < bottom; j++ )
+		{
+			i = width;
+			while ( i-- )
+			{
+				if ( *src )
+					*dst = (unsigned short)g_00c69854[ *src ];
+				dst++;
+				src++;
+			}
+			dst += stride;
+			src += skip;
+		}
+		break;
+	case 0:
+		for ( j = top; j < bottom; j++ )
+		{
+			i = width;
+			while ( i-- )
+				*dst++ = (unsigned short)g_00c69854[ *src++ ];
+			dst += stride;
+			src += skip;
+		}
+		break;
+	}
+}
+
+// Makes the table of a 15-bit colour's strengths, unless it is the colour the table already holds.
+// FUNCTION: STARFLEETOP 0x00695e10
+void fn_00695e10( unsigned int color )
+{
+	if ( g_00c69c54 != color )
+	{
+		g_00c69c54 = color;
+		for ( unsigned int i = 0; i < 256; i++ )
+		{
+			float strength = ( 255 - i ) / 255.0f;
+			g_00c69854[ i ] = ( ( (unsigned int)( ( ( color >> 10 ) & 0x1f ) * strength ) << 5
+				| (unsigned int)( ( ( color >> 5 ) & 0x1f ) * strength ) ) << 5 )
+				| (unsigned int)( ( color & 0x1f ) * strength );
+		}
+	}
+}
