@@ -3,12 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 #define SWITCH_UNNAMED_MEMBERS 1
+#include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
 #include "Switch/Switch.h"
 #include "Switch/SwitchDirectory.h"
 #include "unsorted/fn_00713f90_owner.h"
 
-// HYPOTHESIS: the class of the object at +0xdc of the switch is not known; its virtual function
-// at slot 3 is called.
+// HYPOTHESIS: the class of the object at +0xdc of the switch is not known; its virtual functions
+// at slots 3 and 4 are called.
 class fn_00713da0_object
 {
 public:
@@ -16,7 +17,12 @@ public:
 	virtual void vfunction1();
 	virtual void vfunction2();
 	virtual void vfunction3();
+	virtual bool vfunction4();
 };
+
+// The owner of the one switch, at 0x00c7fd88; the name is in an assertion's text.
+// HYPOTHESIS: its scope is not known.
+extern std::auto_ptr<nSwitch::tSwitch> fSwitch;
 
 // HYPOTHESIS: the object at +0xb4 of the switch, seen through its slot 21 only; the slot takes a
 // name and a word and builds the address it returns (tObjectDirectory::fn_slot21 has this shape).
@@ -53,6 +59,27 @@ void nSwitch::tSwitch::fn_00713da0()
 	fn_00713b20()->f_b8.Get()->fn_0071f1d0();
 	if( fn_00713b20()->f_dc.Get() )
 		( (fn_00713da0_object*)fn_00713b20()->f_dc.Get() )->vfunction3();
+}
+
+// HYPOTHESIS: the form of the test on f_dc is not recovered: the original loads the pointer into
+// ecx for it, this into eax; every other instruction agrees.
+// FUNCTION: STARFLEETOP 0x00713de0
+bool nSwitch::tSwitch::fn_00713de0()
+{
+	if( fn_00713b20() == NULL )
+		return true;
+
+	if( fn_00713b20()->f_b8.Get()->fn_0071f3b0() )
+	{
+		if( fn_00713b20()->f_dc.Get() == NULL || ( (fn_00713da0_object*)fn_00713b20()->f_dc.Get() )->vfunction4() )
+		{
+			delete fSwitch.release();
+			fSwitch = std::auto_ptr<tSwitch>( NULL );
+			return true;
+		}
+	}
+
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x00713ed0
