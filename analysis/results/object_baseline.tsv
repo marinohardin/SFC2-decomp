@@ -142,3 +142,14 @@ copy	-	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$a
 copy	-	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z
 # ostream << unsigned long (Thread.cpp and nSwitch__tInterSwitchConnection.cpp): declared only as a specialization: Thread.cpp keeps its scores; a test file with the same declaration still emits it.
 copy	-	??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@K@Z
+# Accepted 2026-12-26 (Wave 25, trial landing 1): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# The attempt for each symbol: exe_copy_baseline.tsv, same symbol.
+copy	-	??1tBasicFile@@UAE@XZ
+copy	-	??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z
+copy	-	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+copy	-	??_GConnectOp@WONAPI@@UAEPAXI@Z
+copy	-	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+copy	-	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
+copy	-	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+copy	-	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ

@@ -400,3 +400,40 @@ Common/Log/LogStream.cpp	?compare@?$basic_string@DU?$char_traits@D@std@@V?$alloc
 # StreamDatabaseStorage.cpp, declared only: destructor 0x0070b3f0 11.8, 0x0070bd10 64.88; _Tidy 0x0070b3f0 57.73, 0x0070b940 0.
 Common/Database/StreamDatabaseStorage.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 Common/Database/StreamDatabaseStorage.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Accepted 2026-12-26 (Wave 25, trial landing 1): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# The deleting destructor comes with the vftable. EXCEPTION_OUT_OF_LINE_BASE_COPY: Streamable, SwitchDirectory and tAccessViolationOnNonLockedObject lose the copy, but 0x006f92c0, 0x0071fd50 and 0x00705cd0 stop being exact; BaseException.cpp, which defines the constructors, still emits it.
+Common/DataStore/Streamable.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+Common/Exceptions/BaseException.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+Switch/SwitchDirectory.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+unsorted/nDatabase__tAccessViolationOnNonLockedObject.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+# Declared only: 0x007090b0 falls to 76.57.
+Common/Database/FileDatabaseMgr.cpp	??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z
+# TBASICFILE_DESTRUCTOR_ELSEWHERE: 0x006285b0 falls to 67.65.
+unsorted/tBasicSoundFileZip.cpp	??1tBasicFile@@UAE@XZ
+# falsename and truename declared only, as specializations ahead of every include: still emitted in each of the eight units (the library header holds the body).
+Common/Exceptions/BaseException.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Exceptions/Validate.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Thread/Thread.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_0071D1F0.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00724000.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00725000.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tDataHandler.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+# As falsename.
+Common/Exceptions/BaseException.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Exceptions/Validate.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Thread/Thread.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_0071D1F0.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00724000.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00725000.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tDataHandler.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+# The compiler writes it for the local files. Destructor declared only, as a specialization: still emitted.
+Common/Database/StreamDatabaseStorage.cpp	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+# ConnectOp, SendBytesOp, RecvMsgOp: the expanded constructors name the vftable. Destructors declared only: still emitted.
+unsorted/fn_006CE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+# As ConnectOp.
+unsorted/fn_006CE000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
+# As ConnectOp.
+unsorted/fn_006CE000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
