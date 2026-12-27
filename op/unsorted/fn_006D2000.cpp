@@ -106,6 +106,7 @@ struct fn_006d2360_objects
 namespace WONAPI { class SocketThreadEx
 	{
 	public:
+		SocketThreadEx();	// 0x006d1ad0, in unsorted/fn_006D1000.cpp
 		virtual void vfunction1();	// 0x006d27e0
 		virtual ~SocketThreadEx();	// 0x006d1fa0
 		virtual void vfunction3();	// 0x006d24d0
