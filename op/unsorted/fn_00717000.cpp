@@ -324,4 +324,25 @@ void tAddress::fn_007178f0( long result )
 	delete info;
 }
 
+// FUNCTION: STARFLEETOP 0x00717950
+bool tAddress::fn_00717950()
+{
+	tOptex::tGuard guard( &field_14 );
+
+	return fTempAddress;
+}
+
+// FUNCTION: STARFLEETOP 0x00717a90
+bool tAddress::fn_00717a90()
+{
+	fn_00429a18_guard guard( &field_14 );
+
+	if( field_28 == -2 || field_2c == -1 )
+	{
+		return false;
+	}
+
+	return true;
+}
+
 }

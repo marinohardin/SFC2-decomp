@@ -190,6 +190,18 @@ int32 tAddress::fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool para
 	return notifyID;
 }
 
+// FUNCTION: STARFLEETOP 0x00717d90
+void tAddress::fn_00717d90( int32 notifyID )
+{
+	fn_00429a18_guard guard( &field_14 );
+
+#line 257
+	validate( notifyID < fNotifyCallbacks.size() && fNotifyCallbacks[ notifyID ] );
+#line 201 "SwitchAddress.cpp"
+
+	fNotifyCallbacks[notifyID] = NULL;
+}
+
 // FUNCTION: STARFLEETOP 0x007181a0
 void tAddress::StreamIn( nDataStore::tInput& input )
 {
@@ -210,7 +222,7 @@ void tAddress::StreamOut( nDataStore::tOutput& output ) const
 
 #line 330
 	validate( fTempAddress == false );
-#line 214 "SwitchAddress.cpp"
+#line 226 "SwitchAddress.cpp"
 
 	output << field_28;
 	output << field_2c;
