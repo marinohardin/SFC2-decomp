@@ -20,6 +20,8 @@ namespace tState_Namespace_VesselLibrary { class tState_VesselLibrary : public t
 {
 public:
 	virtual bool vfunction2();	// slot 1
+	virtual void vfunction3();	// slot 2
+	virtual bool vfunction4();	// slot 3
 	virtual char *vfunction13();	// slot 12
 	virtual void vfunction15( c_0046aa10_message *msg );	// slot 14
 	// HYPOTHESIS: a member of this state: it binds the tValue<long> at +0x2c and lies just before
@@ -32,6 +34,14 @@ public:
 	int fn_004899d0( int control );
 	// HYPOTHESIS: shows the ship type of this name.
 	void fn_004899fb( std::string name );
+	// HYPOTHESIS: lists the ship types of this hull class (the word at +0x28).
+	void fn_00489bd9( int hull );
+	// HYPOTHESIS: members of this state: vfunction3 calls them with this. The argument types are
+	// the words it pushes, and 0x0048a38f answers in al.
+	void fn_00489fc4( int value );
+	void fn_0048a0bd( int value );
+	void fn_0048a344( int control );
+	bool fn_0048a38f();
 	// HYPOTHESIS: members of this state: vfunction2 calls both with this and no argument.
 	void fn_0048a3e8();
 	void fn_0048a517();

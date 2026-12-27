@@ -32,6 +32,9 @@ extern const char g_0079ff28[];
 
 std::string fn_00469d46();
 bool fn_004d31b2( long arg1, long arg2 );
+void fn_00469d7b( const std::string &s );
+void fn_004896f7();
+char fn_0046a713();
 
 extern const char g_0079fec8[];
 extern const char g_0079fefc[];
@@ -206,6 +209,146 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899fb( std::str
 		while ( m_48.m_100c != 0 );
 		fn_004d33a8( 0x10005, specs.m_10 - 1 );
 		ui->fn_004cd739();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00489bd9
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489bd9( int hull )
+{
+	m_0c = g_0079fefc;
+	fn_004d31ed( m_0c, 1, g_0084c448, 640, 480 );
+	m_28 = hull;
+	tShipUI *ui = &m_48;
+	ui->fn_004cd1db( m_2c.m18 - 1, m_28, (int)"HULL_TEMPLATE", (int)m_0c );
+	int count = 0;
+	do
+	{
+		if ( fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+			count++;
+		ui->fn_004cd2f6();
+	}
+	while ( m_48.m_100c != 0 );
+	fn_004d34c5( 0x10001, count == 1 );
+	fn_004d34c5( 0x10002, count == 1 );
+	while ( !fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+		ui->fn_004cd2f6();
+	ui->fn_004cd739();
+}
+
+// FUNCTION: STARFLEETOP 0x00489c97
+bool tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction4()
+{
+	// MATCH-ONLY: the cast passes this in ecx. HYPOTHESIS: 0x004896f7 is a member of this state, as
+	// 0x0048964e is; it is claimed as a free function, and does not read this.
+	( (void (__fastcall *)( void * ))fn_004896f7 )( this );
+	if ( m_1150 != -2 )
+		gObject_0092deb4->vfunction38( m_1150 );
+	fn_004d32c4( m_0c );
+	( (c_0045dece *)&m_10 )->fn_0045df74( ( (c_0045dece *)&m_10 )->mBegin(), ( (c_0045dece *)&m_10 )->mEnd() );
+	fn_00469d7b( "" );
+	fn_0048a517();
+	return true;
+}
+
+// MATCH-ONLY: the cases after the first four end in continue, not break: it decides which copy of
+// the shared call to 0x004cd739 the compiler keeps.
+// FUNCTION: STARFLEETOP 0x00489d42
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3()
+{
+	c_0046aa10_message msg;
+	while ( fn_0046aa10( &msg ) )
+	{
+		if ( m_114c )
+		{
+			switch ( msg.id )
+			{
+			case 0x10011:
+				fn_004d32c4( "CC_A3_ExitGame" );
+				fn_00469e0c( "Upsell" );
+				return;
+			case 0x10012:
+				m_114c = false;
+				fn_004d32c4( "CC_A3_ExitGame" );
+				break;
+			}
+		}
+		switch ( msg.id )
+		{
+		case 0x10004:
+			fn_00489fc4( 4 );
+			m_48.fn_004cd739();
+			break;
+		case 0x10003:
+			fn_0048a0bd( 4 );
+			m_48.fn_004cd739();
+			break;
+		case 0x10002:
+			{
+				tShipUI *ui = &m_48;
+				do
+					ui->fn_004cd2f6();
+				while ( !fn_0048a2b1( &ui->m_0c[ui->m_100c] ) );
+				ui->fn_004cd739();
+			}
+			break;
+		case 0x10001:
+			{
+				tShipUI *ui = &m_48;
+				do
+					ui->fn_004cd2c9();
+				while ( !fn_0048a2b1( &ui->m_0c[ui->m_100c] ) );
+				ui->fn_004cd739();
+			}
+			break;
+		case 0x104:
+		case 0x105:
+			if ( !fn_0048a38f() )
+			{
+				fn_0046a713();
+				return;
+			}
+			continue;
+		case 0x102:
+			fn_004d31ed( "CC_A3_ExitGame", 0, 0, 640, 480 );
+			m_114c = true;
+			continue;
+		case 0x10006:
+			fn_004d3306( (long) g_0079ff28 );
+			gObject_0092deb4->vfunction38( m_2c.m18 - 1 );
+			fn_0048a517();
+			fn_0048a3e8();
+			fn_004d31b2( (long) g_0079ff28, 0 );
+			fn_0048a344( msg.id );
+			continue;
+		case 0x1000f:
+			gObject_0092deb4->vfunction6( 0 );
+			fn_00469e0c( "FilmRoom" );
+			continue;
+		case 0x1000d:
+			fn_00469e0c( "HotKeys" );
+			continue;
+		case 0x10009:
+		case 0x1000a:
+		case 0x1000b:
+		case 0x1000c:
+			fn_0048a344( msg.id );
+			continue;
+		case 0x10008:
+			m_2c = m_2c.m18 + 1;
+			if ( m_2c.m18 > 16 )
+				m_2c = 1;
+			fn_00489825();
+			continue;
+		case 0x10007:
+			m_2c = m_2c.m18 - 1;
+			if ( m_2c.m18 <= 0 )
+				m_2c = 16;
+			fn_00489825();
+			continue;
+		case 0x10010:
+			fn_00469e0c( "Credits" );
+			return;
+		}
 	}
 }
 
