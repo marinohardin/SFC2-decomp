@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <new>
+
+#include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006d6200_Value.h"
 #include "unsorted/fn_006dbcb0_Value.h"
@@ -27,6 +30,29 @@
 
 
 
+// HYPOTHESIS: the tree's value as a pair of a key and a counted pointer.
+struct fn_006de0c0_ref
+{
+	fn_006de0c0_ref(const fn_006de0c0_ref& other)
+	{
+		mPtr = other.mPtr ? other.mPtr->fn_addref() : 0;
+	}
+
+	fn_006deaf0_object* mPtr;
+};
+
+struct fn_006de0c0_pair
+{
+	unsigned long first;
+	fn_006de0c0_ref second;
+};
+
+// HYPOTHESIS: the library's _Construct(pointer, value).
+// FUNCTION: STARFLEETOP 0x006de0c0
+void fn_006de0c0(fn_006d3290_tree::value_type *_P, const fn_006d3290_tree::value_type& _V)
+{
+	new ((void*)_P) fn_006de0c0_pair((const fn_006de0c0_pair&)_V);
+}
 
 // HYPOTHESIS: a deleting destructor written out, as its callers name it.
 // FUNCTION: STARFLEETOP 0x006de330
@@ -90,6 +116,35 @@ unsigned int fn_006de910_owner::fn_006de9a0()
 void fn_006de910_owner::fn_006de9d0(fn_006de910_owner* other)
 {
 	fn_006de910(other->m_90, other->m_94, other->m_98);
+}
+
+// FUNCTION: STARFLEETOP 0x006dea00
+void fn_006de910_owner::fn_006dea00()
+{
+	m_8c = 4;
+	m_88 = 0;
+	m_90 = 20000;
+	m_94 = 20000;
+	m_98 = 20000;
+	m_cc = 0x186a4;
+	m_c8 = false;
+}
+
+// FUNCTION: STARFLEETOP 0x006deaf0
+void fn_006de910_owner::fn_006deaf0(fn_006deaf0_object* object)
+{
+	m_d0 = object;
+}
+
+// HYPOTHESIS: not exact in one place only: the original pushes a1 before it copies this to edi;
+// VC6 here copies first. A cast, a local pointer to the base and an inline wrapper give the same.
+// FUNCTION: STARFLEETOP 0x006deb50
+void fn_006de910_owner::fn_006deb50(int a1)
+{
+	((fn_006e0520_owner*)this)->fn_006e0530(a1);
+	if (m_88 == 1)
+		m_84->fn_006d5300(m_b4, m_ac.mPtr);
+	m_ac = 0;
 }
 
 // The class is in this header; empty lines keep the line numbers.

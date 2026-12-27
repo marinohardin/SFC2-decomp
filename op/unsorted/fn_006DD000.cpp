@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <list>
+#include <set>
 
 #include "unsorted/tElement_006d56b0.h"
 #include "unsorted/fn_006d6200_Value.h"
@@ -20,6 +21,30 @@
 
 
 
+
+// HYPOTHESIS: the library's lower_bound of a tree with an unsigned key; the key and value types are
+// stand-ins.
+struct fn_006dd3b0_less
+{
+	bool operator()(const unsigned int& _X, const unsigned int& _Y) const { return (_X < _Y); }
+};
+typedef std::set<unsigned int, fn_006dd3b0_less>::_Imp fn_006dd3b0_tree;
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact at the exit: the original's two paths share one store and return; VC6 here
+// repeats them. A stand-in class and a local iterator give the same.
+// FUNCTION: STARFLEETOP 0x006dd3b0
+template<> fn_006dd3b0_tree::iterator fn_006dd3b0_tree::lower_bound( const unsigned int& _Kv )
+{
+	return (iterator(_Lbound(_Kv)));
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_006dd3b0_use( fn_006dd3b0_tree* tree, const unsigned int& key )
+{
+	fn_006dd3b0_tree::iterator ( fn_006dd3b0_tree::*member )( const unsigned int& ) = &fn_006dd3b0_tree::lower_bound;
+	( tree->*member )( key );
+}
 
 // HYPOTHESIS: a std::map tree's _Erase(node) whose value needs no destruction. Its class is not
 // known.
