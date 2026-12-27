@@ -213,6 +213,75 @@ void tCampaignInfo::StreamIn(nDataStore::tInput &input)
     }
 }
 
+#include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/fn_0053f5ad_owner.h"
+
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// The SDK's inline destructors of the buffer and its writer, expanded into the SQL function below
+// as in the original.
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); the SQL function calls it under that name.
+template<> inline std::vector< byte >::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005492dc
+void tCampaignInfo::SQLFillInsertStream(std::stringstream *SQL, bool lastOne)
+{
+    nDataStore::tBuffer buffer;
+    nDataStore::tOutput output(&buffer);
+
+    tDatabaseObject::SQLFillInsertStream(SQL);
+
+    fn_00404e8a(fn_00404e8a(fn_00404e8a(fn_00404e8a(fn_00404e8a(*SQL
+        << "'", fn_006fc200(m_48))
+        << "', '", fn_006fc200(m_58))
+        << "', '", fn_006fc200(m_68))
+        << "', '", fn_006fc200(m_78))
+        << "', '", fn_006fc200(m_88))
+        << "', ";
+
+    output << m_98;
+    fn_00573882()->fn_00573978(SQL, &buffer, 0);
+    buffer.Clear();
+
+    fn_0054a96f(output, m_a8);
+    fn_00573882()->fn_00573978(SQL, &buffer, 0);
+    buffer.Clear();
+
+    fn_00404e8a(fn_00404e8a(fn_00404e8a(fn_00404e8a(*SQL
+        << m_b8 << ", " << m_bc << ", " << m_c0
+        << ", '", fn_006fc200(m_c4))
+        << "', '", fn_006fc200(m_d4))
+        << "', '", fn_006fc200(m_e4))
+        << "', " << m_f4
+        << ", '", fn_006fc200(m_f8))
+        << "', ";
+
+    output << m_108;
+    fn_00573882()->fn_00573978(SQL, &buffer, 0);
+    // MATCH-ONLY: buffer.Clear(), which the original expanded only here, down to the call of the
+    // clear() of the vector at +0x08; that one is claimed on fn_0053f5ad_owner (0x0053f461).
+    ((fn_0053f5ad_owner *)((char *)&buffer + 0x08))->fn_0053f461();
+
+    fn_00404e8a(fn_00404e8a(*SQL
+        << m_138 << ", " << m_13c << ", " << m_140 << ", " << m_144
+        << ", '", fn_006fc200(m_148))
+        << "', '", fn_006fc200(m_158))
+        << "' )";
+}
+
 // FUNCTION: STARFLEETOP 0x00549d84
 const char *tCampaignInfo::SQLTableName() const
 {
