@@ -496,9 +496,8 @@ void fn_006d5a60_owner::fn_006d5a60( tObject_006e3240& buffer, const std::basic_
 	buffer.FUN_006e3530( where, count );
 }
 
-#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_006d5c50_owner.h"
 #include "unsorted/fn_006dce50_owner.h"
-#include "unsorted/fn_006dced0_owner.h"
 
 // HYPOTHESIS: what the first map's node holds: a name, a counted byte block and whether the block
 // is to be written. The members between are not known.
@@ -566,9 +565,6 @@ public:
 	fn_006d5c50_node* _Ptr;
 };
 
-// MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
-typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > fn_006d5c50_map;
-
 // MATCH-ONLY: calls that begin() through a pointer to the member, or VC6 expands it; the place for the
 // iterator it returns is written as the argument it is in the code, or VC6 adds a copy.
 inline void fn_006d5c50_begin( fn_006d5c50_map& map, fn_006dc5c0_tree::iterator* result )
@@ -578,26 +574,6 @@ inline void fn_006d5c50_begin( fn_006d5c50_map& map, fn_006dc5c0_tree::iterator*
 	iBeginAt begin = reinterpret_cast< iBeginAt >( static_cast< iBegin >( &fn_006dc5c0_tree::begin ) );
 	( reinterpret_cast< fn_006dc5c0_tree& >( map ).*begin )( result );
 }
-
-// HYPOTHESIS: a class with a lock, three maps and a list. Whether it is the class of the functions
-// above is not known; only the lock at +8 is the same.
-class fn_006d5c50_owner
-{
-public:
-	void fn_006d5c50( tObject_006e3240& buffer );
-	void fn_006d6320( tObject_006e3240& buffer );	// writes the list
-
-	char m_00[ 0x8 ];
-	CRITICAL_SECTION field_08;
-	char m_20[ 0x90 - 0x20 ];
-	fn_006d5c50_map field_90;
-	char m_a4[ 0xac - 0xa4 ];
-	unsigned int field_ac;	// the list's size
-	char m_b0[ 0xb4 - 0xb0 ];
-	fn_006dced0_node* field_b4;	// the second map's head node
-	char m_b8[ 0xc8 - 0xb8 ];
-	fn_006d5c50_node* field_c8;	// the third map's head node
-};
 
 // Writes the number and the names of the first map, then a counted sequence of tagged records: the
 // blocks of the first two maps, the list, and the strings of the third map.
@@ -686,4 +662,85 @@ void fn_006d5c50_owner::fn_006d5c50( tObject_006e3240& buffer )
 		}
 	}
 	buffer.FUN_006e3550( where, count );
+}
+
+#include <stdio.h>
+
+#include "unsorted/fn_006d3290_tree.h"
+
+void fn_00736af0( void* stream );
+
+class tThread;
+
+// MATCH-ONLY: the list iterator's step the original shares (0x006e3ce0), by list<tThread*>'s name;
+// declared as a specialization, so that VC6 calls it.
+typedef std::list< tThread* > fn_006e3ce0_list;
+template<> fn_006e3ce0_list::iterator fn_006e3ce0_list::iterator::operator++( int );
+
+// HYPOTHESIS: the list's element as the reader makes it: the number and the counted block.
+class fn_006d5fe0_value
+{
+public:
+	fn_006d5fe0_value( unsigned long id, tObject_006e15b0* block ) :
+		field_0( id ),
+		field_4( reinterpret_cast< const fn_006d4b60_ref< fn_0046de63_Object >& >( block ) )
+	{
+	}
+
+	unsigned long field_0;
+	fn_006d4b60_ref< fn_0046de63_Object > field_4;
+};
+
+// MATCH-ONLY: the library's clear and push_back, by the copies the original calls: the erase
+// (0x006dbc70), _Buynode (0x006dcea0) and the element's copy (0x006de0c0).
+class fn_006d5fe0_list : public std::list< tElement_006d6200 >
+{
+public:
+	_Nodeptr fn_006dcea0( _Nodeptr next, _Nodeptr previous );
+
+	void clear() { eraseRange( begin(), end() ); }
+	iterator eraseRange( iterator _F, iterator _L )
+	{
+		while( _F != _L )
+			reinterpret_cast< tObject_006dbc70* >( this )->fn_006dbc70( reinterpret_cast< const iterator& >(
+				static_cast< const fn_006e3ce0_list::iterator& >( reinterpret_cast< fn_006e3ce0_list::iterator& >( _F )++ ) ) );
+		return _F;
+	}
+	void push_back( const fn_006d5fe0_value& _X ) { insert( end(), _X ); }
+	iterator insert( iterator _P, const fn_006d5fe0_value& _X )
+	{
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Prev( _S ) = fn_006dcea0( _S, _Acc::_Prev( _S ) );
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		fn_006de0c0( reinterpret_cast< fn_006d3290_tree::value_type* >( &_Acc::_Value( _S ) ),
+			reinterpret_cast< const fn_006d3290_tree::value_type& >( _X ) );
+		++_Size;
+		return iterator( _S );
+	}
+};
+
+// Reads the list from its file: the number of entries in a byte, then for each its number and the
+// eight bytes of its block.
+// FUNCTION: STARFLEETOP 0x006d5fe0
+bool fn_006d5c50_owner::fn_006d5fe0()
+{
+	fn_006e0530_lock lock( &field_08 );
+	fn_006d5fe0_list& list = reinterpret_cast< fn_006d5fe0_list& >( blocks() );
+	list.clear();
+	FILE* file = fopen( field_80.c_str(), "rb" );
+	if( !file )
+		return false;
+	// MATCH-ONLY: the callee is declared without its result elsewhere; it returns the byte read.
+	unsigned char count = reinterpret_cast< int (*)( void* ) >( fn_00736af0 )( file );
+	for( int i = 0; !feof( file ) && i < count; i++ )
+	{
+		unsigned long id = 0;
+		fread( &id, 4, 1, file );
+		char* data = new char[ 8 ];
+		fread( data, 1, 8, file );
+		list.push_back( fn_006d5fe0_value( id, new tObject_006e15b0( data, 8, true ) ) );
+	}
+	fclose( file );
+	return true;
 }

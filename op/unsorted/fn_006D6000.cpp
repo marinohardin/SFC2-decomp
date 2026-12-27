@@ -30,6 +30,53 @@ void fn_006d6200_Value::fn_006d6200()
 		reinterpret_cast< fn_006d6200_counted* >( field_4 )->release();
 }
 
+#include <stdio.h>
+
+#include "unsorted/fn_006d5c50_owner.h"
+#include "unsorted/tObject_006e3240.h"
+
+// HYPOTHESIS: the block's bytes and their number, none without a block.
+inline const void* fn_006d6230_data( const tObject_006e15b0* block ) { return block ? block->m08 : 0; }
+inline unsigned long fn_006d6230_size( const tObject_006e15b0* block ) { return block ? block->m0c : 0; }
+
+// Writes the list to its file: the number of entries in a byte, then for each its number and the
+// bytes of its block.
+// FUNCTION: STARFLEETOP 0x006d6230
+bool fn_006d5c50_owner::fn_006d6230()
+{
+	fn_006e0530_lock lock( &field_08 );
+	FILE* file = fopen( field_80.c_str(), "wb" );
+	if( !file )
+		return false;
+	unsigned char count = blocks().mList.size();
+	fwrite( &count, 1, 1, file );
+	for( std::list< tElement_006d6200 >::iterator i = blocks().mList.begin(); i != blocks().mList.end(); ++i )
+	{
+		fwrite( &(*i).field_0, 4, 1, file );
+		fwrite( fn_006d6230_data( (*i).field_4 ), 1, fn_006d6230_size( (*i).field_4 ), file );
+	}
+	fclose( file );
+	return true;
+}
+
+// Writes the blocks of the list, no more than 256, with their number in a byte in front.
+// FUNCTION: STARFLEETOP 0x006d6320
+void fn_006d5c50_owner::fn_006d6320( tObject_006e3240& buffer )
+{
+	fn_006e0530_lock lock( &field_08 );
+	std::list< tElement_006d6200 >::iterator i = blocks().mList.begin();
+	int where = buffer.m0c;
+	unsigned char count = 0;
+	buffer.FUN_006e3390( 1 );
+	while( i != blocks().mList.end() && count < 256 )
+	{
+		buffer.FUN_006e33b0( fn_006d6230_data( (*i).field_4 ), fn_006d6230_size( (*i).field_4 ) );
+		++i;
+		count++;
+	}
+	buffer.FUN_006e3530( where, count );
+}
+
 // HYPOTHESIS: a counted pointer at +0x5c, read under the lock at +8; the class is not known.
 class fn_006d6780_owner
 {
