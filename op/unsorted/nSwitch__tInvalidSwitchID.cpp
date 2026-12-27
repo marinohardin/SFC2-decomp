@@ -57,3 +57,9 @@ void nSwitch::tInvalidSwitchID::ReportException( const char* caughtDescription )
 		<< "Exception Caught: " << caughtDescription << std::endl
 		<< "in " << fpFileName << "(" << fLineNumber << ")" << nLog::report;
 }
+
+// FUNCTION: STARFLEETOP 0x00726fb0
+const char* nSwitch::tInvalidSwitchID::GetDescription() throw()
+{
+	return "";
+}

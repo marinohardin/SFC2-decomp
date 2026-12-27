@@ -241,6 +241,7 @@ void tState_Namespace_Race::tState_Race::vfunction3()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004799e3
 // FUNCTION: STARFLEETOP 0x004799d9
 tState_Namespace_Race::tState_Race g_00910d18;
 

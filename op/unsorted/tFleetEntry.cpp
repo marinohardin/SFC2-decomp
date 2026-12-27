@@ -488,6 +488,7 @@ public:
 
 // tValueBtn (type descriptor 0x00853a08): 0x004c3703 compares its name at +0x118.
 #include "unsorted/tValueBtn.h"
+#include "unsorted/tPushToggle.h"
 //
 //
 //
@@ -668,6 +669,22 @@ tGauge *tFleetEntry::fn_004c2aba(tObjBase *pParent)
 		tGauge *pGauge = dynamic_cast<tGauge *>(pChild);
 		if (pGauge)
 			return pGauge;
+		pChild = pChild->field_04;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the body matches fn_004c36f9's: it walks pParent's children, or this group's when
+// pParent is 0, and returns the first tPushBtn; the name is built and not read.
+// FUNCTION: STARFLEETOP 0x004c2af5
+tVisGroup *tFleetEntry::fn_004c2af5(const char *pszName, tObjBase *pParent)
+{
+	tString sName(pszName);
+	tObjBase *pChild = pParent ? pParent->field_24 : field_24;
+	while (pChild) {
+		tPushBtn *pButton = dynamic_cast<tPushBtn *>(pChild);
+		if (pButton)
+			return (tVisGroup *)pButton;
 		pChild = pChild->field_04;
 	}
 	return 0;
@@ -946,6 +963,99 @@ void fn_004c352e(tObjBase *pParent, tString arg)
 		}
 		pChild = pChild->field_04;
 	}
+}
+
+// HYPOTHESIS: a view of the button at +0x118 with the slots 0x004c3581 calls (15, 48 and 49);
+// the class that declares the last two is not known.
+struct fn_004c3581_button
+{
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	virtual void vfunction13();
+	virtual void vfunction14();
+	virtual void vfunction15(bool a);
+	virtual void vfunction16();
+	virtual void vfunction17();
+	virtual void vfunction18();
+	virtual void vfunction19();
+	virtual void vfunction20();
+	virtual void vfunction21();
+	virtual void vfunction22();
+	virtual void vfunction23();
+	virtual void vfunction24();
+	virtual void vfunction25();
+	virtual void vfunction26();
+	virtual void vfunction27();
+	virtual void vfunction28();
+	virtual void vfunction29();
+	virtual void vfunction30();
+	virtual void vfunction31();
+	virtual void vfunction32();
+	virtual void vfunction33();
+	virtual void vfunction34();
+	virtual void vfunction35();
+	virtual void vfunction36();
+	virtual void vfunction37();
+	virtual void vfunction38();
+	virtual void vfunction39();
+	virtual void vfunction40();
+	virtual void vfunction41();
+	virtual void vfunction42();
+	virtual void vfunction43();
+	virtual void vfunction44();
+	virtual void vfunction45();
+	virtual void vfunction46();
+	virtual void vfunction47();
+	virtual void vfunction48(const tString &s);
+	virtual void vfunction49(int a);
+};
+
+// HYPOTHESIS: the body of the function whose exception-frame prolog is 0x004c3581. It shows the
+// fleet given in the entry's controls, or clears them when there is none.
+// FUNCTION: STARFLEETOP 0x004c3581
+void tFleetEntry::fn_004c3581(int param_1)
+{
+	int nState = -1;
+	if (m_p118 == 0)
+		m_p118 = (tVisGroup *)fn_004c3703("ShipName", 0);
+	tObject_0042496f *pShip = (tObject_0042496f *)param_1;
+	if (pShip) {
+		nState = pShip->vfunction12();
+		m_n110 = *(int *)&pShip->field_0x4[0x18];
+		if (m_p118) {
+			m_p118->vfunction15(false);
+			tString sText = fn_004c24cf(pShip);
+			((fn_004c3581_button *)m_p118)->vfunction48(sText);
+			fn_004c352e(m_p144, sText);
+			tObject_0042496f *pFleet = (tObject_0042496f *)gObject_008e1060.fn_0042496f(m_n110);
+			if (pFleet) {
+				tObject_004274f4 *pOrders = gObject_0090be60->fn_004274f4(pFleet->field_0x60);
+				if (pOrders) {
+					if (m_p11c == 0)
+						m_p11c = (tVisGroup *)fn_004c3703("InFormation", 0);
+					if (m_p11c)
+						m_p11c->vfunction21(pOrders->fn_00525228(m_n110) != 0);
+				}
+			}
+		}
+	} else {
+		if (m_p118) {
+			((fn_004c3581_button *)m_p118)->vfunction49(0);
+			m_p118->vfunction15(true);
+		}
+		m_n110 = -1;
+	}
+	fn_004c36e0(nState);
 }
 
 // HYPOTHESIS: a member of tFleetEntry, from its place after tFleetEntry's functions; it sets

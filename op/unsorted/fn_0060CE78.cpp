@@ -2,6 +2,7 @@
 // Functions: 0x0060ce78 to 0x0060cfe2, 8 in op/UNITS.tsv
 #include "Tiger/tstring.h"
 #include "unsorted/tTexMgrBmp.h"
+#include "unsorted/fn_0052486f_Owner.h"
 #include "unsorted/tTexBmpZip.h"
 // HYPOTHESIS: the 0x1d4-byte object built by the constructor at 0x0060cfe2; neither RTTI nor the
 // symbol table names its class, and only its size is known from the allocation.
@@ -44,6 +45,14 @@ fn_0060ceba_Object::fn_0060ceba_Object(int param_1)
 fn_0060ceba_Object::fn_0060ceba_Object()
 {
 	field_00 = new fn_0060cfe2_Object;
+}
+
+// MATCH-ONLY: the cast names the object by the class 0x00524883 is claimed on.
+// FUNCTION: STARFLEETOP 0x0060cef7
+void fn_0060ceba_Object::fn_0060cef7()
+{
+	if ( field_00 )
+		((fn_0052486f_Owner*)field_00)->fn_00524883();
 }
 
 // FUNCTION: STARFLEETOP 0x0060cf03

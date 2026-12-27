@@ -26,3 +26,9 @@ void nSwitch::tAsyncDataHandler::fn_slot5( int32u arg1, int32u arg2 )
 {
 	field_b4->fn_slot2( arg1, arg2 );
 }
+
+// FUNCTION: STARFLEETOP 0x0071b660
+void nSwitch::tAsyncDataHandler::fn_0071b660( int32u arg )
+{
+	field_b4->fn_slot3( arg );
+}

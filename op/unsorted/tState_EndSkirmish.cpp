@@ -123,6 +123,11 @@ void tState_EndSkirmish::vfunction3()
 	}
 }
 
+// HYPOTHESIS: a global tState_EndSkirmish at 0x009170a8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00495f72
+// FUNCTION: STARFLEETOP 0x00495f68
+tState_EndSkirmish g_009170a8;
+
 // FUNCTION: STARFLEETOP 0x00495f88
 tState_EndSkirmish::tState_EndSkirmish()
 {

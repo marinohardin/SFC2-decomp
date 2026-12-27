@@ -1,5 +1,11 @@
 #include "unsorted/tAIWeaponOfficer.h"
 
+// FUNCTION: STARFLEETOP 0x00513d0f
+tObject_00513d0f::tObject_00513d0f()
+{
+	fn_00513d1b();
+}
+
 // FUNCTION: STARFLEETOP 0x00513d1b
 void tObject_00513d0f::fn_00513d1b()
 {

@@ -330,6 +330,20 @@ void tState_Multiplayer::fn_00472a28( const char *name )
     field_938 = value;
 }
 
+}	// namespace tState_Namespace_Multiplayer
+
+// HYPOTHESIS: the net control at 0x008f5b98.
+extern tNetControl g_008f5b98;
+
+// FUNCTION: STARFLEETOP 0x00472a84
+bool fn_00472a84()
+{
+	return g_008f5b98.fn_00432470() ? true : false;
+}
+
+namespace tState_Namespace_Multiplayer
+{
+
 // FUNCTION: STARFLEETOP 0x00472a94
 int tState_Multiplayer::fn_00472a94( int param_1 )
 {

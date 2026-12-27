@@ -17,21 +17,27 @@
 
 // HYPOTHESIS: six global std::strings; their names are not known.
 // MATCH-ONLY: each is an array of one, so that fn_005b6f26 returns its address by its name.
+// FUNCTION: STARFLEETOP 0x005b6c0c
 // FUNCTION: STARFLEETOP 0x005b6bd9
 std::string g_00c388a0[1] = NAME_00C388A0;
 
+// FUNCTION: STARFLEETOP 0x005b6c72
 // FUNCTION: STARFLEETOP 0x005b6c3f
 std::string g_00c38888[1] = NAME_00C38888;
 
+// FUNCTION: STARFLEETOP 0x005b6cd8
 // FUNCTION: STARFLEETOP 0x005b6ca5
 std::string g_00c38878[1] = NAME_00C38878;
 
+// FUNCTION: STARFLEETOP 0x005b6d3e
 // FUNCTION: STARFLEETOP 0x005b6d0b
 std::string g_00c38868[1] = NAME_00C38868;
 
+// FUNCTION: STARFLEETOP 0x005b6da4
 // FUNCTION: STARFLEETOP 0x005b6d71
 std::string g_00c38858[1] = NAME_00C38858;
 
+// FUNCTION: STARFLEETOP 0x005b6e0a
 // FUNCTION: STARFLEETOP 0x005b6dd7
 std::string g_00c38848[1] = NAME_00C38848;
 
@@ -39,6 +45,12 @@ std::string g_00c38848[1] = NAME_00C38848;
 #include "unsorted/c_auto_ptr.h"
 
 extern c_auto_ptr<c_005cf073_Object> g_00c38840;
+
+// HYPOTHESIS: the definition of the global at 0x00c38840; the compiler emits its initializer and
+// its atexit registration.
+// FUNCTION: STARFLEETOP 0x005b6e4c
+// FUNCTION: STARFLEETOP 0x005b6e3d
+c_auto_ptr<c_005cf073_Object> g_00c38840;
 
 // FUNCTION: STARFLEETOP 0x005b6e73
 c_005cf073_Object *fn_005b6e73()

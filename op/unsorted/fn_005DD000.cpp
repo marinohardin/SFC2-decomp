@@ -20,6 +20,10 @@ std::string g_00c389b0 = " -- Aus";
 // FUNCTION: STARFLEETOP 0x005dd12a
 std::string g_00c389a0 = "Universal";
 
+// HYPOTHESIS: a global std::string at 0x00c38990; its name is not known.
+// FUNCTION: STARFLEETOP 0x005dd1c3
+// FUNCTION: STARFLEETOP 0x005dd190
+std::string g_00c38990 = "Pers\xf6nlich";
 // HYPOTHESIS: a global std::string at 0x00c38980; its name is not known.
 // FUNCTION: STARFLEETOP 0x005dd229
 // FUNCTION: STARFLEETOP 0x005dd1f6

@@ -316,6 +316,16 @@ void c_0047f6b1_Owner::fn_0047f6b1()
 // HYPOTHESIS: returns the address of a global object at 0x00914190 (type unknown).
 extern char g_00914190[];
 
+namespace tState_Namespace_SingleCampaignSelector
+{
+
+// HYPOTHESIS: the state object at 0x00914190; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047f70a
+// FUNCTION: STARFLEETOP 0x0047f700
+tState_SingleCampaignSelector g_00914190;
+
+}
+
 // FUNCTION: STARFLEETOP 0x0047f720
 char *fn_0047f720()
 {

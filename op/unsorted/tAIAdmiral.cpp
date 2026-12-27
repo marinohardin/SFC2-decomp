@@ -147,6 +147,13 @@ void tAIAdmiral::fn_0051c18a()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0051c1e1
+void tAIAdmiral::fn_0051c1e1(void *pSlot)
+{
+	m_pb0 = (std::vector<fn_0051bfdc_Record> *)pSlot;
+	fn_0051bfdc();
+}
+
 // FUNCTION: STARFLEETOP 0x0051c1f3
 void tAIAdmiral::fn_0051c1f3(long aID)
 {

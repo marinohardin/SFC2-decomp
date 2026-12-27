@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseID.h"
@@ -38,6 +39,9 @@ fn_006fa320_object* fn_006fa320_object::fn_006fa320( unsigned int flags )
 }
 #pragma inline_depth()
 
+// HYPOTHESIS: a global of an unnamed class at 0x00c7f881; its name is not known.
+// FUNCTION: STARFLEETOP 0x006fa380
+fn_0074d41f_Object g_00c7f881;
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006fa3a0 is not defined in a unit yet.
 void fn_006fa3a0();
 

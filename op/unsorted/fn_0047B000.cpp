@@ -84,3 +84,8 @@ void tState_RunCampaign::fn_0047b260()
 	msg.fSpeed = (long)( reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_0047b1ec_byValue>( &fn_00427145_Owner::fn_00427145 ) )().field_12c;
 	gNetControl.mQueueMsg( &msg, 0x1f, -1, 0.0 );
 }
+
+// HYPOTHESIS: the campaign state at 0x00910da0; its name is not known.
+// FUNCTION: STARFLEETOP 0x0047b2c6
+// FUNCTION: STARFLEETOP 0x0047b2bc
+tState_ContCampaign g_00910da0;
