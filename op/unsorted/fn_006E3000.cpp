@@ -169,10 +169,10 @@ unsigned long tObject_006e3000::FUN_006e31b0()
 	}
 	return wait;
 }
-
+#define tRef_006e15b0_CONSTRUCTOR	// MATCH-ONLY: see the header
 #include "unsorted/tObject_006e3240.h"
-// The declarations that stood here and above the two inline bodies below are in that header, shared
-// with the units that fill such a buffer; the blank lines keep this unit's line numbers.
+// The declarations that stood here and the two inline bodies that stood below are in that header,
+// shared with the units that fill such a buffer; the blank lines keep this unit's line numbers.
 
 
 
@@ -360,12 +360,6 @@ void tObject_006e3240::FUN_006e3550(int param_1, unsigned short param_2)
 
 
 
-// HYPOTHESIS: the add half of the reference count; the exe inlines it.
-inline tObject_006e15b0* tObject_006e15b0::fn_addref()
-{
-	::InterlockedIncrement(&mRefCount);
-	return this;
-}
 
 
 
@@ -378,10 +372,16 @@ inline tObject_006e15b0* tObject_006e15b0::fn_addref()
 
 
 
-inline tRef_006e15b0::tRef_006e15b0(tObject_006e15b0* object)
-{
-	mPtr = object ? object->fn_addref() : 0;
-}
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006e3570
 tRef_006e15b0 tObject_006e3240::FUN_006e3570()

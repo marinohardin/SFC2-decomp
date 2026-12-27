@@ -3,9 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+// MATCH-ONLY: 0x006e1b60 calls the library's wmemmove (0x0055d15f), which VC6 expands there when it
+// sees the body in <wchar.h>; so that body gets another name here and the function is declared.
+#define wmemmove wmemmove_expanded
+#include <wchar.h>
+#undef wmemmove
+extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
+
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #include <xstring>
+
+// The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp.
+template <>
+bool std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Grow( size_type _N, bool _Trim );
 
 namespace std
 {
@@ -13,6 +23,7 @@ namespace std
 // the value in 0x006e1700 and 0x006e1840 as the original does; selectany keeps it one copy among
 // those the other units make.
 template<> __declspec(selectany) const string::size_type string::npos = (string::size_type)-1;
+template<> __declspec(selectany) const wstring::size_type wstring::npos = (wstring::size_type)-1;
 }
 
 #include <windows.h>
@@ -221,6 +232,8 @@ void fn_006e1660_object::fn_006e1680(const void *data, unsigned int size)
 #include <exception>
 #define fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: see the header
 #include "unsorted/fn_006e19b0_object.h"
+#define tRef_006e15b0_CONSTRUCTOR	// MATCH-ONLY: see the header
+#include "unsorted/tObject_006e3240.h"
 
 // HYPOTHESIS: the original loads both arguments before it pushes the first; this build pushes
 // the size before it loads the data.
@@ -286,18 +299,52 @@ long fn_006e19b0_object::fn_006e19e0(unsigned char width)
 	return 0;
 }
 
+// Replaces the text by the next length characters of the data.
+// HYPOTHESIS: the original expands _Grow in the append, this build calls it (the switch above the
+// includes; without it the unit emits a copy of 0x00403dae, and the wide form below expands it too).
+// With it expanded two things are left: the original stores the last zero of the erase through
+// [esi+eax], this build through [eax+esi], and it adds the length to the string's, this build the
+// string's to the length.
+// FUNCTION: STARFLEETOP 0x006e1a20
+void fn_006e19b0_object::fn_006e1a20(std::string& text, long length)
+{
+	text.erase();
+	text.append(static_cast<const char*>(fn_006e1700(length)), length);
+}
+
 // HYPOTHESIS: the original pushes the width before it copies this to esi; this build after.
 // FUNCTION: STARFLEETOP 0x006e1b40
-void fn_006e19b0_object::fn_006e1b40(void* text, unsigned char width)
+void fn_006e19b0_object::fn_006e1b40(std::string& text, unsigned char width)
 {
 	fn_006e1a20(text, fn_006e19e0(width));
 }
 
+// The same for a wide text; the length is in characters.
+// HYPOTHESIS: the original keeps the data's address on the stack, this build in ebp; and in the
+// append it adds the length to the string's, this build the string's to the length. An unsigned
+// length and the data in a variable give the same.
+// FUNCTION: STARFLEETOP 0x006e1b60
+void fn_006e19b0_object::fn_006e1b60(std::wstring& text, long length)
+{
+	text.erase();
+	text.append(static_cast<const wchar_t*>(fn_006e1700(length * sizeof(wchar_t))), length);
+}
+
 // HYPOTHESIS: as 0x006e1b40.
 // FUNCTION: STARFLEETOP 0x006e1c40
-void fn_006e19b0_object::fn_006e1c40(void* text, unsigned char width)
+void fn_006e19b0_object::fn_006e1c40(std::wstring& text, unsigned char width)
 {
 	fn_006e1b60(text, fn_006e19e0(width));
+}
+
+// Reads a length and hands out a copy of that many bytes.
+// HYPOTHESIS: as 0x006e1b40, and nothing else. An int width and the new object in a variable give
+// the same.
+// FUNCTION: STARFLEETOP 0x006e1c60
+tRef_006e15b0 fn_006e19b0_object::fn_006e1c60(unsigned char width)
+{
+	long length = fn_006e19e0(width);
+	return new tObject_006e15b0(fn_006e1700(length), length, false);
 }
 
 // The registry's root keys by number.
