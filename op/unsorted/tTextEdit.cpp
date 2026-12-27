@@ -5,6 +5,7 @@
 
 #include "unsorted/tTextEdit.h"
 #include "unsorted/tAsset.h"
+#include "unsorted/tSurface.h"
 #include "unsorted/fn_006868b0.h"
 #include "unsorted/tValueI.h"
 
@@ -12,6 +13,7 @@
 extern int g_00883600;
 extern int g_00c69cf4;
 extern c_00684c00 g_00c69c98;
+extern unsigned int g_00c69c94;	// HYPOTHESIS: a colour that replaces the control's own when set
 
 extern int fn_00692d40( const unsigned short *text, int font );
 
@@ -206,6 +208,33 @@ bool tTextEdit::fn_006978b0( int key, int *flag )
 	return false;
 }
 
+// HYPOTHESIS: the editing keys when a part of the text is selected. The arrows, home and end drop
+// the selection; backspace and delete set the flag that asks for 0x00697790.
+// FUNCTION: STARFLEETOP 0x00697a40
+bool tTextEdit::fn_00697a40( int key, int *flag )
+{
+	switch ( key )
+	{
+	case 28:
+		field_1da = field_1e0 = field_1d8;
+		return true;
+	case 29:
+		field_1d8 = field_1e0 = field_1da;
+		return true;
+	case 1:
+		field_1e0 = field_1d8 = field_1da = 0;
+		return true;
+	case 4:
+		field_1e0 = field_1d8 = field_1da = field_1b0.mStrLen();
+		return true;
+	case 8:
+	case 127:
+		*flag = 1;
+		return true;
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x00697b70
 bool tTextEdit::vfunction31( c_tListBox_Base_Event *event )
 {
@@ -280,6 +309,45 @@ void tTextEdit::vfunction46( tPoint pt )
 			field_1d8 = field_1e0;
 		if ( field_0C && !field_34.mIsEmpty() )
 			field_0C->vfunction32( &field_34 );
+	}
+}
+
+// HYPOTHESIS: fills the selected part of the text with the selection's colour.
+// FUNCTION: STARFLEETOP 0x00697e20
+void tTextEdit::fn_00697e20( const tRect *area )
+{
+	// The cast: the original tests the low byte of slot 10's result.
+	if ( field_1da != field_1d8 && (unsigned char)vfunction10() )
+	{
+		tSurface *surface = field_14;
+		unsigned int color = g_00c69c94;
+		if ( !color )
+			color = *(unsigned int *)field_150.field_00;
+		tRect rect = field_34;
+		rect.left += fn_00697470( field_1d8 ) + 3;
+		rect.right = field_34.left + fn_00697470( field_1da ) + 3;
+		rect.top = field_34.top + 3;
+		rect.bottom = field_34.bottom - 3;
+		if ( !( color & 0x80000000 ) )
+			color &= 0xff;
+		surface->fn_006755b0( (unsigned short)color, &rect, area, 1, 0, 0 );
+	}
+}
+
+// HYPOTHESIS: draws the caret, two pixels wide, when nothing is selected.
+// FUNCTION: STARFLEETOP 0x00697f10
+void tTextEdit::fn_00697f10( const tRect *area )
+{
+	if ( field_1da == field_1d8 )
+	{
+		unsigned int color = field_114.field_28[ 1 ];
+		int x = fn_00697470( field_1e0 ) + field_34.left + 2;
+		int top = field_34.top + 3;
+		int bottom = field_34.bottom - 3;
+		field_14->fn_006757f0( (unsigned short)( ( color & 0x80000000 ) ? color : ( color & 0xff ) ),
+			x, top, x, bottom, 1, area );
+		field_14->fn_006757f0( (unsigned short)( ( color & 0x80000000 ) ? color : ( color & 0xff ) ),
+			x + 1, top, x + 1, bottom, 1, area );
 	}
 }
 
