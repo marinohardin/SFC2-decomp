@@ -8,6 +8,7 @@
 #include "Switch/SwitchDirectory.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tLanguageTag.h"
+#include "unsorted/fn_00714cb0_elem.h"
 #include <set>
 #include <string>
 #include <utility>
@@ -293,6 +294,21 @@ inline tInterlockedType< long >::tInterlockedType( const long& value )
 }
 
 template class tInterlockedType< long >;
+
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit;
+// the explicit instantiation makes the unit emit it.
+// FUNCTION: STARFLEETOP 0x00722720
+template<>
+inline tConstSmartPtr< fn_00714cb0_elem >::tConstSmartPtr( const fn_00714cb0_elem* pObject ) :
+	fObject( const_cast< fn_00714cb0_elem* >( pObject ) )
+{
+	if( fObject )
+	{
+		fObject->AddRef();
+	}
+}
+
+template class tConstSmartPtr< fn_00714cb0_elem >;
 
 // FUNCTION: STARFLEETOP 0x00722740
 template<>
