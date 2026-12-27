@@ -14,17 +14,23 @@
 
 
 #include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
-// The class is in tTaskPrepareMatchedMission.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057a481_object.h"
+#include "unsorted/fn_00586017_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/tMatchedMission.h"
 
-
-
-
-
-
-
-
-
-
+// Returns one of the server's strings, chosen by the mission's hex.
+// HYPOTHESIS: the object at +0x3b4 is the matched mission, by the point at +0x60; the vector of
+// strings is the one fn_00585bde_owner.h places at the same offset.
+// FUNCTION: STARFLEETOP 0x00581e15
+std::string tTaskPrepareMatchedMission::fn_00581e15()
+{
+	int count = ( (std::vector< std::string >*)( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00586126() )->size();
+	int x = ( (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488() )->field_60.fn_0055f269();
+	int y = ( (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488() )->field_60.fn_005e8f21();
+	int index = x * y % count;
+	return ( *(std::vector< std::string >*)( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00586126() )[index];
+}
 
 // FUNCTION: STARFLEETOP 0x005822ae
 void tTaskPrepareMatchedMission::fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex )
