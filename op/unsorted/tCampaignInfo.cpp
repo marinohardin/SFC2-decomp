@@ -1,5 +1,8 @@
 #define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: StreamOut calls the out-of-line writes (0x0042a0fc, 0x0042a116)
+#include <stdlib.h>
 #include "unsorted/tCampaignInfo.h"
+#include "unsorted/fn_00402d77_Obj.h"
+#include "unsorted/tObject_0042772f.h"
 #include "Common/GenericFile.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
@@ -28,6 +31,74 @@ tCampaignInfo::tCampaignInfo()
       m_158(g_0085c9d0)
 {
     fObjectVersion = 3;
+}
+
+// Reads the campaign's file: the texts and numbers of the top section, then the "Missions" and
+// "Races" sections, whose entries fill the two lists.
+// MATCH-ONLY: the casts name the folded push_backs the original calls.
+// FUNCTION: STARFLEETOP 0x005486ff
+tCampaignInfo::tCampaignInfo(std::istream &in)
+    : tDatabaseObject(3),
+      m_48(""),
+      m_58(""),
+      m_68(""),
+      m_78(""),
+      m_88(""),
+      m_b8(0),
+      m_bc(0),
+      m_c0(0),
+      m_d4(""),
+      m_e4(""),
+      m_f4(0),
+      m_138(0),
+      m_13c(0),
+      m_140(0),
+      m_144(0),
+      m_148(g_0085c9d0),
+      m_158(g_0085c9d0)
+{
+    fObjectVersion = 3;
+
+    tGFSection file;
+    std::string value;
+    file.ReadStream(&in);
+
+    file.GetEntry("Name", &m_48, 0);
+    file.GetEntry("Description", &m_58, 0);
+    file.GetEntry("EarlyMapName", &m_68, 0);
+    file.GetEntry("MidMapName", &m_78, 0);
+    file.GetEntry("LateMapName", &m_88, 0);
+    m_d4 = m_48;
+
+    file.GetEntry("DifficultyLevel", &value, 0);
+    m_bc = atoi(value.c_str());
+    file.GetEntry("Era", &value, 0);
+    m_b8 = atoi(value.c_str());
+    file.GetEntry("TriggerPrestige", &value, 0);
+    m_c0 = atoi(value.c_str());
+    file.GetEntry("TriggerMission", &m_c4, 0);
+
+    tGFSection *section = file.FindSection("Missions");
+    if (section != 0)
+    {
+        for (tGFEntry *entry = section->GetFirstEntry(); entry != 0; entry = entry->GetNextEntry())
+        {
+            entry->GetEntryValue(&value, 0);
+            ((fn_00402d77_Obj *)&m_98)->fn_00402d77(value);
+        }
+    }
+
+    section = file.FindSection("Races");
+    if (section != 0)
+    {
+        for (tGFEntry *entry = section->GetFirstEntry(); entry != 0; entry = entry->GetNextEntry())
+        {
+            entry->GetEntryValue(&value, 0);
+            ((tObject_0042772f *)&m_a8)->fn_0042772f(atoi(value.c_str()));
+        }
+    }
+
+    file.GetEntry("ServerPassword", &m_f8, 0);
 }
 
 // The game's copy of tGFEntry's method lies among tCampaignInfo's code.
