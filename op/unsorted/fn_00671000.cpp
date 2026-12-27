@@ -77,7 +77,45 @@ public:
 	{
 		eraseRange( begin(), end() );
 	}
+	// MATCH-ONLY: one inline level more, at which VC6 leaves _Erase a call.
+	void	eraseRoot( _Nodeptr root )
+	{
+		_Erase( root );
+	}
+	// MATCH-ONLY: the library's range erase again, with _Erase called as in ~tNotifier.
+	void	eraseRangeCall( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				( (fn_004d1fcf_owner *)this )->fn_004d1d6f( ( (fn_004d1fcf_owner::iterator &)first )++ );
+		}
+		else
+		{
+			eraseRoot( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+		}
+	}
+	// MATCH-ONLY: the library's ~_Tree.
+	void	destroy()
+	{
+		eraseRangeCall( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
 };
+
+// MATCH-ONLY: the destructor of tNotifier's set, on the tree above.
+template<> inline std::_Tree<tNotifiee *, tNotifiee *, std::set<tNotifiee *>::_Kfn, std::less<tNotifiee *>, std::allocator<tNotifiee *> >::~_Tree()
+{
+	( (fn_00671410_tree *)this )->destroy();
+}
+
+#define TNOTIFIER_DESTRUCTOR_IN_UNIT 1
+#include "unsorted/tNotifier_dtor.h"	// 0x006711c0
 
 // HYPOTHESIS: the second argument is not used; the body passes only the first to each tNotifiee.
 // FUNCTION: STARFLEETOP 0x006712c0
