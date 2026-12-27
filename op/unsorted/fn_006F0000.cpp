@@ -3,7 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string's _Tidy at 0x005da20a is called by its claimed name
+#define FN_005DA180_STRING_LIBRARY_TRAITS	// MATCH-ONLY: for <vector>
 #include "unsorted/fn_006eed00_Object.h"
+#include "unsorted/fn_006f0280_object.h"
 #include <vector>
 
 extern WONAPI::BigInteger g_00c7f388;	// HYPOTHESIS: the number zero
@@ -49,6 +52,48 @@ public:
 	int		field_10;
 	char	field_14;
 };
+
+// Copies the bytes; with the flag it also steps over a sequence's tag (0x30) and its length.
+// HYPOTHESIS: not exact in two places: before the call to 0x005da242 the original loads ecx and then
+// pushes the size, this body the other way round, and it loads that ecx once, ahead of the branch
+// that leads to this call or to the first call of 0x005da20a.
+// FUNCTION: STARFLEETOP 0x006f0280
+fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bool flag )
+	: m_0x00( (const char*)data, size ), m_0x10( 0 ), m_0x14( true )
+{
+	// HYPOTHESIS: fn_006f04c0_object is this same class; two members are claimed under that name.
+	fn_006f04c0_object* reader = (fn_006f04c0_object*)this;
+	if ( flag && reader->fn_006f0370() == 0x30 )
+		reader->fn_006f04c0();
+}
+
+// Returns the next byte and steps over it; 0 at the end, which clears m_0x14.
+// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
+// loads ecx and then pushes the size, this body the other way round.
+// FUNCTION: STARFLEETOP 0x006f0370
+char fn_006f04c0_object::fn_006f0370()
+{
+	fn_006f0280_object* reader = (fn_006f0280_object*)this;
+	if ( reader->m_0x00.size() > reader->m_0x10 )
+		return reader->m_0x00._AtExpanded( reader->m_0x10++ );
+	reader->m_0x14 = false;
+	return 0;
+}
+
+// Returns the next byte without stepping over it; 0 at the end, which clears m_0x14.
+// HYPOTHESIS: not exact in the same pair of instructions as 0x006f0370.
+// FUNCTION: STARFLEETOP 0x006f0420
+char fn_006f0280_object::fn_006f0420()
+{
+	unsigned int index = m_0x10;
+	if ( m_0x00.size() > index )
+	{
+		const char& next = m_0x00._AtExpanded( index );
+		return next;
+	}
+	m_0x14 = false;
+	return 0;
+}
 
 // HYPOTHESIS: the test of the first byte's sign differs in one instruction (jge for the exe's jns).
 // FUNCTION: STARFLEETOP 0x006f04c0

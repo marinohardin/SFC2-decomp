@@ -6,6 +6,13 @@
 // class keeps the call to _Tidy (0x005da20a) under its name.
 void operator delete(void*) throw();
 
+// MATCH-ONLY: the switch is for a unit that also includes <vector>: char_traits and allocator are
+// then the library's own, and _XSTRING_ keeps <stdexcept> from declaring basic_string again.
+#ifdef FN_005DA180_STRING_LIBRARY_TRAITS
+#define _XSTRING_
+#include <xmemory>
+#endif
+
 // HYPOTHESIS: this copy's empty string, one zero character.
 extern const char g_007b4be4;
 
@@ -13,6 +20,7 @@ namespace std
 {
 	void _Xlen();
 	void _Xran();
+#ifndef FN_005DA180_STRING_LIBRARY_TRAITS
 	template <class T> struct char_traits
 	{
 		static void copy(T* _X, const T* _Y, unsigned int _N)
@@ -52,6 +60,7 @@ namespace std
 		}
 		void deallocate(void* _P, unsigned int) { operator delete(_P); }
 	};
+#endif
 	template <class C, class Tr = char_traits<C>, class A = allocator<C> > class basic_string
 	{
 	public:
@@ -62,6 +71,20 @@ namespace std
 		{
 			_TidyExpanded();
 			fn_006f21b0(_N, _C);
+		}
+#ifdef FN_005DA180_STRING_LIBRARY_TRAITS
+		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
+#endif
+		// MATCH-ONLY: the constructor from a buffer as 0x006f0280 expands it.
+		basic_string(const C* _S, unsigned int _N, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_TidyExpanded();
+			if (_Grow(_N, true))
+			{
+				_CopyExpanded(_Ptr, _S, _N);
+				_Eos(_N);
+			}
 		}
 		~basic_string()
 		{
@@ -129,6 +152,18 @@ namespace std
 			fn_006dc010();
 			return (_Ptr[_P0]);
 		}
+		// MATCH-ONLY: operator[] where 0x006f0370 expands _Freeze and all it calls but _Copy.
+		// HYPOTHESIS: the bound test is <=, not <: the original tests the index once, in the caller.
+		C& _AtExpanded(unsigned int _P0)
+		{
+			if (_Len <= _P0 || _Ptr == 0)
+				return ((C&)*_Nullstr());
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+				_GrowExpanded(_Len);
+			if (_Ptr != 0)
+				_Refcnt(_Ptr) = 0;
+			return (_Ptr[_P0]);
+		}
 	private:
 		void fn_006dc010();
 		static const C* _Nullstr() { return ((const C*)&g_007b4be4); }
@@ -153,35 +188,67 @@ namespace std
 			else if (_N < _Len)
 				_Len = _N;
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+			{
 				if (_N == 0)
 				{
 					_Tidy(true);
 					return (false);
 				}
-				else
-				{
-					fn_005da242(_N);
-					return (true);
-				}
-			if (_N == 0)
-			{
-				if (_Trim)
-					_Tidy(true);
-				else if (_Ptr != 0)
-					_Eos(0);
-				return (false);
 			}
 			else
 			{
-				if (_Trim && (0x1f < _Res || _Res < _N))
+				if (_N == 0)
 				{
-					_Tidy(true);
-					fn_005da242(_N);
+					if (_Trim)
+						_Tidy(true);
+					else if (_Ptr != 0)
+						_Eos(0);
+					return (false);
 				}
-				else if (!_Trim && _Res < _N)
-					fn_005da242(_N);
-				return (true);
+				if (_Trim)
+				{
+					if (_Res <= 0x1f && _Res >= _N)
+						return (true);
+					_Tidy(true);
+				}
+				else if (_Res >= _N)
+					return (true);
 			}
+			return (fn_005da242(_N), true);
+		}
+		// MATCH-ONLY: _Grow without trimming, _Tidy expanded in it.
+		bool _GrowExpanded(unsigned int _N)
+		{
+			if (max_size() < _N)
+				_Xlen();
+			if (_N < _Len)
+				_Len = _N;
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+			{
+				if (_N == 0)
+				{
+					_TidyExpanded(true);
+					return (false);
+				}
+			}
+			else
+			{
+				if (_N == 0)
+				{
+					if (_Ptr != 0)
+						_Eos(0);
+					return (false);
+				}
+				if (_Res >= _N)
+					return (true);
+			}
+			return (fn_005da242(_N), true);
+		}
+		// MATCH-ONLY: this header's char_traits::copy, for the units that see the library's own.
+		static void _CopyExpanded(C* _X, const C* _Y, unsigned int _N)
+		{
+			for (; 0 < _N; --_N, ++_X, ++_Y)
+				*_X = *_Y;
 		}
 		unsigned int max_size() const { return (unsigned int)-3; }
 		void _Eos(unsigned int _N) { Tr::assign(_Ptr[_Len = _N], C(0)); }
