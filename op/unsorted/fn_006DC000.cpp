@@ -201,11 +201,11 @@ fn_006dc510_Tree::iterator fn_006dc510_Tree::fn_006dc510( iterator _F, iterator 
 
 // HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d2e00 erases one element of; the subtree erase is
 // 0x006dd900. A second copy of 0x006d31e0.
-class fn_006dc5d0_Tree : public fn_006d2e00_tree
-{
-public:
-	iterator fn_006dc5d0( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dc5d0_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dc5d0
 fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator _L )
