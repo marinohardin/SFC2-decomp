@@ -17,9 +17,9 @@
 #include "Common/SmartPtr.h"
 #include "unsorted/tLanguageTag.h"
 
-// MATCH-ONLY: the smart pointers of tLanguageTag, whose names the symbol table gives two bodies the
-// linker shares, are specialized so that those two stay calls: the base's constructor (0x007227b0)
-// and the derived class's destructor (0x005d8703). The other members are the SDK's.
+// MATCH-ONLY: the base smart pointer of tLanguageTag, whose name the symbol table gives a body the
+// linker shares, is specialized so that its constructor (0x007227b0) stays a call. The other members
+// are the SDK's.
 template<> class tConstSmartPtr<tLanguageTag>
 {
 public:
@@ -45,10 +45,21 @@ public:
 	~tSmartPtr();
 };
 
-// MATCH-ONLY: the map whose name the symbol table gives the shared insert (0x00720ee0), specialized
-// with the library's types and that member only, so that it stays a call.
-namespace nDatabase { class tDatabaseObject; }
-typedef std::vector< nDatabase::tDatabaseObject* > fn_00720ee0_value;
+// MATCH-ONLY: the smart pointer to the requests and the pipes, whose class is not recovered, as the
+// class above under a name of its own; its destructor is 0x005d8703.
+class fn_00720b30_ptr : public tConstSmartPtr<tLanguageTag>
+{
+public:
+	fn_00720b30_ptr() {}
+	~fn_00720b30_ptr();
+};
+
+// MATCH-ONLY: the map of requests as 0x00720b30 inserts into it (0x00720ee0), specialized with the
+// library's types and that member only, so that it stays a call. The values are of a type of their
+// own: the symbol table names the insert for vectors of tDatabaseObject*, the name 0x00704720 calls
+// 0x007060e0 by.
+class fn_00720ee0_object;
+typedef std::vector< fn_00720ee0_object* > fn_00720ee0_value;
 namespace std
 {
 template<> class map< long, fn_00720ee0_value >
@@ -123,7 +134,7 @@ template<> fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _F, iter
 namespace std
 {
 template<> void _Distance( set<fn_00722310_elem>::iterator _F, set<fn_00722310_elem>::iterator _L, unsigned int& _N );
-template<> void _Construct( tSmartPtr<tLanguageTag>* _P, const tSmartPtr<tLanguageTag>& _V );
+template<> void _Construct( fn_00720b30_ptr* _P, const fn_00720b30_ptr& _V );	// 0x00722420
 }
 
 // HYPOTHESIS: a request for a connection's address that a thread waits on; the class is not
@@ -146,10 +157,10 @@ public:
 class fn_00720b30_pair
 {
 public:
-	fn_00720b30_pair( const long& key, const tSmartPtr<tLanguageTag>& value );
+	fn_00720b30_pair( const long& key, const fn_00720b30_ptr& value );
 
 	long first;
-	tSmartPtr<tLanguageTag> second;
+	fn_00720b30_ptr second;
 };
 
 // HYPOTHESIS: the map of requests by switch ID, with the nodes of the language tags' multimap, whose
@@ -160,10 +171,10 @@ public:
 	std::pair< iterator, iterator > fn_00721260( const long& _Kv );
 
 	// The library's operator[].
-	tSmartPtr<tLanguageTag>& operator[]( const long& _Kv )
+	fn_00720b30_ptr& operator[]( const long& _Kv )
 	{
-		fn_00720ee0_index::iterator _P = ( (fn_00720ee0_index*)this )->insert( (const fn_00720ee0_index::value_type&)fn_00720b30_pair( _Kv, tSmartPtr<tLanguageTag>() ) ).first;
-		return (tSmartPtr<tLanguageTag>&)(*_P).second;
+		fn_00720ee0_index::iterator _P = ( (fn_00720ee0_index*)this )->insert( (const fn_00720ee0_index::value_type&)fn_00720b30_pair( _Kv, fn_00720b30_ptr() ) ).first;
+		return (fn_00720b30_ptr&)(*_P).second;
 	}
 	// The library's erase by key.
 	size_type eraseKey( const long& _Kv )
@@ -177,6 +188,9 @@ public:
 };
 
 // Hands the address of a connection to the thread that asked for it.
+// HYPOTHESIS: every byte agrees; the differences are the names of the insert (0x00720ee0) and of the
+// smart pointer's destructor (0x005d8703), which the symbol table also gives to 0x007060e0 and
+// 0x00729470, the bodies their exact callers mean by them.
 // FUNCTION: STARFLEETOP 0x00720b30
 void nSwitch::tSwitchDirectory::fn_00720b30( long switchID, const std::string& address )
 {
@@ -210,17 +224,19 @@ public:
 	tElem* UcopyExpanded( const tElem* _F, const tElem* _L, tElem* _P )
 	{
 		for( ; _F != _L; ++_P, ++_F )
-			std::_Construct( _P, *_F );
+			std::_Construct( (fn_00720b30_ptr*)_P, (const fn_00720b30_ptr&)*_F );
 		return _P;
 	}
 	void UfillExpanded( tElem* _F, unsigned int _N, const tElem& _X )
 	{
 		for( ; 0 < _N; --_N, ++_F )
-			std::_Construct( _F, _X );
+			std::_Construct( (fn_00720b30_ptr*)_F, (const fn_00720b30_ptr&)_X );
 	}
 };
 
 // The library's vector::insert( iterator, const T& ) with the insert of n copies expanded for one.
+// HYPOTHESIS: every byte agrees; the difference is the name of the elements' _Construct (0x00722420),
+// which the symbol table also gives to 0x0072d100, the body 0x0072ae00 means by it.
 // FUNCTION: STARFLEETOP 0x00720d50
 fn_00720d50_vector::iterator fn_00720d50_vector::fn_00720d50( iterator _P, const tSmartPtr<nSwitch::tInterSwitchConnection>& _X )
 {
