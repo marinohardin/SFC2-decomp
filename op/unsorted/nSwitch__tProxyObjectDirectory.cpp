@@ -454,3 +454,137 @@ void nSwitch::tProxyObjectDirectory::fn_slot33( void )
 		( (fn_00724bb0_wrapper&)f_12c ).Delete();
 	}
 }
+
+#include "unsorted/nSwitch__tFindUniqueName.h"
+
+// MATCH-ONLY: the vector whose insert (0x007255c0) is claimed in unsorted/fn_00725000.cpp, as an
+// explicit specialization that only declares it: this unit is built for speed and would emit a copy
+// of the library's body.
+namespace std
+{
+template<> class vector< fn_00725a90_elem, allocator< fn_00725a90_elem > >
+{
+public:
+	typedef fn_00725a90_elem* iterator;
+	typedef unsigned int size_type;
+
+	void insert( iterator _P, size_type _M, const fn_00725a90_elem& _X );
+	iterator end() { return ( _Last ); }
+	void push_back( const fn_00725a90_elem& _X ) { insert( end(), 1, _X ); }
+
+protected:
+	char allocator;
+	iterator _First, _Last, _End;
+};
+}
+
+// MATCH-ONLY: the access pointer with the expansions of 0x00724d70: those of 0x00724bb0, but the
+// destructor expands the guard's constructor and calls its destructor.
+template< typename tnPtrType >
+class fn_00724d70_pointer
+{
+public:
+	fn_00724d70_pointer( fn_00724d70_pointer* )
+	{
+	}
+	__forceinline ~fn_00724d70_pointer()
+	{
+		fn_00724940_guard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+	__forceinline tnPtrType* operator->()
+	{
+		fn_00724250_guard guard( (tOptex*)&fAccess );
+		return fPointer;
+	}
+	__forceinline void Done()
+	{
+		fn_00724250_guard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		__forceinline ~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		tnPtrType*		fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	tAccess			fAccess;
+	tnPtrType*		fPointer;
+	const tWrapper*	fPointerGuard;
+};
+
+// MATCH-ONLY: the wrapper's inline members as 0x00724d70 expands them: Delete calls the vector's
+// deleting destructor (0x00725a30), which 0x00724bb0 expands. IsValid is fn_00724bb0_wrapper's: with
+// both on one class the compiler keeps the optex's address, which the original computes again.
+class fn_00724d70_wrapper
+{
+public:
+	__forceinline void Delete()
+	{
+		fPointerOptex.Enter();
+		if( fpPointer != NULL )
+		{
+			fpPointer->fn_00725a30( 1 );
+			fpPointer = NULL;
+		}
+		fPointerOptex.Leave();
+	}
+	__forceinline void SetPointer( fn_00725a90_owner* copy )
+	{
+		Delete();
+
+		fpPointer = copy;
+	}
+
+private:
+	fn_00725a90_owner*	fpPointer;
+	mutable tOptex		fPointerOptex;
+};
+
+// Asks the central directory for a name; while that directory or this switch's number is unknown,
+// keeps the name at +0x12c for slot 33. The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00724d70
+void nSwitch::tProxyObjectDirectory::fn_slot32( int32u arg )
+{
+	typedef std::vector< fn_00725a90_elem > iNames;
+	typedef fn_00724d70_pointer< iNames > iNamesPtr;
+	// MATCH-ONLY: Lock written out as in 0x00724940.
+	typedef iNamesPtr* (fn_0071bcf0_wrapper::*iNamesLock)( iNamesPtr* );
+	fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+
+	if( f_e0.Get() && f_c0 != -1 )
+	{
+		tFindUniqueName message( f_bc, 3 );
+		( (fn_00715500_Object*)&message.field_18 )->fn_00715500( arg );
+		tSwitch::fn_00713b20()->fn_00714020( f_e0.Get(), 2, &message );
+	}
+	else
+	{
+		fn_00724d70_wrapper& wrapper = (fn_00724d70_wrapper&)f_12c;
+		if( !( (fn_00724bb0_wrapper&)f_12c ).IsValid() )
+		{
+			wrapper.SetPointer( (fn_00725a90_owner*)new std::vector< tUniqueName > );
+		}
+		iNamesPtr names = ( ( (fn_0071bcf0_wrapper&)wrapper ).*(iNamesLock)lock )( &names );
+		names->push_back( *(const fn_00725a90_elem*)arg );
+		names.Done();
+	}
+}
