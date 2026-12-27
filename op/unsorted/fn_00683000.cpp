@@ -10,6 +10,17 @@
 
 void fn_00676a00( unsigned short* p );
 
+// MATCH-ONLY: the library tree's members that the original calls out of line, by the names their
+// addresses have; declared as specializations, so that VC6 calls them and emits no copy of them.
+typedef std::map< char, long >::_Imp fn_00613b70_tree;
+template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X );	// 0x00613b70
+template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
+template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
+template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
+template<> fn_006373b0_tree::_Pairib fn_006373b0_tree::insert( const value_type& _V );	// 0x00682c10
+template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
+template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V );	// 0x00683590
+
 // HYPOTHESIS: the original expands a 2-byte and a 4-byte swap here, the latter the body of
 // 0x00676a00; their names are not known.
 inline unsigned short fn_00683120_swap2( unsigned short v )
@@ -164,6 +175,148 @@ tStream& fn_00683230( tStream& s, c_00678500_members::vector& entries )
 		v.push_back( entry );
 	}
 	return s;
+}
+
+// Reads the map at +0x10 of c_00678500: the count, then each name and its value, each entry
+// inserted next to the one before it.
+// FUNCTION: STARFLEETOP 0x00683400
+tStream& fn_00683400( tStream& s, c_00678500_members::tree& map )
+{
+	unsigned int count;
+	fn_00683230_read( s, (int&)count );
+	map.erase( map.begin(), map.end() );
+	// MATCH-ONLY: the map by the library's type, whose insert is 0x00683590.
+	typedef std::map< tString, int, less_ss > named_map;
+	named_map& named = (named_map&)map;
+	named_map::iterator it = named.begin();
+	for ( unsigned int i = 0; i < count; i++ )
+	{
+		tString name;
+		int value;
+		fn_00683230_read( s >> name, value );
+		it = named.insert( it, named_map::value_type( name, value ) );
+	}
+	return s;
+}
+
+// MATCH-ONLY: reaches the protected rotations that the original shares between its trees.
+struct fn_00683590_rotate : public fn_00613b70_tree
+{
+	void	left( void* node ) { _Lrotate( (_Nodeptr)node ); }
+	void	right( void* node ) { _Rrotate( (_Nodeptr)node ); }
+};
+
+// MATCH-ONLY: the library's _Insert, which the original expands once in 0x00683590 and calls
+// (0x00682ed0) elsewhere in it.
+struct fn_00683590_access : public fn_006373b0_tree
+{
+	void	rotateLeft( _Nodeptr _X ) { ( (fn_00683590_rotate*)this )->left( _X ); }
+	void	rotateRight( _Nodeptr _X ) { ( (fn_00683590_rotate*)this )->right( _X ); }
+	iterator	insertNode( _Nodeptr _X, _Nodeptr _Y, const value_type& _V )
+	{
+		_Nodeptr _Z = _Buynode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		_Consval( &_Value( _Z ), _V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _V.first, _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateLeft( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateRight( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						rotateRight( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					rotateLeft( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( iterator( _Z ) );
+	}
+};
+
+// The library's insert next to a given place, for the map of names and values.
+// MATCH-ONLY: written as a specialization: it hands _Insert the head where op/xtree has other nodes,
+// and leaves the empty tree to the plain insert.
+// FUNCTION: STARFLEETOP 0x00683590
+template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V )
+{
+	if ( size() == 0 )
+		;
+	else if ( _P == begin() )
+	{
+		if ( key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
+			return ( ( (fn_00683590_access*)this )->insertNode( _Head, _P._Mynode(), _V ) );
+	}
+	else if ( _P == end() )
+	{
+		if ( key_compare( _Key( _Rmost() ), _Kfn()( _V ) ) )
+			return ( _Insert( _Nil, _Rmost(), _V ) );
+	}
+	else
+	{
+		iterator _S = _P;
+		( (fn_00684120_tree::iterator&)_S )._Dec();
+		if ( key_compare( _Key( _S._Mynode() ), _Kfn()( _V ) )
+			&& key_compare( _Kfn()( _V ), _Key( _P._Mynode() ) ) )
+		{
+			if ( _Right( _S._Mynode() ) == _Nil )
+				return ( _Insert( _Nil, _S._Mynode(), _V ) );
+			else
+				return ( _Insert( _Head, _P._Mynode(), _V ) );
+		}
+	}
+	return ( insert( _V ).first );
 }
 
 // HYPOTHESIS: a library tree with the erase and _Inc of the map of request queues; its _Erase is
