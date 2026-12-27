@@ -67,6 +67,18 @@ unsigned char tGLSprite::mSetImageData( const tGLPixFmt& pixFmt, tGLSurface *sur
 	return 1;
 }
 
+// FUNCTION: STARFLEETOP 0x006a6930
+int tGLSprite::mGetRefPtX()
+{
+	return field_48;
+}
+
+// FUNCTION: STARFLEETOP 0x006a6940
+int tGLSprite::mGetRefPtY()
+{
+	return field_4c;
+}
+
 // FUNCTION: STARFLEETOP 0x006a6950
 void tGLSprite::mSetRefPt( int x, int y )
 {

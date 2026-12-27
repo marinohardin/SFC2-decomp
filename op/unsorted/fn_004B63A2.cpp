@@ -2,6 +2,12 @@
 #include "unsorted/tState_Tactical.h"
 #include "unsorted/fn_00919f00_object.h"
 
+// HYPOTHESIS: the definition of the static object at 0x00919f00; the compiler emits its initializer
+// and its atexit registration.
+// FUNCTION: STARFLEETOP 0x004b63ac
+// FUNCTION: STARFLEETOP 0x004b63a2
+fn_00919f00_object g_00919f00;
+
 // The constructor of the static object at 0x00919f00.
 // FUNCTION: STARFLEETOP 0x004b63c2
 fn_00919f00_object::fn_00919f00_object()

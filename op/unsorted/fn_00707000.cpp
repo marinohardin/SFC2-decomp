@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_00571ade_pair.h"
 #define fn_007073a0_OPAQUE_INDEX	// MATCH-ONLY: the pair specialized below must not be instantiated yet
 #include "Common/Database/Database.h"
@@ -57,6 +58,10 @@ void* std::pair<const nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock>
 		::operator delete(this);
 	return this;
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fc99; its name is not known.
+// FUNCTION: STARFLEETOP 0x00707e10
+fn_0074d41f_Object g_00c7fc99;
 
 extern "C" int atexit(void (*func)(void));
 

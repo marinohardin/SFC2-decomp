@@ -4,10 +4,14 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Common/Exceptions/InvalidAccess.h"
+#include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fca1; its name is not known.
+// FUNCTION: STARFLEETOP 0x0070e5b0
+fn_0074d41f_Object g_00c7fca1;
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070e5d0 is not defined in a unit yet.
 void fn_0070e5d0();
 

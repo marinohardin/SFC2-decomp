@@ -178,6 +178,19 @@ fn_0060611f_iterator fn_0060611f_tree::fn_00606157(fn_0060611f_iterator first, f
 	return begin();
 }
 
+// HYPOTHESIS: a member of the tree's owner that erases every node.
+class fn_006061cb_owner : public fn_0060611f_tree
+{
+public:
+	void fn_006061cb();
+};
+
+// FUNCTION: STARFLEETOP 0x006061cb
+void fn_006061cb_owner::fn_006061cb()
+{
+	fn_00606157(begin(), end());
+}
+
 // FUNCTION: STARFLEETOP 0x006061df
 void fn_0060611f_tree::fn_006061df(fn_0060611f_node* root)
 {

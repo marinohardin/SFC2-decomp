@@ -47,8 +47,20 @@ iTruth tgVolume::operator<( const tgVolume &other ) const
 	return f_04 < other.f_04;
 }
 
+// The destructor is the compiler's own.
+// FUNCTION: STARFLEETOP 0x006210f0 ??1tgVolume@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x00621100
 twDir::twDir()
 {
 	f_8c = "";
 }
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of
+// ~tgVolume, claimed above. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006210f0( tgVolume *object )
+{
+	object->tgVolume::~tgVolume();
+}
+#pragma inline_depth()

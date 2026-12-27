@@ -67,6 +67,24 @@ const nDatabase::tID& fn_00558ddd_Object::fn_00558de5() const
 	return reinterpret_cast<const nStoredProcedureArguments::tSellShipRequest*>(m_10)->fn_0055e613();
 }
 
+#include "unsorted/fn_00591764_owner.h"
+
+// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
+class fn_00558ded_owner
+{
+public:
+	char m_00[0x10];
+	fn_00591764_owner m_10;
+
+	int * fn_00558ded();
+};
+
+// FUNCTION: STARFLEETOP 0x00558ded
+int * fn_00558ded_owner::fn_00558ded()
+{
+	return m_10.fn_00591764();
+}
+
 // FUNCTION: STARFLEETOP 0x00558df5
 char* fn_00558ddd_Object::fn_00558df5()
 {

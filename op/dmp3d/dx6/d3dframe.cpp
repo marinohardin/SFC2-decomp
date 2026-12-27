@@ -221,6 +221,23 @@ HRESULT CD3DFramework::CreateDirect3D( GUID* pDeviceGUID, DWORD dwFlags )
     return S_OK;
 }
 
+// FUNCTION: STARFLEETOP 0x006a80d0
+HRESULT WINAPI EnumZBufferFormatsCallback( DDPIXELFORMAT* pddpf, VOID* pddpfDesired )
+{
+    if( NULL == pddpf || NULL == pddpfDesired )
+        return D3DENUMRET_CANCEL;
+
+    if( pddpf->dwFlags == ((DDPIXELFORMAT*)pddpfDesired)->dwFlags )
+    {
+        memcpy( pddpfDesired, pddpf, sizeof(DDPIXELFORMAT) );
+
+        if( pddpf->dwZBufferBitDepth == 16 )
+            return D3DENUMRET_CANCEL;
+    }
+
+    return D3DENUMRET_OK;
+}
+
 // FUNCTION: STARFLEETOP 0x006a8110
 HRESULT CD3DFramework::CreateBuffers( DDSURFACEDESC2* pddsd, DWORD dwFlags )
 {

@@ -23,6 +23,17 @@ void fn_005d490d_owner::fn_005d490d()
 	g_00c3890c = 0;
 }
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005d4928 is not defined in a unit yet.
+void fn_005d4928();
+
+// FUNCTION: STARFLEETOP 0x005d491c
+void fn_005d491c()
+{
+	atexit(fn_005d4928);
+}
+
 // HYPOTHESIS: the two globals above are one std::auto_ptr (owner flag, then the pointer).
 // FUNCTION: STARFLEETOP 0x005d4943
 tServerStats *fn_005d4943()

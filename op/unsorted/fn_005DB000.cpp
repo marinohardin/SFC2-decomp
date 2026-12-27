@@ -86,6 +86,7 @@ public:
 struct fn_006cc530_record;
 unsigned long fn_006cc900( fn_006cc530_record* record );
 struct fn_006cc0f0_server;
+int fn_006cc910( fn_006cc0f0_server* server );
 char* fn_006cc8f0( fn_006cc0f0_server* server );
 char* fn_006cc920( fn_006cc0f0_server* server, char* key, char* fallback );
 int fn_006cc9e0( fn_006cc0f0_server* server, char* key, int fallback );
@@ -335,6 +336,12 @@ std::string fn_005db910_owner::fn_005db8d3()
 unsigned long fn_005db910_owner::fn_005db910()
 {
 	return fn_006cc900( m_00 );
+}
+
+// FUNCTION: STARFLEETOP 0x005db919
+unsigned long fn_005db910_owner::fn_005db919()
+{
+	return fn_006cc910( (fn_006cc0f0_server*)m_00 );
 }
 
 // FUNCTION: STARFLEETOP 0x005db922

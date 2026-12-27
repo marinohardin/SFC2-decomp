@@ -1,6 +1,26 @@
 // Unit:      unsorted/fn_005295BA.cpp
 // Functions: 0x005295ba to 0x0052975b, 8 in op/UNITS.tsv
 
+extern "C" int atexit(void (*func)(void));
+
+char* __fastcall fn_005295da(char* data);
+extern char g_0096ecf8[];
+
+// HYPOTHESIS: the dynamic initializer of the global at 0x0096ecf8, written as a function.
+// FUNCTION: STARFLEETOP 0x005295ba
+void fn_005295ba()
+{
+    fn_005295da(g_0096ecf8);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005295d0 is not defined in a unit yet.
+void fn_005295d0();
+
+// FUNCTION: STARFLEETOP 0x005295c4
+void fn_005295c4()
+{
+    atexit(fn_005295d0);
+}
 // HYPOTHESIS: a free __fastcall function that clears the object in ecx and returns it
 // (it may be a constructor; the class is not known).
 // FUNCTION: STARFLEETOP 0x005295da

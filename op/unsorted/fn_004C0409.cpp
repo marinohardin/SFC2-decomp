@@ -79,6 +79,7 @@ void tChargeRateBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tMusicVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c057b
 // FUNCTION: STARFLEETOP 0x004c0571
 tMinMaxFloat g_00925050;
 
@@ -96,6 +97,7 @@ void tMusicVolBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tSoundVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c060c
 // FUNCTION: STARFLEETOP 0x004c0602
 tMinMaxFloat g_00925078;
 
@@ -124,6 +126,7 @@ void tAmbientLightBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tVoiceVolBar's step value, by its place between that class's functions.
+// FUNCTION: STARFLEETOP 0x004c06cd
 // FUNCTION: STARFLEETOP 0x004c06c3
 tMinMaxFloat g_00925028;
 
@@ -135,6 +138,7 @@ void tVoiceVolBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tScrollSpeedBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0733
 // FUNCTION: STARFLEETOP 0x004c0729
 tMinMaxFloat g_00925000;
 

@@ -21,6 +21,12 @@ const char* tBaseException::GetFile() throw()
 	return fpFileName;
 }
 
+// FUNCTION: STARFLEETOP 0x006fd610
+int32 tBaseException::GetLineNumber() throw()
+{
+	return fLineNumber;
+}
+
 };
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.

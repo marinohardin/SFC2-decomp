@@ -11,6 +11,13 @@
 typedef int (*tVersionFunction)();
 typedef unsigned char (*tInfoFunction)( void **info, unsigned int *size );
 
+// FUNCTION: STARFLEETOP 0x006b58a0
+twDLLMgrBase::twDLLMgrBase()
+{
+	field_4 = 0;
+	field_8 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006b58c0
 unsigned char twDLLMgrBase::mInit( const char *path, const char *subPath, const char *pattern )
 {

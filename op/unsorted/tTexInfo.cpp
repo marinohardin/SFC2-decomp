@@ -41,6 +41,12 @@ unsigned char tTexInfo::mSetPaletteEntries(unsigned long start, unsigned long co
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x006b20c0
+unsigned char tTexInfo::mSetSurfaceDesc(const tGLPixFmt& format, unsigned int width, unsigned int height, long pitch, void* bits, const tGLRgbQuad* palette, unsigned int count)
+{
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006b20d0
 unsigned char tTexInfo::mSetProperties(int width, int height, const tGLRgbQuad* palette)
 {

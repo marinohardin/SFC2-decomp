@@ -38,6 +38,7 @@ tScrollBar::tScrollBar()
 	field_D8 = 5;
 }
 
+// FUNCTION: STARFLEETOP 0x004c81e5
 // FUNCTION: STARFLEETOP 0x004c8201
 tScrollBar::~tScrollBar()
 {

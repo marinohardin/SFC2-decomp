@@ -305,6 +305,11 @@ void tState_Namespace_Startup::tState_Startup::vfunction17(int *param_1)
     }
 }
 
+// HYPOTHESIS: a global at 0x00915590; its name is not known.
+// FUNCTION: STARFLEETOP 0x004847e8
+// FUNCTION: STARFLEETOP 0x004847de
+tState_Namespace_Startup::tState_Startup g_00915590;
+
 // The destructor is the compiler's own: the class declares none.
 // FUNCTION: STARFLEETOP 0x004847fe ??1tState_Startup@tState_Namespace_Startup@@UAE@XZ
 
