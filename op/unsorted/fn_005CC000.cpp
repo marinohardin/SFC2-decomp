@@ -137,6 +137,12 @@ void tNotifierAgent::fn_005cc742( const nSwitch::tUniqueName& name, int32 param_
 	fn_005cc7bd( notify );
 }
 
+// FUNCTION: STARFLEETOP 0x005cc7a9
+void tNotifierAgent::fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event )
+{
+	field_08->fn_00714020( field_04.Get(), 3, &event );
+}
+
 // FUNCTION: STARFLEETOP 0x005cc7bd
 void tNotifierAgent::fn_005cc7bd( const tNotify& notify )
 {

@@ -432,6 +432,23 @@ void fn_005d92b9_object::fn_005d96ac(node *n)
     }
 }
 
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d972e
+void fn_005d972e()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d973a
+void fn_005d973a()
+{
+    atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: a global at 0x00c38968 holding a byte flag and the dword after it, both cleared
 // by an inline constructor; its destructor (0x005d978b) tests the flag before releasing the
 // dword, like an owning pointer. The type's name is not known. The original's atexit destructor
