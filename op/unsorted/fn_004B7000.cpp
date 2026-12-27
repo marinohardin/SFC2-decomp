@@ -8,6 +8,8 @@
 #include "unsorted/tObject_00918888.h"
 #include "unsorted/tIndividualShipSystem.h"
 
+extern int g_009186bc;
+
 using namespace tState_Namespace_Tactical;
 
 // HYPOTHESIS: the 32-bit colour slot 17 of the surface below takes; only its four bytes are known.
@@ -209,6 +211,68 @@ void tState_Tactical::fn_004b723e(fn_004b70ac_Surface *surface)
 		remaining -= width;
 		row += width;
 	}
+}
+
+// fn_004afbeb stores the entity key followed by a tPoint4, for a total of
+// five words. fn_004ba05b calls it on field_44c for off-screen entities.
+// HYPOTHESIS: the draw routine reads the same tactical object, and
+// receives 32 bytes on the stack including a copy of the camera position.
+// Its return value is the selected element, or null.
+int *__fastcall fn_004b7509(tState_Tactical *state, int,
+	tGLSurface *surface, tEntity *entity, int *entry,
+	tPoint3 camera, tEntity *player, int selected);
+
+// MATCH-ONLY: follow ArrayAppend in fn_004B9000.cpp. ECX carries the object,
+// neither caller initializes EDX, and the callee does not use its incoming value.
+typedef int *(tState_Tactical::*fn_004b7430_Draw)(
+	tGLSurface *, tEntity *, int *, tPoint3, tEntity *, int);
+// FUNCTION: STARFLEETOP 0x004b7430
+void tState_Tactical::fn_004b7430(tGLSurface *surface)
+{
+	int *last = 0;
+	if (g_009186bc <= 0)
+		return;
+	tEntity *player = fn_004b720d();
+	if (!player)
+		return;
+	tPoint3 camera;
+	if (!((tCameraMgr *)gObject_00918888)->vfunction7(&camera))
+		return;
+	union
+	{
+		int *(__fastcall *entry)(tState_Tactical *, int,
+			tGLSurface *, tEntity *, int *, tPoint3, tEntity *, int);
+		fn_004b7430_Draw member;
+	} draw;
+	draw.entry = fn_004b7509;
+	int count = *(int *)&field_44c.m_data[4];
+	// MATCH-ONLY: the array base is observed before testing the count.
+	int *contacts = *(int *const volatile *)&field_44c.m_data[0];
+	if (count > 0)
+	{
+		int *entry = contacts;
+		// MATCH-ONLY: preserve the read of the cursor before the camera copy.
+		int *const volatile &current = entry;
+		for (int remaining = count; remaining; --remaining, entry += 5)
+		{
+			tEntity *entity = (tEntity *)*current;
+			if (entity->fClassification & 1)
+			{
+				int *drawn =
+					(this->*draw.member)(surface, entity, entry, camera, player, 0);
+				if (drawn)
+					last = drawn;
+			}
+		}
+	}
+	if (last)
+	{
+		tEntity *physical = (tEntity *)g_008e1060.fn_00424a24((tEntity *)*last);
+		(this->*draw.member)(surface, physical, last, camera, player, 1);
+		field_48d = 1;
+	}
+	else
+		field_48d = 0;
 }
 
 }	// namespace tState_Namespace_Tactical
