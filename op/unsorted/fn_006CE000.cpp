@@ -112,7 +112,7 @@ public:
 // (WONAPI::AsyncOp) and fn_006e0520_owner are one class under two names.
 // HYPOTHESIS: not exact: the original pushes the operation's size before it copies this to esi,
 // VC6 here after, as at 0x006d3b10. The same with this in a local, with the constructor's
-// parameters the other way round and with an inline operator new of the class.
+// parameters the other way round, with an inline operator new of the class and with *this in a reference.
 // FUNCTION: STARFLEETOP 0x006ceb80
 int fn_006ceb80_owner::fn_006ceb80(const fn_006cf290_object& address, int a2)
 {
@@ -122,7 +122,7 @@ int fn_006ceb80_owner::fn_006ceb80(const fn_006cf290_object& address, int a2)
 }
 
 // HYPOTHESIS: sends the data and gives the operation's result.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006ceb80.
+// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006ceb80. The same with the run in an inline helper.
 // FUNCTION: STARFLEETOP 0x006cec70
 int fn_006ceb80_owner::fn_006cec70(fn_0046de63_object* data, int a2)
 {
