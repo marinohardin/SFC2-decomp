@@ -6,6 +6,8 @@
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #include "unsorted/fn_006ed560_object.h"
 #include "unsorted/fn_006ee3d0_result.h"
+#include "unsorted/fn_006ee740_result.h"
+#include <string.h>
 
 // Sets the first string to eight 0xff bytes.
 // HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
@@ -71,6 +73,64 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 			m1048[i] ^= c;
 		}
 		fn_006ed940((const unsigned char*)m1048.c_str(), out + outPos);
+	}
+	return new fn_0046de63_object((const char*)out, length, true);
+}
+
+// Decrypts what 0x006ee3d0 made: blocks of eight bytes, each exclusive-ored with the block before
+// it, the data's length in front. An empty result when no key is set or the length cannot be right.
+// HYPOTHESIS: not exact in the registers and stack slots: the original keeps this in ebp and the data
+// in ebx, reads the length again from the block's first four bytes up to the last block, and places
+// the empty return after the first length test; this body keeps this in ebx and the length in ebp.
+// FUNCTION: STARFLEETOP 0x006ee740
+fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, long size)
+{
+	if (!m_0x10b0)
+		return 0;
+	if (size % 8 != 0 || size == 0)
+		return 0;
+
+	fn_006ee2e0();
+	unsigned char block[8];
+	fn_006ede10(data, block);
+	int i;
+	for (i = 0; i < m1048.size(); i++)
+	{
+		block[i] ^= m1048.fn_006dc010_at(i);
+		m1048[i] = data[i];
+	}
+
+	long length = *(long*)block;
+	if (length < 0 || length > size - 4 || (size > 12 && length < size - 12))
+		return 0;
+
+	unsigned char* out = 0;
+	if (length > 0)
+	{
+		out = new unsigned char[length];
+		memcpy(out, block + 4, length < 4 ? length : 4);
+	}
+
+	int inPos = 8;
+	int outPos = 4;
+	while (length - outPos >= 8)
+	{
+		fn_006ede10(data + inPos, out + outPos);
+		for (i = 0; i < m1048.size(); i++)
+		{
+			out[outPos + i] ^= m1048[i];
+			m1048[i] = data[inPos + i];
+		}
+		outPos += 8;
+		inPos += 8;
+	}
+
+	if (outPos < length && inPos < size)
+	{
+		fn_006ede10(data + inPos, block);
+		for (i = 0; i < m1048.size(); i++)
+			block[i] ^= m1048[i];
+		memcpy(out + outPos, block, length - outPos);
 	}
 	return new fn_0046de63_object((const char*)out, length, true);
 }

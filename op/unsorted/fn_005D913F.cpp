@@ -680,22 +680,22 @@ public:
 
 
 
-// HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
-// fn_0046de63_object, released by its inlined destructor. It may be the same type as
-// fn_006ee3d0_result.
-class fn_006ee740_result
-{
-public:
-    ~fn_006ee740_result();
+#include "unsorted/fn_006ee740_result.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_006ee740_result::~fn_006ee740_result()
-{
-    if (m00)
-        m00->FUN_0046de63();
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an object 0x006ed560 (763 bytes, in the SDK's code) fills from a byte buffer
 // and its length; 0x10b4 bytes, built by 0x006ed510, run over a buffer by 0x006ee3d0 and
