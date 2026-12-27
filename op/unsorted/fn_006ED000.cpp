@@ -174,3 +174,40 @@ void fn_006ed560_object::fn_006ed860( const unsigned long* in, int inIndex, unsi
 	out[outIndex] = right ^ m_0x1000[17];
 	out[outIndex + 1] = left;
 }
+
+// The four tables' mix of one word, for the rounds written out below.
+#define MIX( x ) ( ( ( m_0x0000[( (x) >> 24 ) & 0xff] + m_0x0400[( (x) >> 16 ) & 0xff] ) ^ m_0x0800[( (x) >> 8 ) & 0xff] ) + m_0x0c00[(x) & 0xff] )
+
+// Encrypts one block of eight bytes, the sixteen rounds written out.
+// FUNCTION: STARFLEETOP 0x006ed940
+void fn_006ed560_object::fn_006ed940(const unsigned char *in, unsigned char *out)
+{
+	unsigned long left = ( ( ( ( ( in[0] << 8 ) | in[1] ) << 8 ) | in[2] ) << 8 ) | in[3];
+	unsigned long right = ( ( ( ( ( in[4] << 8 ) | in[5] ) << 8 ) | in[6] ) << 8 ) | in[7];
+	left ^= m_0x1068;
+	right ^= MIX( left ) ^ m_0x106c;
+	left ^= MIX( right ) ^ m_0x1070;
+	right ^= MIX( left ) ^ m_0x1074;
+	left ^= MIX( right ) ^ m_0x1078;
+	right ^= MIX( left ) ^ m_0x107c;
+	left ^= MIX( right ) ^ m_0x1080;
+	right ^= MIX( left ) ^ m_0x1084;
+	left ^= MIX( right ) ^ m_0x1088;
+	right ^= MIX( left ) ^ m_0x108c;
+	left ^= MIX( right ) ^ m_0x1090;
+	right ^= MIX( left ) ^ m_0x1094;
+	left ^= MIX( right ) ^ m_0x1098;
+	right ^= MIX( left ) ^ m_0x109c;
+	left ^= MIX( right ) ^ m_0x10a0;
+	right ^= MIX( left ) ^ m_0x10a4;
+	left ^= MIX( right ) ^ m_0x10a8;
+	right ^= m_0x10ac;
+	*out++ = (unsigned char)( right >> 24 );
+	*out++ = (unsigned char)( right >> 16 );
+	*out++ = (unsigned char)( right >> 8 );
+	*out++ = (unsigned char)right;
+	*out++ = (unsigned char)( left >> 24 );
+	*out++ = (unsigned char)( left >> 16 );
+	*out++ = (unsigned char)( left >> 8 );
+	*out++ = (unsigned char)left;
+}
