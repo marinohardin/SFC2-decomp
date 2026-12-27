@@ -176,17 +176,17 @@ public:
 	char pad04[0x2c];
 };
 
-class fn_00725a90_owner
-{
-public:
-	void fn_00725a90();
-	fn_00725a90_owner* fn_00725a30(unsigned char flags);
+#include "unsorted/fn_00725a90_owner.h"
 
-	char pad00[4];
-	fn_00725a90_elem* first;
-	fn_00725a90_elem* last;
-	fn_00725a90_elem* end;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the vector of these elements is a std::vector; its allocator's construct copies an element with the library's _Construct,
 // out of line at 0x007259e0 (defined below under its table name).

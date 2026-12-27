@@ -215,3 +215,242 @@ void nSwitch::tProxyObjectDirectory::fn_slot11( int32u arg )
 	tObjectDirectory::fn_slot11( arg );
 	fn_slot33();
 }
+
+#include "unsorted/fn_0042a0e4_guard.h"
+#include "unsorted/fn_00717300_owner.h"
+#include "unsorted/fn_00725570_owner.h"
+#include "unsorted/fn_00725a90_owner.h"
+
+// MATCH-ONLY: tOptex under a name of its own, with the SDK's inline destructor in view: 0x00724940
+// expands it, the unit's other functions call the game's copy (0x004296c8).
+struct fn_00724940_optex
+{
+	struct tSharedInfo
+	{
+		int32u				fSpinCount;
+		long				fLockCount;
+		int32u				fThreadId;
+		long				fRecurseCount;
+		CRITICAL_SECTION	fCriticalSection;
+	};
+
+	__forceinline ~fn_00724940_optex()
+	{
+		if( fUse != 0 )
+		{
+			if( fUseCriticalSections && fpSharedInfo != NULL )
+				::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+			if( fEvent != NULL )
+				::CloseHandle( fEvent );
+			if( fFileMapping == NULL )
+			{
+				::operator delete( fpSharedInfo );
+			}
+			else
+			{
+				::UnmapViewOfFile( fpSharedInfo );
+				::CloseHandle( fFileMapping );
+			}
+		}
+	}
+
+	int32			fUse;
+	bool			fInitComplete;
+	bool			fUseCriticalSections;
+	void*			fEvent;
+	void*			fFileMapping;
+	tSharedInfo*	fpSharedInfo;
+};
+
+// MATCH-ONLY: tOptex::tGuard where the original expands the constructor and calls the destructor.
+class fn_00724940_guard
+{
+public:
+	__forceinline fn_00724940_guard( tOptex* optex ) : fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+	__forceinline ~fn_00724940_guard()
+	{
+		( (tOptex::tGuard*)this )->tGuard::~tGuard();
+	}
+
+private:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// MATCH-ONLY: the access pointer Lock (0x0071bcf0) builds, under a name of its own, with the
+// expansions of 0x00724940.
+template< typename tnPtrType >
+class fn_00724940_pointer
+{
+public:
+	fn_00724940_pointer( fn_00724940_pointer* )
+	{
+	}
+	__forceinline ~fn_00724940_pointer()
+	{
+		fn_00724250_guard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+	__forceinline tnPtrType* operator->()
+	{
+		fn_00724940_guard guard( (tOptex*)&fAccess );
+		return fPointer;
+	}
+
+private:
+	struct tWrapper
+	{
+		tnPtrType*		fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	fn_00724940_optex	fAccess;
+	tnPtrType*			fPointer;
+	const tWrapper*		fPointerGuard;
+};
+
+// MATCH-ONLY: the same with the expansions of 0x00724bb0.
+template< typename tnPtrType >
+class fn_00724bb0_pointer
+{
+public:
+	fn_00724bb0_pointer( fn_00724bb0_pointer* )
+	{
+	}
+	__forceinline ~fn_00724bb0_pointer()
+	{
+		fn_0042a0e4_guard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+	__forceinline tnPtrType* operator->()
+	{
+		fn_00724250_guard guard( (tOptex*)&fAccess );
+		return fPointer;
+	}
+	__forceinline void Done()
+	{
+		fn_00724250_guard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		__forceinline ~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		tnPtrType*		fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	tAccess			fAccess;
+	tnPtrType*		fPointer;
+	const tWrapper*	fPointerGuard;
+};
+
+// MATCH-ONLY: the wrapper's inline members as 0x00724bb0 expands them, under a name of their own.
+class fn_00724bb0_wrapper
+{
+public:
+	__forceinline bool IsValid() const
+	{
+		bool valid = false;
+		fPointerOptex.Enter();
+		if( fpPointer != NULL )
+			valid = true;
+		fPointerOptex.Leave();
+		return valid;
+	}
+	__forceinline void Delete()
+	{
+		fPointerOptex.Enter();
+		fn_00725a90_owner* pointer = fpPointer;
+		if( pointer != NULL )
+		{
+			pointer->fn_00725a90();
+			::operator delete( pointer );
+			fpPointer = NULL;
+		}
+		fPointerOptex.Leave();
+	}
+
+private:
+	fn_00725a90_owner*	fpPointer;
+	mutable tOptex		fPointerOptex;
+};
+
+// MATCH-ONLY: the map's iterator step, by the copy the original calls.
+template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
+{
+	( (fn_00725570_owner*)this )->fn_00725570();
+}
+
+// Forgets the central directory: every name another switch holds gets a message cache and is passed
+// to slot 32. The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00724940
+void nSwitch::tProxyObjectDirectory::fn_slot13( void )
+{
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef fn_00724940_pointer< iNames > iNamesPtr;
+	// MATCH-ONLY: Lock returns its pointer through a hidden argument; written out here, it can build
+	// the pointer class above in place.
+	typedef iNamesPtr* (fn_0071bcf0_wrapper::*iNamesLock)( iNamesPtr* );
+	fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+
+	iNamesPtr names = ( ( (fn_0071bcf0_wrapper&)f_e4 ).*(iNamesLock)lock )( &names );
+	tObjectDirectory::fn_slot13();
+	for( iNames::iterator it = names->begin(); it != names->end(); ++it )
+	{
+		fn_00727a40_owner* pNameInfo = it->second;
+		tSmartPtr<tAddress> address = pNameInfo->fn_00727a40();
+		if( ( (const fn_00717300_owner*)address.Get() )->fn_00717300() != f_c0 )
+		{
+			tSmartPtr<tAddress> newAddress = fn_slot15( *(const tUniqueName*)( (fn_00727a30_owner*)pNameInfo )->fn_00727a30(), (int32u)new tMessageCache, true, NULL );
+			fn_slot32( (int32u)( (fn_00727a30_owner*)pNameInfo )->fn_00727a30() );
+		}
+	}
+}
+
+// Once the central directory and this switch's number are known, passes each name kept at +0x12c to
+// slot 32 and deletes the list.
+// FUNCTION: STARFLEETOP 0x00724bb0
+void nSwitch::tProxyObjectDirectory::fn_slot33( void )
+{
+	typedef std::vector< tUniqueName > iNames;
+	typedef fn_00724bb0_pointer< iNames > iNamesPtr;
+	// MATCH-ONLY: Lock written out as in 0x00724940.
+	typedef iNamesPtr* (fn_0071bcf0_wrapper::*iNamesLock)( iNamesPtr* );
+	fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+
+	if( ( (fn_00724bb0_wrapper&)f_12c ).IsValid() && f_e0.Get() && f_c0 != -1 )
+	{
+		iNamesPtr names = ( ( (fn_0071bcf0_wrapper&)f_12c ).*(iNamesLock)lock )( &names );
+		for( iNames::iterator it = names->begin(); it != names->end(); ++it )
+		{
+			fn_slot32( (int32u)it );
+		}
+		names.Done();
+		( (fn_00724bb0_wrapper&)f_12c ).Delete();
+	}
+}
