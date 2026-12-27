@@ -6,13 +6,15 @@
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #define FN_005DA180_STRING_DEFAULT_CONSTRUCTOR	// MATCH-ONLY: for 0x006f1ae0
 #define FN_005DA180_STRING_FN_006F1000	// MATCH-ONLY: the string's members as 0x006f1980, 0x006f1ba0 and 0x006f1d30 expand them
+#define FN_005DA180_STRING_COPY_CONSTRUCTOR	// MATCH-ONLY: for 0x006f1f50
+#include <windows.h>
 #include "unsorted/fn_006f07e0_object.h"
 #include "unsorted/fn_006f1ae0_object.h"
 
 // HYPOTHESIS: packs the bytes into count words.
 void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex, int count );
 
-// HYPOTHESIS: makes a string of size bytes for 0x006f1ba0.
+// HYPOTHESIS: makes a seed for 0x006f1ba0; its body never reads the parameter.
 std::basic_string<unsigned char> fn_006f1f50( int size );
 
 // Turns the string's bytes into the block's sixteen words and empties the string.
@@ -74,4 +76,29 @@ void fn_006f1ae0_object::fn_006f1d30( std::basic_string<unsigned char>& bytes )
 		}
 		( (std::basic_string<char>&)bytes )._AtCalls( i++ ) = ( (std::basic_string<char>&)m_0xb8 )[m_0xc8++];
 	}
+}
+
+// HYPOTHESIS: a count, one more each time 0x006f1f50 makes a seed; its name is not known.
+extern LONG g_00c7f3ac;
+
+// Makes an eight-byte seed from the free disk space, the tick count, the time and a count.
+// FUNCTION: STARFLEETOP 0x006f1f50
+std::basic_string<unsigned char> fn_006f1f50( int size )
+{
+	std::basic_string<unsigned char> bytes( 8, 0 );
+	LONG count = InterlockedIncrement( &g_00c7f3ac );
+	DWORD sectorsPerCluster;
+	DWORD bytesPerSector;
+	DWORD freeClusters;
+	DWORD clusters;
+	GetDiskFreeSpaceA( 0, &sectorsPerCluster, &bytesPerSector, &freeClusters, &clusters );
+	clusters -= freeClusters;
+	__int64 value = ( clusters < freeClusters ? freeClusters : clusters ) * sectorsPerCluster * bytesPerSector;
+	DWORD ticks = GetTickCount();
+	( (WORD*)&value )[0] = ( (WORD*)&ticks )[1];
+	__int64 now;
+	GetSystemTimeAsFileTime( (FILETIME*)&now );
+	value = ( now ^ value ) + count;
+	bytes._AssignCalls( (const unsigned char*)&value, 8 );
+	return bytes;
 }

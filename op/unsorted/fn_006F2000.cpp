@@ -3,8 +3,12 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
+#define FN_005DA180_STRING_COPY_CONSTRUCTOR	// MATCH-ONLY: for 0x006f20b0
+#define FN_005DA180_STRING_FN_006F2000	// MATCH-ONLY: _Grow as 0x006f21b0 expands it
 #include <windows.h>
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/fn_006f1ae0_object.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -67,6 +71,36 @@ public:
 	fn_006f2630_object* field_0;
 	bool field_4;
 };
+
+// Makes a string of the number's eight bytes, low byte first.
+// HYPOTHESIS: not exact in the order of three instructions: before the call to __allshr the original
+// loads the shift count last, this body first.
+// FUNCTION: STARFLEETOP 0x006f20b0
+std::basic_string<char> fn_006f1ae0_object::fn_006f20b0( __int64 value )
+{
+	std::basic_string<char> bytes( 8, 0 );
+	for( int i = 0; i < 8; ++i )
+	{
+		bytes[i] = (char)value;
+		value >>= 8;
+	}
+	return bytes;
+}
+
+// HYPOTHESIS: not exact in one pair of instructions, as 0x006ee2e0: before the call to 0x005da242 the
+// original loads ecx and then pushes the size, this body the other way round.
+// FUNCTION: STARFLEETOP 0x006f21b0
+std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f21b0(unsigned int _N, char _C)
+{
+	if (_N == (unsigned int)-1)
+		_Xlen();
+	if (_Grow(_N, true))
+	{
+		std::char_traits<char>::assign(_Ptr, _N, _C);
+		_Eos(_N);
+	}
+	return (*this);
+}
 
 // HYPOTHESIS: not exact; the original ends in a jump to 0x006ce010, this body in a call and a return.
 // FUNCTION: STARFLEETOP 0x006f2560

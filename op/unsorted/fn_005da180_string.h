@@ -80,15 +80,19 @@ namespace std
 			: _Al(_Alloc)
 		{
 			_TidyExpanded();
-			fn_006f21b0(_N, _C);
+			// The cast is to the class that 0x006f21b0 is claimed with.
+			((basic_string<char>*)this)->fn_006f21b0(_N, (char)_C);
 		}
-#ifdef FN_005DA180_STRING_FN_006F0000
+#if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_COPY_CONSTRUCTOR)
+		// The casts are to the class that 0x006dbde0 is called with.
 		basic_string(const basic_string& _X)
 			: _Al(_X._Al)
 		{
 			_TidyExpanded();
-			fn_006dbde0(_X, 0, (unsigned int)-1);
+			((basic_string<char>*)this)->fn_006dbde0((const basic_string<char>&)_X, 0, (unsigned int)-1);
 		}
+#endif
+#if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006F1000) || defined(FN_005DA180_STRING_COPY_CONSTRUCTOR)
 		// HYPOTHESIS: assign( string, position, count ).
 		basic_string& fn_006dbde0(const basic_string& _X, unsigned int _P, unsigned int _M);
 #endif
@@ -131,7 +135,7 @@ namespace std
 			}
 			_Ptr = 0, _Len = 0, _Res = 0;
 		}
-		// HYPOTHESIS: assign( count, character ) of the unsigned char instantiation.
+		// HYPOTHESIS: assign( count, character ).
 		basic_string& fn_006f21b0(unsigned int _N, C _C);
 		basic_string& fn_005da0ed(const C* _S, unsigned int _M);
 		basic_string& fn_005da143(const C* _S, unsigned int _N);
@@ -174,8 +178,7 @@ namespace std
 			}
 			return (*this);
 		}
-		// HYPOTHESIS: assign( string, position, count ) and erase( position, count ).
-		basic_string& fn_006dbde0(const basic_string& _X, unsigned int _P, unsigned int _M);
+		// HYPOTHESIS: erase( position, count ).
 		basic_string& fn_006db9e0(unsigned int _P0, unsigned int _M);
 		// MATCH-ONLY: erase as 0x006f1ba0 expands it, with every call in it out of line.
 		basic_string& _EraseCalls(unsigned int _P0 = 0, unsigned int _M = (unsigned int)-1)
@@ -231,6 +234,16 @@ namespace std
 			return (_Ptr[_P0]);
 		}
 		unsigned int max_size() const;
+		// MATCH-ONLY: assign( pointer, count ) as 0x006f1f50 expands it, with _Grow called.
+		basic_string& _AssignCalls(const C* _S, unsigned int _N)
+		{
+			if (((basic_string<char>*)this)->fn_005da180(_N, true))
+			{
+				Tr::copy(_Ptr, _S, _N);
+				_Eos(_N);
+			}
+			return (*this);
+		}
 #endif
 		basic_string& assign(unsigned int _N, C _C)
 		{
@@ -341,7 +354,11 @@ namespace std
 			{
 				if (_N == 0)
 				{
+#ifdef FN_005DA180_STRING_FN_006F2000
+					_TidyExpanded(true);	// MATCH-ONLY: 0x006f21b0 expands this one _Tidy
+#else
 					_Tidy(true);
+#endif
 					return (false);
 				}
 			}
