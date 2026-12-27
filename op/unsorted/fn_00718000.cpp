@@ -7,11 +7,39 @@
 #include "Common/MemberCallback.h"
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include <ostream>
 
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00718590 is not defined in a unit yet.
 void fn_00718590();
+
+// MATCH-ONLY: the members of nSwitch::tAddress this function reads, which the class declares only
+// for units that define SWITCH_ADDRESS_MEMBERS, and as protected.
+struct fn_00718510_view
+{
+	int8u field_0[0x28];
+	int32u field_28;
+	int32u field_2c;
+	bool fTempAddress;
+};
+
+// FUNCTION: STARFLEETOP 0x00718510
+std::ostream& __cdecl fn_00718510( std::ostream& stream, const nSwitch::tAddress* address )
+{
+	const fn_00718510_view* view = (const fn_00718510_view*)address;
+
+	if( view->fTempAddress )
+	{
+		stream << "T" << view->field_28 << ":" << view->field_2c;
+	}
+	else
+	{
+		stream << view->field_28 << ":" << view->field_2c;
+	}
+
+	return stream;
+}
 
 // FUNCTION: STARFLEETOP 0x00718580
 void fn_00718580()

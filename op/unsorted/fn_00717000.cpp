@@ -157,3 +157,32 @@ int32u fn_00717300_owner::fn_00717440() const
 
 	return field_2c;
 }
+
+#include "Common/Callback.h"
+#include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+
+// The SDK defines this copy constructor inline; the copy made for the callback expands it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy )
+	: tConstSmartPtr<tnPtr>( copy )
+{}
+
+namespace nSwitch
+{
+
+// HYPOTHESIS: the result is the address of a tStatusChangeInfo whose third word is the callback
+// to tell; it is destroyed here.
+// FUNCTION: STARFLEETOP 0x007178f0
+void tAddress::fn_007178f0( long result )
+{
+	tStatusChangeInfo* info = (tStatusChangeInfo*)result;
+
+	if( info->field_8 != 0 )
+	{
+		( (tCallback<tStatusChangeInfo>*)info->field_8 )->Callback( *info );
+	}
+
+	delete info;
+}
+
+}

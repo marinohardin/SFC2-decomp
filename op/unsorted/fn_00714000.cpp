@@ -159,3 +159,11 @@ void fn_00714180_owner::fn_00714180()
 {
 	m_b4->vfunction20();
 }
+
+#include "unsorted/fn_005d8703_ptr.h"
+
+// FUNCTION: STARFLEETOP 0x00714190
+fn_005d8703_ptr nSwitch::tSwitch::fn_00714190( int32u switchID )
+{
+	return f_b8.Get()->fn_00720540( switchID );
+}

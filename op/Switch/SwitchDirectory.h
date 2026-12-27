@@ -32,6 +32,7 @@
 class fn_00714cb0_elem;
 namespace nSwitch { class tSwitchDirectory; class tInterSwitchConnection; }
 namespace nDataStore { class tBuffer; }
+class fn_005d8703_ptr;
 
 // RTTI at 0x007bb820. The constructor calls tRefCount at 0x0071d982.
 // Only the prefix of the virtual table needed for the default pipe is declared.
@@ -150,6 +151,8 @@ public:
 	void fn_0071faa0( const tAddress* destination, int flags, const nDataStore::tStreamable* object );
 	// HYPOTHESIS: it takes the header's two fields and the received bytes.
 	void fn_0071fd90( const tAddress& address, int32 param_2, const nDataStore::tBuffer& buffer );
+	// HYPOTHESIS: the lookup tSwitch::fn_00714190 passes its switch ID to.
+	fn_005d8703_ptr fn_00720540( int32u switchID );
 
 protected:
 	// Slot 0 is the deleting destructor. HYPOTHESIS: protected as in tRefCount.
