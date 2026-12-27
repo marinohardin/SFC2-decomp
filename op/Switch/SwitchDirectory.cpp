@@ -567,4 +567,78 @@ void nSwitch::tSwitchDirectory::fn_00720220()
 	}
 }
 
+// MATCH-ONLY: the count's postfix step down with SetVal (0x00722760) by its address, a call in the last
+// step of 0x00720250; VC6 would expand it.
+class fn_00720250_count : public tInterlockedScalar< unsigned long >
+{
+public:
+	unsigned long Decrement()
+	{
+		tResourceGuard::tGuard guard( fResourceGuard );
+
+		unsigned long (fn_00720250_count::*setVal)( const unsigned long& ) = &fn_00720250_count::SetVal;
+		unsigned long prevValue = GetVal();
+		( this->*setVal )( prevValue - 1 );
+		return( prevValue );
+	}
+};
+
+// The callback for a received packet: it hands the packet to the object directory when its address
+// names this switch or none, and otherwise passes it on through that switch's connection.
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00720250
+void nSwitch::tSwitchDirectory::fn_00720250( long value )
+{
+	tPacket* packet = (tPacket*)value;
+
+	field_10++;
+	try
+	{
+		const fn_00717300_owner* address = (const fn_00717300_owner*)&packet->field_8;
+
+		address->fn_00717300();
+		int32u localSwitchID = ( (const fn_00722760_scalar&)field_30 ).fn_007226f0();
+		if( address->fn_00717300() != localSwitchID && address->fn_00717300() != -1 )
+		{
+			// MATCH-ONLY: the conversion by its address, as in 0x0071faa0.
+			bool (tInterlockedType< bool >::*isSet)() const = &tInterlockedType< bool >::operator bool;
+			if( ( fCentralSwitch.*isSet )() )
+			{
+				// MATCH-ONLY: Lock's hidden argument written out, as in 0x0071f640.
+				typedef fn_0071faa0_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071faa0_pointer* );
+				fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+				fn_0071faa0_pointer pSwitchDir = ( ( (fn_0071bcf0_wrapper&)field_58 ).*(iPipesLock)lock )( &pSwitchDir );
+				if( !( address->fn_00717300() < pSwitchDir->size() ) )
+				{
+					nException::tValidationFailed failed( "packet->fAddress.GetSwitchID() < pSwitchDir->size()", __FILE__, 450 );
+					failed.ReportException();
+				}
+
+				tConstSmartPtr< tInterSwitchConnection > connection( pSwitchDir->begin()[ address->fn_00717300() ] );
+				pSwitchDir.Done();
+				if( !connection.Get() )
+					nLog::report( nLog::error << "Packet routed to a closed connection, packet thrown out" );
+				else
+					const_cast< tInterSwitchConnection* >( connection.Get() )->vfunction8( packet->field_8, packet->field_50, &packet->field_54 );
+			}
+			else
+			{
+				nException::tValidationFailed failed( "false", __FILE__, 470 );
+				failed.ReportException();
+			}
+		}
+		else
+			( (tObjectDirectory*)field_50.Get() )->fn_slot18( packet->field_8, packet->field_50, &packet->field_54 );
+	}
+	catch( ... )
+	{
+		// The original expands SetVal in this step only.
+		delete packet;
+		field_10--;
+		throw;
+	}
+	delete packet;
+	( (fn_00720250_count&)field_10 ).Decrement();
+}
+
 }
