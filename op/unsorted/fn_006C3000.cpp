@@ -204,3 +204,325 @@ void fn_006c3a40(int chat)
 		fn_006c1560((fn_006c1510_pool *)state[0x390 / 4]);
 	}
 }
+
+void fn_006c15e0(fn_006c1510_pool *pool, void *element);
+
+// HYPOTHESIS: one queued callback, the 24-byte element of the pool at +0x390.
+struct fn_006c3f80_entry
+{
+	int type;
+	void *callback;
+	void *args;
+	void *param;
+	int id;
+	char *channel;
+};
+
+// HYPOTHESIS: a callback's arguments are read here as an array of 32-bit words, `from` the
+// caller's and `to` the queued copy. Each macro makes the copy own what one word points to.
+union fn_006c3f80_word
+{
+	int number;
+	char *text;
+	char **texts;
+	int *numbers;
+	void *block;
+};
+
+#define FN_006C3F80_BEGIN \
+	fn_006c3f80_word *from = (fn_006c3f80_word *)args; \
+	fn_006c3f80_word *to = (fn_006c3f80_word *)data.args;
+
+#define FN_006C3F80_FAIL \
+	{ \
+		free(to); \
+		free(data.channel); \
+		return 0; \
+	}
+
+#define FN_006C3F80_STRING(word) \
+	if (from[word].text) { \
+		to[word].text = _strdup(from[word].text); \
+		if (!to[word].text) \
+			FN_006C3F80_FAIL \
+	}
+
+#define FN_006C3F80_BLOCK(word) \
+	if (from[word].block) { \
+		to[word].block = malloc(28); \
+		if (!to[word].block) \
+			FN_006C3F80_FAIL \
+		memcpy(to[word].block, from[word].block, 28); \
+	}
+
+#define FN_006C3F80_STRINGS(word, count) \
+	if (!from[word].texts) \
+		to[word].texts = NULL; \
+	else { \
+		to[word].texts = (char **)malloc(from[count].number * sizeof(char *)); \
+		if (!to[word].texts) \
+			FN_006C3F80_FAIL \
+		for (int i = 0; i < from[count].number; i++) { \
+			if (!from[word].texts[i]) \
+				to[word].texts[i] = NULL; \
+			else { \
+				to[word].texts[i] = _strdup(from[word].texts[i]); \
+				if (!to[word].texts[i]) { \
+					for (i--; i >= 0; i--) \
+						free(to[word].texts[i]); \
+					free(to[word].texts); \
+					FN_006C3F80_FAIL \
+				} \
+			} \
+		} \
+	}
+
+#define FN_006C3F80_INTS(word, count) \
+	if (from[count].number > 0) { \
+		int length = from[count].number * sizeof(int); \
+		to[word].numbers = (int *)malloc(length); \
+		if (!to[word].numbers) \
+			FN_006C3F80_FAIL \
+		memcpy(to[word].numbers, from[word].numbers, length); \
+	}
+
+// FUNCTION: STARFLEETOP 0x006c3f80
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size)
+{
+	fn_006c3f80_entry data;
+	memset(&data, 0, sizeof(data));
+	data.type = type;
+	data.callback = callback;
+	data.args = malloc(size);
+	if (!data.args)
+		return 0;
+	memcpy(data.args, args, size);
+	data.param = param;
+	data.id = id;
+	if (!channel)
+		data.channel = NULL;
+	else {
+		int length = strlen(channel) + 1;
+		data.channel = (char *)malloc(length);
+		if (!data.channel) {
+			free(data.args);
+			return 0;
+		}
+		memcpy(data.channel, channel, length);
+	}
+	switch (data.type) {
+	case 0: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		break;
+	}
+	case 1: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		break;
+	}
+	case 2: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 3: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 4: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		break;
+	}
+	case 5: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		break;
+	}
+	case 6: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 7: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(3)
+		FN_006C3F80_STRING(4)
+		break;
+	}
+	case 8: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		break;
+	}
+	case 9: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 10: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_BLOCK(1)
+		break;
+	}
+	case 11: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 12: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		break;
+	}
+	case 13:
+		break;
+	case 14: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(2)
+		FN_006C3F80_STRING(3)
+		break;
+	}
+	case 15: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRINGS(2, 1)
+		FN_006C3F80_STRINGS(3, 1)
+		FN_006C3F80_INTS(4, 1)
+		break;
+	}
+	case 16: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 17: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		break;
+	}
+	case 18: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_BLOCK(2)
+		break;
+	}
+	case 19: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(3)
+		break;
+	}
+	case 20: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRINGS(3, 2)
+		FN_006C3F80_INTS(4, 2)
+		break;
+	}
+	case 21: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		FN_006C3F80_STRING(3)
+		FN_006C3F80_STRING(4)
+		FN_006C3F80_STRINGS(6, 5)
+		break;
+	}
+	case 22: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		FN_006C3F80_STRING(3)
+		break;
+	}
+	case 23: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		FN_006C3F80_STRING(3)
+		FN_006C3F80_STRING(4)
+		break;
+	}
+	case 24: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		break;
+	}
+	case 25: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRINGS(3, 2)
+		break;
+	}
+	case 26: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		break;
+	}
+	case 27: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		break;
+	}
+	case 28: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRINGS(2, 1)
+		FN_006C3F80_INTS(3, 1)
+		break;
+	}
+	case 29: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(0)
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		FN_006C3F80_STRING(3)
+		break;
+	}
+	case 30: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRINGS(3, 2)
+		FN_006C3F80_STRINGS(4, 2)
+		break;
+	}
+	case 31: {
+		FN_006C3F80_BEGIN
+		FN_006C3F80_STRING(1)
+		FN_006C3F80_STRING(2)
+		FN_006C3F80_STRINGS(4, 3)
+		FN_006C3F80_STRINGS(5, 3)
+		break;
+	}
+	default:
+		break;
+	}
+	fn_006c15e0((fn_006c1510_pool *)((int *)chat)[0x390 / 4], &data);
+	return 1;
+}
+
+#undef FN_006C3F80_BEGIN
+#undef FN_006C3F80_FAIL
+#undef FN_006C3F80_STRING
+#undef FN_006C3F80_BLOCK
+#undef FN_006C3F80_STRINGS
+#undef FN_006C3F80_INTS

@@ -145,7 +145,7 @@ long fn_006c23c0(const char *server, long port, const char *nick, const char *us
 void fn_006c2d30(int *object);
 int *fn_006c32c0(int *object);
 int fn_006c26b0(int chat, int *message);
-void fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
 void fn_006c6000(int chat);
 int fn_006c5330(int chat, int id);
 
