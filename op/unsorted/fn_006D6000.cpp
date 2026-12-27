@@ -194,15 +194,21 @@ void fn_006d5c50_owner::fn_006d6630( long now, long delay )
 	fn_006d6230();
 }
 
-// HYPOTHESIS: a counted pointer at +0x5c, read under the lock at +8; the class is not known.
+#include "unsorted/fn_006dcc50_Tree.h"
+
+// HYPOTHESIS: a counted pointer at +0x5c, read and set under the lock at +8, and a tree with a place
+// in it, as fn_006d5300_owner of fn_006D5000.cpp has them; whether it is that class is not known.
 class fn_006d6780_owner
 {
 public:
 	fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780();
+	void fn_006d67d0( fn_0046de63_Object* object );
 
 	char m_00[ 0x8 ];
 	CRITICAL_SECTION field_08;
-	char m_20[ 0x5c - 0x20 ];
+	char m_20[ 0x44 - 0x20 ];
+	fn_006dcc50_Tree field_44;
+	fn_006dcc50_Tree::iterator field_58;
 	fn_006d4b60_ref< fn_0046de63_Object > field_5c;
 };
 
@@ -211,6 +217,16 @@ fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780_owner::fn_006d6780()
 {
 	fn_006e0530_lock lock( &field_08 );
 	return field_5c;
+}
+
+// Sets the counted pointer, empties the tree and puts the place back at its beginning.
+// FUNCTION: STARFLEETOP 0x006d67d0
+void fn_006d6780_owner::fn_006d67d0( fn_0046de63_Object* object )
+{
+	fn_006e0530_lock lock( &field_08 );
+	field_5c.set( object );
+	field_44.clear();
+	field_58 = field_44.begin();
 }
 
 // HYPOTHESIS: the SDK library match names 0x006d6b60 ~map of map<char, eMapObjectType>. Its erase

@@ -6,9 +6,13 @@
 #include <list>
 #include <time.h>
 
+#define TREF_006E15B0_EXPANDED
+#define FN_006EE3D0_RESULT_EXPANDED
 #include "unsorted/fn_006d43f0_object.h"
 #include "unsorted/fn_006d4450_object.h"
+#include "unsorted/fn_006ed560_object.h"
 #include "unsorted/fn_006eedf0_owner.h"
+#include "unsorted/tObject_006e3240.h"
 
 // HYPOTHESIS: an object with an expiry, taken from the one at +8 and shortened by +0x1c0, and a
 // second one at +0x10; the names, and the class of the member at +0x18 beyond its flag, are unknown.
@@ -72,6 +76,57 @@ bool fn_006d7690_owner::fn_006d7690( fn_006d43f0_object* object )
 		}
 	}
 	return false;
+}
+
+// HYPOTHESIS: a session that runs its messages through a keyed object. fn_006d5300_item of
+// fn_006D5000.cpp has its time of last use at the same place; whether it is that class is not known.
+class fn_006d7a50_owner
+{
+public:
+	int fn_006d7a50( tRef_006e15b0& message );
+
+	char	m_00[ 0x8 ];
+	int	field_08;	// HYPOTHESIS: the kind: 0 and 3 leave a message as it is, 1 numbers it
+	unsigned char	field_0c;	// the size of the length in front of a message
+	unsigned short	field_0e;
+	char	m_10[ 0x2 ];
+	unsigned short	field_12;	// the number of the last message
+	fn_006ed560_object	field_14;
+	int	field_10c8;	// when it was last used
+};
+
+// Replaces a message by its keyed form: the length, the byte 12, for kind 1 the word at +0x0e, and
+// what the keyed object makes of the rest, which kind 1 numbers first.
+// HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
+// call the members where they are claimed.
+// HYPOTHESIS: not exact: as in 0x006d73b0, the original pushes the argument of its first call before
+// it moves this into esi, here after; and the scorer knows the callee 0x006e33f0 under a library's
+// name as well as under the claimed one.
+// FUNCTION: STARFLEETOP 0x006d7a50
+int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
+{
+	field_10c8 = time( 0 );
+	if( field_08 == 0 || field_08 == 3 )
+		return 0;
+	WONAPI::WriteBuffer out( field_0c );
+	reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33f0( 12 );
+	WONAPI::WriteBuffer numbered( 0 );
+	const char* data = (const char*)( message.mPtr ? message.mPtr->m08 : 0 ) + field_0c;
+	unsigned short size = ( message.mPtr ? message.mPtr->m0c : 0 ) - field_0c;
+	if( field_08 == 1 )
+	{
+		reinterpret_cast< tObject_006e3240& >( out ).FUN_006e3420( field_0e );
+		reinterpret_cast< tObject_006e3240& >( numbered ).FUN_006e3420( ++field_12 );
+		reinterpret_cast< tObject_006e3240& >( numbered ).FUN_006e33b0( data, size );
+		data = reinterpret_cast< tObject_006e3240& >( numbered ).m10;
+		size = reinterpret_cast< tObject_006e3240& >( numbered ).m0c;
+	}
+	fn_006ee3d0_result result = field_14.fn_006ee3d0( (long)data, size );
+	if( !result.m00 )
+		return 100068;
+	reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33b0( (const void*)result.m00->m08, result.m00->m0c );
+	message = reinterpret_cast< tObject_006e3240& >( out ).FUN_006e3570();
+	return 0;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

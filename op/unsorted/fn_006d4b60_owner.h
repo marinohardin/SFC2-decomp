@@ -50,6 +50,16 @@ public:
 			m_00 = object ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 ), object ) : 0;
 		}
 	}
+	// The assignment where the original expands the release.
+	void set( T* object )
+	{
+		if( m_00 != object )
+		{
+			if( m_00 )
+				release( m_00 );
+			m_00 = addref( object );
+		}
+	}
 	static void release( T* object )
 	{
 		if( ::InterlockedDecrement( reinterpret_cast< LONG* >( object ) + 1 ) <= 0 )

@@ -378,12 +378,12 @@ template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P )
 	return ( _P );
 }
 
-// HYPOTHESIS: as 0x006dc2f0, for that tree; the subtree erase is 0x006dd940.
-class fn_006dcc50_Tree : public fn_006dc870_tree
-{
-public:
-	iterator fn_006dcc50( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dcc50_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dcc50
 fn_006dcc50_Tree::iterator fn_006dcc50_Tree::fn_006dcc50( iterator _F, iterator _L )
