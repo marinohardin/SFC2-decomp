@@ -4,7 +4,7 @@
 // HYPOTHESIS: a second copy of the basic_string<char> members, whose traits copy character by
 // character and whose _Grow calls its own _Copy (0x005da242). A reduced stand-in of the standard
 // class keeps the call to _Tidy (0x005da20a) under its name.
-void operator delete(void*);
+void operator delete(void*) throw();
 
 // HYPOTHESIS: this copy's empty string, one zero character.
 extern const char g_007b4be4;
@@ -52,9 +52,36 @@ namespace std
 		}
 		void deallocate(void* _P, unsigned int) { operator delete(_P); }
 	};
-	template <class C, class Tr, class A> class basic_string
+	template <class C, class Tr = char_traits<C>, class A = allocator<C> > class basic_string
 	{
 	public:
+		// MATCH-ONLY: the constructor and the destructor as 0x006eead0 expands them; they use
+		// _TidyExpanded because the _Tidy below is called out of line.
+		basic_string(unsigned int _N, C _C, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_TidyExpanded();
+			fn_006f21b0(_N, _C);
+		}
+		~basic_string()
+		{
+			_TidyExpanded(true);
+		}
+		// MATCH-ONLY: _Tidy with the count byte's address in a local, as 0x006eef80 has it.
+		void _TidyExpanded(bool _Built = false)
+		{
+			if (_Built && _Ptr != 0)
+			{
+				C* _Block = _Ptr - 1;
+				if (_Refcnt(_Ptr) != 0)
+					--*_Block;
+				else
+					_Al.deallocate(_Block, _Res + 2);
+			}
+			_Ptr = 0, _Len = 0, _Res = 0;
+		}
+		// HYPOTHESIS: assign( count, character ) of the unsigned char instantiation.
+		basic_string& fn_006f21b0(unsigned int _N, C _C);
 		basic_string& fn_005da0ed(const C* _S, unsigned int _M);
 		basic_string& fn_005da143(const C* _S, unsigned int _N);
 		bool fn_005da180(unsigned int _N, bool _Trim);
@@ -104,7 +131,7 @@ namespace std
 		}
 	private:
 		void fn_006dc010();
-		static const C* _Nullstr() { return (&g_007b4be4); }
+		static const C* _Nullstr() { return ((const C*)&g_007b4be4); }
 		void _Tidy(bool _Built);
 		void fn_005da242(unsigned int _N);
 		// HYPOTHESIS: _Eos, which 0x006ee2e0 calls out of line.

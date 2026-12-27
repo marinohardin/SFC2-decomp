@@ -7,6 +7,7 @@
 #include "unsorted/fn_006ed560_object.h"
 #include "unsorted/fn_006ee3d0_result.h"
 #include "unsorted/fn_006ee740_result.h"
+#include "unsorted/fn_006eed00_Object.h"
 #include <string.h>
 
 // Sets the first string to eight 0xff bytes.
@@ -133,6 +134,34 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 		memcpy(out + outPos, block, length - outPos);
 	}
 	return new fn_0046de63_object((const char*)out, length, true);
+}
+
+// Sets a key of the given number of bytes, 5 to 56, that a 0x006f1ae0 object makes.
+// FUNCTION: STARFLEETOP 0x006eead0
+bool fn_006ed560_object::fn_006eead0(int size)
+{
+	if (size < 5 || size > 56)
+		return false;
+
+	fn_006f1ae0_object source;
+	std::basic_string<unsigned char> key(size, 0);
+	source.fn_006f1d30(key);
+	return fn_006ed560(key.c_str(), key.size());
+}
+
+// FUNCTION: STARFLEETOP 0x006eec50
+fn_006eed00_Object::fn_006eed00_Object()
+{
+	fn_006eede0();
+}
+
+// FUNCTION: STARFLEETOP 0x006eed00
+fn_006eed00_Object::fn_006eed00_Object( const unsigned char * data, int size, bool flag )
+{
+	if ( flag )
+		fn_006eee10( data, size );
+	else
+		fn_006eefc0( data, size );
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
