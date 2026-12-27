@@ -64,6 +64,10 @@ namespace nSwitch
 		void fn_00717ec0( int32u param_1 );
 		// HYPOTHESIS: 0x00717950, tested by the map panel (0x005e64ea).
 		bool fn_00717950();
+#ifdef SWITCH_ADDRESS_COMPARE	// MATCH-ONLY: for the unit that calls it (0x00723700)
+		// HYPOTHESIS: 0x00718030 compares two addresses; the name is not recovered.
+		bool fn_00718030( const tAddress& compare );
+#endif
 		// HYPOTHESIS: 0x00717bf0 registers a callback for the address's status changes and
 		// returns its number; the map panel's constructor (0x005e4dec) passes true.
 		int32 fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool param_2 );
