@@ -3,8 +3,133 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// The class is in unsorted/nSwitch__tProxyObjectDirectory.h; empty lines keep the line numbers.
 #include "unsorted/nSwitch__tProxyObjectDirectory.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_00715500_Object.h"
+#include "unsorted/fn_00727690_objm30.h"
+#include "unsorted/fn_00727a40_owner.h"
+#include "unsorted/nSwitch__tMessageCache.h"
+#include "unsorted/nSwitch__tPublishUniqueName.h"
+#include "unsorted/tJobManager.h"
+
+#include <list>
+
+// Declared only: the original calls the game's copy (0x00461164).
+namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }
+
+// HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
+std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
+
+// The SDK defines these members of the writer inline; 0x00724000 expands them. The check names the
+// original's file and line.
+inline nDataStore::tOutput::tOutput( int32u initSize ) :
+	fOutputFlags( fDefaultOutputFlags ),
+	fCleanUpBuffer( true ),
+	fBuffer( new tBuffer( initSize ) )
+{
+	if( !fBuffer )
+	{
+		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+		failed.ReportException();
+	}
+}
+
+inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
+{
+	tBuffer* buffer = fBuffer;
+	if( fBuffer != NULL )
+	{
+		if( cleanUpBuffer )
+		{
+			delete buffer;
+			buffer = NULL;
+		}
+		fBuffer = NULL;
+	}
+	return buffer;
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
+{
+	return fBuffer;
+}
+
+// MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
+// declares it; the original inlines it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) the original shares, folded, with the
+// directory's own wrappers; the evidence names only this one.
+typedef std::list< tJobManager::tJob > fn_0071bcf0_list;
+typedef tSingleAccessWrapper< fn_0071bcf0_list > fn_0071bcf0_wrapper;
+
+// The SDK's inline members, which their headers only declare.
+template< typename tPtrType >
+inline void tSingleAccessWrapper<tPtrType>::Done() const
+{
+	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: tOptex::tGuard under a name of its own, for Done: the original expands ~tGuard there
+// and calls the game's copy (0x00429a18) elsewhere.
+class fn_00724250_guard
+{
+public:
+	__forceinline fn_00724250_guard( tOptex* optex ) : fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+	__forceinline ~fn_00724250_guard()
+	{
+		if( fNeedToLeave )
+			fOptex->Leave();
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+template<> __forceinline void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done()
+{
+	fn_00724250_guard guard( &fAccess );
+	if( fPointer != NULL )
+	{
+		fPointerGuard->Done();
+		fPointer = NULL;
+	}
+}
+
+template<> inline tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::~tAccessPointer()
+{
+	tOptex::tGuard guard( &fAccess );
+	if( fPointer != NULL )
+	{
+		fPointerGuard->Done();
+		fPointer = NULL;
+	}
+}
+
+// MATCH-ONLY: leaves no code. Its calls between the two exits of 0x00724250 take shares of VC6's
+// inline budget, so that the guard's constructor (0x0042a0e4) stays a call at the first exit and is
+// expanded at the second, as in the original; what used that budget is not recovered.
+inline int fn_00724250_budget( const int* p )
+{
+	return p[0];
+}
 
 // FUNCTION: STARFLEETOP 0x00723f90
 nSwitch::tProxyObjectDirectory::tProxyObjectDirectory( tDataHandler *owner )
@@ -21,6 +146,52 @@ nSwitch::tProxyObjectDirectory* nSwitch::tProxyObjectDirectory::scalar_deleting_
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// The casts name the callees by the classes that claim them: the name's assignment (0x00715500) and
+// the address's (0x00716ff0). 0x00714000 is declared with a tStreamable, but gets the writer's
+// buffer, as in 0x007232f0.
+// FUNCTION: STARFLEETOP 0x00724000
+tSmartPtr<nSwitch::tAddress> nSwitch::tProxyObjectDirectory::fn_slot15( const tUniqueName& name, int32u arg2, bool arg3,
+							const tAddress* arg4 )
+{
+	tSmartPtr<tAddress> address = tObjectDirectory::fn_slot15( name, arg2, arg3, arg4 );
+	if( !arg3 && f_e0.Get() )
+	{
+		tPublishUniqueName message;
+		( (fn_00727690_objm30*)&message.field_3c )->fn_00716ff0( (int)address.Get() );
+		( (fn_00715500_Object*)&message.field_0c )->fn_00715500( (int32u)&name );
+
+		nDataStore::tOutput output( 0UL );
+		output << message;
+		tSwitch::fn_00713b20()->fn_00714000( f_e0.Get(), 0, (const nDataStore::tStreamable*)output.GetBuffer() );
+		fn_00716040( nLog::info << "Central Directory informed of ", (int32u*)&name ) << " going public" << nLog::report;
+	}
+	return address;
+}
+
+// Looks a name up; one the directory does not know gets a message cache until its address arrives.
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00724250
+tConstSmartPtr<nSwitch::tAddress> nSwitch::tProxyObjectDirectory::fn_slot21( const tUniqueName& name, int32u arg2 )
+{
+	fn_0071bcf0_wrapper::iPtr names = ( (fn_0071bcf0_wrapper&)f_e4 ).Lock();
+	fn_00727a40_owner* pNameInfo = fn_slot29( name );
+	if( pNameInfo )
+	{
+		names.Done();
+		return pNameInfo->fn_00727a40();
+	}
+	else
+	{
+		tSmartPtr<tAddress> address = fn_slot15( name, (int32u)new tMessageCache, true, NULL );
+		fn_slot32( (int32u)&name );
+		fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this );
+		fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this );
+		fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this );
+		fn_00724250_budget( (const int*)this );
+		return address;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x007245b0
