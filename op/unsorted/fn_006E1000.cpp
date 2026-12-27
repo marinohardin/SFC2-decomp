@@ -380,3 +380,49 @@ void fn_006e1db0_object::fn_006e1e90()
 		m08 = 0;
 	}
 }
+
+// Reads the value into the object's buffer, which grows when it is too small.
+// FUNCTION: STARFLEETOP 0x006e1eb0
+unsigned long fn_006e1db0_object::fn_006e1eb0(const std::string &name, unsigned long &size)
+{
+	DWORD type;
+	DWORD length;
+	if (::RegQueryValueExA(m04, name.c_str(), 0, &type, 0, &length) != ERROR_SUCCESS)
+		return 0;
+	size = length;
+	if (m20 < length)
+	{
+		delete [] m1c;
+		m20 = length;
+		m1c = new char[length];
+	}
+	return ::RegQueryValueExA(m04, name.c_str(), 0, &type, reinterpret_cast<BYTE*>(m1c), &length) == ERROR_SUCCESS ? type : 0;
+}
+
+// Closes the key and opens the one named by path; create makes it when it does not exist.
+// HYPOTHESIS: the original loads the path's pointer once, before the branch on create; this build
+// loads it in each arm, and from there on the registers of the string's assignment change places.
+// With the option written in the call the load is shared, but the option is then worked out after
+// the path's text. Setting m08 in each arm gives the registers of the erase, with one return less.
+// FUNCTION: STARFLEETOP 0x006e1f90
+bool fn_006e1db0_object::fn_006e1f90(HKEY root, const std::string &path, bool create, bool keep)
+{
+	fn_006e1e90();
+	if (path.size() > 0)
+	{
+		LONG status;
+		if (create)
+		{
+			char className[1];	// HYPOTHESIS: passed without a value, as the original does
+			DWORD disposition;
+			DWORD options = keep ? REG_OPTION_NON_VOLATILE : REG_OPTION_VOLATILE;
+			status = ::RegCreateKeyExA(root, path.c_str(), 0, className, options, KEY_ALL_ACCESS, 0, &m04, &disposition);
+		}
+		else
+			status = ::RegOpenKeyExA(root, path.c_str(), 0, KEY_ALL_ACCESS, &m04);
+		m08 = status == ERROR_SUCCESS;
+		if (m08)
+			m0c = path;
+	}
+	return m08;
+}
