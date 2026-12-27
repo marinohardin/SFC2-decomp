@@ -178,7 +178,9 @@ void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 #include "Switch/ObjectDirectory.h"
 #include "unsorted/fn_00720d50_vector.h"
 #include "unsorted/fn_0071eb90_connection.h"
+#include "unsorted/fn_00717300_owner.h"
 #include "unsorted/fn_00727690_objm30.h"
+#include "unsorted/nSwitch__tPacket.h"
 #include "unsorted/nSwitch__tAssignCentralDirectoryID.h"
 #include "unsorted/nSwitch__tAssignSwitchID.h"
 #include "unsorted/sfcstreams.h"
@@ -261,6 +263,55 @@ private:
 	const tWrapper*		fPointerGuard;
 };
 
+// MATCH-ONLY: the same pointer as 0x0071faa0 has it: the guards' constructor is expanded and only
+// their destructor is a call.
+class fn_0071faa0_pointer
+{
+public:
+	fn_0071faa0_pointer( fn_0071faa0_pointer* )
+	{
+	}
+	__forceinline ~fn_0071faa0_pointer()
+	{
+		// By its address, so that the specialization above is not expanded.
+		void (fn_0071bcf0_wrapper::iPtr::*done)() = &fn_0071bcf0_wrapper::iPtr::Done;
+		( ( (fn_0071bcf0_wrapper::iPtr*)this )->*done )();
+	}
+	__forceinline fn_00720d50_vector* operator->()
+	{
+		tOptex::tGuard guard( (tOptex*)&fAccess );
+		return fPointer;
+	}
+	__forceinline void Done()
+	{
+		tOptex::tGuard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		fn_00720d50_vector*	fpPointer;
+		mutable tOptex		fPointerOptex;
+	};
+
+	tAccess				fAccess;
+	fn_00720d50_vector*	fPointer;
+	const tWrapper*		fPointerGuard;
+};
+
 namespace nSwitch
 {
 
@@ -310,13 +361,63 @@ void nSwitch::tSwitchDirectory::fn_0071fa30( long switchID )
 	tThreadPool::Instance()->QueueWorkItem( field_0c, switchID );
 }
 
+// Sends the packet to the switch the address names: through the object directory when that is this
+// switch or none, through the connection's own pipe on the central switch, and otherwise through the
+// default pipe. The casts name the callees by the classes that claim them.
+// HYPOTHESIS: every byte agrees; the difference is the name of tInvalidSwitchID's constructor
+// (0x00726e40), which a fuzzy library match in the harness's evidence gives to other classes.
+// FUNCTION: STARFLEETOP 0x0071faa0
+void nSwitch::tSwitchDirectory::fn_0071faa0( const tAddress* destination, int flags, const nDataStore::tStreamable* object )
+{
+	const fn_00717300_owner* address = (const fn_00717300_owner*)destination;
+
+	address->fn_00717300();
+	if( address->fn_00717300() != ( (const fn_00722760_scalar&)field_30 ).fn_007226f0() && address->fn_00717300() != -1 )
+	{
+		// MATCH-ONLY: the conversion by its address, a call here (0x005d8f12); VC6 would expand it.
+		bool (tInterlockedType< bool >::*isSet)() const = &tInterlockedType< bool >::operator bool;
+		if( ( fCentralSwitch.*isSet )() )
+		{
+			// MATCH-ONLY: Lock's hidden argument written out, as in 0x0071f640.
+			typedef fn_0071faa0_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071faa0_pointer* );
+			fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+			fn_0071faa0_pointer pipes = ( ( (fn_0071bcf0_wrapper&)field_58 ).*(iPipesLock)lock )( &pipes );
+			if( address->fn_00717300() >= pipes->size() )
+				throw tInvalidSwitchID( address->fn_00717300(), __FILE__, 262 );
+
+			tConstSmartPtr< tInterSwitchConnection > connection( pipes->begin()[ address->fn_00717300() ] );
+			pipes.Done();
+			if( connection.Get() )
+				const_cast< tInterSwitchConnection* >( connection.Get() )->vfunction8( *destination, flags, (const nDataStore::tBuffer*)object );
+			else
+				nLog::report( nLog::warning << "Packet to be sent to (" << (long)address->fn_00717300() << "," << (long)address->fn_00717440() << ") was deleted because that switch is closed" );
+		}
+		else
+		{
+			if( !fpDefaultPipe.Get() )
+			{
+				nException::tValidationFailed failed( "fpDefaultPipe.IsValid()", __FILE__, 284 );
+				failed.ReportException();
+			}
+			fpDefaultPipe.Get()->vfunction8( *destination, flags, (const nDataStore::tBuffer*)object );
+		}
+	}
+	else
+		( (tObjectDirectory*)field_50.Get() )->fn_slot18( *destination, flags, (const nDataStore::tBuffer*)object );
+}
+
+// The compiler's copy constructor of tInvalidSwitchID, for what 0x0071faa0 throws.
 // FUNCTION: STARFLEETOP 0x0071fd50 ??0tInvalidSwitchID@nSwitch@@QAE@ABV01@@Z
 
-// MATCH-ONLY: emits the compiler's copy constructor of tInvalidSwitchID (0x0071fd50), which the
-// original's unit has for what it throws; no throwing function of this unit is written yet.
-void fn_0071fd50_emit( const nSwitch::tInvalidSwitchID& error )
+// FUNCTION: STARFLEETOP 0x0071fd90
+void nSwitch::tSwitchDirectory::fn_0071fd90( const tAddress& address, int32 param_2, const nDataStore::tBuffer& buffer )
 {
-	throw error;
+	if( fShutdownMode )
+	{
+		nLog::report( nLog::warning << "Packet received during shutdown" );
+		return;
+	}
+	tThreadPool::Instance()->QueueWorkItem( field_08, (int32)new tPacket( address, param_2, &buffer ) );
 }
 
 // FUNCTION: STARFLEETOP 0x0071fe60
