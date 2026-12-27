@@ -1,5 +1,5 @@
-//	fn_006db000_string.h: the second copy of std::string, shared by unsorted/fn_006DB000.cpp and
-//	unsorted/fn_006DC000.cpp.
+//	fn_006db000_string.h: the second copy of std::string, shared by unsorted/fn_006DB000.cpp,
+//	unsorted/fn_006DC000.cpp and unsorted/fn_006DD000.cpp.
 
 #ifndef fn_006db000_string_h
 #define fn_006db000_string_h 1
@@ -22,6 +22,12 @@ public:
 	typedef unsigned int size_type;
 
 	basic_string( const basic_string& _X );
+	// MATCH-ONLY: the copy constructor with _Tidy( false ) expanded; 0x006ddee0 has it once.
+	basic_string( const basic_string& _X, int ) : _Al( _X._Al )
+	{
+		_Ptr = 0, _Len = 0, _Res = 0;
+		fn_006dbde0( _X, 0, (size_type)-1 );
+	}
 	~basic_string();
 	basic_string& operator=( const char* _S );
 	basic_string& fn_006db9e0( size_type _P0, size_type _M );

@@ -321,7 +321,7 @@ void fn_emit_006dc760( fn_006dc760_Value* value )
 
 // HYPOTHESIS: the tree 0x006dc870 erases one element of, as the one of 0x006dd420.
 // MATCH-ONLY: its iterator's _Inc, by the copy the original calls.
-typedef std::set<fn_006dbd80_Value>::_Imp fn_006dc870_tree;
+#include "unsorted/fn_006dc870_tree.h"
 template<> inline void fn_006dc870_tree::iterator::_Inc()
 {
 	( (fn_006dce00_owner *)this )->fn_006dce00();
