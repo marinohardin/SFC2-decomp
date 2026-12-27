@@ -183,6 +183,119 @@ void fn_006c6380(int *request)
 	free(request);
 }
 
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+
+// FUNCTION: STARFLEETOP 0x006c63b0
+void fn_006c63b0(int chat, int *request, int *args)
+{
+	if (request[0] == 0) {
+		int *data = (int *)request[7];
+		if (request[5])
+			fn_006c3f80(chat, 15, (void *)request[5], args, (void *)request[6], request[8], 0, 20);
+		for (int i = 0; i < data[1]; i++) {
+			free(((void **)data[2])[i]);
+			free(((void **)data[4])[i]);
+		}
+		free((void *)data[2]);
+		free((void *)data[4]);
+		free((void *)data[3]);
+	}
+	else if (request[0] == 1) {
+		if (request[4])
+			fn_006c3f80(chat, 16, (void *)request[4], args, (void *)request[6], request[8], 0, 8);
+	}
+	else if (request[0] == 2) {
+		if (request[4])
+			fn_006c3f80(chat, 17, (void *)request[4], args, (void *)request[6], request[8],
+				(const char *)args[1], 12);
+	}
+	else if (request[0] == 3) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 20, (void *)request[4], args, (void *)request[6], request[8], 0, 20);
+		for (int i = 0; i < data[1]; i++)
+			free(((void **)data[2])[i]);
+		free((void *)data[2]);
+		free((void *)data[3]);
+	}
+	else if (request[0] == 4) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 21, (void *)request[4], args, (void *)request[6], request[8], 0, 28);
+		for (int i = 0; i < data[3]; i++)
+			free(((void **)data[4])[i]);
+		free((void *)data[4]);
+		free((void *)data[1]);
+		free((void *)data[2]);
+		free((void *)data[0]);
+	}
+	else if (request[0] == 10) {
+		if (request[4])
+			fn_006c3f80(chat, 22, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+	}
+	else if (request[0] == 11) {
+		if (request[4])
+			fn_006c3f80(chat, 23, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+	}
+	else if (request[0] == 5) {
+		if (request[4])
+			fn_006c3f80(chat, 18, (void *)request[4], args, (void *)request[6], request[8], 0, 12);
+	}
+	else if (request[0] == 6) {
+		if (request[4])
+			fn_006c3f80(chat, 24, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+	}
+	else if (request[0] == 7) {
+		int *data = (int *)request[7];
+		free((void *)data[0]);
+	}
+	else if (request[0] == 8) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 25, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+	}
+	else if (request[0] == 9) {
+		if (request[4])
+			fn_006c3f80(chat, 27, (void *)request[4], args, (void *)request[6], request[8], 0, 12);
+	}
+	else if (request[0] == 12) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 30, (void *)request[4], args, (void *)request[6], request[8], 0, 20);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+		free((void *)data[1]);
+	}
+	else if (request[0] == 13) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 31, (void *)request[4], args, (void *)request[6], request[8], 0, 24);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+		free((void *)data[1]);
+	}
+	else if (request[0] == 14) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 31, (void *)request[4], args, (void *)request[6], request[8], 0, 24);
+		for (int i = 0; i < data[0]; i++)
+			free(((void **)data[1])[i]);
+		free((void *)data[1]);
+	}
+	else if (request[0] == 15) {
+		int *data = (int *)request[7];
+		if (request[4])
+			fn_006c3f80(chat, 28, (void *)request[4], args, (void *)request[6], request[8], 0, 16);
+		for (int i = 0; i < data[1]; i++)
+			free(((void **)data[2])[i]);
+		free((void *)data[2]);
+		free((void *)data[3]);
+	}
+	fn_006c6320(chat, request);
+}
+
 // FUNCTION: STARFLEETOP 0x006c68e0
 int fn_006c68e0(int chat)
 {
@@ -414,8 +527,6 @@ void fn_006c6d00(int *flags, fn_006c6ad0_mode *modes)
 		}
 	}
 }
-
-int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
 
 // FUNCTION: STARFLEETOP 0x006c6da0
 void fn_006c6da0(int chat, int result)
