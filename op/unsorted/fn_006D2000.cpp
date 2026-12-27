@@ -4,7 +4,9 @@
 //
 #include <list>
 #include <set>
+#include <windows.h>
 
+#include "Common/Callback.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/fn_006d3290_tree.h"
@@ -54,6 +56,64 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
 	return (_Pairib(_Ans.first, _Ans.second));
 }
 
+// HYPOTHESIS: a 4-byte value beside a counted pointer whose count is at +4; the original names of
+// neither are known.
+struct fn_006d29e0_counted
+{
+	void *field_0;
+	long field_4;
+};
+
+struct fn_006d29e0_pointer
+{
+	fn_006d29e0_pointer( fn_006d29e0_counted *p )
+		: field_0( p ? ( ::InterlockedIncrement( &p->field_4 ), p ) : 0 ) {}
+	fn_006d29e0_pointer( const fn_006d29e0_pointer &other )
+		: field_0( fn_006d29e0_pointer( other.field_0 ).field_0 ) {}
+
+	fn_006d29e0_counted *field_0;
+};
+
+class fn_006d29e0_object
+{
+public:
+	fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer );
+
+	int field_0;
+	fn_006d29e0_pointer field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x006d29e0
+fn_006d29e0_object::fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer )
+	: field_0( value ), field_4( pointer )
+{
+}
+
+// HYPOTHESIS: a growable array of 4-byte values; the third member is what it can hold.
+class fn_006d2a30_object
+{
+public:
+	void fn_006d2a30( int capacity );
+
+	int *field_0;
+	unsigned int field_4;
+	int field_8;
+};
+
+// FUNCTION: STARFLEETOP 0x006d2a30
+void fn_006d2a30_object::fn_006d2a30( int capacity )
+{
+	if ( capacity > field_8 )
+	{
+		int *old = field_0;
+		field_0 = new int[capacity];
+		if ( field_4 )
+			memcpy( field_0, old, field_4 * sizeof( int ) );
+		delete[] old;
+		field_8 = capacity;
+	}
+}
+
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
 // next, as 0x006e3750 does. Only the element's destructor (0x006dbc40) is known.
 #include "unsorted/tElement_006dbc40.h"
@@ -76,6 +136,41 @@ std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<
 	mList.erase( where++ );
 	return where;
 }
+
+// HYPOTHESIS: the range erase of the list above. Not exact: the original leaves the loop into the one
+// return; VC6 here repeats that return after the loop.
+// FUNCTION: STARFLEETOP 0x006d2b70
+template<> std::list<tElement_006dbc40>::iterator std::list<tElement_006dbc40>::erase( iterator _F, iterator _L )
+{
+	while ( _F != _L )
+		erase( _F++ );
+	return ( _F );
+}
+
+// The library's list::_Buynode (<list>), under the list of callbacks the symbol table has for it
+// (nSwitch::tSwitchDirectory holds one).
+// FUNCTION: STARFLEETOP 0x006d2bc0
+template<> inline std::list< tCallback<long>* >::_Nodeptr std::list< tCallback<long>* >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the two members above.
+#pragma inline_depth( 0 )
+struct fn_006d2bc0_use : public std::list< tCallback<long>* >
+{
+	void fn_006d2bc0_call() { _Buynode( 0, 0 ); }
+};
+
+void fn_006d2bc0_emit( fn_006d2bc0_use &list, std::list<tElement_006dbc40> &elements )
+{
+	elements.erase( elements.begin(), elements.end() );
+	list.fn_006d2bc0_call();
+}
+#pragma inline_depth()
 
 // The set whose iterator's _Inc (0x006dc680) the original shares between its trees.
 typedef std::set< tSmartPtr<tLanguageTag> >::_Imp fn_006dc680_tree;

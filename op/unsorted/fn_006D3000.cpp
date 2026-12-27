@@ -416,6 +416,14 @@ fn_006d3880_Tree::iterator fn_006d3880_Tree::fn_006d3880( iterator _F, iterator 
 	}
 }
 
+// HYPOTHESIS: the tree's find(key), of the map keyed by an unsigned value.
+// FUNCTION: STARFLEETOP 0x006d3a60
+fn_006d3290_tree::iterator fn_006d3290_tree::fn_006d3a60(const unsigned long& _Kv)
+{
+	iterator _P = lower_bound(_Kv);
+	return (_P == end() || key_compare(_Kv, _Key(_P._Mynode())) ? end() : _P);
+}
+
 // FUNCTION: STARFLEETOP 0x006d3ad0
 void fn_006d3ad0_Tree::fn_006d3ad0(fn_006d3ad0_Node* node)
 {
