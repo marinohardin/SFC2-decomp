@@ -3,18 +3,40 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <exception>
+#include <string>
 #include "unsorted/fn_006eaa00_object.h"
+
+// MATCH-ONLY: the library header's npos, given its value before its first use here: the original has
+// the constant -1, and VC6 otherwise reads npos from memory. selectany keeps it the shared copy the
+// template would give.
+template<> __declspec( selectany ) const std::string::size_type std::string::npos = -1;
 
 namespace WONAPI { class BigInteger; }
 
+// Name from the exe's RTTI.
+// HYPOTHESIS: the member's name; the constructor from a string is only seen expanded, at the throw.
+namespace WONAPI { class ArithmeticException : public std::exception
+{
+public:
+	ArithmeticException( const std::string& description )
+	{
+		m_0c = description;
+	}
+
+private:
+	std::string m_0c;
+}; }
+
 void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
 void fn_006ead20( fn_006eaa00_object* number, int size, bool keep );
+void fn_006eb200( unsigned long* to, const unsigned long* a, const unsigned long* b, int countA, int countB );
 void fn_006eabe0( unsigned long* to, const unsigned long* from, unsigned int count );
 void fn_006eb040( fn_006eaa00_object* number );
 int fn_006eb7a0( const fn_006eaa00_object* a, const fn_006eaa00_object* b );
 void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 // HYPOTHESIS: the last parameter's type; its callers here pass 1.
-void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool a4 );
+void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool sign );
 
 // Sets the number to one.
 // FUNCTION: STARFLEETOP 0x006eb060
@@ -308,3 +330,55 @@ void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 	to->m_1c = 0;
 	to->m_1a = fn_006eb080( to->m_14, left->m_14, right->m_14, countA, countB );
 }
+
+// Subtracts two numbers without their signs, the smaller from the larger. With `sign` set the
+// result's sign is stored too: 1 when `b` is the larger.
+// FUNCTION: STARFLEETOP 0x006eba20
+void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool sign )
+{
+	fn_006eaa00_object* to = (fn_006eaa00_object*)&result;
+	const fn_006eaa00_object* left = (const fn_006eaa00_object*)&a;
+	const fn_006eaa00_object* right = (const fn_006eaa00_object*)&b;
+	int order = fn_006eb7a0( left, right );
+	if( order == -1 )
+	{
+		if( sign )
+			to->m_1c = 1;
+		fn_006eba20( result, b, a, false );
+		return;
+	}
+	if( order != 0 )
+	{
+		if( order == 1 && sign )
+			to->m_1c = 0;
+		fn_006ead20( to, left->m_1a, true );
+		fn_006eb140( to->m_14, left->m_14, right->m_14, left->m_1a, right->m_1a );
+		to->m_1a = fn_006eb5f0( to->m_14, left->m_1a );
+	}
+	else
+		fn_006eb040( to );
+}
+
+// Multiplies two signed numbers. The result may not be one of the two.
+// FUNCTION: STARFLEETOP 0x006ebad0
+void fn_006ebad0( fn_006eaa00_object* to, const fn_006eaa00_object* left, const fn_006eaa00_object* right )
+{
+	if( to == left || to == right )
+		throw WONAPI::ArithmeticException( std::string( "Result must not be either Parameter (a or b)" ) );
+	if( left->m_1a == 0 || right->m_1a == 0 )
+	{
+		fn_006eb040( to );
+		return;
+	}
+	to->m_1c = left->m_1c ^ right->m_1c;
+	fn_006ead20( to, right->m_1a + left->m_1a, false );
+	to->m_1a = right->m_1a + left->m_1a;
+	fn_006eb200( to->m_14, left->m_14, right->m_14, left->m_1a, right->m_1a );
+	to->m_1a = fn_006eb5f0( to->m_14, to->m_1a );
+}
+
+// The compiler's own copy constructor, for the throw in 0x006ebad0.
+// HYPOTHESIS: not exact in registers only: the original keeps `this` in ebp and reads it back into
+// eax for the vftable, this build uses edi for both. Tried without effect: the constructor written
+// out, inline or not; a destructor of its own; the string's _Grow and _Freeze without their bodies.
+// FUNCTION: STARFLEETOP 0x006ebc80 ??0ArithmeticException@WONAPI@@QAE@ABV01@@Z
