@@ -11,14 +11,13 @@
 // HYPOTHESIS: the value this accessor answers lives in a global, not in the application object.
 extern int g_00c69d08;
 
-// HYPOTHESIS: the object fn_0040c28c answers is polymorphic and its second virtual returns a byte;
-// its class is not known.
-class fn_0069a170_Object
-{
-public:
-	virtual void vfunction1();
-	virtual unsigned char vfunction2();
-};
+#include "unsorted/fn_0069a170_Object.h"
+
+
+
+
+
+
 
 class fn_0040c28c_object;
 fn_0040c28c_object *fn_0040c28c();
@@ -30,6 +29,53 @@ int fn_0069a170()
 	if (object && object->vfunction2() == 1)
 		return 1;
 	return 0;
+}
+
+// HYPOTHESIS: set once the application has been told to close (unsorted/fn_00699000.cpp).
+extern int g_00c69fd0;
+
+// Paints the window: the application draws unless it is closing.
+// FUNCTION: STARFLEETOP 0x0069a190
+void fn_0069a190()
+{
+	RECT rect;
+	PAINTSTRUCT paint;
+
+	BOOL update = GetUpdateRect( (HWND)g_00c69d08, &rect, FALSE );
+	BeginPaint( (HWND)g_00c69d08, &paint );
+	if ( update )
+	{
+		fn_0069a170_Object *object = (fn_0069a170_Object *)fn_0040c28c();
+		if ( !g_00c69fd0 && object )
+			object->vfunction10();
+	}
+	EndPaint( (HWND)g_00c69d08, &paint );
+}
+
+// Hands a menu or accelerator command to the application. The first argument is not used.
+// FUNCTION: STARFLEETOP 0x0069a1f0
+int fn_0069a1f0( HWND window, WPARAM wParam )
+{
+	if ( !g_00c69fd0 )
+	{
+		fn_0069a170_Object *object = (fn_0069a170_Object *)fn_0040c28c();
+		if ( object && HIWORD( wParam ) == 0 )
+			return object->vfunction13( LOWORD( wParam ) );
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the key codes of the first 0x2f virtual keys.
+extern unsigned short g_00884060[];
+
+// FUNCTION: STARFLEETOP 0x0069a440
+int fn_0069a440( unsigned int key )
+{
+	if ( key >= VK_F1 && key <= VK_F12 )
+		return key + 0x9a;
+	if ( key >= 0x2f )
+		return 0;
+	return g_00884060[key];
 }
 
 // FUNCTION: STARFLEETOP 0x0069aa00

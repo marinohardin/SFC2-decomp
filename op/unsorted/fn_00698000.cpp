@@ -174,3 +174,9 @@ void fn_006987e0_vector::fn_006987e0( iterator where, unsigned int n, const tRec
 		m_last += n;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00698a90
+void fn_00698a90( tRect *p, const tRect &x )
+{
+	new ( (void*)p ) tRect( x );
+}
