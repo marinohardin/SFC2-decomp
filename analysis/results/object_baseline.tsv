@@ -160,3 +160,7 @@ copy	-	??1tObjBase@@UAE@XZ
 copy	-	??1tOutput@nDataStore@@QAE@XZ
 copy	-	??_GtNetSessionBase@@UAEPAXI@Z
 copy	-	??_GtNotifier@@UAEPAXI@Z
+# Accepted 2026-12-27 (Wave 25, trial landing 7): built for speed in the unit and for size in the claiming one.
+# fn_00723000: 0x007232f0 (exact) calls the claimed copy (0x0056027f) at its first exit and expands it at its end. Declared only:
+# it falls to 6.29%. With the claim's own body: still emitted, 6.58%.
+copy	-	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
