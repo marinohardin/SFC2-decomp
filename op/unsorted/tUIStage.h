@@ -62,7 +62,7 @@ public:
 	// HYPOTHESIS: these only hold their places after tObjBase's 36 slots (vfunctionN is at offset
 	// 4 * (N - 1)); some may be tStageBase's. 0x004d3c62 shows the calls to 30, 42 and 44, and the
 	// one argument of 44. Return types and other parameters are not known.
-	virtual void vfunction37();
+	virtual bool vfunction37();
 	virtual void vfunction38();
 	virtual void vfunction39();
 	virtual void vfunction40();
@@ -75,6 +75,9 @@ public:
 	virtual void vfunction47();
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
+#ifdef TSTAGEBASE_WITH_GLUE_CALLS	// MATCH-ONLY: set only by the unit of tTigerQ3Glue::fn_00672b60
+	void fn_00674090();	// HYPOTHESIS: 0x00672b60 calls it on the object at 0x00c690d0
+#endif
 	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
 	bool fn_00673aa0( c_tListBox_Base_Event *event );
 	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's

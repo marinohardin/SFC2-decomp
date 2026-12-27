@@ -11,8 +11,9 @@ class c_00692f60_Error
 {
 public:
 	c_00692f60_Error( const tString &text, int a );
-	virtual ~c_00692f60_Error();
-	unsigned char data[ 0x28 ];
+	// HYPOTHESIS: a message first, as the handlers in 0x00672b60 pass and destroy it.
+	tString field_00;
+	int field_28;
 };
 
 // HYPOTHESIS: the object at 0x00c690d0; 0x006740f0 returns the text of an error id.

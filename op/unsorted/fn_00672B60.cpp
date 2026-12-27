@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TSTAGEBASE_WITH_GLUE_CALLS	// MATCH-ONLY: the members of the stage only 0x00672b60 calls
 #include "unsorted/tTigerQ3Glue.h"
 #include "unsorted/tTigerQ3BltPart.h"
 #include "unsorted/tQBoxRectListEx.h"
@@ -70,6 +71,122 @@ extern tTigerQ3BltPart g_00c68c68;
 // HYPOTHESIS: the types of the arguments.
 void fn_00673020( void *arg1, int arg2 );
 void fn_006733a0( void *arg1 );
+
+#include "unsorted/c_00692f60_Error.h"
+#include "unsorted/tApplication.h"
+#include "unsorted/tCastMgr.h"
+#include "unsorted/tEvtMgr.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
+#include "unsorted/tUIStage.h"
+
+void fn_00757300();
+void fn_00672ed0();
+void *fn_004d3de4();
+void fn_004d3dd3( char *aDest );
+void fn_00692ff0( tString &a, tString &b, int c );
+void fn_00693020( char *a, char *b, int c );
+void TextStreamCompress( char *text, tSFCStream &s );
+
+// HYPOTHESIS: opens the 3D glue for the application: the file system, the stage, the blit part of
+// the application's size, the sprite cast and the event queue; each step reports what it throws.
+// FUNCTION: STARFLEETOP 0x00672b60
+bool tTigerQ3Glue::fn_00672b60( tApplication *app, int arg2, int arg3, int mode )
+{
+	try
+	{
+		fn_00757300();
+	}
+	catch ( c_00692f60_Error error )
+	{
+		{ tString title( "Error" ); fn_00692ff0( title, error.field_00, 0 ); }
+		fn_00672f40();
+		return false;
+	}
+	fn_006945c0();
+	if ( g_00c690d0 )
+		( (tMainStage *)g_00c690d0 )->fn_00674090();
+	try
+	{
+		field_04[0] = (int)fn_004d3de4();
+	}
+	catch ( c_00692f60_Error error )
+	{
+		{ tString title( "Error" ); fn_00692ff0( title, error.field_00, 0 ); }
+		fn_00672f40();
+		return false;
+	}
+	try
+	{
+		if ( !( (tMainStage *)field_04[0] )->vfunction37() )
+		{
+			fn_00672f40();
+			return false;
+		}
+	}
+	catch ( c_00692f60_Error error )
+	{
+		{ tString title( "Error" ); fn_00692ff0( title, error.field_00, 0 ); }
+		fn_00672f40();
+		return false;
+	}
+	int width = app->fn_0069a940();
+	int height = app->fn_0069a970();
+	if ( !g_00c68c68.fn_00694430( 0, 0, width, height ) )
+	{
+		fn_00693020( "Error", "Could not initialize blitter object.\n", 0 );
+		fn_00672f40();
+		return false;
+	}
+	fn_00672ed0();
+	if ( mode == 2 || mode == 3 )
+	{
+		g_00c68c68.field_424 = (void (*)( void *, int ))TextStreamCompress;
+		g_00c68c68.field_428 = (int)&g_00c68c10;
+	}
+	char name[80];
+	name[0] = 0;
+	fn_004d3dd3( name );
+	if ( name[0] )
+	{
+		try
+		{
+			( (tCastMgr *)&g_00c69100 )->fn_00676250( name );
+		}
+		catch ( c_00692f60_Error error )
+		{
+			{ tString title( "Error" ); fn_00692ff0( title, error.field_00, 0 ); }
+			fn_00672f40();
+			return false;
+		}
+	}
+	try
+	{
+		g_00c69828.tEvtMgr::vfunction1();
+	}
+	catch ( c_00692f60_Error error )
+	{
+		{ tString title( "Error" ); fn_00692ff0( title, error.field_00, 0 ); }
+		fn_00672f40();
+		return false;
+	}
+	try
+	{
+		( (tMainStage *)field_04[0] )->fn_00693640();
+		( (tMainStage *)field_04[0] )->vfunction46();
+		( (tMainStage *)field_04[0] )->vfunction40();
+	}
+	catch ( c_00692f60_Error error )
+	{
+		{ tString title( "Error" ); fn_00692ff0( title, error.field_00, 0 ); }
+		fn_00672f40();
+		return false;
+	}
+	field_04[1] = (int)app;
+	field_04[2] = arg2;
+	field_04[3] = arg3;
+	field_04[4] = mode;
+	return true;
+}
 
 // HYPOTHESIS: draws a frame: empties the list of rectangles, calls the held object, then draws
 // by the mode at +0x14; mode 1 also hands the list a rectangle of the blit part's size.

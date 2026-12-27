@@ -126,6 +126,8 @@ public:
 	void fn_00675d90() throw();
 	int fn_00675f90( unsigned int limit, int base );
 	unsigned char fn_00675fe0( unsigned int pos );
+	// HYPOTHESIS: opens a cast by its file's name (0x00672b60 passes "./Assets/Sprites/sprites.q3").
+	void fn_00676250( char* name );
 
 	char	field_04[0x104];
 	tBufFile	field_108;

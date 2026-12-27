@@ -44,6 +44,9 @@ public:
 	void fn_00693950();
 	void fn_006939b0();
 	void fn_00694130();	// 0x00694130: slot 46 of the vftable 0x007b8924
+#ifdef TSTAGEBASE_WITH_GLUE_CALLS	// MATCH-ONLY: set only by the unit of tTigerQ3Glue::fn_00672b60
+	void fn_00693640();	// HYPOTHESIS: 0x00672b60 calls it on the stage
+#endif
 
 	char field_60[ 4 ];	// HYPOTHESIS: a pointer to an object the stage owns (0x006935b0)
 	int field_64[ 0x100 ];
