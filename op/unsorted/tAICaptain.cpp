@@ -640,13 +640,11 @@ public:
 	bool fn_00524875();
 };
 
-// The class of the object at 0x0090bf18; empty lines keep the line numbers.
+// The class of the object at 0x0090bf18, and those 0x0051e454 calls through.
 #include "unsorted/tObject_005da4a0.h"
-
-
-
-
-
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tHelmOfficerSystem.h"
+#include "unsorted/fn_0052486f_Owner.h"
 extern tObject_005da4a0 g_0090bf18;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -655,10 +653,12 @@ extern bool g_0096ea14;
 
 // HYPOTHESIS: the per-frame update; it waits until the time at 0x3a40 is old enough, then
 // updates the power object, the officers and the helm officer.
+// MATCH-ONLY: start; the copy puts the store of now after the pushes (98.36% without it).
 // FUNCTION: STARFLEETOP 0x0051e454
 void tAICaptain::vfunction3()
 {
-	double now = g_00c7c148;
+	double start = g_00c7c148;
+	double now = start;
 	if (!g_0090bf18.fn_005da4a0())
 	{
 		if (field_0x3a40)
@@ -669,7 +669,7 @@ void tAICaptain::vfunction3()
 		return;
 	if (!fIsAlive)
 		return;
-	if (field_0x88 == gObject_008e1060.fn_00525081())
+	if (field_0x88 == ((tObject_00525081 *)&gObject_008e1060)->fn_00525081())
 		return;
 	if (field_0x35f8)
 		return;
@@ -679,7 +679,7 @@ void tAICaptain::vfunction3()
 		field_0xd4.fn_00523c41(0);
 	fn_0051fa3c();
 	double next = g_0090bef0;
-	if (!field_0x35fc->fn_00524875())
+	if (!((fn_0052486f_Owner *)field_0x35fc)->fn_00524875())
 		return;
 	if (g_0096ea14)
 		g_0096ea14 = false;
@@ -687,7 +687,7 @@ void tAICaptain::vfunction3()
 	fn_0051f1ed();
 	fn_0052008f();
 	fn_0051f602();
-	tObject_0042496f *ship = ((tObject_0042496f *)gObject_008e1060.fn_0042496f(field_0x88));
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(field_0x88);
 	if (ship)
 	{
 		if (ship->vfunction63() == 0.0 &&
@@ -703,7 +703,7 @@ void tAICaptain::vfunction3()
 	{
 		tObject_0043c0f2 *object = ship->field_0xad4->vfunction80();
 		if (object)
-			result = object->fn_0043bfc1();
+			result = (iTruth)((tHelmOfficerSystem *)object)->fn_0043bfc1();
 	}
 	if (!result)
 		field_0x3810.fn_005169e0(field_0x35c8.field_0x4, field_0x35c8.field_0x8);
