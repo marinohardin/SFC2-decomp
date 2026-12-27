@@ -39,7 +39,7 @@
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "Tiger/tcrandsequence.h"
-
+#include "unsorted/fn_0041a7d6_use_facet.h"
 extern float g_008e0cd4[];
 extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
