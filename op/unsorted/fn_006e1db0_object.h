@@ -17,6 +17,8 @@ class fn_006e1db0_object
 public:
     fn_006e1db0_object(HKEY root, const std::string &path, bool param_3, bool param_4);
     ~fn_006e1db0_object();
+    // HYPOTHESIS: opens a key under the root key of this number.
+    bool fn_006e1f60(int root, const std::string &path, bool create, bool keep);
     void fn_006e1e90();
     // HYPOTHESIS: reads a named value into the buffer at +0x1c; returns its type, 0 on failure.
     unsigned long fn_006e1eb0(const std::string &name, unsigned long &size);

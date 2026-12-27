@@ -404,6 +404,15 @@ unsigned long fn_006e1db0_object::fn_006e1eb0(const std::string &name, unsigned 
 // loads it in each arm, and from there on the registers of the string's assignment change places.
 // With the option written in the call the load is shared, but the option is then worked out after
 // the path's text. Setting m08 in each arm gives the registers of the erase, with one return less.
+// Opens the key under the root key of the number given.
+// HYPOTHESIS: the original leaves this in ecx across the call of 0x006e1d20; this build saves it
+// in esi. A static or plain definition of 0x006e1d20 gives the same; an inline one is expanded.
+// FUNCTION: STARFLEETOP 0x006e1f60
+bool fn_006e1db0_object::fn_006e1f60(int root, const std::string &path, bool create, bool keep)
+{
+	return fn_006e1f90(fn_006e1d20(root), path, create, keep);
+}
+
 // FUNCTION: STARFLEETOP 0x006e1f90
 bool fn_006e1db0_object::fn_006e1f90(HKEY root, const std::string &path, bool create, bool keep)
 {
