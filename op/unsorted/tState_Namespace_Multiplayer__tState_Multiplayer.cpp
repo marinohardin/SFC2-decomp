@@ -388,6 +388,191 @@ done:
 	fn_00472356();
 }
 
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "unsorted/c_0043127f_node.h"
+
+int fn_0043244f();
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004d348d( long arg1 );
+void fn_004d34c5( int id, bool enable );
+void fn_004d34e8( long name, long group, char enable );
+bool fn_004d37c1( long arg1 );
+
+// HYPOTHESIS: control numbers and names, one for each of the six players.
+extern long g_008484a0[ 6 ];
+extern long g_008484d0[ 6 ];
+extern long g_008484e8[ 6 ];
+extern long g_00848548[ 6 ];
+extern long g_00848560[ 6 ];
+extern long g_00848590[ 6 ];
+extern const char *g_008485a8[ 6 ];
+extern const char *g_008485c0[ 6 ];
+extern const char *g_008485d8[ 6 ];
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+
+// MATCH-ONLY: as fn_0046ed6a_net above, for a function that returns an int.
+typedef int ( tNetControl::*fn_00470e13_net_method )();
+inline fn_00470e13_net_method fn_00470e13_net( int ( *function )() )
+{
+	union
+	{
+		int ( *function )();
+		fn_00470e13_net_method member;
+	} cast;
+	cast.function = function;
+	return cast.member;
+}
+
+// HYPOTHESIS: shows the players there are, or why there are none. Not exact: every instruction is the
+// original's, but in the first two loops ebx and edi are the other way round (the node belongs in edi,
+// the player's number in ebx).
+// FUNCTION: STARFLEETOP 0x00470e13
+void tState_Multiplayer::fn_00470e13()
+{
+	static tObject_0040ce21 marker( "who are you guys?" );
+
+	if ( ( gNetControl.*fn_00470e13_net( fn_0043244f ) )() <= 0 && !gNetControl.fn_004317c3() )
+	{
+		tString text;
+		fn_004cbd87( "JoinStatus", 1, text );
+		fn_004be461();
+		field_938 = text;
+		field_1f98 = g_00c7c148;
+		return;
+	}
+	if ( gNetControl.fn_00433dde() )
+	{
+		tString text;
+		fn_004cbd87( "JoinStatus", 7, text );
+		fn_004be461();
+		field_938 = text;
+		field_1f98 = g_00c7c148;
+		return;
+	}
+
+	int count = 0;
+	c_0043127f_node *first = gNetControl.fn_00431551();
+	int i;
+	// The original empties the first name six times.
+	for ( i = 0; i < 6; i++ )
+	{
+		tString text( "" );
+		field_98[ 0 ] = text;
+	}
+
+	for ( c_0043127f_node *node = first; node; node = node->next, count++ )
+	{
+		char number[ 12 ];
+		C_00472518 &settings = gObject_0090b730.fn_0060c97e();
+		_itoa( settings.m_08, number, 10 );
+		int player = node->field_68;
+		tString name( node->field_4 );
+		if ( !fn_004d37c1( player + 0x10069 ) )
+		{
+			field_98[ player - 1 ] = name;
+			fn_004d33a8( g_008484e8[ player - 1 ], 2 );
+		}
+		( (int *)&field_14[ 0xc ] )[ player - 1 ] = player;
+		if ( node->field_94 )
+		{
+			fn_004d33a8( g_008484e8[ player - 1 ], 2 );
+			fn_004d34e8( (long)g_008485a8[ player - 1 ], field_0c, 1 );
+		}
+		else
+			fn_004d33a8( g_008484e8[ player - 1 ], 1 );
+		( (int *)&field_14[ 0x24 ] )[ player - 1 ] = node->field_7C;
+		fn_004d33a8( player + 0x10013, ( (int *)&field_14[ 0x24 ] )[ player - 1 ] );
+		( (int *)&field_14[ 0x3c ] )[ player - 1 ] = node->field_9C;
+		( (int *)&field_14[ 0x54 ] )[ player - 1 ] = node->field_A0;
+		( (int *)&field_14[ 0x6c ] )[ player - 1 ] = node->field_A4;
+		field_8d8[ 0x18 + player - 1 ] = node->field_6E;
+		fn_004d33a8( g_008484b8[ player - 1 ], fn_0046f24b( node->field_74 ) );
+		fn_004d33a8( g_008484a0[ player - 1 ], node->field_6C );
+		( (int *)field_398 )[ player - 1 ] = node->field_84;
+		if ( node->field_90 > 0 )
+			_itoa( node->field_90, number, 10 );
+		{
+			tString text( number );
+			field_3b0[ player - 1 ] = text;
+		}
+		field_530[ player - 1 ] = (long)node->field_88;
+		( (int *)field_8d8 )[ player - 1 ] = node->field_80;
+		if ( gObject_0092deb4->vfunction58() == player )
+		{
+			if ( ( field_2200 & 0x1f8 ) != 0x1f8 )
+			{
+				fn_004d34e8( (long)g_008485c0[ player - 1 ], field_0c, 0 );
+				fn_004d34e8( (long)g_008485d8[ player - 1 ], field_0c, 0 );
+			}
+			fn_004d34c5( g_008484a0[ player - 1 ], false );
+			*(int *)&field_1f78[ 8 ] = player - 1;
+			( (int *)&field_14[ 0x24 ] )[ player - 1 ] = gObject_0092deb4->vfunction39();
+			( (int *)&field_14[ 0x3c ] )[ player - 1 ] = g_008949a0.fn_005e8f25();
+			( (int *)&field_14[ 0x54 ] )[ player - 1 ] = gObject_0096ed60.fn_0052c39f();
+			( (int *)&field_14[ 0x6c ] )[ player - 1 ] = g_008f5340.fn_0042d5ff();
+		}
+		if ( field_11 )
+		{
+			fn_004d348d( g_00848590[ player - 1 ] );
+			if ( !fn_004d37c1( g_00848590[ player - 1 ] ) )
+			{
+				tString text( number );
+				field_758[ player - 1 ] = text;
+			}
+			if ( gObject_0092deb4->vfunction58() != player )
+			{
+				if ( node->field_94 )
+					fn_004d348d( g_00848548[ player - 1 ] );
+				else
+				{
+					fn_004d348d( g_00848560[ player - 1 ] );
+					fn_004d348d( g_00848560[ 0 ] );
+					field_5d8[ player - 1 ] = name;
+					fn_004d34e8( (long)g_008485c0[ player - 1 ], field_0c, 0 );
+					fn_004d34e8( (long)g_008485d8[ player - 1 ], field_0c, 0 );
+					fn_004d34c5( g_008484a0[ player - 1 ], false );
+				}
+			}
+		}
+	}
+
+	*(int *)&field_1f78[ 4 ] = count;
+	for ( i = 0; i < *(int *)&field_1f78[ 4 ]; i++ )
+	{
+		if ( i == *(int *)&field_1f78[ 8 ] || ( field_11 && fn_004d338b( g_008484e8[ i ] ) == 1 ) )
+		{
+			fn_004d348d( g_008484d0[ i ] );
+			char limit[ 16 ];
+			sprintf( limit, "%d", ( (int *)field_398 )[ i ] );
+			tString text( limit );
+			field_218[ i ] = text;
+		}
+		else
+		{
+			if ( field_14[ 9 ] & 1 )
+				fn_004d3455( g_008484d0[ i ] );
+			else
+				fn_004d348d( g_008484d0[ i ] );
+			if ( field_14[ 9 ] & 2 )
+			{
+				tString text( "???" );
+				field_218[ i ] = text;
+			}
+			else
+			{
+				char limit[ 16 ];
+				sprintf( limit, "%d", ( (int *)field_398 )[ i ] );
+				tString text( limit );
+				field_218[ i ] = text;
+			}
+		}
+	}
+	fn_00472356();
+}
+
 // HYPOTHESIS: the section and key strings at 0x0083a2fc and 0x00849144 (their text is not recovered).
 extern char g_sz0083a2fc[];
 extern char g_sz00849144[];
