@@ -13,6 +13,12 @@ extern "C" int atexit(void (*func)(void));
 
 #include "unsorted/fn_00723b90_owner.h"
 #include "unsorted/nSwitch__tCentralObjectDirectory.h"
+#include "unsorted/nSwitch__tUniqueName.h"
+
+#include <map>
+
+class fn_00727a40_owner;
+typedef std::map< nSwitch::tUniqueName, fn_00727a40_owner* > fn_00723b10_map;
 
 namespace nSwitch
 {
@@ -35,6 +41,22 @@ void tCentralObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
 		break;
 	}
 }
+}
+
+// The library's find of the directory's map of names.
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit,
+// and taking its address makes the unit emit it.
+// FUNCTION: STARFLEETOP 0x00723b10
+template<> inline fn_00723b10_map::_Imp::iterator fn_00723b10_map::_Imp::find( const nSwitch::tUniqueName& _Kv )
+{
+	iterator _P = lower_bound( _Kv );
+	return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
+}
+
+void* fn_00723b10_use()
+{
+	static fn_00723b10_map::_Imp::iterator (fn_00723b10_map::_Imp::*address)( const nSwitch::tUniqueName& ) = &fn_00723b10_map::_Imp::find;
+	return &address;
 }
 
 // FUNCTION: STARFLEETOP 0x00723b90

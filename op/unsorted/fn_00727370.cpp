@@ -78,3 +78,11 @@ tSmartPtr<nSwitch::tAddress> fn_00727a40_owner::fn_00727a40()
 {
 	return m_30;
 }
+
+// HYPOTHESIS: every byte agrees; the difference is the name of Lock at 0x0071bcf0, which the
+// original shares, folded, between wrappers, and the evidence has no name for this map's.
+// FUNCTION: STARFLEETOP 0x00727a70
+tSingleAccessWrapper< fn_00727a40_owner::iAddresses >::iPtr fn_00727a40_owner::fn_00727a70()
+{
+	return ( (tSingleAccessWrapper<iAddresses>*)pad34 )->Lock();
+}

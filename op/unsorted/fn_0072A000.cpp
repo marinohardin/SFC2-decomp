@@ -4,6 +4,11 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/nSwitch__tUniqueName.h"
+
+#include <map>
+
+class fn_00727a40_owner;
 
 extern "C" int atexit(void (*func)(void));
 
@@ -128,6 +133,18 @@ void fn_0072a3d0_tree::fn_0072a3d0()
 template<> tSmartPtr<tLanguageTag>::~tSmartPtr();
 typedef tSmartPtr<tLanguageTag> fn_00729470_ptr;
 
+// The pair of the directory's map of names (Switch/ObjectDirectory.cpp).
+// MATCH-ONLY: the constructor is written as an inline specialization so that the claim has a
+// definition in this unit; the explicit instantiation makes the unit emit it.
+// FUNCTION: STARFLEETOP 0x0072a620
+template<>
+inline std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >::pair( const nSwitch::tUniqueName& _V1, fn_00727a40_owner* const& _V2 ) :
+	first( _V1 ), second( _V2 )
+{
+}
+
+template struct std::pair< const nSwitch::tUniqueName, fn_00727a40_owner* >;
+
 // The library's name for this address, _Destroy of the vector of tSmartPtr<tLanguageTag>, is that of
 // 0x007212e0, whose elements have another destructor (0x005d8703 against 0x00729470).
 // FUNCTION: STARFLEETOP 0x0072a7e0
@@ -155,4 +172,34 @@ fn_0072aa40_tree::iterator fn_0072aa40_tree::fn_0072aa40( iterator first, iterat
 		m_head->right = m_head;
 		return iterator( m_head->left );
 	}
+}
+
+typedef std::map< nSwitch::tUniqueName, fn_00727a40_owner* > fn_0072aaf0_map;
+
+// The library's _Init of the directory's map of names.
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit,
+// and taking its address makes the unit emit it.
+// FUNCTION: STARFLEETOP 0x0072aaf0
+template<> inline void fn_0072aaf0_map::_Imp::_Init()
+{
+	_Nil = _Buynode( 0, _Black );
+	_Isnil( _Nil ) = true;
+	_Left( _Nil ) = 0, _Right( _Nil ) = 0;
+	_Head = _Buynode( _Nil, _Red );
+	_Lmost() = _Head, _Rmost() = _Head;
+	_Size = 0;
+}
+
+struct fn_0072aaf0_emit : public fn_0072aaf0_map::_Imp
+{
+	static void* fn_0072aaf0_address()
+	{
+		static void (fn_0072aaf0_map::_Imp::*address)() = &fn_0072aaf0_emit::_Init;
+		return &address;
+	}
+};
+
+void* fn_0072aaf0_use()
+{
+	return fn_0072aaf0_emit::fn_0072aaf0_address();
 }

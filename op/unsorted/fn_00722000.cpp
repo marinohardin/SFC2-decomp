@@ -9,6 +9,7 @@
 #include "Common/SmartPtr.h"
 #include "unsorted/tLanguageTag.h"
 #include "unsorted/fn_00714cb0_elem.h"
+#include "unsorted/fn_00722760_scalar.h"
 #include <set>
 #include <string>
 #include <utility>
@@ -374,6 +375,21 @@ inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long&
 }
 
 template class tInterlockedType< unsigned long >;
+
+// The eShutdownMode instance of tInterlockedType's SetVal, on the class its callers use.
+// FUNCTION: STARFLEETOP 0x00722760
+nSwitch::tSwitchDirectory::eShutdownMode fn_00722760_scalar::fn_00722760( const nSwitch::tSwitchDirectory::eShutdownMode& newValue )
+{
+	nSwitch::tSwitchDirectory::eShutdownMode& value = GetVal();
+	if( value != newValue )
+	{
+		nSwitch::tSwitchDirectory::eShutdownMode prevValue = value;
+		value = newValue;
+		OnValChanged( newValue, prevValue );
+	}
+
+	return value;
+}
 
 // FUNCTION: STARFLEETOP 0x00722790
 template<>
