@@ -17,6 +17,7 @@
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "Common/MemberCallback.h"
+#include "unsorted/fn_005d8703_ptr.h"
 
 fn_005d4ee3_class *fn_005d5643();
 
@@ -315,6 +316,12 @@ std::string tWONInterSwitchConnection::vfunction9()
 WONAPI::SmartPtr< fn_0046de63_Object > WONAPI::RecvMsgOp::fn_005d86d8()
 {
 	return field_9c.get();
+}
+
+// The destructor of the smart pointer nSwitch::tSwitch::fn_00714190 returns.
+// FUNCTION: STARFLEETOP 0x005d8703
+fn_005d8703_ptr::~fn_005d8703_ptr()
+{
 }
 
 // Answers a ping with the number it carried. The check's text names pingType.

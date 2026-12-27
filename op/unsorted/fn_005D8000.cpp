@@ -193,6 +193,7 @@ template<> void tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr<
 // explicit specialization gives the claim a destructor definition in this unit. It is inline, as
 // the template's own is, so that every unit's copy is of one kind.
 // FUNCTION: STARFLEETOP 0x005d8ec8
+// FUNCTION: STARFLEETOP 0x005d8ee4
 template<>
 inline tInterlockedScalar< bool >::~tInterlockedScalar()
 {

@@ -114,6 +114,22 @@ struct fn_005d6ad5_owner { std::auto_ptr<fn_005d4ee3_class>& fn_005d6ad5(
 // HYPOTHESIS: the std::auto_ptr at 0x00c38958 that owns it.
 extern std::auto_ptr<fn_005d4ee3_class> g_00c38958;
 
+// HYPOTHESIS: a member of a critical section's wrapper, which deletes the section; neither the
+// class nor its callers are known.
+class fn_005d5410_section
+{
+public:
+	void fn_005d5410();
+
+	CRITICAL_SECTION field_00;
+};
+
+// FUNCTION: STARFLEETOP 0x005d5410
+void fn_005d5410_section::fn_005d5410()
+{
+	::DeleteCriticalSection( &field_00 );
+}
+
 // FUNCTION: STARFLEETOP 0x005d5643
 fn_005d4ee3_class *fn_005d5643()
 {
