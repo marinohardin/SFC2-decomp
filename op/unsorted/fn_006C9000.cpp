@@ -90,7 +90,7 @@ void fn_006c9c60( int a1, int a2, int a3, int a4 )
 	fn_006c9c90( a1, 0, 0, 0, a2, 0, a3, a4 );
 }
 
-// HYPOTHESIS: a request, 0xcc bytes or more; only the members 0x006c9c90 uses are known.
+// HYPOTHESIS: a request, 0x114 bytes; what most members mean is not known.
 struct fn_006c9c90_request
 {
 	int m00;
@@ -98,24 +98,59 @@ struct fn_006c9c90_request
 	int m08;
 	int m0c;
 	char* m10;
-	char m14[0x10];
+	int m14;
+	int m18;
+	short m1c;
+	int m20;
 	char* m24;
-	int m28;
+	FILE* m28;
 	int m2c;
 	int m30;
 	int m34;
 	int m38;
 	int m3c;
-	char m40[0x68];
+	int m40;
+	int m44;
+	char m48[0x20];
+	char m68[0x20];
+	char m88[0x20];
 	char ma8[0x20];
 	int mc8;
+	int mcc;
+	int md0;
+	int md4;
+	int md8;
+	int mdc;
+	int me0;
+	int me4;
+	int me8;
+	int mec;
+	int mf0;
+	char mf4[0x18];
+	int m10c;
+	int m110;
 };
+
+extern int g_00c7e200;
+extern fn_006c9c90_request* g_00c7e204;
 
 fn_006c9c90_request* fn_006c9f50();
 int fn_006ca3c0( fn_006c9c90_request* request, void* buffer, int data, int size );
 int fn_006ca300( fn_006c9c90_request* request, void* buffer, int size, int increment );
 int fn_006c9da0( fn_006c9c90_request* request );
 void fn_006ca110( fn_006c9c90_request* request );
+int fn_006ca080();
+// HYPOTHESIS: the return types are unknown; 0x006c9da0 uses no result of these.
+void fn_006c9e90( fn_006c9c90_request* request );
+void fn_006ca240( fn_006c9c90_request* request );
+void fn_006ca5a0( fn_006c9c90_request* request );
+void fn_006ca630( fn_006c9c90_request* request );
+void fn_006ca7a0( fn_006c9c90_request* request );
+void fn_006caa30( fn_006c9c90_request* request );
+void fn_006cab60( fn_006c9c90_request* request );
+void fn_006cabc0( fn_006c9c90_request* request );
+void fn_006cadf0( fn_006c9c90_request* request );
+void fn_006cb380( fn_006c9c90_request* request );
 
 // HYPOTHESIS: a1 and a2 are strings, a3 and a4 a buffer and its size; with a5 set the request is run
 // to its end here, otherwise its number is returned.
@@ -172,4 +207,104 @@ int fn_006c9c90( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8 
 		return 0;
 	}
 	return request->m04;
+}
+
+// HYPOTHESIS: runs the request's current step and those it leads to; not 0 once it has ended, when
+// the request is also released.
+// FUNCTION: STARFLEETOP 0x006c9da0
+int fn_006c9da0( fn_006c9c90_request* request )
+{
+	int result;
+
+	if ( request->m10c )
+		return 0;
+	request->m10c = 1;
+	if ( request->m0c == 0 )
+		fn_006ca630( request );
+	if ( request->m0c == 1 )
+		fn_006ca7a0( request );
+	if ( request->m0c == 2 )
+		fn_006caa30( request );
+	if ( request->m0c == 3 )
+		fn_006cab60( request );
+	if ( request->m0c == 4 )
+		fn_006cabc0( request );
+	if ( request->m0c == 5 )
+		fn_006cadf0( request );
+	if ( request->m0c == 6 )
+		fn_006cb380( request );
+	if ( request->me8 )
+		fn_006ca240( request );
+	result = request->mdc;
+	if ( result )
+	{
+		fn_006c9e90( request );
+		if ( request->m28 )
+		{
+			fclose( request->m28 );
+			request->m28 = 0;
+		}
+		fn_006ca5a0( request );
+		fn_006ca110( request );
+	}
+	else
+		request->m10c = 0;
+	return result;
+}
+
+// HYPOTHESIS: takes a free request from the array and sets it up with its first three buffers.
+// FUNCTION: STARFLEETOP 0x006c9f50
+fn_006c9c90_request* fn_006c9f50()
+{
+	fn_006c9c90_request* request;
+	int index;
+	int result;
+
+	index = fn_006ca080();
+	if ( index == -1 )
+		return 0;
+	request = &g_00c7e204[index];
+	memset( request, 0, sizeof( fn_006c9c90_request ) );
+	request->m00 = 1;
+	request->m04 = index;
+	request->m08 = 0;
+	request->m0c = 0;
+	request->m10 = 0;
+	request->m14 = 0;
+	request->m18 = 0;
+	request->m1c = 0;
+	request->m20 = 0;
+	request->m24 = 0;
+	request->m28 = 0;
+	request->m2c = 0;
+	request->m30 = 0;
+	request->m34 = 0;
+	request->m38 = 0;
+	request->m3c = 0;
+	request->m40 = -1;
+	request->m44 = 0;
+	request->mc8 = 0;
+	request->mcc = 0;
+	request->md0 = 0;
+	request->md4 = 0;
+	request->md8 = 0;
+	request->mdc = 0;
+	request->me0 = 0;
+	request->me4 = -1;
+	request->me8 = 0;
+	request->mec = 0;
+	request->mf0 = 0;
+	request->m10c = 0;
+	result = fn_006ca300( request, request->m48, 0x800, 0x1000 );
+	if ( result )
+		result = fn_006ca300( request, request->m68, 0x200, 0x200 );
+	if ( result )
+		result = fn_006ca300( request, request->m88, 0x800, 0x800 );
+	if ( !result )
+	{
+		fn_006ca110( request );
+		return 0;
+	}
+	g_00c7e200++;
+	return request;
 }
