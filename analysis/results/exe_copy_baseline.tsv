@@ -487,3 +487,28 @@ unsorted/fn_0068AE30.cpp	??1tPath@@UAE@XZ
 # Come with the vftable that the exact constructor 0x006185e0 and the destructor 0x006711c0 store; the destructor is declared only for the first, and for the second it is the function claimed there.
 unsorted/fn_00618000.cpp	??_GtNetSessionBase@@UAEPAXI@Z
 unsorted/fn_00671000.cpp	??_GtNotifier@@UAEPAXI@Z
+# Accepted 2026-12-27 (Wave 25, trial landing 4): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# ~basic_string<char>: these functions expand the destructor on their own path, while their unwind handlers jump to 0x005f762d, so the unit holds a body (the handlers of fn_006F1000.cpp were not read). Each line: declared only.
+# 0x006d1ad0 falls from 99.94% to 37.72%.
+unsorted/fn_006D1000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006da080 falls from 97.60% to 0%, 0x006da2e0 from 85.25% to 28.14%.
+unsorted/fn_006DA000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006ebad0 falls from exact to 42.94%, 0x006ebde0 to 55.53%, 0x006ebff0 to 0%.
+unsorted/fn_006EB000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006ec800 falls from exact to 48.16%, 0x006eca40 to 49.49%.
+unsorted/fn_006EC000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006f07e0 falls from 99.89% to 36.75%.
+unsorted/fn_006F0000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006f1ae0 falls from exact to 68.97%, 0x006f1ba0 to 71.93%, 0x006f1f50 to 24.91%.
+unsorted/fn_006F1000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006f20b0 falls from 99.71% to 34.31%.
+unsorted/fn_006F2000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006fc200 falls from exact to 0%.
+unsorted/nDatabase__tDatabaseObject.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# Comes with the vftable that the expanded constructor in 0x006e6460 stores. Destructor declared only: still emitted.
+unsorted/fn_006E6000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+# Declared only: 0x006ec800 falls from exact to 93.61%; empty inline calls that shift the inlining did not bring it back.
+unsorted/fn_006EC000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+# Declared only: 0x006eca40 falls from exact to 76.98%, 0x006ec1c0 from 98.52% to 14.76%; the original calls it in 0x006ec800 and expands it at the same place in 0x006eca40.
+unsorted/fn_006EC000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
