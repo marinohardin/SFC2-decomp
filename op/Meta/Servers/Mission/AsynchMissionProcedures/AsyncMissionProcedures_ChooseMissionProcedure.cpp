@@ -10,6 +10,7 @@
 #include "Common/Log/LogStream.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Timer/HeartbeatTimer.h"
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
 #include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
 #include "Switch/Switch.h"
 #include "unsorted/fn_0042b0fd_owner.h"
@@ -17,21 +18,26 @@
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0054340c_owner.h"
+#include "unsorted/fn_0055139d_owner.h"
+#include "unsorted/fn_0057a69e_vector.h"
 #include "unsorted/fn_0057e0d4_relay.h"
 #include "unsorted/fn_00581aaf_object.h"
 #include "unsorted/fn_00585c60_owner.h"
 #include "unsorted/fn_00598e8d_owner.h"
 #include "unsorted/fn_005d2a41_Object.h"
+#include "unsorted/fn_005e89fd_layout.h"
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
 #include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
+#include "unsorted/nStoredProcedureArguments__tToggleTimeRequest.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
 #include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
 #include "unsorted/nSwitch__tUniqueName.h"
+#include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tTaskAssignTeams.h"
 
@@ -313,6 +319,117 @@ void nAsyncMissionProcedures::tChooseMission::fn_005794ec( const nDataStore::tBu
 	}
 
 	field_578->StartTimer( ( (fn_00585c60_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585c7b(), 0, field_57c, 0 );
+}
+
+// HYPOTHESIS: the callback of the timer at +0x578: the wait for the play responses is over. When
+// answers are missing, the IDs of the mission's teams that are not among those received (+0x548) go
+// into the vector at +0x558; the battle starts if at least one team did answer, otherwise the
+// procedure goes to slot 2 of its vftable.
+// MATCH-ONLY: the linker folded tID::GetObjectID with tBaseException::GetFile (0x006fd600); the
+// casts reach it and 0x0053f26c under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x0057987e
+void nAsyncMissionProcedures::tChooseMission::fn_0057987e( unsigned long param_1 )
+{
+	fn_00404e8a( nLog::info, field_1e4 ) << "Timed out waiting on play responses" << nLog::report;
+	bool found = false;
+	field_578->StopTimer();
+
+	if( field_56c < ( (fn_0053f25c_owner&)field_580 ).fn_0053f26c() )
+	{
+		for( std::vector< tPlayingTeamInfo >::iterator team = field_3b4.field_9c.begin(); team != field_3b4.field_9c.end(); ++team )
+		{
+			std::vector< nDatabase::tID >::iterator i;
+			for( i = field_548.begin(); i != field_548.end(); ++i )
+			{
+				if( ( (tBaseException&)*i ).tBaseException::GetFile() == ( (tBaseException&)team->field_0x2c ).tBaseException::GetFile() )
+					break;
+			}
+
+			if( i == field_548.end() )
+				field_558.push_back( team->field_0x2c );
+			else
+				found = true;
+		}
+
+		if( !found )
+		{
+			vfunction3();
+			return;
+		}
+	}
+
+	fn_00579add();
+}
+
+// HYPOTHESIS: the element of the vector at +0x518, an address and the number of the message sent
+// to it; the vector's functions know it as fn_0057a66b_value.
+class fn_00579960_value
+{
+public:
+	fn_00579960_value( const nSwitch::tAddress& address, int32 message ) : field_0( address ), field_48( message ) {}
+
+	nSwitch::tAddress field_0;
+	int32 field_48;
+};
+
+// HYPOTHESIS: the callback for the answer to the matched mission: keeps the address, the message
+// number and the ID it holds, and starts the battle once every human has answered.
+// MATCH-ONLY: the casts reach the response's folded getters (0x0055139d, 0x005e8f21, 0x005e8f25,
+// 0x006fd600) and the vector's push_back (0x0057a69e) under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x00579960
+void nAsyncMissionProcedures::tChooseMission::fn_00579960( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tPushMatchedMission::tResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_1e4 ) << "Received play response from human "
+		<< (int32u)( (tBaseException&)( (fn_0055139d_owner&)response ).fn_0055139d() ).tBaseException::GetFile() << nLog::report;
+
+	++field_56c;
+	fn_00579960_value value( *(nSwitch::tAddress*)( (tHexPoint&)response ).fn_005e8f21(), ( (fn_005e89fd_layout&)response ).fn_005e8f25() );
+	( (fn_0057a69e_vector&)field_518 ).fn_0057a69e( (const fn_0057a66b_value&)value );
+	field_548.push_back( ( (fn_0055139d_owner&)response ).fn_0055139d() );
+
+	if( field_56c == ( (fn_0053f25c_owner&)field_580 ).fn_0053f26c() )
+	{
+		fn_00404e8a( nLog::info, field_1e4 ) << "All humans have replied ready!" << nLog::report;
+		field_578->StopTimer();
+		fn_00579add();
+	}
+}
+
+// Starts the battle, once: sends the final message to every address that answered, with the IDs of
+// the teams that did not.
+// HYPOTHESIS: the meaning of field_619 (the step has been taken) and field_61a (it is complete).
+// MATCH-ONLY: the casts reach the folded getters (0x00719490, 0x00598e8d) and the relay's address
+// under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x00579add
+void nAsyncMissionProcedures::tChooseMission::fn_00579add()
+{
+	if( !field_619 )
+	{
+		field_619 = true;
+
+		fn_00404e8a( nLog::info, field_1e4 ) << "Starting battle at hex(" << field_270.fn_00539f04() << "," << field_270.fn_00539f50() << ")" << nLog::report;
+		fn_0057a1c7( field_580.GetCharacterID(), 0 );
+		vfunction3();
+
+		if( ( (fn_00585c60_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585cb1() )
+		{
+			nStoredProcedureArguments::tToggleTimeRequest request( false );
+			field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetClockRelayAddress().Get(), 3, &request );
+		}
+
+		nStoredProcedureArguments::tReadyToPlayRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 13 ), 0, field_558 );
+		for( fn_00579960_value* i = (fn_00579960_value*)field_518.begin(); i != (fn_00579960_value*)field_518.end(); ++i )
+		{
+			fn_00404e8a( nLog::info, field_1e4 ) << "Sending FINAL go play message" << nLog::report;
+			field_1c->fn_00714020( &i->field_0, i->field_48, &request );
+			Sleep( 4000 );
+		}
+		field_61a = true;
+	}
 }
 
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it

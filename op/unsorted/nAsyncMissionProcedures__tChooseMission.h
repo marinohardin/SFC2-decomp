@@ -75,6 +75,8 @@ protected:
 	void fn_00578f73();
 	// 0x00579034 calls it last.
 	void fn_005791af();
+	// 0x0057987e and 0x00579960 call it last.
+	void fn_00579add();
 
 private:
 	// 0x00577ab3 calls 0x0058319a on it.
@@ -107,7 +109,7 @@ private:
 	std::vector< nDatabase::tID > field_558;
 	// HYPOTHESIS: the number of answers still awaited: 0x00578aaf takes one off for each response.
 	int32 field_568;
-	int32 field_56c;	// 0x005794ec sets it to 0
+	int32 field_56c;	// 0x005794ec sets it to 0, 0x00579960 adds one for each play response
 	// Two timers and two callbacks, all allocated by the constructor. HYPOTHESIS: each callback
 	// belongs to the timer before it.
 	tHeartbeatTimer* field_570;

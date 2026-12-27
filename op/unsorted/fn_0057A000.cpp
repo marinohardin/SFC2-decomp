@@ -196,24 +196,24 @@ fn_0057a5f6_list &fn_0057a5f6_list::operator=(const fn_0057a5f6_list &other)
     return *this;
 }
 
-// HYPOTHESIS: 0x0057a66b is a vector's tidy (first +4, last +8, end +0xc) over 0x4c-byte
-// elements whose destructor is 0x00579ad8; the element type is not identified yet. The element
-// is a 0x48-byte part whose assignment is 0x00716ff0, then a dword at +0x48 (from 0x0057a6af).
-class fn_0057a66b_part {
-public:
-    fn_0057a66b_part(const fn_0057a66b_part &other);
-    fn_0057a66b_part &operator=(const fn_0057a66b_part &other);
+#include "unsorted/fn_0057a66b_value.h"
+// The classes are in that header; empty lines keep the line numbers.
 
-    char field_0[0x48];
-};
 
-class fn_0057a66b_value {
-public:
-    ~fn_0057a66b_value();
 
-    fn_0057a66b_part field_0;
-    int field_48;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_0057a66b_vector.h"
 // The class is in unsorted/fn_0057a66b_vector.h; empty lines keep the line numbers.
@@ -238,21 +238,21 @@ void fn_0057a66b_vector::fn_0057a66b()
     field_c = 0;
 }
 
-// HYPOTHESIS: 0x0057a69e is a vector's push_back (insert(end(), 1, x)); last is at +8 and
-// 0x0057a716 is the vector's insert(iterator, n, value). The element type is not identified.
-typedef fn_0057a66b_value fn_0057a69e_value;
+#include "unsorted/fn_0057a69e_vector.h"
+// The class is in that header; empty lines keep the line numbers.
 
-class fn_0057a69e_vector {
-public:
-    void fn_0057a69e(const fn_0057a69e_value &value);
-    void fn_0057a716(fn_0057a69e_value *where, unsigned int count, const fn_0057a69e_value &value);
-    unsigned int size() const { return field_4 == 0 ? 0 : field_8 - field_4; }
 
-    int field_0;
-    fn_0057a69e_value *field_4;
-    fn_0057a69e_value *field_8;
-    fn_0057a69e_value *field_c;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a69e
 void fn_0057a69e_vector::fn_0057a69e(const fn_0057a69e_value &value)
