@@ -369,7 +369,7 @@ public:
 };
 
 // The opening braces share the signature's line: each first line record quotes a text no unit has.
-#ifndef TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// seen by tBtnBase.cpp alone, which only calls it
+#ifndef TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// for units that do not expand it
 // FUNCTION: STARFLEETOP 0x004c00a1
 inline tObjBase::~tObjBase() {
 }

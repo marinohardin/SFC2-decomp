@@ -1,3 +1,5 @@
+#define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit only calls the destructors
+#define TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 #include "unsorted/tSlider.h"
 #include "unsorted/tMinMaxInt.h"
 #include "unsorted/tListBox_Base.h"	// g_00c69100

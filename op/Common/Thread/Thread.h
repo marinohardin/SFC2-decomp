@@ -185,6 +185,9 @@ inline tInterlockedScalar<tType>::tInterlockedScalar( tType value ) :
 {
 }
 
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_DESTRUCTOR is defined, for the units that must
+// emit no copy of the <bool> instance (0x005d8ee4).
+#ifndef INTERLOCKED_OUT_OF_LINE_DESTRUCTOR
 // The <long> instance, claimed in unsorted/fn_0071D1F0.cpp.
 // FUNCTION: STARFLEETOP 0x0071d350
 // FUNCTION: STARFLEETOP 0x0071d340
@@ -192,6 +195,7 @@ template< typename tType >
 inline tInterlockedScalar<tType>::~tInterlockedScalar()
 {
 }
+#endif
 
 class tCallStack : public nDataStore::tStreamable
 {

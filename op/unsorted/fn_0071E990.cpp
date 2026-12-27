@@ -7,7 +7,7 @@
 #define INTERLOCKED_OUT_OF_LINE_SET_VAL	// MATCH-ONLY: 0x0071eb90 calls the <bool> SetVal (0x005d8f37)
 #define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x0071eb90 calls tOptex's constructor (0x007212c0)
 #define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
-
+#define INTERLOCKED_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: 0x005d8ee4, claimed in unsorted/fn_005D8000.cpp
 #include <list>
 
 #include "Common/SmartPtr.h"

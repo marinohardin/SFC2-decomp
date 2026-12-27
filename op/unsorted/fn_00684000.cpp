@@ -5,7 +5,7 @@
 
 #include <utility>
 #include "Tiger/tstring.h"
-
+#define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit emits no copy of it
 #include "unsorted/fn_00684500_Tree.h"
 #define TVISSTATEOBJECT_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x00684a70 expands its base's constructor
 #define TVISSTATEOBJECT_STATE_MEMBERS 1	// tObjBase's slot 15 returns a bool

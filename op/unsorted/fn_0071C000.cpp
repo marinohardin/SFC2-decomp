@@ -2,7 +2,7 @@
 // Functions: 0x0071c040 to 0x0071c7b0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#define INTERLOCKED_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: 0x005d8ee4, claimed in unsorted/fn_005D8000.cpp
 #include "Common/Thread/Thread.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
