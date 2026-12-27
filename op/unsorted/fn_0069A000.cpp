@@ -4,6 +4,9 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "unsorted/tApplication.h"
 #include "unsorted/tDMPEvt.h"
@@ -146,8 +149,134 @@ int fn_0069a470()
 	return 0;
 }
 
+extern HINSTANCE g_00c69e10;	// HYPOTHESIS: the program's instance
+extern int g_00c69e14;
+extern int g_00c69fb4;	// the window's left edge
+extern int g_00c69fb8;	// the window's top edge
+extern int g_00c69fbc;	// the window's height
+extern int g_00c69fc0;	// the client area's width, answered when the window gives none
+extern HMENU g_00c69fc4;
+extern int g_00c69fc8;	// the client area's height, likewise
+extern int g_00c69fcc;	// the window's width
+extern int g_00c69fe4;	// HYPOTHESIS: set while the application is active
+extern DWORD g_00c69fe8;	// the window's style
+
+bool fn_0040135f();
+void fn_006996e0();
+void fn_00699770();
+void fn_00699b30();
+LRESULT CALLBACK fn_00699ba0( HWND window, UINT message, WPARAM wParam, LPARAM lParam );
 int fn_006997c0( HINSTANCE instance, char *commandLine, int show );
 int fn_0069a4c0( HINSTANCE instance, char *commandLine, int show );
+
+// Makes the application's window and runs its message loop, as 0x006997c0 does.
+// HYPOTHESIS: the two hook functions take the window, which they do not use; they are claimed
+// without a parameter, so the calls cast them.
+// FUNCTION: STARFLEETOP 0x0069a4c0
+int fn_0069a4c0( HINSTANCE instance, char *commandLine, int show )
+{
+	try
+	{
+		fn_0069a170_Object *object = (fn_0069a170_Object *)fn_0040c28c();
+		if ( !object )
+			return -1;
+
+		object->vfunction5( g_00c69e18 );
+		object->vfunction6( g_00c69d0c );
+		if ( !g_00c69e18[0] )
+			sprintf( g_00c69e18, "QSIApp%d", rand() );
+
+		g_00c69e10 = instance;
+		if ( fn_0040135f() && fn_0069a470() )
+		{
+			HWND window = FindWindow( g_00c69e18, g_00c69d0c );
+			MessageBox( window, "Application is running already!", "Warning", MB_OK );
+			return 0;
+		}
+
+		if ( !object->vfunction19( commandLine ) )
+			return 0;
+
+		WNDCLASS windowClass;
+		memset( &windowClass, 0, sizeof( windowClass ) );
+		windowClass.style = CS_HREDRAW | CS_VREDRAW | CS_OWNDC;
+		windowClass.lpfnWndProc = fn_00699ba0;
+		windowClass.cbClsExtra = 0;
+		windowClass.cbWndExtra = 0;
+		windowClass.hInstance = g_00c69e10;
+		windowClass.hIcon = NULL;
+		windowClass.hCursor = LoadCursor( NULL, IDC_ARROW );
+		windowClass.hbrBackground = NULL;
+		windowClass.lpszMenuName = NULL;
+		windowClass.lpszClassName = g_00c69e18;
+		if ( !RegisterClass( &windowClass ) )
+			return -1;
+
+		g_00c69fc0 = object->vfunction7();
+		g_00c69fc8 = object->vfunction8();
+		g_00c69fe8 = WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MAXIMIZEBOX | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
+		g_00c69fc4 = LoadMenu( g_00c69e10, "MAINMENU" );
+
+		RECT rect;
+		rect.left = 0;
+		rect.top = 0;
+		rect.right = g_00c69fc0;
+		rect.bottom = g_00c69fc8;
+		AdjustWindowRect( &rect, g_00c69fe8, g_00c69fc4 != NULL );
+		g_00c69fcc = rect.right - rect.left;
+		g_00c69fbc = rect.bottom - rect.top;
+		g_00c69fb4 = object->vfunction11();
+		g_00c69fb8 = object->vfunction12();
+
+		g_00c69d08 = (int)CreateWindowEx( 0, g_00c69e18, g_00c69d0c, g_00c69fe8, g_00c69fb4, g_00c69fb8,
+			g_00c69fcc, g_00c69fbc, NULL, g_00c69fc4, g_00c69e10, NULL );
+		if ( !g_00c69d08 )
+			return -1;
+
+		( (void (*)( HWND ))fn_006996e0 )( (HWND)g_00c69d08 );
+		ShowWindow( (HWND)g_00c69d08, show );
+		UpdateWindow( (HWND)g_00c69d08 );
+		g_00c69e14 = 1;
+		g_00c69fe4 = 1;
+
+		MSG message;
+		for ( ;; )
+		{
+			object = (fn_0069a170_Object *)fn_0040c28c();
+			if ( !g_00c69fe4 && ( !object || !object->vfunction20() ) )
+			{
+				if ( GetMessage( &message, NULL, 0, 0 ) <= 0 )
+					break;
+				TranslateMessage( &message );
+				DispatchMessage( &message );
+			}
+			else if ( PeekMessage( &message, NULL, 0, 0, PM_REMOVE ) )
+			{
+				if ( message.message == WM_QUIT )
+					break;
+				TranslateMessage( &message );
+				DispatchMessage( &message );
+			}
+			else
+			{
+				object = (fn_0069a170_Object *)fn_0040c28c();
+				if ( !g_00c69fd0 && object && !object->vfunction24() )
+					break;
+			}
+		}
+
+		fn_00699b30();
+		( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+		return 0;
+	}
+	catch ( ... )
+	{
+		( (void (*)( HWND ))fn_00699770 )( (HWND)g_00c69d08 );
+		( (fn_0069a170_Object *)fn_0040c28c() )->vfunction4();
+		fn_00699b30();
+		return 1;
+	}
+}
 
 // The arguments are WinMain's; the previous instance is not used.
 // FUNCTION: STARFLEETOP 0x0069a840
@@ -161,9 +290,29 @@ int WINAPI fn_0069a840( HINSTANCE instance, HINSTANCE previous, char *commandLin
 	return fn_0069a4c0( instance, commandLine, show );
 }
 
-// HYPOTHESIS: the client area's size, answered when the window gives none.
-extern int g_00c69fc0;
-extern int g_00c69fc8;
+// HYPOTHESIS: set while the application itself changes the window's size.
+extern int g_00c69fe0;
+
+// Sizes the window so that its client area is width by height.
+// FUNCTION: STARFLEETOP 0x0069a880
+unsigned char tApplication::fn_0069a880(int width, int height)
+{
+	RECT window;
+	RECT client;
+
+	if ( width > 0 && height > 0 && GetClientRect( (HWND)g_00c69d08, &client )
+		&& GetWindowRect( (HWND)g_00c69d08, &window ) )
+	{
+		int borderWidth = ( window.right - window.left ) - ( client.right - client.left );
+		int borderHeight = ( window.bottom - window.top ) - ( client.bottom - client.top );
+		g_00c69fe0 = 1;
+		BOOL result = SetWindowPos( (HWND)g_00c69d08, NULL, 0, 0, width + borderWidth, height + borderHeight,
+			SWP_NOMOVE | SWP_NOZORDER | SWP_NOREDRAW | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_DEFERERASE );
+		g_00c69fe0 = 0;
+		return result;
+	}
+	return 0;
+}
 
 // The width of the window's client area.
 // FUNCTION: STARFLEETOP 0x0069a940
