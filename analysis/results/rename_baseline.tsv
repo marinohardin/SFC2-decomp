@@ -394,3 +394,6 @@ address	base symbol	new symbol
 # The copy constructor of tPoliticalTensionMatrix's vector: the matrix's own copy constructor (0x00572a6d, exact), its one caller,
 # calls it at 0x00572a93 on the member at +0x48, a vector of tPoliticalTensionVector.
 0x00572ac3	??0?$vector@Ufn_00572ac3_elem@@V?$allocator@Ufn_00572ac3_elem@@@std@@@std@@QAE@ABV01@@Z	??0?$vector@VtPoliticalTensionVector@tPoliticalTensionMatrix@@V?$allocator@VtPoliticalTensionVector@tPoliticalTensionMatrix@@@std@@@std@@QAE@ABV01@@Z
+# Not a member: its one caller, 0x00732ad0, loads ecx with the name (0x00732c25) and edx with the pool (0x00732c22), which nothing
+# else reads, and pushes the count and the ids: a __fastcall free function of four arguments.
+0x00732f60	?fn_00732f60@fn_00732f60_owner@@QAEHHH@Z	?fn_00732f60@@YIHPBDPADKPAK@Z
