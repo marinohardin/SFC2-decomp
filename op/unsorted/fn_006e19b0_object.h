@@ -11,6 +11,17 @@ public:
 	unsigned char fn_006e19b0();
 	unsigned long fn_006e19d0();
 	const void* fn_006e1700(unsigned long size);	// throws WONAPI::ReadBufferException
+#ifdef fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: more declarations swap two register loads in 0x005d6617
+	unsigned short fn_006e19c0();
+	void fn_006e16e0(const void* data, long size);
+	// HYPOTHESIS: the parameter and return types of these five; a number of 1, 2 or 4 bytes is read
+	// as a length before the two kinds of text.
+	long fn_006e19e0(unsigned char width);
+	void fn_006e1a20(void* text, long length);
+	void fn_006e1b40(void* text, unsigned char width);
+	void fn_006e1b60(void* text, long length);
+	void fn_006e1c40(void* text, unsigned char width);
+#endif
 
 	unsigned long m00;	// how far it has read
 	const char* m04;

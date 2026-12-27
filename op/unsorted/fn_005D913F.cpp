@@ -769,22 +769,22 @@ char fn_005d9b26_object::fn_005d9e88(const unsigned char *data, unsigned int siz
     return 0;
 }
 
-// HYPOTHESIS: a registry key: 0x006e1db0 opens the key named by the string under a root key,
-// 0x006e1e30 closes it, the byte at +0x08 is set while it is open and 0x006e22f0 writes a
-// named binary value. The two trailing flags are not known.
-class fn_006e1db0_object
-{
-public:
-    fn_006e1db0_object(HKEY root, const std::string &path, bool param_3, bool param_4);
-    ~fn_006e1db0_object();
-    char fn_006e22f0(const std::string &name, long data, long size);
-    // HYPOTHESIS: reads a named binary value into the counted result; 0 on success.
-    long fn_006e2190(const std::string &name, fn_006ee3d0_result *out);
+#include "unsorted/fn_006e1db0_object.h"
 
-    char m_0x00[0x08];
-    char m08;
-    char m_0x09[0x23];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the registry path the key is stored under.
 extern const char *g_00874874;

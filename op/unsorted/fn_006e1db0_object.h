@@ -1,0 +1,31 @@
+//	fn_006e1db0_object.h: shared by fn_005D913F.cpp and fn_006E1000.cpp.
+// Evidence:  calls (original name and file unknown)
+
+#ifndef fn_006e1db0_object_h
+#define fn_006e1db0_object_h 1
+
+#include <windows.h>
+#include <string>
+
+class fn_006ee3d0_result;
+
+// HYPOTHESIS: a registry key: 0x006e1db0 opens the key named by the string under a root key,
+// 0x006e1e30 closes it, the byte at +0x08 is set while it is open and 0x006e22f0 writes a
+// named binary value. The two trailing flags are not known.
+class fn_006e1db0_object
+{
+public:
+    fn_006e1db0_object(HKEY root, const std::string &path, bool param_3, bool param_4);
+    ~fn_006e1db0_object();
+    void fn_006e1e90();
+    char fn_006e22f0(const std::string &name, long data, long size);
+    // HYPOTHESIS: reads a named binary value into the counted result; 0 on success.
+    long fn_006e2190(const std::string &name, fn_006ee3d0_result *out);
+
+    char m_0x00[0x04];
+    HKEY m04;
+    char m08;
+    char m_0x09[0x23];
+};
+
+#endif

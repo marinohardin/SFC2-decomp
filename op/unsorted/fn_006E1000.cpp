@@ -24,6 +24,8 @@ template<> __declspec(selectany) const string::size_type string::npos = (string:
 #include "unsorted/fn_00424ea9_map.h"
 #include "unsorted/fn_0052e000_tree.h"
 #include "unsorted/tObject_006e3c80.h"
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006e1db0_object.h"
 
 // HYPOTHESIS: the counted pointer to an operation.
 class fn_006e1160_ref
@@ -201,8 +203,32 @@ fn_006e1660_object::fn_006e1660_object(unsigned short param_1, unsigned short pa
 	words[0] = param_1;
 }
 
+// HYPOTHESIS: the table of the running hash, by the byte that leaves the first word.
+extern const unsigned short g_00889068[];
+
+// HYPOTHESIS: the original loads the high byte of the first word before the byte of data; this
+// build loads them the other way round, whichever side of the exclusive or each is written on.
+// FUNCTION: STARFLEETOP 0x006e1680
+void fn_006e1660_object::fn_006e1680(const void *data, unsigned int size)
+{
+	const unsigned char* bytes = static_cast<const unsigned char*>(data);
+	unsigned short* words = reinterpret_cast<unsigned short*>(this);
+	unsigned char* first = reinterpret_cast<unsigned char*>(this);
+	for (; size != 0; --size)
+		words[0] = g_00889068[first[1] ^ *bytes++] ^ (first[0] << 8);
+}
+
 #include <exception>
+#define fn_006e19b0_object_ALL_MEMBERS	// MATCH-ONLY: see the header
 #include "unsorted/fn_006e19b0_object.h"
+
+// HYPOTHESIS: the original loads both arguments before it pushes the first; this build pushes
+// the size before it loads the data.
+// FUNCTION: STARFLEETOP 0x006e16c0
+WONAPI::fn_006e16c0_object::fn_006e16c0_object( const void* data, long size )
+{
+	reinterpret_cast<fn_006e19b0_object*>(this)->fn_006e16e0(data, size);
+}
 
 // Thrown when a read passes the end of the data. Name and base from the exe's RTTI.
 // HYPOTHESIS: the member's name.
@@ -243,3 +269,67 @@ const void* fn_006e19b0_object::fn_006e1700(unsigned long size)
 // the vftable and the result; this build keeps it in edi beside the string's address. The same
 // constructor written out, and a class between this one and exception, give the same.
 // FUNCTION: STARFLEETOP 0x006e1840 ??0ReadBufferException@WONAPI@@QAE@ABV01@@Z
+
+// Reads a number of one, two or four bytes, with its sign.
+// FUNCTION: STARFLEETOP 0x006e19e0
+long fn_006e19b0_object::fn_006e19e0(unsigned char width)
+{
+	switch (width)
+	{
+	case 1:
+		return static_cast<char>(fn_006e19b0());
+	case 2:
+		return static_cast<short>(fn_006e19c0());
+	case 4:
+		return fn_006e19d0();
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the original pushes the width before it copies this to esi; this build after.
+// FUNCTION: STARFLEETOP 0x006e1b40
+void fn_006e19b0_object::fn_006e1b40(void* text, unsigned char width)
+{
+	fn_006e1a20(text, fn_006e19e0(width));
+}
+
+// HYPOTHESIS: as 0x006e1b40.
+// FUNCTION: STARFLEETOP 0x006e1c40
+void fn_006e19b0_object::fn_006e1c40(void* text, unsigned char width)
+{
+	fn_006e1b60(text, fn_006e19e0(width));
+}
+
+// The registry's root keys by number.
+// FUNCTION: STARFLEETOP 0x006e1d20
+HKEY __stdcall fn_006e1d20(int root)
+{
+	switch (root)
+	{
+	case 0:
+		return HKEY_CLASSES_ROOT;
+	case 1:
+		return HKEY_CURRENT_USER;
+	case 2:
+		return HKEY_LOCAL_MACHINE;
+	case 3:
+		return HKEY_USERS;
+	case 4:
+		return HKEY_PERFORMANCE_DATA;
+	case 5:
+		return HKEY_CURRENT_CONFIG;
+	case 6:
+		return HKEY_DYN_DATA;
+	}
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e1e90
+void fn_006e1db0_object::fn_006e1e90()
+{
+	if (m08)
+	{
+		::RegCloseKey(m04);
+		m08 = 0;
+	}
+}
