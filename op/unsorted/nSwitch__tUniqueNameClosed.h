@@ -11,6 +11,7 @@
 namespace nSwitch { class tUniqueNameClosed : public nDataStore::tStreamable
 	{
 	public:
+		tUniqueNameClosed();	// 0x0072e7b0
 		tUniqueNameClosed( const tUniqueName& name );	// 0x0072e820
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
