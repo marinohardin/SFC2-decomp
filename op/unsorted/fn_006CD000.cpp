@@ -580,8 +580,10 @@ int fn_006cdf80_owner::fn_006ce030()
 }
 
 // HYPOTHESIS: binds the socket to a port of any local address, opening it first if need be.
-// HYPOTHESIS: not exact: the original does not load ecx again for the call of fn_006ce030, since
-// fn_006cdf80 leaves it alone; this build loads it (2 bytes).
+// MATCH-ONLY: the union calls fn_006ce030 without loading ecx. In the original ecx still holds this
+// there, since fn_006cdf80 leaves it alone; this compiler loads it again for the plain call.
+// HYPOTHESIS: not exact: the same instructions, but the original keeps this in edi, the results in
+// ebx and the lock's count in ebp; here they are in ebp, edi and ebx, as this has one use fewer.
 // FUNCTION: STARFLEETOP 0x006ce1e0
 int fn_006cdf80_owner::fn_006ce1e0(unsigned short port, bool reuseAddress)
 {
@@ -589,7 +591,13 @@ int fn_006cdf80_owner::fn_006ce1e0(unsigned short port, bool reuseAddress)
 
 	if (!(char)fn_006cdf80())
 	{
-		int error = fn_006ce030();
+		union
+		{
+			int (fn_006cdf80_owner::*member)();
+			int (*function)();
+		} open;
+		open.member = &fn_006cdf80_owner::fn_006ce030;
+		int error = open.function();
 		if (error != 0)
 			return error;
 	}
@@ -655,6 +663,8 @@ int fn_006cdf80_owner::fn_006ce420(int backlog)
 }
 
 // HYPOTHESIS: waits at most timeout milliseconds for a connection to be made or to fail.
+// HYPOTHESIS: not exact: the original takes timeout / 1000 and timeout % 1000 from one div; this
+// compiler multiplies for the quotient and divides for the rest, however the two are written.
 // FUNCTION: STARFLEETOP 0x006ce4c0
 int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
 {
