@@ -49,9 +49,13 @@ public:
     // destructor is used here.
     fn_005717f7_vector field_04;
     fn_005d426f_object* field_14;
-    char field_18[8];
+    // HYPOTHESIS: the types follow the stores of 0x005d3cc3 (a dword, then two bytes).
+    long field_18;
+    bool field_1c;
+    bool field_1d;
     std::string field_20;
-    char field_30[8];
+    tCallback<long>* field_30;   // the tMemberCallback<tServerManager,long> 0x005d3cc3 makes
+    long field_34;
     tSmartPtr<tRefCount> field_38;   // HYPOTHESIS: the type held is not known
 };
 
