@@ -68,14 +68,14 @@ public:
 	fn_006d2360_object *field_0;
 };
 
-// HYPOTHESIS: 0x14 bytes; what it holds is not known. 0x006d3930 takes the address of a handle.
-class fn_006d3930_object
-{
-public:
-	void fn_006d3930( void **handle );
+#include "unsorted/fn_006d3930_object.h"
 
-	char field_0[ 0x14 ];
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: growable arrays, laid out as the one of 0x006d2a30.
 struct fn_006d2360_handles

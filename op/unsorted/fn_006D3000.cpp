@@ -416,6 +416,91 @@ fn_006d3880_Tree::iterator fn_006d3880_Tree::fn_006d3880( iterator _F, iterator 
 	}
 }
 
+#include "unsorted/fn_00672780_tree.h"
+#include "unsorted/fn_006d3930_object.h"
+#include "unsorted/fn_006de350_type.h"
+
+// The _Min (0x006d4050) the original shares between its trees, defined in unsorted/fn_006D4000.cpp.
+char **fn_006d4050( char **node );
+
+// HYPOTHESIS: the tree of 0x006d3930, the one 0x006d34a0 erases one element of; its key is the
+// unsigned first member of the value.
+class fn_006d3930_tree : public fn_006d34a0_tree
+{
+public:
+	static unsigned long key( _Nodeptr _P ) { return *(unsigned long *)&_Value( _P ); }
+	// MATCH-ONLY: the library's _Inc, with the _Min the original calls.
+	static __forceinline void inc( _Nodeptr& _Ptr )
+	{
+		if ( !_Isnil( _Right( _Ptr ) ) )
+			_Ptr = (_Nodeptr)fn_006d4050( (char **)_Right( _Ptr ) );
+		else
+		{
+			_Nodeptr _P;
+			while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+				_Ptr = _P;
+			if ( _Right( _Ptr ) != _P )
+				_Ptr = _P;
+		}
+	}
+	// MATCH-ONLY: the library's std::_Distance over the two iterators.
+	static __forceinline void distance( _Nodeptr _F, _Nodeptr _L, size_type& _N )
+	{
+		for ( ; _F != _L; inc( _F ) )
+			++_N;
+	}
+	__forceinline _Nodeptr lowerBound( const unsigned long& _Kv )
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		while ( _X != _Nil )
+			if ( key( _X ) < _Kv )
+				_X = _Right( _X );
+			else
+				_Y = _X, _X = _Left( _X );
+		return ( _Y );
+	}
+	// MATCH-ONLY: the library's range erase, with the single-element and the subtree erase the
+	// original calls.
+	__forceinline void eraseRange( iterator _F, iterator _L )
+	{
+		if ( size() == 0 || _F != begin() || _L != end() )
+		{
+			while ( _F != _L )
+				( (fn_006d34a0_Tree *)this )->fn_006d34a0( _F++ );
+		}
+		else
+		{
+			_Nodeptr _X = _Root();
+			for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
+			{
+				( (fn_006d3dc0_Tree *)this )->fn_006d3dc0( (fn_006d3dc0_Node *)_Right( _Y ) );
+				_Y = _Left( _Y );
+				( (fn_006de350_type *)&_Value( _X ) )->fn_006de350( 0 );
+				_Freenode( _X );
+			}
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+		}
+	}
+	// MATCH-ONLY: the library's erase of a key; the upper bound is 0x006727b0.
+	__forceinline size_type eraseKey( const unsigned long& _Kv )
+	{
+		_Nodeptr _L = (_Nodeptr)( (fn_00672780_tree *)this )->fn_006727b0( _Kv );
+		_Nodeptr _F = lowerBound( _Kv );
+		size_type _N = 0;
+		distance( _F, _L, _N );
+		eraseRange( iterator( _F ), iterator( _L ) );
+		return ( _N );
+	}
+};
+
+// FUNCTION: STARFLEETOP 0x006d3930
+unsigned int fn_006d3930_object::fn_006d3930( void **handle )
+{
+	return ( (fn_006d3930_tree *)this )->eraseKey( *(unsigned long *)handle );
+}
+
 // HYPOTHESIS: the tree's find(key), of the map keyed by an unsigned value.
 // FUNCTION: STARFLEETOP 0x006d3a60
 fn_006d3290_tree::iterator fn_006d3290_tree::fn_006d3a60(const unsigned long& _Kv)
