@@ -7,6 +7,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "unsorted/tGLSurfMgr.h"
+
+// The original's body is a plain return, which the linker shares with other empty functions.
+// FUNCTION: STARFLEETOP 0x006c9980
+void tGLSurfMgr::mDone()
+{
+}
+
 extern char g_00c7dffc[];
 extern char g_00c7e0fc[];
 extern const char g_008884a0[];
