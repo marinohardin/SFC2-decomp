@@ -276,13 +276,28 @@ public:
 	virtual void vfunction16(); virtual void vfunction17();
 #endif
 	virtual void vfunction18();	// 0x0067ce20: hides the object and its children, tells the parent, gives up the capture
-	virtual void vfunction19(); virtual int vfunction20(); virtual void vfunction21( int n );	// HYPOTHESIS: +0x4c reads a control's value and +0x50 sets its state (the fleet entry's 0x004c27a8)
+#ifdef TOBJBASE_FN_00681FA0	// MATCH-ONLY: slots 18, 21 and 24 to 26 as 0x00681fa0 calls them, seen by its unit alone
+	virtual bool vfunction19();
+#else
+	virtual void vfunction19();
+#endif
+	virtual int vfunction20(); virtual void vfunction21( int n );	// HYPOTHESIS: +0x4c reads a control's value and +0x50 sets its state (the fleet entry's 0x004c27a8)
+#ifdef TOBJBASE_FN_00681FA0
+	virtual bool vfunction22();
+#else
 	virtual void vfunction22();
+#endif
 	virtual void *vfunction23();	// 0x0046c452: returns the address 0x00c692a8
 	virtual void vfunction24( const tString &s );	// 0x00401038 (an empty function with one argument); tFleetEntry's classes pass a tString
+#ifdef TOBJBASE_FN_00681FA0
+	virtual int vfunction25( const tString &name );
+	virtual bool vfunction26( const tString &name, tString *s );
+	virtual bool vfunction27( const tString &name, int n );
+#else
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();
+#endif
 	virtual bool vfunction28( int a, tString *b );	// 0x0046c464: puts a string in the second argument, returns false
 	virtual bool vfunction29( int a, int *b );	// 0x0046c458: clears *b, returns false
 	// 0x0067d160: walks the children, calling a child's +0x58 handler (when bit 3 of its +0x40

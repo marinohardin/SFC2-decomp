@@ -96,12 +96,19 @@ class tVisGroup : public tVisObject
 public:
 	tVisGroup();
 	virtual ~tVisGroup();
+#ifdef TOBJBASE_FN_00681FA0	// MATCH-ONLY: the signatures tObjBase has under the same switch
+	virtual bool vfunction22();
+	virtual int vfunction25( const tString &name );
+	virtual bool vfunction26( const tString &name, tString *s );
+	virtual bool vfunction27( const tString &name, int n );
+#else
 	virtual void vfunction22();
 	// vfunction23: tObjBase
 	// vfunction24: tObjBase
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();
+#endif
 	// vfunction28: tObjBase
 	// vfunction29: tObjBase
 	// vfunction30: tObjBase

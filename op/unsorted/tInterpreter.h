@@ -33,6 +33,10 @@ struct tInterpreter_Result
     int field_14;
 };
 
+#ifdef TINTERPRETER_FN_00680710
+class tObjBase;
+#endif
+
 class tInterpreter
 {
     friend class tMachine;    // HYPOTHESIS: 0x0067f090 numbers the interpreter it makes (+4)
@@ -56,6 +60,7 @@ public:
 #ifdef TINTERPRETER_FN_00680710	// MATCH-ONLY: declared only in the unit that calls them, tNotifiee.cpp
     void fn_00681c20( int op );    // HYPOTHESIS: runs one of the group of codes it is given
     void fn_006825b0( int op );    // HYPOTHESIS: the same for the byte that follows the code
+    bool fn_00681fa0( tObjBase *object, int op, const tString &name );    // HYPOTHESIS: reads or sets an object's member by its name
 #endif
 
 private:
