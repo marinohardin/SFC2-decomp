@@ -3,53 +3,53 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: a second copy of the basic_string<char> members, whose traits copy character by
-// character and whose _Grow calls its own _Copy (0x005da242). A reduced stand-in of the standard
-// class keeps the call to _Tidy (0x005da20a) under its name.
-void operator delete(void*);
+#include "unsorted/fn_005da180_string.h"
 
-namespace std
-{
-	void _Xlen();
-	template <class T> struct char_traits
-	{
-		static void copy(T* _X, const T* _Y, unsigned int _N)
-		{
-			for (; 0 < _N; --_N, ++_X, ++_Y)
-				*_X = *_Y;
-		}
-	};
-	template <class T> class allocator
-	{
-	public:
-		T* allocate(unsigned int _N, const void*)
-		{
-			int _M = (int)_N;
-			if (_M < 0)
-				_M = 0;
-			return ((T*)operator new((unsigned int)_M * sizeof(T)));
-		}
-		void deallocate(void* _P, unsigned int) { operator delete(_P); }
-	};
-	template <class C, class Tr, class A> class basic_string
-	{
-	public:
-		basic_string& fn_005da0ed(const C* _S, unsigned int _M);
-		basic_string& fn_005da143(const C* _S, unsigned int _N);
-		bool fn_005da180(unsigned int _N, bool _Trim);
-	private:
-		void _Tidy(bool _Built);
-		void fn_005da242(unsigned int _N);
-		unsigned int max_size() const { return (unsigned int)-3; }
-		void _Eos(unsigned int _N) { _Ptr[_Len = _N] = 0; }
-		unsigned char& _Refcnt(const C* _U) { return (((unsigned char*)_U)[-1]); }
 
-		A _Al;
-		C* _Ptr;
-		unsigned int _Len;
-		unsigned int _Res;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: this copy's npos; it is not the one of std::string (0x00795648).
 extern const unsigned int g_007b4be8;

@@ -114,3 +114,22 @@ fn_006ed560_object::fn_006ed560_object()
 {
 	m_0x10b0 = 0;
 }
+
+// Encrypts two words of a block cipher: sixteen rounds over the round keys and the four tables.
+// HYPOTHESIS: not exact in the order of one exclusive-or chain a round: the original takes the
+// other half before the round key, this body the round key first.
+// FUNCTION: STARFLEETOP 0x006ed860
+void fn_006ed560_object::fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex )
+{
+	long left = in[inIndex] ^ m_0x1000[0];
+	long right = in[inIndex + 1];
+	for ( int i = 0; i < 16; )
+	{
+		right ^= ( ( m_0x00[0][( left >> 24 ) & 0xff] + m_0x00[1][( left >> 16 ) & 0xff] ) ^ m_0x00[2][( left >> 8 ) & 0xff] ) + m_0x00[3][left & 0xff];
+		right ^= m_0x1000[++i];
+		left ^= ( ( m_0x00[0][( right >> 24 ) & 0xff] + m_0x00[1][( right >> 16 ) & 0xff] ) ^ m_0x00[2][( right >> 8 ) & 0xff] ) + m_0x00[3][right & 0xff];
+		left ^= m_0x1000[++i];
+	}
+	out[outIndex] = right ^ m_0x1000[17];
+	out[outIndex + 1] = left;
+}

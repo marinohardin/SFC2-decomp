@@ -3,6 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
+#include "unsorted/fn_006ed560_object.h"
+
+// Sets the first string to eight 0xff bytes.
+// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
+// loads ecx and then pushes the 8, this body the other way round.
+// FUNCTION: STARFLEETOP 0x006ee2e0
+void fn_006ed560_object::fn_006ee2e0()
+{
+	m1048.erase();
+	m1048.assign( 8, (char)0xff );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_006eedf0_owner
 {

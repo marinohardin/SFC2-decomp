@@ -1,7 +1,12 @@
 #ifndef fn_006ed560_object_h
 #define fn_006ed560_object_h 1
 
+// MATCH-ONLY: a unit that calls the string members at 0x005da180 defines the switch.
+#ifdef FN_006ED560_OBJECT_FN_005DA180_STRING
+#include "unsorted/fn_005da180_string.h"
+#else
 #include <string>
+#endif
 
 class fn_006ee3d0_result;
 class fn_006ee740_result;
@@ -14,10 +19,14 @@ public:
     fn_006ed560_object();
     ~fn_006ed560_object();
     void fn_006ed560(const unsigned char *data, unsigned int size);
+    void fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex );
+    void fn_006ee2e0();
     fn_006ee3d0_result fn_006ee3d0(long data, long size);
     fn_006ee740_result fn_006ee740(const unsigned char *data, unsigned int size);
 
-    char m_0x00[0x1048];
+    // HYPOTHESIS: four substitution tables and the round keys, as 0x006ed860 reads them.
+    unsigned long m_0x00[4][256];
+    unsigned long m_0x1000[18];
     // HYPOTHESIS: two strings, destroyed by 0x005d9e48 through 0x005da20a (std::string's _Tidy).
     std::string m1048;
     std::string m1058;
