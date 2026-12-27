@@ -1925,31 +1925,31 @@ void tAICaptain::fn_0051fce4()
 // records the harness reads for the constructor's annotation.
 #include "tMissionMap.h"
 
-// HYPOTHESIS: differs only at 0x0051ff28, where the original widens here.x before size.x and this
-// build does the reverse. Tried without effect: -here.x + size.x, distance set before edge, and
-// here.x for distance in the first test, -(here.x - size.x), here.x in an int local, edge.x set from
-// distance. Worse: distance on the left of the second, edge first, distance first in the second
-// block. A const reference for here gives the original's order at 0x0051ff28, but then widens here.y
-// before size.y is loaded at 0x0051ff43 (96.54%).
+// MATCH-ONLY: from is a second name for here, used for x and never for y. Read through the
+// reference, x is widened before size.x at 0x0051ff28, as in the original; with here.x the order is
+// reversed (99.48%). With y read through it too, here.y is widened before size.y is loaded at
+// 0x0051ff43 (96.54%). The reference in the second test alone changes nothing.
+//
 // FUNCTION: STARFLEETOP 0x0051feca
 tPoint3 tAICaptain::fn_0051feca(tObject_0042496f *aShip)
 {
 	tMapPoint size = tMissionMap::mGetMapDimension();
 	tMapPoint here = g_0090b734->m3DToMapPoint(aShip->fn_00422cba());
-	tMapPoint edge = here;
+	const tMapPoint &from = here;
+	tMapPoint edge = from;
 	edge.x = -1;
-	short distance = here.x;
+	short distance = from.x;
 	if (here.y < distance)
 	{
 		edge.y = -1;
-		edge.x = here.x;
+		edge.x = from.x;
 		distance = here.y;
 	}
-	if (size.x - here.x < distance)
+	if (size.x - from.x < distance)
 	{
 		edge.x = size.x;
 		edge.y = here.y;
-		distance = size.x - here.x;
+		distance = size.x - from.x;
 	}
 	if (size.y - here.y < distance)
 	{
