@@ -1,4 +1,4 @@
-//	fn_006e4ef0_tree.h: shared by fn_006E4000.cpp and fn_006E8000.cpp.
+//	fn_006e4ef0_tree.h: shared by fn_006E4000.cpp, fn_006E7E90.cpp and fn_006E8000.cpp.
 // Evidence:  calls (original name and file unknown)
 
 #pragma once
@@ -33,6 +33,7 @@ struct fn_006e4ef0_tree
 	bool mMulti;
 	int mSize;
 
+	iterator fn_006e7e90( iterator first, iterator last );
 	iterator fn_006e8090( iterator where );
 	void fn_006e8490( node *root );
 	fn_006e8520_node *fn_006e8500( fn_006e8520_node *parent, char color );
@@ -55,6 +56,18 @@ struct fn_006e4ef0_tree
 			fn_006e8490( _Right( y ) );
 			y = _Left( y );
 			std::_Destroy( (std::string *)( root + 1 ) );
+			_Freenode( root );
+		}
+	}
+	// MATCH-ONLY: the library's _Destval and its _Erase through it; 0x006e7e90 needs the extra step.
+	void _Destval( std::string *value ) { std::_Destroy( value ); }
+	void _Erase( node *root )
+	{
+		for( node *y = root; y != mNil; root = y )
+		{
+			fn_006e8490( _Right( y ) );
+			y = _Left( y );
+			_Destval( (std::string *)( root + 1 ) );
 			_Freenode( root );
 		}
 	}

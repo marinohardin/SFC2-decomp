@@ -4,16 +4,36 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/fn_006e4ef0_tree.h"
+#include "unsorted/fn_006e7f40_ref.h"
 
-// HYPOTHESIS: a smart pointer's assignment from a plain pointer; the pointee is counted at +4 as
-// fn_006e0520_owner is, and may be another class.
-class fn_006e7f40_ref
+// MATCH-ONLY: never called; VC6 compiles the library string's _Tidy here, before 0x006e7e90 calls it,
+// as the original's unit had by then: with _Tidy still unknown it orders the call's argument otherwise.
+void fn_006e7e90_tidy_use( std::string* text )
 {
-public:
-	fn_006e0520_owner* fn_006e7f40( fn_006e0520_owner* object );
+	text->~basic_string();
+}
 
-	fn_006e0520_owner* mPtr;
-};
+// The library's range erase for the tree of 0x006e4ef0.
+// FUNCTION: STARFLEETOP 0x006e7e90
+fn_006e4ef0_tree::iterator fn_006e4ef0_tree::fn_006e7e90( iterator first, iterator last )
+{
+	if( size() == 0 || first != begin() || last != end() )
+	{
+		while( first != last )
+			fn_006e8090( first++ );
+		return first;
+	}
+	else
+	{
+		_Erase( _Root() );
+		_Root() = mNil;
+		mSize = 0;
+		_Lmost() = mHead;
+		_Rmost() = mHead;
+		return begin();
+	}
+}
 
 inline fn_006e0520_owner* fn_006e7f40_addref( fn_006e0520_owner* object )
 {

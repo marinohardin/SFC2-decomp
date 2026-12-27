@@ -53,7 +53,9 @@ public:
 	char m_3c[0x44];
 	fn_006d0110_owner* m_80;
 	std::string m_84;	// HYPOTHESIS: a host, used with port 80 when m_b8 is empty
-	char m_94[0x24];
+	char m_94[0x10];
+	std::string m_a4;	// HYPOTHESIS: handed on to the download that follows a redirect
+	char m_b4[4];
 	std::string m_b8;	// HYPOTHESIS: a host, with its port behind it
 	unsigned short m_c8;
 	std::string m_cc;
