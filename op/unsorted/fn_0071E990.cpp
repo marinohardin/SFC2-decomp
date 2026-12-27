@@ -8,9 +8,32 @@
 #define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x0071eb90 calls tOptex's constructor (0x007212c0)
 #define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
 
+#include "Common/SmartPtr.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+// The SDK's inline copy constructor, which the header only declares.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// HYPOTHESIS: neither the class of this member nor that of the object it takes is known; the bytes
+// show only that the object starts with its tRefCount.
+class fn_0071e990_class
+{
+public:
+	void fn_0071e990( tSmartPtr< tRefCount > object );
+	void fn_0071ea00( tSmartPtr< tRefCount > object );
+};
+
+// FUNCTION: STARFLEETOP 0x0071e990
+void fn_0071e990_class::fn_0071e990( tSmartPtr< tRefCount > object )
+{
+	fn_0071ea00( object );
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eac0 is not defined in a unit yet.
 void fn_0071eac0();
