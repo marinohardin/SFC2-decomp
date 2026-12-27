@@ -25,6 +25,54 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 {
 }
 
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tObject_0092deb4.h"
+
+// MATCH-ONLY: the SDK destructor, with throw() for the unwind states of
+// the access pointer in slot 3, as in tMetaClientShipPanel.cpp.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: name the folded Done and operator* at 0x005f4352 and
+// 0x00604259 with the same specializations as the ship panel.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// FUNCTION: STARFLEETOP 0x005f5155
+bool tMetaClientSupplyDockPanel::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	{
+		nDatabase::tID id = ( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba();
+		tNotifierAgent agent;
+		agent.fn_005cc58a( *(const nSwitch::tUniqueName*)fn_slot8(), 4, id );
+		agent.fn_005cc5ff( *(const nSwitch::tUniqueName*)fn_slot8(), 5, id );
+	}
+	guard.Leave();
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x005f5222
 void tMetaClientSupplyDockPanel::fn_slot4( void )
 {
@@ -58,6 +106,67 @@ int fn_005f5316()
 	tOptex::tGuard guard( &g_00c39900 );
 
 	return g_00878b10;
+}
+
+// MATCH-ONLY: the callbacks have no unwind-state change before Leave.
+// As in fn_005F2000.cpp, make the SDK inline body and throw() visible here.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+#include "unsorted/nAsyncClientSupplyDockProcedures__tRepairShipsResponse.h"
+
+// FUNCTION: STARFLEETOP 0x005f5336
+void tMetaClientSupplyDockPanel::fn_005f5336( nSwitch::tAsyncProcedure** procedure )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*procedure = new nAsyncClientSupplyDockProcedures::tRepairShipsResponse( this );
+}
+
+#include "unsorted/nAsyncClientSupplyDockProcedures__tUpdateStoresResponse.h"
+
+// FUNCTION: STARFLEETOP 0x005f539a
+void tMetaClientSupplyDockPanel::fn_005f539a( nSwitch::tAsyncProcedure** procedure )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*procedure = new nAsyncClientSupplyDockProcedures::tUpdateStoresResponse( this );
+}
+
+#include "unsorted/nAsyncClientSupplyDockProcedures__tCharacterChanged.h"
+
+// FUNCTION: STARFLEETOP 0x005f53fe
+void tMetaClientSupplyDockPanel::fn_005f53fe( nSwitch::tAsyncProcedure** procedure )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*procedure = new nAsyncClientSupplyDockProcedures::tCharacterChanged( this );
+}
+
+#include "unsorted/nAsyncClientSupplyDockProcedures__tCharacterShipsChanged.h"
+
+// FUNCTION: STARFLEETOP 0x005f5462
+void tMetaClientSupplyDockPanel::fn_005f5462( nSwitch::tAsyncProcedure** procedure )
+{
+	tOptex::tGuard guard( &field_b8 );
+	*procedure = new nAsyncClientSupplyDockProcedures::tCharacterShipsChanged( this );
 }
 
 #include "unsorted/fn_004D3143.h"

@@ -72,3 +72,111 @@ int fn_0041f089(int param_1, int aKind, float aFraction)
 		return fn_0041f114(param_1 << 7, aKind, fraction);
 	return 0;
 }
+
+// HYPOTHESIS: aKind selects a set of thresholds for the scaled fraction.
+// The integer division precedes each floating-point multiplication.
+// FUNCTION: STARFLEETOP 0x0041f114
+int fn_0041f114(int param_1, int aKind, float aFraction)
+{
+	int result = 0;
+	switch (aKind)
+	{
+	case 0:
+		if (aFraction < 11.0f / 31.0f)
+			result = param_1 / 128;
+		else if (aFraction < 16.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.7);
+		else if (aFraction < 21.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 26.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.4);
+		else if (aFraction < 29.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.2);
+		else if (aFraction < 30.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.1);
+		else
+			result = 1;
+		break;
+	case 1:
+		if (aFraction < 11.0f / 26.0f)
+			result = param_1 / 128;
+		else if (aFraction < 16.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.73334);
+		else if (aFraction < 21.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 24.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.333334);
+		else if (aFraction < 25.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.16667);
+		else
+			result = 1;
+		break;
+	case 2:
+		if (aFraction < 11.0f / 21.0f)
+			result = param_1 / 128;
+		else if (aFraction < 16.0f / 21.0f)
+			result = (int)(param_1 / 128 * 0.75);
+		else if (aFraction < 19.0f / 21.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 20.0f / 21.0f)
+			result = (int)(param_1 / 128 * 0.25);
+		else
+			result = 1;
+		break;
+	case 3:
+	case 4:
+		if (aFraction < 6.0f / 16.0f)
+			result = param_1 / 128;
+		else if (aFraction < 11.0f / 16.0f)
+			result = (int)(param_1 / 128 * 0.75);
+		else if (aFraction < 13.0f / 16.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 15.0f / 16.0f)
+			result = (int)(param_1 / 128 * 0.25);
+		else
+			result = 1;
+		break;
+	case 6:
+		if (aFraction < 11.0f / 31.0f)
+			result = param_1 / 128;
+		else if (aFraction < 16.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.73334);
+		else if (aFraction < 21.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 26.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.333334);
+		else if (aFraction < 30.0f / 31.0f)
+			result = (int)(param_1 / 128 * 0.16667);
+		else
+			result = 1;
+		break;
+	case 7:
+		if (aFraction < 11.0f / 26.0f)
+			result = param_1 / 128;
+		else if (aFraction < 16.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.73334);
+		else if (aFraction < 21.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 24.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.333334);
+		else if (aFraction < 25.0f / 26.0f)
+			result = (int)(param_1 / 128 * 0.16667);
+		else
+			result = 1;
+		break;
+	case 5:
+	case 40:
+		if (aFraction < 6.0f / 16.0f)
+			result = param_1 / 128;
+		else if (aFraction < 11.0f / 16.0f)
+			result = (int)(param_1 / 128 * 0.8);
+		else if (aFraction < 13.0f / 16.0f)
+			result = (int)(param_1 / 128 * 0.5);
+		else if (aFraction < 15.0f / 16.0f)
+			result = (int)(param_1 / 128 * 0.2);
+		else
+			result = 1;
+		break;
+	}
+	return result;
+}
