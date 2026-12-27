@@ -421,7 +421,7 @@ extern char g_00c7c7c0[];
 void fn_006c20e0(char *buffer, int length);
 void fn_006c1c70(char *buffer, struct sockaddr_in *from);
 void fn_006c1f90(fn_006c1ae0_Request *request);
-void fn_006c21d0(fn_006c1ae0_Entry *entry, int *list);
+int *fn_006c21d0(int *entry, int *list);
 
 // HYPOTHESIS: polls the UDP socket for replies and ages the pending requests.
 // FUNCTION: STARFLEETOP 0x006c1ae0
@@ -434,7 +434,6 @@ void fn_006c1ae0()
 	int len;
 	fn_006c1ae0_Entry *entry;
 	fn_006c1ae0_Entry *next;
-	fn_006c1ae0_Request *request;
 	const char *text;
 
 	saddrlen = sizeof(saddr);
@@ -459,22 +458,19 @@ void fn_006c1ae0()
 	}
 	for (entry = (fn_006c1ae0_Entry *)g_00c7cdec; entry != 0; entry = entry->m04)
 	{
-		request = entry->m00;
-		switch (request->m38)
+		switch (entry->m00->m38)
 		{
 		case 0:
-			if (GetTickCount() < request->m30 + 2000)
+			if (GetTickCount() < entry->m00->m30 + 2000)
 				break;
-			if (request->m34 <= 2)
+			if (entry->m00->m34 <= 2)
 			{
-				fn_006c1f90(request);
+				fn_006c1f90(entry->m00);
 				break;
 			}
 		case 1:
-			text = "Validated";
-			if (request->m38 != 1)
-				text = "Validation Timeout";
-			request->m40(request->m00, 1, text, request->m3c);
+			text = entry->m00->m38 == 1 ? "Validated" : "Validation Timeout";
+			entry->m00->m40(entry->m00->m00, 1, text, entry->m00->m3c);
 			entry->m00->m38 = 3;
 			delete entry->m00->m48;
 			entry->m00->m48 = 0;
@@ -482,12 +478,11 @@ void fn_006c1ae0()
 		case 2:
 			next = entry;
 			entry = entry->m08;
-			fn_006c21d0(next, &g_00c7cde8);
-			request = next->m00;
-			text = request->m44;
+			fn_006c21d0((int *)next, &g_00c7cde8);
+			text = next->m00->m44;
 			if (text == 0)
 				text = "";
-			request->m40(request->m00, 0, text, request->m3c);
+			next->m00->m40(next->m00->m00, 0, text, next->m00->m3c);
 			delete next->m00->m48;
 			if (next->m00->m44 != 0)
 				delete next->m00->m44;
