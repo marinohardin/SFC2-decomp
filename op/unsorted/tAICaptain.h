@@ -157,6 +157,7 @@ class tAITractorOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITractorOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051b718
 	virtual void vfunction6();
 	virtual void vfunction7();
 	virtual void vfunction2(); // 0x0051bb69: overrides tEnergyRequest's slot 2.
