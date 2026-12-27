@@ -284,16 +284,7 @@ WONAPI::SmartPtr< fn_006d5300_item > fn_006d5300_owner::fn_006d54d0( const fn_00
 
 // HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1c0-byte class, built by 0x006eed00 from
 // the 0x331-byte block of DER-encoded data at 0x00888b10 and a zero, and destroyed by 0x006d56b0.
-class fn_006eed00_Object
-{
-public:
-	// MATCH-ONLY: the size and the flag are default arguments so that the global below can be
-	// written without a parameter list, the form tools/manifest.py reads; the call is the same.
-	fn_006eed00_Object( const unsigned char * data, int size = 0x331, int flag = 0 );
-	~fn_006eed00_Object();
-
-	char	pad00[0x1c0];
-};
+#include "unsorted/fn_006eed00_Object.h"
 
 extern const unsigned char g_00888b10[];
 
@@ -394,18 +385,18 @@ void fn_006d5920_owner::fn_006d5920( const std::wstring& value )
 
 #include "unsorted/tObject_006e3240.h"
 
-// HYPOTHESIS: a running digest: made empty, fed byte strings, and asked for its value, a byte
-// string, at the end. Only the string it begins with is known, by its destructor.
-class fn_006f0760_object
-{
-public:
-	fn_006f0760_object();	// 0x006f0760
-	std::basic_string<unsigned char> fn_006f07e0();
-	void fn_006f0bd0( const std::basic_string<unsigned char>& data );
+#include "unsorted/fn_006f0760_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	std::basic_string<unsigned char> field_00;
-	char m_10[ 0xa8 - 0x10 ];
-};
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/fn_006d5a60_owner.h"
 

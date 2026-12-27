@@ -15,19 +15,19 @@ template<> __declspec( selectany ) const std::string::size_type std::string::npo
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
 
-// Name from the exe's RTTI.
-// HYPOTHESIS: the member's name; the constructor from a string is only seen expanded, at the throw.
-namespace WONAPI { class ArithmeticException : public std::exception
-{
-public:
-	ArithmeticException( const std::string& description )
-	{
-		m_0c = description;
-	}
+#include "unsorted/WONAPI__ArithmeticException.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-private:
-	std::string m_0c;
-}; }
+
+
+
+
+
+
+
+
+
+
 
 void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
 void fn_006ead20( fn_006eaa00_object* number, int size, bool keep );

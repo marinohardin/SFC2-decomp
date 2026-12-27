@@ -37,6 +37,26 @@
 
 
 
+// The library's copy constructor of that tree's value, the vector of database objects.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00706070
+template<> std::vector<nDatabase::tDatabaseObject*>::vector(const std::vector<nDatabase::tDatabaseObject*>& _X)
+	: allocator(_X.allocator)
+{
+	_First = allocator.allocate(_X.size(), (void*)0);
+	_Last = _Ucopy(_X.begin(), _X.end(), _First);
+	_End = _Last;
+}
+
+// MATCH-ONLY: exists only to make this unit emit the copy constructor above out of line; not a
+// function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_00706070( const std::vector<nDatabase::tDatabaseObject*>& v )
+{
+	std::vector<nDatabase::tDatabaseObject*> copy( v );
+}
+#pragma inline_depth()
+
 // The library's range erase of that tree.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x007061d0

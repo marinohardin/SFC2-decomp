@@ -1,35 +1,17 @@
-//	fn_006ed560_object.h: the keyed object that runs over a byte buffer, and the counted pointers it
-//	returns.
+//	fn_006ed560_object.h: the keyed object that runs over a byte buffer.
 // Evidence:  calls (original names and file unknown)
 
 #ifndef fn_006ed560_object_h
 #define fn_006ed560_object_h 1
 
-#include <string>
-#include "unsorted/fn_0046de63_Object.h"
-#include "unsorted/fn_005d913f_object.h"
-#include "unsorted/fn_006ee3d0_result.h"
-
-// HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
-// fn_0046de63_object, released by its inlined destructor. It may be the same type as
-// fn_006ee3d0_result.
-class fn_006ee740_result
-{
-public:
-    ~fn_006ee740_result();
-
-    fn_0046de63_object *m00;
-};
-
-inline fn_006ee740_result::~fn_006ee740_result()
-{
-    if (m00)
-#ifdef FN_006EE3D0_RESULT_EXPANDED	// MATCH-ONLY: for the unit whose original expands the release
-        fn_006ee3d0_result::release(m00);
+// MATCH-ONLY: a unit that calls the string members at 0x005da180 defines the switch.
+#ifdef FN_006ED560_OBJECT_FN_005DA180_STRING
+#include "unsorted/fn_005da180_string.h"
 #else
-        m00->FUN_0046de63();
+#include <string>
 #endif
-}
+#include "unsorted/fn_006ee3d0_result.h"
+#include "unsorted/fn_006ee740_result.h"
 
 #ifdef FN_006ED560_OBJECT_BYTE_STRINGS
 // MATCH-ONLY: a string of bytes whose copy calls the library's assign (0x006dbde0) through a pointer to
@@ -62,12 +44,19 @@ public:
     fn_006ed560_object();
     ~fn_006ed560_object();
     bool fn_006ed560(const unsigned char *data, unsigned int size);
-    void fn_006eead0(int size);	// HYPOTHESIS: makes a new key of that many bytes
+    void fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex );
+    // HYPOTHESIS: encrypts one block of eight bytes; not written yet.
+    void fn_006ed940(const unsigned char *in, unsigned char *out);
+    // HYPOTHESIS: decrypts one block of eight bytes; not written yet.
+    void fn_006ede10(const unsigned char *in, unsigned char *out);
+    void fn_006ee2e0();
+    bool fn_006eead0(int size);	// makes a new key of that many bytes
     fn_006ee3d0_result fn_006ee3d0(long data, long size);
-    fn_006ee740_result fn_006ee740(const unsigned char *data, unsigned int size);
+    fn_006ee740_result fn_006ee740(const unsigned char *data, long size);
 
     // HYPOTHESIS: the members' types, by the copy constructor (0x006da2e0): five tables copied one
-    // after another, two strings, eighteen dwords copied one by one, and a byte.
+    // after another, two strings, eighteen dwords copied one by one, and a byte. 0x006ed860 reads the
+    // first four as substitution tables and the fifth as the round keys.
     unsigned long m_0x0000[256];
     unsigned long m_0x0400[256];
     unsigned long m_0x0800[256];
