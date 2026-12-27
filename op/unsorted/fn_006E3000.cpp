@@ -876,8 +876,47 @@ bool tObject_006e3830::FUN_006e38a0(const unsigned long& param_1, tObject_006e30
 	return true;
 }
 
+#include "unsorted/fn_006724f0_pair.h"
+
+// HYPOTHESIS: the library's insert(const value_type&) (<xtree>) as 0x006e39e0 expands it.
+struct fn_006e39e0_tree : public fn_0060ac82_tree
+{
+	fn_006724f0_pair insertValue(const node::value& _V);
+};
+
+// MATCH-ONLY: the first two pairs are built inline and the last two by the shared constructor
+// (0x006724f0), as in the original.
+inline fn_006724f0_pair fn_006e39e0_tree::insertValue(const node::value& _V)
+{
+	node *_X = _Root();
+	node *_Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X); }
+	if (m0c[0])
+		return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)FUN_006e4360(_X, _Y, _V), true, 0));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)FUN_006e4360(_X, _Y, _V), true, 0));
+	else
+		_P.FUN_006d40d0();
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)FUN_006e4360(_X, _Y, _V), true));
+	return (fn_006724f0_pair((const fn_006dc5c0_tree::iterator&)_P, false));
+}
+
 // HYPOTHESIS: the SDK STL's _Tree::insert(iterator, const value_type&), with
 // FUN_006e4360 as _Insert; it passes _Head, not the hint, as _X.
+// Not exact in two instructions: before the shared call of the pair's constructor the original loads
+// its this and then pushes the iterator, VC6 here the reverse. Same with the
+// iterator cast through a pointer and with an inline function around insertValue; the pair in a local
+// keeps that order and makes the frame 0xc bytes, the original 0x18; worse with a
+// conditional expression, a helper that builds the pair, an explicit constructor call, and
+// std::pair's own constructor (VC6 then expands all four).
 // FUNCTION: STARFLEETOP 0x006e39e0
 fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const node::value& _V)
 {
@@ -891,13 +930,14 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const nod
 			return (FUN_006e4360(_Nil, _Rmost(), _V)); }
 	else
 		{iterator _Pb = _P;
-		if (key_compare(_Key((--_Pb)._Mynode()), _Kfn()(_V))
+		_Pb.FUN_006d40d0();
+		if (key_compare(_Key(_Pb._Mynode()), _Kfn()(_V))
 			&& key_compare(_Kfn()(_V), _Key(_P._Mynode())))
 			{if (_Right(_Pb._Mynode()) == _Nil)
 				return (FUN_006e4360(_Nil, _Pb._Mynode(), _V));
 			else
 				return (FUN_006e4360(_Head, _P._Mynode(), _V)); }}
-	return (insert(_V).first);
+	return ((const iterator&)((fn_006e39e0_tree*)this)->insertValue(_V).first);
 }
 
 // HYPOTHESIS: the map around the second tree: its insert calls the same _Insert, FUN_006e45b0,
@@ -916,31 +956,34 @@ inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
 	bool _Ans = true;
 	while (_X != _Nil)
 		{_Y = _X;
-		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		// MATCH-ONLY: volatile, so that VC6 reads the key in each step, as the original does; with a
+		// plain read and the goto below it keeps the key in the register the original gives to _V.
+		_Ans = *(volatile unsigned long*)&_V < (unsigned long)_Key(_X);
 		_X = _Ans ? _Left(_X) : _Right(_X); }
 	// MATCH-ONLY: the library returns _Insert's result here when _Multi is set; the original has one
-	// block for that return and the last one, which VC6 gives with this flag.
-	bool _Ins = true;
+	// block for that return and the last one, which VC6 gives with this goto.
 	iterator _P;
-	if (!m0c[0])
-		{_P = iterator(_Y);
-		if (!_Ans)
-			;
-		else if (_P == begin())
-			return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
-		else
-			_P._Dec();
-		_Ins = key_compare(_Key(_P._Mynode()), _Kfn()(_V)); }
-	if (_Ins)
+	if (m0c[0])
+		goto _Last;
+	_P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
 		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
+	else
+		_P._Dec();
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		{
+_Last:
+		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true)); }
 	return (_Pairib(_P, false));
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
-// Not exact, as 0x006dc090: the last key comparison goes through a bool here (setb, test), the
-// original branches on it, and the _Insert at begin() takes its result's address in eax, the original
-// in ecx. With the library's three returns both are right, but VC6 repeats the first block. A goto to
-// one shared block, or the flag cleared under an if, gives _V's register to the key.
+// Not exact in the order of two instructions: in the search loop the original reads the key and then
+// copies _X to _Y, VC6 here the reverse, as it moves nothing across the volatile read. With the key
+// read into a local first, the comparison comes before the copy and the _Insert at begin() takes its
+// result's address in eax, not ecx.
 // FUNCTION: STARFLEETOP 0x006e3bc0
 fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
 {
