@@ -5,11 +5,17 @@
 #define fn_006e19b0_object_h 1
 
 // HYPOTHESIS: the class is not known; 0x005d870f reads two bytes and a dword from it.
+// HYPOTHESIS: 0x006e16c0, declared as WONAPI::fn_006e16c0_object's, is its constructor.
 class fn_006e19b0_object
 {
 public:
 	unsigned char fn_006e19b0();
+	short fn_006e19c0();
 	unsigned long fn_006e19d0();
+
+	const void* m00;
+	const void* m04;
+	unsigned long m08;	// HYPOTHESIS: the length of the data
 };
 
 #endif

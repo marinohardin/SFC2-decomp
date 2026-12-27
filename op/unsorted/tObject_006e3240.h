@@ -55,7 +55,8 @@ public:
 
 	char m00[0x4];
 	long mRefCount;
-	char m08[0x8];
+	const void* m08;	// HYPOTHESIS: the data
+	unsigned long m0c;	// HYPOTHESIS: its length
 };
 
 // HYPOTHESIS: the smart pointer returned by value; the exe inlines its
@@ -67,6 +68,24 @@ public:
 	~tRef_006e15b0();
 	// HYPOTHESIS: inline; 0x005d887a loads the pointer before it pushes the argument after it.
 	tObject_006e15b0* get() const { return mPtr; }
+#ifdef TREF_006E15B0_EXPANDED	// MATCH-ONLY: for the units whose original expands the release
+	tRef_006e15b0() : mPtr(0) {}
+	tRef_006e15b0& operator=(tObject_006e15b0* object)
+	{
+		if (mPtr != object) {
+			if (mPtr)
+				release(mPtr);
+			mPtr = object ? (::InterlockedIncrement(&object->mRefCount), object) : 0;
+		}
+		return *this;
+	}
+	tRef_006e15b0& operator=(const tRef_006e15b0& other) { return operator=(other.mPtr); }
+	static void release(tObject_006e15b0* object)
+	{
+		if (::InterlockedDecrement(&object->mRefCount) <= 0)
+			delete reinterpret_cast<fn_0046de63_Object*>(object);
+	}
+#endif
 
 	tObject_006e15b0* mPtr;
 };
@@ -75,7 +94,11 @@ public:
 inline tRef_006e15b0::~tRef_006e15b0()
 {
 	if (mPtr)
+#ifdef TREF_006E15B0_EXPANDED
+		release(mPtr);
+#else
 		reinterpret_cast<fn_0046de63_Object*>(mPtr)->fn_0046de63();
+#endif
 }
 
 #endif

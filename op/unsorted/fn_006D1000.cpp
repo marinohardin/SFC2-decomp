@@ -3,11 +3,35 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_RECVMSGOP_MEMBERS
+#define TREF_006E15B0_EXPANDED
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_006d3ad0_Tree.h"
 #include "unsorted/fn_006e3730_object.h"
 #include "unsorted/fn_006e0520_owner.h"
+
+// Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
+// functions and is called on an operation's socket); the parameter's and the result's types.
+namespace WONAPI { class AsyncSocket
+	{
+	public:
+		int fn_006cde10( tRef_006e15b0& message );
+	};
+}
+
+// Keeps the received bytes as the message and passes it to the socket.
+// HYPOTHESIS: not exact: the original copies this to ebx after the push of the first call's
+// argument, this before it.
+// FUNCTION: STARFLEETOP 0x006d1030
+int WONAPI::RecvMsgOp::fn_006d1030()
+{
+	field_9c = fn_006ced70();
+	return reinterpret_cast< WONAPI::AsyncSocket* >( field_4c.get() )->fn_006cde10( field_9c );
+}
 
 // HYPOTHESIS: an object that runs a thread of its own; the slots' meaning follows from their
 // callers here. The second slot is called with 1 and no test for null.

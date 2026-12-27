@@ -10,14 +10,18 @@
 #include <sys/utime.h>
 
 #define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_RECVMSGOP_MEMBERS
+#define TREF_006E15B0_EXPANDED
 #include "unsorted/WONAPI__SocketOp.h"
 #define FN_006D0110_OWNER_MEMBERS
 #include "unsorted/fn_006d0110_owner.h"
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e0530_lock.h"
+#include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/tObject_006d2b30.h"
 #include "unsorted/tObject_006e3000_shared.h"
+#include "unsorted/tObject_006e3240.h"
 #include "unsorted/tWONMemberCallback.h"
 
 // MATCH-ONLY: the template's instance for this unit: the original calls the copy constructor
@@ -268,8 +272,12 @@ class fn_006d0b70_owner
 {
 public:
 	long fn_006d0b70( long result );
+	long fn_006d0bf0( long result );
 
-	char field_00[ 0x74 ];
+	char field_00[ 0x54 ];
+	tObject_006e3240 field_54;	// the bytes received so far
+	tRef_006e15b0 field_68;	// the block they are handed out in
+	char field_6c[ 0x74 - 0x6c ];
 	FILE* field_74;
 	std::string field_78;
 	char field_88;
@@ -295,4 +303,54 @@ long fn_006d0b70_owner::fn_006d0b70( long result )
 		return status;
 	}
 	return result;
+}
+
+// Hands out the received bytes, or closes the file they went to.
+// FUNCTION: STARFLEETOP 0x006d0bf0
+long fn_006d0b70_owner::fn_006d0bf0( long result )
+{
+	if( !field_74 )
+	{
+		field_68 = field_54.FUN_006e3570();
+		return result;
+	}
+	return fn_006d0b70( result );
+}
+
+// Reads the length in front of a message and receives the rest of it.
+// HYPOTHESIS: not exact: the two returns of a result share the release's tail, which the original
+// keeps with the first of them and this keeps with the second.
+// FUNCTION: STARFLEETOP 0x006d0ed0
+int WONAPI::RecvMsgOp::fn_006d0ed0()
+{
+	field_a0 = 2;
+	tRef_006e15b0 bytes = fn_006ced70();
+	WONAPI::fn_006e16c0_object buffer( bytes.get() ? bytes.get()->m08 : 0, bytes.get() ? bytes.get()->m0c : 0 );
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	unsigned long length;
+	switch( reader.m08 )
+	{
+	case 1:
+		length = static_cast< signed char >( reader.fn_006e19b0() );
+		break;
+	case 2:
+		length = reader.fn_006e19c0();
+		break;
+	case 4:
+		length = reader.fn_006e19d0();
+		break;
+	default:
+		goto failed;	// MATCH-ONLY: a return of its own is not shared with the one below
+	}
+	if( length > reader.m08 && length < 0x3e800 )
+	{
+		field_a0 = 2;
+		field_6c[ 0 ] = length - reader.m08;
+		int result = fn_006d07f0();
+		if( result == 0 )
+			return fn_006d1030();
+		return result;
+	}
+failed:
+	return 0x186b3;
 }
