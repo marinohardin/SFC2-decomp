@@ -907,6 +907,7 @@ address	size	symbol	source	modes	decorated
 0x0041f016	44	tEntity_Seeker::fn_0041f016()	unsorted/fn_0041F000.cpp	vc6 guest	?fn_0041f016@tEntity_Seeker@@QAEXXZ
 0x0041f042	71	tEntity_Seeker::fn_0041f042()	unsorted/fn_0041F000.cpp	vc6 guest	?fn_0041f042@tEntity_Seeker@@QAEHXZ
 0x0041f089	139	fn_0041f089(int,int,float)	unsorted/fn_0041F000.cpp	vc6 guest	?fn_0041f089@@YAHHHM@Z
+0x0041f114	1249	fn_0041f114(int,int,float)	unsorted/fn_0041F000.cpp	vc6 guest	?fn_0041f114@@YAHHHM@Z
 0x004203d5	32	tEntity_Seeker::vfunction14()	unsorted/tEntity_Seeker.cpp	vc6 guest	?vfunction14@tEntity_Seeker@@UAEMXZ
 0x004203f5	82	tEntity_Seeker::~tEntity_Seeker()	unsorted/tEntity_HellboreSeeker.cpp	vc6	??1tEntity_Seeker@@UAE@XZ
 0x00420447	76	tEntity_Seeker::vfunction22(unsigned aIndex,void *)	unsorted/tEntity_Seeker.cpp	vc6 guest	?vfunction22@tEntity_Seeker@@UAEXIPAX@Z
@@ -3007,6 +3008,7 @@ address	size	symbol	source	modes	decorated
 0x0045f4e6	26	tRect::mIsEmpty() const	unsorted/fn_0045F000.cpp	vc6 guest	?mIsEmpty@tRect@@QBEEXZ
 0x0045f500	113	tState_CampaignSelector::fn_0045f500()	unsorted/fn_0045F000.cpp	vc6 guest	?fn_0045f500@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ
 0x0045f571	846	tState_CampaignSelector::fn_0045f571()	unsorted/fn_0045F000.cpp	vc6 guest	?fn_0045f571@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ
+0x0045f8bf	1173	fn_0045f3d2_owner::fn_0045f8bf()	unsorted/fn_0045F000.cpp	vc6 guest	?fn_0045f8bf@fn_0045f3d2_owner@@QAEXXZ
 0x0045fd54	285	tState_CampaignSelector::fn_0045fd54()	unsorted/fn_0045F000.cpp	vc6 guest	?fn_0045fd54@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ
 0x0045fe71	91	fn_0045fe71_owner::fn_0045fe71()	unsorted/fn_0045F000.cpp	vc6 guest	?fn_0045fe71@fn_0045fe71_owner@@QAEXXZ
 0x0045fecc	681	tState_CampaignSelector::fn_0045fecc(int)	unsorted/fn_0045F000.cpp	vc6 guest	?fn_0045fecc@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXH@Z
@@ -6576,6 +6578,7 @@ address	size	symbol	source	modes	decorated
 0x004f094f	17	fn_004f094f()	unsorted/fn_004F0944.cpp	vc6 guest	?fn_004f094f@@YAXXZ
 0x004f0960	115	tFx_ESG::tFx_ESG(float,int)	unsorted/tFx_ESG.cpp	vc6	??0tFx_ESG@@QAE@MH@Z
 0x004f09d3	58	tFx_ESG::vfunction12(const tPoint3 &,const tPoint3 &,float)	unsorted/tFx_ESG.cpp	vc6 guest	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z
+0x004f0f3d	2037	tFx_ESG::vfunction2(void *)	unsorted/tFx_ESG.cpp	partial	?vfunction2@tFx_ESG@@UAEXPAX@Z
 0x004f1732	60	fn_004f1732(float,int)	unsorted/fn_004F1000.cpp	vc6 guest	?fn_004f1732@@YAPAVtFx_ESG@@MH@Z
 0x004f1c94	205	fn_004f1c94()	unsorted/fn_004F1C94.cpp	vc6 guest	?fn_004f1c94@@YAXXZ
 0x004f1d61	65	tFx_ESGImpact::tFx_ESGImpact(float)	unsorted/tFx_ESGImpact.cpp	vc6	??0tFx_ESGImpact@@QAE@M@Z
@@ -13526,9 +13529,14 @@ address	size	symbol	source	modes	decorated
 0x005f4964	46	fn_005f4964_owner::fn_005f4964(int)	unsorted/fn_005F4964.cpp	vc6 guest	?fn_005f4964@fn_005f4964_owner@@QAEXH@Z
 0x005f49d4	33	g_00c39900 (dynamic initializer)	unsorted/fn_005F49D4.cpp	vc6	
 0x005f49f5	12	g_00c39900 (atexit registration)	unsorted/fn_005F49D4.cpp	vc6	
+0x005f5155	205	tMetaClientSupplyDockPanel::fn_slot3()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_slot3@tMetaClientSupplyDockPanel@@UAE_NXZ
 0x005f5222	217	tMetaClientSupplyDockPanel::fn_slot4()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_slot4@tMetaClientSupplyDockPanel@@UAEXXZ
 0x005f52fb	27	fn_005f52fb()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ
 0x005f5316	32	fn_005f5316()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f5316@@YAHXZ
+0x005f5336	100	tMetaClientSupplyDockPanel::fn_005f5336(nSwitch::tAsyncProcedure**)	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f5336@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z
+0x005f539a	100	tMetaClientSupplyDockPanel::fn_005f539a(nSwitch::tAsyncProcedure**)	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f539a@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z
+0x005f53fe	100	tMetaClientSupplyDockPanel::fn_005f53fe(nSwitch::tAsyncProcedure**)	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f53fe@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z
+0x005f5462	100	tMetaClientSupplyDockPanel::fn_005f5462(nSwitch::tAsyncProcedure**)	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_005f5462@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z
 0x005f5594	96	tMetaClientSupplyDockPanel::fn_slot19()	unsorted/tMetaClientSupplyDockPanel.cpp	vc6 guest	?fn_slot19@tMetaClientSupplyDockPanel@@UAEXXZ
 0x005f58f4	95	fn_005f58f4_object::fn_005f58f4()	unsorted/fn_005F5000.cpp	vc6 guest	?fn_005f58f4@fn_005f58f4_object@@QAEXXZ
 0x005f5953	164	fn_005f58f4_object::fn_005f5953()	unsorted/fn_005F5000.cpp	vc6 guest	?fn_005f5953@fn_005f58f4_object@@QAEXXZ
@@ -16191,6 +16199,7 @@ address	size	symbol	source	modes	decorated
 0x006852e0	50	tSpriteCntl::fn_006852e0(class tStream&)	unsorted/fn_00685000.cpp	vc6 guest	?fn_006852e0@tSpriteCntl@@QAEAAVtStream@@AAV2@@Z
 0x00685a90	35	fn_00685a90_owner::fn_00685a90(const tString&)	unsorted/fn_00685000.cpp	vc6 guest	?fn_00685a90@fn_00685a90_owner@@QAEPAVtVisObject@@ABVtString@@@Z
 0x00685ac0	48	fn_00685ac0_owner::fn_00685ac0(long)	unsorted/fn_00685000.cpp	vc6 guest	?fn_00685ac0@fn_00685ac0_owner@@QAEPAVtVisObject@@J@Z
+0x00685af0	22	tVisSprite::vfunction37(tAsset *)	unsorted/tVisSprite.cpp	vc6 guest	?vfunction37@tVisSprite@@UAEXPAVtAsset@@@Z
 0x00685b10	93	tVisStateObject::fn_00685b10(bool)	unsorted/fn_00685B10.cpp	vc6 guest	?fn_00685b10@tVisStateObject@@QAEX_N@Z
 0x00685b70	87	tVisStateObject::fn_00685b70(bool)	unsorted/fn_00685B10.cpp	vc6 guest	?fn_00685b70@tVisStateObject@@QAEX_N@Z
 0x00685bd0	107	tControl::vfunction42()	unsorted/fn_00685B10.cpp	vc6 guest	?vfunction42@tControl@@UAEXXZ
@@ -16733,6 +16742,8 @@ address	size	symbol	source	modes	decorated
 0x0069fb10	56	tSWView3D::mSetClearColor(unsigned char,unsigned char,unsigned char)	unsorted/tSWView3D.cpp	vc6 guest	?mSetClearColor@tSWView3D@@UAEEEEE@Z
 0x0069fb50	56	tSWView3D::mClear(unsigned char,unsigned char)	unsorted/tSWView3D.cpp	vc6 guest	?mClear@tSWView3D@@UAEEEE@Z
 0x0069fb90	294	tSWView3D::mClear(int,int,int,int,unsigned char,unsigned char)	unsorted/tSWView3D.cpp	vc6 guest	?mClear@tSWView3D@@UAEEHHHHEE@Z
+0x0069fcc0	21	tSWView3D::mFlip()	unsorted/tSWView3D.cpp	vc6 guest	?mFlip@tSWView3D@@UAEEXZ
+0x0069fce0	7	tSWView3D::vfunction7()	unsorted/tSWView3D.cpp	vc6 guest	?vfunction7@tSWView3D@@UAEXXZ
 0x0069fcf0	46	tSWView3D::mDispose()	unsorted/tSWView3D.cpp	vc6 guest	?mDispose@tSWView3D@@QAEPAXXZ
 0x0069fd20	115	dmpGetSWView3D()	unsorted/tSWView3D.cpp	vc6 guest	?dmpGetSWView3D@@YAPAVtView3D@@XZ
 0x0069fda0	24	tView3DExt::mEnableGlobalBlend(unsigned char)	unsorted/tView3DExt.cpp	vc6 guest	?mEnableGlobalBlend@tView3DExt@@UAEEE@Z
@@ -16991,6 +17002,8 @@ address	size	symbol	source	modes	decorated
 0x006b0b00	92	tGLPixFmt::operator()(unsigned long,unsigned long,unsigned long,unsigned long) const	unsorted/fn_006B0000.cpp	vc6 guest	??RtGLPixFmt@@QBEKKKKK@Z
 0x006b1050	327	tSWView3D::vfunction98(int,int,int,unsigned char)	unsorted/fn_006B1000.cpp	vc6 guest	?vfunction98@tSWView3D@@UAE_NHHHE@Z
 0x006b11a0	133	tSWView3D::mSetPixelFormat(const tGLPixFmt &)	unsorted/fn_006B1000.cpp	vc6 guest	?mSetPixelFormat@tSWView3D@@AAEXABVtGLPixFmt@@@Z
+0x006b1230	1068	tSWView3D::vfunction100(int,int)	unsorted/fn_006B1000.cpp	partial	?vfunction100@tSWView3D@@UAE_NHH@Z
+0x006b1660	1379	tSWView3D::vfunction99(int)	unsorted/fn_006B1000.cpp	partial	?vfunction99@tSWView3D@@UAE_NH@Z
 0x006b1c30	194	tClut::mNew(const tGLRgbQuad *)	unsorted/fn_006B1000.cpp	vc6 guest	?mNew@tClut@@SAPAV1@PBUtGLRgbQuad@@@Z
 0x006b1d00	471	tClut::mBuildRamps()	unsorted/fn_006B1000.cpp	vc6 guest	?mBuildRamps@tClut@@IAEXXZ
 0x006b1ee0	113	tClut::mSetPixelFormat(const tGLPixFmt &)	unsorted/fn_006B1000.cpp	vc6 guest	?mSetPixelFormat@tClut@@SAXABVtGLPixFmt@@@Z
@@ -18654,13 +18667,125 @@ address	size	symbol	source	modes	decorated
 0x0072ed90	49	nSwitch::tUnPublishUniqueName::StreamIn(nDataStore::tInput&)	unsorted/nSwitch__tUnPublishUniqueName.cpp	vc6 guest	?StreamIn@tUnPublishUniqueName@nSwitch@@UAEXAAVtInput@nDataStore@@@Z
 0x0072edd0	4	fn_0072edd0_owner::fn_0072edd0()	unsorted/fn_0072EDD0.cpp	vc6 guest	?fn_0072edd0@fn_0072edd0_owner@@QAEPAHXZ
 0x0072ede0	7	fn_0072ede0_owner::fn_0072ede0()	unsorted/fn_0072EDD0.cpp	vc6 guest	?fn_0072ede0@fn_0072ede0_owner@@QAEPAHXZ
+0x0072f110	13	fn_0072f110(void *)	unsorted/fn_0072F000.cpp	vc6 guest	?fn_0072f110@@YAKPAX@Z
+0x0072f150	110	fn_0072f150(unsigned long,unsigned long,char *)	unsorted/fn_0072F000.cpp	vc6 guest	?fn_0072f150@@YAPADKKPAD@Z
+0x0072f1c0	345	fn_0072f1c0(char *)	unsorted/fn_0072F000.cpp	partial	?fn_0072f1c0@@YGKPAD@Z
+0x0072f320	165	fn_0072f320(char *)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f320@@YIKPAD@Z
+0x0072f3d0	378	fn_0072f3d0(char *,unsigned long,int)	unsorted/fn_0072F000.cpp	partial	?fn_0072f3d0@@YGKPADKH@Z
+0x0072f550	96	fn_0072f550(char *,unsigned short,unsigned long)	unsorted/fn_0072F000.cpp	vc6 guest	?fn_0072f550@@YAKPADGK@Z
+0x0072f5b0	458	fn_0072f5b0(char *)	unsorted/fn_0072F000.cpp	partial	?fn_0072f5b0@@YIHPAD@Z
+0x0072f780	39	fn_0072f780(char *)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f780@@YIPADPAD@Z
+0x0072f7b0	10	fn_0072f7b0(char *,char *)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f7b0@@YIXPAD0@Z
+0x0072f7c0	809	fn_0072f7c0(char *,unsigned short,unsigned long,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072f7c0@@YIPADPADGKKK@Z
+0x0072fb10	401	fn_0072fb10(char *,int)	unsorted/fn_0072F000.cpp	partial	?fn_0072fb10@@YIHPADH@Z
+0x0072fcb0	24	fn_0072fcb0(char *,unsigned char)	unsorted/fn_0072F000.cpp	vc6	?fn_0072fcb0@@YIGPADE@Z
+0x0072fcd0	345	fn_0072fcd0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072fcd0@@YIPADPADKK@Z
+0x0072fe50	38	fn_0072fe50(char *,char *,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072fe50@@YIGPAD0K@Z
+0x0072fe80	77	fn_0072fe80(char *,unsigned short,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072fe80@@YIXPADGK@Z
+0x0072ff10	124	fn_0072ff10(char *,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072ff10@@YIGPADK@Z
+0x0072ff90	17	fn_0072ff90(char *,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072ff90@@YIGPADK@Z
+0x0072ffb0	58	fn_0072ffb0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072ffb0@@YIGPADKK@Z
+0x0072fff0	435	fn_0072fff0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072fff0@@YGPADPADKK@Z
+0x007301b0	392	fn_007301b0(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_007301b0@@YIPADPADKK@Z
+0x00730340	37	fn_00730340(char *,int *)	unsorted/fn_00730000.cpp	vc6	?fn_00730340@@YIXPADPAH@Z
+0x00730370	406	fn_00730370(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730370@@YIPADPADKK@Z
+0x00730540	279	fn_00730540(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730540@@YIPADPADKK@Z
+0x00730660	210	fn_00730660(char *,unsigned short,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730660@@YIPADPADGK@Z
+0x00730740	448	fn_00730740(char *)	unsorted/fn_00730000.cpp	partial	?fn_00730740@@YGHPAD@Z
+0x00730a00	638	fn_00730a00(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730a00@@YGPADPADKK@Z
+0x00730c80	620	fn_00730c80(char **,char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730c80@@YIGPAPADPADKK@Z
+0x00730f10	404	fn_00730f10(char *,char **,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730f10@@YIHPADPAPADKK@Z
+0x007310b0	438	fn_007310b0(char *,unsigned long)	unsorted/fn_00731000.cpp	partial	?fn_007310b0@@YIHPADK@Z
+0x00731270	116	fn_00731270(void *)	unsorted/fn_00731000.cpp	vc6 guest	?fn_00731270@@YAKPAX@Z
+0x00731300	57	fn_00731300(void *)	unsorted/fn_00731000.cpp	vc6	?fn_00731300@@YGKPAX@Z
+0x00731340	49	fn_00731340(unsigned int,int)	unsorted/fn_00731000.cpp	vc6 guest	?fn_00731340@@YAHIH@Z
+0x00731380	108	fn_00731380()	unsorted/fn_00731000.cpp	vc6 guest	?fn_00731380@@YAPADXZ
+0x007313f0	84	fn_007313f0(char *)	unsorted/fn_00731000.cpp	vc6	?fn_007313f0@@YGKPAD@Z
+0x00731450	369	fn_00731450(char *,char **)	unsorted/fn_00731000.cpp	partial	?fn_00731450@@YGHPADPAPAD@Z
+0x007315d0	356	fn_007315d0(char *,char **,int,int)	unsorted/fn_00731000.cpp	partial	?fn_007315d0@@YIHPADPAPADHH@Z
+0x00731750	162	fn_00731750(char *,char **)	unsorted/fn_00731000.cpp	partial	?fn_00731750@@YIHPADPAPAD@Z
+0x00731800	248	fn_00731800(char *,char **,int)	unsorted/fn_00731000.cpp	vc6	?fn_00731800@@YIHPADPAPADH@Z
+0x00731900	248	fn_00731900(char *,char **,int)	unsorted/fn_00731000.cpp	vc6	?fn_00731900@@YIHPADPAPADH@Z
+0x00731a00	73	fn_00731a00(char *,char *)	unsorted/fn_00731000.cpp	vc6	?fn_00731a00@@YIHPAD0@Z
+0x00731a50	312	fn_00731a50(char *,char **)	unsorted/fn_00731000.cpp	partial	?fn_00731a50@@YIHPADPAPAD@Z
+0x00731b90	229	fn_00731b90(char *,char **,int)	unsorted/fn_00731000.cpp	vc6	?fn_00731b90@@YIHPADPAPADH@Z
+0x00731c80	178	fn_00731c80(char *,char *,char *)	unsorted/fn_00731000.cpp	partial	?fn_00731c80@@YIHPAD00@Z
+0x00731d40	327	fn_00731d40(char *)	unsorted/fn_00731000.cpp	partial	?fn_00731d40@@YGHPAD@Z
+0x00731e90	80	fn_00731e90(char *)	unsorted/fn_00731000.cpp	vc6 guest	?fn_00731e90@@YAHPAD@Z
+0x00731ee0	128	fn_00731ee0(char *)	unsorted/fn_00731000.cpp	vc6	?fn_00731ee0@@YIHPAD@Z
+0x00731f60	36	fn_00731f60(char *,unsigned short)	unsorted/fn_00731000.cpp	vc6	?fn_00731f60@@YIHPADG@Z
+0x00731fa0	63	fn_00731fa0(char *)	unsorted/fn_00731000.cpp	vc6	?fn_00731fa0@@YIHPAD@Z
+0x00731fe0	123	fn_00731fe0(char *)	unsorted/fn_00731000.cpp	partial	?fn_00731fe0@@YIHPAD@Z
+0x00732060	171	fn_00732060(char *)	unsorted/fn_00732000.cpp	vc6	?fn_00732060@@YIHPAD@Z
+0x00732110	52	fn_00732110(char *)	unsorted/fn_00732000.cpp	vc6	?fn_00732110@@YIHPAD@Z
+0x00732150	517	fn_00732150(char *,char *)	unsorted/fn_00732000.cpp	partial	?fn_00732150@@YGHPAD0@Z
 0x00732370	17	fn_00732370(unsigned long)	unsorted/fn_00732000.cpp	vc6	?fn_00732370@@YIPAXK@Z
 0x00732390	17	fn_00732390(void*)	unsorted/fn_00732000.cpp	vc6	?fn_00732390@@YIXPAX@Z
+0x007323b0	335	fn_007323b0(char *,char *,unsigned long,unsigned long *,unsigned long)	unsorted/fn_00732000.cpp	partial	?fn_007323b0@@YAPADPAD0KPAKK@Z
+0x00732500	47	fn_00732500(char *,char *,unsigned long,unsigned long,int)	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732500@@YAHPAD0KKH@Z
+0x00732530	136	fn_00732530(char *,unsigned long)	unsorted/fn_00732000.cpp	partial	?fn_00732530@@YAPADPADK@Z
+0x007325c0	135	fn_007325c0(char *,unsigned long)	unsorted/fn_00732000.cpp	partial	?fn_007325c0@@YAHPADK@Z
+0x00732650	183	fn_00732650(char *,unsigned long,int,unsigned long *)	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732650@@YAHPADKHPAK@Z
 0x00732710	36	fn_00732710()	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732710@@YAKXZ
 0x00732810	24	fn_00732810(FARPROC)	unsorted/fn_00732000.cpp	vc6	?fn_00732810@@YIHP6GHXZ@Z
-0x00732f60	8	fn_00732f60_owner::fn_00732f60(int,int)	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732f60@fn_00732f60_owner@@QAEHHH@Z
+0x00732ad0	526	fn_00732ad0(unsigned long,unsigned long,unsigned long,char *,unsigned long,DWORD *,LPSECURITY_ATTRIBUTES,const char *)	unsorted/fn_00732000.cpp	partial	?fn_00732ad0@@YIPADKKKPADKPAKPAU_SECURITY_ATTRIBUTES@@PBD@Z
+0x00732ce0	80	fn_00732ce0(char *,unsigned long,LPSECURITY_ATTRIBUTES)	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732ce0@@YAHPADKPAU_SECURITY_ATTRIBUTES@@@Z
+0x00732d30	434	fn_00732d30(char *,unsigned long,unsigned long,DWORD *)	unsorted/fn_00732000.cpp	partial	?fn_00732d30@@YIPADPADKKPAK@Z
+0x00732ef0	103	fn_00732ef0(HANDLE,char *,unsigned long,char *,unsigned long *)	unsorted/fn_00732000.cpp	vc6	?fn_00732ef0@@YIPADPAXPADK1PAK@Z
+0x00732f60	8	fn_00732f60(const char *,char *,unsigned long,DWORD *)	unsorted/fn_00732000.cpp	vc6	?fn_00732f60@@YIHPBDPADKPAK@Z
 0x00732f70	9	fn_00732f70()	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732f70@@YAPADXZ
 0x00732f80	17	fn_00732f80()	unsorted/fn_00732000.cpp	vc6 guest	?fn_00732f80@@YAXXZ
+0x00732fa0	262	fn_00732fa0(char *,unsigned long)	unsorted/fn_00732000.cpp	vc6	?fn_00732fa0@@YIPADPADK@Z
+0x007330b0	190	fn_007330b0(char *)	unsorted/fn_00733000.cpp	vc6	?fn_007330b0@@YIXPAD@Z
+0x00733190	53	fn_00733190(HANDLE *,const char *,int *)	unsorted/fn_00733000.cpp	vc6	?fn_00733190@@YIHPAPAXPBDPAH@Z
+0x00733250	53	fn_00733250(char *,char *)	unsorted/fn_00733000.cpp	partial	?fn_00733250@@YIXPAD0@Z
+0x00733300	28	fn_00733300()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733300@@YAHXZ
+0x00733320	23	fn_00733320()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733320@@YAXXZ
+0x00733340	43	fn_00733340(CRITICAL_SECTION *,int *)	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733340@@YAHPAU_RTL_CRITICAL_SECTION@@PAH@Z
+0x00733370	129	fn_00733370()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733370@@YAHXZ
+0x00733400	41	fn_00733400()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733400@@YAXXZ
+0x00733430	197	fn_00733430(char *)	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733430@@YAHPAD@Z
+0x00733500	13	fn_00733500()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733500@@YAXXZ
+0x00733510	36	fn_00733510()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733510@@YAKXZ
+0x00733550	9	fn_00733550()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733550@@YAXXZ
+0x00733560	30	fn_00733560()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733560@@YAHXZ
+0x00733580	134	fn_00733580(char *,char *)	unsorted/fn_00733000.cpp	partial	?fn_00733580@@YAHPAD0@Z
+0x00733610	77	fn_00733610(char *)	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733610@@YAXPAD@Z
+0x00733660	914	fn_00733660(char *)	unsorted/fn_00733000.cpp	partial	?fn_00733660@@YAPADPAD@Z
+0x00733a00	377	fn_00733a00(char *)	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733a00@@YAHPAD@Z
+0x00733b80	266	fn_00733b80(void *,int)	unsorted/fn_00733000.cpp	partial	?fn_00733b80@@YIHPAXH@Z
+0x00733c90	87	fn_00733c90(int *)	unsorted/fn_00733000.cpp	vc6	?fn_00733c90@@YGHPAH@Z
+0x00733d10	22	fn_00733d10(unsigned int)	unsorted/fn_00733000.cpp	vc6	?fn_00733d10@@YIPADI@Z
+0x00733d30	159	fn_00733d30(char *,int *,int)	unsorted/fn_00733000.cpp	vc6	?fn_00733d30@@YIHPADPAHH@Z
+0x00733dd0	80	fn_00733dd0()	unsorted/fn_00733000.cpp	vc6 guest	?fn_00733dd0@@YAXXZ
+0x00733e20	128	fn_00733e20(char *,unsigned long,unsigned long)	unsorted/fn_00733000.cpp	vc6	?fn_00733e20@@YIPADPADKK@Z
+0x00733ea0	681	fn_00733ea0(char *,char **,unsigned long,unsigned long,int)	unsorted/fn_00733000.cpp	partial	?fn_00733ea0@@YAPADPADPAPADKKH@Z
+0x00734150	9	fn_00734150(void *)	unsorted/fn_00734000.cpp	vc6	?fn_00734150@@YIHPAX@Z
+0x00734160	700	fn_00734160(char *,void *)	unsorted/fn_00734000.cpp	partial	?fn_00734160@@YIHPADPAX@Z
+0x00734420	133	fn_00734420(char *,char *,unsigned long,unsigned long)	unsorted/fn_00734000.cpp	vc6	?fn_00734420@@YIPADPAD0KK@Z
+0x00734810	7	fn_00734810(void *)	unsorted/fn_00734000.cpp	vc6	?fn_00734810@@YIKPAX@Z
+0x00734820	50	fn_00734820(char *,char *,unsigned long)	unsorted/fn_00734000.cpp	vc6	?fn_00734820@@YIPADPAD0K@Z
+0x00734860	211	fn_00734860(char *,char *,unsigned long,char **,char **)	unsorted/fn_00734000.cpp	partial	?fn_00734860@@YIPADPAD0KPAPAD1@Z
+0x00734940	36	fn_00734940(char *,char *)	unsorted/fn_00734000.cpp	vc6	?fn_00734940@@YIXPAD0@Z
+0x00734970	32	fn_00734970(char *,char *,char **,char **)	unsorted/fn_00734000.cpp	vc6	?fn_00734970@@YIXPAD0PAPAD1@Z
+0x00734990	130	fn_00734990(char *,unsigned long,unsigned long)	unsorted/fn_00734000.cpp	partial	?fn_00734990@@YAXPADKK@Z
+0x00734a20	550	fn_00734a20(char *,char *,char *,unsigned long,unsigned long)	unsorted/fn_00734000.cpp	partial	?fn_00734a20@@YAPADPAD00KK@Z
+0x00734c50	53	fn_00734c50(char *,char *,unsigned long)	unsorted/fn_00734000.cpp	vc6	?fn_00734c50@@YIPADPAD0K@Z
+0x00734c90	223	fn_00734c90(char *)	unsorted/fn_00734000.cpp	vc6 guest	?fn_00734c90@@YAXPAD@Z
+0x00734d70	157	fn_00734d70(char *,char *,unsigned long,int)	unsorted/fn_00734000.cpp	partial	?fn_00734d70@@YAHPAD0KH@Z
+0x00734e10	96	fn_00734e10(char *,unsigned long,unsigned long,int)	unsorted/fn_00734000.cpp	vc6 guest	?fn_00734e10@@YAHPADKKH@Z
+0x00734e70	99	fn_00734e70(char *,char *)	unsorted/fn_00734000.cpp	vc6 guest	?fn_00734e70@@YAXPAD0@Z
+0x00734ee0	179	fn_00734ee0(char *,char *,unsigned long,unsigned long *,unsigned long)	unsorted/fn_00734000.cpp	partial	?fn_00734ee0@@YAHPAD0KPAKK@Z
+0x00734fa0	453	fn_00734fa0(unsigned long,unsigned long,unsigned long,char *,LPSECURITY_ATTRIBUTES)	unsorted/fn_00734000.cpp	partial	?fn_00734fa0@@YIPADKKKPADPAU_SECURITY_ATTRIBUTES@@@Z
+0x00735170	32	fn_00735170(unsigned long)	unsorted/fn_00735000.cpp	vc6	?fn_00735170@@YGPADK@Z
+0x00735190	44	fn_00735190(char *)	unsorted/fn_00735000.cpp	vc6 guest	?fn_00735190@@YAPADPAD@Z
+0x00735590	356	fn_00735590(char *,unsigned long)	unsorted/fn_00735000.cpp	partial	?fn_00735590@@YGKPADK@Z
+0x00735700	71	fn_00735700(unsigned long)	unsorted/fn_00735000.cpp	vc6	?fn_00735700@@YIKK@Z
+0x00735750	429	fn_00735750(char *,unsigned short)	unsorted/fn_00735000.cpp	partial	?fn_00735750@@YGHPADG@Z
+0x00735900	481	fn_00735900(char *)	unsorted/fn_00735000.cpp	partial	?fn_00735900@@YIHPAD@Z
+0x00735b90	85	fn_00735b90(char *,int)	unsorted/fn_00735000.cpp	vc6	?fn_00735b90@@YIPAKPADH@Z
+0x00735bf0	29	fn_00735bf0(char *,unsigned long *)	unsorted/fn_00735000.cpp	vc6	?fn_00735bf0@@YIXPADPAK@Z
+0x00735c10	104	fn_00735c10(const char *,int,char *,int *)	unsorted/fn_00735000.cpp	vc6	?fn_00735c10@@YIHPBDHPADPAH@Z
 0x00757240	6	fn_00757240_owner::fn_00757240()	unsorted/fn_00757000.cpp	vc6 guest	?fn_00757240@fn_00757240_owner@@QAEHXZ
 0x00757250	167	tFile::gGetPath(tString,tDir)	Tiger/tFile.cpp	vc6 guest	?gGetPath@tFile@@SA?AVtPath@@VtString@@VtDir@@@Z
 0x00757310	756	tFile::mInit()	Tiger/tFile.cpp	partial	?mInit@tFile@@SAXXZ

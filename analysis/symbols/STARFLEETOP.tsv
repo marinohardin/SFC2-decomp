@@ -1019,7 +1019,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0041f016	function	fn_0041f016	tEntity_Seeker	?fn_0041f016@tEntity_Seeker@@QAEXXZ	claim		none
 0x0041f042	function	fn_0041f042	tEntity_Seeker	?fn_0041f042@tEntity_Seeker@@QAEHXZ	claim		none
 0x0041f089	function	fn_0041f089		?fn_0041f089@@YAHHHM@Z	claim		none
-0x0041f114	function	fn_0041f114		?fn_0041f114@@YAHHHM@Z	callers		none
+0x0041f114	function	fn_0041f114		?fn_0041f114@@YAHHHM@Z	claim		none
 0x0041f5f5	function	fn_0041f5f5	tEntity_Seeker				vtable
 0x004203d5	function	fn_004203d5	tEntity_Seeker	?vfunction14@tEntity_Seeker@@UAEMXZ	claim		none
 0x004203f5	function	tEntity_Seeker::~tEntity_Seeker	tEntity_Seeker	??1tEntity_Seeker@@UAE@XZ	claim		claim
@@ -3238,7 +3238,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0045f4e6	function	tRect::mIsEmpty	tRect	?mIsEmpty@tRect@@QBEEXZ	claim		claim
 0x0045f500	function	fn_0045f500	tState_Namespace_CampaignSelector::tState_CampaignSelector	?fn_0045f500@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ	claim		none
 0x0045f571	function	fn_0045f571	tState_Namespace_CampaignSelector::tState_CampaignSelector	?fn_0045f571@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ	claim		none
-0x0045f8bf	function	fn_0045f8bf					none
+0x0045f8bf	function	fn_0045f8bf		?fn_0045f8bf@fn_0045f3d2_owner@@QAEXXZ	claim		none
 0x0045fd54	function	fn_0045fd54	tState_Namespace_CampaignSelector::tState_CampaignSelector	?fn_0045fd54@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ	claim		none
 0x0045fe71	function	fn_0045fe71		?fn_0045fe71@fn_0045fe71_owner@@QAEXXZ	claim		none
 0x0045fecc	function	fn_0045fecc	tState_Namespace_CampaignSelector::tState_CampaignSelector	?fn_0045fecc@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXH@Z	claim		none
@@ -7110,7 +7110,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x004f094f	function	fn_004f094f		?fn_004f094f@@YAXXZ	claim		none
 0x004f0960	function	tFx_ESG::tFx_ESG	tFx_ESG	??0tFx_ESG@@QAE@MH@Z	claim		claim
 0x004f09d3	function	fn_004f09d3	tFx_ESG	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z	claim		none
-0x004f0f3d	function	fn_004f0f3d	tFx_ESG				vtable
+0x004f0f3d	function	fn_004f0f3d	tFx_ESG	?vfunction2@tFx_ESG@@UAEXPAX@Z	claim		none
 0x004f1732	function	fn_004f1732		?fn_004f1732@@YAPAVtFx_ESG@@MH@Z	claim		none
 0x004f1c94	function	fn_004f1c94		?fn_004f1c94@@YAXXZ	claim		none
 0x004f1d61	function	tFx_ESGImpact::tFx_ESGImpact	tFx_ESGImpact	??0tFx_ESGImpact@@QAE@M@Z	claim		claim
@@ -14622,14 +14622,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x005f4f4f	function	tMetaClientSupplyDockPanel::tMetaClientSupplyDockPanel_Constructor_or_Destructor	tMetaClientSupplyDockPanel				rtti
 0x005f4ff2	function	tMetaClientSupplyDockPanel::scalar_deleting_destructor	tMetaClientSupplyDockPanel				rtti
 0x005f500e	function	tMetaClientSupplyDockPanel::~tMetaClientSupplyDockPanel	tMetaClientSupplyDockPanel				rtti
-0x005f5155	function	fn_005f5155	tMetaClientSupplyDockPanel				vtable
+0x005f5155	function	tMetaClientSupplyDockPanel::fn_slot3	tMetaClientSupplyDockPanel	?fn_slot3@tMetaClientSupplyDockPanel@@UAE_NXZ	claim		claim
 0x005f5222	function	tMetaClientSupplyDockPanel::fn_slot4	tMetaClientSupplyDockPanel	?fn_slot4@tMetaClientSupplyDockPanel@@UAEXXZ	claim		claim
 0x005f52fb	function	fn_005f52fb		?fn_005f52fb@@YAPAUfn_0060810e_entry@@XZ	claim		none
 0x005f5316	function	fn_005f5316		?fn_005f5316@@YAHXZ	claim		none
-0x005f5336	function	fn_005f5336		?fn_005f5336@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
-0x005f539a	function	fn_005f539a		?fn_005f539a@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
-0x005f53fe	function	fn_005f53fe		?fn_005f53fe@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
-0x005f5462	function	fn_005f5462		?fn_005f5462@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	callers		none
+0x005f5336	function	fn_005f5336	tMetaClientSupplyDockPanel	?fn_005f5336@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	claim		none
+0x005f539a	function	fn_005f539a	tMetaClientSupplyDockPanel	?fn_005f539a@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	claim		none
+0x005f53fe	function	fn_005f53fe	tMetaClientSupplyDockPanel	?fn_005f53fe@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	claim		none
+0x005f5462	function	fn_005f5462	tMetaClientSupplyDockPanel	?fn_005f5462@tMetaClientSupplyDockPanel@@QAEXPAPAVtAsyncProcedure@nSwitch@@@Z	claim		none
 0x005f54c6	function	fn_005f54c6	tMetaClientSupplyDockPanel				vtable
 0x005f5594	function	tMetaClientSupplyDockPanel::fn_slot19	tMetaClientSupplyDockPanel	?fn_slot19@tMetaClientSupplyDockPanel@@UAEXXZ	claim		claim
 0x005f55f4	function	fn_005f55f4	tMetaClientSupplyDockPanel				vtable
@@ -17655,7 +17655,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00685a70	function	fn_00685a70					none
 0x00685a90	function	fn_00685a90		?fn_00685a90@fn_00685a90_owner@@QAEPAVtVisObject@@ABVtString@@@Z	claim		none
 0x00685ac0	function	fn_00685ac0		?fn_00685ac0@fn_00685ac0_owner@@QAEPAVtVisObject@@J@Z	claim		none
-0x00685af0	function	fn_00685af0	tVisSprite				vtable
+0x00685af0	function	fn_00685af0	tVisSprite	?vfunction37@tVisSprite@@UAEXPAVtAsset@@@Z	claim		none
 0x00685b10	function	fn_00685b10	tVisStateObject	?fn_00685b10@tVisStateObject@@QAEX_N@Z	claim		none
 0x00685b70	function	fn_00685b70	tVisStateObject	?fn_00685b70@tVisStateObject@@QAEX_N@Z	claim		none
 0x00685bd0	function	fn_00685bd0	tControl	?vfunction42@tControl@@UAEXXZ	claim		none
@@ -18273,8 +18273,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0069fb10	function	tSWView3D::mSetClearColor	tSWView3D	?mSetClearColor@tSWView3D@@UAEEEEE@Z	claim		claim
 0x0069fb50	function	tSWView3D::mClear	tSWView3D	?mClear@tSWView3D@@UAEEEE@Z	claim		claim
 0x0069fb90	function	tSWView3D::mClear	tSWView3D	?mClear@tSWView3D@@UAEEHHHHEE@Z	claim		claim
-0x0069fcc0	function	tSWView3D::mFlip	tSWView3D				sdk
-0x0069fce0	function	fn_0069fce0	tSWView3D				vtable
+0x0069fcc0	function	tSWView3D::mFlip	tSWView3D	?mFlip@tSWView3D@@UAEEXZ	claim		claim
+0x0069fce0	function	fn_0069fce0	tSWView3D	?vfunction7@tSWView3D@@UAEXXZ	claim		none
 0x0069fcf0	function	tSWView3D::mDispose	tSWView3D	?mDispose@tSWView3D@@QAEPAXXZ	claim		claim
 0x0069fd20	function	dmpGetSWView3D		?dmpGetSWView3D@@YAPAVtView3D@@XZ	claim		claim
 0x0069fda0	function	tView3DExt::mEnableGlobalBlend	tView3DExt	?mEnableGlobalBlend@tView3DExt@@UAEEE@Z	claim		claim
@@ -18567,8 +18567,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006b0b60	function	fn_006b0b60					none
 0x006b1050	function	fn_006b1050	tSWView3D	?vfunction98@tSWView3D@@UAE_NHHHE@Z	claim		none
 0x006b11a0	function	tSWView3D::mSetPixelFormat	tSWView3D	?mSetPixelFormat@tSWView3D@@AAEXABVtGLPixFmt@@@Z	claim		claim
-0x006b1230	function	tSWView3D::mDrawPoints	tSWView3D				sdk
-0x006b1660	function	tSWView3D::mDrawLine	tSWView3D				sdk
+0x006b1230	function	tSWView3D::mDrawPoints	tSWView3D	?vfunction100@tSWView3D@@UAE_NHH@Z	claim		sdk
+0x006b1660	function	tSWView3D::mDrawLine	tSWView3D	?vfunction99@tSWView3D@@UAE_NH@Z	claim		sdk
 0x006b1c10	function	tGLPixFmt::tGLPixFmt_Constructor_or_Destructor	tGLPixFmt				rtti
 0x006b1c30	function	tClut::mNew	tClut	?mNew@tClut@@SAPAV1@PBUtGLRgbQuad@@@Z	claim		claim
 0x006b1d00	function	tClut::mBuildRamps	tClut	?mBuildRamps@tClut@@IAEXXZ	claim		claim
@@ -21090,67 +21090,67 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072ef40	function	fn_0072ef40					none
 0x0072efa0	function	fn_0072efa0		_realloc	callers		none
 0x0072f020	function	CryptoPP::DSABase::MaxDigestLength	CryptoPP::DSABase	?MaxDigestLength@DSABase@CryptoPP@@UBEIXZ	mangled		mangled
-0x0072f110	function	fn_0072f110					none
-0x0072f150	function	fn_0072f150					none
-0x0072f1c0	function	fn_0072f1c0					none
-0x0072f320	function	fn_0072f320					none
-0x0072f3d0	function	fn_0072f3d0					none
-0x0072f550	function	fn_0072f550					none
-0x0072f5b0	function	fn_0072f5b0					none
-0x0072f780	function	fn_0072f780					none
-0x0072f7b0	function	fn_0072f7b0					none
-0x0072f7c0	function	fn_0072f7c0					none
-0x0072fb10	function	fn_0072fb10					none
-0x0072fcb0	function	fn_0072fcb0					none
-0x0072fcd0	function	fn_0072fcd0					none
-0x0072fe50	function	fn_0072fe50					none
-0x0072fe80	function	fn_0072fe80					none
-0x0072ff10	function	fn_0072ff10					none
-0x0072ff90	function	fn_0072ff90					none
-0x0072ffb0	function	fn_0072ffb0					none
-0x0072fff0	function	fn_0072fff0					none
-0x007301b0	function	fn_007301b0					none
-0x00730340	function	fn_00730340					none
-0x00730370	function	fn_00730370					none
-0x00730540	function	fn_00730540					none
-0x00730660	function	fn_00730660					none
-0x00730740	function	fn_00730740					none
-0x00730a00	function	fn_00730a00					none
-0x00730c80	function	fn_00730c80					none
-0x00730f10	function	fn_00730f10					none
-0x007310b0	function	fn_007310b0					none
-0x00731270	function	fn_00731270					none
-0x00731300	function	fn_00731300					none
-0x00731340	function	fn_00731340					none
-0x00731380	function	fn_00731380					none
-0x007313f0	function	fn_007313f0					none
-0x00731450	function	fn_00731450					none
-0x007315d0	function	fn_007315d0					none
-0x00731750	function	fn_00731750					none
-0x00731800	function	fn_00731800					none
-0x00731900	function	fn_00731900					none
-0x00731a00	function	fn_00731a00					none
-0x00731a50	function	fn_00731a50					none
-0x00731b90	function	fn_00731b90					none
-0x00731c80	function	fn_00731c80					none
-0x00731d40	function	fn_00731d40					none
-0x00731e90	function	fn_00731e90					none
-0x00731ee0	function	fn_00731ee0					none
-0x00731f60	function	fn_00731f60					none
-0x00731fa0	function	fn_00731fa0					none
-0x00731fe0	function	fn_00731fe0					none
-0x00732060	function	fn_00732060					none
-0x00732110	function	fn_00732110					none
-0x00732150	function	fn_00732150					none
+0x0072f110	function	fn_0072f110		?fn_0072f110@@YAKPAX@Z	claim		none
+0x0072f150	function	fn_0072f150		?fn_0072f150@@YAPADKKPAD@Z	claim		none
+0x0072f1c0	function	fn_0072f1c0		?fn_0072f1c0@@YGKPAD@Z	claim		none
+0x0072f320	function	fn_0072f320		?fn_0072f320@@YIKPAD@Z	claim		none
+0x0072f3d0	function	fn_0072f3d0		?fn_0072f3d0@@YGKPADKH@Z	claim		none
+0x0072f550	function	fn_0072f550		?fn_0072f550@@YAKPADGK@Z	claim		none
+0x0072f5b0	function	fn_0072f5b0		?fn_0072f5b0@@YIHPAD@Z	claim		none
+0x0072f780	function	fn_0072f780		?fn_0072f780@@YIPADPAD@Z	claim		none
+0x0072f7b0	function	fn_0072f7b0		?fn_0072f7b0@@YIXPAD0@Z	claim		none
+0x0072f7c0	function	fn_0072f7c0		?fn_0072f7c0@@YIPADPADGKKK@Z	claim		none
+0x0072fb10	function	fn_0072fb10		?fn_0072fb10@@YIHPADH@Z	claim		none
+0x0072fcb0	function	fn_0072fcb0		?fn_0072fcb0@@YIGPADE@Z	claim		none
+0x0072fcd0	function	fn_0072fcd0		?fn_0072fcd0@@YIPADPADKK@Z	claim		none
+0x0072fe50	function	fn_0072fe50		?fn_0072fe50@@YIGPAD0K@Z	claim		none
+0x0072fe80	function	fn_0072fe80		?fn_0072fe80@@YIXPADGK@Z	claim		none
+0x0072ff10	function	fn_0072ff10		?fn_0072ff10@@YIGPADK@Z	claim		none
+0x0072ff90	function	fn_0072ff90		?fn_0072ff90@@YIGPADK@Z	claim		none
+0x0072ffb0	function	fn_0072ffb0		?fn_0072ffb0@@YIGPADKK@Z	claim		none
+0x0072fff0	function	fn_0072fff0		?fn_0072fff0@@YGPADPADKK@Z	claim		none
+0x007301b0	function	fn_007301b0		?fn_007301b0@@YIPADPADKK@Z	claim		none
+0x00730340	function	fn_00730340		?fn_00730340@@YIXPADPAH@Z	claim		none
+0x00730370	function	fn_00730370		?fn_00730370@@YIPADPADKK@Z	claim		none
+0x00730540	function	fn_00730540		?fn_00730540@@YIPADPADKK@Z	claim		none
+0x00730660	function	fn_00730660		?fn_00730660@@YIPADPADGK@Z	claim		none
+0x00730740	function	fn_00730740		?fn_00730740@@YGHPAD@Z	claim		none
+0x00730a00	function	fn_00730a00		?fn_00730a00@@YGPADPADKK@Z	claim		none
+0x00730c80	function	fn_00730c80		?fn_00730c80@@YIGPAPADPADKK@Z	claim		none
+0x00730f10	function	fn_00730f10		?fn_00730f10@@YIHPADPAPADKK@Z	claim		none
+0x007310b0	function	fn_007310b0		?fn_007310b0@@YIHPADK@Z	claim		none
+0x00731270	function	fn_00731270		?fn_00731270@@YAKPAX@Z	claim		none
+0x00731300	function	fn_00731300		?fn_00731300@@YGKPAX@Z	claim		none
+0x00731340	function	fn_00731340		?fn_00731340@@YAHIH@Z	claim		none
+0x00731380	function	fn_00731380		?fn_00731380@@YAPADXZ	claim		none
+0x007313f0	function	fn_007313f0		?fn_007313f0@@YGKPAD@Z	claim		none
+0x00731450	function	fn_00731450		?fn_00731450@@YGHPADPAPAD@Z	claim		none
+0x007315d0	function	fn_007315d0		?fn_007315d0@@YIHPADPAPADHH@Z	claim		none
+0x00731750	function	fn_00731750		?fn_00731750@@YIHPADPAPAD@Z	claim		none
+0x00731800	function	fn_00731800		?fn_00731800@@YIHPADPAPADH@Z	claim		none
+0x00731900	function	fn_00731900		?fn_00731900@@YIHPADPAPADH@Z	claim		none
+0x00731a00	function	fn_00731a00		?fn_00731a00@@YIHPAD0@Z	claim		none
+0x00731a50	function	fn_00731a50		?fn_00731a50@@YIHPADPAPAD@Z	claim		none
+0x00731b90	function	fn_00731b90		?fn_00731b90@@YIHPADPAPADH@Z	claim		none
+0x00731c80	function	fn_00731c80		?fn_00731c80@@YIHPAD00@Z	claim		none
+0x00731d40	function	fn_00731d40		?fn_00731d40@@YGHPAD@Z	claim		none
+0x00731e90	function	fn_00731e90		?fn_00731e90@@YAHPAD@Z	claim		none
+0x00731ee0	function	fn_00731ee0		?fn_00731ee0@@YIHPAD@Z	claim		none
+0x00731f60	function	fn_00731f60		?fn_00731f60@@YIHPADG@Z	claim		none
+0x00731fa0	function	fn_00731fa0		?fn_00731fa0@@YIHPAD@Z	claim		none
+0x00731fe0	function	fn_00731fe0		?fn_00731fe0@@YIHPAD@Z	claim		none
+0x00732060	function	fn_00732060		?fn_00732060@@YIHPAD@Z	claim		none
+0x00732110	function	fn_00732110		?fn_00732110@@YIHPAD@Z	claim		none
+0x00732150	function	fn_00732150		?fn_00732150@@YGHPAD0@Z	claim		none
 0x00732370	function	fn_00732370		?fn_00732370@@YIPAXK@Z	claim		none
 0x00732390	function	fn_00732390		?fn_00732390@@YIXPAX@Z	claim		none
-0x007323b0	function	fn_007323b0					none
-0x00732500	function	fn_00732500					none
-0x00732530	function	fn_00732530					none
-0x007325c0	function	fn_007325c0					none
-0x00732650	function	fn_00732650					none
+0x007323b0	function	fn_007323b0		?fn_007323b0@@YAPADPAD0KPAKK@Z	claim		none
+0x00732500	function	fn_00732500		?fn_00732500@@YAHPAD0KKH@Z	claim		none
+0x00732530	function	fn_00732530		?fn_00732530@@YAPADPADK@Z	claim		none
+0x007325c0	function	fn_007325c0		?fn_007325c0@@YAHPADK@Z	claim		none
+0x00732650	function	fn_00732650		?fn_00732650@@YAHPADKHPAK@Z	claim		none
 0x00732710	function	fn_00732710		?fn_00732710@@YAKXZ	claim		none
-0x00732740	function	fn_00732740					none
+0x00732740	function	fn_00732740		?fn_00732740@@YIHPADKK@Z	callers		none
 0x007327db	function	fn_007327db					none
 0x007327e1	function	fn_007327e1					none
 0x007327eb	function	fn_007327eb					none
@@ -21159,75 +21159,75 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007328d3	function	fn_007328d3					none
 0x007328d9	function	fn_007328d9					none
 0x00732a40	function	fn_00732a40					none
-0x00732ad0	function	fn_00732ad0					none
-0x00732ce0	function	fn_00732ce0					none
-0x00732d30	function	fn_00732d30					none
-0x00732ef0	function	fn_00732ef0					none
-0x00732f60	function	fn_00732f60		?fn_00732f60@fn_00732f60_owner@@QAEHHH@Z	claim		none
+0x00732ad0	function	fn_00732ad0		?fn_00732ad0@@YIPADKKKPADKPAKPAU_SECURITY_ATTRIBUTES@@PBD@Z	claim		none
+0x00732ce0	function	fn_00732ce0		?fn_00732ce0@@YAHPADKPAU_SECURITY_ATTRIBUTES@@@Z	claim		none
+0x00732d30	function	fn_00732d30		?fn_00732d30@@YIPADPADKKPAK@Z	claim		none
+0x00732ef0	function	fn_00732ef0		?fn_00732ef0@@YIPADPAXPADK1PAK@Z	claim		none
+0x00732f60	function	fn_00732f60		?fn_00732f60@@YIHPBDPADKPAK@Z	claim		none
 0x00732f70	function	fn_00732f70		?fn_00732f70@@YAPADXZ	claim		none
 0x00732f80	function	fn_00732f80		?fn_00732f80@@YAXXZ	claim		none
-0x00732fa0	function	fn_00732fa0					none
-0x007330b0	function	fn_007330b0		?fn_007330b0@@YIXPAD@Z	add		none
+0x00732fa0	function	fn_00732fa0		?fn_00732fa0@@YIPADPADK@Z	claim		none
+0x007330b0	function	fn_007330b0		?fn_007330b0@@YIXPAD@Z	claim		none
 0x00733170	function	fn_00733170		?fn_00733170@@YAPADXZ	add		none
-0x00733190	function	fn_00733190					none
-0x007331d0	function	fn_007331d0					none
-0x00733250	function	fn_00733250					none
+0x00733190	function	fn_00733190		?fn_00733190@@YIHPAPAXPBDPAH@Z	claim		none
+0x007331d0	function	fn_007331d0		?fn_007331d0@@YIHPADPAU_SECURITY_ATTRIBUTES@@@Z	callers		none
+0x00733250	function	fn_00733250		?fn_00733250@@YIXPAD0@Z	claim		none
 0x00733290	function	fn_00733290					none
 0x007332b0	function	fn_007332b0					none
 0x007332e0	function	fn_007332e0					none
-0x00733300	function	fn_00733300					none
-0x00733320	function	fn_00733320					none
-0x00733340	function	fn_00733340					none
-0x00733370	function	fn_00733370					none
-0x00733400	function	fn_00733400					none
-0x00733430	function	fn_00733430					none
-0x00733500	function	fn_00733500					none
-0x00733510	function	fn_00733510					none
-0x00733540	thunk	fn_00733540					none
-0x00733550	function	tAsynchSoundQueue::mRest	tAsynchSoundQueue				sdk
-0x00733560	function	fn_00733560					none
-0x00733580	function	fn_00733580					none
-0x00733610	function	fn_00733610					none
-0x00733660	function	fn_00733660					none
-0x00733a00	function	fn_00733a00					none
-0x00733b80	function	fn_00733b80					none
+0x00733300	function	fn_00733300		?fn_00733300@@YAHXZ	claim		none
+0x00733320	function	fn_00733320		?fn_00733320@@YAXXZ	claim		none
+0x00733340	function	fn_00733340		?fn_00733340@@YAHPAU_RTL_CRITICAL_SECTION@@PAH@Z	claim		none
+0x00733370	function	fn_00733370		?fn_00733370@@YAHXZ	claim		none
+0x00733400	function	fn_00733400		?fn_00733400@@YAXXZ	claim		none
+0x00733430	function	fn_00733430		?fn_00733430@@YAHPAD@Z	claim		none
+0x00733500	function	fn_00733500		?fn_00733500@@YAXXZ	claim		none
+0x00733510	function	fn_00733510		?fn_00733510@@YAKXZ	claim		none
+0x00733540	thunk	fn_00733540		?fn_00733540@@YGKXZ	callers		none
+0x00733550	function	tAsynchSoundQueue::mRest	tAsynchSoundQueue	?fn_00733550@@YAXXZ	claim		sdk
+0x00733560	function	fn_00733560		?fn_00733560@@YAHXZ	claim		none
+0x00733580	function	fn_00733580		?fn_00733580@@YAHPAD0@Z	claim		none
+0x00733610	function	fn_00733610		?fn_00733610@@YAXPAD@Z	claim		none
+0x00733660	function	fn_00733660		?fn_00733660@@YAPADPAD@Z	claim		none
+0x00733a00	function	fn_00733a00		?fn_00733a00@@YAHPAD@Z	claim		none
+0x00733b80	function	fn_00733b80		?fn_00733b80@@YIHPAXH@Z	claim		none
 0x00733c8a	function	fn_00733c8a					none
-0x00733c90	function	fn_00733c90					none
-0x00733d10	function	fn_00733d10					none
-0x00733d30	function	fn_00733d30					none
-0x00733dd0	function	fn_00733dd0					none
-0x00733e20	function	fn_00733e20					none
-0x00733ea0	function	fn_00733ea0					none
-0x00734150	function	fn_00734150					none
-0x00734160	function	fn_00734160					none
-0x00734420	function	fn_00734420					none
-0x007344b0	function	fn_007344b0					none
-0x00734810	function	fn_00734810					none
-0x00734820	function	fn_00734820					none
-0x00734860	function	fn_00734860					none
-0x00734940	function	fn_00734940					none
-0x00734970	function	fn_00734970					none
-0x00734990	function	fn_00734990					none
-0x00734a20	function	fn_00734a20					none
-0x00734c50	function	fn_00734c50					none
-0x00734c90	function	fn_00734c90					none
-0x00734d70	function	fn_00734d70					none
-0x00734e10	function	fn_00734e10					none
-0x00734e70	function	fn_00734e70					none
-0x00734ee0	function	fn_00734ee0					none
-0x00734fa0	function	fn_00734fa0					none
-0x00735170	function	fn_00735170					none
-0x00735190	function	fn_00735190					none
+0x00733c90	function	fn_00733c90		?fn_00733c90@@YGHPAH@Z	claim		none
+0x00733d10	function	fn_00733d10		?fn_00733d10@@YIPADI@Z	claim		none
+0x00733d30	function	fn_00733d30		?fn_00733d30@@YIHPADPAHH@Z	claim		none
+0x00733dd0	function	fn_00733dd0		?fn_00733dd0@@YAXXZ	claim		none
+0x00733e20	function	fn_00733e20		?fn_00733e20@@YIPADPADKK@Z	claim		none
+0x00733ea0	function	fn_00733ea0		?fn_00733ea0@@YAPADPADPAPADKKH@Z	claim		none
+0x00734150	function	fn_00734150		?fn_00734150@@YIHPAX@Z	claim		none
+0x00734160	function	fn_00734160		?fn_00734160@@YIHPADPAX@Z	claim		none
+0x00734420	function	fn_00734420		?fn_00734420@@YIPADPAD0KK@Z	claim		none
+0x007344b0	function	fn_007344b0		?fn_007344b0@@YIHPAD0KK@Z	callers		none
+0x00734810	function	fn_00734810		?fn_00734810@@YIKPAX@Z	claim		none
+0x00734820	function	fn_00734820		?fn_00734820@@YIPADPAD0K@Z	claim		none
+0x00734860	function	fn_00734860		?fn_00734860@@YIPADPAD0KPAPAD1@Z	claim		none
+0x00734940	function	fn_00734940		?fn_00734940@@YIXPAD0@Z	claim		none
+0x00734970	function	fn_00734970		?fn_00734970@@YIXPAD0PAPAD1@Z	claim		none
+0x00734990	function	fn_00734990		?fn_00734990@@YAXPADKK@Z	claim		none
+0x00734a20	function	fn_00734a20		?fn_00734a20@@YAPADPAD00KK@Z	claim		none
+0x00734c50	function	fn_00734c50		?fn_00734c50@@YIPADPAD0K@Z	claim		none
+0x00734c90	function	fn_00734c90		?fn_00734c90@@YAXPAD@Z	claim		none
+0x00734d70	function	fn_00734d70		?fn_00734d70@@YAHPAD0KH@Z	claim		none
+0x00734e10	function	fn_00734e10		?fn_00734e10@@YAHPADKKH@Z	claim		none
+0x00734e70	function	fn_00734e70		?fn_00734e70@@YAXPAD0@Z	claim		none
+0x00734ee0	function	fn_00734ee0		?fn_00734ee0@@YAHPAD0KPAKK@Z	claim		none
+0x00734fa0	function	fn_00734fa0		?fn_00734fa0@@YIPADKKKPADPAU_SECURITY_ATTRIBUTES@@@Z	claim		none
+0x00735170	function	fn_00735170		?fn_00735170@@YGPADK@Z	claim		none
+0x00735190	function	fn_00735190		?fn_00735190@@YAPADPAD@Z	claim		none
 0x007351c0	function	fn_007351c0					none
-0x00735250	function	fn_00735250					none
-0x00735590	function	fn_00735590					none
-0x00735700	function	fn_00735700					none
-0x00735750	function	fn_00735750					none
-0x00735900	function	fn_00735900					none
+0x00735250	function	fn_00735250		?fn_00735250@@YIPADKKKKPADKKKK@Z	callers		none
+0x00735590	function	fn_00735590		?fn_00735590@@YGKPADK@Z	claim		none
+0x00735700	function	fn_00735700		?fn_00735700@@YIKK@Z	claim		none
+0x00735750	function	fn_00735750		?fn_00735750@@YGHPADG@Z	claim		none
+0x00735900	function	fn_00735900		?fn_00735900@@YIHPAD@Z	claim		none
 0x00735af0	function	fn_00735af0					none
-0x00735b90	function	fn_00735b90					none
-0x00735bf0	function	fn_00735bf0					none
-0x00735c10	function	fn_00735c10					none
+0x00735b90	function	fn_00735b90		?fn_00735b90@@YIPAKPADH@Z	claim		none
+0x00735bf0	function	fn_00735bf0		?fn_00735bf0@@YIXPADPAK@Z	claim		none
+0x00735c10	function	fn_00735c10		?fn_00735c10@@YIHPBDHPADPAH@Z	claim		none
 0x00735c90	function	type_info::~type_info	type_info				rtti
 0x00735cb9	function	type_info::scalar_deleting_destructor	type_info				rtti
 0x00735cd5	function	type_info::operator==	type_info	??8type_info@@QBEHABV0@@Z	callers		sdk
@@ -21480,11 +21480,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073af59	function	fn_0073af59					none
 0x0073af89	function	fn_0073af89					none
 0x0073af90	function	fn_0073af90					none
-0x0073b002	function	fn_0073b002					none
-0x0073b008	function	fn_0073b008					none
+0x0073b002	function	fn_0073b002		?fn_0073b002@@YAP6AHI@ZXZ	callers		none
+0x0073b008	function	fn_0073b008		?fn_0073b008@@YAHXZ	callers		none
 0x0073b010	function	fn_0073b010					none
 0x0073b0d5	function	fn_0073b0d5					none
-0x0073b0f0	function	fn_0073b0f0					none
+0x0073b0f0	function	fn_0073b0f0		?fn_0073b0f0@@YAXXZ	callers		none
 0x0073b107	function	fn_0073b107					none
 0x0073b130	function	fn_0073b130					none
 0x0073b191	function	fn_0073b191					none
