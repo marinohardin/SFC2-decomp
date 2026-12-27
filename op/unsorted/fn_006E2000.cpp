@@ -10,6 +10,8 @@
 #include "unsorted/fn_006ee3d0_result.h"
 #include "unsorted/fn_006e1db0_object.h"
 #include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/fn_005d9200_object.h"
+#include "unsorted/fn_0060ac82_tree.h"
 
 // 0x006e24f0; the name is the SDK library's.
 wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length );
@@ -111,28 +113,138 @@ wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length )
 	return dest;
 }
 
-// HYPOTHESIS: a 0x8c-byte object with its own thread: 0x006e27b0 constructs it, the thread
-// handle is at +0x0c, its id at +0x10 and the byte at +0x14 is set while no thread is to run.
-// The names of the virtual functions are not known.
-class fn_006e27b0_object
+// HYPOTHESIS: the library's tree (<xtree>), as far as the timer table's constructor and destructor
+// expand it; the two trees share one copy of _Init, 0x006e4800.
+class fn_006e4800_tree
 {
 public:
-	fn_006e27b0_object();
-	virtual void fn_vfunction0();
-	virtual void fn_vfunction1( int flags );
-	virtual void fn_vfunction2();
-	void fn_006e2bd0( fn_006e0520_owner* owner, DWORD time );
+	explicit fn_006e4800_tree( const std::less<unsigned long>& compare, bool multi,
+		const std::allocator<long>& allocator = std::allocator<long>() )
+		: mAllocator( allocator ), mCompare( compare ), mMulti( multi )
+	{
+		fn_006e4800();
+	}
+	void fn_006e4800();
+	void _Freenode( void* node ) { mAllocator.deallocate( node, 1 ); }
+	void freeNodes()
+	{
+		_Freenode( mHead );
+		mHead = 0, mSize = 0;
+		_Freenode( mNil );
+		mNil = 0;
+	}
 
-	// HYPOTHESIS: inline start and stop; their names are not known.
-	void fn_start();
-	void fn_stop();
-
-	char pad04[0x08];
-	unsigned long m0c;
-	DWORD m10;
-	bool m14;
-	char pad15[0x77];
+	std::allocator<long> mAllocator;
+	std::less<unsigned long> mCompare;
+	void* mHead;
+	void* mNil;
+	bool mMulti;
+	unsigned int mSize;
 };
+
+// HYPOTHESIS: the timer table's first tree: the timers by time, several of them under one time. Its
+// range erase is 0x005d9329, claimed on this layout's other declaration.
+class fn_006e28e0_timers : public fn_006e4800_tree
+{
+public:
+	fn_006e28e0_timers() : fn_006e4800_tree( std::less<unsigned long>(), true ) {}
+	~fn_006e28e0_timers()
+	{
+		fn_005d9281_tree* tree = (fn_005d9281_tree*)this;
+		tree->fn_005d9329( tree->begin(), tree->end() );
+		freeNodes();
+	}
+	fn_0060ac82_tree::iterator begin() { return ( (fn_0060ac82_tree*)this )->begin(); }
+	fn_0060ac82_tree::iterator end() { return ( (fn_0060ac82_tree*)this )->end(); }
+};
+
+// HYPOTHESIS: its second tree: the timers by object. Its range erase is 0x005d939d.
+class fn_006e28e0_objects : public fn_006e4800_tree
+{
+public:
+	fn_006e28e0_objects() : fn_006e4800_tree( std::less<unsigned long>(), false ) {}
+	~fn_006e28e0_objects()
+	{
+		fn_005d92b9_object* tree = (fn_005d92b9_object*)this;
+		tree->fn_005d939d( tree->begin(), tree->end() );
+		freeNodes();
+	}
+};
+
+// HYPOTHESIS: the timer table (0x006e3830 copies one into another): the two trees, and whether one
+// time may have several timers.
+class fn_006e28e0_object
+{
+public:
+	fn_006e28e0_object() { m28 = true; }
+	~fn_006e28e0_object();
+
+	fn_006e28e0_timers m00;
+	fn_006e28e0_objects m14;
+	bool m28;
+};
+
+// HYPOTHESIS: a critical section that sets itself up and deletes itself; its name is not known.
+class fn_006e27b0_section
+{
+public:
+	fn_006e27b0_section() { ::InitializeCriticalSection( &m00 ); }
+	~fn_006e27b0_section() { ::DeleteCriticalSection( &m00 ); }
+
+	CRITICAL_SECTION m00;
+};
+
+// The names of the next three classes are the executable's (RTTI); their members' are not known.
+namespace WONAPI { class Event
+	{
+	public:
+		Event() { m04 = ::CreateEventA( NULL, FALSE, FALSE, NULL ); }
+		virtual ~Event();
+
+		HANDLE m04;
+	};
+}
+
+// HYPOTHESIS: the thread handle is at +0x0c, its id at +0x10 and the byte at +0x14 is set while
+// no thread is to run. The names of the virtual functions are not known.
+namespace WONAPI { class Thread
+	{
+	public:
+		Thread() { m14 = true; }
+		~Thread();
+		virtual void fn_vfunction0();
+		virtual void fn_vfunction1( int flags );
+		virtual void fn_vfunction2();
+
+		// HYPOTHESIS: inline start and stop; their names are not known.
+		void fn_start();
+		void fn_stop();
+
+		WONAPI::Event m04;
+		unsigned long m0c;
+		DWORD m10;
+		bool m14;
+	};
+}
+
+namespace WONAPI { class TimerThread : public WONAPI::Thread
+	{
+	public:
+		TimerThread();
+		virtual void fn_vfunction0();
+		virtual void fn_vfunction1( int flags );
+		virtual void fn_vfunction2();
+		void fn_006e2bd0( fn_006e0520_owner* owner, DWORD time );
+
+		fn_006e27b0_section m18;
+		fn_006e28e0_object m30;
+		fn_006e28e0_object m5c;
+		DWORD m88;
+	};
+}
+
+// The name the functions below use for it.
+typedef WONAPI::TimerThread fn_006e27b0_object;
 
 void __cdecl fn_006d1310( void* param );
 // MATCH-ONLY: C linkage, as a C library function: 0x006e2670 keeps no unwind state for the call.
@@ -140,7 +252,7 @@ extern "C" unsigned long __cdecl fn_0073a7ea( void (__cdecl* start)( void* ), un
 
 extern fn_006e27b0_object* g_00c7ef5c;
 
-inline void fn_006e27b0_object::fn_start()
+inline void WONAPI::Thread::fn_start()
 {
 	if ( m14 )
 	{
@@ -149,7 +261,7 @@ inline void fn_006e27b0_object::fn_start()
 	}
 }
 
-inline void fn_006e27b0_object::fn_stop()
+inline void WONAPI::Thread::fn_stop()
 {
 	if ( !m14 )
 	{
@@ -187,4 +299,33 @@ void fn_006e2760( fn_006e0520_owner* owner, DWORD time )
 		return;
 	}
 	owner->fn_006e0520();
+}
+
+// FUNCTION: STARFLEETOP 0x006e27b0
+WONAPI::TimerThread::TimerThread()
+{
+	m88 = 0;
+}
+
+// HYPOTHESIS: the release half of the reference count, as in 0x006e3000; inline.
+inline void fn_006e28e0_release( tObject_006e3000_shared* object )
+{
+	if ( ::InterlockedDecrement( &object->mRefCount ) <= 0 )
+		delete object;
+}
+
+// FUNCTION: STARFLEETOP 0x006e28e0
+fn_006e28e0_object::~fn_006e28e0_object()
+{
+	for ( fn_0060ac82_tree::iterator it = m00.begin(); it != m00.end(); ++it )
+	{
+		// The entry's destructor and its delete, written out: the shared declaration has no destructor.
+		tObject_006dbc40* entry = (*it).second;
+		if ( entry )
+		{
+			if ( entry->m00 )
+				fn_006e28e0_release( entry->m00 );
+			operator delete( entry );
+		}
+	}
 }
