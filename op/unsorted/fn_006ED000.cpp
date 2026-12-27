@@ -211,3 +211,37 @@ void fn_006ed560_object::fn_006ed940(const unsigned char *in, unsigned char *out
 	*out++ = (unsigned char)( left >> 8 );
 	*out++ = (unsigned char)left;
 }
+
+// Decrypts one block of eight bytes: the rounds of 0x006ed940 with the round keys in reverse order.
+// FUNCTION: STARFLEETOP 0x006ede10
+void fn_006ed560_object::fn_006ede10(const unsigned char *in, unsigned char *out)
+{
+	unsigned long left = ( ( ( ( ( in[0] << 8 ) | in[1] ) << 8 ) | in[2] ) << 8 ) | in[3];
+	unsigned long right = ( ( ( ( ( in[4] << 8 ) | in[5] ) << 8 ) | in[6] ) << 8 ) | in[7];
+	left ^= m_0x10ac;
+	right ^= MIX( left ) ^ m_0x10a8;
+	left ^= MIX( right ) ^ m_0x10a4;
+	right ^= MIX( left ) ^ m_0x10a0;
+	left ^= MIX( right ) ^ m_0x109c;
+	right ^= MIX( left ) ^ m_0x1098;
+	left ^= MIX( right ) ^ m_0x1094;
+	right ^= MIX( left ) ^ m_0x1090;
+	left ^= MIX( right ) ^ m_0x108c;
+	right ^= MIX( left ) ^ m_0x1088;
+	left ^= MIX( right ) ^ m_0x1084;
+	right ^= MIX( left ) ^ m_0x1080;
+	left ^= MIX( right ) ^ m_0x107c;
+	right ^= MIX( left ) ^ m_0x1078;
+	left ^= MIX( right ) ^ m_0x1074;
+	right ^= MIX( left ) ^ m_0x1070;
+	left ^= MIX( right ) ^ m_0x106c;
+	right ^= m_0x1068;
+	*out++ = (unsigned char)( right >> 24 );
+	*out++ = (unsigned char)( right >> 16 );
+	*out++ = (unsigned char)( right >> 8 );
+	*out++ = (unsigned char)right;
+	*out++ = (unsigned char)( left >> 24 );
+	*out++ = (unsigned char)( left >> 16 );
+	*out++ = (unsigned char)( left >> 8 );
+	*out++ = (unsigned char)left;
+}
