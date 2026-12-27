@@ -84,6 +84,29 @@ void tControl::vfunction35( c_tObjBase_Field10 *target )
 	tObjBase::vfunction35( target );
 }
 
+// HYPOTHESIS: turns the image ids of one vector into the control's own and loads each.
+static inline void fn_006860f0_load( tControl *control, fn_005717f7_vector &images )
+{
+	for ( void **it = images.m_first; it != images.m_last; ++it )
+	{
+		*it = (void *)control->fn_0067cc50( (int)*it );
+		if ( *it )
+			g_00c69100.fn_006770a0( (int)*it );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006860f0
+void tSpriteCntl::fn_006860f0( class tControl *control )
+{
+	if ( !field_04_1 )
+	{
+		field_04_1 = 1;
+		fn_006860f0_load( control, field_08 );
+		fn_006860f0_load( control, field_18 );
+		fn_006860f0_load( control, field_28 );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006861a0
 void tSpriteCntl::fn_006861a0()
 {

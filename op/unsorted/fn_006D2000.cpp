@@ -14,6 +14,148 @@
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tLanguageTag.h"
 
+// HYPOTHESIS: a scoped critical-section lock that counts how often it holds the section, as
+// 0x006e3000 has it.
+class fn_006d2360_lock
+{
+public:
+	fn_006d2360_lock( CRITICAL_SECTION *section )
+	{
+		field_0 = section;
+		::EnterCriticalSection( field_0 );
+		field_4 = 1;
+	}
+	~fn_006d2360_lock()
+	{
+		while ( field_4 != 0 )
+		{
+			::LeaveCriticalSection( field_0 );
+			--field_4;
+		}
+	}
+
+	CRITICAL_SECTION *field_0;
+	int field_4;
+};
+
+// HYPOTHESIS: the reference-counted object the thread watches (a socket, perhaps); up to three
+// handles of it are in the thread's arrays.
+class fn_006d2360_object
+{
+public:
+	virtual ~fn_006d2360_object();
+
+	long field_4;	// the reference count
+	char field_8[ 0x3c - 0x08 ];
+	bool field_3c;
+	int field_40[ 3 ];	// its place in each of the thread's arrays, or -1
+	int field_4c;
+	bool field_50[ 3 ];	// whether it uses that array
+};
+
+// HYPOTHESIS: the smart pointer that holds one.
+class fn_006d2360_pointer
+{
+public:
+	fn_006d2360_pointer( fn_006d2360_object *p )
+		: field_0( p ? ( ::InterlockedIncrement( &p->field_4 ), p ) : 0 ) {}
+	~fn_006d2360_pointer()
+	{
+		if ( field_0 && ::InterlockedDecrement( &field_0->field_4 ) <= 0 )
+			delete field_0;
+	}
+
+	fn_006d2360_object *field_0;
+};
+
+// HYPOTHESIS: 0x14 bytes; what it holds is not known. 0x006d3930 takes the address of a handle.
+class fn_006d3930_object
+{
+public:
+	void fn_006d3930( void **handle );
+
+	char field_0[ 0x14 ];
+};
+
+// HYPOTHESIS: growable arrays, laid out as the one of 0x006d2a30.
+struct fn_006d2360_handles
+{
+	void *&at( int index ) { return field_0[ index ]; }
+	void remove( int index, int count ) { std::swap( at( index ), at( count - 1 ) ); }
+	void drop() { field_4--; }
+
+	void **field_0;
+	int field_4;
+	int field_8;
+};
+
+struct fn_006d2360_objects
+{
+	fn_006d2360_object *&at( int index ) { return field_0[ index ]; }
+	void remove( int index, int count ) { std::swap( at( index ), at( count - 1 ) ); }
+	void drop() { field_4--; }
+
+	fn_006d2360_object **field_0;
+	int field_4;
+	int field_8;
+};
+
+// Name from the exe's RTTI, vftable 0x007b9db0. HYPOTHESIS: 0x006d2360 is a member (it calls slot
+// 2 of its object and lies between the class's virtuals). The bases (WONAPI::SocketThread,
+// WONAPI::Thread) are kept in the unnamed bytes.
+namespace WONAPI { class SocketThreadEx
+	{
+	public:
+		virtual void vfunction1();	// 0x006d27e0
+		virtual ~SocketThreadEx();	// 0x006d1fa0
+		virtual void vfunction3();	// 0x006d24d0
+
+		void fn_006d2360( fn_006d2360_object *object, int which );
+
+		char field_4[ 0x18 - 0x04 ];
+		CRITICAL_SECTION field_18;
+		fn_006d3930_object field_30[ 3 ];
+		fn_006d2360_handles field_6c[ 3 ];
+		fn_006d2360_objects field_90[ 3 ];
+	};
+}
+
+// HYPOTHESIS: takes the object out of the arrays, moving the last entry of each to its place.
+// Not exact by one reload: the original reloads this once, where the two ways of index >= 0 meet
+// (0x006d244b); VC6 here reloads it early in the block that lowers the counts as well and jumps over
+// the other reload. Tried: continue, an inline member for the loop's body, index outside the loop,
+// references to the two arrays (they move the base of the loop's pointer from +0x94 to +0x70).
+// FUNCTION: STARFLEETOP 0x006d2360
+void WONAPI::SocketThreadEx::fn_006d2360( fn_006d2360_object *object, int which )
+{
+	fn_006d2360_lock lock( &field_18 );
+	fn_006d2360_pointer hold( object );
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( object->field_50[ i ] )
+		{
+			int index =object->field_40[ i ];
+			if ( index >= 0 )
+			{
+				if ( which != i )
+					field_30[ i ].fn_006d3930( &field_6c[ i ].at( index ) );
+				int count = field_6c[ i ].field_4;
+				if ( index != count - 1 )
+				{
+					field_6c[ i ].remove( index, count );
+					field_90[ i ].remove( index, count );
+					field_90[ i ].at( index )->field_40[ i ] = index;
+				}
+				field_6c[ i ].drop();
+				field_90[ i ].drop();
+				object->field_40[ i ] = -1;
+			}
+		}
+	}
+	object->field_3c = false;
+	vfunction3();
+}
+
 // FUNCTION: STARFLEETOP 0x006d2800
 int tSFCStream::mGetVersionNumber()
 {

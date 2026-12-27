@@ -68,6 +68,8 @@ public:
 		friend class tD3DViewMgr;
 
 	public:
+		tD3DBatch();    // inline in unsorted/tD3DViewMgr.cpp
+
 		char				field_0000[0x1b00];    // vertices of 0x20 bytes (0x1c4, a transformed and lit vertex)
 		unsigned short		field_1b00[0xd8];    // HYPOTHESIS: the indices; the count is the space before the next member
 		int					field_1cb0;    // the number of vertices
@@ -77,6 +79,7 @@ public:
 		tD3DViewMgr_Dev		*field_1cc0;    // the device
 	};
 
+	tD3DViewMgr();    // inline in unsorted/tD3DViewMgr.cpp
 	virtual ~tD3DViewMgr();    // +0x00 0x0069f280, the body is 0x0069f2a0
 	virtual unsigned char mEnumDispModes(fn_0069f510_Callback, void *);    // +0x04 0x0069e150
 	virtual unsigned char mInitFullscreen(void *, void *, int, int, const tGLRectI *, unsigned char);    // +0x08 0x0069e160
@@ -102,7 +105,8 @@ public:
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // 0x006a8e50
 	virtual tGLSurfMgr *mGetSurfMgr();    // 0x0069f250
 
-	// tView3DExt declares the slots up to +0x184.
+	// tView3DExt declares the slots up to +0x184, the last one pure.
+	virtual bool vfunction98(int, int, int, unsigned char);    // +0x184
 	virtual void vfunction99();    // +0x188
 	virtual void vfunction100();    // +0x18c
 	virtual void vfunction101();    // +0x190, called at the end of mInitD3D
@@ -112,7 +116,9 @@ public:
 
 protected:
 	// Members the virtuals call (SDK symbols, protected and not virtual).
-	void mResetDataMembers();    // 0x0069d2b0
+	// MATCH-ONLY: throw() keeps the unwind state that 0x0069f020, which expands the constructor,
+	// does not store.
+	void mResetDataMembers() throw();    // 0x0069d2b0
 	unsigned char mChooseFullscreen(HWND__ *, _GUID **, _GUID **, _DDSURFACEDESC2 **, unsigned long, unsigned long, unsigned long);    // 0x006aae20
 	unsigned char mChooseWindowed(HWND__ *, _GUID **, _GUID **);    // 0x006aa7a0
 	unsigned char mInitD3D(HWND__ *, _GUID *, _GUID *, _DDSURFACEDESC2 *, unsigned char, unsigned char);    // 0x0069d3f0
@@ -129,6 +135,8 @@ protected:
 
 	static long (__stdcall *fOldWndProc)(HWND__ *, unsigned int, unsigned int, long);    // 0x00c7c0b4
 	static HWND__ *fHWnd;    // 0x00c7c0b8
+	static tD3DViewMgr *fTheMgr;    // 0x00c7c0ac, the shared view, created on first use
+	friend tView3D *dmpGetD3DView3D();
 
 public:
 	tD3DBatch	field_1f4c;    // mSetPolygonMode flushes it first
