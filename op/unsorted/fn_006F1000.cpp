@@ -26,6 +26,19 @@ void fn_006f07e0_object::fn_006f1980()
 	field_0._EraseExpanded();
 }
 
+// Stores count words, each from four bytes, low byte first.
+// FUNCTION: STARFLEETOP 0x006f1a80
+void fn_006f1a80( const char* in, int inIndex, unsigned long* out, int outIndex, int count )
+{
+	for( int i = 0; i < count; ++i )
+	{
+		out[outIndex + i] = (unsigned char)in[inIndex++];
+		out[outIndex + i] |= (unsigned long)(unsigned char)in[inIndex++] << 8;
+		out[outIndex + i] |= (unsigned long)(unsigned char)in[inIndex++] << 16;
+		out[outIndex + i] |= (unsigned long)(unsigned char)in[inIndex++] << 24;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006f1ae0
 fn_006f1ae0_object::fn_006f1ae0_object()
 {
