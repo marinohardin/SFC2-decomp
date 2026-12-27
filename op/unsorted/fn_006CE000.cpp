@@ -149,7 +149,7 @@ WONAPI::SmartPtr< fn_0046de63_Object > fn_006ced70_owner::fn_006ced70()
 
 // HYPOTHESIS: sends the data as a message and gives the operation's result.
 // HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006ceb80. The
-// same with operator new declared throw().
+// same with operator new declared throw() and with the operation in a local before the reference.
 // FUNCTION: STARFLEETOP 0x006cedb0
 int fn_006ceb80_owner::fn_006cedb0(fn_0046de63_object* data, int a2)
 {
@@ -159,7 +159,7 @@ int fn_006ceb80_owner::fn_006cedb0(fn_0046de63_object* data, int a2)
 }
 
 // HYPOTHESIS: receives a message into data and gives the operation's result.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0.
+// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0. The same with *this in a reference to its base.
 // FUNCTION: STARFLEETOP 0x006cee90
 int fn_006ceb80_owner::fn_006cee90(fn_006cee90_ref& data, int a2)
 {
