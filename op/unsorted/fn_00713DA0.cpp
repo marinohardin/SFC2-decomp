@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 #define SWITCH_UNNAMED_MEMBERS 1
+#define INTERLOCKED_OUT_OF_LINE_CONVERSION	// MATCH-ONLY: 0x00713ed0 calls the <bool> conversion (0x005d8f12)
 #include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
 #include "Switch/ObjectDirectory.h"
 #include "Switch/Switch.h"

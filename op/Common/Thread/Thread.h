@@ -64,6 +64,9 @@ inline tInterlockedType<tType>::tInterlockedType( const tType& value )
 }
 #endif
 
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_CONVERSION is defined, for the units that call
+// the game's copy of the <bool> instance (0x005d8f12) and must emit none of their own.
+#ifndef INTERLOCKED_OUT_OF_LINE_CONVERSION
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8f12
 template< typename tType >
@@ -72,6 +75,7 @@ inline tInterlockedType<tType>::operator tType() const
 	tResourceGuard::tGuard guard( fResourceGuard );
 	return fValue;
 }
+#endif
 
 template< typename tType >
 inline tInterlockedType<tType>::~tInterlockedType()
