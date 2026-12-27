@@ -11,16 +11,17 @@
 #define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87
 #define XSTRING_OUT_OF_LINE_GROW	// 0x00403dae
 #define XSTRING_OUT_OF_LINE_SUBSTR	// 0x004029e8
+#define XSTRING_OUT_OF_LINE_TIDY	// 0x005da20a
 #include <string>
 
-// MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte, as in
-// fn_006D5000.cpp: the original holds that pointer in eax and the count in cl; without the copy of
-// this VC6 takes ecx and al.
-template<> inline void std::string::_Tidy( bool _Built )
+// MATCH-ONLY: the library's destructor with _Tidy( true ) written out, stepping a pointer of its own
+// back to the count byte: the original holds that pointer in eax and the count in cl; without the
+// copy of this VC6 takes ecx and al. 0x006cf6a0 calls the game's _Tidy.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
 {
 	std::string *_Self = this;
 	unsigned char *_P = (unsigned char *)_Self->_Ptr;
-	if( _Built && _P != 0 )
+	if( _P != 0 )
 	{
 		--_P;
 		if( *_P == 0 || *_P == _FROZEN )
@@ -135,7 +136,7 @@ bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short por
 
 // Reads a text of the form "host:port".
 // HYPOTHESIS: not exact: the original pushes the find's 1 before it copies this to ebx, here after,
-// as at 0x006cf2f0.
+// as at 0x006cf2f0. The same with this in a local after the find, and with the find in an inline helper.
 // FUNCTION: STARFLEETOP 0x006cf490
 bool fn_006cf290_object::fn_006cf490(const std::string &text)
 {
@@ -181,6 +182,51 @@ bool fn_006cf290_object::fn_006cf600(const std::string &text, unsigned short por
 	if (text.find((const char *)&mark, 0, 1) == std::string::npos)
 		return fn_006cf410(text, port);
 	return fn_006cf490(text);
+}
+
+// MATCH-ONLY: for 0x006cf6a0, the library's constructor from a text with _Grow( _N, true ) expanded,
+// where the one in 0x006cf310 calls it; written on the constructor from two iterators, which nothing
+// here uses, so that both forms stand in one unit. The second iterator is not read.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const char* _F, const char* _L, const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy();
+	size_type _N = _Tr::length( _F );
+	if( max_size() < _N )
+		_Xlen();
+	_Len = 0;
+	if( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+	{
+		if( _N == 0 )
+		{
+			_Tidy( true );
+			return;
+		}
+		_Copy( _N );
+	}
+	else if( _N == 0 )
+	{
+		_Tidy( true );
+		return;
+	}
+	else if( _MIN_SIZE < _Res || _Res < _N )
+	{
+		_Tidy( true );
+		_Copy( _N );
+	}
+	_Tr::copy( _Ptr, _F, _N );
+	_Eos( _N );
+}
+
+// The address as dotted text.
+// HYPOTHESIS: not exact: before the call of _Copy the original loads ecx and then pushes the length,
+// VC6 here the other way round. The same with one call of _Copy for both cases, through a local copy
+// of this, and through an inline member.
+// FUNCTION: STARFLEETOP 0x006cf6a0
+std::string fn_006cf2d0_object::FUN_006cf6a0() const
+{
+	const char *text = inet_ntoa(((const sockaddr_in *)m_00)->sin_addr);
+	return std::string(text, text);
 }
 
 // FUNCTION: STARFLEETOP 0x006cf770
