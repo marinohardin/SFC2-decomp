@@ -41,9 +41,8 @@ void tState_Tactical::fn_004b35db( long *event )
 
 // HYPOTHESIS: the player picks a point for a transporter bomb: the cursor says whether the
 // transporters reach it, and a click ends the picking unless more than one bomb is left.
-// Not exact: every instruction is the original's, but three values sit in other registers (the
-// original keeps the event in esi, the entity manager in edi and the ship in ebx; this build
-// uses ebx, esi and edi).
+// The repeated statements in the arms of the flag test decide which registers hold the event and
+// the entity manager; the compiler merges them.
 // FUNCTION: STARFLEETOP 0x004b362e
 void tState_Tactical::fn_004b362e( long *event )
 {
@@ -71,9 +70,15 @@ void tState_Tactical::fn_004b362e( long *event )
 	switch ( event[0] )
 	{
 	case 2:
-		event[0] = 0x10029;
-		if ( event[5] & 2 )
+		if ( !( event[5] & 2 ) )
 		{
+			event[0] = 0x10029;
+			field_470 = 0;
+			g_00898c24->vfunction10( gObject_0092deb4->vfunction39() );
+		}
+		else
+		{
+			event[0] = 0x10029;
 			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
 			if ( !ship )
 				break;
@@ -81,9 +86,9 @@ void tState_Tactical::fn_004b362e( long *event )
 			char *system = (char *)( (tShipSystems *)ship->field_0xad4 )->vfunction79();
 			if ( !system || *(int *)( system + 0xf0 ) > 1 )
 				break;
+			field_470 = 0;
+			g_00898c24->vfunction10( gObject_0092deb4->vfunction39() );
 		}
-		field_470 = 0;
-		g_00898c24->vfunction10( gObject_0092deb4->vfunction39() );
 		break;
 	case 6:
 		field_470 = 0;
