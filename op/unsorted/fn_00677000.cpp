@@ -23,7 +23,7 @@ public:
 };
 
 void *fn_00695150( int zero, int size );
-void fn_00695180( void *p ) throw();
+int fn_00695180( void *p ) throw();
 extern unsigned char g_00883ffa;	// HYPOTHESIS: set, the images read are byte-swapped
 
 // HYPOTHESIS: the head of an image as the cast file holds it; the pixels follow, after 256

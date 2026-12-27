@@ -10,21 +10,21 @@
 
 
 
-// HYPOTHESIS: a class of static drawing helpers.
-class tFontDraw
-{
-public:
-    static void mDrawString(unsigned int bits, long pitch, void* base, const tGLRectI& clip, int x, int y, unsigned int color, const unsigned short* text, tUniFont& font, tGLRectI* outRect, unsigned char draw, int count);
-    enum eFontDrawFmt
-    {
-        eLeft,
-        eCenter,
-        eRight,
-        eJustify
-    };
-    static void mDrawString(unsigned int bits, long pitch, void* base, const tGLRectI& clip, int x, int y, unsigned int color, const unsigned short* text, tUniFont& font, int width, eFontDrawFmt fmt, tGLRectI* outRect, unsigned char draw, int count);
-    static void* mDrawGlyphClipped(const tGLRectI& clip, int x, int y, unsigned int color, unsigned int bits, long pitch, void* dest, const tCharInfo& info);
-};
+// The class is in unsorted/tFontDraw.h; empty lines keep the line numbers.
+#include "unsorted/tFontDraw.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00759e80
 void* tFontDraw::mDrawGlyphClipped(const tGLRectI& clip, int x, int y, unsigned int color, unsigned int bits, long pitch, void* dest, const tCharInfo& info)

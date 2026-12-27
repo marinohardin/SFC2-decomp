@@ -32,7 +32,7 @@ void *fn_00695150( int a, int size );
 
 
 // HYPOTHESIS: 0x00695180 releases pixels obtained from 0x00695150.
-void fn_00695180( void *p ) throw();
+int fn_00695180( void *p ) throw();
 
 // FUNCTION: STARFLEETOP 0x00675080
 tSurface::tSurface( short x, short y, int width, int height, int a, unsigned char b, unsigned char c )

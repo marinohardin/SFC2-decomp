@@ -16,6 +16,12 @@ struct c_tScrollBar_FieldA8
 	short field_02;	// HYPOTHESIS: the height
 	short field_04;
 	short field_06;
+	short field_08;
+	short field_0a;	// HYPOTHESIS: the bits per pixel (0x006951e0: 8, 16 or 32)
+	short field_0c;
+	short field_0e;	// HYPOTHESIS: the kind: 0 opaque, 1 with a transparent bit, 2 drawn by functions of its own
+	int field_10;
+	unsigned short field_14[ 1 ];	// HYPOTHESIS: the pixels (0x00695400)
 };
 
 struct c_tListBox_Base_Event;

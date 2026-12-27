@@ -8,12 +8,12 @@
 
 eTypeface _GetTypefacebyName( const tString &name );
 
-// HYPOTHESIS: the owner is unknown; the function hands its argument on and does not use this.
-class fn_0066c570_owner
-{
-public:
-	eTypeface fn_0066c570( const tString &name );
-};
+#include "unsorted/fn_0066c570_owner.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0066c570
 eTypeface fn_0066c570_owner::fn_0066c570( const tString &name )

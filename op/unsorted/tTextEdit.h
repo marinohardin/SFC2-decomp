@@ -27,7 +27,10 @@ public:
 	// HYPOTHESIS: the types; 0x00697560 hands the first's result to the second.
 	int fn_00697380();
 	void fn_00697400( int value );
+	void fn_006973e0();	// HYPOTHESIS: the set step's caller; its name is not known
 
+	// HYPOTHESIS: the width of the first count characters of the text, in its font.
+	int fn_00697470( unsigned short count );
 	// HYPOTHESIS: turns an x inside the control into a position in the text.
 	short fn_006974f0( int x );
 	// HYPOTHESIS: what they do is unknown; the key handler (0x00697b70) calls them with the key
@@ -53,7 +56,7 @@ public:
 	bool field_1dd;
 	unsigned short field_1de;	// the constructor leaves it alone; 0x00697cb0 sets it to field_1e0
 	unsigned short field_1e0;	// HYPOTHESIS: the caret's position
-	short field_1e2;
+	unsigned short field_1e2;	// HYPOTHESIS: the most characters the text may have, 0 for no limit
 };
 
 #endif	// tTextEdit_h
