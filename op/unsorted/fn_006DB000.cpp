@@ -271,23 +271,23 @@ void fn_006db040_owner::fn_006db260()
 	}
 }
 
-// Names of the two classes from the exe's RTTI. HYPOTHESIS: their slots and the member's type.
-namespace WONAPI { class MsgTransform
-	{
-	public:
-		virtual ~MsgTransform() {}
-	};
-}
+// The two classes are in this header; empty lines keep the line numbers.
+#include "unsorted/WONAPI__CryptTransform.h"
 
-namespace WONAPI { class CryptTransform : public WONAPI::MsgTransform
-	{
-	public:
-		CryptTransform( fn_0046de63_Object* crypt ) : m_crypt( crypt ) {}
 
-	private:
-		SmartPtr< fn_0046de63_Object > m_crypt;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the class; only the offsets and the calls on this are recovered.
 class fn_006db870_owner

@@ -400,21 +400,27 @@ void fn_006de910_owner::fn_006deb50(int a1)
 
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006deec0_owner.h"
+#define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/WONAPI__CryptTransform.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006debc0
+bool fn_006de910_owner::fn_006debc0()
+{
+	if (m_ac.get()) {
+		m_80->fn_006cdd40(new WONAPI::CryptTransform(reinterpret_cast<fn_0046de63_Object*>(m_ac.get())));
+		m_b0 = true;
+	}
+	if (m_2c == 1) {
+		WONAPI::ConnectOp* op = new WONAPI::ConnectOp(*(const fn_006cf290_object*)m_b4, 0);
+		((fn_006deec0_owner*)this)->fn_006deec0(reinterpret_cast<int>(op), fn_006de940());
+		fn_006df3b0();
+		return true;
+	}
+	fn_006d0110_owner* target = m_80;
+	bool connected = target->fn_006ceb80(*(const fn_006cf290_object*)m_b4, fn_006de940()) == 0;
+	return connected;
+}
 
 // FUNCTION: STARFLEETOP 0x006deec0
 void fn_006deec0_owner::fn_006deec0(int a1, int a2)

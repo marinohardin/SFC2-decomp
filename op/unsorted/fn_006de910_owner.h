@@ -6,6 +6,8 @@
 
 #include <windows.h>
 
+class fn_006d0110_owner;
+
 // HYPOTHESIS: an interlocked reference-counted object with a virtual destructor (count at +4); its
 // class is not known. 0x006de0c0, 0x006deaf0 and 0x006deb50 show this much of it.
 class fn_006deaf0_object
@@ -40,6 +42,7 @@ public:
 		}
 		return *this;
 	}
+	fn_006deaf0_object* get() const { return mPtr; }
 
 	fn_006deaf0_object* mPtr;
 };
@@ -63,10 +66,13 @@ public:
 	void fn_006dea00();
 	void fn_006deaf0(fn_006deaf0_object* object);
 	void fn_006deb50(int a1);
+	bool fn_006debc0();
+	void fn_006df3b0();
 
 	char	pad00[0x2c];
 	int	m_2c;
-	char	pad30[0x54];
+	char	pad30[0x50];
+	fn_006d0110_owner*	m_80;	// HYPOTHESIS: from 0x006debc0, as fn_006deec0_owner's
 	// HYPOTHESIS: these members, from 0x006dea00, 0x006deaf0 and 0x006deb50, taken to be of
 	// the same class by the offsets alone
 	fn_006d5300_owner*	m_84;
@@ -79,7 +85,8 @@ public:
 	int	m_98;
 	char	pad9c[0x10];
 	fn_006deaf0_ref	m_ac;
-	char	padb0[0x4];
+	bool	m_b0;
+	char	padb1[0x3];
 	char	m_b4[0x14];
 	bool	m_c8;
 	char	padc9[0x3];
