@@ -161,6 +161,21 @@ template<> void tSingleAccessWrapper<std::map<std::string, float> >::Delete()
 }
 #pragma inline_depth()
 
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0048599f
+void fn_0048599f()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x004859ab
+void fn_004859ab()
+{
+	atexit(fn_004bd431);
+}
+
 #include "unsorted/fn_004859f4_tree.h"
 
 // MATCH-ONLY: never called; makes VC6 emit the tree's destructor

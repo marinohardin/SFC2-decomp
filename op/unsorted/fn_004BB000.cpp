@@ -434,6 +434,30 @@ void fn_004bbab9()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004bbb17
+void fn_004bbb17()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay)
+			bay->fn_0045063f();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bbb3f
+void fn_004bbb3f()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)ship->field_ad4->vfunction88();
+		if (bay)
+			bay->fn_004503ae();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004bbb67
 void fn_004bbb67()
 {
