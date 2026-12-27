@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -37,26 +38,98 @@ struct fn_006c06e0_connection
 	fn_006c06e0_connection* m50;
 };
 
-// HYPOTHESIS: only the head of the connection list, at +0x418, is known.
+// HYPOTHESIS: only the head of the connection list, at +0x418, and the string and the number that
+// 0x006c0100 hashes are known.
 struct fn_006c06e0_object
 {
-	char m000[0x418];
+	char m000[0x15e];
+	char m15e[0x2a];
+	int m188;
+	char m18c[0x28c];
 	fn_006c06e0_connection* m418;
 };
 
-// HYPOTHESIS: the two words 0x006c04f0 reads of its second argument.
+// HYPOTHESIS: the members 0x006c04f0 and 0x006c0100 use of their second argument, which has the
+// layout of the connection above and is probably the same structure.
 struct fn_006c04f0_argument
 {
 	int m0;
 	int m4;
+	SOCKET m08;
+	int m0c;
+	char m10[8];
+	char* m18;
+	int m1c;
+	int m20;
+	int m24;
+	char* m28;
 };
 
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( fn_006c06e0_object** handle, const char* message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 void fn_006bf490( fn_006c06e0_object** handle, int, int );
 int fn_006bfe60( void* handle, fn_006c04f0_argument* argument );
-int fn_006c0100( void* handle, fn_006c04f0_argument* argument );
 int fn_006c02f0( void* handle, fn_006c04f0_argument* argument );
+
+// HYPOTHESIS: the buffer these take is the address of its first word, the text.
+int fn_006ba840( void* handle, const char* command, const char* key, char* value, int size );
+int fn_006bea60( void* handle, char** buffer, const char* text );
+int fn_006beac0( void* handle, SOCKET s, char** buffer, int* received, int* closed, const char* );
+void fn_006c14c0( unsigned char *input, unsigned int inputLen, char *output );
+extern const char g_00887f54[];
+
+// FUNCTION: STARFLEETOP 0x006c0100
+int fn_006c0100( void* handle, fn_006c04f0_argument* argument )
+{
+	fn_006c06e0_object* object = *(fn_006c06e0_object**) handle;
+	char* text;
+	int received;
+	int closed;
+	int result;
+	int id;
+	char number[16];
+	char nickname[31];
+	char signature[33];
+	char digest[33];
+	char buffer[256];
+
+	result = fn_006beac0( handle, argument->m08, &argument->m18, &received, &closed, g_00887f54 );
+	if ( result )
+		return result;
+	if ( !closed )
+	{
+		text = strstr( argument->m18, "\\final\\" );
+		if ( !text )
+			return 0;
+		*text = 0;
+		if ( strncmp( argument->m18, "\\auth\\", 6 ) == 0
+			&& fn_006ba840( handle, argument->m18, "\\pid\\", number, sizeof( number ) ) )
+		{
+			id = atoi( number );
+			if ( fn_006ba840( handle, argument->m18, "\\nick\\", nickname, sizeof( nickname ) )
+				&& fn_006ba840( handle, argument->m18, "\\sig\\", signature, sizeof( signature ) ) )
+			{
+				sprintf( buffer, "%s%d%d", object->m15e, object->m188, id );
+				fn_006c14c0( (unsigned char*) buffer, strlen( buffer ), digest );
+				if ( strcmp( signature, digest ) != 0 )
+				{
+					fn_006bea60( handle, &argument->m28, "\\anack\\" );
+					fn_006bea60( handle, &argument->m28, "\\final\\" );
+					argument->m0 = 0x6a;
+					return 0;
+				}
+				fn_006bea60( handle, &argument->m28, "\\aack\\" );
+				fn_006bea60( handle, &argument->m28, "\\final\\" );
+				argument->m0 = 0x69;
+				argument->m0c = id;
+				argument->m20 = 0;
+				return 0;
+			}
+		}
+	}
+	argument->m0 = 0x6a;
+	return 0;
+}
 
 // FUNCTION: STARFLEETOP 0x006c04f0
 int fn_006c04f0( void* handle, fn_006c04f0_argument* argument )
