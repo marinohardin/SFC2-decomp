@@ -4,7 +4,10 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <list>
+#include <set>
 
+#include "unsorted/fn_006dbcb0_Value.h"
+#include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/tElement_006d56b0.h"
 #include "unsorted/tElement_006dbc40.h"
 
@@ -117,6 +120,102 @@ void fn_006db040_owner::fn_006db260()
 	}
 }
 
+// Names of the two classes from the exe's RTTI. HYPOTHESIS: their slots and the member's type.
+namespace WONAPI { class MsgTransform
+	{
+	public:
+		virtual ~MsgTransform() {}
+	};
+}
+
+namespace WONAPI { class CryptTransform : public WONAPI::MsgTransform
+	{
+	public:
+		CryptTransform( fn_0046de63_Object* crypt ) : m_crypt( crypt ) {}
+
+	private:
+		SmartPtr< fn_0046de63_Object > m_crypt;
+	};
+}
+
+// HYPOTHESIS: the class; only the offsets and the calls on this are recovered.
+class fn_006db870_owner
+{
+public:
+	void fn_006db870();
+
+	char	pad00[0x80];
+	fn_006d0110_owner*	m_80;
+	char	pad84[0x88 - 0x84];
+	int	m_88;
+	char	pad8c[0x2230 - 0x8c];
+	WONAPI::SmartPtr< fn_0046de63_Object >	m_2230;
+};
+
+// FUNCTION: STARFLEETOP 0x006db870
+void fn_006db870_owner::fn_006db870()
+{
+	if( m_88 == 1 || m_88 == 2 )
+		m_80->fn_006cdd40( new WONAPI::CryptTransform( m_2230.get() ) );
+	reinterpret_cast< fn_006e0520_owner* >( this )->fn_006e0530( 0 );
+}
+
+// HYPOTHESIS: what this counted pointer points at; only its count is used.
+class fn_006dbaf0_Value;
+
+// The counted pointer's copy constructor.
+// FUNCTION: STARFLEETOP 0x006dbaf0
+WONAPI::SmartPtr< fn_006dbaf0_Value >::SmartPtr( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
+{
+	fn_006dbaf0_Value* value = other.m_value;
+	m_value = value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0;
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dbaf0( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
+{
+	new WONAPI::SmartPtr< fn_006dbaf0_Value >( other );
+}
+#pragma inline_depth()
+
+// The constructor of the set whose tree 0x006dc2f0 erases from.
+// HYPOTHESIS: the element. One instruction is scheduled differently: the original pushes edi after
+// it has read the allocator's byte, this build before.
+// FUNCTION: STARFLEETOP 0x006dbb40
+std::set< fn_006dbcb0_Value >::set( const std::less< fn_006dbcb0_Value >& pred,
+	const std::allocator< fn_006dbcb0_Value >& al ) : _Tr( pred, false, al )
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dbb40( const std::less< fn_006dbcb0_Value >& less, const std::allocator< fn_006dbcb0_Value >& al )
+{
+	new std::set< fn_006dbcb0_Value >( less, al );
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the element of a list whose nodes are 0x1b0 bytes; its class is not known.
+struct fn_006dbbb0_Value
+{
+	char	field_0[0x1a8];
+};
+
+// FUNCTION: STARFLEETOP 0x006dbbb0
+std::list< fn_006dbbb0_Value >::list( const std::allocator< fn_006dbbb0_Value >& al ) :
+	allocator( al ), _Head( _Buynode() ), _Size( 0 )
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dbbb0( const std::allocator< fn_006dbbb0_Value >& al )
+{
+	new std::list< fn_006dbbb0_Value >( al );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: an object holding one std::list, destroyed as 0x006e3640 is.
 class tObject_006dbbe0
 {
@@ -130,6 +229,17 @@ public:
 tObject_006dbbe0::~tObject_006dbbe0()
 {
 }
+
+// HYPOTHESIS: the element is a counted pointer to a fn_0046de63_Object.
+// MATCH-ONLY: the list destructors below call this out of line.
+#pragma auto_inline(off)
+// FUNCTION: STARFLEETOP 0x006dbc40
+tElement_006dbc40::~tElement_006dbc40()
+{
+	typedef WONAPI::SmartPtr< fn_0046de63_Object > fn_pointer;
+	reinterpret_cast< fn_pointer* >( this )->~fn_pointer();
+}
+#pragma auto_inline(on)
 
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
 // next, as 0x006e3750 does. Only the element's destructor (0x006d6200) is known.
@@ -152,6 +262,16 @@ std::list<tElement_006d6200>::iterator tObject_006dbc70::fn_006dbc70( std::list<
 {
 	mList.erase( where++ );
 	return where;
+}
+
+// HYPOTHESIS: the value holds two wide strings and nothing else. One register differs: the original
+// reads each string's buffer pointer into eax and its count into cl, this build into ecx and al.
+// FUNCTION: STARFLEETOP 0x006dbcb0
+void fn_006dbcb0_Value::fn_006dbcb0()
+{
+	typedef std::wstring fn_string;
+	reinterpret_cast< fn_string* >( field_0 + 0x10 )->~fn_string();
+	reinterpret_cast< fn_string* >( field_0 )->~fn_string();
 }
 
 // HYPOTHESIS: an object with four bytes before its std::list, which alone needs destroying.
