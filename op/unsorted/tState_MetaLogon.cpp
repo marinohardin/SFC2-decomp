@@ -17,7 +17,7 @@ inline tNotifier::tNotifier()
 inline tValueBase::tValueBase()
 {
 }
-
+#define fn_005d4ee3_class_WITH_MESSAGES 1
 #include "unsorted/tState_MetaLogon.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -502,4 +502,236 @@ enable:
 	fn_004d34c5( 0x10001, 1 );
 done:
 	return true;
+}
+
+#include "unsorted/fn_005da821_owner.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tPresence.h"
+
+void fn_0046aa58();
+void *__fastcall fn_00547a24( void *pObject );
+
+extern const char g_0079f248[];		// "CC_A3_ExitGame"
+extern const char g_0079f264[];		// "CampaignSelector"
+
+// MATCH-ONLY: the original loads this into ecx before it calls 0x0046daf2, which is claimed as a
+// free function; this makes a member of it, so that the call loads it. The class
+// has no base, unlike the state: a pointer to a member of the state adjusts the object as well.
+typedef void ( fn_0046d3f3_screen::*fn_0046e178_call )();
+
+inline fn_0046e178_call fn_0046e178_member()
+{
+	union
+	{
+		void ( *free )();
+		fn_0046e178_call member;
+	} u;
+	u.free = fn_0046daf2;
+	return u.member;
+}
+
+// FUNCTION: STARFLEETOP 0x0046e178
+void tState_MetaLogon::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	if (field_188)
+		fn_0046d480();
+	if (!fn_0046de82())
+		return;
+
+	if (field_21)
+	{
+		int result = fn_005d5643()->fn_005d5c7b();
+		if (result != 100000)
+		{
+			field_21 = 0;
+			// A switch, not an if: its scope gives the strings below stack slots of their own.
+			switch (result)
+			{
+			case 0:
+			{
+				std::string systemMessage = fn_005d5643()->fn_005d5ee2();
+				if (systemMessage.size())
+				{
+					std::stringstream stream;
+					stream << "System Message:\n" << "----------------------------\n" << systemMessage.c_str() << "\n\n";
+					fn_0046d2aa( stream.str().c_str() );
+				}
+				std::string gameMessage = fn_005d5643()->fn_005d5f4b();
+				if (gameMessage.size())
+				{
+					std::stringstream stream;
+					stream << "Game Message: \n" << "----------------------------\n" << gameMessage.c_str() << "\n\n";
+					fn_0046d2aa( stream.str().c_str() );
+				}
+				break;
+			}
+			}
+			for (std::vector< std::string >::iterator it = field_10.begin(); it != field_10.end(); ++it)
+				fn_0046d2aa( it->c_str() );
+		}
+	}
+
+	if (field_22)
+	{
+		int result = fn_005d5643()->fn_005d5c03();
+		if (result != 100000)
+		{
+			field_22 = 0;
+			switch (result)
+			{
+			case -1510:
+				if (!g_00c38458)
+					fn_0046d2aa( "CD key is invalid\n" );
+				else
+					fn_0046d2aa( "CD Schl\374ssel nicht g\374ltig\n" );
+				break;
+			case -1507:
+				if (!g_00c38458)
+					fn_0046d2aa( "Incorrect password\n" );
+				else
+					fn_0046d2aa( "Schl\374sselword nicht g\374ltig\n" );
+				break;
+			case -1506:
+				if (!g_00c38458)
+					fn_0046d2aa( "Unable to find specified acount.\n" );
+				else
+					fn_0046d2aa( "Username nicht g\374ltig\n" );
+				break;
+			case -1503:
+				if (!g_00c38458)
+					fn_0046d2aa( "CD key is already in use\n" );
+				else
+					fn_0046d2aa( "CD Schl\374ssel wird schon gebraucht\n" );
+				break;
+			case 0:
+			{
+				if (!g_00c38458)
+					fn_0046d2aa( "Logon was a success.\n" );
+				else
+					fn_0046d2aa( "Logon gelungen.\n" );
+				tString text( field_50 );
+				text += g_0090e434;
+				g_008cc580->fn_vtbl_24( g_008476c0, g_008476b8, text.mCharStr() );
+				text = field_90;
+				text += g_0090e434;
+				g_008cc580->fn_vtbl_24( g_008476c0, "WONPassword", text.mCharStr() );
+				text = field_d0;
+				text += g_0090e434;
+				g_008cc580->fn_vtbl_24( g_008476c0, "WONNickname", text.mCharStr() );
+				fn_00469e0c( g_0079f264 );
+				return;
+			}
+			default:
+			{
+				std::stringstream stream;
+				if (!g_00c38458)
+					stream << "Sorry, you were unable to logon! (";
+				else
+					stream << "Sie waren unerfolgreich beim Logon-Versuch (";
+				stream << (long)result << ")\n";
+				fn_0046d2aa( stream.str().c_str() );
+				break;
+			}
+			}
+			fn_004d34c5( 0x10002, 0 );
+			fn_004d34c5( 0x10001, 0 );
+		}
+	}
+
+	if (field_23 && ((fn_005da821_owner *)field_18c)->fn_005da7ae())
+	{
+		fn_004d34c5( 0x10002, 0 );
+		fn_004d34c5( 0x10001, 0 );
+		// The callee is a folded getter, here of the text at +0x54.
+		if (((fn_005da821_owner *)field_18c)->fn_005da821())
+			fn_0046d2aa( ((std::string *)fn_00547a24( field_18c ))->c_str() );
+		else if (((fn_005da821_owner *)field_18c)->fn_005da7f7())
+		{
+			if (!g_00c38458)
+				fn_0046d2aa( "Account successfully created!\n" );
+			else
+				fn_0046d2aa( "[Need German Translation]Account successfully created!\n" );
+		}
+		else
+		{
+			if (!g_00c38458)
+				fn_0046d2aa( "Unable to create account; ensure email is correct. Ensure password is valid if unable to connect.\n" );
+			else
+				fn_0046d2aa( "[Need German Translation]Unable to create account; ensure email is correct. Ensure password is valid if unable to connect.\n" );
+		}
+		field_23 = 0;
+		delete (fn_005da821_owner *)field_18c;
+	}
+
+	while (fn_0046aa10( &msg ))
+	{
+		if (field_111)
+		{
+			switch (msg.id)
+			{
+			case 0x10003:
+				field_111 = 0;
+				fn_004d32c4( g_0079f248 );
+				break;
+			case 0x10004:
+			{
+				static tObject_0040ce21 marker( "I gave up!" );
+				fn_004d32c4( g_0079f248 );
+				fn_00469e0c( "Upsell" );
+				return;
+			}
+			}
+		}
+		else
+		{
+			switch (msg.id)
+			{
+			case 0x102:
+				fn_004d31ed( g_0079f248, 0, 0, 640, 480 );
+				field_111 = 1;
+				break;
+			case 0x10001:
+			{
+				if (!g_00c38458)
+					fn_0046d2aa( "Attempting to create user acount...\n" );
+				else
+					fn_0046d2aa( "[Need German Translation]Attempting to create user acount...\n" );
+				tString email( field_50 );
+				tString password( field_90 );
+				tString nickname( field_d0 );
+				field_18c = new tPresence;
+				((fn_005da821_owner *)field_18c)->fn_005da976( email.mCharStr(), password.mCharStr(), nickname.mCharStr() );
+				field_23 = 1;
+				fn_004d34c5( 0x10002, 1 );
+				fn_004d34c5( 0x10001, 1 );
+				break;
+			}
+			case 0x10002:
+				if (!g_00c38458)
+					fn_0046d2aa( "Logging on...\n" );
+				else
+					fn_0046d2aa( "Logge ein...\n" );
+				fn_0046db64();
+				break;
+			case 0x10005:
+				fn_0046d3c8();
+				(((fn_0046d3f3_screen *)(void *)this)->*fn_0046e178_member())();
+				vfunction4();
+				gNetControl.fn_00431821();
+				fn_0046aa58();
+				break;
+			case 0x10006:
+				fn_0046d3c8();
+				fn_0046a713();
+				break;
+			case 0x10000:
+				fn_0060b3f4()->fn_0060b4c1();
+				fn_0046a713();
+				break;
+			}
+		}
+	}
 }
