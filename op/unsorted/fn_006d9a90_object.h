@@ -42,6 +42,7 @@ public:
 	int fn_006d9b20( fn_006e19b0_object& reader, tRef_006e15b0& param_2 );
 	int fn_006d9e60( tRef_006e15b0& message );
 	int fn_006da080( fn_006e19b0_object& reader );
+	tRef_006e15b0 fn_006da560( fn_006d7360_owner* owner, int kind, unsigned char lengthSize );
 
 	fn_006d9a90_ref field_00;
 	int field_04;	// HYPOTHESIS: the kind of the session: 1 has a number, 3 needs no session object

@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 // MATCH-ONLY: here VC6 writes out the epilogue at each return in the first function of the file, and
 // shares one in the later ones, as the original's 0x006da080 does. The stream initializer that this
 // header defines is compiled before it.
@@ -10,8 +11,59 @@
 #include <string>
 #include <string.h>
 
+// MATCH-ONLY: the value of npos, known to the compiler here: the exe has the literal -1 where VC6 reads
+// the header's npos from memory. selectany, as the header's own definition is.
+template<> __declspec( selectany ) const std::basic_string<unsigned char>::size_type std::basic_string<unsigned char>::npos = (std::basic_string<unsigned char>::size_type)-1;
+
+// MATCH-ONLY: lets a buffer go through std::string's _Tidy (0x005da20a), which the original shares
+// between the two kinds of string; only the destructor reaches it from outside.
+__forceinline void fn_006da2e0_release( std::string* text )
+{
+	typedef std::string tText;
+	text->tText::~tText();	// qualified, or VC6 calls the deleting destructor
+}
+
+template<> __forceinline void std::basic_string<unsigned char>::_Tidy( bool _Built )
+{
+	if( _Built )
+		fn_006da2e0_release( reinterpret_cast< std::string* >( this ) );
+	else
+		_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: the library's assign, with the c_str() of the copy written out: the original tests the
+// pointer in the register it then passes, which the header's form does not in 0x006da2e0.
+template<> inline std::basic_string<unsigned char>& std::basic_string<unsigned char>::assign( const std::basic_string<unsigned char>& _X, size_type _P, size_type _M )
+{
+	if( _X.size() < _P )
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if( _M < _N )
+		_N = _M;
+	if( this == &_X )
+		erase( (size_type)( _P + _N ) ), erase( 0, _P );
+	else if( 0 < _N && _N == _X.size() && _Refcnt( _X.c_str() ) < _FROZEN - 1 && allocator == _X.allocator )
+	{
+		_Tidy( true );
+		_Ptr = (unsigned char*)_X.c_str();
+		_Len = _X.size();
+		_Res = _X.capacity();
+		++_Refcnt( _Ptr );
+	}
+	else if( _Grow( _N, true ) )
+	{
+		const unsigned char* _S = _X._Ptr;
+		if( _S == 0 )
+			_S = _Nullstr();
+		_Tr::copy( _Ptr, _S + _P, _N );
+		_Eos( _N );
+	}
+	return ( *this );
+}
+
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006da080 expands the release in some places and calls it in one
 #define FN_006E19B0_OBJECT_STRINGS
+#define FN_006ED560_OBJECT_BYTE_STRINGS
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006d9a90_object.h"
 #include "unsorted/fn_006ef570_block.h"
@@ -76,6 +128,64 @@ int fn_006d9a90_object::fn_006da080( fn_006e19b0_object& reader )
 	if( field_04 != 3 )
 		fn_006da080_assign( field_2178, new WONAPI::AuthSession( field_04, id, field_10bc, field_2170 ) );
 	return 0;
+}
+
+// The keyed object's implicit copy constructor, which 0x006da080 above calls for the session's argument.
+// HYPOTHESIS: not exact in two places, both in the first string's assign: where the length is cut to
+// npos the original loads -1 into eax and stores that, here it is stored and read back; and the
+// source's pointer is read off the object's address there, here off the string's.
+// FUNCTION: STARFLEETOP 0x006da2e0 ??0fn_006ed560_object@@QAE@ABV0@@Z
+
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/tObject_006e3240.h"
+#include "unsorted/fn_006d43f0_object.h"
+
+// HYPOTHESIS: the assignment of an owner to its counted pointer, as fn_006da080_assign above.
+inline void fn_006da560_assign( fn_006d9a90_ref& ref, fn_006d7360_owner* owner )
+{
+	if( ref.m00 != owner )
+	{
+		if( ref.m00 )
+			static_cast< fn_0046de63_Object* >( ref.m00 )->fn_0046de63();
+		ref.m00 = owner ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( owner ) + 1 ), owner ) : 0;
+	}
+}
+
+// Starts a session of a kind with an owner: makes the first message, which holds a certificate of the
+// owner's, the one at +0x0c where there is one and the flag at +0x2171 asks for it.
+// HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
+// call the members where they are claimed. The owner's certificates are of fn_006d43f0_object's class.
+// HYPOTHESIS: not exact by one reference only: the instructions are the original's, but the scorer
+// knows the callee 0x006e33f0 under a library's name as well as under the claimed one used here.
+// FUNCTION: STARFLEETOP 0x006da560
+tRef_006e15b0 fn_006d9a90_object::fn_006da560( fn_006d7360_owner* owner, int kind, unsigned char lengthSize )
+{
+	field_217c = 1;
+	fn_006da560_assign( field_00, owner );
+	field_04 = kind;
+	field_2170 = lengthSize;
+	bool numbered = kind == 1;
+	bool keyed = numbered || kind == 2;
+	WONAPI::WriteBuffer buffer( lengthSize );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3430( 203 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3430( 50 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( (unsigned char)( ( numbered ? 1 : 0 ) + 1 ) );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( keyed ? 1 : 0 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( numbered ? 0 : 1 );
+	fn_006d43f0_object* certificate = reinterpret_cast< fn_006d43f0_object* >( field_00->field_0c );
+	if( !certificate || !field_2171 )
+	{
+		field_2171 = false;
+		certificate = reinterpret_cast< fn_006d43f0_object* >( field_00->field_08 );
+	}
+	unsigned short size;
+	if( certificate->field_08 )
+		size = reinterpret_cast< const unsigned short& >( certificate->field_08->m_0c );	// MATCH-ONLY: read as a word
+	else
+		size = 0;
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( size );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( certificate->data(), size );
+	return reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570();
 }
 
 // FUNCTION: STARFLEETOP 0x006dae50

@@ -22,7 +22,7 @@ public:
 
 	char	m_00[ 0x8 ];
 	fn_006d4450_object*	field_08;
-	char	m_0c[ 0x4 ];
+	fn_006d4450_object*	field_0c;	// HYPOTHESIS: another one, which 0x006da560 takes before the one at +8
 	fn_006d4450_object*	field_10;
 	char	m_14[ 0x4 ];
 	fn_006eedf0_owner	field_18;
