@@ -16,6 +16,9 @@ class tShape : public tVisObject
 class tRectShape : public tShape
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, so that no copy is made there
+	virtual ~tRectShape();
+#endif
 	// Slot 36, 0x00686fc0: takes +0x48 from the asset, and the rectangle at +0x34 from a bound asset.
 	virtual void vfunction37( tAsset *asset );
 	// HYPOTHESIS: slots 37 to 39 (0x005d6ef4 and twice 0x004bd431, shared bodies) are not declared.

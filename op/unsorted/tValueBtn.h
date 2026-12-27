@@ -21,6 +21,9 @@ class tButton : public tControl
 {
 public:
 	tButton();	// 0x004c1806
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the constructor and expands it
+	tButton( fn_eInlineTwin ) { field_10c = 0; }
+#endif
 	virtual ~tButton();	// 0x004c1847
 
 	tString field_e4;

@@ -31,7 +31,11 @@ public:
 
 	fn_00671710_tree m04;	// the value objects by name
 	// HYPOTHESIS: the objects the destructor deletes; 0x004cb5bd takes one out of them.
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the folded constructor by its one name
+	std::vector<unsigned short> m18;
+#else
 	std::vector<fn_004d35bf_object *> m18;
+#endif
 };
 typedef char tConnector_size_is_0x28[ sizeof( tConnector ) == 0x28 ? 1 : -1 ];
 

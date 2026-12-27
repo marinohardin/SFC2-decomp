@@ -11,7 +11,11 @@
 class tSpriteCntl
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: throw() for 0x00685320: the original has no unwind state around the call
+	tSpriteCntl() throw();
+#else
 	tSpriteCntl();
+#endif
 	virtual ~tSpriteCntl();
 	// HYPOTHESIS: a member of this class (the destructor calls it on itself first).
 	void fn_006861a0();

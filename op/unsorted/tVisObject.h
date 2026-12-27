@@ -24,10 +24,14 @@ struct tRect
 	short	right;
 	short	bottom;
 
+#ifdef TRECT_CTOR_CLAIMED	// MATCH-ONLY: the unit that claims the out-of-line copy sees the body outside the class
+	tRect();
+#else
 	inline tRect()
 	{
 		left = top = right = bottom = 0;
 	}
+#endif
 
 	inline tRect( int sx, int sy, int ex, int ey )
 	{
@@ -120,6 +124,14 @@ struct tRect
 		return( ht >= 0 ? ht : 0 );
 	};
 };
+
+#ifdef TRECT_CTOR_CLAIMED
+// FUNCTION: STARFLEETOP 0x00685a70
+inline tRect::tRect()
+{
+	left = top = right = bottom = 0;
+}
+#endif
 
 #endif	// tbasic_tRect_h
 
@@ -338,6 +350,9 @@ public:
 	{
 		field_60 = 0;
 	}
+#endif
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the constructor and expands it
+	__forceinline tVisObject( fn_eInlineTwin ) { field_60 = 0; }
 #endif
 	virtual ~tVisObject();
 	// HYPOTHESIS: slot 37 of the vftable (0x004c00a8: takes +0x48 from the asset's +0x4). Declared

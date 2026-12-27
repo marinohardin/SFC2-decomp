@@ -9,6 +9,9 @@
 #include "unsorted/fn_004253c2_iterator.h"
 #include "unsorted/fn_00425066_tree.h"
 #include "unsorted/fn_004cb90a_tree.h"
+#ifdef fn_00685000_cpp
+#include "unsorted/fn_0067eaa0_map.h"
+#endif
 
 struct fn_004832eb_owner;
 
@@ -38,10 +41,15 @@ public:
 	fn_00671710_tree( const fn_0047f8af_empty &aLess = fn_0047f8af_empty(),
 		const fn_0047f8af_empty &aAlloc = fn_0047f8af_empty() )
 	{
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls 0x0067eaa0 for the same work
+		( (fn_0067eaa0_map *)this )->fn_0067eaa0( (const std::less< tString >&)aLess,
+			(const std::allocator< int >&)aAlloc );
+#else
 		( (char *)this )[0] = *(const char *)&aAlloc;
 		( (char *)this )[1] = *(const char *)&aLess;
 		mMulti = false;
 		( (fn_00425066_tree *)this )->fn_0042509e();
+#endif
 	}
 	~fn_00671710_tree();
 
@@ -82,6 +90,7 @@ public:
 	unsigned int mSize;
 };
 
+#ifndef fn_00685000_cpp	// MATCH-ONLY: that unit makes no copy of it
 inline fn_00671710_tree::~fn_00671710_tree()
 {
 	erase( begin(), end() );
@@ -91,5 +100,6 @@ inline fn_00671710_tree::~fn_00671710_tree()
 	_Freenode( mNil );
 	mNil = 0;
 }
+#endif
 
 #endif	// fn_00671710_tree_h
