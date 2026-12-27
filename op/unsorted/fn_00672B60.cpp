@@ -88,7 +88,7 @@ void fn_00672ed0();
 void *fn_004d3de4();
 void fn_004d3dd3( char *aDest );
 void fn_00692ff0( tString &a, tString &b, int c );
-void fn_00693020( char *a, char *b, int c );
+int fn_00693020( char *a, char *b, int c );
 void TextStreamCompress( char *text, tSFCStream &s );
 
 // HYPOTHESIS: opens the 3D glue for the application: the file system, the stage, the blit part of
