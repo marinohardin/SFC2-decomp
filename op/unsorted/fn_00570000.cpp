@@ -153,6 +153,23 @@ template<> bool fn_005702b9_eval::operator()( const tPreparedMissions* value ) c
 	return same ? true : false;
 }
 
+// HYPOTHESIS: vtable slot 1 of the query, the SDK's AddEval; the vector's push_back is the folded
+// copy claimed at 0x00571a69.
+// FUNCTION: STARFLEETOP 0x00570317
+template<> inline void nDatabase::tQuery<tPreparedMissions>::AddEval( iEvaluator* eval )
+{
+	((fn_00571a58_owner*)&fEvaluators)->fn_00571a69( (int)&eval );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+typedef nDatabase::tQuery<tPreparedMissions> fn_00570317_query;
+#pragma inline_depth( 0 )
+void fn_00570317_use( fn_00570317_query* query, fn_00570317_query::iEvaluator* eval )
+{
+	query->fn_00570317_query::AddEval( eval );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the query's call operator. The body reads tQuery's fields; the instance for
 // tNewsStory would be the same code, so which of the two the linker kept is not known.
 // FUNCTION: STARFLEETOP 0x00570327
@@ -185,7 +202,7 @@ void fn_0057013d_owner::fn_00570372(const nDatabase::tQuery<tPreparedMissions> &
 	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPreparedMissions));
 #line 210 "../Common/Database/Database.h"
 	validate(allocID != kInvalidAllocatorID);
-#line 191 "fn_00570000.cpp"
+#line 206 "fn_00570000.cpp"
 	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
 	bool lockFailed = false;
 	fn_00571a7a_vector holdResult;
@@ -217,7 +234,7 @@ void fn_0057013d_owner::fn_005704ae(const nDatabase::tQuery<tPreparedMissions> &
 	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPreparedMissions));
 #line 183 "../Common/Database/Database.h"
 	validate(allocID != kInvalidAllocatorID);
-#line 224 "fn_00570000.cpp"
+#line 238 "fn_00570000.cpp"
 	const fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
 	// MATCH-ONLY: fields read directly, as at 0x0056f19b, give the original's registers.
 	for (void *const *i = objects.m_first; i != objects.m_last; i++) {
@@ -249,7 +266,7 @@ void fn_0056c414_Database::fn_00570578( tServCharacter* character, tServCharacte
 	std::map< nDatabase::tID, nDatabase::tDatabaseObject* >::iterator object = fMasterIndex.find(character->GetID());
 #line 268 "../Common/Database/Database.h"
 	validate(object != fMasterIndex.end());
-#line 248 "fn_00570000.cpp"
+#line 270 "fn_00570000.cpp"
 	nDatabase::tDatabaseObject *pObject = (*object).second;
 	guard.Leave();
 	((fn_0057013d_owner *)this)->vfunction9(pObject);
@@ -263,7 +280,7 @@ void fn_0057013d_owner::fn_00570618(const nDatabase::tQuery<tPoliticalTensionMat
 	long allocID = tDynamicAllocator::Instance()->mGetAllocatorID(typeid(tPoliticalTensionMatrix));
 #line 210 "../Common/Database/Database.h"
 	validate(allocID != kInvalidAllocatorID);
-#line 244 "fn_00570000.cpp"
+#line 284 "fn_00570000.cpp"
 	fn_00571a7a_vector &objects = fTypeIndex.fn_005719df(allocID);
 	bool lockFailed = false;
 	fn_00571a7a_vector holdResult;
@@ -357,7 +374,7 @@ void fn_00570754_owner::fn_00570754(fn_00571018_object* pObject)
 	*(tCampaignInfo*)pActualObject = *(const tCampaignInfo*)pObject;
 #line 160
 	validate(pActualObject->GetID().IsValid() == false);
-#line 238 "fn_00570000.cpp"
+#line 378 "fn_00570000.cpp"
 	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
 	pActualObject->AttachToDB(newID);
 	pActualObject->SetLockID(0);
@@ -369,7 +386,7 @@ void fn_00570754_owner::fn_00570754(fn_00571018_object* pObject)
 	guard.Leave();
 }
 
-#line 329 "fn_00570000.cpp"
+#line 390 "fn_00570000.cpp"
 // HYPOTHESIS: an instantiation of the same member template as 0x00571018.
 // FUNCTION: STARFLEETOP 0x005708ca
 void fn_00570754_owner::fn_005708ca(fn_00571018_object* pObject)
@@ -389,7 +406,7 @@ void fn_00570754_owner::fn_005708ca(fn_00571018_object* pObject)
 	((fn_00541f81_owner*)pActualObject)->fn_00541f81(*(const fn_00541f81_owner*)pObject);
 #line 160
 	validate(pActualObject->GetID().IsValid() == false);
-#line 349 "fn_00570000.cpp"
+#line 410 "fn_00570000.cpp"
 	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
 	pActualObject->AttachToDB(newID);
 	pActualObject->SetLockID(0);
@@ -420,7 +437,7 @@ void fn_00570754_owner::fn_00570a40(fn_00571018_object* pObject)
 	((fn_005560f7_owner*)pActualObject)->fn_005560f7(*(const fn_005560f7_owner*)pObject);
 #line 160
 	validate(pActualObject->GetID().IsValid() == false);
-#line 380 "fn_00570000.cpp"
+#line 441 "fn_00570000.cpp"
 	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
 	pActualObject->AttachToDB(newID);
 	pActualObject->SetLockID(0);
@@ -451,7 +468,7 @@ void fn_00570754_owner::fn_00570bb6(fn_00571018_object* pObject)
 	((fn_0054e4dc_owner*)pActualObject)->fn_0054e4dc(*(const fn_0054e4dc_owner*)pObject);
 #line 160
 	validate(pActualObject->GetID().IsValid() == false);
-#line 411 "fn_00570000.cpp"
+#line 472 "fn_00570000.cpp"
 	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
 	pActualObject->AttachToDB(newID);
 	pActualObject->SetLockID(0);
@@ -482,7 +499,7 @@ void fn_00570754_owner::fn_00570d2c(fn_00571018_object* pObject)
 	*(tMetaMapHex*)pActualObject = *(const tMetaMapHex*)pObject;
 #line 160
 	validate(pActualObject->GetID().IsValid() == false);
-#line 442 "fn_00570000.cpp"
+#line 503 "fn_00570000.cpp"
 	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
 	pActualObject->AttachToDB(newID);
 	pActualObject->SetLockID(0);
@@ -513,7 +530,7 @@ void fn_00570754_owner::fn_00570ea2(fn_00571018_object* pObject)
 	((fn_0054cec5_owner*)pActualObject)->fn_0054cec5(*(const fn_0054cec5_owner*)pObject);
 #line 160
 	validate(pActualObject->GetID().IsValid() == false);
-#line 473 "fn_00570000.cpp"
+#line 534 "fn_00570000.cpp"
 	const nDatabase::tID& newID = fn_00571018_storage_ptr()->AddToStorage(pActualObject);
 	pActualObject->AttachToDB(newID);
 	pActualObject->SetLockID(0);

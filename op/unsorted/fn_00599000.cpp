@@ -389,6 +389,13 @@ fn_0059918c_entry &fn_00599c87_tree::fn_00599a04(const tSmartPtr<nSwitch::tAddre
 
 // FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
 
+// HYPOTHESIS: clear(): erases the whole range.
+// FUNCTION: STARFLEETOP 0x00599add
+void fn_00599c87_tree::fn_00599add()
+{
+	fn_00599c87( begin(), end() );
+}
+
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
 // HYPOTHESIS: the original most likely returns the iterator by value: it reads the node before the
 // result pointer, this form reads them the other way round. The callers' signature is kept.
