@@ -1,9 +1,12 @@
 #define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: StreamOut calls the out-of-line writes (0x0042a0fc, 0x0042a116)
+#define DATASTORE_OUT_OF_LINE_READ	// MATCH-ONLY: StreamIn calls the out-of-line reads (0x0042a377, 0x0042a397)
+#define DATASTORE_OUT_OF_LINE_READ_STRING
 #include <stdlib.h>
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/fn_00402d77_Obj.h"
 #include "unsorted/tObject_0042772f.h"
 #include "Common/GenericFile.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 
 // HYPOTHESIS: the version text both version members start with; its name is not known.
@@ -151,6 +154,63 @@ void tCampaignInfo::StreamOut(nDataStore::tOutput &output) const
     fn_0054a96f(output << m_48 << m_58 << m_68 << m_78 << m_88 << m_98, m_a8)
         << m_b8 << m_bc << m_c0 << m_c4 << m_d4 << m_e4 << m_f4 << m_f8 << m_108
         << m_138 << m_13c << (int32u)m_140 << (int32u)m_144 << m_148 << m_158;
+}
+
+namespace nDataStore
+{
+// Defined in unsorted/fn_00544000.cpp (0x00544970).
+template<>
+tInput& operator>>( tInput& input, std::vector< std::string >& value );
+}
+
+// Defined in unsorted/fn_0054A000.cpp: the reader for the list at +0xa8.
+nDataStore::tInput &fn_0054a9c5(nDataStore::tInput &input, std::vector<long> &value);
+
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// Reads any version of the object: 1 added the clock and the player counts, 2 the server's
+// password, 3 the two version texts.
+// FUNCTION: STARFLEETOP 0x00548e75
+void tCampaignInfo::StreamIn(nDataStore::tInput &input)
+{
+    tDatabaseObject::StreamIn(input);
+
+    iObjectVersion version = fObjectVersion;
+    fObjectVersion = 3;
+
+    switch (version)
+    {
+    case 3:
+        fn_0054a9c5(input >> m_48 >> m_58 >> m_68 >> m_78 >> m_88 >> m_98, m_a8)
+            >> m_b8 >> m_bc >> m_c0 >> m_c4 >> m_d4 >> m_e4 >> m_f4 >> m_f8 >> m_108
+            >> m_138 >> m_13c >> m_140 >> m_144 >> m_148 >> m_158;
+        break;
+    case 2:
+        fn_0054a9c5(input >> m_48 >> m_58 >> m_68 >> m_78 >> m_88 >> m_98, m_a8)
+            >> m_b8 >> m_bc >> m_c0 >> m_c4 >> m_d4 >> m_e4 >> m_f4 >> m_f8 >> m_108
+            >> m_138 >> m_13c >> m_140 >> m_144;
+        m_148 = "0.0";
+        m_158 = "0.0";
+        break;
+    case 1:
+        fn_0054a9c5(input >> m_48 >> m_58 >> m_68 >> m_78 >> m_88 >> m_98, m_a8)
+            >> m_b8 >> m_bc >> m_c0 >> m_c4 >> m_d4 >> m_e4 >> m_f4 >> m_108
+            >> m_138 >> m_13c >> m_140 >> m_144;
+        m_148 = "0.0";
+        m_158 = "0.0";
+        break;
+    case 0:
+        fn_0054a9c5(input >> m_48 >> m_58 >> m_68 >> m_78 >> m_88 >> m_98, m_a8)
+            >> m_d4 >> m_b8 >> m_bc >> m_e4 >> m_f4 >> m_c0 >> m_c4;
+        m_148 = "0.0";
+        m_158 = "0.0";
+        break;
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00549d84
