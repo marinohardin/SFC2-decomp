@@ -17390,19 +17390,34 @@ address	size	symbol	source	modes	decorated
 0x006cf2b0	19	fn_006cf290_object::fn_006cf290_object(const void *)	unsorted/fn_006CF000.cpp	partial	??0fn_006cf290_object@@QAE@PBX@Z
 0x006cf2f0	19	fn_006cf290_object::fn_006cf290_object(const std::string &)	unsorted/fn_006CF000.cpp	partial	??0fn_006cf290_object@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x006cf310	245	fn_006cf2d0_object::FUN_006cf310()	unsorted/fn_006CF000.cpp	partial	?FUN_006cf310@fn_006cf2d0_object@@SA?AV1@XZ
-0x006cf410	118	fn_006cf290_object::fn_006cf410(const std::string &,long)	unsorted/fn_006CF000.cpp	partial	?fn_006cf410@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z
+0x006cf410	118	fn_006cf290_object::fn_006cf410(const std::string &,unsigned short)	unsorted/fn_006CF000.cpp	partial	?fn_006cf410@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
 0x006cf490	264	fn_006cf290_object::fn_006cf490(const std::string &)	unsorted/fn_006CF000.cpp	partial	?fn_006cf490@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x006cf5a0	48	fn_006cf290_object::fn_006cf5a0(const void *)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cf5a0@fn_006cf290_object@@QAEXPBX@Z
 0x006cf5d0	37	fn_006cf290_object::fn_006cf5d0(const void *)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cf5d0@fn_006cf290_object@@QAEXPBX@Z
-0x006cf600	148	fn_006cf290_object::fn_006cf600(const std::string &,long)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cf600@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z
+0x006cf600	148	fn_006cf290_object::fn_006cf600(const std::string &,unsigned short)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cf600@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
 0x006cf770	4	fn_006cf770_owner::fn_006cf770()	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cf770@fn_006cf770_owner@@QAEDXZ
 0x006cf780	44	fn_006cf780_object::fn_006cf780(const fn_006cf780_object &) const	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cf780@fn_006cf780_object@@QBE_NABV1@@Z
 0x006cfaa0	163	WONAPI::QueueSocket::fn_006cfaa0(fn_0046de63_object*)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cfaa0@QueueSocket@WONAPI@@QAEXPAVfn_0046de63_object@@@Z
 0x006cfb50	163	WONAPI::QueueSocket::fn_006cfb50(fn_0046de63_object*)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cfb50@QueueSocket@WONAPI@@QAEXPAVfn_0046de63_object@@@Z
 0x006cfee0	170	WONAPI::QueueSocket::fn_006cfee0(SocketOp*)	unsorted/fn_006CF000.cpp	vc6 guest	?fn_006cfee0@QueueSocket@WONAPI@@QAEXPAVSocketOp@2@@Z
 0x006cff90	377	WONAPI::QueueSocket::fn_006cff90()	unsorted/fn_006CF000.cpp	partial	?fn_006cff90@QueueSocket@WONAPI@@QAEXXZ
+0x006d0110	344	fn_006d0110_owner::fn_006d0110(int,int)	unsorted/fn_006D0000.cpp	vc6 guest	?fn_006d0110@fn_006d0110_owner@@QAEXHH@Z
+0x006d0270	366	fn_006d0110_owner::fn_006d0270()	unsorted/fn_006D0000.cpp	partial	?fn_006d0270@fn_006d0110_owner@@QAEXXZ
+0x006d0600	196	WONAPI::RecvBytesOp::RecvBytesOp(long,fn_0046de63_Object*)	unsorted/fn_006D0000.cpp	vc6	??0RecvBytesOp@WONAPI@@QAE@JPAVfn_0046de63_Object@@@Z
+0x006d0780	107	fn_006d0780_owner::fn_006d0780(fn_0046de63_object*,long)	unsorted/fn_006D0000.cpp	vc6 guest	?fn_006d0780@fn_006d0780_owner@@QAEXPAVfn_0046de63_object@@J@Z
+0x006d0b70	118	fn_006d0b70_owner::fn_006d0b70(long)	unsorted/fn_006D0000.cpp	vc6 guest	?fn_006d0b70@fn_006d0b70_owner@@QAEJJ@Z
+0x006d0bf0	215	fn_006d0b70_owner::fn_006d0bf0(long)	unsorted/fn_006D0000.cpp	vc6 guest	?fn_006d0bf0@fn_006d0b70_owner@@QAEJJ@Z
+0x006d0ed0	339	WONAPI::RecvMsgOp::fn_006d0ed0()	unsorted/fn_006D0000.cpp	partial	?fn_006d0ed0@RecvMsgOp@WONAPI@@QAEHXZ
+0x006d1030	185	WONAPI::RecvMsgOp::fn_006d1030()	unsorted/fn_006D1000.cpp	partial	?fn_006d1030@RecvMsgOp@WONAPI@@QAEHXZ
+0x006d12d0	51	fn_006d12d0(bool,fn_006d1450_object*)	unsorted/fn_006D1000.cpp	vc6 guest	?fn_006d12d0@@YAX_NPAVfn_006d1450_object@@@Z
+0x006d1450	69	fn_006d1450()	unsorted/fn_006D1000.cpp	vc6 guest	?fn_006d1450@@YAXXZ
+0x006d14c0	30	fn_006d14c0(fn_006e0520_owner*)	unsorted/fn_006D1000.cpp	vc6 guest	?fn_006d14c0@@YAXPAVfn_006e0520_owner@@@Z
+0x006d1500	61	fn_006d1500(fn_006d1500_operation*)	unsorted/fn_006D1000.cpp	vc6 guest	?fn_006d1500@@YA_NPAVfn_006d1500_operation@@@Z
+0x006d16d0	38	fn_006d16d0_thread::~fn_006d16d0_thread()	unsorted/fn_006D1000.cpp	vc6	??1fn_006d16d0_thread@@UAE@XZ
 0x006d1700	196	fn_006d1700_tree::fn_006d1700()	unsorted/fn_006D1000.cpp	vc6 guest	?fn_006d1700@fn_006d1700_tree@@QAEXXZ
-0x006d2360	361	WONAPI::SocketThreadEx::fn_006d2360(fn_006d2360_object *,int)	unsorted/fn_006D2000.cpp	partial	?fn_006d2360@SocketThreadEx@WONAPI@@QAEXPAVfn_006d2360_object@@H@Z
+0x006d1ad0	816	WONAPI::SocketThreadEx::SocketThreadEx()	unsorted/fn_006D1000.cpp	partial	??0SocketThreadEx@WONAPI@@QAE@XZ
+0x006d1e00	41	WONAPI::Thread::Thread()	unsorted/fn_006D1000.cpp	vc6	??0Thread@WONAPI@@QAE@XZ
+0x006d2360	361	fn_006d2360_thread::fn_006d2360(fn_006d2360_object *,int)	unsorted/fn_006D2000.cpp	partial	?fn_006d2360@fn_006d2360_thread@@QAEXPAVfn_006d2360_object@@H@Z
 0x006d2800	3	tSFCStream::mGetVersionNumber()	unsorted/fn_006D2000.cpp	vc6 guest	?mGetVersionNumber@tSFCStream@@QAEHXZ
 0x006d2920	189	fn_006d3290_tree::fn_006d2920(const value_type&)	unsorted/fn_006D2000.cpp	partial	?fn_006d2920@fn_006d3290_tree@@QAE?AU?$pair@Viterator@fn_006d3290_tree@@_N@std@@ABUvalue_type@1@@Z
 0x006d29e0	54	fn_006d29e0_object::fn_006d29e0_object(const int &,const fn_006d29e0_pointer &)	unsorted/fn_006D2000.cpp	vc6	??0fn_006d29e0_object@@QAE@ABHABUfn_006d29e0_pointer@@@Z
@@ -17423,12 +17438,58 @@ address	size	symbol	source	modes	decorated
 0x006d3dc0	63	fn_006d3dc0_Tree::fn_006d3dc0(fn_006d3dc0_Node*)	unsorted/fn_006D3000.cpp	vc6 guest	?fn_006d3dc0@fn_006d3dc0_Tree@@QAEXPAUfn_006d3dc0_Node@@@Z
 0x006d3e00	585	fn_006d3290_tree::fn_006d3e00(node *,node *,const value_type&)	unsorted/fn_006D3000.cpp	partial	?fn_006d3e00@fn_006d3290_tree@@QAE?AViterator@1@PAUnode@1@0ABUvalue_type@1@@Z
 0x006d4050	25	fn_006d4050(char **)	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4050@@YAPAPADPAPAD@Z
+0x006d4130	42	fn_006d4130(unsigned long *,const unsigned long&)	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4130@@YAXPAKABK@Z
 0x006d4160	87	_Distance(set<fn_006d4160_elem>::iterator,set<fn_006d4160_elem>::iterator,unsigned int&)	unsorted/fn_006D4000.cpp	vc6	?_Distance@std@@YAXViterator@?$_Tree@Vfn_006d4160_elem@@V1@U_Kfn@?$set@Vfn_006d4160_elem@@U?$less@Vfn_006d4160_elem@@@std@@V?$allocator@Vfn_006d4160_elem@@@3@@std@@U?$less@Vfn_006d4160_elem@@@4@V?$allocator@Vfn_006d4160_elem@@@4@@1@0AAI@Z
+0x006d4340	130	fn_006d43f0_object::fn_006d4340()	unsorted/fn_006D4000.cpp	partial	?fn_006d4340@fn_006d43f0_object@@QAE_NXZ
+0x006d43f0	90	fn_006d43f0_object::fn_006d43f0(fn_006efb00_object*)	unsorted/fn_006D4000.cpp	partial	?fn_006d43f0@fn_006d43f0_object@@QAE_NPAVfn_006efb00_object@@@Z
+0x006d4450	48	fn_006d4450_object::fn_006d4450(int)	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4450@fn_006d4450_object@@QAE_NH@Z
 0x006d4a00	196	fn_006d4a00_tree::fn_006d4a00()	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4a00@fn_006d4a00_tree@@QAEXXZ
+0x006d4b60	358	fn_006d4b60_owner::fn_006d4b60(fn_006e0520_owner*)	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4b60@fn_006d4b60_owner@@QAEXPAVfn_006e0520_owner@@@Z
+0x006d4d60	234	fn_006d4b60_owner::fn_006d4d60(fn_006e0520_owner*)	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4d60@fn_006d4b60_owner@@QAEXPAVfn_006e0520_owner@@@Z
+0x006d4e50	143	fn_006d4b60_owner::fn_006d4e50()	unsorted/fn_006D4000.cpp	vc6 guest	?fn_006d4e50@fn_006d4b60_owner@@QAEXXZ
+0x006d5090	431	fn_006d4b60_owner::fn_006d5090(int,int)	unsorted/fn_006D5000.cpp	vc6 guest	?fn_006d5090@fn_006d4b60_owner@@QAEXHH@Z
+0x006d5240	191	fn_006d4b60_owner::fn_006d5240(int)	unsorted/fn_006D5000.cpp	vc6 guest	?fn_006d5240@fn_006d4b60_owner@@QAEHH@Z
+0x006d5300	456	fn_006d5300_owner::fn_006d5300(const fn_006d5300_key&,fn_006d5300_item*)	unsorted/fn_006D5000.cpp	vc6 guest	?fn_006d5300@fn_006d5300_owner@@QAEXABUfn_006d5300_key@@PAVfn_006d5300_item@@@Z
+0x006d54d0	377	fn_006d5300_owner::fn_006d54d0(const fn_006d5300_key&)	unsorted/fn_006D5000.cpp	vc6 guest	?fn_006d54d0@fn_006d5300_owner@@QAE?AV?$SmartPtr@Vfn_006d5300_item@@@WONAPI@@ABUfn_006d5300_key@@@Z
 0x006d5660	23	g_00c7ed90 (dynamic initializer)	unsorted/fn_006D5000.cpp	vc6	
+0x006d56b0	276	tElement_006d56b0::~tElement_006d56b0()	unsorted/fn_006D5000.cpp	vc6	??1tElement_006d56b0@@QAE@XZ
+0x006d57d0	148	tObject_006d57d0::~tObject_006d57d0()	unsorted/fn_006D5000.cpp	vc6	??1tObject_006d57d0@@QAE@XZ
+0x006d58c0	83	fn_006d58c0_owner::fn_006d58c0()	unsorted/fn_006D5000.cpp	vc6 guest	?fn_006d58c0@fn_006d58c0_owner@@QAE?AV?$fn_006d4b60_ref@Vfn_0046de63_Object@@@@XZ
+0x006d5920	312	fn_006d5920_owner::fn_006d5920(const std::wstring&)	unsorted/fn_006D5000.cpp	partial	?fn_006d5920@fn_006d5920_owner@@QAEXABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+0x006d5a60	492	fn_006d5a60_owner::fn_006d5a60(tObject_006e3240&,const std::basic_string<unsigned char>&)	unsorted/fn_006D5000.cpp	partial	?fn_006d5a60@fn_006d5a60_owner@@QAEXAAVtObject_006e3240@@ABV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@@Z
+0x006d5c50	906	fn_006d5c50_owner::fn_006d5c50(tObject_006e3240&)	unsorted/fn_006D5000.cpp	partial	?fn_006d5c50@fn_006d5c50_owner@@QAEXAAVtObject_006e3240@@@Z
+0x006d5fe0	529	fn_006d5c50_owner::fn_006d5fe0()	unsorted/fn_006D5000.cpp	vc6 guest	?fn_006d5fe0@fn_006d5c50_owner@@QAE_NXZ
+0x006d6200	36	fn_006d6200_Value::fn_006d6200()	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6200@fn_006d6200_Value@@QAEXXZ
+0x006d6230	238	fn_006d5c50_owner::fn_006d6230()	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6230@fn_006d5c50_owner@@QAE_NXZ
+0x006d6320	233	fn_006d5c50_owner::fn_006d6320(tObject_006e3240&)	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6320@fn_006d5c50_owner@@QAEXAAVtObject_006e3240@@@Z
+0x006d6410	303	fn_006d5c50_owner::fn_006d6410(const void*)	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6410@fn_006d5c50_owner@@QAEXPBX@Z
+0x006d6540	239	fn_006d5c50_owner::fn_006d6540(const void*)	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6540@fn_006d5c50_owner@@QAEXPBX@Z
+0x006d6630	327	fn_006d5c50_owner::fn_006d6630(long,long)	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6630@fn_006d5c50_owner@@QAEXJJ@Z
+0x006d6780	80	fn_006d6780_owner::fn_006d6780()	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6780@fn_006d6780_owner@@QAE?AV?$fn_006d4b60_ref@Vfn_0046de63_Object@@@@XZ
+0x006d67d0	191	fn_006d6780_owner::fn_006d67d0(fn_0046de63_Object*)	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d67d0@fn_006d6780_owner@@QAEXPAVfn_0046de63_Object@@@Z
 0x006d6b60	187	fn_006d6b60_tree::fn_006d6b60()	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6b60@fn_006d6b60_tree@@QAEXXZ
 0x006d6c20	196	fn_006d6c20_tree::fn_006d6c20()	unsorted/fn_006D6000.cpp	vc6 guest	?fn_006d6c20@fn_006d6c20_tree@@QAEXXZ
+0x006d7380	41	fn_006d7360_owner::fn_006d7380()	unsorted/fn_006D7000.cpp	vc6 guest	?fn_006d7380@fn_006d7360_owner@@QAEHXZ
+0x006d73b0	50	fn_006d7360_owner::fn_006d73b0()	unsorted/fn_006D7000.cpp	partial	?fn_006d73b0@fn_006d7360_owner@@QAEHXZ
+0x006d7690	72	fn_006d7690_owner::fn_006d7690(fn_006d43f0_object*)	unsorted/fn_006D7000.cpp	vc6 guest	?fn_006d7690@fn_006d7690_owner@@QAE_NPAVfn_006d43f0_object@@@Z
+0x006d76e0	95	fn_006d43f0_object::fn_006d76e0(fn_006efb00_object*)	unsorted/fn_006D7000.cpp	partial	?fn_006d76e0@fn_006d43f0_object@@QAEHPAVfn_006efb00_object@@@Z
+0x006d7a50	534	fn_006d7a50_owner::fn_006d7a50(tRef_006e15b0&)	unsorted/fn_006D7000.cpp	partial	?fn_006d7a50@fn_006d7a50_owner@@QAEHAAVtRef_006e15b0@@@Z
+0x006d7c70	699	fn_006d7a50_owner::fn_006d7c70(tRef_006e15b0&)	unsorted/fn_006D7000.cpp	partial	?fn_006d7c70@fn_006d7a50_owner@@QAEHAAVtRef_006e15b0@@@Z
+0x006d7fa0	28	fn_0046de28_object::fn_0046de28_object()	unsorted/fn_006D7000.cpp	vc6	??0fn_0046de28_object@@QAE@XZ
 0x006d7fc0	5	fn_006d7fc0_owner::fn_006d7fc0()	unsorted/fn_006D7000.cpp	vc6 guest	?fn_006d7fc0@fn_006d7fc0_owner@@QAEXXZ
+0x006d7fd0	313	fn_0046de28_object::fn_006d7fd0(const std::string&)	unsorted/fn_006D7000.cpp	partial	?fn_006d7fd0@fn_0046de28_object@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x006d8110	249	WONAPI::GetCertOp::GetCertOp(fn_006d4b60_owner*)	unsorted/fn_006D8000.cpp	partial	??0GetCertOp@WONAPI@@QAE@PAVfn_006d4b60_owner@@@Z
+0x006d85d0	255	WONAPI::GetCertOp::fn_006d85d0()	unsorted/fn_006D8000.cpp	partial	?fn_006d85d0@GetCertOp@WONAPI@@QAEHXZ
+0x006d86d0	781	WONAPI::GetCertOp::fn_006d86d0()	unsorted/fn_006D8000.cpp	partial	?fn_006d86d0@GetCertOp@WONAPI@@QAEHXZ
+0x006d89e0	420	WONAPI::GetCertOp::fn_006d89e0()	unsorted/fn_006D8000.cpp	partial	?fn_006d89e0@GetCertOp@WONAPI@@QAEHXZ
+0x006d9740	292	WONAPI::GetCertOp::fn_006d9740(fn_006e19b0_object&)	unsorted/fn_006D9000.cpp	partial	?fn_006d9740@GetCertOp@WONAPI@@QAEHAAVfn_006e19b0_object@@@Z
+0x006d9a90	124	fn_006d9a90_object::fn_006d9a90_object()	unsorted/fn_006D9000.cpp	vc6	??0fn_006d9a90_object@@QAE@XZ
+0x006d9b20	819	fn_006d9a90_object::fn_006d9b20(fn_006e19b0_object&,tRef_006e15b0&)	unsorted/fn_006D9000.cpp	partial	?fn_006d9b20@fn_006d9a90_object@@QAEHAAVfn_006e19b0_object@@AAVtRef_006e15b0@@@Z
+0x006d9e60	534	fn_006d9a90_object::fn_006d9e60(tRef_006e15b0&)	unsorted/fn_006D9000.cpp	vc6 guest	?fn_006d9e60@fn_006d9a90_object@@QAEHAAVtRef_006e15b0@@@Z
+0x006da080	598	fn_006d9a90_object::fn_006da080(fn_006e19b0_object&)	unsorted/fn_006DA000.cpp	partial	?fn_006da080@fn_006d9a90_object@@QAEHAAVfn_006e19b0_object@@@Z
+0x006da2e0	631	??0fn_006ed560_object@@QAE@ABV0@@Z	unsorted/fn_006DA000.cpp	partial	??0fn_006ed560_object@@QAE@ABV0@@Z
+0x006da560	387	fn_006d9a90_object::fn_006da560(fn_006d7360_owner*,int,unsigned char)	unsorted/fn_006DA000.cpp	partial	?fn_006da560@fn_006d9a90_object@@QAE?AVtRef_006e15b0@@PAVfn_006d7360_owner@@HE@Z
+0x006dae50	24	fn_006e0520_owner::fn_006dae50(int)	unsorted/fn_006DA000.cpp	vc6 guest	?fn_006dae50@fn_006e0520_owner@@QAE_NH@Z
 0x006dbbe0	88	tObject_006dbbe0::~tObject_006dbbe0()	unsorted/fn_006DB000.cpp	vc6	??1tObject_006dbbe0@@QAE@XZ
 0x006dbc70	62	tObject_006dbc70::fn_006dbc70(std::list<tElement_006d6200>::iterator)	unsorted/fn_006DB000.cpp	vc6 guest	?fn_006dbc70@tObject_006dbc70@@QAE?AViterator@?$list@VtElement_006d6200@@V?$allocator@VtElement_006d6200@@@std@@@std@@V234@@Z
 0x006dbd20	88	tObject_006dbd20::~tObject_006dbd20()	unsorted/fn_006DB000.cpp	vc6	??1tObject_006dbd20@@QAE@XZ
@@ -17473,6 +17534,16 @@ address	size	symbol	source	modes	decorated
 0x006e0f70	27	fn_006e0f70()	unsorted/fn_006E0000.cpp	vc6 guest	?fn_006e0f70@@YAXXZ
 0x006e0f90	17	fn_006e0f90(fn_006e0520_owner*)	unsorted/fn_006E0000.cpp	vc6 guest	?fn_006e0f90@@YAXPAVfn_006e0520_owner@@@Z
 0x006e0fb0	17	fn_006e0fb0(fn_006e0520_owner*)	unsorted/fn_006E0000.cpp	vc6 guest	?fn_006e0fb0@@YAXPAVfn_006e0520_owner@@@Z
+0x006e2190	340	fn_006e1db0_object::fn_006e2190(const std::string &,fn_006ee3d0_result *)	unsorted/fn_006E2000.cpp	vc6 guest	?fn_006e2190@fn_006e1db0_object@@QAEJABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVfn_006ee3d0_result@@@Z
+0x006e22f0	61	fn_006e1db0_object::fn_006e22f0(const std::string &,long,long)	unsorted/fn_006E2000.cpp	vc6 guest	?fn_006e22f0@fn_006e1db0_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@JJ@Z
+0x006e23c0	295	fn_006e23c0(const std::string&)	unsorted/fn_006E2000.cpp	partial	?fn_006e23c0@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
+0x006e24f0	48	AsciiToWide(wchar_t*,const char*,unsigned int)	unsorted/fn_006E2000.cpp	vc6 guest	?AsciiToWide@@YAPAGPAGPBDI@Z
+0x006e2670	125	fn_006e2670(bool)	unsorted/fn_006E2000.cpp	vc6 guest	?fn_006e2670@@YAX_N@Z
+0x006e26f0	69	fn_006e26f0()	unsorted/fn_006E2000.cpp	vc6 guest	?fn_006e26f0@@YAXXZ
+0x006e2760	35	fn_006e2760(fn_006e0520_owner*,DWORD)	unsorted/fn_006E2000.cpp	vc6 guest	?fn_006e2760@@YAXPAVfn_006e0520_owner@@K@Z
+0x006e27b0	257	WONAPI::TimerThread::TimerThread()	unsorted/fn_006E2000.cpp	vc6	??0TimerThread@WONAPI@@QAE@XZ
+0x006e28e0	299	fn_006e28e0_object::~fn_006e28e0_object()	unsorted/fn_006E2000.cpp	vc6	??1fn_006e28e0_object@@QAE@XZ
+0x006e2e90	360	WONAPI::TimerThread::fn_006e2e90(fn_006e0520_owner*)	unsorted/fn_006E2000.cpp	vc6 guest	?fn_006e2e90@TimerThread@WONAPI@@QAEXPAVfn_006e0520_owner@@@Z
 0x006e3000	419	tObject_006e3000::FUN_006e3000()	unsorted/fn_006E3000.cpp	partial	?FUN_006e3000@tObject_006e3000@@QAEXXZ
 0x006e31b0	78	tObject_006e3000::FUN_006e31b0()	unsorted/fn_006E3000.cpp	vc6 guest	?FUN_006e31b0@tObject_006e3000@@QAEKXZ
 0x006e3240	48	tObject_006e3240::FUN_006e3240()	unsorted/fn_006E3000.cpp	vc6 guest	?FUN_006e3240@tObject_006e3240@@QAEXXZ
@@ -17503,6 +17574,7 @@ address	size	symbol	source	modes	decorated
 0x006e39e0	437	fn_0060ac82_tree::FUN_006e39e0(iterator,const node::value&)	unsorted/fn_006E3000.cpp	partial	?FUN_006e39e0@fn_0060ac82_tree@@QAE?AViterator@1@V21@ABUvalue@node@1@@Z
 0x006e3bc0	189	fn_006e45b0_tree::FUN_006e3bc0(const node::value&)	unsorted/fn_006E3000.cpp	partial	?FUN_006e3bc0@fn_006e45b0_tree@@QAE?AU?$pair@Viterator@fn_005d9441_tree@@_N@std@@ABUvalue_type@fn_005d9441_tree@@@Z
 0x006e3c80	22	tObject_006e3c80::FUN_006e3c80(fn_005d9441_tree::iterator)	unsorted/fn_006E3000.cpp	vc6 guest	?FUN_006e3c80@tObject_006e3c80@@QAE?AViterator@fn_005d9441_tree@@V23@@Z
+0x006e3ca0	62	fn_006e3ca0_pair::fn_006e3ca0_pair(const fn_006e0700_ref&,const unsigned long&)	unsorted/fn_006E3000.cpp	vc6	??0fn_006e3ca0_pair@@QAE@ABVfn_006e0700_ref@@ABK@Z
 0x006e3cf0	584	fn_0060ac82_tree::FUN_006e3cf0(iterator,const node::value&)	unsorted/fn_006E3000.cpp	vc6 guest	?FUN_006e3cf0@fn_0060ac82_tree@@QAE?AViterator@1@V21@ABUvalue@node@1@@Z
 0x006e3f40	517	fn_005d9441_tree::FUN_006e3f40(const value_type&)	unsorted/fn_006E3000.cpp	partial	?FUN_006e3f40@fn_005d9441_tree@@QAE?AU?$pair@Viterator@fn_005d9441_tree@@_N@std@@ABUvalue_type@1@@Z
 0x006e4150	517	fn_0060ac82_tree::FUN_006e4150(const node::value&)	unsorted/fn_006E4000.cpp	partial	?FUN_006e4150@fn_0060ac82_tree@@QAE?AU?$pair@Viterator@fn_0060ac82_tree@@_N@std@@ABUvalue@node@1@@Z
@@ -17514,22 +17586,125 @@ address	size	symbol	source	modes	decorated
 0x006e4af0	204	fn_006e4af0_object::~fn_006e4af0_object()	unsorted/fn_006E4000.cpp	vc6	??1fn_006e4af0_object@@QAE@XZ
 0x006e4ef0	196	fn_006e4ef0_tree::fn_006e4ef0()	unsorted/fn_006E4000.cpp	vc6 guest	?fn_006e4ef0@fn_006e4ef0_tree@@QAEXXZ
 0x006e4fe0	5	fn_006e4fe0(int)	unsorted/fn_006E4000.cpp	vc6 guest	?fn_006e4fe0@@YAHH@Z
+0x006e5310	50	fn_006e5310_object::fn_006e5310()	unsorted/fn_006E5000.cpp	vc6 guest	?fn_006e5310@fn_006e5310_object@@QAEXXZ
+0x006e5350	187	fn_005d6967_object::fn_006e5350(fn_006e5350_object*,int)	unsorted/fn_006E5000.cpp	vc6 guest	?fn_006e5350@fn_005d6967_object@@QAEXPAVfn_006e5350_object@@H@Z
+0x006e5790	271	fn_005d6967_object::fn_006e5790(int)	unsorted/fn_006E5000.cpp	partial	?fn_006e5790@fn_005d6967_object@@QAE?AVfn_006e5790_result@@H@Z
+0x006e5be0	107	fn_006e5cf0_object::fn_006e5be0(fn_006e0520_owner*,int)	unsorted/fn_006E5000.cpp	vc6 guest	?fn_006e5be0@fn_006e5cf0_object@@QAEXPAVfn_006e0520_owner@@H@Z
+0x006e5c50	24	fn_006e5cf0_object::fn_006e5c50(int)	unsorted/fn_006E5000.cpp	vc6 guest	?fn_006e5c50@fn_006e5cf0_object@@QAE_NH@Z
+0x006e5c70	114	fn_006e5cf0_object::fn_006e5c70(const char*)	unsorted/fn_006E5000.cpp	vc6 guest	?fn_006e5c70@fn_006e5cf0_object@@QAE_NPBD@Z
+0x006e5cf0	401	fn_006e5cf0_object::fn_006e5cf0(const char*)	unsorted/fn_006E5000.cpp	partial	?fn_006e5cf0@fn_006e5cf0_object@@QAE_NPBD@Z
+0x006e5e90	427	fn_006e5cf0_object::fn_006e5e90(const char*)	unsorted/fn_006E5000.cpp	partial	?fn_006e5e90@fn_006e5cf0_object@@QAE_NPBD@Z
+0x006e6460	305	fn_006e5cf0_object::fn_006e6460()	unsorted/fn_006E6000.cpp	vc6 guest	?fn_006e6460@fn_006e5cf0_object@@QAE_NXZ
+0x006e7160	186	fn_006deec0_owner::fn_006e7160(int)	unsorted/fn_006E7000.cpp	partial	?fn_006e7160@fn_006deec0_owner@@QAEXH@Z
+0x006e77a0	356	fn_006e5cf0_object::fn_006e77a0(fn_006e5cf0_object*)	unsorted/fn_006E7000.cpp	partial	?fn_006e77a0@fn_006e5cf0_object@@QAEXPAV1@@Z
+0x006e7910	426	fn_006e7ac0_object::fn_006e7910()	unsorted/fn_006E7000.cpp	partial	?fn_006e7910@fn_006e7ac0_object@@QAEXXZ
+0x006e7ac0	30	fn_006e7ac0_object::fn_006e7ac0()	unsorted/fn_006E7000.cpp	vc6 guest	?fn_006e7ac0@fn_006e7ac0_object@@QAEXXZ
+0x006e7d90	236	fn_006e7d90_object::fn_006e7d90_object()	unsorted/fn_006E7000.cpp	vc6	??0fn_006e7d90_object@@QAE@XZ
 0x006e7e80	9	tSimulator::tSimulator()	Common/Simulator/Simulator.cpp	vc6	??0tSimulator@nTestSim@@QAE@XZ
+0x006e7e90	176	fn_006e4ef0_tree::fn_006e7e90(iterator,iterator)	unsorted/fn_006E7E90.cpp	vc6 guest	?fn_006e7e90@fn_006e4ef0_tree@@QAE?AViterator@1@V21@0@Z
+0x006e7f40	81	fn_006e7f40_ref::fn_006e7f40(fn_006e0520_owner*)	unsorted/fn_006E7E90.cpp	vc6 guest	?fn_006e7f40@fn_006e7f40_ref@@QAEPAVfn_006e0520_owner@@PAV2@@Z
+0x006e7fa0	228	std::wstring::append(const std::wstring&,size_type,size_type)	unsorted/fn_006E7E90.cpp	partial	?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@ABV12@II@Z
+0x006e8090	1020	fn_006e4ef0_tree::fn_006e8090(iterator)	unsorted/fn_006E8000.cpp	partial	?fn_006e8090@fn_006e4ef0_tree@@QAE?AViterator@1@V21@@Z
+0x006e8490	98	fn_006e4ef0_tree::fn_006e8490(node *)	unsorted/fn_006E8000.cpp	vc6 guest	?fn_006e8490@fn_006e4ef0_tree@@QAEXPAUnode@1@@Z
+0x006e8500	31	fn_006e4ef0_tree::fn_006e8500(fn_006e8520_node *,char)	unsorted/fn_006E8000.cpp	vc6 guest	?fn_006e8500@fn_006e4ef0_tree@@QAEPAUfn_006e8520_node@@PAU2@D@Z
 0x006e8520	70	fn_006e8520_owner::fn_006e8520()	unsorted/fn_006E8000.cpp	vc6 guest	?fn_006e8520@fn_006e8520_owner@@QAEXXZ
+0x006e87b0	75	fn_006e87b0_object::fn_006e87b0() const	unsorted/fn_006E8000.cpp	vc6 guest	?fn_006e87b0@fn_006e87b0_object@@QBE?AVfn_006cf2d0_object@@XZ
+0x006e9290	157	fn_006e9b10_object::fn_006e9290()	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9290@fn_006e9b10_object@@QAEXXZ
+0x006e9530	92	fn_006e9530_list::fn_006e9530()	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9530@fn_006e9530_list@@QAEXXZ
 0x006e9590	174	fn_006e9590_Tree::fn_006e9590(iterator,iterator)	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9590@fn_006e9590_Tree@@QAE?AViterator@?$_Tree@Vfn_006e96a0_elem@@V1@U_Kfn@?$set@Vfn_006e96a0_elem@@U?$less@Vfn_006e96a0_elem@@@std@@V?$allocator@Vfn_006e96a0_elem@@@3@@std@@U?$less@Vfn_006e96a0_elem@@@4@V?$allocator@Vfn_006e96a0_elem@@@4@@std@@V234@0@Z
+0x006e9640	89	fn_006e9640_list::fn_006e9640(iterator)	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9640@fn_006e9640_list@@QAE?AViterator@?$list@Vfn_006e9640_element@@V?$allocator@Vfn_006e9640_element@@@std@@@std@@V234@@Z
 0x006e96a0	987	std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase(iterator)	unsorted/fn_006E9000.cpp	partial	?erase@?$_Tree@Vfn_006e96a0_elem@@V1@U_Kfn@?$set@Vfn_006e96a0_elem@@U?$less@Vfn_006e96a0_elem@@@std@@V?$allocator@Vfn_006e96a0_elem@@@3@@std@@U?$less@Vfn_006e96a0_elem@@@4@V?$allocator@Vfn_006e96a0_elem@@@4@@std@@QAE?AViterator@12@V312@@Z
 0x006e9a80	63	fn_006e9a80_Tree::fn_006e9a80(fn_006e9a80_Node*)	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9a80@fn_006e9a80_Tree@@QAEXPAUfn_006e9a80_Node@@@Z
 0x006e9ac0	70	fn_006e9ac0_owner::fn_006e9ac0()	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9ac0@fn_006e9ac0_owner@@QAEXXZ
 0x006e9b10	30	fn_006e9b10_object::fn_006e9b10(unsigned int)	unsorted/fn_006E9000.cpp	vc6 guest	?fn_006e9b10@fn_006e9b10_object@@QAEPAXI@Z
+0x006eaa00	44	fn_006eaa00(const fn_006eaa00_object*)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eaa00@@YAHPBUfn_006eaa00_object@@@Z
+0x006eaa30	283	fn_006eaa30(int,fn_006f1d30_object*)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eaa30@@YA?AVfn_006eaa30_string@@HPAVfn_006f1d30_object@@@Z
+0x006eab50	66	fn_006eab50(const fn_006eaa00_object*,int)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eab50@@YA_NPBUfn_006eaa00_object@@H@Z
+0x006eaba0	60	fn_006eaba0(fn_006eaa00_object*,int)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eaba0@@YAXPAUfn_006eaa00_object@@H@Z
+0x006eabe0	48	fn_006eabe0(unsigned long*,const unsigned long*,unsigned int)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eabe0@@YAXPAKPBKI@Z
+0x006eac10	120	fn_006eaa00_object::fn_006eac10(int,const unsigned long*,int)	unsorted/fn_006EA000.cpp	partial	?fn_006eac10@fn_006eaa00_object@@QAEXHPBKH@Z
+0x006eac90	27	fn_006eaa00_object::fn_006eac90()	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eac90@fn_006eaa00_object@@QAEXXZ
+0x006eacf0	48	fn_006eacf0(fn_006eaa00_object*,const fn_006eaa00_object*)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006eacf0@@YAXPAUfn_006eaa00_object@@PBU1@@Z
+0x006ead20	58	fn_006ead20(fn_006eaa00_object*,int,bool)	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006ead20@@YAXPAUfn_006eaa00_object@@H_N@Z
+0x006ead60	507	fn_006eaa00_object::fn_006ead60(fn_006eaa30_string&) const	unsorted/fn_006EA000.cpp	vc6 guest	?fn_006ead60@fn_006eaa00_object@@QBEHAAVfn_006eaa30_string@@@Z
+0x006eaf60	217	fn_006eaa00_object::fn_006eaf60(const fn_006eaa30_string&)	unsorted/fn_006EA000.cpp	partial	?fn_006eaf60@fn_006eaa00_object@@QAEXABVfn_006eaa30_string@@@Z
+0x006eb060	24	fn_006eb060(fn_006eaa00_object*)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb060@@YAXPAUfn_006eaa00_object@@@Z
+0x006eb080	185	fn_006eb080(unsigned long*,const unsigned long*,const unsigned long*,int,int)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb080@@YAHPAKPBK1HH@Z
+0x006eb140	181	fn_006eb140(unsigned long*,const unsigned long*,const unsigned long*,int,int)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb140@@YAHPAKPBK1HH@Z
+0x006eb2b0	87	fn_006eb2b0(unsigned long*,const unsigned long*,unsigned long,int)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb2b0@@YAXPAKPBKKH@Z
+0x006eb310	97	fn_006eb310(const unsigned long*,const unsigned long*,int,int)	unsorted/fn_006EB000.cpp	partial	?fn_006eb310@@YAHPBK0HH@Z
+0x006eb5f0	30	fn_006eb5f0(const unsigned long*,int)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb5f0@@YAHPBKH@Z
+0x006eb610	141	fn_006eb610(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EB000.cpp	partial	?fn_006eb610@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
+0x006eb6a0	176	fn_006eb6a0(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EB000.cpp	partial	?fn_006eb6a0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
+0x006eb750	79	fn_006eb750(const fn_006eaa00_object*,const fn_006eaa00_object*)	unsorted/fn_006EB000.cpp	partial	?fn_006eb750@@YAHPBUfn_006eaa00_object@@0@Z
+0x006eb7a0	39	fn_006eb7a0(const fn_006eaa00_object*,const fn_006eaa00_object*)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb7a0@@YAHPBUfn_006eaa00_object@@0@Z
+0x006eb7d0	250	fn_006eb7d0(fn_006eaa00_object*,const fn_006eaa00_object*,int)	unsorted/fn_006EB000.cpp	partial	?fn_006eb7d0@@YAXPAUfn_006eaa00_object@@PBU1@H@Z
+0x006eb8d0	220	fn_006eb8d0(fn_006eaa00_object*,const fn_006eaa00_object*,int)	unsorted/fn_006EB000.cpp	partial	?fn_006eb8d0@@YAXPAUfn_006eaa00_object@@PBU1@H@Z
+0x006eb9b0	109	fn_006eb9b0(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eb9b0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
+0x006eba20	171	fn_006eba20(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&,bool)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006eba20@@YAXAAVBigInteger@WONAPI@@ABV12@1_N@Z
+0x006ebad0	392	fn_006ebad0(fn_006eaa00_object*,const fn_006eaa00_object*,const fn_006eaa00_object*)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006ebad0@@YAXPAUfn_006eaa00_object@@PBU1@1@Z
+0x006ebc80	352	??0ArithmeticException@WONAPI@@QAE@ABV01@@Z	unsorted/fn_006EB000.cpp	partial	??0ArithmeticException@WONAPI@@QAE@ABV01@@Z
+0x006ebde0	523	fn_006ebde0(fn_006eaa00_object*,fn_006eaa00_object*,fn_006eaa00_object*,unsigned long*)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006ebde0@@YAXPAUfn_006eaa00_object@@00PAK@Z
+0x006ebff0	457	fn_006ebff0(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EB000.cpp	vc6 guest	?fn_006ebff0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
+0x006ec1c0	757	fn_006ec1c0(WONAPI::BigInteger*,WONAPI::BigInteger*,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EC000.cpp	partial	?fn_006ec1c0@@YAXPAVBigInteger@WONAPI@@0ABV12@1@Z
+0x006ec5f0	134	fn_006ec5f0(WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006ec5f0@@YAHAAVBigInteger@WONAPI@@ABV12@@Z
+0x006ec680	306	fn_006ec680(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006ec680@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
+0x006ec7c0	60	fn_006ec7c0(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006ec7c0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
+0x006ec800	573	fn_006ec800(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&,short,int)	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006ec800@@YAXAAVBigInteger@WONAPI@@ABV12@111FH@Z
+0x006eca40	989	fn_006eca40(WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006eca40@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z
 0x006ece40	12	fn_006ece40()	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006ece40@@YAXXZ
 0x006ece90	12	fn_006ece90()	unsorted/fn_006EC000.cpp	vc6 guest	?fn_006ece90@@YAXXZ
 0x006ed080	116	WONAPI::BigInteger::fn_006ed080(const BigInteger&) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed080@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z
+0x006ed110	131	WONAPI::BigInteger::fn_006ed110(const BigInteger&,const BigInteger&,const BigInteger&,short) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed110@BigInteger@WONAPI@@QBE?AV12@ABV12@00F@Z
 0x006ed1a0	116	WONAPI::BigInteger::fn_006ed1a0(const BigInteger&) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed1a0@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z
 0x006ed220	116	WONAPI::BigInteger::fn_006ed220(const BigInteger&) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed220@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z
 0x006ed2a0	116	WONAPI::BigInteger::fn_006ed2a0(const BigInteger&) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed2a0@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z
 0x006ed320	116	WONAPI::BigInteger::fn_006ed320(const BigInteger&) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed320@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z
+0x006ed3c0	25	WONAPI::BigInteger::fn_006ed3c0(short)	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed3c0@BigInteger@WONAPI@@QAEAAV12@F@Z
+0x006ed400	117	WONAPI::BigInteger::fn_006ed400(int&) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed400@BigInteger@WONAPI@@QBE?AV12@AAH@Z
+0x006ed480	133	WONAPI::BigInteger::fn_006ed480(const BigInteger&,const BigInteger&,const BigInteger&,short) const	unsorted/fn_006ED000.cpp	vc6 guest	?fn_006ed480@BigInteger@WONAPI@@QBE?AV12@ABV12@00F@Z
+0x006ed510	69	fn_006ed560_object::fn_006ed560_object()	unsorted/fn_006ED000.cpp	vc6	??0fn_006ed560_object@@QAE@XZ
+0x006ed860	223	fn_006ed560_object::fn_006ed860(const unsigned long*,int,unsigned long*,int)	unsorted/fn_006ED000.cpp	partial	?fn_006ed860@fn_006ed560_object@@QAEXPBKHPAKH@Z
+0x006ee2e0	228	fn_006ed560_object::fn_006ee2e0()	unsorted/fn_006EE000.cpp	partial	?fn_006ee2e0@fn_006ed560_object@@QAEXXZ
+0x006ee3d0	878	fn_006ed560_object::fn_006ee3d0(long,long)	unsorted/fn_006EE000.cpp	partial	?fn_006ee3d0@fn_006ed560_object@@QAE?AVfn_006ee3d0_result@@JJ@Z
+0x006ee740	907	fn_006ed560_object::fn_006ee740(const unsigned char *,long)	unsorted/fn_006EE000.cpp	partial	?fn_006ee740@fn_006ed560_object@@QAE?AVfn_006ee740_result@@PBEJ@Z
+0x006eead0	369	fn_006ed560_object::fn_006eead0(int)	unsorted/fn_006EE000.cpp	vc6 guest	?fn_006eead0@fn_006ed560_object@@QAE_NH@Z
+0x006eec50	163	fn_006eed00_Object::fn_006eed00_Object()	unsorted/fn_006EE000.cpp	vc6	??0fn_006eed00_Object@@QAE@XZ
+0x006eed00	220	fn_006eed00_Object::fn_006eed00_Object(const unsigned char *,int,bool)	unsorted/fn_006EE000.cpp	vc6	??0fn_006eed00_Object@@QAE@PBEH_N@Z
 0x006eedf0	7	fn_006eedf0_owner::fn_006eedf0()	unsorted/fn_006EE000.cpp	vc6 guest	?fn_006eedf0@fn_006eedf0_owner@@QAEDXZ
 0x006eee00	7	fn_006eee00_owner::fn_006eee00()	unsorted/fn_006EE000.cpp	vc6 guest	?fn_006eee00@fn_006eee00_owner@@QAEDXZ
+0x006eee10	366	fn_006eed00_Object::fn_006eee10(const unsigned char *,int)	unsorted/fn_006EE000.cpp	vc6 guest	?fn_006eee10@fn_006eed00_Object@@QAE_NPBEH@Z
+0x006eef80	56	fn_006eef80_object::fn_006eef80()	unsorted/fn_006EE000.cpp	vc6 guest	?fn_006eef80@fn_006eef80_object@@QAEXXZ
+0x006eefc0	339	fn_006eed00_Object::fn_006eefc0(const unsigned char *,int)	unsorted/fn_006EE000.cpp	vc6 guest	?fn_006eefc0@fn_006eed00_Object@@QAE_NPBEH@Z
+0x006efe20	427	fn_006eed00_Object::fn_006efe20(const WONAPI::BigInteger&,WONAPI::BigInteger*)	unsorted/fn_006EF000.cpp	vc6 guest	?fn_006efe20@fn_006eed00_Object@@QAE_NABVBigInteger@WONAPI@@PAV23@@Z
+0x006efff0	184	fn_006eed00_Object::fn_006efff0(const WONAPI::BigInteger&,const WONAPI::BigInteger&,WONAPI::BigInteger&)	unsorted/fn_006EF000.cpp	vc6 guest	?fn_006efff0@fn_006eed00_Object@@QAE_NABVBigInteger@WONAPI@@0AAV23@@Z
+0x006f00d0	413	fn_006eed00_Object::fn_006f00d0(const WONAPI::BigInteger&,const WONAPI::BigInteger&,const WONAPI::BigInteger&)	unsorted/fn_006F0000.cpp	partial	?fn_006f00d0@fn_006eed00_Object@@QAE_NABVBigInteger@WONAPI@@00@Z
+0x006f0280	229	fn_006f0280_object::fn_006f0280_object(const unsigned char *,int,bool)	unsorted/fn_006F0000.cpp	partial	??0fn_006f0280_object@@QAE@PBEH_N@Z
+0x006f0370	164	fn_006f04c0_object::fn_006f0370()	unsorted/fn_006F0000.cpp	partial	?fn_006f0370@fn_006f04c0_object@@QAEEXZ
+0x006f0420	158	fn_006f0280_object::fn_006f0420()	unsorted/fn_006F0000.cpp	partial	?fn_006f0420@fn_006f0280_object@@QAEEXZ
+0x006f04c0	87	fn_006f04c0_object::fn_006f04c0()	unsorted/fn_006F0000.cpp	partial	?fn_006f04c0@fn_006f04c0_object@@QAEDXZ
+0x006f06b0	161	fn_006f0280_object::fn_006f06b0(WONAPI::BigInteger&)	unsorted/fn_006F0000.cpp	partial	?fn_006f06b0@fn_006f0280_object@@QAE_NAAVBigInteger@WONAPI@@@Z
+0x006f0760	75	fn_006f0760_object::fn_006f0760_object()	unsorted/fn_006F0000.cpp	vc6	??0fn_006f0760_object@@QAE@XZ
+0x006f07b0	43	fn_006f0760_object::fn_006f07b0()	unsorted/fn_006F0000.cpp	vc6 guest	?fn_006f07b0@fn_006f0760_object@@QAEXXZ
+0x006f07e0	244	fn_006f0760_object::fn_006f07e0()	unsorted/fn_006F0000.cpp	partial	?fn_006f07e0@fn_006f0760_object@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0x006f08e0	43	fn_006f0760_object::fn_006f08e0(const fn_006f0760_bytes&)	unsorted/fn_006F0000.cpp	partial	?fn_006f08e0@fn_006f0760_object@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z
+0x006f0bd0	29	fn_006f0760_object::fn_006f0bd0(const fn_006f0760_bytes&)	unsorted/fn_006F0000.cpp	vc6 guest	?fn_006f0bd0@fn_006f0760_object@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x006f0df0	61	fn_006f0df0(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long,int,unsigned long)	unsorted/fn_006F0000.cpp	vc6 guest	?fn_006f0df0@@YAKKKKKKHK@Z
+0x006f0e30	63	fn_006f0e30(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long,int,unsigned long)	unsorted/fn_006F0000.cpp	vc6 guest	?fn_006f0e30@@YAKKKKKKHK@Z
+0x006f0e70	61	fn_006f0e70(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long,int,unsigned long)	unsorted/fn_006F0000.cpp	vc6 guest	?fn_006f0e70@@YAKKKKKKHK@Z
+0x006f0eb0	61	fn_006f0eb0(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long,int,unsigned long)	unsorted/fn_006F0000.cpp	vc6 guest	?fn_006f0eb0@@YAKKKKKKHK@Z
+0x006f1980	250	fn_006f0760_object::fn_006f1980()	unsorted/fn_006F1000.cpp	partial	?fn_006f1980@fn_006f0760_object@@QAEXXZ
+0x006f1a80	87	fn_006f1a80(const char*,int,unsigned long*,int,int)	unsorted/fn_006F1000.cpp	vc6 guest	?fn_006f1a80@@YAXPBDHPAKHH@Z
+0x006f1ae0	189	fn_006f1ae0_object::fn_006f1ae0_object()	unsorted/fn_006F1000.cpp	vc6	??0fn_006f1ae0_object@@QAE@XZ
+0x006f1ba0	385	fn_006f1ae0_object::fn_006f1ba0(const std::basic_string<unsigned char>&)	unsorted/fn_006F1000.cpp	vc6 guest	?fn_006f1ba0@fn_006f1ae0_object@@QAEXABV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@@Z
+0x006f1d30	543	fn_006f1ae0_object::fn_006f1d30(std::basic_string<unsigned char>&)	unsorted/fn_006F1000.cpp	partial	?fn_006f1d30@fn_006f1ae0_object@@QAEXAAV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@@Z
+0x006f1f50	343	fn_006f1f50(int)	unsorted/fn_006F1000.cpp	vc6 guest	?fn_006f1f50@@YA?AV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@H@Z
+0x006f20b0	253	fn_006f1ae0_object::fn_006f20b0(__int64)	unsorted/fn_006F2000.cpp	partial	?fn_006f20b0@fn_006f1ae0_object@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J@Z
+0x006f21b0	186	std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f21b0(unsigned int,char)	unsorted/fn_006F2000.cpp	partial	?fn_006f21b0@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z
+0x006f2290	196	std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f2290(unsigned int,char)	unsorted/fn_006F2000.cpp	partial	?fn_006f2290@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z
+0x006f2560	86	fn_006f2560_object::fn_006f2560()	unsorted/fn_006F2000.cpp	partial	?fn_006f2560@fn_006f2560_object@@QAEXXZ
+0x006f25c0	97	fn_006f2560_object::fn_006f25c0(unsigned long)	unsorted/fn_006F2000.cpp	vc6 guest	?fn_006f25c0@fn_006f2560_object@@QAEXK@Z
+0x006f2630	50	fn_006f2630_object::fn_006f2630_object(int)	unsorted/fn_006F2000.cpp	vc6	??0fn_006f2630_object@@QAE@H@Z
 0x006f26f0	12	fn_006f26f0()	unsorted/fn_006F2000.cpp	vc6 guest	?fn_006f26f0@@YAXXZ
 0x006f2720	10	g_00c7f3b0 (dynamic initializer)	unsorted/fn_006F2000.cpp	vc6	
 0x006f2730	12	g_00c7f3b0 (atexit registration)	unsorted/fn_006F2000.cpp	vc6	
@@ -17569,6 +17744,8 @@ address	size	symbol	source	modes	decorated
 0x006f5580	28	tOSVersion::IsWindows95()	Common/OSVersion.cpp	vc6 guest	?IsWindows95@tOSVersion@@QAE_NXZ
 0x006f55a0	28	tOSVersion::IsWindows98()	Common/OSVersion.cpp	vc6 guest	?IsWindows98@tOSVersion@@QAE_NXZ
 0x006f55c0	42	tOSVersion::_OS_InterlockedCompareExchange(LPLONG,LONG,LONG)	Common/OSVersion.cpp	vc6 guest	?_OS_InterlockedCompareExchange@tOSVersion@@CAJPAJJJ@Z
+0x006f55f0	32	fn_006f55f0_object::fn_006f55f0()	unsorted/fn_006F55F0.cpp	vc6 guest	?fn_006f55f0@fn_006f55f0_object@@QAEXXZ
+0x006f5640	25	tThreadState::tThreadState(eUse)	unsorted/fn_006F55F0.cpp	vc6	??0tThreadState@@QAE@W4eUse@0@@Z
 0x006f5660	30	tThreadState::`scalar deleting destructor'	unsorted/tThreadState.cpp	vc6	??_GtThreadState@@UAEPAXI@Z
 0x006f5680	7	tThreadState::~tThreadState()	unsorted/tThreadState.cpp	vc6	??1tThreadState@@UAE@XZ
 0x006f5690	108	tThreadState::GetCurThreadState()	Common/Thread/ThreadState.cpp	vc6 guest	?GetCurThreadState@tThreadState@@SAPAV1@XZ
@@ -17682,6 +17859,7 @@ address	size	symbol	source	modes	decorated
 0x006fbce0	429	tDatabaseObject::CheckForDeath()	Common/Database/DatabaseObject.cpp	vc6 guest	?CheckForDeath@tDatabaseObject@nDatabase@@MAEXXZ
 0x006fbe90	505	tDatabaseObject::StreamOut(nDataStore::tOutput&) const	Common/Database/DatabaseObject.cpp	vc6 guest	?StreamOut@tDatabaseObject@nDatabase@@UBEXAAVtOutput@nDataStore@@@Z
 0x006fc090	162	tDatabaseObject::StreamIn(nDataStore::tInput&)	Common/Database/DatabaseObject.cpp	vc6 guest	?StreamIn@tDatabaseObject@nDatabase@@UAEXAAVtInput@nDataStore@@@Z
+0x006fc200	360	tDatabaseObject::fn_006fc200(std::string)	unsorted/nDatabase__tDatabaseObject.cpp	vc6 guest	?fn_006fc200@tDatabaseObject@nDatabase@@IAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V34@@Z
 0x006fc370	33	tDatabaseObject::SQLTableName() const	unsorted/nDatabase__tDatabaseObject.cpp	vc6 guest	?SQLTableName@tDatabaseObject@nDatabase@@UBEPBDXZ
 0x006fc3a0	33	tDatabaseObject::SQLFieldNames() const	unsorted/nDatabase__tDatabaseObject.cpp	vc6 guest	?SQLFieldNames@tDatabaseObject@nDatabase@@UBEPBDXZ
 0x006fc420	12	fn_006fc420()	unsorted/nDatabase__tDatabaseObject.cpp	vc6 guest	?fn_006fc420@@YAXXZ
@@ -17866,6 +18044,7 @@ address	size	symbol	source	modes	decorated
 0x00705ae0	496	tDatabase::UpdateObject(const tDatabaseObjectUpdate&,bool)	Common/Database/Database.cpp	vc6 guest	?UpdateObject@tDatabase@nDatabase@@UAEXABVtDatabaseObjectUpdate@2@_N@Z
 0x00705cd0	51	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@ABV01@@Z	unsorted/nDatabase__tAccessViolationOnNonLockedObject.cpp	vc6	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@ABV01@@Z
 0x00705d10	30	??_GtInvalidSwitchID@nSwitch@@UAEPAXI@Z	unsorted/nSwitch__tInvalidSwitchID.cpp	vc6	??_GtInvalidSwitchID@nSwitch@@UAEPAXI@Z
+0x00706070	99	std::vector<nDatabase::tDatabaseObject*>::vector(const std::vector<nDatabase::tDatabaseObject*>&)	unsorted/fn_00706000.cpp	vc6	??0?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@QAE@ABV01@@Z
 0x007061d0	174	fn_007061d0_tree::erase(iterator,iterator)	unsorted/fn_00706000.cpp	vc6	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z
 0x007064b0	978	fn_007064b0_tree::erase(iterator)	unsorted/fn_00706000.cpp	vc6	?erase@?$_Tree@Ufn_00571ade_pair@@U1@U_Kfn@?$set@Ufn_00571ade_pair@@U?$less@Ufn_00571ade_pair@@@std@@V?$allocator@Ufn_00571ade_pair@@@3@@std@@U?$less@Ufn_00571ade_pair@@@4@V?$allocator@Ufn_00571ade_pair@@@4@@std@@QAE?AViterator@12@V312@@Z
 0x00706890	63	fn_00706890_Tree::fn_00706890(fn_00706890_Node*)	unsorted/fn_00706000.cpp	vc6 guest	?fn_00706890@fn_00706890_Tree@@QAEXPAUfn_00706890_Node@@@Z
@@ -17904,6 +18083,7 @@ address	size	symbol	source	modes	decorated
 0x0070ac30	12	g_00c7fc9d (atexit registration)	unsorted/fn_0070A000.cpp	vc6	
 0x0070ac60	10	g_00c7fc9c (dynamic initializer)	unsorted/fn_0070A000.cpp	vc6	
 0x0070ac70	12	g_00c7fc9c (atexit registration)	unsorted/fn_0070A000.cpp	vc6	
+0x0070b080	294	operator<<(nDataStore::tOutput&,tStreamDatabaseStorage::tBlock&)	Common/Database/StreamDatabaseStorage.cpp	partial	??6nDatabase@@YAAAVtOutput@nDataStore@@AAV12@AAVtBlock@tStreamDatabaseStorage@0@@Z
 0x0070b2e0	30	tStreamDatabaseStorage::`scalar deleting destructor'	Common/Database/StreamDatabaseStorage.cpp	vc6	??_GtStreamDatabaseStorage@nDatabase@@UAEPAXI@Z
 0x0070b3d0	30	tDatabaseStorage::`scalar deleting destructor'	unsorted/nDatabase__tDatabaseStorage.cpp	vc6	??_GtDatabaseStorage@nDatabase@@UAEPAXI@Z
 0x0070b3f0	360	tStreamDatabaseStorage::~tStreamDatabaseStorage()	Common/Database/StreamDatabaseStorage.cpp	vc6	??1tStreamDatabaseStorage@nDatabase@@UAE@XZ

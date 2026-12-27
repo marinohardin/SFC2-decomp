@@ -19039,11 +19039,11 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cf2d0	function	fn_006cf2d0					none
 0x006cf2f0	function	fn_006cf2f0		??0fn_006cf290_object@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x006cf310	function	fn_006cf310		?FUN_006cf310@fn_006cf2d0_object@@SA?AV1@XZ	claim		none
-0x006cf410	function	fn_006cf410		?fn_006cf410@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z	claim		none
+0x006cf410	function	fn_006cf410		?fn_006cf410@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	claim		none
 0x006cf490	function	fn_006cf490		?fn_006cf490@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x006cf5a0	function	fn_006cf5a0		?fn_006cf5a0@fn_006cf290_object@@QAEXPBX@Z	claim		none
 0x006cf5d0	function	fn_006cf5d0		?fn_006cf5d0@fn_006cf290_object@@QAEXPBX@Z	claim		none
-0x006cf600	function	fn_006cf600		?fn_006cf600@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z	claim		none
+0x006cf600	function	fn_006cf600		?fn_006cf600@fn_006cf290_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	claim		none
 0x006cf6a0	function	fn_006cf6a0					none
 0x006cf770	function	fn_006cf770		?fn_006cf770@fn_006cf770_owner@@QAEDXZ	claim		none
 0x006cf780	function	fn_006cf780		?fn_006cf780@fn_006cf780_object@@QBE_NABV1@@Z	claim		none
@@ -19060,54 +19060,54 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cfc90	function	fn_006cfc90					none
 0x006cfee0	function	fn_006cfee0	WONAPI::QueueSocket	?fn_006cfee0@QueueSocket@WONAPI@@QAEXPAVSocketOp@2@@Z	claim		none
 0x006cff90	function	fn_006cff90	WONAPI::QueueSocket	?fn_006cff90@QueueSocket@WONAPI@@QAEXXZ	claim		none
-0x006d0110	function	fn_006d0110					none
-0x006d0270	function	fn_006d0270					none
+0x006d0110	function	fn_006d0110		?fn_006d0110@fn_006d0110_owner@@QAEXHH@Z	claim		none
+0x006d0270	function	fn_006d0270		?fn_006d0270@fn_006d0110_owner@@QAEXXZ	claim		none
 0x006d03e0	function	fn_006d03e0	WONAPI::QueueSocket				vtable
 0x006d0500	function	fn_006d0500	WONAPI::QueueSocket				vtable
-0x006d0600	function	fn_006d0600		??0RecvBytesOp@WONAPI@@QAE@JPAVfn_0046de63_Object@@@Z	callers		none
+0x006d0600	function	WONAPI::RecvBytesOp::RecvBytesOp	WONAPI::RecvBytesOp	??0RecvBytesOp@WONAPI@@QAE@JPAVfn_0046de63_Object@@@Z	claim		claim
 0x006d06d0	thunk	fn_006d06d0	WONAPI::RecvBytesOp				vtable
 0x006d06e0	thunk	fn_006d06e0	WONAPI::RecvBytesOp				vtable
 0x006d06f0	function	fn_006d06f0	WONAPI::RecvBytesOp				vtable
 0x006d0760	function	WONAPI::RecvBytesOp::scalar_deleting_destructor	WONAPI::RecvBytesOp				rtti
-0x006d0780	function	fn_006d0780					none
+0x006d0780	function	fn_006d0780		?fn_006d0780@fn_006d0780_owner@@QAEXPAVfn_0046de63_object@@J@Z	claim		none
 0x006d07f0	function	fn_006d07f0	WONAPI::RecvBytesOp				vtable
 0x006d0880	function	fn_006d0880	WONAPI::RecvBytesOp				vtable
 0x006d0ad0	function	fn_006d0ad0	WONAPI::RecvChunkOp				vtable
 0x006d0ae0	function	WONAPI::RecvChunkOp::scalar_deleting_destructor	WONAPI::RecvChunkOp				rtti
 0x006d0b00	function	WONAPI::RecvChunkOp::~RecvChunkOp	WONAPI::RecvChunkOp				rtti
-0x006d0b70	function	fn_006d0b70					none
-0x006d0bf0	function	fn_006d0bf0					none
+0x006d0b70	function	fn_006d0b70		?fn_006d0b70@fn_006d0b70_owner@@QAEJJ@Z	claim		none
+0x006d0bf0	function	fn_006d0bf0		?fn_006d0bf0@fn_006d0b70_owner@@QAEJJ@Z	claim		none
 0x006d0cd0	function	fn_006d0cd0	WONAPI::RecvBytesOp				vtable
 0x006d0cf0	function	fn_006d0cf0	WONAPI::RecvCRMsgOp				vtable
 0x006d0d30	function	fn_006d0d30	WONAPI::RecvCRMsgOp				vtable
 0x006d0e80	function	fn_006d0e80	WONAPI::RecvMsgOp				vtable
-0x006d0ed0	function	fn_006d0ed0					none
-0x006d1030	function	fn_006d1030					none
+0x006d0ed0	function	fn_006d0ed0	WONAPI::RecvMsgOp	?fn_006d0ed0@RecvMsgOp@WONAPI@@QAEHXZ	claim		none
+0x006d1030	function	fn_006d1030	WONAPI::RecvMsgOp	?fn_006d1030@RecvMsgOp@WONAPI@@QAEHXZ	claim		none
 0x006d10f0	function	fn_006d10f0	WONAPI::RecvMsgOp				vtable
 0x006d1120	function	fn_006d1120	WONAPI::SendBytesOp				vtable
 0x006d1140	function	fn_006d1140	WONAPI::SendBytesOp				vtable
 0x006d11e0	function	fn_006d11e0	WONAPI::SendMsgOp				vtable
 0x006d1270	function	fn_006d1270	WONAPI::SocketOp				vtable
 0x006d12c0	function	fn_006d12c0	WONAPI::SocketOp				vtable
-0x006d12d0	function	fn_006d12d0					none
-0x006d1310	function	fn_006d1310					none
-0x006d1450	function	fn_006d1450					none
-0x006d14a0	function	fn_006d14a0					none
-0x006d14c0	function	fn_006d14c0					none
+0x006d12d0	function	fn_006d12d0		?fn_006d12d0@@YAX_NPAVfn_006d1450_object@@@Z	claim		none
+0x006d1310	function	fn_006d1310		?fn_006d1310@@YAXPAX@Z	callers		none
+0x006d1450	function	fn_006d1450		?fn_006d1450@@YAXXZ	claim		none
+0x006d14a0	function	fn_006d14a0		?fn_006d14a0@@YAXK@Z	callers		none
+0x006d14c0	function	fn_006d14c0		?fn_006d14c0@@YAXPAVfn_006e0520_owner@@@Z	claim		none
 0x006d14e0	function	fn_006d14e0					none
-0x006d1500	function	fn_006d1500					none
+0x006d1500	function	fn_006d1500		?fn_006d1500@@YA_NPAVfn_006d1500_operation@@@Z	claim		none
 0x006d1540	function	WONAPI::SocketThreadSimple::~SocketThreadSimple	WONAPI::SocketThreadSimple				rtti
 0x006d1670	function	WONAPI::Event::scalar_deleting_destructor	WONAPI::Event				rtti
 0x006d16a0	function	fn_006d16a0	WONAPI::Thread				vtable
 0x006d16b0	function	WONAPI::SocketThreadSimple::scalar_deleting_destructor	WONAPI::SocketThreadSimple				rtti
-0x006d16d0	function	fn_006d16d0					none
+0x006d16d0	function	fn_006d16d0		??1fn_006d16d0_thread@@UAE@XZ	claim		none
 0x006d1700	function	fn_006d1700		?fn_006d1700@fn_006d1700_tree@@QAEXXZ	claim		none
 0x006d17d0	function	fn_006d17d0	WONAPI::SocketThreadSimple				vtable
 0x006d1890	function	fn_006d1890	WONAPI::SocketThreadSimple				vtable
 0x006d19a0	function	fn_006d19a0	WONAPI::SocketThreadSimple				vtable
 0x006d1ab0	function	fn_006d1ab0	WONAPI::SocketThreadSimple				vtable
-0x006d1ad0	function	fn_006d1ad0					none
-0x006d1e00	function	fn_006d1e00					none
+0x006d1ad0	function	WONAPI::SocketThreadEx::SocketThreadEx	WONAPI::SocketThreadEx	??0SocketThreadEx@WONAPI@@QAE@XZ	claim		claim
+0x006d1e00	function	WONAPI::Thread::Thread	WONAPI::Thread	??0Thread@WONAPI@@QAE@XZ	claim		claim
 0x006d1e30	function	fn_006d1e30	WONAPI::BigInteger				vtable
 0x006d1e40	function	fn_006d1e40	tAsset				vtable
 0x006d1e50	function	CryptoPP::EcPrecomputation<CryptoPP::ECP>::EcPrecomputation<CryptoPP::ECP>	CryptoPP::EcPrecomputation<CryptoPP::ECP>	??0iterator@?$tValueCountMap@VtVolume@@VtwVolume@@U?$less@VtVolume@@@std@@@@QAE@XZ	mangled		mangled
@@ -19116,7 +19116,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006d1fa0	function	WONAPI::SocketThreadEx::~SocketThreadEx	WONAPI::SocketThreadEx				rtti
 0x006d2110	function	fn_006d2110	WONAPI::SocketThreadEx				vtable
 0x006d2350	function	fn_006d2350	WONAPI::SocketThreadEx				vtable
-0x006d2360	function	fn_006d2360	WONAPI::SocketThreadEx	?fn_006d2360@SocketThreadEx@WONAPI@@QAEXPAVfn_006d2360_object@@H@Z	claim		none
+0x006d2360	function	fn_006d2360		?fn_006d2360@fn_006d2360_thread@@QAEXPAVfn_006d2360_object@@H@Z	claim		none
 0x006d24d0	function	fn_006d24d0	WONAPI::SocketThreadEx				vtable
 0x006d24f0	function	fn_006d24f0	WONAPI::SocketThreadEx				vtable
 0x006d27e0	function	fn_006d27e0	WONAPI::SocketThreadEx				vtable
@@ -19150,15 +19150,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006d4050	function	fn_006d4050		?fn_006d4050@@YAPAPADPAPAD@Z	claim		none
 0x006d4070	function	std::_Tree<tSmartPtr<tLanguageTag>,tSmartPtr<class_tLanguageTag>,std::set<tSmartPtr<tLanguageTag>,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::iterator::_Dec	std::_Tree<tSmartPtr<tLanguageTag>,tSmartPtr<class_tLanguageTag>,std::set<tSmartPtr<tLanguageTag>,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::iterator	?_Dec@iterator@?$_Tree@V?$tSmartPtr@VtLanguageTag@@@@V1@U_Kfn@?$set@V?$tSmartPtr@VtLanguageTag@@@@U?$less@V?$tSmartPtr@VtLanguageTag@@@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@3@@std@@U?$less@V?$tSmartPtr@VtLanguageTag@@@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAEXXZ	mangled		mangled
 0x006d40d0	function	std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator::_Dec	std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::iterator	?_Dec@iterator@?$_Tree@DU?$pair@$$CBDJ@std@@U_Kfn@?$map@DJU?$less@D@std@@V?$allocator@J@2@@2@U?$less@D@2@V?$allocator@J@2@@std@@QAEXXZ	mangled		mangled
-0x006d4130	function	fn_006d4130					none
+0x006d4130	function	fn_006d4130		?fn_006d4130@@YAXPAKABK@Z	claim		none
 0x006d4160	function	std::_Distance		?_Distance@std@@YAXViterator@?$_Tree@Vfn_006d4160_elem@@V1@U_Kfn@?$set@Vfn_006d4160_elem@@U?$less@Vfn_006d4160_elem@@@std@@V?$allocator@Vfn_006d4160_elem@@@3@@std@@U?$less@Vfn_006d4160_elem@@@4@V?$allocator@Vfn_006d4160_elem@@@4@@1@0AAI@Z	claim		claim
 0x006d41f0	function	WONAPI::AuthBase::AuthBase	WONAPI::AuthBase				rtti
 0x006d42c0	function	WONAPI::AuthBase::scalar_deleting_destructor	WONAPI::AuthBase				rtti
 0x006d42e0	function	WONAPI::RefCount::~RefCount	WONAPI::RefCount				rtti
-0x006d4340	function	fn_006d4340					none
+0x006d4340	function	fn_006d4340		?fn_006d4340@fn_006d43f0_object@@QAE_NXZ	claim		none
 0x006d43c8	function	fn_006d43c8					none
-0x006d43f0	function	fn_006d43f0					none
-0x006d4450	function	fn_006d4450					none
+0x006d43f0	function	fn_006d43f0		?fn_006d43f0@fn_006d43f0_object@@QAE_NPAVfn_006efb00_object@@@Z	claim		none
+0x006d4450	function	fn_006d4450		?fn_006d4450@fn_006d4450_object@@QAE_NH@Z	claim		none
 0x006d4480	function	fn_006d4480	WONAPI::AuthBase				vtable
 0x006d44b0	function	fn_006d44b0	WONAPI::AuthCertificate				vtable
 0x006d4520	function	fn_006d4520	WONAPI::AuthCertificate				vtable
@@ -19166,33 +19166,33 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006d48e0	function	fn_006d48e0	WONAPI::Auth2Certificate				vtable
 0x006d49d0	function	wmemcpy					sdk
 0x006d4a00	function	fn_006d4a00		?fn_006d4a00@fn_006d4a00_tree@@QAEXXZ	claim		none
-0x006d4b60	function	fn_006d4b60					none
-0x006d4d60	function	fn_006d4d60					none
-0x006d4e50	function	fn_006d4e50					none
+0x006d4b60	function	fn_006d4b60		?fn_006d4b60@fn_006d4b60_owner@@QAEXPAVfn_006e0520_owner@@@Z	claim		none
+0x006d4d60	function	fn_006d4d60		?fn_006d4d60@fn_006d4b60_owner@@QAEXPAVfn_006e0520_owner@@@Z	claim		none
+0x006d4e50	function	fn_006d4e50		?fn_006d4e50@fn_006d4b60_owner@@QAEXXZ	claim		none
 0x006d4ee0	function	fn_006d4ee0					none
-0x006d5090	function	fn_006d5090					none
-0x006d5240	function	fn_006d5240					none
-0x006d5300	function	fn_006d5300					none
-0x006d54d0	function	fn_006d54d0					none
+0x006d5090	function	fn_006d5090		?fn_006d5090@fn_006d4b60_owner@@QAEXHH@Z	claim		none
+0x006d5240	function	fn_006d5240		?fn_006d5240@fn_006d4b60_owner@@QAEHH@Z	claim		none
+0x006d5300	function	fn_006d5300		?fn_006d5300@fn_006d5300_owner@@QAEXABUfn_006d5300_key@@PAVfn_006d5300_item@@@Z	claim		none
+0x006d54d0	function	fn_006d54d0		?fn_006d54d0@fn_006d5300_owner@@QAE?AV?$SmartPtr@Vfn_006d5300_item@@@WONAPI@@ABUfn_006d5300_key@@@Z	claim		none
 0x006d5660	function	fn_006d5660					none
 0x006d5680	function	fn_006d5680					none
-0x006d56b0	function	fn_006d56b0		??1tElement_006d56b0@@QAE@XZ	callers		none
-0x006d57d0	function	fn_006d57d0					none
+0x006d56b0	function	tElement_006d56b0::~tElement_006d56b0	tElement_006d56b0	??1tElement_006d56b0@@QAE@XZ	claim		claim
+0x006d57d0	function	fn_006d57d0		??1tObject_006d57d0@@QAE@XZ	claim		none
 0x006d5880	function	fn_006d5880					none
 0x006d5890	function	fn_006d5890					none
-0x006d58c0	function	fn_006d58c0					none
-0x006d5920	function	fn_006d5920					none
-0x006d5a60	function	fn_006d5a60					none
-0x006d5c50	function	fn_006d5c50					none
-0x006d5fe0	function	fn_006d5fe0					none
-0x006d6200	function	fn_006d6200					none
-0x006d6230	function	fn_006d6230					none
-0x006d6320	function	fn_006d6320					none
-0x006d6410	function	fn_006d6410					none
-0x006d6540	function	fn_006d6540					none
-0x006d6630	function	fn_006d6630					none
-0x006d6780	function	fn_006d6780					none
-0x006d67d0	function	fn_006d67d0					none
+0x006d58c0	function	fn_006d58c0		?fn_006d58c0@fn_006d58c0_owner@@QAE?AV?$fn_006d4b60_ref@Vfn_0046de63_Object@@@@XZ	claim		none
+0x006d5920	function	fn_006d5920		?fn_006d5920@fn_006d5920_owner@@QAEXABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z	claim		none
+0x006d5a60	function	fn_006d5a60		?fn_006d5a60@fn_006d5a60_owner@@QAEXAAVtObject_006e3240@@ABV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@@Z	claim		none
+0x006d5c50	function	fn_006d5c50		?fn_006d5c50@fn_006d5c50_owner@@QAEXAAVtObject_006e3240@@@Z	claim		none
+0x006d5fe0	function	fn_006d5fe0		?fn_006d5fe0@fn_006d5c50_owner@@QAE_NXZ	claim		none
+0x006d6200	function	fn_006d6200		?fn_006d6200@fn_006d6200_Value@@QAEXXZ	claim		none
+0x006d6230	function	fn_006d6230		?fn_006d6230@fn_006d5c50_owner@@QAE_NXZ	claim		none
+0x006d6320	function	fn_006d6320		?fn_006d6320@fn_006d5c50_owner@@QAEXAAVtObject_006e3240@@@Z	claim		none
+0x006d6410	function	fn_006d6410		?fn_006d6410@fn_006d5c50_owner@@QAEXPBX@Z	claim		none
+0x006d6540	function	fn_006d6540		?fn_006d6540@fn_006d5c50_owner@@QAEXPBX@Z	claim		none
+0x006d6630	function	fn_006d6630		?fn_006d6630@fn_006d5c50_owner@@QAEXJJ@Z	claim		none
+0x006d6780	function	fn_006d6780		?fn_006d6780@fn_006d6780_owner@@QAE?AV?$fn_006d4b60_ref@Vfn_0046de63_Object@@@@XZ	claim		none
+0x006d67d0	function	fn_006d67d0		?fn_006d67d0@fn_006d6780_owner@@QAEXPAVfn_0046de63_Object@@@Z	claim		none
 0x006d6890	function	fn_006d6890	WONAPI::AuthCertificateBase				vtable
 0x006d68a0	function	WONAPI::AuthCertificateBase::scalar_deleting_destructor	WONAPI::AuthCertificateBase				rtti
 0x006d68c0	function	WONAPI::RefCount::~RefCount	WONAPI::RefCount				rtti
@@ -19209,47 +19209,47 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006d7100	function	WONAPI::AuthPeerData::AuthPeerData	WONAPI::AuthPeerData				rtti
 0x006d7350	function	fn_006d7350					none
 0x006d7360	function	fn_006d7360					none
-0x006d7380	function	fn_006d7380					none
-0x006d73b0	function	fn_006d73b0					none
+0x006d7380	function	fn_006d7380		?fn_006d7380@fn_006d7360_owner@@QAEHXZ	claim		none
+0x006d73b0	function	fn_006d73b0		?fn_006d73b0@fn_006d7360_owner@@QAEHXZ	claim		none
 0x006d73f0	function	fn_006d73f0	WONAPI::AuthPubKeyBlock				vtable
-0x006d7690	function	fn_006d7690					none
-0x006d76e0	function	fn_006d76e0					none
+0x006d7690	function	fn_006d7690		?fn_006d7690@fn_006d7690_owner@@QAE_NPAVfn_006d43f0_object@@@Z	claim		none
+0x006d76e0	function	fn_006d76e0		?fn_006d76e0@fn_006d43f0_object@@QAEHPAVfn_006efb00_object@@@Z	claim		none
 0x006d7740	function	WONAPI::AuthSession::AuthSession	WONAPI::AuthSession				rtti
 0x006d79b0	function	WONAPI::AuthSession::scalar_deleting_destructor	WONAPI::AuthSession				rtti
 0x006d79d0	function	WONAPI::RefCount::~RefCount	WONAPI::RefCount				rtti
-0x006d7a50	function	fn_006d7a50					none
-0x006d7c70	function	fn_006d7c70					none
+0x006d7a50	function	fn_006d7a50		?fn_006d7a50@fn_006d7a50_owner@@QAEHAAVtRef_006e15b0@@@Z	claim		none
+0x006d7c70	function	fn_006d7c70		?fn_006d7c70@fn_006d7a50_owner@@QAEHAAVtRef_006e15b0@@@Z	claim		none
 0x006d7f49	function	fn_006d7f49					none
-0x006d7fa0	function	fn_006d7fa0					none
+0x006d7fa0	function	fn_006d7fa0		??0fn_0046de28_object@@QAE@XZ	claim		none
 0x006d7fc0	function	fn_006d7fc0		?fn_006d7fc0@fn_006d7fc0_owner@@QAEXXZ	claim		none
-0x006d7fd0	function	fn_006d7fd0					none
-0x006d8110	function	fn_006d8110					none
+0x006d7fd0	function	fn_006d7fd0		?fn_006d7fd0@fn_0046de28_object@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
+0x006d8110	function	WONAPI::GetCertOp::GetCertOp	WONAPI::GetCertOp	??0GetCertOp@WONAPI@@QAE@PAVfn_006d4b60_owner@@@Z	claim		claim
 0x006d8210	function	WONAPI::GetCertOp::scalar_deleting_destructor	WONAPI::GetCertOp				rtti
 0x006d8230	function	WONAPI::ServerRequestOp::~ServerRequestOp	WONAPI::ServerRequestOp				rtti
 0x006d8410	function	fn_006d8410	WONAPI::GetCertOp				vtable
 0x006d84e0	function	fn_006d84e0	WONAPI::GetCertOp				vtable
-0x006d85d0	function	fn_006d85d0					none
-0x006d86d0	function	fn_006d86d0					none
-0x006d89e0	function	fn_006d89e0					none
+0x006d85d0	function	fn_006d85d0	WONAPI::GetCertOp	?fn_006d85d0@GetCertOp@WONAPI@@QAEHXZ	claim		none
+0x006d86d0	function	fn_006d86d0	WONAPI::GetCertOp	?fn_006d86d0@GetCertOp@WONAPI@@QAEHXZ	claim		none
+0x006d89e0	function	fn_006d89e0	WONAPI::GetCertOp	?fn_006d89e0@GetCertOp@WONAPI@@QAEHXZ	claim		none
 0x006d8b90	function	fn_006d8b90	WONAPI::GetCertOp				vtable
 0x006d8bc0	function	WONAPI::Auth2Certificate::~Auth2Certificate	WONAPI::Auth2Certificate				rtti
 0x006d96e0	function	WONAPI::AuthCertificateBase::AuthCertificateBase	WONAPI::AuthCertificateBase				rtti
-0x006d9740	function	fn_006d9740					none
+0x006d9740	function	fn_006d9740	WONAPI::GetCertOp	?fn_006d9740@GetCertOp@WONAPI@@QAEHAAVfn_006e19b0_object@@@Z	claim		none
 0x006d9870	function	fn_006d9870	WONAPI::GetCertOp				vtable
-0x006d9a90	function	fn_006d9a90					none
+0x006d9a90	function	fn_006d9a90		??0fn_006d9a90_object@@QAE@XZ	claim		none
 0x006d9b10	function	fn_006d9b10					none
-0x006d9b20	function	fn_006d9b20					none
-0x006d9e60	function	fn_006d9e60					none
-0x006da080	function	fn_006da080					none
-0x006da2e0	function	fn_006da2e0					none
-0x006da560	function	fn_006da560					none
+0x006d9b20	function	fn_006d9b20		?fn_006d9b20@fn_006d9a90_object@@QAEHAAVfn_006e19b0_object@@AAVtRef_006e15b0@@@Z	claim		none
+0x006d9e60	function	fn_006d9e60		?fn_006d9e60@fn_006d9a90_object@@QAEHAAVtRef_006e15b0@@@Z	claim		none
+0x006da080	function	fn_006da080		?fn_006da080@fn_006d9a90_object@@QAEHAAVfn_006e19b0_object@@@Z	claim		none
+0x006da2e0	function	fn_006da2e0		??0fn_006ed560_object@@QAE@ABV0@@Z	claim		none
+0x006da560	function	fn_006da560		?fn_006da560@fn_006d9a90_object@@QAE?AVtRef_006e15b0@@PAVfn_006d7360_owner@@HE@Z	claim		none
 0x006da6f0	function	fn_006da6f0					none
 0x006da830	function	WONAPI::PeerAuthOp::PeerAuthOp	WONAPI::PeerAuthOp				rtti
 0x006da960	function	WONAPI::PeerAuthOp::scalar_deleting_destructor	WONAPI::PeerAuthOp				rtti
 0x006da980	function	fn_006da980					none
 0x006daac0	function	WONAPI::PeerAuthOp::~PeerAuthOp	WONAPI::PeerAuthOp				rtti
 0x006dac40	function	fn_006dac40	WONAPI::PeerAuthOp				vtable
-0x006dae50	function	fn_006dae50					none
+0x006dae50	function	fn_006dae50		?fn_006dae50@fn_006e0520_owner@@QAE_NH@Z	claim		none
 0x006dae70	function	fn_006dae70					none
 0x006daf10	function	fn_006daf10					none
 0x006db040	function	fn_006db040					none
@@ -19267,8 +19267,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006db960	function	WONAPI::MsgTransform::~MsgTransform	WONAPI::MsgTransform				rtti
 0x006db9c0	function	WONAPI::MsgTransform::~MsgTransform	WONAPI::MsgTransform				rtti
 0x006db9d0	thunk	fn_006db9d0	WONAPI::PeerAuthOp				vtable
-0x006db9e0	function	fn_006db9e0					none
-0x006dbaf0	function	fn_006dbaf0					none
+0x006db9e0	function	fn_006db9e0		?fn_006db9e0@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z	callers		none
+0x006dbaf0	function	fn_006dbaf0		??0?$SmartPtr@VRefCount@WONAPI@@@WONAPI@@QAE@ABV01@@Z	callers		none
 0x006dbb20	function	std::vector<unsigned_char,std::allocator<unsigned_char>_>::vector<unsigned_char,std::allocator<unsigned_char>_>	std::vector<unsigned_char,std::allocator<unsigned_char>_>	??0?$vector@GV?$allocator@G@std@@@std@@QAE@ABV?$allocator@G@1@@Z	mangled		mangled
 0x006dbb40	function	fn_006dbb40					none
 0x006dbbb0	function	fn_006dbbb0					none
@@ -19293,7 +19293,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006dc680	function	std::_Tree<tSmartPtr<tLanguageTag>,tSmartPtr<class_tLanguageTag>,std::set<tSmartPtr<tLanguageTag>,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::iterator::_Inc	std::_Tree<tSmartPtr<tLanguageTag>,tSmartPtr<class_tLanguageTag>,std::set<tSmartPtr<tLanguageTag>,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tSmartPtr<tLanguageTag>_>,std::allocator<tSmartPtr<tLanguageTag>_>_>::iterator	?_Inc@iterator@?$_Tree@V?$tSmartPtr@VtLanguageTag@@@@V1@U_Kfn@?$set@V?$tSmartPtr@VtLanguageTag@@@@U?$less@V?$tSmartPtr@VtLanguageTag@@@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@3@@std@@U?$less@V?$tSmartPtr@VtLanguageTag@@@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAEXXZ	mangled		mangled
 0x006dc6d0	function	fn_006dc6d0					none
 0x006dc700	function	fn_006dc700					none
-0x006dc760	function	fn_006dc760					none
+0x006dc760	function	fn_006dc760		??0?$SmartPtr@Vfn_006d5300_item@@@WONAPI@@QAE@PAVfn_006d5300_item@@@Z	callers		none
 0x006dc790	function	fn_006dc790					none
 0x006dc870	function	fn_006dc870		?erase@?$_Tree@Ufn_006dbd80_Value@@U1@U_Kfn@?$set@Ufn_006dbd80_Value@@U?$less@Ufn_006dbd80_Value@@@std@@V?$allocator@Ufn_006dbd80_Value@@@3@@std@@U?$less@Ufn_006dbd80_Value@@@4@V?$allocator@Ufn_006dbd80_Value@@@4@@std@@QAE?AViterator@12@V312@@Z	claim		none
 0x006dcc50	function	fn_006dcc50		?fn_006dcc50@fn_006dcc50_Tree@@QAE?AViterator@?$_Tree@Ufn_006dbd80_Value@@U1@U_Kfn@?$set@Ufn_006dbd80_Value@@U?$less@Ufn_006dbd80_Value@@@std@@V?$allocator@Ufn_006dbd80_Value@@@3@@std@@U?$less@Ufn_006dbd80_Value@@@4@V?$allocator@Ufn_006dbd80_Value@@@4@@std@@V234@0@Z	claim		none
@@ -19303,7 +19303,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006dce50	function	fn_006dce50		?fn_006dce50@fn_006dce50_owner@@QAEXXZ	claim		none
 0x006dcea0	function	fn_006dcea0					none
 0x006dced0	function	fn_006dced0		?fn_006dced0@fn_006dced0_owner@@QAEXXZ	claim		none
-0x006dcf20	function	fn_006dcf20					none
+0x006dcf20	function	fn_006dcf20		?fn_006dcf20@@YAPADPADPBDI@Z	callers		none
 0x006dcf50	function	fn_006dcf50					none
 0x006dcfa0	function	std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::max_size	std::basic_string<char,std::char_traits<char>,std::allocator<char>_>	?max_size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	mangled		mangled
 0x006dcfb0	function	std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>::_Eos	std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>	?_Eos@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z	mangled		mangled
@@ -19322,7 +19322,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006dde20	function	std::_Tree<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const_,std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>_>,std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::_Kfn,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::iterator::_Dec	std::_Tree<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_const_,std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>_>,std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>,std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::_Kfn,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>_>::iterator	?_Dec@iterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ	mangled		mangled
 0x006dde80	function	fn_006dde80		?fn_006dde80@fn_006dde80_Iterator@@QAEXXZ	claim		none
 0x006ddee0	function	fn_006ddee0					none
-0x006de0c0	function	fn_006de0c0					none
+0x006de0c0	function	fn_006de0c0		?fn_006de0c0@@YAXPAUvalue_type@fn_006d3290_tree@@ABU12@@Z	callers		none
 0x006de100	function	fn_006de100					none
 0x006de240	function	fn_006de240					none
 0x006de310	function	tSmartPtr<tLanguageTag>::`scalar_deleting_destructor'	tSmartPtr<tLanguageTag>	??_G?$tSmartPtr@VtLanguageTag@@@@QAEPAXI@Z	mangled		mangled
@@ -19440,31 +19440,31 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e1eb0	function	fn_006e1eb0					none
 0x006e1f60	function	fn_006e1f60					none
 0x006e1f90	function	fn_006e1f90					none
-0x006e2190	function	fn_006e2190					none
-0x006e22f0	function	fn_006e22f0					none
+0x006e2190	function	fn_006e2190		?fn_006e2190@fn_006e1db0_object@@QAEJABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVfn_006ee3d0_result@@@Z	claim		none
+0x006e22f0	function	fn_006e22f0		?fn_006e22f0@fn_006e1db0_object@@QAE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@JJ@Z	claim		none
 0x006e2330	function	fn_006e2330	WONAPI::RegKey				vtable
 0x006e2370	function	fn_006e2370	WONAPI::RegKey				vtable
-0x006e23c0	function	fn_006e23c0		?fn_006e23c0@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	callers		none
-0x006e24f0	function	AsciiToWide		?AsciiToWide@@YAPAGPAGPBDI@Z	mangled		mangled
+0x006e23c0	function	fn_006e23c0		?fn_006e23c0@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	claim		none
+0x006e24f0	function	AsciiToWide		?AsciiToWide@@YAPAGPAGPBDI@Z	claim		claim
 0x006e2520	function	fn_006e2520					none
-0x006e2670	function	fn_006e2670					none
-0x006e26f0	function	fn_006e26f0					none
-0x006e2740	function	fn_006e2740					none
-0x006e2750	function	fn_006e2750					none
-0x006e2760	function	fn_006e2760		?fn_006e2760@@YAXPAVfn_006e0520_owner@@K@Z	callers		none
+0x006e2670	function	fn_006e2670		?fn_006e2670@@YAX_N@Z	claim		none
+0x006e26f0	function	fn_006e26f0		?fn_006e26f0@@YAXXZ	claim		none
+0x006e2740	function	fn_006e2740		?fn_006e2740@@YAXXZ	callers		none
+0x006e2750	function	fn_006e2750		?fn_006e2750@@YAKXZ	callers		none
+0x006e2760	function	fn_006e2760		?fn_006e2760@@YAXPAVfn_006e0520_owner@@K@Z	claim		none
 0x006e2790	function	fn_006e2790					none
-0x006e27b0	function	fn_006e27b0					none
+0x006e27b0	function	WONAPI::TimerThread::TimerThread	WONAPI::TimerThread	??0TimerThread@WONAPI@@QAE@XZ	claim		claim
 0x006e28c0	function	WONAPI::TimerThread::scalar_deleting_destructor	WONAPI::TimerThread				rtti
-0x006e28e0	function	fn_006e28e0					none
+0x006e28e0	function	fn_006e28e0		??1fn_006e28e0_object@@QAE@XZ	claim		none
 0x006e2a10	function	WONAPI::TimerThread::~TimerThread	WONAPI::TimerThread				rtti
-0x006e2bd0	function	fn_006e2bd0					none
-0x006e2e90	function	fn_006e2e90					none
+0x006e2bd0	function	fn_006e2bd0		?fn_006e2bd0@TimerThread@WONAPI@@QAEXPAVfn_006e0520_owner@@K@Z	callers		none
+0x006e2e90	function	fn_006e2e90	WONAPI::TimerThread	?fn_006e2e90@TimerThread@WONAPI@@QAEXPAVfn_006e0520_owner@@@Z	claim		none
 0x006e3000	function	fn_006e3000		?FUN_006e3000@tObject_006e3000@@QAEXXZ	claim		none
 0x006e31b0	function	fn_006e31b0		?FUN_006e31b0@tObject_006e3000@@QAEKXZ	claim		none
 0x006e3200	function	fn_006e3200	WONAPI::TimerThread				vtable
 0x006e3240	function	fn_006e3240		?FUN_006e3240@tObject_006e3240@@QAEXXZ	claim		none
 0x006e3270	function	fn_006e3270		?FUN_006e3270@tObject_006e3240@@QAEXXZ	claim		none
-0x006e3280	function	WONAPI::WriteBuffer::WriteBuffer	WONAPI::WriteBuffer				rtti
+0x006e3280	function	WONAPI::WriteBuffer::WriteBuffer	WONAPI::WriteBuffer	??0WriteBuffer@WONAPI@@QAE@E@Z	callers		rtti
 0x006e32b0	function	WONAPI::WriteBuffer::scalar_deleting_destructor	WONAPI::WriteBuffer				rtti
 0x006e32d0	function	WONAPI::WriteBuffer::~WriteBuffer	WONAPI::WriteBuffer	??1WriteBuffer@WONAPI@@QAE@XZ	callers		rtti
 0x006e32f0	function	fn_006e32f0		?FUN_006e32f0@tObject_006e3240@@QAEXH@Z	claim		none
@@ -19494,7 +19494,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e3ba0	function	fn_006e3ba0					none
 0x006e3bc0	function	fn_006e3bc0		?FUN_006e3bc0@fn_006e45b0_tree@@QAE?AU?$pair@Viterator@fn_005d9441_tree@@_N@std@@ABUvalue_type@fn_005d9441_tree@@@Z	claim		none
 0x006e3c80	function	fn_006e3c80		?FUN_006e3c80@tObject_006e3c80@@QAE?AViterator@fn_005d9441_tree@@V23@@Z	claim		none
-0x006e3ca0	function	fn_006e3ca0					none
+0x006e3ca0	function	fn_006e3ca0		??0fn_006e3ca0_pair@@QAE@ABVfn_006e0700_ref@@ABK@Z	claim		none
 0x006e3ce0	function	std::list<tThread*,std::allocator<tThread*>_>::iterator::operator++	std::list<tThread*,std::allocator<tThread*>_>::iterator	??Eiterator@?$list@PAVtThread@@V?$allocator@PAVtThread@@@std@@@std@@QAE?AV012@H@Z	mangled		mangled
 0x006e3cf0	function	fn_006e3cf0		?FUN_006e3cf0@fn_0060ac82_tree@@QAE?AViterator@1@V21@ABUvalue@node@1@@Z	claim		none
 0x006e3f40	function	fn_006e3f40		?FUN_006e3f40@fn_005d9441_tree@@QAE?AU?$pair@Viterator@fn_005d9441_tree@@_N@std@@ABUvalue_type@1@@Z	claim		none
@@ -19518,44 +19518,44 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e4ff0	function	WONAPI::GetMOTDOp::GetMOTDOp	WONAPI::GetMOTDOp				rtti
 0x006e5190	function	WONAPI::GetMOTDOp::scalar_deleting_destructor	WONAPI::GetMOTDOp				rtti
 0x006e51b0	function	WONAPI::GetMOTDOp::~GetMOTDOp	WONAPI::GetMOTDOp				rtti
-0x006e5310	function	fn_006e5310					none
-0x006e5350	function	fn_006e5350					none
+0x006e5310	function	fn_006e5310		?fn_006e5310@fn_006e5310_object@@QAEXXZ	claim		none
+0x006e5350	function	fn_006e5350		?fn_006e5350@fn_005d6967_object@@QAEXPAVfn_006e5350_object@@H@Z	claim		none
 0x006e5410	function	fn_006e5410	WONAPI::GetMOTDOp				vtable
 0x006e5440	function	fn_006e5440	WONAPI::GetMOTDOp				vtable
-0x006e5790	function	fn_006e5790					none
+0x006e5790	function	fn_006e5790		?fn_006e5790@fn_005d6967_object@@QAE?AVfn_006e5790_result@@H@Z	claim		none
 0x006e58a0	function	WONAPI::HTTPGetOp::HTTPGetOp	WONAPI::HTTPGetOp				rtti
 0x006e5a10	function	WONAPI::HTTPGetOp::scalar_deleting_destructor	WONAPI::HTTPGetOp				rtti
 0x006e5a30	function	WONAPI::HTTPGetOp::~HTTPGetOp	WONAPI::HTTPGetOp				rtti
-0x006e5be0	function	fn_006e5be0					none
-0x006e5c50	function	fn_006e5c50					none
-0x006e5c70	function	fn_006e5c70					none
-0x006e5cf0	function	fn_006e5cf0					none
-0x006e5e90	function	fn_006e5e90					none
+0x006e5be0	function	fn_006e5be0		?fn_006e5be0@fn_006e5cf0_object@@QAEXPAVfn_006e0520_owner@@H@Z	claim		none
+0x006e5c50	function	fn_006e5c50		?fn_006e5c50@fn_006e5cf0_object@@QAE_NH@Z	claim		none
+0x006e5c70	function	fn_006e5c70		?fn_006e5c70@fn_006e5cf0_object@@QAE_NPBD@Z	claim		none
+0x006e5cf0	function	fn_006e5cf0		?fn_006e5cf0@fn_006e5cf0_object@@QAE_NPBD@Z	claim		none
+0x006e5e90	function	fn_006e5e90		?fn_006e5e90@fn_006e5cf0_object@@QAE_NPBD@Z	claim		none
 0x006e6050	function	fn_006e6050					none
-0x006e6460	function	fn_006e6460					none
+0x006e6460	function	fn_006e6460		?fn_006e6460@fn_006e5cf0_object@@QAE_NXZ	claim		none
 0x006e65a0	function	fn_006e65a0					none
 0x006e6ba0	function	fn_006e6ba0					none
-0x006e7160	function	fn_006e7160					none
+0x006e7160	function	fn_006e7160		?fn_006e7160@fn_006deec0_owner@@QAEXH@Z	claim		none
 0x006e7220	function	fn_006e7220					none
 0x006e7460	function	fn_006e7460	WONAPI::HTTPGetOp				vtable
-0x006e77a0	function	fn_006e77a0					none
-0x006e7910	function	fn_006e7910					none
-0x006e7ac0	function	fn_006e7ac0					none
+0x006e77a0	function	fn_006e77a0		?fn_006e77a0@fn_006e5cf0_object@@QAEXPAV1@@Z	claim		none
+0x006e7910	function	fn_006e7910		?fn_006e7910@fn_006e7ac0_object@@QAEXXZ	claim		none
+0x006e7ac0	function	fn_006e7ac0		?fn_006e7ac0@fn_006e7ac0_object@@QAEXXZ	claim		none
 0x006e7ae0	function	fn_006e7ae0	WONAPI::HTTPGetOp				vtable
 0x006e7d40	function	fn_006e7d40	WONAPI::HTTPGetOp				vtable
-0x006e7d90	function	fn_006e7d90					none
+0x006e7d90	function	fn_006e7d90		??0fn_006e7d90_object@@QAE@XZ	claim		none
 0x006e7e80	function	nTestSim::tSimulator::tSimulator	nTestSim::tSimulator	??0tSimulator@nTestSim@@QAE@XZ	claim		claim
-0x006e7e90	function	fn_006e7e90					none
-0x006e7f40	function	fn_006e7f40					none
-0x006e7fa0	function	fn_006e7fa0					none
-0x006e8090	function	fn_006e8090					none
-0x006e8490	function	fn_006e8490					none
-0x006e8500	function	fn_006e8500					none
+0x006e7e90	function	fn_006e7e90		?fn_006e7e90@fn_006e4ef0_tree@@QAE?AViterator@1@V21@0@Z	claim		none
+0x006e7f40	function	fn_006e7f40		?fn_006e7f40@fn_006e7f40_ref@@QAEPAVfn_006e0520_owner@@PAV2@@Z	claim		none
+0x006e7fa0	function	fn_006e7fa0		?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@ABV12@II@Z	claim		none
+0x006e8090	function	fn_006e8090		?fn_006e8090@fn_006e4ef0_tree@@QAE?AViterator@1@V21@@Z	claim		none
+0x006e8490	function	fn_006e8490		?fn_006e8490@fn_006e4ef0_tree@@QAEXPAUnode@1@@Z	claim		none
+0x006e8500	function	fn_006e8500		?fn_006e8500@fn_006e4ef0_tree@@QAEPAUfn_006e8520_node@@PAU2@D@Z	claim		none
 0x006e8520	function	fn_006e8520		?fn_006e8520@fn_006e8520_owner@@QAEXXZ	claim		none
 0x006e85a0	function	WONAPI::DirEntity::DirEntity	WONAPI::DirEntity				rtti
 0x006e8650	function	WONAPI::DirEntity::scalar_deleting_destructor	WONAPI::DirEntity				rtti
 0x006e8670	function	WONAPI::DirEntity::~DirEntity	WONAPI::DirEntity				rtti
-0x006e87b0	function	fn_006e87b0					none
+0x006e87b0	function	fn_006e87b0		?fn_006e87b0@fn_006e87b0_object@@QBE?AVfn_006cf2d0_object@@XZ	claim		none
 0x006e8800	function	fn_006e8800					none
 0x006e8810	function	fn_006e8810					none
 0x006e8820	function	fn_006e8820					none
@@ -19564,12 +19564,12 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006e8f90	function	WONAPI::GetDirOp::scalar_deleting_destructor	WONAPI::GetDirOp				rtti
 0x006e8fb0	function	WONAPI::ServerRequestOp::~ServerRequestOp	WONAPI::ServerRequestOp				rtti
 0x006e9190	function	fn_006e9190	WONAPI::GetDirOp				vtable
-0x006e9290	function	fn_006e9290					none
+0x006e9290	function	fn_006e9290		?fn_006e9290@fn_006e9b10_object@@QAEXXZ	claim		none
 0x006e9330	function	fn_006e9330	WONAPI::GetDirOp				vtable
 0x006e94f0	function	fn_006e94f0	WONAPI::GetDirOp				vtable
-0x006e9530	function	fn_006e9530					none
+0x006e9530	function	fn_006e9530		?fn_006e9530@fn_006e9530_list@@QAEXXZ	claim		none
 0x006e9590	function	fn_006e9590		?fn_006e9590@fn_006e9590_Tree@@QAE?AViterator@?$_Tree@Vfn_006e96a0_elem@@V1@U_Kfn@?$set@Vfn_006e96a0_elem@@U?$less@Vfn_006e96a0_elem@@@std@@V?$allocator@Vfn_006e96a0_elem@@@3@@std@@U?$less@Vfn_006e96a0_elem@@@4@V?$allocator@Vfn_006e96a0_elem@@@4@@std@@V234@0@Z	claim		none
-0x006e9640	function	fn_006e9640					none
+0x006e9640	function	fn_006e9640		?fn_006e9640@fn_006e9640_list@@QAE?AViterator@?$list@Vfn_006e9640_element@@V?$allocator@Vfn_006e9640_element@@@std@@@std@@V234@@Z	claim		none
 0x006e96a0	function	fn_006e96a0		?erase@?$_Tree@Vfn_006e96a0_elem@@V1@U_Kfn@?$set@Vfn_006e96a0_elem@@U?$less@Vfn_006e96a0_elem@@@std@@V?$allocator@Vfn_006e96a0_elem@@@3@@std@@U?$less@Vfn_006e96a0_elem@@@4@V?$allocator@Vfn_006e96a0_elem@@@4@@std@@QAE?AViterator@12@V312@@Z	claim		none
 0x006e9a80	function	fn_006e9a80		?fn_006e9a80@fn_006e9a80_Tree@@QAEXPAUfn_006e9a80_Node@@@Z	claim		none
 0x006e9ac0	function	fn_006e9ac0		?fn_006e9ac0@fn_006e9ac0_owner@@QAEXXZ	claim		none
@@ -19584,48 +19584,48 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ea086	function	fn_006ea086					none
 0x006ea0f0	function	fn_006ea0f0					none
 0x006ea9e0	function	fn_006ea9e0					none
-0x006eaa00	function	fn_006eaa00					none
-0x006eaa30	function	fn_006eaa30					none
-0x006eab50	function	fn_006eab50					none
-0x006eaba0	function	fn_006eaba0					none
-0x006eabe0	function	fn_006eabe0					none
-0x006eac10	function	fn_006eac10					none
-0x006eac90	function	fn_006eac90					none
+0x006eaa00	function	fn_006eaa00		?fn_006eaa00@@YAHPBUfn_006eaa00_object@@@Z	claim		none
+0x006eaa30	function	fn_006eaa30		?fn_006eaa30@@YA?AVfn_006eaa30_string@@HPAVfn_006f1d30_object@@@Z	claim		none
+0x006eab50	function	fn_006eab50		?fn_006eab50@@YA_NPBUfn_006eaa00_object@@H@Z	claim		none
+0x006eaba0	function	fn_006eaba0		?fn_006eaba0@@YAXPAUfn_006eaa00_object@@H@Z	claim		none
+0x006eabe0	function	fn_006eabe0		?fn_006eabe0@@YAXPAKPBKI@Z	claim		none
+0x006eac10	function	fn_006eac10		?fn_006eac10@fn_006eaa00_object@@QAEXHPBKH@Z	claim		none
+0x006eac90	function	fn_006eac90		?fn_006eac90@fn_006eaa00_object@@QAEXXZ	claim		none
 0x006eacb0	function	WONAPI::BigInteger::~BigInteger	WONAPI::BigInteger	??1BigInteger@WONAPI@@UAE@XZ	callers		rtti
 0x006eacd0	function	WONAPI::BigInteger::scalar_deleting_destructor	WONAPI::BigInteger				rtti
-0x006eacf0	function	fn_006eacf0					none
-0x006ead20	function	fn_006ead20					none
-0x006ead60	function	fn_006ead60					none
-0x006eaf60	function	fn_006eaf60					none
+0x006eacf0	function	fn_006eacf0		?fn_006eacf0@@YAXPAUfn_006eaa00_object@@PBU1@@Z	claim		none
+0x006ead20	function	fn_006ead20		?fn_006ead20@@YAXPAUfn_006eaa00_object@@H_N@Z	claim		none
+0x006ead60	function	fn_006ead60		?fn_006ead60@fn_006eaa00_object@@QBEHAAVfn_006eaa30_string@@@Z	claim		none
+0x006eaf60	function	fn_006eaf60		?fn_006eaf60@fn_006eaa00_object@@QAEXABVfn_006eaa30_string@@@Z	claim		none
 0x006eb040	function	fn_006eb040					none
-0x006eb060	function	fn_006eb060					none
-0x006eb080	function	fn_006eb080					none
-0x006eb140	function	fn_006eb140					none
-0x006eb200	function	fn_006eb200					none
-0x006eb2b0	function	fn_006eb2b0					none
-0x006eb310	function	fn_006eb310					none
-0x006eb380	function	fn_006eb380					none
-0x006eb5f0	function	fn_006eb5f0					none
-0x006eb610	function	fn_006eb610		?fn_006eb610@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	callers		none
-0x006eb6a0	function	fn_006eb6a0		?fn_006eb6a0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	callers		none
-0x006eb750	function	fn_006eb750					none
-0x006eb7a0	function	fn_006eb7a0					none
-0x006eb7d0	function	fn_006eb7d0					none
-0x006eb8d0	function	fn_006eb8d0					none
-0x006eb9b0	function	fn_006eb9b0					none
-0x006eba20	function	fn_006eba20					none
-0x006ebad0	function	fn_006ebad0					none
+0x006eb060	function	fn_006eb060		?fn_006eb060@@YAXPAUfn_006eaa00_object@@@Z	claim		none
+0x006eb080	function	fn_006eb080		?fn_006eb080@@YAHPAKPBK1HH@Z	claim		none
+0x006eb140	function	fn_006eb140		?fn_006eb140@@YAHPAKPBK1HH@Z	claim		none
+0x006eb200	function	fn_006eb200		?fn_006eb200@@YAXPAKPBK1HH@Z	callers		none
+0x006eb2b0	function	fn_006eb2b0		?fn_006eb2b0@@YAXPAKPBKKH@Z	claim		none
+0x006eb310	function	fn_006eb310		?fn_006eb310@@YAHPBK0HH@Z	claim		none
+0x006eb380	function	fn_006eb380		?fn_006eb380@@YAXPAK0PBK1HHH@Z	callers		none
+0x006eb5f0	function	fn_006eb5f0		?fn_006eb5f0@@YAHPBKH@Z	claim		none
+0x006eb610	function	fn_006eb610		?fn_006eb610@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
+0x006eb6a0	function	fn_006eb6a0		?fn_006eb6a0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
+0x006eb750	function	fn_006eb750		?fn_006eb750@@YAHPBUfn_006eaa00_object@@0@Z	claim		none
+0x006eb7a0	function	fn_006eb7a0		?fn_006eb7a0@@YAHPBUfn_006eaa00_object@@0@Z	claim		none
+0x006eb7d0	function	fn_006eb7d0		?fn_006eb7d0@@YAXPAUfn_006eaa00_object@@PBU1@H@Z	claim		none
+0x006eb8d0	function	fn_006eb8d0		?fn_006eb8d0@@YAXPAUfn_006eaa00_object@@PBU1@H@Z	claim		none
+0x006eb9b0	function	fn_006eb9b0		?fn_006eb9b0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
+0x006eba20	function	fn_006eba20		?fn_006eba20@@YAXAAVBigInteger@WONAPI@@ABV12@1_N@Z	claim		none
+0x006ebad0	function	fn_006ebad0		?fn_006ebad0@@YAXPAUfn_006eaa00_object@@PBU1@1@Z	claim		none
 0x006ebc60	function	WONAPI::ArithmeticException::scalar_deleting_destructor	WONAPI::ArithmeticException				rtti
-0x006ebc80	function	fn_006ebc80					none
-0x006ebde0	function	fn_006ebde0					none
-0x006ebff0	function	fn_006ebff0		?fn_006ebff0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	callers		none
-0x006ec1c0	function	fn_006ec1c0					none
-0x006ec4c0	function	fn_006ec4c0					none
-0x006ec5f0	function	fn_006ec5f0					none
-0x006ec680	function	fn_006ec680					none
-0x006ec7c0	function	fn_006ec7c0		?fn_006ec7c0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	callers		none
-0x006ec800	function	fn_006ec800					none
-0x006eca40	function	fn_006eca40		?fn_006eca40@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	callers		none
+0x006ebc80	function	WONAPI::ArithmeticException::ArithmeticException	WONAPI::ArithmeticException	??0ArithmeticException@WONAPI@@QAE@ABV01@@Z	claim		claim
+0x006ebde0	function	fn_006ebde0		?fn_006ebde0@@YAXPAUfn_006eaa00_object@@00PAK@Z	claim		none
+0x006ebff0	function	fn_006ebff0		?fn_006ebff0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
+0x006ec1c0	function	fn_006ec1c0		?fn_006ec1c0@@YAXPAVBigInteger@WONAPI@@0ABV12@1@Z	claim		none
+0x006ec4c0	function	fn_006ec4c0		?fn_006ec4c0@@YAXAAVBigInteger@WONAPI@@ABV12@111F@Z	callers		none
+0x006ec5f0	function	fn_006ec5f0		?fn_006ec5f0@@YAHAAVBigInteger@WONAPI@@ABV12@@Z	claim		none
+0x006ec680	function	fn_006ec680		?fn_006ec680@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
+0x006ec7c0	function	fn_006ec7c0		?fn_006ec7c0@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
+0x006ec800	function	fn_006ec800		?fn_006ec800@@YAXAAVBigInteger@WONAPI@@ABV12@111FH@Z	claim		none
+0x006eca40	function	fn_006eca40		?fn_006eca40@@YAXAAVBigInteger@WONAPI@@ABV12@1@Z	claim		none
 0x006ece30	function	fn_006ece30					none
 0x006ece40	function	fn_006ece40		?fn_006ece40@@YAXXZ	claim		none
 0x006ece80	function	fn_006ece80					none
@@ -19634,80 +19634,80 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ecee0	function	WONAPI::BigInteger::BigInteger	WONAPI::BigInteger	??0BigInteger@WONAPI@@QAE@ABV01@@Z	callers		rtti
 0x006ecf10	function	WONAPI::BigInteger::BigInteger	WONAPI::BigInteger				rtti
 0x006ecf60	function	WONAPI::BigInteger::BigInteger	WONAPI::BigInteger				rtti
-0x006ecf80	function	WONAPI::BigInteger::BigInteger	WONAPI::BigInteger				rtti
-0x006ed020	function	fn_006ed020					none
-0x006ed040	function	fn_006ed040					none
-0x006ed060	function	fn_006ed060					none
+0x006ecf80	function	WONAPI::BigInteger::BigInteger	WONAPI::BigInteger	??0BigInteger@WONAPI@@QAE@HAAVfn_006f1ae0_object@@@Z	callers		rtti
+0x006ed020	function	fn_006ed020		?fn_006ed020@BigInteger@WONAPI@@QAEAAV12@ABV12@@Z	callers		none
+0x006ed040	function	fn_006ed040		?fn_006ed040@BigInteger@WONAPI@@QBE_NH@Z	callers		none
+0x006ed060	function	fn_006ed060		?fn_006ed060@BigInteger@WONAPI@@QAEAAV12@H@Z	callers		none
 0x006ed080	function	fn_006ed080	WONAPI::BigInteger	?fn_006ed080@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
-0x006ed100	function	fn_006ed100					none
-0x006ed110	function	fn_006ed110					none
+0x006ed100	function	fn_006ed100		?fn_006ed100@BigInteger@WONAPI@@QBEHXZ	callers		none
+0x006ed110	function	fn_006ed110	WONAPI::BigInteger	?fn_006ed110@BigInteger@WONAPI@@QBE?AV12@ABV12@00F@Z	claim		none
 0x006ed1a0	function	fn_006ed1a0	WONAPI::BigInteger	?fn_006ed1a0@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
 0x006ed220	function	fn_006ed220	WONAPI::BigInteger	?fn_006ed220@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
 0x006ed2a0	function	fn_006ed2a0	WONAPI::BigInteger	?fn_006ed2a0@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
 0x006ed320	function	fn_006ed320	WONAPI::BigInteger	?fn_006ed320@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
 0x006ed3a0	function	fn_006ed3a0					none
-0x006ed3c0	function	fn_006ed3c0					none
-0x006ed3e0	function	fn_006ed3e0					none
-0x006ed400	function	fn_006ed400					none
-0x006ed480	function	fn_006ed480					none
-0x006ed510	function	fn_006ed510					none
+0x006ed3c0	function	fn_006ed3c0	WONAPI::BigInteger	?fn_006ed3c0@BigInteger@WONAPI@@QAEAAV12@F@Z	claim		none
+0x006ed3e0	function	fn_006ed3e0		?fn_006ed3e0@BigInteger@WONAPI@@QBE_NABV12@@Z	callers		none
+0x006ed400	function	fn_006ed400	WONAPI::BigInteger	?fn_006ed400@BigInteger@WONAPI@@QBE?AV12@AAH@Z	claim		none
+0x006ed480	function	fn_006ed480	WONAPI::BigInteger	?fn_006ed480@BigInteger@WONAPI@@QBE?AV12@ABV12@00F@Z	claim		none
+0x006ed510	function	fn_006ed510		??0fn_006ed560_object@@QAE@XZ	claim		none
 0x006ed560	function	fn_006ed560					none
-0x006ed860	function	fn_006ed860					none
+0x006ed860	function	fn_006ed860		?fn_006ed860@fn_006ed560_object@@QAEXPBKHPAKH@Z	claim		none
 0x006ed940	function	fn_006ed940					none
 0x006ede10	function	fn_006ede10					none
-0x006ee2e0	function	fn_006ee2e0					none
-0x006ee3d0	function	fn_006ee3d0					none
-0x006ee740	function	fn_006ee740					none
-0x006eead0	function	fn_006eead0					none
-0x006eec50	function	fn_006eec50					none
-0x006eed00	function	fn_006eed00					none
+0x006ee2e0	function	fn_006ee2e0		?fn_006ee2e0@fn_006ed560_object@@QAEXXZ	claim		none
+0x006ee3d0	function	fn_006ee3d0		?fn_006ee3d0@fn_006ed560_object@@QAE?AVfn_006ee3d0_result@@JJ@Z	claim		none
+0x006ee740	function	fn_006ee740		?fn_006ee740@fn_006ed560_object@@QAE?AVfn_006ee740_result@@PBEJ@Z	claim		none
+0x006eead0	function	fn_006eead0		?fn_006eead0@fn_006ed560_object@@QAE_NH@Z	claim		none
+0x006eec50	function	fn_006eec50		??0fn_006eed00_Object@@QAE@XZ	claim		none
+0x006eed00	function	fn_006eed00		??0fn_006eed00_Object@@QAE@PBEH_N@Z	claim		none
 0x006eede0	function	fn_006eede0					none
 0x006eedf0	function	fn_006eedf0		?fn_006eedf0@fn_006eedf0_owner@@QAEDXZ	claim		none
 0x006eee00	function	fn_006eee00		?fn_006eee00@fn_006eee00_owner@@QAEDXZ	claim		none
-0x006eee10	function	fn_006eee10					none
-0x006eef80	function	fn_006eef80					none
-0x006eefc0	function	fn_006eefc0					none
+0x006eee10	function	fn_006eee10		?fn_006eee10@fn_006eed00_Object@@QAE_NPBEH@Z	claim		none
+0x006eef80	function	fn_006eef80		?fn_006eef80@fn_006eef80_object@@QAEXXZ	claim		none
+0x006eefc0	function	fn_006eefc0		?fn_006eefc0@fn_006eed00_Object@@QAE_NPBEH@Z	claim		none
 0x006ef120	function	fn_006ef120					none
 0x006ef570	function	fn_006ef570					none
 0x006ef9c0	function	fn_006ef9c0					none
 0x006efb00	function	fn_006efb00					none
-0x006efe20	function	fn_006efe20					none
-0x006efff0	function	fn_006efff0					none
-0x006f00d0	function	fn_006f00d0					none
-0x006f0280	function	fn_006f0280					none
-0x006f0370	function	fn_006f0370					none
-0x006f0420	function	fn_006f0420					none
-0x006f04c0	function	fn_006f04c0					none
+0x006efe20	function	fn_006efe20		?fn_006efe20@fn_006eed00_Object@@QAE_NABVBigInteger@WONAPI@@PAV23@@Z	claim		none
+0x006efff0	function	fn_006efff0		?fn_006efff0@fn_006eed00_Object@@QAE_NABVBigInteger@WONAPI@@0AAV23@@Z	claim		none
+0x006f00d0	function	fn_006f00d0		?fn_006f00d0@fn_006eed00_Object@@QAE_NABVBigInteger@WONAPI@@00@Z	claim		none
+0x006f0280	function	fn_006f0280		??0fn_006f0280_object@@QAE@PBEH_N@Z	claim		none
+0x006f0370	function	fn_006f0370		?fn_006f0370@fn_006f04c0_object@@QAEEXZ	claim		none
+0x006f0420	function	fn_006f0420		?fn_006f0420@fn_006f0280_object@@QAEEXZ	claim		none
+0x006f04c0	function	fn_006f04c0		?fn_006f04c0@fn_006f04c0_object@@QAEDXZ	claim		none
 0x006f0520	function	fn_006f0520					none
-0x006f06b0	function	fn_006f06b0					none
-0x006f0760	function	fn_006f0760					none
-0x006f07b0	function	fn_006f07b0					none
-0x006f07e0	function	fn_006f07e0					none
-0x006f08e0	function	fn_006f08e0					none
+0x006f06b0	function	fn_006f06b0		?fn_006f06b0@fn_006f0280_object@@QAE_NAAVBigInteger@WONAPI@@@Z	claim		none
+0x006f0760	function	fn_006f0760		??0fn_006f0760_object@@QAE@XZ	claim		none
+0x006f07b0	function	fn_006f07b0		?fn_006f07b0@fn_006f0760_object@@QAEXXZ	claim		none
+0x006f07e0	function	fn_006f07e0		?fn_006f07e0@fn_006f0760_object@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	claim		none
+0x006f08e0	function	fn_006f08e0		?fn_006f08e0@fn_006f0760_object@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	claim		none
 0x006f0910	function	fn_006f0910					none
-0x006f0bd0	function	fn_006f0bd0					none
+0x006f0bd0	function	fn_006f0bd0		?fn_006f0bd0@fn_006f0760_object@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x006f0bf0	function	fn_006f0bf0					none
-0x006f0df0	function	fn_006f0df0					none
-0x006f0e30	function	fn_006f0e30					none
-0x006f0e70	function	fn_006f0e70					none
-0x006f0eb0	function	fn_006f0eb0					none
+0x006f0df0	function	fn_006f0df0		?fn_006f0df0@@YAKKKKKKHK@Z	claim		none
+0x006f0e30	function	fn_006f0e30		?fn_006f0e30@@YAKKKKKKHK@Z	claim		none
+0x006f0e70	function	fn_006f0e70		?fn_006f0e70@@YAKKKKKKHK@Z	claim		none
+0x006f0eb0	function	fn_006f0eb0		?fn_006f0eb0@@YAKKKKKKHK@Z	claim		none
 0x006f0ef0	function	fn_006f0ef0					none
 0x006f0f10	function	fn_006f0f10					none
-0x006f1980	function	fn_006f1980					none
-0x006f1a80	function	fn_006f1a80					none
-0x006f1ae0	function	fn_006f1ae0					none
-0x006f1ba0	function	fn_006f1ba0					none
-0x006f1d30	function	fn_006f1d30					none
-0x006f1f50	function	fn_006f1f50					none
-0x006f20b0	function	fn_006f20b0					none
-0x006f21b0	function	fn_006f21b0					none
+0x006f1980	function	fn_006f1980		?fn_006f1980@fn_006f0760_object@@QAEXXZ	claim		none
+0x006f1a80	function	fn_006f1a80		?fn_006f1a80@@YAXPBDHPAKHH@Z	claim		none
+0x006f1ae0	function	fn_006f1ae0		??0fn_006f1ae0_object@@QAE@XZ	claim		none
+0x006f1ba0	function	fn_006f1ba0		?fn_006f1ba0@fn_006f1ae0_object@@QAEXABV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@@Z	claim		none
+0x006f1d30	function	fn_006f1d30		?fn_006f1d30@fn_006f1ae0_object@@QAEXAAV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@@Z	claim		none
+0x006f1f50	function	fn_006f1f50		?fn_006f1f50@@YA?AV?$basic_string@EU?$char_traits@E@std@@V?$allocator@E@2@@std@@H@Z	claim		none
+0x006f20b0	function	fn_006f20b0		?fn_006f20b0@fn_006f1ae0_object@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J@Z	claim		none
+0x006f21b0	function	fn_006f21b0		?fn_006f21b0@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z	claim		none
 0x006f2270	function	fn_006f2270					none
-0x006f2290	function	fn_006f2290					none
-0x006f2360	function	fn_006f2360					none
+0x006f2290	function	fn_006f2290		?fn_006f2290@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z	claim		none
+0x006f2360	function	fn_006f2360		?fn_006f2360@@YAPAEPAEIABE@Z	callers		none
 0x006f23c0	function	fn_006f23c0					none
-0x006f2560	function	fn_006f2560					none
-0x006f25c0	function	fn_006f25c0					none
-0x006f2630	function	fn_006f2630					none
+0x006f2560	function	fn_006f2560		?fn_006f2560@fn_006f2560_object@@QAEXXZ	claim		none
+0x006f25c0	function	fn_006f25c0		?fn_006f25c0@fn_006f2560_object@@QAEXK@Z	claim		none
+0x006f2630	function	fn_006f2630		??0fn_006f2630_object@@QAE@H@Z	claim		none
 0x006f2670	function	WONAPI::WONAPIPumpThread::scalar_deleting_destructor	WONAPI::WONAPIPumpThread				rtti
 0x006f2690	function	WONAPI::Thread::~Thread	WONAPI::Thread				rtti
 0x006f26b0	function	fn_006f26b0	WONAPI::WONAPIPumpThread				vtable
@@ -19796,8 +19796,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006f5580	function	tOSVersion::IsWindows95	tOSVersion	?IsWindows95@tOSVersion@@QAE_NXZ	claim		claim
 0x006f55a0	function	tOSVersion::IsWindows98	tOSVersion	?IsWindows98@tOSVersion@@QAE_NXZ	claim		claim
 0x006f55c0	function	tOSVersion::_OS_InterlockedCompareExchange	tOSVersion	?_OS_InterlockedCompareExchange@tOSVersion@@CAJPAJJJ@Z	claim		claim
-0x006f55f0	function	fn_006f55f0					none
-0x006f5640	function	fn_006f5640		??0tThreadState@@QAE@W4eUse@0@@Z	callers		none
+0x006f55f0	function	fn_006f55f0		?fn_006f55f0@fn_006f55f0_object@@QAEXXZ	claim		none
+0x006f5640	function	tThreadState::tThreadState	tThreadState	??0tThreadState@@QAE@W4eUse@0@@Z	claim		claim
 0x006f5660	function	tThreadState::scalar_deleting_destructor	tThreadState	??_GtThreadState@@UAEPAXI@Z	claim		sdk
 0x006f5680	function	tThreadState::~tThreadState	tThreadState	??1tThreadState@@UAE@XZ	claim		claim
 0x006f5690	function	tThreadState::GetCurThreadState	tThreadState	?GetCurThreadState@tThreadState@@SAPAV1@XZ	claim		claim
@@ -19953,7 +19953,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006fc090	function	nDatabase::tDatabaseObject::StreamIn	nDatabase::tDatabaseObject	?StreamIn@tDatabaseObject@nDatabase@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x006fc140	function	nDatabase::tDatabaseObject::SQLFillInsertStream	nDatabase::tDatabaseObject	?SQLFillInsertStream@tDatabaseObject@nDatabase@@UAEXPAV?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	mangled		mangled
 0x006fc1f0	function	fn_006fc1f0	nDatabase::tDatabaseObject	?SQLFillUpdateStream@tDatabaseObject@nDatabase@@UAEXPAV?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	callers		vtable
-0x006fc200	function	fn_006fc200		?fn_006fc200@tDatabaseObject@nDatabase@@IAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V34@@Z	callers		none
+0x006fc200	function	fn_006fc200	nDatabase::tDatabaseObject	?fn_006fc200@tDatabaseObject@nDatabase@@IAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V34@@Z	claim		none
 0x006fc370	function	nDatabase::tDatabaseObject::SQLTableName	nDatabase::tDatabaseObject	?SQLTableName@tDatabaseObject@nDatabase@@UBEPBDXZ	claim		claim
 0x006fc3a0	function	nDatabase::tDatabaseObject::SQLFieldNames	nDatabase::tDatabaseObject	?SQLFieldNames@tDatabaseObject@nDatabase@@UBEPBDXZ	claim		claim
 0x006fc420	function	fn_006fc420		?fn_006fc420@@YAXXZ	claim		none
@@ -20196,7 +20196,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00705e10	function	std::deque<nDatabase::tDatabase::tLockInfo,std::allocator<nDatabase::tDatabase::tLockInfo>_>::push_back	std::deque<nDatabase::tDatabase::tLockInfo,std::allocator<nDatabase::tDatabase::tLockInfo>_>	?push_back@?$deque@VtLockInfo@tDatabase@nDatabase@@V?$allocator@VtLockInfo@tDatabase@nDatabase@@@std@@@std@@QAEXABVtLockInfo@tDatabase@nDatabase@@@Z	mangled		mangled
 0x00706010	function	std::deque<nDatabase::tDatabase::tLockInfo,std::allocator<nDatabase::tDatabase::tLockInfo>_>::iterator::operator*	std::deque<nDatabase::tDatabase::tLockInfo,std::allocator<nDatabase::tDatabase::tLockInfo>_>::iterator	??Diterator@?$deque@VtLockInfo@tDatabase@nDatabase@@V?$allocator@VtLockInfo@tDatabase@nDatabase@@@std@@@std@@QBEAAVtLockInfo@tDatabase@nDatabase@@XZ	mangled		mangled
 0x00706040	function	std::deque<nDatabase::tDatabase::tLockInfo,std::allocator<nDatabase::tDatabase::tLockInfo>_>::iterator::operator==	std::deque<nDatabase::tDatabase::tLockInfo,std::allocator<nDatabase::tDatabase::tLockInfo>_>::iterator	??8iterator@?$deque@VtLockInfo@tDatabase@nDatabase@@V?$allocator@VtLockInfo@tDatabase@nDatabase@@@std@@@std@@QBE_NABV012@@Z	mangled		mangled
-0x00706070	function	fn_00706070					none
+0x00706070	function	fn_00706070		??0?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@QAE@ABV01@@Z	claim		none
 0x007060e0	function	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>::insert	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>				mangled
 0x007061d0	function	fn_007061d0		?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@U_Kfn@?$map@JV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@2@U?$less@J@2@V?$allocator@V?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z	claim		none
 0x00706280	function	std::pair<long_const_,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>::pair<long_const_,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>	std::pair<long_const_,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>	??0?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@@std@@QAE@ABJABV?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@1@@Z	mangled		mangled
@@ -20275,7 +20275,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0070ac60	function	fn_0070ac60					none
 0x0070ac70	function	fn_0070ac70					none
 0x0070ac90	function	nDatabase::operator>>		??5nDatabase@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@std@@AAV12@AAVtBlock@tStreamDatabaseStorage@0@@Z	mangled		mangled
-0x0070b080	function	nDatabase::operator<<		??6nDatabase@@YAAAVtOutput@nDataStore@@AAV12@AAVtBlock@tStreamDatabaseStorage@0@@Z	mangled		mangled
+0x0070b080	function	nDatabase::operator<<		??6nDatabase@@YAAAVtOutput@nDataStore@@AAV12@AAVtBlock@tStreamDatabaseStorage@0@@Z	claim		claim
 0x0070b1b0	function	nDatabase::tStreamDatabaseStorage::tStreamDatabaseStorage	nDatabase::tStreamDatabaseStorage	??0tStreamDatabaseStorage@nDatabase@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	mangled		mangled
 0x0070b2e0	function	nDatabase::tStreamDatabaseStorage::`scalar_deleting_destructor'	nDatabase::tStreamDatabaseStorage	??_GtStreamDatabaseStorage@nDatabase@@UAEPAXI@Z	claim		mangled
 0x0070b300	function	std::map<nDatabase::tID,nDatabase::tStreamDatabaseStorage::tBlock,std::less<nDatabase::tID>,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>::~map<nDatabase::tID,nDatabase::tStreamDatabaseStorage::tBlock,std::less<nDatabase::tID>,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>	std::map<nDatabase::tID,nDatabase::tStreamDatabaseStorage::tBlock,std::less<nDatabase::tID>,std::allocator<nDatabase::tStreamDatabaseStorage::tBlock>_>	??1?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@std@@QAE@XZ	mangled		mangled
@@ -21315,7 +21315,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00737280	function	_memchr		_memchr	callers		fid
 0x00737325	function	fn_00737325		_fclose	callers		none
 0x00737356	function	__fclose_lk					fid
-0x007373a2	function	exception::exception	exception				rtti
+0x007373a2	function	exception::exception	exception	??0exception@@QAE@XZ	callers		rtti
 0x007373b3	function	exception::scalar_deleting_destructor	exception				rtti
 0x007373cf	function	exception::exception	exception	??0exception@@QAE@ABQBD@Z	callers		sdk
 0x0073740c	function	exception::exception	exception	??0exception@@QAE@ABV0@@Z	callers		sdk
@@ -22419,7 +22419,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0075a240	function	tFontDraw::mDrawString	tFontDraw	?mDrawString@tFontDraw@@SAXIJPAXABUtGLRectI@@HHIPBGAAVtUniFont@@HW4eFontDrawFmt@1@PAU2@EH@Z	claim		claim
 0x0075a5e0	function	tString::mOSString	tString	?mOSString@tString@@QAEPADXZ	claim		claim
 0x0075a650	thunk	fn_0075a650					none
-0x0075a656	function	fn_0075a656					none
+0x0075a656	function	fn_0075a656		?fn_0075a656@@YAHPBDPAU_utimbuf@@@Z	callers		none
 0x0075a68d	function	fn_0075a68d					none
 0x0075a7c4	function	fn_0075a7c4					none
 0x0075a86e	function	fn_0075a86e					none
