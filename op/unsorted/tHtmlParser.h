@@ -161,7 +161,7 @@ public:
 	void	fn_00690900();
 	void	fn_006916f0( char size, int b );
 	void	fn_00691940( const tString &name );
-	// HYPOTHESIS: unclaimed; sets the color and keeps the old value, like fn_00691940.
+	// Sets the text color and keeps the old value, like fn_00691940.
 	void	fn_00691b70( int color );
 	// HYPOTHESIS: a parser member by its use of this; no caller is written yet.
 	void	fn_00691d80();
