@@ -1,6 +1,22 @@
 //	tActualPlayer.cpp: tActualPlayer (RTTI, vtable 0x007a0d4c); original file unknown.
 
 #include "unsorted/tActualPlayer.h"
+#include "unsorted/tBatterySystem.h"
+#include "unsorted/tCommunicationsOfficerSystem.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tHelmOfficerSystem.h"
+#include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/tProbeSystem.h"
+#include "unsorted/tScienceOfficerSystem.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShuttleBaySystem.h"
+#include "unsorted/tTransporterSystem.h"
+#include "unsorted/tWeaponsOfficerSystem.h"
+
+class fn_004a7639_Object;
+void fn_0048f689( fn_004a7639_Object *aObject );
 
 // FUNCTION: STARFLEETOP 0x004a203a
 void tActualPlayer::vfunction27()
@@ -12,6 +28,207 @@ void tActualPlayer::vfunction27()
 	field_0xdc.vfunction3(0);
 	field_0xe8.vfunction3(0);
 	field_0x3f4.vfunction3(0);
+}
+
+// HYPOTHESIS: not exact by one call (5 bytes): VC6 merges the call for field_0x604 with the last one
+// of the else arm, and the original keeps both. It keeps both here too when the radio shadows' call
+// names another symbol, so the original probably calls a function of their own that the linker folded
+// into 0x004a68e2; its name is not known.
+// FUNCTION: STARFLEETOP 0x004a20ad
+void tActualPlayer::fn_004a20ad( tEntityShip *aShip )
+{
+	m28 = aShip;
+	if (aShip)
+		field_0x2c = aShip->fID;
+	field_0xbe8 = 0;
+	field_0xbec = 0;
+	field_0xbf0 = 0;
+	field_0xbf4 = 0;
+	field_0xbf8 = 0;
+	field_0x7f8.fn_004a68e2(&field_0x18bc);
+	field_0x154.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction34());
+	{
+		tMinMaxFloat *value = ((tShipSystems *)aShip->field_ad4)->vfunction123();
+		field_0x40c.vfunction3(0);
+		field_0x400.fn_004a68e2(value);
+		field_0x40c.vfunction3(value);
+	}
+	field_0x424.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction35());
+	field_0x418.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction36());
+	field_0x430.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction41());
+	field_0x484.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction42());
+	field_0x490.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction42());
+	{
+		tMinMaxFloat *value = ((tShipSystems *)aShip->field_ad4)->vfunction37();
+		field_0x1b4.vfunction3(0);
+		field_0x1a8.fn_004a68e2(value);
+		field_0x1b4.vfunction3(value);
+	}
+	field_0x1c0.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction38());
+	field_0x34.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction27());
+	{
+		tMinMaxFloat *value = ((tShipSystems *)aShip->field_ad4)->vfunction28();
+		field_0x4c.vfunction3(0);
+		field_0x40.fn_004a68e2(value);
+		field_0x4c.vfunction3(value);
+	}
+	field_0x58.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction29());
+	{
+		tMinMaxFloat *value = ((tShipSystems *)aShip->field_ad4)->vfunction30();
+		field_0xb8.vfunction3(0);
+		field_0xac.fn_004a68e2(value);
+		field_0xb8.vfunction3(value);
+	}
+	{
+		tMinMaxFloat *value = ((tShipSystems *)aShip->field_ad4)->vfunction32();
+		field_0xdc.vfunction3(0);
+		field_0xc4.fn_004a68e2(value);
+		field_0xdc.vfunction3(value);
+	}
+	field_0xf4.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction33());
+	{
+		tMinMaxFloat *value = ((tShipSystems *)aShip->field_ad4)->vfunction126();
+		field_0xe8.vfunction3(0);
+		field_0xd0.fn_004a68e2(value);
+		field_0xe8.vfunction3(value);
+	}
+	field_0x148.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction131());
+
+	tIndividualShipSystemList *list = ((tShipSystems *)aShip->field_ad4)->vfunction147();
+	field_0x214.fn_004a68e2(&list->m4ec);
+	field_0x268.fn_004a68e2(&list->m4a4);
+	field_0x2bc.fn_004a68e2(&list->m538);
+	field_0x310.fn_004a68e2(&list->m45c);
+	field_0x364.fn_004a68e2(&list->m510);
+	field_0x370.fn_004a68e2(&list->m4c8);
+	field_0x37c.fn_004a68e2(&list->m55c);
+	field_0x388.fn_004a68e2(&list->m480);
+	field_0x394.fn_004a68e2(&list->m410);
+	{
+		tMinMaxFloat *value = &list->m434;
+		field_0x3f4.vfunction3(0);
+		field_0x3e8.fn_004a68e2(value);
+		field_0x3f4.vfunction3(value);
+	}
+
+	tShuttleBaySystem *bay = (tShuttleBaySystem *)((tShipSystems *)aShip->field_ad4)->vfunction89();
+	// What a shadow follows when the ship has no such system.
+	tValue<long> *none = &field_0x18a0;
+	field_0x4e0.fn_004a68e2(none);
+	if (bay)
+	{
+		field_0x4f8.fn_004a68e2(bay->vfunction102());
+		field_0x504.fn_004a68e2(bay->vfunction103());
+	}
+	else
+	{
+		field_0x4f8.fn_004a68e2(none);
+		field_0x504.fn_004a68e2(none);
+	}
+	field_0x510 = none;
+	field_0x73c = 0;
+	field_0x740 = 0;
+	field_0x121c = 0;
+
+	int i;
+	for (i = 0; i < 6; ++i)
+		field_0x804[i].fn_004a68e2(&field_0x18bc);
+	tTransporterSystem *transporters = (tTransporterSystem *)((tShipSystems *)aShip->field_ad4)->vfunction88();
+	if (transporters)
+	{
+		int count = transporters->fn_00455dac();
+		if (count > 6)
+			count = 6;
+		for (i = 0; i < count; ++i)
+		{
+			field_0x804[i].fn_004a68e2(transporters->fn_00455dcf(i));
+			field_0x804[i].fn_004a6c14(transporters->fn_00455db8(i));
+		}
+	}
+	field_0x514.fn_004a68e2(none);
+	fn_0048f689(0);
+
+	tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)aShip->field_ad4)->vfunction85();
+	if (sensors)
+	{
+		field_0x548.fn_004a68e2(&sensors->field_8c);
+		field_0x554.fn_004a68e2(&sensors->field_b0);
+		field_0x560.fn_004a68e2(&sensors->field_d4);
+		field_0x604.fn_004a68e2(&sensors->field_f8);
+	}
+	else
+	{
+		field_0x548.fn_004a68e2(&field_0x18bc);
+		field_0x554.fn_004a68e2(&field_0x18bc);
+	}
+	field_0x6c0.fn_004a68e2(((tShipSystems *)aShip->field_ad4)->vfunction31());
+
+	tTractorSystem *tractor = (tTractorSystem *)((tShipSystems *)aShip->field_ad4)->vfunction76();
+	if (tractor)
+		field_0x177c.fn_004a68e2(&tractor->field_a0);
+
+	tProbeSystem *probes = (tProbeSystem *)((tShipSystems *)aShip->field_ad4)->vfunction99();
+	if (probes)
+	{
+		field_0x7a4.fn_004a68e2(&probes->m_84);
+		field_0x7b0.fn_004a68e2(&probes->m_a0);
+	}
+	else
+	{
+		field_0x7a4.fn_004a68e2(none);
+		field_0x7b0.fn_004a68e2(&field_0x18bc);
+	}
+
+	tWeaponsOfficerSystem *weapons = (tWeaponsOfficerSystem *)((tShipSystems *)aShip->field_ad4)->vfunction79();
+	if (weapons)
+	{
+		field_0x748.fn_004a68e2(&weapons->field_d8);
+		field_0x798.fn_004a68e2(&weapons->field_b4);
+	}
+	else
+	{
+		field_0x748.fn_004a68e2(none);
+		field_0x798.fn_004a68e2(&field_0x18bc);
+	}
+
+	field_0x7bc.vfunction5(0.0f);
+	field_0x7bc.vfunction4(1.0f);
+	tScienceOfficerSystem *science = (tScienceOfficerSystem *)((tShipSystems *)aShip->field_ad4)->vfunction83();
+	if (science)
+	{
+		// The local decides the registers of the whole function: without it field_0x18a0's address
+		// does not stay in ebx.
+		float level = science->fn_0043c955();
+		field_0x7bc.vfunction3(level);
+	}
+	else
+		field_0x7bc.vfunction3(0.0f);
+
+	tCommunicationsOfficerSystem *communications = (tCommunicationsOfficerSystem *)((tShipSystems *)aShip->field_ad4)->vfunction81();
+	if (communications)
+	{
+		field_0x8ac.fn_004a68e2(&communications->field_c4);
+		field_0x8fc.fn_004a68e2(&communications->field_104);
+		field_0x94c.fn_004a68e2(&communications->field_144);
+	}
+
+	tHelmOfficerSystem *helm = (tHelmOfficerSystem *)((tShipSystems *)aShip->field_ad4)->vfunction80();
+	if (helm)
+		field_0x730.fn_004a68e2(&helm->field_100);
+
+	tEngineeringOfficerSystem *engineering = (tEngineeringOfficerSystem *)((tShipSystems *)aShip->field_ad4)->vfunction77();
+	if (engineering)
+	{
+		field_0x7e0.fn_004a68e2(&engineering->field_b4);
+		field_0x7ec.fn_004a68e2(&engineering->field_d8);
+	}
+	field_0x1ff8.vfunction4(1.0f);
+
+	tBatterySystem *battery = (tBatterySystem *)((tShipSystems *)aShip->field_ad4)->vfunction91();
+	if (battery)
+		field_0x520.fn_004a68e2(&battery->field_80);
+	else
+		field_0x520.fn_004a68e2(none);
 }
 
 // FUNCTION: STARFLEETOP 0x004a282c
@@ -247,7 +464,7 @@ public:
 	virtual void vfunction136();
 	virtual void vfunction137();
 	virtual void vfunction138();
-	virtual int vfunction139();
+	virtual tValue<long> *vfunction139();
 
 	// HYPOTHESIS: non-virtual methods called by vfunction17; their neighbours in the exe belong
 	// to tMaulerBeam, so the object may be one. The first returns a float.

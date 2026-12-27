@@ -9,6 +9,8 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tShadowValues.h"
 
+class tEntityShip;
+
 // RTTI and vtable 0x007a0ec0; the constructor at 0x004a0355 initializes m18.
 class tTransporterStat : public tValue<tTransData>
 {
@@ -60,14 +62,18 @@ public:
 	virtual void vfunction26();
 	virtual void vfunction27();
 
+	// HYPOTHESIS: a member, from its use of this: it follows a ship, making every shadow member a
+	// notifiee of the value it shows. It may be the body of vfunction4.
+	void fn_004a20ad( tEntityShip *aShip );
 	void fn_004a282c();
 
-	char field_0x2c[0x8];  // after tPlayerShadow (0x2c bytes); the first member starts at 0x34
+	int field_0x2c;  // the ship's ID (0x004a20ad); tPlayerShadow ends before it
+	char field_0x30[0x4];
 	tShadowFloat field_0x34;
 	tShadowFloat field_0x40;
 	tShadowDragBar field_0x4c;
 	tShadowGaugeStr field_0x58;
-	char field_0xac[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
+	tShadowFloat field_0xac;
 	tShadowFloat field_0xb8;
 	tShadowFloat field_0xc4;
 	tShadowFloat field_0xd0;
@@ -101,8 +107,8 @@ public:
 	tShadowInt field_0x4ec;
 	tShadowInt field_0x4f8;
 	tShadowInt field_0x504;
-	// HYPOTHESIS: an int; vfunction13 stores the result of the object's slot 138 here.
-	int field_0x510;
+	// 0x004a20ad stores field_0x18a0's address; vfunction13 the result of the object's slot 138.
+	tValue<long> *field_0x510;
 	tShadowInt field_0x514;
 	tShadowInt field_0x520;
 	char field_0x52c[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
