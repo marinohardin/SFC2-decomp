@@ -121,6 +121,10 @@ public:
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
+	// HYPOTHESIS: skips the rest of a tag, quoted values included, and its closing bracket.
+	void	fn_0068f440();
+	// HYPOTHESIS: reads an attribute's name; fn_0068f5c0 and fn_0068f630 pass the string to fill.
+	void	fn_0068f530( tString &name );
 	bool	fn_0068f660();
 	// HYPOTHESIS: reads a quoted value, from after the opening quote (fn_0068f480).
 	void	fn_0068f730();

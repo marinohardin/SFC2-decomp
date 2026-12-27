@@ -8,7 +8,7 @@
 #include "unsorted/tHtmlParser.h"
 #include "unsorted/fn_0068e4e0.h"
 
-// MATCH-ONLY: declared only, so that the library's _Construct (0x0068f390) stays a call.
+// MATCH-ONLY: declared ahead of its use, so that the library's _Construct (0x0068f390) stays a call.
 namespace std { template<> void _Construct( fn_0068ef40_Element* _P, const fn_0068ef40_Element& _V ); }
 
 // The library's vector::insert( iterator, size_type, const T& ) for the parsed page's links.
@@ -55,6 +55,35 @@ void fn_0068f050_use( std::vector<fn_0068ef40_Element> *v, const fn_0068ef40_Ele
 	(v->*insert)( v->end(), 1, value );
 }
 
+// The library's _Construct for the element of the parsed page's links.
+// FUNCTION: STARFLEETOP 0x0068f390
+template<> void std::_Construct( fn_0068ef40_Element* _P, const fn_0068ef40_Element& _V )
+{
+	new ((void *)_P) fn_0068ef40_Element( _V );
+}
+
+// FUNCTION: STARFLEETOP 0x0068f440
+void tHtmlParser::fn_0068f440()
+{
+	for ( ;; )
+	{
+		if ( *f_08 == '"' )
+		{
+			f_08++;
+			fn_0068f730();
+		}
+		else if ( *f_08 == '>' )
+		{
+			f_08++;
+			break;
+		}
+		else if ( !*f_08 )
+			break;
+		else
+			f_08++;
+	}
+}
+
 // HYPOTHESIS: skips an attribute's value: the equals sign, the value, quoted or not, and the spaces
 // around them.
 // FUNCTION: STARFLEETOP 0x0068f480
@@ -79,5 +108,60 @@ void tHtmlParser::fn_0068f480()
 			while ( *f_08 && *f_08 > ' ' && *f_08 != '>' )
 				f_08++;
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068f5c0
+bool tHtmlParser::fn_0068f5c0( tString &name )
+{
+	if ( name.mStrLen() )
+		name = "";
+	while ( *f_08 && *f_08 <= ' ' )
+		f_08++;
+	if ( *f_08 && *f_08 != '>' )
+	{
+		fn_0068f530( name );
+		return name.mStrLen() ? 1 : 0;
+	}
+	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0068f630
+void tHtmlParser::fn_0068f630( tString &value )
+{
+	if ( *f_08 == '"' )
+		fn_0068f6b0( value );
+	else
+		fn_0068f530( value );
+}
+
+// FUNCTION: STARFLEETOP 0x0068f660
+bool tHtmlParser::fn_0068f660()
+{
+	while ( *f_08 && *f_08 <= ' ' )
+		f_08++;
+	if ( *f_08 != '=' )
+		return false;
+	f_08++;
+	while ( *f_08 && *f_08 <= ' ' )
+		f_08++;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x0068f6b0
+void tHtmlParser::fn_0068f6b0( tString &name )
+{
+	while ( *f_08 && *f_08 != '>' && *f_08 != '"' )
+		f_08++;
+	if ( *f_08 == '"' )
+	{
+		f_08++;
+		while ( *f_08 && *f_08 != '>' && *f_08 != '"' )
+		{
+			name += *f_08;
+			f_08++;
+		}
+		if ( *f_08 == '"' )
+			f_08++;
 	}
 }

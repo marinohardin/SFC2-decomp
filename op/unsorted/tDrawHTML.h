@@ -16,6 +16,14 @@ struct fn_0068ef40_Element
 	tString	field_00;
 	tString	field_28;
 	char	field_50;
+
+	fn_0068ef40_Element() {}
+	// HYPOTHESIS: copies the two strings only, as its expansion in _Construct (0x0068f390) does.
+	fn_0068ef40_Element( const fn_0068ef40_Element &other )
+	{
+		field_00 = other.field_00;
+		field_28 = other.field_28;
+	}
 };
 
 struct fn_0068ef40_Allocator : public std::allocator<tString>
