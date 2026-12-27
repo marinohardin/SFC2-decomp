@@ -80,6 +80,206 @@ int fn_006d4b60_owner::fn_006d5240( int a1 )
 	return field_3c;
 }
 
+#include <list>
+#include <set>
+#include <time.h>
+
+#include "unsorted/fn_006dbd80_Value.h"
+#include "unsorted/fn_006dce00_owner.h"
+#include "unsorted/tLanguageTag.h"
+#include "unsorted/tObject_006e3640.h"
+
+// HYPOTHESIS: the tree 0x006dc870 erases one element of; the key's compare is not known.
+typedef std::set<fn_006dbd80_Value>::_Imp fn_006dc870_tree;
+template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P );
+
+// HYPOTHESIS: a counted object that notes at +0x10c8 when it was last used.
+class fn_006d5300_item : public fn_0046de63_Object
+{
+public:
+	int used() const { return field_10c8; }
+
+	char m_08[ 0x10c8 - 0x8 ];
+	int field_10c8;
+};
+
+// MATCH-ONLY: the template's instance for 0x006d54d0, which calls the constructor from a plain
+// pointer (0x006dc760) and tests an element for null only when it takes it out of the list: the
+// copy and the release come after the object was read, without a test.
+namespace WONAPI { template<> class SmartPtr< fn_006d5300_item >
+	{
+	public:
+		SmartPtr() : m_value( 0 ) {}
+		SmartPtr( fn_006d5300_item* value );	// 0x006dc760
+		SmartPtr( const SmartPtr& other )
+		{
+			::InterlockedIncrement( reinterpret_cast< LONG* >( other.m_value ) + 1 );
+			m_value = other.m_value;
+		}
+		SmartPtr( const tSmartPtr<tLanguageTag>& element )
+		{
+			fn_006d5300_item* value = *reinterpret_cast< fn_006d5300_item* const* >( &element );
+			m_value = value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0;
+		}
+		~SmartPtr() { reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63(); }
+		fn_006d5300_item* get() const { return m_value; }
+
+	private:
+		fn_006d5300_item* m_value;
+	};
+}
+
+// The list of those pointers; the original shares its elements' destructor (0x006de310).
+// MATCH-ONLY: the library's constructor and insert, by the copies the original calls.
+class fn_006dc700_list : public std::list< tSmartPtr<tLanguageTag> >
+{
+public:
+	void fn_006dc6d0( const std::allocator< tSmartPtr<tLanguageTag> >& _Al );
+	iterator fn_006dc700( iterator _P, const tSmartPtr<tLanguageTag>& _X );
+	void push_back( const tSmartPtr<tLanguageTag>& _X ) { fn_006dc700( end(), _X ); }
+};
+
+// HYPOTHESIS: the key is known by its size only.
+struct fn_006d5300_key
+{
+	char m_00[ 0x14 ];
+};
+
+// HYPOTHESIS: the objects kept for one key, and when they were last asked for.
+// MATCH-ONLY: the list is raw memory, so that its constructor and destructor stay the calls.
+class fn_006d5300_entry
+{
+public:
+	fn_006d5300_entry()
+	{
+		items().fn_006dc6d0( std::allocator< tSmartPtr<tLanguageTag> >() );
+	}
+	~fn_006d5300_entry() { ( (tObject_006e3640 *)m_04 )->tObject_006e3640::~tObject_006e3640(); }
+	fn_006dc700_list& items() { return *(fn_006dc700_list *)m_04; }
+
+	int field_00;
+	char m_04[ sizeof( fn_006dc700_list ) ];
+};
+
+// HYPOTHESIS: the tree's value, a pair of the two.
+class fn_006d5300_value
+{
+public:
+	fn_006d5300_value( const fn_006d5300_key& key, const fn_006d5300_entry& entry );	// 0x006dcd00
+
+	fn_006d5300_key first;
+	fn_006d5300_entry second;
+};
+
+// MATCH-ONLY: the map's insert and find, by the copies the original calls.
+class fn_006d5300_tree : public fn_006dc870_tree
+{
+public:
+	_Pairib fn_006dc790( const fn_006d5300_value& _V );
+	iterator fn_006dfb90( const fn_006d5300_key& _Kv );
+	fn_006d5300_entry& operator[]( const fn_006d5300_key& _Kv )
+	{
+		iterator _P = fn_006dc790( fn_006d5300_value( _Kv, fn_006d5300_entry() ) ).first;
+		return ( (fn_006d5300_value&)*_P ).second;
+	}
+};
+
+// MATCH-ONLY: the library's iterator, whose step the original calls in the postfix form
+// (0x006dce00) and expands in the prefix form.
+class fn_006d5300_iterator : public fn_006dce00_owner
+{
+public:
+	fn_006dc870_tree::iterator& base() { return *(fn_006dc870_tree::iterator *)this; }
+	fn_006dc870_tree::iterator postfix()
+	{
+		fn_006dc870_tree::iterator _Tmp = base();
+		fn_006dce00();
+		return _Tmp;
+	}
+	void prefix()
+	{
+		if ( !_Ptr->_Right->_Isnil )
+		{
+			fn_006dce00_node* x = _Ptr->_Right;
+			while ( !x->_Left->_Isnil )
+				x = x->_Left;
+			_Ptr = x;
+		}
+		else
+		{
+			fn_006dce00_node* y;
+			while ( _Ptr == ( y = _Ptr->_Parent )->_Right )
+				_Ptr = y;
+			if ( _Ptr->_Right != y )
+				_Ptr = y;
+		}
+	}
+};
+
+// HYPOTHESIS: a store of objects by key, with the place where the next clean-up goes on. Whether
+// it is the class of the functions above is not known; only the lock at +8 is the same.
+class fn_006d5300_owner
+{
+public:
+	void fn_006d5300( const fn_006d5300_key& key, fn_006d5300_item* item );
+	WONAPI::SmartPtr< fn_006d5300_item > fn_006d54d0( const fn_006d5300_key& key );
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0x44 - 0x20 ];
+	fn_006d5300_tree field_44;
+	fn_006d5300_iterator field_58;
+};
+
+// Keeps an object under its key, and drops up to five keys not used for five minutes.
+// FUNCTION: STARFLEETOP 0x006d5300
+void fn_006d5300_owner::fn_006d5300( const fn_006d5300_key& key, fn_006d5300_item* item )
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( !item )
+		return;
+	fn_006d5300_entry& entry = field_44[ key ];
+	int now = time( 0 );
+	entry.field_00 = now;
+	entry.items().push_back( reinterpret_cast< const tSmartPtr<tLanguageTag>& >(
+		static_cast< const WONAPI::SmartPtr< fn_0046de63_Object >& >( WONAPI::SmartPtr< fn_0046de63_Object >( item ) ) ) );
+	for( int i = 0; i < 5; i++ )
+	{
+		if( field_58.base() == field_44.end() )
+		{
+			field_58.base() = field_44.begin();
+			break;
+		}
+		if( now - ( (fn_006d5300_value&)*field_58.base() ).second.field_00 > 300 )
+			field_44.erase( field_58.postfix() );
+		else
+			field_58.prefix();
+	}
+}
+
+// Takes an object used within the last five minutes from those kept under a key; the older ones
+// before it are dropped.
+// FUNCTION: STARFLEETOP 0x006d54d0
+WONAPI::SmartPtr< fn_006d5300_item > fn_006d5300_owner::fn_006d54d0( const fn_006d5300_key& key )
+{
+	fn_006e0530_lock lock( &field_08 );
+	fn_006dc870_tree::iterator where = field_44.fn_006dfb90( key );
+	if( where == field_44.end() )
+		return WONAPI::SmartPtr< fn_006d5300_item >();
+	int now = time( 0 );
+	fn_006d5300_entry& entry = ( (fn_006d5300_value&)*where ).second;
+	entry.field_00 = now;
+	fn_006dc700_list::iterator i = entry.items().begin();
+	while( i != entry.items().end() )
+	{
+		WONAPI::SmartPtr< fn_006d5300_item > item( *i );
+		entry.items().erase( i++ );
+		if( now - item.get()->used() < 300 )
+			return item;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1c0-byte class, built by 0x006eed00 from
 // the 0x331-byte block of DER-encoded data at 0x00888b10 and a zero, and destroyed by 0x006d56b0.
 class fn_006eed00_Object

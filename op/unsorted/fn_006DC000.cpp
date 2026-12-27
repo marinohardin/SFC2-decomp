@@ -147,24 +147,24 @@ void fn_006dc4c0_owner::fn_006dc4c0()
 	}
 }
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dce00_node
-{
-	fn_006dce00_node* _Left;
-	fn_006dce00_node* _Parent;
-	fn_006dce00_node* _Right;
-	char value[0x24];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dce00_owner.h"
+// The iterator step's class is in the header above; empty lines keep the line numbers.
 
-class fn_006dce00_owner
-{
-public:
-	void fn_006dce00();
 
-	fn_006dce00_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d34a0 erases one element of; the subtree erase is
 // 0x006dd840. A second copy of 0x006d3880.
