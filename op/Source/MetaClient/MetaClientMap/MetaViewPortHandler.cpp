@@ -376,6 +376,33 @@ void tMetaClientMapPanel::fn_005e6091()
 	fn_004d3340( g_00876330 );
 }
 
+#include "unsorted/fn_005e48be_owner.h"
+#include "unsorted/fn_005e8fd2_vector.h"
+// MATCH-ONLY: the wrapper's Lock (0x0042c709) and the pointer's operator* (0x00604259) are folded; the types below name them by the symbols they are claimed with.
+template<> tSingleAccessWrapper< std::vector< int > >::iPtr tSingleAccessWrapper< std::vector< int > >::Lock();
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
+
+// HYPOTHESIS: fills in the hex at a position: its values under the keys 0 and 1, its position, its
+// type and the four words at +0x30, which hold floats here.
+#line 388
+// FUNCTION: STARFLEETOP 0x005e6131
+void tMetaClientMapPanel::fn_005e6131( int param_1, int param_2, long x, long y, long param_5, float param_6, float param_7, float param_8, float param_9 )
+{
+	tOptex::tGuard guard( &field_dc );
+	tSingleAccessWrapper< std::vector< int > >::iPtr hexes = ( (tSingleAccessWrapper< std::vector< int > >&) field_144 ).Lock();
+
+	tMetaMapNormalHex* hex = (tMetaMapNormalHex*) ( (fn_005e8fd2_vector&) *(tAccessPointer< int, int >&) hexes ).fn_005e8fd2( field_190 * y + x );
+	( (fn_005e48be_owner*) hex )->fn_005e48be( 0, param_1 );
+	( (fn_005e48be_owner*) hex )->fn_005e48be( 1, param_2 );
+	hex->field_18.fn_005b6b62( x, y );
+	hex->field_14 = fn_005e5957( param_5 );
+	*(float*) &hex->field_30 = param_6;
+	*(float*) &hex->field_34 = param_7;
+	*(float*) &hex->field_38 = param_8;
+	*(float*) &hex->field_3c = param_9;
+	( (tAccessPointer_0060422e&) hexes ).Done();
+}
+
 // FUNCTION: STARFLEETOP 0x005e620c
 void tMetaClientMapPanel::fn_005e620c( long x, long y, bool* changed )
 {
@@ -411,7 +438,7 @@ void tMetaClientMapPanel::fn_005e62c4( const fn_005ea9ce_elem& entry )
 	list.Done();
 }
 
-#line 414
+#line 442
 // HYPOTHESIS: removes the entries of the vector at +0x15c that have the position, the word at +0x4c
 // and the type (+0x14) of the one given.
 // FUNCTION: STARFLEETOP 0x005e63bd
