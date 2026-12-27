@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e4ef0_tree.h"
 #include "unsorted/fn_006e7f40_ref.h"

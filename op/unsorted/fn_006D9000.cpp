@@ -4,8 +4,19 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define FN_006EE3D0_RESULT_EXPANDED
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
+#include <string>
+
+// MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
+// where the header's _Tidy() is expanded.
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::allocator<wchar_t>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
+
 #include "unsorted/fn_006d4b60_owner.h"
 #include "unsorted/fn_006d5c50_owner.h"
 #include "unsorted/fn_006e19b0_object.h"

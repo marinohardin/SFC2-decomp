@@ -3,11 +3,51 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <string>
+// MATCH-ONLY: the library's assignment of text with its calls written out: 0x006e5e90 expands the first
+// _Tidy( true ) of _Grow and calls the claimed copy (0x005da20a) for the others; 0x006e5cf0 calls all
+// three, through assign.
+template<> inline std::string& std::string::operator=( const char* _S )
+{
+	size_type _N = _Tr::length( _S );
+	if ( max_size() < _N )
+		_Xlen();
+	_Len = 0;
+	if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+	{
+		if ( _N == 0 )
+		{
+			if ( _Ptr == 0 )
+				;
+			else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+				allocator.deallocate( _Ptr - 1, _Res + 2 );
+			else
+				--_Refcnt( _Ptr );
+			_Ptr = 0, _Len = 0, _Res = 0;
+			return ( *this );
+		}
+		_Copy( _N );
+	}
+	else if ( _N == 0 )
+	{
+		_Tidy( true );
+		return ( *this );
+	}
+	else if ( _MIN_SIZE < _Res || _Res < _N )
+	{
+		_Tidy( true );
+		_Copy( _N );
+	}
+	_Tr::copy( _Ptr, _S, _N );
+	_Eos( _N );
+	return ( *this );
+}
+
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_005d6967_object.h"
@@ -158,7 +198,7 @@ bool fn_006e5cf0_object::fn_006e5cf0( const char* url )
 		return false;
 	}
 	m_cc.assign( host, path - host );
-	m_dc = path;
+	m_dc.assign( path );
 	return true;
 }
 

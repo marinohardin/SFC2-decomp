@@ -4,12 +4,21 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 // MATCH-ONLY: here VC6 writes out the epilogue at each return in the first function of the file, and
 // shares one in the later ones, as the original's 0x006da080 does. The stream initializer that this
 // header defines is compiled before it.
 #include <iostream>
 #include <string>
 #include <string.h>
+
+// MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
+// where the header's _Tidy() is expanded.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
 
 // MATCH-ONLY: the value of npos, known to the compiler here: the exe has the literal -1 where VC6 reads
 // the header's npos from memory. selectany, as the header's own definition is.
@@ -30,6 +39,15 @@ template<> __forceinline void std::basic_string<unsigned char>::_Tidy( bool _Bui
 	else
 		_Ptr = 0, _Len = 0, _Res = 0;
 }
+
+// MATCH-ONLY: the byte string's traits' copy and _Eos, by the copies 0x006da2e0 calls; VC6 expands the
+// library's own there.
+unsigned char* fn_006dcf20( unsigned char* _X, const unsigned char* _Y, unsigned int _N );
+class fn_006dbff0_string
+{
+public:
+	void fn_006dbff0( unsigned int _N );
+};
 
 // MATCH-ONLY: the library's assign, with the c_str() of the copy written out: the original tests the
 // pointer in the register it then passes, which the header's form does not in 0x006da2e0.
@@ -55,8 +73,8 @@ template<> inline std::basic_string<unsigned char>& std::basic_string<unsigned c
 		const unsigned char* _S = _X._Ptr;
 		if( _S == 0 )
 			_S = _Nullstr();
-		_Tr::copy( _Ptr, _S + _P, _N );
-		_Eos( _N );
+		fn_006dcf20( _Ptr, _S + _P, _N );
+		reinterpret_cast< fn_006dbff0_string* >( this )->fn_006dbff0( _N );
 	}
 	return ( *this );
 }

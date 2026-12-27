@@ -7,6 +7,7 @@
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: erase of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
+#define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SocketOp_INLINE_CONSTRUCTOR
 #include <map>
 #include "unsorted/WONAPI__RecvCRMsgOp.h"
@@ -41,6 +42,14 @@ public:
 // copy the template would give.
 template<> __declspec( selectany ) const std::string::size_type std::string::npos = -1;
 
+// MATCH-ONLY: std::string's assign( string, pos, n ), claimed in unsorted/fn_00403000.cpp, called by address:
+// 0x006e77a0 expands it, 0x006e7910 calls it, and this unit must emit no copy.
+class fn_00403b49_string : public std::string
+{
+public:
+	std::string& fn_00403b49( const std::string& _X, size_type _P, size_type _M );
+};
+
 // MATCH-ONLY: leaves no code. Its call below takes a share of VC6's inline budget, so that the
 // string's _Eos stays a call, as in the original; what used that budget is not recovered.
 inline int fn_006e77a0_budget( const int* p )
@@ -71,7 +80,7 @@ void fn_006e5cf0_object::fn_006e77a0( fn_006e5cf0_object* other )
 inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::basic_string<char, std::char_traits<char>, std::allocator<char> >& _X )
 	: allocator( _X.allocator )
 {
-	_Tidy( false ), assign( _X, 0, npos );
+	_Tidy( false ), static_cast< fn_00403b49_string* >( this )->fn_00403b49( _X, 0, npos );
 }
 
 // Name from the exe's RTTI.
@@ -83,7 +92,10 @@ namespace WONAPI { class HTTPGetOp : public fn_006e5cf0_object
 		virtual ~HTTPGetOp();	// 0x006e5a30
 
 		// HYPOTHESIS: an inline setter: with a plain assignment 0x006e7910 differs in registers.
-		void fn_set_a4( const std::string& text ) { m_a4 = text; }
+		void fn_set_a4( const std::string& text )
+		{
+			static_cast< fn_00403b49_string& >( m_a4 ).fn_00403b49( text, 0, std::string::npos );
+		}
 	};
 }
 

@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define FN_006CF290_TEXT_MEMBERS
+#define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SocketOp_INLINE_CONSTRUCTOR
 #include <string>
 #include "unsorted/WONAPI__SocketOp.h"

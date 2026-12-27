@@ -3,9 +3,21 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
+#include <string>
+
+// MATCH-ONLY: the library's constructor from text, with the call of _Tidy( false ) that 0x006d1ad0 keeps
+// where the header's _Tidy() is expanded.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const char* _S, const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false ), assign( _S );
+}
+
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_006d2e00_tree.h"
