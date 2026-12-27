@@ -9,6 +9,7 @@
 #include "unsorted/tQBoxRectListEx.h"
 #include "unsorted/tGLRectI.h"
 #include "unsorted/sfcstreams.h"
+#include "unsorted/tSysMemSurf.h"
 
 // HYPOTHESIS: the class of the object the glue holds at +0x04 is not known; only its slot 46
 // (+0xb8), called with no argument, is used here.
@@ -67,6 +68,9 @@ public:
 extern unsigned char g_00c6982c;
 extern tQBoxRectListEx g_00c68c10;
 extern tTigerQ3BltPart g_00c68c68;
+extern tSysMemSurf g_00c68ba8;
+
+void gFileDeInit( void );
 
 // HYPOTHESIS: the types of the arguments.
 void fn_00673020( void *arg1, int arg2 );
@@ -186,6 +190,31 @@ bool tTigerQ3Glue::fn_00672b60( tApplication *app, int arg2, int arg3, int mode 
 	field_04[3] = arg3;
 	field_04[4] = mode;
 	return true;
+}
+
+// HYPOTHESIS: describes the surface at 0x00c68ba8 over the blit part's bits, in the pixel format
+// of id 2.
+// FUNCTION: STARFLEETOP 0x00672ed0
+void fn_00672ed0()
+{
+	static tGLPixFmt format( (tGLPixFmt::ePixFmtID)2 );
+	g_00c68ba8.mSetSurfaceDesc( format, g_00c68c68.field_18, g_00c68c68.field_1c, g_00c68c68.field_14,
+		g_00c68c68.field_10, 0, 0x100 );
+}
+
+// HYPOTHESIS: closes what 0x00672b60 opened.
+// FUNCTION: STARFLEETOP 0x00672f40
+void tTigerQ3Glue::fn_00672f40()
+{
+	if ( field_04[0] )
+	{
+		( (tMainStage *)field_04[0] )->vfunction38();
+		( (tMainStage *)field_04[0] )->vfunction41();
+		field_04[0] = 0;
+	}
+	gFileDeInit();
+	g_00c68c68.fn_00694490();
+	field_04[4] = 0;
 }
 
 // HYPOTHESIS: draws a frame: empties the list of rectangles, calls the held object, then draws
