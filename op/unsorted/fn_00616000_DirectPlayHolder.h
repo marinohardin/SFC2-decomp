@@ -66,14 +66,14 @@ public:
 	// IDirectPlay4::GetMessageQueue does for the messages still to be sent.
 	virtual long v38( unsigned long* pMessages, unsigned long* pBytes );
 
-	void fn_006160a0( int a, int b );
+	long fn_006160a0( int a, int b );
 	long fn_00616150( int a );
 	long fn_006161f0( int to, int from, const void* pData, unsigned long size, int flags, long type );
 	long fn_00616330( int from, int to, int flags, const void* pData, unsigned long size, int priority, int timeout, void* pContext, unsigned long* pMsgID );
 	// HYPOTHESIS: the fifth argument is never read (ret 0x14); its type is unknown.
 	long fn_00616470( long* pA, long* pB, void* pData, unsigned long* pSize, int unused );
 	long fn_00616540( fn_00613f80_Target* pTarget );
-	void fn_00616620( void* pDesc );
+	long fn_00616620( void* pDesc );
 	// HYPOTHESIS: a member that leaves this unread; the arguments' class is a guess from the
 	// shared name getter 0x0060f6d0.
 	fn_006166c0_Name fn_006166c0( c_004329af_entry* pShort, c_004329af_entry* pLong );
@@ -90,7 +90,7 @@ public:
 	void fn_00616c50( bool wait );
 	long fn_00616c80( unsigned long flags );
 	long fn_00616d30( int player, fn_00616d30_Data* pData );
-	void fn_00616e30( int player, fn_00616d30_Data* pData );
+	long fn_00616e30( int player, fn_00616d30_Data* pData );
 	// HYPOTHESIS: a true argument asks for the guaranteed caps (DPGETCAPS_GUARANTEED).
 	long fn_00616ee0( bool guaranteed, fn_00616ee0_Caps* pCaps );
 	unsigned long fn_00616fb0();

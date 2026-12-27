@@ -284,18 +284,23 @@ struct fn_00616d30_Data
 
 
 
+// HYPOTHESIS: here and in 0x00616620 and 0x00616e30 the catch path returns a result that is never
+// set; the original reads it from the first parameter's slot.
 // FUNCTION: STARFLEETOP 0x006160a0
-void fn_00616000_DirectPlayHolder::fn_006160a0( int a, int b )
+long fn_00616000_DirectPlayHolder::fn_006160a0( int a, int b )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
 			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
-		fDirectPlayObject->v7( a, b );
+		return fDirectPlayObject->v7( a, b );
 	}
-	catch ( ... )
+	catch ( fn_00616000_Error& e )
 	{
+		fn_006123b0( e.v1() );
 	}
+	return hr;
 }
 
 // FUNCTION: STARFLEETOP 0x00616150
@@ -425,18 +430,20 @@ long fn_00616000_DirectPlayHolder::fn_00616540( fn_00613f80_Target* pTarget )
 }
 
 // FUNCTION: STARFLEETOP 0x00616620
-void fn_00616000_DirectPlayHolder::fn_00616620( void* pDesc )
+long fn_00616000_DirectPlayHolder::fn_00616620( void* pDesc )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
 			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
-		fDirectPlayObject->SetSessionDesc( pDesc, 0 );
+		return fDirectPlayObject->SetSessionDesc( pDesc, 0 );
 	}
 	catch ( fn_00616000_Error& e )
 	{
 		fn_006123b0( e.v1() );
 	}
+	return hr;
 }
 
 // FUNCTION: STARFLEETOP 0x006166c0
@@ -649,18 +656,20 @@ long fn_00616000_DirectPlayHolder::fn_00616d30( int player, fn_00616d30_Data* pD
 }
 
 // FUNCTION: STARFLEETOP 0x00616e30
-void fn_00616000_DirectPlayHolder::fn_00616e30( int player, fn_00616d30_Data* pData )
+long fn_00616000_DirectPlayHolder::fn_00616e30( int player, fn_00616d30_Data* pData )
 {
+	long hr;
 	try
 	{
 		if ( fDirectPlayObject == 0 )
 			throw fn_00616000_Error( "fDirectPlayObject", fn_00619a20_Context() );
-		fDirectPlayObject->SetPlayerData( player, pData, sizeof( fn_00616d30_Data ), 2 );
+		return fDirectPlayObject->SetPlayerData( player, pData, sizeof( fn_00616d30_Data ), 2 );
 	}
 	catch ( fn_00616000_Error& e )
 	{
 		fn_006123b0( e.v1() );
 	}
+	return hr;
 }
 
 // The analysis ends this function before its catch block (0x00616f7c); the bytes up to there
