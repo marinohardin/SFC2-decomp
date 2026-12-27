@@ -30,6 +30,7 @@ public:
 	unsigned int left() const { return field_08 ? field_08->m_0c - field_0c : 0; }
 	bool fn_006d4340();
 	bool fn_006d43f0( fn_006efb00_object* target );
+	int fn_006d76e0( fn_006efb00_object* target );
 
 	// HYPOTHESIS: the second slot takes the block apart and says whether it could.
 	virtual void fn_vfunction0();

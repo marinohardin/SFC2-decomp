@@ -30,6 +30,7 @@ public:
 	void fn_006e0530(int);
 	void fn_006e05d0();
 	void fn_006e0700();
+	bool fn_006dae50(int a1);
 	fn_006e0520_owner* fn_addref();
 	void fn_release();
 	int fn_006e07f0(int, int);

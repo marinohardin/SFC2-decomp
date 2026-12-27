@@ -13,6 +13,7 @@
 #include "unsorted/fn_006ed560_object.h"
 #include "unsorted/fn_006eedf0_owner.h"
 #include "unsorted/tObject_006e3240.h"
+#include "unsorted/fn_0046de28_object.h"
 
 // HYPOTHESIS: an object with an expiry, taken from the one at +8 and shortened by +0x1c0, and a
 // second one at +0x10; the names, and the class of the member at +0x18 beyond its flag, are unknown.
@@ -78,6 +79,20 @@ bool fn_006d7690_owner::fn_006d7690( fn_006d43f0_object* object )
 	return false;
 }
 
+// Offers the block, split at the position, to the target.
+// HYPOTHESIS: not exact: the original tests the block once for the last two values it computes and
+// keeps the others in other registers; here each argument tests it again.
+// FUNCTION: STARFLEETOP 0x006d76e0
+int fn_006d43f0_object::fn_006d76e0( fn_006efb00_object* target )
+{
+	if( field_18 )
+	{
+		if( target->fn_006efb00( data(), used(), current(), left() ) )
+			return 1;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: a session that runs its messages through a keyed object. fn_006d5300_item of
 // fn_006D5000.cpp has its time of last use at the same place; whether it is that class is not known.
 class fn_006d7a50_owner
@@ -127,6 +142,12 @@ int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
 	reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33b0( (const void*)result.m00->m08, result.m00->m0c );
 	message = reinterpret_cast< tObject_006e3240& >( out ).FUN_006e3570();
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006d7fa0
+fn_0046de28_object::fn_0046de28_object()
+	: m10( 0 ), m14( 0 )
+{
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
