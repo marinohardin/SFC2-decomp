@@ -1,17 +1,17 @@
-//	fn_00715500_Object.h: the object at +0x7c of nSwitch::tDataHandler.
-// Evidence:  0x0071d090 forwards to its member 0x00715500 (original class unknown)
+//	fn_00715500_Object.h: nSwitch::tUniqueName as the callers of its assignment name it.
+// Evidence:  0x00715500 locks a tUniqueName's optex and copies its vector (nSwitch__tUniqueName.cpp)
 
 #ifndef fn_00715500_Object_h
 #define fn_00715500_Object_h 1
 
 #include "Common/BaseTypes.h"
 
-// HYPOTHESIS: the object at +0x7c is a class not recovered; this reduced declaration carries
-// only the member 0x00715500 that 0x0071d090 forwards to.
+// HYPOTHESIS: the class is nSwitch::tUniqueName and the member its operator=: the argument is the
+// address of the name to copy, the result the object's own address.
 class fn_00715500_Object
 {
 public:
-	void fn_00715500( int32u arg );
+	int fn_00715500( int32u arg );
 };
 
 #endif	// fn_00715500_Object_h

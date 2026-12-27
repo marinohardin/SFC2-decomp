@@ -35,21 +35,21 @@ inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
 	}
 	return buffer;
 }
-
+#include "unsorted/nSwitch__tPong.h"
 namespace nSwitch
 {
+// The class is in the header above; empty lines keep the line numbers.
 
-	// Name and base from the exe's RTTI, vftable 0x007bb678. No destructor is declared: the handler
-	// below stores no vftable before it calls the base's.
-	// HYPOTHESIS: 0x00714a90 is the thunk the deleting destructor calls to destroy the object.
-	class tPong : public nDataStore::tStreamable
-	{
-	public:
-		virtual void StreamOut( nDataStore::tOutput& output ) const;
-		virtual void StreamIn( nDataStore::tInput& input );
-		void fn_00714a90();
-		void* scalar_deleting_destructor(unsigned char flags);
-	};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00714aa0
 void* tPong::scalar_deleting_destructor(unsigned char flags)

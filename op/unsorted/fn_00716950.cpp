@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
+#define OPTEX_FILE "..\\Common\\Thread\\Optex.cpp"	// MATCH-ONLY: the inlined check names the original's file
+
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -20,3 +23,30 @@ void fn_007169b0()
 // FUNCTION: STARFLEETOP 0x007169f0
 // FUNCTION: STARFLEETOP 0x007169e0
 fn_0074d8ad_Object g_00c7fd98;
+
+#include "Common/Callback.h"
+#include "Common/Exceptions/Validate.h"
+#include "Common/OSVersion.h"
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/Optex.inl"
+#include "unsorted/nSwitch__tAddress.h"
+
+class fn_007134c0_Object;
+fn_007134c0_Object* fn_007134c0();
+
+namespace nSwitch
+{
+
+// MATCH-ONLY: the cast undoes the placeholder type 0x007134c0 is declared with; what it returns is
+// the switch's tThreadState (unsorted/fn_00713000.cpp).
+// FUNCTION: STARFLEETOP 0x00716a30
+tAddress::tAddress() :
+	field_14( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	field_28( -2 ),
+	field_2c( -1 ),
+	fTempAddress( false ),
+	field_34( NULL )
+{
+}
+
+}

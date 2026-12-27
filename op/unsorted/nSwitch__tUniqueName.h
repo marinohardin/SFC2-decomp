@@ -42,6 +42,10 @@ namespace nSwitch
 
 		// HYPOTHESIS: the ordering of the maps keyed by a name; 0x00715c00, by the trees that call it.
 		bool operator<( const tUniqueName& compare ) const;
+#ifdef UNIQUE_NAME_APPEND	// MATCH-ONLY: for the unit that defines it
+		// HYPOTHESIS: appends the characters of a string to the name.
+		void fn_007158e0( const char* text );
+#endif
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

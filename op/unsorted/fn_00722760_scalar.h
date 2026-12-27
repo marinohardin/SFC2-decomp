@@ -22,6 +22,14 @@ public:
 	}
 	// MATCH-ONLY: the scalar's conversion to its value, a call (0x007226f0) in 0x0071f3b0.
 	nSwitch::tSwitchDirectory::eShutdownMode fn_007226f0() const;
+	// MATCH-ONLY: the scalar's postfix step with the same SetVal, for 0x0071f640.
+	__forceinline long Step()
+	{
+		tResourceGuard::tGuard guard( fResourceGuard );
+		long prevValue = GetVal();
+		fn_00722760( (nSwitch::tSwitchDirectory::eShutdownMode)( prevValue + 1 ) );
+		return prevValue;
+	}
 };
 
 #endif	// fn_00722760_scalar_h

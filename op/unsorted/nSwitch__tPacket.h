@@ -21,10 +21,11 @@ public:
 
 	// The assertion texts of 0x00729480 call this member fAddress and read it from outside the class.
 	tAddress field_8;
-
-protected:
+	// HYPOTHESIS: public too; tSwitchDirectory::fn_00720250 hands both to a connection.
 	int32 field_50;
 	nDataStore::tBuffer field_54;
+
+protected:
 	bool field_6c;	// true when the constructor was given a buffer to copy
 }; }
 

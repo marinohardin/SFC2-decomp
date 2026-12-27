@@ -12,6 +12,7 @@
 namespace nSwitch { class tAddress::tStatusChangeInfo
 	{
 	public:
+		tStatusChangeInfo();	// 0x00716a10, which 0x007176f0 calls on a new object
 		tSmartPtr<tAddress> field_0;
 		int32 field_4;
 		int32 field_8;

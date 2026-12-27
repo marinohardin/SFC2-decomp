@@ -172,18 +172,18 @@ template<> inline tConstSmartPtr<nSwitch::tInterSwitchConnection>::tConstSmartPt
 	( (fn_007227b0_ptr*)this )->fn_007227b0_ptr::tConstSmartPtr( (const tLanguageTag*)pObject );
 }
 
-// MATCH-ONLY: the library's push_back, whose single-element insert (0x00720d50) the original calls;
-// VC6 would expand the library's own here. No symbol names the insert, so it is a member of a
-// class that adds nothing to the vector.
-class fn_00720d50_vector : public std::vector< tSmartPtr<nSwitch::tInterSwitchConnection> >
-{
-public:
-	iterator fn_00720d50( iterator _P, const tSmartPtr<nSwitch::tInterSwitchConnection>& _X );
-	void push_back( const tSmartPtr<nSwitch::tInterSwitchConnection>& _X )
-	{
-		fn_00720d50( end(), _X );
-	}
-};
+// The class is in unsorted/fn_00720d50_vector.h; empty lines keep the line numbers.
+#include "unsorted/fn_00720d50_vector.h"
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the pipe list's Lock and its pointer's Done are bodies the linker shares; the symbol
 // table names them for the job manager's list.
@@ -196,14 +196,14 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
-// MATCH-ONLY: the connection's slot 1 (vfunction2) with its first argument, the pointer to this object, under
-// the name of the shared constructor (0x007227b0).
-class fn_0071eb90_connection
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction2( tConstSmartPtr<tLanguageTag> param_1, int param_2 );
-};
+// The class is in unsorted/fn_0071eb90_connection.h; empty lines keep the line numbers.
+#include "unsorted/fn_0071eb90_connection.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0071eb90
 nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe ) :

@@ -3,12 +3,25 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
+// one in the later ones, as the original's 0x00717170 does. The stream initializer that this header
+// defines is compiled before it.
+#include <iostream>
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/Optex.inl"
 
-inline bool tOptex::TryEnter()
+// MATCH-ONLY: 0x00717580 calls the out-of-line copy of tOptex::TryEnter (0x00429785), which the other
+// functions expand. With the body on tOptex itself the unit would emit a second copy of it, so it
+// stands on a class that adds nothing to tOptex.
+class fn_00717170_optex : public tOptex
+{
+public:
+	bool TryEnter();
+};
+
+inline bool fn_00717170_optex::TryEnter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -66,7 +79,7 @@ inline void tOptex::Enter()
 		return;
 	}
 
-	if( TryEnter() )
+	if( static_cast< fn_00717170_optex* >( this )->TryEnter() )
 	{
 		return;
 	}
@@ -130,17 +143,24 @@ inline tOptex::tGuard::~tGuard()
 }
 
 #include "unsorted/fn_00717300_owner.h"
-// The class is in the header above; empty lines keep the line numbers.
+#define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
+#define SWITCH_ADDRESS_COPY	// MATCH-ONLY: declares 0x00717170
+#include "unsorted/nSwitch__tAddress.h"
 
+namespace nSwitch
+{
 
+// FUNCTION: STARFLEETOP 0x00717170
+void tAddress::fn_00717170( const tAddress& copy )
+{
+	tOptex::tGuard guard( &field_14 );
 
+	field_28 = copy.field_28;
+	field_2c = copy.field_2c;
+	fn_00717580( copy.fTempAddress );
+}
 
-
-
-
-
-
-
+}
 
 // FUNCTION: STARFLEETOP 0x00717300
 int32u fn_00717300_owner::fn_00717300() const
@@ -156,4 +176,173 @@ int32u fn_00717300_owner::fn_00717440() const
 	tOptex::tGuard guard( &field_14 );
 
 	return field_2c;
+}
+
+#include "Common/Callback.h"
+#include "Common/Thread/ThreadPool.h"
+#include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+
+// The SDK defines this copy constructor inline; the copy made for the callback expands it.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy )
+	: tConstSmartPtr<tnPtr>( copy )
+{}
+
+// MATCH-ONLY: the smart pointer assignment from a plain pointer, which the original inlines;
+// SmartPtr.h only declares it.
+template<>
+inline nSwitch::tAddress* tSmartPtr<nSwitch::tAddress>::operator=( nSwitch::tAddress* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+			fObject->Release();
+		if( pPtr )
+		{
+			fObject = pPtr;
+			fObject->AddRef();
+		}
+		else
+			fObject = NULL;
+	}
+	return fObject;
+}
+
+// MATCH-ONLY: the expanded tOptex::Enter that calls TryEnter, for the guard of 0x00717580.
+class fn_00717580_optex : public tOptex
+{
+public:
+	void Enter();
+};
+
+inline void fn_00717580_optex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			Wait();
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+#define GUARD_ENTER_OPTEX fn_00717580_optex
+#include "unsorted/fn_00429a18_guard.h"
+
+namespace nSwitch
+{
+
+// FUNCTION: STARFLEETOP 0x00717580
+void tAddress::fn_00717580( bool param_1 )
+{
+	fn_00429a18_guard guard( &field_14 );
+
+	if( fTempAddress == param_1 )
+	{
+		return;
+	}
+
+	fTempAddress = param_1;
+	fn_007176f0( NULL );
+}
+
+// HYPOTHESIS: queues a status change for one callback, or for every registered one when the
+// argument is 0; the thread pool hands each to the callback at +0x34.
+// FUNCTION: STARFLEETOP 0x007176f0
+void tAddress::fn_007176f0( tCallback< tStatusChangeInfo >* callback )
+{
+	tOptex::tGuard guard( &field_14 );
+
+	int32 status = fTempAddress ? 1 : 0;
+
+	if( callback != NULL )
+	{
+		tStatusChangeInfo* info = new tStatusChangeInfo;
+		info->field_0 = this;
+		info->field_4 = status;
+		info->field_8 = (int32)callback;
+		tThreadPool::Instance()->QueueWorkItem( field_34, (int32)info );
+	}
+	else
+	{
+		for( int32u i = 0; i < fNotifyCallbacks.size(); ++i )
+		{
+			tStatusChangeInfo* info = new tStatusChangeInfo;
+			info->field_0 = this;
+			info->field_4 = status;
+			info->field_8 = (int32)fNotifyCallbacks[i];
+			if( info->field_8 != 0 )
+			{
+				tThreadPool::Instance()->QueueWorkItem( field_34, (int32)info );
+			}
+		}
+	}
+}
+
+// HYPOTHESIS: the result is the address of a tStatusChangeInfo whose third word is the callback
+// to tell; it is destroyed here.
+// FUNCTION: STARFLEETOP 0x007178f0
+void tAddress::fn_007178f0( long result )
+{
+	tStatusChangeInfo* info = (tStatusChangeInfo*)result;
+
+	if( info->field_8 != 0 )
+	{
+		( (tCallback<tStatusChangeInfo>*)info->field_8 )->Callback( *info );
+	}
+
+	delete info;
+}
+
+// FUNCTION: STARFLEETOP 0x00717950
+bool tAddress::fn_00717950()
+{
+	tOptex::tGuard guard( &field_14 );
+
+	return fTempAddress;
+}
+
+// FUNCTION: STARFLEETOP 0x00717a90
+bool tAddress::fn_00717a90()
+{
+	fn_00429a18_guard guard( &field_14 );
+
+	if( field_28 == -2 || field_2c == -1 )
+	{
+		return false;
+	}
+
+	return true;
+}
+
 }
