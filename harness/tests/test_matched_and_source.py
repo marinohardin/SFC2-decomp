@@ -339,6 +339,26 @@ def test_a_deleting_destructor_is_read_from_its_name_or_symbol():
                           'name': 'tShip::scalar_deleting_destructor'}, '', 'FUN_00401000') == 'scalar'
 
 
+def test_the_adjustor_thunk_of_a_deleting_destructor_is_not_one():
+    # The number after the W is one digit, or letters ended by @.
+    for thunk in ('??_EtShip@@W7AEPAXI@Z', '??_EtShip@@WNE@AEPAXI@Z', '??_GtShip@@WBBA@AEPAXI@Z'):
+        assert deleting.kind({'symbol': thunk, 'name': 'tShip::vfunction2'}, '', 'fn_00401000') is None
+        assert deleting.kind(None, thunk, 'fn_00401000') is None
+    # A class template whose argument has a W4 enum type is no thunk.
+    assert deleting.kind({'symbol': '??_G?$tCall@W4eType@tItem@@@@UAEPAXI@Z'}) == 'scalar'
+
+
+def test_a_recorded_thunk_claim_still_reads_as_the_symbol_it_names(tmp_path):
+    # Once its score is recorded, the matched set holds the thunk's symbol; the claim must read
+    # the same as before.
+    thunk = '??_EtShip@@W7AEPAXI@Z'
+    p = tmp_path / 'ship.cpp'
+    p.write_text(f'// FUNCTION: STARFLEETOP 0x00401000 {thunk}\n\nint after;\n')
+    listing = f'; File ship.cpp\n{thunk} PROC NEAR\t; COMDAT\n\tsub\tecx, 8\n{thunk} ENDP\n'
+    kind = deleting.kind({'symbol': thunk, 'name': 'tShip::vfunction1'}, '', 'fn_00401000')
+    assert source.symbol_for_annotation(listing, str(p), 1, [], deleting=kind) == thunk
+
+
 def test_the_matched_set_alone_can_say_an_annotation_claims_a_deleting_destructor():
     # functions.csv has only a placeholder name and no mangled name; the matched-set entry
     # records ??_GtShip. The claim is the deleting destructor, as tools/manifest.py names the row,
