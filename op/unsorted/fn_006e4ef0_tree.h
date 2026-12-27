@@ -48,6 +48,54 @@ struct fn_006e4ef0_tree
 	iterator begin() { return iterator( _Lmost() ); }
 	iterator end() { return iterator( mHead ); }
 	int size() const { return mSize; }
+	// MATCH-ONLY: the library's colour, nil flag, _Min, _Max and rotations, for its erase 0x006e8090.
+	enum { _Red, _Black };
+	static char &_Color( node *n ) { return ( (fn_006e8520_node *)n )->_Color; }
+	static char &_Isnil( node *n ) { return ( (fn_006e8520_node *)n )->_Isnil; }
+	static node *_Max( node *n )
+	{
+		while( !_Isnil( _Right( n ) ) )
+			n = _Right( n );
+		return n;
+	}
+	static node *_Min( node *n )
+	{
+		while( !_Isnil( _Left( n ) ) )
+			n = _Left( n );
+		return n;
+	}
+	void _Lrotate( node *x )
+	{
+		node *y = _Right( x );
+		_Right( x ) = _Left( y );
+		if( _Left( y ) != mNil )
+			_Parent( _Left( y ) ) = x;
+		_Parent( y ) = _Parent( x );
+		if( x == _Root() )
+			_Root() = y;
+		else if( x == _Left( _Parent( x ) ) )
+			_Left( _Parent( x ) ) = y;
+		else
+			_Right( _Parent( x ) ) = y;
+		_Left( y ) = x;
+		_Parent( x ) = y;
+	}
+	void _Rrotate( node *x )
+	{
+		node *y = _Left( x );
+		_Left( x ) = _Right( y );
+		if( _Right( y ) != mNil )
+			_Parent( _Right( y ) ) = x;
+		_Parent( y ) = _Parent( x );
+		if( x == _Root() )
+			_Root() = y;
+		else if( x == _Right( _Parent( x ) ) )
+			_Right( _Parent( x ) ) = y;
+		else
+			_Left( _Parent( x ) ) = y;
+		_Right( y ) = x;
+		_Parent( x ) = y;
+	}
 	void _Freenode( node *n ) { mAllocator.deallocate( n, 1 ); }
 	void eraseNodes( node *root )
 	{
