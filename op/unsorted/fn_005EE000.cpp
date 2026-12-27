@@ -503,6 +503,9 @@ void fn_005ee1f6_owner::fn_005eeb64( const nStoredProcedureArguments::tReadyToPl
 	}
 }
 
+// The implicit copy constructor, emitted for 0x005eeb64's local copy of the request.
+// FUNCTION: STARFLEETOP 0x005eec60 ??0tReadyToPlayRequest@nStoredProcedureArguments@@QAE@ABV01@@Z
+
 // FUNCTION: STARFLEETOP 0x005eeca9
 void fn_005ee1f6_owner::fn_005eeca9( unsigned char value )
 {
