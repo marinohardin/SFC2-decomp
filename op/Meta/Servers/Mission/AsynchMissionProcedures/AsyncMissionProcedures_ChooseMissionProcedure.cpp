@@ -16,6 +16,8 @@
 #include "Switch/Switch.h"
 #include "unsorted/fn_0042b0fd_owner.h"
 #include "unsorted/fn_00483376_owner.h"
+#include "unsorted/fn_00488e86_owner.h"
+#include "unsorted/fn_0053ec2d_Object.h"
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0054340c_owner.h"
@@ -32,10 +34,12 @@
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
 #include "unsorted/nStoredProcedureArguments__tClearMissionEvent.h"
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "unsorted/nStoredProcedureArguments__tForfeitEvent.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
 #include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
+#include "unsorted/nStoredProcedureArguments__tSetMustPlayRequest.h"
 #include "unsorted/nStoredProcedureArguments__tToggleTimeRequest.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
@@ -44,6 +48,7 @@
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tTaskAssignTeams.h"
+#include "unsorted/tgPrefsPart.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
@@ -565,6 +570,41 @@ void nAsyncMissionProcedures::tChooseMission::fn_0057a08b( nDatabase::tID id )
 	fn_0057a0fd( id );
 }
 
+// HYPOTHESIS: takes the character with this ID out of its team, unless the prepared missions belong
+// to it: clears the ID in the team's slot and puts the slot among the open ones (+0x4e8).
+// MATCH-ONLY: the casts reach the function that clears the ID (0x006fa450, folded with
+// tgPrefsPart::mActivate) and the vector's push_back (0x00488e86) under the names the symbol table
+// has.
+// FUNCTION: STARFLEETOP 0x0057a0fd
+void nAsyncMissionProcedures::tChooseMission::fn_0057a0fd( nDatabase::tID id )
+{
+	if( id == field_580.GetCharacterID() )
+		return;
+
+	for( std::vector< tTeamInfo >::iterator team = field_340.field_0c.field_10.begin(); team != field_340.field_0c.field_10.end(); ++team )
+	{
+		if( id == team->field_60.field_0x1c )
+		{
+			( (tgPrefsPart&)team->field_60.field_0x1c ).tgPrefsPart::mActivate();
+			fn_0053ec2d_Object openSlot( team->field_60.field_0xc, true );
+			( (fn_00488e86_owner&)field_4e8 ).fn_00488e86( (int)&openSlot );
+			break;
+		}
+	}
+}
+
+// HYPOTHESIS: has the database set the must-play flag of a character.
+// MATCH-ONLY: the cast reaches 0x005d2d7e under the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x0057a1c7
+void nAsyncMissionProcedures::tChooseMission::fn_0057a1c7( nDatabase::tID id, bool param_2 )
+{
+	if( id.IsValid() )
+	{
+		nStoredProcedureArguments::tSetMustPlayRequest request( id, param_2 );
+		field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->fn_005d2d7e().Get(), 0x1c, &request );
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0057a272
 void nAsyncMissionProcedures::tChooseMission::fn_0057a272( std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator& position )
 {
@@ -578,6 +618,22 @@ void nAsyncMissionProcedures::tChooseMission::fn_0057a272( std::vector<tPolitica
 
 	nException::tValidationFailed failed( "0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 1063 );
 	failed.ReportException();
+}
+
+// Reports that the character with this ID forfeits the mission.
+// HYPOTHESIS: the two numbers of the prepared missions are the coordinates of the hex.
+// MATCH-ONLY: the casts reach the folded getter (0x006fd600), 0x0053f273 and 0x0053f27a under the
+// names the symbol table has.
+// FUNCTION: STARFLEETOP 0x0057a2d6
+void nAsyncMissionProcedures::tChooseMission::fn_0057a2d6( nDatabase::tID id )
+{
+	if( id.IsValid() )
+	{
+		fn_00404e8a( nLog::info, field_1e4 ) << "Forfeit character " << (int32u)( (tBaseException&)id ).tBaseException::GetFile() << nLog::report;
+
+		nStoredProcedureArguments::tForfeitEvent event( id, ( (fn_0053f25c_owner&)field_580 ).fn_0053f273(), ( (fn_0053f25c_owner&)field_580 ).fn_0053f27a() );
+		field_1c->fn_00714020( fn_005d27f1()->fn_005d2ff1().Get(), 4, &event );
+	}
 }
 
 // The character of the prepared missions with this ID, or NULL.

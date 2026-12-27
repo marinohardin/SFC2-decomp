@@ -63,7 +63,7 @@ protected:
 	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and
 	// the third by value.
 	void fn_00579ed9( const nDatabase::tID& id );
-	void fn_0057a1c7( nDatabase::tID id, int32 param_2 );
+	void fn_0057a1c7( nDatabase::tID id, bool param_2 );
 	void fn_0057a2d6( nDatabase::tID id );
 	// HYPOTHESIS: the results' types; 0x005788c0 hands each an ID by value and calls 0x0054340c on
 	// the character 0x0057a3c5 returns.
