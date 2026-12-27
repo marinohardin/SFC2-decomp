@@ -144,8 +144,8 @@ void fn_emit_0072c080( fn_0072c080_wrapper* wrapper )
 #include "unsorted/fn_0072b7c0_tree.h"
 #include "unsorted/fn_0072d250_type.h"
 
-// MATCH-ONLY: the library member claimed at 0x0072b7c0, by a name of its own: named as the library's, VC6 would emit a second copy here.
-struct fn_0072b7c0_owner { fn_0072b7c0_tree::iterator fn_0072b7c0( fn_0072b7c0_tree::iterator _P ); };
+
+
 
 struct fn_0072c210_impl : public fn_0072b7c0_tree
 {

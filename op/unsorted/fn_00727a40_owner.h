@@ -22,6 +22,12 @@ public:
 	operator iWrapper*() { return this; }
 };
 
+// MATCH-ONLY: a unit whose destructor expands ~tOptex may name another type of the same size here
+// (unsorted/fn_00727370.cpp).
+#ifndef FN_00727A40_OWNER_ADDRESSES
+#define FN_00727A40_OWNER_ADDRESSES fn_00727a40_addresses
+#endif
+
 // HYPOTHESIS: the owner is unknown. The member at +0x30 is a smart pointer to an object whose
 // tRefCount sits at +0xc; that the object is an nSwitch::tAddress is a guess from that offset.
 class fn_00727a40_owner
@@ -45,7 +51,7 @@ public:
 	// A member, not a base: neither the constructor nor the destructor stores a vftable.
 	nSwitch::tUniqueName	field_00;
 	tSmartPtr<nSwitch::tAddress>	m_30;
-	fn_00727a40_addresses	pad34;
+	FN_00727A40_OWNER_ADDRESSES	pad34;
 };
 
 // The size is the allocation's (0x00728c55).

@@ -153,15 +153,15 @@ void fn_0072d150_type::fn_0072d270()
 	destroy();
 }
 
-// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x4c bytes) stands for it.
-class fn_0072d3b0_elem
-{
-public:
-	int	m_0[19];
-	bool operator<( const fn_0072d3b0_elem & other ) const { return m_0[0] < other.m_0[0]; }
-};
+#include "unsorted/fn_0072d3b0_elem.h"
 
-typedef std::set<fn_0072d3b0_elem>::_Imp fn_0072d3b0_tree;
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's _Inc (<xtree>) as an inline specialization, so that the copy below
 // expands it; the header's own is defined out of the class and stays a call.
