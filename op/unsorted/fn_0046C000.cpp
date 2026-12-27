@@ -7,7 +7,7 @@
 #include "unsorted/fn_0046bc50_Object.h"
 #include "unsorted/tSurface.h"
 
-void __stdcall fn_0046beca( tSurface* surface, const tRect* clip, int color, const tRect* rect );
+#include "unsorted/fn_0046beca_call.h"
 
 
 // HYPOTHESIS: a member of the class of 0x0046b6ac: it calls 0x0046bf4d on the same object, then
@@ -23,8 +23,6 @@ void fn_0046b6ac_Object::fn_0046c055( tSurface* surface, const tRect* clip, int 
 // HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of m0c and the rectangles at 0x34,
 // 0x3c and 0x44; it draws the map when m0c is 1, or else the small rectangle, and keeps in m44
 // the one drawn.
-// HYPOTHESIS: partial: the original loads ecx with this before the call to 0x0046beca, so that is
-// a member of this class; it is claimed as a free __stdcall function. The rest is the same.
 // FUNCTION: STARFLEETOP 0x0046c0bd
 void fn_0046b6ac_Object::fn_0046c0bd( tSurface* surface, const tRect* clip )
 {
@@ -32,7 +30,9 @@ void fn_0046b6ac_Object::fn_0046c0bd( tSurface* surface, const tRect* clip )
 		fn_0046bf4d( surface, clip, (int)&m34 );
 		m44 = m34;
 		((fn_0046bc50_Object*)this)->fn_0046bc72( 1, (int)surface, (int)clip );
-		fn_0046beca( surface, clip, 0x7fff, &m34 );
+		fn_0046beca_call frame;
+		frame.plain = fn_0046beca;
+		(this->*frame.member)( surface, clip, 0x7fff, &m34 );
 		fn_0046bcbc( surface, clip );
 		((fn_0046bc50_Object*)this)->fn_0046bc50( (int)surface, (int)clip );
 	}

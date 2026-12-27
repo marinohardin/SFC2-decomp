@@ -443,3 +443,26 @@ void __stdcall fn_0046beca( tSurface* surface, const tRect* clip, int color, con
 	surface->fn_006757f0( color, rect->left, rect->bottom, rect->right, rect->bottom, 1, clip );
 	surface->fn_006757f0( color, rect->left, rect->top, rect->left, rect->bottom, 1, clip );
 }
+
+#include "unsorted/fn_0046beca_call.h"
+
+// HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of m12 and m4c. It fills the
+// rectangle, draws its frame and joins it to the edges of m12 with four lines that grow with m4c.
+// The third parameter is the address of the rectangle, declared int as 0x0046c055 passes it on.
+// FUNCTION: STARFLEETOP 0x0046bf4d
+void fn_0046b6ac_Object::fn_0046bf4d( tSurface* surface, const tRect* clip, int param3 )
+{
+	const tRect* rect = (const tRect*)param3;
+	surface->fn_006755b0( 0, rect, clip, 0, 1, 0 );
+	fn_0046beca_call frame;
+	frame.plain = fn_0046beca;
+	(this->*frame.member)( surface, clip, 0x7fff, rect );
+	if ( m4c ) {
+		int x = ( rect->left + rect->right ) / 2;
+		int y = ( rect->top + rect->bottom ) / 2;
+		surface->fn_006757f0( 0x7fff, m12.left, y, m12.left + m4c < rect->left ? m12.left + m4c : rect->left, y, 1, clip );
+		surface->fn_006757f0( 0x7fff, x, m12.top, x, m12.top + m4c < rect->top ? m12.top + m4c : rect->top, 1, clip );
+		surface->fn_006757f0( 0x7fff, m12.right - m4c > rect->right ? m12.right - m4c : rect->right, y, m12.right, y, 1, clip );
+		surface->fn_006757f0( 0x7fff, x, m12.bottom - m4c > rect->bottom ? m12.bottom - m4c : rect->bottom, x, m12.bottom, 1, clip );
+	}
+}
