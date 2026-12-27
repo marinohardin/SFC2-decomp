@@ -217,52 +217,52 @@ template<> inline std::list< fn_006cf290_object >::iterator std::list< fn_006cf2
 	return ( iterator( _S ) );
 }
 
-// HYPOTHESIS: the map from an address to its place in the list; 0x006df940 is its insert.
-class fn_006df940_tree
-{
-public:
-	struct value_type
-	{
-		value_type( const fn_006cf290_object& key, const std::list< fn_006cf290_object >::iterator& where ) :
-			first( key ), second( where )
-		{
-		}
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006df940_tree.h"
 
-		fn_006cf290_object first;
-		std::list< fn_006cf290_object >::iterator second;
-	};
-	struct node
-	{
-		node* _Left;
-		node* _Parent;
-		node* _Right;
-		value_type _Value;
-	};
-	struct iterator
-	{
-		value_type* operator->() const { return &_Ptr->_Value; }
 
-		node* _Ptr;
-	};
-	// HYPOTHESIS: the iterator as find returns it, through memory.
-	struct place : public iterator
-	{
-		place( node* ptr ) { _Ptr = ptr; }
-	};
-	struct _Pairib
-	{
-		iterator first;
-		bool second;
-	};
 
-	_Pairib fn_006df940( const value_type& value );
-	// HYPOTHESIS: the library's find.
-	place fn_006dfb90( const fn_006cf290_object& key );
 
-	char	field_0[4];
-	node*	_Head;
-	char	field_8[0xc];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The list, with the library's insert as 0x006de710 expands it.
 class fn_006de710_list : public std::list< fn_006cf290_object >
@@ -285,18 +285,18 @@ public:
 	}
 };
 
-// HYPOTHESIS: a set of addresses that keeps the order they were added in; its class is not known.
-class fn_006de3a0_owner
-{
-public:
-	bool fn_006de3a0( const fn_006cf290_object& address );
-	void fn_006de710( const fn_006cf290_object& address );
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006de3a0_owner.h"
 
-	char	pad00[0xc];
-	CRITICAL_SECTION	m_0c;
-	fn_006df940_tree	m_24;
-	std::list< fn_006cf290_object >	m_38;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006de3a0
 bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
