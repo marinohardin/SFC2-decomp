@@ -364,12 +364,8 @@ int __fastcall fn_00732810(FARPROC proc)
 	return !IsBadCodePtr(proc);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00732f60_owner
-{
-public:
-	int fn_00732f60(int a1, int a2);
-};
+// HYPOTHESIS: __fastcall from its call in 0x00732ad0, which sets ecx to the name and edx to the pool.
+int __fastcall fn_00732f60(const char *name, char *pool, unsigned long count, DWORD *ids);
 
 char *__fastcall fn_00732fa0(char *pool, unsigned long value);
 int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security);
@@ -409,6 +405,7 @@ char *__fastcall fn_00732ad0(unsigned long initial, unsigned long size, unsigned
 	if (!mapping)
 		return 0;
 	char *address = fn_00732d30(start, size, count, ids);
+	// The original starts with ids here too: a failed first search would unmap it.
 	char *view = (char *)ids;
 	while (address && address != previous)
 	{
@@ -422,7 +419,7 @@ char *__fastcall fn_00732ad0(unsigned long initial, unsigned long size, unsigned
 		if (!record || !fn_007331d0(pool, security))
 			break;
 		if (!fn_00733560() || !count ||
-		    ((fn_00732f60_owner *)name)->fn_00732f60((int)count, (int)ids))
+		    fn_00732f60(name, pool, count, ids))
 		{
 			fn_00734990(view, size, initial);
 			return pool;
@@ -571,7 +568,7 @@ char *__fastcall fn_00732ef0(HANDLE process, char *start, unsigned long size, ch
 }
 
 // FUNCTION: STARFLEETOP 0x00732f60
-int fn_00732f60_owner::fn_00732f60(int a1, int a2)
+int __fastcall fn_00732f60(const char *name, char *pool, unsigned long count, DWORD *ids)
 {
 	return 1;
 }
