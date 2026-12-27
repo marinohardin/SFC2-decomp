@@ -25,6 +25,7 @@ public:
 	fn_006f0760_bytes fn_006f08e0( const fn_006f0760_bytes& bytes );
 	void fn_006f0bd0( const fn_006f0760_bytes& bytes );
 	void fn_006f0bf0( const char* data, unsigned int size );
+	void fn_006f0f10( const unsigned long* x );
 	void fn_006f1980();
 
 	fn_006f0760_bytes field_0;
