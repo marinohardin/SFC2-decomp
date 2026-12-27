@@ -8,6 +8,7 @@
 #include "unsorted/fn_00680270_value.h"
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006d2e00_tree.h"
+#include "unsorted/less_ps.h"
 
 // tInterpreter's destructor is inline in unsorted/tInterpreter.h.
 
@@ -125,6 +126,21 @@ void* tInterpreter::scalar_deleting_destructor(unsigned char flags)
     if (flags & 1)
         ::operator delete(this);
     return this;
+}
+
+// HYPOTHESIS: the lower_bound of a map keyed by const tString* and compared by less_ps; the
+// mapped type is not shown.
+typedef std::map<const tString*, void*, less_ps>::_Imp fn_00682e40_base;
+class fn_00682e40_tree : public fn_00682e40_base
+{
+public:
+    iterator fn_00682e40( const tString* const& key );
+};
+
+// FUNCTION: STARFLEETOP 0x00682e40
+fn_00682e40_tree::iterator fn_00682e40_tree::fn_00682e40( const tString* const& key )
+{
+    return lower_bound( key );
 }
 
 // FUNCTION: STARFLEETOP 0x00682e90

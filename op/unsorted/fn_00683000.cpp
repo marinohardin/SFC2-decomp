@@ -213,6 +213,20 @@ public:
 	}
 };
 
+extern fn_00683e20_tree* g_00c69304;
+
+// FUNCTION: STARFLEETOP 0x00683df0
+void fn_00683df0()
+{
+	fn_00683e20_tree* tree = g_00c69304;
+	if ( tree )
+	{
+		tree->fn_00683e20();
+		operator delete( tree );
+		g_00c69304 = 0;
+	}
+}
+
 // The tree's destructor.
 // FUNCTION: STARFLEETOP 0x00683e20
 void fn_00683e20_tree::fn_00683e20()
