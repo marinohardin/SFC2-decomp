@@ -245,6 +245,44 @@ void* fn_0072d340_use()
 	return fn_0072d340_emit::fn_0072d340_address();
 }
 
+// HYPOTHESIS: the assignment of a smart pointer whose object has its count 0xc bytes in; neither
+// class is known.
+struct fn_0072d370_count : public tRefCount
+{
+};
+
+struct fn_0072d370_object
+{
+	char field_0[0xc];
+	fn_0072d370_count field_c;
+};
+
+struct fn_0072d370_type
+{
+	fn_0072d370_object* field_0;
+
+	fn_0072d370_type& fn_0072d370( const fn_0072d370_type& copy );
+};
+
+// FUNCTION: STARFLEETOP 0x0072d370
+fn_0072d370_type& fn_0072d370_type::fn_0072d370( const fn_0072d370_type& copy )
+{
+	fn_0072d370_object* pObject = copy.field_0;
+	if( field_0 != pObject )
+	{
+		if( field_0 )
+			field_0->field_c.Release();
+		if( pObject )
+		{
+			field_0 = pObject;
+			pObject->field_c.AddRef();
+		}
+		else
+			field_0 = 0;
+	}
+	return *this;
+}
+
 #include "unsorted/fn_0072d3b0_elem.h"
 
 
