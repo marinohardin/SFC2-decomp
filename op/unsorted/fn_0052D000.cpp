@@ -138,6 +138,200 @@ tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
 	return tString(text.mCharStr(0));
 }
 
+#include <sstream>
+#include <string.h>
+#include "unsorted/fn_00426988_Class.h"
+#include "unsorted/fn_00427145_Owner.h"
+#include "unsorted/fn_0052db55_owner.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
+#include "unsorted/tOfficerSystem.h"
+
+extern int g_0085a788[75];
+extern tEntityMgr g_008e1060;
+tMatchedMission *fn_005edc3b();
+tString __stdcall fn_0052cf9c(int aRace);
+
+// MATCH-ONLY: as in 0x0052ca57, 0x00427145 takes the address of the local
+// where it constructs the mission. Destroy that copy when the tag is done.
+class fn_0052d40e_Mission
+{
+public:
+	fn_0052d40e_Mission(tMatchedMission *source)
+	{
+		((fn_00427145_Owner *)source)->fn_00427145((fn_00427145_Owner *)data);
+	}
+	~fn_0052d40e_Mission()
+	{
+		Get().tMatchedMission::~tMatchedMission();
+	}
+	tMatchedMission &Get()
+	{
+		return *(tMatchedMission *)data;
+	}
+
+private:
+	unsigned int data[sizeof(tMatchedMission) / sizeof(unsigned int)];
+};
+
+// MATCH-ONLY: the four tag lookups are declared __stdcall because
+// their bodies ignore ecx. This caller loads the tag owner into ecx at
+// every one of the nine calls, as for the call to 0x0052d1c2.
+typedef tString (tObject_0096ed60::*fn_0052d40e_Lookup)(int);
+static inline fn_0052d40e_Lookup fn_0052d40e_Member(tString (__stdcall *lookup)(int))
+{
+	union
+	{
+		tString (__stdcall *function)(int);
+		fn_0052d40e_Lookup member;
+	} value;
+	value.function = lookup;
+	return value.member;
+}
+
+// HYPOTHESIS: replaces a mission tag with the player, officer, team, system
+// or date it names. 0x0052b083 gives the tree at +0x10 the 75 tag indices.
+// FUNCTION: STARFLEETOP 0x0052d40e
+tString tObject_0096ed60::fn_0052d40e(const tString &aTag)
+{
+	tString result(aTag);
+	bool match = false;
+	int i;
+	for (i = 0; i < 75; ++i)
+		if (!strcmp(result.mCharStr(0), (const char *)g_0085a788[i]))
+		{
+			match = true;
+			break;
+		}
+	if (!match)
+		return aTag;
+
+	tMatchedMission *source = fn_005edc3b();
+	if (!source)
+		return result;
+	fn_0052d40e_Mission copy(source);
+	tMatchedMission &mission = copy.Get();
+	int tag = *((fn_0052db55_owner *)((char *)this + 0x10))->fn_0052db55(&g_0085a788[i]);
+	switch (tag)
+	{
+	case 0:
+		result = *(const tString *)gObject_0092deb4->vfunction5();
+		break;
+	case 1:
+		result = ((fn_0052d3a3_owner *)this)->fn_0052d1c2(
+			gObject_0092deb4->vfunction90(), gObject_0092deb4->vfunction39());
+		break;
+	case 2:
+		result = (this->*fn_0052d40e_Member(fn_0052cf9c))(gObject_0092deb4->vfunction39());
+		break;
+	case 3:
+		result = (this->*fn_0052d40e_Member(fn_0052d0f5))(gObject_0092deb4->vfunction39());
+		break;
+	case 4:
+		{
+			tPhysicalEntity *ship = (tPhysicalEntity *)g_008e1060.mGetPlayersControledEntity();
+			if (ship)
+				result = ship->vfunction42();
+		}
+		break;
+	case 5:
+		{
+			// MATCH-ONLY: the call at 0x0052d827 passes just zero. As noted
+			// in tShipUI.h, "HULL_TEMPLATE" belongs to the enclosing call.
+			typedef int (tObject_0092deb4::*tHull)(int);
+			tHull *slots = *(tHull **)gObject_0092deb4;
+			result = (this->*fn_0052d40e_Member(fn_0052d203))((gObject_0092deb4->*slots[81])(0));
+		}
+		break;
+	case 6:
+	case 7:
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+		{
+			tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+			if (ship && ship->field_ad4)
+			{
+				tOfficerSystem *officer = 0;
+				if (tag == 7)
+					officer = (tOfficerSystem *)ship->field_ad4->vfunction76();
+				if (tag == 6)
+					officer = (tOfficerSystem *)ship->field_ad4->vfunction78();
+				if (tag == 11)
+					officer = (tOfficerSystem *)ship->field_ad4->vfunction77();
+				if (tag == 10)
+					officer = (tOfficerSystem *)ship->field_ad4->vfunction79();
+				if (tag == 9)
+					officer = (tOfficerSystem *)ship->field_ad4->vfunction80();
+				if (tag == 8)
+					officer = (tOfficerSystem *)ship->field_ad4->vfunction82();
+				if (officer)
+					result = *officer->vfunction106();
+			}
+		}
+		break;
+	case 72:
+	case 73:
+		{
+			std::stringstream out;
+			out << "System " << mission.field_60.fn_0055f269() << "x."
+				<< mission.field_60.fn_005e8f21() << "y";
+			std::string text = out.str();
+			result = text.c_str();
+		}
+		break;
+	case 74:
+		{
+			std::stringstream out;
+			extern std::ostream& __cdecl fn_00404e8a(std::ostream& os, const std::string& str);
+			fn_00404e8a(out, mission.field_30.fn_005c7eb6());
+			std::string text = out.str();
+			result = text.c_str();
+		}
+		break;
+	}
+
+	if (tag >= 12 && tag <= 71)
+	{
+		int team = (tag - 12) / 3;
+		int part = tag % 3;
+		bool found = false;
+		for (std::vector<tPlayingTeamInfo>::iterator it = mission.field_9c.begin();
+			it != mission.field_9c.end(); ++it)
+		{
+			if (it->field_0x28 == team)
+			{
+				found = true;
+				if (part == 0)
+					result = (this->*fn_0052d40e_Member(fn_0052cf9c))(it->field_0x1c);
+				else if (part == 1)
+					result = (this->*fn_0052d40e_Member(fn_0052d0f5))(it->field_0x1c);
+				else if (part == 2)
+					result = (this->*fn_0052d40e_Member(fn_0052d224))(it->field_0x1c);
+			}
+		}
+		if (!found)
+		{
+			fn_00426988_Class *record = (fn_00426988_Class *)gObject_0090be60->fn_00426f1a(team);
+			if (record)
+			{
+				int race = record->me0;
+				if (part == 0)
+					result = (this->*fn_0052d40e_Member(fn_0052cf9c))(race);
+				else if (part == 1)
+					result = (this->*fn_0052d40e_Member(fn_0052d0f5))(race);
+				else if (part == 2)
+					result = (this->*fn_0052d40e_Member(fn_0052d224))(race);
+			}
+		}
+	}
+	return result;
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0096f0d4;
