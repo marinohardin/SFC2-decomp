@@ -76,6 +76,11 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one; the
 		// parameter's type is not recovered.
 		void fn_00717580( int32 param_1 );
+#ifdef SWITCH_ADDRESS_COPY	// MATCH-ONLY: set by the copy constructor's unit alone; the header is widely included
+		// HYPOTHESIS: 0x00717170, which the copy constructor (0x00716d70) calls with its argument. It
+		// copies the two numbers and the flag under the lock and returns nothing.
+		void fn_00717170( const tAddress& copy );
+#endif
 
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that
