@@ -100,26 +100,24 @@ struct fn_006d2360_objects
 	int field_8;
 };
 
-// Name from the exe's RTTI, vftable 0x007b9db0. HYPOTHESIS: 0x006d2360 is a member (it calls slot
-// 2 of its object and lies between the class's virtuals). The bases (WONAPI::SocketThread,
-// WONAPI::Thread) are kept in the unnamed bytes.
-namespace WONAPI { class SocketThreadEx
-	{
-	public:
-		SocketThreadEx();	// 0x006d1ad0, in unsorted/fn_006D1000.cpp
-		virtual void vfunction1();	// 0x006d27e0
-		virtual ~SocketThreadEx();	// 0x006d1fa0
-		virtual void vfunction3();	// 0x006d24d0
+// HYPOTHESIS: 0x006d2360 is a member of WONAPI::SocketThreadEx (vftable 0x007b9db0): it calls slot 2
+// of its object and lies between that class's virtuals. This is a view of that class, which
+// unsorted/fn_006D1000.cpp declares; the bases are kept in the unnamed bytes.
+class fn_006d2360_thread
+{
+public:
+	virtual void vfunction1();	// 0x006d27e0
+	virtual ~fn_006d2360_thread();	// 0x006d1fa0
+	virtual void vfunction3();	// 0x006d24d0
 
-		void fn_006d2360( fn_006d2360_object *object, int which );
+	void fn_006d2360( fn_006d2360_object *object, int which );
 
-		char field_4[ 0x18 - 0x04 ];
-		CRITICAL_SECTION field_18;
-		fn_006d3930_object field_30[ 3 ];
-		fn_006d2360_handles field_6c[ 3 ];
-		fn_006d2360_objects field_90[ 3 ];
-	};
-}
+	char field_4[ 0x18 - 0x04 ];
+	CRITICAL_SECTION field_18;
+	fn_006d3930_object field_30[ 3 ];
+	fn_006d2360_handles field_6c[ 3 ];
+	fn_006d2360_objects field_90[ 3 ];
+};
 
 // HYPOTHESIS: takes the object out of the arrays, moving the last entry of each to its place.
 // Not exact by one reload: the original reloads this once, where the two ways of index >= 0 meet
@@ -127,7 +125,7 @@ namespace WONAPI { class SocketThreadEx
 // the other reload. Tried: continue, an inline member for the loop's body, index outside the loop,
 // references to the two arrays (they move the base of the loop's pointer from +0x94 to +0x70).
 // FUNCTION: STARFLEETOP 0x006d2360
-void WONAPI::SocketThreadEx::fn_006d2360( fn_006d2360_object *object, int which )
+void fn_006d2360_thread::fn_006d2360( fn_006d2360_object *object, int which )
 {
 	fn_006d2360_lock lock( &field_18 );
 	fn_006d2360_pointer hold( object );

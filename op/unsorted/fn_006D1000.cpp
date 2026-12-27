@@ -134,30 +134,9 @@ bool fn_006d1500( fn_006d1500_operation* op )
 	return false;
 }
 
-// Names from the exe's RTTI. HYPOTHESIS: the members and their names; the thread is the object
-// 0x006d12d0 starts and 0x006d1450 stops.
-namespace WONAPI { class Event
-	{
-	public:
-		Event() { m_handle = ::CreateEventA( 0, FALSE, FALSE, 0 ); }
-		virtual ~Event() { ::CloseHandle( m_handle ); }
-
-		HANDLE m_handle;
-	};
-}
-
-namespace WONAPI { class Thread
-	{
-	public:
-		Thread();
-		virtual ~Thread() {}
-
-		Event m_event;
-		HANDLE m_thread;
-		DWORD m_threadId;
-		bool m_stopped;
-	};
-}
+// HYPOTHESIS: WONAPI::Thread is the object 0x006d12d0 starts and 0x006d1450 stops.
+#define WONAPI_THREAD_DESTRUCTOR_BODIES
+#include "unsorted/WONAPI__Thread.h"
 
 // HYPOTHESIS: a thread class with a lock of its own.
 // MATCH-ONLY: novtable, as the original stores no vftable of this class in its destructor. The

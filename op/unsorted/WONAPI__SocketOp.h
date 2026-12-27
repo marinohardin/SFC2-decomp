@@ -381,24 +381,4 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 	};
 }
 
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
-// Name and base from the exe's RTTI; 0x006cefc0 expands the constructor and allocates 0x6c bytes.
-// HYPOTHESIS: the parameter and the members' types; only the constructor's stores are known.
-namespace WONAPI { class RecvCRMsgOp : public WONAPI::SocketOp
-	{
-	public:
-		RecvCRMsgOp( fn_0046de63_Object* socket ) :
-			SocketOp( reinterpret_cast< long >( socket ) ),
-			field_54( 0 )
-		{
-			field_50[ 0 ] = true;
-		}
-
-	private:
-		WriteBuffer field_54;
-		SmartPtr< fn_0046de63_Object > field_68;
-	};
-}
-#endif
-
 #endif

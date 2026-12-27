@@ -5,7 +5,7 @@
 
 #include "unsorted/WONAPI__SocketOp.h"
 
-// 0x006e7160 expands the constructor and allocates 0x6c bytes.
+// 0x006cefc0 and 0x006e7160 expand the constructor and allocate 0x6c bytes.
 // HYPOTHESIS: the parameter, the members' types and what the smart pointer points at.
 namespace WONAPI { class RecvCRMsgOp : public WONAPI::SocketOp
 	{

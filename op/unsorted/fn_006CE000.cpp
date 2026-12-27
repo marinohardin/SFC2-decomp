@@ -6,7 +6,7 @@
 #include <winsock2.h>
 #include <string.h>
 #define WONAPI__SocketOp_LIBRARY_CONSTRUCTORS	// MATCH-ONLY: see WONAPI__SocketOp.h
-#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/WONAPI__RecvCRMsgOp.h"
 #include "unsorted/fn_006cdde0_owner.h"
 #include "unsorted/fn_006cdf80_owner.h"
 #include "unsorted/fn_006e0520_owner.h"
@@ -174,7 +174,7 @@ int fn_006ceb80_owner::fn_006cee90(fn_006cee90_ref& data, int a2)
 // FUNCTION: STARFLEETOP 0x006cefc0
 int fn_006ceb80_owner::fn_006cefc0(fn_006cefc0_ref& data, int a2)
 {
-	fn_006ceb80_ref op(reinterpret_cast<fn_006e0520_owner*>(new WONAPI::RecvCRMsgOp(this)));
+	fn_006ceb80_ref op(reinterpret_cast<fn_006e0520_owner*>(new WONAPI::RecvCRMsgOp(reinterpret_cast<long>(this))));
 	if ((unsigned char)op->fn_006e0900(a2))
 		data = reinterpret_cast<fn_006ced70_owner*>(op.mPtr)->fn_006ced70().get();
 	return op->m30;

@@ -14,6 +14,7 @@
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/tLock_006e3000.h"
 #include "unsorted/tObject_006e36a0.h"
+#include "unsorted/WONAPI__Thread.h"
 
 // 0x006e24f0; the name is the SDK library's.
 wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length );
@@ -207,45 +208,13 @@ public:
 	CRITICAL_SECTION m00;
 };
 
-// The names of the next three classes are the executable's (RTTI); their members' are not known.
-namespace WONAPI { class Event
-	{
-	public:
-		Event() { m04 = ::CreateEventA( NULL, FALSE, FALSE, NULL ); }
-		virtual ~Event();
-
-		HANDLE m04;
-	};
-}
-
-// HYPOTHESIS: the thread handle is at +0x0c, its id at +0x10 and the byte at +0x14 is set while
-// no thread is to run. The names of the virtual functions are not known.
-namespace WONAPI { class Thread
-	{
-	public:
-		Thread();	// 0x006d1e00, expanded here
-		~Thread();
-		virtual void fn_vfunction0();
-		virtual void fn_vfunction1( int flags );
-		virtual void fn_vfunction2();
-
-		// HYPOTHESIS: inline start and stop; their names are not known.
-		void fn_start();
-		void fn_stop();
-
-		WONAPI::Event m04;
-		unsigned long m0c;
-		DWORD m10;
-		bool m14;
-	};
-}
-
+// The name is the executable's (RTTI); its members' are not known.
 namespace WONAPI { class TimerThread : public WONAPI::Thread
 	{
 	public:
 		TimerThread();
 		virtual void fn_vfunction0();
-		virtual void fn_vfunction1( int flags );
+		virtual ~TimerThread();
 		virtual void fn_vfunction2();
 		void fn_006e2bd0( fn_006e0520_owner* owner, DWORD time );
 		void fn_006e2e90( fn_006e0520_owner* owner );
@@ -266,25 +235,25 @@ extern "C" unsigned long __cdecl fn_0073a7ea( void (__cdecl* start)( void* ), un
 
 extern fn_006e27b0_object* g_00c7ef5c;
 
-inline WONAPI::Thread::Thread() { m14 = true; }
+inline WONAPI::Thread::Thread() { m_stopped = true; }
 
 inline void WONAPI::Thread::fn_start()
 {
-	if ( m14 )
+	if ( m_stopped )
 	{
-		m14 = false;
-		m0c = fn_0073a7ea( fn_006d1310, 0, this );
+		m_stopped = false;
+		m_thread = fn_0073a7ea( fn_006d1310, 0, this );
 	}
 }
 
 inline void WONAPI::Thread::fn_stop()
 {
-	if ( !m14 )
+	if ( !m_stopped )
 	{
-		m14 = true;
+		m_stopped = true;
 		fn_vfunction2();
-		if ( ::GetCurrentThreadId() != m10 )
-			::WaitForSingleObject( (HANDLE)m0c, INFINITE );
+		if ( ::GetCurrentThreadId() != m_threadId )
+			::WaitForSingleObject( (HANDLE)m_thread, INFINITE );
 	}
 }
 
@@ -297,13 +266,22 @@ void fn_006e2670( bool start )
 		object->fn_start();
 }
 
+// MATCH-ONLY: a thread seen through its vftable: the original calls the deleting destructor with 1 and
+// no test for null, which this compiler adds to a delete here.
+class fn_006e26f0_view
+{
+public:
+	virtual void fn_vfunction0();
+	virtual void fn_vfunction1( int flags );
+};
+
 // FUNCTION: STARFLEETOP 0x006e26f0
 void fn_006e26f0()
 {
 	fn_006e27b0_object* object = g_00c7ef5c;
 	g_00c7ef5c = 0;
 	object->fn_stop();
-	object->fn_vfunction1( 1 );
+	reinterpret_cast< fn_006e26f0_view* >( object )->fn_vfunction1( 1 );
 }
 
 // FUNCTION: STARFLEETOP 0x006e2760
