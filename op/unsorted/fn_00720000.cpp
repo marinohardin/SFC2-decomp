@@ -53,8 +53,8 @@ template<> class map< long, fn_00720ee0_value >
 {
 public:
 	typedef pair< const long, fn_00720ee0_value > value_type;
-	struct _Kfn : public unary_function< value_type, long >
-	{
+	struct _Kfn :
+		public unary_function< value_type, long > {
 		const long& operator()( const value_type& _X ) const { return _X.first; }
 	};
 	typedef _Tree< long, value_type, _Kfn, less< long >, allocator< fn_00720ee0_value > > _Imp;
@@ -140,11 +140,11 @@ public:
 	std::string field_14;
 };
 
-// HYPOTHESIS: the map's value_type; its constructor (0x00721100) is a call.
-class fn_00721100_pair
+// HYPOTHESIS: the map's value_type, fn_00721100_pair of fn_00721000.cpp as 0x00720b30 uses it; its constructor (0x00721100) is a call.
+class fn_00720b30_pair
 {
 public:
-	fn_00721100_pair( const long& key, const tSmartPtr<tLanguageTag>& value );
+	fn_00720b30_pair( const long& key, const tSmartPtr<tLanguageTag>& value );
 
 	long first;
 	tSmartPtr<tLanguageTag> second;
@@ -160,7 +160,7 @@ public:
 	// The library's operator[].
 	tSmartPtr<tLanguageTag>& operator[]( const long& _Kv )
 	{
-		fn_00720ee0_index::iterator _P = ( (fn_00720ee0_index*)this )->insert( (const fn_00720ee0_index::value_type&)fn_00721100_pair( _Kv, tSmartPtr<tLanguageTag>() ) ).first;
+		fn_00720ee0_index::iterator _P = ( (fn_00720ee0_index*)this )->insert( (const fn_00720ee0_index::value_type&)fn_00720b30_pair( _Kv, tSmartPtr<tLanguageTag>() ) ).first;
 		return (tSmartPtr<tLanguageTag>&)(*_P).second;
 	}
 	// The library's erase by key.
