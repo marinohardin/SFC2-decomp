@@ -14,6 +14,11 @@ KINDS = {'scalar': ('??_G', 'scalar deleting destructor'),
          'vector': ('??_E', 'vector deleting destructor')}
 
 
+# The adjustor thunk of a deleting destructor, `??_EtShip@@W7AEPAXI@Z`: in place of the member
+# function's `UAE` it has the access (G, O or W), then the number of bytes `this` moves by.
+THUNK = re.compile(r'^\?\?_[GE].+@@[GOW](?:[0-9]|[A-P]+@)AEPAXI@Z$')
+
+
 def kind(recorded=None, mangled='', name=''):
     """'scalar' or 'vector' when the evidence names a deleting destructor, else None.
 
@@ -21,10 +26,13 @@ def kind(recorded=None, mangled='', name=''):
     (`recorded`, a dict from analysis/results/matched_set.json, or None), functions.csv's
     mangled name, the matched-set entry's name, functions.csv's name. A symbol names one by its
     `??_G` / `??_E` prefix; a name by `scalar_deleting_destructor` / `vector_deleting_destructor`
-    (with spaces or underscores, quoted or not)."""
+    (with spaces or underscores, quoted or not). The symbol of an adjustor thunk names none: the
+    thunk is another function, which moves `this` and jumps to the deleting destructor."""
     recorded = recorded if isinstance(recorded, dict) else {}
     for text in (recorded.get('symbol'), mangled, recorded.get('name'), name):
         text = text or ''
+        if THUNK.match(text):
+            continue
         for k, (prefix, words) in KINDS.items():
             if text.startswith(prefix) or re.search(words.replace(' ', '[ _]'), text):
                 return k
