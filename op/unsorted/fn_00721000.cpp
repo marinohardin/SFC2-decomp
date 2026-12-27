@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: tOptex's constructor (0x007212c0) is defined below
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/tLanguageTag.h"
 extern "C" int atexit(void (*func)(void));
@@ -65,6 +66,27 @@ void fn_00721040_tree::fn_00721040()
 	((fn_00721040_impl *)this)->destroy();
 }
 
+// HYPOTHESIS: reads as the constructor of a pair of a 4-byte key and a smart pointer; neither type
+// is recovered.
+class fn_00721100_pair
+{
+public:
+	fn_00721100_pair* fn_00721100( const int32& key, tRefCount* const& object );
+
+	int32		f00;
+	tRefCount*	f04;
+};
+
+// FUNCTION: STARFLEETOP 0x00721100
+fn_00721100_pair* fn_00721100_pair::fn_00721100( const int32& key, tRefCount* const& object )
+{
+	f00 = key;
+	f04 = object;
+	if( f04 )
+		f04->AddRef();
+	return this;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00721160 is not defined in a unit yet.
 void fn_00721160();
 
@@ -108,6 +130,22 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 
 
+
+// The library's equal_range of the language tags' multimap.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x00721260
+template<> fn_00613c70_tree::_Pairii fn_00613c70_tree::equal_range( const key_type& _Kv )
+{
+	return ( _Pairii( lower_bound( _Kv ), upper_bound( _Kv ) ) );
+}
+
+#include "Common/Thread/Optex.h"
+
+// FUNCTION: STARFLEETOP 0x007212c0
+tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
+{
+	CommonConstructor( use, spinCount, false, NULL );
+}
 
 // The library's _Erase of the language tags' multimap, which the destructor above calls.
 // FUNCTION: STARFLEETOP 0x00721760
@@ -286,6 +324,15 @@ inline void tSingleAccessWrapper<tPtrType>::Delete()
 	fPointerOptex.Leave();
 }
 
+// The <long> assignment at 0x007219f0.
+#include "unsorted/tInterlockedScalar_long_assign.h"
+
+// MATCH-ONLY: a user so that the assignment is emitted out of line.
+void fn_emit_007219f0( long (tInterlockedScalar<long>::**assign)( long ) )
+{
+	*assign = &tInterlockedScalar<long>::operator=;
+}
+
 // HYPOTHESIS: the element type is the one the symbol table gives the vector's _Destroy at
 // 0x007212e0; the bytes show only a wrapped vector whose elements have a destructor.
 typedef tSingleAccessWrapper< std::vector< tSmartPtr< tLanguageTag > > > fn_00721a80_wrapper;
@@ -301,6 +348,36 @@ template<> tSingleAccessWrapper< std::vector< tSmartPtr< tLanguageTag > > >::~tS
 void fn_emit_00721a80( fn_00721a80_wrapper* wrapper )
 {
 	wrapper->~fn_00721a80_wrapper();
+}
+
+#include "Switch/SwitchDirectory.h"
+
+// MATCH-ONLY: declared only, so that it is called (0x005d8703), not expanded.
+template<> tSmartPtr<nSwitch::tInterSwitchConnection>::~tSmartPtr();
+
+// The Delete of nSwitch::tSwitchDirectory's list of pipes, which its destructor (0x0071ef80) calls.
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own; inline, as the
+// SDK's is, so that every unit's copy is of one kind.
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the smart
+// pointer's destructor (0x005d8703), which the symbol table gives to tLanguageTag's pointer, a name
+// the exact callers of 0x00729470 use for that address.
+// FUNCTION: STARFLEETOP 0x00721bd0
+template<> inline void tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+typedef tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > > fn_00721bd0_wrapper;
+void fn_emit_00721bd0( void (fn_00721bd0_wrapper::**member)() )
+{
+	*member = &fn_00721bd0_wrapper::Delete;
 }
 
 // MATCH-ONLY: the class whose pointer the wrapper at 0x00721d60 holds; its destructor is the call
@@ -324,4 +401,30 @@ template<> tSingleAccessWrapper< fn_00721d60_pointee >::~tSingleAccessWrapper()
 void fn_emit_00721d60( fn_00721d60_wrapper* wrapper )
 {
 	wrapper->~fn_00721d60_wrapper();
+}
+
+#include "unsorted/MapObject.h"
+#include "unsorted/fn_007225c0_tree.h"
+
+// The Delete that nSwitch::tSwitchDirectory's constructor (0x0071eb90) reaches through SetPointer.
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own. The cast names
+// the map's destructor (0x007225c0), a body the linker shares, as the SDK library does. Inline, as
+// the SDK's is, so that every unit's copy is of one kind.
+// FUNCTION: STARFLEETOP 0x00721ef0
+template<> inline void tSingleAccessWrapper< std::map< char, eMapObjectType > >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		delete (fn_007225c0_map*)fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+typedef tSingleAccessWrapper< std::map< char, eMapObjectType > > fn_00721ef0_wrapper;
+void fn_emit_00721ef0( void (fn_00721ef0_wrapper::**member)() )
+{
+	*member = &fn_00721ef0_wrapper::Delete;
 }

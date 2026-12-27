@@ -30,18 +30,18 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
-// MATCH-ONLY: tOptex::tGuard with its destructor in view. The original expands that destructor in
-// Done only and calls it (0x00429a18) everywhere else in 0x0071f1d0 and 0x0071f3b0.
-class fn_0071f1d0_guard
-{
-public:
-	fn_0071f1d0_guard( tOptex* optex ) : fOptex( optex ) { fNeedToLeave = true; fOptex->Enter(); }
-	~fn_0071f1d0_guard() { if( fNeedToLeave ) fOptex->Leave(); }
+#include "unsorted/fn_0071f1d0_guard.h"
 
-protected:
-	bool	fNeedToLeave;
-	tOptex*	fOptex;
-};
+
+
+
+
+
+
+
+
+
+
 
 template<> inline void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done()
 {
@@ -64,20 +64,19 @@ template<> inline tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::~tAcc
 	}
 }
 
-// MATCH-ONLY: the scalar's assignment with its SetVal (0x00722760) kept a call, which VC6 would
-// expand here.
-class fn_00722760_scalar : public tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >
-{
-public:
-	void fn_00722760( const nSwitch::tSwitchDirectory::eShutdownMode& newValue );
-	void Set( nSwitch::tSwitchDirectory::eShutdownMode value )
-	{
-		tResourceGuard::tGuard guard( fResourceGuard );
-		fn_00722760( value );
-	}
-	// MATCH-ONLY: the scalar's conversion to its value, a call (0x007226f0) in 0x0071f3b0.
-	nSwitch::tSwitchDirectory::eShutdownMode fn_007226f0() const;
-};
+#include "unsorted/fn_00722760_scalar.h"
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
