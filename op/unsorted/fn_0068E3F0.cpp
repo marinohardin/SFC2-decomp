@@ -10,8 +10,12 @@
 #include "unsorted/tImageSegment.h"
 #include "unsorted/tTextLine.h"
 #include "unsorted/tDrawHTML.h"
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "Tiger/tUniFont.h"
 
 bool fn_0068ba20( unsigned long fontID );	// unsorted/fn_0068B000.cpp
+
+extern char g_00883628;	// HYPOTHESIS: set, a link whose +0x50 is set can be followed too
 
 // MATCH-ONLY: 0x0068f050, declared so that this unit does not emit a copy of it.
 template<> void std::vector<fn_0068ef40_Element>::insert( iterator _P, size_type _M, const fn_0068ef40_Element &_X );
@@ -139,6 +143,98 @@ void fn_0068d830_Item::fn_0068e860( fn_0068bb00_Value *a, bool force )
 void fn_0068d830_Item::fn_0068e8e0( tString &name )
 {
 	f_04.back()->vfunction9( (int)&((tDrawHTML *)this)->field_8c, f_2c, name );
+}
+
+// HYPOTHESIS: appends a character. One that does not fit starts a new line, which takes along the
+// word it belongs to: the segments, or the part of one, after the line's last space.
+// FUNCTION: STARFLEETOP 0x0068e910
+void fn_0068d830_Item::fn_0068e910( unsigned short c )
+{
+	if ( c < 0x1f )
+		return;
+	tDrawHTML *page = (tDrawHTML *)this;
+	tTextLine *line = (tTextLine *)f_04.back();
+	if ( !line->field_10.back()->vfunction4() )
+	{
+		tTextSegment *segment = new tTextSegment;
+		segment->vfunction2( (int)&page->field_8c, f_2c );
+		if ( f_30.mStrLen() )
+		{
+			segment->field_08 = f_30;
+			f_30 = "";
+		}
+		// MATCH-ONLY: the casts name the vectors' folded members by the element types the symbol
+		// table knows them under, here and below.
+		( (std::vector<unsigned long> *)&line->field_10 )->push_back( (unsigned long)segment );
+	}
+	tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	font.mSetFontID( page->field_8c.field_00 & 0xffffff );
+	unsigned short room = line->field_22 - line->field_24.field_05 - line->field_24.field_04;
+	if ( font.mGetCharWidth( c ) + line->field_08 > room )
+	{
+		std::vector<unsigned long> word;
+		tTextLine *full = line;
+		line = line->fn_0068c0f0( 0 );
+		while ( full->field_10.size() )
+		{
+			tTextSegment *segment = full->field_10.back();
+			if ( segment->vfunction4() )
+			{
+				tTextSegment *part = segment->fn_0068c9d0();
+				if ( !part )
+				{
+					word.push_back( (unsigned long &)segment );
+					( (std::vector<tCoopThread *> *)&full->field_10 )->pop_back();
+					continue;
+				}
+				word.push_back( (unsigned long)part );
+			}
+			while ( word.size() )
+			{
+				( (std::vector<unsigned long> *)&line->field_10 )->push_back( word.back() );
+				word.pop_back();
+			}
+			break;
+		}
+		( (std::vector<unsigned long> *)&f_04 )->push_back( (unsigned long)(tHTMLLine *)line );
+		full->fn_0068bd70();
+		line->fn_0068bd70();
+	}
+	line->fn_0068c140( c, &page->field_8c );
+}
+
+// FUNCTION: STARFLEETOP 0x0068ebe0
+fn_0068edd0_owner *fn_0068d830_Item::fn_0068ebe0( tPoint point )
+{
+	tDrawHTML *page = (tDrawHTML *)this;
+	if ( point.y >= page->field_14.top && point.x >= page->field_14.left && point.x <= page->field_14.right )
+	{
+		std::vector<tHTMLLine *>::iterator it = page->field_04.begin();
+		tHTMLLine *line = 0;
+		int y = page->field_14.top;
+		while ( !line && it != page->field_04.end() )
+		{
+			int bottom = y + ((tTextLine *)*it)->field_06;
+			if ( point.y <= bottom )
+				line = *it;
+			else
+				y = bottom;
+			++it;
+		}
+		if ( line )
+		{
+			point.x -= page->field_14.left;
+			point.y -= y;
+			int link = (unsigned short)line->vfunction6( point );
+			if ( link > 0 && link <= page->field_1c.size() )
+			{
+				fn_0068ef40_Element *element = &page->field_1c[link - 1];
+				if ( !element->field_50 || g_00883628 )
+					return (fn_0068edd0_owner *)element;
+			}
+		}
+	}
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0068ecd0
