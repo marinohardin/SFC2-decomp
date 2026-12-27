@@ -38,6 +38,7 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 
 // MATCH-ONLY: each switch shows this unit the members that 0x00680710 calls.
 #define TOBJBASE_FN_0067D7B0
+#define TOBJBASE_FN_00681FA0
 #define TMAINSTAGE_FN_00674A00 1
 #define TMAINSTAGE_FN_006749F0 1
 #define TVISNOTIFIEE_FN_00684900 1
@@ -735,6 +736,76 @@ iTruth tInterpreter::fn_00681aa0( int op, tString *right, tString *left )
     return 1;
 }
 
+#include "unsorted/tEvtMgr.h"
+
+// Sends an event: without an action through the event manager, with one straight to the target, as
+// a mouse event at its centre or as a scroll event.
+// FUNCTION: STARFLEETOP 0x00681c20
+void tInterpreter::fn_00681c20( int op )
+{
+	int action = -1;
+	tObjBase *target = 0;
+	int *data = 0;
+	if ( op == 0x4f )
+	{
+		action = fn_00680710_READ();
+		target = (tObjBase *)fn_00680570();
+	}
+	else if ( op == 0x4e )
+		target = (tObjBase *)fn_00680570();
+
+	int kind = fn_00680710_READ();
+	if ( kind == 8 )
+		kind = fn_00680570();
+	int value;
+	switch ( kind )
+	{
+	case 1:
+		value = fn_00680570();
+		data = &value;
+		break;
+	case 7:
+		data = (int *)fn_00680570();
+		break;
+	}
+
+	if ( action == -1 )
+	{
+		int event = fn_00680570();
+		g_00c69828.fn_00693400( (int)field_FC8, 0x15, event, target, kind, data );
+	}
+	else if ( target )
+	{
+		tRect area = target->field_34;
+		int y = ( area.top + area.bottom ) / 2;
+		int x = ( area.left + area.right ) / 2;
+		c_tListBox_Base_Event event;
+		event.field_00 = 0;
+		event.field_04 = x;
+		event.field_08 = y;
+		switch ( action )
+		{
+		case 2:
+			event.field_00 = 9;
+			event.field_04 = x;
+			event.field_08 = y;
+			event.field_0C = target->field_48;
+			event.field_10 = target;
+			event.field_14 = 1;
+			break;
+		case 6:
+			event.field_00 = 1;
+			break;
+		case 7:
+			event.field_00 = 4;
+			break;
+		default:
+			return;
+		}
+		target->vfunction31( &event );
+	}
+}
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -803,6 +874,124 @@ void tInterpreter::fn_00681d60( int op )
             break;
         }
     }
+}
+
+// Reads (0x48) or sets (0x49) an object's member by its name; false when the object has none.
+// FUNCTION: STARFLEETOP 0x00681fa0
+bool tInterpreter::fn_00681fa0( tObjBase *object, int op, const tString &name )
+{
+	bool done = false;
+	int type = 0;
+	if ( op == 0x48 || op == 0x49 )
+	{
+		int kind;
+		if ( name == "value" && object->vfunction19() )
+			kind = 1;
+		else if ( name == "text" && object->vfunction22() )
+			kind = 7;
+		else
+			kind = object->vfunction25( name );
+		if ( kind == 1 )
+		{
+			if ( op == 0x48 )
+			{
+				type = 1;
+				op = 7;
+			}
+			else
+				op = 9;
+		}
+		else if ( kind == 7 )
+		{
+			if ( op == 0x48 )
+			{
+				type = 7;
+				op = 0x13;
+			}
+			else
+				op = 0x14;
+		}
+		else
+		{
+			fn_00680710_WARN( ( "bad object type!\n" ) )
+			return false;
+		}
+	}
+
+	if ( name == "text" )
+	{
+		if ( op == 0x14 )
+		{
+			tString *text = (tString *)fn_00680570();
+			if ( text )
+			{
+				object->vfunction24( *text );
+				delete text;
+			}
+			done = true;
+		}
+		else if ( op == 0x13 )
+		{
+			tString *text = new tString;
+			*text = *(const tString *)object->vfunction23();
+			fn_00680550( (int)text );
+			done = true;
+		}
+	}
+	else if ( name == "value" )
+	{
+		if ( op == 9 )
+		{
+			object->vfunction21( fn_00680570() );
+			done = true;
+		}
+		else if ( op == 7 )
+		{
+			fn_00680550( object->vfunction20() );
+			done = true;
+		}
+	}
+	else
+	{
+		int value;
+		switch ( op )
+		{
+		case 7:
+			done = object->vfunction29( (int)&name, &value );
+			if ( done )
+				fn_00680550( value );
+			break;
+		case 9:
+			value = fn_00680570();
+			done = object->vfunction27( name, value );
+			if ( !done )
+				fn_00680550( value );
+			break;
+		case 0x13:
+		{
+			tString *text = new tString;
+			done = object->vfunction28( (int)&name, text );
+			if ( done )
+				fn_00680550( (int)text );
+			else
+				delete text;
+			break;
+		}
+		case 0x14:
+		{
+			tString *text = (tString *)fn_00680570();
+			done = object->vfunction26( name, text );
+			if ( !done )
+				fn_00680550( (int)text );
+			else
+				delete text;
+			break;
+		}
+		}
+	}
+	if ( type )
+		fn_00680550( type );
+	return done;
 }
 
 // FUNCTION: STARFLEETOP 0x006824c0
