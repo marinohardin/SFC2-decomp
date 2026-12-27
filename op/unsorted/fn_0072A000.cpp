@@ -371,3 +371,86 @@ void* fn_0072aaf0_use()
 {
 	return fn_0072aaf0_emit::fn_0072aaf0_address();
 }
+
+#include <vector>
+#include "unsorted/nSwitch__tAddress.h"
+
+// MATCH-ONLY: declared only, so that they are called (0x00722c10, 0x0072d0b0), not expanded.
+template<> tSmartPtr<nSwitch::tAddress>::~tSmartPtr();
+namespace std { template<> void _Construct( tSmartPtr<nSwitch::tAddress>* _P, const tSmartPtr<nSwitch::tAddress>& _V ); }
+
+// The SDK's inline smart pointer assignment; SmartPtr.h only declares it.
+template<>
+inline tSmartPtr<nSwitch::tAddress>& tSmartPtr<nSwitch::tAddress>::operator=( const tSmartPtr<nSwitch::tAddress>& copy )
+{
+	operator=( copy.fObject );
+	return *this;
+}
+
+// MATCH-ONLY: the assignment from a pointer (0x005513ca) under a name of its own, for the one loop
+// of the insert in which the original expands it.
+struct fn_0072ab50_ptr : public tSmartPtr<nSwitch::tAddress>
+{
+	void assign( nSwitch::tAddress* pPtr )
+	{
+		if( fObject != pPtr )
+		{
+			if( fObject )
+			{
+				fObject->Release();
+			}
+			if( pPtr )
+			{
+				fObject = pPtr;
+				fObject->AddRef();
+			}
+			else
+			{
+				fObject = 0;
+			}
+		}
+	}
+};
+
+// The library's insert( position, count, value ).
+// HYPOTHESIS: the element is a smart pointer to an address: its assignment is 0x005513ca.
+// FUNCTION: STARFLEETOP 0x0072ab50
+template<> inline void std::vector< tSmartPtr<nSwitch::tAddress> >::insert( iterator _P, size_type _M, const tSmartPtr<nSwitch::tAddress>& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		// MATCH-ONLY: fill( _P, _P + _M, _X ) written out.
+		for( iterator _F = _P, _L = _P + _M; _F != _L; ++_F )
+			( (fn_0072ab50_ptr*)_F )->assign( _X.Get() );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+typedef void (std::vector< tSmartPtr<nSwitch::tAddress> >::*fn_0072ab50_member)( tSmartPtr<nSwitch::tAddress>*, unsigned int, const tSmartPtr<nSwitch::tAddress>& );
+void fn_0072ab50_use( fn_0072ab50_member* member )
+{
+	*member = &std::vector< tSmartPtr<nSwitch::tAddress> >::insert;
+}
