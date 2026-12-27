@@ -3,6 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Timer/HeartbeatTimer.h"
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
 
 // Defined in unsorted/fn_0053D691.cpp.

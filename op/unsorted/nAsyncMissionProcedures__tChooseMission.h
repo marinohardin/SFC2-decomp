@@ -13,6 +13,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/fn_0054dc44_list.h"
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_0057a66b_vector.h"
 #include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
@@ -25,20 +26,36 @@
 #include "unsorted/tPreparedMissions.h"
 #include "unsorted/tServCharacter.h"
 
+class tHeartbeatTimer;
 class tMissionMatcherCtlrS;
 
-// HYPOTHESIS: member layout from the destructor 0x005776a5.
+// HYPOTHESIS: member layout from the constructor and the destructor 0x005776a5.
 namespace nAsyncMissionProcedures { class tChooseMission : public nSwitch::tAsyncProcedure
 {
 public:
+	// HYPOTHESIS: the parameters' types and meaning.
+	tChooseMission( void* param_1, void* param_2 );
 	virtual ~tChooseMission();
+	// HYPOTHESIS: 0x00579ca9, in this class's vftable; the slot is the one the sibling procedures override.
+	virtual void vfunction5();
 
 protected:
-	// The constructor (0x0057727b) registers it as a callback.
+	// The callbacks for the messages the constructor (0x0057727b) registers, 3 to 12.
 	void fn_005778c8( const nDataStore::tBuffer* buffer );
 	void fn_00577ab3( const nDataStore::tBuffer* buffer );
 	void fn_00577e43( const nDataStore::tBuffer* buffer );
 	void fn_00578222( const nDataStore::tBuffer* buffer );
+	void fn_00578aaf( const nDataStore::tBuffer* buffer );
+	void fn_00578e53( const nDataStore::tBuffer* buffer );
+	void fn_00579034( const nDataStore::tBuffer* buffer );
+	void fn_005792ad( const nDataStore::tBuffer* buffer );
+	void fn_005794ec( const nDataStore::tBuffer* buffer );
+	void fn_00579960( const nDataStore::tBuffer* buffer );
+	// The callbacks kept at +0x574 and +0x57c.
+	void fn_005788c0( unsigned long param_1 );
+	void fn_0057987e( unsigned long param_1 );
+	// The callback for the address's status changes.
+	void fn_00579e4c( nSwitch::tAddress::tStatusChangeInfo info );
 	// 0x00578222 calls it last; its asserts name AsyncMissionProcedures_ChooseMissionProcedure.cpp.
 	void fn_005783e5();
 	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and
@@ -50,7 +67,7 @@ protected:
 private:
 	// 0x00577ab3 calls 0x0058319a on it.
 	tMissionMatcherCtlrS* field_44;
-	int8u field_48[0x4];
+	void* field_48;
 	// HYPOTHESIS: this response by its size and its one member with a destructor, at +0x14.
 	nStoredProcedureArguments::tChooseMissionRequest::tChooseMissionResponse field_4c;
 	tServCharacter field_74;
@@ -62,8 +79,8 @@ private:
 	tSmartPtr<nSwitch::tAddress> field_1f8;
 	int32 field_1fc;	// -1 when no callback is registered with the address
 	tPoliticalTensionMatrix field_200;
-	// HYPOTHESIS: the element type is that of the list destructor it calls (0x0057a5be).
-	std::list<tNewsStory> field_260;
+	// The list whose node allocation (0x0054dc7e) the constructor calls.
+	fn_0054dc44_list field_260;
 	int8u field_26c[0x4];
 	tMetaMapHex field_270;
 	tMissionProfile field_340;
@@ -77,14 +94,17 @@ private:
 	std::vector< nDatabase::tID > field_548;
 	std::vector< nDatabase::tID > field_558;
 	int8u field_568[0x8];
-	// HYPOTHESIS: four callbacks, deleted through their first virtual; RTTI names this class's
-	// member callbacks for a buffer, a number and an ID, but not which is which here.
-	tCallback<unsigned long>* field_570;
+	// Two timers and two callbacks, all allocated by the constructor. HYPOTHESIS: each callback
+	// belongs to the timer before it.
+	tHeartbeatTimer* field_570;
 	tCallback<unsigned long>* field_574;
-	tCallback<unsigned long>* field_578;
+	tHeartbeatTimer* field_578;
 	tCallback<unsigned long>* field_57c;
 	tPreparedMissions field_580;
-	int8u field_618[0x8];
+	bool field_618;
+	bool field_619;
+	bool field_61a;
+	int8u field_61b[0x5];
 };
 
 }
