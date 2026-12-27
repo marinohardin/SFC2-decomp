@@ -33,6 +33,8 @@ void fn_006eb6a0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 int fn_006eb750( const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 void fn_006eb7d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
 void fn_006eb8d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
+// HYPOTHESIS: multiplies a by b; 0x006ec800 only passes the last parameter on, so its type is open.
+void fn_006ebde0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, int param4 );
 
 // Divides a by b; either result may be left out.
 // HYPOTHESIS: the original has no null test before it deletes the quotient (it has one for the
@@ -93,6 +95,104 @@ void fn_006ec1c0( WONAPI::BigInteger* pQuotient, WONAPI::BigInteger* pRemainder,
 		fn_006eb8d0( divisor, divisor, 1 );
 	}
 	q->field_1c = a.field_1c ^ b.field_1c;
+}
+
+// The reciprocal 0x006ec800 multiplies by: 2 to the power of twice a's bit count, divided by a.
+// FUNCTION: STARFLEETOP 0x006ec5f0
+int fn_006ec5f0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a )
+{
+	WONAPI::BigInteger power;
+	fn_006eb060( power );
+	int bits = fn_006eaa00( a );
+	fn_006eb7d0( power, power, bits * 2 );
+	fn_006ec1c0( &result, 0, power, a );
+	return bits + 1;
+}
+
+// The greatest common divisor of a and b, by halving and subtracting.
+// FUNCTION: STARFLEETOP 0x006ec680
+void fn_006ec680( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b )
+{
+	WONAPI::BigInteger first;
+	WONAPI::BigInteger second;
+	fn_006eacf0( first, a );
+	fn_006eacf0( second, b );
+
+	WONAPI::BigInteger* u = &first;
+	WONAPI::BigInteger* v = &second;
+	int shift = 0;
+	while (v->field_1a != 0)
+	{
+		if (u->field_14[0] & 1)
+		{
+			if (v->field_14[0] & 1)
+			{
+				fn_006eb6a0( *u, *u, *v );
+				fn_006eb8d0( *u, *u, 1 );
+				if (fn_006eb750( *u, *v ) < 0)
+				{
+					WONAPI::BigInteger* swap = u;
+					u = v;
+					v = swap;
+				}
+			}
+			else
+			{
+				fn_006eb8d0( *v, *v, 1 );
+				if (fn_006eb750( *u, *v ) < 0)
+				{
+					WONAPI::BigInteger* swap = u;
+					u = v;
+					v = swap;
+				}
+			}
+		}
+		else if (v->field_14[0] & 1)
+		{
+			fn_006eb8d0( *u, *u, 1 );
+			if (fn_006eb750( *u, *v ) < 0)
+			{
+				WONAPI::BigInteger* swap = u;
+				u = v;
+				v = swap;
+			}
+		}
+		else
+		{
+			fn_006eb8d0( *u, *u, 1 );
+			fn_006eb8d0( *v, *v, 1 );
+			shift++;
+		}
+	}
+
+	if (shift > 0)
+		fn_006eb7d0( result, *u, shift );
+	else
+		fn_006eacf0( result, *u );
+}
+
+// Multiplies a by b modulo modulus, with the reciprocal and the count that 0x006ec5f0 gives.
+// FUNCTION: STARFLEETOP 0x006ec800
+void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits, int param7 )
+{
+	WONAPI::BigInteger product;
+	WONAPI::BigInteger temp;
+	WONAPI::BigInteger quotient;
+	WONAPI::BigInteger high;
+	fn_006ebde0( product, a, b, param7 );
+	fn_006eb8d0( high, product, bits - 1 );
+	fn_006ebde0( temp, high, reciprocal, param7 );
+	fn_006eb8d0( quotient, temp, bits - 1 );
+	fn_006ebde0( temp, modulus, quotient, param7 );
+	fn_006eb6a0( result, product, temp );
+
+	int count = 0;
+	while (fn_006eb750( result, modulus ) >= 0)
+	{
+		if (count++ > 2)
+			throw WONAPI::ArithmeticException( "modMulRecip" );
+		fn_006eb6a0( result, result, modulus );
+	}
 }
 
 extern "C" int atexit(void (*func)(void));
