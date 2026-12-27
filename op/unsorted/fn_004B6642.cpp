@@ -198,74 +198,79 @@ void tState_Tactical::fn_004b69d7(tGLSurface *surface)
 	tEntity *own = fn_004b720d();
 	if (!own)
 		return;
-		tPoint3 pos = own->fCurrPos;
-		float radius = own->vfunction14();
-		float distance = (entity->fCurrPos - pos).mLength();
-		float speed = 0.0f;
-		tPhysicalEntity *physical = (tPhysicalEntity *)g_008e1060.fn_00424a24(entity);
-		if (physical)
-			speed = physical->vfunction63() * 0.1f;
-		distance = distance - entity->vfunction14() - radius;
-		if (distance < 0.0f)
-			distance = 0.0f;
-		distance *= 0.1f;
-		tString name;
-		tEntity *ship = g_008e1060.fn_004249c0(entity);
-		char buffer[128] = "";
-		if (ship) {
-			fn_004b6f40(ship, name);
-			c_0043127f_node *node = NULL;
-			if (gObject_0092deb4->vfunction57())
-				node = gNetControl.fn_004314f5(g_008e1060.fn_0042370f(entity->fID));
-			tString full;
-			if (node && node->field_70 == physical->fTeam) {
-				char *playerName = node->field_4;
-				if (playerName && strlen(playerName) > 0) {
-					full = playerName;
-					tStringGroupTag *tags = new tStringGroupTag("HUDText");
-					tString separator;
-					if (tags) {
-						separator = tags->mGetString(8);
-						delete tags;
-					}
-					full = full + separator;
+	tPoint3 pos = own->fCurrPos;
+	float radius = own->vfunction14();
+	float distance = (entity->fCurrPos - pos).mLength();
+	float speed = 0.0f;
+	tPhysicalEntity *physical = (tPhysicalEntity *)g_008e1060.fn_00424a24(entity);
+	if (physical)
+		speed = physical->vfunction63() * 0.1f;
+	distance = distance - entity->vfunction14() - radius;
+	if (distance < 0.0f)
+		distance = 0.0f;
+	distance *= 0.1f;
+	tString name;
+	tEntity *ship = g_008e1060.fn_004249c0(entity);
+	char buffer[128] = "";
+	if (ship) {
+		fn_004b6f40(ship, name);
+		c_0043127f_node *node = NULL;
+		if (gObject_0092deb4->vfunction57())
+			node = gNetControl.fn_004314f5(g_008e1060.fn_0042370f(entity->fID));
+		tString full;
+		char *playerName;
+		// MATCH-ONLY: the two branches end alike, here and below; VC6 merges them, but counts the
+		// uses of the strings in both when it orders the frame.
+		if (node && node->field_70 == physical->fTeam
+			&& (playerName = node->field_4) != NULL && strlen(playerName) > 0) {
+			full = playerName;
+			{
+				tStringGroupTag *tags = new tStringGroupTag("HUDText");
+				tString separator;
+				if (tags) {
+					separator = tags->mGetString(8);
+					delete tags;
 				}
+				full = full + separator;
 			}
 			full = full + name;
-			full.mCopyCharStr(buffer, 127);
-		}
-		char number[128];
-		number[0] = 0;
-		tString text = "";
-		tString value = "";
-		tString unit = "";
-		if (speed != 0.0f) {
-			text = buffer;
-			sprintf(number, " %.2f, ", distance);
-			value = number;
-			text = text + value;
-			tStringGroupTag *tags = new tStringGroupTag("HUDText");
-			if (tags) {
-				unit = tags->mGetString(0);
-				delete tags;
-			}
-			text = text + unit;
-			sprintf(number, " %.1f", speed);
-			value = number;
-			text = text + value;
 		} else {
-			text = buffer;
-			sprintf(number, " %.2f ", distance);
-			value = number;
-			text = text + value;
+			full = full + name;
 		}
-		dc.mSetFgColor((const tGLRgbQuad &)g_009186c4);
-		RECT rect;
-		fn_004b7161(text.mCharStr(), &rect);
-		int half = InlineWidth(rect) >> 1;
-		InlineOffset(rect, center - half, hit[3] + 1);
-		fn_004b71af((int *)&rect);
-		dc.mTextOut(rect.left, rect.top, text.mCharStr(), -1, 1);
+		full.mCopyCharStr(buffer, 127);
+	}
+	char number[128];
+	number[0] = 0;
+	tString text = "";
+	tString value = "";
+	tString unit = "";
+	if (speed != 0.0f) {
+		text = buffer;
+		sprintf(number, " %.2f, ", distance);
+		value = number;
+		text = text + value;
+		tStringGroupTag *tags = new tStringGroupTag("HUDText");
+		if (tags) {
+			unit = tags->mGetString(0);
+			delete tags;
+		}
+		text = text + unit;
+		sprintf(number, " %.1f", speed);
+		value = number;
+		text = text + value;
+	} else {
+		text = buffer;
+		sprintf(number, " %.2f ", distance);
+		value = number;
+		text = text + value;
+	}
+	dc.mSetFgColor((const tGLRgbQuad &)g_009186c4);
+	RECT rect;
+	fn_004b7161(text.mCharStr(), &rect);
+	int half = InlineWidth(rect) >> 1;
+	InlineOffset(rect, center - half, hit[3] + 1);
+	fn_004b71af((int *)&rect);
+	dc.mTextOut(rect.left, rect.top, text.mCharStr(), -1, 1);
 }
 
 }	// namespace tState_Namespace_Tactical
