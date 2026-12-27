@@ -1,0 +1,23 @@
+//	WONAPI__BlockingSocket.h: the socket whose operations are waited for.
+// Evidence:  the symbol evidence for 0x006ce990 (original file unknown)
+
+#ifndef WONAPI__BlockingSocket_h
+#define WONAPI__BlockingSocket_h 1
+
+#include "unsorted/fn_005d913f_object.h"
+
+// Name from the symbol evidence for 0x006ce990; 0x006df130 allocates 0x70 bytes.
+// HYPOTHESIS: the base, as QueueSocket's, the parameter's type and that 0x006cedb0 is a member.
+namespace WONAPI { class BlockingSocket : public fn_0046de63_object
+	{
+	public:
+		BlockingSocket( long param_1 );	// 0x006ce990
+		int fn_006cedb0( fn_0046de63_object* message, unsigned int timeout );	// 0 when it succeeds
+		int fn_006cee90( fn_0046de63_object** message, unsigned int timeout );	// 0 when it succeeds
+
+	private:
+		char field_10[ 0x70 - 0x10 ];
+	};
+}
+
+#endif	// WONAPI__BlockingSocket_h

@@ -21,6 +21,18 @@ fn_004a46cd_object &fn_004a46cd_object::fn_004a46cd( long value )
 	return *this;
 }
 
+// The implicit constructor; the function below makes this unit emit it.
+// FUNCTION: STARFLEETOP 0x004a46e6 ??0?$tValue@M@@QAE@XZ
+
+// MATCH-ONLY: never called; makes this unit emit the constructor above; not a function of the
+// original.
+#pragma inline_depth( 0 )
+tValue<float> *fn_emit_004a46e6()
+{
+	return new tValue<float>;
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x004a46f8
 void tValueIntStat::vfunction2( tInternalStat param_1 )
 {

@@ -34,37 +34,38 @@ template<> inline std::list< tCallback< long >* >::~list()
 	_Head = 0, _Size = 0;
 }
 
-// MATCH-ONLY: the SDK's Delete, with the vector's destructor under its shared name (0x00722690).
-template<> inline void tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > >::Delete()
-{
-	fPointerOptex.Enter();
-	if( fpPointer != NULL )
-	{
-		delete (fn_00722690_vector*)fpPointer;
-		fpPointer = NULL;
-	}
-	fPointerOptex.Leave();
-}
+// MATCH-ONLY: declared only, so that they are called (0x00721bd0, 0x00721ef0), not expanded.
+template<> void tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > >::Delete();
+template<> void tSingleAccessWrapper< std::map< char, eMapObjectType > >::Delete();
 
-// MATCH-ONLY: the SDK's Delete, with the map's destructor under the name of its tree's (0x00721040).
+// MATCH-ONLY: the SDK's Delete under a name of its own, for the two calls in the body that the
+// original expands; the vector's destructor goes by its shared name (0x00722690), the map's by its
+// tree's (0x00721040).
 class fn_0071ef80_map : public fn_00721040_tree
 {
 public:
 	~fn_0071ef80_map() { fn_00721040(); }
 };
 
-template<> inline void tSingleAccessWrapper< std::map< char, eMapObjectType > >::Delete()
+template< typename tPtrType, typename tShared >
+class fn_0071ef80_wrapper : public tSingleAccessWrapper< tPtrType >
 {
-	fPointerOptex.Enter();
-	if( fpPointer != NULL )
+public:
+	__forceinline void Expanded()
 	{
-		delete (fn_0071ef80_map*)fpPointer;
-		fpPointer = NULL;
+		fPointerOptex.Enter();
+		if( fpPointer != NULL )
+		{
+			delete (tShared*)fpPointer;
+			fpPointer = NULL;
+		}
+		fPointerOptex.Leave();
 	}
-	fPointerOptex.Leave();
-}
+};
+typedef fn_0071ef80_wrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > >, fn_00722690_vector > fn_0071ef80_pipes;
+typedef fn_0071ef80_wrapper< std::map< char, eMapObjectType >, fn_0071ef80_map > fn_0071ef80_objects;
 
-// MATCH-ONLY: leaves no code. Its call below takes a share of VC6's inline budget, so that the base
+// MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the base
 // destructors of the first two scalars stay calls, as in the original; what used that budget there
 // is not recovered.
 inline int fn_0071ef80_budget( const int* p )
@@ -79,7 +80,7 @@ inline int fn_0071ef80_budget( const int* p )
 // FUNCTION: STARFLEETOP 0x0071ef80
 nSwitch::tSwitchDirectory::~tSwitchDirectory()
 {
-	field_58.Delete();
+	( (fn_0071ef80_pipes&)field_58 ).Expanded();
 	if( field_08 != NULL )
 	{
 		delete field_08;
@@ -90,6 +91,12 @@ nSwitch::tSwitchDirectory::~tSwitchDirectory()
 		delete field_0c;
 		field_0c = NULL;
 	}
-	field_d0.Delete();
+	( (fn_0071ef80_objects&)field_d0 ).Expanded();
+	fn_0071ef80_budget( (const int*)this );
+	fn_0071ef80_budget( (const int*)this );
+	fn_0071ef80_budget( (const int*)this );
+	fn_0071ef80_budget( (const int*)this );
+	fn_0071ef80_budget( (const int*)this );
+	fn_0071ef80_budget( (const int*)this );
 	fn_0071ef80_budget( (const int*)this );
 }

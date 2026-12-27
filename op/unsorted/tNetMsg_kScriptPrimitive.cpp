@@ -6,14 +6,14 @@
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/tNetControl.h"
 
-// RTTI: base tNetMsg, vftable 0x007b0490. mGetMap is 0x0052bdf8.
-// HYPOTHESIS: the fields are the ones the functions below store; the map has not been read.
-struct tNetMsg_kScriptPrimitive: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-	int fField4;
-	int fField8;
-};
+#include "unsorted/tNetMsg_kScriptPrimitive.h"	// the class; empty lines keep the line numbers
+
+
+
+
+
+
+
 
 // HYPOTHESIS: each function below sends its argument to every machine as a script primitive, with
 // 1, 2 or 3 as the second field. The symbol table calls all three

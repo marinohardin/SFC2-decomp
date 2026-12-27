@@ -12,8 +12,8 @@
 #include "unsorted/fn_004859f4_tree.h"
 
 // The clear of the map's tree (0x005598ce), which the original calls out of line.
-typedef std::map< nDatabase::tID, double >::_Imp fn_005598ce_tree;
-template<> void fn_005598ce_tree::clear();
+#include "unsorted/fn_005598ce_tree.h"
+
 
 // The tree is in unsorted/fn_005598e2_tree.h; empty lines keep the line numbers.
 #include "unsorted/fn_005598e2_tree.h"

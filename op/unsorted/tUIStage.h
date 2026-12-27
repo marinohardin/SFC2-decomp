@@ -62,7 +62,7 @@ public:
 	// HYPOTHESIS: these only hold their places after tObjBase's 36 slots (vfunctionN is at offset
 	// 4 * (N - 1)); some may be tStageBase's. 0x004d3c62 shows the calls to 30, 42 and 44, and the
 	// one argument of 44. Return types and other parameters are not known.
-	virtual void vfunction37();
+	virtual bool vfunction37();
 	virtual void vfunction38();
 	virtual void vfunction39();
 	virtual void vfunction40();
@@ -73,13 +73,30 @@ public:
 	virtual void vfunction45();
 	virtual void vfunction46();
 	virtual void vfunction47();
+#ifdef TMAINSTAGE_FN_00674A00	// MATCH-ONLY: only the defining unit sees them
+	virtual void vfunction48();
+	// HYPOTHESIS: 0x00674840 asks these two for the object of an id before it makes one itself.
+	virtual tVisObject* vfunction49( int id );
+	virtual tVisObject* vfunction50( int id );
+#endif
 	void fn_006749a0( long arg1 );
 	void fn_00673a20();
+#ifdef TMAINSTAGE_FN_00674A00	// MATCH-ONLY: only the defining unit sees it
+	// HYPOTHESIS: takes out the children of an object; of the stage itself, all but the kept one.
+	void fn_00674a00( tVisObject *object );
+	// HYPOTHESIS: connects a notifiee to the object of an id; with no such object yet, it files
+	// the pair in the map at +0x48c.
+	void fn_00674a30( class tNotifiee *notifiee, int id, tString &name );
+#endif
 	// HYPOTHESIS: 0x004d3e92 calls it on itself with the event it was given.
 	bool fn_00673aa0( c_tListBox_Base_Event *event );
 	// HYPOTHESIS: makes the object of an asset's id in a group, at a position; tUIStage's
 	// 0x004d40b1 and 0x004d42e6 call it on themselves.
 	tVisObject* fn_00674840( int id, tVisGroup* group, int x, int y, int arg5 );
+#ifdef TMAINSTAGE_FN_00674800	// MATCH-ONLY: declared only in the unit that calls it, tScrollBox.cpp
+	// HYPOTHESIS: makes the object of an asset's id; tScrollBox (0x00688aa0) passes 0 as arg2.
+	tVisObject* fn_00674800( int id, int arg2 );
+#endif
 
 	bool m488;
 	c_tMainStage_Field48C m48c;
@@ -107,7 +124,7 @@ public:
 	fn_004d3ef7_object* fn_004d4728( long arg1, long arg2 );
 	long fn_004d4877( long arg1, long arg2 );
 	long fn_004d48e1( long arg1, long arg2, long arg3 );
-	void fn_004d4a9e( long arg1 );
+	bool fn_004d4a9e( long arg1 );
 	// HYPOTHESIS: finds the asset named arg1 in the group named arg3 (with none, in the template
 	// scene of 0x004d3fd6), writes its rectangle to arg2 and returns whether it was found.
 	bool fn_004d3f45( long arg1, long arg2, long arg3 );

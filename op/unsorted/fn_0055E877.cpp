@@ -23,6 +23,17 @@ std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
 
 
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0055e877
+const std::vector< nDatabase::tID >& tGetCharactersRequest::fn_0055e877() const
+{
+	return field_18;
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x0055e87b
 std::vector< tShip > fn_0055e87b_owner::fn_0055e87b()
 {

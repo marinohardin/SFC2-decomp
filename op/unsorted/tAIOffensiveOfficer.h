@@ -23,9 +23,6 @@ public:
 	// HYPOTHESIS: as tAIDefensiveOfficer's vfunction15: rates a selector against the target's ID.
 	virtual float vfunction15(int *param_1, int param_2);
 	void fn_0051e275_inline(const int &param_1, const int &param_2);
-	// HYPOTHESIS: 0x0051e613 passes the captain's target ID; the address lies far from the
-	// officer's other methods, so it may belong to a base.
-	void fn_00420f2f(int aID);
 	// HYPOTHESIS: a virtual in the original (found through the vtable), its slot not yet fitted to
 	// tAIOfficer's; the second argument is unused.
 	float fn_00518f59(int *param_1, int param_2);

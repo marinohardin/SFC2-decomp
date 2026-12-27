@@ -20,9 +20,7 @@ inline fn_00401862_entry::fn_00401862_entry()
 {
 }
 
-inline fn_00401862_entry::~fn_00401862_entry()
-{
-}
+// Declared only: the empty destructor is the one-byte function at 0x004bd431, shared by folding.
 
 // HYPOTHESIS: layout from the constructor at 0x00401862 (vtable 0x00795644).
 class tFighterSpec

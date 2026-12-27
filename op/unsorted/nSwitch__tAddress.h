@@ -60,10 +60,14 @@ namespace nSwitch
 		// registered with the address (-1 for none), when the procedure is destroyed.
 		void fn_00717d90( int32 param_1 );
 		// HYPOTHESIS: 0x00717ec0, which the object directory's slot 11 (0x00728120) calls with its
-		// own argument on the addresses it keeps.
-		void fn_00717ec0( int32u param_1 );
+		// own argument on the addresses it keeps. An assertion's text names the argument.
+		void fn_00717ec0( int32 switchID );
 		// HYPOTHESIS: 0x00717950, tested by the map panel (0x005e64ea).
 		bool fn_00717950();
+#ifdef SWITCH_ADDRESS_COMPARE	// MATCH-ONLY: for the unit that calls it (0x00723700)
+		// HYPOTHESIS: 0x00718030 compares two addresses; the name is not recovered.
+		bool fn_00718030( const tAddress& compare );
+#endif
 		// HYPOTHESIS: 0x00717bf0 registers a callback for the address's status changes and
 		// returns its number; the map panel's constructor (0x005e4dec) passes true.
 		int32 fn_00717bf0( tCallback< tStatusChangeInfo >* callback, bool param_2 );
@@ -73,9 +77,18 @@ namespace nSwitch
 		void fn_007176f0( tCallback< tStatusChangeInfo >* callback );
 		// HYPOTHESIS: 0x007178f0, the function the callback at +0x34 calls.
 		void fn_007178f0( long result );
-		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one; the
-		// parameter's type is not recovered.
-		void fn_00717580( int32 param_1 );
+		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one and
+		// with the other address's flag by 0x00717170, which passes it as a byte.
+		void fn_00717580( bool param_1 );
+#ifdef SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: seen by the units that use the members alone
+		// HYPOTHESIS: 0x00718030 compares the two numbers with the other address's under the lock.
+		bool fn_00718030( const tAddress& other ) const;
+#endif
+#ifdef SWITCH_ADDRESS_COPY	// MATCH-ONLY: set by the units that call or define it; the header is widely included
+		// HYPOTHESIS: 0x00717170, which the copy constructor (0x00716d70) calls with its argument. It
+		// copies the two numbers and the flag under the lock and returns nothing.
+		void fn_00717170( const tAddress& copy );
+#endif
 
 	protected:
 		// HYPOTHESIS: the object is 0x48 bytes (the push matched mission response allocates that

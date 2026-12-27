@@ -78,13 +78,13 @@ public:
 		long fn_00451c03();
 		long fn_00451c18();
 		short fn_00451c2d();
-		// HYPOTHESIS: unclaimed; 0x005ee4d5 sign-extends its result from 16 bits.
+		// HYPOTHESIS: 0x005ee4d5 sign-extends its result from 16 bits.
 		short fn_00451c40();
 		short fn_00451c45();
 		long fn_00451d07( long value );
 		long fn_00451dcd( long value );
-		// HYPOTHESIS: unclaimed; each answers the value it allows in place of the one asked for.
-		char fn_00451b29( long value );
+		// HYPOTHESIS: each answers the value it allows in place of the one asked for.
+		long fn_00451b29( long value );
 		short fn_00451b40( long value );
 		void fn_00451904( long count );
 		long fn_0045193a( long count );
@@ -121,7 +121,12 @@ public:
 		// 0x00487b7d (the symbol table names it a constructor; 0x00487784 passes it its argument
 		// as the source): copies tStreamable's members, the doubles at +0x10 and +0x30 as blocks
 		// of 8 and 6 words and the vector at +0x48 (0x00487fc1), not the padding at +0xc.
+#ifndef tItemRates_IMPLICIT_COPY
+		// MATCH-ONLY: 0x00487b7d is the implicit copy constructor (it stores this class's vtable
+		// after it copies the members). Its unit, unsorted/fn_00487000.cpp, leaves the declaration
+		// out; the others keep it so that they call it out of line.
 		tItemRates( const tItemRates& source );
+#endif
 		// No destructor is declared: 0x00487be4 destroys the vector and the base in line and
 		// stores no vtable, as the implicit destructor does.
 		// HYPOTHESIS: slots 1 and 2 are the stream functions; slot 2 is 0x0045133a, which keeps
@@ -131,6 +136,15 @@ public:
 		void vfunction3( nDataStore::tInput& input );
 		// HYPOTHESIS: a rate by index; 0x0045147a multiplies a fighter's value by it.
 		double fn_0045139e( long index );
+		// HYPOTHESIS: the same for the rates at +0x30, and the setters of the two arrays.
+		double fn_004513a9( long index );
+		void fn_004513b4( long index, double value );
+		void fn_004513c3( long index, double value );
+#ifdef TSTORESSTATE_ITEM_RATE_SETTERS	// MATCH-ONLY: for the unit that calls them, unsorted/fn_0058E2B1.cpp
+		// The implicit assignment (0x0055a352), declared so that the unit calls the copy claimed in
+		// unsorted/fn_0055A000.cpp and emits none.
+		tItemRates& operator=( const tItemRates& source );
+#endif
 		// Finds a fighter by name, steps by -1, 0 or 1 to a neighbour in the list (it wraps) and
 		// writes that one's name and value back.
 		bool fn_004513d2( std::string& name, long* value, long step );

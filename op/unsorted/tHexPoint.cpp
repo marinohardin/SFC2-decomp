@@ -31,6 +31,13 @@ tHexPoint &tHexPoint::operator=(const tHexPoint &other)
 	return *this;
 }
 
+// FUNCTION: STARFLEETOP 0x005b69d7
+// MATCH-ONLY: the comparison (0x005b69e9) is called under the class the symbol table names.
+bool tHexPoint::operator!=(const tHexPoint &other) const
+{
+	return ((fn_005b69e9_element*)const_cast<tHexPoint*>(this))->fn_005b69e9((int)&other) ? false : true;
+}
+
 // HYPOTHESIS: the word is the address of the tHexPoint to compare with, and the element is
 // itself a tHexPoint (its two numbers at +0x0c and +0x10); the signature is the caller's.
 // FUNCTION: STARFLEETOP 0x005b69e9

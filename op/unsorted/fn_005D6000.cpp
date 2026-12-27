@@ -58,20 +58,20 @@ inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewF
 	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
 }
 
-// HYPOTHESIS: an entry of a directory reply: its kind ('S' for a service), a time, the named data
-// blocks it carries, and its address, which 0x006e87b0 returns.
-class fn_006e87b0_object
-{
-public:
-	fn_006cf2d0_object fn_006e87b0() const;
+// fn_006e87b0_object is in unsorted/fn_006e87b0_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_006e87b0_object.h"
 
-	char m_00[0x8];
-	char m_08;
-	char m_09[0x37];
-	long m_40;
-	char m_44[0x10];
-	std::list<fn_005d913f_object> m_54;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the finished directory request: a counted object with its status and its entries.
 class fn_005d6617_request : public fn_0046de63_Object
@@ -144,8 +144,8 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 {
 }
 
-// HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
-class tWonLogon {};
+// The logon object the callback calls.
+#include "unsorted/tWonLogon.h"
 
 // HYPOTHESIS: the text the patch object is made with, through the pointer at 0x00874000.
 extern const char* g_00874000;
@@ -262,32 +262,32 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	guard.Leave();
 }
 
-// HYPOTHESIS: the counted pointer to a data block that 0x006e5790 returns; 0x005d6872 reads the
-// block's text and releases it. The class's name is not known.
-class fn_006e5790_result
-{
-public:
-	~fn_006e5790_result() { if( m_00 ) ( (fn_0046de63_Object*)m_00 )->fn_0046de63(); }
-	const char* data() const { return m_00 ? (const char*)m_00->m08 : 0; }
+#include "unsorted/fn_005d6967_object.h"
+// The two declarations that stood here are in that header; empty lines keep the line numbers.
 
-	fn_0046de63_object* m_00;
-};
 
-// HYPOTHESIS: a finished operation: its status, and whether it carries each of the two texts its
-// two calls of 0x006e5790 return.
-class fn_005d6967_object
-{
-public:
-	fn_006e5790_result fn_006e5790( int flag );
-	fn_006e5790_result fn_005d6967();
-	fn_006e5790_result fn_005d6980();
 
-	char m_00[0x30];
-	long m_30;
-	char m_34[0x5c];
-	bool m_90;
-	bool m_91;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an operation's answer: keeps its two texts and its status.
 // FUNCTION: STARFLEETOP 0x005d6872
@@ -379,6 +379,16 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+#include "unsorted/fn_005d6a66_value.h"
+
+// HYPOTHESIS: releases the counted pointer the value holds.
+// FUNCTION: STARFLEETOP 0x005d6a66
+void fn_005d6a66_value::fn_005d6a66()
+{
+	if( m_00 )
+		m_00->fn_0046de63();
+}
 
 // Defined in unsorted/fn_0045092A.cpp (0x00450bff).
 template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );
@@ -657,21 +667,21 @@ template<> void tWONMemberCallback< tWonLogon, WONAPI::SmartPtr< WONAPI::AsyncOp
 	( m_object->*m_method )( argument );
 }
 
-// HYPOTHESIS: a string class laid out as the library's basic_string (pointer at +4, length at +8),
-// with its own empty string; its compare(const string&), which calls the four-argument compare.
-extern const char g_007b1d14;
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_005d6fea_String.h"
 
-class fn_005d6fea_String
-{
-public:
-	const char* c_str() const { return m_ptr == 0 ? &g_007b1d14 : m_ptr; }
-	unsigned int size() const { return m_len; }
-	int fn_005d700c(unsigned int pos, unsigned int n, const char* s, unsigned int count) const;
-	int fn_005d6fea(const fn_005d6fea_String& other) const;
-	char m_00[4];
-	const char* m_ptr;
-	unsigned int m_len;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d6fea
 int fn_005d6fea_String::fn_005d6fea(const fn_005d6fea_String& other) const

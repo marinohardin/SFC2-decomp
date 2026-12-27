@@ -36,6 +36,8 @@
 #include "unsorted/tControlMgr__tEntityControlCreator.h"
 #include "unsorted/tObject_008f5170.h"
 #include "unsorted/tScienceOfficerSystem.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tIndividualShipSystemList.h"
 #include "Tiger/tcrandsequence.h"
 
 extern float g_008e0cd4[];
@@ -183,6 +185,117 @@ void tEntityShip::fn_00414d96()
 			}
 		}
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00414f41
+int tEntityShip::fn_00414f41()
+{
+	if (field_ad4)
+		return field_ad4->vfunction150();
+	return 0;
+}
+
+// The archive helpers (unsorted/fn_0040D63F.cpp); 0x0040ecc4 takes its string as an int.
+void fn_0040e689(tSFCStream &s);
+void fn_0040e691(tSFCStream &s);
+void fn_0040ed22(tSFCStream &s, unsigned char flags);
+void fn_0040ecfd(char *text, tSFCStream &s, unsigned char flags);
+void fn_0040e9df(long *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040eafc(unsigned char *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040eb35(float *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040eb6e(tPoint3 *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040ec85(int size, void *value, tSFCStream &s, unsigned char flags, char *name);
+void fn_0040ecc4(int n, tSFCStream &s, unsigned char flags, char *name);
+
+// HYPOTHESIS: the object at 0xad4 is a tShipSystems (0x00448e4b returns one), whose slot 146
+// returns the list of systems; both take the stream, 8 and the mode.
+// FUNCTION: STARFLEETOP 0x00414f56
+void tEntityShip::vfunction11(tSFCStream &s, int32u mode)
+{
+	unsigned char haveSystems;
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity ship:", s, mode);
+	fn_0040e689(s);
+	tPhysicalEntity::vfunction11(s, mode);
+	fn_0040eb35(&field_8a0, s, mode, "fDesiredThrust");
+	fn_0040eb35(&field_8a4, s, mode, "fCurrentThrust");
+	fn_0040eb35(&field_8a8, s, mode, "fYawRate");
+	fn_0040eb35(&field_8ac, s, mode, "fPitchRate");
+	fn_0040eb35(&field_8b0, s, mode, "fRollRate");
+	fn_0040eb35(&field_8b4, s, mode, "fAcclRate");
+	fn_0040eb35(&field_8b8, s, mode, "fMaxSpeed");
+	fn_0040eb35(&field_8bc, s, mode, "fBestSpeedYaw");
+	fn_0040eb35(&field_8c0, s, mode, "fBestSpeed");
+	fn_0040eb35(&field_8c4, s, mode, "fMaxSpeedYaw");
+	fn_0040eb35(&field_8c8, s, mode, "fZeroSpeedYaw");
+	fn_0040e9df((long *)&field_944, s, mode, "fSizeClass");
+	fn_0040e9df((long *)&field_938, s, mode, "fFirstYearAvailable");
+	fn_0040eb6e(&field_8e8, s, mode, "fCorrectionThrustersWork");
+	fn_0040eb6e(&field_8f4, s, mode, "fCorrectionThrustersGoal");
+	fn_0040eb6e(&field_900, s, mode, "fCorrentionThusters");
+	fn_0040eb6e(&field_8e8, s, mode, "fCorrectionThrustersWork");
+	fn_0040eb6e(&field_8cc, s, mode, "fOrientInertia");
+	fn_0040eb6e(&field_8d8, s, mode, "fInertia");
+	fn_0040eb6e(&field_90c, s, mode, "fFinalDest");
+	fn_0040eb6e(&field_918, s, mode, "fZoneCenter");
+	fn_0040eb35(&field_924, s, mode, "fDistanceFromZone");
+	fn_0040eb35(&field_948[0], s, mode, "fCorrectionThrustersXWork");
+	fn_0040eb35(&field_948[1], s, mode, "fCorrectionThrustersXGoal");
+	fn_0040eb35(&field_948[2], s, mode, "fCorrectionThrustersYWork");
+	fn_0040eb35(&field_948[3], s, mode, "fCorrectionThrustersYGoal");
+	fn_0040eb35(&field_948[4], s, mode, "fCorrectionThrustersZWork");
+	fn_0040eb35(&field_948[5], s, mode, "fCorrectionThrustersZGoal");
+	fn_0040eb35(&field_948[6], s, mode, "fCorrectionThrustersX");
+	fn_0040eb35(&field_948[7], s, mode, "fCorrectionThrustersY");
+	fn_0040eb35(&field_948[8], s, mode, "fCorrectionThrustersZ");
+	fn_0040eb35(&field_948[9], s, mode, "fEMDegreeCounterX");
+	fn_0040eb35(&field_948[10], s, mode, "fEMDegreeCounterY");
+	fn_0040eb35(&field_948[11], s, mode, "fEMDegreeCounterZ");
+	fn_0040eb35(&field_a28[0], s, mode, "fDesiredPercentageX");
+	fn_0040eb35(&field_a28[1], s, mode, "fDesiredPercentageY");
+	fn_0040eb35(&field_a28[2], s, mode, "fDesiredPercentageZ");
+	fn_0040eb35(&field_a34[0], s, mode, "fCurrentPercentageX");
+	fn_0040eb35(&field_a34[1], s, mode, "fCurrentPercentageY");
+	fn_0040eb35(&field_a34[2], s, mode, "fCurrentPercentageZ");
+	fn_0040ec85(sizeof(field_92a), &field_92a, s, mode, "fERXInfluence");
+	fn_0040ec85(sizeof(field_92c), &field_92c, s, mode, "fERYInfluence");
+	fn_0040ec85(sizeof(field_92e), &field_92e, s, mode, "fERZInfluence");
+	fn_0040ecc4((int)field_87d, s, mode, "fClassName");
+	fn_0040ec85(sizeof(field_934), &field_934, s, mode, "fSpecialRole");
+	fn_0040ec85(sizeof(field_86c), &field_86c, s, mode, "fRace");
+	fn_0040ec85(sizeof(field_870), &field_870, s, mode, "fHullType");
+	fn_0040ec85(sizeof(field_874), &field_874, s, mode, "fClassType");
+	fn_0040ec85(sizeof(field_928), &field_928, s, mode, "fDir");
+	fn_0040ec85(sizeof(field_878), &field_878, s, mode, "fIntelligenceLevel");
+	fn_0040eb35(&field_8e4, s, mode, "fMass");
+	fn_0040eafc((unsigned char *)&field_a0c, s, mode, "fShudder");
+	if (mode & 2)
+	{
+		if (!field_ad4)
+		{
+			haveSystems = 0;
+			fn_0040eafc(&haveSystems, s, mode, "DoWeHaveSystems");
+		}
+		else
+		{
+			haveSystems = 1;
+			fn_0040eafc(&haveSystems, s, mode, "DoWeHaveSystems");
+			((tShipSystems *)field_ad4)->vfunction11((int)&s, 8, mode);
+			((tShipSystems *)field_ad4)->vfunction147()->vfunction25((int)&s, 8, mode);
+		}
+	}
+	else
+	{
+		fn_0040eafc(&haveSystems, s, mode, "DoWeHaveSystems");
+		if (haveSystems == 1)
+		{
+			((tShipSystems *)field_ad4)->vfunction11((int)&s, 8, mode);
+			tIndividualShipSystemList *systems = ((tShipSystems *)field_ad4)->vfunction147();
+			if (systems)
+				systems->vfunction25((int)&s, 8, mode);
+		}
+	}
+	fn_0040e691(s);
 }
 
 // HYPOTHESIS: a range of angles. The three arguments are compared as signed words,
@@ -507,6 +620,9 @@ tEntityShip::~tEntityShip()
 	if (field_a24)
 		delete field_a24;
 }
+
+// The library's `vbase destructor' of std::ofstream; the local file in ~tEntityShip emits it.
+// FUNCTION: STARFLEETOP 0x00415ad9 ??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
 
 // FUNCTION: STARFLEETOP 0x00415aed
 bool tEntityShip::fn_00415aed(tEntityShip *aOther)

@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: slot 20 calls the <bool> assignment (0x005d8e25)
+#define INTERLOCKED_OUT_OF_LINE_SET_VAL	// MATCH-ONLY: slot 11 calls the <long> SetVal (0x00722760)
 #include "Switch/ObjectDirectory.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
@@ -24,13 +25,13 @@
 
 #include <list>
 
-// MATCH-ONLY: Thread.h's assignment, which the original expands for a long.
-template<> inline long tInterlockedScalar<long>::operator=( long value )
-{
-	tResourceGuard::tGuard guard( fResourceGuard );
+#include "unsorted/tInterlockedScalar_long_assign.h"
 
-	return( SetVal( value ) );
-}
+
+
+
+
+
 
 // MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
 // declares it; the original inlines it.
@@ -47,13 +48,13 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 {
 }
 
-// MATCH-ONLY: tInterlockedType<long>'s conversion to long, by address: the original calls its copy
-// at 0x007226f0, and VC6 expands the header's here, even when it is declared as a specialization.
-class fn_007226f0_owner
-{
-public:
-	long fn_007226f0() const;
-};
+#include "unsorted/fn_007226f0_owner.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: the smart pointer assignment from a plain pointer, which the original inlines;
 // SmartPtr.h only declares it.
@@ -106,6 +107,36 @@ inline std::vector< tSmartPtr<tLanguageTag> >::iterator std::vector< tSmartPtr<t
 	--_Last;
 	return _P;
 }
+
+// MATCH-ONLY: the packets' vector as an explicit specialization that only declares its insert
+// (0x0072ae00): VC6 emits the library's body even where a specialization of the member is declared.
+namespace std
+{
+template<> class vector< tSmartPtr<nSwitch::tPacket>, allocator< tSmartPtr<nSwitch::tPacket> > >
+{
+public:
+	typedef tSmartPtr<nSwitch::tPacket>* iterator;
+	typedef unsigned int size_type;
+
+	void insert( iterator _P, size_type _M, const tSmartPtr<nSwitch::tPacket>& _X );
+	iterator insert( iterator _P, const tSmartPtr<nSwitch::tPacket>& _X )
+	{
+		size_type _O = _P - begin();
+		insert( _P, 1, _X );
+		return ( begin() + _O );
+	}
+	iterator begin() { return ( _First ); }
+	iterator end() { return ( _Last ); }
+	void push_back( const tSmartPtr<nSwitch::tPacket>& _X ) { insert( end(), _X ); }
+
+protected:
+	char allocator;
+	iterator _First, _Last, _End;
+};
+}
+
+// MATCH-ONLY: declared only, so that it is called (0x0072d060), not emitted here.
+namespace std { template<> void _Construct( pair< const nSwitch::tUniqueName, fn_00727a40_owner* >* _P, const pair< const nSwitch::tUniqueName, fn_00727a40_owner* >& _V ); }
 
 // Declared only: the original calls the game's copy (0x00461164).
 namespace std { template<> ostream& operator<<( ostream& _O, const char* _X ); }

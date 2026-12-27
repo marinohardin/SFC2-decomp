@@ -219,7 +219,7 @@ class tSFCStatic *fn_004ccb62();
 
 // HYPOTHESIS: files a control factory under the name the interface files use; the return types.
 typedef tVisObject *(*fn_00683b30_factory)();
-void fn_00683b30( const char *name, fn_00683b30_factory factory );
+bool fn_00683b30( const char *name, fn_00683b30_factory factory );
 
 // HYPOTHESIS: registers the game's own controls.
 // FUNCTION: STARFLEETOP 0x004cb14a
@@ -401,6 +401,12 @@ fn_004cb90a_tree::iterator fn_004cb90a_tree::fn_004cb68b( iterator it )
 {
 	FN_0055DD78_ERASE_BODY( node, it, mPtr, mHead, mNil, mSize, 0x38,
 		( (fn_00425066_value*)( (char*)y + 0xc ) )->~fn_00425066_value() )
+}
+
+// FUNCTION: STARFLEETOP 0x004cb8f6
+void fn_004cb90a_tree::fn_004cb8f6()
+{
+	fn_004cb90a( iterator( mHead->left ), iterator( mHead ) );
 }
 
 // FUNCTION: STARFLEETOP 0x004cb90a

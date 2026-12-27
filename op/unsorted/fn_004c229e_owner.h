@@ -5,6 +5,7 @@
 #define fn_004c229e_owner_h 1
 
 #include "unsorted/t_004ce434.h"
+#include "unsorted/t_004ce41b.h"
 
 class tString;
 class tBitmapFontEx;
@@ -15,7 +16,9 @@ void fn_005d80e0( void * );
 class fn_004c2095_member : public t_004ce434
 {
 public:
-	fn_004c2095_member() {}
+	// MATCH-ONLY: the constructor 0x004ce41b is run here, so that no unwind state of this
+	// member stands around the call.
+	fn_004c2095_member() { ((t_004ce41b *)this)->t_004ce41b::t_004ce41b(); }
 	// Runs the owner's out-of-line constructor (0x004c2292); unsorted/fn_004C1565.cpp defines it.
 	fn_004c2095_member( void *owner );
 	~fn_004c2095_member() { fn_004ce434(); }

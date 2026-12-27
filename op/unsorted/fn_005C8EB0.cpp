@@ -14,13 +14,13 @@ namespace std
 template<> string __cdecl operator+( const string& _L, const string& _R );
 }
 
-// HYPOTHESIS: an object with strings at +0xc and +0x1c; the two getters are folded with other
-// classes' and are called by the names they are claimed with.
-class fn_005c8eb0_owner
-{
-public:
-	std::string fn_005c8eb0();
-};
+#include "unsorted/fn_005c8eb0_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c8eb0
 std::string fn_005c8eb0_owner::fn_005c8eb0()

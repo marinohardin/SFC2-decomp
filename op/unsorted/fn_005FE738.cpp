@@ -20,3 +20,19 @@ std::string g_00c39d40 = "Ship2Health";
 // FUNCTION: STARFLEETOP 0x005fe889
 // FUNCTION: STARFLEETOP 0x005fe856
 std::string g_00c39d30 = "Ship3Health";
+
+// MATCH-ONLY: the panel's locked pointer under the class its constructor (0x00583828) is claimed on.
+#define TPLAYERINFOPANEL_LOCKED_POINTER
+#include "unsorted/tPlayerInfoPanel.h"
+#include "unsorted/fn_00402d77_Obj.h"
+#include "unsorted/tCurrentTime.h"
+
+// MATCH-ONLY: the casts name the folded push_back (0x00402d77) as it is claimed.
+// FUNCTION: STARFLEETOP 0x005fe8b2
+tPlayerInfoPanel::tPlayerInfoPanel()
+	: field_108( new tCurrentTime )
+{
+	( (fn_00402d77_Obj*)&field_e8 )->fn_00402d77( g_00c39d50 );
+	( (fn_00402d77_Obj*)&field_e8 )->fn_00402d77( g_00c39d40 );
+	( (fn_00402d77_Obj*)&field_e8 )->fn_00402d77( g_00c39d30 );
+}

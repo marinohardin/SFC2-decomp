@@ -31,6 +31,9 @@ public:
 };
 
 #include <memory>
+#ifdef TOBJECT_005237DC_DESTROYS_VECTOR	// MATCH-ONLY: in every unit it changes 0x004dae0e
+#include "unsorted/fn_005717f7_vector.h"
+#endif
 
 // HYPOTHESIS: the 16-byte member at +0x34cc, laid out like a VC6 vector of 32-bit values (an
 // allocator byte, then first, last and end-of-storage pointers); destroyed through 0x00571a7a,
@@ -41,7 +44,11 @@ public:
 	// As the library's vector: 0x005237dc copies the (empty) allocator argument's byte.
 	tObject_005237dc_Vector(const std::allocator<void *> &allocator = std::allocator<void *>())
 		: m_00(allocator), m_04(0), m_08(0), m_0c(0) {}
+#ifdef TOBJECT_005237DC_DESTROYS_VECTOR	// MATCH-ONLY: 0x00571a7a is claimed on fn_005717f7_vector
+	~tObject_005237dc_Vector() { ((fn_005717f7_vector *)this)->fn_005717f7_vector::~fn_005717f7_vector(); }
+#else
 	~tObject_005237dc_Vector();
+#endif
 	void fn_00571a69(void *const &value); // HYPOTHESIS: the append tPanelMgr's vectors use
 	unsigned int size() const;
 

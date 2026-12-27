@@ -16,6 +16,7 @@ extern tObjBase *g_00916f7c;
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tShuttleConversionBase.h"
 #include "unsorted/tShuttleConversionEntry.h"
+#include "unsorted/tShuttleConversionEntry_source.h"
 extern tEntityMgr g_008e1060;
 #include "unsorted/fn_0090be9c_type.h"
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
@@ -173,6 +174,15 @@ void tShuttleConversionPanel::vfunction3(int *param_1)
 			fn_0048e1fa((tShuttleConversionEntry *)m_24);
 		break;
 	}
+}
+
+// HYPOTHESIS: the class is declared in unsorted/tShuttleConversionEntry.cpp; +0xf4 and +0x104
+// are its field_f4 and field_104.
+// FUNCTION: STARFLEETOP 0x0048e1fa
+void __fastcall fn_0048e1fa( tShuttleConversionEntry *entry )
+{
+	*((bool *)entry + 0x104) = true;
+	(*(tShuttleConversionEntry_source **)((char *)entry + 0xf4))->vfunction4();
 }
 
 // FUNCTION: STARFLEETOP 0x0048e20c

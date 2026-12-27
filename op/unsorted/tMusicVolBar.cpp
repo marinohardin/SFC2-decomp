@@ -19,3 +19,6 @@ tMusicVolBar::~tMusicVolBar()
 {
 	g_00925050.fn_00671520();
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c15b2 ??_EtMusicVolBar@@WOE@AEPAXI@Z

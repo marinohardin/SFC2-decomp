@@ -98,3 +98,6 @@ void tTransporterGauge::vfunction49( float value )
 		fn_0045f4c2();
 	}
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c4c91 ??_EtTransporterGauge@@WBBA@AEPAXI@Z

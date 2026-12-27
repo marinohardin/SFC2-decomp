@@ -23,16 +23,16 @@ int fn_004e988b()
 		+ (int)g_0092f0d0 + (int)g_0092f0c8 + (int)g_0092f0c0;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_004e98af_owner
-{
-public:
-	int fn_004e98af(int a1);
-	int fn_004e98c0(int, int, int);
+#include "unsorted/fn_004e98af_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004e98af
 int fn_004e98af_owner::fn_004e98af(int a1)

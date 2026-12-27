@@ -20,6 +20,8 @@ void fn_004d3306( long arg1 );
 // HYPOTHESIS: the endings of the screen's name, for a display 640 wide and for any other.
 extern const char g_0084c368[];
 extern const char g_0084c360[];
+// HYPOTHESIS: the state's name, which slot 12 returns.
+extern char g_00844438[];
 
 namespace tState_Namespace_Upsell
 {
@@ -45,6 +47,12 @@ public:
 	int field_18;	// the count, taken down once a second
 	tString field_1c;
 };
+
+// FUNCTION: STARFLEETOP 0x00489395
+char *tState_Upsell::vfunction13()
+{
+	return g_00844438;
+}
 
 // FUNCTION: STARFLEETOP 0x0048939b
 bool tState_Upsell::vfunction2()

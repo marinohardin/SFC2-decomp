@@ -175,3 +175,110 @@ short tAIOffensiveOfficer::fn_00519bc3()
 	}
 	return total;
 }
+
+// MATCH-ONLY: included here rather than at the top, where they would move the line records of the
+// functions above.
+#define tObject_00413ac3_arg_vfunction40_state
+#define fn_004288d1_Object_fn_00428bcc_member
+#include "unsorted/tEntityShip.h"
+
+// HYPOTHESIS: debug switches: the first for all the AI's lines, the second for the arcs drawn here.
+extern bool g_0096ea16;
+extern bool g_0096ea19;
+
+// HYPOTHESIS: the table at 0x0096e41c from its real start, 4 bytes earlier: each entry opens with
+// the two angles that bound a shield; g_0096e41c_Entry sees them as the end of the entry before.
+struct g_0096e418_Entry
+{
+	tAngle m_00[2];
+	int m_04;
+	float m_08;
+};
+extern g_0096e418_Entry g_0096e418[6];
+
+// HYPOTHESIS: draws, around the ship, the two edges of each of ten arcs in white and, around its
+// target, the edges of the six shields in blue.
+// FUNCTION: STARFLEETOP 0x00519c02
+void tAIOffensiveOfficer::fn_00519c02(tObject_00413ac3_arg *aObject)
+{
+	if (g_0096ea16 && g_0096ea19)
+	{
+		tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(fShipID);
+		if (ship == 0)
+			return;
+		tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(field_0x9c);
+
+		tPoint3 shipPos = ship->fCurrPos;
+		tPoint3 targetPos;
+		if (target)
+			targetPos = target->fCurrPos;
+
+		aObject->vfunction77(0);
+		int oldState20 = aObject->vfunction20(5);
+		int oldState18 = aObject->vfunction18(0);
+		bool oldState40 = aObject->vfunction40(false);
+
+		if (g_0096ea19)
+		{
+			tMatrix shipMatrix;
+			shipMatrix.mTranslate(shipPos.x, shipPos.y, shipPos.z);
+			aObject->vfunction57(&shipMatrix);
+			if (aObject->vfunction67(1))
+			{
+				aObject->vfunction76(1.0f, 1.0f, 1.0f);
+				fn_004288d1_Object *arcs = ship->fn_004156e3();
+				tMatrix *matrix = ship->fn_00413b34(false);
+				for (int i = 0; i < 10; i++)
+				{
+					tAngle *angles = arcs->fn_00428bcc(i);
+					tMatrix rotation = *matrix;
+					rotation.mRotY(angles[0]);
+					tPoint3 start(rotation.mGetItem(0, 0), rotation.mGetItem(1, 0),
+						rotation.mGetItem(2, 0));
+					start *= 40.0f;
+					rotation = *matrix;
+					rotation.mRotY(angles[1]);
+					tPoint3 end(rotation.mGetItem(0, 0), rotation.mGetItem(1, 0),
+						rotation.mGetItem(2, 0));
+					end *= 40.0f;
+					aObject->vfunction69(0.0f, 0.0f, 0.0f);
+					aObject->vfunction70(&start);
+					aObject->vfunction69(0.0f, 0.0f, 0.0f);
+					aObject->vfunction70(&end);
+				}
+				aObject->vfunction68();
+			}
+			if (target && aObject->vfunction67(3))
+			{
+				tMatrix targetMatrix;
+				targetMatrix.mTranslate(targetPos.x, targetPos.y, targetPos.z);
+				aObject->vfunction57(&targetMatrix);
+				aObject->vfunction76(0.0f, 0.0f, 1.0f);
+				tMatrix *matrix = target->fn_00413b34(false);
+				for (int i = 0; i < 6; i++)
+				{
+					tAngle *angles = g_0096e418[i].m_00;
+					tMatrix rotation = *matrix;
+					rotation.mRotY(angles[0]);
+					tPoint3 start(rotation.mGetItem(0, 0), rotation.mGetItem(1, 0),
+						rotation.mGetItem(2, 0));
+					start *= 40.0f;
+					rotation = *matrix;
+					rotation.mRotY(angles[1]);
+					tPoint3 end(rotation.mGetItem(0, 0), rotation.mGetItem(1, 0),
+						rotation.mGetItem(2, 0));
+					end *= 40.0f;
+					aObject->vfunction69(0.0f, 0.0f, 0.0f);
+					aObject->vfunction70(&start);
+					aObject->vfunction69(0.0f, 0.0f, 0.0f);
+					aObject->vfunction70(&end);
+				}
+				aObject->vfunction68();
+			}
+		}
+
+		aObject->vfunction20(oldState20);
+		aObject->vfunction18(oldState18);
+		aObject->vfunction40(oldState40);
+	}
+}

@@ -9,6 +9,11 @@
 #include "Common/DataStore/DataStorePre.h"
 #include "Switch/DataHandler.h"
 #include "unsorted/nSwitch__tAddress.h"
+// MATCH-ONLY: the members under this switch are declared only for the units that define them.
+#ifdef SWITCH_UNNAMED_MEMBERS
+#include "Common/Callback.h"
+#include <list>
+#endif
 
 class fn_005d8703_ptr;
 class fn_00713a20_e4_object;
@@ -47,6 +52,12 @@ namespace nSwitch
 		void fn_00714ac0( void* message );
 
 		static tSwitch* fn_00713b20();
+#ifdef SWITCH_UNNAMED_MEMBERS
+		// HYPOTHESIS: whether the byte at +0xbc is set and the directory says yes.
+		bool fn_00713ed0();
+		// HYPOTHESIS: registers the callback with the directory and returns where it was put.
+		std::list< tCallback< long >* >::iterator fn_00714130( tCallback< long >* callback );
+#endif
 		// HYPOTHESIS: puts the handler into the switch and returns its address.
 		tSmartPtr<tAddress> fn_00713f00( tDataHandler* handler );
 		// HYPOTHESIS: 0x005d46d3 calls it on no object when everything stops; it lies among the

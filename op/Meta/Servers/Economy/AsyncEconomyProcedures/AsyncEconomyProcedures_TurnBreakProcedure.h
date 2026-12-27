@@ -36,6 +36,7 @@ namespace nAsyncEconomyProcedures { class tTurnBreak : public nSwitch::tAsyncPro
 		void fn_005a71c4( const nDataStore::tBuffer* buffer );
 		// HYPOTHESIS: a callback taking the ship scrapping response.
 		void fn_005a7296( const nDataStore::tBuffer* buffer );
+		virtual void vfunction5();
 
 	protected:
 		// HYPOTHESIS: the relay the procedure belongs to.

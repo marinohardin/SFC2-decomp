@@ -19,6 +19,7 @@ public:
 	const char *fn_0060f6d0();
 	int fn_0060f6e0();	// HYPOTHESIS: zero when the string is empty
 	bool fn_0060f6f0( const fn_0060f640_str & other ) const;
+	bool fn_0060f770( const fn_0060f640_str & other ) const;	// HYPOTHESIS: the opposite of 0x0060f6f0
 
 	char*	m04;
 	int	m08;

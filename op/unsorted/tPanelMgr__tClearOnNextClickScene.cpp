@@ -146,15 +146,13 @@ fn_0060abb1_vector::~fn_0060abb1_vector()
 #pragma auto_inline()
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060a9e5_owner
-{
-public:
-	int fn_0060a9e5(int a1);
-	int fn_0060af12(int, int, int);
+#include "unsorted/fn_0060a9e5_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0060a9e5
 int fn_0060a9e5_owner::fn_0060a9e5(int a1)
@@ -270,6 +268,26 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 	erase( begin(), end() );
 }
 
+// HYPOTHESIS: the library's vector erase of a range, of the 20-byte elements, copied and destroyed as
+// nChat::tChannelSeed.
+// MATCH-ONLY: automatic inlining off, so the elements' destructor is called, as at 0x0060a9b2.
+#pragma auto_inline(off)
+// FUNCTION: STARFLEETOP 0x0060abb1
+fn_0060b3b0_element *fn_0060abb1_vector::fn_0060abb1(fn_0060b3b0_element *first, fn_0060b3b0_element *last)
+{
+	typedef nChat::tChannelSeed tChannelSeed;
+	tChannelSeed* dest = (tChannelSeed*)first;
+	tChannelSeed* end = (tChannelSeed*)m_last;
+	for (tChannelSeed* s = (tChannelSeed*)last; s != end; ++dest, ++s)
+		*dest = *s;
+	end = (tChannelSeed*)m_last;
+	for (tChannelSeed* p = dest; p != end; ++p)
+		p->tChannelSeed::~tChannelSeed();
+	m_last = (fn_0060b3b0_element*)dest;
+	return first;
+}
+#pragma auto_inline()
+
 // HYPOTHESIS: the tree of 0x0060aa8d, by its range erase at 0x0060aa19.
 // MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
 // FUNCTION: STARFLEETOP 0x0060ac22
@@ -322,6 +340,106 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 		_Freenode( _X );
 	}
 }
+
+void fn_0060b2e1( tPanelMgr::tClearOnNextClickScene* _P, const tPanelMgr::tClearOnNextClickScene& _V );
+
+// HYPOTHESIS: the library's vector of tPanelMgr::tClearOnNextClickScene, the element 0x0060b2e1 copies.
+// MATCH-ONLY: its helpers written out, because the library's own would name other symbols than
+// 0x0060b2e1 and 0x005c8c2f, which the original calls.
+struct fn_0060af12_vector
+{
+	typedef tPanelMgr::tClearOnNextClickScene tScene;
+	typedef nChat::tChannelSeed tChannelSeed;
+
+	static inline tScene* allocate( int _N )
+	{
+		if ( _N < 0 )
+			_N = 0;
+		return (tScene*)::operator new( (size_t)_N * sizeof( tScene ) );
+	}
+	static inline void assign( tScene& _P, const tScene& _V )
+	{
+		*(std::string*)( (char*)&_P + 4 ) = *(const std::string*)( (const char*)&_V + 4 );
+	}
+	static inline void destroy( tChannelSeed* _P ) { _P->tChannelSeed::~tChannelSeed(); }
+	static inline void fill( tScene* _F, tScene* _L, const tScene& _X )
+	{
+		for ( ; _F != _L; ++_F )
+			assign( *_F, _X );
+	}
+	static inline tScene* copy_backward( tScene* _F, tScene* _L, tScene* _X )
+	{
+		while ( _F != _L )
+			assign( *--_X, *--_L );
+		return _X;
+	}
+	inline size_t size() const { return _First == 0 ? 0 : _Last - _First; }
+	inline void _Destroy( tScene* _F, tScene* _L )
+	{
+		for ( ; _F != _L; ++_F )
+			destroy( (tChannelSeed*)_F );
+	}
+	inline tScene* _Ucopy( const tScene* _F, const tScene* _L, tScene* _P )
+	{
+		for ( ; _F != _L; ++_P, ++_F )
+			fn_0060b2e1( _P, *_F );
+		return _P;
+	}
+	inline void _Ufill( tScene* _F, size_t _N, const tScene& _X )
+	{
+		for ( ; 0 < _N; --_N, ++_F )
+			fn_0060b2e1( _F, _X );
+	}
+
+	char m_00[4];
+	tScene* _First;
+	tScene* _Last;
+	tScene* _End;
+};
+
+// HYPOTHESIS: the library's vector::insert( iterator, size_type, const T& ), which 0x0060a9e5 calls
+// to push one element; it sets no result, though its caller's declaration has one.
+// MATCH-ONLY: automatic inlining off, so the elements' destructor is called, as at 0x0060abb1.
+#pragma warning( disable : 4716 )
+#pragma auto_inline(off)
+// FUNCTION: STARFLEETOP 0x0060af12
+int fn_0060a9e5_owner::fn_0060af12( int where, int count, int value )
+{
+	typedef fn_0060af12_vector::tScene tScene;
+	fn_0060af12_vector* v = (fn_0060af12_vector*)this;
+	tScene* _P = (tScene*)where;
+	size_t _M = (size_t)count;
+	const tScene& _X = *(const tScene*)value;
+	if ( v->_End - v->_Last < _M )
+	{
+		size_t _N = v->size() + ( _M < v->size() ? v->size() : _M );
+		tScene* _S = fn_0060af12_vector::allocate( _N );
+		tScene* _Q = v->_Ucopy( v->_First, _P, _S );
+		v->_Ufill( _Q, _M, _X );
+		v->_Ucopy( _P, v->_Last, _Q + _M );
+		v->_Destroy( v->_First, v->_Last );
+		::operator delete( v->_First );
+		v->_End = _S + _N;
+		v->_Last = _S + v->size() + _M;
+		v->_First = _S;
+	}
+	else if ( v->_Last - _P < _M )
+	{
+		v->_Ucopy( _P, v->_Last, _P + _M );
+		v->_Ufill( v->_Last, _M - ( v->_Last - _P ), _X );
+		fn_0060af12_vector::fill( _P, v->_Last, _X );
+		v->_Last += _M;
+	}
+	else if ( 0 < _M )
+	{
+		v->_Ucopy( v->_Last - _M, v->_Last, v->_Last );
+		fn_0060af12_vector::copy_backward( _P, v->_Last - _M, v->_Last );
+		fn_0060af12_vector::fill( _P, _P + _M, _X );
+		v->_Last += _M;
+	}
+}
+#pragma auto_inline()
+#pragma warning( default : 4716 )
 
 #include "unsorted/fn_0060b19d_insert.h"
 // The node insert (0x0060b19d) is there; empty lines keep the line numbers.

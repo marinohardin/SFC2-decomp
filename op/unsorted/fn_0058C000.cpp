@@ -10,6 +10,7 @@
 #include "unsorted/c_00546027.h"
 #include "unsorted/c_0054628e.h"
 #include "unsorted/fn_0053434b_object.h"
+#include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 
 long __fastcall fn_005c7f5d( tCurrentTime* param_1 );
 
@@ -44,6 +45,18 @@ void fn_0058b434_owner::fn_0058c202( const tShip& param_1, std::vector< tFighter
 			}
 		}
 	}
+}
+
+namespace nStoredProcedureArguments
+{
+
+// HYPOTHESIS: returns the address of the member at +0x10; the declared return type is an int32.
+// FUNCTION: STARFLEETOP 0x0058c2e1
+int32 tGetClientCharacterRequest::tGetClientCharacterResponse::fn_0058c2e1()
+{
+	return (int32)&field_10;
+}
+
 }
 
 // HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy

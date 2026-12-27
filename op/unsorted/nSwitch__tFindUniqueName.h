@@ -18,10 +18,17 @@ namespace nSwitch { class tFindUniqueName : public tRequestWithResponse
 		class tResponse;
 
 		tFindUniqueName();
+		// The reply address and the reply's flags, as the base's constructor (0x00716370).
+		tFindUniqueName( tSmartPtr<tAddress> replyAddress, int32 param_2 );	// 0x0072eb40
 		virtual void StreamOut( nDataStore::tOutput& output ) const;	// 0x0072ebd0
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072ebf0
 
 	protected:
+		// HYPOTHESIS: the handler 0x007232f0 reads the name and 0x00724d70 fills it; how the
+		// original reaches it is unknown.
+		friend class tCentralObjectDirectory;
+		friend class tProxyObjectDirectory;
+
 		tUniqueName field_18;
 	};
 }
@@ -39,7 +46,9 @@ namespace nSwitch { class tFindUniqueName::tResponse : public nDataStore::tStrea
 		virtual void StreamIn( nDataStore::tInput& input );	// 0x0072eaa0
 
 	protected:
-		// HYPOTHESIS: the handler 0x00724fc0 reads both members; how the original reaches them is unknown.
+		// HYPOTHESIS: the handler 0x00724fc0 reads both members and 0x007232f0 fills them; how the
+		// original reaches them is unknown.
+		friend class tCentralObjectDirectory;
 		friend class tProxyObjectDirectory;
 
 		tUniqueName field_0c;

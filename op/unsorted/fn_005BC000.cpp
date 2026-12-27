@@ -11,47 +11,47 @@ int __fastcall FUN_005bc012(int *param_1)
 	return *param_1 - 0x2c;
 }
 
-// HYPOTHESIS: a 20-byte element with a virtual destructor in vtable slot 0;
-// 0x005b69b0 is its assignment operator.
-struct fn_005bc249_elem
-{
-	virtual ~fn_005bc249_elem();
-	fn_005bc249_elem &FUN_005b69b0(const fn_005bc249_elem &_X);
+#include "unsorted/fn_005bb6fc_elem.h"
+#include "unsorted/fn_005bc018_vector.h"
+// The classes are in the headers above; empty lines keep the line numbers.
 
-	char m04[0x10];
-};
 
-// HYPOTHESIS: a 24-byte element whose destructor is 0x005bb6fc: a dword
-// followed by a fn_005bc249_elem (0x005bce21 assigns it field by field).
-struct fn_005bb6fc_elem
-{
-	int m00;
-	fn_005bc249_elem m04;
 
-	void FUN_005bb6fc();
-	fn_005bb6fc_elem &operator=(const fn_005bb6fc_elem &_X)
-		{m00 = _X.m00;
-		m04.FUN_005b69b0(_X.m04);
-		return (*this); }
-};
 
-// HYPOTHESIS: the library's _Construct(_P, _V) for this element.
-void FUN_005bd32e(fn_005bb6fc_elem *_P, const fn_005bb6fc_elem &_V);
 
-// HYPOTHESIS: an STL vector of 24-byte elements (allocator byte at +0,
-// first/last/end at +4/+8/+0xc); this is its _Tidy.
-struct fn_005bc018_vector
-{
-	char m00;
-	fn_005bb6fc_elem *_First;
-	fn_005bb6fc_elem *_Last;
-	fn_005bb6fc_elem *_End;
 
-	void FUN_005bc018();
-	// HYPOTHESIS: insert(_P, _M, _X).
-	void FUN_0053bcbe(fn_005bb6fc_elem *_P, unsigned int _M, const fn_005bb6fc_elem &_X);
-	fn_005bb6fc_elem *FUN_005bc0de(fn_005bb6fc_elem *_P, const fn_005bb6fc_elem &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc018
 void fn_005bc018_vector::FUN_005bc018()
@@ -63,44 +63,44 @@ void fn_005bc018_vector::FUN_005bc018()
 	_First = 0, _Last = 0, _End = 0;
 }
 
-// HYPOTHESIS: a second STL vector instance over the same 24-byte element,
-// laid out like fn_005bc018_vector; 0x005bce21 is its insert(_P, _M, _X).
-struct fn_005bce21_vector
-{
-	char m00;
-	fn_005bb6fc_elem *_First;
-	fn_005bb6fc_elem *_Last;
-	fn_005bb6fc_elem *_End;
+#include "unsorted/fn_005bce21_vector.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	unsigned int size() const
-		{return (_First == 0 ? 0 : _Last - _First); }
-	void _Destroy(fn_005bb6fc_elem *_F, fn_005bb6fc_elem *_L)
-		{for (; _F != _L; ++_F)
-			_F->FUN_005bb6fc(); }
-	fn_005bb6fc_elem *_Ucopy(const fn_005bb6fc_elem *_F, const fn_005bb6fc_elem *_L,
-		fn_005bb6fc_elem *_P)
-		{for (; _F != _L; ++_P, ++_F)
-			FUN_005bd32e(_P, *_F);
-		return (_P); }
-	void _Ufill(fn_005bb6fc_elem *_F, unsigned int _N, const fn_005bb6fc_elem &_X)
-		{for (; 0 < _N; --_N, ++_F)
-			FUN_005bd32e(_F, _X); }
-	// HYPOTHESIS: the library's allocate, fill and copy_backward, inlined.
-	fn_005bb6fc_elem *_Allocate(int _N, fn_005bb6fc_elem *)
-		{if (_N < 0)
-			_N = 0;
-		return ((fn_005bb6fc_elem *)operator new((unsigned int)_N * sizeof (fn_005bb6fc_elem))); }
-	void _Fill(fn_005bb6fc_elem *_F, fn_005bb6fc_elem *_L, const fn_005bb6fc_elem &_X)
-		{for (; _F != _L; ++_F)
-			*_F = _X; }
-	fn_005bb6fc_elem *_Copy_backward(fn_005bb6fc_elem *_F, fn_005bb6fc_elem *_L,
-		fn_005bb6fc_elem *_X)
-		{while (_F != _L)
-			*--_X = *--_L;
-		return (_X); }
-	void FUN_005bc04b(const fn_005bb6fc_elem &_X);
-	void FUN_005bce21(fn_005bb6fc_elem *_P, unsigned int _M, const fn_005bb6fc_elem &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc04b
 void fn_005bce21_vector::FUN_005bc04b(const fn_005bb6fc_elem &_X)
@@ -166,25 +166,25 @@ fn_005bc10e_elem *fn_005bc10e_vector::FUN_005bc10e(fn_005bc10e_elem *_P, const f
 	return (_First + (_P - _F));
 }
 
-// HYPOTHESIS: a 4-byte element of another STL vector.
-struct fn_005bc138_elem
-{
-	char m00[0x4];
-};
+#include "unsorted/fn_005bc138_vector.h"
 
-// HYPOTHESIS: an STL vector of 4-byte elements laid out like
-// fn_005bc018_vector.
-struct fn_005bc138_vector
-{
-	char m00;
-	fn_005bc138_elem *_First;
-	fn_005bc138_elem *_Last;
-	fn_005bc138_elem *_End;
 
-	// HYPOTHESIS: insert(_P, _M, _X).
-	void FUN_00427883(fn_005bc138_elem *_P, unsigned int _M, const fn_005bc138_elem &_X);
-	fn_005bc138_elem *FUN_005bc138(fn_005bc138_elem *_P, const fn_005bc138_elem &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the STL vector's insert(_P, _X).
 // FUNCTION: STARFLEETOP 0x005bc138

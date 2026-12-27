@@ -92,6 +92,142 @@ tHexPoint tMapCtlrS::fn_005bb183( int param_1 )
 	return point;
 }
 
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_005bb6fc_elem.h"
+#include "unsorted/fn_005bc018_vector.h"
+#include "unsorted/fn_005bce21_vector.h"
+#include "unsorted/fn_005c4342_Holder.h"
+#include "unsorted/fn_005c4362_Holder.h"
+#include "unsorted/fn_005c4382_Holder.h"
+#include "unsorted/fn_005c43a2_Holder.h"
+#include "unsorted/fn_005c43c2_Holder.h"
+#include "unsorted/fn_005c43e2_Holder.h"
+#include "unsorted/fn_005c455e_Holder.h"
+#include "unsorted/fn_005c4746_Holder.h"
+#include "unsorted/fn_005c478f_Holder.h"
+#include "unsorted/tCurrentTime.h"	// tCurrentTime, whose name 0x0055f269 has
+
+// HYPOTHESIS: a hex and its score, the element fn_005bb6fc_elem as 0x005bb2f7 builds it: the point
+// is copied and destroyed as a tHexPoint.
+struct fn_005bb2f7_elem
+{
+	fn_005bb2f7_elem( int score, const tHexPoint& point ) : m_00( score ), m_04( point ) {}
+
+	int m_00;
+	tHexPoint m_04;
+};
+
+// MATCH-ONLY: a std::vector of those, whose push_back (0x005bc04b) and _Tidy (0x005bc018) are
+// claimed on classes of their own; the casts name them.
+struct fn_005bb2f7_vector
+{
+	explicit fn_005bb2f7_vector( const std::allocator<int>& al = std::allocator<int>() )
+		: allocator( al ), _First( 0 ), _Last( 0 ), _End( 0 ) {}
+	~fn_005bb2f7_vector() { ( (fn_005bc018_vector*)this )->FUN_005bc018(); }
+	unsigned int size() const { return _First == 0 ? 0 : _Last - _First; }
+	fn_005bb2f7_elem& operator[]( unsigned int i ) { return *( _First + i ); }
+	void push_back( const fn_005bb2f7_elem& x ) { ( (fn_005bce21_vector*)this )->FUN_005bc04b( (const fn_005bb6fc_elem&)x ); }
+
+	std::allocator<int> allocator;
+	fn_005bb2f7_elem* _First;
+	fn_005bb2f7_elem* _Last;
+	fn_005bb2f7_elem* _End;
+};
+
+// Picks the hex an AI character of the empire param_1 moves to: scores each hex around param_2 by
+// the settings, and takes the best one, or in some of the cases any of them.
+// HYPOTHESIS: the casts: the settings' numbers are read by functions claimed on classes of their
+// own. The map's value is read as the integer it is used as.
+// FUNCTION: STARFLEETOP 0x005bb2f7
+tHexPoint tMapCtlrS::fn_005bb2f7( int param_1, const tHexPoint& param_2 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	tHexPoint point( param_2 );
+	tMetaMapHex hex = ( (fn_005b77ce_owner*)this )->fn_005b77ce( ( (tCurrentTime&)param_2 ).fn_0055f269(),param_2.fn_005e8f21() );
+	fn_005bb2f7_vector choices;
+
+	int value2f8 = ( (fn_005c478f_Holder*)&m_d0 )->FUN_005c478f();
+	int value300 = ( (fn_005c478f_Holder*)&m_d0 )->FUN_005c47af();
+	int value304 = ( (fn_005c478f_Holder*)&m_d0 )->FUN_005c47cf();
+	float value308 = ( (fn_005c478f_Holder*)&m_d0 )->FUN_005c47ef();
+	int value30c = ( (fn_005c4342_Holder*)&m_d0 )->FUN_005c4342();
+	int value310 = ( (fn_005c4362_Holder*)&m_d0 )->FUN_005c4362();
+	int value314 = ( (fn_005c4382_Holder*)&m_d0 )->FUN_005c4382();
+	float value488 = ( (fn_005c455e_Holder*)&m_d0 )->FUN_005c455e();
+	float value334 = ( (fn_005c4746_Holder*)&m_d0 )->FUN_005c4746();
+	int value318 = ( (fn_005c43a2_Holder*)&m_d0 )->FUN_005c43a2();
+	int value328 = ( (fn_005c43e2_Holder*)&m_d0 )->FUN_005c4422();
+	int value31c = ( (fn_005c43c2_Holder*)&m_d0 )->FUN_005c43c2();
+	int value324 = ( (fn_005c43e2_Holder*)&m_d0 )->FUN_005c4402();
+	int value320 = ( (fn_005c43e2_Holder*)&m_d0 )->FUN_005c43e2();
+	int value32c = ( (fn_005c43e2_Holder*)&m_d0 )->FUN_005c4442();
+
+	if( rand() % 100 > 100 )
+	{
+		return param_2;
+	}
+
+	int best = 0;
+	int bestScore = 0;
+	std::vector< tHexPoint > points = hex.fn_00539ff1( m_40, m_44 );
+	for( unsigned int i = 0; i < points.size(); i++ )
+	{
+		tMetaMapHex neighbor = ( (fn_005b77ce_owner*)this )->fn_005b77ce( ( (tCurrentTime&)points[i] ).fn_0055f269(),points[i].fn_005e8f21() );
+		int score = 0;
+		for( std::map< int32, float >::iterator it = neighbor.fn_0053a2fc().begin(); it != neighbor.fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+		{
+			int32 empire = *(int32*)&( *it ).second;
+			if( value31c && empire == param_1 )
+			{
+				score += value300;
+			}
+			if( value328 && empire != param_1 )
+			{
+				score -= (int)( neighbor.fn_0053a414( ( *it ).first ) * value308 );
+			}
+			if( value318 && neighbor.fn_0053a39c() >= hex.fn_0053a39c() )
+			{
+				score += value304;
+			}
+			if( value320 && neighbor.fn_0053a414( ( *it ).first ) <= 5 )
+			{
+				score += value30c;
+			}
+			if( empire != 0x17 )
+			{
+				tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension tension;
+				if( m_574.fn_0053b478( param_1, empire, tension ) && value32c )
+				{
+					int change = (int)( ( tension.field_0x14 - value488 ) / value488 * value310 );
+					if( change > 0 )
+					{
+						score += change;
+					}
+				}
+			}
+			if( value324 )
+			{
+				score += fn_005bb704( param_1, &neighbor ) * value314;
+			}
+		}
+		if( score > bestScore )
+		{
+			bestScore = score;
+			best = choices.size();
+		}
+		choices.push_back( fn_005bb2f7_elem( score, points[i] ) );
+	}
+
+	int index = best;
+	if( rand() % 100 > 60 )
+	{
+		index = rand() % choices.size();
+	}
+	point = choices[index].m_04;
+	return point;
+}
+
 // The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
 typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
 template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );

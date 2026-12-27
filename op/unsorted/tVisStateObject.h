@@ -43,6 +43,10 @@ public:
 	void fn_00685b10( bool a );
 	void fn_00685b70( bool a );
 #endif
+#ifdef fn_tVisStateObject_cpp	// MATCH-ONLY: only the unit that defines them sees these
+	int fn_004c0850();
+	int fn_004c0857();
+#endif
 	int field_64;	// HYPOTHESIS: not read by any function written so far
 	int field_68;	// the state flags
 	int field_6c;	// HYPOTHESIS: not read by any function written so far

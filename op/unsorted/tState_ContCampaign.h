@@ -21,6 +21,8 @@ class tState_RunCampaign : public tCampaignState
 {
 public:
 	tState_RunCampaign();
+	// 0x0047a00b, slot 1: the state's entry.
+	virtual bool vfunction2();
 	// 0x0047ab69, slot 2: the state's update.
 	virtual void vfunction3();
 	// 0x0047aaf4, slot 3: the state's exit.
@@ -74,7 +76,9 @@ public:
 	char m_1195[0x119c - 0x1195];
 	// HYPOTHESIS: set while the "A3_CampaignQuit" dialog is shown.
 	bool field_119c;
-	char m_119d[0x11a4 - 0x119d];
+	char m_119d[0x11a0 - 0x119d];
+	// HYPOTHESIS: the index of the map shown, in the script's vector at +0x8c.
+	int32u field_11a0;
 	tValueI<tString> field_11a4;
 	std::string field_11e4;
 	// HYPOTHESIS: two times in milliseconds: the countdown's start and its last step.

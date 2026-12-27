@@ -87,6 +87,22 @@ struct fn_006d3290_tree
 	_Pairib fn_006d3290(const value_type& _V);
 	// HYPOTHESIS: _Insert(x, y, value).
 	iterator fn_006d3e00(node *_X, node *_Y, const value_type& _V);
+
+	iterator end() { return (iterator(_Head)); }
+	node *_Lbound(const unsigned long& _Kv) const
+	{
+		node *_X = _Root();
+		node *_Y = _Head;
+		while (_X != _Nil)
+			if (key_compare(_Key(_X), _Kv))
+				_X = _Right(_X);
+			else
+				_Y = _X, _X = _Left(_X);
+		return (_Y);
+	}
+	iterator lower_bound(const unsigned long& _Kv) { return (iterator(_Lbound(_Kv))); }
+	// HYPOTHESIS: find(key).
+	iterator fn_006d3a60(const unsigned long& _Kv);
 };
 
 // HYPOTHESIS: the library's _Construct(pointer, value).

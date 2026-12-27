@@ -13,6 +13,9 @@
 #include "unsorted/tAuctionItem.h"
 #include <vector>
 #include "Common/Database/Evaluator.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_005718ab_object.h"
+extern void* g_007b2a60[];
 #include "unsorted/fn_005598e2_tree.h"
 
 class tNotify;
@@ -167,8 +170,18 @@ fn_005598e2_tree::node *fn_005598e2_tree::fn_0056eeb2(const nDatabase::tID &_Kv)
 
 
 
+// HYPOTHESIS: the destructor of tQuery<tTurn> (it stores that class's vftable, 0x007b2a60),
+// written as the function 0x005718ab calls.
+// MATCH-ONLY: the vftable is stored by hand.
+// FUNCTION: STARFLEETOP 0x0056eee7
+void fn_005718ab_object::fn_0056eee7()
+{
+	*(void**)this = g_007b2a60;
+	( (fn_005717f7_vector*)( (char*)this + 4 ) )->~fn_005717f7_vector();
+}
 
-
+// FUNCTION: STARFLEETOP 0x0056eef5
+void nDatabase::tQuery<tTurn>::fn_0056f04f(void *value) { m_results.fn_00571a69(value); }
 
 // FUNCTION: STARFLEETOP 0x0056ef05
 void fn_0056ef05_owner::fn_0056ef05(const nDatabase::tQuery<tTurn> &query, fn_00571a58_owner *result, bool mustLockAll)

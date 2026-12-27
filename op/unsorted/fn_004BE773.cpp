@@ -190,3 +190,6 @@ tVarButtonGroup::tVarButtonGroup()
 // FUNCTION: STARFLEETOP 0x004beb6f ??_GtVarButtonGroup@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x004beb8b ??1tVarButtonGroup@@UAE@XZ
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004bf505 ??_EtVarButtonGroup@@WNE@AEPAXI@Z

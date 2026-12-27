@@ -60,3 +60,25 @@ bool tHexPoint::fn_005b6a8b( const tHexPoint& point, int width, int height, int 
 
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x005b6b62
+bool tHexPoint::fn_005b6b62( int x, int y )
+{
+	m_0c = x;
+	m_10 = y;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x005b6b75
+bool tHexPoint::fn_005b6b75( int x )
+{
+	m_0c = x;
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x005b6b81
+bool tHexPoint::fn_005b6b81( int y )
+{
+	m_10 = y;
+	return true;
+}

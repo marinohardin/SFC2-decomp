@@ -134,13 +134,23 @@ struct tPoint
 
 	tPoint() {}
 
+// MATCH-ONLY: the unit that claims the out-of-line copy sees the body outside the class.
+#if defined( TPOINT_CTOR_CLAIMED )
+	tPoint( short _x, short _y );
+#else
 	tPoint( short _x, short _y ) : x( _x ), y( _y ) {}
+#endif
 	tPoint( const tPoint& point );
 };
 
 // The copy is out of line in the exe at 0x004c1d5f (a COMDAT, first emitted by tDropList's unit,
 // where 0x004c1b21 passes a tPoint by value); 0x0068c7e0 and 0x00694980 call it too.
 inline tPoint::tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
+
+#if defined( TPOINT_CTOR_CLAIMED )
+// FUNCTION: STARFLEETOP 0x005e0d3a
+inline tPoint::tPoint( short _x, short _y ) : x( _x ), y( _y ) {}
+#endif
 
 #endif	// tbasic_tPoint_h
 
@@ -205,9 +215,13 @@ class tObjBase
 public:
 	// 0x0067cb70: sets vftable 0x0079ee08 and +0x4 to +0x5c.
 	tObjBase();
-	// HYPOTHESIS: 0x0067d870; the fleet panel's constructor calls it on its fleet form's +0xc with
-	// the form and the form's +0x8 until +0x8 is clear, so it takes a child out of the form.
+	// 0x0067d870: moves pForm in front of pChild in this object's list, or to the front when pChild
+	// is 0; the fleet panel's constructor repeats it until its fleet form's +0x8 is clear.
 	void fn_0067d870( tVisObject *pForm, tVisObject *pChild );
+#ifdef TOBJBASE_FN_0067D7B0	// MATCH-ONLY: seen by the unit of 0x0067d7b0 alone
+	// HYPOTHESIS: the counterpart of 0x0067d870: moves a child behind another one, or to the end.
+	void fn_0067d7b0( tVisObject *pChild, tVisObject *pAfter );
+#endif
 	// Out of line members of 0x0067cb70 to 0x0067d590 that are not in the vftable: 0x0067cd70
 	// moves the object and its children by an offset, 0x0067cee0 sets bit 5 of +0x40 and tells
 	// the parent, 0x0067cf70 sets the object's shape and its visible flag, 0x0067d310 gives up
@@ -355,7 +369,8 @@ public:
 };
 
 // The opening braces share the signature's line: each first line record quotes a text no unit has.
-#ifndef TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// seen by tBtnBase.cpp alone, which only calls it
+#ifndef TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// for units that do not expand it
+// FUNCTION: STARFLEETOP 0x004c00a1
 inline tObjBase::~tObjBase() {
 }
 #endif

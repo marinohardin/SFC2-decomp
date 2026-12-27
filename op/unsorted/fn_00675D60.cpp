@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/tCastMgr.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00675d80 is not defined in a unit yet.
@@ -12,4 +14,15 @@ void fn_00675d80();
 void fn_00675d70()
 {
 	atexit(fn_00675d80);
+}
+
+// HYPOTHESIS: clears the 16 bytes at +0x160.
+// FUNCTION: STARFLEETOP 0x00675d90
+void tCastMgr::fn_00675d90() throw()
+{
+	int *p = (int *)field_160;
+	p[0] = 0;
+	p[1] = 0;
+	p[2] = 0;
+	p[3] = 0;
 }

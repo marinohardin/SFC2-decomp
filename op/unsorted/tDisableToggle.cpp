@@ -81,7 +81,7 @@ void tDisableToggle::vfunction48( const tString &text )
 // FUNCTION: STARFLEETOP 0x004c95c3
 void tDisableToggle::vfunction42()
 {
-	tValueBtn::vfunction42();
+	tControl::vfunction42();
 	// HYPOTHESIS: the vector of images, as in tSFCFireButton.
 	// HYPOTHESIS: the sprite control's vector of images, read as in tSFCFireButton.
 	int count = (*(std::vector<void*> *)&field_144.field_08).size();
@@ -119,3 +119,6 @@ void tDisableToggle::vfunction43( tPoint pt )
 	if ( field_0x4 )
 		((tActionBase *)field_0x4)->vfunction2( this, 1 );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cacc5 ??_EtDisableToggle@@WBBA@AEPAXI@Z

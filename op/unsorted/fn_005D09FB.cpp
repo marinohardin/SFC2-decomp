@@ -263,6 +263,13 @@ fn_005d0e0c_tree::iterator fn_005d0e0c_tree::fn_005d0e0c(iterator first, iterato
 	}
 }
 
+// HYPOTHESIS: the tree's clear, as the library writes it: the range erase over the whole tree.
+// FUNCTION: STARFLEETOP 0x005d0e80
+void fn_005d0e0c_tree::fn_005d0e80()
+{
+	fn_005d0e0c( begin(), iterator( m_head ) );
+}
+
 inline fn_005d0d65_iterator::fn_005d0d65_iterator(const fn_005d0fb7_iterator& a)
 	: m_0x00((fn_005d0d65_node*)a.m_0x00)
 {

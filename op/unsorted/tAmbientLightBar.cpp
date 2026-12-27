@@ -22,3 +22,6 @@ tAmbientLightBar::~tAmbientLightBar()
 	fn_004d35bf( "AmbientLight", false );
 	fn_004d35bf( "AmbientLightDigitalDisplay", false );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c1586 ??_EtAmbientLightBar@@WOE@AEPAXI@Z

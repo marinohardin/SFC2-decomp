@@ -228,3 +228,6 @@ const char* tNewsStory::SQLTableName() const
 {
 	return "NewsStory";
 }
+
+// The adjustor thunk of the deleting destructor, in the stream base's vftable.
+// FUNCTION: STARFLEETOP 0x00547588 ??_EtNewsStory@@W7AEPAXI@Z

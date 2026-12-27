@@ -6,6 +6,9 @@
 #define tvectormath_all_members
 #include "Tiger/tvectormath.h"
 #include <math.h>
+#include <stdio.h>
+#include <windows.h>
+#include <d3d.h>
 
 // FUNCTION: STARFLEETOP 0x0069c250
 void tMatrix::mIdentity(void)
@@ -336,4 +339,123 @@ void tMatrix::mInverseTransform3x3(tPoint3 &out, const tPoint3 &in) const
 	{
 		BestInverseTransform3x3((float *)this, (float *)&in, (float *)&out);
 	}
+}
+
+// The formatted text is used no further in the exe. The parameter names are descriptive, after
+// the callers.
+// FUNCTION: STARFLEETOP 0x0069cda0
+void fn_0069cda0( long hr, const char *file, int line )
+{
+	char error[256];
+	char message[1024];
+
+	switch (hr)
+	{
+	case D3DERR_BADMAJORVERSION:
+		sprintf(error, "D3DERR_BADMAJORVERSION");
+		break;
+	case D3DERR_BADMINORVERSION:
+		sprintf(error, "D3DERR_BADMINORVERSION");
+		break;
+	case D3DERR_EXECUTE_CREATE_FAILED:
+		sprintf(error, "D3DERR_EXECUTE_CREATE_FAILED");
+		break;
+	case D3DERR_EXECUTE_DESTROY_FAILED:
+		sprintf(error, "D3DERR_EXECUTE_DESTROY_FAILED");
+		break;
+	case D3DERR_EXECUTE_LOCK_FAILED:
+		sprintf(error, "D3DERR_EXECUTE_LOCK_FAILED");
+		break;
+	case D3DERR_EXECUTE_UNLOCK_FAILED:
+		sprintf(error, "D3DERR_EXECUTE_UNLOCK_FAILED");
+		break;
+	case D3DERR_EXECUTE_LOCKED:
+		sprintf(error, "D3DERR_EXECUTE_LOCKED");
+		break;
+	case D3DERR_EXECUTE_NOT_LOCKED:
+		sprintf(error, "D3DERR_EXECUTE_NOT_LOCKED");
+		break;
+	case D3DERR_EXECUTE_FAILED:
+		sprintf(error, "D3DERR_EXECUTE_FAILED");
+		break;
+	case D3DERR_EXECUTE_CLIPPED_FAILED:
+		sprintf(error, "D3DERR_EXECUTE_CLIPPED_FAILED");
+		break;
+	case D3DERR_TEXTURE_NO_SUPPORT:
+		sprintf(error, "D3DERR_TEXTURE_NO_SUPPORT");
+		break;
+	case D3DERR_TEXTURE_CREATE_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_CREATE_FAILED");
+		break;
+	case D3DERR_TEXTURE_DESTROY_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_DESTROY_FAILED");
+		break;
+	case D3DERR_TEXTURE_LOCK_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_LOCK_FAILED");
+		break;
+	case D3DERR_TEXTURE_UNLOCK_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_UNLOCK_FAILED");
+		break;
+	case D3DERR_TEXTURE_LOAD_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_LOAD_FAILED");
+		break;
+	case D3DERR_TEXTURE_SWAP_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_SWAP_FAILED");
+		break;
+	case D3DERR_TEXTURE_LOCKED:
+		sprintf(error, "D3DERR_TEXTURE_LOCKED");
+		break;
+	case D3DERR_TEXTURE_NOT_LOCKED:
+		sprintf(error, "D3DERR_TEXTURE_NOT_LOCKED");
+		break;
+	case D3DERR_TEXTURE_GETSURF_FAILED:
+		sprintf(error, "D3DERR_TEXTURE_GETSURF_FAILED");
+		break;
+	case D3DERR_MATRIX_CREATE_FAILED:
+		sprintf(error, "D3DERR_MATRIX_CREATE_FAILED");
+		break;
+	case D3DERR_MATRIX_DESTROY_FAILED:
+		sprintf(error, "D3DERR_MATRIX_DESTROY_FAILED");
+		break;
+	case D3DERR_MATRIX_SETDATA_FAILED:
+		sprintf(error, "D3DERR_MATRIX_SETDATA_FAILED");
+		break;
+	case D3DERR_MATRIX_GETDATA_FAILED:
+		sprintf(error, "D3DERR_MATRIX_GETDATA_FAILED");
+		break;
+	case D3DERR_SETVIEWPORTDATA_FAILED:
+		sprintf(error, "D3DERR_SETVIEWPORTDATA_FAILED");
+		break;
+	case D3DERR_MATERIAL_CREATE_FAILED:
+		sprintf(error, "D3DERR_MATERIAL_CREATE_FAILED");
+		break;
+	case D3DERR_MATERIAL_DESTROY_FAILED:
+		sprintf(error, "D3DERR_MATERIAL_DESTROY_FAILED");
+		break;
+	case D3DERR_MATERIAL_SETDATA_FAILED:
+		sprintf(error, "D3DERR_MATERIAL_SETDATA_FAILED");
+		break;
+	case D3DERR_MATERIAL_GETDATA_FAILED:
+		sprintf(error, "D3DERR_MATERIAL_GETDATA_FAILED");
+		break;
+	case D3DERR_LIGHT_SET_FAILED:
+		sprintf(error, "D3DERR_LIGHT_SET_FAILED");
+		break;
+	case D3DERR_SCENE_IN_SCENE:
+		sprintf(error, "D3DERR_SCENE_IN_SCENE");
+		break;
+	case D3DERR_SCENE_NOT_IN_SCENE:
+		sprintf(error, "D3DERR_SCENE_NOT_IN_SCENE");
+		break;
+	case D3DERR_SCENE_BEGIN_FAILED:
+		sprintf(error, "D3DERR_SCENE_BEGIN_FAILED");
+		break;
+	case D3DERR_SCENE_END_FAILED:
+		sprintf(error, "D3DERR_SCENE_END_FAILED");
+		break;
+	default:
+		sprintf(error, "Unknown Error");
+		break;
+	}
+	sprintf(message, "Direct3D Error %s\nin file %s at line %d", error, file, line);
 }

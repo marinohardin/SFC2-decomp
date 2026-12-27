@@ -39,6 +39,13 @@ tOutput::tOutput( tBuffer* buffer )
 	}
 }
 
+// The SDK's inline destructor, which the original also keeps out of line.
+// FUNCTION: STARFLEETOP 0x0053b307
+inline tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
 // FUNCTION: STARFLEETOP 0x0053b311
 tBuffer* tOutput::Close( bool cleanUpBuffer )
 {
@@ -63,12 +70,16 @@ void fn_0053b311_use( nDataStore::tBuffer* buffer )
 	((new nDataStore::tOutput( buffer ))->*close)( true );
 }
 
+// MATCH-ONLY: never called; it makes the compiler emit the destructor above out of line.
+#pragma inline_depth( 0 )
+void fn_0053b307_use( nDataStore::tBuffer* buffer )
+{
+	nDataStore::tOutput output( buffer );
+}
+#pragma inline_depth()
+
 // The SDK's inline destructors of the buffer and its writer, expanded into the SQL function
 // below as in the original.
-inline nDataStore::tOutput::~tOutput()
-{
-	Close( fCleanUpBuffer );
-}
 
 inline nDataStore::tBuffer::~tBuffer()
 {
@@ -96,6 +107,15 @@ void tPoliticalTensionMatrix::SQLFillUpdateStream( std::stringstream* SQL, bool 
 	fn_00573882()->fn_00573a8a( SQL, "MatrixSize", "Matrix", buffer, 1 );
 
 	*SQL << ", AllyRatio = " << field_0x58 * 100.0f << ", NeutralRatio = " << field_0x5c * 100.0f << " ";
+}
+
+extern char g_0085b470[];
+
+// HYPOTHESIS: the text at 0x0085b470 is probably a literal; it is declared by address.
+// FUNCTION: STARFLEETOP 0x0053b472
+const char* tPoliticalTensionMatrix::fn_0053b472() const
+{
+	return g_0085b470;
 }
 
 // FUNCTION: STARFLEETOP 0x0053b478

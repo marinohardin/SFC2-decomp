@@ -93,7 +93,7 @@ inline tCastItem::tCastItem()
 }
 
 // HYPOTHESIS: 0x00695180 releases the buffer held in field_66.
-void fn_00695180( void *p ) throw();
+int fn_00695180( void *p ) throw();
 
 // The original holds a copy of this destructor (0x00677e50) and expands it into ~tBmpAsset;
 // one inline definition, claimed here, so every copy is a COMDAT any copy will do.
@@ -198,8 +198,8 @@ class c_00678500
 {
 public:
 	c_00678500();
-	tStream& fn_0067f5d0( tStream& s );	// HYPOTHESIS: the stream writer, by its caller 0x0067b2b0
-	tStream& fn_0067f6e0( tStream& s );	// HYPOTHESIS: the stream reader, by its caller 0x0067aef0
+	void fn_0067f5d0( tStream& s );	// the stream writer
+	void fn_0067f6e0( tStream& s );	// the stream reader
 
 #ifdef fn_00678270_cpp	// MATCH-ONLY: only the constructor's unit sees the members; declared for all, they lower the factory fn_00676a30
 	// HYPOTHESIS: as c_00678500_members.h has them; the names and an entry's last 8 bytes are not known.
@@ -327,6 +327,9 @@ public:
 class c_00689740_Entry
 {
 public:
+#ifdef C_00689740_ENTRY_CONSTRUCTOR	// MATCH-ONLY: only 0x00689590, which expands it, sees it
+	c_00689740_Entry() { field_2C = 0; field_00 = 0; }
+#endif
 	int field_00;
 	tString field_04;
 	int field_2C;

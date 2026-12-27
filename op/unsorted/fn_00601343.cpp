@@ -1,16 +1,15 @@
 #include <sstream>
 #include <string>
 
-// HYPOTHESIS: the object 0x00607d61 returns is the class the symbol table calls fn_0060a54d_class,
-// which other units already declare locally; no shared header exists yet, so this unit names it
-// after its one method.
-class fn_0060a4b8_class
-{
-public:
-	void fn_0060a4b8( const std::string& str, int param_2 );
-};
+// The object 0x00607d61 returns; empty lines keep the line numbers.
+#include "unsorted/fn_0060a54d_class.h"
 
-fn_0060a4b8_class* fn_00607d61();
+
+
+
+
+
+
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
 // FUNCTION: STARFLEETOP 0x00601498

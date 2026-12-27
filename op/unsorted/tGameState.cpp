@@ -9,7 +9,7 @@
 #include "Common/CommandLineArgs.h"
 #include "unsorted/tGLDC.h"
 #include "unsorted/tObject_0040ce21.h"
-
+#include "unsorted/tTigerQ3Glue.h"
 // HYPOTHESIS: names; the count of states made so far and the head of the list of all states.
 int g_0090db20;
 tGameState *g_0090db24;
@@ -192,12 +192,12 @@ public:
 	int fn_0069a940();
 	int fn_0069a970();
 };
-class fn_0090db70_owner
+// The global is a tTigerQ3Glue (unsorted/tTigerQ3Glue.h), which declares 0x006734e0 and
+// 0x006735e0.
+class fn_0090db70_owner : public tTigerQ3Glue
 {
 public:
 	char fn_00672b60(fn_0040c28c_object *, int);
-	void fn_006734e0(int, int, int, int);
-	void fn_006735e0(unsigned int param_1);
 	void fn_00672f40();
 	void fn_00672f80(int param_1);
 };

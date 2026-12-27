@@ -49,7 +49,7 @@ public:
 		void fn_004c7732( tString *text, int x, int y );
 
 		tString field_64;
-		int field_8c;
+		const unsigned short *field_8c;
 		tQuickTipMgr_SFC *field_90;
 	};
 

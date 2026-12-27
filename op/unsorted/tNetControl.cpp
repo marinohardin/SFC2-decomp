@@ -163,13 +163,12 @@ public:
 // The list node built by 0x0043127f and kept at field_8CB8.
 #include "unsorted/c_0043127f_node.h"
 
-
-
-
-
-
-
-
+#include "unsorted/fn_005717f7_vector.h"
+// MATCH-ONLY: the one destructor the exe keeps for vectors of pointers (0x00571a7a), by its claim.
+template<> inline std::vector< c_0043127f_src * >::~vector()
+{
+	( (fn_005717f7_vector*)this )->~fn_005717f7_vector();
+}
 
 
 

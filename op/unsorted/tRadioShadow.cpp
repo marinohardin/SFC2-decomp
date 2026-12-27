@@ -8,7 +8,9 @@
 
 // MATCH-ONLY: never called; it makes VC6 emit slot 2 (0x004a0432), which
 // unsorted/tShadowValues.h defines inline.
+#pragma inline_depth( 0 )
 tRadioShadow *fn_004a0432_emit()
 {
 	return new tRadioShadow;
 }
+#pragma inline_depth()

@@ -31,3 +31,8 @@ void tFlashPToggle::vfunction30()
 	if ( fn_004ca1e5( &field_144, &image, field_70, true ) )
 		fn_006849d0( image );
 }
+
+// The adjustor thunks of the deleting destructor, in the other bases' vftables.
+// FUNCTION: STARFLEETOP 0x004cad6a ??_EtFlashPToggle@@WBBA@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004cad75 ??_EtFlashPToggle@@WBII@AEPAXI@Z

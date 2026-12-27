@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TCONTROL_SLOT46_TAKES_POINT 1	// MATCH-ONLY: see tControl.h
 #include "unsorted/tNavRect.h"
 #include "unsorted/tSurface.h"
 #include "unsorted/tNavigatorBox.h"
@@ -54,4 +55,13 @@ void tNavigatorBox::vfunction1( long param_1 )
 		fn_006890e0();
 		break;
 	}
+}
+
+// Adds the frame that marks the visible part and gives it this box's rectangle.
+// FUNCTION: STARFLEETOP 0x00688f90
+void tNavigatorBox::fn_00688f90()
+{
+	vfunction5( new tNavRect );
+	field_24->field_34 = field_34;
+	field_114 = 0;
 }

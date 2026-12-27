@@ -42,6 +42,18 @@ tFx_HellboreBlast::tFx_HellboreBlast(float a, long id, tPoint3 position, float s
 	field_44 += size;
 }
 
+// FUNCTION: STARFLEETOP 0x004f78bb
+void tFx_HellboreBlast::vfunction11()
+{
+	field_2c8 = false;
+}
+
+// FUNCTION: STARFLEETOP 0x004f78c3
+bool tFx_HellboreBlast::vfunction9()
+{
+	return field_2c8;
+}
+
 // FUNCTION: STARFLEETOP 0x004f78ca ??_GtFx_HellboreBlast@@UAEPAXI@Z
 
 // The implicit destructor, which the compiler emits in this unit: a claim by symbol, with no body.

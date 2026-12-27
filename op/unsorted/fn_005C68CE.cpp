@@ -297,6 +297,12 @@ fn_005c6e0f_entry& fn_005c6e0f_entry::operator=( const fn_005c6e0f_entry& other 
 
 
 
+// FUNCTION: STARFLEETOP 0x005c6e71
+void fn_005c5e5a_target::fn_005c6e71( const tCurrentTime& time )
+{
+	m_100 = time;
+}
+
 // FUNCTION: STARFLEETOP 0x005c6e83
 tCurrentTime fn_005c6e83_owner::fn_005c6e83()
 {

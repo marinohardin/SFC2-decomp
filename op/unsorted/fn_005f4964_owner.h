@@ -6,13 +6,10 @@
 #define fn_005f4964_owner_h
 
 #include "Switch/AsyncProcedure.h"
+#include "unsorted/fn_005f4706_owner.h"
 
-// HYPOTHESIS: the object the procedure works for; only the members called here are known.
-class fn_005f4964_target
-{
-public:
-	void fn_005f6615();
-};
+// The same function (0x005f6615) as the kRepairShipsResponse callback calls, so the same class.
+typedef fn_005f4706_target fn_005f4964_target;
 
 // HYPOTHESIS: a callback of a procedure derived from tAsyncProcedure; its class is not recovered and
 // the argument is not read.

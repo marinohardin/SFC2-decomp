@@ -102,7 +102,7 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 // HYPOTHESIS: type 5 groups blocks by their rounded size in words.
 // Try extending a short page before requesting a fresh one.
 // FUNCTION: STARFLEETOP 0x00730370
-char *__fastcall fn_00730370(char *pool, unsigned long flags, unsigned short size)
+char *__fastcall fn_00730370(char *pool, unsigned long flags, unsigned long size)
 {
 	unsigned long index = (unsigned short)(size + 3) >> 2;
 	char *grow = 0;

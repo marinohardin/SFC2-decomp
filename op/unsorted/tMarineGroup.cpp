@@ -18,3 +18,12 @@ bool tMarineGroup::vfunction31_for_tVisGroup(int *param_1)
 	}
 	return ret;
 }
+
+// MATCH-ONLY: never called; constructing one makes VC6 emit the class's vftable here.
+tMarineGroup* fn_new_marine_group()
+{
+	return new tMarineGroup;
+}
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004bf531 ??_EtMarineGroup@@WNE@AEPAXI@Z

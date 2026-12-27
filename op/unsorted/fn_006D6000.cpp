@@ -5,56 +5,233 @@
 
 #include "unsorted/MapObject.h"
 #include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_006d6200_Value.h"
+#include "unsorted/fn_006d4b60_owner.h"
 
-// HYPOTHESIS: the SDK library match names 0x006d6b60 ~map of map<char, eMapObjectType>. Its erase
-// and _Erase are copies of their own, so the original's map differs in type; the key and value
-// types are not recovered, and it is written on that map's tree.
-class fn_006d6b60_tree : public std::map<char, eMapObjectType>::_Imp
+// HYPOTHESIS: the counted object the value holds, which deletes itself at its last release.
+class fn_006d6200_counted
 {
 public:
-	void		fn_006d6b60();
-	iterator	fn_006dcfd0( iterator where );
-	void		fn_006dd3e0( _Nodeptr root );
+	virtual ~fn_006d6200_counted();
+	void release()
+	{
+		if( ::InterlockedDecrement( &m_04 ) <= 0 )
+			delete this;
+	}
 
-	// MATCH-ONLY: the library's _Erase, which the original expanded here, on fn_006dd3e0.
-	void	eraseNodes( _Nodeptr root )
+	LONG m_04;
+};
+
+// Lets go of the counted object in the value's second field.
+// FUNCTION: STARFLEETOP 0x006d6200
+void fn_006d6200_Value::fn_006d6200()
+{
+	if( field_4 )
+		reinterpret_cast< fn_006d6200_counted* >( field_4 )->release();
+}
+
+#include <stdio.h>
+
+#include "unsorted/fn_006d5c50_owner.h"
+#include "unsorted/tObject_006e3240.h"
+
+// HYPOTHESIS: the block's bytes and their number, none without a block.
+inline const void* fn_006d6230_data( const tObject_006e15b0* block ) { return block ? block->m08 : 0; }
+inline unsigned long fn_006d6230_size( const tObject_006e15b0* block ) { return block ? block->m0c : 0; }
+
+// Writes the list to its file: the number of entries in a byte, then for each its number and the
+// bytes of its block.
+// FUNCTION: STARFLEETOP 0x006d6230
+bool fn_006d5c50_owner::fn_006d6230()
+{
+	fn_006e0530_lock lock( &field_08 );
+	FILE* file = fopen( field_80.c_str(), "wb" );
+	if( !file )
+		return false;
+	unsigned char count = blocks().mList.size();
+	fwrite( &count, 1, 1, file );
+	for( std::list< tElement_006d6200 >::iterator i = blocks().mList.begin(); i != blocks().mList.end(); ++i )
 	{
-		for ( _Nodeptr next = root; next != _Nil; root = next )
-		{
-			fn_006dd3e0( _Right( next ) );
-			next = _Left( next );
-			_Freenode( root );
-		}
+		fwrite( &(*i).field_0, 4, 1, file );
+		fwrite( fn_006d6230_data( (*i).field_4 ), 1, fn_006d6230_size( (*i).field_4 ), file );
 	}
-	// MATCH-ONLY: the library's range erase, on fn_006dcfd0; it ends in the begin() the original
-	// shares between its trees (0x006dc5c0).
-	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
+	fclose( file );
+	return true;
+}
+
+// Writes the blocks of the list, no more than 256, with their number in a byte in front.
+// FUNCTION: STARFLEETOP 0x006d6320
+void fn_006d5c50_owner::fn_006d6320( tObject_006e3240& buffer )
+{
+	fn_006e0530_lock lock( &field_08 );
+	std::list< tElement_006d6200 >::iterator i = blocks().mList.begin();
+	int where = buffer.m0c;
+	unsigned char count = 0;
+	buffer.FUN_006e3390( 1 );
+	while( i != blocks().mList.end() && count < 256 )
 	{
-		if ( size() == 0 || first != begin() || last != end() )
-		{
-			while ( first != last )
-				fn_006dcfd0( first++ );
-			return *(fn_006dc5c0_tree::iterator *)&first;
-		}
-		else
-		{
-			eraseNodes( _Root() );
-			_Root() = _Nil, _Size = 0;
-			_Lmost() = _Head, _Rmost() = _Head;
-			return ( (fn_006dc5c0_tree *)this )->begin();
-		}
+		buffer.FUN_006e33b0( fn_006d6230_data( (*i).field_4 ), fn_006d6230_size( (*i).field_4 ) );
+		++i;
+		count++;
 	}
-	// MATCH-ONLY: the library's ~_Tree, inline as in the original's ~map: one level of nesting
-	// less and VC6 expands the last begin().
-	void	destroy()
+	buffer.FUN_006e3530( where, count );
+}
+
+#include <string.h>
+
+#include "unsorted/fn_006d3290_tree.h"
+#include "unsorted/fn_006d5fe0_value.h"
+#include "unsorted/fn_006de350_type.h"
+#include "unsorted/tObject_005d6a66.h"
+
+// HYPOTHESIS: the list's element with the destructor the original expands: the time the block is
+// dropped at, 0 while none is set, and the counted block, let go by 0x005d6a66.
+class tElement_006d6540
+{
+public:
+	long field_0;
+	tObject_005d6a66 field_4;
+};
+
+// MATCH-ONLY: the library's push_front and erase, by the copies the original calls: the element's
+// copy (0x006de0c0) and its deleting destructor (0x006de350).
+class fn_006d6410_list : public std::list< tElement_006d6540 >
+{
+public:
+	void push_front( const fn_006d5fe0_value& _X ) { insert( begin(), _X ); }
+	iterator insert( iterator _P, const fn_006d5fe0_value& _X )
 	{
-		eraseRange( begin(), end() );
-		_Freenode( _Head );
-		_Head = 0, _Size = 0;
-		_Freenode( _Nil );
-		_Nil = 0;
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Prev( _S ) = buyNode( _S, _Acc::_Prev( _S ) );
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		fn_006de0c0( reinterpret_cast< fn_006d3290_tree::value_type* >( &_Acc::_Value( _S ) ),
+			reinterpret_cast< const fn_006d3290_tree::value_type& >( _X ) );
+		++_Size;
+		return iterator( _S );
+	}
+	// The library's _Buynode without its test of the next node, which the original does not have.
+	_Nodeptr buyNode( _Nodeptr _Narg, _Nodeptr _Parg )
+	{
+		_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+		_Acc::_Next( _S ) = _Narg;
+		_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+		return _S;
+	}
+	// The library's erase, with the element's deleting destructor called.
+	iterator eraseCalled( iterator _P )
+	{
+		_Nodeptr _S = ( _P++ )._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		reinterpret_cast< fn_006de350_type* >( &_Acc::_Value( _S ) )->fn_006de350( 0 );
+		_Freenode( _S );
+		--_Size;
+		return _P;
+	}
+	// The library's pop_back, with the element's destructor expanded.
+	void popBack()
+	{
+		_Nodeptr _S = ( --end() )._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		_Acc::_Value( _S ).field_4.~tObject_005d6a66();
+		_Freenode( _S );
+		--_Size;
 	}
 };
+
+// Puts a block of eight bytes at the front of the list, with no time set, and writes the file.
+// FUNCTION: STARFLEETOP 0x006d6410
+void fn_006d5c50_owner::fn_006d6410( const void* data )
+{
+	fn_006e0530_lock lock( &field_08 );
+	reinterpret_cast< fn_006d6410_list& >( blocks() ).push_front( fn_006d5fe0_value( 0, new tObject_006e15b0( data, 8, false ) ) );
+	fn_006d6230();
+}
+
+// Takes the first block with these eight bytes and no time set out of the list, and writes the file.
+// FUNCTION: STARFLEETOP 0x006d6540
+void fn_006d5c50_owner::fn_006d6540( const void* data )
+{
+	fn_006e0530_lock lock( &field_08 );
+	fn_006d6410_list& list = reinterpret_cast< fn_006d6410_list& >( blocks() );
+	for( fn_006d6410_list::iterator i = list.begin(); i != list.end(); ++i )
+	{
+		if( (*i).field_0 == 0 && memcmp( fn_006d6230_data( reinterpret_cast< tElement_006d6200& >( *i ).field_4 ), data, 8 ) == 0 )
+		{
+			list.erase( i );
+			fn_006d6230();
+			return;
+		}
+	}
+}
+
+// Sets the time of each block that has none, takes out those whose time has come and the last ones
+// until fewer than 256 are left, and writes the file.
+// MATCH-ONLY: the list is written out at each use; through a reference VC6 allots other registers.
+// FUNCTION: STARFLEETOP 0x006d6630
+void fn_006d5c50_owner::fn_006d6630( long now, long delay )
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( field_ac == 0 )
+		return;
+	fn_006d6410_list::iterator i = reinterpret_cast< fn_006d6410_list& >( blocks() ).begin();
+	while( i != reinterpret_cast< fn_006d6410_list& >( blocks() ).end() )
+	{
+		if( (*i).field_0 == 0 )
+		{
+			(*i).field_0 = now + delay + 120;
+			++i;
+		}
+		else if( (*i).field_0 <= now )
+			reinterpret_cast< fn_006d6410_list& >( blocks() ).eraseCalled( i++ );
+		else
+			++i;
+	}
+	while( reinterpret_cast< fn_006d6410_list& >( blocks() ).size() >= 256 )
+		reinterpret_cast< fn_006d6410_list& >( blocks() ).popBack();
+	fn_006d6230();
+}
+
+#include "unsorted/fn_006dcc50_Tree.h"
+
+// HYPOTHESIS: a counted pointer at +0x5c, read and set under the lock at +8, and a tree with a place
+// in it, as fn_006d5300_owner of fn_006D5000.cpp has them; whether it is that class is not known.
+class fn_006d6780_owner
+{
+public:
+	fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780();
+	void fn_006d67d0( fn_0046de63_Object* object );
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0x44 - 0x20 ];
+	fn_006dcc50_Tree field_44;
+	fn_006dcc50_Tree::iterator field_58;
+	fn_006d4b60_ref< fn_0046de63_Object > field_5c;
+};
+
+// FUNCTION: STARFLEETOP 0x006d6780
+fn_006d4b60_ref< fn_0046de63_Object > fn_006d6780_owner::fn_006d6780()
+{
+	fn_006e0530_lock lock( &field_08 );
+	return field_5c;
+}
+
+// Sets the counted pointer, empties the tree and puts the place back at its beginning.
+// FUNCTION: STARFLEETOP 0x006d67d0
+void fn_006d6780_owner::fn_006d67d0( fn_0046de63_Object* object )
+{
+	fn_006e0530_lock lock( &field_08 );
+	field_5c.set( object );
+	field_44.clear();
+	field_58 = field_44.begin();
+}
+
+#include "unsorted/fn_006d6b60_tree.h"
+
+
 
 // The map's destructor.
 // FUNCTION: STARFLEETOP 0x006d6b60

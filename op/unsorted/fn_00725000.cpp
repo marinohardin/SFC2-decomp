@@ -70,6 +70,25 @@ void nSwitch::tProxyObjectDirectory::fn_00725180( const nDataStore::tBuffer* buf
 	fn_00716040( nLog::info, (int32u*)&message.field_0c ) << " replaced with SwitchID: " << message.field_3c.fn_00717300() << " and ObjectID: " << message.field_3c.fn_00717440() << nLog::report;
 }
 
+#include "Common/Database/DatabaseObjectUpdate.h"
+#include "unsorted/nSwitch__tMessageCache.h"
+#include "unsorted/nSwitch__tUniqueNameClosed.h"
+
+// A name was closed: a new message cache takes its place, as in the directory's slot 27 (0x00729c00).
+// The casts name the accessor 0x0072e880 by the class the evidence has for it.
+// FUNCTION: STARFLEETOP 0x00725340
+void nSwitch::tProxyObjectDirectory::fn_00725340( const nDataStore::tBuffer* buffer )
+{
+	tUniqueNameClosed message;
+	nDataStore::tInput input( buffer );
+	input >> message;
+
+	tMessageCache* messageCache = new tMessageCache;
+	fn_slot15( (const tUniqueName&)( (const nDatabase::tDatabaseObjectUpdate&)message ).GetUpdateID(), (int32u)messageCache, true, NULL );
+
+	fn_00716040( nLog::info, (int32u*)&( (const nDatabase::tDatabaseObjectUpdate&)message ).GetUpdateID() ) << " closed" << nLog::report;
+}
+
 // HYPOTHESIS: the meaning of the message numbers; the second argument is the message's buffer.
 // FUNCTION: STARFLEETOP 0x007254a0
 void nSwitch::tProxyObjectDirectory::fn_slot5( int32u arg1, int32u arg2 )
@@ -157,17 +176,17 @@ public:
 	char pad04[0x2c];
 };
 
-class fn_00725a90_owner
-{
-public:
-	void fn_00725a90();
-	fn_00725a90_owner* fn_00725a30(unsigned char flags);
+#include "unsorted/fn_00725a90_owner.h"
 
-	char pad00[4];
-	fn_00725a90_elem* first;
-	fn_00725a90_elem* last;
-	fn_00725a90_elem* end;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the vector of these elements is a std::vector; its allocator's construct copies an element with the library's _Construct,
 // out of line at 0x007259e0 (defined below under its table name).

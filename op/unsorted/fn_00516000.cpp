@@ -28,6 +28,26 @@ int fn_005166ed(short param_1, short param_2, short param_3)
 	return 0;
 }
 
+// HYPOTHESIS: the class and its callers are not known; -1 at +0x54 means there is nothing at +0x8c.
+class fn_00516db6_owner
+{
+public:
+	char *fn_00516db6();
+
+	char	pad_0000[0x54];
+	int		field_54;
+	char	pad_0058[0x34];
+	char	field_8c;
+};
+
+// FUNCTION: STARFLEETOP 0x00516db6
+char *fn_00516db6_owner::fn_00516db6()
+{
+	if (field_54 != -1)
+		return &field_8c;
+	return 0;
+}
+
 // HYPOTHESIS: the floats from 0x12c are indexed as rows of four headings.
 // FUNCTION: STARFLEETOP 0x00516dc6
 float tAIHelmOfficer::fn_00516dc6(int param_1, int param_2, int *param_3)

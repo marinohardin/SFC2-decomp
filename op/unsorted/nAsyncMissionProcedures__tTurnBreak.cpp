@@ -12,6 +12,7 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/c_00546027.h"
+#include "unsorted/fn_0054f4d9_owner.h"
 #include "unsorted/fn_0057e9e3_owner.h"
 #include "unsorted/fn_00582dab_owner.h"
 #include "unsorted/fn_00585d2f_owner.h"
@@ -71,4 +72,11 @@ void nAsyncMissionProcedures::tTurnBreak::fn_0057e899( const nDataStore::tBuffer
 	}
 
 	fn_00719050();
+}
+
+// MATCH-ONLY: the cast names the class 0x0054f4d9 is claimed on.
+// FUNCTION: STARFLEETOP 0x0057e9db
+void nAsyncMissionProcedures::tTurnBreak::vfunction5()
+{
+	( (fn_0054f4d9_owner*)&field_4c )->fn_0054f4d9();
 }

@@ -17,6 +17,12 @@
 
 
 
+// FUNCTION: STARFLEETOP 0x005551ff
+nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse()
+	: tResponse( 0 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00555213
 nStoredProcedureArguments::tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse::tGetNumLoggedOnCharactersRequestResponse( int32 param_1, int32 param_2 )
 	: tResponse( param_1 ),

@@ -76,16 +76,16 @@ void fn_00452794_use( std::vector< tHexPoint >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00452a47_owner
-{
-public:
-	int fn_00452a47(int a1);
-	int fn_00452b6f(int, int, int);
+// The class is in that header; empty lines keep the line numbers.
+#include "unsorted/fn_00452a47_owner.h"
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/tStoresState__tFighterInfo.h"

@@ -1,4 +1,17 @@
+#define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: this unit emits no copy of std::wstring::erase
 #include <string>
+#include <vector>
+#define INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR	// MATCH-ONLY: the constructor below calls the game's copy (0x005d70a1)
+#include "Common/Settings.h"
+#include "Common/Thread/Thread.h"
+#include "Common/Timer/HeartbeatTimer.h"
+#include "unsorted/WONAPI__ServerContext.h"
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_005d4ee3_class.h"
+#include "unsorted/fn_005d6617_owner.h"
+#include "unsorted/fn_006cf290_object.h"
+#include "unsorted/tWONMemberCallback.h"
+#include "unsorted/tWonLogon.h"
 
 // HYPOTHESIS: the class of 0x005d4ecf is not known; only the string at +0x48 is shown.
 class fn_005d4ecf_Object
@@ -14,4 +27,72 @@ public:
 bool fn_005d4ecf_Object::fn_005d4ecf(const std::string& name) const
 {
 	return m_48.compare(name) == 0;
+}
+
+tThreadState *fn_005d4c97();
+tSettings *fn_005d481f();
+// HYPOTHESIS: widens a string: the constructor below assigns its result to a wide string.
+std::wstring fn_006e23c0( const std::string& text );
+
+// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
+template<> std::vector<std::string>::~vector();
+
+// HYPOTHESIS: the text the patch object is made with, through the pointer at 0x00874000.
+extern const char* g_00874000;
+
+// HYPOTHESIS: the first value of every status; its name in the service's enumeration is not known.
+#define FN_005D4EE3_STATUS ( (WONAPI::WONStatus)100004 )
+
+// Reads the directory servers from the settings and makes the completions of the operations.
+// MATCH-ONLY: the casts: the completions' members are claimed on a placeholder class, and the
+// counted pointers take any counted object.
+// FUNCTION: STARFLEETOP 0x005d4ee3
+fn_005d4ee3_class::fn_005d4ee3_class() :
+	tOptex( fn_005d4c97()->DefaultThreadObjectUse(), 4000 ),
+	field_014( false ),
+	field_015( false ),
+	field_024_index( 0 ),
+	field_05c( NULL ),
+	field_064( FN_005D4EE3_STATUS ),
+	field_084( FN_005D4EE3_STATUS ),
+	field_0a4( FN_005D4EE3_STATUS ),
+	field_0c4( FN_005D4EE3_STATUS ),
+	field_0e4( FN_005D4EE3_STATUS ),
+	field_104( FN_005D4EE3_STATUS ),
+	field_124( FN_005D4EE3_STATUS ),
+	field_144( FN_005D4EE3_STATUS ),
+	field_164( false ),
+	field_165( false ),
+	field_166( false ),
+	field_170( g_00874000 ),
+	field_180( NULL ),
+	field_1a8( NULL ),
+	field_1ac( reinterpret_cast< fn_005d5870_session* >( new tHeartbeatTimer ) ),
+	field_1b0( NULL )
+{
+	typedef tWONMemberCallback< tWonLogon, WONAPI::SmartPtr< WONAPI::AsyncOp > > iCompletion;
+	typedef void (tWonLogon::*iCompletionFunction)( WONAPI::SmartPtr< WONAPI::AsyncOp > );
+
+	std::string serverPath;
+	fn_005d481f()->GetValue( "ServerSetup/WONDirectoryServer/ServerPath", &serverPath );
+	field_038 = fn_006e23c0( serverPath );
+
+	std::vector<std::string> addresses;
+	fn_005d481f()->GetList( "ServerSetup/WONDirectoryServer/Addresses", &addresses, NULL );
+
+	field_060 = reinterpret_cast< fn_0046de63_object* >( new WONAPI::ServerContext );
+
+	for( unsigned int i = 0; i < addresses.size(); i++ )
+		reinterpret_cast< WONAPI::ServerContext* >( field_060.get() )->fn_006de3a0(
+			fn_006cf290_object( addresses[i] ) );
+	field_020 = reinterpret_cast< fn_0046de63_object* >( new WONAPI::ServerContext );
+
+	field_018 = reinterpret_cast< fn_0046de63_object* >( new iCompletion( (tWonLogon*)this,
+		reinterpret_cast< iCompletionFunction >( &fn_005d6617_owner::fn_005d6173 ) ) );
+	field_01c = reinterpret_cast< fn_0046de63_object* >( new iCompletion( (tWonLogon*)this,
+		reinterpret_cast< iCompletionFunction >( &fn_005d6617_owner::fn_005d6553 ) ) );
+	reinterpret_cast< fn_005d91cc_object& >( field_048 ) = reinterpret_cast< fn_0046de63_object* >( new iCompletion( (tWonLogon*)this,
+		reinterpret_cast< iCompletionFunction >( &fn_005d6617_owner::fn_005d6617 ) ) );
+	reinterpret_cast< fn_005d91cc_object& >( field_1a4 ) = reinterpret_cast< fn_0046de63_object* >( new iCompletion( (tWonLogon*)this,
+		reinterpret_cast< iCompletionFunction >( &fn_005d6617_owner::fn_005d6872 ) ) );
 }

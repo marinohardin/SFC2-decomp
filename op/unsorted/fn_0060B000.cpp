@@ -59,6 +59,24 @@ fn_0060b3f4_Object* fn_0060b3f4()
 	return (fn_0060b3f4_Object*)g_00c3a69c;
 }
 
+// Creates the owned object on first use.
+// FUNCTION: STARFLEETOP 0x0060b47b
+void fn_0060b3f4_Object::fn_0060b47b()
+{
+	if (field_00 == 0)
+		field_00 = new fn_006f23c0_object(1, 1, 0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060b4c1
+void fn_0060b3f4_Object::fn_0060b4c1()
+{
+	if (field_00)
+	{
+		delete field_00;
+		field_00 = 0;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0060b4df
 fn_0060b529_holder& fn_0060b529_holder::fn_0060b4df(const fn_0060b529_holder& other) throw()
 {

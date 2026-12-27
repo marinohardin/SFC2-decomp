@@ -17,9 +17,8 @@
 
 
 
-
-
-
+// FUNCTION: STARFLEETOP 0x0054f305
+nStoredProcedureArguments::tToggleTimeRequest::tToggleTimeRequest() {}
 
 
 // FUNCTION: STARFLEETOP 0x0054f319
@@ -36,6 +35,11 @@ nStoredProcedureArguments::tToggleTimeRequest* nStoredProcedureArguments::tToggl
 // FUNCTION: STARFLEETOP 0x0054f335
 nStoredProcedureArguments::tToggleTimeRequest::tToggleTimeRequest( bool param_1 )
 	: field_0c( param_1 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054f352
+nStoredProcedureArguments::tToggleTimeRequest::~tToggleTimeRequest()
 {
 }
 

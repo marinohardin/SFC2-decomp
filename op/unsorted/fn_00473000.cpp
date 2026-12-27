@@ -335,3 +335,15 @@ void* __stdcall FUN_00473c34()
 {
 	return &g_tState_Multiplayer;
 }
+
+// The implicit constructor; the function below makes this unit emit it.
+// FUNCTION: STARFLEETOP 0x00473c3a ??0?$tValue@J@@QAE@XZ
+
+// MATCH-ONLY: never called; makes this unit emit the constructor above; not a function of the
+// original.
+#pragma inline_depth( 0 )
+tValue<long> *fn_emit_00473c3a()
+{
+	return new tValue<long>;
+}
+#pragma inline_depth()

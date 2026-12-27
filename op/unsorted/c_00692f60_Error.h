@@ -1,6 +1,7 @@
 #ifndef C_00692F60_ERROR_H
 #define C_00692F60_ERROR_H
 
+#include <vector>
 #include "Tiger/tstring.h"
 
 // HYPOTHESIS: the exception the asset classes throw (tSurface when its pixels cannot be
@@ -10,9 +11,11 @@
 class c_00692f60_Error
 {
 public:
-	c_00692f60_Error( const tString &text, int a );
-	virtual ~c_00692f60_Error();
-	unsigned char data[ 0x28 ];
+	c_00692f60_Error( const char *text, short a );
+	c_00692f60_Error( const tString &text, short a );
+	// The destructor is the compiler's: the throw information names 0x006358d0, a jump to ~tString.
+	tString f_00;	// HYPOTHESIS: the message
+	short f_28;	// HYPOTHESIS: a code; the constructors and the copy (0x00674070) store 16 bits
 };
 
 // HYPOTHESIS: the object at 0x00c690d0; 0x006740f0 returns the text of an error id.
@@ -20,6 +23,11 @@ class c_00c690d0_Strings
 {
 public:
 	const tString &fn_006740f0( int id );
+	void fn_00674090();
+	void fn_00673b20( const tString &name, int a );	// HYPOTHESIS: reads the strings of a file
+
+	char pad_000[ 0x4b4 ];
+	std::vector< tString * > m4b4;	// HYPOTHESIS: the error texts, by the id less one (0x006740f0)
 };
 
 extern c_00c690d0_Strings *g_00c690d0;

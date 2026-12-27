@@ -2,13 +2,13 @@
 
 #include <windows.h>
 #include <stdio.h>
-
+#include "Source/network/NetMsgClass.h"	// MATCH-ONLY: before tEntity.h's "class tNetMsg", for mQueueMsg's symbol
 #include "Tiger/tstring.h"
 #include "unsorted/tEntityShip.h"
 
 // The class is in unsorted/fn_004572d6_Object.h; empty lines keep the line numbers.
 #include "unsorted/fn_004572d6_Object.h"
-
+#include "unsorted/tINIMgr.h"
 
 
 
@@ -67,6 +67,86 @@ fn_004572d6_Object::fn_004572d6_Object()
 // HYPOTHESIS: the name of the global string and the parameter names; it is the file name handed
 // to WritePrivateProfileString. __stdcall follows from the callee popping its three arguments.
 extern tString g_0090b600;
+
+// Reads the ship's red alert settings back from the INI file, from the section named after it.
+// FUNCTION: STARFLEETOP 0x00457338
+void fn_004572d6_Object::fn_00457338(int param_1)
+{
+	tString fileName(g_0090b600);
+	tINIMgr ini;
+	char section[64];
+	char key[64];
+	long value;
+
+	ini.fn_0040cf12(fileName.mCharStr());
+	sprintf(section, "%s", ((tEntityShip *)field_0)->field_87d);
+	sprintf(key, "%s", "RedAlertOverride");
+	field_5 = GetPrivateProfileInt(section, key, 0, fileName.mCharStr());
+	if (field_5)
+	{
+		value = field_8[0];
+		sprintf(key, "%s", "RedAlertEnginePriority");
+		field_8[0] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[1];
+		sprintf(key, "%s", "RedAlertWeaponPriority");
+		field_8[1] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[2];
+		sprintf(key, "%s", "RedAlertShieldPriority");
+		field_8[2] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[3];
+		sprintf(key, "%s", "RedAlertTractorPriority");
+		field_8[3] = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_8[4];
+		sprintf(key, "%s", "RedAlertEWPriority");
+		field_8[4] = ini.fn_0040cf58((int)section, (int)key, value);
+		((tEntityShip *)field_0)->field_ad4->vfunction93();
+		value = field_1c;
+		sprintf(key, "%s", "RedAlertShieldReinforcement");
+		field_1c = ini.fn_0040cf58((int)section, (int)key, value);
+		sprintf(key, "%s", "RedAlertShield1");
+		field_20 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield2");
+		field_21 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield3");
+		field_22 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield4");
+		field_23 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield5");
+		field_24 = ini.fn_0040cf58((int)section, (int)key, 0);
+		sprintf(key, "%s", "RedAlertShield6");
+		field_25 = ini.fn_0040cf58((int)section, (int)key, 0);
+		value = field_28;
+		sprintf(key, "%s", "RedAlertECM");
+		field_28 = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_2c;
+		sprintf(key, "%s", "RedAlertECCM");
+		field_2c = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_30;
+		sprintf(key, "%s", "RedAlertSpeed");
+		field_30 = ini.fn_0040cf58((int)section, (int)key, value);
+		for (int i = 0; i < 10; i++)
+		{
+			sprintf(key, "%s%i", "RedAlertWeapon", i + 1);
+			ini.fn_0040d025((int)section, (int)key, 0, (int)&field_34[i], 1);
+		}
+		for (int j = 0; j < 10; j++)
+		{
+			sprintf(key, "%s%i", "RedAlertProjectileType", j + 1);
+			ini.fn_0040d025((int)section, (int)key, 0, (int)&field_3f[j], 1);
+		}
+		value = field_4c;
+		sprintf(key, "%s", "RedAlertPhaserCap");
+		field_4c = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_50;
+		sprintf(key, "%s", "RedAlertESGCap");
+		field_50 = ini.fn_0040cf58((int)section, (int)key, value);
+		value = field_54;
+		sprintf(key, "%s", "RedAlertESGRadius");
+		field_54 = ini.fn_0040cf58((int)section, (int)key, value);
+		ini.fn_0040cf4b();
+		ini.fn_0040cf2e();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00457841
 void __stdcall fn_00457841(const char *section, const char *key, int value)
@@ -245,4 +325,188 @@ void fn_004572d6_Object::fn_00457d23(int param_1)
 
 	field_4c = (long)(((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction113() * 100.0f);
 	field_50 = (long)(((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction126()->m18 * 100.0f);
+}
+
+#include "unsorted/tNetMsg_kAdjustSpeed.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/c_0046aa10_msg.h"
+
+long fn_004d33a8(long arg1, long arg2);
+
+// Gives the record back to the ship's systems: the officers, the shields, the sensors, the speed,
+// and the state and the load of each of the first ten weapons; then posts the message 0x1011d.
+// FUNCTION: STARFLEETOP 0x00457fb4
+void fn_004572d6_Object::fn_00457fb4(int param_1)
+{
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction158(1, (char)field_8[0]);
+	fn_004d33a8(0x10062, 5 - field_8[0]);
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction158(0, (char)field_8[1]);
+	fn_004d33a8(0x10063, 5 - field_8[1]);
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction158(4, (char)field_8[2]);
+	fn_004d33a8(0x10064, 5 - field_8[2]);
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction158(3, (char)field_8[3]);
+	fn_004d33a8(0x10065, 5 - field_8[3]);
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction158(2, (char)field_8[4]);
+	fn_004d33a8(0x10066, 5 - field_8[4]);
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction107((float)field_1c);
+
+	tShieldGroup *shields = (tShieldGroup *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction94();
+	if (shields)
+	{
+		if (field_20)
+			shields->field_5c->vfunction101();
+		else
+			shields->field_5c->vfunction102();
+		if (field_21)
+			shields->field_60->vfunction101();
+		else
+			shields->field_60->vfunction102();
+		if (field_22)
+			shields->field_64->vfunction101();
+		else
+			shields->field_64->vfunction102();
+		if (field_23)
+			shields->field_68->vfunction101();
+		else
+			shields->field_68->vfunction102();
+		if (field_24)
+			shields->field_6c->vfunction101();
+		else
+			shields->field_6c->vfunction102();
+		if (field_25)
+			shields->field_70->vfunction101();
+		else
+			shields->field_70->vfunction102();
+	}
+
+	tSensorGroupSystem *sensors = (tSensorGroupSystem *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction85();
+	if (sensors)
+	{
+		sensors->fn_0043e642(field_28);
+		sensors->fn_0043e6ce(field_2c);
+	}
+
+	if (field_30 > 0)
+	{
+		tNetMsg_kAdjustSpeed msg;
+		msg.field_0x4 = (float)field_30;
+		gNetControl.mQueueMsg(&msg, tNetMsg::kAdjustSpeedAbs, ((tEntityShip *)field_0)->fID, 300.0);
+	}
+
+	int state = 0;
+	for (int i = 0x31; i <= 0x3a; i++)
+	{
+		tBaseWeapon *weapon = (tBaseWeapon *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction148(i);
+		if (weapon)
+		{
+			switch (field_34[i - 0x31])
+			{
+			case 'D':
+			case 'd':
+				state = 2;
+				break;
+			case 'Z':
+			case 'z':
+				weapon->vfunction62();
+				if (weapon->fWeaponType == 0x13)
+					weapon->vfunction65(7);
+			case 'E':
+			case 'e':
+				state = 1;
+				break;
+			case 'V':
+			case 'v':
+				weapon->vfunction62();
+				weapon->vfunction65(1);
+				break;
+			case 'P':
+			case 'p':
+				weapon->vfunction62();
+				if (weapon->fWeaponType == 0xf)
+					weapon->vfunction65(3);
+				break;
+			case 'U':
+			case 'u':
+				weapon->vfunction62();
+				if (weapon->fWeaponType == 0x1d)
+					weapon->vfunction65(2);
+				break;
+			case 'O':
+			case 'o':
+				weapon->vfunction63();
+				break;
+			case 'N':
+			case 'n':
+				weapon->vfunction62();
+				weapon->vfunction65(0);
+				if (weapon->fWeaponType == 0x1e)
+					((tESG2 *)weapon)->vfunction153(field_54);
+				break;
+			}
+			if (weapon->vfunction30())
+			{
+				weapon->vfunction62();
+				switch (weapon->fWeaponType)
+				{
+				case 0:
+				case 1:
+				case 2:
+				case 4:
+					if (state == 1)
+						weapon->vfunction65(8);
+					else if (state == 2)
+						weapon->vfunction65(10);
+					else
+						weapon->vfunction65(0);
+					break;
+				}
+
+				int load = 0;
+				switch (field_3f[i - 0x31])
+				{
+				case 'F':
+				case 'f':
+					load = 4;
+					break;
+				case 'S':
+				case 's':
+					load = 2;
+					break;
+				case 'R':
+				case 'r':
+					load = 1;
+					break;
+				case 'G':
+				case 'g':
+					load = 3;
+					break;
+				}
+				switch (weapon->fWeaponType)
+				{
+				case 0:
+					if (load == 1)
+						weapon->vfunction125(0);
+				case 1:
+					if (load == 2)
+						weapon->vfunction125(1);
+				case 2:
+					if (load == 3)
+						weapon->vfunction125(2);
+				case 3:
+				case 4:
+					if (load == 4)
+						weapon->vfunction125(3);
+					break;
+				}
+			}
+		}
+	}
+
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction114(field_4c * 0.01f);
+	((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction127(field_50 * 0.01f);
+
+	c_0046aa10_message msg;
+	msg.id = 0x1011d;
+	fn_0046aa2b(&msg);
+	field_4 = true;
 }

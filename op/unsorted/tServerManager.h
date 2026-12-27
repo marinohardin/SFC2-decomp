@@ -42,16 +42,20 @@ public:
     // HYPOTHESIS: members of this class, which 0x0047d5a6 calls on the object it has just built;
     // the last takes the callback that shows how far the start has come.
     void fn_005d428b();
-    void fn_005d449a();
+    bool fn_005d449a(); // 0x0047e561 tests al
     void fn_005d4523( tCallback<tServerInitInfo>* callback );
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
     // destructor is used here.
     fn_005717f7_vector field_04;
     fn_005d426f_object* field_14;
-    char field_18[8];
+    // HYPOTHESIS: the types follow the stores of 0x005d3cc3 (a dword, then two bytes).
+    long field_18;
+    bool field_1c;
+    bool field_1d;
     std::string field_20;
-    char field_30[8];
+    tCallback<long>* field_30;   // the tMemberCallback<tServerManager,long> 0x005d3cc3 makes
+    long field_34;
     tSmartPtr<tRefCount> field_38;   // HYPOTHESIS: the type held is not known
 };
 

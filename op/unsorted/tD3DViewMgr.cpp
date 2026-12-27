@@ -204,6 +204,46 @@ unsigned char tD3DViewMgr::mFlip()
 	return shown;
 }
 
+// The three constructors the original expands in 0x0069f020.
+inline tD3DViewMgr::tD3DBatch::tD3DBatch()
+{
+	field_1cb0 = 0;
+	field_1cb4 = 0;
+	field_1cb8 = field_0000;
+	field_1cbc = -1;
+	field_1cc0 = 0;
+}
+
+inline tD3DViewSurfMgr::tD3DViewSurfMgr()
+{
+	field_0014 = 0;
+	field_0010 = 0;
+}
+
+inline tD3DViewMgr::tD3DViewMgr()
+{
+	mResetDataMembers();
+}
+
+VOID GetDXVersion( DWORD* pdwDXVersion, DWORD* pdwDXPlatform );    // dmp3d/dx6/getdxver.cpp
+
+// FUNCTION: STARFLEETOP 0x0069f020
+tView3D *dmpGetD3DView3D()
+{
+	DWORD version, platform;
+	GetDXVersion(&version, &platform);
+	if (version < 0x600)
+	{
+		MessageBox(0, "This program requires at least DirectX version 6.", "Error", MB_ICONHAND);
+		return 0;
+	}
+	if (!tD3DViewMgr::fTheMgr)
+		tD3DViewMgr::fTheMgr = new tD3DViewMgr;
+	if (tD3DViewMgr::fTheMgr)
+		tD3DViewMgr::fTheMgr->vfunction7();
+	return tD3DViewMgr::fTheMgr;
+}
+
 // FUNCTION: STARFLEETOP 0x0069f1a0
 unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, void *), void *)
 {

@@ -17,7 +17,8 @@ namespace nAsyncMissionProcedures { class tForfeitCharacter; }
 typedef nAsyncMissionProcedures::tInitialize fn_0057bbb4_callback;
 typedef nAsyncMissionProcedures::tForfeitCharacter fn_0057aec6_callback;
 
-// The other objects the methods build; the classes are declared in unsorted/fn_0058642C.cpp.
+// The other objects the methods build. The first is an nAsyncMissionProcedures::tChooseMission; the
+// name stays in the symbol of 0x00586570.
 class fn_0057727b_callback;
 class fn_0057ac8a_callback;
 

@@ -1,6 +1,7 @@
 // Unit:      unsorted/tShuttleConversionEntry.cpp
 // Functions: 0x0048e7be to 0x0048ea03, 8 in op/UNITS.tsv
 
+#define TVISGROUP_FN_0048E8DE	// MATCH-ONLY: see unsorted/tVisGroup.h
 #include <stdio.h>
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tVisGroup.h"
@@ -11,20 +12,20 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 void fn_004d3306( long arg1 );
 
-// HYPOTHESIS: the object kept at +0xf4; only its slot 8, which returns a percentage, is evidenced.
-class tShuttleConversionEntry_source
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual unsigned short vfunction8();
-};
+#include "unsorted/tShuttleConversionEntry_source.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: +0xd4 is a control name. The constructor stores its first argument at +0xf4.
 class tShuttleConversionEntry : public tVisGroup
@@ -80,6 +81,12 @@ tShuttleConversionEntry::tShuttleConversionEntry( void *param_1, tObjBase *paren
 		}
 	}
 	field_104 = false;
+}
+
+// FUNCTION: STARFLEETOP 0x0048e8de
+void tVisGroup::fn_0048e8de( int param_2, int param_3 )
+{
+	field_68.fn_0067f090( this, param_2, param_3 );
 }
 
 // FUNCTION: STARFLEETOP 0x0048e8f2

@@ -11,6 +11,7 @@
 namespace nStoredProcedureArguments { class tGetNumLoggedOnCharactersRequest::tGetNumLoggedOnCharactersRequestResponse : public nSwitch::tResponse
 	{
 	public:
+		tGetNumLoggedOnCharactersRequestResponse();
 		tGetNumLoggedOnCharactersRequestResponse( int32 param_1, int32 param_2 );
 
 		// HYPOTHESIS: the meaning; the second argument of 0x00555213, presumably the count.

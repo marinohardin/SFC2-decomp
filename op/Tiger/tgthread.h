@@ -20,7 +20,7 @@ class	tClientThread
 		virtual				~tClientThread	( void );
 		virtual		void	mUnknown_04	( void );
 		virtual		void	mUnknown_08	( void );
-		virtual		void	mUnknown_0c	( void );
+		virtual		bool	mUnknown_0c	( void );
 		virtual		void	mUnknown_10	( void ) = 0;
 
 		// HYPOTHESIS: a flag (name not recovered). tAICalculation's constructor (0x0051d919) clears

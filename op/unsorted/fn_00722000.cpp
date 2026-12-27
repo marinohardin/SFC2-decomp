@@ -8,6 +8,8 @@
 #include "Switch/SwitchDirectory.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/tLanguageTag.h"
+#include "unsorted/fn_00714cb0_elem.h"
+#include "unsorted/fn_00722760_scalar.h"
 #include <set>
 #include <string>
 #include <utility>
@@ -121,15 +123,15 @@ fn_007221c0_owner::~fn_007221c0_owner()
 	fOptex.Leave();
 }
 
-// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x8 bytes) stands for it.
-class fn_00722310_elem
-{
-public:
-	int	m_0[2];
-	bool operator<( const fn_00722310_elem & other ) const { return m_0[0] < other.m_0[0]; }
-};
+// The class is in unsorted/fn_00722310_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_00722310_elem.h"
 
-typedef std::set<fn_00722310_elem>::_Imp fn_00722310_tree;
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's _Inc (<xtree>) as an inline specialization, so that the copy below
 // expands it; the header's own is defined out of the class and stays a call.
@@ -156,6 +158,53 @@ template<> void _Distance( set<fn_00722310_elem>::iterator _F, set<fn_00722310_e
 {
 	for ( ; _F != _L; ++_F )
 		++_N;
+}
+}
+
+// HYPOTHESIS: the element of these two library copies is a smart pointer to a class whose AddRef
+// and Release are tRefCount's; the class is not recovered.
+// MATCH-ONLY: the SDK's smart pointer assignment, which the original expands; SmartPtr.h only
+// declares it.
+template<>
+inline tRefCount* tSmartPtr<tRefCount>::operator=( tRefCount* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+			fObject->Release();
+		if( pPtr )
+		{
+			fObject = pPtr;
+			fObject->AddRef();
+		}
+		else
+			fObject = NULL;
+	}
+	return fObject;
+}
+template<>
+inline tSmartPtr<tRefCount>& tSmartPtr<tRefCount>::operator=( const tSmartPtr<tRefCount>& copy )
+{
+	operator=( copy.fObject );
+	return *this;
+}
+
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00722370
+template<> void fill( tSmartPtr<tRefCount>* _F, tSmartPtr<tRefCount>* _L, const tSmartPtr<tRefCount>& _X )
+{
+	for ( ; _F != _L; ++_F )
+		*_F = _X;
+}
+
+// FUNCTION: STARFLEETOP 0x007223c0
+template<> tSmartPtr<tRefCount>* copy_backward( tSmartPtr<tRefCount>* _F, tSmartPtr<tRefCount>* _L, tSmartPtr<tRefCount>* _X )
+{
+	while ( _F != _L )
+		*--_X = *--_L;
+	return _X;
 }
 }
 
@@ -226,54 +275,54 @@ fn_007225a0_object* fn_007225a0_object::fn_007225a0( unsigned char flags )
 	return this;
 }
 
-#include "unsorted/fn_006d2e00_tree.h"
-#include "unsorted/fn_006dc5c0_tree.h"
+// The class is in unsorted/fn_007225c0_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_007225c0_tree.h"
 
-// HYPOTHESIS: a library tree with the erase, _Erase and _Inc of the language tags' multimap.
-class fn_007225c0_tree : public fn_00613c70_tree
-{
-public:
-	void	fn_007225c0();
 
-	// MATCH-ONLY: the library's _Erase, which the original expanded here.
-	void	eraseNodes( _Nodeptr root )
-	{
-		for ( _Nodeptr next = root; next != _Nil; root = next )
-		{
-			_Erase( _Right( next ) );
-			next = _Left( next );
-			std::_Destroy( &_Value( root ) );	// calls the pair's deleting destructor (0x007225a0)
-			_Freenode( root );
-		}
-	}
-	// MATCH-ONLY: the library's range erase, which ends in the begin() the original shares
-	// between its trees (0x006dc5c0).
-	fn_006dc5c0_tree::iterator	eraseRange( iterator first, iterator last )
-	{
-		if ( size() == 0 || first != begin() || last != end() )
-		{
-			while ( first != last )
-				erase( first++ );
-			return *(fn_006dc5c0_tree::iterator *)&first;
-		}
-		else
-		{
-			eraseNodes( _Root() );
-			_Root() = _Nil, _Size = 0;
-			_Lmost() = _Head, _Rmost() = _Head;
-			return ( (fn_006dc5c0_tree *)this )->begin();
-		}
-	}
-	// MATCH-ONLY: the library's ~_Tree.
-	void	destroy()
-	{
-		eraseRange( begin(), end() );
-		_Freenode( _Head );
-		_Head = 0, _Size = 0;
-		_Freenode( _Nil );
-		_Nil = 0;
-	}
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The tree's destructor.
 // FUNCTION: STARFLEETOP 0x007225c0
@@ -294,6 +343,30 @@ inline tInterlockedType< long >::tInterlockedType( const long& value )
 
 template class tInterlockedType< long >;
 
+#include "unsorted/fn_007226f0_owner.h"
+
+// FUNCTION: STARFLEETOP 0x007226f0
+long fn_007226f0_owner::fn_007226f0() const
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+	return fValue;
+}
+
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit;
+// the explicit instantiation makes the unit emit it.
+// FUNCTION: STARFLEETOP 0x00722720
+template<>
+inline tConstSmartPtr< fn_00714cb0_elem >::tConstSmartPtr( const fn_00714cb0_elem* pObject ) :
+	fObject( const_cast< fn_00714cb0_elem* >( pObject ) )
+{
+	if( fObject )
+	{
+		fObject->AddRef();
+	}
+}
+
+template class tConstSmartPtr< fn_00714cb0_elem >;
+
 // FUNCTION: STARFLEETOP 0x00722740
 template<>
 inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long& value )
@@ -302,6 +375,21 @@ inline tInterlockedType< unsigned long >::tInterlockedType( const unsigned long&
 }
 
 template class tInterlockedType< unsigned long >;
+
+// The <long> instance, which the original shares with the shutdown mode's scalar.
+// FUNCTION: STARFLEETOP 0x00722760
+template<> long tInterlockedType<long>::SetVal( const long& newValue )
+{
+	long& value = GetVal();
+	if( value != newValue )
+	{
+		long prevValue = value;
+		value = newValue;
+		OnValChanged( newValue, prevValue );
+	}
+
+	return value;
+}
 
 // FUNCTION: STARFLEETOP 0x00722790
 template<>

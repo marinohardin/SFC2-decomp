@@ -3,17 +3,33 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/fn_00435af6_Object.h"
+#include "unsorted/twView3DMgrDLL.h"
 
 
 
 
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit call for a global; neither the global nor its class is identified.
+void fn_00435a6e();
+
+// FUNCTION: STARFLEETOP 0x00435a62
+void fn_00435a62()
+{
+	atexit(fn_00435a6e);
+}
 
 // FUNCTION: STARFLEETOP 0x00435ae0
 // FUNCTION: STARFLEETOP 0x00435ad6
-fn_00435af6_Object g_008ff168;
+twView3DMgrDLL g_008ff168;
 
-extern "C" int atexit(void (*func)(void));
+
+// The constructor of the global above: it stores the vftable of twView3DMgrDLL.
+// FUNCTION: STARFLEETOP 0x00435af6
+twView3DMgrDLL::twView3DMgrDLL()
+{
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00435b35 is not defined in a unit yet.
 void fn_00435b35();

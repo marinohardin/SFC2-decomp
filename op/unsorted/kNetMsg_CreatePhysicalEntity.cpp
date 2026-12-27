@@ -5,12 +5,25 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// MATCH-ONLY: the message's inline destructor, which 0x0060efbb has expanded.
+#define CREATE_SHIP_INLINE_DTOR
+#define tMissionMap_fn_0060efbb
+#include <string.h>
+#include <string>
+// The library's compare that 0x0060efbb calls is specialized in unsorted/fn_004067db_compare.h.
+template<> int std::string::compare(size_type _P0, size_type _N0, const char* _S, size_type _M) const;
+
+#include "Tiger/tgStrMgr.h"
+#include "Tiger/tstring.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/fn_00424d28_class.h"
 #include "unsorted/kNetMsg_CreatePhysicalEntity.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tMapInfo.h"
 #include "unsorted/tMissionMap.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kCreateShipFromSpec.h"
 
 // HYPOTHESIS: the position of the new entity; the parameter's type is unknown. The callee pops
 // its arguments and the callers here never set ecx, so it stands as a stdcall.
@@ -181,6 +194,61 @@ void __stdcall fn_0060eee6(int param_1)
 	msg.field_0x8 = 19;
 	msg.field_0xc = position;
 	gNetControl.mQueueMsg(&msg, 10, gNetControl.fn_00431c79(), -1, 0.0);
+}
+
+// FUNCTION: STARFLEETOP 0x0060ef4e
+void tMissionMap::fn_0060ef4e(int a1, tMapPoint aSquare)
+{
+	a1 -= 0x20;
+	fInfo->field_1e8[a1]++;
+	fInfo->field_08[a1] = fn_0060f2d9(aSquare);
+}
+
+// MATCH-ONLY: the slots of the object at 0x00967af4 as this function calls them. The header's
+// class gives slot 2 no parameter, and changing it there moves code in other units.
+class fn_0060ef9c_type
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3(int a1);
+	virtual bool vfunction4();
+};
+extern class fn_00967af4_type *g_00967af4;
+
+// HYPOTHESIS: neither argument is read and ecx is not either, so it stands as a stdcall.
+// FUNCTION: STARFLEETOP 0x0060ef9c
+void __stdcall fn_0060ef9c(int, tMapPoint)
+{
+	if (!((fn_0060ef9c_type *)g_00967af4)->vfunction4())
+		((fn_0060ef9c_type *)g_00967af4)->vfunction3(1);
+}
+
+extern fn_0040a621_List g_008949a0;
+extern tStrMgrCore g_008f5118;
+
+// FUNCTION: STARFLEETOP 0x0060efbb
+void tMissionMap::fn_0060efbb(std::string aName, tMapPoint aSquare)
+{
+	int id = g_008e1060.mGetNextHostID();
+	tShipSpecs specs;
+	tNetMsg_kCreateShipFromSpec msg;
+	if (aName.compare("") == 0)
+		return;
+	bool known = g_008949a0.fn_0040a621(aName.c_str(), &specs);
+	if (known && gNetControl.fn_004317c3())
+	{
+		msg.field_0x4 = fn_0060f2d9(aSquare);
+		msg.field_0x1c = 0;
+		msg.field_0x20 = id;
+		msg.field_0x40 = 0;
+		msg.field_0x44 = -1;
+		tString name(*reinterpret_cast<fn_00424d28_class &>(g_008f5118).fn_00424d46(specs.m_14));
+		name.mEndStrAt(0x1f);
+		strncpy(msg.field_0x74, name.mCharStr(0), 0x20);
+		specs.fn_00408ff5(&msg.field_0x24, 2);
+		gNetControl.mQueueMsg(&msg, 0xd, -1, 0.0);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0060f17f

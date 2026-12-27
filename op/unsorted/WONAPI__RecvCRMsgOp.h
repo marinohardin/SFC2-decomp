@@ -1,0 +1,26 @@
+//	WONAPI__RecvCRMsgOp.h: a receive operation of the lobby service. Name from the exe's RTTI.
+
+#if !defined( WONAPI__RecvCRMsgOp_h )
+#define WONAPI__RecvCRMsgOp_h
+
+#include "unsorted/WONAPI__SocketOp.h"
+
+// 0x006cefc0 and 0x006e7160 expand the constructor and allocate 0x6c bytes.
+// HYPOTHESIS: the parameter, the members' types and what the smart pointer points at.
+namespace WONAPI { class RecvCRMsgOp : public WONAPI::SocketOp
+	{
+	public:
+		RecvCRMsgOp( long param_1 ) :
+			SocketOp( param_1 ),
+			field_54( 0 )
+		{
+			field_50[ 0 ] = true;
+		}
+
+	private:
+		WriteBuffer field_54;
+		SmartPtr< fn_0046de63_Object > field_68;
+	};
+}
+
+#endif

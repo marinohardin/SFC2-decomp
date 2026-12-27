@@ -54,6 +54,8 @@ public:
 // HYPOTHESIS: the object at 0x0096ecf8; 0x0052975b answers the name kept at its +0x14.
 extern char g_0096ecf8[];
 char* __fastcall fn_0052975b(char* data);
+char __fastcall fn_00529741(char* data);
+char __fastcall fn_0052974e(char* data);
 
 #include <string.h>
 #include "unsorted/tEntityMgr.h"
@@ -70,6 +72,15 @@ void fn_004d32ef( long arg1, long arg2, long arg3 );
 // HYPOTHESIS: the names of the states 0x00465916 and 0x00465a67 go on to.
 extern const char *g_00844c38;
 extern const char *g_00844c30;
+// HYPOTHESIS: the name of the state 0x004650a0 goes on to for the message 0x10001.
+extern const char *g_00844c48;
+// HYPOTHESIS: two requests 0x004650a0 serves on its next call: to join the selected game, and to
+// select the game whose name 0x0052975b answers.
+extern bool g_0090d79c;
+extern bool g_0090d79d;
+extern double g_00c7c148;	// the current time
+char fn_0046a713();
+void fn_0046aa58();
 
 // The node of the session list, shared with the unit of 0x00474887.
 #include "unsorted/fn_00465a67_node.h"
@@ -106,6 +117,7 @@ class tState_GameBrowser : public tGameState
 public:
 	void fn_00465f9e();
 	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	void fn_0046610d();
 	void fn_00464eb2();
@@ -260,6 +272,144 @@ bool tState_GameBrowser::vfunction4()
 	field_0x0d8.fn_0046b731();
 	fn_004d3306( (long)"MapIcons" );
 	return true;
+}
+
+// The last branch of the message 0x202 sets the fourth list from itself and leaves the third
+// alone, as the original does.
+// FUNCTION: STARFLEETOP 0x004650a0
+void tState_GameBrowser::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	if (g_0090d79c)
+	{
+		fn_00465916();
+		g_0090d79c = false;
+	}
+	if (g_0090d79d)
+	{
+		fn_00465563();
+		g_0090d79d = false;
+	}
+
+	double now = g_00c7c148;
+	if (field_0x0c == 0 || now > field_0x0c)
+	{
+		fn_00465d0d( 0 );
+		field_0x0c = (int)(now + field_0xac);
+	}
+
+	while (fn_0046aa10( &msg ))
+	{
+		if (field_0xb0)
+		{
+			switch (msg.id)
+			{
+			case 0x10010:
+				field_0xb0 = false;
+				gNetControl.fn_00431821();
+				fn_004d32c4( "CC_A3_ExitGame" );
+				fn_00469e0c( "Upsell" );
+				return;
+			case 0x10011:
+				fn_004d32c4( "CC_A3_ExitGame" );
+				field_0xb0 = false;
+				break;
+			}
+		}
+		else
+		{
+			switch (msg.id)
+			{
+			case 0x10001:
+				{
+					static tObject_0040ce21 marker("almost ready");
+					fn_00469e0c( g_00844c48 );
+					return;
+				}
+			case 0x10002:
+				{
+					static tObject_0040ce21 marker("wait for me");
+					tString text( field_0x7c );
+					if (text.mStrLen() > 0)
+					{
+						if (!field_0xb1)
+						{
+							((fn_004661d4_Object *)this)->fn_00466177( "JoinStatus", 8 );
+							return;
+						}
+						((fn_004661d4_Object *)this)->fn_00466177( "JoinStatus", 0 );
+						g_0090d79c = true;
+						field_0xac = 200000;
+						return;
+					}
+					return;
+				}
+			case 0x202:
+				if (msg.m_04 == (int)field_0xb4)
+				{
+					field_0xb8->vfunction70( field_0xb4->vfunction71() );
+					field_0xbc->vfunction70( field_0xb4->vfunction71() );
+					field_0xc0->vfunction70( field_0xb4->vfunction71() );
+					field_0x13c = field_0xb4->vfunction71();
+				}
+				else if (msg.m_04 == (int)field_0xb8)
+				{
+					field_0xb4->vfunction70( field_0xb8->vfunction71() );
+					field_0xbc->vfunction70( field_0xb8->vfunction71() );
+					field_0xc0->vfunction70( field_0xb8->vfunction71() );
+					field_0x13c = field_0xb8->vfunction71();
+				}
+				else if (msg.m_04 == (int)field_0xbc)
+				{
+					field_0xb4->vfunction70( field_0xbc->vfunction71() );
+					field_0xb8->vfunction70( field_0xbc->vfunction71() );
+					field_0xc0->vfunction70( field_0xbc->vfunction71() );
+					field_0x13c = field_0xbc->vfunction71();
+				}
+				else if (msg.m_04 == (int)field_0xc0)
+				{
+					field_0xb4->vfunction70( field_0xc0->vfunction71() );
+					field_0xb8->vfunction70( field_0xc0->vfunction71() );
+					field_0xc0->vfunction70( field_0xc0->vfunction71() );
+					field_0x13c = field_0xc0->vfunction71();
+				}
+				field_0xb4->fn_0045f4c2();
+				field_0xb8->fn_0045f4c2();
+				field_0xbc->fn_0045f4c2();
+				field_0xc0->fn_0045f4c2();
+				((fn_004661d4_Object *)this)->fn_004661eb();
+				field_0x138 = true;
+				field_0x7c = *(const tString *)field_0xb4->vfunction69();
+				fn_00465b48( field_0x7c.mCharStr( 0 ) );
+				fn_004656cd();
+				break;
+			case 0x1000e:
+				fn_00465d0d( 1 );
+				break;
+			case 0x10000:
+				if (!gNetControl.fn_00434568())
+					gNetControl.fn_00433c46();
+				else
+				{
+					gNetControl.fn_00431821();
+					fn_0046aa58();
+				}
+				fn_0046a713();
+				return;
+			case 0x102:
+				fn_004d31ed( "CC_A3_ExitGame", 0, 0, 640, 480 );
+				field_0xb0 = true;
+				break;
+			default:
+				tGameState::vfunction18( (int *)&msg );
+				break;
+			}
+		}
+	}
+	fn_004661f0();
+	if (fn_00529741( g_0096ecf8 ) && fn_0052974e( g_0096ecf8 ))
+		fn_00465563();
 }
 
 // HYPOTHESIS: a non-virtual member of this class (it lies among its members and uses its offsets).

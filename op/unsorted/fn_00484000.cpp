@@ -5,6 +5,17 @@
 
 #include <string>
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0048409c is not defined in a unit yet.
+void fn_0048409c();
+
+// FUNCTION: STARFLEETOP 0x00484090
+void fn_00484090()
+{
+	atexit(fn_0048409c);
+}
+
 // HYPOTHESIS: a global std::string at 0x009155f8; its name is not known.
 // FUNCTION: STARFLEETOP 0x004840e3
 // FUNCTION: STARFLEETOP 0x004840b0

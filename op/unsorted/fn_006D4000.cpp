@@ -4,6 +4,11 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <set>
+#include <new>
+#include <time.h>
+#include <windows.h>
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006e19b0_object.h"
 
 // HYPOTHESIS: the _Min of a tree, as 0x00672510: a node starts with its left pointer and has its
 // nil flag at +0x15; the node's value type is not known.
@@ -13,6 +18,25 @@ char **fn_006d4050(char **node)
 	while (!(*node)[0x15])
 		node = (char **)*node;
 	return node;
+}
+
+// HYPOTHESIS: the value 0x006d4130 copies is a counted pointer, its count at +4 of the object.
+class fn_006d4130_ref
+{
+public:
+	fn_006d4130_ref( long* value ) :
+		m_00( value ? ( ::InterlockedIncrement( value + 1 ), value ) : 0 )
+	{
+	}
+
+	long* m_00;
+};
+
+// The library's _Construct for that value.
+// FUNCTION: STARFLEETOP 0x006d4130
+void fn_006d4130(unsigned long *_P, const unsigned long& _V)
+{
+	new ( (void*)_P ) fn_006d4130_ref( *(long* const*)&_V );
 }
 
 // HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x4 bytes) stands for it.
@@ -51,6 +75,116 @@ template<> void _Distance( set<fn_006d4160_elem>::iterator _F, set<fn_006d4160_e
 	for ( ; _F != _L; ++_F )
 		++_N;
 }
+}
+
+#include "unsorted/fn_006d43f0_object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; for 0x006d4340. VC6 ends the first function of a unit that has an
+// exception frame with a jump to the shared tail, and the later ones with a copy of it, as the
+// original does. To be deleted when a function with a frame is written above it.
+void fn_006d4340_frame( fn_006efb00_object* target )
+{
+	try
+	{
+		target->fn_006efb00( 0, 0, 0, 0 );
+	}
+	catch( ... )
+	{
+	}
+}
+
+// Takes the block apart; it is valid when that worked and left bytes behind the position reached.
+// HYPOTHESIS: not exact: the 0x88 bytes to the end of the catch block agree; the analysis lists
+// the code after it (0x006d43c8) as a function of its own, so the rest is not compared.
+// FUNCTION: STARFLEETOP 0x006d4340
+bool fn_006d43f0_object::fn_006d4340()
+{
+	bool valid = false;
+	if( field_08 )
+	{
+		try
+		{
+			WONAPI::fn_006e16c0_object buffer( field_08->data(), field_08->size() );
+			valid = fn_vfunction1( buffer );
+			if( valid )
+			{
+				field_0c = (unsigned short)reinterpret_cast< fn_006e19b0_object& >( buffer ).m00;
+				if( reinterpret_cast< fn_006e19b0_object& >( buffer ).m08 <= field_0c )
+					valid = false;
+			}
+		}
+		catch( ... )
+		{
+		}
+	}
+	field_18 = valid;
+	return field_18;
+}
+
+// Passes the block, split at the position, to the target.
+// HYPOTHESIS: not exact: the original tests the block once for the first two arguments and keeps
+// the position in other registers; here each argument tests it again.
+// FUNCTION: STARFLEETOP 0x006d43f0
+bool fn_006d43f0_object::fn_006d43f0( fn_006efb00_object* target )
+{
+	return target->fn_006efb00( data(), used(), current(), left() );
+}
+
+#include "unsorted/fn_006d4450_object.h"
+
+
+
+
+
+
+
+
+
+
+// True when there is no expiry or it falls within the margin from now.
+// FUNCTION: STARFLEETOP 0x006d4450
+bool fn_006d4450_object::fn_006d4450( int margin )
+{
+	if( !field_18 )
+		return true;
+	return field_14 <= time( 0 ) + margin;
 }
 
 #include "unsorted/fn_006dd420_tree.h"
@@ -116,3 +250,56 @@ void fn_006d4a00_tree::fn_006d4a00()
 {
 	destroy();
 }
+
+#include "unsorted/fn_006d4b60_owner.h"
+
+// Ends the first operation: hands its object and result to every waiting one.
+// FUNCTION: STARFLEETOP 0x006d4b60
+void fn_006d4b60_owner::fn_006d4b60( fn_006e0520_owner* ended )
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( ended != field_34.get() )
+		return;
+	fn_006d4b60_operation* op = static_cast< fn_006d4b60_operation* >( ended );
+	fn_006d4b60_ref< fn_0046de63_Object > object = op->object();
+	for( fn_006dc5d0_Tree::iterator i = field_20.begin(); i != field_20.end(); ++i )
+	{
+		fn_006d4b60_waiter* waiter = *(fn_006d4b60_waiter* const*)&*i;
+		waiter->field_3c.assign( object.m_00 );
+		waiter->fn_006e0530( op->result() );
+	}
+	field_20.clear();
+	field_34.clear();
+	field_3c = op->result();
+	fn_006d4ee0();
+}
+
+// Forgets the second operation when it ends, and goes on unless it was stopped.
+// FUNCTION: STARFLEETOP 0x006d4d60
+void fn_006d4b60_owner::fn_006d4d60( fn_006e0520_owner* op )
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( op != field_38.m_00 )
+		return;
+	field_38.clear();
+	if( op->m30 == 0x186a2 )
+		return;
+	fn_006d5090( 0, -1 );
+}
+
+// Stops the second operation.
+// FUNCTION: STARFLEETOP 0x006d4e50
+void fn_006d4b60_owner::fn_006d4e50()
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( field_38.m_00 )
+	{
+		field_38.m_00->fn_006e0520();
+		field_38.clear();
+	}
+}
+
+// 0x006d4ee0 is not claimed. Written as 0x006d5090 is, with a WONAPI::AsyncOp in field_38 and a
+// completion on 0x006d4cd0, it has the original's calls and size, but VC6 keeps a zero in ebp for
+// the whole function, where the original writes the constant and saves ebp only around the last
+// release; and it passes 0x006dc760 its argument from a register, where the original loads it.

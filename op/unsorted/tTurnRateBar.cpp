@@ -22,3 +22,6 @@ tTurnRateBar::~tTurnRateBar()
 	fn_004d35bf( "DesireTurnRate", false );
 	fn_004d35bf( "TurnRate", false );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c1570 ??_EtTurnRateBar@@WOE@AEPAXI@Z

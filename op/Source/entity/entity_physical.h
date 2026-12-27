@@ -28,7 +28,15 @@ public:
 	virtual void vfunction30(); virtual void vfunction31(); virtual void vfunction32();
 	virtual void vfunction33(); virtual void vfunction34(); virtual void vfunction35();
 	virtual void vfunction36(); virtual void vfunction37(); virtual void vfunction38();
-	virtual void vfunction39(); virtual void vfunction40(); virtual void vfunction41();
+	virtual void vfunction39();
+// MATCH-ONLY: the switch is for the unit that calls slot 40, unsorted/fn_00519000.cpp.
+#ifdef tObject_00413ac3_arg_vfunction40_state
+	// HYPOTHESIS: sets a one-byte state and returns the previous one, as slot 46 does.
+	virtual bool vfunction40(bool aValue);
+#else
+	virtual void vfunction40();
+#endif
+	virtual void vfunction41();
 	virtual void vfunction42(); virtual void vfunction43(); virtual void vfunction44();
 	virtual void vfunction45();
 	// HYPOTHESIS: sets a one-byte state and returns the previous one; tMyHud3D::vfunction6

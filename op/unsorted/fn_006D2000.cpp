@@ -4,13 +4,156 @@
 //
 #include <list>
 #include <set>
+#include <windows.h>
 
+#include "Common/Callback.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/sfcstreams.h"
 #include "unsorted/tLanguageTag.h"
+
+// HYPOTHESIS: a scoped critical-section lock that counts how often it holds the section, as
+// 0x006e3000 has it.
+class fn_006d2360_lock
+{
+public:
+	fn_006d2360_lock( CRITICAL_SECTION *section )
+	{
+		field_0 = section;
+		::EnterCriticalSection( field_0 );
+		field_4 = 1;
+	}
+	~fn_006d2360_lock()
+	{
+		while ( field_4 != 0 )
+		{
+			::LeaveCriticalSection( field_0 );
+			--field_4;
+		}
+	}
+
+	CRITICAL_SECTION *field_0;
+	int field_4;
+};
+
+// HYPOTHESIS: the reference-counted object the thread watches (a socket, perhaps); up to three
+// handles of it are in the thread's arrays.
+class fn_006d2360_object
+{
+public:
+	virtual ~fn_006d2360_object();
+
+	long field_4;	// the reference count
+	char field_8[ 0x3c - 0x08 ];
+	bool field_3c;
+	int field_40[ 3 ];	// its place in each of the thread's arrays, or -1
+	int field_4c;
+	bool field_50[ 3 ];	// whether it uses that array
+};
+
+// HYPOTHESIS: the smart pointer that holds one.
+class fn_006d2360_pointer
+{
+public:
+	fn_006d2360_pointer( fn_006d2360_object *p )
+		: field_0( p ? ( ::InterlockedIncrement( &p->field_4 ), p ) : 0 ) {}
+	~fn_006d2360_pointer()
+	{
+		if ( field_0 && ::InterlockedDecrement( &field_0->field_4 ) <= 0 )
+			delete field_0;
+	}
+
+	fn_006d2360_object *field_0;
+};
+
+#include "unsorted/fn_006d3930_object.h"
+
+
+
+
+
+
+
+
+// HYPOTHESIS: growable arrays, laid out as the one of 0x006d2a30.
+struct fn_006d2360_handles
+{
+	void *&at( int index ) { return field_0[ index ]; }
+	void remove( int index, int count ) { std::swap( at( index ), at( count - 1 ) ); }
+	void drop() { field_4--; }
+
+	void **field_0;
+	int field_4;
+	int field_8;
+};
+
+struct fn_006d2360_objects
+{
+	fn_006d2360_object *&at( int index ) { return field_0[ index ]; }
+	void remove( int index, int count ) { std::swap( at( index ), at( count - 1 ) ); }
+	void drop() { field_4--; }
+
+	fn_006d2360_object **field_0;
+	int field_4;
+	int field_8;
+};
+
+// HYPOTHESIS: 0x006d2360 is a member of WONAPI::SocketThreadEx (vftable 0x007b9db0): it calls slot 2
+// of its object and lies between that class's virtuals. This is a view of that class, which
+// unsorted/fn_006D1000.cpp declares; the bases are kept in the unnamed bytes.
+class fn_006d2360_thread
+{
+public:
+	virtual void vfunction1();	// 0x006d27e0
+	virtual ~fn_006d2360_thread();	// 0x006d1fa0
+	virtual void vfunction3();	// 0x006d24d0
+
+	void fn_006d2360( fn_006d2360_object *object, int which );
+
+	char field_4[ 0x18 - 0x04 ];
+	CRITICAL_SECTION field_18;
+	fn_006d3930_object field_30[ 3 ];
+	fn_006d2360_handles field_6c[ 3 ];
+	fn_006d2360_objects field_90[ 3 ];
+};
+
+// HYPOTHESIS: takes the object out of the arrays, moving the last entry of each to its place.
+// Not exact by one reload: the original reloads this once, where the two ways of index >= 0 meet
+// (0x006d244b); VC6 here reloads it early in the block that lowers the counts as well and jumps over
+// the other reload. Tried: continue, an inline member for the loop's body, index outside the loop,
+// references to the two arrays (they move the base of the loop's pointer from +0x94 to +0x70).
+// FUNCTION: STARFLEETOP 0x006d2360
+void fn_006d2360_thread::fn_006d2360( fn_006d2360_object *object, int which )
+{
+	fn_006d2360_lock lock( &field_18 );
+	fn_006d2360_pointer hold( object );
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( object->field_50[ i ] )
+		{
+			int index =object->field_40[ i ];
+			if ( index >= 0 )
+			{
+				if ( which != i )
+					field_30[ i ].fn_006d3930( &field_6c[ i ].at( index ) );
+				int count = field_6c[ i ].field_4;
+				if ( index != count - 1 )
+				{
+					field_6c[ i ].remove( index, count );
+					field_90[ i ].remove( index, count );
+					field_90[ i ].at( index )->field_40[ i ] = index;
+				}
+				field_6c[ i ].drop();
+				field_90[ i ].drop();
+				object->field_40[ i ] = -1;
+			}
+		}
+	}
+	object->field_3c = false;
+	vfunction3();
+}
 
 // FUNCTION: STARFLEETOP 0x006d2800
 int tSFCStream::mGetVersionNumber()
@@ -54,6 +197,64 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
 	return (_Pairib(_Ans.first, _Ans.second));
 }
 
+// HYPOTHESIS: a 4-byte value beside a counted pointer whose count is at +4; the original names of
+// neither are known.
+struct fn_006d29e0_counted
+{
+	void *field_0;
+	long field_4;
+};
+
+struct fn_006d29e0_pointer
+{
+	fn_006d29e0_pointer( fn_006d29e0_counted *p )
+		: field_0( p ? ( ::InterlockedIncrement( &p->field_4 ), p ) : 0 ) {}
+	fn_006d29e0_pointer( const fn_006d29e0_pointer &other )
+		: field_0( fn_006d29e0_pointer( other.field_0 ).field_0 ) {}
+
+	fn_006d29e0_counted *field_0;
+};
+
+class fn_006d29e0_object
+{
+public:
+	fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer );
+
+	int field_0;
+	fn_006d29e0_pointer field_4;
+};
+
+// FUNCTION: STARFLEETOP 0x006d29e0
+fn_006d29e0_object::fn_006d29e0_object( const int &value, const fn_006d29e0_pointer &pointer )
+	: field_0( value ), field_4( pointer )
+{
+}
+
+// HYPOTHESIS: a growable array of 4-byte values; the third member is what it can hold.
+class fn_006d2a30_object
+{
+public:
+	void fn_006d2a30( int capacity );
+
+	int *field_0;
+	unsigned int field_4;
+	int field_8;
+};
+
+// FUNCTION: STARFLEETOP 0x006d2a30
+void fn_006d2a30_object::fn_006d2a30( int capacity )
+{
+	if ( capacity > field_8 )
+	{
+		int *old = field_0;
+		field_0 = new int[capacity];
+		if ( field_4 )
+			memcpy( field_0, old, field_4 * sizeof( int ) );
+		delete[] old;
+		field_8 = capacity;
+	}
+}
+
 // HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
 // next, as 0x006e3750 does. Only the element's destructor (0x006dbc40) is known.
 #include "unsorted/tElement_006dbc40.h"
@@ -62,13 +263,13 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
 
 
 
-class tObject_006d2b30
-{
-public:
-	std::list<tElement_006dbc40>::iterator fn_006d2b30( std::list<tElement_006dbc40>::iterator where );
+#include "unsorted/tObject_006d2b30.h"
 
-	std::list<tElement_006dbc40> mList;
-};
+
+
+
+
+// The class is in the header above; empty lines keep the line numbers.
 
 // FUNCTION: STARFLEETOP 0x006d2b30
 std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<tElement_006dbc40>::iterator where )
@@ -76,6 +277,41 @@ std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<
 	mList.erase( where++ );
 	return where;
 }
+
+// HYPOTHESIS: the range erase of the list above. Not exact: the original leaves the loop into the one
+// return; VC6 here repeats that return after the loop.
+// FUNCTION: STARFLEETOP 0x006d2b70
+template<> std::list<tElement_006dbc40>::iterator std::list<tElement_006dbc40>::erase( iterator _F, iterator _L )
+{
+	while ( _F != _L )
+		erase( _F++ );
+	return ( _F );
+}
+
+// The library's list::_Buynode (<list>), under the list of callbacks the symbol table has for it
+// (nSwitch::tSwitchDirectory holds one).
+// FUNCTION: STARFLEETOP 0x006d2bc0
+template<> inline std::list< tCallback<long>* >::_Nodeptr std::list< tCallback<long>* >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the two members above.
+#pragma inline_depth( 0 )
+struct fn_006d2bc0_use : public std::list< tCallback<long>* >
+{
+	void fn_006d2bc0_call() { _Buynode( 0, 0 ); }
+};
+
+void fn_006d2bc0_emit( fn_006d2bc0_use &list, std::list<tElement_006dbc40> &elements )
+{
+	elements.erase( elements.begin(), elements.end() );
+	list.fn_006d2bc0_call();
+}
+#pragma inline_depth()
 
 // The set whose iterator's _Inc (0x006dc680) the original shares between its trees.
 typedef std::set< tSmartPtr<tLanguageTag> >::_Imp fn_006dc680_tree;

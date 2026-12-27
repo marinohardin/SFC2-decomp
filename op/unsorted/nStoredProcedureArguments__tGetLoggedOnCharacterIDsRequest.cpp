@@ -12,6 +12,12 @@ nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacte
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00554ed8
+nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::tGetLoggedOnCharacterIDsRequest()
+{
+	field_18 = false;
+}
+
 // FUNCTION: STARFLEETOP 0x00554ebc
 // FUNCTION: STARFLEETOP 0x00554eee
 nStoredProcedureArguments::tGetLoggedOnCharacterIDsRequest::~tGetLoggedOnCharacterIDsRequest()

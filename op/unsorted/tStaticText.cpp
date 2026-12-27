@@ -27,7 +27,7 @@ class tSurface;
 
 // The class is in unsorted/tStaticText.h; empty lines keep the line numbers.
 #include "unsorted/tStaticText.h"
-
+#include "unsorted/tSFCStatic.h"
 
 
 
@@ -88,9 +88,54 @@ tString tStaticText::fn_0068a920()
 	return g_0083b344;
 }
 
+// HYPOTHESIS: scored as partial only because the function list ends it after 55 bytes, inside the
+// instruction at 0x0068aa66; all the code before that is equal, the rest (cases 1 and 3) is not checked.
+// MATCH-ONLY: slot 43 is called through tSFCStatic, which has the same bases and slots; this
+// class's own slot 43 (0x0068a920) is declared non-virtual.
+// FUNCTION: STARFLEETOP 0x0068aa30
+void tStaticText::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		fn_0068acf0( ( (tSFCStatic *)this )->vfunction43() );
+		break;
+	case 2:
+		fn_0068acf0( tString( "" ) );
+		break;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0068aa90
 tStaticText::~tStaticText()
 {
+}
+
+// HYPOTHESIS: their types, as in unsorted/fn_00686000.cpp.
+extern int g_00c6939c;
+extern int g_00883600;
+
+int fn_00674170( const tString &text );	// HYPOTHESIS: makes an id for a text that names none
+
+// FUNCTION: STARFLEETOP 0x0068ab30
+void tStaticText::fn_0068ab30( const fn_0068a440_Object &text )
+{
+	{
+		// The original destroys the copy before it goes on.
+		fn_0068a440_Object copy( text );
+		field_D4 = copy;
+	}
+	field_D4.fn_0068a3d0( g_00c6939c );
+	field_D4.fn_0068a3d0( g_00883600 );
+	if ( field_D4.field_38 == 0 && field_D4.field_0.mStrLen() )
+		field_D4.field_38 = fn_00674170( field_D4.field_0 );
+	if ( field_D4.field_38 )
+	{
+		int id = field_D4.field_38;
+		static tString sEmpty( g_0083b344 );
+		field_AC = g_00c690d0 ? g_00c690d0->fn_006740f0( id ) : sEmpty;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068ac60
@@ -109,6 +154,15 @@ void tStaticText::vfunction37( tAsset *asset )
 		if ( m08.mStrLen() )
 			fn_00684920( m08 );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068acf0
+bool tStaticText::fn_0068acf0( tString text )
+{
+	field_AC = text;
+	if ( field_0C && !field_34.mIsEmpty() )
+		field_0C->vfunction32( &field_34 );
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0068ad70

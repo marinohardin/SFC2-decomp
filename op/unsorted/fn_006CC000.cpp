@@ -15,14 +15,14 @@ void *fn_006c15c0(fn_006c1510_pool *pool, int index);
 struct fn_006cc0f0_server;
 struct fn_006bf5f0_table;
 
-// HYPOTHESIS: one query slot per socket: the server it waits on, when it was sent and where to.
-struct fn_006cc0f0_slot
-{
-	SOCKET field_00;
-	fn_006cc0f0_server *field_04;
-	unsigned long field_08;
-	sockaddr_in field_0c;
-};
+#include "unsorted/fn_006cc0f0_slot.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a server entry; field_06 holds its ping (9999 until measured), field_08 its query kind.
 struct fn_006cc0f0_server
@@ -501,25 +501,25 @@ unsigned int fn_006cca80(char *s, unsigned int size)
 	return hash % size;
 }
 
-// HYPOTHESIS: a reporting record of 0xf0 bytes: the socket twice, two names, four values
-// passed in, state words, the bound port and a flag.
-struct fn_006ccb20_record
-{
-	SOCKET field_00;
-	SOCKET field_04;
-	char field_08[0x40];
-	char field_48[0x80];
-	unsigned long field_c8;
-	unsigned long field_cc;
-	unsigned long field_d0;
-	unsigned long field_d4;
-	unsigned long field_d8;
-	int field_dc;
-	int field_e0;
-	int field_e4;
-	char field_e8;
-	unsigned long field_ec;
-};
+#include "unsorted/fn_006ccb20_record.h"
+// The struct is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_006bf560();
 int fn_006ccf20(char *host, int port, sockaddr_in *address, hostent **param_4);
@@ -622,17 +622,16 @@ void fn_006ccd60(fn_006ccb20_record *record)
 		return;
 	FD_ZERO(&set);
 	FD_SET(record->field_00, &set);
-	for (;;)
+	while (1)
 	{
 		result = select(FD_SETSIZE, &set, 0, 0, &timeout);
 		if (result == SOCKET_ERROR || result == 0)
-			break;
-		int length = recvfrom(record->field_00, g_00c7ea68, sizeof(g_00c7ea68) - 1, 0, (sockaddr *)&from, &fromlen);
-		if (length != SOCKET_ERROR)
-		{
-			g_00c7ea68[length] = 0;
-			fn_006cd230(record, g_00c7ea68, &from);
-		}
+			return;
+		result = recvfrom(record->field_00, g_00c7ea68, sizeof(g_00c7ea68) - 1, 0, (sockaddr *)&from, &fromlen);
+		if (result == SOCKET_ERROR)
+			continue;
+		g_00c7ea68[result] = 0;
+		fn_006cd230(record, g_00c7ea68, &from);
 	}
 }
 

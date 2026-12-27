@@ -141,11 +141,11 @@ tString fn_0052d3a3_owner::fn_0052d3a3(char* aGroup, long aIndex)
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern int g_0096f0d4;
 
-class fn_0052da17_owner
-{
-public:
-	int fn_0052da17();
-};
+#include "unsorted/fn_0052da17_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052da17
 int fn_0052da17_owner::fn_0052da17()
@@ -181,16 +181,16 @@ struct fn_0052da2a_data
 	int	m_151c;
 };
 
-class fn_0052da2a_owner
-{
-public:
-	void fn_0052da2a(bool a1);
-	void fn_0052da42(bool a1);
+#include "unsorted/fn_0052da2a_owner.h"
 
-	char	pad00[0x50];
-	fn_00534950_object *	m_50;
-	fn_0052da2a_data *	m_54;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052da2a
 void fn_0052da2a_owner::fn_0052da2a(bool a1)

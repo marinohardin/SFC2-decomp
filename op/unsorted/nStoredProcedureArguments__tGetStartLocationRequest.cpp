@@ -6,6 +6,11 @@
 #include "unsorted/nStoredProcedureArguments__tGetStartLocationRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 
+// FUNCTION: STARFLEETOP 0x0054bc3d
+nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0054bc4f
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
@@ -21,5 +26,10 @@ nStoredProcedureArguments::tGetStartLocationRequest* nStoredProcedureArguments::
 nStoredProcedureArguments::tGetStartLocationRequest::tGetStartLocationRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, int32 param_3 )
 	: tRequestWithResponse( replyAddress, param_2 )
 	, field_18( param_3 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0054bcc5
+nStoredProcedureArguments::tGetStartLocationRequest::~tGetStartLocationRequest()
 {
 }

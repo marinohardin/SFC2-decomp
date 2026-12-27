@@ -18,7 +18,8 @@ class tAsset;
 class tCloakButton : public tValueBtn, public tFlasher
 {
 public:
-	virtual ~tCloakButton();	// 0x004ca6da; the deleting form is 0x004ca6be
+	// No destructor is declared: the original's (0x004ca6da) stores no vtable of this class, as
+	// only VC6's implicit one does. The deleting form is 0x004ca6be.
 	// 0x004ca810 (ret 4): tObjBase's slot 7 (0x0067d040) with the area, then field_198 draws
 	// (0x004cca05) with the surface at +0x14, the area, the rectangle at +0x34 and the state.
 	virtual void vfunction8( const tRect *area );

@@ -89,3 +89,8 @@ tTallyButton *fn_004ca305()
 {
 	return new tTallyButton;
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// HYPOTHESIS: 0x004cacd0 is in tQuickChargeBtn's vftable; taken to be the same body as
+// tTallyButton's, as the deleting destructor it jumps to (0x004ca357) is shared.
+// FUNCTION: STARFLEETOP 0x004cacd0 ??_EtTallyButton@@WBBA@AEPAXI@Z

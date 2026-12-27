@@ -7,6 +7,18 @@ class tVisObject;
 
 #include "unsorted/tUIStage.h"
 
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; its destructor wrapper at 0x004d3154 is not
+// defined in a unit yet.
+void fn_004d3154();
+
+// FUNCTION: STARFLEETOP 0x004d3148
+void fn_004d3148()
+{
+	atexit(fn_004d3154);
+}
+
 // FUNCTION: STARFLEETOP 0x004d3b6a
 tUIStage g_0092e4a0;
 

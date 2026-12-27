@@ -51,3 +51,6 @@ void tMultiStateSel::vfunction43( tPoint pt )
 	vfunction42();
 	fn_0045f4c2();
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cacba ??_EtMultiStateSel@@WBBA@AEPAXI@Z

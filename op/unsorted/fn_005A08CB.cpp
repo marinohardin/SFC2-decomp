@@ -229,8 +229,7 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0b3f( const nDataStor
 // of the team it asks for the character to be killed (field_54 set), or hands a number of the
 // ships taken from the settings to 0x005a04ef; otherwise it goes on with 0x005a0383, or tells the
 // players about the character when field_90 is empty.
-// MATCH-ONLY: the ship's assignment (0x0045d230) is declared on the stand-in fn_0048350d_Elem, and
-// 0x0054628e is claimed on c_0054628e; the casts call them under those names. The exe folds the
+// MATCH-ONLY: 0x0054628e is claimed on c_0054628e; the cast calls it under that name. The exe folds the
 // increments of the map's two iterator classes (0x005a1b5d); the cast in the last loop calls it
 // under iterator's name, and const_iterator is what the loop's test needs to match.
 // FUNCTION: STARFLEETOP 0x005a0dc9
@@ -255,7 +254,7 @@ void nAsyncScoreProcedures::tPostMissionTeamUpdate::fn_005a0dc9( const nDataStor
 			{
 				std::map< long, tShip > ships;
 				for( std::vector< tShip >::iterator it = field_90.begin(); it != field_90.end(); ++it )
-					(fn_0048350d_Elem&)ships[it->fn_00410223()] = (const fn_0048350d_Elem&)*it;
+					ships[it->fn_00410223()] = *it;
 
 				long count;
 				fn_005d481f()->GetValue( "Ship/AssignShips/NumberOfShipsReplaced", &count );

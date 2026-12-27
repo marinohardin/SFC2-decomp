@@ -183,3 +183,10 @@ void tAIHelmOfficer::fn_00517e85()
 		((fn_00514f8b_owner *)&field_0x98_array[i])->fn_00514f8b(
 			(const fn_00514f8b_owner *)&tObject_00528a11(field_0x20, 0, i, tPoint3(0.0f, 0.0f, 0.0f), 0));
 }
+
+// FUNCTION: STARFLEETOP 0x00517edc
+void tAIHelmOfficer::fn_00517edc( tObject_00525081 *aFormation )
+{
+	field_0x140 = aFormation;
+	field_0x18 = aFormation ? 4 : 0;
+}

@@ -16,15 +16,15 @@ class tEventAction;
 // MATCH-ONLY: the library member claimed at 0x004832eb, by a name of its own: named as the library's, VC6 would emit a second copy here.
 struct fn_004832eb_owner { tEventAction * & fn_004832eb( const tString & _Kv ); };
 
-// HYPOTHESIS: a connector with two sets of three values; its original class is not known.
-class fn_00482bc2_object : public tConnector
-{
-public:
-	void fn_00482bc2();
+#include "unsorted/fn_00482bc2_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	tValueI<tString> field_28[3];
-	tValueI<tString> field_e8[3];
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: two tables of three value names.
 extern const char *g_0084abe0[3];
@@ -179,6 +179,20 @@ void tSkirmConnector::fn_00482f3b( int team, char slot, tShipSystemMask mask )
 tShipSystemMask fn_00482eef_Object::fn_00482f85( int a, int b )
 {
 	return ((tSkirmConnector *)this)->field_534[a * 3 + (char)b];
+}
+
+// HYPOTHESIS: the class is taken from the unit and the offset of field_1a8.
+// FUNCTION: STARFLEETOP 0x00482fb6
+void tSkirmConnector::fn_00482fb6( int index, int value )
+{
+	field_1a8[index] = value;
+}
+
+// HYPOTHESIS: the class is taken from the unit and the offset of field_1a8.
+// FUNCTION: STARFLEETOP 0x00482fc8
+int tSkirmConnector::fn_00482fc8( int index )
+{
+	return field_1a8[index];
 }
 
 // HYPOTHESIS: clears a team's ship.

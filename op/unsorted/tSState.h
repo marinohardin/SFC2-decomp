@@ -13,6 +13,7 @@ public:
 
 // MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
 // FUNCTION: STARFLEETOP 0x004991aa
+// FUNCTION: STARFLEETOP 0x004991a3
 inline tSState::~tSState()
 {
 }

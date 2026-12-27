@@ -10,12 +10,19 @@
 class tParagraphBreak : public tHTMLLine
 {
 public:
+#ifdef THTMLLINE_COMMON_MEMBERS	// MATCH-ONLY: see unsorted/tHTMLLine.h
+	// Expanded in tDrawHTML's 0x0068db60.
+	tParagraphBreak() { field_06 = 12; field_08 = 0; }
+#endif
 	virtual void vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole );	// 0x0068dd10: adds +0x6 to the point's y
 	virtual void vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width );	// 0x0068dd20: appends this
 
+#ifndef THTMLLINE_COMMON_MEMBERS
 protected:
-	short field_04;	// HYPOTHESIS: nothing rebuilt reads it
+	char field_04;	// HYPOTHESIS: nothing rebuilt reads it
 	short field_06;
+	short field_08;
+#endif
 };
 
 #endif	// tParagraphBreak_h

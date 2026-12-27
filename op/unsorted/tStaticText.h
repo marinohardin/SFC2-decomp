@@ -21,12 +21,14 @@ public:
 	// HYPOTHESIS: a virtual of the class, as tSFCStatic's vfunction43 (0x004cc59e): the value of the
 	// notifier the text follows, as a string.
 	tString fn_0068a920();
+	// 0x0068aa30: the notification of the tVisNotifiee part (this at +0x70).
+	virtual void vfunction1( long param_1 );
 	virtual void vfunction8( const tRect *area );
 	virtual void vfunction24( const tString &s );
 	virtual void vfunction37( tAsset *asset );
 	// HYPOTHESIS: takes the text to show, with its font and colours (a tStaticTextAsset's +0x60).
 	void fn_0068ab30( const fn_0068a440_Object &text );
-	void fn_0068acf0( tString text );
+	bool fn_0068acf0( tString text );	// returns true always
 
 	int field_A0;
 	int field_A4;

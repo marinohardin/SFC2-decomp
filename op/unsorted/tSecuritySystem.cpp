@@ -3,15 +3,15 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tSecuritySystem.h"
 
-// HYPOTHESIS: aRecord's type is not known; the constructor reads two levels from it, its second
-// and third integers.
-class tSecuritySystem : public tRepairableShipSystem
-{
-public:
-    tSecuritySystem(fn_owner_type* aOwner, int aParent, const int* aRecord, int aUnused);
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004495fb
 tSecuritySystem::tSecuritySystem(fn_owner_type* aOwner, int aParent, const int* aRecord, int aUnused)

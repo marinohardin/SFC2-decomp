@@ -13,3 +13,6 @@ tGauge::~tGauge()
 {
 	fn_006849d0(0);
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c4c9c ??_EtGauge@@WGE@AEPAXI@Z

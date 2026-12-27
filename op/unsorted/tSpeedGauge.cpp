@@ -70,3 +70,8 @@ void tSpeedGauge::vfunction8( const tRect *area )
 	else if ( field_14 && area && field_4C )
 		field_14->fn_00675280( (c_tScrollBar_FieldA8 *)field_4C, field_3C.x, field_3C.y, area, 0, 1 );
 }
+
+// The adjustor thunks of the deleting destructor, in the other bases' vftables.
+// FUNCTION: STARFLEETOP 0x004c4c6e ??_EtSpeedGauge@@WGE@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004c4c76 ??_EtSpeedGauge@@WLA@AEPAXI@Z

@@ -5,6 +5,9 @@
 
 #include <new>
 #include <set>
+#include <list>
+#include <string>
+#include "unsorted/fn_0046de63_Object.h"
 
 // HYPOTHESIS: the class is not known; this is its scalar deleting destructor, written as a member.
 class fn_006e9b10_object
@@ -72,6 +75,98 @@ public:
 
 template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase( iterator _P );
 
+// HYPOTHESIS: a counted pointer held in a list; its classes are not known.
+class fn_006e9530_element
+{
+public:
+	~fn_006e9530_element() { if( m_00 ) m_00->fn_0046de63(); }
+
+	fn_0046de63_Object* m_00;
+};
+
+// HYPOTHESIS: the destructor of that list, written as a member of a class derived from it.
+class fn_006e9530_list : public std::list<fn_006e9530_element>
+{
+public:
+	void fn_006e9530();
+};
+
+// HYPOTHESIS: a counted object with its count at +4, released through its virtual destructor.
+class fn_006e9640_counted
+{
+public:
+	virtual ~fn_006e9640_counted();
+
+	LONG mRefCount;
+};
+
+class fn_006e9640_element
+{
+public:
+	static void release( fn_006e9640_counted* object )
+	{
+		if( InterlockedDecrement( &object->mRefCount ) <= 0 )
+			delete object;
+	}
+	~fn_006e9640_element() { if( m_00 ) release( m_00 ); }
+
+	fn_006e9640_counted* m_00;
+};
+
+// HYPOTHESIS: the library's single-element list erase, for a list of those pointers.
+class fn_006e9640_list : public std::list<fn_006e9640_element>
+{
+public:
+	iterator fn_006e9640( iterator _P );
+};
+
+// The library's destructor of that list, with its range erase expanded.
+// MATCH-ONLY: written out, so that it calls the single-element erase claimed at 0x006e9640.
+template<> inline std::list<fn_006e9640_element>::~list()
+{
+	iterator _F = begin(), _L = end();
+	while ( _F != _L )
+		( (fn_006e9640_list *)this )->fn_006e9640( _F++ );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// HYPOTHESIS: the members of the tree's value (0x1c bytes); the class's name is not known.
+class fn_006e9290_value
+{
+public:
+	std::wstring m_00;
+	std::list<fn_006e9640_element> m_10;
+};
+
+// MATCH-ONLY: destroys the value's string at the end of its scope, or when the list's destructor
+// throws, as the compiler does for a member in a destructor.
+class fn_006e9290_string_scope
+{
+public:
+	fn_006e9290_string_scope( fn_006e9290_value* value ) : m_value( value ) {}
+	~fn_006e9290_string_scope() { m_value->m_00.~basic_string(); }
+
+	fn_006e9290_value* m_value;
+};
+
+// MATCH-ONLY: the destructor of the value, written as a member because its callers name it so; VC6
+// does not expand the value's own destructor here.
+// FUNCTION: STARFLEETOP 0x006e9290
+void fn_006e9b10_object::fn_006e9290()
+{
+	fn_006e9290_string_scope scope( (fn_006e9290_value *)this );
+	( (fn_006e9290_value *)this )->m_10.~list();
+}
+
+// FUNCTION: STARFLEETOP 0x006e9530
+void fn_006e9530_list::fn_006e9530()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
 // HYPOTHESIS: as 0x006dcc50, the library's range erase for the same tree.
 class fn_006e9590_Tree : public std::set<fn_006e96a0_elem>::_Imp
 {
@@ -102,6 +197,18 @@ fn_006e9590_Tree::iterator fn_006e9590_Tree::fn_006e9590( iterator _F, iterator 
 		_Lmost() = _Head, _Rmost() = _Head;
 		return ( begin() );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006e9640
+fn_006e9640_list::iterator fn_006e9640_list::fn_006e9640( iterator _P )
+{
+	_Nodeptr _S = ( _P++ )._Mynode();
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+	_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+	allocator.destroy( &_Acc::_Value( _S ) );
+	_Freenode( _S );
+	--_Size;
+	return ( _P );
 }
 
 // HYPOTHESIS: the library's single-element tree erase (<xtree>), for the tree of that value.

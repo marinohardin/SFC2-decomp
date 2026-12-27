@@ -126,7 +126,12 @@ public:
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes a small number and 0.
 	virtual void vfunction80(int a, int b);
 	// HYPOTHESIS: a lookup by a number and a section name ("HULL_TEMPLATE"); types unknown.
+	// MATCH-ONLY: 0x0047fa30 passes one argument; only its unit sets the switch.
+#if defined( TOBJECT_0092DEB4_VFUNCTION81_ONE_ARGUMENT )
+	virtual int vfunction81(int a);
+#else
 	virtual int vfunction81(int a, const char *name);
+#endif
 	virtual void vfunction82(int aValue, int aIndex);
 	virtual void vfunction83();
 	virtual void vfunction84(const tShipSystemMask *aMask, int aIndex);	// HYPOTHESIS: 0x004807e7 passes a mask and a ship's index.

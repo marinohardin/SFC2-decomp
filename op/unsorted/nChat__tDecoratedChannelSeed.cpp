@@ -4,6 +4,7 @@
 #include "unsorted/fn_0042cd23_Class.h"
 #include "unsorted/fn_0042cfd9_Class.h"
 
+// FUNCTION: STARFLEETOP 0x005c8bd4
 nChat::tDecoratedChannelSeed::tDecoratedChannelSeed(const std::string& name, const std::string& decoration)
     : tChannelSeed(name), field_14(decoration)
 {

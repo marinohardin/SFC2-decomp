@@ -34,6 +34,22 @@ fn_0052be16_owner::~fn_0052be16_owner()
 {
 }
 
+// HYPOTHESIS: the class is not known; only the string it destroys, at +0x40, is declared.
+class fn_0052be50_owner
+{
+public:
+	void fn_0052be50();
+
+	char		field_00[0x40];
+	tString		field_40;
+};
+
+// FUNCTION: STARFLEETOP 0x0052be50
+void fn_0052be50_owner::fn_0052be50()
+{
+	field_40.tString::~tString();
+}
+
 // HYPOTHESIS: loads the ship list, once; the second file name, left empty, is the fighters'
 // (0x0058d7fa passes both).
 // FUNCTION: STARFLEETOP 0x0052be58

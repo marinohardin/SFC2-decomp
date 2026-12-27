@@ -7,6 +7,9 @@
 #include "unsorted/tValueBase.h"
 #include "unsorted/tButtonAsset.h"
 
+// The adjustor thunk of tVariableBtn's deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cacaf ??_EtVariableBtn@@WBBA@AEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004d4ea2
 void tSystemButton::fn_004d4ea2( tAsset *asset )
 {

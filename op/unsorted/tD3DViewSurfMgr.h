@@ -28,6 +28,7 @@ public:
 	virtual tGLSurface *mCreateSurface(const tGLPixFmt &, unsigned int, unsigned int, unsigned char);    // +0x40 0x0069d080
 
 protected:
+	tD3DViewSurfMgr();    // inline in unsorted/tD3DViewMgr.cpp
 	~tD3DViewSurfMgr();    // 0x0069f350, inline in unsorted/tD3DViewMgr.cpp
 
 	// ~tD3DViewMgr (0x0069f2a0) destroys the manager it holds at +0x3c10.

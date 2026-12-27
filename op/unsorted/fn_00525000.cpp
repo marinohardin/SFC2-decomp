@@ -637,6 +637,17 @@ void tObject_004274f4::fn_005254c2(int param_1)
 	}
 }
 
+#include "unsorted/c_00511881_Field10.h"
+
+// HYPOTHESIS: 98%: the original keeps the field at +0x5c in edx; the rebuild reuses ecx.
+// FUNCTION: STARFLEETOP 0x0052558c
+unsigned short c_00511881_Field10::fn_0052558c()
+{
+	if (field_0x5c <= field_0x60)
+		return field_0x60 - field_0x5c;
+	return 0;
+}
+
 // HYPOTHESIS: the members 0x0052559e and 0x005257b2 use: the ships of the formation, a second
 // list of entities rated by strength, the leader's ID, the target's ID, a count of updates, a
 // flag, the IDs of the controlled weapons and the most of them the ships can control.

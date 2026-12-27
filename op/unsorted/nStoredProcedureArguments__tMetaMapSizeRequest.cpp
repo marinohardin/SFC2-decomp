@@ -8,6 +8,16 @@
 
 using namespace nStoredProcedureArguments;
 
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0054e0c8
+tMetaMapSizeRequest::tMetaMapSizeRequest()
+{
+}
+
+}
+
 // FUNCTION: STARFLEETOP 0x0054e0da
 tMetaMapSizeRequest::tMetaMapSizeRequest( tSmartPtr<tObject_005d3679> replyAddress, int32 param_2 ) : nSwitch::tRequestWithResponse( replyAddress, param_2 )
 {

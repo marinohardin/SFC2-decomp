@@ -367,11 +367,11 @@ long fn_005717f7_owner::fn_005717f7(fn_005717f7_query& query)
 
 // HYPOTHESIS: the body of a scalar deleting destructor, written as a function: 0x0056eee7 is the
 // destructor body, flag bit 0 asks for operator delete.
-class fn_005718ab_object {
-public:
-	void fn_0056eee7();
-	fn_005718ab_object* fn_005718ab(unsigned char flags);
-};
+#include "unsorted/fn_005718ab_object.h"
+
+
+
+
 #line 369
 // FUNCTION: STARFLEETOP 0x005718ab
 fn_005718ab_object* fn_005718ab_object::fn_005718ab(unsigned char flags)
@@ -535,13 +535,13 @@ fn_005719a7_object* fn_005719a7_object::fn_005719a7(unsigned char flags)
 	return this;
 }
 
-// HYPOTHESIS: the body of a scalar deleting destructor, written as a function: 0x00570309 is the
-// destructor body, flag bit 0 asks for operator delete.
-class fn_005719c3_object {
-public:
-	void fn_00570309();
-	fn_005719c3_object* fn_005719c3(unsigned char flags);
-};
+#include "unsorted/fn_005719c3_object.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005719c3
 fn_005719c3_object* fn_005719c3_object::fn_005719c3(unsigned char flags)

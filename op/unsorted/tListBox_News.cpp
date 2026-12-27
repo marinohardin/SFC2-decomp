@@ -11,6 +11,12 @@ tListBox_News::tListBox_News()
 	vfunction50( true );
 }
 
+// The destructor the atexit stubs of the library's statics register: it only returns.
+// FUNCTION: STARFLEETOP 0x004bd431
+void fn_004bd431()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x004bd432
 bool tListBox_News::vfunction44( c_tListBox_Base_DrawItem *item )
 {

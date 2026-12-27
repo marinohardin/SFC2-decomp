@@ -26,6 +26,10 @@ typedef enum
 class	tPart
 {
 	public:
+#ifdef TPART_FN_00434D89
+		// MATCH-ONLY: only unsorted/tPart.cpp declares it.
+					iTruth	fn_00434d89	( tPart* otherPart );
+#endif
 									tPart			( void );
 							virtual	~tPart			( void );
 

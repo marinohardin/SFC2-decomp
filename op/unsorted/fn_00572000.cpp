@@ -458,6 +458,14 @@ void fn_00572a61()
 // The matrix's implicit copy constructor, which the construct() at 0x005729bf makes the compiler emit.
 // FUNCTION: STARFLEETOP 0x00572a6d ??0tPoliticalTensionMatrix@@QAE@ABV0@@Z
 
+// HYPOTHESIS: returns the story's own identifier, through the virtual GetID. The same body
+// serves tPreparedMissions' accessor.
+// FUNCTION: STARFLEETOP 0x00572b2b
+const nDatabase::tID& tNewsStory::fn_00572b2b() const
+{
+	return GetID();
+}
+
 #include "unsorted/fn_00572ac3_vector.h"
 
 

@@ -344,17 +344,17 @@ struct fn_004026ec_Entry
     char data[0xb0];
 };
 
-struct fn_004026ec_Dest
-{
-    char pad[0x14];
-    char m14[4];
-    void fn_00407db2(int v);
-    void fn_00407dbf(int v);
-    void fn_00407dcc(int v);
-    void fn_00407dd9(int v);
-    void fn_00407de6(int v);
-    void fn_00407df3(int v);
-};
+#include "unsorted/fn_004026ec_Dest.h"
+
+
+
+
+
+
+
+
+
+
 
 class fn_004026ec_Owner
 {

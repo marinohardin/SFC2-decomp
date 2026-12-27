@@ -13,6 +13,32 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only, and its out-of-line copy (0x004297fa) is
+// claimed in tClientCharacter.cpp. The original sets no unwind state before the guard's release, so
+// the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 // The object at 0x005f745f, its queues and their values are declared in this header; empty lines
 // keep the line numbers.
 #include "unsorted/fn_005f745f_object.h"
@@ -136,6 +162,8 @@ public:
 
 class fn_005f7a6a_object;
 
+#include "unsorted/c_0045dece_iterator.h"
+
 // HYPOTHESIS: a position in fn_005f7a6a_object, as fn_005f7c17_iterator; 0x005f7efa reads the
 // value it points at.
 class fn_005f7efa_iterator
@@ -155,7 +183,11 @@ public:
 		fn_005f7efa_iterator tmp = *this;
 		return tmp -= n;
 	}
-	fn_005f7a4b_value& FUN_005f7efa();
+	// MATCH-ONLY: inline, so that 0x005f7a4b calls the one name 0x0045dd02 uses.
+	fn_005f7a4b_value& FUN_005f7efa()
+	{
+		return *(fn_005f7a4b_value*) reinterpret_cast<c_0045dece_iterator*>( this )->fn_005f7efa();
+	}
 
 	int fIndex;
 	fn_005f7a6a_object* fOwner;
@@ -291,8 +323,6 @@ void fn_005f745f_object::FUN_005f7635( int value )
 // FUNCTION: STARFLEETOP 0x005f767d
 fn_005f7a4b_value fn_005f745f_object::FUN_005f767d()
 {
-	// As in 0x005f74a6, the original sets no unwind state before releasing the guard; this form
-	// does, which is the remaining difference.
 	tOptex::tGuard guard( &field_40 );
 
 	fn_005f7a4b_value value( field_2c.FUN_005f7a4b() );
@@ -362,15 +392,12 @@ void fn_005f77c6_object::FUN_005f77c6( const fn_005f74a6_entry& value )
 	if ( field_04[block] == 0 ) {
 		field_04[block] = (fn_005f74a6_entry*) operator new( 170 * sizeof( fn_005f74a6_entry ) );
 	}
-	unsigned int index = off % 170;
 	try {
 		++field_10;
-		fn_005f74a6_entry* p = field_04[block] + index;
+		fn_005f74a6_entry* p = field_04[block] + off % 170;
 		new( p ) fn_005f74a6_entry( value );
 	} catch ( ... ) {
-		// HYPOTHESIS: the original's catch funclet (0x005f7886) is 17 bytes, the size of a member
-		// call through this, not of this decrement; its callee is not known.
-		--field_10;
+		FUN_005f7897();
 		throw;
 	}
 }
@@ -430,14 +457,12 @@ void fn_005f7961_object::FUN_005f7961( const fn_0055fe12_value& value )
 	if ( field_04[block] == 0 ) {
 		field_04[block] = (fn_0055fe12_value*) operator new( 204 * sizeof( fn_0055fe12_value ) );
 	}
-	unsigned int index = off % 204;
 	try {
 		++field_10;
-		fn_0055fe12_value* p = field_04[block] + index;
+		fn_0055fe12_value* p = field_04[block] + off % 204;
 		new( p ) fn_0055fe12_value( value );
 	} catch ( ... ) {
-		// HYPOTHESIS: as in 0x005f77c6, the original's catch funclet (0x005f7a21) is not known.
-		--field_10;
+		FUN_005f7c4b();
 		throw;
 	}
 }
@@ -680,16 +705,19 @@ void fn_005f7a6a_object::FUN_005f7dea( unsigned int count )
 	field_08 += count;
 }
 
-// Unclaimed: 0x005f7efa is called from 0x0045dd02 under another declaration; claimed again once the two are one.
-fn_005f7a4b_value& fn_005f7efa_iterator::FUN_005f7efa()
+// HYPOTHESIS: the queue behind the iterator is the one of fn_005f7a6a_object; the two classes
+// have the same block map and map size.
+// FUNCTION: STARFLEETOP 0x005f7efa
+const char** c_0045dece_iterator::fn_005f7efa()
 {
-	unsigned int off = fIndex;
+	unsigned int off = m_pos;
+	fn_005f7a6a_object* owner = reinterpret_cast<fn_005f7a6a_object*>( m_owner );
 	unsigned int block = off / 1024;
 	unsigned int index = off - block * 1024;
-	if ( fOwner->field_08 <= block ) {
-		block -= fOwner->field_08;
+	if ( owner->field_08 <= block ) {
+		block -= owner->field_08;
 	}
-	return fOwner->field_04[block][index];
+	return (const char**) ( owner->field_04[block] + index );
 }
 
 // 0x005f7f79 and 0x005f7fd3 are not functions of their own: each is the one `pop esi` after the

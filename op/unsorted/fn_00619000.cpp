@@ -3,26 +3,48 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <windows.h>
+#include <stdio.h>
 #include <exception>
+#include <vector>
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00619190_owner
+#include "unsorted/fn_00612b50_vector.h"
+#include "unsorted/fn_00618f70_owner.h"
+
+// HYPOTHESIS: the library's _Construct for a port, named as 0x00612b50 names it.
+void fn_00613d90( fn_00612b50_vector::entry* dest, fn_00612b50_vector::entry* src );
+
+// MATCH-ONLY: sends the vector's element copies to that one symbol.
+template<> inline void std::allocator< fn_00619a00_owner >::construct( pointer _P, const fn_00619a00_owner& _V )
 {
-public:
-	int * fn_00619190();
-
-	char	pad00[0x70];
-	int	m_70;
-};
-
-// FUNCTION: STARFLEETOP 0x00619190
-int * fn_00619190_owner::fn_00619190()
-{
-	return &m_70;
+	fn_00613d90( (fn_00612b50_vector::entry*)_P, (fn_00612b50_vector::entry*)&_V );
 }
 
-// HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
-#include "unsorted/Integer.h"
+// The library's fill insert for a port is defined below, at 0x00619750.
+template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, size_type _M, const fn_00619a00_owner& _X );
+
+// Lists the serial ports that can be opened, COM1 to COM4.
+// FUNCTION: STARFLEETOP 0x00619080
+void fn_00618f70_owner::fn_00619080()
+{
+	m_70.clear();
+	for ( int i = 1; i < 5; i++ )
+	{
+		char name[12];
+		sprintf( name, "COM%d", i );
+		HANDLE port = CreateFile( name, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0 );
+		if ( port != INVALID_HANDLE_VALUE )
+		{
+			CloseHandle( port );
+			fn_00619a00_owner entry;
+			entry.m00.f0.fn_0060f810( name );
+			entry.m0c = i;
+			m_70.push_back( entry );
+		}
+	}
+}
+
+#include "unsorted/fn_00619190_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
 
 
@@ -32,19 +54,182 @@ int * fn_00619190_owner::fn_00619190()
 
 
 
-
-// HYPOTHESIS: an unnamed class holding an Integer and a flag; 0x00619a00 is its assignment.
-class fn_00619a00_owner
+// FUNCTION: STARFLEETOP 0x00619190
+int * fn_00619190_owner::fn_00619190()
 {
-public:
-	fn_00619a00_owner &operator=( const fn_00619a00_owner &other );
+	return &m_70;
+}
 
-	CryptoPP::Integer	m00;
-	bool	m0c;
-};
+#include "unsorted/fn_00616000_Error.h"
+
+// HYPOTHESIS: the kinds of data an address element holds; the values are DirectPlay's.
+extern const GUID g_007bb058;	// the serial port
+extern const GUID g_007bb0a8;	// the service provider
+// HYPOTHESIS: DirectPlay's service provider for the serial connection.
+extern const GUID g_007bb0e8;
+
+// Lists the parts of a serial address: the provider, and the port with its settings, which arrive
+// as positions in lists.
+// FUNCTION: STARFLEETOP 0x006191a0
+void fn_00618f70_owner::fn_006191a0( const fn_00619a00_owner* pPort, int baudRate, int parity, int stopBits, int flowControl )
+{
+	m_80.f0 = pPort->m0c;
+
+	switch ( baudRate )
+	{
+	case 0:
+		m_80.f4 = CBR_110;
+		break;
+	case 1:
+		m_80.f4 = CBR_300;
+		break;
+	case 2:
+		m_80.f4 = CBR_600;
+		break;
+	case 3:
+		m_80.f4 = CBR_1200;
+		break;
+	case 4:
+		m_80.f4 = CBR_2400;
+		break;
+	case 5:
+		m_80.f4 = CBR_4800;
+		break;
+	case 6:
+		m_80.f4 = CBR_9600;
+		break;
+	case 7:
+		m_80.f4 = CBR_14400;
+		break;
+	case 8:
+		m_80.f4 = CBR_19200;
+		break;
+	case 9:
+		m_80.f4 = CBR_38400;
+		break;
+	case 10:
+		m_80.f4 = CBR_56000;
+		break;
+	case 11:
+		m_80.f4 = CBR_57600;
+		break;
+	case 12:
+		m_80.f4 = CBR_115200;
+		break;
+	case 13:
+		m_80.f4 = CBR_128000;
+		break;
+	case 14:
+		m_80.f4 = CBR_256000;
+		break;
+	}
+
+	switch ( stopBits )
+	{
+	case 0:
+		m_80.f8 = ONESTOPBIT;
+		break;
+	case 1:
+		m_80.f8 = ONE5STOPBITS;
+		break;
+	case 2:
+		m_80.f8 = TWOSTOPBITS;
+		break;
+	}
+
+	switch ( parity )
+	{
+	case 0:
+		m_80.fC = NOPARITY;
+		break;
+	case 1:
+		m_80.fC = EVENPARITY;
+		break;
+	case 2:
+		m_80.fC = ODDPARITY;
+		break;
+	case 3:
+		m_80.fC = MARKPARITY;
+		break;
+	}
+
+	switch ( flowControl )
+	{
+	case 0:
+		m_80.f10 = 0;
+		break;
+	case 1:
+		m_80.f10 = 1;
+		break;
+	case 2:
+		m_80.f10 = 2;
+		break;
+	case 3:
+		m_80.f10 = 3;
+		break;
+	case 4:
+		m_80.f10 = 4;
+		break;
+	}
+
+	m_24 = 0;
+
+	m_28[m_24].f0 = g_007bb0a8;
+	m_28[m_24].f10 = sizeof( GUID );
+	m_28[m_24].f14 = &g_007bb0e8;
+	m_24++;
+
+	m_28[m_24].f0 = g_007bb058;
+	m_28[m_24].f10 = sizeof( m_80 );
+	m_28[m_24].f14 = &m_80;
+	m_24++;
+
+	if ( m_24 > 3 )
+		throw fn_00616000_Error( "Too many address elements", fn_00619a20_Context() );
+	m_18 = 0;
+}
+
+// MATCH-ONLY: the library's insert( iterator, size_type, const T& ) for a port, written as a
+// specialization so that the copy's body has source lines in this unit; inline, so that VC6 compiles
+// it at the end, as an instance, where it can expand the assignment 0x00619a00.
+// FUNCTION: STARFLEETOP 0x00619750
+template<> inline void std::vector< fn_00619a00_owner >::insert( iterator _P, size_type _M, const fn_00619a00_owner& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
+#include "unsorted/Integer.h"
+#include "unsorted/fn_00619a00_owner.h"
 
 // FUNCTION: STARFLEETOP 0x00619a00
-fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other )
+inline fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other )
 {
 	m00 = other.m00;
 	m0c = other.m0c;
@@ -63,6 +248,25 @@ class fn_00619a20_Context;
 
 
 
+// FUNCTION: STARFLEETOP 0x00619a50
+fn_00619af0_owner::fn_00619af0_owner( const char* pName, const fn_00619a20_Context& context )
+	: exception( pName ), fn_00619a20_Context( context )
+{
+	if ( context.fD )
+	{
+		OutputDebugString( pName );
+		OutputDebugString( "\n" );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x00619ab0
+fn_00619af0_owner::fn_00619af0_owner( const fn_00619af0_owner& other )
+	: exception( other )
+{
+	// MATCH-ONLY: through the first field; a conversion to the base adds a null test.
+	fn_00619a20_Context::operator=( *(const fn_00619a20_Context*)&other.fA );
+}
+
 // FUNCTION: STARFLEETOP 0x00619af0
 fn_00619af0_owner::~fn_00619af0_owner()
 {
@@ -76,12 +280,12 @@ fn_00616000_Error::fn_00616000_Error( const char* pName, const fn_00619a20_Conte
 {
 }
 
-// HYPOTHESIS: a sibling error class with vtable 0x007b6618; its thrower is unknown.
-class fn_00619b30_Error : public fn_00619af0_owner
-{
-public:
-	fn_00619b30_Error( const char* pName, const fn_00619a20_Context& context );
-};
+#include "unsorted/fn_00619b50_Error.h"
+// The classes are in the header above; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00619b30
 fn_00619b30_Error::fn_00619b30_Error( const char* pName, const fn_00619a20_Context& context )
@@ -89,15 +293,31 @@ fn_00619b30_Error::fn_00619b30_Error( const char* pName, const fn_00619a20_Conte
 {
 }
 
-// HYPOTHESIS: an error class derived from fn_00619b30_Error, vtable 0x007b660c, with no name in the exe.
-class fn_00619b50_Error : public fn_00619b30_Error
-{
-public:
-	fn_00619b50_Error( const char* pName, const fn_00619a20_Context& context );
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00619b50
 fn_00619b50_Error::fn_00619b50_Error( const char* pName, const fn_00619a20_Context& context )
 	: fn_00619b30_Error( pName, context )
 {
+}
+
+#include "unsorted/fn_00613f80_Target.h"
+
+class tCoopThread;
+
+// DirectPlay's session callback: adds each session it reports to the caller's list.
+// FUNCTION: STARFLEETOP 0x00619bc0
+int __stdcall fn_00619bc0( const void* pDesc, unsigned long* pTimeout, unsigned long flags, void* pContext )
+{
+	if ( flags & 1 )
+		return 0;
+	// MATCH-ONLY: the cast names the vector's folded members (0x00675000, 0x0068eda0) by the element
+	// type the symbol table knows them under.
+	( (std::vector< tCoopThread* >*)pContext )->push_back( (tCoopThread*)new fn_00613f80_Target( (void*)pDesc ) );
+	return 1;
 }

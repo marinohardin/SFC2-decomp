@@ -44,6 +44,42 @@ public:
 		_First = 0, _Last = 0, _End = 0;
 	}
 
+#ifdef VECTOR_BYTE_INLINE_ASSIGN	// MATCH-ONLY: set by the unit whose 0x00715500 expands the assignment
+	// _Destroy_elements is the library's _Destroy: that unit's own _Destroy names a folded copy.
+	void _Destroy_elements( iterator _F, iterator _L )
+	{
+		for( ; _F != _L; ++_F )
+			allocator.destroy( _F );
+	}
+	_Myt& operator=( const _Myt& _X )
+	{
+		if( this == &_X )
+			;
+		else if( _X.size() <= size() )
+		{
+			iterator _S = copy( _X.begin(), _X.end(), begin() );
+			_Destroy_elements( _S, _Last );
+			_Last = _First + _X.size();
+		}
+		else if( _X.size() <= capacity() )
+		{
+			const_iterator _S = _X.begin() + size();
+			copy( _X.begin(), _S, begin() );
+			_Ucopy( _S, _X.end(), _Last );
+			_Last = _First + _X.size();
+		}
+		else
+		{
+			_Destroy_elements( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_First = allocator.allocate( _X.size(), (void *)0 );
+			_Last = _Ucopy( _X.begin(), _X.end(), _First );
+			_End = _Last;
+		}
+		return ( *this );
+	}
+#endif
+
 	size_type capacity() const { return ( _First == 0 ? 0 : _End - _First ); }
 #ifdef VECTOR_BYTE_INLINE_RESERVE
 	void reserve( size_type _N )
@@ -100,12 +136,16 @@ public:
 	void insert( iterator _P, const_iterator _F, const_iterator _L );
 #endif
 
+#ifndef VECTOR_BYTE_OUT_OF_LINE_INSERT_ONE	// MATCH-ONLY: set by a unit whose original calls 0x0071e600
 	iterator insert( iterator _P, const _Ty& _X = _Ty() )
 	{
 		size_type _O = _P - begin();
 		insert( _P, 1, _X );
 		return ( begin() + _O );
 	}
+#else
+	iterator insert( iterator _P, const _Ty& _X = _Ty() );
+#endif
 
 	iterator begin() { return ( _First ); }
 	const_iterator begin() const { return ( (const_iterator)_First ); }

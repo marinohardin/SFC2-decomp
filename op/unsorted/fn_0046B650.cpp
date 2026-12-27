@@ -115,6 +115,13 @@ void fn_0046b6ac_Object::fn_0046b6df( const tRect* rect, int param2, int param3 
 	fn_0046bb11();
 }
 
+// FUNCTION: STARFLEETOP 0x0046b731
+void fn_0046b6ac_Object::fn_0046b731()
+{
+	fn_0046bacc();
+	fn_0046b742();
+}
+
 // FUNCTION: STARFLEETOP 0x0046b742
 void fn_0046b6ac_Object::fn_0046b742()
 {

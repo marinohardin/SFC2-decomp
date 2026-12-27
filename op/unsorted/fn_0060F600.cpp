@@ -79,6 +79,31 @@ CryptoPP::Integer &CryptoPP::Integer::operator=( const Integer &t )
 	return *this;
 }
 
+// HYPOTHESIS: the same instructions, but the original places the empty-string block before the
+// copying one and this build places it after.
+// FUNCTION: STARFLEETOP 0x0060f810
+fn_0060f640_str &fn_0060f640_str::fn_0060f810( const char * s )
+{
+	if ( m04 )
+	{
+		::operator delete( m04 );
+		m04 = 0;
+	}
+	int length;
+	if ( s && ( length = strlen( s ) ) != 0 )
+	{
+		m04 = new char[length + 1];
+		m08 = length;
+		memcpy( m04, s, length + 1 );
+	}
+	else
+	{
+		m04 = 0;
+		m08 = 0;
+	}
+	return *this;
+}
+
 // HYPOTHESIS: the parameter is unused; its type follows the caller in tNetControl.cpp.
 // FUNCTION: STARFLEETOP 0x0060f880
 c_tNetControl_8D00 *fn_0060f880( int n )
@@ -86,109 +111,166 @@ c_tNetControl_8D00 *fn_0060f880( int n )
 	return g_00c3b628;
 }
 
-// HYPOTHESIS: a global at 0x00c3b478 of an unnamed class; its constructor 0x0060f950 and destructor 0x00610000 are out of line.
-class fn_0060f950_Object
-{
-public:
-	fn_0060f950_Object();
-	~fn_0060f950_Object();
-	fn_0060f950_Object* fn_0060fce0( unsigned char flags );
-};
+#include <list>
+#include <vector>
+
+#include "unsorted/MapObject.h"
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_0060fd00_tree.h"
+#include "unsorted/fn_006137d0_Tree.h"
+#include "unsorted/fn_006d2e00_tree.h"
+#include "unsorted/fn_00614270_owner.h"
+#include "unsorted/fn_006141b0_class.h"
+#include "unsorted/fn_00614330_Owner.h"
+
+#define c_tNetControl_8D00_DESTRUCTOR	// MATCH-ONLY: for 0x0060f950
+#include "unsorted/tNetControl.h"
+#define fn_00432c88_Object_INLINE_TWIN	// MATCH-ONLY: for 0x0060f950
+#include "unsorted/fn_00432c88_Object.h"
+
+#include "unsorted/fn_0060f950_Object.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // FUNCTION: STARFLEETOP 0x0060f8e0
 // FUNCTION: STARFLEETOP 0x0060f8d0
 fn_0060f950_Object g_00c3b478;
-
-#include "unsorted/fn_0060f640_str.h"
 
 // HYPOTHESIS: a global at 0x00c3b468 built from the empty string.
 // The function that registers the destructor with _atexit follows, outside this claim.
 // FUNCTION: STARFLEETOP 0x0060f910
 fn_0060f640_str g_00c3b468 = "";
 
-#include "unsorted/MapObject.h"
-#include "unsorted/fn_006dc5c0_tree.h"
-
-#include "unsorted/fn_0060fd00_tree.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class fn_0060fd00_map : public fn_0060fd00_tree<fn_0060fd00_map>
+// FUNCTION: STARFLEETOP 0x0060f950
+fn_0060f950_Object::fn_0060f950_Object()
+	: field_08( fn_kInlineTwin )
 {
-public:
-	void	fn_0060fd00();
-	void	fn_006137d0( _Nodeptr root );
-	void	eraseRight( _Nodeptr root ) { fn_006137d0( root ); }
-};
-
-class fn_0060fdc0_map : public fn_0060fd00_tree<fn_0060fdc0_map>
-{
-public:
-	void	fn_0060fdc0();
-	void	eraseRight( _Nodeptr root ) { _Erase( root ); }
-};
-
-// The next two classes are in these headers; empty lines keep the line numbers.
-#include "unsorted/fn_0060fe80_map.h"
-#include "unsorted/fn_0060ff40_map.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	field_40 = 0;
+	field_48 = 0;
+	field_44 = 0;
+	field_04 = false;
+	field_08 = fn_00432c88_Object( fn_kInlineTwin );
+	field_15c = 0;
+	field_160 = 0;
+	field_164 = 0;
+	field_bc = 0;
+	field_c0.fn_0060f810( 0 );
+	field_cc.fn_0060f810( 0 );
+	field_a8 = 0;
+	field_130 = false;
+	field_14c = 0;
+	field_150 = 0;
+	field_154 = 0;
+	field_158 = 0;
+	field_134 = 0;
+	if ( !g_00c3b628 )
+		g_00c3b628 = this;
+	if ( !g_00c3b62c )
+		g_00c3b62c = new fn_00614330_Owner;
+	field_5c.eraseAll( field_5c.begin(), field_5c.end() );
+	InitializeCriticalSection( &field_168 );
+	InitializeCriticalSection( &field_180 );
+	InitializeCriticalSection( &field_198 );
+}
 
 // MATCH-ONLY: the scalar deleting destructor is written out as a member.
 // FUNCTION: STARFLEETOP 0x0060fce0

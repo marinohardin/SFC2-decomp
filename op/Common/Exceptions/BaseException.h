@@ -27,6 +27,11 @@ public:
 	tBaseException( const tBaseException& other );
 #endif
 	virtual ~tBaseException() throw();
+#ifdef EXCEPTION_BASE_DELETING_DESTRUCTOR
+	// MATCH-ONLY: the compiler-generated deleting destructor, spelled out by the one unit that claims
+	// it (0x004283fb, unsorted/nException__tBaseException.cpp).
+	tBaseException* scalar_deleting_destructor( unsigned char flags );
+#endif
 
 	virtual void ReportHeader( const char* caughtDescription = NULL ) throw();
 	virtual void ReportFooter() throw();

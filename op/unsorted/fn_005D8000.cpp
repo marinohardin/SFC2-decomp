@@ -193,6 +193,7 @@ template<> void tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr<
 // explicit specialization gives the claim a destructor definition in this unit. It is inline, as
 // the template's own is, so that every unit's copy is of one kind.
 // FUNCTION: STARFLEETOP 0x005d8ec8
+// FUNCTION: STARFLEETOP 0x005d8ee4
 template<>
 inline tInterlockedScalar< bool >::~tInterlockedScalar()
 {
@@ -223,4 +224,21 @@ template<> tRefCount* tSmartPtr< tRefCount >::operator=( tRefCount* pPtr )
 		fObject = 0;
 	}
 	return fObject;
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d8fdd
+void fn_005d8fdd()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d8fe9
+void fn_005d8fe9()
+{
+	atexit(fn_004bd431);
 }

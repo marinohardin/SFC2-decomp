@@ -213,3 +213,6 @@ tString tSFCStatic::vfunction43()
 	}
 	return g_0083b344;
 }
+
+// The adjustor thunk of the deleting destructor, in the other base's vftable.
+// FUNCTION: STARFLEETOP 0x004cceac ??_EtSFCStatic@@WHA@AEPAXI@Z

@@ -9,13 +9,13 @@
 // HYPOTHESIS: points at "A6_PHASER", the panel's name.
 extern const char *g_0084d15c;
 
-class tMultiPhaserPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8, 0x0049467d
-};
+#include "unsorted/tMultiPhaserPanel.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004945e4
 void tMultiPhaserPanel::vfunction8()

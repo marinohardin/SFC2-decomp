@@ -63,6 +63,24 @@ void tPushToggle::vfunction42()
 	fn_006849d0( (int)image );
 }
 
+// HYPOTHESIS: the object the notifiee follows (+0x114), as this override uses it: its slot 1
+// takes the control and 1.
+class fn_004c9095_value
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2( tVisObject *source, int state );
+};
+
+// FUNCTION: STARFLEETOP 0x004c9095
+void tPushToggle::vfunction43( tPoint pt )
+{
+	tValueBtn::vfunction43( pt );
+	fn_004c9095_value *value = (fn_004c9095_value *)field_0x4;
+	if ( value )
+		value->vfunction2( (tVisObject *)this, 1 );
+}
+
 // FUNCTION: STARFLEETOP 0x004c90c9
 void tPushToggle::vfunction37( tAsset *asset )
 {
@@ -98,3 +116,6 @@ void tPushToggle::vfunction8( const tRect *area )
 	// MATCH-ONLY: the cast, as above.
 	field_17c.fn_004cca05( field_14, area, &field_34, ((tControl *)(tVisObject *)this)->field_70 );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cacdb ??_EtPushToggle@@WBBA@AEPAXI@Z

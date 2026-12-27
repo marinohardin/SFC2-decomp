@@ -735,10 +735,14 @@ public:
 	{
 		return ( find_last_not_of( (const _E*)&_C, _P, 1 ) );
 	}
+#ifdef XSTRING_OUT_OF_LINE_SUBSTR
+	_Myt substr( size_type _P = 0, size_type _M = npos ) const;
+#else
 	_Myt substr( size_type _P = 0, size_type _M = npos ) const
 	{
 		return ( _Myt( *this, _P, _M ) );
 	}
+#endif
 
 	// --- comparison ----------------------------------------------------------------------------
 	int compare( const _Myt& _X ) const

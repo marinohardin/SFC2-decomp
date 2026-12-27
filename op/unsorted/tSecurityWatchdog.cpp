@@ -12,18 +12,18 @@
 // The class is in unsorted/tSecurityRelayS.cpp; the constructor needs only its typeid.
 class tSecurityRelayS;
 
-// HYPOTHESIS: derived from tServerWatchdog like the other watchdogs; adds no member.
-class tSecurityWatchdog : public tServerWatchdog
-{
-public:
-	tSecurityWatchdog();
-	virtual ~tSecurityWatchdog();
-	// HYPOTHESIS: the signature of the base's pure slot 2, which 0x005d08dd fills.
-	virtual void	vfunction3( void );
-	// HYPOTHESIS: vtable slot 3, which makes the object; declared non-virtual, as only its
-	// bytes are evidence.
-	fn_005d0426_owner *fn_005d08dd();
-};
+#include "unsorted/tSecurityWatchdog.h"
+
+
+
+
+
+
+
+
+
+
+// The class is in the header above; empty lines keep the line numbers.
 
 // FUNCTION: STARFLEETOP 0x005d07ec
 tSecurityWatchdog::tSecurityWatchdog()

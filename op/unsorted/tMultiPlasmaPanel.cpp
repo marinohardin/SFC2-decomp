@@ -13,18 +13,18 @@ extern const char *g_0084d1f4[];
 
 void fn_004d357b( long arg1, long arg2, long arg3 );
 
-// vtable 0x007a03ec: slots 3 0x00495804, 4 0x00495a69, 6, 7 0x0049584e and 8 0x00495a02.
-class tMultiPlasmaPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction4();							// slot 3, 0x00495804
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8
+#include "unsorted/tMultiPlasmaPanel.h"
 
-	unsigned char field_14;		// HYPOTHESIS: which of the plasma radios the panel uses
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00495804
 void tMultiPlasmaPanel::vfunction4()

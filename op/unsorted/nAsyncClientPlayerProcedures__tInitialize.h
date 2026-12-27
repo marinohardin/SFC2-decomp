@@ -7,10 +7,12 @@
 
 #include "Switch/AsyncProcedure.h"
 
-// HYPOTHESIS: the relay the client player initialize procedure is built with; only the virtual
-// its slot 4 override calls, slot 7, is known. It returns an address by value, as the map
-// initialize procedure's relay does (unsorted/fn_005e5bd7_class.h). Its class name is not
-// recovered.
+namespace nSwitch { class tUniqueName; }
+
+// HYPOTHESIS: the relay the client player initialize procedure is built with; only two virtuals
+// are known. Slot 7, which the slot 4 override calls, returns an address by value, and slot 8,
+// which 0x005fded2 calls, a name by reference, as the map initialize procedure's relay does
+// (unsorted/fn_005e5bd7_class.h). Its class name is not recovered.
 class fn_005fe093_class
 {
 public:
@@ -22,6 +24,7 @@ public:
 	virtual void vfunction5();
 	virtual void vfunction6();
 	virtual tSmartPtr<tObject_005d3679> vfunction7();
+	virtual const nSwitch::tUniqueName& vfunction8();
 };
 
 // Name from the exe's RTTI (.?AVtInitialize@nAsyncClientPlayerProcedures@@).

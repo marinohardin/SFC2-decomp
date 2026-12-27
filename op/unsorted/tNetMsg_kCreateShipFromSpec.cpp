@@ -17,3 +17,12 @@ void fn_emit_0044f8fa( tNetMsg_kCreateShipFromSpec* message )
 	message->~tNetMsg_kCreateShipFromSpec();
 }
 #pragma inline_depth()
+
+extern char g_00841b48[];
+
+// HYPOTHESIS: returns the address of the class's static map (0x00841b48).
+// FUNCTION: STARFLEETOP 0x0044f936
+const tNetMsg::tMapItem *tNetMsg_kCreateShipFromSpec::mGetMap(void) const
+{
+	return (const tNetMsg::tMapItem *)g_00841b48;
+}

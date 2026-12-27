@@ -139,6 +139,21 @@ void fn_00509aaf(fn_00509aaf_View *view)
 	}
 }
 
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00509b24
+void fn_00509b24()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x00509b30
+void fn_00509b30()
+{
+	atexit(fn_004bd431);
+}
+
 // HYPOTHESIS: the global holds an allocator-like object whose second virtual releases a pointer.
 class fn_008cc620_Object {
 public:

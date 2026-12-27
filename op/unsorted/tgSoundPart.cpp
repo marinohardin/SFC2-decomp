@@ -1,3 +1,5 @@
+// MATCH-ONLY: declares 0x0043571b's member in the widely included header.
+#define TGSOUNDPART_FN_0043571B
 #include "Tiger/tgSound.h"
 
 // HYPOTHESIS: slot 117 returns the word at 0x124 (next to the interrupt flag); the slot is a guess from the address order.
@@ -11,6 +13,13 @@ long tgSoundPart::vfunction117()
 unsigned char tgSoundPart::vfunction118()
 {
     return field_0x128;
+}
+
+// HYPOTHESIS: sets the byte slot 118 returns; its vtable slot is not known.
+// FUNCTION: STARFLEETOP 0x0043571b
+void tgSoundPart::fn_0043571b()
+{
+    field_0x128 = 1;
 }
 
 // HYPOTHESIS: slot 119 takes the lock at 0xf0: when its word is already 1 it only bumps the counter at 0x24, otherwise it spins on mAcquire; then it loops on slot 117 while that returns 1.

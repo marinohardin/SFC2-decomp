@@ -5,8 +5,8 @@
 #include "unsorted/fn_00424d28_class.h"
 template<> void std::vector< tString >::insert( iterator _P, size_type _M, const tString& _X );	// 0x0042516e
 
-
-
+// The push_back is defined at its address below (0x00424f16).
+template<> inline void std::vector< tString >::push_back( const tString& _X );
 
 
 
@@ -162,6 +162,14 @@ std::vector<tString>::~vector()
 // The trees of unsorted/fn_00425000.cpp and unsorted/fn_004CB000.cpp.
 #include "unsorted/fn_00425066_tree.h"
 #include "unsorted/fn_004cb90a_tree.h"
+
+// MATCH-ONLY: the library's push_back for strings, written as an inline specialization so that the
+// copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00424f16
+template<> inline void std::vector< tString >::push_back( const tString& _X )
+{
+	insert( end(), _X );
+}
 
 // HYPOTHESIS: the range erase of the tree in fn_00424e71_map, as 0x00424f9b below; its _Erase is
 // 0x00425066 and its single-element erase 0x004cb68b.

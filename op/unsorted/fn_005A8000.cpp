@@ -51,6 +51,13 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// HYPOTHESIS: returns -1; what the value stands for is not known.
+// FUNCTION: STARFLEETOP 0x005a8000
+int32 tEconomyRelayS::fn_005a8000()
+{
+	return -1;
+}
+
 // FUNCTION: STARFLEETOP 0x005a8004
 int32 tEconomyRelayS::fn_005a8004()
 {
@@ -113,4 +120,19 @@ std::vector< float > tEconomyRelayS::fn_005a816f()
 	fn_005d481f()->GetList( "Economy/Cost/Ship/ClassType", (std::vector< float >*)&costs, NULL );
 
 	return (std::vector< float >&)costs;
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005a8279
+void fn_005a8279()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005a8285
+void fn_005a8285()
+{
+	atexit(fn_004bd431);
 }

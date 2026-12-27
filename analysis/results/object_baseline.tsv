@@ -43,11 +43,7 @@ copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEA
 copy	-	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 copy	-	?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
 path	Common/Database/FileDatabaseMgr.cpp	?StreamIn@tDatabaseInfo@tFileDatabaseMgr@nDatabase@@UAEXAAVtInput@nDataStore@@@Z
-unclaimed	Common/CommandLineArgs.cpp	??1tCommandLineArgs@@EAE@XZ
-unclaimed	Common/DataStore/Streamable.cpp	??1tCRCFailed@tStreamable@nDataStore@@UAE@XZ
-unclaimed	Common/Database/DatabaseObject.cpp	??1tDatabaseObject@nDatabase@@UAE@XZ
 unclaimed	Common/Log/LogStream.cpp	??1tLogStream@nLog@@UAE@XZ
-unclaimed	Common/Log/LogStream.cpp	??1tStreamBuf@tLogStream@nLog@@UAE@XZ
 copy	-	??_GtSoundTimerResponse@@UAEPAXI@Z
 copy	-	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 copy	-	??1tVisObject@@UAE@XZ
@@ -142,3 +138,25 @@ copy	-	?erase@?$_Tree@JU?$pair@$$CBJV?$vector@PAVtDatabaseObject@nDatabase@@V?$a
 copy	-	?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@PBDH@Z
 # ostream << unsigned long (Thread.cpp and nSwitch__tInterSwitchConnection.cpp): declared only as a specialization: Thread.cpp keeps its scores; a test file with the same declaration still emits it.
 copy	-	??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@K@Z
+# Accepted 2026-12-26 (Wave 25, trial landing 1): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# The attempt for each symbol: exe_copy_baseline.tsv, same symbol.
+copy	-	??1tBasicFile@@UAE@XZ
+copy	-	??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z
+copy	-	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+copy	-	??_GConnectOp@WONAPI@@UAEPAXI@Z
+copy	-	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+copy	-	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
+copy	-	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+copy	-	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+# Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in some units and for size in the claiming
+# ones. The attempt for each symbol: exe_copy_baseline.tsv, same symbol.
+copy	-	??1?$tInterlockedScalar@_N@@UAE@XZ
+copy	-	??1tObjBase@@UAE@XZ
+copy	-	??1tOutput@nDataStore@@QAE@XZ
+copy	-	??_GtNetSessionBase@@UAEPAXI@Z
+copy	-	??_GtNotifier@@UAEPAXI@Z
+# Accepted 2026-12-27 (Wave 25, trial landing 7): built for speed in the unit and for size in the claiming one.
+# fn_00723000: 0x007232f0 (exact) calls the claimed copy (0x0056027f) at its first exit and expands it at its end. Declared only:
+# it falls to 6.29%. With the claim's own body: still emitted, 6.58%.
+copy	-	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z

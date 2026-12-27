@@ -1,5 +1,12 @@
 #include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
 #include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// FUNCTION: STARFLEETOP 0x0055c915
+void nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	fn_0055ca3e( output, field_10 );
+}
 
 // FUNCTION: STARFLEETOP 0x0055c927
 void nStoredProcedureArguments::tGetNewsRequest::tGetNewsResponse::StreamIn( nDataStore::tInput& input )

@@ -703,6 +703,14 @@ void fn_0047dd68_use( std::vector<tCampaignInfo> *v )
 }
 #pragma inline_depth()
 
+// MATCH-ONLY: the library's push_back, written out so that the claim has a line of its own.
+// FUNCTION: STARFLEETOP 0x0047dda0
+template<>
+inline void std::vector< tCampaignInfo >::push_back( const tCampaignInfo &value )
+{
+	insert( end(), 1, value );
+}
+
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0047ddb1
@@ -766,3 +774,11 @@ void fn_0047de14_use( std::vector< tCampaignInfo >* v, const tCampaignInfo& valu
 	void (std::vector< tCampaignInfo >::*insert)( tCampaignInfo*, unsigned int, const tCampaignInfo& ) = &std::vector< tCampaignInfo >::insert;
 	(v->*insert)( v->end(), 1, value );
 }
+
+// MATCH-ONLY: never called; makes this unit emit the push_back of 0x0047dda0.
+#pragma inline_depth( 0 )
+void fn_emit_0047dda0( std::vector< tCampaignInfo > *campaigns, const tCampaignInfo &campaign )
+{
+	campaigns->push_back( campaign );
+}
+#pragma inline_depth()

@@ -26,3 +26,6 @@ void tPowerGauge::vfunction42()
 	// HYPOTHESIS: a one-time named marker object; the class's real name is not known.
 	static tObject_0040ce21 marker( "power plant blows up" );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c4c81 ??_EtPowerGauge@@WGE@AEPAXI@Z

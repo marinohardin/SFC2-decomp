@@ -72,7 +72,7 @@ start,end,functions,bytes,named_before,named_after
 00673ae0,00674d89,20,4635,00673aa0 tMainStage::vfunction31,"00674d90 std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Insert"
 00590400,005915ed,11,4590,0059037f tSpecEntry::tSpecEntry,005915ee tListBox_Base::vfunction45
 006d2b30,006d3d58,13,4590,006d2ad0 WONAPI::RefCount::~RefCount,"006d3d60 std::_Tree<char,std::pair<char_const_,long>,std::map<char,long,std::less<char>,std::allocator<long>_>::_Kfn,std::less<char>,std::allocator<long>_>::_Rrotate"
-0061a5f2,0061b7de,4,4560,"00619b70 std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::_Eos","0061b7f0 std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::insert"
+0061a5f2,0061b7de,4,4560,"00619b70 std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::_Eos",0061b7f0 FUN_0061b7f0
 0051c5d1,0051d7ce,33,4535,0051c5b6 tAIAdmiral::vfunction3,0051d7cf tNetMsg_kAICalculation::~tNetMsg_kAICalculation
 006ebc80,006ece9b,14,4502,006ebc60 WONAPI::ArithmeticException::scalar_deleting_destructor,006ecec0 WONAPI::BigInteger::BigInteger
 0060b666,0060cb1a,46,4434,0060b30e tPanelMgr::tClearOnNextClickScene::tClearOnNextClickScene,0060cb1b tNetMsg_kTeamScriptDescription::~tNetMsg_kTeamScriptDescription
@@ -602,7 +602,7 @@ start,end,functions,bytes,named_before,named_after
 0041a5f2,0041a8b1,6,667,"0041a5c7 std::basic_ofstream<char,std::char_traits<char>_>::vfunction1","0041a8b2 std::num_put<char,std::ostreambuf_iterator<char,std::char_traits<char>_>_>::vfunction7"
 005ffe5a,006000f2,7,665,005ffd11 tPlayerRelayC::vfunction5,00600114 tPlayerRelayCCreator::tPlayerRelayCCreator
 00415628,004158c0,9,664,004155ed tEntityShip::vfunction66,004158c1 tEntityShip::~tEntityShip
-00619bc0,0061a5e7,3,663,"00619b70 std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::_Eos","0061b7f0 std::_Tree<type_info_const*,std::pair<type_info_const*_const,nDataStore::tStreamable::tObjectIDInfo>,std::map<type_info_const*,nDataStore::tStreamable::tObjectIDInfo,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::_Kfn,std::less<type_info_const*>,std::allocator<nDataStore::tStreamable::tObjectIDInfo>_>::insert"
+00619bc0,0061a5e7,3,663,"00619b70 std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::_Eos",0061b7f0 FUN_0061b7f0
 00564a0b,00564cc0,2,661,00564a00 nAsyncDatabaseProcedure::tSetPreparedMissionsID::~tSetPreparedMissionsID,00564cc1 nAsyncDatabaseProcedure::tUpdateCharacters::scalar_deleting_destructor
 00503dac,00504077,9,659,00503ad5 tFx_PPDPulse::vfunction17,00504078 t3DVisual::vfunction26
 00426ed2,0042715f,5,654,00424d0d tEntityNameManager::vfunction2,00427160 tMatchedMission::tMatchedMission

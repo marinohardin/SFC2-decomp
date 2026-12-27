@@ -43,3 +43,6 @@ bool tMouseOverBtn::vfunction31( c_tListBox_Base_Event *event )
 tMouseOverBtn::~tMouseOverBtn()
 {
 }
+
+// The adjustor thunk of the deleting destructor, in another base's vftable.
+// FUNCTION: STARFLEETOP 0x004cad5f ??_EtMouseOverBtn@@WBBA@AEPAXI@Z

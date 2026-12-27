@@ -17,3 +17,6 @@ template<> inline void fn_0072b7c0_tree::iterator::_Inc()
 
 // MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
 template<> fn_0072b7c0_tree::iterator fn_0072b7c0_tree::erase( iterator _P );
+
+// MATCH-ONLY: the library member claimed at 0x0072b7c0, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_0072b7c0_owner { fn_0072b7c0_tree::iterator fn_0072b7c0( fn_0072b7c0_tree::iterator _P ); };

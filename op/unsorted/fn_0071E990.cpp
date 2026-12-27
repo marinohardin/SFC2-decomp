@@ -7,10 +7,57 @@
 #define INTERLOCKED_OUT_OF_LINE_SET_VAL	// MATCH-ONLY: 0x0071eb90 calls the <bool> SetVal (0x005d8f37)
 #define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x0071eb90 calls tOptex's constructor (0x007212c0)
 #define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
+#define INTERLOCKED_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: 0x005d8ee4, claimed in unsorted/fn_005D8000.cpp
+#include <list>
 
+#include "Common/SmartPtr.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+// The SDK's inline copy constructor, which the header only declares.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// HYPOTHESIS: neither the class of this member nor that of the object it takes is known; the bytes
+// show only that the object starts with its tRefCount.
+class fn_0071e990_class
+{
+public:
+	void fn_0071e990( tSmartPtr< tRefCount > object );
+	void fn_0071ea00( tSmartPtr< tRefCount > object );
+
+	// HYPOTHESIS: what the first 0xc bytes hold is not known; 0x0071ea00 uses only the list.
+	int32 field_00;
+	int32 field_04;
+	int32 field_08;
+	std::list< tSmartPtr< tRefCount > > field_0c;
+};
+
+// FUNCTION: STARFLEETOP 0x0071e990
+void fn_0071e990_class::fn_0071e990( tSmartPtr< tRefCount > object )
+{
+	fn_0071ea00( object );
+}
+
+// Takes the object out of the list, if it is there.
+// FUNCTION: STARFLEETOP 0x0071ea00
+void fn_0071e990_class::fn_0071ea00( tSmartPtr< tRefCount > object )
+{
+	std::list< tSmartPtr< tRefCount > >::iterator found = field_0c.begin();
+	while( found != field_0c.end() && (*found).Get() != object.Get() )
+	{
+		++found;
+	}
+
+	if( found != field_0c.end() )
+	{
+		field_0c.erase( found );
+	}
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eac0 is not defined in a unit yet.
 void fn_0071eac0();
@@ -125,18 +172,18 @@ template<> inline tConstSmartPtr<nSwitch::tInterSwitchConnection>::tConstSmartPt
 	( (fn_007227b0_ptr*)this )->fn_007227b0_ptr::tConstSmartPtr( (const tLanguageTag*)pObject );
 }
 
-// MATCH-ONLY: the library's push_back, whose single-element insert (0x00720d50) the original calls;
-// VC6 would expand the library's own here. No symbol names the insert, so it is a member of a
-// class that adds nothing to the vector.
-class fn_00720d50_vector : public std::vector< tSmartPtr<nSwitch::tInterSwitchConnection> >
-{
-public:
-	iterator fn_00720d50( iterator _P, const tSmartPtr<nSwitch::tInterSwitchConnection>& _X );
-	void push_back( const tSmartPtr<nSwitch::tInterSwitchConnection>& _X )
-	{
-		fn_00720d50( end(), _X );
-	}
-};
+// The class is in unsorted/fn_00720d50_vector.h; empty lines keep the line numbers.
+#include "unsorted/fn_00720d50_vector.h"
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the pipe list's Lock and its pointer's Done are bodies the linker shares; the symbol
 // table names them for the job manager's list.
@@ -149,14 +196,14 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 	return fPointer;
 }
 
-// MATCH-ONLY: the connection's slot 1 (vfunction2) with its first argument, the pointer to this object, under
-// the name of the shared constructor (0x007227b0).
-class fn_0071eb90_connection
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction2( tConstSmartPtr<tLanguageTag> param_1, int param_2 );
-};
+// The class is in unsorted/fn_0071eb90_connection.h; empty lines keep the line numbers.
+#include "unsorted/fn_0071eb90_connection.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0071eb90
 nSwitch::tSwitchDirectory::tSwitchDirectory( tSmartPtr< fn_00714cb0_elem > objectDirectory, tSmartPtr< tInterSwitchConnection > defaultPipe ) :

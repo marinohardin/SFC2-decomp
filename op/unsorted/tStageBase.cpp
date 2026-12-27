@@ -5,8 +5,8 @@
 #include "unsorted/tFillObj.h"
 #include <string.h>
 #include "unsorted/tEvtMgr.h"
-
-
+#include "unsorted/tSurface.h"
+#include "unsorted/tTigerQ3BltPart.h"
 
 // HYPOTHESIS: the owner's class and layout are not recovered; +0x14 points at a record whose
 // +0x64 holds four shorts.
@@ -16,10 +16,11 @@ public:
 	char pad_00[0x10];
 	void *m10;
 	char *m14;
-	char pad_18[0x4];
+	char pad_18[0x474 - 0x18];
+	tObjBase *m474;	// HYPOTHESIS: this is tStageBase's field_474
 	void fn_00693fc0( int a, int b, int c, int d, short *r, int m );
 	bool fn_00693ef0( void *arg );
-	void fn_00693e90( tObjBase *obj );
+	tObjBase *fn_00693e90( tObjBase *obj );
 };
 
 // FUNCTION: STARFLEETOP 0x006934f0
@@ -49,6 +50,20 @@ tStageBase::~tStageBase()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00693640
+void tStageBase::fn_00693640()
+{
+	int width = BindPart( tBltPart )->get_field_18();
+	int height = BindPart( tBltPart )->get_field_1c();
+	tSurface *surface = new tSurface( BindPart( tBltPart )->get_field_10(), 0, 0, width, height,
+		BindPart( tBltPart )->get_field_14(), 0, BindPart( tBltPart )->get_field_0d() != 0 );
+	*(tObjBase **)field_60 = surface;
+	field_14 = surface;
+	field_10 = (c_tObjBase_Field10 *)this;
+	( (fn_006942d0_owner *)&m464 )->fn_006942d0();
+	m464.field_04.mSet( 0, 0, width, height );
+}
+
 // FUNCTION: STARFLEETOP 0x00693950
 void tStageBase::fn_00693950()
 {
@@ -68,6 +83,27 @@ void tStageBase::fn_006939b0()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00693e90
+tObjBase *fn_00693ef0_Owner::fn_00693e90( tObjBase *obj )
+{
+	tObjBase *previous = m474;
+	m474 = obj;
+	if ( obj != 0 )
+	{
+		obj->field_44 = 0x7fffffff;
+		obj->vfunction35( (c_tObjBase_Field10 *)this );
+		if ( obj->field_0C != 0 )
+		{
+			const tRect &r = obj->field_34;
+			if ( r.left < r.right && r.top < r.bottom )
+				obj->field_0C->vfunction32( &r );
+		}
+	}
+	return previous;
+}
+
+// HYPOTHESIS: only the four loads differ (movsx in the original, mov here): slot 9 (0x0067cc70) takes
+// int, not short. With int there and in its overrides 0x004c56b9 and 0x0068b860 this is exact.
 // FUNCTION: STARFLEETOP 0x00693ef0
 bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 {
@@ -84,7 +120,7 @@ bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 }
 
 // HYPOTHESIS: the callee's real class and parameter types are not recovered.
-void fn_006969c0( int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, char l, int m );
+void fn_006969c0( int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, char l, char m );
 
 // FUNCTION: STARFLEETOP 0x00693fc0
 void fn_00693ef0_Owner::fn_00693fc0( int a, int b, int c, int d, short *r, int m )

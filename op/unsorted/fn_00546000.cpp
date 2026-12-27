@@ -555,6 +555,21 @@ void tClassAllocator<tShip>::mAssignAllocID( iAllocatorID allocID )
 	fAllocID = allocID;
 }
 
+// HYPOTHESIS: each registers at exit the cleanup at 0x004bd431 for a global, as 0x0041b33f.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005468b5
+void fn_005468b5()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005468c1
+void fn_005468c1()
+{
+	atexit(fn_004bd431);
+}
+
 class tNewsStory;
 template<> tClassAllocator<tNewsStory>::tClassAllocator();
 // HYPOTHESIS: the SDK's allocator idiom (tClassAllocator<tX> gXAllocator;) for the news story

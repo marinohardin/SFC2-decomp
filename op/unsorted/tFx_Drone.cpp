@@ -124,6 +124,89 @@ extern tMatrix gMatrix_009339b0;
 extern long g_0092f5fc;
 extern float g_009339ac;
 
+extern float g_009339a8;
+// HYPOTHESIS: texture coordinates (left, top, right, bottom), one set for each value of field_44.
+extern float g_009339f8[5][4];
+
+// FUNCTION: STARFLEETOP 0x004efa4a
+void tFx_Drone::vfunction2(void *a)
+{
+	tView3D *view = (tView3D *)a;
+	if (!vfunction6())
+		return;
+	if (field_3d)
+		vfunction16(view);
+	if (!field_3c)
+		return;
+
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+	unsigned char blend = view->mEnableGlobalBlend(0);
+	unsigned int cull = view->mSetCullMode(1);
+	unsigned int shade = view->mSetShadeMode(5);
+	unsigned int winding = view->mSetWinding(7);
+	unsigned char lighting = view->mEnableLighting(1);
+	view->mPrimitiveTexID(0);
+
+	// The model's axes: its direction, and two at right angles to it.
+	tPoint3 dir = field_2c;
+	dir.mNormalize();
+	tPoint3 up(0.0f, 0.0f, 1.0f);
+	tPoint3 right = up % dir;
+	up = right % dir;
+	right.mNormalize();
+	up.mNormalize();
+
+	tMatrix axes(
+		right.x, up.x, dir.x, 0.0f,
+		right.y, up.y, dir.y, 0.0f,
+		right.z, up.z, dir.z, 0.0f,
+		0.0f, 0.0f, 0.0f, 1.0f);
+	tMatrix model = axes;
+	model.mRotY(-kAngle90);
+	model.mTranslate(1.0f, 0.0f, 0.0f);
+	model.mPostTranslate(field_20.x, field_20.y, field_20.z);
+	view->mSetModelMtx(model);
+	if (field_350)
+		field_350->vfunction6((tObject_00413ac3_arg *)view, 0.0f, 0);
+
+	unsigned char depthTest = (unsigned char)((view->mGetCaps() >> 4) & 1);
+	if (depthTest)
+	{
+		view->mEnableZTest(1);
+		view->mEnableZWrite(0);
+	}
+	else
+		view->mEnableZWriteAndTest(0);
+	view->mSetCullMode(0);
+	view->mEnableGlobalBlend(1);
+	view->mPrimitiveTexID(g_0092f5fc);
+	view->mSetCameraMtx(gMatrix_009339b0);
+	view->mSetModelMtx(gMatrix_009339b0);
+
+	tPoint3 pos = field_20;
+	gMatrix_0092f5b8.mTransform(pos);
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_009339f8[field_44][0], g_009339f8[field_44][1]);
+	view->mVtxCoord(pos.x - g_009339a8 * 0.5, pos.y + g_009339a8 * 0.5, pos.z);
+	view->mVtxTexCoord(g_009339f8[field_44][2], g_009339f8[field_44][1]);
+	view->mVtxCoord(pos.x + g_009339a8 * 0.5, pos.y + g_009339a8 * 0.5, pos.z);
+	view->mVtxTexCoord(g_009339f8[field_44][2], g_009339f8[field_44][3]);
+	view->mVtxCoord(pos.x + g_009339a8 * 0.5, pos.y - g_009339a8 * 0.5, pos.z);
+	view->mVtxTexCoord(g_009339f8[field_44][0], g_009339f8[field_44][3]);
+	view->mVtxCoord(pos.x - g_009339a8 * 0.5, pos.y - g_009339a8 * 0.5, pos.z);
+	view->mEndPrimitive();
+
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+	view->mEnableLighting(lighting);
+	view->mSetWinding(winding);
+	view->mSetPolygonMode(10);
+	view->mSetShadeMode(shade);
+	view->mSetCullMode(cull);
+	view->mEnableGlobalBlend(blend);
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+}
+
 // HYPOTHESIS: each call passes the view, two points by value, two widths, two
 // brightnesses and a texture index. The caller tests the low byte of the result.
 unsigned char fn_004f0044(tView3D *view, tPoint3 a, tPoint3 b, float ra, float rb,

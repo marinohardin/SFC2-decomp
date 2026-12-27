@@ -4,6 +4,7 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "unsorted/tState_ContCampaign.h"
+#include "unsorted/C_0060e11e.h"
 #include "unsorted/c_0043127f_node.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
@@ -11,10 +12,13 @@
 #include "unsorted/fn_0042a480_object.h"
 #include "unsorted/fn_004309ad_Object.h"
 #include "unsorted/fn_00432f3b_owner.h"
+#include "unsorted/fn_00462b0d_elem.h"
+#include "unsorted/fn_0052cd0f_owner.h"
 #include "unsorted/fn_00538c23_value.h"
 #include "unsorted/fn_005f745f_object.h"
 #include "unsorted/fn_005ee1f6_owner.h"
 #include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/fn_0060a597_owner.h"
 #include "unsorted/fn_00714170_owner.h"
 #include "unsorted/tApplication.h"
 #include "unsorted/tEntityMgr.h"
@@ -23,6 +27,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tPanelMgr.h"
 #include "unsorted/tPlayingTeamInfo.h"
 #include "unsorted/tWinClockGlobal.h"
@@ -60,6 +65,16 @@ void fn_emit_00479bbe( tState_RunCampaign *state )
 }
 
 // FUNCTION: STARFLEETOP 0x00479bbe ??1tState_RunCampaign@@UAE@XZ
+
+// HYPOTHESIS: the atexit registration of the global state object; the destructor wrapper at 0x00479c50
+// is not defined in a unit yet.
+void fn_00479c50();
+
+// FUNCTION: STARFLEETOP 0x00479c44
+void fn_00479c44()
+{
+	atexit(fn_00479c50);
+}
 
 // HYPOTHESIS: __stdcall and the void* return follow the other state getters (0x00473c34).
 // FUNCTION: STARFLEETOP 0x00479c5a
@@ -149,6 +164,122 @@ void tState_RunCampaign::fn_00479f71( std::stringstream *aText )
 	field_11a4 = text;
 }
 
+void fn_0060de93( char *aRecord );
+void *fn_0060df6e();
+C_0060e11e *fn_0060e11e();
+int fn_0060e124();
+char *fn_006003c2();
+char *fn_006003ce();
+
+// HYPOTHESIS: a table whose address is passed to 0x004d31ed; its type is not known.
+extern char g_00849ad0[];
+// HYPOTHESIS: a flag, set once the state has been entered.
+extern bool g_00849b08;
+
+// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
+// hidden result pointer out as a parameter, so the call goes through the by-value type.
+typedef tMatchedMission (fn_00427145_Owner::*fn_00427145_byValue)();
+#define fn_missionCopy() \
+	((reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_00427145_byValue>( &fn_00427145_Owner::fn_00427145 ))())
+
+// MATCH-ONLY: 0x006003c2 and 0x006003ce are claimed as plain functions; the original loads the value
+// 0x0060a597 returns into ecx for each. What each returns is a std::string.
+typedef std::string *(__fastcall *fn_0047a00b_name)( int );
+
+// HYPOTHESIS: the state's entry: loads the mission's script, shows the briefing and the mission's map.
+// FUNCTION: STARFLEETOP 0x0047a00b
+bool tState_RunCampaign::vfunction2()
+{
+	field_11fe = false;
+	fn_0047a4c3();
+
+	std::string mission( fn_missionCopy().field_1c );
+	tString name( mission.c_str() );
+	fn_0060de93( (char *)&tString( fn_0060e219( name ) ) );
+	fn_0060df6e();
+	field_1184 = reinterpret_cast<fn_005ee1f6_owner *>( fn_005edc3b() )->fn_005ee289();
+
+	int mode = gObject_0090b730.fn_0060ca4f();
+	tString *briefingText = (tString *)((fn_0052cd0f_owner *)&gObject_0096ed60)->fn_0052cd0f( 0 );
+	std::string text( briefingText->mCharStr( 0 ) );
+	fn_00479ef6( text );
+	if (mode == 4)
+	{
+		m_1110 = (int)reinterpret_cast<fn_0047a00b_name>( fn_006003c2 )( ((fn_0060a597_owner *)fn_00607d61())->fn_0060a597() )->c_str();
+	}
+	else if (mode == 5)
+	{
+		field_11f8 = tWinClockGlobal::Instance()->GetCurrentSystemTime();
+		// The original tests the flag and sets the same value either way.
+		if (reinterpret_cast<fn_005ee1f6_owner *>( fn_005edc3b() )->fn_005ee872())
+			field_1200 = 120;
+		else
+			field_1200 = 120;
+		m_1110 = (int)reinterpret_cast<fn_0047a00b_name>( fn_006003ce )( ((fn_0060a597_owner *)fn_00607d61())->fn_0060a597() )->c_str();
+		std::stringstream stream;
+		stream << std::endl;
+		stream << "Waiting for other teams...";
+		fn_00479f71( &stream );
+	}
+
+	fn_004d31b2( (long)"MapIcons", 0 );
+	fn_004d3340( "MapIcons" );
+	if (field_1128)
+	{
+		fn_004d31ed( (const char *)m_1110, 1, g_00849ad0, 640, 480 );
+		fn_004d315e( (long)"ControlMap", 0, field_1190.x, field_1190.y );
+		fn_004d315e( (long)"ControlMap2", 0, field_1190.x, field_1190.y );
+		field_112c.fn_0046b776();
+		field_1128 = false;
+	}
+	else
+	{
+		field_119c = false;
+		fn_00479c66();
+		fn_004d31ed( (const char *)m_1110, 1, g_00849ad0, 640, 480 );
+		// The store is in both branches: written once before the test, it compiles ahead of the compare.
+		if (g_00849b08)
+		{
+			field_11a0 = field_1184;
+			gObject_0092deb4->vfunction109();
+		}
+		else
+		{
+			field_11a0 = field_1184;
+			g_00849b08 = true;
+		}
+		fn_004d34c5( 0x10003, true );
+		g_00913234 = 1;
+
+		C_0060e11e *script = fn_0060e11e();
+		if (script)
+		{
+			tRect area;
+			fn_004d32ef( (long)"cMapArea", (long)&area, m_1110 );
+			area.mOffset( field_1188, field_118c );
+			tPoint center;
+			center.x = (area.left + area.right) / 2;
+			center.y = (area.top + area.bottom) / 2;
+			std::vector<fn_00462b0d_elem> &maps = *(std::vector<fn_00462b0d_elem> *)script->m_8c;
+			if (maps.size() <= field_11a0)
+			{
+				field_1184 = 0;
+				field_11a0 = 0;
+			}
+			field_112c.fn_0046b6df( &area, (int)&center, (int)&maps[field_11a0] );
+			field_112c.fn_0046b800( 1 );
+		}
+	}
+
+	tString briefing( text.c_str() );
+	fn_004d3179( "BriefingText", briefing );
+	tString title( gObject_0096ed60.fn_0052cd2f() );
+	fn_004d3179( "MissionTitle", title );
+	if (fn_0060e124() == 0 || fn_0060e124() == 1 || mode == 5)
+		field_11f4 = tWinClockGlobal::Instance()->GetCurrentSystemTime();
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x0047a4c3
 void tState_RunCampaign::fn_0047a4c3()
 {
@@ -174,12 +305,6 @@ void tState_RunCampaign::fn_0047a506()
 	field_11fd = true;
 	fn_0047a6de();
 }
-
-// MATCH-ONLY: 0x00427145 returns a copy of the mission by value. Its claimed declaration spells the
-// hidden result pointer out as a parameter, so the call goes through the by-value type.
-typedef tMatchedMission (fn_00427145_Owner::*fn_00427145_byValue)();
-#define fn_missionCopy() \
-	((reinterpret_cast<fn_00427145_Owner *>( fn_005edc3b() )->*reinterpret_cast<fn_00427145_byValue>( &fn_00427145_Owner::fn_00427145 ))())
 
 // FUNCTION: STARFLEETOP 0x0047a512
 void tState_RunCampaign::fn_0047a512()

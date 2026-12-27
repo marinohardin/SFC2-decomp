@@ -182,6 +182,12 @@ void tNetControl::fn_00431c42()
 		fn_00431821();
 }
 
+// FUNCTION: STARFLEETOP 0x00431c79
+int tNetControl::fn_00431c79()
+{
+	return g_008f5b84;
+}
+
 // HYPOTHESIS: a node of the list at field_8CC0: the next node, a session's name and its record.
 struct fn_00431c7f_node
 {

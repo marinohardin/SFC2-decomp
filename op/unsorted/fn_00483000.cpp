@@ -115,6 +115,18 @@ void tSkirmConnector::fn_004831f7()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00483290
+int tSkirmConnector::fn_00483290()
+{
+	int count = 0;
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( field_520[i] )
+			count++;
+	}
+	return count;
+}
+
 #include "unsorted/fn_004832a6_owner.h"
 // The class is in the header above; empty lines keep the line numbers.
 

@@ -1,6 +1,7 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "Source/network/NetMsgClass.h"
 #include "unsorted/tNetControl.h"
+#include "unsorted/tShip.h"
 
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tObject_0090be60.h"
@@ -29,8 +30,13 @@ char vfunction33_result::fn_0041021f()
 	return field_5c;
 }
 
-// Unclaimed (0x00410223): the original shares one four-byte getter between unrelated classes (tShip and
-// c_00546027 call it too).
+// The original shares this four-byte getter between unrelated classes (c_00546027 calls it too).
+// FUNCTION: STARFLEETOP 0x00410223
+int tShip::fn_00410223() const
+{
+	return field_0x64;
+}
+
 int vfunction33_result::fn_00410223()
 {
 	return field_64;

@@ -1,3 +1,4 @@
+#define TA3WEAPONBUTTON_OWN_UNIT	// MATCH-ONLY: see unsorted/tA3WeaponButton.h
 #include "unsorted/tA3WeaponButton.h"
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tSurface.h"
@@ -18,6 +19,13 @@ extern float g_007a166c;
 extern tUIStage g_0092e4a0;
 // The assets' names: "NO_WEAPON", "SINGLE_WEAPON", "DUAL_WEAPON", "TRIPLE_WEAPON", "QUAD_WEAPON".
 extern const char *g_008558c8[];
+
+// MATCH-ONLY: written here for the claims, as unsorted/tA3WeaponButton.h has it for other units.
+// FUNCTION: STARFLEETOP 0x004c9dc5
+// FUNCTION: STARFLEETOP 0x004d6078
+inline tA3WeaponButton::~tA3WeaponButton()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x004d6033
 tA3WeaponButton::tA3WeaponButton()
@@ -284,3 +292,6 @@ void tA3WeaponButton::fn_004d683d(int param_1, int param_2)
 		field_204[param_1]->vfunction51(param_2);
 	}
 }
+
+// The adjustor thunk of the deleting destructor, in the other base's vftable.
+// FUNCTION: STARFLEETOP 0x004d6e94 ??_EtA3WeaponButton@@WBBA@AEPAXI@Z

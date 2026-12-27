@@ -371,6 +371,13 @@ void tCharacterCtlrS::fn_00599938( const std::string& name, const fn_0059918c_en
 	( (tAccessPointer_0060422e&)addresses ).Done();
 }
 
+// FUNCTION: STARFLEETOP 0x005999ee
+void tCharacterCtlrS::fn_005999ee( const std::string&, const tClientCharacter& )
+{
+	field_08.Enter();
+	field_08.Leave();
+}
+
 // MATCH-ONLY: as the constructors above; the original copies the key's pointer inline.
 template< typename tnPtr >
 inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) : tConstSmartPtr<tnPtr>( copy )
@@ -388,6 +395,13 @@ fn_0059918c_entry &fn_00599c87_tree::fn_00599a04(const tSmartPtr<nSwitch::tAddre
 }
 
 // FUNCTION: STARFLEETOP 0x00599aa1 ??1fn_00599aa1_entry@@QAE@XZ
+
+// HYPOTHESIS: clear(): erases the whole range.
+// FUNCTION: STARFLEETOP 0x00599add
+void fn_00599c87_tree::fn_00599add()
+{
+	fn_00599c87( begin(), end() );
+}
 
 // The library's find on that tree; tSFCPlayer reaches the same code through a set.
 // HYPOTHESIS: the original most likely returns the iterator by value: it reads the node before the

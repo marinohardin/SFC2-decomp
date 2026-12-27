@@ -16,13 +16,13 @@
 
 // The classes are in unsorted/tTextLine.h; empty lines keep the line numbers.
 #include "unsorted/tTextLine.h"
+#define TUNIFONT_DTOR_OUT_OF_LINE	// MATCH-ONLY: see Tiger/tUniFont.h
+#include "Tiger/tUniFont.h"
+#include "unsorted/tDrawHTML.h"
 
+extern unsigned short g_00883626;	// HYPOTHESIS: the character whose height is the font's
 
-
-
-
-
-
+short fn_0068baa0( tUniFont *font );
 
 
 
@@ -101,6 +101,61 @@ tTextLine::~tTextLine()
 		delete *it;
 }
 
+// Grows the line's height, base line and width for a segment, and the height and base line for a
+// text's settings, which the line keeps when it has none yet.
+// HYPOTHESIS: a is the address of the segment and b that of the settings (fn_0068bb30_State).
+// FUNCTION: STARFLEETOP 0x0068bc40
+void tTextLine::fn_0068bc40( int a, int b )
+{
+	const tTextSegment *segment = (const tTextSegment *)a;
+	const fn_0068bb30_State *state = (const fn_0068bb30_State *)b;
+	if ( !state && !segment )
+		return;
+	if ( segment )
+	{
+		if ( (unsigned short)segment->field_34 > field_06 )
+			field_06 = segment->field_34;
+		if ( segment->field_36 > field_20 )
+			field_20 = segment->field_36;
+		field_08 += segment->field_32;
+	}
+	if ( state )
+	{
+		tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+		font.mSetFontID( state->field_00 & 0xffffff );
+		field_06 = (unsigned short)font.mGetFontHeight( g_00883626 ) > field_06
+			? (unsigned short)font.mGetFontHeight( g_00883626 ) : field_06;
+		field_20 = (unsigned short)fn_0068baa0( &font ) > field_20
+			? (unsigned short)fn_0068baa0( &font ) : field_20;
+	}
+	if ( field_2c.field_00 == 0 && state )
+		field_2c = *state;
+}
+
+// FUNCTION: STARFLEETOP 0x0068bd70
+void tTextLine::fn_0068bd70()
+{
+	field_08 = 0;
+	field_20 = 0;
+	field_06 = 0;
+	for ( std::vector<tTextSegment *>::iterator it = field_10.begin(); it != field_10.end(); ++it )
+		fn_0068bc40( (int)*it, 0 );
+}
+
+// HYPOTHESIS: b is the address of the settings (fn_0068bb30_State), as for fn_0068bc40.
+// FUNCTION: STARFLEETOP 0x0068bdb0
+tTextLine *tTextLine::fn_0068bdb0( tTextSegment *segment, int b )
+{
+	if ( segment && ( segment->vfunction4() || field_08 )
+		&& field_08 + segment->field_32 > (unsigned short)( field_22 - field_24.fn_0068c260_Margins() ) )
+		return fn_0068c0f0( (int)segment );
+	fn_0068bc40( (int)segment, b );
+	// MATCH-ONLY: the casts name the vector's folded members (0x00675000, 0x0068eda0) by the element
+	// type the symbol table knows them under.
+	( (std::vector<tCoopThread *> *)&field_10 )->push_back( (tCoopThread *&)segment );
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0068bfd0
 void tTextLine::vfunction9( int a, int b, tString &c )
 {
@@ -115,6 +170,38 @@ void tTextLine::vfunction9( int a, int b, tString &c )
 		field_10.back()->field_08 = c;
 		c = "";
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0068c0f0
+tTextLine *tTextLine::fn_0068c0f0( int a )
+{
+	tTextLine *line = new tTextLine( field_0c, field_22 );
+	line->vfunction8( (int)&field_24 );
+	if ( a )
+		line->fn_0068bdb0( (tTextSegment *)a, 0 );
+	return line;
+}
+
+// HYPOTHESIS: field_0c is the address of the page (tDrawHTML), whose settings and open link a new
+// segment takes.
+// FUNCTION: STARFLEETOP 0x0068c140
+tTextLine *tTextLine::fn_0068c140( unsigned short c, const fn_0068bb30_State *state )
+{
+	tUniFont font( (eTypeface)1, (eFontStyle)1, (ePointSize)12 );
+	font.mSetFontID( state->field_00 & 0xffffff );
+	field_08 += font.mGetCharWidth( c );
+	if ( field_10.size() == 0 || !field_10.back()->vfunction4() )
+	{
+		tTextSegment *segment = new tTextSegment;
+		tDrawHTML *page = (tDrawHTML *)field_0c;
+		short link = page->field_2c;
+		segment->vfunction2( (int)&page->field_8c, link );
+		// MATCH-ONLY: the cast names the folded insert (0x0071b780) by its one symbol.
+		( (std::vector<unsigned long> *)&field_10 )->push_back( (unsigned long)segment );
+	}
+	tTextSegment *last = field_10.back();
+	last->fn_0068d1c0( c, state );
+	return 0;
 }
 
 // FUNCTION: STARFLEETOP 0x0068c260

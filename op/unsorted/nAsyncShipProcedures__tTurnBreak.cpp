@@ -3,6 +3,7 @@
 #include "unsorted/nAsyncShipProcedures__tTurnBreak.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/c_00546027.h"
+#include "unsorted/fn_0054f4d9_owner.h"
 #include "unsorted/fn_0058eab0_owner.h"
 
 // MATCH-ONLY: the body is empty on purpose; the bytes are the compiler's own member and base
@@ -29,4 +30,11 @@ void nAsyncShipProcedures::tTurnBreak::fn_00589610( const nDataStore::tBuffer* b
 	( (fn_0058eab0_owner*)field_44 )->fn_0058ed28();
 	fn_005896a0();
 	fn_005897d4();
+}
+
+// MATCH-ONLY: the cast names the class 0x0054f4d9 is claimed on.
+// FUNCTION: STARFLEETOP 0x00589698
+void nAsyncShipProcedures::tTurnBreak::vfunction5()
+{
+	( (fn_0054f4d9_owner*)&field_78 )->fn_0054f4d9();
 }

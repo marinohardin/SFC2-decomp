@@ -10,8 +10,8 @@
 #include "Common/Thread/Optex.h"
 #include "unsorted/fn_005717f7_vector.h"
 
-// HYPOTHESIS: member names are not recovered; types and offsets follow the destructor. The ranges
-// kept as char arrays are never destroyed.
+// HYPOTHESIS: member names are not recovered; types and offsets follow the constructor
+// and the destructor, neither of which touches the ranges kept as char arrays.
 class tMapSettings
 {
 public:
@@ -19,7 +19,8 @@ public:
     virtual ~tMapSettings();
 
     tOptex m004;
-    char m018[0x08];
+    char m018[0x04];
+    int m01c;
     std::vector<std::string> m020;
     fn_005717f7_vector m030;
     std::vector<std::string> m040;
@@ -60,7 +61,38 @@ public:
     fn_005717f7_vector m270;
     std::vector<std::string> m280;
     fn_005717f7_vector m290;
-    char m2a0[0xc4];
+    int m2a0;
+    float m2a4;
+    char m2a8[0x08];
+    int m2b0;
+    float m2b4;
+    float m2b8;
+    float m2bc;
+    float m2c0;
+    float m2c4;
+    int m2c8;
+    int m2cc;
+    char m2d0[0x10];
+    int m2e0;
+    int m2e4;
+    int m2e8;
+    int m2ec;
+    int m2f0;
+    int m2f4;
+    char m2f8[0x14];
+    int m30c;
+    int m310;
+    char m314[0x28];
+    int m33c;
+    int m340;
+    int m344;
+    float m348;
+    int m34c;
+    float m350;
+    float m354;
+    float m358;
+    float m35c;
+    float m360;
     std::string m364;
     std::string m374;
     std::string m384;
@@ -79,6 +111,11 @@ public:
     std::string m454;
     std::string m464;
     std::string m474;
+    float m484;
+    float m488;
+    int m48c;
+    int m490;
+    int m494;
 };
 
 #endif // tMapSettings_h

@@ -143,11 +143,11 @@ inline void tOptex::Leave()
 
 
 
-
-
-
-
-
+// Declared before their first uses; the bodies are at their addresses below or in fn_0042B000.cpp.
+template<> void std::vector< unsigned char >::insert( iterator _P, size_type _M, const unsigned char& _X );
+template<> void std::vector< nDatabase::tID >::insert( iterator _P, size_type _M, const nDatabase::tID& _X );
+template<> inline void std::vector< unsigned char >::push_back( const unsigned char& _X );
+template<> inline void std::vector< nDatabase::tID >::push_back( const nDatabase::tID& _X );
 
 
 
@@ -177,16 +177,16 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: a 0x14-byte value with no destructor, made by the static 0x006cf310 and turned into
-// a string by 0x006cf6a0; neither the class nor its members are known yet.
-class fn_006cf310_object
-{
-public:
-	static fn_006cf310_object FUN_006cf310();
-	std::string FUN_006cf6a0() const;
+// The 0x14-byte value made by the static 0x006cf310 and turned into a string by 0x006cf6a0. The
+// static builds it with 0x006cf2d0 and 0x006cf290, so it is the class of those constructors.
+#define FN_006CF2D0_TEXT_MEMBERS
+#include "unsorted/fn_006cf2d0_object.h"
+typedef fn_006cf2d0_object fn_006cf310_object;
 
-	byte field_00[0x14];
-};
+
+
+
+
 
 // The class is declared in a header, which the logon information procedure also includes.
 #include "unsorted/fn_0042a480_object.h"
@@ -197,6 +197,7 @@ bool fn_0042a480_object::FUN_0042a403( int bit )
 	return ( field_98 & ( 1 << bit ) ) ? true : false;
 }
 #include "unsorted/fn_0042c4ac_map.h"
+#include "unsorted/fn_0042b0fd_owner.h"
 // FUNCTION: STARFLEETOP 0x0042a41a
 bool fn_0042a480_object::FUN_0042a41a()
 {
@@ -477,7 +478,7 @@ void fn_0042a480_object::FUN_0042ab25( std::vector< db::tID >& ids )
 {
 	tOptex::tGuard guard( &field_e4 );
 
-	ids.clear();
+	( (fn_0042b0fd_owner&)ids ).clear();	// MATCH-ONLY: the erase by the name of its claim
 
 	tSingleAccessWrapper< std::vector< tServCharacter::tShipCache > >::iPtr caches = FUN_0042aaeb();
 	for( std::vector< tServCharacter::tShipCache >::iterator it = (*caches).begin(); it != (*caches).end(); ++it )
@@ -530,37 +531,37 @@ int fn_0042a480_object::FUN_0042ada1()
 	return field_58;
 }
 
-// HYPOTHESIS: an object holding a pointer at +0x08 that 0x0042b396 takes as its first
-// argument; neither the class nor its members are known yet.
-class fn_0042adc1_object
+// The library's push_back for bytes and for database IDs.
+// MATCH-ONLY: written as inline specializations, as their inserts are in fn_0042B000.cpp.
+// FUNCTION: STARFLEETOP 0x0042adc1
+template<> inline void std::vector< unsigned char >::push_back( const unsigned char& _X )
 {
-public:
-	void FUN_0042adc1( int value );
-	void FUN_0042add2( int value );
-	void FUN_0042aff3( int value );
-
-	byte field_00[0x08];
-	int field_08;
-};
-
-// HYPOTHESIS: argument types are guesses from the one call below; the callee pops its
-// arguments, so it is __stdcall.
-void __stdcall FUN_0042b396( int target, int flag, int value );
-
-// Unclaimed: 0x0042adc1 is the library's vector<unsigned char>::push_back, as its callers 0x00538d00 and 0x00544db7 name it.
-void fn_0042adc1_object::FUN_0042adc1( int value )
-{
-	FUN_0042b396( field_08, 1, value );
+	insert( end(), _X );
 }
 
-// HYPOTHESIS: argument types follow FUN_0042b396; the callee pops its arguments.
-void __stdcall FUN_0042b50c( int target, int flag, int value );
-
-// Unclaimed: 0x0042add2 is the library's vector<tID>::push_back, which develop's callers name under two classes.
-void fn_0042adc1_object::FUN_0042add2( int value )
+// FUNCTION: STARFLEETOP 0x0042add2
+template<> inline void std::vector< nDatabase::tID >::push_back( const nDatabase::tID& _X )
 {
-	FUN_0042b50c( field_08, 1, value );
+	insert( end(), _X );
 }
+
+// MATCH-ONLY: the callers of the byte copy are in other units; this pointer makes it emit.
+void (std::vector< unsigned char >::*gEmit0042adc1)( const unsigned char& ) = &std::vector< unsigned char >::push_back;
+
+// The class is shared with unsorted/tClientCharacter.cpp, which includes the same header.
+
+#include "unsorted/tObject_0042ade3.h"
+
+
+
+
+
+
+
+
+
+
+
 
 // The class is shared with unsorted/tClientCharacter.cpp, which includes the same header.
 
@@ -619,12 +620,5 @@ void fn_0042ae1b_use( std::vector< tServCharacter::tShipCache >& v, const std::v
 	v = other;
 }
 
-// HYPOTHESIS: argument types follow FUN_0042b396; the callee pops its arguments.
-void __stdcall FUN_0042baff( int target, int flag, int value );
-
-// HYPOTHESIS: same shape as FUN_0042adc1, so the same object type.
-// Unclaimed: 0x0042aff3 is the library's vector<tShipCache>::push_back, as 0x0042c863 names it.
-void fn_0042adc1_object::FUN_0042aff3( int value )
-{
-	FUN_0042baff( field_08, 1, value );
-}
+// Unclaimed: 0x0042aff3 is the library's vector<tShipCache>::push_back. Its insert (0x0042baff) is claimed
+// on fn_0042baff_vector, and a specialization that calls it by that name is inlined into FUN_0042a7bf.

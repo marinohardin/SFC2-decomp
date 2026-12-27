@@ -8,13 +8,13 @@
 // Defined in unsorted/fn_004D3143.cpp; reads the value of a named radio in a group.
 long fn_004d3551( long arg1, long arg2 );
 
-class tMultiPhaserXPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8
-};
+#include "unsorted/tMultiPhaserXPanel.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: points at "A6_PHASERX", the panel's name.
 extern const char *g_0084d160;

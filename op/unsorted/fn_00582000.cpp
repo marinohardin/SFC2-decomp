@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/fn_00586198_owner.h"
+#include "unsorted/fn_005cf073_owner.h"
 #include <algorithm>
 #include <vector>
 
@@ -118,4 +120,10 @@ void fn_004bd431();
 void fn_005829db()
 {
 	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x005829e7
+fn_00586198_other::fn_00586198_other()
+{
+	((fn_005cf073_owner *)this)->fn_005cf073();
 }

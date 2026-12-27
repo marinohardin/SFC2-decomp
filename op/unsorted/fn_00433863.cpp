@@ -23,6 +23,14 @@ public:
 	char m_4[2];
 };
 
+#include "unsorted/fn_00433863_owner.h"
+
+// FUNCTION: STARFLEETOP 0x00433863
+void fn_00433863_owner::fn_00433863()
+{
+	m_string.tString::~tString();
+}
+
 // FUNCTION: STARFLEETOP 0x0043386b
 void tNetControl::fn_0043386b( int aPlayer )
 {

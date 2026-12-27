@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <new>
+#include <string>
+#include "unsorted/c_0060b6d0.h"
 #include "unsorted/fn_0060b5e6_Object.h"
 #include "unsorted/fn_0052aa9b_value.h"
 #include "unsorted/fn_0052a30b_elem.h"
@@ -11,7 +13,11 @@
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x0060be49.
 struct fn_0060be49_elem
 {
+	fn_0060be49_elem(const long& key, const std::string& value) : m_00(key), m_04(value) {}
 	fn_0060be49_elem(const fn_0060be49_elem&);
+
+	long m_00;
+	std::string m_04;
 };
 
 void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V);
@@ -51,6 +57,57 @@ public:
 	char m_0c[4];
 	int m_size;
 };
+
+// HYPOTHESIS: the unique-key tree of a 4-byte key whose _Insert is 0x0060bcd8.
+struct fn_0060bcd8_node
+{
+	fn_0060bcd8_node* m_0x00;
+	fn_0060bcd8_node* m_0x04;
+	fn_0060bcd8_node* m_0x08;
+	int m_0x0c;
+	char m_0x10[0x10];
+	bool m_0x20;
+	bool m_0x21;
+};
+
+struct fn_0060bcd8_iterator
+{
+	fn_0060bcd8_iterator() {}
+	fn_0060bcd8_iterator(fn_0060bcd8_node* p) : m_0x00(p) {}
+	void fn_0042dcfb();
+	fn_0060bcd8_node* m_0x00;
+};
+
+struct fn_0060b99a_result
+{
+	fn_0060b99a_result(const fn_0060bcd8_iterator& a, bool b) : first(a), second(b) {}
+	fn_0060bcd8_iterator first;
+	bool second;
+};
+
+class fn_0060bcd8_map
+{
+public:
+	fn_0060b99a_result fn_0060b99a(fn_0060be49_elem* value);
+	fn_0060bcd8_iterator fn_0060bcd8(fn_0060bcd8_node* x, fn_0060bcd8_node* y, fn_0060be49_elem* value);
+	char m_0x00[4];
+	fn_0060bcd8_node* m_0x04;
+	fn_0060bcd8_node* m_0x08;
+	bool m_0x0c;
+	int m_0x10;
+	void fn_00556fd0(fn_0060bcd8_node* x);
+	void fn_00558526(fn_0060bcd8_node* x);
+};
+
+// HYPOTHESIS: the library's map operator[] on the class's text map, as 0x005d0d65; the node holds
+// the text at +0x10.
+// MATCH-ONLY: the casts name the tree insert 0x0060b99a as it is claimed.
+// FUNCTION: STARFLEETOP 0x0060b7f4
+std::string& c_0060b6d0::fn_0060b7f4( int* key )
+{
+	fn_0060b99a_result r = reinterpret_cast<fn_0060bcd8_map*>(this)->fn_0060b99a( &fn_0060be49_elem( *(const long*)key, std::string() ) );
+	return *(std::string*)r.first.m_0x00->m_0x10;
+}
 
 // FUNCTION: STARFLEETOP 0x0060b887
 fn_0060b887_tree::~fn_0060b887_tree()
@@ -112,47 +169,6 @@ fn_0060b887_iterator fn_0060b887_tree::fn_0060b926(fn_0060b887_iterator first, f
 	m_head->m_left = m_head, m_head->m_right = m_head;
 	return begin();
 }
-
-// HYPOTHESIS: the unique-key tree of a 4-byte key whose _Insert is 0x0060bcd8.
-struct fn_0060bcd8_node
-{
-	fn_0060bcd8_node* m_0x00;
-	fn_0060bcd8_node* m_0x04;
-	fn_0060bcd8_node* m_0x08;
-	int m_0x0c;
-	char m_0x10[0x10];
-	bool m_0x20;
-	bool m_0x21;
-};
-
-struct fn_0060bcd8_iterator
-{
-	fn_0060bcd8_iterator() {}
-	fn_0060bcd8_iterator(fn_0060bcd8_node* p) : m_0x00(p) {}
-	void fn_0042dcfb();
-	fn_0060bcd8_node* m_0x00;
-};
-
-struct fn_0060b99a_result
-{
-	fn_0060b99a_result(const fn_0060bcd8_iterator& a, bool b) : first(a), second(b) {}
-	fn_0060bcd8_iterator first;
-	bool second;
-};
-
-class fn_0060bcd8_map
-{
-public:
-	fn_0060b99a_result fn_0060b99a(fn_0060be49_elem* value);
-	fn_0060bcd8_iterator fn_0060bcd8(fn_0060bcd8_node* x, fn_0060bcd8_node* y, fn_0060be49_elem* value);
-	char m_0x00[4];
-	fn_0060bcd8_node* m_0x04;
-	fn_0060bcd8_node* m_0x08;
-	bool m_0x0c;
-	int m_0x10;
-	void fn_00556fd0(fn_0060bcd8_node* x);
-	void fn_00558526(fn_0060bcd8_node* x);
-};
 
 // HYPOTHESIS: the single-element insert of that tree, as 0x005f3dfb.
 // FUNCTION: STARFLEETOP 0x0060b99a
@@ -426,4 +442,11 @@ fn_0060bcd8_iterator fn_0060bcd8_map::fn_0060bcd8(fn_0060bcd8_node* x, fn_0060bc
 void fn_0060be1c(fn_0060be49_elem* _P, const fn_0060be49_elem& _V)
 {
 	new ((void*)_P) fn_0060be49_elem(_V);
+}
+
+// HYPOTHESIS: the element is a pair of a 4-byte key and a string.
+// FUNCTION: STARFLEETOP 0x0060be49
+fn_0060be49_elem::fn_0060be49_elem(const fn_0060be49_elem& other)
+	: m_00(other.m_00), m_04(other.m_04)
+{
 }

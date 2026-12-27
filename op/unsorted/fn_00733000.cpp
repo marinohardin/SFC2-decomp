@@ -201,6 +201,14 @@ DWORD fn_00733510()
 	return g_00c7fe70;
 }
 
+// Gives up the rest of the time slice. Its 14 callers are all in the allocator (0x0072f1c0 to
+// 0x00735750) and pass nothing.
+// FUNCTION: STARFLEETOP 0x00733550
+void fn_00733550()
+{
+	Sleep(0);
+}
+
 // FUNCTION: STARFLEETOP 0x00733560
 int fn_00733560()
 {
@@ -268,7 +276,6 @@ extern CRITICAL_SECTION g_00c819a0;
 extern int g_00c7fe80;
 extern unsigned long g_0088e330[67];
 char *fn_00735190(char *pool);
-void fn_00733550();    // HYPOTHESIS: folded no-argument yield, Sleep(0).
 
 static __forceinline int TryPool(char *pool)
 {

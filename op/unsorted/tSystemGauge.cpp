@@ -22,3 +22,6 @@ void tSystemGauge::vfunction42()
 	( (fn_004c45e5_value *)&field_ac )->vfunction2( field_94 );
 	static tObject_0040ce21 marker( "coca cola" );
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c4c89 ??_EtSystemGauge@@WGE@AEPAXI@Z

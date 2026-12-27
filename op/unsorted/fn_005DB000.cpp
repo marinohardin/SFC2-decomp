@@ -24,13 +24,13 @@
 #include "unsorted/tServerListAquisition.h"
 
 // HYPOTHESIS: free functions on one pointer; its type is unknown.
-void fn_006cbb10( void* object );
+int fn_006cbb10( void* object );
 void fn_006cb530( void* object );
 struct fn_006cc070_owner;
 int fn_006cc480( fn_006cc070_owner* owner );
 int fn_006cb570( int a1, int a2 );
 // HYPOTHESIS: the parameter types follow the one call in 0x005db155.
-void fn_006cb930( void* object, int a2, int a3, int a4, int a5 );
+int fn_006cb930( void* object, int a2, int a3, int a4, int a5 );
 
 tClientSettings* fn_006072a1();
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.

@@ -17,6 +17,7 @@ public:
 	tState_SingleCampaignSelector();
 	virtual ~tState_SingleCampaignSelector();
 	virtual bool vfunction2();
+	virtual void vfunction3();
 	virtual bool vfunction4();
 	void fn_0047eb28();
 	virtual char *vfunction13();

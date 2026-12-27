@@ -23,15 +23,15 @@ template<> void std::vector<tServCharacter>::insert( iterator _P, size_type _M, 
 template<> void std::vector<tServCharacter>::resize( size_type _N, const tServCharacter& _X );
 template<> void std::vector<tServCharacter>::push_back( const tServCharacter& _X );
 
-// HYPOTHESIS: the function at 0x005610f5 that the predicate calls on itself is named after a
-// library function it is folded with; only as much of that class is declared as the call needs.
-namespace CryptoPP { class PolynomialMod2;
-class GF2NP
-{
-public:
-	virtual bool IsUnit( const PolynomialMod2& a ) const;
-};
-}
+#include "unsorted/CryptoPP__GF2NP.h"	// the class; empty lines keep the line numbers
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the predicate of the remove_if below; its name is unknown.
 struct fn_005610f5_predicate

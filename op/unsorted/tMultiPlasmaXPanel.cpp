@@ -9,15 +9,15 @@
 // HYPOTHESIS: points at "A6_PLASMAX", the panel's name.
 extern const char *g_0084d1b8;
 
-// vtable 0x007a0414: slots 4 0x00495256, 6, 7 0x00495181 and 8 0x0049521a overridden.
-class tMultiPlasmaXPanel : public tMultiplePanel
-{
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	virtual void vfunction8();							// slot 7
-	virtual tBaseWeapon *vfunction9( int n );			// slot 8
-};
+#include "unsorted/tMultiPlasmaXPanel.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00495181
 void tMultiPlasmaXPanel::vfunction8()

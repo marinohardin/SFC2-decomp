@@ -45,9 +45,8 @@ public:
 	virtual const char* SQLFieldNames() const;
 	// The name is 0x00567270's assertion text; 0x0056d9d3 queries on it.
 	nDatabase::tID GetCharacterID() const;
-	// HYPOTHESIS: a non-virtual accessor that returns a tID; 0x0056d9d3 queries on it. The exe
-	// shares its 5-byte body with tNewsStory's accessor at the same address.
-	const nDatabase::tID& fn_00572b2b() const;
+	// HYPOTHESIS: 0x0056d9d3 queries on an accessor that returns a tID, whose 5-byte body the exe
+	// shares with tNewsStory's (0x00572b2b); the callers use that declaration.
 	// HYPOTHESIS: the class's assignment, which the compiler wrote; 0x00577ab3 hands it the
 	// missions in the database's response.
 	tPreparedMissions& fn_0053edc7( const tPreparedMissions& other );

@@ -5,6 +5,7 @@
 
 #include "unsorted/tOfficerSystem.h"
 #include "unsorted/fn_00510a85_object.h"
+#include "unsorted/tScienceOfficerSystem.h"
 
 // HYPOTHESIS: the class is unknown; its slot 34, +0x38 and +0x3c are a ship system's and the
 // byte at +0xb0 is the first after an officer system.
@@ -25,4 +26,12 @@ char fn_0043c91c_owner::fn_0043c91c()
 		g_p0096d5d8->fn_00510a85(15);
 	field_3c = 3.0f;
 	return field_b0;
+}
+
+// FUNCTION: STARFLEETOP 0x0043c955
+float tScienceOfficerSystem::fn_0043c955()
+{
+	if (field_b0)
+		return field_bc;
+	return 0.0f;
 }

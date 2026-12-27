@@ -405,8 +405,8 @@ float tHelmOfficerSystem::vfunction72()
 }
 
 // HYPOTHESIS: takes what the manoeuvre under way costs out of an amount, and returns the rest.
-// HYPOTHESIS: not exact: the original loads the zero from memory and subtracts in place, where this
-// gives fldz and an extra copy on the x87 stack.
+// HYPOTHESIS: not exact: the original subtracts in place, where this makes a copy on the x87 stack.
+// With a return in all three branches every instruction matches, but the last return moves up.
 // FUNCTION: STARFLEETOP 0x0043c076
 float tHelmOfficerSystem::vfunction76(float param_1, float param_2)
 {
@@ -420,7 +420,7 @@ float tHelmOfficerSystem::vfunction76(float param_1, float param_2)
 			field_3c = 0.0f;
 		}
 		else if (param_1 < field_3c && field_ed)
-			param_1 = 0.0f;
+			return 0.0f;
 		else
 			param_1 -= field_3c;
 	}

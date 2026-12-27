@@ -64,6 +64,10 @@ public:
 	// HYPOTHESIS: called while m_24 is still an index into m_28; its result, if any, is ignored.
 	void fn_005d6258();
 	void fn_005d63de();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )	// MATCH-ONLY: see Common/Thread/Thread.h
+	// HYPOTHESIS: an operation's answer, like the ones below; only its address is taken (0x005d4ee3).
+	void fn_005d6173( WONAPI::SmartPtr< WONAPI::AsyncOp > operation );
+#endif
 	void fn_005d6553( fn_005d6617_pointer operation );
 	void fn_005d6872( WONAPI::SmartPtr< fn_005d6967_object > operation );
 

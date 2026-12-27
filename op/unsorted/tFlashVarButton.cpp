@@ -35,3 +35,8 @@ void tFlashVarButton::vfunction43( tPoint pt )
 	flasher->vfunction2( false );
 	tVariableBtn::vfunction43( pt );
 }
+
+// The adjustor thunks of the deleting destructor, in the other bases' vftables.
+// FUNCTION: STARFLEETOP 0x004cad07 ??_EtFlashVarButton@@WBBA@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004cad12 ??_EtFlashVarButton@@WBKA@AEPAXI@Z

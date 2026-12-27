@@ -1,6 +1,7 @@
 // Unit:      unsorted/fn_00407D98.cpp
 
 #include "unsorted/fn_00407d98_Object.h"
+#include "unsorted/fn_004026ec_Dest.h"
 
 
 
@@ -47,6 +48,42 @@ long fn_00407d98_Object::fn_00407d98( fn_00407e2a_Object* object )
 		return object->fn_00407e2a( m_18 );
 	else
 		return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00407db2
+void fn_004026ec_Dest::fn_00407db2(int v)
+{
+	((fn_00407db2_Object*)this)->m_654 = v;
+}
+
+// FUNCTION: STARFLEETOP 0x00407dbf
+void fn_004026ec_Dest::fn_00407dbf(int v)
+{
+	((fn_00407db2_Object*)this)->m_658 = v;
+}
+
+// FUNCTION: STARFLEETOP 0x00407dcc
+void fn_004026ec_Dest::fn_00407dcc(int v)
+{
+	((fn_00407db2_Object*)this)->m_65c = v;
+}
+
+// FUNCTION: STARFLEETOP 0x00407dd9
+void fn_004026ec_Dest::fn_00407dd9(int v)
+{
+	((fn_00407db2_Object*)this)->m_660 = v;
+}
+
+// FUNCTION: STARFLEETOP 0x00407de6
+void fn_004026ec_Dest::fn_00407de6(int v)
+{
+	((fn_00407db2_Object*)this)->m_664 = v;
+}
+
+// FUNCTION: STARFLEETOP 0x00407df3
+void fn_004026ec_Dest::fn_00407df3(int v)
+{
+	((fn_00407db2_Object*)this)->m_668 = v;
 }
 
 // FUNCTION: STARFLEETOP 0x00407e00

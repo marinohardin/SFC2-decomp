@@ -37,24 +37,39 @@ struct fn_0068bb30_State
 class tTextLine : public tHTMLLine
 {
 public:
+#ifdef TTEXTLINE_NOTHROW_CONSTRUCTOR
+	// MATCH-ONLY: 0x0068d900 has no unwinding state for this constructor, as where its body is seen.
+	tTextLine( int a, short b ) throw();
+#else
 	tTextLine( int a, short b );
+#endif
 	virtual ~tTextLine();
-	virtual void vfunction4( int a );	// 0x0068ef10
+	virtual void vfunction4( short a );	// 0x0068ef10
 	virtual void vfunction5( tSurface *surface, tPoint *point, const tRect *area, bool whole );	// 0x0068c260
 	virtual short vfunction6( tPoint point );	// 0x0068c7e0
 	virtual int vfunction7( const tString &a );	// 0x0068c890
 	virtual void vfunction8( int a );	// 0x0068bb10
+#ifdef THTMLLINE_SHORT_LINK	// MATCH-ONLY: see unsorted/tHTMLLine.h
+	virtual void vfunction9( int a, short b, tString &c );
+#else
 	virtual void vfunction9( int a, int b, tString &c );	// 0x0068bfd0
+#endif
 	virtual void vfunction10( std::vector<tHTMLLine*> *lines, unsigned int width );	// 0x0068c4a0
 	tTextLine *fn_0068bb90( unsigned char flags );
 	void fn_0068bc40( int a, int b );
 	void fn_0068bd70();	// HYPOTHESIS: measures the line again after its segments changed
-	void fn_0068bdb0( tTextSegment *segment, int b );	// HYPOTHESIS: appends the segment
+	// HYPOTHESIS: appends the segment; one that does not fit goes to a new line, which is returned
+	// (0 otherwise).
+	tTextLine *fn_0068bdb0( tTextSegment *segment, int b );
 	tTextLine *fn_0068c0f0( int a );	// HYPOTHESIS: makes an empty line with this one's settings
+	// HYPOTHESIS: appends the character; it always returns 0, and the type is taken from fn_0068bdb0.
+	tTextLine *fn_0068c140( unsigned short c, const fn_0068bb30_State *state );
 
+#ifndef THTMLLINE_COMMON_MEMBERS	// MATCH-ONLY: see unsorted/tHTMLLine.h
 	char field_04;
 	unsigned short field_06;	// HYPOTHESIS: the height
 	unsigned short field_08;	// HYPOTHESIS: the width of the segments
+#endif
 	int field_0c;
 	// HYPOTHESIS: the line's segments, which it owns; the last one is used as a tTextSegment.
 	std::vector<tTextSegment *> field_10;

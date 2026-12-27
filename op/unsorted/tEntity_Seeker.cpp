@@ -103,6 +103,232 @@ void* tEntity_Seeker::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
+#include "unsorted/tFx_Base.h"
+#include "unsorted/tIndividualShipSystem.h"
+
+void fn_007364c0(char *aDest, const char *aSource);
+extern const char g_007983a4[];	// the race letters, by the ship's race
+extern char g_0083a3e0[];
+extern int g_00855ff0[];
+extern int g_00856028[];
+
+// Overrides tEntity_Weapon's slot 66: sets the seeker's lifetime, model name, speed and health by
+// its type, then places it at its hardpoint and points it at the target.
+// FUNCTION: STARFLEETOP 0x0041e0c9
+char tEntity_Seeker::vfunction67(int a1, int a2, int a3, int a4, char a5, int *a6, char a7, float a8)
+{
+	tEntity_Weapon::vfunction67(a1, a2, a3, a4, a5, a6, a7, a8);
+	field_0x1d8 = (unsigned char)a7;
+	if (field_0x1d8 == 5)
+		field_0x1d8 = 0;
+	fProperties |= 3;
+	field_0x264 = 0.0f;
+	tPhysicalEntity *ship = (tPhysicalEntity *)g_008e1060.fn_0042496f(field_0x1c4);
+	tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(fTargetID);
+	char race = g_007983a4[((tObject_0042496f *)ship)->field_0x86c];
+	int type;
+	switch (*(int *)&field_0x1bc[0])
+	{
+	case 0:
+		field_0x1e8 = 31.0 * (1.0 / 36.0);
+		fn_007364c0((char *)&field_0x11c, "Plasma");
+		field_0x260 = 360.0f;
+		if (a8 == 0.0f)
+		{
+			field_0x268 = field_0x270 = 0x1900;
+			field_0x27c = 1;
+		}
+		else
+			field_0x268 = field_0x270 = (int)(a8 * 128.0f);
+		break;
+	case 2:
+		field_0x1e8 = 21.0 * (1.0 / 36.0);
+		fn_007364c0((char *)&field_0x11c, "Plasma");
+		field_0x260 = 360.0f;
+		if (a8 == 0.0f)
+		{
+			field_0x268 = field_0x270 = 0xa00;
+			field_0x27c = 1;
+		}
+		else
+			field_0x268 = field_0x270 = (int)(a8 * 128.0f);
+		break;
+	case 3:
+	case 4:
+		field_0x1e8 = 16.0 * (1.0 / 36.0);
+		fn_007364c0((char *)&field_0x11c, "Plasma");
+		field_0x260 = 360.0f;
+		if (a8 == 0.0f)
+		{
+			field_0x268 = field_0x270 = 0xa00;
+			field_0x27c = 1;
+		}
+		else
+			field_0x268 = field_0x270 = (int)(a8 * 128.0f);
+		break;
+	case 5:
+	case 0x28:
+		field_0x1e8 = 16.0 * (1.0 / 36.0);
+		fn_007364c0((char *)&field_0x11c, "Plasma");
+		field_0x260 = 360.0f;
+		if (a8 == 0.0f)
+		{
+			field_0x268 = field_0x270 = 0x500;
+			field_0x27c = 1;
+		}
+		else
+			field_0x268 = field_0x270 = (int)(a8 * 128.0f);
+		break;
+	case 6:
+		field_0x1e8 = 3.1 * (1.0 / 5.0);
+		fn_007364c0((char *)&field_0x11c, "Plasma");
+		field_0x260 = 400.0f;
+		if (a8 == 0.0f)
+		{
+			field_0x268 = field_0x270 = 0xf00;
+			field_0x27c = 1;
+		}
+		else
+			field_0x268 = field_0x270 = (int)(a8 * 128.0f);
+		break;
+	case 1:
+	case 7:
+		field_0x1e8 = 26.0 * (1.0 / 36.0);
+		fn_007364c0((char *)&field_0x11c, "Plasma");
+		field_0x260 = 360.0f;
+		if (a8 == 0.0f)
+		{
+			field_0x268 = field_0x270 = 0xf00;
+			field_0x27c = 1;
+		}
+		else
+			field_0x268 = field_0x270 = (int)(a8 * 128.0f);
+		break;
+	case 0x25:
+	case 0x26:
+	case 0x27:
+	case 0x29:
+	case 0x2a:
+	case 0x2b:
+	case 0x2c:
+	case 0x2d:
+	case 0x2e:
+	case 0x30:
+		fn_007364c0((char *)&field_0x11c, "Drone");
+		field_0x1d8 = 0;
+		type = (unsigned char)a5;
+		if (a7 == 2)
+			field_0x260 = 320.0f;
+		else if (a7 == 1)
+			field_0x260 = 240.0f;
+		else
+			field_0x260 = 160.0f;
+		field_0x1e8 = g_00855ff0[type];
+		field_0x268 = field_0x270 = g_00856028[type];
+		break;
+	case 0x2f:
+		field_0x1e8 = 0.1f;
+		fn_007364c0((char *)&field_0x11c, "Drone");
+		field_0x1d8 = 0;
+		type = (unsigned char)a5;
+		if (a7 == 2)
+			field_0x260 = 320.0f;
+		else if (a7 == 1)
+			field_0x260 = 240.0f;
+		else
+			field_0x260 = 160.0f;
+		field_0x268 = field_0x270 = g_00856028[type];
+		break;
+	case 0x17:
+	case 0x18:
+	case 0x19:
+	case 0x1a:
+	case 0x1b:
+		field_0x1e8 = 1.0;
+		field_0x260 = 12500.0f;
+		fProperties &= ~2;
+		field_0x268 = 0x2000;
+		break;
+	case 0xf:
+	case 0x10:
+	case 0x11:
+		field_0x1e8 = 10000.0;
+		field_0x260 = 5000.0f;
+		fProperties &= ~2;
+		field_0x268 = 0x2000;
+		break;
+	case 0x15:
+	case 0x16:
+		field_0x1e8 = 10000.0;
+		field_0x260 = 10000.0f;
+		fProperties &= ~2;
+		field_0x268 = 0x2000;
+		field_0x270 = (int)a8;
+		break;
+	case 0x12:
+		field_0x1e8 = 3.0;
+		field_0x260 = 1500.0f;
+		((vfunction33_result *)this)->fn_00410243(ship->fTeam, 0);
+		break;
+	case 0x31:
+		field_0x1e8 = 0.25;
+		*(char *)&field_0x11c = race;
+		field_0x260 = 60.0f;
+		fn_007364c0((char *)&field_0x11c + 1, g_0083a3e0);
+		field_0x268 = field_0x270 = 0x180;
+		break;
+	case 0x32:
+	case 0x33:
+	case 0x34:
+		field_0x1e8 = 3.0;
+		*(char *)&field_0x11c = race;
+		field_0x260 = 60.0f;
+		fn_007364c0((char *)&field_0x11c + 1, g_0083a3e0);
+		field_0x268 = field_0x270 = 0x180;
+		break;
+	default:
+		field_0x1e8 = 10.0;
+		field_0x260 = 100.0f;
+		break;
+	}
+	if (field_0x1f0)
+		fRadius = ((tFx_Base *)field_0x1f0)->vfunction14() + 1.0f;
+	else
+		fRadius = 1.0f;
+	if (ship == 0)
+	{
+		vfunction5();
+		return 1;
+	}
+	tPoint3 point;
+	ship->vfunction28(true)->mTransform(point, field_0x1cc);
+	fCurrPos = fLastPos = point;
+	if (target)
+	{
+		tPoint3 centre;
+		centre = target->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), true);
+		fDirection = centre - point;
+		fDirection.mNormalize();
+	}
+	else
+	{
+		tPoint3 direction = ship->fn_00413bc1();
+		if (*(int *)&field_0x1bc[0] != 0x33)
+		{
+			fDirection.x = direction.x;
+			fDirection.y = direction.y;
+			fDirection.z = direction.z;
+		}
+		else
+		{
+			fDirection.x = direction.x * -1.0f;
+			fDirection.y = direction.y * -1.0f;
+			fDirection.z = direction.z * -1.0f;
+		}
+	}
+	return 1;
+}
+
 // FUNCTION: STARFLEETOP 0x0041e627
 bool tEntity_Seeker::vfunction31()
 {

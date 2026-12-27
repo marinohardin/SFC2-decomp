@@ -72,38 +72,159 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 
 
 #include "unsorted/fn_005f3c4f_tree.h"
+#include "unsorted/fn_0042a3f3_object.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_00557334_map.h"
+#include "unsorted/fn_005598e2_tree.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tAuctionItem.h"
+#include "unsorted/tMetaClientShipPanelCreator.h"	// tMetaClientShipPanel
+#include "unsorted/tObject_0092deb4.h"
 
+// MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
 
+// The SDK's inline tOptex destructor, the body unsorted/tClientCharacter.cpp claims (0x004296c8).
+// MATCH-ONLY: the SDK declares no throw(); the original sets no unwind state before the call.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
 
+// MATCH-ONLY: the casts name the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0042C000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
+template<> inline tAccessPointer< tMetaMapHex, tSingleAccessWrapper< tMetaMapHex > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast< tAccessPointer_0060422e* >( this )->Done();
+}
 
+// Passes slot 20 whether the character's hex lists the character's number (or the character's own
+// test holds) and has a planet or a star base, and 0x0042a3f3 says no.
+// HYPOTHESIS: the map's value is an integer word, as in 0x005b8bb0.
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) and the iterator's increment
+// (0x0052e144) by their one symbol; 0x0042a3f3 is claimed as void, but this caller tests al.
+// FUNCTION: STARFLEETOP 0x005f395e
+void tMetaClientShipPanel::fn_005f395e()
+{
+	tOptex::tGuard guard( &field_b8 );
 
+	bool (fn_0042a3f3_object::*test)() = (bool (fn_0042a3f3_object::*)()) &fn_0042a3f3_object::FUN_0042a3f3;
+	fn_0042a480_object& character = (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2();
+	tMetaMapHex& hex = (tMetaMapHex&)*(tAccessPointer< int, int >&)character.FUN_0042ab08();
 
+	bool found = false;
+	for( std::map< int32, float >::iterator it = hex.fn_0053a2fc().begin(); it != hex.fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+	{
+		if( *(const int32*)&( *it ).second == character.FUN_0042aa4b() || character.FUN_0042a45f() )
+		{
+			found = true;
+		}
+	}
 
+	fn_slot20( !( ( (fn_0042a3f3_object*)&character )->*test )() && found && ( hex.fn_0053a33c() > 0 || hex.fn_0053a35c() > 0 ) );
+}
 
+// Stores the ships of the answer into the wrapped tree.
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709) and operator* (0x00604259) by their one
+// symbol; the container's inline assignment hands the tree to its own (0x005f3bbb).
+// FUNCTION: STARFLEETOP 0x005f3a83
+void tMetaClientShipPanel::fn_005f3a83( const fn_00556ab0_Member* ships )
+{
+	tOptex::tGuard guard( &field_b8 );
 
+	(fn_00556ab0_Member&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)field_17c ).Lock() = *ships;
+}
 
+// Stores the item bid on among the panel's ships, or erases it when the answer's number is 3.
+// MATCH-ONLY: the casts name the map's functions by the class they are claimed with.
+// FUNCTION: STARFLEETOP 0x005f3afb
+void tMetaClientShipPanel::fn_005f3afb( const tAuctionItem* item, int result )
+{
+	tOptex::tGuard guard( &field_b8 );
 
+	if( item->fn_005455b7().IsValid() )
+	{
+		if( result == 3 )
+		{
+			( (fn_00557334_map&)field_168 ).fn_005f3ce1( item->fn_005455b7() );
+		}
+		else
+		{
+			( (fn_00557334_map&)field_168 ).fn_00557334( item->fn_005455b7() ) = *item;
+		}
+		fn_005f2ea0();
+	}
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the library's at() of a vector of 16-byte elements, taken to be the panel's
+// vector of database IDs.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005f3b8e
+template<> std::vector<nDatabase::tID>::reference std::vector<nDatabase::tID>::at( size_type _P )
+{
+	if( size() <= _P )
+		_Xran();
+	return ( *( begin() + _P ) );
+}
+// MATCH-ONLY: exists only to make this unit emit the function above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005f3b8e( std::vector<nDatabase::tID>* v )
+{
+	v->at( 0 );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x005f3bbb
 fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
@@ -118,6 +239,14 @@ fn_00556ae8_tree& fn_00556ae8_tree::operator=( const fn_00556ae8_tree& other )
 	return *this;
 }
 
+// HYPOTHESIS: a map's operator[] over that tree; the node's value is the key and an integer.
+// FUNCTION: STARFLEETOP 0x005f3bf1
+int& fn_005f3dfb_tree::fn_005f3bf1( const nDatabase::tID& key )
+{
+	fn_005f3dfb_result r = fn_005f3dfb( std::pair<nDatabase::tID, int>( key, 0 ).first );
+	return *(int*)( (char*)r.first.node + 0x1c );
+}
+
 // FUNCTION: STARFLEETOP 0x005f3c4f
 void fn_005f3c4f_tree::fn_005f3c4f()
 {
@@ -126,6 +255,23 @@ void fn_005f3c4f_tree::fn_005f3c4f()
 	m_head = 0, m_size = 0;
 	::operator delete(m_nil);
 	m_nil = 0;
+}
+
+// HYPOTHESIS: the library's erase of a key: the equal range, its length, then the range erase.
+// MATCH-ONLY: the casts name the tree's lower bound and range erase by the classes they are
+// claimed with.
+// FUNCTION: STARFLEETOP 0x005f3ce1
+unsigned int fn_00557334_map::fn_005f3ce1( const nDatabase::tID& key )
+{
+	fn_00556ae8_tree::iterator last( (fn_00556ae8_tree::node*)m_0x00.fn_005f42c2( key ) );
+	fn_00556ae8_tree::iterator first( (fn_00556ae8_tree::node*)( (const fn_005598e2_tree&)m_0x00 ).fn_0056eeb2( key ) );
+	unsigned int count = 0;
+	{
+		for( fn_00556ae8_tree::iterator it = first; it != last; ( (fn_00557011_Iterator&)it ).fn_00557011() )
+			++count;
+	}
+	( (fn_00556ae8_tree&)m_0x00 ).erase( first, last );
+	return count;
 }
 
 // HYPOTHESIS: the library's tree range erase; 0x005f410b erases a subtree and 0x005f3ea0 one

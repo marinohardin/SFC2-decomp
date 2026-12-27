@@ -4,6 +4,7 @@
 
 #include "unsorted/fn_005fb14e_tree.h"
 #include "unsorted/fn_0045cabb_map.h"
+#include "unsorted/fn_005fb3df_tree.h"
 
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types.
 // HYPOTHESIS: key and value are int; the insert it calls (0x0057f946) does not tell 4-byte types apart.
@@ -627,7 +628,7 @@ void FUN_005fba36( const std::pair<const std::string*, const std::string*>& stri
 
 // HYPOTHESIS: as for 0x005fba36, the first argument holds the first and past-the-end string at
 // +0 and +4; it is written as a pair of pointers.
-// Unclaimed: 0x005fba75 calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fba75
 const std::string* FUN_005fba75( const std::pair<const std::string*, const std::string*>& strings, const std::string& value )
 {
 	return std::find( strings.first, strings.second, value );
@@ -644,19 +645,6 @@ namespace std
 void _Construct( std::pair<const std::string, int> *_P, const std::pair<const std::string, int>& _V )
 {
 	new ((void *)_P) fn_0055fe12_value( (const fn_0055fe12_value&)_V );
-}
-}
-
-// MATCH-ONLY: the library's _Construct for the node value of the map of vectors (0x005fb06b),
-// written out so that it has source lines here, as for 0x005fba9d.
-// HYPOTHESIS: the pair is std::map<int, std::vector<std::string> >'s value; 0x0046180d is the vector's
-// copy constructor.
-namespace std
-{
-// FUNCTION: STARFLEETOP 0x005fbaca
-void _Construct( std::pair<const int, std::vector<std::string> > *_P, const std::pair<const int, std::vector<std::string> >& _V )
-{
-	new ((void *)_P) std::pair<const int, std::vector<std::string> >( _V );
 }
 }
 

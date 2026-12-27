@@ -144,8 +144,8 @@ void fn_emit_0072c080( fn_0072c080_wrapper* wrapper )
 #include "unsorted/fn_0072b7c0_tree.h"
 #include "unsorted/fn_0072d250_type.h"
 
-// MATCH-ONLY: the library member claimed at 0x0072b7c0, by a name of its own: named as the library's, VC6 would emit a second copy here.
-struct fn_0072b7c0_owner { fn_0072b7c0_tree::iterator fn_0072b7c0( fn_0072b7c0_tree::iterator _P ); };
+
+
 
 struct fn_0072c210_impl : public fn_0072b7c0_tree
 {
@@ -193,26 +193,26 @@ void fn_0072c210_tree::fn_0072c210()
 	((fn_0072c210_impl *)this)->destroy();
 }
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420: 4 bytes, of unknown type,
-// with its destructor at 0x00722c10. The symbol table gives that _Destroy the name of 0x0072a7e0,
-// whose elements have another destructor (0x00729470), so 0x0072c2d0 waits for its correction.
-class fn_0072c2d0_elem
-{
-public:
-	~fn_0072c2d0_elem();
+#include "unsorted/fn_0072c2d0_elem.h"
+#include "unsorted/fn_0072c5a0_elem.h"
 
-	int f00;
-};
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072d340; its type and size are not
-// known.
-class fn_0072c5a0_elem
-{
-public:
-	~fn_0072c5a0_elem();
 
-	int f00;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the vector whose _Destroy is 0x0072a7e0: 4-byte elements of unknown type, destroyed by
 // 0x00729470. fn_0072A000.cpp claims that _Destroy for the object directory's vector of packets;

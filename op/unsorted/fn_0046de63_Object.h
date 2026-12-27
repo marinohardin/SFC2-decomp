@@ -11,10 +11,27 @@ class fn_0046de63_Object
 {
 public:
 	virtual ~fn_0046de63_Object();
+#ifdef FN_0046DE63_EXPANDED	// MATCH-ONLY: const gives the copy such a unit emits a name of its own
+	void fn_0046de63() const;
+#else
 	void fn_0046de63();
+#endif
+#ifdef TELEMENT_006DBC40_COPY	// MATCH-ONLY: declared only for the unit of 0x006dcd00, which calls it
+	fn_0046de63_Object* fn_006dcde0();	// HYPOTHESIS: takes a reference and returns the object
+#endif
 
 private:
 	LONG fRefCount;
 };
+
+#ifdef FN_0046DE63_EXPANDED	// MATCH-ONLY: the body of 0x0046de63, for a unit whose original expands it
+inline void fn_0046de63_Object::fn_0046de63() const
+{
+	if( ::InterlockedDecrement( const_cast< LONG* >( &fRefCount ) ) <= 0 )
+	{
+		delete const_cast< fn_0046de63_Object* >( this );
+	}
+}
+#endif
 
 #endif

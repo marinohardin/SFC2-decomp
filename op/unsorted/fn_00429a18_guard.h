@@ -3,11 +3,17 @@
 //	MATCH-ONLY: tOptex::tGuard and tOptex under names of their own, for the units built for speed
 //	whose functions expand the SDK's ~tGuard and ~tOptex. The one copy the game kept of each
 //	(0x00429a18, 0x004296c8) is built for size; under the SDK's names these units would emit a
-//	second, different copy. A unit defines tOptex::Leave before it uses the guard.
+//	second, different copy. A unit defines tOptex::Leave before it uses the guard. One whose guards
+//	expand tOptex::Enter while other functions call it (0x00429717) names in GUARD_ENTER_OPTEX a
+//	class of its own that adds only the expanded Enter to tOptex.
 #if !defined( fn_00429a18_guard_h )
 #define fn_00429a18_guard_h
 
 #include "Common/Thread/Optex.h"
+
+#ifndef GUARD_ENTER_OPTEX
+#define GUARD_ENTER_OPTEX tOptex
+#endif
 
 class fn_00429a18_guard
 {
@@ -29,7 +35,7 @@ public:
 	void Enter()
 	{
 		fNeedToLeave = true;
-		fOptex->Enter();
+		static_cast< GUARD_ENTER_OPTEX* >( fOptex )->Enter();
 	}
 
 	void Leave()

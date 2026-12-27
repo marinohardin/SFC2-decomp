@@ -23,6 +23,12 @@ void tQuickTipMgr_SFC::fn_004c79e6()
 	field_4 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x004c79eb
+tQuickTipMgr_SFC::tQuickTipMgr_SFC()
+{
+	field_4 = 0;
+}
+
 // FUNCTION: STARFLEETOP 0x004c79f8
 // FUNCTION: STARFLEETOP 0x004c7a14
 tQuickTipMgr_SFC::~tQuickTipMgr_SFC()

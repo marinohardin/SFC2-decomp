@@ -87,8 +87,14 @@ public:
 	// body at 0x00445573: tShipSystemMask's constructor (0x004454c1) news 0x124 bytes and
 	// calls it.
 	tOfficerList();
+	// The original declares no copy constructor and no destructor: the ones at 0x00427fb2 and
+	// 0x00428096 are the compiler's own (the destructor stores no vftable).
+	// MATCH-ONLY: declared all the same where SFCOP_OFFICER_IMPLICIT is not defined, so that
+	// only the unit that claims them, unsorted/fn_00427382.cpp, emits a copy.
+#if !defined( SFCOP_OFFICER_IMPLICIT )
 	tOfficerList( const tOfficerList& source );
 	virtual	~tOfficerList();
+#endif
 
 	// 0x004526cb: copies the seven officers, not tStreamable's members.
 	tOfficerList& operator=( const tOfficerList& source );
@@ -98,12 +104,9 @@ public:
 	// HYPOTHESIS: slot 3 (0x00452744), true when any officer's string is not empty.
 	virtual	bool vfunction4();
 
-	// MATCH-ONLY: raw storage for seven tOfficer, copied element by element in the constructor;
-	// the original's array member has no source form that VC6 copies inline. The original's
-	// tOfficer field_0xc[7] needs the default constructor's body (0x00445573) to be empty,
-	// in a unit this header's lane does not own.
-	// MATCH-ONLY: 0x00445573's unit asks for the original's array, whose construction is the
-	// compiler's vector constructor; the layout is the same.
+	// The original's member is the array. MATCH-ONLY: raw storage of the same layout except in the
+	// units that ask for the array: 0x00445573's, whose construction of it is the compiler's vector
+	// constructor, and unsorted/fn_00427382.cpp, whose copy and destruction are the compiler's.
 #ifdef SFCOP_OFFICER_ARRAY
 	tOfficer	field_0xc[7];
 #else

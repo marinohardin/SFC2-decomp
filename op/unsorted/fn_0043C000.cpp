@@ -23,6 +23,15 @@ extern float g_0090bee0;
 extern double g_0090bef0;
 void fn_004cbd87(const char* spec, int index, tString& result);
 
+// HYPOTHESIS: ends a running manoeuvre at the next step (the members are tHelmOfficerSystem's).
+// FUNCTION: STARFLEETOP 0x0043c0f2
+void tObject_0043c0f2::fn_0043c0f2()
+{
+	tHelmOfficerSystem *helm = (tHelmOfficerSystem *)this;
+	if (helm->field_ed)
+		helm->field_e8 = helm->field_e4;
+}
+
 // HYPOTHESIS: steps the manoeuvre 0x0043bdb6 starts by the elapsed time: field_ec while it
 // charges, field_ed while it runs. A failed roll breaks the ship down.
 // FUNCTION: STARFLEETOP 0x0043c108

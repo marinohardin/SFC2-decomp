@@ -13,6 +13,8 @@ public:
     // body at 0x00439cf3: stores the first argument at +0x2c and the second at +0x28.
     // HYPOTHESIS: the argument types, as in tEngineGroupSystem.
     tHullGroupSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
+    // 0x00439e55 stores the vftable and jumps to the base's destructor.
+    virtual ~tHullGroupSystem();
 
     // The constructor makes these from the records of param_3 and stores null where there is none.
     tRepairableShipSystem* field_58;

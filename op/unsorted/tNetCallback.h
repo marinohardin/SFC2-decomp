@@ -14,6 +14,7 @@ public:
 
 // MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
 // FUNCTION: STARFLEETOP 0x00430c59
+// FUNCTION: STARFLEETOP 0x00430c52
 inline tNetCallback::~tNetCallback()
 {
 }

@@ -3,6 +3,10 @@
 // HYPOTHESIS: the inline members of tOptex as the SDK's units expand them. The game's own copy of
 // CommonConstructor (0x00429403) is claimed in unsorted/fn_00429000.cpp.
 
+#ifndef OPTEX_FILE	// MATCH-ONLY: set by a unit whose original names the file otherwise in the check below
+#define OPTEX_FILE ".\\Thread\\Optex.cpp"
+#endif
+
 inline void tOptex::SetSpinCount( int32u spinCount )
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
@@ -36,7 +40,7 @@ inline void tOptex::CommonConstructor( tThreadState::eUse use, int32u spinCount,
 		// listing build, which must open the file it names.
 		if( !(sysInfo.dwNumberOfProcessors > 0) )
 		{
-			nException::tValidationFailed failed( "sysInfo.dwNumberOfProcessors > 0", ".\\Thread\\Optex.cpp", 148 );
+			nException::tValidationFailed failed( "sysInfo.dwNumberOfProcessors > 0", OPTEX_FILE, 148 );
 			failed.ReportException();
 		}
 

@@ -36,6 +36,7 @@ public:
 class twView3DMgrDLL : public tView3DMgr
 {
 public:
+	twView3DMgrDLL();    // 0x00435af6
 	virtual iTruth mIsValid( void );    // slot 1, 0x004350bb
 	virtual iTruth mIsReady( void );    // slot 2, 0x004350bb
 	virtual void mActivate( void );    // slot 4, 0x006a65d0

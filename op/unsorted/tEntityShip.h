@@ -36,6 +36,9 @@ public:
 	virtual void vfunction63();
 	virtual float vfunction72();
 	virtual float vfunction95();
+	// Slots 69 and 89 (0x00455083, 0x004550d5), with the base's signatures.
+	virtual float vfunction70();
+	virtual float vfunction90(float param_1, int param_2);
 	// Slot 38's override (0x004550e7), with the base's signature.
 	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
@@ -110,9 +113,19 @@ public:
 	// HYPOTHESIS: a rotation; tTractorPanel's constructor (0x00492f2f) shows it plus one under the
 	// name "mTractorRotate", and field_c4's value under "mTractorPower".
 	int field_14c;
+#ifdef tTractorSystem_ALLOCATED_SIZE
+	// MATCH-ONLY: 0x00449080 allocates 0x158 bytes. Only its unit sets the switch, so that the
+	// many other units that include this header see no change.
+	// HYPOTHESIS: eight more bytes at the end; no use of them is known.
+	char pad150[0x158 - 0x150];
+#endif
 };
+#ifdef tTractorSystem_ALLOCATED_SIZE
+typedef char tTractorSystem_size_is_0x158[ sizeof( tTractorSystem ) == 0x158 ? 1 : -1 ];
+#else
 // HYPOTHESIS: the size (8-byte aligned).
 typedef char tTractorSystem_size_is_0x150[ sizeof( tTractorSystem ) == 0x150 ? 1 : -1 ];
+#endif
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
 // three floats from it, at 0x18, 0x1c and 0x20.
@@ -344,7 +357,9 @@ public:
 	virtual void *vfunction147(int aIndex);
 	virtual void vfunction148();
 	// HYPOTHESIS: takes a float (0x004432c7 passes its argument on).
-	virtual void vfunction149(float aValue); virtual void vfunction150();
+	virtual void vfunction149(float aValue);
+	// HYPOTHESIS: returns an integer 0x00414f41 passes on.
+	virtual int vfunction150();
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();
@@ -378,6 +393,9 @@ public:
 	int fn_00428bda(int aID, int aTargetID);
 	// HYPOTHESIS: the same kind for a direction; 0x0051bccb hands the result to 0x0051a0b1.
 	int fn_00428bf7(tAngle aDirection);
+#ifdef fn_004288d1_Object_fn_00428bcc_member	// MATCH-ONLY: for 0x00519c02, which loads this object into ecx for the call; 0x00428bcc is claimed as a free __stdcall function
+	tAngle *fn_00428bcc(int index);
+#endif
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's

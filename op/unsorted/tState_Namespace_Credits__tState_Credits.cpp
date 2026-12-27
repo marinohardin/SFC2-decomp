@@ -19,6 +19,9 @@ void *fn_0046a755();
 void fn_0046aa58();
 void fn_004d3306( long arg1 );
 
+// The name of the screen.
+extern char g_00844600[];
+
 namespace tState_Namespace_Credits
 {
 
@@ -44,6 +47,12 @@ public:
     tString field_1c;
     int field_44;    // what 0x0046a5cd returned
 };
+
+// FUNCTION: STARFLEETOP 0x00461946
+char *tState_Credits::vfunction13()
+{
+    return g_00844600;
+}
 
 // FUNCTION: STARFLEETOP 0x0046194c
 bool tState_Credits::vfunction2()

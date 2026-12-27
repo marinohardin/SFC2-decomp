@@ -19,7 +19,7 @@ public:
 		m_00( a ), m_04( 0 ), m_08( 0 ), m_0c( 0 )
 	{
 	}
-	void fn_0042b0fd( nDatabase::tID *a, nDatabase::tID *b );
+	nDatabase::tID *fn_0042b0fd(nDatabase::tID *a, nDatabase::tID *b );
 	void fn_0042add2( const nDatabase::tID &id );
 	void fn_0053f46d( const nDatabase::tID *first, const nDatabase::tID *last );
 	void fn_0053f5d9( nDatabase::tID *pos, const nDatabase::tID *first, const nDatabase::tID *last );

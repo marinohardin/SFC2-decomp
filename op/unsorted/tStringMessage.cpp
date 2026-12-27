@@ -1,6 +1,14 @@
 //	tStringMessage.cpp: tStringMessage, a line of text in a message log.
 
+#define TSTRINGMESSAGE_ON_TLOGMESSAGE 1	// MATCH-ONLY: see the header
 #include "unsorted/tStringMessage.h"
+
+// FUNCTION: STARFLEETOP 0x0060cdbd
+tStringMessage::tStringMessage(int kind, tString &text)
+{
+    field_0C = kind;
+    m_14 = text;
+}
 
 // FUNCTION: STARFLEETOP 0x0060ce20
 void tStringMessage::vfunction4(void *aStream, unsigned aMode)

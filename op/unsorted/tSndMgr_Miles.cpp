@@ -262,11 +262,6 @@ void fn_0050feb2( tBasicFile *param_1, unsigned short param_2 );
 
 
 
-// The SDK's inline destructor, which Common/Callback.h leaves to the units.
-template< typename tnResult >
-inline tCallback<tnResult>::~tCallback()
-{}
-
 // FUNCTION: STARFLEETOP 0x0050ebcf
 tSndMgr_Miles::tSndMgr_Miles()
 {
@@ -298,10 +293,16 @@ tSndMgr_Miles::tSndMgr_Miles()
 	memset( field_10, 0, sizeof( field_10 ) );
 }
 
+// The SDK's inline destructor, which Common/Callback.h leaves to the units.
+// FUNCTION: STARFLEETOP 0x0050ed52
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
 // The deleting destructor of tCallback<long>.
 // FUNCTION: STARFLEETOP 0x0050ed59 ??_G?$tCallback@J@@UAEPAXI@Z
 
-// MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
+// MATCH-ONLY: serves the functions above, which VC6 emits with the class's vftable.
 template class tCallback< long >;
 
 // FUNCTION: STARFLEETOP 0x0050ed7a

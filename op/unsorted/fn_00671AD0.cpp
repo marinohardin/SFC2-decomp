@@ -60,3 +60,21 @@ void tConnectManager::fn_00671c80( tNotifiee *aNotifiee, const char *aName )
 			( (tConnector *)(*it).second )->fn_00401038( (long)aNotifiee );
 	}
 }
+
+// HYPOTHESIS: the same map by the type of what it holds, which gives its insert a name of its own.
+typedef std::map<tString, tConnector *, less_ss> fn_00671d80_map;
+
+// MATCH-ONLY: declared as a specialization, so that VC6 calls it (0x006722c0) and emits no copy of it.
+template<> fn_00671d80_map::_Imp::_Pairib fn_00671d80_map::_Imp::insert( const value_type& _V );
+
+// HYPOTHESIS: enters a connector in the map under its name, making the map first; the arguments are
+// the connector and its name, passed as longs by 0x004d3592.
+// HYPOTHESIS: 99.94%; every byte agrees and only the name of the insert at 0x006722c0 differs. The
+// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
+// FUNCTION: STARFLEETOP 0x00671d80
+void fn_00671d80( long arg1, long arg2 )
+{
+	if ( !g_00c68b98 )
+		g_00c68b98 = (tObject_00c68b98 *)new fn_00c68b98_map;
+	( *(fn_00671d80_map *)g_00c68b98 )[ (const char *)arg2 ] = (tConnector *)arg1;
+}

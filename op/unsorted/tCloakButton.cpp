@@ -20,6 +20,18 @@ void tCloakButton::vfunction2( bool on )
 	tFlasher::vfunction2( on );
 }
 
+// MATCH-ONLY: a helper with no original address, never called. The constructor is not identified;
+// this makes VC6 emit the vftables, and with them the implicit destructor (0x004ca6da), the
+// deleting destructor (0x004ca6be) and its adjustor thunks (0x004cad1d, 0x004cad28).
+tCloakButton *mEmitCloakButton()
+{
+	return new tCloakButton;
+}
+
+// FUNCTION: STARFLEETOP 0x004ca6be ??_GtCloakButton@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004ca6da ??1tCloakButton@@UAE@XZ
+
 // FUNCTION: STARFLEETOP 0x004ca729
 void tCloakButton::vfunction37( tAsset *asset )
 {
@@ -89,3 +101,8 @@ void tCloakButton::vfunction43( tPoint pt )
 	else
 		cloak->vfunction62();
 }
+
+// The adjustor thunks of the deleting destructor, in the other bases' vftables.
+// FUNCTION: STARFLEETOP 0x004cad1d ??_EtCloakButton@@WBBA@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004cad28 ??_EtCloakButton@@WBIA@AEPAXI@Z

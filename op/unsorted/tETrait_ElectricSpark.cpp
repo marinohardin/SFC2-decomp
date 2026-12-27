@@ -13,8 +13,10 @@ void fn_005090c7(fn_0040ca18_viewer *param_1, tMatrix *param_2, tPoint3 *param_3
 
 extern double g_00c7c150;	// HYPOTHESIS: the game clock
 
+extern const char *g_0085ad90;	// HYPOTHESIS: the class name string pointer
+
 // FUNCTION: STARFLEETOP 0x005369be
-tETrait_ElectricSpark::tETrait_ElectricSpark()
+tETrait_ElectricSpark::tETrait_ElectricSpark() throw()
 {
 	field_10 = 1.0f;
 	field_14 = 0;
@@ -24,6 +26,12 @@ tETrait_ElectricSpark::tETrait_ElectricSpark()
 	field_4c = 1.0f;
 	field_50 = 0;
 	field_54 = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x005369f0
+const char *tETrait_ElectricSpark::vfunction6()
+{
+	return g_0085ad90;
 }
 
 // FUNCTION: STARFLEETOP 0x005369f6

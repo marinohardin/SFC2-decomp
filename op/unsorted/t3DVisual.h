@@ -45,6 +45,9 @@ public:
 	// HYPOTHESIS: slot +0x64 (0x00504078); declared non-virtual until slots +0x54 to +0x60 are
 	// known, so the derived classes' same-named members keep their symbols. Return type unread.
 	float vfunction26();
+	// HYPOTHESIS: a later slot (0x0042f30c), declared non-virtual for the same reason; five
+	// dword arguments of unread types.
+	bool fn_0042f30c(int param_1, int param_2, int param_3, int param_4, int param_5);
 
 	int m04;
 };

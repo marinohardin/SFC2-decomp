@@ -588,3 +588,12 @@ void fn_004bac62(tView3D *view)
 	view->mSetShadeMode(shadeMode);
 	view->mSetCameraMtx(gMatrix_0092f5b8);
 }
+
+// A position in texels as a texture coordinate, in a texture whose last texel is 255.
+// HYPOTHESIS: the original reads its 1/255 at 0x007a0988, not the pooled literal; the
+// instructions are the same. Naming the constant as an extern swaps the two operands.
+// FUNCTION: STARFLEETOP 0x004baeb1
+float fn_004baeb1(float x)
+{
+	return x * (1.0f / 255.0f);
+}

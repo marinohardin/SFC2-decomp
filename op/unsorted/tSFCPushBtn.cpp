@@ -14,6 +14,9 @@ tSFCPushBtn::tSFCPushBtn()
 
 // FUNCTION: STARFLEETOP 0x004ca006 ??1tSFCPushBtn@@UAE@XZ
 
+// The adjustor thunk of the deleting destructor, in another base's vftable.
+// FUNCTION: STARFLEETOP 0x004cad49 ??_EtSFCPushBtn@@WBBA@AEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004cc6ea
 void tSFCPushBtn::vfunction37( tAsset *asset )
 {

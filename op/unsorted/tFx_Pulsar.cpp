@@ -7,6 +7,8 @@
 
 void fn_005050ed();	// 0x005050ed, defined in unsorted/fn_00505000.cpp
 
+extern const float g_007aab38;	// half the width of the pulsar
+
 // FUNCTION: STARFLEETOP 0x00505133
 tFx_Pulsar::tFx_Pulsar()
 {
@@ -15,9 +17,15 @@ tFx_Pulsar::tFx_Pulsar()
 	fn_005050ed();
 }
 
+// Slot 13 of the vftable.
+// FUNCTION: STARFLEETOP 0x0050517b
+float tFx_Pulsar::vfunction14()
+{
+	return g_007aab38;
+}
+
 #include "unsorted/tApp3dBase.h"
 
-extern const float g_007aab38;	// half the width of the pulsar
 extern float g_0092f61c;
 extern long g_0085829c;
 extern long g_008582a0;

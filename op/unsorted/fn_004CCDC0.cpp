@@ -17,7 +17,8 @@
 
 
 
-
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c8e81 ??_EtHKButton@@WBBA@AEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x004ccdc0
 tHKButton* fn_004ccdc0()

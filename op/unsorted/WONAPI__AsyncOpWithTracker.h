@@ -7,14 +7,14 @@
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_005d9200_object.h"
 
-// HYPOTHESIS: a critical section that deletes itself; its name is not known.
-class fn_005d90f6_section
-{
-public:
-	~fn_005d90f6_section() { ::DeleteCriticalSection( &field_00 ); }
+#include "unsorted/fn_005d90f6_section.h"
 
-	CRITICAL_SECTION field_00;
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: the member at +0x3c: the section and the trees it guards.
 class fn_005d90f6_tracker
@@ -31,6 +31,8 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 	public:
 		virtual ~AsyncOpWithTracker();
 #endif
+	public:
+		class TrackerCompletion;	// defined in fn_006E1000.cpp
 	private:
 		fn_005d90f6_tracker field_3c;
 		// HYPOTHESIS: a member without a destructor; WONAPI::ServerOp's own members start at +0x80.

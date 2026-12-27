@@ -1,6 +1,38 @@
 #include "unsorted/tMetaClientPanel.h"
 #include "unsorted/fn_0060a54d_class.h"
 
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_0060583C.cpp; the original sets no unwind
+// state before the guard's release, so the compiler knew Leave cannot throw.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0060757e
 // HYPOTHESIS: the object fn_00607d61 returns is the panel manager.
 tMetaClientPanel::tMetaClientPanel() :
@@ -26,6 +58,22 @@ tMetaClientPanel::~tMetaClientPanel()
 {
 	field_b8.Enter();
 	field_b8.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x0060762b
+void tMetaClientPanel::fn_0060762b()
+{
+	tOptex::tGuard guard( &field_b8 );
+	field_d4 = true;
+	fn_slot18();
+}
+
+// FUNCTION: STARFLEETOP 0x00607676
+void tMetaClientPanel::fn_00607676()
+{
+	tOptex::tGuard guard( &field_b8 );
+	field_d4 = false;
+	fn_slot19();
 }
 
 // FUNCTION: STARFLEETOP 0x006076cf

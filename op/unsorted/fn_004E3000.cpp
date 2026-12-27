@@ -1,4 +1,5 @@
 #include "unsorted/tWeaponMgr__tWeaponCreator.h"
+#include "unsorted/tPhaserBank.h"
 
 // HYPOTHESIS: the five tables below hold one value per row and range bracket: first the upper
 // bounds of the brackets, then the six rows. Nothing names them or the functions.
@@ -107,6 +108,14 @@ int __stdcall fn_004e3d4c(int row, int range)
             return 0;
     }
     return g_00856b7c[row - 1][i];
+}
+
+// FUNCTION: STARFLEETOP 0x004e3d9a
+bool tPhaserBank::fn_004e3d9a()
+{
+    if (fWeaponType == 0xc || fWeaponType == 0xd)
+        return true;
+    return false;
 }
 
 // FUNCTION: STARFLEETOP 0x004e3dc4

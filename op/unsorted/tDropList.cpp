@@ -187,3 +187,6 @@ void tDropList::vfunction1( long param_1 )
 		break;
 	}
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004c2478 ??_EtDropList@@WBBA@AEPAXI@Z

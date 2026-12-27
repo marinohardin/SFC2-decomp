@@ -7,6 +7,11 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tServerChallengeRequest.h"
 
+// FUNCTION: STARFLEETOP 0x0055f824
+nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055f836
 // MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
 // it is written out as a member.
@@ -21,5 +26,10 @@ nStoredProcedureArguments::tServerChallengeRequest* nStoredProcedureArguments::t
 // FUNCTION: STARFLEETOP 0x0055f852
 nStoredProcedureArguments::tServerChallengeRequest::tServerChallengeRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 )
 	: tRequestWithResponse( replyAddress, param_2 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0055f8a6
+nStoredProcedureArguments::tServerChallengeRequest::~tServerChallengeRequest()
 {
 }

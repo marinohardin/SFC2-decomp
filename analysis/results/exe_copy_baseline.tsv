@@ -29,7 +29,6 @@ Common/DataStore/Streamable.cpp	?erase@?$basic_string@DU?$char_traits@D@std@@V?$
 Common/Database/Database.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Database/DatabaseObject.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Database/DatabaseObject.cpp	??1tOptex@@QAE@XZ
-Common/Database/DatabaseObject.cpp	?Enter@tOptex@@QAEXXZ
 Common/Database/DatabaseObject.cpp	?TryEnter@tOptex@@QAE_NXZ
 Common/Database/DatabaseObject.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/Database/FileDatabaseMgr.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
@@ -53,12 +52,10 @@ Common/Thread/Thread.cpp	??1tOptex@@QAE@XZ
 Common/Thread/Thread.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 Common/Thread/Thread.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 Common/Thread/ThreadPool.cpp	??1tOptex@@QAE@XZ
-Common/Thread/ThreadPool.cpp	?Enter@tOptex@@QAEXXZ
 Common/Thread/ThreadPool.cpp	?Leave@tOptex@@QAEXXZ
 Common/Thread/ThreadPool.cpp	?TryEnter@tOptex@@QAE_NXZ
 Common/Timer/HeartbeatTimer.cpp	??1tGuard@tOptex@@QAE@XZ
 Common/Timer/HeartbeatTimer.cpp	??1tOptex@@QAE@XZ
-Common/Timer/HeartbeatTimer.cpp	?Enter@tOptex@@QAEXXZ
 Tiger/tAudioFile.cpp	?Search_tMemoryPart@tMemoryPart@@SAPAV1@XZ
 Tiger/tFile.cpp	??0tPath@@QAE@ABV0@@Z
 Tiger/tFile.cpp	??1tPath@@UAE@XZ
@@ -73,12 +70,10 @@ unsorted/fn_00460000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$alloca
 unsorted/fn_00460000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 unsorted/fn_0047F000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
 unsorted/fn_00601747.cpp	??1tGuard@tOptex@@QAE@XZ
-unsorted/fn_00603000.cpp	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
 unsorted/fn_00620DD0.cpp	??1tPath@@UAE@XZ
 unsorted/fn_0071D1F0.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
 unsorted/fn_0071D1F0.cpp	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z
 unsorted/fn_0071D1F0.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
-unsorted/fn_00723700.cpp	??1tOptex@@QAE@XZ
 unsorted/fn_00725000.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	??1tOptex@@QAE@XZ
 unsorted/nSwitch__tDataHandler.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
@@ -247,7 +242,6 @@ unsorted/fn_00684000.cpp	??1tVisObject@@UAE@XZ
 unsorted/fn_00684000.cpp	??1tVisStateObject@@UAE@XZ
 unsorted/fn_00684000.cpp	??_GtControl@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtNotifiee@@UAEPAXI@Z
-unsorted/fn_00684000.cpp	??_GtObjBase@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtSpriteCntl@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtVisObject@@UAEPAXI@Z
 unsorted/fn_00684000.cpp	??_GtVisStateObject@@UAEPAXI@Z
@@ -400,3 +394,134 @@ Common/Log/LogStream.cpp	?compare@?$basic_string@DU?$char_traits@D@std@@V?$alloc
 # StreamDatabaseStorage.cpp, declared only: destructor 0x0070b3f0 11.8, 0x0070bd10 64.88; _Tidy 0x0070b3f0 57.73, 0x0070b940 0.
 Common/Database/StreamDatabaseStorage.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 Common/Database/StreamDatabaseStorage.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Accepted 2026-12-26 (Wave 25, trial landing 1): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# The deleting destructor comes with the vftable. EXCEPTION_OUT_OF_LINE_BASE_COPY: Streamable, SwitchDirectory and tAccessViolationOnNonLockedObject lose the copy, but 0x006f92c0, 0x0071fd50 and 0x00705cd0 stop being exact; BaseException.cpp, which defines the constructors, still emits it.
+Common/DataStore/Streamable.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+Common/Exceptions/BaseException.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+Switch/SwitchDirectory.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+unsorted/nDatabase__tAccessViolationOnNonLockedObject.cpp	??_GtBaseException@nException@@UAEPAXI@Z
+# Declared only: 0x007090b0 falls to 76.57.
+Common/Database/FileDatabaseMgr.cpp	??4tStreamable@nDataStore@@QAEAAV01@ABV01@@Z
+# TBASICFILE_DESTRUCTOR_ELSEWHERE: 0x006285b0 falls to 67.65.
+unsorted/tBasicSoundFileZip.cpp	??1tBasicFile@@UAE@XZ
+# falsename and truename declared only, as specializations ahead of every include: still emitted in each of the eight units (the library header holds the body).
+Common/Exceptions/BaseException.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Exceptions/Validate.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Thread/Thread.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_0071D1F0.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00724000.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00725000.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tDataHandler.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+# As falsename.
+Common/Exceptions/BaseException.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Exceptions/Validate.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+Common/Thread/Thread.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_0071D1F0.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00724000.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/fn_00725000.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tDataHandler.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+unsorted/nSwitch__tPublishUniqueName.cpp	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+# The compiler writes it for the local files. Destructor declared only, as a specialization: still emitted.
+Common/Database/StreamDatabaseStorage.cpp	??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+# ConnectOp, SendBytesOp, RecvMsgOp: the expanded constructors name the vftable. Destructors declared only: still emitted.
+unsorted/fn_006CE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+# As ConnectOp.
+unsorted/fn_006CE000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
+# As ConnectOp.
+unsorted/fn_006CE000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+# Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# ~tObjBase: declared only, exact functions in every one of these units fall to 60-81%.
+unsorted/fn_00687000.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_006873C0.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_00687690.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_006877D0.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tObjBase@@UAE@XZ
+unsorted/tBrowser.cpp	??1tObjBase@@UAE@XZ
+unsorted/tFader.cpp	??1tObjBase@@UAE@XZ
+unsorted/tNavigatorBox.cpp	??1tObjBase@@UAE@XZ
+unsorted/tStageBase.cpp	??1tObjBase@@UAE@XZ
+unsorted/tStaticText.cpp	??1tObjBase@@UAE@XZ
+unsorted/tSurface.cpp	??1tObjBase@@UAE@XZ
+unsorted/tVisGroup.cpp	??1tObjBase@@UAE@XZ
+# ~tControl, ~tVisStateObject, ~tVisObject: the exact destructors of these units expand them. ~tControl declared only: 0x00687a70 and 0x00689060 fall to 0.76%, 0x0068a290 to 61.79%.
+unsorted/fn_006877D0.cpp	??1tControl@@UAE@XZ
+unsorted/fn_006877D0.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tVisStateObject@@UAE@XZ
+# The deleting destructors of the same classes come with the vftables those expansions name.
+unsorted/fn_006877D0.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_00689000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_00689000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00689000.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_0068A000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_0068A000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_0068A000.cpp	??_GtControl@@UAEPAXI@Z
+# ~tInterlockedScalar<bool>: INTERLOCKED_OUT_OF_LINE_DESTRUCTOR: 0x006ff170 falls to 89.97%, 0x0071c8c0 to 0%, 0x00713a20 to 43.18%, 0x0071ef80 from 99.96% to 28.72%. Declared only, as a specialization: still emitted.
+Common/Thread/Thread.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+unsorted/nSwitch__tDataHandler.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+unsorted/nSwitch__tSwitch.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+unsorted/nSwitch__tSwitchDirectory.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+# basic_string: the xstring switch for _Freeze: 0x00726570 falls to 29.84%; one for _Tidy: 0x007147a0 to 9.69%.
+unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# ~tOutput: declared only: 0x00703450 falls to 60.71%, 0x0071d960 to 79.16%, 0x0071ddd0 to 57.48%.
+Common/Database/DatabaseObjectUpdate.cpp	??1tOutput@nDataStore@@QAE@XZ
+unsorted/nSwitch__tInterSwitchConnection.cpp	??1tOutput@nDataStore@@QAE@XZ
+# ~tPath: declared only: 0x0068ae30 falls to 95.39%.
+unsorted/fn_0068AE30.cpp	??1tPath@@UAE@XZ
+# Come with the vftable that the exact constructor 0x006185e0 and the destructor 0x006711c0 store; the destructor is declared only for the first, and for the second it is the function claimed there.
+unsorted/fn_00618000.cpp	??_GtNetSessionBase@@UAEPAXI@Z
+unsorted/fn_00671000.cpp	??_GtNotifier@@UAEPAXI@Z
+# Accepted 2026-12-27 (Wave 25, trial landing 4): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# ~basic_string<char>: these functions expand the destructor on their own path, while their unwind handlers jump to 0x005f762d, so the unit holds a body (the handlers of fn_006F1000.cpp were not read). Each line: declared only.
+# 0x006d1ad0 falls from 99.94% to 37.72%.
+unsorted/fn_006D1000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006da080 falls from 97.60% to 0%, 0x006da2e0 from 85.25% to 28.14%.
+unsorted/fn_006DA000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006ebad0 falls from exact to 42.94%, 0x006ebde0 to 55.53%, 0x006ebff0 to 0%.
+unsorted/fn_006EB000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006ec800 falls from exact to 48.16%, 0x006eca40 to 49.49%.
+unsorted/fn_006EC000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006f07e0 falls from 99.89% to 36.75%.
+unsorted/fn_006F0000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006f1ae0 falls from exact to 68.97%, 0x006f1ba0 to 71.93%, 0x006f1f50 to 24.91%.
+unsorted/fn_006F1000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006f20b0 falls from 99.71% to 34.31%.
+unsorted/fn_006F2000.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# 0x006fc200 falls from exact to 0%.
+unsorted/nDatabase__tDatabaseObject.cpp	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+# Comes with the vftable that the expanded constructor in 0x006e6460 stores. Destructor declared only: still emitted.
+unsorted/fn_006E6000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+# Declared only: 0x006ec800 falls from exact to 93.61%; empty inline calls that shift the inlining did not bring it back.
+unsorted/fn_006EC000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+# Declared only: 0x006eca40 falls from exact to 76.98%, 0x006ec1c0 from 98.52% to 14.76%; the original calls it in 0x006ec800 and expands it at the same place in 0x006eca40.
+unsorted/fn_006EC000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Accepted 2026-12-27 (Wave 25, trial landing 5): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# ConnectOp, SendBytesOp, RecvMsgOp: come with the vftables that the expanded constructors store. The destructors are declared only in these units (WONAPI_SOCKETOP_DTOR_DECLARED, WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR): still emitted.
+unsorted/fn_006DB000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006DE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006DF000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
+unsorted/fn_006DF000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+# Declared only: 0x006e1700 falls from exact to 82.90%.
+unsorted/fn_006E1000.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# Declared only: 0x006e1840 falls from 88.27% to 3.39%, 0x006e1f90 from 50.24% to 8.54%.
+unsorted/fn_006E1000.cpp	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z
+# Declared only: 0x006e1a20 falls from 69.66% to 14.34%, 0x006e1b60 from 91.90% to 19.23%.
+unsorted/fn_006E1000.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+# Accepted 2026-12-27 (Wave 25, trial landing 7): built for speed in the unit and for size in the claiming one.
+# fn_00723000: 0x007232f0 (exact) calls the claimed copy (0x0056027f) at its first exit and expands it at its end. Declared only:
+# it falls to 6.29%. With the claim's own body: still emitted, 6.58%.
+unsorted/fn_00723000.cpp	?Close@tInput@nDataStore@@QAEPAVtBuffer@2@_N@Z
+# nSwitch__tMessageCache: 0x0072d9b0 (exact) expands ~tBuffer. Declared only: it falls to 19.91%.
+unsorted/nSwitch__tMessageCache.cpp	??1tBuffer@nDataStore@@UAE@XZ

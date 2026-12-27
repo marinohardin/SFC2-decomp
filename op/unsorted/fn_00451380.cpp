@@ -22,6 +22,30 @@ tInput& tInput::operator>>( double& value )
 }
 }
 
+// FUNCTION: STARFLEETOP 0x0045139e
+double tStoresState::tItemRates::fn_0045139e( long index )
+{
+	return m10[index];
+}
+
+// FUNCTION: STARFLEETOP 0x004513a9
+double tStoresState::tItemRates::fn_004513a9( long index )
+{
+	return m30[index];
+}
+
+// FUNCTION: STARFLEETOP 0x004513b4
+void tStoresState::tItemRates::fn_004513b4( long index, double value )
+{
+	m10[index] = value;
+}
+
+// FUNCTION: STARFLEETOP 0x004513c3
+void tStoresState::tItemRates::fn_004513c3( long index, double value )
+{
+	m30[index] = value;
+}
+
 // HYPOTHESIS: a member of tItemRates, whose vector of fighters at +0x48 it searches; parameter
 // names and types.
 // FUNCTION: STARFLEETOP 0x004513d2

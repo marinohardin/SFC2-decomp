@@ -464,7 +464,7 @@ public:
 	int field_0c;
 	float field_10;
 	float field_14;
-	unsigned char field_18[0x30 - 0x18];
+	tPoint3 field_18, field_24;	// HYPOTHESIS: the view direction, and the one slot 2 blends from
 	int field_30;
 	float field_34;
 	bool field_38;

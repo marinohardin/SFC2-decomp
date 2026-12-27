@@ -45,3 +45,26 @@ nAsyncClientPlayerProcedures::tInitialize::tInitialize( fn_005fe093_class* relay
 tInitialize::~tInitialize()
 {
 }
+
+#include "unsorted/nStoredProcedureArguments__tRegisterForTurnBreakRequest.h"
+#include "unsorted/tAddressMgr.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Thread/ThreadPool.h"
+#include "Switch/Switch.h"
+
+// The validate below is on the original's line, 68.
+// The callback for message 0: registers the panel with the clock for the turn breaks.
+// MATCH-ONLY: the cast to tThreadPool reaches the folded getter 0x00719490 under the name the
+// symbol table has.
+// FUNCTION: STARFLEETOP 0x005fded2
+void nAsyncClientPlayerProcedures::tInitialize::fn_005fded2( const nDataStore::tBuffer* buffer )
+{
+	nLog::info << "MetaClient: kInitialize (Player)" << nLog::report;
+
+	fn_00719050();
+
+	nStoredProcedureArguments::tRegisterForTurnBreakRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 1 ), fpMyRelay->vfunction8(), 1 );
+
+	validate( tAddressMgr::Instance()->GetClockRelayAddress() );
+	field_1c->fn_00714020( tAddressMgr::Instance()->GetClockRelayAddress(), 2, &request );
+}

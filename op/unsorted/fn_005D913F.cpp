@@ -280,11 +280,11 @@ void fn_005d9281_tree::fn_005d9411(node *n)
 
 // HYPOTHESIS: the value a node of fn_005d92b9_object holds at +0x0c; 0x005d6a66 destroys it
 // in place.
-class fn_005d6a66_value
-{
-public:
-    void fn_005d6a66();
-};
+#include "unsorted/fn_005d6a66_value.h"
+
+
+
+
 
 // HYPOTHESIS: the library's red-black tree erase; 0x00556fd0 and 0x00558526 are its left
 // and right rotations. The tree is the one fn_006E3000.cpp names fn_005d9441_tree.
@@ -430,6 +430,23 @@ void fn_005d92b9_object::fn_005d96ac(node *n)
         ((fn_005d6a66_value *)&n->first)->fn_005d6a66();
         operator delete(n);
     }
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d972e
+void fn_005d972e()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d973a
+void fn_005d973a()
+{
+    atexit(fn_004bd431);
 }
 
 // HYPOTHESIS: a global at 0x00c38968 holding a byte flag and the dword after it, both cleared
@@ -651,70 +668,70 @@ std::string fn_005d9b26_object::fn_005d9be5()
     return result;
 }
 
-// HYPOTHESIS: a running hash over bytes: two dwords set by its constructor (0x006e1660),
-// fed by 0x006e1680; the result is the two dwords exclusive-ored.
-class fn_006e1660_object
-{
-public:
-    fn_006e1660_object(long param_1, long param_2);
-    void fn_006e1680(const void *data, unsigned int size);
+#include "unsorted/fn_006e1660_object.h"
 
-    long m00;
-    long m04;
-};
 
-// HYPOTHESIS: the object 0x006ee3d0 returns by value: a counted pointer to an
-// fn_0046de63_object, cleared when empty and released by its inlined destructor (0x005d9f33).
-class fn_006ee3d0_result
-{
-public:
-    fn_006ee3d0_result() : m00(0) {}
-    ~fn_006ee3d0_result();
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_006ee3d0_result::~fn_006ee3d0_result()
-{
-    if (m00)
-        ((fn_0046de63_Object *)m00)->fn_0046de63();
-}
 
-// HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
-// fn_0046de63_object, released by its inlined destructor. It may be the same type as
-// fn_006ee3d0_result.
-class fn_006ee740_result
-{
-public:
-    ~fn_006ee740_result();
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_006ee740_result::~fn_006ee740_result()
-{
-    if (m00)
-        m00->FUN_0046de63();
-}
 
-// HYPOTHESIS: an object 0x006ed560 (763 bytes, in the SDK's code) fills from a byte buffer
-// and its length; 0x10b4 bytes, built by 0x006ed510, run over a buffer by 0x006ee3d0 and
-// destroyed by 0x005d9e48. Its name and purpose are not known.
-class fn_006ed560_object
-{
-public:
-    fn_006ed560_object();
-    ~fn_006ed560_object();
-    void fn_006ed560(const unsigned char *data, unsigned int size);
-    fn_006ee3d0_result fn_006ee3d0(long data, long size);
-    fn_006ee740_result fn_006ee740(const unsigned char *data, unsigned int size);
 
-    char m_0x00[0x1048];
-    // HYPOTHESIS: two strings, destroyed by 0x005d9e48 through 0x005da20a (std::string's _Tidy).
-    std::string m1048;
-    std::string m1058;
-    char m_0x1068[0x4c];
-};
+
+
+#include "unsorted/fn_006ed560_object.h"
+// The classes are in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: hashes the string, then each of its first three characters, keeping two bytes
 // of every running hash in a byte string (the empty-string pointer 0x007b4be4 is a second
@@ -769,22 +786,22 @@ char fn_005d9b26_object::fn_005d9e88(const unsigned char *data, unsigned int siz
     return 0;
 }
 
-// HYPOTHESIS: a registry key: 0x006e1db0 opens the key named by the string under a root key,
-// 0x006e1e30 closes it, the byte at +0x08 is set while it is open and 0x006e22f0 writes a
-// named binary value. The two trailing flags are not known.
-class fn_006e1db0_object
-{
-public:
-    fn_006e1db0_object(HKEY root, const std::string &path, bool param_3, bool param_4);
-    ~fn_006e1db0_object();
-    char fn_006e22f0(const std::string &name, long data, long size);
-    // HYPOTHESIS: reads a named binary value into the counted result; 0 on success.
-    long fn_006e2190(const std::string &name, fn_006ee3d0_result *out);
+#include "unsorted/fn_006e1db0_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-    char m_0x00[0x08];
-    char m08;
-    char m_0x09[0x23];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the registry path the key is stored under.
 extern const char *g_00874874;

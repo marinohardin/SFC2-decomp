@@ -118,3 +118,23 @@ void fn_00714d90()
 {
 	atexit(fn_004bd431);
 }
+
+#include "Common/Exceptions/Validate.h"
+#include "Common/OSVersion.h"
+#include "Common/Thread/Optex.inl"
+
+class fn_007134c0_Object;
+fn_007134c0_Object* fn_007134c0();
+
+namespace nSwitch
+{
+
+// MATCH-ONLY: the cast undoes the placeholder type 0x007134c0 is declared with; what it returns is
+// the switch's tThreadState (unsorted/fn_00713000.cpp).
+// FUNCTION: STARFLEETOP 0x00714da0
+tUniqueName::tUniqueName() :
+	fAccess( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() )
+{
+}
+
+}

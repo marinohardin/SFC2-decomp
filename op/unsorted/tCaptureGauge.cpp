@@ -35,6 +35,8 @@
 
 
 
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x004c96e2 ??1tCaptureGauge@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x004ca3da
 tCaptureGauge::tCaptureGauge()
@@ -130,3 +132,6 @@ void tCaptureGauge::vfunction8( const tRect *area )
 		field_14->fn_00675280( field_184, field_3C.x, field_3C.y, &r, 0, 1 );
 	}
 }
+
+// The adjustor thunk of the deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x004cace6 ??_EtCaptureGauge@@WBBA@AEPAXI@Z

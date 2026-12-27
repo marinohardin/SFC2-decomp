@@ -1,0 +1,34 @@
+//	fn_00612a20_class.h: the class whose destructor is STARFLEETOP 0x00612a20.
+
+#ifndef fn_00612a20_class_h
+#define fn_00612a20_class_h 1
+
+#include "unsorted/fn_0060f640_str.h"
+#include "unsorted/fn_00432c88_Object.h"
+
+// HYPOTHESIS: a player or group of the session, with a virtual destructor and two of the short
+// strings; its name is not recovered. 0x006111e0 builds one of 0x60 bytes for each session record
+// (fn_006141b0_class), whose members the types follow. tNetControl.cpp reads the same record as
+// c_0043127f_src.
+class fn_00612a20_class
+{
+public:
+	// Expanded in 0x006111e0, the one place that uses it; defined there.
+	fn_00612a20_class( unsigned __int64 id, const fn_0060f640_str& name, const fn_0060f640_str& other,
+		int a, int b, int c, bool d, GUID guid, long e, long f, const char* data );
+	virtual ~fn_00612a20_class();
+
+	char				m08[6];	// the class is aligned to 8, so that the vtable pointer takes 8 bytes
+	fn_0060f640_str		m10;
+	int					m1c;
+	bool				m20;
+	fn_00432c88_Object	m24;
+	unsigned __int64	m38;	// HYPOTHESIS: the record's 4-byte id, stored with a zero high half
+	fn_0060f640_str		m40;
+	int					m4c;
+	int					m50;
+	long				m54;
+	long				m58;
+};
+
+#endif	// fn_00612a20_class_h

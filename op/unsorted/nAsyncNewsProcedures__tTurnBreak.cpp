@@ -8,6 +8,7 @@
 #include "Common/DateAndTime.h"
 #include "Common/Exceptions/BaseException.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_0054f4d9_owner.h"
 #include "unsorted/nStoredProcedureArguments__tKillNewsRequest.h"
 #include "unsorted/tAddressMgr.h"
 
@@ -37,4 +38,11 @@ void nAsyncNewsProcedures::tTurnBreak::fn_005a5baf()
 	tNewsStory::tDetailTime time( (long)( (nException::tBaseException*)&now )->tBaseException::GetFile() - 600, 0 );
 	nStoredProcedureArguments::tKillNewsRequest request( time );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x3f, &request );
+}
+
+// MATCH-ONLY: the cast names the class 0x0054f4d9 is claimed on.
+// FUNCTION: STARFLEETOP 0x005a5c60
+void nAsyncNewsProcedures::tTurnBreak::vfunction5()
+{
+	( (fn_0054f4d9_owner*)&field_44 )->fn_0054f4d9();
 }

@@ -36,6 +36,7 @@ template<> ostream& operator<<( ostream& _O, const char* _X );
 
 #define SWITCH_CONNECTION_OPTEX fn_004296c8_optex	// MATCH-ONLY: the destructor expands ~tOptex
 #include "unsorted/fn_00429a18_guard.h"
+#define VECTOR_BYTE_OUT_OF_LINE_INSERT_ONE	// MATCH-ONLY: 0x0071ddd0 calls the insert of one byte (0x0071e600)
 #define VECTOR_BYTE_OWN_CLEAR	// MATCH-ONLY: clear is defined below
 #include "unsorted/fn_00428430_vector.h"
 #include "Common/DataStore/DataStoreBuffer.h"

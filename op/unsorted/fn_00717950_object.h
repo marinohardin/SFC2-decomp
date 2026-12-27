@@ -9,8 +9,6 @@
 // and releases the tRefCount at +0xc.
 class fn_00717950_object : public nSwitch::tAddress
 {
-public:
-	bool fn_00717950();
 };
 
 #endif

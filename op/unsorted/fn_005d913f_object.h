@@ -4,7 +4,12 @@
 #ifndef fn_005d913f_object_h
 #define fn_005d913f_object_h 1
 
+// MATCH-ONLY: the switch of unsorted/fn_006ed560_object.h, for the same string members.
+#ifdef FN_006ED560_OBJECT_FN_005DA180_STRING
+#include "unsorted/fn_005da180_string.h"
+#else
 #include <string>
+#endif
 
 // HYPOTHESIS: 0x0046de63 is a non-virtual member called on a held pointer (a release
 // or close); its class is not known yet.

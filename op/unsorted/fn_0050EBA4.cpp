@@ -13,3 +13,14 @@ void fn_0050ebae()
 {
 	atexit(fn_0050ebba);
 }
+
+class fn_0084b47c_type;
+extern fn_0084b47c_type* g_0084b47c;
+// HYPOTHESIS: the object at 0x00969340, whose address the pointer at 0x0084b47c takes.
+extern char g_00969340[];
+
+// FUNCTION: STARFLEETOP 0x0050ebc4
+void fn_0050ebc4()
+{
+	g_0084b47c = (fn_0084b47c_type*)g_00969340;
+}

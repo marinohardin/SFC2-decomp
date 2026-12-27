@@ -7,6 +7,10 @@
 
 class tNotifiee;
 
+// MATCH-ONLY: declares 0x00436a53's member in the widely included header.
+#define TVALUE_FN_00436A53
+#include "unsorted/tValueBase.h"
+
 template<> void std::_Tree<tNotifiee *, tNotifiee *, std::set<tNotifiee *>::_Kfn, std::less<tNotifiee *>, std::allocator<tNotifiee *> >::_Init();
 
 #include "unsorted/fn_004369e7_owner.h"
@@ -48,6 +52,12 @@ float fn_004369e7_owner::fn_004369a3( float param_1, float param_2 )
 	return amount;
 }
 
+// FUNCTION: STARFLEETOP 0x004369dc
+void fn_004369e7_owner::fn_004369dc()
+{
+	m_c0 = 1;
+}
+
 // FUNCTION: STARFLEETOP 0x004369e7
 void fn_004369e7_owner::fn_004369e7()
 {
@@ -74,6 +84,14 @@ void fn_004369e7_owner::fn_004369ef()
 		field_3c = current;
 	field_9c.vfunction3( field_3c );
 	field_9c.vfunction4( field_38 );
+}
+
+// HYPOTHESIS: the set step of a float value: assign, then notify with (3, 0).
+// FUNCTION: STARFLEETOP 0x00436a53
+template<> void tValue<float>::fn_00436a53( float value )
+{
+	m18 = value;
+	fn_006712c0( 3, 0 );
 }
 
 // The library's tree _Init (<xtree>) for tNotifier's set of tNotifiee pointers.

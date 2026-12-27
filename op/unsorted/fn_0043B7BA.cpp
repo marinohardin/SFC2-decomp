@@ -10,6 +10,34 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tNetMsg_kEnableShipModeChange.h"
 #include "unsorted/fn_0043d96b_owner.h"
+#include "unsorted/tEngineGroupSystem.h"
+
+// FUNCTION: STARFLEETOP 0x0043b7ba
+void tEngineeringOfficerSystem::fn_0043b7ba()
+{
+    tEngineGroupSystem *engines = ((tObject_00416d41_ad4 *)field_2c)->vfunction89();
+    if (engines)
+        engines->fn_00439718();
+}
+
+// FUNCTION: STARFLEETOP 0x0043b7d1
+void tEngineeringOfficerSystem::fn_0043b7d1()
+{
+    tEngineGroupSystem *engines = ((tObject_00416d41_ad4 *)field_2c)->vfunction89();
+    if (engines)
+        engines->fn_00439779();
+}
+
+// HYPOTHESIS: an engineering officer's member like the two above; no caller is known. The byte
+// at +0x78 of the engine group is the one 0x0043b7fe reads.
+// FUNCTION: STARFLEETOP 0x0043b7e8
+char tEngineeringOfficerSystem::fn_0043b7e8()
+{
+    char *engines = (char *)((tObject_00416d41_ad4 *)field_2c)->vfunction89();
+    if (engines)
+        return engines[0x78];
+    return 0;
+}
 
 // HYPOTHESIS: an engineering officer's member under the class its callers use; the symbol
 // table's name, a destructor of the message, does not fit a function that stores no vftable

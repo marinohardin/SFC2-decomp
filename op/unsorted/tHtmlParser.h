@@ -47,6 +47,14 @@ public:
 
 #include "unsorted/fn_0068ff60_Root.h"
 
+// HYPOTHESIS: the parser's +0x80 is made of byte fields; 0x0068fc80 sets the lowest.
+struct fn_0068fc50_Bits
+{
+	unsigned int	f_b0 : 8;
+	unsigned int	f_b1 : 8;
+	unsigned int	f_b2 : 16;
+};
+
 // HYPOTHESIS: the parse result returned by tHtmlParser::fn_00692620; deleted through its
 // virtual destructor when the parse built no root.
 class fn_0068d830_Item
@@ -57,12 +65,12 @@ public:
 	void	fn_0068d830( tRect rect );
 	// HYPOTHESIS: draws the page on the surface at a point, inside the area (0x0068b320); the
 	// flag is bit 0 of the browser's +0x64.
-	void	fn_0068d7a0( tSurface *surface, tPoint point, const tRect *area, unsigned char flag );
+	void	fn_0068d7a0( tSurface *surface, tPoint point, const tRect *area, bool flag );
 	void	fn_0068db60();
 	void	fn_0068db40( int a );
 	// HYPOTHESIS: the arguments point into the parser at +0x80 and +0x8c (fn_00690a20).
 	void	fn_0068e7b0( int *a );
-	void	fn_0068e860( fn_0068bb00_Value *a, int b );
+	void	fn_0068e860( fn_0068bb00_Value *a, bool b );
 	// HYPOTHESIS: a link target and the browser it opens in (fn_00690a60).
 	void	fn_0068e3f0( tString &href, tString &browser, int c );
 	void	fn_0068e8e0( tString &name );
@@ -70,11 +78,18 @@ public:
 	// HYPOTHESIS: appends one wide character to the page (fn_00691f80).
 	void	fn_0068e910( unsigned short c );
 	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
-	int	fn_0068ed20();
+	short	fn_0068ed20();
+	// HYPOTHESIS: the height at which the anchor named sits in the page, negative when there is none.
+	int	fn_0068ecd0( tString &name );
 	// HYPOTHESIS: the link under a point of the page, 0 when there is none (0x0068b200).
 	fn_0068edd0_owner	*fn_0068ebe0( tPoint point );
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
 	void	fn_0068e560( tString &src, int align, tDir dir );
+	// HYPOTHESIS: three inline members with byte parameters, read from 0x0068fda0, which loads
+	// the item before it packs each color.
+	void	fn_0068fda0_SetLink( unsigned char r, unsigned char g, unsigned char b ) { f_9c = 0x80000000 | r << 10 | g << 5 | b; }
+	void	fn_0068fda0_SetText( unsigned char r, unsigned char g, unsigned char b ) { f_a4 = 0x80000000 | r << 10 | g << 5 | b; }
+	void	fn_0068fda0_SetBack( unsigned char r, unsigned char g, unsigned char b ) { f_a8 = 0x80000000 | r << 10 | g << 5 | b; }
 
 	// HYPOTHESIS: the page's lines; the last one is used as a tTextLine (fn_0068e560).
 	std::vector<tHTMLLine*>	f_04;
@@ -84,11 +99,13 @@ public:
 	// HYPOTHESIS: a name waiting for the next segment, which takes it and leaves it empty.
 	tString	f_30;
 	char	pad_58[0x9c - 0x58];
-	// HYPOTHESIS: state fn_00690a60 copies into the parser at +0x84; its type is not known.
+	// HYPOTHESIS: the link color, which fn_00690a60 copies into the parser at +0x84.
 	int	f_9c;
 	char	pad_a0[0xa4 - 0xa0];
-	// HYPOTHESIS: state fn_00690de0 restores into the parser at +0x84 when a link closes.
+	// HYPOTHESIS: the text color, which fn_00690de0 restores into the parser at +0x84 when a link closes.
 	int	f_a4;
+	// HYPOTHESIS: the page's bgcolor (0x0068fda0).
+	int	f_a8;
 };
 
 // HYPOTHESIS: the layout is read from the inlined destructor in fn_0068ff60 only. The
@@ -105,7 +122,7 @@ public:
 	char	*f_04;
 	// HYPOTHESIS: the read position in the wide text; fn_00690900 reads and steps it.
 	unsigned short	*f_08;
-	char	pad_0c[0x10 - 0x0c];
+	int	f_0c;
 };
 
 class tHtmlParser: public tHtmlParserBase
@@ -116,17 +133,38 @@ public:
 
 	// HYPOTHESIS: a parser member; the constructor calls it on itself.
 	void	fn_0068fbf0();
+	// HYPOTHESIS: unclaimed; the argument is a typeface in bits 8 to 15 (fn_00691940).
+	void	fn_0068fc50( int value );
+	void	fn_0068fc80( unsigned char c );
+	void	fn_0068fcc0( int value );
+	void	fn_0068fce0();
+	// HYPOTHESIS: reads a tag's bgcolor, link and text attributes; a parser member by its use of this.
+	void	fn_0068fda0();
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
+	// HYPOTHESIS: skips the rest of a tag, quoted values included, and its closing bracket.
+	void	fn_0068f440();
+	// HYPOTHESIS: reads an attribute's name; fn_0068f5c0 and fn_0068f630 pass the string to fill.
+	void	fn_0068f530( tString &name );
+	// HYPOTHESIS: unclaimed; fn_00692620 calls it at a '<', and fn_0068f760 at a '&'.
+	void	fn_006920a0();
 	bool	fn_0068f660();
+	// HYPOTHESIS: reads a quoted value, from after the opening quote (fn_0068f480).
+	void	fn_0068f730();
 	void	fn_0068f6b0( tString &name );
+	void	fn_0068f760();
 	// HYPOTHESIS: reads an attribute value like fn_0068f6b0; fn_00691530 uses it for align.
 	void	fn_0068f630( tString &value );
 	void	fn_00690400();
 	void	fn_006904d0();
 	void	fn_00690900();
 	void	fn_006916f0( char size, int b );
+	void	fn_00691940( const tString &name );
+	// HYPOTHESIS: unclaimed; sets the color and keeps the old value, like fn_00691940.
+	void	fn_00691b70( int color );
+	// HYPOTHESIS: a parser member by its use of this; no caller is written yet.
+	void	fn_00691d80();
 	bool	fn_0068f5c0( tString &name );
 	int	fn_00691fd0();
 	void	fn_0068f480();
@@ -182,7 +220,11 @@ public:
 	short	f_c4;
 	short	f_c6;
 	short	f_c8;
-	char	pad_ca[0xd8 - 0xca];
+	char	pad_ca[0xcc - 0xca];
+	// HYPOTHESIS: three values fn_0068fbf0 clears; their types are not known.
+	int	f_cc;
+	int	f_d0;
+	int	f_d4;
 	// HYPOTHESIS: set, fn_006904d0 does nothing.
 	char	f_d8;
 	char	pad_d9[0xdc - 0xd9];

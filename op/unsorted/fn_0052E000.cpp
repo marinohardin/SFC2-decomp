@@ -201,6 +201,28 @@ void __stdcall fn_0053080e(int aPlayer, const char *aText, int a3, int a4);
 
 
 
+// HYPOTHESIS: each registers at exit the cleanup at 0x004bd431 for a global, as 0x0041b33f.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0052e1cd
+void fn_0052db22_elem::fn_0052e1cd()
+{
+	typedef std::string fn_0052e1cd_string;
+	m_14.~fn_0052e1cd_string();
+}
+
+// FUNCTION: STARFLEETOP 0x0052e222
+void fn_0052e222()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0052e22e
+void fn_0052e22e()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0052e2aa
 fn_0052e3a5_owner::fn_0052e3a5_owner(int a1)
 	: m_58(0)
@@ -637,4 +659,14 @@ void __stdcall fn_0052ec40(C_0052ccf9 *aRecord)
 		}
 	}
 	g_00c2f2e4 = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x0052ecdf
+void fn_0052e3a5_owner::fn_0052ecdf()
+{
+	if( m_00 )
+	{
+		m_18c = 1;
+		((fn_00531079_target*)m_00)->v2();
+	}
 }

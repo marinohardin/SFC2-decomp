@@ -2,7 +2,7 @@
 // Functions: 0x0071c040 to 0x0071c7b0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
-
+#define INTERLOCKED_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: 0x005d8ee4, claimed in unsorted/fn_005D8000.cpp
 #include "Common/Thread/Thread.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
@@ -227,6 +227,15 @@ fn_0071c590_owner::~fn_0071c590_owner()
 // FUNCTION: STARFLEETOP 0x0071c700
 template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
 {
+}
+
+// MATCH-ONLY: the <short> instance's conversion, a specialization for the reason above; it is not
+// inline, so that the unit emits it without a user.
+// FUNCTION: STARFLEETOP 0x0071c750
+template<> tInterlockedType<short>::operator short() const
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+	return fValue;
 }
 
 // MATCH-ONLY: the constructor this instantiates references the vftable, so the unit emits the

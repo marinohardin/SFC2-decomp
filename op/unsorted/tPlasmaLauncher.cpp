@@ -18,6 +18,161 @@ extern tEntity *g_008e1090[];
 extern signed char g_007a8cb4[];
 extern int g_007a8cbc[];
 
+#include "unsorted/tEntity_Weapon.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tObject_0042772f.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/fn_004e98af_owner.h"
+#include "unsorted/fn_0090bed8_type.h"
+#include "unsorted/tAICaptain.h"
+
+extern tEntityMgr g_008e1060;
+extern double g_0090bef0;
+// HYPOTHESIS: the IDs the launchers have fired at in the current step, and that step's time.
+extern std::vector<void*> g_0092f100;
+extern double g_0092f158;
+
+class tObject;
+// Written out in unsorted/fn_00425000.cpp (0x00425ed6).
+template<> inline std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
+
+// HYPOTHESIS: the 16-byte record 0x004e98af appends to the ship's list at +0xae0.
+struct fn_004e72fd_elem
+{
+    int field_0;
+    double field_8;
+};
+
+// MATCH-ONLY: the search the launcher's step expands: whether the IDs hold this one.
+inline bool fn_004e72fd_contains(std::vector<void*> &ids, tID id)
+{
+    tID *first = (tID *)ids.begin();
+    tID *last = (tID *)ids.end();
+    for (; first != last; ++first)
+        if (*first == id)
+            return true;
+    return false;
+}
+
+// HYPOTHESIS: the launcher's step. It counts its timers down by the elapsed time (param_1); a
+// plasma I launcher (type 4) then fires at the first of the ship's contacts nearer than 100 that
+// no other torpedo is after.
+// FUNCTION: STARFLEETOP 0x004e72fd
+void tPlasmaLauncher::vfunction39(float param_1)
+{
+    tEntityShip *ship = (tEntityShip *)vfunction33();
+    tRepairableShipSystem::vfunction39(param_1);
+    field_494 -= param_1;
+    if (field_80 == 0 && fWeaponType != 4 && ship->field_874 != 1)
+    {
+        field_c0 += param_1;
+        if (field_c0 >= 9.0f)
+        {
+            field_80 = 1;
+            field_c0 = 9.0f;
+        }
+        field_9c.vfunction3(field_c0 * 0.11111111f);
+    }
+    if (field_488 > 0.0f)
+    {
+        field_488 -= param_1;
+        if (field_488 <= 0.0f)
+        {
+            tBaseWeapon::vfunction80();
+            field_488 = 0.0f;
+        }
+    }
+    if (field_498 > 0.0f)
+    {
+        field_498 -= param_1;
+        if (field_498 <= 0.0f)
+            field_498 = 0.0f;
+    }
+
+    double now = g_00c7c148;
+    if (now - field_4a0 < 100000.0)
+        return;
+    fn_0090be9c_type *source = g_0090be9c;
+    field_4a0 = (double)source->vfunction7() / (double)source->field_20 * 20000.0 + now;
+    if (fWeaponType != 4 || field_494 >= 0.0f)
+        return;
+
+    field_494 = -1.0f;
+    unsigned short charges = fn_004e770a();
+    tEntityShip *owner = (tEntityShip *)vfunction33();
+    if (!owner || !charges || !field_fc)
+        return;
+    if (field_fc == 8)
+        charges--;
+    if (charges <= 0 || vfunction134() != true || owner->vfunction59() != -1 || owner->vfunction32() == true)
+        return;
+
+    int *contacts = owner->field_0x180;
+    if (!contacts)
+        return;
+    int count = owner->field_0x184;
+    if (!count)
+        return;
+    if (g_0090bef0 != g_0092f158)
+    {
+        // MATCH-ONLY: the clock's member (+0x18) read through the object, so that VC6 loads it again.
+        g_0092f158 = *(double *)((char *)&g_0090bed8 + 0x18);
+        // MATCH-ONLY: the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+        std::vector< tObject* > &fired = *(std::vector< tObject* > *)&g_0092f100;
+        fired.erase( fired.begin(), fired.end() );
+    }
+    int team = owner->fTeam;
+    for (int i = 0; i < count; i++)
+    {
+        tEntity *entity = g_008e1060.mFindID(contacts[i]);
+        if (entity && g_008e1060.mGetDistanceFromEntities(owner, entity) < 100.0f)
+        {
+            tEntityShip *other = (tEntityShip *)g_008e1060.fn_0042496f(contacts[i]);
+            if (vfunction132((int)entity) && other
+                && (other->fn_00419c87() || other->field_874 == 1)
+                && !gObject_0090be60->fn_00427623(contacts[i], team))
+            {
+                bool taken = false;
+                // MATCH-ONLY: the cast to tHexPoint; 0x005e8f21 is claimed as its accessor. Here it
+                // returns the last entity of the list.
+                for (tEntity *e = g_008e1060.fn_0055f269();
+                    e && e != (tEntity *)((tHexPoint *)&g_008e1060)->fn_005e8f21(); e = e->fPrev)
+                {
+                    tEntity_Weapon *weapon = g_008e1060.mCastToWeapon(e);
+                    // HYPOTHESIS: the int at +0x1bc is a weapon entity's type, as in 0x004e2cfb.
+                    if (weapon && *(int *)weapon->field_0x1bc == 4)
+                    {
+                        tID id = entity->fID;
+                        if (weapon->vfunction12() == id)
+                        {
+                            taken = true;
+                            break;
+                        }
+                    }
+                }
+                if (!taken)
+                {
+                    if (fn_004e72fd_contains(g_0092f100, entity->fID))
+                        taken = true;
+                }
+                if (!entity->fIsAlive)
+                    taken = true;
+                if (!taken)
+                {
+                    fn_004e72fd_elem record;
+                    record.field_0 = contacts[i];
+                    record.field_8 = now;
+                    ((fn_004e98af_owner *)&owner->field_ae0)->fn_004e98af((int)&record);
+                    vfunction149(0, contacts[i]);
+                    ((tObject_0042772f *)&g_0092f100)->fn_0042772f(contacts[i]);
+                    field_494 = field_48c;
+                    return;
+                }
+            }
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x004e770a
 int tPlasmaLauncher::fn_004e770a()
 {
@@ -237,6 +392,184 @@ void tPlasmaLauncher::vfunction80()
 void tPlasmaLauncher::vfunction105(int param_1)
 {
     tBaseWeapon::vfunction105(param_1);
+}
+
+extern char g_0090b750;
+
+// Charges the banks as tBaseWeapon's slot 74 does, with each bank's share scaled by slot 146.
+// HYPOTHESIS: a plasma I launcher (type 4) without field_fc charges its first bank only.
+// FUNCTION: STARFLEETOP 0x004e7bf7
+float tPlasmaLauncher::vfunction74(float param_1, float param_2)
+{
+    if (field_45)
+    {
+        float avail = param_1 * param_2;
+        if (vfunction106() > 0)
+        {
+            // HYPOTHESIS: 0x00518603 is tAIECMOfficer's slot, called directly with ecx = 0x0090bed8,
+            // the global taken as the officer's tExtraEnergyRequest part.
+            field_d8 = ((tAIECMOfficer *)((char *)&g_0090bed8 - 0x14))->tAIECMOfficer::vfunction3_for_tExtraEnergyRequest() * fMainWeaponPowerRequest * param_2;
+            float thresh = g_0090b750 ? field_d8 : 0.0f;
+            int banks = vfunction106();
+            float m;
+            if (avail > field_d8)
+                m = field_d8;
+            else
+                m = avail;
+            if (vfunction144() > 0)
+                m = (float)vfunction146() * m;
+            if (vfunction144() == 0)
+            {
+                m = 0.0f;
+                field_3c = 0.0f;
+            }
+            if (fHolding < 1 && avail >= thresh)
+            {
+                float *p = &field_3c;
+                *p = m + *p;
+                avail = avail - m;
+                param_1 = param_1 - fMainWeaponPowerRequest;
+                fn_004d82e3(&param_1);
+                fn_004d82cd(p);
+            }
+            else if (fHolding < 1)
+            {
+                m = param_2;
+                field_3c -= m;
+                if (field_3c < 0.0f)
+                    field_3c = 0.0f;
+            }
+            if (fWeaponType == 4 && !field_fc)
+            {
+                m = param_2;
+                fSecondCharge -= m;
+                if (fSecondCharge < 0.0f)
+                    fSecondCharge = 0.0f;
+                m = param_2;
+                fThirdCharge -= m;
+                if (fThirdCharge < 0.0f)
+                    fThirdCharge = 0.0f;
+                m = param_2;
+                fFourthCharge -= m;
+                if (fFourthCharge < 0.0f)
+                    fFourthCharge = 0.0f;
+            }
+            else
+            {
+                if (banks > 1 && avail >= thresh && fHolding < 2)
+                {
+                    if (avail > field_d8)
+                        m = field_d8;
+                    else
+                        m = avail;
+                    if (vfunction144() > 0)
+                        m = (float)vfunction146() * m;
+                    if (vfunction144() == 0)
+                        m = 0.0f;
+                    float *p = &fSecondCharge;
+                    *p = m + *p;
+                    avail = avail - m;
+                    param_1 = param_1 - fMainWeaponPowerRequest;
+                    fn_004d82e3(&param_1);
+                    fn_004d82cd(p);
+                }
+                else if (fHolding < 2)
+                {
+                    m = param_2;
+                    fSecondCharge -= m;
+                    if (fSecondCharge < 0.0f)
+                        fSecondCharge = 0.0f;
+                }
+                if (banks > 2 && avail >= thresh && fHolding < 3)
+                {
+                    if (avail > field_d8)
+                        m = field_d8;
+                    else
+                        m = avail;
+                    if (vfunction144() > 0)
+                        m = (float)vfunction146() * m;
+                    if (vfunction144() == 0)
+                        m = 0.0f;
+                    float *p = &fThirdCharge;
+                    *p = m + *p;
+                    avail = avail - m;
+                    param_1 = param_1 - fMainWeaponPowerRequest;
+                    fn_004d82e3(&param_1);
+                    fn_004d82cd(p);
+                }
+                else if (fHolding < 3)
+                {
+                    m = param_2;
+                    fThirdCharge -= m;
+                    if (fThirdCharge < 0.0f)
+                        fThirdCharge = 0.0f;
+                }
+                if (banks > 3 && avail >= thresh && fHolding < 4)
+                {
+                    if (avail > field_d8)
+                        m = field_d8;
+                    else
+                        m = avail;
+                    if (vfunction144() > 0)
+                        m = (float)vfunction146() * m;
+                    if (vfunction144() == 0)
+                        m = 0.0f;
+                    float *p = &fFourthCharge;
+                    *p = m + *p;
+                    avail = avail - m;
+                    param_1 = param_1 - fMainWeaponPowerRequest;
+                    fn_004d82e3(&param_1);
+                    fn_004d82cd(p);
+                }
+                else if (fHolding < 4)
+                {
+                    m = param_2;
+                    fFourthCharge -= m;
+                    if (fFourthCharge < 0.0f)
+                        fFourthCharge = 0.0f;
+                }
+            }
+            vfunction147();
+            if (fFourthCharge == field_38)
+            {
+                if ((char)fHolding != 4)
+                    vfunction124(4);
+            }
+            else if (fThirdCharge == field_38)
+            {
+                if ((char)fHolding != 3)
+                    vfunction124(3);
+            }
+            else if (fSecondCharge == field_38)
+            {
+                if ((char)fHolding != 2)
+                    vfunction124(2);
+            }
+            else if (field_3c == field_38)
+            {
+                if ((char)fHolding != 1)
+                {
+                    field_46 = 1;
+                    vfunction124(1);
+                }
+            }
+            else
+            {
+                if ((char)fHolding != 0)
+                {
+                    vfunction124(0);
+                    // MATCH-ONLY: the return places the call the five branches share here, as in
+                    // tBaseWeapon's slot 74.
+                    return param_1;
+                }
+            }
+        }
+        else
+        {
+            field_d8 = 0.0f;
+        }
+    }
+    return param_1;
 }
 
 // FUNCTION: STARFLEETOP 0x004e80b0

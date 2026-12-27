@@ -5,6 +5,11 @@
 namespace nStoredProcedureArguments
 {
 
+// FUNCTION: STARFLEETOP 0x0055fe63
+tServerInfoRequest::tServerInfoRequest()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055fe77
 tServerInfoRequest* tServerInfoRequest::scalar_deleting_destructor( unsigned char flags )
 {
@@ -12,6 +17,11 @@ tServerInfoRequest* tServerInfoRequest::scalar_deleting_destructor( unsigned cha
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x0055fe93
+tServerInfoRequest::~tServerInfoRequest()
+{
 }
 
 }

@@ -12,6 +12,7 @@
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/tChatChannel.h"
 #include <vector>
 
 class tMetaMapHex;
@@ -60,7 +61,11 @@ namespace nStoredProcedureArguments
 			tClientHex& fn_0054c471( long param_1, long param_2 );
 			tClientHex* fn_0054c48b( int32* param_1, int32* param_2 );
 
+#ifndef MAP_DATA_CHANNEL_VECTOR
 			std::vector< tClientHex >	m_10;
+#else	// MATCH-ONLY: for the unit that expands this class's destructor, see the end of this file
+			std::vector< tChatChannel >	m_10;
+#endif
 			bool	m_20;
 			int8u	m_21;
 			int8u	m_22;
@@ -110,11 +115,14 @@ typedef char nStoredProcedureArguments_tMetaMapDataRequest_size_is_0x1c[ sizeof(
 // MATCH-ONLY: the original keeps one body (0x005bd3db) for this vector's destructor and the chat
 // channels', whose elements have the same size and a virtual destructor too; it is claimed under
 // the channels' name (unsorted/fn_005BD000.cpp), so the call goes through that name.
-#include "unsorted/tChatChannel.h"
+// VC6 does not expand a destructor of the response that holds this inline one; the unit of 0x005e08aa,
+// where the original expands it, defines MAP_DATA_CHANNEL_VECTOR and holds the channels' vector.
+#ifndef MAP_DATA_CHANNEL_VECTOR
 typedef std::vector< tChatChannel > fn_005bd3db_vector;
 template<> inline std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::~vector()
 {
 	( (fn_005bd3db_vector*)this )->~fn_005bd3db_vector();
 }
+#endif
 
 #endif

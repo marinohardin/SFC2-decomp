@@ -63,6 +63,10 @@ public:
 	// with fcompp, the shape of two inline calls.
 	operator T() const { return m18; }
 
+#ifdef TVALUE_FN_00436A53
+	void fn_00436a53( T value );	// MATCH-ONLY: only unsorted/fn_00436945.cpp declares it
+#endif
+
 	T m18;
 };
 

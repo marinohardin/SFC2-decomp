@@ -1,8 +1,10 @@
 // Unit:      unsorted/fn_005E08AA.cpp
 
+#define TPOINT_CTOR_CLAIMED	// MATCH-ONLY: 0x005e0d3a is claimed on the constructor (unsorted/tVisObject.h)
 #include <math.h>
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tHexPoint.h"
+#define MAP_DATA_CHANNEL_VECTOR	// MATCH-ONLY: 0x005e08aa expands the response's destructor (MetaMapDataRequest.h)
 #include "unsorted/nAsyncClientMapProcedures__tReceiveMapData.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Log/LogStream.h"

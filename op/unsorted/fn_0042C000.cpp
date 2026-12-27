@@ -86,21 +86,21 @@ typedef tHexPoint fn_0042c10c_Elem;
 // HYPOTHESIS: constructs an element in place from another (the library's _Construct).
 void fn_0042c9c5(fn_0042c10c_Elem* p, const fn_0042c10c_Elem& v);
 
-// HYPOTHESIS: a library vector of 0x14-byte elements: allocator byte, then first, last, end.
-class fn_0042c10c_Vector
-{
-public:
-	void fn_0042c10c(fn_0042c10c_Elem* p, unsigned int m, const fn_0042c10c_Elem& x);
-	unsigned int size() const;
-	void _Destroy(fn_0042c10c_Elem* f, fn_0042c10c_Elem* l);
-	fn_0042c10c_Elem* _Ucopy(const fn_0042c10c_Elem* f, const fn_0042c10c_Elem* l, fn_0042c10c_Elem* p);
-	void _Ufill(fn_0042c10c_Elem* f, unsigned int n, const fn_0042c10c_Elem& x);
+#include "unsorted/fn_0042c10c_Vector.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char m00_allocator[0x4];
-	fn_0042c10c_Elem* m04_first;
-	fn_0042c10c_Elem* m08_last;
-	fn_0042c10c_Elem* m0c_end;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's inline helpers, written out for this hand-declared vector.
 inline unsigned int fn_0042c10c_Vector::size() const
@@ -574,7 +574,7 @@ template<> tSingleAccessWrapper<std::vector<int> >::iPtr tSingleAccessWrapper<st
 // HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
 // forward-declared here rather than declared a second time.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c6da.
-class tObject_005391b0;
+class tObject_005391b0; template<> void tSingleAccessWrapper<tObject_005391b0>::Delete();	// defined in unsorted/fn_005FF000.cpp
 
 // FUNCTION: STARFLEETOP 0x0042c72f
 template<> inline tSingleAccessWrapper<tObject_005391b0>::~tSingleAccessWrapper()

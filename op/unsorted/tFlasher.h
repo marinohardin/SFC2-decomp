@@ -42,6 +42,7 @@ public:
 
 // MATCH-ONLY: the body is empty in the original: the deleting destructor built from it is exact.
 // FUNCTION: STARFLEETOP 0x004c451a
+// FUNCTION: STARFLEETOP 0x004c4513
 inline tFlasher::~tFlasher()
 {
 }
