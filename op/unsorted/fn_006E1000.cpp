@@ -10,6 +10,7 @@
 #undef wmemmove
 extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
 
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #include <xstring>
 
