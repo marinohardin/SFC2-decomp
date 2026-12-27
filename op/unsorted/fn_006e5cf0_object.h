@@ -1,4 +1,4 @@
-//	fn_006e5cf0_object.h: a download, shared by fn_006E5000.cpp and fn_006E6000.cpp.
+//	fn_006e5cf0_object.h: a download, shared by fn_006E5000.cpp, 6000 and 7000.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_006e5cf0_object_h
@@ -48,6 +48,7 @@ public:
 	bool fn_006e5cf0( const char* url );
 	bool fn_006e5e90( const char* line );
 	bool fn_006e6460();
+	void fn_006e77a0( fn_006e5cf0_object* other );
 
 	char m_3c[0x44];
 	fn_006d0110_owner* m_80;
@@ -61,11 +62,12 @@ public:
 	char m_f0[8];
 	std::string m_f8;
 	int m_108;
-	char m_10c[4];
+	fn_006e5be0_ref m_10c;
 	int m110;
-	char m_114[4];
+	bool m_114;
 	fn_006e5be0_ref m118;
 	int m11c;
+	int m_120;
 };
 
 #endif
