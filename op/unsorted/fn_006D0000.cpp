@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <list>
 #include <string>
+#include <stdio.h>
+#include <sys/utime.h>
 
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #include "unsorted/WONAPI__SocketOp.h"
@@ -238,4 +240,59 @@ WONAPI::RecvBytesOp::RecvBytesOp( long param_1, fn_0046de63_Object* param_2 ) :
 	field_6c[ 2 ] = 0;
 	field_88[ 0 ] = 0;
 	reinterpret_cast< long& >( field_88[ 4 ] ) = 0;
+}
+
+// HYPOTHESIS: the owner is unknown; only these two members are read or written.
+class fn_006d0780_owner
+{
+public:
+	void fn_006d0780( fn_0046de63_object* object, long value );
+
+	char field_00[ 0x90 ];
+	fn_0046de63_object* field_90;
+	long field_94;
+};
+
+// Takes a reference on the new object in place of the old one.
+// FUNCTION: STARFLEETOP 0x006d0780
+void fn_006d0780_owner::fn_006d0780( fn_0046de63_object* object, long value )
+{
+	fn_006d0110_assign_expanded( field_90, object );
+	field_94 = value;
+}
+
+int fn_0075a656( const char* name, struct _utimbuf* times );
+
+// HYPOTHESIS: the owner is unknown: a file being written, its name and the time to give it.
+class fn_006d0b70_owner
+{
+public:
+	long fn_006d0b70( long result );
+
+	char field_00[ 0x74 ];
+	FILE* field_74;
+	std::string field_78;
+	char field_88;
+	bool field_89;
+	long field_8c;
+};
+
+// Closes the file and sets its times.
+// FUNCTION: STARFLEETOP 0x006d0b70
+long fn_006d0b70_owner::fn_006d0b70( long result )
+{
+	if( field_74 )
+	{
+		long status = field_89 && fclose( field_74 ) != 0 ? 0x186a8 : result;
+		if( field_8c )
+		{
+			struct _utimbuf times;
+			times.actime = field_8c;
+			times.modtime = field_8c;
+			fn_0075a656( field_78.c_str(), &times );
+		}
+		field_74 = 0;
+		return status;
+	}
+	return result;
 }
