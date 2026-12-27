@@ -118,6 +118,94 @@ void tTextEdit::vfunction1( long param_1 )
 	}
 }
 
+// HYPOTHESIS: types a character at the caret, unless the text is at its limit or would no longer fit.
+// FUNCTION: STARFLEETOP 0x006975a0
+bool tTextEdit::fn_006975a0( int key )
+{
+	bool result = false;
+	int length = field_1b0.mStrLen();
+	if ( !field_1e2 || length < field_1e2 )
+	{
+		tString text;
+		if ( field_1e0 == length )
+		{
+			text = field_1b0;
+			text += (unsigned short)key;
+		}
+		else
+		{
+			tString typed( (unsigned short)key );
+			text = field_1b0.substr( 0, field_1e0 ) + typed + field_1b0.substr( field_1e0, length - field_1e0 );
+		}
+		int width = fn_00692d40( text.mWideStr(), field_114.field_28[ 0 ] );
+		if ( width <= field_34.mWidth() - 6 )
+		{
+			field_1b0 = text;
+			field_1e0++;
+			field_1d8 = field_1da = field_1e0;
+			fn_006973e0();
+			result = true;
+		}
+	}
+	return result;
+}
+
+// HYPOTHESIS: deletes the selected part of the text.
+// FUNCTION: STARFLEETOP 0x00697790
+bool tTextEdit::fn_00697790()
+{
+	int length = field_1b0.mStrLen();
+	if ( field_1da == length )
+		field_1b0 = field_1b0.substr( 0, field_1d8 );
+	else
+		field_1b0 = field_1b0.substr( 0, field_1d8 ) + field_1b0.substr( field_1da, length - field_1da );
+	field_1e0 = field_1da = field_1d8;
+	fn_006973e0();
+	return true;
+}
+
+// HYPOTHESIS: the editing keys when nothing is selected. Backspace and delete select one character
+// and set the flag that asks for 0x00697790.
+// FUNCTION: STARFLEETOP 0x006978b0
+bool tTextEdit::fn_006978b0( int key, int *flag )
+{
+	int length = field_1b0.mStrLen();
+	switch ( key )
+	{
+	case 28:
+		if ( field_1e0 > 0 )
+			field_1d8 = field_1da = field_1e0 = field_1e0 - 1;
+		return true;
+	case 29:
+		if ( field_1e0 < length )
+			field_1d8 = field_1da = field_1e0 = field_1e0 + 1;
+		return true;
+	case 127:
+		if ( field_1e0 < length )
+		{
+			field_1d8 = field_1e0;
+			field_1da = field_1e0 + 1;
+			*flag = 1;
+		}
+		return true;
+	case 1:
+		field_1e0 = field_1d8 = field_1da = 0;
+		return true;
+	case 4:
+		field_1e0 = field_1d8 = field_1da = length;
+		return true;
+	case 8:
+		if ( field_1e0 > 0 )
+		{
+			field_1da = field_1e0;
+			field_1d8 = field_1e0 = field_1e0 - 1;
+			*flag = 1;
+		}
+		return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x00697b70
 bool tTextEdit::vfunction31( c_tListBox_Base_Event *event )
 {

@@ -56,7 +56,7 @@ public:
 	bool field_1dd;
 	unsigned short field_1de;	// the constructor leaves it alone; 0x00697cb0 sets it to field_1e0
 	unsigned short field_1e0;	// HYPOTHESIS: the caret's position
-	short field_1e2;
+	unsigned short field_1e2;	// HYPOTHESIS: the most characters the text may have, 0 for no limit
 };
 
 #endif	// tTextEdit_h
