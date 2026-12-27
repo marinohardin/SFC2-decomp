@@ -102,6 +102,8 @@ tObjBase *fn_00693ef0_Owner::fn_00693e90( tObjBase *obj )
 	return previous;
 }
 
+// HYPOTHESIS: only the four loads differ (movsx in the original, mov here): slot 9 (0x0067cc70) takes
+// int, not short. With int there and in its overrides 0x004c56b9 and 0x0068b860 this is exact.
 // FUNCTION: STARFLEETOP 0x00693ef0
 bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 {
