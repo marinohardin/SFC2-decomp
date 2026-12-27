@@ -6,6 +6,7 @@
 #include <new>
 #include <set>
 #include <list>
+#include <string>
 #include "unsorted/fn_0046de63_Object.h"
 
 // HYPOTHESIS: the class is not known; this is its scalar deleting destructor, written as a member.
@@ -118,6 +119,45 @@ class fn_006e9640_list : public std::list<fn_006e9640_element>
 public:
 	iterator fn_006e9640( iterator _P );
 };
+
+// The library's destructor of that list, with its range erase expanded.
+// MATCH-ONLY: written out, so that it calls the single-element erase claimed at 0x006e9640.
+template<> inline std::list<fn_006e9640_element>::~list()
+{
+	iterator _F = begin(), _L = end();
+	while ( _F != _L )
+		( (fn_006e9640_list *)this )->fn_006e9640( _F++ );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// HYPOTHESIS: the members of the tree's value (0x1c bytes); the class's name is not known.
+class fn_006e9290_value
+{
+public:
+	std::wstring m_00;
+	std::list<fn_006e9640_element> m_10;
+};
+
+// MATCH-ONLY: destroys the value's string at the end of its scope, or when the list's destructor
+// throws, as the compiler does for a member in a destructor.
+class fn_006e9290_string_scope
+{
+public:
+	fn_006e9290_string_scope( fn_006e9290_value* value ) : m_value( value ) {}
+	~fn_006e9290_string_scope() { m_value->m_00.~basic_string(); }
+
+	fn_006e9290_value* m_value;
+};
+
+// MATCH-ONLY: the destructor of the value, written as a member because its callers name it so; VC6
+// does not expand the value's own destructor here.
+// FUNCTION: STARFLEETOP 0x006e9290
+void fn_006e9b10_object::fn_006e9290()
+{
+	fn_006e9290_string_scope scope( (fn_006e9290_value *)this );
+	( (fn_006e9290_value *)this )->m_10.~list();
+}
 
 // FUNCTION: STARFLEETOP 0x006e9530
 void fn_006e9530_list::fn_006e9530()
