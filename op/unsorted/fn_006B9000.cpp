@@ -23,11 +23,20 @@ fn_006b9b20_object* fn_006b9b20_object::fn_006b9b20( unsigned int flags )
 	return this;
 }
 
-// HYPOTHESIS: only the word at +0x104 of the object behind the handle is known.
+// HYPOTHESIS: a callback and its context, one of five at +0x190 (0x006b9cb0).
+struct fn_006b9cb0_entry
+{
+	void (*m0)();
+	void* m4;
+};
+
+// HYPOTHESIS: only the word at +0x104 and the table at +0x190 of the object behind the handle are known.
 struct fn_006b9c80_object
 {
 	char m000[0x104];
 	int m104;
+	char m108[0x88];
+	fn_006b9cb0_entry m190[5];
 };
 
 int fn_006b9f20( void* object );
@@ -43,6 +52,7 @@ struct fn_006b9d00_argument
 };
 
 typedef void (*fn_006b9d00_callback)( fn_006b9c80_object** handle, fn_006b9d00_argument* argument, void* context );
+void fn_006bb790( fn_006b9c80_object** handle, int );
 
 // FUNCTION: STARFLEETOP 0x006b9c40
 int fn_006b9c40( void* object )
@@ -61,6 +71,24 @@ int fn_006b9c80( fn_006b9c80_object** handle )
 	if ( (*handle)->m104 )
 		return 0;
 	return fn_006ba580( handle, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x006b9cb0
+int fn_006b9cb0( void* object, int index, void (*callback)(), void* context )
+{
+	fn_006b9c80_object** handle = (fn_006b9c80_object**) object;
+	fn_006b9c80_object* data;
+	if ( handle && ( data = *handle ) != 0 )
+	{
+		if ( index >= 0 && index < 5 )
+		{
+			data->m190[index].m0 = callback;
+			data->m190[index].m4 = context;
+			return 0;
+		}
+		fn_006baac0( handle, "Invalid func." );
+	}
+	return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006b9d00
@@ -103,4 +131,12 @@ int fn_006b9d90( void* object, const char* nickname, const char* email, const ch
 		return 0;
 	}
 	return fn_006bad30( handle, nickname, email, password, a5, 1, a6, callback, context );
+}
+
+// FUNCTION: STARFLEETOP 0x006b9e20
+void fn_006b9e20( void* object )
+{
+	fn_006b9c80_object** handle = (fn_006b9c80_object**) object;
+	if ( handle && *handle && !(*handle)->m104 )
+		fn_006bb790( handle, 1 );
 }
