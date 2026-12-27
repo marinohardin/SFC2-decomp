@@ -15,7 +15,7 @@
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/fn_00429a18_guard.h"
 #include "unsorted/nSwitch__tAddress.h"
-
+#include "Common/OSVersion.h"
 // The original reports this file under its full source path; a #line directive cannot carry it
 // (the compiler's listing step fails on a file it cannot open), so the macro names it itself.
 #undef validate
@@ -202,6 +202,146 @@ void tAddress::fn_00717d90( int32 notifyID )
 	fNotifyCallbacks[notifyID] = NULL;
 }
 
+const int32 kInvalidSwitch = -2;	// HYPOTHESIS: the name is the assertion's; its home is not recovered
+
+// FUNCTION: STARFLEETOP 0x00717ec0
+void tAddress::fn_00717ec0( int32 switchID )
+{
+	fn_007181a0_guard guard( &field_14 );
+
+#line 268
+	validate( switchID > kInvalidSwitch );
+#line 215 "SwitchAddress.cpp"
+
+	field_28 = switchID;
+}
+
+// MATCH-ONLY: 0x00718030 expands the SDK's inline tOptex::TryEnter as well, which 0x00717ec0 and
+// StreamIn call; both bodies stand on a class of their own for the same reason as above.
+class fn_00718030_optex : public tOptex
+{
+public:
+	bool TryEnter();
+	void Enter();
+};
+
+inline bool fn_00718030_optex::TryEnter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return false;
+	}
+
+	if( fUseCriticalSections )
+	{
+		return false;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	bool thisThreadOwnsTheOptex = false;
+	int32u spinCount = fpSharedInfo->fSpinCount;
+
+	do
+	{
+		thisThreadOwnsTheOptex = ( 0 == ( *( OSSPECIFIC::OS_InterlockedCompareExchange ) )( &fpSharedInfo->fLockCount, 1, 0 ) );
+
+		if( thisThreadOwnsTheOptex )
+		{
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+		else
+		{
+			if( fpSharedInfo->fThreadId == threadId )
+			{
+				::InterlockedIncrement( &fpSharedInfo->fLockCount );
+				fpSharedInfo->fRecurseCount++;
+				thisThreadOwnsTheOptex = TRUE;
+			}
+		}
+	} while( !thisThreadOwnsTheOptex && ( spinCount-- > 0 ) );
+
+	return( thisThreadOwnsTheOptex );
+}
+
+inline void fn_00718030_optex::Enter()
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fUseCriticalSections )
+	{
+		::EnterCriticalSection( &( fpSharedInfo->fCriticalSection ) );
+		return;
+	}
+
+	if( TryEnter() )
+	{
+		return;
+	}
+
+	int32u threadId = ::GetCurrentThreadId();
+
+	if( ::InterlockedIncrement( &fpSharedInfo->fLockCount ) == 1 )
+	{
+		fpSharedInfo->fThreadId = threadId;
+		fpSharedInfo->fRecurseCount = 1;
+	}
+	else
+	{
+		if( fpSharedInfo->fThreadId == threadId )
+		{
+			fpSharedInfo->fRecurseCount++;
+		}
+		else
+		{
+			::WaitForSingleObject( fEvent, INFINITE );
+
+			fpSharedInfo->fThreadId = threadId;
+			fpSharedInfo->fRecurseCount = 1;
+		}
+	}
+}
+
+class fn_00718030_guard
+{
+public:
+	fn_00718030_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		Enter();
+	}
+
+	~fn_00718030_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+	void Enter()
+	{
+		fNeedToLeave = true;
+		static_cast< fn_00718030_optex* >( fOptex )->Enter();
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// FUNCTION: STARFLEETOP 0x00718030
+bool tAddress::fn_00718030( const tAddress& other ) const
+{
+	fn_00718030_guard guard( &field_14 );
+
+	return field_28 == other.field_28 && field_2c == other.field_2c;
+}
+
 // FUNCTION: STARFLEETOP 0x007181a0
 void tAddress::StreamIn( nDataStore::tInput& input )
 {
@@ -222,7 +362,7 @@ void tAddress::StreamOut( nDataStore::tOutput& output ) const
 
 #line 330
 	validate( fTempAddress == false );
-#line 226 "SwitchAddress.cpp"
+#line 366 "SwitchAddress.cpp"
 
 	output << field_28;
 	output << field_2c;

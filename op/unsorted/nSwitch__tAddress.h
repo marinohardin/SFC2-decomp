@@ -60,8 +60,8 @@ namespace nSwitch
 		// registered with the address (-1 for none), when the procedure is destroyed.
 		void fn_00717d90( int32 param_1 );
 		// HYPOTHESIS: 0x00717ec0, which the object directory's slot 11 (0x00728120) calls with its
-		// own argument on the addresses it keeps.
-		void fn_00717ec0( int32u param_1 );
+		// own argument on the addresses it keeps. An assertion's text names the argument.
+		void fn_00717ec0( int32 switchID );
 		// HYPOTHESIS: 0x00717950, tested by the map panel (0x005e64ea).
 		bool fn_00717950();
 		// HYPOTHESIS: 0x00717bf0 registers a callback for the address's status changes and
@@ -76,6 +76,10 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one and
 		// with the other address's flag by 0x00717170, which passes it as a byte.
 		void fn_00717580( bool param_1 );
+#ifdef SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: seen by the units that use the members alone
+		// HYPOTHESIS: 0x00718030 compares the two numbers with the other address's under the lock.
+		bool fn_00718030( const tAddress& other ) const;
+#endif
 #ifdef SWITCH_ADDRESS_COPY	// MATCH-ONLY: set by the units that call or define it; the header is widely included
 		// HYPOTHESIS: 0x00717170, which the copy constructor (0x00716d70) calls with its argument. It
 		// copies the two numbers and the flag under the lock and returns nothing.

@@ -6,6 +6,12 @@
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/Thread.h"
 
+// MATCH-ONLY: the unit whose destructor expands ~tOptex names another type of the same size here
+// (unsorted/fn_00429a18_guard.h).
+#ifndef OBJECT_007197C0_OPTEX
+#define OBJECT_007197C0_OPTEX tOptex
+#endif
+
 // Defined in unsorted/fn_0071C000.cpp.
 template<> tInterlockedScalar<short>::~tInterlockedScalar();
 
@@ -17,14 +23,16 @@ namespace nSwitch { class tObject_007197c0
 	public:
 		tObject_007197c0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 
-		// HYPOTHESIS: the destructor (0x007198a0); tImpl's destructor calls it before operator delete.
-		void fn_007198a0();
+		~tObject_007197c0();	// 0x007198a0
+		// MATCH-ONLY: tImpl's destructor calls it by this name, before operator delete. An inline member
+		// that forwards takes a share of VC6's inline budget there and changes 0x0071a5f0.
+#define fn_007198a0 ~tObject_007197c0
 		int16 fn_0071a460();
 		void fn_00719ad0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 		void fn_00719f30();
 		void fn_00719ca0();
 
-		tOptex field_00;
+		OBJECT_007197C0_OPTEX field_00;
 		tInterlockedScalar<bool> field_14;
 		tInterlockedScalar<short> field_34;
 		tInterlockedScalar<short> field_54;
