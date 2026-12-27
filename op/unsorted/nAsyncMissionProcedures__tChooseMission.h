@@ -73,6 +73,8 @@ protected:
 	void fn_00578cc7();
 	// 0x00578cc7 and 0x00578e53 call it last.
 	void fn_00578f73();
+	// 0x00579034 calls it last.
+	void fn_005791af();
 
 private:
 	// 0x00577ab3 calls 0x0058319a on it.

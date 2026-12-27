@@ -12,6 +12,7 @@
 #include "Common/Timer/HeartbeatTimer.h"
 #include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_00483376_owner.h"
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0054340c_owner.h"
@@ -20,6 +21,7 @@
 #include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
 #include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
@@ -36,6 +38,9 @@ template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream
 template<> std::vector<tAICharacterParameters>::vector( const std::vector<tAICharacterParameters>& );
 template<> std::vector<tAICharacterParameters>::~vector();
 template<> std::vector<tServCharacter>::~vector();
+// The same for 0x0048333e and 0x0053d691.
+template<> std::vector<tShip>::~vector();
+template<> std::vector<nDatabase::tID>::~vector();
 
 using nException::tBaseException;
 
@@ -146,6 +151,52 @@ void nAsyncMissionProcedures::tChooseMission::fn_00578f73()
 	fn_00719360( 9 );
 	nStoredProcedureArguments::tGetShipsRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ), field_508 );
 	field_1c->fn_00714020( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d2bdc().Get(), 3, &request );
+}
+
+// HYPOTHESIS: the callback for the answer to the request above: gives each ship to the team of the
+// mission whose ID is the ship's (0x0055658b), then asks for the characters.
+// MATCH-ONLY: the casts reach the folded getters (0x0058c2e1, 0x006fd600) and the ship vector's
+// push_back (0x00483376) under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x00579034
+void nAsyncMissionProcedures::tChooseMission::fn_00579034( const nDataStore::tBuffer* buffer )
+{
+	fn_00404e8a( nLog::info, field_1e4 ) << "Received ships" << nLog::report;
+
+	nStoredProcedureArguments::tGetShipsRequest::tGetShipsResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	for( std::vector< tShip >::iterator ship = ( (std::vector< tShip >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->begin();
+		ship != ( (std::vector< tShip >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1() )->end(); ++ship )
+	{
+		for( std::vector< tPlayingTeamInfo >::iterator team = field_3b4.field_9c.begin(); team != field_3b4.field_9c.end(); ++team )
+		{
+			if( ship->fn_0055658b() == team->field_0x2c )
+			{
+				fn_00404e8a( nLog::info, field_1e4 ) << "RCVD Char " << (int32u)( (tBaseException&)team->field_0x2c ).tBaseException::GetFile()
+					<< " ship " << (int32u)( (tBaseException&)ship->GetID() ).tBaseException::GetFile() << nLog::report;
+				( (fn_00483376_owner*)&team->field_0x3c )->fn_00483376( (int)&*ship );
+				break;
+			}
+		}
+	}
+
+	fn_005791af();
+}
+
+// Asks the database for the characters of the mission's teams.
+// MATCH-ONLY: the casts reach the folded getter (0x00719490) and 0x005d2f20 under the names the
+// symbol table has.
+// FUNCTION: STARFLEETOP 0x005791af
+void nAsyncMissionProcedures::tChooseMission::fn_005791af()
+{
+	fn_00404e8a( nLog::info, field_1e4 ) << "Requesting characters for update" << nLog::report;
+
+	nStoredProcedureArguments::tGetCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 10 ), false );
+	for( std::vector< tPlayingTeamInfo >::iterator team = field_3b4.field_9c.begin(); team != field_3b4.field_9c.end(); ++team )
+		const_cast< std::vector< nDatabase::tID >& >( request.fn_0055e877() ).push_back( team->field_0x2c );
+	fn_00719360( 10 );
+	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress().Get(), 9, &request );
 }
 
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
