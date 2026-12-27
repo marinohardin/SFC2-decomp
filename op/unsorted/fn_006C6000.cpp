@@ -380,3 +380,57 @@ fn_006c6ad0_mode *fn_006c6ad0(const char *text, void **params, int count)
 	} while (c);
 	return modes;
 }
+
+// HYPOTHESIS: the first argument is the channel's mode flags, indexed by the stores below.
+// FUNCTION: STARFLEETOP 0x006c6d00
+void fn_006c6d00(int *flags, fn_006c6ad0_mode *modes)
+{
+	for (fn_006c6ad0_mode *mode = modes; mode->m_type; mode++) {
+		switch (mode->m_type) {
+		case 2:
+			flags[0] = mode->m_enable;
+			break;
+		case 3:
+			if (mode->m_enable && mode->m_param)
+				flags[6] = atoi((const char *)mode->m_param);
+			else
+				flags[6] = 0;
+			break;
+		case 4:
+			flags[1] = mode->m_enable;
+			break;
+		case 5:
+			flags[2] = mode->m_enable;
+			break;
+		case 7:
+			flags[3] = mode->m_enable;
+			break;
+		case 8:
+			flags[4] = mode->m_enable;
+			break;
+		case 9:
+			flags[5] = mode->m_enable;
+			break;
+		}
+	}
+}
+
+int fn_006c3f80(int chat, int type, void *callback, void *args, void *param, int id, const char *channel, int size);
+
+// FUNCTION: STARFLEETOP 0x006c6da0
+void fn_006c6da0(int chat, int result)
+{
+	int *state = (int *)chat;
+	if (state[2]) {
+		int args[2];
+		memset(args, 0, sizeof(args));
+		args[0] = result;
+		args[1] = chat + 0x160;
+		fn_006c3f80(chat, 26, (void *)state[2], args, (void *)state[5], 0, 0, sizeof(args));
+	}
+	else {
+		state[1] = 0;
+		if (state[4])
+			((void (*)(int, int, int))state[4])(chat, 0, state[5]);
+	}
+}
