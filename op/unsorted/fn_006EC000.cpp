@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor has its body in the exception's header
 #include <exception>
 #include <memory>
 #include <string>

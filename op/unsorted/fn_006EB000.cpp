@@ -3,14 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign( string, pos, n ) is called, never emitted here
+#define XSTRING_OUT_OF_LINE_COPY	// MATCH-ONLY: the copy constructor has its body in the exception's header
 #include <exception>
 #include <string>
 #include "unsorted/fn_006eaa00_object.h"
-
-// MATCH-ONLY: the library header's npos, given its value before its first use here: the original has
-// the constant -1, and VC6 otherwise reads npos from memory. selectany keeps it the shared copy the
-// template would give.
-template<> __declspec( selectany ) const std::string::size_type std::string::npos = -1;
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
