@@ -10,9 +10,9 @@ tCompressedPosition::tCompressedPosition( int x, int y )
 {
 }
 
-// MATCH-ONLY: only the deleting destructor is claimed. The destructor itself (0x00538bf6) compiles
-// to the exe's jump to ~tStreamable and can be stacked here.
+// MATCH-ONLY: the destructor itself (0x00538bf6) is the exe's jump to ~tStreamable.
 // FUNCTION: STARFLEETOP 0x00538b89
+// FUNCTION: STARFLEETOP 0x00538bf6
 tCompressedPosition::~tCompressedPosition()
 {
 }

@@ -28,6 +28,11 @@ tAIDefensiveOfficer* tAIDefensiveOfficer::scalar_deleting_destructor( unsigned c
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x00514ef4
+tAIDefensiveOfficer::~tAIDefensiveOfficer()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00514f06
 void tAIDefensiveOfficer::fn_00514f06(int *param_1, int param_2)
 {

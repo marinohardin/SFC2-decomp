@@ -40,6 +40,21 @@ inline tOptex::tGuard::~tGuard()
     }
 }
 
+// HYPOTHESIS: an object with seven strings after its first word; its class is not known.
+class fn_005ed03e_owner
+{
+public:
+	~fn_005ed03e_owner();
+
+	int field_00;
+	std::string field_04[7];
+};
+
+// FUNCTION: STARFLEETOP 0x005ed03e
+fn_005ed03e_owner::~fn_005ed03e_owner()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x005ed022
 // FUNCTION: STARFLEETOP 0x005ed051
 tMetaClientMissionPanel::~tMetaClientMissionPanel()

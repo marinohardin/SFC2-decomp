@@ -5,6 +5,11 @@
 
 #include "unsorted/tSFCCallback.h"
 
+// FUNCTION: STARFLEETOP 0x00430b91
+tSFCCallback::tSFCCallback()
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00430bce
 // FUNCTION: STARFLEETOP 0x00430bea
 tSFCCallback::~tSFCCallback()
