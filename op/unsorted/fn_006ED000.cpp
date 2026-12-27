@@ -33,12 +33,24 @@ void fn_006ec7c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 int fn_006ec5f0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a );
 void fn_006eb8d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
+void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits, int param7 );
+// HYPOTHESIS: 0x006ec4c0 is not written yet; the parameters are what 0x006ed110 passes, with the
+// types and names of 0x006ec800's.
+void fn_006ec4c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits );
 
 // FUNCTION: STARFLEETOP 0x006ed080
 WONAPI::BigInteger WONAPI::BigInteger::fn_006ed080( const BigInteger& other ) const
 {
 	BigInteger result;
 	fn_006ec7c0( result, *this, other );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed110
+WONAPI::BigInteger WONAPI::BigInteger::fn_006ed110( const BigInteger& other, const BigInteger& modulus, const BigInteger& reciprocal, short bits ) const
+{
+	BigInteger result;
+	fn_006ec4c0( result, *this, other, modulus, reciprocal, bits );
 	return result;
 }
 
@@ -86,6 +98,14 @@ WONAPI::BigInteger WONAPI::BigInteger::fn_006ed400( int& bits ) const
 {
 	BigInteger result;
 	bits = fn_006ec5f0( result, *this );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed480
+WONAPI::BigInteger WONAPI::BigInteger::fn_006ed480( const BigInteger& other, const BigInteger& modulus, const BigInteger& reciprocal, short bits ) const
+{
+	BigInteger result;
+	fn_006ec800( result, *this, other, modulus, reciprocal, bits, 0 );
 	return result;
 }
 

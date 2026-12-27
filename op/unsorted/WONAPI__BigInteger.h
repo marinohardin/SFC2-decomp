@@ -16,12 +16,14 @@ public:
 	virtual ~BigInteger() throw();
 
 	BigInteger fn_006ed080( const BigInteger& other ) const;
+	BigInteger fn_006ed110( const BigInteger& other, const BigInteger& modulus, const BigInteger& reciprocal, short bits ) const;
 	BigInteger fn_006ed1a0( const BigInteger& other ) const;
 	BigInteger fn_006ed220( const BigInteger& other ) const;
 	BigInteger fn_006ed2a0( const BigInteger& other ) const;
 	BigInteger fn_006ed320( const BigInteger& other ) const;
 	BigInteger& fn_006ed3c0( short count );
 	BigInteger fn_006ed400( int& bits ) const;
+	BigInteger fn_006ed480( const BigInteger& other, const BigInteger& modulus, const BigInteger& reciprocal, short bits ) const;
 
 	int field_4[4];
 	unsigned int* field_14;		// the digits, lowest first
