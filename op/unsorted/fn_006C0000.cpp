@@ -463,7 +463,35 @@ void fn_006c0900( fn_006c0900_ctx* context )
 	context->state[3] = 0x10325476;
 }
 
-void fn_006c0930( fn_006c0900_ctx* context, unsigned char* input, unsigned int inputLen );
+void fn_006c0a50( unsigned long* state, unsigned char* block );
+void fn_006c1440( unsigned char* output, unsigned char* input, unsigned int len );
+
+// HYPOTHESIS: adds input to a digest: counts its bits and digests each full 64-byte block.
+// FUNCTION: STARFLEETOP 0x006c0930
+void fn_006c0930( fn_006c0900_ctx* context, unsigned char* input, unsigned int inputLen )
+{
+	unsigned int i;
+	unsigned int index;
+	unsigned int partLen;
+
+	index = (unsigned int) ( ( context->count[0] >> 3 ) & 0x3f );
+	if ( ( context->count[0] += ( (unsigned long) inputLen << 3 ) ) < ( (unsigned long) inputLen << 3 ) )
+		context->count[1]++;
+	context->count[1] += ( (unsigned long) inputLen >> 29 );
+	partLen = 64 - index;
+	if ( inputLen >= partLen )
+	{
+		fn_006c1440( &context->buffer[index], input, partLen );
+		fn_006c0a50( context->state, context->buffer );
+		for ( i = partLen; i + 63 < inputLen; i += 64 )
+			fn_006c0a50( context->state, &input[i] );
+		index = 0;
+	}
+	else
+		i = 0;
+	fn_006c1440( &context->buffer[index], &input[i], inputLen - i );
+}
+
 void fn_006c13a0( unsigned char* output, unsigned long* input, unsigned int len );
 void fn_006c1460( unsigned char* output, int value, unsigned int len );
 extern unsigned char g_00887f84[];
