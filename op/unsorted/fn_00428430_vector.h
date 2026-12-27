@@ -136,12 +136,16 @@ public:
 	void insert( iterator _P, const_iterator _F, const_iterator _L );
 #endif
 
+#ifndef VECTOR_BYTE_OUT_OF_LINE_INSERT_ONE	// MATCH-ONLY: set by a unit whose original calls 0x0071e600
 	iterator insert( iterator _P, const _Ty& _X = _Ty() )
 	{
 		size_type _O = _P - begin();
 		insert( _P, 1, _X );
 		return ( begin() + _O );
 	}
+#else
+	iterator insert( iterator _P, const _Ty& _X = _Ty() );
+#endif
 
 	iterator begin() { return ( _First ); }
 	const_iterator begin() const { return ( (const_iterator)_First ); }
