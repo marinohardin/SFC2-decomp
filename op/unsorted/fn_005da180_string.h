@@ -91,6 +91,14 @@ namespace std
 #ifdef FN_005DA180_STRING_LIBRARY_TRAITS
 		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
 #endif
+#ifdef FN_005DA180_STRING_DEFAULT_CONSTRUCTOR
+		// MATCH-ONLY: the default constructor as 0x006f0760 and 0x006f1ae0 expand it.
+		explicit basic_string(const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_TidyExpanded();
+		}
+#endif
 		// MATCH-ONLY: the constructor from a buffer as 0x006f0280 expands it.
 		basic_string(const C* _S, unsigned int _N, const A& _Alloc = A())
 			: _Al(_Alloc)
@@ -144,6 +152,25 @@ namespace std
 			}
 			return (*this);
 		}
+#ifdef FN_005DA180_STRING_FN_006F1000
+		// MATCH-ONLY: erase as 0x006f1980 expands it, with _Grow in it.
+		basic_string& _EraseExpanded(unsigned int _P0 = 0, unsigned int _M = (unsigned int)-1)
+		{
+			if (_Len < _P0)
+				_Xran();
+			if (_Len - _P0 < _M)
+				_M = _Len - _P0;
+			if (0 < _M)
+			{
+				_Freeze();
+				Tr::move(_Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M);
+				unsigned int _N = _Len - _M;
+				if (_Grow(_N, false))
+					_Eos(_N);
+			}
+			return (*this);
+		}
+#endif
 		basic_string& assign(unsigned int _N, C _C)
 		{
 			if (_N == (unsigned int)-1)

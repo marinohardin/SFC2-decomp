@@ -6,8 +6,10 @@
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string's _Tidy at 0x005da20a is called by its claimed name
 #define FN_005DA180_STRING_LIBRARY_TRAITS	// MATCH-ONLY: for <vector>
 #define FN_005DA180_STRING_FN_006F0000	// MATCH-ONLY: the string's copy constructor expanded, its move called
+#define FN_005DA180_STRING_DEFAULT_CONSTRUCTOR	// MATCH-ONLY: for 0x006f0760
 #include "unsorted/fn_006eed00_Object.h"
 #include "unsorted/fn_006f0280_object.h"
+#include "unsorted/fn_006f07e0_object.h"
 #include <vector>
 
 extern WONAPI::BigInteger g_00c7f388;	// HYPOTHESIS: the number zero
@@ -154,20 +156,18 @@ bool fn_006f0280_object::fn_006f06b0( WONAPI::BigInteger& value )
 	return fn_006f0520( size, value );
 }
 
-// HYPOTHESIS: the class and the vector's element type are unknown.
-class fn_006f0760_object
-{
-public:
-	fn_006f0760_object();
-	void fn_006f07b0();
 
-	std::vector<unsigned char> field_0;
-	// HYPOTHESIS: the state of an MD5 digest; only the members 0x006f07b0 writes are known.
-	unsigned char	field_10[0x40];
-	unsigned long	field_50[4];
-	unsigned char	field_60[0x40];
-	unsigned long	field_a0[2];
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006f0760
 fn_006f0760_object::fn_006f0760_object()
@@ -187,19 +187,19 @@ void fn_006f0760_object::fn_006f07b0()
 	field_50[3] = 0x10325476;
 }
 
-// HYPOTHESIS: a class that starts with a string of bytes still to be converted; perhaps the class of
-// 0x006f0760. The result has a destructor; that it is a string is a guess.
-class fn_006f07e0_object
-{
-public:
-	std::basic_string<char> fn_006f07e0();
-	std::basic_string<char> fn_006f0910( const std::basic_string<char>& bytes, unsigned int size );
-	std::basic_string<char> fn_006f08e0( const std::basic_string<char>& bytes );
-	void fn_006f0bd0( const std::basic_string<char>& bytes );
-	void fn_006f0bf0( const char* data, unsigned int size );
 
-	std::basic_string<char> field_0;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Empties the string and converts what it held.
 // HYPOTHESIS: not exact in one address, the string's new end: the original has the length as the
