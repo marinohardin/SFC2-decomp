@@ -197,7 +197,7 @@ void tAddress::StreamIn( nDataStore::tInput& input )
 
 	if( fTempAddress )
 	{
-		fn_00717580( 0 );
+		fn_00717580( false );
 	}
 
 	input >> field_28 >> field_2c;

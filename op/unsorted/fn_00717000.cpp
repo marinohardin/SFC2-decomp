@@ -3,6 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// MATCH-ONLY: VC6 writes out the epilogue at each return in the first function of the file and shares
+// one in the later ones, as the original's 0x00717170 does. The stream initializer that this header
+// defines is compiled before it.
+#include <iostream>
 #include "Common/Exceptions/Validate.h"
 #include "Common/OSVersion.h"
 #include "Common/Thread/Optex.h"
@@ -130,17 +134,24 @@ inline tOptex::tGuard::~tGuard()
 }
 
 #include "unsorted/fn_00717300_owner.h"
-// The class is in the header above; empty lines keep the line numbers.
+#define SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: the members of tAddress instead of padding
+#define SWITCH_ADDRESS_COPY	// MATCH-ONLY: declares 0x00717170
+#include "unsorted/nSwitch__tAddress.h"
 
+namespace nSwitch
+{
 
+// FUNCTION: STARFLEETOP 0x00717170
+void tAddress::fn_00717170( const tAddress& copy )
+{
+	tOptex::tGuard guard( &field_14 );
 
+	field_28 = copy.field_28;
+	field_2c = copy.field_2c;
+	fn_00717580( copy.fTempAddress );
+}
 
-
-
-
-
-
-
+}
 
 // FUNCTION: STARFLEETOP 0x00717300
 int32u fn_00717300_owner::fn_00717300() const

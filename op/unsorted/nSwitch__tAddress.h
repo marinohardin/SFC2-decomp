@@ -73,10 +73,10 @@ namespace nSwitch
 		void fn_007176f0( tCallback< tStatusChangeInfo >* callback );
 		// HYPOTHESIS: 0x007178f0, the function the callback at +0x34 calls.
 		void fn_007178f0( long result );
-		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one; the
-		// parameter's type is not recovered.
-		void fn_00717580( int32 param_1 );
-#ifdef SWITCH_ADDRESS_COPY	// MATCH-ONLY: set by the copy constructor's unit alone; the header is widely included
+		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one and
+		// with the other address's flag by 0x00717170, which passes it as a byte.
+		void fn_00717580( bool param_1 );
+#ifdef SWITCH_ADDRESS_COPY	// MATCH-ONLY: set by the units that call or define it; the header is widely included
 		// HYPOTHESIS: 0x00717170, which the copy constructor (0x00716d70) calls with its argument. It
 		// copies the two numbers and the flag under the lock and returns nothing.
 		void fn_00717170( const tAddress& copy );
