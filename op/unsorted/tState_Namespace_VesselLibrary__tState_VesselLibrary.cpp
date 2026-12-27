@@ -131,6 +131,10 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int valu
 	case 5:
 		fn_004d33a8( 0x10005, 7 );
 		break;
+	case 0:
+	case 1:
+		fn_004d33a8( 0x10005, 0 );
+		break;
 	default:
 		fn_004d33a8( 0x10005, 0 );
 		break;
