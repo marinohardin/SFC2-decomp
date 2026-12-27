@@ -12,6 +12,25 @@
 
 // tInterpreter's destructor is inline in unsorted/tInterpreter.h.
 
+// HYPOTHESIS: a std::map tree's Erase(node), as at 0x006786d0: left at +0, right at +8, and the
+// nil node at +8 of the tree.
+struct fn_00682e90_Node
+{
+    fn_00682e90_Node* left;
+    fn_00682e90_Node* parent;
+    fn_00682e90_Node* right;
+};
+
+class fn_00682e90_Tree
+{
+public:
+    int field_0;
+    int field_4;
+    fn_00682e90_Node* field_8;
+    void fn_00682e90(fn_00682e90_Node* node);
+    fn_00682e90_Node* Nil() { return field_8; }
+};
+
 extern std::map<char, long> g_00c692d8;
 
 // MATCH-ONLY: the map type the executable's one copy of erase (0x00612e70) is named for; declared as
@@ -19,11 +38,11 @@ extern std::map<char, long> g_00c692d8;
 typedef std::map<char, eMapObjectType>::_Imp fn_00682a40_base;
 template<> fn_00682a40_base::iterator fn_00682a40_base::erase( iterator _P );
 
-// MATCH-ONLY: the map's own _Erase (0x00682e90, defined below), by the name that the
+// MATCH-ONLY: the map's own _Erase (0x00682e90, claimed below as fn_00682e90), by the name that the
 // map's destructor (unsorted/fn_00680000.cpp) calls it with; declared as a specialization, so that
-// VC6 calls it.
+// VC6 calls it and emits no copy of it.
 typedef std::map<char, long>::_Imp fn_00682a40_named;
-template<> inline void fn_00682a40_named::_Erase( _Nodeptr _X );
+template<> void fn_00682a40_named::_Erase( _Nodeptr _X );
 struct fn_00682a40_access : public fn_00682a40_named
 {
 	void	eraseRight( void *node ) { _Erase( (_Nodeptr)node ); }
@@ -125,13 +144,11 @@ fn_00682e40_tree::iterator fn_00682e40_tree::fn_00682e40( const tString* const& 
 }
 
 // FUNCTION: STARFLEETOP 0x00682e90
-template<> inline void fn_00682a40_named::_Erase( _Nodeptr _X )
+void fn_00682e90_Tree::fn_00682e90(fn_00682e90_Node* node)
 {
-	for ( _Nodeptr _Y = _X; _Y != _Nil; _X = _Y )
-	{
-		_Erase( _Right( _Y ) );
-		_Y = _Left( _Y );
-		_Destval( &_Value( _X ) );
-		_Freenode( _X );
-	}
+    for (fn_00682e90_Node* y = node; y != Nil(); node = y) {
+        fn_00682e90(y->right);
+        y = y->left;
+        operator delete(node);
+    }
 }
