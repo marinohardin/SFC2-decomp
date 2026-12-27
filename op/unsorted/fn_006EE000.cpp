@@ -34,3 +34,31 @@ char fn_006eee00_owner::fn_006eee00()
 {
 	return m_1a1;
 }
+
+// HYPOTHESIS: a counted byte buffer, the count in the byte before the data; the owner is unknown.
+class fn_006eef80_object
+{
+public:
+	void fn_006eef80();
+
+	int				field_0;
+	unsigned char*	field_4;
+	int				field_8;
+	int				field_c;
+};
+
+// FUNCTION: STARFLEETOP 0x006eef80
+void fn_006eef80_object::fn_006eef80()
+{
+	if (field_4)
+	{
+		unsigned char* block = field_4 - 1;
+		if (field_4[-1] != 0)
+			--*block;
+		else
+			operator delete( block );
+	}
+	field_4 = 0;
+	field_8 = 0;
+	field_c = 0;
+}

@@ -20,6 +20,8 @@ public:
 	BigInteger fn_006ed220( const BigInteger& other ) const;
 	BigInteger fn_006ed2a0( const BigInteger& other ) const;
 	BigInteger fn_006ed320( const BigInteger& other ) const;
+	BigInteger& fn_006ed3c0( short count );
+	BigInteger fn_006ed400( int& bits ) const;
 
 	int field_4[4];
 	unsigned int* field_14;		// the digits, lowest first

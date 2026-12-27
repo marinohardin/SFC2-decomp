@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/WONAPI__BigInteger.h"
+#include "unsorted/fn_006ed560_object.h"
 
 
 
@@ -30,6 +31,8 @@ void fn_006eb6a0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 void fn_006ebff0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 void fn_006ec7c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
+int fn_006ec5f0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a );
+void fn_006eb8d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
 
 // FUNCTION: STARFLEETOP 0x006ed080
 WONAPI::BigInteger WONAPI::BigInteger::fn_006ed080( const BigInteger& other ) const
@@ -69,4 +72,25 @@ WONAPI::BigInteger WONAPI::BigInteger::fn_006ed320( const BigInteger& other ) co
 	BigInteger result;
 	fn_006eb6a0( result, *this, other );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed3c0
+WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed3c0( short count )
+{
+	fn_006eb8d0( *this, *this, count );
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed400
+WONAPI::BigInteger WONAPI::BigInteger::fn_006ed400( int& bits ) const
+{
+	BigInteger result;
+	bits = fn_006ec5f0( result, *this );
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed510
+fn_006ed560_object::fn_006ed560_object()
+{
+	m_0x10b0 = 0;
 }

@@ -171,6 +171,15 @@ void fn_006ec680( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 		fn_006eacf0( result, *u );
 }
 
+// FUNCTION: STARFLEETOP 0x006ec7c0
+void fn_006ec7c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b )
+{
+	if (fn_006eb750( a, b ) > 0)
+		fn_006ec680( result, a, b );
+	else
+		fn_006ec680( result, b, a );
+}
+
 // Multiplies a by b modulo modulus, with the reciprocal and the count that 0x006ec5f0 gives.
 // FUNCTION: STARFLEETOP 0x006ec800
 void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits, int param7 )
