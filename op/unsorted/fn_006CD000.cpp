@@ -704,6 +704,11 @@ int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
 }
 
 // HYPOTHESIS: waits at most timeout milliseconds until the socket can be written to.
+// HYPOTHESIS: not exact: one div gives the quotient and the rest in the original, as in 0x006ce4c0
+// (and 0x006ce6a0, the same wait for reading). About 60 ways to write the pair were compiled
+// (locals, references, inline helpers, a variable or late constant divisor, signed, 64-bit, ldiv,
+// a loop): this compiler never takes both from one div, not even for a divisor it does not know.
+// The longer code makes the first jump a near one, which moves all that follows: hence the score.
 // FUNCTION: STARFLEETOP 0x006ce5f0
 void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 {
