@@ -288,6 +288,18 @@ void fn_006c9e90( fn_006c9c90_request* request )
 	}
 }
 
+// HYPOTHESIS: passes the request's step function to the code at 0x006ca1f0, which calls it with each
+// connection; the request and the connection are the same record under two names.
+struct fn_006ca080_connection;
+void fn_006ca1f0( void (*callback)( fn_006ca080_connection* ) );
+
+// FUNCTION: STARFLEETOP 0x006c9f40
+void fn_006c9f40()
+{
+	// MATCH-ONLY: 0x006c9da0 is claimed with another parameter type and a result.
+	fn_006ca1f0( (void (*)( fn_006ca080_connection* )) fn_006c9da0 );
+}
+
 // HYPOTHESIS: takes a free request from the array and sets it up with its first three buffers.
 // FUNCTION: STARFLEETOP 0x006c9f50
 fn_006c9c90_request* fn_006c9f50()
