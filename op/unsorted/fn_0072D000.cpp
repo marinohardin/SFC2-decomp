@@ -367,7 +367,34 @@ template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguag
 	return fObject;
 }
 
+// MATCH-ONLY: the entry's bytes are its buffer here, so the constructor below builds it.
+#define FN_0072DD20_ENTRY_BUFFER
+#define FN_0072DD20_ENTRY_CONSTRUCTOR
+#include "unsorted/fn_00727170_assign.h"
+#include "Common/DataStore/DataStoreBuffer.h"
 #include "unsorted/nSwitch__tMessageCache.h"
+
+// The SDK's inline constructor and destructor of the buffer, expanded as in the original.
+inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+{
+	fBuffer.reserve( initSize );
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+// The entry's constructor; the symbol table names it for the buffer it expands.
+// FUNCTION: STARFLEETOP 0x0072d4e0
+fn_0072dd20_entry::fn_0072dd20_entry( int32 param_1, const nDataStore::tBuffer* buffer )
+	: field_00( false ), field_04( param_1 )
+{
+	if( buffer != NULL )
+	{
+		field_08 = *buffer;
+		field_00 = true;
+	}
+}
 
 // MATCH-ONLY: the SDK's wrapper constructor, defined here because its header only declares it; the
 // original inlines it.

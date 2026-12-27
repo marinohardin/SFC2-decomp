@@ -13,10 +13,13 @@
 // HYPOTHESIS: a message the cache keeps, 0x20 bytes: whether it has an object, the flags it is
 // sent with, and the object, whose class is not recovered (0x00728f60 sends it on).
 // HYPOTHESIS: the destructor (0x0072db80) destroys a tBuffer at +8.
-// MATCH-ONLY: only the unit of that destructor declares the buffer; 0x00728f60 reads the bytes
-// as the object.
+// MATCH-ONLY: only the units of that destructor and of the constructor (0x0072d4e0) declare the
+// buffer; 0x00728f60 reads the bytes as the object.
 struct fn_0072dd20_entry
 {
+#ifdef FN_0072DD20_ENTRY_CONSTRUCTOR	// MATCH-ONLY: set by the constructor's unit alone
+	fn_0072dd20_entry( int32 param_1, const nDataStore::tBuffer* buffer );	// 0x0072d4e0
+#endif
 	bool	field_00;
 	int32	field_04;
 #ifdef FN_0072DD20_ENTRY_BUFFER

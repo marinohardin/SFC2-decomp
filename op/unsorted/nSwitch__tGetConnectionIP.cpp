@@ -4,7 +4,11 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define DATASTORE_INLINE_NUMBER_WRITE	// MATCH-ONLY: StreamOut inlines the int32 writes
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
+#define DATASTORE_BUFFER_FILE "..\\Common\\DataStore\\DataStoreBuffer.cpp"	// MATCH-ONLY: StreamIn's inlined reads throw with the original's file and line
 #include "unsorted/fn_00428430_vector.h"	// MATCH-ONLY: StreamOut calls the game's range insert (0x00428430)
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/nSwitch__tGetConnectionIP.h"
 
@@ -89,4 +93,18 @@ nSwitch::tGetConnectionIP::tGetConnectionIP()
 void nSwitch::tGetConnectionIP::StreamOut( nDataStore::tOutput& output ) const
 {
 	( (fn_00726840_output&)( output << field_0c << field_54 ) ).fn_write( field_58 );
+}
+
+// MATCH-ONLY: the SDK's inline read; DataStoreInput.h only declares it.
+inline nDataStore::tInput& nDataStore::tInput::operator>>( int32s& value )
+{
+	Read( (byte*)&value, sizeof( value ) );
+
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x00726a50
+void nSwitch::tGetConnectionIP::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c >> field_54 >> field_58;
 }
