@@ -18,6 +18,9 @@ public:
 	bool fn_006eee10( const unsigned char * data, int size );
 	bool fn_006eefc0( const unsigned char * data, int size );
 	bool fn_006ef9c0( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
+	bool fn_006efe20( const WONAPI::BigInteger& value, WONAPI::BigInteger* result );
+	bool fn_006efff0( const WONAPI::BigInteger& first, const WONAPI::BigInteger& second, WONAPI::BigInteger& result );
+	bool fn_006f00d0( const WONAPI::BigInteger& value, const WONAPI::BigInteger& first, const WONAPI::BigInteger& second );
 
 	fn_006f1ae0_object	m_0x00;
 	WONAPI::BigInteger	m_0xd8;
