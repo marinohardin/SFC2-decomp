@@ -250,3 +250,55 @@ void fn_00695510( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 		dst += stride;
 	}
 }
+
+// Draws an 8-bit image through its palette of 16-bit colours, which comes before the pixels.
+// FUNCTION: STARFLEETOP 0x00695860
+void fn_00695860( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip )
+{
+	int row = top;
+	int stride = (unsigned int)pitch >> 1;
+	if ( flip )
+	{
+		row = height - top - 1;
+		stride = -stride;
+	}
+
+	int imageWidth = image->field_00;
+	unsigned short *palette = image->field_14;
+	unsigned char *src = (unsigned char *)image + 0x214 + ( top - y ) * imageWidth - x + left;
+	unsigned short *dst = (unsigned short *)( (char *)pixels + row * pitch ) + left;
+	int i, j;
+
+	int width = right - left;
+	stride -= width;
+	imageWidth -= width;
+	switch ( image->field_0e )
+	{
+	case 1:
+		for ( j = top; j < bottom; j++ )
+		{
+			i = width;
+			while ( i-- )
+			{
+				if ( *src )
+					*dst = palette[ *src ];
+				dst++;
+				src++;
+			}
+			dst += stride;
+			src += imageWidth;
+		}
+		break;
+	case 0:
+		for ( j = top; j < bottom; j++ )
+		{
+			i = width;
+			while ( i-- )
+				*dst++= palette[ *src++ ];
+			dst += stride;
+			src += imageWidth;
+		}
+		break;
+	}
+}
