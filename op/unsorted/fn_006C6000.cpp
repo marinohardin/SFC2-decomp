@@ -434,3 +434,74 @@ void fn_006c6da0(int chat, int result)
 			((void (*)(int, int, int))state[4])(chat, 0, state[5]);
 	}
 }
+
+int fn_006c30f0(int *object, const char *format, ...);
+int *fn_006c5870(int chat, const char *channel);
+
+// HYPOTHESIS: the callbacks' arguments are the words stored below; the names say what each holds.
+struct fn_006c6e10_private
+{
+	char *m_nick;
+	char *m_text;
+	int m_type;
+};
+
+struct fn_006c6e10_channel
+{
+	char *m_channel;
+	char *m_nick;
+	char *m_text;
+	int m_type;
+};
+
+// FUNCTION: STARFLEETOP 0x006c6e10
+void fn_006c6e10(int chat, int *message)
+{
+	int *state = (int *)chat;
+	int action = 0;
+	if (message[9] != 2)
+		return;
+	char *target = ((char **)message[8])[0];
+	char *text = ((char **)message[8])[1];
+	char *nick = (char *)message[2];
+	int length = strlen(text);
+	const char *command = "";
+	if (text[0] == '\001' && ((text[1] >= 'A' && text[1] <= 'Z') || (text[1] >= 'a' && text[1] <= 'z')) &&
+		text[length - 1] == '\001') {
+		text[length - 1] = '\0';
+		char *space = strchr(text, ' ');
+		if (space) {
+			command = text + 1;
+			*space = '\0';
+			text = space + 1;
+		}
+	}
+	if (strcmp(command, "PING") == 0) {
+		fn_006c30f0(state + 6, "NOTICE %s :\001PING %s\001", nick, text);
+		return;
+	}
+	if (strcmp(command, "ACTION") == 0)
+		action = 1;
+	else if (command[0])
+		return;
+	if (stricmp(target, (char *)chat + 0x160) == 0) {
+		if (state[0x370 / 4]) {
+			fn_006c6e10_private args;
+			args.m_nick = nick;
+			args.m_text = text;
+			args.m_type = action != 0;
+			fn_006c3f80(chat, 2, (void *)state[0x370 / 4], &args, (void *)state[0x378 / 4], 0, 0, sizeof(args));
+		}
+	}
+	else {
+		int *events = fn_006c5870(chat, target);
+		if (events && events[0]) {
+			fn_006c6e10_channel args;
+			args.m_channel = target;
+			args.m_nick = nick;
+			args.m_text = text;
+			args.m_type = action != 0;
+			fn_006c3f80(chat, 4, (void *)events[0], &args, (void *)events[11], 0, target, sizeof(args));
+		}
+	}
+}
