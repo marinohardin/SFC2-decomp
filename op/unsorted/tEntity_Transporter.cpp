@@ -47,3 +47,23 @@ tEntity_Transporter::~tEntity_Transporter()
 		field_0x90 = 0;
 	}
 }
+
+void fn_0040ed22(tSFCStream &s, unsigned char mode);
+void fn_0040ecfd(char *aTitle, tSFCStream &s, unsigned char mode);
+void fn_0040e689(tSFCStream &s);
+void fn_0040ec85(int aSize, void *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040eb35(float *aValue, tSFCStream &s, unsigned char mode, char *aText);
+void fn_0040e691(tSFCStream &s);
+
+// HYPOTHESIS: the two values are not typed in the class yet; the strings name them.
+// FUNCTION: STARFLEETOP 0x0041c055
+void tEntity_Transporter::vfunction11(tSFCStream &s, int32u mode)
+{
+	tEntity::vfunction11(s, mode);
+	fn_0040ed22(s, mode);
+	fn_0040ecfd("Entity transporter:", s, mode);
+	fn_0040e689(s);
+	fn_0040ec85(8, field_0x88, s, mode, "fBirthTime");
+	fn_0040eb35((float *)field_0x94, s, mode, "fScale");
+	fn_0040e691(s);
+}

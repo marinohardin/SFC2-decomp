@@ -18,6 +18,7 @@ public:
 	tEntity_Transporter(tID aID, tPoint3 aPoint);
 	virtual ~tEntity_Transporter();
 	virtual int vfunction18();
+	virtual void vfunction11(tSFCStream &s, int32u mode);
 
 	char field_0x88[8];
 	tFx_Transporter *field_0x90;

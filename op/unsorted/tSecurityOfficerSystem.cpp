@@ -15,6 +15,21 @@
 
 
 
+// The class adds nothing the destructor has to destroy (as tScienceOfficerSystem's).
+// FUNCTION: STARFLEETOP 0x0043c9a4
+// FUNCTION: STARFLEETOP 0x0043c9c0
+tSecurityOfficerSystem::~tSecurityOfficerSystem()
+{
+}
+
+// MATCH-ONLY: the compiler emits the vftable, and with it the deleting destructor
+// (0x0043c9a4), only in a unit that constructs the class. Its constructor (0x0043c96c) is not
+// written yet, so the implicit copy constructor serves as that use.
+tSecurityOfficerSystem* fn_copy_security_officer_system(const tSecurityOfficerSystem& other)
+{
+    return new tSecurityOfficerSystem(other);
+}
+
 // HYPOTHESIS: the symbol table gives this address no class. It sits among functions of
 // tSecurityOfficerSystem, so it is placed here.
 // FUNCTION: STARFLEETOP 0x0043ca04
