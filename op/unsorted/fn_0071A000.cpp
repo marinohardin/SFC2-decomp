@@ -3,8 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define ASYNC_DATA_HANDLER_IMPL_FOLDED	// MATCH-ONLY: names the destructor of field_38 as it is claimed
+#define SINGLE_ACCESS_WRAPPER_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the constructor's unwind code calls the members' destructors
+
+#include "Common/MemberCallback.h"
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/ThreadState.h"
+#include "Switch/AsyncDataHandlerImpl.h"
 #include "Switch/AsyncProcedure.h"
 
 // MATCH-ONLY: the SDK's inline tOptex::Enter, whose out-of-line copy is 0x00429717, on a class that
@@ -99,4 +104,76 @@ void nSwitch::tObject_007197c0::fn_0071a060( int16 param_1, int32 param_2 )
 	{
 		procedure->vfunction2( param_1, param_2 );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0071a1a0
+bool nSwitch::tObject_007197c0::fn_0071a1a0()
+{
+	fn_00429a18_guard guard( &field_00 );
+
+	return field_14;
+}
+
+// MATCH-ONLY: the scoped lock for the function below, which calls the out-of-line copy of
+// tOptex::Enter (0x00429717) where the two above expand it.
+class fn_0071a2f0_guard
+{
+public:
+	fn_0071a2f0_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+
+	~fn_0071a2f0_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// HYPOTHESIS: slot 5 of the procedure and this function return bool; the slot is declared with an
+// int32 result in a widely shared header, so the low byte the original keeps is cast out here.
+// FUNCTION: STARFLEETOP 0x0071a2f0
+int8u nSwitch::tObject_007197c0::fn_0071a2f0()
+{
+	fn_0071a2f0_guard guard( &field_00 );
+
+	tAsyncProcedure* procedure = (tAsyncProcedure*)field_74.Get();
+	if( procedure != NULL )
+	{
+		return (int8u)procedure->vfunction6();
+	}
+	return 0;
+}
+
+// The SDK's inline constructors, which the headers only declare.
+template< typename tPtrType >
+inline tSingleAccessWrapper<tPtrType>::tSingleAccessWrapper( tPtrType* pointer ) :
+	fpPointer( pointer ),
+	fPointerOptex( tThreadState::GetCurThreadState()->DefaultThreadObjectUse() )
+{
+}
+
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+// FUNCTION: STARFLEETOP 0x0071a490
+nSwitch::tAsyncDataHandler::tImpl::tImpl( tAsyncDataHandler* handler ) :
+	field_04( handler ),
+	field_08( new std::vector<int16> ),
+	field_20( new std::vector<tObject_007197c0*> ),
+	field_38( new std::vector< tCallback<unsigned long>* > )
+{
+	field_50 = new tMemberCallback<tImpl,int32>( this, &tImpl::fn_0071b4d0 );
 }

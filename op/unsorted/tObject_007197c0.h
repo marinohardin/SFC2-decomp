@@ -33,6 +33,8 @@ namespace nSwitch { class tObject_007197c0
 		void fn_00719ca0();
 		void fn_00719e00();
 		void fn_0071a060( int16 param_1, int32 param_2 );
+		bool fn_0071a1a0();
+		int8u fn_0071a2f0();
 
 		OBJECT_007197C0_OPTEX field_00;
 		tInterlockedScalar<bool> field_14;
