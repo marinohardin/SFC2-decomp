@@ -56,6 +56,8 @@ protected:
 	void fn_0057987e( unsigned long param_1 );
 	// The callback for the address's status changes.
 	void fn_00579e4c( nSwitch::tAddress::tStatusChangeInfo info );
+	// Finds the political tensions of the character at +0x74 by its value at +0x110.
+	void fn_0057a272( std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator& position );
 	// 0x00578222 calls it last; its asserts name AsyncMissionProcedures_ChooseMissionProcedure.cpp.
 	void fn_005783e5();
 	// HYPOTHESIS: the parameters' types; 0x00577ab3 hands each the ID at +0x1d4, the second and

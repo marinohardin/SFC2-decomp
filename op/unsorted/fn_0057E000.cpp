@@ -10,14 +10,14 @@
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
-// MATCH-ONLY: the relay's slot 12 (0x0071b660) with a 16-bit argument: the original pushes field_40
-// without extending it, and the slot is declared with an int32u.
-class fn_0057e0d4_relay : public nSwitch::tDataHandler
-{
-public:
-	virtual void	fn_slot11( void );
-	virtual void	fn_slot12( int16 arg );
-};
+// The class is in unsorted/fn_0057e0d4_relay.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057e0d4_relay.h"
+
+
+
+
+
+
 
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
 // logs and tells the relay.
