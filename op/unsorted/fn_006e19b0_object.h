@@ -14,6 +14,10 @@ public:
 	unsigned char fn_006e19b0();
 	short fn_006e19c0();
 	unsigned long fn_006e19d0();
+#ifdef FN_006E19B0_OBJECT_STRINGS	// MATCH-ONLY: only for the unit that reads strings and includes <string>
+	// HYPOTHESIS: reads a string behind a length of that many bytes.
+	void fn_006e1b40( std::string& text, int lengthSize );
+#endif
 
 	const void* m00;
 	const void* m04;

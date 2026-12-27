@@ -46,46 +46,46 @@ int WONAPI::GetCertOp::fn_006d9740( fn_006e19b0_object& reader )
 	return 100053;
 }
 
-// HYPOTHESIS: a counted pointer that starts empty; only its destructor makes the frame.
-class fn_006d9a90_ref
-{
-public:
-	fn_006d9a90_ref() : m00( 0 ) {}
-	~fn_006d9a90_ref();
-	// HYPOTHESIS: field_00 below points at the class of 0x006d7360, by its member at +0x18 and the
-	// function next to that one; field_2174 at a certificate.
-	fn_006d7360_owner* operator->() const { return static_cast< fn_006d7360_owner* >( m00 ); }
-	WONAPI::AuthCertificateBase* certificate() const { return static_cast< WONAPI::AuthCertificateBase* >( m00 ); }
-	fn_006d9a90_ref& operator=( WONAPI::AuthCertificateBase* object )
-	{
-		reinterpret_cast< fn_006e7f40_object* >( this )->fn_006e7f40( object );
-		return *this;
-	}
+#include "unsorted/fn_006d9a90_object.h"
+// The two classes that stood here are in the header above; the blank lines keep this unit's line numbers.
 
-	void* m00;
-};
 
-class tRef_006e15b0;
 
-// HYPOTHESIS: an object with two of the keyed objects; its name and the members' are unknown.
-class fn_006d9a90_object
-{
-public:
-	fn_006d9a90_object();
-	void fn_006d9b10();
-	int fn_006d9b20( fn_006e19b0_object& reader, tRef_006e15b0& param_2 );
-	int fn_006d9e60( tRef_006e15b0& message );
 
-	fn_006d9a90_ref field_00;
-	char m_04[ 0x4 ];
-	fn_006ed560_object field_08;
-	fn_006ed560_object field_10bc;
-	unsigned char field_2170;	// the size of the length in front of a message
-	bool field_2171;
-	fn_006d9a90_ref field_2174;
-	fn_006d9a90_ref field_2178;
-	int field_217c;	// HYPOTHESIS: the step the object is at
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006d9a90
 fn_006d9a90_object::fn_006d9a90_object()
