@@ -13,6 +13,8 @@ extern int g_00883600;
 extern int g_00c69cf4;
 extern c_00684c00 g_00c69c98;
 
+extern int fn_00692d40( const unsigned short *text, int font );
+
 // FUNCTION: STARFLEETOP 0x00697160
 tTextEdit::tTextEdit()
 {
@@ -79,6 +81,27 @@ void tTextEdit::fn_00697400( int value )
 		if ( field_0C && !field_34.mIsEmpty() )
 			field_0C->vfunction32( &field_34 );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00697470
+int tTextEdit::fn_00697470( unsigned short count )
+{
+	tString part = field_1b0.substr( 0, count );
+	return fn_00692d40( part.mWideStr(), field_114.field_28[ 0 ] );
+}
+
+// FUNCTION: STARFLEETOP 0x006974f0
+short tTextEdit::fn_006974f0( int x )
+{
+	unsigned short length = field_1b0.mStrLen();
+	for ( unsigned short i = 0; i < length; i++ )
+	{
+		int left = fn_00697470( i );
+		int right = fn_00697470( i + 1 );
+		if ( left + ( (unsigned)( right - left ) >> 1 ) + 3 > (unsigned)x )
+			return i;
+	}
+	return length;
 }
 
 // FUNCTION: STARFLEETOP 0x00697560
