@@ -8,7 +8,13 @@
 #include "Common/Exceptions/Validate.h"
 #include "Switch/ObjectDirectory.h"
 #include "Switch/Switch.h"
+#include "Switch/SwitchDirectory.h"
+#include "unsorted/fn_0059a17e_object.h"
+#include "unsorted/fn_005d8703_ptr.h"
 #include "unsorted/nSwitch__tAssignCentralDirectoryID.h"
+#include "unsorted/nSwitch__tGetConnectionIP.h"
+#include "unsorted/nSwitch__tPing.h"
+#include "unsorted/nSwitch__tPong.h"
 #include "unsorted/sfcstreams.h"
 
 // The SDK defines the reader's constructor and Close inline; the handler below expands both.
@@ -21,7 +27,7 @@ inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
 {
 #line 43 "..\\Common\\DataStore\\DataStoreInput.cpp"
 	validate( fBuffer );
-#line 25 "fn_00714380.cpp"
+#line 31 "fn_00714380.cpp"
 }
 
 inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
@@ -50,6 +56,8 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 // address. The message is the data store buffer the reader takes.
 // MATCH-ONLY: the linker folded the smart pointer's getter with another of the same code; the cast
 // reaches it under the name the symbol table has, tSFCStream::mGetVersionNumber (0x006d2800).
+// HYPOTHESIS: not exact: the original keeps zero in ebx for its pushes, stores and compares; this
+// build uses immediates and test, and saves no ebx. The calls and their order agree.
 // FUNCTION: STARFLEETOP 0x00714380
 void nSwitch::tSwitch::fn_00714380( void* message )
 {
@@ -58,4 +66,47 @@ void nSwitch::tSwitch::fn_00714380( void* message )
 	input >> assign;
 
 	( (tObjectDirectory*)( (tSFCStream&)f_b4 ).mGetVersionNumber() )->fn_slot12( new tAddress( assign.field_10 ) );
+}
+
+// The pointer's destructor only releases the object it holds (0x005d8703); expanded here.
+inline fn_005d8703_ptr::~fn_005d8703_ptr()
+{
+}
+
+// HYPOTHESIS: the handler for message type 2: answers a request for a connection's IP address.
+// The message is the data store buffer the reader takes.
+// FUNCTION: STARFLEETOP 0x00714570
+void nSwitch::tSwitch::fn_00714570( void* message )
+{
+	tGetConnectionIP request;
+	nDataStore::tInput input( (const nDataStore::tBuffer*)message );
+	input >> request;
+
+	fn_005d8703_ptr connection = fn_00714190( request.field_58 );
+	tGetConnectionIP::tResponse response( request.field_58, ( (fn_0059a17e_object*)connection.Get() )->fn_0059a17e() );
+	fn_00714020( &request.field_0c, request.field_54, &response );
+}
+
+// HYPOTHESIS: the handler for message type 3: gives the switch directory the answer to a request for
+// a connection's IP address. The message is the data store buffer the reader takes.
+// FUNCTION: STARFLEETOP 0x007147f0
+void nSwitch::tSwitch::fn_007147f0( void* message )
+{
+	tGetConnectionIP::tResponse response;
+	nDataStore::tInput input( (const nDataStore::tBuffer*)message );
+	input >> response;
+
+	f_b8.Get()->fn_00720b30( response.m_0c, response.m_10 );
+}
+
+// HYPOTHESIS: the handler for message type 4: answers a ping with a pong. The message is the data
+// store buffer the reader takes.
+// FUNCTION: STARFLEETOP 0x00714900
+void nSwitch::tSwitch::fn_00714900( void* message )
+{
+	tPing ping;
+	nDataStore::tInput input( (const nDataStore::tBuffer*)message );
+	input >> ping;
+
+	fn_00714020( &ping.field_0c, 5, &tPong() );
 }

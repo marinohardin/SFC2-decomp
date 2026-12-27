@@ -195,6 +195,21 @@ namespace nSwitch { class tObject_007197c0; }
 typedef tSingleAccessWrapper< std::vector< int16 > > fn_0071bba0_wrapper;
 typedef tSingleAccessWrapper< std::vector< nSwitch::tObject_007197c0* > > fn_0071bef0_wrapper;
 
+// The library's one-element erase of a vector of 16-bit elements, claimed where the linker kept it.
+// HYPOTHESIS: int16, the element type of the wrapped vectors here; the bytes show only its size.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0071b740
+template<> std::vector< int16 >::iterator std::vector< int16 >::erase( iterator _P )
+{
+	std::copy( _P + 1, end(), _P );
+	_Destroy( end() - 1, _Last );
+	--_Last;
+	return (_P);
+}
+
+// MATCH-ONLY: its address is taken so that the specialization above is emitted.
+std::vector< int16 >::iterator ( std::vector< int16 >::*g_fn_emit_0071b740 )( std::vector< int16 >::iterator ) = &std::vector< int16 >::erase;
+
 // MATCH-ONLY: the destructors are written as specializations so that each claim has a line of its
 // own.
 // FUNCTION: STARFLEETOP 0x0071bba0

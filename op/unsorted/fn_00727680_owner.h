@@ -5,12 +5,13 @@
 #if !defined( fn_00727680_owner_h )
 #define fn_00727680_owner_h
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00727680_owner
+#include "unsorted/fn_00715500_Object.h"
+
+// HYPOTHESIS: the owner is unknown; it begins with the tUniqueName that 0x00715500 assigns.
+class fn_00727680_owner : public fn_00715500_Object
 {
 public:
 	int fn_00727680(int a1);
-	int fn_00715500(int);
 };
 
 #endif

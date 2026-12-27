@@ -7,14 +7,34 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the out-of-line copy in fn_00428313.cpp (0x00428313)
 #define UNIQUE_NAME_OPTEX fn_004296c8_optex	// MATCH-ONLY: ~tUniqueName expands ~tOptex
 #define VECTOR_BYTE_INLINE_RESERVE	// MATCH-ONLY: 0x00715cd0 expands reserve
-#define VECTOR_BYTE_OWN_CLEAR	// MATCH-ONLY: clear and _Destroy are defined below
+#define VECTOR_BYTE_INLINE_ASSIGN	// MATCH-ONLY: 0x00715500 expands the assignment
+#define VECTOR_BYTE_OWN_CLEAR// MATCH-ONLY: clear and _Destroy are defined below
 #define VECTOR_BYTE_OWN_DESTROY
+#define UNIQUE_NAME_APPEND
 #include "unsorted/fn_00428430_vector.h"
 #include <new>
+#include "Common/Thread/Optex.h"
+
+// MATCH-ONLY: most functions here expand the SDK's inline tOptex::Enter, while 0x00715ac0 and
+// 0x00715c00 call its out-of-line copy (0x00429717). With the body on tOptex itself the unit would
+// emit a second copy of it, so it stands on a class that adds nothing to tOptex.
+class fn_007158e0_optex : public tOptex
+{
+public:
+	void Enter();
+};
+
+#define GUARD_ENTER_OPTEX fn_007158e0_optex
 #include "unsorted/fn_00429a18_guard.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/Exceptions/Validate.h"
+#include "Common/OSVersion.h"
+#include "Common/Thread/Optex.inl"
 #include "unsorted/fn_0053f5ad_owner.h"
+#include "unsorted/fn_00715500_Object.h"
+#include "unsorted/fn_00715ac0_object.h"
+#include "unsorted/fn_005c72c4_tree.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 
 // MATCH-ONLY: the linker shares one empty body (0x006dfe40) between the _Destroy of every vector of
@@ -43,7 +63,7 @@ inline void tOptex::Wait()
 	::WaitForSingleObject( fEvent, INFINITE );
 }
 
-inline void tOptex::Enter()
+inline void fn_007158e0_optex::Enter()
 {
 	if( fUse == tThreadState::kIgnoreThreadObject )
 	{
@@ -111,6 +131,74 @@ inline void tOptex::Leave()
 	}
 }
 
+// MATCH-ONLY: the scoped lock of the functions that call tOptex::Enter.
+class fn_00715ac0_guard
+{
+public:
+	fn_00715ac0_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		Enter();
+	}
+
+	~fn_00715ac0_guard()
+	{
+		if( fNeedToLeave )
+		{
+			fOptex->Leave();
+		}
+	}
+
+	void Enter()
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+
+protected:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// MATCH-ONLY: the library's reserve with its own _Destroy, which 0x007158e0 expands to nothing;
+// this unit's vector names a folded copy there (0x006dfe40), which 0x00715cd0 calls. _Eq and _Lt
+// are the library's too, which the specialization in fn_00428430_vector.h leaves out.
+struct fn_007158e0_vector : public std::vector< int8u >
+{
+	bool _Eq( const _Myt& _X ) const
+	{
+		return ( size() == _X.size() && std::equal( begin(), end(), _X.begin() ) );
+	}
+	bool _Lt( const _Myt& _X ) const
+	{
+		return ( std::lexicographical_compare( begin(), end(), _X.begin(), _X.end() ) );
+	}
+	void reserve( size_type _N )
+	{
+		if( capacity() < _N )
+		{
+			iterator _S = allocator.allocate( _N, (void *)0 );
+			_Ucopy( _First, _Last, _S );
+			_Destroy_elements( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_End = _S + _N;
+			_Last = _S + size();
+			_First = _S;
+		}
+	}
+};
+
+class fn_007134c0_Object;
+fn_007134c0_Object* fn_007134c0();
+
+// MATCH-ONLY: reaches the members of a tUniqueName; it adds nothing to it.
+struct fn_00715500_access : public nSwitch::tUniqueName
+{
+	friend class fn_00715500_Object;
+	friend class fn_00715ac0_object;
+	friend struct fn_00715c00_key;
+};
+
 namespace nSwitch
 {
 
@@ -125,12 +213,85 @@ void* tUniqueName::scalar_deleting_destructor(unsigned char flags)
 	return this;
 }
 
+// MATCH-ONLY: the casts: 0x007134c0 returns the switch's tThreadState (unsorted/fn_00713000.cpp), and
+// the assignment is declared on fn_00715500_Object.
+// FUNCTION: STARFLEETOP 0x00715380
+tUniqueName::tUniqueName( const tUniqueName& copy ) :
+	fAccess( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() )
+{
+	( (fn_00715500_Object*)this )->fn_00715500( (int32u)&copy );
+}
+
+}
+
+// HYPOTHESIS: tUniqueName's operator=, under the class and signature its callers name it by.
+// FUNCTION: STARFLEETOP 0x00715500
+int fn_00715500_Object::fn_00715500( int32u arg )
+{
+	fn_00715500_access* name = (fn_00715500_access*)this;
+	const fn_00715500_access* copy = (const fn_00715500_access*)arg;
+	fn_00429a18_guard guard( (tOptex*)&name->fAccess );
+
+	if( name != copy )
+	{
+		name->field_20 = copy->field_20;
+	}
+	return (int)name;
+}
+
+namespace nSwitch
+{
+
 // FUNCTION: STARFLEETOP 0x00715750
 tUniqueName::~tUniqueName()
 {
 	// HYPOTHESIS: waits for a user of the name to finish.
 	fn_00429a18_guard guard( (tOptex*)&fAccess );
 }
+
+// FUNCTION: STARFLEETOP 0x007158e0
+void tUniqueName::fn_007158e0( const char* text )
+{
+	fn_00429a18_guard guard( (tOptex*)&fAccess );
+
+	int32 length = strlen( text );
+	( (fn_007158e0_vector&)field_20 ).reserve( length );
+	for( int32 i = 0; i < length; i++ )
+	{
+		field_20.push_back( text[i] );
+	}
+}
+
+}
+
+// HYPOTHESIS: tUniqueName's operator==, under the class and signature its callers name it by.
+// FUNCTION: STARFLEETOP 0x00715ac0
+char fn_00715ac0_object::fn_00715ac0(long v)
+{
+	fn_00715500_access* name = (fn_00715500_access*)this;
+	fn_00715500_access* compare = (fn_00715500_access*)v;
+	fn_00715ac0_guard guard( (tOptex*)&name->fAccess );
+
+	if( ( (const fn_007158e0_vector&)name->field_20 )._Eq( compare->field_20 ) )
+	{
+		return true;
+	}
+	return false;
+}
+
+// HYPOTHESIS: tUniqueName's operator<, under the class and signature its callers name it by.
+// FUNCTION: STARFLEETOP 0x00715c00
+bool fn_00715c00_key::fn_00715c00(const fn_00715c00_key &_X) const
+{
+	fn_00715500_access* name = (fn_00715500_access*)this;
+	fn_00715500_access* compare = (fn_00715500_access*)&_X;
+	fn_00715ac0_guard guard( (tOptex*)&name->fAccess );
+
+	return ( (const fn_007158e0_vector&)name->field_20 )._Lt( compare->field_20 );
+}
+
+namespace nSwitch
+{
 
 // FUNCTION: STARFLEETOP 0x00715cd0
 void tUniqueName::StreamIn( nDataStore::tInput& input )

@@ -33,7 +33,9 @@ namespace nSwitch { class tGetConnectionIP::tResponse : public nDataStore::tStre
 	{
 	public:
 		tResponse();
-		tResponse( int32 param_1, const std::string& param_2 );	// 0x007261c0
+		// HYPOTHESIS: 0x007261c0; the request's handler (0x00714570) passes the request's last
+		// member and the text of a connection.
+		tResponse( int32 param_1, const std::string& param_2 );
 		// The destructor is the compiler's own (0x007147a0, in another unit); the original's
 		// deleting destructor is written out in unsorted/nSwitch__tGetConnectionIP__tResponse.cpp.
 		tResponse* scalar_deleting_destructor( unsigned char flags );

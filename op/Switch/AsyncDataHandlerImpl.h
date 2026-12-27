@@ -33,8 +33,10 @@ namespace nSwitch { class tObject_007197c0;
 		void fn_0071afa0( nSwitch::tObject_007197c0* procedure );
 		int16 fn_0071b150( int32u arg, tConstSmartPtr<tRefCount> object );
 		tObject_007197c0* fn_0071b2e0( int16 id );
+		// HYPOTHESIS: 0x0071b4d0, the work item's function; the constructor hands it to field_50.
+		void fn_0071b4d0( int32 id );
 
-		int32u field_04;
+		tAsyncDataHandler* field_04;
 		// HYPOTHESIS: the element type. The destructor deletes the elements through 0x007186e0; the
 		// member's own destructor (0x0071bba0) is claimed with this type.
 		tSingleAccessWrapper< std::vector<int16> > field_08;

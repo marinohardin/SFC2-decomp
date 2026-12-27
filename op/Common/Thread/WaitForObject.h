@@ -14,6 +14,7 @@ public:
 	class tResult
 	{
 	public:
+		tResult();	// 0x0070e240, folded with tMapObjectPoint's
 		tResult( int32u waitResult );
 
 		bool TimedOut() const;

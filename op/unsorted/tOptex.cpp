@@ -96,3 +96,34 @@ inline void tOptex::Enter()
 
 // MATCH-ONLY: the reference makes the unit emit the inline member claimed above.
 static void ( tOptex::*fn_00719990_reference )() = &tOptex::Enter;
+
+#include "unsorted/fn_00719a70_optex.h"
+
+// The SDK library's own copy of tOptex::Leave; the game's copy is 0x004297fa.
+// FUNCTION: STARFLEETOP 0x00719a70
+void fn_00719a70_optex::fn_00719a70()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else
+		{
+			--fpSharedInfo->fRecurseCount;
+			if( fpSharedInfo->fRecurseCount > 0 )
+			{
+				::InterlockedDecrement( &fpSharedInfo->fLockCount );
+			}
+			else
+			{
+				fpSharedInfo->fThreadId = 0;
+				if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				{
+					::SetEvent( fEvent );
+				}
+			}
+		}
+	}
+}
