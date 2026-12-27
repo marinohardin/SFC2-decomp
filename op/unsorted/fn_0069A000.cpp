@@ -124,6 +124,75 @@ int fn_0069a440( unsigned int key )
 	return g_00884060[key];
 }
 
+// HYPOTHESIS: the window class's name and the window's title (unsorted/fn_00699000.cpp).
+extern char g_00c69e18[];
+extern char g_00c69d0c[];
+
+// Brings a window of the same class and title to the front; answers whether there is one.
+// FUNCTION: STARFLEETOP 0x0069a470
+int fn_0069a470()
+{
+	HWND window = FindWindow( g_00c69e18, g_00c69d0c );
+	if ( window )
+	{
+		if ( IsWindow( window ) )
+		{
+			SetForegroundWindow( window );
+			if ( IsIconic( window ) )
+				ShowWindow( window, SW_RESTORE );
+		}
+		return 1;
+	}
+	return 0;
+}
+
+int fn_006997c0( HINSTANCE instance, char *commandLine, int show );
+int fn_0069a4c0( HINSTANCE instance, char *commandLine, int show );
+
+// The arguments are WinMain's; the previous instance is not used.
+// FUNCTION: STARFLEETOP 0x0069a840
+int WINAPI fn_0069a840( HINSTANCE instance, HINSTANCE previous, char *commandLine, int show )
+{
+	fn_0069a170_Object *object = (fn_0069a170_Object *)fn_0040c28c();
+	if ( !object )
+		return -1;
+	if ( object->vfunction25() == 1 )
+		return fn_006997c0( instance, commandLine, show );
+	return fn_0069a4c0( instance, commandLine, show );
+}
+
+// HYPOTHESIS: the client area's size, answered when the window gives none.
+extern int g_00c69fc0;
+extern int g_00c69fc8;
+
+// The width of the window's client area.
+// FUNCTION: STARFLEETOP 0x0069a940
+int tApplication::fn_0069a940()
+{
+	RECT rect;
+	if ( GetClientRect( (HWND)g_00c69d08, &rect ) )
+		return rect.right - rect.left;
+	return g_00c69fc0;
+}
+
+// The height of the window's client area.
+// FUNCTION: STARFLEETOP 0x0069a970
+int tApplication::fn_0069a970()
+{
+	RECT rect;
+	if ( GetClientRect( (HWND)g_00c69d08, &rect ) )
+		return rect.bottom - rect.top;
+	return g_00c69fc8;
+}
+
+// FUNCTION: STARFLEETOP 0x0069a9a0
+unsigned char tApplication::fn_0069a9a0(const char *title)
+{
+	if ( title && g_00c69d08 && IsWindow( (HWND)g_00c69d08 ) )
+		return SetWindowText( (HWND)g_00c69d08, title );
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0069aa00
 int tApplication::fn_0069aa00()
 {

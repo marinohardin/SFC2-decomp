@@ -33,6 +33,7 @@ public:
 	virtual void vfunction22();
 	virtual void vfunction23();
 	virtual bool vfunction24();    // +0x5c
+	virtual int vfunction25();    // +0x60
 };
 
 #endif	// fn_0069a170_Object_h
