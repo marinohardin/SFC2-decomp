@@ -65,6 +65,12 @@ protected:
 	void fn_00579ed9( const nDatabase::tID& id );
 	void fn_0057a1c7( nDatabase::tID id, int32 param_2 );
 	void fn_0057a2d6( nDatabase::tID id );
+	// HYPOTHESIS: the results' types; 0x005788c0 hands each an ID by value and calls 0x0054340c on
+	// the character 0x0057a3c5 returns.
+	void fn_00579fcd( nDatabase::tID id );
+	tServCharacter* fn_0057a3c5( nDatabase::tID id );
+	// 0x005788c0 and 0x00578aaf call it last.
+	void fn_00578cc7();
 
 private:
 	// 0x00577ab3 calls 0x0058319a on it.
@@ -95,7 +101,9 @@ private:
 	std::vector< nDatabase::tID > field_538;
 	std::vector< nDatabase::tID > field_548;
 	std::vector< nDatabase::tID > field_558;
-	int8u field_568[0x8];
+	// HYPOTHESIS: the number of answers still awaited: 0x00578aaf takes one off for each response.
+	int32 field_568;
+	int8u field_56c[0x4];
 	// Two timers and two callbacks, all allocated by the constructor. HYPOTHESIS: each callback
 	// belongs to the timer before it.
 	tHeartbeatTimer* field_570;
