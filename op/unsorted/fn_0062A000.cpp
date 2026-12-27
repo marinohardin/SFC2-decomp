@@ -3,22 +3,143 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// MATCH-ONLY: VC6 SP4's inline assembler does not take the 3DNow! instructions, so they are
-// encoded here: 0f 0f, the operands, the operation. dst and src are MMX register numbers; the _EAX
-// forms read the source operand at [eax + disp].
-#define PF_REG( dst, src, op ) \
-	__asm _emit 0x0f __asm _emit 0x0f __asm _emit (0xc0 + dst * 8 + src) __asm _emit op
-#define PF_EAX( dst, disp, op ) \
-	__asm _emit 0x0f __asm _emit 0x0f __asm _emit (0x40 + dst * 8) __asm _emit disp __asm _emit op
-#define PF_EAX0( dst, op ) \
-	__asm _emit 0x0f __asm _emit 0x0f __asm _emit (dst * 8) __asm _emit op
+#include "unsorted/fn_0062A000_3dnow.h"
 
-#define PFADD( dst, src )		PF_REG( dst, src, 0x9e )
-#define PFACC( dst, src )		PF_REG( dst, src, 0xae )
-#define PFMUL( dst, src )		PF_REG( dst, src, 0xb4 )
-#define PFMUL_EAX0( dst )		PF_EAX0( dst, 0xb4 )
-#define PFMUL_EAX( dst, disp )	PF_EAX( dst, disp, 0xb4 )
-#define FEMMS					__asm _emit 0x0f __asm _emit 0x0e
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Scales the vector v of three floats to unit length.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062aad5): the instructions are the original's 65 bytes, but /O2 pads
+// the function to 80, and in the original the next function follows the ret at once.
+__declspec( naked ) void fn_0062aad5( const float *v, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	esi
+		mov		esi, v
+		mov		edi, result
+		movq	mm0, [esi]
+		movd	mm1, [esi + 8]
+		movq	mm2, mm0
+		movq	mm3, mm1
+		PFMUL( 0, 0 )
+		PFMUL( 1, 1 )
+		PFACC( 0, 0 )
+		PFADD( 0, 1 )
+		PFRSQRT( 0, 0 )
+		PFMUL( 2, 0 )
+		PFMUL( 3, 0 )
+		movq	[edi], mm2
+		movd	[edi + 8], mm3
+		FEMMS
+
+		pop		esi
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Stores the length of the vector v of three floats.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062ab16): 57 bytes in the original, padded to 64 here.
+__declspec( naked ) void fn_0062ab16( const float *v, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	esi
+		mov		esi, v
+		mov		edi, result
+		movq	mm0, [esi]
+		movd	mm1, [esi + 8]
+		movq	mm2, mm0
+		movq	mm3, mm1
+		PFMUL( 0, 0 )
+		PFMUL( 1, 1 )
+		PFACC( 0, 0 )
+		PFADD( 0, 1 )
+		PFRSQRT( 0, 0 )
+		PFRCP( 0, 0 )
+		movd	[edi], mm0
+		FEMMS
+
+		pop		esi
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Multiplies the vector v of three floats by scale.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062ab4f): 46 bytes in the original, padded to 48 here.
+__declspec( naked ) void fn_0062ab4f( const float *v, float scale, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	esi
+		mov		esi, v
+		mov		edi, result
+		movd	mm0, scale
+		movq	mm1, [esi]
+		punpckldq	mm0, mm0
+		movd	mm2, [esi + 8]
+		PFMUL( 1, 0 )
+		PFMUL( 2, 0 )
+		movq	[edi], mm1
+		movd	[edi + 8], mm2
+		FEMMS
+
+		pop		esi
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Divides the vector v of three floats by divisor.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062ab7d): 58 bytes in the original, padded to 64 here.
+__declspec( naked ) void fn_0062ab7d( const float *v, float divisor, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	esi
+		movd	mm0, divisor
+		mov		esi, v
+		mov		edi, result
+		PFRCP( 1, 0 )
+		movq	mm2, [esi]
+		PFRCPIT1( 0, 1 )
+		movd	mm3, [esi + 8]
+		PFRCPIT2( 0, 1 )
+		punpckldq	mm0, mm0
+		PFMUL( 2, 0 )
+		PFMUL( 3, 0 )
+		movq	[edi], mm2
+		movd	[edi + 8], mm3
+		FEMMS
+
+		pop		esi
+		pop		edi
+		leave
+		ret
+	}
+}
 
 // MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here. It
 // multiplies two 3x3 matrices of floats, each stored as three rows: result = a * b.

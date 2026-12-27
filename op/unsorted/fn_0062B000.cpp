@@ -1,3 +1,151 @@
+#include "unsorted/fn_0062A000_3dnow.h"
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Multiplies the point (x, y, z, 1) by the 3x4 matrix and stores the result in its last column.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062b07f): the instructions are the original's 119 bytes, but /O2 pads
+// the function to 128, and in the original the next function follows the ret at once.
+__declspec( naked ) void fn_0062b07f( float *matrix, float x, float y, float z )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	eax
+		push	edx
+		mov		edx, 0x3f800000
+		movd	mm0, x
+		movd	mm2, y
+		movd	mm3, edx
+		movd	mm1, z
+		mov		eax, matrix
+		punpckldq	mm0, mm2
+		punpckldq	mm1, mm3
+		movq	mm2, mm0
+		PFMUL_EAX0( 0 )
+		movq	mm3, mm1
+		PFMUL_EAX( 1, 8 )
+		movq	mm4, mm2
+		PFMUL_EAX( 2, 16 )
+		movq	mm5, mm3
+		PFMUL_EAX( 3, 24 )
+		PFACC( 0, 1 )
+		PFMUL_EAX( 4, 32 )
+		PFACC( 2, 3 )
+		PFMUL_EAX( 5, 40 )
+		PFACC( 4, 5 )
+		PFACC( 0, 2 )
+		PFACC( 4, 4 )
+		movd	[eax + 12], mm0
+		psrlq	mm0, 32
+		movd	[eax + 28], mm0
+		movd	[eax + 44], mm4
+		FEMMS
+
+		pop		edx
+		pop		eax
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Transforms the point v by the 3x4 matrix.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062b189): 110 bytes in the original, padded to 112 here.
+__declspec( naked ) void fn_0062b189( const float *matrix, const float *v, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	eax
+		push	ebx
+		push	edx
+		mov		edx, 0x3f800000
+		mov		eax, matrix
+		mov		ebx, v
+		mov		edi, result
+		movd	mm3, edx
+		movq	mm0, [ebx]
+		movd	mm1, [ebx + 8]
+		punpckldq	mm1, mm3
+		movq	mm2, mm0
+		PFMUL_EAX0( 0 )
+		movq	mm3, mm1
+		PFMUL_EAX( 1, 8 )
+		movq	mm4, mm2
+		PFMUL_EAX( 2, 16 )
+		movq	mm5, mm3
+		PFMUL_EAX( 3, 24 )
+		PFACC( 0, 1 )
+		PFMUL_EAX( 4, 32 )
+		PFACC( 2, 3 )
+		PFMUL_EAX( 5, 40 )
+		PFACC( 4, 5 )
+		PFACC( 0, 2 )
+		PFACC( 4, 4 )
+		movq	[edi], mm0
+		movd	[edi + 8], mm4
+		FEMMS
+
+		pop		edx
+		pop		ebx
+		pop		eax
+		pop		edi
+		leave
+		ret
+	}
+}
+
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Multiplies the vector v of three floats by the 3x4 matrix; the fourth element is zero.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// Unclaimed (STARFLEETOP 0x0062b279): 97 bytes in the original, padded to 112 here.
+__declspec( naked ) void fn_0062b279( const float *matrix, const float *v, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	eax
+		push	ebx
+		mov		eax, matrix
+		mov		ebx, v
+		mov		edi, result
+		movq	mm0, [ebx]
+		movd	mm1, [ebx + 8]
+		movq	mm2, mm0
+		PFMUL_EAX0( 0 )
+		movq	mm3, mm1
+		PFMUL_EAX( 1, 8 )
+		movq	mm4, mm2
+		PFMUL_EAX( 2, 16 )
+		movq	mm5, mm3
+		PFMUL_EAX( 3, 24 )
+		PFACC( 0, 1 )
+		PFMUL_EAX( 4, 32 )
+		PFACC( 2, 3 )
+		PFMUL_EAX( 5, 40 )
+		PFACC( 4, 5 )
+		PFACC( 0, 2 )
+		PFACC( 4, 4 )
+		movq	[edi], mm0
+		movd	[edi + 8], mm4
+		FEMMS
+
+		pop		ebx
+		pop		eax
+		pop		edi
+		leave
+		ret
+	}
+}
+
 // MATCH-ONLY: the original body is hand-written assembly, so it is inline assembly here. It
 // compares two characters a turn and leaves 1 for equal strings.
 // FUNCTION: STARFLEETOP 0x0062b350
