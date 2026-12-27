@@ -157393,6 +157393,96 @@
    "exact": true,
    "recorded": "2026-12-27"
   },
+  "0x006db040": {
+   "name": "FUN_006db040",
+   "symbol": "?fn_006db040@fn_006db040_owner@@QAEXXZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 208,
+   "score": 96.774,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006db110": {
+   "name": "FUN_006db110",
+   "symbol": "?fn_006db110@fn_006db040_owner@@QAEXXZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 192,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006db1d0": {
+   "name": "WONAPI::LightGetCertOp::scalar_deleting_destructor",
+   "symbol": "??_GLightGetCertOp@WONAPI@@UAEPAXI@Z",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006db1f0": {
+   "name": "WONAPI::LightGetCertOp::~LightGetCertOp",
+   "symbol": "??1LightGetCertOp@WONAPI@@UAE@XZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 112,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006db260": {
+   "name": "FUN_006db260",
+   "symbol": "?fn_006db260@fn_006db040_owner@@QAEXXZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 224,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006db870": {
+   "name": "FUN_006db870",
+   "symbol": "?fn_006db870@fn_006db870_owner@@QAEXXZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 128,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006db9e0": {
+   "name": "FUN_006db9e0",
+   "symbol": "?fn_006db9e0@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 272,
+   "score": 97.839,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dbaf0": {
+   "name": "FUN_006dbaf0",
+   "symbol": "??0?$SmartPtr@Vfn_006dbaf0_Value@@@WONAPI@@QAE@ABV01@@Z",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006dbb40": {
+   "name": "FUN_006dbb40",
+   "symbol": "??0?$set@Ufn_006dbcb0_Value@@U?$less@Ufn_006dbcb0_Value@@@std@@V?$allocator@Ufn_006dbcb0_Value@@@3@@std@@QAE@ABU?$less@Ufn_006dbcb0_Value@@@1@ABV?$allocator@Ufn_006dbcb0_Value@@@1@@Z",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 112,
+   "score": 95.122,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dbbb0": {
+   "name": "FUN_006dbbb0",
+   "symbol": "??0?$list@Ufn_006dbbb0_Value@@V?$allocator@Ufn_006dbbb0_Value@@@std@@@std@@QAE@ABV?$allocator@Ufn_006dbbb0_Value@@@1@@Z",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
   "0x006dbbe0": {
    "name": "FUN_006dbbe0",
    "symbol": "??1tObject_006dbbe0@@QAE@XZ",
@@ -157402,6 +157492,15 @@
    "exact": true,
    "recorded": "2026-12-24"
   },
+  "0x006dbc40": {
+   "name": "FUN_006dbc40",
+   "symbol": "??1tElement_006dbc40@@QAE@XZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
   "0x006dbc70": {
    "name": "FUN_006dbc70",
    "symbol": "?fn_006dbc70@tObject_006dbc70@@QAE?AViterator@?$list@VtElement_006d6200@@V?$allocator@VtElement_006d6200@@@std@@@std@@V234@@Z",
@@ -157410,6 +157509,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-24"
+  },
+  "0x006dbcb0": {
+   "name": "FUN_006dbcb0",
+   "symbol": "?fn_006dbcb0@fn_006dbcb0_Value@@QAEXXZ",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 112,
+   "score": 97.727,
+   "exact": false,
+   "recorded": "2026-12-27"
   },
   "0x006dbd20": {
    "name": "FUN_006dbd20",
@@ -157429,14 +157537,32 @@
    "exact": true,
    "recorded": "2026-12-24"
   },
+  "0x006dbde0": {
+   "name": "FUN_006dbde0",
+   "symbol": "?fn_006dbde0@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
+   "unit": "unsorted/fn_006DB000.cpp",
+   "size": 528,
+   "score": 80.0,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dc010": {
+   "name": "FUN_006dc010",
+   "symbol": "?fn_006dc010@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 128,
+   "score": 95.098,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
   "0x006dc090": {
    "name": "FUN_006dc090",
    "symbol": "?fn_006dc090@fn_006dc090_Tree@@QAE?AU?$pair@Viterator@fn_0060ac82_tree@@_N@std@@ABUvalue@node@fn_0060ac82_tree@@@Z",
    "unit": "unsorted/fn_006DC000.cpp",
    "size": 192,
-   "score": 96.149,
+   "score": 98.621,
    "exact": false,
-   "recorded": "2026-12-25"
+   "recorded": "2026-12-27"
   },
   "0x006dc2f0": {
    "name": "FUN_006dc2f0",
@@ -157474,6 +157600,33 @@
    "exact": true,
    "recorded": "2026-12-24"
   },
+  "0x006dc6d0": {
+   "name": "FUN_006dc6d0",
+   "symbol": "??0?$list@Ufn_006dc6d0_Value@@V?$allocator@Ufn_006dc6d0_Value@@@std@@@std@@QAE@ABV?$allocator@Ufn_006dc6d0_Value@@@1@@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006dc700": {
+   "name": "FUN_006dc700",
+   "symbol": "?insert@?$list@Ufn_006dc6d0_Value@@V?$allocator@Ufn_006dc6d0_Value@@@std@@@std@@QAE?AViterator@12@V312@ABUfn_006dc6d0_Value@@@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 96,
+   "score": 94.286,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dc760": {
+   "name": "FUN_006dc760",
+   "symbol": "??0?$SmartPtr@Vfn_006dc760_Value@@@WONAPI@@QAE@PAVfn_006dc760_Value@@@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
   "0x006dc870": {
    "name": "FUN_006dc870",
    "symbol": "?erase@?$_Tree@Ufn_006dbd80_Value@@U1@U_Kfn@?$set@Ufn_006dbd80_Value@@U?$less@Ufn_006dbd80_Value@@@std@@V?$allocator@Ufn_006dbd80_Value@@@3@@std@@U?$less@Ufn_006dbd80_Value@@@4@V?$allocator@Ufn_006dbd80_Value@@@4@@std@@QAE?AViterator@12@V312@@Z",
@@ -157491,6 +157644,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-24"
+  },
+  "0x006dcd00": {
+   "name": "FUN_006dcd00",
+   "symbol": "??0?$pair@$$CBVfn_006cf290_object@@Ufn_006dcd00_Value@@@std@@QAE@ABVfn_006cf290_object@@ABUfn_006dcd00_Value@@@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 224,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
   },
   "0x006dce00": {
    "name": "FUN_006dce00",
@@ -157510,6 +157672,15 @@
    "exact": true,
    "recorded": "2026-12-24"
   },
+  "0x006dcea0": {
+   "name": "FUN_006dcea0",
+   "symbol": "?_Buynode@?$list@Ufn_006dcea0_Value@@V?$allocator@Ufn_006dcea0_Value@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
   "0x006dced0": {
    "name": "FUN_006dced0",
    "symbol": "?fn_006dced0@fn_006dced0_owner@@QAEXXZ",
@@ -157518,6 +157689,42 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-24"
+  },
+  "0x006dcf20": {
+   "name": "FUN_006dcf20",
+   "symbol": "?fn_006dcf20@@YAPADPADPBDI@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006dcf50": {
+   "name": "FUN_006dcf50",
+   "symbol": "?fn_006dcf50@@YAPADPADPBDI@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 80,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006dcfd0": {
+   "name": "FUN_006dcfd0",
+   "symbol": "?fn_006dcfd0@fn_006d6b60_tree@@QAE?AViterator@?$_Tree@DU?$pair@$$CBDW4eMapObjectType@@@std@@U_Kfn@?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@2@U?$less@D@2@V?$allocator@W4eMapObjectType@@@2@@std@@V234@@Z",
+   "unit": "unsorted/fn_006DC000.cpp",
+   "size": 979,
+   "score": 83.024,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dd3b0": {
+   "name": "FUN_006dd3b0",
+   "symbol": "?lower_bound@?$_Tree@IIU_Kfn@?$set@IUfn_006dd3b0_less@@V?$allocator@I@std@@@std@@Ufn_006dd3b0_less@@V?$allocator@I@3@@std@@QAE?AViterator@12@ABI@Z",
+   "unit": "unsorted/fn_006DD000.cpp",
+   "size": 48,
+   "score": 81.75,
+   "exact": false,
+   "recorded": "2026-12-27"
   },
   "0x006dd3e0": {
    "name": "FUN_006dd3e0",
@@ -157582,6 +157789,24 @@
    "exact": true,
    "recorded": "2026-12-24"
   },
+  "0x006dd980": {
+   "name": "FUN_006dd980",
+   "symbol": "?_Insert@?$_Tree@Ufn_006dbcb0_Value@@U1@U_Kfn@?$set@Ufn_006dbcb0_Value@@U?$less@Ufn_006dbcb0_Value@@@std@@V?$allocator@Ufn_006dbcb0_Value@@@3@@std@@U?$less@Ufn_006dbcb0_Value@@@4@V?$allocator@Ufn_006dbcb0_Value@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABUfn_006dbcb0_Value@@@Z",
+   "unit": "unsorted/fn_006DD000.cpp",
+   "size": 592,
+   "score": 99.052,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006ddbd0": {
+   "name": "FUN_006ddbd0",
+   "symbol": "?_Insert@?$_Tree@Ufn_006dbd80_Value@@U1@U_Kfn@?$set@Ufn_006dbd80_Value@@U?$less@Ufn_006dbd80_Value@@@std@@V?$allocator@Ufn_006dbd80_Value@@@3@@std@@U?$less@Ufn_006dbd80_Value@@@4@V?$allocator@Ufn_006dbd80_Value@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABUfn_006dbd80_Value@@@Z",
+   "unit": "unsorted/fn_006DD000.cpp",
+   "size": 592,
+   "score": 99.052,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
   "0x006dde80": {
    "name": "FUN_006dde80",
    "symbol": "?fn_006dde80@fn_006dde80_Iterator@@QAEXXZ",
@@ -157590,6 +157815,42 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-24"
+  },
+  "0x006ddee0": {
+   "name": "FUN_006ddee0",
+   "symbol": "?fn_006ddee0@@YAXPAUfn_006ddee0_Value@@ABU1@@Z",
+   "unit": "unsorted/fn_006DD000.cpp",
+   "size": 480,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006de0c0": {
+   "name": "FUN_006de0c0",
+   "symbol": "?fn_006de0c0@@YAXPAUvalue_type@fn_006d3290_tree@@ABU12@@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 64,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006de100": {
+   "name": "FUN_006de100",
+   "symbol": "?fn_006de100@@YAXPAUfn_006dbcb0_Value@@ABU1@@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 320,
+   "score": 99.5,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006de240": {
+   "name": "FUN_006de240",
+   "symbol": "?fn_006de240@@YAXPAUfn_006dbd80_Value@@ABU1@@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 208,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
   },
   "0x006de330": {
    "name": "FUN_006de330",
@@ -157608,6 +157869,24 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-25"
+  },
+  "0x006de3a0": {
+   "name": "FUN_006de3a0",
+   "symbol": "?fn_006de3a0@fn_006de3a0_owner@@QAE_NABVfn_006cf290_object@@@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 272,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006de710": {
+   "name": "FUN_006de710",
+   "symbol": "?fn_006de710@fn_006de3a0_owner@@QAEXABVfn_006cf290_object@@@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 272,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
   },
   "0x006de910": {
    "name": "FUN_006de910",
@@ -157654,6 +157933,42 @@
    "exact": true,
    "recorded": "2026-12-17"
   },
+  "0x006dea00": {
+   "name": "FUN_006dea00",
+   "symbol": "?fn_006dea00@fn_006de910_owner@@QAEXXZ",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 64,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006deaf0": {
+   "name": "FUN_006deaf0",
+   "symbol": "?fn_006deaf0@fn_006de910_owner@@QAEXPAVfn_006deaf0_object@@@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 96,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006deb50": {
+   "name": "FUN_006deb50",
+   "symbol": "?fn_006deb50@fn_006de910_owner@@QAEXH@Z",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 112,
+   "score": 93.75,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006debc0": {
+   "name": "FUN_006debc0",
+   "symbol": "?fn_006debc0@fn_006de910_owner@@QAE_NXZ",
+   "unit": "unsorted/fn_006DE000.cpp",
+   "size": 352,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
   "0x006deec0": {
    "name": "FUN_006deec0",
    "symbol": "?fn_006deec0@fn_006deec0_owner@@QAEXHH@Z",
@@ -157662,6 +157977,60 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-17"
+  },
+  "0x006df130": {
+   "name": "FUN_006df130",
+   "symbol": "?fn_006df130@fn_006de910_owner@@QAE_NXZ",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 640,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006df3b0": {
+   "name": "FUN_006df3b0",
+   "symbol": "?fn_006df3b0@fn_006de910_owner@@QAEHXZ",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 432,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006df560": {
+   "name": "FUN_006df560",
+   "symbol": "?fn_006df560@fn_006de910_owner@@QAE_NXZ",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 208,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006df630": {
+   "name": "FUN_006df630",
+   "symbol": "?fn_006df630@fn_006de910_owner@@QAEHXZ",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 160,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006df850": {
+   "name": "FUN_006df850",
+   "symbol": "??4?$list@Vfn_006cf290_object@@V?$allocator@Vfn_006cf290_object@@@std@@@std@@QAEAAV01@ABV01@@Z",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 208,
+   "score": 97.549,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006df920": {
+   "name": "FUN_006df920",
+   "symbol": "?fn_006df920@fn_006df920_vector@@QAEXXZ",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
   },
   "0x006dfc10": {
    "name": "FUN_006dfc10",
@@ -157672,6 +158041,42 @@
    "exact": true,
    "recorded": "2026-12-24"
   },
+  "0x006dfe50": {
+   "name": "FUN_006dfe50",
+   "symbol": "?fn_006dfe50@fn_006dfc10_vector@@QAEXPBVfn_006dfc10_elem@@0PAV2@@Z",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 64,
+   "score": 88.864,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dfe90": {
+   "name": "FUN_006dfe90",
+   "symbol": "??0fn_006dfe90_map@@QAE@ABU?$less@K@std@@ABV?$allocator@K@2@@Z",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 112,
+   "score": 95.122,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006dff00": {
+   "name": "FUN_006dff00",
+   "symbol": "?_Insert@?$_Tree@Ufn_006e0270_Value@@U1@U_Kfn@?$set@Ufn_006e0270_Value@@U?$less@Ufn_006e0270_Value@@@std@@V?$allocator@Ufn_006e0270_Value@@@3@@std@@U?$less@Ufn_006e0270_Value@@@4@V?$allocator@Ufn_006e0270_Value@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABUfn_006e0270_Value@@@Z",
+   "unit": "unsorted/fn_006DF000.cpp",
+   "size": 592,
+   "score": 99.052,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e0150": {
+   "name": "FUN_006e0150",
+   "symbol": "??0fn_006e0150_tree@@QAE@ABU?$less@K@std@@_NABV?$allocator@K@2@@Z",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 112,
+   "score": 95.238,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
   "0x006e0270": {
    "name": "FUN_006e0270",
    "symbol": "?fn_006e0270@@YAXPAXPBX@Z",
@@ -157680,6 +158085,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-17"
+  },
+  "0x006e0290": {
+   "name": "FUN_006e0290",
+   "symbol": "?_Random_shuffle@std@@YAXPAVfn_006cf290_object@@0PAH@Z",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 144,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
   },
   "0x006e04e0": {
    "name": "FUN_006e04e0",
@@ -157716,6 +158130,15 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-16"
+  },
+  "0x006e05d0": {
+   "name": "FUN_006e05d0",
+   "symbol": "?fn_006e05d0@fn_006e0520_owner@@QAEXXZ",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 304,
+   "score": 99.717,
+   "exact": false,
+   "recorded": "2026-12-27"
   },
   "0x006e0700": {
    "name": "FUN_006e0700",
@@ -157762,6 +158185,51 @@
    "exact": true,
    "recorded": "2026-12-17"
   },
+  "0x006e0950": {
+   "name": "FUN_006e0950",
+   "symbol": "??0fn_006e0700_elem@@QAE@PAVfn_006e0520_owner@@@Z",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 64,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e0aa0": {
+   "name": "FUN_006e0aa0",
+   "symbol": "??0AsyncOpContainer@WONAPI@@QAE@XZ",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 176,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e0cd0": {
+   "name": "FUN_006e0cd0",
+   "symbol": "?fn_006e0cd0@AsyncOpContainer@WONAPI@@QAEXPAVfn_006e0520_owner@@@Z",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 272,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e0de0": {
+   "name": "FUN_006e0de0",
+   "symbol": "?fn_006e0de0@AsyncOpContainer@WONAPI@@QAEXK@Z",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 288,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e0f00": {
+   "name": "FUN_006e0f00",
+   "symbol": "?fn_006e0f00@@YAXXZ",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 112,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
   "0x006e0f70": {
    "name": "FUN_006e0f70",
    "symbol": "?fn_006e0f70@@YAXXZ",
@@ -157788,6 +158256,186 @@
    "score": 100.0,
    "exact": true,
    "recorded": "2026-12-17"
+  },
+  "0x006e0fd0": {
+   "name": "FUN_006e0fd0",
+   "symbol": "?fn_006e0fd0@fn_006e1280_owner@@QAEPAVfn_006e0520_owner@@PAV2@K@Z",
+   "unit": "unsorted/fn_006E0000.cpp",
+   "size": 400,
+   "score": 91.24,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1160": {
+   "name": "FUN_006e1160",
+   "symbol": "?fn_006e1160@fn_006e1160_object@@QAE_NH@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 288,
+   "score": 72.703,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e13c0": {
+   "name": "FUN_006e13c0",
+   "symbol": "?fn_006e13c0@fn_006e13c0_owner@@QAEXHH@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 48,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e13f0": {
+   "name": "FUN_006e13f0",
+   "symbol": "?fn_006e13f0@fn_006deec0_owner@@QAEHHH@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 160,
+   "score": 96.721,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1660": {
+   "name": "FUN_006e1660",
+   "symbol": "??0fn_006e1660_object@@QAE@GG@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1680": {
+   "name": "FUN_006e1680",
+   "symbol": "?fn_006e1680@fn_006e1660_object@@QAEXPBXI@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 64,
+   "score": 94.545,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e16c0": {
+   "name": "FUN_006e16c0",
+   "symbol": "??0fn_006e16c0_object@WONAPI@@QAE@PBXJ@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 32,
+   "score": 81.727,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1700": {
+   "name": "FUN_006e1700",
+   "symbol": "?fn_006e1700@fn_006e19b0_object@@QAEPBXK@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 256,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1840": {
+   "name": "FUN_006e1840",
+   "symbol": "??0ReadBufferException@WONAPI@@QAE@ABV01@@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 352,
+   "score": 88.272,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e19e0": {
+   "name": "FUN_006e19e0",
+   "symbol": "?fn_006e19e0@fn_006e19b0_object@@QAEJE@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 64,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1a20": {
+   "name": "FUN_006e1a20",
+   "symbol": "?fn_006e1a20@fn_006e19b0_object@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 282,
+   "score": 69.655,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1b40": {
+   "name": "FUN_006e1b40",
+   "symbol": "?fn_006e1b40@fn_006e19b0_object@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@E@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 32,
+   "score": 83.333,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1b60": {
+   "name": "FUN_006e1b60",
+   "symbol": "?fn_006e1b60@fn_006e19b0_object@@QAEXAAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@J@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 224,
+   "score": 91.897,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1c40": {
+   "name": "FUN_006e1c40",
+   "symbol": "?fn_006e1c40@fn_006e19b0_object@@QAEXAAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@E@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 32,
+   "score": 83.333,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1c60": {
+   "name": "FUN_006e1c60",
+   "symbol": "?fn_006e1c60@fn_006e19b0_object@@QAE?AVtRef_006e15b0@@E@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 176,
+   "score": 96.429,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1d20": {
+   "name": "FUN_006e1d20",
+   "symbol": "?fn_006e1d20@@YGPAUHKEY__@@H@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 112,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1e90": {
+   "name": "FUN_006e1e90",
+   "symbol": "?fn_006e1e90@fn_006e1db0_object@@QAEXXZ",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 32,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1eb0": {
+   "name": "FUN_006e1eb0",
+   "symbol": "?fn_006e1eb0@fn_006e1db0_object@@QAEKABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAK@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 176,
+   "score": 100.0,
+   "exact": true,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1f60": {
+   "name": "FUN_006e1f60",
+   "symbol": "?fn_006e1f60@fn_006e1db0_object@@QAE_NHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 48,
+   "score": 52.231,
+   "exact": false,
+   "recorded": "2026-12-27"
+  },
+  "0x006e1f90": {
+   "name": "FUN_006e1f90",
+   "symbol": "?fn_006e1f90@fn_006e1db0_object@@QAE_NPAUHKEY__@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N2@Z",
+   "unit": "unsorted/fn_006E1000.cpp",
+   "size": 502,
+   "score": 50.244,
+   "exact": false,
+   "recorded": "2026-12-27"
   },
   "0x006e2190": {
    "name": "FUN_006e2190",
