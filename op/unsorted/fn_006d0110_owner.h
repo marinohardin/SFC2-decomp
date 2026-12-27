@@ -4,6 +4,7 @@
 #ifndef fn_006d0110_owner_h
 #define fn_006d0110_owner_h 1
 
+namespace WONAPI { class CryptTransform; }
 class fn_006cf290_object;
 
 #ifdef FN_006D0110_OWNER_MEMBERS	// MATCH-ONLY: the units that only call it do not see the members
@@ -40,6 +41,7 @@ public:
 #endif
 	// HYPOTHESIS: connects to the address within the time; returns an error, or 0.
 	int fn_006ceb80(const fn_006cf290_object& address, unsigned long time);
+	void fn_006cdd40(WONAPI::CryptTransform* a1);
 };
 
 #endif

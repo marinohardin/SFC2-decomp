@@ -1,4 +1,4 @@
-//	fn_006e0530_lock.h: the counted critical-section lock of fn_006E0000.cpp and fn_006D0000.cpp.
+//	fn_006e0530_lock.h: the counted critical-section lock of the 0x006d0000 to 0x006e0000 pages.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_006e0530_lock_h

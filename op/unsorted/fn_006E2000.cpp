@@ -50,7 +50,7 @@ long fn_006e1db0_object::fn_006e2190(const std::string &name, fn_006ee3d0_result
     if (!m08)
         return 1;
     unsigned long size = 0;
-    long type = fn_006e1eb0(name, &size);
+    long type = fn_006e1eb0(name, size);
     long result;
     if (type != REG_NONE)
     {

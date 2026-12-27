@@ -7,20 +7,10 @@
 
 #include <string>
 #include "unsorted/fn_006d43f0_object.h"
+#include "unsorted/fn_006dfe90_map.h"
 
-// HYPOTHESIS: two kinds of map a certificate holds, by their size and the two empty objects their
-// constructors take; what they map is not known.
-class fn_006dfe90_map
-{
-public:
-	struct tCompare {};
-	struct tAllocator {};
-	fn_006dfe90_map( const tCompare& compare = tCompare(), const tAllocator& allocator = tAllocator() );
-	~fn_006dfe90_map();
-
-	char m_00[ 0x14 ];
-};
-
+// HYPOTHESIS: the second kind of map a certificate holds, by its size and the two empty objects its
+// constructor takes; what it maps is not known. The first is fn_006dfe90_map.
 class fn_006dbb40_map
 {
 public:

@@ -19,15 +19,15 @@
 // and selectany lets the copies of other units link beside it.
 template<> __declspec(selectany) const std::string::size_type std::string::npos = -1;
 
-// HYPOTHESIS: a value ordered by the six bytes at offset 2; the class is not known.
-class fn_006cf780_object
-{
-public:
-	bool fn_006cf780(const fn_006cf780_object &other) const;
+#include "unsorted/fn_006cf780_object.h"
 
-	unsigned char	m_00[2];
-	unsigned char	m_02[6];
-};
+
+
+
+
+
+
+
 
 #define FN_006CF290_TEXT_MEMBERS
 #define FN_006CF2D0_TEXT_MEMBERS
@@ -49,15 +49,15 @@ public:
 
 
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006cf770_owner
-{
-public:
-	char fn_006cf770();
+#include "unsorted/fn_006cf770_owner.h"
 
-	char	pad00[0x10];
-	char	m_10;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006cf290
 fn_006cf290_object::fn_006cf290_object()

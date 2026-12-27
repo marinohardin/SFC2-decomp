@@ -3,23 +3,53 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_006db000_string.h"
+
 #include <list>
+#include <set>
 
 #include "unsorted/tElement_006d56b0.h"
 #include "unsorted/fn_006d6200_Value.h"
 #include "unsorted/fn_006dbc40_Value.h"
 
 #include "unsorted/fn_006dbcb0_Value.h"
+#include "unsorted/fn_006cf780_object.h"
 #include "unsorted/fn_006dbd80_Value.h"
+#include "unsorted/fn_006dc870_tree.h"
+#include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006dd800_Tree.h"
 #include "unsorted/fn_006dd840_Tree.h"
 #include "unsorted/fn_006dd900_Tree.h"
 #include "unsorted/fn_006dd940_Tree.h"
 #include "unsorted/fn_006dd420_tree.h"
+#include "unsorted/fn_005d6fea_String.h"
 
 
 
 
+// HYPOTHESIS: the library's lower_bound of a tree with an unsigned key; the key and value types are
+// stand-ins.
+struct fn_006dd3b0_less
+{
+	bool operator()(const unsigned int& _X, const unsigned int& _Y) const { return (_X < _Y); }
+};
+typedef std::set<unsigned int, fn_006dd3b0_less>::_Imp fn_006dd3b0_tree;
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact at the exit: the original's two paths share one store and return; VC6 here
+// repeats them. A stand-in class and a local iterator give the same.
+// FUNCTION: STARFLEETOP 0x006dd3b0
+template<> fn_006dd3b0_tree::iterator fn_006dd3b0_tree::lower_bound( const unsigned int& _Kv )
+{
+	return (iterator(_Lbound(_Kv)));
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_006dd3b0_use( fn_006dd3b0_tree* tree, const unsigned int& key )
+{
+	fn_006dd3b0_tree::iterator ( fn_006dd3b0_tree::*member )( const unsigned int& ) = &fn_006dd3b0_tree::lower_bound;
+	( tree->*member )( key );
+}
 
 // HYPOTHESIS: a std::map tree's _Erase(node) whose value needs no destruction. Its class is not
 // known.
@@ -55,9 +85,9 @@ void fn_006dd3e0_Tree::fn_006dd3e0(fn_006dd3e0_Node* node)
 // HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
 // sibling's two children the original falls into the rotation (0x006dd5f1) and jumps to the
 // recolouring it shares with the other side (0x006dd69c); VC6 places the whole rotation after the
-// loop here. The same source is exact at 0x007064b0. Tried besides the forms 0x006d2e00 lists: one
-// sibling variable for both halves changes nothing, and a goto into the other half's recolouring
-// keeps VC6's order and swaps eax and ecx in the whole function.
+// loop here. The five copies from 0x006d2e00 to 0x006e96a0 all differ so; the same source is exact
+// at 0x007064b0 and after. 180 forms of the loop (each half's test in six forms, mixed; one shared
+// recolouring; three loops; rotations by pointer; goto for break) all keep VC6's order.
 // FUNCTION: STARFLEETOP 0x006dd420
 template<> fn_006dd420_tree::iterator fn_006dd420_tree::erase( iterator _P )
 {
@@ -303,24 +333,223 @@ void fn_006dd940_Tree::fn_006dd940(fn_006dd940_Node* node)
 	}
 }
 
-// HYPOTHESIS: the iterator of a std::map tree and its decrement (_Dec): the links are at +0, +4 and
-// +8, the value at +0xc, the colour (red 0) and the nil flag after it. Its class is not known.
-struct fn_006dde80_Node
+// HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbcb0 destroys.
+void fn_006de100( fn_006dbcb0_Value* _P, const fn_006dbcb0_Value& _V );
+
+// HYPOTHESIS: the value starts with the string that orders the tree; 0x005d6fea compares two.
+inline bool operator<( const fn_006dbcb0_Value& left, const fn_006dbcb0_Value& right )
 {
-	fn_006dde80_Node* left;
-	fn_006dde80_Node* parent;
-	fn_006dde80_Node* right;
-	char value[0x24];
-	char color;
-	char isnil;
+	return ( (const fn_005d6fea_String&)left ).fn_005d6fea( (const fn_005d6fea_String&)right ) < 0;
+}
+
+// The library's tree insert step (link and rebalance, <xtree>).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact in one place only, as 0x006d3b10: the original pushes the node size before
+// it copies this to esi, VC6 here after. The same with _Buynode written out on a copy of the
+// allocator.
+// FUNCTION: STARFLEETOP 0x006dd980
+template<> fn_006dd420_tree::iterator fn_006dd420_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006dbcb0_Value& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	fn_006de100( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+struct fn_006dd980_open : public fn_006dd420_tree
+{
+	void fn_006dd980_use( const fn_006dbcb0_Value& value );
 };
 
-class fn_006dde80_Iterator
+#pragma inline_depth( 0 )
+void fn_006dd980_open::fn_006dd980_use( const fn_006dbcb0_Value& value )
 {
-public:
-	fn_006dde80_Node* node;
-	void fn_006dde80();
+	_Insert( _Nil, _Head, value );
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the library's _Construct(pointer, value) for the value 0x006dbd80 destroys.
+void fn_006de240( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V );
+
+// HYPOTHESIS: the value starts with the object whose six bytes 0x006cf780 compares.
+inline bool operator<( const fn_006dbd80_Value& left, const fn_006dbd80_Value& right )
+{
+	return ( (const fn_006cf780_object&)left ).fn_006cf780( (const fn_006cf780_object&)right );
+}
+
+// The library's tree insert step, as 0x006dd980, for the tree of unsorted/fn_006dc870_tree.h.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// HYPOTHESIS: not exact in one place only, as 0x006dd980: the original pushes the node size before
+// it copies this to esi, VC6 here after.
+// FUNCTION: STARFLEETOP 0x006ddbd0
+template<> fn_006dc870_tree::iterator fn_006dc870_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006dbd80_Value& _V )
+{
+	_Nodeptr _Z = _Buynode( _Y, _Red );
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	fn_006de240( &_Value( _Z ), _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Lrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Rrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					_Rrotate( _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_Lrotate( _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	return ( iterator( _Z ) );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+struct fn_006ddbd0_open : public fn_006dc870_tree
+{
+	void fn_006ddbd0_use( const fn_006dbd80_Value& value );
 };
+
+#pragma inline_depth( 0 )
+void fn_006ddbd0_open::fn_006ddbd0_use( const fn_006dbd80_Value& value )
+{
+	_Insert( _Nil, _Head, value );
+}
+#pragma inline_depth()
+
+#include "unsorted/fn_006dde80_Iterator.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dde80
 void fn_006dde80_Iterator::fn_006dde80()
@@ -339,4 +568,64 @@ void fn_006dde80_Iterator::fn_006dde80()
 			node = y;
 		node = y;
 	}
+}
+
+// The string copy as 0x006ddee0 has it for all but the first: _Tidy is called.
+inline std::basic_string< char, std::char_traits< char >, std::allocator< char > >::basic_string( const basic_string& _X ) :
+	_Al( _X._Al )
+{
+	_Tidy( false );
+	fn_006dbde0( _X, 0, (size_type)-1 );
+}
+
+// MATCH-ONLY: a string whose copy has _Tidy expanded.
+struct fn_006ddee0_string : public std::basic_string< char, std::char_traits< char >, std::allocator< char > >
+{
+	fn_006ddee0_string( const fn_006ddee0_string& other ) :
+		std::basic_string< char, std::char_traits< char >, std::allocator< char > >( other, 0 )
+	{
+	}
+};
+
+// HYPOTHESIS: a value of 0x1a8 bytes that holds three strings and six big integers. Its class is
+// not known, and the other members' types are only sizes. The part at +0x10 and the base up to
+// +0xd8 are shown by where the copy stores its unwind states and how it addresses the members.
+struct fn_006ddee0_Part
+{
+	std::basic_string< char, std::char_traits< char >, std::allocator< char > >	field_0;
+	char	field_10[0x40];
+	char	field_50[0x10];
+	char	field_60[0x40];
+	int	field_a0;
+	int	field_a4;
+};
+
+struct fn_006ddee0_Base
+{
+	fn_006ddee0_string	field_0;
+	fn_006ddee0_Part	field_10;
+	std::basic_string< char, std::char_traits< char >, std::allocator< char > >	field_b8;
+	int	field_c8;
+	__int64	field_d0;
+};
+
+struct fn_006ddee0_Value : public fn_006ddee0_Base
+{
+	WONAPI::BigInteger	field_d8;
+	WONAPI::BigInteger	field_f8;
+	WONAPI::BigInteger	field_118;
+	WONAPI::BigInteger	field_138;
+	WONAPI::BigInteger	field_158;
+	WONAPI::BigInteger	field_178;
+	int	field_198;
+	int	field_19c;
+	bool	field_1a0;
+	bool	field_1a1;
+};
+
+// HYPOTHESIS: the library's _Construct(pointer, value).
+// FUNCTION: STARFLEETOP 0x006ddee0
+void fn_006ddee0( fn_006ddee0_Value* _P, const fn_006ddee0_Value& _V )
+{
+	new ( (void*)_P ) fn_006ddee0_Value( _V );
 }

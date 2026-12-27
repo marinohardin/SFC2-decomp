@@ -8,7 +8,7 @@
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define WONAPI_SOCKETOP_DTOR_DECLARED
-#define WONAPI_SocketOp_INLINE_CONSTRUCTOR
+#define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
 #include <map>
 #include "unsorted/WONAPI__RecvCRMsgOp.h"
 #include "unsorted/fn_006deec0_owner.h"

@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_006dc4c0_owner.h"
+#include "unsorted/fn_006db000_string.h"
 
 
 
@@ -21,9 +22,13 @@
 
 
 
-
+#include <list>
 #include <map>
 #include <set>
+
+#define TELEMENT_006DBC40_COPY	// MATCH-ONLY: 0x006dcd00 expands the element's copy constructor
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006d3b10_tree.h"
 
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/fn_006d2e00_tree.h"
@@ -36,6 +41,18 @@
 #include "unsorted/fn_006dd900_Tree.h"
 #include "unsorted/fn_006dd940_Tree.h"
 #include "unsorted/tObject_006dbd80.h"
+
+// The library's _Freeze of that string copy, with _Grow and _Tidy expanded.
+// HYPOTHESIS: in the expanded _Grow the original reads the buffer pointer into eax and the count
+// into cl, this build into ecx and al, as at 0x006db9e0; it also pushes edi earlier.
+// FUNCTION: STARFLEETOP 0x006dc010
+void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dc010()
+{
+	if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+		_GrowFreeze( _Len );
+	if ( _Ptr != 0 )
+		_Refcnt( _Ptr ) = _FROZEN;
+}
 
 // HYPOTHESIS: the timer table's tree with the insert of the map around it; its _Insert is
 // 0x006e4360.
@@ -51,37 +68,40 @@ inline fn_0060ac82_tree::_Pairib fn_006dc090_Tree::insert( const node::value& _V
 	node *_X = _Root();
 	node *_Y = _Head;
 	bool _Ans = true;
+	// MATCH-ONLY: the key read as volatile: with the shared return below, VC6 otherwise reads it once
+	// before the loop and gives it _V's register.
+	const volatile unsigned long& _Kv = _V.first;
 	while ( _X != _Nil )
 	{
 		_Y = _X;
-		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_Ans = _Kv < _Key( _X );
 		_X = _Ans ? _Left( _X ) : _Right( _X );
 	}
 	// MATCH-ONLY: the library returns _Insert's result here when _Multi is set; the original has one
-	// block for that return and the last one, which VC6 gives with this flag.
-	bool _Ins = true;
+	// block for that return and the last one, which VC6 gives with this goto.
 	iterator _P;
-	if ( !m0c[0] )
-	{
-		_P = iterator( _Y );
-		if ( !_Ans )
-			;
-		else if ( _P == begin() )
-			return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
-		else
-			_P.FUN_006d40d0();
-		_Ins = key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) );
-	}
-	if ( _Ins )
+	if ( m0c[0] )
+		goto insert;
+	_P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
 		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	else
+		_P.FUN_006d40d0();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+	{
+insert:
+		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	}
 	return ( _Pairib( _P, false ) );
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's (<xtree>) expanded.
-// Not exact: the last key comparison goes through a bool here (setb, test), the original branches
-// on it, and the _Insert at begin() takes its result's address in eax, the original in ecx. With the
-// library's three returns both are right, but VC6 repeats the first block. A goto to one shared
-// block drops the bool, but _V then loses its register to the key, which is read before the loop.
+// Not exact in one place: in the loop the original reads the key before it copies _X to _Y, this
+// build after. The key read into a local first puts the comparison before the copy as well, and the
+// _Insert at begin() then takes its result's address in eax, the original in ecx. The library's
+// three returns give every instruction right, but VC6 repeats the block the original shares.
 // FUNCTION: STARFLEETOP 0x006dc090
 fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 {
@@ -232,9 +252,79 @@ fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator 
 	}
 }
 
+// HYPOTHESIS: the element of a list whose nodes are 0xc bytes; its class is not known.
+struct fn_006dc6d0_Value
+{
+	unsigned long	field_0;
+};
+
+// MATCH-ONLY: that list's _Construct by the copy its insert calls, 0x006d4130.
+namespace std
+{
+template<> inline void _Construct( fn_006dc6d0_Value* _P, const fn_006dc6d0_Value& _V )
+{
+	fn_006d4130( (fn_006d3b10_tree::value_type*)_P, *(const fn_006d3b10_tree::value_type*)&_V );
+}
+}
+
+// FUNCTION: STARFLEETOP 0x006dc6d0
+std::list< fn_006dc6d0_Value >::list( const std::allocator< fn_006dc6d0_Value >& al ) :
+	allocator( al ), _Head( _Buynode() ), _Size( 0 )
+{
+}
+
+// The library's insert of one element (<list>), for that list; 0x006d4130 copies the element.
+// HYPOTHESIS: one instruction is scheduled differently: the original saves this (mov edi, ecx)
+// after it has pushed the size for operator new, this build before.
+// FUNCTION: STARFLEETOP 0x006dc700
+std::list< fn_006dc6d0_Value >::iterator std::list< fn_006dc6d0_Value >::insert( iterator _P, const fn_006dc6d0_Value& _X )
+{
+	// MATCH-ONLY: _Buynode( _S, _Acc::_Prev( _S ) ) spelled out; the original has no test of its
+	// first argument here, and VC6 keeps one when the call is written.
+	_Nodeptr _S = _P._Mynode();
+	_Nodeptr _Parg = _Acc::_Prev( _S );
+	_Nodeptr _N = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _N ) = _S;
+	_Acc::_Prev( _N ) = _Parg != 0 ? _Parg : _N;
+	_Acc::_Prev( _S ) = _N;
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the two members above; not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc6d0( const std::allocator< fn_006dc6d0_Value >& al, const fn_006dc6d0_Value& value )
+{
+	std::list< fn_006dc6d0_Value >* l = new std::list< fn_006dc6d0_Value >( al );
+	l->insert( l->begin(), value );
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: what this counted pointer points at; only its count is used.
+class fn_006dc760_Value;
+
+// The counted pointer's constructor from a raw pointer.
+// FUNCTION: STARFLEETOP 0x006dc760
+WONAPI::SmartPtr< fn_006dc760_Value >::SmartPtr( fn_006dc760_Value* value ) :
+	m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc760( fn_006dc760_Value* value )
+{
+	new WONAPI::SmartPtr< fn_006dc760_Value >( value );
+}
+#pragma inline_depth()
+
 // HYPOTHESIS: the tree 0x006dc870 erases one element of, as the one of 0x006dd420.
 // MATCH-ONLY: its iterator's _Inc, by the copy the original calls.
-typedef std::set<fn_006dbd80_Value>::_Imp fn_006dc870_tree;
+#include "unsorted/fn_006dc870_tree.h"
 template<> inline void fn_006dc870_tree::iterator::_Inc()
 {
 	( (fn_006dce00_owner *)this )->fn_006dce00();
@@ -247,7 +337,9 @@ template<> inline void fn_006dc870_tree::iterator::_Inc()
 // recolouring it shares with the other side (0x006dcaec); VC6 places the whole rotation after the
 // loop here. The same source is exact at 0x007064b0. The loop as a for that steps to the parent
 // swaps eax and ecx in the whole function; the test before the inner rotation negated, with the
-// rotation in its else, changes nothing.
+// rotation in its else, changes nothing. One recolouring for both halves (a goto, or after them), also
+// with a sibling variable of its own for the rotations, for the recolouring or for the colour's
+// address, or in a do loop, keeps VC6's order and swaps eax and ecx.
 // FUNCTION: STARFLEETOP 0x006dc870
 template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P )
 {
@@ -410,6 +502,53 @@ fn_006dcc50_Tree::iterator fn_006dcc50_Tree::fn_006dcc50( iterator _F, iterator 
 	}
 }
 
+// HYPOTHESIS: the element is a counted pointer to a fn_0046de63_Object; a copy takes its own
+// reference with 0x006dcde0, which returns the object.
+inline tElement_006dbc40::tElement_006dbc40( const tElement_006dbc40& other ) :
+	field_0( other.field_0 ? (int)( (fn_0046de63_Object *)other.field_0 )->fn_006dcde0() : 0 )
+{
+}
+
+// HYPOTHESIS: what the map around the tree of 0x006dc870 maps its 20-byte key to: the list
+// tObject_006dbd80 destroys at +0x18, with four bytes before it.
+struct fn_006dcd00_Value
+{
+	unsigned long	field_0;
+	std::list< tElement_006dbc40 >	mList;
+};
+
+// The list's insert of one element (<list>), as 0x006dc700.
+// MATCH-ONLY: _Buynode spelled out; the original has no test of its first argument here.
+template<> inline std::list< tElement_006dbc40 >::iterator std::list< tElement_006dbc40 >::insert( iterator _P, const tElement_006dbc40& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Nodeptr _Parg = _Acc::_Prev( _S );
+	_Nodeptr _N = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _N ) = _S;
+	_Acc::_Prev( _N ) = _Parg != 0 ? _Parg : _N;
+	_Acc::_Prev( _S ) = _N;
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// The library's constructor of that map's pair (<utility>), with the list's copy expanded.
+// FUNCTION: STARFLEETOP 0x006dcd00
+std::pair< const fn_006cf290_object, fn_006dcd00_Value >::pair( const fn_006cf290_object& _V1, const fn_006dcd00_Value& _V2 ) :
+	first( _V1 ), second( _V2 )
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dcd00( const fn_006cf290_object& key, const fn_006dcd00_Value& value )
+{
+	new std::pair< const fn_006cf290_object, fn_006dcd00_Value >( key, value );
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x006dce00
 void fn_006dce00_owner::fn_006dce00()
 {
@@ -488,6 +627,35 @@ void fn_006dce50_owner::fn_006dce50()
 
 
 
+// HYPOTHESIS: the element of a list whose nodes are 0x10 bytes; its class is not known.
+struct fn_006dcea0_Value
+{
+	char	field_0[8];
+};
+
+// FUNCTION: STARFLEETOP 0x006dcea0
+std::list< fn_006dcea0_Value >::_Nodeptr std::list< fn_006dcea0_Value >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the member above; not a function of the original.
+class fn_emit_006dcea0_list : public std::list< fn_006dcea0_Value >
+{
+public:
+	void fn_emit_006dcea0();
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_006dcea0_list::fn_emit_006dcea0()
+{
+	_Buynode( 0, 0 );
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x006dced0
 void fn_006dced0_owner::fn_006dced0()
 {
@@ -506,4 +674,168 @@ void fn_006dced0_owner::fn_006dced0()
 		if (_Ptr->_Right != y)
 			_Ptr = y;
 	}
+}
+
+// The traits' copy of that string copy, character by character.
+// FUNCTION: STARFLEETOP 0x006dcf20
+char* fn_006dcf20( char* _U, const char* _V, unsigned int _N )
+{
+	char* _S = _U;
+	for ( ; 0 < _N; --_N, ++_U, ++_V )
+		*_U = *_V;
+	return ( _S );
+}
+
+// The traits' move of that string copy.
+// FUNCTION: STARFLEETOP 0x006dcf50
+char* fn_006dcf50( char* _U, const char* _V, unsigned int _N )
+{
+	char* _S = _U;
+	if ( _V < _U && _U < _V + _N )
+		for ( _U += _N, _V += _N; 0 < _N; --_N )
+			*--_U = *--_V;
+	else
+		for ( ; 0 < _N; --_N, ++_U, ++_V )
+			*_U = *_V;
+	return ( _S );
+}
+
+#define FN_006D6B60_TREE_NO_DESTROY	// MATCH-ONLY: the erase needs none of the destructor's helpers
+#include "unsorted/fn_006d6b60_tree.h"
+
+// The library's single-element tree erase (<xtree>), for the tree of the map 0x006d6b60 destroys.
+// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006dc870: after the test of the right
+// sibling's two children the original falls into the rotation (0x006dd1a1) and jumps to the
+// recolouring it shares with the other side (0x006dd24c); VC6 places the whole rotation after the
+// loop here. Tried besides the forms 0x006d2e00 and 0x006dd420 list: that test as an || of the
+// negations, nested, as a conditional expression and as gotos to the rotation and to a recolouring
+// after it, in one half or both, change nothing; one recolouring for both halves swaps eax and ecx
+// in the whole function wherever the sibling is declared.
+// FUNCTION: STARFLEETOP 0x006dcfd0
+fn_006d6b60_tree::iterator fn_006d6b60_tree::fn_006dcfd0( iterator where )
+{
+	_Nodeptr _X;
+	_Nodeptr _Y = ( where++ )._Mynode();
+	_Nodeptr _Z = _Y;
+	if ( _Left( _Y ) == _Nil )
+		_X = _Right( _Y );
+	else if ( _Right( _Y ) == _Nil )
+		_X = _Left( _Y );
+	else
+		_Y = _Min( _Right( _Y ) ), _X = _Right( _Y );
+	if ( _Y != _Z )
+	{
+		_Parent( _Left( _Z ) ) = _Y;
+		_Left( _Y ) = _Left( _Z );
+		if ( _Y == _Right( _Z ) )
+			_Parent( _X ) = _Y;
+		else
+		{
+			_Parent( _X ) = _Parent( _Y );
+			_Left( _Parent( _Y ) ) = _X;
+			_Right( _Y ) = _Right( _Z );
+			_Parent( _Right( _Z ) ) = _Y;
+		}
+		if ( _Root() == _Z )
+			_Root() = _Y;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _Y;
+		else
+			_Right( _Parent( _Z ) ) = _Y;
+		_Parent( _Y ) = _Parent( _Z );
+		std::swap( _Color( _Y ), _Color( _Z ) );
+		_Y = _Z;
+	}
+	else
+	{
+		_Parent( _X ) = _Parent( _Y );
+		if ( _Root() == _Z )
+			_Root() = _X;
+		else if ( _Left( _Parent( _Z ) ) == _Z )
+			_Left( _Parent( _Z ) ) = _X;
+		else
+			_Right( _Parent( _Z ) ) = _X;
+		if ( _Lmost() != _Z )
+			;
+		else if ( _Right( _Z ) == _Nil )
+			_Lmost() = _Parent( _Z );
+		else
+			_Lmost() = _Min( _X );
+		if ( _Rmost() != _Z )
+			;
+		else if ( _Left( _Z ) == _Nil )
+			_Rmost() = _Parent( _Z );
+		else
+			_Rmost() = _Max( _X );
+	}
+	if ( _Color( _Y ) == _Black )
+	{
+		while ( _X != _Root() && _Color( _X ) == _Black )
+			if ( _X == _Left( _Parent( _X ) ) )
+			{
+				_Nodeptr _W = _Right( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Lrotate( _Parent( _X ) );
+					_W = _Right( _Parent( _X ) );
+				}
+				if ( _Color( _Left( _W ) ) == _Black && _Color( _Right( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Right( _W ) ) == _Black )
+					{
+						_Color( _Left( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Rrotate( _W );
+						_W = _Right( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Right( _W ) ) = _Black;
+					_Lrotate( _Parent( _X ) );
+					break;
+				}
+			}
+			else
+			{
+				_Nodeptr _W = _Left( _Parent( _X ) );
+				if ( _Color( _W ) == _Red )
+				{
+					_Color( _W ) = _Black;
+					_Color( _Parent( _X ) ) = _Red;
+					_Rrotate( _Parent( _X ) );
+					_W = _Left( _Parent( _X ) );
+				}
+				if ( _Color( _Right( _W ) ) == _Black && _Color( _Left( _W ) ) == _Black )
+				{
+					_Color( _W ) = _Red;
+					_X = _Parent( _X );
+				}
+				else
+				{
+					if ( _Color( _Left( _W ) ) == _Black )
+					{
+						_Color( _Right( _W ) ) = _Black;
+						_Color( _W ) = _Red;
+						_Lrotate( _W );
+						_W = _Left( _Parent( _X ) );
+					}
+					_Color( _W ) = _Color( _Parent( _X ) );
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Left( _W ) ) = _Black;
+					_Rrotate( _Parent( _X ) );
+					break;
+				}
+			}
+		_Color( _X ) = _Black;
+	}
+	_Freenode( _Y );
+	--_Size;
+	return ( where );
 }

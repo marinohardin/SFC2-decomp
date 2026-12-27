@@ -102,4 +102,18 @@ inline tRef_006e15b0::~tRef_006e15b0()
 #endif
 }
 
+#ifdef tRef_006e15b0_CONSTRUCTOR	// MATCH-ONLY: for the units that make such a pointer; windows.h comes first
+// HYPOTHESIS: the add half of the reference count; the exe inlines it.
+inline tObject_006e15b0* tObject_006e15b0::fn_addref()
+{
+	::InterlockedIncrement(&mRefCount);
+	return this;
+}
+
+inline tRef_006e15b0::tRef_006e15b0(tObject_006e15b0* object)
+{
+	mPtr = object ? object->fn_addref() : 0;
+}
+#endif
+
 #endif

@@ -80,7 +80,7 @@ template<> inline std::basic_string<unsigned char>& std::basic_string<unsigned c
 }
 
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006da080 expands the release in some places and calls it in one
-#define FN_006E19B0_OBJECT_STRINGS
+#define fn_006e19b0_object_ALL_MEMBERS
 #define FN_006ED560_OBJECT_BYTE_STRINGS
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006d9a90_object.h"

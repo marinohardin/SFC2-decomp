@@ -119,8 +119,12 @@ namespace WONAPI { class fn_006dc760_object
 	};
 }
 
+#endif
+
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )
 // The template's constructor for this class, without its body: VC6 emits a copy of the claimed
-// function when only the member is specialized.
+// function when only the member is specialized. 0x006df3b0 calls it for the first of its two pointers
+// and expands the template's own for the second.
 namespace WONAPI { class SendMsgOp; }
 namespace WONAPI { template<> class SmartPtr< SendMsgOp >
 	{
@@ -137,6 +141,9 @@ namespace WONAPI { template<> class SmartPtr< SendMsgOp >
 	};
 }
 
+#endif
+
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 // The reference the receive operations hand out: the library's code expands the release in its
 // destructor.
 namespace WONAPI { template<> class SmartPtr< fn_0046de63_Object >
@@ -220,7 +227,7 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	};
 }
 
-#ifdef WONAPI_SocketOp_INLINE_CONSTRUCTOR
+#ifdef WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
 // MATCH-ONLY: the constructor claimed at 0x005d7fc3, for the library's units, which expand it.
 inline WONAPI::SocketOp::SocketOp( long param_1 ) :
 	field_3c( false ),
@@ -255,6 +262,9 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 			field_50[ 2 ] = true;
 		}
 #endif
+#ifdef WONAPI_SOCKETOP_DTOR_DECLARED	// MATCH-ONLY: as in SocketOp
+		virtual ~ConnectOp();
+#endif
 
 	private:
 		fn_006cf290_object field_54;
@@ -265,6 +275,9 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		SendBytesOp( fn_0046de63_object* data, long param_2 );	// 0x005d825f
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+		virtual ~SendBytesOp();	// 0x005d82ed
+#endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
 		SendBytesOp( fn_0046de63_object* data, fn_0046de63_Object* socket ) :
 			SocketOp( socket ),
@@ -273,8 +286,6 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 		{
 			field_50[ 1 ] = true;
 		}
-
-		virtual ~SendBytesOp();	// 0x005d82ed; declared as ~SocketOp is
 
 	protected:
 		// MATCH-ONLY: the constructor without data, as 0x006cedb0 expands it: it calls SocketOp's.
@@ -289,7 +300,7 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 
 	private:
 		fn_006e16c0_object field_54;
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )
 		SmartPtr< SendMsgOp > field_60;
 #else
 		SmartPtr< fn_0046de63_Object > field_60;
@@ -308,7 +319,9 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 			field_64( reinterpret_cast< SendMsgOp* >( data ) )
 		{
 		}
-		virtual ~SendMsgOp();	// 0x005d8342; declared as ~SocketOp is
+#endif
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+		virtual ~SendMsgOp();	// 0x005d8342
 #endif
 
 	private:
@@ -319,6 +332,24 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 #endif
 	};
 }
+
+#ifdef WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR
+// MATCH-ONLY: 0x006df3b0 expands the constructors 0x005d825f and 0x005d8845; only a unit that sets
+// the switch sees these bodies.
+inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
+	SocketOp( param_2 ),
+	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
+	field_60( reinterpret_cast< SendMsgOp* >( data ) )
+{
+	field_50[ 1 ] = true;
+}
+
+inline WONAPI::SendMsgOp::SendMsgOp( fn_0046de63_object* data, long param_2 ) :
+	SendBytesOp( 0, param_2 ),
+	field_64( reinterpret_cast< fn_0046de63_Object* >( data ) )
+{
+}
+#endif
 
 #ifdef WONAPI_RECVMSGOP_MEMBERS	// MATCH-ONLY: more declarations here move two reloads in 0x005d6617
 #include "unsorted/tObject_006e3240.h"
@@ -355,8 +386,8 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 	{
 	public:
 		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 ) {}
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
-		virtual ~RecvMsgOp();	// 0x005d7c60; declared as ~SocketOp is
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+		virtual ~RecvMsgOp();	// 0x005d7c60
 #endif
 		// HYPOTHESIS: makes a new receive operation over the same object at +0x4c.
 		RecvMsgOp* fn_005d7bf0();
