@@ -2,6 +2,7 @@
 // Functions: 0x00696250 to 0x00696db0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+#include <string.h>
 #include "unsorted/tScrollBar.h"	// c_tScrollBar_FieldA8
 
 extern unsigned int g_00c69854[ 256 ];
@@ -166,5 +167,193 @@ void fn_00696350( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 				src++;
 		}
 		dst += stride;
+	}
+}
+
+// HYPOTHESIS: where the drawing is in one of the four planes of an image of 32 bits: the plane's next
+// byte, whether its run repeats one byte, and what is left of the run.
+// MATCH-ONLY: its members and the function below are inline functions for 0x006966e0; written out in its
+// loop, the same lines give other registers. The original's names for them are not known.
+struct fn_006966e0_Plane
+{
+	unsigned char *src;
+	unsigned char repeat;
+	unsigned char count;
+
+	// Reads the byte a run starts with.
+	void start()
+	{
+		unsigned char run = *src;
+		repeat = ( run >> 6 ) & 1;
+		count = run & 0x3f;
+		src++;
+	}
+
+	// Goes on by one pixel.
+	void step()
+	{
+		count--;
+		if ( !repeat || count == 0 )
+			src++;
+	}
+
+	unsigned short next()
+	{
+		if ( count == 0 )
+			start();
+		unsigned short value = *src;
+		step();
+		return value;
+	}
+};
+
+// How many pixels of a run from start to end lie between left and right.
+inline int fn_006966e0_Clip( int start, int end, int left, int right, int length )
+{
+	int count = length;
+	if ( end > right )
+		count += right - end;
+	if ( start < left )
+		count += start - left;
+	return count;
+}
+
+// Draws an image of 32 bits, kept as four planes of runs (red, green, blue, and how much of the pixel
+// below shows through). A run of the last plane may be a gap, for which the others hold nothing.
+// FUNCTION: STARFLEETOP 0x006966e0
+void fn_006966e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
+	void *pixels, int pitch, int height, unsigned char flip )
+{
+	int ( *offsets )[ 4 ] = (int ( * )[ 4 ])image->field_14;
+	unsigned char *data = (unsigned char *)( offsets + image->field_02 );
+	int row = top;
+	int stride = ( (unsigned int)pitch >> 1 ) - right + left;
+	if ( flip )
+	{
+		row = height - top - 1;
+		stride = -stride;
+	}
+
+	unsigned short *dst = (unsigned short *)( (char *)pixels + row * pitch ) + left;
+	fn_006966e0_Plane planes[ 4 ];
+
+	for ( int j = top; j < bottom; j++ )
+	{
+		for ( int k = 0; k < 4; k++ )
+		{
+			planes[ k ].src = data + offsets[ j - y ][ k ];
+			planes[ k ].count = 0;
+		}
+
+		int i = x;
+		while ( i < right )
+		{
+			bool gap = false;
+			if ( planes[ 3 ].count == 0 )
+			{
+				unsigned char run = *planes[ 3 ].src;
+				planes[ 3 ].repeat = ( run >> 6 ) & 1;
+				planes[ 3 ].count = run & 0x3f;
+				if ( run & 0x80 )
+				{
+					int end = i + planes[ 3 ].count;
+					if ( end >= left )
+						dst += fn_006966e0_Clip( i, end, left, right, planes[ 3 ].count );
+					planes[ 3 ].count = 0;
+					i = end;
+					gap = true;
+				}
+				planes[ 3 ].src++;
+				if ( gap )
+					continue;
+			}
+
+			unsigned short red = planes[ 0 ].next();
+			unsigned short green = planes[ 1 ].next();
+			unsigned short blue = planes[ 2 ].next();
+
+			if ( i++ >= left )
+			{
+				unsigned char rest = *planes[ 3 ].src;
+				*dst = ( ( ( ( ( ( *dst >> 10 ) & 0x1f ) * rest >> 8 ) + red ) << 5 )
+					+ green + ( ( ( *dst >> 5 ) & 0x1f ) * rest >> 8 ) << 5 )
+					+ blue + ( ( *dst & 0x1f ) * rest >> 8 );
+				dst++;
+			}
+			planes[ 3 ].step();
+		}
+		dst += stride;
+	}
+}
+
+// Copies a rectangle of 16-bit pixels, leaving out those of the value 0xffff when asked. The copy that
+// leaves nothing out moves as many bytes as a row has pixels, half of the row, as the original does.
+// FUNCTION: STARFLEETOP 0x006969c0
+void fn_006969c0( int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, char l, char m )
+{
+	int row = f;
+	int stride = (unsigned int)j >> 1;
+	int width = g - e;
+	if ( l )
+	{
+		row = k - f - 1;
+		stride = -stride;
+	}
+
+	unsigned short *src = (unsigned short *)b + ( f - d ) * a - c + e;
+	unsigned short *dst = (unsigned short *)i + j / 2 * row + e;
+	int y;
+
+	if ( m )
+	{
+		for ( y = f; y < h; y++ )
+		{
+			for ( int x = 0; x < width; x++ )
+			{
+				if ( *src != 0xffff )
+					*dst = *src;
+				dst++;
+				src++;
+			}
+			src += a - width;
+			dst += stride - width;
+		}
+	}
+	else
+	{
+		for ( y = f; y < h; y++ )
+		{
+			memmove( dst, src, width );
+			dst += stride;
+			src += a;
+		}
+	}
+}
+
+// Fills a rectangle of 16-bit pixels in a colour.
+// FUNCTION: STARFLEETOP 0x00696ab0
+void fn_00696ab0( int color, int left, int top, int right, int bottom, void *pixels, int a,
+	int height, unsigned char b )
+{
+	int width = right - left;
+	int rows = bottom - top;
+	if ( width < 0 || rows < 0 )
+		return;
+
+	int row = top;
+	int stride = a;
+	if ( b )
+	{
+		row = height - top - 1;
+		stride = -stride;
+	}
+
+	unsigned short *line = (unsigned short *)( (char *)pixels + row * a ) + left;
+	while ( rows-- )
+	{
+		unsigned short *dst = line;
+		for ( int i = 0; i < width; i++ )
+			*dst++ = (unsigned short)color;
+		line = (unsigned short *)( (char *)line + stride );
 	}
 }

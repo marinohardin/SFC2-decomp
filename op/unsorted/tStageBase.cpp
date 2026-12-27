@@ -118,7 +118,7 @@ bool fn_00693ef0_Owner::fn_00693ef0( void *arg )
 }
 
 // HYPOTHESIS: the callee's real class and parameter types are not recovered.
-void fn_006969c0( int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, char l, int m );
+void fn_006969c0( int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, char l, char m );
 
 // FUNCTION: STARFLEETOP 0x00693fc0
 void fn_00693ef0_Owner::fn_00693fc0( int a, int b, int c, int d, short *r, int m )
