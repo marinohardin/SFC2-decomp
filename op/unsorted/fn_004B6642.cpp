@@ -251,12 +251,14 @@ void tState_Tactical::fn_004b69d7(tGLSurface *surface)
 			}
 			text = text + unit;
 			sprintf(number, " %.1f", speed);
+			value = number;
+			text = text + value;
 		} else {
 			text = buffer;
 			sprintf(number, " %.2f ", distance);
+			value = number;
+			text = text + value;
 		}
-		value = number;
-		text = text + value;
 		dc.mSetFgColor((const tGLRgbQuad &)g_009186c4);
 		RECT rect;
 		fn_004b7161(text.mCharStr(), &rect);
