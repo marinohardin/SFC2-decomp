@@ -651,17 +651,17 @@ std::string fn_005d9b26_object::fn_005d9be5()
     return result;
 }
 
-// HYPOTHESIS: a running hash over bytes: two dwords set by its constructor (0x006e1660),
-// fed by 0x006e1680; the result is the two dwords exclusive-ored.
-class fn_006e1660_object
-{
-public:
-    fn_006e1660_object(long param_1, long param_2);
-    void fn_006e1680(const void *data, unsigned int size);
+#include "unsorted/fn_006e1660_object.h"
 
-    long m00;
-    long m04;
-};
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object 0x006ee3d0 returns by value: a counted pointer to an
 // fn_0046de63_object, cleared when empty and released by its inlined destructor (0x005d9f33).

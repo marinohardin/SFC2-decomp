@@ -12,6 +12,8 @@ class fn_006e0700_ref
 {
 public:
 	fn_006e0700_ref& operator=(fn_006e0520_owner* object);
+	// MATCH-ONLY: the 0x40-byte object is built on WONAPI::AsyncOp, whose constructor it calls.
+	fn_006e0700_ref& operator=(class fn_006e0700_elem* object);
 
 	fn_006e0520_owner* mPtr;
 };

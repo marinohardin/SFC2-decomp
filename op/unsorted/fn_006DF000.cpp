@@ -5,6 +5,8 @@
 
 #include <windows.h>
 #include <list>
+#include <map>
+#include <memory>
 
 #define WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR
 #include "unsorted/WONAPI__SocketOp.h"
@@ -289,6 +291,8 @@ class fn_006dfc10_vector
 {
 public:
 	int fn_006dfc10();
+	void fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
+		fn_006dfc10_elem* dest);
 
 	char				m_allocator;
 	fn_006dfc10_elem*	m_first;
@@ -301,4 +305,31 @@ public:
 int fn_006dfc10_vector::fn_006dfc10()
 {
 	return (m_first == 0 ? 0 : m_end - m_first);
+}
+
+// HYPOTHESIS: the same vector's copy of a range into raw storage (the library's _Ucopy). Not exact:
+// the original keeps the first source pointer in edx and loads dest into eax before it saves ebx.
+// FUNCTION: STARFLEETOP 0x006dfe50
+void fn_006dfc10_vector::fn_006dfe50(const fn_006dfc10_elem* first, const fn_006dfc10_elem* last,
+	fn_006dfc10_elem* dest)
+{
+	for (; first != last; ++dest, ++first)
+		std::_Construct(dest, *first);
+}
+
+// HYPOTHESIS: the constructor of a std::map with 8-byte values; its key and value types are not
+// known, so it is written on a stand-in's map.
+// HYPOTHESIS: not exact only because the original saves edi one instruction later.
+typedef std::map<unsigned long, unsigned long>::_Imp fn_006dfe90_base;
+
+class fn_006dfe90_map : public fn_006dfe90_base
+{
+public:
+	fn_006dfe90_map(const std::less<unsigned long>& pred, const std::allocator<unsigned long>& al);
+};
+
+// FUNCTION: STARFLEETOP 0x006dfe90
+fn_006dfe90_map::fn_006dfe90_map(const std::less<unsigned long>& pred, const std::allocator<unsigned long>& al)
+	: fn_006dfe90_base(pred, false, al)
+{
 }
