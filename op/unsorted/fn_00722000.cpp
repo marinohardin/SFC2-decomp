@@ -160,6 +160,53 @@ template<> void _Distance( set<fn_00722310_elem>::iterator _F, set<fn_00722310_e
 }
 }
 
+// HYPOTHESIS: the element of these two library copies is a smart pointer to a class whose AddRef
+// and Release are tRefCount's; the class is not recovered.
+// MATCH-ONLY: the SDK's smart pointer assignment, which the original expands; SmartPtr.h only
+// declares it.
+template<>
+inline tRefCount* tSmartPtr<tRefCount>::operator=( tRefCount* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+			fObject->Release();
+		if( pPtr )
+		{
+			fObject = pPtr;
+			fObject->AddRef();
+		}
+		else
+			fObject = NULL;
+	}
+	return fObject;
+}
+template<>
+inline tSmartPtr<tRefCount>& tSmartPtr<tRefCount>::operator=( const tSmartPtr<tRefCount>& copy )
+{
+	operator=( copy.fObject );
+	return *this;
+}
+
+// MATCH-ONLY: written as specializations so the copies' bodies sit in this unit.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00722370
+template<> void fill( tSmartPtr<tRefCount>* _F, tSmartPtr<tRefCount>* _L, const tSmartPtr<tRefCount>& _X )
+{
+	for ( ; _F != _L; ++_F )
+		*_F = _X;
+}
+
+// FUNCTION: STARFLEETOP 0x007223c0
+template<> tSmartPtr<tRefCount>* copy_backward( tSmartPtr<tRefCount>* _F, tSmartPtr<tRefCount>* _L, tSmartPtr<tRefCount>* _X )
+{
+	while ( _F != _L )
+		*--_X = *--_L;
+	return _X;
+}
+}
+
 // HYPOTHESIS: only what the deleting destructor needs; the destructor (0x007224e0) is declared
 // without virtual so that the call here is direct.
 template< class tType >
@@ -294,6 +341,15 @@ inline tInterlockedType< long >::tInterlockedType( const long& value )
 }
 
 template class tInterlockedType< long >;
+
+#include "unsorted/fn_007226f0_owner.h"
+
+// FUNCTION: STARFLEETOP 0x007226f0
+long fn_007226f0_owner::fn_007226f0() const
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+	return fValue;
+}
 
 // MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit;
 // the explicit instantiation makes the unit emit it.

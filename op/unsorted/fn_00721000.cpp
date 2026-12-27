@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: tOptex's constructor (0x007212c0) is defined below
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/tLanguageTag.h"
 extern "C" int atexit(void (*func)(void));
@@ -65,6 +66,27 @@ void fn_00721040_tree::fn_00721040()
 	((fn_00721040_impl *)this)->destroy();
 }
 
+// HYPOTHESIS: reads as the constructor of a pair of a 4-byte key and a smart pointer; neither type
+// is recovered.
+class fn_00721100_pair
+{
+public:
+	fn_00721100_pair* fn_00721100( const int32& key, tRefCount* const& object );
+
+	int32		f00;
+	tRefCount*	f04;
+};
+
+// FUNCTION: STARFLEETOP 0x00721100
+fn_00721100_pair* fn_00721100_pair::fn_00721100( const int32& key, tRefCount* const& object )
+{
+	f00 = key;
+	f04 = object;
+	if( f04 )
+		f04->AddRef();
+	return this;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00721160 is not defined in a unit yet.
 void fn_00721160();
 
@@ -108,6 +130,22 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 
 
+
+// The library's equal_range of the language tags' multimap.
+// MATCH-ONLY: written as a specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x00721260
+template<> fn_00613c70_tree::_Pairii fn_00613c70_tree::equal_range( const key_type& _Kv )
+{
+	return ( _Pairii( lower_bound( _Kv ), upper_bound( _Kv ) ) );
+}
+
+#include "Common/Thread/Optex.h"
+
+// FUNCTION: STARFLEETOP 0x007212c0
+tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
+{
+	CommonConstructor( use, spinCount, false, NULL );
+}
 
 // The library's _Erase of the language tags' multimap, which the destructor above calls.
 // FUNCTION: STARFLEETOP 0x00721760
@@ -284,6 +322,15 @@ inline void tSingleAccessWrapper<tPtrType>::Delete()
 		fpPointer = NULL;
 	}
 	fPointerOptex.Leave();
+}
+
+// The <long> assignment at 0x007219f0.
+#include "unsorted/tInterlockedScalar_long_assign.h"
+
+// MATCH-ONLY: a user so that the assignment is emitted out of line.
+void fn_emit_007219f0( long (tInterlockedScalar<long>::**assign)( long ) )
+{
+	*assign = &tInterlockedScalar<long>::operator=;
 }
 
 // HYPOTHESIS: the element type is the one the symbol table gives the vector's _Destroy at

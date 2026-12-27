@@ -24,13 +24,13 @@
 
 #include <list>
 
-// MATCH-ONLY: Thread.h's assignment, which the original expands for a long.
-template<> inline long tInterlockedScalar<long>::operator=( long value )
-{
-	tResourceGuard::tGuard guard( fResourceGuard );
+#include "unsorted/tInterlockedScalar_long_assign.h"
 
-	return( SetVal( value ) );
-}
+
+
+
+
+
 
 // MATCH-ONLY: the SDK's smart pointer copy constructor, defined here because SmartPtr.h only
 // declares it; the original inlines it.
@@ -47,13 +47,13 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 {
 }
 
-// MATCH-ONLY: tInterlockedType<long>'s conversion to long, by address: the original calls its copy
-// at 0x007226f0, and VC6 expands the header's here, even when it is declared as a specialization.
-class fn_007226f0_owner
-{
-public:
-	long fn_007226f0() const;
-};
+#include "unsorted/fn_007226f0_owner.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: the smart pointer assignment from a plain pointer, which the original inlines;
 // SmartPtr.h only declares it.
