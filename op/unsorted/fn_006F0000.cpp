@@ -162,12 +162,29 @@ public:
 	void fn_006f07b0();
 
 	std::vector<unsigned char> field_0;
+	// HYPOTHESIS: the state of an MD5 digest; only the members 0x006f07b0 writes are known.
+	unsigned char	field_10[0x40];
+	unsigned long	field_50[4];
+	unsigned char	field_60[0x40];
+	unsigned long	field_a0[2];
 };
 
 // FUNCTION: STARFLEETOP 0x006f0760
 fn_006f0760_object::fn_006f0760_object()
 {
 	fn_006f07b0();
+}
+
+// Sets the MD5 starting state and clears the count.
+// FUNCTION: STARFLEETOP 0x006f07b0
+void fn_006f0760_object::fn_006f07b0()
+{
+	field_50[0] = 0x67452301;
+	field_a0[0] = 0;
+	field_a0[1] = 0;
+	field_50[1] = 0xefcdab89;
+	field_50[2] = 0x98badcfe;
+	field_50[3] = 0x10325476;
 }
 
 // HYPOTHESIS: a class that starts with a string of bytes still to be converted; perhaps the class of
@@ -177,6 +194,9 @@ class fn_006f07e0_object
 public:
 	std::basic_string<char> fn_006f07e0();
 	std::basic_string<char> fn_006f0910( const std::basic_string<char>& bytes, unsigned int size );
+	std::basic_string<char> fn_006f08e0( const std::basic_string<char>& bytes );
+	void fn_006f0bd0( const std::basic_string<char>& bytes );
+	void fn_006f0bf0( const char* data, unsigned int size );
 
 	std::basic_string<char> field_0;
 };
@@ -190,4 +210,49 @@ std::basic_string<char> fn_006f07e0_object::fn_006f07e0()
 	std::basic_string<char> bytes( field_0 );
 	field_0.erase();
 	return fn_006f0910( bytes, bytes.size() );
+}
+
+// Takes the bytes in and converts them.
+// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x006f0bd0 the original
+// pushes the argument and then copies this, this body the other way round.
+// FUNCTION: STARFLEETOP 0x006f08e0
+std::basic_string<char> fn_006f07e0_object::fn_006f08e0( const std::basic_string<char>& bytes )
+{
+	fn_006f0bd0( bytes );
+	return fn_006f07e0();
+}
+
+// FUNCTION: STARFLEETOP 0x006f0bd0
+void fn_006f07e0_object::fn_006f0bd0( const std::basic_string<char>& bytes )
+{
+	fn_006f0bf0( bytes.c_str(), bytes.size() );
+}
+
+// The four steps of MD5's rounds: 0x006f0df0, 0x006f0e30, 0x006f0e70 and 0x006f0eb0.
+// FUNCTION: STARFLEETOP 0x006f0df0
+unsigned long fn_006f0df0( unsigned long a, unsigned long b, unsigned long c, unsigned long d, unsigned long x, int s, unsigned long ac )
+{
+	a += ( ( ( c ^ d ) & b ) ^ d ) + x + ac;
+	return ( ( a << s ) | ( a >> -s ) ) + b;
+}
+
+// FUNCTION: STARFLEETOP 0x006f0e30
+unsigned long fn_006f0e30( unsigned long a, unsigned long b, unsigned long c, unsigned long d, unsigned long x, int s, unsigned long ac )
+{
+	a += ( ( ( b ^ c ) & d ) ^ c ) + x + ac;
+	return ( ( a << s ) | ( a >> -s ) ) + b;
+}
+
+// FUNCTION: STARFLEETOP 0x006f0e70
+unsigned long fn_006f0e70( unsigned long a, unsigned long b, unsigned long c, unsigned long d, unsigned long x, int s, unsigned long ac )
+{
+	a += ( b ^ c ^ d ) + x + ac;
+	return ( ( a << s ) | ( a >> -s ) ) + b;
+}
+
+// FUNCTION: STARFLEETOP 0x006f0eb0
+unsigned long fn_006f0eb0( unsigned long a, unsigned long b, unsigned long c, unsigned long d, unsigned long x, int s, unsigned long ac )
+{
+	a += ( ( ~d | b ) ^ c ) + x + ac;
+	return ( ( a << s ) | ( a >> -s ) ) + b;
 }
