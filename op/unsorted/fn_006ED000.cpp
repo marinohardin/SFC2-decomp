@@ -116,19 +116,16 @@ fn_006ed560_object::fn_006ed560_object()
 }
 
 // Encrypts two words of a block cipher: sixteen rounds over the round keys and the four tables.
-// HYPOTHESIS: not exact in the order of one exclusive-or chain a round: the original takes the
-// other half before the round key, this body the round key first.
 // FUNCTION: STARFLEETOP 0x006ed860
 void fn_006ed560_object::fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex )
 {
-	long left = in[inIndex] ^ m_0x1000[0];
+	const unsigned long* keys = m_0x1000;
+	long left = in[inIndex] ^ keys[0];
 	long right = in[inIndex + 1];
 	for ( int i = 0; i < 16; )
 	{
-		right ^= ( ( m_0x0000[( left >> 24 ) & 0xff] + m_0x0400[( left >> 16 ) & 0xff] ) ^ m_0x0800[( left >> 8 ) & 0xff] ) + m_0x0c00[left & 0xff];
-		right ^= m_0x1000[++i];
-		left ^= ( ( m_0x0000[( right >> 24 ) & 0xff] + m_0x0400[( right >> 16 ) & 0xff] ) ^ m_0x0800[( right >> 8 ) & 0xff] ) + m_0x0c00[right & 0xff];
-		left ^= m_0x1000[++i];
+		right ^= ( ( ( m_0x0000[( left >> 24 ) & 0xff] + m_0x0400[( left >> 16 ) & 0xff] ) ^ m_0x0800[( left >> 8 ) & 0xff] ) + m_0x0c00[left & 0xff] ) ^ keys[++i];
+		left ^= ( ( ( m_0x0000[( right >> 24 ) & 0xff] + m_0x0400[( right >> 16 ) & 0xff] ) ^ m_0x0800[( right >> 8 ) & 0xff] ) + m_0x0c00[right & 0xff] ) ^ keys[++i];
 	}
 	out[outIndex] = right ^ m_0x1000[17];
 	out[outIndex + 1] = left;
