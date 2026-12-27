@@ -234,10 +234,21 @@ public:
 	void fn_00514bd7(char param_1);
 	void fn_00514bea(int aValue); // HYPOTHESIS: takes one value; tAICaptain's 0x0051f16e forwards its argument.
 	bool fn_00514d8e(); // HYPOTHESIS: whether to cloak; 0x00514c16 tests its result.
-	// The members are not declared yet: declaring them lowers tAICaptain's constructor's partial
-	// score (10.02% to 9.98%), so tAICloakOfficer.cpp reads them by offset. As 0x00514c16 uses
-	// them: +0x14 bool (HYPOTHESIS: the cloak is on), +0x1c, +0x20 and +0x24 float, +0x28
-	// tAIHelmOfficer *, +0x2c tObject_005237dc *; the object is 0x70 bytes.
+	// MATCH-ONLY: only tAICloakOfficer.cpp declares the members: declared for every unit they lower
+	// tAICaptain's constructor's partial score (10.02% to 9.98%). The object is 0x70 bytes.
+	// HYPOTHESIS: the members' meanings, by their use in the constructor (0x00514ad8), 0x00514c16
+	// and 0x00514d8e; the last two read them by offset or through a view.
+#if defined( tAICloakOfficer_members )
+	bool field_0x14;                        // +0x14 the cloak is on
+	float field_0x18;                       // +0x18
+	float field_0x1c;                       // +0x1c
+	float field_0x20;                       // +0x20 what the cloak's slot 100 returns
+	float field_0x24;                       // +0x24
+	tAIHelmOfficer *field_0x28;             // +0x28
+	tObject_005237dc *field_0x2c;           // +0x2c
+	unsigned char field_0x30;               // +0x30 the number of weapons
+	class tBaseWeapon *field_0x34[15];      // +0x34
+#endif
 };
 class tAIFighterOfficer : public tAIOfficer
 {
