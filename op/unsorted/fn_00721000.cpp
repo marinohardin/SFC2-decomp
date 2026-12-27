@@ -350,6 +350,36 @@ void fn_emit_00721a80( fn_00721a80_wrapper* wrapper )
 	wrapper->~fn_00721a80_wrapper();
 }
 
+#include "Switch/SwitchDirectory.h"
+
+// MATCH-ONLY: declared only, so that it is called (0x005d8703), not expanded.
+template<> tSmartPtr<nSwitch::tInterSwitchConnection>::~tSmartPtr();
+
+// The Delete of nSwitch::tSwitchDirectory's list of pipes, which its destructor (0x0071ef80) calls.
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own; inline, as the
+// SDK's is, so that every unit's copy is of one kind.
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the smart
+// pointer's destructor (0x005d8703), which the symbol table gives to tLanguageTag's pointer, a name
+// the exact callers of 0x00729470 use for that address.
+// FUNCTION: STARFLEETOP 0x00721bd0
+template<> inline void tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		delete fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+typedef tSingleAccessWrapper< std::vector< tSmartPtr< nSwitch::tInterSwitchConnection > > > fn_00721bd0_wrapper;
+void fn_emit_00721bd0( void (fn_00721bd0_wrapper::**member)() )
+{
+	*member = &fn_00721bd0_wrapper::Delete;
+}
+
 // MATCH-ONLY: the class whose pointer the wrapper at 0x00721d60 holds; its destructor is the call
 // to 0x00721040, by the name the symbol table gives that function.
 class fn_00721d60_pointee : public fn_00721040_tree
@@ -371,4 +401,30 @@ template<> tSingleAccessWrapper< fn_00721d60_pointee >::~tSingleAccessWrapper()
 void fn_emit_00721d60( fn_00721d60_wrapper* wrapper )
 {
 	wrapper->~fn_00721d60_wrapper();
+}
+
+#include "unsorted/MapObject.h"
+#include "unsorted/fn_007225c0_tree.h"
+
+// The Delete that nSwitch::tSwitchDirectory's constructor (0x0071eb90) reaches through SetPointer.
+// MATCH-ONLY: written as a specialization so that the claim has a line of its own. The cast names
+// the map's destructor (0x007225c0), a body the linker shares, as the SDK library does. Inline, as
+// the SDK's is, so that every unit's copy is of one kind.
+// FUNCTION: STARFLEETOP 0x00721ef0
+template<> inline void tSingleAccessWrapper< std::map< char, eMapObjectType > >::Delete()
+{
+	fPointerOptex.Enter();
+	if( fpPointer != NULL )
+	{
+		delete (fn_007225c0_map*)fpPointer;
+		fpPointer = NULL;
+	}
+	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+typedef tSingleAccessWrapper< std::map< char, eMapObjectType > > fn_00721ef0_wrapper;
+void fn_emit_00721ef0( void (fn_00721ef0_wrapper::**member)() )
+{
+	*member = &fn_00721ef0_wrapper::Delete;
 }
