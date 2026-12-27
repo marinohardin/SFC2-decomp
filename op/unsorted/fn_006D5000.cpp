@@ -304,10 +304,12 @@ fn_006eed00_Object g_00c7ed90 = g_00888b10;
 #include "unsorted/tElement_006d56b0.h"
 
 // MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte: the original
-// keeps that pointer in the register it read the buffer into, which the header's form does not.
+// keeps that pointer in the register it read the buffer into, which the header's form does not (nor,
+// for the local strings of 0x006d5a60, a read without the copy of this).
 template<> inline void std::basic_string<unsigned char>::_Tidy( bool _Built )
 {
-	unsigned char* p = _Ptr;
+	basic_string* self = this;
+	unsigned char* p = self->_Ptr;
 	if( _Built && p != 0 )
 	{
 		--p;
@@ -388,4 +390,108 @@ void fn_006d5920_owner::fn_006d5920( const std::wstring& value )
 	CRITICAL_SECTION* section = &field_08;	// MATCH-ONLY: keeps the section in a register
 	fn_006e0530_lock lock( section );
 	field_70 = value;
+}
+
+#include "unsorted/tObject_006e3240.h"
+
+// HYPOTHESIS: a running digest: made empty, fed byte strings, and asked for its value, a byte
+// string, at the end. Only the string it begins with is known, by its destructor.
+class fn_006f0760_object
+{
+public:
+	fn_006f0760_object();	// 0x006f0760
+	std::basic_string<unsigned char> fn_006f07e0();
+	void fn_006f0bd0( const std::basic_string<unsigned char>& data );
+
+	std::basic_string<unsigned char> field_00;
+	char m_10[ 0xa8 - 0x10 ];
+};
+
+// HYPOTHESIS: the node of a map from a name to an entry with two byte strings; the entry's first
+// members are not known.
+struct fn_006d5a60_node
+{
+	fn_006d5a60_node* _Left;
+	fn_006d5a60_node* _Parent;
+	fn_006d5a60_node* _Right;
+	std::wstring name;
+	char m_1c[ 0x34 - 0x1c ];
+	std::basic_string<unsigned char> field_34;
+	std::basic_string<unsigned char> field_44;
+	char _Color;
+	bool _Isnil;
+};
+
+// MATCH-ONLY: the library's iterator, whose step tests for a right child first, as in
+// fn_006d5300_iterator.
+class fn_006d5a60_iterator
+{
+public:
+	fn_006d5a60_iterator( fn_006d5a60_node* node ) : _Ptr( node ) {}
+	fn_006d5a60_node* operator->() const { return _Ptr; }
+	bool operator!=( const fn_006d5a60_iterator& other ) const { return _Ptr != other._Ptr; }
+	void operator++()
+	{
+		if ( !_Ptr->_Right->_Isnil )
+		{
+			fn_006d5a60_node* x = _Ptr->_Right;
+			while ( !x->_Left->_Isnil )
+				x = x->_Left;
+			_Ptr = x;
+		}
+		else
+		{
+			fn_006d5a60_node* y;
+			while ( _Ptr == ( y = _Ptr->_Parent )->_Right )
+				_Ptr = y;
+			if ( _Ptr->_Right != y )
+				_Ptr = y;
+		}
+	}
+
+	fn_006d5a60_node* _Ptr;
+};
+
+// HYPOTHESIS: a class with a lock and that map. Whether it is the class of the functions above is
+// not known; only the lock at +8 is the same.
+class fn_006d5a60_owner
+{
+public:
+	void fn_006d5a60( tObject_006e3240& buffer, const std::basic_string<unsigned char>& seed );
+	fn_006d5a60_iterator begin() const { return field_94->_Left; }
+	fn_006d5a60_iterator end() const { return field_94; }
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0x94 - 0x20 ];
+	fn_006d5a60_node* field_94;	// the map's head node
+};
+
+// Writes, for each entry that has its first byte string, the name, that string and the digest of
+// the seed and the second string; the number of entries goes in front.
+// HYPOTHESIS: not exact by one reference only: the instructions are the original's, but the scorer
+// knows the callee 0x006e33f0 under a library's name as well as under the claimed one used here.
+// FUNCTION: STARFLEETOP 0x006d5a60
+void fn_006d5a60_owner::fn_006d5a60( tObject_006e3240& buffer, const std::basic_string<unsigned char>& seed )
+{
+	fn_006e0530_lock lock( &field_08 );
+	int count = 0;
+	int where = buffer.m0c;
+	buffer.FUN_006e3390( 1 );
+	for( fn_006d5a60_iterator i = begin(); i != end(); ++i )
+	{
+		if( i->field_34.size() != 0 )
+		{
+			fn_006f0760_object digest;
+			digest.fn_006f0bd0( seed );
+			digest.fn_006f0bd0( i->field_44 );
+			std::basic_string<unsigned char> value = digest.fn_006f07e0();
+			buffer.FUN_006e33f0( 1 );
+			buffer.FUN_006e34c0( i->name, 2 );
+			buffer.FUN_006e33b0( i->field_34.c_str(), i->field_34.size() );
+			buffer.FUN_006e33b0( value.c_str(), value.size() );
+			count++;
+		}
+	}
+	buffer.FUN_006e3530( where, count );
 }
