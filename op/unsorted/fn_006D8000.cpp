@@ -41,12 +41,12 @@ int WONAPI::GetCertOp::fn_006d85d0()
 
 #include "unsorted/fn_006d5c50_owner.h"
 
-// HYPOTHESIS: a key that turns bytes into a new block; only this function is known.
-class fn_006ef120_object
-{
-public:
-	fn_006ee3d0_result fn_006ef120( const unsigned char* data, unsigned int size );
-};
+#include "unsorted/fn_006ef120_object.h"
+// The class that stood here is in the header above; the blank lines keep this unit's line numbers.
+
+
+
+
 
 // HYPOTHESIS: the node of a list of those keys.
 struct fn_006d86d0_node

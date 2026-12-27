@@ -43,7 +43,8 @@ namespace WONAPI { class AuthCertificateBase
 
 		char field_04[ 0x18 - 0x4 ];
 		bool field_18;	// whether the certificate could be taken apart
-		char field_19[ 0x1c8 - 0x19 ];
+		char field_19[ 0x20 - 0x19 ];
+		char field_20[ 0x1c8 - 0x20 ];	// HYPOTHESIS: starts with the key 0x006ef120 runs
 	};
 }
 

@@ -65,23 +65,26 @@ public:
 	void* m00;
 };
 
+class tRef_006e15b0;
+
 // HYPOTHESIS: an object with two of the keyed objects; its name and the members' are unknown.
 class fn_006d9a90_object
 {
 public:
 	fn_006d9a90_object();
 	void fn_006d9b10();
-	int fn_006d9b20( fn_006e19b0_object& reader, int param_2 );
-	int fn_006d9e60( int param_1 );
+	int fn_006d9b20( fn_006e19b0_object& reader, tRef_006e15b0& param_2 );
+	int fn_006d9e60( tRef_006e15b0& message );
 
 	fn_006d9a90_ref field_00;
 	char m_04[ 0x4 ];
 	fn_006ed560_object field_08;
 	fn_006ed560_object field_10bc;
-	char m_2170;
+	unsigned char field_2170;	// the size of the length in front of a message
 	bool field_2171;
 	fn_006d9a90_ref field_2174;
 	fn_006d9a90_ref field_2178;
+	int field_217c;	// HYPOTHESIS: the step the object is at
 };
 
 // FUNCTION: STARFLEETOP 0x006d9a90
@@ -103,7 +106,7 @@ inline void fn_006d9b20_nothing()
 // HYPOTHESIS: not exact by the order of two instructions: the original pushes esi before it moves
 // this into ebx, here after, as in 0x006d73b0 and 0x006d7a50.
 // FUNCTION: STARFLEETOP 0x006d9b20
-int fn_006d9a90_object::fn_006d9b20( fn_006e19b0_object& reader, int param_2 )
+int fn_006d9a90_object::fn_006d9b20( fn_006e19b0_object& reader, tRef_006e15b0& param_2 )
 {
 	unsigned short size = reader.fn_006e19c0();
 	WONAPI::SmartPtr< fn_006ef570_block > block = field_00->field_18.fn_006ef570( reader.fn_006e1700( size ), size );
@@ -134,4 +137,39 @@ int fn_006d9a90_object::fn_006d9b20( fn_006e19b0_object& reader, int param_2 )
 	if( !field_00->fn_006d7350( field_2174.certificate() ) )
 		return 100024;
 	return fn_006d9e60( param_2 );
+}
+
+#define TREF_006E15B0_EXPANDED
+#include "unsorted/tObject_006e3240.h"
+#include "unsorted/fn_006ef120_object.h"
+
+// Makes the answer: two numbers and then the keys of both keyed objects, the second one's behind its
+// length, run through the key of the certificate.
+// HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
+// call the members where they are claimed. The keyed objects' strings are ones of bytes, by their
+// empty string (0x007b4be4).
+// FUNCTION: STARFLEETOP 0x006d9e60
+int fn_006d9a90_object::fn_006d9e60( tRef_006e15b0& message )
+{
+	field_217c = 2;
+	WONAPI::WriteBuffer buffer( field_2170 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3430( 203 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3430( 52 );
+
+	WONAPI::WriteBuffer inner( 0 );
+	const std::basic_string<unsigned char>& second = reinterpret_cast< const std::basic_string<unsigned char>& >( field_10bc.m1058 );
+	reinterpret_cast< tObject_006e3240& >( inner ).FUN_006e3420( second.size() );
+	reinterpret_cast< tObject_006e3240& >( inner ).FUN_006e33b0( second.c_str(), second.size() );
+	const std::basic_string<unsigned char>& first = reinterpret_cast< const std::basic_string<unsigned char>& >( field_08.m1058 );
+	reinterpret_cast< tObject_006e3240& >( inner ).FUN_006e33b0( first.c_str(), first.size() );
+
+	fn_006ee3d0_result result = reinterpret_cast< fn_006ef120_object* >( field_2174.certificate()->field_20 )->fn_006ef120(
+		(const unsigned char*)reinterpret_cast< tObject_006e3240& >( inner ).m10, reinterpret_cast< tObject_006e3240& >( inner ).m0c );
+	if( !result.m00 )
+		return 100025;
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( result.m00->m0c );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( (const void*)( result.m00 ? result.m00->m08 : 0 ),
+		result.m00 ? result.m00->m0c : 0 );
+	message = reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570();
+	return 0;
 }
