@@ -525,15 +525,16 @@ int fn_006cdfe0()
 // compiler does only when it has seen the body of fn_006cdf60.
 
 // HYPOTHESIS: opens a socket of the object's kind and makes it non-blocking.
-// HYPOTHESIS: not exact: the original does not load ecx again for the virtual call, since
-// fn_006cdf80 leaves it alone; this build loads it (2 bytes).
+// MATCH-ONLY: the first call is fn_vfunction1(), written as a read of slot 1 so that ecx is not
+// loaded. In the original ecx still holds this there, since 0x006cdf80 writes only eax and edx;
+// this compiler loads it again for the plain call, however 0x006cdf80 is declared.
 // FUNCTION: STARFLEETOP 0x006ce030
 int fn_006cdf80_owner::fn_006ce030()
 {
 	fn_006cdde0_owner lock(&m_08);
 
 	if ((char)fn_006cdf80())
-		fn_vfunction1();
+		(*reinterpret_cast<void (***)()>(this))[1]();
 
 	switch (m_24)
 	{

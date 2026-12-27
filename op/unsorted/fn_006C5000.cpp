@@ -460,27 +460,37 @@ void fn_006c5a60(int chat, const char *channel, const char *password)
 	}
 }
 
+// HYPOTHESIS: a member of a channel's table; the layout is taken from the stores below.
+struct fn_006c5aa0_member
+{
+	char m_00[128];
+	char m_80[24];
+	char m_98[24];
+	int m_b0;
+	int m_b4;
+};
+
 // FUNCTION: STARFLEETOP 0x006c5aa0
 void fn_006c5aa0(int chat, const char *nick, const char *channel, int mode, const char *user, const char *host)
 {
 	int *entry = fn_006c5890(chat, channel);
-	if (entry) {
-		int member[46];
-		memset(member, 0, sizeof(member));
-		strncpy((char *)member, nick, 128);
-		((char *)member)[127] = 0;
-		if (user && host) {
-			strncpy((char *)member + 128, user, 24);
-			((char *)member)[151] = 0;
-			strncpy((char *)member + 152, host, 24);
-			((char *)member)[175] = 0;
-			member[44] = 1;
-		}
-		else
-			member[44] = 0;
-		member[45] = mode;
-		fn_006bf6a0((fn_006bf5f0_table *)entry[0xb0 / 4], member);
+	if (!entry)
+		return;
+	fn_006c5aa0_member member;
+	memset(&member, 0, sizeof(member));
+	strncpy(member.m_00, nick, 128);
+	member.m_00[127] = 0;
+	if (user && host) {
+		strncpy(member.m_80, user, 24);
+		member.m_80[23] = 0;
+		strncpy(member.m_98, host, 24);
+		member.m_98[23] = 0;
+		member.m_b0 = 1;
 	}
+	else
+		member.m_b0 = 0;
+	member.m_b4 = mode;
+	fn_006bf6a0((fn_006bf5f0_table *)entry[0xb0 / 4], &member);
 }
 
 // FUNCTION: STARFLEETOP 0x006c5b80
