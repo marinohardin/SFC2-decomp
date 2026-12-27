@@ -5,15 +5,15 @@
 
 #include <string.h>
 
-// HYPOTHESIS: a value ordered by the six bytes at offset 2; the class is not known.
-class fn_006cf780_object
-{
-public:
-	bool fn_006cf780(const fn_006cf780_object &other) const;
+#include "unsorted/fn_006cf780_object.h"
 
-	unsigned char	m_00[2];
-	unsigned char	m_02[6];
-};
+
+
+
+
+
+
+
 
 #include "unsorted/fn_006cf290_object.h"
 // The class is in the header above; empty lines keep the line numbers.

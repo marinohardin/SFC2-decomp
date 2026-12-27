@@ -26,6 +26,7 @@
 #include <map>
 #include <set>
 
+#define TELEMENT_006DBC40_COPY	// MATCH-ONLY: 0x006dcd00 expands the element's copy constructor
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006d3b10_tree.h"
 
@@ -495,6 +496,53 @@ fn_006dcc50_Tree::iterator fn_006dcc50_Tree::fn_006dcc50( iterator _F, iterator 
 		return ( begin() );
 	}
 }
+
+// HYPOTHESIS: the element is a counted pointer to a fn_0046de63_Object; a copy takes its own
+// reference with 0x006dcde0, which returns the object.
+inline tElement_006dbc40::tElement_006dbc40( const tElement_006dbc40& other ) :
+	field_0( other.field_0 ? (int)( (fn_0046de63_Object *)other.field_0 )->fn_006dcde0() : 0 )
+{
+}
+
+// HYPOTHESIS: what the map around the tree of 0x006dc870 maps its 20-byte key to: the list
+// tObject_006dbd80 destroys at +0x18, with four bytes before it.
+struct fn_006dcd00_Value
+{
+	unsigned long	field_0;
+	std::list< tElement_006dbc40 >	mList;
+};
+
+// The list's insert of one element (<list>), as 0x006dc700.
+// MATCH-ONLY: _Buynode spelled out; the original has no test of its first argument here.
+template<> inline std::list< tElement_006dbc40 >::iterator std::list< tElement_006dbc40 >::insert( iterator _P, const tElement_006dbc40& _X )
+{
+	_Nodeptr _S = _P._Mynode();
+	_Nodeptr _Parg = _Acc::_Prev( _S );
+	_Nodeptr _N = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _N ) = _S;
+	_Acc::_Prev( _N ) = _Parg != 0 ? _Parg : _N;
+	_Acc::_Prev( _S ) = _N;
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// The library's constructor of that map's pair (<utility>), with the list's copy expanded.
+// FUNCTION: STARFLEETOP 0x006dcd00
+std::pair< const fn_006cf290_object, fn_006dcd00_Value >::pair( const fn_006cf290_object& _V1, const fn_006dcd00_Value& _V2 ) :
+	first( _V1 ), second( _V2 )
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dcd00( const fn_006cf290_object& key, const fn_006dcd00_Value& value )
+{
+	new std::pair< const fn_006cf290_object, fn_006dcd00_Value >( key, value );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x006dce00
 void fn_006dce00_owner::fn_006dce00()

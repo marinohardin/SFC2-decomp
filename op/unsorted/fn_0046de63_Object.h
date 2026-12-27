@@ -12,6 +12,9 @@ class fn_0046de63_Object
 public:
 	virtual ~fn_0046de63_Object();
 	void fn_0046de63();
+#ifdef TELEMENT_006DBC40_COPY	// MATCH-ONLY: declared only for the unit of 0x006dcd00, which calls it
+	fn_0046de63_Object* fn_006dcde0();	// HYPOTHESIS: takes a reference and returns the object
+#endif
 
 private:
 	LONG fRefCount;
