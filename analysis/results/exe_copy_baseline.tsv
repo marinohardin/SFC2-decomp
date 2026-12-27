@@ -437,3 +437,53 @@ unsorted/fn_006CE000.cpp	??_GConnectOp@WONAPI@@UAEPAXI@Z
 unsorted/fn_006CE000.cpp	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
 # As ConnectOp.
 unsorted/fn_006CE000.cpp	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
+# Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in these units and for size in the claiming
+# ones, after the attempts below ("declared only" means the unit was made to call the claimed copy).
+# ~tObjBase: declared only, exact functions in every one of these units fall to 60-81%.
+unsorted/fn_00687000.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_006873C0.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_00687690.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_006877D0.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tObjBase@@UAE@XZ
+unsorted/fn_00698000.cpp	??1tObjBase@@UAE@XZ
+unsorted/tBrowser.cpp	??1tObjBase@@UAE@XZ
+unsorted/tFader.cpp	??1tObjBase@@UAE@XZ
+unsorted/tNavigatorBox.cpp	??1tObjBase@@UAE@XZ
+unsorted/tStageBase.cpp	??1tObjBase@@UAE@XZ
+unsorted/tStaticText.cpp	??1tObjBase@@UAE@XZ
+unsorted/tSurface.cpp	??1tObjBase@@UAE@XZ
+unsorted/tVisGroup.cpp	??1tObjBase@@UAE@XZ
+# ~tControl, ~tVisStateObject, ~tVisObject: the exact destructors of these units expand them. ~tControl declared only: 0x00687a70 and 0x00689060 fall to 0.76%, 0x0068a290 to 61.79%.
+unsorted/fn_006877D0.cpp	??1tControl@@UAE@XZ
+unsorted/fn_006877D0.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_00689000.cpp	??1tVisStateObject@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tVisObject@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tControl@@UAE@XZ
+unsorted/fn_0068A000.cpp	??1tVisStateObject@@UAE@XZ
+# The deleting destructors of the same classes come with the vftables those expansions name.
+unsorted/fn_006877D0.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_00689000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_00689000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_00689000.cpp	??_GtControl@@UAEPAXI@Z
+unsorted/fn_0068A000.cpp	??_GtVisObject@@UAEPAXI@Z
+unsorted/fn_0068A000.cpp	??_GtObjBase@@UAEPAXI@Z
+unsorted/fn_0068A000.cpp	??_GtControl@@UAEPAXI@Z
+# ~tInterlockedScalar<bool>: INTERLOCKED_OUT_OF_LINE_DESTRUCTOR: 0x006ff170 falls to 89.97%, 0x0071c8c0 to 0%, 0x00713a20 to 43.18%, 0x0071ef80 from 99.96% to 28.72%. Declared only, as a specialization: still emitted.
+Common/Thread/Thread.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+unsorted/nSwitch__tDataHandler.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+unsorted/nSwitch__tSwitch.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+unsorted/nSwitch__tSwitchDirectory.cpp	??1?$tInterlockedScalar@_N@@UAE@XZ
+# basic_string: the xstring switch for _Freeze: 0x00726570 falls to 29.84%; one for _Tidy: 0x007147a0 to 9.69%.
+unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ
+unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z
+# ~tOutput: declared only: 0x00703450 falls to 60.71%, 0x0071d960 to 79.16%, 0x0071ddd0 to 57.48%.
+Common/Database/DatabaseObjectUpdate.cpp	??1tOutput@nDataStore@@QAE@XZ
+unsorted/nSwitch__tInterSwitchConnection.cpp	??1tOutput@nDataStore@@QAE@XZ
+# ~tPath: declared only: 0x0068ae30 falls to 95.39%.
+unsorted/fn_0068AE30.cpp	??1tPath@@UAE@XZ
+# Come with the vftable that the exact constructor 0x006185e0 and the destructor 0x006711c0 store; the destructor is declared only for the first, and for the second it is the function claimed there.
+unsorted/fn_00618000.cpp	??_GtNetSessionBase@@UAEPAXI@Z
+unsorted/fn_00671000.cpp	??_GtNotifier@@UAEPAXI@Z

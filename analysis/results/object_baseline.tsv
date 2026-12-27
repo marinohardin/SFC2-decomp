@@ -153,3 +153,10 @@ copy	-	??_GRecvMsgOp@WONAPI@@UAEPAXI@Z
 copy	-	??_GSendBytesOp@WONAPI@@UAEPAXI@Z
 copy	-	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 copy	-	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+# Accepted 2026-12-26 (Wave 25, trial landing 3): built for speed in some units and for size in the claiming
+# ones. The attempt for each symbol: exe_copy_baseline.tsv, same symbol.
+copy	-	??1?$tInterlockedScalar@_N@@UAE@XZ
+copy	-	??1tObjBase@@UAE@XZ
+copy	-	??1tOutput@nDataStore@@QAE@XZ
+copy	-	??_GtNetSessionBase@@UAEPAXI@Z
+copy	-	??_GtNotifier@@UAEPAXI@Z
