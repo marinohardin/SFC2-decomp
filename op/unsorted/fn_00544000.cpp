@@ -1,4 +1,117 @@
+// MATCH-ONLY: SQLFillUpdateStream (0x00544150) destroys the buffer's vector through the folded
+// 0x00571a7a, claimed as fn_005717f7_vector's destructor. tBuffer::Write stays in view: the vector
+// writer (0x0054491b) expands it.
+#include "unsorted/fn_005d6617_bytes.h"
+#define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #include "unsorted/tServCharacter.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/Exceptions/BaseException.h"
+#include "unsorted/fn_0042b0fd_owner.h"
+#include "unsorted/fn_0053baaf.h"
+#include "unsorted/fn_0053f5ad_owner.h"
+#include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). With its body in view the compiler sets no unwind state before the
+// member's destructor call, as the original does.
+// MATCH-ONLY: the SDK declares no throw(); the operator delete in the body would otherwise keep
+// the unwind state store (as in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp).
+// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// The SDK's inline destructors of the buffer and its writer, expanded into the function below
+// as in the original.
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+// The first is defined below, the second in unsorted/fn_0042C000.cpp.
+namespace nDataStore
+{
+template<> tOutput& operator<<( tOutput& output, const std::vector< std::string >& value );
+template<> tOutput& operator<<( tOutput& output, const std::vector< tServCharacter::tShipCache >& value );
+}
+nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd_owner &value );
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+typedef tSingleAccessWrapper< std::vector< int > > tVectorWrapper;
+
+// Defined in unsorted/fn_0042C000.cpp and unsorted/tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> tVectorWrapper::iPtr tSingleAccessWrapper< std::vector< int > >::Lock();
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// MATCH-ONLY: the casts name the folded Lock, operator* and GetObjectID (0x006fd600) by the types
+// they are claimed with, and choose the stream operators the exe calls for the numbers.
+// FUNCTION: STARFLEETOP 0x00544150
+void tServCharacter::SQLFillUpdateStream( std::stringstream* SQL, bool lastOne )
+{
+	nDataStore::tBuffer buffer;
+	nDataStore::tOutput output( &buffer );
+
+	tDatabaseObject::SQLFillUpdateStream( SQL, lastOne );
+
+	fn_00404e8a( *SQL << "WONLogon='", fn_006fc200( field_48 ) ) << "', LastLoggedOn=" << field_58 << ", ";
+
+	output << (const std::vector< std::string >&)*(tAccessPointer< int, int >&)( (tVectorWrapper&)field_5c ).Lock();
+	fn_00573882()->fn_00573a8a( SQL, "MissionsPlayedVectorSize", "MissionsPlayedVector", buffer, 0 );
+	buffer.Clear();
+
+	fn_00404e8a( fn_00404e8a( *SQL << "IPAddress='", fn_006fc200( field_74 ) ) << "', NextMissionTitle='", fn_006fc200( field_84 ) )
+		<< "', NextMissionScore=" << (int32u)field_94
+		<< ", HomeWorldLocationX=" << field_98.fn_0055f269() << ", HomeWorldLocationY=" << field_98.fn_005e8f21()
+		<< ", LastMustPlayLocationX=" << field_ac.fn_0055f269() << ", LastMustPlayLocationY=" << field_ac.fn_005e8f21()
+		<< ", PreparedMissionsID=" << (int32u)( (nException::tBaseException&)field_c0 ).tBaseException::GetFile() << ", ";
+
+	fn_0053d6fe( output, (const fn_0042b0fd_owner&)field_d0 );
+	fn_00573882()->fn_00573a8a( SQL, "OpenShipBidsSize", "OpenShipBids", buffer, 0 );
+	buffer.Clear();
+
+	fn_00404e8a( *SQL << "CharacterName='", fn_006fc200( field_e0 ) ) << "', ";
+
+	output << (const std::vector< tShipCache >&)*(tAccessPointer< int, int >&)field_f0.Lock();
+	fn_00573882()->fn_00573a8a( SQL, "ShipCacheVectorSize", "ShipCacheVector", buffer, 0 );
+	// MATCH-ONLY: buffer.Clear(), which the original expanded only here, down to the call of the
+	// clear() of the vector at +0x08; that one is claimed on fn_0053f5ad_owner (0x0053f461).
+	( (fn_0053f5ad_owner*)( (char*)&buffer + 0x08 ) )->fn_0053f461();
+
+	*SQL << "CharacterRace=" << (int)field_108 << ", CharacterRank=" << (int)field_10c
+		<< ", CharacterPoliticalControl=" << (int)field_110 << ", Flags=" << (long)field_114
+		<< ", CharacterLastBattleResult=" << field_118
+		<< ", CharacterLocationX=" << field_11c.fn_0055f269() << ", CharacterLocationY=" << field_11c.fn_005e8f21()
+		<< ", CharacterRating=" << (int32u)field_130 << ", Medals=" << field_134
+		<< ", CharacterCurrentPrestige=" << (int32u)field_138 << ", CharacterLifetimePrestige=" << (int32u)field_13c
+		<< ", CharacterBattlesPlayed=" << (int32u)field_140 << ", MissionSlotIdx=" << field_144
+		<< ", MoveCompletes=" << field_148
+		<< ", MoveDestinationX=" << field_14c.fn_0055f269() << ", MoveDestinationY=" << field_14c.fn_005e8f21();
+}
 
 // FUNCTION: STARFLEETOP 0x00544719
 const char* tServCharacter::SQLTableName() const
@@ -86,28 +199,6 @@ void fn_0054477b_user( std::vector< tServCharacter::tShipCache > *v )
 // MATCH-ONLY: written as a specialization so the out-of-line copy sits in this unit.
 #include "Common/Thread/SingleAccessWrapper.h"
 
-// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
-// copy (0x004296c8). With its body in view the compiler sets no unwind state before the
-// member's destructor call, as the original does.
-// MATCH-ONLY: the SDK declares no throw(); the operator delete in the body would otherwise keep
-// the unwind state store (as in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp).
-// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
-inline tOptex::~tOptex() throw()
-{
-	if (fUse != tThreadState::kIgnoreThreadObject) {
-		if (fUseCriticalSections && fpSharedInfo != NULL)
-			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
-		if (fEvent != NULL)
-			::CloseHandle(fEvent);
-		if (fFileMapping == NULL) {
-			delete fpSharedInfo;
-		} else {
-			::UnmapViewOfFile(fpSharedInfo);
-			::CloseHandle(fFileMapping);
-		}
-	}
-}
-
 template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete();
 
 // FUNCTION: STARFLEETOP 0x005447d0
@@ -159,6 +250,15 @@ tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate()
 	return pClass;
 }
 
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x005448b9
+template<>
+void tClassAllocator<tServCharacter>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
+}
+
 // MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"
@@ -196,7 +296,6 @@ tAccessPointer_005448f0::~tAccessPointer_005448f0()
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
-#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DataStore/DataStoreInput.h"

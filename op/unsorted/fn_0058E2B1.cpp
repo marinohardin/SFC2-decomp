@@ -5,6 +5,7 @@
 
 // MATCH-ONLY: 0x0058ea51 sets no unwind state around the copy of its result (see tCurrentTime.h).
 #define FN_0058EA51_NOTHROW_COPY
+#define TSTORESSTATE_ITEM_RATE_SETTERS	// MATCH-ONLY: for 0x0058e5de (see tStoresState.h)
 #include "Common/Thread/Optex.h"
 #include <set>
 #include <vector>
@@ -82,6 +83,10 @@ inline void tOptex::Leave() throw()
 #include "unsorted/fn_0058d7fa_owner.h"
 #include "unsorted/fn_005cf073_owner.h"
 #include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+#include "unsorted/fn_0058b434_owner.h"
+#include "unsorted/tStoresState__tFighterInfo.h"
+#include "unsorted/fn_00452a47_owner.h"
+#include "unsorted/fn_0055a62f_tree.h"
 
 // HYPOTHESIS: fn_005d481f returns the server settings; name not known.
 tSettings* fn_005d481f();
@@ -133,6 +138,54 @@ void fn_0058eab0_owner::fn_0058e3fd( std::vector< tShip >& ships, std::map< nDat
 			classRate = ( (std::vector< float >&)classRates )[ classType ];
 		}
 		rates[ ship->GetID() ] = classRate * tradeInRate * difficultyRate;
+	}
+}
+
+// The rates of each ship's stores: the settings' rates by the difficulty's, and the cost of each fighter
+// the ship can carry.
+// HYPOTHESIS: the map is keyed by the ships' IDs and holds tStoresState::tItemRates; the header's
+// parameter type is the one the callers pass.
+// MATCH-ONLY: the casts name the map's folded functions and the fighters' push_back as claimed.
+// FUNCTION: STARFLEETOP 0x0058e5de
+void fn_0058eab0_owner::fn_0058e5de( std::vector< tShip >& ships, std::map< std::string, float >& rates )
+{
+	tOptex::tGuard guard( &m_b8 );
+	std::stringstream key;
+	float difficultyRate;
+	float missilesRate;
+	float fightersRate;
+	float shuttlesRate;
+	float marinesRate;
+	float minesRate;
+	float sparePartsRate;
+
+	key << "Economy/Cost/Difficulty/" << (long)fn_0058eab0();
+	fn_005d481f()->GetValue( key.str(), &difficultyRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/Missiles", &missilesRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/Fighters", &fightersRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/Shuttles", &shuttlesRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/Marines", &marinesRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/Mines", &minesRate );
+	fn_005d481f()->GetValue( "Economy/Cost/Ship/SupplyDock/SpareParts", &sparePartsRate );
+
+	( (fn_0055a62f_tree&)rates ).fn_0055a5c9();
+	for( std::vector< tShip >::iterator ship = ships.begin(); ship != ships.end(); ++ship )
+	{
+		tStoresState::tItemRates itemRates;
+		itemRates.fn_004513b4( 1, missilesRate * difficultyRate );
+		itemRates.fn_004513b4( 2, fightersRate * difficultyRate );
+		itemRates.fn_004513b4( 3, shuttlesRate * difficultyRate );
+		itemRates.fn_004513c3( 0, marinesRate * difficultyRate );
+		itemRates.fn_004513c3( 1, minesRate * difficultyRate );
+		itemRates.fn_004513c3( 2, sparePartsRate * difficultyRate );
+
+		std::vector< tFighterSpecEntry > fighters;
+		( (fn_0058b434_owner*)m_d0 )->fn_0058c202( *ship, fighters );
+		for( std::vector< tFighterSpecEntry >::iterator fighter = fighters.begin(); fighter != fighters.end(); ++fighter )
+		{
+			( (fn_00452a47_owner*)&itemRates.m48 )->fn_00452a47( (int)&tStoresState::tFighterInfo( fighter->field_10, fighter->field_38 ) );
+		}
+		( (fn_0055a62f_tree&)rates ).fn_0055a54c( ship->GetID() ) = itemRates;
 	}
 }
 

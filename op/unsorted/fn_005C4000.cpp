@@ -130,18 +130,18 @@ float fn_005c4319_Holder::FUN_005c4319()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the int
-// value read under the lock at offset 0x30c.
-class fn_005c4342_Holder
-{
-public:
-	int FUN_005c4342();
+#include "unsorted/fn_005c4342_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x30c - 4 - sizeof(tOptex)];
-	int		m30c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4342
 int fn_005c4342_Holder::FUN_005c4342()
@@ -152,18 +152,18 @@ int fn_005c4342_Holder::FUN_005c4342()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the int
-// value read under the lock at offset 0x310.
-class fn_005c4362_Holder
-{
-public:
-	int FUN_005c4362();
+#include "unsorted/fn_005c4362_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x310 - 4 - sizeof(tOptex)];
-	int		m310;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4362
 int fn_005c4362_Holder::FUN_005c4362()
@@ -174,18 +174,18 @@ int fn_005c4362_Holder::FUN_005c4362()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the int
-// value read under the lock at offset 0x314.
-class fn_005c4382_Holder
-{
-public:
-	int FUN_005c4382();
+#include "unsorted/fn_005c4382_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x314 - 4 - sizeof(tOptex)];
-	int		m314;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4382
 int fn_005c4382_Holder::FUN_005c4382()
@@ -196,18 +196,18 @@ int fn_005c4382_Holder::FUN_005c4382()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the int
-// value read under the lock at offset 0x318.
-class fn_005c43a2_Holder
-{
-public:
-	int FUN_005c43a2();
+#include "unsorted/fn_005c43a2_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x318 - 4 - sizeof(tOptex)];
-	int		m318;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c43a2
 int fn_005c43a2_Holder::FUN_005c43a2()
@@ -218,18 +218,18 @@ int fn_005c43a2_Holder::FUN_005c43a2()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the int
-// value read under the lock at offset 0x31c.
-class fn_005c43c2_Holder
-{
-public:
-	int FUN_005c43c2();
+#include "unsorted/fn_005c43c2_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x31c - 4 - sizeof(tOptex)];
-	int		m31c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c43c2
 int fn_005c43c2_Holder::FUN_005c43c2()
@@ -240,36 +240,36 @@ int fn_005c43c2_Holder::FUN_005c43c2()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the int
-// value read under the lock at offset 0x320.
-class fn_005c43e2_Holder
-{
-public:
-	int FUN_005c43e2();
+#include "unsorted/fn_005c43e2_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x320 - 4 - sizeof(tOptex)];
-	int		m320;
-	int		m324;
-	int		m328;
-	int FUN_005c4402();
-	int		m32c;
-	int FUN_005c4422();
-	int FUN_005c4442();
-	char	pad2[0x33c - 0x330];
-	int		m33c;
-	int FUN_005c4482();
-	int FUN_005c44a2();
-	int FUN_005c44c2();
-	int FUN_005c44e2(int param_1);
-	int		m340;
-	int		m344;
-	float	m348;
-	int		m34c;
-	float FUN_005c450c();
-	int FUN_005c4462();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c43e2
 int fn_005c43e2_Holder::FUN_005c43e2()
@@ -389,18 +389,18 @@ float fn_005c4535_Holder::FUN_005c4535()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float value read under the lock sits at
-// offset 0x488.
-class fn_005c455e_Holder
-{
-public:
-	float FUN_005c455e();
+#include "unsorted/fn_005c455e_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x488 - 4 - sizeof(tOptex)];
-	float	m488;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c455e
 float fn_005c455e_Holder::FUN_005c455e()
@@ -675,18 +675,18 @@ float fn_005c471d_Holder::FUN_005c471d()
 	return value;
 }
 
-// HYPOTHESIS: the owning class is not recovered; the float read under the lock sits at
-// offset 0x334.
-class fn_005c4746_Holder
-{
-public:
-	float FUN_005c4746();
+#include "unsorted/fn_005c4746_Holder.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x334 - 4 - sizeof(tOptex)];
-	float	m334;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4746
 float fn_005c4746_Holder::FUN_005c4746()

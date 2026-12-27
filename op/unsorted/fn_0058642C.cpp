@@ -63,13 +63,13 @@ inline void tOptex::Leave() throw()
 
 
 
-// HYPOTHESIS: the 0x620-byte object built at the call site; the symbol table calls its constructor
-// (0x0057727b) the tMemberCallback of nAsyncMissionProcedures::tChooseMission. Real name and header unknown.
-class fn_0057727b_callback {
-public:
-	fn_0057727b_callback( void* a, void* owner );
-	char pad00[0x620];
-};
+#include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
+// The class is in unsorted/nAsyncMissionProcedures__tChooseMission.h; empty lines keep the line numbers.
+
+
+
+
+
 
 #include "unsorted/nAsyncMissionProcedures__tForfeitCharacter.h"
 // The class is in unsorted/nAsyncMissionProcedures__tForfeitCharacter.h; empty lines keep the line numbers.

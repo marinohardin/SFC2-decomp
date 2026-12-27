@@ -96,7 +96,7 @@ extern const char g_0085912c[];
 // tAISeekingWeaponDefenseOfficer 0x1b8, tAIHitAndRunOfficer 0x3c, tAITBombOfficer 0x4c,
 // tAIHETOfficer 0x24, tAICloakOfficer 0x70, tAIFighterOfficer 0x1c, tAIPlanetKillerOfficer
 // 0x14, tAIShuttleOfficer 0x20; tExtraEnergyRequest is 0x8 (tEnergyRequest's virtual table and
-// float). Their members are not declared yet.
+// float). Members nothing names yet are raw bytes, so that each class has its size.
 class tAITransportOfficer : public tAIOfficer
 {
 public:
@@ -152,18 +152,21 @@ public:
 	virtual void vfunction2(int *param_1, int param_2); // 0x00515397
 	virtual void vfunction2(); // 0x005155bf: overrides tEnergyRequest's slot 2.
 	virtual float vfunction3_for_tExtraEnergyRequest();
+	char field_0x1c[0x34];                  // +0x1c tAIECCMOfficer.cpp reads it by offset
 };
-class tAITractorOfficer : public tAIOfficer, public tExtraEnergyRequest
+class tAITractorOfficer: public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITractorOfficer(int aShipID);
+	virtual void vfunction2(int *param_1, int param_2); // 0x0051b718
 	virtual void vfunction6();
 	virtual void vfunction7();
 	virtual void vfunction2(); // 0x0051bb69: overrides tEnergyRequest's slot 2.
 	virtual bool fn_005240fa(float amount);
 	virtual float vfunction6_for_tExtraEnergyRequest();
+	char field_0x1c[0x1c];                  // +0x1c tAITractorOfficer.cpp reads it by offset
 };
-class tAIRepairOfficer : public tAIOfficer
+class tAIRepairOfficer: public tAIOfficer
 {
 public:
 	tAIRepairOfficer(int aShipID);
@@ -177,8 +180,9 @@ public:
 	virtual void vfunction2(int *param_1, int param_2);
 	virtual bool vfunction3();
 	virtual bool fn_005240fa(float amount);
+	char field_0x1c[0x19c];                 // +0x1c tAISeekingWeaponDefenseOfficer.cpp reads it by offset
 };
-class tAIHitAndRunOfficer : public tAITransportOfficer, public tExtraEnergyRequest
+class tAIHitAndRunOfficer: public tAITransportOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIHitAndRunOfficer(int aShipID);
@@ -216,10 +220,11 @@ public:
 	virtual void vfunction2(int *param_1, int param_2); // 0x00517f6e
 	// HYPOTHESIS: whether the officer takes over; 0x0051e613 then skips the selector search.
 	bool fn_0051819f();
-	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
-	// constructor's partial score (10.02% to 9.98%). As 0x00517f6e uses them: +0x14 and +0x18
-	// float, +0x1c bool (HYPOTHESIS: the officer takes over), +0x20 float; the object is 0x24
-	// bytes.
+	// As 0x00517f6e uses them, by offset.
+	float field_0x14;                       // +0x14
+	float field_0x18;                       // +0x18
+	bool field_0x1c;                        // +0x1c HYPOTHESIS: the officer takes over
+	float field_0x20;                       // +0x20
 };
 class tAICloakOfficer : public tAIOfficer
 {
@@ -234,11 +239,9 @@ public:
 	void fn_00514bd7(char param_1);
 	void fn_00514bea(int aValue); // HYPOTHESIS: takes one value; tAICaptain's 0x0051f16e forwards its argument.
 	bool fn_00514d8e(); // HYPOTHESIS: whether to cloak; 0x00514c16 tests its result.
-	// MATCH-ONLY: only tAICloakOfficer.cpp declares the members: declared for every unit they lower
-	// tAICaptain's constructor's partial score (10.02% to 9.98%). The object is 0x70 bytes.
+	// The object is 0x70 bytes, as tAICaptain's constructor allocates it.
 	// HYPOTHESIS: the members' meanings, by their use in the constructor (0x00514ad8), 0x00514c16
 	// and 0x00514d8e; the last two read them by offset or through a view.
-#if defined( tAICloakOfficer_members )
 	bool field_0x14;                        // +0x14 the cloak is on
 	float field_0x18;                       // +0x18
 	float field_0x1c;                       // +0x1c
@@ -248,7 +251,6 @@ public:
 	tObject_005237dc *field_0x2c;           // +0x2c
 	unsigned char field_0x30;               // +0x30 the number of weapons
 	class tBaseWeapon *field_0x34[15];      // +0x34
-#endif
 };
 class tAIFighterOfficer : public tAIOfficer
 {
@@ -257,10 +259,10 @@ public:
 	virtual void vfunction2(int *param_1, int param_2); // 0x00515a29
 	// HYPOTHESIS: slot 3 (0x00515bab): whether the ship's shuttle bay counts anything in its four entries.
 	virtual bool vfunction3();
-	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
-	// constructor's partial score (10.02% to 9.98%). As 0x00515a29 uses them: +0x14 bool[4]
-	// (HYPOTHESIS: one flag for each of the bay's four entries, set once it has its order),
-	// +0x18 bool (HYPOTHESIS: the four flags have been cleared); the object is 0x1c bytes.
+	// As 0x00515a29 uses them, by offset.
+	// HYPOTHESIS: one flag for each of the bay's four entries, set once it has its order.
+	bool field_0x14[4];                     // +0x14
+	bool field_0x18;                        // +0x18 HYPOTHESIS: the four flags have been cleared
 };
 class tAIPlanetKillerOfficer : public tAIOfficer
 {
@@ -367,6 +369,13 @@ public:
 	char field_0x3a44;                      // +0x3a44
 	char field_0x3a45;                      // +0x3a45
 };
+// The sizes tAICaptain's constructor allocates.
+typedef char tAIECCMOfficer_size_check[ sizeof( tAIECCMOfficer ) == 0x50 ? 1 : -1 ];
+typedef char tAITractorOfficer_size_check[ sizeof( tAITractorOfficer ) == 0x38 ? 1 : -1 ];
+typedef char tAISeekingWeaponDefenseOfficer_size_check[ sizeof( tAISeekingWeaponDefenseOfficer ) == 0x1b8 ? 1 : -1 ];
+typedef char tAIHETOfficer_size_check[ sizeof( tAIHETOfficer ) == 0x24 ? 1 : -1 ];
+typedef char tAICloakOfficer_size_check[ sizeof( tAICloakOfficer ) == 0x70 ? 1 : -1 ];
+typedef char tAIFighterOfficer_size_check[ sizeof( tAIFighterOfficer ) == 0x1c ? 1 : -1 ];
 typedef char tAICaptain_size_check[ sizeof( tAICaptain ) == 0x3a48 ? 1 : -1 ];
 
 #endif	// tAICaptain_h

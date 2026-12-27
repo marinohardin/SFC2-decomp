@@ -277,8 +277,9 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	field_0x35fc = g_0090bed4->fn_00522708();
 	fClassification |= 0x1000;
 	fProperties |= 5;
-	memset(field_0x396c, 0, sizeof(field_0x396c));
 	field_0x3a34 = 0;
+	for (int j = 0; j < 13; j++)
+		field_0x396c[j] = 0;
 
 	tAIShieldReinforcementOfficer *shield = new tAIShieldReinforcementOfficer(field_0x88);
 	tAIECMOfficer *ecm = new tAIECMOfficer(field_0x88);
@@ -295,6 +296,7 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	tAIPlanetKillerOfficer *planetKiller = new tAIPlanetKillerOfficer(field_0x88);
 	tAIShuttleOfficer *shuttle = new tAIShuttleOfficer(field_0x88);
 
+	field_0x396c[11] = shield;
 	field_0x396c[0] = ecm;
 	field_0x396c[1] = eccm;
 	field_0x396c[2] = tractor;
@@ -306,7 +308,6 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	field_0x396c[8] = cloak;
 	field_0x396c[9] = fighter;
 	field_0x396c[10] = planetKiller;
-	field_0x396c[11] = shield;
 	field_0x396c[12] = shuttle;
 
 	for (int i = 0; i < 13; i++)
@@ -640,13 +641,11 @@ public:
 	bool fn_00524875();
 };
 
-// The class of the object at 0x0090bf18; empty lines keep the line numbers.
+// The class of the object at 0x0090bf18, and those 0x0051e454 calls through.
 #include "unsorted/tObject_005da4a0.h"
-
-
-
-
-
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tHelmOfficerSystem.h"
+#include "unsorted/fn_0052486f_Owner.h"
 extern tObject_005da4a0 g_0090bf18;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -655,10 +654,12 @@ extern bool g_0096ea14;
 
 // HYPOTHESIS: the per-frame update; it waits until the time at 0x3a40 is old enough, then
 // updates the power object, the officers and the helm officer.
+// MATCH-ONLY: start; the copy puts the store of now after the pushes (98.36% without it).
 // FUNCTION: STARFLEETOP 0x0051e454
 void tAICaptain::vfunction3()
 {
-	double now = g_00c7c148;
+	double start = g_00c7c148;
+	double now = start;
 	if (!g_0090bf18.fn_005da4a0())
 	{
 		if (field_0x3a40)
@@ -669,7 +670,7 @@ void tAICaptain::vfunction3()
 		return;
 	if (!fIsAlive)
 		return;
-	if (field_0x88 == gObject_008e1060.fn_00525081())
+	if (field_0x88 == ((tObject_00525081 *)&gObject_008e1060)->fn_00525081())
 		return;
 	if (field_0x35f8)
 		return;
@@ -679,7 +680,7 @@ void tAICaptain::vfunction3()
 		field_0xd4.fn_00523c41(0);
 	fn_0051fa3c();
 	double next = g_0090bef0;
-	if (!field_0x35fc->fn_00524875())
+	if (!((fn_0052486f_Owner *)field_0x35fc)->fn_00524875())
 		return;
 	if (g_0096ea14)
 		g_0096ea14 = false;
@@ -687,7 +688,7 @@ void tAICaptain::vfunction3()
 	fn_0051f1ed();
 	fn_0052008f();
 	fn_0051f602();
-	tObject_0042496f *ship = ((tObject_0042496f *)gObject_008e1060.fn_0042496f(field_0x88));
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(field_0x88);
 	if (ship)
 	{
 		if (ship->vfunction63() == 0.0 &&
@@ -703,7 +704,7 @@ void tAICaptain::vfunction3()
 	{
 		tObject_0043c0f2 *object = ship->field_0xad4->vfunction80();
 		if (object)
-			result = object->fn_0043bfc1();
+			result = (iTruth)((tHelmOfficerSystem *)object)->fn_0043bfc1();
 	}
 	if (!result)
 		field_0x3810.fn_005169e0(field_0x35c8.field_0x4, field_0x35c8.field_0x8);
@@ -1925,31 +1926,31 @@ void tAICaptain::fn_0051fce4()
 // records the harness reads for the constructor's annotation.
 #include "tMissionMap.h"
 
-// HYPOTHESIS: differs only at 0x0051ff28, where the original widens here.x before size.x and this
-// build does the reverse. Tried without effect: -here.x + size.x, distance set before edge, and
-// here.x for distance in the first test, -(here.x - size.x), here.x in an int local, edge.x set from
-// distance. Worse: distance on the left of the second, edge first, distance first in the second
-// block. A const reference for here gives the original's order at 0x0051ff28, but then widens here.y
-// before size.y is loaded at 0x0051ff43 (96.54%).
+// MATCH-ONLY: from is a second name for here, used for x and never for y. Read through the
+// reference, x is widened before size.x at 0x0051ff28, as in the original; with here.x the order is
+// reversed (99.48%). With y read through it too, here.y is widened before size.y is loaded at
+// 0x0051ff43 (96.54%). The reference in the second test alone changes nothing.
+//
 // FUNCTION: STARFLEETOP 0x0051feca
 tPoint3 tAICaptain::fn_0051feca(tObject_0042496f *aShip)
 {
 	tMapPoint size = tMissionMap::mGetMapDimension();
 	tMapPoint here = g_0090b734->m3DToMapPoint(aShip->fn_00422cba());
-	tMapPoint edge = here;
+	const tMapPoint &from = here;
+	tMapPoint edge = from;
 	edge.x = -1;
-	short distance = here.x;
+	short distance = from.x;
 	if (here.y < distance)
 	{
 		edge.y = -1;
-		edge.x = here.x;
+		edge.x = from.x;
 		distance = here.y;
 	}
-	if (size.x - here.x < distance)
+	if (size.x - from.x < distance)
 	{
 		edge.x = size.x;
 		edge.y = here.y;
-		distance = size.x - here.x;
+		distance = size.x - from.x;
 	}
 	if (size.y - here.y < distance)
 	{

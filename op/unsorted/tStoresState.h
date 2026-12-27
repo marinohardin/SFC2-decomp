@@ -140,6 +140,11 @@ public:
 		double fn_004513a9( long index );
 		void fn_004513b4( long index, double value );
 		void fn_004513c3( long index, double value );
+#ifdef TSTORESSTATE_ITEM_RATE_SETTERS	// MATCH-ONLY: for the unit that calls them, unsorted/fn_0058E2B1.cpp
+		// The implicit assignment (0x0055a352), declared so that the unit calls the copy claimed in
+		// unsorted/fn_0055A000.cpp and emits none.
+		tItemRates& operator=( const tItemRates& source );
+#endif
 		// Finds a fighter by name, steps by -1, 0 or 1 to a neighbour in the list (it wraps) and
 		// writes that one's name and value back.
 		bool fn_004513d2( std::string& name, long* value, long step );

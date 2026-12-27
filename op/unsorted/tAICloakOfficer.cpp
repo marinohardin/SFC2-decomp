@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#define tAICloakOfficer_members	// MATCH-ONLY: see the class
+
 #include "unsorted/tAICaptain.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
