@@ -29,6 +29,17 @@ struct fn_0072dd20_entry
 #endif
 };
 
+// MATCH-ONLY: the unit of the destructor (0x0072d800), which expands ~tOptex for one member, names
+// another type of the same size here (unsorted/fn_00429a18_guard.h).
+#ifndef MESSAGE_CACHE_OPTEX
+#define MESSAGE_CACHE_OPTEX tOptex
+#endif
+// MATCH-ONLY: that unit also names the smart pointer at +0xe0. As the pointer, it swaps two
+// instructions of the constructor (0x0072d730), which sees the same four bytes.
+#ifndef MESSAGE_CACHE_ADDRESS
+#define MESSAGE_CACHE_ADDRESS int32
+#endif
+
 // HYPOTHESIS: only the members the rebuilt functions need. The base is the class the directory's
 // slot 28 (0x00728f60) casts from; slots 0 to 10 are its.
 namespace nSwitch { class tMessageCache : public tDataHandler
@@ -52,10 +63,11 @@ namespace nSwitch { class tMessageCache : public tDataHandler
 
 	protected:
 		// The members as the constructor builds them; the size is the allocation's (0x00729c1b).
-		// HYPOTHESIS: +0xe0 is a 4-byte integer.
-		tOptex	fb4;	// held while 0x0072dd20 locks the messages
+		// +0xe0 is the address that replaced the one the messages were sent to: the destructor
+		// releases it and slot 5 sends to it. HYPOTHESIS: tSmartPtr or its base.
+		MESSAGE_CACHE_OPTEX	fb4;	// held while 0x0072dd20 locks the messages
 		tSingleAccessWrapper< std::vector< fn_0072dd20_entry > >	fc8;
-		int32	fe0;
+		MESSAGE_CACHE_ADDRESS	fe0;
 	};
 
 };
