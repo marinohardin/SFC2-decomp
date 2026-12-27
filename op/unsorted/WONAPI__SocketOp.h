@@ -106,6 +106,9 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	{
 	public:
 		SocketOp( long param_1 );	// 0x005d7fc3
+#ifdef WONAPI_SOCKETOP_DTOR_DECLARED	// MATCH-ONLY: for a unit that must not emit the implicit one
+		virtual ~SocketOp();	// 0x005d7d05
+#endif
 
 	protected:
 		// HYPOTHESIS: the types and meaning of the members; only the constructor's stores are known.
@@ -160,13 +163,18 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
+#ifdef WONAPI_SOCKETOP_DTOR_DECLARED	// MATCH-ONLY: as in SocketOp
+		virtual ~RecvBytesOp();	// 0x005d7c9c
+#endif
 
 	private:
 		WriteBuffer field_54;
 		SmartPtr< fn_0046de63_Object > field_68;
-		char field_6c[ 0x78 - 0x6c ];
+		// HYPOTHESIS: the types of the plain members; only the constructor's stores are known. They
+		// stay arrays because more declarations here move two reloads in 0x005d6617.
+		long field_6c[ 3 ];
 		std::string field_78;
-		char field_88[ 0x90 - 0x88 ];
+		char field_88[ 0x90 - 0x88 ];	// a flag, and a long at +0x8c
 		SmartPtr< fn_0046de63_Object > field_90;
 		char field_94[ 0x9c - 0x94 ];
 	};

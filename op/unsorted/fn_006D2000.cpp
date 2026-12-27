@@ -62,13 +62,13 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d2920(const value_type& _V)
 
 
 
-class tObject_006d2b30
-{
-public:
-	std::list<tElement_006dbc40>::iterator fn_006d2b30( std::list<tElement_006dbc40>::iterator where );
+#include "unsorted/tObject_006d2b30.h"
 
-	std::list<tElement_006dbc40> mList;
-};
+
+
+
+
+// The class is in the header above; empty lines keep the line numbers.
 
 // FUNCTION: STARFLEETOP 0x006d2b30
 std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<tElement_006dbc40>::iterator where )
