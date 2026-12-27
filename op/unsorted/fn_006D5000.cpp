@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XTREE_OUT_OF_LINE_ERASE	// MATCH-ONLY: the trees' single-element erases are called, never emitted here
 #define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: 0x006d5920 calls the game's std::wstring::erase (0x0055d0ee)
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: and its std::wstring::_Grow (0x0046eb99)
 #define WONAPI_COMPLETIONBASE_EXPANDED
