@@ -51,7 +51,11 @@ public:
 inline fn_006ee740_result::~fn_006ee740_result()
 {
     if (m00)
+#ifdef FN_006EE3D0_RESULT_EXPANDED	// MATCH-ONLY: for the unit whose original expands the release
+        fn_006ee3d0_result::release(m00);
+#else
         m00->FUN_0046de63();
+#endif
 }
 
 // HYPOTHESIS: an object 0x006ed560 (763 bytes, in the SDK's code) fills from a byte buffer

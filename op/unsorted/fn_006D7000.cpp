@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #include <list>
 #include <time.h>
 
@@ -10,10 +12,32 @@
 #define FN_006EE3D0_RESULT_EXPANDED
 #include "unsorted/fn_006d43f0_object.h"
 #include "unsorted/fn_006d4450_object.h"
+#include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/fn_006ed560_object.h"
 #include "unsorted/fn_006eedf0_owner.h"
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_0046de28_object.h"
+
+// MATCH-ONLY: the value of npos, known to the compiler here: the exe has the literal -1 where VC6 reads
+// the header's npos from memory. selectany, as the header's own definition is.
+template<> __declspec( selectany ) const std::string::size_type std::string::npos = (std::string::size_type)-1;
+
+// MATCH-ONLY: the library's _Tidy, stepping a pointer of its own back to the count byte, as in
+// fn_006D5000.cpp: 0x006d7fd0 keeps that pointer in the register it read the buffer into, which the
+// header's form does not.
+template<> inline void std::string::_Tidy( bool _Built )
+{
+	unsigned char* p = (unsigned char*)_Ptr;
+	if( _Built && p != 0 )
+	{
+		--p;
+		if( *p == 0 || *p == _FROZEN )
+			allocator.deallocate( (char*)p, _Res + 2 );
+		else
+			--*p;
+	}
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
 
 // HYPOTHESIS: an object with an expiry, taken from the one at +8 and shortened by +0x1c0, and a
 // second one at +0x10; the names, and the class of the member at +0x18 beyond its flag, are unknown.
@@ -99,12 +123,13 @@ class fn_006d7a50_owner
 {
 public:
 	int fn_006d7a50( tRef_006e15b0& message );
+	int fn_006d7c70( tRef_006e15b0& message );
 
 	char	m_00[ 0x8 ];
 	int	field_08;	// HYPOTHESIS: the kind: 0 and 3 leave a message as it is, 1 numbers it
 	unsigned char	field_0c;	// the size of the length in front of a message
 	unsigned short	field_0e;
-	char	m_10[ 0x2 ];
+	unsigned short	field_10;	// the number of the last message taken apart by 0x006d7c70
 	unsigned short	field_12;	// the number of the last message
 	fn_006ed560_object	field_14;
 	int	field_10c8;	// when it was last used
@@ -144,6 +169,67 @@ int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
 	return 0;
 }
 
+// The way back: replaces a keyed message by the plain one. The first byte is the kind of message;
+// 4, 6 and 8 put a byte of their own in front of the result. Kind 1 of session checks the word at
+// +0x0e and the number in front of the data.
+// HYPOTHESIS: the reader's first dword is its position and its second the start of the data.
+// HYPOTHESIS: not exact: the instructions agree to the end of the catch block, but the scorer knows
+// the callee 0x006e33f0 under a library's name as well as under the claimed one, and it takes the
+// switch's tables, which follow the function in the original too, as extra.
+// FUNCTION: STARFLEETOP 0x006d7c70
+int fn_006d7a50_owner::fn_006d7c70( tRef_006e15b0& message )
+{
+	field_10c8 = time( 0 );
+	try
+	{
+		if( field_08 == 0 || field_08 == 3 )
+			return 0;
+		WONAPI::fn_006e16c0_object buffer( message.mPtr ? message.mPtr->m08 : 0, message.mPtr ? message.mPtr->m0c : 0 );
+		fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+		WONAPI::WriteBuffer out( 0 );
+		switch( reader.fn_006e19b0() )
+		{
+		case 2:
+		case 12:
+			break;
+		case 4:
+			reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33f0( 3 );
+			break;
+		case 6:
+			reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33f0( 5 );
+			break;
+		case 8:
+			reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33f0( 7 );
+			break;
+		default:
+			return 0;
+		}
+		bool numbered = field_08 == 1;
+		if( numbered && (unsigned short)reader.fn_006e19c0() != field_0e )
+			return 100069;
+		fn_006ee740_result result = field_14.fn_006ee740( (const unsigned char*)reader.m04 + (unsigned long)reader.m00,
+			reader.m08 - (unsigned long)reader.m00 );
+		if( !result.m00 )
+			return 100070;
+		if( numbered )
+		{
+			if( (unsigned long)result.m00->m0c < 2 )
+				return 100071;
+			if( ++field_10 != *(const unsigned short*)result.m00->m08 )
+				return 100072;
+			reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33b0( (const char*)result.m00->m08 + 2, result.m00->m0c - 2 );
+		}
+		else
+			reinterpret_cast< tObject_006e3240& >( out ).FUN_006e33b0( (const void*)result.m00->m08, result.m00->m0c );
+		message = reinterpret_cast< tObject_006e3240& >( out ).FUN_006e3570();
+		return 0;
+	}
+	catch( ... )
+	{
+		return 100073;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x006d7fa0
 fn_0046de28_object::fn_0046de28_object()
 	: m10( 0 ), m14( 0 )
@@ -164,4 +250,15 @@ public:
 void fn_006d7fc0_owner::fn_006d7fc0()
 {
 	m_14 = 0;
+}
+
+// Names the object, after clearing its flag.
+// HYPOTHESIS: 0x006d7fc0 is a member of this class; the cast calls it where it is claimed.
+// HYPOTHESIS: not exact: one instruction. Before the copy the original tests the source's buffer
+// against itself (test esi, esi); here it is compared with the zero that edi still holds.
+// FUNCTION: STARFLEETOP 0x006d7fd0
+void fn_0046de28_object::fn_006d7fd0( const std::string& name )
+{
+	reinterpret_cast< fn_006d7fc0_owner* >( this )->fn_006d7fc0();
+	m00 = name;
 }
