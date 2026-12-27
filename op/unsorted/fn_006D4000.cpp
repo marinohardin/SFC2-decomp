@@ -7,6 +7,8 @@
 #include <new>
 #include <time.h>
 #include <windows.h>
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006e19b0_object.h"
 
 // HYPOTHESIS: the _Min of a tree, as 0x00672510: a node starts with its left pointer and has its
 // nil flag at +0x15; the node's value type is not known.
@@ -85,6 +87,9 @@ public:
 // HYPOTHESIS: a shared block of bytes and a position in it; the members' names.
 struct fn_006d43f0_block
 {
+	const void* data() const { return m_08; }
+	long size() const { return m_0c; }
+
 	char m_00[ 0x8 ];
 	char* m_08;
 	int m_0c;
@@ -97,12 +102,61 @@ public:
 	unsigned int used() const { return field_08 ? field_0c : 0; }
 	char* current() const { return field_08 ? field_08->m_08 + field_0c : 0; }
 	unsigned int left() const { return field_08 ? field_08->m_0c - field_0c : 0; }
+	bool fn_006d4340();
 	void fn_006d43f0( fn_006efb00_object* target );
 
-	char m_00[ 0x8 ];
+	// HYPOTHESIS: the second slot takes the block apart and says whether it could.
+	virtual void fn_vfunction0();
+	virtual bool fn_vfunction1( WONAPI::fn_006e16c0_object& buffer );
+
+	char m_04[ 0x4 ];
 	fn_006d43f0_block* field_08;
 	unsigned short field_0c;
+	char m_0e[ 0x18 - 0xe ];
+	bool field_18;
 };
+
+// MATCH-ONLY: never called; for 0x006d4340. VC6 ends the first function of a unit that has an
+// exception frame with a jump to the shared tail, and the later ones with a copy of it, as the
+// original does. To be deleted when a function with a frame is written above it.
+void fn_006d4340_frame( fn_006efb00_object* target )
+{
+	try
+	{
+		target->fn_006efb00( 0, 0, 0, 0 );
+	}
+	catch( ... )
+	{
+	}
+}
+
+// Takes the block apart; it is valid when that worked and left bytes behind the position reached.
+// HYPOTHESIS: not exact: the 0x88 bytes to the end of the catch block agree; the analysis lists
+// the code after it (0x006d43c8) as a function of its own, so the rest is not compared.
+// FUNCTION: STARFLEETOP 0x006d4340
+bool fn_006d43f0_object::fn_006d4340()
+{
+	bool valid = false;
+	if( field_08 )
+	{
+		try
+		{
+			WONAPI::fn_006e16c0_object buffer( field_08->data(), field_08->size() );
+			valid = fn_vfunction1( buffer );
+			if( valid )
+			{
+				field_0c = (unsigned short)reinterpret_cast< fn_006e19b0_object& >( buffer ).m00;
+				if( reinterpret_cast< fn_006e19b0_object& >( buffer ).m08 <= field_0c )
+					valid = false;
+			}
+		}
+		catch( ... )
+		{
+		}
+	}
+	field_18 = valid;
+	return field_18;
+}
 
 // Passes the block, split at the position, to the target.
 // HYPOTHESIS: not exact: the original tests the block once for the first two arguments and keeps

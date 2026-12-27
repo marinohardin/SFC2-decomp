@@ -13,13 +13,24 @@
 #include "unsorted/fn_006d3ad0_Tree.h"
 #include "unsorted/fn_006e3730_object.h"
 #include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/fn_006e7f40_object.h"
+#include "unsorted/fn_006cf2d0_object.h"
 
 // Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
-// functions and is called on an operation's socket); the parameter's and the result's types.
+// functions and is called on an operation's socket), and so are the three that 0x006d1ad0 calls;
+// the parameters' and the results' types; the member at +0x20 is the system's socket.
 namespace WONAPI { class AsyncSocket
 	{
 	public:
+		AsyncSocket( bool flag );	// 0x006cdb50
 		int fn_006cde10( tRef_006e15b0& message );
+		long fn_006cdf90();
+		int fn_006ce1e0( int a1, int a2 );
+		int fn_006ce330( const fn_006cf290_object& address );
+
+		char field_00[ 0x20 ];
+		unsigned int field_20;
+		char field_24[ 0x4c - 0x24 ];
 	};
 }
 
@@ -217,6 +228,114 @@ public:
 void fn_006d1700_tree::fn_006d1700()
 {
 	destroy();
+}
+
+// HYPOTHESIS: a member that makes and deletes its critical section.
+class fn_006d1ad0_section
+{
+public:
+	fn_006d1ad0_section() { ::InitializeCriticalSection( &m_section ); }
+	~fn_006d1ad0_section() { ::DeleteCriticalSection( &m_section ); }
+
+	CRITICAL_SECTION m_section;
+};
+
+// Names from the exe's RTTI; 0x006d1ad0 stores both vftables. HYPOTHESIS: the members.
+namespace WONAPI { class SocketThread : public WONAPI::Thread
+	{
+	public:
+		SocketThread() {}
+		virtual ~SocketThread();	// 0x006d1f80 deletes through it
+
+		fn_006d1ad0_section field_18;
+	};
+}
+
+// HYPOTHESIS: a 0x14-byte value with the constructor 0x006d1e90 and the destructor 0x006d1eb0.
+class fn_006d1e90_object
+{
+public:
+	fn_006d1e90_object();
+	~fn_006d1e90_object();
+
+	char m_00[ 0x14 ];
+};
+
+// HYPOTHESIS: an array that grows; its constructor is 0x006d1e50, its destructor 0x006d2a20.
+template< class T > class fn_006d1e50_array
+{
+public:
+	fn_006d1e50_array();
+	~fn_006d1e50_array();
+
+	void reserve( int capacity )
+	{
+		if( capacity > m_capacity )
+		{
+			T* old = m_data;
+			T* data = new T[ capacity ];
+			m_data = data;
+			if( m_count )
+				memcpy( data, old, m_count * sizeof( T ) );
+			delete[] old;
+			m_capacity = capacity;
+		}
+	}
+	void add( T value )
+	{
+		if( m_count == m_capacity )
+			reserve( m_capacity * 2 < 0x20 ? 0x20 : m_capacity * 2 );
+		m_data[ m_count ] = value;
+		m_count++;
+	}
+
+	T* m_data;
+	unsigned int m_count;
+	int m_capacity;
+};
+
+// HYPOTHESIS: as the array above, with the destructor 0x006d1e60.
+class fn_006d1e60_array
+{
+public:
+	fn_006d1e60_array();
+	~fn_006d1e60_array();
+
+	void* m_data;
+	unsigned int m_count;
+	int m_capacity;
+};
+
+namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
+	{
+	public:
+		SocketThreadEx();
+		virtual ~SocketThreadEx();	// 0x006d1fa0
+
+		fn_006d1e90_object field_30[ 3 ];
+		fn_006d1e50_array< unsigned int > field_6c[ 3 ];
+		fn_006d1e50_array< void* > field_90[ 3 ];
+		WONAPI::SmartPtr< WONAPI::AsyncSocket > field_b4;
+		fn_006d1e60_array field_b8[ 3 ];
+	};
+}
+
+// Opens a socket connected to itself, the first one the thread waits for.
+// HYPOTHESIS: not exact: every byte agrees, but the symbol table names the arrays' constructor
+// (0x006d1e50) as a library match of its three zeros, tValueCountMap's iterator.
+// FUNCTION: STARFLEETOP 0x006d1ad0
+WONAPI::SocketThreadEx::SocketThreadEx()
+{
+	reinterpret_cast< fn_006e7f40_object& >( field_b4 ).fn_006e7f40( new WONAPI::AsyncSocket( true ) );
+	field_b4.get()->fn_006ce1e0( 0, 0 );
+	field_b4.get()->fn_006ce330( fn_006cf2d0_object( "127.0.0.1", field_b4.get()->fn_006cdf90() ) );
+	for( int i = 0; i < 3; i++ )
+	{
+		field_6c[ i ].reserve( 0x40 );
+		field_90[ i ].reserve( 0x40 );
+	}
+	field_6c[ 0 ].add( field_b4.get()->field_20 );
+	field_90[ 0 ].add( 0 );
 }
 
 // The event starts unset and the thread stopped.

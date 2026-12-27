@@ -92,15 +92,15 @@ public:
 	}
 };
 
-// HYPOTHESIS: a counted pointer's assignment from a plain pointer, shared by the linker between
-// the types it points at.
-class fn_006e7f40_object
-{
-public:
-	void fn_006e7f40( void* object );
+#include "unsorted/fn_006e7f40_object.h"
 
-	void* m_00;
-};
+
+
+
+
+
+
+
 
 // MATCH-ONLY: reaches the operation's protected socket pointer.
 class fn_006d0110_operation : public WONAPI::SocketOp
