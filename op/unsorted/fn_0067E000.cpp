@@ -15,7 +15,7 @@
 #include "unsorted/tBufferStream.h"
 #include "unsorted/fn_00679a30_tree.h"
 #include "unsorted/fn_006791a0_vector.h"
-#define fn_006785c0_STATE_PAIR	// MATCH-ONLY: see the header
+
 #include "unsorted/fn_006785c0_StringVector.h"
 #include "unsorted/fn_0067d9b0_Object.h"
 

@@ -7,13 +7,9 @@
 #include "Tiger/tstring.h"
 
 // MATCH-ONLY: the element's destructors are folded with those of other pairs. 0x0067e430 calls the
-// deleting one (0x006848e0), known by the name of the pair with a tState pointer; its unit sets the switch.
-#ifdef fn_006785c0_STATE_PAIR
+// deleting one (0x006848e0), known by the name of the pair with a tState pointer.
 class tState;
 typedef std::pair<const tString, tState*> fn_006785c0_pair;
-#else
-typedef std::pair<const tString, int> fn_006785c0_pair;
-#endif
 
 // HYPOTHESIS: the original is an instantiated std::vector<tString> member (its clear-and-free
 // code); written here as a plain class because the annotation cannot sit on a template member.

@@ -50,7 +50,7 @@ inline nDataStore::tBuffer::~tBuffer()
 // The first is defined below, the second in unsorted/fn_0042C000.cpp.
 namespace nDataStore
 {
-template<> tOutput& operator<<( tOutput& output, const std::vector< std::string >& value );
+template<> inline tOutput& operator<<( tOutput& output, const std::vector< std::string >& value );
 template<> tOutput& operator<<( tOutput& output, const std::vector< tServCharacter::tShipCache >& value );
 }
 nDataStore::tOutput &fn_0053d6fe( nDataStore::tOutput &output, const fn_0042b0fd_owner &value );

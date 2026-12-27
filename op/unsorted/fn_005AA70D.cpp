@@ -30,6 +30,10 @@ extern "C" int atexit(void (*func)(void));
 #include "unsorted/SharedEnums.h"
 #include <vector>
 
+// MATCH-ONLY: never called; VC6 emits the library string's _Tidy here, so that it is known not to
+// throw when this unit's copy of num_put's do_put( bool ) (0x0041a8b2) is compiled.
+void fn_005aa70d_tidy_use( std::string* text ) { text->~basic_string(); }
+
 // MATCH-ONLY: declared only, so that they are called out of line (0x0053d691, 0x0053e07f, 0x0053f4ea).
 template<> std::vector<nDatabase::tID>::~vector();
 template<> std::vector<nDatabase::tID>::vector( const std::vector<nDatabase::tID>& x );
