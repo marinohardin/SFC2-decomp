@@ -121,15 +121,15 @@ fn_007221c0_owner::~fn_007221c0_owner()
 	fOptex.Leave();
 }
 
-// HYPOTHESIS: the tree's value type is not known; a stand-in of its size (0x8 bytes) stands for it.
-class fn_00722310_elem
-{
-public:
-	int	m_0[2];
-	bool operator<( const fn_00722310_elem & other ) const { return m_0[0] < other.m_0[0]; }
-};
+// The class is in unsorted/fn_00722310_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_00722310_elem.h"
 
-typedef std::set<fn_00722310_elem>::_Imp fn_00722310_tree;
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's _Inc (<xtree>) as an inline specialization, so that the copy below
 // expands it; the header's own is defined out of the class and stays a call.
