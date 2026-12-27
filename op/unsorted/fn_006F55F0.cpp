@@ -32,8 +32,17 @@ void fn_006f55f0_object::fn_006f55f0()
 	}
 }
 
+// MATCH-ONLY: SetDefaultThreadObjectUse, called by address. Slot 1 of tThreadState's vftable
+// (0x007bb20c) holds 0x006f5730, a body the original shares with tAllocatedClass::mSetAllocatorID,
+// the name it is claimed under.
+class fn_006f5730_object
+{
+public:
+	void fn_006f5730( tThreadState::eUse defaultThreadObjectUse );
+};
+
 // FUNCTION: STARFLEETOP 0x006f5640
 tThreadState::tThreadState( eUse defaultThreadObjectUse )
 {
-	SetDefaultThreadObjectUse( defaultThreadObjectUse );
+	reinterpret_cast< fn_006f5730_object* >( this )->fn_006f5730( defaultThreadObjectUse );
 }
