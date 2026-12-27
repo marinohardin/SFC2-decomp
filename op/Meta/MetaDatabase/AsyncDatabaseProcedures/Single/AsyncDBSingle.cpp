@@ -24,12 +24,12 @@ class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOT
 bool __fastcall fn_005c7eac( char* param_1 );	// defined in unsorted/fn_005C7EAC.cpp
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_004859f4_tree.h"	// the increment of the map vfunction62 walks
-//
+#include "unsorted/fn_00571a58_owner.h"	// for AddEval below, the definition of unsorted/fn_00570000.cpp (0x00570317)
 //
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
 // The class and the database it holds are in unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h; empty lines keep the line numbers.
 
-namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; template<> bool tQuery<tPreparedMissions>::operator()( const tPreparedMissions* value ) const; template<> void tQuery<tPreparedMissions>::AddEval( iEvaluator* eval ); }	// defined in unsorted/fn_00570000.cpp
+namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; template<> bool tQuery<tPreparedMissions>::operator()( const tPreparedMissions* value ) const; template<> inline void tQuery<tPreparedMissions>::AddEval( iEvaluator* eval ) { ((fn_00571a58_owner*)&fEvaluators)->fn_00571a69( (int)&eval ); } }	// defined in unsorted/fn_00570000.cpp
 #include "unsorted/c_0054628e.h"
 struct fn_0056ce15_owner : public c_0054628e, public std::unary_function<int, int> {};	// MATCH-ONLY: two bases give its member pointers the size of tShip's, so that vfunction10 can cast one
 #include "unsorted/fn_00557334_map.h"
