@@ -494,16 +494,25 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00708140	nDatabase::tFileDatabaseMgr::tDatabaseInfo::StreamIn	Common/Database/FileDatabaseMgr.cpp	structural	22.707	362	0	
 0x0070b080	nDatabase::operator<<	Common/Database/StreamDatabaseStorage.cpp	structural	95.607	19	0	
 0x0070b740	nDatabase::tStreamDatabaseStorage::CreateFileA	Common/Database/StreamDatabaseStorage.cpp	structural	95.078	10	0	
+0x0070e300	FUN_0070e300	unsorted/fn_0070E300.cpp	reference-only	99.938	1	1	
+0x00713de0	FUN_00713de0	unsorted/fn_00713DA0.cpp	registers	99.851	2	0	
 0x00714380	nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID	unsorted/fn_00714380.cpp	structural	0.000	350	0	
 0x00716f00	nSwitch::tAddress::~tAddress	unsorted/nSwitch__tAddress.cpp	reference-only	99.936	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
 0x007187a0	nSwitch::tAsyncProcedure::~tAsyncProcedure	unsorted/nSwitch__tAsyncProcedure.cpp	reference-only	99.959	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
+0x007198a0	FUN_007198a0	unsorted/fn_007197C0.cpp	structural	56.194	59	0	
 0x0071a5f0	nSwitch::tAsyncDataHandler::tImpl::~tImpl	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	reference-only	99.975	1	2	unnamed: no symbol yet at 0x00719990
 0x0071afa0	FUN_0071afa0	Switch/AsyncDataHandler.cpp	structural	5.648	312	0	
 0x0071b150	FUN_0071b150	Switch/AsyncDataHandler.cpp	structural	22.350	221	0	
 0x0071b2e0	FUN_0071b2e0	Switch/AsyncDataHandler.cpp	structural	0.806	394	0	
 0x0071db50	nSwitch::tInterSwitchConnection::~tInterSwitchConnection	unsorted/nSwitch__tInterSwitchConnection.cpp	reference-only	99.904	3	3	
 0x0071ef80	nSwitch::tSwitchDirectory::~tSwitchDirectory	unsorted/nSwitch__tSwitchDirectory.cpp	reference-only	99.962	1	3	evidence: the source names the table's symbol at 0x004296c8, 0x00702d80 and the scorer knows it elsewhere
+0x0071faa0	FUN_0071faa0	Switch/SwitchDirectory.cpp	reference-only	99.974	1	2	evidence: the source names the table's symbol at 0x004296c8, 0x00726e40 and the scorer knows it elsewhere
+0x0071ff00	FUN_0071ff00	Switch/SwitchDirectory.cpp	structural	74.530	158	0	
+0x00720b30	FUN_00720b30	unsorted/fn_00720000.cpp	reference-only	99.894	3	4	unnamed: no symbol yet at 0x00720ee0
+0x00720d50	FUN_00720d50	unsorted/fn_00720000.cpp	reference-only	99.935	2	2	unnamed: no symbol yet at 0x00722420
+0x00721bd0	FUN_00721bd0	unsorted/fn_00721000.cpp	reference-only	99.965	1	1	
 0x007270e0	nDataStore::tBuffer::~tBuffer	unsorted/nSwitch__tPacket.cpp	reference-only	99.868	1	1	evidence: the source names the table's symbol at 0x00702d80 and the scorer knows it elsewhere
+0x00727a70	FUN_00727a70	unsorted/fn_00727370.cpp	reference-only	99.545	1	1	
 0x00727a90	nSwitch::tObjectDirectory::tObjectDirectory	unsorted/nSwitch__tObjectDirectory.cpp	structural	82.217	46	0	
 0x00728120	nSwitch::tObjectDirectory::vfunction12_for_tDataHandler	Switch/ObjectDirectory.cpp	structural	57.951	200	0	
 0x00728b90	nSwitch::tObjectDirectory::vfunction27_for_tDataHandler	Switch/ObjectDirectory.cpp	reference-only	99.979	1	3	unnamed: no symbol yet at 0x0072a490

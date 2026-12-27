@@ -18190,6 +18190,7 @@ address	size	symbol	source	modes	decorated
 0x0070e2a0	7	tWaitForObject::tResult::TimedOut() const	Common/Thread/WaitForObject.cpp	vc6 guest	?TimedOut@tResult@tWaitForObject@@QBE_NXZ
 0x0070e2b0	7	tWaitForObject::tResult::Ready() const	Common/Thread/WaitForObject.cpp	vc6 guest	?Ready@tResult@tWaitForObject@@QBE_NXZ
 0x0070e2c0	50	tWaitForObject::Wait(void*,int32u)	Common/Thread/WaitForObject.cpp	vc6 guest	?Wait@tWaitForObject@@SA?AVtResult@1@PAXK@Z
+0x0070e300	278	fn_0070e300(std::vector< tThreadEvent* >,bool,int32u)	unsorted/fn_0070E300.cpp	partial	?fn_0070e300@@YA?AVtResult@tWaitForObject@@V?$vector@PAVtThreadEvent@@V?$allocator@PAVtThreadEvent@@@std@@@std@@_NK@Z
 0x0070e4e0	30	tThreadEvent::`scalar deleting destructor'	Common/Thread/ThreadEvent.cpp	vc6	??_GtThreadEvent@@UAEPAXI@Z
 0x0070e500	24	tThreadEvent::~tThreadEvent()	Common/Thread/ThreadEvent.cpp	vc6	??1tThreadEvent@@UAE@XZ
 0x0070e520	4	tThreadEvent::tHandle()	unsorted/fn_0070E520.cpp	vc6 guest	??BtThreadEvent@@QAEPAXXZ
@@ -18286,6 +18287,8 @@ address	size	symbol	source	modes	decorated
 0x00711ef0	421	tCallStack::CompactStack()	Common/Debug/CallStack.cpp	vc6 guest	?CompactStack@tCallStack@@QAEXXZ
 0x007120a0	680	tCallStack::BuildCallStack()	Common/Debug/CallStack.cpp	vc6 guest	?BuildCallStack@tCallStack@@QAEXXZ
 0x00712350	32	CSymbolEngine::scalar_deleting_destructor(unsigned char)	unsorted/CSymbolEngine.cpp	vc6 guest	?scalar_deleting_destructor@CSymbolEngine@@QAEPAXE@Z
+0x00712370	224	fn_00712370(HANDLE,DWORD)	unsorted/fn_00712000.cpp	vc6	?fn_00712370@@YGKPAXK@Z
+0x00712450	495	ConvertAddress(DWORD,char*)	unsorted/fn_00712000.cpp	vc6 guest	?ConvertAddress@@YAKKPAD@Z
 0x00712670	44	nDatabase::tAccessViolationOnNonLockedObject::tAccessViolationOnNonLockedObject(const char*,const char*,int32)	unsorted/fn_00712000.cpp	vc6	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@PBD0J@Z
 0x007126d0	7	tDatabaseStorage::~tDatabaseStorage()	unsorted/nDatabase__tDatabaseStorage.cpp	vc6	??1tDatabaseStorage@nDatabase@@UAE@XZ
 0x007128b0	12	fn_007128b0()	Common/Stats/Stats.cpp	vc6 guest	?fn_007128b0@@YAXXZ
@@ -18312,11 +18315,23 @@ address	size	symbol	source	modes	decorated
 0x00713870	18	fn_00713870_owner::fn_00713870()	unsorted/nSwitch__tSwitch.cpp	vc6 guest	?fn_00713870@fn_00713870_owner@nSwitch@@QAEXXZ
 0x00713890	400	nSwitch::tSwitch::tSwitch(tSmartPtr<tInterSwitchConnection>)	unsorted/nSwitch__tSwitch.cpp	vc6	??0tSwitch@nSwitch@@QAE@V?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@@Z
 0x00713a20	245	nSwitch::tSwitch::~tSwitch()	unsorted/nSwitch__tSwitch.cpp	vc6	??1tSwitch@nSwitch@@UAE@XZ
+0x00713da0	50	nSwitch::tSwitch::fn_00713da0()	unsorted/fn_00713DA0.cpp	vc6 guest	?fn_00713da0@tSwitch@nSwitch@@SAXXZ
+0x00713de0	227	nSwitch::tSwitch::fn_00713de0()	unsorted/fn_00713DA0.cpp	partial	?fn_00713de0@tSwitch@nSwitch@@SA_NXZ
+0x00713ed0	41	nSwitch::tSwitch::fn_00713ed0()	unsorted/fn_00713DA0.cpp	vc6 guest	?fn_00713ed0@tSwitch@nSwitch@@QAE_NXZ
+0x00713f00	131	nSwitch::tSwitch::fn_00713f00(tDataHandler*)	unsorted/fn_00713DA0.cpp	vc6 guest	?fn_00713f00@tSwitch@nSwitch@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@PAVtDataHandler@2@@Z
 0x00713f90	24	fn_00713f90_owner::fn_00713f90(int,int)	unsorted/fn_00713DA0.cpp	vc6 guest	?fn_00713f90@fn_00713f90_owner@@QAEXHH@Z
+0x00713fd0	40	nSwitch::tSwitch::fn_00713fd0(const tUniqueName&)	unsorted/fn_00713DA0.cpp	vc6 guest	?fn_00713fd0@tSwitch@nSwitch@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@@Z
+0x00714000	29	nSwitch::tSwitch::fn_00714000(tAddress*,int,const nDataStore::tStreamable*)	unsorted/fn_00714000.cpp	vc6 guest	?fn_00714000@tSwitch@nSwitch@@QAEXPAVtAddress@2@HPBVtStreamable@nDataStore@@@Z
+0x00714020	271	nSwitch::tSwitch::fn_00714020(tAddress*,int,const nDataStore::tStreamable*)	unsorted/fn_00714000.cpp	vc6 guest	?fn_00714020@tSwitch@nSwitch@@QAEXPAVtAddress@2@HPBVtStreamable@nDataStore@@@Z
+0x00714130	28	nSwitch::tSwitch::fn_00714130(tCallback< long >*)	unsorted/fn_00714000.cpp	vc6 guest	?fn_00714130@tSwitch@nSwitch@@QAE?AViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@PAV?$tCallback@J@@@Z
 0x00714170	11	fn_00714170_owner::fn_00714170()	unsorted/fn_00714000.cpp	vc6 guest	?fn_00714170@fn_00714170_owner@@QAEXXZ
 0x00714180	11	fn_00714180_owner::fn_00714180()	unsorted/fn_00714000.cpp	vc6 guest	?fn_00714180@fn_00714180_owner@@QAEXXZ
+0x00714190	38	nSwitch::tSwitch::fn_00714190(int32u)	unsorted/fn_00714000.cpp	vc6 guest	?fn_00714190@tSwitch@nSwitch@@QAE?AVfn_005d8703_ptr@@K@Z
 0x00714380	375	nSwitch::tSwitch::fn_00714380(void*)	unsorted/fn_00714380.cpp	partial	?fn_00714380@tSwitch@nSwitch@@QAEXPAX@Z
+0x00714570	472	nSwitch::tSwitch::fn_00714570(void*)	unsorted/fn_00714380.cpp	vc6 guest	?fn_00714570@tSwitch@nSwitch@@QAEXPAX@Z
 0x007147a0	65	??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ	unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	vc6	??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ
+0x007147f0	265	nSwitch::tSwitch::fn_007147f0(void*)	unsorted/fn_00714380.cpp	vc6 guest	?fn_007147f0@tSwitch@nSwitch@@QAEXPAX@Z
+0x00714900	305	nSwitch::tSwitch::fn_00714900(void*)	unsorted/fn_00714380.cpp	vc6 guest	?fn_00714900@tSwitch@nSwitch@@QAEXPAX@Z
 0x00714aa0	30	tPong::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tPong.cpp	vc6 guest	?scalar_deleting_destructor@tPong@nSwitch@@QAEPAXE@Z
 0x00714ac0	204	nSwitch::tSwitch::fn_00714ac0(void*)	unsorted/nSwitch__tPong.cpp	vc6 guest	?fn_00714ac0@tSwitch@nSwitch@@QAEXPAX@Z
 0x00714b90	94	nSwitch::tSwitch::fn_00714b90(int32,void*)	unsorted/fn_00714B90.cpp	vc6 guest	?fn_00714b90@tSwitch@nSwitch@@QAEXJPAX@Z
@@ -18328,10 +18343,17 @@ address	size	symbol	source	modes	decorated
 0x00714d70	12	fn_00714d70()	unsorted/fn_00714B90.cpp	vc6 guest	?fn_00714d70@@YAXXZ
 0x00714d80	12	fn_00714d80()	unsorted/fn_00714B90.cpp	vc6 guest	?fn_00714d80@@YAXXZ
 0x00714d90	12	fn_00714d90()	unsorted/fn_00714B90.cpp	vc6 guest	?fn_00714d90@@YAXXZ
+0x00714da0	354	tUniqueName::tUniqueName()	unsorted/fn_00714B90.cpp	vc6	??0tUniqueName@nSwitch@@QAE@XZ
 0x00714f10	30	tUniqueName::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?scalar_deleting_destructor@tUniqueName@nSwitch@@QAEPAXE@Z
+0x00715380	373	tUniqueName::tUniqueName(const tUniqueName&)	unsorted/nSwitch__tUniqueName.cpp	vc6	??0tUniqueName@nSwitch@@QAE@ABV01@@Z
+0x00715500	584	fn_00715500_Object::fn_00715500(int32u)	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?fn_00715500@fn_00715500_Object@@QAEHK@Z
 0x00715750	387	tUniqueName::~tUniqueName()	unsorted/nSwitch__tUniqueName.cpp	vc6	??1tUniqueName@nSwitch@@UAE@XZ
+0x007158e0	472	tUniqueName::fn_007158e0(const char*)	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?fn_007158e0@tUniqueName@nSwitch@@QAEXPBD@Z
+0x00715ac0	308	fn_00715ac0_object::fn_00715ac0(long)	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?fn_00715ac0@fn_00715ac0_object@@QAEDJ@Z
+0x00715c00	197	fn_00715c00_key::fn_00715c00(const fn_00715c00_key &) const	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?fn_00715c00@fn_00715c00_key@@QBE_NABU1@@Z
 0x00715cd0	507	tUniqueName::StreamIn(nDataStore::tInput&)	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?StreamIn@tUniqueName@nSwitch@@UAEXAAVtInput@nDataStore@@@Z
 0x00715ed0	360	tUniqueName::StreamOut(nDataStore::tOutput&) const	unsorted/nSwitch__tUniqueName.cpp	vc6 guest	?StreamOut@tUniqueName@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z
+0x00716040	308	fn_00716040(std::ostream&,int32u*)	unsorted/fn_00716000.cpp	vc6 guest	?fn_00716040@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@PAK@Z
 0x007161a0	12	fn_007161a0()	unsorted/fn_00716000.cpp	vc6 guest	?fn_007161a0@@YAXXZ
 0x007161d0	10	g_00c7fd94 (dynamic initializer)	unsorted/fn_00716000.cpp	vc6	
 0x007161e0	12	g_00c7fd94 (atexit registration)	unsorted/fn_00716000.cpp	vc6	
@@ -18352,13 +18374,27 @@ address	size	symbol	source	modes	decorated
 0x007169b0	12	fn_007169b0()	unsorted/fn_00716950.cpp	vc6 guest	?fn_007169b0@@YAXXZ
 0x007169e0	10	g_00c7fd98 (dynamic initializer)	unsorted/fn_00716950.cpp	vc6	
 0x007169f0	12	g_00c7fd98 (atexit registration)	unsorted/fn_00716950.cpp	vc6	
+0x00716a30	394	tAddress::tAddress()	unsorted/fn_00716950.cpp	vc6	??0tAddress@nSwitch@@QAE@XZ
 0x00716bc0	30	tAddress::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tAddress.cpp	vc6 guest	?scalar_deleting_destructor@tAddress@nSwitch@@QAEPAXE@Z
+0x00716be0	400	tAddress::tAddress(long,int32u,bool)	unsorted/nSwitch__tAddress.cpp	vc6	??0tAddress@nSwitch@@QAE@JK_N@Z
+0x00716d70	399	tAddress::tAddress(const tAddress&)	unsorted/nSwitch__tAddress.cpp	vc6	??0tAddress@nSwitch@@QAE@ABV01@@Z
 0x00716f00	229	tAddress::~tAddress()	unsorted/nSwitch__tAddress.cpp	partial	??1tAddress@nSwitch@@UAE@XZ
+0x00716ff0	375	fn_00727690_objm30::fn_00716ff0(int)	unsorted/fn_00716FF0.cpp	vc6 guest	?fn_00716ff0@fn_00727690_objm30@@QAEHH@Z
+0x00717170	388	tAddress::fn_00717170(const tAddress&)	unsorted/fn_00717000.cpp	vc6 guest	?fn_00717170@tAddress@nSwitch@@QAEXABV12@@Z
 0x00717300	317	fn_00717300_owner::fn_00717300() const	unsorted/fn_00717000.cpp	vc6 guest	?fn_00717300@fn_00717300_owner@@QBEKXZ
 0x00717440	317	fn_00717300_owner::fn_00717440() const	unsorted/fn_00717000.cpp	vc6 guest	?fn_00717440@fn_00717300_owner@@QBEKXZ
+0x00717580	368	tAddress::fn_00717580(bool)	unsorted/fn_00717000.cpp	vc6 guest	?fn_00717580@tAddress@nSwitch@@QAEX_N@Z
+0x007176f0	500	tAddress::fn_007176f0(tCallback< tStatusChangeInfo >*)	unsorted/fn_00717000.cpp	vc6 guest	?fn_007176f0@tAddress@nSwitch@@QAEXPAV?$tCallback@VtStatusChangeInfo@tAddress@nSwitch@@@@@Z
+0x007178f0	90	tAddress::fn_007178f0(long)	unsorted/fn_00717000.cpp	vc6 guest	?fn_007178f0@tAddress@nSwitch@@QAEXJ@Z
+0x00717950	317	tAddress::fn_00717950()	unsorted/fn_00717000.cpp	vc6 guest	?fn_00717950@tAddress@nSwitch@@QAE_NXZ
+0x00717a90	341	tAddress::fn_00717a90()	unsorted/fn_00717000.cpp	vc6 guest	?fn_00717a90@tAddress@nSwitch@@QAE_NXZ
 0x00717bf0	402	tAddress::fn_00717bf0(tCallback< tStatusChangeInfo >*,bool)	Switch/SwitchAddress.cpp	vc6 guest	?fn_00717bf0@tAddress@nSwitch@@QAEJPAV?$tCallback@VtStatusChangeInfo@tAddress@nSwitch@@@@_N@Z
+0x00717d90	291	tAddress::fn_00717d90(int32)	Switch/SwitchAddress.cpp	vc6 guest	?fn_00717d90@tAddress@nSwitch@@QAEXJ@Z
+0x00717ec0	362	tAddress::fn_00717ec0(int32)	Switch/SwitchAddress.cpp	vc6 guest	?fn_00717ec0@tAddress@nSwitch@@QAEXJ@Z
+0x00718030	353	tAddress::fn_00718030(const tAddress&) const	Switch/SwitchAddress.cpp	vc6 guest	?fn_00718030@tAddress@nSwitch@@QBE_NABV12@@Z
 0x007181a0	544	tAddress::StreamIn(nDataStore::tInput&)	Switch/SwitchAddress.cpp	vc6 guest	?StreamIn@tAddress@nSwitch@@UAEXAAVtInput@nDataStore@@@Z
 0x007183c0	323	tAddress::StreamOut(nDataStore::tOutput&) const	Switch/SwitchAddress.cpp	vc6 guest	?StreamOut@tAddress@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z
+0x00718510	78	fn_00718510(std::ostream&,const nSwitch::tAddress*)	unsorted/fn_00718000.cpp	vc6 guest	?fn_00718510@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@PBVtAddress@nSwitch@@@Z
 0x00718580	12	fn_00718580()	unsorted/fn_00718000.cpp	vc6 guest	?fn_00718580@@YAXXZ
 0x007185b0	10	g_00c7fd9c (dynamic initializer)	unsorted/fn_00718000.cpp	vc6	
 0x007185c0	12	g_00c7fd9c (atexit registration)	unsorted/fn_00718000.cpp	vc6	
@@ -18378,7 +18414,17 @@ address	size	symbol	source	modes	decorated
 0x00719740	12	g_00c7fda0 (atexit registration)	unsorted/fn_00719000.cpp	vc6	
 0x00719790	37	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion::tAsyncDataHandlerExcpetion(const char*,int32)	unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.cpp	vc6	??0tAsyncDataHandlerExcpetion@tImpl@tAsyncDataHandler@nSwitch@@QAE@PBDJ@Z
 0x007197c0	224	nSwitch::tObject_007197c0::tObject_007197c0(int32u,int16,tConstSmartPtr<tRefCount>)	unsorted/fn_007197C0.cpp	vc6	??0tObject_007197c0@nSwitch@@QAE@KFV?$tConstSmartPtr@VtRefCount@@@@@Z
+0x007198a0	238	nSwitch::tObject_007197c0::~tObject_007197c0()	unsorted/fn_007197C0.cpp	partial	??1tObject_007197c0@nSwitch@@QAE@XZ
 0x00719990	221	tOptex::Enter()	unsorted/tOptex.cpp	vc6 guest	
+0x00719a70	95	fn_00719a70_optex::fn_00719a70()	unsorted/tOptex.cpp	vc6 guest	?fn_00719a70@fn_00719a70_optex@@QAEXXZ
+0x00719ad0	464	nSwitch::tObject_007197c0::fn_00719ad0(int32u,int16,tConstSmartPtr<tRefCount>)	unsorted/fn_00719AD0.cpp	vc6 guest	?fn_00719ad0@tObject_007197c0@nSwitch@@QAEXKFV?$tConstSmartPtr@VtRefCount@@@@@Z
+0x00719ca0	346	nSwitch::tObject_007197c0::fn_00719ca0()	unsorted/fn_00719AD0.cpp	vc6 guest	?fn_00719ca0@tObject_007197c0@nSwitch@@QAEXXZ
+0x00719e00	300	nSwitch::tObject_007197c0::fn_00719e00()	unsorted/fn_00719AD0.cpp	vc6 guest	?fn_00719e00@tObject_007197c0@nSwitch@@QAEXXZ
+0x00719f30	300	nSwitch::tObject_007197c0::fn_00719f30()	unsorted/fn_00719AD0.cpp	vc6 guest	?fn_00719f30@tObject_007197c0@nSwitch@@QAEXXZ
+0x0071a060	319	nSwitch::tObject_007197c0::fn_0071a060(int16,int32)	unsorted/fn_0071A000.cpp	vc6 guest	?fn_0071a060@tObject_007197c0@nSwitch@@QAEXFJ@Z
+0x0071a1a0	325	nSwitch::tObject_007197c0::fn_0071a1a0()	unsorted/fn_0071A000.cpp	vc6 guest	?fn_0071a1a0@tObject_007197c0@nSwitch@@QAE_NXZ
+0x0071a2f0	362	nSwitch::tObject_007197c0::fn_0071a2f0()	unsorted/fn_0071A000.cpp	vc6 guest	?fn_0071a2f0@tObject_007197c0@nSwitch@@QAEEXZ
+0x0071a490	310	nSwitch::tAsyncDataHandler::tImpl::tImpl(tAsyncDataHandler*)	unsorted/fn_0071A000.cpp	vc6	??0tImpl@tAsyncDataHandler@nSwitch@@QAE@PAV12@@Z
 0x0071a5d0	30	nSwitch::tAsyncDataHandler::tImpl::`scalar deleting destructor'	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	vc6	??_GtImpl@tAsyncDataHandler@nSwitch@@UAEPAXI@Z
 0x0071a5f0	706	nSwitch::tAsyncDataHandler::tImpl::~tImpl()	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	partial	??1tImpl@tAsyncDataHandler@nSwitch@@UAE@XZ
 0x0071a8c0	466	nSwitch::tAsyncDataHandler::tImpl::fn_slot1(int32u,tCallback<tAsyncProcedure**>*)	unsorted/nSwitch__tAsyncDataHandler__tImpl.cpp	vc6 guest	?fn_slot1@tImpl@tAsyncDataHandler@nSwitch@@UAEXKPAV?$tCallback@PAPAVtAsyncProcedure@nSwitch@@@@@Z
@@ -18395,6 +18441,7 @@ address	size	symbol	source	modes	decorated
 0x0071b6a0	12	fn_0071b6a0()	unsorted/fn_0071B690.cpp	vc6 guest	?fn_0071b6a0@@YAXXZ
 0x0071b6d0	10	g_00c7fda4 (dynamic initializer)	unsorted/fn_0071B690.cpp	vc6	
 0x0071b6e0	12	g_00c7fda4 (atexit registration)	unsorted/fn_0071B690.cpp	vc6	
+0x0071b740	54	std::vector<int16>::erase(iterator)	unsorted/fn_0071B690.cpp	vc6	?erase@?$vector@FV?$allocator@F@std@@@std@@QAEPAFPAF@Z
 0x0071bba0	324	tSingleAccessWrapper<std::vector<int16> >::~tSingleAccessWrapper()	unsorted/fn_0071B690.cpp	vc6	??1?$tSingleAccessWrapper@V?$vector@FV?$allocator@F@std@@@std@@@@QAE@XZ
 0x0071bef0	324	tSingleAccessWrapper<std::vector<nSwitch::tObject_007197c0*> >::~tSingleAccessWrapper()	unsorted/fn_0071B690.cpp	vc6	??1?$tSingleAccessWrapper@V?$vector@PAVtObject_007197c0@nSwitch@@V?$allocator@PAVtObject_007197c0@nSwitch@@@std@@@std@@@@QAE@XZ
 0x0071c040	324	tSingleAccessWrapper<std::vector<tCallback<unsigned long>*> >::~tSingleAccessWrapper()	unsorted/fn_0071C000.cpp	vc6	??1?$tSingleAccessWrapper@V?$vector@PAV?$tCallback@K@@V?$allocator@PAV?$tCallback@K@@@std@@@std@@@@QAE@XZ
@@ -18403,6 +18450,7 @@ address	size	symbol	source	modes	decorated
 0x0071c590	332	fn_0071c590_owner::~fn_0071c590_owner()	unsorted/fn_0071C000.cpp	vc6	??1fn_0071c590_owner@@QAE@XZ
 0x0071c6e0	30	tInterlockedScalar<short>::`scalar deleting destructor'	unsorted/fn_0071C000.cpp	vc6	??_G?$tInterlockedScalar@F@@UAEPAXI@Z
 0x0071c700	14	tInterlockedScalar<short>::~tInterlockedScalar()	unsorted/fn_0071C000.cpp	vc6	??1?$tInterlockedScalar@F@@UAE@XZ
+0x0071c750	36	short() const	unsorted/fn_0071C000.cpp	vc6	??B?$tInterlockedType@F@@QBEFXZ
 0x0071c7b0	239	nSwitch::tDataHandler::tDataHandler()	unsorted/fn_0071C000.cpp	vc6	??0tDataHandler@nSwitch@@QAE@XZ
 0x0071c8a0	30	nSwitch::tDataHandler::`scalar deleting destructor'	unsorted/nSwitch__tDataHandler.cpp	vc6	??_GtDataHandler@nSwitch@@UAEPAXI@Z
 0x0071c8c0	326	nSwitch::tDataHandler::~tDataHandler()	unsorted/nSwitch__tDataHandler.cpp	vc6	??1tDataHandler@nSwitch@@UAE@XZ
@@ -18445,7 +18493,9 @@ address	size	symbol	source	modes	decorated
 0x0071e220	117	nSwitch::tInterSwitchConnection::vfunction12()	unsorted/nSwitch__tInterSwitchConnection.cpp	vc6 guest	?vfunction12@tInterSwitchConnection@nSwitch@@UAEXXZ
 0x0071e2a0	38	nSwitch::tInterSwitchConnection::vfunction13()	unsorted/nSwitch__tInterSwitchConnection.cpp	vc6 guest	?vfunction13@tInterSwitchConnection@nSwitch@@UAEJXZ
 0x0071e2d0	560	nSwitch::tInterSwitchConnection::fn_0071e2d0()	unsorted/nSwitch__tInterSwitchConnection.cpp	vc6 guest	?fn_0071e2d0@tInterSwitchConnection@nSwitch@@UAEXXZ
+0x0071e510	115	nSwitch::tInterSwitchConnection::fn_0071e510(int32u,const byte*)	unsorted/fn_0071E000.cpp	vc6 guest	?fn_0071e510@tInterSwitchConnection@nSwitch@@QAEKKPBE@Z
 0x0071e590	101	nSwitch::tInterSwitchConnection::vfunction16()	Switch/InterSwitchConnection.cpp	vc6 guest	?vfunction16@tInterSwitchConnection@nSwitch@@UAEXXZ
+0x0071e600	401	std::vector<unsigned char>::insert(iterator,const unsigned char&)	unsorted/fn_0071E600.cpp	vc6	?insert@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAEABE@Z
 0x0071e7c0	12	fn_0071e7c0()	unsorted/fn_0071E600.cpp	vc6 guest	?fn_0071e7c0@@YAXXZ
 0x0071e7f0	10	g_00c7fdb0 (dynamic initializer)	unsorted/fn_0071E600.cpp	vc6	
 0x0071e800	12	g_00c7fdb0 (atexit registration)	unsorted/fn_0071E600.cpp	vc6	
@@ -18467,29 +18517,48 @@ address	size	symbol	source	modes	decorated
 0x0071f1d0	471	nSwitch::tSwitchDirectory::fn_0071f1d0()	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071f1d0@tSwitchDirectory@nSwitch@@QAEXXZ
 0x0071f3b0	625	nSwitch::tSwitchDirectory::fn_0071f3b0()	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071f3b0@tSwitchDirectory@nSwitch@@QAE_NXZ
 0x0071f630	16	nSwitch::tSwitchDirectory::fn_0071f630(long)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071f630@tSwitchDirectory@nSwitch@@QAEXJ@Z
+0x0071f640	1001	nSwitch::tSwitchDirectory::fn_0071f640(tSmartPtr< tInterSwitchConnection >)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071f640@tSwitchDirectory@nSwitch@@QAEJV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@@Z
+0x0071fa30	97	nSwitch::tSwitchDirectory::fn_0071fa30(long)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071fa30@tSwitchDirectory@nSwitch@@QAEXJ@Z
+0x0071faa0	669	nSwitch::tSwitchDirectory::fn_0071faa0(const tAddress*,int,const nDataStore::tStreamable*)	Switch/SwitchDirectory.cpp	partial	?fn_0071faa0@tSwitchDirectory@nSwitch@@QAEXPBVtAddress@2@HPBVtStreamable@nDataStore@@@Z
 0x0071fd40	5	??1tInvalidSwitchID@nSwitch@@UAE@XZ	unsorted/nSwitch__tInvalidSwitchID.cpp	vc6	??1tInvalidSwitchID@nSwitch@@UAE@XZ
 0x0071fd50	51	??0tInvalidSwitchID@nSwitch@@QAE@ABV01@@Z	Switch/SwitchDirectory.cpp	vc6	??0tInvalidSwitchID@nSwitch@@QAE@ABV01@@Z
+0x0071fd90	202	nSwitch::tSwitchDirectory::fn_0071fd90(const tAddress&,int32,const nDataStore::tBuffer&)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071fd90@tSwitchDirectory@nSwitch@@QAEXABVtAddress@2@JABVtBuffer@nDataStore@@@Z
 0x0071fe60	101	nSwitch::tSwitchDirectory::fn_0071fe60(tCallback< long >*)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071fe60@tSwitchDirectory@nSwitch@@QAE?AViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@PAV?$tCallback@J@@@Z
 0x0071fed0	48	nSwitch::tSwitchDirectory::fn_0071fed0(std::list< tCallback< long >* >::iterator)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_0071fed0@tSwitchDirectory@nSwitch@@QAEXViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@@Z
+0x0071ff00	731	nSwitch::tSwitchDirectory::fn_0071ff00(long)	Switch/SwitchDirectory.cpp	partial	?fn_0071ff00@tSwitchDirectory@nSwitch@@AAEXJ@Z
 0x00720220	41	nSwitch::tSwitchDirectory::fn_00720220()	Switch/SwitchDirectory.cpp	vc6 guest	?fn_00720220@tSwitchDirectory@nSwitch@@AAEXXZ
+0x00720250	657	nSwitch::tSwitchDirectory::fn_00720250(long)	Switch/SwitchDirectory.cpp	vc6 guest	?fn_00720250@tSwitchDirectory@nSwitch@@AAEXJ@Z
+0x00720b30	510	nSwitch::tSwitchDirectory::fn_00720b30(long,const std::string&)	unsorted/fn_00720000.cpp	partial	?fn_00720b30@tSwitchDirectory@nSwitch@@QAEXJABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x00720d50	391	fn_00720d50_vector::fn_00720d50(iterator,const tSmartPtr<nSwitch::tInterSwitchConnection>&)	unsorted/fn_00720000.cpp	partial	?fn_00720d50@fn_00720d50_vector@@QAEPAV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@PAV2@ABV2@@Z
 0x00721040	184	fn_00721040_tree::fn_00721040()	unsorted/fn_00721000.cpp	vc6 guest	?fn_00721040@fn_00721040_tree@@QAEXXZ
+0x00721100	35	fn_00721100_pair::fn_00721100(const int32&,tRefCount* const&)	unsorted/fn_00721000.cpp	vc6 guest	?fn_00721100@fn_00721100_pair@@QAEPAV1@ABJABQAVtRefCount@@@Z
 0x00721150	12	fn_00721150()	unsorted/fn_00721000.cpp	vc6 guest	?fn_00721150@@YAXXZ
 0x00721180	10	g_00c7fdb8 (dynamic initializer)	unsorted/fn_00721000.cpp	vc6	
 0x00721190	12	g_00c7fdb8 (atexit registration)	unsorted/fn_00721000.cpp	vc6	
+0x00721260	89	fn_00613c70_tree::equal_range(const key_type&)	unsorted/fn_00721000.cpp	vc6	?equal_range@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAE?AU?$pair@Viterator@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@V123@@2@ABW4eType@tLanguageTag@@@Z
+0x007212c0	30	tOptex::tOptex(tThreadState::eUse,int32u)	unsorted/fn_00721000.cpp	vc6	??0tOptex@@QAE@W4eUse@tThreadState@@K@Z
 0x00721760	63	fn_00613c70_tree::_Erase(_Nodeptr)	unsorted/fn_00721000.cpp	vc6	?_Erase@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@IAEXPAU_Node@12@@Z
+0x007219f0	123	tInterlockedScalar<long>::operator=(long)	unsorted/fn_00721000.cpp	vc6	??4?$tInterlockedScalar@J@@QAEJJ@Z
 0x00721a80	324	tSingleAccessWrapper<std::vector<tSmartPtr<tLanguageTag> > >::~tSingleAccessWrapper()	unsorted/fn_00721000.cpp	vc6	??1?$tSingleAccessWrapper@V?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@@@QAE@XZ
+0x00721bd0	375	tSingleAccessWrapper<std::vector<tSmartPtr<nSwitch::tInterSwitchConnection> > >::Delete()	unsorted/fn_00721000.cpp	partial	?Delete@?$tSingleAccessWrapper@V?$vector@V?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@@std@@@std@@@@QAEXXZ
 0x00721d60	392	tSingleAccessWrapper<fn_00721d60_pointee>::~tSingleAccessWrapper()	unsorted/fn_00721000.cpp	vc6	??1?$tSingleAccessWrapper@Vfn_00721d60_pointee@@@@QAE@XZ
+0x00721ef0	336	tSingleAccessWrapper<std::map<char, eMapObjectType> >::Delete()	unsorted/fn_00721000.cpp	vc6	?Delete@?$tSingleAccessWrapper@V?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@std@@@@QAEXXZ
 0x00722050	26	tSmartPtr<tLanguageTag>::tSmartPtr(const tSmartPtr<tLanguageTag>&)	unsorted/fn_00722000.cpp	vc6	??0?$tSmartPtr@VtLanguageTag@@@@QAE@ABV0@@Z
 0x00722070	332	fn_00722070_owner::~fn_00722070_owner()	unsorted/fn_00722000.cpp	vc6	??1fn_00722070_owner@@QAE@XZ
 0x007221c0	332	fn_007221c0_owner::~fn_007221c0_owner()	unsorted/fn_00722000.cpp	vc6	??1fn_007221c0_owner@@QAE@XZ
 0x00722310	87	_Distance(set<fn_00722310_elem>::iterator,set<fn_00722310_elem>::iterator,unsigned int&)	unsorted/fn_00722000.cpp	vc6	?_Distance@std@@YAXViterator@?$_Tree@Vfn_00722310_elem@@V1@U_Kfn@?$set@Vfn_00722310_elem@@U?$less@Vfn_00722310_elem@@@std@@V?$allocator@Vfn_00722310_elem@@@3@@std@@U?$less@Vfn_00722310_elem@@@4@V?$allocator@Vfn_00722310_elem@@@4@@1@0AAI@Z
+0x00722370	70	fill(tSmartPtr<tRefCount>*,tSmartPtr<tRefCount>*,const tSmartPtr<tRefCount>&)	unsorted/fn_00722000.cpp	vc6	?fill@std@@YAXPAV?$tSmartPtr@VtRefCount@@@@0ABV2@@Z
+0x007223c0	84	copy_backward(tSmartPtr<tRefCount>*,tSmartPtr<tRefCount>*,tSmartPtr<tRefCount>*)	unsorted/fn_00722000.cpp	vc6	?copy_backward@std@@YAPAV?$tSmartPtr@VtRefCount@@@@PAV2@00@Z
 0x007224c0	30	tDelayedResult<std::string>::scalar_deleting_destructor(unsigned char)	unsorted/fn_00722000.cpp	vc6	?scalar_deleting_destructor@?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@QAEPAV1@E@Z
 0x00722560	30	tInterlockedScalar<unsigned long>::`scalar deleting destructor'	unsorted/fn_00722000.cpp	vc6	??_G?$tInterlockedScalar@K@@UAEPAXI@Z
 0x00722580	30	tInterlockedScalar<nSwitch::tSwitchDirectory::eShutdownMode>::`scalar deleting destructor'	unsorted/fn_00722000.cpp	vc6	??_G?$tInterlockedScalar@W4eShutdownMode@tSwitchDirectory@nSwitch@@@@UAEPAXI@Z
 0x007225a0	30	fn_007225a0_object::fn_007225a0(unsigned char)	unsorted/fn_00722000.cpp	vc6 guest	?fn_007225a0@fn_007225a0_object@@QAEPAV1@E@Z
 0x007225c0	196	fn_007225c0_tree::fn_007225c0()	unsorted/fn_00722000.cpp	vc6 guest	?fn_007225c0@fn_007225c0_tree@@QAEXXZ
 0x007226d0	32	tInterlockedType<long>::tInterlockedType(const long&)	unsorted/fn_00722000.cpp	vc6	??0?$tInterlockedType@J@@QAE@ABJ@Z
+0x007226f0	34	fn_007226f0_owner::fn_007226f0() const	unsorted/fn_00722000.cpp	vc6 guest	?fn_007226f0@fn_007226f0_owner@@QBEJXZ
+0x00722720	30	tConstSmartPtr<fn_00714cb0_elem>::tConstSmartPtr(const fn_00714cb0_elem*)	unsorted/fn_00722000.cpp	vc6	??0?$tConstSmartPtr@Vfn_00714cb0_elem@@@@QAE@PBVfn_00714cb0_elem@@@Z
 0x00722740	32	tInterlockedType<unsigned long>::tInterlockedType(const unsigned long&)	unsorted/fn_00722000.cpp	vc6	??0?$tInterlockedType@K@@QAE@ABK@Z
+0x00722760	43	tInterlockedType<long>::SetVal(const long&)	unsorted/fn_00722000.cpp	vc6	?SetVal@?$tInterlockedType@J@@IAEJABJ@Z
 0x00722790	32	tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>::tInterlockedType(const nSwitch::tSwitchDirectory::eShutdownMode&)	unsorted/fn_00722000.cpp	vc6	??0?$tInterlockedType@W4eShutdownMode@tSwitchDirectory@nSwitch@@@@QAE@ABW4eShutdownMode@tSwitchDirectory@nSwitch@@@Z
 0x00722820	12	fn_00722820()	unsorted/fn_00722000.cpp	vc6 guest	?fn_00722820@@YAXXZ
 0x00722830	12	fn_00722830()	unsorted/fn_00722000.cpp	vc6 guest	?fn_00722830@@YAXXZ
@@ -18503,10 +18572,13 @@ address	size	symbol	source	modes	decorated
 0x007230b0	434	tCentralObjectDirectory::fn_007230b0(const nDataStore::tBuffer*)	unsorted/nSwitch__tPublishUniqueName.cpp	vc6 guest	?fn_007230b0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z
 0x00723270	89	??1tPublishUniqueName@nSwitch@@UAE@XZ	unsorted/nSwitch__tPublishUniqueName.cpp	vc6	??1tPublishUniqueName@nSwitch@@UAE@XZ
 0x007232d0	30	tPublishUniqueName::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tPublishUniqueName.cpp	vc6 guest	?scalar_deleting_destructor@tPublishUniqueName@nSwitch@@QAEPAV12@E@Z
+0x007232f0	823	tCentralObjectDirectory::fn_007232f0(const nDataStore::tBuffer*)	unsorted/fn_00723000.cpp	vc6 guest	?fn_007232f0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z
 0x00723680	89	??1tResponse@tFindUniqueName@nSwitch@@UAE@XZ	unsorted/nSwitch__tFindUniqueName__tResponse.cpp	vc6	??1tResponse@tFindUniqueName@nSwitch@@UAE@XZ
 0x007236e0	30	nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tFindUniqueName__tResponse.cpp	vc6 guest	?scalar_deleting_destructor@tResponse@tFindUniqueName@nSwitch@@QAEPAV123@E@Z
+0x00723700	846	tCentralObjectDirectory::fn_00723700(const nDataStore::tBuffer*)	unsorted/fn_00723700.cpp	vc6 guest	?fn_00723700@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z
 0x00723a50	105	??1tUnPublishUniqueName@nSwitch@@UAE@XZ	unsorted/nSwitch__tUnPublishUniqueName.cpp	vc6	??1tUnPublishUniqueName@nSwitch@@UAE@XZ
 0x00723ac0	70	tCentralObjectDirectory::fn_slot5(int32u,int32u)	unsorted/fn_00723700.cpp	vc6 guest	?fn_slot5@tCentralObjectDirectory@nSwitch@@UAEXKK@Z
+0x00723b10	126	fn_00723b10_map::_Imp::find(const nSwitch::tUniqueName&)	unsorted/fn_00723700.cpp	vc6	?find@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@QAE?AViterator@12@ABVtUniqueName@nSwitch@@@Z
 0x00723b90	70	fn_00723b90_owner::fn_00723b90()	unsorted/fn_00723700.cpp	vc6 guest	?fn_00723b90@fn_00723b90_owner@@QAEXXZ
 0x00723c00	12	fn_00723c00()	unsorted/fn_00723700.cpp	vc6 guest	?fn_00723c00@@YAXXZ
 0x00723c30	10	g_00c7fdbc (dynamic initializer)	unsorted/fn_00723700.cpp	vc6	
@@ -18518,9 +18590,16 @@ address	size	symbol	source	modes	decorated
 0x00723f70	12	fn_00723f70()	unsorted/fn_00723700.cpp	vc6 guest	?fn_00723f70@@YAXXZ
 0x00723f90	35	nSwitch::tProxyObjectDirectory::tProxyObjectDirectory(tDataHandler *)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6	??0tProxyObjectDirectory@nSwitch@@QAE@PAVtDataHandler@1@@Z
 0x00723fc0	30	nSwitch::tProxyObjectDirectory::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?scalar_deleting_destructor@tProxyObjectDirectory@nSwitch@@QAEPAV12@E@Z
+0x00724000	586	nSwitch::tProxyObjectDirectory::fn_slot15(const tUniqueName&,int32u,bool,const tAddress*)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot15@tProxyObjectDirectory@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@K_NPBVtAddress@2@@Z
+0x00724250	508	nSwitch::tProxyObjectDirectory::fn_slot21(const tUniqueName&,int32u)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot21@tProxyObjectDirectory@nSwitch@@UAE?AV?$tConstSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@K@Z
+0x00724450	342	nSwitch::tProxyObjectDirectory::fn_slot27(fn_00727a40_owner*)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot27@tProxyObjectDirectory@nSwitch@@UAEXPAVfn_00727a40_owner@@@Z
 0x007245b0	27	nSwitch::tProxyObjectDirectory::fn_slot11(int32u)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot11@tProxyObjectDirectory@nSwitch@@UAEXK@Z
+0x00724940	611	nSwitch::tProxyObjectDirectory::fn_slot13()	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot13@tProxyObjectDirectory@nSwitch@@UAEXXZ
+0x00724bb0	434	nSwitch::tProxyObjectDirectory::fn_slot33()	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot33@tProxyObjectDirectory@nSwitch@@UAEXXZ
+0x00724d70	577	nSwitch::tProxyObjectDirectory::fn_slot32(int32u)	unsorted/nSwitch__tProxyObjectDirectory.cpp	vc6 guest	?fn_slot32@tProxyObjectDirectory@nSwitch@@UAEXK@Z
 0x00724fc0	434	nSwitch::tProxyObjectDirectory::fn_00724fc0(const nDataStore::tBuffer*)	unsorted/fn_00724000.cpp	vc6 guest	?fn_00724fc0@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z
 0x00725180	434	nSwitch::tProxyObjectDirectory::fn_00725180(const nDataStore::tBuffer*)	unsorted/fn_00725000.cpp	vc6 guest	?fn_00725180@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z
+0x00725340	351	nSwitch::tProxyObjectDirectory::fn_00725340(const nDataStore::tBuffer*)	unsorted/fn_00725000.cpp	vc6 guest	?fn_00725340@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z
 0x007254a0	70	nSwitch::tProxyObjectDirectory::fn_slot5(int32u,int32u)	unsorted/fn_00725000.cpp	vc6 guest	?fn_slot5@tProxyObjectDirectory@nSwitch@@UAEXKK@Z
 0x00725510	12	fn_00725510()	unsorted/fn_00725000.cpp	vc6 guest	?fn_00725510@@YAXXZ
 0x00725540	10	g_00c7fdc0 (dynamic initializer)	unsorted/fn_00725000.cpp	vc6	
@@ -18551,6 +18630,8 @@ address	size	symbol	source	modes	decorated
 0x00726570	481	nSwitch::tGetConnectionIP::tResponse::StreamIn(nDataStore::tInput&)	unsorted/nSwitch__tGetConnectionIP__tResponse.cpp	vc6 guest	?StreamIn@tResponse@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z
 0x00726760	97	nSwitch::tGetConnectionIP::tGetConnectionIP(const tAddress&,int32,int32)	unsorted/nSwitch__tGetConnectionIP.cpp	vc6	??0tGetConnectionIP@nSwitch@@QAE@ABVtAddress@1@JJ@Z
 0x007267f0	76	nSwitch::tGetConnectionIP::tGetConnectionIP()	unsorted/nSwitch__tGetConnectionIP.cpp	vc6	??0tGetConnectionIP@nSwitch@@QAE@XZ
+0x00726840	517	nSwitch::tGetConnectionIP::StreamOut(nDataStore::tOutput&) const	unsorted/nSwitch__tGetConnectionIP.cpp	vc6 guest	?StreamOut@tGetConnectionIP@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z
+0x00726a50	279	nSwitch::tGetConnectionIP::StreamIn(nDataStore::tInput&)	unsorted/nSwitch__tGetConnectionIP.cpp	vc6 guest	?StreamIn@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z
 0x00726bb0	10	g_00c7fdcd (dynamic initializer)	unsorted/fn_00726BB0.cpp	vc6	
 0x00726bc0	12	fn_00726bc0()	unsorted/fn_00726BB0.cpp	vc6 guest	?fn_00726bc0@@YAXXZ
 0x00726bf0	10	g_00c7fdcc (dynamic initializer)	unsorted/fn_00726BB0.cpp	vc6	
@@ -18578,10 +18659,15 @@ address	size	symbol	source	modes	decorated
 0x007270c0	30	nSwitch::tPacket::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tPacket.cpp	vc6 guest	?scalar_deleting_destructor@tPacket@nSwitch@@QAEPAV12@E@Z
 0x007270e0	129	??1tPacket@nSwitch@@UAE@XZ	unsorted/nSwitch__tPacket.cpp	partial	??1tPacket@nSwitch@@UAE@XZ
 0x00727170	446	nSwitch::tPacket::tPacket(const tAddress&,int32,const nDataStore::tBuffer*)	unsorted/nSwitch__tPacket.cpp	vc6	??0tPacket@nSwitch@@QAE@ABVtAddress@1@JPBVtBuffer@nDataStore@@@Z
+0x007273e0	276	fn_00727a40_owner::fn_00727a40_owner()	unsorted/fn_00727370.cpp	vc6	??0fn_00727a40_owner@@QAE@XZ
+0x00727500	380	fn_00727a40_owner::~fn_00727a40_owner()	unsorted/fn_00727370.cpp	vc6	??1fn_00727a40_owner@@QAE@XZ
 0x00727680	13	fn_00727680_owner::fn_00727680(int)	unsorted/fn_00727370.cpp	vc6 guest	?fn_00727680@fn_00727680_owner@@QAEHH@Z
 0x00727690	16	fn_00727690_owner::fn_00727690(int)	unsorted/fn_00727370.cpp	vc6 guest	?fn_00727690@fn_00727690_owner@@QAEHH@Z
+0x007276a0	493	fn_00727a40_owner::fn_007276a0(int32u)	unsorted/fn_00727370.cpp	vc6 guest	?fn_007276a0@fn_00727a40_owner@@QAEXK@Z
+0x00727890	402	fn_00727a40_owner::fn_00727890(int32u)	unsorted/fn_00727370.cpp	vc6 guest	?fn_00727890@fn_00727a40_owner@@QAEXK@Z
 0x00727a30	3	fn_00727a30_owner::fn_00727a30()	unsorted/fn_00727370.cpp	vc6 guest	?fn_00727a30@fn_00727a30_owner@@QAEPAV1@XZ
 0x00727a40	38	fn_00727a40_owner::fn_00727a40()	unsorted/fn_00727370.cpp	vc6 guest	?fn_00727a40@fn_00727a40_owner@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ
+0x00727a70	30	fn_00727a40_owner::fn_00727a70()	unsorted/fn_00727370.cpp	partial	?fn_00727a70@fn_00727a40_owner@@QAE?AV?$tAccessPointer@V?$map@KVtAddress@nSwitch@@U?$less@K@std@@V?$allocator@VtAddress@nSwitch@@@4@@std@@V?$tSingleAccessWrapper@V?$map@KVtAddress@nSwitch@@U?$less@K@std@@V?$allocator@VtAddress@nSwitch@@@4@@std@@@@@@XZ
 0x00727a90	621	tObjectDirectory::tObjectDirectory(tDataHandler *)	unsorted/nSwitch__tObjectDirectory.cpp	partial	??0tObjectDirectory@nSwitch@@QAE@PAVtDataHandler@1@@Z
 0x00727d00	30	tObjectDirectory::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tObjectDirectory.cpp	vc6 guest	?scalar_deleting_destructor@tObjectDirectory@nSwitch@@QAEPAV12@E@Z
 0x00728120	774	tObjectDirectory::fn_slot11(int32u)	Switch/ObjectDirectory.cpp	partial	?fn_slot11@tObjectDirectory@nSwitch@@UAEXK@Z
@@ -18605,12 +18691,21 @@ address	size	symbol	source	modes	decorated
 0x0072a3a0	10	g_00c7fde0 (dynamic initializer)	unsorted/fn_0072A000.cpp	vc6	
 0x0072a3b0	12	g_00c7fde0 (atexit registration)	unsorted/fn_0072A000.cpp	vc6	
 0x0072a3d0	184	fn_0072a3d0_tree::fn_0072a3d0()	unsorted/fn_0072A000.cpp	vc6 guest	?fn_0072a3d0@fn_0072a3d0_tree@@QAEXXZ
+0x0072a580	158	fn_0072a580_tree::fn_0072a580()	unsorted/fn_0072A000.cpp	vc6 guest	?fn_0072a580@fn_0072a580_tree@@QAEXXZ
+0x0072a620	28	std::pair<const nSwitch::tUniqueName, fn_00727a40_owner*>::pair(const nSwitch::tUniqueName&,fn_00727a40_owner* const&)	unsorted/fn_0072A000.cpp	vc6	??0?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@QAE@ABVtUniqueName@nSwitch@@ABQAVfn_00727a40_owner@@@Z
 0x0072a7e0	33	fn_0072a7e0_vector::_Destroy(tSmartPtr<nSwitch::tPacket>*,tSmartPtr<nSwitch::tPacket>*)	unsorted/fn_0072A000.cpp	vc6 guest	?_Destroy@fn_0072a7e0_vector@@QAEXPAV?$tSmartPtr@VtPacket@nSwitch@@@@0@Z
+0x0072a810	552	fn_0072a810_tree::fn_0072a810(const iAddresses::value_type&)	unsorted/fn_0072A000.cpp	vc6 guest	?fn_0072a810@fn_0072a810_tree@@QAE?AU?$pair@Viterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@std@@_N@std@@ABU?$pair@$$CBKVtAddress@nSwitch@@@3@@Z
 0x0072aa40	174	fn_0072aa40_tree::fn_0072aa40(iterator,iterator)	unsorted/fn_0072A000.cpp	vc6 guest	?fn_0072aa40@fn_0072aa40_tree@@QAE?AViterator@1@V21@0@Z
+0x0072aaf0	82	fn_0072aaf0_map::_Imp::_Init()	unsorted/fn_0072A000.cpp	vc6	?_Init@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@IAEXXZ
+0x0072ab50	685	std::vector<tSmartPtr<nSwitch::tAddress> >::insert(iterator,size_type,const tSmartPtr<nSwitch::tAddress>&)	unsorted/fn_0072A000.cpp	vc6	?insert@?$vector@V?$tSmartPtr@VtAddress@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtAddress@nSwitch@@@@@std@@@std@@QAEXPAV?$tSmartPtr@VtAddress@nSwitch@@@@IABV3@@Z
+0x0072ae00	683	std::vector<tSmartPtr<nSwitch::tPacket> >::insert(iterator,size_type,const tSmartPtr<nSwitch::tPacket>&)	unsorted/fn_0072A000.cpp	vc6	?insert@?$vector@V?$tSmartPtr@VtPacket@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtPacket@nSwitch@@@@@std@@@std@@QAEXPAV?$tSmartPtr@VtPacket@nSwitch@@@@IABV3@@Z
 0x0072b0b0	978	fn_0072aa40_tree::fn_0072b0b0(iterator)	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072b0b0@fn_0072aa40_tree@@QAE?AViterator@1@V21@@Z
 0x0072b510	63	fn_0072b510_Tree::fn_0072b510(fn_0072b510_Node*)	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072b510@fn_0072b510_Tree@@QAEXPAUfn_0072b510_Node@@@Z
+0x0072b550	585	fn_0072a810_tree::fn_0072b550(fn_0072be30_Node*,fn_0072be30_Node*,const iAddresses::value_type&)	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072b550@fn_0072a810_tree@@QAE?AVfn_0072be30_Iterator@@PAUfn_0072be30_Node@@0ABU?$pair@$$CBKVtAddress@nSwitch@@@std@@@Z
+0x0072b7a0	31	fn_0072a810_tree::fn_0072b7a0(fn_0072be30_Node*,char)	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072b7a0@fn_0072a810_tree@@QAEPAUfn_0072be30_Node@@PAU2@D@Z
 0x0072b7c0	978	fn_0072b7c0_tree::erase(iterator)	unsorted/fn_0072B000.cpp	vc6	?erase@?$_Tree@Ufn_0072a340_Value@@U1@U_Kfn@?$set@Ufn_0072a340_Value@@U?$less@Ufn_0072a340_Value@@@std@@V?$allocator@Ufn_0072a340_Value@@@3@@std@@U?$less@Ufn_0072a340_Value@@@4@V?$allocator@Ufn_0072a340_Value@@@4@@std@@QAE?AViterator@12@V312@@Z
 0x0072bba0	63	fn_0072bba0_Tree::fn_0072bba0(fn_0072bba0_Node*)	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072bba0@fn_0072bba0_Tree@@QAEXPAUfn_0072bba0_Node@@@Z
+0x0072bbe0	590	fn_0072bbe0_tree::fn_0072bbe0(node*,node*,const value_type&)	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072bbe0@fn_0072bbe0_tree@@QAE?AViterator@1@PAUnode@1@0ABU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@@Z
 0x0072be30	84	fn_0072be30_Iterator::fn_0072be30()	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072be30@fn_0072be30_Iterator@@QAEXXZ
 0x0072be90	84	fn_0072be90_Iterator::fn_0072be90()	unsorted/fn_0072B000.cpp	vc6 guest	?fn_0072be90@fn_0072be90_Iterator@@QAEXXZ
 0x0072bef0	392	tSingleAccessWrapper<fn_0072bef0_pointee>::~tSingleAccessWrapper()	unsorted/fn_0072B000.cpp	vc6	??1?$tSingleAccessWrapper@Vfn_0072bef0_pointee@@@@QAE@XZ
@@ -18626,18 +18721,32 @@ address	size	symbol	source	modes	decorated
 0x0072cc20	332	fn_0072cc20_owner::~fn_0072cc20_owner()	unsorted/fn_0072C000.cpp	vc6	??1fn_0072cc20_owner@@QAE@XZ
 0x0072cd70	332	fn_0072cd70_owner::~fn_0072cd70_owner()	unsorted/fn_0072C000.cpp	vc6	??1fn_0072cd70_owner@@QAE@XZ
 0x0072cec0	332	fn_0072cec0_owner::~fn_0072cec0_owner()	unsorted/fn_0072C000.cpp	vc6	??1fn_0072cec0_owner@@QAE@XZ
+0x0072d010	77	fn_0072d010(void*,const fn_0072a810_tree::iAddresses::value_type&)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d010@@YAXPAXABU?$pair@$$CBKVtAddress@nSwitch@@@std@@@Z
+0x0072d060	79	_Construct(fn_0072d060_pair*,const fn_0072d060_pair&)	unsorted/fn_0072D000.cpp	vc6	?_Construct@std@@YAXPAU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@1@ABU21@@Z
+0x0072d0b0	77	_Construct(tSmartPtr<nSwitch::tAddress>*,const tSmartPtr<nSwitch::tAddress>&)	unsorted/fn_0072D000.cpp	vc6	?_Construct@std@@YAXPAV?$tSmartPtr@VtAddress@nSwitch@@@@ABV2@@Z
 0x0072d150	30	fn_0072d150_type::fn_0072d150(unsigned char)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d150@fn_0072d150_type@@QAEPAU1@E@Z
+0x0072d170	77	fn_0072d170_type::fn_0072d170(unsigned char)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d170@fn_0072d170_type@@QAEPAU1@E@Z
+0x0072d1c0	77	fn_0072d1c0_type::fn_0072d1c0(unsigned char)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d1c0@fn_0072d1c0_type@@QAEPAU1@E@Z
 0x0072d210	30	fn_0072d210_type::fn_0072d210(unsigned char)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d210@fn_0072d210_type@@QAEPAU1@E@Z
 0x0072d230	30	fn_0072d230_type::fn_0072d230(unsigned char)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d230@fn_0072d230_type@@QAEPAU1@E@Z
 0x0072d250	30	fn_0072d250_type::fn_0072d250(unsigned char)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d250@fn_0072d250_type@@QAEPAU1@E@Z
 0x0072d270	196	fn_0072d150_type::fn_0072d270()	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d270@fn_0072d150_type@@QAEXXZ
+0x0072d340	34	std::vector<fn_0072c5a0_elem>::_Destroy(fn_0072c5a0_elem*,fn_0072c5a0_elem*)	unsorted/fn_0072D000.cpp	vc6	?_Destroy@?$vector@Vfn_0072c5a0_elem@@V?$allocator@Vfn_0072c5a0_elem@@@std@@@std@@IAEXPAVfn_0072c5a0_elem@@0@Z
+0x0072d370	62	fn_0072d370_type::fn_0072d370(const fn_0072d370_type&)	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d370@fn_0072d370_type@@QAEAAU1@ABU1@@Z
 0x0072d3b0	87	_Distance(set<fn_0072d3b0_elem>::iterator,set<fn_0072d3b0_elem>::iterator,unsigned int&)	unsorted/fn_0072D000.cpp	vc6	?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAI@Z
 0x0072d460	12	fn_0072d460()	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d460@@YAXXZ
 0x0072d470	12	fn_0072d470()	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d470@@YAXXZ
 0x0072d480	12	fn_0072d480()	unsorted/fn_0072D000.cpp	vc6 guest	?fn_0072d480@@YAXXZ
 0x0072d490	56	tConstSmartPtr<tLanguageTag>::operator=(const tLanguageTag*)	unsorted/fn_0072D000.cpp	vc6	??4?$tConstSmartPtr@VtLanguageTag@@@@QAEPAVtLanguageTag@@PBV1@@Z
+0x0072d4e0	578	fn_0072dd20_entry::fn_0072dd20_entry(int32,const nDataStore::tBuffer*)	unsorted/fn_0072D000.cpp	vc6	??0fn_0072dd20_entry@@QAE@JPBVtBuffer@nDataStore@@@Z
+0x0072d730	169	nSwitch::tMessageCache::tMessageCache()	unsorted/fn_0072D000.cpp	vc6	??0tMessageCache@nSwitch@@QAE@XZ
 0x0072d7e0	30	nSwitch::tMessageCache::scalar_deleting_destructor(unsigned char)	unsorted/nSwitch__tMessageCache.cpp	vc6 guest	?scalar_deleting_destructor@tMessageCache@nSwitch@@QAEPAV12@E@Z
+0x0072d800	422	nSwitch::tMessageCache::~tMessageCache()	unsorted/nSwitch__tMessageCache.cpp	vc6	??1tMessageCache@nSwitch@@UAE@XZ
+0x0072d9b0	457	nSwitch::tMessageCache::fn_slot5(int32u,int32u)	unsorted/nSwitch__tMessageCache.cpp	vc6 guest	?fn_slot5@tMessageCache@nSwitch@@UAEXKK@Z
 0x0072db80	48	??1fn_0072dd20_entry@@QAE@XZ	unsorted/fn_0072DB80.cpp	vc6	??1fn_0072dd20_entry@@QAE@XZ
+0x0072dbb0	356	nSwitch::tMessageCache::fn_slot11(tConstSmartPtr<tAddress>)	unsorted/fn_0072DB80.cpp	vc6 guest	?fn_slot11@tMessageCache@nSwitch@@UAEXV?$tConstSmartPtr@VtAddress@nSwitch@@@@@Z
+0x0072dd20	301	nSwitch::tMessageCache::fn_0072dd20()	unsorted/fn_0072DB80.cpp	vc6 guest	?fn_0072dd20@tMessageCache@nSwitch@@QAE?AV?$tAccessPointer@V?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@V?$tSingleAccessWrapper@V?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@@@@@XZ
+0x0072de50	739	std::vector<fn_0072dd20_entry>::insert(iterator,size_type,const fn_0072dd20_entry&)	unsorted/fn_0072DB80.cpp	vc6	?insert@?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@QAEXPAUfn_0072dd20_entry@@IABU3@@Z
 0x0072e670	12	fn_0072e670()	unsorted/fn_0072E000.cpp	vc6 guest	?fn_0072e670@@YAXXZ
 0x0072e6a0	10	g_00c7fde4 (dynamic initializer)	unsorted/fn_0072E000.cpp	vc6	
 0x0072e6b0	12	g_00c7fde4 (atexit registration)	unsorted/fn_0072E000.cpp	vc6	

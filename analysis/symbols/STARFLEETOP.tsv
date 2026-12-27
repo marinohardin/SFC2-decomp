@@ -20339,7 +20339,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0070e2a0	function	tWaitForObject::tResult::TimedOut	tWaitForObject::tResult	?TimedOut@tResult@tWaitForObject@@QBE_NXZ	claim		claim
 0x0070e2b0	function	tWaitForObject::tResult::Ready	tWaitForObject::tResult	?Ready@tResult@tWaitForObject@@QBE_NXZ	claim		claim
 0x0070e2c0	function	tWaitForObject::Wait	tWaitForObject	?Wait@tWaitForObject@@SA?AVtResult@1@PAXK@Z	claim		claim
-0x0070e300	function	fn_0070e300					none
+0x0070e300	function	fn_0070e300		?fn_0070e300@@YA?AVtResult@tWaitForObject@@V?$vector@PAVtThreadEvent@@V?$allocator@PAVtThreadEvent@@@std@@@std@@_NK@Z	claim		none
 0x0070e450	function	tThreadEvent::tThreadEvent	tThreadEvent	??0tThreadEvent@@QAE@_N0ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4eUse@tThreadState@@@Z	mangled		mangled
 0x0070e4e0	function	tThreadEvent::`scalar_deleting_destructor'	tThreadEvent	??_GtThreadEvent@@UAEPAXI@Z	claim		mangled
 0x0070e500	function	tThreadEvent::~tThreadEvent	tThreadEvent	??1tThreadEvent@@UAE@XZ	claim		claim
@@ -20454,8 +20454,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00711ef0	function	tCallStack::CompactStack	tCallStack	?CompactStack@tCallStack@@QAEXXZ	claim		claim
 0x007120a0	function	tCallStack::BuildCallStack	tCallStack	?BuildCallStack@tCallStack@@QAEXXZ	claim		claim
 0x00712350	function	CSymbolEngine::scalar_deleting_destructor	CSymbolEngine	?scalar_deleting_destructor@CSymbolEngine@@QAEPAXE@Z	claim		claim
-0x00712370	function	fn_00712370		?fn_00712370@@YGKPAXK@Z	callers		none
-0x00712450	function	ConvertAddress		?ConvertAddress@@YAKKPAD@Z	mangled		mangled
+0x00712370	function	fn_00712370		?fn_00712370@@YGKPAXK@Z	claim		none
+0x00712450	function	ConvertAddress		?ConvertAddress@@YAKKPAD@Z	claim		claim
 0x00712670	function	nDatabase::tAccessViolationOnNonLockedObject::tAccessViolationOnNonLockedObject	nDatabase::tAccessViolationOnNonLockedObject	??0tAccessViolationOnNonLockedObject@nDatabase@@QAE@PBD0J@Z	claim		claim
 0x007126d0	function	nDatabase::tDatabaseStorage::~tDatabaseStorage	nDatabase::tDatabaseStorage	??1tDatabaseStorage@nDatabase@@UAE@XZ	claim		claim
 0x00712710	function	tStats::tStat::tStat	tStats::tStat	??0tStat@tStats@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	mangled		mangled
@@ -20497,29 +20497,29 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00713b20	function	fn_00713b20		?fn_00713b20@tSwitch@nSwitch@@SAPAV12@XZ	callers		none
 0x00713b60	function	fn_00713b60					none
 0x00713c60	function	fn_00713c60					none
-0x00713da0	function	fn_00713da0		?fn_00713da0@tSwitch@nSwitch@@SAXXZ	callers		none
-0x00713de0	function	fn_00713de0		?fn_00713de0@tSwitch@nSwitch@@SA_NXZ	callers		none
-0x00713ed0	function	fn_00713ed0					none
-0x00713f00	function	fn_00713f00		?fn_00713f00@tSwitch@nSwitch@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@PAVtDataHandler@2@@Z	callers		none
+0x00713da0	function	fn_00713da0	nSwitch::tSwitch	?fn_00713da0@tSwitch@nSwitch@@SAXXZ	claim		none
+0x00713de0	function	fn_00713de0	nSwitch::tSwitch	?fn_00713de0@tSwitch@nSwitch@@SA_NXZ	claim		none
+0x00713ed0	function	fn_00713ed0	nSwitch::tSwitch	?fn_00713ed0@tSwitch@nSwitch@@QAE_NXZ	claim		none
+0x00713f00	function	fn_00713f00	nSwitch::tSwitch	?fn_00713f00@tSwitch@nSwitch@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@PAVtDataHandler@2@@Z	claim		none
 0x00713f90	function	fn_00713f90		?fn_00713f90@fn_00713f90_owner@@QAEXHH@Z	claim		none
 0x00713fb0	function	fn_00713fb0		?fn_00713fb0@tSwitch@nSwitch@@QAEXPAVtDataHandler@2@@Z	callers		none
-0x00713fd0	function	fn_00713fd0		?fn_00713fd0@tSwitch@nSwitch@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@@Z	callers		none
-0x00714000	function	fn_00714000		?fn_00714000@tSwitch@nSwitch@@QAEXPAVtAddress@2@HPBVtStreamable@nDataStore@@@Z	callers		none
-0x00714020	function	fn_00714020		?fn_00714020@tSwitch@nSwitch@@QAEXPAVtAddress@2@HPBVtStreamable@nDataStore@@@Z	callers		none
-0x00714130	function	fn_00714130					none
+0x00713fd0	function	fn_00713fd0	nSwitch::tSwitch	?fn_00713fd0@tSwitch@nSwitch@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@@Z	claim		none
+0x00714000	function	fn_00714000	nSwitch::tSwitch	?fn_00714000@tSwitch@nSwitch@@QAEXPAVtAddress@2@HPBVtStreamable@nDataStore@@@Z	claim		none
+0x00714020	function	fn_00714020	nSwitch::tSwitch	?fn_00714020@tSwitch@nSwitch@@QAEXPAVtAddress@2@HPBVtStreamable@nDataStore@@@Z	claim		none
+0x00714130	function	fn_00714130	nSwitch::tSwitch	?fn_00714130@tSwitch@nSwitch@@QAE?AViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@PAV?$tCallback@J@@@Z	claim		none
 0x00714150	function	fn_00714150		?fn_00714150@tSwitch@nSwitch@@QAEXH@Z	callers		none
 0x00714170	function	fn_00714170		?fn_00714170@fn_00714170_owner@@QAEXXZ	claim		none
 0x00714180	function	fn_00714180		?fn_00714180@fn_00714180_owner@@QAEXXZ	claim		none
-0x00714190	function	fn_00714190					none
+0x00714190	function	fn_00714190	nSwitch::tSwitch	?fn_00714190@tSwitch@nSwitch@@QAE?AVfn_005d8703_ptr@@K@Z	claim		none
 0x007141c0	function	nSwitch::tAssignSwitchID::tAssignSwitchID	nSwitch::tAssignSwitchID	?fn_007141c0@tSwitch@nSwitch@@QAEXPAX@Z	callers		rtti
 0x00714380	function	nSwitch::tAssignCentralDirectoryID::tAssignCentralDirectoryID	nSwitch::tAssignCentralDirectoryID	?fn_00714380@tSwitch@nSwitch@@QAEXPAX@Z	claim		rtti
 0x00714500	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
 0x00714550	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
-0x00714570	function	fn_00714570		?fn_00714570@tSwitch@nSwitch@@QAEXPAX@Z	callers		none
+0x00714570	function	fn_00714570	nSwitch::tSwitch	?fn_00714570@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
 0x00714750	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
 0x007147a0	function	nSwitch::tGetConnectionIP::tResponse::~tResponse	nSwitch::tGetConnectionIP::tResponse	??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ	claim		claim
-0x007147f0	function	fn_007147f0		?fn_007147f0@tSwitch@nSwitch@@QAEXPAX@Z	callers		none
-0x00714900	function	fn_00714900		?fn_00714900@tSwitch@nSwitch@@QAEXPAX@Z	callers		none
+0x007147f0	function	fn_007147f0	nSwitch::tSwitch	?fn_007147f0@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
+0x00714900	function	fn_00714900	nSwitch::tSwitch	?fn_00714900@tSwitch@nSwitch@@QAEXPAX@Z	claim		none
 0x00714a40	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
 0x00714a90	thunk	fn_00714a90		?fn_00714a90@tPong@nSwitch@@QAEXXZ	callers		none
 0x00714aa0	function	nSwitch::tPong::scalar_deleting_destructor	nSwitch::tPong	?scalar_deleting_destructor@tPong@nSwitch@@QAEPAXE@Z	claim		claim
@@ -20535,19 +20535,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00714d70	function	fn_00714d70		?fn_00714d70@@YAXXZ	claim		none
 0x00714d80	function	fn_00714d80		?fn_00714d80@@YAXXZ	claim		none
 0x00714d90	function	fn_00714d90		?fn_00714d90@@YAXXZ	claim		none
-0x00714da0	function	fn_00714da0		??0tUniqueName@nSwitch@@QAE@XZ	add		none
+0x00714da0	function	nSwitch::tUniqueName::tUniqueName	nSwitch::tUniqueName	??0tUniqueName@nSwitch@@QAE@XZ	claim		claim
 0x00714f10	function	nSwitch::tUniqueName::scalar_deleting_destructor	nSwitch::tUniqueName	?scalar_deleting_destructor@tUniqueName@nSwitch@@QAEPAXE@Z	claim		claim
 0x00714f30	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	??0tUniqueName@nSwitch@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	callers		rtti
 0x00715150	function	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>	??0tUniqueName@nSwitch@@QAE@ABVtype_info@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	callers		rtti
-0x00715380	function	fn_00715380		??0tUniqueName@nSwitch@@QAE@ABV01@@Z	add		none
-0x00715500	function	fn_00715500					none
+0x00715380	function	nSwitch::tUniqueName::tUniqueName	nSwitch::tUniqueName	??0tUniqueName@nSwitch@@QAE@ABV01@@Z	claim		claim
+0x00715500	function	fn_00715500		?fn_00715500@fn_00715500_Object@@QAEHK@Z	claim		none
 0x00715750	function	nSwitch::tUniqueName::~tUniqueName	nSwitch::tUniqueName	??1tUniqueName@nSwitch@@UAE@XZ	claim		claim
-0x007158e0	function	fn_007158e0					none
-0x00715ac0	function	fn_00715ac0					none
-0x00715c00	function	fn_00715c00					none
+0x007158e0	function	fn_007158e0	nSwitch::tUniqueName	?fn_007158e0@tUniqueName@nSwitch@@QAEXPBD@Z	claim		none
+0x00715ac0	function	fn_00715ac0		?fn_00715ac0@fn_00715ac0_object@@QAEDJ@Z	claim		none
+0x00715c00	function	fn_00715c00		?fn_00715c00@fn_00715c00_key@@QBE_NABU1@@Z	claim		none
 0x00715cd0	function	nSwitch::tUniqueName::StreamIn	nSwitch::tUniqueName	?StreamIn@tUniqueName@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00715ed0	function	nSwitch::tUniqueName::StreamOut	nSwitch::tUniqueName	?StreamOut@tUniqueName@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
-0x00716040	function	fn_00716040		?fn_00716040@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@PAK@Z	add		none
+0x00716040	function	fn_00716040		?fn_00716040@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@PAK@Z	claim		none
 0x00716190	function	fn_00716190					none
 0x007161a0	function	fn_007161a0		?fn_007161a0@@YAXXZ	claim		none
 0x007161d0	function	fn_007161d0					none
@@ -20572,28 +20572,28 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007169b0	function	fn_007169b0		?fn_007169b0@@YAXXZ	claim		none
 0x007169e0	function	fn_007169e0					none
 0x007169f0	function	fn_007169f0					none
-0x00716a10	function	fn_00716a10					none
-0x00716a30	function	fn_00716a30		??0tAddress@nSwitch@@QAE@XZ	callers		none
+0x00716a10	function	fn_00716a10		??0tStatusChangeInfo@tAddress@nSwitch@@QAE@XZ	callers		none
+0x00716a30	function	nSwitch::tAddress::tAddress	nSwitch::tAddress	??0tAddress@nSwitch@@QAE@XZ	claim		claim
 0x00716bc0	function	nSwitch::tAddress::scalar_deleting_destructor	nSwitch::tAddress	?scalar_deleting_destructor@tAddress@nSwitch@@QAEPAXE@Z	claim		claim
-0x00716be0	function	fn_00716be0		??0tAddress@nSwitch@@QAE@JK_N@Z	callers		none
-0x00716d70	function	fn_00716d70					none
+0x00716be0	function	nSwitch::tAddress::tAddress	nSwitch::tAddress	??0tAddress@nSwitch@@QAE@JK_N@Z	claim		claim
+0x00716d70	function	nSwitch::tAddress::tAddress	nSwitch::tAddress	??0tAddress@nSwitch@@QAE@ABV01@@Z	claim		claim
 0x00716f00	function	nSwitch::tAddress::~tAddress	nSwitch::tAddress	??1tAddress@nSwitch@@UAE@XZ	claim		claim
-0x00716ff0	function	fn_00716ff0					none
-0x00717170	function	fn_00717170					none
+0x00716ff0	function	fn_00716ff0		?fn_00716ff0@fn_00727690_objm30@@QAEHH@Z	claim		none
+0x00717170	function	fn_00717170	nSwitch::tAddress	?fn_00717170@tAddress@nSwitch@@QAEXABV12@@Z	claim		none
 0x00717300	function	fn_00717300		?fn_00717300@fn_00717300_owner@@QBEKXZ	claim		none
 0x00717440	function	fn_00717440		?fn_00717440@fn_00717300_owner@@QBEKXZ	claim		none
-0x00717580	function	fn_00717580		?fn_00717580@tAddress@nSwitch@@QAEXJ@Z	callers		none
-0x007176f0	function	fn_007176f0		?fn_007176f0@tAddress@nSwitch@@QAEXPAV?$tCallback@VtStatusChangeInfo@tAddress@nSwitch@@@@@Z	callers		none
-0x007178f0	function	fn_007178f0		?fn_007178f0@tAddress@nSwitch@@QAEXJ@Z	callers		none
-0x00717950	function	fn_00717950					none
-0x00717a90	function	fn_00717a90		?fn_00717a90@tAddress@nSwitch@@QAE_NXZ	callers		none
+0x00717580	function	fn_00717580	nSwitch::tAddress	?fn_00717580@tAddress@nSwitch@@QAEX_N@Z	claim		none
+0x007176f0	function	fn_007176f0	nSwitch::tAddress	?fn_007176f0@tAddress@nSwitch@@QAEXPAV?$tCallback@VtStatusChangeInfo@tAddress@nSwitch@@@@@Z	claim		none
+0x007178f0	function	fn_007178f0	nSwitch::tAddress	?fn_007178f0@tAddress@nSwitch@@QAEXJ@Z	claim		none
+0x00717950	function	fn_00717950	nSwitch::tAddress	?fn_00717950@tAddress@nSwitch@@QAE_NXZ	claim		none
+0x00717a90	function	fn_00717a90	nSwitch::tAddress	?fn_00717a90@tAddress@nSwitch@@QAE_NXZ	claim		none
 0x00717bf0	function	tMemberCallback<nSwitch::tAddress,long>::~tMemberCallback<nSwitch::tAddress,long>	tMemberCallback<nSwitch::tAddress,long>	?fn_00717bf0@tAddress@nSwitch@@QAEJPAV?$tCallback@VtStatusChangeInfo@tAddress@nSwitch@@@@_N@Z	claim		rtti
-0x00717d90	function	fn_00717d90		?fn_00717d90@tAddress@nSwitch@@QAEXJ@Z	callers		none
-0x00717ec0	function	fn_00717ec0					none
-0x00718030	function	fn_00718030					none
+0x00717d90	function	fn_00717d90	nSwitch::tAddress	?fn_00717d90@tAddress@nSwitch@@QAEXJ@Z	claim		none
+0x00717ec0	function	fn_00717ec0	nSwitch::tAddress	?fn_00717ec0@tAddress@nSwitch@@QAEXJ@Z	claim		none
+0x00718030	function	fn_00718030	nSwitch::tAddress	?fn_00718030@tAddress@nSwitch@@QBE_NABV12@@Z	claim		none
 0x007181a0	function	nSwitch::tAddress::StreamIn	nSwitch::tAddress	?StreamIn@tAddress@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x007183c0	function	nSwitch::tAddress::StreamOut	nSwitch::tAddress	?StreamOut@tAddress@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
-0x00718510	function	fn_00718510		?fn_00718510@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@PBVtAddress@nSwitch@@@Z	callers		none
+0x00718510	function	fn_00718510		?fn_00718510@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AAV12@PBVtAddress@nSwitch@@@Z	claim		none
 0x00718570	function	fn_00718570					none
 0x00718580	function	fn_00718580		?fn_00718580@@YAXXZ	claim		none
 0x007185b0	function	fn_007185b0					none
@@ -20626,19 +20626,19 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00719740	function	fn_00719740					none
 0x00719790	function	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion::tAsyncDataHandlerExcpetion	nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandlerExcpetion	??0tAsyncDataHandlerExcpetion@tImpl@tAsyncDataHandler@nSwitch@@QAE@PBDJ@Z	claim		claim
 0x007197c0	function	tInterlockedScalar<short>::tInterlockedScalar<short>	tInterlockedScalar<short>	??0tObject_007197c0@nSwitch@@QAE@KFV?$tConstSmartPtr@VtRefCount@@@@@Z	claim		rtti
-0x007198a0	function	fn_007198a0					none
+0x007198a0	function	fn_007198a0		??1tObject_007197c0@nSwitch@@QAE@XZ	claim		none
 0x00719990	function	tOptex::Enter	tOptex				mangled
-0x00719a70	function	tOptex::Leave	tOptex				mangled
-0x00719ad0	function	fn_00719ad0					none
-0x00719ca0	function	fn_00719ca0					none
-0x00719e00	function	fn_00719e00					none
-0x00719f30	function	fn_00719f30					none
-0x0071a060	function	fn_0071a060					none
-0x0071a1a0	function	fn_0071a1a0					none
-0x0071a2f0	function	fn_0071a2f0					none
+0x00719a70	function	tOptex::Leave	tOptex	?fn_00719a70@fn_00719a70_optex@@QAEXXZ	claim		mangled
+0x00719ad0	function	fn_00719ad0		?fn_00719ad0@tObject_007197c0@nSwitch@@QAEXKFV?$tConstSmartPtr@VtRefCount@@@@@Z	claim		none
+0x00719ca0	function	fn_00719ca0		?fn_00719ca0@tObject_007197c0@nSwitch@@QAEXXZ	claim		none
+0x00719e00	function	fn_00719e00		?fn_00719e00@tObject_007197c0@nSwitch@@QAEXXZ	claim		none
+0x00719f30	function	fn_00719f30		?fn_00719f30@tObject_007197c0@nSwitch@@QAEXXZ	claim		none
+0x0071a060	function	fn_0071a060		?fn_0071a060@tObject_007197c0@nSwitch@@QAEXFJ@Z	claim		none
+0x0071a1a0	function	fn_0071a1a0		?fn_0071a1a0@tObject_007197c0@nSwitch@@QAE_NXZ	claim		none
+0x0071a2f0	function	fn_0071a2f0		?fn_0071a2f0@tObject_007197c0@nSwitch@@QAEEXZ	claim		none
 0x0071a460	function	fn_0071a460					none
 0x0071a470	function	fn_0071a470					none
-0x0071a490	function	fn_0071a490		??0tImpl@tAsyncDataHandler@nSwitch@@QAE@PAV12@@Z	callers		none
+0x0071a490	function	nSwitch::tAsyncDataHandler::tImpl::tImpl	nSwitch::tAsyncDataHandler::tImpl	??0tImpl@tAsyncDataHandler@nSwitch@@QAE@PAV12@@Z	claim		claim
 0x0071a5d0	function	nSwitch::tAsyncDataHandler::tImpl::scalar_deleting_destructor	nSwitch::tAsyncDataHandler::tImpl	??_GtImpl@tAsyncDataHandler@nSwitch@@UAEPAXI@Z	claim		rtti
 0x0071a5f0	function	nSwitch::tAsyncDataHandler::tImpl::~tImpl	nSwitch::tAsyncDataHandler::tImpl	??1tImpl@tAsyncDataHandler@nSwitch@@UAE@XZ	claim		claim
 0x0071a8c0	function	nSwitch::tAsyncDataHandler::tImpl::fn_slot1	nSwitch::tAsyncDataHandler::tImpl	?fn_slot1@tImpl@tAsyncDataHandler@nSwitch@@UAEXKPAV?$tCallback@PAPAVtAsyncProcedure@nSwitch@@@@@Z	claim		claim
@@ -20661,7 +20661,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071b6d0	function	fn_0071b6d0					none
 0x0071b6e0	function	fn_0071b6e0					none
 0x0071b700	function	std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>::erase	std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>	?erase@?$vector@PAVtDatabaseObject@nDatabase@@V?$allocator@PAVtDatabaseObject@nDatabase@@@std@@@std@@QAEPAPAVtDatabaseObject@nDatabase@@PAPAV34@0@Z	mangled		mangled
-0x0071b740	function	fn_0071b740					none
+0x0071b740	function	fn_0071b740		?erase@?$vector@FV?$allocator@F@std@@@std@@QAEPAFPAF@Z	claim		none
 0x0071b780	function	std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert	std::vector<unsigned_long,std::allocator<unsigned_long>_>	?insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	mangled		mangled
 0x0071b990	function	std::vector<unsigned_short,std::allocator<unsigned_short>_>::insert	std::vector<unsigned_short,std::allocator<unsigned_short>_>	?insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z	mangled		mangled
 0x0071bba0	function	fn_0071bba0		??1?$tSingleAccessWrapper@V?$vector@FV?$allocator@F@std@@@std@@@@QAE@XZ	claim		none
@@ -20675,7 +20675,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071c6e0	function	tInterlockedScalar<short>::scalar_deleting_destructor	tInterlockedScalar<short>	??_G?$tInterlockedScalar@F@@UAEPAXI@Z	claim		rtti
 0x0071c700	function	tInterlockedType<short>::~tInterlockedType<short>	tInterlockedType<short>	??1?$tInterlockedScalar@F@@UAE@XZ	claim		rtti
 0x0071c710	function	std::vector<tJobManager::tJobCategory,std::allocator<tJobManager::tJobCategory>_>::`scalar_deleting_destructor'	std::vector<tJobManager::tJobCategory,std::allocator<tJobManager::tJobCategory>_>	??_G?$vector@VtJobCategory@tJobManager@@V?$allocator@VtJobCategory@tJobManager@@@std@@@std@@QAEPAXI@Z	mangled		mangled
-0x0071c750	function	fn_0071c750					none
+0x0071c750	function	fn_0071c750		??B?$tInterlockedType@F@@QBEFXZ	claim		none
 0x0071c7b0	function	nSwitch::tDataHandler::tDataHandler	nSwitch::tDataHandler	??0tDataHandler@nSwitch@@QAE@XZ	claim		claim
 0x0071c8a0	function	nSwitch::tDataHandler::scalar_deleting_destructor	nSwitch::tDataHandler	??_GtDataHandler@nSwitch@@UAEPAXI@Z	claim		rtti
 0x0071c8c0	function	nSwitch::tDataHandler::~tDataHandler	nSwitch::tDataHandler	??1tDataHandler@nSwitch@@UAE@XZ	claim		claim
@@ -20724,9 +20724,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071e220	function	fn_0071e220	nSwitch::tInterSwitchConnection	?vfunction12@tInterSwitchConnection@nSwitch@@UAEXXZ	claim		none
 0x0071e2a0	function	fn_0071e2a0	nSwitch::tInterSwitchConnection	?vfunction13@tInterSwitchConnection@nSwitch@@UAEJXZ	claim		none
 0x0071e2d0	function	fn_0071e2d0	nSwitch::tInterSwitchConnection	?fn_0071e2d0@tInterSwitchConnection@nSwitch@@UAEXXZ	claim		none
-0x0071e510	function	fn_0071e510		?fn_0071e510@tInterSwitchConnection@nSwitch@@QAEKKPBE@Z	callers		none
+0x0071e510	function	fn_0071e510	nSwitch::tInterSwitchConnection	?fn_0071e510@tInterSwitchConnection@nSwitch@@QAEKKPBE@Z	claim		none
 0x0071e590	function	fn_0071e590	nSwitch::tInterSwitchConnection	?vfunction16@tInterSwitchConnection@nSwitch@@UAEXXZ	claim		none
-0x0071e600	function	fn_0071e600		?insert@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAEABE@Z	callers		none
+0x0071e600	function	fn_0071e600		?insert@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAEABE@Z	claim		none
 0x0071e7b0	function	fn_0071e7b0					none
 0x0071e7c0	function	fn_0071e7c0		?fn_0071e7c0@@YAXXZ	claim		none
 0x0071e7f0	function	fn_0071e7f0					none
@@ -20751,53 +20751,53 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0071f1d0	function	fn_0071f1d0	nSwitch::tSwitchDirectory	?fn_0071f1d0@tSwitchDirectory@nSwitch@@QAEXXZ	claim		none
 0x0071f3b0	function	fn_0071f3b0	nSwitch::tSwitchDirectory	?fn_0071f3b0@tSwitchDirectory@nSwitch@@QAE_NXZ	claim		none
 0x0071f630	function	fn_0071f630	nSwitch::tSwitchDirectory	?fn_0071f630@tSwitchDirectory@nSwitch@@QAEXJ@Z	claim		none
-0x0071f640	function	fn_0071f640		?fn_0071f640@tSwitchDirectory@nSwitch@@QAEJV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@@Z	callers		none
-0x0071fa30	function	fn_0071fa30		?fn_0071fa30@tSwitchDirectory@nSwitch@@QAEXJ@Z	callers		none
-0x0071faa0	function	fn_0071faa0					none
+0x0071f640	function	fn_0071f640	nSwitch::tSwitchDirectory	?fn_0071f640@tSwitchDirectory@nSwitch@@QAEJV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@@Z	claim		none
+0x0071fa30	function	fn_0071fa30	nSwitch::tSwitchDirectory	?fn_0071fa30@tSwitchDirectory@nSwitch@@QAEXJ@Z	claim		none
+0x0071faa0	function	fn_0071faa0	nSwitch::tSwitchDirectory	?fn_0071faa0@tSwitchDirectory@nSwitch@@QAEXPBVtAddress@2@HPBVtStreamable@nDataStore@@@Z	claim		none
 0x0071fd40	thunk	nSwitch::tInvalidSwitchID::~tInvalidSwitchID	nSwitch::tInvalidSwitchID	??1tInvalidSwitchID@nSwitch@@UAE@XZ	claim		claim
 0x0071fd50	function	nSwitch::tInvalidSwitchID::tInvalidSwitchID	nSwitch::tInvalidSwitchID	??0tInvalidSwitchID@nSwitch@@QAE@ABV01@@Z	claim		claim
-0x0071fd90	function	fn_0071fd90		?fn_0071fd90@tSwitchDirectory@nSwitch@@QAEXABVtAddress@2@JABVtBuffer@nDataStore@@@Z	callers		none
+0x0071fd90	function	fn_0071fd90	nSwitch::tSwitchDirectory	?fn_0071fd90@tSwitchDirectory@nSwitch@@QAEXABVtAddress@2@JABVtBuffer@nDataStore@@@Z	claim		none
 0x0071fe60	function	fn_0071fe60	nSwitch::tSwitchDirectory	?fn_0071fe60@tSwitchDirectory@nSwitch@@QAE?AViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@PAV?$tCallback@J@@@Z	claim		none
 0x0071fed0	function	fn_0071fed0	nSwitch::tSwitchDirectory	?fn_0071fed0@tSwitchDirectory@nSwitch@@QAEXViterator@?$list@PAV?$tCallback@J@@V?$allocator@PAV?$tCallback@J@@@std@@@std@@@Z	claim		none
-0x0071ff00	function	fn_0071ff00		?fn_0071ff00@tSwitchDirectory@nSwitch@@AAEXJ@Z	callers		none
+0x0071ff00	function	fn_0071ff00	nSwitch::tSwitchDirectory	?fn_0071ff00@tSwitchDirectory@nSwitch@@AAEXJ@Z	claim		none
 0x00720220	function	fn_00720220	nSwitch::tSwitchDirectory	?fn_00720220@tSwitchDirectory@nSwitch@@AAEXXZ	claim		none
-0x00720250	function	fn_00720250		?fn_00720250@tSwitchDirectory@nSwitch@@AAEXJ@Z	callers		none
-0x00720540	function	fn_00720540					none
-0x00720b30	function	fn_00720b30					none
+0x00720250	function	fn_00720250	nSwitch::tSwitchDirectory	?fn_00720250@tSwitchDirectory@nSwitch@@AAEXJ@Z	claim		none
+0x00720540	function	fn_00720540		?fn_00720540@tSwitchDirectory@nSwitch@@QAE?AVfn_005d8703_ptr@@K@Z	callers		none
+0x00720b30	function	fn_00720b30	nSwitch::tSwitchDirectory	?fn_00720b30@tSwitchDirectory@nSwitch@@QAEXJABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	claim		none
 0x00720d30	function	fn_00720d30		?fn_00720d30@tSwitchDirectory@nSwitch@@QAEKXZ	callers		none
 0x00720d40	function	std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>::~pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>	std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>	??1?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@QAE@XZ	mangled		mangled
-0x00720d50	function	fn_00720d50					none
+0x00720d50	function	fn_00720d50		?fn_00720d50@fn_00720d50_vector@@QAEPAV?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@PAV2@ABV2@@Z	claim		none
 0x00720ee0	function	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>::insert	std::map<long,std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>,std::less<long>,std::allocator<std::vector<nDatabase::tDatabaseObject*,std::allocator<nDatabase::tDatabaseObject*>_>_>_>				mangled
 0x00720fd0	function	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	std::_Tree<char,std::pair<char_const_,eMapObjectType>,std::map<char,eMapObjectType,std::less<char>,std::allocator<eMapObjectType>_>::_Kfn,std::less<char>,std::allocator<eMapObjectType>_>	??0?$_Tree@DU?$pair@$$CBDW4eMapObjectType@@@std@@U_Kfn@?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@2@U?$less@D@2@V?$allocator@W4eMapObjectType@@@2@@std@@QAE@ABU?$less@D@1@_NABV?$allocator@W4eMapObjectType@@@1@@Z	mangled		mangled
 0x00721040	function	fn_00721040		?fn_00721040@fn_00721040_tree@@QAEXXZ	claim		none
-0x00721100	function	fn_00721100					none
+0x00721100	function	fn_00721100		?fn_00721100@fn_00721100_pair@@QAEPAV1@ABJABQAVtRefCount@@@Z	claim		none
 0x00721140	function	fn_00721140					none
 0x00721150	function	fn_00721150		?fn_00721150@@YAXXZ	claim		none
 0x00721180	function	fn_00721180					none
 0x00721190	function	fn_00721190					none
 0x007211b0	function	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::erase	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?erase@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAE?AViterator@12@V312@0@Z	mangled		mangled
-0x00721260	function	fn_00721260					none
-0x007212c0	function	fn_007212c0		??0tOptex@@QAE@W4eUse@tThreadState@@K@Z	callers		none
+0x00721260	function	fn_00721260		?equal_range@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAE?AU?$pair@Viterator@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@V123@@2@ABW4eType@tLanguageTag@@@Z	claim		none
+0x007212c0	function	tOptex::tOptex	tOptex	??0tOptex@@QAE@W4eUse@tThreadState@@K@Z	claim		claim
 0x007212e0	function	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Destroy	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?_Destroy@?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@IAEXPAV?$tSmartPtr@VtLanguageTag@@@@0@Z	mangled		mangled
 0x00721310	function	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Ucopy	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?_Ucopy@?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@IAEPAV?$tSmartPtr@VtLanguageTag@@@@PBV3@0PAV3@@Z	mangled		mangled
 0x00721350	function	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Ufill	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?_Ufill@?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@IAEXPAV?$tSmartPtr@VtLanguageTag@@@@IABV3@@Z	mangled		mangled
 0x00721380	function	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::erase	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?erase@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAE?AViterator@12@V312@@Z	mangled		mangled
 0x00721760	function	fn_00721760		?_Erase@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@IAEXPAU_Node@12@@Z	claim		none
 0x007217a0	function	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Insert	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?_Insert@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@2@@Z	mangled		mangled
-0x007219f0	function	fn_007219f0		??4?$tInterlockedScalar@J@@QAEJJ@Z	callers		none
+0x007219f0	function	fn_007219f0		??4?$tInterlockedScalar@J@@QAEJJ@Z	claim		none
 0x00721a70	function	tInterlockedType<unsigned_long>::~tInterlockedType<unsigned_long>	tInterlockedType<unsigned_long>	??1?$tInterlockedScalar@K@@UAE@XZ	callers		rtti
 0x00721a80	function	fn_00721a80		??1?$tSingleAccessWrapper@V?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@@@QAE@XZ	claim		none
-0x00721bd0	function	fn_00721bd0					none
+0x00721bd0	function	fn_00721bd0		?Delete@?$tSingleAccessWrapper@V?$vector@V?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtInterSwitchConnection@nSwitch@@@@@std@@@std@@@@QAEXXZ	claim		none
 0x00721d50	function	tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>::~tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>	tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>	??1?$tInterlockedScalar@W4eShutdownMode@tSwitchDirectory@nSwitch@@@@UAE@XZ	callers		rtti
 0x00721d60	function	fn_00721d60		??1?$tSingleAccessWrapper@Vfn_00721d60_pointee@@@@QAE@XZ	claim		none
-0x00721ef0	function	fn_00721ef0		?Delete@?$tSingleAccessWrapper@V?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@std@@@@QAEXXZ	callers		none
+0x00721ef0	function	fn_00721ef0		?Delete@?$tSingleAccessWrapper@V?$map@DW4eMapObjectType@@U?$less@D@std@@V?$allocator@W4eMapObjectType@@@3@@std@@@@QAEXXZ	claim		none
 0x00722040	function	tMemberCallback<tJobManager,long>::operator()	tMemberCallback<tJobManager,long>	??R?$tMemberCallback@VtJobManager@@J@@UAEXJ@Z	mangled		mangled
 0x00722050	function	tSmartPtr<tLanguageTag>::tSmartPtr<tLanguageTag>	tSmartPtr<tLanguageTag>	??0?$tSmartPtr@VtLanguageTag@@@@QAE@ABV0@@Z	claim		mangled
 0x00722070	function	fn_00722070		??1fn_00722070_owner@@QAE@XZ	claim		none
 0x007221c0	function	fn_007221c0		??1fn_007221c0_owner@@QAE@XZ	claim		none
 0x00722310	function	std::_Distance		?_Distance@std@@YAXViterator@?$_Tree@Vfn_00722310_elem@@V1@U_Kfn@?$set@Vfn_00722310_elem@@U?$less@Vfn_00722310_elem@@@std@@V?$allocator@Vfn_00722310_elem@@@3@@std@@U?$less@Vfn_00722310_elem@@@4@V?$allocator@Vfn_00722310_elem@@@4@@1@0AAI@Z	claim		claim
-0x00722370	function	fn_00722370					none
-0x007223c0	function	fn_007223c0					none
+0x00722370	function	std::fill		?fill@std@@YAXPAV?$tSmartPtr@VtRefCount@@@@0ABV2@@Z	claim		claim
+0x007223c0	function	std::copy_backward		?copy_backward@std@@YAPAV?$tSmartPtr@VtRefCount@@@@PAV2@00@Z	claim		claim
 0x00722420	function	std::_Construct					mangled
 0x00722470	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@1@ABU21@@Z	mangled		mangled
 0x007224c0	function	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>::scalar_deleting_destructor	tDelayedResult<std::basic_string<char,std::char_traits<char>,std::allocator<char>_>_>	?scalar_deleting_destructor@?$tDelayedResult@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@QAEPAV1@E@Z	claim		rtti
@@ -20808,10 +20808,10 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007225c0	function	fn_007225c0		?fn_007225c0@fn_007225c0_tree@@QAEXXZ	claim		none
 0x00722690	function	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>::~vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>	std::vector<tSmartPtr<tLanguageTag>,std::allocator<tSmartPtr<tLanguageTag>_>_>	??1?$vector@V?$tSmartPtr@VtLanguageTag@@@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@std@@@std@@QAE@XZ	mangled		mangled
 0x007226d0	function	tInterlockedType<long>::tInterlockedType<long>	tInterlockedType<long>	??0?$tInterlockedType@J@@QAE@ABJ@Z	claim		rtti
-0x007226f0	function	fn_007226f0					none
-0x00722720	function	fn_00722720		??0?$tConstSmartPtr@Vfn_00714cb0_elem@@@@QAE@PBVfn_00714cb0_elem@@@Z	callers		none
+0x007226f0	function	fn_007226f0		?fn_007226f0@fn_007226f0_owner@@QBEJXZ	claim		none
+0x00722720	function	fn_00722720		??0?$tConstSmartPtr@Vfn_00714cb0_elem@@@@QAE@PBVfn_00714cb0_elem@@@Z	claim		none
 0x00722740	function	tInterlockedType<unsigned_long>::tInterlockedType<unsigned_long>	tInterlockedType<unsigned_long>	??0?$tInterlockedType@K@@QAE@ABK@Z	claim		rtti
-0x00722760	function	fn_00722760					none
+0x00722760	function	fn_00722760		?SetVal@?$tInterlockedType@J@@IAEJABJ@Z	claim		none
 0x00722790	function	tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>::tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>	tInterlockedType<nSwitch::tSwitchDirectory::eShutdownMode>	??0?$tInterlockedType@W4eShutdownMode@tSwitchDirectory@nSwitch@@@@QAE@ABW4eShutdownMode@tSwitchDirectory@nSwitch@@@Z	claim		rtti
 0x007227b0	function	tConstSmartPtr<tLanguageTag>::tConstSmartPtr<tLanguageTag>	tConstSmartPtr<tLanguageTag>	??0?$tConstSmartPtr@VtLanguageTag@@@@QAE@PBVtLanguageTag@@@Z	mangled		mangled
 0x00722820	function	fn_00722820		?fn_00722820@@YAXXZ	claim		none
@@ -20829,14 +20829,14 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007230b0	function	nSwitch::tPublishUniqueName::tPublishUniqueName	nSwitch::tPublishUniqueName	?fn_007230b0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		rtti
 0x00723270	function	nSwitch::tPublishUniqueName::~tPublishUniqueName	nSwitch::tPublishUniqueName	??1tPublishUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x007232d0	function	nSwitch::tPublishUniqueName::scalar_deleting_destructor	nSwitch::tPublishUniqueName	?scalar_deleting_destructor@tPublishUniqueName@nSwitch@@QAEPAV12@E@Z	claim		claim
-0x007232f0	function	fn_007232f0		?fn_007232f0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
+0x007232f0	function	fn_007232f0	nSwitch::tCentralObjectDirectory	?fn_007232f0@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00723630	function	std::pair<tString_const_,tPreferenceItem>::~pair<tString_const_,tPreferenceItem>	std::pair<tString_const_,tPreferenceItem>				mangled
 0x00723680	function	nSwitch::tFindUniqueName::tResponse::~tResponse	nSwitch::tFindUniqueName::tResponse	??1tResponse@tFindUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x007236e0	function	nSwitch::tFindUniqueName::tResponse::scalar_deleting_destructor	nSwitch::tFindUniqueName::tResponse	?scalar_deleting_destructor@tResponse@tFindUniqueName@nSwitch@@QAEPAV123@E@Z	claim		claim
-0x00723700	function	fn_00723700		?fn_00723700@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
+0x00723700	function	fn_00723700	nSwitch::tCentralObjectDirectory	?fn_00723700@tCentralObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00723a50	function	nSwitch::tUnPublishUniqueName::~tUnPublishUniqueName	nSwitch::tUnPublishUniqueName	??1tUnPublishUniqueName@nSwitch@@UAE@XZ	claim		claim
 0x00723ac0	function	nSwitch::tCentralObjectDirectory::fn_slot5	nSwitch::tCentralObjectDirectory	?fn_slot5@tCentralObjectDirectory@nSwitch@@UAEXKK@Z	claim		claim
-0x00723b10	function	fn_00723b10		?find@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@QAE?AViterator@12@ABVtUniqueName@nSwitch@@@Z	callers		none
+0x00723b10	function	fn_00723b10		?find@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@QAE?AViterator@12@ABVtUniqueName@nSwitch@@@Z	claim		none
 0x00723b90	function	fn_00723b90		?fn_00723b90@fn_00723b90_owner@@QAEXXZ	claim		none
 0x00723bf0	function	fn_00723bf0					none
 0x00723c00	function	fn_00723c00		?fn_00723c00@@YAXXZ	claim		none
@@ -20851,17 +20851,17 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00723f90	function	nSwitch::tProxyObjectDirectory::tProxyObjectDirectory	nSwitch::tProxyObjectDirectory	??0tProxyObjectDirectory@nSwitch@@QAE@PAVtDataHandler@1@@Z	claim		claim
 0x00723fc0	function	nSwitch::tProxyObjectDirectory::scalar_deleting_destructor	nSwitch::tProxyObjectDirectory	?scalar_deleting_destructor@tProxyObjectDirectory@nSwitch@@QAEPAV12@E@Z	claim		claim
 0x00723fe0	function	nSwitch::tProxyObjectDirectory::~tProxyObjectDirectory	nSwitch::tProxyObjectDirectory	??1tProxyObjectDirectory@nSwitch@@UAE@XZ	callers		rtti
-0x00724000	function	fn_00724000	nSwitch::tProxyObjectDirectory				vtable
-0x00724250	function	fn_00724250	nSwitch::tProxyObjectDirectory				vtable
-0x00724450	function	fn_00724450	nSwitch::tProxyObjectDirectory				vtable
+0x00724000	function	nSwitch::tProxyObjectDirectory::fn_slot15	nSwitch::tProxyObjectDirectory	?fn_slot15@tProxyObjectDirectory@nSwitch@@UAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@K_NPBVtAddress@2@@Z	claim		claim
+0x00724250	function	nSwitch::tProxyObjectDirectory::fn_slot21	nSwitch::tProxyObjectDirectory	?fn_slot21@tProxyObjectDirectory@nSwitch@@UAE?AV?$tConstSmartPtr@VtAddress@nSwitch@@@@ABVtUniqueName@2@K@Z	claim		claim
+0x00724450	function	nSwitch::tProxyObjectDirectory::fn_slot27	nSwitch::tProxyObjectDirectory	?fn_slot27@tProxyObjectDirectory@nSwitch@@UAEXPAVfn_00727a40_owner@@@Z	claim		claim
 0x007245b0	function	nSwitch::tProxyObjectDirectory::fn_slot11	nSwitch::tProxyObjectDirectory	?fn_slot11@tProxyObjectDirectory@nSwitch@@UAEXK@Z	claim		claim
 0x007245d0	function	fn_007245d0	nSwitch::tProxyObjectDirectory				vtable
-0x00724940	function	fn_00724940	nSwitch::tProxyObjectDirectory				vtable
-0x00724bb0	function	fn_00724bb0	nSwitch::tProxyObjectDirectory				vtable
-0x00724d70	function	fn_00724d70	nSwitch::tProxyObjectDirectory				vtable
+0x00724940	function	nSwitch::tProxyObjectDirectory::fn_slot13	nSwitch::tProxyObjectDirectory	?fn_slot13@tProxyObjectDirectory@nSwitch@@UAEXXZ	claim		claim
+0x00724bb0	function	nSwitch::tProxyObjectDirectory::fn_slot33	nSwitch::tProxyObjectDirectory	?fn_slot33@tProxyObjectDirectory@nSwitch@@UAEXXZ	claim		claim
+0x00724d70	function	nSwitch::tProxyObjectDirectory::fn_slot32	nSwitch::tProxyObjectDirectory	?fn_slot32@tProxyObjectDirectory@nSwitch@@UAEXK@Z	claim		claim
 0x00724fc0	function	fn_00724fc0	nSwitch::tProxyObjectDirectory	?fn_00724fc0@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x00725180	function	fn_00725180	nSwitch::tProxyObjectDirectory	?fn_00725180@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
-0x00725340	function	fn_00725340		?fn_00725340@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	callers		none
+0x00725340	function	fn_00725340	nSwitch::tProxyObjectDirectory	?fn_00725340@tProxyObjectDirectory@nSwitch@@QAEXPBVtBuffer@nDataStore@@@Z	claim		none
 0x007254a0	function	nSwitch::tProxyObjectDirectory::fn_slot5	nSwitch::tProxyObjectDirectory	?fn_slot5@tProxyObjectDirectory@nSwitch@@UAEXKK@Z	claim		claim
 0x00725500	function	fn_00725500					none
 0x00725510	function	fn_00725510		?fn_00725510@@YAXXZ	claim		none
@@ -20896,8 +20896,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00726760	function	nSwitch::tGetConnectionIP::tGetConnectionIP	nSwitch::tGetConnectionIP	??0tGetConnectionIP@nSwitch@@QAE@ABVtAddress@1@JJ@Z	claim		claim
 0x007267d0	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
 0x007267f0	function	nSwitch::tGetConnectionIP::tGetConnectionIP	nSwitch::tGetConnectionIP	??0tGetConnectionIP@nSwitch@@QAE@XZ	claim		claim
-0x00726840	function	fn_00726840	nSwitch::tGetConnectionIP				vtable
-0x00726a50	function	fn_00726a50	nSwitch::tGetConnectionIP				vtable
+0x00726840	function	nSwitch::tGetConnectionIP::StreamOut	nSwitch::tGetConnectionIP	?StreamOut@tGetConnectionIP@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
+0x00726a50	function	nSwitch::tGetConnectionIP::StreamIn	nSwitch::tGetConnectionIP	?StreamIn@tGetConnectionIP@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
 0x00726bb0	function	fn_00726bb0					none
 0x00726bc0	function	fn_00726bc0		?fn_00726bc0@@YAXXZ	claim		none
 0x00726bf0	function	fn_00726bf0					none
@@ -20932,15 +20932,15 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00727380	function	fn_00727380					none
 0x007273b0	function	fn_007273b0					none
 0x007273c0	function	fn_007273c0					none
-0x007273e0	function	fn_007273e0					none
-0x00727500	function	fn_00727500					none
+0x007273e0	function	fn_007273e0		??0fn_00727a40_owner@@QAE@XZ	claim		none
+0x00727500	function	fn_00727500		??1fn_00727a40_owner@@QAE@XZ	claim		none
 0x00727680	function	fn_00727680		?fn_00727680@fn_00727680_owner@@QAEHH@Z	claim		none
 0x00727690	function	fn_00727690		?fn_00727690@fn_00727690_owner@@QAEHH@Z	claim		none
-0x007276a0	function	fn_007276a0					none
-0x00727890	function	fn_00727890					none
+0x007276a0	function	fn_007276a0		?fn_007276a0@fn_00727a40_owner@@QAEXK@Z	claim		none
+0x00727890	function	fn_00727890		?fn_00727890@fn_00727a40_owner@@QAEXK@Z	claim		none
 0x00727a30	function	fn_00727a30		?fn_00727a30@fn_00727a30_owner@@QAEPAV1@XZ	claim		none
 0x00727a40	function	fn_00727a40		?fn_00727a40@fn_00727a40_owner@@QAE?AV?$tSmartPtr@VtAddress@nSwitch@@@@XZ	claim		none
-0x00727a70	function	fn_00727a70					none
+0x00727a70	function	fn_00727a70		?fn_00727a70@fn_00727a40_owner@@QAE?AV?$tAccessPointer@V?$map@KVtAddress@nSwitch@@U?$less@K@std@@V?$allocator@VtAddress@nSwitch@@@4@@std@@V?$tSingleAccessWrapper@V?$map@KVtAddress@nSwitch@@U?$less@K@std@@V?$allocator@VtAddress@nSwitch@@@4@@std@@@@@@XZ	claim		none
 0x00727a90	function	nSwitch::tObjectDirectory::tObjectDirectory	nSwitch::tObjectDirectory	??0tObjectDirectory@nSwitch@@QAE@PAVtDataHandler@1@@Z	claim		claim
 0x00727d00	function	nSwitch::tObjectDirectory::scalar_deleting_destructor	nSwitch::tObjectDirectory	?scalar_deleting_destructor@tObjectDirectory@nSwitch@@QAEPAV12@E@Z	claim		claim
 0x00727d20	function	nSwitch::tObjectDirectory::~tObjectDirectory	nSwitch::tObjectDirectory	??1tObjectDirectory@nSwitch@@UAE@XZ	callers		rtti
@@ -20974,24 +20974,24 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072a3b0	function	fn_0072a3b0					none
 0x0072a3d0	function	fn_0072a3d0		?fn_0072a3d0@fn_0072a3d0_tree@@QAEXXZ	claim		none
 0x0072a490	function	std::map<nDatabase::tID,nDatabase::tDatabaseObject*,std::less<nDatabase::tID>,std::allocator<nDatabase::tDatabaseObject*>_>::insert	std::map<nDatabase::tID,nDatabase::tDatabaseObject*,std::less<nDatabase::tID>,std::allocator<nDatabase::tDatabaseObject*>_>				mangled
-0x0072a580	function	fn_0072a580					none
-0x0072a620	function	fn_0072a620					none
+0x0072a580	function	fn_0072a580		?fn_0072a580@fn_0072a580_tree@@QAEXXZ	claim		none
+0x0072a620	function	fn_0072a620		??0?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@QAE@ABVtUniqueName@nSwitch@@ABQAVfn_00727a40_owner@@@Z	claim		none
 0x0072a640	function	std::vector<unsigned_long,std::allocator<unsigned_long>_>::insert	std::vector<unsigned_long,std::allocator<unsigned_long>_>	?insert@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAKABK@Z	mangled		mangled
 0x0072a7e0	function	fn_0072a7e0		?_Destroy@fn_0072a7e0_vector@@QAEXPAV?$tSmartPtr@VtPacket@nSwitch@@@@0@Z	claim		none
-0x0072a810	function	fn_0072a810					none
+0x0072a810	function	fn_0072a810		?fn_0072a810@fn_0072a810_tree@@QAE?AU?$pair@Viterator@?$_Tree@VtID@nDatabase@@U?$pair@$$CBVtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@@std@@U_Kfn@?$map@VtID@nDatabase@@VtBlock@tStreamDatabaseStorage@2@U?$less@VtID@nDatabase@@@std@@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@6@@4@U?$less@VtID@nDatabase@@@4@V?$allocator@VtBlock@tStreamDatabaseStorage@nDatabase@@@4@@std@@_N@std@@ABU?$pair@$$CBKVtAddress@nSwitch@@@3@@Z	claim		none
 0x0072aa40	function	fn_0072aa40		?fn_0072aa40@fn_0072aa40_tree@@QAE?AViterator@1@V21@0@Z	claim		none
-0x0072aaf0	function	fn_0072aaf0					none
-0x0072ab50	function	fn_0072ab50					none
-0x0072ae00	function	fn_0072ae00		?insert@?$vector@V?$tSmartPtr@VtPacket@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtPacket@nSwitch@@@@@std@@@std@@QAEXPAV?$tSmartPtr@VtPacket@nSwitch@@@@IABV3@@Z	callers		none
+0x0072aaf0	function	fn_0072aaf0		?_Init@?$_Tree@VtUniqueName@nSwitch@@U?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@U_Kfn@?$map@VtUniqueName@nSwitch@@PAVfn_00727a40_owner@@U?$less@VtUniqueName@nSwitch@@@std@@V?$allocator@PAVfn_00727a40_owner@@@5@@4@U?$less@VtUniqueName@nSwitch@@@4@V?$allocator@PAVfn_00727a40_owner@@@4@@std@@IAEXXZ	claim		none
+0x0072ab50	function	fn_0072ab50		?insert@?$vector@V?$tSmartPtr@VtAddress@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtAddress@nSwitch@@@@@std@@@std@@QAEXPAV?$tSmartPtr@VtAddress@nSwitch@@@@IABV3@@Z	claim		none
+0x0072ae00	function	fn_0072ae00		?insert@?$vector@V?$tSmartPtr@VtPacket@nSwitch@@@@V?$allocator@V?$tSmartPtr@VtPacket@nSwitch@@@@@std@@@std@@QAEXPAV?$tSmartPtr@VtPacket@nSwitch@@@@IABV3@@Z	claim		none
 0x0072b0b0	function	fn_0072b0b0		?fn_0072b0b0@fn_0072aa40_tree@@QAE?AViterator@1@V21@@Z	claim		none
 0x0072b490	function	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::lower_bound	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?lower_bound@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAE?AViterator@12@ABW4eType@tLanguageTag@@@Z	mangled		mangled
 0x0072b4d0	function	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::upper_bound	std::_Tree<tLanguageTag::eType,std::pair<tLanguageTag::eType_const_,tSmartPtr<tLanguageTag>_>,std::multimap<tLanguageTag::eType,tSmartPtr<tLanguageTag>,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>::_Kfn,std::less<tLanguageTag::eType>,std::allocator<tSmartPtr<tLanguageTag>_>_>	?upper_bound@?$_Tree@W4eType@tLanguageTag@@U?$pair@$$CBW4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@@std@@U_Kfn@?$multimap@W4eType@tLanguageTag@@V?$tSmartPtr@VtLanguageTag@@@@U?$less@W4eType@tLanguageTag@@@std@@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@5@@4@U?$less@W4eType@tLanguageTag@@@4@V?$allocator@V?$tSmartPtr@VtLanguageTag@@@@@4@@std@@QAE?AViterator@12@ABW4eType@tLanguageTag@@@Z	mangled		mangled
 0x0072b510	function	fn_0072b510		?fn_0072b510@fn_0072b510_Tree@@QAEXPAUfn_0072b510_Node@@@Z	claim		none
-0x0072b550	function	fn_0072b550					none
-0x0072b7a0	function	fn_0072b7a0					none
+0x0072b550	function	fn_0072b550		?fn_0072b550@fn_0072a810_tree@@QAE?AVfn_0072be30_Iterator@@PAUfn_0072be30_Node@@0ABU?$pair@$$CBKVtAddress@nSwitch@@@std@@@Z	claim		none
+0x0072b7a0	function	fn_0072b7a0		?fn_0072b7a0@fn_0072a810_tree@@QAEPAUfn_0072be30_Node@@PAU2@D@Z	claim		none
 0x0072b7c0	function	fn_0072b7c0		?erase@?$_Tree@Ufn_0072a340_Value@@U1@U_Kfn@?$set@Ufn_0072a340_Value@@U?$less@Ufn_0072a340_Value@@@std@@V?$allocator@Ufn_0072a340_Value@@@3@@std@@U?$less@Ufn_0072a340_Value@@@4@V?$allocator@Ufn_0072a340_Value@@@4@@std@@QAE?AViterator@12@V312@@Z	claim		none
 0x0072bba0	function	fn_0072bba0		?fn_0072bba0@fn_0072bba0_Tree@@QAEXPAUfn_0072bba0_Node@@@Z	claim		none
-0x0072bbe0	function	fn_0072bbe0					none
+0x0072bbe0	function	fn_0072bbe0		?fn_0072bbe0@fn_0072bbe0_tree@@QAE?AViterator@1@PAUnode@1@0ABU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@std@@@Z	claim		none
 0x0072be30	function	fn_0072be30		?fn_0072be30@fn_0072be30_Iterator@@QAEXXZ	claim		none
 0x0072be90	function	fn_0072be90		?fn_0072be90@fn_0072be90_Iterator@@QAEXXZ	claim		none
 0x0072bef0	function	fn_0072bef0		??1?$tSingleAccessWrapper@Vfn_0072bef0_pointee@@@@QAE@XZ	claim		none
@@ -21008,39 +21008,39 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072cc20	function	fn_0072cc20		??1fn_0072cc20_owner@@QAE@XZ	claim		none
 0x0072cd70	function	fn_0072cd70		??1fn_0072cd70_owner@@QAE@XZ	claim		none
 0x0072cec0	function	fn_0072cec0		??1fn_0072cec0_owner@@QAE@XZ	claim		none
-0x0072d010	function	fn_0072d010					none
-0x0072d060	function	fn_0072d060					none
-0x0072d0b0	function	fn_0072d0b0					none
+0x0072d010	function	fn_0072d010		?fn_0072d010@@YAXPAXABU?$pair@$$CBKVtAddress@nSwitch@@@std@@@Z	claim		none
+0x0072d060	function	std::_Construct		?_Construct@std@@YAXPAU?$pair@$$CBVtUniqueName@nSwitch@@PAVfn_00727a40_owner@@@1@ABU21@@Z	claim		claim
+0x0072d0b0	function	std::_Construct		?_Construct@std@@YAXPAV?$tSmartPtr@VtAddress@nSwitch@@@@ABV2@@Z	claim		claim
 0x0072d100	function	std::_Construct					mangled
 0x0072d150	function	fn_0072d150		?fn_0072d150@fn_0072d150_type@@QAEPAU1@E@Z	claim		none
-0x0072d170	function	fn_0072d170					none
-0x0072d1c0	function	fn_0072d1c0					none
+0x0072d170	function	fn_0072d170		?fn_0072d170@fn_0072d170_type@@QAEPAU1@E@Z	claim		none
+0x0072d1c0	function	fn_0072d1c0		?fn_0072d1c0@fn_0072d1c0_type@@QAEPAU1@E@Z	claim		none
 0x0072d210	function	fn_0072d210		?fn_0072d210@fn_0072d210_type@@QAEPAU1@E@Z	claim		none
 0x0072d230	function	fn_0072d230		?fn_0072d230@fn_0072d230_type@@QAEPAU1@E@Z	claim		none
 0x0072d250	function	fn_0072d250		?fn_0072d250@fn_0072d250_type@@QAEPAU1@E@Z	claim		none
 0x0072d270	function	fn_0072d270		?fn_0072d270@fn_0072d150_type@@QAEXXZ	claim		none
-0x0072d340	function	fn_0072d340		?_Destroy@?$vector@Vfn_0072c5a0_elem@@V?$allocator@Vfn_0072c5a0_elem@@@std@@@std@@IAEXPAVfn_0072c5a0_elem@@0@Z	callers		none
-0x0072d370	function	fn_0072d370					none
+0x0072d340	function	fn_0072d340		?_Destroy@?$vector@Vfn_0072c5a0_elem@@V?$allocator@Vfn_0072c5a0_elem@@@std@@@std@@IAEXPAVfn_0072c5a0_elem@@0@Z	claim		none
+0x0072d370	function	fn_0072d370		?fn_0072d370@fn_0072d370_type@@QAEAAU1@ABU1@@Z	claim		none
 0x0072d3b0	function	std::_Distance		?_Distance@std@@YAXViterator@?$_Tree@Vfn_0072d3b0_elem@@V1@U_Kfn@?$set@Vfn_0072d3b0_elem@@U?$less@Vfn_0072d3b0_elem@@@std@@V?$allocator@Vfn_0072d3b0_elem@@@3@@std@@U?$less@Vfn_0072d3b0_elem@@@4@V?$allocator@Vfn_0072d3b0_elem@@@4@@1@0AAI@Z	claim		claim
 0x0072d460	function	fn_0072d460		?fn_0072d460@@YAXXZ	claim		none
 0x0072d470	function	fn_0072d470		?fn_0072d470@@YAXXZ	claim		none
 0x0072d480	function	fn_0072d480		?fn_0072d480@@YAXXZ	claim		none
 0x0072d490	function	tConstSmartPtr<tLanguageTag>::operator=	tConstSmartPtr<tLanguageTag>	??4?$tConstSmartPtr@VtLanguageTag@@@@QAEPAVtLanguageTag@@PBV1@@Z	claim		mangled
 0x0072d4d0	function	fn_0072d4d0	nSwitch::tObjectDirectory				vtable
-0x0072d4e0	function	nDataStore::tBuffer::tBuffer	nDataStore::tBuffer				rtti
-0x0072d730	function	fn_0072d730		??0tMessageCache@nSwitch@@QAE@XZ	callers		none
+0x0072d4e0	function	nDataStore::tBuffer::tBuffer	nDataStore::tBuffer	??0fn_0072dd20_entry@@QAE@JPBVtBuffer@nDataStore@@@Z	claim		rtti
+0x0072d730	function	nSwitch::tMessageCache::tMessageCache	nSwitch::tMessageCache	??0tMessageCache@nSwitch@@QAE@XZ	claim		claim
 0x0072d7e0	function	nSwitch::tMessageCache::scalar_deleting_destructor	nSwitch::tMessageCache	?scalar_deleting_destructor@tMessageCache@nSwitch@@QAEPAV12@E@Z	claim		claim
-0x0072d800	function	nSwitch::tMessageCache::~tMessageCache	nSwitch::tMessageCache	??1tMessageCache@nSwitch@@UAE@XZ	callers		rtti
-0x0072d9b0	function	nSwitch::tMessageCache::scalar_deleting_destructor	nSwitch::tMessageCache				rtti
+0x0072d800	function	nSwitch::tMessageCache::~tMessageCache	nSwitch::tMessageCache	??1tMessageCache@nSwitch@@UAE@XZ	claim		claim
+0x0072d9b0	function	nSwitch::tMessageCache::fn_slot5	nSwitch::tMessageCache	?fn_slot5@tMessageCache@nSwitch@@UAEXKK@Z	claim		claim
 0x0072db80	function	nDataStore::tBuffer::~tBuffer	nDataStore::tBuffer	??1fn_0072dd20_entry@@QAE@XZ	claim		rtti
-0x0072dbb0	function	fn_0072dbb0	nSwitch::tMessageCache				vtable
-0x0072dd20	function	fn_0072dd20		?fn_0072dd20@tMessageCache@nSwitch@@QAE?AV?$tAccessPointer@V?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@V?$tSingleAccessWrapper@V?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@@@@@XZ	callers		none
-0x0072de50	function	fn_0072de50					none
-0x0072e140	function	fn_0072e140					none
+0x0072dbb0	function	nSwitch::tMessageCache::fn_slot11	nSwitch::tMessageCache	?fn_slot11@tMessageCache@nSwitch@@UAEXV?$tConstSmartPtr@VtAddress@nSwitch@@@@@Z	claim		claim
+0x0072dd20	function	fn_0072dd20	nSwitch::tMessageCache	?fn_0072dd20@tMessageCache@nSwitch@@QAE?AV?$tAccessPointer@V?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@V?$tSingleAccessWrapper@V?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@@@@@XZ	claim		none
+0x0072de50	function	fn_0072de50		?insert@?$vector@Ufn_0072dd20_entry@@V?$allocator@Ufn_0072dd20_entry@@@std@@@std@@QAEXPAUfn_0072dd20_entry@@IABU3@@Z	claim		none
+0x0072e140	function	fn_0072e140		??4tBuffer@nDataStore@@QAEAAV01@ABV01@@Z	callers		none
 0x0072e290	function	fn_0072e290					none
 0x0072e3e0	function	std::vector<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>,std::allocator<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>_>_>::_Destroy	std::vector<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>,std::allocator<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>_>_>	?_Destroy@?$vector@U?$pair@VInteger@CryptoPP@@UEC2NPoint@2@@std@@V?$allocator@U?$pair@VInteger@CryptoPP@@UEC2NPoint@2@@std@@@2@@std@@IAEXPAU?$pair@VInteger@CryptoPP@@UEC2NPoint@2@@2@0@Z	mangled		mangled
 0x0072e410	function	fn_0072e410					none
-0x0072e560	function	nDataStore::tBuffer::tBuffer	nDataStore::tBuffer				rtti
+0x0072e560	function	nDataStore::tBuffer::tBuffer	nDataStore::tBuffer	?_Construct@std@@YAXPAUfn_0072dd20_entry@@ABU2@@Z	callers		rtti
 0x0072e610	function	std::vector<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>,std::allocator<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>_>_>::~vector<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>,std::allocator<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>_>_>	std::vector<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>,std::allocator<std::pair<CryptoPP::Integer,CryptoPP::EC2NPoint>_>_>	??1?$vector@U?$pair@VInteger@CryptoPP@@UEC2NPoint@2@@std@@V?$allocator@U?$pair@VInteger@CryptoPP@@UEC2NPoint@2@@std@@@2@@std@@QAE@XZ	mangled		mangled
 0x0072e660	function	fn_0072e660					none
 0x0072e670	function	fn_0072e670		?fn_0072e670@@YAXXZ	claim		none
@@ -21050,7 +21050,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072e750	function	fn_0072e750					none
 0x0072e780	function	fn_0072e780					none
 0x0072e790	function	fn_0072e790					none
-0x0072e7b0	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed				rtti
+0x0072e7b0	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed	??0tUniqueNameClosed@nSwitch@@QAE@XZ	callers		rtti
 0x0072e800	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
 0x0072e820	function	nSwitch::tUniqueNameClosed::tUniqueNameClosed	nSwitch::tUniqueNameClosed	??0tUniqueNameClosed@nSwitch@@QAE@ABVtUniqueName@1@@Z	callers		rtti
 0x0072e880	function	nDatabase::tDatabaseObjectUpdate::GetUpdateID	nDatabase::tDatabaseObjectUpdate	?GetUpdateID@tDatabaseObjectUpdate@nDatabase@@QBEABVtID@2@XZ	claim		claim
@@ -21068,9 +21068,9 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0072ea50	function	fn_0072ea50					none
 0x0072ea70	function	nSwitch::tUniqueNameReplaced::StreamOut	nSwitch::tUniqueNameReplaced	?StreamOut@tUniqueNameReplaced@nSwitch@@UBEXAAVtOutput@nDataStore@@@Z	claim		claim
 0x0072eaa0	function	nSwitch::tUniqueNameReplaced::StreamIn	nSwitch::tUniqueNameReplaced	?StreamIn@tUniqueNameReplaced@nSwitch@@UAEXAAVtInput@nDataStore@@@Z	claim		claim
-0x0072ead0	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName				rtti
+0x0072ead0	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName	??0tFindUniqueName@nSwitch@@QAE@XZ	callers		rtti
 0x0072eb20	function	std::pair<tString_const_,tPreferenceItem>::`scalar_deleting_destructor'	std::pair<tString_const_,tPreferenceItem>				mangled
-0x0072eb40	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName				rtti
+0x0072eb40	function	nSwitch::tFindUniqueName::tFindUniqueName	nSwitch::tFindUniqueName	??0tFindUniqueName@nSwitch@@QAE@V?$tSmartPtr@VtAddress@nSwitch@@@@J@Z	callers		rtti
 0x0072ebd0	function	fn_0072ebd0	nSwitch::tFindUniqueName				vtable
 0x0072ebf0	function	fn_0072ebf0	nSwitch::tFindUniqueName				vtable
 0x0072ec40	function	nSwitch::tUnPublishUniqueName::tUnPublishUniqueName	nSwitch::tUnPublishUniqueName	??0tUnPublishUniqueName@nSwitch@@QAE@XZ	claim		claim
@@ -21479,7 +21479,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x0073af4e	function	fn_0073af4e					none
 0x0073af59	function	fn_0073af59					none
 0x0073af89	function	fn_0073af89					none
-0x0073af90	function	fn_0073af90					none
+0x0073af90	function	fn_0073af90		__mbsrchr	callers		none
 0x0073b002	function	fn_0073b002		?fn_0073b002@@YAP6AHI@ZXZ	callers		none
 0x0073b008	function	fn_0073b008		?fn_0073b008@@YAHXZ	callers		none
 0x0073b010	function	fn_0073b010					none
