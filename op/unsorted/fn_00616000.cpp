@@ -9,6 +9,7 @@
 
 #include "unsorted/tNetControl.h"
 #include "unsorted/Integer.h"
+#include "unsorted/MapObject.h"	// eMapObjectType
 #include "unsorted/fn_00616000_Error.h"
 
 // The type the exe's throw info at 0x00823548 names: 0x1c bytes, derived from exception.
@@ -711,6 +712,8 @@ unsigned long fn_00616000_DirectPlayHolder::fn_00616fb0()
 
 // The analysis ends this function inside its catch block (0x00617066); the bytes up to there
 // match this body, and the epilogue follows.
+// MATCH-ONLY: the casts name the shared erase (0x00612e70) by its one symbol.
+typedef std::map< char, eMapObjectType > fn_00612e70_map;
 // FUNCTION: STARFLEETOP 0x00616fd0
 void fn_00616000_DirectPlayHolder::fn_00616fd0( std::map< long, long >* pProviders )
 {
@@ -723,7 +726,7 @@ void fn_00616000_DirectPlayHolder::fn_00616fd0( std::map< long, long >* pProvide
 		{
 			if ( ( *it ).second != 0 )
 				delete (fn_00616700_Entry*)( *it ).second;
-			it = pProviders->erase( it );
+			(fn_00612e70_map::iterator&)it = ( (fn_00612e70_map*)pProviders )->erase( (fn_00612e70_map::iterator&)it );
 		}
 	}
 	catch ( fn_00616000_Error& e )
