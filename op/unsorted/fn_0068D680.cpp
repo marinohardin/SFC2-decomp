@@ -45,13 +45,7 @@ void tDrawHTML::fn_0068d800()
 // FUNCTION: STARFLEETOP 0x0068d830
 void fn_0068d830_Item::fn_0068d830( tRect rect )
 {
-	int bottom = rect.bottom;
-	int top = rect.top;
-	int right = rect.right;
-	int left = rect.left;
-	int height = bottom - top;
-	int width = right - left;
-	((tDrawHTML *)this)->field_14.mSet( 0, 0, width < 0 ? 0 : width, height < 0 ? 0 : height );
+	((tDrawHTML *)this)->field_14.mSet( 0, 0, rect.mWidth(), rect.mHeight() );
 }
 
 // FUNCTION: STARFLEETOP 0x0068d880
