@@ -66,7 +66,7 @@ class fn_006ed560_object
 public:
     fn_006ed560_object();
     ~fn_006ed560_object();
-    void fn_006ed560(const unsigned char *data, unsigned int size);
+    bool fn_006ed560(const unsigned char *data, unsigned int size);
     void fn_006eead0(int size);	// HYPOTHESIS: makes a new key of that many bytes
     fn_006ee3d0_result fn_006ee3d0(long data, long size);
     fn_006ee740_result fn_006ee740(const unsigned char *data, unsigned int size);

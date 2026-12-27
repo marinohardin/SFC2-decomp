@@ -39,24 +39,24 @@ template<> inline void std::string::_Tidy( bool _Built )
 	_Ptr = 0, _Len = 0, _Res = 0;
 }
 
-// HYPOTHESIS: an object with an expiry, taken from the one at +8 and shortened by +0x1c0, and a
-// second one at +0x10; the names, and the class of the member at +0x18 beyond its flag, are unknown.
-class fn_006d7360_owner
-{
-public:
-	bool fn_006d7360( int margin );
-	int fn_006d7380();
-	int fn_006d73b0();
+#include "unsorted/fn_006d7360_owner.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	char	m_00[ 0x8 ];
-	fn_006d4450_object*	field_08;
-	char	m_0c[ 0x4 ];
-	fn_006d4450_object*	field_10;
-	char	m_14[ 0x4 ];
-	fn_006eedf0_owner	field_18;
-	char	m_1b9[ 0x1c0 - 0x18 - sizeof( fn_006eedf0_owner ) ];
-	int	field_1c0;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a list of items that a block is offered to; both sides have a flag at +0x18.
 class fn_006d7690_owner

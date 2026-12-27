@@ -17,4 +17,14 @@ private:
 	LONG fRefCount;
 };
 
+#ifdef FN_0046DE63_EXPANDED	// MATCH-ONLY: the body of 0x0046de63, for a unit whose original expands it
+inline void fn_0046de63_Object::fn_0046de63()
+{
+	if( ::InterlockedDecrement( &fRefCount ) <= 0 )
+	{
+		delete this;
+	}
+}
+#endif
+
 #endif
