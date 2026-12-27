@@ -282,6 +282,52 @@ void tCampaignInfo::SQLFillInsertStream(std::stringstream *SQL, bool lastOne)
         << "' )";
 }
 
+// FUNCTION: STARFLEETOP 0x005497c3
+void tCampaignInfo::SQLFillUpdateStream(std::stringstream *SQL, bool lastOne)
+{
+    nDataStore::tBuffer buffer;
+    nDataStore::tOutput output(&buffer);
+
+    tDatabaseObject::SQLFillUpdateStream(SQL, lastOne);
+
+    fn_00404e8a(fn_00404e8a(fn_00404e8a(fn_00404e8a(fn_00404e8a(*SQL
+        << "TemplateName='", fn_006fc200(m_48))
+        << "', Description='", fn_006fc200(m_58))
+        << "', EarlyMapName='", fn_006fc200(m_68))
+        << "', MidMapName='", fn_006fc200(m_78))
+        << "', LateMapName='", fn_006fc200(m_88))
+        << "', ";
+
+    output << m_98;
+    fn_00573882()->fn_00573a8a(SQL, "MissionListSize", "MissionList", buffer, 0);
+    buffer.Clear();
+
+    fn_0054a96f(output, m_a8);
+    fn_00573882()->fn_00573a8a(SQL, "RaceListSize", "RaceList", buffer, 0);
+    buffer.Clear();
+
+    fn_00404e8a(fn_00404e8a(fn_00404e8a(fn_00404e8a(*SQL
+        << "CampaignEra=" << m_b8 << ", CampaignDifficulty=" << m_bc << ", TriggerPrestige=" << m_c0
+        << ", TriggerMission='", fn_006fc200(m_c4))
+        << "', CampaignName='", fn_006fc200(m_d4))
+        << "', CharacterName='", fn_006fc200(m_e4))
+        << "', CharacterRace=" << m_f4
+        << ", ServerPassword='", fn_006fc200(m_f8))
+        << "', ";
+
+    output << m_108;
+    fn_00573882()->fn_00573a8a(SQL, "CurrentTimeSize", "CurrentTime", buffer, 0);
+    // MATCH-ONLY: buffer.Clear(), expanded only here as in SQLFillInsertStream above.
+    ((fn_0053f5ad_owner *)((char *)&buffer + 0x08))->fn_0053f461();
+
+    fn_00404e8a(fn_00404e8a(*SQL
+        << "PlayersCurrent=" << m_138 << ", PlayersMax=" << m_13c
+        << ", PlayersLoggedOnCurrent=" << m_140 << ", PlayersLoggedOnMax=" << m_144
+        << ", ServerVersion='", fn_006fc200(m_148))
+        << "', ValidClientVersion='", fn_006fc200(m_158))
+        << "'";
+}
+
 // FUNCTION: STARFLEETOP 0x00549d84
 const char *tCampaignInfo::SQLTableName() const
 {
