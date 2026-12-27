@@ -229,6 +229,15 @@ template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
 {
 }
 
+// MATCH-ONLY: the <short> instance's conversion, a specialization for the reason above; it is not
+// inline, so that the unit emits it without a user.
+// FUNCTION: STARFLEETOP 0x0071c750
+template<> tInterlockedType<short>::operator short() const
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+	return fValue;
+}
+
 // MATCH-ONLY: the constructor this instantiates references the vftable, so the unit emits the
 // deleting destructor claimed above.
 template class tInterlockedScalar< short >;

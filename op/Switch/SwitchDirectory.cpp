@@ -12,6 +12,8 @@
 #include "unsorted/nSwitch__tInvalidSwitchID.h"
 #include "unsorted/fn_0042a0e4_guard.h"
 #include "unsorted/tJobManager.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Thread/ThreadPool.h"
 
 // MATCH-ONLY: the pipe list's Lock is a body the linker shares; the symbol table names it for the
 // job manager's list, so 0x0071f1d0 uses the pointer under that type.
@@ -166,6 +168,17 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 {
 	field_30 = value;
+}
+
+// FUNCTION: STARFLEETOP 0x0071fa30
+void nSwitch::tSwitchDirectory::fn_0071fa30( long switchID )
+{
+	if( ( (const fn_00722760_scalar&)fShutdownMode ).fn_007226f0() )
+	{
+		nLog::report( nLog::warning << "Close Switch " << switchID << " receved during shutdown" );
+		return;
+	}
+	tThreadPool::Instance()->QueueWorkItem( field_0c, switchID );
 }
 
 // FUNCTION: STARFLEETOP 0x0071fd50 ??0tInvalidSwitchID@nSwitch@@QAE@ABV01@@Z
