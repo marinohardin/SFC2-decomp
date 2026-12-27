@@ -113,6 +113,88 @@ int *fn_006c32c0(int *object)
 	return object + 0x120 / 4;
 }
 
+int fn_006c3500(char *text, int *message);
+void fn_006c2dd0(int *buffer, int count);
+
+// HYPOTHESIS: +0x108 is the input buffer and its length, +0x120 the ten words of the message last
+// parsed: eight strings, then an array of strings and its count. Parses one complete line.
+// FUNCTION: STARFLEETOP 0x006c3300
+int fn_006c3300(int *object)
+{
+	int *buffer = object + 0x108 / 4;
+	char *start = (char *)buffer[0];
+	if (*start) {
+		while (*start == '\r' || *start == '\n')
+			start++;
+		if (*start) {
+			char *end = start;
+			char *last = start;
+			while (*end != '\n' && *end != '\r' && *end) {
+				if (*end != ' ')
+					last = end;
+				end++;
+			}
+			if (*end) {
+				last++;
+				char saved = *last;
+				*last = 0;
+				if (object[0x120 / 4]) {
+					free((void *)object[0x120 / 4]);
+					object[0x120 / 4] = 0;
+				}
+				if (object[0x124 / 4]) {
+					free((void *)object[0x124 / 4]);
+					object[0x124 / 4] = 0;
+				}
+				if (object[0x128 / 4]) {
+					free((void *)object[0x128 / 4]);
+					object[0x128 / 4] = 0;
+				}
+				if (object[0x12c / 4]) {
+					free((void *)object[0x12c / 4]);
+					object[0x12c / 4] = 0;
+				}
+				if (object[0x130 / 4]) {
+					free((void *)object[0x130 / 4]);
+					object[0x130 / 4] = 0;
+				}
+				if (object[0x134 / 4]) {
+					free((void *)object[0x134 / 4]);
+					object[0x134 / 4] = 0;
+				}
+				if (object[0x138 / 4]) {
+					free((void *)object[0x138 / 4]);
+					object[0x138 / 4] = 0;
+				}
+				if (object[0x13c / 4]) {
+					free((void *)object[0x13c / 4]);
+					object[0x13c / 4] = 0;
+				}
+				for (int i = 0; i < object[0x144 / 4]; i++) {
+					if (((char **)object[0x140 / 4])[i]) {
+						free(((char **)object[0x140 / 4])[i]);
+						((char **)object[0x140 / 4])[i] = NULL;
+					}
+				}
+				if (object[0x140 / 4]) {
+					free((void *)object[0x140 / 4]);
+					object[0x140 / 4] = 0;
+				}
+				object[0x144 / 4] = 0;
+				memset(object + 0x120 / 4, 0, 10 * sizeof(int));
+				if (!fn_006c3500(start, object + 0x120 / 4))
+					memset(object + 0x120 / 4, 0, 10 * sizeof(int));
+				else {
+					*last = saved;
+					fn_006c2dd0(buffer, end - (char *)buffer[0]);
+					return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006c38a0
 int fn_006c38a0(char *prefix, int *message)
 {
