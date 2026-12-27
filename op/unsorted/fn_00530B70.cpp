@@ -27,3 +27,9 @@ C_00530b76::C_00530b76() : m_000(0)
 		m_0fc[i] = "";
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x00530bed
+C_00530b76::~C_00530b76()
+{
+	// The strings are destroyed by the compiler's member destruction.
+}

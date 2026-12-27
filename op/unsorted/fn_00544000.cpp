@@ -159,6 +159,15 @@ tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate()
 	return pClass;
 }
 
+// MATCH-ONLY: the SDK's template mAssignAllocID, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x005448b9
+template<>
+void tClassAllocator<tServCharacter>::mAssignAllocID( iAllocatorID allocID )
+{
+	fAllocID = allocID;
+}
+
 // MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"
