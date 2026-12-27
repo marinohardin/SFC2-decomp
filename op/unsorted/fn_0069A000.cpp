@@ -65,6 +65,52 @@ int fn_0069a1f0( HWND window, WPARAM wParam )
 	return 0;
 }
 
+// The key code of a virtual key: a code of 0x100 or more for a key without a character, else the
+// character.
+// FUNCTION: STARFLEETOP 0x0069a230
+int fn_0069a230( unsigned int key )
+{
+	if ( key >= VK_F1 && key <= VK_F12 )
+		return key + 0x9a;
+
+	switch ( key )
+	{
+		case VK_PRIOR:		return 0x100;
+		case VK_NEXT:		return 0x101;
+		case VK_END:		return 0x102;
+		case VK_HOME:		return 0x103;
+		case VK_LEFT:		return 0x104;
+		case VK_UP:			return 0x105;
+		case VK_RIGHT:		return 0x106;
+		case VK_DOWN:		return 0x107;
+		case VK_INSERT:		return 0x108;
+		case VK_DELETE:		return 0x109;
+		case VK_SHIFT:		return 0x116;
+		case VK_CONTROL:	return 0x117;
+		case VK_MENU:		return 0x118;
+		case VK_CAPITAL:	return 0x119;
+		case VK_SCROLL:		return 0x11a;
+		case VK_PAUSE:		return 0x11b;
+		case VK_NUMPAD0:	return 0x11c;
+		case VK_NUMPAD1:	return 0x11d;
+		case VK_NUMPAD2:	return 0x11e;
+		case VK_NUMPAD3:	return 0x11f;
+		case VK_NUMPAD4:	return 0x120;
+		case VK_NUMPAD5:	return 0x121;
+		case VK_NUMPAD6:	return 0x122;
+		case VK_NUMPAD7:	return 0x123;
+		case VK_NUMPAD8:	return 0x124;
+		case VK_NUMPAD9:	return 0x125;
+		case VK_MULTIPLY:	return 0x127;
+		case VK_ADD:		return 0x128;
+		case VK_SUBTRACT:	return 0x129;
+		case VK_DECIMAL:	return 0x12a;
+		case VK_DIVIDE:		return 0x12b;
+		case VK_NUMLOCK:	return 0x126;
+	}
+	return MapVirtualKey( key, 2 );
+}
+
 // HYPOTHESIS: the key codes of the first 0x2f virtual keys.
 extern unsigned short g_00884060[];
 
