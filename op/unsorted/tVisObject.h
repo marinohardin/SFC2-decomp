@@ -13,7 +13,7 @@ class tAsset;
 // The original takes tRect from tbasic.h. The unit map has no place for a header without a unit of
 // its own yet, so the part of it these units need is kept here. The members the compiler did not
 // inline are out of line in the exe: mClip 0x004c2410, mMakeClippedRect 0x004c6376, mIsEmpty
-// 0x0045f4e6.
+// 0x0045f4e6, the default constructor 0x00685a70.
 #ifndef	tbasic_tRect_h
 #define	tbasic_tRect_h	1
 

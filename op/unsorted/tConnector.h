@@ -8,6 +8,9 @@
 #include <vector>
 
 #include "unsorted/fn_00671710_tree.h"
+#ifdef fn_00685000_cpp
+#include "unsorted/fn_0067eaa0_map.h"
+#endif
 
 class tValueBase;
 class fn_004d35bf_object;
