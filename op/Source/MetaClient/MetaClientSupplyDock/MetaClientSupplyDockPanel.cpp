@@ -119,7 +119,7 @@ void tMetaClientSupplyDockPanel::fn_005f61db()
 	}
 	guard.Leave();
 }
-#line 105 "MetaClientSupplyDockPanel.cpp"
+#line 123 "MetaClientSupplyDockPanel.cpp"
 
 // MATCH-ONLY: the trees of the two maps below, whose members are called by the names of their
 // stand-in classes (0x0055b31d, 0x0055b1d7, 0x005f6ab1 and 0x0055b20f).
@@ -178,4 +178,4 @@ void tMetaClientSupplyDockPanel::fn_005f6364()
 	}
 	guard.Leave();
 }
-#line 166 "MetaClientSupplyDockPanel.cpp"
+#line 182 "MetaClientSupplyDockPanel.cpp"
