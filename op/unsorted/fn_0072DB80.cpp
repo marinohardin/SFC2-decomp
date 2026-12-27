@@ -8,6 +8,9 @@
 #include "Common/DataStore/DataStoreBuffer.h"
 #include "unsorted/nSwitch__tMessageCache.h"
 
+// The byte vector's operator= (0x0054d732), defined in unsorted/fn_0054D732.cpp.
+template<> std::vector< unsigned char >& std::vector< unsigned char >::operator=( const std::vector< unsigned char >& _X );
+
 // The SDK's inline destructor of the buffer, expanded into the destructor below as in the
 // original.
 inline nDataStore::tBuffer::~tBuffer()
@@ -121,4 +124,45 @@ tSingleAccessWrapper< std::vector< fn_0072dd20_entry > >::iPtr nSwitch::tMessage
 {
 	fn_0071f1d0_guard guard( &fb4 );
 	return tSingleAccessWrapper< fn_0072dd20_messages >::iPtr( fc8 );
+}
+
+// The library's insert of _M copies, for the cache's messages.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0072de50
+template<> void std::vector< fn_0072dd20_entry >::insert( iterator _P, size_type _M, const fn_0072dd20_entry& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0072de50_use( fn_0072dd20_messages* messages, const fn_0072dd20_entry& value )
+{
+	void (fn_0072dd20_messages::*insert)( fn_0072dd20_entry*, unsigned int, const fn_0072dd20_entry& ) = &fn_0072dd20_messages::insert;
+	( messages->*insert )( messages->begin(), 1, value );
 }
