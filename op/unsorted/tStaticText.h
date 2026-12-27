@@ -21,6 +21,8 @@ public:
 	// HYPOTHESIS: a virtual of the class, as tSFCStatic's vfunction43 (0x004cc59e): the value of the
 	// notifier the text follows, as a string.
 	tString fn_0068a920();
+	// 0x0068aa30: the notification of the tVisNotifiee part (this at +0x70).
+	virtual void vfunction1( long param_1 );
 	virtual void vfunction8( const tRect *area );
 	virtual void vfunction24( const tString &s );
 	virtual void vfunction37( tAsset *asset );

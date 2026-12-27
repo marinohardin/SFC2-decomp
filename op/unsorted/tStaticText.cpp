@@ -27,7 +27,7 @@ class tSurface;
 
 // The class is in unsorted/tStaticText.h; empty lines keep the line numbers.
 #include "unsorted/tStaticText.h"
-
+#include "unsorted/tSFCStatic.h"
 
 
 
@@ -86,6 +86,25 @@ tString tStaticText::fn_0068a920()
 		}
 	}
 	return g_0083b344;
+}
+
+// HYPOTHESIS: scored as partial only because the function list ends it after 55 bytes, inside the
+// instruction at 0x0068aa66; all the code before that is equal, the rest (cases 1 and 3) is not checked.
+// MATCH-ONLY: slot 43 is called through tSFCStatic, which has the same bases and slots; this
+// class's own slot 43 (0x0068a920) is declared non-virtual.
+// FUNCTION: STARFLEETOP 0x0068aa30
+void tStaticText::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		fn_0068acf0( ( (tSFCStatic *)this )->vfunction43() );
+		break;
+	case 2:
+		fn_0068acf0( tString( "" ) );
+		break;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068aa90
