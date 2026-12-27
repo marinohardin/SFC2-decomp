@@ -556,6 +556,15 @@ void nAsyncMissionProcedures::tChooseMission::fn_00579fcd( nDatabase::tID id )
 	fn_0057a0fd( id );
 }
 
+// HYPOTHESIS: one human fewer to wait for, then 0x0057a0fd on the ID.
+// MATCH-ONLY: the casts reach 0x0053f26c and 0x0053f2d6 under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x0057a08b
+void nAsyncMissionProcedures::tChooseMission::fn_0057a08b( nDatabase::tID id )
+{
+	( (fn_0053f25c_owner&)field_580 ).fn_0053f2d6( ( (fn_0053f25c_owner&)field_580 ).fn_0053f26c() - 1 );
+	fn_0057a0fd( id );
+}
+
 // FUNCTION: STARFLEETOP 0x0057a272
 void nAsyncMissionProcedures::tChooseMission::fn_0057a272( std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator& position )
 {
@@ -569,4 +578,34 @@ void nAsyncMissionProcedures::tChooseMission::fn_0057a272( std::vector<tPolitica
 
 	nException::tValidationFailed failed( "0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 1063 );
 	failed.ReportException();
+}
+
+// The character of the prepared missions with this ID, or NULL.
+// MATCH-ONLY: the casts reach 0x0053f264 under the name the symbol table has; fn_0054340c_owner is
+// the character's record under another name, and slot 12 of its vftable gives the ID.
+// FUNCTION: STARFLEETOP 0x0057a3c5
+tServCharacter* nAsyncMissionProcedures::tChooseMission::fn_0057a3c5( nDatabase::tID id )
+{
+	for( std::vector< fn_0054340c_owner >::iterator character = ( (fn_0053f25c_owner&)field_580 ).fn_0053f264()->begin();
+		character != ( (fn_0053f25c_owner&)field_580 ).fn_0053f264()->end(); ++character )
+	{
+		if( character->vfunction12() == id )
+			return (tServCharacter*)character;
+	}
+
+	return NULL;
+}
+
+// FUNCTION: STARFLEETOP 0x0057a42f
+std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator nAsyncMissionProcedures::tChooseMission::fn_0057a42f( int value )
+{
+	for( std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator position = field_200.field_0x48.begin(); position != field_200.field_0x48.end(); ++position )
+	{
+		if( position->field_0xc == value )
+			return position;
+	}
+
+	nException::tValidationFailed failed( "0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 1124 );
+	failed.ReportException();
+	return NULL;
 }

@@ -70,6 +70,10 @@ protected:
 	void fn_00579fcd( nDatabase::tID id );
 	void fn_0057a0fd( nDatabase::tID id );	// 0x00579fcd calls it last
 	tServCharacter* fn_0057a3c5( nDatabase::tID id );
+	// HYPOTHESIS: one human fewer to wait for; the parameter's type by its copy and destructor.
+	void fn_0057a08b( nDatabase::tID id );
+	// The political tensions whose value at +0xc is this one.
+	std::vector<tPoliticalTensionMatrix::tPoliticalTensionVector>::iterator fn_0057a42f( int value );
 	// 0x005788c0 and 0x00578aaf call it last.
 	void fn_00578cc7();
 	// 0x00578cc7 and 0x00578e53 call it last.
