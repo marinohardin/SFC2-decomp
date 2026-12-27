@@ -8,6 +8,8 @@
 #define OPTEX_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x0071eb90 calls tOptex's constructor (0x007212c0)
 #define TLANGUAGETAG_OWN_SMART_POINTER	// MATCH-ONLY: the smart pointer of tLanguageTag is specialized below
 
+#include <list>
+
 #include "Common/SmartPtr.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 
@@ -27,12 +29,34 @@ class fn_0071e990_class
 public:
 	void fn_0071e990( tSmartPtr< tRefCount > object );
 	void fn_0071ea00( tSmartPtr< tRefCount > object );
+
+	// HYPOTHESIS: what the first 0xc bytes hold is not known; 0x0071ea00 uses only the list.
+	int32 field_00;
+	int32 field_04;
+	int32 field_08;
+	std::list< tSmartPtr< tRefCount > > field_0c;
 };
 
 // FUNCTION: STARFLEETOP 0x0071e990
 void fn_0071e990_class::fn_0071e990( tSmartPtr< tRefCount > object )
 {
 	fn_0071ea00( object );
+}
+
+// Takes the object out of the list, if it is there.
+// FUNCTION: STARFLEETOP 0x0071ea00
+void fn_0071e990_class::fn_0071ea00( tSmartPtr< tRefCount > object )
+{
+	std::list< tSmartPtr< tRefCount > >::iterator found = field_0c.begin();
+	while( found != field_0c.end() && (*found).Get() != object.Get() )
+	{
+		++found;
+	}
+
+	if( found != field_0c.end() )
+	{
+		field_0c.erase( found );
+	}
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eac0 is not defined in a unit yet.

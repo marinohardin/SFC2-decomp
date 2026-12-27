@@ -81,6 +81,14 @@ nSwitch::tGetConnectionIP::tResponse* nSwitch::tGetConnectionIP::tResponse::scal
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x007261c0
+nSwitch::tGetConnectionIP::tResponse::tResponse( int32 param_1, const std::string& param_2 ) :
+	tStreamable( 0 ),
+	m_0c( param_1 ),
+	m_10( param_2 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x00726570
 void nSwitch::tGetConnectionIP::tResponse::StreamIn( nDataStore::tInput& input )
 {
