@@ -68,7 +68,9 @@ public:
 	void fn_004a282c();
 
 	int field_0x2c;  // the ship's ID (0x004a20ad); tPlayerShadow ends before it
-	char field_0x30[0x4];
+	// HYPOTHESIS: the ship whose ID the followed ship's vfunction12 returns; field_0x6a8 and
+	// field_0x6b4 follow its sensors (0x004a3eec).
+	tEntityShip *field_0x30;
 	tShadowFloat field_0x34;
 	tShadowFloat field_0x40;
 	tShadowDragBar field_0x4c;
@@ -111,7 +113,8 @@ public:
 	tValue<long> *field_0x510;
 	tShadowInt field_0x514;
 	tShadowInt field_0x520;
-	char field_0x52c[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	// HYPOTHESIS: tValue<long>: 0x004a3eec stores at +0x18 and then notifies with (3, 0).
+	tValue<long> field_0x52c;
 	tShadowFloat field_0x548;
 	tShadowFloat field_0x554;
 	tShadowMinMaxRadio field_0x560;
@@ -121,7 +124,7 @@ public:
 	tShadowFloat field_0x6c0;
 	tMinMaxFloat field_0x6cc;
 	tMinMaxFloat field_0x6f0;
-	char field_0x714[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0x714;  // HYPOTHESIS: tValue<long>, as field_0x52c
 	tShadowFloat field_0x730;
 	// HYPOTHESIS: the object vfunction9 is given; it reads ints at +0x47c and +0x480 through it.
 	void *field_0x73c;
@@ -240,7 +243,8 @@ public:
 	tMinMaxFloat field_0x170c;
 	tMinMaxFloat field_0x1730;
 	tMinMaxFloat field_0x1754;
-	char field_0x1778[0x4];
+	bool field_0x1778;  // whether the tractor is on, as 0x004a3eec last showed it
+	char pad1779[0x3];
 	tShadowFloat field_0x177c;
 	// HYPOTHESIS: tValue<long>, the next three: vfunction9 stores at +0x18 and notifies with (3, 0).
 	tValue<long> field_0x1788;

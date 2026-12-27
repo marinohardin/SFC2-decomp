@@ -1,15 +1,22 @@
 //	tActualPlayer.cpp: tActualPlayer (RTTI, vtable 0x007a0d4c); original file unknown.
 
 #include "unsorted/tActualPlayer.h"
+#include "unsorted/fn_004a9803_Object.h"
+#include "unsorted/tAntiDroneRack.h"
 #include "unsorted/tBatterySystem.h"
 #include "unsorted/tCommunicationsOfficerSystem.h"
+#include "unsorted/tDamageControlSystem.h"
+#include "unsorted/tDroneRack.h"
 #include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tHelmOfficerSystem.h"
 #include "unsorted/tIndividualShipSystemList.h"
+#include "unsorted/tPlasmaDRackTube.h"
 #include "unsorted/tProbeSystem.h"
 #include "unsorted/tScienceOfficerSystem.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tShadowBase.h"
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tShuttleBaySystem.h"
 #include "unsorted/tTransporterSystem.h"
@@ -809,4 +816,264 @@ void tActualPlayer::vfunction25(void *aObject)
 	field_0xbf8 = &field_0x1754;
 	field_0xc18 = fn_004a6f3d(aObject);
 	field_0xbfc = ((fn_004a2e75_Object *)aObject)->vfunction129();
+}
+
+extern tEntityMgr g_008e1060;
+// HYPOTHESIS: for each of the 72 values a weapon's slot 128 returns (its arc), the directions it
+// covers, one bit each.
+extern const unsigned short g_007a0cb8[72];
+long fn_004d33a8( long arg1, long arg2 );
+
+// FUNCTION: STARFLEETOP 0x004a3eec
+void tActualPlayer::vfunction26()
+{
+	tEntityShip *ship = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+	if (ship)
+	{
+		if (ship != m28 || ship->fID != field_0x2c)
+			fn_004a20ad(ship);
+
+		tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(((tEntity *)m28)->vfunction12());
+		if (target != field_0x30)
+		{
+			tSensorGroupSystem *sensors;
+			field_0x30 = target;
+			if (target && (sensors = (tSensorGroupSystem *)((tShipSystems *)target->field_ad4)->vfunction85()) != 0)
+			{
+				field_0x6a8.fn_004a68e2(&sensors->field_8c);
+				field_0x6b4.fn_004a68e2(&sensors->field_b0);
+			}
+			else
+			{
+				field_0x6a8.fn_004a68e2(&field_0x18bc);
+				field_0x6b4.fn_004a68e2(&field_0x18bc);
+			}
+		}
+
+		float power = 0.0f;
+		tIndividualShipSystem *engines = (tIndividualShipSystem *)((tShipSystems *)ship->field_ad4)->vfunction90();
+		if (engines)
+			power = (float)(engines->vfunction58() >> 7);
+		field_0x6f0.vfunction4(power);
+		field_0x6cc.vfunction4(1.0f);
+
+		tIndividualShipSystem *cloak = (tIndividualShipSystem *)((tShipSystems *)ship->field_ad4)->vfunction96();
+		if (cloak)
+		{
+			if (cloak->vfunction64())
+			{
+				field_0x714 = 1;
+				field_0x6f0.vfunction3(power);
+			}
+			else
+			{
+				field_0x714 = 0;
+				field_0x6f0.vfunction3(0.0f);
+			}
+		}
+		else
+			field_0x714 = 3;
+
+		tEngineeringOfficerSystem *engineering = (tEngineeringOfficerSystem *)((tShipSystems *)ship->field_ad4)->vfunction77();
+		if (engineering && engineering->fn_0043b7e8())
+			field_0x52c = 1;
+		else
+			field_0x52c = 0;
+
+		tDamageControlSystem *control = (tDamageControlSystem *)((tShipSystems *)ship->field_ad4)->vfunction71();
+		if (control)
+		{
+			float level = control->fn_00438f3f();
+			field_0x1ff8.vfunction3(level);
+		}
+
+		tShuttleBaySystem *bay = (tShuttleBaySystem *)((tShipSystems *)ship->field_ad4)->vfunction89();
+		if (bay)
+		{
+			tMinMaxFloat *value = &bay->field_3b8;
+			field_0x6cc.vfunction3((value->m18 - value->m20) / (value->m1c - value->m20));
+		}
+		else
+			field_0x6cc.vfunction3(0.0f);
+
+		if (field_0xbe8)
+		{
+			if (((fn_004a7639_Object *)field_0xbe8)->m136)
+			{
+				if (field_0xbe8 == field_0x73c)
+				{
+					field_0x1788 = ((tDroneRack *)field_0x73c)->field_47c.m00 - gValue_0083bb28;
+					field_0x17a4 = ((tDroneRack *)field_0x73c)->field_480.m00 - gValue_0083bb28;
+					float time = ((tDroneRack *)field_0x73c)->field_4b4;
+					float left = ((tDroneRack *)field_0x73c)->field_484[0];
+					field_0xe74.vfunction3((time - left) / time);
+					time = ((tDroneRack *)field_0x73c)->field_4b4;
+					left = ((tDroneRack *)field_0x73c)->field_484[1];
+					field_0xe98.vfunction3((time - left) / time);
+					time = ((tDroneRack *)field_0x73c)->field_4b4;
+					left = ((tDroneRack *)field_0x73c)->field_484[2];
+					field_0xebc.vfunction3((time - left) / time);
+					time = ((tDroneRack *)field_0x73c)->field_4b4;
+					left = ((tDroneRack *)field_0x73c)->field_484[3];
+					field_0xee0.vfunction3((time - left) / time);
+				}
+				else if (field_0xbe8 == field_0x740)
+				{
+					field_0x17f8 = ((tAntiDroneRack *)field_0x740)->field_478;
+					field_0x1814 = ((tAntiDroneRack *)field_0x740)->field_490;
+					field_0x1830 = ((tAntiDroneRack *)field_0x740)->field_47c;
+					float charge = ((tAntiDroneRack *)field_0x740)->vfunction79();
+					field_0x118c.vfunction3(charge);
+				}
+				else if (field_0xbe8 == field_0x744)
+				{
+					// HYPOTHESIS: a tPlasmaDRackTube, by the three ints; its header has two of them as bytes.
+					field_0x184c = *(long *)((char *)field_0x744 + 0x478);
+					field_0x1868 = ((tPlasmaDRackTube *)field_0x744)->field_494;
+					field_0x1884 = *(long *)((char *)field_0x744 + 0x47c);
+					float charge = ((tPlasmaDRackTube *)field_0x744)->vfunction79();
+					field_0x10fc.vfunction3(charge);
+				}
+				else if (field_0xbe8 == field_0x121c)
+				{
+					field_0x1220 = (long)((fn_004a2e75_Object *)field_0x121c)->fn_004e171a();
+					field_0x123c = ((fn_004a2e75_Object *)field_0x121c)->fn_004e1a60();
+				}
+				else
+				{
+					float full = ((fn_004a7639_Object *)field_0xbe8)->m38;
+					if (field_0xbec)
+					{
+						field_0xbec->vfunction4(full);
+						float charge = ((fn_004a7639_Object *)field_0xbe8)->vfunction79();
+						field_0xbec->vfunction3(charge);
+					}
+					if (field_0xbf0)
+					{
+						field_0xbf0->vfunction4(full);
+						float charge = ((fn_004a7639_Object *)field_0xbe8)->vfunction109();
+						field_0xbf0->vfunction3(charge);
+					}
+					if (field_0xbf4)
+					{
+						field_0xbf4->vfunction4(full);
+						float charge = ((fn_004a7639_Object *)field_0xbe8)->vfunction110();
+						field_0xbf4->vfunction3(charge);
+					}
+					if (field_0xbf8)
+					{
+						field_0xbf8->vfunction4(full);
+						float charge = ((fn_004a7639_Object *)field_0xbe8)->vfunction111();
+						field_0xbf8->vfunction3(charge);
+					}
+					field_0xc18 = fn_004a6f3d(field_0xbe8);
+				}
+			}
+			else
+				fn_0048f689(0);
+		}
+		else if (field_0xbec)
+		{
+			// Several weapons are shown together: add up the ones that are selected and work.
+			fn_004a7639_Object **weapons = (fn_004a7639_Object **)((tShipSystems *)ship->field_ad4)->vfunction58();
+			long first = -1;	// the one selected weapon, or 25 when there are more
+			float full = 0.0f;
+			bool phasers = false;
+			long arcs = 0;
+			float charge = 0.0f;
+			float phaserFull = 0.0f;
+			for (int i = 0; i < 25; i++)
+			{
+				if (weapons[i] && weapons[i]->m136)
+				{
+					if (first == -1)
+						first = i;
+					else
+						first = 25;
+					if (weapons[i]->vfunction64())
+					{
+						arcs |= g_007a0cb8[weapons[i]->vfunction129()];
+						if (weapons[i]->isKind8ToE())
+						{
+							float weaponFull = weapons[i]->m38;
+							phaserFull += weaponFull;
+							phasers = true;
+						}
+						else
+						{
+							float weaponFull = weapons[i]->m38;
+							full += weaponFull;
+							charge += weapons[i]->vfunction79();
+						}
+					}
+				}
+			}
+			if (phasers)
+			{
+				full += phaserFull;
+				float capacitor = ((tShipSystems *)ship->field_ad4)->vfunction122();
+				if (capacitor > phaserFull)
+					capacitor = phaserFull;
+				charge += capacitor;
+			}
+			field_0xbec->vfunction4(full);
+			field_0xbec->vfunction3(charge);
+			if (first != 25)
+			{
+				if (first == -1)
+				{
+					fn_0048f689(0);
+					field_0xbec = 0;
+					field_0xbe8 = 0;
+				}
+				else
+					fn_0048f689(weapons[first]);
+			}
+			else
+			{
+				for (int arc = 0; arc < 72; arc++)
+				{
+					if (arcs == g_007a0cb8[arc])
+					{
+						field_0xbfc = arc;
+						arc = 72;
+					}
+				}
+			}
+		}
+
+		tTractorSystem *tractor = (tTractorSystem *)((tShipSystems *)ship->field_ad4)->vfunction76();
+		if (tractor)
+		{
+			bool on = tractor->vfunction64();
+			if (on != field_0x1778)
+			{
+				if (on)
+					fn_004d33a8(0x100ce, 1);
+				else
+					fn_004d33a8(0x100ce, 0);
+				field_0x1778 = on;
+			}
+		}
+
+		tScienceOfficerSystem *science = (tScienceOfficerSystem *)((tShipSystems *)ship->field_ad4)->vfunction83();
+		if (science)
+		{
+			float level = science->fn_0043c955();
+			field_0x7bc.vfunction3(level);
+		}
+
+		tTransporterSystem *transporters = (tTransporterSystem *)((tShipSystems *)ship->field_ad4)->vfunction88();
+		if (transporters)
+		{
+			for (int j = 0; j < 6; j++)
+				field_0x804[j].fn_004a6c14(transporters->fn_00455db8(j));
+		}
+
+		fn_004a9803_Object *marines = (fn_004a9803_Object *)((tShipSystems *)ship->field_ad4)->vfunction84();
+		if (marines)
+			field_0x17dc = marines->fn_004380e2(1);
+	}
+	else
+		vfunction27();
 }
