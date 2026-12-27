@@ -38,19 +38,22 @@ public:
 
 	// HYPOTHESIS: as tConnector's constructor (0x0047f8af) builds it: two empty objects (the
 	// allocator and the comparison), the flag, then 0x0042509e makes the nodes.
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls 0x0067eaa0 for the same work
+	fn_00671710_tree( const std::less< tString > &aLess = std::less< tString >(),
+		const std::allocator< int > &aAlloc = std::allocator< int >() )
+	{
+		( (fn_0067eaa0_map *)this )->fn_0067eaa0( aLess, aAlloc );
+	}
+#else
 	fn_00671710_tree( const fn_0047f8af_empty &aLess = fn_0047f8af_empty(),
 		const fn_0047f8af_empty &aAlloc = fn_0047f8af_empty() )
 	{
-#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls 0x0067eaa0 for the same work
-		( (fn_0067eaa0_map *)this )->fn_0067eaa0( (const std::less< tString >&)aLess,
-			(const std::allocator< int >&)aAlloc );
-#else
 		( (char *)this )[0] = *(const char *)&aAlloc;
 		( (char *)this )[1] = *(const char *)&aLess;
 		mMulti = false;
 		( (fn_00425066_tree *)this )->fn_0042509e();
-#endif
 	}
+#endif
 	~fn_00671710_tree();
 
 	// MATCH-ONLY: 0x00482c00 reaches the map's operator[] (0x004832eb) through this view of it.
