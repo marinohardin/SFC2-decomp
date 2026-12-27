@@ -12,6 +12,8 @@
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_005d9200_object.h"
 #include "unsorted/fn_0060ac82_tree.h"
+#include "unsorted/tLock_006e3000.h"
+#include "unsorted/tObject_006e36a0.h"
 
 // 0x006e24f0; the name is the SDK library's.
 wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length );
@@ -169,6 +171,7 @@ public:
 		tree->fn_005d939d( tree->begin(), tree->end() );
 		freeNodes();
 	}
+	fn_0060ac82_tree::iterator end() { return ( (fn_0060ac82_tree*)this )->end(); }
 };
 
 // HYPOTHESIS: the timer table (0x006e3830 copies one into another): the two trees, and whether one
@@ -178,6 +181,16 @@ class fn_006e28e0_object
 public:
 	fn_006e28e0_object() { m28 = true; }
 	~fn_006e28e0_object();
+
+	// HYPOTHESIS: takes an object's timer out of both trees; inline, 0x006e2e90 expands it.
+	bool fn_remove( const fn_006e0700_ref& object )
+	{
+		fn_0060ac82_tree::iterator it = ( (fn_0060ac82_tree*)&m14 )->FUN_006d3a60( (const unsigned long&)object );
+		if ( it == m14.end() )
+			return false;
+		( (tObject_006e36a0*)this )->FUN_006e36a0( ( (fn_005d9441_tree::node*)it._Mynode() )->_Value.second );
+		return true;
+	}
 
 	fn_006e28e0_timers m00;
 	fn_006e28e0_objects m14;
@@ -235,6 +248,7 @@ namespace WONAPI { class TimerThread : public WONAPI::Thread
 		virtual void fn_vfunction1( int flags );
 		virtual void fn_vfunction2();
 		void fn_006e2bd0( fn_006e0520_owner* owner, DWORD time );
+		void fn_006e2e90( fn_006e0520_owner* owner );
 
 		fn_006e27b0_section m18;
 		fn_006e28e0_object m30;
@@ -328,4 +342,42 @@ fn_006e28e0_object::~fn_006e28e0_object()
 			operator delete( entry );
 		}
 	}
+}
+
+// HYPOTHESIS: the two halves of the reference count; inline, as in 0x006e2190.
+inline fn_006e0520_owner* fn_006e2e90_addref( fn_006e0520_owner* owner )
+{
+	::InterlockedIncrement( &owner->mRefCount );
+	return owner;
+}
+
+inline void fn_006e2e90_release( fn_006e0520_owner* owner )
+{
+	if ( ::InterlockedDecrement( &owner->mRefCount ) <= 0 )
+		delete owner;
+}
+
+// HYPOTHESIS: the smart pointer fn_006e0700_ref with its constructor and destructor, which that
+// class's shared declaration does not have.
+class fn_006e2e90_ref : public fn_006e0700_ref
+{
+public:
+	fn_006e2e90_ref( fn_006e0520_owner* owner ) { mPtr = owner ? fn_006e2e90_addref( owner ) : 0; }
+	~fn_006e2e90_ref()
+	{
+		if ( mPtr )
+			fn_006e2e90_release( mPtr );
+	}
+};
+
+// 0x006e2bd0 (fn_006e2bd0) is not written yet. It adds a timer as 0x006e38a0 does, to m5c when the
+// tick count would wrap and to m30 otherwise. HYPOTHESIS: the original keeps a value in edx across
+// its call of 0x006e04e0, so its compiler saw that function's body, which another unit has here.
+
+// FUNCTION: STARFLEETOP 0x006e2e90
+void WONAPI::TimerThread::fn_006e2e90( fn_006e0520_owner* owner )
+{
+	tLock_006e3000 lock( &m18.m00 );
+	if ( !m30.fn_remove( fn_006e2e90_ref( owner ) ) )
+		m5c.fn_remove( fn_006e2e90_ref( owner ) );
 }

@@ -5,32 +5,32 @@
 #include <map>
 #include <string>
 
-// HYPOTHESIS: a scoped critical-section lock that counts how often it holds the
-// section; the destructor leaves it once per count.
-class tLock_006e3000
-{
-public:
-	tLock_006e3000(CRITICAL_SECTION* section);
-	~tLock_006e3000();
+#include "unsorted/tLock_006e3000.h"
 
-	CRITICAL_SECTION* mSection;
-	int mCount;
-};
 
-inline tLock_006e3000::tLock_006e3000(CRITICAL_SECTION* section)
-{
-	mSection = section;
-	::EnterCriticalSection(mSection);
-	mCount = 1;
-}
 
-inline tLock_006e3000::~tLock_006e3000()
-{
-	while (mCount != 0) {
-		::LeaveCriticalSection(mSection);
-		--mCount;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/tObject_006e3000_shared.h"
 #include "unsorted/fn_006dbc40_Value.h"
@@ -686,17 +686,17 @@ tObject_006e3640::~tObject_006e3640()
 
 
 
-// HYPOTHESIS: the timer table that tObject_006e3000 holds from +0x30; the
-// second tree starts at +0x14 as its m44 does.
-class tObject_006e36a0
-{
-public:
-	fn_0060ac82_tree::iterator FUN_006e36a0(fn_0060ac82_tree::iterator param_1);
-	fn_0060ac82_tree::iterator FUN_006e3790(fn_0060ac82_tree::iterator param_1, fn_0060ac82_tree::iterator param_2);
+#include "unsorted/tObject_006e36a0.h"
 
-	fn_0060ac82_tree mTimers;
-	fn_005d9441_tree m14;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006e36a0
 fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e36a0(fn_0060ac82_tree::iterator param_1)
