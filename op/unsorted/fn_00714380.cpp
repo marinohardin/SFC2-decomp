@@ -68,10 +68,33 @@ void nSwitch::tSwitch::fn_00714380( void* message )
 	( (tObjectDirectory*)( (tSFCStream&)f_b4 ).mGetVersionNumber() )->fn_slot12( new tAddress( assign.field_10 ) );
 }
 
-// The pointer's destructor only releases the object it holds (0x005d8703); expanded here.
-inline fn_005d8703_ptr::~fn_005d8703_ptr()
+// MATCH-ONLY: the pointer 0x00714190 returns and the string 0x0059a17e returns, under names of their
+// own whose destructors 0x00714570 expands; under their own names the unit would emit copies of the
+// two destructors (0x005d8703, 0x005f762d) unlike the original's. The two view classes declare the
+// callees with these results: a cast of the member's address costs the match.
+class fn_00714570_ptr : public tSmartPtr< tRefCount >
 {
-}
+public:
+	~fn_00714570_ptr() {}
+};
+
+class fn_00714570_string : public std::string
+{
+public:
+	~fn_00714570_string() {}
+};
+
+class fn_00714570_switch : public nSwitch::tSwitch
+{
+public:
+	fn_00714570_ptr fn_00714190( int32u switchID );
+};
+
+class fn_00714570_object : public fn_0059a17e_object
+{
+public:
+	fn_00714570_string fn_0059a17e();
+};
 
 // HYPOTHESIS: the handler for message type 2: answers a request for a connection's IP address.
 // The message is the data store buffer the reader takes.
@@ -82,8 +105,8 @@ void nSwitch::tSwitch::fn_00714570( void* message )
 	nDataStore::tInput input( (const nDataStore::tBuffer*)message );
 	input >> request;
 
-	fn_005d8703_ptr connection = fn_00714190( request.field_58 );
-	tGetConnectionIP::tResponse response( request.field_58, ( (fn_0059a17e_object*)connection.Get() )->fn_0059a17e() );
+	fn_00714570_ptr connection = ( (fn_00714570_switch*)this )->fn_00714190( request.field_58 );
+	tGetConnectionIP::tResponse response( request.field_58, ( (fn_00714570_object*)connection.Get() )->fn_0059a17e() );
 	fn_00714020( &request.field_0c, request.field_54, &response );
 }
 
