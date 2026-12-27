@@ -31,6 +31,8 @@ namespace nSwitch { class tObject_007197c0
 		void fn_00719ad0( int32u arg, int16 id, tConstSmartPtr<tRefCount> object );
 		void fn_00719f30();
 		void fn_00719ca0();
+		void fn_00719e00();
+		void fn_0071a060( int16 param_1, int32 param_2 );
 
 		OBJECT_007197C0_OPTEX field_00;
 		tInterlockedScalar<bool> field_14;
