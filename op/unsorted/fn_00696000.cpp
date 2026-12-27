@@ -357,3 +357,230 @@ void fn_00696ab0( int color, int left, int top, int right, int bottom, void *pix
 		line = (unsigned short *)( (char *)line + stride );
 	}
 }
+
+// HYPOTHESIS: the same test as fn_00696b40 for an image of runs, of 8, 16 and 32 bits.
+bool fn_00696c20( c_tScrollBar_FieldA8 *image, int x, int y );
+bool fn_00696c80( c_tScrollBar_FieldA8 *image, int x, int y );
+bool fn_00696cf0( c_tScrollBar_FieldA8 *image, int x, int y );
+
+// Whether a point hits an image: it lies inside, and the pixel there is not a transparent one.
+// FUNCTION: STARFLEETOP 0x00696b40
+bool fn_00696b40( c_tObjBase_Field4C *shape, int x, int y )
+{
+	c_tScrollBar_FieldA8 *image = (c_tScrollBar_FieldA8 *)shape;
+
+	x += image->field_04;
+	if ( x < 0 )
+		return false;
+	if ( x >= image->field_00 )
+		return false;
+	y += image->field_06;
+	if ( y < 0 )
+		return false;
+	if ( y >= image->field_02 )
+		return false;
+
+	switch ( image->field_0e )
+	{
+	default:
+		return false;
+	case 2:
+		switch ( image->field_0a )
+		{
+		case 32:
+			return fn_00696cf0( image, x, y );
+		case 16:
+			return fn_00696c80( image, x, y );
+		case 8:
+			return fn_00696c20( image, x, y );
+		}
+		break;
+	case 1:
+		switch ( image->field_0a )
+		{
+		case 16:
+			return ( (unsigned short *)( (char *)image->field_14 + ( image->field_00 << 1 ) * y ) )[ x ] & 0x8000 ? false : true;
+		case 8:
+			return ( (unsigned char *)image + 0x214 + image->field_00 * y )[ x ] ? true : false;
+		}
+		break;
+	case 0:
+		break;
+	}
+	return true;
+}
+
+// MATCH-ONLY: the larger of two values by reference, as an inline function: the line below compares its
+// arguments the other way round from the library's _cpp_max. The original's name for it is not known.
+inline const int &fn_00696db0_Max( const int &a, const int &b )
+{
+	return a > b ? a : b;
+}
+
+// Draws a line one pixel wide in a colour, clipped to a rectangle.
+// HYPOTHESIS: not exact: the same instructions, but the original keeps y1, y2 and x1 in ebx, esi and edi,
+// and here they are in esi, edi and ebx; a few instructions beside them change places for it.
+// FUNCTION: STARFLEETOP 0x00696db0
+void fn_00696db0( int color, int x1, int y1, int x2, int y2, const tRect *clip, void *pixels, int a,
+	int height, unsigned char b )
+{
+	if ( y2 < y1 )
+	{
+		int swap = x1;
+		x1 = x2;
+		x2 = swap;
+		swap = y1;
+		y1 = y2;
+		y2 = swap;
+	}
+
+	int dx = x2 - x1;
+	int dy = y2 - y1;
+
+	if ( dx == 0 )
+	{
+		if ( x1 < clip->left || x1 >= clip->right )
+			return;
+		if ( y1 < clip->top )
+			y1 = clip->top;
+		if ( y2 >= clip->bottom )
+			y2 = clip->bottom - 1;
+		int count = y2 - y1 + 1;
+		if ( count <= 0 )
+			return;
+
+		int stride = (unsigned int)a >> 1;
+		if ( b )
+		{
+			y1 = height - y1 - 1;
+			stride = -stride;
+		}
+		unsigned short *dst = (unsigned short *)( (char *)pixels + y1 * a ) + x1;
+		while ( count-- )
+		{
+			*dst = (unsigned short)color;
+			dst += stride;
+		}
+		return;
+	}
+
+	if ( dy == 0 )
+	{
+		if ( y1 < clip->top || y1 >= clip->bottom )
+			return;
+		if ( x1 > x2 )
+		{
+			int swap = x1;
+			x1 = x2;
+			x2 = swap;
+		}
+		x1 = fn_00696db0_Max( x1, (int)clip->left );
+		if ( x2 >= clip->right )
+			x2 = clip->right - 1;
+		int count = x2 - x1 + 1;
+		if ( count <= 0 )
+			return;
+
+		if ( b )
+			y1 = height - y1 - 1;
+		unsigned short *dst = (unsigned short *)( (char *)pixels + y1 * a ) + x1;
+		while ( count-- )
+			*dst++ = (unsigned short)color;
+		return;
+	}
+
+	if ( x1 < clip->left )
+	{
+		if ( x2 < clip->left )
+			return;
+		y1 += ( clip->left - x1 ) * dy / dx;
+		x1 = clip->left;
+	}
+	else if ( x1 >= clip->right )
+	{
+		if ( x2 >= clip->right )
+			return;
+		y1 += ( clip->right - x1 ) * dy / dx;
+		x1 = clip->right - 1;
+	}
+	if ( x2 < clip->left )
+	{
+		y2 += ( clip->left - x2 ) * dy / dx;
+		x2 = clip->left;
+	}
+	else if ( x2 >= clip->right )
+	{
+		y2 += ( clip->right - x2 ) * dy / dx;
+		x2 = clip->right - 1;
+	}
+
+	if ( y2 < clip->top || y1 >= clip->bottom )
+		return;
+	if ( y1 < clip->top )
+	{
+		x1 += ( clip->top - y1 ) * dx / dy;
+		y1 = clip->top;
+		if ( x1 < clip->left )
+			x1 = clip->left;
+		if ( x1 >= clip->right )
+			x1 = clip->right - 1;
+	}
+	if ( y2 >= clip->bottom )
+	{
+		x2 += ( clip->bottom - y2 ) * dx / dy;
+		y2 = clip->bottom - 1;
+		if ( x2 < clip->left )
+			x2 = clip->left;
+		if ( x2 >= clip->right )
+			x2 = clip->right - 1;
+	}
+
+	int width = x2 - x1;
+	dy = y2 - y1;
+	int step;
+	if ( width > 0 )
+		step = 1;
+	else
+	{
+		step = -1;
+		width = -width;
+	}
+
+	int length;
+	int count;
+	if ( dy > width )
+	{
+		length = dy;
+		count = dy + 1;
+	}
+	else
+	{
+		length = width;
+		count = width + 1;
+	}
+	int stride = (unsigned int)a >> 1;
+	int errorX = length >> 1;
+	int errorY = errorX;
+	if ( b )
+	{
+		y1 = height - y1 - 1;
+		stride = -stride;
+	}
+	unsigned short *dst = (unsigned short *)( (char *)pixels + y1 * a ) + x1;
+	while ( count-- > 0 )
+	{
+		*dst = (unsigned short)color;
+		errorX += width;
+		if ( errorX > length )
+		{
+			errorX -= length;
+			dst += step;
+		}
+		errorY += dy;
+		if ( errorY > length )
+		{
+			errorY -= length;
+			dst += stride;
+		}
+	}
+}
