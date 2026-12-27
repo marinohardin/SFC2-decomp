@@ -663,22 +663,22 @@ public:
     long m04;
 };
 
-// HYPOTHESIS: the object 0x006ee3d0 returns by value: a counted pointer to an
-// fn_0046de63_object, cleared when empty and released by its inlined destructor (0x005d9f33).
-class fn_006ee3d0_result
-{
-public:
-    fn_006ee3d0_result() : m00(0) {}
-    ~fn_006ee3d0_result();
+#include "unsorted/fn_006ee3d0_result.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_006ee3d0_result::~fn_006ee3d0_result()
-{
-    if (m00)
-        ((fn_0046de63_Object *)m00)->fn_0046de63();
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
 // fn_0046de63_object, released by its inlined destructor. It may be the same type as

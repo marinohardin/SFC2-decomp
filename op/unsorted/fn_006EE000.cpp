@@ -5,6 +5,7 @@
 
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #include "unsorted/fn_006ed560_object.h"
+#include "unsorted/fn_006ee3d0_result.h"
 
 // Sets the first string to eight 0xff bytes.
 // HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
@@ -14,6 +15,64 @@ void fn_006ed560_object::fn_006ee2e0()
 {
 	m1048.erase();
 	m1048.assign( 8, (char)0xff );
+}
+
+// Encrypts a byte buffer, its length in front, in blocks of eight bytes, each exclusive-ored with
+// the block before it; an empty result when no key is set.
+// HYPOTHESIS: not exact in one address, the second loop's character: the original loads the string's
+// pointer into eax and adds the index, this body copies the index and adds the pointer.
+// FUNCTION: STARFLEETOP 0x006ee3d0
+fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
+{
+	if (!m_0x10b0)
+		return 0;
+
+	const unsigned char* in = (const unsigned char*)data;
+	int pad = 8 - (size + 4) % 8;
+	int length = size + 4 + pad;
+	fn_006ee2e0();
+	unsigned char* out = new unsigned char[length];
+
+	long header = size;
+	int i;
+	for (i = 0; i < 4; i++)
+		m1048.fn_006dc010_at(i) ^= ((unsigned char*)&header)[i];
+	for (i = 0; i < 4; i++)
+	{
+		int c = 0;
+		if (i < size)
+			c = in[i];
+		m1048.fn_006dc010_at(i + 4) ^= c;
+	}
+	fn_006ed940((const unsigned char*)m1048.c_str(), out);
+	for (i = 0; i < m1048.size(); i++)
+		m1048.fn_006dc010_at(i) = out[i];
+
+	int outPos = 8;
+	int inPos = 4;
+	while (size - inPos >= 8)
+	{
+		for (i = 0; i < m1048.size(); i++)
+			m1048[i] ^= in[inPos + i];
+		fn_006ed940((const unsigned char*)m1048.c_str(), out + outPos);
+		for (i = 0; i < m1048.size(); i++)
+			m1048[i] = out[outPos + i];
+		inPos += 8;
+		outPos += 8;
+	}
+
+	if (size > 4)
+	{
+		for (i = 0; i < 8; i++)
+		{
+			int c = 0;
+			if (inPos + i < size)
+				c = in[inPos + i];
+			m1048[i] ^= c;
+		}
+		fn_006ed940((const unsigned char*)m1048.c_str(), out + outPos);
+	}
+	return new fn_0046de63_object((const char*)out, length, true);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

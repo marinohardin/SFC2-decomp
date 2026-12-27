@@ -20,6 +20,8 @@ public:
     ~fn_006ed560_object();
     void fn_006ed560(const unsigned char *data, unsigned int size);
     void fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex );
+    // HYPOTHESIS: encrypts one block of eight bytes; not written yet.
+    void fn_006ed940(const unsigned char *in, unsigned char *out);
     void fn_006ee2e0();
     fn_006ee3d0_result fn_006ee3d0(long data, long size);
     fn_006ee740_result fn_006ee740(const unsigned char *data, unsigned int size);

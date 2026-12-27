@@ -6,6 +6,9 @@
 // class keeps the call to _Tidy (0x005da20a) under its name.
 void operator delete(void*);
 
+// HYPOTHESIS: this copy's empty string, one zero character.
+extern const char g_007b4be4;
+
 namespace std
 {
 	void _Xlen();
@@ -82,7 +85,26 @@ namespace std
 			}
 			return (*this);
 		}
+		const C* c_str() const { return (_Ptr == 0 ? _Nullstr() : _Ptr); }
+		unsigned int size() const { return (_Len); }
+		C& operator[](unsigned int _P0)
+		{
+			if (_Len < _P0 || _Ptr == 0)
+				return ((C&)*_Nullstr());
+			_Freeze();
+			return (_Ptr[_P0]);
+		}
+		// MATCH-ONLY: operator[] where 0x006ee3d0 calls _Freeze's second copy (0x006dc010) out of line.
+		C& fn_006dc010_at(unsigned int _P0)
+		{
+			if (_Len < _P0 || _Ptr == 0)
+				return ((C&)*_Nullstr());
+			fn_006dc010();
+			return (_Ptr[_P0]);
+		}
 	private:
+		void fn_006dc010();
+		static const C* _Nullstr() { return (&g_007b4be4); }
 		void _Tidy(bool _Built);
 		void fn_005da242(unsigned int _N);
 		// HYPOTHESIS: _Eos, which 0x006ee2e0 calls out of line.
