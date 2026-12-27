@@ -455,8 +455,6 @@ void fn_006c3a40(int chat)
 	}
 }
 
-void fn_006c15e0(fn_006c1510_pool *pool, void *element);
-
 // HYPOTHESIS: one queued callback, the 24-byte element of the pool at +0x390.
 struct fn_006c3f80_entry
 {
@@ -468,8 +466,7 @@ struct fn_006c3f80_entry
 	char *channel;
 };
 
-// HYPOTHESIS: a callback's arguments are read here as an array of 32-bit words, `from` the
-// caller's and `to` the queued copy. Each macro makes the copy own what one word points to.
+// HYPOTHESIS: a callback's arguments are read here as an array of 32-bit words.
 union fn_006c3f80_word
 {
 	int number;
@@ -478,6 +475,246 @@ union fn_006c3f80_word
 	int *numbers;
 	void *block;
 };
+
+// Frees what the queued copy of a callback's arguments owns, then the copy itself.
+// FUNCTION: STARFLEETOP 0x006c3a90
+void fn_006c3a90(int *entry)
+{
+	fn_006c3f80_entry *data = (fn_006c3f80_entry *)entry;
+	switch (data->type) {
+	case 0: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		break;
+	}
+	case 1: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		break;
+	}
+	case 2: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		break;
+	}
+	case 3: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		break;
+	}
+	case 4: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		free(words[2].text);
+		break;
+	}
+	case 5: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		free(words[2].text);
+		break;
+	}
+	case 6: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		break;
+	}
+	case 7: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		free(words[3].text);
+		free(words[4].text);
+		break;
+	}
+	case 8: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		free(words[2].text);
+		break;
+	}
+	case 9: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		break;
+	}
+	case 10: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].block);
+		break;
+	}
+	case 11: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		break;
+	}
+	case 12: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		break;
+	}
+	case 13:
+		break;
+	case 14: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[2].text);
+		free(words[3].text);
+		break;
+	}
+	case 15: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		for (int i = 0; i < words[1].number; i++) {
+			free(words[2].texts[i]);
+			free(words[3].texts[i]);
+		}
+		free(words[2].texts);
+		free(words[3].texts);
+		free(words[4].numbers);
+		break;
+	}
+	case 16: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		break;
+	}
+	case 17: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		break;
+	}
+	case 18: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].block);
+		break;
+	}
+	case 19: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[3].text);
+		break;
+	}
+	case 20: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		for (int i = 0; i < words[2].number; i++)
+			free(words[3].texts[i]);
+		free(words[3].texts);
+		free(words[4].numbers);
+		break;
+	}
+	case 21: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		free(words[3].text);
+		free(words[4].text);
+		for (int i = 0; i < words[5].number; i++)
+			free(words[6].texts[i]);
+		free(words[6].texts);
+		break;
+	}
+	case 22: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		free(words[3].text);
+		break;
+	}
+	case 23: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		free(words[3].text);
+		free(words[4].text);
+		break;
+	}
+	case 24: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		break;
+	}
+	case 25: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		for (int i = 0; i < words[2].number; i++)
+			free(words[3].texts[i]);
+		free(words[3].texts);
+		break;
+	}
+	case 26: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		break;
+	}
+	case 27: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		break;
+	}
+	case 28: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		for (int i = 0; i < words[1].number; i++)
+			free(words[2].texts[i]);
+		free(words[2].texts);
+		free(words[3].numbers);
+		break;
+	}
+	case 29: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[0].text);
+		free(words[1].text);
+		free(words[2].text);
+		free(words[3].text);
+		break;
+	}
+	case 30: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		for (int i = 0; i < words[2].number; i++) {
+			free(words[3].texts[i]);
+			free(words[4].texts[i]);
+		}
+		free(words[3].texts);
+		free(words[4].texts);
+		break;
+	}
+	case 31: {
+		fn_006c3f80_word *words = (fn_006c3f80_word *)data->args;
+		free(words[1].text);
+		free(words[2].text);
+		for (int i = 0; i < words[3].number; i++) {
+			free(words[4].texts[i]);
+			if (words[5].texts)
+				free(words[5].texts[i]);
+		}
+		free(words[4].texts);
+		free(words[5].texts);
+		break;
+	}
+	default:
+		break;
+	}
+	free(data->args);
+}
+
+void fn_006c15e0(fn_006c1510_pool *pool, void *element);
+
+// HYPOTHESIS: `from` is the caller's arguments and `to` the queued copy. Each macro makes the
+// copy own what one word points to.
 
 #define FN_006C3F80_BEGIN \
 	fn_006c3f80_word *from = (fn_006c3f80_word *)args; \
