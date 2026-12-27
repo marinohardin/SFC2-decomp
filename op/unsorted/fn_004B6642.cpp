@@ -94,12 +94,6 @@ static inline void InlineOffset(RECT &rect, int x, int y)
 	rect.bottom += y;
 }
 
-// HYPOTHESIS: an inline accessor of the entity's position.
-static inline void InlinePosition(const tEntity *entity, tPoint3 &point)
-{
-	point = entity->fCurrPos;
-}
-
 namespace tState_Namespace_Tactical
 {
 
@@ -202,9 +196,9 @@ void tState_Tactical::fn_004b69d7(tGLSurface *surface)
 	dc.mEnableOpaqueBkgnd(0);
 	dc.mSetTextAlign(0);
 	tEntity *own = fn_004b720d();
-	if (own) {
-		tPoint3 pos;
-		InlinePosition(own, pos);
+	if (!own)
+		return;
+		tPoint3 pos = own->fCurrPos;
 		float radius = own->vfunction14();
 		float distance = (entity->fCurrPos - pos).mLength();
 		float speed = 0.0f;
@@ -270,7 +264,6 @@ void tState_Tactical::fn_004b69d7(tGLSurface *surface)
 		InlineOffset(rect, center - half, hit[3] + 1);
 		fn_004b71af((int *)&rect);
 		dc.mTextOut(rect.left, rect.top, text.mCharStr(), -1, 1);
-	}
 }
 
 }	// namespace tState_Namespace_Tactical
