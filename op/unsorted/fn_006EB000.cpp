@@ -8,6 +8,8 @@
 namespace WONAPI { class BigInteger; }
 
 void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
+void fn_006ead20( fn_006eaa00_object* number, int size, bool keep );
+int fn_006eb7a0( const fn_006eaa00_object* a, const fn_006eaa00_object* b );
 void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 // HYPOTHESIS: the last parameter's type; its callers here pass 1.
 void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool a4 );
@@ -102,6 +104,15 @@ int fn_006eb310( const unsigned long* a, const unsigned long* b, int countA, int
 	return 0;
 }
 
+// Returns how many of the words are in use: the zero words at the top do not count.
+// FUNCTION: STARFLEETOP 0x006eb5f0
+int fn_006eb5f0( const unsigned long* words, int count )
+{
+	while( count > 0 && words[count - 1] == 0 )
+		count--;
+	return count;
+}
+
 // Adds two signed numbers: the byte at +0x1c is the sign.
 // HYPOTHESIS: not exact in the last call only: the original writes `b` and `a` back to their own
 // argument slots and jumps to 0x006eb9b0; this build pushes the three arguments, calls and returns.
@@ -135,4 +146,49 @@ void fn_006eb610( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 		fn_006eba20( result, a, b, true );
 	else
 		fn_006eb9b0( result, a, b );
+}
+
+// Compares two signed numbers: 1, -1 or 0.
+// HYPOTHESIS: not exact in the two calls of 0x006eb7a0 only: the original writes the arguments to
+// its own argument slots and jumps; this build pushes them, calls and returns.
+// FUNCTION: STARFLEETOP 0x006eb750
+int fn_006eb750( const fn_006eaa00_object* a, const fn_006eaa00_object* b )
+{
+	if( a->m_1a == 0 && b->m_1a == 0 )
+		return 0;
+	if( a->m_1c )
+	{
+		if( b->m_1c )
+			return fn_006eb7a0( b, a );
+		return -1;
+	}
+	if( b->m_1c )
+		return 1;
+	return fn_006eb7a0( a, b );
+}
+
+// Compares two numbers without their signs.
+// FUNCTION: STARFLEETOP 0x006eb7a0
+int fn_006eb7a0( const fn_006eaa00_object* a, const fn_006eaa00_object* b )
+{
+	return fn_006eb310( a->m_14, b->m_14, a->m_1a, b->m_1a );
+}
+
+// Adds two numbers without their signs: the sum is positive.
+// FUNCTION: STARFLEETOP 0x006eb9b0
+void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b )
+{
+	fn_006eaa00_object* to = (fn_006eaa00_object*)&result;
+	const fn_006eaa00_object* left = (const fn_006eaa00_object*)&a;
+	const fn_006eaa00_object* right = (const fn_006eaa00_object*)&b;
+	if( left->m_1a < right->m_1a )
+	{
+		fn_006eb9b0( result, b, a );
+		return;
+	}
+	int countA = left->m_1a;
+	int countB = right->m_1a;
+	fn_006ead20( to, countA + 1, true );
+	to->m_1c = 0;
+	to->m_1a = fn_006eb080( to->m_14, left->m_14, right->m_14, countA, countB );
 }
