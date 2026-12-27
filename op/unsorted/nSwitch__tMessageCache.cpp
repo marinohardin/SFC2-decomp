@@ -17,10 +17,27 @@
 #include "unsorted/tJobManager.h"
 #include "Switch/Switch.h"
 
-typedef std::vector< fn_0072dd20_entry > fn_0072d9b0_messages;
+// MATCH-ONLY: the messages' vector as an explicit specialization that only declares its insert
+// (0x0072de50, claimed in unsorted/fn_0072DB80.cpp): VC6 emits the library's body, and with it the
+// byte vector's operator=, even where a specialization of the member is declared.
+namespace std
+{
+template<> class vector< fn_0072dd20_entry, allocator< fn_0072dd20_entry > >
+{
+public:
+	typedef fn_0072dd20_entry* iterator;
+	typedef unsigned int size_type;
 
-// Defined in unsorted/fn_0072DB80.cpp (0x0072de50).
-template<> void std::vector< fn_0072dd20_entry >::insert( iterator _P, size_type _M, const fn_0072dd20_entry& _X );
+	void insert( iterator _P, size_type _M, const fn_0072dd20_entry& _X );
+	iterator end() { return ( _Last ); }
+	void push_back( const fn_0072dd20_entry& _X ) { insert( end(), 1, _X ); }
+
+protected:
+	char allocator;
+	iterator _First, _Last, _End;
+};
+}
+typedef std::vector< fn_0072dd20_entry > fn_0072d9b0_messages;
 
 // MATCH-ONLY: the vector whose destructor (0x0072e610) the original shares, folded, with the
 // messages'; the evidence names only this one.

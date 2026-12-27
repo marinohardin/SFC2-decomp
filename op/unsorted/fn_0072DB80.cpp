@@ -3,14 +3,54 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <vector>
+
+// MATCH-ONLY: the library's vector for bytes as an explicit specialization, with the members the
+// buffer names; it only declares operator= (0x0054d732): VC6 emits the library's body even where a
+// specialization of the member is declared.
+namespace std
+{
+template<> class vector< unsigned char, allocator< unsigned char > >
+{
+public:
+	typedef allocator< unsigned char > _A;
+	typedef unsigned char* iterator;
+	typedef const unsigned char* const_iterator;
+	typedef unsigned int size_type;
+
+	vector( const vector& _X );	// defined in unsorted/nDatabase__tDatabaseObjectUpdate.cpp
+	~vector()
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = 0, _Last = 0, _End = 0;
+	}
+	vector& operator=( const vector& _X );	// defined in unsorted/fn_0054D732.cpp
+	iterator begin() { return ( _First ); }
+	const_iterator begin() const { return ( (const_iterator)_First ); }
+	iterator end() { return ( _Last ); }
+	const_iterator end() const { return ( (const_iterator)_Last ); }
+	size_type size() const { return ( _First == 0 ? 0 : _Last - _First ); }
+	const unsigned char& operator[]( size_type _P ) const { return ( *( begin() + _P ) ); }
+	void push_back( const unsigned char& _X ) { insert( end(), 1, _X ); }
+	void insert( iterator _P, size_type _M, const unsigned char& _X );
+	void insert( iterator _P, const_iterator _F, const_iterator _L );
+
+protected:
+	void _Destroy( iterator _F, iterator _L ) { for( ; _F != _L; ++_F ) allocator.destroy( _F ); }
+
+	_A allocator;
+	iterator _First, _Last, _End;
+};
+}
+#define DATASTORE_INLINE_BUFFER_INSERT	// MATCH-ONLY: the class above declares both members itself
+#define DATASTORE_NO_VECTOR_COPY
+
 // MATCH-ONLY: the entry's bytes are its buffer here, so the compiler writes its destructor.
 #define FN_0072DD20_ENTRY_BUFFER
 #include "Common/DataStore/DataStoreBuffer.h"
 #define MESSAGE_CACHE_ADDRESS tConstSmartPtr<tAddress>	// MATCH-ONLY: slot 11 assigns fe0
 #include "unsorted/nSwitch__tMessageCache.h"
-
-// The byte vector's operator= (0x0054d732), defined in unsorted/fn_0054D732.cpp.
-template<> std::vector< unsigned char >& std::vector< unsigned char >::operator=( const std::vector< unsigned char >& _X );
 
 // The SDK's inline destructor of the buffer, expanded into the destructor below as in the
 // original.
