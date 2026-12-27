@@ -144,8 +144,8 @@ inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tn
 {
 }
 
-// HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
-class tWonLogon {};
+// The logon object the callback calls.
+#include "unsorted/tWonLogon.h"
 
 // HYPOTHESIS: the text the patch object is made with, through the pointer at 0x00874000.
 extern const char* g_00874000;

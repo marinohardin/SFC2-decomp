@@ -14,6 +14,11 @@
 class fn_00460b73_class
 {
 public:
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )	// MATCH-ONLY: see Common/Thread/Thread.h
+    // MATCH-ONLY: the library vector's default constructor, inline; 0x005d4ee3 has it expanded.
+    explicit fn_00460b73_class(const std::allocator<fn_0045e63a_record> &al = std::allocator<fn_0045e63a_record>())
+        : allocator(al), _First(0), _Last(0), _End(0) {}
+#endif
     fn_00460b73_class(unsigned int n, const fn_0045e63a_record &v, const std::allocator<fn_0045e63a_record> &al);
     ~fn_00460b73_class();
     fn_0045e63a_record *end();
