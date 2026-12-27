@@ -259,21 +259,25 @@ unsigned long fn_006f0eb0( unsigned long a, unsigned long b, unsigned long c, un
 }
 
 // Takes one block of sixteen words into the state: MD5's 64 steps.
+// HYPOTHESIS: not exact in two places: before the first call the original has x0 in ecx and d0 in
+// eax, this body the other way round, and at the end the original adds b and c into the registers
+// that hold b0 and c0 and stores all four sums last, this body adds b0 and c0 into b and c.
 // FUNCTION: STARFLEETOP 0x006f0f10
 void fn_006f0760_object::fn_006f0f10( const unsigned long* x )
 {
+	unsigned long a, b, c, d;
 	unsigned long d0 = field_50[3];
 	unsigned long c0 = field_50[2];
 	unsigned long b0 = field_50[1];
-	unsigned long x0 = x[0];
 	unsigned long a0 = field_50[0];
-	unsigned long a = fn_006f0df0( a0, b0, c0, d0, x0, 7, 0xd76aa478 );
+	unsigned long x0 = x[0];
+	a = fn_006f0df0( a0, b0, c0, d0, x0, 7, 0xd76aa478 );
 	unsigned long x1 = x[1];
-	unsigned long d = fn_006f0df0( field_50[3], a, b0, c0, x1, 12, 0xe8c7b756 );
+	d = fn_006f0df0( field_50[3], a, b0, c0, x1, 12, 0xe8c7b756 );
 	unsigned long x2 = x[2];
-	unsigned long c = fn_006f0df0( c0, d, a, b0, x2, 17, 0x242070db );
+	c = fn_006f0df0( c0, d, a, b0, x2, 17, 0x242070db );
 	unsigned long x3 = x[3];
-	unsigned long b = fn_006f0df0( b0, c, d, a, x3, 22, 0xc1bdceee );
+	b = fn_006f0df0( b0, c, d, a, x3, 22, 0xc1bdceee );
 	unsigned long x4 = x[4];
 	a = fn_006f0df0( a, b, c, d, x4, 7, 0xf57c0faf );
 	unsigned long x5 = x[5];
@@ -351,7 +355,7 @@ void fn_006f0760_object::fn_006f0f10( const unsigned long* x )
 	b = fn_006f0eb0( b, c, d, a, x9, 21, 0xeb86d391 );
 
 	field_50[0] += a;
-	field_50[1] += b;
-	field_50[2] += c;
+	field_50[1] = b0 + b;
+	field_50[2] = c0 + c;
 	field_50[3] += d;
 }
