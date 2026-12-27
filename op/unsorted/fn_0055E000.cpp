@@ -12,6 +12,7 @@
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0052aad3_Iterator.h"
 #include "unsorted/fn_0055e1fd_elem.h"
+#include "unsorted/fn_0055dca2_tree.h"
 
 // HYPOTHESIS: the _Erase of the tree whose range erase is 0x0055dca2; the node's value, at +0xc,
 // is destroyed by 0x005f762d.
@@ -186,6 +187,14 @@ bool* fn_0055e1fd_elem::fn_0055e1fd(int a1)
 	fn_0055e326_iterator p = ((fn_0055e326_map*)this)->fn_0055e27c(
 		(fn_0055e326_key*)&std::pair<const std::string, bool>(*(const std::string*)a1, false)).first;
 	return &((std::pair<const std::string, bool>*)&p.m_0x00->m_0x0c)->second;
+}
+
+// HYPOTHESIS: the map's clear: erases the whole range of the tree whose range erase is 0x0055dca2.
+// FUNCTION: STARFLEETOP 0x0055e268
+void fn_0055e1fd_elem::fn_0055e268()
+{
+	fn_0055dca2_tree* tree = (fn_0055dca2_tree*)this;
+	tree->erase( tree->begin(), tree->end() );
 }
 
 // HYPOTHESIS: the tree's single-element insert, as 0x004d2cca, for a string key.

@@ -4,6 +4,7 @@
 #include "Common/MemberCallback.h"
 #include "Common/DateAndTime.h"
 #include "unsorted/fn_00485d3d_value.h"
+#include <stdlib.h>
 #include <utility>
 #include <vector>
 
@@ -205,6 +206,21 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 nSwitch::tRequestWithResponse::tRequestWithResponse( const tRequestWithResponse& copy )
 	: nDataStore::tStreamable( copy ), field_0c( copy.field_0c ), field_10( copy.field_10 ), field_14( copy.field_14 )
 {
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0059f7e4
+void fn_0059f7e4()
+{
+	atexit(fn_004bd431);
+}
+
+// FUNCTION: STARFLEETOP 0x0059f7f0
+void fn_0059f7f0()
+{
+	atexit(fn_004bd431);
 }
 
 // The SDK's template body, which Common/MemberCallback.h leaves to the units that instantiate it.

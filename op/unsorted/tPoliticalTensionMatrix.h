@@ -42,6 +42,9 @@ public:
 
 	tPoliticalTensionMatrix();
 
+	// HYPOTHESIS: a virtual of the matrix that returns a text of the original's data.
+	const char* fn_0053b472() const;
+
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
