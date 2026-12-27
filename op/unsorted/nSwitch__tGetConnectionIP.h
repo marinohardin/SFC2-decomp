@@ -33,6 +33,7 @@ namespace nSwitch { class tGetConnectionIP::tResponse : public nDataStore::tStre
 	{
 	public:
 		tResponse();
+		tResponse( int32 param_1, const std::string& param_2 );	// 0x007261c0
 		// The destructor is the compiler's own (0x007147a0, in another unit); the original's
 		// deleting destructor is written out in unsorted/nSwitch__tGetConnectionIP__tResponse.cpp.
 		tResponse* scalar_deleting_destructor( unsigned char flags );
