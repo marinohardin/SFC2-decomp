@@ -104,6 +104,8 @@ struct fn_00683230_vector
 	iterator end() { return m_last; }
 	unsigned int capacity() const { return m_first == 0 ? 0 : m_end - m_first; }
 	unsigned int size() { return ( (fn_00679140_vector*)this )->fn_00679170(); }
+	// MATCH-ONLY: the same size(), for 0x00683800, which expands it.
+	unsigned int sizeInline() const { return m_first == 0 ? 0 : m_last - m_first; }
 	// MATCH-ONLY: __forceinline, since VC6 calls one of these two here where the original expands both.
 	static __forceinline iterator copy( iterator first, iterator last, iterator dest )
 	{
@@ -317,6 +319,76 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 		}
 	}
 	return ( insert( _V ).first );
+}
+
+// The library's _Construct of the vector's entry.
+void fn_0067c460( fn_006791d0_vector::entry* dest, fn_006791d0_vector::entry* src );
+
+// MATCH-ONLY: the library's _Ucopy, _Ufill, _Destroy, fill and copy_backward, which the original
+// expands in 0x00683800, written out so that the calls it makes out of line name their targets.
+static inline fn_00683230_entry* fn_00683800_ucopy( const fn_00683230_entry* first, const fn_00683230_entry* last, fn_00683230_entry* dest )
+{
+	for ( ; first != last; ++dest, ++first )
+		fn_0067c460( (fn_006791d0_vector::entry*)dest, (fn_006791d0_vector::entry*)first );
+	return dest;
+}
+
+static inline void fn_00683800_ufill( fn_00683230_entry* first, unsigned int n, const fn_00683230_entry& x )
+{
+	for ( ; 0 < n; --n, ++first )
+		fn_0067c460( (fn_006791d0_vector::entry*)first, (fn_006791d0_vector::entry*)&x );
+}
+
+static inline void fn_00683800_destroy( fn_00683230_entry* first, fn_00683230_entry* last )
+{
+	// The entry's destructor is folded with this pair's (0x006358d0).
+	for ( ; first != last; ++first )
+		( (std::pair< const tString, int >*)first )->~pair();
+}
+
+static inline void fn_00683800_fill( fn_00683230_entry* first, fn_00683230_entry* last, const fn_00683230_entry& x )
+{
+	for ( ; first != last; ++first )
+		*first = x;
+}
+
+static inline void fn_00683800_copy_backward( fn_00683230_entry* first, fn_00683230_entry* last, fn_00683230_entry* dest )
+{
+	while ( first != last )
+		*--dest = *--last;
+}
+
+// The library's insert of a count of entries (<vector>).
+// FUNCTION: STARFLEETOP 0x00683800
+void fn_00683230_vector::fn_00683800( iterator where, unsigned int n, const fn_00683230_entry& x )
+{
+	if ( m_end - m_last < n )
+	{
+		unsigned int count = sizeInline() + ( n < sizeInline() ? sizeInline() : n );
+		iterator s = allocate( count );
+		iterator q = fn_00683800_ucopy( m_first, where, s );
+		fn_00683800_ufill( q, n, x );
+		fn_00683800_ucopy( where, m_last, q + n );
+		fn_00683800_destroy( m_first, m_last );
+		deallocate( m_first, m_end - m_first );
+		m_end = s + count;
+		m_last = s + sizeInline() + n;
+		m_first = s;
+	}
+	else if ( m_last - where < n )
+	{
+		fn_00683800_ucopy( where, m_last, where + n );
+		fn_00683800_ufill( m_last, n - ( m_last - where ), x );
+		fn_00683800_fill( where, m_last, x );
+		m_last += n;
+	}
+	else if ( 0 < n )
+	{
+		fn_00683800_ucopy( m_last - n, m_last, m_last );
+		fn_00683800_copy_backward( where, m_last - n, m_last );
+		fn_00683800_fill( where, where + n, x );
+		m_last += n;
+	}
 }
 
 // HYPOTHESIS: a library tree with the erase and _Inc of the map of request queues; its _Erase is
