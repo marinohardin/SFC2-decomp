@@ -24,59 +24,59 @@
 #include "unsorted/tObject_006e3240.h"
 #include "unsorted/tWONMemberCallback.h"
 
-// MATCH-ONLY: the template's instance for this unit: the original calls the copy constructor
-// (0x006dbaf0) and takes a plain pointer's reference without a test for null.
-namespace WONAPI { template<> class SmartPtr< RefCount >
-	{
-	public:
-		SmartPtr( RefCount* value )
-		{
-			::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 );
-			m_value = value;
-		}
-		SmartPtr( const SmartPtr& other );	// 0x006dbaf0
-		~SmartPtr()
-		{
-			if( m_value )
-				reinterpret_cast< fn_0046de63_Object* >( m_value )->fn_0046de63();
-		}
+#include "unsorted/WONAPI__ParamCompletion.h"
 
-	private:
-		RefCount* m_value;
-	};
-}
 
-// Names from the exe's RTTI. HYPOTHESIS: the members' names; the second slot's name and arguments.
-namespace WONAPI { template< class tnResult > class CompletionBase : public WONAPI::RefCount
-	{
-	public:
-		CompletionBase();	// 0x006d2ac0
-		virtual ~CompletionBase();
-		virtual void vfunction2( tnResult result ) = 0;
 
-	private:
-		long m_count;
-	};
-}
 
-namespace WONAPI { template< class tnResult, class tnParam > class ParamCompletion : public WONAPI::CompletionBase< tnResult >
-	{
-	public:
-		typedef void (*iHandler)( tnResult, tnParam );
 
-		ParamCompletion( iHandler handler, const tnParam& param ) :
-			m_handler( handler ),
-			m_param( param )
-		{
-		}
-		virtual ~ParamCompletion();
-		virtual void vfunction2( tnResult result );	// 0x006d2870
 
-	private:
-		iHandler m_handler;
-		tnParam m_param;
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: called when the running operation ends; the arguments follow from the class above.
 void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
