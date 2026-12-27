@@ -68,37 +68,40 @@ inline fn_0060ac82_tree::_Pairib fn_006dc090_Tree::insert( const node::value& _V
 	node *_X = _Root();
 	node *_Y = _Head;
 	bool _Ans = true;
+	// MATCH-ONLY: the key read as volatile: with the shared return below, VC6 otherwise reads it once
+	// before the loop and gives it _V's register.
+	const volatile unsigned long& _Kv = _V.first;
 	while ( _X != _Nil )
 	{
 		_Y = _X;
-		_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+		_Ans = _Kv < _Key( _X );
 		_X = _Ans ? _Left( _X ) : _Right( _X );
 	}
 	// MATCH-ONLY: the library returns _Insert's result here when _Multi is set; the original has one
-	// block for that return and the last one, which VC6 gives with this flag.
-	bool _Ins = true;
+	// block for that return and the last one, which VC6 gives with this goto.
 	iterator _P;
-	if ( !m0c[0] )
-	{
-		_P = iterator( _Y );
-		if ( !_Ans )
-			;
-		else if ( _P == begin() )
-			return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
-		else
-			_P.FUN_006d40d0();
-		_Ins = key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) );
-	}
-	if ( _Ins )
+	if ( m0c[0] )
+		goto insert;
+	_P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
 		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	else
+		_P.FUN_006d40d0();
+	if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+	{
+insert:
+		return ( _Pairib( FUN_006e4360( _X, _Y, _V ), true ) );
+	}
 	return ( _Pairib( _P, false ) );
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's (<xtree>) expanded.
-// Not exact: the last key comparison goes through a bool here (setb, test), the original branches
-// on it, and the _Insert at begin() takes its result's address in eax, the original in ecx. With the
-// library's three returns both are right, but VC6 repeats the first block. A goto to one shared
-// block drops the bool, but _V then loses its register to the key, which is read before the loop.
+// Not exact in one place: in the loop the original reads the key before it copies _X to _Y, this
+// build after. The key read into a local first puts the comparison before the copy as well, and the
+// _Insert at begin() then takes its result's address in eax, the original in ecx. The library's
+// three returns give every instruction right, but VC6 repeats the block the original shares.
 // FUNCTION: STARFLEETOP 0x006dc090
 fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 {
@@ -334,7 +337,9 @@ template<> inline void fn_006dc870_tree::iterator::_Inc()
 // recolouring it shares with the other side (0x006dcaec); VC6 places the whole rotation after the
 // loop here. The same source is exact at 0x007064b0. The loop as a for that steps to the parent
 // swaps eax and ecx in the whole function; the test before the inner rotation negated, with the
-// rotation in its else, changes nothing.
+// rotation in its else, changes nothing. One recolouring for both halves (a goto, or after them), also
+// with a sibling variable of its own for the rotations, for the recolouring or for the colour's
+// address, or in a do loop, keeps VC6's order and swaps eax and ecx.
 // FUNCTION: STARFLEETOP 0x006dc870
 template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P )
 {
