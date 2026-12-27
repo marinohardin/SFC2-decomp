@@ -31,6 +31,8 @@ namespace WONAPI { class AsyncOpWithTracker : public WONAPI::AsyncOp
 	public:
 		virtual ~AsyncOpWithTracker();
 #endif
+	public:
+		class TrackerCompletion;	// defined in fn_006E1000.cpp
 	private:
 		fn_005d90f6_tracker field_3c;
 		// HYPOTHESIS: a member without a destructor; WONAPI::ServerOp's own members start at +0x80.

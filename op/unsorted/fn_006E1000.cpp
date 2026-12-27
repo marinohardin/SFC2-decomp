@@ -3,6 +3,18 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#include <xstring>
+
+namespace std
+{
+// MATCH-ONLY: the header's definition for this one type, given before any use, so that VC6 folds
+// the value in 0x006e1700 and 0x006e1840 as the original does; selectany keeps it one copy among
+// those the other units make.
+template<> __declspec(selectany) const string::size_type string::npos = (string::size_type)-1;
+}
+
 #include <windows.h>
 #include "unsorted/fn_006e1660_object.h"
 #include "unsorted/fn_006e0520_owner.h"
@@ -101,6 +113,84 @@ void fn_006e13c0_owner::fn_006e13c0(int a1, int a2)
 		fn_vfunction3(a1, a2);
 }
 
+#include "unsorted/WONAPI__AsyncOpWithTracker.h"
+#include "unsorted/fn_006deec0_owner.h"
+
+// What an operation calls when it is done. Name and argument from the exe's RTTI.
+// HYPOTHESIS: the members' names; the count is at +4, as fn_0046de63_Object has it.
+namespace WONAPI { template< class T > class CompletionBase
+	{
+	public:
+		CompletionBase() : mRefCount( 0 ) {}
+		virtual ~CompletionBase() {}
+		virtual void fn_vfunction1( T op ) = 0;
+
+		CompletionBase* fn_addref()
+		{
+			::InterlockedIncrement( &mRefCount );
+			return this;
+		}
+		void fn_release()
+		{
+			if( ::InterlockedDecrement( &mRefCount ) <= 0 )
+				delete this;
+		}
+
+		LONG mRefCount;
+	};
+}
+
+// The completion a tracker gives to each operation it starts.
+// HYPOTHESIS: the members' names and the meaning of the second, which the tracker's table takes too.
+namespace WONAPI { class AsyncOpWithTracker::TrackerCompletion : public WONAPI::CompletionBase< WONAPI::SmartPtr< WONAPI::AsyncOp > >
+	{
+	public:
+		TrackerCompletion( WONAPI::AsyncOpWithTracker* tracker, int param_2 ) :
+			mTracker( tracker ),
+			m0c( param_2 )
+		{
+		}
+		// MATCH-ONLY: declared, so that this unit emits no copy of it.
+		virtual ~TrackerCompletion();
+		virtual void fn_vfunction1( WONAPI::SmartPtr< WONAPI::AsyncOp > op );	// 0x006e1490
+
+	private:
+		WONAPI::SmartPtr< WONAPI::AsyncOpWithTracker > mTracker;
+		int m0c;
+	};
+}
+
+// HYPOTHESIS: the counted pointer to a completion, at +0x20 of an operation.
+class fn_006e13f0_ref
+{
+public:
+	typedef WONAPI::CompletionBase< WONAPI::SmartPtr< WONAPI::AsyncOp > > iCompletion;
+
+	void set( iCompletion* completion )
+	{
+		if( mPtr != completion )
+		{
+			if( mPtr )
+				mPtr->fn_release();
+			mPtr = completion ? completion->fn_addref() : 0;
+		}
+	}
+
+	iCompletion* mPtr;
+};
+
+// Gives the operation a1 a completion that reports to this one, and puts it into the table.
+// HYPOTHESIS: one swap is left, as in 0x006db040: the original pushes the size for operator new
+// before it copies this to ebx, this build after. The completion in a variable, a setter on the
+// operation, an operator new of the class and an implicit destructor give the same.
+// FUNCTION: STARFLEETOP 0x006e13f0
+int fn_006deec0_owner::fn_006e13f0(int a1, int a2)
+{
+	fn_006e0520_owner* op = reinterpret_cast<fn_006e0520_owner*>(a1);
+	((fn_006e13f0_ref&)op->m20).set(new WONAPI::AsyncOpWithTracker::TrackerCompletion(reinterpret_cast<WONAPI::AsyncOpWithTracker*>(this), a2));
+	return reinterpret_cast<int>(reinterpret_cast<fn_006e1280_owner*>(pad00 + 0x3c)->fn_006e0fd0(op, a2));
+}
+
 // HYPOTHESIS: the constructor writes three 16-bit values; the class's two dwords hold them.
 // FUNCTION: STARFLEETOP 0x006e1660
 fn_006e1660_object::fn_006e1660_object(unsigned short param_1, unsigned short param_2)
@@ -110,3 +200,46 @@ fn_006e1660_object::fn_006e1660_object(unsigned short param_1, unsigned short pa
 	words[2] = param_2;
 	words[0] = param_1;
 }
+
+#include <exception>
+#include "unsorted/fn_006e19b0_object.h"
+
+// Thrown when a read passes the end of the data. Name and base from the exe's RTTI.
+// HYPOTHESIS: the member's name.
+namespace WONAPI { class ReadBufferException : public exception
+	{
+	public:
+		ReadBufferException( const std::string& text ) { mText = text; }
+	private:
+		std::string mText;
+	};
+}
+
+// MATCH-ONLY: the string of the message, one level of expansion deeper: the original calls _Eos
+// (0x00619b70) there, and VC6 expands it when the string is made directly.
+class fn_006e1700_text : public std::string
+{
+public:
+	fn_006e1700_text( const char* text ) :
+		std::basic_string< char, std::char_traits< char >, std::allocator< char > >( text )
+	{
+	}
+};
+
+// Takes the next bytes of the data and returns where they are.
+// FUNCTION: STARFLEETOP 0x006e1700
+const void* fn_006e19b0_object::fn_006e1700(unsigned long size)
+{
+	unsigned long end = m08;
+	if (end - m00 < size)
+		throw WONAPI::ReadBufferException(fn_006e1700_text("Attempt to read past end of buffer."));
+	const void* data = m04 + m00;
+	m00 += size;
+	return data;
+}
+
+// The compiler's implicit copy constructor, which the throw above names.
+// HYPOTHESIS: the original moves this itself on to the string in ebp and reads it back into eax for
+// the vftable and the result; this build keeps it in edi beside the string's address. The same
+// constructor written out, and a class between this one and exception, give the same.
+// FUNCTION: STARFLEETOP 0x006e1840 ??0ReadBufferException@WONAPI@@QAE@ABV01@@Z

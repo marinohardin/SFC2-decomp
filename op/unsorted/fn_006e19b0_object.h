@@ -10,6 +10,11 @@ class fn_006e19b0_object
 public:
 	unsigned char fn_006e19b0();
 	unsigned long fn_006e19d0();
+	const void* fn_006e1700(unsigned long size);	// throws WONAPI::ReadBufferException
+
+	unsigned long m00;	// how far it has read
+	const char* m04;
+	unsigned long m08;	// the size of the data
 };
 
 #endif
