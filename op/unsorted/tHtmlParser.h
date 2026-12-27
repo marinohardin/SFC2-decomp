@@ -129,6 +129,7 @@ public:
 	// HYPOTHESIS: reads a quoted value, from after the opening quote (fn_0068f480).
 	void	fn_0068f730();
 	void	fn_0068f6b0( tString &name );
+	void	fn_0068f760();
 	// HYPOTHESIS: reads an attribute value like fn_0068f6b0; fn_00691530 uses it for align.
 	void	fn_0068f630( tString &value );
 	void	fn_00690400();

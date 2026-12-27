@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <string.h>
 #include <vector>
 #include "unsorted/tDrawHTML.h"
 #include "unsorted/tHtmlParser.h"
@@ -10,6 +11,25 @@
 
 // MATCH-ONLY: declared ahead of its use, so that the library's _Construct (0x0068f390) stays a call.
 namespace std { template<> void _Construct( fn_0068ef40_Element* _P, const fn_0068ef40_Element& _V ); }
+
+// The parser's vftable (0x007b88f0) as its slot 0 shows it: 0x00691f80, which takes one character.
+// MATCH-ONLY: tHtmlParser declares that function without virtual, and its claim carries that symbol.
+class c_007b88f0
+{
+public:
+	virtual void	fn_vtbl_00( unsigned short c ) = 0;
+};
+
+// HYPOTHESIS: a named character below 0xc0 and its code.
+struct g_00883768_Entry
+{
+	const char	*f_00;
+	unsigned char	f_04;
+};
+
+extern g_00883768_Entry g_00883768[11];
+// HYPOTHESIS: the names of the characters 0xc0 to 0xff, in order.
+extern const char *g_008837c0[64];
 
 // The library's vector::insert( iterator, size_type, const T& ) for the parsed page's links.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit; _Destroy is written
@@ -111,6 +131,29 @@ void tHtmlParser::fn_0068f480()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0068f530
+void tHtmlParser::fn_0068f530( tString &name )
+{
+	if ( name.mStrLen() )
+		name = "";
+	if ( *f_08 == '/' )
+	{
+		name += (iBasicStringElement)'/';
+		f_08++;
+	}
+	for ( ;; )
+	{
+		iBasicStringElement	c = *f_08;
+
+		if ( c >= 'A' && c <= 'Z' )
+			c += 'a' - 'A';
+		if ( c < 'a' || c > 'z' )
+			break;
+		f_08++;
+		name += c;
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x0068f5c0
 bool tHtmlParser::fn_0068f5c0( tString &name )
 {
@@ -163,5 +206,71 @@ void tHtmlParser::fn_0068f6b0( tString &name )
 		}
 		if ( *f_08 == '"' )
 			f_08++;
+	}
+}
+
+// HYPOTHESIS: reads a character reference, from its ampersand: a number, or a name from the two
+// tables. One that is not known, too long or not closed gives the ampersand itself.
+// FUNCTION: STARFLEETOP 0x0068f760
+void tHtmlParser::fn_0068f760()
+{
+	char	name[24];
+	char	*out = name;
+	int	room = 18;
+	unsigned short	*in = f_08 + 1;
+
+	for ( ;; )
+	{
+		int	c = *in++;
+
+		if ( c == ';' )
+		{
+			*out = 0;
+			if ( name[0] == '#' )
+			{
+				tString	number( name + 1 );
+				int	value = number.mGetInt32s();
+
+				( (c_007b88f0 *)this )->fn_vtbl_00( value );
+				f_08 = in;
+				return;
+			}
+
+			int	i;
+			g_00883768_Entry	*entry = g_00883768;
+
+			for ( i = 0; i < 11; i++, entry++ )
+			{
+				if ( !strcmp( name, entry->f_00 ) )
+				{
+					( (c_007b88f0 *)this )->fn_vtbl_00( entry->f_04 );
+					f_08 = in;
+					return;
+				}
+			}
+
+			const char	**high = g_008837c0;
+
+			for ( i = 0xc0; i < 0x100; i++, high++ )
+			{
+				if ( !strcmp( name, *high ) )
+					break;
+			}
+			if ( i > 0xff )
+			{
+				( (c_007b88f0 *)this )->fn_vtbl_00( *f_08++ );
+				return;
+			}
+			( (c_007b88f0 *)this )->fn_vtbl_00( i );
+			f_08 = in;
+			return;
+		}
+		if ( !c || c == '<' || !room )
+		{
+			( (c_007b88f0 *)this )->fn_vtbl_00( *f_08++ );
+			return;
+		}
+		*out++ = c;
+		room--;
 	}
 }
