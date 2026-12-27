@@ -244,6 +244,11 @@ public:
 
 		node* _Ptr;
 	};
+	// HYPOTHESIS: the iterator as find returns it, through memory.
+	struct place : public iterator
+	{
+		place( node* ptr ) { _Ptr = ptr; }
+	};
 	struct _Pairib
 	{
 		iterator first;
@@ -251,8 +256,33 @@ public:
 	};
 
 	_Pairib fn_006df940( const value_type& value );
+	// HYPOTHESIS: the library's find.
+	place fn_006dfb90( const fn_006cf290_object& key );
 
-	char	field_0[0x14];
+	char	field_0[4];
+	node*	_Head;
+	char	field_8[0xc];
+};
+
+// The list, with the library's insert as 0x006de710 expands it.
+class fn_006de710_list : public std::list< fn_006cf290_object >
+{
+public:
+	// MATCH-ONLY: the insert above at the end of the list, with _Construct expanded as well.
+	iterator append( const fn_006cf290_object& _X )
+	{
+		_Nodeptr _S = _Head;
+		_Nodeptr _Parg = _Acc::_Prev( _S );
+		_Nodeptr _N = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+		_Acc::_Next( _N ) = _S;
+		_Acc::_Prev( _N ) = _Parg != 0 ? _Parg : _N;
+		_Acc::_Prev( _S ) = _N;
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		new( (void*)&_Acc::_Value( _S ) ) fn_006cf290_object( _X );
+		++_Size;
+		return ( iterator( _S ) );
+	}
 };
 
 // HYPOTHESIS: a set of addresses that keeps the order they were added in; its class is not known.
@@ -260,6 +290,7 @@ class fn_006de3a0_owner
 {
 public:
 	bool fn_006de3a0( const fn_006cf290_object& address );
+	void fn_006de710( const fn_006cf290_object& address );
 
 	char	pad00[0xc];
 	CRITICAL_SECTION	m_0c;
@@ -281,6 +312,17 @@ bool fn_006de3a0_owner::fn_006de3a0( const fn_006cf290_object& address )
 		}
 	}
 	return false;
+}
+
+// FUNCTION: STARFLEETOP 0x006de710
+void fn_006de3a0_owner::fn_006de710( const fn_006cf290_object& address )
+{
+	fn_006e0530_lock lock( &m_0c );
+	fn_006df940_tree::place where = m_24.fn_006dfb90( address );
+	if ( where._Ptr == m_24._Head )
+		return;
+	m_38.erase( where->second );
+	where->second = ( (fn_006de710_list&)m_38 ).append( where->first );
 }
 
 // FUNCTION: STARFLEETOP 0x006de910
