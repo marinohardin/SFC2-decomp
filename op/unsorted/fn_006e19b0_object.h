@@ -9,6 +9,8 @@
 class fn_006e19b0_object
 {
 public:
+	// HYPOTHESIS: hands out that many bytes at the position and moves it past them.
+	const void* fn_006e1700( unsigned long size );
 	unsigned char fn_006e19b0();
 	short fn_006e19c0();
 	unsigned long fn_006e19d0();

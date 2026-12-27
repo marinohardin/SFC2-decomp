@@ -123,3 +123,32 @@ int WONAPI::GetCertOp::fn_006d86d0()
 	field_11c4 = 2;
 	return 100054;
 }
+
+#include "unsorted/fn_006d5a60_owner.h"
+
+// Makes the request of the third step: what the owner writes for its entries under the seed the
+// answer to the second step brought, run through the keyed object.
+// HYPOTHESIS: the casts are those of 0x006d86d0.
+// HYPOTHESIS: not exact by one reference only, as 0x006d85d0: the instructions are the original's, but
+// the scorer knows the callee 0x006e33f0 under a library's name as well as under the claimed one.
+// FUNCTION: STARFLEETOP 0x006d89e0
+int WONAPI::GetCertOp::fn_006d89e0()
+{
+	WONAPI::WriteBuffer buffer( 4 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33f0( 5 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( 12 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( 5 );
+
+	WONAPI::WriteBuffer inner( 0 );
+	reinterpret_cast< fn_006d5a60_owner* >( field_dc.get() )->fn_006d5a60( reinterpret_cast< tObject_006e3240& >( inner ),
+		reinterpret_cast< const std::basic_string<unsigned char>& >( field_11a0 ) );
+
+	fn_006ee3d0_result result = field_e0.fn_006ee3d0( (long)reinterpret_cast< tObject_006e3240& >( inner ).m10,
+		reinterpret_cast< tObject_006e3240& >( inner ).m0c );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3420( result.m00 ? result.m00->m0c : 0 );
+	reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( (const void*)( result.m00 ? result.m00->m08 : 0 ),
+		result.m00 ? result.m00->m0c : 0 );
+	field_d4.set( reinterpret_cast< fn_0046de63_Object* >(
+		reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e3570().mPtr ) );
+	return 100054;
+}

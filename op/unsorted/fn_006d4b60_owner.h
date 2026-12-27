@@ -12,6 +12,7 @@
 #include "unsorted/fn_006ed560_object.h"
 
 class fn_006d4b60_owner;
+class fn_006e19b0_object;
 
 // HYPOTHESIS: a counted pointer, the count at +4 of the object; the original expands its release.
 template< class T > class fn_006d4b60_ref
@@ -115,6 +116,8 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		virtual ~GetCertOp();	// 0x006d8230
 		int fn_006d85d0();
 		int fn_006d86d0();
+		int fn_006d89e0();
+		int fn_006d9740( fn_006e19b0_object& reader );
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
 		int result() const { return m30; }
 
