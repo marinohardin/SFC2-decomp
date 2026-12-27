@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 #define SWITCH_UNNAMED_MEMBERS 1
 #include "Common/AutoPtr.h"	// before any header that brings in the compiler's own <memory>
+#include "Switch/ObjectDirectory.h"
 #include "Switch/Switch.h"
 #include "Switch/SwitchDirectory.h"
 #include "unsorted/fn_00713f90_owner.h"
@@ -88,6 +89,20 @@ bool nSwitch::tSwitch::fn_00713ed0()
 	if( f_bc && f_b8.Get()->fn_0071f160() )
 		return true;
 	return false;
+}
+
+// The SDK defines this constructor inline; SmartPtr.h only declares it.
+template <class tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00713f00
+tSmartPtr<nSwitch::tAddress> nSwitch::tSwitch::fn_00713f00( tDataHandler* handler )
+{
+	tSmartPtr<tAddress> address = ( (tObjectDirectory*)f_b4.Get() )->fn_slot14( handler );
+	return address;
 }
 
 // FUNCTION: STARFLEETOP 0x00713f90

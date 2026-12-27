@@ -8,7 +8,10 @@
 #include "Common/Exceptions/Validate.h"
 #include "Switch/ObjectDirectory.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_0059a17e_object.h"
+#include "unsorted/fn_005d8703_ptr.h"
 #include "unsorted/nSwitch__tAssignCentralDirectoryID.h"
+#include "unsorted/nSwitch__tGetConnectionIP.h"
 #include "unsorted/sfcstreams.h"
 
 // The SDK defines the reader's constructor and Close inline; the handler below expands both.
@@ -21,7 +24,7 @@ inline nDataStore::tInput::tInput( const tBuffer* buffer ) :
 {
 #line 43 "..\\Common\\DataStore\\DataStoreInput.cpp"
 	validate( fBuffer );
-#line 25 "fn_00714380.cpp"
+#line 28 "fn_00714380.cpp"
 }
 
 inline nDataStore::tBuffer* nDataStore::tInput::Close( bool cleanUpBuffer )
@@ -58,4 +61,23 @@ void nSwitch::tSwitch::fn_00714380( void* message )
 	input >> assign;
 
 	( (tObjectDirectory*)( (tSFCStream&)f_b4 ).mGetVersionNumber() )->fn_slot12( new tAddress( assign.field_10 ) );
+}
+
+// The pointer's destructor only releases the object it holds (0x005d8703); expanded here.
+inline fn_005d8703_ptr::~fn_005d8703_ptr()
+{
+}
+
+// HYPOTHESIS: the handler for message type 2: answers a request for a connection's IP address.
+// The message is the data store buffer the reader takes.
+// FUNCTION: STARFLEETOP 0x00714570
+void nSwitch::tSwitch::fn_00714570( void* message )
+{
+	tGetConnectionIP request;
+	nDataStore::tInput input( (const nDataStore::tBuffer*)message );
+	input >> request;
+
+	fn_005d8703_ptr connection = fn_00714190( request.field_58 );
+	tGetConnectionIP::tResponse response( request.field_58, ( (fn_0059a17e_object*)connection.Get() )->fn_0059a17e() );
+	fn_00714020( &request.field_0c, request.field_54, &response );
 }

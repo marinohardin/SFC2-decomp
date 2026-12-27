@@ -4,13 +4,71 @@
 // Profile:   sdk-release (harness/units.json)
 
 #define SWITCH_UNNAMED_MEMBERS 1
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/Exceptions/Validate.h"
 #include "Switch/Switch.h"
 #include "Switch/SwitchDirectory.h"
+
+template<> void std::vector< byte >::reserve( size_type _N );	// defined in unsorted/fn_0053B000.cpp
+
+// The SDK defines these members of the buffer and its writer inline; the send below expands them.
+inline nDataStore::tBuffer::tBuffer( iBufferSize initSize )
+{
+	fBuffer.reserve( initSize );
+}
+
+inline nDataStore::tOutput::tOutput( int32u initSize )
+	: fOutputFlags( fDefaultOutputFlags ), fCleanUpBuffer( true )
+{
+	fBuffer = new tBuffer( initSize );
+	// The inlined SDK assertion retains DataStoreOutput.cpp as its source.
+	if( !fBuffer )
+	{
+		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+		failed.ReportException();
+	}
+}
+
+inline nDataStore::tBuffer* nDataStore::tOutput::Close( bool cleanUpBuffer )
+{
+	tBuffer* buffer = fBuffer;
+	if( fBuffer != NULL )
+	{
+		if( cleanUpBuffer )
+		{
+			delete buffer;
+			buffer = NULL;
+		}
+		fBuffer = NULL;
+	}
+	return buffer;
+}
+
+inline nDataStore::tOutput::~tOutput()
+{
+	Close( fCleanUpBuffer );
+}
+
+inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
+{
+	return fBuffer;
+}
 
 // FUNCTION: STARFLEETOP 0x00714000
 void nSwitch::tSwitch::fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object )
 {
 	f_b8.Get()->fn_0071faa0( destination, flags, object );
+}
+
+// Writes the object into a buffer of its own and sends the buffer.
+// MATCH-ONLY: the cast; the buffer is what 0x00714000 is given here, and its claimed symbol
+// declares the parameter as a streamable object.
+// FUNCTION: STARFLEETOP 0x00714020
+void nSwitch::tSwitch::fn_00714020( tAddress* destination, int flags, const nDataStore::tStreamable* object )
+{
+	nDataStore::tOutput output;
+	output << *object;
+	fn_00714000( destination, flags, (const nDataStore::tStreamable*)output.GetBuffer() );
 }
 
 // FUNCTION: STARFLEETOP 0x00714130
