@@ -8,6 +8,7 @@
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "dmp3d/common/texBmp.h"
+#include "unsorted/c_0043127f_node.h"
 #include "unsorted/fn_0046aa46_view.h"
 #include "unsorted/fn_00919f00_object.h"
 #include "unsorted/tApp3dBase.h"
@@ -18,6 +19,8 @@
 #include "unsorted/tGLDC.h"
 #include "unsorted/tGLRectI.h"
 #include "unsorted/tHUDText_Base.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tShadowBase.h"
 #include "unsorted/tState_Tactical.h"
@@ -69,6 +72,33 @@ extern int g_008533ec;
 extern int g_008533f0;
 extern int g_008533f4;
 extern const tGLRgbQuad g_007a1688;
+// The colour of the marked entity's rectangle and the one of its label.
+extern int g_00919f78;
+extern unsigned char g_009186c4;
+
+void fn_004b70ac(fn_004b70ac_Surface *surface, int color, RECT *rect);
+void fn_004b6f40(tEntity *entity, tString &name);
+
+// HYPOTHESIS: inline helpers for a rectangle, as in unsorted/fn_004B8000.cpp.
+static inline int InlineWidth(const RECT &rect)
+{
+	int width = rect.right - rect.left;
+	return width >= 0 ? width : 0;
+}
+
+static inline void InlineOffset(RECT &rect, int x, int y)
+{
+	rect.left += x;
+	rect.right += x;
+	rect.top += y;
+	rect.bottom += y;
+}
+
+// HYPOTHESIS: an inline accessor of the entity's position.
+static inline void InlinePosition(const tEntity *entity, tPoint3 &point)
+{
+	point = entity->fCurrPos;
+}
 
 namespace tState_Namespace_Tactical
 {
@@ -144,6 +174,103 @@ void tState_Tactical::vfunction6(int param_1)
 		dc.mTextOut(rect.left, rect.top, text, -1, 1);
 	}
 	fn_004b69d7(surface);
+}
+
+// Marks the entity under the mouse: its rectangle, and below it the owner's and the entity's
+// name, the distance to it from the player's ship and its speed.
+// FUNCTION: STARFLEETOP 0x004b69d7
+void tState_Tactical::fn_004b69d7(tGLSurface *surface)
+{
+	tView3D *view = (tView3D *)fn_0046aa46();
+	int *hit = fn_004ad878();
+	if (!hit)
+		return;
+	tEntity *player = g_008e1060.mGetPlayersControledEntity();
+	tEntity *entity = g_008e1060.mFindID(hit[6]);
+	if (!entity)
+		return;
+	if (player && player->vfunction12() == hit[6])
+		return;
+	if (!(entity->fProperties & 2) || player == entity)
+		return;
+	if (!view || !(view->mGetCaps() & 0x20))
+		fn_004b70ac((fn_004b70ac_Surface *)surface, g_00919f78, (RECT *)hit);
+	int center = (InlineWidth(*(RECT *)hit) >> 1) + hit[0];
+	tGLDC dc;
+	dc.mSetSurface(surface);
+	dc.mFont().mSetFont((eTypeface)0xcb, (eFontStyle)1, (ePointSize)10);
+	dc.mEnableOpaqueBkgnd(0);
+	dc.mSetTextAlign(0);
+	tEntity *own = fn_004b720d();
+	if (own) {
+		tPoint3 pos;
+		InlinePosition(own, pos);
+		float radius = own->vfunction14();
+		float distance = (entity->fCurrPos - pos).mLength();
+		float speed = 0.0f;
+		tPhysicalEntity *physical = (tPhysicalEntity *)g_008e1060.fn_00424a24(entity);
+		if (physical)
+			speed = physical->vfunction63() * 0.1f;
+		distance = distance - entity->vfunction14() - radius;
+		if (distance < 0.0f)
+			distance = 0.0f;
+		distance *= 0.1f;
+		tString name;
+		tEntity *ship = g_008e1060.fn_004249c0(entity);
+		char buffer[128] = "";
+		if (ship) {
+			fn_004b6f40(ship, name);
+			c_0043127f_node *node = NULL;
+			if (gObject_0092deb4->vfunction57())
+				node = gNetControl.fn_004314f5(g_008e1060.fn_0042370f(entity->fID));
+			tString full;
+			if (node && node->field_70 == physical->fTeam) {
+				char *playerName = node->field_4;
+				if (playerName && strlen(playerName) > 0) {
+					full = playerName;
+					tStringGroupTag *tags = new tStringGroupTag("HUDText");
+					tString separator;
+					if (tags) {
+						separator = tags->mGetString(8);
+						delete tags;
+					}
+					full = full + separator;
+				}
+			}
+			full = full + name;
+			full.mCopyCharStr(buffer, 127);
+		}
+		char number[128];
+		number[0] = 0;
+		tString text = "";
+		tString value = "";
+		tString unit = "";
+		if (speed != 0.0f) {
+			text = buffer;
+			sprintf(number, " %.2f, ", distance);
+			value = number;
+			text = text + value;
+			tStringGroupTag *tags = new tStringGroupTag("HUDText");
+			if (tags) {
+				unit = tags->mGetString(0);
+				delete tags;
+			}
+			text = text + unit;
+			sprintf(number, " %.1f", speed);
+		} else {
+			text = buffer;
+			sprintf(number, " %.2f ", distance);
+		}
+		value = number;
+		text = text + value;
+		dc.mSetFgColor((const tGLRgbQuad &)g_009186c4);
+		RECT rect;
+		fn_004b7161(text.mCharStr(), &rect);
+		int half = InlineWidth(rect) >> 1;
+		InlineOffset(rect, center - half, hit[3] + 1);
+		fn_004b71af((int *)&rect);
+		dc.mTextOut(rect.left, rect.top, text.mCharStr(), -1, 1);
+	}
 }
 
 }	// namespace tState_Namespace_Tactical
