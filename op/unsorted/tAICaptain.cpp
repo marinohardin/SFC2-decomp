@@ -277,8 +277,9 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	field_0x35fc = g_0090bed4->fn_00522708();
 	fClassification |= 0x1000;
 	fProperties |= 5;
-	memset(field_0x396c, 0, sizeof(field_0x396c));
 	field_0x3a34 = 0;
+	for (int j = 0; j < 13; j++)
+		field_0x396c[j] = 0;
 
 	tAIShieldReinforcementOfficer *shield = new tAIShieldReinforcementOfficer(field_0x88);
 	tAIECMOfficer *ecm = new tAIECMOfficer(field_0x88);
@@ -295,6 +296,7 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	tAIPlanetKillerOfficer *planetKiller = new tAIPlanetKillerOfficer(field_0x88);
 	tAIShuttleOfficer *shuttle = new tAIShuttleOfficer(field_0x88);
 
+	field_0x396c[11] = shield;
 	field_0x396c[0] = ecm;
 	field_0x396c[1] = eccm;
 	field_0x396c[2] = tractor;
@@ -306,7 +308,6 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	field_0x396c[8] = cloak;
 	field_0x396c[9] = fighter;
 	field_0x396c[10] = planetKiller;
-	field_0x396c[11] = shield;
 	field_0x396c[12] = shuttle;
 
 	for (int i = 0; i < 13; i++)

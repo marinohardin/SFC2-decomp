@@ -10,9 +10,9 @@
 
 // The constructor 0x0051aa59 builds tAIOfficer, then tExtraEnergyRequest at +0x14, clears the
 // member at +0x1c and stores a pointer at +0x20: 0x24 bytes, as tAICaptain's constructor
-// allocates. Those two members are not declared yet: declaring them lowers tAICaptain's
-// constructor's partial score (10.02% to 9.95%), so tAIShieldReinforcementOfficer.cpp reads
-// them by offset and a derived class (tAIDefensiveOfficer) holds their bytes.
+// allocates. tAIShieldReinforcementOfficer.cpp still reads those two by offset.
+struct fn_005249c5_List;
+
 class tAIShieldReinforcementOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
@@ -33,9 +33,12 @@ public:
 	void fn_0051abd6(int *param_1);
 	// A member: 0x0051abd6 loads the officer into ecx before each call, though the body does not use it.
 	long fn_0051ac5b(long facing);
+
+	long field_0x1c;                        // +0x1c HYPOTHESIS: the shields chosen, one bit each
+	// HYPOTHESIS: the list of ranges tAIDefensiveOfficer's 0x00515288 and 0x005152ae search.
+	fn_005249c5_List *field_0x20;           // +0x20
 };
 
-// The declared part only (tAIOfficer and tExtraEnergyRequest); the object is 0x24 bytes.
-typedef char tAIShieldReinforcementOfficer_size_is_0x1c[sizeof(tAIShieldReinforcementOfficer) == 0x1c ? 1 : -1];
+typedef char tAIShieldReinforcementOfficer_size_is_0x24[sizeof(tAIShieldReinforcementOfficer) == 0x24 ? 1 : -1];
 
 #endif	// tAIShieldReinforcementOfficer_h
