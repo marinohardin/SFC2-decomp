@@ -9,6 +9,7 @@
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e0530_lock.h"
 #include "unsorted/fn_0046de63_Object.h"
+#include "unsorted/fn_006ed560_object.h"
 
 class fn_006d4b60_owner;
 
@@ -21,6 +22,7 @@ public:
 		return object ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 ), object ) : 0;
 	}
 	fn_006d4b60_ref() : m_00( 0 ) {}
+	explicit fn_006d4b60_ref( T* object ) : m_00( addref( object ) ) {}
 	fn_006d4b60_ref( const fn_006d4b60_ref& other ) :
 		m_00( addref( other.m_00 ) )
 	{
@@ -76,18 +78,59 @@ public:
 	fn_006d4b60_ref< fn_0046de63_Object > field_3c;
 };
 
-// HYPOTHESIS: the operation that makes the connection; its result is the object at +0x119c.
-class fn_006d4b60_operation : public fn_006e0520_owner
+// HYPOTHESIS: a counted pointer at +0xd8, read under the lock at +8; the class is not known.
+class fn_006d58c0_owner
 {
 public:
-	fn_006d4b60_operation( fn_006d4b60_owner* owner );	// 0x006d8110
-	const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
-	int result() const { return m30; }
+	fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0();
 
-	char m_3c[ 0x119c - 0x3c ];
-	fn_006d4b60_ref< fn_0046de63_Object > field_119c;
-	char m_11a0[ 0x11c8 - 0x11a0 ];
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0xd8 - 0x20 ];
+	fn_006d4b60_ref< fn_0046de63_Object > field_d8;
 };
+
+// Name from the exe's RTTI, which gives it the bases WONAPI::ServerOp, AsyncOpWithTracker and
+// AsyncOp. HYPOTHESIS: fn_006e0520_owner stands for the last of them, whose members are claimed
+// there; and the constructor takes the counted object as a plain pointer.
+namespace WONAPI { class ServerRequestOp : public fn_006e0520_owner
+	{
+	public:
+		ServerRequestOp( fn_0046de63_Object* param_1 );	// 0x006dea40
+		virtual ~ServerRequestOp();
+
+	protected:
+		char field_3c[ 0xd4 - 0x3c ];
+		fn_006d4b60_ref< fn_0046de63_Object > field_d4;	// HYPOTHESIS: the request, a byte block
+		char field_d8[ 0xdc - 0xd8 ];
+	};
+}
+
+// The operation that makes the connection; name from the exe's RTTI, by the vftable its constructor
+// stores. HYPOTHESIS: the types of the members; its result is the object at +0x119c.
+namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
+	{
+	public:
+		GetCertOp( fn_006d4b60_owner* owner );
+		virtual ~GetCertOp();	// 0x006d8230
+		int fn_006d85d0();
+		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
+		int result() const { return m30; }
+
+	private:
+		fn_006d4b60_ref< fn_0046de63_Object > field_dc;	// the owner
+		fn_006ed560_object field_e0;
+		fn_006d4b60_ref< fn_0046de63_Object > field_1194;
+		long field_1198;
+		fn_006d4b60_ref< fn_0046de63_Object > field_119c;
+		std::string field_11a0;
+		std::string field_11b0;
+		bool field_11c0;
+		int field_11c4;	// the step the operation is at
+	};
+}
+
+typedef WONAPI::GetCertOp fn_006d4b60_operation;
 
 // MATCH-ONLY: the library's clear, over the range erase the original calls (0x006dc5d0).
 class fn_006d4b60_tree : public fn_006dc5d0_Tree
