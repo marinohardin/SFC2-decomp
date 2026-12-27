@@ -12,6 +12,8 @@
 #include "unsorted/tValueI.h"
 
 class tArea3Panel;
+class tArea5Schematic;
+class tArea7Schematic;
 class tVisObject;
 class fn_004d3ef7_object;
 
@@ -61,7 +63,7 @@ public:
 	void fn_004b550b();
 	// HYPOTHESIS: a member; 0x004bc197 calls it on the same object just before 0x004b550b.
 	void fn_004b5513();
-	void fn_004b4482();
+	bool fn_004b4482();
 	bool fn_004b52fe();
 	void fn_004b54e2();
 	void fn_004b5623();
@@ -76,13 +78,12 @@ public:
 	char	pad00[0x4];
 	bool	m_04;
 	char	pad05[0x3];
-	// HYPOTHESIS: m_08, m_10 and m_14 are panels of area 3 and m_0c the one of area 6: 0x004b4482,
-	// next to the destructor, names the controls of both, the destructor deletes all four through
-	// slot 0, and 0x004b52fe calls m_0c's slot 2 with no argument, as only tArea6Panel's takes none.
-	// m_08 is the panel shown; the destructor clears it when it is m_14.
+	// 0x004b4482 makes m_0c and m_10; the destructor deletes all four through slot 0.
+	// HYPOTHESIS: m_08 and m_14 are panels of area 3. m_08 is the panel shown; the destructor
+	// clears it when it is m_14.
 	tArea3Panel	*m_08;
-	tArea6Panel	*m_0c;
-	tArea3Panel	*m_10;
+	tArea5Schematic	*m_0c;
+	tArea7Schematic	*m_10;
 	tArea3Panel	*m_14;
 	char	m_18[0x50];		// a control name; the destructor unregisters it when m_68 is set
 	int		m_68;
