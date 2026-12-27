@@ -24,28 +24,27 @@ extern const char g_0079ff0c[];
 extern const char g_0079ff28[];
 
 #include "unsorted/tState_VesselLibrary.h"
+#include <string.h>
+#include "unsorted/tCampaignState.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
 
+std::string fn_00469d46();
+bool fn_004d31b2( long arg1, long arg2 );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+extern const char g_0079fec8[];
+extern const char g_0079fefc[];
+// HYPOTHESIS: the names of the races' string groups; the eight pirates share the first.
+extern const char g_008497a0[];
+extern const char g_008497ac[];
+extern const char g_008497b8[];
+extern const char g_008497c4[];
+extern const char g_008497d0[];
+extern const char g_008497dc[];
+extern const char g_008497e8[];
+extern const char g_008497f4[];
+extern const char g_00849800[];
 
 
 // HYPOTHESIS: returns the state's name.
@@ -53,6 +52,80 @@ extern const char g_0079ff28[];
 char *tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction13()
 {
 	return "VesselLibrary";
+}
+
+// FUNCTION: STARFLEETOP 0x0048974a
+bool tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction2()
+{
+	fn_0048964e();
+	m_1150 = -2;
+	std::string name = fn_00469d46();
+	if ( name.empty() )
+	{
+		m_2c = gObject_0092deb4->vfunction39() + 1;
+		fn_00489825();
+		( (c_0045dece *)&m_10 )->fn_0045dece( (const char **)&m_24 );
+		fn_00489946();
+	}
+	else
+	{
+		( (c_0045dece *)&m_10 )->fn_0045dece( (const char **)&m_24 );
+		fn_004899fb( name );
+	}
+	m_114c = false;
+	fn_0048a517();
+	fn_0048a3e8();
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x00489825
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489825()
+{
+	tString unused;
+	std::string group;
+	switch ( m_2c.m18 - 1 )
+	{
+	case 0:
+		group = g_00849800;
+		break;
+	case 1:
+		group = g_008497f4;
+		break;
+	case 2:
+		group = g_008497e8;
+		break;
+	case 3:
+		group = g_008497dc;
+		break;
+	case 4:
+		group = g_008497d0;
+		break;
+	case 5:
+		group = g_008497c4;
+		break;
+	case 6:
+		group = g_008497b8;
+		break;
+	case 7:
+		group = g_008497ac;
+		break;
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+	case 12:
+	case 13:
+	case 14:
+	case 15:
+		group = g_008497a0;
+		break;
+	default:
+		group = g_00849800;
+		break;
+	}
+	tStringGroupTag tag( (char *)group.c_str() );
+	tString text( tag.mGetString( 0 ) );
+	fn_004d3179( g_0079fec8, text );
 }
 
 // FUNCTION: STARFLEETOP 0x00489946
@@ -93,6 +166,46 @@ int tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0( int contr
 		return 0;
 	default:
 		return -1;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004899fb
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899fb( std::string name )
+{
+	tShipSpecs specs;
+	fn_004d3306( (long) g_0079ff28 );
+	fn_004d31b2( (long) g_0079ff28, 0 );
+	fn_004d3340( g_0079ff28 );
+	if ( g_008949a0.fn_0040a621( name.c_str(), &specs ) )
+	{
+		m_28 = specs.m_10;
+		m_1150 = gObject_0092deb4->vfunction39();
+		gObject_0092deb4->vfunction38( specs.m_0c );
+		m_2c = gObject_0092deb4->vfunction39() + 1;
+		m_0c = g_0079fefc;
+		fn_004d31ed( m_0c, 1, g_0084c448, 640, 480 );
+		tShipUI *ui = &m_48;
+		ui->fn_004cd1db( specs.m_0c, m_28, (int)"HULL_TEMPLATE", (int)m_0c );
+		int count = 0;
+		do
+		{
+			if ( fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+				count++;
+			ui->fn_004cd2f6();
+		}
+		while ( m_48.m_100c != 0 );
+		fn_004d34c5( 0x10001, count == 1 );
+		fn_004d34c5( 0x10002, count == 1 );
+		ui->fn_004cd1db( specs.m_0c, m_28, (int)"HULL_TEMPLATE", (int)m_0c );
+		do
+		{
+			if ( stricmp( (const char *)&ui->m_0c[ui->m_100c], name.c_str() ) == 0 )
+				break;
+			ui->fn_004cd2f6();
+		}
+		while ( m_48.m_100c != 0 );
+		fn_004d33a8( 0x10005, specs.m_10 - 1 );
+		ui->fn_004cd739();
 	}
 }
 

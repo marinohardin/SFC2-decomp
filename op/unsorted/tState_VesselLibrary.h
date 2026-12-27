@@ -4,6 +4,8 @@
 #ifndef tState_VesselLibrary_h
 #define tState_VesselLibrary_h 1
 
+#include <string>
+
 #include "unsorted/tGameState.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/tValueBase.h"
@@ -17,14 +19,22 @@
 namespace tState_Namespace_VesselLibrary { class tState_VesselLibrary : public tGameState
 {
 public:
+	virtual bool vfunction2();	// slot 1
 	virtual char *vfunction13();	// slot 12
 	virtual void vfunction15( c_0046aa10_message *msg );	// slot 14
 	// HYPOTHESIS: a member of this state: it binds the tValue<long> at +0x2c and lies just before
 	// the state's own functions.
 	void fn_0048964e();
+	// HYPOTHESIS: shows the text of the race at +0x44.
+	void fn_00489825();
 	void fn_00489946();
 	void fn_00489973();
 	int fn_004899d0( int control );
+	// HYPOTHESIS: shows the ship type of this name.
+	void fn_004899fb( std::string name );
+	// HYPOTHESIS: members of this state: vfunction2 calls both with this and no argument.
+	void fn_0048a3e8();
+	void fn_0048a517();
 	// HYPOTHESIS: the parameter types and bool return are inferred from the index comparison at +0x44 and the result in AL.
 	bool fn_0048a1b4( long value, int filter );
 	void fn_0048a55f( int value );
@@ -37,11 +47,12 @@ private:
 	// 0x0048a5ea destroys the four members with destructors.
 	fn_005d97a8_object m_10;
 	int m_24;	// what 0x0046a5cd returned when the controls were bound
-	char m_pad_28[0x2c - 0x28];
+	int m_28;	// the shown ship type's word at +0x10
 	// 0x0048a64f constructs tValueBase at +0x2c and installs the tValue<long> vtable.
 	tValue<long> m_2c;
 	tShipUI m_48;
-	char m_pad_114c[0x1154 - 0x114c];
+	bool m_114c;
+	int m_1150;	// HYPOTHESIS: the race to go back to (0x004899fb changes it), or -2
 	// HYPOTHESIS: a vector of pointers: destroyed through 0x00571a7a.
 	fn_005717f7_vector m_1154;
 	// MATCH-ONLY: 0x0048964e stores this byte, which is the flag at +0x1100 of m_48; the
