@@ -6,6 +6,7 @@
 #include "unsorted/tTextEdit.h"
 #include "unsorted/tAsset.h"
 #include "unsorted/fn_006868b0.h"
+#include "unsorted/tValueI.h"
 
 // HYPOTHESIS: the types; 0x00697230 passes the first two by value and the third by address.
 extern int g_00883600;
@@ -43,6 +44,40 @@ void tTextEdit::vfunction37( tAsset *asset )
 		m08 = text->field_B4;
 		if ( m08.mStrLen() )
 			fn_00684920( m08 );
+	}
+}
+
+// HYPOTHESIS: the text shown: that of the value object the control follows, else an empty string. The
+// int is its address.
+// FUNCTION: STARFLEETOP 0x00697380
+int tTextEdit::fn_00697380()
+{
+	if ( field_0x4 )
+		return (int)&( (tValueI<tString> *)field_0x4 )->m18;
+
+	static tString empty;
+	empty = "";
+	return (int)&empty;
+}
+
+// HYPOTHESIS: hands the text to the value object the control follows.
+// FUNCTION: STARFLEETOP 0x006973e0
+void tTextEdit::fn_006973e0()
+{
+	if ( field_0x4 )
+		( (tValueI<tString> *)field_0x4 )->vfunction2( field_1b0 );
+}
+
+// FUNCTION: STARFLEETOP 0x00697400
+void tTextEdit::fn_00697400( int value )
+{
+	const tString &text = *(const tString *)value;
+	if ( !( text == field_1b0 ) )
+	{
+		field_1b0 = text;
+		field_1d8 = field_1da = field_1e0 = field_1b0.mStrLen();
+		if ( field_0C && !field_34.mIsEmpty() )
+			field_0C->vfunction32( &field_34 );
 	}
 }
 

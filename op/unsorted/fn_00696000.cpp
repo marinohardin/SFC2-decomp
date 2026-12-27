@@ -410,6 +410,91 @@ bool fn_00696b40( c_tObjBase_Field4C *shape, int x, int y )
 	return true;
 }
 
+// Whether the pixel x of line y of an image of 8-bit runs is not in a gap.
+// FUNCTION: STARFLEETOP 0x00696c20
+bool fn_00696c20( c_tScrollBar_FieldA8 *image, int x, int y )
+{
+	int *offsets = (int *)( (char *)image + 0x214 );
+	unsigned char *src = (unsigned char *)( offsets + image->field_02 ) + offsets[ y ];
+	bool result;
+	int i = 0;
+	while ( i < x )
+	{
+		i += *src & 0x3f;
+		if ( i >= x )
+			result = !( *src & 0x80 );
+		else
+		{
+			if ( *src & 0x40 )
+			{
+				if ( !( *src & 0x80 ) )
+					src++;
+			}
+			else
+				src += *src & 0x3f;
+			src++;
+		}
+	}
+	return result;
+}
+
+// The same for an image of 16-bit runs.
+// FUNCTION: STARFLEETOP 0x00696c80
+bool fn_00696c80( c_tScrollBar_FieldA8 *image, int x, int y )
+{
+	int *offsets = (int *)image->field_14;
+	unsigned short *src = image->field_14 + image->field_02 * 2 + offsets[ y ];
+	bool result;
+	int i = 0;
+	while ( i < x )
+	{
+		unsigned short run = *src;
+		i += run & 0x3fff;
+		if ( i >= x )
+			result = !( run & 0x8000 );
+		else
+		{
+			if ( run & 0x4000 )
+			{
+				if ( !( run & 0x8000 ) )
+					src++;
+			}
+			else
+				src += run & 0x3fff;
+			src++;
+		}
+	}
+	return result;
+}
+
+// The same for an image of 32 bits, by its plane of how much shows through.
+// FUNCTION: STARFLEETOP 0x00696cf0
+bool fn_00696cf0( c_tScrollBar_FieldA8 *image, int x, int y )
+{
+	int ( *offsets )[ 4 ] = (int ( * )[ 4 ])image->field_14;
+	unsigned char *src = (unsigned char *)( offsets + image->field_02 ) + offsets[ y ][ 3 ];
+	bool result;
+	int i = 0;
+	while ( i < x )
+	{
+		i += *src & 0x3f;
+		if ( i >= x )
+			result = !( *src & 0x80 );
+		else
+		{
+			if ( *src & 0x40 )
+			{
+				if ( !( *src & 0x80 ) )
+					src++;
+			}
+			else
+				src += *src & 0x3f;
+			src++;
+		}
+	}
+	return result;
+}
+
 // MATCH-ONLY: the larger of two values by reference, as an inline function: the line below compares its
 // arguments the other way round from the library's _cpp_max. The original's name for it is not known.
 inline const int &fn_00696db0_Max( const int &a, const int &b )

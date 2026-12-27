@@ -27,6 +27,7 @@ public:
 	// HYPOTHESIS: the types; 0x00697560 hands the first's result to the second.
 	int fn_00697380();
 	void fn_00697400( int value );
+	void fn_006973e0();	// HYPOTHESIS: the set step's caller; its name is not known
 
 	// HYPOTHESIS: turns an x inside the control into a position in the text.
 	short fn_006974f0( int x );
