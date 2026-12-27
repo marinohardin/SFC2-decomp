@@ -36,15 +36,15 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057e0d4( nSwitch::tAddress::t
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0057e152_owner
-{
-public:
-	int * fn_0057e152();
+// The class is in unsorted/fn_0057e152_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057e152_owner.h"
 
-	char	pad00[0x1c8];
-	int	m_1c8;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057e152
 int * fn_0057e152_owner::fn_0057e152()
@@ -84,15 +84,15 @@ int * fn_0057e160_owner::fn_0057e160()
 	return &m_238;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0057e167_owner
-{
-public:
-	int * fn_0057e167();
+// The class is in unsorted/fn_0057e167_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057e167_owner.h"
 
-	char	pad00[0x1ac];
-	int	m_1ac;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057e167
 int * fn_0057e167_owner::fn_0057e167()
