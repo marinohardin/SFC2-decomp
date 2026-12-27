@@ -6,7 +6,13 @@
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
 #include "unsorted/fn_006ed560_object.h"
+#include "unsorted/fn_006eaa00_object.h"
 
+int fn_006eaa00( const fn_006eaa00_object* number );
+bool fn_006eab50( const fn_006eaa00_object* number, int bit );
+void fn_006eaba0( fn_006eaa00_object* number, int bit );
+void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
+int fn_006eb750( const fn_006eaa00_object* a, const fn_006eaa00_object* b );
 
 
 
@@ -38,12 +44,38 @@ void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 // types and names of 0x006ec800's.
 void fn_006ec4c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits );
 
+// FUNCTION: STARFLEETOP 0x006ed020
+WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed020( const BigInteger& other )
+{
+	fn_006eacf0( (fn_006eaa00_object*)this, (const fn_006eaa00_object*)&other );
+	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed040
+bool WONAPI::BigInteger::fn_006ed040( int bit ) const
+{
+	return fn_006eab50( (const fn_006eaa00_object*)this, bit );
+}
+
+// FUNCTION: STARFLEETOP 0x006ed060
+WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed060( int bit )
+{
+	fn_006eaba0( (fn_006eaa00_object*)this, bit );
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x006ed080
 WONAPI::BigInteger WONAPI::BigInteger::fn_006ed080( const BigInteger& other ) const
 {
 	BigInteger result;
 	fn_006ec7c0( result, *this, other );
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed100
+int WONAPI::BigInteger::fn_006ed100() const throw()
+{
+	return fn_006eaa00( (const fn_006eaa00_object*)this );
 }
 
 // FUNCTION: STARFLEETOP 0x006ed110
@@ -86,11 +118,23 @@ WONAPI::BigInteger WONAPI::BigInteger::fn_006ed320( const BigInteger& other ) co
 	return result;
 }
 
+// FUNCTION: STARFLEETOP 0x006ed3a0
+int WONAPI::BigInteger::fn_006ed3a0( const BigInteger& other ) const
+{
+	return fn_006eb750( (const fn_006eaa00_object*)this, (const fn_006eaa00_object*)&other );
+}
+
 // FUNCTION: STARFLEETOP 0x006ed3c0
 WONAPI::BigInteger& WONAPI::BigInteger::fn_006ed3c0( short count )
 {
 	fn_006eb8d0( *this, *this, count );
 	return *this;
+}
+
+// FUNCTION: STARFLEETOP 0x006ed3e0
+bool WONAPI::BigInteger::fn_006ed3e0( const BigInteger& other ) const
+{
+	return fn_006ed3a0( other ) == 0;
 }
 
 // FUNCTION: STARFLEETOP 0x006ed400

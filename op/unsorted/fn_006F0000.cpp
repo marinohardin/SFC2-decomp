@@ -258,6 +258,13 @@ unsigned long fn_006f0eb0( unsigned long a, unsigned long b, unsigned long c, un
 	return ( ( a << s ) | ( a >> -s ) ) + b;
 }
 
+// FUNCTION: STARFLEETOP 0x006f0ef0
+void fn_006f0760_object::fn_006f0ef0()
+{
+	fn_006f1980();
+	fn_006f0f10( field_10 );
+}
+
 // Takes one block of sixteen words into the state: MD5's 64 steps.
 // HYPOTHESIS: not exact in two places: before the first call the original has x0 in ecx and d0 in
 // eax, this body the other way round, and at the end the original adds b and c into the registers

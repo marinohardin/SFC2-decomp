@@ -169,6 +169,13 @@ fn_006eed00_Object::fn_006eed00_Object( const unsigned char * data, int size, bo
 		fn_006eefc0( data, size );
 }
 
+// FUNCTION: STARFLEETOP 0x006eede0
+void fn_006eed00_Object::fn_006eede0()
+{
+	m_0x1a0 = false;
+	m_0x1a1 = false;
+}
+
 #include "unsorted/fn_006eedf0_owner.h"
 
 // FUNCTION: STARFLEETOP 0x006eedf0

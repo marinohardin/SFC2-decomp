@@ -20,6 +20,7 @@ class fn_006f0760_object
 public:
 	fn_006f0760_object();
 	void fn_006f07b0();
+	void fn_006f0ef0();
 	fn_006f0760_bytes fn_006f07e0();
 	fn_006f0760_bytes fn_006f0910( const fn_006f0760_bytes& bytes, unsigned int size );
 	fn_006f0760_bytes fn_006f08e0( const fn_006f0760_bytes& bytes );
