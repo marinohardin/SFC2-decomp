@@ -167,7 +167,7 @@ private:
 	// HYPOTHESIS: void members taking a long, the type of the callbacks the constructor
 	// (0x0071eb90) makes of them.
 	void fn_00720250( long value );
-	void fn_0071ff00( long value );
+	void fn_0071ff00( long switchID );
 
 	// The constructor allocates a tMemberCallback<tSwitchDirectory,long> for each.
 	tCallback< long >* field_08;

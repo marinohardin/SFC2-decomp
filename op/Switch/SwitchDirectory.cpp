@@ -6,7 +6,7 @@
 
 #include <list>
 #include <vector>
-
+template<> unsigned long tInterlockedType< unsigned long >::SetVal( const unsigned long& newValue );	// MATCH-ONLY: meant to keep it a call (0x00722760) in 0x0071ff00; VC6 still expands it in the decrements
 #include "Switch/SwitchDirectory.h"
 // The classes are in Switch/SwitchDirectory.h; empty lines keep the line numbers.
 #include "unsorted/nSwitch__tInvalidSwitchID.h"
@@ -189,6 +189,15 @@ void nSwitch::tSwitchDirectory::fn_0071f630( long value )
 // MATCH-ONLY: declared only, so that the shared constructor (0x007227b0) stays a call.
 template<> tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject );
 template<> tConstSmartPtr<tLanguageTag>::~tConstSmartPtr();
+// Defined in unsorted/fn_0072D000.cpp.
+template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguageTag* pPtr );
+
+// The SDK's inline assignment, which hands the pointer to the base's (0x0072d490, shared by the linker
+// and claimed for tLanguageTag).
+template<> inline nSwitch::tInterSwitchConnection* tSmartPtr<nSwitch::tInterSwitchConnection>::operator=( nSwitch::tInterSwitchConnection* pPtr )
+{
+	return (nSwitch::tInterSwitchConnection*)( *(tConstSmartPtr<tLanguageTag>*)this = (const tLanguageTag*)pPtr );
+}
 
 // The SDK defines these members of the writer inline; 0x0071f640 expands them.
 inline nDataStore::tOutput::tOutput( int32u initSize )
@@ -276,6 +285,63 @@ public:
 		// By its address, so that the specialization above is not expanded.
 		void (fn_0071bcf0_wrapper::iPtr::*done)() = &fn_0071bcf0_wrapper::iPtr::Done;
 		( ( (fn_0071bcf0_wrapper::iPtr*)this )->*done )();
+	}
+	__forceinline fn_00720d50_vector* operator->()
+	{
+		tOptex::tGuard guard( (tOptex*)&fAccess );
+		return fPointer;
+	}
+	__forceinline void Done()
+	{
+		tOptex::tGuard guard( (tOptex*)&fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tAccess
+	{
+		int32u	fOptex[ sizeof( tOptex ) / 4 ];
+		~tAccess()
+		{
+			( (tOptex*)this )->tOptex::~tOptex();
+		}
+	};
+	struct tWrapper
+	{
+		fn_00720d50_vector*	fpPointer;
+		mutable tOptex		fPointerOptex;
+	};
+
+	tAccess				fAccess;
+	fn_00720d50_vector*	fPointer;
+	const tWrapper*		fPointerGuard;
+};
+
+// MATCH-ONLY: the same pointer as 0x0071ff00 has it: its destructor holds its own copy of Done, whose
+// guard's constructor (0x0042a0e4) is a call; the other guards' constructor is expanded.
+class fn_0071ff00_pointer
+{
+public:
+	fn_0071ff00_pointer( fn_0071ff00_pointer* )
+	{
+	}
+	__forceinline ~fn_0071ff00_pointer()
+	{
+		fn_0042a0e4_guard guard( (tOptex*)&fAccess );
+		if( fPointer )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+	__forceinline fn_00720d50_vector& operator*()
+	{
+		tOptex::tGuard guard( (tOptex*)&fAccess );
+		return *fPointer;
 	}
 	__forceinline fn_00720d50_vector* operator->()
 	{
@@ -431,6 +497,65 @@ std::list< tCallback< long >* >::iterator nSwitch::tSwitchDirectory::fn_0071fe60
 void nSwitch::tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::iterator it )
 {
 	field_e8.erase( it );
+}
+
+// The callback for a connection that has closed: it drops the switch's pipe from the list and tells the
+// object directory. The casts name the callees by the classes that claim them.
+// HYPOTHESIS: the original calls SetVal (0x00722760) in all three steps of the count; this build
+// expands it in the two decrements, and so has one more stack slot and this, the count and the switch
+// ID in other registers (ebx, esi, edi for edi, ebx, esi).
+// FUNCTION: STARFLEETOP 0x0071ff00
+void nSwitch::tSwitchDirectory::fn_0071ff00( long switchID )
+{
+	field_10++;
+	try
+	{
+		if( switchID == 0 )
+		{
+			if( ( (const fn_00722760_scalar&)fShutdownMode ).fn_007226f0() != kShutingDown )
+			{
+				nLog::report( nLog::info << "Abnormal loss of connection to Central Switch!" );
+				fn_00720220();
+			}
+		}
+		else
+		{
+			// MATCH-ONLY: Lock's hidden argument written out, as in 0x0071f640.
+			typedef fn_0071ff00_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071ff00_pointer* );
+			fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+			fn_0071ff00_pointer pSwitchDir = ( ( (fn_0071bcf0_wrapper&)field_58 ).*(iPipesLock)lock )( &pSwitchDir );
+
+			// MATCH-ONLY: the conversion by its address, as in 0x0071faa0.
+			bool (tInterlockedType< bool >::*isSet)() const = &tInterlockedType< bool >::operator bool;
+			if( !( fCentralSwitch.*isSet )() )
+			{
+				nException::tValidationFailed failed( "fCentralSwitch", __FILE__, 383 );
+				failed.ReportException();
+			}
+			if( !( switchID > 0 && switchID < pSwitchDir->size() ) )
+			{
+				nException::tValidationFailed failed( "switchID > 0 && switchID < pSwitchDir->size()", __FILE__, 384 );
+				failed.ReportException();
+			}
+			if( !(*pSwitchDir)[ switchID ].Get() )
+			{
+				nException::tValidationFailed failed( "(*pSwitchDir)[switchID].IsValid()", __FILE__, 387 );
+				failed.ReportException();
+			}
+
+			(*pSwitchDir)[ switchID ] = (tInterSwitchConnection*)NULL;
+			pSwitchDir.Done();
+
+			( (tObjectDirectory*)field_50.Get() )->fn_slot22( switchID );
+			nLog::report( nLog::info << "Connection to switch " << switchID << " closed" );
+		}
+	}
+	catch( ... )
+	{
+		field_10--;
+		throw;
+	}
+	field_10--;
 }
 
 // FUNCTION: STARFLEETOP 0x00720220
