@@ -454,3 +454,97 @@ void fn_0072ab50_use( fn_0072ab50_member* member )
 {
 	*member = &std::vector< tSmartPtr<nSwitch::tAddress> >::insert;
 }
+
+// The packets' smart pointer shares its functions with tLanguageTag's; the calls go to those by the
+// names the symbol table has.
+// MATCH-ONLY: declared only, so that they are called (0x0072d100, 0x0072d490), not expanded.
+namespace std { template<> void _Construct( tSmartPtr<tLanguageTag>* _P, const tSmartPtr<tLanguageTag>& _V ); }
+template<> tLanguageTag* tConstSmartPtr<tLanguageTag>::operator=( const tLanguageTag* pPtr );
+
+// MATCH-ONLY: the library's _Construct and _Destroy of one element, as calls of the shared copies.
+namespace std
+{
+template<> inline void _Construct( tSmartPtr<nSwitch::tPacket>* _P, const tSmartPtr<nSwitch::tPacket>& _V )
+{
+	_Construct( (tSmartPtr<tLanguageTag>*)_P, (const tSmartPtr<tLanguageTag>&)_V );
+}
+template<> inline void _Destroy( tSmartPtr<nSwitch::tPacket>* _P )
+{
+	( (fn_00729470_ptr*)_P )->~fn_00729470_ptr();
+}
+}
+
+// The SDK's inline smart pointer assignment; SmartPtr.h only declares it.
+template<>
+inline tSmartPtr<nSwitch::tPacket>& tSmartPtr<nSwitch::tPacket>::operator=( const tSmartPtr<nSwitch::tPacket>& copy )
+{
+	( (tConstSmartPtr<tLanguageTag>*)this )->operator=( (const tLanguageTag*)copy.fObject );
+	return *this;
+}
+
+// MATCH-ONLY: the assignment from a pointer (0x0072d490) under a name of its own, for the one loop
+// of the insert in which the original expands it.
+struct fn_0072ae00_ptr : public tSmartPtr<nSwitch::tPacket>
+{
+	void assign( nSwitch::tPacket* pPtr )
+	{
+		if( fObject != pPtr )
+		{
+			if( fObject )
+			{
+				( (tRefCount*)fObject )->Release();
+			}
+			if( pPtr )
+			{
+				fObject = pPtr;
+				( (tRefCount*)fObject )->AddRef();
+			}
+			else
+			{
+				fObject = 0;
+			}
+		}
+	}
+};
+
+// The library's insert( position, count, value ), for the object directory's vector of packets.
+// FUNCTION: STARFLEETOP 0x0072ae00
+template<> inline void std::vector< tSmartPtr<nSwitch::tPacket> >::insert( iterator _P, size_type _M, const tSmartPtr<nSwitch::tPacket>& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void*)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		// MATCH-ONLY: fill( _P, _P + _M, _X ) written out.
+		for( iterator _F = _P, _L = _P + _M; _F != _L; ++_F )
+			( (fn_0072ae00_ptr*)_F )->assign( *(nSwitch::tPacket* const*)&_X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+typedef void (std::vector< tSmartPtr<nSwitch::tPacket> >::*fn_0072ae00_member)( tSmartPtr<nSwitch::tPacket>*, unsigned int, const tSmartPtr<nSwitch::tPacket>& );
+void fn_0072ae00_use( fn_0072ae00_member* member )
+{
+	*member = &std::vector< tSmartPtr<nSwitch::tPacket> >::insert;
+}
