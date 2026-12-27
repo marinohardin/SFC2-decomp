@@ -18,4 +18,5 @@ struct fn_006eaa00_object
 	void fn_006eac10( int size, const unsigned long* from, int used );
 	void fn_006eac90();
 	int fn_006ead60( fn_006eaa30_string& bytes ) const;
+	void fn_006eaf60( const fn_006eaa30_string& bytes );
 };

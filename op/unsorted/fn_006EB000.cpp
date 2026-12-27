@@ -14,6 +14,57 @@ void fn_006eb060( fn_006eaa00_object* number )
 	number->m_1a = 1;
 }
 
+// Adds two numbers' words and returns how many the sum has.
+// FUNCTION: STARFLEETOP 0x006eb080
+int fn_006eb080( unsigned long* to, const unsigned long* a, const unsigned long* b, int countA, int countB )
+{
+	if( countA < countB )
+		return fn_006eb080( to, b, a, countB, countA );
+	unsigned long carry = 0;
+	int i;
+	for( i = 0; i < countB; i++ )
+	{
+		unsigned __int64 value = (unsigned __int64)a[i] + b[i] + carry;
+		to[i] = (unsigned long)value;
+		carry = (unsigned long)( value >> 32 );
+	}
+	for( ; i < countA; i++ )
+	{
+		unsigned __int64 value = (unsigned __int64)a[i] + carry;
+		to[i] = (unsigned long)value;
+		carry = (unsigned long)( value >> 32 );
+	}
+	if( carry != 0 )
+	{
+		to[i] = carry;
+		return i + 1;
+	}
+	return i;
+}
+
+// Subtracts the shorter number's words from the longer's and returns the borrow that is left.
+// FUNCTION: STARFLEETOP 0x006eb140
+int fn_006eb140( unsigned long* to, const unsigned long* a, const unsigned long* b, int countA, int countB )
+{
+	if( countA < countB )
+		return fn_006eb140( to, b, a, countB, countA );
+	int borrow = 0;
+	int i;
+	for( i = 0; i < countB; i++ )
+	{
+		unsigned __int64 value = (unsigned __int64)a[i] - b[i] - (unsigned long)borrow;
+		to[i] = (unsigned long)value;
+		borrow = -(int)( value >> 32 );
+	}
+	for( ; i < countA; i++ )
+	{
+		unsigned __int64 value = (unsigned __int64)a[i] - (unsigned long)borrow;
+		to[i] = (unsigned long)value;
+		borrow = -(int)( value >> 32 );
+	}
+	return borrow;
+}
+
 // Multiplies `count` words by one word; the result has one word more.
 // FUNCTION: STARFLEETOP 0x006eb2b0
 void fn_006eb2b0( unsigned long* to, const unsigned long* from, unsigned long factor, int count )

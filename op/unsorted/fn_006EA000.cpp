@@ -103,6 +103,13 @@ public:
 		_Freeze();
 		return ( _Ptr[_P0] );
 	}
+	const unsigned char& operator[]( unsigned int _P0 ) const
+	{
+		if ( _Ptr == 0 )
+			return ( *_Nullstr() );
+		else
+			return ( _Ptr[_P0] );
+	}
 	// MATCH-ONLY: whether operator[] gives a character with its top bit set; the original tests none
 	// where the string has no such character.
 	bool top_bit( unsigned int _P0 )
@@ -329,4 +336,35 @@ int fn_006eaa00_object::fn_006ead60( fn_006eaa30_string& bytes ) const
 		bytes.append( 1, 0 );
 	fn_006ead60_reverse( bytes.begin(), bytes.end() );
 	return count;
+}
+
+// Reads the number from its bytes, the highest first, and drops the empty words at its top.
+// HYPOTHESIS: the original adds the offset and the pointer in the other order in the address of the
+// two plain stores to m_14[word]; everything else is the same.
+// FUNCTION: STARFLEETOP 0x006eaf60
+void fn_006eaa00_object::fn_006eaf60( const fn_006eaa30_string& bytes )
+{
+	m_1c = 0;
+	int words = ( bytes.size() * 8 + 31 ) / 32;
+	fn_006ead20( this, words, false );
+	m_1a = words;
+	m_14[0] = 0;
+	int shift = 0;
+	int word = 0;
+	for( int i = bytes.size() - 1; i >= 0; i-- )
+	{
+		unsigned long value = bytes[i];
+		m_14[word] |= value << shift;
+		shift += 8;
+		if( shift >= 32 && i > 0 )
+		{
+			word++;
+			shift -= 32;
+			m_14[word] = 0;
+			if( shift > 0 )
+				m_14[word] = value >> ( 8 - shift );
+		}
+	}
+	while( m_1a > 0 && m_14[m_1a - 1] == 0 )
+		m_1a--;
 }
