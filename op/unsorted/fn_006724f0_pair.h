@@ -14,7 +14,7 @@ namespace std
 	template<> struct pair<fn_006dc5c0_tree::iterator, bool>
 	{
 		pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2 );
-		// MATCH-ONLY: the same constructor where the original expanded it (0x00614630).
+		// MATCH-ONLY: the same constructor where the original expanded it (0x00614630, 0x006e39e0).
 		pair( const fn_006dc5c0_tree::iterator & _V1, const bool & _V2, fn_006724f0_eInline ) : first( _V1 ), second( _V2 ) {}
 
 		fn_006dc5c0_tree::iterator first;

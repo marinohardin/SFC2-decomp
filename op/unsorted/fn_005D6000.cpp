@@ -58,20 +58,20 @@ inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewF
 	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
 }
 
-// HYPOTHESIS: an entry of a directory reply: its kind ('S' for a service), a time, the named data
-// blocks it carries, and its address, which 0x006e87b0 returns.
-class fn_006e87b0_object
-{
-public:
-	fn_006cf2d0_object fn_006e87b0() const;
+// fn_006e87b0_object is in unsorted/fn_006e87b0_object.h; empty lines keep the line numbers.
+#include "unsorted/fn_006e87b0_object.h"
 
-	char m_00[0x8];
-	char m_08;
-	char m_09[0x37];
-	long m_40;
-	char m_44[0x10];
-	std::list<fn_005d913f_object> m_54;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the finished directory request: a counted object with its status and its entries.
 class fn_005d6617_request : public fn_0046de63_Object
@@ -262,32 +262,32 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	guard.Leave();
 }
 
-// HYPOTHESIS: the counted pointer to a data block that 0x006e5790 returns; 0x005d6872 reads the
-// block's text and releases it. The class's name is not known.
-class fn_006e5790_result
-{
-public:
-	~fn_006e5790_result() { if( m_00 ) ( (fn_0046de63_Object*)m_00 )->fn_0046de63(); }
-	const char* data() const { return m_00 ? (const char*)m_00->m08 : 0; }
+#include "unsorted/fn_005d6967_object.h"
+// The two declarations that stood here are in that header; empty lines keep the line numbers.
 
-	fn_0046de63_object* m_00;
-};
 
-// HYPOTHESIS: a finished operation: its status, and whether it carries each of the two texts its
-// two calls of 0x006e5790 return.
-class fn_005d6967_object
-{
-public:
-	fn_006e5790_result fn_006e5790( int flag );
-	fn_006e5790_result fn_005d6967();
-	fn_006e5790_result fn_005d6980();
 
-	char m_00[0x30];
-	long m_30;
-	char m_34[0x5c];
-	bool m_90;
-	bool m_91;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an operation's answer: keeps its two texts and its status.
 // FUNCTION: STARFLEETOP 0x005d6872

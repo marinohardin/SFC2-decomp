@@ -220,6 +220,20 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	};
 }
 
+#ifdef WONAPI_SocketOp_INLINE_CONSTRUCTOR
+// MATCH-ONLY: the constructor claimed at 0x005d7fc3, for the library's units, which expand it.
+inline WONAPI::SocketOp::SocketOp( long param_1 ) :
+	field_3c( false ),
+	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
+{
+	for( int i = 0; i < 3; i++ )
+	{
+		field_50[ i ] = false;
+		field_40[ i ] = -1;
+	}
+}
+#endif
+
 // 0x005d7ed9 expands the constructor and allocates 0x68 bytes.
 // HYPOTHESIS: the parameters' names and order; the two flags' meaning is not known.
 namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
