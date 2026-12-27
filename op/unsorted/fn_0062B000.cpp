@@ -258,6 +258,58 @@ __declspec( naked ) void fn_0062b279( const float *matrix, const float *v, float
 	}
 }
 
+// MATCH-ONLY: the original body is hand-written 3DNow! assembly, so it is inline assembly here.
+// Multiplies the vector v of three floats by the matrix whose rows are four floats apart.
+// HYPOTHESIS: the parameters' types, from the floats the body reads and writes.
+// MATCH-ONLY: the specifier stands above the annotation so that the manifest reads the definition.
+__declspec( naked )
+// HYPOTHESIS: differs only after the ret, where the original has 0xCC filler up to the next
+// function and the rebuilt copy does not; the 104 bytes of instructions are the original's.
+// FUNCTION: STARFLEETOP 0x0062b2da
+void fn_0062b2da( const float *matrix, const float *v, float *result )
+{
+	__asm
+	{
+		push	ebp
+		mov		ebp, esp
+		push	edi
+		push	eax
+		push	ebx
+		mov		eax, matrix
+		mov		ebx, v
+		mov		edi, result
+		movq	mm0, [ebx]
+		movd	mm1, [ebx + 8]
+		movq	mm2, mm0
+		movq	mm3, mm0
+		movq	mm4, mm1
+		punpckldq	mm2, mm0
+		PFMUL_EAX0( 2 )
+		punpckhdq	mm3, mm0
+		PFMUL_EAX( 3, 16 )
+		punpckldq	mm4, mm4
+		PFMUL_EAX( 4, 32 )
+		movd	mm6, [eax + 8]
+		movd	mm7, [eax + 40]
+		PFADD( 2, 3 )
+		punpckldq	mm6, [eax + 24]
+		PFMUL( 1, 7 )
+		PFMUL( 0, 6 )
+		PFADD( 2, 4 )
+		PFACC( 0, 0 )
+		PFADD( 0, 1 )
+		movq	[edi], mm2
+		movd	[edi + 8], mm0
+		FEMMS
+
+		pop		ebx
+		pop		eax
+		pop		edi
+		leave
+		ret
+	}
+}
+
 // MATCH-ONLY: the original body is hand-written assembly, so it is inline assembly here. It
 // compares two characters a turn and leaves 1 for equal strings.
 // FUNCTION: STARFLEETOP 0x0062b350

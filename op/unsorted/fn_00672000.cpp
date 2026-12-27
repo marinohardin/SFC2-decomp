@@ -222,6 +222,24 @@ fn_00672780_node* fn_00672780_tree::fn_00672780(const unsigned long& key)
 	return y;
 }
 
+// FUNCTION: STARFLEETOP 0x006727b0
+fn_00672780_node* fn_00672780_tree::fn_006727b0(const unsigned long& key)
+{
+	fn_00672780_node* x = m04->m04;
+	fn_00672780_node* y = m04;
+	while (x != m08)
+	{
+		if (key < x->m0c)
+		{
+			y = x;
+			x = x->m00;
+		}
+		else
+			x = x->m08;
+	}
+	return y;
+}
+
 // HYPOTHESIS: the scalar deleting destructor of the value in the tree of fn_006721f0_tree, a
 // tString first (its implicit destructor is 0x004bd853); written as a member, as its caller uses it.
 // FUNCTION: STARFLEETOP 0x00672850
@@ -231,6 +249,23 @@ void* fn_00672850_type::fn_00672850( unsigned int flags )
 	if( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// HYPOTHESIS: the time of the clock that the three functions below set, stop and restart: the
+// stopped time while it is stopped, else the last time plus what has passed since.
+// FUNCTION: STARFLEETOP 0x00672870
+unsigned long fn_00672870()
+{
+	unsigned long time = g_00c68ba4;
+	if (!time)
+	{
+		time = timeGetTime();
+		unsigned long passed = time - g_00c68ba0;
+		g_00c68ba0 = time;
+		time = g_00c68b9c + passed;
+		g_00c68b9c = time;
+	}
+	return time;
 }
 
 // HYPOTHESIS: notes the time and the value given; the type of the value is not known.
