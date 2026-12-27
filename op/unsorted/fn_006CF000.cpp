@@ -32,15 +32,15 @@
 
 
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006cf770_owner
-{
-public:
-	char fn_006cf770();
+#include "unsorted/fn_006cf770_owner.h"
 
-	char	pad00[0x10];
-	char	m_10;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006cf290
 fn_006cf290_object::fn_006cf290_object()
