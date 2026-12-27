@@ -16,6 +16,12 @@ void operator delete(void*) throw();
 // HYPOTHESIS: this copy's empty string, one zero character.
 extern const char g_007b4be4;
 
+// MATCH-ONLY: the switch is for unsorted/fn_006F0000.cpp, which expands the copy constructor and
+// calls char_traits' move (0x006dcf50) out of line.
+#ifdef FN_005DA180_STRING_FN_006F0000
+char* fn_006dcf50(char* _X, const char* _Y, unsigned int _N);
+#endif
+
 namespace std
 {
 	void _Xlen();
@@ -72,6 +78,16 @@ namespace std
 			_TidyExpanded();
 			fn_006f21b0(_N, _C);
 		}
+#ifdef FN_005DA180_STRING_FN_006F0000
+		basic_string(const basic_string& _X)
+			: _Al(_X._Al)
+		{
+			_TidyExpanded();
+			fn_006dbde0(_X, 0, (unsigned int)-1);
+		}
+		// HYPOTHESIS: assign( string, position, count ).
+		basic_string& fn_006dbde0(const basic_string& _X, unsigned int _P, unsigned int _M);
+#endif
 #ifdef FN_005DA180_STRING_LIBRARY_TRAITS
 		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
 #endif
@@ -117,7 +133,11 @@ namespace std
 			if (0 < _M)
 			{
 				_Freeze();
+#ifdef FN_005DA180_STRING_FN_006F0000
+				fn_006dcf50(_Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M);
+#else
 				Tr::move(_Ptr + _P0, _Ptr + _P0 + _M, _Len - _P0 - _M);
+#endif
 				unsigned int _N = _Len - _M;
 				if (fn_005da180(_N, false))
 					_Eos(_N);

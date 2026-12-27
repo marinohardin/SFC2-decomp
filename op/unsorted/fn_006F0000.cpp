@@ -5,6 +5,7 @@
 
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string's _Tidy at 0x005da20a is called by its claimed name
 #define FN_005DA180_STRING_LIBRARY_TRAITS	// MATCH-ONLY: for <vector>
+#define FN_005DA180_STRING_FN_006F0000	// MATCH-ONLY: the string's copy constructor expanded, its move called
 #include "unsorted/fn_006eed00_Object.h"
 #include "unsorted/fn_006f0280_object.h"
 #include <vector>
@@ -42,7 +43,7 @@ bool fn_006eed00_Object::fn_006f00d0( const WONAPI::BigInteger& value, const WON
 class fn_006f04c0_object
 {
 public:
-	char fn_006f0370();
+	unsigned char fn_006f0370();
 	char fn_006f04c0();
 
 	int		field_0;
@@ -71,7 +72,7 @@ fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bo
 // HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
 // loads ecx and then pushes the size, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f0370
-char fn_006f04c0_object::fn_006f0370()
+unsigned char fn_006f04c0_object::fn_006f0370()
 {
 	fn_006f0280_object* reader = (fn_006f0280_object*)this;
 	if ( reader->m_0x00.size() > reader->m_0x10 )
@@ -83,7 +84,7 @@ char fn_006f04c0_object::fn_006f0370()
 // Returns the next byte without stepping over it; 0 at the end, which clears m_0x14.
 // HYPOTHESIS: not exact in the same pair of instructions as 0x006f0370.
 // FUNCTION: STARFLEETOP 0x006f0420
-char fn_006f0280_object::fn_006f0420()
+unsigned char fn_006f0280_object::fn_006f0420()
 {
 	unsigned int index = m_0x10;
 	if ( m_0x00.size() > index )
@@ -126,6 +127,33 @@ char fn_006f04c0_object::fn_006f04c0()
 	return field_14;
 }
 
+// Reads the next DER-encoded integer: the tag 2, a length of one byte or of one or two more, and
+// the bytes.
+// HYPOTHESIS: not exact in one test, the length's top bit: the original has test al, al and js, this
+// body test al, 0x80 and jne.
+// FUNCTION: STARFLEETOP 0x006f06b0
+bool fn_006f0280_object::fn_006f06b0( WONAPI::BigInteger& value )
+{
+	fn_006f04c0_object* reader = (fn_006f04c0_object*)this;
+	if ( !m_0x14 )
+		return false;
+	if ( reader->fn_006f0370() != 2 )
+		return false;
+	int size;
+	if ( ( fn_006f0420() & 0x80 ) == 0 )
+		size = reader->fn_006f0370();
+	else
+	{
+		int count = reader->fn_006f0370() & 0x7f;
+		if ( count > 2 )
+			return false;
+		size = reader->fn_006f0370();
+		if ( count > 1 )
+			size = ( size << 8 ) | reader->fn_006f0370();
+	}
+	return fn_006f0520( size, value );
+}
+
 // HYPOTHESIS: the class and the vector's element type are unknown.
 class fn_006f0760_object
 {
@@ -140,4 +168,26 @@ public:
 fn_006f0760_object::fn_006f0760_object()
 {
 	fn_006f07b0();
+}
+
+// HYPOTHESIS: a class that starts with a string of bytes still to be converted; perhaps the class of
+// 0x006f0760. The result has a destructor; that it is a string is a guess.
+class fn_006f07e0_object
+{
+public:
+	std::basic_string<char> fn_006f07e0();
+	std::basic_string<char> fn_006f0910( const std::basic_string<char>& bytes, unsigned int size );
+
+	std::basic_string<char> field_0;
+};
+
+// Empties the string and converts what it held.
+// HYPOTHESIS: not exact in one address, the string's new end: the original has the length as the
+// base and the pointer as the index, this body the other way round.
+// FUNCTION: STARFLEETOP 0x006f07e0
+std::basic_string<char> fn_006f07e0_object::fn_006f07e0()
+{
+	std::basic_string<char> bytes( field_0 );
+	field_0.erase();
+	return fn_006f0910( bytes, bytes.size() );
 }

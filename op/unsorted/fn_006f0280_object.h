@@ -17,7 +17,7 @@ class fn_006f0280_object
 {
 public:
 	fn_006f0280_object( const unsigned char * data, int size, bool flag );
-	char fn_006f0420();
+	unsigned char fn_006f0420();
 	bool fn_006f0520( int size, WONAPI::BigInteger& value );
 	bool fn_006f06b0( WONAPI::BigInteger& value );
 
