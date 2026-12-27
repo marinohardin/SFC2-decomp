@@ -193,26 +193,26 @@ void fn_0072c210_tree::fn_0072c210()
 	((fn_0072c210_impl *)this)->destroy();
 }
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420: 4 bytes, of unknown type,
-// with its destructor at 0x00722c10. The symbol table gives that _Destroy the name of 0x0072a7e0,
-// whose elements have another destructor (0x00729470), so 0x0072c2d0 waits for its correction.
-class fn_0072c2d0_elem
-{
-public:
-	~fn_0072c2d0_elem();
+#include "unsorted/fn_0072c2d0_elem.h"
+#include "unsorted/fn_0072c5a0_elem.h"
 
-	int f00;
-};
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072d340; its type and size are not
-// known.
-class fn_0072c5a0_elem
-{
-public:
-	~fn_0072c5a0_elem();
 
-	int f00;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the vector whose _Destroy is 0x0072a7e0: 4-byte elements of unknown type, destroyed by
 // 0x00729470. fn_0072A000.cpp claims that _Destroy for the object directory's vector of packets;

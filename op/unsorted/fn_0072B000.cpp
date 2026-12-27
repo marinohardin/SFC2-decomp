@@ -339,6 +339,17 @@ fn_0072be30_Iterator fn_0072a810_tree::fn_0072b550( fn_0072be30_Node* _X, fn_007
 	return _Ans;
 }
 
+// HYPOTHESIS: the library's _Buynode( parent, colour ) for this tree.
+// FUNCTION: STARFLEETOP 0x0072b7a0
+fn_0072be30_Node* fn_0072a810_tree::fn_0072b7a0( fn_0072be30_Node* _Parg, char _Carg )
+{
+	fn_0072be30_Node* _S = (fn_0072be30_Node*)operator new( sizeof( fn_0072be30_Node ) );
+	_Parent( _S ) = _Parg;
+	_Color( _S ) = _Carg;
+	_S->isnil = false;
+	return _S;
+}
+
 #include "unsorted/fn_0072bba0_Tree.h"
 
 #include "unsorted/fn_0072b7c0_tree.h"
