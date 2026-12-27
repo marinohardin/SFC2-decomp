@@ -10,9 +10,11 @@
 #include "Switch/Switch.h"
 #include "unsorted/fn_00715500_Object.h"
 #include "unsorted/fn_00727690_objm30.h"
+#include "unsorted/fn_00727a30_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
 #include "unsorted/nSwitch__tMessageCache.h"
 #include "unsorted/nSwitch__tPublishUniqueName.h"
+#include "unsorted/nSwitch__tUnPublishUniqueName.h"
 #include "unsorted/tJobManager.h"
 
 #include <list>
@@ -192,6 +194,19 @@ tConstSmartPtr<nSwitch::tAddress> nSwitch::tProxyObjectDirectory::fn_slot21( con
 		fn_00724250_budget( (const int*)this );
 		return address;
 	}
+}
+
+// Tells the central directory that a name is closed, with the address it had and this directory's.
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x00724450
+void nSwitch::tProxyObjectDirectory::fn_slot27( fn_00727a40_owner* entry )
+{
+	tAddress oldAddress( *entry->fn_00727a40() );
+	tObjectDirectory::fn_slot27( entry );
+
+	tUnPublishUniqueName message( *(const tUniqueName*)( (fn_00727a30_owner*)entry )->fn_00727a30(), oldAddress, *f_bc );
+	tSwitch::fn_00713b20()->fn_00714020( f_e0.Get(), 1, &message );
+	fn_00716040( nLog::info << "Central Directory informed of ", (int32u*)( (fn_00727a30_owner*)entry )->fn_00727a30() ) << " closing" << nLog::report;
 }
 
 // FUNCTION: STARFLEETOP 0x007245b0
