@@ -1,0 +1,34 @@
+//	fn_0041a2f0_ostream.h
+//
+//	MATCH-ONLY: the library's char output stream as an explicit specialization whose members are
+//	declared only. The game kept one copy of each, built for size (0x0041a2f0 and 0x0057a4ab the
+//	number writers, 0x00461164 the text writer). A unit built for speed that calls the library's
+//	template would emit larger copies under the same names, and with them the sentry, num_put,
+//	numpunct and string members they use. Include it before any other header that names a stream.
+#if !defined( fn_0041a2f0_ostream_h )
+#define fn_0041a2f0_ostream_h
+
+#include <ios>
+
+namespace std
+{
+template<> class basic_ostream<char, char_traits<char> > : virtual public basic_ios<char, char_traits<char> >
+{
+public:
+	explicit basic_ostream( basic_streambuf<char, char_traits<char> >* _S, bool _Isstd = false, bool _Doinit = true );
+	virtual ~basic_ostream();
+
+	basic_ostream& operator<<( basic_ostream& ( __cdecl *_F )( basic_ostream& ) )
+	{
+		return ( *_F )( *this );
+	}
+	basic_ostream& operator<<( long _X );
+	basic_ostream& operator<<( unsigned long _X );
+	basic_ostream& put( char _X );
+	basic_ostream& flush();
+};
+
+template<> ostream& operator<<( ostream& _O, const char* _X );
+}
+
+#endif

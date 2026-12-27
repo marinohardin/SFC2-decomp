@@ -1,9 +1,10 @@
+#define INTERLOCKED_OUT_OF_LINE_CONVERSION	// MATCH-ONLY: the central switch's flag is read by a call (0x005d8f12)
+#include "unsorted/fn_0041a2f0_ostream.h"
 #include "Common/Callback.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/SmartPtr.h"
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Thread/Thread.h"
-
 #include <list>
 #include <vector>
 template<> unsigned long tInterlockedType< unsigned long >::SetVal( const unsigned long& newValue );	// MATCH-ONLY: meant to keep it a call (0x00722760) in 0x0071ff00; VC6 still expands it in the decrements
@@ -34,15 +35,14 @@ template<> inline fn_0071bcf0_list* tAccessPointer< fn_0071bcf0_list, fn_0071bcf
 
 #include "unsorted/fn_0071f1d0_guard.h"
 
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the SDK's conversion of a scalar, for the functions that expand it; the header's is left
+// out, so that the others call the <bool> one (0x005d8f12) and no copy of it is emitted.
+template< typename tType >
+class fn_0071f3b0_value : public tInterlockedType< tType >
+{
+public:
+	tType Get() const { tResourceGuard::tGuard guard( fResourceGuard ); return fValue; }
+};
 
 
 template<> inline void tAccessPointer< fn_0071bcf0_list, fn_0071bcf0_wrapper >::Done()
@@ -92,7 +92,7 @@ namespace nSwitch
 // FUNCTION: STARFLEETOP 0x0071f160
 bool nSwitch::tSwitchDirectory::fn_0071f160()
 {
-	if( fCentralSwitch )
+	if( ( (const fn_0071f3b0_value< bool >&)fCentralSwitch ).Get() )
 		return true;
 
 	// The reconstructed SmartPtr header defines Get but only declares IsValid.
@@ -110,7 +110,7 @@ bool nSwitch::tSwitchDirectory::fn_0071f160()
 void nSwitch::tSwitchDirectory::fn_0071f1d0()
 {
 	( (fn_00722760_scalar&)fShutdownMode ).Set( kShutingDown );
-	if( fCentralSwitch )
+	if( ( (const fn_0071f3b0_value< bool >&)fCentralSwitch ).Get() )
 	{
 		fn_0071bcf0_wrapper::iPtr pipes = ( (fn_0071bcf0_wrapper&)field_58 ).Lock();
 		for( PipeList::iterator it = ( (PipeList*)pipes.operator->() )->begin(); it != ( (PipeList*)pipes.operator->() )->end(); ++it )
@@ -138,7 +138,7 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 	}
 
 	bool done = true;
-	if( fCentralSwitch )
+	if( ( (const fn_0071f3b0_value< bool >&)fCentralSwitch ).Get() )
 	{
 		fn_0071bcf0_wrapper::iPtr pipes = ( (fn_0071bcf0_wrapper&)field_58 ).Lock();
 		for( PipeList::iterator it = ( (PipeList*)pipes.operator->() )->begin(); done && it != ( (PipeList*)pipes.operator->() )->end(); ++it )
@@ -155,7 +155,7 @@ bool nSwitch::tSwitchDirectory::fn_0071f3b0()
 	}
 	if( done )
 	{
-		if( field_10 > 0 )
+		if( ( (const fn_0071f3b0_value< unsigned long >&)field_10 ).Get() > 0 )
 			done = false;
 		else
 			fShutdownMode = kShutdownComplete;
@@ -197,28 +197,45 @@ template<> inline nSwitch::tInterSwitchConnection* tSmartPtr<nSwitch::tInterSwit
 	return (nSwitch::tInterSwitchConnection*)( *(tConstSmartPtr<tLanguageTag>*)this = (const tLanguageTag*)pPtr );
 }
 
-// The SDK defines these members of the writer inline; 0x0071f640 expands them.
-inline nDataStore::tOutput::tOutput( int32u initSize )
-	: fOutputFlags( fDefaultOutputFlags ), fCleanUpBuffer( true )
+// MATCH-ONLY: the writer under a name of its own, with the SDK's inline constructor and destructor,
+// which the original expands; under the writer's name the unit would emit a copy of ~tOutput
+// (0x0053b307) unlike the original's. The check names the original's file and line.
+class fn_0071f640_output
 {
-	fBuffer = new tBuffer( initSize );
-	// The inlined SDK assertion retains DataStoreOutput.cpp as its source.
-	if( !fBuffer )
+public:
+	fn_0071f640_output( int32u initSize = 0 )
+		: fOutputFlags( tFlags::Get() ), fCleanUpBuffer( true )
 	{
-		nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
-		failed.ReportException();
+		fBuffer = new nDataStore::tBuffer( initSize );
+		if( !fBuffer )
+		{
+			nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+			failed.ReportException();
+		}
 	}
-}
+	~fn_0071f640_output()
+	{
+		Get().Close( fCleanUpBuffer );
+	}
+	nDataStore::tOutput& Get()
+	{
+		return *(nDataStore::tOutput*)this;
+	}
+	const nDataStore::tBuffer* GetBuffer() const
+	{
+		return fBuffer;
+	}
 
-inline nDataStore::tOutput::~tOutput()
-{
-	Close( fCleanUpBuffer );
-}
+private:
+	struct tFlags : public nDataStore::tOutput
+	{
+		static iOutputFlags Get() { return fDefaultOutputFlags; }
+	};
 
-inline const nDataStore::tBuffer* nDataStore::tOutput::GetBuffer() const
-{
-	return fBuffer;
-}
+	int32u					fOutputFlags;
+	bool					fCleanUpBuffer;
+	nDataStore::tBuffer*	fBuffer;
+};
 
 // MATCH-ONLY: the pipe list's access pointer as 0x0071f640 has it: every guard's constructor and
 // destructor is a call, and the pointer's destructor calls the shared Done (0x0072cae0). Without
@@ -401,14 +418,14 @@ long nSwitch::tSwitchDirectory::fn_0071f640( tSmartPtr< tInterSwitchConnection >
 
 	tAssignSwitchID assignSwitchID;
 	assignSwitchID.field_0c = switchID;
-	nDataStore::tOutput switchOutput;
-	switchOutput << assignSwitchID;
+	fn_0071f640_output switchOutput;
+	switchOutput.Get() << assignSwitchID;
 	connection.Get()->vfunction8( address, 0, switchOutput.GetBuffer() );
 
 	tAssignCentralDirectoryID assignDirectory;
 	( (fn_00727690_objm30*)&assignDirectory.field_10 )->fn_00716ff0( (int)( (tObjectDirectory*)field_50.Get() )->fn_slot24().Get() );
-	nDataStore::tOutput directoryOutput;
-	directoryOutput << assignDirectory;
+	fn_0071f640_output directoryOutput;
+	directoryOutput.Get() << assignDirectory;
 	connection.Get()->vfunction8( address, 1, directoryOutput.GetBuffer() );
 
 	return switchID;
@@ -438,9 +455,7 @@ void nSwitch::tSwitchDirectory::fn_0071faa0( const tAddress* destination, int fl
 	address->fn_00717300();
 	if( address->fn_00717300() != ( (const fn_00722760_scalar&)field_30 ).fn_007226f0() && address->fn_00717300() != -1 )
 	{
-		// MATCH-ONLY: the conversion by its address, a call here (0x005d8f12); VC6 would expand it.
-		bool (tInterlockedType< bool >::*isSet)() const = &tInterlockedType< bool >::operator bool;
-		if( ( fCentralSwitch.*isSet )() )
+		if( fCentralSwitch )
 		{
 			// MATCH-ONLY: Lock's hidden argument written out, as in 0x0071f640.
 			typedef fn_0071faa0_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071faa0_pointer* );
@@ -476,7 +491,7 @@ void nSwitch::tSwitchDirectory::fn_0071faa0( const tAddress* destination, int fl
 // FUNCTION: STARFLEETOP 0x0071fd90
 void nSwitch::tSwitchDirectory::fn_0071fd90( const tAddress& address, int32 param_2, const nDataStore::tBuffer& buffer )
 {
-	if( fShutdownMode )
+	if( ( (const fn_0071f3b0_value< eShutdownMode >&)fShutdownMode ).Get() )
 	{
 		nLog::report( nLog::warning << "Packet received during shutdown" );
 		return;
@@ -523,9 +538,7 @@ void nSwitch::tSwitchDirectory::fn_0071ff00( long switchID )
 			fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
 			fn_0071ff00_pointer pSwitchDir = ( ( (fn_0071bcf0_wrapper&)field_58 ).*(iPipesLock)lock )( &pSwitchDir );
 
-			// MATCH-ONLY: the conversion by its address, as in 0x0071faa0.
-			bool (tInterlockedType< bool >::*isSet)() const = &tInterlockedType< bool >::operator bool;
-			if( !( fCentralSwitch.*isSet )() )
+			if( !fCentralSwitch )
 			{
 				nException::tValidationFailed failed( "fCentralSwitch", __FILE__, 383 );
 				failed.ReportException();
@@ -565,18 +578,17 @@ void nSwitch::tSwitchDirectory::fn_00720220()
 	}
 }
 
-// MATCH-ONLY: the count's postfix step down with SetVal (0x00722760) by its address, a call in the last
-// step of 0x00720250; VC6 would expand it.
-class fn_00720250_count : public tInterlockedScalar< unsigned long >
+// MATCH-ONLY: the count's postfix step down with the stand-in for SetVal (0x00722760), a call in the
+// last step of 0x00720250.
+class fn_00720250_count : public fn_00722760_scalar
 {
 public:
-	unsigned long Decrement()
+	long Decrement()
 	{
 		tResourceGuard::tGuard guard( fResourceGuard );
 
-		unsigned long (fn_00720250_count::*setVal)( const unsigned long& ) = &fn_00720250_count::SetVal;
-		unsigned long prevValue = GetVal();
-		( this->*setVal )( prevValue - 1 );
+		long prevValue = GetVal();
+		fn_00722760( (nSwitch::tSwitchDirectory::eShutdownMode)( prevValue - 1 ) );
 		return( prevValue );
 	}
 };
@@ -589,7 +601,7 @@ void nSwitch::tSwitchDirectory::fn_00720250( long value )
 {
 	tPacket* packet = (tPacket*)value;
 
-	field_10++;
+	( (fn_00722760_scalar&)field_10 ).Step();	// MATCH-ONLY: the step with SetVal's stand-in
 	try
 	{
 		const fn_00717300_owner* address = (const fn_00717300_owner*)&packet->field_8;
@@ -598,9 +610,7 @@ void nSwitch::tSwitchDirectory::fn_00720250( long value )
 		int32u localSwitchID = ( (const fn_00722760_scalar&)field_30 ).fn_007226f0();
 		if( address->fn_00717300() != localSwitchID && address->fn_00717300() != -1 )
 		{
-			// MATCH-ONLY: the conversion by its address, as in 0x0071faa0.
-			bool (tInterlockedType< bool >::*isSet)() const = &tInterlockedType< bool >::operator bool;
-			if( ( fCentralSwitch.*isSet )() )
+			if( fCentralSwitch )
 			{
 				// MATCH-ONLY: Lock's hidden argument written out, as in 0x0071f640.
 				typedef fn_0071faa0_pointer* (fn_0071bcf0_wrapper::*iPipesLock)( fn_0071faa0_pointer* );

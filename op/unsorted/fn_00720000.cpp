@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x00720b30 calls the string's assign (0x00403b49)
+#include "unsorted/fn_0041a2f0_ostream.h"
 #include <functional>
 #include <list>
 #include <map>
