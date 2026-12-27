@@ -29,10 +29,13 @@ int fn_006eaa00( const WONAPI::BigInteger& a );
 void fn_006eacf0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a );
 void fn_006eb040( WONAPI::BigInteger& result );
 void fn_006eb060( WONAPI::BigInteger& result );
+void fn_006eb610( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 void fn_006eb6a0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 int fn_006eb750( const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 void fn_006eb7d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
 void fn_006eb8d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
+// HYPOTHESIS: multiplies a by b.
+void fn_006ebad0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b );
 // HYPOTHESIS: multiplies a by b; 0x006ec800 only passes the last parameter on, so its type is open.
 void fn_006ebde0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, int param4 );
 
@@ -202,6 +205,68 @@ void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 			throw WONAPI::ArithmeticException( "modMulRecip" );
 		fn_006eb6a0( result, result, modulus );
 	}
+}
+
+// The inverse of a modulo modulus, by the extended Euclidean algorithm.
+// FUNCTION: STARFLEETOP 0x006eca40
+void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& modulus )
+{
+	if (a.field_1c || modulus.field_1c)
+		throw WONAPI::ArithmeticException( "inverseModN" );
+
+	WONAPI::BigInteger first1;
+	WONAPI::BigInteger first2;
+	WONAPI::BigInteger first3;
+	fn_006eacf0( first3, a );
+	WONAPI::BigInteger second1;
+	WONAPI::BigInteger second2;
+	WONAPI::BigInteger second3;
+	fn_006eacf0( second3, modulus );
+
+	WONAPI::BigInteger* u1 = &first1;
+	WONAPI::BigInteger* u2 = &first2;
+	WONAPI::BigInteger* u3 = &first3;
+	WONAPI::BigInteger* v1 = &second1;
+	WONAPI::BigInteger* v2 = &second2;
+	WONAPI::BigInteger* v3 = &second3;
+	fn_006eb060( *u1 );
+	fn_006eb060( *v2 );
+	fn_006eb040( *u2 );
+	fn_006eb040( *v1 );
+
+	WONAPI::BigInteger third1;
+	WONAPI::BigInteger third2;
+	WONAPI::BigInteger third3;
+	WONAPI::BigInteger quotient;
+	WONAPI::BigInteger product;
+	WONAPI::BigInteger* t1 = &third1;
+	WONAPI::BigInteger* t2 = &third2;
+	WONAPI::BigInteger* t3 = &third3;
+	while (v3->field_1a != 0)
+	{
+		fn_006ec1c0( &quotient, t3, *u3, *v3 );
+		fn_006ebad0( *t1, quotient, *v2 );
+		fn_006eb6a0( *t2, *u2, *t1 );
+		fn_006ebad0( product, quotient, *v1 );
+		fn_006eb6a0( *t1, *u1, product );
+
+		WONAPI::BigInteger* swap1 = u1;
+		WONAPI::BigInteger* swap2 = u2;
+		WONAPI::BigInteger* swap3 = u3;
+		u1 = v1;
+		u2 = v2;
+		u3 = v3;
+		v1 = t1;
+		v2 = t2;
+		v3 = t3;
+		t1 = swap1;
+		t2 = swap2;
+		t3 = swap3;
+	}
+
+	if (u1->field_1c)
+		fn_006eb610( *u1, *u1, modulus );
+	fn_006eacf0( result, *u1 );
 }
 
 extern "C" int atexit(void (*func)(void));
