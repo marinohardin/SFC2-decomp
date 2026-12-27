@@ -36,7 +36,9 @@ public:
 
 	char m_00[ 0x8 ];
 	CRITICAL_SECTION field_08;
-	char m_20[ 0x80 - 0x20 ];
+	char m_20[ 0x60 - 0x20 ];
+	std::wstring field_60;
+	std::wstring field_70;
 	std::string field_80;	// the name of the list's file
 	fn_006d5c50_map field_90;
 	char m_a4[ 0xac - 0xa4 ];	// the list, which ends with field_ac

@@ -114,6 +114,7 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		GetCertOp( fn_006d4b60_owner* owner );
 		virtual ~GetCertOp();	// 0x006d8230
 		int fn_006d85d0();
+		int fn_006d86d0();
 		const fn_006d4b60_ref< fn_0046de63_Object >& object() const { return field_119c; }
 		int result() const { return m30; }
 
@@ -124,7 +125,7 @@ namespace WONAPI { class GetCertOp : public WONAPI::ServerRequestOp
 		long field_1198;
 		fn_006d4b60_ref< fn_0046de63_Object > field_119c;
 		std::string field_11a0;
-		std::string field_11b0;
+		std::wstring field_11b0;
 		bool field_11c0;
 		int field_11c4;	// the step the operation is at
 	};
