@@ -5,6 +5,8 @@
 
 #include <new>
 #include <set>
+#include <list>
+#include "unsorted/fn_0046de63_Object.h"
 
 // HYPOTHESIS: the class is not known; this is its scalar deleting destructor, written as a member.
 class fn_006e9b10_object
@@ -72,6 +74,59 @@ public:
 
 template<> std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::iterator std::_Tree<fn_006e96a0_elem, fn_006e96a0_elem, std::set<fn_006e96a0_elem>::_Kfn, std::less<fn_006e96a0_elem>, std::allocator<fn_006e96a0_elem> >::erase( iterator _P );
 
+// HYPOTHESIS: a counted pointer held in a list; its classes are not known.
+class fn_006e9530_element
+{
+public:
+	~fn_006e9530_element() { if( m_00 ) m_00->fn_0046de63(); }
+
+	fn_0046de63_Object* m_00;
+};
+
+// HYPOTHESIS: the destructor of that list, written as a member of a class derived from it.
+class fn_006e9530_list : public std::list<fn_006e9530_element>
+{
+public:
+	void fn_006e9530();
+};
+
+// HYPOTHESIS: a counted object with its count at +4, released through its virtual destructor.
+class fn_006e9640_counted
+{
+public:
+	virtual ~fn_006e9640_counted();
+
+	LONG mRefCount;
+};
+
+class fn_006e9640_element
+{
+public:
+	static void release( fn_006e9640_counted* object )
+	{
+		if( InterlockedDecrement( &object->mRefCount ) <= 0 )
+			delete object;
+	}
+	~fn_006e9640_element() { if( m_00 ) release( m_00 ); }
+
+	fn_006e9640_counted* m_00;
+};
+
+// HYPOTHESIS: the library's single-element list erase, for a list of those pointers.
+class fn_006e9640_list : public std::list<fn_006e9640_element>
+{
+public:
+	iterator fn_006e9640( iterator _P );
+};
+
+// FUNCTION: STARFLEETOP 0x006e9530
+void fn_006e9530_list::fn_006e9530()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
 // HYPOTHESIS: as 0x006dcc50, the library's range erase for the same tree.
 class fn_006e9590_Tree : public std::set<fn_006e96a0_elem>::_Imp
 {
@@ -102,6 +157,18 @@ fn_006e9590_Tree::iterator fn_006e9590_Tree::fn_006e9590( iterator _F, iterator 
 		_Lmost() = _Head, _Rmost() = _Head;
 		return ( begin() );
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006e9640
+fn_006e9640_list::iterator fn_006e9640_list::fn_006e9640( iterator _P )
+{
+	_Nodeptr _S = ( _P++ )._Mynode();
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+	_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+	allocator.destroy( &_Acc::_Value( _S ) );
+	_Freenode( _S );
+	--_Size;
+	return ( _P );
 }
 
 // HYPOTHESIS: the library's single-element tree erase (<xtree>), for the tree of that value.

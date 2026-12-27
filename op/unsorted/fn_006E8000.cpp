@@ -3,7 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define fn_006cf290_object_WITH_APPEND
 #include "unsorted/fn_006e4ef0_tree.h"
+#include "unsorted/fn_006e87b0_object.h"
 
 // MATCH-ONLY: the library's _Tidy, specialized to step a local pointer back to the count byte: the
 // original's expanded copies hold that pointer in eax and the count in cl, and with the header's
@@ -198,4 +200,36 @@ void fn_006e8520_owner::fn_006e8520()
 		if (_Ptr->_Right != y)
 			_Ptr = y;
 	}
+}
+
+// HYPOTHESIS: the handle of a block of bytes, which may be empty; only the data pointer and the size
+// of the block are known.
+class fn_006e87b0_block
+{
+public:
+	struct data
+	{
+		char m_00[0x8];
+		void* m_08;
+		unsigned long m_0c;
+	};
+
+	static const void* bytes( const data* block ) { return block ? block->m_08 : 0; }
+	static unsigned long size( const data* block ) { return block ? block->m_0c : 0; }
+
+	const void* bytes() const { return bytes( m_00 ); }
+	unsigned long size() const { return size( m_00 ); }
+
+	data* m_00;
+};
+
+// HYPOTHESIS: the entry's address: empty, or made from the first six bytes of its block.
+// FUNCTION: STARFLEETOP 0x006e87b0
+fn_006cf2d0_object fn_006e87b0_object::fn_006e87b0() const
+{
+	fn_006cf2d0_object address;
+	const fn_006e87b0_block& block = *(const fn_006e87b0_block *)&m_44[0xc];
+	if( block.size() >= 6 )
+		address.fn_006cf5a0( block.bytes() );
+	return address;
 }
