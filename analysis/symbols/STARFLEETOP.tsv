@@ -21184,7 +21184,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x00733500	function	fn_00733500		?fn_00733500@@YAXXZ	claim		none
 0x00733510	function	fn_00733510		?fn_00733510@@YAKXZ	claim		none
 0x00733540	thunk	fn_00733540		?fn_00733540@@YGKXZ	callers		none
-0x00733550	function	tAsynchSoundQueue::mRest	tAsynchSoundQueue	?fn_00733550@@YAXXZ	claim		sdk
+0x00733550	function	fn_00733550		?fn_00733550@@YAXXZ	claim		none
 0x00733560	function	fn_00733560		?fn_00733560@@YAHXZ	claim		none
 0x00733580	function	fn_00733580		?fn_00733580@@YAHPAD0@Z	claim		none
 0x00733610	function	fn_00733610		?fn_00733610@@YAXPAD@Z	claim		none
