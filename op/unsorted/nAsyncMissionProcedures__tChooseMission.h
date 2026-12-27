@@ -107,7 +107,7 @@ private:
 	std::vector< nDatabase::tID > field_558;
 	// HYPOTHESIS: the number of answers still awaited: 0x00578aaf takes one off for each response.
 	int32 field_568;
-	int8u field_56c[0x4];
+	int32 field_56c;	// 0x005794ec sets it to 0
 	// Two timers and two callbacks, all allocated by the constructor. HYPOTHESIS: each callback
 	// belongs to the timer before it.
 	tHeartbeatTimer* field_570;

@@ -12,24 +12,33 @@
 #include "Common/Timer/HeartbeatTimer.h"
 #include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
 #include "Switch/Switch.h"
+#include "unsorted/fn_0042b0fd_owner.h"
 #include "unsorted/fn_00483376_owner.h"
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
 #include "unsorted/fn_0054340c_owner.h"
 #include "unsorted/fn_0057e0d4_relay.h"
 #include "unsorted/fn_00581aaf_object.h"
+#include "unsorted/fn_00585c60_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
 #include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetShipsRequest__tGetShipsResponse.h"
+#include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
 #include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest__tUpdateCharactersResponse.h"
 #include "unsorted/nSwitch__tAddress__tStatusChangeInfo.h"
+#include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tTaskAssignTeams.h"
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
+
+// Defined in unsorted/fn_0057720D.cpp.
+extern std::string g_00c38768;
 
 // Defined in unsorted/fn_0053F000.cpp.
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
@@ -247,6 +256,63 @@ void nAsyncMissionProcedures::tChooseMission::fn_005792ad( const nDataStore::tBu
 	request.fn_00553ba5( characters );
 	fn_00719360( 11 );
 	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress().Get(), 10, &request );
+}
+
+// HYPOTHESIS: the callback for the answer to the request above: sends the matched mission to each
+// human of the mission's teams, message 2 to the host (the one the prepared missions belong to) and
+// 3 to the others, and starts the timer that waits for their answers. The meaning of 0x00585c7b's
+// value (the time they have, in milliseconds) is a guess.
+// MATCH-ONLY: validate() written out, and the casts reach the folded getters (0x006fd600,
+// 0x00719490) and the vector's erase (0x0042b0fd) under the names the symbol table has;
+// fn_005430ad_owner is the character's record under another name.
+// FUNCTION: STARFLEETOP 0x005794ec
+void nAsyncMissionProcedures::tChooseMission::fn_005794ec( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tUpdateCharactersRequest::tUpdateCharactersResponse response( 0 );
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_1e4 ) << "Updated characters, now sending matched missions down" << nLog::report;
+
+	if( ( (tBaseException&)response ).tBaseException::GetFile() != 0 )
+	{
+		nException::tValidationFailed failed( "response.GetResult() == nSwitch::tResponse::kSuccess", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 709 );
+		failed.ReportException();
+	}
+
+	field_518.clear();
+	( (fn_0042b0fd_owner&)field_548 ).clear();
+	( (fn_0042b0fd_owner&)field_558 ).clear();
+	field_56c = 0;
+	fn_00719050();
+
+	int32 timeout = ( (fn_00585c60_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585c7b() + 2000;
+	for( std::vector< tPlayingTeamInfo >::iterator team = field_3b4.field_9c.begin(); team != field_3b4.field_9c.end(); ++team )
+	{
+		tServCharacter* character = fn_0057a3c5( team->field_0x2c );
+		if( !character )
+		{
+			nException::tValidationFailed failed( "iChar", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_ChooseMissionProcedure.cpp", 733 );
+			failed.ReportException();
+		}
+		else if( character->fn_0054340c() )
+		{
+			tSmartPtr<nSwitch::tAddress> address = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38768, ( (fn_005430ad_owner*)character )->fn_005433a7() ) );
+			nStoredProcedureArguments::tPushMatchedMission request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 12 ), field_3b4, timeout );
+			if( team->field_0x2c == field_580.GetCharacterID() )
+			{
+				fn_00404e8a( nLog::info, field_1e4 ) << "Informing host " << (int32u)( (tBaseException&)team->field_0x2c ).tBaseException::GetFile() << nLog::report;
+				field_1c->fn_00714020( address.Get(), 2, &request );
+			}
+			else
+			{
+				fn_00404e8a( nLog::info, field_1e4 ) << "Informing human " << (int32u)( (tBaseException&)team->field_0x2c ).tBaseException::GetFile() << nLog::report;
+				field_1c->fn_00714020( address.Get(), 3, &request );
+			}
+		}
+	}
+
+	field_578->StartTimer( ( (fn_00585c60_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585c7b(), 0, field_57c, 0 );
 }
 
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
