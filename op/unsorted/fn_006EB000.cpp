@@ -12,7 +12,7 @@
 // template would give.
 template<> __declspec( selectany ) const std::string::size_type std::string::npos = -1;
 
-namespace WONAPI { class BigInteger; }
+#include "unsorted/BigInteger.h"
 
 // Name from the exe's RTTI.
 // HYPOTHESIS: the member's name; the constructor from a string is only seen expanded, at the throw.
@@ -31,6 +31,10 @@ private:
 void fn_006eacf0( fn_006eaa00_object* to, const fn_006eaa00_object* from );
 void fn_006ead20( fn_006eaa00_object* number, int size, bool keep );
 void fn_006eb200( unsigned long* to, const unsigned long* a, const unsigned long* b, int countA, int countB );
+// HYPOTHESIS: what the parameters mean, from the call in 0x006ebde0: `work` has room for three times
+// `count` words, and `count` is the longer number's word count.
+void fn_006eb380( unsigned long* to, unsigned long* work, const unsigned long* a, const unsigned long* b, int count, int countA, int countB );
+int fn_006eaa00( const fn_006eaa00_object* number );
 void fn_006eabe0( unsigned long* to, const unsigned long* from, unsigned int count );
 void fn_006eb040( fn_006eaa00_object* number );
 int fn_006eb7a0( const fn_006eaa00_object* a, const fn_006eaa00_object* b );
@@ -382,3 +386,75 @@ void fn_006ebad0( fn_006eaa00_object* to, const fn_006eaa00_object* left, const 
 // eax for the vftable, this build uses edi for both. Tried without effect: the constructor written
 // out, inline or not; a destructor of its own; the string's _Grow and _Freeze without their bodies.
 // FUNCTION: STARFLEETOP 0x006ebc80 ??0ArithmeticException@WONAPI@@QAE@ABV01@@Z
+
+// Multiplies two signed numbers through 0x006eb380, which needs working room: `buffer`, or its own
+// where that is 0. The result may not be one of the two.
+// FUNCTION: STARFLEETOP 0x006ebde0
+void fn_006ebde0( fn_006eaa00_object* to, fn_006eaa00_object* left, fn_006eaa00_object* right, unsigned long* buffer )
+{
+	unsigned long* work = buffer;
+	if( to == left || to == right )
+		throw WONAPI::ArithmeticException( std::string( "Result must not be either Parameter (a or b)" ) );
+	if( left->m_1a == 0 || right->m_1a == 0 )
+	{
+		fn_006ebad0( to, left, right );
+		return;
+	}
+	if( left->m_1a < right->m_1a )
+	{
+		fn_006ebde0( to, right, left, buffer );
+		// MATCH-ONLY: a store that emits nothing, for 0x006ebde0: without a statement after the call
+		// VC6 turns it into a loop, and the original really calls itself.
+		work = 0;
+		return;
+	}
+	to->m_1c = left->m_1c ^ right->m_1c;
+	int count = left->m_1a;
+	if( buffer == 0 )
+		work = new unsigned long[count * 3];
+	fn_006ead20( left, count, true );
+	fn_006ead20( right, count, true );
+	fn_006ead20( to, count * 2, false );
+	to->m_1a = right->m_1a + left->m_1a;
+	fn_006eb380( to->m_14, work, left->m_14, right->m_14, left->m_1a, left->m_1a, right->m_1a );
+	to->m_1a = fn_006eb5f0( to->m_14, to->m_1a );
+	if( buffer == 0 )
+		delete[] work;
+}
+
+// Leaves the remainder of `m` divided by `n`, by shifting and subtracting; a negative `m` gives `n`
+// less the remainder. The result may not be `m`.
+// FUNCTION: STARFLEETOP 0x006ebff0
+void fn_006ebff0( WONAPI::BigInteger& result, const WONAPI::BigInteger& m, const WONAPI::BigInteger& n )
+{
+	fn_006eaa00_object* to = (fn_006eaa00_object*)&result;
+	const fn_006eaa00_object* left = (const fn_006eaa00_object*)&m;
+	const fn_006eaa00_object* right = (const fn_006eaa00_object*)&n;
+	if( to == left )
+		throw WONAPI::ArithmeticException( std::string( "Result must not be the same object as m" ) );
+	fn_006eacf0( to, left );
+	if( fn_006eb7a0( left, right ) < 0 )
+	{
+		if( left->m_1c )
+		{
+			to->m_1c = 1;
+			fn_006eb610( result, n, result );
+		}
+		return;
+	}
+	to->m_1c = 0;
+	int shift = fn_006eaa00( left ) - fn_006eaa00( right );
+	WONAPI::BigInteger divisor;
+	fn_006eb7d0( (fn_006eaa00_object*)&divisor, right, shift );
+	for( int i = shift; i >= 0; i-- )
+	{
+		if( fn_006eb750( to, (fn_006eaa00_object*)&divisor ) >= 0 )
+			fn_006eb6a0( result, result, divisor );
+		fn_006eb8d0( (fn_006eaa00_object*)&divisor, (fn_006eaa00_object*)&divisor, 1 );
+	}
+	if( left->m_1c )
+	{
+		to->m_1c = 1;
+		fn_006eb610( result, n, result );
+	}
+}
