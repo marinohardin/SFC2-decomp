@@ -77,6 +77,123 @@ void fn_006d5c50_owner::fn_006d6320( tObject_006e3240& buffer )
 	buffer.FUN_006e3530( where, count );
 }
 
+#include <string.h>
+
+#include "unsorted/fn_006d3290_tree.h"
+#include "unsorted/fn_006d5fe0_value.h"
+#include "unsorted/fn_006de350_type.h"
+#include "unsorted/tObject_005d6a66.h"
+
+// HYPOTHESIS: the list's element with the destructor the original expands: the time the block is
+// dropped at, 0 while none is set, and the counted block, let go by 0x005d6a66.
+class tElement_006d6540
+{
+public:
+	long field_0;
+	tObject_005d6a66 field_4;
+};
+
+// MATCH-ONLY: the library's push_front and erase, by the copies the original calls: the element's
+// copy (0x006de0c0) and its deleting destructor (0x006de350).
+class fn_006d6410_list : public std::list< tElement_006d6540 >
+{
+public:
+	void push_front( const fn_006d5fe0_value& _X ) { insert( begin(), _X ); }
+	iterator insert( iterator _P, const fn_006d5fe0_value& _X )
+	{
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Prev( _S ) = buyNode( _S, _Acc::_Prev( _S ) );
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		fn_006de0c0( reinterpret_cast< fn_006d3290_tree::value_type* >( &_Acc::_Value( _S ) ),
+			reinterpret_cast< const fn_006d3290_tree::value_type& >( _X ) );
+		++_Size;
+		return iterator( _S );
+	}
+	// The library's _Buynode without its test of the next node, which the original does not have.
+	_Nodeptr buyNode( _Nodeptr _Narg, _Nodeptr _Parg )
+	{
+		_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+		_Acc::_Next( _S ) = _Narg;
+		_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+		return _S;
+	}
+	// The library's erase, with the element's deleting destructor called.
+	iterator eraseCalled( iterator _P )
+	{
+		_Nodeptr _S = ( _P++ )._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		reinterpret_cast< fn_006de350_type* >( &_Acc::_Value( _S ) )->fn_006de350( 0 );
+		_Freenode( _S );
+		--_Size;
+		return _P;
+	}
+	// The library's pop_back, with the element's destructor expanded.
+	void popBack()
+	{
+		_Nodeptr _S = ( --end() )._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		_Acc::_Value( _S ).field_4.~tObject_005d6a66();
+		_Freenode( _S );
+		--_Size;
+	}
+};
+
+// Puts a block of eight bytes at the front of the list, with no time set, and writes the file.
+// FUNCTION: STARFLEETOP 0x006d6410
+void fn_006d5c50_owner::fn_006d6410( const void* data )
+{
+	fn_006e0530_lock lock( &field_08 );
+	reinterpret_cast< fn_006d6410_list& >( blocks() ).push_front( fn_006d5fe0_value( 0, new tObject_006e15b0( data, 8, false ) ) );
+	fn_006d6230();
+}
+
+// Takes the first block with these eight bytes and no time set out of the list, and writes the file.
+// FUNCTION: STARFLEETOP 0x006d6540
+void fn_006d5c50_owner::fn_006d6540( const void* data )
+{
+	fn_006e0530_lock lock( &field_08 );
+	fn_006d6410_list& list = reinterpret_cast< fn_006d6410_list& >( blocks() );
+	for( fn_006d6410_list::iterator i = list.begin(); i != list.end(); ++i )
+	{
+		if( (*i).field_0 == 0 && memcmp( fn_006d6230_data( reinterpret_cast< tElement_006d6200& >( *i ).field_4 ), data, 8 ) == 0 )
+		{
+			list.erase( i );
+			fn_006d6230();
+			return;
+		}
+	}
+}
+
+// Sets the time of each block that has none, takes out those whose time has come and the last ones
+// until fewer than 256 are left, and writes the file.
+// MATCH-ONLY: the list is written out at each use; through a reference VC6 allots other registers.
+// FUNCTION: STARFLEETOP 0x006d6630
+void fn_006d5c50_owner::fn_006d6630( long now, long delay )
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( field_ac == 0 )
+		return;
+	fn_006d6410_list::iterator i = reinterpret_cast< fn_006d6410_list& >( blocks() ).begin();
+	while( i != reinterpret_cast< fn_006d6410_list& >( blocks() ).end() )
+	{
+		if( (*i).field_0 == 0 )
+		{
+			(*i).field_0 = now + delay + 120;
+			++i;
+		}
+		else if( (*i).field_0 <= now )
+			reinterpret_cast< fn_006d6410_list& >( blocks() ).eraseCalled( i++ );
+		else
+			++i;
+	}
+	while( reinterpret_cast< fn_006d6410_list& >( blocks() ).size() >= 256 )
+		reinterpret_cast< fn_006d6410_list& >( blocks() ).popBack();
+	fn_006d6230();
+}
+
 // HYPOTHESIS: a counted pointer at +0x5c, read under the lock at +8; the class is not known.
 class fn_006d6780_owner
 {

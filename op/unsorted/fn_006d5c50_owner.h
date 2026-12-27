@@ -27,6 +27,9 @@ public:
 	bool fn_006d5fe0();	// reads the list from its file
 	bool fn_006d6230();	// writes the list to its file
 	void fn_006d6320( tObject_006e3240& buffer );	// writes the list
+	void fn_006d6410( const void* data );	// puts a block of eight bytes at the front of the list
+	void fn_006d6540( const void* data );	// takes the block with these bytes out of the list
+	void fn_006d6630( long now, long delay );	// takes out the blocks whose time has come
 
 	// MATCH-ONLY: the list by its own type; its size is read as field_ac too.
 	tObject_006dbc70& blocks() { return *reinterpret_cast< tObject_006dbc70* >( m_a4 ); }
