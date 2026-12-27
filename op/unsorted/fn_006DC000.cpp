@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_006dc4c0_owner.h"
+#include "unsorted/fn_006db000_string.h"
 
 
 
@@ -21,9 +22,12 @@
 
 
 
-
+#include <list>
 #include <map>
 #include <set>
+
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/fn_006d3b10_tree.h"
 
 #include "unsorted/fn_0060ac82_tree.h"
 #include "unsorted/fn_006d2e00_tree.h"
@@ -36,6 +40,18 @@
 #include "unsorted/fn_006dd900_Tree.h"
 #include "unsorted/fn_006dd940_Tree.h"
 #include "unsorted/tObject_006dbd80.h"
+
+// The library's _Freeze of that string copy, with _Grow and _Tidy expanded.
+// HYPOTHESIS: in the expanded _Grow the original reads the buffer pointer into eax and the count
+// into cl, this build into ecx and al, as at 0x006db9e0; it also pushes edi earlier.
+// FUNCTION: STARFLEETOP 0x006dc010
+void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dc010()
+{
+	if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+		_GrowFreeze( _Len );
+	if ( _Ptr != 0 )
+		_Refcnt( _Ptr ) = _FROZEN;
+}
 
 // HYPOTHESIS: the timer table's tree with the insert of the map around it; its _Insert is
 // 0x006e4360.
@@ -231,6 +247,76 @@ fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator 
 		return ( begin() );
 	}
 }
+
+// HYPOTHESIS: the element of a list whose nodes are 0xc bytes; its class is not known.
+struct fn_006dc6d0_Value
+{
+	unsigned long	field_0;
+};
+
+// MATCH-ONLY: that list's _Construct by the copy its insert calls, 0x006d4130.
+namespace std
+{
+template<> inline void _Construct( fn_006dc6d0_Value* _P, const fn_006dc6d0_Value& _V )
+{
+	fn_006d4130( (fn_006d3b10_tree::value_type*)_P, *(const fn_006d3b10_tree::value_type*)&_V );
+}
+}
+
+// FUNCTION: STARFLEETOP 0x006dc6d0
+std::list< fn_006dc6d0_Value >::list( const std::allocator< fn_006dc6d0_Value >& al ) :
+	allocator( al ), _Head( _Buynode() ), _Size( 0 )
+{
+}
+
+// The library's insert of one element (<list>), for that list; 0x006d4130 copies the element.
+// HYPOTHESIS: one instruction is scheduled differently: the original saves this (mov edi, ecx)
+// after it has pushed the size for operator new, this build before.
+// FUNCTION: STARFLEETOP 0x006dc700
+std::list< fn_006dc6d0_Value >::iterator std::list< fn_006dc6d0_Value >::insert( iterator _P, const fn_006dc6d0_Value& _X )
+{
+	// MATCH-ONLY: _Buynode( _S, _Acc::_Prev( _S ) ) spelled out; the original has no test of its
+	// first argument here, and VC6 keeps one when the call is written.
+	_Nodeptr _S = _P._Mynode();
+	_Nodeptr _Parg = _Acc::_Prev( _S );
+	_Nodeptr _N = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _N ) = _S;
+	_Acc::_Prev( _N ) = _Parg != 0 ? _Parg : _N;
+	_Acc::_Prev( _S ) = _N;
+	_S = _Acc::_Prev( _S );
+	_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+	allocator.construct( &_Acc::_Value( _S ), _X );
+	++_Size;
+	return ( iterator( _S ) );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the two members above; not a function of the
+// original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc6d0( const std::allocator< fn_006dc6d0_Value >& al, const fn_006dc6d0_Value& value )
+{
+	std::list< fn_006dc6d0_Value >* l = new std::list< fn_006dc6d0_Value >( al );
+	l->insert( l->begin(), value );
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: what this counted pointer points at; only its count is used.
+class fn_006dc760_Value;
+
+// The counted pointer's constructor from a raw pointer.
+// FUNCTION: STARFLEETOP 0x006dc760
+WONAPI::SmartPtr< fn_006dc760_Value >::SmartPtr( fn_006dc760_Value* value ) :
+	m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
+{
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc760( fn_006dc760_Value* value )
+{
+	new WONAPI::SmartPtr< fn_006dc760_Value >( value );
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the tree 0x006dc870 erases one element of, as the one of 0x006dd420.
 // MATCH-ONLY: its iterator's _Inc, by the copy the original calls.
@@ -488,6 +574,35 @@ public:
 	fn_006dced0_node* _Ptr;
 };
 
+// HYPOTHESIS: the element of a list whose nodes are 0x10 bytes; its class is not known.
+struct fn_006dcea0_Value
+{
+	char	field_0[8];
+};
+
+// FUNCTION: STARFLEETOP 0x006dcea0
+std::list< fn_006dcea0_Value >::_Nodeptr std::list< fn_006dcea0_Value >::_Buynode( _Nodeptr _Narg, _Nodeptr _Parg )
+{
+	_Nodeptr _S = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+	_Acc::_Next( _S ) = _Narg != 0 ? _Narg : _S;
+	_Acc::_Prev( _S ) = _Parg != 0 ? _Parg : _S;
+	return ( _S );
+}
+
+// MATCH-ONLY: exists only to make this unit emit the member above; not a function of the original.
+class fn_emit_006dcea0_list : public std::list< fn_006dcea0_Value >
+{
+public:
+	void fn_emit_006dcea0();
+};
+
+#pragma inline_depth( 0 )
+void fn_emit_006dcea0_list::fn_emit_006dcea0()
+{
+	_Buynode( 0, 0 );
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x006dced0
 void fn_006dced0_owner::fn_006dced0()
 {
@@ -506,4 +621,28 @@ void fn_006dced0_owner::fn_006dced0()
 		if (_Ptr->_Right != y)
 			_Ptr = y;
 	}
+}
+
+// The traits' copy of that string copy, character by character.
+// FUNCTION: STARFLEETOP 0x006dcf20
+char* fn_006dcf20( char* _U, const char* _V, unsigned int _N )
+{
+	char* _S = _U;
+	for ( ; 0 < _N; --_N, ++_U, ++_V )
+		*_U = *_V;
+	return ( _S );
+}
+
+// The traits' move of that string copy.
+// FUNCTION: STARFLEETOP 0x006dcf50
+char* fn_006dcf50( char* _U, const char* _V, unsigned int _N )
+{
+	char* _S = _U;
+	if ( _V < _U && _U < _V + _N )
+		for ( _U += _N, _V += _N; 0 < _N; --_N )
+			*--_U = *--_V;
+	else
+		for ( ; 0 < _N; --_N, ++_U, ++_V )
+			*_U = *_V;
+	return ( _S );
 }
