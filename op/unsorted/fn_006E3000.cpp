@@ -226,6 +226,9 @@ void tObject_006e3240::FUN_006e3270()
 	FUN_006e3240();
 }
 
+// HYPOTHESIS: not exact: the original stores the size in param_1's stack slot and jumps to
+// 0x006e3320, VC6 here pushes it and calls. Same bytes with param_1 reused for the size, with an
+// unsigned long parameter, with throw(), and with both functions returning int.
 // FUNCTION: STARFLEETOP 0x006e32f0
 void tObject_006e3240::FUN_006e32f0(int param_1)
 {
@@ -266,6 +269,9 @@ void tObject_006e3240::FUN_006e3390(int param_1)
 	m0c += param_1;
 }
 
+// HYPOTHESIS: not exact: the original pushes the argument before it copies this to ebx, VC6 here
+// after. Same bytes with a local for the target, char_traits::copy, an unsigned long length,
+// throw() and an int return.
 // FUNCTION: STARFLEETOP 0x006e33b0
 void tObject_006e3240::FUN_006e33b0(const void* param_1, int param_2)
 {
@@ -329,6 +335,8 @@ void tObject_006e3240::FUN_006e34c0(const std::wstring& param_1, unsigned char p
 	FUN_006e33b0(param_1.c_str(), param_1.size() * 2);
 }
 
+// HYPOTHESIS: not exact: the original loads the length before it saves esi, VC6 here after. Same
+// bytes with a local for the length and with the changes listed at 0x006e33b0.
 // FUNCTION: STARFLEETOP 0x006e3500
 void tObject_006e3240::FUN_006e3500(int param_1, const void* param_2, int param_3)
 {
@@ -346,14 +354,6 @@ void tObject_006e3240::FUN_006e3550(int param_1, unsigned short param_2)
 {
 	FUN_006e3500(param_1, &param_2, 2);
 }
-
-
-
-
-
-
-
-
 
 
 
