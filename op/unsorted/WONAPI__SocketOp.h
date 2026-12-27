@@ -106,6 +106,9 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 	{
 	public:
 		SocketOp( long param_1 );	// 0x005d7fc3
+#ifdef WONAPI_SOCKETOP_INLINE_CONSTRUCTOR	// MATCH-ONLY: keeps a copy of 0x005d7d05 out of that unit
+		virtual ~SocketOp();
+#endif
 
 	protected:
 		// HYPOTHESIS: the types and meaning of the members; only the constructor's stores are known.
@@ -115,6 +118,21 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 		bool field_50[ 3 ];
 	};
 }
+
+#ifdef WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+// MATCH-ONLY: 0x006db040 expands the constructor that 0x005d7ed9 calls; only a unit that sets the
+// switch sees this body.
+inline WONAPI::SocketOp::SocketOp( long param_1 ) :
+	field_3c( false ),
+	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
+{
+	for( int i = 0; i < 3; i++ )
+	{
+		field_50[ i ] = false;
+		field_40[ i ] = -1;
+	}
+}
+#endif
 
 // 0x005d7ed9 expands the constructor and allocates 0x68 bytes.
 // HYPOTHESIS: the parameters' names and order; the two flags' meaning is not known.
@@ -128,6 +146,9 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 			field_50[ 1 ] = true;
 			field_50[ 2 ] = true;
 		}
+#ifdef WONAPI_SOCKETOP_INLINE_CONSTRUCTOR	// MATCH-ONLY: as in SocketOp
+		virtual ~ConnectOp();
+#endif
 
 	private:
 		fn_006cf290_object field_54;

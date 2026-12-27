@@ -9,24 +9,24 @@
 #include "unsorted/fn_006de330_type.h"
 #include "unsorted/fn_006de350_type.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006de910_owner
-{
-public:
-	void fn_006de910(int a1, int a2, int a3);
-	unsigned int fn_006de940();
-	unsigned int fn_006de970();
-	unsigned int fn_006de9a0();
-	void fn_006de9d0(fn_006de910_owner* other);
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006de910_owner.h"
 
-	char	pad00[0x2c];
-	int	m_2c;
-	char	pad30[0x60];
-	// HYPOTHESIS: unsigned, from the compare in 0x006de940 and 0x006de970
-	unsigned int	m_90;
-	unsigned int	m_94;
-	int	m_98;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a deleting destructor written out, as its callers name it.
 // FUNCTION: STARFLEETOP 0x006de330
@@ -92,23 +92,23 @@ void fn_006de910_owner::fn_006de9d0(fn_006de910_owner* other)
 	fn_006de910(other->m_90, other->m_94, other->m_98);
 }
 
-// The class held at 0x80 is in this header; empty lines keep the line numbers.
-#include "unsorted/fn_006d0110_owner.h"
+// The class is in this header; empty lines keep the line numbers.
+#include "unsorted/fn_006deec0_owner.h"
 
 
 
 
 
-// HYPOTHESIS: the owner of 0x006deec0 is unknown; the offset 0x80 is the only evidence.
-class fn_006deec0_owner
-{
-public:
-	void fn_006deec0(int a1, int a2);
-	int fn_006e13f0(int a1, int a2);
 
-	char	pad00[0x80];
-	fn_006d0110_owner*	m_80;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006deec0
 void fn_006deec0_owner::fn_006deec0(int a1, int a2)
