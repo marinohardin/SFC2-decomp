@@ -223,6 +223,122 @@ void fn_0072b510_Tree::fn_0072b510(fn_0072b510_Node* node)
     }
 }
 
+#include "unsorted/fn_0072a810_tree.h"
+
+// MATCH-ONLY: the library's rotations, which the original expanded in the insert below.
+static inline void fn_0072b550_Lrotate( fn_0072a810_tree* tree, fn_0072be30_Node* x )
+{
+	fn_0072be30_Node* y = x->right;
+	x->right = y->left;
+	if ( y->left != tree->_Nil )
+		y->left->parent = x;
+	y->parent = x->parent;
+	if ( x == tree->_Root() )
+		tree->_Root() = y;
+	else if ( x == x->parent->left )
+		x->parent->left = y;
+	else
+		x->parent->right = y;
+	y->left = x;
+	x->parent = y;
+}
+
+static inline void fn_0072b550_Rrotate( fn_0072a810_tree* tree, fn_0072be30_Node* x )
+{
+	fn_0072be30_Node* y = x->left;
+	x->left = y->right;
+	if ( y->right != tree->_Nil )
+		y->right->parent = x;
+	y->parent = x->parent;
+	if ( x == tree->_Root() )
+		tree->_Root() = y;
+	else if ( x == x->parent->right )
+		x->parent->right = y;
+	else
+		x->parent->left = y;
+	y->right = x;
+	x->parent = y;
+}
+
+// The library's _Insert( x, y, value ), with _Buynode and the rotations expanded.
+// FUNCTION: STARFLEETOP 0x0072b550
+fn_0072be30_Iterator fn_0072a810_tree::fn_0072b550( fn_0072be30_Node* _X, fn_0072be30_Node* _Y, const iAddresses::value_type& _V )
+{
+	fn_0072be30_Node* _Z = (fn_0072be30_Node*)operator new( sizeof( fn_0072be30_Node ) );
+	_Parent( _Z ) = _Y;
+	_Color( _Z ) = _Red;
+	_Z->isnil = false;
+	_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+	fn_0072d010( _Z->value, _V );
+	++_Size;
+	if ( _Y == _Head || _X != _Nil || key_compare( _Key( _V ), _Key( _Y ) ) )
+	{
+		_Left( _Y ) = _Z;
+		if ( _Y == _Head )
+		{
+			_Root() = _Z;
+			_Rmost() = _Z;
+		}
+		else if ( _Y == _Lmost() )
+			_Lmost() = _Z;
+	}
+	else
+	{
+		_Right( _Y ) = _Z;
+		if ( _Y == _Rmost() )
+			_Rmost() = _Z;
+	}
+	for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+		if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+		{
+			_Y = _Right( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Right( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					fn_0072b550_Lrotate( this, _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				fn_0072b550_Rrotate( this, _Parent( _Parent( _X ) ) );
+			}
+		}
+		else
+		{
+			_Y = _Left( _Parent( _Parent( _X ) ) );
+			if ( _Color( _Y ) == _Red )
+			{
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Y ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				_X = _Parent( _Parent( _X ) );
+			}
+			else
+			{
+				if ( _X == _Left( _Parent( _X ) ) )
+				{
+					_X = _Parent( _X );
+					fn_0072b550_Rrotate( this, _X );
+				}
+				_Color( _Parent( _X ) ) = _Black;
+				_Color( _Parent( _Parent( _X ) ) ) = _Red;
+				fn_0072b550_Lrotate( this, _Parent( _Parent( _X ) ) );
+			}
+		}
+	_Color( _Root() ) = _Black;
+	fn_0072be30_Iterator _Ans;
+	_Ans.node = _Z;
+	return _Ans;
+}
+
 #include "unsorted/fn_0072bba0_Tree.h"
 
 #include "unsorted/fn_0072b7c0_tree.h"
