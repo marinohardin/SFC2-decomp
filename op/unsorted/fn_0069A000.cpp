@@ -10,6 +10,7 @@
 
 #include "unsorted/tApplication.h"
 #include "unsorted/tDMPEvt.h"
+#include "unsorted/tMyApp.h"
 
 // HYPOTHESIS: the value this accessor answers lives in a global, not in the application object.
 extern int g_00c69d08;
@@ -355,6 +356,56 @@ void fn_0069aa10(int param_1)
 	throw param_1;
 }
 
+extern int g_00c69fd4;	// HYPOTHESIS: the window's GWL_ID value while it has its frame
+
+// Gives the window its frame and menu, or takes both away.
+// HYPOTHESIS: the original keeps the style in edi and the menu flag in esi, here they are the other
+// way round; every other byte agrees.
+// FUNCTION: STARFLEETOP 0x0069aa30
+void tMyApp::fn_0069aa30(bool param_1)
+{
+	if ( !g_00c69d08 )
+		return;
+
+	RECT rect;
+	BOOL menu;
+	DWORD style;
+	if ( param_1 )
+	{
+		if ( !GetMenu( (HWND)g_00c69d08 ) && g_00c69fc4 )
+		{
+			SetMenu( (HWND)g_00c69d08, g_00c69fc4 );
+			DrawMenuBar( (HWND)g_00c69d08 );
+		}
+		style = g_00c69fe8;
+		menu = g_00c69fc4 != NULL;
+		SetWindowLong( (HWND)g_00c69d08, GWL_STYLE, style );
+		SetWindowLong( (HWND)g_00c69d08, GWL_ID, g_00c69fd4 );
+	}
+	else
+	{
+		if ( GetMenu( (HWND)g_00c69d08 ) )
+		{
+			SetMenu( (HWND)g_00c69d08, NULL );
+			DrawMenuBar( (HWND)g_00c69d08 );
+		}
+		style = WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
+		menu = FALSE;
+		SetWindowLong( (HWND)g_00c69d08, GWL_STYLE, style );
+		SetWindowLong( (HWND)g_00c69d08, GWL_ID, 0 );
+	}
+
+	rect.left = 0;
+	rect.top = 0;
+	rect.right = g_00c69fc0;
+	rect.bottom = g_00c69fc8;
+	AdjustWindowRect( &rect, style, menu );
+	// The original passes top and left in this order; SWP_NOMOVE ignores both.
+	SetWindowPos( (HWND)g_00c69d08, NULL, rect.top, rect.left, rect.right - rect.left, rect.bottom - rect.top,
+		SWP_NOMOVE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW );
+	PostMessage( (HWND)g_00c69d08, WM_NCPAINT, 0, 0 );
+}
+
 // The last argument is not used.
 // FUNCTION: STARFLEETOP 0x0069ab80
 unsigned char tDMPEvt::mGetLocalMousePos(int *x, int *y, void *a, void *b)
@@ -388,6 +439,55 @@ bool fn_0069ac10()
 bool fn_0069ac30()
 {
 	return GetKeyState(VK_SHIFT) < 0;
+}
+
+// Answers whether the key of a key code is down; the codes are those 0x0069a230 gives.
+// FUNCTION: STARFLEETOP 0x0069ac50
+char fn_0069ac50(unsigned int param_1)
+{
+	int key = param_1;
+
+	if ( key >= 0x10a && key <= 0x115 )
+		return GetKeyState( key - 0x9a ) < 0;
+
+	switch ( key )
+	{
+		case 0x100:	key = VK_PRIOR;		break;
+		case 0x101:	key = VK_NEXT;		break;
+		case 0x102:	key = VK_END;		break;
+		case 0x103:	key = VK_HOME;		break;
+		case 0x104:	key = VK_LEFT;		break;
+		case 0x105:	key = VK_UP;		break;
+		case 0x106:	key = VK_RIGHT;		break;
+		case 0x107:	key = VK_DOWN;		break;
+		case 0x108:	key = VK_INSERT;	break;
+		case 0x109:	key = VK_DELETE;	break;
+		case 0x116:	key = VK_SHIFT;		break;
+		case 0x117:	key = VK_CONTROL;	break;
+		case 0x118:	key = VK_MENU;		break;
+		case 0x119:	key = VK_CAPITAL;	break;
+		case 0x11a:	key = VK_SCROLL;	break;
+		case 0x11b:	key = VK_PAUSE;		break;
+		case 0x11c:	key = VK_NUMPAD0;	break;
+		case 0x11d:	key = VK_NUMPAD1;	break;
+		case 0x11e:	key = VK_NUMPAD2;	break;
+		case 0x11f:	key = VK_NUMPAD3;	break;
+		case 0x120:	key = VK_NUMPAD4;	break;
+		case 0x121:	key = VK_NUMPAD5;	break;
+		case 0x122:	key = VK_NUMPAD6;	break;
+		case 0x123:	key = VK_NUMPAD7;	break;
+		case 0x124:	key = VK_NUMPAD8;	break;
+		case 0x125:	key = VK_NUMPAD9;	break;
+		case 0x127:	key = VK_MULTIPLY;	break;
+		case 0x128:	key = VK_ADD;		break;
+		case 0x129:	key = VK_SUBTRACT;	break;
+		case 0x12a:	key = VK_DECIMAL;	break;
+		case 0x12b:	key = VK_DIVIDE;	break;
+		case 0x126:	key = VK_NUMLOCK;	break;
+		default:
+			return GetKeyState( VkKeyScan( key ) ) < 0;
+	}
+	return GetKeyState( key ) < 0;
 }
 
 // The tangent of every angle, 0x2000 to the full circle.
