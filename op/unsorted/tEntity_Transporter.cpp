@@ -31,6 +31,24 @@
 
 
 
+class fn_00508076_object;
+fn_00508076_object* fn_00508076(float aValue);
+
+extern const double g_00797390;
+extern const double g_00797398;
+extern double g_00c7c148;    // HYPOTHESIS: the current time
+
+// FUNCTION: STARFLEETOP 0x0041beee
+tEntity_Transporter::tEntity_Transporter(tID aID, tID aOtherID)
+	: field_0x90((tFx_Transporter *)fn_00508076((float)(g_00797398 * g_00797390))),
+	  field_0x98(true),
+	  field_0x9c(aOtherID),
+	  field_0xac(aID)
+{
+	fClassification |= 0x80;
+	*(double *)field_0x88 = g_00c7c148;
+}
+
 // FUNCTION: STARFLEETOP 0x0041bf64
 int tEntity_Transporter::vfunction18()
 {

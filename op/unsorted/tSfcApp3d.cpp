@@ -741,6 +741,34 @@ void tSfcApp3d::vfunction6()
 	}
 }
 
+#include "unsorted/fn_005da4a0_owner.h"
+#include "unsorted/tScrollText_Base.h"
+
+extern tScrollText_Base *g_0096908c;
+// HYPOTHESIS: the time of the last screenshot.
+extern unsigned long g_00898b7c;
+extern const char g_00795968[];
+
+// Allows one screenshot each five seconds while 0x005da4a0 reports true, and asks the settings
+// once whether screenshots are on.
+// FUNCTION: STARFLEETOP 0x0040b539
+bool tSfcApp3d::fn_0040b539()
+{
+	unsigned long now = GetTickCount();
+	if (((fn_005da4a0_owner &)g_0090bf18).fn_005da4a0() && now - g_00898b7c < 5000) {
+		g_0096908c->vfunction7("Only one screenshot is allowed every five seconds.", (long)g_00795968);
+		return false;
+	}
+	g_00898b7c = now;
+	if (m_field1C < 0) {
+		m_field1C = g_p008cc580->vfunction5("Debug", "ScreenShot", 1) != 0;
+	}
+	if (m_field1C != 0) {
+		m_field1A = true;
+	}
+	return m_field1A;
+}
+
 void fn_00469ef9(unsigned int);
 
 // FUNCTION: STARFLEETOP 0x0040b5b5

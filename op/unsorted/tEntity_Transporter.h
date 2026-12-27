@@ -16,14 +16,21 @@ public:
 	// HYPOTHESIS: the ID of the entity that sends, and the point it sends to; from the call
 	// in 0x004182dd.
 	tEntity_Transporter(tID aID, tPoint3 aPoint);
+	// HYPOTHESIS: 0x0041beee pops two words, so it takes two IDs; the names are not known.
+	tEntity_Transporter(tID aID, tID aOtherID);
 	virtual ~tEntity_Transporter();
 	virtual int vfunction18();
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 
 	char field_0x88[8];
 	tFx_Transporter *field_0x90;
-	// HYPOTHESIS: not identified; 0x004182dd allocates 0xb0 bytes for the object.
-	char field_0x94[0x1c];
+	// HYPOTHESIS: the members from here are read from 0x0041beee's stores; 0x004182dd allocates
+	// 0xb0 bytes for the object.
+	char field_0x94[4];
+	bool field_0x98;
+	tID field_0x9c;
+	char field_0xa0[0xc];
+	tID field_0xac;
 };
 
 #endif	// tEntity_Transporter_h
