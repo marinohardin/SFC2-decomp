@@ -495,3 +495,195 @@ void fn_006d5a60_owner::fn_006d5a60( tObject_006e3240& buffer, const std::basic_
 	}
 	buffer.FUN_006e3530( where, count );
 }
+
+#include "unsorted/fn_006dc5c0_tree.h"
+#include "unsorted/fn_006dce50_owner.h"
+#include "unsorted/fn_006dced0_owner.h"
+
+// HYPOTHESIS: what the first map's node holds: a name, a counted byte block and whether the block
+// is to be written. The members between are not known.
+struct fn_006d5c50_value1
+{
+	std::wstring name;
+	char m_10[ 0x20 - 0x10 ];
+	WONAPI::SmartPtr< fn_0046de63_Object > field_20;
+	bool field_24;
+};
+
+// MATCH-ONLY: the shared tree's iterator, read as the first map's.
+inline fn_006d5c50_value1& fn_006d5c50_at( const fn_006dc5c0_tree::iterator& where )
+{
+	return *reinterpret_cast< fn_006d5c50_value1* >( reinterpret_cast< fn_006dce50_node* >( where._Mynode() )->value );
+}
+
+// HYPOTHESIS: the same for the second map.
+struct fn_006d5c50_value2
+{
+	std::wstring name;
+	char m_10[ 0x20 - 0x10 ];
+	fn_006d4b60_ref< fn_0046de63_Object > field_20;
+};
+
+// HYPOTHESIS: the node of the third map, from a name to a second string.
+struct fn_006d5c50_node
+{
+	fn_006d5c50_node* _Left;
+	fn_006d5c50_node* _Parent;
+	fn_006d5c50_node* _Right;
+	std::wstring name;
+	std::wstring field_1c;
+	char _Color;
+	bool _Isnil;
+};
+
+// MATCH-ONLY: the library's iterator, whose step tests for a right child first, as in
+// fn_006d5300_iterator.
+class fn_006d5c50_iterator
+{
+public:
+	fn_006d5c50_iterator( fn_006d5c50_node* node ) : _Ptr( node ) {}
+	fn_006d5c50_node* operator->() const { return _Ptr; }
+	bool operator!=( const fn_006d5c50_iterator& other ) const { return _Ptr != other._Ptr; }
+	void operator++()
+	{
+		if ( !_Ptr->_Right->_Isnil )
+		{
+			fn_006d5c50_node* x = _Ptr->_Right;
+			while ( !x->_Left->_Isnil )
+				x = x->_Left;
+			_Ptr = x;
+		}
+		else
+		{
+			fn_006d5c50_node* y;
+			while ( _Ptr == ( y = _Ptr->_Parent )->_Right )
+				_Ptr = y;
+			if ( _Ptr->_Right != y )
+				_Ptr = y;
+		}
+	}
+
+	fn_006d5c50_node* _Ptr;
+};
+
+// MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
+typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > fn_006d5c50_map;
+
+// MATCH-ONLY: calls that begin() through a pointer to the member, or VC6 expands it; the place for the
+// iterator it returns is written as the argument it is in the code, or VC6 adds a copy.
+inline void fn_006d5c50_begin( fn_006d5c50_map& map, fn_006dc5c0_tree::iterator* result )
+{
+	typedef fn_006dc5c0_tree::iterator (fn_006dc5c0_tree::*iBegin)();
+	typedef fn_006dc5c0_tree::iterator* (fn_006dc5c0_tree::*iBeginAt)( fn_006dc5c0_tree::iterator* );
+	iBeginAt begin = reinterpret_cast< iBeginAt >( static_cast< iBegin >( &fn_006dc5c0_tree::begin ) );
+	( reinterpret_cast< fn_006dc5c0_tree& >( map ).*begin )( result );
+}
+
+// HYPOTHESIS: a class with a lock, three maps and a list. Whether it is the class of the functions
+// above is not known; only the lock at +8 is the same.
+class fn_006d5c50_owner
+{
+public:
+	void fn_006d5c50( tObject_006e3240& buffer );
+	void fn_006d6320( tObject_006e3240& buffer );	// writes the list
+
+	char m_00[ 0x8 ];
+	CRITICAL_SECTION field_08;
+	char m_20[ 0x90 - 0x20 ];
+	fn_006d5c50_map field_90;
+	char m_a4[ 0xac - 0xa4 ];
+	unsigned int field_ac;	// the list's size
+	char m_b0[ 0xb4 - 0xb0 ];
+	fn_006dced0_node* field_b4;	// the second map's head node
+	char m_b8[ 0xc8 - 0xb8 ];
+	fn_006d5c50_node* field_c8;	// the third map's head node
+};
+
+// Writes the number and the names of the first map, then a counted sequence of tagged records: the
+// blocks of the first two maps, the list, and the strings of the third map.
+// HYPOTHESIS: not exact by one reference only, as 0x006d5a60: the instructions are the original's, but
+// the scorer knows the callee 0x006e33f0 under a library's name as well as under the claimed one.
+// FUNCTION: STARFLEETOP 0x006d5c50
+void fn_006d5c50_owner::fn_006d5c50( tObject_006e3240& buffer )
+{
+	fn_006e0530_lock lock( &field_08 );
+	buffer.FUN_006e33f0( 0 );
+	buffer.FUN_006e33f0( field_90.size() );
+	fn_006dc5c0_tree::iterator i;
+	fn_006d5c50_begin( field_90, &i );
+	for( ; i != field_90.end(); reinterpret_cast< fn_006dce50_owner& >( i ).fn_006dce50() )
+		buffer.FUN_006e34c0( fn_006d5c50_at( i ).name, 2 );
+
+	int where = buffer.m0c;
+	buffer.FUN_006e3390( 2 );
+	int count = 0;
+	fn_006dc5c0_tree::iterator first;
+	fn_006d5c50_begin( field_90, &first );
+	for( i = first; i != field_90.end(); reinterpret_cast< fn_006dce50_owner& >( i ).fn_006dce50() )
+	{
+		if( fn_006d5c50_at( i ).field_24 )
+		{
+			WONAPI::SmartPtr< fn_0046de63_Object > held( fn_006d5c50_at( i ).field_20.get() );
+			tObject_006e15b0* block = reinterpret_cast< tObject_006e15b0* >( held.get() );
+			if( block )
+			{
+				buffer.FUN_006e33f0( 1 );
+				buffer.FUN_006e3420( fn_006d5c50_at( i ).name.size() * 2 + 2 + block->m0c );
+				buffer.FUN_006e34c0( fn_006d5c50_at( i ).name, 2 );
+				buffer.FUN_006e33b0( block->m08, block->m0c );
+				count++;
+			}
+		}
+	}
+
+	fn_006dced0_owner j;
+	j._Ptr = field_b4->_Left;
+	while( j._Ptr != field_b4 )
+	{
+		fn_006d4b60_ref< fn_0046de63_Object > held( reinterpret_cast< fn_006d5c50_value2* >( j._Ptr->value )->field_20 );
+		tObject_006e15b0* block = reinterpret_cast< tObject_006e15b0* >( held.get() );
+		if( block )
+		{
+			buffer.FUN_006e33f0( 7 );
+			buffer.FUN_006e3420( reinterpret_cast< fn_006d5c50_value2* >( j._Ptr->value )->name.size() * 2 + 6 + block->m0c );
+			buffer.FUN_006e34c0( reinterpret_cast< fn_006d5c50_value2* >( j._Ptr->value )->name, 2 );
+			buffer.FUN_006e3430( 0 );
+			buffer.FUN_006e33b0( block->m08, block->m0c );
+			count++;
+		}
+		j.fn_006dced0();
+	}
+
+	if( field_ac > 0 )
+	{
+		buffer.FUN_006e33f0( 6 );
+		int start = buffer.m0c;
+		buffer.FUN_006e3390( 2 );
+		fn_006d6320( buffer );
+		buffer.FUN_006e3550( start, buffer.m0c - start - 2 );
+		count++;
+	}
+
+	for( fn_006d5c50_iterator k = field_c8->_Left; k._Ptr != field_c8; ++k )
+	{
+		const std::wstring& name = k->name;
+		const std::wstring& value = k->field_1c;
+		buffer.FUN_006e33f0( 4 );
+		int start = buffer.m0c;
+		buffer.FUN_006e3390( 2 );
+		buffer.FUN_006e34c0( name, 2 );
+		buffer.FUN_006e3550( start, buffer.m0c - start - 2 );
+		count++;
+		if( value.size() != 0 )
+		{
+			buffer.FUN_006e33f0( 3 );
+			int start = buffer.m0c;
+			buffer.FUN_006e3390( 2 );
+			buffer.FUN_006e34c0( name, 2 );
+			buffer.FUN_006e34c0( value, 2 );
+			buffer.FUN_006e3550( start, buffer.m0c - start - 2 );
+			count++;
+		}
+	}
+	buffer.FUN_006e3550( where, count );
+}

@@ -430,24 +430,24 @@ void fn_006dce00_owner::fn_006dce00()
 	}
 }
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dce50_node
-{
-	fn_006dce50_node* _Left;
-	fn_006dce50_node* _Parent;
-	fn_006dce50_node* _Right;
-	char value[0x48];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dce50_owner.h"
+// The declaration is in that header; the blank lines keep this unit's line numbers.
 
-class fn_006dce50_owner
-{
-public:
-	void fn_006dce50();
 
-	fn_006dce50_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dce50
 void fn_006dce50_owner::fn_006dce50()
@@ -469,24 +469,24 @@ void fn_006dce50_owner::fn_006dce50()
 	}
 }
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dced0_node
-{
-	fn_006dced0_node* _Left;
-	fn_006dced0_node* _Parent;
-	fn_006dced0_node* _Right;
-	char value[0x28];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dced0_owner.h"
+// The declaration is in that header; the blank lines keep this unit's line numbers.
 
-class fn_006dced0_owner
-{
-public:
-	void fn_006dced0();
 
-	fn_006dced0_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dced0
 void fn_006dced0_owner::fn_006dced0()
