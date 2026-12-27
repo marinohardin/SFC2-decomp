@@ -7,6 +7,21 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/fn_005430ad_owner.h"
 
+// HYPOTHESIS: the owner is unknown; only the string at +0x10 is evidence. This is the destructor that only destroys the
+// string.
+class fn_0056e863_owner
+{
+public:
+	~fn_0056e863_owner();
+	char m_00[0x10];
+	std::string m_10;
+};
+
+// FUNCTION: STARFLEETOP 0x0056e863
+fn_0056e863_owner::~fn_0056e863_owner()
+{
+}
+
 // HYPOTHESIS: fn_00543bdd is tServCharacter's; it is claimed on fn_005430ad_owner, the
 // placeholder class unsorted/fn_00543000.cpp gives the same record, so the character is cast.
 // FUNCTION: STARFLEETOP 0x0056ed17

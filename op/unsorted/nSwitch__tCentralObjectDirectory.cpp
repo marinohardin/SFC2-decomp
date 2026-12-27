@@ -62,3 +62,13 @@ tCentralObjectDirectory* tCentralObjectDirectory::scalar_deleting_destructor( un
 }
 
 };
+
+namespace nSwitch
+{
+
+// FUNCTION: STARFLEETOP 0x00722920
+tCentralObjectDirectory::~tCentralObjectDirectory()
+{
+}
+
+};

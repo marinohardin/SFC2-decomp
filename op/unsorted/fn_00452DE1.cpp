@@ -43,6 +43,22 @@ tStoresState::tFighterInfo::tFighterInfo( const tFighterInfo& other )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00452ea6
+void fn_00452ea6()
+{
+}
+
+extern "C" int atexit( void (*func)( void ) );
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00452eb3 is not defined in a unit yet.
+void fn_00452eb3();
+
+// FUNCTION: STARFLEETOP 0x00452ea7
+void fn_00452ea7()
+{
+	atexit( fn_00452eb3 );
+}
+
 // HYPOTHESIS: the callee pops its arguments; __stdcall, or a member that does not read this
 // FUNCTION: STARFLEETOP 0x00452ebd
 long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def)
