@@ -363,6 +363,127 @@ fn_005d9441_tree::iterator fn_005d9441_tree::FUN_006e45b0(node *_X, node *_Y, co
 	return (iterator(_Z));
 }
 
+// HYPOTHESIS: the library's _Init (<xtree>) of the second tree; no caller is known, the node
+// layout is the evidence.
+// HYPOTHESIS: not exact: the original pushes the first node's size before this goes to esi, here
+// after, as 0x006e4360. The allocation written out in place of _Buynode: the same.
+// FUNCTION: STARFLEETOP 0x006e4800
+void fn_005d9441_tree::fn_006e4800()
+{
+	_Nil = _Buynode(0, _Black);
+	_Nil->_Isnil = 1;
+	_Left(_Nil) = 0, _Right(_Nil) = 0;
+	_Head = _Buynode(_Nil, _Red);
+	_Left(_Head) = _Head, _Right(_Head) = _Head;
+	_Size = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x006e4860
+void FUN_006e4860(fn_005d9441_tree::value_type *_P, const fn_005d9441_tree::value_type& _V)
+{
+	new ((void *)_P) fn_005d9441_tree::value_type(_V);
+}
+
+// HYPOTHESIS: the class is unknown; only the offsets and sizes written are known.
+class fn_006e48d0_object
+{
+public:
+	void fn_006e48d0();
+
+	char field_00[0x8c];
+	char field_8c;
+	char pad8d[0x0b];
+	long field_98;
+	char pad9c[0x40];
+	short field_dc;
+	char padde[0x02];
+	long field_e0;
+	char pade4[0x04];
+	char field_e8;
+};
+
+// FUNCTION: STARFLEETOP 0x006e48d0
+void fn_006e48d0_object::fn_006e48d0()
+{
+	field_8c = 2;
+	field_dc = 0;
+	field_e0 = 0;
+	field_e8 = 1;
+	field_98 = -1;
+}
+
+#include "unsorted/fn_0046de63_Object.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_005d90f6_section.h"
+#include "unsorted/fn_005d9200_object.h"
+
+// HYPOTHESIS: the value a node of the first tree points to, as 0x005d9200 deletes it: a counted
+// pointer.
+class fn_006e4af0_value
+{
+public:
+	~fn_006e4af0_value()
+	{
+		if ( field_00 )
+			field_00->fn_0046de63();
+	}
+
+	fn_0046de63_Object *field_00;
+};
+
+// HYPOTHESIS: the first tree of fn_005d9200_object.
+// MATCH-ONLY: with its destructor (0x005d9281) inline, which the original expanded here.
+struct fn_006e4af0_tree
+{
+	~fn_006e4af0_tree()
+	{
+		( (fn_005d9281_tree *)this )->fn_005d9329( ( (fn_005d9281_tree *)this )->begin(), ( (fn_005d9281_tree *)this )->end() );
+		operator delete( head );
+		head = 0, size = 0;
+		operator delete( nil );
+		nil = 0;
+	}
+	fn_0052e144_Iterator begin() { return fn_0052e144_Iterator( head->left ); }
+	fn_0052e144_Iterator end() { return fn_0052e144_Iterator( head ); }
+
+	char field_00[ 0x04 ];
+	fn_0052e144_Node *head;
+	fn_0052e144_Node *nil;
+	char field_0c[ 0x04 ];
+	long size;
+};
+
+// HYPOTHESIS: fn_005d9200_object.
+// MATCH-ONLY: with its destructor (0x005d9200) inline, which the original expanded here.
+class fn_006e4af0_trees
+{
+public:
+	~fn_006e4af0_trees()
+	{
+		for ( fn_0052e144_Iterator it = field_00.begin(); it.ptr != field_00.end().ptr; it.fn_0052e144() )
+			delete (fn_006e4af0_value *)it.ptr->value.m_04;
+	}
+
+	fn_006e4af0_tree field_00;
+	fn_005d92b9_object field_14;
+};
+
+// HYPOTHESIS: a critical section and the trees it guards, as WONAPI::AsyncOpWithTracker holds them;
+// the original name is not known.
+class fn_006e4af0_object
+{
+public:
+	~fn_006e4af0_object();
+
+	fn_005d90f6_section field_00;
+	fn_006e4af0_trees field_18;
+};
+
+// FUNCTION: STARFLEETOP 0x006e4af0
+fn_006e4af0_object::~fn_006e4af0_object()
+{
+}
+
 #include <string>
 #include "unsorted/fn_006e8520_owner.h"
 #include "unsorted/fn_006dc5c0_tree.h"

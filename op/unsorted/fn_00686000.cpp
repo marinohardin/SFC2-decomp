@@ -52,6 +52,7 @@ typedef nDatabase::tDatabase::tLockInfo **fn_00687860_iterator;
 #include "unsorted/tPushToggle.h"	// tPushBtn
 #include "unsorted/tStaticText.h"
 #include "unsorted/c_tMouseOverBtn_00673ae0_Owner.h"
+#include "unsorted/tListBox_Base.h"	// g_00c69100
 
 extern c_tMouseOverBtn_00673ae0_Owner *g_00c690d0;
 // HYPOTHESIS: their types; 0x00686220 hands both to 0x0068a3d0.
@@ -59,6 +60,13 @@ extern int g_00c69338;
 extern int g_00883600;
 
 int fn_00675ec0( const tString& name );	// defined in unsorted/tCastMgr.cpp
+
+// FUNCTION: STARFLEETOP 0x00686060
+void tControl::fn_00686060()
+{
+	if ( ( field_e0 & 4 ) && g_00c690d0 )
+		g_00c690d0->fn_00673ae0( 0 );
+}
 
 // FUNCTION: STARFLEETOP 0x00686080
 void tControl::vfunction18()
@@ -74,6 +82,47 @@ void tControl::vfunction35( c_tObjBase_Field10 *target )
 	if ( target && ( field_e0 & 4 ) && (void *)target != (void *)g_00c690d0 && g_00c690d0 )
 		g_00c690d0->fn_00673ae0( 0 );
 	tObjBase::vfunction35( target );
+}
+
+// HYPOTHESIS: turns the image ids of one vector into the control's own and loads each.
+static inline void fn_006860f0_load( tControl *control, fn_005717f7_vector &images )
+{
+	for ( void **it = images.m_first; it != images.m_last; ++it )
+	{
+		*it = (void *)control->fn_0067cc50( (int)*it );
+		if ( *it )
+			g_00c69100.fn_006770a0( (int)*it );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006860f0
+void tSpriteCntl::fn_006860f0( class tControl *control )
+{
+	if ( !field_04_1 )
+	{
+		field_04_1 = 1;
+		fn_006860f0_load( control, field_08 );
+		fn_006860f0_load( control, field_18 );
+		fn_006860f0_load( control, field_28 );
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006861a0
+void tSpriteCntl::fn_006861a0()
+{
+	if ( field_04_1 )
+	{
+		void **it;
+		for ( it = field_08.m_first; it != field_08.m_last; ++it )
+			if ( *it )
+				g_00c69100.fn_006773e0( (int)*it );
+		for ( it = field_18.m_first; it != field_18.m_last; ++it )
+			if ( *it )
+				g_00c69100.fn_006773e0( (int)*it );
+		for ( it = field_28.m_first; it != field_28.m_last; ++it )
+			if ( *it )
+				g_00c69100.fn_006773e0( (int)*it );
+	}
 }
 
 // HYPOTHESIS: not exact: the original copies the text's short at +0x38 after the three words at
