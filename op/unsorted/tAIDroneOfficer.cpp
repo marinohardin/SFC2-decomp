@@ -11,10 +11,10 @@
 
 extern tEntityMgr g_008e1060;
 
-struct c_00511881_Field10 : public tObject_00525270
-{
-	unsigned short fn_0052558c();
-};
+#include "unsorted/c_00511881_Field10.h"
+
+
+
 
 struct c_00511881_ShuttleBay : public tShuttleBaySystem
 {
