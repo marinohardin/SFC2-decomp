@@ -12,6 +12,8 @@ class tTypefaceName
 {
 	public:
 		tTypefaceName();
+		// MATCH-ONLY: 0x006210f0, the body ~tgVolume is claimed on; declared, so that no unit emits a copy of it.
+		~tTypefaceName();
 
 		long	field_0;
 		tString	field_4;

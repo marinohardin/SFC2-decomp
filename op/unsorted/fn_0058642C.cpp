@@ -130,7 +130,7 @@ void fn_0058642c_owner::fn_00586503( nAsyncMissionProcedures::tMatchCharacter** 
 void fn_0058642c_owner::fn_00586570( fn_0057727b_callback** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new fn_0057727b_callback( field_d0, this );
+	*out = (fn_0057727b_callback*)new nAsyncMissionProcedures::tChooseMission( field_d0, this );
 }
 
 // FUNCTION: STARFLEETOP 0x005865dd

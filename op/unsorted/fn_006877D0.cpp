@@ -29,8 +29,8 @@ void fn_emit_006877d0( tGenericBitmap *p )
 
 // The class is in unsorted/tDragObject.h; empty lines keep the line numbers.
 #include "unsorted/tDragObject.h"
-
-
+// MATCH-ONLY: the shared empty body of one argument, which is claimed on tApp3dBase.
+class fn_00401038_Object { public: void fn_00401038( tPoint pt ); };
 
 
 
@@ -83,7 +83,7 @@ void tDragObject::vfunction46( tPoint pt )
 		vfunction7( x, y );
 		vfunction49( 1 );
 	}
-	tControl::vfunction46( pt );
+	( (fn_00401038_Object *)this )->fn_00401038( pt );	// tControl's slot 46
 }
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor

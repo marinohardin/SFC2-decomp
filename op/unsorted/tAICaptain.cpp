@@ -242,6 +242,8 @@
 
 
 
+// MATCH-ONLY: the shared empty body of two arguments, which is claimed on tBattles.
+class fn_0054814e_Object { public: void fn_0054814e(int param_1, const char *param_2); };
 // FUNCTION: STARFLEETOP 0x0051dae7
 tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 	: field_0x88(aShipID),
@@ -350,7 +352,7 @@ tAICaptain::tAICaptain(float aParam1, int aParam2, int aParam3, int aShipID)
 		field_0x3600 = 0;
 	}
 
-	fn_0054814e(aParam2, g_0085912c);
+	((fn_0054814e_Object *)this)->fn_0054814e(aParam2, g_0085912c);
 	field_0xb0 = g_0090bef0;
 	field_0x3a40 = 0;
 	field_0x3a44 = 0;
