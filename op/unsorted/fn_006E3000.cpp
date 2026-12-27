@@ -36,7 +36,7 @@ inline tLock_006e3000::~tLock_006e3000()
 #include "unsorted/fn_006dbc40_Value.h"
 // The declaration that stood here is in tObject_006e3000_shared.h, shared with the unit that
 // defines its function; the blank lines keep this unit's line numbers.
-
+#include "unsorted/fn_006e0520_owner.h"
 
 
 
@@ -883,6 +883,31 @@ fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
 fn_005d9441_tree::iterator tObject_006e3c80::FUN_006e3c80(fn_005d9441_tree::iterator _P)
 {
 	return (_Tr.FUN_005d9441(_P));
+}
+
+// HYPOTHESIS: a counted fn_006e0520_owner and a value, built the way a pair is; the class is
+// not known.
+class fn_006e3ca0_pair
+{
+public:
+	fn_006e3ca0_pair(const fn_006e0700_ref& first, const unsigned long& second);
+
+	fn_006e0520_owner* m00;
+	unsigned long m04;
+};
+
+// HYPOTHESIS: takes the reference; inline.
+inline fn_006e0520_owner* fn_006e3ca0_addref(fn_006e0520_owner* owner)
+{
+	::InterlockedIncrement(&owner->mRefCount);
+	return owner;
+}
+
+// FUNCTION: STARFLEETOP 0x006e3ca0
+fn_006e3ca0_pair::fn_006e3ca0_pair(const fn_006e0700_ref& first, const unsigned long& second)
+{
+	m00 = first.mPtr ? fn_006e3ca0_addref(first.mPtr) : 0;
+	m04 = second;
 }
 
 // HYPOTHESIS: insert(iterator, const value_type&) of the timer table, built

@@ -17,14 +17,15 @@ class fn_006e1db0_object
 public:
     fn_006e1db0_object(HKEY root, const std::string &path, bool param_3, bool param_4);
     ~fn_006e1db0_object();
-    char fn_006e22f0(const std::string &name, long data, long size);
+    bool fn_006e22f0(const std::string &name, long data, long size);
     // HYPOTHESIS: reads a named binary value into the counted result; 0 on success.
     long fn_006e2190(const std::string &name, fn_006ee3d0_result *out);
     // HYPOTHESIS: reads the named value into the buffer at +0x1c, sets its size and returns its
     // registry type, 0 when there is none.
     long fn_006e1eb0(const std::string &name, unsigned long *size);
 
-    char m_0x00[0x08];
+    char m_0x00[0x04];
+    HKEY m04;
     char m08;
     char m_0x09[0x13];
     char *m1c; // HYPOTHESIS: the buffer the values are read into
