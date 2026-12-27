@@ -316,8 +316,8 @@ void fn_0057a69e_vector::fn_0057a716(fn_0057a69e_value *where, unsigned int coun
 // so both classes stand in as fn_0057a96e_* types here.
 #include "unsorted/fn_0057a96e_info.h"
 
-class fn_0057a96e_owner {
-};
+#include "unsorted/fn_0057a96e_owner.h"
+
 
 #include "Common/MemberCallback.h"
 
@@ -440,14 +440,14 @@ template<>
 inline tMemberCallback<fn_0057a96e_owner, const nDatabase::tID&>::~tMemberCallback()
 {}
 
-// HYPOTHESIS: 0x0057abc5 constructs a two-pointer range from two references, the shape of
-// std::pair's constructor held out of line; the range type is not identified.
-struct fn_0057abc5_range {
-    fn_0057abc5_range(const nDatabase::tID* const &first, const nDatabase::tID* const &second);
+#include "unsorted/fn_0057abc5_range.h"
+// The struct is in that header; empty lines keep the line numbers.
 
-    const nDatabase::tID* first;
-    const nDatabase::tID* second;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057abc5
 fn_0057abc5_range::fn_0057abc5_range(const nDatabase::tID* const &first, const nDatabase::tID* const &second)

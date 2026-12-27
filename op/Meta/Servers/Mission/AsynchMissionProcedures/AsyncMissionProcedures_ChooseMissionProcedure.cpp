@@ -8,6 +8,7 @@
 #include "Common/Exceptions/BaseException.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
+#include "Common/MemberCallback.h"
 #include "Common/Thread/ThreadPool.h"
 #include "Common/Timer/HeartbeatTimer.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
@@ -20,6 +21,8 @@
 #include "unsorted/fn_0054340c_owner.h"
 #include "unsorted/fn_0055139d_owner.h"
 #include "unsorted/fn_0057a69e_vector.h"
+#include "unsorted/fn_0057a96e_owner.h"
+#include "unsorted/fn_0057abc5_range.h"
 #include "unsorted/fn_0057e0d4_relay.h"
 #include "unsorted/fn_00581aaf_object.h"
 #include "unsorted/fn_00585c60_owner.h"
@@ -27,6 +30,7 @@
 #include "unsorted/fn_005d2a41_Object.h"
 #include "unsorted/fn_005e89fd_layout.h"
 #include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
+#include "unsorted/nStoredProcedureArguments__tClearMissionEvent.h"
 #include "unsorted/nStoredProcedureArguments__tCreateAICharactersRequest__tCreateAICharactersResponse.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
@@ -432,6 +436,81 @@ void nAsyncMissionProcedures::tChooseMission::fn_00579add()
 	}
 }
 
+// The SDK's template destructors, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that need them.
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::~tMemberCallback()
+{}
+
+// Defined in unsorted/fn_0057A000.cpp (0x0057aab3 and 0x0057aad9).
+template< typename tParam, typename tClass >
+tMemberCallback< tClass, tParam > CreateCallback( tClass* object, void (tClass::*func)( tParam result ) );
+template< typename tnRange, typename tnFunction >
+void fn_0057aad9( const tnRange& range, const tnFunction& function );
+
+// HYPOTHESIS: a range made from the whole vector: a pair of its ends.
+// MATCH-ONLY: the other two structs are the same range where the compiler left the pair's
+// constructor out of line (0x0057abc5); the step between them takes the ends by value, which gives
+// the original's order of loads and stores.
+struct fn_00579ca9_range : public std::pair< const nDatabase::tID*, const nDatabase::tID* >
+{
+	fn_00579ca9_range( const std::vector< nDatabase::tID >& ids )
+		: std::pair< const nDatabase::tID*, const nDatabase::tID* >( ids.begin(), ids.end() )
+	{}
+};
+
+struct fn_00579ca9_called_ends : public fn_0057abc5_range
+{
+	fn_00579ca9_called_ends( const nDatabase::tID* first, const nDatabase::tID* last )
+		: fn_0057abc5_range( first, last )
+	{}
+};
+
+struct fn_00579ca9_called_range : public fn_00579ca9_called_ends
+{
+	fn_00579ca9_called_range( const std::vector< nDatabase::tID >& ids )
+		: fn_00579ca9_called_ends( ids.begin(), ids.end() )
+	{}
+};
+
+typedef void (fn_0057a96e_owner::*fn_00579ca9_function)( const nDatabase::tID& id );
+
+// Sends the event that clears the mission of the ID at +0x1d4 and, when the battle has not started,
+// clears the mission lists of other characters (0x00579ed9): those at +0x538 before the teams are
+// assigned, those at +0x548 and +0x558 after.
+// HYPOTHESIS: vfunction5 by its place in the vftable.
+// MATCH-ONLY: the casts reach 0x0057aab3, 0x0057aad9 and 0x0057abc5 under the names the symbol table
+// has: fn_0057a96e_owner is this class, fn_0057abc5_range the pair.
+// FUNCTION: STARFLEETOP 0x00579ca9
+void nAsyncMissionProcedures::tChooseMission::vfunction5()
+{
+	if( field_1d4.IsValid() )
+	{
+		nStoredProcedureArguments::tClearMissionEvent event;
+		event.field_0c = field_1d4;
+		field_1c->fn_00714020( fn_005d27f1()->fn_005d2ff1().Get(), 5, &event );
+	}
+
+	if( !field_61a )
+	{
+		if( !field_618 )
+		{
+			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_range( field_538 ),CreateCallback( (fn_0057a96e_owner*)this, (fn_00579ca9_function)&nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
+		}
+		else
+		{
+			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_range( field_548 ),CreateCallback( (fn_0057a96e_owner*)this, (fn_00579ca9_function)&nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
+			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_called_range( field_558 ),CreateCallback( (fn_0057a96e_owner*)this, (fn_00579ca9_function)&nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
+		}
+	}
+
+	fn_00404e8a( nLog::info, field_1e4 ) << "Finished CM" << nLog::report;
+}
+
 // HYPOTHESIS: the callback for the address's status changes: when the value at +4 is 1, it
 // logs and tells the relay.
 // FUNCTION: STARFLEETOP 0x00579e4c
@@ -447,6 +526,34 @@ void nAsyncMissionProcedures::tChooseMission::fn_00579e4c( nSwitch::tAddress::tS
 			break;
 		}
 	}
+}
+
+// Clears the mission list of the character with this ID: sends it message 5, which has no content.
+// MATCH-ONLY: the casts reach the folded getter (0x006fd600) and 0x005433a7 under the names the
+// symbol table has.
+// FUNCTION: STARFLEETOP 0x00579ed9
+void nAsyncMissionProcedures::tChooseMission::fn_00579ed9( const nDatabase::tID& id )
+{
+	fn_00404e8a( nLog::info, field_1e4 ) << "Clearing mission list for " << (int32u)( (tBaseException&)id ).tBaseException::GetFile() << nLog::report;
+
+	tServCharacter* character = fn_0057a3c5( id );
+	if( character )
+	{
+		tSmartPtr<nSwitch::tAddress> address = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38768, ( (fn_005430ad_owner*)character )->fn_005433a7() ) );
+		field_1c->fn_00714000( address.Get(), 5, NULL );
+	}
+}
+
+// HYPOTHESIS: takes the character with this ID out of the mission: one human fewer to wait for.
+// MATCH-ONLY: the casts reach 0x0053f26c and 0x0053f2d6 under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x00579fcd
+void nAsyncMissionProcedures::tChooseMission::fn_00579fcd( nDatabase::tID id )
+{
+	fn_00579ed9( id );
+	fn_0057a1c7( id, 0 );
+	( (fn_0053f25c_owner&)field_580 ).fn_0053f2d6( ( (fn_0053f25c_owner&)field_580 ).fn_0053f26c() - 1 );
+	fn_0057a2d6( id );
+	fn_0057a0fd( id );
 }
 
 // FUNCTION: STARFLEETOP 0x0057a272

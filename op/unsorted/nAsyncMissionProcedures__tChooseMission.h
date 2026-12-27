@@ -68,6 +68,7 @@ protected:
 	// HYPOTHESIS: the results' types; 0x005788c0 hands each an ID by value and calls 0x0054340c on
 	// the character 0x0057a3c5 returns.
 	void fn_00579fcd( nDatabase::tID id );
+	void fn_0057a0fd( nDatabase::tID id );	// 0x00579fcd calls it last
 	tServCharacter* fn_0057a3c5( nDatabase::tID id );
 	// 0x005788c0 and 0x00578aaf call it last.
 	void fn_00578cc7();
