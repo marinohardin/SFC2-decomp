@@ -146,6 +146,8 @@ public:
 	long fn_0071f640( tSmartPtr< tInterSwitchConnection > connection );
 	// HYPOTHESIS: takes the switch ID a connection held.
 	void fn_0071fa30( long switchID );
+	// HYPOTHESIS: a send; tSwitch::fn_00714000 passes its three arguments on.
+	void fn_0071faa0( const tAddress* destination, int flags, const nDataStore::tStreamable* object );
 	// HYPOTHESIS: it takes the header's two fields and the received bytes.
 	void fn_0071fd90( const tAddress& address, int32 param_2, const nDataStore::tBuffer& buffer );
 

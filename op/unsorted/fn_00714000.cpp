@@ -3,6 +3,22 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define SWITCH_UNNAMED_MEMBERS 1
+#include "Switch/Switch.h"
+#include "Switch/SwitchDirectory.h"
+
+// FUNCTION: STARFLEETOP 0x00714000
+void nSwitch::tSwitch::fn_00714000( tAddress* destination, int flags, const nDataStore::tStreamable* object )
+{
+	f_b8.Get()->fn_0071faa0( destination, flags, object );
+}
+
+// FUNCTION: STARFLEETOP 0x00714130
+std::list< tCallback< long >* >::iterator nSwitch::tSwitch::fn_00714130( tCallback< long >* callback )
+{
+	return f_b8.Get()->fn_0071fe60( callback );
+}
+
 // The classes are in unsorted/fn_00714170_owner.h; empty lines keep the line numbers.
 #include "unsorted/fn_00714170_owner.h"
 
