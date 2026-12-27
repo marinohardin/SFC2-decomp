@@ -361,19 +361,19 @@ bool fn_0046db16( char *name )
 
 
 
-// HYPOTHESIS: an object holding a std::string at +0x00 and a counted pointer at +0x10, the
-// shape of 0x005d913f's object, then a flag; its name is not known. 0x006d7fa0 constructs it.
-class fn_0046de28_object
-{
-public:
-	fn_0046de28_object();
-	~fn_0046de28_object();
-	void fn_006d7fd0( const std::string& name );
+#include "unsorted/fn_0046de28_object.h"
+// The class is in that header; empty lines keep the line numbers.
 
-	std::string m00;
-	fn_0046de63_Object* m10;
-	char m14;
-};
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), which Optex.h does not declare:
 // 0x0046db64 stores no exception state before the call that destroys the access pointer's tOptex.

@@ -1,6 +1,356 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_006D0000.cpp
 // Functions: 0x006d0110 to 0x006d0ed0, 22 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include <windows.h>
+#include <list>
+#include <string>
+#include <stdio.h>
+#include <sys/utime.h>
+
+#define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_RECVMSGOP_MEMBERS
+#define TREF_006E15B0_EXPANDED
+#include "unsorted/WONAPI__SocketOp.h"
+#define FN_006D0110_OWNER_MEMBERS
+#include "unsorted/fn_006d0110_owner.h"
+#include "unsorted/fn_006d3b10_tree.h"
+#include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/fn_006e0530_lock.h"
+#include "unsorted/fn_006e19b0_object.h"
+#include "unsorted/tObject_006d2b30.h"
+#include "unsorted/tObject_006e3000_shared.h"
+#include "unsorted/tObject_006e3240.h"
+#include "unsorted/tWONMemberCallback.h"
+
+#include "unsorted/WONAPI__ParamCompletion.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: called when the running operation ends; the arguments follow from the class above.
+void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
+
+// MATCH-ONLY: ends the argument's reference inside the constructor, as the original does. It adds
+// no member, and with novtable it stores no vftable of its own.
+class __declspec(novtable) fn_006d0270_completion : public WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >
+{
+public:
+	fn_006d0270_completion( iHandler handler, WONAPI::RefCount* object ) :
+		WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >( handler, WONAPI::SmartPtr< WONAPI::RefCount >( object ) )
+	{
+	}
+};
+
+#include "unsorted/fn_006e7f40_object.h"
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: reaches the operation's protected socket pointer.
+class fn_006d0110_operation : public WONAPI::SocketOp
+{
+public:
+	fn_0046de63_object*& socket() { return reinterpret_cast< fn_0046de63_object*& >( field_4c ); }
+};
+
+// HYPOTHESIS: the counted pointer the queue takes; the original expands its release.
+class fn_006d0110_ref
+{
+public:
+	fn_006d0110_ref( fn_006d0110_operation* object )
+	{
+		::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 );
+		m_00 = object;
+	}
+	fn_006d0110_ref( const fn_006d0110_ref& other ) :
+		m_00( other.m_00 ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( other.m_00 ) + 1 ), other.m_00 ) : 0 )
+	{
+	}
+	~fn_006d0110_ref()
+	{
+		if( m_00 )
+			release( reinterpret_cast< fn_0046de63_object* >( m_00 ) );
+	}
+	static void release( fn_0046de63_object* object )
+	{
+		if( ::InterlockedDecrement( &object->m04 ) <= 0 )
+			delete reinterpret_cast< fn_0046de63_Object* >( object );
+	}
+
+	fn_006d0110_operation* m_00;
+};
+
+// MATCH-ONLY: one assignment of the original's counted pointer, which calls the release in the
+// first place and expands it in the second.
+inline void fn_006d0110_assign( fn_0046de63_object*& held, fn_0046de63_object* object )
+{
+	if( held != object )
+	{
+		if( held )
+			reinterpret_cast< fn_0046de63_Object* >( held )->fn_0046de63();
+		held = object ? ( ::InterlockedIncrement( &object->m04 ), object ) : 0;
+	}
+}
+
+inline void fn_006d0110_assign_expanded( fn_0046de63_object*& held, fn_0046de63_object* object )
+{
+	if( held != object )
+	{
+		if( held )
+			fn_006d0110_ref::release( held );
+		held = object ? ( ::InterlockedIncrement( &object->m04 ), object ) : 0;
+	}
+}
+
+
+// MATCH-ONLY: the library's push_back and insert, with the element's copy under its shared name
+// (0x006d4130). The member pointer keeps _Buynode (0x006d2bc0) a call, as in the original.
+class fn_006d0110_queue : public std::list< tCallback< long >* >
+{
+public:
+	typedef _Nodeptr (std::list< tCallback< long >* >::*iBuynode)( _Nodeptr, _Nodeptr );
+
+	void push( const fn_006d0110_ref& value ) { insert_ref( end(), value ); }
+	iterator insert_ref( iterator _P, const fn_006d0110_ref& value )
+	{
+		iBuynode buynode = &fn_006d0110_queue::_Buynode;
+		_Nodeptr _S = _P._Mynode();
+		_Acc::_Prev( _S ) = ( this->*buynode )( _S, _Acc::_Prev( _S ) );
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		fn_006d4130( (unsigned long*)&_Acc::_Value( _S ), (const unsigned long&)value );
+		++_Size;
+		return ( iterator( _S ) );
+	}
+};
+
+// Queues an operation on the socket and starts it when nothing else runs.
+// FUNCTION: STARFLEETOP 0x006d0110
+void fn_006d0110_owner::fn_006d0110(int a1, int a2)
+{
+	fn_006e0530_lock lock( &field_08 );
+	fn_006d0110_operation* op = reinterpret_cast< fn_006d0110_operation* >( a1 );
+	fn_006d0110_assign( op->socket(), reinterpret_cast< fn_0046de63_object* >( this ) );
+	reinterpret_cast< fn_006e0520_owner* >( op )->fn_006e0500( a2 );
+	if( !op->field_20.m00 )
+		fn_006d0110_assign_expanded( op->field_20.m00, field_4c );
+	static_cast< fn_006d0110_queue& >( field_64 ).push( fn_006d0110_ref( op ) );
+	fn_006d0270();
+}
+
+// Starts the first waiting operation unless one is running.
+// HYPOTHESIS: not exact: the scratch registers of four argument loads, and the unwind state after
+// the argument's release (5 here, 1 in the original, where the constructor's parameter is by
+// value). A by-value parameter of a class with a destructor and no copy constructor is expanded
+// and gives that state; with it, the front element passed through an inline void* parameter and
+// the completion read as op->field_20.get() from an inline AsyncOp* parameter, every scratch
+// register agrees, but edi (here &field_60) and ebp (the count, the new object) change places.
+// FUNCTION: STARFLEETOP 0x006d0270
+void fn_006d0110_owner::fn_006d0270()
+{
+	fn_006e0530_lock lock( &field_08 );
+	if( field_60 )
+		return;
+	if( field_64.empty() )
+		return;
+	reinterpret_cast< fn_006e7f40_object& >( field_60 ).fn_006e7f40( field_64.front() );
+	tObject_006d2b30& queue = reinterpret_cast< tObject_006d2b30& >( field_64 );
+	queue.fn_006d2b30( queue.mList.begin() );
+	field_50 = field_60->field_20.m00;
+	field_60->field_20 = reinterpret_cast< fn_0046de63_object* >(
+		new fn_006d0270_completion( fn_006cfc00, reinterpret_cast< WONAPI::RefCount* >( this ) ) );
+	reinterpret_cast< fn_006e7f40_object& >(
+		static_cast< fn_006d0110_operation* >( field_60 )->socket() ).fn_006e7f40( this );
+	reinterpret_cast< tObject_006e3000_shared* >( field_60 )->fn_006e08f0(
+		reinterpret_cast< tObject_006e3000_shared* >( field_60 )->m28 );
+}
+
+// MATCH-ONLY: the original expands this constructor below; its out-of-line copy (0x005d7fc3) is
+// claimed in Meta/WON/WONInterSwitchConnection.cpp.
+inline WONAPI::SocketOp::SocketOp( long param_1 ) :
+	field_3c( false ),
+	field_4c( reinterpret_cast< fn_0046de63_Object* >( param_1 ) )
+{
+	for( int i = 0; i < 3; i++ )
+	{
+		field_50[ i ] = false;
+		field_40[ i ] = -1;
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x006d0600
+WONAPI::RecvBytesOp::RecvBytesOp( long param_1, fn_0046de63_Object* param_2 ) :
+	SocketOp( reinterpret_cast< long >( param_2 ) ),
+	field_54( 0 )
+{
+	field_50[ 0 ] = true;
+	field_6c[ 0 ] = param_1;
+	field_6c[ 2 ] = 0;
+	field_88[ 0 ] = 0;
+	reinterpret_cast< long& >( field_88[ 4 ] ) = 0;
+}
+
+// HYPOTHESIS: the owner is unknown; only these two members are read or written.
+class fn_006d0780_owner
+{
+public:
+	void fn_006d0780( fn_0046de63_object* object, long value );
+
+	char field_00[ 0x90 ];
+	fn_0046de63_object* field_90;
+	long field_94;
+};
+
+// Takes a reference on the new object in place of the old one.
+// FUNCTION: STARFLEETOP 0x006d0780
+void fn_006d0780_owner::fn_006d0780( fn_0046de63_object* object, long value )
+{
+	fn_006d0110_assign_expanded( field_90, object );
+	field_94 = value;
+}
+
+int fn_0075a656( const char* name, struct _utimbuf* times );
+
+// HYPOTHESIS: the owner is unknown: a file being written, its name and the time to give it.
+class fn_006d0b70_owner
+{
+public:
+	long fn_006d0b70( long result );
+	long fn_006d0bf0( long result );
+
+	char field_00[ 0x54 ];
+	tObject_006e3240 field_54;	// the bytes received so far
+	tRef_006e15b0 field_68;	// the block they are handed out in
+	char field_6c[ 0x74 - 0x6c ];
+	FILE* field_74;
+	std::string field_78;
+	char field_88;
+	bool field_89;
+	long field_8c;
+};
+
+// Closes the file and sets its times.
+// FUNCTION: STARFLEETOP 0x006d0b70
+long fn_006d0b70_owner::fn_006d0b70( long result )
+{
+	if( field_74 )
+	{
+		long status = field_89 && fclose( field_74 ) != 0 ? 0x186a8 : result;
+		if( field_8c )
+		{
+			struct _utimbuf times;
+			times.actime = field_8c;
+			times.modtime = field_8c;
+			fn_0075a656( field_78.c_str(), &times );
+		}
+		field_74 = 0;
+		return status;
+	}
+	return result;
+}
+
+// Hands out the received bytes, or closes the file they went to.
+// FUNCTION: STARFLEETOP 0x006d0bf0
+long fn_006d0b70_owner::fn_006d0bf0( long result )
+{
+	if( !field_74 )
+	{
+		field_68 = field_54.FUN_006e3570();
+		return result;
+	}
+	return fn_006d0b70( result );
+}
+
+// Reads the length in front of a message and receives the rest of it.
+// HYPOTHESIS: not exact: the two returns of a result share the release's tail, which the original
+// keeps with the first of them and this keeps with the second.
+// FUNCTION: STARFLEETOP 0x006d0ed0
+int WONAPI::RecvMsgOp::fn_006d0ed0()
+{
+	field_a0 = 2;
+	tRef_006e15b0 bytes = fn_006ced70();
+	WONAPI::fn_006e16c0_object buffer( bytes.get() ? bytes.get()->m08 : 0, bytes.get() ? bytes.get()->m0c : 0 );
+	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
+	unsigned long length;
+	switch( reader.m08 )
+	{
+	case 1:
+		length = static_cast< signed char >( reader.fn_006e19b0() );
+		break;
+	case 2:
+		length = reader.fn_006e19c0();
+		break;
+	case 4:
+		length = reader.fn_006e19d0();
+		break;
+	default:
+		goto failed;	// MATCH-ONLY: a return of its own is not shared with the one below
+	}
+	if( length > reader.m08 && length < 0x3e800 )
+	{
+		field_a0 = 2;
+		field_6c[ 0 ] = length - reader.m08;
+		int result = fn_006d07f0();
+		if( result == 0 )
+			return fn_006d1030();
+		return result;
+	}
+failed:
+	return 0x186b3;
+}

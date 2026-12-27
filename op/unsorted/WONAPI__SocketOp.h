@@ -198,12 +198,13 @@ namespace WONAPI { class SocketOp : public WONAPI::AsyncOp
 			}
 		}
 
-		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
-		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
-		virtual ~SocketOp();	// 0x005d7d05
-
 		// HYPOTHESIS: 0x006cff90 sets the operation's socket itself.
 		friend class QueueSocket;
+#endif
+		// MATCH-ONLY: declared, so that the library's units call the implicit destructor claimed in
+		// Meta/WON/WONInterSwitchConnection.cpp and emit no copy of their own.
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )
+		virtual ~SocketOp();	// 0x005d7d05
 #endif
 
 	protected:
@@ -305,20 +306,32 @@ namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 	};
 }
 
+#ifdef WONAPI_RECVMSGOP_MEMBERS	// MATCH-ONLY: more declarations here move two reloads in 0x005d6617
+#include "unsorted/tObject_006e3240.h"
+#endif
+
 namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		RecvBytesOp( long param_1, fn_0046de63_Object* param_2 );	// 0x006d0600
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
-		virtual ~RecvBytesOp();	// 0x005d7c9c; declared as ~SocketOp is
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SOCKETOP_DTOR_DECLARED )	// MATCH-ONLY: as in SocketOp
+		virtual ~RecvBytesOp();	// 0x005d7c9c
 #endif
+#ifdef WONAPI_RECVMSGOP_MEMBERS
+		int fn_006d07f0();	// a slot of the vftable, called directly
+
+	protected:
+#else
 
 	private:
+#endif
 		WriteBuffer field_54;
 		SmartPtr< fn_0046de63_Object > field_68;
-		char field_6c[ 0x78 - 0x6c ];
+		// HYPOTHESIS: the types of the plain members; only the constructor's stores are known. They
+		// stay arrays because more declarations here move two reloads in 0x005d6617.
+		long field_6c[ 3 ];
 		std::string field_78;
-		char field_88[ 0x90 - 0x88 ];
+		char field_88[ 0x90 - 0x88 ];	// a flag, and a long at +0x8c
 		SmartPtr< fn_0046de63_Object > field_90;
 		char field_94[ 0x9c - 0x94 ];
 	};
@@ -335,10 +348,22 @@ namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 		RecvMsgOp* fn_005d7bf0();
 		// HYPOTHESIS: returns its own reference to the object at +0x9c.
 		SmartPtr< fn_0046de63_Object > fn_005d86d8();
+#ifdef WONAPI_RECVMSGOP_MEMBERS
+		// HYPOTHESIS: members of this class: they use the message at +0x9c and the dword after it.
+		// HYPOTHESIS: returns its own reference to a byte block; the class it belongs to.
+		tRef_006e15b0 fn_006ced70();
+		int fn_006d0ed0();
+		int fn_006d1030();
+#endif
 
 	private:
+#ifdef WONAPI_RECVMSGOP_MEMBERS
+		tRef_006e15b0 field_9c;	// the message, a byte block
+		long field_a0;	// HYPOTHESIS: the step the operation is at
+#else
 		SmartPtr< fn_0046de63_Object > field_9c;
 		char field_a0[ 0x04 ];
+#endif
 	};
 }
 

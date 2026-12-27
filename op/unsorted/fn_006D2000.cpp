@@ -264,13 +264,13 @@ void fn_006d2a30_object::fn_006d2a30( int capacity )
 
 
 
-class tObject_006d2b30
-{
-public:
-	std::list<tElement_006dbc40>::iterator fn_006d2b30( std::list<tElement_006dbc40>::iterator where );
+#include "unsorted/tObject_006d2b30.h"
 
-	std::list<tElement_006dbc40> mList;
-};
+
+
+
+
+// The class is in the header above; empty lines keep the line numbers.
 
 // FUNCTION: STARFLEETOP 0x006d2b30
 std::list<tElement_006dbc40>::iterator tObject_006d2b30::fn_006d2b30( std::list<tElement_006dbc40>::iterator where )

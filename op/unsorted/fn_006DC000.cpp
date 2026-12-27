@@ -147,24 +147,24 @@ void fn_006dc4c0_owner::fn_006dc4c0()
 	}
 }
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dce00_node
-{
-	fn_006dce00_node* _Left;
-	fn_006dce00_node* _Parent;
-	fn_006dce00_node* _Right;
-	char value[0x24];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dce00_owner.h"
+// The iterator step's class is in the header above; empty lines keep the line numbers.
 
-class fn_006dce00_owner
-{
-public:
-	void fn_006dce00();
 
-	fn_006dce00_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d34a0 erases one element of; the subtree erase is
 // 0x006dd840. A second copy of 0x006d3880.
@@ -201,11 +201,11 @@ fn_006dc510_Tree::iterator fn_006dc510_Tree::fn_006dc510( iterator _F, iterator 
 
 // HYPOTHESIS: as 0x006dc2f0, for the tree 0x006d2e00 erases one element of; the subtree erase is
 // 0x006dd900. A second copy of 0x006d31e0.
-class fn_006dc5d0_Tree : public fn_006d2e00_tree
-{
-public:
-	iterator fn_006dc5d0( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dc5d0_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dc5d0
 fn_006dc5d0_Tree::iterator fn_006dc5d0_Tree::fn_006dc5d0( iterator _F, iterator _L )
@@ -378,12 +378,12 @@ template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P )
 	return ( _P );
 }
 
-// HYPOTHESIS: as 0x006dc2f0, for that tree; the subtree erase is 0x006dd940.
-class fn_006dcc50_Tree : public fn_006dc870_tree
-{
-public:
-	iterator fn_006dcc50( iterator _F, iterator _L );
-};
+#include "unsorted/fn_006dcc50_Tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dcc50
 fn_006dcc50_Tree::iterator fn_006dcc50_Tree::fn_006dcc50( iterator _F, iterator _L )
@@ -430,24 +430,24 @@ void fn_006dce00_owner::fn_006dce00()
 	}
 }
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dce50_node
-{
-	fn_006dce50_node* _Left;
-	fn_006dce50_node* _Parent;
-	fn_006dce50_node* _Right;
-	char value[0x48];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dce50_owner.h"
+// The declaration is in that header; the blank lines keep this unit's line numbers.
 
-class fn_006dce50_owner
-{
-public:
-	void fn_006dce50();
 
-	fn_006dce50_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dce50
 void fn_006dce50_owner::fn_006dce50()
@@ -469,24 +469,24 @@ void fn_006dce50_owner::fn_006dce50()
 	}
 }
 
-// HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
-struct fn_006dced0_node
-{
-	fn_006dced0_node* _Left;
-	fn_006dced0_node* _Parent;
-	fn_006dced0_node* _Right;
-	char value[0x28];
-	char _Color;
-	char _Isnil;
-};
+#include "unsorted/fn_006dced0_owner.h"
+// The declaration is in that header; the blank lines keep this unit's line numbers.
 
-class fn_006dced0_owner
-{
-public:
-	void fn_006dced0();
 
-	fn_006dced0_node* _Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dced0
 void fn_006dced0_owner::fn_006dced0()

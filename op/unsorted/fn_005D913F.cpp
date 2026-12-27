@@ -680,58 +680,58 @@ public:
     long m04;
 };
 
-// HYPOTHESIS: the object 0x006ee3d0 returns by value: a counted pointer to an
-// fn_0046de63_object, cleared when empty and released by its inlined destructor (0x005d9f33).
-class fn_006ee3d0_result
-{
-public:
-    fn_006ee3d0_result() : m00(0) {}
-    ~fn_006ee3d0_result();
+#include "unsorted/fn_006ed560_object.h"
+// The classes are in the header above; empty lines keep the line numbers.
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_006ee3d0_result::~fn_006ee3d0_result()
-{
-    if (m00)
-        ((fn_0046de63_Object *)m00)->fn_0046de63();
-}
 
-// HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
-// fn_0046de63_object, released by its inlined destructor. It may be the same type as
-// fn_006ee3d0_result.
-class fn_006ee740_result
-{
-public:
-    ~fn_006ee740_result();
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_006ee740_result::~fn_006ee740_result()
-{
-    if (m00)
-        m00->FUN_0046de63();
-}
 
-// HYPOTHESIS: an object 0x006ed560 (763 bytes, in the SDK's code) fills from a byte buffer
-// and its length; 0x10b4 bytes, built by 0x006ed510, run over a buffer by 0x006ee3d0 and
-// destroyed by 0x005d9e48. Its name and purpose are not known.
-class fn_006ed560_object
-{
-public:
-    fn_006ed560_object();
-    ~fn_006ed560_object();
-    void fn_006ed560(const unsigned char *data, unsigned int size);
-    fn_006ee3d0_result fn_006ee3d0(long data, long size);
-    fn_006ee740_result fn_006ee740(const unsigned char *data, unsigned int size);
 
-    char m_0x00[0x1048];
-    // HYPOTHESIS: two strings, destroyed by 0x005d9e48 through 0x005da20a (std::string's _Tidy).
-    std::string m1048;
-    std::string m1058;
-    char m_0x1068[0x4c];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: hashes the string, then each of its first three characters, keeping two bytes
 // of every running hash in a byte string (the empty-string pointer 0x007b4be4 is a second

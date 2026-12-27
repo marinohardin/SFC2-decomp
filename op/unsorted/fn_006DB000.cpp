@@ -22,21 +22,20 @@ tObject_006dbbe0::~tObject_006dbbe0()
 {
 }
 
-// HYPOTHESIS: a std::list and the member of its owner that erases one entry and returns the
-// next, as 0x006e3750 does. Only the element's destructor (0x006d6200) is known.
-class tElement_006d6200
-{
-public:
-	~tElement_006d6200();
-};
+#include "unsorted/tObject_006dbc70.h"
 
-class tObject_006dbc70
-{
-public:
-	std::list<tElement_006d6200>::iterator fn_006dbc70( std::list<tElement_006d6200>::iterator where );
 
-	std::list<tElement_006d6200> mList;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006dbc70
 std::list<tElement_006d6200>::iterator tObject_006dbc70::fn_006dbc70( std::list<tElement_006d6200>::iterator where )

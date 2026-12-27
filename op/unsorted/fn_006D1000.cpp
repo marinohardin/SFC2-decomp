@@ -3,10 +3,179 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_RECVMSGOP_MEMBERS
+#define TREF_006E15B0_EXPANDED
+#include "unsorted/WONAPI__SocketOp.h"
+#include "unsorted/tObject_006e3240.h"
 #include "unsorted/fn_006d2e00_tree.h"
 #include "unsorted/fn_006dc5c0_tree.h"
 #include "unsorted/fn_006d3ad0_Tree.h"
 #include "unsorted/fn_006e3730_object.h"
+#include "unsorted/fn_006e0520_owner.h"
+#include "unsorted/fn_006e7f40_object.h"
+#include "unsorted/fn_006cf2d0_object.h"
+
+// Name from the exe's RTTI. HYPOTHESIS: 0x006cde10 is its member (it stands among the class's
+// functions and is called on an operation's socket), and so are the three that 0x006d1ad0 calls;
+// the parameters' and the results' types; the member at +0x20 is the system's socket.
+namespace WONAPI { class AsyncSocket
+	{
+	public:
+		AsyncSocket( bool flag );	// 0x006cdb50
+		int fn_006cde10( tRef_006e15b0& message );
+		long fn_006cdf90();
+		int fn_006ce1e0( int a1, int a2 );
+		int fn_006ce330( const fn_006cf290_object& address );
+
+		char field_00[ 0x20 ];
+		unsigned int field_20;
+		char field_24[ 0x4c - 0x24 ];
+	};
+}
+
+// Keeps the received bytes as the message and passes it to the socket.
+// HYPOTHESIS: not exact: the original copies this to ebx after the push of the first call's
+// argument, this before it.
+// FUNCTION: STARFLEETOP 0x006d1030
+int WONAPI::RecvMsgOp::fn_006d1030()
+{
+	field_9c = fn_006ced70();
+	return reinterpret_cast< WONAPI::AsyncSocket* >( field_4c.get() )->fn_006cde10( field_9c );
+}
+
+// HYPOTHESIS: an object that runs a thread of its own; the slots' meaning follows from their
+// callers here. The second slot is called with 1 and no test for null.
+class fn_006d1450_object
+{
+public:
+	virtual void fn_vfunction0();
+	virtual void fn_vfunction1( int flag );
+	virtual void fn_vfunction2();
+	virtual void fn_vfunction3( fn_006e0520_owner* op );
+
+	long field_04;
+	long field_08;
+	HANDLE field_0c;
+	DWORD field_10;
+	bool field_14;
+};
+
+extern fn_006d1450_object* g_00c7ed84;
+
+unsigned long fn_0073a7ea( void (*entry)( void* ), unsigned stack, void* argument );
+void fn_006d1310( void* object );
+
+// Sets the current object and starts its thread when asked to.
+// FUNCTION: STARFLEETOP 0x006d12d0
+void fn_006d12d0( bool start, fn_006d1450_object* object )
+{
+	g_00c7ed84 = object;
+	if( start && object->field_14 )
+	{
+		object->field_14 = false;
+		object->field_0c = reinterpret_cast< HANDLE >( fn_0073a7ea( fn_006d1310, 0, object ) );
+	}
+}
+
+// Stops the current object's thread and ends the object.
+// FUNCTION: STARFLEETOP 0x006d1450
+void fn_006d1450()
+{
+	fn_006d1450_object* object = g_00c7ed84;
+	g_00c7ed84 = 0;
+	if( !object->field_14 )
+	{
+		object->field_14 = true;
+		object->fn_vfunction2();
+		if( ::GetCurrentThreadId() != object->field_10 )
+			::WaitForSingleObject( object->field_0c, INFINITE );
+	}
+	object->fn_vfunction1( 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x006d14c0
+void fn_006d14c0( fn_006e0520_owner* op )
+{
+	if( g_00c7ed84 )
+		g_00c7ed84->fn_vfunction3( op );
+	else
+		op->fn_006e0520();
+}
+
+// HYPOTHESIS: an operation derived from the class of 0x006e0520, with two more slots and a flag.
+class fn_006d1500_operation : public fn_006e0520_owner
+{
+public:
+	virtual void fn_vfunction3();
+	virtual int fn_vfunction4();
+
+	bool field_3c;
+};
+
+// Ends the operation's wait; false while it is still pending.
+// FUNCTION: STARFLEETOP 0x006d1500
+bool fn_006d1500( fn_006d1500_operation* op )
+{
+	if( op->m30 == 0x186a0 )
+	{
+		int result = op->fn_vfunction4();
+		if( result != 0x186a1 )
+		{
+			op->field_3c = false;
+			op->fn_006e0530( result );
+		}
+	}
+	if( op->m30 != 0x186a0 )
+	{
+		op->field_3c = false;
+		return true;
+	}
+	return false;
+}
+
+// Names from the exe's RTTI. HYPOTHESIS: the members and their names; the thread is the object
+// 0x006d12d0 starts and 0x006d1450 stops.
+namespace WONAPI { class Event
+	{
+	public:
+		Event() { m_handle = ::CreateEventA( 0, FALSE, FALSE, 0 ); }
+		virtual ~Event() { ::CloseHandle( m_handle ); }
+
+		HANDLE m_handle;
+	};
+}
+
+namespace WONAPI { class Thread
+	{
+	public:
+		Thread();
+		virtual ~Thread() {}
+
+		Event m_event;
+		HANDLE m_thread;
+		DWORD m_threadId;
+		bool m_stopped;
+	};
+}
+
+// HYPOTHESIS: a thread class with a lock of its own.
+// MATCH-ONLY: novtable, as the original stores no vftable of this class in its destructor. The
+// macro puts it into the class's header line, which tools/manifest.py reads without it.
+#define fn_006d16d0_thread __declspec(novtable) fn_006d16d0_thread
+class fn_006d16d0_thread : public WONAPI::Thread {
+#undef fn_006d16d0_thread
+public:
+	~fn_006d16d0_thread();
+
+	CRITICAL_SECTION m_section;
+};
+
+// FUNCTION: STARFLEETOP 0x006d16d0
+fn_006d16d0_thread::~fn_006d16d0_thread()
+{
+	::DeleteCriticalSection( &m_section );
+}
 
 // HYPOTHESIS: a library tree with the erase 0x006d2e00; its _Erase is 0x006d3ad0.
 class fn_006d1700_tree : public fn_006d2e00_tree
@@ -59,4 +228,119 @@ public:
 void fn_006d1700_tree::fn_006d1700()
 {
 	destroy();
+}
+
+// HYPOTHESIS: a member that makes and deletes its critical section.
+class fn_006d1ad0_section
+{
+public:
+	fn_006d1ad0_section() { ::InitializeCriticalSection( &m_section ); }
+	~fn_006d1ad0_section() { ::DeleteCriticalSection( &m_section ); }
+
+	CRITICAL_SECTION m_section;
+};
+
+// Names from the exe's RTTI; 0x006d1ad0 stores both vftables. HYPOTHESIS: the members.
+namespace WONAPI { class SocketThread : public WONAPI::Thread
+	{
+	public:
+		SocketThread() {}
+		virtual ~SocketThread();	// 0x006d1f80 deletes through it
+
+		fn_006d1ad0_section field_18;
+	};
+}
+
+// HYPOTHESIS: a 0x14-byte value with the constructor 0x006d1e90 and the destructor 0x006d1eb0.
+class fn_006d1e90_object
+{
+public:
+	fn_006d1e90_object();
+	~fn_006d1e90_object();
+
+	char m_00[ 0x14 ];
+};
+
+// HYPOTHESIS: an array that grows; its constructor is 0x006d1e50, its destructor 0x006d2a20.
+template< class T > class fn_006d1e50_array
+{
+public:
+	fn_006d1e50_array();
+	~fn_006d1e50_array();
+
+	void reserve( int capacity )
+	{
+		if( capacity > m_capacity )
+		{
+			T* old = m_data;
+			T* data = new T[ capacity ];
+			m_data = data;
+			if( m_count )
+				memcpy( data, old, m_count * sizeof( T ) );
+			delete[] old;
+			m_capacity = capacity;
+		}
+	}
+	void add( T value )
+	{
+		if( m_count == m_capacity )
+			reserve( m_capacity * 2 < 0x20 ? 0x20 : m_capacity * 2 );
+		m_data[ m_count ] = value;
+		m_count++;
+	}
+
+	T* m_data;
+	unsigned int m_count;
+	int m_capacity;
+};
+
+// HYPOTHESIS: as the array above, with the destructor 0x006d1e60.
+class fn_006d1e60_array
+{
+public:
+	fn_006d1e60_array();
+	~fn_006d1e60_array();
+
+	void* m_data;
+	unsigned int m_count;
+	int m_capacity;
+};
+
+namespace WONAPI { class SocketThreadEx : public WONAPI::SocketThread
+	{
+	public:
+		SocketThreadEx();
+		virtual ~SocketThreadEx();	// 0x006d1fa0
+
+		fn_006d1e90_object field_30[ 3 ];
+		fn_006d1e50_array< unsigned int > field_6c[ 3 ];
+		fn_006d1e50_array< void* > field_90[ 3 ];
+		WONAPI::SmartPtr< WONAPI::AsyncSocket > field_b4;
+		fn_006d1e60_array field_b8[ 3 ];
+	};
+}
+
+// Opens a socket connected to itself, the first one the thread waits for.
+// HYPOTHESIS: not exact: every byte agrees, but the symbol table names the arrays' constructor
+// (0x006d1e50) as a library match of its three zeros, tValueCountMap's iterator.
+// FUNCTION: STARFLEETOP 0x006d1ad0
+WONAPI::SocketThreadEx::SocketThreadEx()
+{
+	reinterpret_cast< fn_006e7f40_object& >( field_b4 ).fn_006e7f40( new WONAPI::AsyncSocket( true ) );
+	field_b4.get()->fn_006ce1e0( 0, 0 );
+	field_b4.get()->fn_006ce330( fn_006cf2d0_object( "127.0.0.1", field_b4.get()->fn_006cdf90() ) );
+	for( int i = 0; i < 3; i++ )
+	{
+		field_6c[ i ].reserve( 0x40 );
+		field_90[ i ].reserve( 0x40 );
+	}
+	field_6c[ 0 ].add( field_b4.get()->field_20 );
+	field_90[ 0 ].add( 0 );
+}
+
+// The event starts unset and the thread stopped.
+// FUNCTION: STARFLEETOP 0x006d1e00
+WONAPI::Thread::Thread()
+{
+	m_stopped = true;
 }
