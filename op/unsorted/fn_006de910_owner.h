@@ -71,13 +71,14 @@ public:
 class fn_006de910_owner
 {
 public:
-	// HYPOTHESIS: only slots 4 and 6 are known, from the calls in 0x006df3b0 and 0x006df130.
+	// HYPOTHESIS: only slots 4, 5 and 6 are known, from the calls in 0x006df3b0, 0x006df630
+	// and 0x006df130.
 	virtual ~fn_006de910_owner();
 	virtual void fn_vfunction1();
 	virtual void fn_vfunction2();
 	virtual void fn_vfunction3();
 	virtual int fn_vfunction4();
-	virtual void fn_vfunction5();
+	virtual int fn_vfunction5();
 	virtual void fn_vfunction6();
 	void fn_006de910(int a1, int a2, int a3);
 	unsigned int fn_006de940();
@@ -91,6 +92,8 @@ public:
 	bool fn_006ded20();
 	bool fn_006df130();
 	int fn_006df3b0();
+	bool fn_006df560();
+	int fn_006df630();
 
 	char	pad04[0x28];
 	int	m_2c;
@@ -120,6 +123,7 @@ public:
 	int	m_cc;
 	fn_006deaf0_ref	m_d0;
 	fn_0046de63_object*	m_d4;	// HYPOTHESIS: the message 0x006df3b0 sends
+	fn_0046de63_object*	m_d8;	// HYPOTHESIS: the message 0x006df630 receives
 };
 
 #endif

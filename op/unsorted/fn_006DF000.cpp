@@ -13,6 +13,7 @@
 #include "unsorted/fn_006cf290_object.h"
 #include "unsorted/fn_006de3a0_owner.h"
 #include "unsorted/fn_006de910_owner.h"
+#include "unsorted/fn_006e19b0_object.h"
 #include "unsorted/fn_006deec0_owner.h"
 #include "unsorted/fn_006e0520_owner.h"
 
@@ -23,6 +24,7 @@ namespace WONAPI { class BlockingSocket : public fn_0046de63_object
 	public:
 		BlockingSocket( long param_1 );	// 0x006ce990
 		int fn_006cedb0( fn_0046de63_object* message, unsigned int timeout );	// 0 when it succeeds
+		int fn_006cee90( fn_0046de63_object** message, unsigned int timeout );	// 0 when it succeeds
 
 	private:
 		char field_10[ 0x70 - 0x10 ];
@@ -126,6 +128,132 @@ int fn_006de910_owner::fn_006df3b0()
 		((fn_006deec0_owner*)this)->fn_006deec0(reinterpret_cast<int>(op), fn_006de9a0());
 	}
 	return 0x186d6;
+}
+
+// HYPOTHESIS: the data and the size of a message that may be missing, as SendBytesOp's constructor
+// reads them. 0x006df560 tests the pointer again for each, which only inline calls give.
+static inline const void* fn_006df560_data(const fn_0046de63_object* message)
+{
+	return message ? reinterpret_cast<const void*>(message->m08) : 0;
+}
+
+static inline long fn_006df560_size(const fn_0046de63_object* message)
+{
+	return message ? message->m0c : 0;
+}
+
+// Tells whether the message received holds the numbers 1 and 15; the operation then goes back to
+// the address it has just tried.
+// FUNCTION: STARFLEETOP 0x006df560
+bool fn_006de910_owner::fn_006df560()
+{
+	if (!m_b0 || !m_d8 || (unsigned long)fn_006df560_size(m_d8) < 10)
+		return false;
+	try {
+		WONAPI::fn_006e16c0_object reader(fn_006df560_data(m_d8), fn_006df560_size(m_d8));
+		unsigned long first = reinterpret_cast<fn_006e19b0_object&>(reader).fn_006e19d0();
+		unsigned long second = reinterpret_cast<fn_006e19b0_object&>(reader).fn_006e19d0();
+		if (first == 1 && second == 15) {
+			m_b1 = true;
+			--reinterpret_cast<std::list< fn_006cf290_object >::iterator&>(m_a8);
+			return true;
+		}
+	} catch (...) {
+	}
+	return false;
+}
+
+// Receives messages until the operation's own step has what it needs.
+// FUNCTION: STARFLEETOP 0x006df630
+int fn_006de910_owner::fn_006df630()
+{
+	while (true) {
+		WONAPI::BlockingSocket* socket = reinterpret_cast<WONAPI::BlockingSocket*>(m_80);
+		int error = socket->fn_006cee90(&m_d8, fn_006de9a0());
+		if (error != 0)
+			return 0x186d4;
+		if (fn_006df560())
+			return 0x186d7;
+		try {
+			int result = fn_vfunction5();
+			if (result != 0x186d6)
+				return result;
+		} catch (...) {
+			return 0x186d4;
+		}
+	}
+}
+
+// The library's erase and insert (<list>), as 0x006df850 expands them.
+// MATCH-ONLY: _Buynode, _Freenode and _Construct spelled out, so that VC6 expands every call.
+class fn_006df850_list : public std::list< fn_006cf290_object >
+{
+public:
+	iterator fn_erase( iterator _P )
+	{
+		_Nodeptr _S = (_P++)._Mynode();
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _Acc::_Next( _S );
+		_Acc::_Prev( _Acc::_Next( _S ) ) = _Acc::_Prev( _S );
+		operator delete( _S );
+		--_Size;
+		return ( _P );
+	}
+	iterator fn_erase( iterator _F, iterator _L )
+	{
+		while (_F != _L)
+			fn_erase( _F++ );
+		return ( _F );
+	}
+	iterator fn_insert( iterator _P, const fn_006cf290_object& _X )
+	{
+		_Nodeptr _S = _P._Mynode();
+		_Nodeptr _Parg = _Acc::_Prev( _S );
+		_Nodeptr _N = (_Nodeptr)allocator._Charalloc( 1 * sizeof( _Node ) );
+		_Acc::_Next( _N ) = _S;
+		_Acc::_Prev( _N ) = _Parg != 0 ? _Parg : _N;
+		_Acc::_Prev( _S ) = _N;
+		_S = _Acc::_Prev( _S );
+		_Acc::_Next( _Acc::_Prev( _S ) ) = _S;
+		new( (void*)&_Acc::_Value( _S ) ) fn_006cf290_object( _X );
+		++_Size;
+		return ( iterator( _S ) );
+	}
+	void fn_insert( iterator _P, const_iterator _F, const_iterator _L )
+	{
+		for (; _F != _L; ++_F)
+			fn_insert( _P, *_F );
+	}
+};
+
+// The library's std::list assignment, for the list of addresses.
+// MATCH-ONLY: the library's body written as a specialization, so that it has source lines; the
+// step of _F1 before the copy gives the original's order of loads.
+// HYPOTHESIS: the same instructions; not exact only because the original loads the argument before
+// it saves ebx and this build after.
+// FUNCTION: STARFLEETOP 0x006df850
+template<> std::list< fn_006cf290_object >& std::list< fn_006cf290_object >::operator=( const std::list< fn_006cf290_object >& _X )
+{
+	if (this != &_X) {
+		iterator _F1 = begin();
+		iterator _L1 = end();
+		const_iterator _F2 = _X.begin();
+		const_iterator _L2 = _X.end();
+		for (; _F1 != _L1 && _F2 != _L2; ++_F2) {
+			fn_006cf290_object& _V = *_F1;
+			++_F1;
+			_V = *_F2;
+		}
+		((fn_006df850_list*)this)->fn_erase( _F1, _L1 );
+		((fn_006df850_list*)this)->fn_insert( _L1, _F2, _L2 );
+	}
+	return (*this);
+}
+
+// MATCH-ONLY: never called; taking the address makes VC6 emit the function above.
+void fn_006df850_use( std::list< fn_006cf290_object >& list )
+{
+	std::list< fn_006cf290_object >& (std::list< fn_006cf290_object >::*p)( const std::list< fn_006cf290_object >& ) = &std::list< fn_006cf290_object >::operator=;
+	(list.*p)( list );
 }
 
 // HYPOTHESIS: a library vector whose elements need no destruction; its class is not known.
