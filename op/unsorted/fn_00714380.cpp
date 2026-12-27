@@ -56,6 +56,8 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 // address. The message is the data store buffer the reader takes.
 // MATCH-ONLY: the linker folded the smart pointer's getter with another of the same code; the cast
 // reaches it under the name the symbol table has, tSFCStream::mGetVersionNumber (0x006d2800).
+// HYPOTHESIS: not exact: the original keeps zero in ebx for its pushes, stores and compares; this
+// build uses immediates and test, and saves no ebx. The calls and their order agree.
 // FUNCTION: STARFLEETOP 0x00714380
 void nSwitch::tSwitch::fn_00714380( void* message )
 {
