@@ -15,7 +15,10 @@ public:
 	// call, as when the compiler has already seen its body (0x006eacb0) in the same unit.
 	virtual ~BigInteger() throw();
 
+	int fn_006ea9e0() const;	// HYPOTHESIS: the number of bytes
+	BigInteger& fn_006ed020( const BigInteger& other );	// HYPOTHESIS: the assignment
 	BigInteger fn_006ed080( const BigInteger& other ) const;
+	int fn_006ed100() const;	// HYPOTHESIS: the number of bits
 	BigInteger fn_006ed110( const BigInteger& other, const BigInteger& modulus, const BigInteger& reciprocal, short bits ) const;
 	BigInteger fn_006ed1a0( const BigInteger& other ) const;
 	BigInteger fn_006ed220( const BigInteger& other ) const;

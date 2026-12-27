@@ -8,6 +8,7 @@
 #include "unsorted/fn_006ee3d0_result.h"
 #include "unsorted/fn_006ee740_result.h"
 #include "unsorted/fn_006eed00_Object.h"
+#include "unsorted/fn_006f0280_object.h"
 #include <string.h>
 
 // Sets the first string to eight 0xff bytes.
@@ -196,6 +197,27 @@ char fn_006eee00_owner::fn_006eee00()
 	return m_1a1;
 }
 
+// Reads five integers from a block of DER-encoded data; false when one of them cannot be read.
+// FUNCTION: STARFLEETOP 0x006eee10
+bool fn_006eed00_Object::fn_006eee10( const unsigned char * data, int size )
+{
+	fn_006eede0();
+	fn_006f0280_object reader( data, size, true );
+	bool read = reader.fn_006f06b0( m_0xd8 )
+		&& reader.fn_006f06b0( m_0xf8 )
+		&& reader.fn_006f06b0( m_0x118 )
+		&& reader.fn_006f06b0( m_0x138 )
+		&& reader.fn_006f06b0( m_0x158 );
+	if ( !read )
+		return false;
+
+	m_0x19c = m_0xd8.fn_006ed100() / 8;
+	m_0x178.fn_006ed020( m_0xd8.fn_006ed400( m_0x198 ) );
+	m_0x1a0 = true;
+	m_0x1a1 = true;
+	return true;
+}
+
 // HYPOTHESIS: a counted byte buffer, the count in the byte before the data; the owner is unknown.
 class fn_006eef80_object
 {
@@ -222,4 +244,23 @@ void fn_006eef80_object::fn_006eef80()
 	field_4 = 0;
 	field_8 = 0;
 	field_c = 0;
+}
+
+// Reads four integers, all that 0x006eee10 reads but m_0x158.
+// FUNCTION: STARFLEETOP 0x006eefc0
+bool fn_006eed00_Object::fn_006eefc0( const unsigned char * data, int size )
+{
+	fn_006eede0();
+	fn_006f0280_object reader( data, size, true );
+	bool read = reader.fn_006f06b0( m_0xd8 )
+		&& reader.fn_006f06b0( m_0xf8 )
+		&& reader.fn_006f06b0( m_0x118 )
+		&& reader.fn_006f06b0( m_0x138 );
+	if ( !read )
+		return false;
+
+	m_0x19c = m_0xd8.fn_006ed100() / 8;
+	m_0x178.fn_006ed020( m_0xd8.fn_006ed400( m_0x198 ) );
+	m_0x1a1 = true;
+	return true;
 }

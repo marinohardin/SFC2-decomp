@@ -15,8 +15,9 @@ public:
 	fn_006eed00_Object( const unsigned char * data, int size = 0x331, bool flag = false );
 	~fn_006eed00_Object();
 	void fn_006eede0();
-	void fn_006eee10( const unsigned char * data, int size );
-	void fn_006eefc0( const unsigned char * data, int size );
+	bool fn_006eee10( const unsigned char * data, int size );
+	bool fn_006eefc0( const unsigned char * data, int size );
+	bool fn_006ef9c0( const std::basic_string<unsigned char>& data, WONAPI::BigInteger& value );
 
 	fn_006f1ae0_object	m_0x00;
 	WONAPI::BigInteger	m_0xd8;
@@ -25,7 +26,11 @@ public:
 	WONAPI::BigInteger	m_0x138;
 	WONAPI::BigInteger	m_0x158;
 	WONAPI::BigInteger	m_0x178;
-	char	pad198[0x28];
+	int		m_0x198;	// what 0x006ed400 stores beside its result for m_0xd8
+	int		m_0x19c;	// the whole bytes in m_0xd8
+	bool	m_0x1a0;	// set by 0x006eee10 only
+	bool	m_0x1a1;	// set once the integers are read
+	char	pad1a2[0x1e];
 };
 
 #endif	// fn_006eed00_Object_h
