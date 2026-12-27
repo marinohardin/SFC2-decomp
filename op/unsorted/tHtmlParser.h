@@ -122,6 +122,8 @@ public:
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).
 	fn_0068d830_Item	*fn_00692620( iBasicStringElement *text );
 	bool	fn_0068f660();
+	// HYPOTHESIS: reads a quoted value, from after the opening quote (fn_0068f480).
+	void	fn_0068f730();
 	void	fn_0068f6b0( tString &name );
 	// HYPOTHESIS: reads an attribute value like fn_0068f6b0; fn_00691530 uses it for align.
 	void	fn_0068f630( tString &value );

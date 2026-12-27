@@ -20,16 +20,16 @@ extern char g_00883628;	// HYPOTHESIS: set, a link whose +0x50 is set can be fol
 // MATCH-ONLY: 0x0068f050, declared so that this unit does not emit a copy of it.
 template<> void std::vector<fn_0068ef40_Element>::insert( iterator _P, size_type _M, const fn_0068ef40_Element &_X );
 
-// HYPOTHESIS: a vector of 0x54-byte elements whose destructor is 0x0068e4e0; not identified. It is
-// laid out as fn_0068ef40_Element (unsorted/tDrawHTML.h).
-class fn_0068e4e0
-{
-public:
-	~fn_0068e4e0();
-	tString	field_00;
-	tString	field_28;
-	int	field_50;
-};
+// The element class is in the header; the empty lines keep the line numbers.
+#include "unsorted/fn_0068e4e0.h"
+
+
+
+
+
+
+
+
 
 class fn_0068ed40_Vec
 {
