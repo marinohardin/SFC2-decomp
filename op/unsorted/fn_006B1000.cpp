@@ -66,6 +66,289 @@ void tSWView3D::mSetPixelFormat(const tGLPixFmt &param_1)
 // 1.5 * 2^23: adding it rounds a float and leaves the integer in the low mantissa bits.
 static const float kFloatToInt = 12582912.0f;    // 0x007b9710
 
+extern const double g_007b96e8;
+
+// HYPOTHESIS: vertex flag 0x08 caches the packed colour and flag 0x02 caches the
+// projected coordinates. Both depth paths use the same colour conversion.
+// MATCH-ONLY: both copies of the conversion are expanded in the draw loop.
+static __forceinline unsigned short PointColor(tView3DExt::tPolyVtx &v, const tGLPixFmt &fmt)
+{
+	if (!(v.field_0x00 & 8))
+	{
+		v.field_0x00 |= 8;
+		union { float f; unsigned long l; short s; } r, g, b;
+		r.f = v.field_0x34 * 255.0f + kFloatToInt;
+		g.f = v.field_0x38 * 255.0f + kFloatToInt;
+		b.f = v.field_0x3c * 255.0f + kFloatToInt;
+		unsigned long color;
+		if (fmt.field_0034 == 2)
+			color = ((((r.s & ~7) << 5) | (g.s & ~7)) << 2) | (b.s >> 3);
+		else if (fmt.field_0034 == 3)
+			color = ((((r.s & ~7) << 5) | (g.s & ~3)) << 3) | (b.s >> 3);
+		else
+			color = (((b.l & 0xff) >> fmt.field_0004[2].field_0004) << fmt.field_0004[2].field_0008) |
+				(((g.l & 0xff) >> fmt.field_0004[1].field_0004) << fmt.field_0004[1].field_0008) |
+				(((r.l & 0xff) >> fmt.field_0004[0].field_0004) << fmt.field_0004[0].field_0008) |
+				((0xffUL >> fmt.field_0004[3].field_0004) << fmt.field_0004[3].field_0008);
+		*(unsigned long *)v.field_0x24 = color;
+	}
+	return *(unsigned short *)v.field_0x24;
+}
+
+// FUNCTION: STARFLEETOP 0x006b1230
+bool tSWView3D::vfunction100(int mode, int count)
+{
+	if (mode)
+		return false;
+	const float minX = fClipMin.x;
+	const float minY = fClipMin.y;
+	const float maxX = fClipMax.x;
+	const float maxY = fClipMax.y;
+	for (int i = 0; i < count; ++i)
+	{
+		tPolyVtx &v = mVtxCache[i];
+		float w = v.field_0x10;
+		if (v.field_0x0c < -w || v.field_0x0c > w ||
+			v.field_0x04 < w * minX || v.field_0x04 > w * maxX ||
+			v.field_0x08 < w * minY || v.field_0x08 > w * maxY)
+			continue;
+		if (!(v.field_0x00 & 2))
+		{
+			v.field_0x00 |= 2;
+			if (!(v.field_0x00 & 0x10))
+			{
+				v.field_0x20 = 1.0f / v.field_0x10;
+				v.field_0x00 |= 0x10;
+			}
+			float *screen = (float *)v.field_0x14;
+			screen[0] = v.field_0x04 * v.field_0x20;
+			screen[1] = v.field_0x08 * v.field_0x20;
+			screen[0] += kFloatToInt;
+			screen[1] += kFloatToInt;
+		}
+		int x = *(short *)v.field_0x14;
+		int y = *(short *)(v.field_0x14 + 4);
+		if (x >= field_1f54 || y >= field_1f58)
+			continue;
+		if (field_5fb4 && field_5fc6)
+		{
+			unsigned short *z = (unsigned short *)((unsigned char *)field_5fb4 + field_5fc0 * y) + x;
+			union { double d; long l; } fixed;
+			fixed.d = v.field_0x20 + g_007b96e8;
+			unsigned long depth = fixed.l >> 3;
+			if (depth < *z)
+				continue;
+			if (field_5fc5)
+				*z = (unsigned short)depth;
+			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = PointColor(v, field_5f6c);
+		}
+		else
+			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = PointColor(v, field_5f6c);
+	}
+	return true;
+}
+
+// HYPOTHESIS: an integer error accumulator advances along the major axis.
+// Colour comes from the first endpoint. Depth uses the reciprocal of w.
+// FUNCTION: STARFLEETOP 0x006b1660
+bool tSWView3D::vfunction99(int mode)
+{
+	if (mode)
+		return false;
+
+	unsigned short *index = field_0x14;
+	tPolyVtx *first = mVtxCache + index[0];
+	tPolyVtx *last = mVtxCache + index[1];
+	for (int remaining = 2; remaining; --remaining, ++index)
+	{
+		tPolyVtx &v = mVtxCache[*index];
+		if (!(v.field_0x00 & 2))
+		{
+			v.field_0x00 |= 2;
+			float reciprocal;
+			if (v.field_0x00 & 0x10)
+				reciprocal = v.field_0x20;
+			else
+			{
+				v.field_0x00 |= 0x10;
+				v.field_0x20 = reciprocal = 1.0f / v.field_0x10;
+			}
+			float *screen = (float *)v.field_0x14;
+			screen[0] = v.field_0x04 * reciprocal;
+			screen[1] = v.field_0x08 * reciprocal;
+			screen[0] += kFloatToInt;
+			screen[1] += kFloatToInt;
+		}
+	}
+	PointColor(*first, field_5f6c);
+	unsigned long color = *(unsigned long *)first->field_0x24;
+	int x0 = *(short *)first->field_0x14;
+	int y0 = *(short *)(first->field_0x14 + 4);
+	int x1 = *(short *)last->field_0x14;
+	int y1 = *(short *)(last->field_0x14 + 4);
+	if (x0 >= field_1f54)
+		x0 = field_1f54 - 1;
+	if (x1 >= field_1f54)
+		x1 = field_1f54 - 1;
+	if (y0 >= field_1f58)
+		y0 = field_1f58 - 1;
+	if (y1 >= field_1f58)
+		y1 = field_1f58 - 1;
+
+	union { double d; long l; } start, end;
+	start.d = first->field_0x20 + g_007b96e8;
+	end.d = last->field_0x20 + g_007b96e8;
+	long depth = start.l;
+	int dx = x1 - x0;
+	int dy = y1 - y0;
+	if (!dx && !dy)
+		return false;
+	int xStep = 1;
+	if (dx < 0) {
+		dx = -dx;
+		xStep = -1;
+	}
+	int row, zRow;
+	if (dy < 0) {
+		row = -field_5fac;
+		zRow = -field_5fc0;
+		dy = -dy;
+	} else {
+		row = field_5fac;
+		zRow = field_5fc0;
+	}
+	unsigned char *dst = field_5fb0 + y0 * field_5fac + x0 * 2;
+	if (dx > dy)
+	{
+		int straight = 2 * dy;
+		int error = straight - dx;
+		int diagonal = error - dx;
+		if (field_5fb4 && field_5fc6)
+		{
+			unsigned char *z = (unsigned char *)field_5fb4 + y0 * field_5fc0 + x0 * 2;
+			long dz = (end.l - start.l) / dx;
+			if (field_5fc5)
+			{
+				for (int j = 0; j < dx; ++j)
+				{
+					if ((unsigned long)(depth >> 3) > *(unsigned short *)z) {
+						*(unsigned short *)z = (unsigned short)(depth >> 3);
+						*(unsigned short *)dst = (unsigned short)color;
+					}
+					z += xStep * 2;
+					dst += xStep * 2;
+					depth += dz;
+					if (error < 0)
+						error += straight;
+					else {
+						error += diagonal;
+						dst += row;
+						z += zRow;
+					}
+				}
+			}
+			else
+			{
+				for (int j = 0; j < dx; ++j)
+				{
+					if ((unsigned long)(depth >> 3) > *(unsigned short *)z) {
+						*(unsigned short *)dst = (unsigned short)color;
+					}
+					z += xStep * 2;
+					dst += xStep * 2;
+					depth += dz;
+					if (error < 0)
+						error += straight;
+					else {
+						error += diagonal;
+						dst += row;
+						z += zRow;
+					}
+				}
+			}
+		}
+		else
+		{
+			for (int j = 0; j < dx; ++j)
+			{
+				*(unsigned short *)dst = (unsigned short)color;
+				dst += xStep * 2;
+				if (error < 0)
+					error += straight;
+				else {
+					error += diagonal;
+					dst += row;
+				}
+			}
+		}
+	}
+	else
+	{
+		int straight = 2 * dx;
+		int error = straight - dy;
+		int diagonal = error - dy;
+		if (field_5fb4 && field_5fc6)
+		{
+			unsigned char *z = (unsigned char *)field_5fb4 + y0 * field_5fc0 + x0 * 2;
+			long dz = (end.l - start.l) / dy;
+			if (field_5fc5)
+			{
+				for (int j = 0; j < dy; ++j)
+				{
+					if ((unsigned long)(depth >> 3) > *(unsigned short *)z) {
+						*(unsigned short *)z = (unsigned short)(depth >> 3);
+						*(unsigned short *)dst = (unsigned short)color;
+					}
+					z += zRow;
+					dst += row;
+					depth += dz;
+					if (error < 0)
+						error += straight;
+					else {
+						error += diagonal;
+						dst += xStep * 2;
+						z += xStep * 2;
+					}
+				}
+			}
+			else
+			{
+				for (int j = 0; j < dy; ++j)
+				{
+					if ((unsigned long)(depth >> 3) > *(unsigned short *)z) {
+						*(unsigned short *)dst = (unsigned short)color;
+					}
+					z += zRow;
+					dst += row;
+					depth += dz;
+					if (error < 0)
+						error += straight;
+					else {
+						error += diagonal;
+						dst += xStep * 2;
+						z += xStep * 2;
+					}
+				}
+			}
+		}
+		else
+		{
+			for (int j = 0; j < dy; ++j)
+			{
+				*(unsigned short *)dst = (unsigned short)color;
+				dst += row;
+				if (error < 0)
+					error += straight;
+				else {
+					error += diagonal;
+					dst += xStep * 2;
+				}
+			}
+		}
+	}
+	return true;
+}
+
 // FUNCTION: STARFLEETOP 0x006b1c30
 tClut *tClut::mNew( const tGLRgbQuad *param_1 )
 {

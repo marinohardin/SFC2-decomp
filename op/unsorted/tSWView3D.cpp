@@ -388,7 +388,21 @@ unsigned char tSWView3D::mClear(int a, int b, int c, int d, unsigned char e, uns
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x0069fcc0
+unsigned char tSWView3D::mFlip()
+{
+	if (field_1f68)
+		return ((tGLSurfMgr *)field_1f68)->mSwapBuffers(0);
+	return 0;
+}
+
 extern int g_00c7c114;    // the references to fMaster
+
+// FUNCTION: STARFLEETOP 0x0069fce0
+void tSWView3D::vfunction7()
+{
+	++g_00c7c114;
+}
 
 // FUNCTION: STARFLEETOP 0x0069fcf0
 void *tSWView3D::mDispose()

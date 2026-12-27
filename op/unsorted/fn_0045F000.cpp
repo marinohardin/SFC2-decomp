@@ -245,6 +245,69 @@ void tState_CampaignSelector::fn_0045f571()
 
 }
 
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tClientCharacter.h"
+#include "unsorted/fn_0043bb8a_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_00460e13_class.h"
+
+// HYPOTHESIS: this is the campaign state. Its fn_0045f571 calls
+// fn_0045f486 on this view, which in turn calls this function.
+// MATCH-ONLY: as in tCampaignInfo::fn_0054a075, the linker shares these
+// getters with other classes. Use the direct, nonvirtual entry at +0x148
+// and the four reads of +0x138, +0x13c, +0x140 and +0x144.
+// FUNCTION: STARFLEETOP 0x0045f8bf
+void fn_0045f3d2_owner::fn_0045f8bf()
+{
+	tState_Namespace_CampaignSelector::tState_CampaignSelector &state =
+		*reinterpret_cast<tState_Namespace_CampaignSelector::tState_CampaignSelector *>(this);
+	typedef std::vector<fn_0045e63a_record> tRecords;
+	tRecords &records = reinterpret_cast<tRecords &>(state.m_ec);
+	// MATCH-ONLY: like fn_0045f571, pass the control in ecx to 0x004d269b.
+	union { bool ( __stdcall *plain )( int, int, char ); bool ( fn_004d2636_object::*member )( int, int, char ); } enable;
+	enable.plain = ::fn_004d269b;
+
+	if ( field_18 != -1 && (unsigned int)field_18 < records.size() )
+	{
+		std::stringstream stream;
+		( state.m_2c.*enable.member )( (int)g_00844118, (int)g_00844128, true );
+		fn_0045e63a_record &record = records[field_18];
+		state.m_1c = record.m_48;
+		( (fn_00460e13_class*)stream.rdbuf() )->str( "" );
+		stream << "~F:Arial12~" << record.m_48.c_str();
+		fn_004d3179( g_008440e8[0], tString( stream.str().c_str() ) );
+
+		( (fn_00460e13_class*)stream.rdbuf() )->str( "" );
+		stream << "~F:Arial8~";
+		fn_00404e8a( stream << "Ver: ", *(std::string *)( (tBaseWeapon *)&record )->tBaseWeapon::vfunction121() ) << std::endl << std::endl;
+		fn_00404e8a( stream, record.m_58 ) << "\n";
+		stream << "\nPopulation: " << static_cast<long>( ( (tObject_00543551 *)&record )->fn_0054a8c8() ) << "/" << static_cast<long>( ( (tObject_00543551 *)&record )->fn_0054a61d() )
+			<< " players, " << static_cast<long>( ( (fn_0043bb8a_owner *)&record )->fn_0043bb8a() ) << "/" << static_cast<long>( ( (fn_005430ad_owner *)&record )->fn_00543514() ) << " logged on.";
+
+		std::vector<std::string> empireNames;
+		fn_0040c868()->GetList( "RaceNames/FullEmpireNames", &empireNames, NULL );
+		stream << "\nEmpires:";
+		for ( std::vector<long>::iterator race = record.m_a8.begin(); race != record.m_a8.end(); ++race )
+		{
+			if ( *race > -1 && *race < 26 )
+			{
+				std::string name;
+				if ( empireNames.size() > *race )
+					fn_00404e8a( stream << "\n - ", empireNames[*race] );
+				else
+					stream << "\n - " << "invalid race (" << *race << ")";
+			}
+		}
+		fn_004d3179( g_008440e8[1], tString( stream.str().c_str() ) );
+	}
+	else
+	{
+		( state.m_2c.*enable.member )( (int)g_00844118, (int)g_00844128, false );
+		fn_004d3179( g_008440e8[0], tString() );
+		fn_004d3179( g_008440e8[1], tString() );
+	}
+}
+
 #include "unsorted/c_005cf073_Object.h"
 #include "unsorted/fn_004601db_class.h"
 #include "unsorted/tObject_0090b730.h"
