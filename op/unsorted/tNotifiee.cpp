@@ -1,3 +1,31 @@
+#include <vector>
+// MATCH-ONLY: the library's vector as 0x00680710 uses it, its insert declared only: VC6 expands the
+// library's own there, where the original calls it (0x0071b780).
+namespace std
+{
+template<> class vector< unsigned long, allocator< unsigned long > >
+{
+public:
+	typedef allocator< unsigned long > _A;
+	typedef _A::size_type size_type;
+	typedef _A::pointer iterator;
+
+	explicit vector( const _A& _Al = _A() ) : allocator( _Al ), _First( 0 ), _Last( 0 ), _End( 0 ) {}
+	~vector()
+	{
+		allocator.deallocate( _First, _End - _First );
+		_First = 0, _Last = 0, _End = 0;
+	}
+	iterator end() { return ( _Last ); }
+	void push_back( const unsigned long& _X ) { insert( end(), 1, _X ); }
+	void insert( iterator _P, size_type _M, const unsigned long& _X );
+
+protected:
+	_A allocator;
+	iterator _First, _Last, _End;
+};
+}
+
 #include "Tiger/tstring.h"
 
 #include "Tiger/tsay.h"
@@ -8,27 +36,653 @@ extern unsigned char g_00c69414;
 // argument as the tSay call immediately following it.
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message, ... );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
+// MATCH-ONLY: each switch shows this unit the members that 0x00680710 calls.
+#define TOBJBASE_FN_0067D7B0
+#define TMAINSTAGE_FN_00674A00 1
+#define TMAINSTAGE_FN_006749F0 1
+#define TVISNOTIFIEE_FN_00684900 1
+#define TINTERPRETER_FN_00680710 1
+#define C_00C690D0_OBJECT_FN_00680710 1
 #include "unsorted/tInterpreter.h"
-// The class is in unsorted/tInterpreter.h; empty lines keep the line numbers.
+#include "unsorted/fn_00680420_owner.h"
+#include "unsorted/tVisGroup.h"
+#include "unsorted/tControl.h"
+#include "unsorted/tVisStateObject.h"
+#include "unsorted/tScrollBox.h"
+#include "unsorted/tUIStage.h"
+#include "unsorted/c_00c690d0_Object.h"
+#include "unsorted/tActionUser.h"
+#include "unsorted/tActionBase.h"
+#include "unsorted/fn_00571a58_owner.h"
 
+extern c_00c690d0_Object *g_00c690d0;
+int fn_00675ec0( const tString &name );
+unsigned long fn_00672870();
+void fn_0067efb0( int id, int arg );
+void fn_0067f830( tVisObject *object, const char *name, int a, int b, int c );
+void fn_0067fc40( tVisObject *object, const char *name );
+void fn_0067fe30( tVisObject *object, const char *name );
+void fn_0067ff90( tVisObject *object, const char *name );
+// HYPOTHESIS: 0x0067f830 answers what the interpreter has to wait for, or 0; the symbol its other
+// callers gave it returns nothing.
+typedef int (*fn_0067f830_Call)( tVisObject *object, const char *name, int a, int b, int c );
 
+// HYPOTHESIS: a warning, on the empty debug print and in the log; its arguments are evaluated twice.
+#define fn_00680710_WARN( args ) \
+	if ( !g_00c69414 ) \
+	{ \
+		( (fn_006c9980_Message)LogThreadEvent ) args; \
+		g_00c693a0.mSay args; \
+	}
 
+// HYPOTHESIS: the stage's object of an id, and the same made under a parent when there is none.
+inline tVisObject *fn_00680710_find( int id )
+{
+	return g_00c690d0 ? (tVisObject *)g_00c690d0->fn_00674750( id ) : 0;
+}
+inline tVisObject *fn_00680710_make( int id, tVisObject *parent )
+{
+	return g_00c690d0 ? g_00c690d0->fn_00674800( id, (c_00c690d0_Object *)parent ) : 0;
+}
+// HYPOTHESIS: starts the stage's change of scene; nothing to wait for when there is no stage.
+inline int fn_00680710_change( void *from, void *to, int flags, int a, int b, int c, void (*callback)( int, int ), int id, int thread )
+{
+	return g_00c690d0 ? g_00c690d0->fn_00674270( from, to, flags, a, b, c, callback, id, thread ) : 1;
+}
 
+// HYPOTHESIS: three words 0x0067f830 takes by address.
+struct fn_00680710_triple
+{
+	int	field_0;
+	int	field_4;
+	int	field_8;
+};
 
+// HYPOTHESIS: an inline of the original's: the same four stores through a pointer open 0x006805d0's
+// failure.
+inline void fn_00680710_clear( tInterpreter_Result &result )
+{
+	result.field_00 = 0;
+	result.field_04 = 0;
+	result.field_14 = 0;
+	result.field_08[0] = 0;
+}
 
+// The next byte of the code, by the class its reader is claimed on, and the object that runs it.
+#define fn_00680710_READ() ( (fn_00680420_owner *)this )->fn_00680480()
+#define fn_00680710_SELF ( (tVisObject *)field_FC8 )
 
-
-
-
-
-
-
-
-
-
-
-
-
+// Runs the code from an offset until it ends, waits or gives up its turn.
+// FUNCTION: STARFLEETOP 0x00680710
+tInterpreter_Result tInterpreter::fn_00680710( int start, int value )
+{
+	fn_00680710_clear( field_FCC );
+	field_FEC = 0;
+	field_FE4 = start + value;
+	field_FC4 = 0;
+	field_FC0 = 3;
+	for ( ;; )
+	{
+		unsigned char op = fn_00680710_READ();
+		switch ( op )
+		{
+		case 0x07:
+		{
+			int *address = (int *)fn_00680570();
+			if ( address )
+				fn_00680550( *address );
+			else
+				fn_00680550( 0 );
+			break;
+		}
+		case 0x13:
+		{
+			tString *text = (tString *)fn_00680570();
+			tString *copy = new tString;
+			if ( text )
+				*copy = *text;
+			fn_00680550( (int)copy );
+			break;
+		}
+		case 0x08:
+			fn_00680550( (short)fn_006804a0() );
+			break;
+		case 0x11:
+			fn_00680550( fn_006804d0() );
+			break;
+		case 0x15:
+		{
+			char *text = fn_00680520();
+			tString *copy = new tString;
+			*copy = text;
+			fn_00680550( (int)copy );
+			break;
+		}
+		case 0x1a:
+			fn_00680550( (int)( (fn_00680420_owner *)this )->fn_00680460( fn_006804a0() ) );
+			break;
+		case 0x09:
+		{
+			int word = fn_00680570();
+			int *address = (int *)fn_00680570();
+			if ( address )
+				*address = word;
+			break;
+		}
+		case 0x14:
+		{
+			tString *text = (tString *)fn_00680570();
+			tString *variable = (tString *)fn_00680570();
+			if ( variable && text )
+				*variable = *text;
+			delete text;
+			break;
+		}
+		case 0x17:
+		{
+			unsigned char kind = fn_00680710_READ();
+			tString *right = (tString *)fn_00680570();
+			tString *left = (tString *)fn_00680570();
+			fn_00681aa0( kind, right, left );
+			break;
+		}
+		case 0x00:
+			fn_00680550( fn_00680570() + fn_00680570() );
+			break;
+		case 0x01:
+		{
+			int right = fn_00680570();
+			int left = fn_00680570();
+			fn_00680550( left - right );
+			break;
+		}
+		case 0x03:
+		{
+			int right = fn_00680570();
+			int left = fn_00680570();
+			fn_00680550( left / right );
+			break;
+		}
+		case 0x02:
+			fn_00680550( fn_00680570() * fn_00680570() );
+			break;
+		case 0x04:
+			fn_00680550( fn_00680570() == fn_00680570() );
+			break;
+		case 0x05:
+		{
+			int right = fn_00680570();
+			int left = fn_00680570();
+			fn_00680550( left < right );
+			break;
+		}
+		case 0x06:
+		{
+			int right = fn_00680570();
+			int left = fn_00680570();
+			fn_00680550( left > right );
+			break;
+		}
+		case 0x1d:
+			fn_00680550( fn_00680570() && fn_00680570() );
+			break;
+		case 0x1e:
+			fn_00680550( fn_00680570() || fn_00680570() );
+			break;
+		case 0x1c:
+			fn_00680550( !fn_00680570() );
+			break;
+		case 0x0d:
+			field_FE4 = (short)fn_006804a0();
+			break;
+		case 0x0e:
+		{
+			int target = (short)fn_006804a0();
+			if ( !fn_00680570() )
+				field_FE4 = target;
+			break;
+		}
+		case 0x0f:
+			return field_FCC;
+		case 0x10:
+			fn_00680550( -fn_00680570() );
+			break;
+		case 0x12:
+		{
+			int number = fn_00680570();
+			fn_00680710_WARN( ( "%d", number ) )
+			break;
+		}
+		case 0x16:
+			if ( field_10 < 0x98 )
+			{
+				fn_00680710_WARN( ( "%s", fn_00680520() ) )
+			}
+			else
+			{
+				tString *text = (tString *)fn_00680570();
+				if ( text )
+				{
+					fn_00680710_WARN( ( "%s", text->mCharStr() ) )
+					delete text;
+				}
+				else
+				{
+					fn_00680710_WARN( ( "" ) )
+				}
+			}
+			break;
+		case 0x19:
+			break;
+		case 0x20:
+			fn_00680550( (int)fn_00680710_find( fn_00680710_SELF->fn_0067cc50( fn_006804d0() ) ) );
+			break;
+		case 0x2f:
+			fn_00680550( fn_00680710_SELF->fn_0067cc50( fn_006804d0() ) );
+			break;
+		case 0x3c:
+			if ( field_10 < 0x98 )
+			{
+				tString name( fn_00680520() );
+				fn_00680550( fn_00675ec0( name ) );
+			}
+			else
+			{
+				tString *name = (tString *)fn_00680570();
+				int id = fn_00675ec0( *name );
+				if ( !id )
+				{
+					fn_00680710_WARN( ( "does not recognize object named '%s'\n", name->mCharStr() ) )
+				}
+				delete name;
+				fn_00680550( id );
+			}
+			break;
+		case 0x3b:
+			if ( field_10 < 0x98 )
+			{
+				tString name( fn_00680520() );
+				fn_00680550( (int)fn_00680710_find( fn_00675ec0( name ) ) );
+			}
+			else
+			{
+				tString *name = (tString *)fn_00680570();
+				tVisObject *object = fn_00680710_find( fn_00675ec0( *name ) );
+				if ( !object )
+				{
+					fn_00680710_WARN( ( "could not find object named '%s'\n", name->mCharStr() ) )
+				}
+				delete name;
+				fn_00680550( (int)object );
+			}
+			break;
+		case 0x21:
+			fn_00680550( (int)field_FC8 );
+			break;
+		case 0x30:
+			fn_00680550( field_FC8->field_48 );
+			break;
+		case 0x22:
+			fn_00680550( (int)fn_00680710_SELF->field_0C );
+			break;
+		case 0x31:
+		{
+			tVisObject *parent = fn_00680710_SELF->field_0C;
+			if ( parent )
+				fn_00680550( parent->field_48 );
+			else
+				fn_00680550( 0 );
+			break;
+		}
+		case 0x23:
+		case 0x24:
+		{
+			int y = fn_00680570();
+			int x = fn_00680570();
+			tVisObject *object = (tVisObject *)fn_00680570();
+			if ( object )
+				object->vfunction7( x, y );
+			break;
+		}
+		case 0x40:
+		case 0x41:
+		{
+			tVisObject *other = (tVisObject *)fn_00680570();
+			tVisObject *object = (tVisObject *)fn_00680570();
+			if ( other && object )
+			{
+				if ( other->field_0C != object->field_0C )
+				{
+					fn_00680710_WARN( ( "Move: objects don't have a common parent\n" ) )
+				}
+				else if ( op == 0x41 )
+					other->field_0C->fn_0067d7b0( object, other );
+				else
+					other->field_0C->fn_0067d870( object, other );
+			}
+			else
+			{
+				fn_00680710_WARN( ( "bad object(s) in Move command\n" ) )
+			}
+			break;
+		}
+		case 0x25:
+		{
+			tVisObject *object = (tVisObject *)fn_00680570();
+			if ( object )
+				object->vfunction18();
+			break;
+		}
+		case 0x26:
+		{
+			tVisObject *object = (tVisObject *)fn_00680570();
+			if ( object )
+				object->fn_0067ce90();
+			break;
+		}
+		case 0x3e:
+		{
+			tVisStateObject *control = dynamic_cast< tVisStateObject * >( (tObjBase *)fn_00680570() );
+			if ( control )
+				control->vfunction15( true );
+			break;
+		}
+		case 0x3f:
+		{
+			tVisStateObject *control = dynamic_cast< tVisStateObject * >( (tObjBase *)fn_00680570() );
+			if ( control )
+				control->vfunction15( false );
+			break;
+		}
+		case 0x32:
+		{
+			int y = fn_00680570();
+			int x = fn_00680570();
+			tScrollBox *box = dynamic_cast< tScrollBox * >( (tObjBase *)fn_00680570() );
+			if ( box )
+				box->fn_006883e0( -x, -y );
+			break;
+		}
+		case 0x33:
+		{
+			int y = fn_00680570();
+			int x = fn_00680570();
+			tScrollBox *box = dynamic_cast< tScrollBox * >( (tObjBase *)fn_00680570() );
+			if ( box )
+				box->fn_00688440( x, y );
+			break;
+		}
+		case 0x27:
+		{
+			int id = fn_00680570();
+			tVisObject *object = fn_00680710_make( id, (tVisObject *)g_00c690d0 );
+			if ( object )
+				( (tControl *)object )->vfunction40();
+			break;
+		}
+		case 0x38:
+		case 0x39:
+		case 0x3a:
+		{
+			unsigned long shown = 0;
+			int hidden = 0;
+			int b = 0;
+			int a = 0;
+			int c = 0;
+			int flags = fn_00680710_READ();
+			if ( flags & 0x20 )
+				c = fn_00680570();
+			if ( flags & 0x80 )
+				b = fn_00680570();
+			if ( flags & 0x40 )
+				a = fn_00680570();
+			flags &= 0x1f;
+			std::vector< unsigned long > from;
+			std::vector< unsigned long > to;
+			if ( op != 0x39 )
+			{
+				int count = (short)fn_006804a0();
+				for ( int i = 0; i < count; i++ )
+				{
+					shown = fn_00680570();
+					if ( shown )
+						to.push_back( shown );
+				}
+			}
+			if ( op != 0x38 )
+			{
+				int count = (short)fn_006804a0();
+				for ( int i = 0; i < count; i++ )
+				{
+					hidden = fn_00680570();
+					// MATCH-ONLY: the cast names the folded insert (0x005de471) by its one symbol.
+					if ( hidden )
+						( (fn_00571a58_owner &)from ).fn_005de471( (fn_00571a58_inner *)from.end(), 1, (int)&hidden );
+				}
+			}
+			if ( !fn_00680710_change( &from, &to, flags, a, b, c, fn_0067efb0, field_FC8->field_48, field_04 ) )
+				return fn_00680590();
+			break;
+		}
+		case 0x2e:
+		{
+			int id = fn_00680570();
+			tVisObject *object = fn_00680710_find( id );
+			if ( !object )
+				object = fn_00680710_make( id, fn_00680710_SELF );
+			if ( object )
+				( (tControl *)object )->vfunction40();
+			break;
+		}
+		case 0x46:
+			fn_00680570();
+		case 0x45:
+		{
+			tVisObject *parent = (tVisObject *)fn_00680570();
+			int id = fn_00680570();
+			if ( parent && id && !fn_00680710_find( id ) )
+				fn_00680710_make( id, parent );
+			break;
+		}
+		case 0x51:
+		{
+			tVisObject *parent = (tVisObject *)fn_00680570();
+			int id = fn_00680570();
+			if ( parent && id && !fn_00680710_find( id ) )
+			{
+				tScrollBox *box = dynamic_cast< tScrollBox * >( (tObjBase *)parent );
+				if ( box )
+					box->fn_00688aa0( id );
+				else
+				{
+					fn_00680710_WARN( ( "Cannot append child: object %d is not a scroll box\n", parent->field_48 ) )
+				}
+			}
+			break;
+		}
+		case 0x2b:
+			if ( g_00c690d0 )
+				( (tMainStage *)g_00c690d0 )->fn_006749a0( (long)field_FC8 );
+			break;
+		case 0x2a:
+		{
+			tVisObject *object = fn_00680710_find( fn_00680570() );
+			if ( object && g_00c690d0 )
+				( (tMainStage *)g_00c690d0 )->fn_006749f0( object );
+			break;
+		}
+		case 0x44:
+		{
+			tVisObject *object = (tVisObject *)fn_00680570();
+			if ( object && g_00c690d0 )
+				( (tMainStage *)g_00c690d0 )->fn_00674a00( object );
+			break;
+		}
+		case 0x4c:
+			fn_00680650( 1 );
+			break;
+		case 0x4b:
+		{
+			int wanted = fn_00680710_READ();
+			int word = fn_00680570();
+			fn_00680650( wanted );
+			fn_00680550( word );
+			break;
+		}
+		case 0x1b:
+			fn_006825b0( fn_00680710_READ() );
+			break;
+		case 0x2c:
+		{
+			fn_00680710_triple to = { 0 };
+			fn_00680710_triple from = { 0 };
+			int rate = 0;
+			int waited;
+			int flags = fn_00680710_READ();
+			if ( flags & 4 )
+			{
+				to.field_8 = fn_00680570();
+				to.field_0 = fn_00680570();
+				to.field_4 = fn_00680570();
+			}
+			if ( flags & 2 )
+			{
+				from.field_8 = fn_00680570();
+				from.field_0 = fn_00680570();
+				from.field_4 = fn_00680570();
+			}
+			if ( flags & 1 )
+				rate = fn_00680570();
+			if ( field_10 < 0x98 )
+				waited = ( (fn_0067f830_Call)fn_0067f830 )( fn_00680710_SELF, fn_00680520(), rate, (int)&from, (int)&to );
+			else
+			{
+				tString *name = (tString *)fn_00680570();
+				waited = ( (fn_0067f830_Call)fn_0067f830 )( fn_00680710_SELF, name->mCharStr(), rate, (int)&from, (int)&to );
+				delete name;
+			}
+			if ( waited && ( flags & 8 ) )
+			{
+				field_FCC.field_04 = 2;
+				field_FCC.field_14 = waited;
+			}
+			break;
+		}
+		case 0x36:
+			if ( field_10 < 0x98 )
+				fn_0067fe30( fn_00680710_SELF, fn_00680520() );
+			else
+			{
+				tString *name = (tString *)fn_00680570();
+				fn_0067fe30( fn_00680710_SELF, name->mCharStr() );
+				delete name;
+			}
+			break;
+		case 0x35:
+			if ( field_10 < 0x98 )
+				fn_0067ff90( fn_00680710_SELF, fn_00680520() );
+			else
+			{
+				tString *name = (tString *)fn_00680570();
+				fn_0067ff90( fn_00680710_SELF, name->mCharStr() );
+				delete name;
+			}
+			break;
+		case 0x37:
+		{
+			tString *name = (tString *)fn_00680570();
+			if ( name && name->mStrLen() )
+			{
+				tActionUser user;
+				user.fn_00684900( name->mCharStr() );
+				if ( user.field_0x4 )
+				{
+					tActionBase *action = dynamic_cast< tActionBase * >( user.field_0x4 );
+					if ( action && action->m18 == 0 )
+					{
+						if ( user.field_0x4 )
+							( (tActionBase *)user.field_0x4 )->vfunction2( &user, 1 );
+					}
+					else
+					{
+						fn_00680710_WARN( ( "'%s' is not an action or not active\n", name->mCharStr() ) )
+					}
+				}
+				else
+				{
+					fn_00680710_WARN( ( "'%s' is not understood\n", name->mCharStr() ) )
+				}
+			}
+			break;
+		}
+		case 0x2d:
+			if ( field_10 < 0x98 )
+				fn_0067fc40( fn_00680710_SELF, fn_00680520() );
+			else
+			{
+				tString *name = (tString *)fn_00680570();
+				if ( name )
+				{
+					fn_0067fc40( fn_00680710_SELF, name->mCharStr() );
+					delete name;
+				}
+			}
+			break;
+		case 0x47:
+		{
+			tVisObject *object = (tVisObject *)fn_00680570();
+			if ( object )
+			{
+				if ( object->vfunction11() )
+				{
+					if ( object->vfunction2( object ) )
+						object->vfunction12();
+				}
+				else
+				{
+					fn_00680710_WARN( ( "Object %d does not take focus\n", object->field_48 ) )
+				}
+			}
+			break;
+		}
+		case 0x34:
+			field_FCC = fn_00680590();
+			field_FCC.field_00 = field_FE4 - start;
+			field_FCC.field_04 = 3;
+			field_FCC.field_08[2] = fn_00680570();
+			field_FCC.field_08[0] = fn_00680570();
+			field_FCC.field_08[1] = fn_00680570();
+			return field_FCC;
+		case 0x42:
+		{
+			int delay = fn_00680570();
+			if ( delay > 0 )
+			{
+				field_FE8 = fn_00672870() + delay;
+				return fn_00680590();
+			}
+			break;
+		}
+		case 0x4d:
+		case 0x4e:
+		case 0x4f:
+			fn_00681c20( op );
+			break;
+		case 0x50:
+			fn_00681d60( fn_00680710_READ() );
+			break;
+		case 0x3d:
+			( (tMainStage *)g_00c690d0 )->vfunction39();
+			break;
+		case 0x43:
+			field_FEC = fn_006804a0();
+			break;
+		default:
+			fn_00680710_WARN( ( "UNDEFINED OP CODE %d\n", op ) )
+			break;
+		}
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00681aa0
 iTruth tInterpreter::fn_00681aa0( int op, tString *right, tString *left )

@@ -38,6 +38,9 @@ public:
 	// HYPOTHESIS: joins the notifier registered under the name; tVarButtonGroup (0x004becea)
 	// calls it with m08 after leaving the old one.
 	void fn_00684920( const tString &name );
+#ifdef TVISNOTIFIEE_FN_00684900	// MATCH-ONLY: declared only in the unit that calls it, tNotifiee.cpp
+	void fn_00684900( const char *name );	// HYPOTHESIS: the same for a plain name
+#endif
 	// HYPOTHESIS: an inline member that leaves the old notifier and joins the one m08 names;
 	// expanded in tGauge's slot 36 (0x004c4347), so it has no address and its name is not known.
 	void fn_Rejoin();

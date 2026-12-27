@@ -53,6 +53,10 @@ public:
 
     iTruth fn_00681aa0( int op, tString *right, tString *left );
     void fn_00681d60( int op );
+#ifdef TINTERPRETER_FN_00680710	// MATCH-ONLY: declared only in the unit that calls them, tNotifiee.cpp
+    void fn_00681c20( int op );    // HYPOTHESIS: runs one of the group of codes it is given
+    void fn_006825b0( int op );    // HYPOTHESIS: the same for the byte that follows the code
+#endif
 
 private:
     int field_04;    // HYPOTHESIS: not read by any function written so far
@@ -68,7 +72,7 @@ private:
     tInterpreter_Result field_FCC;
     int field_FE4;    // HYPOTHESIS: the index into the code
     int field_FE8;
-    char field_FEC[0xff0 - 0xfec];
+    int field_FEC;    // HYPOTHESIS: a 16-bit value of the code, cleared when a run starts
 };
 
 // HYPOTHESIS: the destructor body is empty and inline: the deleting destructor ends with only
