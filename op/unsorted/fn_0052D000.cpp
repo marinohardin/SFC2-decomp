@@ -241,6 +241,12 @@ const tString &tObject_0096ed60::fn_0052da5a(int a, int rank)
 	return (*(fn_00534950_object **)(m_4c + 4))->fn_00534d93(a, rank);
 }
 
+// FUNCTION: STARFLEETOP 0x0052da6d
+int tObject_0096ed60::fn_0052da6d(int a, int rank)
+{
+	return (*(fn_00534950_object **)(m_4c + 4))->fn_00534dde(a, rank);
+}
+
 // The code reads its object through ecx; its fields are placed on fn_0052dab9_owner above,
 // since tObject_0096ed60.h places none of them.
 // FUNCTION: STARFLEETOP 0x0052dab9
