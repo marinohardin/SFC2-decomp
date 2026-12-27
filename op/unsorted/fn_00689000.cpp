@@ -158,9 +158,9 @@ tStream& fn_00689480( tStream& s, std::vector<c_00689740_Entry>& v )
 
 void fn_00676a00( unsigned short* p );
 
-// MATCH-ONLY: declared here so that 0x00689590 calls the library's insert (0x00689f30) and this
-// unit does not emit a copy of it.
-template<> void std::vector<c_00689740_Entry>::insert( c_00689740_Entry* where, unsigned int n, const c_00689740_Entry& x );
+// MATCH-ONLY: the library's insert (0x00689f30) by its address: under its own name this unit emits
+// a copy of it.
+struct fn_00689f30_vector : public std::vector<c_00689740_Entry> { void fn_00689f30( c_00689740_Entry* where, unsigned int n, const c_00689740_Entry& x ); void push_back( const c_00689740_Entry& x ) { fn_00689f30( end(), 1, x ); } };
 
 // MATCH-ONLY: the original expands the long's reader twice in 0x00689590 and calls its swap
 // (0x00676a00) the third time; this is the expanded form.
@@ -188,7 +188,7 @@ tStream& fn_00689590( tStream& s, std::vector<c_00689740_Entry>& v )
 	for ( ; count; --count )
 	{
 		c_00689740_Entry entry;
-		v.push_back( entry );
+		( (fn_00689f30_vector&)v ).push_back( entry );
 		c_00689740_Entry& e = v.back();
 		fn_00689590_read( s, e.field_00 );
 		unsigned short* p = (unsigned short*)&e.field_2C;

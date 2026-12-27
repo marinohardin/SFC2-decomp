@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR
 #include "unsorted/tTigerQ3Glue.h"
 #include "unsorted/tTigerQ3BltPart.h"
 #include "unsorted/tQBoxRectListEx.h"

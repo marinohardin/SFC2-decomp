@@ -17,8 +17,18 @@ bool fn_0068ba20( unsigned long fontID );	// unsorted/fn_0068B000.cpp
 
 extern char g_00883628;	// HYPOTHESIS: set, a link whose +0x50 is set can be followed too
 
-// MATCH-ONLY: 0x0068f050, declared so that this unit does not emit a copy of it.
-template<> void std::vector<fn_0068ef40_Element>::insert( iterator _P, size_type _M, const fn_0068ef40_Element &_X );
+// MATCH-ONLY: the links' insert (0x0068f050) by its address: under its own name this unit emits a copy of it.
+struct fn_0068f050_vector : public std::vector<fn_0068ef40_Element>
+{
+	void	fn_0068f050( iterator _P, size_type _M, const fn_0068ef40_Element &_X );
+	iterator	insertOne( iterator _P, const fn_0068ef40_Element &_X )
+	{
+		size_type _O = _P - begin();
+		fn_0068f050( _P, 1, _X );
+		return ( begin() + _O );
+	}
+	void	push_back( const fn_0068ef40_Element &_X ) { insertOne( end(), _X ); }
+};
 
 // The element class is in the header; the empty lines keep the line numbers.
 #include "unsorted/fn_0068e4e0.h"
@@ -49,7 +59,7 @@ void fn_0068d830_Item::fn_0068e3f0( tString &href, tString &browser, int c )
 	// HYPOTHESIS: the parsed page is the tDrawHTML (unsorted/tDrawHTML.h).
 	tDrawHTML *page = (tDrawHTML *)this;
 	fn_0068ef40_Element blank;
-	page->field_1c.push_back( blank );
+	( (fn_0068f050_vector &)page->field_1c ).push_back( blank );
 	fn_0068ef40_Element &link = page->field_1c.back();
 	link.field_00 = href;
 	link.field_28 = browser;

@@ -1,6 +1,6 @@
+#define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: this unit emits no copy of std::wstring::erase
 #include <string>
 #include <vector>
-
 #define INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR	// MATCH-ONLY: the constructor below calls the game's copy (0x005d70a1)
 #include "Common/Settings.h"
 #include "Common/Thread/Thread.h"
@@ -81,10 +81,10 @@ fn_005d4ee3_class::fn_005d4ee3_class() :
 	fn_005d481f()->GetList( "ServerSetup/WONDirectoryServer/Addresses", &addresses, NULL );
 
 	field_060 = reinterpret_cast< fn_0046de63_object* >( new WONAPI::ServerContext );
-	// HYPOTHESIS: the address's constructor takes the string itself; it is claimed with a const char*.
+
 	for( unsigned int i = 0; i < addresses.size(); i++ )
 		reinterpret_cast< WONAPI::ServerContext* >( field_060.get() )->fn_006de3a0(
-			fn_006cf290_object( reinterpret_cast< const char* >( &addresses[i] ) ) );
+			fn_006cf290_object( addresses[i] ) );
 	field_020 = reinterpret_cast< fn_0046de63_object* >( new WONAPI::ServerContext );
 
 	field_018 = reinterpret_cast< fn_0046de63_object* >( new iCompletion( (tWonLogon*)this,

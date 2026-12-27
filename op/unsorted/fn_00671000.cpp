@@ -1,6 +1,9 @@
 //	fn_00671000.cpp
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 
+#define XSTRING_OUT_OF_LINE_ERASE	// MATCH-ONLY: this unit emits none of std::string's members
+#define XSTRING_OUT_OF_LINE_FREEZE
+#define XSTRING_OUT_OF_LINE_GROW
 #include "unsorted/fn_00671900_tree.h"
 #include "unsorted/tNotifiee.h"
 #include "unsorted/tValueBase.h"
@@ -14,6 +17,8 @@
 class fn_00671410_tree : public std::set<fn_004832b3_elem>::_Imp
 {
 public:
+	// MATCH-ONLY: the library's _Erase by its address: called by its own name here, VC6 emits a copy of it.
+	void	fn_00450cb5( _Nodeptr root );
 	// MATCH-ONLY: the library's _Inc, with the _Min (0x00672510) the original calls.
 	static __forceinline void	inc( _Nodeptr & _Ptr )
 	{
@@ -39,7 +44,7 @@ public:
 	{
 		for ( _Nodeptr next = root; next != _Nil; root = next )
 		{
-			_Erase( _Right( next ) );
+			fn_00450cb5( _Right( next ) );
 			next = _Left( next );
 			_Freenode( root );
 		}
@@ -80,7 +85,7 @@ public:
 	// MATCH-ONLY: one inline level more, at which VC6 leaves _Erase a call.
 	void	eraseRoot( _Nodeptr root )
 	{
-		_Erase( root );
+		fn_00450cb5( root );
 	}
 	// MATCH-ONLY: the library's range erase again, with _Erase called as in ~tNotifier.
 	void	eraseRangeCall( iterator first, iterator last )

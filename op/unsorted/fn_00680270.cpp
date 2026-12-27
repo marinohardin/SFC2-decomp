@@ -13,8 +13,21 @@ extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
 // MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980).
 void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message, ... );
 
-// MATCH-ONLY: declared as a specialization, so that VC6 calls it (0x006782d0) and emits no copy.
-template<> fn_006782d0_tree::_Pairib fn_006782d0_tree::insert( const value_type& _V );
+// MATCH-ONLY: the map's insert (0x006782d0) by its address: under its own name this unit emits a copy.
+struct fn_006782d0_access : public fn_006782d0_tree { _Pairib fn_006782d0( const value_type& _V ); };
+struct fn_006782d0_map : public fn_00675ec0_map
+{
+	int&	operator[]( const key_type& _Kv )
+	{
+		iterator _P = insertOne( value_type( _Kv, int() ) ).first;
+		return ( (*_P).second );
+	}
+	_Pairib	insertOne( const value_type& _X )
+	{
+		_Imp::_Pairib _Ans = ( (fn_006782d0_access *)this )->fn_006782d0( _X );
+		return ( _Pairib( _Ans.first, _Ans.second ) );
+	}
+};
 
 extern std::map<char, long> g_00c692d8;
 
@@ -86,7 +99,7 @@ fn_00680420_value *fn_00680270( fn_00680420_entry *entry, int kind )
 		made->field_00 = *(const tString *)entry;
 		made->field_28 = kind;
 		made->field_2c = 0;
-		variables[ &made->field_00 ] = (int)made;
+		( (fn_006782d0_map &)variables )[ &made->field_00 ] = (int)made;
 		it = variables.find( (const tString *)entry );
 	}
 	fn_00680270_value *value = (fn_00680270_value *)(*it).second;
