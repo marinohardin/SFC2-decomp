@@ -182,6 +182,14 @@ void fn_004bb511()
 		ship->field_0xad4->vfunction77()->fn_0043b7fe();
 }
 
+// FUNCTION: STARFLEETOP 0x004bb553
+void fn_004bb553()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (ship)
+		ship->field_0xad4->vfunction80()->fn_0043c722();
+}
+
 // FUNCTION: STARFLEETOP 0x004bb583
 void fn_004bb583()
 {
@@ -223,6 +231,17 @@ void fn_004bb629()
 			tObject_0043c0f2 *object = ship->field_0xad4->vfunction80();
 			object->fn_0043bdb6(0);
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004bb664
+void fn_004bb664()
+{
+	tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(((tObject_00525081 *)&g_008e1060)->fn_00525081());
+	if (ship)
+	{
+		tObject_0043c0f2 *object = ship->field_0xad4->vfunction80();
+		object->fn_0043c56c(1);
 	}
 }
 
