@@ -21173,8 +21173,8 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x007331d0	function	fn_007331d0		?fn_007331d0@@YIHPADPAU_SECURITY_ATTRIBUTES@@@Z	callers		none
 0x00733250	function	fn_00733250		?fn_00733250@@YIXPAD0@Z	claim		none
 0x00733290	function	fn_00733290					none
-0x007332b0	function	fn_007332b0					none
-0x007332e0	function	fn_007332e0					none
+0x007332b0	function	fn_007332b0		?fn_007332b0@@YIHPAD@Z	callers		none
+0x007332e0	function	fn_007332e0		?fn_007332e0@@YIXPAD@Z	callers		none
 0x00733300	function	fn_00733300		?fn_00733300@@YAHXZ	claim		none
 0x00733320	function	fn_00733320		?fn_00733320@@YAXXZ	claim		none
 0x00733340	function	fn_00733340		?fn_00733340@@YAHPAU_RTL_CRITICAL_SECTION@@PAH@Z	claim		none

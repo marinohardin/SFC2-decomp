@@ -18669,9 +18669,9 @@ address	size	symbol	source	modes	decorated
 0x0072ede0	7	fn_0072ede0_owner::fn_0072ede0()	unsorted/fn_0072EDD0.cpp	vc6 guest	?fn_0072ede0@fn_0072ede0_owner@@QAEPAHXZ
 0x0072f110	13	fn_0072f110(void *)	unsorted/fn_0072F000.cpp	vc6 guest	?fn_0072f110@@YAKPAX@Z
 0x0072f150	110	fn_0072f150(unsigned long,unsigned long,char *)	unsorted/fn_0072F000.cpp	vc6 guest	?fn_0072f150@@YAPADKKPAD@Z
-0x0072f1c0	345	fn_0072f1c0(char *)	unsorted/fn_0072F000.cpp	partial	?fn_0072f1c0@@YGKPAD@Z
+0x0072f1c0	345	fn_0072f1c0(char *)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f1c0@@YGKPAD@Z
 0x0072f320	165	fn_0072f320(char *)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f320@@YIKPAD@Z
-0x0072f3d0	378	fn_0072f3d0(char *,unsigned long,int)	unsorted/fn_0072F000.cpp	partial	?fn_0072f3d0@@YGKPADKH@Z
+0x0072f3d0	378	fn_0072f3d0(char *,unsigned long,int)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f3d0@@YGKPADKH@Z
 0x0072f550	96	fn_0072f550(char *,unsigned short,unsigned long)	unsorted/fn_0072F000.cpp	vc6 guest	?fn_0072f550@@YAKPADGK@Z
 0x0072f5b0	458	fn_0072f5b0(char *)	unsorted/fn_0072F000.cpp	partial	?fn_0072f5b0@@YIHPAD@Z
 0x0072f780	39	fn_0072f780(char *)	unsorted/fn_0072F000.cpp	vc6	?fn_0072f780@@YIPADPAD@Z
@@ -18679,20 +18679,20 @@ address	size	symbol	source	modes	decorated
 0x0072f7c0	809	fn_0072f7c0(char *,unsigned short,unsigned long,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072f7c0@@YIPADPADGKKK@Z
 0x0072fb10	401	fn_0072fb10(char *,int)	unsorted/fn_0072F000.cpp	partial	?fn_0072fb10@@YIHPADH@Z
 0x0072fcb0	24	fn_0072fcb0(char *,unsigned char)	unsorted/fn_0072F000.cpp	vc6	?fn_0072fcb0@@YIGPADE@Z
-0x0072fcd0	345	fn_0072fcd0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072fcd0@@YIPADPADKK@Z
+0x0072fcd0	345	fn_0072fcd0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072fcd0@@YIPADPADKK@Z
 0x0072fe50	38	fn_0072fe50(char *,char *,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072fe50@@YIGPAD0K@Z
 0x0072fe80	77	fn_0072fe80(char *,unsigned short,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072fe80@@YIXPADGK@Z
 0x0072ff10	124	fn_0072ff10(char *,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072ff10@@YIGPADK@Z
 0x0072ff90	17	fn_0072ff90(char *,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072ff90@@YIGPADK@Z
 0x0072ffb0	58	fn_0072ffb0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072ffb0@@YIGPADKK@Z
-0x0072fff0	435	fn_0072fff0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	partial	?fn_0072fff0@@YGPADPADKK@Z
+0x0072fff0	435	fn_0072fff0(char *,unsigned long,unsigned long)	unsorted/fn_0072F000.cpp	vc6	?fn_0072fff0@@YGPADPADKK@Z
 0x007301b0	392	fn_007301b0(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_007301b0@@YIPADPADKK@Z
 0x00730340	37	fn_00730340(char *,int *)	unsorted/fn_00730000.cpp	vc6	?fn_00730340@@YIXPADPAH@Z
 0x00730370	406	fn_00730370(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730370@@YIPADPADKK@Z
 0x00730540	279	fn_00730540(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730540@@YIPADPADKK@Z
 0x00730660	210	fn_00730660(char *,unsigned short,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730660@@YIPADPADGK@Z
-0x00730740	448	fn_00730740(char *)	unsorted/fn_00730000.cpp	partial	?fn_00730740@@YGHPAD@Z
-0x00730a00	638	fn_00730a00(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730a00@@YGPADPADKK@Z
+0x00730740	448	fn_00730740(char *)	unsorted/fn_00730000.cpp	vc6	?fn_00730740@@YGHPAD@Z
+0x00730a00	638	fn_00730a00(char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	vc6	?fn_00730a00@@YGPADPADKK@Z
 0x00730c80	620	fn_00730c80(char **,char *,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730c80@@YIGPAPADPADKK@Z
 0x00730f10	404	fn_00730f10(char *,char **,unsigned long,unsigned long)	unsorted/fn_00730000.cpp	partial	?fn_00730f10@@YIHPADPAPADKK@Z
 0x007310b0	438	fn_007310b0(char *,unsigned long)	unsorted/fn_00731000.cpp	partial	?fn_007310b0@@YIHPADK@Z
@@ -18718,7 +18718,7 @@ address	size	symbol	source	modes	decorated
 0x00731fe0	123	fn_00731fe0(char *)	unsorted/fn_00731000.cpp	partial	?fn_00731fe0@@YIHPAD@Z
 0x00732060	171	fn_00732060(char *)	unsorted/fn_00732000.cpp	vc6	?fn_00732060@@YIHPAD@Z
 0x00732110	52	fn_00732110(char *)	unsorted/fn_00732000.cpp	vc6	?fn_00732110@@YIHPAD@Z
-0x00732150	517	fn_00732150(char *,char *)	unsorted/fn_00732000.cpp	partial	?fn_00732150@@YGHPAD0@Z
+0x00732150	517	fn_00732150(char *,char *)	unsorted/fn_00732000.cpp	vc6	?fn_00732150@@YGHPAD0@Z
 0x00732370	17	fn_00732370(unsigned long)	unsorted/fn_00732000.cpp	vc6	?fn_00732370@@YIPAXK@Z
 0x00732390	17	fn_00732390(void*)	unsorted/fn_00732000.cpp	vc6	?fn_00732390@@YIXPAX@Z
 0x007323b0	335	fn_007323b0(char *,char *,unsigned long,unsigned long *,unsigned long)	unsorted/fn_00732000.cpp	partial	?fn_007323b0@@YAPADPAD0KPAKK@Z
@@ -18779,9 +18779,9 @@ address	size	symbol	source	modes	decorated
 0x00734fa0	453	fn_00734fa0(unsigned long,unsigned long,unsigned long,char *,LPSECURITY_ATTRIBUTES)	unsorted/fn_00734000.cpp	partial	?fn_00734fa0@@YIPADKKKPADPAU_SECURITY_ATTRIBUTES@@@Z
 0x00735170	32	fn_00735170(unsigned long)	unsorted/fn_00735000.cpp	vc6	?fn_00735170@@YGPADK@Z
 0x00735190	44	fn_00735190(char *)	unsorted/fn_00735000.cpp	vc6 guest	?fn_00735190@@YAPADPAD@Z
-0x00735590	356	fn_00735590(char *,unsigned long)	unsorted/fn_00735000.cpp	partial	?fn_00735590@@YGKPADK@Z
+0x00735590	356	fn_00735590(char *,unsigned long)	unsorted/fn_00735000.cpp	vc6	?fn_00735590@@YGKPADK@Z
 0x00735700	71	fn_00735700(unsigned long)	unsorted/fn_00735000.cpp	vc6	?fn_00735700@@YIKK@Z
-0x00735750	429	fn_00735750(char *,unsigned short)	unsorted/fn_00735000.cpp	partial	?fn_00735750@@YGHPADG@Z
+0x00735750	429	fn_00735750(char *,unsigned short)	unsorted/fn_00735000.cpp	vc6	?fn_00735750@@YGHPADG@Z
 0x00735900	481	fn_00735900(char *)	unsorted/fn_00735000.cpp	partial	?fn_00735900@@YIHPAD@Z
 0x00735b90	85	fn_00735b90(char *,int)	unsorted/fn_00735000.cpp	vc6	?fn_00735b90@@YIPAKPADH@Z
 0x00735bf0	29	fn_00735bf0(char *,unsigned long *)	unsorted/fn_00735000.cpp	vc6	?fn_00735bf0@@YIXPADPAK@Z

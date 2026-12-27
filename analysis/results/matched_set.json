@@ -168000,8 +168000,8 @@
    "symbol": "?fn_0072f1c0@@YGKPAD@Z",
    "unit": "unsorted/fn_0072F000.cpp",
    "size": 352,
-   "score": 99.956,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x0072f320": {
@@ -168018,8 +168018,8 @@
    "symbol": "?fn_0072f3d0@@YGKPADKH@Z",
    "unit": "unsorted/fn_0072F000.cpp",
    "size": 384,
-   "score": 99.962,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x0072f550": {
@@ -168090,8 +168090,8 @@
    "symbol": "?fn_0072fcd0@@YIPADPADKK@Z",
    "unit": "unsorted/fn_0072F000.cpp",
    "size": 352,
-   "score": 99.957,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x0072fe50": {
@@ -168144,8 +168144,8 @@
    "symbol": "?fn_0072fff0@@YGPADPADKK@Z",
    "unit": "unsorted/fn_0072F000.cpp",
    "size": 448,
-   "score": 99.965,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x007301b0": {
@@ -168198,8 +168198,8 @@
    "symbol": "?fn_00730740@@YGHPAD@Z",
    "unit": "unsorted/fn_00730000.cpp",
    "size": 448,
-   "score": 99.966,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x00730a00": {
@@ -168207,8 +168207,8 @@
    "symbol": "?fn_00730a00@@YGPADPADKK@Z",
    "unit": "unsorted/fn_00730000.cpp",
    "size": 640,
-   "score": 99.977,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x00730c80": {
@@ -168288,7 +168288,7 @@
    "symbol": "?fn_00731450@@YGHPADPAPAD@Z",
    "unit": "unsorted/fn_00731000.cpp",
    "size": 384,
-   "score": 98.347,
+   "score": 98.387,
    "exact": false,
    "recorded": "2026-12-27"
   },
@@ -168369,7 +168369,7 @@
    "symbol": "?fn_00731d40@@YGHPAD@Z",
    "unit": "unsorted/fn_00731000.cpp",
    "size": 336,
-   "score": 98.102,
+   "score": 98.148,
    "exact": false,
    "recorded": "2026-12-27"
   },
@@ -168441,8 +168441,8 @@
    "symbol": "?fn_00732150@@YGHPAD0@Z",
    "unit": "unsorted/fn_00732000.cpp",
    "size": 544,
-   "score": 99.972,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x00732370": {
@@ -168990,8 +168990,8 @@
    "symbol": "?fn_00735590@@YGKPADK@Z",
    "unit": "unsorted/fn_00735000.cpp",
    "size": 368,
-   "score": 99.959,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x00735700": {
@@ -169008,8 +169008,8 @@
    "symbol": "?fn_00735750@@YGHPADG@Z",
    "unit": "unsorted/fn_00735000.cpp",
    "size": 432,
-   "score": 99.963,
-   "exact": false,
+   "score": 100.0,
+   "exact": true,
    "recorded": "2026-12-27"
   },
   "0x00735900": {
