@@ -20,6 +20,45 @@ template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg
 template<> fn_006373b0_tree::_Pairib fn_006373b0_tree::insert( const value_type& _V );	// 0x00682c10
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V );	// 0x00683590
+template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Lbound( const tString& _Kv ) const;	// 0x00684790
+
+class fn_00683e20_tree;
+extern fn_00683e20_tree* g_00c69304;
+
+class tVisObject;
+typedef tVisObject *(*fn_00683b30_factory)();
+
+// HYPOTHESIS: the object at 0x00c69304 is the map of the control factories by name.
+typedef std::map< tString, fn_00683b30_factory, less_ss > fn_00683b30_map;
+// MATCH-ONLY: the same map by the name of the _Buynode (0x006373b0) and the _Lbound (0x00684790)
+// that the original shares between its maps.
+typedef std::map< tString, int, less_ss > fn_00683b30_shared;
+
+// MATCH-ONLY: declared as a specialization, so that VC6 calls it and emits no copy of it.
+template<> fn_00683b30_map::_Imp::_Pairib fn_00683b30_map::_Imp::insert( const value_type& _V );	// 0x00683ef0
+
+// Files a control factory under a name; false when the name is taken.
+// MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
+// epilogue out twice, as in the original, and further down it shares one. The tree is made without
+// the map around it, so that its _Init is expanded.
+// HYPOTHESIS: 99.96%; every byte agrees and only the name of the insert at 0x00683ef0 differs. The
+// symbol table names it as the insert of the map of ints, the name 0x00683590 calls 0x00682c10 by.
+// FUNCTION: STARFLEETOP 0x00683b30
+bool fn_00683b30( const char *name, fn_00683b30_factory factory )
+{
+	if ( !g_00c69304 )
+		g_00c69304 = (fn_00683e20_tree*)new fn_006373b0_tree( less_ss() );
+	fn_00683b30_shared::iterator it;
+	{
+		tString key( name );
+		it = ( (fn_00683b30_shared*)g_00c69304 )->find( key );
+	}
+	if ( it != ( (fn_00683b30_shared*)g_00c69304 )->end() )
+		return false;
+	tString key( name );
+	( *(fn_00683b30_map*)g_00c69304 )[ key ] = factory;
+	return true;
+}
 
 // HYPOTHESIS: the original expands a 2-byte and a 4-byte swap here, the latter the body of
 // 0x00676a00; their names are not known.
@@ -439,6 +478,22 @@ public:
 };
 
 extern fn_00683e20_tree* g_00c69304;
+
+// The control factory filed under a name, or 0.
+// FUNCTION: STARFLEETOP 0x00683d00
+fn_00683b30_factory fn_00683d00( const char *name )
+{
+	if ( !g_00c69304 )
+		return 0;
+	fn_00683b30_shared::iterator it;
+	{
+		tString key( name );
+		it = ( (fn_00683b30_shared*)g_00c69304 )->find( key );
+	}
+	if ( it == ( (fn_00683b30_shared*)g_00c69304 )->end() )
+		return 0;
+	return (fn_00683b30_factory)(*it).second;
+}
 
 // FUNCTION: STARFLEETOP 0x00683df0
 void fn_00683df0()

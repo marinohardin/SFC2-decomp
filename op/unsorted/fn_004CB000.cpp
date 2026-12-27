@@ -219,7 +219,7 @@ class tSFCStatic *fn_004ccb62();
 
 // HYPOTHESIS: files a control factory under the name the interface files use; the return types.
 typedef tVisObject *(*fn_00683b30_factory)();
-void fn_00683b30( const char *name, fn_00683b30_factory factory );
+bool fn_00683b30( const char *name, fn_00683b30_factory factory );
 
 // HYPOTHESIS: registers the game's own controls.
 // FUNCTION: STARFLEETOP 0x004cb14a
