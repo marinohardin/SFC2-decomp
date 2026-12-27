@@ -808,6 +808,10 @@ std::list<tObject_005d6a66>::iterator tObject_006e3640::FUN_006e3750(std::list<t
 
 // HYPOTHESIS: erase(first, last) of the timer table, with FUN_006e36a0's body
 // written out for each step.
+// Not exact in the return only: the original's loop exit falls into the block the first test jumps
+// to, VC6 here repeats that block. Same bytes with if and do-while, with one return inside an endless
+// loop and with a new iterator returned; worse with the step or the whole loop in an inline function
+// and with the iterator or &m14 declared outside the loop.
 // FUNCTION: STARFLEETOP 0x006e3790
 fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e3790(fn_0060ac82_tree::iterator param_1, fn_0060ac82_tree::iterator param_2)
 {
@@ -817,7 +821,7 @@ fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e3790(fn_0060ac82_tree::iter
 		fn_005d9441_tree* tree = &m14;
 		fn_0060ac82_tree::iterator it = param_1;
 		tObject_006dbc40* entry = (*it).second;
-		mTimers.FUN_0060ac82(it++);
+		fn_006e3000_eraseTimer(&mTimers, (fn_00424ea9_map::iterator&)(it++));
 		fn_005d9441_tree::iterator where = entry->m04;
 		tree->FUN_005d9441(where);
 		entry->FUN_006dbc40();
@@ -847,18 +851,28 @@ void tObject_006e3830::FUN_006e3830(tObject_006e3830& param_1)
 
 // HYPOTHESIS: m28 allows several entries under one key; each entry also goes
 // into the second tree, keyed by its object, which points back at it.
+// Not exact in the stack slots only: the original builds the timer tree's value in result's slot and
+// inserted in param_2's, VC6 here gives each its own (0x20 bytes of locals, the original 0x14). Same
+// bytes with result as a const reference, with the timer tree's value named in a block of its own, and
+// with the maps' inserts as inline functions; worse without link or with link declared after result,
+// with the value and the insert in an inline function, with result assigned after its declaration, and
+// with the second tree's value named. An inline function around the first insert is not expanded, as
+// it needs an exception frame.
 // FUNCTION: STARFLEETOP 0x006e38a0
 bool tObject_006e3830::FUN_006e38a0(const unsigned long& param_1, tObject_006e3000_shared* const& param_2)
 {
 	fn_0060ac82_tree::iterator where = mTree.FUN_006d3a60(param_1);
 	if (!m28 && where != mTree.end())
 		return false;
-	std::pair<fn_005d9441_tree::iterator, bool> result = m14.FUN_006e3f40(fn_005d9441_tree::value_type(param_2, mTree.end()));
-	if (!result.second)
-		return false;
-	tObject_006dbc40* entry = new tObject_006dbc40(param_2, result.first);
-	fn_0060ac82_tree::iterator inserted = mTree.FUN_006e3cf0(where, fn_0060ac82_tree::node::value(param_1, entry));
-	(*result.first).second = inserted;
+	fn_005d9441_tree::iterator link;
+	{
+		std::pair<fn_005d9441_tree::iterator, bool> result = m14.FUN_006e3f40(fn_005d9441_tree::value_type(param_2, mTree.end()));
+		if (!result.second)
+			return false;
+		link = result.first;
+	}
+	fn_0060ac82_tree::iterator inserted = mTree.FUN_006e3cf0(where, fn_0060ac82_tree::node::value(param_1, new tObject_006dbc40(param_2, link)));
+	(*link).second = inserted;
 	return true;
 }
 
