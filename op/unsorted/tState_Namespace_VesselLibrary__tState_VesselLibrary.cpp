@@ -2,6 +2,11 @@
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/fn_0040a621_List.h"
+#include "unsorted/tObject_0090b730.h"
+
+extern fn_0040a621_List g_008949a0;
+long __fastcall fn_005c7fb3( char* param_1 );
 
 void fn_004d3306( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
@@ -90,6 +95,23 @@ int tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0( int contr
 		return -1;
 	}
 }
+
+// HYPOTHESIS: true when the ship type of this name exists and its level is one the game allows.
+// FUNCTION: STARFLEETOP 0x0048a2b1
+char tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a2b1( void *entry )
+{
+	bool allowed = false;
+	tShipSpecs specs;
+	bool found = g_008949a0.fn_0040a621( (const char *)entry, &specs );
+	if ( found )
+	{
+		long level = specs.m_5e0;
+		if ( level <= fn_005c7fb3( (char *)&gObject_0090b730 ) )
+			allowed = true;
+	}
+	return allowed;
+}
+
 // FUNCTION: STARFLEETOP 0x0048a322
 void tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction15( c_0046aa10_message *msg )
 {
@@ -139,4 +161,16 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int valu
 		fn_004d33a8( 0x10005, 0 );
 		break;
 	}
+}
+
+// The implicit destructor and its deleting destructor, emitted by the helper at the end.
+// FUNCTION: STARFLEETOP 0x0048a5ea ??1tState_VesselLibrary@tState_Namespace_VesselLibrary@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0048a6ca ??_GtState_VesselLibrary@tState_Namespace_VesselLibrary@@UAEPAXI@Z
+
+// MATCH-ONLY: exists only to make this unit emit the class's vftable, and with it the implicit
+// destructors above, which no source line defines; not a function of the original.
+void fn_emit_0048a5ea()
+{
+	new tState_Namespace_VesselLibrary::tState_VesselLibrary;
 }
