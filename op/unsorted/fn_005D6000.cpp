@@ -262,32 +262,32 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	guard.Leave();
 }
 
-// HYPOTHESIS: the counted pointer to a data block that 0x006e5790 returns; 0x005d6872 reads the
-// block's text and releases it. The class's name is not known.
-class fn_006e5790_result
-{
-public:
-	~fn_006e5790_result() { if( m_00 ) ( (fn_0046de63_Object*)m_00 )->fn_0046de63(); }
-	const char* data() const { return m_00 ? (const char*)m_00->m08 : 0; }
+#include "unsorted/fn_005d6967_object.h"
+// The two declarations that stood here are in that header; empty lines keep the line numbers.
 
-	fn_0046de63_object* m_00;
-};
 
-// HYPOTHESIS: a finished operation: its status, and whether it carries each of the two texts its
-// two calls of 0x006e5790 return.
-class fn_005d6967_object
-{
-public:
-	fn_006e5790_result fn_006e5790( int flag );
-	fn_006e5790_result fn_005d6967();
-	fn_006e5790_result fn_005d6980();
 
-	char m_00[0x30];
-	long m_30;
-	char m_34[0x5c];
-	bool m_90;
-	bool m_91;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an operation's answer: keeps its two texts and its status.
 // FUNCTION: STARFLEETOP 0x005d6872

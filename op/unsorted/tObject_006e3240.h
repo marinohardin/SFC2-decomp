@@ -63,6 +63,8 @@ public:
 class tRef_006e15b0
 {
 public:
+	// HYPOTHESIS: inline; 0x006e5790 stores a null pointer where it has no block to return.
+	tRef_006e15b0() : mPtr( 0 ) {}
 	tRef_006e15b0(tObject_006e15b0* object);
 	~tRef_006e15b0();
 	// HYPOTHESIS: inline; 0x005d887a loads the pointer before it pushes the argument after it.
