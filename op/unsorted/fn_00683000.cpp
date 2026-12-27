@@ -17,7 +17,6 @@ template<> void fn_00613b70_tree::_Lrotate( _Nodeptr _X );	// 0x00613b70
 template<> void fn_00613b70_tree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
 template<> void fn_00684120_tree::iterator::_Dec();	// 0x006847e0
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006373b0
-template<> fn_006373b0_tree::_Pairib fn_006373b0_tree::insert( const value_type& _V );	// 0x00682c10
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );	// 0x00682ed0
 template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, const value_type& _V );	// 0x00683590
 template<> fn_006373b0_tree::_Nodeptr fn_006373b0_tree::_Lbound( const tString& _Kv ) const;	// 0x00684790
@@ -42,7 +41,7 @@ template<> fn_00683b30_map::_Imp::_Pairib fn_00683b30_map::_Imp::insert( const v
 // epilogue out twice, as in the original, and further down it shares one. The tree is made without
 // the map around it, so that its _Init is expanded.
 // HYPOTHESIS: 99.96%; every byte agrees and only the name of the insert at 0x00683ef0 differs. The
-// symbol table names it as the insert of the map of ints, the name 0x00683590 calls 0x00682c10 by.
+// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
 // FUNCTION: STARFLEETOP 0x00683b30
 bool fn_00683b30( const char *name, fn_00683b30_factory factory )
 {
@@ -326,7 +325,15 @@ struct fn_00683590_access : public fn_006373b0_tree
 	}
 };
 
+// MATCH-ONLY: the plain insert that 0x00683590 calls, by its address.
+struct fn_00683590_insert : public fn_006373b0_tree
+{
+	_Pairib	fn_00682c10( const value_type& _V );
+};
+
 // The library's insert next to a given place, for the map of names and values.
+// HYPOTHESIS: 99.98%; every byte agrees and only the name of the insert at 0x00682c10 differs. The
+// symbol table names it as the insert of the map of ints, the name 0x00627750 calls 0x00627a80 by.
 // MATCH-ONLY: written as a specialization: it hands _Insert the head where op/xtree has other nodes,
 // and leaves the empty tree to the plain insert.
 // FUNCTION: STARFLEETOP 0x00683590
@@ -357,7 +364,7 @@ template<> fn_006373b0_tree::iterator fn_006373b0_tree::insert( iterator _P, con
 				return ( _Insert( _Head, _P._Mynode(), _V ) );
 		}
 	}
-	return ( insert( _V ).first );
+	return ( ( (fn_00683590_insert*)this )->fn_00682c10( _V ).first );
 }
 
 // The library's _Construct of the vector's entry.
