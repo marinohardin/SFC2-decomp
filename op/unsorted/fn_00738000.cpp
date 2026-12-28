@@ -448,3 +448,18 @@ char* fn_00738bdd(int drive, char* buffer, int length)
 	}
 	return strcpy(buffer, path);
 }
+
+// HYPOTHESIS: drive zero means the current drive. Other drives start at one.
+// FUNCTION: STARFLEETOP 0x00738cb2
+int fn_00738cb2(int drive)
+{
+	if (!drive)
+		return 1;
+	char root[4];
+	root[0] = (char)('@' + drive);
+	root[1] = ':';
+	root[2] = '\\';
+	root[3] = 0;
+	UINT type = GetDriveTypeA(root);
+	return type != DRIVE_UNKNOWN && type != DRIVE_NO_ROOT_DIR;
+}
