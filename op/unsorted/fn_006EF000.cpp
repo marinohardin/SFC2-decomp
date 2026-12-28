@@ -44,9 +44,10 @@ inline WONAPI::SmartPtr< fn_006ef570_block >::SmartPtr( tObject_006e3240& buffer
 
 extern WONAPI::BigInteger g_00c7f368;	// HYPOTHESIS: the number one
 
-// MATCH-ONLY: the library's _Tidy (0x005da20a), specialized so that VC6 compiles it here: the
-// original expands it in some places and calls it in others.
-template<> inline void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Tidy( bool _Built )
+// MATCH-ONLY: the body of the library's _Tidy (0x005da20a): the original expands it in some places and
+// calls it in others. A template, not a specialization: VC6 then compiles it after the functions
+// below, and keeps the unwind states around its calls, as the original does.
+template< class C, class Tr, class A > inline void std::basic_string< C, Tr, A >::_Tidy( bool _Built )
 {
 	if ( !_Built || _Ptr == 0 )
 		;
@@ -136,20 +137,20 @@ fn_006ee3d0_result fn_006ef120_object::fn_006ef120( const unsigned char* data, i
 // is set, when bytes are missing or when a block cannot be decrypted.
 // HYPOTHESIS: this class and fn_006eed00_Object are one class under two names, as above.
 // FUNCTION: STARFLEETOP 0x006ef570
-WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void* data, unsigned long size )
+WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void* data, int size )
 {
 	fn_006eed00_Object* self = reinterpret_cast< fn_006eed00_Object* >( this );
 	if ( !fn_006eedf0() )
 		return 0;
 
-	int length = size;
-	if ( length < 4 )
+	if ( size < 4 )
 		return 0;
 
-	int blocks = fn_006e4fe0( *(const int*)data );
-	int pos = 4;
-	length -= 4;
-	if ( length < blocks * self->m_0x19c * 2 - 4 )
+	int pos = 0;
+	int blocks = fn_006e4fe0( *(const int*)( (const char*)data + pos ) );
+	pos += 4;
+	size -= 4;
+	if ( size <blocks * self->m_0x19c * 2 - 4 )
 		return 0;
 
 	std::basic_string<char> first( self->m_0x19c, 0 );
