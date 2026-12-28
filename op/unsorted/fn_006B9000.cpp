@@ -6,6 +6,16 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "unsorted/fn_004021d1_Checksum.h"
+
+extern void* g_007b9cb4[];    // a vftable
+
+// FUNCTION: STARFLEETOP 0x006b9b00
+fn_004021d1_Checksum::fn_004021d1_Checksum()
+{
+	m04 = -1;
+}
+
 // HYPOTHESIS: only the destructor (0x006b9b40) and its deleting form are known.
 class fn_006b9b20_object
 {
@@ -22,6 +32,13 @@ fn_006b9b20_object* fn_006b9b20_object::fn_006b9b20( unsigned int flags )
 	if ( flags & 1 )
 		operator delete( this );
 	return this;
+}
+
+// MATCH-ONLY: the destructor, written as a member so that 0x006b9b20 calls it by this name.
+// FUNCTION: STARFLEETOP 0x006b9b40
+void fn_006b9b20_object::fn_006b9b40()
+{
+	*(void**) this = g_007b9cb4;
 }
 
 // HYPOTHESIS: a callback and its context, one of five at +0x190 (0x006b9cb0).
@@ -69,6 +86,16 @@ int fn_006b9c40( void* object )
 	if ( !object )
 		return 2;
 	return fn_006b9f20( object );
+}
+
+void fn_006ba060( void** handle );
+
+// FUNCTION: STARFLEETOP 0x006b9c60
+void fn_006b9c60( void* object )
+{
+	void** handle = (void**) object;
+	if ( handle && *handle )
+		fn_006ba060( handle );
 }
 
 // HYPOTHESIS: the second argument of 0x006ba580 is a string; only the null pointer is passed here.

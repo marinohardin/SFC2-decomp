@@ -35,6 +35,12 @@ void RefreshListForDesktopCompatibility()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006b8160
+D3DEnum_DriverInfo *D3DEnum_GetFirstDriver()
+{
+	return g_pFirstDriver;
+}
+
 // FUNCTION: STARFLEETOP 0x006b8190
 int tView3DExt::mClip( int count, unsigned int flags )
 {
