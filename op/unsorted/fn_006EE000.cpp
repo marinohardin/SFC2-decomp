@@ -78,11 +78,11 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 
 // Decrypts what 0x006ee3d0 made: blocks of eight bytes, each exclusive-ored with the block before
 // it, the data's length in front. An empty result when no key is set or the length cannot be right.
-// HYPOTHESIS: not exact in one register, two stack slots and the place of the empty return: the original
-// keeps the block's first four bytes in esi, also across operator new, and returns empty right after
-// the first length test; this body keeps them in ecx and returns empty at the function's end. A copy
-// of them made just before the loop gives the original's stack slots, but takes eax for them. Tried
-// without effect on the return: a goto to it, a default constructor; three separate tests repeat it.
+// HYPOTHESIS: not exact in the registers: the original loads the block's first four bytes into esi and
+// uses only that, from the length tests to the last block; this body loads them into eax and copies
+// them to esi for operator new, which moves the registers in and after the loop. Stack slots and jumps
+// agree. Tried without effect: memcpy, a union, a structure, a reference, a pointer or an __int64 for
+// the length, a second variable for it, an inline test or minimum, other forms of the loop's test.
 // FUNCTION: STARFLEETOP 0x006ee740
 fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, long size)
 {
@@ -102,19 +102,22 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 	}
 
 	long length = *(long*)block;
-	if (*(long*)block < 0 || *(long*)block > size - 4 || (size > 12 && *(long*)block < size - 12))
+	if (length < 0)
+		return 0;
+	else if (length > size - 4 || (size > 12 && length < size - 12))
 		return 0;
 
 	unsigned char* out = 0;
-	if (*(long*)block > 0)
+	if (length > 0)
 	{
-		out = new unsigned char[*(long*)block];
-		memcpy(out, block + 4, *(long*)block < 4 ? *(long*)block : 4);
+		out = new unsigned char[length];
+		memcpy(out, block + 4, length < 4 ? length : 4);
 	}
 
 	int inPos = 8;
 	int outPos = 4;
-	while (length - outPos >= 8)
+	long left = *(long*)block;
+	while (left - outPos >= 8)
 	{
 		fn_006ede10(data + inPos, out + outPos);
 		for (i = 0; i < m1048.size(); i++)
