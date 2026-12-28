@@ -414,6 +414,14 @@ fn_00402b90_Obj* fn_00753c49(fn_00402b90_Obj* facet)
 	return facet;
 }
 
+// HYPOTHESIS: both monetary facets pass their international flag through the base.
+// FUNCTION: STARFLEETOP 0x00753c97
+template<> std::_Mpunct<unsigned short>::_Mpunct(size_t refs, bool international)
+	: std::money_base(refs), _Ifl(international)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
@@ -422,6 +430,9 @@ template class std::istreambuf_iterator<unsigned short, std::char_traits<unsigne
 
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
+
+// MATCH-ONLY: emit the constructor in this unit.
+template class std::_Mpunct<unsigned short>;
 
 // MATCH-ONLY: instantiate the wide constructor at 0x007537d6.
 template class std::messages<unsigned short>;
