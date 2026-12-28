@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`9`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`10`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -82,6 +82,13 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `10`: a third compile profile, `network-release`, for the units from `0x006cdb50` to `0x006f3000`
+  (the network library): the flags of `sdk-release` with the compiler `6.5pp`, VC6 SP5 with the
+  Processor Pack's code generator (`toolchain/calibration/network_library.md`). The container and
+  `toolchain/fetch-native.sh` install it beside `6.4` and `6.5`. A consumer that compiles these
+  units rebuilds its container from `toolchain/` (or runs `toolchain/fetch-native.sh`) and passes
+  the profile's `compiler` as `MSVC_VERSION`, as `compile_unit` does. One unit is new,
+  `unsorted/fn_006CDB50.cpp`, split from `unsorted/fn_006CD000.cpp` where the profile changes.
 - `9`: the harness accepts a proven second name of a shared body, additive.
   `harness/second_names.tsv` lists each name with a written proof, `harness/lib/secondnames.py`
   checks every row against the original, and `funcs.add_proven(index, symbol, address, proof)`

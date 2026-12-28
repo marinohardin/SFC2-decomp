@@ -294,9 +294,6 @@ void tObject_006e3240::FUN_006e3270()
 	FUN_006e3240();
 }
 
-// HYPOTHESIS: not exact: the original stores the size in param_1's stack slot and jumps to
-// 0x006e3320, VC6 here pushes it and calls. Same bytes with param_1 reused for the size, with an
-// unsigned long parameter, with throw(), and with both functions returning int.
 // FUNCTION: STARFLEETOP 0x006e32f0
 void tObject_006e3240::FUN_006e32f0(int param_1)
 {
@@ -337,9 +334,6 @@ void tObject_006e3240::FUN_006e3390(int param_1)
 	m0c += param_1;
 }
 
-// HYPOTHESIS: not exact: the original pushes the argument before it copies this to ebx, VC6 here
-// after. Same bytes with a local for the target, char_traits::copy, an unsigned long length,
-// throw() and an int return.
 // FUNCTION: STARFLEETOP 0x006e33b0
 void tObject_006e3240::FUN_006e33b0(const void* param_1, int param_2)
 {
@@ -403,8 +397,6 @@ void tObject_006e3240::FUN_006e34c0(const std::wstring& param_1, unsigned char p
 	FUN_006e33b0(param_1.c_str(), param_1.size() * 2);
 }
 
-// HYPOTHESIS: not exact: the original loads the length before it saves esi, VC6 here after. Same
-// bytes with a local for the length and with the changes listed at 0x006e33b0.
 // FUNCTION: STARFLEETOP 0x006e3500
 void tObject_006e3240::FUN_006e3500(int param_1, const void* param_2, int param_3)
 {
@@ -771,9 +763,6 @@ namespace std { template<> struct pair<fn_005d9441_tree::iterator, bool>
 
 
 
-// HYPOTHESIS: not exact: the original saves edi before it copies this to ebx, VC6 here after. Same
-// bytes with the increment's result in a local; worse with the increment as a statement of its own
-// before the entry is read, and with the body in an inline function that takes this.
 // FUNCTION: STARFLEETOP 0x006e36a0
 fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e36a0(fn_0060ac82_tree::iterator param_1)
 {
@@ -813,10 +802,6 @@ std::list<tObject_005d6a66>::iterator tObject_006e3640::FUN_006e3750(std::list<t
 
 // HYPOTHESIS: erase(first, last) of the timer table, with FUN_006e36a0's body
 // written out for each step.
-// Not exact in the return only: the original's loop exit falls into the block the first test jumps
-// to, VC6 here repeats that block. Same bytes with if and do-while, with one return inside an endless
-// loop and with a new iterator returned; worse with the step or the whole loop in an inline function
-// and with the iterator or &m14 declared outside the loop.
 // FUNCTION: STARFLEETOP 0x006e3790
 fn_0060ac82_tree::iterator tObject_006e36a0::FUN_006e3790(fn_0060ac82_tree::iterator param_1, fn_0060ac82_tree::iterator param_2)
 {
@@ -916,12 +901,6 @@ inline fn_006724f0_pair fn_006e39e0_tree::insertValue(const node::value& _V)
 
 // HYPOTHESIS: the SDK STL's _Tree::insert(iterator, const value_type&), with
 // FUN_006e4360 as _Insert; it passes _Head, not the hint, as _X.
-// Not exact in two instructions: before the shared call of the pair's constructor the original loads
-// its this and then pushes the iterator, VC6 here the reverse. Same with the
-// iterator cast through a pointer and with an inline function around insertValue; the pair in a local
-// keeps that order and makes the frame 0xc bytes, the original 0x18; worse with a
-// conditional expression, a helper that builds the pair, an explicit constructor call, and
-// std::pair's own constructor (VC6 then expands all four).
 // FUNCTION: STARFLEETOP 0x006e39e0
 fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const node::value& _V)
 {
@@ -985,10 +964,6 @@ _Last:
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
-// Not exact in the order of two instructions: in the search loop the original reads the key and then
-// copies _X to _Y, VC6 here the reverse, as it moves nothing across the volatile read. With the key
-// read into a local first, the comparison comes before the copy and the _Insert at begin() takes its
-// result's address in eax, not ecx.
 // FUNCTION: STARFLEETOP 0x006e3bc0
 fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
 {

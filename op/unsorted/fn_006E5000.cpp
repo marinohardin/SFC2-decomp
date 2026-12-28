@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E5000.cpp
 // Functions: 0x006e5190 to 0x006e5e90, 15 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #include <ctype.h>
@@ -178,9 +178,6 @@ bool fn_006e5cf0_object::fn_006e5c70( const char* line )
 }
 
 // Splits an address into its host and its path.
-// HYPOTHESIS: not exact: in both expanded assigns the original loads ecx before it pushes _Copy's
-// argument, and before the jump to that call; here the push comes first. Tried without effect: a
-// reference or pointer to the string, an inline helper, _Copy and _Tidy left without their bodies.
 // FUNCTION: STARFLEETOP 0x006e5cf0
 bool fn_006e5cf0_object::fn_006e5cf0( const char* url )
 {

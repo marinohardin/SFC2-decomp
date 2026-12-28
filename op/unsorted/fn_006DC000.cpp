@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DC000.cpp
 // Functions: 0x006dc010 to 0x006dcfd0, 28 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include "unsorted/fn_006dc4c0_owner.h"
 #include "unsorted/fn_006db000_string.h"
@@ -98,10 +98,6 @@ insert:
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's (<xtree>) expanded.
-// Not exact in one place: in the loop the original reads the key before it copies _X to _Y, this
-// build after. The key read into a local first puts the comparison before the copy as well, and the
-// _Insert at begin() then takes its result's address in eax, the original in ecx. The library's
-// three returns give every instruction right, but VC6 repeats the block the original shares.
 // FUNCTION: STARFLEETOP 0x006dc090
 fn_0060ac82_tree::_Pairib fn_006dc090_Tree::fn_006dc090( const node::value& _V )
 {
@@ -274,8 +270,6 @@ std::list< fn_006dc6d0_Value >::list( const std::allocator< fn_006dc6d0_Value >&
 }
 
 // The library's insert of one element (<list>), for that list; 0x006d4130 copies the element.
-// HYPOTHESIS: one instruction is scheduled differently: the original saves this (mov edi, ecx)
-// after it has pushed the size for operator new, this build before.
 // FUNCTION: STARFLEETOP 0x006dc700
 std::list< fn_006dc6d0_Value >::iterator std::list< fn_006dc6d0_Value >::insert( iterator _P, const fn_006dc6d0_Value& _X )
 {
@@ -332,14 +326,6 @@ template<> inline void fn_006dc870_tree::iterator::_Inc()
 
 // The library's single-element tree erase (<xtree>), for that tree.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
-// sibling's two children the original falls into the rotation (0x006dca41) and jumps to the
-// recolouring it shares with the other side (0x006dcaec); VC6 places the whole rotation after the
-// loop here. The same source is exact at 0x007064b0. The loop as a for that steps to the parent
-// swaps eax and ecx in the whole function; the test before the inner rotation negated, with the
-// rotation in its else, changes nothing. One recolouring for both halves (a goto, or after them), also
-// with a sibling variable of its own for the rotations, for the recolouring or for the colour's
-// address, or in a do loop, keeps VC6's order and swaps eax and ecx.
 // FUNCTION: STARFLEETOP 0x006dc870
 template<> fn_006dc870_tree::iterator fn_006dc870_tree::erase( iterator _P )
 {
@@ -704,13 +690,6 @@ char* fn_006dcf50( char* _U, const char* _V, unsigned int _N )
 #include "unsorted/fn_006d6b60_tree.h"
 
 // The library's single-element tree erase (<xtree>), for the tree of the map 0x006d6b60 destroys.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006dc870: after the test of the right
-// sibling's two children the original falls into the rotation (0x006dd1a1) and jumps to the
-// recolouring it shares with the other side (0x006dd24c); VC6 places the whole rotation after the
-// loop here. Tried besides the forms 0x006d2e00 and 0x006dd420 list: that test as an || of the
-// negations, nested, as a conditional expression and as gotos to the rotation and to a recolouring
-// after it, in one half or both, change nothing; one recolouring for both halves swaps eax and ecx
-// in the whole function wherever the sibling is declared.
 // FUNCTION: STARFLEETOP 0x006dcfd0
 fn_006d6b60_tree::iterator fn_006d6b60_tree::fn_006dcfd0( iterator where )
 {

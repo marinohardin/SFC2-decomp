@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006D4000.cpp
 // Functions: 0x006d4050 to 0x006d4ee0, 24 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <set>
 #include <new>

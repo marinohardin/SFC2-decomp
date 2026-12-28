@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006D3000.cpp
 // Functions: 0x006d31e0 to 0x006d3e00, 11 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include "unsorted/fn_006dbc40_Value.h"
 
@@ -167,11 +167,6 @@ fn_006d31e0_Tree::iterator fn_006d31e0_Tree::fn_006d31e0( iterator _F, iterator 
 
 
 // HYPOTHESIS: the library's insert(const value_type&) (<xtree>), with the first _Insert expanded.
-// Not exact: the original's two later returns of _Insert share one whole block, VC6 here repeats it;
-// and the last two returns store the pair's bool before its iterator, here after.
-// The same with a copy constructor on the iterator or a constructor on the value type. One return of
-// _Insert after joined tests changes the registers of the whole function; a local object with an
-// empty destructor (a lock) brings an exception frame the original does not have.
 // FUNCTION: STARFLEETOP 0x006d3290
 fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d3290(const value_type& _V)
 {
@@ -248,11 +243,6 @@ fn_006d3290_tree::_Pairib fn_006d3290_tree::fn_006d3290(const value_type& _V)
 // HYPOTHESIS: the library's single-element tree erase (<xtree>); the original's key and compare are
 // not shown by it.
 // MATCH-ONLY: a member of a derived class so that only this unit emits a copy, as 0x006d2e00.
-// HYPOTHESIS: not exact in the rebalancing loop only, as 0x006d2e00: after the test of the right
-// sibling's two children the original falls into the rotation (0x006d3671) and jumps to the
-// recolouring it shares with the other side (0x006d371c); VC6 places the whole rotation after the
-// loop here. A goto from the first side into the second side's recolouring, after the test plain or
-// negated, leaves that order as it is and changes the registers of the whole function.
 // FUNCTION: STARFLEETOP 0x006d34a0
 fn_006d34a0_Tree::iterator fn_006d34a0_Tree::fn_006d34a0( iterator _P )
 {
@@ -621,9 +611,6 @@ inline void fn_006d3b10_tree::_Rrotate(node *_X)
 }
 
 // HYPOTHESIS: the library's _Insert (<xtree>), with _Buynode and both rotations expanded.
-// Not exact: the original pushes the node size before it copies this to esi, VC6 here after. The
-// same with the node allocated by a plain operator new, with the allocation written out in the
-// body, and as _Insert of std::set<unsigned long>.
 // FUNCTION: STARFLEETOP 0x006d3b10
 fn_006d3b10_tree::iterator fn_006d3b10_tree::fn_006d3b10(node *_X, node *_Y, const value_type& _V)
 {
@@ -761,8 +748,6 @@ inline void fn_006d3e00_access::_Rrotate(node *_X)
 }
 
 // HYPOTHESIS: the library's _Insert (<xtree>), with _Buynode and both rotations expanded.
-// Not exact: as 0x006d3b10, the original pushes the node size before it copies this to esi, VC6
-// here after. The same with new char[], this in a local, a static _Buynode, or _Buynode written out.
 // FUNCTION: STARFLEETOP 0x006d3e00
 fn_006d3290_tree::iterator fn_006d3290_tree::fn_006d3e00(node *_X, node *_Y, const value_type& _V)
 {

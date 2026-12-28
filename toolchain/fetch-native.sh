@@ -3,6 +3,7 @@
 # tarballs the Docker image also uses, checksum-pinned, into tools/ beside the clone:
 #   tools/wibo/1.2.0/wibo-macos
 #   tools/msvc6/msvc6.4/   (VC6 SP4)     tools/msvc6/msvc6.5/   (SP5)
+#   tools/msvc6/msvc6.5pp/ (SP5 with the Processor Pack)
 # toolchain/bin/cl-native runs CL.EXE with them, with no Docker and no QEMU. Idempotent: what is
 # already there is kept. SFCOP_TOOLS moves tools/.
 set -e
@@ -51,3 +52,4 @@ fetch_msvc() {
 }
 fetch_msvc 6.4 6d4ef930390ca7481ae5b63ea3bf00d62e0993cd95f1d6f42ba06bb30f993c57
 fetch_msvc 6.5 16f639b7961ca74b938532d912d2bb655d5ea08b01dc2f50e4a180774d138169
+fetch_msvc 6.5pp 0de4c5dc848d59b8af842eb157ffe8b1d24fba6621b18be67ea9932e219ce14e

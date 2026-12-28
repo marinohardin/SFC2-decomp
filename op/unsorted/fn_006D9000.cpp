@@ -1,12 +1,12 @@
 // Unit:      unsorted/fn_006D9000.cpp
 // Functions: 0x006d96e0 to 0x006d9e60, 7 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define FN_006EE3D0_RESULT_EXPANDED
-#define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
+#define FN_0046DE63_EXPANDED_2	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
 #include <string>
 
 // MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that the original keeps
@@ -114,8 +114,6 @@ inline void fn_006d9b20_nothing()
 
 // Takes a message apart: a keyed block, which holds the key of the object at +0x10bc behind its
 // length, and then a certificate, of the kind the flag at +0x2171 says.
-// HYPOTHESIS: not exact by the order of two instructions: the original pushes esi before it moves
-// this into ebx, here after, as in 0x006d73b0 and 0x006d7a50.
 // FUNCTION: STARFLEETOP 0x006d9b20
 int fn_006d9a90_object::fn_006d9b20( fn_006e19b0_object& reader, tRef_006e15b0& param_2 )
 {

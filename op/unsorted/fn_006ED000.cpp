@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006ED000.cpp
 // Functions: 0x006ed020 to 0x006ede10, 20 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #include "unsorted/WONAPI__BigInteger.h"
@@ -116,8 +116,6 @@ fn_006ed560_object::fn_006ed560_object()
 }
 
 // Encrypts two words of a block cipher: sixteen rounds over the round keys and the four tables.
-// HYPOTHESIS: not exact in the order of one exclusive-or chain a round: the original takes the
-// other half before the round key, this body the round key first.
 // FUNCTION: STARFLEETOP 0x006ed860
 void fn_006ed560_object::fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex )
 {
