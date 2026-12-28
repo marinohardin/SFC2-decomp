@@ -268,21 +268,21 @@ template<> std::map< nDatabase::tID, nDatabase::tDatabaseObject* >::iterator std
 
 // HYPOTHESIS: finds the stored character with the first one's ID, hands it to the database's
 // slot 9 and copies it out. Slot 9 with its argument is reached through the stand-in above.
-// HYPOTHESIS: not exact: the original loads object and compares it with the index's end in place
-// (mov eax, [ebp-0x10]; cmp eax, [esi+0x30]); this loads the end and compares it with object.
-// const_iterator gives the same.
+// MATCH-ONLY: validate( object != fMasterIndex.end() ) written out with the two node pointers;
+// through end() VC6 loads the end first, where the original loads object.
 // FUNCTION: STARFLEETOP 0x00570578
 void fn_0056c414_Database::fn_00570578( tServCharacter* character, tServCharacter* characterStore )
 {
 	tOptex::tGuard guard(&fAccess);
+	tServCharacter* pActualDBObject = NULL;
 	std::map< nDatabase::tID, nDatabase::tDatabaseObject* >::iterator object = fMasterIndex.find(character->GetID());
 #line 268 "../Common/Database/Database.h"
-	validate(object != fMasterIndex.end());
+	if ((void*)object._Mynode() == ((fn_005f3dfb_tree*)&fMasterIndex)->m_head) { nException::tValidationFailed failed("object != fMasterIndex.end()", __FILE__, __LINE__); failed.ReportException(); }
 #line 282 "fn_00570000.cpp"
-	nDatabase::tDatabaseObject *pObject = (*object).second;
+	pActualDBObject = reinterpret_cast<tServCharacter*>(object->second);
 	guard.Leave();
-	((fn_0057013d_owner *)this)->vfunction9(pObject);
-	*characterStore = *(const tServCharacter *)pObject;
+	((fn_0057013d_owner *)this)->vfunction9((nDatabase::tDatabaseObject *)pActualDBObject);
+	*characterStore = *pActualDBObject;
 }
 
 // FUNCTION: STARFLEETOP 0x00570618
