@@ -237,12 +237,12 @@ void fn_0057e4e5_user( std::vector< tServCharacter >* characters, const tServCha
 	(characters->*add)( characters->begin(), character );
 }
 
-// HYPOTHESIS: the out-of-line element copy construction 0x005501ee (the library's _Construct); the
-// element type its other caller uses is declared in unsorted/fn_00550000.cpp.
-struct fn_00550092_elem;
-void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src );
 
-// The element is in unsorted/fn_0057e338_elem.h; empty lines keep the line numbers.
+
+
+
+
+// The element and its _Construct are in unsorted/fn_0057e338_elem.h; empty lines keep the line numbers.
 #include "unsorted/fn_0057e338_elem.h"
 
 
@@ -260,14 +260,14 @@ void fn_005501ee( fn_00550092_elem* dst, const fn_00550092_elem& src );
 
 
 
-namespace std
-{
-// MATCH-ONLY: names the out-of-line copy 0x005501ee as this element's _Construct.
-template<> inline void _Construct( fn_0057e338_elem* _P, const fn_0057e338_elem& _V )
-{
-	fn_005501ee( (fn_00550092_elem*)_P, *(const fn_00550092_elem*)&_V );
-}
-};
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library's vector assignment for this element type, written out as the
 // instance's explicit specialization so that it has source lines here.
