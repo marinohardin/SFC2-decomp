@@ -189,5 +189,24 @@ template<> std::ctype<unsigned short>::ctype(size_t refs)
 	_Init(std::_Locinfo());
 }
 
+// HYPOTHESIS: both time facets transfer the C locale's names.
+// The two unwind entries cover the base and the name vector.
+// MATCH-ONLY: specialize the inline initializer here to keep the
+// call to _Gettnames and the two measured cleanup states together.
+template<> inline void std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::_Init(const std::_Locinfo& locale)
+{
+	_Tnames = locale._Gettnames();
+}
+
+// FUNCTION: STARFLEETOP 0x0075367d
+template<> std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::time_put(size_t refs)
+	: std::time_base(refs)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
+
+// MATCH-ONLY: emit the time_put constructor for 0x0075367d.
+template class std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
