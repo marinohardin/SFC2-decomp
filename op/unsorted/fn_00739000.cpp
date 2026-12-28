@@ -527,3 +527,39 @@ extern "C" char* __cdecl ctime(const time_t* clock)
 	struct tm* local = localtime(clock);
 	return local ? fn_00741326(local) : 0;
 }
+
+#include <sys/timeb.h>
+
+extern unsigned long g_00c7fec8;
+extern int g_0088eba0;
+
+// HYPOTHESIS: the daylight check is cached by minute. Convert 100 ns
+// intervals since 1601 to seconds since 1970 and a millisecond remainder.
+// FUNCTION: STARFLEETOP 0x00739f4d
+extern "C" void __cdecl _ftime(struct _timeb* out)
+{
+	FILETIME now;
+	TIME_ZONE_INFORMATION zone;
+	fn_00740d64();
+	out->timezone = (short)(g_0088f5e4 / 60);
+	GetSystemTimeAsFileTime(&now);
+	unsigned __int64& ticks = *(unsigned __int64*)&now;
+	unsigned long minute = (unsigned long)(ticks / 600000000);
+	if (minute != g_00c7fec8)
+	{
+		DWORD state = GetTimeZoneInformation(&zone);
+		if (state != TIME_ZONE_ID_INVALID)
+		{
+			if (state == TIME_ZONE_ID_DAYLIGHT && zone.DaylightDate.wMonth && zone.DaylightBias)
+				g_0088eba0 = 1;
+			else
+				g_0088eba0 = 0;
+		}
+		else
+			g_0088eba0 = -1;
+		g_00c7fec8 = minute;
+	}
+	out->dstflag = (short)g_0088eba0;
+	out->millitm = (unsigned short)((ticks / 10000) % 1000);
+	out->time = (long)((ticks - 116444736000000000ui64) / 10000000);
+}
