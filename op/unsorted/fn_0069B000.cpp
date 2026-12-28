@@ -126,3 +126,109 @@ iTruth tPoint3::mNormalize(void)
 	x = y = z = 0.0f;
 	return(kFalse);
 }
+
+// STARFLEETOP 0x00c69ff4; name and type from the SDK library's symbols.
+extern void (*BestMult)(float *, float *, float *);
+
+// FUNCTION: STARFLEETOP 0x0069b450
+void tMatrix::mMult(const tMatrix &b)
+{
+	if (!BestMult)
+	{
+		const int kind = f3x4 * 2 + b.f3x4;
+		float x, y, z, w;
+
+		if (kind == 3)
+		{
+			x = fM[0][0];	y = fM[0][1];	z = fM[0][2];
+			fM[0][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[0][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[0][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[0][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+			x = fM[1][0];	y = fM[1][1];	z = fM[1][2];
+			fM[1][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[1][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[1][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[1][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+			x = fM[2][0];	y = fM[2][1];	z = fM[2][2];
+			fM[2][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[2][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[2][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[2][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+		}
+		else if (kind == 2)
+		{
+			x = fM[0][0];	y = fM[0][1];	z = fM[0][2];	w = fM[0][3];
+			fM[0][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[0][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[0][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[0][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+			x = fM[1][0];	y = fM[1][1];	z = fM[1][2];	w = fM[1][3];
+			fM[1][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[1][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[1][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[1][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+			x = fM[2][0];	y = fM[2][1];	z = fM[2][2];	w = fM[2][3];
+			fM[2][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[2][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[2][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[2][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+			fM[3][0] = b.fM[3][0];
+			fM[3][1] = b.fM[3][1];
+			fM[3][2] = b.fM[3][2];
+			fM[3][3] = b.fM[3][3];
+			f3x4 = kFalse;
+		}
+		else if (kind == 1)
+		{
+			x = fM[0][0];	y = fM[0][1];	z = fM[0][2];
+			fM[0][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[0][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[0][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[0][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+			x = fM[1][0];	y = fM[1][1];	z = fM[1][2];
+			fM[1][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[1][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[1][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[1][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+			x = fM[2][0];	y = fM[2][1];	z = fM[2][2];
+			fM[2][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[2][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[2][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[2][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+			x = fM[3][0];	y = fM[3][1];	z = fM[3][2];
+			fM[3][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0];
+			fM[3][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1];
+			fM[3][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2];
+			fM[3][3] += x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3];
+		}
+		else
+		{
+			x = fM[0][0];	y = fM[0][1];	z = fM[0][2];	w = fM[0][3];
+			fM[0][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[0][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[0][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[0][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+			x = fM[1][0];	y = fM[1][1];	z = fM[1][2];	w = fM[1][3];
+			fM[1][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[1][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[1][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[1][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+			x = fM[2][0];	y = fM[2][1];	z = fM[2][2];	w = fM[2][3];
+			fM[2][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[2][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[2][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[2][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+			x = fM[3][0];	y = fM[3][1];	z = fM[3][2];	w = fM[3][3];
+			fM[3][0] = x * b.fM[0][0] + y * b.fM[1][0] + z * b.fM[2][0] + w * b.fM[3][0];
+			fM[3][1] = x * b.fM[0][1] + y * b.fM[1][1] + z * b.fM[2][1] + w * b.fM[3][1];
+			fM[3][2] = x * b.fM[0][2] + y * b.fM[1][2] + z * b.fM[2][2] + w * b.fM[3][2];
+			fM[3][3] = x * b.fM[0][3] + y * b.fM[1][3] + z * b.fM[2][3] + w * b.fM[3][3];
+		}
+		fIdentity = kFalse;
+	}
+	else
+	{
+		BestMult((float *)this, (float *)&b, (float *)this);
+	}
+}
