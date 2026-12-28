@@ -105,72 +105,74 @@ int __fastcall fn_007344b0(char *pool, char *block, unsigned long size, unsigned
 
 // HYPOTHESIS: type 5 groups blocks by their rounded size in words.
 // Try extending a short page before requesting a fresh one.
+// HYPOTHESIS: not exact. The original copies first to page before the null
+// test and tests the copy; here first is tested and the copy follows.
 // FUNCTION: STARFLEETOP 0x00730370
 char *__fastcall fn_00730370(char *pool, unsigned long flags, unsigned long size)
 {
-	unsigned long index = (unsigned short)(size + 3) >> 2;
 	char *grow = 0;
-	for (;;)
+	unsigned long index = (unsigned short)(size + 3) >> 2;
+	char *first;
+	char *page;
+	char *block;
+retry:
+	first = ((char **)(pool + 0x1fc))[index];
+	if (!first)
+		goto expand;
+	page = first;
+scan:
+	block = *(char **)(page + 0xc);
+	if (block)
+		*(char **)(page + 0xc) = *(char **)block;
+	else if (*(unsigned long *)(page + 0x14) < *(unsigned long *)(page + 0x10))
 	{
-		char **head = (char **)(pool + 0x1fc) + index;
-		char *first = *head;
-		char *page = first;
-		if (page)
-		{
-			do
-			{
-				char *block = *(char **)(page + 0xc);
-				if (block)
-					*(char **)(page + 0xc) = *(char **)block;
-				else if (*(char **)(page + 0x14) < *(char **)(page + 0x10))
-				{
-					block = *(char **)(page + 0x14);
-					*(char **)(page + 0x14) += index * 4;
-				}
-				else
-				{
-					if (!grow && fn_00734810(page) < 0xfff0)
-						grow = page;
-					page = *(char **)(page + 0x1c);
-					continue;
-				}
-				*head = page;
-				++*(unsigned short *)(page + 8);
-				if (flags & 1)
-					memset(block, 0, index * 4);
-				return block;
-			} while (page != first);
-		}
-		if (!index)
-		{
-			index = 1;
-			continue;
-		}
-		if (grow)
-		{
-			unsigned long old = fn_00734810(grow);
-			if (!g_00c7fe98)
-				g_00c7fe98 = fn_00732710();
-			if (fn_007344b0(pool, grow, old + g_00c7fe98 - 16, 0x1000))
-			{
-				unsigned long extent = fn_00734810(grow);
-				if (extent > old)
-				{
-					char *next = *(char **)(grow + 0x14);
-					unsigned long stride = index * 4;
-					*(char **)(grow + 0x10) = next + (grow + extent - next) / stride * stride;
-					*(unsigned long *)(pool + 0x34) += extent - old;
-					*head = grow;
-					continue;
-				}
-			}
-		}
-		if (flags & 0x10)
-			break;
+		block = *(char **)(page + 0x14);
+		*(char **)(page + 0x14) = block + (index << 2);
+	}
+	else
+	{
+		if (!grow && fn_00734810(page) < 0xfff0)
+			grow = page;
+		page = *(char **)(page + 0x1c);
+		if (page != first)
+			goto scan;
+		goto expand;
+	}
+	((char **)(pool + 0x1fc))[index] = page;
+	++*(unsigned short *)(page + 8);
+	if (flags & 1)
+		memset(block, 0, index << 2);
+	return block;
+expand:
+	if (!index)
+	{
+		index = 1;
+		goto retry;
+	}
+	if (grow)
+	{
+		unsigned long old = fn_00734810(grow);
 		if (!g_00c7fe98)
 			g_00c7fe98 = fn_00732710();
-		if (!fn_0072f7c0(pool, 5, g_00c7fe98 - 16, 0, index))
-			break;
+		if (fn_007344b0(pool, grow, old + g_00c7fe98 - 16, 0x1000))
+		{
+			unsigned long extent = fn_00734810(grow);
+			if (extent > old)
+			{
+				char *next = *(char **)(grow + 0x14);
+				*(char **)(grow + 0x10) = next + (extent - (unsigned long)next + (unsigned long)grow) / (index << 2) * (index << 2);
+				*(unsigned long *)(pool + 0x34) += extent - old;
+				((char **)(pool + 0x1fc))[index] = grow;
+				goto retry;
+			}
+		}
+	}
+	if (!(flags & 0x10))
+	{
+		if (!g_00c7fe98)
+			g_00c7fe98 = fn_00732710();
+		if (fn_0072f7c0(pool, 5, g_00c7fe98 - 16, 0, index))
+			goto retry;
 	}
 	return fn_00730540(pool, flags & ~2UL, size);
 }
@@ -184,28 +186,27 @@ char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flag
 char *__fastcall fn_00730540(char *pool, unsigned long flags, unsigned long size)
 {
 	unsigned short kind = (unsigned short)(flags & 2);
-	unsigned short need = (unsigned short)((size + 9) & 0xfff8);
-	if (need <= 16)
-		need = 16;
+	unsigned short rounded = (unsigned short)((size + 9) & 0xfff8);
+	unsigned short need = rounded > 16 ? rounded : 16;
 	char *node = ((char **)pool)[kind];
 	char *end;
 	if (!node)
 		goto expand;
 	end = node;
 scan:
-	do
+	if (need <= *(unsigned short *)node)
 	{
-		if (need <= *(unsigned short *)node)
+		char *page = *(char **)(node + 4);
+		char *block = fn_00730660(page, need, flags);
+		if (block)
 		{
-			char *block = fn_00730660(*(char **)(node + 4), need, flags);
-			if (block)
-			{
-				((char **)pool)[kind] = node;
-				return block;
-			}
+			((char **)pool)[kind] = node;
+			return block;
 		}
-		node = *(char **)(node + 8);
-	} while (node != end);
+	}
+	node = *(char **)(node + 8);
+	if (node != end)
+		goto scan;
 expand:
 	if (!(flags & 0x10) && fn_0072f7c0(pool, kind, *(unsigned short *)(pool + 0x30), 0, 0))
 	{
@@ -220,8 +221,8 @@ expand:
 		unsigned long quantum = g_00c7fe98;
 		if (!g_00c7fe98)
 			g_00c7fe98 = fn_00732710();
-		unsigned long rounded = (unsigned short)(need + quantum - 1) & (unsigned short)~(g_00c7fe98 - 1);
-		if (*(unsigned long *)(pool + 0x34) + rounded <= *(unsigned long *)(pool + 0x3c))
+		if (*(unsigned long *)(pool + 0x34) + ((unsigned short)(need + quantum - 1) & (unsigned short)~(g_00c7fe98 - 1)) <=
+		    *(unsigned long *)(pool + 0x3c))
 			return fn_0072fcd0(pool, flags, need);
 	}
 	return 0;
