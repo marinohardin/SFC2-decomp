@@ -360,32 +360,32 @@ fn_005bc2cd_elem *fn_005bc2cd_vector::FUN_005bc2cd(fn_005bc2cd_elem *_F, fn_005b
 	return (_F);
 }
 
-// HYPOTHESIS: a balanced tree whose insert(_V) is 0x0057f946, returning the
-// STL's pair of iterator and bool.
-struct fn_005bc324_tree
-{
-	struct node;
-	struct iterator
-	{
-		node *_Ptr;
-	};
-	struct _Pairib
-	{
-		_Pairib(const iterator &_V1, const bool &_V2) : first(_V1), second(_V2) {}
-		iterator first;
-		bool second;
-	};
+#include "unsorted/fn_005bc324_tree.h"
+#include "unsorted/fn_005bc324_set.h"
+// The classes are in the headers above; empty lines keep the line numbers.
 
-	_Pairib FUN_0057f946(const int &_V);
-};
 
-// HYPOTHESIS: a set holding that tree at +0; this is its insert(_X).
-struct fn_005bc324_set
-{
-	fn_005bc324_tree _Tr;
 
-	fn_005bc324_tree::_Pairib FUN_005bc324(const int &_X);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc324
 fn_005bc324_tree::_Pairib fn_005bc324_set::FUN_005bc324(const int &_X)
@@ -408,14 +408,14 @@ fn_005bc161_tree::iterator fn_005bc161_tree::FUN_005bc347(iterator _F, iterator 
 		return (begin()); }
 }
 
-// HYPOTHESIS: another set over the same tree type (its insert(_V) is again
-// 0x0057f946); this is its insert(_X).
-struct fn_005bc3bb_set
-{
-	fn_005bc324_tree _Tr;
+#include "unsorted/fn_005bc3bb_set.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	fn_005bc324_tree::_Pairib FUN_005bc3bb(const int &_X);
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc3bb
 fn_005bc324_tree::_Pairib fn_005bc3bb_set::FUN_005bc3bb(const int &_X)
@@ -470,14 +470,14 @@ fn_005bc161_tree::iterator fn_005bc161_tree::FUN_005bc404(iterator _F, iterator 
 		return (begin()); }
 }
 
-// HYPOTHESIS: another set over the same tree type (its insert(_V) is again
-// 0x0057f946); this is its insert(_X).
-struct fn_005bc478_set
-{
-	fn_005bc324_tree _Tr;
+#include "unsorted/fn_005bc478_set.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	fn_005bc324_tree::_Pairib FUN_005bc478(const int &_X);
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005bc478
 fn_005bc324_tree::_Pairib fn_005bc478_set::FUN_005bc478(const int &_X)

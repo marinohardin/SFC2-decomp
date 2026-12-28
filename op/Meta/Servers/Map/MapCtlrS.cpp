@@ -582,6 +582,195 @@ inline tOptex::~tOptex() throw()
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
 
+#include <algorithm>
+#include <map>
+#include "Common/Log/LogStream.h"
+#include "unsorted/fn_005bbfb1_owner.h"
+#include "unsorted/fn_005bc2a0_vector.h"
+#include "unsorted/fn_005bc324_set.h"
+#include "unsorted/fn_005bc3bb_set.h"
+#include "unsorted/fn_005bc478_set.h"
+#include "unsorted/tEmpireEconomicStatus.h"
+
+// The library copies claimed in unsorted/fn_005BB000.cpp (0x005bbf50) and unsorted/fn_005BD000.cpp
+// (0x005bd410).
+template<> long& std::map<int, long>::operator[]( const int& _Kv );
+namespace std
+{
+template<> void _Sort_0( tEmpireEconomicStatus* _F, tEmpireEconomicStatus* _L, tEmpireEconomicStatus* );
+}
+
+// HYPOTHESIS: the three std::maps of 0x005b9f79: the status of each empire, the empire of each rank
+// and the rank of each empire.
+// MATCH-ONLY: the constructor, the inserts and the destructors are claimed on classes of their own;
+// these reach them by those names, with the library map's inline constructor and operator[].
+struct fn_005bbf18_map : public fn_005bc3de_tree
+{
+	explicit fn_005bbf18_map( const _Pr& pred = _Pr(), const _A& al = _A() ) : fn_005bc3de_tree( pred, false, al ) {}
+	~fn_005bbf18_map() { ( (fn_005bc161_tree*)this )->FUN_005bbf18(); }
+	tDistanceToEmpireBase*& operator[]( const int& key )
+	{
+		fn_005bc324_tree::iterator p = ( (fn_005bc324_set*)this )->FUN_005bc324( (const int&)std::pair<const int, long>( key, long() ) ).first;
+		return (tDistanceToEmpireBase*&)( (fn_0052e144_Node*)p._Ptr )->value.m_04;
+	}
+};
+
+struct fn_005bbf79_map : public fn_005bc3de_tree
+{
+	explicit fn_005bbf79_map( const _Pr& pred = _Pr(), const _A& al = _A() ) : fn_005bc3de_tree( pred, false, al ) {}
+	~fn_005bbf79_map() { ( (fn_005bc161_tree*)this )->FUN_005bbf79(); }
+	int& operator[]( const int& key )
+	{
+		fn_005bc324_tree::iterator p = ( (fn_005bc3bb_set*)this )->FUN_005bc3bb( (const int&)std::pair<const int, long>( key, long() ) ).first;
+		return ( (fn_0052e144_Node*)p._Ptr )->value.m_04;
+	}
+};
+
+struct fn_005bbfda_map : public fn_005bc3de_tree
+{
+	explicit fn_005bbfda_map( const _Pr& pred = _Pr(), const _A& al = _A() ) : fn_005bc3de_tree( pred, false, al ) {}
+	~fn_005bbfda_map() { ( (fn_005bc161_tree*)this )->FUN_005bbfda(); }
+	int& operator[]( const int& key )
+	{
+		fn_005bc324_tree::iterator p = ( (fn_005bc478_set*)this )->FUN_005bc478( (const int&)std::pair<const int, long>( key, long() ) ).first;
+		return ( (fn_0052e144_Node*)p._Ptr )->value.m_04;
+	}
+};
+
+// The news texts about the empires' economic points, in unsorted/fn_005BE000.cpp.
+tIdiom __stdcall fn_005be45b( std::string empire, std::string second, std::string third );
+tIdiom __stdcall fn_005be645( std::string empire, int newRank, int oldRank );
+
+// Adds up each empire's economic points from its hexes, starting a status for an empire that has
+// none, sorts the statuses, and gives out the news of the ranks that changed and of a leader with
+// more points than the next two. Its own message calls it tMapCtlrS::UpdateEmpireEconomicStatus.
+// HYPOTHESIS: the vector's element is tEmpireEconomicStatus, as in 0x005ab700, whose getters are folded
+// with tDistanceToEmpireBase's.
+// MATCH-ONLY: the casts name the folded callees each by its one symbol. The order in which the last
+// three pointers are declared decides which of the two points is read first.
+// HYPOTHESIS: not exact, for one reason, as 0x005ba488: 0x005be45b and 0x005be645 are members of the
+// object 0x005c19a3 returns on the controller's relay (+0xa8), which the original calls after the
+// arguments are built and loads into ecx. Both are claimed as free functions, so the calls here
+// leave the object out.
+// FUNCTION: STARFLEETOP 0x005b9f79
+void tMapCtlrS::fn_005b9f79()
+{
+	typedef std::vector< tDistanceToEmpireBase > tStatuses;
+
+	tOptex::tGuard guard( &m_18 );
+
+	fn_005bbf18_map statusOf;
+	fn_005bbf79_map empireAt;
+	fn_005bbfda_map rankOf;
+
+	fn_005ab700_pointer locked( this );
+	tAccessPointer_005ab93f& statuses = (tAccessPointer_005ab93f&)locked;
+
+	std::vector< tMetaMapHex >::iterator hex;
+	for( hex = m_30.begin(); hex != m_30.end(); ++hex )
+	{
+		for( std::map< int32, float >::iterator it = hex->fn_0053a2fc().begin(); it != hex->fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+		{
+			long kind = it->first;
+			long empire = *(const int32*)&it->second;
+			std::vector< long >* empires = 0;
+			switch( kind )
+			{
+				case 0:
+					empires = (std::vector< long >*)&m_58;
+					break;
+				case 1:
+					empires = (std::vector< long >*)&m_68;
+					break;
+			}
+			if( empires != 0 && (*empires)[empire] == -1 )
+			{
+				(*empires)[empire] = empire;
+				tEmpireEconomicStatus status( empire, 0, 0.0f );
+				tStatuses& all = (tStatuses&)*(tAccessPointer< int, int >&)statuses;
+				( (fn_005bc2a0_vector&)all ).FUN_005bc2a0( (fn_005bc2cd_elem*)all.end(), (const fn_005bc2cd_elem&)status );
+			}
+		}
+	}
+
+	tDistanceToEmpireBase* status;
+	int rank;
+	for( status = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(), rank = 1; status != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end(); ++status, ++rank )
+	{
+		int empire = status->fn_005b649e();
+		statusOf[empire] = status;
+		empireAt[rank] = empire;
+		rankOf[empire] = rank;
+		status->fn_005b64f9( 0 );
+	}
+
+	for( hex = m_30.begin(); hex != m_30.end(); ++hex )
+	{
+		for( std::map< int32, float >::iterator it = hex->fn_0053a2fc().begin(); it != hex->fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+		{
+			int empire = *(const int32*)&it->second;
+			tDistanceToEmpireBase* owner = statusOf[empire];
+			if( owner != 0 )
+			{
+				long points = hex->fn_0053a37c();
+				owner->fn_005b64f9( owner->fn_005b64dc() + points );
+			}
+			else
+			{
+				nLog::error << "tMapCtlrS::UpdateEmpireEconomicStatus(): Tried to modify an empire that does not exist, the empire was: " << empire << nLog::report;
+			}
+		}
+	}
+
+	long most = 0;
+	for( status = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(); status != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end(); ++status )
+	{
+		long points = status->fn_005b64dc();
+		if( points > most )
+		{
+			most = points;
+		}
+	}
+	for( status = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(); status != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end(); ++status )
+	{
+		status->fn_005b64bb( (float)status->fn_005b64dc() / (float)most );
+	}
+
+	std::sort( (tEmpireEconomicStatus*)( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(), (tEmpireEconomicStatus*)( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end() );
+
+	if( m_64d )
+	{
+		m_64d = false;
+	}
+	else
+	{
+		for( status = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(), rank = 1; status != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end(); ++status, ++rank )
+		{
+			int empire = status->fn_005b649e();
+			if( ( (std::map<int, long>&)empireAt )[rank] != empire )
+			{
+				fn_005a616c_class().fn_005a61c0(
+					fn_005be645( fn_005bac96( empire ), rank, ( (fn_005bbfb1_owner&)rankOf ).fn_005bbfb1( empire ) ),
+					1, 3, 3, 0 );
+			}
+		}
+	}
+
+	tDistanceToEmpireBase* first;
+	tDistanceToEmpireBase* second;
+	tDistanceToEmpireBase* third = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin();
+	first = third;
+	second = third++;
+	if( first->fn_005b64dc() > second->fn_005b64dc() + third->fn_005b64dc() )
+	{
+		fn_005a616c_class().fn_005a61c0(
+			fn_005be45b( fn_005bac96( first->fn_005b649e() ), fn_005bac96( second->fn_005b649e() ), fn_005bac96( third->fn_005b649e() ) ),
+			1, 3, 3, 0 );
+	}
+
+	statuses.fn_005ab96a();
+}
+
 // The reverse iterator's operator*: the element before the pointer.
 int __fastcall FUN_005bc012( int* param_1 );
 
