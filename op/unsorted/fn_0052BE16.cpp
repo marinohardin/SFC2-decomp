@@ -16,18 +16,18 @@ extern tObject_0090be60 *gObject_0090be60;
 extern tEntityMgr g_008e1060;
 extern fn_0058b434_owner* g_0096f0d4;
 
-// HYPOTHESIS: the class is not known; only the two strings its destructor destroys, at +0x04 and
-// +0x18, are declared.
-class fn_0052be16_owner
-{
-public:
-	~fn_0052be16_owner();
+#include "unsorted/fn_0052be16_owner.h"
 
-	long		field_00;
-	std::string	field_04;
-	long		field_14;
-	std::string	field_18;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052be16
 fn_0052be16_owner::~fn_0052be16_owner()

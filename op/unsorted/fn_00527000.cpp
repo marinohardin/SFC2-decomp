@@ -1,6 +1,6 @@
 // Unit:      unsorted/fn_00527000.cpp
 // Functions: 0x00527908 to 0x00527c83, 16 in op/UNITS.tsv
-
+#define SHIP_FLIGHT_PATH_ELEMENT_CONSTRUCTOR	// MATCH-ONLY: the array is built by its elements' constructor
 #include "unsorted/tShipFlightPath.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_0052635d_Type.h"
@@ -107,34 +107,18 @@ int fn_00527a2c_Holder::fn_00527a2c(int param_1)
     return param_1;
 }
 
-// HYPOTHESIS: the original stores the vtable after the element loop; here it is stored before it.
 // FUNCTION: STARFLEETOP 0x00527a43
 tShipFlightPath::tShipFlightPath(long a, long b, long c, float d)
     : field_8(0.0f), field_c(d), field_10(a), field_14(b), field_18(c), field_20(-1.0),
       field_28((long)field_38), field_2c(0), field_30(0), field_34(0)
 {
-    for (int i = 0; i < 24; i++) {
-        field_38[i].fn_00527908();
-    }
 }
 
-// HYPOTHESIS: as 0x00527a43, the vtable is stored before the element loop here.
 // FUNCTION: STARFLEETOP 0x00527aa4
 tShipFlightPath::tShipFlightPath(float a)
+    : field_8(0.0f), field_c(a), field_10(-1), field_14(0), field_18(4), field_20(-1.0),
+      field_28((long)field_38), field_2c(0), field_30(0), field_34(0)
 {
-    field_10 = -1;
-    field_8 = 0.0f;
-    field_c = a;
-    field_20 = -1.0;
-    field_14 = 0;
-    field_18 = 4;
-    field_28 = (long)field_38;
-    field_2c = 0;
-    field_30 = 0;
-    field_34 = 0;
-    for (int i = 0; i < 24; i++) {
-        field_38[i].fn_00527908();
-    }
 }
 
 #include "unsorted/fn_00527afe_Holder.h"

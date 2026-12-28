@@ -14,6 +14,9 @@
 #include "unsorted/fn_0052db55_owner.h"
 #include "unsorted/fn_0052db7e_owner.h"
 #include "unsorted/fn_0058b434_owner.h"
+#define fn_0052B000_cpp 1	// see tObject_0092deb4.h
+#define tObject_0096ed60_fn_0052b327 1	// see tObject_0096ed60.h
+struct tNetMsg_Header;
 #include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tSetupScript.h"
 #include "unsorted/fn_0052afe4_Object.h"
@@ -146,4 +149,421 @@ fn_0052b2d1_Member::~fn_0052b2d1_Member()
 void fn_0052b31f_owner::fn_0052b31f()
 {
 	m_324 = 0;
+}
+
+#include "Source/network/tNetMsg_Header.h"
+#include "unsorted/c_0043127f_node.h"
+#include "unsorted/fn_00530b70_owner.h"
+#include "unsorted/fn_0052bd86_owner.h"
+#include "unsorted/fn_0052be16_owner.h"
+#include "unsorted/fn_00534212_Object.h"
+#include "unsorted/fn_0053554c_Object.h"
+#include "unsorted/fn_0090bed4_Object.h"
+#include "unsorted/fn_009199c8_object.h"
+#include "unsorted/tCommunicationsOfficerSystem.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tMissionMap.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNetMsg_kBriefingText.h"
+#include "unsorted/tNetMsg_kDisplayInGameMessage.h"
+#include "unsorted/tNetMsg_kPlayerStatusChange.h"
+#include "unsorted/tNetMsg_kQUERRYREQUEST_HEALTH.h"
+#include "unsorted/tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE.h"
+#include "unsorted/tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT.h"
+#include "unsorted/tNetMsg_kScriptPrimitive.h"
+#include "unsorted/tNetMsg_kSetFinalDestination.h"
+#include "unsorted/tNetMsg_kSetGoalIndicator.h"
+#include "unsorted/tNetMsg_kSetPlayerShipID.h"
+#include "unsorted/tNetMsg_kSetShipPlayerControlled.h"
+#include "unsorted/tNetMsg_kSetTeamRelation.h"
+#include "unsorted/tNetMsg_kShipScriptDescription.h"
+#include "unsorted/tNetMsg_kTeamReady.h"
+#include "unsorted/tNetMsg_kTeamScriptDescription.h"
+#include "unsorted/tNetMsg_kTrackDistanceFromTarget.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tShipSystemMask.h"
+#include "unsorted/tShipSystemsInfo.h"
+
+extern tEntityMgr g_008e1060;
+extern int32 gValue_0090b670;
+extern fn_00534212_Object *g_0096f0d8[128];
+extern fn_009199c8_object *g_009199c8;
+extern tScrollText_Base *g_0096908c;
+extern tScrollText_Base *g_00969088;
+// HYPOTHESIS: the colours of the scrolling texts.
+extern const unsigned char g_007b0440[];
+extern const unsigned char g_007b0444[];
+extern const unsigned char g_007b0448[];
+
+void fn_004cbd87(const char* spec, int index, tString& result);
+int fn_00531003(int a1);
+void fn_0060c3fa();
+void fn_0060c41e();
+
+// HYPOTHESIS: a team as the mission script takes it; the members follow the SDK's
+// tTeamScriptDescription, whose fields the message carries.
+class fn_0052b327_team : public fn_005cf073_owner
+{
+public:
+	fn_0052b327_team() { fn_005cf073(); }
+
+	int		fTeam;
+	int		fRace;
+	iTruth	fHumanControlled;
+	int		fTeamTag;
+	int		fTeamActorID;
+};
+
+// MATCH-ONLY: a ship as the mission script takes it. Its constructor and its destructor are claimed
+// on two stand-in classes; this one calls both.
+class fn_0052b327_ship
+{
+public:
+	fn_0052b327_ship() { ((fn_0053554c_Object *)this)->fn_0053554c_Object::fn_0053554c_Object(); }
+	~fn_0052b327_ship() { ((fn_0052be16_owner *)this)->fn_0052be16_owner::~fn_0052be16_owner(); }
+
+	int		m_00[sizeof(fn_0052bd86_record) / 4];
+};
+
+// MATCH-ONLY: 0x005230dd is handed a float last; its claimed declaration says int, and the cast of
+// the member keeps that symbol.
+typedef bool (fn_0090bed4_Object::*fn_0052b327_relation)(int, int, int, float);
+
+// MATCH-ONLY: 0x00530b70 is claimed as a member, but the original sets no object before its calls: it
+// is likely a static member or a free function.
+typedef int (*fn_0052b327_function)();
+inline fn_0052b327_function AsFunction(int (fn_00530b70_owner::*member)())
+{
+	union
+	{
+		int (fn_00530b70_owner::*member)();
+		fn_0052b327_function function;
+	} call;
+	call.member = member;
+	return call.function;
+}
+
+// HYPOTHESIS: an inline setter of the ship: the signed radius of its test point.
+inline void SetTrackedRadius(tEntityShip *ship, float radius)
+{
+	ship->field_924 = radius;
+}
+
+// HYPOTHESIS: the symbol table calls this tNetMsg_kTeamReady::~tNetMsg_kTeamReady, from the
+// message's vtable, but it takes a message's header and its bytes and handles every message for the
+// mission.
+// FUNCTION: STARFLEETOP 0x0052b327
+bool tObject_0096ed60::fn_0052b327(tNetMsg_Header *aHeader, const unsigned char *aBuffer)
+{
+	switch ((signed char)aHeader->field_10)
+	{
+	case 0x41:
+		{
+			tNetMsg_kTeamScriptDescription msg;
+			msg.mStreamFrom(aBuffer);
+			fn_0052b327_team team;
+			team.fTeam = msg.fTeam;
+			team.fRace = msg.fRace;
+			team.fHumanControlled = msg.fHumanControlled;
+			team.fTeamActorID = msg.fTeamActorID;
+			team.fTeamTag = msg.fTeamTag;
+			fn_0052c8e4((int)&team);
+		}
+		break;
+	case 0x42:
+		{
+			tNetMsg_kShipScriptDescription msg;
+			msg.mStreamFrom(aBuffer);
+			fn_0052b327_ship ship;
+			((fn_0052bd86_owner *)&msg)->fn_0052bd86((fn_0052bd86_record *)&ship);
+			fn_0052c900((fn_0052c900_ship *)&ship);
+		}
+		break;
+	case 0x43:
+		{
+			tNetMsg_kTeamReady msg;
+			msg.mStreamFrom(aBuffer);
+			fn_0052c5e6(msg.fTeam);
+		}
+		break;
+	case 0x44:
+		fn_0052c2bc();
+		break;
+	case 0x52:
+		{
+			tNetMsg_kSetShipPlayerControlled msg;
+			msg.mStreamFrom(aBuffer);
+			tEntity *ship = (tEntity *)g_008e1060.fn_0042496f(msg.fField4);
+			if (ship)
+			{
+				ship->vfunction17();
+				g_008e1060.mMarkIDasControledByPlayer(msg.fField4);
+				if (gValue_0090b670 == 1)
+				{
+					tNetMsg_kSetPlayerShipID reply;
+					reply.field_0x4 = msg.fField4;
+					gNetControl.mQueueMsg(&reply, 0x3d, gNetControl.fn_00431c79(), -1, -1.0);
+				}
+				tID id = ship->fID;
+				if (gObject_0092deb4->vfunction14(id) == -1)
+				{
+					tShipSystemMask mask;
+					mask.fn_00447aa7((tObject_0042496f *)ship);
+					gObject_0092deb4->vfunction93(&mask);
+					mask.fn_00447b7a((tObject_0042496f *)ship);
+				}
+			}
+		}
+		break;
+	case 0x3b:
+		{
+			tShipSystemsInfo msg;
+			msg.mStreamFrom(aBuffer);
+			fn_0052c8c8(&msg);
+		}
+		break;
+	case 0x45:
+		{
+			tNetMsg_kDisplayInGameMessage msg;
+			msg.mStreamFrom(aBuffer);
+			if (msg.fField2C == 4)
+			{
+				g_0096908c->vfunction8(msg.fField4.mWideStr(), (long)g_007b0444);
+			}
+			else
+			{
+				g_00969088->vfunction8(msg.fField4.mWideStr(), (long)g_007b0448);
+				tEntityShip *player = (tEntityShip *)g_008e1060.mGetPlayersControledEntity();
+				if (player)
+				{
+					tCommunicationsOfficerSystem *officer = player->field_ad4->vfunction80();
+					if (officer)
+					{
+						msg.fField4 += "\n";
+						officer->fn_0043ae3e(fn_00531003(msg.fField2C), msg.fField4);
+					}
+				}
+			}
+		}
+		break;
+	case 0x46:
+		{
+			tShipSystemsInfo msg;
+			msg.mStreamFrom(aBuffer);
+			fn_0052c48f((fn_0052c48f_message *)&msg);
+		}
+		break;
+	case 0x47:
+		((fn_0052b083_Object *)this)->m_324 = 0;
+		break;
+	case 0x48:
+		{
+			tNetMsg_kBriefingText msg;
+			msg.mStreamFrom(aBuffer);
+			if (((fn_0052b083_Object *)this)->m_324 < 10)
+				((fn_0052b083_Object *)this)->m_194[((fn_0052b083_Object *)this)->m_324++] = msg.fField4;
+		}
+		break;
+	case 0x49:
+		{
+			tNetMsg_kPlayerStatusChange msg;
+			msg.mStreamFrom(aBuffer);
+			if (msg.fField4 != 0)
+			{
+				((fn_0052b083_Object *)this)->m_188 = msg.fFieldC;
+				((fn_0052b083_Object *)this)->m_18c = msg.fField10;
+				((fn_0052b083_Object *)this)->m_190 = msg.fField8;
+				((fn_0052b083_Object *)this)->m_328 = msg.fField4;
+				if (((fn_0052b083_Object *)this)->m_328 != 0x80000)
+				{
+					tString text;
+					const unsigned char *colour;
+					if (((fn_0052b083_Object *)this)->m_328 & 0x70000)
+					{
+						fn_004cbd87("MissionFail", 0, text);
+						colour = g_007b0440;
+					}
+					else if (((fn_0052b083_Object *)this)->m_328 & 0xf)
+					{
+						fn_004cbd87("MissionComplete", 0, text);
+						colour = g_007b0444;
+					}
+					else
+					{
+						fn_004cbd87("MsnIncomp", 0, text);
+						colour = g_007b0440;
+					}
+					g_0096908c->vfunction8(text.mWideStr(), (long)colour);
+				}
+			}
+		}
+		break;
+	case 0x4a:
+		{
+			tNetMsg_kSetTeamRelation msg;
+			msg.mStreamFrom(aBuffer);
+			gObject_0090be60->fn_00426f1a(msg.fField4);
+			gObject_0090be60->fn_00426f1a(msg.fField8);
+			gObject_0090be60->fn_004275fe(msg.fField4, msg.fField8, msg.fFieldC);
+			(g_p0090bed4->*(fn_0052b327_relation)&fn_0090bed4_Object::fn_005230dd)(msg.fField4, msg.fField8, msg.fField10, msg.fField14);
+		}
+		break;
+	case 0x4b:
+		{
+			tNetMsg_kScriptPrimitive msg;
+			msg.mStreamFrom(aBuffer);
+			switch (msg.fField8)
+			{
+			case 1:
+				if (msg.fField4 >= 0 && msg.fField4 < AsFunction(&fn_00530b70_owner::fn_00530b70)())
+				{
+					if (g_0096f0d8[msg.fField4])
+					{
+						delete g_0096f0d8[msg.fField4];
+						g_0096f0d8[msg.fField4] = 0;
+					}
+				}
+				break;
+			case 2:
+				if (msg.fField4 >= 0 && msg.fField4 < AsFunction(&fn_00530b70_owner::fn_00530b70)())
+				{
+					if (g_0096f0d8[msg.fField4])
+						g_0096f0d8[msg.fField4]->m_c08 |= 0x4000;
+				}
+				break;
+			case 3:
+				if (msg.fField4 >= 0 && msg.fField4 < AsFunction(&fn_00530b70_owner::fn_00530b70)())
+				{
+					if (g_0096f0d8[msg.fField4])
+						g_0096f0d8[msg.fField4]->m_c08 |= 0x8000;
+				}
+				break;
+			}
+		}
+		break;
+	case 0x4c:
+		{
+			tNetMsg_kTrackDistanceFromTarget msg;
+			msg.mStreamFrom(aBuffer);
+			if (!gNetControl.fn_004317c3())
+			{
+				tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(msg.fFieldC);
+				if (ship)
+				{
+					for (c_0043127f_node *player = gNetControl.fn_00431551(); player; player = player->next)
+					{
+						int id = player->field_68;
+						if (id == g_008e1060.fn_0042370f(ship->fID))
+						{
+							ship->field_918 = msg.fField10;
+							SetTrackedRadius(ship, msg.fField8);
+							((vfunction33_result *)ship)->fn_004102a0(msg.fField4);
+						}
+					}
+				}
+			}
+		}
+		break;
+	case 0x4d:
+		{
+			tNetMsg_kSetFinalDestination msg;
+			msg.mStreamFrom(aBuffer);
+			if (!gNetControl.fn_004317c3())
+			{
+				tEntityShip *ship = (tEntityShip *)g_008e1060.fn_0042496f(msg.fField8);
+				if (ship)
+				{
+					for (c_0043127f_node *player = gNetControl.fn_00431551(); player; player = player->next)
+					{
+						int id = player->field_68;
+						if (id == g_008e1060.fn_0042370f(ship->fID))
+						{
+							ship->field_90c = msg.fFieldC;
+							((vfunction33_result *)ship)->fn_004102a0(msg.fField4);
+						}
+					}
+				}
+			}
+		}
+		break;
+	case 0x4e:
+		{
+			tNetMsg_kSetGoalIndicator msg;
+			msg.mStreamFrom(aBuffer);
+			g_009199c8->vfunction6(msg.fField4, (tEntity *)g_008e1060.fn_0042496f(msg.fField14));
+			if (msg.fField4)
+			{
+				if (msg.fField8 != -1)
+				{
+					g_009199c8->vfunction8(msg.fField8, (tEntity *)g_008e1060.fn_0042496f(msg.fField14));
+				}
+				else
+				{
+					tMapPoint square;
+					square.x = msg.fFieldC;
+					square.y = msg.fField10;
+					tPoint3 point;
+					point = g_0090b734->fn_0060f2d9(square);
+					g_009199c8->vfunction7(&point, (tEntity *)g_008e1060.fn_0042496f(msg.fField14));
+				}
+			}
+		}
+		break;
+	case 0x4f:
+		((tObject_0096ed60 *)&g_0096ed60)->fn_0052c692();
+		gNetControl.mQueueMsg(0, 0x6a, -1, -1.0);
+		((fn_0052db22_owner *)&g_0096ed60.m_00)->fn_0052dbd3(g_0096ed60.m_00.m_first, g_0096ed60.m_00.m_last);
+		fn_0060c3fa();
+		fn_0060c41e();
+		break;
+	case 0x50:
+		fn_0052c995();
+		break;
+	case 0x5c:
+		{
+			tNetMsg_kQUERRYREQUEST_HEALTH msg;
+			msg.mStreamFrom(aBuffer);
+			int team = gObject_0090be60->fn_0042748f(msg.field_0xc);
+			fn_0052c6cf(team, msg.field_0xc, 0x1000000, 0, msg.field_0x4, msg.field_0x8, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+		}
+		break;
+	case 0x5d:
+		{
+			tNetMsg_kQUERRYREQUEST_HEALTH msg;
+			msg.mStreamFrom(aBuffer);
+			int team = gObject_0090be60->fn_0042748f(msg.field_0xc);
+			fn_0052c6cf(team, msg.field_0xc, 0x1000000, 2, msg.field_0x4, msg.field_0x8, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+		}
+		break;
+	case 0x5e:
+		{
+			tNetMsg_kQUERRYREQUEST_HEALTH_PERCENTAGE msg;
+			msg.mStreamFrom(aBuffer);
+			int team = gObject_0090be60->fn_0042748f(msg.field_0xc);
+			fn_0052c6cf(team, msg.field_0xc, 0x1000000, 1, msg.field_0x4, 0, 0, 0, *(float *)&msg.field_0x8, 0.0f, 0.0f, 0.0f, 0.0f);
+		}
+		break;
+	case 0x68:
+		{
+			tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT msg;
+			msg.mStreamFrom(aBuffer);
+			int team = gObject_0090be60->fn_0042748f(msg.field_0x10);
+			fn_0052c6cf(team, msg.field_0x10, 0x800000, 0, msg.field_0x4, msg.field_0x8, msg.field_0xc, msg.field_0x14, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+		}
+		break;
+	case 0x69:
+		{
+			tNetMsg_kQUERRYREQUEST_ITEM_AMOUNT msg;
+			msg.mStreamFrom(aBuffer);
+			int team = gObject_0090be60->fn_0042748f(msg.field_0x10);
+			fn_0052c6cf(team, msg.field_0x10, 0x800000, 2, msg.field_0x4, msg.field_0x8, msg.field_0xc, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
 }

@@ -21,8 +21,10 @@ public:
 
 	char field_0x400[0x4];          // +0x400, HYPOTHESIS: not touched by the constructor
 	// HYPOTHESIS: one value per weapon entry, as the constructor clears one per entry; the
-	// length is that of the entry list.
-	float field_0x404[15];          // +0x404
+	// length fills the 0x468 bytes 0x00518745 allocates, and is that of the ship's weapon list.
+	float field_0x404[25];          // +0x404
 };
+
+typedef char tAIPhotonOfficer_size_check[ sizeof( tAIPhotonOfficer ) == 0x468 ? 1 : -1 ];
 
 #endif	// tAIPhotonOfficer_h
