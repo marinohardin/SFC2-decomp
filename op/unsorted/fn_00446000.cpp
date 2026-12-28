@@ -34,15 +34,16 @@ inline void fn_inline_set7e(tStoresState *stores, int i, short value) { stores->
 inline void fn_inline_setb0(tStoresState *stores, int i, short value) { stores->m0c.mb0[i] = value; }
 inline void fn_inline_set116(tStoresState *stores, int i, short value) { stores->m116[i] = value; }
 inline void fn_inline_set148(tStoresState *stores, int i, short value) { stores->m148[i] = value; }
-// The four that clear an entry take the pointer by reference: by value, the zero is loaded before
-// the pointer is and the two change registers.
-inline void fn_inline_clear1a(tStoresState *&stores, int i, short value = 0) { stores->m0c.m1a[i] = value; }
-inline void fn_inline_clear4c(tStoresState *&stores, int i, short value = 0) { stores->m0c.m4c[i] = value; }
-inline void fn_inline_clear7e(tStoresState *&stores, int i, short value = 0) { stores->m0c.m7e[i] = value; }
-inline void fn_inline_clearb0(tStoresState *&stores, int i, short value = 0) { stores->m0c.mb0[i] = value; }
+// The three that clear an entry take the pointer and the index by reference: with the pointer by
+// value the zero is loaded before the pointer is, with the index by value the base comes first.
+inline void fn_inline_clear1a(tStoresState *&stores, const int &i) { stores->m0c.m1a[i] = 0; }
+inline void fn_inline_clear4c(tStoresState *&stores, const int &i) { stores->m0c.m4c[i] = 0; }
+inline void fn_inline_clear7e(tStoresState *&stores, const int &i) { stores->m0c.m7e[i] = 0; }
 
 // Fills the stores' state from the ship: its weapons (the drone racks with their counts), shuttles,
 // transported items, marines, engineers and the counts of the system slot 78 returns.
+// HYPOTHESIS: not exact in one instruction only: the store that clears mb0[i] addresses the index
+// first in the original ([edi+ecx-0x5a]) and the base first here.
 // FUNCTION: STARFLEETOP 0x004466ba
 void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 {
@@ -65,7 +66,7 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 			fn_inline_clear1a((tStoresState *&) field_0xe8, i);
 			fn_inline_clear4c((tStoresState *&) field_0xe8, i);
 			fn_inline_clear7e((tStoresState *&) field_0xe8, i);
-			fn_inline_clearb0((tStoresState *&) field_0xe8, i);
+			((tStoresState *) field_0xe8)->m0c.mb0[i] = 0;
 			if (weapons[i])
 			{
 				fn_inline_set116((tStoresState *) field_0xe8, i, (short) ((signed char) damage->field_0x57[i] / (signed char) damage->field_0x3e[i] * 1000.0f));
