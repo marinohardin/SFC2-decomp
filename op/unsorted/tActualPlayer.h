@@ -67,17 +67,17 @@ public:
 	tShadowFloat field_0x40;
 	tShadowDragBar field_0x4c;
 	tShadowGaugeStr field_0x58;
-	char field_0xac[0xc];  // tShadowFloat (RTTI, vtable 0x007a0e44; stored inline, 12 bytes)
-	tShadowFloat field_0xb8;
+	tShadowFloat field_0xac;
+	tShadowDragBar field_0xb8;
 	tShadowFloat field_0xc4;
 	tShadowFloat field_0xd0;
-	tShadowFloat field_0xdc;
-	tShadowFloat field_0xe8;
+	tShadowDragBar field_0xdc;
+	tShadowDragBar field_0xe8;
 	tShadowGaugeStr field_0xf4;
 	tShadowFloat field_0x148;
 	tShadowGaugeStr field_0x154;
 	tShadowFloat field_0x1a8;
-	tShadowFloat field_0x1b4;
+	tShadowDragBar field_0x1b4;
 	tShadowGaugeStr field_0x1c0;
 	tShadowGaugeStr field_0x214;
 	tShadowGaugeStr field_0x268;
@@ -89,9 +89,9 @@ public:
 	tShadowFloat field_0x388;
 	tShadowGaugeStr field_0x394;
 	tShadowFloat field_0x3e8;
-	tShadowFloat field_0x3f4;
+	tShadowDragBar field_0x3f4;
 	tShadowFloat field_0x400;
-	tShadowFloat field_0x40c;
+	tShadowDragBar field_0x40c;
 	tShadowFloat field_0x418;
 	tShadowFloat field_0x424;
 	tShadowGaugeStr field_0x430;
@@ -105,7 +105,7 @@ public:
 	int field_0x510;
 	tShadowInt field_0x514;
 	tShadowInt field_0x520;
-	char field_0x52c[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0x52c;
 	tShadowFloat field_0x548;
 	tShadowFloat field_0x554;
 	tShadowMinMaxRadio field_0x560;
@@ -115,7 +115,7 @@ public:
 	tShadowFloat field_0x6c0;
 	tMinMaxFloat field_0x6cc;
 	tMinMaxFloat field_0x6f0;
-	char field_0x714[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0x714;
 	tShadowFloat field_0x730;
 	// HYPOTHESIS: the object vfunction9 is given; it reads ints at +0x47c and +0x480 through it.
 	void *field_0x73c;
@@ -142,7 +142,7 @@ public:
 	tShadowIntStr field_0xadc;
 	tShadowIntStr field_0xb2c;
 	tShadowIntStr field_0xb7c;
-	char field_0xbcc[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0xbcc;
 	// HYPOTHESIS: the object the vfunction5 to vfunction9 family is given; the next four are set
 	// to the addresses of tMinMaxFloat members by vfunction5.
 	void *field_0xbe8;
@@ -250,7 +250,7 @@ public:
 	tValue<long> field_0x1884;
 	tValue<long> field_0x18a0;
 	tMinMaxFloat field_0x18bc;
-	char field_0x18e0[0x24];  // tMinMaxInt (RTTI, constructor 0x0043dfb3)
+	tMinMaxInt field_0x18e0;
 	tMinMaxFloat field_0x1904;
 	tMinMaxFloat field_0x1928;
 	tMinMaxFloat field_0x194c;
