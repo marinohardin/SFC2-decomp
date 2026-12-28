@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <winsock.h>
+#include "fn_006be190_info.h"
 
 // FUNCTION: STARFLEETOP 0x006be010
 int fn_006be010(int *profile)
@@ -79,6 +80,49 @@ int fn_006be130(void **connection, int packed, int *day, int *month, int *year)
 	return 0;
 }
 
+// HYPOTHESIS: the reply holds the cache block's fields, with its strings in place; +0 and +4 are not
+// written here.
+struct fn_006be190_reply {
+	int field_0, field_4;
+	char nick[31], email[51], first[31], last[31], homepage[76];
+	int icq;
+	char zip[11], country[3];
+	int day, month, year, sex, mask;
+};
+
+// FUNCTION: STARFLEETOP 0x006be190
+void fn_006be190(fn_006be190_info *info, fn_006be190_reply *reply)
+{
+	if (info->nick)
+		strcpy(reply->nick, info->nick);
+	else
+		reply->nick[0] = 0;
+	if (info->email)
+		strcpy(reply->email, info->email);
+	else
+		reply->email[0] = 0;
+	if (info->first)
+		strcpy(reply->first, info->first);
+	else
+		reply->first[0] = 0;
+	if (info->last)
+		strcpy(reply->last, info->last);
+	else
+		reply->last[0] = 0;
+	if (info->homepage)
+		strcpy(reply->homepage, info->homepage);
+	else
+		reply->homepage[0] = 0;
+	reply->icq = info->icq;
+	strcpy(reply->zip, info->zip);
+	strcpy(reply->country, info->country);
+	reply->day = info->day;
+	reply->month = info->month;
+	reply->year = info->year;
+	reply->sex = info->sex;
+	reply->mask = info->mask;
+}
+
 int fn_006bea60(void **connection, void *buffer, const char *text);
 int fn_006bea90(void **connection, void *buffer, int value);
 
@@ -116,6 +160,27 @@ int fn_006be810(void **connection, int profile, int id)
 	fn_006bea90(connection, buffer, id);
 	fn_006bea60(connection, buffer, "\\final\\");
 	return 0;
+}
+
+void fn_006be930(int *profile);
+
+// FUNCTION: STARFLEETOP 0x006be890
+int fn_006be890(void **connection, int *profile, fn_006be190_info *info)
+{
+	int *state = (int *)*connection;
+	if (!state[0x100 / 4])
+		return 1;
+	fn_006be930(profile);
+	profile[3] = (int)malloc(sizeof(fn_006be190_info));
+	if (profile[3]) {
+		*(fn_006be190_info *)profile[3] = *info;
+		((fn_006be190_info *)profile[3])->nick = _strdup(info->nick);
+		((fn_006be190_info *)profile[3])->email = _strdup(info->email);
+		((fn_006be190_info *)profile[3])->first = _strdup(info->first);
+		((fn_006be190_info *)profile[3])->last = _strdup(info->last);
+		((fn_006be190_info *)profile[3])->homepage = _strdup(info->homepage);
+	}
+	return profile[3] != 0;
 }
 
 void fn_006baac0(void **connection, const char *message);

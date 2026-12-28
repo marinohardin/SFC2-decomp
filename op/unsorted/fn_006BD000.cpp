@@ -112,7 +112,48 @@ void fn_006bd250(void **connection)
 	state[0x404 / 4] = 0;
 }
 
-int fn_006bd280(void **connection, int *failed, char *key, char *value);
+// HYPOTHESIS: the original loads key before the first loop and reads at its top only; here the
+// compiler copies the first read and the end-of-file test to the loop's bottom.
+// FUNCTION: STARFLEETOP 0x006bd280
+int fn_006bd280(void **connection, int *failed, char *key, char *value)
+{
+	int *state = (int *)*connection;
+	FILE *file = (FILE *)state[0x404 / 4];
+	int i = 0;
+	int ch;
+	do {
+		ch = fgetc(file);
+		if (ch == EOF || ch == '\n')
+			goto bad;
+		key[i++] = (char)ch;
+		if (ch == '=')
+			goto found;
+	} while (i != 512);
+	*failed = 1;
+	return 0;
+found:
+	key[--i] = 0;
+	if (i) {
+		i = 0;
+		do {
+			ch = fgetc(file);
+			if (ch == EOF)
+				ch = '\n';
+			value[i++] = (char)ch;
+			if (ch != '\n' && i == 512) {
+				*failed = 1;
+				return 0;
+			}
+		} while (ch != '\n');
+		value[i - 1] = 0;
+		*failed = 0;
+		return 0;
+	}
+bad:
+	*failed = 1;
+	return 0;
+}
+
 #include <ctype.h>
 void fn_006ba750(char *dest, const char *src, int size);
 int *fn_006bdd80(void **connection, int id);
@@ -120,13 +161,7 @@ int *fn_006bdd80(void **connection, int id);
 void LogThreadEvent(char *, long);
 typedef void (*fn_006bd330_Message)(void **, const char *, ...);
 
-// HYPOTHESIS: profile fields follow the keys and copy lengths in 0x006bd330 and 0x006be320.
-struct fn_006be190_info {
-	char *nick, *email, *first, *last, *homepage;
-	int icq;
-	char zip[11], country[3];
-	int day, month, year, sex, mask;
-};
+#include "fn_006be190_info.h"
 
 int fn_006be890(void **connection, int *profile, fn_006be190_info *info);
 
