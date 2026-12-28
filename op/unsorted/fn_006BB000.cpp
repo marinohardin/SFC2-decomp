@@ -42,13 +42,13 @@ void fn_006bde60(void **connection, int id);
 int *fn_006bdd80(void **connection, int id);
 void fn_006c14c0(unsigned char *input, unsigned int inputLen, char *output);
 
-// HYPOTHESIS: the request's callback and its parameter are copied as one record: in every branch
-// both words are read before the test, and they share the stack slots of the search record.
-struct fn_006bbda0_callback
-{
-	void *function;
-	void *param;
-};
+#include "fn_006bbda0_callback.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: the original does not pop pending arguments before this call, as the compiler does
 // for a call it knows to be variadic (see 0x006baf20).

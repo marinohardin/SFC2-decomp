@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <winsock.h>
 #include "fn_006be190_info.h"
+#include "fn_006bbda0_callback.h"
 
 // FUNCTION: STARFLEETOP 0x006be010
 int fn_006be010(int *profile)
@@ -121,6 +122,131 @@ void fn_006be190(fn_006be190_info *info, fn_006be190_reply *reply)
 	reply->year = info->year;
 	reply->sex = info->sex;
 	reply->mask = info->mask;
+}
+
+struct fn_006bf930_request;
+int fn_006ba780(void **connection, const char *message, int report);
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
+void fn_006baa90(void **connection, int code, const char *message);
+int fn_006bfbb0(void **connection, int result, int fatal);
+int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type);
+void fn_006bfa60(void **connection, fn_006bf930_request *request);
+int fn_006bde20(void **connection, int id, int **profile);
+int *fn_006bdd80(void **connection, int id);
+int fn_006be890(void **connection, int *profile, fn_006be190_info *info);
+
+// FUNCTION: STARFLEETOP 0x006be320
+int fn_006be320(void **connection, fn_006bf930_request *request, const char *message)
+{
+	int *state = (int *)*connection;
+	int *profile;
+	fn_006be190_info info;
+	char text[64];
+	char nick[31], email[51], first[31], last[31], homepage[76];
+	int id;
+	int result;
+	if (fn_006ba780(connection, message, 1))
+		return 4;
+	if (strncmp(message, "\\pi\\", 4)) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	if (!fn_006ba840(connection, message, "\\profileid\\", text, sizeof(text))) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	id = atoi(text);
+	fn_006bde20(connection, id, &profile);
+	memset(&info, 0, sizeof(info));
+	info.nick = nick;
+	info.email = email;
+	info.first = first;
+	info.last = last;
+	info.homepage = homepage;
+	if (!fn_006ba840(connection, message, "\\nick\\", info.nick, 31))
+		info.nick[0] = 0;
+	if (!fn_006ba840(connection, message, "\\email\\", info.email, 51))
+		info.email[0] = 0;
+	if (!fn_006ba840(connection, message, "\\firstname\\", info.first, 31))
+		info.first[0] = 0;
+	if (!fn_006ba840(connection, message, "\\lastname\\", info.last, 31))
+		info.last[0] = 0;
+	if (!fn_006ba840(connection, message, "\\icquin\\", text, sizeof(text)))
+		info.icq = -1;
+	else
+		info.icq = atoi(text);
+	if (!fn_006ba840(connection, message, "\\homepage\\", info.homepage, 76))
+		info.homepage[0] = 0;
+	if (!fn_006ba840(connection, message, "\\zipcode\\", info.zip, 11))
+		info.zip[0] = 0;
+	if (!fn_006ba840(connection, message, "\\countrycode\\", info.country, 3))
+		info.country[0] = 0;
+	if (!fn_006ba840(connection, message, "\\birthday\\", text, sizeof(text))) {
+		info.day = 0;
+		info.month = 0;
+		info.year = 0;
+	}
+	else {
+		result = fn_006be130(connection, atoi(text), &info.day, &info.month, &info.year);
+		if (result)
+			return result;
+	}
+	if (!fn_006ba840(connection, message, "\\sex\\", text, sizeof(text)))
+		info.sex = 0x502;
+	else if (text[0] == '0')
+		info.sex = 0x500;
+	else if (text[0] == '1')
+		info.sex = 0x501;
+	else
+		info.sex = 0x502;
+	if (!fn_006ba840(connection, message, "\\pmask\\", text, sizeof(text)))
+		info.mask = -1;
+	else
+		info.mask = atoi(text);
+	if (!fn_006ba840(connection, message, "\\sig\\", text, sizeof(text))) {
+		fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+		fn_006bfbb0(connection, 3, 1);
+		return 3;
+	}
+	int *entry = (int *)state[0x418 / 4];
+	int save = state[0x100 / 4];
+	for (; entry; entry = (int *)entry[0x50 / 4]) {
+		if (entry[3] == id && entry[0] == 0x65) {
+			if (!profile)
+				profile = fn_006bdd80(connection, id);
+			entry[0] = 0x66;
+			save = 1;
+		}
+	}
+	if (!profile && state[0x100 / 4])
+		profile = fn_006bdd80(connection, id);
+	if (save) {
+		free((void *)profile[6]);
+		profile[6] = 0;
+		profile[6] = (int)_strdup(text);
+	}
+	if (state[0x100 / 4])
+		fn_006be890(connection, profile, &info);
+	fn_006bbda0_callback callback;
+	callback.function = (void *)((int *)request)[3];
+	callback.param = (void *)((int *)request)[4];
+	if (callback.function) {
+		fn_006be190_reply *reply = (fn_006be190_reply *)malloc(sizeof(fn_006be190_reply));
+		if (!reply) {
+			fn_006baac0(connection, "Out of memory.");
+			return 1;
+		}
+		fn_006be190(&info, reply);
+		reply->field_0 = 0;
+		reply->field_4 = id;
+		result = fn_006bfc20(connection, callback.function, callback.param, reply, request, 0);
+		if (result)
+			return result;
+	}
+	fn_006bfa60(connection, request);
+	return 0;
 }
 
 int fn_006bea60(void **connection, void *buffer, const char *text);
