@@ -328,3 +328,247 @@ bool fn_004b550b_owner::fn_004b4482()
 	}
 	return m_b1;
 }
+
+#include "Tiger/tStrManagerPart.h"
+#include "unsorted/fn_0045d459_Object.h"
+#include "unsorted/Object_004c5b85.h"
+#include "unsorted/tHelmPanel.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tObject_0040ce21.h"
+#define fn_004B4000_cpp	// MATCH-ONLY: see vfunction113 in unsorted/tObject_0092deb4.h
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tScrollText_Base.h"
+
+void fn_0048efc1();
+void fn_0048f0d6();
+int fn_0060e124();
+
+extern fn_0045d459_Object g_0090bed8;
+extern tScrollText_Base *g_0096908c;
+extern const char *g_00852d90;		// "TacticalChat"
+extern const char *g_008531c4[2];	// the names of the templates of areas 5 and 7
+
+// The interface's periodic step: moves the frame and the HET gauge, follows the player's ship,
+// steps the panels, shows the game and event times and the countdown to destruction, and sends
+// the chat line when chat mode ends.
+// MATCH-ONLY: 0x004d3564 is claimed as void, so its result is read through a cast.
+// FUNCTION: STARFLEETOP 0x004b49d6
+void fn_004b550b_owner::fn_004b49d6()
+{
+	char text[40];
+
+	if ( !m_b1 )
+		m_b1 = fn_004b4482();
+
+	if ( m_fc )
+	{
+		fn_004b7f9e_Rect rect = *(fn_004b7f9e_Rect *) m_1ec->field_1f0;
+		m_fc = ( (tObject_004c2669_slot *) m_e4 )->fn_004be8f0();
+		m_fc |= ( (tObject_004c2669_slot *) m_e8 )->fn_004be8f0();
+		m_fc |= ( (tObject_004c2669_slot *) m_f0 )->fn_004be8f0();
+		m_fc |= ( (tObject_004c2669_slot *) m_ec )->fn_004be8f0();
+		m_fc |= ( (tObject_004c2669_slot *) m_f8 )->fn_004be8f0();
+		m_fc |= ( (tObject_004c2669_slot *) m_f4 )->fn_004be8f0();
+		if ( m_100 == 0 )
+		{
+			rect.left += ( (tVisObject *) m_68 )->field_34.left;
+			static tObject_0040ce21 marker( "Going away...." );
+		}
+		else
+		{
+			rect.left = ( (tVisObject *) m_68 )->field_34.left + 200;
+			static tObject_0040ce21 marker( "Coming back...." );
+		}
+		m_1ec->fn_004b97cc( (int *) &rect );
+	}
+	else if ( m_100 == 1 && m_1f5 != m_1f4 )
+	{
+		m_1f5 = m_1f4;
+		int index = !m_1f4;
+		if ( m_0c )
+			m_0c->fn_004a6069( g_008531c4[index] );
+		index ^= 1;
+		if ( m_10 )
+			m_10->fn_004a6069( g_008531c4[index] );
+	}
+
+	if ( m_10c )
+	{
+		fn_004b7f9e_Rect rect = *(fn_004b7f9e_Rect *) m_1ec->field_1f0;
+		if ( m_108 == 2 )
+		{
+			m_10c = ( (tObject_004c2669_slot *) m_f8 )->fn_004be8f0();
+			rect.bottom = m_110->field_34.top;
+			if ( rect.bottom > ( (tVisObject *) m_118 )->field_34.top )
+				rect.bottom = ( (tVisObject *) m_118 )->field_34.top;
+			static tObject_0040ce21 marker( "Show HET...." );
+		}
+		else
+		{
+			m_10c = ( (tObject_004c2669_slot *) m_f8 )->fn_004be8f0();
+			rect.bottom = m_110->field_34.top;
+			if ( rect.bottom > ( (tVisObject *) m_118 )->field_34.top )
+				rect.bottom = ( (tVisObject *) m_118 )->field_34.top;
+			static tObject_0040ce21 marker( "Hide HET..." );
+		}
+		m_1ec->fn_004b97cc( (int *) &rect );
+	}
+
+	int id = ( (tObject_00525081 *) &g_008e1060 )->fn_00525081();
+	if ( m_04 && m_1f0 != id && id != -1 )
+	{
+		m_1f0 = id;
+		tObject_0042496f *ship = (tObject_0042496f *) g_008e1060.mGetPlayersControledEntity();
+		if ( m_0c )
+			m_0c->fn_004a6048();
+		if ( m_10 )
+			m_10->fn_004a6048();
+		m_ac->vfunction26();
+		fn_0048f0d6();
+		if ( ship )
+		{
+			char *helm = (char *) ship->field_0xad4->vfunction80();
+			if ( helm )
+				m_120 = helm + 0x100;
+			else
+				m_120 = 0;
+		}
+	}
+	else if ( m_04 )
+	{
+		fn_0048efc1();
+		m_0c->vfunction3();
+		m_10->vfunction3();
+		if ( m_14 )
+			m_14->vfunction4();
+		m_ac->vfunction26();
+		if ( m_08 )
+			m_08->vfunction4();
+		else
+		{
+			sprintf( text, "officerbutton%d", fn_0046abb9() );
+			if ( ( (int (*)( const char *, const char *, int )) fn_004d3564 )( m_18, text, 1 ) == -1 )
+				fn_004d3564( m_18, "officerbutton800", 1 );
+			m_08 = new tHelmPanel;
+		}
+
+		int seconds = (int) g_0090bed8.fn_0045d50a();
+		double now = seconds;
+		if ( now != m_b8 )
+		{
+			tString time;
+			m_b8 = now;
+			if ( fn_0046abb9() < 800 )
+				sprintf( text, "%2.2i:%2.2i", seconds % 3600 / 60, seconds % 60 );
+			else
+				sprintf( text, "%2.2i:%2.2i:%2.2i", seconds / 3600, seconds % 3600 / 60, seconds % 60 );
+			time = text;
+			( &m_128 )->vfunction2( time );
+
+			int left = 0;
+			if ( m_c0 != 0.0 )
+			{
+				double remaining = m_c0 - ( g_0090bed8.m18 - m_c8 );
+				if ( remaining <= 0.0 )
+				{
+					remaining = 0.0;
+					m_c0 = 0.0;
+					gObject_0096ed60.fn_0052c7cc( (int32) 0x20, (int32) m_d8, (int32) m_dc, (int32) m_e0,
+						(int32) 0, (int32) 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f );
+				}
+				left = (int) ( remaining / g_0090bed8.m04 );
+			}
+			sprintf( text, "%2.2i:%2.2i:%2.2i", left / 3600, left % 3600 / 60, left % 60 );
+			time = text;
+			( &m_168 )->vfunction2( time );
+		}
+
+		if ( m_b4 >= 0 )
+		{
+			tObject_0042496f *ship = (tObject_0042496f *) g_008e1060.mGetPlayersControledEntity();
+			if ( ship )
+			{
+				// HYPOTHESIS: the time left before the ship destroys itself.
+				int count = (int) ( *(float *) ( (char *) ship->field_0xad4->vfunction83() + 0xb4 ) * 10.0f );
+				if ( count < 0 )
+					m_b4 = count;
+				else if ( m_b4 > count )
+				{
+					char number[8] = "";
+					sprintf( number, ":%d", count + 1 );
+					m_b4 = count;
+					tString message;
+					message = tStrManagerPart::Search_tStrManagerPart()->mGetString( "ProgDestruct" );
+					message = message + tString( number );
+					g_0096908c->vfunction8( message.mWideStr(), 0 );
+				}
+			}
+		}
+
+		if ( g_008e1060.mGetPlayersControledEntity() && m_120 && ( (float *) m_120 )[6] > 0.0001f )
+		{
+			if ( m_108 == 3 )
+				fn_004b6298();
+		}
+		else if ( m_108 == 2 )
+			fn_004b6248();
+	}
+	else
+	{
+		m_1f0 = ( (tObject_00525081 *) &g_008e1060 )->fn_00525081();
+		if ( m_0c )
+			m_0c->fn_004a6048();
+		if ( m_10 )
+			m_10->fn_004a6048();
+		m_04 = fn_004b52fe();
+		if ( m_04 )
+		{
+			int kind = fn_0060e124();
+			if ( kind != 0 && kind != 1 && kind != 4 )
+				gObject_0092deb4->vfunction79();
+			if ( gObject_0092deb4->vfunction57() && gNetControl.fn_004317c3() )
+			{
+				for ( tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev )
+				{
+					if ( ( entity->fClassification & 2 ) && g_008e1060.fn_00423735( entity->fID )
+						&& !( (tObject_0042496f *) entity )->field_0x5d )
+						gObject_0092deb4->vfunction113( entity );
+				}
+			}
+		}
+	}
+
+	if ( g_00919b44 )
+	{
+		bool typing = ( (Object_004c5b85 *) g_00919b44 )->field_0c;
+		if ( typing != m_1e8 )
+		{
+			if ( m_1e8 )
+			{
+				fn_004d3340( g_00852d90 );
+				tString line = m_1a8;
+				if ( line.mStrLen() > 0 )
+					gNetControl.fn_004338f8( line, false, 0 );
+				m_1e8 = false;
+			}
+			else
+			{
+				if ( m_1f7 )
+				{
+					m_1a8 = "/team ";
+					m_1f7 = false;
+				}
+				else
+					m_1a8 = "";
+				fn_004d3331( g_00852d90 );
+				m_1e8 = true;
+			}
+		}
+	}
+
+	if ( !m_10c && !m_fc && m_fd )
+	{
+		fn_004b5513();
+		m_fd = false;
+	}
+}
