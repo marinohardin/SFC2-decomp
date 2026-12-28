@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the original calls the out-of-line string write (0x0042a116) and tBuffer::Write (0x0042a0fc)
-#define STREAMABLE_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: StreamIn calls tStreamable's assignment (0x0053e2b9)
+
 #include <new>	// declares operator delete throw(), so that ~tOptex below is known not to throw
 #include "unsorted/tServCharacter.h"
 #include "unsorted/fn_0042b0fd_owner.h"
@@ -230,13 +230,14 @@ inline nDataStore::tInput& nDataStore::tInput::operator>>( float& value )
 }
 
 // MATCH-ONLY: the ID's implicit assignment with its base's (0x0053e2b9) called. The original calls
-// it in three of StreamIn's cases and expands it in the last, as tID's own does in this unit.
+// it in three of StreamIn's cases and expands it in the last; the pointer keeps VC6 from expanding it.
 class fn_0054258b_id : public db::tID
 {
 public:
 	void operator=( const db::tID& other )
 	{
-		*(nDataStore::tStreamable*)this = other;
+		nDataStore::tStreamable& (nDataStore::tStreamable::*assign)( const nDataStore::tStreamable& ) = &nDataStore::tStreamable::operator=;
+		(this->*assign)( other );
 		fObjectID = ( (const fn_0054258b_id*)&other )->fObjectID;
 	}
 };

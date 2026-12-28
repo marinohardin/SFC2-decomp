@@ -48,11 +48,6 @@ public:
 	// of 0x005bbd62 calls it, as the original does there, and does not expand it.
 	tStreamable( const tStreamable& other );
 #endif
-#if defined( STREAMABLE_OUT_OF_LINE_ASSIGN )
-	// MATCH-ONLY: the compiler's implicit copy assignment (0x0053e2b9), declared so that the unit
-	// of 0x0054258b calls it, as the original does there, and does not expand it.
-	tStreamable& operator=( const tStreamable& other );
-#endif
 	virtual ~tStreamable();
 	void* scalar_deleting_destructor( unsigned char flags );
 

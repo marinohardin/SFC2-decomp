@@ -29,17 +29,6 @@ public:
 	tID( const tID& copy, int ) : nDataStore::tStreamable( copy ), fObjectID( copy.fObjectID ) {}
 #endif
 	virtual ~tID();
-#if defined( STREAMABLE_OUT_OF_LINE_ASSIGN )
-	// MATCH-ONLY: the compiler's implicit assignment with its base's expanded, for the unit of
-	// 0x0054258b, where tStreamable's own is only declared.
-	tID& operator=( const tID& other )
-	{
-		( (nDataStore::tStreamable*)this )->fObjectID = ( (const nDataStore::tStreamable*)&other )->fObjectID;
-		fObjectVersion = other.fObjectVersion;
-		fObjectID = other.fObjectID;
-		return *this;
-	}
-#endif
 
 	// Operations
 	bool IsValid() const;
