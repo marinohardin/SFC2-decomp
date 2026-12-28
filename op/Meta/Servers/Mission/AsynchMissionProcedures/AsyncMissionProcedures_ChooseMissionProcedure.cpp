@@ -524,14 +524,9 @@ void nAsyncMissionProcedures::tChooseMission::fn_00579add()
 	}
 }
 
-// The SDK's template destructors, which Common/Callback.h and Common/MemberCallback.h leave to the
-// units that need them.
+// The SDK's template destructor, which Common/Callback.h leaves to the units that need it.
 template< typename tnResult >
 inline tCallback<tnResult>::~tCallback()
-{}
-
-template< typename tnMemberClass, typename tnResult >
-inline tMemberCallback<tnMemberClass,tnResult>::~tMemberCallback()
 {}
 
 // Defined in unsorted/fn_0057A000.cpp (0x0057aab3 and 0x0057aad9).
@@ -567,6 +562,24 @@ struct fn_00579ca9_called_range : public fn_00579ca9_called_ends
 
 typedef void (fn_0057a96e_owner::*fn_00579ca9_function)( const nDatabase::tID& id );
 
+// MATCH-ONLY: the callback 0x0057aab3 returns, under a name of its own: VC6 emits its destructor
+// here for the unwinding, and under tMemberCallback's name it would stand beside the one
+// unsorted/fn_0057A000.cpp defines for 0x0057aba9 (the original has one body, 0x0057aad2, for both).
+struct fn_00579ca9_callback : public tCallback< const nDatabase::tID& >
+{
+	virtual ~fn_00579ca9_callback() {}
+	virtual void Callback( const nDatabase::tID& id );
+	virtual void operator()( const nDatabase::tID& id );
+
+	fn_0057a96e_owner*	field_04;
+	fn_00579ca9_function	field_08;
+};
+typedef tMemberCallback< fn_0057a96e_owner, const nDatabase::tID& > fn_00579ca9_member_callback;
+typedef fn_00579ca9_member_callback (*fn_0057aab3_function)( fn_0057a96e_owner*, fn_00579ca9_function );
+typedef fn_00579ca9_callback (*fn_00579ca9_create)( fn_0057a96e_owner*, fn_00579ca9_function );
+#define CREATE_CALLBACK( object, func ) \
+	(const fn_00579ca9_member_callback&)( (fn_00579ca9_create)(fn_0057aab3_function)CreateCallback )( (fn_0057a96e_owner*)object, (fn_00579ca9_function)func )
+
 // Sends the event that clears the mission of the ID at +0x1d4 and, when the battle has not started,
 // clears the mission lists of other characters (0x00579ed9): those at +0x538 before the teams are
 // assigned, those at +0x548 and +0x558 after.
@@ -587,12 +600,12 @@ void nAsyncMissionProcedures::tChooseMission::vfunction5()
 	{
 		if( !field_618 )
 		{
-			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_range( field_538 ),CreateCallback( (fn_0057a96e_owner*)this, (fn_00579ca9_function)&nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
+			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_range( field_538 ), CREATE_CALLBACK( this, &nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
 		}
 		else
 		{
-			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_range( field_548 ),CreateCallback( (fn_0057a96e_owner*)this, (fn_00579ca9_function)&nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
-			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_called_range( field_558 ),CreateCallback( (fn_0057a96e_owner*)this, (fn_00579ca9_function)&nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
+			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_range( field_548 ), CREATE_CALLBACK( this, &nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
+			fn_0057aad9( (const std::pair< const nDatabase::tID*, const nDatabase::tID* >&)fn_00579ca9_called_range( field_558 ), CREATE_CALLBACK( this, &nAsyncMissionProcedures::tChooseMission::fn_00579ed9 ) );
 		}
 	}
 
