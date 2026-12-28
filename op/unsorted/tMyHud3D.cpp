@@ -423,6 +423,10 @@ void tMyHud3D::vfunction2(tObject_004b0a39_entity *aEntity, tObject_00413ac3_arg
 	}
 }
 
+// HYPOTHESIS: probably exact; do not rewrite it for the score. The function runs to 0x004b14aa
+// (1679 bytes, the rebuilt size), but functions.csv records 1372, which ends inside the
+// instruction at 0x004b1375. The harness lists no difference before that cut; the bytes after it
+// have not been compared.
 // FUNCTION: STARFLEETOP 0x004b0e1b
 void fn_004b0e1b(tObject_00413ac3_arg *aView, int aIndex, tObject_00852448 *aEntry, int aKind,
 	float aScale, bool aFlag)
