@@ -108,6 +108,10 @@ int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security)
 }
 
 // HYPOTHESIS: the pool address is combined with the thread ID to seed the name.
+// HYPOTHESIS: not exact. Only the stack cleanup differs: the original pops the
+// argument of srand together with those of sprintf (add esp, 0x10 at the end),
+// here it is popped before the first rand. Separate variables for the two
+// numbers, comma expressions and an unprototyped rand all leave it there.
 // FUNCTION: STARFLEETOP 0x00733250
 void __fastcall fn_00733250(char *pool, char *name)
 {

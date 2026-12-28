@@ -721,10 +721,8 @@ void __fastcall fn_0072fe80(char *page, unsigned short size, unsigned long bytes
 {
 	char *first = *(char **)(page + 0x10);
 	bytes += page - first;
-	int available = (unsigned short)bytes;
 	*(char **)(page + 0x0c) = first;
-	available -= available % size;
-	*(char **)(page + 0x10) = first + available;
+	*(char **)(page + 0x10) = first + ((unsigned short)bytes - (unsigned short)bytes % size);
 	char *last = *(char **)(page + 0x10) - size;
 	char *block = first;
 	while (block < last)
@@ -777,11 +775,10 @@ unsigned short __fastcall fn_0072ffb0(char *page, unsigned long size, unsigned l
 {
 	char *first = page + 0x28;
 	unsigned long stride = count * 4;
-	unsigned long blocks = (page - first + size) / stride;
+	*(char **)(page + 0x10) = first + (page - first + size) / stride * stride;
 	*(char **)(page + 0x14) = first;
 	*(unsigned long *)(page + 0x20) = count;
 	*(char **)(page + 0x0c) = 0;
-	*(char **)(page + 0x10) = first + blocks * stride;
 	return 1;
 }
 

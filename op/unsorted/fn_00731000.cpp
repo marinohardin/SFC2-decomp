@@ -869,11 +869,9 @@ int __fastcall fn_00731fa0(char *pool)
 int __fastcall fn_00731fe0(char *pool)
 {
 	int count = 0;
-	char **bin = (char **)(pool + 0x1fc);
-	for (unsigned int i = 0; i < 251; ++i, ++bin)
+	for (unsigned int i = 0; i < 251; ++i)
 	{
-		char *first = *bin;
-		char *page = first;
+		char *page = ((char **)(pool + 0x1fc))[i];
 		if (!page)
 			continue;
 		do
@@ -883,17 +881,16 @@ int __fastcall fn_00731fe0(char *pool)
 				return 0;
 			page = *(char **)(page + 0x1c);
 			++count;
-		} while (page != first);
+		} while (page != ((char **)(pool + 0x1fc))[i]);
 	}
-	char *first = *(char **)(pool + 0x14);
-	char *page = first;
+	char *page = *(char **)(pool + 0x14);
 	if (page)
 	{
 		do
 		{
 			page = *(char **)(page + 8);
 			--count;
-		} while (page != first);
+		} while (page != *(char **)(pool + 0x14));
 	}
 	return count == 0;
 }
