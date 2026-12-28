@@ -203,3 +203,18 @@ extern "C" void __cdecl qsort(void* base, size_t count, size_t width,
 		high = highs[level];
 	}
 }
+
+// The high argument addresses the last element, not the end of the array.
+// FUNCTION: STARFLEETOP 0x00739566
+void fn_00739566(char* low, char* high, unsigned int width, int (__cdecl *compare)(const void*, const void*))
+{
+	while (high > low)
+	{
+		char* best = low;
+		for (char* p = low + width; p <= high; p += width)
+			if (compare(p, best) > 0)
+				best = p;
+		fn_007395b4(best, high, width);
+		high -= width;
+	}
+}
