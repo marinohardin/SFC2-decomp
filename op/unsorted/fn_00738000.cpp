@@ -294,3 +294,9 @@ unlock:
 	fn_0073aa41(stream);
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007389f1
+extern "C" int __cdecl isdigit(int value)
+{
+	return g_0088eddc > 1 ? fn_0073a6d1(value, 4) : g_0088ebd0[value] & 4;
+}
