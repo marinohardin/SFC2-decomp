@@ -178,3 +178,60 @@ FILE* fn_0073e30a(const char* name, const char* mode, int share, FILE* stream)
 	stream->_file = fd;
 	return stream;
 }
+
+#include <windows.h>
+
+extern FILE** g_00c81d60;
+extern int g_00c82d80;
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+void fn_0073aa1e(int index, FILE* stream);
+void fn_0073aa70(int index, FILE* stream);
+
+// HYPOTHESIS: 0x00738166 needs a locked FILE. New entries carry their
+// own critical section directly after the 32-byte stream.
+// FUNCTION: STARFLEETOP 0x0073e47a
+FILE* fn_0073e47a()
+{
+	FILE* stream = 0;
+	fn_0073b130(2);
+	for (int i = 0; i < g_00c82d80; ++i)
+	{
+		if (g_00c81d60[i])
+		{
+			if (!(g_00c81d60[i]->_flag & 0x83))
+			{
+				fn_0073aa1e(i, g_00c81d60[i]);
+				if (g_00c81d60[i]->_flag & 0x83)
+				{
+					fn_0073aa70(i, g_00c81d60[i]);
+					continue;
+				}
+				stream = g_00c81d60[i];
+				break;
+			}
+		}
+		else
+		{
+			g_00c81d60[i] = (FILE*)malloc(sizeof(FILE) + sizeof(CRITICAL_SECTION));
+			if (g_00c81d60[i])
+			{
+				InitializeCriticalSection((CRITICAL_SECTION*)(g_00c81d60[i] + 1));
+				EnterCriticalSection((CRITICAL_SECTION*)(g_00c81d60[i] + 1));
+				stream = g_00c81d60[i];
+			}
+			break;
+		}
+	}
+	if (stream)
+	{
+		stream->_file = -1;
+		stream->_cnt = 0;
+		stream->_flag = 0;
+		stream->_base = 0;
+		stream->_ptr = 0;
+		stream->_tmpfname = 0;
+	}
+	fn_0073b191(2);
+	return stream;
+}
