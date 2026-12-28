@@ -180,3 +180,14 @@ template<> unsigned short* __cdecl _Maklocstr(const char* text, unsigned short*)
 	return dest;
 }
 }
+
+// HYPOTHESIS: the allocation stores the character classification data at offset eight.
+// FUNCTION: STARFLEETOP 0x0075361d
+template<> std::ctype<unsigned short>::ctype(size_t refs)
+	: std::ctype_base(refs)
+{
+	_Init(std::_Locinfo());
+}
+
+// MATCH-ONLY: emit the constructor in this unit.
+template class std::ctype<unsigned short>;
