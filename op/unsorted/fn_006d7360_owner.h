@@ -17,7 +17,7 @@ public:
 	// HYPOTHESIS: its parameter, the certificate just taken apart.
 	bool fn_006d7350( WONAPI::AuthCertificateBase* certificate );
 	bool fn_006d7360( int margin );
-	int fn_006d7380();
+	bool fn_006d7380();
 	int fn_006d73b0();
 
 	char	m_00[ 0x8 ];

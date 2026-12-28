@@ -333,7 +333,8 @@ void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
 	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
 	fn_006d0110_owner* self = reinterpret_cast<fn_006d0110_owner*>(this);
 	bool done = op->field_30 == 0;
-	bool closed = !done || !(char)reinterpret_cast<fn_006cdf80_owner*>(this)->fn_006cdf80();
+	// MATCH-ONLY: 0x006cdf80 returns a bool; the registers here are the original's when it is called as an int.
+	bool closed = !done || !(char)(reinterpret_cast<fn_006cdf80_owner*>(this)->*(int (fn_006cdf80_owner::*)())&fn_006cdf80_owner::fn_006cdf80)();
 
 	SmartPtr<fn_0046de63_Object> completion;
 	if (op == self->field_60)

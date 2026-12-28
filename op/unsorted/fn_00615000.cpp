@@ -184,17 +184,17 @@ static __forceinline c_004329af_entry* nameEntry( const fn_0060f640_str& name )
 	return (c_004329af_entry *)&name;
 }
 
-// This machine's first address.
-bool __stdcall fn_00618420( unsigned long* pAddress );
-// HYPOTHESIS: the original passes this to 0x00618420 as well, so it is a member that does not read
-// this; it is claimed as a free __stdcall function.
-// MATCH-ONLY: the cast to this type puts this in ecx and names the claimed function; the address is
-// in a struct because VC6 passes one on the stack and not in edx.
-struct fn_00618420_argument
-{
-	unsigned long*	pAddress;
-};
-typedef bool ( __fastcall *fn_00618420_member )( fn_0060f950_Object* self, fn_00618420_argument argument );
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the map at +0x11c holds a value for each player, by its id.
 // MATCH-ONLY: map's operator[] and insert, with the pair's constructor by its shared name.
@@ -232,9 +232,9 @@ int fn_0060f950_Object::fn_00615520( fn_0060f640_str* name, fn_0060f640_str* b, 
 	data.m04 = c;
 	data.m00 = ( (fn_00617da0_owner *)this )->fn_00617da0( 0 );
 	unsigned long address;
-	fn_00618420_argument argument;
-	argument.pAddress = &address;
-	if ( ( (fn_00618420_member)fn_00618420 )( this, argument ) )
+
+
+	if ( fn_00618420( &address ) )
 		*(unsigned long *)data.m1c = address;
 	try
 	{

@@ -4,8 +4,11 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <map>
+#include <vector>
 #define C_00C690D0_OBJECT_FN_00674800 1
 #define TMAINSTAGE_FN_00674A00 1
+#define TMAINSTAGE_FN_006749F0
+#define C_00C690D0_OBJECT_FN_00674270 1
 #include "unsorted/c_00692f60_Error.h"
 #include "unsorted/c_00c690d0_Object.h"
 #include "unsorted/fn_00685ac0_owner.h"
@@ -16,6 +19,8 @@
 #include "unsorted/tUIStage.h"
 #include "unsorted/tConnector.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tSurface.h"
+#include "unsorted/tFader.h"
 #include "Tiger/tsay.h"
 
 extern tSay g_00c693a0;
@@ -95,6 +100,110 @@ void c_00c690d0_Object::fn_00674250( int id )
 	tVisGroup *group = fn_00674780( id );
 	if ( group )
 		group->vfunction40();
+}
+
+void fn_00674fe0( int a, int b );	// HYPOTHESIS: what the fader calls when the dissolve is over
+
+// HYPOTHESIS: grows a rectangle to cover another one; the original expands it twice.
+static inline void fn_00674270_Cover( tRect &rect, const tRect *pR )
+{
+	if ( pR->left < rect.left )		rect.left	= pR->left;
+	if ( pR->top < rect.top )		rect.top	= pR->top;
+	if ( pR->right > rect.right )	rect.right	= pR->right;
+	if ( pR->bottom > rect.bottom )	rect.bottom	= pR->bottom;
+}
+
+// HYPOTHESIS: an inline accessor of the surface's byte at +0x74: the original keeps the value in a
+// temporary of its own.
+static inline unsigned char fn_00674270_Field74( const tSurface *surface )
+{
+	return surface->field_74;
+}
+
+// HYPOTHESIS: an inline member of the surface that sets its position.
+static inline void fn_00674270_SetPosition( tSurface *surface, short x, short y )
+{
+	surface->field_6C.x = x;
+	surface->field_6C.y = y;
+}
+
+// FUNCTION: STARFLEETOP 0x00674270
+int c_00c690d0_Object::fn_00674270( const std::vector< tVisObject * > &out, const std::vector< int > &in, int mode, unsigned int count, int c, int d, void (*callback)( int, int ), int e, int value )
+{
+	if ( !out.size() && !in.size() )
+		return 1;
+
+	if ( !field_480 && !field_484 )
+	{
+		tSurface *surface = ( (tObjBase *)this )->field_14;
+		( (tMainStage *)this )->vfunction44( 0 );
+
+		tRect rect( 0x7ffd, 0x7ffd, -0x7ffd, -0x7ffd );
+		if ( out.size() )
+		{
+			for ( std::vector< tVisObject * >::const_iterator it = out.begin(); it != out.end(); ++it )
+			{
+				fn_00674270_Cover( rect, &(*it)->field_34 );
+				( (tMainStage *)this )->fn_006749f0( *it );
+			}
+		}
+		if ( in.size() )
+		{
+			for ( std::vector< int >::const_iterator it = in.begin(); it != in.end(); ++it )
+			{
+				tVisGroup *group = fn_00674780( *it );
+				if ( group )
+					fn_00674270_Cover( rect, &group->field_34 );
+			}
+		}
+		if ( rect.left < 0 )		rect.left	= 0;
+		if ( rect.top < 0 )			rect.top	= 0;
+		if ( rect.right > 640 )		rect.right	= 640;
+		if ( rect.bottom > 480 )	rect.bottom	= 480;
+
+		field_484 = new tSurface( 0, 0, rect.mWidth() * 2, rect.mHeight(), rect.mWidth() * 2, 0, fn_00674270_Field74( ( (tObjBase *)this )->field_14 ) );
+		fn_00674270_SetPosition( (tSurface *)field_484, rect.left, rect.top );
+		( (tObjBase *)this )->fn_0067d4a0( (tSurface *)field_484 );
+		if ( in.size() )
+		{
+			for ( std::vector< int >::const_iterator it = in.begin(); it != in.end(); ++it )
+				fn_00674250( *it );
+		}
+		( (tObjBase *)this )->vfunction8( &rect );
+		( (tObjBase *)this )->fn_0067d4a0( surface );
+
+		field_52C = callback;
+		field_530 = value;
+		field_480 = new tFader;
+		field_480->field_48 = 0x26fb;
+		( (tFader *)field_480 )->fn_00694650( (unsigned short *)( (tSurface *)field_484 )->field_60, rect.mWidth(), rect.mHeight() );
+		( (tFader *)field_480 )->fn_00694ed0( count );
+		( (tFader *)field_480 )->fn_00694e90( c );
+		( (tFader *)field_480 )->fn_00694eb0( d );
+		( (tFader *)field_480 )->fn_00694ff0( rect.left, rect.top );
+		field_47C = 1;
+		( (tObjBase *)this )->vfunction5( field_480 );
+		( (tFader *)field_480 )->fn_00694fb0( fn_00674fe0, 0, e, mode );
+		return 0;
+	}
+
+	if ( out.size() )
+	{
+		for ( std::vector< tVisObject * >::const_iterator it = out.begin(); it != out.end(); ++it )
+			( (tMainStage *)this )->fn_006749f0( *it );
+	}
+	if ( in.size() )
+	{
+		for ( std::vector< int >::const_iterator it = in.begin(); it != in.end(); ++it )
+			fn_00674250( *it );
+	}
+	if ( !g_00c69414 )
+	{
+		const char *message = "Fader already in operation, cannnot use twice!\n";
+		( (fn_006c9980_Message)LogThreadEvent )( message );
+		g_00c693a0.mSay( message );
+	}
+	return 2;
 }
 
 // FUNCTION: STARFLEETOP 0x006746d0
@@ -227,9 +336,9 @@ void tMainStage::fn_006749a0( long arg1 )
 	}
 }
 
-// HYPOTHESIS: a free function; no caller is known.
+// A member that does not use this: 0x00674270 loads its own this into ecx for both calls.
 // FUNCTION: STARFLEETOP 0x006749f0
-void __stdcall fn_006749f0( tObjBase *object )
+void tMainStage::fn_006749f0( tObjBase *object )
 {
 	if ( object )
 		object->fn_0067cee0();

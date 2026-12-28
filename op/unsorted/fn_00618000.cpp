@@ -147,7 +147,7 @@ UINT __stdcall fn_006183a0( const char* pSection, const char* pKey )
 
 // This machine's first address.
 // FUNCTION: STARFLEETOP 0x00618420
-bool __stdcall fn_00618420( unsigned long* pAddress )
+bool fn_0060f950_Object::fn_00618420( unsigned long* pAddress )
 {
 	char name[0x104];
 	if ( gethostname( name, sizeof( name ) ) == SOCKET_ERROR )

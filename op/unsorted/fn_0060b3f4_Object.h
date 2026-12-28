@@ -9,7 +9,8 @@ class fn_006f2630_object;	// in unsorted/fn_006F2000.cpp
 class fn_006f23c0_object {
 public:
 	fn_006f23c0_object( bool start, bool threaded, bool extended );
-	~fn_006f23c0_object();
+	~fn_006f23c0_object();	// 0x006f2560
+	void fn_006f25c0( unsigned long milliseconds );
 
 	fn_006f2630_object *field_0;
 	bool field_4;

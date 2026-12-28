@@ -193,12 +193,16 @@ public:
 	// HYPOTHESIS: creates a player with the given name and flags, and keeps the first one's record as
 	// this machine's. It does not read the second argument. Returns the player's number.
 	int fn_00615520( fn_0060f640_str* name, fn_0060f640_str* b, bool c, int flags );
+	// This machine's first address; 0x00615520 calls it on itself, and it does not read the object.
+	bool fn_00618420( unsigned long* pAddress );
 	// HYPOTHESIS: lists the groups of the session with the given id into the map at +0x94.
 	long fn_00615e00( GUID guid, unsigned long flags );
 	// HYPOTHESIS: creates a group with the given name and flags, and keeps its id and name.
 	long fn_00615ec0( const fn_0060f640_str& name, int b, fn_00614270_owner* c );
 	long fn_00615ff0( int a, int b );
 	long fn_00617960( long hr );
+	// HYPOTHESIS: slot 23 of the vtable; it does not read the argument.
+	long fn_00612710( int a );
 	void fn_00617cd0( fn_00613f80_Target* desc, int d, int e );
 	void fn_00618560();
 

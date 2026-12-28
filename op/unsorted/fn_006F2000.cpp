@@ -102,7 +102,7 @@ public:
 };
 
 // The class is in the header; empty lines keep the line numbers.
-#include "unsorted/fn_006f2560_object.h"
+
 
 
 
@@ -203,7 +203,7 @@ fn_006f23c0_object::fn_006f23c0_object( bool start, bool threaded, bool extended
 }
 
 // FUNCTION: STARFLEETOP 0x006f2560
-void fn_006f2560_object::fn_006f2560()
+fn_006f23c0_object::~fn_006f23c0_object()
 {
 	fn_006f2630_object* thread = field_0;
 	if( thread != 0 )
@@ -226,7 +226,7 @@ void fn_006f2560_object::fn_006f2560()
 }
 
 // FUNCTION: STARFLEETOP 0x006f25c0
-void fn_006f2560_object::fn_006f25c0( unsigned long milliseconds )
+void fn_006f23c0_object::fn_006f25c0( unsigned long milliseconds )
 {
 	unsigned long start = GetTickCount();
 	unsigned long elapsed = 0;

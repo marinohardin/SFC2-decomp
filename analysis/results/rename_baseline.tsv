@@ -529,3 +529,24 @@ address	base symbol	new symbol
 0x00527c51	?fn_00527c51@fn_00527a2c_Holder@@QAEPAMPAM@Z	?fn_00527c51@tObject_00528ddb@@QAE?AUtPoint3@@XZ
 # Not a member: its three calls in 0x0052b327 set no ecx, and it reads none.
 0x00530b70	?fn_00530b70@fn_00530b70_owner@@QAEHXZ	?fn_00530b70@@YAHXZ
+# Returns a long, the result of the call it makes: 0x00612710 pushes eax to 0x00617960 straight after.
+0x00616c50	?fn_00616c50@fn_00616000_DirectPlayHolder@@QAEX_N@Z	?fn_00616c50@fn_00616000_DirectPlayHolder@@QAEJ_N@Z
+# A member: its caller 0x00615520 loads its own this into ecx (mov ecx, ebx before 0x0061562c).
+0x00618420	?fn_00618420@@YG_NPAK@Z	?fn_00618420@fn_0060f950_Object@@QAE_NPAK@Z
+# Both parameters are ints: the caller at 0x006745e2 sign-extends both words and pushes the whole registers.
+0x00694ff0	?fn_00694ff0@tFader@@QAEHFF@Z	?fn_00694ff0@tFader@@QAEHHH@Z
+# Returns a bool: its callers test al alone. 0x006ce5f0 is exact only with it.
+0x006cdf80	?fn_006cdf80@fn_006cdf80_owner@@QAEHXZ	?fn_006cdf80@fn_006cdf80_owner@@QAE_NXZ
+# Returns a bool: its one caller tests al alone (0x006d4f31).
+0x006d7380	?fn_006d7380@fn_006d7360_owner@@QAEHXZ	?fn_006d7380@fn_006d7360_owner@@QAE_NXZ
+# The destructor of the object 0x006f23c0 constructs: 0x0060b46d and 0x0060b4cd test the pointer, call it and free the memory
+# (0x0072eec0), and 0x0060b47b fills that pointer with a new such object.
+0x006f2560	?fn_006f2560@fn_006f2560_object@@QAEXXZ	??1fn_006f23c0_object@@QAE@XZ
+# A member of the same object: 0x006f26b8 loads ecx from the thread object's +0x18, where the constructor 0x006f23c0 stores its
+# own this.
+0x006f25c0	?fn_006f25c0@fn_006f2560_object@@QAEXK@Z	?fn_006f25c0@fn_006f23c0_object@@QAEXK@Z
+# The second parameter is a whole register: 0x0072fa06 loads the full dword into edx.
+0x0072fcb0	?fn_0072fcb0@@YIGPADE@Z	?fn_0072fcb0@@YIGPADK@Z
+# __fastcall functions of the pool: their callers load the pool into ecx before the calls, and nothing else is loaded or pushed.
+0x00732f70	?fn_00732f70@@YAPADXZ	?fn_00732f70@@YIPADPAD@Z
+0x00732f80	?fn_00732f80@@YAXXZ	?fn_00732f80@@YIXPAD@Z

@@ -43,40 +43,22 @@ bool fn_006eed00_Object::fn_006f00d0( const WONAPI::BigInteger& value, const WON
 	return false;
 }
 
-// HYPOTHESIS: a reader over a byte buffer; 0x006f0370 returns the next byte and keeps it in field_14.
-class fn_006f04c0_object
-{
-public:
-	unsigned char fn_006f0370();
-	char fn_006f04c0();
-
-	int		field_0;
-	int		field_4;
-	int		field_8;
-	int		field_c;
-	int		field_10;
-	char	field_14;
-};
-
 // Copies the bytes; with the flag it also steps over a sequence's tag (0x30) and its length.
 // FUNCTION: STARFLEETOP 0x006f0280
 fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bool flag )
 	: m_0x00( (const char*)data, size ), m_0x10( 0 ), m_0x14( true )
 {
-	// HYPOTHESIS: fn_006f04c0_object is this same class; two members are claimed under that name.
-	fn_006f04c0_object* reader = (fn_006f04c0_object*)this;
-	if ( flag && reader->fn_006f0370() == 0x30 )
-		reader->fn_006f04c0();
+	if ( flag && fn_006f0370() == 0x30 )
+		fn_006f04c0();
 }
 
 // Returns the next byte and steps over it; 0 at the end, which clears m_0x14.
 // FUNCTION: STARFLEETOP 0x006f0370
-unsigned char fn_006f04c0_object::fn_006f0370()
+unsigned char fn_006f0280_object::fn_006f0370()
 {
-	fn_006f0280_object* reader = (fn_006f0280_object*)this;
-	if ( reader->m_0x00.size() > reader->m_0x10 )
-		return reader->m_0x00._AtExpanded( reader->m_0x10++ );
-	reader->m_0x14 = false;
+	if ( m_0x00.size() > m_0x10 )
+		return m_0x00._AtExpanded( m_0x10++ );
+	m_0x14 = false;
 	return 0;
 }
 
@@ -95,13 +77,13 @@ unsigned char fn_006f0280_object::fn_006f0420()
 }
 
 // FUNCTION: STARFLEETOP 0x006f04c0
-char fn_006f04c0_object::fn_006f04c0()
+char fn_006f0280_object::fn_006f04c0()
 {
 	unsigned char first = fn_006f0370();
 	if (first & 0x80)
 	{
 		int count = first & 0x7f;
-		if ((unsigned int)(field_8 - field_10) >= (unsigned int)count)
+		if (m_0x00.size() - m_0x10 >= (unsigned int)count)
 		{
 			char next = fn_006f0370();
 			while (next == 0 && count > 1)
@@ -116,12 +98,12 @@ char fn_006f04c0_object::fn_006f04c0()
 			case 2:
 				fn_006f0370();
 			case 1:
-				return field_14;
+				return m_0x14;
 			}
 		}
 		return 0;
 	}
-	return field_14;
+	return m_0x14;
 }
 
 // Reads the next DER-encoded integer: the tag 2, a length of one byte or of one or two more, and
@@ -129,22 +111,21 @@ char fn_006f04c0_object::fn_006f04c0()
 // FUNCTION: STARFLEETOP 0x006f06b0
 bool fn_006f0280_object::fn_006f06b0( WONAPI::BigInteger& value )
 {
-	fn_006f04c0_object* reader = (fn_006f04c0_object*)this;
 	if ( !m_0x14 )
 		return false;
-	if ( reader->fn_006f0370() != 2 )
+	if ( fn_006f0370() != 2 )
 		return false;
 	int size;
 	if ( ( fn_006f0420() & 0x80 ) == 0 )
-		size = reader->fn_006f0370();
+		size = fn_006f0370();
 	else
 	{
-		int count = reader->fn_006f0370() & 0x7f;
+		int count = fn_006f0370() & 0x7f;
 		if ( count > 2 )
 			return false;
-		size = reader->fn_006f0370();
+		size = fn_006f0370();
 		if ( count > 1 )
-			size = ( size << 8 ) | reader->fn_006f0370();
+			size = ( size << 8 ) | fn_006f0370();
 	}
 	return fn_006f0520( size, value );
 }

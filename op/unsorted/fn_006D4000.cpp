@@ -305,9 +305,7 @@ void fn_006d4b60_owner::fn_006d4ee0()
 {
 	fn_006e0530_lock lock( &field_08 );
 	fn_006d4e50();
-	// MATCH-ONLY: the cast of the member; the original tests al, so 0x006d7380 returns a bool, but
-	// it is claimed as returning an int, which makes VC6 keep a zero in ebp here.
-	if( field_40 && ( field_5c->*reinterpret_cast< bool (fn_006d7360_owner::*)() >( &fn_006d7360_owner::fn_006d7380 ) )() )
+	if( field_40 && field_5c->fn_006d7380() )
 	{
 		int left = field_5c->fn_006d73b0() - 120;
 		if( left < 120 )

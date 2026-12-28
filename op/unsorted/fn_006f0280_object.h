@@ -11,12 +11,14 @@
 
 // HYPOTHESIS: a reader of big integers over its own copy of a byte buffer, 0x18 bytes: 0x006f06b0
 // reads the next DER-encoded integer, 0x006f0520 one of a given number of bytes; the constructor's
-// flag makes it step over a sequence's tag and length first. Probably the class that
-// unsorted/fn_006F0000.cpp calls fn_006f04c0_object, which spells the string's words as integers.
+// flag makes it step over a sequence's tag and length first.
 class fn_006f0280_object
 {
 public:
 	fn_006f0280_object( const unsigned char * data, int size, bool flag );
+	// The constructor calls these two on itself: the next byte, and a length.
+	unsigned char fn_006f0370();
+	char fn_006f04c0();
 	unsigned char fn_006f0420();
 	bool fn_006f0520( int size, WONAPI::BigInteger& value );
 	bool fn_006f06b0( WONAPI::BigInteger& value );

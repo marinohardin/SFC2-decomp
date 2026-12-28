@@ -93,7 +93,7 @@ inline tVisObject *fn_00680710_make( int id, tVisObject *parent )
 // HYPOTHESIS: starts the stage's change of scene; nothing to wait for when there is no stage.
 inline int fn_00680710_change( void *from, void *to, int flags, int a, int b, int c, void (*callback)( int, int ), int id, int thread )
 {
-	return g_00c690d0 ? g_00c690d0->fn_00674270( from, to, flags, a, b, c, callback, id, thread ) : 1;
+	return g_00c690d0 ? g_00c690d0->fn_00674270( *(const std::vector< tVisObject * > *)from, *(const std::vector< int > *)to, flags, a, b, c, callback, id, thread ) : 1;
 }
 
 // HYPOTHESIS: three words 0x0067f830 takes by address.

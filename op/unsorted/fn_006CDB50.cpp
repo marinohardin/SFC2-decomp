@@ -170,7 +170,7 @@ int fn_006cdf60()
 
 
 // FUNCTION: STARFLEETOP 0x006cdf80
-int fn_006cdf80_owner::fn_006cdf80()
+bool fn_006cdf80_owner::fn_006cdf80()
 {
 	return m_20 != INVALID_SOCKET;
 }
@@ -179,7 +179,7 @@ int fn_006cdf80_owner::fn_006cdf80()
 // FUNCTION: STARFLEETOP 0x006cdf90
 unsigned short fn_006cdf80_owner::fn_006cdf90()
 {
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 0;
 
 	sockaddr_in address;
@@ -221,7 +221,7 @@ int fn_006cdf80_owner::fn_006ce030()
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if ((char)fn_006cdf80())
+	if (fn_006cdf80())
 		fn_vfunction1();
 
 	switch (m_24)
@@ -263,7 +263,7 @@ int fn_006cdf80_owner::fn_006ce1e0(unsigned short port, bool reuseAddress)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 	{
 		int error = fn_006ce030();
 		if (error != 0)
@@ -321,7 +321,7 @@ int fn_006cdf80_owner::fn_006ce420(int backlog)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	if (m_24 == 1)
 		return 100014;
@@ -336,7 +336,7 @@ int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	SOCKET s = m_20;
 	lock.fn_unlock();
@@ -370,8 +370,6 @@ int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
 }
 
 // HYPOTHESIS: waits at most timeout milliseconds until the socket can be written to.
-// HYPOTHESIS: not exact in one store: the original writes the set's count as the constant 1, here
-// from the register that holds the lock's count. It is exact when fn_006cdf80 returns bool.
 // FUNCTION: STARFLEETOP 0x006ce5f0
 void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 {
@@ -380,7 +378,7 @@ void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return;
 
 	timeval wait;
@@ -401,7 +399,7 @@ int fn_006cdf80_owner::fn_006ce750(const char* data, int length, int* sent)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	int count = ::send(m_20, data, length, 0);
 	if (count < 0)
@@ -420,7 +418,7 @@ int fn_006cdf80_owner::fn_006ce800(char* data, int length, int* received)
 {
 	fn_006cdde0_owner lock(&m_08);
 
-	if (!(char)fn_006cdf80())
+	if (!fn_006cdf80())
 		return 100011;
 	int count = ::recv(m_20, data, length, 0);
 	if (count < 0)

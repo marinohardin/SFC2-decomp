@@ -574,18 +574,18 @@ int __fastcall fn_00732f60(const char *name, char *pool, unsigned long count, DW
 }
 
 // HYPOTHESIS: the callee returns a pointer to a record; its type is unknown.
-char* fn_00733170();
+char* __fastcall fn_00733170(char* pool);
 
 // FUNCTION: STARFLEETOP 0x00732f70
-char* fn_00732f70()
+char* __fastcall fn_00732f70(char* pool)
 {
-	return fn_00733170() + 4;
+	return fn_00733170(pool) + 4;
 }
 
 // FUNCTION: STARFLEETOP 0x00732f80
-void fn_00732f80()
+void __fastcall fn_00732f80(char* pool)
 {
-	char* record = fn_00733170();
+	char* record = fn_00733170(pool);
 	if (record != NULL)
 	{
 		fn_007330b0(record);

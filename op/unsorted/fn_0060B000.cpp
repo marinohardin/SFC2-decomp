@@ -4,7 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/fn_0060b3f4_Object.h"
-#include "unsorted/fn_006f2560_object.h"
+
 
 extern "C" int atexit(void (*func)(void));
 
@@ -62,7 +62,7 @@ class fn_0060b464_object
 public:
 	~fn_0060b464_object();
 
-	fn_006f2560_object* m_00;
+	fn_006f23c0_object* m_00;
 };
 
 // HYPOTHESIS: the layout and body of fn_005ef80b_holder (0x005ef80b), those of std::auto_ptr.
@@ -104,12 +104,11 @@ fn_0060b3f4_Object::fn_0060b3f4_Object()
 // FUNCTION: STARFLEETOP 0x0060b464
 fn_0060b464_object::~fn_0060b464_object()
 {
-	fn_006f2560_object* object = m_00;
-	if (object != 0)
-	{
-		object->fn_006f2560();
-		operator delete(object);
-	}
+	delete m_00;
+
+
+
+
 }
 
 // Creates the owned object on first use.

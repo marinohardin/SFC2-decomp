@@ -90,7 +90,7 @@ public:
 	long fn_00616b90( unsigned long appId, void** ppSettings );
 	long fn_00616c20( unsigned long appId, void* pSettings );
 	// HYPOTHESIS: a true argument waits for settings; false cancels the wait (DPLWAIT_CANCEL).
-	void fn_00616c50( bool wait );
+	long fn_00616c50( bool wait );
 	long fn_00616c80( unsigned long flags );
 	long fn_00616d30( int player, fn_00616d30_Data* pData );
 	long fn_00616e30( int player, fn_00616d30_Data* pData );

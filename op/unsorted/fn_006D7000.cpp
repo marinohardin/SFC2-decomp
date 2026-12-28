@@ -78,11 +78,9 @@ bool fn_006d7360_owner::fn_006d7350( WONAPI::AuthCertificateBase* certificate )
 }
 
 // FUNCTION: STARFLEETOP 0x006d7380
-int fn_006d7360_owner::fn_006d7380()
+bool fn_006d7360_owner::fn_006d7380()
 {
-	if( field_10->field_18 && field_08->field_18 && field_18.fn_006eedf0() )
-		return 1;
-	return 0;
+	return field_10->field_18 && field_08->field_18 && field_18.fn_006eedf0();
 }
 
 // The time left before the expiry, less the margin of +0x1c0; nothing once that has passed.

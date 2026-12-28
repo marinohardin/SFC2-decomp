@@ -389,7 +389,7 @@ void __fastcall fn_0072f7b0(char *pool, char *entry)
 
 #include <string.h>
 
-unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags);
+unsigned short __fastcall fn_0072fcb0(char *entry, unsigned long flags);
 unsigned short __fastcall fn_0072fe50(char *pool, char *page, unsigned long size);
 unsigned short __fastcall fn_0072ff10(char *page, unsigned long size);
 unsigned short __fastcall fn_0072ff90(char *region, unsigned long size);
@@ -491,7 +491,7 @@ initialize:
 		size = fn_0072fe50(pool, page, extent);
 		break;
 	case 3:
-		size = fn_0072fcb0(page, (unsigned char)flags);
+		size = fn_0072fcb0(page, flags);
 		break;
 	case 6:
 		break;
@@ -620,7 +620,7 @@ discard:
 
 // HYPOTHESIS: the argument in edx supplies the flag at +0x14.
 // FUNCTION: STARFLEETOP 0x0072fcb0
-unsigned short __fastcall fn_0072fcb0(char *entry, unsigned char flags)
+unsigned short __fastcall fn_0072fcb0(char *entry, unsigned long flags)
 {
 	*(unsigned long *)(entry + 0x0c) = 0;
 	*(unsigned long *)(entry + 0x10) = 0;

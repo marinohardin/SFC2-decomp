@@ -364,7 +364,7 @@ int tFader::fn_00694fb0( void (*first)(int, int), int second, int third, int mod
 }
 
 // FUNCTION: STARFLEETOP 0x00694ff0
-int tFader::fn_00694ff0( short x, short y )
+int tFader::fn_00694ff0( int x, int y )
 {
 	if ( !field_6C )
 		return 3;

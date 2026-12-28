@@ -208,6 +208,16 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 	fn_00617960( hr );
 }
 
+#include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/fn_00616000_DirectPlayHolder.h"
+
+// Waits until the lobby has sent the connection's settings.
+// FUNCTION: STARFLEETOP 0x00612710
+long fn_0060f950_Object::fn_00612710( int a )
+{
+	return fn_00617960( ( (fn_00616000_DirectPlayHolder *)this )->fn_00616c50( true ) );
+}
+
 #define fn_00612a20_class_INLINE_DESTRUCTOR	// MATCH-ONLY: this unit holds the claimed copy of the destructor (0x00612a20)
 #include "unsorted/fn_00612a20_class.h"
 
