@@ -20,6 +20,9 @@
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest.h"
+#include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest__tGetNearbyLoggedOnCharactersRequestResponse.h"
+#include "unsorted/fn_005e89fd_layout.h"
+#include "Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tKillPreparedMissionRequest.h"
 #include "unsorted/nStoredProcedureArguments__tExistPreparedMissionRequest__tExistPreparedMissionResponse.h"
 #include "unsorted/nStoredProcedureArguments__tSetMustPlayRequest.h"
@@ -47,6 +50,7 @@ extern std::string g_00c38778;
 template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
 template<> std::vector< tServCharacter >::~vector();
 template<> void std::vector< tServCharacter >::push_back( const tServCharacter& _X );
+template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M, const tServCharacter& _X );
 template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
 template<> int& tAccessPointer< int, int >::operator*();
 
@@ -167,6 +171,69 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057cc70( const nDataStore::tB
 	nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 6 ), field_4c,
 		( (fn_00585e0e_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585e0e(), true, -1 );
 	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x16, &request );
+}
+
+// HYPOTHESIS: the callback for the characters logged on near this one: adds those that may join to
+// this procedure's missions, logs the ones it ignores, then chooses the missions on offer and asks the
+// database for the prepared missions, locked; gives the match up when the random test fails or no
+// mission is left.
+// The casts name the callees by the classes they are claimed on: fn_005430ad_owner is the character
+// and fn_0053f25c_owner tPreparedMissions.
+// MATCH-ONLY: the casts reach the folded getters under the names the symbol table has (0x006fd600,
+// 0x00719490, 0x0058c2e1, 0x005e8f29).
+// FUNCTION: STARFLEETOP 0x0057cdcf
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057cdcf( const nDataStore::tBuffer* buffer )
+{
+	nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest::tGetNearbyLoggedOnCharactersRequestResponse response;
+	nDataStore::tInput input( buffer );
+	input >> response;
+
+	fn_00404e8a( nLog::info, field_1ac ) << "Received nearby characters" << nLog::report;
+
+	std::vector< tServCharacter >& characters = *(std::vector< tServCharacter >*)( (nStoredProcedureArguments::tGetClientCharacterRequest::tGetClientCharacterResponse&)response ).fn_0058c2e1();
+	field_30c = ( (fn_005e89fd_layout&)response ).fn_005e8f29();
+
+	for( std::vector< tServCharacter >::iterator character = characters.begin(); character != characters.end(); ++character )
+	{
+		if( ( !( (fn_005430ad_owner*)character )->fn_00543437() || character->fn_005433e8() ) && !character->fn_005433f4() )
+		{
+			if( character->fn_005433e8() )
+				fn_00404e8a( nLog::info, field_1ac ) << "-> Found nearby AI (" << (int32u)( (tBaseException&)character->GetID() ).tBaseException::GetFile() << ":" << ( (fn_005430ad_owner*)character )->fn_00543495() << ")" << nLog::report;
+			else
+				fn_00404e8a( fn_00404e8a( nLog::info, field_1ac ) << "-> Found nearby Human (" << (int32u)( (tBaseException&)character->GetID() ).tBaseException::GetFile() << ":", ( (fn_005430ad_owner*)character )->fn_00543459() ) << ")" << nLog::report;
+
+			// MATCH-ONLY: push_back( *character ); the member pointer keeps the insert it calls
+			// (0x0057e4e5) out of line, as in the original.
+			std::vector< tServCharacter >::iterator (std::vector< tServCharacter >::*add)( std::vector< tServCharacter >::iterator, const tServCharacter& ) = &std::vector< tServCharacter >::insert;
+			std::vector< tServCharacter >* nearby = (std::vector< tServCharacter >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f264();
+			( nearby->*add )( nearby->end(), *character );
+		}
+		else if( character->fn_0054340c() )
+			fn_00404e8a( fn_00404e8a( nLog::info, field_1ac ) << "-> Human (" << (int32u)( (tBaseException&)character->GetID() ).tBaseException::GetFile() << ":", ( (fn_005430ad_owner*)character )->fn_00543459() ) << ") was in tactical (ignored)" << nLog::report;
+		else
+			fn_00404e8a( nLog::info, field_1ac ) << "-> BaseAI (" << (int32u)( (tBaseException&)character->GetID() ).tBaseException::GetFile() << ") (ignored)" << nLog::report;
+	}
+
+	if( !fn_0057e16e( field_308 ) )
+	{
+		fn_00404e8a( nLog::info, field_1ac ) << "-> none matched." << nLog::report;
+		fn_0057de99();
+		return;
+	}
+
+	fn_00404e8a( nLog::info, field_1ac ) << "Determining mission list" << nLog::report;
+
+	tTaskDetermineMissionList determineMissionList( &field_320, (tMissionMatcherCtlrS*)field_44, this );
+	if( !determineMissionList.fn_0057fb1f() )
+	{
+		fn_00404e8a( nLog::info, field_1ac ) << "-> none determined" << nLog::report;
+		fn_0057de99();
+		return;
+	}
+
+	fn_00719050();
+	nStoredProcedureArguments::tGetPreparedMissionRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 7 ), field_320.GetCharacterID(), true );
+	field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x35, &request );
 }
 
 // HYPOTHESIS: the callback for the answer to the request for the prepared missions: copies this
