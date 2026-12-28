@@ -305,3 +305,58 @@ extern "C" size_t __cdecl fread(void* buffer, size_t size, size_t count, FILE* s
 	fn_0073aa41(stream);
 	return n;
 }
+
+int fn_0074096a(int fd, void* dest, unsigned int size);
+int fn_0073c52d(FILE* stream);
+
+// HYPOTHESIS: this is the unlocked helper called by fread. Read whole
+// buffers directly and fall back to the byte refill for a short tail.
+// FUNCTION: STARFLEETOP 0x00739aa3
+size_t fn_00739aa3(void* buffer, size_t size, size_t count, FILE* stream)
+{
+	char* dest = (char*)buffer;
+	size_t total = size * count;
+	size_t remaining = total;
+	if (!remaining)
+		return 0;
+	size_t block = (stream->_flag & 0x10c) ? stream->_bufsiz : 4096;
+	while (remaining)
+	{
+		if ((stream->_flag & 0x10c) && stream->_cnt)
+		{
+			size_t n = remaining < (size_t)stream->_cnt ? remaining : stream->_cnt;
+			memcpy(dest, stream->_ptr, n);
+			remaining -= n;
+			stream->_cnt -= n;
+			stream->_ptr += n;
+			dest += n;
+		}
+		else if (remaining >= block)
+		{
+			size_t n = block ? remaining - remaining % block : remaining;
+			int read = fn_0074096a(stream->_file, dest, n);
+			if (!read)
+			{
+				stream->_flag |= 0x10;
+				return (total - remaining) / size;
+			}
+			if (read == -1)
+			{
+				stream->_flag |= 0x20;
+				return (total - remaining) / size;
+			}
+			remaining -= read;
+			dest += read;
+		}
+		else
+		{
+			int ch = fn_0073c52d(stream);
+			if (ch == EOF)
+				return (total - remaining) / size;
+			*dest++ = (char)ch;
+			--remaining;
+			block = stream->_bufsiz;
+		}
+	}
+	return count;
+}
