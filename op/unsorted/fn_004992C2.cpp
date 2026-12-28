@@ -4,20 +4,22 @@
 // Profile:   game-release (harness/units.json)
 
 #include <math.h>
+#include "Source/entity/entity_physical.h"
 #include "Tiger/tvectormath.h"
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tHydranBaseRedicle.h"
+#include "unsorted/tWinClockGlobal.h"
 #include "unsorted/fn_008cc620_object.h"
 
-// HYPOTHESIS: the class named in RTTI (vtable 0x007a0ac4, four slots); its bases there,
-// tHydranBaseRedicle and tTargetRedicle, are left out, and only the members used here are declared.
-class tHydranRedicle {
+// The class named in RTTI (vtable 0x007a0ac4, four slots).
+class tHydranRedicle : public tHydranBaseRedicle
+{
 public:
-	virtual void fn_00499b2d();    // +0x00; HYPOTHESIS: the signature
+	virtual void fn_00498ebf( tEntity *entity, tView3D *view, int value );    // +0x00
 	virtual void fn_00499661( tView3D *view );    // +0x04
 	virtual void fn_00499887( tView3D *view, bool large, int sign, float x, float y );    // +0x08
 	virtual void fn_004999da( tView3D *view, bool large, int sign, float x, float y );    // +0x0c
-
-	float fn_004bcaa7();
 };
 
 extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
@@ -32,7 +34,11 @@ extern float g_00917520[32][2];	// HYPOTHESIS: the ring's unit circle
 extern char g_009176e0;
 // HYPOTHESIS: the targeting reticle's texture handles: plain, then two with noise.
 extern long g_0084ee68[3];
+// HYPOTHESIS: the largest size of the marks and the smallest radius.
+const float g_007a0a60 = 64.0f;
+const float g_007a0a64 = 10.0f;
 const float g_007a0a68 = 1.0f / 32.0f;
+const float g_007a0a70 = 2.0f;
 
 extern "C" double fn_00737fa4( double );	// HYPOTHESIS: the C library's cos
 
@@ -130,4 +136,133 @@ void tHydranRedicle::fn_004999da( tView3D *view, bool large, int sign, float x, 
 	view->mVtxCoord( ( x + size ) * sign, ( y + size ) * sign, 0.0f );
 	view->mVtxTexCoord( g_009176c0[i][0], g_009176c0[i][3] );
 	view->mVtxCoord( x * sign, ( y + size ) * sign, 0.0f );
+}
+
+extern float g_00917620;	// HYPOTHESIS: the brightness of the marks
+extern tMatrix gMatrix_00917638;
+extern float g_00917680[4];	// HYPOTHESIS: the four corners' texture coordinates: left, top, right, bottom
+extern float g_009176e4;	// the time in seconds at which the entity was first marked
+extern tMatrix gMatrix_0092f528;
+extern tMatrix gMatrix_0092f5b8;
+extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x00499b2d
+void tHydranRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
+{
+	g_0091a234 = value;
+	fn_00499529();
+	if( !entity || !view )
+		return;
+	tPhysicalEntity *physical = (tPhysicalEntity *)g_008e1060.fn_00424a24( entity );
+	if( !physical )
+		return;
+
+	if( physical->fID != field_08 )
+	{
+		field_08 = physical->fID;
+		g_009176e4 = tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds();
+	}
+	view->mSetCameraMtx( gMatrix_00917638 );
+	view->mSetModelMtx( gMatrix_00917638 );
+
+	tPoint3 pos = physical->vfunction29( tPoint3( 0.0f, 0.0f, 0.0f ), false );
+	gMatrix_0092f5b8.mTransform( pos );
+	tPoint4 screen;
+	gMatrix_0092f528.mTransform( screen, pos );
+	float scale = 1.0f / screen.w;
+	field_0c.x = screen.x * scale;
+	field_0c.y = screen.y * scale;
+	field_0c.z = 0.0f;
+
+	tPoint3 edge = pos + tPoint3( entity->vfunction14(), 0.0f, 0.0f );
+	gMatrix_0092f528.mTransform( screen, edge );
+	g_0084ee64 = fabs( screen.x / screen.w - field_0c.x );
+	if( g_0084ee64 < g_007a0a64 )
+		g_0084ee64 = g_007a0a64;
+	else if( g_0084ee64 > field_04 )
+		g_0084ee64 = field_04;
+	if( g_0084ee64 < g_007a0a60 )
+		g_00917624 = g_0084ee64;
+	else
+		g_00917624 = g_007a0a60;
+	float phase = ( tWinClockGlobal::Instance()->GetCurrentSystemTimeInSeconds() - g_009176e4 ) * g_007a0a70;
+	if( phase < 1.0f )
+		g_0084ee64 *= phase;
+
+	tMatrix model;
+	model.mIdentity();
+	model.mTranslate( field_0c.x, field_0c.y, field_0c.z );
+	if( phase < 1.0f )
+		model.mRotZRadians( ( 1.0f - phase ) * kPi );
+	view->mSetModelMtx( model );
+	unsigned char ztest = view->mEnableZTest( 0 );
+
+	fn_00499661( view );
+
+	if( g_0091a234 )
+		view->mPrimitiveTexID( g_0084ee68[g_0091a230 ? 1 : 2] );
+	else
+		view->mPrimitiveTexID( g_0084ee68[0] );
+	view->mVtxColor( fn_004bcaa7() * g_00917620, fn_004bcaa7() * g_00917620, fn_004bcaa7() * g_00917620 );
+	view->mBeginPrimitive( (ePrimitiveType)7 );
+	for( int i = 0; i < 2; i++ )
+	{
+		int side = i ? 1 : -1;
+		float size, x, y, mark;
+
+		view->mVtxTexCoord( g_00917680[0], g_00917680[1] );
+		size = g_00917624 * 0.6f;
+		x = -( size * 0.25f );
+		y = -( size * 0.125f + g_0084ee64 );
+		view->mVtxCoord( x * side, y * side, 0.0f );
+		view->mVtxTexCoord( g_00917680[2], g_00917680[1] );
+		size = g_00917624 * 0.6f;
+		x = -( size * 0.25f );
+		y = -( size * 0.125f + g_0084ee64 );
+		view->mVtxCoord( ( x + size ) * side, y * side, 0.0f );
+		view->mVtxTexCoord( g_00917680[2], g_00917680[3] );
+		size = g_00917624 * 0.6f;
+		x = -( size * 0.25f );
+		y = -( size * 0.125f + g_0084ee64 );
+		view->mVtxCoord( ( x + size ) * side, ( y + size ) * side, 0.0f );
+		view->mVtxTexCoord( g_00917680[0], g_00917680[3] );
+		size = g_00917624 * 0.6f;
+		x = -( size * 0.25f );
+		y = -( size * 0.125f + g_0084ee64 );
+		view->mVtxCoord( x * side, ( y + size ) * side, 0.0f );
+
+		if( g_0091a234 )
+		{
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			size = g_00917624 * 0.6f;
+			fn_004999da( view, false, side, -( size * 0.25f ) - mark, -mark - g_0084ee64 );
+			size = g_00917624 * 0.6f;
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			fn_004999da( view, false, side, -( size * 0.25f ) - mark, g_00917624 * 0.15f - g_0084ee64 );
+			size = g_00917624 * 0.6f;
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			fn_004999da( view, false, side, -( size * 0.25f ) + size, mark * -0.5f - g_0084ee64 );
+			size = g_00917624 * 0.6f;
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			fn_004999da( view, true, side, -( size * 0.25f ) - mark + size, g_00917624 * 0.15f - g_0084ee64 );
+		}
+		else
+		{
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			size = g_00917624 * 0.6f;
+			fn_00499887( view, false, side, -( size * 0.25f ) - mark, -mark - g_0084ee64 );
+			size = g_00917624 * 0.6f;
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			fn_00499887( view, false, side, -( size * 0.25f ) - mark, g_00917624 * 0.15f - g_0084ee64 );
+			size = g_00917624 * 0.6f;
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			fn_00499887( view, false, side, -( size * 0.25f ) + size, mark * -0.5f - g_0084ee64 );
+			size = g_00917624 * 0.6f;
+			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
+			fn_00499887( view, true, side, -( size * 0.25f ) - mark + size, g_00917624 * 0.15f - g_0084ee64 );
+		}
+	}
+	view->mEndPrimitive();
+	view->mEnableZTest( ztest );
+	view->mSetCameraMtx( gMatrix_0092f5b8 );
 }
