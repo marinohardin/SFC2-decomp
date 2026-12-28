@@ -300,10 +300,6 @@ void fn_006db870_owner::fn_006db870()
 }
 
 // The library's erase, with _Freeze, the traits' move, _Grow and _Tidy expanded.
-// HYPOTHESIS: in the expanded _Grow the original reads the buffer pointer into eax and the count
-// into cl, this build into ecx and al, as at 0x006dbcb0; it also sets ecx before it pushes the
-// argument of 0x005da242, this build after. Other forms of _Grow and _Tidy, and 0x005da242's body
-// ahead of this function, change nothing.
 // FUNCTION: STARFLEETOP 0x006db9e0
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006db9e0( size_type _P0, size_type _M )
 {
@@ -454,8 +450,6 @@ tObject_006dbd80::~tObject_006dbd80()
 }
 
 // The library's assign, with both erases and _Grow expanded.
-// HYPOTHESIS: ecx and edx are swapped where the source's buffer is taken, which makes this build's
-// expanded _Tidy two bytes longer; and the argument of 0x005da242 is pushed as at 0x006db9e0.
 // FUNCTION: STARFLEETOP 0x006dbde0
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dbde0( const basic_string& _X, size_type _P, size_type _M )
 {
