@@ -342,21 +342,24 @@ done:
 	return index;
 }
 
-// HYPOTHESIS: the original calls slot 56 before it builds the string it compares, and keeps the
-// result in the parameter's stack slot with the index in ebx and name in edi; this form builds
-// the string first. A named local for the result gives the order but takes the index's register.
+// HYPOTHESIS: equal up to the last string: the original loads its text into eax and pops edi at
+// once, this form loads it over name in edi. The index declared inside the if keeps it in ebx.
 // FUNCTION: STARFLEETOP 0x00603873
 void fn_006032e7_object::fn_00603873( const std::string& name, int a, int b )
 {
 	tOptex::tGuard guard( &field_b8 );
-	int index = 0;
 	if ( field_13c )
 	{
+		int index = 0;
 		int count = field_13c->fn_count();
 		for ( ; index < count; ++index )
 		{
-			if ( field_13c->fn_item( index ) && field_13c->fn_slot56( index )->mStrICmp( name.c_str() ) > 0 )
-				break;
+			if ( field_13c->fn_item( index ) )
+			{
+				tString* text = field_13c->fn_slot56( index );
+				if ( text->mStrICmp( name.c_str() ) > 0 )
+					break;
+			}
 		}
 		field_13c->fn_slot54( tString( name.c_str() ), a, b, index );
 	}
