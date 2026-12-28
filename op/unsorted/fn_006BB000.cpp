@@ -300,6 +300,14 @@ struct fn_006bbda0_profile
 	int id;
 };
 
+// HYPOTHESIS: the request's callback and its parameter are copied as one record: in every branch
+// both words are read before the test, and they share the stack slots of the search record.
+struct fn_006bbda0_callback
+{
+	void *function;
+	void *param;
+};
+
 // FUNCTION: STARFLEETOP 0x006bbda0
 int fn_006bbda0(void **connection, fn_006bf930_request *request)
 {
@@ -433,11 +441,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 				return result;
 			if (!strcmp(key, "bsrdone"))
 				break;
-			if (strcmp(key, "bsr")) {
-				fn_006baa90(connection, 1, "Error reading from the search server.");
-				fn_006bfbb0(connection, 3, 1);
-				return 3;
-			}
+			else if (!strcmp(key, "bsr")) {
 			arg.count++;
 			arg.matches = (fn_006bbda0_match *)realloc(arg.matches, arg.count * sizeof(fn_006bbda0_match));
 			if (!arg.matches) {
@@ -465,6 +469,12 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 					break;
 				}
 			}
+			}
+			else {
+				fn_006baa90(connection, 1, "Error reading from the search server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
 		}
 		result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
 		if (result)
@@ -472,10 +482,9 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		if (!strcmp(key, "more") && strcmp(value, "0"))
 			arg.more = 0x600;
 		int more = arg.more;
-		void *callback = (void *)((int *)request)[3];
-		void *param = (void *)((int *)request)[4];
-		if (callback)
-			((void (*)(void **, void *, void *))callback)(connection, &arg, param);
+		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function)
+			((void (*)(void **, void *, void *))callback.function)(connection, &arg, callback.param);
 		if (more == 0x600 && arg.more == 0x600) {
 			result = fn_006bbbb0(connection, (char *)data + 0x28, (char *)data + 0x47,
 				(char *)data + 0x7a, (char *)data + 0x99, data[0xd8 / 4],
@@ -487,9 +496,8 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 		free(arg.matches);
 	}
 	else if (data[0] == 2) {
-		void *callback = (void *)((int *)request)[3];
-		void *param = (void *)((int *)request)[4];
-		if (callback) {
+		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function) {
 			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
 			if (result)
 				return result;
@@ -509,15 +517,14 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 				arg->valid = 0;
 			else
 				arg->valid = 1;
-			result = fn_006bfc20(connection, callback, param, arg, request, 0);
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, request, 0);
 			if (result)
 				return result;
 		}
 	}
 	else if (data[0] == 3) {
-		void *callback = (void *)((int *)request)[3];
-		void *param = (void *)((int *)request)[4];
-		if (callback) {
+		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function) {
 			fn_006bbda0_nicks *arg = (fn_006bbda0_nicks *)malloc(sizeof(fn_006bbda0_nicks));
 			if (!arg) {
 				fn_006baac0(connection, "Out of memory.");
@@ -563,23 +570,22 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 					return 3;
 				}
 			}
-			result = fn_006bfc20(connection, callback, param, arg, request, 3);
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, request, 3);
 			if (result)
 				return result;
 		}
 	}
 	else if (data[0] == 4) {
-		void *callback = (void *)((int *)request)[3];
-		void *param = (void *)((int *)request)[4];
-		if (callback) {
+		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function) {
 			fn_006bbda0_player *player;
 			fn_006bbda0_players *arg = (fn_006bbda0_players *)malloc(sizeof(fn_006bbda0_players));
 			if (!arg) {
 				fn_006baac0(connection, "Out of memory.");
 				return 1;
 			}
-			arg->result = 0;
 			arg->product = data[0xe0 / 4];
+			arg->result = 0;
 			arg->count = 0;
 			arg->players = 0;
 			for (;;) {
@@ -588,11 +594,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 					return result;
 				if (!strcmp(key, "psrdone"))
 					break;
-				if (strcmp(key, "psr")) {
-					fn_006baa90(connection, 1, "Error reading from the search server.");
-					fn_006bfbb0(connection, 3, 1);
-					return 3;
-				}
+				else if (!strcmp(key, "psr")) {
 				arg->count++;
 				arg->players = (fn_006bbda0_player *)realloc(arg->players, arg->count * sizeof(fn_006bbda0_player));
 				if (!arg->players) {
@@ -616,16 +618,21 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 						break;
 					}
 				}
+				}
+				else {
+					fn_006baa90(connection, 1, "Error reading from the search server.");
+					fn_006bfbb0(connection, 3, 1);
+					return 3;
+				}
 			}
-			result = fn_006bfc20(connection, callback, param, arg, request, 4);
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, request, 4);
 			if (result)
 				return result;
 		}
 	}
 	else if (data[0] == 5) {
-		void *callback = (void *)((int *)request)[3];
-		void *param = (void *)((int *)request)[4];
-		if (callback) {
+		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function) {
 			int id;
 			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
 			if (result)
@@ -655,15 +662,14 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 			}
 			arg->result = 0;
 			arg->id = id;
-			result = fn_006bfc20(connection, callback, param, arg, request, 0);
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, request, 0);
 			if (result)
 				return result;
 		}
 	}
 	else if (data[0] == 6) {
-		void *callback = (void *)((int *)request)[3];
-		void *param = (void *)((int *)request)[4];
-		if (callback) {
+		fn_006bbda0_callback callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function) {
 			int id;
 			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
 			if (result)
@@ -693,7 +699,7 @@ int fn_006bbda0(void **connection, fn_006bf930_request *request)
 			}
 			arg->result = 0;
 			arg->id = id;
-			result = fn_006bfc20(connection, callback, param, arg, request, 0);
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, request, 0);
 			if (result)
 				return result;
 		}
