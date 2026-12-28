@@ -948,15 +948,15 @@ fn_0042cd23_Class::fn_0042cd23_Class()
 
 
 
-#include <string>
+#include "unsorted/fn_0042cfaf_string.h"
 
-// HYPOTHESIS: a class derived from std::string, whose copy constructor has the string's inlined;
-// its name is not known.
-class fn_0042cfaf_string : public std::string
-{
-public:
-	fn_0042cfaf_string( const fn_0042cfaf_string& other );
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042cfaf
 fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
