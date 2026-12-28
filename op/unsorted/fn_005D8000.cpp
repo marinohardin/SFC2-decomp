@@ -18,8 +18,11 @@
 #include "Common/Log/LogStream.h"
 #include "unsorted/WONAPI__QueueSocket.h"
 #include "unsorted/fn_0057a4ab_Ostream.h"
+#include "unsorted/fn_005d6a66_value.h"
 #include "unsorted/fn_005d8ab2_owner.h"
+#include "unsorted/fn_005d8e6f_owner.h"
 #include "unsorted/fn_006d0110_owner.h"
+#include "unsorted/fn_0071e990_class.h"
 #include "unsorted/tObject_006e3240.h"
 
 // MATCH-ONLY: the SDK defines the guard's destructor inline; this unit needs its body to inline it.
@@ -56,6 +59,25 @@ inline void tOptex::Leave() throw()
 			}
 		}
 	}
+}
+
+// MATCH-ONLY: for 0x005d8afc. HYPOTHESIS: 0x005d6a66, claimed by address in unsorted/fn_005D6000.cpp,
+// is the destructor of this counted pointer. The early return of 0x005d8afc calls it and the end of
+// the function expands it. VC6 weighs a body before it expands it: with the two locals it does
+// that, and with a plain test of m_00 it expands both.
+inline void fn_005d6a66_value::fn_005d6a66()
+{
+	fn_0046de63_Object* object = m_00;
+	fn_0046de63_Object* none = NULL;
+	if( object != none )
+	{
+		object->fn_0046de63();
+	}
+}
+
+template<> inline WONAPI::SmartPtr< WONAPI::AsyncOp >::~SmartPtr()
+{
+	reinterpret_cast< fn_005d6a66_value* >( this )->fn_005d6a66();
 }
 
 // FUNCTION: STARFLEETOP 0x005d8845
@@ -130,6 +152,59 @@ void fn_005d8ab2_owner::fn_005d8ab2( WONAPI::SmartPtr< WONAPI::AsyncOp > op )
 	}
 }
 
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
+
+// The SDK's inline constructor, which the header only declares.
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
+	tConstSmartPtr<tnPtr>( pObject )
+{
+}
+
+// The completion of the connection's closing: reports the error, closes the socket and takes the
+// connection out of a list.
+// HYPOTHESIS: field_21e8 points at the owner of that list (0x0071e990); 0x005d8e6f is the smart
+// pointer's accessor, called on the class it is claimed on. The meaning of error 100015, which is
+// not reported, is not known.
+// FUNCTION: STARFLEETOP 0x005d8afc
+void tWONInterSwitchConnection::fn_005d8afc( WONAPI::SmartPtr< WONAPI::AsyncOp > op )
+{
+	if( !field_170 )
+	{
+		return;
+	}
+	field_170 = false;
+	if( op.get()->field_30 != 100015 )
+	{
+		if( op.get()->field_30 == WSAECONNRESET )
+		{
+			std::stringstream stream;
+			stream << "Connection lost with switch " << field_0c;
+			long error = op.get()->field_30;
+			fn_00404e8a( nLog::warning, fn_005d8d47( stream.str(), error ) ) << nLog::report;
+		}
+		else
+		{
+			std::string prefix( "Close with error " );
+			fn_00404e8a( nLog::error, fn_005d8d47( prefix, op.get()->field_30 ) ) << nLog::report;
+		}
+	}
+	tOptex::tGuard guard( &field_108 );
+	if( !field_130 )
+	{
+		reinterpret_cast< fn_006d03e0_object* >( field_11c.m00 )->vfunction2();
+		typedef nSwitch::tInterSwitchConnection iBase;	// MATCH-ONLY: VC6 refuses the call with the namespace in it
+		iBase::vfunction10();
+	}
+	field_11c = 0;
+	guard.Leave();
+	if( field_21e8.Get() )
+	{
+		reinterpret_cast< fn_0071e990_class* >( reinterpret_cast< fn_005d8e6f_owner& >( field_21e8 ).fn_005d8e6f() )->fn_0071e990( tSmartPtr< tRefCount >( this ) );
+	}
+	Release();
+}
+
 // FUNCTION: STARFLEETOP 0x005d8d1d
 void tWONInterSwitchConnection::fn_005d8d1d( long param_1 )
 {
@@ -143,7 +218,6 @@ void tWONInterSwitchConnection::fn_005d8d1d( long param_1 )
 	}
 }
 
-std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	// the string inserter (unsorted/fn_00404000.cpp)
 // HYPOTHESIS: the description of a lobby service error; its parameter's type is not known.
 const char* fn_006e9b60( long error );
 

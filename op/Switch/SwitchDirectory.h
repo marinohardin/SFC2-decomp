@@ -92,10 +92,13 @@ public:
 	// HYPOTHESIS: takes bytes from the front of the data and returns how many it took.
 	int32u fn_0071e510( int32u size, const byte* data );
 
-private:
-	// HYPOTHESIS: the names; slot 1 stores its arguments in the first two.
+protected:
+	// HYPOTHESIS: the names; slot 1 stores its arguments in the first two. The access: 0x005d8afc,
+	// a member of the derived connection, reads the second.
 	tSmartPtr< tSwitchDirectory > field_08;
 	long field_0c;
+
+private:
 	// HYPOTHESIS: the derived constructor initializes its first byte at +0xd0.
 #ifdef SWITCH_CONNECTION_MEMBERS
 	// Layout from the constructor 0x0071d960, which leaves +0x28 and +0x88 unset.

@@ -17,7 +17,7 @@ inline tNotifier::tNotifier()
 inline tValueBase::tValueBase()
 {
 }
-#define fn_005d4ee3_class_WITH_MESSAGES 1
+
 #include "unsorted/tState_MetaLogon.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/c_0046aa10_msg.h"

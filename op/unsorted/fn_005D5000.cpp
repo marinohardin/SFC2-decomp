@@ -96,16 +96,16 @@ inline void tOptex::Leave()
 	}
 }
 
-// HYPOTHESIS: class and member names are not recovered; the object is a tOptex with a member at
-// +0x64 whose address is taken under the lock.
-class fn_005d580b_owner : public tOptex
-{
-public:
-	int*		fn_005d580b();
+// The class is in unsorted/fn_005d580b_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005d580b_owner.h"
 
-	char		pad0[0x64 - sizeof(tOptex)];
-	int			field_64;
-};
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the library member claimed at 0x005d6ad5, by a name of its own: named as the library's, VC6 would emit a second copy here.
 struct fn_005d6ad5_owner { std::auto_ptr<fn_005d4ee3_class>& fn_005d6ad5(

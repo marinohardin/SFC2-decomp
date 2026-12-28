@@ -23,7 +23,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 
 class tChatChannel;
-class tNewsStory;
+class fn_0054dc44_list;
 class tObject_005391b0;
 namespace nSwitch { class tSwitch; }
 
@@ -107,6 +107,9 @@ public:
 	bool fn_005b8f68( int id, tHexPoint& point );
 	// HYPOTHESIS: taken to be this class's, from its place among its functions; 0x005b3ad5 calls it.
 	void fn_005b90b4();
+	// HYPOTHESIS: taken to be this class's: 0x005b919c calls it on the controller. It returns the
+	// hex of the vector nearest to the point; the last argument, when given, receives the distance.
+	tHexPoint fn_005b9428( std::vector< tHexPoint >& points, const tHexPoint& point, unsigned int* distance );
 	void fn_005b9549( tMetaMapHex hex );
 	// HYPOTHESIS: the three below are taken to be this class's: the map initialize procedure calls
 	// them on the controller (0x005adcf2, 0x005adbfe). The two numbers of 0x005ba77c are the
@@ -117,10 +120,12 @@ public:
 	// HYPOTHESIS: 0x005aafca takes the vector it returns.
 	fn_005aae14_vector fn_005b9727();
 	// HYPOTHESIS: this and 0x005b9ec0 are taken to be this class's, from their place among its
-	// functions. 0x005b3556 assigns the list, which it destroys as list<tNewsStory>, and the
+	// functions. 0x005b3556 assigns the list, copied into the result by 0x005bbecc, and the
 	// matrix to the hex terrain response.
-	std::list< tNewsStory > fn_005b9779( tHexPoint location );
+	fn_0054dc44_list fn_005b9779( tHexPoint location );
 	void fn_005b9980( unsigned long param_1 );
+	// HYPOTHESIS: taken to be this class's: it reads the settings at +0xd0 and calls 0x005baa25.
+	void fn_005b99ca( tPoliticalTensionMatrix::tPoliticalTensionVector& tensions );
 	// HYPOTHESIS: taken to be this class's: the map initialize procedure (0x005ad971) calls it on
 	// the controller between 0x005b9980 and 0x005b9ec0, with no arguments.
 	void fn_005b9c7a();
@@ -132,6 +137,9 @@ public:
 	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b0ff0) calls it on the
 	// controller after 0x005b9549, with no arguments.
 	void fn_005b9f79();
+	// HYPOTHESIS: taken to be this class's: it locks the same optex and calls 0x005b9f5c. 0x005ab63a
+	// calls it on the controller, with no arguments.
+	void fn_005ba488();
 	int fn_005baa25( const std::string& param_1 );
 	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b1c10) calls it on the
 	// controller with an empire, and passes the 16-byte result, taken to be a string, on by value.

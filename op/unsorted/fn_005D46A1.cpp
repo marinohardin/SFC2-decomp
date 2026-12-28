@@ -92,16 +92,16 @@ void fn_0090e008_class::fn_005d4778( void* )
 	m_1c = true;
 }
 
-// HYPOTHESIS: the class is not known; a resource guard at +4 protects the value at +0x1c.
-class fn_005d479b_owner
-{
-public:
-	int fn_005d479b();
+// The class is in unsorted/fn_005d479b_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005d479b_owner.h"
 
-	char	pad00[0x4];
-	tResourceGuard	m_04;
-	int		m_1c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d479b
 int fn_005d479b_owner::fn_005d479b()
