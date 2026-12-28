@@ -71,3 +71,47 @@ error:
 	errno = EINVAL;
 	return -1;
 }
+
+#include <math.h>
+#include <string.h>
+
+extern int g_0088eddc;
+extern const unsigned short* g_0088ebd0;
+int fn_0073a6d1(int value, int mask);
+struct fn_0073de16_result;
+fn_0073de16_result* fn_0073de16(fn_0073de16_result* scratch, const char* text, unsigned int size, int scale, int radix);
+
+// HYPOTHESIS: 0x0073de16 stores flags at +0, the input length at +4 and
+// the converted double at +16 in its 24-byte result.
+// FUNCTION: STARFLEETOP 0x0075a7c4
+double fn_0075a7c4(const char* text, char** end)
+{
+	double scratch[3];
+	double result;
+	const char* start = text;
+	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)*start, 8)
+		: g_0088ebd0[(unsigned char)*start] & 8)
+		++start;
+	int* value = (int*)fn_0073de16((fn_0073de16_result*)scratch, start, strlen(start), 0, 0);
+	if (end)
+		*end = (char*)start + value[1];
+	if (value[0] & 0x240)
+	{
+		result = 0.0;
+		if (end)
+			*end = (char*)text;
+	}
+	else if (value[0] & 0x81)
+	{
+		result = *start == '-' ? -HUGE_VAL : HUGE_VAL;
+		errno = ERANGE;
+	}
+	else if (value[0] & 0x100)
+	{
+		result = 0.0;
+		errno = ERANGE;
+	}
+	else
+		result = *(double*)(value + 4);
+	return result;
+}
