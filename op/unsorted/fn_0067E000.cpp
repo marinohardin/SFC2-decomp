@@ -94,13 +94,13 @@ inline tStream& fn_0067e430_read( tStream& stream, int& value )
 	return stream;
 }
 
-// HYPOTHESIS: the constructor of the map in c_00678500 (0x0067eaa0), out of line here.
-struct fn_0067eaa0_map
-{
-	void fn_0067eaa0( const std::less< tString >& less, const std::allocator< int >& al );
+#include "unsorted/fn_0067eaa0_map.h"	// the constructor of the map in c_00678500, out of line here
 
-	char	m_pad[ 0x14 ];
-};
+
+
+
+
+
 
 // MATCH-ONLY: c_00678500 with the library's containers written out, as this function expands and
 // calls their members; tAsset.h declares the class as bytes.

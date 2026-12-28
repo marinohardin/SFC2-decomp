@@ -25,6 +25,10 @@ public:
 	unsigned char fn_0069a880(int width, int height);
 	// HYPOTHESIS: sets the window title; tMyApp::vfunction2 passes "Starfleet Command".
 	unsigned char fn_0069a9a0(const char *);
+	// HYPOTHESIS: answers false; a vftable slot with one unused argument.
+	bool fn_0069a9e0(int);
+	// HYPOTHESIS: answers false; a vftable slot with four unused four-byte arguments.
+	bool fn_0069a9f0(int, int, int, int);
 	int fn_0069a940();
 	int fn_0069a970();
 	int fn_0069aa00();

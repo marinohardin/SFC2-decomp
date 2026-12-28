@@ -78,6 +78,14 @@ void tScrollBox::vfunction32( const tRect *area )
 		tObjBase::vfunction32( &rect );
 }
 
+// While the box is shown, the area goes through the box's rectangle.
+// FUNCTION: STARFLEETOP 0x00688990
+void tScrollBox::vfunction33( tRect *area )
+{
+	if ( field_40 & 1 )
+		area->fn_006985f0( &field_34 );
+}
+
 // A mouse event outside the box goes on with a position outside the content, so that no child
 // takes it.
 // FUNCTION: STARFLEETOP 0x006889b0

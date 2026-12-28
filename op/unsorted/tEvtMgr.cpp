@@ -44,6 +44,12 @@ inline const tString &fn_00693150_Text( const char *name )
 	return g_00c690d0 ? g_00c690d0->fn_006740f0( id ) : sEmpty;
 }
 
+// FUNCTION: STARFLEETOP 0x00693140
+bool tEvtMgr::vfunction2()
+{
+	return vfunction1();
+}
+
 // FUNCTION: STARFLEETOP 0x00693150
 bool tEvtMgr::fn_00693150(int arg1, bool arg2)
 {

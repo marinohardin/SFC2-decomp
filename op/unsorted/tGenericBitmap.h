@@ -11,6 +11,9 @@
 class tGenericBitmap : public tVisObject
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which expands the constructor
+	tGenericBitmap() : tVisObject( fn_kInlineTwin ) {}
+#endif
 #ifdef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 	// MATCH-ONLY: declared for the unit that only calls it (0x006877d0), so that no copy is made there.
 	virtual ~tGenericBitmap();

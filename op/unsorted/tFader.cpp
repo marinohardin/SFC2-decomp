@@ -166,8 +166,6 @@ int tFader::fn_00694a00()
 	return 5;
 }
 
-// HYPOTHESIS: the original keeps this in ebx and the index in edi; here the two are swapped, and
-// the first test sits one instruction later. Everything else is the same.
 // FUNCTION: STARFLEETOP 0x00694ac0
 int tFader::fn_00694ac0()
 {
@@ -189,7 +187,7 @@ int tFader::fn_00694ac0()
 			}
 			field_A0 = 0;
 			field_A8.fn_006994b0( 0 );
-			return 5;
+			break;
 		}
 
 		tPoint point;
@@ -211,7 +209,7 @@ int tFader::fn_00694ac0()
 			{
 				if ( field_60 )
 					field_60( field_64, field_68 );
-				return 5;
+				break;
 			}
 		}
 	}

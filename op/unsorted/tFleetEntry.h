@@ -31,10 +31,16 @@ public:
 #else
 	tVisNotifiee() {}
 #endif
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the constructor and expands it
+	tVisNotifiee( fn_eInlineTwin ) {}
+#endif
 	~tVisNotifiee();
 	// HYPOTHESIS: joins the notifier registered under the name; tVarButtonGroup (0x004becea)
 	// calls it with m08 after leaving the old one.
 	void fn_00684920( const tString &name );
+#ifdef TVISNOTIFIEE_FN_00684900	// MATCH-ONLY: declared only in the unit that calls it, tNotifiee.cpp
+	void fn_00684900( const char *name );	// HYPOTHESIS: the same for a plain name
+#endif
 	// HYPOTHESIS: an inline member that leaves the old notifier and joins the one m08 names;
 	// expanded in tGauge's slot 36 (0x004c4347), so it has no address and its name is not known.
 	void fn_Rejoin();
@@ -71,6 +77,9 @@ public:
 	void fn_0067e9b0( int id );
 #endif
 	// The original declares no destructor: its implicit one (0x004bf048) stores no vtable.
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, so that no copy is made there
+	virtual ~tRadioGroup();
+#endif
 	// HYPOTHESIS: called with the button that was pressed.
 	void fn_0067e790(tVisGroup *pButton);
 	// HYPOTHESIS: a tRadioGroup member next to fn_0067e790, called with the selected button.

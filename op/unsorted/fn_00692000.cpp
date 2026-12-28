@@ -8,6 +8,113 @@
 #include "unsorted/tDrawHTML.h"
 #include "unsorted/tFontDraw.h"
 #include "unsorted/tSurface.h"
+#include "unsorted/tGLSurfMgr.h"
+
+// Reads one tag, from its '<' to after its '>', and does what its name asks for: the tags of the
+// head while bit 0 of the flags is set, the body tag once it is clear, and then the page's own.
+// HYPOTHESIS: the page at +0x40 is the tDrawHTML that 0x00692620 makes.
+// FUNCTION: STARFLEETOP 0x006920a0
+void tHtmlParser::fn_006920a0()
+{
+	f_08++;
+
+	tString	tag;
+
+	fn_0068f530( tag );
+	if ( f_3c & 1 )
+	{
+		if ( tag == "html" )
+			fn_0068fce0();
+		else if ( tag == "head" )
+			( (tGLSurfMgr *)this )->tGLSurfMgr::mDone();	// MATCH-ONLY: an empty member, which the linker folded with this one (0x006c9980)
+		else if ( tag == "browser" )
+			fn_00690400();
+		else if ( tag == "/head" )
+			fn_006904d0();
+	}
+	else if ( !( f_3c & 3 ) )
+	{
+		if ( tag == "body" )
+			fn_0068fda0();
+	}
+	else if ( f_3c & 2 )
+	{
+		if ( tag == "h" )
+			fn_00690900();
+		else if ( tag == "/h" )
+			fn_006909f0();
+		else if ( tag == "p" )
+			fn_00690fc0();
+		else if ( tag == "/p" )
+			fn_00691080();
+		else if ( tag == "center" )
+			fn_006912f0();
+		else if ( tag == "/center" )
+			fn_00691330();
+		else if ( tag == "b" )
+			fn_006913d0();
+		else if ( tag == "/b" )
+			fn_00691410();
+		else if ( tag == "i" )
+			fn_00691460();
+		else if ( tag == "/i" )
+			fn_006914a0();
+		else if ( tag == "u" )
+			fn_00691360();
+		else if ( tag == "/u" )
+			fn_00691390();
+		else if ( tag == "cite" )
+			fn_00691460();
+		else if ( tag == "/cite" )
+			fn_006914a0();
+		else if ( tag == "br" )
+			fn_00690a20();
+		else if ( tag == "hr" )
+		{
+			( (tDrawHTML *)f_40 )->fn_0068e030();
+			f_92 = ' ';
+		}
+		else if ( tag == "img" )
+			fn_00691530();
+		else if ( tag == "li" )
+			( (tDrawHTML *)f_40 )->fn_0068dff0();
+		else if ( tag == "ul" )
+			( (tDrawHTML *)f_40 )->fn_0068df70();
+		else if ( tag == "/ul" )
+			( (tDrawHTML *)f_40 )->fn_0068dfb0();
+		else if ( tag == "ol" )
+			( (tDrawHTML *)f_40 )->fn_0068df30();
+		else if ( tag == "/ol" )
+			( (tDrawHTML *)f_40 )->fn_0068dfb0();
+		else if ( tag == "blockquote" )
+		{
+			( (tDrawHTML *)f_40 )->fn_0068ded0();
+			f_92 = ' ';
+		}
+		else if ( tag == "/blockquote" )
+		{
+			( (tDrawHTML *)f_40 )->fn_0068df00();
+			f_92 = ' ';
+		}
+		else if ( tag == "font" )
+			fn_00691d80();
+		else if ( tag == "/font" )
+			fn_00691ed0();
+		else if ( tag == "a" )
+			fn_00690a60();
+		else if ( tag == "/a" )
+			fn_00690de0();
+		else if ( tag == "annotate" )
+			fn_00690e70();
+		else if ( tag == "/annotate" )
+			fn_00690fb0();
+		else if ( tag == "bgcolor" )
+			fn_006914f0();
+		else if ( tag == "/bgcolor" )
+			fn_00691510();
+	}
+	fn_0068f440();
+}
 
 // HYPOTHESIS: the parser's first virtual function takes a character of the text. tHtmlParserBase
 // declares only its destructor, so the call goes through this stand-in for the vftable.

@@ -23,8 +23,8 @@ int fn_00692d40( const unsigned short *text, int font );	// HYPOTHESIS: the widt
 // Breaks the text at the last space before the width, or at the last space of all when there is
 // no width: the part before it goes to a new segment, which is returned, and this one keeps the
 // rest.
-// HYPOTHESIS: 95.05%; only the second "return 0" differs. The original has it after the new
-// segment's construction (0x0068cce2), the rebuilt one before the string is cut.
+// HYPOTHESIS: the second search is a loop like vfunction6's, whose width test always holds here;
+// the compiler drops both but keeps the loop's place for "return 0" (0x0068cce2).
 // FUNCTION: STARFLEETOP 0x0068caf0
 tTextSegment *tTextSegment::vfunction5( int width, bool *broken )
 {
@@ -67,8 +67,7 @@ tTextSegment *tTextSegment::vfunction5( int width, bool *broken )
 	}
 	else
 	{
-		pos = field_44.rfind( " ", last );
-		if ( pos )
+		for ( pos = field_44.rfind( " ", last ); pos != 0; pos = field_44.rfind( " ", pos ) )
 		{
 			if ( pos < 0 )
 			{
@@ -76,12 +75,16 @@ tTextSegment *tTextSegment::vfunction5( int width, bool *broken )
 				return 0;
 			}
 			tString part = field_44.substr( 0, pos );
-			result = new tTextSegment;
-			result->vfunction2( (int)&field_38, field_04 );
-			if ( field_08.mStrLen() )
-				result->field_08 = field_08;
-			result->field_44 = part;
-			result->fn_0068c940( (fn_0068bb30_State *)&field_38 );
+			if ( width <= 0 )
+			{
+				result = new tTextSegment;
+				result->vfunction2( (int)&field_38, field_04 );
+				if ( field_08.mStrLen() )
+					result->field_08 = field_08;
+				result->field_44 = part;
+				result->fn_0068c940( (fn_0068bb30_State *)&field_38 );
+				break;
+			}
 		}
 	}
 	field_44 = field_44.substr( pos + 1, length - pos );

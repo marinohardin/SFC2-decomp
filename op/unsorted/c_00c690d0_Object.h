@@ -27,6 +27,11 @@ public:
 	// HYPOTHESIS: the object of an id, made under the parent when there is none.
 	tVisObject *fn_00674800( int id, c_00c690d0_Object *parent );
 #endif
+#ifdef C_00C690D0_OBJECT_FN_00680710	// MATCH-ONLY: declared only in the unit that calls them, tNotifiee.cpp
+	tVisObject *fn_00674800( int id, c_00c690d0_Object *parent );
+	// HYPOTHESIS: starts a change of scene between two lists of objects; 0 when the caller has to wait.
+	int fn_00674270( void *from, void *to, int flags, int a, int b, int c, void (*callback)( int, int ), int id, int thread );
+#endif
 
 	// HYPOTHESIS: the object starts as a tObjBase does (+0x24 is its first child, 0x00674750).
 	char pad_000[ 0x47c ];

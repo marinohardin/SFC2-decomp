@@ -77,3 +77,8 @@ tPushRect *fn_emit_00687140()
 {
 	return new tPushRect;
 }
+
+// The adjustor thunks of the two deleting destructors, in the second bases' vftables.
+// FUNCTION: STARFLEETOP 0x00687840 ??_EtPushRect@@WBBA@AEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x00687850 ??_EtTextButton@@WBBA@AEPAXI@Z

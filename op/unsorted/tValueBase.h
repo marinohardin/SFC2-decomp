@@ -46,8 +46,18 @@ class tValueBase : public tNotifier
 public:
 	// body at 0x00436633
 	tValueBase();
+#ifdef TVALUEBASE_CLAIMED_DESTRUCTOR	// MATCH-ONLY: the unit of the copy at 0x00687470
+	virtual ~tValueBase();
+#else
 	virtual ~tValueBase() {}
+#endif
 };
+
+#ifdef TVALUEBASE_CLAIMED_DESTRUCTOR
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x00687470
+inline tValueBase::~tValueBase() {}
+#endif
 
 // RTTI names tValue<long> (vtable 0x0079955c) and tValue<float> (0x0079bc18); both share
 // slot 1 (0x00436a53). The value sits at +0x18.

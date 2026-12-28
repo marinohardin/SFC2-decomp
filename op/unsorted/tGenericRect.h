@@ -13,6 +13,9 @@
 class tGenericRect : public tVisObject
 {
 public:
+#ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, so that no copy is made there
+	virtual ~tGenericRect();
+#endif
 	// MATCH-ONLY: the scalar deleting destructor, written out as a member.
 	tGenericRect* scalar_deleting_destructor( unsigned char flags );
 };

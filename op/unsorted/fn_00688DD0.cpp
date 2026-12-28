@@ -35,6 +35,14 @@ void tNavRect::vfunction8( const tRect *area )
 	field_14->fn_006757f0( 0x7c00, rect.right, rect.top, rect.right, rect.bottom, 1, area );
 }
 
+// A move of the frame scrolls the box's content to it.
+// FUNCTION: STARFLEETOP 0x00688f10
+void tNavRect::vfunction49( int which )
+{
+	if ( which == 1 )
+		( (tNavigatorBox *)field_0C )->fn_006893c0();
+}
+
 // FUNCTION: STARFLEETOP 0x00688f30
 void tNavigatorBox::vfunction1( long param_1 )
 {
