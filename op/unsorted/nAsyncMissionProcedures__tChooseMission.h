@@ -29,6 +29,7 @@
 class tHeartbeatTimer;
 class tMissionMatcherCtlrS;
 class tTaskAssignTeams;
+class fn_00581aaf_object;
 
 // HYPOTHESIS: member layout from the constructor and the destructor 0x005776a5.
 namespace nAsyncMissionProcedures { class tChooseMission : public nSwitch::tAsyncProcedure
@@ -42,6 +43,8 @@ public:
 
 	// HYPOTHESIS: a friend: 0x0057ecda calls 0x0057a3c5 on this class.
 	friend class ::tTaskAssignTeams;
+	// HYPOTHESIS: a friend: 0x00581eb2 calls 0x0057a3c5 and 0x0057a42f on this class.
+	friend class ::fn_00581aaf_object;
 
 protected:
 	// The callbacks for the messages the constructor (0x0057727b) registers, 3 to 12.
