@@ -112,6 +112,26 @@ int fn_006eb140( unsigned long* to, const unsigned long* a, const unsigned long*
 	return borrow;
 }
 
+// Multiplies two numbers word by word; the result has the words of both.
+// FUNCTION: STARFLEETOP 0x006eb200
+void fn_006eb200( unsigned long* to, const unsigned long* a, const unsigned long* b, int countA, int countB )
+{
+	memset( to, 0, ( countA + countB ) * sizeof( unsigned long ) );
+	for( int i = 0; i < countA; i++ )
+	{
+		unsigned long carry = 0;
+		int k = i;
+		unsigned __int64 factor = a[i];
+		for( int j = 0; j < countB; k++, j++ )
+		{
+			unsigned __int64 value = b[j] * factor + carry + to[k];
+			to[k] = (unsigned long)value;
+			carry = (unsigned long)( value >> 32 );
+		}
+		to[k] = carry;
+	}
+}
+
 // Multiplies `count` words by one word; the result has one word more.
 // FUNCTION: STARFLEETOP 0x006eb2b0
 void fn_006eb2b0( unsigned long* to, const unsigned long* from, unsigned long factor, int count )
