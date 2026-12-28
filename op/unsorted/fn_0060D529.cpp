@@ -28,14 +28,17 @@ class tObject;
 
 
 // HYPOTHESIS: a global vector; the element type is taken from the erase its clear calls.
+// FUNCTION: STARFLEETOP 0x0060d546
 // FUNCTION: STARFLEETOP 0x0060d529
 std::vector<tObject*> g_00c3abe8;
 
 // HYPOTHESIS: a vector of pointers used as a stack; the element type is taken from the same erase.
+// FUNCTION: STARFLEETOP 0x0060d594
 // FUNCTION: STARFLEETOP 0x0060d577
 std::vector<tObject*> g_00c3abd0;
 
 // HYPOTHESIS: a global vector; the element type is taken to be that of the other two.
+// FUNCTION: STARFLEETOP 0x0060d5e2
 // FUNCTION: STARFLEETOP 0x0060d5c5
 std::vector<tObject*> g_00c3abc0;
 
