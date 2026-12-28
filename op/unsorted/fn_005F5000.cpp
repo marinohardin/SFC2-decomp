@@ -195,8 +195,7 @@ protected:
 // MATCH-ONLY: the library map's find, which hands the key to its tree's and copies the iterator.
 inline fn_005598e2_tree::iterator fn_005f5b18_find( fn_005598e2_tree& tree, const nDatabase::tID& key )
 {
-	fn_005598e2_tree::iterator found = tree.fn_0055973a( key );
-	return found;
+	return tree.fn_0055973a( key );
 }
 
 // MATCH-ONLY: the library map's size, inline.
@@ -247,22 +246,19 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 
 	int count = 0;
 	int last = -1;
-	for( field_14c = 0; field_14c < 3; field_14c++, ( (fn_00558569_Iterator&)it ).fn_00558569() )
+	for( field_14c = 0; field_14c < 3 && it != ( (const fn_0053a6cc_map&)*(tTree&)ships ).end(); field_14c++, ( (fn_00558569_Iterator&)it ).fn_00558569() )
 	{
-		if( it.m_node == (fn_0053a6cc_map::node*)( *(tTree&)ships ).end()._Node() )
-			break;
-
 		// The map's value follows its 0x10-byte key.
 		tShip& ship = *(tShip*)( (char*)it.m_node + 0x1c );
 		tStoresState::tItemRates rates;
 
 		// MATCH-ONLY: two of the iterators are copies of what the find returns, the third is not.
-		fn_005598e2_tree::iterator repairRate = fn_005f5b18_find( *(tTree&)repairRates, ship.GetID() );
-		if( repairRate._Node() != ( *(tTree&)repairRates ).end()._Node() )
+		fn_005598e2_tree::iterator repairRate( fn_005f5b18_find( *(tTree&)repairRates, ship.GetID() )._Node() );
+		if( !( repairRate == ( *(tTree&)repairRates ).end() ) )
 			cost = ( (c_00546027&)ship ).fn_0054603d( *(double*)( (char*)repairRate._Node() + 0x20 ) );
 
 		fn_005598e2_tree::iterator itemRate = ( *(tTree&)itemRates ).fn_0055973a( ship.GetID() );
-		if( itemRate._Node() != ( *(tTree&)itemRates ).end()._Node() )
+		if( !( itemRate == ( *(tTree&)itemRates ).end() ) )
 			rates = *(tStoresState::tItemRates*)( (char*)itemRate._Node() + 0x20 );
 
 		field_144[field_14c] = new tSupplyDockShipInfo( (long)g_00878970, (long)fn_00607dce(), (long)g_00878974, field_14c,
@@ -270,7 +266,7 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 			( (const std::string&)( (tAIHelmOfficer&)ship ).fn_005462d0() ).c_str(), ship.fn_00546296().c_str(), cost, rates,
 			( (c_0054628e&)ship ).fn_0054628e(), (long)( (nException::tBaseException&)ship.GetID() ).tBaseException::GetFile() );
 
-		fn_005598e2_tree::iterator tradeInRate = fn_005f5b18_find( (fn_005598e2_tree&)*(tAccessPointer< int, int >&)tradeInRates, ship.GetID() );
+		fn_005598e2_tree::iterator tradeInRate( fn_005f5b18_find( (fn_005598e2_tree&)*(tAccessPointer< int, int >&)tradeInRates, ship.GetID() )._Node() );
 		field_144[field_14c]->fn_00487e64( 1, ( (c_00546027&)ship.*(tItemCost)(tCost)&c_00546027::fn_0054606f )(
 			*(double*)( fn_005f6a75( (int*)&tradeInRate ) + 0x10 ), *(double*)( fn_005f6a75( (int*)&repairRate ) + 0x10 ), rates ) );
 
