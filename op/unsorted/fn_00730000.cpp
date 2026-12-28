@@ -36,8 +36,8 @@ char *__fastcall fn_007301b0(char *pool, unsigned long flags, unsigned long size
 	char *block = *head;
 	if (block)
 	{
-		*head = *(char **)block;
 		char *page = (char *)((unsigned long)block & 0xffff0000) + 0x10;
+		*head = *(char **)block;
 		++*(unsigned short *)(page + 8);
 		if (flags & 1)
 			memset(block, 0, index * 8 + 7);
@@ -53,15 +53,19 @@ char *__fastcall fn_007301b0(char *pool, unsigned long flags, unsigned long size
 		char *&next = *(char **)(page + 0x14);
 		if ((unsigned short)(end - next) >= span)
 			goto take;
-		if (*(unsigned short *)entry && next != end)
+		// MATCH-ONLY: the bounds are read as integers here. Read as pointers,
+		// they share one register with rest, and the original has a copy.
+		if (*(unsigned short *)entry && *(int *)(page + 0x14) != *(int *)(page + 0x10))
 		{
-			if (end - next >= 12)
+			if (*(int *)(page + 0x10) - *(int *)(page + 0x14) >= 12)
 			{
-				int tail = ((unsigned short)(end - next) - 8) >> 3;
+				char *rest = next;
 				int released = 0;
-				next[-1] = (char)tail;
+				unsigned short left = *(unsigned short *)(page + 0x10) - (unsigned short)*(int *)(page + 0x14);
+				int tail = (left - 8) >> 3;
+				rest[-1] = (char)tail;
 				++*(unsigned short *)(page + 8);
-				fn_00730340(next, &released);
+				fn_00730340(rest, &released);
 				next += tail * 8 + 8;
 			}
 			*(unsigned short *)entry = 0;

@@ -573,7 +573,7 @@ initialize:
 // FUNCTION: STARFLEETOP 0x0072fb10
 int __fastcall fn_0072fb10(char *page, int release)
 {
-	unsigned short kind = (unsigned char)page[0xa] & 7;
+	unsigned short kind = *(unsigned short *)(page + 0xa) & 7;
 	char *entry = *(char **)(page + 4);
 	char *pool = *(char **)page;
 	if (entry == *(char **)(entry + 8))
@@ -604,8 +604,11 @@ int __fastcall fn_0072fb10(char *page, int release)
 	unsigned long size = fn_00734810(page);
 	if (kind == 3 && size > 0xfff0)
 		goto discard;
-	if (*(unsigned long *)(pool + 0x34) - size > *(unsigned long *)(pool + 0x38) &&
-	    (release || *(unsigned long *)(pool + 0x48) + size > *(unsigned long *)(pool + 0x44)))
+	// MATCH-ONLY: the empty branch keeps the discard path last. One joined
+	// condition puts it before the path that keeps the region.
+	if (*(unsigned long *)(pool + 0x34) - size <= *(unsigned long *)(pool + 0x38))
+		;
+	else if (release || *(unsigned long *)(pool + 0x48) + size > *(unsigned long *)(pool + 0x44))
 		goto discard;
 	{
 		char *head = *(char **)(pool + 0x18);
