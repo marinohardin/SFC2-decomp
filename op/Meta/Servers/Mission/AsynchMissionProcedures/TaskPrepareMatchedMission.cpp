@@ -318,3 +318,37 @@ void tTaskPrepareMatchedMission::fn_00582776()
 			fn_00582842( 0x40000, task.fn_0057efe0( 0x40000, ( (fn_005828d0_object*)this )->fn_005828d0(), race ) );
 	}
 }
+
+// Stores a team's value in the matched mission, at +0xac or +0xb0 by the team's relation, where
+// that one is still unset (-2).
+// HYPOTHESIS: the meaning; the cast names the class the member's function is claimed on.
+// FUNCTION: STARFLEETOP 0x00582842
+void tTaskPrepareMatchedMission::fn_00582842( int32u param_1, int param_2 )
+{
+	tMatchedMission* mission = (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488();
+	switch( param_1 )
+	{
+		case 0x10000:
+			break;
+		case 0x20000:
+		case 0x30000:
+			if( mission->field_ac == -2 )
+				mission->field_ac = param_2;
+			break;
+		case 0x40000:
+		case 0x50000:
+			if( mission->field_b0 == -2 )
+				mission->field_b0 = param_2;
+			break;
+		case 0x60000:
+			break;
+		case 0x70000:
+			break;
+		default:
+			{
+				nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskPrepareMatchedMission.cpp", 597 );
+				failed.ReportException();
+			}
+			break;
+	}
+}
