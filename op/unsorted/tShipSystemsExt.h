@@ -274,6 +274,12 @@ public:
     // HYPOTHESIS: damages one phaser (slots 0x3b to 0x49) whose slot 131 accepts param_1 and
     // returns 1, or 0 when there is none. 0x0044c35d calls it.
     char fn_0044d50b( short param_1, char param_2 );
+    // HYPOTHESIS: damages the system the first argument selects (an index into m584, or 0x4a and
+    // up for a group of them) and returns 1 when one took it.
+    char fn_0044c35d( int param_1, short param_2, char param_3 );
+    // HYPOTHESIS: as fn_0044d50b, for two other kinds of weapon; 0x0044c35d calls both.
+    char fn_0044d8fe( char param_1 );
+    char fn_0044dd86( char param_1 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
