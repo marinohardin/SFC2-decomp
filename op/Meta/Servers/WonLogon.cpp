@@ -6,6 +6,7 @@
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
 #include "unsorted/fn_005d479b_owner.h"
+#include "unsorted/fn_005d4ecf_Object.h"
 #include "unsorted/fn_005d4ee3_class.h"
 #include "unsorted/fn_005d6617_owner.h"
 #include "unsorted/fn_005da821_owner.h"
@@ -49,6 +50,9 @@ typedef char GetDirOp_size_is_0x128[ sizeof( WONAPI::GetDirOp ) == 0x128 ? 1 : -
 
 // HYPOTHESIS: the object GetMOTDOp is made with; its type is not known.
 extern char g_00c38920[];
+
+// HYPOTHESIS: the directory path 0x005d5fb4 asks for; it assigns it as a wide string.
+extern std::wstring g_00c38940;
 
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
 // claimed in unsorted/tClientCharacter.cpp. With the body in view the compiler knows Leave cannot
@@ -183,6 +187,33 @@ void fn_005d6617_owner::fn_005d5d88()
 	reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
 }
 
+// Fills the record of the server with that name; false when there is none.
+// MATCH-ONLY: the loop is the library's find, spelled out: the comparison is claimed as a member of a
+// placeholder class (0x005d4ecf), which the cast reaches.
+// FUNCTION: STARFLEETOP 0x005d5e44
+bool fn_005d4ee3_class::fn_005d5e44( const std::string& param_1, fn_0045e63a_record* serverInfo )
+{
+	tGuard guard( this );
+	// MATCH-ONLY: the original's validate, spelled out with its __FILE__ and __LINE__.
+	if( !( serverInfo != NULL ) )
+	{
+		nException::tValidationFailed failed( "serverInfo != NULL",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\WonLogon.cpp", 432 );
+		failed.ReportException();
+	}
+	fn_0045e63a_record* last = field_04c._Last;
+	fn_0045e63a_record* i = field_04c._First;
+	for( ; i != last; ++i )
+		if( reinterpret_cast< fn_005d4ecf_Object* >( i )->fn_005d4ecf( param_1 ) )
+			break;
+	if( i != field_04c._Last )
+	{
+		*serverInfo = *i;
+		return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x005d5ee2
 std::string fn_005d4ee3_class::fn_005d5ee2()
 {
@@ -195,4 +226,50 @@ std::string fn_005d4ee3_class::fn_005d5f4b()
 {
 	tGuard guard( this );
 	return field_194;
+}
+
+// Starts the operation that reads the directory at g_00c38940, unless one has been started or has
+// succeeded; its completion is field_018.
+// MATCH-ONLY: the casts reach the callees on the classes they are claimed on, and the vector's test on
+// the library's class.
+// FUNCTION: STARFLEETOP 0x005d5fb4
+void fn_005d4ee3_class::fn_005d5fb4()
+{
+	tGuard guard( this );
+	if( ( (fn_005d479b_owner*)&field_064 )->fn_005d479b() == 0 )
+		return;
+	if( !field_015 && !( (std::vector<long>&)field_028 ).empty() )
+	{
+		if( ( (fn_005d479b_owner*)&field_104 )->fn_005d479b() != 0 &&
+			( (fn_005d479b_owner*)&field_104 )->fn_005d479b() != 100000 )
+		{
+			WONAPI::SmartPtr< WONAPI::GetDirOp > operation( new WONAPI::GetDirOp( field_060.m00 ) );
+			operation.get()->field_20 = field_018.m00;
+			operation.get()->field_e0 = g_00c38940;
+			operation.get()->field_dc |= 0x6000012;
+			reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
+		}
+	}
+	else
+	{
+		( (fn_005d6ef7_object*)&field_104 )->fn_005d6ef7( 0 );
+		( (fn_005d6ef7_object*)&field_124 )->fn_005d6ef7( 0 );
+	}
+}
+
+// Marks the setup as complete once every part of it has succeeded.
+// MATCH-ONLY: the casts: the members are placed on fn_005d4ee3_class, another view of this object.
+// FUNCTION: STARFLEETOP 0x005d60f0
+void fn_005d6617_owner::fn_005d60f0()
+{
+	fn_005d4ee3_class* logon = reinterpret_cast< fn_005d4ee3_class* >( this );
+	tGuard guard( this );
+	if( ( (fn_005d479b_owner*)&logon->field_064 )->fn_005d479b() == 100000 &&
+		( (fn_005d479b_owner*)&logon->field_0e4 )->fn_005d479b() == 0 &&
+		( (fn_005d479b_owner*)&logon->field_124 )->fn_005d479b() == 0 &&
+		( (fn_005d479b_owner*)&logon->field_104 )->fn_005d479b() == 0 &&
+		!logon->field_164 )
+	{
+		( (fn_005d6ef7_object*)&logon->field_064 )->fn_005d6ef7( 0 );
+	}
 }
