@@ -165,6 +165,9 @@ int fn_006d9a90_object::fn_006da080( fn_006e19b0_object& reader )
 // The keyed object's implicit copy constructor, which 0x006da080 above calls for the session's argument.
 // FUNCTION: STARFLEETOP 0x006da2e0 ??0fn_006ed560_object@@QAE@ABV0@@Z
 
+#define WONAPI_SOCKETOP_DTOR_DECLARED
+#define WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x006daf10 expands the send operation's constructors
+#define WONAPI_SENDMSGOP_INLINE_POINTER	// MATCH-ONLY: and those of both its counted pointers
 #include "unsorted/WONAPI__SocketOp.h"
 #define TREF_006E15B0_EXPANDED	// MATCH-ONLY: 0x006da6f0 and 0x006dae70 expand the release
 #include "unsorted/tObject_006e3240.h"
@@ -284,4 +287,20 @@ void fn_006db040_owner::fn_006dae70()
 	fn_006d7360_owner* session = m_b4;
 	fn_006daf10( reinterpret_cast< fn_0046de63_Object* >(
 		reinterpret_cast< fn_006d9a90_object& >( m_b8 ).fn_006da560( session, m_88, m_8c ).get() ) );
+}
+
+#include "unsorted/fn_006de910_owner.h"
+
+// Sends the message, and then receives the answer.
+// FUNCTION: STARFLEETOP 0x006daf10
+void fn_006db040_owner::fn_006daf10( fn_0046de63_Object* a1 )
+{
+	WONAPI::SendMsgOp* send = new WONAPI::SendMsgOp( reinterpret_cast< fn_0046de63_object* >( a1 ), 0 );
+	fn_006d0110_owner* target = m_80;
+	target->fn_006d0110( fn_006e13f0( reinterpret_cast< int >( send ), 1 ),
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006de970() );
+	WONAPI::RecvMsgOp* receive = new WONAPI::RecvMsgOp( 0, 0 );
+	target = m_80;
+	target->fn_006d0110( fn_006e13f0( reinterpret_cast< int >( receive ), 1 ),
+		reinterpret_cast< fn_006de910_owner* >( this )->fn_006de9a0() );
 }
