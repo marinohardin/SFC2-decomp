@@ -18,6 +18,7 @@ public:
 	virtual int vfunction18();
 	virtual void vfunction25(tID aID);
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
+	virtual void vfunction67(tEntity_Astral *aOther);
 
 	int field_0x1bc;
 };

@@ -7,8 +7,10 @@
 
 #include "unsorted/tOfficerSystem.h"
 
-// HYPOTHESIS: only what 0x0043a591, 0x0043ca04 and 0x0043ca2b need. The class's override
-// 0x0043ca94 is not declared here; the member names and types are guesses.
+class tObject_0042496f;
+
+// HYPOTHESIS: only what 0x0043a591 and the functions from 0x0043ca04 to 0x0043ca94 need; the
+// member names and types are guesses.
 class tSecurityOfficerSystem : public tOfficerSystem
 {
 public:
@@ -16,6 +18,9 @@ public:
     tSecurityOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag);
     // body at 0x0043c9c0; scalar deleting destructor 0x0043c9a4.
     virtual ~tSecurityOfficerSystem();
+    // vftable slot 38 (body at 0x0043ca94): drops the destroyed systems from the list, then sends
+    // the hit-and-run raids it holds through the player's transporters.
+    virtual void vfunction39(float param_1);
     // Adds a value to the list at +0xb0 (at most 8); false when it is full.
     bool fn_0043ca04(int value);
     // 0x0043ca2b removes every entry equal to the value from the list at +0xb0, closing the gap,
@@ -24,7 +29,8 @@ public:
 
     int field_b0[8];
     int field_d0;
-    char pad_d4[0xd8 - 0xd4];
+    // The ship the listed systems belong to: 0x0043ca94 stores what tEntityMgr's 0x0042496f returns.
+    tObject_0042496f* field_d4;
     // HYPOTHESIS: a flag tSecurityPanel's 0x0048d2b4 toggles and 0x0048d22c shows.
     bool field_d8;
     char pad_d9[0xe0 - 0xd9];

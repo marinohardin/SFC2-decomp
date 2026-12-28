@@ -15,6 +15,7 @@ class tEntity_Astral_WormHole : public tEntity_Astral
 public:
 	tEntity_Astral_WormHole();
 	virtual ~tEntity_Astral_WormHole();
+	virtual void vfunction4(tObject_00413ac3_arg *aObject);
 	virtual int vfunction18();
 	virtual void vfunction25(tID aID);
 	virtual void vfunction67(tEntity_Astral *aOther);

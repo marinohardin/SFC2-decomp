@@ -121,6 +121,13 @@ public:
 	// HYPOTHESIS: slots 25 and 26 return floats; 0x004160ee subtracts the second from the first.
 	virtual float vfunction25();
 	virtual float vfunction26();
+// MATCH-ONLY: the switch is for the unit that calls the two slots, unsorted/tEntity_Astral_WormHole.cpp.
+#ifdef tObject_00413a8d_arg_vfunction27_flags
+	// HYPOTHESIS: slot 28 returns a piece's flags and slot 27 sets them: 0x004116cc passes back
+	// what slot 28 returns for piece 0 with the low three bits set.
+	virtual void vfunction27(int aFlags);
+	virtual int vfunction28(int aPiece);
+#endif
 };
 
 // HYPOTHESIS: the object at 0x8c of the entity; the destructor 0x00413de0 disposes of it

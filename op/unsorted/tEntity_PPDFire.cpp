@@ -126,9 +126,9 @@ tFx_PPDPulse* fn_00503dac();
 // The float at +0x1c8 holds the kind of the pulse (in thousands) and its damage. While the pulse
 // lasts, this moves its effects and sounds; at its end, it deals the damage, split over the shield
 // facing the shooter and the two beside it.
-// HYPOTHESIS: one place differs. The original reads the float at +0x1c8 from memory twice, for the
-// kind and for the damage; this keeps the first read on the FPU stack. Written as two reads, the
-// compiler puts the member's address in ebx and moves the shooter to the frame.
+// HYPOTHESIS: one place differs: the original reads the float at +0x1c8 twice, this once. Read twice
+// (a const float &), its address takes ebx from the shooter, unless the shooter weighs a little more:
+// one more use of it, or both effects at the end called through tFx_Base *& (then the if differs).
 // FUNCTION: STARFLEETOP 0x0041d6bf
 void tEntity_PPDFire::vfunction3()
 {

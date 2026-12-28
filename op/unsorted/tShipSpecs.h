@@ -17,7 +17,7 @@ class tShipSpecs : public tListMember
 	public:
 		tShipSpecs();
 		virtual ~tShipSpecs();
-		void fn_00408bc8( fn_004082c3_Source *source );
+		tShipSpecs *fn_00408bc8( fn_004082c3_Source *source );
 		// HYPOTHESIS: 0x0045c2be passes a message's stream and 2; the return type is unknown.
 		void fn_00408ff5(tSFCStream *aStream, int a2);
 		long m_0c;

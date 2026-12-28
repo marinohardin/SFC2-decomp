@@ -1,7 +1,11 @@
 #include "Tiger/tpaging.h"
 
-// FUNCTION: STARFLEETOP 0x00434fbe
-tPagingMechanism::~tPagingMechanism()
+// The destructor is inline in Tiger/tpaging.h: the original expands it here.
+// FUNCTION: STARFLEETOP 0x00434fbe ??_GtPagingMechanism@@UAEPAXI@Z
+
+// MATCH-ONLY: the compiler emits the vftable, and with it the deleting destructor
+// (0x00434fbe), only in a unit that constructs the class.
+tPagingMechanism* fn_new_paging_mechanism()
 {
-	mDeactivate();
+	return new tPagingMechanism;
 }
