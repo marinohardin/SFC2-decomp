@@ -30,6 +30,66 @@ int GetWindowHeight( void *pWndPtr )
     return r.bottom - r.top;
 }
 
+// HYPOTHESIS: a function of its own, expanded in _mTextOut, its only caller; the name is
+// descriptive. It fills one clipped row of pixels, line rows below dest, which addresses ( x, y ).
+static inline void DrawUnderline( const tGLRectI &clip, int x, int y, int line, int width, unsigned int color, unsigned int bits, long pitch, void *dest )
+{
+    unsigned char *p = (unsigned char *)dest;
+    if ( y + line < clip.top || y + line >= clip.bottom )
+        return;
+    if ( x >= clip.right )
+        return;
+    if ( x < clip.left )
+    {
+        int skip = clip.left - x;
+        width -= skip;
+        x += skip;
+        if ( width <= 0 )
+            return;
+        p += ( bits >> 3 ) * skip;
+    }
+    if ( width + x > clip.right )
+        width = clip.right - x;
+
+    int n;
+    switch ( bits )
+    {
+    case 8:
+    {
+        unsigned char *out = p + line * pitch;
+        for ( n = 0; n < width; n++ )
+            *out++ = (unsigned char)color;
+        break;
+    }
+    case 16:
+    {
+        unsigned short *out = (unsigned short *)( p + line * pitch );
+        for ( n = 0; n < width; n++ )
+            *out++ = (unsigned short)color;
+        break;
+    }
+    case 24:
+    {
+        unsigned char *out = p + line * pitch;
+        for ( n = 0; n < width; n++ )
+        {
+            out[0] = (unsigned char)color;
+            out[1] = (unsigned char)( color >> 8 );
+            out[2] = (unsigned char)( color >> 16 );
+            out += 3;
+        }
+        break;
+    }
+    case 32:
+    {
+        unsigned int *out = (unsigned int *)( p + line * pitch );
+        for ( n = 0; n < width; n++ )
+            *out++ = color;
+        break;
+    }
+    }
+}
+
 // Align bits, from their use here: 0x01 draw at the current position and move it, 0x02 right,
 // 0x06 centre, 0x08 bottom, 0x18 baseline, 0x38 vertical centre.
 // FUNCTION: STARFLEETOP 0x006b50c0
@@ -202,68 +262,7 @@ prefix:
                 if ( started )
                 {
                 if ( underline )
-                {
-                    int line = info->field_c + 1;
-                    unsigned char *p = (unsigned char *)dest;
-                    int ux = x;
-                    if ( y + line >= clip.top && y + line < clip.bottom )
-                    {
-                        int uw = info->field_4;
-                        if ( x < clip.right )
-                        {
-                            if ( x < clip.left )
-                            {
-                                int skip = clip.left - x;
-                                uw -= skip;
-                                ux = skip + x;
-                                if ( uw <= 0 )
-                                    goto lined;
-                                p += ( (unsigned int)bits >> 3 ) * skip;
-                            }
-                            if ( uw + ux > clip.right )
-                                uw = clip.right - ux;
-
-                            int n;
-                            switch ( bits )
-                            {
-                            case 8:
-                            {
-                                unsigned char *out = p + line * pitch;
-                                for ( n = 0; n < uw; n++ )
-                                    *out++ = (unsigned char)color;
-                                break;
-                            }
-                            case 16:
-                            {
-                                unsigned short *out = (unsigned short *)( p + line * pitch );
-                                for ( n = 0; n < uw; n++ )
-                                    *out++ = (unsigned short)color;
-                                break;
-                            }
-                            case 24:
-                            {
-                                unsigned char *out = p + line * pitch;
-                                for ( n = 0; n < uw; n++ )
-                                {
-                                    out[0] = (unsigned char)color;
-                                    out[1] = (unsigned char)( color >> 8 );
-                                    out[2] = (unsigned char)( color >> 16 );
-                                    out += 3;
-                                }
-                                break;
-                            }
-                            case 32:
-                            {
-                                unsigned int *out = (unsigned int *)( p + line * pitch );
-                                for ( n = 0; n < uw; n++ )
-                                    *out++ = color;
-                                break;
-                            }
-                            }
-                        }
-                    }
-                }
-lined:
+                    DrawUnderline( clip, x, y, info->field_c + 1, info->field_4, color, bits, pitch, dest );
                 dest = tFontDraw::mDrawGlyphClipped( clip, x, y, color, bits, pitch, dest, *info );
                 x += info->field_4;
                 }
