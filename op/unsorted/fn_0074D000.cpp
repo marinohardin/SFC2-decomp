@@ -175,3 +175,15 @@ extern "C" _Collvec __cdecl _Getcoll()
 		InterlockedDecrement(&g_00c81d4c);
 	return result;
 }
+
+#include <limits.h>
+
+// HYPOTHESIS: 0x0074d188 writes a multibyte character. Only a single byte is accepted.
+// FUNCTION: STARFLEETOP 0x0074d2ae
+int fn_0074d2ae(unsigned short wc)
+{
+	char bytes[MB_LEN_MAX];
+	if (wc == 0xffff || fn_0074d188(bytes, wc, 0, 0) != 1)
+		return -1;
+	return bytes[0];
+}
