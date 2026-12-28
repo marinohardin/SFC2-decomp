@@ -5,6 +5,7 @@
 #define fn_004587a5_Object_h 1
 
 struct fn_0045c2be_arg;
+struct tNetMsg_kCreateShipFromSpec;
 
 // HYPOTHESIS: a constructor (it returns `this`) of a class the exe gives no name; the types of
 // its members are guesses, and the ones not written here are padding.
@@ -21,7 +22,9 @@ public:
 	void fn_00458928();	// shuts the game's objects down
 	void fn_0045a720();
 	void fn_0045a3f7();
-	void fn_00458b0c();
+	int fn_00458b0c();	// handles the network messages that have arrived; always returns 0
+	void fn_0045b26e( const tNetMsg_kCreateShipFromSpec *aMessage );	// HYPOTHESIS: 0x00458b0c passes the message
+	void fn_0045a112( int aPlayer );	// HYPOTHESIS: argument type unknown
 	void fn_0045a76a();	// HYPOTHESIS: the application's heartbeat calls it on g_0090bf18
 	// HYPOTHESIS: 0x0047ad51 calls it on g_0090bf18 with 1; 0x004730ba passes a byte in a register.
 	void fn_0045b76b( unsigned char a );
@@ -55,7 +58,9 @@ public:
 	char m08;
 	long m0c;
 	char m10[2];
-	char m12;
+	// HYPOTHESIS: volatile: 0x00458b0c clears it with a plain store, and the members beside it with
+	// the shorter `and` the compiler uses for a member that is not.
+	volatile char m12;
 };
 
 extern fn_004587a5_Object g_0090bf18;

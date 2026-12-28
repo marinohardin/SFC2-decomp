@@ -230,6 +230,13 @@ public:
 	// HYPOTHESIS: (message, command, player, destination, time); sends to one player's entry
 	// at 0x008f5b48 instead of every player.
 	void mQueueMsg(tNetMsg *aMsg, int aCommand, int aPlayer, int aDestination, double aTime);
+#ifdef TNETCONTROL_FN_004342EB
+	// MATCH-ONLY: declared for unsorted/fn_00458736.cpp alone, as this header is widely included.
+	// HYPOTHESIS: the next message that has arrived, or 0; its size goes to the argument unless null.
+	const unsigned char *fn_004342eb( unsigned long *aSize );
+	// HYPOTHESIS: sets four values of a player.
+	void fn_004331ba( int aPlayer, int aValue1, int aValue2, int aValue3, int aValue4 );
+#endif
 
 	// HYPOTHESIS: field types are from the constructor's stores only; names are unknown.
 	// The double at +0x8d38 aligns the class to 8, so the vfptr slot is padded to +0x8.
