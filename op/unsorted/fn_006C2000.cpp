@@ -58,8 +58,60 @@ int *fn_006c21d0(int *node, int *list)
 }
 
 #include <stdlib.h>
-void fn_006c2320(int chat);
+#include <stdio.h>
+#include <time.h>
+void fn_006c14c0(unsigned char *input, unsigned int inputLen, char *output);
+
+// MATCH-ONLY: the casts hide the "..." of sprintf. Before a variadic call the compiler pops the
+// pending arguments, and the original does not: as in C with no prototype in scope.
+typedef int (*fn_006c2200_number)(char *, const char *, unsigned int);
+typedef int (*fn_006c2200_text)(char *, const char *, const char *, unsigned int, const char *);
+
+// HYPOTHESIS: the answer is a digest of the key (32 characters), a random number (8) and a
+// digest of the key, the number and the challenge.
+// FUNCTION: STARFLEETOP 0x006c2200
+extern "C" void fn_006c2200(const char *key, const char *challenge, char *answer)
+{
+	char text[512];
+	char number[9];
+	if (strlen(key) * 2 + strlen(challenge) + 8 >= sizeof(text)) {
+		memcpy(answer, "CD Key or challenge too long", 29);
+		return;
+	}
+	srand(time(NULL) ^ 0x33333333);
+	unsigned int value = rand() << 16 | rand();
+	((fn_006c2200_number)sprintf)(number, "%.8x", value);
+	((fn_006c2200_text)sprintf)(text, "%s%d%s", key, value % 0xffff, challenge);
+	fn_006c14c0((unsigned char *)key, strlen(key), answer);
+	strcpy(answer + 32, number);
+	fn_006c14c0((unsigned char *)text, strlen(text), answer + 40);
+}
+
 int fn_006c30f0(int *object, const char *format, ...);
+
+// MATCH-ONLY: the cast hides the "..." of fn_006c30f0, as for fn_006c2200_number.
+typedef int (*fn_006c2320_format)(int *, const char *, const char *, const char *, const char *, const char *);
+
+// HYPOTHESIS: signs on with the nickname at +0x160, or a stand-in when it is not valid.
+// FUNCTION: STARFLEETOP 0x006c2320
+void fn_006c2320(int chat)
+{
+	int *state = (int *)chat;
+	int invalid = 0;
+	char *nick = (char *)state + 0x160;
+	if (strchr("0123456789", nick[0]))
+		invalid = 1;
+	for (char *c = (char *)state + 0x160; *c; c++) {
+		if (!strchr("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789[]\\`_^{|}-", *c))
+			invalid = 1;
+	}
+	if (invalid)
+		nick = "1";
+	fn_006c30f0(state + 6, "NICK %s", nick);
+	((fn_006c2320_format)fn_006c30f0)(state + 6, "USER %s %s %s :%s", (char *)state + 0x260, "127.0.0.1",
+		(char *)state + 0x2e4, (char *)state + 0x1e0);
+}
+
 void fn_006bf560();
 void fn_006bf580();
 void fn_006bf550(int delay);
