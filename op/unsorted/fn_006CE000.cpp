@@ -96,17 +96,17 @@ public:
 
 
 
-// HYPOTHESIS: the socket that runs the operations; its class is unknown, and it is counted, since
-// the operations hold a counted pointer to it.
-class fn_006ceb80_owner : public fn_0046de63_Object
-{
-public:
-	int fn_006ceb80(const fn_006cf290_object& address, int a2);
-	int fn_006cec70(fn_0046de63_object* data, int a2);
-	int fn_006cedb0(fn_0046de63_object* data, int a2);
-	int fn_006cee90(fn_006cee90_ref& data, int a2);
-	int fn_006cefc0(fn_006cefc0_ref& data, int a2);
-};
+#include "unsorted/fn_006ceb80_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: connects to the address and gives the operation's result. The operation
 // (WONAPI::AsyncOp) and fn_006e0520_owner are one class under two names.

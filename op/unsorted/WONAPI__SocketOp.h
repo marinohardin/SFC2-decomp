@@ -275,7 +275,7 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		SendBytesOp( fn_0046de63_object* data, long param_2 );	// 0x005d825f
-#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) || defined( WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR )	// MATCH-ONLY: as in SocketOp
 		virtual ~SendBytesOp();	// 0x005d82ed
 #endif
 #if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS )
@@ -307,6 +307,18 @@ namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 #endif
 	};
 }
+
+#ifdef WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR
+// MATCH-ONLY: 0x006e65a0 expands the constructor 0x005d825f, with the counted pointer's; only the
+// unit that sets the switch sees this body.
+inline WONAPI::SendBytesOp::SendBytesOp( fn_0046de63_object* data, long param_2 ) :
+	SocketOp( param_2 ),
+	field_54( data ? reinterpret_cast< const void* >( data->m08 ) : 0, data ? data->m0c : 0 ),
+	field_60( reinterpret_cast< fn_0046de63_Object* >( data ) )
+{
+	field_50[ 1 ] = true;
+}
+#endif
 
 namespace WONAPI { class SendMsgOp : public WONAPI::SendBytesOp
 	{
