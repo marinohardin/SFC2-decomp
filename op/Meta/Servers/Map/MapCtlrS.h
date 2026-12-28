@@ -107,6 +107,9 @@ public:
 	bool fn_005b8f68( int id, tHexPoint& point );
 	// HYPOTHESIS: taken to be this class's, from its place among its functions; 0x005b3ad5 calls it.
 	void fn_005b90b4();
+	// HYPOTHESIS: taken to be this class's: 0x005b919c calls it on the controller. It returns the
+	// hex of the vector nearest to the point; the last argument, when given, receives the distance.
+	tHexPoint fn_005b9428( std::vector< tHexPoint >& points, const tHexPoint& point, unsigned int* distance );
 	void fn_005b9549( tMetaMapHex hex );
 	// HYPOTHESIS: the three below are taken to be this class's: the map initialize procedure calls
 	// them on the controller (0x005adcf2, 0x005adbfe). The two numbers of 0x005ba77c are the

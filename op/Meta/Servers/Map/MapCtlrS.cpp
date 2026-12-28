@@ -161,6 +161,95 @@ void tMapCtlrS::fn_005b90b4()
 	guard.Leave();
 }
 
+// Moves the point to the nearest hex of the number's own vector at +0x650; for the numbers 8 to 15
+// without one, to the nearest hex of those it has a low tension with; for any other, to a random hex.
+// HYPOTHESIS: here and in 0x005b9428 the original calls the nearest hex's two getters and drops the
+// results; taken as the hex's index in the map, as 0x005b8e01 computes it, left unused.
+// FUNCTION: STARFLEETOP 0x005b919c
+bool tMapCtlrS::fn_005b919c( int id, tHexPoint& point )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	fn_005b90b4();
+
+	std::vector< tHexPoint >& points = m_650[id];
+	int count = points.size();
+	if( count > 0 )
+	{
+		tHexPoint here( point );
+		int best = 0;
+		int bestDistance = 999999999;
+		for( int i = 0; i < count; i++ )
+		{
+			tHexPoint hex( points[i] );
+			int distance = abs( hex.fn_005e8f21() - here.fn_005e8f21() ) + abs( hex.fn_0055f269() - here.fn_0055f269() );
+			if( distance < bestDistance )
+			{
+				bestDistance = distance;
+				best = i;
+			}
+		}
+		long index = points[best].fn_005e8f21() * m_40 + points[best].fn_0055f269();
+		point = points[best];
+	}
+	else if( (unsigned int)id >= 8 && (unsigned int)id <= 15 )
+	{
+		tHexPoint nearest( -1, -1 );
+		unsigned int nearestDistance = (unsigned int)-1;
+		for( int i = 0; i < 0x19; i++ )
+		{
+			tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension tension;
+			if( m_574.fn_0053b478( id, i, tension ) && tension.field_0x14 < 0.5f && m_650[i].size() != 0 )
+			{
+				unsigned int distance;
+				tHexPoint hex = fn_005b9428( m_650[i], point, &distance );
+				if( distance < nearestDistance )
+				{
+					nearestDistance = distance;
+					nearest = hex;
+				}
+			}
+		}
+		if( nearest.fn_005b6a5c( 0, 0 ) == true )
+		{
+			point = nearest;
+		}
+		else
+		{
+			return false;
+		}
+	}
+	else
+	{
+		point = tHexPoint( rand() % m_40, rand() % m_44 );
+	}
+	return true;
+}
+
+// FUNCTION: STARFLEETOP 0x005b9428
+tHexPoint tMapCtlrS::fn_005b9428( std::vector< tHexPoint >& points, const tHexPoint& point, unsigned int* distance )
+{
+	tHexPoint nearest;
+	int best = 0;
+	int bestDistance = 999999999;
+	for( unsigned int i = 0; i < points.size(); i++ )
+	{
+		tHexPoint hex( points[i] );
+		int current = abs( hex.fn_005e8f21() - point.fn_005e8f21() ) + abs( hex.fn_0055f269() - point.fn_0055f269() );
+		if( current < bestDistance )
+		{
+			bestDistance = current;
+			best = i;
+		}
+	}
+	long index = points[best].fn_005e8f21() * m_40 + points[best].fn_0055f269();
+	if( distance != 0 )
+	{
+		*distance = bestDistance;
+	}
+	return points[best];
+}
+
 // FUNCTION: STARFLEETOP 0x005b9549
 void tMapCtlrS::fn_005b9549( tMetaMapHex hex )
 {
