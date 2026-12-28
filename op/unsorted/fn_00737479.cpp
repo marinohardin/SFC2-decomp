@@ -129,3 +129,12 @@ void fn_007376e6(unsigned long error)
 	else
 		errno = EINVAL;
 }
+
+// HYPOTHESIS: the shared per-thread object is viewed as bytes here.
+unsigned char* fn_0073c023();
+
+// FUNCTION: STARFLEETOP 0x00737759
+extern "C" int* __cdecl _errno()
+{
+	return (int*)(fn_0073c023() + 8);
+}
