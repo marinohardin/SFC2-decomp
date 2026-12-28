@@ -218,3 +218,16 @@ void fn_00739566(char* low, char* high, unsigned int width, int (__cdecl *compar
 		high -= width;
 	}
 }
+
+// 0x00739412 passes two element addresses and the element width.
+// FUNCTION: STARFLEETOP 0x007395b4
+void fn_007395b4(char* first, char* second, unsigned int width)
+{
+	if (first != second)
+		while (width--)
+		{
+			char saved = *first;
+			*first++ = *second;
+			*second++ = saved;
+		}
+}
