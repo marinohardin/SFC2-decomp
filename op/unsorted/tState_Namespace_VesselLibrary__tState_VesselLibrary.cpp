@@ -640,6 +640,11 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int valu
 	}
 }
 
+// HYPOTHESIS: the vessel library's state is a global object; its name is not known.
+// FUNCTION: STARFLEETOP 0x0048a5d4
+// FUNCTION: STARFLEETOP 0x0048a5ca
+tState_Namespace_VesselLibrary::tState_VesselLibrary g_00915cd8;
+
 // The implicit destructor and its deleting destructor, emitted by the helper at the end.
 // FUNCTION: STARFLEETOP 0x0048a5ea ??1tState_VesselLibrary@tState_Namespace_VesselLibrary@@UAE@XZ
 

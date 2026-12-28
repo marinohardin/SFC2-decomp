@@ -162,6 +162,17 @@ void fn_00496330_object::fn_0049647e()
 	m00->fn_00496253();
 }
 
+#include "Tiger/tvectormath.h"
+
+float fn_005050e2( float value );
+
+// HYPOTHESIS: the bars' colour of the Federation reticle.
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_00917240_VALUE tPoint3( fn_005050e2( 0.0f ), fn_005050e2( 89.0f ), fn_005050e2( 187.0f ) )
+// FUNCTION: STARFLEETOP 0x00496572
+tPoint3 g_00917240 = g_00917240_VALUE;
+
 // HYPOTHESIS: a free function at 0x0069b0e0 returning a float on the FPU stack (a random value).
 float frand();
 

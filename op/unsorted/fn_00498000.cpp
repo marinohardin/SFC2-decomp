@@ -90,6 +90,15 @@ extern tEntityMgr g_008e1060;
 extern "C" double fn_00737fa4(double);	// HYPOTHESIS: the C library's cos
 extern "C" double fn_007392a4(double);	// HYPOTHESIS: the C library's acos or asin
 
+float fn_004baeb1( float value );
+
+// HYPOTHESIS: a colour of the Gorn reticle, the three floats declared above as one object.
+// MATCH-ONLY: the initial value is a macro because the manifest tool reads a global's definition
+// only when its line holds no parenthesis.
+#define g_colour_00917438_VALUE tPoint3( fn_004baeb1( 0.0f ), fn_004baeb1( 192.0f ), fn_004baeb1( 0.0f ) )
+// FUNCTION: STARFLEETOP 0x004983ef
+tPoint3 g_colour_00917438 = g_colour_00917438_VALUE;
+
 // FUNCTION: STARFLEETOP 0x00498502
 void fn_00498502()
 {
