@@ -262,9 +262,23 @@ template<> std::basic_ostream<char, std::char_traits<char> >::basic_ostream(std:
 	_Addstd();
 }
 
+#include <istream>
+
+// HYPOTHESIS: the extra word before the virtual ios base holds the input character count.
+// FUNCTION: STARFLEETOP 0x0074d640
+template<> std::basic_istream<char, std::char_traits<char> >::basic_istream(std::_Uninitialized)
+{
+	_Addstd();
+}
+
 // MATCH-ONLY: never called. Emit the two uninitialized constructors
 // without instantiating every member of the two stream classes.
 void fn_0074d5e1_use(void* storage, std::_Uninitialized tag)
 {
 	new (storage) std::ostream(tag);
+}
+
+void fn_0074d640_use(void* storage, std::_Uninitialized tag)
+{
+	new (storage) std::istream(tag);
 }
