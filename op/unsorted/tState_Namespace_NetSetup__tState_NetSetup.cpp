@@ -75,6 +75,17 @@ extern char g_00910b38;
 extern double g_00910b40;
 // HYPOTHESIS: the state fn_004772ce goes to after starting the chosen protocol.
 extern const char *g_008493a0;
+// HYPOTHESIS: the states vfunction3 goes to: back, to join a game and to create one.
+extern const char *g_00849394;
+extern const char *g_0084939c;
+extern const char *g_008493ac;
+// HYPOTHESIS: helpers of fn_004D3143.cpp that its header does not declare.
+void fn_004d335e( long arg1 );
+void fn_004d34a7( long arg1, long arg2 );
+void fn_004d375b( tVarButtonGroup* arg1 );
+bool fn_004d37c1( long arg1 );
+char fn_004d37e6( char* arg1, unsigned int arg2 );
+void fn_004d3843( char* arg1 );
 // HYPOTHESIS: cdecl; opens the web page or launches the program file (its strings name both).
 int fn_00434830(const char *url, const char *file);
 void fn_0046aa58();
@@ -226,6 +237,361 @@ bool tState_NetSetup::vfunction4()
 	m1e0 = 0;
 	m1e4 = 0;
 	return true;
+}
+
+// MATCH-ONLY: never called and never emitted; it only names "numPlayers" before vfunction3 does.
+// vfunction3 uses "Availability" and "numPlayers" five times each. The original keeps "Availability"
+// in edi, and VC6 chooses it only when the file has named "numPlayers" first.
+inline void fn_004752a9_literal_order(tFormatStr &format)
+{
+	format.mTag("numPlayers", "2");
+}
+
+// The messages are the control ids of the screen; m1f0 is the protocol chosen last (0x10004 to
+// 0x10008), and m18 is set while the leave dialog is open.
+// FUNCTION: STARFLEETOP 0x004752a9
+void tState_NetSetup::vfunction3()
+{
+	c_0046aa10_message msg;
+
+	if (m1f0 == 0x10008)
+		fn_00476e72();
+	else if (m1f0 == 0x10005)
+		fn_00477749();
+
+	while (fn_0046aa10(&msg))
+	{
+		if (m18)
+		{
+			switch (msg.id)
+			{
+			case 0x10021:
+				m18 = 0;
+				fn_004d32c4("CC_A3_ExitGame");
+				fn_004772bf();
+				fn_00469e0c("Upsell");
+				return;
+			case 0x10022:
+				fn_004d32c4("CC_A3_ExitGame");
+				m18 = 0;
+				break;
+			}
+		}
+		else
+		{
+			switch (msg.id)
+			{
+			case 0x102:
+				fn_004d31ed("CC_A3_ExitGame", 0, 0, 640, 480);
+				m18 = 1;
+				break;
+			case 0x10000:
+				fn_004764bd();
+				gNetControl.fn_00433c46();
+				fn_00469e0c(g_00849394);
+				return;
+			case 0x10004:
+			case 0x10005:
+			case 0x10006:
+			case 0x10007:
+			case 0x10008:
+				{
+					fn_004764bd();
+					static tObject_0040ce21 marker("who is calling?");
+					fn_00476c64();
+					bool enabled = fn_004772ce(msg.id);
+					m1f0 = msg.id;
+
+					tFormatStr format;
+					tStringGroupTag *tag = new tStringGroupTag("TransEnabled");
+					format.mTag("Transport", (long) (msg.id - 0x10004));
+					tString result;
+					tString text = tag->mGetString(enabled);
+					format.mGenFormattedStr(result, text);
+					m5c = result;
+					if (tag)
+						delete tag;
+				}
+				break;
+			case 0x10009:
+			case 0x1000a:
+			case 0x1000b:
+			case 0x1000c:
+			case 0x1000d:
+				{
+					tFormatStr format;
+					tStringGroupTag *tag;
+					switch (msg.id)
+					{
+					case 0x1000d:
+						format.mTag("Availability", (long) m0d);
+						format.mTag("numPlayers", "2");
+						tag = new tStringGroupTag("Modem");
+						break;
+					case 0x1000a:
+						format.mTag("Availability", (long) m0e);
+						format.mTag("numPlayers", "2");
+						tag = new tStringGroupTag("Serial");
+						break;
+					case 0x1000b:
+						format.mTag("Availability", (long) m0f);
+						format.mTag("numPlayers", "6");
+						tag = new tStringGroupTag("IPX");
+						break;
+					case 0x1000c:
+						format.mTag("Availability", (long) m11);
+						format.mTag("numPlayers", "6");
+						tag = new tStringGroupTag("Internet");
+						break;
+					case 0x10009:
+						format.mTag("Availability", (long) m10);
+						format.mTag("numPlayers", "6");
+						tag = new tStringGroupTag("IP");
+						break;
+					}
+					tString line;
+					tString text;
+					tString format0 = tag->mGetString(0);
+					format.mGenFormattedStr(line, format0);
+					text = line;
+					tString format1 = tag->mGetString(1);
+					format.mGenFormattedStr(line, format1);
+					text += '\n';
+					text += line;
+					tString format2 = tag->mGetString(2);
+					format.mGenFormattedStr(line, format2);
+					text += '\n';
+					text += line;
+					m5c = text;
+					if (tag)
+					{
+						delete tag;
+						tag = 0;
+					}
+				}
+				break;
+			case 0x1000e:
+				fn_004d34c5(msg.id, 1);
+				fn_004d375b((tVarButtonGroup *) fn_004d3446(0x10013));
+				switch (m1f0)
+				{
+				case 0x10004:
+					fn_004d3331(g_008493b4);
+					break;
+				case 0x10008:
+					fn_004d34c5(0x10018, 1);
+					fn_00476c89();
+					fn_004d335e((long) g_008493bc);
+					fn_004d3331(g_008493bc);
+					break;
+				}
+				break;
+			case 0x1000f:
+				switch (m1f0)
+				{
+				case 0x10004:
+					fn_004d3340(g_008493b4);
+					break;
+				case 0x10008:
+					fn_004d34c5(0x10018, 0);
+					fn_004d3340(g_008493bc);
+					break;
+				}
+				m9c = tString("");
+				mdc = tString("");
+				fn_004d34c5(0x1000e, 0);
+				break;
+			case 0x10011:
+				{
+					tString text = m9c;
+					text += g_008493d0;
+					text += mdc;
+					switch (m1f0)
+					{
+					case 0x10004:
+						m1dc->vfunction54(text, -1, 0, -1);
+						fn_004d3340(g_008493b4);
+						break;
+					case 0x10008:
+						fn_004d34c5(0x10018, 0);
+						m1e4->vfunction54(text, -1, 0, -1);
+						fn_004d3340(g_008493bc);
+						break;
+					}
+					m9c = tString("");
+					mdc = tString("");
+					fn_004d34c5(0x1000e, 0);
+				}
+				break;
+			case 0x10010:
+				switch (m1f0)
+				{
+				case 0x10004:
+					{
+						tString text("");
+						fn_004768a5(m1dc, text);
+						if (!(text == m208))
+							m1dc->vfunction55(m1dc->vfunction70());
+					}
+					break;
+				case 0x10008:
+					m1e4->vfunction55(m1e4->vfunction70());
+					break;
+				}
+				break;
+			case 0x10001:
+			case 0x10015:
+				if (m1f0 == 0x10004)
+				{
+					if (m9c != "" && mdc != "")
+					{
+						tString text = m9c;
+						text += g_008493d0;
+						text += mdc;
+						m1dc->vfunction54(text, -1, 0, -1);
+						m1dc->vfunction69(0);
+					}
+					fn_00476aee(m1dc, "IPAddress");
+					tString name = m1c;
+					gObject_0092deb4->vfunction4(name);
+					tString address("");
+					fn_004768a5(m1dc, address);
+					if (!(address == m208) && msg.id != 0x10015)
+						gNetControl.fn_0043290e(address);
+					else
+						gNetControl.fn_0043290e(tString(""));
+					if (msg.id == 0x10015)
+						fn_00469e0c(g_008493ac);
+					else
+						fn_00469e0c(g_0084939c);
+					return;
+				}
+				break;
+			case 0x10018:
+			case 0x1001e:
+			case 0x1001f:
+				fn_00476ce5(msg.id);
+				break;
+			case 0x10019:
+				{
+					tString name = m1c;
+					gObject_0092deb4->vfunction4(name);
+					fn_004767f1();
+					if (m1f0 == 0x10005 || m1f0 == 0x10008)
+					{
+						gNetControl.fn_00433c7e(0, 2);
+						fn_00469e0c(g_008493ac);
+						return;
+					}
+				}
+				break;
+			case 0x1001a:
+				{
+					tString name = m1c;
+					gObject_0092deb4->vfunction4(name);
+					switch (m1f0)
+					{
+					case 0x10008:
+						{
+							fn_00476aee(m1e4, "ModemAddress");
+							tString address;
+							fn_004768a5(m1e4, address);
+							if (address.mStrLen() == 0)
+							{
+								fn_004776d7("ModemStatus", 6);
+								break;
+							}
+							fn_004d34e8((long) g_008493c4, (long) g_008493b8, 1);
+							fn_004d34e8((long) g_008493c8, (long) g_008493b8, 1);
+							fn_004d34a7((long) g_008493cc, (long) g_008493b8);
+							tString number = m11c;
+							m12[0] = gNetControl.fn_004326aa(number, &address);
+							tString empty("");
+							m5c = empty;
+						}
+						break;
+					case 0x10005:
+						{
+							fn_004d34a7((long) g_008493cc, (long) g_008493c0);
+							gNetControl.fn_004327a7(m15c.m18.mCharStr(), m19c.m18, g_00910ac8, g_00910aa0, g_00910a78);
+							m19[1] = 0;
+							tString empty("");
+							m5c = empty;
+						}
+						break;
+					}
+				}
+				break;
+			case 0x1001b:
+				fn_004776d7("JoinStatus", 2);
+				switch (m1f0)
+				{
+				case 0x10008:
+					fn_004d34e8((long) g_008493c4, (long) g_008493b8, 0);
+					fn_004d34e8((long) g_008493c8, (long) g_008493b8, 0);
+					fn_004d346f(g_008493cc, g_008493b8);
+					gNetControl.fn_00433c46();
+					m12[0] = 1;
+					g_008493d4 = 10;
+					break;
+				case 0x10005:
+					fn_004d346f(g_008493cc, g_008493c0);
+					m19[1] = 1;
+					break;
+				}
+				break;
+			case 0x202:
+				// HYPOTHESIS: the message carries the control in its second word.
+				((c_00468677_source *) msg.m_04)->vfunction68();
+				fn_00476c89();
+				break;
+			case 0x10002:
+				{
+					char buffer[500];
+					if (fn_004d37e6(buffer, sizeof(buffer)))
+					{
+						if (fn_004d37c1(0x10013))
+						{
+							tString text(buffer);
+							m9c = text;
+						}
+						else if (fn_004d37c1(0x10014))
+						{
+							tString text(buffer);
+							mdc = text;
+						}
+					}
+				}
+				break;
+			case 0x10003:
+				{
+					tString text;
+					if (fn_004d37c1(0x10013))
+						text = m9c;
+					else if (fn_004d37c1(0x10014))
+						text = mdc;
+					fn_004d3843(text.mCharStr());
+				}
+				break;
+			case 0x10023:
+				if (fn_004d37c1(0x10013))
+					fn_004d3774(0x10014);
+				else if (fn_004d37c1(0x10014))
+					fn_004d3774(0x10013);
+				break;
+			default:
+				tGameState::vfunction18((int *) &msg);
+				break;
+			}
+		}
+	}
+
+	if (m1f4 == g_00849398 && !m0c)
+	{
+		// HYPOTHESIS: slot 5 returns the player's name as a tString.
+		m1c = *(const tString *) gObject_0092deb4->vfunction5();
+		m0c = 1;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00476453
