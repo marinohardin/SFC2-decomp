@@ -1,6 +1,40 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00753000.cpp
 // Functions: 0x007530a4 to 0x00753ff8, 39 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+// MATCH-ONLY: keep the existing wide erase at 0x0055d0ee when the
+// messages vtable reaches string assignment through do_get.
+#define XSTRING_OUT_OF_LINE_ERASE
+#include <locale>
+#include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00402b90_Obj.h"
+
+fn_00402b90_Obj* fn_00753b5f(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_00753bad(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_00753bfb(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_00753c49(fn_00402b90_Obj* facet);
+
+// HYPOTHESIS: the allocation and virtual table identify the locale facet.
+// The registration at 0x00753b5f supplies the fallback for the classic locale.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x007530a4
+template<> const std::moneypunct<unsigned short, true>& use_facet(const std::locale& loc, const std::moneypunct<unsigned short, true>*, bool classic)
+{
+	static const std::locale::facet* saved = 0;
+	std::_Lockit lock;
+	size_t id = std::moneypunct<unsigned short, true>::id;
+	const std::locale::facet* facet = loc._Getfacet(id, true);
+	if (!facet)
+	{
+		if (!classic || !loc._Iscloc())
+			throw std::bad_cast("missing locale facet");
+		if (saved)
+			facet = saved;
+		else
+			facet = saved = (const std::locale::facet*)fn_00753b5f((fn_00402b90_Obj*)new std::moneypunct<unsigned short, true>);
+	}
+	return *static_cast<const std::moneypunct<unsigned short, true>*>(facet);
+}
+}
