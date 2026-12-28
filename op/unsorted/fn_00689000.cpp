@@ -15,6 +15,14 @@
 #include "unsorted/fn_006795f0_write.h"
 
 
+extern unsigned char g_00c69384;	// HYPOTHESIS: only its address is used
+
+// FUNCTION: STARFLEETOP 0x00689030
+void *tNavRect::vfunction41()
+{
+	return &g_00c69384;
+}
+
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x00689040

@@ -502,6 +502,16 @@ fn_00683b30_factory fn_00683d00( const char *name )
 	return (fn_00683b30_factory)(*it).second;
 }
 
+// Makes the object of a class name through its factory, or 0.
+// FUNCTION: STARFLEETOP 0x00683dd0
+tVisObject *fn_00683dd0( const char *name )
+{
+	fn_00683b30_factory factory = fn_00683d00( name );
+	if ( factory )
+		return factory();
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x00683df0
 void fn_00683df0()
 {

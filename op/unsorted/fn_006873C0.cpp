@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TVALUEBASE_CLAIMED_DESTRUCTOR	// MATCH-ONLY: 0x00687470 is claimed on the destructor
 #include "unsorted/tValueBase.h"
 
 // The class is in unsorted/tScrollRange.h; empty lines keep the line numbers.
@@ -97,6 +98,9 @@ tScrollBox *tScrollBox::scalar_deleting_destructor( unsigned char flags )
 tScrollBox::~tScrollBox()
 {
 }
+
+// The adjustor thunk of tScrollBox's deleting destructor, in the second base's vftable.
+// FUNCTION: STARFLEETOP 0x00687820 ??_EtScrollBox@@WOE@AEPAXI@Z
 
 // MATCH-ONLY: 0x006873c0 expands the tree's _Init and calls its _Buynode, one level less than the
 // default 8. The templates are instantiated here, at the end of the unit.
