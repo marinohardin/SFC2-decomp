@@ -161,6 +161,15 @@ static inline void fn_006b88a0_UpdateClipFlags( tView3DExt::tPolyVtx &vtx, unsig
 		vtx.field_0x00 |= 0x4000;
 }
 
+// HYPOTHESIS: 0x006b8450 masks a copy of the outcode in each case, as an inline function's
+// parameter would be. Its name is not known.
+static inline void fn_006b8450_UpdateMasked( tView3DExt::tPolyVtx &vtx, unsigned int clipFlags, unsigned int mask )
+{
+	clipFlags &= mask;
+	if (clipFlags)
+		fn_006b88a0_UpdateClipFlags(vtx, clipFlags);
+}
+
 // Clips the indexed polygon against one plane. Each edge that crosses it adds a vertex among the
 // spare entries, with its outcode computed for the planes still to come. The indices are replaced
 // by those of the clipped polygon. Returns their count.
@@ -208,33 +217,24 @@ int tView3DExt::mClipToPlane( int count, unsigned int flags, unsigned int bit, u
 				out->field_0x34 = cur->field_0x34;
 
 			unsigned int edgeFlags = (prev->field_0x00 | cur->field_0x00) & ~bit;
-			unsigned int clipFlags;
 			out->field_0x00 = 0;
 
 			switch (bit)
 			{
 				case 0x200:
-					clipFlags = edgeFlags & 0x7c00;
-					if (clipFlags)
-						fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x7c00);
 					break;
 
 				case 0x800:
-					clipFlags = edgeFlags & 0x7400;
-					if (clipFlags)
-						fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x7400);
 					break;
 
 				case 0x400:
-					clipFlags = edgeFlags & 0x7000;
-					if (clipFlags)
-						fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x7000);
 					break;
 
 				case 0x1000:
-					clipFlags = edgeFlags & 0x6000;
-					if (clipFlags)
-						fn_006b88a0_UpdateClipFlags(*out, clipFlags);
+					fn_006b8450_UpdateMasked(*out, edgeFlags, 0x6000);
 					break;
 			}
 		}
