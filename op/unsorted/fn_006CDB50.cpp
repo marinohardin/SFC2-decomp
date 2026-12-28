@@ -175,6 +175,20 @@ int fn_006cdf80_owner::fn_006cdf80()
 	return m_20 != INVALID_SOCKET;
 }
 
+// HYPOTHESIS: the port the socket is bound to, 0 when it is not open.
+// FUNCTION: STARFLEETOP 0x006cdf90
+unsigned short fn_006cdf80_owner::fn_006cdf90()
+{
+	if (!(char)fn_006cdf80())
+		return 0;
+
+	sockaddr_in address;
+	int length = sizeof(address);
+	if (::getsockname(m_20, (sockaddr*)&address, &length) != 0)
+		return 0;
+	return ::ntohs(address.sin_port);
+}
+
 // FUNCTION: STARFLEETOP 0x006cdfe0
 int fn_006cdfe0()
 {

@@ -19,6 +19,7 @@ public:
 	virtual void fn_vfunction1();
 
 	int fn_006cdf80();
+	unsigned short fn_006cdf90();
 	int fn_006ce030();
 	int fn_006ce1e0(unsigned short port, bool reuseAddress);
 	int fn_006ce330(const fn_006ce330_address& address);
