@@ -602,13 +602,12 @@ unsigned char twStandardSoundChannel::mWriteData( unsigned char* data, long size
 {
 	if( data == NULL )
 		return kFalse;
-	// HYPOTHESIS: a separate read pointer; the original keeps one apart from
-	// data. Where it is declared is not known: the original pushes edi only
-	// after both checks and keeps it in size's slot, and neither placement
-	// tried reproduces both.
-	unsigned char* src = data;
 	if( size <= 0 )
 		return kFalse;
+	// The read pointer of the second part. The branches below end in one
+	// common return: a return of their own makes the compiler save edi at the
+	// top, where the original saves it only here.
+	unsigned char* src = data;
 	field_0x160 += size;
 	field_0x168 -= size;
 	fUnknown_01e0 = field_0x160;
@@ -634,7 +633,7 @@ unsigned char twStandardSoundChannel::mWriteData( unsigned char* data, long size
 	{
 		if( (long)fCurrentBufSize1 >= size )
 		{
-			memcpy( fUnknown_01c0, src, size );
+			memcpy( fUnknown_01c0, data, size );
 			fCurrentBufSize1 -= size;
 			if( fCurrentBufSize1 > 10000000 )
 			{
@@ -644,13 +643,16 @@ unsigned char twStandardSoundChannel::mWriteData( unsigned char* data, long size
 				fCurrentBufSize1 = 0;
 			}
 			fUnknown_01c0 = (unsigned char*)fUnknown_01c0 + size;
-			return kTrue;
+			size = 0;
 		}
-		memcpy( fUnknown_01c0, src, fCurrentBufSize1 );
-		src += fCurrentBufSize1;
-		size -= fCurrentBufSize1;
-		fUnknown_01c0 = 0;
-		fCurrentBufSize1 = 0;
+		else
+		{
+			memcpy( fUnknown_01c0, data, fCurrentBufSize1 );
+			src = data + fCurrentBufSize1;
+			size -= fCurrentBufSize1;
+			fUnknown_01c0 = 0;
+			fCurrentBufSize1 = 0;
+		}
 	}
 	if( size > 0 && fUnknown_01c4 && fUnknown_01cc > 0 )
 	{
@@ -659,11 +661,13 @@ unsigned char twStandardSoundChannel::mWriteData( unsigned char* data, long size
 			memcpy( fUnknown_01c4, src, size );
 			fUnknown_01cc -= size;
 			fUnknown_01c4 = (unsigned char*)fUnknown_01c4 + size;
-			return kTrue;
 		}
-		memcpy( fUnknown_01c4, src, fUnknown_01cc );
-		fUnknown_01c4 = 0;
-		fUnknown_01cc = 0;
+		else
+		{
+			memcpy( fUnknown_01c4, src, fUnknown_01cc );
+			fUnknown_01c4 = 0;
+			fUnknown_01cc = 0;
+		}
 	}
 	return kTrue;
 }
