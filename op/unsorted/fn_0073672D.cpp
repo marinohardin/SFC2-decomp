@@ -3,4 +3,4 @@
 // Unit:      unsorted/fn_0073672D.cpp
 // Functions: 0x0073672d to 0x0073688e, 6 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   game-release (harness/units.json)
