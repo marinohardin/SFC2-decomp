@@ -192,3 +192,122 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 		}
 	}
 }
+
+// MATCH-ONLY: inline writers for 0x00446d3d: the arguments are loaded last first, as an inline
+// call's are, and the first three end in the rack's update. The two counts go through
+// tObfuscatedNumber's assignment, which adds the key.
+// HYPOTHESIS: the original had such members on the classes; their names are not known.
+inline void fn_inline_set470(tDroneRack *rack, char type, char kind)
+{
+	rack->field_470 = type;
+	rack->field_471 = kind;
+	rack->fn_004db152();
+}
+inline void fn_inline_set4bc(tDroneRack *rack, char value)
+{
+	rack->field_4bc = value;
+	rack->fn_004db152();
+}
+inline void fn_inline_set47c(tDroneRack *rack, long value)
+{
+	(tObfuscatedNumber &) rack->field_47c = value;
+	rack->fn_004db152();
+}
+inline void fn_inline_set480(tDroneRack *rack, long value) { (tObfuscatedNumber &) rack->field_480 = value; }
+inline void fn_inline_set98(fn_004a9803_Object *marines, short value) { marines->field_98 = value; }
+inline void fn_inline_set9a(fn_004a9803_Object *marines, short value) { *(short *) marines->pad9a = value; }
+inline void fn_inline_setfc(fn_0040a5f5_Object *system, int value) { system->field_0xfc = value; }
+inline void fn_inline_set100(fn_0040a5f5_Object *system, int value) { system->field_0x100 = value; }
+
+// Hands the stores' state back to the ship: the reverse of 0x004466ba.
+// FUNCTION: STARFLEETOP 0x00446d3d
+void tShipSystemMask::fn_00446d3d(tObject_0042496f *ship)
+{
+	if (ship)
+	{
+		tBaseWeapon **weapons = (tBaseWeapon **) ((tShipSystems *) ship->field_0xad4)->vfunction58();
+		for (int i = 0; i < 25; i++)
+		{
+			if (weapons[i])
+			{
+				switch (weapons[i]->fWeaponType)
+				{
+				case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44:
+				case 45: case 46:
+					fn_inline_set470((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m0e, ((tStoresState *) field_0xe8)->m0c.m0f);
+					fn_inline_set4bc((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m10);
+					fn_inline_set47c((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m1a[i]);
+					fn_inline_set480((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m4c[i]);
+					break;
+				case 47:
+					fn_inline_set470((tDroneRack *) weapons[i], 2, ((tStoresState *) field_0xe8)->m0c.m0f);
+					fn_inline_set4bc((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m10);
+					fn_inline_set47c((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m1a[i]);
+					fn_inline_set480((tDroneRack *) weapons[i], ((tStoresState *) field_0xe8)->m0c.m4c[i]);
+					break;
+				}
+			}
+		}
+
+		tShuttleBaySystem *shuttles = (tShuttleBaySystem *) ((tShipSystems *) ship->field_0xad4)->vfunction89();
+		if (shuttles)
+		{
+			shuttles->vfunction123(((tStoresState *) field_0xe8)->mf2);
+			shuttles->vfunction128(((tStoresState *) field_0xe8)->mf8);
+			shuttles->vfunction129(((tStoresState *) field_0xe8)->mfb);
+			shuttles->vfunction130(((tStoresState *) field_0xe8)->mf5);
+			for (int i = 0; i < 4; i++)
+			{
+				shuttles->vfunction131(i, ((tStoresState *) field_0xe8)->m182[i]);
+				shuttles->vfunction132(i, ((tStoresState *) field_0xe8)->m17e[i]);
+				shuttles->vfunction133(i, ((tStoresState *) field_0xe8)->m17a[i]);
+				shuttles->vfunction111(i, ((tStoresState *) field_0xe8)->m186[i]);
+				shuttles->vfunction113(i, ((tStoresState *) field_0xe8)->m18c[i]);
+			}
+		}
+
+		fn_004a9803_Object *marines = (fn_004a9803_Object *) ((tShipSystems *) ship->field_0xad4)->vfunction84();
+		if (marines)
+		{
+			marines->fn_00437a2f(((tStoresState *) field_0xe8)->m112[0], true);
+			fn_inline_set9a(marines, ((tStoresState *) field_0xe8)->m10f[0]);
+			fn_inline_set98(marines, ((tStoresState *) field_0xe8)->m10c[0]);
+		}
+
+		tEngineeringOfficerSystem *engineer = (tEngineeringOfficerSystem *) ((tShipSystems *) ship->field_0xad4)->vfunction77();
+		if (engineer)
+		{
+			if (engineer->field_b0)
+			{
+				int count = ((tStoresState *) field_0xe8)->m112[2];
+				engineer->field_b0 = count;
+				engineer->field_b4.vfunction3((float) count);
+			}
+		}
+		else
+		{
+			((tStoresState *) field_0xe8)->m10c[2] = 0;
+			((tStoresState *) field_0xe8)->m112[2] = 0;
+			((tStoresState *) field_0xe8)->m10f[2] = 0;
+		}
+
+		fn_0040a5f5_Object *system = (fn_0040a5f5_Object *) ((tShipSystems *) ship->field_0xad4)->vfunction79();
+		if (system)
+		{
+			system->fn_0040a5f5(((tStoresState *) field_0xe8)->m112[1]);
+			fn_inline_set100(system, ((tStoresState *) field_0xe8)->m10f[1]);
+			fn_inline_setfc(system, ((tStoresState *) field_0xe8)->m10c[1]);
+		}
+
+		tTransporterSystem *transporters = (tTransporterSystem *) ((tShipSystems *) ship->field_0xad4)->vfunction88();
+		if (transporters)
+		{
+			tTransporterHoldItem item(0, 0);
+			for (std::vector<tTransporterHoldItem>::iterator it = ((tStoresState *) field_0xe8)->mfc.begin(); it != ((tStoresState *) field_0xe8)->mfc.end(); it++)
+			{
+				for (int i = 0; i < it->m_10; i++)
+					transporters->fn_00456d81(it->m_0c, 1);
+			}
+		}
+	}
+}
