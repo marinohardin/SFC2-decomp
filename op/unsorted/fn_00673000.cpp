@@ -126,8 +126,6 @@ void fn_006731d0( tGLSurface *surface, const tGLRectI *rect, char *bits, int pit
 
 // MATCH-ONLY: the original's row is hand-written assembly (it saves esi and edi itself), so it is
 // inline assembly here. Adding the red and green bits to a pixel moves them up by one.
-// HYPOTHESIS: not exact: the original loads the height into eax, tests it there and copies it to
-// the row counter with lea ebx, [eax]; here VC6 loads it straight into ebx. All else is equal.
 // FUNCTION: STARFLEETOP 0x006732d0
 void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int width, int height )
 {
@@ -150,7 +148,8 @@ void fn_006732d0( char *source, int sourcePitch, char *dest, int destPitch, int 
 		width -= pairs * 4;	// what is left at the end of a row
 	}
 
-	for ( int y = 0; y < height; y++ )
+	int rows = height;
+	while ( rows-- > 0 )
 	{
 		__asm
 		{
