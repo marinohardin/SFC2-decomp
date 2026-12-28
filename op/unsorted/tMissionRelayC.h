@@ -65,7 +65,7 @@ public:
 	// read, by value, and the answer of 0x005ee15c.
 	void fn_005f032d( nStoredProcedureArguments::tPushMatchedMission request, bool accepted );
 	// HYPOTHESIS: 0x005edfc5 calls it once it has filled in the teams' results, with a flag.
-	void fn_005f04b2( bool param_1 );
+	void fn_005f04b2( bool wasHost );
 
 protected:
 	int32u field_d0;

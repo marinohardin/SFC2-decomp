@@ -40,6 +40,9 @@ class fn_005efe60_object;
 #include "Tiger/tstring.h"
 #include "unsorted/fn_005f0775_owner.h"
 #include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
+#include "unsorted/nStoredProcedureArguments__tReadyToPlayRequest__tResponse.h"
+#include "unsorted/tObject_005d27f1.h"
+#include "unsorted/fn_005d2a41_Object.h"
 
 // The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
 // instantiate it; the original inlines it in 0x005eff19.
@@ -83,6 +86,13 @@ template<> int& tAccessPointer< int, int >::operator*();
 // MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
 // PlayerRelayC.cpp does.
 template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// MATCH-ONLY: the same for the folded pointer to the mission's results, as in
+// unsorted/fn_005F0000.cpp.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
 }
@@ -252,4 +262,38 @@ void tMissionRelayC::fn_005f032d( nStoredProcedureArguments::tPushMatchedMission
 	}
 	( (nSwitch::tSwitch*)field_cc )->fn_00714020( request.vfunction8().Get(), ( (tString&)request ).mStrLen(), &response );
 	( (fn_005f0775_owner*)this )->fn_005f06f5( request.m_18 );
+}
+
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709) and operator* (0x00604259) by their one
+// symbol; the guarded object is a tMissionCompleteResults. The original's three validates are
+// spelled out with their expressions, __FILE__ and __LINE__.
+// FUNCTION: STARFLEETOP 0x005f04b2
+void tMissionRelayC::fn_005f04b2( bool wasHost )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	nStoredProcedureArguments::tReadyToPlayRequest::tResponse missionComplete(
+		(tMissionCompleteResults&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)field_16c ).Lock(),
+		( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba(),
+		( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa0b(),
+		wasHost );
+	if( !( missionComplete.m_30.m_20.size() > 0 ) )
+	{
+		nException::tValidationFailed failed( "missionComplete.fMissionCompleteResults.fTeamMissionCompleteResults.size() > 0",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Source\\MetaClient\\MetaClientMission\\MissionRelayC.cpp", 219 );
+		failed.ReportException();
+	}
+	if( !( ( ! wasHost ) || ( missionComplete.m_30.m_20.size() > 1 ) ) )
+	{
+		nException::tValidationFailed failed( "( ! wasHost ) || ( missionComplete.fMissionCompleteResults.fTeamMissionCompleteResults.size() > 1 )",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Source\\MetaClient\\MetaClientMission\\MissionRelayC.cpp", 220 );
+		failed.ReportException();
+	}
+	if( !( wasHost || ( missionComplete.m_30.m_20.size() == 1 ) ) )
+	{
+		nException::tValidationFailed failed( "wasHost || ( missionComplete.fMissionCompleteResults.fTeamMissionCompleteResults.size() == 1 )",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Source\\MetaClient\\MetaClientMission\\MissionRelayC.cpp", 221 );
+		failed.ReportException();
+	}
+	( (nSwitch::tSwitch*)field_cc )->fn_00714020( ( (fn_005d2a41_Object*)fn_005d27f1() )->fn_005d30c2().Get(), 2, &missionComplete );
 }
