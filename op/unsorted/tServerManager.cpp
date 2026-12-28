@@ -17,5 +17,5 @@ tServerManager::~tServerManager()
 
     for (void** it = field_04.m_first; it != field_04.m_last; ++it)
         delete (tCallback<tServerInitInfo>*)*it;
-    ((std::vector<void*>*)&field_04)->clear();
+    field_04.fn_005ff7ac();
 }

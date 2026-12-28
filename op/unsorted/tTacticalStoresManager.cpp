@@ -5,7 +5,7 @@
 #include "unsorted/tTacticalStoresManager.h"
 
 // MATCH-ONLY: the library vector of pointers that m0c stands for (its destructor is the folded
-// 0x00571a7a); its begin, end and clear are used.
+// 0x00571a7a); its begin and end are used.
 inline std::vector<void*>& fn_00441da9_entries(fn_005717f7_vector& v)
 {
 	return *(std::vector<void*>*)&v;
@@ -23,5 +23,5 @@ tTacticalStoresManager::~tTacticalStoresManager()
 {
 	for (std::vector<void*>::iterator it = fn_00441da9_entries(m0c).begin(); it != fn_00441da9_entries(m0c).end(); ++it)
 		delete *it;
-	fn_00441da9_entries(m0c).clear();
+	m0c.fn_005ff7ac();
 }
