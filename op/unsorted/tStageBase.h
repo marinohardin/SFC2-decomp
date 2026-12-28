@@ -34,7 +34,7 @@ class tStageBase : public tObjBase
 {
 public:
 	tStageBase();	// 0x006934f0
-	virtual ~tStageBase();	// 0x006935b0
+	~tStageBase();	// 0x006935b0
 	// 0x004d3b8d: slot 31, tObjBase's.
 	virtual void vfunction32( const tRect *area );
 	// 0x00694030: slot 1, tObjBase's.
