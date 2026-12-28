@@ -278,6 +278,170 @@ void fn_006df920_vector::fn_006df920()
 	m_end = 0;
 }
 
+#include <set>
+
+#include "unsorted/fn_006cf780_object.h"
+
+// HYPOTHESIS: the 24-byte value that 0x006e0270 copies; it starts with the object whose six bytes
+// 0x006cf780 compares. Its class is not known.
+struct fn_006e0270_Value
+{
+	fn_006cf780_object	m_key;
+	long				m_08[4];
+};
+
+// HYPOTHESIS: the library's _Construct(pointer, value) for that value.
+void fn_006e0270(void* dest, const void* src);
+
+inline bool operator<( const fn_006e0270_Value& left, const fn_006e0270_Value& right )
+{
+	return left.m_key.fn_006cf780( right.m_key );
+}
+
+typedef std::set<fn_006e0270_Value>::_Imp fn_006dff00_tree;
+
+// MATCH-ONLY: declared here, because the insert below calls it before its body.
+template<> fn_006dff00_tree::iterator fn_006dff00_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V );	// 0x006dff00
+
+#include "Common/DataStore/Streamable.h"
+
+// MATCH-ONLY: the tree under whose name the symbol table has the node's making (0x006fa190) and the
+// iterator's step back (0x006e01c0) that the original shares; declared as specializations, so that
+// this unit calls them and emits no copy.
+typedef std::map<const type_info*, nDataStore::tStreamable::tObjectIDInfo>::_Imp fn_006fa190_tree;
+template<> fn_006fa190_tree::_Nodeptr fn_006fa190_tree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x006fa190
+template<> void fn_006fa190_tree::iterator::_Dec();	// 0x006e01c0
+
+struct fn_006fa190_open : public fn_006fa190_tree
+{
+	__forceinline void* fn_buyNode( void* _Parg, char _Carg ) { return ( _Buynode( (_Nodeptr)_Parg, _Carg ) ); }
+};
+
+#include "unsorted/fn_00556ae8_tree.h"
+#include "unsorted/fn_00558136_tree.h"
+
+// The library's insert of one value (<xtree>), as 0x006df940 expands it.
+// MATCH-ONLY: fn_insertHere is _Insert again, with the shared copies of _Buynode and of the two
+// rotations (0x00556fd0, 0x00558526) called by their names; 0x006df940 expands the first of its
+// three insert steps and calls 0x006dff00 for the others.
+struct fn_006df940_open : public fn_006dff00_tree
+{
+	// The set's own key function, which is not visible here.
+	struct _Kfn
+	{
+		const fn_006e0270_Value& operator()( const fn_006e0270_Value& _X ) const { return ( _X ); }
+	};
+	__forceinline void _Lrotate( _Nodeptr _X ) { ( (fn_00556ae8_tree*)this )->fn_00556fd0( (fn_00556ae8_tree::node*)_X ); }
+	__forceinline void _Rrotate( _Nodeptr _X ) { ( (fn_00558136_tree*)this )->fn_00558526( (fn_00558136_tree::node*)_X ); }
+	iterator fn_insertHere(_Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V )
+	{
+		_Nodeptr _Z = (_Nodeptr)( (fn_006fa190_open*)this )->fn_buyNode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		fn_006e0270( &_Value( _Z ), &_V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || key_compare( _Kfn()( _V ), _Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						_Lrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_Rrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						_Rrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_Lrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return ( iterator( _Z ) );
+	}
+	__forceinline static fn_006df940_tree::_Pairib fn_pair( const iterator& _P, bool _Ans )
+	{
+		return ( fn_006df940_tree::_Pairib( (const fn_006df940_tree::iterator&)_P, _Ans ) );
+	}
+	__forceinline fn_006df940_tree::_Pairib fn_insert( const fn_006e0270_Value& _V )
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		bool _Ans = true;
+		while ( _X != _Nil )
+		{
+			_Y = _X;
+			_Ans = key_compare( _Kfn()( _V ), _Key( _X ) );
+			_X = _Ans ? _Left( _X ) : _Right( _X );
+		}
+		if ( _Multi )
+			return ( fn_pair( fn_insertHere( _X, _Y, _V ), true ) );
+		iterator _P = iterator( _Y );
+		if ( !_Ans )
+			;
+		else if ( _P == begin() )
+			return ( fn_pair( _Insert( _X, _Y, _V ), true ) );
+		else
+			( (fn_006fa190_tree::iterator*)&_P )->_Dec();
+		if ( key_compare( _Key( _P._Mynode() ), _Kfn()( _V ) ) )
+			return ( fn_pair( _Insert( _X, _Y, _V ), true ) );
+		return ( fn_pair( _P, false ) );
+	}
+};
+
+// HYPOTHESIS: the insert of the map from an address to its place in the list; its tree is the one of
+// 0x006dff00.
+// FUNCTION: STARFLEETOP 0x006df940
+fn_006df940_tree::_Pairib fn_006df940_tree::fn_006df940( const value_type& value )
+{
+	return ( ( (fn_006df940_open*)this )->fn_insert( (const fn_006e0270_Value&)value ) );
+}
+
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006dfc10_vector.h"
 
@@ -322,28 +486,6 @@ fn_006dfe90_map::fn_006dfe90_map(const std::less<unsigned long>& pred, const std
 	: fn_006dfe90_base(pred, false, al)
 {
 }
-
-#include <set>
-
-#include "unsorted/fn_006cf780_object.h"
-
-// HYPOTHESIS: the 24-byte value that 0x006e0270 copies; it starts with the object whose six bytes
-// 0x006cf780 compares. Its class is not known.
-struct fn_006e0270_Value
-{
-	fn_006cf780_object	m_key;
-	long				m_08[4];
-};
-
-// HYPOTHESIS: the library's _Construct(pointer, value) for that value.
-void fn_006e0270(void* dest, const void* src);
-
-inline bool operator<( const fn_006e0270_Value& left, const fn_006e0270_Value& right )
-{
-	return left.m_key.fn_006cf780( right.m_key );
-}
-
-typedef std::set<fn_006e0270_Value>::_Imp fn_006dff00_tree;
 
 // The library's tree insert step (link and rebalance, <xtree>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
