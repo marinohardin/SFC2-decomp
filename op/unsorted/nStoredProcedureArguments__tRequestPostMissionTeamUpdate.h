@@ -11,6 +11,7 @@
 #include "unsorted/tCompressedPosition.h"
 #include "unsorted/tShip.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include <utility>
 #include <vector>
 
 struct fn_0059f5fc_elem;
@@ -34,8 +35,9 @@ public:
 	virtual void StreamIn( nDataStore::tInput& input );
 
 protected:
-	nDatabase::tID field_18;
-	bool field_28;
+	// HYPOTHESIS: a pair: 0x0055e63c and 0x0059f653 store the bool at +0x28 before they load the
+	// vector's arguments, which the compiler does when one member holds the ID and the bool.
+	std::pair< nDatabase::tID, bool > field_18;
 	std::vector<tShip> field_2c;
 	tCompressedPosition field_3c;
 	int32 field_50;

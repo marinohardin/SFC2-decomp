@@ -159,20 +159,17 @@ fn_0059f5fc_elem &fn_0059f5fc_elem::fn_0059f5fc(const fn_0059f5fc_elem &_X)
 	const nStoredProcedureArguments::tRequestPostMissionTeamUpdate& from =
 		*reinterpret_cast< const nStoredProcedureArguments::tRequestPostMissionTeamUpdate* >( &_X );
 	( (nSwitch::tRequestWithResponse*)to )->operator=( from );
-	to->field_18 = from.field_18;
-	to->field_28 = from.field_28;
+	to->field_18.first = from.field_18.first;
+	to->field_18.second = from.field_18.second;
 	to->field_2c = from.field_2c;
 	to->field_3c = from.field_3c;
 	to->field_50 = from.field_50;
 	return *this;
 }
 
-// HYPOTHESIS: only the order of two instructions differs: the original loads field_2c's source
-// address before its destination, and this loads the destination first. The original's order comes
-// out when field_18 and field_28 are one member, a std::pair of a tID and a bool.
 // FUNCTION: STARFLEETOP 0x0059f653
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate( const tRequestPostMissionTeamUpdate& copy )
-	: nSwitch::tRequestWithResponse( copy ), field_18( copy.field_18 ), field_28( copy.field_28 ), field_2c( copy.field_2c ), field_3c( copy.field_3c ), field_50( copy.field_50 )
+	: nSwitch::tRequestWithResponse( copy ), field_18( copy.field_18 ), field_2c( copy.field_2c ), field_3c( copy.field_3c ), field_50( copy.field_50 )
 {
 }
 

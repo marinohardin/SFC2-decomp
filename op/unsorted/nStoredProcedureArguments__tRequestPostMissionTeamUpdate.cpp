@@ -27,13 +27,9 @@ void __fastcall fn_005c7fc6( char* param_1, int, float param_2 );
 template<>
 std::vector< tShip >::vector( const std::vector< tShip >& _X );
 
-// HYPOTHESIS: only the place of field_28's store differs: the original stores it before the
-// vector's argument is pushed, this just before the call. The build is exact when field_18 and
-// field_28 are one member, a struct of a tID and a bool with an inline constructor from the two;
-// the class keeps them apart because the copy constructor (0x0059f653) initializes each by name.
 // FUNCTION: STARFLEETOP 0x0055e63c
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate( const nDatabase::tID& param_1, bool param_2, const std::vector<tShip>& param_3, const tCompressedPosition& param_4, int32 param_5 )
-	: field_18( param_1 ), field_28( param_2 ), field_2c( param_3 ), field_3c( param_4 ), field_50( param_5 )
+	: field_18( param_1, param_2 ), field_2c( param_3 ), field_3c( param_4 ), field_50( param_5 )
 {
 }
 
@@ -48,8 +44,8 @@ nStoredProcedureArguments::tRequestPostMissionTeamUpdate::~tRequestPostMissionTe
 // FUNCTION: STARFLEETOP 0x0055e7a6
 void nStoredProcedureArguments::tRequestPostMissionTeamUpdate::StreamOut( nDataStore::tOutput& output ) const
 {
-	nDataStore::tOutput& out = output << field_18;
-	out << field_28;
+	nDataStore::tOutput& out = output << field_18.first;
+	out << field_18.second;
 	( (nDataStore::tOutput&)fn_0053e8db( (nDataStore::tInput&)out, (void*)&field_2c ) )
 		<< reinterpret_cast<const tHexPoint&>( field_3c ).fn_0055f269()
 		<< reinterpret_cast<const tHexPoint&>( field_3c ).fn_005e8f21() << field_50;
@@ -61,7 +57,7 @@ void nStoredProcedureArguments::tRequestPostMissionTeamUpdate::StreamIn( nDataSt
 {
 	long x;
 	long y;
-	nDataStore::operator>>( input >> field_18 >> field_28, field_2c ) >> reinterpret_cast<float&>( x ) >> reinterpret_cast<float&>( y );
+	nDataStore::operator>>( input >> field_18.first >> field_18.second, field_2c ) >> reinterpret_cast<float&>( x ) >> reinterpret_cast<float&>( y );
 
 	union
 	{
