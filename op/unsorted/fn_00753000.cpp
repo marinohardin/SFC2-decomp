@@ -224,11 +224,22 @@ template<> std::messages<unsigned short>::messages(size_t refs)
 	_Init(std::_Locinfo());
 }
 
+// HYPOTHESIS: the virtual table and the allocating caller identify this locale facet.
+// FUNCTION: STARFLEETOP 0x00753848
+template<> std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::time_get(size_t refs)
+	: std::time_base(refs)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
 // MATCH-ONLY: emit equal outside the wide iterator's callers.
 template class std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >;
+
+// MATCH-ONLY: emit the constructor in this unit.
+template class std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
 
 // MATCH-ONLY: instantiate the wide constructor at 0x007537d6.
 template class std::messages<unsigned short>;
