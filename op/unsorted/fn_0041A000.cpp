@@ -255,6 +255,28 @@ template<> inline basic_ostream<char, char_traits<char> >& __cdecl operator<<( b
 void fn_0041a682_use( std::ostream &stream, char value ) { stream << value; }
 #pragma inline_depth()
 
+// The library's use_facet for num_put<char>, as the header writes it, by a name of its own as the ones
+// for ctype<char> (0x00404b5e) and numpunct<char> (0x004060d8): other units carry copies under the
+// library's name, and those name the library's _Save, which is claimed as fn_0041b253. MATCH-ONLY:
+// a template, for the reason given at fn_0041a1c9_use.
+// FUNCTION: STARFLEETOP 0x0041a7d6
+template<class _Facet> const _Facet& fn_0041a7d6(const std::locale& _L, const _Facet*, bool _Cfacet)
+{
+	static const std::locale::facet* _Psave = 0;
+	std::_Lockit _Lk;
+	size_t _Id = _Facet::id;
+	const std::locale::facet* _Pf = _L._Getfacet(_Id, true);
+	if (_Pf != 0)
+		;
+	else if (!_Cfacet || !_L._Iscloc())
+		throw std::bad_cast("missing locale facet");
+	else if (_Psave != 0)
+		_Pf = _Psave;
+	else
+		_Pf = _Psave = (const std::locale::facet*)fn_0041b253((fn_00402b90_Obj*)new _Facet);
+	return *(const _Facet*)_Pf;
+}
+
 // std::num_put<char>::do_put(bool), as the library header writes it. MATCH-ONLY: written as a
 // specialization; getloc and use_facet are called by the names they are claimed under.
 // FUNCTION: STARFLEETOP 0x0041a8b2
@@ -399,25 +421,4 @@ template<> inline fn_0041af9d_Iter std::num_put<char, fn_0041af9d_Iter>::_Iput(f
 	return (_Rep(_F, _Fill, _M));
 }
 
-// The library's use_facet for num_put<char>, as the header writes it, by a name of its own as the ones
-// for ctype<char> (0x00404b5e) and numpunct<char> (0x004060d8): other units carry copies under the
-// library's name, and those name the library's _Save, which is claimed as fn_0041b253. MATCH-ONLY:
-// a template, for the reason given at fn_0041a1c9_use.
-// FUNCTION: STARFLEETOP 0x0041a7d6
-template<class _Facet> const _Facet& fn_0041a7d6(const std::locale& _L, const _Facet*, bool _Cfacet)
-{
-	static const std::locale::facet* _Psave = 0;
-	std::_Lockit _Lk;
-	size_t _Id = _Facet::id;
-	const std::locale::facet* _Pf = _L._Getfacet(_Id, true);
-	if (_Pf != 0)
-		;
-	else if (!_Cfacet || !_L._Iscloc())
-		throw std::bad_cast("missing locale facet");
-	else if (_Psave != 0)
-		_Pf = _Psave;
-	else
-		_Pf = _Psave = (const std::locale::facet*)fn_0041b253((fn_00402b90_Obj*)new _Facet);
-	return *(const _Facet*)_Pf;
-}
 template const std::num_put<char, fn_0041af9d_Iter>& fn_0041a7d6(const std::locale& _L, const std::num_put<char, fn_0041af9d_Iter>*, bool _Cfacet);
