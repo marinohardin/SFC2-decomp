@@ -560,3 +560,20 @@ unsigned int fn_0073eddf(const char* text, unsigned int limit)
 		return (unsigned int)(p - text);
 	return limit;
 }
+
+#include <errno.h>
+
+extern int g_0088ffc8;
+double fn_0073f3c0(int kind, int operation, double first, double second, double value, unsigned int control);
+unsigned int fn_0073f623(unsigned int control, unsigned int mask);
+
+// HYPOTHESIS: domain error handling for the caller at 0x0073851e.
+// FUNCTION: STARFLEETOP 0x0073ee0a
+double fn_0073ee0a(int operation, double value, unsigned int control)
+{
+	if (!g_0088ffc8)
+		return fn_0073f3c0(1, operation, value, 0.0, value, control);
+	errno = EDOM;
+	fn_0073f623(control, 0xffff);
+	return value;
+}
