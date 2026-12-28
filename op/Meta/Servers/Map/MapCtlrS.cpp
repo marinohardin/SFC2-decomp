@@ -619,6 +619,62 @@ void tMapCtlrS::fn_005ba488()
 	statuses.fn_005ab96a();
 }
 
+#include "unsorted/fn_005bc2a0_vector.h"
+#include "unsorted/fn_005bc2cd_vector.h"
+#include "unsorted/tEmpireEconomicStatus.h"
+
+// Starts the economic statuses again: one with zeros for each empire, the neutral one first, then one
+// for each entry of the vector at +0x58 that is not -1.
+// HYPOTHESIS: the vector's element is tEmpireEconomicStatus, as in 0x005ab700.
+// MATCH-ONLY: the casts name the vector's functions and the folded operator* each by its one symbol.
+// FUNCTION: STARFLEETOP 0x005ba598
+void tMapCtlrS::fn_005ba598()
+{
+	typedef std::vector< tEmpireEconomicStatus > tStatuses;
+
+	tOptex::tGuard guard( &m_18 );
+
+	fn_005ab700_pointer locked( this );
+	tAccessPointer_005ab93f& statuses = (tAccessPointer_005ab93f&)locked;
+
+	tStatuses& old = (tStatuses&)*(tAccessPointer< int, int >&)statuses;
+	( (fn_005bc2cd_vector&)old ).FUN_005bc2cd( (fn_005bc2cd_elem*)old.begin(), (fn_005bc2cd_elem*)old.end() );
+
+	tEmpireEconomicStatus neutral( 23, 0, 0.0f );
+	tStatuses& cleared = (tStatuses&)*(tAccessPointer< int, int >&)statuses;
+	( (fn_005bc2a0_vector&)cleared ).FUN_005bc2a0( (fn_005bc2cd_elem*)cleared.end(), (const fn_005bc2cd_elem&)neutral );
+
+	long empire;
+	for( empire = 16; empire <= 17; ++empire )
+	{
+		tEmpireEconomicStatus status( empire, 0, 0.0f );
+		( (fn_005bc2a0_vector&)*(tAccessPointer< int, int >&)statuses ).fn_005bbebb( (const fn_005bc2cd_elem&)status );
+	}
+	for( empire = 0; empire <= 7; ++empire )
+	{
+		tEmpireEconomicStatus status( empire, 0, 0.0f );
+		( (fn_005bc2a0_vector&)*(tAccessPointer< int, int >&)statuses ).fn_005bbebb( (const fn_005bc2cd_elem&)status );
+	}
+	for( empire = 8; empire <= 15; ++empire )
+	{
+		tEmpireEconomicStatus status( empire, 0, 0.0f );
+		( (fn_005bc2a0_vector&)*(tAccessPointer< int, int >&)statuses ).fn_005bbebb( (const fn_005bc2cd_elem&)status );
+	}
+
+	for( int i = 0; i < 25; ++i )
+	{
+		long value = ( (std::vector< long >&)m_58 )[i];
+		if( value != -1 )
+		{
+			tEmpireEconomicStatus status( value, 0, 0.0f );
+			( (fn_005bc2a0_vector&)*(tAccessPointer< int, int >&)statuses ).fn_005bbebb( (const fn_005bc2cd_elem&)status );
+		}
+	}
+
+	statuses.fn_005ab96a();
+	fn_005b9f79();
+}
+
 #include "Common/Exceptions/Validate.h"
 // HYPOTHESIS: the free-function form and char return type are inferred from the calls.
 char fn_0040503b( const std::string& param_1, char* param_2 );
