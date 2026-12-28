@@ -265,3 +265,63 @@ void fn_0075abbc()
 	if (g_00893044 != INVALID_HANDLE_VALUE && g_00893044 != (HANDLE)-2)
 		CloseHandle(g_00893044);
 }
+
+int fn_00746a39(int fd);
+void fn_0073c4e9(FILE* stream);
+int fn_0073c2f9(int fd, const void* buf, unsigned int count);
+long fn_0073c7c1(int fd, long offset, int origin);
+
+// HYPOTHESIS: the wide flush helper accepts the first character of the
+// next buffer while writing the previous one to the descriptor.
+// FUNCTION: STARFLEETOP 0x0075abec
+int fn_0075abec(int ch, FILE* stream)
+{
+	int fd = stream->_file;
+	if (!(stream->_flag & 0x82) || (stream->_flag & 0x40))
+	{
+		stream->_flag |= 0x20;
+		return 0xffff;
+	}
+	if (stream->_flag & 1)
+	{
+		stream->_cnt = 0;
+		if (!(stream->_flag & 0x10))
+		{
+			stream->_flag |= 0x20;
+			return 0xffff;
+		}
+		stream->_ptr = stream->_base;
+		stream->_flag &= ~1;
+	}
+	stream->_flag &= ~0x10;
+	stream->_flag |= 2;
+	stream->_cnt = 0;
+	int written = 0;
+	int count;
+	if (!(stream->_flag & 0x10c) && ((stream != stdout && stream != stderr) || !fn_00746a39(fd)))
+		fn_0073c4e9(stream);
+	if (stream->_flag & 0x108)
+	{
+		count = stream->_ptr - stream->_base;
+		stream->_ptr = stream->_base + 2;
+		stream->_cnt = stream->_bufsiz - 2;
+		if (count > 0)
+			written = fn_0073c2f9(fd, stream->_base, count);
+		else if ((fd != -1 ? g_00c81a20[fd >> 5] + (fd & 31) * 36 : g_0088f5c0)[4] & 0x20)
+			fn_0073c7c1(fd, 0, SEEK_END);
+		*(unsigned short*)stream->_base = (unsigned short)ch;
+	}
+	else
+	{
+		count = 2;
+		unsigned short value[2];
+		value[0] = (unsigned short)ch;
+		written = fn_0073c2f9(fd, value, count);
+	}
+	if (written != count)
+	{
+		stream->_flag |= 0x20;
+		return 0xffff;
+	}
+	return ch & 0xffff;
+}
