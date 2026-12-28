@@ -6,8 +6,8 @@
 
 #include "Meta/Servers/Map/MapCtlrS.h"
 // The classes are in Meta/Servers/Map/MapCtlrS.h; empty lines keep the line numbers.
-
-
+#include "unsorted/fn_00572ac3_vector.h"	// the shared copies of two library members
+#include "unsorted/fn_0060b19d_insert.h"
 
 
 
