@@ -110,21 +110,21 @@ inline void tSingleAccessWrapper<tPtrType>::Delete()
 	fPointerOptex.Leave();
 }
 
-// HYPOTHESIS: a library tree (map or set); 0x0072c210 is its destructor. Its key and value types
-// are not known, so its members are not declared.
-class fn_0072c210_tree
-{
-public:
-	void fn_0072c210();
-};
+#include "unsorted/fn_0072c080_pointee.h"
 
-// MATCH-ONLY: the class whose pointer the wrapper at 0x0072c080 holds; its destructor is the call
-// to 0x0072c210, by the name the symbol table gives that function.
-class fn_0072c080_pointee : public fn_0072c210_tree
-{
-public:
-	~fn_0072c080_pointee() { fn_0072c210(); }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 typedef tSingleAccessWrapper< fn_0072c080_pointee > fn_0072c080_wrapper;
 
@@ -214,13 +214,13 @@ void fn_0072c210_tree::fn_0072c210()
 
 
 
-// HYPOTHESIS: the vector whose _Destroy is 0x0072a7e0: 4-byte elements of unknown type, destroyed by
-// 0x00729470. fn_0072A000.cpp claims that _Destroy for the object directory's vector of packets;
-// whether this vector is one too is not known.
-class fn_0072a7e0_elem { public: ~fn_0072a7e0_elem(); int f00; };
-class fn_0072c6f0_vector : public std::vector< fn_0072a7e0_elem >
-{
-};
+#include "unsorted/fn_0072c6f0_vector.h"
+
+
+
+
+
+
 
 typedef tSingleAccessWrapper< std::vector< fn_0072c2d0_elem > > fn_0072c2d0_wrapper;
 // HYPOTHESIS: the bytes show elements with no destructor, not their type; int16u is the one the

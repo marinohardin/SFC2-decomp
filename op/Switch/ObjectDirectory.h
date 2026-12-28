@@ -25,6 +25,17 @@
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 
+// MATCH-ONLY: the original folds the destructors of the wrappers below with others of the same bytes;
+// the unit of the class's destructor (0x00727d20), which calls them, names here the types those
+// destructors are claimed with (unsorted/nSwitch__tObjectDirectory.cpp).
+#ifndef OBJECT_DIRECTORY_E4
+#define OBJECT_DIRECTORY_E4 std::map< tUniqueName, fn_00727a40_owner* >
+#define OBJECT_DIRECTORY_FC std::vector< int32u >
+#define OBJECT_DIRECTORY_114 std::vector< int32u >
+#define OBJECT_DIRECTORY_12C std::vector< tUniqueName >
+#define OBJECT_DIRECTORY_164 std::vector< int32u >
+#endif
+
 class fn_00727a40_owner;
 namespace nDataStore { class tBuffer; }
 
@@ -122,18 +133,18 @@ namespace nSwitch
 		// +0xe4: a std::map whose nodes are 0x44 bytes, the last pointer in each node at +0x3c
 		// holding an object the destructor deletes. HYPOTHESIS: the map's and the vectors' element
 		// types; the constructor shows only their sizes.
-		tSingleAccessWrapper< std::map< tUniqueName, fn_00727a40_owner* > >	f_e4;
+		tSingleAccessWrapper< OBJECT_DIRECTORY_E4 >	f_e4;
 		// +0xfc: a std::vector (0x10 bytes) of 4-byte words.
-		tSingleAccessWrapper< std::vector< int32u > >	f_fc;
+		tSingleAccessWrapper< OBJECT_DIRECTORY_FC >	f_fc;
 		// +0x114: a std::vector of 4-byte words; slot 25 keeps the addresses it hands out here.
-		tSingleAccessWrapper< std::vector< int32u > >	f_114;
+		tSingleAccessWrapper< OBJECT_DIRECTORY_114 >	f_114;
 		// +0x12c: a std::vector of 0x30-byte objects with a virtual destructor, like the member
 		// at tDataHandler +0x7c. The constructor clears it.
-		tSingleAccessWrapper< std::vector< tUniqueName > >	f_12c;
+		tSingleAccessWrapper< OBJECT_DIRECTORY_12C >	f_12c;
 		// +0x144: an interlocked flag, built false; slots 19 and 20 set and clear it.
 		tInterlockedScalar<bool>	f_144;
 		// +0x164: a std::vector (0x10 bytes) of 4-byte words.
-		tSingleAccessWrapper< std::vector< int32u > >	f_164;
+		tSingleAccessWrapper< OBJECT_DIRECTORY_164 >	f_164;
 	};
 
 	typedef char tObjectDirectory_size_is_0x17c[sizeof(tObjectDirectory) == 0x17c ? 1 : -1];
