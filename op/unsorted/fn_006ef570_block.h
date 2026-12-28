@@ -24,6 +24,13 @@ namespace WONAPI { template< class T > class SmartPtr; }
 namespace WONAPI { template<> class SmartPtr< fn_006ef570_block >
 	{
 	public:
+#ifdef FN_006EF570_BLOCK_FN_006E3570	// MATCH-ONLY: for 0x006ef570, which returns none or a buffer's block
+		SmartPtr( fn_006ef570_block* value ) :
+			m_value( value ? ( ::InterlockedIncrement( reinterpret_cast< LONG* >( value ) + 1 ), value ) : 0 )
+		{
+		}
+		SmartPtr( class tObject_006e3240& buffer );
+#endif
 		fn_006ef570_block* get() const { return m_value; }
 		~SmartPtr()
 		{

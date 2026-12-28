@@ -34,7 +34,7 @@ extern const char g_007b4be4;
 // MATCH-ONLY: the switch is for unsorted/fn_006F0000.cpp, which expands the copy constructor and
 // calls char_traits' move (0x006dcf50) out of line; unsorted/fn_006F1000.cpp calls it too, and the
 // copy (0x006dcf20).
-#ifdef FN_005DA180_STRING_FN_006F1000
+#if defined(FN_005DA180_STRING_FN_006F1000) || defined(FN_005DA180_STRING_FN_006EF000)
 char* fn_006dcf20(char* _X, const char* _Y, unsigned int _N);
 #endif
 #if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006F1000)
@@ -355,6 +355,18 @@ namespace std
 			if (((basic_string<char>*)this)->fn_005da180(_N, true))
 			{
 				Tr::copy(_Ptr, _S, _N);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+#endif
+#ifdef FN_005DA180_STRING_FN_006EF000
+		// MATCH-ONLY: assign( pointer, count ) as 0x006ef570 expands it, with _Grow and the copy called.
+		basic_string& _AssignCalls(const C* _S, unsigned int _N)
+		{
+			if (fn_005da180(_N, true))
+			{
+				fn_006dcf20(_Ptr, _S, _N);
 				_Eos(_N);
 			}
 			return (*this);

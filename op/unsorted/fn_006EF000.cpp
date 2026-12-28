@@ -8,6 +8,7 @@
 #define FN_005DA180_STRING_DEFAULT_CONSTRUCTOR	// MATCH-ONLY: for 0x006ef120
 #define FN_005DA180_STRING_FN_006EF000	// MATCH-ONLY: the string's constructors and destructor use _Tidy
 #define FN_006EE3D0_RESULT_FN_006E3570	// MATCH-ONLY: the result made from a buffer's block
+#define FN_006EF570_BLOCK_FN_006E3570	// MATCH-ONLY: the same for 0x006ef570
 #define _STRING_	// MATCH-ONLY: keeps out the library's <string>, which declares basic_string again
 #include "unsorted/fn_005da180_string.h"
 namespace std { typedef basic_string<unsigned short> wstring; }
@@ -17,12 +18,25 @@ namespace std { typedef basic_string<unsigned short> wstring; }
 #include "unsorted/fn_006eee00_owner.h"
 #include "unsorted/fn_006ef120_object.h"
 #include "unsorted/tObject_006e3240.h"
+#include "unsorted/fn_006eedf0_owner.h"
+#include "unsorted/fn_006ef570_block.h"
+
+int fn_006e4fe0( int a1 );	// defined in unsorted/fn_006E4000.cpp
 
 // MATCH-ONLY: the block 0x006e3570 returns, the same counted pointer under another name, is written
 // straight into the result: the hidden pointer to a returned object is passed as a first argument.
 inline fn_006ee3d0_result::fn_006ee3d0_result( tObject_006e3240& buffer )
 {
 	typedef void (tObject_006e3240::*iBlock)( fn_006ee3d0_result* );
+	typedef tRef_006e15b0 (tObject_006e3240::*iReturn)();
+	iBlock block = reinterpret_cast< iBlock >( static_cast< iReturn >( &tObject_006e3240::FUN_006e3570 ) );
+	( buffer.*block )( this );
+}
+
+// MATCH-ONLY: the same for the pointer 0x006ef570 returns.
+inline WONAPI::SmartPtr< fn_006ef570_block >::SmartPtr( tObject_006e3240& buffer )
+{
+	typedef void (tObject_006e3240::*iBlock)( WONAPI::SmartPtr< fn_006ef570_block >* );
 	typedef tRef_006e15b0 (tObject_006e3240::*iReturn)();
 	iBlock block = reinterpret_cast< iBlock >( static_cast< iReturn >( &tObject_006e3240::FUN_006e3570 ) );
 	( buffer.*block )( this );
@@ -112,6 +126,58 @@ fn_006ee3d0_result fn_006ef120_object::fn_006ef120( const unsigned char* data, i
 		}
 
 		pos += count;
+	}
+
+	return reinterpret_cast< tObject_006e3240& >( buffer );
+}
+
+// Decrypts what 0x006ef120 makes: the number of blocks and a pair of numbers for each. The bytes of a
+// block stand in front of their count, which is its last byte. The result is empty when no private key
+// is set, when bytes are missing or when a block cannot be decrypted.
+// HYPOTHESIS: this class and fn_006eed00_Object are one class under two names, as above.
+// FUNCTION: STARFLEETOP 0x006ef570
+WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void* data, unsigned long size )
+{
+	fn_006eed00_Object* self = reinterpret_cast< fn_006eed00_Object* >( this );
+	if ( !fn_006eedf0() )
+		return 0;
+
+	int length = size;
+	if ( length < 4 )
+		return 0;
+
+	int blocks = fn_006e4fe0( *(const int*)data );
+	int pos = 4;
+	length -= 4;
+	if ( length < blocks * self->m_0x19c * 2 - 4 )
+		return 0;
+
+	std::basic_string<char> first( self->m_0x19c, 0 );
+	std::basic_string<char> second( self->m_0x19c, 0 );
+	WONAPI::WriteBuffer buffer( 0 );
+	WONAPI::BigInteger firstNumber;
+	WONAPI::BigInteger secondNumber;
+	WONAPI::BigInteger result;
+	for ( int i = 0; i < blocks; i++ )
+	{
+		first._AssignCalls( (const char*)data + pos, self->m_0x19c );
+		pos += self->m_0x19c;
+		second._AssignCalls( (const char*)data + pos, self->m_0x19c );
+		pos += self->m_0x19c;
+
+		reinterpret_cast< fn_006eaa00_object& >( firstNumber ).fn_006eaf60( reinterpret_cast< const fn_006eaa30_string& >( first ) );
+		reinterpret_cast< fn_006eaa00_object& >( secondNumber ).fn_006eaf60( reinterpret_cast< const fn_006eaa30_string& >( second ) );
+		if ( !self->fn_006efff0( firstNumber, secondNumber, result ) )
+			return 0;
+
+		std::basic_string<char> block;
+		reinterpret_cast< fn_006eaa00_object& >( result ).fn_006ead60( reinterpret_cast< fn_006eaa30_string& >( block ) );
+		if ( block.size() == 0 )
+			return 0;
+		int count = (unsigned char)block.fn_006dc010_at( block.size() - 1 );
+		if ( count > self->m_0x19c - 3 )
+			return 0;
+		reinterpret_cast< tObject_006e3240& >( buffer ).FUN_006e33b0( block.c_str() + block.size() - count - 1, count );
 	}
 
 	return reinterpret_cast< tObject_006e3240& >( buffer );
