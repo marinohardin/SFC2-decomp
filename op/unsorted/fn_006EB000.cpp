@@ -43,6 +43,15 @@ void fn_006eb9b0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 // HYPOTHESIS: the last parameter's type; its callers here pass 1.
 void fn_006eba20( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, bool sign );
 
+// Sets the number to zero.
+// FUNCTION: STARFLEETOP 0x006eb040
+void fn_006eb040( fn_006eaa00_object* number )
+{
+	number->m_14[0] = 0;
+	number->m_1c = 0;
+	number->m_1a = 0;
+}
+
 // Sets the number to one.
 // FUNCTION: STARFLEETOP 0x006eb060
 void fn_006eb060( fn_006eaa00_object* number )
