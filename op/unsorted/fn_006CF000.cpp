@@ -34,7 +34,7 @@ struct fn_006cf310_string
 		if( _P != 0 )
 		{
 			--_P;
-			if( *_P == 0 )
+			if( *_P == 0 || *_P == std::string::_FROZEN )
 				allocator.deallocate( (char *)_P, _Res + 2 );
 			else
 				--*_P;
