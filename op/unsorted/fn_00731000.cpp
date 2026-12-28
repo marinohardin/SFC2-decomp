@@ -280,8 +280,7 @@ int __stdcall fn_00731450(char *pool, char **state)
 					int spins = 50;
 					while (!g_00c7fe7c)
 					{
-						void **busy = (void **)(pool + 0xc0);
-						if (*busy && poolTakeToken(busy))
+						if (*(void **)(pool + 0xc0) && poolTakeToken((void **)(pool + 0xc0)))
 							break;
 						if (!spins--)
 						{
@@ -369,19 +368,20 @@ int __fastcall fn_007315d0(char *pool, char **state, int mode, int resume)
 			break;
 		case 6:
 			if (state[0])
-			{
 				result = 0;
-				break;
+			else
+			{
+				state[0] = region;
+				*(long *)(state + 2) = 16;
+				*(long *)(state + 4) = fn_00734810(region);
+				state[3] = 0;
+				state[5] = 0;
+				state[6] = 0;
+				result = 1;
 			}
-			state[0] = region;
-			*(long *)(state + 2) = 16;
-			*(long *)(state + 4) = fn_00734810(region);
-			result = 1;
-			state[7] = entry;
-			state[3] = 0;
-			state[5] = 0;
-			state[6] = 0;
-			return result;
+			break;
+		default:
+			break;
 		}
 		if (result)
 		{
