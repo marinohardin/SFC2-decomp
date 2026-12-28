@@ -205,8 +205,22 @@ template<> std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short
 	_Init(std::_Locinfo());
 }
 
+// HYPOTHESIS: 0x007526a8 caches a wide character or marks the iterator as end.
+// FUNCTION: STARFLEETOP 0x007536ea
+template<> bool std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >::equal(const _Myt& other) const
+{
+	if (!_Got)
+		const_cast<_Myt*>(this)->_Peek();
+	if (!other._Got)
+		const_cast<_Myt&>(other)._Peek();
+	return (!_Sbuf && !other._Sbuf) || (_Sbuf && other._Sbuf);
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
+
+// MATCH-ONLY: emit equal outside the wide iterator's callers.
+template class std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >;
 
 // MATCH-ONLY: emit the time_put constructor for 0x0075367d.
 template class std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
