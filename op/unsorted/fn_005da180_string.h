@@ -28,6 +28,9 @@ char* fn_006dcf20(char* _X, const char* _Y, unsigned int _N);
 #if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_FN_006F1000)
 char* fn_006dcf50(char* _X, const char* _Y, unsigned int _N);
 #endif
+#ifdef FN_005DA180_STRING_FN_006F0000
+unsigned char* fn_006f2360(unsigned char* to, unsigned int count, const unsigned char& value);
+#endif
 
 namespace std
 {
@@ -86,6 +89,41 @@ namespace std
 			// The cast is to the class that 0x006f21b0 is claimed with.
 			((basic_string<char>*)this)->fn_006f21b0(_N, (char)_C);
 		}
+#ifdef FN_005DA180_STRING_FN_006F0000
+		// MATCH-ONLY: the two constructors as 0x006f0910 expands them, with _Tidy called; the first
+		// parameter only tells them from the others.
+		enum _TidyCalled { _tidyCalled };
+		basic_string(_TidyCalled, unsigned int _N, C _C, const A& _Alloc = A())
+			: _Al(_Alloc)
+		{
+			_Tidy(false);
+			unsigned char _Fill = _C;
+			if (fn_005da180(_N, true))
+			{
+				fn_006f2360((unsigned char*)_Ptr, _N, _Fill);
+				_Eos(_N);
+			}
+		}
+		basic_string(_TidyCalled, const basic_string& _X)
+			: _Al(_X._Al)
+		{
+			_Tidy(false);
+			fn_006dbde0(_X, 0, (unsigned int)-1);
+		}
+		// MATCH-ONLY: append( pointer, count ) as 0x006f0bf0 expands it, with _Grow called.
+		basic_string& _AppendCalls(const C* _S, unsigned int _M)
+		{
+			if ((unsigned int)-1 - _Len <= _M)
+				_Xlen();
+			unsigned int _N;
+			if (0 < _M && fn_005da180(_N = _Len + _M, false))
+			{
+				_CopyExpanded(_Ptr + _Len, _S, _M);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+#endif
 #if defined(FN_005DA180_STRING_FN_006F0000) || defined(FN_005DA180_STRING_COPY_CONSTRUCTOR)
 		// The casts are to the class that 0x006dbde0 is called with.
 		basic_string(const basic_string& _X)
