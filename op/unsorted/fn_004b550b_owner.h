@@ -12,6 +12,8 @@
 #include "unsorted/tValueI.h"
 
 class tArea3Panel;
+class tArea5Schematic;
+class tArea7Schematic;
 class tVisObject;
 class fn_004d3ef7_object;
 
@@ -61,7 +63,8 @@ public:
 	void fn_004b550b();
 	// HYPOTHESIS: a member; 0x004bc197 calls it on the same object just before 0x004b550b.
 	void fn_004b5513();
-	void fn_004b4482();
+	bool fn_004b4482();
+	void fn_004b49d6();
 	bool fn_004b52fe();
 	void fn_004b54e2();
 	void fn_004b5623();
@@ -76,13 +79,12 @@ public:
 	char	pad00[0x4];
 	bool	m_04;
 	char	pad05[0x3];
-	// HYPOTHESIS: m_08, m_10 and m_14 are panels of area 3 and m_0c the one of area 6: 0x004b4482,
-	// next to the destructor, names the controls of both, the destructor deletes all four through
-	// slot 0, and 0x004b52fe calls m_0c's slot 2 with no argument, as only tArea6Panel's takes none.
-	// m_08 is the panel shown; the destructor clears it when it is m_14.
+	// 0x004b4482 makes m_0c and m_10; the destructor deletes all four through slot 0.
+	// HYPOTHESIS: m_08 and m_14 are panels of area 3. m_08 is the panel shown; the destructor
+	// clears it when it is m_14.
 	tArea3Panel	*m_08;
-	tArea6Panel	*m_0c;
-	tArea3Panel	*m_10;
+	tArea5Schematic	*m_0c;
+	tArea7Schematic	*m_10;
 	tArea3Panel	*m_14;
 	char	m_18[0x50];		// a control name; the destructor unregisters it when m_68 is set
 	int		m_68;
@@ -96,7 +98,7 @@ public:
 	int		m_b4;
 	double	m_b8;
 	double	m_c0;
-	char	padc8[0x8];
+	double	m_c8;		// HYPOTHESIS: the time m_c0 counts from (0x004b49d6)
 	double	m_d0;
 	int		m_d8;
 	int		m_dc;
@@ -108,8 +110,9 @@ public:
 	fn_005d80e0_Object	*m_f4;
 	fn_005d80e0_Object	*m_f8;
 	// HYPOTHESIS: volatile, as m_10c: the constructor clears these two with a plain store, in
-	// order, and every other flag with a read-modify-write.
-	volatile bool	m_fc;
+	// order, and every other flag with a read-modify-write. m_fc is an iTruth: 0x004b49d6 gathers
+	// six answers into it with byte-wide ors, which VC6 does not make for a bool.
+	volatile iTruth	m_fc;
 	bool	m_fd;
 	char	padfe[0x2];
 	int		m_100;		// HYPOTHESIS: a flag, from 0x004b5737

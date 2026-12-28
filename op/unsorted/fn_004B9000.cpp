@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "Source/entity/entity_physical.h"
 #include "Tiger/tcrandsequence.h"
+#include "unsorted/fn_00432316_owner.h"
 #include "unsorted/fn_0043240d_owner.h"
 #include "unsorted/fn_0043242e_owner.h"
 #include "unsorted/fn_0046aa46_view.h"
@@ -18,7 +19,6 @@
 #include "unsorted/tState_Tactical.h"
 
 int fn_0046abc5();
-unsigned long fn_00432316();
 
 void __fastcall fn_004ab4c3(int *self, int unused, int *other);
 void __fastcall fn_004afa4e(void *self, int, const tPoint4 *head, int a, int b, int c);
@@ -166,20 +166,6 @@ int __fastcall fn_004b94dc(void *self)
 	return *(int *)((char *)self + 0x88);
 }
 
-// MATCH-ONLY: 0x00432316 is recorded as a free function, as its other callers use it; the original
-// loads the network control into ecx for the call, as for a member.
-typedef unsigned long (tNetControl::*tNetTime)();
-static inline tNetTime NetTime( unsigned long (*function)() )
-{
-	union
-	{
-		unsigned long (*function)();
-		tNetTime member;
-	} time;
-	time.function = function;
-	return time.member;
-}
-
 namespace tState_Namespace_Tactical
 {
 
@@ -191,12 +177,10 @@ static inline bool InlineIsEmpty(const RECT &rect)
 
 // Draws the network times, one number a line: the network time scaled by the setting, the two
 // values the network control's object reports, and the differences between them.
-// HYPOTHESIS: the third number's conversion: the original finishes it (__ftol) before it pushes
-// _itoa's other two arguments, this build pushes them first; everything else is the same.
 // FUNCTION: STARFLEETOP 0x004b94e3
 void tState_Tactical::fn_004b94e3(tGLSurface *surface, int param_2)
 {
-	double now = (gNetControl.*NetTime(fn_00432316))();
+	double now = ((fn_00432316_owner *)&gNetControl)->fn_00432316();
 	unsigned long value = (unsigned long)(param_2 * (now * 0.001));
 	tGLDC dc;
 	dc.mSetSurface(surface);
@@ -223,9 +207,8 @@ void tState_Tactical::fn_004b94e3(tGLSurface *surface, int param_2)
 	fn_004b71af((int *)&rect);
 	dc.mTextOut(rect.left, rect.top, text, -1, 1);
 
-	double difference = value - now;
-	value -= now;
-	_itoa(value, text, 10);
+	unsigned long difference = (unsigned long)(value - now);
+	_itoa(difference, text, 10);
 	fn_004b7161(text, &rect);
 	rect.left += 0x2ee;
 	rect.right += 0x2ee;
@@ -234,8 +217,8 @@ void tState_Tactical::fn_004b94e3(tGLSurface *surface, int param_2)
 	fn_004b71af((int *)&rect);
 	dc.mTextOut(rect.left, rect.top, text, -1, 1);
 
-	value = ((fn_0043242e_owner *)&gNetControl)->fn_0043242e();
-	_itoa(value, text, 10);
+	unsigned long delay = ((fn_0043242e_owner *)&gNetControl)->fn_0043242e();
+	_itoa(delay, text, 10);
 	fn_004b7161(text, &rect);
 	rect.left += 0x2ee;
 	rect.right += 0x2ee;
@@ -244,7 +227,7 @@ void tState_Tactical::fn_004b94e3(tGLSurface *surface, int param_2)
 	fn_004b71af((int *)&rect);
 	dc.mTextOut(rect.left, rect.top, text, -1, 1);
 
-	value = (unsigned long)(difference - ((fn_0043242e_owner *)&gNetControl)->fn_0043242e());
+	value = (unsigned long)(value - now - ((fn_0043242e_owner *)&gNetControl)->fn_0043242e());
 	_itoa(value, text, 10);
 	fn_004b7161(text, &rect);
 	rect.left += 0x2ee;

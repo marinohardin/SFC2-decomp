@@ -6,6 +6,7 @@
 #include "unsorted/fn_004b550b_owner.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tArea5Schematic.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tVisObject.h"
 

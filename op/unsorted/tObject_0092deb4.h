@@ -164,7 +164,13 @@ public:
 	virtual void vfunction110();
 	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
 	virtual void vfunction112(int player, unsigned int index, int id, tString *className, tString *name);	// HYPOTHESIS: 0x00472d0e passes the members of a ship's entry.
+	// HYPOTHESIS: 0x004b49d6 passes a ship of the entity list.
+	// MATCH-ONLY: only its unit sets the switch.
+#if defined( fn_004B4000_cpp )
+	virtual void vfunction113(class tEntity *ship);
+#else
 	virtual void vfunction113();
+#endif
 	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
