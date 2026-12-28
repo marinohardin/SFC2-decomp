@@ -26,13 +26,20 @@ template<> inline std::filebuf* std::filebuf::close()
 }
 
 // MATCH-ONLY: as above, for the library's ios::init.
-// HYPOTHESIS: the original calls the library's own init and locale constructor; the copies at
-// 0x004043de and 0x00404184 are claimed under other names, which keeps 0x0070b740 short of exact.
 #include "unsorted/fn_004043de_Ios.h"
 
 template<> inline void std::basic_ios< char, std::char_traits< char > >::init( std::streambuf* _S, bool _Isstd )
 {
 	( (fn_004043de_Ios *)this )->fn_004043de( _S, _Isstd );
+}
+
+// MATCH-ONLY: the library's ostream constructor, which calls init. CreateFileA expands it, and only
+// one call deep does VC6 push init's arguments where the original does, so the forwarder above does
+// not serve. The virtual base is found through the vbtable by hand: a cast to it adds a null test.
+template<> inline std::basic_ostream< char, std::char_traits< char > >::basic_ostream( std::streambuf* _S, bool _Isstd, bool _Doinit )
+{
+	if( _Doinit )
+		( (fn_004043de_Ios *)( (char *)this + ( *(int **)this )[1] ) )->fn_004043de( _S, _Isstd );
 }
 
 // The four bytes every database file starts with.
@@ -71,17 +78,21 @@ tStreamDatabaseStorage::~tStreamDatabaseStorage()
 	ReleaseObjectsFromMemory();
 }
 
+// HYPOTHESIS: an inline accessor, whose name and class are not known: with the typeid written in
+// operator<< itself VC6 loads the object into another register.
+inline const type_info& fn_0070b080_type( const tStreamDatabaseStorage::tBlock& block )
+{
+	return typeid( *block.field_20 );
+}
+
 // Writes the object's type name, then the object.
 // MATCH-ONLY: defined here, not in address order: as the first function of the file VC6 writes its
 // epilogue out twice. The original's file has operator>> (0x0070ac90) before it; once that is
 // written here, this moves back above the destructor.
-// HYPOTHESIS: 95.61%; only the choice among eax, ecx and edx differs, from the first load of the
-// object on, and the order of a few stores and loads with it. The accessor in the second place too
-// makes the string's _Eos a call; the plain member in the first keeps the block in ebx.
 // FUNCTION: STARFLEETOP 0x0070b080
 nDataStore::tOutput& operator<<( nDataStore::tOutput& output, tStreamDatabaseStorage::tBlock& block )
 {
-	std::string name = typeid( *block.fn_0070b630_get20() ).raw_name();
+	std::string name = fn_0070b080_type( block ).raw_name();
 
 	output << name << *block.field_20;
 
