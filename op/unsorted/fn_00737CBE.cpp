@@ -135,3 +135,17 @@ const int* fn_00737e2b(char* object, const int* locator, const char* source, int
 	}
 	return 0;
 }
+
+// HYPOTHESIS: the caller passes a three-word member displacement from its RTTI.
+// FUNCTION: STARFLEETOP 0x00737f63
+int fn_00737f63(char* object, const int* offsets)
+{
+	int delta = 0;
+	if (offsets[1] >= 0)
+	{
+		delta = offsets[1];
+		char* table = *(char**)(object + delta);
+		delta += *(int*)(table + offsets[2]);
+	}
+	return offsets[0] + delta;
+}
