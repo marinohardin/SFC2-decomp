@@ -17,6 +17,8 @@ extern int g_0091a1e0;
 class tTacticalSubState : public tSState
 {
 public:
+	// Inlined at 0x004bc9c7.
+	tTacticalSubState() { ((fn_004bc976_Node *)this)->fn_0040c78e((fn_004bc976_Node **)&g_0091a1e0); }
 	virtual ~tTacticalSubState();
 };
 

@@ -4,10 +4,12 @@
 #ifndef tSState_h
 #define tSState_h 1
 
-// HYPOTHESIS: only the destructor is declared; tStandardTacticalSubState's destructor inlines it.
+// HYPOTHESIS: no member is declared; the constructor (inlined at 0x004bc9c7) clears the word at +4,
+// the link of the list node (unsorted/fn_004bc976_Node.h).
 class tSState
 {
 public:
+	tSState() { ( (int *)this )[ 1 ] = 0; }
 	virtual ~tSState();
 };
 
