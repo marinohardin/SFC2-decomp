@@ -22,6 +22,7 @@ inline tOptex::tGuard::~tGuard()
 
 // The copy unsorted/fn_00402000.cpp defines (0x00402d42).
 template<> std::vector<std::string>::~vector();
+#include "unsorted/fn_005fb1c2_map.h"
 // The copies unsorted/fn_005FB000.cpp defines (0x005fb124, 0x005fb06b).
 template<> std::vector<std::string>::iterator std::vector<std::string>::insert( iterator _P, const std::string& _X );
 template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::operator[]( const int& _Kv );

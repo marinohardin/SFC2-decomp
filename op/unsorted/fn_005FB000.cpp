@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "unsorted/fn_005fb14e_tree.h"
+#include "unsorted/fn_005fb1c2_map.h"
 #include "unsorted/fn_0045cabb_map.h"
 #include "unsorted/fn_005fb3df_tree.h"
 
@@ -64,15 +65,15 @@ template<> std::vector<std::string>::iterator std::vector<std::string>::insert( 
 
 // 0x005fb14e, the range erase of the tree keyed by a string, is in unsorted/fn_005fb14e_tree.h.
 
-// The game's out-of-line copy of the library's std::map insert, for the map of two 4-byte types.
-// HYPOTHESIS: the map is the one of 0x005fb00a; 0x0057f946 is its tree's insert.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// FUNCTION: STARFLEETOP 0x005fb1c2
-template<> std::map<int, int>::_Pairib std::map<int, int>::insert( const value_type& _X )
-{
-	_Imp::_Pairib _Ans = _Tr.insert( _X );
-	return ( _Pairib( _Ans.first, _Ans.second ) );
-}
+// 0x005fb1c2, the insert of the map of two 4-byte types, is in unsorted/fn_005fb1c2_map.h.
+
+
+
+
+
+
+
+
 
 // The game's out-of-line copy of the library's tree range erase, for the map of two 4-byte types.
 // HYPOTHESIS: the tree is the one of 0x005fb033, whose destructor calls this; 0x005fb3af is its _Erase.
