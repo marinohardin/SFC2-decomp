@@ -46,6 +46,14 @@ template<> void std::basic_streambuf<unsigned short, std::char_traits<unsigned s
 	*_IPnext += amount;
 }
 
+// HYPOTHESIS: the pointer returned to 0x0074deb8 precedes the two-byte advance.
+// FUNCTION: STARFLEETOP 0x0074e48d
+template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::_Pninc()
+{
+	--*_IPcnt;
+	return (*_IPnext)++;
+}
+
 // MATCH-ONLY: never called. Require the four buffer accessors above
 // without instantiating unrelated stream operations.
 struct fn_0074e444_use : std::wstreambuf
