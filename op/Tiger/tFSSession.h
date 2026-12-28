@@ -149,6 +149,14 @@ public:
 class twFileSystemPart: public tgFileSystemPart
 {
 public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+	virtual iTruth mIsReady( void );
+	virtual void mActivate( void );
+	virtual void mDeactivate( void );
+#endif
 	twFileSystemPart();
 	virtual ~twFileSystemPart();
 

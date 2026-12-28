@@ -17,6 +17,11 @@ template <class T> class tStandardMemoryArray;
 class tAudioFileInfoPart : public tPart
 {
 public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+#endif
     // GenAbstractBinding(tAudioFileInfoPart) written out: Test_tAudioFileInfoPart has its own address in the exe.
     static tAudioFileInfoPart *Search_tAudioFileInfoPart( void )
     {

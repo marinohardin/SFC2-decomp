@@ -35,6 +35,13 @@ typedef char twMemoryBlock_size_is_0x20[ sizeof( twMemoryBlock ) == 0x20 ? 1 : -
 class twMemoryPart : public tMemoryPart
 {
 public:
+#ifdef PART_GLOBAL_OBJECT
+	// MATCH-ONLY: tPart's virtuals, declared only in a unit that defines a global object
+	// of the class.
+	virtual iTruth mIsValid( void );
+	virtual iTruth mIsReady( void );
+	virtual void mActivate( void );
+#endif
 #ifdef TWMEMORYPART_DESTRUCTOR
 	// MATCH-ONLY: declared only in the unit that defines it, as one more declaration here
 	// changes the load order in twmemory.cpp.
