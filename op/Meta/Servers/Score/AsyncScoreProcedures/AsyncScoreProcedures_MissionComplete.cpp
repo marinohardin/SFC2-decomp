@@ -110,6 +110,157 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cb25( const nDataStore::tBu
 	field_1c->fn_00714020( tAddressMgr::Instance()->GetCharacterRelayAddress().Get(), 9, &request );
 }
 
+#include "Source/entity/entity_physical.h"	// tPhysicalEntity, whose name 0x00413c68 has
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_00585e3e_owner.h"
+#include "unsorted/fn_005a325d_owner.h"
+#include "unsorted/fn_005a506d_owner.h"
+#include "unsorted/fn_005a616c_class.h"
+#include "unsorted/fn_005cefe0_owner.h"
+#include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
+#include "unsorted/nStoredProcedureArguments__tUpdateCharactersRequest.h"
+#include "unsorted/nSwitch__tUniqueName.h"
+#include "unsorted/tClientCharacter.h"	// tObject_00543551, whose name 0x0054a61d and 0x0054a8c8 have
+#include "unsorted/tIdiom.h"
+#include "unsorted/tTeamMissionCompleteResults.h"
+
+// Defined in unsorted/fn_00551F45.cpp.
+template<> std::vector< tServCharacter >& std::vector< tServCharacter >::operator=( const std::vector< tServCharacter >& _X );
+// The mission relay's name, in unsorted/fn_0059C7C4.cpp.
+extern std::string g_00c387f8;
+// Defined below.
+long __stdcall fn_0059e71f(long rank);
+double __stdcall fn_0059e7f6(double x, double scale);
+
+// The callback for the characters of the teams: gives each its prestige, rank and medals from its
+// team's result, rates the characters against each other when field_a8 is set, and writes them back.
+// HYPOTHESIS: the elements of the results' vector are tTeamMissionCompleteResults (the same size,
+// and the identifier at +0x10); what its scalars mean is read from their use here.
+// MATCH-ONLY: the casts call folded or shared functions under the names the symbol table has.
+// MATCH-ONLY: 0x0059e71f and 0x0059e7f6 are members (the original loads ecx with this for each call),
+// but they are claimed as free __stdcall functions; the unions call them as members under the names
+// they are claimed by. Once they are claimed as members the unions go.
+// FUNCTION: STARFLEETOP 0x0059cf14
+void nAsyncScoreProcedures::tMissionComplete::fn_0059cf14( const nDataStore::tBuffer* pBuffer )
+{
+	nStoredProcedureArguments::tGetCharactersRequest::tGetCharactersResponse response( 0 );
+	nDataStore::tInput input( pBuffer );
+	input >> response;
+	field_ac = (const std::vector< tServCharacter >&)( (tMetaClientMapQueue&)response ).fn_0058c2e1();
+	if( !( field_ac.size() > 0 ) )
+#line 164
+		throw nException::tBaseException( "Could not get character(s) for update (mission complete)", __FILE__, __LINE__ );
+#line 154
+
+	if( field_a8 )
+	{
+		fn_00404e8a( nLog::info, field_44 ) << "Updating character and AI teams" << nLog::report;
+		fn_00404e8a( nLog::info, field_44 ) << "=========== TEAMS ===========" << nLog::report;
+		for( tTeamMissionCompleteResults* team = (tTeamMissionCompleteResults*)field_58.m_20.begin(); team != (tTeamMissionCompleteResults*)field_58.m_20.end(); ++team )
+			fn_00404e8a( nLog::info, field_44 ) << "Team Slot: " << (long)team->field_0xc << " ID: " << (int32u)( (nException::tBaseException&)team->field_0x10 ).tBaseException::GetFile() << nLog::report;
+	}
+	else
+		fn_00404e8a( nLog::info, field_44 ) << "Updating character" << nLog::report;
+
+	for( tTeamMissionCompleteResults* team = (tTeamMissionCompleteResults*)field_58.m_20.begin(); team != (tTeamMissionCompleteResults*)field_58.m_20.end(); ++team )
+	{
+		std::vector< tServCharacter >::iterator character;
+		for( character = field_ac.begin(); character != field_ac.end(); ++character )
+		{
+			if( character->GetID() == team->field_0x10 )
+				break;
+		}
+		if( character == field_ac.end() )
+			continue;
+		if( field_a8 && character->GetID() != field_88 && character->fn_0054340c() )
+			continue;
+
+		( (fn_005430ad_owner*)character )->fn_0054360a();
+		( (fn_005430ad_owner*)character )->fn_00543bdd( false );
+
+		if( team->field_0x4c != 0 )
+		{
+			if( team->field_0x4c == -1 )
+			{
+				( (fn_005430ad_owner*)character )->fn_00543b68( "" );
+				( (fn_005430ad_owner*)character )->fn_00543b31( 0 );
+			}
+			else
+			{
+				( (fn_005430ad_owner*)character )->fn_00543b68( team->field_0x3c );
+				( (fn_005430ad_owner*)character )->fn_00543b31( team->field_0x4c );
+			}
+		}
+
+		int missionPrestige = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4173();
+		int earned = team->field_0x34 + team->field_0x38 + missionPrestige;
+		int oldPrestige = ( (tObject_00543551*)character )->fn_0054a8c8();
+		int prestige = earned + oldPrestige;
+		prestige = 0 > prestige ? 0 : prestige;
+		( (fn_005430ad_owner*)character )->fn_005439e4( prestige );
+
+		int oldTotal = ( (tObject_00543551*)character )->fn_0054a61d();
+		int oldRank = fn_0059e793( oldTotal );
+		int total = earned + oldTotal;
+		total = 0 > total ? 0 : total;
+		( (fn_005430ad_owner*)character )->fn_005439f3( total );
+
+		int newRank = fn_0059e793( ( (tObject_00543551*)character )->fn_0054a61d() );
+		if( newRank != oldRank )
+		{
+			( (fn_005430ad_owner*)character )->fn_00543720( newRank );
+			std::string rankName = fn_0059e496( ( (tPhysicalEntity*)character )->tPhysicalEntity::vfunction34() );
+			int bonus = 0;
+			if( newRank > oldRank )
+			{
+				union { long ( __stdcall* claimed )( long ); long ( tMissionComplete::* member )( long ); } rankBonus = { ::fn_0059e71f };
+				bonus = ( this->*rankBonus.member )( newRank );
+				tIdiom news = ( (fn_005a506d_owner*)( (fn_005a325d_owner*)field_54 )->fn_005a325d() )->fn_005a4eac( ( (fn_005430ad_owner*)character )->fn_00543459(), rankName, bonus );
+				fn_005a616c_class().fn_005a61c0( news, 0, 3, 3, 0 );
+				fn_005cefe0_owner().fn_005cef7e( news.fn_005d392a( 0 ), character->GetID(), 1, 0 );
+			}
+			fn_0059efe8( character->GetID(), newRank );
+			( (fn_005430ad_owner*)character )->fn_005439e4( prestige + bonus );
+		}
+
+		if( team->field_0x50 != 0 )
+			fn_0059edcc( character->GetID(), team->field_0x50 );
+		( (fn_005430ad_owner*)character )->fn_00543a11( fn_0059e81b( team->field_0x30 ) );
+
+		long eventID = team->field_0x54;
+		if( eventID != 0 )
+		{
+			nStoredProcedureArguments::tDisplayCampaignEvent event( eventID, ( (fn_005430ad_owner*)character )->fn_005434a3() );
+			tSmartPtr< nSwitch::tAddress > address = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c387f8, ( (fn_005430ad_owner*)character )->fn_005433a7() ) );
+			field_1c->fn_00714020( address.Get(), 7, &event );
+		}
+	}
+
+	if( field_a8 )
+	{
+		for( std::vector< tServCharacter >::iterator i = field_ac.begin(); i != field_ac.end(); ++i )
+		{
+			for( std::vector< tServCharacter >::iterator j = field_ac.begin(); j != field_ac.end(); ++j )
+			{
+				if( !( i->GetID() == j->GetID() ) )
+				{
+					int otherRating = ( (fn_005430ad_owner*)j )->fn_0054349c();
+					int difference = otherRating - ( (fn_005430ad_owner*)i )->fn_0054349c();
+					union { double ( __stdcall* claimed )( double, double ); double ( tMissionComplete::* member )( double, double ); } curve = { ::fn_0059e7f6 };
+					double expected = ( this->*curve.member )( difference, ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4238() );
+					double factor = ( (fn_00585e3e_owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_00585e3e();
+					( (fn_005430ad_owner*)i )->fn_00543bab( (int)( ( ( (fn_005430ad_owner*)i )->fn_005434aa() - expected ) * factor ) );
+				}
+			}
+		}
+	}
+
+	nStoredProcedureArguments::tUpdateCharactersRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 4 ) );
+	fn_00719050();
+	request.fn_00553ba5( field_ac );
+	field_1c->fn_00714020( ( (tAddressMgr*)fn_005d27f1() )->GetCharacterRelayAddress().Get(), 10, &request );
+}
+
 // The callback for the characters written back: drops those that pass the test 0x0054340c and are
 // not field_88, hands the rest on and, when field_a8 is set, asks for the political tension matrix.
 // MATCH-ONLY: the check is validate() written out, because its text names the member
@@ -126,7 +277,7 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d5a8( const nDataStore::tBu
 	{
 #line 370
 		nException::tValidationFailed failed( "fUpdateCharactersResponse.GetResult() == nSwitch::tResponse::kSuccess", __FILE__, __LINE__ );
-#line 131
+#line 281
 		failed.ReportException();
 	}
 	if( field_460.GetResult() != nSwitch::tResponse::kSuccess )
@@ -199,7 +350,7 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 	input >> response;
 #line 468
 	validate( response.GetResult() == nSwitch::tResponse::kSuccess );
-#line 204
+#line 354
 	vfunction3();
 	fn_0059ec64();
 	if( field_a8 )
@@ -300,7 +451,7 @@ float nAsyncScoreProcedures::tMissionComplete::fn_0059e81b( int level )
 	{
 #line 880
 		nException::tValidationFailed failed( "fpDataValidatorS->GetSettings().GetVictoryLevelIndxs().size() > level", __FILE__, __LINE__ );
-#line 303
+#line 455
 		failed.ReportException();
 	}
 	return (*(std::vector<float>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A426f())[level];
