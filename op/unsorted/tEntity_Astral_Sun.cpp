@@ -89,3 +89,50 @@ void fn_004110ee()
 	}
 	g_008e0958 = true;
 }
+
+#include "unsorted/tApp3dBase.h"
+
+extern float g_0092f61c;	// HYPOTHESIS: the effects' clock
+extern tMatrix gMatrix_0092f5b8;
+extern tMatrix gMatrix_008e08c8;
+extern float g_008e0918[4][4];	// HYPOTHESIS: a set of texture coordinates for each of the 4 frames in a texture
+extern const float g_00795f80;	// half the width of the sun
+
+// Draws the sun as a quad that faces the camera, with one of 16 frames held in four textures.
+// FUNCTION: STARFLEETOP 0x00411166
+void tEntity_Astral_Sun::vfunction4(tObject_00413ac3_arg *aObject)
+{
+	fn_004110ee();
+	tView3D *view = (tView3D *)aObject;	// HYPOTHESIS: the argument is the 3D view (the slots called are tView3D's)
+	view->mSetCameraMtx(gMatrix_008e08c8);
+	view->mSetModelMtx(gMatrix_008e08c8);
+	unsigned char blend = view->mEnableGlobalBlend(1);
+	unsigned int shade = view->mSetShadeMode(3);
+	unsigned int cull = view->mSetCullMode(0);
+
+	float time = g_0092f61c * 0.8f;
+	time -= (int)time;
+	if (time > 1.0f)
+		time = 1.0f;
+	int frame = (int)(time * 16.0f) & 3;
+	tPoint3 pos = fCurrPos;
+	gMatrix_0092f5b8.mTransform(pos);
+
+	view->mPrimitiveTexID((&g_0083c024)[(int)(time * 4.0f)]);
+	view->mVtxColor(1.0f, 1.0f, 1.0f);
+	view->mBeginPrimitive((ePrimitiveType)7);
+	view->mVtxTexCoord(g_008e0918[frame][0], g_008e0918[frame][3]);
+	view->mVtxCoord(pos.x - g_00795f80, pos.y - g_00795f80, pos.z);
+	view->mVtxTexCoord(g_008e0918[frame][2], g_008e0918[frame][3]);
+	view->mVtxCoord(pos.x + g_00795f80, pos.y - g_00795f80, pos.z);
+	view->mVtxTexCoord(g_008e0918[frame][2], g_008e0918[frame][1]);
+	view->mVtxCoord(pos.x + g_00795f80, pos.y + g_00795f80, pos.z);
+	view->mVtxTexCoord(g_008e0918[frame][0], g_008e0918[frame][1]);
+	view->mVtxCoord(pos.x - g_00795f80, pos.y + g_00795f80, pos.z);
+	view->mEndPrimitive();
+
+	view->mEnableGlobalBlend(blend);
+	view->mSetCullMode(cull);
+	view->mSetShadeMode(shade);
+	view->mSetCameraMtx(gMatrix_0092f5b8);
+}
