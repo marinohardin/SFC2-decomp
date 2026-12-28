@@ -6,6 +6,8 @@
 
 #include "unsorted/tBaseWeapon.h"
 
+class tEntityShip;
+
 // tESG2 derives from tBaseWeapon (RTTI; the constructor 0x004dc297 calls tBaseWeapon's
 // 0x004d70eb and the destructor 0x004dc39e calls ~tBaseWeapon 0x004d73a1); tShipSystemsExt's
 // 0x0044cb6f casts a weapon to it with dynamic_cast.
@@ -60,6 +62,8 @@ public:
     int fn_004dcdde(int param_1, int param_2);
     void fn_004dd269();
     void fn_004dd3cb(int aIndex);
+    // HYPOTHESIS: the return type; 0x004dda82 ignores the result.
+    void fn_004dd451(tEntityShip* param_1, tEntity* param_2, float param_3, float param_4, int* param_5);
     // HYPOTHESIS: the return and argument types, from the call in 0x004dd3cb.
     int fn_004dda82(int param_1, float param_2);
     // HYPOTHESIS: a count 0x0044cb6f sums over the ship's ESGs.

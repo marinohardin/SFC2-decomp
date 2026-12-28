@@ -8,11 +8,12 @@
 #include "unsorted/tPushToggle.h"	// tPushBtn
 
 // The destructor (0x004c9ced) stores both vftables and jumps to tPushBtn's (0x004c7e67).
-// HYPOTHESIS: no members of its own (object size 0x178, tPushBtn's); the constructor is not
-// identified.
+// HYPOTHESIS: no members of its own (object size 0x178, tPushBtn's); the constructor is inline
+// in the factory.
 class tMouseOverBtn : public tPushBtn
 {
 public:
+	tMouseOverBtn() {}
 	virtual ~tMouseOverBtn();	// 0x004c9ced; the deleting form is 0x004c9cd1
 	// 0x004c9bf9: the event handler; tests the flags at +0x40 and +0xe0 and ends in tControl's
 	// (0x00685c80).

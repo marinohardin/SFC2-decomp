@@ -7,18 +7,72 @@
 
 #include "unsorted/tHelpWinMgr_SFC.h"
 
-// HYPOTHESIS: the object at 0x00c690d0; its class is not known here. Its +0x60 holds the
-// object whose rectangle (+0x34) the help frame is kept inside.
-class fn_004c59f9_Owner
-{
-public:
-    unsigned char field_00[ 0x60 ];
-    tObjBase *field_60;
-};
+// The class is in unsorted/fn_004c59f9_Owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_004c59f9_Owner.h"
+
+
+
+
+
+
 
 extern fn_004c59f9_Owner *g_00c690d0;
 
 #include "unsorted/tSurface.h"
+
+void fn_004c5960( tSurface *surface, const tRect *rect, int color, const tRect *clip );
+void fn_004c59ab( tSurface *surface, const tRect *rect, int color, const tRect *clip );
+void fn_004c7943( tSurface *surface, tRect *rect, int a, const tRect *area );
+
+// The frame's border: two bevelled edges with three plain lines between them, each one pixel
+// further in, then a black line and the filled page.
+// FUNCTION: STARFLEETOP 0x004c57d4
+void tHelpWinMgr_SFC::tFrame::vfunction8( const tRect *area )
+{
+    tRect rect( field_34 );
+    fn_004c5960( field_14, &rect, 0x6318, area );
+    fn_004c59ab( field_14, &rect, 0, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    fn_004c5960( field_14, &rect, 0x7fff, area );
+    fn_004c59ab( field_14, &rect, 0x4210, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    fn_004c7943( field_14, &rect, 0x6318, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    fn_004c7943( field_14, &rect, 0x6318, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    fn_004c7943( field_14, &rect, 0x6318, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    fn_004c5960( field_14, &rect, 0x4210, area );
+    fn_004c59ab( field_14, &rect, 0x7fff, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    fn_004c5960( field_14, &rect, 0, area );
+    fn_004c59ab( field_14, &rect, 0, area );
+    rect.left++;
+    rect.right--;
+    rect.top++;
+    rect.bottom--;
+    field_14->fn_00675470( 0x7fff, &rect, 0, 1, 0 );
+    if ( field_60 )
+        field_60->vfunction8( area );
+}
 
 // HYPOTHESIS: the frame's drawing method calls this pair of helpers with the
 // surface, the border rectangle, the line colour and the clipping rectangle.

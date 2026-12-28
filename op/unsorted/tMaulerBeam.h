@@ -33,6 +33,8 @@ public:
 	virtual int vfunction136(char param_1);
 	// HYPOTHESIS: returns the damage of a shot, as tFusionCannon's 0x004def3d does.
 	int fn_004e181f();
+	// The damage a full shot would do at the target's present range, or 0 without a target.
+	int fn_004e1a60();
 	// HYPOTHESIS: called on this with the float returned by fn_004d786e.
 	void fn_004e1ae2(float param_1);
 

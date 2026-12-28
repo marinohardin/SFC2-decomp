@@ -8,6 +8,11 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tA3WeaponButton.h"
+#include "unsorted/t_004ce194.h"
+#include "unsorted/tValueI.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tstringtag.h"
+#include "Tiger/tFormatStr.h"
 #include <string.h>
 
 class fn_004d3609_record;
@@ -25,6 +30,19 @@ extern fn_0040a621_List g_008949a0;
 extern const char *g_0084fdcc[25];
 extern const char *g_0084fe78[4];
 extern const char *g_00850040[];
+// HYPOTHESIS: the names tShipSpecs+0x138 is looked up in; the index goes to control 0x10000.
+extern const char *g_00854fec[8];
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
+void fn_004cbe85( const char *spec, int index, const char *name, long value, tString &result );
+void fn_004cbf66( const char *spec, int index, const char *name, float value, tString &result );
+long fn_004d33a8( long arg1, long arg2 );
+// The values bound to "ShipIndex", "VariantText", "VesselStats", "VesselName" and the six shields.
+extern tValue<long> g_009257e8;
+extern tValueI< tString > g_009257a8;
+extern tValueI< tString > g_00925768;
+extern tValueI< tString > g_00925728;
+extern tValueI< tString > g_00925548[6];
 
 // Lists the vessels of a race and hull class, those of race 0 when it has none, and shows the first.
 // FUNCTION: STARFLEETOP 0x004cd1db
@@ -217,5 +235,182 @@ void tShipUI::fn_004cd48a( int a )
 				}
 			}
 		}
+	}
+}
+
+// Shows the name, class and variant of the current vessel of the list and its statistics as text.
+// FUNCTION: STARFLEETOP 0x004cd739
+void tShipUI::fn_004cd739()
+{
+	if( m_1100 )
+	{
+		tShipSpecs specs;
+		if( !g_008949a0.fn_0040a621( m_0c[m_100c].m_pad, &specs ) )
+			return;
+
+		tString text;
+		tFormatStr format;
+		format.mTag( "designation", m_0c[m_100c].m_pad + 2 );
+		text = specs.m_238;
+		tString name( text );
+		if( name.mStrLen() > 15 )
+			name.mEndStrAt( 15 );
+		int index = 0;
+		if( name == "Battlecruiser (" )
+		{
+			if( text.find( "Bismarck" ) != -1 )
+				index = 1;
+			else if( text.find( "New Jersey" ) != -1 )
+				index = 2;
+		}
+		else if( name == "Battle Destroye" )
+		{
+			if( text.find( "Leader" ) != -1 )
+				index = 1;
+		}
+		else if( name == "Battle Commando" )
+		{
+			if( text.find( "Raider" ) != -1 )
+				index = 1;
+		}
+		fn_004cbd87( name.mCharStr(), index, text );
+		format.mTag( "ShipFullName", text.mCharStr() );
+		tStringGroupTag tag( "VesselShipName" );
+		tString formatString( tag.mGetString( 0 ) );
+		format.mGenFormattedStr( text, formatString );
+		text += "\n";
+		if( strlen( specs.m_338 ) > 0 )
+		{
+			tString shipClass( specs.m_338 );
+			if( shipClass.mStrLen() > 15 )
+				shipClass.mEndStrAt( 15 );
+			shipClass.mToUpper();
+			tString value;
+			fn_004cbd87( shipClass.mCharStr(), 0, value );
+			format.mTag( "RefitName", value );
+		}
+		else
+		{
+			tString value;
+			fn_004cbd87( "NoShipName", 0, value );
+			format.mTag( "RefitName", value );
+		}
+		format.mTag( "Date", specs.m_5e0 + 0x8d7 );
+		formatString = tag.mGetString( 1 );
+		tString second;
+		format.mGenFormattedStr( second, formatString );
+		text += second;
+		g_00925728 = text;
+
+		if( m_04 == 0 )
+		{
+			for( int i = 0; i < 8; i++ )
+			{
+				if( strcmp( specs.m_138, g_00854fec[i] ) == 0 )
+				{
+					fn_004d33a8( 0x10000, i );
+					break;
+				}
+			}
+		}
+		long turn = specs.m_380;
+		if( turn > 5 )
+			turn = 5;
+		fn_004d33a8( 0x10001, turn );
+		float cost =specs.m_384 * 2.5+ 0.5;
+		fn_004d33a8( 0x10002, (long)( cost < 5.0f ? cost : 5.0f ) );
+
+		tString line;
+		tString stats;
+		{
+			tString vessel( m_0c[m_100c].m_pad + 2 );
+			fn_004cbdae( "VesselStats", 0, "designation", vessel, line );
+		}
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 1, "bpv", specs.m_5dc, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbf66( "VesselStats", 2, "moveratio", specs.m_384, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 3, "turningclass", specs.m_380, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 4, "crew", specs.m_3a4, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 5, "marines", specs.m_398, line );
+		stats += line;
+		stats += "\n";
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 6, "warp", specs.m_5d0 + specs.m_5d4 + specs.m_5d8, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 7, "impulse", specs.m_5e8, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 8, "auxiliary", specs.m_5ec, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 9, "engine", specs.m_5d0 + specs.m_5d4 + specs.m_5d8 + specs.m_5e8 + specs.m_5ec, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 10, "battary", specs.m_5f0, line );
+		stats += line;
+		stats += "\n";
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 11, "transporters", specs.m_600, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 12, "tractors", specs.m_604, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 13, "shuttles", specs.m_580, line );
+		stats += line;
+		stats += "\n";
+		fn_004cbe85( "VesselStats", 14, "fighters", specs.m_5a4[0] + specs.m_5a4[1] + specs.m_5a4[2] + specs.m_5a4[3], line );
+		stats += line;
+		stats += "\n";
+		stats += "\n";
+		if( specs.m_3c4 > 0 )
+		{
+			fn_004cbe85( "VesselStats", 15, "cloaking", specs.m_3c4, line );
+			stats += line;
+			stats += "\n";
+		}
+		int i;
+		for( i = 0; i < 0x36; i++ )
+		{
+			int count = (int)( (t_004ce194 *)this )->fn_004ce194( i );
+			if( count > 0 )
+			{
+				tFormatStr weapon;
+				weapon.mTag( "count", (long)count );
+				weapon.mTag( "shipNdx", (long)i );
+				tStringGroupTag weaponTag( "WeaponCount" );
+				tString weaponFormat( weaponTag.mGetString( 0 ) );
+				tString value;
+				weapon.mGenFormattedStr( value, weaponFormat );
+				stats += value;
+				stats += "\n";
+			}
+		}
+		g_00925768 = stats;
+
+		for( i = 0; i < 6; i++ )
+		{
+			tString value;
+			long shield = specs.m_3ac[i];
+			value.mAppendInt32s( shield + shield );
+			g_00925548[i] = value;
+		}
+	}
+	else
+	{
+		g_009257e8 = m_100c;
+		tString title( "HULL TYPE: " );
+		title += m_0c[m_100c].m_pad;
+		g_009257a8 = title;
 	}
 }
