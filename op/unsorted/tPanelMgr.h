@@ -274,6 +274,10 @@ public:
 
     void fn_0060a6fd();
     void fn_0060a796();
+#ifdef TPANELMGR_SWITCH_CALLBACK	// MATCH-ONLY: only unsorted/tPanelMgr.cpp sets it; other units keep the class as it was
+    // HYPOTHESIS: the callback vfunction2 registers with the switch.
+    void fn_006093a0(long result);
+#endif
     void fn_006093aa();
     void fn_006094a3();
     void fn_0060907d();

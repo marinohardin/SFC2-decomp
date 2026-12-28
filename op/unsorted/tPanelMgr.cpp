@@ -18,8 +18,8 @@
 #include <vector>
 #include "Tiger/tstring.h"
 // tPanelMgr and the members it holds are in unsorted/tPanelMgr.h; empty lines keep the line numbers.
+#define TPANELMGR_SWITCH_CALLBACK 1	// the class with fn_006093a0
 #include "unsorted/tPanelMgr.h"
-
 
 
 
@@ -467,6 +467,143 @@ void tPanelMgr::fn_00608766()
 #include "unsorted/tMetaClientPanel.h"
 typedef tMetaClientPanel fn_00607676_panel;
 
+#define SWITCH_UNNAMED_MEMBERS 1
+#include "Common/MemberCallback.h"
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Switch/Switch.h"
+#include "unsorted/fn_0042a480_object.h"
+#include "unsorted/fn_004d2797_owner.h"
+#include "unsorted/fn_004d27fa_owner.h"
+#include "unsorted/fn_004d26fb_map.h"
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tNetControl.h"
+#include "unsorted/tNotifierAgent.h"
+#include "unsorted/tValueBtn.h"
+
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it; the original inlines it below.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{
+}
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00531000.cpp does.
+template<> inline tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+extern bool g_00c3a688;
+extern std::string g_00c3a5b0;	// "cRaceIcons"
+extern void *g_0087b684;	// points to "InitialMeta"
+extern void *g_0087b68c;	// points to "MetaMainNavigatorRadio"
+extern void *g_0087b690;	// points to "MetaSideBarRadio"
+extern void *g_0087b69c;	// points to "SinglePlayerBannerBar"
+extern void *g_0087b6a4;	// points to "SaveLoad"
+extern void *g_0087b6a8;	// points to "SaveGame"
+extern void *g_0087b6ac;	// points to "LoadGame"
+extern void *g_0087b6b0;	// points to "DeleteGame"
+extern void *g_0087b6b4;	// points to "NewSavedGameName"
+extern void *g_0087b6d4;	// points to "MetaSideBar_PlayerList"
+
+class fn_004d3ef7_object;
+fn_004d3ef7_object *fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
+void fn_004d3564( const char *psz1, const char *psz2, int n );
+// HYPOTHESIS: claimed as returning nothing, but the caller below uses the object it finds.
+void fn_004d353e( long arg1, long arg2 );
+int __stdcall fn_004d269b( int a, int b, char c );
+
+// Starts the panels: registers for the switch's status, names the controls, makes the panels and
+// shows the first one, then tells the notifier that the character is there.
+// HYPOTHESIS: the member at +0x100 is the owner of the control maps; the casts name each callee by
+// its claim. MATCH-ONLY: so do the casts to tAccessPointer<int, int>.
+// FUNCTION: STARFLEETOP 0x006087af
+bool tPanelMgr::vfunction2()
+{
+	m_0x0fc = true;
+	if( !m_0x16c )
+	{
+		m_0x170 = false;
+		m_0x16c = (c_tPanelMgr_16c *)new tMemberCallback< tPanelMgr, long >( this, &tPanelMgr::fn_006093a0 );
+		(std::list< tCallback< long >* >::iterator &)m_0x168 = nSwitch::tSwitch::fn_00713b20()->fn_00714130( (tCallback< long > *)m_0x16c );
+	}
+	m_0x1cc = gObject_0090b730.fn_0060ca4f();
+	gNetControl.fn_00431821();
+	fn_00608766();
+	m_0x224 = false;
+	m_0x225 = false;
+	( (fn_0060a54d_class *)this )->fn_0060a672();
+
+	( (fn_004d27fa_owner *)&m_0x100 )->fn_004d27fa( "ErrorMessage" );
+	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10003, "ConfirmQuit", 0 );
+	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10004, "CancelQuit", 0 );
+	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10005, (const char *)g_0087b6a4, 0 );
+	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10006, (const char *)g_0087b6a8, 0 );
+	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10007, (const char *)g_0087b6ac, 0 );
+	( (fn_004d2797_owner *)&m_0x100 )->fn_004d2797( 0x10008, (const char *)g_0087b6b0, 0 );
+	( (fn_004d26fb_map *)&m_0x100 )->fn_004d26fb( (int)&m_0x174, (const char *)g_0087b6b4 );
+
+	fn_0060907d();
+	fn_006084e4();
+	fn_006085bf();
+	fn_006082f9();
+	g_00c3a688 = true;
+
+	// HYPOTHESIS: the container at +0x1f0 is the library's map; its iterator's operator* gives the
+	// address of the pair, as the original computes it.
+	typedef std::map< long, tMetaClientPanel * > tPanelMap;
+	for( tPanelMap::iterator it = ( (tPanelMap &)m_0x1f0 ).begin(); it != ( (tPanelMap &)m_0x1f0 ).end(); ( (fn_0052e144_Iterator &)it ).fn_0052e144() )
+	{
+		( (fn_0060a54d_class *)this )->fn_00609dcb( (*it).second, (*it).second->fn_006076c8() );
+	}
+
+	if( m_0x218 == -1 )
+		m_0x218 = 0;
+	int current = m_0x218;
+	m_0x218 = -1;
+	fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b68c, current + 1 );
+	fn_0060a690();
+
+	tValueBtn *icons = dynamic_cast<tValueBtn *>( ( (tVisObject *(*)( long, long ))fn_004d353e )( (long)g_0087b684, (long)g_00c3a5b0.c_str() ) );
+	if( icons )
+	{
+		icons->vfunction21( ( (fn_0042a480_object &)*(tAccessPointer< int, int > &)gObject_0092deb4->fn_004d16b2() ).FUN_0042aa2b() + 1 );
+		icons->fn_004a0384();
+		icons->vfunction13();
+		icons->vfunction15( true );
+	}
+	fn_004d3564( (const char *)g_0087b684, g_00c3a5b0.c_str(), 4 );
+
+	for( void **panel = m_0x1e0.begin(); panel != m_0x1e0.end(); ++panel )
+		( (tMetaClientPanel *)*panel )->fn_0060762b();
+	m_0x220 = -1;
+	fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b690, 1 );
+	if( m_0x1cc == 4 )
+	{
+		fn_004d3278( (long)g_0087b69c, 0, 0, 0, 0, 800, 600 );
+		fn_004d3564( (const char *)g_0087b684, (const char *)g_0087b690, 2 );
+	}
+	fn_0060a730();
+
+	// MATCH-ONLY: 0x004d269b ignores the object the original loads into ecx for it, and is
+	// claimed as a plain function.
+	union { int ( __stdcall *plain )( int, int, char ); int ( fn_004d290d_object::*member )( int, int, char ); } enable;
+	enable.plain = ::fn_004d269b;
+	( m_0x100.*enable.member )( (int)g_0087b690, (int)g_0087b6d4, m_0x1cc == 5 );
+
+	tNotifierAgent agent;
+	agent.fn_005cbf12( ( (fn_0042a480_object &)*(tAccessPointer< int, int > &)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+	return true;
+}
+
 
 
 
@@ -525,7 +662,7 @@ class fn_0060a617_object {
 public:
     int fn_0060a617();
 };
-fn_0060a617_object *fn_00607d61();
+// fn_00607d61 is declared in unsorted/fn_0060a54d_class.h, on the class it is claimed with.
 // HYPOTHESIS: the global objects at 0x0091f930 and 0x0091a298 share a test (0x004bda12).
 class fn_004bda12_object {
 public:
@@ -600,7 +737,7 @@ void tPanelMgr::vfunction3()
             break;
         case 0x10001:
             fn_00600ab8()->fn_00600bd5();
-            m_0x21c = fn_00607d61()->fn_0060a617();
+            m_0x21c = ((fn_0060a617_object *)fn_00607d61())->fn_0060a617();
             fn_00609e57(5);
             fn_0060a690();
             fn_004d31ed(g_0087b688, 0, 0, 0x280, 0x1e0);
