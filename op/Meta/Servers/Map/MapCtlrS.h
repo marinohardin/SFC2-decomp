@@ -137,6 +137,9 @@ public:
 	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b0ff0) calls it on the
 	// controller after 0x005b9549, with no arguments.
 	void fn_005b9f79();
+	// HYPOTHESIS: taken to be this class's: it locks the same optex and calls 0x005b9f5c. 0x005ab63a
+	// calls it on the controller, with no arguments.
+	void fn_005ba488();
 	int fn_005baa25( const std::string& param_1 );
 	// HYPOTHESIS: taken to be this class's: the battle procedure (0x005b1c10) calls it on the
 	// controller with an empire, and passes the 16-byte result, taken to be a string, on by value.

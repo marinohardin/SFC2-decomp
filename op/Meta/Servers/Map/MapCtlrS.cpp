@@ -553,6 +553,72 @@ tSingleAccessWrapper< std::vector< int > >::iPtr tMapCtlrS::fn_005b9f5c()
 	return m_5d4.Lock();
 }
 
+#include "unsorted/fn_005a616c_class.h"
+#include "unsorted/fn_005ab700_pointer.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy, 0x004296c8, is
+// claimed in unsorted/tClientCharacter.cpp): 0x005ba488 sets no unwind state before the call. The SDK
+// declares no throw().
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		if( fEvent != NULL )
+			::CloseHandle( fEvent );
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// The reverse iterator's operator*: the element before the pointer.
+int __fastcall FUN_005bc012( int* param_1 );
+
+tIdiom __stdcall fn_005be851( std::string empire, int rank, long points );
+
+// Gives out the news of each empire's rank and economic points, from the last of the controller's
+// economic statuses to the first.
+// HYPOTHESIS: the vector's element is tEmpireEconomicStatus, as in 0x005ab700, whose getters are folded
+// with tDistanceToEmpireBase's.
+// MATCH-ONLY: the casts name the folded callees each by its one symbol.
+// HYPOTHESIS: not exact, for one reason: 0x005be851 is a member of the object 0x005c19a3 returns on the
+// controller's relay (+0xa8), which the original calls after the string is built and loads into ecx.
+// 0x005be851 is claimed as a free function, so the call leaves the object out; through a pointer to
+// member VC6 copies the tIdiom it returns, which the original does not.
+// FUNCTION: STARFLEETOP 0x005ba488
+void tMapCtlrS::fn_005ba488()
+{
+	typedef std::vector< tDistanceToEmpireBase > tStatuses;
+
+	tOptex::tGuard guard( &m_18 );
+
+	fn_005ab700_pointer locked( this );
+	tAccessPointer_005ab93f& statuses = (tAccessPointer_005ab93f&)locked;
+	tIdiom idiom;
+
+	tDistanceToEmpireBase* it = ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).end();
+	for( int rank = 1; it != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(); --it, ++rank )
+	{
+		fn_005a616c_class().fn_005a61c0(
+			fn_005be851( fn_005bac96( ( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b649e() ), rank,
+				( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b64dc() ),
+			1, 3, 3, 0 );
+	}
+
+	statuses.fn_005ab96a();
+}
+
 #include "Common/Exceptions/Validate.h"
 // HYPOTHESIS: the free-function form and char return type are inferred from the calls.
 char fn_0040503b( const std::string& param_1, char* param_2 );
