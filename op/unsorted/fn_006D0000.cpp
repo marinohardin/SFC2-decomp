@@ -15,6 +15,7 @@
 #include "unsorted/WONAPI__SocketOp.h"
 #define FN_006D0110_OWNER_MEMBERS
 #include "unsorted/fn_006d0110_owner.h"
+#include "unsorted/fn_006ced70_owner.h"
 #include "unsorted/fn_006d3b10_tree.h"
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006e0530_lock.h"
@@ -81,18 +82,37 @@
 // HYPOTHESIS: called when the running operation ends; the arguments follow from the class above.
 void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
 
+// MATCH-ONLY: the completion's argument, a SmartPtr< RefCount > taken by value: VC6 expands a
+// function with such a parameter only when its class declares no copy constructor.
+class fn_006d0270_argument
+{
+public:
+	fn_006d0270_argument( WONAPI::RefCount* object )
+	{
+		::InterlockedIncrement( reinterpret_cast< LONG* >( object ) + 1 );
+		m_00 = object;
+	}
+	~fn_006d0270_argument()
+	{
+		if( m_00 )
+			reinterpret_cast< fn_0046de63_Object* >( m_00 )->fn_0046de63();
+	}
+
+	WONAPI::RefCount* m_00;
+};
+
 // MATCH-ONLY: ends the argument's reference inside the constructor, as the original does. It adds
 // no member, and with novtable it stores no vftable of its own.
 class __declspec(novtable) fn_006d0270_completion : public WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >
 {
 public:
-	fn_006d0270_completion( iHandler handler, WONAPI::RefCount* object ) :
-		WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >( handler, WONAPI::SmartPtr< WONAPI::RefCount >( object ) )
+	fn_006d0270_completion( iHandler handler, fn_006d0270_argument object ) :
+		WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >( handler, reinterpret_cast< const WONAPI::SmartPtr< WONAPI::RefCount >& >( object ) )
 	{
 	}
 };
 
-#include "unsorted/fn_006e7f40_object.h"
+#include "unsorted/fn_006e7f40_ref.h"
 
 
 
@@ -107,6 +127,16 @@ class fn_006d0110_operation : public WONAPI::SocketOp
 {
 public:
 	fn_0046de63_object*& socket() { return reinterpret_cast< fn_0046de63_object*& >( field_4c ); }
+	fn_0046de63_object* completion() const { return field_20.get(); }
+};
+
+// HYPOTHESIS: the counted pointer to the running operation, with the inline members the original's
+// registers show.
+class fn_006d0270_ref : public fn_006e7f40_ref
+{
+public:
+	fn_006d0110_operation* get() const { return reinterpret_cast< fn_006d0110_operation* >( mPtr ); }
+	void assign( void* object ) { fn_006e7f40( reinterpret_cast< fn_006e0520_owner* >( object ) ); }
 };
 
 // HYPOTHESIS: the counted pointer the queue takes; the original expands its release.
@@ -195,28 +225,22 @@ void fn_006d0110_owner::fn_006d0110(int a1, int a2)
 }
 
 // Starts the first waiting operation unless one is running.
-// HYPOTHESIS: not exact: the scratch registers of four argument loads, and the unwind state after
-// the argument's release (5 here, 1 in the original, where the constructor's parameter is by
-// value). A by-value parameter of a class with a destructor and no copy constructor is expanded
-// and gives that state; with it, the front element passed through an inline void* parameter and
-// the completion read as op->field_20.get() from an inline AsyncOp* parameter, every scratch
-// register agrees, but edi (here &field_60) and ebp (the count, the new object) change places.
 // FUNCTION: STARFLEETOP 0x006d0270
 void fn_006d0110_owner::fn_006d0270()
 {
 	fn_006e0530_lock lock( &field_08 );
-	if( field_60 )
+	if( reinterpret_cast< fn_006d0270_ref& >( field_60 ).get() )
 		return;
 	if( field_64.empty() )
 		return;
-	reinterpret_cast< fn_006e7f40_object& >( field_60 ).fn_006e7f40( field_64.front() );
+	reinterpret_cast< fn_006d0270_ref& >( field_60 ).assign( field_64.front() );
 	tObject_006d2b30& queue = reinterpret_cast< tObject_006d2b30& >( field_64 );
 	queue.fn_006d2b30( queue.mList.begin() );
-	field_50 = field_60->field_20.m00;
+	field_50 = reinterpret_cast< fn_006d0270_ref& >( field_60 ).get()->completion();
 	field_60->field_20 = reinterpret_cast< fn_0046de63_object* >(
 		new fn_006d0270_completion( fn_006cfc00, reinterpret_cast< WONAPI::RefCount* >( this ) ) );
-	reinterpret_cast< fn_006e7f40_object& >(
-		static_cast< fn_006d0110_operation* >( field_60 )->socket() ).fn_006e7f40( this );
+	reinterpret_cast< fn_006e7f40_ref& >( static_cast< fn_006d0110_operation* >( field_60 )->socket() ).fn_006e7f40(
+		reinterpret_cast< fn_006e0520_owner* >( this ) );
 	reinterpret_cast< tObject_006e3000_shared* >( field_60 )->fn_006e08f0(
 		reinterpret_cast< tObject_006e3000_shared* >( field_60 )->m28 );
 }
@@ -317,14 +341,33 @@ long fn_006d0b70_owner::fn_006d0bf0( long result )
 	return fn_006d0b70( result );
 }
 
+// MATCH-ONLY: the counted pointer 0x006ced70 returns, with its release expanded as in the original.
+// The returned object's address is passed by hand: with the function's own return type VC6 makes a
+// temporary and copies it.
+class fn_006d0ed0_ref
+{
+public:
+	typedef void ( fn_006ced70_owner::*iBytes )( fn_006d0ed0_ref* );
+
+	fn_006d0ed0_ref( fn_006ced70_owner* op ) { ( op->*(iBytes)&fn_006ced70_owner::fn_006ced70 )( this ); }
+	~fn_006d0ed0_ref()
+	{
+		if( m_00 )
+			tRef_006e15b0::release( m_00 );
+	}
+	tObject_006e15b0* get() const { return m_00; }
+
+	tObject_006e15b0* m_00;
+};
+
 // Reads the length in front of a message and receives the rest of it.
-// HYPOTHESIS: not exact: the two returns of a result share the release's tail, which the original
-// keeps with the first of them and this keeps with the second.
+// The two returns of a result share the release's tail: with the error returned from an else VC6
+// keeps it with the first of them, as the original does.
 // FUNCTION: STARFLEETOP 0x006d0ed0
 int WONAPI::RecvMsgOp::fn_006d0ed0()
 {
 	field_a0 = 2;
-	tRef_006e15b0 bytes = fn_006ced70();
+	fn_006d0ed0_ref bytes( reinterpret_cast< fn_006ced70_owner* >( this ) );
 	WONAPI::fn_006e16c0_object buffer( bytes.get() ? bytes.get()->m08 : 0, bytes.get() ? bytes.get()->m0c : 0 );
 	fn_006e19b0_object& reader = reinterpret_cast< fn_006e19b0_object& >( buffer );
 	unsigned long length;
@@ -348,7 +391,9 @@ int WONAPI::RecvMsgOp::fn_006d0ed0()
 		field_6c[ 0 ] = length - reader.m08;
 		int result = fn_006d07f0();
 		if( result == 0 )
-			return fn_006d1030();
+			result = fn_006d1030();
+		else
+			return result;
 		return result;
 	}
 failed:

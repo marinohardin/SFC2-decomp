@@ -17,30 +17,26 @@
 
 // MATCH-ONLY: a std::string whose destructor is expanded, for the two functions here that expand it
 // (0x006cf310, 0x006cf490). On the library's own class VC6 also emits the destructor for the unwinding,
-// a larger body than the game's (0x005f762d). It has _Tidy( true ) written out, stepping a pointer of
-// its own back to the count byte: the original holds that pointer in eax and the count in cl; without
-// the copy of this VC6 takes ecx and al.
+// a larger body than the game's (0x005f762d). Its destructor is the library's _Tidy( true ) written out.
 struct fn_006cf310_string
 {
 	explicit fn_006cf310_string( const char *_S, const std::allocator<char>& _Al = std::allocator<char>() )
-		: allocator( _Al ), _Ptr( 0 ), _Len( 0 ), _Res( 0 )
+		: allocator( _Al )
 	{
+		_Ptr = 0, _Len = 0, _Res = 0;
 		( (std::string *)this )->assign( _S );
 	}
 	~fn_006cf310_string()
 	{
-		fn_006cf310_string *_Self = this;
-		unsigned char *_P = (unsigned char *)_Self->_Ptr;
-		if( _P != 0 )
-		{
-			--_P;
-			if( *_P == 0 || *_P == std::string::_FROZEN )
-				allocator.deallocate( (char *)_P, _Res + 2 );
-			else
-				--*_P;
-		}
+		if( _Ptr == 0 )
+			;
+		else if( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == std::string::_FROZEN )
+			allocator.deallocate( _Ptr - 1, _Res + 2 );
+		else
+			--_Refcnt( _Ptr );
 		_Ptr = 0, _Len = 0, _Res = 0;
 	}
+	unsigned char& _Refcnt( const char *_U ) { return ( (unsigned char *)_U )[-1]; }
 	const std::string &text() const { return *(const std::string *)this; }
 
 	std::allocator<char>	allocator;
@@ -118,7 +114,9 @@ fn_006cf290_object::fn_006cf290_object(const std::string &text)
 }
 
 // The address of this machine, or an empty one when its name is not known.
-// The result in a local gives the one epilogue: tested in the condition itself, VC6 writes out three.
+// HYPOTHESIS: not exact: three epilogues here, one in the original, which keeps the result's address in
+// esi over the call of 0x006cf290; here it stays in edx, which our 0x006cf290 leaves alone and the
+// original's writes (mov edx, eax). A conditional expression, and the branches swapped, score lower.
 // FUNCTION: STARFLEETOP 0x006cf310
 fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 {
@@ -152,8 +150,6 @@ bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short por
 }
 
 // Reads a text of the form "host:port".
-// HYPOTHESIS: not exact: the original pushes the find's 1 before it copies this to ebx, here after,
-// as at 0x006cf2f0. The same with this in a local after the find, and with the find in an inline helper.
 // FUNCTION: STARFLEETOP 0x006cf490
 bool fn_006cf290_object::fn_006cf490(const std::string &text)
 {
@@ -288,20 +284,9 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
-// Names and bases from the exe's RTTI; the members are what 0x006cff90 stores.
-// HYPOTHESIS: the count belongs to RefCount, whose shared declaration does not hold it.
-namespace WONAPI { template< class T > class CompletionBase : public WONAPI::RefCount
-	{
-	public:
-		CompletionBase() : m_count( 0 ) {}
-		virtual ~CompletionBase();
-		// HYPOTHESIS: slot 1 runs the completion; its name is not known.
-		virtual void vfunction2( T argument ) = 0;
-
-	private:
-		long m_count;
-	};
-}
+#define WONAPI_COMPLETIONBASE_EXPANDED
+#define WONAPI_PARAMCOMPLETION_BY_VALUE
+#include "unsorted/WONAPI__ParamCompletion.h"
 
 // Name and vftable (0x007b4bcc) from the exe's RTTI; 0x006cfc90 allocates 0x54 bytes.
 // HYPOTHESIS: the base; the constructor calls SocketOp's.
@@ -406,51 +391,8 @@ void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
 	fn_006cff90();
 }
 
-// HYPOTHESIS: the copy constructor of SmartPtr< RefCount >, which the original calls here.
-namespace WONAPI { class fn_006dbaf0_object
-	{
-	public:
-		fn_006dbaf0_object( const SmartPtr< RefCount >& other );	// 0x006dbaf0
-
-	private:
-		RefCount* m_value;
-	};
-}
-
-namespace WONAPI { template< class T, class P > class ParamCompletion : public WONAPI::CompletionBase< T >
-	{
-	public:
-		ParamCompletion( void (*function)( T, P ), const P& param ) :
-			m_function( function ),
-			m_param( param )
-		{
-		}
-		virtual ~ParamCompletion();
-		virtual void vfunction2( T argument );
-
-	private:
-		void (*m_function)( T, P );
-		fn_006dbaf0_object m_param;
-	};
-}
-
 // HYPOTHESIS: what runs when a receive operation ends; the parameter is the socket.
 void fn_006cfc00( WONAPI::SmartPtr< WONAPI::AsyncOp > op, WONAPI::SmartPtr< WONAPI::RefCount > socket );
-
-// MATCH-ONLY: the original ends the temporary pointer inside the branch that new takes when it has
-// memory, as for a parameter taken by value and expanded, which VC6 here never expands; this class,
-// which stores no vftable of its own, gives the pointer that scope.
-class __declspec(novtable) fn_006cff90_completion :
-	public WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >
-{
-public:
-	fn_006cff90_completion( void (*function)( WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > ),
-		WONAPI::RefCount& object ) :
-		WONAPI::ParamCompletion< WONAPI::SmartPtr< WONAPI::AsyncOp >, WONAPI::SmartPtr< WONAPI::RefCount > >(
-			function, WONAPI::SmartPtr< WONAPI::RefCount >( object ) )
-	{
-	}
-};
 
 // HYPOTHESIS: the operation's pointer to its socket, as fn_006cee90_ref but for an object that is
 // there: the original takes the new reference with no test for null.
@@ -472,12 +414,6 @@ public:
 };
 
 // Starts the receive operation, unless there is none or it is already pending.
-// HYPOTHESIS: not exact: while the temporary pointer is released the original's unwind state is 1,
-// the new's memory only; here it is 5, the finished completion, and is stored before the pointer's
-// test, not after it. A constructor called on the memory from another class gives state 1, but
-// then VC6 loads the pointer before it stores the vftable. The same two instructions, and nothing
-// else, are left with the argument by value: a class with a destructor and no copy constructor,
-// given a reference to the pointer in a class without a destructor, which VC6 expands in place.
 // FUNCTION: STARFLEETOP 0x006cff90
 void WONAPI::QueueSocket::fn_006cff90()
 {
@@ -486,7 +422,7 @@ void WONAPI::QueueSocket::fn_006cff90()
 		return;
 
 	reinterpret_cast<fn_006cefc0_ref&>(field_5c->field_20) = reinterpret_cast<fn_0046de63_Object*>(
-		new fn_006cff90_completion(::fn_006cfc00, reinterpret_cast<RefCount&>(*this)));
+		new ParamCompletion< SmartPtr<AsyncOp>, SmartPtr<RefCount> >(::fn_006cfc00, reinterpret_cast<RefCount*>(this)));
 	reinterpret_cast<fn_006cff90_ref&>(field_5c->field_4c).set(reinterpret_cast<fn_0046de63_Object&>(*this));
 	reinterpret_cast<tObject_006e3000_shared*>(field_5c)->fn_006e08f0(-1);
 }

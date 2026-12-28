@@ -4,19 +4,11 @@
 // Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
+#include "unsorted/fn_0041a2f0_ostream.h"
 #include <string>
-
-// MATCH-ONLY: the library's constructor from text, with the call of _Tidy( false ) that 0x006d1ad0 keeps
-// where the header's _Tidy() is expanded.
-inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const char* _S, const std::allocator<char>& _Al )
-	: allocator( _Al )
-{
-	_Tidy( false ), assign( _S );
-}
 
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/tObject_006e3240.h"
@@ -88,6 +80,48 @@ void fn_006d12d0( bool start, fn_006d1450_object* object )
 	{
 		object->field_14 = false;
 		object->field_0c = reinterpret_cast< HANDLE >( fn_0073a7ea( fn_006d1310, 0, object ) );
+	}
+}
+
+#include "Common/Log/LogStream.h"
+
+// The call stack recorded with the last exception (Common/FunctionWrapper.cpp).
+namespace nFunctionWrapper
+{
+	std::string GetExceptionCallstack();
+}
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Clear)();	// MATCH-ONLY: the SDK's empty nFunctionWrapper::ClearExceptionCallstack, folded with LogThreadEvent (0x006c9980)
+
+// MATCH-ONLY: the string inserter as the original's library writes it (the out-of-line copy is
+// 0x00404e8a), inlined below; as in Common/Thread/Thread.cpp.
+inline std::ostream& operator<<( std::ostream& stream, const std::string& text )
+{
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		if( std::char_traits<char>::eq_int_type( std::char_traits<char>::eof(), stream.rdbuf()->sputc( text[i] ) ) )
+			break;
+	}
+	return stream;
+}
+
+// The thread's entry: runs the object; an exception that leaves it is logged and ends the process.
+// FUNCTION: STARFLEETOP 0x006d1310
+void fn_006d1310( void* param )
+{
+	fn_006d1450_object* object = static_cast< fn_006d1450_object* >( param );
+	object->field_10 = ::GetCurrentThreadId();
+	try
+	{
+		object->fn_vfunction0();
+	}
+	catch( ... )
+	{
+		nLog::error << "WONAPI::ThreadFunc unhandled exception, closing down" << nLog::report;
+		const std::string callStack = nFunctionWrapper::GetExceptionCallstack();
+		::operator<<( nLog::error, callStack ) << nLog::report;
+		( (fn_006c9980_Clear)LogThreadEvent )();
+		HANDLE process = ::GetCurrentProcess();
+		::TerminateProcess( process, 1 );
 	}
 }
 

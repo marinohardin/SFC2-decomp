@@ -231,9 +231,11 @@ int fn_006c5410(int chat, int id)
 // FUNCTION: STARFLEETOP 0x006c5430
 int fn_006c5430(int chat, int id)
 {
-	int count = fn_006cc900((fn_006c1510_pool *)((int *)chat)[0x390 / 4]);
+	int *state = (int *)chat;
+	int count = (int)fn_006cc900((fn_006cc530_record *)state[0x390 / 4]);
 	for (int i = 0; i < count; i++) {
-		if (((int *)fn_006c15c0((fn_006c1510_pool *)((int *)chat)[0x390 / 4], i))[4] == id)
+		int *entry = (int *)fn_006c15c0((fn_006c1510_pool *)state[0x390 / 4], i);
+		if (entry[4] == id)
 			return i;
 	}
 	return -1;
@@ -497,11 +499,11 @@ void fn_006c5aa0(int chat, const char *nick, const char *channel, int mode, cons
 void fn_006c5b80(int chat, const char *nick, const char *channel)
 {
 	int *entry = fn_006c5890(chat, channel);
-	if (entry) {
-		char key[184];
-		strcpy(key, nick);
-		fn_006bf700((fn_006bf5f0_table *)entry[0xb0 / 4], key);
-	}
+	if (!entry)
+		return;
+	char key[184];
+	strcpy(key, nick);
+	fn_006bf700((fn_006bf5f0_table *)entry[0xb0 / 4], key);
 }
 
 void fn_006bf7a0(fn_006bf5f0_table *table, void (*func)(void *, void *), void *arg);

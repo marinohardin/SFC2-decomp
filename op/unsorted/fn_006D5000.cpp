@@ -345,20 +345,6 @@ fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0_owner::fn_006d58c0()
 // the header's npos from memory. selectany, as the header's own definition is.
 template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = (std::wstring::size_type)-1;
 
-// MATCH-ONLY: the library's _Tidy with a direct call of operator delete; with the header's form the
-// lock's section is not read again after the copy in 0x006d5920, as the original does.
-template<> inline void std::wstring::_Tidy( bool _Built )
-{
-	if( _Built && _Ptr != 0 )
-	{
-		if( _Refcnt( _Ptr ) != 0 )
-			--_Refcnt( _Ptr );
-		else
-			::operator delete( _Ptr - 1 );
-	}
-	_Ptr = 0, _Len = 0, _Res = 0;
-}
-
 // HYPOTHESIS: a class with a lock and a wide string. Whether it is the class of the functions
 // above is not known; only the lock at +8 is the same.
 class fn_006d5920_owner
@@ -373,13 +359,10 @@ public:
 };
 
 // Sets the string under the lock.
-// HYPOTHESIS: not exact: the same instructions, but where the old buffer is let go the original has
-// the buffer in eax, its count in dl and the zero in ecx, and this has ecx, al and edx.
 // FUNCTION: STARFLEETOP 0x006d5920
 void fn_006d5920_owner::fn_006d5920( const std::wstring& value )
 {
-	CRITICAL_SECTION* section = &field_08;	// MATCH-ONLY: keeps the section in a register
-	fn_006e0530_lock lock( section );
+	fn_006e0530_lock lock( &field_08 );
 	field_70 = value;
 }
 

@@ -1,4 +1,4 @@
-//	fn_006ced70_owner.h: shared by fn_006CE000.cpp and fn_006E7000.cpp.
+//	fn_006ced70_owner.h: the operation whose received data 0x006ced70 hands out.
 // Evidence:  calls (original name and file unknown)
 
 #ifndef fn_006ced70_owner_h
