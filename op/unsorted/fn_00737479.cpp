@@ -175,3 +175,22 @@ extern "C" int __cdecl sscanf(const char* text, const char* format, ...)
 	va_end(args);
 	return result;
 }
+
+// HYPOTHESIS: the caller supplies 24 bytes and consumes only the double at +16.
+struct fn_0073de16_result
+{
+	unsigned char field_00[16];
+	double field_10;
+};
+
+fn_0073de16_result* fn_0073de16(fn_0073de16_result* result, const char* text, unsigned int length, int a, int b);
+
+// FUNCTION: STARFLEETOP 0x007379ce
+extern "C" double __cdecl atof(const char* text)
+{
+	fn_0073de16_result result;
+	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)*text, 8)
+		: g_0088ebd0[(unsigned char)*text] & 8)
+		++text;
+	return fn_0073de16(&result, text, strlen(text), 0, 0)->field_10;
+}
