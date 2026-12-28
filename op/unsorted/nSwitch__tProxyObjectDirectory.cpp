@@ -165,6 +165,11 @@ nSwitch::tProxyObjectDirectory* nSwitch::tProxyObjectDirectory::scalar_deleting_
 	return this;
 }
 
+// FUNCTION: STARFLEETOP 0x00723fe0
+nSwitch::tProxyObjectDirectory::~tProxyObjectDirectory()
+{
+}
+
 // The casts name the callees by the classes that claim them: the name's assignment (0x00715500) and
 // the address's (0x00716ff0). 0x00714000 is declared with a tStreamable, but gets the writer's
 // buffer, as in 0x007232f0.
@@ -605,3 +610,6 @@ void nSwitch::tProxyObjectDirectory::fn_slot32( int32u arg )
 		names.Done();
 	}
 }
+
+// The compiler's adjustor thunk of the deleting destructor, for the base at +0xb4.
+// FUNCTION: STARFLEETOP 0x00725b60 ??_EtProxyObjectDirectory@nSwitch@@WLE@AEPAXI@Z

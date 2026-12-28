@@ -54,6 +54,16 @@ inline void tOptex::Leave()
 	}
 }
 
+#include "Common/MemberCallback.h"
+#include "unsorted/tJobManager.h"
+
+// HYPOTHESIS: operator() is slot 2, as for the instance at 0x007185e0.
+// FUNCTION: STARFLEETOP 0x00722040
+void tMemberCallback<tJobManager,long>::operator()( long result )
+{
+	( fpMemberClass->*fpMemberFunction )( result );
+}
+
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00722050
 template<> tSmartPtr<tLanguageTag>::tSmartPtr( const tSmartPtr<tLanguageTag>& copy ) :
@@ -249,6 +259,7 @@ template class tInterlockedScalar< unsigned long >;
 
 // MATCH-ONLY: as above, for the eShutdownMode instance.
 // FUNCTION: STARFLEETOP 0x00722580
+// FUNCTION: STARFLEETOP 0x00721d50
 template<>
 inline tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
 {

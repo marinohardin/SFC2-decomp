@@ -717,6 +717,12 @@ void tObjectDirectory::fn_slot17( tPacket* packet )
 	dataHandler->fn_slot6( (int32u)packet );
 }
 
+// FUNCTION: STARFLEETOP 0x00729690
+void tObjectDirectory::fn_slot19( void )
+{
+	f_144 = true;
+}
+
 // FUNCTION: STARFLEETOP 0x007296a0
 void tObjectDirectory::fn_slot20( void )
 {
