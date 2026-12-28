@@ -254,3 +254,17 @@ std::ios_base::Init::~Init()
 		g_00c80350.flush();
 	}
 }
+
+// HYPOTHESIS: 0x0074d36f constructs an uninitialized output stream with a virtual ios base.
+// FUNCTION: STARFLEETOP 0x0074d5e1
+template<> std::basic_ostream<char, std::char_traits<char> >::basic_ostream(std::_Uninitialized)
+{
+	_Addstd();
+}
+
+// MATCH-ONLY: never called. Emit the two uninitialized constructors
+// without instantiating every member of the two stream classes.
+void fn_0074d5e1_use(void* storage, std::_Uninitialized tag)
+{
+	new (storage) std::ostream(tag);
+}
