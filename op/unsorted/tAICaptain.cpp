@@ -1,5 +1,7 @@
 //	tAICaptain.cpp: tAICaptain, the AI that commands one ship.
 // Evidence:  class (RTTI; original file unknown)
+#include "unsorted/fn_00514f8b_owner.h"
+#define tObject_00528a11_COPY_00514f8b	// MATCH-ONLY: 0x0051e613 copies its selector through 0x00514f8b
 #include <string.h>
 #include <list>
 #include <vector>
@@ -18,9 +20,7 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tAuctionItem.h"
-
-
-
+#include "unsorted/fn_005159be_owner.h"
 
 
 
@@ -713,12 +713,10 @@ void tAICaptain::vfunction3()
 }
 
 // HYPOTHESIS: what the officers in slots 0 and 1 of tAICaptain (ECM and ECCM) share, as
-// 0x0051e613 uses it: a flag at 0x4c, a short at 0x4e, and the method 0x005159be.
+// 0x0051e613 uses it: a flag at 0x4c and a short at 0x4e; 0x005159be is fn_005159be_owner's.
 class tObject_005159be : public tAIOfficer
 {
 public:
-	void fn_005159be();
-
 	char field_0x14[0x38];
 	char field_0x4c;                        // +0x4c
 	char field_0x4d;                        // +0x4d
@@ -729,6 +727,48 @@ public:
 extern bool g_0096e92c;
 // HYPOTHESIS: a byte at 0x0085922a; 0x0051e613 drives the other officers only while it is 1.
 extern char g_0085922a;
+
+// HYPOTHESIS: the offensive (at 0x3608) and defensive (at 0x37a8) officers as 0x0051e613 calls
+// them: slot 6 (offset 0x14) takes the selector and the target's ID and returns a rating.
+// tAIOfficer.h declares that slot with no arguments, as the tractor officer has it.
+class tObject_00518f59
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual float vfunction6(int *param_1, int param_2);
+};
+
+// HYPOTHESIS: the global's count over its total, read through one pointer.
+inline double fn_0051e613_ratio(fn_0090be9c_type *aSource)
+{
+	return (double)aSource->vfunction7() / (double)aSource->field_20;
+}
+
+// HYPOTHESIS: the helm officer's small accessors, inline in the original (each use forms the
+// officer's address); written as functions of the officer, as their names are not known.
+inline void fn_0051e613_setOrder(tAIHelmOfficer *aHelm, int aOrder)
+{
+	aHelm->field_0x13c = aOrder;
+}
+
+// MATCH-ONLY: the float constant 0.65 at 0x00797230, by its address, for one of its three uses in
+// 0x0051e613; three literals are loaded once and kept on the x87 stack, unlike the original's.
+extern const float g_00797230;
+
+inline int fn_0051e613_getMode(tAIHelmOfficer *aHelm)
+{
+	return aHelm->field_0x5c;
+}
+
+inline void fn_0051e613_setDefence(tAIHelmOfficer *aHelm, int aMode, int aValue)
+{
+	aHelm->field_0x6c = aMode;
+	aHelm->field_0x70 = aValue;
+}
 
 inline void tAIHelmOfficer::fn_0051e613_inline(int aMode)
 {
@@ -744,19 +784,23 @@ inline void tAIHelmOfficer::fn_0051e613_inline(int aMode)
 // distance and the defensive officer's mode, then rates the four headings with the helm,
 // offensive and defensive officers, keeps the best in the selector at 0x35c8 and hands it to
 // every officer.
+// Order matters here: the dead ship's branch, and the officers' ratings for mode 0, come first in
+// the source although the compiler puts them last; the two tests of distance are separate ifs.
+// HYPOTHESIS: not exact: only the stack slots of some locals differ (distance, mode, target, the
+// near count, the share's numerator, the helm's rating), and one sum adds its terms in the other order.
 // FUNCTION: STARFLEETOP 0x0051e613
 void tAICaptain::fn_0051e613()
 {
 	tObject_00528a11 selector(field_0x88, 0, 0, field_0xc8, 0);
 	bool done = false;
-	tObject_0042496f *ship = ((tObject_0042496f *)gObject_008e1060.fn_0042496f(field_0x88));
+	tObject_0042496f *ship = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(field_0x88);
 	if (ship)
 	{
 		tObject_0043c0f2 *object = ship->field_0xad4->vfunction80();
 		if (object)
-			done = object->fn_0043bfc1();
+			done = (iTruth)((tHelmOfficerSystem *)object)->fn_0043bfc1();
 	}
-	tObject_0042496f *target = ((tObject_0042496f *)gObject_008e1060.fn_0042496f(field_0xc8));
+	tObject_0042496f *target = (tObject_0042496f *)((tEntityMgr *)&gObject_008e1060)->fn_0042496f(field_0xc8);
 	field_0xd4.fn_00523ad3();
 	if (!done && field_0x396c[7])
 	{
@@ -774,14 +818,18 @@ void tAICaptain::fn_0051e613()
 			field_0x3a44 = 1;
 		g_0096e92c = true;
 	}
-	field_0x3810.field_0x13c = field_0x35b4;
+	fn_0051e613_setOrder(&field_0x3810, field_0x35b4);
 	((tAuctionItem&)field_0x3608).fn_00420f2f(field_0xc8);	// MATCH-ONLY: the shared setter, by the class it is claimed with
 	field_0x37a8.field_0x28 = field_0xc8;
 	float distance = 0.0f;
 	if (target)
 		distance = gObject_0096eca8.fn_0052944d(0.0f, (int *)&selector);
 	int mode = field_0x37a8.fn_00515288();
-	if (!((tEntityShip *)ship)->fn_00419c87() && ship->field_0x874 != 1)
+	if (((tEntityShip *)ship)->fn_00419c87() || ship->field_0x874 == 1)
+	{
+		field_0x3810.fn_0051e613_inline(0);
+	}
+	else
 	{
 		if (distance > 200.0f)
 		{
@@ -790,7 +838,7 @@ void tAICaptain::fn_0051e613()
 		}
 		else if (field_0xa8 - field_0xb0 > 1.5)
 		{
-			double ratio = (double)g_0090be9c->vfunction7() / (double)g_0090be9c->field_20;
+			double ratio = fn_0051e613_ratio(g_0090be9c);
 			field_0x3a3e = 0;
 			if (g_0090be9c->fn_004105b4() < field_0x3a30)
 			{
@@ -808,15 +856,12 @@ void tAICaptain::fn_0051e613()
 			if (g_0090be9c->fn_004105b4() < field_0x3a30)
 			{
 				field_0x3a3e = 0;
-				if (field_0x3810.field_0x5c == 0)
+				if (fn_0051e613_getMode(&field_0x3810) == 0)
 				{
-					field_0x3810.fn_0051e613_inline(
-						(double)g_0090be9c->vfunction7() / (double)g_0090be9c->field_20 < 0.5
-							? 2
-							: 1);
+					field_0x3810.fn_0051e613_inline(fn_0051e613_ratio(g_0090be9c) < 0.5 ? 2 : 1);
 					field_0xb0 = field_0xa8;
 				}
-				else if (field_0xa8 - field_0xb0 > 1.0 && field_0x3810.field_0x5c == 2)
+				else if (field_0xa8 - field_0xb0 > 1.0 && fn_0051e613_getMode(&field_0x3810) == 2)
 				{
 					field_0x3810.fn_0051e613_inline(1);
 					field_0xb0 = field_0xa8;
@@ -824,25 +869,13 @@ void tAICaptain::fn_0051e613()
 			}
 		}
 		else if (mode == 0 && !field_0x3a3e)
-		{
 			field_0x3a3e = g_0090be9c->fn_004105b4() < field_0x3a30;
-		}
 	}
-	else
-	{
-		field_0x3810.field_0x5c = 0;
-		field_0x3810.field_0x69 = false;
-		field_0x3810.field_0x7c = 0;
-		field_0x3810.field_0x60 = -1;
-		field_0x3810.field_0x64 = -1;
-	}
-	int value = field_0x37a8.fn_005152ae();
-	field_0x3810.field_0x6c = mode;
-	field_0x3810.field_0x70 = value;
+	fn_0051e613_setDefence(&field_0x3810, mode, field_0x37a8.fn_005152ae());
 	field_0x3810.fn_00516879();
 
-	tObject_00528a11 best = selector;
 	float bestScore = -1.0f;
+	tObject_00528a11 best = selector;
 	int bestHeading = -1;
 	field_0x3a3d = 0;
 	if (done)
@@ -867,12 +900,12 @@ void tAICaptain::fn_0051e613()
 			selector.field_0x4 = 0;
 			selector.field_0x8 = heading;
 			int kind;
-			float score = field_0x3810.fn_00516dc6(0, heading, &kind);
-			if (score >= most)
+			bestScore = field_0x3810.fn_00516dc6(0, heading, &kind);
+			if (bestScore >= most)
 			{
-				best = selector;
+				((fn_00514f8b_owner *)&best)->fn_00514f8b((const fn_00514f8b_owner *)&selector);
 				bestHeading = heading;
-				most = score;
+				most = bestScore;
 			}
 		}
 	}
@@ -927,27 +960,29 @@ void tAICaptain::fn_0051e613()
 				ship->field_0xad4->vfunction77()->fn_0043b7fe();
 			}
 			else if (field_0x3a30 > 0.5 && field_0x3a45 == 1 &&
-				(slower || share > 0.65f || level * 0.65f > limit) &&
+				(slower || share > g_00797230 || level * 0.65f > limit) &&
 				ship->field_0x86c >= 8 && ship->field_0x86c <= 16)
 			{
 				field_0x3a45 = 0;
 				ship->field_0xad4->vfunction77()->fn_0043b7fe();
 			}
 		}
+		float helm, score;
+		float defense;
 		for (int heading = 0; heading < 4; heading++)
 		{
 			selector.field_0x4 = 0;
 			selector.field_0x8 = heading;
 			int kind;
-			float helm = field_0x3810.fn_00516dc6(0, heading, &kind) * field_0x35ec;
-			float score = 0.0f;
-			float defense = 0.0f;
+			helm = field_0x3810.fn_00516dc6(0, heading, &kind) * field_0x35ec;
+			score = 0.0f;
+			defense = 0.0f;
 			if (kind == 2)
 				continue;
 			if (field_0xc8 != -1 && target && kind != 1 && field_0xc4 == field_0xc8)
 			{
-				score = field_0x3608.vfunction15((int *)&selector, field_0xc8) * field_0x35f0;
-				defense = field_0x37a8.vfunction15((int *)&selector, field_0xc8) * field_0x35f4;
+				score = ((tObject_00518f59 *)&field_0x3608)->vfunction6((int *)&selector, field_0xc8) * field_0x35f0;
+				defense =((tObject_00518f59 *)&field_0x37a8)->vfunction6((int *)&selector, field_0xc8) * field_0x35f4;
 			}
 			if (distance > 200.0)
 			{
@@ -959,7 +994,28 @@ void tAICaptain::fn_0051e613()
 			}
 			else
 			{
-				if (mode != 0 && !((mode == 5 || mode == 1) && field_0x3a3e))
+				if (mode == 0 || ((mode == 5 || mode == 1) && field_0x3a3e))
+				{
+					if (faster)
+					{
+						if (distance < 40.0)
+							helm /= 81.0f - distance;
+					}
+					else
+					{
+						if (distance < 80.0)
+							helm /= 81.0f - distance;
+					}
+					if (closeRatio > 0.75f)
+						score = (score + (double)helm) * 1.5 + defense;
+					else if (closeRatio > 0.5f)
+						score = (score + (double)helm) * 1.2 + defense;
+					else if (closeRatio > 0.25f)
+						score = defense + score + helm;
+					else
+						score = defense * 2;
+				}
+				else
 				{
 					if (closeRatio > 0.75f)
 						score = helm * 1.5 + defense + score;
@@ -968,36 +1024,23 @@ void tAICaptain::fn_0051e613()
 					else
 						score = defense * 2;
 				}
-				else
-				{
-					if (distance < (faster ? 40.0 : 80.0))
-						helm = helm / (81.0f - distance);
-					if (closeRatio > 0.75f)
-						score = (score + helm) * 1.5 + defense;
-					else if (closeRatio > 0.5f)
-						score = (score + helm) * 1.2 + defense;
-					else if (closeRatio > 0.25f)
-						score = defense + score + helm;
-					else
-						score = defense * 2;
-				}
 				if (faster || nearCount > 0.25f)
-					score = score + helm;
+					score += helm;
 				if (slower)
-					score = score + defense;
+					score += defense;
 			}
 			if (score > bestScore ||
 				(score == bestScore &&
 				 (field_0x3602 == heading ||
 				  (bestHeading != field_0x3602 && g_0090be9c->fn_004105b4() > 0.5))))
 			{
-				best = selector;
+				((fn_00514f8b_owner *)&best)->fn_00514f8b((const fn_00514f8b_owner *)&selector);
 				bestHeading = heading;
 				bestScore = score;
 			}
 		}
 	}
-	field_0x35c8 = best;
+	((fn_00514f8b_owner *)&field_0x35c8)->fn_00514f8b((const fn_00514f8b_owner *)&best);
 	field_0x3602 = bestHeading;
 	field_0xd4.fn_00523afd(&field_0x35c8);
 	if (!done)
@@ -1008,21 +1051,22 @@ void tAICaptain::fn_0051e613()
 		bool jam = true;
 		int size = ship->field_0x86c;
 		if (size == 0 || size == 1 || size == 6 || size == 4)
-			jam = field_0x3608.fn_00519bc3() < (short)(field_0x3608.fn_00519a88() >> 2);
+			jam = field_0x3608.fn_00519bc3() < (field_0x3608.fn_00519a88() >> 2);
 		tObject_005159be *ecm = (tObject_005159be *)field_0x396c[0];
 		tObject_005159be *eccm = (tObject_005159be *)field_0x396c[1];
+		short left = 0;
 		if (jam)
 		{
 			if (ecm)
 			{
 				ecm->field_0x4c = 1;
 				ecm->vfunction2((int *)&field_0x35c8, field_0xc8);
-				ecm->fn_005159be();
+				left = ((fn_005159be_owner *)ecm)->fn_005159be();
 			}
 			if (eccm)
 			{
 				eccm->field_0x4c = 0;
-				eccm->field_0x4e = 0;
+				eccm->field_0x4e = left;
 				eccm->vfunction2((int *)&field_0x35c8, field_0xc8);
 			}
 		}
@@ -1032,12 +1076,12 @@ void tAICaptain::fn_0051e613()
 			{
 				eccm->field_0x4c = 1;
 				eccm->vfunction2((int *)&field_0x35c8, field_0xc8);
-				eccm->fn_005159be();
+				left = ((fn_005159be_owner *)eccm)->fn_005159be();
 			}
 			if (ecm)
 			{
 				ecm->field_0x4c = 0;
-				ecm->field_0x4e = 0;
+				ecm->field_0x4e = left;
 				ecm->vfunction2((int *)&field_0x35c8, field_0xc8);
 			}
 		}
