@@ -118,3 +118,47 @@ float tMaulerBeam::vfunction135(unsigned char)
 {
 	return field_470;
 }
+
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tObject_0092deb4.h"
+
+// HYPOTHESIS: the double scale tPhaserA's 0x004e475a also applies to the global's count.
+extern double g_00799f68;
+
+// The upper ends of the first two ranges (g_007a7d1c is the third's) and the share of the power
+// each of the three ranges gives.
+extern const float g_007a7d14;
+extern const float g_007a7d18;
+extern const float g_007a7d20;
+extern const float g_007a7d24;
+extern const float g_007a7d28;
+
+// HYPOTHESIS: the exe has the same instructions, but the final multiplication and return follow the
+// first range's share and the other two jump back to them; here they follow the last one's.
+// FUNCTION: STARFLEETOP 0x004e181f
+int tMaulerBeam::fn_004e181f()
+{
+	int power = (int)fn_004e171a();
+	float range = ((fn_004e20f4_field2c_type*)field_2c)->vfunction108(field_f4, 0);
+	fn_0090be9c_type* first = g_0090be9c;
+	int roll1 = (int)((double)first->vfunction7() * g_00799f68 / (double)first->field_20);
+	fn_0090be9c_type* second = g_0090be9c;
+	int roll2 = (int)((double)second->vfunction7() * g_00799f68 / (double)second->field_20);
+	int step = ((fn_004e20f4_field2c_type*)field_2c)->vfunction110(0) + roll2 + roll1 + 2;
+	if (((fn_004e20f4_field2c_type*)field_2c)->vfunction78()->vfunction100() == 5)
+		step--;
+	if (vfunction35() && !gObject_0092deb4->vfunction57() && gObject_0092deb4->vfunction27() == 0 && step > 1)
+		step--;
+	if (step > 12)
+		return 0;
+	float share;
+	if (range <= g_007a7d14)
+		share = g_007a7d20;
+	else if (range <= g_007a7d18)
+		share = g_007a7d24;
+	else if (range < g_007a7d1c)
+		share = g_007a7d28;
+	else
+		return 0;
+	return (int)(power * share);
+}
