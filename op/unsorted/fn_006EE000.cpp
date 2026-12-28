@@ -41,12 +41,12 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 	int i;
 	for (i = 0; i < 4; i++)
 		m1048.fn_006dc010_at(i) ^= ((unsigned char*)&header)[i];
-	for (int pos = 4; pos - 4 < 4; pos++)
+	for (i = 0; i < 4; i++)
 	{
 		int c = 0;
-		if (pos - 4 < size)
-			c = in[pos - 4];
-		m1048.fn_006dc010_at(pos) ^= c;
+		if (i < size)
+			c = in[i];
+		m1048.fn_006dc010_at(i + 4) ^= c;
 	}
 	fn_006ed940((const unsigned char*)m1048.c_str(), out);
 	for (i = 0; i < m1048.size(); i++)
