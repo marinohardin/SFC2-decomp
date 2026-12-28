@@ -192,7 +192,7 @@ protected:
 	}
 };
 
-// MATCH-ONLY: the library map's find, which hands the key to its tree's and copies the iterator.
+// MATCH-ONLY: the library map's find, which hands the key to its tree's.
 inline fn_005598e2_tree::iterator fn_005f5b18_find( fn_005598e2_tree& tree, const nDatabase::tID& key )
 {
 	return tree.fn_0055973a( key );
@@ -225,6 +225,9 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 	typedef int (c_00546027::*tCost)( double, double, c_0045139e );
 	typedef int (c_00546027::*tItemCost)( double, double, tStoresState::tItemRates );
 
+	// MATCH-ONLY: declared ahead of the loop, which gives the locals their places in the frame.
+	fn_005598e2_tree::iterator repairRate, itemRate, tradeInRate;
+
 	tOptex::tGuard guard( &field_b8 );
 	if( !fn_006076c1() )
 		return;
@@ -252,12 +255,11 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 		tShip& ship = *(tShip*)( (char*)it.m_node + 0x1c );
 		tStoresState::tItemRates rates;
 
-		// MATCH-ONLY: two of the iterators are copies of what the find returns, the third is not.
-		fn_005598e2_tree::iterator repairRate( fn_005f5b18_find( *(tTree&)repairRates, ship.GetID() )._Node() );
+		repairRate = fn_005f5b18_find( *(tTree&)repairRates, ship.GetID() );
 		if( !( repairRate == ( *(tTree&)repairRates ).end() ) )
 			cost = ( (c_00546027&)ship ).fn_0054603d( *(double*)( (char*)repairRate._Node() + 0x20 ) );
 
-		fn_005598e2_tree::iterator itemRate = ( *(tTree&)itemRates ).fn_0055973a( ship.GetID() );
+		itemRate = fn_005f5b18_find( *(tTree&)itemRates, ship.GetID() );
 		if( !( itemRate == ( *(tTree&)itemRates ).end() ) )
 			rates = *(tStoresState::tItemRates*)( (char*)itemRate._Node() + 0x20 );
 
@@ -266,7 +268,7 @@ void tMetaClientSupplyDockPanel::fn_005f5b18()
 			( (const std::string&)( (tAIHelmOfficer&)ship ).fn_005462d0() ).c_str(), ship.fn_00546296().c_str(), cost, rates,
 			( (c_0054628e&)ship ).fn_0054628e(), (long)( (nException::tBaseException&)ship.GetID() ).tBaseException::GetFile() );
 
-		fn_005598e2_tree::iterator tradeInRate( fn_005f5b18_find( (fn_005598e2_tree&)*(tAccessPointer< int, int >&)tradeInRates, ship.GetID() )._Node() );
+		tradeInRate = fn_005f5b18_find( (fn_005598e2_tree&)*(tAccessPointer< int, int >&)tradeInRates, ship.GetID() );
 		field_144[field_14c]->fn_00487e64( 1, ( (c_00546027&)ship.*(tItemCost)(tCost)&c_00546027::fn_0054606f )(
 			*(double*)( fn_005f6a75( (int*)&tradeInRate ) + 0x10 ), *(double*)( fn_005f6a75( (int*)&repairRate ) + 0x10 ), rates ) );
 
