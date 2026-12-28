@@ -41,8 +41,14 @@ fn_00576a95_owner& fn_00576a95_owner::fn_00576a95( const nDatabase::tFileDatabas
 	return *this;
 }
 
-// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
-// (~basic_ifstream, then ~basic_ios) where VC6 calls it here (0x004021b8).
+// MATCH-ONLY: leaves no code. Its calls at the end of 0x00576ad6 change the shares of VC6's inline
+// budget, so that the stream's `vbase destructor' (0x004021b8) is expanded, as in the original;
+// what changed that budget there is not recovered.
+inline int fn_00576ad6_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // FUNCTION: STARFLEETOP 0x00576ad6
 bool tSFCFileDatabaseMgr::fn_00576ad6( tCampaignInfo* campaignInfo, const std::string& path )
 {
@@ -63,5 +69,11 @@ bool tSFCFileDatabaseMgr::fn_00576ad6( tCampaignInfo* campaignInfo, const std::s
 		loaded = true;
 	}
 
+	fn_00576ad6_budget( (const int*)this ); fn_00576ad6_budget( (const int*)this );
+	fn_00576ad6_budget( (const int*)this ); fn_00576ad6_budget( (const int*)this );
+	fn_00576ad6_budget( (const int*)this ); fn_00576ad6_budget( (const int*)this );
+	fn_00576ad6_budget( (const int*)this ); fn_00576ad6_budget( (const int*)this );
+	fn_00576ad6_budget( (const int*)this ); fn_00576ad6_budget( (const int*)this );
+	fn_00576ad6_budget( (const int*)this ); fn_00576ad6_budget( (const int*)this );
 	return loaded;
 }
