@@ -56,7 +56,9 @@ inline fn_00612a20_class::fn_00612a20_class( unsigned __int64 id, const fn_0060f
 #endif
 
 #ifdef fn_00612a20_class_INLINE_DESTRUCTOR
-// MATCH-ONLY: 0x00615520 expands the destructor, whose out-of-line copy is 0x00612a20.
+// MATCH-ONLY: for the unit that expands the destructor (0x00615520) and the one that holds its
+// out-of-line copy; the others only call it.
+// FUNCTION: STARFLEETOP 0x00612a20
 __forceinline fn_00612a20_class::~fn_00612a20_class() {}
 #endif
 

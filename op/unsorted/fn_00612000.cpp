@@ -208,6 +208,7 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 	fn_00617960( hr );
 }
 
+#define fn_00612a20_class_INLINE_DESTRUCTOR	// MATCH-ONLY: this unit holds the claimed copy of the destructor (0x00612a20)
 #include "unsorted/fn_00612a20_class.h"
 
 
@@ -221,10 +222,9 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 
 
 
-// FUNCTION: STARFLEETOP 0x00612a20
-fn_00612a20_class::~fn_00612a20_class()
-{
-}
+
+
+
 
 // HYPOTHESIS: a class with a virtual destructor and no other virtual function (vftable 0x007b654c);
 // its name is not known.
@@ -275,3 +275,11 @@ fn_00612be0_vector::entry* fn_00612be0_vector::fn_00612be0( entry* first, entry*
 		fn_00613e50( dest, first );
 	return dest;
 }
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the inline destructor 0x00612a20.
+#pragma inline_depth( 0 )
+void fn_00612a20_use( fn_00612a20_class* object )
+{
+	object->fn_00612a20_class::~fn_00612a20_class();
+}
+#pragma inline_depth()
