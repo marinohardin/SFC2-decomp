@@ -141,21 +141,21 @@ struct fn_005ccc03_map : public fn_005cd4b1_tree
 	~fn_005ccc03_map() { fn_005ccf19(); }
 };
 
-// HYPOTHESIS: the owner is unknown; a vector of vectors of maps, guarded by the optex at +0x18.
-class fn_005ccc03_owner
-{
-public:
-	std::vector<fn_005ccea0_object*>* fn_005ccc03( unsigned int a1, unsigned char a2, long key, bool create );
+// The class is in unsorted/fn_005ccc03_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_005ccc03_owner.h"
 
-	// MATCH-ONLY: the inner vector, as the library's own.
-	std::vector<fn_005cd4b1_tree>& fn_Maps( unsigned int i )
-		{return *(std::vector<fn_005cd4b1_tree>*)( m_04.begin() + i ); }
 
-	char				pad00[0x4];
-	fn_005ccd8e_vector	m_04;
-	char				pad14[0x4];
-	tOptex				m_18;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: finds the entry of a key in the map of two indices; it is made when create is set.
 // FUNCTION: STARFLEETOP 0x005ccc03

@@ -675,6 +675,79 @@ void tMapCtlrS::fn_005ba598()
 	fn_005b9f79();
 }
 
+#include "unsorted/fn_00402d77_Obj.h"
+#include "unsorted/fn_00404044_Vector.h"
+#include "unsorted/fn_0046180d_Vector.h"
+
+// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
+template<> std::vector< std::string >::~vector();
+
+// MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
+template<> inline std::vector< std::string >::vector( const std::vector< std::string >& _X )
+{
+	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
+}
+
+// The news texts about an empire's allies and enemies, in unsorted/fn_005BD000.cpp.
+tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > allies );
+tIdiom __stdcall fn_005bda5c( std::string empire, std::vector< std::string > enemies );
+
+// Gives out the news of each empire's allies, those it has a tension of at most the low number with,
+// and of its enemies, those with at least the high one.
+// MATCH-ONLY: the casts name the string vector's erase (0x00404044) and push_back (0x00402d77) as they
+// are claimed.
+// HYPOTHESIS: not exact, for one reason, as 0x005ba488: 0x005bd853 and 0x005bda5c are members of the
+// object 0x005c19a3 returns on the controller's relay (+0xa8), which the original calls after the
+// arguments are copied and loads into ecx. Both are claimed as free functions, so the calls here
+// leave the object out.
+// FUNCTION: STARFLEETOP 0x005ba77c
+void tMapCtlrS::fn_005ba77c( float low, float high )
+{
+	typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector > tVectors;
+	typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension > tTensions;
+
+	tOptex::tGuard guard( &m_18 );
+
+	std::vector< std::string > allies;
+	std::vector< std::string > enemies;
+	std::string empire;
+
+	for( tVectors::iterator it = m_574.field_0x48.begin(); it != m_574.field_0x48.end(); ++it )
+	{
+		( (fn_00404044_Vector*)&allies )->fn_00404044( allies.begin(), allies.end() );
+		( (fn_00404044_Vector*)&enemies )->fn_00404044( enemies.begin(), enemies.end() );
+
+		for( tTensions::iterator tension = it->field_0x10.begin(); tension != it->field_0x10.end(); ++tension )
+		{
+			if( it->field_0xc != tension->field_0xc && (int32)it->field_0xc >= 0 && (int32)it->field_0xc < 16 &&
+				(int32)tension->field_0xc >= 0 && (int32)tension->field_0xc < 16 )
+			{
+				if( tension->field_0x14 <= low )
+				{
+					( (fn_00402d77_Obj*)&allies )->fn_00402d77( fn_005bac96( tension->field_0xc ) );
+				}
+				if( tension->field_0x14 >= high )
+				{
+					( (fn_00402d77_Obj*)&enemies )->fn_00402d77( fn_005bac96( tension->field_0xc ) );
+				}
+			}
+		}
+
+		if( allies.size() != 0 || enemies.size() != 0 )
+		{
+			empire = fn_005bac96( it->field_0xc );
+		}
+		if( allies.size() != 0 )
+		{
+			fn_005a616c_class().fn_005a61c0( fn_005bd853( empire, allies ), 1, 3, 3, 0 );
+		}
+		if( enemies.size() != 0 )
+		{
+			fn_005a616c_class().fn_005a61c0( fn_005bda5c( empire, enemies ), 1, 3, 3, 0 );
+		}
+	}
+}
+
 #include "Common/Exceptions/Validate.h"
 // HYPOTHESIS: the free-function form and char return type are inferred from the calls.
 char fn_0040503b( const std::string& param_1, char* param_2 );

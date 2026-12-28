@@ -1,15 +1,83 @@
+#include <vector>
+
+#include "Common/Exceptions/Validate.h"
+#include "Switch/Switch.h"
 #include "unsorted/tNotify.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include "unsorted/tNotifyCtrlS.h"
 
 #include "unsorted/fn_005ccab3_entry.h"
+#include "unsorted/fn_005ccc03_owner.h"
+#include "unsorted/fn_005ccdef_owner.h"
 
+// MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
+// out-of-line copy (0x00429a18); the header cannot define it while that unit does.
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
 
+// MATCH-ONLY: the original inlines the smart pointer's copy constructor (SmartPtr.h only
+// declares it).
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
+	tConstSmartPtr<tnPtr>( copy )
+{
+}
 
+// The getters of unsorted/tNotify.cpp, claimed there as free functions.
+byte __fastcall fn_00547a20(const void *pObject);
+void *__fastcall fn_00547a24(void *pObject);
 
+bool __stdcall fn_005cc8a2(long param_1);
 
+// The first of the entries that equals the value, as the library's find gives it.
+// MATCH-ONLY: the comparison (0x005cc8a2) ignores the object the original loads into ecx for it,
+// and is claimed as a free __stdcall function; the union calls it under that name.
+inline fn_005ccab3_entry* fn_005cc942_find( fn_005ccab3_entry* first, fn_005ccab3_entry* last, const fn_005ccab3_entry& value )
+{
+	union { bool ( __stdcall *plain )( long ); bool ( fn_005ccab3_entry::*member )( const fn_005ccab3_entry& ); } equal;
+	equal.plain = fn_005cc8a2;
+	for( ; first != last; ++first )
+	{
+		if( ( first->*equal.member )( value ) )
+			break;
+	}
+	return first;
+}
 
+// Registers the address of the notification's name for the notification; false when it already is.
+// HYPOTHESIS: the vector 0x005ccc03 returns holds fn_005ccab3_entry, by its 0x8c-byte step.
+// MATCH-ONLY: the casts reach the controller's lookup (0x005ccc03) and the vector's push_back
+// (0x005ccdef) on the classes they are claimed on.
+// FUNCTION: STARFLEETOP 0x005cc942
+bool tNotifyCtrlS::fn_005cc942( const tNotify& notify )
+{
+	tOptex::tGuard guard( &m18 );
 
+	tSmartPtr<nSwitch::tAddress> address = m14->fn_00713fd0( *(const nSwitch::tUniqueName*)::fn_00547a24( (void*)&notify ) );
+	fn_005ccab3_entry entry( notify, address );
 
+	std::vector<fn_005ccab3_entry>* records = (std::vector<fn_005ccab3_entry>*)( (fn_005ccc03_owner*)this )->fn_005ccc03(
+		notify.fn_00547a1c(), ::fn_00547a20( &notify ), notify.fn_00598b08(), true );
+	if( !( records ) )
+	{
+		nException::tValidationFailed failed(
+			"records",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Notify\\NotifyCtrlS.cpp", 70 );
+		failed.ReportException();
+	}
+
+	if( fn_005cc942_find( records->begin(), records->end(), entry ) == records->end() )
+	{
+		( (fn_005ccdef_owner*)records )->fn_005ccdef( (int)&entry );
+		return true;
+	}
+	return false;
+}
 
 // MATCH-ONLY: VC6 releases the address before destroying the embedded notification.
 // FUNCTION: STARFLEETOP 0x005ccab3
