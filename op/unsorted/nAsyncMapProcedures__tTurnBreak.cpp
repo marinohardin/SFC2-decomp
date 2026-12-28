@@ -41,6 +41,35 @@
 #line 42 "nAsyncMapProcedures__tTurnBreak.cpp"
 // The vector's destructor is out of line (0x0045275f, in unsorted/fn_0045275F.cpp).
 template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+// So is the copy constructor (0x00572ac3), which the matrix's implicit one calls.
+#include "unsorted/fn_00572ac3_vector.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
+#include "Meta/Servers/Map/MapCtlrS.h"
+#include "unsorted/fn_0046180d_Vector.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_00571b81_vector.h"
+#include "unsorted/fn_005b776b_owner.h"
+#include "unsorted/fn_005c478f_Holder.h"
+#include "unsorted/nStoredProcedureArguments__tGetPoliticalTensionMatrixRequest.h"
+#include "unsorted/nStoredProcedureArguments__tUpdatePoliticalTensionMatrixRequest__tUpdatePoliticalTensionMatrixResponse.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+
+// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
+template<> std::vector<std::string>::~vector();
+
+// MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
+template<> inline std::vector<std::string>::vector( const std::vector<std::string>& _X )
+{
+    ( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
+}
+
+// MATCH-ONLY: the library vector's copy constructor, claimed under the other type's name (0x00571b81).
+inline fn_005717f7_vector::fn_005717f7_vector( const fn_00571b81_vector& x )
+{
+    ( (fn_00571b81_vector*)this )->fn_00571b81_vector::fn_00571b81_vector( x );
+}
 
 // FUNCTION: STARFLEETOP 0x005b446b
 // FUNCTION: STARFLEETOP 0x005b4487
@@ -50,16 +79,43 @@ nAsyncMapProcedures::tTurnBreak::~tTurnBreak()
 
 namespace nAsyncMapProcedures {
 
+// The callback for message 1, the turn announcement: keeps it, gives the relay its turn and asks
+// for the political tension matrix.
+// MATCH-ONLY: the casts reach the announcement's clock (0x0055e60f), its turn (0x0055f269), the
+// relay's 0x005a2b23 and the procedure's address (0x00719490) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b4520
+void nAsyncMapProcedures::tTurnBreak::fn_005b4520( const nDataStore::tBuffer* buffer )
+{
+    nDataStore::tInput input( buffer );
+    input >> field_b4_object;
 
+    ( (tEconomyRelayS*)field_44 )->fn_005a2b23( ( (tHexPoint*)( (c_00427db2*)&field_b4_object )->fn_0055e60f() )->fn_0055f269() );
 
+    fn_00719050();
 
+    nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 2 ) );
+    field_1c->fn_00714020( field_4c.Get(), 0x14, &request );
+}
 
+// The callback for message 2, the political tension matrix: keeps it, lowers its tensions
+// (0x005b46d2) and sends it back as an update.
+// MATCH-ONLY: the casts reach the response's matrix (+0x10, 0x0058c2e1) and the procedure's
+// address (0x00719490) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b45d6
+void nAsyncMapProcedures::tTurnBreak::fn_005b45d6( const nDataStore::tBuffer* buffer )
+{
+    nStoredProcedureArguments::tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse response;
+    nDataStore::tInput input( buffer );
+    input >> response;
 
+    field_50 = (const tPoliticalTensionMatrix&)( (tMetaClientMapQueue&)response ).fn_0058c2e1();
+    fn_005b46d2();
 
+    fn_00719050();
 
-
-
-
+    nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 3 ), field_50 );
+    field_1c->fn_00714020( field_4c.Get(), 0x15, &request );
+}
 
 // FUNCTION: STARFLEETOP 0x005b46d2
 void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()
@@ -95,6 +151,34 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()
             *reinterpret_cast<float*>(&entry->field_0x14) = ratio; // HYPOTHESIS: fstp writes a float into the slot declared int32u.
         }
     }
+}
+
+// Looks up an empire's number by the names in the map settings and returns the value listed at the
+// same place, or 10 when no name has that number.
+// HYPOTHESIS: field_b0 is the map controller, which 0x005baa25 is claimed on; what the values mean
+// is not recovered.
+// MATCH-ONLY: the casts reach the settings (0x005b776b) and their two lists (0x005c4852,
+// 0x005c486f) by the names those functions are claimed under.
+// FUNCTION: STARFLEETOP 0x005b4775
+int nAsyncMapProcedures::tTurnBreak::fn_005b4775( int32u param_1 )
+{
+    std::vector<std::string> names( *(const std::vector<std::string>*)( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_b0 )->fn_005b776b() )->FUN_005c4852() );
+    fn_005717f7_vector values( *(const fn_00571b81_vector*)( (fn_005c478f_Holder*)( (fn_005b776b_owner*)field_b0 )->fn_005b776b() )->FUN_005c486f() );
+
+    int index = 0;
+    bool found = false;
+    for (std::vector<std::string>::iterator name = names.begin(); name != names.end(); ++name) {
+        if (param_1 == ( (tMapCtlrS*)field_b0 )->fn_005baa25(*name)) {
+            found = true;
+            break;
+        }
+        ++index;
+    }
+
+    int result = 10;
+    if (found)
+        result = (int)values.m_first[index];
+    return result;
 }
 
 // FUNCTION: STARFLEETOP 0x005b48c5
