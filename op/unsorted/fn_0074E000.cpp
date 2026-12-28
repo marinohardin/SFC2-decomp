@@ -30,6 +30,14 @@ template<> void std::basic_streambuf<unsigned short, std::char_traits<unsigned s
 	*_IGnext += amount;
 }
 
+// HYPOTHESIS: 0x0074e000 uses the preceding wide character.
+// FUNCTION: STARFLEETOP 0x0074e458
+template<> unsigned short* std::basic_streambuf<unsigned short, std::char_traits<unsigned short> >::_Gndec()
+{
+	++*_IGcnt;
+	return --*_IGnext;
+}
+
 // MATCH-ONLY: never called. Require the four buffer accessors above
 // without instantiating unrelated stream operations.
 struct fn_0074e444_use : std::wstreambuf
