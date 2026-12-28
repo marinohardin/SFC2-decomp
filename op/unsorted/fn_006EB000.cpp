@@ -148,12 +148,11 @@ void fn_006eb2b0( unsigned long* to, const unsigned long* from, unsigned long fa
 }
 
 // Compares two numbers' words: 1, -1 or 0. The one with more words is the larger.
-// HYPOTHESIS: where the counts differ the original keeps the result in edx before it returns it.
 // FUNCTION: STARFLEETOP 0x006eb310
 int fn_006eb310( const unsigned long* a, const unsigned long* b, int countA, int countB )
 {
 	if( countA != countB )
-		return ( countA > countB ) * 2 - 1;
+		return countA > countB ? 1 : -1;
 	for( int i = countA - 1; i >= 0; i-- )
 	{
 		if( a[i] != b[i] )
