@@ -81,3 +81,44 @@ extern "C" int __cdecl tolower(int value)
 		InterlockedDecrement(&g_00c81d4c);
 	return value;
 }
+
+extern int g_0088eddc;
+extern const unsigned short* g_0088ebd0;
+int fn_0073a6d1(int value, int mask);
+int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
+	int size, char* dest, int capacity, int page, int check);
+
+// HYPOTHESIS: the caller already holds the locale lock. The high byte
+// starts a double-byte character only when its classification has bit 15.
+// FUNCTION: STARFLEETOP 0x007382cd
+int fn_007382cd(int value)
+{
+	if (!g_00c7ffdc)
+		return value >= 'A' && value <= 'Z' ? value + 32 : value;
+	if (value < 256)
+	{
+		if (!(g_0088eddc > 1 ? fn_0073a6d1(value, 1) : g_0088ebd0[value] & 1))
+			return value;
+	}
+	char input[3];
+	unsigned char output[3];
+	int size;
+	if (g_0088ebd0[(unsigned char)(value >> 8)] & 0x8000)
+	{
+		input[0] = (char)(value >> 8);
+		input[1] = (char)value;
+		input[2] = 0;
+		size = 2;
+	}
+	else
+	{
+		input[0] = (char)value;
+		input[1] = 0;
+		size = 1;
+	}
+	int n = fn_0073ebbb(g_00c7ffdc, 0x100, input, size, (char*)output, 3, 0, 1);
+	if (!n)
+		return value;
+	else
+		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
+}
