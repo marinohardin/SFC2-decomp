@@ -187,7 +187,7 @@ void tKlingonRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 			for( j = 0; j < 3; j++ )
 				field_18[j].fn_0049b67d();
 
-			// MATCH-ONLY: x and y in locals, as in tKlingonOutlinedRedicle's function (0x0049bf84).
+			// MATCH-ONLY: x and y built up in steps; passed directly, the arguments are pushed at other points.
 			float x, y;
 			for( int i = 0; i < 3; i++ )
 			{
@@ -203,7 +203,8 @@ void tKlingonRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 				y += offset;
 				view->mVtxCoord( g_0084eff0 * 0.85f, y, 0.0f );
 				view->mVtxTexCoord( g_00917898[1].u, g_00917898[1].v );
-				y = g_0084eff0 * 0.75f + g_00917848 * 0.15f;
+				y = g_00917848 * 0.15f;
+				y += g_0084eff0 * 0.75f;
 				y += offset;
 				view->mVtxCoord( g_0084eff0 * 0.85f, y, 0.0f );
 				view->mVtxTexCoord( g_00917898[0].u, g_00917898[1].v );
