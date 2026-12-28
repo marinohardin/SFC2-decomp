@@ -3,9 +3,12 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Exceptions/Validate.h"
 #include "unsorted/WONAPI__AsyncOpWithTracker.h"
+#include "unsorted/fn_005d479b_owner.h"
 #include "unsorted/fn_005d4ee3_class.h"
 #include "unsorted/fn_005d6617_owner.h"
+#include "unsorted/fn_005da821_owner.h"
 #include "unsorted/tObject_006e3000_shared.h"
 
 // Names from the exe's RTTI, which derives this class from AsyncOpWithTracker; 0x005d5b53 allocates
@@ -80,6 +83,36 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005d5a6d
+bool fn_005d4ee3_class::fn_005d5a6d()
+{
+	tGuard guard( this );
+	// MATCH-ONLY: the original's validate, spelled out with its __FILE__ and __LINE__.
+	if( !( ( (fn_005d479b_owner*)&field_064 )->fn_005d479b() == 0 ) )
+	{
+		nException::tValidationFailed failed(
+			"fSetupState == WONAPI::WS_Success",	// field_064
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\WonLogon.cpp", 296 );
+		failed.ReportException();
+	}
+	return field_165;
+}
+
+// FUNCTION: STARFLEETOP 0x005d5ae0
+bool fn_005d4ee3_class::fn_005d5ae0()
+{
+	tGuard guard( this );
+	// MATCH-ONLY: the original's validate, spelled out with its __FILE__ and __LINE__.
+	if( !( ( (fn_005d479b_owner*)&field_064 )->fn_005d479b() == 0 ) )
+	{
+		nException::tValidationFailed failed(
+			"fSetupState == WONAPI::WS_Success",	// field_064
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\WonLogon.cpp", 308 );
+		failed.ReportException();
+	}
+	return field_166;
+}
+
 // Starts the operation that gets the message of the day; its completion is field_1a4.
 // MATCH-ONLY: the casts reach the callees on the classes they are claimed on.
 // FUNCTION: STARFLEETOP 0x005d5b53
@@ -90,6 +123,41 @@ void fn_005d4ee3_class::fn_005d5b53()
 	operation.get()->field_20 = field_1a4.m_00;
 	reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
 	reinterpret_cast< fn_005d6ef7_object* >( &field_0a4 )->fn_005d6ef7( 100000 );
+}
+
+// FUNCTION: STARFLEETOP 0x005d5c03
+int fn_005d4ee3_class::fn_005d5c03()
+{
+	tGuard guard( this );
+	if( field_1a8->fn_005da7ae() )
+	{
+		if( field_1a8->fn_005da7cd() )
+			( (fn_005d6ef7_object*)&field_084 )->fn_005d6ef7( 0 );
+		else
+			( (fn_005d6ef7_object*)&field_084 )->fn_005d6ef7( -1506 );
+	}
+	return ( (fn_005d479b_owner*)&field_084 )->fn_005d479b();
+}
+
+// FUNCTION: STARFLEETOP 0x005d5c7b
+int fn_005d4ee3_class::fn_005d5c7b()
+{
+	tGuard guard( this );
+	return ( (fn_005d479b_owner*)&field_0a4 )->fn_005d479b();
+}
+
+// FUNCTION: STARFLEETOP 0x005d5cbf
+int fn_005d4ee3_class::fn_005d5cbf()
+{
+	tGuard guard( this );
+	return ( (fn_005d479b_owner*)&field_0e4 )->fn_005d479b();
+}
+
+// FUNCTION: STARFLEETOP 0x005d5d03
+int fn_005d4ee3_class::fn_005d5d03()
+{
+	tGuard guard( this );
+	return ( (fn_005d479b_owner*)&field_124 )->fn_005d479b();
 }
 
 // Starts the operation that reads the directory; its completion is field_048.

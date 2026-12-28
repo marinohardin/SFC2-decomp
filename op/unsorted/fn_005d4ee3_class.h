@@ -45,6 +45,9 @@ public:
 	int fn_005d5823();
 	bool fn_005d5a6d();
 	bool fn_005d5ae0();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	int fn_005d5c7b();
+#endif
 	int fn_005d5cbf();
 	int fn_005d5d03();
 	// HYPOTHESIS: 0x0045f500 keeps its result, an int.
