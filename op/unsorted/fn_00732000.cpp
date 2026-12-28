@@ -282,22 +282,22 @@ char *fn_00732530(char *start, unsigned long size)
 // FUNCTION: STARFLEETOP 0x007325c0
 int fn_007325c0(char *start, unsigned long size)
 {
-	if (VirtualFree(start, size, MEM_DECOMMIT))
-		return 1;
-	do
+	if (!VirtualFree(start, size, MEM_DECOMMIT))
 	{
-		MEMORY_BASIC_INFORMATION info;
-		VirtualQuery(start, &info, sizeof(info));
-		unsigned long available = (char *)info.BaseAddress + info.RegionSize - start;
-		unsigned long bytes = size < available ? size : available;
-		if (info.State != MEM_RESERVE)
+		do
 		{
-			if (info.State == MEM_FREE || !VirtualFree(start, bytes, MEM_DECOMMIT))
-				return 0;
-		}
-		start += bytes;
-		size -= bytes;
-	} while (size);
+			MEMORY_BASIC_INFORMATION info;
+			VirtualQuery(start, &info, sizeof(info));
+			unsigned long bytes = min(size, info.RegionSize + ((char *)info.BaseAddress - start));
+			if (info.State != MEM_RESERVE)
+			{
+				if (info.State == MEM_FREE || !VirtualFree(start, bytes, MEM_DECOMMIT))
+					return 0;
+			}
+			start += bytes;
+			size -= bytes;
+		} while (size);
+	}
 	return 1;
 }
 
