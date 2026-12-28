@@ -109,8 +109,8 @@ public:
 	tShadowInt field_0x4ec;
 	tShadowInt field_0x4f8;
 	tShadowInt field_0x504;
-	// 0x004a20ad stores field_0x18a0's address; vfunction13 the result of the object's slot 138.
-	tValue<long> *field_0x510;
+	// A tValue<long>*: 0x004a20ad stores field_0x18a0's address; vfunction13 the result of the object's slot 138.
+	int field_0x510;	// MATCH-ONLY: an int, as the constructor 0x0049f4b2 matches only so
 	tShadowInt field_0x514;
 	tShadowInt field_0x520;
 	// HYPOTHESIS: tValue<long>: 0x004a3eec stores at +0x18 and then notifies with (3, 0).

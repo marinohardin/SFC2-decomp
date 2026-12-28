@@ -110,7 +110,7 @@ void tActualPlayer::vfunction4(int aArg)
 	field_0x1754 = field_0x18bc;
 	((fn_004a46cd_object &)field_0xc18).fn_004a46cd(0);
 
-	fn_00482c00((tValueBase *)field_0xbcc, "PlayerRace");
+	fn_00482c00(&field_0xbcc, "PlayerRace");
 	fn_00482c00(&field_0xbfc, "WeaponArc");
 	fn_00482c00(&field_0xc18, "WeaponHealth");
 	fn_00482c00(&field_0xc34, "DisruptStatus1");
@@ -219,7 +219,7 @@ void tActualPlayer::vfunction4(int aArg)
 	fn_00482c00(&field_0x1c9c, "NumFighters");
 	fn_00482c00(&field_0x1cb8, "NumShuttles");
 	fn_00482c00(&field_0x1cd4, "NumWeasels");
-	fn_00482c00(field_0x510, "NumPlasma");
+	fn_00482c00((tValue<long> *)field_0x510, "NumPlasma");
 	fn_00482c00(&field_0x1cf0, "NumAwayTeams");
 	fn_00482c00(&field_0x1d0c, "NumBombs");
 	fn_00482c00(&field_0x1d44, "ECMstatus");
@@ -352,7 +352,7 @@ void tActualPlayer::fn_004a20ad( tEntityShip *aShip )
 		field_0x4f8.fn_004a68e2(none);
 		field_0x504.fn_004a68e2(none);
 	}
-	field_0x510 = none;
+	field_0x510 = (int)none;
 	field_0x73c = 0;
 	field_0x740 = 0;
 	field_0x121c = 0;
@@ -876,7 +876,7 @@ void tActualPlayer::vfunction13(void *aObject)
 	field_0xbf8 = &field_0xf94;
 	field_0xc18 = fn_004a6f3d(aObject);
 	field_0xbfc = ((fn_004a2e75_Object *)aObject)->vfunction129();
-	field_0x510 = ((fn_004a2e75_Object *)aObject)->vfunction139();
+	field_0x510 = (int)((fn_004a2e75_Object *)aObject)->vfunction139();
 	field_0x7f8.fn_004a68e2((tNotifier *)((char *)aObject + 0x9c));
 }
 
