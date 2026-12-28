@@ -10,10 +10,10 @@ void __cdecl fn_007364c0(char* aDest, const char* aSource) throw();
 // tHelpWinMgr_Base and tHelpWinMgr_SFC are in unsorted/tHelpWinMgr_SFC.h; empty lines keep the
 // line numbers.
 
-
-
-
-
+// HYPOTHESIS: the global manager at 0x00925378; its name is not known.
+// FUNCTION: STARFLEETOP 0x004c5267
+// FUNCTION: STARFLEETOP 0x004c525d
+tHelpWinMgr_SFC g_00925378;
 
 
 
