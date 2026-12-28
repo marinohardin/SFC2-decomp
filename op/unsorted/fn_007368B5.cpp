@@ -189,3 +189,50 @@ int fn_00736bfc(FILE* stream, const fpos_t* position)
 {
 	return fn_0073c899(stream, *position, SEEK_SET);
 }
+
+#include <stdlib.h>
+
+void fn_0073c959(FILE* stream);
+extern int g_00c7fee0;
+
+// HYPOTHESIS: 0x0074e321 passes the buffer and mode to setvbuf.
+// An unbuffered stream uses the two-byte buffer inside the FILE.
+// FUNCTION: STARFLEETOP 0x00736c14
+int fn_00736c14(FILE* stream, char* buffer, int mode, unsigned int size)
+{
+	int result = 0;
+	if (mode != _IONBF && (size < 2 || size > 0x7fffffff || (mode != _IOFBF && mode != _IOLBF)))
+		return -1;
+	size &= ~1;
+	fn_0073a9ef(stream);
+	fn_00736d20(stream);
+	fn_0073c959(stream);
+	stream->_flag &= ~0x3d0c;
+	if (mode & _IONBF)
+	{
+		stream->_flag |= _IONBF;
+		buffer = (char*)&stream->_charbuf;
+		size = 2;
+	}
+	else if (!buffer)
+	{
+		buffer = (char*)malloc(size);
+		if (!buffer)
+		{
+			++g_00c7fee0;
+			result = -1;
+		}
+		else
+			stream->_flag |= 0x408;
+	}
+	else
+		stream->_flag |= 0x500;
+	if (!result)
+	{
+		stream->_cnt = 0;
+		stream->_bufsiz = size;
+		stream->_ptr = stream->_base = buffer;
+	}
+	fn_0073aa41(stream);
+	return result;
+}
