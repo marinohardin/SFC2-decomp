@@ -358,6 +358,20 @@ fn_00402b90_Obj* fn_00753b11(fn_00402b90_Obj* facet)
 	return facet;
 }
 
+// HYPOTHESIS: the same facet registration sequence as 0x0040678d.
+extern fn_00402b90_Obj* g_00c807d8;
+void fn_00753fab();
+
+// FUNCTION: STARFLEETOP 0x00753b5f
+fn_00402b90_Obj* fn_00753b5f(fn_00402b90_Obj* facet)
+{
+	std::_Lockit lock;
+	g_00c807d8 = facet;
+	facet->fn_00402b90();
+	atexit(fn_00753fab);
+	return facet;
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
