@@ -315,18 +315,24 @@ void fn_005d6617_owner::fn_005d60f0()
 	}
 }
 
+// MATCH-ONLY: stores a status, for 0x005d6173 alone: with both of its stores made through an inline
+// function VC6 keeps this in esi and the operation in edi, as in the original; with direct calls it
+// swaps the two. What was inline there is not recovered.
+inline void fn_005d6173_store( fn_005d6ef7_object* status, long value )
+{
+	status->fn_005d6ef7( value );
+}
+
 // The answer of the operation 0x005d5fb4 starts: collects the addresses of the firewall servers and
 // starts the test of the first port.
 // MATCH-ONLY: the casts reach the members and the callees on the classes they are claimed on.
 // HYPOTHESIS: the entry's string at +0x1c is its name.
-// HYPOTHESIS: not exact: the original keeps this in esi and the operation in edi, here the two
-// registers are swapped; every other byte agrees.
 // FUNCTION: STARFLEETOP 0x005d6173
 void fn_005d6617_owner::fn_005d6173( WONAPI::SmartPtr< WONAPI::AsyncOp > operation )
 {
 	tGuard guard( this );
 	WONAPI::GetDirOp* reply = static_cast< WONAPI::GetDirOp* >( operation.get() );
-	( (fn_005d6ef7_object*)m_104 )->fn_005d6ef7( reply->field_30 );
+	fn_005d6173_store( (fn_005d6ef7_object*)m_104, reply->field_30 );
 	if( reply->field_30 == 0 )
 	{
 		for( std::list< fn_006e87b0_object* >::iterator i = reply->field_104.begin(); i != reply->field_104.end(); ++i )
@@ -345,7 +351,7 @@ void fn_005d6617_owner::fn_005d6173( WONAPI::SmartPtr< WONAPI::AsyncOp > operati
 	else
 	{
 		nLog::error << g_008742f0 << nLog::report;
-		m_64.fn_005d6ef7( reply->field_30 );
+		fn_005d6173_store( &m_64, reply->field_30 );
 	}
 }
 
