@@ -300,12 +300,10 @@ namespace WONAPI { class ConnectOp : public WONAPI::SocketOp
 // speed-built copy of the claimed deleting destructors 0x005d82d1 and 0x005d7c44.
 extern const void* const g_007b4b80[];
 extern const void* const g_007b4b04[];
-#define WONAPI_NOVTABLE __declspec( novtable )
-#else
-#define WONAPI_NOVTABLE
+namespace WONAPI { class __declspec( novtable ) SendBytesOp; class __declspec( novtable ) RecvMsgOp; }
 #endif
 
-namespace WONAPI { class WONAPI_NOVTABLE SendBytesOp : public WONAPI::SocketOp
+namespace WONAPI { class SendBytesOp : public WONAPI::SocketOp
 	{
 	public:
 		SendBytesOp( fn_0046de63_object* data, long param_2 );	// 0x005d825f
@@ -434,7 +432,7 @@ namespace WONAPI { class RecvBytesOp : public WONAPI::SocketOp
 	};
 }
 
-namespace WONAPI { class WONAPI_NOVTABLE RecvMsgOp : public WONAPI::RecvBytesOp
+namespace WONAPI { class RecvMsgOp : public WONAPI::RecvBytesOp
 	{
 	public:
 		RecvMsgOp( long param_1, fn_0046de63_Object* param_2 ) : RecvBytesOp( param_1, param_2 )
