@@ -5,6 +5,7 @@
 
 #define INTERLOCKED_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: slot 20 calls the <bool> assignment (0x005d8e25)
 #define INTERLOCKED_OUT_OF_LINE_SET_VAL	// MATCH-ONLY: slot 11 calls the <long> SetVal (0x00722760)
+#define SWITCH_ADDRESS_COMPARE_CONST	// MATCH-ONLY: slot 30 calls the address's 0x00718030
 #include "Switch/ObjectDirectory.h"
 #include "Common/Exceptions/Validate.h"
 #include "Common/Log/LogStream.h"
@@ -18,6 +19,8 @@
 #include "unsorted/fn_00727690_owner.h"
 #include "unsorted/fn_00727a30_owner.h"
 #include "unsorted/fn_00727a40_owner.h"
+#include "unsorted/fn_0072d210_type.h"
+#include "unsorted/fn_0072d370_type.h"
 #include "unsorted/nSwitch__tMessageCache.h"
 #include "unsorted/nSwitch__tPacket.h"
 #include "unsorted/tJobManager.h"
@@ -379,6 +382,73 @@ template<> inline tAccessPointer< iMessages, tSingleAccessWrapper< iMessages > >
 {
 	reinterpret_cast<iJobs::iPtr*>(this)->Done();
 }
+
+// HYPOTHESIS: the element of the addresses' vector as 0x0072a110 uses it, a smart pointer to a
+// tAddress; its assignment (0x0072d370) and deleting destructor (0x0072d210) are calls.
+class fn_0072a110_elem
+{
+public:
+	__forceinline fn_0072a110_elem& operator=( const fn_0072a110_elem& copy )
+	{
+		( (fn_0072d370_type*)this )->fn_0072d370( (const fn_0072d370_type&)copy );
+		return *this;
+	}
+	const nSwitch::tAddress* Get() const { return fObject; }
+
+private:
+	nSwitch::tAddress*	fObject;
+};
+
+// MATCH-ONLY: the library's vector::erase with its copy and _Destroy written out, so that VC6 expands
+// all of it whatever is left of its inline budget; the element's destructor goes by the name of the
+// shared deleting destructor.
+template<> __forceinline std::vector< fn_0072a110_elem >::iterator std::vector< fn_0072a110_elem >::erase( iterator _P )
+{
+	iterator _F = _P + 1;
+	iterator _L = _Last;
+	for( iterator _X = _P; _F != _L; ++_X, ++_F )
+		*_X = *_F;
+	_L = _Last;
+	for( _F = _L - 1; _F != _L; ++_F )
+		( (fn_0072d210_type*)_F )->fn_0072d210( 0 );
+	--_Last;
+	return _P;
+}
+
+// MATCH-ONLY: leaves no code, as fn_00729480_budget, but is larger: its calls at the end of
+// 0x0072a110 use up VC6's inline budget, so that the pointer's destructor calls Done (0x0072cae0)
+// there and expands it at the early return, as in the original.
+inline int fn_0072a110_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6] + p[7] * p[8] + p[9] * p[10] + p[11] * p[12] + p[13] * p[14] + p[15] * p[16];
+}
+
+// MATCH-ONLY: the access pointer's Done where the original expands the guard's constructor and calls
+// its destructor, in 0x0072a110; the pointer's own destructor uses the shared Done.
+class fn_0072a110_pointer
+{
+public:
+	__forceinline void Done()
+	{
+		fn_007299b0_guard lock( (tOptex*)fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fPointerOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	struct tWrapper
+	{
+		void*			fpPointer;
+		mutable tOptex	fPointerOptex;
+	};
+
+	int32u			fAccess[ sizeof( tOptex ) / 4 ];
+	void*			fPointer;
+	const tWrapper*	fPointerGuard;
+};
 
 // HYPOTHESIS: 0x00716040 writes an address to a stream, like an operator<<; not recovered.
 std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address );
@@ -749,6 +819,33 @@ void tObjectDirectory::fn_slot27( fn_00727a40_owner* entry )
 	tMessageCache* messageCache = new tMessageCache;
 	fn_slot15( *(const tUniqueName*)( (fn_00727a30_owner*)entry )->fn_00727a30(), (int32u)messageCache, true, NULL );
 	fn_00716040( nLog::info, (int32u*)( (fn_00727a30_owner*)entry )->fn_00727a30() ) << " closed" << nLog::report;
+}
+
+// Takes an address off the list at +0xfc; false when the list does not hold it.
+// The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x0072a110
+bool tObjectDirectory::fn_slot30( int32u arg )
+{
+	typedef std::vector< fn_0072a110_elem > iAddresses;
+	typedef fn_00729480_pointer< iAddresses > iAddressesPtr;
+
+	iJobs::iPtr addresses = ( (iJobs&)f_fc ).Lock();
+	for( iAddresses::iterator it = ( (iAddressesPtr&)addresses )->begin(); it != ( (iAddressesPtr&)addresses )->end(); it++ )
+	{
+		if( it->Get()->fn_00718030( *(const tAddress*)arg ) )
+		{
+			( (iAddressesPtr&)addresses )->erase( it );
+			return true;
+		}
+	}
+	( (fn_0072a110_pointer&)addresses ).Done();
+	fn_0072a110_budget( (const int*)this );
+	fn_0072a110_budget( (const int*)this );
+	fn_0072a110_budget( (const int*)this );
+	fn_0072a110_budget( (const int*)this );
+	fn_0072a110_budget( (const int*)this );
+	fn_00729480_budget( (const int*)this );
+	return false;
 }
 
 // FUNCTION: STARFLEETOP 0x0072a2c0

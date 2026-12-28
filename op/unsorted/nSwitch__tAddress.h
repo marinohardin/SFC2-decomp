@@ -80,7 +80,7 @@ namespace nSwitch
 		// HYPOTHESIS: 0x00717580, called with 0 by StreamIn when the address is a temporary one and
 		// with the other address's flag by 0x00717170, which passes it as a byte.
 		void fn_00717580( bool param_1 );
-#ifdef SWITCH_ADDRESS_MEMBERS	// MATCH-ONLY: seen by the units that use the members alone
+#if defined( SWITCH_ADDRESS_MEMBERS ) || defined( SWITCH_ADDRESS_COMPARE_CONST )	// MATCH-ONLY: seen by the units that use the members, and by the one that calls it (0x0072a110)
 		// HYPOTHESIS: 0x00718030 compares the two numbers with the other address's under the lock.
 		bool fn_00718030( const tAddress& other ) const;
 #endif

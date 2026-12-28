@@ -103,7 +103,7 @@ namespace nSwitch
 		// Slot 29 returns the object kept for a name, or 0 (0x00722940).
 		virtual void	fn_slot28( const tAddress& address, fn_00727a40_owner* entry );
 		virtual fn_00727a40_owner*	fn_slot29( const tUniqueName& name );
-		virtual int32u	fn_slot30( int32u arg );
+		virtual bool	fn_slot30( int32u arg );
 		// Slot 31 (0x007296c0).
 		virtual void	fn_slot31( void );
 

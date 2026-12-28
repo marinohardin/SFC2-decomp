@@ -155,12 +155,12 @@ fn_0072d1c0_type *fn_0072d1c0_type::fn_0072d1c0( unsigned char flags )
 	return this;
 }
 
-// HYPOTHESIS: the deleting destructor of an unnamed class; fn_00722c10 is its destructor.
-struct fn_0072d210_type
-{
-	void fn_00722c10();
-	fn_0072d210_type *fn_0072d210( unsigned char flags );
-};
+#include "unsorted/fn_0072d210_type.h"
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0072d210
 fn_0072d210_type *fn_0072d210_type::fn_0072d210( unsigned char flags )
@@ -245,24 +245,24 @@ void* fn_0072d340_use()
 	return fn_0072d340_emit::fn_0072d340_address();
 }
 
-// HYPOTHESIS: the assignment of a smart pointer whose object has its count 0xc bytes in; neither
-// class is known.
-struct fn_0072d370_count : public tRefCount
-{
-};
+#include "unsorted/fn_0072d370_type.h"
 
-struct fn_0072d370_object
-{
-	char field_0[0xc];
-	fn_0072d370_count field_c;
-};
 
-struct fn_0072d370_type
-{
-	fn_0072d370_object* field_0;
 
-	fn_0072d370_type& fn_0072d370( const fn_0072d370_type& copy );
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0072d370
 fn_0072d370_type& fn_0072d370_type::fn_0072d370( const fn_0072d370_type& copy )
