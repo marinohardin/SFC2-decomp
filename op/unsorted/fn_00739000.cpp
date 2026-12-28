@@ -95,3 +95,33 @@ extern "C" char* __cdecl _itoa(int value, char* text, int radix)
 		fn_00739231(value, text, radix, 0);
 	return text;
 }
+
+// FUNCTION: STARFLEETOP 0x00739231
+void fn_00739231(unsigned long value, char* text, unsigned int radix, int negative)
+{
+	if (negative)
+	{
+		*text++ = '-';
+		value = -value;
+	}
+	char* first = text;
+	do
+	{
+		unsigned int digit = (unsigned int)(value % radix);
+		value /= radix;
+		if (digit > 9)
+			*text++ = (char)('a' + digit - 10);
+		else
+			*text++ = (char)('0' + digit);
+	} while (value > 0);
+	*text = 0;
+	--text;
+	do
+	{
+		char temp = *text;
+		*text = *first;
+		*first = temp;
+		--text;
+		++first;
+	} while (first < text);
+}
