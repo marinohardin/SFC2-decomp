@@ -127,15 +127,15 @@ int fn_006ceb80_owner::fn_006cec70(fn_0046de63_object* data, int a2)
 	return op->m30;
 }
 
-// HYPOTHESIS: the owner's class and the pointed-at class are unknown; the object is counted at +4.
-class fn_006ced70_owner
-{
-public:
-	WONAPI::SmartPtr< fn_0046de63_Object > fn_006ced70();
+#include "unsorted/fn_006ced70_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char pad_00[0x68];
-	fn_0046de63_Object* field_68;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006ced70
 WONAPI::SmartPtr< fn_0046de63_Object > fn_006ced70_owner::fn_006ced70()
