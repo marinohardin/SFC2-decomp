@@ -57,6 +57,22 @@ int tMaulerBeam::vfunction133()
 	return 1;
 }
 
+#include "unsorted/tEntity.h"
+
+// FUNCTION: STARFLEETOP 0x004e171a
+float tMaulerBeam::fn_004e171a()
+{
+	// HYPOTHESIS: the object at +0x2c is the one tEntity.h reaches at 0xad4 of a ship: its slot
+	// at 0x168 returns an object whose slot at 0x138 returns a float.
+	if (field_2c)
+	{
+		tObject_0042496f_member91* part = ((tObject_0042496f_member*)field_2c)->vfunction91();
+		if (part)
+			return part->vfunction79();
+	}
+	return 0.0f;
+}
+
 // FUNCTION: STARFLEETOP 0x004e173e
 void tMaulerBeam::vfunction65(char)
 {

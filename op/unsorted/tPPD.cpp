@@ -45,6 +45,23 @@ tPPD::tPPD(int param_1, fn_004e1e99_arg* param_2)
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x004ea712
+bool tPPD::fn_004ea712(tPhysicalEntity *aTarget)
+{
+	field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), (tEntity*)aTarget);
+	if (field_fc == 1)
+	{
+		if (field_f4 < g_00798378 && field_f4 > g_007a94ac)
+			return true;
+	}
+	else
+	{
+		if (field_f4 >= g_00857510[0] && field_f4 < g_00857510[6])
+			return true;
+	}
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x004ea775
 int tPPD::vfunction133()
 {
