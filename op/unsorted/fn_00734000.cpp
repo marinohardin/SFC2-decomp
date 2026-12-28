@@ -566,24 +566,20 @@ void fn_00734c90(char *pool)
 int fn_007325c0(char *start, unsigned long size);
 void fn_00734e70(char *pool, char *node);
 
-// HYPOTHESIS: trim an unpooled region, accounting for both counters when tracked.
+// Trims an unpooled region, accounting for both counters when tracked.
 // FUNCTION: STARFLEETOP 0x00734d70
 int fn_00734d70(char *pool, char *region, unsigned long size, int track)
 {
 	if (pool)
 		return 0;
-	unsigned long limit = g_00c7fe98;
-	if (!limit)
-		limit = g_00c7fe98 = fn_00732710();
-	unsigned long &oldSize = *(unsigned long *)(region + 8);
-	if (oldSize > limit && !fn_007325c0(region + size, oldSize - size))
+	if (*(unsigned long *)(region + 8) > (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) &&
+	    !fn_007325c0(region + size, *(unsigned long *)(region + 8) - size))
 		return 0;
 	if (track)
-		g_00c7fe90 += size - oldSize;
-	g_00c7fe8c += size - oldSize;
-	char *previous = *(char **)(region + 4);
-	oldSize = size;
-	if (previous && !(*(unsigned long *)region & 1))
+		g_00c7fe90 += size - *(unsigned long *)(region + 8);
+	g_00c7fe8c += size - *(unsigned long *)(region + 8);
+	*(unsigned long *)(region + 8) = size;
+	if (*(char **)(region + 4) && !(*(unsigned long *)region & 1))
 		fn_00734e70(0, *(char **)region);
 	return 1;
 }
@@ -625,31 +621,31 @@ void fn_00734e70(char *pool, char *node)
 }
 
 
-// HYPOTHESIS: the requested length may change while extending the committed range.
+// The requested length may change while extending the committed range.
 // FUNCTION: STARFLEETOP 0x00734ee0
 int fn_00734ee0(char *pool, char *start, unsigned long size, unsigned long *requested, unsigned long flags)
 {
 	if (*requested <= size)
 	{
-		if (*requested < size)
+		if (*requested >= size)
+			return 1;
+		if (fn_00732500(pool, start + *requested, size - *requested, flags, 1))
 		{
-			if (!fn_00732500(pool, start + *requested, size - *requested, flags, 1))
-				goto failed;
 			g_00c7fe8c += *requested - size;
+			return 1;
 		}
 	}
 	else
 	{
 		unsigned long extra = *requested - size;
-		if (!(flags & 0x80) && g_00c7fe8c + extra > g_0088e7dc && !fn_00733b80(0, 19))
-			goto failed;
-		if (!fn_007323b0(pool, start + size, extra, &extra, flags))
-			goto failed;
-		*requested = size + extra;
-		g_00c7fe8c += extra;
+		if (((flags & 0x80) || g_00c7fe8c + extra <= g_0088e7dc || fn_00733b80(0, 19)) &&
+		    fn_007323b0(pool, start + size, extra, &extra, flags))
+		{
+			*requested = size + extra;
+			g_00c7fe8c += extra;
+			return 1;
+		}
 	}
-	return 1;
-failed:
 	return 0;
 }
 
