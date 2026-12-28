@@ -418,13 +418,13 @@ void fn_0046bc50_Object::fn_0046be61( int param1, int param2, tMapObject* object
 
 // HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of the rectangle at 0x34; it maps
 // a cell to the point at its middle, with the shorts at 0x08 and 0x0a as the numbers of cells.
-// HYPOTHESIS: partial: the original loads bottom and top after the division for the width; this
-// build schedules the two loads before it. The instructions are otherwise the same.
+// MATCH-ONLY: the parentheses around the two divisions: without them the compiler moves the loads
+// of bottom and top before the division for the width.
 // FUNCTION: STARFLEETOP 0x0046bdbf
 tPoint fn_0046b6ac_Object::fn_0046bdbf( int column, int row )
 {
-	float width = (float)m34.mWidth() / m08;
-	float height = (float)m34.mHeight() / m0a;
+	float width = ( (float)m34.mWidth() / m08 );
+	float height = ( (float)m34.mHeight() / m0a );
 	float halfWidth = width / 2;
 	float halfHeight = height / 2;
 	tPoint point;
