@@ -228,6 +228,20 @@ template<> std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<c
 	_Init(std::_Locinfo());
 }
 
+// HYPOTHESIS: the same facet registration sequence as 0x0040678d.
+extern fn_00402b90_Obj* g_00c80828;
+void fn_00756b8e();
+
+// FUNCTION: STARFLEETOP 0x007568bf
+fn_00402b90_Obj* fn_007568bf(fn_00402b90_Obj* facet)
+{
+	std::_Lockit lock;
+	g_00c80828 = facet;
+	facet->fn_00402b90();
+	atexit(fn_00756b8e);
+	return facet;
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
 
