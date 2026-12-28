@@ -666,27 +666,21 @@ int __fastcall fn_00731b90(char *region, char **state, int check)
 
 // HYPOTHESIS: the list is bounded by the number of available slots.
 // A result of -1 means corruption, 0 means the address is on the list.
+// MATCH-ONLY: the kind is tested once per value, and the loop divides by an
+// int copy of the length. One if, or one variable, changes the registers.
 // FUNCTION: STARFLEETOP 0x00731c80
 int __fastcall fn_00731c80(char *region, char *pool, char *block)
 {
-	unsigned short size;
-	char *end;
-	if ((region[0x0a] & 7) == 1)
-	{
-		size = *(unsigned short *)(pool + 0x2c);
-		end = *(char **)(region + 0x10);
-	}
-	else
-	{
-		size = *(unsigned short *)(region + 0x20) << 2;
-		end = *(char **)(region + 0x14);
-	}
+	unsigned short kind = *(unsigned short *)(region + 0x0a) & 7;
+	unsigned short length = kind == 1 ? *(unsigned short *)(pool + 0x2c) : *(unsigned short *)(region + 0x20) << 2;
+	char *end = kind == 1 ? *(char **)(region + 0x10) : *(char **)(region + 0x14);
+	int size = length;
 	char *entry = *(char **)(region + 0x0c);
 	char *first = region + 0x28;
-	char *last = end - size;
+	char *last = end - length;
 	unsigned short bytes = (unsigned short)(end - first);
-	unsigned short count = bytes / size;
-	if (bytes % size)
+	unsigned short count = bytes / length;
+	if (bytes % length)
 		return -1;
 	while (entry)
 	{
@@ -737,8 +731,7 @@ int __stdcall fn_00731d40(char *pool)
 					int spins = 50;
 					while (!g_00c7fe7c)
 					{
-						void **busy = (void **)(pool + 0xc0);
-						if (*busy && poolTakeToken(busy))
+						if (*(void **)(pool + 0xc0) && poolTakeToken((void **)(pool + 0xc0)))
 							break;
 						if (!spins--)
 						{
