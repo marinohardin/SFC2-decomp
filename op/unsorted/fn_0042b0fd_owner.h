@@ -6,9 +6,24 @@
 
 // HYPOTHESIS: a container of tIDs laid out like this compiler's std::vector (allocator, first,
 // last, end of storage); 0x0042add2 appends one tID. The names are placeholders.
+#if defined( FN_0042B0FD_OWNER_VECTOR_DESTRUCTOR )
+#include <vector>
+// Defined in unsorted/fn_0053D691.cpp (0x0053d691).
+template<> std::vector< nDatabase::tID >::~vector();
+#endif
+
 class fn_0042b0fd_owner
 {
 public:
+#if defined( FN_0042B0FD_OWNER_VECTOR_DESTRUCTOR )
+	// MATCH-ONLY: the vector's own destructor under its claimed name, for the unit that emits the
+	// implicit destructor (0x0053ebd1) of a class with a member of this type.
+	~fn_0042b0fd_owner()
+	{
+		typedef std::vector< nDatabase::tID > tVector;
+		( (tVector*)this )->tVector::~tVector();
+	}
+#endif
 	// MATCH-ONLY: sets nothing; tPreparedMissions' copy constructor (0x0054f971) calls the vector's
 	// copy constructor on the member itself.
 	fn_0042b0fd_owner()
