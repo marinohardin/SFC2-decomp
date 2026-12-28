@@ -1,10 +1,15 @@
 #define tvectormath_all_members 1    // 0x00528b17 calls tPoint3::operator!=
+#define tObject_0096eca8_CONSTRUCTED 1    // the global is defined below
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tAIData.h"
 #include "unsorted/tAICaptain.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_00527c83_Holder.h"
+
+// FUNCTION: STARFLEETOP 0x0052888e
+// FUNCTION: STARFLEETOP 0x0052887d
+tObject_0096eca8 gObject_0096eca8 = 1.0f;
 
 // HYPOTHESIS: 0x005289e7 initialises the part of the object at +0x1a4; its class is unknown.
 void* __fastcall fn_005289e7(void* p);
