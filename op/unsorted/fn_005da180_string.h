@@ -154,6 +154,50 @@ namespace std
 #if defined(FN_005DA180_STRING_LIBRARY_TRAITS) || defined(FN_005DA180_STRING_LIBRARY_ALLOCATOR)
 		basic_string(const C* _S);	// <vector> names it in the exceptions it throws
 #endif
+#ifdef FN_005DA180_STRING_FN_006ED000
+		// MATCH-ONLY: assign( pointer, count ) as 0x006ed560 expands it: _Grow, trimming, with _Tidy
+		// expanded where the string becomes empty and called where it grows.
+		basic_string& _AssignGrow(const C* _S, unsigned int _N)
+		{
+			if (_GrowAssign(_N))
+			{
+				_CopyExpanded(_Ptr, _S, _N);
+				_Eos(_N);
+			}
+			return (*this);
+		}
+		bool _GrowAssign(unsigned int _N)
+		{
+			if (_MaxSizeExpanded() < _N)
+				_Xlen();
+			_Len = 0;
+			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
+				if (_N == 0)
+				{
+					_TidyExpanded(true);
+					return (false);
+				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				_TidyExpanded(true);
+				return (false);
+			}
+			else
+			{
+				if (0x1f < _Res || _Res < _N)
+				{
+					_Tidy(true);
+					fn_005da242(_N);
+				}
+				return (true);
+			}
+		}
+#endif
 #ifdef FN_005DA180_STRING_DEFAULT_CONSTRUCTOR
 		// MATCH-ONLY: the default constructor as 0x006f0760 and 0x006f1ae0 expand it.
 		explicit basic_string(const A& _Alloc = A())
