@@ -23,6 +23,11 @@ class fn_005efe60_object;
 
 
 #include "unsorted/tMissionRelayC.h"
+#include "unsorted/nAsyncClientMissionProcedures__tClearMissionLists.h"
+#include "unsorted/nAsyncClientMissionProcedures__tHostNewMissionMsg.h"
+#include "unsorted/nAsyncClientMissionProcedures__tPlayNewMissionMsg.h"
+#include "unsorted/nAsyncClientMissionProcedures__tReadyToPlayResponseMsg.h"
+#include "unsorted/nAsyncClientMissionProcedures__tReceiveMissionLists.h"
 
 
 
@@ -82,6 +87,73 @@ bool tMissionRelayC::vfunction4()
 	field_b8.Enter();
 	field_b8.Leave();
 	return true;
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only, and its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. Defined here, after the destructor, which the body
+// would change. The original sets no unwind state before the guard's release in the functions
+// below, so the compiler had seen this body and knew Leave cannot throw.
+inline void tOptex::Leave()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005f00a7
+void tMissionRelayC::fn_005f00a7( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	*result = new nAsyncClientMissionProcedures::tHostNewMissionMsg( this, (void*)field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005f0111
+void tMissionRelayC::fn_005f0111( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	*result = new nAsyncClientMissionProcedures::tPlayNewMissionMsg( this, (void*)field_d0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005f017b
+void tMissionRelayC::fn_005f017b( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	*result = new nAsyncClientMissionProcedures::tReceiveMissionLists( this );
+}
+
+// FUNCTION: STARFLEETOP 0x005f01df
+void tMissionRelayC::fn_005f01df( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	*result = new nAsyncClientMissionProcedures::tClearMissionLists();
+}
+
+// FUNCTION: STARFLEETOP 0x005f023e
+void tMissionRelayC::fn_005f023e( nSwitch::tAsyncProcedure** result )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	*result = new nAsyncClientMissionProcedures::tReadyToPlayResponseMsg( this, (void*)field_d0 );
 }
 
 // FUNCTION: STARFLEETOP 0x005f0306

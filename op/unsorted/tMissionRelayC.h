@@ -23,6 +23,14 @@ public:
 	// HYPOTHESIS: this class's, from its place in the unit; 0x005ec491 passes it the address of the
 	// request it has read, by value.
 	void fn_005f02a8( nSwitch::tAddress address );
+	// HYPOTHESIS: these five are this class's, from their place in the unit; each makes one mission
+	// procedure under the relay's lock. The parameter is the result type of the class's callback
+	// (RTTI: tMemberCallback<tMissionRelayC,nSwitch::tAsyncProcedure**>).
+	void fn_005f00a7( nSwitch::tAsyncProcedure** result );
+	void fn_005f0111( nSwitch::tAsyncProcedure** result );
+	void fn_005f017b( nSwitch::tAsyncProcedure** result );
+	void fn_005f01df( nSwitch::tAsyncProcedure** result );
+	void fn_005f023e( nSwitch::tAsyncProcedure** result );
 	void fn_005f0306( int32u value );
 	// HYPOTHESIS: this class's, from its place in the unit; 0x005ebfbe passes it the request it has
 	// read, by value, and the answer of 0x005ee15c.
