@@ -57,13 +57,19 @@ int fn_005d9859( int param_1 );
 // The mission relay's name, in unsorted/fn_005B07E7.cpp.
 extern std::string g_00c38828;
 
+// MATCH-ONLY: leaves no code. Its calls below, after the switch, change the shares of VC6's inline
+// budget, so that the first stream's `vbase destructor' (0x00401fd2) is expanded and the second's
+// stays a call, as in the original; what changed that budget there is not recovered.
+inline int fn_005b113c_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // The callback for message 31, the status of an empire: sends a message when an empire comes close
 // to winning or no longer is, or calls 0x005b25de.
 // HYPOTHESIS: what the status values mean is not recovered beyond the two texts.
 // MATCH-ONLY: the cast reaches the response's status (+0x10, 0x005e8f21) by the name the symbol
 // table has.
-// HYPOTHESIS: one difference remains. The original expands the first stream's `vbase destructor'
-// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2), as for the second.
 // FUNCTION: STARFLEETOP 0x005b113c
 void nAsyncMapProcedures::tProcessBattle::fn_005b113c( const nDataStore::tBuffer* buffer )
 {
@@ -96,6 +102,8 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b113c( const nDataStore::tBuffer
 		fn_005b25de( 2 );
 		break;
 	}
+	fn_005b113c_budget( (const int*)this ); fn_005b113c_budget( (const int*)this );
+	fn_005b113c_budget( (const int*)this ); fn_005b113c_budget( (const int*)this );
 }
 
 // The callback for message 32, all the characters: sends each one's mission relay a campaign event

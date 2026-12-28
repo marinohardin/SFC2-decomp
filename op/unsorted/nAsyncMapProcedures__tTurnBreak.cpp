@@ -139,9 +139,9 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b46d2()
         int maximum = 0;
         for (std::vector<tTension>::iterator entry = row->field_0x10.begin();
              entry != row->field_0x10.end(); ++entry) {
-            const int tension = entry->field_0x10;
-            if (tension > maximum)
-                maximum = tension;
+            // The slot is declared int32u; the original compares it signed.
+            if (static_cast<int>(entry->field_0x10) > maximum)
+                maximum = static_cast<int>(entry->field_0x10);
         }
         // HYPOTHESIS: 0.0 models the x87 comparison against a double.
         for (entry = row->field_0x10.begin();
