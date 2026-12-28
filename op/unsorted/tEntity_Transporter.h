@@ -29,7 +29,7 @@ public:
 	char field_0x94[4];
 	bool field_0x98;
 	tID field_0x9c;
-	char field_0xa0[0xc];
+	tPoint3 field_0xa0;	// HYPOTHESIS: the point the first constructor is given
 	tID field_0xac;
 };
 

@@ -55,6 +55,24 @@ int tEntity_Transporter::vfunction18()
 	return 15;
 }
 
+// MATCH-ONLY: the time is stored through an inline function: a plain assignment puts the
+// constructor's return value before the store. The original's name for it is not known.
+inline void fn_inline_set(double &aTo, double aValue)
+{
+	aTo = aValue;
+}
+
+// FUNCTION: STARFLEETOP 0x0041bf84
+tEntity_Transporter::tEntity_Transporter(tID aID, tPoint3 aPoint)
+	: field_0x90((tFx_Transporter *)fn_00508076((float)(g_00797398 * g_00797390))),
+	  field_0x98(false),
+	  field_0xa0(aPoint),
+	  field_0xac(aID)
+{
+	fClassification |= 0x80;
+	fn_inline_set(*(double *)field_0x88, g_00c7c148);
+}
+
 // FUNCTION: STARFLEETOP 0x0041bf68
 // FUNCTION: STARFLEETOP 0x0041c008
 tEntity_Transporter::~tEntity_Transporter()
