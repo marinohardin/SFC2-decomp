@@ -306,3 +306,9 @@ extern "C" int __cdecl isspace(int value)
 {
 	return g_0088eddc > 1 ? fn_0073a6d1(value, 8) : g_0088ebd0[value] & 8;
 }
+
+// FUNCTION: STARFLEETOP 0x00738a41
+extern "C" int __cdecl isalnum(int value)
+{
+	return g_0088eddc > 1 ? fn_0073a6d1(value, 0x107) : g_0088ebd0[value] & 0x107;
+}
