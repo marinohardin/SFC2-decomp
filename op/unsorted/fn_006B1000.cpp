@@ -71,7 +71,7 @@ extern const double g_007b96e8;
 // HYPOTHESIS: vertex flag 0x08 caches the packed colour and flag 0x02 caches the
 // projected coordinates. Both depth paths use the same colour conversion.
 // MATCH-ONLY: both copies of the conversion are expanded in the draw loop.
-static __forceinline unsigned short PointColor(tView3DExt::tPolyVtx &v, const tGLPixFmt &fmt)
+static __forceinline unsigned long PointColor(tView3DExt::tPolyVtx &v, const tGLPixFmt &fmt)
 {
 	if (!(v.field_0x00 & 8))
 	{
@@ -92,9 +92,11 @@ static __forceinline unsigned short PointColor(tView3DExt::tPolyVtx &v, const tG
 				((0xffUL >> fmt.field_0004[3].field_0004) << fmt.field_0004[3].field_0008);
 		*(unsigned long *)v.field_0x24 = color;
 	}
-	return *(unsigned short *)v.field_0x24;
+	return *(unsigned long *)v.field_0x24;
 }
 
+// HYPOTHESIS: not exact by the two pixel stores: the original computes the row address in ecx
+// with the surface bits in eax, and loads the colour's low word before it adds the two.
 // FUNCTION: STARFLEETOP 0x006b1230
 bool tSWView3D::vfunction100(int mode, int count)
 {
@@ -143,12 +145,13 @@ bool tSWView3D::vfunction100(int mode, int count)
 			if (field_5fc5)
 				*z = (unsigned short)depth;
 			PointColor(v, field_5f6c);
-			*(unsigned short *)(field_5fb0 + field_5fac * y + x * 2) = *(unsigned short *)v.field_0x24;
+			int offset = field_5fac * y + x * 2;
+			*(unsigned short *)(field_5fb0 + offset) = *(unsigned short *)v.field_0x24;
 		}
 		else
 		{
-			PointColor(v, field_5f6c);
-			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = *(unsigned short *)v.field_0x24;
+			unsigned long color = PointColor(v, field_5f6c);
+			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = (unsigned short)color;
 		}
 	}
 	return true;
