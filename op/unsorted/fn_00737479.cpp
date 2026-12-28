@@ -145,3 +145,13 @@ unsigned long* fn_00737762()
 {
 	return (unsigned long*)(fn_0073c023() + 12);
 }
+
+#include <locale.h>
+
+extern lconv* g_0088eac8;
+
+// FUNCTION: STARFLEETOP 0x0073776b
+extern "C" lconv* __cdecl localeconv()
+{
+    return g_0088eac8;
+}
