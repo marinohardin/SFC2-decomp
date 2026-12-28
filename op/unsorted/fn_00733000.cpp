@@ -431,10 +431,10 @@ char *fn_00733660(char *pool)
 				else
 				{
 					slot = (char **)(root + 0xd0);
-					int remaining = 66;
 					if (g_00c7fe80)
 					{
-						do
+						int remaining = 67;
+						while (remaining--)
 						{
 							++slot;
 							if (*slot && *(long *)(*slot + 0x1f4) && *(char ***)(*slot + 0x1e4) != slot)
@@ -442,15 +442,16 @@ char *fn_00733660(char *pool)
 								ReleaseSharedSlot(slot);
 								break;
 							}
-						} while (remaining--);
+						}
 					}
 					else
 					{
-						do
+						int remaining = 67;
+						while (remaining--)
 						{
 							if (!*++slot)
 								break;
-						} while (remaining--);
+						}
 					}
 				}
 			}
@@ -549,7 +550,8 @@ int __fastcall fn_00733d30(char *stack, int *report, int limit);
 void fn_00733dd0();
 
 // HYPOTHESIS: the first two words of the error record are its code
-// and address. The finally handler at 0x00733c8a balances the nesting.
+// and address. All 266 bytes up to 0x00733c8a agree; what differs is only that the finally
+// handler (call 0x00733dd0, ret) is a separate function row at 0x00733c8a in the original's index.
 // FUNCTION: STARFLEETOP 0x00733b80
 int __fastcall fn_00733b80(void *address, int error)
 {
