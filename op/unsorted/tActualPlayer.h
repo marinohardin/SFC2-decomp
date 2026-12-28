@@ -30,13 +30,13 @@ typedef char tTransporterStat_size_is_0x28[ sizeof( tTransporterStat ) == 0x28 ?
 // class's object; their layouts are not declared here. The vtable has 27 slots; 0x0049f4b2
 // also holds tPlayerShadow's constructor inline. vfunctionN is slot N-1; the one-argument
 // functions take a pointer to an object whose slots 0x200 and 0x228 they call (a ship), so
-// the argument is a void pointer here.
+// the argument is a void pointer here. The destructor is implicit: 0x004a04a9 does not store
+// this class's vtable.
 
 class tActualPlayer : public tPlayerShadow
 {
 public:
 	tActualPlayer();
-	virtual ~tActualPlayer();
 	virtual void vfunction4(int aArg);
 	virtual void vfunction5(void *aObject);
 	virtual void vfunction6(void *aObject);
@@ -76,16 +76,16 @@ public:
 	tShadowDragBar field_0x4c;
 	tShadowGaugeStr field_0x58;
 	tShadowFloat field_0xac;
-	tShadowFloat field_0xb8;
+	tShadowDragBar field_0xb8;
 	tShadowFloat field_0xc4;
 	tShadowFloat field_0xd0;
-	tShadowFloat field_0xdc;
-	tShadowFloat field_0xe8;
+	tShadowDragBar field_0xdc;
+	tShadowDragBar field_0xe8;
 	tShadowGaugeStr field_0xf4;
 	tShadowFloat field_0x148;
 	tShadowGaugeStr field_0x154;
 	tShadowFloat field_0x1a8;
-	tShadowFloat field_0x1b4;
+	tShadowDragBar field_0x1b4;
 	tShadowGaugeStr field_0x1c0;
 	tShadowGaugeStr field_0x214;
 	tShadowGaugeStr field_0x268;
@@ -97,9 +97,9 @@ public:
 	tShadowFloat field_0x388;
 	tShadowGaugeStr field_0x394;
 	tShadowFloat field_0x3e8;
-	tShadowFloat field_0x3f4;
+	tShadowDragBar field_0x3f4;
 	tShadowFloat field_0x400;
-	tShadowFloat field_0x40c;
+	tShadowDragBar field_0x40c;
 	tShadowFloat field_0x418;
 	tShadowFloat field_0x424;
 	tShadowGaugeStr field_0x430;
@@ -151,7 +151,7 @@ public:
 	tShadowIntStr field_0xadc;
 	tShadowIntStr field_0xb2c;
 	tShadowIntStr field_0xb7c;
-	char field_0xbcc[0x1c];  // a value object, constructed by tValueBase (0x00436633) and given its own vtable
+	tValue<long> field_0xbcc;
 	// HYPOTHESIS: the object the vfunction5 to vfunction9 family is given; the next four are set
 	// to the addresses of tMinMaxFloat members by vfunction5.
 	void *field_0xbe8;
@@ -260,7 +260,7 @@ public:
 	tValue<long> field_0x1884;
 	tValue<long> field_0x18a0;
 	tMinMaxFloat field_0x18bc;
-	char field_0x18e0[0x24];  // tMinMaxInt (RTTI, constructor 0x0043dfb3)
+	tMinMaxInt field_0x18e0;
 	tMinMaxFloat field_0x1904;
 	tMinMaxFloat field_0x1928;
 	tMinMaxFloat field_0x194c;
