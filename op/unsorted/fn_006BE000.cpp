@@ -252,3 +252,137 @@ int fn_006bea90(void **connection, void *buffer, int value)
 	sprintf(text, "%d", value);
 	return fn_006bea60(connection, buffer, text);
 }
+
+// MATCH-ONLY: the diagnostics share the folded return at 0x006c9980.
+void LogThreadEvent(char *, long);
+typedef void (*fn_006beac0_Message)(void **, const char *, ...);
+
+// FUNCTION: STARFLEETOP 0x006beac0
+int fn_006beac0(void **connection, unsigned int socket, void *buffer, int *count, int *closed, const char *tag)
+{
+	fn_006be9b0_buffer *b = (fn_006be9b0_buffer *)buffer;
+	char *data = b->data;
+	int capacity = b->capacity;
+	int used = b->length;
+	int total = 0;
+	int done = 0;
+	int result;
+	do {
+		if (used + 4096 > capacity) {
+			capacity = used + 4096;
+			data = (char *)realloc(data, capacity + 1);
+			if (!data) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+		}
+		result = recv(socket, data + used, capacity - used, 0);
+		if (result == SOCKET_ERROR) {
+			if (WSAGetLastError() != WSAEWOULDBLOCK) {
+				fn_006baac0(connection, "There was an error reading from a socket.");
+				return 3;
+			}
+		}
+		else if (result == 0) {
+			done = 1;
+			((fn_006beac0_Message)LogThreadEvent)(connection, "RECVXXXX(%s): Connection closed\n", tag);
+		}
+		else {
+			used += result;
+			total += result;
+		}
+		data[used] = 0;
+	} while (result != SOCKET_ERROR && !done);
+	b->data = data;
+	b->length = used;
+	b->capacity = capacity;
+	*count = total;
+	*closed = done;
+	return 0;
+}
+
+void fn_006baa90(void **connection, int code, const char *message);
+int fn_006bfbb0(void **connection, int result, int fatal);
+
+// FUNCTION: STARFLEETOP 0x006bebe0
+int fn_006bebe0(void **connection, unsigned int socket, void *buffer, int *closed, int flag, const char *tag)
+{
+	fn_006be9b0_buffer *b = (fn_006be9b0_buffer *)buffer;
+	char *data = b->data;
+	int length = b->length;
+	int offset = b->offset;
+	int remaining = length - offset;
+	int sent = 0;
+	int done = 0;
+	int result;
+	if (!remaining)
+		return 0;
+	do {
+		result = send(socket, &data[offset + sent], remaining, 0);
+		if (result == SOCKET_ERROR) {
+			if (WSAGetLastError() != WSAEWOULDBLOCK) {
+				fn_006baa90(connection, 5, "There was an error sending on a socket.");
+				fn_006bfbb0(connection, 3, 0);
+				return 3;
+			}
+		}
+		else if (result == 0) {
+			((fn_006beac0_Message)LogThreadEvent)(connection, "SENDXXXX(%s): Connection closed\n", tag);
+			done = 1;
+		}
+		else {
+			remaining -= result;
+			sent += result;
+		}
+	} while (result != SOCKET_ERROR && result != 0 && remaining > 0);
+	if (flag) {
+		if (sent > 0) {
+			memmove(data, data + sent, remaining + 1);
+			length -= sent;
+		}
+	}
+	else
+		offset += sent;
+	b->length = length;
+	b->offset = offset;
+	*closed = done;
+	return 0;
+}
+
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int length);
+
+// FUNCTION: STARFLEETOP 0x006bece0
+int fn_006bece0(void *connection, char **buffer, char **message)
+{
+	fn_006be9b0_buffer *b = (fn_006be9b0_buffer *)buffer;
+	char text[16];
+	char *end = strchr(b->data, '\n');
+	if (end) {
+		if (strncmp(end - 5, "\\msg\\", 5) != 0)
+			return 3;
+		*end = 0;
+		if (strncmp(b->data, "\\m\\1", 4) != 0)
+			return 3;
+		if (!fn_006ba840((void **)connection, b->data, "\\len\\", text, sizeof(text)))
+			return 3;
+		int length = atoi(text) + 1;
+		if (b->length > end - b->data + length) {
+			if (end[length])
+				return 3;
+			char *copy = (char *)malloc(length);
+			if (!copy) {
+				fn_006baac0((void **)connection, "Out of memory.");
+				return 1;
+			}
+			memcpy(copy, end + 1, length);
+			*message = copy;
+			b->length += b->data - length - end - 1;
+			memcpy(b->data, end + length + 1, b->length);
+		}
+		else {
+			*end = '\n';
+			*message = NULL;
+		}
+	}
+	return 0;
+}
