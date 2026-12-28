@@ -94,12 +94,11 @@ unsigned char fn_006f0280_object::fn_006f0420()
 	return 0;
 }
 
-// HYPOTHESIS: the test of the first byte's sign differs in one instruction (jge for the exe's jns).
 // FUNCTION: STARFLEETOP 0x006f04c0
 char fn_006f04c0_object::fn_006f04c0()
 {
-	char first = fn_006f0370();
-	if (first < 0)
+	unsigned char first = fn_006f0370();
+	if (first & 0x80)
 	{
 		int count = first & 0x7f;
 		if ((unsigned int)(field_8 - field_10) >= (unsigned int)count)
