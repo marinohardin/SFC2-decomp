@@ -41,6 +41,40 @@ void nSwitch::tSwitch::fn_00714b90( int32 type, void* message )
 
 }
 
+// HYPOTHESIS: a holder like the one at 0x00607364, an ownership flag at +0x00 that deletes the object it
+// points to; its virtual destructor is at vtable offset 0x28. The names are unknown.
+class fn_00714c10_target
+{
+public:
+	virtual void v00();
+	virtual void v04();
+	virtual void v08();
+	virtual void v0c();
+	virtual void v10();
+	virtual void v14();
+	virtual void v18();
+	virtual void v1c();
+	virtual void v20();
+	virtual void v24();
+	virtual ~fn_00714c10_target();
+};
+
+class fn_00714c10_holder
+{
+public:
+	void fn_00714c10();
+
+	bool	m_00;
+	fn_00714c10_target	*m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x00714c10
+void fn_00714c10_holder::fn_00714c10()
+{
+	if( m_00 )
+		delete m_04;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00714c60 is not defined in a unit yet.
 void fn_00714c60();
 
