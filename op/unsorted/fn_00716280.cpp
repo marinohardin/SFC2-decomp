@@ -18,4 +18,10 @@ void tResponse::StreamIn( nDataStore::tInput& input )
 	input.Read( (byte*)&m_0c, sizeof( m_0c ) );
 }
 
+// FUNCTION: STARFLEETOP 0x00716310
+void tResponse::fn_00716310( int32 param_1 )
+{
+	m_0c = param_1;
+}
+
 }

@@ -154,6 +154,26 @@ int8u nSwitch::tObject_007197c0::fn_0071a2f0()
 	return 0;
 }
 
+// MATCH-ONLY: declared only, so that the <short> conversion is a call (0x0071c750).
+template<> tInterlockedType<short>::operator short() const;
+
+// FUNCTION: STARFLEETOP 0x0071a460
+int16 nSwitch::tObject_007197c0::fn_0071a460()
+{
+	return field_54;
+}
+
+#include "unsorted/fn_007186e0_holder.h"
+
+// HYPOTHESIS: the two members, a 16-bit number at +0 and the callback at +4.
+// FUNCTION: STARFLEETOP 0x0071a470
+fn_007186e0_holder* fn_007186e0_holder::fn_0071a470( int32u arg, void* callback )
+{
+	*(int16*)pad00 = (int16)arg;
+	m_04 = (fn_007186e0_target*)callback;
+	return this;
+}
+
 // The SDK's inline constructors, which the headers only declare.
 template< typename tPtrType >
 inline tSingleAccessWrapper<tPtrType>::tSingleAccessWrapper( tPtrType* pointer ) :
