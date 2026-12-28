@@ -82,9 +82,9 @@ static __forceinline unsigned short PointColor(tView3DExt::tPolyVtx &v, const tG
 		b.f = v.field_0x3c * 255.0f + kFloatToInt;
 		unsigned long color;
 		if (fmt.field_0034 == 2)
-			color = ((((r.s & ~7) << 5) | (g.s & ~7)) << 2) | (b.s >> 3);
+			color = ((((r.s & ~7) << 5) | (g.s & ~7)) << 2) | (short)(b.s >> 3);
 		else if (fmt.field_0034 == 3)
-			color = ((((r.s & ~7) << 5) | (g.s & ~3)) << 3) | (b.s >> 3);
+			color = ((((r.s & ~7) << 5) | (g.s & ~3)) << 3) | (short)(b.s >> 3);
 		else
 			color = (((b.l & 0xff) >> fmt.field_0004[2].field_0004) << fmt.field_0004[2].field_0008) |
 				(((g.l & 0xff) >> fmt.field_0004[1].field_0004) << fmt.field_0004[1].field_0008) |
@@ -108,23 +108,25 @@ bool tSWView3D::vfunction100(int mode, int count)
 	{
 		tPolyVtx &v = mVtxCache[i];
 		float w = v.field_0x10;
-		if (v.field_0x0c < -w || v.field_0x0c > w ||
-			v.field_0x04 < w * minX || v.field_0x04 > w * maxX ||
-			v.field_0x08 < w * minY || v.field_0x08 > w * maxY)
+		if (-w > v.field_0x0c || v.field_0x0c > w ||
+			w * minX > v.field_0x04 || w * maxX < v.field_0x04 ||
+			w * minY > v.field_0x08 || w * maxY < v.field_0x08)
 			continue;
 		if (!(v.field_0x00 & 2))
 		{
 			v.field_0x00 |= 2;
-			if (!(v.field_0x00 & 0x10))
+			float reciprocal;
+			if (v.field_0x00 & 0x10)
+				reciprocal = v.field_0x20;
+			else
 			{
-				v.field_0x20 = 1.0f / v.field_0x10;
 				v.field_0x00 |= 0x10;
+				v.field_0x20 = reciprocal = 1.0f / v.field_0x10;
 			}
-			float *screen = (float *)v.field_0x14;
-			screen[0] = v.field_0x04 * v.field_0x20;
-			screen[1] = v.field_0x08 * v.field_0x20;
-			screen[0] += kFloatToInt;
-			screen[1] += kFloatToInt;
+			((float *)v.field_0x14)[0] = v.field_0x04 * reciprocal;
+			((float *)v.field_0x14)[1] = v.field_0x08 * reciprocal;
+			((float *)v.field_0x14)[0] += kFloatToInt;
+			((float *)v.field_0x14)[1] += kFloatToInt;
 		}
 		int x = *(short *)v.field_0x14;
 		int y = *(short *)(v.field_0x14 + 4);
@@ -132,18 +134,22 @@ bool tSWView3D::vfunction100(int mode, int count)
 			continue;
 		if (field_5fb4 && field_5fc6)
 		{
-			unsigned short *z = (unsigned short *)((unsigned char *)field_5fb4 + field_5fc0 * y) + x;
 			union { double d; long l; } fixed;
 			fixed.d = v.field_0x20 + g_007b96e8;
 			unsigned long depth = fixed.l >> 3;
+			unsigned short *z = (unsigned short *)((unsigned char *)field_5fb4 + field_5fc0 * y + x * 2);
 			if (depth < *z)
 				continue;
 			if (field_5fc5)
 				*z = (unsigned short)depth;
-			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = PointColor(v, field_5f6c);
+			PointColor(v, field_5f6c);
+			*(unsigned short *)(field_5fb0 + field_5fac * y + x * 2) = *(unsigned short *)v.field_0x24;
 		}
 		else
-			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = PointColor(v, field_5f6c);
+		{
+			PointColor(v, field_5f6c);
+			((unsigned short *)(field_5fb0 + field_5fac * y))[x] = *(unsigned short *)v.field_0x24;
+		}
 	}
 	return true;
 }
