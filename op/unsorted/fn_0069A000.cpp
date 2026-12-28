@@ -349,6 +349,12 @@ bool tApplication::fn_0069a9e0(int)
 	return false;
 }
 
+// FUNCTION: STARFLEETOP 0x0069a9f0
+bool tApplication::fn_0069a9f0(int, int, int, int)
+{
+	return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0069aa00
 int tApplication::fn_0069aa00()
 {
