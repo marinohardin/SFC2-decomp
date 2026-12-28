@@ -130,6 +130,8 @@ iTruth tPoint3::mNormalize(void)
 // STARFLEETOP 0x00c69ff4; name and type from the SDK library's symbols.
 extern void (*BestMult)(float *, float *, float *);
 
+// HYPOTHESIS: two adjacent stores are swapped; where kind is 2 the original clears f3x4 just
+// before it stores fM[3][3], this just after. Everything else matches.
 // FUNCTION: STARFLEETOP 0x0069b450
 void tMatrix::mMult(const tMatrix &b)
 {
@@ -138,8 +140,8 @@ void tMatrix::mMult(const tMatrix &b)
 		const int kind = f3x4 * 2 + b.f3x4;
 		float x, y, z, w;
 
-		// MATCH-ONLY: in the rows with w, columns 1 and 3 group x, y and z in parentheses; the
-		// plain sum of four adds w second in column 1 and first in column 3, not last.
+		// MATCH-ONLY: in the rows with w, the parentheses in columns 1, 2 and 3 give the original's
+		// order of the additions; with a plain sum of four the compiler puts w elsewhere.
 
 		if (kind == 3)
 		{
