@@ -106,18 +106,10 @@ void tRomulanOutlinedRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int v
 			view->mEndPrimitive();
 
 			view->mBeginPrimitive( (ePrimitiveType)3 );
-			width = g_0084fb5c * 1.1f;
-			height = g_0084fb5c * 0.5f;
-			view->mVtxCoord( field_0c.x - width, field_0c.y - height, field_0c.z );
-			width = g_0084fb5c * 1.1f;
-			height = g_0084fb5c * 0.5f;
-			view->mVtxCoord( width + field_0c.x, field_0c.y - height, field_0c.z );
-			width = g_0084fb5c * 0.9f;
-			height = g_0084fb5c * 0.5f;
-			view->mVtxCoord( field_0c.x + width, field_0c.y + height, field_0c.z );
-			width = g_0084fb5c * 0.9f;
-			height = g_0084fb5c * 0.5f;
-			view->mVtxCoord( field_0c.x - width, field_0c.y + height, field_0c.z );
+			view->mVtxCoord( field_0c.x - g_0084fb5c * 1.1f, field_0c.y - g_0084fb5c * 0.5f, field_0c.z );
+			view->mVtxCoord( field_0c.x + g_0084fb5c * 1.1f, field_0c.y - g_0084fb5c * 0.5f, field_0c.z );
+			view->mVtxCoord( field_0c.x + g_0084fb5c * 0.9f, field_0c.y + g_0084fb5c * 0.5f, field_0c.z );
+			view->mVtxCoord( field_0c.x - g_0084fb5c * 0.9f, field_0c.y + g_0084fb5c * 0.5f, field_0c.z );
 			view->mEndPrimitive();
 
 			if( g_0091a234 )
