@@ -3,9 +3,14 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/fn_00406003_append.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/Streamable.h"
 #include "unsorted/tCampaignInfo.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
 #include "unsorted/fn_00570754_owner.h"
+#include "unsorted/fn_00576a95_owner.h"
+#include "unsorted/fn_00404230_open.h"
 
 // MATCH-ONLY: defined in unsorted/fn_0047D000.cpp (0x0047dda0).
 namespace std { template<> void vector<tCampaignInfo>::push_back( const tCampaignInfo &value ); }
@@ -120,4 +125,66 @@ void tSFCFileDatabaseMgr::AddDBInfo(const std::string& name)
 		fn_00576ad6(&campaignInfo, name);
 		m_0x1cc.push_back(campaignInfo);
 	}
+}
+
+// MATCH-ONLY: the linker folded this destructor with the one claimed on fn_005717f7_vector
+// (0x00571a7a); the function below calls it under that name.
+template<> inline std::vector< byte >::~vector()
+{
+	( (fn_005717f7_vector*)this )->fn_005717f7_vector::~fn_005717f7_vector();
+}
+
+// The SDK's inline functions of the buffer and its reader, expanded into the function below as
+// in the original.
+inline nDataStore::tBuffer::~tBuffer()
+{
+}
+
+inline void nDataStore::tInput::AddFlags( iInputFlags newFlags, bool replaceNewFlags )
+{
+	fInputFlags = replaceNewFlags ? newFlags : ( fInputFlags | newFlags );
+}
+
+// MATCH-ONLY: leaves no code. Its calls at the end of 0x005768eb change the shares of VC6's inline
+// budget, so that the stream's first `vbase destructor' (0x004021b8) stays a call and the second is
+// expanded, as in the original; what changed that budget there is not recovered.
+inline int fn_005768eb_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
+// Reads the information file of a save directory. A file of the older version also holds the
+// campaign information: then both files are written again in the current form.
+// FUNCTION: STARFLEETOP 0x005768eb
+bool tSFCFileDatabaseMgr::ReadDatabaseInfo(const std::string& path, tDatabaseInfo* info)
+{
+	std::string filename = path + "\\" + kDatabaseInfoFileName;
+	std::ifstream infoFile(filename.c_str(), std::ios::in | std::ios::binary);
+
+	if (infoFile.fail())
+		return false;
+
+	nDataStore::tBuffer buffer;
+	infoFile >> buffer;
+
+	nDataStore::tInput input(&buffer);
+	input.AddFlags(nDataStore::tInput::kReadVersion | nDataStore::tInput::kReadCRC, true);
+
+	tSFCDatabaseInfo databaseInfo;
+	input >> databaseInfo;
+	((fn_00576a95_owner*)info)->fn_00576a95(databaseInfo);
+
+	if (databaseInfo.field_002c)
+	{
+		WriteDatabaseInfo(databaseInfo, path);
+		fn_00576c0e(&databaseInfo.field_0030, path);
+	}
+
+	fn_005768eb_budget((const int*)this); fn_005768eb_budget((const int*)this);
+	fn_005768eb_budget((const int*)this); fn_005768eb_budget((const int*)this);
+	fn_005768eb_budget((const int*)this); fn_005768eb_budget((const int*)this);
+	fn_005768eb_budget((const int*)this); fn_005768eb_budget((const int*)this);
+	fn_005768eb_budget((const int*)this); fn_005768eb_budget((const int*)this);
+	fn_005768eb_budget((const int*)this); fn_005768eb_budget((const int*)this);
+	return true;
 }
