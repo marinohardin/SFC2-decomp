@@ -42,6 +42,8 @@ public:
 	void fn_0045a9c4( const char *aClassName, int aID, int aTeam, int aIndex );
 	void fn_0045ac69( const unsigned char *aBuffer );
 	void fn_0045acf2();
+	// HYPOTHESIS: a member, as its neighbours are; it does not use this.
+	void fn_0045ad95( const unsigned char *aBuffer );
 	// HYPOTHESIS: 0x00426f1a passes a team record's +0x4c and +0x50 and keeps the result as a race.
 	int fn_0045ba1b( unsigned int aKind, unsigned int aMask );
 	void fn_0045bed7( const unsigned char *aBuffer, unsigned long aSize );

@@ -26,23 +26,23 @@ extern tEntityMgr g_008e1060;
 
 
 
-// HYPOTHESIS: only the overrides at slots 2, 4, 10 and 17, the new slot 66 and the members at 0x1bc and 0x1c0 are declared.
-class tEntity_Corpses : public tPhysicalEntity
-{
-public:
-	tEntity_Corpses();
-	virtual ~tEntity_Corpses();
-	virtual void vfunction3();
-	virtual void vfunction5();
-	virtual void vfunction11(tSFCStream &s, int32u mode);
-	virtual int vfunction18();
-	// HYPOTHESIS: the first slot this class adds; it sets the parent's ID.
-	virtual void vfunction67(long aID);
+// The class is in unsorted/tEntity_Corpses.h; empty lines keep the line numbers.
+#include "unsorted/tEntity_Corpses.h"
 
-	tFx_Corpses *field_0x1bc;
-	// HYPOTHESIS: the parent's ID; 0x0041203a saves it as "fParentID".
-	long field_0x1c0;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: returns the effect object the entity keeps; 0x004edc1e takes no argument.
 tFx_Corpses *fn_004edc1e();

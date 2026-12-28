@@ -18,6 +18,8 @@ public:
 	virtual int vfunction18();
 	virtual void vfunction25(tID aID);
 	virtual void vfunction67(tEntity_Astral *aOther);
+	// Slot 67: 0x00411790, folded with tPhysicalEntity::vfunction41; copies the name to +0x11c.
+	virtual void vfunction68(const char *aName);
 
 	int field_0x1bc;
 };
