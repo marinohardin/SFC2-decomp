@@ -290,3 +290,18 @@ unsigned short fn_007399e7(unsigned short wc)
 		result[0] = wc;
 	return result[0];
 }
+
+#include <stdio.h>
+
+void fn_0073a9ef(void* stream);
+void fn_0073aa41(void* stream);
+size_t fn_00739aa3(void* buffer, size_t size, size_t count, FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00739a74
+extern "C" size_t __cdecl fread(void* buffer, size_t size, size_t count, FILE* stream)
+{
+	fn_0073a9ef(stream);
+	size_t n = fn_00739aa3(buffer, size, count, stream);
+	fn_0073aa41(stream);
+	return n;
+}
