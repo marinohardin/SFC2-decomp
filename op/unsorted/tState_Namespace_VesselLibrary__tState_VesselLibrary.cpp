@@ -26,6 +26,7 @@ extern const char g_0079ff28[];
 #include "unsorted/tState_VesselLibrary.h"
 #include <string.h>
 #include "unsorted/tCampaignState.h"
+#define TOBJECT_0092DEB4_VFUNCTION71_TWO_ARGUMENTS
 #include "unsorted/tObject_0092deb4.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
@@ -49,6 +50,13 @@ extern const char g_008497e8[];
 extern const char g_008497f4[];
 extern const char g_00849800[];
 
+// HYPOTHESIS: an entry of the vector at +0x1154: a hull class and whether it may be shown.
+struct tState_VesselLibrary_hull
+{
+	int m_00;
+	bool m_04;
+};
+typedef std::vector<tState_VesselLibrary_hull> tState_VesselLibrary_hulls;
 
 // HYPOTHESIS: returns the state's name.
 // FUNCTION: STARFLEETOP 0x00489744
@@ -350,6 +358,122 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction3()
 			return;
 		}
 	}
+}
+
+// HYPOTHESIS: shows the next hull class of the list that has a ship type the game allows.
+// HYPOTHESIS: not exact: the original keeps the last entry's hull class in edx and the first
+// entry's address in edi; this body has the two registers the other way round.
+// FUNCTION: STARFLEETOP 0x00489fc4
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489fc4( unsigned char tries )
+{
+	for ( ; tries > 0 && !( (tState_VesselLibrary_hulls &)m_1154 ).empty(); tries-- )
+	{
+		const int last = ( (tState_VesselLibrary_hulls &)m_1154 ).back().m_00;
+		for ( tState_VesselLibrary_hulls::iterator it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin(); it != ( (tState_VesselLibrary_hulls &)m_1154 ).end(); ++it )
+		{
+			if ( m_28 == it->m_00 )
+			{
+				do
+				{
+					if ( it->m_00 == last )
+						it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin();
+					else
+						++it;
+				}
+				while ( !it->m_04 );
+				m_28 = it->m_00;
+				fn_0048a55f( m_28 );
+				break;
+			}
+		}
+		tShipUI *ui = &m_48;
+		ui->fn_004cd1db( m_2c.m18 - 1, m_28, (int)"HULL_TEMPLATE", (int)m_0c );
+		int count = 0;
+		do
+		{
+			if ( fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+				break;
+			count++;
+			ui->fn_004cd2f6();
+		}
+		while ( m_48.m_100c != 0 );
+		fn_004d34c5( 0x10001, count == 1 );
+		fn_004d34c5( 0x10002, count == 1 );
+		if ( fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+			return;
+	}
+}
+
+// HYPOTHESIS: shows the previous hull class of the list that has a ship type the game allows.
+// FUNCTION: STARFLEETOP 0x0048a0bd
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a0bd( unsigned char tries )
+{
+	for ( ; tries > 0 && !( (tState_VesselLibrary_hulls &)m_1154 ).empty(); tries-- )
+	{
+		const int first = ( (tState_VesselLibrary_hulls &)m_1154 ).front().m_00;
+		for ( tState_VesselLibrary_hulls::iterator it = ( (tState_VesselLibrary_hulls &)m_1154 ).begin(); it != ( (tState_VesselLibrary_hulls &)m_1154 ).end(); ++it )
+		{
+			if ( m_28 == it->m_00 )
+			{
+				do
+				{
+					if ( it->m_00 == first )
+						it = ( (tState_VesselLibrary_hulls &)m_1154 ).end() - 1;
+					else
+						--it;
+				}
+				while ( !it->m_04 );
+				m_28 = it->m_00;
+				fn_0048a55f( m_28 );
+				break;
+			}
+		}
+		tShipUI *ui = &m_48;
+		ui->fn_004cd1db( m_2c.m18 - 1, m_28, (int)"HULL_TEMPLATE", (int)m_0c );
+		int count = 0;
+		do
+		{
+			if ( fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+				break;
+			count++;
+			ui->fn_004cd2f6();
+		}
+		while ( m_48.m_100c != 0 );
+		fn_004d34c5( 0x10001, count == 1 );
+		fn_004d34c5( 0x10002, count == 1 );
+		if ( fn_0048a2b1( &ui->m_0c[ui->m_100c] ) )
+			return;
+	}
+}
+
+// HYPOTHESIS: true when this race has a ship type of this hull class that the game allows.
+// FUNCTION: STARFLEETOP 0x0048a1b4
+bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a1b4( long value, int filter )
+{
+	const long race = m_2c.m18;
+	bool found = false;
+	if ( value == race )
+	{
+		char *names = new char[0x80 * 0x20];
+		int count = g_008949a0.fn_0040a6cd( value, filter, names, 0x80, 0x20 );
+		while ( count-- )
+		{
+			tShipSpecs specs;
+			if ( g_008949a0.fn_0040a621( names + count * 0x20, &specs ) )
+			{
+				long level = specs.m_5e0;
+				if ( level <= fn_005c7fb3( (char *)&gObject_0090b730 ) )
+				{
+					found = true;
+					break;
+				}
+			}
+		}
+		delete[] names;
+	}
+	else if ( gObject_0092deb4->vfunction71( value, filter ) )
+		found = true;
+	return found;
 }
 
 // HYPOTHESIS: true when the ship type of this name exists and its level is one the game allows.

@@ -107,7 +107,13 @@ public:
 	virtual void vfunction68();
 	virtual void vfunction69();
 	virtual void vfunction70();
+	// HYPOTHESIS: 0x0048a1b4 passes a race and a hull class and tests the answer in al.
+	// MATCH-ONLY: only that function's unit sets the switch.
+#if defined( TOBJECT_0092DEB4_VFUNCTION71_TWO_ARGUMENTS )
+	virtual bool vfunction71(int a, int b);
+#else
 	virtual void vfunction71();
+#endif
 	virtual void vfunction72();
 	// HYPOTHESIS: takes three arguments: 0x00416a0e and 0x00437db7 push a 1 before the two, and
 	// 0x0052ca48, called in between, takes one. tEntityMgr's 0x00423831 is written with two and waits

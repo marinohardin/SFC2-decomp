@@ -37,9 +37,9 @@ public:
 	// HYPOTHESIS: lists the ship types of this hull class (the word at +0x28).
 	void fn_00489bd9( int hull );
 	// HYPOTHESIS: members of this state: vfunction3 calls them with this. The argument types are
-	// the words it pushes, and 0x0048a38f answers in al.
-	void fn_00489fc4( int value );
-	void fn_0048a0bd( int value );
+	// the words it pushes (the first two read a byte), and 0x0048a38f answers in al.
+	void fn_00489fc4( unsigned char tries );
+	void fn_0048a0bd( unsigned char tries );
 	void fn_0048a344( int control );
 	bool fn_0048a38f();
 	// HYPOTHESIS: members of this state: vfunction2 calls both with this and no argument.
