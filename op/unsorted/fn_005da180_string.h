@@ -429,7 +429,6 @@ namespace std
 			else if (_N < _Len)
 				_Len = _N;
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
-			{
 				if (_N == 0)
 				{
 #ifdef FN_005DA180_STRING_FN_006F2000
@@ -439,27 +438,30 @@ namespace std
 #endif
 					return (false);
 				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				if (_Trim)
+					_Tidy(true);
+				else if (_Ptr != 0)
+					_Eos(0);
+				return (false);
 			}
 			else
 			{
-				if (_N == 0)
+				if (_Trim && (0x1f < _Res || _Res < _N))
 				{
-					if (_Trim)
-						_Tidy(true);
-					else if (_Ptr != 0)
-						_Eos(0);
-					return (false);
-				}
-				if (_Trim)
-				{
-					if (_Res <= 0x1f && _Res >= _N)
-						return (true);
 					_Tidy(true);
+					fn_005da242(_N);
 				}
-				else if (_Res >= _N)
-					return (true);
+				else if (!_Trim && _Res < _N)
+					fn_005da242(_N);
+				return (true);
 			}
-			return (fn_005da242(_N), true);
 		}
 		// MATCH-ONLY: _Grow without trimming, _Tidy expanded in it.
 		bool _GrowExpanded(unsigned int _N)
@@ -469,25 +471,28 @@ namespace std
 			if (_N < _Len)
 				_Len = _N;
 			if (_Ptr != 0 && _Refcnt(_Ptr) != 0)
-			{
 				if (_N == 0)
 				{
 					_TidyExpanded(true);
 					return (false);
 				}
+				else
+				{
+					fn_005da242(_N);
+					return (true);
+				}
+			if (_N == 0)
+			{
+				if (_Ptr != 0)
+					_Eos(0);
+				return (false);
 			}
 			else
 			{
-				if (_N == 0)
-				{
-					if (_Ptr != 0)
-						_Eos(0);
-					return (false);
-				}
-				if (_Res >= _N)
-					return (true);
+				if (_Res < _N)
+					fn_005da242(_N);
+				return (true);
 			}
-			return (fn_005da242(_N), true);
 		}
 		// MATCH-ONLY: this header's char_traits::copy, for the units that see the library's own.
 		static void _CopyExpanded(C* _X, const C* _Y, unsigned int _N)

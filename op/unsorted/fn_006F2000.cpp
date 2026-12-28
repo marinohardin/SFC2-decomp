@@ -104,8 +104,6 @@ std::basic_string<char> fn_006f1ae0_object::fn_006f20b0( __int64 value )
 	return bytes;
 }
 
-// HYPOTHESIS: not exact in one pair of instructions, as 0x006ee2e0: before the call to 0x005da242 the
-// original loads ecx and then pushes the size, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f21b0
 std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006f21b0(unsigned int _N, char _C)
 {

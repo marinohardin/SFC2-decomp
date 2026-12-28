@@ -59,9 +59,6 @@ public:
 };
 
 // Copies the bytes; with the flag it also steps over a sequence's tag (0x30) and its length.
-// HYPOTHESIS: not exact in two places: before the call to 0x005da242 the original loads ecx and then
-// pushes the size, this body the other way round, and it loads that ecx once, ahead of the branch
-// that leads to this call or to the first call of 0x005da20a.
 // FUNCTION: STARFLEETOP 0x006f0280
 fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bool flag )
 	: m_0x00( (const char*)data, size ), m_0x10( 0 ), m_0x14( true )
@@ -73,8 +70,6 @@ fn_006f0280_object::fn_006f0280_object( const unsigned char * data, int size, bo
 }
 
 // Returns the next byte and steps over it; 0 at the end, which clears m_0x14.
-// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
-// loads ecx and then pushes the size, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f0370
 unsigned char fn_006f04c0_object::fn_006f0370()
 {
@@ -86,7 +81,6 @@ unsigned char fn_006f04c0_object::fn_006f0370()
 }
 
 // Returns the next byte without stepping over it; 0 at the end, which clears m_0x14.
-// HYPOTHESIS: not exact in the same pair of instructions as 0x006f0370.
 // FUNCTION: STARFLEETOP 0x006f0420
 unsigned char fn_006f0280_object::fn_006f0420()
 {

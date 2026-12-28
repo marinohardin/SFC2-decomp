@@ -13,9 +13,6 @@
 #include <string.h>
 
 // Sets the first string to eight 0xff bytes.
-// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
-// loads ecx and then pushes the 8, this body the other way round. Tried in _Grow without effect: the
-// library's own branches, the second test against _FROZEN, a variable that holds this.
 // FUNCTION: STARFLEETOP 0x006ee2e0
 void fn_006ed560_object::fn_006ee2e0()
 {
