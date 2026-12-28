@@ -223,8 +223,8 @@ void tState_Skirmish::fn_00480abf( int param_1, const std::vector< class tShip >
 #include "unsorted/fn_00534f60_owner.h"
 #include "unsorted/fn_00898c24_object.h"
 
-// Defined in unsorted/fn_00483000.cpp (0x0048340c).
-template<> std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last );
+// The erase of the list of teams (0x0048340c), which clear() calls.
+#include "unsorted/fn_0048340c_erase.h"
 
 C_0060e11e *fn_0060e11e();
 char fn_0046a713();
