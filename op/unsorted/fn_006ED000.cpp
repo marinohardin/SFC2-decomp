@@ -34,8 +34,8 @@ void fn_006eca40( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 int fn_006ec5f0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a );
 void fn_006eb8d0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, int count );
 void fn_006ec800( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits, int param7 );
-// HYPOTHESIS: 0x006ec4c0 is not written yet; the parameters are what 0x006ed110 passes, with the
-// types and names of 0x006ec800's.
+// 0x006ec4c0 raises a to the power of b modulo modulus; it is defined in unsorted/fn_006EC000.cpp,
+// next to 0x006ec800.
 void fn_006ec4c0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b, const WONAPI::BigInteger& modulus, const WONAPI::BigInteger& reciprocal, short bits );
 
 // FUNCTION: STARFLEETOP 0x006ed080
