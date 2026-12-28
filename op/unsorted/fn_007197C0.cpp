@@ -12,7 +12,11 @@
 class fn_007134c0_Object;
 fn_007134c0_Object* fn_007134c0();
 
-// MATCH-ONLY: the destructor below expands the SDK's inline member.
+// MATCH-ONLY: the destructor below expands the SDK's inline members.
+template<> inline tInterlockedScalar<bool>::~tInterlockedScalar()
+{
+}
+
 template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
 {
 }

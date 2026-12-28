@@ -72,3 +72,6 @@ tCentralObjectDirectory::~tCentralObjectDirectory()
 }
 
 };
+
+// The compiler's adjustor thunk of the deleting destructor, for the base at +0xb4.
+// FUNCTION: STARFLEETOP 0x00723f80 ??_EtCentralObjectDirectory@nSwitch@@WLE@AEPAXI@Z

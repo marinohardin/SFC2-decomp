@@ -112,6 +112,13 @@ void fn_00713f90_owner::fn_00713f90( int arg0, int arg1 )
 	m_b4->vfunction16( arg0, arg1 );
 }
 
+// MATCH-ONLY: the cast; the slot is declared with a pointer to a number.
+// FUNCTION: STARFLEETOP 0x00713fb0
+void nSwitch::tSwitch::fn_00713fb0( tDataHandler* handler )
+{
+	( (tObjectDirectory*)f_b4.Get() )->fn_slot23( (int32u*)handler );
+}
+
 // FUNCTION: STARFLEETOP 0x00713fd0
 tSmartPtr<nSwitch::tAddress> nSwitch::tSwitch::fn_00713fd0( const tUniqueName& name )
 {

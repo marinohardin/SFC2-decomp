@@ -5,6 +5,7 @@
 
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/MemberCallback.h"
+#include "Common/FunctionCallback.h"
 
 namespace nSwitch { class tSwitchDirectory; }
 
@@ -23,6 +24,13 @@ inline tMemberCallback<nSwitch::tSwitchDirectory,long>::~tMemberCallback()
 // MATCH-ONLY: the original unit built this callback, which emitted its vtable and deleting
 // destructor here; nothing claimed here constructs one, so an explicit instantiation does it.
 template class tMemberCallback<nSwitch::tSwitchDirectory,long>;
+
+// FUNCTION: STARFLEETOP 0x006f6740
+template<>
+void tFunctionCallback<long>::Callback( long result )
+{
+	fpFunction( result );
+}
 
 extern "C" int atexit(void (*func)(void));
 

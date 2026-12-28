@@ -8,6 +8,16 @@
 
 extern "C" int atexit(void (*func)(void));
 
+void fn_006f3880();
+
+// HYPOTHESIS: returns 0, as the original's cleared eax shows; the table's symbol says void.
+// FUNCTION: STARFLEETOP 0x006f3870
+int fn_006f3870()
+{
+	atexit(fn_006f3880);
+	return 0;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006f38d0 is not defined in a unit yet.
 void fn_006f38d0();
 

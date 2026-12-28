@@ -54,6 +54,16 @@ inline void tOptex::Leave()
 	}
 }
 
+#include "Common/MemberCallback.h"
+#include "unsorted/tJobManager.h"
+
+// HYPOTHESIS: operator() is slot 2, as for the instance at 0x007185e0.
+// FUNCTION: STARFLEETOP 0x00722040
+void tMemberCallback<tJobManager,long>::operator()( long result )
+{
+	( fpMemberClass->*fpMemberFunction )( result );
+}
+
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x00722050
 template<> tSmartPtr<tLanguageTag>::tSmartPtr( const tSmartPtr<tLanguageTag>& copy ) :
@@ -94,22 +104,22 @@ fn_00722070_owner::~fn_00722070_owner()
 
 // HYPOTHESIS: the owner and the node are unknown; the shape (an optex, a flag and a node that holds
 // another optex at +4) is the only evidence.
-class fn_007221c0_node
-{
-public:
-	int f00;
-	tOptex fOptex;
-};
+#include "unsorted/fn_007221c0_owner.h"
 
-class fn_007221c0_owner
-{
-public:
-	~fn_007221c0_owner();
 
-	tOptex fOptex;
-	int f14;
-	fn_007221c0_node* f18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x007221c0
 fn_007221c0_owner::~fn_007221c0_owner()
@@ -210,13 +220,13 @@ template<> tSmartPtr<tRefCount>* copy_backward( tSmartPtr<tRefCount>* _F, tSmart
 
 // HYPOTHESIS: only what the deleting destructor needs; the destructor (0x007224e0) is declared
 // without virtual so that the call here is direct.
-template< class tType >
-class tDelayedResult
-{
-public:
-	~tDelayedResult();
-	tDelayedResult* scalar_deleting_destructor( unsigned char flags );
-};
+#include "unsorted/tDelayedResult.h"
+
+
+
+
+
+
 
 // MATCH-ONLY: the scalar deleting destructor is written out as a member.
 // FUNCTION: STARFLEETOP 0x007224c0
@@ -249,6 +259,7 @@ template class tInterlockedScalar< unsigned long >;
 
 // MATCH-ONLY: as above, for the eShutdownMode instance.
 // FUNCTION: STARFLEETOP 0x00722580
+// FUNCTION: STARFLEETOP 0x00721d50
 template<>
 inline tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
 {
@@ -399,6 +410,27 @@ inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlocke
 }
 
 template class tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >;
+
+// The smart pointer's constructor from a plain pointer (SmartPtr.h).
+// MATCH-ONLY: written as an inline specialization so that the claim has a definition in this unit.
+// FUNCTION: STARFLEETOP 0x007227b0
+template<>
+inline tConstSmartPtr<tLanguageTag>::tConstSmartPtr( const tLanguageTag* pObject ) :
+	fObject( const_cast< tLanguageTag* >( pObject ) )
+{
+	if( fObject )
+	{
+		fObject->AddRef();
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the constructor above.
+#pragma inline_depth(0)
+void fn_007227b0_use( void* memory, const tLanguageTag* pObject )
+{
+	new( memory ) tConstSmartPtr<tLanguageTag>( pObject );
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
