@@ -75,6 +75,38 @@ int __fastcall fn_00733190(HANDLE *mutex, const char *name, int *initialized)
 	return 1;
 }
 
+char* fn_00733170();
+void __fastcall fn_00733250(char *pool, char *name);
+
+// HYPOTHESIS: creates the pool's named mutex, with a new random name while the name is taken.
+// MATCH-ONLY: 0x00733170 takes the pool in ecx; its declaration, which exact callers in another
+// unit share, has no parameter, so the call here casts it. With a break in place of the goto, the
+// compiler saves esi only around the loop; the original saves it on entry.
+// FUNCTION: STARFLEETOP 0x007331d0
+int __fastcall fn_007331d0(char *pool, LPSECURITY_ATTRIBUTES security)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	if (record)
+	{
+		if (!*(HANDLE *)(record + 0x0c))
+		{
+			fn_00733250(pool, pool + 0x5c);
+			while (!(*(HANDLE *)(record + 0x0c) = CreateMutexA(security, FALSE, pool + 0x5c)))
+			{
+				if (GetLastError() != ERROR_ALREADY_EXISTS)
+					goto check;
+				fn_00733250(pool, pool + 0x5c);
+			}
+			return 1;
+		}
+	check:
+		if (*(HANDLE *)(record + 0x0c))
+			return 1;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the pool address is combined with the thread ID to seed the name.
 // FUNCTION: STARFLEETOP 0x00733250
 void __fastcall fn_00733250(char *pool, char *name)

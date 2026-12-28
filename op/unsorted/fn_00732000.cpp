@@ -499,6 +499,43 @@ failed:
 	return 0;
 }
 
+void __fastcall fn_00735af0(char *pool);
+
+// HYPOTHESIS: releases a shared pool's mutex, memory and mapping. The second argument, which the
+// callers pass as 0, is not used in this build.
+// MATCH-ONLY: the cast of 0x00733170 is the one 0x00732830 needs.
+// FUNCTION: STARFLEETOP 0x00732a40
+int __fastcall fn_00732a40(char *pool, int mode)
+{
+	typedef char *(__fastcall *Find)(char *);
+	char *record = ((Find)fn_00733170)(pool);
+	HANDLE mapping = 0;
+	if (record)
+	{
+		if (*(HANDLE *)(record + 0x0c))
+		{
+			ReleaseMutex(*(HANDLE *)(record + 0x0c));
+			CloseHandle(*(HANDLE *)(record + 0x0c));
+		}
+		mapping = *(HANDLE *)(record + 8);
+	}
+	if (fn_00732740(pool, 0x5fc, 0x102) && *(unsigned short *)(pool + 0x28) == 0xbead)
+	{
+		fn_00735af0(pool);
+		unsigned short flags = *(unsigned short *)(pool + 0x2a);
+		if (flags & 0x10)
+		{
+			if (!(flags & 1))
+				VirtualFree(*(void **)(pool + 0x68), *(unsigned long *)(pool + 0x6c), MEM_DECOMMIT);
+		}
+		else
+			UnmapViewOfFile(*(void **)(pool + 0x68));
+	}
+	if (mapping)
+		CloseHandle(mapping);
+	return 0;
+}
+
 // HYPOTHESIS: the named pool is distinct from any existing mapping.
 // The callback at 0x00732f60 ignores its inputs and returns 1 in this
 // build. Its caller also sets edx to the pool before the call.
