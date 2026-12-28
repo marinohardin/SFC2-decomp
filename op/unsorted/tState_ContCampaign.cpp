@@ -5,17 +5,20 @@
 #include "Common/Thread/ThreadPool.h"
 #include "Switch/Switch.h"
 #include "Tiger/tstring.h"
+#include "unsorted/C_00c3a80c.h"
 #include "unsorted/c_0046aa10_msg.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/fn_00538c23_value.h"
 #include "unsorted/fn_005ed4d1_owner.h"
 #include "unsorted/fn_005f745f_object.h"
 #include "unsorted/fn_0060a54d_class.h"
+#include "unsorted/fn_0060a597_owner.h"
 #include "unsorted/fn_00714180_owner.h"
 #include "unsorted/fn_0084b47c_object.h"
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "unsorted/tObject_0096ed60.h"
 #include "unsorted/tPanelMgr.h"
 
 extern "C" __declspec( dllimport ) unsigned long __stdcall timeGetTime( void );
@@ -67,6 +70,85 @@ void* __stdcall fn_0047b30f()
 char *tState_ContCampaign::vfunction13()
 {
 	return "ContinueCampaign";
+}
+
+char *fn_006003c8();
+char *fn_006003d4();
+
+// MATCH-ONLY: both are claimed without a parameter; the original loads a number into ecx before
+// each call and reads a string through the result, as 0x0047a00b does.
+typedef std::string *( __fastcall *fn_0047b31b_name )( int );
+
+// MATCH-ONLY: 0x004d34c5 is claimed with a bool; the original passes a whole register here, so the
+// flag was an int to this caller.
+typedef void ( *fn_0047b31b_enable )( int, int );
+
+// HYPOTHESIS: the table handed to 0x004d31ed with the panel's name; its type is not known.
+extern char g_00849ad0[];
+
+// HYPOTHESIS: not exact by one instruction: for the last call of 0x0060ca56 the original still has
+// the address of 0x0090b730 in ebx (mov ecx, ebx), and this build loads it again.
+// FUNCTION: STARFLEETOP 0x0047b31b
+bool tState_ContCampaign::vfunction2()
+{
+	int result = gObject_0096ed60.fn_0052ce40();
+	g_0084b47c->vfunction20( 0.0, 1 );
+	unsigned long start = timeGetTime();
+	while ( g_0084b47c->vfunction5() && timeGetTime() - start < 5000 )
+		Sleep( 1 );
+	switch ( result )
+	{
+	case 2:
+	case 3:
+	case 4:
+		g_0084b47c->vfunction19( 0x1a );
+		break;
+	case 0:
+	case 1:
+		g_0084b47c->vfunction19( 0x1b );
+		break;
+	default:
+		g_0084b47c->vfunction19( 0x1c );
+		break;
+	}
+
+	fn_00479c66();
+	tString text( "" );
+	fn_004d3179( "DebriefingText", text );
+	int count = gObject_0096ed60.fn_0052ce1a();
+	for ( int i = 0; i < count; i++ )
+		text = text + *gObject_0096ed60.fn_0052ce67( (tString *)gObject_0096ed60.fn_0052ce21( i ) );
+
+	if ( gObject_0090b730.fn_0060ca56() )
+	{
+		int mode = gObject_0090b730.fn_0060ca4f();
+		if ( mode == 4 )
+			m_1110 = (int)reinterpret_cast<fn_0047b31b_name>( fn_006003c8 )( ( (fn_0060a597_owner *)fn_00607d61() )->fn_0060a597() )->c_str();
+		else if ( mode == 5 )
+			m_1110 = (int)reinterpret_cast<fn_0047b31b_name>( fn_006003d4 )( ( (fn_0060a597_owner *)fn_00607d61() )->fn_0060a597() )->c_str();
+	}
+	else
+		m_1110 = (int)"DebriefingSP";
+
+	fn_004d3179( "DebriefingText", text );
+	fn_004d31ed( (const char *)m_1110, 1, g_00849ad0, 640, 480 );
+	int enable = 1;
+	if ( gObject_0096ed60.fn_0052ccf9() )
+		field_1198 = gObject_0092deb4->vfunction105();
+	if ( g_00c3a80c )
+	{
+		( (C_0060c1c7 *)g_00c3a80c )->fn_0060c1c7();
+		g_00c3a80c->fn_0060c51d( true );
+	}
+	gObject_0096ed60.fn_0052bf32();
+
+	int kind = fn_0060e124();
+	fn_004d34c5( 0x10004, true );
+	if ( gObject_0092deb4->vfunction29() && kind != 5 && !gObject_0090b730.fn_0060ca56() )
+		enable = 0;
+	( (fn_0047b31b_enable)fn_004d34c5 )( 0x10005, enable );
+	gNetControl.fn_00431821();
+	return true;
 }
 
 // FUNCTION: STARFLEETOP 0x0047b55d

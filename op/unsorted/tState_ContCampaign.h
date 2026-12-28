@@ -73,7 +73,9 @@ public:
 	tPoint field_1190;
 	// HYPOTHESIS: a flag; vfunction3 sets it when the global at 0x00913234 is 1.
 	bool field_1194;
-	char m_1195[0x119c - 0x1195];
+	char m_1195[0x1198 - 0x1195];
+	// HYPOTHESIS: the number slot 105 of the object at 0x0092deb4 returned; 0x0047b31b keeps it.
+	int field_1198;
 	// HYPOTHESIS: set while the "A3_CampaignQuit" dialog is shown.
 	bool field_119c;
 	char m_119d[0x11a0 - 0x119d];

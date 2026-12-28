@@ -32,6 +32,7 @@ int __stdcall FUN_0047301e(int param_1)
 #include "unsorted/c_0043127f_node.h"
 #include "unsorted/fn_0043249c_owner.h"
 #include "unsorted/fn_004587a5_Object.h"
+#include "unsorted/tNetMsg_kPlayerInfo.h"
 #include "unsorted/tNetMsg_kRejectPlayer.h"
 #include "unsorted/tNetMsg_kSetPlayerReady.h"
 #include "unsorted/tNetMsg_kSetPlayerTag.h"
@@ -216,6 +217,48 @@ void tState_Multiplayer::fn_0047339f()
 	else
 		enable = ( ~(unsigned char)field_2200 & 1 ) != 0;
 	fn_004d34c5( 0x10062, enable );
+}
+
+// HYPOTHESIS: control numbers, two for each of the six players.
+extern long g_008484a0[ 6 ];
+extern long g_008484b8[ 6 ];
+
+long __stdcall FUN_00473792( long param_1 );
+
+// MATCH-ONLY: 0x00473792 ignores the object 0x004733f4 loads into ecx for it, as it does the one
+// 0x004725e5 loads.
+typedef long ( tState_Multiplayer::*fn_004733f4_method )( long );
+inline fn_004733f4_method fn_004733f4_member( long ( __stdcall *function )( long ) )
+{
+	union
+	{
+		long ( __stdcall *function )( long );
+		fn_004733f4_method member;
+	} cast;
+	cast.function = function;
+	return cast.member;
+}
+
+// HYPOTHESIS: sends what is known of this machine's own player.
+// FUNCTION: STARFLEETOP 0x004733f4
+void tState_Multiplayer::fn_004733f4( int param_1 )
+{
+	int ships = FUN_00473141( *(tState_Multiplayer **)&field_1f78[ 8 ] );
+	tNetMsg_kPlayerInfo msg;
+	msg.fField4 = ( (int *)&field_14[ 0xc ] )[ *(int *)&field_1f78[ 8 ] ];
+	msg.fField8 = *(int *)&field_1f78[ 8 ];
+	msg.fFieldC = ( this->*fn_004733f4_member( FUN_00473792 ) )( g_008484b8[ *(int *)&field_1f78[ 8 ] ] );
+	msg.fField10 = ( (int *)&field_14[ 0x24 ] )[ *(int *)&field_1f78[ 8 ] ];
+	msg.fField14 = ships;
+	msg.fField18 = ( (int *)field_398 )[ *(int *)&field_1f78[ 8 ] ];
+	msg.fField1C = (unsigned char)fn_004d338b( g_008484a0[ *(int *)&field_1f78[ 8 ] ] );
+	msg.fField20 = field_3b0[ *(int *)&field_1f78[ 8 ] ].m18.mGetInt32s();
+	msg.fField24 = ( (int *)&field_14[ 0x3c ] )[ *(int *)&field_1f78[ 8 ] ];
+	msg.fField28 = ( (int *)&field_14[ 0x54 ] )[ *(int *)&field_1f78[ 8 ] ];
+	msg.fField2C = ( (int *)&field_14[ 0x6c ] )[ *(int *)&field_1f78[ 8 ] ];
+	msg.fField30 = field_8d8[ 0x18 + *(int *)&field_1f78[ 8 ] ];
+	msg.fField34 = 0;
+	gNetControl.mQueueMsg( &msg, 0x2f, param_1, -1, -1.0 );
 }
 
 extern double g_00c7c148;	// the current time
