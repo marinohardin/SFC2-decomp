@@ -1,6 +1,40 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00756000.cpp
 // Functions: 0x0075606c to 0x00756da9, 30 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include <locale>
+#include "unsorted/fn_00405f77_assign.h"
+#include "unsorted/fn_00406540_Iter.h"
+#include "unsorted/fn_00402b90_Obj.h"
+
+fn_00402b90_Obj* fn_0075690d(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_0075695b(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_007569a9(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_007569f7(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_00756a45(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_00756a93(fn_00402b90_Obj* facet);
+fn_00402b90_Obj* fn_00756ae1(fn_00402b90_Obj* facet);
+#include <string.h>
+
+extern const char g_007bd82c[];
+extern const char g_007bd834[];
+
+// HYPOTHESIS: 0x00755f92 requests a positive and a negative pattern.
+// The last selector advances a single byte, even though four bytes
+// are copied for each pattern.
+// FUNCTION: STARFLEETOP 0x0075606c
+template<> void std::_Mpunct<char>::_Makpat(std::money_base::pattern& pat,
+	char space, char precedes, char pos)
+{
+	const char* source;
+	if (!_Ifl && !(space & 0xfe) && !(precedes & 0xfe)
+		&& 0 <= pos && pos <= 4)
+		source = g_007bd834 + (space == 1 ? 40 : 0) + (precedes == 1 ? 20 : 0) + pos;
+	else
+		source = g_007bd82c;
+	memcpy(&pat, source, 4);
+}
+
+// MATCH-ONLY: emit the constructor in this unit.
+template class std::_Mpunct<char>;
