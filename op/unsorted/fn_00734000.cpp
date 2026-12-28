@@ -687,10 +687,11 @@ char *__fastcall fn_00734fa0(unsigned long size, unsigned long available, unsign
 	{
 		if (!fn_00733340(&g_00c81980, &g_00c7fe54))
 			return 0;
-		start = fn_007323b0(start, start, size, &size, 0);
+		char *memory = fn_007323b0(start, start, size, &size, 0);
 		LeaveCriticalSection(&g_00c81980);
-		if (!start)
+		if (!memory)
 			return 0;
+		start = memory;
 	}
 	if (flags & 0x100)
 		memset(start, 0, size);

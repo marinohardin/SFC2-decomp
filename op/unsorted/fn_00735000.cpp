@@ -402,8 +402,8 @@ int __fastcall fn_00735900(char *pool)
 	if (status == -1)
 		goto success;
 	if (!status)
-		return 0;
-	for (;;)
+		goto failure;
+again:
 	{
 		char *first = *(char **)(pool + 0xd0);
 		if (first)
@@ -420,7 +420,7 @@ int __fastcall fn_00735900(char *pool)
 			char *next = *(char **)(pool + 0xcc);
 			g_00c7fe9c = pool;
 			if (!fn_00733340(&g_00c81980, &g_00c7fe54))
-				return 0;
+				goto failure;
 			if (pool[0x2a] & 0x11)
 			{
 				clear = !fn_00732a40(pool, 0);
@@ -471,16 +471,19 @@ int __fastcall fn_00735900(char *pool)
 			fn_00734150(pool);
 			pool = next;
 		} while (pool != first);
-		if (!g_00c7fe6c)
-			goto shutdown;
-		if (!fn_00733340(&g_00c81980, &g_00c7fe54))
-			break;
-		pool = g_00c7fe6c;
-		g_00c7fe6c = *(char **)(pool + 0x1f8);
-		LeaveCriticalSection(&g_00c81980);
 	}
-	return 0;
-shutdown:
+	if (g_00c7fe6c)
+	{
+		if (fn_00733340(&g_00c81980, &g_00c7fe54))
+		{
+			pool = g_00c7fe6c;
+			g_00c7fe6c = *(char **)(pool + 0x1f8);
+			LeaveCriticalSection(&g_00c81980);
+			goto again;
+		}
+failure:
+		return 0;
+	}
 	fn_00733500();
 success:
 	return 1;
