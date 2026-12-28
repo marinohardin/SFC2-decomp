@@ -266,3 +266,27 @@ unsigned short fn_0073996d(unsigned short wc)
 		InterlockedDecrement(&g_00c81d4c);
 	return wc;
 }
+
+int fn_007405f5(unsigned short wc, int mask);
+int fn_007403bc(unsigned long locale, unsigned long flags, const unsigned short* src,
+	int length, unsigned short* dest, int capacity, int page);
+
+// HYPOTHESIS: unlocked lowercase conversion. A failed locale mapping leaves wc unchanged.
+// FUNCTION: STARFLEETOP 0x007399e7
+unsigned short fn_007399e7(unsigned short wc)
+{
+	if (wc == 0xffff)
+		return wc;
+	if (!g_00c7ffdc)
+	{
+		if (wc >= 'A' && wc <= 'Z')
+			wc += 'a' - 'A';
+		return wc;
+	}
+	if (wc < 256 && !fn_007405f5(wc, 1))
+		return wc;
+	unsigned short result[1];
+	if (!fn_007403bc(g_00c7ffdc, 0x100, &wc, 1, result, 1, 0))
+		result[0] = wc;
+	return result[0];
+}
