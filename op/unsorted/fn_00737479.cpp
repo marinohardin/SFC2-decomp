@@ -138,3 +138,10 @@ extern "C" int* __cdecl _errno()
 {
 	return (int*)(fn_0073c023() + 8);
 }
+
+// HYPOTHESIS: an unsigned long error slot follows the int at +8.
+// FUNCTION: STARFLEETOP 0x00737762
+unsigned long* fn_00737762()
+{
+	return (unsigned long*)(fn_0073c023() + 12);
+}
