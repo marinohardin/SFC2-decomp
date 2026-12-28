@@ -15,6 +15,10 @@ class tBltPart : public tPart
 public:
 	virtual ~tBltPart();
 	GenAbstractBinding( tBltPart );
+#ifdef TBLTPART_FN_006738F0	// MATCH-ONLY: seen by the unit that defines it (unsorted/tBltPart.cpp)
+	// HYPOTHESIS: a virtual of this class, declared non-virtual; the argument types.
+	unsigned char fn_006738f0( int, int, int, int, int, int );
+#endif
 
 	// 0x00693640 reads +0xd to +0x1c through this class. HYPOTHESIS: the types, and the inline
 	// members, whose names are not known: it takes each value before the next part lookup.

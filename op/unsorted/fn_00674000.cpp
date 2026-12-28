@@ -227,6 +227,14 @@ void tMainStage::fn_006749a0( long arg1 )
 	}
 }
 
+// HYPOTHESIS: a free function; no caller is known.
+// FUNCTION: STARFLEETOP 0x006749f0
+void __stdcall fn_006749f0( tObjBase *object )
+{
+	if ( object )
+		object->fn_0067cee0();
+}
+
 // FUNCTION: STARFLEETOP 0x00674a00
 void tMainStage::fn_00674a00( tVisObject *object )
 {

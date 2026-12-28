@@ -384,3 +384,11 @@ int c_00c68c24_Object::fn_00673840()
 {
 	return (int)&g_00c68ba8;
 }
+
+void fn_0069aa10( int param_1 );
+
+// FUNCTION: STARFLEETOP 0x00673850
+void fn_00673850()
+{
+	fn_0069aa10( -1 );
+}

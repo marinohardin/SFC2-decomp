@@ -3,7 +3,6 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR
 #include "unsorted/tTigerQ3Glue.h"
 #include "unsorted/tTigerQ3BltPart.h"
 #include "unsorted/tQBoxRectListEx.h"
@@ -201,6 +200,9 @@ void fn_00672ed0()
 	g_00c68ba8.mSetSurfaceDesc( format, g_00c68c68.field_18, g_00c68c68.field_1c, g_00c68c68.field_14,
 		g_00c68c68.field_10, 0, 0x100 );
 }
+
+// MATCH-ONLY: the atexit destructor of the format above, which the compiler writes.
+// FUNCTION: STARFLEETOP 0x00672f30 _$E34
 
 // HYPOTHESIS: closes what 0x00672b60 opened.
 // FUNCTION: STARFLEETOP 0x00672f40

@@ -5,9 +5,9 @@
 
 // tControlAsset's destructor is inline in unsorted/c_00678500_members.h, which the derived
 // assets' units expand.
+#define TCONTROLASSET_VFUNCTION4
 #include "unsorted/tAsset.h"
 #include <map>
-
 #define c_00678500_calls 1	// MATCH-ONLY: see unsorted/c_00678500_inline.h
 #include "unsorted/c_00678500_members.h"
 #include "unsorted/fn_0067c580_Record.h"
@@ -300,6 +300,12 @@ inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* 
 		n->right = fn_00679310( root->right, n );
 	}
 	return newroot;
+}
+
+// FUNCTION: STARFLEETOP 0x006793a0
+c_00678500 *tControlAsset::vfunction4()
+{
+	return &field_60;
 }
 
 // MATCH-ONLY: never called; it makes VC6 emit 0x00678ce0, claimed on the inline definition in

@@ -1,3 +1,5 @@
+#define TGLPIXFMT_OUT_OF_LINE_DESTRUCTOR
+#include "unsorted/tSysMemSurf.h"
 #include "Tiger/tpart.h"
 #include "Tiger/tsay.h"
 #include "unsorted/tUIStage.h"
@@ -13,6 +15,12 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 // HYPOTHESIS: the second way of making the connection 0x006739b0 asks for.
 bool fn_00674c20( tNotifiee *aNotifiee, const char *aName );
 inline void fn_00673a60( tObjBase *object );	// HYPOTHESIS: 0x00673a20 expands it once
+
+// FUNCTION: STARFLEETOP 0x00673940
+unsigned char tSysMemSurf::mRestore()
+{
+	return 1;
+}
 
 // MATCH-ONLY: the SDK header defines this inside the class; it is defined here so that the
 // unit at this address emits the out-of-line copy.

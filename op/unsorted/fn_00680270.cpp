@@ -168,6 +168,12 @@ void tInterpreter::fn_00680550( int value ) throw()
 	field_FC0++;
 }
 
+// FUNCTION: STARFLEETOP 0x00680570
+int tInterpreter::fn_00680570()
+{
+	return field_1C[ --field_FC0 ];
+}
+
 // FUNCTION: STARFLEETOP 0x00680590
 tInterpreter_Result tInterpreter::fn_00680590()
 {
