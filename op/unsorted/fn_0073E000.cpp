@@ -487,3 +487,50 @@ void fn_0073ea77(char* dest, int count, ...)
 		fn_007364d0(dest, va_arg(sources, const char*));
 	va_end(sources);
 }
+
+// HYPOTHESIS: 0x0073e95c uses a 136-byte result. Language starts at
+// +0, country at +64 and the code page at +128.
+// FUNCTION: STARFLEETOP 0x0073ea9c
+int fn_0073ea9c(char* result, const char* text)
+{
+	memset(result, 0, 136);
+	if (!*text)
+		goto finished;
+	if (*text == '.' && text[1])
+	{
+		strcpy(result + 128, text + 1);
+finished:
+		return 0;
+	}
+	for (int field = 0; ; ++field)
+	{
+		int length = strcspn(text, "_.,");
+		if (!length)
+			return -1;
+		const char* next = text + length;
+		char sep = *next;
+		if (field == 0)
+		{
+			if (length >= 64 || sep == '.')
+				return -1;
+			strncpy(result, text, length);
+		}
+		else if (field == 1)
+		{
+			if (length >= 64 || sep == '_')
+				return -1;
+			strncpy(result + 64, text, length);
+		}
+		else if (field == 2)
+		{
+			if (sep && sep != ',')
+				return -1;
+			strncpy(result + 128, text, length);
+		}
+		else
+			return -1;
+		if (sep == ',' || !sep)
+			return 0;
+		text = next + 1;
+	}
+}
