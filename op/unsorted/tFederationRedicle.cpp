@@ -188,41 +188,60 @@ void tFederationRedicle::fn_00496b97(tEntity *entity, tView3D *view, int value)
 				slide = 0.0f;
 
 			view->mBeginPrimitive((ePrimitiveType)7);
+			// MATCH-ONLY: each coordinate moved by a part of g_00917238 is in a local; passed
+			// directly, a few loads and pushes around the calls come in another order.
+			float x, y;
 			view->mVtxTexCoord(g_00917298[0], g_00917298[1]);
 			view->mVtxCoord(field_bc.x - g_0084ec50 - slide, field_bc.y - g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[1]);
-			view->mVtxCoord(field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f, field_bc.y - g_0084ec50, field_bc.z);
+			x = field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f;
+			view->mVtxCoord(x, field_bc.y - g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[3]);
-			view->mVtxCoord(field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f, field_bc.y - g_0084ec50 + g_00917238 * 0.25f, field_bc.z);
+			x = field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f;
+			y = field_bc.y - g_0084ec50 + g_00917238 * 0.25f;
+			view->mVtxCoord(x, y, field_bc.z);
 			view->mVtxTexCoord(g_00917298[0], g_00917298[3]);
-			view->mVtxCoord(field_bc.x - g_0084ec50 - slide, field_bc.y - g_0084ec50 + g_00917238 * 0.25f, field_bc.z);
+			y = field_bc.y - g_0084ec50 + g_00917238 * 0.25f;
+			view->mVtxCoord(field_bc.x - g_0084ec50 - slide, y, field_bc.z);
 
 			view->mVtxTexCoord(g_00917298[0], g_00917298[1]);
 			view->mVtxCoord(field_bc.x + g_0084ec50 + slide, field_bc.y - g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[1]);
-			view->mVtxCoord(field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f, field_bc.y - g_0084ec50, field_bc.z);
+			x = field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f;
+			view->mVtxCoord(x, field_bc.y - g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[3]);
-			view->mVtxCoord(field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f, field_bc.y - g_0084ec50 + g_00917238 * 0.25f, field_bc.z);
+			x = field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f;
+			y = field_bc.y - g_0084ec50 + g_00917238 * 0.25f;
+			view->mVtxCoord(x, y, field_bc.z);
 			view->mVtxTexCoord(g_00917298[0], g_00917298[3]);
-			view->mVtxCoord(field_bc.x + g_0084ec50 + slide, field_bc.y - g_0084ec50 + g_00917238 * 0.25f, field_bc.z);
+			y = field_bc.y - g_0084ec50 + g_00917238 * 0.25f;
+			view->mVtxCoord(field_bc.x + g_0084ec50 + slide, y, field_bc.z);
 
 			view->mVtxTexCoord(g_00917298[0], g_00917298[1]);
 			view->mVtxCoord(field_bc.x + g_0084ec50 + slide, field_bc.y + g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[1]);
-			view->mVtxCoord(field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f, field_bc.y + g_0084ec50, field_bc.z);
+			x = field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f;
+			view->mVtxCoord(x, field_bc.y + g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[3]);
-			view->mVtxCoord(field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f, field_bc.y + g_0084ec50 - g_00917238 * 0.25f, field_bc.z);
+			x = field_bc.x + g_0084ec50 + slide - g_00917238 * 0.4f;
+			y = field_bc.y + g_0084ec50 - g_00917238 * 0.25f;
+			view->mVtxCoord(x, y, field_bc.z);
 			view->mVtxTexCoord(g_00917298[0], g_00917298[3]);
-			view->mVtxCoord(field_bc.x + g_0084ec50 + slide, field_bc.y + g_0084ec50 - g_00917238 * 0.25f, field_bc.z);
+			y = field_bc.y + g_0084ec50 - g_00917238 * 0.25f;
+			view->mVtxCoord(field_bc.x + g_0084ec50 + slide, y, field_bc.z);
 
 			view->mVtxTexCoord(g_00917298[0], g_00917298[1]);
 			view->mVtxCoord(field_bc.x - g_0084ec50 - slide, field_bc.y + g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[1]);
-			view->mVtxCoord(field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f, field_bc.y + g_0084ec50, field_bc.z);
+			x = field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f;
+			view->mVtxCoord(x, field_bc.y + g_0084ec50, field_bc.z);
 			view->mVtxTexCoord(g_00917298[2], g_00917298[3]);
-			view->mVtxCoord(field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f, field_bc.y + g_0084ec50 - g_00917238 * 0.25f, field_bc.z);
+			x = field_bc.x - g_0084ec50 - slide + g_00917238 * 0.4f;
+			y = field_bc.y + g_0084ec50 - g_00917238 * 0.25f;
+			view->mVtxCoord(x, y, field_bc.z);
 			view->mVtxTexCoord(g_00917298[0], g_00917298[3]);
-			view->mVtxCoord(field_bc.x - g_0084ec50 - slide, field_bc.y + g_0084ec50 - g_00917238 * 0.25f, field_bc.z);
+			y = field_bc.y + g_0084ec50 - g_00917238 * 0.25f;
+			view->mVtxCoord(field_bc.x - g_0084ec50 - slide, y, field_bc.z);
 			view->mEndPrimitive();
 
 			int i;
@@ -256,10 +275,10 @@ void tFederationRedicle::fn_00496b97(tEntity *entity, tView3D *view, int value)
 			{
 				field_9c[i].fn_004967a5();
 				float x;
-				if (i == 0)
-					x = g_0084ec50 + slide - g_00917238 * 0.06f - (g_00917238 * 0.02f + 5.0f);
+				if (i != 0)
+					x = g_00917238 * 0.06f + 5.0f - g_0084ec50 - slide;
 				else
-					x = g_00917238 * 0.02f + 5.0f - g_0084ec50 - slide;
+					x = g_0084ec50 + slide - g_00917238 * 0.15f - (g_00917238 * 0.06f + 5.0f);
 				x += field_bc.x;
 				float gap = g_00917238 * 0.25f;
 				float y = g_0084ec50 + field_bc.y - gap - (g_0084ec50 - gap) * field_9c[i].m0c * 2.0f;
@@ -269,22 +288,22 @@ void tFederationRedicle::fn_00496b97(tEntity *entity, tView3D *view, int value)
 					view->mVtxTexCoord(g_009172b8[other][0], g_009172b8[other][1]);
 					view->mVtxCoord(x, y, field_bc.z);
 					view->mVtxTexCoord(g_009172b8[i][0], g_009172b8[other][1]);
-					view->mVtxCoord(x + g_00917238 * 0.06f, y, field_bc.z);
+					view->mVtxCoord(x + g_00917238 * 0.15f, y, field_bc.z);
 					view->mVtxTexCoord(g_009172b8[i][0], g_009172b8[i][1]);
-					view->mVtxCoord(x + g_00917238 * 0.06f, y + g_00917238 * 0.12f, field_bc.z);
+					view->mVtxCoord(x + g_00917238 * 0.15f, y + g_00917238 * 0.085f, field_bc.z);
 					view->mVtxTexCoord(g_009172b8[other][0], g_009172b8[i][1]);
-					view->mVtxCoord(x, y + g_00917238 * 0.12f, field_bc.z);
+					view->mVtxCoord(x, y + g_00917238 * 0.085f, field_bc.z);
 				}
 				else
 				{
 					view->mVtxTexCoord(g_009172c8[other][0], g_009172c8[other][1]);
 					view->mVtxCoord(x, y, field_bc.z);
 					view->mVtxTexCoord(g_009172c8[i][0], g_009172c8[other][1]);
-					view->mVtxCoord(x + g_00917238 * 0.06f, y, field_bc.z);
+					view->mVtxCoord(x + g_00917238 * 0.15f, y, field_bc.z);
 					view->mVtxTexCoord(g_009172c8[i][0], g_009172c8[i][1]);
-					view->mVtxCoord(x + g_00917238 * 0.06f, y + g_00917238 * 0.12f, field_bc.z);
+					view->mVtxCoord(x + g_00917238 * 0.15f, y + g_00917238 * 0.085f, field_bc.z);
 					view->mVtxTexCoord(g_009172c8[other][0], g_009172c8[i][1]);
-					view->mVtxCoord(x, y + g_00917238 * 0.12f, field_bc.z);
+					view->mVtxCoord(x, y + g_00917238 * 0.085f, field_bc.z);
 				}
 			}
 			view->mEndPrimitive();
