@@ -21,19 +21,25 @@ extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
 template<>
 void std::vector< tTransporterHoldItem >::push_back( const tTransporterHoldItem& _X );
 
-inline int fn_get(const int &a) { return a; }
-inline int fn_get(const long &a) { return a; }
-inline short fn_get(const short &a) { return a; }
-inline void fn_set116(tStoresState *p, int i, short v) { p->m116[i] = v; }
-inline void fn_set148(tStoresState *p, int i, short v) { p->m148[i] = v; }
-inline void fn_clear1a(tStoresState *&p, int i) { p->m0c.m1a[i] = 0; }
-inline void fn_clear4c(tStoresState *&p, int i) { p->m0c.m4c[i] = 0; }
-inline void fn_clear7e(tStoresState *&p, int i) { p->m0c.m7e[i] = 0; }
-inline void fn_clearb0(tStoresState *&p, int i) { p->m0c.mb0[i] = 0; }
-inline void fn_set1a(tStoresState *p, int i, short v) { p->m0c.m1a[i] = v; }
-inline void fn_set4c(tStoresState *p, int i, short v) { p->m0c.m4c[i] = v; }
-inline void fn_set7e(tStoresState *p, int i, short v) { p->m0c.m7e[i] = v; }
-inline void fn_setb0(tStoresState *p, int i, short v) { p->m0c.mb0[i] = v; }
+// MATCH-ONLY: inline readers and writers for 0x004466ba. It loads each count at its full width before
+// it stores the low part, and addresses the per-weapon arrays index first, as when both go through
+// inline functions; written out as plain assignments they load a word and address base first.
+// HYPOTHESIS: the original had such members on the classes; their names are not known.
+inline int fn_inline_get(const int &value) { return value; }
+inline int fn_inline_get(const long &value) { return value; }
+inline short fn_inline_get(const short &value) { return value; }
+inline void fn_inline_set1a(tStoresState *stores, int i, short value) { stores->m0c.m1a[i] = value; }
+inline void fn_inline_set4c(tStoresState *stores, int i, short value) { stores->m0c.m4c[i] = value; }
+inline void fn_inline_set7e(tStoresState *stores, int i, short value) { stores->m0c.m7e[i] = value; }
+inline void fn_inline_setb0(tStoresState *stores, int i, short value) { stores->m0c.mb0[i] = value; }
+inline void fn_inline_set116(tStoresState *stores, int i, short value) { stores->m116[i] = value; }
+inline void fn_inline_set148(tStoresState *stores, int i, short value) { stores->m148[i] = value; }
+// The four that clear an entry take the pointer by reference: by value, the zero is loaded before
+// the pointer is and the two change registers.
+inline void fn_inline_clear1a(tStoresState *&stores, int i, short value = 0) { stores->m0c.m1a[i] = value; }
+inline void fn_inline_clear4c(tStoresState *&stores, int i, short value = 0) { stores->m0c.m4c[i] = value; }
+inline void fn_inline_clear7e(tStoresState *&stores, int i, short value = 0) { stores->m0c.m7e[i] = value; }
+inline void fn_inline_clearb0(tStoresState *&stores, int i, short value = 0) { stores->m0c.mb0[i] = value; }
 
 // Fills the stores' state from the ship: its weapons (the drone racks with their counts), shuttles,
 // transported items, marines, engineers and the counts of the system slot 78 returns.
@@ -55,14 +61,14 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 		((tStoresState *) field_0xe8)->m0c.m18 = 0;
 		for (int i = 0; i < 25; i++)
 		{
-			fn_set116((tStoresState *) field_0xe8, i, -1);
-			fn_clear1a((tStoresState *&) field_0xe8, i);
-			fn_clear4c((tStoresState *&) field_0xe8, i);
-			fn_clear7e((tStoresState *&) field_0xe8, i);
-			fn_clearb0((tStoresState *&) field_0xe8, i);
+			fn_inline_set116((tStoresState *) field_0xe8, i, -1);
+			fn_inline_clear1a((tStoresState *&) field_0xe8, i);
+			fn_inline_clear4c((tStoresState *&) field_0xe8, i);
+			fn_inline_clear7e((tStoresState *&) field_0xe8, i);
+			fn_inline_clearb0((tStoresState *&) field_0xe8, i);
 			if (weapons[i])
 			{
-				fn_set116((tStoresState *) field_0xe8, i, (short) ((signed char) damage->field_0x57[i] / (signed char) damage->field_0x3e[i] * 1000.0f));
+				fn_inline_set116((tStoresState *) field_0xe8, i, (short) ((signed char) damage->field_0x57[i] / (signed char) damage->field_0x3e[i] * 1000.0f));
 				switch (weapons[i]->fWeaponType)
 				{
 				case 0: case 1: case 2: case 3: case 4: case 5: case 6:
@@ -71,7 +77,7 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 				case 24: case 25: case 26: case 27: case 28: case 29: case 30:
 				case 32: case 33: case 34: case 35: case 36:
 				case 57: case 58: case 59:
-					fn_set148((tStoresState *) field_0xe8, i, weapons[i]->vfunction129());
+					fn_inline_set148((tStoresState *) field_0xe8, i, weapons[i]->vfunction129());
 					break;
 				case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44:
 				case 45: case 46: case 47:
@@ -82,10 +88,10 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 						((tStoresState *) field_0xe8)->m0c.m0e = type;
 						((tStoresState *) field_0xe8)->m0c.m0f = kind;
 					}
-					fn_set7e((tStoresState *) field_0xe8, i, fn_get(((tDroneRack *) weapons[i])->field_474));
-					fn_set4c((tStoresState *) field_0xe8, i, ((tDroneRack *) weapons[i])->field_480 - g_0083bb28);
-					fn_set1a((tStoresState *) field_0xe8, i, ((tDroneRack *) weapons[i])->field_47c - g_0083bb28);
-					fn_setb0((tStoresState *) field_0xe8, i, fn_get(((tDroneRack *) weapons[i])->field_4b8));
+					fn_inline_set7e((tStoresState *) field_0xe8, i, fn_inline_get(((tDroneRack *) weapons[i])->field_474));
+					fn_inline_set4c((tStoresState *) field_0xe8, i, ((tDroneRack *) weapons[i])->field_480 - g_0083bb28);
+					fn_inline_set1a((tStoresState *) field_0xe8, i, ((tDroneRack *) weapons[i])->field_47c - g_0083bb28);
+					fn_inline_setb0((tStoresState *) field_0xe8, i, fn_inline_get(((tDroneRack *) weapons[i])->field_4b8));
 					((tStoresState *) field_0xe8)->m0c.m10 = ((tDroneRack *) weapons[i])->field_4bc;
 					((tStoresState *) field_0xe8)->m0c.m12 += ((tStoresState *) field_0xe8)->m0c.m7e[i];
 					((tStoresState *) field_0xe8)->m0c.m16 += ((tStoresState *) field_0xe8)->m0c.m1a[i];
@@ -153,8 +159,8 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 		if (marines)
 		{
 			((tStoresState *) field_0xe8)->m112[0] = marines->fn_004380e2(true);
-			((tStoresState *) field_0xe8)->m10f[0] = fn_get(*(short *) marines->pad9a);
-			((tStoresState *) field_0xe8)->m10c[0] = fn_get(marines->field_98);
+			((tStoresState *) field_0xe8)->m10f[0] = fn_inline_get(*(short *) marines->pad9a);
+			((tStoresState *) field_0xe8)->m10c[0] = fn_inline_get(marines->field_98);
 		}
 
 		tEngineeringOfficerSystem *engineer = (tEngineeringOfficerSystem *) ((tShipSystems *) ship->field_0xad4)->vfunction77();
@@ -164,7 +170,7 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 			tDamageControlGroupSystem *group = (tDamageControlGroupSystem *) ((tShipSystems *) ship->field_0xad4)->vfunction71();
 			if (group)
 				((tStoresState *) field_0xe8)->m10f[2] = group->fn_00438c64();
-			((tStoresState *) field_0xe8)->m112[2] = fn_get(engineer->field_b0);
+			((tStoresState *) field_0xe8)->m112[2] = fn_inline_get(engineer->field_b0);
 			if (((tStoresState *) field_0xe8)->m112[2] == -1)
 				((tStoresState *) field_0xe8)->m112[2] = ((tStoresState *) field_0xe8)->m10f[2];
 			((tStoresState *) field_0xe8)->m10c[2] = ((tStoresState *) field_0xe8)->m10f[2] * 5;
@@ -179,9 +185,9 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 		fn_0040a5f5_Object *system = (fn_0040a5f5_Object *) ((tShipSystems *) ship->field_0xad4)->vfunction79();
 		if (system)
 		{
-			((tStoresState *) field_0xe8)->m112[1] = fn_get(system->field_0xf0);
-			((tStoresState *) field_0xe8)->m10f[1] = fn_get(system->field_0x100);
-			((tStoresState *) field_0xe8)->m10c[1] = fn_get(system->field_0xfc);
+			((tStoresState *) field_0xe8)->m112[1] = fn_inline_get(system->field_0xf0);
+			((tStoresState *) field_0xe8)->m10f[1] = fn_inline_get(system->field_0x100);
+			((tStoresState *) field_0xe8)->m10c[1] = fn_inline_get(system->field_0xfc);
 		}
 	}
 }
