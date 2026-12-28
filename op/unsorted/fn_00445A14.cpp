@@ -6,6 +6,9 @@
 #include "unsorted/tShipSystemMask.h"
 #include "unsorted/tShip.h"
 #include "unsorted/tStoresState.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tIndividualShipSystem.h"
 
 void __cdecl fn_007364c0(char *aDest, const char *aSource);
 
@@ -24,4 +27,158 @@ tShipSystemMask &tShipSystemMask::operator=(const tShipSystemMask &other)
 	fn_007364c0(field_0x5, other.field_0x5);
 	field_0x88 = other.field_0x88;
 	return *this;
+}
+
+// Gives each weapon and system of the ship the two levels tDamageState holds for it. Entry 8
+// takes the constant 6 in place of its own first level.
+// HYPOTHESIS: the levels are signed here; tDamageState declares its four arrays unsigned.
+// HYPOTHESIS: not exact in the weapon loop only: the original keeps i on the stack and the address
+// of field_0xe4 in ebx, this build keeps i in ebx.
+// FUNCTION: STARFLEETOP 0x00445fe1
+void tShipSystemMask::fn_00445fe1(tObject_0042496f *ship)
+{
+	if (ship && ship->field_0xad4)
+	{
+		tShipSystems *systems = (tShipSystems *) ship->field_0xad4;
+		tDamageState *&damage = (tDamageState *&) field_0xe4;
+		tIndividualShipSystem **weapons = (tIndividualShipSystem **) systems->vfunction58();
+		for (int i = 0; i < 25; i++)
+		{
+			if (weapons[i])
+			{
+				weapons[i]->vfunction57((signed char) damage->field_0x3e[i] << 7);
+				weapons[i]->vfunction55((signed char) damage->field_0x57[i] << 7);
+			}
+		}
+
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction59())
+		{
+			system->vfunction57((signed char) damage->field_0xc[0] << 7);
+			system->vfunction55((signed char) damage->field_0x25[0] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction60())
+		{
+			system->vfunction57((signed char) damage->field_0xc[1] << 7);
+			system->vfunction55((signed char) damage->field_0x25[1] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction61())
+		{
+			system->vfunction57((signed char) damage->field_0xc[2] << 7);
+			system->vfunction55((signed char) damage->field_0x25[2] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction62())
+		{
+			system->vfunction57((signed char) damage->field_0xc[3] << 7);
+			system->vfunction55((signed char) damage->field_0x25[3] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction63())
+		{
+			system->vfunction57((signed char) damage->field_0xc[4] << 7);
+			system->vfunction55((signed char) damage->field_0x25[4] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction64())
+		{
+			system->vfunction57((signed char) damage->field_0xc[5] << 7);
+			system->vfunction55((signed char) damage->field_0x25[5] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction68())
+		{
+			system->vfunction57((signed char) damage->field_0xc[6] << 7);
+			system->vfunction55((signed char) damage->field_0x25[6] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction69())
+		{
+			system->vfunction57((signed char) damage->field_0xc[7] << 7);
+			system->vfunction55((signed char) damage->field_0x25[7] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction71())
+		{
+			system->vfunction57(6 << 7);
+			system->vfunction55((signed char) damage->field_0x25[8] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction72())
+		{
+			system->vfunction57((signed char) damage->field_0xc[9] << 7);
+			system->vfunction55((signed char) damage->field_0x25[9] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction73())
+		{
+			system->vfunction57((signed char) damage->field_0xc[10] << 7);
+			system->vfunction55((signed char) damage->field_0x25[10] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction74())
+		{
+			system->vfunction57((signed char) damage->field_0xc[11] << 7);
+			system->vfunction55((signed char) damage->field_0x25[11] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction75())
+		{
+			system->vfunction57((signed char) damage->field_0xc[12] << 7);
+			system->vfunction55((signed char) damage->field_0x25[12] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction87())
+		{
+			system->vfunction57((signed char) damage->field_0xc[14] << 7);
+			system->vfunction55((signed char) damage->field_0x25[14] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction88())
+		{
+			system->vfunction57((signed char) damage->field_0xc[15] << 7);
+			system->vfunction55((signed char) damage->field_0x25[15] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction76())
+		{
+			system->vfunction57((signed char) damage->field_0xc[13] << 7);
+			system->vfunction55((signed char) damage->field_0x25[13] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction89())
+		{
+			system->vfunction57((signed char) damage->field_0xc[16] << 7);
+			system->vfunction55((signed char) damage->field_0x25[16] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction91())
+		{
+			system->vfunction57((signed char) damage->field_0xc[17] << 7);
+			system->vfunction55((signed char) damage->field_0x25[17] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction92())
+		{
+			system->vfunction57((signed char) damage->field_0xc[18] << 7);
+			system->vfunction55((signed char) damage->field_0x25[18] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction93())
+		{
+			system->vfunction57((signed char) damage->field_0xc[19] << 7);
+			system->vfunction55((signed char) damage->field_0x25[19] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction95())
+		{
+			system->vfunction57((signed char) damage->field_0xc[20] << 7);
+			system->vfunction55((signed char) damage->field_0x25[20] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction96())
+		{
+			system->vfunction57((signed char) damage->field_0xc[21] << 7);
+			system->vfunction55((signed char) damage->field_0x25[21] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction97())
+		{
+			if ((signed char) damage->field_0xc[22])
+			{
+				system->vfunction57((signed char) damage->field_0xc[22] << 7);
+				system->vfunction55((signed char) damage->field_0x25[22] << 7);
+			}
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction99())
+		{
+			system->vfunction57((signed char) damage->field_0xc[23] << 7);
+			system->vfunction55((signed char) damage->field_0x25[23] << 7);
+		}
+		if (tIndividualShipSystem *system = (tIndividualShipSystem *) systems->vfunction100())
+		{
+			system->vfunction57((signed char) damage->field_0xc[24] << 7);
+			system->vfunction55((signed char) damage->field_0x25[24] << 7);
+		}
+		systems->vfunction40();
+	}
 }
