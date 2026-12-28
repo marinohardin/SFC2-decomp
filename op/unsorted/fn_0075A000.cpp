@@ -115,3 +115,19 @@ double fn_0075a7c4(const char* text, char** end)
 		result = *(double*)(value + 4);
 	return result;
 }
+
+#include <stdio.h>
+
+void fn_0073a9ef(void* stream);
+void fn_0073aa41(void* stream);
+unsigned short fn_0075a898(unsigned short ch, FILE* stream);
+
+// HYPOTHESIS: the wide file-buffer caller tests the low word for failure.
+// FUNCTION: STARFLEETOP 0x0075a86e
+unsigned short fn_0075a86e(unsigned short ch, FILE* stream)
+{
+	fn_0073a9ef(stream);
+	unsigned short result = fn_0075a898(ch, stream);
+	fn_0073aa41(stream);
+	return result;
+}
