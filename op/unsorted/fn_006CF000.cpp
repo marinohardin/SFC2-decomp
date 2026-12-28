@@ -8,29 +8,48 @@
 #include <winsock2.h>
 
 // MATCH-ONLY: the original calls the game's copies of these members of basic_string; none is emitted here.
+#define XSTRING_OUT_OF_LINE_DESTRUCTOR	// 0x005f762d
 #define XSTRING_OUT_OF_LINE_FREEZE	// 0x00403d87
 #define XSTRING_OUT_OF_LINE_GROW	// 0x00403dae
 #define XSTRING_OUT_OF_LINE_SUBSTR	// 0x004029e8
 #define XSTRING_OUT_OF_LINE_TIDY	// 0x005da20a
 #include <string>
 
-// MATCH-ONLY: the library's destructor with _Tidy( true ) written out, stepping a pointer of its own
-// back to the count byte: the original holds that pointer in eax and the count in cl; without the
-// copy of this VC6 takes ecx and al. 0x006cf6a0 calls the game's _Tidy.
-inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+// MATCH-ONLY: a std::string whose destructor is expanded, for the two functions here that expand it
+// (0x006cf310, 0x006cf490). On the library's own class VC6 also emits the destructor for the unwinding,
+// a larger body than the game's (0x005f762d). It has _Tidy( true ) written out, stepping a pointer of
+// its own back to the count byte: the original holds that pointer in eax and the count in cl; without
+// the copy of this VC6 takes ecx and al.
+struct fn_006cf310_string
 {
-	std::string *_Self = this;
-	unsigned char *_P = (unsigned char *)_Self->_Ptr;
-	if( _P != 0 )
+	explicit fn_006cf310_string( const char *_S, const std::allocator<char>& _Al = std::allocator<char>() )
+		: allocator( _Al ), _Ptr( 0 ), _Len( 0 ), _Res( 0 )
 	{
-		--_P;
-		if( *_P == 0 || *_P == _FROZEN )
-			allocator.deallocate( (char *)_P, _Res + 2 );
-		else
-			--*_P;
+		( (std::string *)this )->assign( _S );
 	}
-	_Ptr = 0, _Len = 0, _Res = 0;
-}
+	~fn_006cf310_string()
+	{
+		fn_006cf310_string *_Self = this;
+		unsigned char *_P = (unsigned char *)_Self->_Ptr;
+		if( _P != 0 )
+		{
+			--_P;
+			if( *_P == 0 )
+				allocator.deallocate( (char *)_P, _Res + 2 );
+			else
+				--*_P;
+		}
+		_Ptr = 0, _Len = 0, _Res = 0;
+	}
+	const std::string &text() const { return *(const std::string *)this; }
+
+	std::allocator<char>	allocator;
+	char *	_Ptr;
+	std::string::size_type	_Len, _Res;
+};
+typedef char fn_006cf310_string_size_is_0x10[ sizeof( fn_006cf310_string ) == sizeof( std::string ) ? 1 : -1 ];
+// The library's substr, giving that string.
+typedef fn_006cf310_string ( std::string::*fn_006cf490_substr )( std::string::size_type, std::string::size_type ) const;
 
 // MATCH-ONLY: the original holds npos as the constant -1; the compiler folds it once it is defined,
 // and selectany lets the copies of other units link beside it.
@@ -106,7 +125,7 @@ fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 	char name[1024];
 	int error = gethostname(name, sizeof(name));
 	if (error == 0)
-		return fn_006cf2d0_object(name, 0);
+		return fn_006cf2d0_object(fn_006cf310_string(name).text(), 0);
 	return fn_006cf2d0_object();
 }
 
@@ -148,7 +167,8 @@ bool fn_006cf290_object::fn_006cf490(const std::string &text)
 		m_10 = 0;
 		return false;
 	}
-	return fn_006cf410(text.substr(0, pos), atoi(text.substr(pos + 1).c_str()));
+	return fn_006cf410((text.*(fn_006cf490_substr)&std::string::substr)(0, pos).text(),
+		atoi((text.*(fn_006cf490_substr)&std::string::substr)(pos + 1, std::string::npos).text().c_str()));
 }
 
 // The six bytes are the port and the address, as they stand in the socket address.
