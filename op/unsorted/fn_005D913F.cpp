@@ -436,6 +436,13 @@ void fn_005d92b9_object::fn_005d96ac(node *n)
 void fn_004bd431();
 
 // HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
+// FUNCTION: STARFLEETOP 0x005d9722
+void fn_005d9722()
+{
+    atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: arranges at exit the cleanup at 0x004bd431.
 // FUNCTION: STARFLEETOP 0x005d972e
 void fn_005d972e()
 {

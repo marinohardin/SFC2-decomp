@@ -3,7 +3,21 @@
 // Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/Thread/Optex.h"
+#include "Common/Thread/ThreadState.h"
+
 extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: fn_005d4c97 returns the current thread's state; name not known.
+tThreadState* fn_005d4c97();
+
+// MATCH-ONLY: the manifest tool reads a global only without a parameter list, so the constructor's
+// argument is spelled by a macro.
+#define FN_005F1CDF_USE fn_005d4c97()->DefaultThreadObjectUse()
+
+// HYPOTHESIS: a global optex at 0x00c39730; the original's name is not known.
+// FUNCTION: STARFLEETOP 0x005f1cdf
+tOptex g_00c39730 = FN_005F1CDF_USE;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005f1d0c is not defined in a unit yet.
 void fn_005f1d0c();
