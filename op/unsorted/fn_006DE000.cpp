@@ -337,10 +337,10 @@ class fn_00450bff_list
 public:
 	std::list< int >::iterator fn_00450bff( std::list< int >::iterator _F, std::list< int >::iterator _L );
 };
-class fn_006df850_list
+class fn_006de4b0_addresses
 {
 public:
-	fn_006df850_list& fn_006df850( const fn_006df850_list& _X );
+	fn_006de4b0_addresses& fn_006df850( const fn_006de4b0_addresses& _X );
 };
 
 struct fn_006de4b0_destroy : public fn_006de4b0_pointers
@@ -454,7 +454,7 @@ void fn_006de3a0_owner::fn_006de4b0( std::list< fn_006cf290_object >& addresses 
 			( (fn_006de4b0_map&)m_24 )[ *next ] = ( (fn_006de4b0_list&)m_38 ).insertAt( m_38.end(), *next );
 		m_08 = false;
 	}
-	( (fn_006df850_list&)addresses ).fn_006df850( (const fn_006df850_list&)m_38 );
+	( (fn_006de4b0_addresses&)addresses ).fn_006df850( (const fn_006de4b0_addresses&)m_38 );
 }
 
 // FUNCTION: STARFLEETOP 0x006de710
