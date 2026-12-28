@@ -438,8 +438,8 @@ float __stdcall fn_00528fbc(const tID a, const tID b)
 // HYPOTHESIS: whether something with the speed given, sent by the first entity at the time given,
 // catches the target ship, and after how long. The target turns away through four quarters while
 // it speeds up, and then runs straight; the search ends after ten seconds.
-// HYPOTHESIS: not exact: the original copies the float at 0x8b8 through the FPU (fld, fstp), where
-// this copies it with a mov; everything else is the same.
+// MATCH-ONLY: the inline reader of field_8b8 and the cast to double together make the copy go through
+// the FPU (fld, fstp), as in the original; with either one alone the copy is a mov.
 // FUNCTION: STARFLEETOP 0x00528fd1
 bool tObject_0096eca8::fn_00528fd1(float param_1, int aID, int aTargetID, float param_4, float *param_5)
 {
@@ -456,7 +456,7 @@ bool tObject_0096eca8::fn_00528fd1(float param_1, int aID, int aTargetID, float 
         angle = 0x2000 - angle;
     float distance = ((fn_0052645c_Type*)path)->fn_0052645c(param_4);
     float speed = ship->vfunction63();
-    float maxSpeed = ship->field_8b8;
+    float maxSpeed = (float)(double)ship->fn_inline_8b8();
     float factor = ship->vfunction55();
     float acceleration = 100.0f;
     tEntityControlShip* control = (tEntityControlShip*)ship->vfunction8();
