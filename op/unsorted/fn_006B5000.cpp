@@ -31,12 +31,16 @@ int GetWindowHeight( void *pWndPtr )
 }
 
 // HYPOTHESIS: a function of its own, expanded in _mTextOut, its only caller; the name is
-// descriptive. It fills one clipped row of pixels, line rows below dest, which addresses ( x, y ).
-static inline void DrawUnderline( const tGLRectI &clip, int x, int y, int line, int width, unsigned int color, unsigned int bits, long pitch, void *dest )
+// descriptive and the parameters are tFontDraw::mDrawGlyphClipped's. It fills one clipped row of
+// pixels under the glyph; dest addresses ( x, y ).
+static inline void DrawUnderline( const tGLRectI &clip, int x, int y, unsigned int color, unsigned int bits, long pitch, void *dest, const tCharInfo &info )
 {
     unsigned char *p = (unsigned char *)dest;
-    if ( y + line < clip.top || y + line >= clip.bottom )
+    int line = info.field_c + 1;
+    y += line;
+    if ( y < clip.top || y >= clip.bottom )
         return;
+    int width = info.field_4;
     if ( x >= clip.right )
         return;
     if ( x < clip.left )
@@ -262,7 +266,7 @@ prefix:
                 if ( started )
                 {
                 if ( underline )
-                    DrawUnderline( clip, x, y, info->field_c + 1, info->field_4, color, bits, pitch, dest );
+                    DrawUnderline( clip, x, y, color, bits, pitch, dest, *info );
                 dest = tFontDraw::mDrawGlyphClipped( clip, x, y, color, bits, pitch, dest, *info );
                 x += info->field_4;
                 }
