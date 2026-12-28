@@ -83,3 +83,15 @@ extern "C" size_t __cdecl wcslen(const wchar_t* text)
 		;
 	return end - text - 1;
 }
+
+void fn_00739231(unsigned long value, char* text, unsigned int radix, int negative);
+
+// FUNCTION: STARFLEETOP 0x00739204
+extern "C" char* __cdecl _itoa(int value, char* text, int radix)
+{
+	if (radix == 10 && value < 0)
+		fn_00739231(value, text, 10, 1);
+	else
+		fn_00739231(value, text, radix, 0);
+	return text;
+}
