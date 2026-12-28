@@ -19,6 +19,10 @@ extern char g_0094652c;
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: the sphere every mine blast draws; its name is not known.
+// FUNCTION: STARFLEETOP 0x004fe128
+tPrimitiveSphere g_009463a8;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004fe13e is not defined in a unit yet.
 void fn_004fe13e();
 
