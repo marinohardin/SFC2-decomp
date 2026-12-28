@@ -20,6 +20,8 @@ public:
 	tTexMgrBmp( tZipInfoMgr *zipInfoMgr ) : field_148( zipInfoMgr ) { field_144 = 0; }
 
 	virtual tBasicFile	*vfunction1( void );
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tTexMgrBmp			*fn_006a0740( unsigned int flags );
 
 	// The reference count: tTexMgr::mNewTexBmp counts it up, mDeleteTexBmp down.
 	long			field_144;
