@@ -147,9 +147,7 @@ void tShuttleBaySystem::fn_0044f412(class tEntityShip* ship)
 
 // Launches a ship from the bay: one of the fighters in slot param_1 when param_3 is not 0, or the
 // race's shuttle when it is.
-// HYPOTHESIS: the original leaves the letter unset for a race above 16, as here. Not exact: the
-// original saves ebx and edi only once it has a ship, and this saves them on entry. The early return
-// below is what costs that; without it `this' takes edi and the rest of the registers move.
+// HYPOTHESIS: the original leaves the letter unset for a race above 16, as here.
 // FUNCTION: STARFLEETOP 0x0044f559
 void tShuttleBaySystem::fn_0044f559(int param_1, int param_2, int param_3)
 {
@@ -196,11 +194,18 @@ void tShuttleBaySystem::fn_0044f559(int param_1, int param_2, int param_3)
 				else
 					strncpy(type, name.c_str(), 0x20);
 			}
+			// MATCH-ONLY: the look-up is written in both branches and leaves by a goto; the compiler
+			// merges the two, and only then does it keep `this' on the stack and param_1 in edi, and
+			// save ebx and edi after the test of the ship, as the original does.
+			if (!g_008949a0.fn_0040a621(type, &specs))
+				goto done;
 		}
 		else
+		{
 			sprintf(type, "%c-SH", letter);
-		if (!g_008949a0.fn_0040a621(type, &specs))
-			return;
+			if (!g_008949a0.fn_0040a621(type, &specs))
+				goto done;
+		}
 		{
 			tNetMsg_kCreateShipFromSpec msg;
 			msg.field_0x4 = tPoint3(ship->fCurrPos);
@@ -227,6 +232,7 @@ void tShuttleBaySystem::fn_0044f559(int param_1, int param_2, int param_3)
 				gNetControl.mQueueMsg(&msg, 0xd, -1, 0.0);
 			}
 		}
+		done: ;
 	}
 }
 
