@@ -59,3 +59,11 @@ tStream& tAsset::vfunction6( tStream& s )
 		s >> field_08 >> field_32;
 	return s;
 }
+
+// HYPOTHESIS: slot 1 of tAsset's vftable (0x007b7ad8), which makes no object. The address is far from
+// this unit, among other folded bodies.
+// FUNCTION: STARFLEETOP 0x006db8f0
+void* tAsset::vfunction2( int id )
+{
+	return 0;
+}

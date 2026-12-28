@@ -535,6 +535,13 @@ void fn_emit_006dcd00( const fn_006cf290_object& key, const fn_006dcd00_Value& v
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x006dcde0
+fn_0046de63_Object* fn_0046de63_Object::fn_006dcde0()
+{
+	::InterlockedIncrement( &fRefCount );
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x006dce00
 void fn_006dce00_owner::fn_006dce00()
 {

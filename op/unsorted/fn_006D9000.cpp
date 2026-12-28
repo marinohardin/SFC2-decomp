@@ -105,6 +105,12 @@ fn_006d9a90_object::fn_006d9a90_object()
 	field_2171 = true;
 }
 
+// FUNCTION: STARFLEETOP 0x006d9b10
+void fn_006d9a90_object::fn_006d9b10()
+{
+	field_217c = 0;
+}
+
 // MATCH-ONLY: nothing, for 0x006d9b20. VC6 shares its limit on inlining among the calls still to
 // come; two more of them after the first certificate make it call the release of the block there and
 // after the length, and expand it in the other places, as the original does.

@@ -69,6 +69,14 @@ public:
 	std::list<fn_006efb00_object>	field_1c;
 };
 
+// HYPOTHESIS: the member at +0x10 is the list of 0x006d7690 and the certificate the block it is
+// offered, by the tail jump; the casts call it where it is claimed.
+// FUNCTION: STARFLEETOP 0x006d7350
+bool fn_006d7360_owner::fn_006d7350( WONAPI::AuthCertificateBase* certificate )
+{
+	return reinterpret_cast< fn_006d7690_owner* >( field_10 )->fn_006d7690( reinterpret_cast< fn_006d43f0_object* >( certificate ) );
+}
+
 // FUNCTION: STARFLEETOP 0x006d7380
 int fn_006d7360_owner::fn_006d7380()
 {

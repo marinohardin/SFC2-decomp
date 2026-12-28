@@ -481,3 +481,10 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 	}
 	return ( *this );
 }
+
+// The library's _Eos.
+// FUNCTION: STARFLEETOP 0x006dbff0
+void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dbff0( size_type _N )
+{
+	_Eos( _N );
+}
