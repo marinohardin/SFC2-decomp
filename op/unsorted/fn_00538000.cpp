@@ -149,7 +149,17 @@ void fn_005381a3( int a, tBitmapFontEx *font, int width, int x, int y, int color
 		pitch = surface->mGetPitch();
 		bits = (unsigned char *)surface->mGetBitsPtr();
 		formatID = format.field_0034;
-		if ( formatID != 2 && formatID != 3 ) {
+		bool known;
+		switch ( formatID ) {
+			case 2:
+			case 3:
+				known = true;
+				break;
+			default:
+				known = false;
+				break;
+		}
+		if ( !known ) {
 			surface->mUnlock();
 			return;
 		}
