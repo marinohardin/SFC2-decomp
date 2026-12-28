@@ -13,16 +13,16 @@ class tObject;
 
 #include "unsorted/fn_0060d7c1_Object.h"
 
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: 0x0060d7d9 has an unwind state for its stream, as an inline destructor gives.
+#define SFCSTREAM_INLINE_DESTRUCTOR
+#include "unsorted/sfcstreams.h"
+#include "Tiger/tbasicfile.h"
+#include "Tiger/tpart.h"
+#include "Tiger/tFSSession.h"
+#include "unsorted/fn_00529e49_owner.h"
+#include "unsorted/fn_0052cd0f_owner.h"
+#include "unsorted/tObject_0096ed60.h"
+#include <string.h>
 
 
 
@@ -65,20 +65,22 @@ void fn_0060df57();
 void fn_0060e2bf(void* p);
 unsigned int fn_0060de50(char c, unsigned int crc);
 
-class tSFCStream;
-
+void fn_0040e9df(long* value, tSFCStream& buf, unsigned char flags, char* name);
+void fn_0040eb35(float* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040ea18(unsigned long* value, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040ea51(short* value, tSFCStream& buf, unsigned char flags, char* name);
 
-// HYPOTHESIS: the class is not recovered; only the date and the checksum it streams are seen.
-class fn_0060d6cc_Object
+// HYPOTHESIS: the class is not recovered. 0x0060d7d9 allocates 0x148 bytes and calls the record's
+// constructor and destructor on them, so the record is taken to be its base.
+class fn_0060d6cc_Object : public fn_00529e49_owner
 {
 public:
 	void fn_0060d6cc(tSFCStream& buf, unsigned char flags);
 
-	char unknown_000[0x130];
 	__int64 m_date;
 	short m_fileChecksum;
+	int m_13c;
+	bool m_140;		// HYPOTHESIS: the script file is still in the folder
 };
 
 // FUNCTION: STARFLEETOP 0x0060d6cc
@@ -115,6 +117,157 @@ void fn_0060d7c6()
 		fn_0060e135();
 	else
 		fn_0060d7d9();
+}
+
+int fn_0040f9ea(char *a, char *b);
+short fn_0060ddd3(char* name);
+// HYPOTHESIS: a C runtime function that takes a file name and a permission mode.
+int fn_0073a261(const char* name, int mode);
+
+// HYPOTHESIS: the version of the file the script records are kept in.
+extern const float g_007b6480;
+
+// Reads the kept script records, brings them up to date with the script files in the folder and
+// writes them back when anything changed.
+// HYPOTHESIS: the bytes are the original's; the harness knows the callee at 0x0040d67d as the
+// SDK's tSFCStream::mReset, while its claim still calls it fn_0040d67d.
+// FUNCTION: STARFLEETOP 0x0060d7d9
+void fn_0060d7d9()
+{
+	fn_0060d757();
+	tFileSession session;
+	tDir appDir = session.mGetAppPath().mGetParentDir();
+	int extLength = strlen(".scr");
+	tDir dir;
+	if (strlen("assets/scripts") > 0)
+	{
+		tString scripts("assets/scripts");
+		dir = appDir.mGetNamedDir(scripts);
+	}
+	else
+		dir = appDir;
+	tString fileName(dir.mGetName());
+	fileName += "/scripts.lst";
+	tSFCStream stream(200000);
+	bool changed = true;
+	tBasicFile* file = tBasicFile::mNewBasicFile();
+	if (file && file->mOpenForRead(fileName.mCharStr(0)))
+	{
+		unsigned char* data = stream.mGetWritePtr();
+		long size = 0;
+		file->mRead(&size, 4);
+		if (size > 0)
+		{
+			file->mRead(data, size);
+			stream.fn_0040d8e8(data + size);
+			float version;
+			fn_0040eb35(&version, stream, 1, "specversion");
+			if (version == g_007b6480)
+			{
+				fn_0040e9df((long*)&g_00c3ac3c, stream, 1, "count");
+				int i = g_00c3ac3c;
+				while (i--)
+				{
+					fn_0060d6cc_Object* entry = new fn_0060d6cc_Object;
+					entry->fn_0060d6cc(stream, 1);
+					entry->m_140 = false;
+					((fn_00571a58_owner*)&g_00c3abe8)->fn_00571a69((int)&entry);
+				}
+				changed = false;
+			}
+			stream.fn_0040d67d();
+		}
+		file->mClose();
+	}
+
+	int count = g_00c3ac3c;
+	tPathIterator iterator = dir.mGetPathIterator();
+	tPath path;
+	for (path = iterator.mFirst(); path.mValid(); path = iterator.mNext(path))
+	{
+		char* name = path.mGetName().mCharStr(0);
+		int length = strlen(name);
+		tDate date = path.mGetDate();
+		if (length > extLength && fn_0040f9ea(name + (length - extLength), ".scr") == 0)
+		{
+			int i = g_00c3ac3c;
+			while (i--)
+			{
+				if (fn_0060e2a9(((fn_0060d6cc_Object*)g_00c3abe8[i])->m_04.c_str(), name))
+				{
+					if (date.f_00 == ((fn_0060d6cc_Object*)g_00c3abe8[i])->m_date)
+					{
+						((fn_0060d6cc_Object*)g_00c3abe8[i])->m_140 = true;
+						goto next;
+					}
+					changed = true;
+					break;
+				}
+			}
+			fn_0060d6cc_Object* entry = new fn_0060d6cc_Object;
+			if (entry)
+			{
+				entry->m_04 = name;
+				entry->m_date = date.f_00;
+				entry->m_140 = true;
+				entry->m_fileChecksum = 0;
+				gObject_0096ed60.fn_0052bf92(name);
+				if (((fn_0052cd0f_owner*)&gObject_0096ed60)->fn_0052ce47((int)entry))
+				{
+					entry->m_fileChecksum = fn_0060ddd3((char*)entry->m_04.c_str());
+					((fn_00571a58_owner*)&g_00c3abe8)->fn_00571a69((int)&entry);
+					count++;
+					changed = true;
+				}
+				else
+					delete entry;
+				gObject_0096ed60.fn_0052bf32();
+			}
+		}
+next:	;
+	}
+
+	int i = g_00c3ac3c = count;
+	while (i--)
+	{
+		if (!((fn_0060d6cc_Object*)g_00c3abe8[i])->m_140)
+		{
+			delete (fn_0060d6cc_Object*)g_00c3abe8[i];
+			// MATCH-ONLY: the vector of pointers whose erase the linker kept (0x00603dee).
+			((std::vector<void*>*)&g_00c3abe8)->erase(((std::vector<void*>*)&g_00c3abe8)->begin() + i);
+			g_00c3ac3c--;
+			changed = true;
+		}
+	}
+
+	if (file)
+	{
+		if (changed)
+		{
+			int mode = fn_0073a261(fileName.mCharStr(0), 0x180);
+			if (file->mOpenForWrite(fileName.mCharStr(0)))
+			{
+				unsigned char* data = stream.mGetReadPtr();
+				float version = g_007b6480;
+				fn_0040eb35(&version, stream, 2, "specversion");
+				fn_0040e9df((long*)&g_00c3ac3c, stream, 2, "count");
+				int j = g_00c3ac3c;
+				while (j--)
+					((fn_0060d6cc_Object*)g_00c3abe8[j])->fn_0060d6cc(stream, 2);
+				long size = stream.mGetReadSize();
+				if (size > 0)
+				{
+					file->mWrite(&size, 4);
+					file->mWrite(data, size);
+				}
+				stream.fn_0040d67d();
+				file->mClose();
+				fn_0073a261(fileName.mCharStr(0), mode);
+			}
+		}
+		file->mDispose();
+	}
+	fn_0060e135();
 }
 
 // HYPOTHESIS: the CRC of the name in upper case, taken from its last character to its first,
