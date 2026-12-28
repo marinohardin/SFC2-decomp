@@ -92,6 +92,8 @@ void tFederationOutlinedRedicle::fn_00498ebf( tEntity *entity, tView3D *view, in
 				view->mPrimitiveTexID( g_0084ec60[0] );
 			view->mVtxColor( fn_004bcaa7(), fn_004bcaa7(), fn_004bcaa7() );
 
+			// MATCH-ONLY: the corners in locals, and half and gap below; passed directly, the view is
+			// loaded for the later calls at another point.
 			float x, y;
 			view->mBeginPrimitive( (ePrimitiveType)7 );
 			view->mVtxTexCoord( g_009172a8[0].u, g_009172a8[0].v );
@@ -150,7 +152,8 @@ void tFederationOutlinedRedicle::fn_00498ebf( tEntity *entity, tView3D *view, in
 			float thick = g_00917238 * 0.02f;
 			float half = g_00917238 * 0.06f;
 			float width = half * 2.0f - thick;
-			float height = g_0084ec50 - g_00917238 * 0.25f - thick;
+			float gap = g_00917238 * 0.25f;
+			float height = g_0084ec50 - gap - thick;
 			view->mPrimitiveTexID( 0 );
 			view->mVtxColor( fn_004bcaa7() * g_00917240, fn_004bcaa7() * g_00917244, fn_004bcaa7() * g_00917248 );
 			view->mBeginPrimitive( (ePrimitiveType)3 );
