@@ -142,6 +142,13 @@ void fn_00509aaf(fn_00509aaf_View *view)
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
+// HYPOTHESIS: one more such registration.
+// FUNCTION: STARFLEETOP 0x00509b18
+void fn_00509b18()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x00509b24
 void fn_00509b24()
 {
