@@ -1,10 +1,10 @@
-#include "Source/network/NetMsgClass.h"
+#include "unsorted/tNetMsg_kSetShipPlayerControlled.h"
 
-// HYPOTHESIS: layout beyond the vtable is not known.
-struct tNetMsg_kSetShipPlayerControlled: public tNetMsg
-{
-	virtual const tNetMsg::tMapItem *mGetMap(void) const;
-};
+
+
+
+
+
 
 extern char g_00859984[];
 

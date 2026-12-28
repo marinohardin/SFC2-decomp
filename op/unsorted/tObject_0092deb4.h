@@ -143,7 +143,13 @@ public:
 	virtual int vfunction90();	// HYPOTHESIS: returns a rank; 0x0046cca2 looks its title up by it.
 	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
 	virtual int vfunction92();	// HYPOTHESIS: returns a special rank, 1 to 3, or 0; 0x0046ce21 does nothing below zero.
+	// HYPOTHESIS: 0x0052b327 passes a mask it has filled from a ship.
+	// MATCH-ONLY: only its unit sets the switch.
+#if defined( fn_0052B000_cpp )
+	virtual void vfunction93(tShipSystemMask *aMask);
+#else
 	virtual void vfunction93();
+#endif
 	virtual void vfunction94();
 	virtual void vfunction95();
 	virtual void vfunction96();

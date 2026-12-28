@@ -90,6 +90,13 @@ public:
 	void fn_0052c36b(fn_0052dadd_owner aKey);
 	// HYPOTHESIS: marks a player as ready and, when all are, sends message 0x44.
 	void fn_0052c5e6(int aPlayer);
+#ifdef tObject_0096ed60_fn_0052b327
+	// MATCH-ONLY: only the unit of 0x0052b327 sees these two.
+	// HYPOTHESIS: handles a message for the mission: its header, whose command picks the message, and
+	// the bytes to read the message from; false when the command is not one of the mission's.
+	bool fn_0052b327(tNetMsg_Header *aHeader, const unsigned char *aBuffer);
+	void fn_0052c692();	// 0x0052b327 calls it with no arguments and uses no result
+#endif
 	void fn_0052be58();	// 0x00484340 calls it with no arguments and uses no result
 	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
