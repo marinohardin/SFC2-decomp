@@ -6,6 +6,7 @@
 #include "unsorted/tDMPEvt.h"
 #include "unsorted/tGLPixFmt.h"
 #include "unsorted/tGLRectI.h"
+#include "unsorted/tGLRgbQuad.h"
 #include "unsorted/tGLSurface.h"
 #include "unsorted/tGLSurfMgr.h"
 #include "unsorted/tMouseMgr_Ex.h"
@@ -244,6 +245,130 @@ void tMouseMgr_Ex::mEnterCriticalSection()
 // FUNCTION: STARFLEETOP 0x006a3750
 void tMouseMgr_Ex::mLeaveCriticalSection()
 {
+	m_lock.mRelease();
+}
+
+// MATCH-ONLY: the body of tGLPixFmt's operator()( const tGLRgbQuad& ), which the original expands
+// here; its one definition is in another unit (0x004b65af).
+static inline unsigned int InlinePackColor(const tGLPixFmt &format, const tGLRgbQuad &color)
+{
+	return ((color.field_0x02 >> format.field_0004[0].field_0004) << format.field_0004[0].field_0008) |
+		((color.field_0x01 >> format.field_0004[1].field_0004) << format.field_0004[1].field_0008) |
+		((color.field_0x00 >> format.field_0004[2].field_0004) << format.field_0004[2].field_0008) |
+		((color.field_0x03 >> format.field_0004[3].field_0004) << format.field_0004[3].field_0008);
+}
+
+// Converts an 8-bit image of up to 32 by 32 pixels into m_84 through its palette, and draws it at
+// its old place when the cursor is shown: the original works out the new rectangle and then passes
+// the kept one, at +0x58, to mEraseOldSaveNew.
+// FUNCTION: STARFLEETOP 0x006a3760
+void tMouseMgr_Ex::mSetImage(const unsigned char *image, unsigned int width, unsigned int height, long pitch, const tGLRgbQuad *palette, int hotX, int hotY, unsigned int transparent)
+{
+	if (!m_c || !m_84 || !image || !palette || width > 32 || height > 32)
+		return;
+
+	tGLRectI rect;
+	if (!tDMPEvt::mGetLocalMousePos(&rect.left, &rect.top, m_4, m_8))
+		return;
+	rect.left -= hotX;
+	rect.top -= hotY;
+	rect.right = rect.left + width;
+	rect.bottom = rect.top + height;
+
+	while (!m_lock.mAcquire())
+		;
+	unsigned char overlap = 0;
+	mEraseOldSaveNew(*(tGLRectI *)&m_58, &overlap);
+
+	const tGLPixFmt &format = m_84->mGetPixFmt();
+	if (m_84->mLock())
+	{
+		const int id = format.field_0034;
+		const int destPitch = m_84->mGetPitch();
+		unsigned char *bits = (unsigned char *)m_84->mGetBitsPtr();
+		unsigned int x, y;
+		switch (id)
+		{
+		default:
+			for (y = 0; y < height; y++)
+			{
+				const unsigned char *src = image;
+				unsigned char *dst = bits;
+				for (x = width; x > 0; x--)
+				{
+					unsigned int color = InlinePackColor(format, palette[*src++]);
+					switch (m_8c)
+					{
+					case 32:
+						*(unsigned int *)dst = color;
+						dst += 4;
+						break;
+					case 24:
+						dst[0] = (unsigned char)color;
+						dst[1] = (unsigned char)(color >> 8);
+						dst[2] = (unsigned char)(color >> 16);
+						dst += 3;
+						break;
+					case 16:
+						*(unsigned short *)dst = (unsigned short)color;
+						dst += 2;
+						break;
+					}
+				}
+				bits += destPitch;
+				image += pitch;
+			}
+			break;
+		case 3:
+			for (y = 0; y < height; y++)
+			{
+				const unsigned char *src = image;
+				unsigned short *dst = (unsigned short *)bits;
+				for (x = width; x > 0; x--)
+				{
+					const tGLRgbQuad &color = palette[*src++];
+					*dst++ = (unsigned short)(((color.field_0x02 >> 3) << 11) | ((color.field_0x01 >> 2) << 5) | (color.field_0x00 >> 3));
+				}
+				bits += destPitch;
+				image += pitch;
+			}
+			break;
+		case 2:
+			for (y = 0; y < height; y++)
+			{
+				const unsigned char *src = image;
+				unsigned short *dst = (unsigned short *)bits;
+				for (x = width; x > 0; x--)
+				{
+					const tGLRgbQuad &color = palette[*src++];
+					*dst++ = (unsigned short)(((color.field_0x02 >> 3) << 10) | ((color.field_0x01 >> 3) << 5) | (color.field_0x00 >> 3));
+				}
+				bits += destPitch;
+				image += pitch;
+			}
+			break;
+		}
+	}
+	m_84->mUnlock();
+
+	m_88 = InlinePackColor(format, palette[transparent & 0xff]);
+	m_68 = hotX;
+	m_6c = hotY;
+	m_70 = width;
+	m_74 = height;
+	if (m_78 > 0)
+	{
+		if (overlap)
+		{
+			tGLRectI area;
+			const tGLRectI &saved = *(tGLRectI *)&m_58;
+			InlineSetSize(area, saved.right - saved.left, saved.bottom - saved.top);
+			mCopyImage(area, m_80, m_84, 0, 0, 1, m_88);
+			mCopyImage(*(tGLRectI *)&m_58, m_10, m_80, 0, 0, 0, 0);
+		}
+		else
+			mCopyImage(*(tGLRectI *)&m_58, m_10, m_84, 0, 0, 1, m_88);
+	}
 	m_lock.mRelease();
 }
 
