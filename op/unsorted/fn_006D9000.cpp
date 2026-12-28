@@ -4,6 +4,7 @@
 // Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_FN_005DA180
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 #define FN_006EE3D0_RESULT_EXPANDED
 #define FN_0046DE63_EXPANDED_2	// MATCH-ONLY: 0x006d9b20 expands the release in some places and calls it in others
@@ -15,6 +16,12 @@ inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wcha
 	: allocator( _Al )
 {
 	_Tidy( false );
+}
+
+// MATCH-ONLY: _Grow (0x005da180) is shared between the two kinds of string, as in fn_006DA000.cpp.
+template<> __forceinline bool std::basic_string<unsigned char>::_Grow( size_type _N, bool _Trim )
+{
+	return reinterpret_cast< std::string* >( this )->fn_005da180( _N, _Trim );
 }
 
 #include "unsorted/fn_006d4b60_owner.h"

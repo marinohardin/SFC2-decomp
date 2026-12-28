@@ -397,6 +397,16 @@ template<> inline void fn_006dc870_tree::iterator::_Dec()
 	( (fn_006dde80_Iterator *)this )->fn_006dde80();
 }
 
+// The library's _Construct for that value, 0x006de240, by the name it is claimed with.
+void fn_006de240( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V );
+namespace std
+{
+template<> inline void _Construct( fn_006dbd80_Value* _P, const fn_006dbd80_Value& _V )
+{
+	fn_006de240( _P, _V );
+}
+}
+
 // The map's insert of one value (<map>), with the tree's (<xtree>) expanded.
 // FUNCTION: STARFLEETOP 0x006dc790
 fn_006d5300_tree::_Pairib fn_006d5300_tree::fn_006dc790( const fn_006d5300_value& _V )

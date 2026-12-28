@@ -167,6 +167,7 @@ int fn_006d9a90_object::fn_006da080( fn_006e19b0_object& reader )
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR	// MATCH-ONLY: 0x006daf10 expands the send operation's constructors
 #define WONAPI_SENDMSGOP_INLINE_POINTER	// MATCH-ONLY: and those of both its counted pointers
+#define WONAPI_VFTABLES_BY_ADDRESS
 #include "unsorted/WONAPI__SocketOp.h"
 #define TREF_006E15B0_EXPANDED	// MATCH-ONLY: 0x006da6f0 and 0x006dae70 expand the release
 #include "unsorted/tObject_006e3240.h"

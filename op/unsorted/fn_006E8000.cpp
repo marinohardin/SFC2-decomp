@@ -313,10 +313,16 @@ namespace WONAPI { template<> class SmartPtr< DirEntity >
 }
 
 // HYPOTHESIS: a named block of data, fn_005d913f_object, with its destructor expanded.
+// MATCH-ONLY: the string on a class of its own, whose destructor the unwinding calls: with std::string
+// itself this unit emits a copy of the claimed destructor (0x005f762d).
+class fn_006e8820_text : public std::string
+{
+};
+
 class fn_006e8820_data
 {
 public:
-	std::string m00;
+	fn_006e8820_text m00;
 	tRef_006e15b0 m10;
 };
 

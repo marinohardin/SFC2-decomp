@@ -4,7 +4,7 @@
 // Profile:   network-release (harness/units.json)
 
 #include <new>
-
+#define FN_0046DE63_EXPANDED_4	// MATCH-ONLY: 0x006ded20 expands the release twice and calls it twice
 #include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/fn_006e0520_owner.h"
 #include "unsorted/fn_006d6200_Value.h"
@@ -328,9 +328,20 @@ typedef std::vector< fn_006cf290_object > fn_006de4b0_vector;
 template<> fn_006de4b0_blocks::size_type fn_006de4b0_blocks::size() const;	// 0x0067c710
 template<> fn_006de4b0_blocks::iterator fn_006de4b0_blocks::insert( iterator _P, const fn_006e0250_block& _X );	// 0x006dfc40
 template<> void fn_006de4b0_pointers::_Destroy( iterator _F, iterator _L );	// 0x006dfe40
-template<> std::list< int >::iterator std::list< int >::erase( iterator _F, iterator _L );	// 0x00450bff
-template<> std::list< fn_006cf290_object >& std::list< fn_006cf290_object >::operator=( const std::list< fn_006cf290_object >& _X );	// 0x006df850
 namespace std { template<> void _Random_shuffle( fn_006cf290_object* _F, fn_006cf290_object* _L, int* ); }	// 0x006e0290
+
+// MATCH-ONLY: the list's erase and assignment on classes of their own: VC6 emits its own copies of these
+// two whether or not a specialization is declared.
+class fn_00450bff_list
+{
+public:
+	std::list< int >::iterator fn_00450bff( std::list< int >::iterator _F, std::list< int >::iterator _L );
+};
+class fn_006df850_list
+{
+public:
+	fn_006df850_list& fn_006df850( const fn_006df850_list& _X );
+};
 
 struct fn_006de4b0_destroy : public fn_006de4b0_pointers
 {
@@ -377,7 +388,7 @@ public:
 	void clearAll()
 	{
 		std::list< int >* shared = (std::list< int >*)this;
-		shared->erase( shared->begin(), shared->end() );
+		( (fn_00450bff_list*)this )->fn_00450bff( shared->begin(), shared->end() );
 	}
 	iterator insertAt( iterator _P, const fn_006cf290_object& _X )
 	{
@@ -443,7 +454,7 @@ void fn_006de3a0_owner::fn_006de4b0( std::list< fn_006cf290_object >& addresses 
 			( (fn_006de4b0_map&)m_24 )[ *next ] = ( (fn_006de4b0_list&)m_38 ).insertAt( m_38.end(), *next );
 		m_08 = false;
 	}
-	addresses = m_38;
+	( (fn_006df850_list&)addresses ).fn_006df850( (const fn_006df850_list&)m_38 );
 }
 
 // FUNCTION: STARFLEETOP 0x006de710
@@ -555,13 +566,6 @@ bool fn_006de910_owner::fn_006debc0()
 #include "unsorted/WONAPI__PeerAuthOp.h"
 #include "unsorted/fn_006cefc0_ref.h"
 #include "unsorted/tObject_006e3000_shared.h"
-
-// MATCH-ONLY: the body of 0x0046de63, which 0x006ded20 expands twice and calls twice.
-inline void fn_0046de63_Object::fn_0046de63()
-{
-	if( ::InterlockedDecrement( &fRefCount ) <= 0 )
-		delete this;
-}
 
 // MATCH-ONLY: leaves no code. Its calls below take shares of VC6's inline budget, so that the first
 // two releases in 0x006ded20 stay calls and the last two are expanded, as in the original; what used

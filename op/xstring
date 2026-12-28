@@ -839,6 +839,9 @@ public:
 	bool fn_005da180( unsigned int _N, bool _Trim );
 private:
 #endif
+#ifdef XSTRING_GROW_EXPANDED	// MATCH-ONLY: _Grow's body under a name of its own, for the unit that both calls and expands it
+	bool _Grow_expanded( size_type _N, bool _Trim );
+#endif
 #ifdef XSTRING_OUT_OF_LINE_GROW
 	bool _Grow( size_type _N, bool _Trim = false );
 #else

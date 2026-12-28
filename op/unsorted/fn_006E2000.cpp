@@ -5,8 +5,64 @@
 
 #define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: assign of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of std::string is called, never emitted here
 #include <windows.h>
 #include <string>
+
+// MATCH-ONLY: the library's default constructor, with the call of _Tidy( false ) that 0x006e2520 keeps.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
+
+// MATCH-ONLY: the library's _Tidy( true ), which 0x006e2520 expands in the destructor.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+{
+	if ( _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: the library's _Tidy for the wide string, which 0x006e23c0 expands.
+template<> inline void std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::_Tidy( bool _Built )
+{
+	if ( !_Built || _Ptr == 0 )
+		;
+	else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+		allocator.deallocate( _Ptr - 1, _Res + 2 );
+	else
+		--_Refcnt( _Ptr );
+	_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: the library header's npos, given its value before 0x006e23c0 uses it: the original
+// has the constant -1 there, and VC6 otherwise reads npos from memory. selectany keeps it the
+// shared copy the template would give.
+template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = -1;
+
+// MATCH-ONLY: the library's constructors of 0x006e23c0, with _Tidy( false ) written out: the switch above
+// gives them a shorter _Tidy(), and VC6 then has room to expand wmemcpy and _Eos, which stay calls there.
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::allocator<wchar_t>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false );
+}
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >& _X )
+	: allocator( _X.allocator )
+{
+	_Tidy( false ), assign( _X, 0, npos );
+}
+inline std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >::basic_string( const wchar_t* _S, const std::allocator<wchar_t>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false ), assign( _S );
+}
+
 #include "unsorted/fn_006ee3d0_result.h"
 #include "unsorted/fn_006e1db0_object.h"
 #include "unsorted/fn_006e0520_owner.h"
@@ -85,11 +141,6 @@ bool fn_006e1db0_object::fn_006e22f0(const std::string &name, long data, long si
     return true;
 }
 
-// MATCH-ONLY: the library header's npos, given its value before 0x006e23c0 uses it: the original
-// has the constant -1 there, and VC6 otherwise reads npos from memory. selectany keeps it the
-// shared copy the template would give.
-template<> __declspec( selectany ) const std::wstring::size_type std::wstring::npos = -1;
-
 // HYPOTHESIS: only registers differ. In the destructor of result, expanded at the end, the original
 // holds the buffer in eax and its count in cl; this holds them in ecx and al.
 // FUNCTION: STARFLEETOP 0x006e23c0
@@ -117,11 +168,17 @@ wchar_t* AsciiToWide( wchar_t* dest, const char* src, unsigned int length )
 	return dest;
 }
 
+// MATCH-ONLY: a string on a class of its own, whose destructor the unwinding calls: with std::string
+// itself this unit emits a copy of the claimed destructor (0x005f762d).
+class fn_006e2520_text : public std::string
+{
+};
+
 // Returns the text in lower case.
 // FUNCTION: STARFLEETOP 0x006e2520
 std::string fn_006e2520( const std::string& text )
 {
-	std::string result;
+	fn_006e2520_text result;
 	result.reserve( text.length() );
 	for ( unsigned int i = 0; i < text.length(); i++ )
 		result += tolower( text[i] );

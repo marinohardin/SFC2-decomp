@@ -11,7 +11,8 @@
 extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
 
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: the wide _Grow is called, never expanded or emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow is called, never emitted here
+#define XSTRING_GROW_EXPANDED
 #include <xstring>
 
 // The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp.
@@ -26,10 +27,9 @@ namespace std
 template<> __declspec(selectany) const string::size_type string::npos = (string::size_type)-1;
 template<> __declspec(selectany) const wstring::size_type wstring::npos = (wstring::size_type)-1;
 
-// MATCH-ONLY: the header's body again, for char only: the original expands it in 0x006e1a20, but calls
-// the wide one in 0x006e1b60, and with the header's own body in sight VC6 expands both, whether or not
-// the specialization above is declared.
-template<> inline bool string::_Grow( size_type _N, bool _Trim )
+// MATCH-ONLY: the header's _Grow for char, which the original expands in 0x006e1a20 and calls
+// (0x00403dae) everywhere else, and the header's append with it.
+template<> inline bool string::_Grow_expanded( size_type _N, bool _Trim )
 {
 	if ( max_size() < _N )
 		_Xlen();
@@ -67,6 +67,19 @@ template<> inline bool string::_Grow( size_type _N, bool _Trim )
 			_Copy( _N );
 		return ( true );
 	}
+}
+
+template<> inline string& string::append( const char* _S, size_type _M )
+{
+	if ( npos - _Len <= _M )
+		_Xlen();
+	size_type _N;
+	if ( 0 < _M && _Grow_expanded( _N = _Len + _M, false ) )
+	{
+		char_traits< char >::copy( _Ptr + _Len, _S, _M );
+		_Eos( _N );
+	}
+	return ( *this );
 }
 }
 

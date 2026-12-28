@@ -5,9 +5,126 @@
 
 #define FN_006CF290_TEXT_MEMBERS
 #define WONAPI_SOCKETOP_DTOR_DECLARED
-#define WONAPI_SOCKETOP_INLINE_CONSTRUCTOR
+#define WONAPI_CONNECTOP_INLINE_SOCKETOP	// MATCH-ONLY: 0x006e6460 expands the constructor that 0x006e65a0 calls
 #define WONAPI_SENDBYTESOP_INLINE_CONSTRUCTOR
+#define WONAPI_VFTABLES_BY_ADDRESS
 #define TREF_006E15B0_EXPANDED
+#include <xstring>
+
+class fn_006e6ba0_text;
+
+// MATCH-ONLY: the library's string for char, written out as in unsorted/fn_006db000_string.h: the
+// original both calls and expands assign, append and _Tidy in this unit. The members it calls are
+// declared only, so that no copy of them is emitted here; an expanded body has a name of its own.
+namespace std
+{
+template<> class basic_string< char, char_traits< char >, allocator< char > >
+{
+public:
+	typedef unsigned int size_type;
+	enum _Expanded { _EXPANDED };
+
+	explicit basic_string( const allocator< char >& _A = allocator< char >() ) : _Al( _A )
+	{
+		_Tidy( false );
+	}
+	basic_string( const basic_string& _X ) : _Al( _X._Al )
+	{
+		_Tidy( false ), assign( _X, 0, (size_type)-1 );
+	}
+	basic_string( const char* _S, const allocator< char >& _A = allocator< char >() ) : _Al( _A )
+	{
+		_Tidy( false ), assign( _S, char_traits< char >::length( _S ) );
+	}
+	basic_string( const char* _S, _Expanded, const allocator< char >& _A = allocator< char >() ) : _Al( _A )
+	{
+		_Tidy( false ), _Assign( _S, char_traits< char >::length( _S ) );
+	}
+	~basic_string()
+	{
+		_Tidy( true );
+	}
+	basic_string& operator=( const char* _S )
+	{
+		return ( assign( _S, char_traits< char >::length( _S ) ) );
+	}
+	basic_string& operator+=( const char* _S )
+	{
+		return ( append( _S, char_traits< char >::length( _S ) ) );
+	}
+	basic_string& operator+=( char _C )
+	{
+		return ( append( 1, _C ) );
+	}
+	basic_string& assign( const basic_string& _X, size_type _P, size_type _M );	// 0x00403b49
+	basic_string& assign( const char* _S, size_type _N );	// 0x0040428e
+	basic_string& append( const char* _S, size_type _M );	// 0x0040ed42
+	basic_string& append( size_type _M, char _C );	// 0x00403af0
+	__forceinline void _Append( const char* _S )
+	{
+		size_type _M = char_traits< char >::length( _S );
+		if ( (size_type)-1 - _Len <= _M )
+			_Xlen();
+		size_type _N;
+		if ( 0 < _M && _Grow( _N = _Len + _M, false ) )
+		{
+			char_traits< char >::copy( _Len + _Ptr, _S, _M );	// MATCH-ONLY: _Len first, for the order of the two loads
+			_Eos( _N );
+		}
+	}
+	__forceinline void _Append( size_type _M, char _C )
+	{
+		if ( (size_type)-1 - _Len <= _M )
+			_Xlen();
+		size_type _N;
+		if ( 0 < _M && _Grow( _N = _Len + _M, false ) )
+		{
+			char_traits< char >::assign( _Len + _Ptr, _M, _C );
+			_Eos( _N );
+		}
+	}
+	size_type length() const { return ( _Len ); }
+	size_type size() const { return ( _Len ); }
+	const char* c_str() const { return ( _Ptr == 0 ? _Nullstr() : _Ptr ); }
+
+private:
+	friend class fn_006e6ba0_text;
+	enum _Mref { _FROZEN = 0 };
+
+	__forceinline void _Assign( const char* _S, size_type _N )
+	{
+		if ( _Grow( _N, true ) )
+		{
+			char_traits< char >::copy( _Ptr, _S, _N );
+			_Eos( _N );
+		}
+	}
+	void _Eos( size_type _N );	// 0x00619b70
+	bool _Grow( size_type _N, bool _Trim );	// 0x00403dae
+	void _Tidy( bool _Built );	// 0x005da20a
+	__forceinline void _TidyBuilt()
+	{
+		if ( _Ptr == 0 )
+			;
+		else if ( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == _FROZEN )
+			_Al.deallocate( _Ptr - 1, _Res + 2 );
+		else
+			--_Refcnt( _Ptr );
+		_Ptr = 0, _Len = 0, _Res = 0;
+	}
+	unsigned char& _Refcnt( const char* _U ) { return ( ( (unsigned char*)_U )[-1] ); }
+	static const char* __cdecl _Nullstr()
+	{
+		static const char _C = char( 0 );
+		return ( &_C );
+	}
+
+	allocator< char > _Al;
+	char* _Ptr;
+	size_type _Len, _Res;
+};
+}
+
 #include <string>
 #include <time.h>
 #include <sys/types.h>
@@ -32,6 +149,26 @@ int fn_0073ac85( char* buffer, unsigned int count, const char* format, ... );
 std::string fn_006e6ba0( long time );
 
 long fn_0073aa93( tm* time );
+
+// MATCH-ONLY: the text 0x006e6ba0 makes: a std::string whose destructor is expanded.
+class fn_006e6ba0_text
+{
+public:
+	fn_006e6ba0_text( const std::allocator< char >& allocator = std::allocator< char >() ) : m00( allocator )
+	{
+		text()._Tidy( false );
+	}
+	~fn_006e6ba0_text()
+	{
+		text()._TidyBuilt();
+	}
+	std::string& text() { return reinterpret_cast< std::string& >( *this ); }
+
+	std::allocator< char > m00;
+	char* m04;
+	unsigned int m08;
+	unsigned int m0c;
+};
 
 // Reads an HTTP date in any of its three forms ("Sun, 06 Nov 1994 08:49:37 GMT",
 // "Sunday, 06-Nov-94 08:49:37 GMT", "Sun Nov  6 08:49:37 1994"); 0 when it is none of them.
@@ -292,7 +429,7 @@ bool fn_006e5cf0_object::fn_006e65a0()
 			request.FUN_006e3480( "-\r\n", 0 );
 		}
 	}
-	request.FUN_006e3480( "\r\n", 0 );
+	request.FUN_006e3480( std::string( "\r\n", std::string::_EXPANDED ), 0 );
 	if( m2c == 1 )
 	{
 		fn_006e65a0_queue( this, new WONAPI::SendBytesOp(
@@ -307,6 +444,12 @@ bool fn_006e5cf0_object::fn_006e65a0()
 	return true;
 }
 
+// MATCH-ONLY: never called; as fn_006ded20_listing in fn_006DE000.cpp: without the record of this file the
+// listing gives here, the verifier does not find 0x006e6ba0 after the functions the headers leave.
+void fn_006e6ba0_listing()
+{
+}
+
 // The names of the months.
 extern const char* g_00889394[];
 
@@ -315,7 +458,8 @@ extern const char* g_00889394[];
 std::string fn_006e6ba0( long time )
 {
 	tm date = *localtime( &time );
-	std::string text;
+	fn_006e6ba0_text storage;
+	std::string& text = storage.text();
 	switch( date.tm_wday )
 	{
 	case 0:
@@ -354,12 +498,12 @@ std::string fn_006e6ba0( long time )
 	text += " ";
 	text += (char)( date.tm_hour / 10 % 10 + '0' );
 	text += (char)( date.tm_hour % 10 + '0' );
-	text += ":";
-	text += (char)( date.tm_min / 10 % 10 + '0' );
-	text += (char)( date.tm_min % 10 + '0' );
-	text += ":";
-	text += (char)( date.tm_sec / 10 % 10 + '0' );
-	text += (char)( date.tm_sec % 10 + '0' );
-	text += " GMT";
+	text._Append( ":" );
+	text._Append( 1, (char)( date.tm_min / 10 % 10 + '0' ) );
+	text._Append( 1, (char)( date.tm_min % 10 + '0' ) );
+	text._Append( ":" );
+	text._Append( 1, (char)( date.tm_sec / 10 % 10 + '0' ) );
+	text._Append( 1, (char)( date.tm_sec % 10 + '0' ) );
+	text._Append( " GMT" );
 	return text;
 }
