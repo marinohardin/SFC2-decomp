@@ -246,9 +246,9 @@ bool tSWView3D::vfunction99(int mode)
 						*(unsigned short *)z = (unsigned short)pixel;
 						*(unsigned short *)dst = *(volatile unsigned short *)&color;
 					}
-					depth += dz;
 					z += xStep * 2;
 					dst += xStep * 2;
+					depth += dz;
 					if (error < 0)
 						error += straight;
 					else {
@@ -266,9 +266,9 @@ bool tSWView3D::vfunction99(int mode)
 					if ((unsigned long)pixel > *(unsigned short *)z) {
 						*(unsigned short *)dst = *(volatile unsigned short *)&color;
 					}
-					depth += dz;
 					z += xStep * 2;
 					dst += xStep * 2;
+					depth += dz;
 					if (error < 0)
 						error += straight;
 					else {
