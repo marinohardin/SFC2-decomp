@@ -62,6 +62,9 @@ void fn_00499529()
 	g_009176e0 = 1;
 }
 
+// 0.6, a constant of its own: only this function reads it, and the literal 0.6f is pooled at 0x00797284.
+extern const float g_007a0a78;
+
 // FUNCTION: STARFLEETOP 0x00499661
 void tHydranRedicle::fn_00499661( tView3D *view )
 {
@@ -72,7 +75,7 @@ void tHydranRedicle::fn_00499661( tView3D *view )
 		view->mPrimitiveTexID( g_0084ee74[g_0091a230 ? 1 : 2] );
 	else
 		view->mPrimitiveTexID( g_0084ee74[0] );
-	view->mVtxColor( fn_004bcaa7() * 0.6f, fn_004bcaa7() * 0.6f, fn_004bcaa7() * 0.6f );
+	view->mVtxColor( fn_004bcaa7() * g_007a0a78, fn_004bcaa7() * g_007a0a78, fn_004bcaa7() * g_007a0a78 );
 	view->mBeginPrimitive( (ePrimitiveType)7 );
 	for( int i = 0; i < 32; i++ )
 	{
