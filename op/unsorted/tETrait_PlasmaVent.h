@@ -5,6 +5,7 @@
 #define tETrait_PlasmaVent_h 1
 
 #include "unsorted/tETrait.h"
+#include "unsorted/fn_0053735b_Object.h"
 
 // 0x1c90 bytes (tETrait_Creator_PlasmaVent's slot 1, 0x00537b87, allocates that much). The
 // constructor 0x005373f2 builds tETrait inline, constructs 180 particles of 0x24 bytes from +0x2e0
@@ -27,7 +28,7 @@ public:
     virtual const char *vfunction6();
 
     void    *field_10[180];          // HYPOTHESIS: the type (pointers to the particles still alive)
-    char    field_2e0[180 * 0x24];   // HYPOTHESIS: the particles (0x24 bytes, a flag at +0x18)
+    fn_0053735b_Object field_2e0[180];    // the particles (0x24 bytes, a flag at +0x18)
     int     field_1c30;
     tPoint3 field_1c34;
     char    field_1c40[0xc];         // HYPOTHESIS: 0x00537399 and 0x0069cae0 take its address
