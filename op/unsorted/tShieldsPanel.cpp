@@ -114,3 +114,221 @@ int fn_00491e52_owner::fn_00491e52()
 	m_c->fn_004bef1a();
 	return ((tShieldsPanel *)this)->fn_00491d91();
 }
+
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShieldSystem.h"
+
+// The buttons of the shields panel: lower, raise, set to normal or reinforce the shields that are
+// selected (6 to 1, one per facing), reinforce them all, and select or clear every facing.
+// FUNCTION: STARFLEETOP 0x00491e66
+void tShieldsPanel::vfunction5( int *p )
+{
+	bool changed = false;
+	switch( *p )
+	{
+	case 0x100c7:
+	{
+		char facing6 = field_0c->fn_004bee26( 6 );
+		char facing5 = field_0c->fn_004bee26( 5 );
+		char facing4 = field_0c->fn_004bee26( 4 );
+		char facing3 = field_0c->fn_004bee26( 3 );
+		char facing2 = field_0c->fn_004bee26( 2 );
+		char facing1 = field_0c->fn_004bee26( 1 );
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+		if( !ship )
+			return;
+		if( facing6 == true && facing5 == true && facing4 == true && facing3 == true && facing2 == true && facing1 == true )
+			( (tShieldGroup *)ship->field_0xad4->vfunction94() )->vfunction106();
+		else
+		{
+			if( facing6 )
+				( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction104();
+			if( facing5 )
+				( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction104();
+			if( facing4 )
+				( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction104();
+			if( facing3 )
+				( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction104();
+			if( facing2 )
+				( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction104();
+			if( facing1 )
+				( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction104();
+		}
+		static tObject_0040ce21 marker( "A6 shields down" );
+		break;
+	}
+	case 0x100c8:
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+		if( !ship )
+			return;
+		if( field_0c->fn_004bee26( 6 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction103();
+		}
+		if( field_0c->fn_004bee26( 5 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction103();
+		}
+		if( field_0c->fn_004bee26( 4 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction103();
+		}
+		if( field_0c->fn_004bee26( 3 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction103();
+		}
+		if( field_0c->fn_004bee26( 2 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction103();
+		}
+		if( field_0c->fn_004bee26( 1 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction103();
+		}
+		static tObject_0040ce21 marker( "A6 shields up" );
+		break;
+	}
+	case 0x100c4:
+	{
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+		if( !ship )
+			return;
+		if( field_0c->fn_004bee26( 6 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction103();
+			( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction102();
+		}
+		if( field_0c->fn_004bee26( 5 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction103();
+			( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction102();
+		}
+		if( field_0c->fn_004bee26( 4 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction103();
+			( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction102();
+		}
+		if( field_0c->fn_004bee26( 3 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction103();
+			( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction102();
+		}
+		if( field_0c->fn_004bee26( 2 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction103();
+			( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction102();
+		}
+		if( field_0c->fn_004bee26( 1 ) )
+		{
+			changed = true;
+			( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction103();
+			( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction102();
+		}
+		static tObject_0040ce21 marker( "A6 shields normal" );
+		break;
+	}
+	case 0x100c5:
+	{
+		int facing[6];
+		facing[0] = (unsigned char)field_0c->fn_004bee26( 6 );
+		facing[1] = (unsigned char)field_0c->fn_004bee26( 5 );
+		facing[2] = (unsigned char)field_0c->fn_004bee26( 4 );
+		facing[3] = (unsigned char)field_0c->fn_004bee26( 3 );
+		facing[4] = (unsigned char)field_0c->fn_004bee26( 2 );
+		facing[5] = (unsigned char)field_0c->fn_004bee26( 1 );
+		if( facing[0] || facing[1] || facing[2] || facing[3] || facing[4] || facing[5] )
+		{
+			changed = true;
+			tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+			if( !ship )
+				return;
+			if( facing[0] )
+			{
+				( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction103();
+				( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction101();
+			}
+			else
+				( (tShieldSystem *)ship->field_0xad4->vfunction104() )->vfunction102();
+			if( facing[1] )
+			{
+				( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction103();
+				( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction101();
+			}
+			else
+				( (tShieldSystem *)ship->field_0xad4->vfunction105() )->vfunction102();
+			if( facing[2] )
+			{
+				( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction103();
+				( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction101();
+			}
+			else
+				( (tShieldSystem *)ship->field_0xad4->vfunction106() )->vfunction102();
+			if( facing[3] )
+			{
+				( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction103();
+				( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction101();
+			}
+			else
+				( (tShieldSystem *)ship->field_0xad4->vfunction101() )->vfunction102();
+			if( facing[4] )
+			{
+				( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction103();
+				( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction101();
+			}
+			else
+				( (tShieldSystem *)ship->field_0xad4->vfunction102() )->vfunction102();
+			if( facing[5] )
+			{
+				( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction103();
+				( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction101();
+			}
+			else
+				( (tShieldSystem *)ship->field_0xad4->vfunction103() )->vfunction102();
+		}
+		static tObject_0040ce21 marker( "A6 reinforce selected" );
+		break;
+	}
+	case 0x100c6:
+	{
+		changed = true;
+		field_0c->fn_004beee7();
+		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.mGetPlayersControledEntity();
+		if( ship )
+		{
+			tShieldGroup *shields = (tShieldGroup *)ship->field_0xad4->vfunction94();
+			if( shields )
+			{
+				shields->vfunction105();
+				shields->vfunction103();
+			}
+		}
+		static tObject_0040ce21 marker( "A6 reinforce all" );
+		break;
+	}
+	case 0x100de:
+		if( field_0c->fn_004bee26( 6 ) && field_0c->fn_004bee26( 5 ) && field_0c->fn_004bee26( 4 )
+			&& field_0c->fn_004bee26( 3 ) && field_0c->fn_004bee26( 2 ) && field_0c->fn_004bee26( 1 ) )
+			field_0c->fn_004bef1a();
+		else
+			field_0c->fn_004beee7();
+		break;
+	case 0x100df:
+		field_0c->fn_004bef1a();
+		break;
+	}
+	if( changed )
+		vfunction2( 1 );
+}
