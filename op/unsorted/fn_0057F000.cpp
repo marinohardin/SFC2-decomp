@@ -196,13 +196,13 @@ void fn_0057f820_vector::fn_0057f820( fn_0057f820_vector& other )
 	std::swap( m0c_end, other.m0c_end );
 }
 
-// HYPOTHESIS: the operator[] of a map with a float value, whose tree insert is folded with the
-// one of the map of int to long (0x0057f946); the key type is not known.
-class fn_0057f84d_map
-{
-public:
-	float& fn_0057f84d( const int& key );
-};
+// The class is in unsorted/fn_0057f84d_map.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057f84d_map.h"
+
+
+
+
+
 
 // MATCH-ONLY: declares the specialization of the tree insert (0x0057f946, below) before its use.
 template<> std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::_Pairib std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >::insert( const value_type& _V );
@@ -216,46 +216,45 @@ float& fn_0057f84d_map::fn_0057f84d( const int& key )
 	return *(float*)&(*result.first).second;
 }
 
-// HYPOTHESIS: a balanced tree laid out like fn_005bc161_tree (unsorted/fn_005BC000.cpp): a head
-// node at +0x04, the nil node at +0x08 and the size at +0x10; this is its erase(first, last).
-struct fn_0057f8d2_tree
-{
-	struct node
-	{
-		node *_Left;
-		node *_Parent;
-		node *_Right;
-	};
-	class iterator
-	{
-	public:
-		iterator() {}
-		iterator(node *_P) : _Ptr(_P) {}
-		// HYPOTHESIS: the iterator's increment.
-		iterator &fn_0052e144();
-		iterator operator++(int) { iterator _Tmp = *this; fn_0052e144(); return (_Tmp); }
-		bool operator==(const iterator &_X) const { return (_Ptr == _X._Ptr); }
-		bool operator!=(const iterator &_X) const { return (!(*this == _X)); }
-		node *_Ptr;
-	};
+// The class is in unsorted/fn_0057f8d2_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0057f8d2_tree.h"
 
-	char m00[0x4];
-	node *_Head;
-	node *_Nil;
-	char m0c[0x4];
-	unsigned int _Size;
 
-	iterator begin() { return (iterator(_Head->_Left)); }
-	iterator end() { return (iterator(_Head)); }
-	unsigned int size() const { return (_Size); }
-	// HYPOTHESIS: erase(iterator).
-	iterator fn_0060ac82(iterator _P);
-	// HYPOTHESIS: _Erase(node).
-	void fn_0057f9e1(node *_X);
-	iterator fn_0057f8d2(iterator _F, iterator _L);
-	// HYPOTHESIS: the destructor, as std::_Tree's.
-	~fn_0057f8d2_tree();
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057f877
 fn_0057f8d2_tree::~fn_0057f8d2_tree()

@@ -129,3 +129,210 @@ void tTaskAssignTeams::fn_0057eec5( tServCharacter* character, tTeamInfo* team, 
 		( (fn_0057f820_vector&)other->field_40 ).fn_0057f820( (fn_0057f820_vector&)scores );
 	}
 }
+
+#include <list>
+#include <map>
+
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_005717f7_vector.h"
+#include "unsorted/fn_0057f84d_map.h"
+#include "unsorted/fn_0057f8d2_tree.h"
+#include "unsorted/fn_00585781_owner.h"
+#include "unsorted/fn_005857a3_owner.h"
+#include "unsorted/fn_005857c5_owner.h"
+#include "unsorted/fn_0058b243_owner.h"
+#include "unsorted/tDistanceToEmpireBase.h"
+#include "unsorted/tEmpireEconomicStatus.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tMetaMapHex.h"
+#include "unsorted/tObject_0042772f.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
+
+// Defined in unsorted/fn_0057F000.cpp (0x0057f8af).
+template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value_type& _X );
+
+// Chooses the race of a team of this kind (the high word of the first argument) among the races in
+// the mask: the one with the best mix of political tension and economic status.
+// HYPOTHESIS: the meanings above; the last argument is not read. The casts name the classes the
+// members' and the folded functions are claimed on.
+// HYPOTHESIS: not exact: the original places several locals in other stack slots, and loads the
+// candidate through ecx and copies it to edi, where this loads edi and copies that.
+// FUNCTION: STARFLEETOP 0x0057efe0
+long tTaskAssignTeams::fn_0057efe0( int32u param_1, int32u param_2, int race )
+{
+	int32u type = param_1 & 0xffff0000;
+	switch( type )
+	{
+	case 0x10000:
+		break;
+	case 0x20000:
+	case 0x30000:
+		if( ( (tMatchedMission*)( (fn_0057a481_object*)field_0c )->fn_0057a488() )->field_ac != -2 )
+			return ( (tMatchedMission*)( (fn_0057a481_object*)field_0c )->fn_0057a488() )->field_ac;
+		break;
+	case 0x40000:
+	case 0x50000:
+		if( ( (tMatchedMission*)( (fn_0057a481_object*)field_0c )->fn_0057a488() )->field_b0 != -2 )
+			return ( (tMatchedMission*)( (fn_0057a481_object*)field_0c )->fn_0057a488() )->field_b0;
+		break;
+	case 0x60000:
+		break;
+	case 0x70000:
+		break;
+	default:
+		{
+			nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskAssignTeams.cpp", 360 );
+			failed.ReportException();
+		}
+		break;
+	}
+
+	fn_005430ad_owner* character = (fn_005430ad_owner*)( (fn_0058b243_owner*)field_0c )->fn_0058b243();
+	std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::iterator position;
+	( (nAsyncMissionProcedures::tChooseMission*)field_0c )->fn_0057a272( position );
+
+	fn_005717f7_vector races;
+	fn_0057f8d2_tree tensions;
+	float unused1 = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_0058609e();
+	float unused2 = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_005860c0();
+	float economicFactor = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_005860e2();
+	float tensionFactor = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00586104();
+	// MATCH-ONLY: the pointer to the element's first member steps beside the iterator, so that VC6
+	// keeps it, and not the iterator, in a register.
+	const int* pKey = (const int*)position->field_0x10.begin();
+	if( pKey != (const int*)position->field_0x10.end() )
+	{
+		std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator tension = (std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::iterator)pKey;
+		pKey += 3;
+		do
+		{
+			if( param_2 & ( 1 << *pKey ) )
+			{
+				// MATCH-ONLY: keeps the map's insert out of line (0x0057f8af), as the original calls it.
+				typedef std::map<int, long> tMap;
+				tMap::_Pairib ( tMap::*pInsert )( const tMap::value_type& ) = &tMap::insert;
+				fn_0042511e_tree::node* _P = *(fn_0042511e_tree::node**)&( ( (tMap&)tensions ).*pInsert )( *(const tMap::value_type*)&std::pair<const int, float>( *pKey, float() ) );
+				*(float*)&_P->mValue = *(const float*)&pKey[2];
+				( (tObject_0042772f&)races ).fn_0042772f( *pKey );
+			}
+			++tension;
+			pKey += sizeof( *tension ) / sizeof( *pKey );
+		} while( tension != position->field_0x10.end() );
+	}
+
+	fn_0057f8d2_tree economics;
+	std::list< tEmpireEconomicStatus >& statuses = *(std::list< tEmpireEconomicStatus >*)( (fn_0057a481_object*)field_0c )->fn_0057a496();
+	for( std::list< tEmpireEconomicStatus >::iterator status = statuses.begin(); status != statuses.end(); ++status )
+	{
+		if( param_2 & ( 1 << ( (tDistanceToEmpireBase&)*status ).fn_005b649e() ) )
+			( (fn_0057f84d_map&)economics ).fn_0057f84d( ( (tDistanceToEmpireBase&)*status ).fn_005b649e() ) = (*status).fn_005b681f();
+	}
+
+	int count = ( (std::vector< int >&)races ).size();
+	if( count > 18 )
+		count = 18;
+	int i = 0;
+	int candidate = ( (std::vector< int >&)races )[0];
+	long result = candidate;
+	float best = 0.0f;
+	float factor = 1.0f;
+	float ownFactor = ( (fn_00585781_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585781();
+	float neutralFactor = ( (fn_005857a3_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_005857a3();
+	float otherFactor = ( (fn_005857c5_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_005857c5();
+	switch( type )
+	{
+	case 0x10000:
+		result = character->fn_00543495();
+		break;
+	case 0x20000:
+		break;
+	case 0x30000:
+		factor = tensionFactor;
+		break;
+	case 0x40000:
+		break;
+	case 0x50000:
+		factor = tensionFactor;
+		break;
+	case 0x60000:
+	case 0x70000:
+		factor = 0.0f;
+		break;
+	default:
+		{
+			nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskAssignTeams.cpp", 463 );
+			failed.ReportException();
+		}
+		break;
+	}
+
+	int characterRace = character->fn_005434a3();
+	int owner = 2;
+	for( std::map< int32, float >::iterator it = ( (tMetaMapHex*)( (fn_0057a481_object*)field_0c )->fn_0057a49d() )->fn_0053a2fc().begin();
+		 it != ( (tMetaMapHex*)( (fn_0057a481_object*)field_0c )->fn_0057a49d() )->fn_0053a2fc().end(); ( (fn_0052e144_Iterator&)it ).fn_0052e144() )
+	{
+		if( *(const int32*)&it->second == characterRace )
+			owner = 0;
+		else if( *(const int32*)&it->second == 0x17 )
+			owner = 1;
+	}
+
+	if( type != 0x10000 )
+	{
+		for( ; i < count; i++ )
+		{
+			int current = ( (std::vector< int >&)races )[i];
+			candidate = ( (std::vector< int >&)races )[i];
+			float score;
+			float value;
+			switch( type )
+			{
+			case 0x20000:
+			case 0x30000:
+				if( candidate == characterRace )
+				{
+					score = 0.0f;
+					break;
+				}
+				value = factor * ( (fn_0057f84d_map&)tensions ).fn_0057f84d( candidate );
+				score = value + economicFactor * ( (fn_0057f84d_map&)economics ).fn_0057f84d( candidate );
+				if( current == 16 )
+				{
+					switch( owner )
+					{
+					case 0:
+						score = ownFactor;
+						break;
+					case 1:
+						score = neutralFactor;
+						break;
+					case 2:
+						score = otherFactor;
+						break;
+					}
+				}
+				if( ( (tMatchedMission*)( (fn_0057a481_object*)field_0c )->fn_0057a488() )->field_b0 == current )
+					score = 0.0f;
+				break;
+			case 0x40000:
+			case 0x50000:
+				if( candidate == characterRace )
+				{
+					score = 0.0f;
+					break;
+				}
+			default:
+				score = ( 1.0 - ( (fn_0057f84d_map&)tensions ).fn_0057f84d( candidate ) ) * factor + economicFactor * ( (fn_0057f84d_map&)economics ).fn_0057f84d( candidate );
+				if( ( (tMatchedMission*)( (fn_0057a481_object*)field_0c )->fn_0057a488() )->field_ac == current )
+					score = 0.0f;
+				break;
+			}
+			if( score > best && !( type == 0x70000 && current == characterRace ) )
+			{
+				best = score;
+				result = candidate;
+			}
+		}
+	}
+	return result;
+}
