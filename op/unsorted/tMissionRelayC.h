@@ -46,6 +46,8 @@ public:
 	virtual ~tMissionRelayC();
 	// HYPOTHESIS: slot 3 of the vtable (0x007b546c); kept as a new virtual under its old symbol.
 	virtual bool vfunction4();
+	// Slot 4 (0x005eff19): registers the six callbacks below.
+	virtual void fn_slot4( void );
 	// HYPOTHESIS: this class's, from its place in the unit; 0x005ec491 passes it the address of the
 	// request it has read, by value.
 	void fn_005f02a8( nSwitch::tAddress address );

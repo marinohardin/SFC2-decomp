@@ -35,19 +35,19 @@ class fn_005efe60_object;
 #include "unsorted/tAccessPointer_0060422e.h"
 #include "unsorted/tMissionCompleteResults.h"
 #include "unsorted/tObject_0092deb4.h"
+#include "Common/MemberCallback.h"
+#include "Switch/Switch.h"
+#include "Tiger/tstring.h"
+#include "unsorted/fn_005f0775_owner.h"
+#include "unsorted/nStoredProcedureArguments__tPushMatchedMission.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
+// The SDK's template constructor, which Common/MemberCallback.h leaves to the units that
+// instantiate it; the original inlines it in 0x005eff19.
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
 
 
 
@@ -153,6 +153,19 @@ inline void tOptex::Leave()
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x005eff19
+void tMissionRelayC::fn_slot4( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_0071b620( 2, new tMemberCallback< tMissionRelayC, nSwitch::tAsyncProcedure** >( this, fn_005f00a7 ) );
+	fn_0071b620( 3, new tMemberCallback< tMissionRelayC, nSwitch::tAsyncProcedure** >( this, fn_005f0111 ) );
+	fn_0071b620( 4, new tMemberCallback< tMissionRelayC, nSwitch::tAsyncProcedure** >( this, fn_005f017b ) );
+	fn_0071b620( 5, new tMemberCallback< tMissionRelayC, nSwitch::tAsyncProcedure** >( this, fn_005f01df ) );
+	fn_0071b620( 6, new tMemberCallback< tMissionRelayC, nSwitch::tAsyncProcedure** >( this, fn_005f023e ) );
+	fn_0071b620( 7, new tMemberCallback< tMissionRelayC, nSwitch::tAsyncProcedure** >( this, fn_005f003d ) );
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005f003d
 void tMissionRelayC::fn_005f003d( nSwitch::tAsyncProcedure** result )
 {
@@ -217,4 +230,26 @@ void tMissionRelayC::fn_005f0306( int32u value )
 	field_b8.Enter();
 	field_168 = value;
 	field_b8.Leave();
+}
+
+// MATCH-ONLY: the casts name the folded operator* (0x00604259) and mStrLen (0x00716950, the
+// request's vfunction9) by their one symbol. The original's validate is spelled out with its
+// __FILE__ and __LINE__.
+// HYPOTHESIS: the response's third argument is the request's address; its constructor, which does
+// not read it, is claimed with an int32 there.
+// FUNCTION: STARFLEETOP 0x005f032d
+void tMissionRelayC::fn_005f032d( nStoredProcedureArguments::tPushMatchedMission request, bool accepted )
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	nStoredProcedureArguments::tPushMatchedMission::tResponse response( fMyAddress, 6, (int32)&request, accepted,
+		( (fn_0042a480_object&)*(tAccessPointer< int, int >&)gObject_0092deb4->fn_004d16b2() ).FUN_0042a9ba() );
+	if( !( request.vfunction8() ) )
+	{
+		nException::tValidationFailed failed( "mission.GetReturnID()",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Source\\MetaClient\\MetaClientMission\\MissionRelayC.cpp", 200 );
+		failed.ReportException();
+	}
+	( (nSwitch::tSwitch*)field_cc )->fn_00714020( request.vfunction8().Get(), ( (tString&)request ).mStrLen(), &response );
+	( (fn_005f0775_owner*)this )->fn_005f06f5( request.m_18 );
 }
