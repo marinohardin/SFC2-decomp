@@ -155,3 +155,23 @@ extern "C" lconv* __cdecl localeconv()
 {
     return g_0088eac8;
 }
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+int fn_0073cb5b(FILE* stream, const char* format, va_list args);
+
+// FUNCTION: STARFLEETOP 0x00737771
+extern "C" int __cdecl sscanf(const char* text, const char* format, ...)
+{
+	FILE stream;
+	stream._flag = 0x49;
+	stream._ptr = stream._base = (char*)text;
+	stream._cnt = strlen(text);
+	va_list args;
+	va_start(args, format);
+	int result = fn_0073cb5b(&stream, format, args);
+	va_end(args);
+	return result;
+}
