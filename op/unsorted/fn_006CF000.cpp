@@ -17,30 +17,26 @@
 
 // MATCH-ONLY: a std::string whose destructor is expanded, for the two functions here that expand it
 // (0x006cf310, 0x006cf490). On the library's own class VC6 also emits the destructor for the unwinding,
-// a larger body than the game's (0x005f762d). It has _Tidy( true ) written out, stepping a pointer of
-// its own back to the count byte: the original holds that pointer in eax and the count in cl; without
-// the copy of this VC6 takes ecx and al.
+// a larger body than the game's (0x005f762d). Its destructor is the library's _Tidy( true ) written out.
 struct fn_006cf310_string
 {
 	explicit fn_006cf310_string( const char *_S, const std::allocator<char>& _Al = std::allocator<char>() )
-		: allocator( _Al ), _Ptr( 0 ), _Len( 0 ), _Res( 0 )
+		: allocator( _Al )
 	{
+		_Ptr = 0, _Len = 0, _Res = 0;
 		( (std::string *)this )->assign( _S );
 	}
 	~fn_006cf310_string()
 	{
-		fn_006cf310_string *_Self = this;
-		unsigned char *_P = (unsigned char *)_Self->_Ptr;
-		if( _P != 0 )
-		{
-			--_P;
-			if( *_P == 0 || *_P == std::string::_FROZEN )
-				allocator.deallocate( (char *)_P, _Res + 2 );
-			else
-				--*_P;
-		}
+		if( _Ptr == 0 )
+			;
+		else if( _Refcnt( _Ptr ) == 0 || _Refcnt( _Ptr ) == std::string::_FROZEN )
+			allocator.deallocate( _Ptr - 1, _Res + 2 );
+		else
+			--_Refcnt( _Ptr );
 		_Ptr = 0, _Len = 0, _Res = 0;
 	}
+	unsigned char& _Refcnt( const char *_U ) { return ( (unsigned char *)_U )[-1]; }
 	const std::string &text() const { return *(const std::string *)this; }
 
 	std::allocator<char>	allocator;
@@ -118,7 +114,9 @@ fn_006cf290_object::fn_006cf290_object(const std::string &text)
 }
 
 // The address of this machine, or an empty one when its name is not known.
-// The result in a local gives the one epilogue: tested in the condition itself, VC6 writes out three.
+// HYPOTHESIS: not exact: three epilogues here, one in the original, which keeps the result's address in
+// esi over the call of 0x006cf290; here it stays in edx, which our 0x006cf290 leaves alone and the
+// original's writes (mov edx, eax). A conditional expression, and the branches swapped, score lower.
 // FUNCTION: STARFLEETOP 0x006cf310
 fn_006cf2d0_object fn_006cf2d0_object::FUN_006cf310()
 {
@@ -152,8 +150,6 @@ bool fn_006cf290_object::fn_006cf410(const std::string &text, unsigned short por
 }
 
 // Reads a text of the form "host:port".
-// HYPOTHESIS: not exact: the original pushes the find's 1 before it copies this to ebx, here after,
-// as at 0x006cf2f0. The same with this in a local after the find, and with the find in an inline helper.
 // FUNCTION: STARFLEETOP 0x006cf490
 bool fn_006cf290_object::fn_006cf490(const std::string &text)
 {
