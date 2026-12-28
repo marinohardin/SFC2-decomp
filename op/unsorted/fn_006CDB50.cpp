@@ -370,6 +370,8 @@ int fn_006cdf80_owner::fn_006ce4c0(unsigned int timeout)
 }
 
 // HYPOTHESIS: waits at most timeout milliseconds until the socket can be written to.
+// HYPOTHESIS: not exact in one store: the original writes the set's count as the constant 1, here
+// from the register that holds the lock's count. It is exact when fn_006cdf80 returns bool.
 // FUNCTION: STARFLEETOP 0x006ce5f0
 void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 {
@@ -381,13 +383,13 @@ void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 	if (!(char)fn_006cdf80())
 		return;
 
-	fd_set writeSet;
-	FD_ZERO(&writeSet);
-	FD_SET(m_20, &writeSet);
-
 	timeval wait;
 	wait.tv_sec = timeout / 1000;
 	wait.tv_usec = (timeout % 1000) * 1000;
+
+	fd_set writeSet;
+	FD_ZERO(&writeSet);
+	FD_SET(m_20, &writeSet);
 	lock.fn_unlock();
 	::select(FD_SETSIZE, 0, &writeSet, 0, &wait);
 }
