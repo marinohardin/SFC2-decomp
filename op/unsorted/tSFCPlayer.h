@@ -34,7 +34,7 @@ class tSFCPlayer
 		virtual void vfunction7(int param_1);
 		virtual int vfunction8();
 		virtual void vfunction9(unsigned param_1);
-		virtual int vfunction10() = 0;
+		virtual int vfunction10();
 		virtual void vfunction11(int param_1, unsigned param_2, int param_3);
 		virtual unsigned vfunction12(int param_1);
 		virtual unsigned vfunction13(tString *param_1);
@@ -45,7 +45,7 @@ class tSFCPlayer
 		virtual void vfunction18(int param_1);
 		virtual void vfunction19(char *param_1, unsigned param_2);
 		virtual char *vfunction20(unsigned param_1);
-		virtual void vfunction21(unsigned param_1) = 0;
+		virtual void vfunction21(unsigned param_1);
 		virtual int vfunction22(unsigned param_1);
 			void fn_004d08e2(tString *param_1, unsigned param_2);
 		virtual void vfunction23(int param_1, int param_2);
