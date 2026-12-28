@@ -329,9 +329,6 @@ int fn_006eb7a0( const fn_006eaa00_object* a, const fn_006eaa00_object* b )
 }
 
 // Shifts a number left by `shift` bits.
-// HYPOTHESIS: not exact: the original reads m_14 once, before the copy, and still indexes it by `i`
-// in both loops; this build reads it again in each step (with a local pointer it steps the pointer
-// instead) and needs one stack slot more, so its registers differ.
 // FUNCTION: STARFLEETOP 0x006eb7d0
 void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int shift )
 {
@@ -345,12 +342,13 @@ void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int sh
 	int count = from->m_1a;
 	fn_006ead20( to, count + words, true );
 	to->m_1a = count + words;
-	fn_006eabe0( to->m_14 + words, from->m_14, count );
+	unsigned long* data = to->m_14;
+	fn_006eabe0( data + words, from->m_14, count );
 	int i;
 	if( words > 0 )
 	{
 		for( i = words - 1; i >= 0; i-- )
-			to->m_14[i] = 0;
+			data[i] = 0;
 	}
 	if( bits != 0 )
 	{
@@ -358,8 +356,8 @@ void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int sh
 		int used = to->m_1a;
 		for( i = words; i < used; i++ )
 		{
-			unsigned long value = to->m_14[i];
-			to->m_14[i] = ( value << bits ) | carry;
+			unsigned long value = data[i];
+			data[i] = ( value << bits ) | carry;
 			carry = value >> ( 32 - bits );
 		}
 		if( carry != 0 )
