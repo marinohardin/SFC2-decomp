@@ -7,14 +7,14 @@
 
 #include "unsorted/tHelpWinMgr_SFC.h"
 
-// HYPOTHESIS: the object at 0x00c690d0; its class is not known here. Its +0x60 holds the
-// object whose rectangle (+0x34) the help frame is kept inside.
-class fn_004c59f9_Owner
-{
-public:
-    unsigned char field_00[ 0x60 ];
-    tObjBase *field_60;
-};
+// The class is in unsorted/fn_004c59f9_Owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_004c59f9_Owner.h"
+
+
+
+
+
+
 
 extern fn_004c59f9_Owner *g_00c690d0;
 
