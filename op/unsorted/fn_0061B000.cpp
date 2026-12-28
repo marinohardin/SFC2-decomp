@@ -161,3 +161,171 @@ void fn_00616000_DirectPlayHolder::fn_0061b050( void* pData, long from, long to,
 		break;
 	}
 }
+
+// MATCH-ONLY: the library's members that the original shares between its trees with 8-byte values,
+// by the names their addresses have; declared as specializations, so that VC6 calls them and emits
+// no copy of them.
+typedef std::map<char, long>::_Imp fn_0061b7f0_charTree;
+template<> fn_0061b7f0_charTree::_Nodeptr fn_0061b7f0_charTree::_Buynode( _Nodeptr _Parg, char _Carg );	// 0x00613bc0
+template<> void fn_0061b7f0_charTree::_Lrotate( _Nodeptr _X );	// 0x00613b70
+template<> void fn_0061b7f0_charTree::_Rrotate( _Nodeptr _X );	// 0x006d3d60
+template<> void fn_0061b7f0_charTree::iterator::_Dec();	// 0x006d40d0
+namespace std {
+template<> void _Construct( pair<const long, long>* _P, const pair<const long, long>& _V );	// 0x00692790
+}
+
+// MATCH-ONLY: these members are protected, hence the class.
+class fn_0061b7f0_shared : public fn_0061b7f0_charTree
+{
+public:
+	void*	buynode( void* parent, char color ) { return _Buynode( (_Nodeptr)parent, color ); }
+	void	lrotate( void* node ) { _Lrotate( (_Nodeptr)node ); }
+	void	rrotate( void* node ) { _Rrotate( (_Nodeptr)node ); }
+};
+
+// The _Insert at 0x00674d90, by the name of the tree 0x00674a30 calls it for.
+// MATCH-ONLY: the two classes are specialized with declared members only. With the library's own
+// body in sight, VC6 expands it here, where the original calls it.
+class tNotifiee;
+namespace std {
+template<> class multimap<unsigned int, tNotifiee *, less<unsigned int>, allocator<tNotifiee *> >
+{
+public:
+	struct _Kfn;
+};
+template<> class _Tree<unsigned int, pair<const unsigned int, tNotifiee *>, multimap<unsigned int, tNotifiee *>::_Kfn, less<unsigned int>, allocator<tNotifiee *> >
+{
+public:
+	typedef pair<const unsigned int, tNotifiee *>	value_type;
+protected:
+	struct _Node;
+	typedef _Node*	_Nodeptr;
+public:
+	class iterator;
+	friend class iterator;
+protected:
+	iterator	_Insert( _Nodeptr _X, _Nodeptr _Y, const value_type& _V );
+};
+}
+typedef std::_Tree<unsigned int, std::pair<const unsigned int, tNotifiee *>, std::multimap<unsigned int, tNotifiee *>::_Kfn,
+	std::less<unsigned int>, std::allocator<tNotifiee *> > fn_0061b7f0_notifieeTree;
+class fn_0061b7f0_notifieeTree::iterator
+{
+public:
+	iterator() {}
+	iterator( const iterator& _X ) : _Ptr( _X._Ptr ) {}
+protected:
+	_Nodeptr	_Ptr;
+};
+
+// MATCH-ONLY: that member is protected, hence the class.
+class fn_0061b7f0_sharedInsert : public fn_0061b7f0_notifieeTree
+{
+public:
+	typedef _Nodeptr	nodeptr;
+	using fn_0061b7f0_notifieeTree::_Insert;
+};
+
+// MATCH-ONLY: the library's insert and, for the multi flag, its _Insert (<xtree>) written out, with
+// the shared members above.
+// HYPOTHESIS: the original's key is an unsigned long, as its compares show; the callers name the
+// tree of a long, and the key is compared unsigned here.
+// HYPOTHESIS: 99.95%; the instructions are the original's, only the name of _Insert (0x00674d90)
+// differs, until the symbol table takes it from the claim in unsorted/fn_00674000.cpp.
+// FUNCTION: STARFLEETOP 0x0061b7f0
+template<> fn_0061b7f0_tree::_Pairib fn_0061b7f0_tree::insert( const value_type& _V )
+{
+	std::less<unsigned long> compare;
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while ( _X != _Nil )
+	{
+		_Y = _X;
+		_Ans = compare( (const unsigned long&)_V.first, (const unsigned long&)_Key( _X ) );
+		_X = _Ans ? _Left( _X ) : _Right( _X );
+	}
+	if ( _Multi )
+	{
+		_Nodeptr _Z = (_Nodeptr)( (fn_0061b7f0_shared *)this )->buynode( _Y, _Red );
+		_Left( _Z ) = _Nil, _Right( _Z ) = _Nil;
+		std::_Construct( (std::pair<const long, long> *)&_Value( _Z ), *(const std::pair<const long, long> *)&_V );
+		++_Size;
+		if ( _Y == _Head || _X != _Nil || compare( (const unsigned long&)_V.first, (const unsigned long&)_Key( _Y ) ) )
+		{
+			_Left( _Y ) = _Z;
+			if ( _Y == _Head )
+			{
+				_Root() = _Z;
+				_Rmost() = _Z;
+			}
+			else if ( _Y == _Lmost() )
+				_Lmost() = _Z;
+		}
+		else
+		{
+			_Right( _Y ) = _Z;
+			if ( _Y == _Rmost() )
+				_Rmost() = _Z;
+		}
+		for ( _X = _Z; _X != _Root() && _Color( _Parent( _X ) ) == _Red; )
+			if ( _Parent( _X ) == _Left( _Parent( _Parent( _X ) ) ) )
+			{
+				_Y = _Right( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Right( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_0061b7f0_shared *)this )->lrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_0061b7f0_shared *)this )->rrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+			else
+			{
+				_Y = _Left( _Parent( _Parent( _X ) ) );
+				if ( _Color( _Y ) == _Red )
+				{
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Y ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					_X = _Parent( _Parent( _X ) );
+				}
+				else
+				{
+					if ( _X == _Left( _Parent( _X ) ) )
+					{
+						_X = _Parent( _X );
+						( (fn_0061b7f0_shared *)this )->rrotate( _X );
+					}
+					_Color( _Parent( _X ) ) = _Black;
+					_Color( _Parent( _Parent( _X ) ) ) = _Red;
+					( (fn_0061b7f0_shared *)this )->lrotate( _Parent( _Parent( _X ) ) );
+				}
+			}
+		_Color( _Root() ) = _Black;
+		return _Pairib( iterator( _Z ), true );
+	}
+	iterator _P = iterator( _Y );
+	if ( !_Ans )
+		;
+	else if ( _P == begin() )
+		return _Pairib( (const iterator&)( (fn_0061b7f0_sharedInsert *)this )->_Insert( (fn_0061b7f0_sharedInsert::nodeptr)_X,
+			(fn_0061b7f0_sharedInsert::nodeptr)_Y, *(const fn_0061b7f0_sharedInsert::value_type *)&_V ), true );
+	else
+		( (fn_0061b7f0_charTree::iterator *)&_P )->_Dec();
+	if ( compare( (const unsigned long&)_Key( _P._Mynode() ), (const unsigned long&)_V.first ) )
+		return _Pairib( (const iterator&)( (fn_0061b7f0_sharedInsert *)this )->_Insert( (fn_0061b7f0_sharedInsert::nodeptr)_X,
+			(fn_0061b7f0_sharedInsert::nodeptr)_Y, *(const fn_0061b7f0_sharedInsert::value_type *)&_V ), true );
+	return _Pairib( _P, false );
+}
