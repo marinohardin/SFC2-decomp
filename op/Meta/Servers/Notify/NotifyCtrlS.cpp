@@ -9,6 +9,7 @@
 #include "unsorted/fn_005ccab3_entry.h"
 #include "unsorted/fn_005ccc03_owner.h"
 #include "unsorted/fn_005ccdef_owner.h"
+#include "unsorted/nStoredProcedureArguments__tNotifyEvent.h"
 
 // MATCH-ONLY: inline in the SDK, as in unsorted/tClientCharacter.cpp, which claims its
 // out-of-line copy (0x00429a18); the header cannot define it while that unit does.
@@ -31,6 +32,7 @@ inline tSmartPtr<tnPtr>::tSmartPtr( const tSmartPtr<tnPtr>& copy ) :
 // The getters of unsorted/tNotify.cpp, claimed there as free functions.
 byte __fastcall fn_00547a20(const void *pObject);
 void *__fastcall fn_00547a24(void *pObject);
+unsigned long __fastcall fn_00547a28(const void *pObject);
 
 bool __stdcall fn_005cc8a2(long param_1);
 
@@ -83,4 +85,72 @@ bool tNotifyCtrlS::fn_005cc942( const tNotify& notify )
 // FUNCTION: STARFLEETOP 0x005ccab3
 fn_005ccab3_entry::~fn_005ccab3_entry()
 {
+}
+
+// MATCH-ONLY: inline in the SDK; its out-of-line copy (0x004297fa) is claimed in
+// unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's release
+// below, so the compiler knew by then that Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
+// Sends the event to every address registered for it: those registered for its extra ID, then
+// those registered for any.
+// HYPOTHESIS: kNotifyAnyExtraID is -1, by the comparison; where it is declared is not recovered.
+// MATCH-ONLY: the reference cast; the event's constructor (0x0055f1cd) stores its second argument
+// as a byte, but is claimed with an int32 there, which would widen the byte before the call.
+// FUNCTION: STARFLEETOP 0x005ccaf2
+void tNotifyCtrlS::fn_005ccaf2( int32 category, int8u notifyEvent, int32 extraID )
+{
+	const int32 kNotifyAnyExtraID = -1;
+	tOptex::tGuard guard( &m18 );
+
+	if( !( extraID != kNotifyAnyExtraID ) )
+	{
+		nException::tValidationFailed failed(
+			"extraID != kNotifyAnyExtraID",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Notify\\NotifyCtrlS.cpp", 96 );
+		failed.ReportException();
+	}
+
+	std::vector<fn_005ccab3_entry>* records[2];
+	records[0] = (std::vector<fn_005ccab3_entry>*)( (fn_005ccc03_owner*)this )->fn_005ccc03(
+		category, notifyEvent, extraID, false );
+	records[1] = (std::vector<fn_005ccab3_entry>*)( (fn_005ccc03_owner*)this )->fn_005ccc03(
+		category, notifyEvent, kNotifyAnyExtraID, false );
+
+	nStoredProcedureArguments::tNotifyEvent event( category, (int32&)notifyEvent, extraID );
+	for( int32 i = 0; i < 2; ++i )
+	{
+		if( records[i] )
+		{
+			for( std::vector<fn_005ccab3_entry>::iterator entry = records[i]->begin(); entry != records[i]->end(); ++entry )
+			{
+				tSmartPtr<nSwitch::tAddress>& address = entry->address;
+				if( !address.Get()->fn_00717950() )
+				{
+					nSwitch::tSwitch::fn_00713b20()->fn_00714020( address.Get(), ::fn_00547a28( entry ), &event );
+				}
+			}
+		}
+	}
 }
