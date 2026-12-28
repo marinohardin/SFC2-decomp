@@ -278,3 +278,28 @@ void tMetaClientSupplyDockPanel::fn_slot14( long id, long, long, long, long, lon
 	}
 	guard.Leave();
 }
+
+#include "unsorted/fn_005580fe_Container.h"
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as above.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// Calls 0x005f5b18 when the flag at +0x1b4 asks for it or the container at +0x150 is empty.
+// HYPOTHESIS: the flag's type, a bool, and the container's count at +0x10.
+// MATCH-ONLY: the casts name the folded Lock (0x0042c709), operator* (0x00604259) and Done
+// (0x005f4352) by their one symbol.
+// FUNCTION: STARFLEETOP 0x005f5848
+void tMetaClientSupplyDockPanel::fn_slot15( void )
+{
+	tSingleAccessWrapper< std::vector< int > >::iPtr changed = ( (tSingleAccessWrapper< std::vector< int > >&)field_1b4 ).Lock();
+	if( (bool&)*(tAccessPointer< int, int >&)changed
+		|| ( (fn_005580fe_Container&)*(tAccessPointer< int, int >&)( (tSingleAccessWrapper< std::vector< int > >&)field_150 ).Lock() ).field_10 == 0 )
+	{
+		(bool&)*(tAccessPointer< int, int >&)changed = false;
+		fn_005f5b18();
+	}
+	( (tAccessPointer_0060422e&)changed ).Done();
+}

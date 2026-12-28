@@ -294,15 +294,15 @@ void tMetaClientChatCtlrC::fn_005fa649( bool value )
 	fn_005fa117( text );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005fa6c4_owner
-{
-public:
-	char fn_005fa6c4();
+#include "unsorted/fn_005fa6c4_owner.h"
+// The class is in unsorted/fn_005fa6c4_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0xfc];
-	char	m_fc;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fa6c4
 char fn_005fa6c4_owner::fn_005fa6c4()
