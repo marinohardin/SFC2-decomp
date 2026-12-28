@@ -1234,8 +1234,16 @@ void tSFCPlayer::vfunction70(char *param_1)
 		View(m_61a8[specs.m_0c][specs.m_10]).fn_004d1bcf(&inserted, View(m_61a8[specs.m_0c][specs.m_10]).begin(), &name);
 	}
 }
-// HYPOTHESIS: not exact: the original takes the name's address (in edx) one instruction before
-// it adds the class to the row's index; here it comes one instruction after, in ecx.
+// HYPOTHESIS: the original looks the name up through an inlined member that takes it by value: only
+// then does VC6 take the name's address before the set's index is complete. Its name is not known.
+inline bool tSFCPlayer::fn_004d0f61_inline(char *name, int ihull, int iclass)
+{
+	tListIterator_004cf9b3 end = View(m_61a8[ihull][iclass]).end();
+	tListIterator_004cf9b3 found;
+	View(m_61a8[ihull][iclass]).fn_00599af1(&found, name);
+	return found.fpNode != end.fpNode;
+}
+
 // FUNCTION: STARFLEETOP 0x004d0f61
 bool tSFCPlayer::vfunction71(char *param_1)
 {
@@ -1243,13 +1251,7 @@ bool tSFCPlayer::vfunction71(char *param_1)
 	bool bFound = g_008949a0.fn_0040a621(param_1, &specs);
 	bool bResult = false;
 	if (bFound && specs.m_0c != -2 && specs.m_0c < 0x12 && specs.m_10 != -1 && specs.m_10 < 0x18) {
-		// MATCH-ONLY: the index of m_61a8[specs.m_0c][specs.m_10], computed before the name is stored.
-		int iclass = specs.m_0c * 0x18 + specs.m_10;
-		char *name = specs.m_14;
-		tListIterator_004cf9b3 end = View(m_61a8[0][iclass]).end();
-		tListIterator_004cf9b3 found;
-		View(m_61a8[0][iclass]).fn_00599af1(&found, name);
-		if (found.fpNode != end.fpNode)
+		if (fn_004d0f61_inline(specs.m_14, specs.m_0c, specs.m_10))
 			bResult = true;
 	}
 	return bResult;

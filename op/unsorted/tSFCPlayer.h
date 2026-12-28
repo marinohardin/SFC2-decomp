@@ -145,6 +145,9 @@ class tSFCPlayer
 		void fn_004d1220();
 
 	private:
+		// HYPOTHESIS: true when the set of a hull and class holds a name; vfunction71 inlines it.
+		bool fn_004d0f61_inline(char *name, int ihull, int iclass);
+
 		bool m_04;
 		char m_05;
 		tString m_08;
