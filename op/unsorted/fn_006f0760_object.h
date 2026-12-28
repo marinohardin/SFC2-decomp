@@ -20,11 +20,13 @@ class fn_006f0760_object
 public:
 	fn_006f0760_object();
 	void fn_006f07b0();
+	void fn_006f0ef0();
 	fn_006f0760_bytes fn_006f07e0();
 	fn_006f0760_bytes fn_006f0910( const fn_006f0760_bytes& bytes, unsigned int size );
 	fn_006f0760_bytes fn_006f08e0( const fn_006f0760_bytes& bytes );
 	void fn_006f0bd0( const fn_006f0760_bytes& bytes );
 	void fn_006f0bf0( const char* data, unsigned int size );
+	void fn_006f0f10( const unsigned long* x );
 	void fn_006f1980();
 
 	fn_006f0760_bytes field_0;

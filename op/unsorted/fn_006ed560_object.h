@@ -45,9 +45,9 @@ public:
     ~fn_006ed560_object();
     bool fn_006ed560(const unsigned char *data, unsigned int size);
     void fn_006ed860( const unsigned long* in, int inIndex, unsigned long* out, int outIndex );
-    // HYPOTHESIS: encrypts one block of eight bytes; not written yet.
+    // Encrypts one block of eight bytes.
     void fn_006ed940(const unsigned char *in, unsigned char *out);
-    // HYPOTHESIS: decrypts one block of eight bytes; not written yet.
+    // Decrypts one block of eight bytes.
     void fn_006ede10(const unsigned char *in, unsigned char *out);
     void fn_006ee2e0();
     bool fn_006eead0(int size);	// makes a new key of that many bytes

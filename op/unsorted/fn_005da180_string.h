@@ -292,8 +292,8 @@ namespace std
 				_Refcnt(_Ptr) = 0;
 			return (_Ptr[_P0]);
 		}
-	private:
 		void fn_006dc010();
+	private:
 		static const C* _Nullstr() { return ((const C*)&g_007b4be4); }
 		void _Tidy(bool _Built);
 		void fn_005da242(unsigned int _N);

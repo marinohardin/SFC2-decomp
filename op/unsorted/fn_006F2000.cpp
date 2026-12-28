@@ -72,6 +72,25 @@ public:
 	bool field_4;
 };
 
+// HYPOTHESIS: a holder with an ownership flag at +0x00, as fn_00607364_holder; the object it deletes has
+// two virtual functions before its destructor. The names are unknown.
+class fn_006f2270_target
+{
+public:
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual ~fn_006f2270_target();
+};
+
+class fn_006f2270_holder
+{
+public:
+	void fn_006f2270();
+
+	bool field_0;
+	fn_006f2270_target* field_4;
+};
+
 // Makes a string of the number's eight bytes, low byte first.
 // FUNCTION: STARFLEETOP 0x006f20b0
 std::basic_string<char> fn_006f1ae0_object::fn_006f20b0( __int64 value )
@@ -98,6 +117,13 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 		_Eos(_N);
 	}
 	return (*this);
+}
+
+// FUNCTION: STARFLEETOP 0x006f2270
+void fn_006f2270_holder::fn_006f2270()
+{
+	if( field_0 )
+		delete field_4;
 }
 
 // HYPOTHESIS: append( count, character ). Not exact in three places: the original loads the length and

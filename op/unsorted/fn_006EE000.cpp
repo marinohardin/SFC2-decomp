@@ -14,7 +14,8 @@
 
 // Sets the first string to eight 0xff bytes.
 // HYPOTHESIS: not exact in one pair of instructions: before the call to 0x005da242 the original
-// loads ecx and then pushes the 8, this body the other way round.
+// loads ecx and then pushes the 8, this body the other way round. Tried in _Grow without effect: the
+// library's own branches, the second test against _FROZEN, a variable that holds this.
 // FUNCTION: STARFLEETOP 0x006ee2e0
 void fn_006ed560_object::fn_006ee2e0()
 {
@@ -80,9 +81,11 @@ fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 
 // Decrypts what 0x006ee3d0 made: blocks of eight bytes, each exclusive-ored with the block before
 // it, the data's length in front. An empty result when no key is set or the length cannot be right.
-// HYPOTHESIS: not exact in the registers and stack slots: the original keeps this in ebp and the data
-// in ebx, reads the length again from the block's first four bytes up to the last block, and places
-// the empty return after the first length test; this body keeps this in ebx and the length in ebp.
+// HYPOTHESIS: not exact in one register, two stack slots and the place of the empty return: the original
+// keeps the block's first four bytes in esi, also across operator new, and returns empty right after
+// the first length test; this body keeps them in ecx and returns empty at the function's end. A copy
+// of them made just before the loop gives the original's stack slots, but takes eax for them. Tried
+// without effect on the return: a goto to it, a default constructor; three separate tests repeat it.
 // FUNCTION: STARFLEETOP 0x006ee740
 fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, long size)
 {
@@ -102,14 +105,14 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 	}
 
 	long length = *(long*)block;
-	if (length < 0 || length > size - 4 || (size > 12 && length < size - 12))
+	if (*(long*)block < 0 || *(long*)block > size - 4 || (size > 12 && *(long*)block < size - 12))
 		return 0;
 
 	unsigned char* out = 0;
-	if (length > 0)
+	if (*(long*)block > 0)
 	{
-		out = new unsigned char[length];
-		memcpy(out, block + 4, length < 4 ? length : 4);
+		out = new unsigned char[*(long*)block];
+		memcpy(out, block + 4, *(long*)block < 4 ? *(long*)block : 4);
 	}
 
 	int inPos = 8;
@@ -126,7 +129,7 @@ fn_006ee740_result fn_006ed560_object::fn_006ee740(const unsigned char *data, lo
 		inPos += 8;
 	}
 
-	if (outPos < length && inPos < size)
+	if (outPos < *(long*)block && inPos < size)
 	{
 		fn_006ede10(data + inPos, block);
 		for (i = 0; i < m1048.size(); i++)
@@ -162,6 +165,13 @@ fn_006eed00_Object::fn_006eed00_Object( const unsigned char * data, int size, bo
 		fn_006eee10( data, size );
 	else
 		fn_006eefc0( data, size );
+}
+
+// FUNCTION: STARFLEETOP 0x006eede0
+void fn_006eed00_Object::fn_006eede0()
+{
+	m_0x1a0 = false;
+	m_0x1a1 = false;
 }
 
 #include "unsorted/fn_006eedf0_owner.h"
