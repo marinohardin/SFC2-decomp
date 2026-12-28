@@ -3,12 +3,21 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   network-release (harness/units.json)
 
-#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: these members of basic_string are called, never emitted here
+#define XSTRING_OUT_OF_LINE_TIDY
 #define WONAPI_SOCKETOP_DTOR_DECLARED
 #define WONAPI_RECVMSGOP_MEMBERS
 #define TREF_006E15B0_EXPANDED
 #include "unsorted/fn_0041a2f0_ostream.h"
 #include <string>
+
+// MATCH-ONLY: the library's constructor from text, with the call of _Tidy( false ) that 0x006d1ad0 keeps
+// where the header's _Tidy() is expanded.
+inline std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string( const char* _S, const std::allocator<char>& _Al )
+	: allocator( _Al )
+{
+	_Tidy( false ), assign( _S );
+}
 
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/tObject_006e3240.h"
@@ -104,6 +113,37 @@ inline std::ostream& operator<<( std::ostream& stream, const std::string& text )
 	return stream;
 }
 
+// MATCH-ONLY: the library's string with its destructor written out, which 0x006d1310 expands; 0x006d1ad0
+// calls _Tidy instead, and with its body in sight VC6 emits a copy of it (0x005da20a is built for size).
+class fn_006d1310_text
+{
+public:
+	// MATCH-ONLY: the function that returns the string takes its address by hand; as its own return type
+	// VC6 copies this class.
+	typedef void (*iCallstack)( fn_006d1310_text* );
+	fn_006d1310_text( iCallstack callstack ) { callstack( this ); }
+	~fn_006d1310_text()
+	{
+		if( m_ptr == 0 )
+			;
+		else if( refcnt( m_ptr ) == 0 || refcnt( m_ptr ) == iFrozen )
+			::operator delete( m_ptr - 1 );
+		else
+			--refcnt( m_ptr );
+		m_ptr = 0, m_len = 0, m_res = 0;
+	}
+	const std::string& get() const { return *reinterpret_cast< const std::string* >( this ); }
+
+private:
+	enum { iFrozen = 0 };	// the library's _FROZEN (<xstring>)
+	static unsigned char& refcnt( const char* p ) { return ( (unsigned char*)p )[ -1 ]; }
+
+	char m_allocator;
+	char* m_ptr;
+	unsigned int m_len;
+	unsigned int m_res;
+};
+
 // The thread's entry: runs the object; an exception that leaves it is logged and ends the process.
 // FUNCTION: STARFLEETOP 0x006d1310
 void fn_006d1310( void* param )
@@ -117,8 +157,8 @@ void fn_006d1310( void* param )
 	catch( ... )
 	{
 		nLog::error << "WONAPI::ThreadFunc unhandled exception, closing down" << nLog::report;
-		const std::string callStack = nFunctionWrapper::GetExceptionCallstack();
-		::operator<<( nLog::error, callStack ) << nLog::report;
+		const fn_006d1310_text callStack( (fn_006d1310_text::iCallstack)nFunctionWrapper::GetExceptionCallstack );
+		::operator<<( nLog::error, callStack.get() ) << nLog::report;
 		( (fn_006c9980_Clear)LogThreadEvent )();
 		HANDLE process = ::GetCurrentProcess();
 		::TerminateProcess( process, 1 );
