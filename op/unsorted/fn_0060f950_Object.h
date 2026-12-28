@@ -192,7 +192,6 @@ public:
 	void fn_0061a610();
 	// HYPOTHESIS: creates a player with the given name and flags, and keeps the first one's record as
 	// this machine's. It does not read the second argument. Returns the player's number.
-	bool fn_00618420( unsigned long* pAddress );
 	int fn_00615520( fn_0060f640_str* name, fn_0060f640_str* b, bool c, int flags );
 	// HYPOTHESIS: lists the groups of the session with the given id into the map at +0x94.
 	long fn_00615e00( GUID guid, unsigned long flags );
