@@ -66,3 +66,9 @@ extern "C" time_t __cdecl time(time_t* out)
 		*out = result;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007391d6
+extern "C" double __cdecl difftime(time_t time1, time_t time0)
+{
+	return (double)(time1 - time0);
+}
