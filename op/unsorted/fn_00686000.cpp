@@ -126,7 +126,8 @@ void tSpriteCntl::fn_006861a0()
 }
 
 // HYPOTHESIS: not exact: the original copies the text's short at +0x38 after the three words at
-// +0x2c; here VC6 schedules that load and store between them. All else is equal.
+// +0x2c; here VC6 schedules that load and store between them, also with the short in a struct
+// of its own. All else is equal.
 // FUNCTION: STARFLEETOP 0x00686220
 void tButton::fn_00686220( tAsset *asset )
 {

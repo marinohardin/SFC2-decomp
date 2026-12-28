@@ -317,6 +317,7 @@ void fn_00695860( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 // HYPOTHESIS: not exact (99.5%): in the last loop, which blends a run of different pixels, the original
 // works out the palette colour's share before the old pixel's, and this does the reverse, so eax and
 // ecx, and esi and edi, change places there. The rest of the function is the same.
+// Tried, no better: src++ before dst++, the sums' operands swapped, the colour in a local in either branch.
 // FUNCTION: STARFLEETOP 0x00695970
 void fn_00695970( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
