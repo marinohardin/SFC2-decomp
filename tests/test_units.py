@@ -349,6 +349,17 @@ def test_profile_of_follows_the_address_range():
         units.profile_of(0x006cdaa0, 0x006cdb50)
     with pytest.raises(ValueError, match='end of the network library'):
         units.profile_of(0x006f2860, 0x006f3860)
+    assert units.profile_of(0x00735170, 0x00735c10) == 'sdk-release'
+    assert units.profile_of(0x00735c90, 0x00735cb9) == 'game-release'
+    assert units.profile_of(0x00756e17, 0x00756fce) == 'game-release'
+    assert units.profile_of(0x00757030, 0x00757240) == 'sdk-release'
+    assert units.profile_of(0x0075a5e0, 0x0075a5e0) == 'sdk-release'
+    assert units.profile_of(0x0075a650, 0x0075affc) == 'game-release'
+    assert units.profile_of(0x0075b004, 0x0075bff8) == 'sdk-release'
+    with pytest.raises(ValueError, match='start of a run of the runtime library'):
+        units.profile_of(0x00735c10, 0x00735c90)
+    with pytest.raises(ValueError, match='end of a run of the runtime library'):
+        units.profile_of(0x00756fce, 0x00757030)
 
 
 def test_a_page_splits_where_the_network_library_starts(tmp_path):
@@ -363,6 +374,20 @@ def test_a_page_splits_where_the_network_library_starts(tmp_path):
         ('unsorted/fn_006CD000.cpp', '0x006cdaa0', '0x006cdaa0', 1, 'sdk-release'),
         ('unsorted/fn_006CDB50.cpp', '0x006cdb50', '0x006cdb50', 1, 'network-release'),
         ('unsorted/fn_006CE000.cpp', '0x006ce030', '0x006ce030', 1, 'network-release'),
+    ]
+
+
+def test_a_page_splits_where_the_runtime_library_starts(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(HEADER + '\n'.join([
+        '00735c10,16,FUN_00735c10,,,default,,,,0,,function,',
+        '00735c90,16,FUN_00735c90,,,default,,,,0,,function,',
+        '00735cd5,16,FUN_00735cd5,,,default,,,,0,,function,']) + '\n')
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['profile'])
+           for r in units.build(units.read_functions(str(p)))]
+    assert got == [
+        ('unsorted/fn_00735000.cpp', '0x00735c10', '0x00735c10', 1, 'sdk-release'),
+        ('unsorted/fn_00735C90.cpp', '0x00735c90', '0x00735cd5', 2, 'game-release'),
     ]
 
 
@@ -681,9 +706,11 @@ def test_units_json_has_no_entry_of_a_unit_gone_from_the_map_and_the_tree():
 
 
 def _profile(row):
-    if int(row['last'], 16) < 0x0060f600:
+    first = int(row['first'], 16)
+    if (int(row['last'], 16) < 0x0060f600 or 0x00735c90 <= first < 0x00757000
+            or 0x0075a650 <= first < 0x0075b000):
         return 'game-release'
-    return 'network-release' if 0x006cdb50 <= int(row['first'], 16) < 0x006f3000 else 'sdk-release'
+    return 'network-release' if 0x006cdb50 <= first < 0x006f3000 else 'sdk-release'
 
 
 def test_committed_profiles_follow_the_address_ranges():
@@ -732,6 +759,29 @@ def test_the_calibration_idioms_are_counted_from_instructions():
            Ins('mov', 'dword ptr [esi + 0xc], 0', 7), Ins('fldz'), Ins('fstp', 'st(1)')]
     assert gf.idioms(ins) == dict(fldz_store=1, push_pop=1, and_zero=1, or_minus_one=1,
                                   mov_zero=1)
+
+
+def _runtime_library():
+    spec = importlib.util.spec_from_file_location(
+        'runtime_library', ROOT / 'toolchain' / 'calibration' / 'runtime_library.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_runtime_library_pattern_ignores_only_the_relocation_fields():
+    regex, fixed = _runtime_library().pattern(b'\x56\xe8\0\0\0\0\x5e\xc3', [(2, 20)])
+    assert fixed == 4
+    assert regex.fullmatch(b'\x56\xe8\x11\x0a\x33\x44\x5e\xc3')
+    assert not regex.fullmatch(b'\x57\xe8\x11\x0a\x33\x44\x5e\xc3')
+
+
+def test_runtime_library_padding_reads_the_gap_to_the_next_start():
+    memory = {0x14: b'\x90' * 12, 0x44: b'\xcc' * 12, 0x58: b'\x90\xcc' * 4}
+    got = _runtime_library().padding(
+        [(0x10, 4), (0x20, 32), (0x40, 4), (0x50, 8), (0x60, 4)], [0x10, 0x20, 0x40, 0x50, 0x60],
+        lambda address, size: memory.get(address, b'')[:size])
+    assert got == {'nop': 1, 'none': 1, 'int3': 1, 'other': 1}
 
 
 def test_kept_entries_are_listed_one_by_one_only_when_verbose():

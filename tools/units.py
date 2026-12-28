@@ -77,7 +77,21 @@ GAME_END = 0x0060f600
 NETWORK_PROFILE = 'network-release'
 NETWORK_FIRST = 0x006cdb50
 NETWORK_END = 0x006f3000
+# The compiler vendor's runtime library, linked in after the other libraries, was built for size as
+# the game's own code was, and is not padded to 16 bytes either. It lies in two runs: from the
+# destructor of type_info up to the last library units, and from the import thunk of RtlUnwind,
+# after those units, to the end of that page. The exception funclets that follow in the image
+# belong to their parents and are never compiled on their own
+# (toolchain/calibration/runtime_library.md).
+RUNTIME_RANGES = ((0x00735c90, 0x00757000), (0x0075a650, 0x0075b000))
 DERIVED = (PROFILE, GAME_PROFILE, NETWORK_PROFILE)   # the profiles an address range gives
+# The addresses where the profile changes: no unit runs across one.
+PROFILE_CHANGES = ((GAME_END, "the end of the game's own code"),
+                   (NETWORK_FIRST, 'the start of the network library'),
+                   (NETWORK_END, 'the end of the network library'),
+                   *((a, what) for run in RUNTIME_RANGES
+                     for a, what in zip(run, ('the start of a run of the runtime library',
+                                              'the end of a run of the runtime library'))))
 PAGE = 0x1000
 COLUMNS = ('unit', 'first', 'last', 'functions', 'evidence', 'profile', 'header')
 MARKER = '// Placeholder written by tools/units.py.'
@@ -475,20 +489,18 @@ def crossings(rows, starts):
 def _page(address):
     """The page an unsorted function is grouped by; no page runs across an address where the
     profile changes."""
-    return (address // PAGE, sum(address >= a for a in (GAME_END, NETWORK_FIRST, NETWORK_END)))
+    return (address // PAGE, sum(address >= a for a, _ in PROFILE_CHANGES))
 
 
 def profile_of(first, last, unit=''):
     """The compile profile of a unit from its address range: the game's own for one below
-    GAME_END, the network library's for one in its range, the SDK's for the others. A unit on both
-    sides of such an address is an error in the map."""
-    for address, what in ((GAME_END, "the end of the game's own code"),
-                          (NETWORK_FIRST, 'the start of the network library'),
-                          (NETWORK_END, 'the end of the network library')):
+    GAME_END or in the runtime library, the network library's for one in its range, the SDK's for
+    the others. A unit on both sides of such an address is an error in the map."""
+    for address, what in PROFILE_CHANGES:
         if first < address <= last:
             raise ValueError(f'{unit} (0x{first:08x} to 0x{last:08x}) runs across '
                              f'0x{address:08x}, {what}')
-    if last < GAME_END:
+    if last < GAME_END or any(lo <= first < hi for lo, hi in RUNTIME_RANGES):
         return GAME_PROFILE
     return NETWORK_PROFILE if NETWORK_FIRST <= first < NETWORK_END else PROFILE
 
