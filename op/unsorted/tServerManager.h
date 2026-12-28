@@ -43,6 +43,7 @@ public:
     // the last takes the callback that shows how far the start has come.
     void fn_005d428b();
     bool fn_005d449a(); // 0x0047e561 tests al
+    bool fn_005d4488(); // HYPOTHESIS: a member; 0x0045e9a4 calls it on this object and tests al
     void fn_005d4523( tCallback<tServerInitInfo>* callback );
 
     // HYPOTHESIS: the elements are the callbacks taking a tServerInitInfo; only their virtual
