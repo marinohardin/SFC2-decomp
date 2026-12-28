@@ -291,6 +291,13 @@ fn_005f3c4f_tree::iterator fn_005f3c4f_tree::fn_005f3d32(iterator first, iterato
 	return iterator(m_head->left);
 }
 
+// HYPOTHESIS: empties the tree; a second body beside the destructor's (0x005f3c4f).
+// FUNCTION: STARFLEETOP 0x005f3da6
+void fn_005f3c4f_tree::fn_005f3da6()
+{
+	fn_005f3d32(iterator(m_head->left), iterator(m_head));
+}
+
 // FUNCTION: STARFLEETOP 0x005f3dba
 fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f3dba(const nDatabase::tID& key)
 {

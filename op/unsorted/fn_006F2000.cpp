@@ -61,16 +61,16 @@ public:
 	virtual ~fn_006f2630_object();
 };
 
-// HYPOTHESIS: the owner of the thread object; 0x006f25c0 is taken to be its member too.
-class fn_006f2560_object
-{
-public:
-	void fn_006f2560();
-	void fn_006f25c0( unsigned long milliseconds );
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_006f2560_object.h"
 
-	fn_006f2630_object* field_0;
-	bool field_4;
-};
+
+
+
+
+
+
+
 
 // Makes a string of the number's eight bytes, low byte first.
 // HYPOTHESIS: not exact in the order of three instructions: before the call to __allshr the original

@@ -304,6 +304,17 @@ void tPlayerInfoPanel::fn_005ff745( nSwitch::tAsyncProcedure** result )
 	*result = new nAsyncClientPlayerProcedures::tTurnBreak( this );
 }
 
+class tObject;
+// Claimed in unsorted/fn_00425000.cpp (0x00425ed6).
+template<> std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
+
+// FUNCTION: STARFLEETOP 0x005ff7ac
+void fn_005717f7_vector::fn_005ff7ac()
+{
+	// MATCH-ONLY: the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	((std::vector< tObject* >*)this)->erase( (tObject**)m_first, (tObject**)m_last );
+}
+
 // FUNCTION: STARFLEETOP 0x005ff7c5
 tSingleAccessWrapper_005ff7c5::~tSingleAccessWrapper_005ff7c5()
 {
