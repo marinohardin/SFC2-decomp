@@ -86,6 +86,16 @@ inline tSmartPtr<tnPtr>::tSmartPtr( tnPtr* pObject ) :
 	tConstSmartPtr<tnPtr>( pObject )
 {
 }
+// MATCH-ONLY: the same for the addresses, with the base's work done in the derived constructor, before
+// the base's: VC6 expands only one level at the start of 0x007245d0, where the original expands both.
+// The base's constructor has nothing left to do; only the derived one below may call it.
+template<> __forceinline tConstSmartPtr<nSwitch::tAddress>::tConstSmartPtr( const nSwitch::tAddress* )
+{
+}
+template<> __forceinline tSmartPtr<nSwitch::tAddress>::tSmartPtr( nSwitch::tAddress* pObject ) :
+	tConstSmartPtr<nSwitch::tAddress>( ( *(nSwitch::tAddress**)this = pObject, pObject ? pObject->AddRef() : (void)0, pObject ) )
+{
+}
 
 // MATCH-ONLY: the wrapper whose Lock (0x0071bcf0) the original shares, folded, with the
 // directory's own wrappers; the evidence names only this one.
@@ -426,6 +436,105 @@ private:
 template<> inline void std::map< nSwitch::tUniqueName, fn_00727a40_owner* >::_Imp::iterator::_Inc()
 {
 	( (fn_00725570_owner*)this )->fn_00725570();
+}
+
+#include "unsorted/fn_006dc5c0_tree.h"
+
+// MATCH-ONLY: the map around fn_006dc5c0_tree, whose begin() the original shares (0x006dc5c0).
+typedef std::map< nDatabase::tID, nDatabase::tStreamDatabaseStorage::tBlock > fn_006dc5c0_map;
+
+// MATCH-ONLY: the access pointer's operator-> as 0x007245d0 has it, with the guard's constructor and
+// destructor called.
+template< typename tnPtrType >
+class fn_007245d0_pointer
+{
+public:
+	__forceinline tnPtrType* operator->()
+	{
+		fn_0042a0e4_guard guard( (tOptex*)fAccess );
+		return fPointer;
+	}
+
+private:
+	int32u		fAccess[ sizeof( tOptex ) / 4 ];
+	tnPtrType*	fPointer;
+};
+
+// MATCH-ONLY: fn_00724000_output where the original calls Close (0x0053b311) instead of expanding it.
+class fn_007245d0_output
+{
+public:
+	__forceinline fn_007245d0_output( int32u initSize ) :
+		fOutputFlags( tFlags::Get() ),
+		fCleanUpBuffer( true ),
+		fBuffer( new nDataStore::tBuffer( initSize ) )
+	{
+		if( !fBuffer )
+		{
+			nException::tValidationFailed failed( "fBuffer", "..\\Common\\DataStore\\DataStoreOutput.cpp", 33 );
+			failed.ReportException();
+		}
+	}
+	__forceinline ~fn_007245d0_output()
+	{
+		Get().Close( fCleanUpBuffer );
+	}
+	nDataStore::tOutput& Get()
+	{
+		return *(nDataStore::tOutput*)this;
+	}
+	const nDataStore::tBuffer* GetBuffer() const
+	{
+		return fBuffer;
+	}
+
+private:
+	struct tFlags : public nDataStore::tOutput
+	{
+		static iOutputFlags Get() { return fDefaultOutputFlags; }
+	};
+
+	int32u					fOutputFlags;
+	bool					fCleanUpBuffer;
+	nDataStore::tBuffer*	fBuffer;
+};
+
+// Takes the central directory's address and publishes to it every name whose address is not a
+// temporary one. The casts name the callees by the classes that claim them.
+// FUNCTION: STARFLEETOP 0x007245d0
+void nSwitch::tProxyObjectDirectory::fn_slot12( tSmartPtr<tAddress> arg )
+{
+	typedef std::map< tUniqueName, fn_00727a40_owner* > iNames;
+	typedef fn_00724bb0_pointer< iNames > iNamesPtr;
+	typedef fn_007245d0_pointer< iNames > iNamesAccess;
+	// MATCH-ONLY: Lock written out as in 0x00724940.
+	typedef iNamesPtr* (fn_0071bcf0_wrapper::*iNamesLock)( iNamesPtr* );
+	fn_0071bcf0_wrapper::iPtr (fn_0071bcf0_wrapper::*lock)() = &fn_0071bcf0_wrapper::Lock;
+
+	// MATCH-ONLY: the pointer's constructor, not the copy constructor, as in 0x00724000; the cast is
+	// arg.Get(), which VC6 does not expand here.
+	tObjectDirectory::fn_slot12( tSmartPtr<tAddress>( *(tAddress**)&arg ) );
+
+	iNamesPtr names = ( ( (fn_0071bcf0_wrapper&)f_e4 ).*(iNamesLock)lock )( &names );
+	for( fn_006dc5c0_map::iterator it = ( (fn_006dc5c0_map*)( (iNamesAccess&)names ).operator->() )->begin(); (iNames::iterator&)it != ( (iNamesAccess&)names )->end(); ++( (iNames::iterator&)it ) )
+	{
+		tConstSmartPtr<tAddress> address = ( (iNames::iterator&)it )->second->fn_00727a40();
+		// MATCH-ONLY: as in 0x00724250; they keep the destructor of the pointer returned (0x00579eca) a call.
+		fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this );
+		fn_00724250_budget( (const int*)this ); fn_00724250_budget( (const int*)this );
+		if( !const_cast<tAddress*>( address.Get() )->fn_00717950() )
+		{
+			tPublishUniqueName message;
+			( (fn_00715500_Object*)&message.field_0c )->fn_00715500( (int32u)&( (iNames::iterator&)it )->first );
+			( (fn_00727690_objm30*)&message.field_3c )->fn_00716ff0( (int)address.Get() );
+
+			fn_007245d0_output output( 0UL );
+			output.Get() << message;
+			tSwitch::fn_00713b20()->fn_00714000( f_e0.Get(), 0, (const nDataStore::tStreamable*)output.GetBuffer() );
+			fn_00716040( nLog::info << "Central Directory informed of ", (int32u*)&( (iNames::iterator&)it )->first ) << " going public" << nLog::report;
+		}
+	}
+	fn_slot33();
 }
 
 // Forgets the central directory: every name another switch holds gets a message cache and is passed
