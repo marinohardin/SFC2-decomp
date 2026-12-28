@@ -198,5 +198,6 @@ int tETrait_PlasmaVent::vfunction5(int aMode, tPoint3 *aPoint, float *aValue)
 
 
 // HYPOTHESIS: the name; the one instance (0x00c32200) registers the creator at startup.
+// FUNCTION: STARFLEETOP 0x00537b59
 // FUNCTION: STARFLEETOP 0x00537b4f
 tETrait_Creator_PlasmaVent g_00c32200;
