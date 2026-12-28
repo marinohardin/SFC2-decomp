@@ -100,6 +100,16 @@ public:
 		return ( **(iterator *)&insertValue( value_type( key, long() ) ).first ).second;
 	}
 };
+
+// MATCH-ONLY: a record's id, read through a conversion to a reference. The conversion leaves no
+// code, but with it VC6 gives the registers of the map's lookup out as the original has them; a
+// plain read or getter of the id does not.
+struct fn_006111e0_key
+{
+	operator const long&() const { return id; }
+
+	long	id;
+};
 // The record's constructor is in the header above; empty lines keep the line numbers.
 
 
@@ -109,20 +119,9 @@ public:
 
 
 
-
-
-
-
-
-
-
-
-
-
 // HYPOTHESIS: the type of the second handler; its text comes from slot 1, as exception's what().
-// HYPOTHESIS: the same instructions, but where the constructor's arguments are gathered this build
-// stores the map key before it takes the pair's address and the original after, which shifts the
-// registers and the order of the loads up to the constructor's body, and so every later address.
+// Lists the players of a session: DirectPlay's callback fills the map at +0x80, and each of its
+// records becomes an entry of the list.
 // FUNCTION: STARFLEETOP 0x006111e0
 long fn_0060f950_Object::fn_006111e0( std::vector< c_0043127f_src* >* list, GUID* guid, int c )
 {
@@ -142,7 +141,7 @@ long fn_0060f950_Object::fn_006111e0( std::vector< c_0043127f_src* >* list, GUID
 				fn_006141b0_class* record = ( *it ).second;
 				fn_00612a20_class* player = new fn_00612a20_class( (unsigned long)record->m00, record->m04, record->m28,
 					record->m34, record->m38, record->m20, record->m24, field_08,
-					( *(fn_006111e0_map *)&field_11c )[ (const long &)record->m00 ], record->m1c, record->m3c );
+					( *(fn_006111e0_map *)&field_11c )[ (const fn_006111e0_key &)record->m00 ], record->m1c, record->m3c );
 				fn_00617fb0( list, (c_0043127f_src *)player );
 			}
 		}
