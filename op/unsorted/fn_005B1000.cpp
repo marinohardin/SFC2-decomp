@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#define TMETAMAPHEX_MAXIMUM_FIRST	// MATCH-ONLY: see unsorted/tMetaMapHex.h
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/Exceptions/BaseException.h"
@@ -18,20 +19,26 @@
 #include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_00571b81_vector.h"
 #include "unsorted/fn_005a616c_class.h"
+#include "unsorted/fn_005b74b8_owner.h"
 #include "unsorted/fn_005b776b_owner.h"
+#include "unsorted/fn_005c43e2_Holder.h"
 #include "unsorted/fn_005c4627_Holder.h"
 #include "unsorted/fn_005c4650_Holder.h"
 #include "unsorted/fn_005c4679_Holder.h"
 #include "unsorted/fn_005c46a2_Holder.h"
 #include "unsorted/fn_005c46cb_Holder.h"
 #include "unsorted/fn_005c46f4_Holder.h"
+#include "unsorted/fn_005c471d_Holder.h"
 #include "unsorted/fn_005c478f_Holder.h"
 #include "unsorted/fn_005cefe0_owner.h"
 #include "unsorted/nAsyncMapProcedures__tProcessBattle.h"
 #include "unsorted/nStoredProcedureArguments__tDisplayCampaignEvent.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nStoredProcedureArguments__tRequestEmpireStatus__tRequestEmpireStatusResponse.h"
+#include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"	// whose name 0x00555f85 has
 #include "unsorted/nSwitch__tUniqueName.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tCampaignInfo.h"
 #include "unsorted/tHexPoint.h"
 #include "unsorted/tIdiom.h"
 #include "unsorted/tMapRelayS.h"
@@ -45,6 +52,8 @@
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 // 0x005d9901, an empire's full name, in unsorted/fn_005D913F.cpp.
 std::string fn_005d9901( unsigned int param_1 );
+// 0x005d9859, the layer of an empire, in the same file.
+int fn_005d9859( int param_1 );
 // The mission relay's name, in unsorted/fn_005B07E7.cpp.
 extern std::string g_00c38828;
 
@@ -134,6 +143,150 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b1368( const nDataStore::tBuffer
 	{
 		nLog::error << "Tried to get all the characters but failed" << nLog::report;
 		throw;
+	}
+}
+
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
+
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_00531000.cpp does.
+template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
+}
+
+// Updates the hex after a battle: works out the layers of the empires, the change of the victory
+// points from the battle's result, and sets the points of the winner's layer. When they are down to
+// the turnover value, the hex is won (0x005b1c10) or lost (0x005b1ce0); otherwise the news that
+// 0x005be272 makes of the attacker and the hex is given out.
+// HYPOTHESIS: the locals are named from the texts the function logs. The campaign's number at +0xbc
+// selects the points; its meaning is not recovered.
+// MATCH-ONLY: the casts reach the request's result (0x0055e617) and flag (0x00555f85), the campaign
+// (0x005b752d, 0x00604259), the controller's settings (0x005b776b) and the relay's object
+// (0x005c19a3) by the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b1662
+void nAsyncMapProcedures::tProcessBattle::fn_005b1662()
+{
+	long delta = ( (tObject_00528ddb&)field_44 ).fn_0055e617();
+	if( delta == 0 )
+	{
+		nLog::info << "Update Hex.  The battle was a draw so return from function." << nLog::report;
+		return;
+	}
+
+	nLog::info << "Update Hex.  fHighestDefenderRace:= " << (int)field_8c << ", fHighestAttackerRace:= " << field_88 << nLog::report;
+
+	int defenderLayer = fn_005d9859( field_8c );
+	int attackerLayer = fn_005d9859( field_88 );
+	int winnerLayer = fn_005d9859( field_80 );
+	if( winnerLayer == -1 )
+		winnerLayer = attackerLayer;
+
+	nLog::info << "Update Hex.  fHexRace:= " << (int)field_80 << nLog::report;
+	nLog::info << "Update Hex.  defenderlayer:= " << defenderLayer << nLog::report;
+	nLog::info << "Update Hex.  attackerLayer:= " << attackerLayer << nLog::report;
+	nLog::info << "Update Hex.  winnerLayer:= " << winnerLayer << nLog::report;
+
+	if( defenderLayer == -1 )
+	{
+		if( attackerLayer == -1 )
+		{
+			nLog::info << "Update Hex.  Some NPC is attacking an NPC hex.  Default to Empire defense." << nLog::report;
+			defenderLayer = 0;
+			attackerLayer = 0;
+		}
+		else
+		{
+			nLog::info << "Update Hex.  Someone is attacking a NPC hex or a NEUTRAL hex. Default to the attacker's layer." << nLog::report;
+			defenderLayer = attackerLayer;
+		}
+	}
+	else if( attackerLayer == -1 )
+	{
+		nLog::info << "Update Hex.  An NPC is attacking an orion or empire hex.  Default to the defender's layer." << nLog::report;
+		attackerLayer = defenderLayer;
+	}
+
+	tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_005b74b8_owner*)field_1c0 )->fn_005b752d();
+	long victoryPointModifier = ( (fn_005c43e2_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c44e2( ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_bc );
+	nLog::info << "Update Hex.  victoryPointModifier:=" << victoryPointModifier << nLog::report;
+
+	bool attackerRaceSameHexRace = field_88 == field_80;
+	nLog::info << "Update Hex.  attackerRaceSameHexRace:= " << attackerRaceSameHexRace << ", delta:= " << delta << nLog::report;
+
+	switch( delta )
+	{
+	default:
+		nLog::info << "Update Hex.  Fell through to default!  victoryPointModifier:=0" << nLog::report;
+		victoryPointModifier = 0;
+		break;
+	case 4:
+		nLog::info << "Update Hex.  Attacker Lost" << nLog::report;
+		if( attackerRaceSameHexRace )
+			victoryPointModifier = -victoryPointModifier;
+		break;
+	case 3:
+		victoryPointModifier = ( (fn_005c43e2_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4462();
+		if( attackerRaceSameHexRace )
+			victoryPointModifier = -victoryPointModifier;
+		break;
+	case 2:
+		victoryPointModifier = ( (fn_005c43e2_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c4462();
+		if( !attackerRaceSameHexRace )
+			victoryPointModifier = -victoryPointModifier;
+		break;
+	case 1:
+		nLog::info << "Update Hex.  Attacked" << nLog::report;
+		if( !attackerRaceSameHexRace )
+			victoryPointModifier = -victoryPointModifier;
+		break;
+	}
+	nLog::info << "Update Hex.  Done with switch on delta. victoryPointModifier:=" << victoryPointModifier << nLog::report;
+
+	if( ( (const nStoredProcedureArguments::tSetPreparedMissionsIDRequest&)field_44 ).fn_00555f85() )
+		victoryPointModifier *= ( (fn_005c43e2_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c450c();
+
+	long turnoverVPsForAHex = ( (fn_005c471d_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c471d() * field_90.fn_0053a3bc( winnerLayer );
+	nLog::info << "Update Hex.  turnoverVPsForAHex:=" << turnoverVPsForAHex << nLog::report;
+
+	if( delta == 3 )
+	{
+		if( field_90.fn_0053a414( winnerLayer ) + victoryPointModifier >= turnoverVPsForAHex )
+			field_90.fn_0053a602( field_90.fn_0053a414( winnerLayer ) + victoryPointModifier, winnerLayer );
+	}
+	else
+	{
+		nLog::info << "Update Hex. Not an AI Solo Battle so setting current victory points" << nLog::report;
+		field_90.fn_0053a602( field_90.fn_0053a414( winnerLayer ) + victoryPointModifier, winnerLayer );
+	}
+
+	// The points are kept between zero and the layer's maximum (0x0053a3bc).
+	field_90.fn_0053a602(
+		0 > ( field_90.fn_0053a3bc( winnerLayer ) < field_90.fn_0053a414( winnerLayer ) ? field_90.fn_0053a3bc( winnerLayer ) : field_90.fn_0053a414( winnerLayer ) )
+			? 0
+			: ( field_90.fn_0053a3bc( winnerLayer ) < field_90.fn_0053a414( winnerLayer ) ? field_90.fn_0053a3bc( winnerLayer ) : field_90.fn_0053a414( winnerLayer ) ),
+		winnerLayer );
+
+	if( field_90.fn_0053a414( winnerLayer ) <= turnoverVPsForAHex )
+	{
+		nLog::info << "Update Hex. fTheHex.GetCurrentVictoryPoints( winnerLayer ) <= turnoverVPsForAHex" << nLog::report;
+		if( field_80 == 0x17 && attackerLayer == defenderLayer && fn_005d9859( field_88 ) != -1 )
+		{
+			nLog::info << "Update Hex. Hex Won winnerLayer:=" << winnerLayer << ", fHighestAttackerRace:=" << field_88 << nLog::report;
+			fn_005b1c10( winnerLayer, field_88 );
+		}
+		else
+		{
+			nLog::info << "Update Hex. Hex Lost winnerLayer:=" << winnerLayer << ", fHighestAttackerRace:=" << field_88 << "fHexRace:=" << (int)field_80 << nLog::report;
+			fn_005b1ce0( winnerLayer, field_88, field_80 );
+		}
+	}
+	else if( field_88 != field_80 )
+	{
+		fn_005a616c_class().fn_005a61c0(
+			( (fn_005c19a3_Object*)( (tMapRelayS*)field_1c4 )->fn_005c19a3() )->fn_005be272( ( (tMapCtlrS*)field_1c0 )->fn_005bac96( field_88 ), field_90 ),
+			0, 1, 2, 0 );
 	}
 }
 
