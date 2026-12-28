@@ -21,15 +21,15 @@ extern void IncrementStreamTab(tSFCStream &s);
 extern void DecrementStreamTab(tSFCStream &s);
 
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tNetControl.h"
+#include "Tiger/tFormatStr.h"
 
-
-
-
-
-
-
-
-
+extern tNetControl g_008f5b98;
+extern tScrollText_Base *g_0096908c;
+extern const double g_00797220;
+extern const char g_007980e0[];
 
 
 
@@ -179,35 +179,26 @@ void tEntityMgr::fn_004235cd(int8u flags, int32 value)
         *(int32 *)fEntityStrength = gValue_0083bb28 + value;
 }
 
+// HYPOTHESIS: says whether this machine owns the entity: true for an ID below 0xa00 on the host,
+// or an ID in this player's block of 0xa00. First, now and then while fEntityStrength is set, it
+// reports the player that the ID stored there belongs to as having modified data.
 // FUNCTION: STARFLEETOP 0x004235f0
-// HYPOTHESIS: 0x004235f0 and 0x004235fa are one function. The 10 bytes at
-// 0x004235f0 are its EH prolog ("mov eax, <EH function info>; call
-// __EH_prolog"), which the analysis split off. Written whole, the function
-// compiles to the original's instructions except for the frame size (0x30
-// against 0x38), but its symbol then starts 10 bytes before the address
-// compared and scores 0%, so the head is still left out here and this function
-// is incomplete. The head, in the order the original runs it:
-//   if (fEntityStrength != NULL) {
-//       s = the object the pointer at 0x0090be9c refers to;
-//       if ((unsigned)((double)s->slot6() * <double at 0x00797220>
-//                      / (double)<unsigned at s+0x20>) < 1) {
-//           node = <tNetControl at 0x008f5b98>.fn_004314f5(
-//               this->fn_0042370f(*(int32 *)fEntityStrength - gValue_0083bb28));
-//           if (node != NULL) {
-//               tFormatStr text;                    // 0x0062c790, 8 bytes
-//               tString name((char *)node + 4);     // 0x00623120
-//               text.mTag(<char[] at 0x0083cc04>, name);    // 0x0062d110
-//               <object the pointer at 0x0096908c refers to>->slot3(&text,
-//                   "ModifiedData", <char[] at 0x007980e0>, <float at 0x00795620>);
-//           }
-//           fEntityStrength = NULL;
-//       }
-//   }
-// The tail is an ID-range test (true for any ID below 0xa00 on the host, or a
-// player ID in this manager's block of 0xa00 IDs); its last test is computed as
-// an int (push 1 / pop eax, xor eax, eax) and returned as the byte.
 iTruth tEntityMgr::fn_004235fa(int32 id)
 {
+    if (fEntityStrength != NULL) {
+        fn_0090be9c_type *source = g_0090be9c;
+        if ((unsigned int)((double)source->vfunction7() * g_00797220 / (double)source->field_20) < 1) {
+            c_0043127f_node *node = g_008f5b98.fn_004314f5(
+                fn_0042370f(*(int32 *)fEntityStrength - gValue_0083bb28));
+            if (node != NULL) {
+                tFormatStr text;
+                tString name((char *)node + 4);
+                text.mTag("Name", name);
+                g_0096908c->vfunction4(&text, "ModifiedData", (long)g_007980e0, -1.0f);
+            }
+            fEntityStrength = NULL;
+        }
+    }
     if (fHost && id < 0xa00)
         return kTrue;
     return id >= fPlayerIDBase && id < fPlayerIDBase + 0xa00;
