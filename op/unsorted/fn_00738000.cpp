@@ -47,3 +47,37 @@ extern "C" FILE* __cdecl fopen(const char* path, const char* mode)
 {
 	return fn_00738166(path, mode, 0x40);
 }
+
+#include <windows.h>
+
+extern long g_00c81d4c;
+extern int g_00c81d48;
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+extern unsigned long g_00c7ffdc;
+int fn_007382cd(int value);
+
+// FUNCTION: STARFLEETOP 0x0073825e
+extern "C" int __cdecl tolower(int value)
+{
+	if (!g_00c7ffdc)
+	{
+		if (value >= 'A' && value <= 'Z')
+			value += 'a' - 'A';
+		return value;
+	}
+	int locked = 0;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	value = fn_007382cd(value);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return value;
+}
