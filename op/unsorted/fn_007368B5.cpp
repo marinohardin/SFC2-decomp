@@ -236,3 +236,17 @@ int fn_00736c14(FILE* stream, char* buffer, int mode, unsigned int size)
 	fn_0073aa41(stream);
 	return result;
 }
+
+int fn_00736d85(int mode);
+int fn_00736cf2(FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00736cc3
+extern "C" int __cdecl fflush(FILE* stream)
+{
+	if (!stream)
+		return fn_00736d85(0);
+	fn_0073a9ef(stream);
+	int result = fn_00736cf2(stream);
+	fn_0073aa41(stream);
+	return result;
+}
