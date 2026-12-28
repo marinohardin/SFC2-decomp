@@ -252,3 +252,16 @@ unsigned short fn_0075aacb(FILE* stream)
 		return fn_0075ad13(stream);
 	}
 }
+
+extern HANDLE g_00893048;
+extern HANDLE g_00893044;
+
+// HYPOTHESIS: both sentinel values denote handles not owned by this routine.
+// FUNCTION: STARFLEETOP 0x0075abbc
+void fn_0075abbc()
+{
+	if (g_00893048 != INVALID_HANDLE_VALUE && g_00893048 != (HANDLE)-2)
+		CloseHandle(g_00893048);
+	if (g_00893044 != INVALID_HANDLE_VALUE && g_00893044 != (HANDLE)-2)
+		CloseHandle(g_00893044);
+}
