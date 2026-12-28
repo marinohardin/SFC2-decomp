@@ -17,22 +17,22 @@ namespace nDataStore
 	template<> tOutput& operator<<( tOutput& output, const std::vector< fn_0054340c_owner >& value );
 }
 
-namespace nStoredProcedureArguments { class tGetNearbyLoggedOnCharactersRequest::tGetNearbyLoggedOnCharactersRequestResponse : public nSwitch::tResponse
-	{
-	public:
-		tGetNearbyLoggedOnCharactersRequestResponse();
-		// The destructor is the implicit one: 0x00554f66 stores no vftable.
+#include "unsorted/nStoredProcedureArguments__tGetNearbyLoggedOnCharactersRequest__tGetNearbyLoggedOnCharactersRequestResponse.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-		virtual	void StreamOut( nDataStore::tOutput& output ) const;
-		virtual	void StreamIn( nDataStore::tInput& input );
 
-	protected:
-		std::vector< tServCharacter > m_10;
-		// HYPOTHESIS: the type and meaning; 0x00554f1e zeroes +0x20.
-		int32 m_20;
-	};
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00554f1e
 nStoredProcedureArguments::tGetNearbyLoggedOnCharactersRequest::tGetNearbyLoggedOnCharactersRequestResponse::tGetNearbyLoggedOnCharactersRequestResponse()
