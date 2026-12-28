@@ -120,22 +120,21 @@ inline void fn_006da080_nothing()
 // Takes the last answer apart: a negative number with its texts, or a keyed block that must hold the
 // key of the object at +0x08 behind its length; then makes the session, unless the kind is 3.
 // HYPOTHESIS: the keyed object's string is one of bytes, by its empty string (0x007b4be4).
-// HYPOTHESIS: not exact by the order of two pairs of instructions: the original pushes esi before it
-// moves this into ebp, here after, as in 0x006d9b20; and it clears edi before the second call.
 // FUNCTION: STARFLEETOP 0x006da080
 int fn_006d9a90_object::fn_006da080( fn_006e19b0_object& reader )
 {
 	short status = reader.fn_006e19c0();
-	unsigned short size = reader.fn_006e19c0();
 	if( status < 0 )
 	{
-		for( int i = 0; i < size; ++i )
+		unsigned short count = reader.fn_006e19c0();
+		for( int i = 0; i < count; ++i )
 		{
 			std::string text;
 			reader.fn_006e1b40( text, 2 );
 		}
 		return status;
 	}
+	unsigned short size = reader.fn_006e19c0();
 	WONAPI::SmartPtr< fn_006ef570_block > block = field_00->field_18.fn_006ef570( reader.fn_006e1700( size ), size );
 	if( !block.get() )
 		return 100026;
