@@ -99,3 +99,9 @@ unsigned long fn_007374ca(const char* text, char** end, int base, int flags)
 		result = (unsigned long)-(long)result;
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x007376cf
+extern "C" unsigned long __cdecl strtoul(const char* text, char** end, int base)
+{
+	return fn_007374ca(text, end, base, 1);
+}
