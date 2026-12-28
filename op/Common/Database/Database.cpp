@@ -238,6 +238,66 @@ template<> __forceinline void tObjectVector::_Destroy( iterator _F, iterator _L 
 	( (fn_00705900_vector *)this )->destroyRange( (tCoopThread **)_F, (tCoopThread **)_L );
 }
 
+// MATCH-ONLY: the vectors of the lock on several objects (0x00704b70) reach bodies the original's
+// linker shares between its vectors of four-byte values, by the names the symbol table has for them:
+// _Ucopy (0x0068eda0), _Destroy (0x006dfe40), size (0x00677940), insert (0x0072a640), erase
+// (0x0071b700) and the copy constructor (0x00706070).
+typedef std::vector< int32u > tLockIDVector;
+typedef std::vector< tThreadEvent* > tLockEventVector;
+template<> tCoopThreadVector::iterator tCoopThreadVector::_Ucopy( const_iterator _F, const_iterator _L, iterator _P );
+template<> tObjectVector::vector( const tObjectVector& _X );
+
+class fn_00704b70_vector : public tCoopThreadVector
+{
+public:
+	// The library's reserve.
+	__forceinline void	reserveRange( size_type _N )
+	{
+		if( capacity() < _N )
+		{
+			iterator _S = allocator.allocate( _N, (void*)0 );
+			_Ucopy( _First, _Last, _S );
+			_Destroy( _First, _Last );
+			allocator.deallocate( _First, _End - _First );
+			_End = _S + _N;
+			_Last = _S + size();
+			_First = _S;
+		}
+	}
+};
+
+template<> inline void tLockIDVector::reserve( size_type _N )
+{
+	( (fn_00704b70_vector *)this )->reserveRange( _N );
+}
+
+template<> inline void tLockEventVector::reserve( size_type _N )
+{
+	( (fn_00704b70_vector *)this )->reserveRange( _N );
+}
+
+// The limit makes VC6 call the insert and the erase, as in the original.
+#pragma inline_depth( 0 )
+template<> inline void tLockIDVector::push_back( const int32u& _X )
+{
+	insert( _Last, _X );
+}
+
+template<> inline tLockEventVector::iterator tLockEventVector::erase( iterator _F, iterator _L )
+{
+	return (iterator)( (tObjectVector *)this )->erase( (tObjectVector::iterator)_F, (tObjectVector::iterator)_L );
+}
+#pragma inline_depth()
+
+template<> inline void tLockEventVector::push_back( tThreadEvent* const& _X )
+{
+	( (tLockIDVector *)this )->push_back( (const int32u&)_X );
+}
+
+// 0x0070e300, in unsorted/fn_0070E300.cpp.
+tWaitForObject::tResult fn_0070e300( std::vector< tThreadEvent* > events, bool waitForAll, int32u timeout );
+typedef tWaitForObject::tResult (*fn_0070e300_objects)( tObjectVector events, bool waitForAll, int32u timeout );
+
 namespace nDatabase
 {
 
@@ -512,7 +572,7 @@ void tDatabase::RemoveObjectFromDB( tDatabaseObject* pObject )
 		validate_throw( pActualObject->IsLocked(), nException::tBaseException( "Attempt to delete DB object failed because is was not locked!", __FILE__, __LINE__ ) );
 		const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
 		validate_throw( allocID != kInvalidAllocatorID, nException::tBaseException( "Attempt to delete DB object failed allocID was invalid", __FILE__, __LINE__ ) );
-#line 494
+#line 576
 
 		std::vector< tDatabaseObject* >& objects = field_18[ allocID ];
 		std::vector< tDatabaseObject* >::iterator end = std::remove( objects.begin(), objects.end(), pActualObject );
@@ -553,12 +613,98 @@ void tDatabase::Lock( tDatabaseObject* pObject )
 // MATCH-ONLY: the validate carries line 279 in the exe.
 #line 279
 			validate( fAccess.CurThreadOwnsOptex() == false );
-#line 535
+#line 617
 			tWaitForObject::Wait( *pLockEvent, INFINITE );
 		}
 	} while( pObject->Lock( lockID ) == false );
 
 	RecordLock( lockID, pObject );
+}
+
+// Locks every object of the list or, when it does not wait, clears the entries it could not lock.
+// The loop that gives back the locks already taken never ends: its index is unsigned.
+// FUNCTION: STARFLEETOP 0x00704b70
+void tDatabase::fn_00704b70( std::vector< tDatabaseObject* >& objects, bool wait )
+{
+	int32u count = objects.size();
+
+	std::vector< int32u > lockIDs;
+	std::vector< tThreadEvent* > events;
+	lockIDs.reserve( count );
+	events.reserve( count );
+
+	tOptex::tGuard guard( &fAccess );
+	int32u i;
+	for( i = 0; i < count; i++ )
+		lockIDs.push_back( fNextLockID++ );
+	if( wait )
+		guard.Leave();
+
+	bool locked;
+	for( ;; )
+	{
+		if( wait && !fSingleThreaded )
+		{
+// MATCH-ONLY: the validate carries line 328 in the exe.
+#line 328
+			validate( fAccess.CurThreadOwnsOptex() == false );
+#line 652
+			events.clear();
+			for( i = 0; i < count; i++ )
+			{
+				tDatabaseObject* pObject = objects[ i ];
+				if( !pObject->IsDead() )
+					events.push_back( pObject->GetLockEvent() );
+			}
+
+			if( events.size() > 0 )
+				( (fn_0070e300_objects)fn_0070e300 )( (tObjectVector&)events, true, INFINITE );
+		}
+
+		locked = true;
+		for( i = 0; i < count; i++ )
+		{
+			tDatabaseObject* pObject = objects[ i ];
+			if( pObject->IsDead() )
+			{
+				pObject->GetLockEvent()->Signal();
+			}
+			else
+			{
+				locked = pObject->Lock( lockIDs[ i ] );
+				if( !locked )
+				{
+					if( wait )
+					{
+						if( i > 0 )
+						{
+							for( int32u j = i - 1; j >= 0; j-- )
+								objects[ j ]->UnLock();
+						}
+						break;
+					}
+					objects[ i ] = NULL;
+				}
+			}
+		}
+
+		if( !wait )
+			break;
+		if( fSingleThreaded )
+		{
+			if( locked )
+				break;
+			tThreadPool::Instance()->EmptyWorkQue( true );
+		}
+		else if( locked )
+			break;
+	}
+
+	for( i = 0; i < count; i++ )
+	{
+		if( objects[ i ] && !objects[ i ]->IsDead() )
+			RecordLock( lockIDs[ i ], objects[ i ] );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x00704fa0
@@ -595,7 +741,7 @@ void tDatabase::UnLock( const tID& id )
 // MATCH-ONLY: the validate carries line 447 in the exe.
 #line 447
 	validate( pActualObject );
-#line 577
+#line 745
 
 	std::deque< tLockInfo >::iterator it = std::lower_bound( fLocks.begin(), fLocks.end(), pActualObject->GetLockID() );
 	if( it != fLocks.end() )
@@ -637,7 +783,7 @@ void tDatabase::RecoverObjectFromStorage( tDatabaseObject* pActualObject )
 	const iAllocatorID allocID = tDynamicAllocator::Instance()->mGetAllocatorID( typeid( *pActualObject ) );
 	validate( allocID != kInvalidAllocatorID );
 	validate( pActualObject->GetID().IsValid() );
-#line 619
+#line 787
 
 	pActualObject->SetLockID( 0 );
 	AddObjectToDBIndex( pActualObject, allocID );
@@ -673,7 +819,7 @@ void tDatabase::UpdateObject( const tDatabaseObjectUpdate& update, bool unlock )
 // MATCH-ONLY: the throw carries line 531 in the exe.
 #line 531
 		throw tAccessViolationOnNonLockedObject( type.name(), __FILE__, __LINE__ );
-#line 655
+#line 823
 	}
 }
 
