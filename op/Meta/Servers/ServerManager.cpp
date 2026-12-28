@@ -12,10 +12,12 @@
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "Switch/Switch.h"
 #include "unsorted/fn_005d2a41_Object.h"
+#include "unsorted/fn_005d3c8b_Record.h"
 #include "unsorted/fn_005d479b_owner.h"
 #include "unsorted/fn_005d5643_object.h"
 #include "unsorted/fn_005d580b_owner.h"
 #include "unsorted/fn_00727a30_owner.h"
+#include "unsorted/fn_0090e008_class.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tServerManager.h"
 #include "unsorted/tServerWatchdog.h"
@@ -88,4 +90,39 @@ bool tServerManager::fn_005d449a()
 		}
 	}
 	return true;
+}
+
+// Starts the watchdogs the settings switch on, and tells the callback how far the start has come.
+// MATCH-ONLY: the casts: 0x005d46a1 is claimed on fn_0090e008_class, another view of this class, and
+// the vector's one destructor (0x00571a7a) on fn_005717f7_vector. fn_005d3c8b_Record is
+// tServerInitInfo, whose constructor (0x005d3c8b) is claimed on it with flags where this passes
+// counts: the bool references hand over the low bytes unconverted, as the original does.
+// FUNCTION: STARFLEETOP 0x005d4523
+void tServerManager::fn_005d4523( tCallback<tServerInitInfo>* callback )
+{
+	fn_005717f7_vector launch;
+	std::vector<std::string> names;
+	fn_005d481f()->GetList( "ServerSetup/Launch", (std::vector<long>*)&launch, &names );
+
+	for( unsigned int i = 0; i < ( (std::vector<long>&)launch ).size(); i++ )
+	{
+		if( ( (std::vector<long>&)launch )[i] )
+		{
+			tServerWatchdog* serverWatchdog = (tServerWatchdog*)( (fn_0090e008_class*)this )->fn_005d46a1( names[i] );
+			// MATCH-ONLY: validate(), written out for the original's file name and line.
+			if( !serverWatchdog )
+			{
+				nException::tValidationFailed failed( "serverWatchdog",
+					"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\ServerManager.cpp", 377 );
+				failed.ReportException();
+			}
+			if( callback )
+			{
+				unsigned int steps = ( (std::vector<long>&)launch ).size();
+				fn_005d3c8b_Record info( *(const std::string*)serverWatchdog->vfunction6(), (bool&)i, (bool&)steps );
+				callback->Callback( (tServerInitInfo&)info );
+			}
+			serverWatchdog->vfunction4();
+		}
+	}
 }
