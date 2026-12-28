@@ -210,11 +210,12 @@ char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *ac
 		region = pool + *(unsigned long *)(pool + 0x70);
 		if (!(pool[0x2a] & 0x20))
 			region = (char *)VirtualAlloc(region, *actual, MEM_COMMIT, PAGE_READWRITE);
-		if (!region)
-			return 0;
-		if (pool[0x2a] & 4)
-			VirtualLock(region, *actual);
-		*(unsigned long *)(pool + 0x70) += *actual;
+		if (region)
+		{
+			if (pool[0x2a] & 4)
+				VirtualLock(region, *actual);
+			*(unsigned long *)(pool + 0x70) += *actual;
+		}
 	}
 	else
 	{
@@ -234,15 +235,11 @@ char *fn_007323b0(char *pool, char *start, unsigned long size, unsigned long *ac
 		do
 		{
 			region = (char *)VirtualAlloc(start, amount, mode, PAGE_READWRITE);
-			if (region)
-				break;
-			amount >>= 1;
-		} while (amount >= size);
-		if (!region)
-			return 0;
-		*actual = amount;
+		} while (!region && (amount >>= 1) >= size);
+		if (region)
+			*actual = amount;
 	}
-	if (flags & 4)
+	if (region && (flags & 4))
 		VirtualLock(region, *actual);
 	return region;
 }
@@ -269,8 +266,7 @@ char *fn_00732530(char *start, unsigned long size)
 		{
 			MEMORY_BASIC_INFORMATION info;
 			VirtualQuery(current, &info, sizeof(info));
-			unsigned long available = info.RegionSize + ((char *)info.BaseAddress - current);
-			unsigned long bytes = size < available ? size : available;
+			unsigned long bytes = min(size, info.RegionSize + ((char *)info.BaseAddress - current));
 			if (info.State != MEM_COMMIT)
 			{
 				if (info.State == MEM_FREE || !VirtualAlloc(current, bytes, MEM_COMMIT, PAGE_READWRITE))
