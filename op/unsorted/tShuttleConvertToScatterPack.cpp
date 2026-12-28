@@ -38,7 +38,9 @@ bool tShuttleConvertToScatterPack::vfunction3()
 // HYPOTHESIS: takes the drones one at a time from the fullest rack until six (or three, as
 // in vfunction3) are taken, then completes the conversion.
 // HYPOTHESIS: not exact: the original works out `need` before it stores the count. An if/else, or
-// tObfuscatedNumber's operator= for the store, gives that order but moves the registers.
+// tObfuscatedNumber's operator= for the store, gives that order but moves the registers. Reading
+// the count a second time, in an inline member that takes one off, gives the original's registers
+// for `need`, `taken` and `this`, but VC6 then loads the count twice, where the original keeps it.
 // FUNCTION: STARFLEETOP 0x004aa524
 bool tShuttleConvertToScatterPack::vfunction4()
 {

@@ -953,7 +953,7 @@ public:
 class tValueCaptureStat : public tValue<tCaptureStat>
 {
 public:
-	tValueCaptureStat();	// 0x004a95bb, in unsorted/tShadowTarget.cpp
+	tValueCaptureStat();	// 0x004a95bb, inline in unsorted/tShadowBase.cpp
 	virtual void vfunction2( tCaptureStat param_1 );
 	// HYPOTHESIS: setters on the stat's second and third value, each storing when the value
 	// differs and then notifying with (3, 0); tValueIntStat shares the second's. The first's is
