@@ -99,7 +99,11 @@ namespace std
 		basic_string(unsigned int _N, C _C, const A& _Alloc = A())
 			: _Al(_Alloc)
 		{
+#ifdef FN_005DA180_STRING_FN_006EF000	// MATCH-ONLY: 0x006ef120 has _Tidy called here
+			_Tidy(false);
+#else
 			_TidyExpanded();
+#endif
 			// The cast is to the class that 0x006f21b0 is claimed with.
 			((basic_string<char>*)this)->fn_006f21b0(_N, (char)_C);
 		}
@@ -203,7 +207,11 @@ namespace std
 		explicit basic_string(const A& _Alloc = A())
 			: _Al(_Alloc)
 		{
+#ifdef FN_005DA180_STRING_FN_006EF000
+			_Tidy(false);
+#else
 			_TidyExpanded();
+#endif
 		}
 #endif
 		// MATCH-ONLY: the constructor from a buffer as 0x006f0280 expands it.
@@ -219,7 +227,11 @@ namespace std
 		}
 		~basic_string()
 		{
+#ifdef FN_005DA180_STRING_FN_006EF000	// MATCH-ONLY: 0x006ef120 has _Tidy expanded or called here
+			_Tidy(true);
+#else
 			_TidyExpanded(true);
+#endif
 		}
 		// MATCH-ONLY: _Tidy with the count byte's address in a local, as 0x006eef80 has it.
 		void _TidyExpanded(bool _Built = false)
