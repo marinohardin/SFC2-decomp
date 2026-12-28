@@ -180,3 +180,12 @@ int fn_00736b6f(FILE* stream, long offset, int origin)
 		stream->_bufsiz = 512;
 	return fn_0073c7c1(stream->_file, offset, origin) == -1 ? -1 : 0;
 }
+
+// HYPOTHESIS: the two words read through the second argument hold a file position.
+int fn_0073c899(FILE* stream, __int64 offset, int origin);
+
+// FUNCTION: STARFLEETOP 0x00736bfc
+int fn_00736bfc(FILE* stream, const fpos_t* position)
+{
+	return fn_0073c899(stream, *position, SEEK_SET);
+}
