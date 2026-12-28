@@ -4,11 +4,11 @@
 // Profile:   network-release (harness/units.json)
 
 #include "unsorted/fn_006dc4c0_owner.h"
+#define XSTRING_OUT_OF_LINE_ASSIGN	// MATCH-ONLY: 0x006dc3a0 calls these four, which other units define
+#define XSTRING_OUT_OF_LINE_ERASE
+#define XSTRING_OUT_OF_LINE_GROW
+#define XSTRING_OUT_OF_LINE_TIDY
 #include "unsorted/fn_006db000_string.h"
-
-
-
-
 
 
 
@@ -142,6 +142,71 @@ fn_006dc2f0_Tree::iterator fn_006dc2f0_Tree::fn_006dc2f0( iterator _F, iterator 
 		return ( begin() );
 	}
 }
+
+namespace std
+{
+// MATCH-ONLY: nothing, for 0x006dc3a0, as in 0x006da080. VC6 shares its limit on inlining among the
+// calls still to come; with these it calls wmemcpy in the first string, as the original does.
+inline void fn_006dc3a0_nothing()
+{
+}
+
+// MATCH-ONLY: the original expands assign for the first of two strings and calls it for the second;
+// the constructor below is the first's, and this is the body of assign( _X, 0, npos ).
+template<> inline wstring& wstring::assign( const wstring& _X )
+{
+	const size_type _P = 0, _M = (size_type)-1;
+	if ( _X.size() < _P )
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if ( _M < _N )
+		_N = _M;
+	if ( this == &_X )
+		erase( (size_type)( _P + _N ), (size_type)-1 ), erase( 0, _P );
+	else if ( 0 < _N && _N == _X.size() && _Refcnt( _X.c_str() ) < _FROZEN - 1
+		&& allocator == _X.allocator )
+	{
+		_Tidy( true );
+		_Ptr = (wchar_t*)_X.c_str();
+		_Len = _X.size();
+		_Res = _X.capacity();
+		++_Refcnt( _Ptr );
+	}
+	else if ( _Grow( _N, true ) )
+	{
+		char_traits<wchar_t>::copy( _Ptr, &_X.c_str()[_P], _N );
+#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls _Eos (0x006dcfb0) here
+		_Eos( _N );
+#pragma inline_depth()
+		fn_006dc3a0_nothing();
+		fn_006dc3a0_nothing();
+		fn_006dc3a0_nothing();
+		fn_006dc3a0_nothing();
+	}
+	return ( *this );
+}
+template<> inline wstring::basic_string( const wstring& _X ) : allocator( _X.allocator )
+{
+	// MATCH-ONLY: operator= for the library's assign( _X, 0, npos ): it puts the body at the same depth
+	// of expansion.
+	_Tidy(), operator=( _X );
+}
+
+// The library's constructor of a pair of two wide strings (<utility>).
+// FUNCTION: STARFLEETOP 0x006dc3a0
+template<> pair< const wstring, wstring >::pair( const wstring& _V1, const wstring& _V2 ) :
+	first( _V1 ), second( _V2, 0, (wstring::size_type)-1, (const std::allocator<wchar_t>&)_V2 )
+{
+}
+}
+
+// MATCH-ONLY: exists only to make this unit emit the constructor above; not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_006dc3a0( const std::wstring& key, const std::wstring& value )
+{
+	new std::pair< const std::wstring, std::wstring >( key, value );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x006dc4c0
 void fn_006dc4c0_owner::fn_006dc4c0()
@@ -322,6 +387,24 @@ void fn_emit_006dc760( fn_006dc760_Value* value )
 template<> inline void fn_006dc870_tree::iterator::_Inc()
 {
 	( (fn_006dce00_owner *)this )->fn_006dce00();
+}
+
+#include "unsorted/fn_006d5300_tree.h"
+#include "unsorted/fn_006dbd80_Value_less.h"
+#include "unsorted/fn_006dde80_Iterator.h"
+
+// MATCH-ONLY: the iterator's _Dec, by the copy the original calls.
+template<> inline void fn_006dc870_tree::iterator::_Dec()
+{
+	( (fn_006dde80_Iterator *)this )->fn_006dde80();
+}
+
+// The map's insert of one value (<map>), with the tree's (<xtree>) expanded.
+// FUNCTION: STARFLEETOP 0x006dc790
+fn_006d5300_tree::_Pairib fn_006d5300_tree::fn_006dc790( const fn_006d5300_value& _V )
+{
+	_Pairib _Ans = insert( (const fn_006dbd80_Value&)_V );
+	return ( _Pairib( _Ans.first, _Ans.second ) );
 }
 
 // The library's single-element tree erase (<xtree>), for that tree.
