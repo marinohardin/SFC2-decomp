@@ -371,8 +371,6 @@ void fn_0069aa10(int param_1)
 extern int g_00c69fd4;	// HYPOTHESIS: the window's GWL_ID value while it has its frame
 
 // Gives the window its frame and menu, or takes both away.
-// HYPOTHESIS: the original keeps the style in edi and the menu flag in esi, here they are the other
-// way round; every other byte agrees.
 // FUNCTION: STARFLEETOP 0x0069aa30
 void tMyApp::fn_0069aa30(bool param_1)
 {
@@ -389,9 +387,9 @@ void tMyApp::fn_0069aa30(bool param_1)
 			SetMenu( (HWND)g_00c69d08, g_00c69fc4 );
 			DrawMenuBar( (HWND)g_00c69d08 );
 		}
-		style = g_00c69fe8;
 		menu = g_00c69fc4 != NULL;
-		SetWindowLong( (HWND)g_00c69d08, GWL_STYLE, style );
+		style = g_00c69fe8;
+		SetWindowLong( (HWND)g_00c69d08, GWL_STYLE, g_00c69fe8 );
 		SetWindowLong( (HWND)g_00c69d08, GWL_ID, g_00c69fd4 );
 	}
 	else
@@ -401,8 +399,8 @@ void tMyApp::fn_0069aa30(bool param_1)
 			SetMenu( (HWND)g_00c69d08, NULL );
 			DrawMenuBar( (HWND)g_00c69d08 );
 		}
-		style = WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 		menu = FALSE;
+		style = WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 		SetWindowLong( (HWND)g_00c69d08, GWL_STYLE, style );
 		SetWindowLong( (HWND)g_00c69d08, GWL_ID, 0 );
 	}
