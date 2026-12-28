@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#define TGLPIXFMT_PLAIN_DESTRUCTOR	// MATCH-ONLY: 0x00672f30 expands the destructor (unsorted/tGLPixFmt.h)
 #include "unsorted/tTigerQ3Glue.h"
 #include "unsorted/tTigerQ3BltPart.h"
 #include "unsorted/tQBoxRectListEx.h"
