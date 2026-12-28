@@ -47,7 +47,8 @@ tHelpWinMgr_SFC::~tHelpWinMgr_SFC()
 unsigned char tHelpWinMgr_SFC::fn_004c5328()
 {
     m04 = tBasicFile::mNewBasicFile();
-    return m04 ? 1 : 0;
+    bool created = m04 != 0;
+    return created;
 }
 
 // FUNCTION: STARFLEETOP 0x004c533a

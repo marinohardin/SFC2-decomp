@@ -71,6 +71,8 @@ extern float g_007961a8;
 extern float g_007959c8;
 extern float g_007977c0;
 
+// HYPOTHESIS: the exe loads both factors of the second product (fild, fld, fmulp); this one
+// multiplies by the integer in memory (fimul).
 // FUNCTION: STARFLEETOP 0x004df7d1
 void tHeavyDisruptorTube::vfunction124(int param_1)
 {

@@ -57,6 +57,7 @@ extern const float g_00855e54[];
 extern const float g_00855ea8;
 extern const float g_00855eac;
 
+// MATCH-ONLY: the jumps give VC6 one return of each value, in the original's order.
 // FUNCTION: STARFLEETOP 0x004d9bfd
 int tDisruptorTube::vfunction133()
 {
@@ -64,25 +65,29 @@ int tDisruptorTube::vfunction133()
 	if (fWeaponType == 27)
 	{
 		if (field_f4 >= g_00855ea8)
-			return 1;
+			goto L_outside;
+	L_inside:
+		return 0;
 	}
-	else if (field_fc == 1)
+	if (field_fc == 1)
 	{
-		if (field_f4 > g_00855eac)
-			return 1;
+		if (field_f4 <= g_00855eac)
+			goto L_inside;
 	}
-	else if (field_f4 > g_00855e54[fWeaponType])
-		return 1;
-	return 0;
+	else if (field_f4 <= g_00855e54[fWeaponType])
+		goto L_inside;
+L_outside:
+	return 1;
 }
 
+// HYPOTHESIS: the exe loads both factors of the second product (fild, fld, fmulp); this one
+// multiplies by the integer in memory (fimul).
 // FUNCTION: STARFLEETOP 0x004d9c60
 void tDisruptorTube::vfunction124(int param_1)
 {
 	float rest = (4 - param_1) * fMainWeaponPowerRequest;
 	fHolding = param_1;
 	// MATCH-ONLY: the product and the cast keep the member's address in a register for both reads.
-
 	vfunction71((float)param_1 * (float)(fMainWeaponPowerRequest * 1.0f));
 	field_34 = rest;
 }
