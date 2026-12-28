@@ -977,16 +977,16 @@ fn_005d9441_tree::iterator tObject_006e3c80::FUN_006e3c80(fn_005d9441_tree::iter
 	return (_Tr.FUN_005d9441(_P));
 }
 
-// HYPOTHESIS: a counted fn_006e0520_owner and a value, built the way a pair is; the class is
-// not known.
-class fn_006e3ca0_pair
-{
-public:
-	fn_006e3ca0_pair(const fn_006e0700_ref& first, const unsigned long& second);
+#include "unsorted/fn_006e3ca0_pair.h"
 
-	fn_006e0520_owner* m00;
-	unsigned long m04;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: takes the reference; inline.
 inline fn_006e0520_owner* fn_006e3ca0_addref(fn_006e0520_owner* owner)
