@@ -325,3 +325,44 @@ int fn_0075abec(int ch, FILE* stream)
 	}
 	return ch & 0xffff;
 }
+
+int fn_0074096a(int fd, void* dest, unsigned int size);
+
+// HYPOTHESIS: the descriptor table has blocks of 32 records, 36 bytes
+// apiece. The caller at 0x0075aacb expects the first wide character.
+// FUNCTION: STARFLEETOP 0x0075ad13
+unsigned int fn_0075ad13(FILE* stream)
+{
+	if (!(stream->_flag & 0x83) || (stream->_flag & 0x40))
+		return 0xffff;
+	if (stream->_flag & 2)
+	{
+		stream->_flag |= 0x20;
+		return 0xffff;
+	}
+	stream->_flag |= 1;
+	if (!(stream->_flag & 0x10c))
+		fn_0073c4e9(stream);
+	else
+		stream->_ptr = stream->_base;
+	stream->_cnt = fn_0074096a(stream->_file, stream->_base, stream->_bufsiz);
+	if (!stream->_cnt || stream->_cnt == 1 || stream->_cnt == -1)
+	{
+		stream->_flag |= stream->_cnt ? 0x20 : 0x10;
+		stream->_cnt = 0;
+		return 0xffff;
+	}
+	if (!(stream->_flag & 0x82))
+	{
+		int fd = stream->_file;
+		unsigned char* rec = fd != -1 ? g_00c81a20[fd >> 5] + (fd & 31) * 36 : g_0088f5c0;
+		if ((rec[4] & 0x82) == 0x82)
+			stream->_flag |= 0x2000;
+	}
+	if (stream->_bufsiz == 512 && (stream->_flag & 8) && !(stream->_flag & 0x400))
+		stream->_bufsiz = 4096;
+	stream->_cnt -= 2;
+	unsigned int value = *(unsigned short*)stream->_ptr;
+	stream->_ptr += 2;
+	return value;
+}
