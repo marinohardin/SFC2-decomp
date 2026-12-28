@@ -78,6 +78,10 @@ void fn_004792fa()
 	fn_004d3306( (long)g_0084973c );
 }
 
+// HYPOTHESIS: a global of this state at 0x00910b48; its name is not known.
+// FUNCTION: STARFLEETOP 0x00479311
+tState_Namespace_Race::tState_PersonalCampaignSetup g_00910b48;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.
 void fn_00479327();
 
