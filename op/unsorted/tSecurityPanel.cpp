@@ -20,6 +20,11 @@
 #include "unsorted/tVisGroup.h"
 #include "unsorted/tPushToggle.h"
 #include "Tiger/tstring.h"
+#include "unsorted/fn_00c7c120_Object.h"
+#include "unsorted/fn_0090be9c_type.h"
+
+// The names of the ship systems, by type.
+extern const char *g_0084fe98[];
 
 class fn_004d3ef7_object;
 
@@ -294,5 +299,88 @@ void tSecurityPanel::vfunction3( int *param_1 )
 	default:
 		tArea3Panel::vfunction3( param_1 );
 		break;
+	}
+}
+
+// HYPOTHESIS: an inline reader of the officer's list of raided systems, 0 past its end; the
+// original name is not known.
+inline tIndividualShipSystem *fn_inline_system( tSecurityOfficerSystem *officer, int i )
+{
+	return i < officer->field_d0 ? (tIndividualShipSystem *) officer->field_b0[i] : 0;
+}
+
+// HYPOTHESIS: the panel's periodic update: once per interval (rescheduled from the 0x0090be9c
+// rate, as tEngineeringPanel's update does) it follows the player's target and shows the
+// hit-and-run queue and the number of marines.
+// FUNCTION: STARFLEETOP 0x0048d485
+void tSecurityPanel::vfunction4()
+{
+	// HYPOTHESIS: the two names are held in locals set before the calls; with the members named at
+	// each use VC6 keeps the first address in ebx, where the original keeps the ship.
+	char *name = m_sz10;
+	char *form = m_sz50;
+	const double &now = g_00c7c120.fn_inline_28();
+	if( now - m_dc8 < 201234.0 )
+		return;
+
+	fn_0090be9c_type *rate = g_0090be9c;
+	m_dc8 = (double) rate->vfunction7() / (double) rate->field_20 * 109991.0 + now;
+
+	tObject_0042496f *ship = (tObject_0042496f *) g_008e1060.mGetPlayersControledEntity();
+	if( !ship )
+		return;
+
+	tObject_0042496f *target = (tObject_0042496f *) g_008e1060.fn_0042496f( ship->vfunction12() );
+	tSecurityOfficerSystem *officer = (tSecurityOfficerSystem *) ( (tShipSystems *) ship->field_0xad4 )->vfunction78();
+	if( target != m_p9c )
+	{
+		if( officer )
+			officer->field_d0 = 0;
+		fn_004d3306( (long) name );
+		fn_004d3306( (long) form );
+		m_p9c = target;
+		m_p90 = fn_0048a77a( target, 2, name, form, g_00916f54 );
+		if( m_p90 )
+			m_p90->vfunction41( (int) "OtherShip" );
+		if( g_00916f5c )
+		{
+			fn_004d3340( name );
+			fn_004d3340( form );
+		}
+		else
+		{
+			fn_004d3331( name );
+			fn_004d3331( form );
+		}
+	}
+
+	m_na0 = 0;
+	if( officer )
+	{
+		for( int i = 0; i < 8; i++ )
+		{
+			if( m_apa4[i] )
+			{
+				tIndividualShipSystem *system = fn_inline_system( officer, i );
+				if( system )
+				{
+					// HYPOTHESIS: slot 47 takes the name; tRepairBtn declares it with an int.
+					int type = system->vfunction13();
+					m_apa4[i]->vfunction48( (int) g_0084fe98[type] );
+					m_apa4[i]->vfunction51( system );
+					m_apa4[i]->vfunction49( false );
+					m_na0++;
+				}
+				else
+					m_apa4[i]->vfunction49( true );
+			}
+		}
+	}
+
+	if( m_p94 )
+	{
+		fn_004a9803_Object *marines = (fn_004a9803_Object *) ( (tShipSystems *) ship->field_0xad4 )->vfunction84();
+		if( marines )
+			m_p94->fn_004bf37f( marines->fn_004380e2( 1 ) );
 	}
 }

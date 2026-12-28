@@ -128,10 +128,10 @@ public:
 	void fn_004c3581(int n);
 
 	char m_pad04[0x30];
-	short m_s34;
-	short m_s36;
-	short m_s38;
-	short m_s3a;
+	tRect field_34;
+
+
+
 	char m_pad3c[0x104];
 	tObject_0048c1b5_wnd *m_p140;
 };
@@ -330,12 +330,13 @@ tFleetPanel::~tFleetPanel()
 	}
 }
 
-// HYPOTHESIS: the whole of tFleetPanel::vfunction2, which the analysis splits into its
-// exception prolog (0x0048c1ab, 10 bytes) and its body (0x0048c1b5, 409 bytes). Neither
-// address can claim it until the boundary is corrected: compiled whole, it is 415 bytes that
-// start with the prolog. Left unclaimed so the recovered body is kept. The strings are the
-// original's at 0x0084cc48 and 0x0084cbe4; the latter is the format of the sprintf of i + 1
-// into a 64-byte buffer.
+// The strings are the original's at 0x0084cc48 and 0x0084cbe4; the latter is the format of the
+// sprintf of i + 1 into a 64-byte buffer.
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0048c1ab
 void tFleetPanel::vfunction2()
 {
 	if (g_b0090e004)
@@ -351,22 +352,20 @@ void tFleetPanel::vfunction2()
 	int y;
 	int gap;
 	if (m_apLabel[0]) {
-		y = m_apLabel[0]->m_s36;
-		gap = m_apLabel[0]->m_s3a - m_apLabel[0]->m_s36;
-		if (gap < 0)
-			gap = 0;
+		y = m_apLabel[0]->field_34.top;
+		gap = m_apLabel[0]->field_34.mHeight();
 	} else {
 		y = 0;
 		gap = 0;
 	}
-	int bottom = (m_apButton[0] && m_apButton[0]->m_p140) ? m_apButton[0]->m_p140->m_s36 : 0;
+	int bottom = (m_apButton[0] && m_apButton[0]->m_p140) ? m_apButton[0]->m_p140->field_34.top : 0;
 	int step = (bottom - gap * 6 - y) / 5 + gap;
 
 	fn_004d3331("FCtrl_FormBG");
 	for (i = 0; i < 6; i++) {
 		if (m_apLabel[i]) {
 			if (step > 0) {
-				m_apLabel[i]->vfunction6(m_apLabel[i]->m_s34, y);
+				m_apLabel[i]->vfunction6(m_apLabel[i]->field_34.left, y);
 				y += step;
 			}
 			char buf[64];
@@ -381,12 +380,12 @@ void tFleetPanel::vfunction2()
 	for (i = 0; i < 6; i++)
 		fn_004d3331(g_apsz0084c5e0[i]);
 
-	m_p4c->m_s3a = m_apButton[0]->m_p140 ? m_apButton[0]->m_p140->m_s36 : 0;
+	m_p4c->field_34.bottom = m_apButton[0]->m_p140 ? m_apButton[0]->m_p140->field_34.top : 0;
 
 	if (m_pCharacter && m_apLabel[0] && m_apButton[0]) {
 		tObject_004b97cc_arg *pArg = &m_pCharacter->m_1f0;
-		pArg->m_n08 = m_apLabel[0]->m_s34;
-		pArg->m_n0c = m_apButton[0]->m_p140 ? m_apButton[0]->m_p140->m_s36 : 0;
+		pArg->m_n08 = m_apLabel[0]->field_34.left;
+		pArg->m_n0c = m_apButton[0]->m_p140 ? m_apButton[0]->m_p140->field_34.top : 0;
 		// HYPOTHESIS: the object is the tactical state (the symbol table places 0x004b97cc there).
 		((tState_Namespace_Tactical::tState_Tactical *)m_pCharacter)->fn_004b97cc((int *)pArg);
 	}
