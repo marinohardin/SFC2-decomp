@@ -38,7 +38,11 @@ public:
 	// slot 71 (offset 0x11c).
 	// HYPOTHESIS: slot 69 takes seven stack arguments (0x0041dccf, ret 0x1c) and passes the first
 	// six to tEntity_Weapon's vfunction67; the last is not read, so its type is not known.
+#ifdef TENTITY_ESG_SLOT69_TAKES_FLOAT	// MATCH-ONLY: 0x00418430 passes a float last; the claimed body (0x0041dccf) does not read it
+	virtual char vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, float a7);
+#else
 	virtual char vfunction70(int a1, int a2, int a3, char a4, int *a5, char a6, int a7);
+#endif
 	virtual void vfunction71();
 	virtual void vfunction72();
 
