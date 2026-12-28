@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006EC000.cpp
 // Functions: 0x006ec1c0 to 0x006ecf80, 16 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here

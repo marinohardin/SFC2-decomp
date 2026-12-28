@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006D1000.cpp
 // Functions: 0x006d1030 to 0x006d1fa0, 33 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
@@ -48,8 +48,6 @@ namespace WONAPI { class AsyncSocket
 }
 
 // Keeps the received bytes as the message and passes it to the socket.
-// HYPOTHESIS: not exact: the original copies this to ebx after the push of the first call's
-// argument, this before it.
 // FUNCTION: STARFLEETOP 0x006d1030
 int WONAPI::RecvMsgOp::fn_006d1030()
 {

@@ -30,7 +30,9 @@ toolchain/build-image.sh          # tags sfcop-msvc6:latest
 
 - `Dockerfile` builds wibo from a pinned `main` commit (`74517de`, 2026-11-02, after PR #141
   added `lstrcmpiW` for `link.exe`) and unpacks the decomp.me compiler tarballs `msvc6.4`
-  (VC6 SP4) and `msvc6.5` (SP5) into `/opt/msvc6.4` and `/opt/msvc6.5`, checksum-pinned.
+  (VC6 SP4), `msvc6.5` (SP5) and `msvc6.5pp` (SP5 with the Processor Pack) into `/opt/msvc6.4`,
+  `/opt/msvc6.5` and `/opt/msvc6.5pp`, checksum-pinned. The label `sfcop.compilers` names them;
+  `scripts/setup.sh` rebuilds an image whose label lacks one.
 - The image is **linux/386** with the i686 wibo build. Docker Desktop's Rosetta cannot run the
   x86_64 wibo (`rosetta error: invalid gdt selector index 4`: wibo switches to a 32-bit code
   segment, which Rosetta for Linux does not support), so the image runs under QEMU i386. A
@@ -64,7 +66,7 @@ MSVC_VERSION=6.5 /path/to/SFCOP-decomp/toolchain/bin/cl ...                  # S
 
 Environment:
 
-- `MSVC_VERSION`: `6.4` (default) or `6.5`.
+- `MSVC_VERSION`: `6.4` (default), `6.5` or `6.5pp` (the network library's, `calibration/network_library.md`).
 - `MSVC_EXTRA_INCLUDE`: `;`-separated dirs put before the compiler's own `INCLUDE`.
 - `SFCOP_MSVC_MOUNTS`: `host:container;...` extra bind mounts. wibo maps `C:\x` to `/x`, so a
   mount at `/Projects/...` lets a file be compiled under its original `C:\Projects\...` path.
@@ -96,7 +98,7 @@ Limits:
 ## Native compiler (macOS)
 
 ```sh
-toolchain/fetch-native.sh         # tools/wibo/1.2.0/wibo-macos, tools/msvc6/msvc6.4 and 6.5
+toolchain/fetch-native.sh         # tools/wibo/1.2.0/wibo-macos, tools/msvc6/msvc6.4, 6.5 and 6.5pp
 toolchain/bin/cl-native /nologo /c /MT /GR /GX /O1 foo.cpp
 ```
 

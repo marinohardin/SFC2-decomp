@@ -45,7 +45,10 @@ echo "setup: checking the install against analysis/results/retail_hashes.sha256"
 (cd reference && grep -E "  installed game/.*(StarFleetOP\.exe|OP API - R2\.1/)" "$repo/analysis/results/retail_hashes.sha256" \
     | shasum -a 256 -c --quiet -) || fail "files differ from 2.5.5.2: reinstall and patch to 2.5.5.2"
 
-if docker image inspect "${SFCOP_MSVC_IMAGE:-sfcop-msvc6:latest}" >/dev/null 2>&1; then
+# An image from before a compiler was added lacks it: its label lists the ones it holds.
+compilers=$(docker image inspect -f '{{index .Config.Labels "sfcop.compilers"}}' \
+    "${SFCOP_MSVC_IMAGE:-sfcop-msvc6:latest}" 2>/dev/null || true)
+if [ "$compilers" = "6.4 6.5 6.5pp" ]; then
     echo "setup: the VC6 image is present"
 else
     echo "setup: building the VC6 image (downloads the compiler; a few minutes)"

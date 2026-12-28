@@ -1,6 +1,6 @@
 #!/bin/sh
 # In-container entry point: msvc <cl|link|lib|dumpbin|editbin> [args...]
-# MSVC_VERSION selects /opt/msvc$MSVC_VERSION (6.4 = VC6 SP4, 6.5 = SP5).
+# MSVC_VERSION selects /opt/msvc$MSVC_VERSION (6.4 = VC6 SP4, 6.5 = SP5, 6.5pp = SP5 with the Processor Pack).
 # Unix paths in arguments work as-is; wibo maps Z:\x and /x to the same file.
 set -e
 tool=$1

@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006D7000.cpp
 // Functions: 0x006d7100 to 0x006d7fd0, 18 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
@@ -78,8 +78,6 @@ int fn_006d7360_owner::fn_006d7380()
 }
 
 // The time left before the expiry, less the margin of +0x1c0; nothing once that has passed.
-// HYPOTHESIS: not exact: the original pushes the argument of its first call before it moves this
-// into edi; here the two instructions are the other way round.
 // FUNCTION: STARFLEETOP 0x006d73b0
 int fn_006d7360_owner::fn_006d73b0()
 {
@@ -254,8 +252,6 @@ void fn_006d7fc0_owner::fn_006d7fc0()
 
 // Names the object, after clearing its flag.
 // HYPOTHESIS: 0x006d7fc0 is a member of this class; the cast calls it where it is claimed.
-// HYPOTHESIS: not exact: one instruction. Before the copy the original tests the source's buffer
-// against itself (test esi, esi); here it is compared with the zero that edi still holds.
 // FUNCTION: STARFLEETOP 0x006d7fd0
 void fn_0046de28_object::fn_006d7fd0( const std::string& name )
 {

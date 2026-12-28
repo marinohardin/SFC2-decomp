@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E6000.cpp
 // Functions: 0x006e6050 to 0x006e6ba0, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006CF290_TEXT_MEMBERS
 #define WONAPI_SOCKETOP_DTOR_DECLARED

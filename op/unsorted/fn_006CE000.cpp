@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006CE000.cpp
 // Functions: 0x006ce010 to 0x006cefc0, 22 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <winsock2.h>
 #include <string.h>
@@ -110,9 +110,6 @@ public:
 
 // HYPOTHESIS: connects to the address and gives the operation's result. The operation
 // (WONAPI::AsyncOp) and fn_006e0520_owner are one class under two names.
-// HYPOTHESIS: not exact: the original pushes the operation's size before it copies this to esi,
-// VC6 here after, as at 0x006d3b10. The same with this in a local, with the constructor's
-// parameters the other way round, with an inline operator new of the class and with *this in a reference.
 // FUNCTION: STARFLEETOP 0x006ceb80
 int fn_006ceb80_owner::fn_006ceb80(const fn_006cf290_object& address, int a2)
 {
@@ -122,7 +119,6 @@ int fn_006ceb80_owner::fn_006ceb80(const fn_006cf290_object& address, int a2)
 }
 
 // HYPOTHESIS: sends the data and gives the operation's result.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006ceb80. The same with the run in an inline helper.
 // FUNCTION: STARFLEETOP 0x006cec70
 int fn_006ceb80_owner::fn_006cec70(fn_0046de63_object* data, int a2)
 {
@@ -148,8 +144,6 @@ WONAPI::SmartPtr< fn_0046de63_Object > fn_006ced70_owner::fn_006ced70()
 }
 
 // HYPOTHESIS: sends the data as a message and gives the operation's result.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006ceb80. The
-// same with operator new declared throw() and with the operation in a local before the reference.
 // FUNCTION: STARFLEETOP 0x006cedb0
 int fn_006ceb80_owner::fn_006cedb0(fn_0046de63_object* data, int a2)
 {
@@ -159,7 +153,6 @@ int fn_006ceb80_owner::fn_006cedb0(fn_0046de63_object* data, int a2)
 }
 
 // HYPOTHESIS: receives a message into data and gives the operation's result.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0. The same with *this in a reference to its base.
 // FUNCTION: STARFLEETOP 0x006cee90
 int fn_006ceb80_owner::fn_006cee90(fn_006cee90_ref& data, int a2)
 {
@@ -170,9 +163,6 @@ int fn_006ceb80_owner::fn_006cee90(fn_006cee90_ref& data, int a2)
 }
 
 // HYPOTHESIS: as 0x006cee90, with the operation RecvCRMsgOp, which fn_006ced70_owner is.
-// HYPOTHESIS: not exact: the size is pushed before this goes to edi, here after, as 0x006cedb0. The
-// same with operator new and the constructor apart, with this from an inline member or read only after
-// the new, as a volatile member, as a __fastcall function, and with <iostream> included first.
 // FUNCTION: STARFLEETOP 0x006cefc0
 int fn_006ceb80_owner::fn_006cefc0(fn_006cefc0_ref& data, int a2)
 {

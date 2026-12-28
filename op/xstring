@@ -834,6 +834,11 @@ private:
 	// Room for _N characters; false when the string is then empty. _Trim lets a large buffer go.
 	// MATCH-ONLY: left without its body where XSTRING_OUT_OF_LINE_GROW is defined, for the units that
 	// call the game's copy (0x00403dae) and must emit none of their own.
+#ifdef XSTRING_FN_005DA180	// MATCH-ONLY: 0x005da180 by its claimed name, for the unit whose byte strings call it
+public:
+	bool fn_005da180( unsigned int _N, bool _Trim );
+private:
+#endif
 #ifdef XSTRING_OUT_OF_LINE_GROW
 	bool _Grow( size_type _N, bool _Trim = false );
 #else

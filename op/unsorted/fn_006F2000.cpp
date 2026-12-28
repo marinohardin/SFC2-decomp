@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006F2000.cpp
 // Functions: 0x006f20b0 to 0x006f2860, 52 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #define FN_005DA180_STRING_COPY_CONSTRUCTOR	// MATCH-ONLY: for 0x006f20b0
@@ -73,8 +73,6 @@ public:
 };
 
 // Makes a string of the number's eight bytes, low byte first.
-// HYPOTHESIS: not exact in the order of three instructions: before the call to __allshr the original
-// loads the shift count last, this body first.
 // FUNCTION: STARFLEETOP 0x006f20b0
 std::basic_string<char> fn_006f1ae0_object::fn_006f20b0( __int64 value )
 {
@@ -120,7 +118,6 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::bas
 	return (*this);
 }
 
-// HYPOTHESIS: not exact; the original ends in a jump to 0x006ce010, this body in a call and a return.
 // FUNCTION: STARFLEETOP 0x006f2560
 void fn_006f2560_object::fn_006f2560()
 {

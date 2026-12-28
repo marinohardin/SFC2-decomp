@@ -1,9 +1,10 @@
 // Unit:      unsorted/fn_006DA000.cpp
 // Functions: 0x006da080 to 0x006daf10, 13 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_FN_005DA180
 #define XSTRING_OUT_OF_LINE_TIDY	// MATCH-ONLY: _Tidy of basic_string is called, never emitted here
 // MATCH-ONLY: here VC6 writes out the epilogue at each return in the first function of the file, and
 // shares one in the later ones, as the original's 0x006da080 does. The stream initializer that this
@@ -38,6 +39,12 @@ template<> __forceinline void std::basic_string<unsigned char>::_Tidy( bool _Bui
 		fn_006da2e0_release( reinterpret_cast< std::string* >( this ) );
 	else
 		_Ptr = 0, _Len = 0, _Res = 0;
+}
+
+// MATCH-ONLY: _Grow is shared between the two kinds of string too.
+template<> __forceinline bool std::basic_string<unsigned char>::_Grow( size_type _N, bool _Trim )
+{
+	return reinterpret_cast< std::string* >( this )->fn_005da180( _N, _Trim );
 }
 
 // MATCH-ONLY: the byte string's traits' copy and _Eos, by the copies 0x006da2e0 calls; VC6 expands the
@@ -149,9 +156,6 @@ int fn_006d9a90_object::fn_006da080( fn_006e19b0_object& reader )
 }
 
 // The keyed object's implicit copy constructor, which 0x006da080 above calls for the session's argument.
-// HYPOTHESIS: not exact in two places, both in the first string's assign: where the length is cut to
-// npos the original loads -1 into eax and stores that, here it is stored and read back; and the
-// source's pointer is read off the object's address there, here off the string's.
 // FUNCTION: STARFLEETOP 0x006da2e0 ??0fn_006ed560_object@@QAE@ABV0@@Z
 
 #include "unsorted/WONAPI__SocketOp.h"

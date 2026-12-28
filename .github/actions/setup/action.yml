@@ -46,7 +46,7 @@ runs:
         sys.path.insert(0, ".")
         from harness.lib import paths
         t = os.environ.get("SFCOP_TOOLS") or paths.TOOLS
-        need = [paths.wibo(t)] + [os.path.join(t, "msvc6", "msvc" + v, "Bin", "CL.EXE") for v in ("6.4", "6.5")]
+        need = [paths.wibo(t)] + [os.path.join(t, "msvc6", "msvc" + v, "Bin", "CL.EXE") for v in paths.COMPILERS]
         gone = [n for n in need if not os.path.exists(n)]
         if gone:
             print("the native compiler is not installed on this runner; missing:", *gone, sep="\n  ")
