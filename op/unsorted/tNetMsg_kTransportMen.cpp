@@ -188,6 +188,8 @@ void tTransporterSystem::fn_00456276()
 					int state = fn_00456f83( target, own, &shield );
 					if ( state != 0 && state != 1 )
 					{
+						// HYPOTHESIS: the two calls are the same; the original tests the state and
+						// does not use the result.
 						if ( state < 0 )
 							g_0084b47c->vfunction7( 0x73, -1 );
 						else
@@ -228,7 +230,10 @@ void tTransporterSystem::fn_00456276()
 				if ( order == 6 )
 					own->fn_004102d9( 0x10000, field_c0, target->fID, own->fID, 0 );
 				else if ( order == 5 )
+				{
 					own->fn_004102d9( 0x10000, field_c0, own->fID, target->fID, 0 );
+					return;	// MATCH-ONLY: makes the compiler keep the first call's code for both
+				}
 			}
 		}
 		else
