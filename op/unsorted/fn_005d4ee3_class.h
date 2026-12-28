@@ -60,6 +60,15 @@ public:
 	int fn_005d5984();
 	// HYPOTHESIS: 0x0046d4d2 passes no argument and ignores any result.
 	void fn_005d5b53();
+#if defined( fn_005d4ee3_class_WITH_MESSAGES )
+	// MATCH-ONLY: only unsorted/tState_MetaLogon.cpp sets the switch: more declarations swap two
+	// register loads in 0x005d6617.
+	// HYPOTHESIS: 0x0046e178 compares the result with 100000 and 0; the two texts are the messages of
+	// the system and of the game that it shows.
+	int fn_005d5c7b();
+	std::string fn_005d5ee2();
+	std::string fn_005d5f4b();
+#endif
 
 	// MATCH-ONLY: unsorted/fn_005D6000.cpp, which sets the switch and uses no member, sees the bytes
 	// without their members: more declarations swap two register loads in 0x005d6617.

@@ -169,7 +169,7 @@ public:
 	long			field_0x1290;
 	// HYPOTHESIS: 0x0048224d gives it to the control 0x10027.
 	long			field_0x1294;
-	char			fUnknown_1298[0x4];
+	long			field_0x1298;	// HYPOTHESIS: bits 3 and up mark the values 0x00480ba3 skips.
 	unsigned char	field_0x129c;
 	char			fUnknown_129d[0x3];
 	// HYPOTHESIS: 0x0047fa30 clears these two; their meanings are not known.

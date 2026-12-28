@@ -19,6 +19,7 @@ public:
 	virtual void fn_vtbl_1C();
 	virtual void fn_vtbl_20( const char *section, const char *key, const char *def, char *buffer,
 		int size );
+	virtual void fn_vtbl_24( const char *section, const char *key, const char *value );	// HYPOTHESIS: writes a string
 };
 
 #endif	// c_008cc580_h

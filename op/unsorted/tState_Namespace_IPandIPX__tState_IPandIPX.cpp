@@ -19,11 +19,16 @@
 #include "unsorted/tObject_0090b730.h"
 #include "unsorted/C_0060e11e.h"
 #include "unsorted/fn_00432f3b_owner.h"
+#include "unsorted/fn_00462b0d_elem.h"
 #include "unsorted/fn_00465a67_node.h"
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 
 C_0060e11e *fn_0060e11e();
 const char *fn_0060e0cf( short aIndex );
 void fn_004d32ef( long arg1, long arg2, long arg3 );
+void fn_004cbd87( const char *spec, int index, tString &result );
+void fn_004cbdae( const char *spec, int index, const char *name, const tString &value, tString &result );
+void fn_004cbe85( const char *spec, int index, const char *name, long value, tString &result );
 
 // HYPOTHESIS: six pairs of control names and two value names.
 extern const char *g_00849238[];
@@ -102,7 +107,9 @@ public:
 	tValueI<tString>	field_0x50;
 	// HYPOTHESIS: the string assigned "" in vfunction2, followed by a gap and the timer.
 	tString				field_0x90;
-	char				fUnknown_00b8[8];
+	// HYPOTHESIS: two numbers of the selected session's record, which 0x0047435f copies.
+	int					field_0xb8;
+	int					field_0xbc;
 	int					field_0xc0;
 	bool				field_0xc4;
 	bool				field_0xc5;
@@ -343,6 +350,103 @@ void tState_IPandIPX::fn_00474222()
 	((tEntityMgr &) gObject_008e1060).mSetPlayerNumber( gNetControl.fn_00431c79() );
 	gObject_008e1060.fField00[0x14] = 0;
 	fn_00469e0c( g_00849210 );
+}
+
+// It keeps two numbers of the selected session from its record and, once per selection, shows the
+// session's settings and its map.
+// FUNCTION: STARFLEETOP 0x0047435f
+void tState_IPandIPX::fn_0047435f( int param_1 )
+{
+	field_0xb8 = 0;
+	field_0xbc = 0;
+	tString address( field_0x90 );
+	char *name = 0;
+	if (address.mStrLen() > 0)
+		name = address.mCharStr( 0 );
+	if (!name)
+	{
+		tString empty( "" );
+		field_0x50 = empty;
+		return;
+	}
+	if (!param_1)
+	{
+		bool ready;
+		param_1 = gNetControl.fn_00432cce( &ready, 0 );
+		if (!ready)
+		{
+			gNetControl.fn_00433c46();
+			fn_00469e0c( g_00849208 );
+			return;
+		}
+	}
+	for (fn_00465a67_node *node = (fn_00465a67_node *)param_1; node; node = node->next)
+	{
+		if (strcmp( node->name, name ) == 0)
+		{
+			field_0xb8 = node->field_0xdc;
+			field_0xbc = node->field_0xde;
+		}
+	}
+	bool found = gNetControl.fn_00433ca0( &field_0x138, name );
+	if (field_0x130 && found && field_0x138.m_0)
+	{
+		tString text;
+		fn_004cbd87( "SessionInfo", 0, text );
+		field_0x0d0.fn_0046b731();
+		if (fn_0060e0cf( field_0x138.m_0 ))
+		{
+			C_0060e11e *script = fn_0060e11e();
+			if (!script)
+				return;
+			fn_00462b0d_elem *map = &(*(std::vector<fn_00462b0d_elem> *)script->m_8c)[field_0x138.m_2];
+			fn_004747b7( field_0x138.m_2 );
+			field_0xc5 = field_0x138.m_8 == (char)gObject_0090b730.fn_0060ca7d();
+			tString line;
+			if (!field_0xc5)
+			{
+				fn_004cbd87( "SessionInfo", 6, line );
+				text = line;
+				text += "\n";
+				tString warning;
+				fn_004cbd87( "GameVerWarning", field_0x138.m_8 > (char)gObject_0090b730.fn_0060ca7d(), warning );
+				text += warning;
+				text += "\n";
+				text += "\n";
+			}
+			{
+				tString scenario( ((const std::string *)script->m_14)->c_str() );
+				fn_004cbdae( "SessionInfo", 1, "scenario", scenario, line );
+			}
+			if (!field_0xc5)
+				text += line;
+			else
+				text = line;
+			text += "\n";
+			// MATCH-ONLY: the exe shares the getter 0x0055e877 between classes; here it returns a
+			// std::string of the script's element.
+			{
+				tString name( (const std::string &)((const nStoredProcedureArguments::tGetCharactersRequest *)map)->fn_0055e877() );
+				fn_004cbdae( "SessionInfo", 2, "map", name, line );
+			}
+			text += line;
+			text += "\n";
+			if (field_0xc5)
+				text += "\n";
+			fn_004cbe85( "SessionInfo", 3, "speed", field_0x138.m_3, line );
+			text += line;
+			text += "\n";
+			tString era;
+			fn_004cbd87( "GameEra", field_0x138.m_4, era );
+			fn_004cbdae( "SessionInfo", 4, "tech", era, line );
+			text += line;
+			text += "\n";
+			fn_004cbe85( "SessionInfo", 5, "bpv", field_0x138.m_6, line );
+			text += line;
+		}
+		field_0x50 = text;
+		field_0x130 = false;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004747b7

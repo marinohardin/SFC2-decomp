@@ -28,12 +28,12 @@ extern const char *g_0084d190;
 // HYPOTHESIS: the names of the buttons in field_18 and field_38.
 extern const char *g_0084d1fc[8];
 extern const char *g_0084d21c[8];
+// HYPOTHESIS: a string for each kind of shuttle, by the values of field_58 and field_98.
+extern const char *g_0084d23c[9];
 // HYPOTHESIS: a global handed to fn_004d3232 as its third argument (as tShieldsPanel's g_00917098).
 extern long g_0091709c;
 
 #include "unsorted/tShuttlePanel.h"
-
-
 
 
 
@@ -81,6 +81,212 @@ tShuttlePanel::tShuttlePanel( tShuttleBaySystem *system )
 		g_0092df0c = (fn_004bf152_owner *)field_14;
 	}
 	field_d8 = 0;
+}
+
+// Fills field_18 and field_38 from the shuttle bay, eight entries each, and keeps the selection on
+// the same kind of shuttle.
+// HYPOTHESIS: not exact: the original adds n first in the sum compared with 8, this build adds it
+// last, and num2 and the loop counters after it swap ecx and edx.
+// FUNCTION: STARFLEETOP 0x00492858
+void tShuttlePanel::fn_00492858()
+{
+	int i;
+	int count = 0;
+	for( i = 0; i < 8; i++ )
+	{
+		if( field_b8[i] >= 0 )
+			count++;
+	}
+	if( field_d8 != count )
+		field_14->fn_004bf1d1();
+	field_d8 = count;
+
+	int selected = fn_004d3551( (long)"A6_SHUTTLE", (long)"mShuttleSlots" );
+	int kind;
+	if( selected <= 0 )
+		kind = -1;
+	else if( selected < 9 )
+	{
+		kind = field_58[selected - 1];
+		if( kind == field_58[selected - 2] )
+		{
+			int j = selected - 2;
+			do
+				j--;
+			while( kind == field_58[j] );
+		}
+	}
+	else if( selected < 19 )
+		kind = field_98[selected - 9];
+
+	tShuttleBaySystem *bay = (tShuttleBaySystem *)field_04;
+	int n = 0;
+	int num0 = 0;
+	int num2 = 0;
+	int num3 = 0;
+	int num1 = 0;
+	int num4 = 0;
+	if( bay )
+	{
+		num0 = bay->vfunction104();
+		num2 = bay->vfunction107();
+		num3 = bay->vfunction108();
+		num1 = bay->vfunction109();
+		num4 = bay->vfunction127();
+	}
+	for( i = 0; i < 8; i++ )
+	{
+		field_58[i] = -1;
+		field_78[i] = -1;
+		field_98[i] = -1;
+		field_b8[i] = -1;
+	}
+
+	// The first entry of each kind.
+	int first[9];
+	first[5] = 0;
+	first[6] = 0;
+	first[7] = 0;
+	first[8] = 0;
+	for( i = 0; i < 4; i++ )
+	{
+		if( bay && bay->vfunction134( i ) )
+		{
+			first[5 + i] = n;
+			field_78[n] = i;
+			field_58[n] = bay->vfunction110( i ) + 4;
+			n++;
+		}
+	}
+
+	if( n + num0 + num2 + num3 + num1 + num4 > 8 )
+	{
+		int left = 8 - n;
+		if( num2 > 0 )
+			left--;
+		if( num3 > 0 )
+			left--;
+		if( num1 > 0 )
+			left--;
+		if( num4 > 0 )
+			left--;
+		if( num0 > left )
+			num0 = left;
+		left -= num0;
+		if( num2 > 0 )
+			left++;
+		if( num2 > left )
+			num2 = left;
+		left -= num2;
+		if( num3 > 0 )
+			left++;
+		if( num3 > left )
+			num3 = left;
+		left -= num3;
+		if( num1 > 0 )
+			left++;
+		if( num1 > left )
+			num1 = left;
+		left -= num1;
+		if( num4 > 0 )
+			left++;
+		if( num4 > left )
+			num4 = left;
+	}
+
+	first[0] = num0 > 0 ? n : 0;
+	for( i = 0; i < num0 && n < 8; i++ )
+		field_58[n++] = 0;
+	first[2] = num2 > 0 ? n : 0;
+	for( i = 0; i < num2 && n < 8; i++ )
+		field_58[n++] = 2;
+	first[3] = num3 > 0 ? n : 0;
+	for( i = 0; i < num3 && n < 8; i++ )
+		field_58[n++] = 3;
+	first[1] = num1 > 0 ? n : 0;
+	for( i = 0; i < num1 && n < 8; i++ )
+		field_58[n++] = 1;
+	for( i = 0; i < num4 && n < 8; i++ )
+		field_58[n++] = 4;
+	for( ; n < 8; n++ )
+		field_58[n] = -1;
+
+	int out = 0;
+	for( i = 0; i < 4; i++ )
+	{
+		if( bay->vfunction116( i ) )
+		{
+			first[5 + i] = out + 8;
+			field_b8[out] = i;
+			field_98[out] = bay->vfunction110( i ) + 4;
+			out++;
+		}
+	}
+	first[4] = out + 8;
+	for( i = 0; i < 32 && out < 8; i++ )
+	{
+		if( bay->vfunction117( i ) )
+		{
+			field_b8[out] = i;
+			field_98[out] = 0;
+			out++;
+		}
+	}
+	if( first[4] == out + 8 )
+		first[4] = 0;
+
+	if( field_14 )
+	{
+		field_14->fn_004bf1d1();
+		for( i = 0; i < 8; i++ )
+		{
+			if( field_18[i] )
+			{
+				if( field_58[i] >= 0 )
+				{
+					field_18[i]->vfunction48( (int)g_0084d23c[field_58[i]] );
+					if( field_58[i] >= 5 )
+						field_18[i]->fn_inline_setItem( bay, field_78[i] + 5 );
+					else
+						field_18[i]->fn_inline_setItem( bay, field_58[i] );
+					field_18[i]->field_180 = 0;
+				}
+				else
+				{
+					field_18[i]->vfunction49( true );
+					field_18[i]->fn_inline_setItem( 0, field_58[i] );
+				}
+				field_18[i]->fn_0045f4c2();
+			}
+			if( field_38[i] )
+			{
+				if( field_98[i] >= 0 )
+				{
+					field_38[i]->vfunction48( (int)g_0084d23c[field_98[i]] );
+					field_38[i]->fn_inline_setItem( bay, field_98[i] );
+					field_38[i]->field_180 = 1;
+				}
+				else
+				{
+					field_38[i]->vfunction49( true );
+					field_38[i]->fn_inline_setItem( bay, field_98[i] );
+				}
+				field_38[i]->fn_0045f4c2();
+			}
+		}
+		if( selected > 8 )
+		{
+			if( field_98[selected - 9] != kind )
+				selected = first[kind] + 1;
+		}
+		else if( selected > 0 )
+		{
+			if( field_58[selected - 1] != kind )
+				selected = first[kind] + 1;
+		}
+		if( selected > 0 )
+			field_14->vfunction41( selected );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0049283c
