@@ -32,3 +32,29 @@ const int* fn_007360e6(const int* info, int depth, int state, unsigned int* firs
 		fn_0073c18b();
 	return map + 5 * i;
 }
+
+extern int g_0088eddc;
+extern const unsigned short* g_0088ebd0;
+int fn_0073a6d1(int value, int mask);
+
+// HYPOTHESIS: 0x007364aa consumes a signed decimal value.
+// FUNCTION: STARFLEETOP 0x0073641f
+long fn_0073641f(const char* text)
+{
+	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)*text, 8)
+		: g_0088ebd0[(unsigned char)*text] & 8)
+		++text;
+	int c = (unsigned char)*text++;
+	int sign = c;
+	if (c == '-' || c == '+')
+		c = (unsigned char)*text++;
+	long value = 0;
+	while (g_0088eddc > 1 ? fn_0073a6d1(c, 4) : g_0088ebd0[c] & 4)
+	{
+		value = value * 10 + c - '0';
+		c = (unsigned char)*text++;
+	}
+	if (sign == '-')
+		return -value;
+	return value;
+}
