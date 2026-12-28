@@ -88,29 +88,21 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004be274	FUN_004be274	unsorted/fn_004BE000.cpp	structural	91.831	11	0	
 0x004be8f0	FUN_004be8f0	unsorted/fn_004BE773.cpp	structural	92.174	4	0	
 0x004c4d90	tHelpMgr_SFC::~tHelpMgr_SFC	unsorted/tHelpMgr_SFC.cpp	structural	80.000	6	0	
-0x004c5328	tHelpWinMgr_SFC::vfunction2	unsorted/tHelpWinMgr_SFC.cpp	structural	24.375	7	0	
-0x004c5615	FUN_004c5615	unsorted/fn_004C5000.cpp	structural	64.672	37	0	
 0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004d0a97	tSFCPlayer::vfunction37	unsorted/tSFCPlayer.cpp	structural	64.615	12	0	
 0x004d0f61	tSFCPlayer::vfunction71	unsorted/tSFCPlayer.cpp	structural	97.727	3	0	
-0x004d9bfd	tDisruptorTube::vfunction133	unsorted/tDisruptorTube.cpp	structural	37.262	30	0	
 0x004d9c60	tDisruptorTube::vfunction124	unsorted/tDisruptorTube.cpp	structural	94.286	2	0	
 0x004dc8d0	tESG2::vfunction114	unsorted/tESG2.cpp	stack	99.852	2	0	
 0x004df200	tFusionCannon::vfunction133	unsorted/fn_004DF000.cpp	structural	83.875	14	0	
 0x004df7d1	tHeavyDisruptorTube::vfunction124	unsorted/tHeavyDisruptorTube.cpp	structural	94.286	2	0	
-0x004e04e2	tHeavyPhotonTube::vfunction142	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
-0x004e0534	tHeavyPhotonTube::vfunction143	unsorted/tHeavyPhotonTube.cpp	structural	63.519	12	0	
-0x004e0c03	tHellbore::vfunction114	unsorted/tHellbore.cpp	structural	26.183	82	0	
+0x004e0ea5	FUN_004e0ea5	unsorted/tHellbore.cpp	structural	85.667	33	0	
+0x004e181f	FUN_004e181f	unsorted/tMaulerBeam.cpp	structural	84.331	27	0	
 0x004e24b0	tPhaserBank::vfunction135	unsorted/tPhaserBank.cpp	structural	94.143	5	0	
 0x004e572e	tPhaserXBank::vfunction135	unsorted/tPhaserXBank.cpp	structural	94.143	5	0	
-0x004e6b9f	tPhotonTube::vfunction142	unsorted/tPhotonTube.cpp	structural	68.269	10	0	
 0x004e72fd	tPlasmaLauncher::vfunction39	unsorted/tPlasmaLauncher.cpp	registers	99.881	6	0	
 0x004e82f0	tPlasmaLauncher::vfunction124	unsorted/tPlasmaLauncher.cpp	structural	93.060	6	0	
-0x004e9ecb	tPlasmaDRackTube::vfunction39	unsorted/tPlasmaDRackTube.cpp	structural	76.167	130	0	
-0x004ea775	tPPD::vfunction133	unsorted/tPPD.cpp	structural	25.814	35	0	
 0x004ef881	FUN_004ef881	unsorted/tFx_Drone.cpp	structural	89.628	32	0	
-0x004f0f3d	tFx_ESG::vfunction2	unsorted/tFx_ESG.cpp	structural	18.430	1552	0	
 0x00503354	FUN_00503354	unsorted/fn_00503000.cpp	structural	99.783	2	0	
 0x005088f7	tNebula_Global::scalar_deleting_destructor	unsorted/tNebula_Global.cpp	structural	7.778	19	0	
 0x005096a9	FUN_005096a9	unsorted/fn_00509000.cpp	order	94.872	2	0	
@@ -170,23 +162,22 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0057a4ab	FUN_0057a4ab	unsorted/fn_0057A000.cpp	structural	64.000	27	0	
 0x0057efe0	FUN_0057efe0	Meta/Servers/Mission/AsynchMissionProcedures/TaskAssignTeams.cpp	structural	90.931	96	0	
 0x005802a7	FUN_005802a7	Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.cpp	registers	99.973	1	0	
-0x0058a589	FUN_0058a589	unsorted/fn_0058A522.cpp	structural	78.217	39	0	
 0x005995c8	FUN_005995c8	unsorted/fn_00599000.cpp	reference-only	99.952	2	3	evidence: the source names the table's symbol at 0x004296c8, 0x005d8703 and the scorer knows it elsewhere
 0x00599af1	FUN_00599af1	unsorted/fn_00599000.cpp	structural	95.185	3	0	
 0x0059a1cf	FUN_0059a1cf	unsorted/fn_0059A000.cpp	structural	20.588	17	0	
 0x0059e496	FUN_0059e496	Meta/Servers/Score/AsyncScoreProcedures/AsyncScoreProcedures_MissionComplete.cpp	structural	61.333	58	0	
 0x0059f653	FUN_0059f653	unsorted/fn_0059F000.cpp	order	95.714	3	0	
 0x0059f77e	nSwitch::tRequestWithResponse::scalar_deleting_destructor	unsorted/nSwitch__tRequestWithResponse.cpp	structural	74.286	4	0	
-0x005a4eac	FUN_005a4eac	unsorted/fn_005A4EAC.cpp	structural	77.893	49	0	
 0x005a768d	FUN_005a768d	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	structural	21.462	12	0	
 0x005a7924	FUN_005a7924	Meta/Servers/Economy/AsyncEconomyProcedures/AsyncEconomyProcedures_TurnBreakProcedure.cpp	structural	99.463	20	0	
 0x005acf64	nStoredProcedureArguments::tMetaMapDescRequest::tResponse::tResponse	unsorted/fn_005ACD98.cpp	structural	62.434	71	0	
-0x005b113c	FUN_005b113c	unsorted/fn_005B1000.cpp	structural	74.240	58	0	
-0x005b46d2	FUN_005b46d2	unsorted/nAsyncMapProcedures__tTurnBreak.cpp	structural	89.629	12	0	
+0x005aec54	FUN_005aec54	unsorted/fn_005AEC10.cpp	structural	97.381	16	0	
 0x005b6f8a	FUN_005b6f8a	unsorted/fn_005B6F8A.cpp	reference-only	99.980	1	1	
 0x005b8bb0	FUN_005b8bb0	unsorted/fn_005B8000.cpp	stack	99.693	30	0	
 0x005b8e01	FUN_005b8e01	Meta/Servers/Map/MapCtlrS.cpp	stack	99.868	15	0	
-0x005b9549	FUN_005b9549	Meta/Servers/Map/MapCtlrS.cpp	structural	93.594	6	0	
+0x005b9f79	FUN_005b9f79	Meta/Servers/Map/MapCtlrS.cpp	structural	57.443	287	0	
+0x005ba488	FUN_005ba488	Meta/Servers/Map/MapCtlrS.cpp	structural	63.879	48	0	
+0x005ba77c	FUN_005ba77c	Meta/Servers/Map/MapCtlrS.cpp	structural	52.545	184	0	
 0x005be45b	FUN_005be45b	unsorted/fn_005BE000.cpp	structural	70.668	68	0	
 0x005c5062	FUN_005c5062	unsorted/fn_005C5000.cpp	structural	67.649	22	0	
 0x005c7f7c	FUN_005c7f7c	unsorted/fn_005C7EAC.cpp	structural	82.500	14	0	
@@ -196,6 +187,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005d03d2	FUN_005d03d2	unsorted/fn_005D0000.cpp	order	94.286	2	0	
 0x005d30c2	FUN_005d30c2	unsorted/fn_005D3000.cpp	structural	61.569	20	0	
 0x005d392a	FUN_005d392a	Meta/Servers/Idiom.cpp	structural	83.421	12	0	
+0x005d6173	FUN_005d6173	Meta/Servers/WonLogon.cpp	registers	98.803	16	0	
 0x005d870f	FUN_005d870f	Meta/WON/WONInterSwitchConnection.cpp	reference-only	99.842	3	3	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
 0x005d887a	FUN_005d887a	unsorted/fn_005D8000.cpp	reference-only	99.922	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
 0x005d8940	FUN_005d8940	unsorted/fn_005D8000.cpp	reference-only	99.933	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
@@ -208,6 +200,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005ed86e	tMetaClientMissionPanelCreator::vfunction3	unsorted/tMetaClientMissionPanelCreator.cpp	structural	51.304	14	0	
 0x005f44bd	tMetaClientShipPanelCreator::vfunction3	unsorted/tMetaClientShipPanelCreator.cpp	structural	51.304	14	0	
 0x005f6d72	tMetaClientSupplyDockPanelCreator::vfunction3	unsorted/tMetaClientSupplyDockPanelCreator.cpp	structural	51.304	14	0	
+0x005f916d	FUN_005f916d	unsorted/fn_005F9000.cpp	structural	80.207	45	0	
 0x005faeed	FUN_005faeed	unsorted/fn_005FA000.cpp	structural	40.000	6	0	
 0x005faf03	FUN_005faf03	unsorted/fn_005FA000.cpp	structural	70.000	5	0	
 0x005fc8e2	tMetaClientChatPanelCreator::vfunction3	unsorted/tMetaClientChatPanelCreator.cpp	structural	51.304	14	0	
@@ -224,14 +217,14 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00603873	FUN_00603873	unsorted/fn_00603000.cpp	structural	44.790	96	0	
 0x006044ef	tMetaClientPlayerListPanelCreator::vfunction3	unsorted/tMetaClientPlayerListPanelCreator.cpp	structural	51.304	14	0	
 0x0060556c	tMetaClientHelpListPanel::vfunction19	unsorted/tMetaClientHelpListPanel.cpp	structural	99.318	23	0	
-0x00605a2e	FUN_00605a2e	unsorted/fn_0060583C.cpp	structural	92.797	15	0	
 0x0060630b	tMetaClientHelpListPanelCreator::vfunction3	unsorted/tMetaClientHelpListPanelCreator.cpp	structural	51.304	14	0	
 0x00607dd4	tPanelMgr::tPanelMgr	unsorted/fn_00607B42.cpp	reference-only	99.959	1	1	
+0x0060d7d9	tSession::~tSession	unsorted/fn_0060D529.cpp	reference-only	99.979	2	2	evidence: the source names the table's symbol at 0x0040d67d and the scorer knows it elsewhere
+0x0060e2a9	FUN_0060e2a9	unsorted/fn_0060E000.cpp	registers	98.333	2	0	
 0x0060f810	FUN_0060f810	unsorted/fn_0060F600.cpp	structural	67.885	19	0	
 0x0060fe80	FUN_0060fe80	unsorted/fn_0060F600.cpp	reference-only	99.933	1	1	evidence: the source names the table's symbol at 0x00613810 and the scorer knows it elsewhere
 0x0060ff40	FUN_0060ff40	unsorted/fn_0060F600.cpp	reference-only	99.933	1	1	evidence: the source names the table's symbol at 0x006138b0 and the scorer knows it elsewhere
 0x00610000	FUN_00610000	unsorted/fn_00610000.cpp	reference-only	99.971	1	1	evidence: the source names the table's symbol at 0x006141b0 and the scorer knows it elsewhere
-0x006111e0	FUN_006111e0	unsorted/fn_00611000.cpp	structural	63.871	162	0	
 0x00611f90	FUN_00611f90	unsorted/fn_00611000.cpp	structural	96.915	21	0	
 0x00612420	FUN_00612420	unsorted/fn_00612000.cpp	structural	65.000	14	0	
 0x006124c0	FUN_006124c0	unsorted/fn_00612000.cpp	structural	65.000	14	0	
@@ -242,6 +235,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00614d70	FUN_00614d70	unsorted/fn_00614210.cpp	structural	91.525	10	0	
 0x00614f10	FUN_00614f10	unsorted/fn_00614210.cpp	structural	88.636	10	0	
 0x00615060	FUN_00615060	unsorted/fn_00615000.cpp	structural	82.456	10	0	
+0x00615520	FUN_00615520	unsorted/fn_00615000.cpp	structural	99.265	12	0	
 0x00615a00	FUN_00615a00	unsorted/fn_00615000.cpp	reference-only	99.972	1	1	evidence: the source names the table's symbol at 0x006141b0 and the scorer knows it elsewhere
 0x00615c10	FUN_00615c10	unsorted/fn_00615000.cpp	reference-only	99.943	1	1	
 0x00615ec0	FUN_00615ec0	unsorted/fn_00615000.cpp	structural	89.011	10	0	
