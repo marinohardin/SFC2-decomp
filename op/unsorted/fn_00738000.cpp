@@ -463,3 +463,19 @@ int fn_00738cb2(int drive)
 	UINT type = GetDriveTypeA(root);
 	return type != DRIVE_UNKNOWN && type != DRIVE_NO_ROOT_DIR;
 }
+
+// FUNCTION: STARFLEETOP 0x00738ce9
+int fn_00738ce9(const char* from, const char* to)
+{
+	DWORD error;
+	if (!MoveFileA(from, to))
+		error = GetLastError();
+	else
+		error = 0;
+	if (error)
+	{
+		fn_007376e6(error);
+		return -1;
+	}
+	return 0;
+}
