@@ -152,6 +152,12 @@ public:
 	int fn_0052da6d(int a, int rank);
 	const tString &fn_0052da80(int a, int rank);
 	int fn_0052da93(int a, int rank);
+#ifdef TOBJECT_0096ED60_FN_0052C69F
+	// MATCH-ONLY: declared for unsorted/fn_00458736.cpp alone, as this header is widely included.
+	void fn_0052c69f();
+	// HYPOTHESIS: takes a message that 0x00458b0c does not handle itself.
+	void fn_0052b327(struct tNetMsg_Header *aHeader, const unsigned char *aBuffer);
+#endif
 
 	// HYPOTHESIS: only the members 0x0052be58, 0x0052bf32 and 0x0052bf92 use are placed; the
 	// arrays have an entry per team (0x0052c5e6, 0x0052c64e).
