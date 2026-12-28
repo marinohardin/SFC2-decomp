@@ -606,3 +606,108 @@ double fn_0073ee5e(int flags, int operation, double value, double result, unsign
 	fn_0073f623(control, 0xffff);
 	return result;
 }
+
+int fn_0073f606();
+int fn_0073f614();
+
+// HYPOTHESIS: 0x0073ee5e supplies an IEEE exception record. The handler
+// can replace the floating-point result and change the caller's control word.
+// FUNCTION: STARFLEETOP 0x0073eef6
+void fn_0073eef6(_FPIEEE_RECORD* record, unsigned int* control, int flags,
+	int operation, double* operand, double* result)
+{
+	*(unsigned int*)&record->Cause = 0;
+	*(unsigned int*)&record->Enable = 0;
+	*(unsigned int*)&record->Status = 0;
+	unsigned char test = (unsigned char)flags;
+	if (test & 16)
+	{
+		flags = EXCEPTION_FLT_INEXACT_RESULT;
+		record->Cause.Inexact = 1;
+	}
+	if (test & 2)
+	{
+		flags = EXCEPTION_FLT_UNDERFLOW;
+		record->Cause.Underflow = 1;
+	}
+	if (test & 1)
+	{
+		flags = EXCEPTION_FLT_OVERFLOW;
+		record->Cause.Overflow = 1;
+	}
+	if (test & 4)
+	{
+		flags = EXCEPTION_FLT_DIVIDE_BY_ZERO;
+		record->Cause.ZeroDivide = 1;
+	}
+	if (test & 8)
+	{
+		flags = EXCEPTION_FLT_INVALID_OPERATION;
+		record->Cause.InvalidOperation = 1;
+	}
+
+	record->Enable.InvalidOperation = !(*control & 0x1);
+	record->Enable.ZeroDivide = !(*control & 0x4);
+	record->Enable.Overflow = !(*control & 0x8);
+	record->Enable.Underflow = !(*control & 0x10);
+	record->Enable.Inexact = !(*control & 0x20);
+	int status = fn_0073f606();
+	if (status & 0x1)
+		record->Status.InvalidOperation = 1;
+	if (status & 0x4)
+		record->Status.ZeroDivide = 1;
+	if (status & 0x8)
+		record->Status.Overflow = 1;
+	if (status & 0x10)
+		record->Status.Underflow = 1;
+	if (status & 0x20)
+		record->Status.Inexact = 1;
+	switch (*control & 0xc00)
+	{
+	case 0: record->RoundingMode = 0; break;
+	case 0x800: record->RoundingMode = 2; break;
+	case 0x400: record->RoundingMode = 1; break;
+	case 0xc00: record->RoundingMode = 3; break;
+	}
+	switch (*control & 0x300)
+	{
+	case 0: record->Precision = 2; break;
+	case 0x200: record->Precision = 1; break;
+	case 0x300: record->Precision = 0; break;
+	}
+	record->Operation = operation;
+	record->Operand1.OperandValid = 1;
+	record->Operand1.Format = _FpFormatFp64;
+	record->Operand1.Value.Fp64Value = *operand;
+	record->Result.OperandValid = 1;
+	record->Result.Format = _FpFormatFp64;
+	record->Result.Value.Fp64Value = *result;
+	fn_0073f614();
+	RaiseException(flags, 0, 1, (const DWORD*)&record);
+
+	if (record->Enable.InvalidOperation)
+		*control &= ~0x1;
+	if (record->Enable.ZeroDivide)
+		*control &= ~0x4;
+	if (record->Enable.Overflow)
+		*control &= ~0x8;
+	if (record->Enable.Underflow)
+		*control &= ~0x10;
+	if (record->Enable.Inexact)
+		*control &= ~0x20;
+	switch (record->RoundingMode)
+	{
+	case 0: *control &= ~0xc00; break;
+	case 2: *control = (*control & ~0xc00) | 0x800; break;
+	case 1: *control = (*control & ~0xc00) | 0x400; break;
+	case 3: *control |= 0xc00; break;
+	}
+	// The original uses the same 0xc00 mask again here.
+	switch (record->Precision)
+	{
+	case 0: *control = (*control & ~0xc00) | 0x300; break;
+	case 1: *control = (*control & ~0xc00) | 0x200; break;
+	case 2: *control &= ~0xc00; break;
+	}
+	*result = record->Result.Value.Fp64Value;
+}
