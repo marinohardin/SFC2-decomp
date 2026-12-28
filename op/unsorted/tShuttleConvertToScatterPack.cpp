@@ -80,6 +80,9 @@ bool tShuttleConvertToScatterPack::vfunction4()
 // HYPOTHESIS: undoing the conversion puts the drones (three or six, as in vfunction3) back
 // into the first drone rack.
 // HYPOTHESIS: not exact: the original keeps `need` in ecx and the key in edx, here they are swapped.
+// No change: the order or the types of the locals, break for return, the search or either count
+// step as an inline. An int `need` passed to an inline add( short ) on the count does give ecx and
+// edx, but VC6 then works out need - key + count, where the original takes the key from the count.
 // FUNCTION: STARFLEETOP 0x004aa60f
 void tShuttleConvertToScatterPack::vfunction5()
 {
