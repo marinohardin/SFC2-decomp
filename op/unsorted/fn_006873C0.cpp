@@ -3,7 +3,6 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-#define TVALUEBASE_CLAIMED_DESTRUCTOR	// MATCH-ONLY: 0x00687470 is claimed on the destructor
 #include "unsorted/tValueBase.h"
 
 // The class is in unsorted/tScrollRange.h; empty lines keep the line numbers.
@@ -70,13 +69,16 @@ tScrollRange::tScrollRange()
 }
 #pragma inline_depth()
 
-#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls this inline destructor
+// tScrollRange's implicit destructor: only the deleting destructor below calls it.
+// FUNCTION: STARFLEETOP 0x00687470 ??1tScrollRange@@UAE@XZ
+
+#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls the destructor
 // MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
 // is not defined here.
 // FUNCTION: STARFLEETOP 0x00687480
 tScrollRange *tScrollRange::fn_00687480( unsigned char flags )
 {
-	this->tValueBase::~tValueBase();
+	this->tScrollRange::~tScrollRange();
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;

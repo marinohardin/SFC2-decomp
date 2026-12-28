@@ -13,8 +13,9 @@
 
 
 
+// MATCH-ONLY: inline, as the units that expand it have it (unsorted/tHTMLSegment.h).
 // FUNCTION: STARFLEETOP 0x0068ede0
-tHTMLSegment::~tHTMLSegment()
+inline tHTMLSegment::~tHTMLSegment()
 {
 }
 
@@ -31,6 +32,7 @@ tTextSegment *tHTMLSegment::vfunction5( int width, bool *broken )
 	return (tTextSegment *)this;
 }
 
+#pragma inline_depth( 0 )	// MATCH-ONLY: the original calls the destructor
 // MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x0068ee10
 tHTMLSegment *tHTMLSegment::fn_0068ee10( unsigned char flags )
@@ -40,3 +42,4 @@ tHTMLSegment *tHTMLSegment::fn_0068ee10( unsigned char flags )
 		::operator delete( this );
 	return this;
 }
+#pragma inline_depth()

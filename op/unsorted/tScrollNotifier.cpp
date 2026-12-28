@@ -40,7 +40,7 @@ tScrollNotifier::tScrollNotifier()
 
 // The body is empty in the original: all of it is the compiler's own work.
 // FUNCTION: STARFLEETOP 0x00687390
-tScrollNotifier::~tScrollNotifier()
+inline tScrollNotifier::~tScrollNotifier()	// MATCH-ONLY: inline, as unsorted/fn_006873C0.cpp expands it
 {
 }
 
