@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DB000.cpp
 // Functions: 0x006db040 to 0x006dbff0, 28 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_0046DE63_EXPANDED	// MATCH-ONLY: 0x006db110, 0x006db1f0 and 0x006db260 expand the release
 #include "unsorted/fn_006db000_string.h"
@@ -219,8 +219,6 @@ public:
 	fn_006da560_owner	m_b8;
 };
 
-// HYPOTHESIS: one swap is left: the original pushes the size for operator new before it copies
-// this to ebx, this build after.
 // FUNCTION: STARFLEETOP 0x006db040
 void fn_006db040_owner::fn_006db040()
 {
@@ -345,8 +343,7 @@ void fn_emit_006dbaf0( const WONAPI::SmartPtr< fn_006dbaf0_Value >& other )
 #pragma inline_depth()
 
 // The constructor of the set whose tree 0x006dc2f0 erases from.
-// HYPOTHESIS: the element. One instruction is scheduled differently: the original pushes edi after
-// it has read the allocator's byte, this build before.
+// HYPOTHESIS: the element.
 // FUNCTION: STARFLEETOP 0x006dbb40
 std::set< fn_006dbcb0_Value >::set( const std::less< fn_006dbcb0_Value >& pred,
 	const std::allocator< fn_006dbcb0_Value >& al ) : _Tr( pred, false, al )
@@ -418,8 +415,7 @@ std::list<tElement_006d6200>::iterator tObject_006dbc70::fn_006dbc70( std::list<
 	return where;
 }
 
-// HYPOTHESIS: the value holds two wide strings and nothing else. One register differs: the original
-// reads each string's buffer pointer into eax and its count into cl, this build into ecx and al.
+// HYPOTHESIS: the value holds two wide strings and nothing else.
 // FUNCTION: STARFLEETOP 0x006dbcb0
 void fn_006dbcb0_Value::fn_006dbcb0()
 {

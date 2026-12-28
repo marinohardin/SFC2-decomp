@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E0000.cpp
 // Functions: 0x006e0150 to 0x006e0fd0, 39 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <windows.h>
 #include <string.h>

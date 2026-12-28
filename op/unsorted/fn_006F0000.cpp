@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006F0000.cpp
 // Functions: 0x006f00a8 to 0x006f0f10, 22 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string's _Tidy at 0x005da20a is called by its claimed name
@@ -16,9 +16,6 @@
 extern WONAPI::BigInteger g_00c7f388;	// HYPOTHESIS: the number zero
 
 // Verifies a signature, the pair first and second, of a value with the public numbers.
-// HYPOTHESIS: not exact in the order of one pair of instructions: after the last comparison the
-// original loads v's address for its destructor and then tests the result, this body the other way
-// round.
 // FUNCTION: STARFLEETOP 0x006f00d0
 bool fn_006eed00_Object::fn_006f00d0( const WONAPI::BigInteger& value, const WONAPI::BigInteger& first, const WONAPI::BigInteger& second )
 {
@@ -132,8 +129,6 @@ char fn_006f04c0_object::fn_006f04c0()
 
 // Reads the next DER-encoded integer: the tag 2, a length of one byte or of one or two more, and
 // the bytes.
-// HYPOTHESIS: not exact in one test, the length's top bit: the original has test al, al and js, this
-// body test al, 0x80 and jne.
 // FUNCTION: STARFLEETOP 0x006f06b0
 bool fn_006f0280_object::fn_006f06b0( WONAPI::BigInteger& value )
 {
@@ -203,8 +198,6 @@ void fn_006f0760_object::fn_006f07b0()
 
 
 // Empties the string and converts what it held.
-// HYPOTHESIS: not exact in one address, the string's new end: the original has the length as the
-// base and the pointer as the index, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f07e0
 fn_006f0760_bytes fn_006f0760_object::fn_006f07e0()
 {
@@ -214,8 +207,6 @@ fn_006f0760_bytes fn_006f0760_object::fn_006f07e0()
 }
 
 // Takes the bytes in and converts them.
-// HYPOTHESIS: not exact in one pair of instructions: before the call to 0x006f0bd0 the original
-// pushes the argument and then copies this, this body the other way round.
 // FUNCTION: STARFLEETOP 0x006f08e0
 fn_006f0760_bytes fn_006f0760_object::fn_006f08e0( const fn_006f0760_bytes& bytes )
 {

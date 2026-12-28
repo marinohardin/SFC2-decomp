@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006EE000.cpp
 // Functions: 0x006ee2e0 to 0x006eefc0, 12 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define WONAPI_BIGINTEGER_NOTHROW	// MATCH-ONLY: see the header
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
@@ -25,10 +25,6 @@ void fn_006ed560_object::fn_006ee2e0()
 
 // Encrypts a byte buffer, its length in front, in blocks of eight bytes, each exclusive-ored with
 // the block before it; an empty result when no key is set.
-// HYPOTHESIS: not exact in one operand, the second loop's read of the data: the original encodes
-// [ecx+edi-4], the data's pointer as the base, this body [edi+ecx-4]. The loop's own variable, which
-// starts at 4, matters: with i from 0 the read is the original's, but the string's address is not. Tried
-// without effect: the pointer less 4, the sum in integers, an unsigned variable, one declared first.
 // FUNCTION: STARFLEETOP 0x006ee3d0
 fn_006ee3d0_result fn_006ed560_object::fn_006ee3d0(long data, long size)
 {
