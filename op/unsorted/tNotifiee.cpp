@@ -44,6 +44,7 @@ void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const c
 #define TVISNOTIFIEE_FN_00684900 1
 #define TINTERPRETER_FN_00680710 1
 #define C_00C690D0_OBJECT_FN_00680710 1
+#define TNOTIFIEE_PLAIN_DESTRUCTOR
 #include "unsorted/tInterpreter.h"
 #include "unsorted/fn_00680420_owner.h"
 #include "unsorted/tVisGroup.h"

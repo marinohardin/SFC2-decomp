@@ -78,7 +78,7 @@ public:
 #endif
 	// The original declares no destructor: its implicit one (0x004bf048) stores no vtable.
 #ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, so that no copy is made there
-	virtual ~tRadioGroup();
+	~tRadioGroup();
 #endif
 	// HYPOTHESIS: called with the button that was pressed.
 	void fn_0067e790(tVisGroup *pButton);

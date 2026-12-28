@@ -21,7 +21,7 @@ class tControl : public tVisStateObject
 public:
 	tControl();	// 0x00684a70
 	// 0x004c0861: calls 0x00686060, then the members' destructors (tMachine 0x0067f490).
-	virtual ~tControl();
+	~tControl();
 	virtual bool vfunction11();	// 0x004c0942
 	virtual void vfunction12();	// 0x004c0928
 	virtual void vfunction13();	// 0x004c0935

@@ -5,6 +5,8 @@
 
 #define tSpriteCntl_stream 1
 #define fn_00685000_cpp 1	// MATCH-ONLY: the headers give 0x00685320 the constructors it expands
+#define TNOTIFIEE_PLAIN_DESTRUCTOR	// MATCH-ONLY: no copies of the deleting destructors (unsorted/tNotifiee.h)
+#define TOBJBASE_PLAIN_DESTRUCTOR	// (unsorted/tVisObject.h)
 #define TOBJBASE_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: this unit makes no copy of the destructors
 #define TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 #define TVISOBJECT_OUT_OF_LINE_CONSTRUCTOR	// MATCH-ONLY: 0x00685320 calls these three constructors

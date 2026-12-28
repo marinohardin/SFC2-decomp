@@ -95,7 +95,7 @@ class tVisGroup : public tVisObject
 {
 public:
 	tVisGroup();
-	virtual ~tVisGroup();
+	~tVisGroup();
 #ifdef TOBJBASE_FN_00681FA0	// MATCH-ONLY: the signatures tObjBase has under the same switch, for the unit of 0x00681fa0 alone
 	virtual bool vfunction22();
 	virtual int vfunction25( const tString &name );

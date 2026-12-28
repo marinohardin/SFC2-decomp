@@ -251,7 +251,13 @@ public:
 	// 0x0067d3a0: the counterpart of vfunction2: when +0x30 is set, asks it the same and clears
 	// +0x30 on true; when none is set, calls its own slot 12 (+0x30) and goes on to the parent.
 	virtual bool vfunction3();
+#ifdef TOBJBASE_PLAIN_DESTRUCTOR
+	// MATCH-ONLY: as TNOTIFIEE_PLAIN_DESTRUCTOR (unsorted/tNotifiee.h), for the visible objects.
+	virtual void *vfunction4( unsigned int flags );
+	~tObjBase();
+#else
 	virtual ~tObjBase();
+#endif
 	// 0x0067d4d0: puts a child into this object's list before the first whose +0x44 is not
 	// less than its own; returns the child.
 	virtual tObjBase *vfunction5( tObjBase *child );
@@ -369,7 +375,7 @@ public:
 #ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the constructor and expands it
 	__forceinline tVisObject( fn_eInlineTwin ) { field_60 = 0; }
 #endif
-	virtual ~tVisObject();
+	~tVisObject();	// virtual through tObjBase's, as in the classes below it
 	// HYPOTHESIS: slot 37 of the vftable (0x004c00a8: takes +0x48 from the asset's +0x4). Declared
 	// non-virtual here until tScrollBar, tVisGroup, tSeqScene and the others that declare their own
 	// vfunction37 with other signatures are given the same one; a virtual would shift their slots.

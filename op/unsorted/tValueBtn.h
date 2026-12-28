@@ -24,7 +24,7 @@ public:
 #ifdef fn_00685000_cpp	// MATCH-ONLY: the unit of 0x00685320 alone, which calls the constructor and expands it
 	tButton( fn_eInlineTwin ) { field_10c = 0; }
 #endif
-	virtual ~tButton();	// 0x004c1847
+	~tButton();	// 0x004c1847
 
 	tString field_e4;
 	int field_10c;	// HYPOTHESIS: the constructor clears it; its type is not known
@@ -56,7 +56,7 @@ public:
 	// 0x004c18a1: stores both vftables, destroys field_144 and the tVisNotifiee part, and runs
 	// tButton's. tTransporterGauge's (0x004c4a59) and tMultiStateSel's (0x004c9768) destructors
 	// jump to it, and tCloakButton's (0x004ca6da) calls it.
-	virtual ~tValueBtn();
+	~tValueBtn();
 	// 0x00686c60 (ret 4): the override of tControl's slot 37.
 	virtual void vfunction37( tAsset *asset );
 	// 0x004c1989: the override of tControl's slot 41.
