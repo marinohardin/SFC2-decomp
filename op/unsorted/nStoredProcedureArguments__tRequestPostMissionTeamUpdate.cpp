@@ -40,6 +40,12 @@ nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTea
 #define field_18 field_18p.first
 #define field_28 field_18p.second
 
+// FUNCTION: STARFLEETOP 0x0055e6ef
+nStoredProcedureArguments::tRequestPostMissionTeamUpdate::tRequestPostMissionTeamUpdate()
+	: field_3c( -1, -1 )
+{
+}
+
 // FUNCTION: STARFLEETOP 0x0055e6d3
 // FUNCTION: STARFLEETOP 0x0055e750
 nStoredProcedureArguments::tRequestPostMissionTeamUpdate::~tRequestPostMissionTeamUpdate()
