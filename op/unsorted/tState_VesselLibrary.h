@@ -45,6 +45,8 @@ public:
 	// HYPOTHESIS: members of this state: vfunction2 calls both with this and no argument.
 	void fn_0048a3e8();
 	void fn_0048a517();
+	// HYPOTHESIS: see its definition.
+	bool fn_0048a52c( int filter );
 	// HYPOTHESIS: the parameter types and bool return are inferred from the index comparison at +0x44 and the result in AL.
 	bool fn_0048a1b4( long value, int filter );
 	void fn_0048a55f( int value );

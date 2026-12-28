@@ -506,6 +506,51 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::vfunction15( c_0046aa
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0048a344
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a344( int control )
+{
+	fn_004d32c4( m_0c );
+	( (c_0045dece *)&m_10 )->fn_0045dece( &m_0c );
+	switch ( control )
+	{
+	case 0x10006:
+		fn_00489bd9( 0 );
+		break;
+	case 0x10009:
+	case 0x1000a:
+	case 0x1000b:
+	case 0x1000c:
+		fn_00489bd9( fn_004899d0( control ) );
+		break;
+	}
+}
+
+// HYPOTHESIS: goes back to the screen last left; false when that is the first one.
+// FUNCTION: STARFLEETOP 0x0048a38f
+bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a38f()
+{
+	fn_004d32c4( m_0c );
+	m_0c = *( (c_0045dece *)&m_10 )->mBegin();
+	( (c_0045dece *)&m_10 )->fn_0045df4b();
+	if ( m_0c == (const char *)m_24 )
+		return false;
+	if ( m_0c == g_0079ff0c )
+		fn_00489973();
+	else
+		fn_00489946();
+	return true;
+}
+
+// HYPOTHESIS: true when this race has a ship type of this hull class. It does not read this; no
+// caller is known, so its being a member rests on its place among this state's functions.
+// FUNCTION: STARFLEETOP 0x0048a52c
+bool tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a52c( int filter )
+{
+	char name[0x20];
+	const int race = gObject_0092deb4->vfunction39();
+	return g_008949a0.fn_0040a6cd( race, filter, name, 1, 0x20 ) > 0 ? true : false;
+}
+
 // 0x0048a59c maps inputs 0 through 8 to arguments 0, 0, 1, 2, 3, 7, 6, 4, 5. The cases follow ascending target addresses.
 // FUNCTION: STARFLEETOP 0x0048a55f
 void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int value )
@@ -545,6 +590,8 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int valu
 
 // The implicit destructor and its deleting destructor, emitted by the helper at the end.
 // FUNCTION: STARFLEETOP 0x0048a5ea ??1tState_VesselLibrary@tState_Namespace_VesselLibrary@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x0048a64f ??0tState_VesselLibrary@tState_Namespace_VesselLibrary@@QAE@XZ
 
 // FUNCTION: STARFLEETOP 0x0048a6ca ??_GtState_VesselLibrary@tState_Namespace_VesselLibrary@@UAEPAXI@Z
 
