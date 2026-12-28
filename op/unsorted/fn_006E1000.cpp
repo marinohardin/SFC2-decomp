@@ -239,16 +239,16 @@ WONAPI::fn_006e16c0_object::fn_006e16c0_object( const void* data, long size )
 	reinterpret_cast<fn_006e19b0_object*>(this)->fn_006e16e0(data, size);
 }
 
-// Thrown when a read passes the end of the data. Name and base from the exe's RTTI.
-// HYPOTHESIS: the member's name.
-namespace WONAPI { class ReadBufferException : public exception
-	{
-	public:
-		ReadBufferException( const std::string& text ) { mText = text; }
-	private:
-		std::string mText;
-	};
-}
+#include "unsorted/WONAPI__ReadBufferException.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: the string of the message, one level of expansion deeper: the original calls _Eos
 // (0x00619b70) there, and VC6 expands it when the string is made directly.

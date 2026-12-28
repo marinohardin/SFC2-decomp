@@ -174,18 +174,17 @@ public:
 	fn_006d5300_entry second;
 };
 
-// MATCH-ONLY: the map's insert and find, by the copies the original calls.
-class fn_006d5300_tree : public fn_006dc870_tree
+#include "unsorted/fn_006d5300_tree.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+inline fn_006d5300_entry& fn_006d5300_tree::operator[]( const fn_006d5300_key& _Kv )
 {
-public:
-	_Pairib fn_006dc790( const fn_006d5300_value& _V );
-	iterator fn_006dfb90( const fn_006d5300_key& _Kv );
-	fn_006d5300_entry& operator[]( const fn_006d5300_key& _Kv )
-	{
-		iterator _P = fn_006dc790( fn_006d5300_value( _Kv, fn_006d5300_entry() ) ).first;
-		return ( (fn_006d5300_value&)*_P ).second;
-	}
-};
+	iterator _P = fn_006dc790( fn_006d5300_value( _Kv, fn_006d5300_entry() ) ).first;
+	return ( (fn_006d5300_value&)*_P ).second;
+}
+
+
+
 
 // MATCH-ONLY: the library's iterator, whose step the original calls in the postfix form
 // (0x006dce00) and expands in the prefix form.

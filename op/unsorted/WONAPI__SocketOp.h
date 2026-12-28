@@ -126,6 +126,11 @@ namespace WONAPI { class fn_006dc760_object
 // function when only the member is specialized. 0x006df3b0 calls it for the first of its two pointers
 // and expands the template's own for the second.
 namespace WONAPI { class SendMsgOp; }
+#endif
+
+// MATCH-ONLY: WONAPI_SENDMSGOP_INLINE_POINTER is set by unsorted/fn_006DA000.cpp alone: 0x006daf10
+// expands the constructor for both pointers.
+#if defined( WONAPI__SocketOp_LIBRARY_CONSTRUCTORS ) || ( defined( WONAPI_SENDMSGOP_INLINE_CONSTRUCTOR ) && !defined( WONAPI_SENDMSGOP_INLINE_POINTER ) )
 namespace WONAPI { template<> class SmartPtr< SendMsgOp >
 	{
 	public:
