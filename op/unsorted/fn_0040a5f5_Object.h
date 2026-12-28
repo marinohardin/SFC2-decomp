@@ -14,6 +14,7 @@ public:
 	int field_0xf0;	// HYPOTHESIS: a count; 0x004509ac adds the shuttle bay's to it.
 	char m_padf4[0xfc - 0xf4];
 	int field_0xfc;
+	int field_0x100;	// HYPOTHESIS: a count, as the two above; 0x004466ba reads its low byte.
 };
 
 #endif	// fn_0040a5f5_Object_h
