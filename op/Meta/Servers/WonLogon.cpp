@@ -83,8 +83,8 @@ typedef char GetMOTDOp_size_is_0xc4[ sizeof( WONAPI::GetMOTDOp ) == 0xc4 ? 1 : -
 typedef char GetDirOp_size_is_0x128[ sizeof( WONAPI::GetDirOp ) == 0x128 ? 1 : -1 ];
 typedef char DetectFirewallOp_size_is_0xec[ sizeof( WONAPI::DetectFirewallOp ) == 0xec ? 1 : -1 ];
 
-// HYPOTHESIS: the object GetMOTDOp is made with; its type is not known.
-extern char g_00c38920[];
+// HYPOTHESIS: the text GetMOTDOp is made with; defined in unsorted/fn_005D4D67.cpp.
+extern std::string g_00c38920;
 
 // HYPOTHESIS: the directory path 0x005d5fb4 asks for; it assigns it as a wide string.
 extern std::wstring g_00c38940;
@@ -164,7 +164,7 @@ bool fn_005d4ee3_class::fn_005d5ae0()
 void fn_005d4ee3_class::fn_005d5b53()
 {
 	tGuard guard( this );
-	WONAPI::SmartPtr< WONAPI::GetMOTDOp > operation( new WONAPI::GetMOTDOp( g_00c38920 ) );
+	WONAPI::SmartPtr< WONAPI::GetMOTDOp > operation( new WONAPI::GetMOTDOp( &g_00c38920 ) );
 	operation.get()->field_20 = field_1a4.m_00;
 	reinterpret_cast< tObject_006e3000_shared* >( operation.get() )->fn_006e08f0( 300000 );
 	reinterpret_cast< fn_005d6ef7_object* >( &field_0a4 )->fn_005d6ef7( 100000 );
