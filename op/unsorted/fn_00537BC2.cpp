@@ -121,7 +121,6 @@ void *tBitmapFontEx::vfunction1(unsigned short index)
 
 long __fastcall fn_005e8efa( void* self );
 
-// HYPOTHESIS: the original keeps the width in ebx and `this` on the stack; this build does the reverse.
 // FUNCTION: STARFLEETOP 0x00537d0f
 int tBitmapFontEx::vfunction3( unsigned short *text, int length )
 {
@@ -135,6 +134,9 @@ int tBitmapFontEx::vfunction3( unsigned short *text, int length )
         }
     }
 
+    // The width is cleared a second time here: with one clear only, VC6 keeps `this` in ebx and the
+    // width on the stack, the reverse of the original.
+    width = 0;
     for (int i = 0; i < length; i++) {
         // HYPOTHESIS: the glyph record shares the width getter 0x005e8efa with other classes
         void *glyph = vfunction1(text[i]);

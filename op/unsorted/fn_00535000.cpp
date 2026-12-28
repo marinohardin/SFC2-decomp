@@ -29,7 +29,7 @@ void tSetupScript::fn_005351c1( bool a1 )
 {
 	fn_005351f5( &m_4 );
 	*( (char *)&m_4 + 0x3b8 ) = a1;
-	*(int *)( (char *)&m_4 + 0x224 ) = m_2a54[2];
+	*(int *)( (char *)&m_4 + 0x224 ) = m_2a54.m_2;
 	gObject_0096ed60.fn_0052c03b( &m_4 );
 }
 

@@ -6,6 +6,7 @@
 
 #include <string>
 
+#include "unsorted/fn_004309ad_Object.h"
 #include "unsorted/fn_005cf073_owner.h"
 #include "unsorted/tShipInGame.h"
 
@@ -100,8 +101,9 @@ public:
 
 	fn_0052b2d1_Member m_4;
 	fn_0052b2d1_Member m_152c;
-	// HYPOTHESIS: the size is the extent of the stores in fn_004309ad.
-	char m_2a54[0xa];
+	// The session's settings. The constructor (0x00534eb9) builds them before it stores the vftable,
+	// so they are an object with a constructor and not plain bytes.
+	fn_004309ad_Object m_2a54;
 	// HYPOTHESIS: the two values 0x005352d5 keeps.
 	int m_2a60;
 	int m_2a64;
