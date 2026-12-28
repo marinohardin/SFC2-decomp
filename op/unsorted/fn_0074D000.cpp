@@ -88,3 +88,31 @@ extern "C" float __cdecl _Stof(const char* text, char** end, long power)
 {
 	return (float)_Stod(text, end, power);
 }
+
+#include <windows.h>
+
+extern long g_00c81d4c;
+extern int g_00c81d48;
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+int fn_0074d1e7(char* out, unsigned short wc, mbstate_t* state, const _Cvtvec* locale);
+
+// HYPOTHESIS: the conversion is stateless. Both 0x0074d188 and 0x0074d25a use lock 19.
+// FUNCTION: STARFLEETOP 0x0074d188
+int fn_0074d188(char* out, unsigned short wc, mbstate_t*, const _Cvtvec* locale)
+{
+	InterlockedIncrement(&g_00c81d4c);
+	int locked = 0;
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	int result = fn_0074d1e7(out, wc, 0, locale);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return result;
+}
