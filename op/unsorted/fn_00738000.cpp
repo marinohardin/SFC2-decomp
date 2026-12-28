@@ -312,3 +312,77 @@ extern "C" int __cdecl isalnum(int value)
 {
 	return g_0088eddc > 1 ? fn_0073a6d1(value, 0x107) : g_0088ebd0[value] & 0x107;
 }
+
+#include <string.h>
+
+extern unsigned char g_00c81c41[];
+char* fn_0073faa0(char* dest, const char* src, size_t n);
+
+// HYPOTHESIS: split a path at its last separator and its final extension.
+// 0x00537bc2 declares the C linkage. A lead byte consumes the next byte.
+// FUNCTION: STARFLEETOP 0x00738a6f
+extern "C" void fn_00738a6f(const char* path, char* drive, char* dir, char* name, char* extension)
+{
+	const char* dot = 0;
+	if (strlen(path) >= 1 && path[1] == ':')
+	{
+		if (drive)
+		{
+			fn_0073faa0(drive, path, 2);
+			drive[2] = 0;
+		}
+		path += 2;
+	}
+	else if (drive)
+		*drive = 0;
+	const char* leaf = 0;
+	const char* p = path;
+	const size_t maximum = 255;
+	for (; *p; ++p)
+	{
+		if (g_00c81c41[(unsigned char)*p] & 4)
+			++p;
+		else if (*p == '/' || *p == '\\')
+			leaf = p + 1;
+		else if (*p == '.')
+			dot = p;
+	}
+	if (leaf)
+	{
+		if (dir)
+		{
+			size_t n = (size_t)(leaf - path) < maximum ? leaf - path : maximum;
+			fn_0073faa0(dir, path, n);
+			dir[n] = 0;
+		}
+		path = leaf;
+	}
+	else if (dir)
+		*dir = 0;
+	if (dot && dot >= path)
+	{
+		if (name)
+		{
+			size_t n = (size_t)(dot - path) < maximum ? dot - path : maximum;
+			fn_0073faa0(name, path, n);
+			name[n] = 0;
+		}
+		if (extension)
+		{
+			size_t n = (size_t)(p - dot) < maximum ? p - dot : maximum;
+			fn_0073faa0(extension, dot, n);
+			extension[n] = 0;
+		}
+	}
+	else
+	{
+		if (name)
+		{
+			size_t n = (size_t)(p - path) < maximum ? p - path : maximum;
+			fn_0073faa0(name, path, n);
+			name[n] = 0;
+		}
+		if (extension)
+			*extension = 0;
+	}
+}
