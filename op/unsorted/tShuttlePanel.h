@@ -25,10 +25,11 @@ public:
 	tSFCRadio *field_14;			// the group "mShuttleSlots"
 	tFlashShuttle *field_18[8];		// the buttons of field_14 that g_0084d1fc names
 	tFlashShuttle *field_38[8];		// the shuttle buttons
-	char pad58[0x98 - 0x58];
+	int field_58[8];				// HYPOTHESIS: the kind of each entry of field_18, -1 for none
+	int field_78[8];				// HYPOTHESIS: the bay slot of each entry of field_18
 	int field_98[8];				// HYPOTHESIS: the kind of each entry; 5 and up is another group
 	int field_b8[8];				// HYPOTHESIS: the bay slot of each entry
-	int field_d8;					// HYPOTHESIS: the type; the constructor clears it
+	int field_d8;					// HYPOTHESIS: how many entries of field_b8 the last refresh found in use
 };
 
 #endif // tShuttlePanel_h
