@@ -165,3 +165,12 @@ extern "C" int __cdecl abs(int value)
 {
 	return value < 0 ? -value : value;
 }
+
+// HYPOTHESIS: the shared per-thread object is viewed as bytes here.
+unsigned char* fn_0073c023();
+
+// FUNCTION: STARFLEETOP 0x007385de
+extern "C" void __cdecl srand(unsigned int seed)
+{
+	*(unsigned int*)(fn_0073c023() + 0x14) = seed;
+}
