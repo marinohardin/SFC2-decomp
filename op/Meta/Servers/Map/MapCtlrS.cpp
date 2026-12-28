@@ -101,7 +101,8 @@ void tMapCtlrS::fn_005b9549( tMetaMapHex hex )
 			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Map\\MapCtlrS.cpp", 1243 );
 		failed.ReportException();
 	}
-	m_30[index] = hex;
+	tMetaMapHex& cell = m_30[index];
+	cell = hex;
 	guard.Leave();
 }
 
