@@ -78,3 +78,60 @@ const int* fn_00737d32(char* object, const int* locator, const char* source, int
 done:
 	return base;
 }
+
+// FUNCTION: STARFLEETOP 0x00737e2b
+const int* fn_00737e2b(char* object, const int* locator, const char* source, int offset, const char* target)
+{
+	// HYPOTHESIS: a base record begins with a type and the number of
+	// following records for its children, then the three displacements
+	// used by 0x00737f63 and the flags read at +0x14.
+	struct Base
+	{
+		const char* type;
+		unsigned int children;
+		int offsets[3];
+		unsigned int flags;
+	};
+	struct Hierarchy
+	{
+		unsigned int signature;
+		unsigned int attributes;
+		unsigned int count;
+		const Base** table;
+	};
+	typedef char BaseExtent[sizeof(Base) == 24 ? 1 : -1];
+	const Base** table;
+	const Base* found = 0;
+	const Base* base;
+	unsigned int i;
+	table = ((const Hierarchy*)locator[4])->table;
+	for (i = 0; i < ((const Hierarchy*)locator[4])->count; ++i, ++table)
+	{
+		base = *table;
+		if (base->type == target || !strcmp(base->type + 8, target + 8))
+		{
+			const Base** children = table + 1;
+			for (unsigned int n = 0; n < base->children; ++n, ++children)
+			{
+				const Base* child = *children;
+				if ((child->type == source || !strcmp(child->type + 8, source + 8)) &&
+					fn_00737f63(object, child->offsets) == offset)
+				{
+					if (found && fn_00737f63(object, found->offsets) != fn_00737f63(object, base->offsets))
+						return 0;
+					found = base;
+				}
+			}
+		}
+	}
+	if (found)
+		return (const int*)found;
+	table = ((const Hierarchy*)locator[4])->table;
+	for (i = 0; i < ((const Hierarchy*)locator[4])->count; ++i, ++table)
+	{
+		base = *table;
+		if ((base->type == target || !strcmp(base->type + 8, target + 8)) && !(base->flags & 1) && !(base->flags & 2))
+			return (const int*)base;
+	}
+	return 0;
+}
