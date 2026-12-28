@@ -201,3 +201,46 @@ extern "C" int __cdecl toupper(int value)
 		InterlockedDecrement(&g_00c81d4c);
 	return value;
 }
+
+int fn_0073ebbb(unsigned long locale, unsigned long flags, const char* src,
+	int size, char* dest, int capacity, int page, int check);
+
+// HYPOTHESIS: the caller already holds the locale lock. The high byte
+// starts a double-byte character only when its classification has bit 15.
+// FUNCTION: STARFLEETOP 0x0073867c
+int fn_0073867c(int value)
+{
+	if (!g_00c7ffdc)
+	{
+		if (value >= 'a' && value <= 'z')
+			value -= 'a' - 'A';
+		return value;
+	}
+	if (value < 256)
+	{
+		int lower = g_0088eddc > 1 ? fn_0073a6d1(value, 2) : g_0088ebd0[value] & 2;
+		if (!lower)
+			return value;
+	}
+	char input[3];
+	unsigned char output[3];
+	int size;
+	if (g_0088ebd0[(unsigned char)(value >> 8)] & 0x8000)
+	{
+		input[0] = (char)(value >> 8);
+		input[1] = (char)value;
+		input[2] = 0;
+		size = 2;
+	}
+	else
+	{
+		input[0] = (char)value;
+		input[1] = 0;
+		size = 1;
+	}
+	int n = fn_0073ebbb(g_00c7ffdc, 0x200, input, size, (char*)output, 3, 0, 1);
+	if (!n)
+		return value;
+	else
+		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
+}
