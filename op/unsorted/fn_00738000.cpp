@@ -386,3 +386,16 @@ extern "C" void fn_00738a6f(const char* path, char* drive, char* dir, char* name
 			*extension = 0;
 	}
 }
+
+void fn_0073b130(int lock);
+void fn_0073b191(int lock);
+char* fn_00738bdd(int drive, char* buffer, int length);
+
+// FUNCTION: STARFLEETOP 0x00738bb6
+extern "C" char* __cdecl getcwd(char* buffer, int length)
+{
+	fn_0073b130(12);
+	char* result = fn_00738bdd(0, buffer, length);
+	fn_0073b191(12);
+	return result;
+}
