@@ -187,3 +187,50 @@ int fn_0074d2ae(unsigned short wc)
 		return -1;
 	return bytes[0];
 }
+
+#include <fstream>
+#include <new>
+#include <stdio.h>
+
+extern std::filebuf g_00c804b0;
+extern std::filebuf g_00c80388;
+extern std::filebuf g_00c80418;
+extern std::istream g_00c80470;
+extern std::ostream g_00c803e0;
+extern std::ostream g_00c80508;
+extern std::ostream g_00c80350;
+
+// HYPOTHESIS: initialize the standard streams once. The two error
+// streams share the buffer built over stderr. Only one sets unitbuf.
+// FUNCTION: STARFLEETOP 0x0074d41f
+std::ios_base::Init::Init()
+{
+	bool first;
+	{
+		std::_Lockit lock;
+		if (_Init_cnt >= 0)
+		{
+			++_Init_cnt;
+			first = false;
+		}
+		else
+		{
+			_Init_cnt = 1;
+			first = true;
+		}
+	}
+	if (first)
+	{
+		new (&g_00c804b0) std::filebuf(stdin);
+		new (&g_00c80388) std::filebuf(stdout);
+		new (&g_00c80470) std::istream(&g_00c804b0, true);
+		new (&g_00c803e0) std::ostream(&g_00c80388, true, true);
+		g_00c80470.tie(&g_00c803e0);
+		new (&g_00c80418) std::filebuf(stderr);
+		new (&g_00c80508) std::ostream(&g_00c80418, true, true);
+		g_00c80508.tie(&g_00c803e0);
+		g_00c80508.setf(std::ios_base::unitbuf);
+		new (&g_00c80350) std::ostream(&g_00c80418, true, true);
+		g_00c80350.tie(&g_00c803e0);
+	}
+}
