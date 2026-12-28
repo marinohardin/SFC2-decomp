@@ -39,6 +39,7 @@ namespace nAsyncMapProcedures { class tTurnBreak : public nSwitch::tAsyncProcedu
 		void fn_005b49a3( const nDataStore::tBuffer* buffer );
 		void fn_005b46d2();
 		virtual ~tTurnBreak();
+		virtual void vfunction5();
 		int fn_005b4775( int32u param_1 );
 		void fn_005b48c5();
 		void fn_005b493a();

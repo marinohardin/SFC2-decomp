@@ -229,3 +229,12 @@ void nAsyncMapProcedures::tTurnBreak::fn_005b49ab()
 }
 
 }
+
+#include "unsorted/fn_0054f4d9_owner.h"
+
+// MATCH-ONLY: the cast names the class 0x0054f4d9 is claimed on.
+// FUNCTION: STARFLEETOP 0x005b49df
+void nAsyncMapProcedures::tTurnBreak::vfunction5()
+{
+    ( (fn_0054f4d9_owner*)&field_b4_object )->fn_0054f4d9();
+}
