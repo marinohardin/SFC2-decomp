@@ -20,26 +20,26 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/tShip.h"
 
-// HYPOTHESIS: a vector-like class (first at 4, last at 8, end at 0xc) of 0xa8-byte elements with a
-// virtual destructor; this member is its tidy. The names are placeholders.
-class fn_0056ad13_elem
-{
-public:
-	virtual ~fn_0056ad13_elem();
+#include "unsorted/fn_0056ad13_owner.h"
 
-	char m_04[0xa4];
-};
 
-class fn_0056ad13_owner
-{
-public:
-	void fn_0056ad13();
 
-	long m_00;
-	fn_0056ad13_elem *m_04;
-	fn_0056ad13_elem *m_08;
-	fn_0056ad13_elem *m_0c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The library's members this unit calls; they are defined in other units.
 template<> std::vector<nDatabase::tID>::vector( const std::vector<nDatabase::tID>& x );
