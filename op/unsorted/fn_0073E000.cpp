@@ -391,3 +391,41 @@ char* fn_0073e788(int category, const char* spec)
 		free(previous);
 	return g_0088f2b0[category].field_4;
 }
+
+extern char g_0088f228[];
+extern char g_0088f1a4[];
+extern unsigned short g_00c7ffc8[3];
+extern unsigned int g_00c7ffd0;
+int fn_0073ea9c(char* out, const char* spec);
+int fn_0074850a(const char* in, unsigned short* ids, char* out);
+void fn_0073eb68(char* out, const char* parts);
+
+void fn_0073ea77(char* dest, int count, ...);
+
+// HYPOTHESIS: six three-word category entries start at 0x0088f2b0.
+// The second word of LC_ALL holds temporary storage. Each later entry
+// begins with a verified LC_* name and the address of its locale string.
+// FUNCTION: STARFLEETOP 0x0073e8a3
+char* fn_0073e8a3()
+{
+	int same = 1;
+	if (!g_0088f2b0[0].field_4)
+		g_0088f2b0[0].field_4 = (char*)malloc(849);
+	*g_0088f2b0[0].field_4 = 0;
+	fn_0073ea77(g_0088f2b0[0].field_4, 3, g_0088f2b0[1].field_0, "=", g_0088f2b0[1].field_4);
+	char* const* last = &g_0088f2b0[1].field_4;
+	for (int i = 1; i < 5; )
+	{
+		strcat(g_0088f2b0[0].field_4, ";");
+		++i;
+		if (strcmp(*last, g_0088f2b0[i].field_4))
+			same = 0;
+		last = &g_0088f2b0[i].field_4;
+		fn_0073ea77(g_0088f2b0[0].field_4, 3, g_0088f2b0[i].field_0, "=", *last);
+	}
+	if (!same)
+		return g_0088f2b0[0].field_4;
+	free(g_0088f2b0[0].field_4);
+	g_0088f2b0[0].field_4 = 0;
+	return g_0088f2b0[2].field_4;
+}
