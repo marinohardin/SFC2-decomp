@@ -29,7 +29,7 @@ public:
 	std::string fn_0060a077( int param_1 );
 	std::string fn_0060a21f( int param_1 );
 #endif
-#ifdef FN_0060A54D_CLASS_EMPIRE_NAME	// MATCH-ONLY: only unsorted/fn_00602F16.cpp and fn_006099F1.cpp set it
+#ifdef FN_0060A54D_CLASS_EMPIRE_NAME	// MATCH-ONLY: only unsorted/fn_00602F16.cpp, fn_006099F1.cpp and fn_005E8000.cpp set it
 	// HYPOTHESIS: the name for the character's number 0x0042aa4b answers, shown after "Empire : ".
 	std::string fn_00609f3f( int param_1 );
 #endif
