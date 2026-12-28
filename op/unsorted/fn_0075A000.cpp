@@ -177,3 +177,15 @@ unsigned short fn_0075a898(unsigned short ch, FILE* stream)
 			(*(unsigned short*)stream->_ptr = ch, stream->_ptr += 2, ch) :
 			(unsigned short)fn_0075abec(ch, stream);
 }
+
+unsigned short fn_0075a9bb(unsigned short ch, FILE* stream);
+
+// HYPOTHESIS: the wide file-buffer caller tests the low word for failure.
+// FUNCTION: STARFLEETOP 0x0075a991
+unsigned short fn_0075a991(unsigned short ch, FILE* stream)
+{
+	fn_0073a9ef(stream);
+	unsigned short result = fn_0075a9bb(ch, stream);
+	fn_0073aa41(stream);
+	return result;
+}
