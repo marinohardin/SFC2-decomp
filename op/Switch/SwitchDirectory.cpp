@@ -539,7 +539,11 @@ void nSwitch::tSwitchDirectory::fn_0071fed0( std::list< tCallback< long >* >::it
 // object directory. The casts name the callees by the classes that claim them.
 // HYPOTHESIS: the original calls SetVal (0x00722760) in all three steps of the count; this build
 // expands it in the two decrements, and so has one more stack slot and this, the count and the switch
-// ID in other registers (ebx, esi, edi for edi, ebx, esi).
+// ID in other registers (ebx, esi, edi for edi, ebx, esi). With the stand-in of 0x00720250 for all three
+// steps the frame, those registers and the first 0x120 bytes agree, but this is not loaded into edi
+// again after the size check: the list pointers and a zero take edi. Tried there without effect: Lock
+// called directly, begin() for operator[], a member that makes the slot 22 call. The prefix form of a
+// step swaps ebx and edi.
 // FUNCTION: STARFLEETOP 0x0071ff00
 void nSwitch::tSwitchDirectory::fn_0071ff00( long switchID )
 {

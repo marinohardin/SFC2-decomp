@@ -16,7 +16,7 @@ inline T& tAccessPointer<T, Guard>::operator*()
 #include "unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.h"
 #include "unsorted/fn_00719a70_optex.h"
 #include "unsorted/fn_0071afa0_pointer.h"
-
+#include "unsorted/fn_00719990_optex.h"
 
 
 
@@ -56,6 +56,78 @@ int16 nSwitch::tAsyncDataHandler::tImpl::fn_0071b150( int32u arg, tConstSmartPtr
 	return id;
 }
 
+// MATCH-ONLY: the SDK's scoped lock with its destructor and tOptex::Leave expanded, for Done below.
+class fn_0071b2e0_guard
+{
+public:
+	__forceinline fn_0071b2e0_guard( tOptex* optex )
+		: fOptex( optex )
+	{
+		fNeedToLeave = true;
+		fOptex->Enter();
+	}
+
+	__forceinline ~fn_0071b2e0_guard()
+	{
+		if( fNeedToLeave )
+			( (fn_0071afa0_optex*)fOptex )->Leave();
+	}
+
+private:
+	bool	fNeedToLeave;
+	tOptex*	fOptex;
+};
+
+// MATCH-ONLY: the SDK's access pointer as 0x0071b2e0 expands it: the accessors expand their guard whole,
+// Done expands tOptex::Leave too, and the destructor calls the guard's destructor (0x00429a18).
+template< typename tnPtrType >
+class fn_0071b2e0_pointer : public fn_0071b150_access
+{
+public:
+	__forceinline fn_0071b2e0_pointer( fn_0071afa0_wrapper& wrapper )
+		: fn_0071b150_access( wrapper )
+	{
+	}
+
+	__forceinline ~fn_0071b2e0_pointer()
+	{
+		tOptex::tGuard guard( (tOptex*)fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+	__forceinline tnPtrType* operator->()
+	{
+		fn_0071afa0_guard guard( (tOptex*)fAccess );
+		return fPointer;
+	}
+
+	__forceinline tnPtrType& operator*()
+	{
+		fn_0071afa0_guard guard( (tOptex*)fAccess );
+		return *fPointer;
+	}
+
+	__forceinline void Done()
+	{
+		fn_0071b2e0_guard guard( (tOptex*)fAccess );
+		if( fPointer != NULL )
+		{
+			fPointerGuard->fOptex.Leave();
+			fPointer = NULL;
+		}
+	}
+
+private:
+	tnPtrType*			fPointer;
+	fn_0071c2f0_node*	fPointerGuard;
+};
+
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the last Enter,
+// the library's copy of tOptex::Enter (unsorted/fn_00719990_optex.h).
 // FUNCTION: STARFLEETOP 0x0071b2e0
 nSwitch::tObject_007197c0* nSwitch::tAsyncDataHandler::tImpl::fn_0071b2e0( int16 id )
 {
@@ -63,10 +135,14 @@ nSwitch::tObject_007197c0* nSwitch::tAsyncDataHandler::tImpl::fn_0071b2e0( int16
 		return NULL;
 
 	int16 index = id - 1;
-	tProcedures::iPtr pCurProcedures = field_20.Lock();
-	validate( index < pCurProcedures->size() );
+	fn_0071b2e0_pointer< std::vector<tObject_007197c0*> > pCurProcedures( (fn_0071afa0_wrapper&)field_20 );
+	if( !( index < pCurProcedures->size() ) )
+	{
+		nException::tValidationFailed failed( "index < pCurProcedures->size()", __FILE__, 513 );
+		failed.ReportException();
+	}
 	tObject_007197c0* procedure = (*pCurProcedures)[ index ];
 	pCurProcedures.Done();
-	procedure->field_00.Enter();
+	( (fn_00719990_optex&)procedure->field_00 ).fn_00719990();
 	return procedure;
 }
