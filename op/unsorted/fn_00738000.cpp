@@ -26,3 +26,18 @@ extern "C" int __cdecl fprintf(FILE* stream, const char* format, ...)
 	fn_0073aa41(stream);
 	return result;
 }
+
+FILE* fn_0073e47a();
+FILE* fn_0073e30a(const char* path, const char* mode, int sharing, FILE* stream);
+
+// HYPOTHESIS: 0x0073e47a reserves a locked stream before the open.
+// FUNCTION: STARFLEETOP 0x00738166
+FILE* fn_00738166(const char* path, const char* mode, int sharing)
+{
+	FILE* stream = fn_0073e47a();
+	if (!stream)
+		return 0;
+	FILE* result = fn_0073e30a(path, mode, sharing, stream);
+	fn_0073aa41(stream);
+	return result;
+}
