@@ -29,11 +29,8 @@ protected:
 	struct _Node;
 	typedef _Node*	_Nodeptr;
 public:
-	class iterator : public _Bidit<value_type, ptrdiff_t>
-	{
-	protected:
-		_Nodeptr	_Ptr;
-	};
+	class iterator;
+	friend class iterator;
 	typedef pair<iterator, bool>	_Pairib;
 
 	_Pairib	insert( const value_type& _V );
@@ -43,5 +40,13 @@ public:
 
 typedef std::_Tree<long, std::pair<const long, fn_0061b7f0_Value *>, std::map<long, fn_0061b7f0_Value *>::_Kfn,
 	std::less<long>, std::allocator<fn_0061b7f0_Value *> > fn_0061b7f0_tree;
+
+#ifndef fn_0061b7f0_tree_LIBRARY
+class fn_0061b7f0_tree::iterator : public std::_Bidit<fn_0061b7f0_tree::value_type, ptrdiff_t>
+{
+protected:
+	_Nodeptr	_Ptr;
+};
+#endif
 
 #endif	// fn_0061b7f0_tree_h
