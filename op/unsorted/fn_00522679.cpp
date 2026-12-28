@@ -443,9 +443,9 @@ public:
 	int fn_0051bfce(int param_1);
 };
 
-// HYPOTHESIS: a member of tAIUnitDataList (declared only in fn_00520AB2.cpp), reached as a
-// fastcall like fn_00522e1b there; the original passes the third argument as a float.
-void __fastcall fn_00520dad(char *self, int, int a, int b, float c, int d);
+// MATCH-ONLY: 0x00520dad is claimed with an int as its third parameter; the original passes a float
+// here (fld, fstp), so the call goes through a member pointer that says so.
+typedef void (tAIUnitData::*fn_00520dad_member)(int, int, float, int);
 
 // FUNCTION: STARFLEETOP 0x00522dc6
 // HYPOTHESIS: a member of fn_0090bed4_Object, a fastcall like its neighbours.
@@ -457,7 +457,7 @@ char __fastcall fn_00522dc6(fn_0090bed4_Object *self, int, int param_1, int para
 		if (iVar1 != 0) {
 			int index = ((tObject_00522e1b *)self)->fn_00522e1b(param_1);
 			if (index != -1) {
-				fn_00520dad((char *)self + 0x218, 0, index, param_3, param_4, iVar1);
+				(((tAIUnitData *)((char *)self + 0x218))->*(fn_00520dad_member)&tAIUnitData::fn_00520dad)(index, param_3, param_4, iVar1);
 				return 1;
 			}
 		}
