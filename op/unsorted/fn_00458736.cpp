@@ -269,10 +269,7 @@ int fn_004587a5_Object::fn_00458b0c()
 	if (g_0090bf78 > 0 && g_00842c3c > 0)
 	{
 		unsigned long now = ((fn_00432316_owner &)gNetControl).fn_00432316();
-		// MATCH-ONLY: the two locals keep the order of the loads and the register of the sum.
-		int wait = g_00842c3c;
-		unsigned long start = g_0090bf78;
-		if (now > start + wait)
+		if (now > g_0090bf78 + g_00842c3c)
 		{
 			m08 = 1;
 			m12 = 1;
