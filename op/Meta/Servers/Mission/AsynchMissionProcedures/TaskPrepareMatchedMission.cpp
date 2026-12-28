@@ -53,12 +53,35 @@ template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPolit
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
 
-// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// MATCH-ONLY: the access pointer 0x00582d40 returns, under a name of its own. 0x00581eb2 expands its
+// destructor before this unit defines ~tOptex, so the copy VC6 emits for the unwinding is not the
+// original's (0x0042c75e, claimed in unsorted/fn_0042C000.cpp) and must not carry its name. VC6
+// copies a class returned through a cast member pointer, so the constructor passes the result's
+// place itself; taking the task and not the owner keeps the original's registers, and the bases its
+// order of unwind states. The cast names the folded Done (0x005f4352) by its one symbol, as
 // unsorted/fn_0057F000.cpp does.
-template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+struct fn_00581eb2_result
 {
-	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
-}
+	fn_00581eb2_result( fn_00581aaf_object* task )
+	{
+		typedef void ( fn_00582ccb_owner::*tMethod )( fn_00581eb2_result* );
+		( ( (fn_00582ccb_owner*)task->field_08 )->*( (tMethod)&fn_00582ccb_owner::fn_00582d40 ) )( this );
+	}
+
+	char	field_00[sizeof( tAccessPointer_0060422e )];
+};
+
+struct fn_00581eb2_guard : public fn_00581eb2_result
+{
+	fn_00581eb2_guard( fn_00581aaf_object* task ) : fn_00581eb2_result( task ) {}
+	~fn_00581eb2_guard() { ( (tOptex*)this )->tOptex::~tOptex(); }
+};
+
+struct fn_00581eb2_campaign : public fn_00581eb2_guard
+{
+	fn_00581eb2_campaign( fn_00581aaf_object* task ) : fn_00581eb2_guard( task ) {}
+	~fn_00581eb2_campaign() { reinterpret_cast<tAccessPointer_0060422e*>(this)->Done(); }
+};
 
 // Returns one of the server's strings, chosen by the mission's hex.
 // HYPOTHESIS: the object at +0x3b4 is the matched mission, by the point at +0x60; the vector of
@@ -143,7 +166,7 @@ void fn_00581aaf_object::fn_00581eb2()
 	mission->field_30 = ( (fn_00582dab_owner*)field_08 )->fn_00582dab();
 	( (tTaskPrepareMatchedMission*)this )->fn_005822ae( mission->field_84, *(tMetaMapHex*)( (fn_0057a481_object*)field_10 )->fn_0057a49d() );
 
-	tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_00582ccb_owner*)field_08 )->fn_00582d40();
+	fn_00581eb2_campaign campaign( this );
 	mission->field_f4 = ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_b8;
 	mission->field_f8 = ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_bc;
 	( (tAccessPointer_0060422e&)campaign ).Done();
