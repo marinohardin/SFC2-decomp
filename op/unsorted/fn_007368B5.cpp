@@ -296,3 +296,39 @@ int fn_00736d7c()
 {
 	return fn_00736d85(1);
 }
+
+extern FILE** g_00c81d60;
+extern int g_00c82d80;
+void fn_0073b130(int index);
+void fn_0073b191(int index);
+void fn_0073aa1e(int index, FILE* stream);
+void fn_0073aa70(int index, FILE* stream);
+
+// HYPOTHESIS: 0x00736cc3 passes zero for fflush(NULL). 0x00736d7c
+// requests a count instead. Recheck the stream after locking it.
+// FUNCTION: STARFLEETOP 0x00736d85
+int fn_00736d85(int all)
+{
+	int count = 0;
+	int error = 0;
+	fn_0073b130(2);
+	for (int i = 0; i < g_00c82d80; ++i)
+	{
+		if (!g_00c81d60[i] || !(g_00c81d60[i]->_flag & 0x83))
+			continue;
+		fn_0073aa1e(i, g_00c81d60[i]);
+		if (g_00c81d60[i]->_flag & 0x83)
+		{
+			if (all == 1)
+			{
+				if (fn_00736cf2(g_00c81d60[i]) != EOF)
+					++count;
+			}
+			else if (!all && (g_00c81d60[i]->_flag & 2) && fn_00736cf2(g_00c81d60[i]) == EOF)
+				error = EOF;
+		}
+		fn_0073aa70(i, g_00c81d60[i]);
+	}
+	fn_0073b191(2);
+	return all == 1 ? count : error;
+}
