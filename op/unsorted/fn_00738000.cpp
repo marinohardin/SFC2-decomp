@@ -300,3 +300,9 @@ extern "C" int __cdecl isdigit(int value)
 {
 	return g_0088eddc > 1 ? fn_0073a6d1(value, 4) : g_0088ebd0[value] & 4;
 }
+
+// FUNCTION: STARFLEETOP 0x00738a19
+extern "C" int __cdecl isspace(int value)
+{
+	return g_0088eddc > 1 ? fn_0073a6d1(value, 8) : g_0088ebd0[value] & 8;
+}
