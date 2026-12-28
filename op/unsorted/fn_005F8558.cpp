@@ -22,6 +22,10 @@ inline tOptex::tGuard::~tGuard()
 
 // The copy unsorted/fn_00402000.cpp defines (0x00402d42).
 template<> std::vector<std::string>::~vector();
+// The copies unsorted/fn_005FB000.cpp defines (0x005fb124, 0x005fb06b).
+template<> std::vector<std::string>::iterator std::vector<std::string>::insert( iterator _P, const std::string& _X );
+template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::operator[]( const int& _Kv );
+#include "unsorted/fn_005fb3df_tree.h"	// what the insert the map emits here calls
 
 tSettings *fn_0040c868();
 std::string fn_005d11f8( const std::string& text );
@@ -102,4 +106,36 @@ void tMetaClientChatCtlrC::fn_005f8b14()
 	}
 
 	guard.Leave();
+}
+
+// HYPOTHESIS: the map at +0x128 holds a vector of strings under each number, as 0x005f9b09 has it.
+typedef std::map< int, std::vector< std::string > > fn_005f8c0b_map;
+
+// HYPOTHESIS: a macro or a block for each string, which is made before its number is stored for
+// operator[] and dies before the next one.
+#define fn_005f8c0b_add( commands, command, literal ) \
+	{ \
+		std::string text( literal ); \
+		( commands )[command].push_back( text ); \
+	}
+
+// Fills the map at +0x128 with the strings of each command; those under 0x3e8 open a command.
+// FUNCTION: STARFLEETOP 0x005f8c0b
+void tMetaClientChatCtlrC::fn_005f8c0b()
+{
+	tOptex::tGuard guard( &field_16c );
+
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3e8, "/" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3e8, ":" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3e9, "/emote" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3e9, ":" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ec, "/join" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ef, "/list" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ef, "/channels" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ee, "/afk" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ee, "/away" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ea, "/tell" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3ea, "/whisper" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3f0, "/help" );
+	fn_005f8c0b_add( *(fn_005f8c0b_map*)&field_128, 0x3f0, "/?" );
 }
