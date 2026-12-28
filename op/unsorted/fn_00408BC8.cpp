@@ -21,6 +21,108 @@ void fn_0040ecc4(int n, tSFCStream& buf, unsigned char flags, char* name);
 void fn_0040ecfd(char* text, tSFCStream& buf, unsigned char flags);
 void fn_0040ed22(tSFCStream& buf, unsigned char flags);
 
+// Copies a specification, all but the fields from m_654 to m_668, and returns this one.
+// HYPOTHESIS: the source is a ship spec; the class in the signature is a placeholder.
+// MATCH-ONLY: a macro, because a local reference to the source swaps operands in the last loop.
+#define OTHER (*(const tShipSpecs *)source)
+// FUNCTION: STARFLEETOP 0x00408bc8
+tShipSpecs *tShipSpecs::fn_00408bc8( fn_004082c3_Source *source )
+{
+
+	m_0c = OTHER.m_0c;
+	m_10 = OTHER.m_10;
+	fn_007364c0(m_14, OTHER.m_14);
+	m_34 = OTHER.m_34;
+	fn_007364c0(m_38, OTHER.m_38);
+	fn_007364c0(m_138, OTHER.m_138);
+	fn_007364c0(m_238, OTHER.m_238);
+	fn_007364c0(m_338, OTHER.m_338);
+	m_378 = OTHER.m_378;
+	m_388 = OTHER.m_388;
+	m_38c = OTHER.m_38c;
+	m_390 = OTHER.m_390;
+	m_37c = OTHER.m_37c;
+	m_380 = OTHER.m_380;
+	m_384 = OTHER.m_384;
+	m_394 = OTHER.m_394;
+	m_398 = OTHER.m_398;
+	m_39c = OTHER.m_39c;
+	m_3a0 = OTHER.m_3a0;
+	m_3a4 = OTHER.m_3a4;
+	m_3a8 = OTHER.m_3a8;
+	m_3c4 = OTHER.m_3c4;
+	for (int i = 0; i < 6; i++)
+		m_3ac[i] = OTHER.m_3ac[i];
+	for (int j = 0; j < 25; j++)
+	{
+		const fn_00401862_entry &from = OTHER.m_3c8[j];
+		fn_00401862_entry &to = m_3c8[j];
+		to.m00 = from.m00;
+		to.m04 = from.m04;
+		to.m08 = from.m08;
+		to.m0c = from.m0c;
+	}
+	m_558 = OTHER.m_558;
+	m_55c = OTHER.m_55c;
+	m_560 = OTHER.m_560;
+	m_564 = OTHER.m_564;
+	m_568 = OTHER.m_568;
+	m_56c = OTHER.m_56c;
+	m_570 = OTHER.m_570;
+	m_574 = OTHER.m_574;
+	m_578 = OTHER.m_578;
+	m_57c = OTHER.m_57c;
+	m_580 = OTHER.m_580;
+	m_584 = OTHER.m_584;
+	m_588 = OTHER.m_588;
+	m_58c = OTHER.m_58c;
+	m_590 = OTHER.m_590;
+	m_594 = OTHER.m_594;
+	m_598 = OTHER.m_598;
+	m_59c = OTHER.m_59c;
+	m_5a0 = OTHER.m_5a0;
+	for (i = 0; i < 4; i++)
+	{
+		m_5a4[i] = OTHER.m_5a4[i];
+		m_66c[i] = OTHER.m_66c[i];
+	}
+	m_5b4 = OTHER.m_5b4;
+	m_5b8 = OTHER.m_5b8;
+	m_5bc = OTHER.m_5bc;
+	m_5c0 = OTHER.m_5c0;
+	m_5c4 = OTHER.m_5c4;
+	m_5c8 = OTHER.m_5c8;
+	m_5cc = OTHER.m_5cc;
+	m_5d0 = OTHER.m_5d0;
+	m_5d4 = OTHER.m_5d4;
+	m_5d8 = OTHER.m_5d8;
+	m_5dc = OTHER.m_5dc;
+	m_5e0 = OTHER.m_5e0;
+	m_5e4 = OTHER.m_5e4;
+	m_5e8 = OTHER.m_5e8;
+	m_5ec = OTHER.m_5ec;
+	m_5f0 = OTHER.m_5f0;
+	m_5f4 = OTHER.m_5f4;
+	m_5f8 = OTHER.m_5f8;
+	m_5fc = OTHER.m_5fc;
+	m_600 = OTHER.m_600;
+	m_604 = OTHER.m_604;
+	m_608 = OTHER.m_608;
+	m_60c = OTHER.m_60c;
+	m_610 = OTHER.m_610;
+	m_614 = OTHER.m_614;
+	m_618 = OTHER.m_618;
+	m_61c = OTHER.m_61c;
+	m_620 = OTHER.m_620;
+	m_624 = OTHER.m_624;
+	m_628 = OTHER.m_628;
+	m_62c = OTHER.m_62c;
+	fn_007364c0(m_630, OTHER.m_630);
+	m_650 = OTHER.m_650;
+	return this;
+}
+#undef OTHER
+
 // Reads or writes the whole specification, by the mode in a2.
 // FUNCTION: STARFLEETOP 0x00408ff5
 void tShipSpecs::fn_00408ff5(tSFCStream *aStream, int a2)
