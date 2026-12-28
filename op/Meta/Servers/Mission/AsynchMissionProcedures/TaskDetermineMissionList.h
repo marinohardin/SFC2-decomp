@@ -45,6 +45,9 @@ private:
     // HYPOTHESIS: 0x005816bc is a member by its address alone; it does not use this. 0x00581813 is
     // one by the members it reads: the controller at +0x08 and the vector of missions at +0x10.
     int fn_005816bc( int32 terrain, int32 flags );
+    // The next two do not use this either; their caller, 0x00580deb, loads it into ecx.
+    int fn_0058173f( int32 flags, int32 mask );
+    int fn_005817a8( int8u flags, int32 mask );
     void fn_00581813( const tServCharacter& character, std::vector<int>& scores );
 
     void* field_04;

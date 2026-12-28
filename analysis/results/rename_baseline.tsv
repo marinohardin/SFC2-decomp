@@ -397,3 +397,9 @@ address	base symbol	new symbol
 # Not a member: its one caller, 0x00732ad0, loads ecx with the name (0x00732c25) and edx with the pool (0x00732c22), which nothing
 # else reads, and pushes the count and the ids: a __fastcall free function of four arguments.
 0x00732f60	?fn_00732f60@fn_00732f60_owner@@QAEHHH@Z	?fn_00732f60@@YIHPBDPADKPAK@Z
+# Members of the task: their one caller, 0x00580deb, loads its own this into ecx before each call (mov ecx, esi).
+0x0058173f	?fn_0058173f@@YGHJJ@Z	?fn_0058173f@tTaskDetermineMissionList@@AAEHJJ@Z
+0x005817a8	?fn_005817a8@@YGHEJ@Z	?fn_005817a8@tTaskDetermineMissionList@@AAEHEJ@Z
+# Members of the object 0x0058eeca returns: their callers, 0x005896a0 and 0x005897d4, load that object into ecx before the call.
+0x0058d541	?fn_0058d541@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058d541@fn_0058d541_owner@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x0058d68d	?fn_0058d68d@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058d68d@fn_0058d541_owner@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z

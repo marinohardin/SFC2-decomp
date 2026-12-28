@@ -232,18 +232,12 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
 template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
 
-// Defined in unsorted/fn_00581000.cpp.
-int __stdcall fn_0058173f( int32 flags, int32 mask );
-int __stdcall fn_005817a8( int8u flags, int32 mask );
-
 // HYPOTHESIS: scores each mission for the matched character by four weighted parts: how recently it
 // was played, who holds the hex, what the hex contains, and the character's ships against the
 // first team whose slot is of kind 2.
 // MATCH-ONLY: the score lists are declared as fn_005717f7_vector for the name of their destructor;
 // the other casts name the classes the settings' accessors and the folded functions are claimed on.
-// Not claimed yet: this is 0x00580deb. All that differs is two loads of this into ecx: the original
-// calls 0x0058173f and 0x005817a8 as members of this class, and they are claimed as free __stdcall
-// functions. With both declared as members and defined so, every byte agrees.
+// FUNCTION: STARFLEETOP 0x00580deb
 bool tTaskDetermineMissionList::fn_00580deb( int param_1, std::vector<int>& scores )
 {
     const tServCharacter* character = (const tServCharacter*)&( (tMetaMapNormalHex*)field_0c )->fn_005e488e();
