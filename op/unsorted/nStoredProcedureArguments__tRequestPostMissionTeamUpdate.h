@@ -11,6 +11,7 @@
 #include "unsorted/tCompressedPosition.h"
 #include "unsorted/tShip.h"
 #include "unsorted/nSwitch__tAddress.h"
+#include <utility>
 #include <vector>
 
 struct fn_0059f5fc_elem;
@@ -34,8 +35,16 @@ public:
 	virtual void StreamIn( nDataStore::tInput& input );
 
 protected:
+	// HYPOTHESIS: one member, a std::pair of a tID and a bool: 0x0055e63c stores the bool before the
+	// unwind state that counts the tID as built, which two separate members do not give.
+	// MATCH-ONLY: the pair is seen only by the unit that sets the switch; the copy constructor and the
+	// assignment in unsorted/fn_0059F000.cpp still name its halves as two members, at the same offsets.
+#ifdef TEAM_UPDATE_REQUEST_PAIR_MEMBER
+	std::pair< nDatabase::tID, bool > field_18p;
+#else
 	nDatabase::tID field_18;
 	bool field_28;
+#endif
 	std::vector<tShip> field_2c;
 	tCompressedPosition field_3c;
 	int32 field_50;
