@@ -72,13 +72,14 @@ int tPPD::vfunction133()
 			return 1;
 		if (field_f4 > g_007a94ac)
 			return 0;
-		return -1;
 	}
-	if (field_f4 < g_00857510[0])
-		return -1;
-	if (field_f4 < g_00857510[6])
+	else if (field_f4 >= g_00857510[0])
+	{
+		if (field_f4 >= g_00857510[6])
+			return 1;
 		return 0;
-	return 1;
+	}
+	return -1;
 }
 
 // FUNCTION: STARFLEETOP 0x004ea7e3

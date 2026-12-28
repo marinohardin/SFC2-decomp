@@ -336,7 +336,7 @@ void tPhotonTube::vfunction65(char param_1)
 	vfunction124(fHolding);
 }
 
-// MATCH-ONLY: 0x004e6b9f puts mode 1 after the shared return to preserve VC6's jump layout.
+// MATCH-ONLY: 0x004e6b9f keeps separate 0 and 3 arms for VC6 to fold into the shared return.
 // FUNCTION: STARFLEETOP 0x004e6b9f
 float tPhotonTube::vfunction142(char param_1, unsigned char param_2)
 {
@@ -346,19 +346,18 @@ float tPhotonTube::vfunction142(char param_1, unsigned char param_2)
 	float result = 0.0f;
 	switch (param_2)
 	{
-	case 1:
-		goto L_two;
 	case 0:
+		result = 1.0f;
+		goto L_return;
 	case 3:
 		result = 1.0f;
+	default:
+	L_return:
+		return result;
+	case 1:
+		result = 2.0f;
+		goto L_return;
 	}
-
-L_return:
-	return result;
-
-L_two:
-	result = 2.0f;
-	goto L_return;
 }
 
 // MATCH-ONLY: 0x004e6bed keeps separate 0 and 3 arms for VC6 to fold into the shared return.
