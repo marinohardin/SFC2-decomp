@@ -62,3 +62,27 @@ template<> const std::time_get<unsigned short, std::istreambuf_iterator<unsigned
 	return *static_cast<const std::time_get<unsigned short, std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >*>(facet);
 }
 }
+
+// HYPOTHESIS: the allocation and virtual table identify the locale facet.
+// The registration at 0x00753bfb supplies the fallback for the classic locale.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x00753237
+template<> const std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >& use_facet(const std::locale& loc, const std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >*, bool classic)
+{
+	static const std::locale::facet* saved = 0;
+	std::_Lockit lock;
+	size_t id = std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >::id;
+	const std::locale::facet* facet = loc._Getfacet(id, true);
+	if (!facet)
+	{
+		if (!classic || !loc._Iscloc())
+			throw std::bad_cast("missing locale facet");
+		if (saved)
+			facet = saved;
+		else
+			facet = saved = (const std::locale::facet*)fn_00753bfb((fn_00402b90_Obj*)new std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >);
+	}
+	return *static_cast<const std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >*>(facet);
+}
+}
