@@ -375,32 +375,29 @@ void __fastcall fn_00734970(char *, char *node, char **, char **head)
 	*head = node;
 }
 
-// HYPOTHESIS: a pool's built-in free-list entries start at +0x78,
-// +0x8c and +0xa0, the last two acting as sentinels.
+// HYPOTHESIS: the pool proper follows the region's 16-byte header. It holds its
+// first region's entry, the free chain and two list heads with their sentinels.
 // FUNCTION: STARFLEETOP 0x00734990
 void fn_00734990(char *pool, unsigned long reserved, unsigned long committed)
 {
-	unsigned long extent = reserved;
+	char *heap = pool + 16;
 	*(unsigned long *)pool = committed | 1;
-	*(unsigned long *)(pool + 0x08) = committed;
 	*(char **)(pool + 4) = 0;
-	*(char **)(pool + 0x0c) = 0;
-	*(unsigned long *)(pool + 0x80) = committed - 16;
-	char *node = pool + 0x8c;
-	*(char **)(pool + 0x88) = node;
-	*(char **)(pool + 0x94) = node;
-	*(char **)node = 0;
-	*(char **)(pool + 0x90) = node;
-	*(char **)(pool + 0x78) = pool;
-	*(unsigned long *)(pool + 0x7c) = extent - 16;
-	*(char **)(pool + 0x84) = 0;
-	*(unsigned long *)(pool + 0x98) = 0;
-	char *&head = *(char **)(pool + 0x9c);
-	head = pool + 0xa0;
-	*(unsigned long *)(head + 0x0c) = 0;
-	*(char **)head = 0;
-	*(char **)(head + 4) = head;
-	*(char **)(head + 8) = head;
+	*(unsigned long *)(pool + 8) = committed;
+	*(unsigned long *)(pool + 0x0c) = 0;
+	*(char **)(heap + 0x68) = pool;
+	*(unsigned long *)(heap + 0x6c) = reserved - 16;
+	*(unsigned long *)(heap + 0x70) = committed - 16;
+	*(char **)(heap + 0x74) = 0;
+	*(char **)(heap + 0x78) = heap + 0x7c;
+	*(unsigned long *)(heap + 0x88) = 0;
+	*(char **)(heap + 0x7c) = 0;
+	*(char **)(heap + 0x80) = *(char **)(heap + 0x84) = heap + 0x7c;
+	*(char **)(heap + 0x8c) = heap + 0x90;
+	*(unsigned long *)(*(char **)(heap + 0x8c) + 0x0c) = 0;
+	**(char ***)(heap + 0x8c) = 0;
+	*(char **)(*(char **)(heap + 0x8c) + 4) = *(char **)(heap + 0x8c);
+	*(char **)(*(char **)(heap + 0x8c) + 8) = *(char **)(heap + 0x8c);
 }
 
 extern char *g_0088e7d0;
@@ -411,8 +408,17 @@ extern int g_0088e7e4;
 char *__fastcall fn_00734c50(char *pool, char *start, unsigned long size);
 int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
 
+static inline unsigned long RegionSpan(char *base)
+{
+	unsigned long value = *(unsigned long *)base;
+	return (value & 1) ? value & ~1UL : *(unsigned long *)(value + 0xc);
+}
+
 // HYPOTHESIS: a set low bit stores the size directly instead of a
 // descriptor. Extend the last reservation or link a new one at the end.
+// HYPOTHESIS: not exact: only the head of the loop differs, 0x00734ac2 to 0x00734ade and the size
+// after it. The original tests the start once and keeps the branches for a given start and for no
+// previous entry behind the loop's last jump; this source tests it twice, with those branches in line.
 // FUNCTION: STARFLEETOP 0x00734a20
 char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, unsigned long flags)
 {
@@ -444,17 +450,10 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 	{
 		char *address = start;
 		if (!address)
-		{
-			if (previous)
-			{
-				address = *(char **)previous;
-				unsigned long value = *(unsigned long *)address;
-				address += (value & 1) ? value & ~1UL : *(unsigned long *)(value + 0xc);
-			}
-			size = need > g_0088e7d4 ? need : g_0088e7d4;
-		}
-		else
-			size = need;
+			address = previous ? *(char **)previous + RegionSpan(*(char **)previous) : 0;
+		size = need;
+		if (!start && need <= g_0088e7d4)
+			size = g_0088e7d4;
 		region = fn_007323b0(pool, address, need, &size, flags);
 		if (region)
 			break;
@@ -470,13 +469,13 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 			return 0;
 	}
 	region = (char *)(((unsigned long)region + 0xffff) & 0xffff0000);
-	size &= 0xffff0000;
+	need = size & 0xffff0000;
 	if (previous)
 	{
-		char *base = *(char **)previous;
-		if (!(*base & 1))
+		if (!(**(char **)previous & 1))
 		{
-			char *node = (*base & 1) ? 0 : *(char **)base;
+			char *base = *(char **)previous;
+			char *node = FreeRegionEntry(base);
 			unsigned long current = *(unsigned long *)(base + 8);
 			unsigned long reserved = *(unsigned long *)(node + 0xc);
 			if (current < reserved && !fn_00734e10(base, current, reserved, 1))
@@ -484,13 +483,13 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 			if (base == *(char **)previous)
 			{
 				region = base;
-				*(unsigned long *)(node + 0xc) += size;
-				*(unsigned long *)(region + 8) += size;
+				*(unsigned long *)(node + 0xc) += need;
+				*(unsigned long *)(region + 8) += need;
 			}
 		}
 		if (region != *(char **)previous)
 		{
-			char *node = fn_00734820(pool, region, size);
+			char *node = fn_00734820(pool, region, need);
 			*(char **)region = node;
 			*(long *)(region + 0xc) = 0;
 			*(unsigned long *)(region + 8) = *(unsigned long *)(node + 0xc);
@@ -498,19 +497,19 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 			*(char **)(*(char **)previous + 4) = 0;
 			**(char ***)(region + 4) = region;
 		}
-		*(unsigned long *)(previous + 0xc) += size;
+		*(unsigned long *)(previous + 0xc) += need;
 	}
 	else
 	{
-		char *node = fn_00734820(pool, region, size);
+		char *node = fn_00734820(pool, region, need);
 		*(char **)region = node;
-		*(char **)(region + 4) = fn_00734c50(pool, region, size);
+		*(char **)(region + 4) = fn_00734c50(pool, region, need);
 		*(unsigned long *)(region + 8) = *(unsigned long *)(node + 0xc);
 		*(long *)(region + 0xc) = 0;
 	}
-	g_00c7fe90 += size;
-	g_00c7fe8c += size;
-	return (*region & 1) ? 0 : *(char **)region;
+	g_00c7fe90 += need;
+	g_00c7fe8c += need;
+	return FreeRegionEntry(region);
 }
 
 // FUNCTION: STARFLEETOP 0x00734c50
