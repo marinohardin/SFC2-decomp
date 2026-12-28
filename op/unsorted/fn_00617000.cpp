@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <windows.h>
+#include <dplay.h>
 #include <map>
 #include <stdlib.h>
 #include <string.h>
@@ -124,6 +125,202 @@ void fn_006172c0_owner::fn_006172c0( std::map< long, long >* pEntries )
 	{
 		fn_006123b0( e.v1() );
 	}
+}
+
+// The compiler's own dplay.h is older than these four results; the executable gives the values.
+#if !defined( DPERR_CONNECTIONLOST )
+#define DPERR_CONNECTIONLOST	MAKE_DPHRESULT( 360 )
+#define DPERR_UNKNOWNMESSAGE	MAKE_DPHRESULT( 370 )
+#define DPERR_CANCELFAILED	MAKE_DPHRESULT( 380 )
+#define DPERR_INVALIDPRIORITY	MAKE_DPHRESULT( 390 )
+#endif
+
+// The text for a DirectPlay result; empty for a result that is not listed.
+// FUNCTION: STARFLEETOP 0x006173a0
+fn_0060f640_str fn_006173a0( long hr )
+{
+	fn_0060f640_str text;
+	switch ( hr )
+	{
+	case DP_OK:
+		text.fn_0060f810( "DP_OK:The request completed successfully." );
+		break;
+	case CLASS_E_NOAGGREGATION:
+		text.fn_0060f810( "CLASS_E_NOAGGREGATION:A non-NULL value was passed for the pUnkOuter parameter in DirectPlayCreate, DirectPlayLobbyCreate, or IDirectPlayLobby3::Connect." );
+		break;
+	case DPERR_ACCESSDENIED:
+		text.fn_0060f810( "DPERR_ACCESSDENIED:The session is full, or an incorrect password was supplied." );
+		break;
+	case DPERR_ACTIVEPLAYERS:
+		text.fn_0060f810( "DPERR_ACTIVEPLAYERS:The requested operation cannot be performed because there are existing active players." );
+		break;
+	case DPERR_ALREADYINITIALIZED:
+		text.fn_0060f810( "DPERR_ALREADYINITIALIZED:This object is already initialized." );
+		break;
+	case DPERR_APPNOTSTARTED:
+		text.fn_0060f810( "DPERR_APPNOTSTARTED:The application has not been started yet." );
+		break;
+	case DPERR_AUTHENTICATIONFAILED:
+		text.fn_0060f810( "DPERR_AUTHENTICATIONFAILED:The password or credentials supplied could not be authenticated." );
+		break;
+	case DPERR_BUFFERTOOLARGE:
+		text.fn_0060f810( "DPERR_BUFFERTOOLARGE:The data buffer is too large to store." );
+		break;
+	case DPERR_BUFFERTOOSMALL:
+		text.fn_0060f810( "DPERR_BUFFERTOOSMALL:The supplied buffer is not large enough to contain the requested data." );
+		break;
+	case DPERR_BUSY:
+		text.fn_0060f810( "DPERR_BUSY:A message cannot be sent because the transmission medium is busy." );
+		break;
+	case DPERR_CANCELFAILED:
+		text.fn_0060f810( "DPERR_CANCELFAILED:The message could not be canceled, possibly because it is a group message that has already been to sent to one or more members of the group." );
+		break;
+	case DPERR_CANNOTCREATESERVER:
+		text.fn_0060f810( "DPERR_CANNOTCREATESERVER:The server cannot be created for the new session." );
+		break;
+	case DPERR_CANTADDPLAYER:
+		text.fn_0060f810( "DPERR_CANTADDPLAYER:The player cannot be added to the session." );
+		break;
+	case DPERR_CANTCREATEGROUP:
+		text.fn_0060f810( "DPERR_CANTCREATEGROUP:A new group cannot be created." );
+		break;
+	case DPERR_CANTCREATEPLAYER:
+		text.fn_0060f810( "DPERR_CANTCREATEPLAYER:A new player cannot be created." );
+		break;
+	case DPERR_CANTCREATEPROCESS:
+		text.fn_0060f810( "DPERR_CANTCREATEPROCESS:Cannot start the application." );
+		break;
+	case DPERR_CANTCREATESESSION:
+		text.fn_0060f810( "DPERR_CANTCREATESESSION:A new session cannot be created." );
+		break;
+	case DPERR_CANTLOADCAPI:
+		text.fn_0060f810( "DPERR_CANTLOADCAPI:No credentials were supplied and the CryptoAPI package (CAPI) to use for cryptography services cannot be loaded." );
+		break;
+	case DPERR_CANTLOADSECURITYPACKAGE:
+		text.fn_0060f810( "DPERR_CANTLOADSECURITYPACKAGE:The software security package cannot be loaded." );
+		break;
+	case DPERR_CANTLOADSSPI:
+		text.fn_0060f810( "DPERR_CANTLOADSSPI:No credentials were supplied, and the Security Support Provider Interface (SSPI) that will prompt for credentials cannot be loaded." );
+		break;
+	case DPERR_CAPSNOTAVAILABLEYET:
+		text.fn_0060f810( "DPERR_CAPSNOTAVAILABLEYET:The capabilities of the DirectPlay object have not been determined yet. This error will occur if the DirectPlay object is implemented on a connectivity solution that requires polling to determine available bandwidth and latency." );
+		break;
+	case DPERR_CONNECTING:
+		text.fn_0060f810( "DPERR_CONNECTING:The method is in the process of connecting to the network. The application should keep using the method until it returns DP_OK, indicating successful completion, or until it returns a different error." );
+		break;
+	case DPERR_CONNECTIONLOST:
+		text.fn_0060f810( "DPERR_CONNECTIONLOST:The service provider connection was reset while data was being sent." );
+		break;
+	case DPERR_ENCRYPTIONFAILED:
+		text.fn_0060f810( "DPERR_ENCRYPTIONFAILED:The requested information could not be digitally encrypted. Encryption is used for message privacy. This error is only relevant in a secure session." );
+		break;
+	case DPERR_ENCRYPTIONNOTSUPPORTED:
+		text.fn_0060f810( "DPERR_ENCRYPTIONNOTSUPPORTED:The type of encryption requested in the DPSECURITYDESC structure is not available. This error is only relevant in a secure session." );
+		break;
+	case DPERR_EXCEPTION:
+		text.fn_0060f810( "DPERR_EXCEPTION:An exception occurred when processing the request." );
+		break;
+	case DPERR_GENERIC:
+		text.fn_0060f810( "DPERR_GENERIC:An undefined error condition occurred." );
+		break;
+	case DPERR_INVALIDFLAGS:
+		text.fn_0060f810( "DPERR_INVALIDFLAGS:The flags passed to this method are invalid." );
+		break;
+	case DPERR_INVALIDGROUP:
+		text.fn_0060f810( "DPERR_INVALIDGROUP:The group ID is not recognized as a valid group ID for this game session." );
+		break;
+	case DPERR_INVALIDINTERFACE:
+		text.fn_0060f810( "DPERR_INVALIDINTERFACE:The interface parameter is invalid." );
+		break;
+	case DPERR_INVALIDOBJECT:
+		text.fn_0060f810( "DPERR_INVALIDOBJECT:The DirectPlay object pointer is invalid." );
+		break;
+	case DPERR_INVALIDPARAMS:
+		text.fn_0060f810( "DPERR_INVALIDPARAMS:One or more of the parameters passed to the method are invalid." );
+		break;
+	case DPERR_INVALIDPASSWORD:
+		text.fn_0060f810( "DPERR_INVALIDPASSWORD:An invalid password was supplied when attempting to join a session that requires a password." );
+		break;
+	case DPERR_INVALIDPLAYER:
+		text.fn_0060f810( "DPERR_INVALIDPLAYER:The player ID is not recognized as a valid player ID for this game session." );
+		break;
+	case DPERR_INVALIDPRIORITY:
+		text.fn_0060f810( "DPERR_INVALIDPRIORITY:The specified priority is not within the range of allowed priorities, which is inclusively 0-65535." );
+		break;
+	case DPERR_LOGONDENIED:
+		text.fn_0060f810( "DPERR_LOGONDENIED:The session could not be opened because credentials are required, and either no credentials were supplied, or the credentials were invalid." );
+		break;
+	case DPERR_NOCAPS:
+		text.fn_0060f810( "DPERR_NOCAPS:The communication link that DirectPlay is attempting to use is not capable of this function." );
+		break;
+	case DPERR_NOCONNECTION:
+		text.fn_0060f810( "DPERR_NOCONNECTION:No communication link was established." );
+		break;
+	case DPERR_NOINTERFACE:
+		text.fn_0060f810( "DPERR_NOINTERFACE:The interface is not supported." );
+		break;
+	case DPERR_NOMESSAGES:
+		text.fn_0060f810( "DPERR_NOMESSAGES:There are no messages in the receive queue." );
+		break;
+	case DPERR_NONAMESERVERFOUND:
+		text.fn_0060f810( "DPERR_NONAMESERVERFOUND:No name server (host) could be found or created. A host must exist to create a player." );
+		break;
+	case DPERR_NONEWPLAYERS:
+		text.fn_0060f810( "DPERR_NONEWPLAYERS:The session is not accepting any new players." );
+		break;
+	case DPERR_NOPLAYERS:
+		text.fn_0060f810( "DPERR_NOPLAYERS:There are no active players in the session." );
+		break;
+	case DPERR_NOSESSIONS:
+		text.fn_0060f810( "DPERR_NOSESSIONS:There are no existing sessions for this game." );
+		break;
+	case DPERR_NOTLOBBIED:
+		text.fn_0060f810( "DPERR_NOTLOBBIED:Returned by the IDirectPlayLobby3::Connect method if the application was not started by using the IDirectPlayLobby3::RunApplication method, or if there is no DPLCONNECTION structure currently initialized for this DirectPlayLobby object." );
+		break;
+	case DPERR_NOTLOGGEDIN:
+		text.fn_0060f810( "DPERR_NOTLOGGEDIN:An action cannot be performed because a player or client application is not logged in. Returned by the IDirectPlay4::Send method when the client application tries to send a secure message without being logged in." );
+		break;
+	case DPERR_OUTOFMEMORY:
+		text.fn_0060f810( "DPERR_OUTOFMEMORY:There is insufficient memory to perform the requested operation." );
+		break;
+	case DPERR_PENDING:
+		text.fn_0060f810( "DPERR_PENDING:Not an error, this return indicates that an asynchronous send has reached the point where it is successfully queued. See SendEx for more information." );
+		break;
+	case DPERR_PLAYERLOST:
+		text.fn_0060f810( "DPERR_PLAYERLOST:A player has lost the connection to the session." );
+		break;
+	case DPERR_SENDTOOBIG:
+		text.fn_0060f810( "DPERR_SENDTOOBIG:The message being sent by the IDirectPlay4::Send method is too large." );
+		break;
+	case DPERR_SESSIONLOST:
+		text.fn_0060f810( "DPERR_SESSIONLOST:The connection to the session has been lost." );
+		break;
+	case DPERR_SIGNFAILED:
+		text.fn_0060f810( "DPERR_SIGNFAILED:The requested information could not be digitally signed. Digital signatures are used to establish the authenticity of messages." );
+		break;
+	case DPERR_TIMEOUT:
+		text.fn_0060f810( "DPERR_TIMEOUT:The operation could not be completed in the specified time." );
+		break;
+	case DPERR_UNAVAILABLE:
+		text.fn_0060f810( "DPERR_UNAVAILABLE:The requested function is not available at this time." );
+		break;
+	case DPERR_UNINITIALIZED:
+		text.fn_0060f810( "DPERR_UNINITIALIZED:The requested object has not been initialized." );
+		break;
+	case DPERR_UNKNOWNAPPLICATION:
+		text.fn_0060f810( "DPERR_UNKNOWNAPPLICATION:An unknown application was specified." );
+		break;
+	case DPERR_UNKNOWNMESSAGE:
+		text.fn_0060f810( "DPERR_UNKNOWNMESSAGE:The message ID isn't valid. Returned from IDirectPlay4::CancelMessage if the ID of the message to be cancelled is invalid." );
+		break;
+	case DPERR_UNSUPPORTED:
+		text.fn_0060f810( "DPERR_UNSUPPORTED:The function or feature is not available in this implementation or on this service provider. Returned from IDirectPlay4::GetGroupConnectionSettings and IDirectPlay4::SetGroupConnectionSettings if they are called from a session that is not a lobby session. Returned from IDirectPlay4::SendEx if the priority or timeout is set, and these are not supported by the service provider and DirectPlay protocol is not on. Returned from IDirectPlay4::GetMessageQueue if you check the send queue and this is not supported by the service provider and DirectPlay protocol is not on." );
+		break;
+	case DPERR_USERCANCEL:
+		text.fn_0060f810( "DPERR_USERCANCEL:Can be returned in two ways. 1) The user canceled the connection process during a call to the IDirectPlay4::Open method. 2) The user clicked Cancel in one of the DirectPlay service provider dialog boxes during a call to IDirectPlay4::EnumSessions." );
+		break;
+	}
+	return text;
 }
 
 // HYPOTHESIS: the owner is not known. 0x00617cd0 fills four longs of its first argument's
