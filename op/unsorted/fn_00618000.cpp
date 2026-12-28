@@ -15,6 +15,9 @@
 #include "unsorted/fn_00618850_owner.h"
 #include "unsorted/Integer.h"
 #include "unsorted/tNetSessionBase.h"
+#include "unsorted/fn_0060f950_Object.h"
+#include "unsorted/fn_00614330_Owner.h"
+#include "Tiger/tstring.h"
 
 // HYPOTHESIS: the value kept in 0x006181d0's map: a number and a name.
 struct fn_006181d0_Entry
@@ -86,6 +89,14 @@ public:
 	HANDLE f160;
 	HANDLE f164;
 };
+
+// HYPOTHESIS: starts the receive thread, then passes 0 to the object at 0x00c3b62c.
+// FUNCTION: STARFLEETOP 0x00618290
+void fn_0060f950_Object::fn_00618290()
+{
+	( (fn_006182b0_owner*)this )->fn_006182b0();
+	g_00c3b62c->fn_006143a0( 0 );
+}
 
 // FUNCTION: STARFLEETOP 0x006182b0
 void fn_006182b0_owner::fn_006182b0()
@@ -277,4 +288,10 @@ fn_00618850_owner::~fn_00618850_owner()
 char fn_00618910_owner::fn_00618910()
 {
 	return m_18;
+}
+
+// FUNCTION: STARFLEETOP 0x00618920
+unsigned short* tString::fn_00618920()
+{
+	return fInstanceControl.fMemSpace.begin();
 }

@@ -7,6 +7,7 @@
 #include <string.h>
 #include <vector>
 
+#include "Common/Database/DatabaseObject.h"
 #include "unsorted/fn_0060f640_str.h"
 #include "unsorted/fn_00616000_Error.h"
 #include "unsorted/fn_00616700_Provider.h"
@@ -52,6 +53,15 @@ public:
 };
 
 #include "unsorted/fn_00618f70_owner.h"
+
+namespace nDatabase
+{
+// FUNCTION: STARFLEETOP 0x00618940
+const tID& tDatabaseObject::GetID() const
+{
+	return fID;
+}
+}
 
 // FUNCTION: STARFLEETOP 0x00618950
 fn_00618950_owner::fn_00618950_owner( const fn_00618850_elem* a1, int a2, const void* a3 )

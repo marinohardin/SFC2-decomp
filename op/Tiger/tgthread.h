@@ -58,6 +58,7 @@ class	tNativeThread
 // MATCH-ONLY: the class's own empty inline destructor, written out of the class so that the
 // deleting destructor can carry its claim.
 // FUNCTION: STARFLEETOP 0x00641300
+// FUNCTION: STARFLEETOP 0x006412f0
 inline tNativeThread::~tNativeThread( void )
 {
 }
