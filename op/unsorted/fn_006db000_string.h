@@ -164,25 +164,28 @@ private:
 		if ( _N < _Len )
 			_Len = _N;
 		if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
-		{
 			if ( _N == 0 )
 			{
 				_TidyBuilt();
 				return ( false );
 			}
+			else
+			{
+				fn_005da242( _N );
+				return ( true );
+			}
+		if ( _N == 0 )
+		{
+			if ( _Ptr != 0 )
+				_Eos( 0 );
+			return ( false );
 		}
 		else
 		{
-			if ( _N == 0 )
-			{
-				if ( _Ptr != 0 )
-					_Eos( 0 );
-				return ( false );
-			}
-			if ( _Res >= _N )
-				return ( true );
+			if ( _Res < _N )
+				fn_005da242( _N );
+			return ( true );
 		}
-		return ( fn_005da242( _N ), true );
 	}
 	void _Freeze()
 	{

@@ -43,8 +43,6 @@
 #include "unsorted/tObject_006dbd80.h"
 
 // The library's _Freeze of that string copy, with _Grow and _Tidy expanded.
-// HYPOTHESIS: in the expanded _Grow the original reads the buffer pointer into eax and the count
-// into cl, this build into ecx and al, as at 0x006db9e0; it also pushes edi earlier.
 // FUNCTION: STARFLEETOP 0x006dc010
 void std::basic_string<char, std::char_traits<char>, std::allocator<char> >::fn_006dc010()
 {
