@@ -340,6 +340,14 @@ fn_00402b90_Obj* fn_00756ae1(fn_00402b90_Obj* facet)
 	return facet;
 }
 
+// HYPOTHESIS: both monetary facets pass their international flag through the base.
+// FUNCTION: STARFLEETOP 0x00756b2f
+template<> std::_Mpunct<char>::_Mpunct(size_t refs, bool international)
+	: std::money_base(refs), _Ifl(international)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
 
