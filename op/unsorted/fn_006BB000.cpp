@@ -31,6 +31,177 @@ int fn_006bb140(void **connection)
 	return 0;
 }
 
+struct fn_006bf930_request;
+void fn_006bfa60(void **connection, fn_006bf930_request *request);
+void fn_006baac0(void **connection, const char *message);
+int fn_006ba780(void **connection, const char *text, int flag);
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int size);
+int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type);
+int fn_006baf20(void **connection, char *data);
+void fn_006bde60(void **connection, int id);
+int *fn_006bdd80(void **connection, int id);
+void fn_006c14c0(unsigned char *input, unsigned int inputLen, char *output);
+
+// HYPOTHESIS: the request's callback and its parameter are copied as one record: in every branch
+// both words are read before the test, and they share the stack slots of the search record.
+struct fn_006bbda0_callback
+{
+	void *function;
+	void *param;
+};
+
+// MATCH-ONLY: the original does not pop pending arguments before this call, as the compiler does
+// for a call it knows to be variadic (see 0x006baf20).
+typedef int (*fn_006bb1d0_format)(char *, const char *, const char *, const char *, const char *,
+	const char *, const char *, const char *, const char *);
+
+// FUNCTION: STARFLEETOP 0x006bb1d0
+int fn_006bb1d0(void **connection, fn_006bf930_request *request, const char *message)
+{
+	int *state = (int *)*connection;
+	char text[512];
+	char response[33];
+	fn_006bbda0_callback callback;
+	char *data;
+	int result;
+
+	if (fn_006ba780(connection, message, 0)) {
+		if (state[0x3fc / 4] == 0x106 && state[0x188 / 4]) {
+			fn_006bde60(connection, state[0x188 / 4]);
+			state[0x3fc / 4] = 0;
+			state[0x400 / 4] = 0;
+			state[0x184 / 4] = 0;
+			state[0x188 / 4] = 0;
+			((char *)state)[0] = 0;
+			state[0x18c / 4] = 1;
+			return 0;
+		}
+		if (state[0x3fc / 4] == 0x201) {
+			if (fn_006ba840(connection, message, "\\pid\\", text, sizeof(text)))
+				state[0x188 / 4] = atoi(text);
+		}
+		if (strstr(message, "\\fatal\\")) {
+			fn_006baa90(connection, state[0x3fc / 4], (char *)state);
+			fn_006bfbb0(connection, 4, 1);
+		}
+		else {
+			fn_006baa90(connection, state[0x3fc / 4], (char *)state);
+			fn_006bfbb0(connection, 4, 0);
+		}
+		return 4;
+	}
+
+	data = (char *)((int *)request)[1];
+	switch (((int *)request)[5]) {
+	case 1:
+		if (strncmp(message, "\\lc\\1", 5)) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (!fn_006ba840(connection, message, "\\challenge\\", data, 128)) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (*(int *)(data + 0xc4)) {
+			result = fn_006bb140(connection);
+			if (result)
+				return result;
+			((int *)request)[5] = 3;
+		}
+		else {
+			result = fn_006baf20(connection, data);
+			if (result)
+				return result;
+			((int *)request)[5] = 2;
+		}
+		break;
+	case 3:
+		if (strncmp(message, "\\nur\\", 5)) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (!fn_006ba840(connection, message, "\\userid\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexepected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		state[0x184 / 4] = atoi(text);
+		if (!fn_006ba840(connection, message, "\\profileid\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexepected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		state[0x188 / 4] = atoi(text);
+		result = fn_006baf20(connection, data);
+		if (result)
+			return result;
+		((int *)request)[5] = 2;
+		break;
+	case 2:
+		if (strncmp(message, "\\lc\\2", 5)) {
+			fn_006baa90(connection, 1, "Unexpected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (!fn_006ba840(connection, message, "\\sesskey\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexepected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		state[0x180 / 4] = atoi(text);
+		if (!fn_006ba840(connection, message, "\\userid\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexepected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		state[0x184 / 4] = atoi(text);
+		if (!fn_006ba840(connection, message, "\\profileid\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexepected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		state[0x188 / 4] = atoi(text);
+		((fn_006bb1d0_format)sprintf)(text, "%s%s%s@%s%s%s%s", data + 0xa1, "                                                ",
+			(char *)state + 0x10c, (char *)state + 0x12b, data, data + 0x80, data + 0xa1);
+		fn_006c14c0((unsigned char *)text, strlen(text), response);
+		if (!fn_006ba840(connection, message, "\\proof\\", text, sizeof(text))) {
+			fn_006baa90(connection, 1, "Unexepected data was received from the server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (memcmp(response, text, 32)) {
+			fn_006baa90(connection, 0x108, "Could not authenticate server.");
+			fn_006bfbb0(connection, 3, 1);
+			return 3;
+		}
+		if (state[0x100 / 4]) {
+			int *profile = fn_006bdd80(connection, state[0x188 / 4]);
+			profile[0] = state[0x188 / 4];
+			profile[1] = state[0x184 / 4];
+		}
+		state[0x1bc / 4] = 3;
+		callback = *(fn_006bbda0_callback *)((int *)request + 3);
+		if (callback.function) {
+			int *arg = (int *)malloc(8);
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg[1] = state[0x188 / 4];
+			arg[0] = 0;
+			result = fn_006bfc20(connection, callback.function, callback.param, arg, request, 0);
+			if (result)
+				return result;
+		}
+		fn_006bfa60(connection, request);
+		break;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x006bb690
 int fn_006bb690(void **connection)
 {
@@ -75,12 +246,10 @@ int fn_006bb700(void **connection, int *profile, void *param)
 	return 1;
 }
 
-struct fn_006bf930_request;
 struct fn_006c06e0_object;
 struct fn_006c06e0_connection;
 int fn_006bea90(void **connection, void *buffer, int value);
 int fn_006bebe0(void **connection, SOCKET socket, void *buffer, int *closed, int flag, const char *tag);
-void fn_006bfa60(void **connection, fn_006bf930_request *request);
 void fn_006c0540(fn_006c06e0_object **handle, fn_006c06e0_connection *connection);
 int fn_006bdfb0(void **connection, int (*callback)(void **, int *, void *), void *param);
 
@@ -131,7 +300,6 @@ void fn_006bb790(void **connection, int flag)
 		;
 }
 
-void fn_006baac0(void **connection, const char *message);
 int fn_006bf590(SOCKET socket, unsigned long blocking);
 
 // FUNCTION: STARFLEETOP 0x006bb930
@@ -294,10 +462,7 @@ int fn_006bbd10(void **connection, const char *email, int blocking, void *callba
 
 int fn_006beac0(void **connection, SOCKET socket, void *buffer, int *count, int *closed, const char *tag);
 void fn_006bf550(int milliseconds);
-int fn_006ba780(void **connection, const char *text, int flag);
 int fn_006ba9e0(void **connection, const char *text, int *offset, char *key, char *value);
-int fn_006ba840(void **connection, const char *text, const char *key, char *value, int size);
-int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type);
 
 // HYPOTHESIS: the records the search callbacks receive, laid out from the stores below.
 struct fn_006bbda0_match
@@ -351,14 +516,6 @@ struct fn_006bbda0_profile
 {
 	int result;
 	int id;
-};
-
-// HYPOTHESIS: the request's callback and its parameter are copied as one record: in every branch
-// both words are read before the test, and they share the stack slots of the search record.
-struct fn_006bbda0_callback
-{
-	void *function;
-	void *param;
 };
 
 // FUNCTION: STARFLEETOP 0x006bbda0
