@@ -231,35 +231,41 @@ void tHydranRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 		y = -( size * 0.125f + g_0084ee64 );
 		view->mVtxCoord( x * side, ( y + size ) * side, 0.0f );
 
+		// MATCH-ONLY: the casts keep the constants from being folded into one, and the last mark's
+		// position is built up in locals; passed directly, the arguments are pushed at another point.
 		if( g_0091a234 )
 		{
 			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
 			size = g_00917624 * 0.6f;
 			fn_004999da( view, false, side, -( size * 0.25f ) - mark, -mark - g_0084ee64 );
+			fn_004999da( view, false, side, -( (float)( g_00917624 * 0.6f ) * 0.25f ) - (float)( g_00917624 * 0.175f ) * 0.5f, g_00917624 * 0.15f - g_0084ee64 );
 			size = g_00917624 * 0.6f;
-			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
-			fn_004999da( view, false, side, -( size * 0.25f ) - mark, g_00917624 * 0.15f - g_0084ee64 );
+			x = -( size * 0.25f );
+			fn_004999da( view, false, side, x + size, (float)( (float)( g_00917624 * 0.175f ) * 0.5f ) * -0.5f - g_0084ee64 );
 			size = g_00917624 * 0.6f;
+			x = -( size * 0.25f );
 			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
-			fn_004999da( view, false, side, -( size * 0.25f ) + size, mark * -0.5f - g_0084ee64 );
-			size = g_00917624 * 0.6f;
-			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
-			fn_004999da( view, true, side, -( size * 0.25f ) - mark + size, g_00917624 * 0.15f - g_0084ee64 );
+			x -= mark;
+			y = g_00917624 * 0.15f;
+			y -= g_0084ee64;
+			fn_004999da( view, true, side, x + size, y );
 		}
 		else
 		{
 			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
 			size = g_00917624 * 0.6f;
 			fn_00499887( view, false, side, -( size * 0.25f ) - mark, -mark - g_0084ee64 );
+			fn_00499887( view, false, side, -( (float)( g_00917624 * 0.6f ) * 0.25f ) - (float)( g_00917624 * 0.175f ) * 0.5f, g_00917624 * 0.15f - g_0084ee64 );
 			size = g_00917624 * 0.6f;
-			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
-			fn_00499887( view, false, side, -( size * 0.25f ) - mark, g_00917624 * 0.15f - g_0084ee64 );
+			x = -( size * 0.25f );
+			fn_00499887( view, false, side, x + size, (float)( (float)( g_00917624 * 0.175f ) * 0.5f ) * -0.5f - g_0084ee64 );
 			size = g_00917624 * 0.6f;
+			x = -( size * 0.25f );
 			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
-			fn_00499887( view, false, side, -( size * 0.25f ) + size, mark * -0.5f - g_0084ee64 );
-			size = g_00917624 * 0.6f;
-			mark = (float)( g_00917624 * 0.175f ) * 0.5f;
-			fn_00499887( view, true, side, -( size * 0.25f ) - mark + size, g_00917624 * 0.15f - g_0084ee64 );
+			x -= mark;
+			y = g_00917624 * 0.15f;
+			y -= g_0084ee64;
+			fn_00499887( view, true, side, x + size, y );
 		}
 	}
 	view->mEndPrimitive();
