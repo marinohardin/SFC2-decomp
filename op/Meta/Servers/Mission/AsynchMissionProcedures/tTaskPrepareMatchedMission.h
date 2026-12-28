@@ -32,7 +32,14 @@ public:
 	// members at +0x08, +0x0c and +0x10.
 	void fn_00581ac0( std::vector< tServCharacter >& characters );
 	std::string fn_00581b70();
+	// HYPOTHESIS: the result's type; 0x00581eb2 stores it in the matched mission at +0x2c.
+	int32u fn_00581c65();
+	std::string fn_00581e15();
 	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
+	void fn_00582776();
+	// HYPOTHESIS: the signature, from the call in 0x0057eec5, which passes the high half of the
+	// team's first mask and the character's race.
+	void fn_00582842( int32u param_1, int param_2 );
 
 private:
 	int32 field_04;

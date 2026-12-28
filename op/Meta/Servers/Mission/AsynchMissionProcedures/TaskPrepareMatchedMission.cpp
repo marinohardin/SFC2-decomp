@@ -1,30 +1,154 @@
-#include "unsorted/tMetaMapHex.h"
+// It brings windows.h in before tDateAndTime, whose GetCurrentTime its macro renames.
+#include "Common/Thread/Optex.h"
 
-#include "unsorted/tMetaLocationSpec.h"
+#include <algorithm>
+#include <string>
+#include <vector>
 
-// tMetaLocationSpec is declared in unsorted/tMetaLocationSpec.h.
-
-
-
-
-
-
-
-
-
-
+#include "Common/Exceptions/Validate.h"
+#include "Common/Log/LogStream.h"
+#include "Common/Thread/AccessPointer.h"
 #include "Meta/Servers/Mission/AsynchMissionProcedures/tTaskPrepareMatchedMission.h"
-// The class is in tTaskPrepareMatchedMission.h; empty lines keep the line numbers.
+#include "Source/entity/entity_physical.h"
+#include "unsorted/fn_0045beac_object.h"
+#include "unsorted/fn_00483387_owner.h"
+#include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_005419ed_owner.h"
+#include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_0057a481_object.h"
+#include "unsorted/fn_00581aaf_object.h"
+#include "unsorted/fn_005828d0_object.h"
+#include "unsorted/fn_00582908_object.h"
+#include "unsorted/fn_00582ccb_owner.h"
+#include "unsorted/fn_00582dab_owner.h"
+#include "unsorted/fn_00586017_owner.h"
+#include "unsorted/fn_0058b243_owner.h"
+#include "unsorted/fn_00598e8d_owner.h"
+#include "unsorted/nAsyncMissionProcedures__tChooseMission.h"
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/tMatchedMission.h"
+#include "unsorted/tMetaLocationSpec.h"
+#include "unsorted/tMetaMapHex.h"
+#include "unsorted/tMissionProfile.h"
+#include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/tServCharacter.h"
+#include "unsorted/tTaskAssignTeams.h"
 
+using nException::tBaseException;
 
+std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
+// Defined in unsorted/fn_0053F000.cpp (0x0053f34e).
+template<> std::basic_ostream<char, std::char_traits<char> >& std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X );
 
+// The copy unsorted/fn_00582000.cpp defines (0x00582926).
+namespace std
+{
+template<> void _Random_shuffle( char* _F, char* _L, int* );
+};
 
+// Defined in unsorted/fn_00427382.cpp (0x004277ae).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >::~vector();
 
+// The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
+template<> int& tAccessPointer< int, int >::operator*();
 
+// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
+// unsorted/fn_0057F000.cpp does.
+template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
 
+// Returns one of the server's strings, chosen by the mission's hex.
+// HYPOTHESIS: the object at +0x3b4 is the matched mission, by the point at +0x60; the vector of
+// strings is the one fn_00585bde_owner.h places at the same offset.
+// FUNCTION: STARFLEETOP 0x00581e15
+std::string tTaskPrepareMatchedMission::fn_00581e15()
+{
+	int count = ( (std::vector< std::string >*)( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00586126() )->size();
+	int x = ( (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488() )->field_60.fn_0055f269();
+	int y = ( (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488() )->field_60.fn_005e8f21();
+	int index = x * y % count;
+	return ( *(std::vector< std::string >*)( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00586126() )[index];
+}
 
+// Fills the matched mission from the mission's profile, the character it is chosen for and the
+// server's clock and settings.
+// HYPOTHESIS: the object is a tTaskPrepareMatchedMission and the one at +0x10 the tChooseMission
+// procedure; the casts name the classes the members' functions are claimed on.
+// FUNCTION: STARFLEETOP 0x00581eb2
+void fn_00581aaf_object::fn_00581eb2()
+{
+	tMissionProfile* profile = (tMissionProfile*)( (fn_0057a481_object*)field_10 )->fn_0057a481();
+	const fn_0053d60f_arg* info = profile->field_0c.field_0c;
+	tMatchedMission* mission = (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488();
+	tPoliticalTensionMatrix::tPoliticalTensionVector noTensions;
 
+	mission->field_fc = ( (const fn_005430ad_owner*)( (fn_0058b243_owner*)field_10 )->fn_0058b243() )->fn_00543551();
+	fn_00404e8a( fn_00404e8a( nLog::info, *(const std::string*)( (fn_0057a481_object*)field_10 )->fn_0057a4a4() ) << "Client match host at IP: (", mission->field_fc ) << ")" << nLog::report;
+
+	std::string text( "Metaverse" );
+	std::random_shuffle( text.begin(), text.end() );
+	mission->field_10c = text;
+	mission->field_11c = ( (tTaskPrepareMatchedMission*)this )->fn_00581b70();
+	mission->field_12c = ( (fn_00586017_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00586068();
+	( (tTaskPrepareMatchedMission*)this )->fn_00582776();
+
+	const tPoliticalTensionMatrix::tPoliticalTensionVector* tensions = ( (nAsyncMissionProcedures::tChooseMission*)field_10 )->fn_0057a42f( ( (fn_005430ad_owner*)( (fn_0058b243_owner*)field_10 )->fn_0058b243() )->fn_005434a3() );
+	*(fn_0045beac_object*)&mission->field_b4 = *(const fn_0045beac_object*)( tensions != NULL ? tensions : &noTensions );
+
+	bool found = false;
+	std::vector< tTeamInfo >::iterator team;
+	for( team = profile->field_0c.field_10.begin(); team != profile->field_0c.field_10.end(); ++team )
+	{
+		if( team->field_60.field_0x10 == 3 )
+		{
+			found = true;
+			break;
+		}
+	}
+
+	bool useDefault = false;
+	if( found && team != profile->field_0c.field_10.end() )
+	{
+		nDatabase::tID characterID = team->field_60.field_0x1c;
+		if( characterID.IsValid() )
+		{
+			tServCharacter* character = ( (nAsyncMissionProcedures::tChooseMission*)field_10 )->fn_0057a3c5( characterID );
+			if( character != NULL )
+			{
+				const tPoliticalTensionMatrix::tPoliticalTensionVector* enemyTensions = ( (nAsyncMissionProcedures::tChooseMission*)field_10 )->fn_0057a42f( ( (fn_005430ad_owner*)character )->fn_005434a3() );
+				if( enemyTensions != NULL )
+					*(fn_0045beac_object*)&mission->field_d4 = *(const fn_0045beac_object*)enemyTensions;
+				else
+					useDefault = true;
+			}
+			else
+				useDefault = true;
+		}
+		else
+			useDefault = true;
+	}
+	else
+		useDefault = true;
+	if( useDefault )
+		*(fn_0045beac_object*)&mission->field_d4 = *(const fn_0045beac_object*)&noTensions;
+
+	mission->field_60 = tHexPoint( profile->field_64, profile->field_68 );
+	mission->field_74 = ( (tTaskPrepareMatchedMission*)this )->fn_00581e15();
+	mission->field_0c = tDateAndTime::GetCurrentTime();
+	mission->field_1c = info->field_14;
+	mission->field_2c = ( (tTaskPrepareMatchedMission*)this )->fn_00581c65();
+	mission->field_30 = ( (fn_00582dab_owner*)field_08 )->fn_00582dab();
+	( (tTaskPrepareMatchedMission*)this )->fn_005822ae( mission->field_84, *(tMetaMapHex*)( (fn_0057a481_object*)field_10 )->fn_0057a49d() );
+
+	tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_00582ccb_owner*)field_08 )->fn_00582d40();
+	mission->field_f4 = ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_b8;
+	mission->field_f8 = ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_bc;
+	( (tAccessPointer_0060422e&)campaign ).Done();
+	mission->field_130 = ( (fn_0053f25c_owner*)field_0c )->fn_0053f26c();
+}
 
 // FUNCTION: STARFLEETOP 0x005822ae
 void tTaskPrepareMatchedMission::fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex )
@@ -104,4 +228,127 @@ void tTaskPrepareMatchedMission::fn_005822ae( tMetaLocationSpec& location, tMeta
 		location.fLocationObjectFlags |= 0x10;
 	if( terrain & 0x0000003f )
 		location.fLocationObjectFlags |= 0x20;
+}
+
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8).
+// MATCH-ONLY: 0x00582480 sets no unwind state before calling it, which the compiler leaves out
+// only when it sees this body; 0x00581eb2 does set one, so no throw() here (it drops both).
+inline tOptex::~tOptex()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// Lists the mission's players: for each team whose slot has a character, fills a tPlayingTeamInfo
+// from the character and the slot, adds the IDs of the character's ships to the vector at +0x04,
+// and adds the record to the matched mission.
+// HYPOTHESIS: the meanings above. The casts name the classes the members' and the folded functions
+// are claimed on: tID::GetObjectID is tBaseException::GetFile (0x006fd600).
+// FUNCTION: STARFLEETOP 0x00582480
+void fn_00581aaf_object::fn_00582480()
+{
+	tMissionProfile* profile = (tMissionProfile*)( (fn_0057a481_object*)field_10 )->fn_0057a481();
+	fn_00404e8a( nLog::info, *(const std::string*)( (fn_0057a481_object*)field_10 )->fn_0057a4a4() ) << "================= PLAYING TEAMS =================" << nLog::report;
+
+	for( std::vector< tTeamInfo >::iterator team = profile->field_0c.field_10.begin(); team != profile->field_0c.field_10.end(); ++team )
+	{
+		nDatabase::tID characterID = team->field_60.field_0x1c;
+		if( !characterID.IsValid() )
+			continue;
+
+		tServCharacter* character = ( (nAsyncMissionProcedures::tChooseMission*)field_10 )->fn_0057a3c5( characterID );
+		if( character == NULL )
+			continue;
+
+		tPlayingTeamInfo info;
+		info.field_0xc = ( (const fn_005430ad_owner*)character )->fn_00543459();
+		info.field_0x1c = ( (fn_005430ad_owner*)character )->fn_00543495();
+		info.field_0x20 = ( (tPhysicalEntity*)character )->tPhysicalEntity::vfunction34();
+		info.field_0x24 = ( (fn_005430ad_owner*)character )->fn_0054349c();
+		info.field_0x28 = team->field_60.field_0xc;
+		info.field_0x4c = team->field_60.field_0x10;
+		info.field_0x2c = character->GetID();
+		info.field_0x54 = !character->fn_0054340c();
+		fn_00404e8a( nLog::info, *(const std::string*)( (fn_0057a481_object*)field_10 )->fn_0057a4a4() ) << "=== ID: (" << (int32u)( (tBaseException&)info.field_0x2c ).tBaseException::GetFile()
+			<< ") Idx: (" << info.field_0x28 << ( info.field_0x54 ? ") AI" : ") HUMAN" ) << nLog::report;
+
+		fn_0042c709_ptr shipCache = ( (const fn_005430ad_owner*)character )->fn_005434f7();
+		if( !( ( (fn_00582908_object&)shipCache ).fn_00582908() && ( (const std::vector< fn_005419e4_entry >&)*(tAccessPointer< int, int >&)shipCache ).size() > 0 ) )
+		{
+			nException::tValidationFailed failed( "shipCache.IsValid() && ( shipCache->size() > 0 )", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskPrepareMatchedMission.cpp", 511 );
+			failed.ReportException();
+		}
+		if( !( (fn_00582908_object&)shipCache ).fn_00582908() )
+			continue;
+
+		for( std::vector< fn_005419e4_entry >::const_iterator ship = ( (const std::vector< fn_005419e4_entry >&)*(tAccessPointer< int, int >&)shipCache ).begin();
+			ship != ( (const std::vector< fn_005419e4_entry >&)*(tAccessPointer< int, int >&)shipCache ).end(); ++ship )
+		{
+			( (std::vector< nDatabase::tID >*)field_04 )->push_back( ( (const fn_005419ed_owner*)ship )->fn_005419ed() );
+		}
+
+		( (fn_00483387_owner&)( (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488() )->field_9c ).fn_00483387( (int)&info );
+	}
+}
+
+// Fills the matched mission's values at +0xac and +0xb0 where they are still unset (-2).
+// HYPOTHESIS: the meaning; the casts name the classes the members' functions are claimed on.
+// FUNCTION: STARFLEETOP 0x00582776
+void tTaskPrepareMatchedMission::fn_00582776()
+{
+	tMatchedMission* mission = (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488();
+	if( mission->field_b0 == -2 || mission->field_ac == -2 )
+	{
+		int race = ( (fn_005430ad_owner*)( (fn_0058b243_owner*)field_10 )->fn_0058b243() )->fn_005434a3();
+		tTaskAssignTeams task( field_0c, field_08, field_10, 0 );
+		if( mission->field_ac == -2 )
+			fn_00582842( 0x20000, task.fn_0057efe0( 0x20000, ( (fn_005828d0_object*)this )->fn_005828d0(), race ) );
+		if( mission->field_b0 == -2 )
+			fn_00582842( 0x40000, task.fn_0057efe0( 0x40000, ( (fn_005828d0_object*)this )->fn_005828d0(), race ) );
+	}
+}
+
+// Stores a team's value in the matched mission, at +0xac or +0xb0 by the team's relation, where
+// that one is still unset (-2).
+// HYPOTHESIS: the meaning; the cast names the class the member's function is claimed on.
+// FUNCTION: STARFLEETOP 0x00582842
+void tTaskPrepareMatchedMission::fn_00582842( int32u param_1, int param_2 )
+{
+	tMatchedMission* mission = (tMatchedMission*)( (fn_0057a481_object*)field_10 )->fn_0057a488();
+	switch( param_1 )
+	{
+		case 0x10000:
+			break;
+		case 0x20000:
+		case 0x30000:
+			if( mission->field_ac == -2 )
+				mission->field_ac = param_2;
+			break;
+		case 0x40000:
+		case 0x50000:
+			if( mission->field_b0 == -2 )
+				mission->field_b0 = param_2;
+			break;
+		case 0x60000:
+			break;
+		case 0x70000:
+			break;
+		default:
+			{
+				nException::tValidationFailed failed( "false", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskPrepareMatchedMission.cpp", 597 );
+				failed.ReportException();
+			}
+			break;
+	}
 }

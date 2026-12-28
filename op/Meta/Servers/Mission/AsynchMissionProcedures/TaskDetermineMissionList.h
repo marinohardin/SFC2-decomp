@@ -39,6 +39,9 @@ private:
     // HYPOTHESIS: a character's score for a team by the ships it has; the two flags are the
     // mission's bits 0x20 and 0x40.
     int fn_00580bd2( tServCharacter* character, std::vector<tTeamInfo>::iterator& team, bool param_3, bool param_4 );
+    // HYPOTHESIS: each mission's score for the matched character, false when there is no mission;
+    // the function does not read the first parameter, whose type is not known.
+    bool fn_00580deb( int param_1, std::vector<int>& scores );
     // HYPOTHESIS: 0x005816bc is a member by its address alone; it does not use this. 0x00581813 is
     // one by the members it reads: the controller at +0x08 and the vector of missions at +0x10.
     int fn_005816bc( int32 terrain, int32 flags );
