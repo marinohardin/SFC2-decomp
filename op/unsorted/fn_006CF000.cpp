@@ -248,6 +248,11 @@ bool fn_006cf780_object::fn_006cf780(const fn_006cf780_object &other) const
 #include "unsorted/tObject_006e3000_shared.h"
 #include "unsorted/tWONMemberCallback.h"
 #include "unsorted/WONAPI__QueueSocket.h"
+#define FN_006D0110_OWNER_MEMBERS
+#include "unsorted/fn_006d0110_owner.h"
+#include "unsorted/fn_006cdf80_owner.h"
+#include "unsorted/fn_006e7f40_ref.h"
+#include "unsorted/sfcstreams.h"
 
 // HYPOTHESIS: the socket's critical section is at +0x08, in what the header keeps as the base's
 // members.
@@ -265,15 +270,6 @@ void WONAPI::QueueSocket::fn_006cfb50( fn_0046de63_object* completion )
 	reinterpret_cast<fn_006cee90_ref&>(field_58) = reinterpret_cast<fn_0046de63_Object*>(completion);
 }
 
-// Sets the operation that receives and starts it.
-// FUNCTION: STARFLEETOP 0x006cfee0
-void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
-{
-	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
-	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
-	fn_006cff90();
-}
-
 // Names and bases from the exe's RTTI; the members are what 0x006cff90 stores.
 // HYPOTHESIS: the count belongs to RefCount, whose shared declaration does not hold it.
 namespace WONAPI { template< class T > class CompletionBase : public WONAPI::RefCount
@@ -287,6 +283,109 @@ namespace WONAPI { template< class T > class CompletionBase : public WONAPI::Ref
 	private:
 		long m_count;
 	};
+}
+
+// Name and vftable (0x007b4bcc) from the exe's RTTI; 0x006cfc90 allocates 0x54 bytes.
+// HYPOTHESIS: the base; the constructor calls SocketOp's.
+namespace WONAPI { class CloseOp : public WONAPI::SocketOp
+	{
+	public:
+		CloseOp( long socket ) : SocketOp( socket ) {}
+		virtual ~CloseOp();
+	};
+}
+
+// HYPOTHESIS: an operation that has run; slot 5 returns the operation that follows it.
+class fn_006cfc90_operation
+{
+public:
+	virtual ~fn_006cfc90_operation();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual fn_006e0520_owner* vfunction6();
+};
+
+// MATCH-ONLY: the inline getters the original's registers show: with the members read directly VC6
+// keeps InterlockedDecrement in ebp, where the original has the operation.
+class fn_006cfc90_ref : public fn_006e7f40_ref
+{
+public:
+	fn_006e0520_owner* get() const { return mPtr; }
+};
+
+static inline long fn_006cfc90_result( WONAPI::AsyncOp* op )
+{
+	return op->field_30;
+}
+
+// Ends an operation of the socket: starts the next one of its kind, runs the completion, and closes
+// the socket when the operation failed or the connection is gone.
+// HYPOTHESIS: not exact: the original loads the vftable for the call of slot 5 into eax, here edx.
+// The same with the call through a getter, an inline helper or a named pointer.
+// FUNCTION: STARFLEETOP 0x006cfc90
+void WONAPI::QueueSocket::fn_006cfc90( AsyncOp* op )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	fn_006d0110_owner* self = reinterpret_cast<fn_006d0110_owner*>(this);
+	bool done = op->field_30 == 0;
+	bool closed = !done || !(char)reinterpret_cast<fn_006cdf80_owner*>(this)->fn_006cdf80();
+
+	SmartPtr<fn_0046de63_Object> completion;
+	if (op == self->field_60)
+	{
+		reinterpret_cast<fn_005d91cc_object&>(completion) = self->field_50.m00;
+		self->field_50 = 0;
+		reinterpret_cast<fn_006e7f40_ref&>(self->field_60).fn_006e7f40(0);
+		if (done)
+			self->fn_006d0270();
+	}
+	else if (reinterpret_cast<fn_006e0520_owner*>(op) == reinterpret_cast<fn_006cfc90_ref&>(field_5c).get())
+	{
+		reinterpret_cast<fn_005d91cc_object&>(completion) = reinterpret_cast<fn_005d91cc_object&>(field_54).get();
+		if (done)
+		{
+			fn_006e0520_owner* next = reinterpret_cast<fn_006cfc90_operation*>(field_5c)->vfunction6();
+			reinterpret_cast<fn_006e7f40_ref&>(field_5c).fn_006e7f40(next);
+			fn_006cff90();
+		}
+		else
+			reinterpret_cast<fn_006e7f40_ref&>(field_5c).fn_006e7f40(0);
+	}
+
+	SmartPtr<fn_0046de63_Object> closeCompletion;
+	if (closed)
+		reinterpret_cast<fn_005d91cc_object&>(closeCompletion) = field_58;
+	lock.fn_unlock();
+
+	// MATCH-ONLY: the smart pointer's access is folded with tSFCStream::mGetVersionNumber
+	// (0x006d2800), the name the linked program's call has.
+	if (completion.get())
+		reinterpret_cast<CompletionBase< SmartPtr<AsyncOp> >*>(
+			reinterpret_cast<tSFCStream&>(completion).mGetVersionNumber())->vfunction2(SmartPtr<AsyncOp>(*op));
+
+	if (closed)
+	{
+		reinterpret_cast<fn_006d03e0_object*>(this)->vfunction2();
+		if (closeCompletion.get())
+		{
+			SmartPtr<fn_0046de63_Object> closeOp(reinterpret_cast<fn_0046de63_Object*>(
+				new CloseOp(reinterpret_cast<long>(this))));
+			reinterpret_cast<AsyncOp*>(closeOp.get())->field_20 =
+				reinterpret_cast<fn_0046de63_object*>(closeCompletion.get());
+			reinterpret_cast<fn_006e0520_owner*>(closeOp.get())->fn_006e0530(fn_006cfc90_result(op));
+		}
+	}
+}
+
+// Sets the operation that receives and starts it.
+// FUNCTION: STARFLEETOP 0x006cfee0
+void WONAPI::QueueSocket::fn_006cfee0( SocketOp* op )
+{
+	fn_006cdde0_owner lock(reinterpret_cast<CRITICAL_SECTION*>(&m08));
+	reinterpret_cast<fn_006cee90_ref&>(field_5c) = reinterpret_cast<fn_0046de63_Object*>(op);
+	fn_006cff90();
 }
 
 // HYPOTHESIS: the copy constructor of SmartPtr< RefCount >, which the original calls here.
@@ -358,7 +457,9 @@ public:
 // HYPOTHESIS: not exact: while the temporary pointer is released the original's unwind state is 1,
 // the new's memory only; here it is 5, the finished completion, and is stored before the pointer's
 // test, not after it. A constructor called on the memory from another class gives state 1, but
-// then VC6 loads the pointer before it stores the vftable.
+// then VC6 loads the pointer before it stores the vftable. The same two instructions, and nothing
+// else, are left with the argument by value: a class with a destructor and no copy constructor,
+// given a reference to the pointer in a class without a destructor, which VC6 expands in place.
 // FUNCTION: STARFLEETOP 0x006cff90
 void WONAPI::QueueSocket::fn_006cff90()
 {
