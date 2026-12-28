@@ -212,8 +212,27 @@ template<> std::time_get<char, std::istreambuf_iterator<char, std::char_traits<c
 	_Init(std::_Locinfo());
 }
 
+// HYPOTHESIS: both time facets transfer the C locale's names.
+// The two unwind entries cover the base and the name vector.
+// MATCH-ONLY: specialize the inline initializer here to keep the
+// call to _Gettnames and the two measured cleanup states together.
+template<> inline void std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_Init(const std::_Locinfo& locale)
+{
+	_Tnames = locale._Gettnames();
+}
+
+// FUNCTION: STARFLEETOP 0x00756852
+template<> std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::time_put(size_t refs)
+	: std::time_base(refs)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
 
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >;
+
+// MATCH-ONLY: emit the time_put constructor for 0x00756852.
+template class std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >;
