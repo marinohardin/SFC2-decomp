@@ -32,3 +32,21 @@ the SDK's Release line. `harness/units.json` has it as `network-release` (compil
   `0x006f3a20`.
 
 `C1XX.DLL` is the same file in `msvc6.5` and `msvc6.5pp`; `C2.DLL`, the code generator, differs.
+
+## Reproducing the header count
+
+From the repository root, with the install linked, `python3 -` with this on standard input prints
+one line per compiler build:
+
+```python
+import struct
+from harness.lib import paths
+d = open(paths.EXE, 'rb').read()
+end = d.index(b'Rich'); key, = struct.unpack_from('<I', d, end + 4)
+words = [w ^ key for w in struct.unpack_from('<%dI' % ((end - 0x80) // 4), d, 0x80)]
+for ident, count in zip(words[4::2], words[5::2]):
+    print(f'product 0x{ident >> 16:02x}  build {ident & 0xffff}  objects {count}')
+```
+
+The lines this page rests on are `product 0x31  build 9044  objects 9`,
+`product 0x30  build 9044  objects 1` and `product 0x0b  build 8799  objects 1062`.

@@ -56,6 +56,14 @@ the compiler image, fetches the native compiler on a Mac and objdiff, and calibr
 data goes to `../work/` and downloaded tools to `../tools/`; `SFCOP_WORK` and `SFCOP_TOOLS` move
 them.
 
+**After an update that adds a compiler, run `sh scripts/setup.sh` again,** on every platform. It
+keeps your linked install and gets what is missing: on Linux and Windows (WSL2) it rebuilds the
+compiler image, on a Mac the native compiler too. You need this once if you set up before
+2026-12-28, when the network library's compiler was added
+(`toolchain/calibration/network_library.md`). Until then the files from `0x006cdb50` to
+`0x006f3000`, and with them `scripts/check.sh`, fail with `msvc: no compiler at /opt/msvc6.5pp`,
+or on a Mac without the image, with Docker's message that it cannot find `sfcop-msvc6`.
+
 ## Find and claim work
 
 The unit of work is a translation unit: one row of `op/UNITS.tsv`, identified by its address
