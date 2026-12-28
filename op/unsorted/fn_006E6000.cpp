@@ -11,7 +11,7 @@
 #define TREF_006E15B0_EXPANDED
 #include <xstring>
 
-class fn_006e6ba0_text;
+class fn_006e65a0_text;
 
 // MATCH-ONLY: the library's string for char, written out as in unsorted/fn_006db000_string.h: the
 // original both calls and expands assign, append and _Tidy in this unit. The members it calls are
@@ -22,9 +22,8 @@ template<> class basic_string< char, char_traits< char >, allocator< char > >
 {
 public:
 	typedef unsigned int size_type;
-	enum _Expanded { _EXPANDED };
 
-	explicit basic_string( const allocator< char >& _A = allocator< char >() ) : _Al( _A )
+	__forceinline explicit basic_string( const allocator< char >& _A = allocator< char >() ) : _Al( _A )
 	{
 		_Tidy( false );
 	}
@@ -36,13 +35,9 @@ public:
 	{
 		_Tidy( false ), assign( _S, char_traits< char >::length( _S ) );
 	}
-	basic_string( const char* _S, _Expanded, const allocator< char >& _A = allocator< char >() ) : _Al( _A )
-	{
-		_Tidy( false ), _Assign( _S, char_traits< char >::length( _S ) );
-	}
 	~basic_string()
 	{
-		_Tidy( true );
+		_TidyBuilt();	// expanded in 0x006e6ba0; 0x006e65a0 calls _Tidy through fn_006e65a0_text
 	}
 	basic_string& operator=( const char* _S )
 	{
@@ -68,7 +63,7 @@ public:
 		size_type _N;
 		if ( 0 < _M && _Grow( _N = _Len + _M, false ) )
 		{
-			char_traits< char >::copy( _Len + _Ptr, _S, _M );	// MATCH-ONLY: _Len first, for the order of the two loads
+			char_traits< char >::copy( _Ptr + _Len, _S, _M );
 			_Eos( _N );
 		}
 	}
@@ -79,7 +74,7 @@ public:
 		size_type _N;
 		if ( 0 < _M && _Grow( _N = _Len + _M, false ) )
 		{
-			char_traits< char >::assign( _Len + _Ptr, _M, _C );
+			char_traits< char >::assign( _Ptr + _Len, _M, _C );
 			_Eos( _N );
 		}
 	}
@@ -88,7 +83,7 @@ public:
 	const char* c_str() const { return ( _Ptr == 0 ? _Nullstr() : _Ptr ); }
 
 private:
-	friend class fn_006e6ba0_text;
+	friend class fn_006e65a0_text;
 	enum _Mref { _FROZEN = 0 };
 
 	__forceinline void _Assign( const char* _S, size_type _N )
@@ -150,17 +145,24 @@ std::string fn_006e6ba0( long time );
 
 long fn_0073aa93( tm* time );
 
-// MATCH-ONLY: the text 0x006e6ba0 makes: a std::string whose destructor is expanded.
-class fn_006e6ba0_text
+// MATCH-ONLY: a temporary text of 0x006e65a0: a std::string on a class of its own, whose destructor the
+// unwinding calls: with std::string itself this unit emits a copy of the claimed one (0x005f762d).
+class fn_006e65a0_text
 {
 public:
-	fn_006e6ba0_text( const std::allocator< char >& allocator = std::allocator< char >() ) : m00( allocator )
+	enum tExpanded { eExpanded };
+
+	fn_006e65a0_text( const char* source, const std::allocator< char >& allocator = std::allocator< char >() ) : m00( allocator )
 	{
-		text()._Tidy( false );
+		text()._Tidy( false ), text().assign( source, std::char_traits< char >::length( source ) );
 	}
-	~fn_006e6ba0_text()
+	fn_006e65a0_text( const char* source, tExpanded, const std::allocator< char >& allocator = std::allocator< char >() ) : m00( allocator )
 	{
-		text()._TidyBuilt();
+		text()._Tidy( false ), text()._Assign( source, std::char_traits< char >::length( source ) );
+	}
+	~fn_006e65a0_text()
+	{
+		text()._Tidy( true );
 	}
 	std::string& text() { return reinterpret_cast< std::string& >( *this ); }
 
@@ -168,6 +170,26 @@ public:
 	char* m04;
 	unsigned int m08;
 	unsigned int m0c;
+};
+
+// The functions 0x006e65a0 calls that return a string, with that class as the result.
+typedef std::string ( __cdecl *fn_006e65a0_prefix )( const char*, const std::string& );
+typedef std::string ( __cdecl *fn_006e65a0_suffix )( const std::string&, const char* );
+#define fn_006e65a0_PREFIX( _S, _T ) \
+	( ( fn_006e65a0_text ( __cdecl * )( const char*, const std::string& ) )(fn_006e65a0_prefix)std::operator+ )( _S, _T )
+#define fn_006e65a0_SUFFIX( _T, _S ) \
+	( ( fn_006e65a0_text ( __cdecl * )( const std::string&, const char* ) )(fn_006e65a0_suffix)std::operator+ )( _T, _S )
+#define fn_006e65a0_DATE( time ) ( ( fn_006e65a0_text ( __cdecl * )( long ) )fn_006e6ba0 )( time )
+
+// MATCH-ONLY: the text 0x006e6ba0 makes, on a class of its own for the same reason.
+class fn_006e6ba0_text : public std::string
+{
+public:
+	fn_006e6ba0_text( const std::allocator< char >& allocator = std::allocator< char >() ) :
+		std::basic_string< char, std::char_traits< char >, std::allocator< char > >( allocator )
+	{
+	}
+	void operator=( const char* source ) { std::string* text = this; *text = source; }
 };
 
 // Reads an HTTP date in any of its three forms ("Sun, 06 Nov 1994 08:49:37 GMT",
@@ -408,12 +430,12 @@ bool fn_006e5cf0_object::fn_006e65a0()
 {
 	WONAPI::WriteBuffer buffer( 0 );
 	tObject_006e3240& request = reinterpret_cast< tObject_006e3240& >( buffer );
-	request.FUN_006e3480( "GET ", 0 );
+	request.FUN_006e3480( fn_006e65a0_text( "GET " ).text(), 0 );
 	if( m_b8.length() != 0 )
-		request.FUN_006e3480( "http://" + m_84, 0 );
-	request.FUN_006e3480( m_94 + " HTTP/1.1\r\n", 0 );
-	request.FUN_006e3480( "Host: " + m_84 + "\r\n", 0 );
-	request.FUN_006e3480( "Connection: close\r\n", 0 );
+		request.FUN_006e3480( fn_006e65a0_PREFIX( "http://", m_84 ).text(), 0 );
+	request.FUN_006e3480( fn_006e65a0_SUFFIX( m_94, " HTTP/1.1\r\n" ).text(), 0 );
+	request.FUN_006e3480( fn_006e65a0_SUFFIX( fn_006e65a0_PREFIX( "Host: ", m_84 ).text(), "\r\n" ).text(), 0 );
+	request.FUN_006e3480( fn_006e65a0_text( "Connection: close\r\n" ).text(), 0 );
 	if( m_a4.length() != 0 )
 	{
 		struct _stat status;
@@ -421,15 +443,15 @@ bool fn_006e5cf0_object::fn_006e65a0()
 		{
 			m_f4 = status.st_size;
 			m_f0 = status.st_mtime;
-			request.FUN_006e3480( "If-Range: " + fn_006e6ba0( status.st_mtime ) + "\r\n", 0 );
-			request.FUN_006e3480( "Range: bytes=", 0 );
+			request.FUN_006e3480( fn_006e65a0_SUFFIX( fn_006e65a0_PREFIX( "If-Range: ", fn_006e65a0_DATE( status.st_mtime ).text() ).text(), "\r\n" ).text(), 0 );
+			request.FUN_006e3480( fn_006e65a0_text( "Range: bytes=" ).text(), 0 );
 			char size[20];
 			fn_0073ac85( size, 10, "%d", m_f4 );
-			request.FUN_006e3480( size, 0 );
-			request.FUN_006e3480( "-\r\n", 0 );
+			request.FUN_006e3480( fn_006e65a0_text( size ).text(), 0 );
+			request.FUN_006e3480( fn_006e65a0_text( "-\r\n" ).text(), 0 );
 		}
 	}
-	request.FUN_006e3480( std::string( "\r\n", std::string::_EXPANDED ), 0 );
+	request.FUN_006e3480( fn_006e65a0_text( "\r\n", fn_006e65a0_text::eExpanded ).text(), 0 );
 	if( m2c == 1 )
 	{
 		fn_006e65a0_queue( this, new WONAPI::SendBytesOp(
@@ -458,8 +480,7 @@ extern const char* g_00889394[];
 std::string fn_006e6ba0( long time )
 {
 	tm date = *localtime( &time );
-	fn_006e6ba0_text storage;
-	std::string& text = storage.text();
+	fn_006e6ba0_text text;
 	switch( date.tm_wday )
 	{
 	case 0:
