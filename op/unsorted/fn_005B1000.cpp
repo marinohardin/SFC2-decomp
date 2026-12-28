@@ -157,12 +157,34 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b1368( const nDataStore::tBuffer
 // The folded operator* (0x00604259), claimed in tMetaClientPlayerListPanel__tRemoveItem.cpp.
 template<> int& tAccessPointer< int, int >::operator*();
 
-// MATCH-ONLY: the cast names the folded Done (0x005f4352) by its one symbol, as
-// unsorted/fn_00531000.cpp does.
-template<> inline tAccessPointer< std::vector< int >, tSingleAccessWrapper< std::vector< int > > >::~tAccessPointer()
+// MATCH-ONLY: the access pointer 0x005b752d returns, under a name of its own: 0x005b1662 sets the
+// unwind state before the lock's destructor, which the claimed copy of the pointer's destructor
+// (0x0042c75e, unsorted/fn_0042C000.cpp) does not, so the copy VC6 emits here must not carry its
+// name. VC6 copies a class returned through a cast member pointer, so the constructor passes the
+// result's place itself; the bases keep the original's order of unwind states. The cast names the
+// folded Done (0x005f4352) by its one symbol. As in TaskPrepareMatchedMission.cpp.
+struct fn_005b1662_result
 {
-	reinterpret_cast<tAccessPointer_0060422e*>( this )->Done();
-}
+	fn_005b1662_result( void* const& controller )
+	{
+		typedef void ( fn_005b74b8_owner::*tMethod )( fn_005b1662_result* );
+		( ( (fn_005b74b8_owner*)controller )->*( (tMethod)&fn_005b74b8_owner::fn_005b752d ) )( this );
+	}
+
+	char	field_00[sizeof( tAccessPointer_0060422e )];
+};
+
+struct fn_005b1662_guard : public fn_005b1662_result
+{
+	fn_005b1662_guard( void* const& controller ) : fn_005b1662_result( controller ) {}
+	~fn_005b1662_guard() { ( (tOptex*)this )->tOptex::~tOptex(); }
+};
+
+struct fn_005b1662_campaign : public fn_005b1662_guard
+{
+	fn_005b1662_campaign( void* const& controller ) : fn_005b1662_guard( controller ) {}
+	~fn_005b1662_campaign() { reinterpret_cast<tAccessPointer_0060422e*>( this )->Done(); }
+};
 
 // Updates the hex after a battle: works out the layers of the empires, the change of the victory
 // points from the battle's result, and sets the points of the winner's layer. When they are down to
@@ -216,7 +238,7 @@ void nAsyncMapProcedures::tProcessBattle::fn_005b1662()
 		attackerLayer = defenderLayer;
 	}
 
-	tSingleAccessWrapper< std::vector< int > >::iPtr campaign = ( (fn_005b74b8_owner*)field_1c0 )->fn_005b752d();
+	fn_005b1662_campaign campaign( field_1c0 );
 	long victoryPointModifier = ( (fn_005c43e2_Holder*)( (fn_005b776b_owner*)field_1c0 )->fn_005b776b() )->FUN_005c44e2( ( (tCampaignInfo&)*(tAccessPointer< int, int >&)campaign ).m_bc );
 	nLog::info << "Update Hex.  victoryPointModifier:=" << victoryPointModifier << nLog::report;
 
