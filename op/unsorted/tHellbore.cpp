@@ -94,34 +94,28 @@ extern const float g_007a7cb0[];
 float tHellbore::vfunction114(unsigned char param_1, int, int param_3)
 {
 	unsigned char difference;
-	if (param_1 < 7)
-	{
-		difference = g_00856870[param_1] - (unsigned char)param_3;
-		if (difference >= 2)
-			goto compute;
-	}
-	return 0.0f;
+	if (param_1 >= 7)
+		return 0.0f;
+	difference = g_00856870[param_1] - (unsigned char)param_3;
+	if (difference < 2)
+		return 0.0f;
 
-compute:
 	float factor;
 	if (difference > 12)
 		factor = 1.0f;
 	else
-	{
-		difference -= 2;
-		factor = g_007a7cb0[difference];
-	}
+		factor = g_007a7cb0[(unsigned char)(difference - 2)];
 
 	float damage = 0.0f;
 	if (fWeaponType == 0x15)
 	{
 		switch ((unsigned char)field_fc)
 		{
-		case 0:
-			damage = g_00856878[param_1];
-			break;
 		case 1:
 			damage = g_00856888[param_1];
+			break;
+		case 0:
+			damage = g_00856878[param_1];
 			break;
 		}
 	}
@@ -129,7 +123,7 @@ compute:
 	{
 		damage = g_00856880[param_1];
 	}
-	return factor * damage;
+	return damage * factor;
 }
 
 // FUNCTION: STARFLEETOP 0x004e0c8a
