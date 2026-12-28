@@ -313,11 +313,12 @@ void tShipUI::fn_004cd739()
 				}
 			}
 		}
-		fn_004d33a8( 0x10001, specs.m_380 > 5 ? 5 : specs.m_380 );
+		long turn = specs.m_380;
+		if( turn > 5 )
+			turn = 5;
+		fn_004d33a8( 0x10001, turn );
 		float cost =specs.m_384 * 2.5+ 0.5;
-		if( cost >= 5.0f )
-			cost = 5.0f;
-		fn_004d33a8( 0x10002, (long)cost );
+		fn_004d33a8( 0x10002, (long)( cost < 5.0f ? cost : 5.0f ) );
 
 		tString line;
 		tString stats;
