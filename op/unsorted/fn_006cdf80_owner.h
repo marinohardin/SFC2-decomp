@@ -26,6 +26,7 @@ public:
 	int fn_006ce420(int backlog);
 	int fn_006ce4c0(unsigned int timeout);
 	void fn_006ce5f0(unsigned int timeout);
+	void fn_006ce6a0(unsigned int timeout);
 	int fn_006ce750(const char* data, int length, int* sent);
 	int fn_006ce800(char* data, int length, int* received);
 	void fn_006ce8c0();

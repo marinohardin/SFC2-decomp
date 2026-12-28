@@ -394,6 +394,31 @@ void fn_006cdf80_owner::fn_006ce5f0(unsigned int timeout)
 	::select(FD_SETSIZE, 0, &writeSet, 0, &wait);
 }
 
+// HYPOTHESIS: waits at most timeout milliseconds until the socket has something to read.
+// HYPOTHESIS: not exact in one store, as 0x006ce5f0: the original writes the set's count as the
+// constant 1. It is exact when fn_006cdf80 returns bool.
+// FUNCTION: STARFLEETOP 0x006ce6a0
+void fn_006cdf80_owner::fn_006ce6a0(unsigned int timeout)
+{
+	if (timeout == 0)
+		return;
+
+	fn_006cdde0_owner lock(&m_08);
+
+	if (!(char)fn_006cdf80())
+		return;
+
+	timeval wait;
+	wait.tv_sec = timeout / 1000;
+	wait.tv_usec = (timeout % 1000) * 1000;
+
+	fd_set readSet;
+	FD_ZERO(&readSet);
+	FD_SET(m_20, &readSet);
+	lock.fn_unlock();
+	::select(FD_SETSIZE, &readSet, 0, 0, &wait);
+}
+
 // HYPOTHESIS: sends the data and gives the number of bytes that went out. 100001 is also the
 // answer when only a part was sent.
 // FUNCTION: STARFLEETOP 0x006ce750
