@@ -243,10 +243,6 @@ void tMouseMgr_Ex::mEnterCriticalSection()
 
 // Moves the cursor's image to the mouse position. When mEraseOldSaveNew sets its flag, the image
 // is put together in m_80 first and copied to the surface in one step.
-// HYPOTHESIS: 51.48%; the original keeps the three releases of the lock apart, each with its own
-// return, and so saves edi only after mGetLocalMousePos. VC6 merges the three here, and saves edi
-// on entry, which moves the stack offsets. Early returns, a lock guard, an inlined body, a loop
-// and a switch all merge as well.
 // FUNCTION: STARFLEETOP 0x006a4140
 void tMouseMgr_Ex::mUpdateMouse()
 {
@@ -275,10 +271,9 @@ void tMouseMgr_Ex::mUpdateMouse()
 					InlineSetSize(image, saved.right - saved.left, saved.bottom - saved.top);
 					mCopyImage(image, m_80, m_84, 0, 0, 1, m_88);
 					mCopyImage(*(tGLRectI *)&m_58, m_10, m_80, 0, 0, 0, 0);
-					m_lock.mRelease();
-					return;
 				}
-				mCopyImage(*(tGLRectI *)&m_58, m_10, m_84, 0, 0, 1, m_88);
+				else
+					mCopyImage(*(tGLRectI *)&m_58, m_10, m_84, 0, 0, 1, m_88);
 			}
 			m_lock.mRelease();
 			return;

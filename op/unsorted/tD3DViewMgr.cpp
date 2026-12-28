@@ -204,6 +204,87 @@ unsigned char tD3DViewMgr::mFlip()
 	return shown;
 }
 
+// The messages mWndProc (0x0069ed60) handles itself; field_3c2c counts the open menu loops.
+// HYPOTHESIS: an inline helper, its name this project's own. With the switch written in mWndProc
+// the compiler saves the registers on entry; the original saves them after the early returns.
+inline long tD3DViewMgr::InlineHandleMessage(HWND__ *hwnd, unsigned int msg, unsigned int wParam, long lParam)
+{
+	switch (msg)
+	{
+	case WM_MOVE:
+		if (field_3c41 && field_3c54)
+			field_3c54->Move((short)LOWORD(lParam), (short)HIWORD(lParam));
+		break;
+	case WM_ACTIVATE:
+		if (!field_3c41)
+		{
+			if (LOWORD(wParam) == WA_INACTIVE || HIWORD(wParam))
+				field_3c54->FlipToGDISurface(TRUE);
+		}
+		break;
+	case WM_GETMINMAXINFO:
+		{
+			MINMAXINFO *info = (MINMAXINFO *)lParam;
+			int width = field_3c44[2] - field_3c44[0];
+			int height = field_3c44[3] - field_3c44[1];
+			info->ptMaxTrackSize.x = width;
+			info->ptMaxTrackSize.y = height;
+			info->ptMinTrackSize.x = width;
+			info->ptMinTrackSize.y = height;
+			return 0;
+		}
+	case WM_PAINT:
+		if (field_3c2c && !field_3c41)
+			field_3c54->FlipToGDISurface(TRUE);
+		break;
+	case WM_SETCURSOR:
+		if (!field_3c2c && !field_3c41)
+		{
+			SetCursor(0);
+			return 1;
+		}
+		break;
+	case WM_NCPAINT:
+		if (!field_3c2c && !field_3c41)
+			return 0;
+		break;
+	case WM_SYSCOMMAND:
+		if (LOWORD(wParam) == SC_MONITORPOWER)
+			return 1;
+		break;
+	case WM_ENTERMENULOOP:
+		if (++field_3c2c == 1 && !field_3c41)
+			field_3c54->FlipToGDISurface(TRUE);
+		break;
+	case WM_EXITMENULOOP:
+		if (--field_3c2c < 0)
+			field_3c2c = 0;
+		break;
+	case WM_MOVING:
+		if (!field_3c41)
+		{
+			GetWindowRect(hwnd, (RECT *)lParam);
+			return 1;
+		}
+		break;
+	}
+	return CallWindowProc(fOldWndProc, hwnd, msg, wParam, lParam);
+}
+
+// FUNCTION: STARFLEETOP 0x0069ed60
+long __stdcall tD3DViewMgr::mWndProc(HWND__ *hwnd, unsigned int msg, unsigned int wParam, long lParam)
+{
+	if (!field_3c28)
+	{
+		if (!fOldWndProc)
+			return DefWindowProc(hwnd, msg, wParam, lParam);
+		return CallWindowProc(fOldWndProc, hwnd, msg, wParam, lParam);
+	}
+	if (!fOldWndProc)
+		return DefWindowProc(hwnd, msg, wParam, lParam);
+	return InlineHandleMessage(hwnd, msg, wParam, lParam);
+}
+
 // The three constructors the original expands in 0x0069f020.
 inline tD3DViewMgr::tD3DBatch::tD3DBatch()
 {
