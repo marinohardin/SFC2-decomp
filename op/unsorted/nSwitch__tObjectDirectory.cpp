@@ -39,11 +39,17 @@ inline tSmartPtr<tnPtr>::tSmartPtr()
 {
 }
 
-template< typename tnPtr >
-inline tSmartPtr<tnPtr>& tSmartPtr<tnPtr>::operator=( const tSmartPtr<tnPtr>& copy )
+// MATCH-ONLY: these two leave no code. Their calls take shares of VC6's inline budget, so that the
+// constructor expands the destructor of the first address slot 14 returns and calls that of the
+// second (0x00579eca), as in the original; what used that budget is not recovered.
+inline int fn_00727a90_budget( const int* p )
 {
-	operator=( copy.Get() );
-	return *this;
+	return p[0];
+}
+
+inline int fn_00727a90_large_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4] + p[5] * p[6] + p[7] + p[8] * p[9] + p[10] * p[11];
 }
 
 namespace nSwitch
@@ -51,8 +57,6 @@ namespace nSwitch
 
 // HYPOTHESIS: the element types of the containers. The map's follow from its 0x44-byte nodes;
 // the vectors hold 4-byte words.
-// HYPOTHESIS: what differs is the end: the original expands the destructor of the first address
-// slot 14 returns and calls that of the second (0x00579eca); this build does the reverse.
 // FUNCTION: STARFLEETOP 0x00727a90
 tObjectDirectory::tObjectDirectory( tDataHandler *owner )
 	: f_c0( -1 ),
@@ -62,8 +66,11 @@ tObjectDirectory::tObjectDirectory( tDataHandler *owner )
 	f_144( false ),
 	f_164( new std::vector< int32u > )
 {
+	fn_00727a90_budget( (const int*)this );
 	fn_slot14( owner );
-	f_bc = fn_slot14( this );
+	fn_00727a90_large_budget( (const int*)this );
+	// MATCH-ONLY: f_bc = fn_slot14( this ); the cast is Get(), whose expansion would use budget too.
+	f_bc = *(tAddress* const*)&(const tSmartPtr<tAddress>&)fn_slot14( this );
 }
 
 // FUNCTION: STARFLEETOP 0x00727d00

@@ -46,8 +46,8 @@ namespace nSwitch { class tGetConnectionIP::tResponse : public nDataStore::tStre
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
-		// Read by StreamIn (0x00726570) before the string at 0x10. HYPOTHESIS: signed; StreamOut
-		// (0x00726330) is not rebuilt yet.
+		// Written by StreamOut (0x00726330) and read by StreamIn (0x00726570) before the string at
+		// 0x10. HYPOTHESIS: signed.
 		int32 m_0c;
 		std::string m_10;
 	};
