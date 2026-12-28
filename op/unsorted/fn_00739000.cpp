@@ -439,3 +439,82 @@ long fn_00739bad(FILE* stream)
 	}
 	return pos + offset;
 }
+
+extern long g_0088f5e4;
+extern int g_0088f5e8;
+extern long g_0088f5ec;
+void fn_00740d64();
+struct tm* fn_0073ad48(const time_t* value);
+int fn_00741019(struct tm* value);
+
+// HYPOTHESIS: work in seconds except near the ends of the time_t range.
+// The boundary case adjusts fields after conversion to avoid overflow.
+// FUNCTION: STARFLEETOP 0x00739dba
+extern "C" struct tm* __cdecl localtime(const time_t* clock)
+{
+	if (*clock < 0)
+		return 0;
+	fn_00740d64();
+	time_t adjusted;
+	struct tm* value;
+	if (*clock > 3 * 86400 && *clock < 0x7fffffff - 3 * 86400)
+	{
+		adjusted = *clock - g_0088f5e4;
+		value = fn_0073ad48(&adjusted);
+		if (g_0088f5e8 && fn_00741019(value))
+		{
+			adjusted -= g_0088f5ec;
+			value = fn_0073ad48(&adjusted);
+			value->tm_isdst = 1;
+		}
+		return value;
+	}
+	value = fn_0073ad48(clock);
+	if (fn_00741019(value))
+		adjusted = value->tm_sec - g_0088f5ec;
+	else
+		adjusted = value->tm_sec;
+	adjusted -= g_0088f5e4;
+	value->tm_sec = adjusted % 60;
+	if (value->tm_sec < 0)
+	{
+		value->tm_sec += 60;
+		adjusted -= 60;
+	}
+	adjusted = adjusted / 60 + value->tm_min;
+	value->tm_min = adjusted % 60;
+	if (value->tm_min < 0)
+	{
+		value->tm_min += 60;
+		adjusted -= 60;
+	}
+	adjusted = adjusted / 60 + value->tm_hour;
+	value->tm_hour = adjusted % 24;
+	if (value->tm_hour < 0)
+	{
+		value->tm_hour += 24;
+		adjusted -= 24;
+	}
+	adjusted /= 24;
+	if (adjusted > 0)
+	{
+		value->tm_wday = (value->tm_wday + adjusted) % 7;
+		value->tm_mday += adjusted;
+		value->tm_yday += adjusted;
+	}
+	else if (adjusted < 0)
+	{
+		value->tm_wday = (value->tm_wday + adjusted + 7) % 7;
+		value->tm_mday += adjusted;
+		if (value->tm_mday <= 0)
+		{
+			value->tm_mday += 31;
+			--value->tm_year;
+			value->tm_yday = 364;
+			value->tm_mon = 11;
+		}
+		else
+			value->tm_yday += adjusted;
+	}
+	return value;
+}
