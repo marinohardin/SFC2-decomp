@@ -204,5 +204,16 @@ template<> const std::time_put<char, std::ostreambuf_iterator<char, std::char_tr
 }
 }
 
+// HYPOTHESIS: the virtual table and the allocating caller identify this locale facet.
+// FUNCTION: STARFLEETOP 0x007567f9
+template<> std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::time_get(size_t refs)
+	: std::time_base(refs)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
+
+// MATCH-ONLY: emit the constructor in this unit.
+template class std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >;
