@@ -153,3 +153,25 @@ int fn_0074d1e7(char* out, unsigned short wc, mbstate_t*, const _Cvtvec* locale)
 	errno = EILSEQ;
 	return -1;
 }
+
+// HYPOTHESIS: use the locale lock only when the fast reader count cannot protect the snapshot.
+// FUNCTION: STARFLEETOP 0x0074d25a
+extern "C" _Collvec __cdecl _Getcoll()
+{
+	InterlockedIncrement(&g_00c81d4c);
+	int locked = 0;
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	_Collvec result;
+	result._Hand = g_00c7ffdc;
+	result._Page = g_00c7ffec;
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return result;
+}
