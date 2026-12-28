@@ -715,15 +715,48 @@ char *fn_00734a20(char *pool, char *start, char *previous, unsigned long size, u
 int fn_00734d70(char *pool, char *region, unsigned long size, int track);
 int fn_00734e10(char *region, unsigned long oldSize, unsigned long newSize, int track);
 
-static inline unsigned long PoolPageSize()
+// HYPOTHESIS: an inline search for a free reservation that is large enough and whose first need
+// bytes are, or can be, committed. The entry at 0x0088e7e8 stands for "none on the list".
+static inline char *FindRegionEntry(char **list, unsigned long need)
 {
-	if (!g_00c7fe98)
-		g_00c7fe98 = fn_00732710();
-	return g_00c7fe98;
+	char *node = g_0088e7e8;
+	char *head = *list;
+	char *entry = head;
+	for (;;)
+	{
+		do
+		{
+			if (*(unsigned long *)(entry + 0xc) >= need)
+			{
+				node = entry;
+				break;
+			}
+			entry = *(char **)(entry + 4);
+		} while (entry != head);
+		char *base = *(char **)node;
+		if (!base)
+			return 0;
+		if (*(unsigned long *)(base + 8) >= need ||
+		    fn_00734e10(base, *(unsigned long *)(base + 8), need, 1))
+			break;
+		entry = *(char **)(node + 4);
+		node = g_0088e7e8;
+		head = *list;
+		if (entry == head)
+		{
+			node = 0;
+			break;
+		}
+	}
+	return node;
 }
 
 // HYPOTHESIS: two sizes are maintained, page-rounded committed bytes
 // and a 64K-rounded reservation. The low bit tags a size, not a node.
+// HYPOTHESIS: not exact. The search ends in xor edi,edi where the original jumps to the call of
+// 0x00734a20. The old committed size sits in edx here; the original keeps it only on the stack until
+// 0x00733ff0, then in ecx, and holds a zero in edx up to the test of the region at 0x0073407f. The
+// scratch registers after that follow from it.
 // FUNCTION: STARFLEETOP 0x00733ea0
 char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long flags, int extend)
 {
@@ -732,47 +765,22 @@ char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long fla
 	if ((flags & 0x1000) && request > 0xfff0)
 		request = 0xfff0;
 	request += 16;
-	unsigned long pageSize = PoolPageSize();
-	unsigned long need = (request + pageSize - 1) & ~(PoolPageSize() - 1);
+	unsigned long need = (request + (g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1) &
+	                     ~((g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710())) - 1);
 	size = need;
 	unsigned long span = (need + 0xffff) & 0xffff0000;
 	if (need < g_0088e7e0 || extend || pool)
 	{
-		char *node = g_0088e7e8;
-		char *entry = *list;
-		for (;;)
-		{
-			do
-			{
-				if (*(unsigned long *)(entry + 0xc) >= need)
-				{
-					node = entry;
-					break;
-				}
-				entry = *(char **)(entry + 4);
-			} while (entry != *list);
-			char *base = *(char **)node;
-			if (!base)
-				goto acquire;
-			unsigned long current = *(unsigned long *)(base + 8);
-			if (current >= need || fn_00734e10(base, current, need, 1))
-				break;
-			entry = *(char **)(node + 4);
-			node = g_0088e7e8;
-			if (entry == *list)
-				goto acquire;
-		}
+		char *node = FindRegionEntry(list, need);
 		if (!node)
-		{
-		acquire:
 			node = fn_00734a20(pool, 0, 0, span, flags & ~0x2100UL);
-		}
 		if (node)
 		{
 			region = *(char **)node;
-			unsigned long old = *(unsigned long *)(region + 8);
+			unsigned long committed = *(unsigned long *)(region + 8);
+			*(char **)region = 0;
 			*(unsigned long *)region = span | 1;
-			unsigned long committed = old;
+			unsigned long old = committed;
 			if (committed >= span)
 				committed = span;
 			*(unsigned long *)(region + 8) = committed;
@@ -786,7 +794,7 @@ char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long fla
 				size = *(unsigned long *)(region + 8);
 			char *tail = region + span;
 			if (*(unsigned long *)(node + 0xc) > span &&
-			    (old > span || fn_00734e10(tail, 0, PoolPageSize(), 1)))
+			    (old > span || fn_00734e10(tail, 0, g_00c7fe98 ? g_00c7fe98 : (g_00c7fe98 = fn_00732710()), 1)))
 			{
 				*(char **)node = tail;
 				*(unsigned long *)(node + 0xc) -= span;
@@ -811,32 +819,28 @@ char *fn_00733ea0(char *pool, char **list, unsigned long size, unsigned long fla
 			}
 			g_00c7fe90 -= *(unsigned long *)(region + 8);
 			need = size;
-			if (region)
-				goto complete;
 		}
+		if (!region && pool)
+			goto done;
 	}
-	if (!pool)
+	if (!region)
 	{
 		size = span;
 		if (!(flags & 0x80) && g_00c7fe8c + span > g_0088e7dc && !fn_00733b80(0, 19))
 			return 0;
 		region = fn_007323b0(0, 0, span, &size, flags | 0x2000);
-		if (region)
-		{
-			*(char **)region = 0;
-			*(unsigned long *)region = size | 1;
-			*(char **)(region + 4) = 0;
-			*(unsigned long *)(region + 8) = size;
-			*(long *)(region + 0xc) = 16;
-			g_00c7fe8c += size;
-		}
+		if (!region)
+			goto done;
+		*(char **)region = 0;
+		*(unsigned long *)region = size | 1;
+		*(char **)(region + 4) = 0;
+		*(unsigned long *)(region + 8) = size;
+		*(long *)(region + 0xc) = 16;
+		g_00c7fe8c += size;
 	}
-	if (region)
-	{
-	complete:
-		region += 16;
-		if (flags & 0x100)
-			memset(region, 0, need - 16);
-	}
+	region += 16;
+	if (flags & 0x100)
+		memset(region, 0, need - 16);
+done:
 	return region;
 }

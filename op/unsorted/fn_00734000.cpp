@@ -328,15 +328,16 @@ char *__fastcall fn_00734860(char *pool, char *start, unsigned long size, char *
 		}
 		g_00c7fe8c += bytes;
 		node = (char *)(((unsigned long)node + 15) & ~15UL);
+		char *(*next)[4] = (char *(*)[4])node;
 		char *last = node + (bytes & ~15UL) - 16;
-		char *next = list ? node + 16 : node;
+		if (list)
+			++next;
 		char *head = 0;
 		do
 		{
-			*(char **)(next + 4) = head;
-			head = next;
-			next += 16;
-		} while (head < last);
+			(*next)[1] = head;
+			head = (char *)next;
+		} while ((char *)next++ < last);
 		*freeList = head;
 	}
 	if (list)
