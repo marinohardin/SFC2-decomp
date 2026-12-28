@@ -360,3 +360,14 @@ size_t fn_00739aa3(void* buffer, size_t size, size_t count, FILE* stream)
 	}
 	return count;
 }
+
+long fn_00739bad(FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00739b8b
+extern "C" long __cdecl ftell(FILE* stream)
+{
+	fn_0073a9ef(stream);
+	long offset = fn_00739bad(stream);
+	fn_0073aa41(stream);
+	return offset;
+}
