@@ -61,17 +61,19 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00458562	FUN_00458562	unsorted/fn_00458000.cpp	structural	96.964	3	0	
 0x00460ede	FUN_00460ede	unsorted/fn_00460000.cpp	structural	91.579	41	0	
 0x0046bdbf	FUN_0046bdbf	unsorted/fn_0046B650.cpp	order	92.982	4	0	
-0x0046c0bd	FUN_0046c0bd	unsorted/fn_0046C000.cpp	structural	60.547	31	0	
+0x00470e13	FUN_00470e13	unsorted/tState_Namespace_Multiplayer__tState_Multiplayer.cpp	registers	99.417	49	0	
 0x00479156	FUN_00479156	unsorted/fn_00479000.cpp	structural	99.919	1	0	
 0x0048402c	tSndMgr_None::tSndMgr_None_Constructor_or_Destructor	unsorted/tSndMgr_None.cpp	structural	20.000	8	0	
-0x0048a55f	FUN_0048a55f	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	structural	37.296	27	0	
+0x00489fc4	FUN_00489fc4	unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp	registers	99.753	4	0	
 0x0048ea58	FUN_0048ea58	unsorted/fn_0048EA58.cpp	structural	99.008	2	0	
 0x0048f689	FUN_0048f689	unsorted/fn_0048F000.cpp	structural	52.734	137	0	
+0x00492858	FUN_00492858	unsorted/tShuttlePanel.cpp	structural	92.887	74	0	
 0x004955fc	tMultiPhotonPanel::vfunction9	unsorted/tMultiPhotonPanel.cpp	structural	91.087	3	0	
 0x00495a02	tMultiPlasmaPanel::vfunction9	unsorted/tMultiPlasmaPanel.cpp	structural	91.800	3	0	
 0x00496253	FUN_00496253	unsorted/fn_00496000.cpp	structural	71.250	10	0	
 0x0049a8c2	tISCRedicle::vfunction1	unsorted/tISCRedicle.cpp	order	99.582	2	0	
 0x0049aeba	tISCOutlinedRedicle::vfunction1	unsorted/tISCOutlinedRedicle.cpp	order	99.451	2	0	
+0x004a20ad	FUN_004a20ad	unsorted/tActualPlayer.cpp	structural	65.903	281	0	
 0x004a7151	FUN_004a7151	unsorted/tShadowBase.cpp	structural	63.636	6	0	
 0x004a943b	tShadowTarget::tShadowTarget	unsorted/tShadowBase.cpp	structural	65.015	65	0	
 0x004aa524	tShuttleConvertToScatterPack::vfunction4	unsorted/tShuttleConvertToScatterPack.cpp	structural	84.026	16	0	
@@ -79,8 +81,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp	structural	99.048	3	0	
 0x004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp	order	99.251	2	0	
 0x004b0e1b	FUN_004b0e1b	unsorted/tMyHud3D.cpp	structural	73.915	111	0	
-0x004b362e	FUN_004b362e	unsorted/fn_004B3000.cpp	structural	97.188	15	0	
-0x004b94e3	FUN_004b94e3	unsorted/fn_004B9000.cpp	structural	96.990	7	0	
+0x004b3055	FUN_004b3055	unsorted/fn_004B3000.cpp	structural	99.161	6	0	
 0x004baeb1	FUN_004baeb1	unsorted/fn_004BA000.cpp	reference-only	98.333	1	1	
 0x004bbbc6	FUN_004bbbc6	unsorted/fn_004BB000.cpp	structural	93.111	9	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.771	12	0	
@@ -165,12 +166,10 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00568b2e	FUN_00568b2e	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_RepairShips.cpp	structural	62.100	83	0	
 0x0056964b	FUN_0056964b	Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBShipProc/AsyncDatabaseProcedure_TradeInShip.cpp	structural	45.337	389	0	
 0x0056a9d5	FUN_0056a9d5	unsorted/fn_0056A9D5.cpp	structural	99.157	4	0	
-0x00570578	FUN_00570578	unsorted/fn_00570000.cpp	structural	99.302	2	0	
 0x00576ad6	nDataStore::tBuffer::~tBuffer	unsorted/fn_00576A95.cpp	structural	97.098	6	0	
-0x00577e43	FUN_00577e43	unsorted/fn_005778C8.cpp	structural	55.225	244	0	
 0x0057a4ab	FUN_0057a4ab	unsorted/fn_0057A000.cpp	structural	64.000	27	0	
-0x005896a0	FUN_005896a0	unsorted/fn_005896A0.cpp	structural	87.167	40	0	
-0x005897d4	FUN_005897d4	unsorted/fn_005896A0.cpp	structural	85.118	38	0	
+0x0057efe0	FUN_0057efe0	Meta/Servers/Mission/AsynchMissionProcedures/TaskAssignTeams.cpp	structural	90.931	96	0	
+0x005802a7	FUN_005802a7	Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.cpp	registers	99.973	1	0	
 0x0058a589	FUN_0058a589	unsorted/fn_0058A522.cpp	structural	78.217	39	0	
 0x005995c8	FUN_005995c8	unsorted/fn_00599000.cpp	reference-only	99.952	2	3	evidence: the source names the table's symbol at 0x004296c8, 0x005d8703 and the scorer knows it elsewhere
 0x00599af1	FUN_00599af1	unsorted/fn_00599000.cpp	structural	95.185	3	0	
