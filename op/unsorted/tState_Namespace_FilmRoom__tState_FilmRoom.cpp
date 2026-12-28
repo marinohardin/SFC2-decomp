@@ -482,13 +482,14 @@ bool tState_FilmRoom::fn_004641e4( bool check )
 	return true;
 }
 
+// HYPOTHESIS: the one object of the state. Its name is ours.
+// FUNCTION: STARFLEETOP 0x004644ea
+// FUNCTION: STARFLEETOP 0x004644e0
+tState_FilmRoom g_tState_FilmRoom;
+
 // The destructor is the compiler's own: the class declares none. The deleting destructor
 // (0x004645a4) is unclaimed, as there is no destructor definition to stack it on.
 // FUNCTION: STARFLEETOP 0x00464500 ??1tState_FilmRoom@tState_Namespace_FilmRoom@@UAE@XZ
-
-// HYPOTHESIS: the one object of the state; the code after the class's constructor and deleting
-// destructor has the shape of its initializer and atexit pieces. Its name is ours.
-tState_FilmRoom g_tState_FilmRoom;
 
 // HYPOTHESIS: a declared constructor with an empty body; the compiler's own would give the
 // same code.

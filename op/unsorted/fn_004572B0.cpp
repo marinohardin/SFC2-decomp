@@ -11,11 +11,10 @@
 #include "unsorted/tINIMgr.h"
 
 
-
-
-
-
-
+// HYPOTHESIS: the name of the global string.
+// FUNCTION: STARFLEETOP 0x004572c0
+// FUNCTION: STARFLEETOP 0x004572b0
+tString g_0090b600 = "Assets/WeaponGroups/wqsb.ini";
 
 
 
