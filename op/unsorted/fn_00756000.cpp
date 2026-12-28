@@ -108,5 +108,29 @@ template<> const std::money_put<char, std::ostreambuf_iterator<char, std::char_t
 }
 }
 
+// HYPOTHESIS: the allocation and virtual table identify the locale facet.
+// The registration at 0x007569f7 supplies the fallback for the classic locale.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0075640d
+template<> const std::moneypunct<char, false>& use_facet(const std::locale& loc, const std::moneypunct<char, false>*, bool classic)
+{
+	static const std::locale::facet* saved = 0;
+	std::_Lockit lock;
+	size_t id = std::moneypunct<char, false>::id;
+	const std::locale::facet* facet = loc._Getfacet(id, true);
+	if (!facet)
+	{
+		if (!classic || !loc._Iscloc())
+			throw std::bad_cast("missing locale facet");
+		if (saved)
+			facet = saved;
+		else
+			facet = saved = (const std::locale::facet*)fn_007569f7((fn_00402b90_Obj*)new std::moneypunct<char, false>);
+	}
+	return *static_cast<const std::moneypunct<char, false>*>(facet);
+}
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::_Mpunct<char>;
