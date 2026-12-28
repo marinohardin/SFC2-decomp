@@ -315,6 +315,13 @@ void fn_005717f7_vector::fn_005ff7ac()
 	((std::vector< tObject* >*)this)->erase( (tObject**)m_first, (tObject**)m_last );
 }
 
+// HYPOTHESIS: operator[] of the vector.
+// FUNCTION: STARFLEETOP 0x005ff7b8
+fn_005bc138_elem &fn_005bc138_vector::fn_005ff7b8(unsigned int _P0)
+{
+	return _First[_P0];
+}
+
 // FUNCTION: STARFLEETOP 0x005ff7c5
 tSingleAccessWrapper_005ff7c5::~tSingleAccessWrapper_005ff7c5()
 {

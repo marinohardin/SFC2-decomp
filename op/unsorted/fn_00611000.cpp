@@ -23,6 +23,7 @@
 #include "unsorted/fn_00612a20_class.h"
 #include "unsorted/fn_0060f950_Object.h"
 #include "unsorted/fn_00610860_Object.h"
+#include "unsorted/fn_006182b0_owner.h"
 
 char* fn_004307c5();
 void fn_006123b0( const char* pText );
@@ -243,6 +244,21 @@ int fn_0060f950_Object::fn_00611670( GUID* guid, fn_0060f640_str* name )
 		if ( fn_00611670_equal( *name, player->m10.fn_0060f6d0() ) )
 			return player->m1c;
 	}
+	return 0;
+}
+
+// HYPOTHESIS: its class is not known; this is passed on to both callees.
+class fn_00611880_owner
+{
+public:
+	long fn_00611880();
+};
+
+// FUNCTION: STARFLEETOP 0x00611880
+long fn_00611880_owner::fn_00611880()
+{
+	((fn_006182b0_owner*)this)->fn_00618320();
+	((fn_00616000_DirectPlayHolder*)this)->fn_006169a0();
 	return 0;
 }
 

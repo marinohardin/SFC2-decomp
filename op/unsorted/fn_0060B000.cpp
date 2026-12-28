@@ -33,6 +33,22 @@ void fn_0060b3a4()
 	atexit(fn_004bd431);
 }
 
+#include "unsorted/tPanelMgr.h"
+
+// MATCH-ONLY: the element's first slot, called through a view; its class is not known.
+class fn_0060b3b0_slots
+{
+public:
+	virtual void vfunction1();
+};
+
+// HYPOTHESIS: forwards to the element's first virtual function.
+// FUNCTION: STARFLEETOP 0x0060b3b0
+void fn_0060b3b0_element::fn_0060b3b0()
+{
+	((fn_0060b3b0_slots*)this)->vfunction1();
+}
+
 // FUNCTION: STARFLEETOP 0x0060b3be
 void fn_0060b3be_owner::fn_0060b3be()
 {
@@ -77,6 +93,12 @@ fn_0060b3f4_Object* fn_0060b3f4()
 		((fn_0060b529_holder*)&g_00c3a698)->fn_0060b4df(
 			fn_0060b529_holder((fn_0060b464_object*)new fn_0060b3f4_Object));
 	return (fn_0060b3f4_Object*)g_00c3a69c;
+}
+
+// FUNCTION: STARFLEETOP 0x0060b45e
+fn_0060b3f4_Object::fn_0060b3f4_Object()
+	: field_00(0)
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0060b464

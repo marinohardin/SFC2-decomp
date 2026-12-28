@@ -48,6 +48,7 @@ public:
 	virtual double vfunction11();
 	virtual long vfunction12() { return 0; }
 	virtual bool vfunction13( long delta );
+	long fn_0060cdb8( long arg );
 
 	long m04;
 	long m08;
