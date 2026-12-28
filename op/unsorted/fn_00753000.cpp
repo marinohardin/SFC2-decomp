@@ -86,3 +86,27 @@ template<> const std::time_put<unsigned short, std::ostreambuf_iterator<unsigned
 	return *static_cast<const std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >*>(facet);
 }
 }
+
+// HYPOTHESIS: the allocation and virtual table identify the locale facet.
+// The registration at 0x00753c49 supplies the fallback for the classic locale.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x007532fb
+template<> const std::codecvt<unsigned short, char, int>& use_facet(const std::locale& loc, const std::codecvt<unsigned short, char, int>*, bool classic)
+{
+	static const std::locale::facet* saved = 0;
+	std::_Lockit lock;
+	size_t id = std::codecvt<unsigned short, char, int>::id;
+	const std::locale::facet* facet = loc._Getfacet(id, true);
+	if (!facet)
+	{
+		if (!classic || !loc._Iscloc())
+			throw std::bad_cast("missing locale facet");
+		if (saved)
+			facet = saved;
+		else
+			facet = saved = (const std::locale::facet*)fn_00753c49((fn_00402b90_Obj*)new std::codecvt<unsigned short, char, int>);
+	}
+	return *static_cast<const std::codecvt<unsigned short, char, int>*>(facet);
+}
+}
