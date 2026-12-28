@@ -442,6 +442,39 @@ fn_006df940_tree::_Pairib fn_006df940_tree::fn_006df940( const value_type& value
 	return ( ( (fn_006df940_open*)this )->fn_insert( (const fn_006e0270_Value&)value ) );
 }
 
+// The library's find (<xtree>) for the same tree.
+struct fn_006dfb90_open : public fn_006dff00_tree
+{
+	typedef fn_006df940_tree::place place;
+	typedef fn_006df940_tree::node node;
+
+	place fn_end() { return ( place( (node*)_Head ) ); }
+	_Nodeptr fn_lbound( const fn_006e0270_Value& _Kv ) const
+	{
+		_Nodeptr _X = _Root();
+		_Nodeptr _Y = _Head;
+		while ( _X != _Nil )
+			if ( key_compare( _Key( _X ), _Kv ) )
+				_X = _Right( _X );
+			else
+				_Y = _X, _X = _Left( _X );
+		return ( _Y );
+	}
+	place fn_lowerBound( const fn_006e0270_Value& _Kv ) { return ( place( (node*)fn_lbound( _Kv ) ) ); }
+	place fn_find( const fn_006e0270_Value& _Kv )
+	{
+		place _P = fn_lowerBound( _Kv );
+		return ( _P._Ptr == fn_end()._Ptr || key_compare( _Kv, _Key( (_Nodeptr)_P._Ptr ) ) ? fn_end() : _P );
+	}
+};
+
+// HYPOTHESIS: the find of the map from an address to its place in the list.
+// FUNCTION: STARFLEETOP 0x006dfb90
+fn_006df940_tree::place fn_006df940_tree::fn_006dfb90( const fn_006cf290_object& key )
+{
+	return ( ( (fn_006dfb90_open*)this )->fn_find( (const fn_006e0270_Value&)key ) );
+}
+
 // The class is in this header; empty lines keep the line numbers.
 #include "unsorted/fn_006dfc10_vector.h"
 
