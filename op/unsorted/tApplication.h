@@ -32,6 +32,8 @@ public:
 	int fn_0069a940();
 	int fn_0069a970();
 	int fn_0069aa00();
+	// HYPOTHESIS: answers 1; the body is shared by other vftables.
+	int fn_0069fdd0();
 	int fn_006fe8a0();
 	void fn_0069a9ad(void *);
 };

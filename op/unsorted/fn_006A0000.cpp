@@ -142,6 +142,12 @@ tTexMgrBmp *tTexMgrBmp::fn_006a0740( unsigned int flags )
 }
 #pragma inline_depth()
 
+// FUNCTION: STARFLEETOP 0x006a0760
+tTexBmp::~tTexBmp()
+{
+	mDone();
+}
+
 // FUNCTION: STARFLEETOP 0x006a0770
 void tTexMgr::mDone()
 {

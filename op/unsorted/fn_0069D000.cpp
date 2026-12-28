@@ -135,6 +135,12 @@ void tD3DViewMgr::mResetDataMembers()
 	field_800c = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x0069d3e0
+tDDraw *tD3DViewMgr::fn_0069d3e0( void )
+{
+	return (tDDraw *)field_3c54->GetDirectDraw();
+}
+
 // MATCH-ONLY: the original inlined tGLRectI::mWidth and mHeight (0x006a2220, 0x006a2240) here;
 // tGLRectI.h only declares them.
 inline int RectWidth(const tGLRectI &rect)

@@ -132,6 +132,8 @@ protected:
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
 
 	static long __stdcall mWndProcStub(HWND__ *, unsigned int, unsigned int, long);    // 0x0069ed10
+	long __stdcall mWndProc(HWND__ *, unsigned int, unsigned int, long);    // 0x0069ed60
+	long InlineHandleMessage(HWND__ *, unsigned int, unsigned int, long);    // HYPOTHESIS: inline in unsorted/tD3DViewMgr.cpp, for mWndProc
 
 	static long (__stdcall *fOldWndProc)(HWND__ *, unsigned int, unsigned int, long);    // 0x00c7c0b4
 	static HWND__ *fHWnd;    // 0x00c7c0b8

@@ -54,9 +54,10 @@ private:
 	int m0c;
 	int m10;
 	tGLRgbQuad m14;
-	char m18[4];
+	unsigned long m18;    // HYPOTHESIS: the text colour in the surface's own format
 	tGLRgbQuad m1c;
-	char m20[8];
+	unsigned long m20;    // HYPOTHESIS: the background colour in the surface's own format
+	char m24[4];
 	tGLSurface *m28;
 	tGLPixFmt m2c;
 	tUniFont m68;
