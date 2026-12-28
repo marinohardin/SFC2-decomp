@@ -40,3 +40,19 @@ int fn_0073e253(FILE* stream)
 	stream->_flag |= 0x1102;
 	return 1;
 }
+
+int fn_00736d20(FILE* stream);
+
+// HYPOTHESIS: 0x1000 marks a temporary buffer installed by 0x0073e253.
+// FUNCTION: STARFLEETOP 0x0073e2e0
+void fn_0073e2e0(int temporary, FILE* stream)
+{
+	if (temporary && (stream->_flag & 0x1000))
+	{
+		fn_00736d20(stream);
+		stream->_flag &= ~0x1100;
+		stream->_bufsiz = 0;
+		stream->_ptr = 0;
+		stream->_base = 0;
+	}
+}
