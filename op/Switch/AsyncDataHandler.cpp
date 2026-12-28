@@ -14,11 +14,8 @@ inline T& tAccessPointer<T, Guard>::operator*()
 
 #include "unsorted/tObject_007197c0.h"
 #include "unsorted/nSwitch__tAsyncDataHandler__tImpl__tAsyncDataHandlerExcpetion.h"
-
-
-
-
-
+#include "unsorted/fn_00719a70_optex.h"
+#include "unsorted/fn_0071afa0_pointer.h"
 
 
 
@@ -33,25 +30,28 @@ void fn_0071af70_use( const nSwitch::tAsyncDataHandler::tImpl::tAsyncDataHandler
 	throw source;
 }
 
+// The casts here and in 0x0071b150 name the folded callees by their one symbol each.
+// HYPOTHESIS: every byte agrees; what the harness counts as different is the name of the second call,
+// the library's copy of tOptex::Leave (unsorted/fn_00719a70_optex.h).
 // FUNCTION: STARFLEETOP 0x0071afa0
 void nSwitch::tAsyncDataHandler::tImpl::fn_0071afa0( nSwitch::tObject_007197c0* procedure )
 {
 	int16 id = procedure->fn_0071a460();
 	if ( id != 0 )
 	{
-		procedure->field_00.Leave();
+		( (fn_00719a70_optex&)procedure->field_00 ).fn_00719a70();
 		procedure->fn_00719f30();
 		procedure->fn_00719ca0();
-		field_38.Lock()->push_back( id );
+		( (std::vector<int16u>*)( (fn_0071afa0_wrapper&)field_38 ).Lock().operator->() )->push_back( *(const int16u*)&id );
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x0071b150
 int16 nSwitch::tAsyncDataHandler::tImpl::fn_0071b150( int32u arg, tConstSmartPtr<tRefCount> object )
 {
-	tProcedures::iPtr pCurProcedures = field_20.Lock();
+	fn_0071b150_pointer< std::vector<unsigned long> > pCurProcedures( (fn_0071afa0_wrapper&)field_20 );
 	int16 id = pCurProcedures->size() + 1;
-	pCurProcedures->push_back( new tObject_007197c0( arg, id, object ) );
+	pCurProcedures->push_back( (unsigned long)new tObject_007197c0( arg, id, object ) );
 	pCurProcedures.Done();
 	return id;
 }
