@@ -168,6 +168,7 @@ public:
 	bool fn_005eae11();
 	void fn_005eacad();
 	void fn_005eaf85();
+	c_tScrollBar_FieldA8 *fn_005eb34a( const char *name, int index );
 	// 0x005e4089 makes one from the hex pair it fills.
 	tMovementArrow( const fn_005eb3c5_class &pair );
 

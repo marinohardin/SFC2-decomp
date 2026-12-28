@@ -12,15 +12,20 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/fn_0045beac_object.h"
 #include "unsorted/fn_00483387_owner.h"
+#include "unsorted/fn_00533b23_elem.h"
 #include "unsorted/fn_0053f25c_owner.h"
 #include "unsorted/fn_005419ed_owner.h"
 #include "unsorted/fn_005430ad_owner.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/fn_0057a481_object.h"
 #include "unsorted/fn_00581aaf_object.h"
 #include "unsorted/fn_005828d0_object.h"
 #include "unsorted/fn_00582908_object.h"
 #include "unsorted/fn_00582ccb_owner.h"
 #include "unsorted/fn_00582dab_owner.h"
+#include "unsorted/fn_00585802_owner.h"
+#include "unsorted/fn_00585b42_owner.h"
+#include "unsorted/fn_00585b5d_owner.h"
 #include "unsorted/fn_00586017_owner.h"
 #include "unsorted/fn_0058b243_owner.h"
 #include "unsorted/fn_00598e8d_owner.h"
@@ -32,9 +37,20 @@
 #include "unsorted/tMissionProfile.h"
 #include "unsorted/tPlayingTeamInfo.h"
 #include "unsorted/tServCharacter.h"
+#include "unsorted/tObject_0042772f.h"
 #include "unsorted/tTaskAssignTeams.h"
 
 using nException::tBaseException;
+
+// The original reports this file under its full source path; a #line directive cannot carry it
+// (the compiler's listing step fails on a file it cannot open), so the macro names it itself.
+#undef validate
+#define validate( expr )											\
+	if( !(expr) )													\
+	{																\
+		nException::tValidationFailed failed( #expr, "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskPrepareMatchedMission.cpp", __LINE__ );	\
+		failed.ReportException();											\
+	}
 
 std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );
 
@@ -82,6 +98,50 @@ struct fn_00581eb2_campaign : public fn_00581eb2_guard
 	fn_00581eb2_campaign( fn_00581aaf_object* task ) : fn_00581eb2_guard( task ) {}
 	~fn_00581eb2_campaign() { reinterpret_cast<tAccessPointer_0060422e*>(this)->Done(); }
 };
+
+// HYPOTHESIS: the vector of maps at +0xc4 of the mission's entry, from its use here.
+// MATCH-ONLY: the list of scores is declared as fn_005717f7_vector for the name of its destructor.
+// FUNCTION: STARFLEETOP 0x00581c65
+int32u tTaskPrepareMatchedMission::fn_00581c65()
+{
+	int bestMap = 0;
+	const fn_0053d60f_arg* mission = ( (tMissionProfile*)( (fn_0057a481_object*)field_10 )->fn_0057a481() )->field_0c.field_0c;
+	const std::vector< fn_00533b23_elem >& maps = *(const std::vector< fn_00533b23_elem >*)&mission->field_80[0xc4 - 0x80];
+	int numMaps = maps.size();
+#line 122
+	validate( numMaps > 0 );
+#line 114
+	if( numMaps > 1 )
+	{
+		fn_005717f7_vector scores;
+		int index = 0;
+		for( std::vector< fn_00533b23_elem >::const_iterator i = maps.begin(); i != maps.end(); ++i, ++index )
+		{
+			int score = 0;
+			fn_00533b23_elem map = maps[index];
+			tMetaMapHex* hex = (tMetaMapHex*)( (fn_0057a481_object*)field_10 )->fn_0057a49d();
+			int terrain = fn_00581c46( hex->fn_0053a31c(), map.field_0 );
+			int planet = fn_00581c46( hex->fn_0053a33c(), map.field_4 );
+			int base = fn_00581c46( hex->fn_0053a35c(), map.field_8 );
+			planet *= ( (fn_00585802_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585802();
+			terrain *= ( (fn_00585b42_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585b42();
+			base *= ( (fn_00585b5d_owner*)( (fn_00598e8d_owner*)field_08 )->fn_00598e8d() )->fn_00585b5d();
+			score = planet + terrain + base;
+			( (tObject_0042772f*)&scores )->fn_0042772f( score );
+		}
+
+		int bestScore = (int)scores.m_first[0];
+		for( int j = 1; j < numMaps; ++j )
+		{
+			if( (int)scores.m_first[j] > bestScore )
+			{
+				bestScore = (int)scores.m_first[j];
+				bestMap = j;
+			}
+		}
+	}
+	return bestMap;
+}
 
 // Returns one of the server's strings, chosen by the mission's hex.
 // HYPOTHESIS: the object at +0x3b4 is the matched mission, by the point at +0x60; the vector of

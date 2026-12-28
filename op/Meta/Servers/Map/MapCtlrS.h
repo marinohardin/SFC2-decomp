@@ -97,6 +97,8 @@ public:
 	tMapCtlrS( void* param_1 );
 	virtual ~tMapCtlrS();	// 0x005b72e8, vftable 0x007b4250
 	tMapCtlrS* scalar_deleting_destructor( unsigned char flags );
+	// 0x005b7740, named by the assertion text in 0x005b2e77 ("fpMapCtlrS->IsInitFinished()").
+	bool IsInitFinished();
 	// HYPOTHESIS: 0x005b8e01 uses the same object for the point, ID and move calls.
 	void fn_005b8e01( fn_005430ad_owner& character );
 	// HYPOTHESIS: taken to be this class's: the empire status procedure (0x005abad3) calls it on the

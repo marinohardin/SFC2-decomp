@@ -167,7 +167,7 @@ void fn_005b76c9_class::fn_005b76c9()
 	m_5ec->vfunction1( 1000, 1000, m_5f0, 0 );
 }
 
-#include "unsorted/fn_005b7740_owner.h"
+#include "Meta/Servers/Map/MapCtlrS.h"
 // The class is in the header above; empty lines keep the line numbers.
 
 
@@ -179,7 +179,7 @@ void fn_005b76c9_class::fn_005b76c9()
 
 
 // FUNCTION: STARFLEETOP 0x005b7740
-bool fn_005b7740_owner::fn_005b7740()
+bool tMapCtlrS::IsInitFinished()
 {
 	m_18.Enter();
 	bool result = m_2c;

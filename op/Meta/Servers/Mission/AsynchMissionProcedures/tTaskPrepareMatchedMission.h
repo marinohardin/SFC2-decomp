@@ -32,6 +32,8 @@ public:
 	// members at +0x08, +0x0c and +0x10.
 	void fn_00581ac0( std::vector< tServCharacter >& characters );
 	std::string fn_00581b70();
+	// Counts the bits set in both masks; 0x00581c65 loads ecx with this for it.
+	int fn_00581c46( unsigned int a, unsigned int b );
 	// HYPOTHESIS: the result's type; 0x00581eb2 stores it in the matched mission at +0x2c.
 	int32u fn_00581c65();
 	std::string fn_00581e15();

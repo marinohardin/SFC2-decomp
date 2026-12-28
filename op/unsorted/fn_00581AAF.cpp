@@ -71,10 +71,10 @@ std::string tTaskPrepareMatchedMission::fn_00581b70()
 	return text;
 }
 
-// HYPOTHESIS: a free __stdcall function (or a member that does not use this); no caller is
-// claimed. Counts the bits set in both masks.
+// Counts the bits set in both masks. A member that does not use this: 0x00581c65 loads ecx with
+// its own this before each call.
 // FUNCTION: STARFLEETOP 0x00581c46
-int __stdcall fn_00581c46( unsigned int a, unsigned int b )
+int tTaskPrepareMatchedMission::fn_00581c46( unsigned int a, unsigned int b )
 {
 	int count = 0;
 	for( int i = 0; i < 32; i++ )

@@ -210,10 +210,10 @@ std::string fn_005fa6cb_owner::fn_005f90ae( const std::string & a1 )
 	return a1.substr( 0, ( (const fn_00403d05_String&)a1 ).fn_00403d05( separator.c_str(), 0, separator.size() ) );
 }
 
-// HYPOTHESIS: a CRC of a name, as 0x005ca1ab's; no this pointer is read, so a free __stdcall
-// function.
+// HYPOTHESIS: a CRC of a name, as 0x005ca1ab's. A member that does not use this: 0x005fa5a8 loads
+// its own this into ecx for the call.
 // FUNCTION: STARFLEETOP 0x005f90e9
-unsigned long __stdcall fn_005f90e9( const std::string& name )
+unsigned long tMetaClientChatCtlrC::fn_005f90e9( const std::string& name )
 {
 	char* buffer = new char[name.size()];
 	strncpy( buffer, name.c_str(), name.size() );

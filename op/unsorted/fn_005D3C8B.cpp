@@ -1,4 +1,4 @@
-#include "unsorted/fn_005d3c8b_Record.h"
+#include "unsorted/tServerManager.h"
 // The class is in the header above; empty lines keep the line numbers.
 
 
@@ -12,8 +12,8 @@
 
 
 // FUNCTION: STARFLEETOP 0x005d3c8b
-fn_005d3c8b_Record::fn_005d3c8b_Record(const std::string& name, bool flag10, bool flag11)
-    : m00(name), m10(flag10), m11(flag11)
+tServerManager::tServerInitInfo::tServerInitInfo(const std::string& name, unsigned char done, unsigned char all)
+    : field_00(name), field_10(done), field_11(all)
 {
 }
 

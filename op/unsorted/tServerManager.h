@@ -30,6 +30,8 @@ public:
     class tServerInitInfo
     {
     public:
+        tServerInitInfo( const std::string& name, unsigned char done, unsigned char all );	// 0x005d3c8b
+
         std::string field_00;
         unsigned char field_10;
         unsigned char field_11;

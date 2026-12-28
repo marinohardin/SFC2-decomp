@@ -128,18 +128,18 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cb25( const nDataStore::tBu
 template<> std::vector< tServCharacter >& std::vector< tServCharacter >::operator=( const std::vector< tServCharacter >& _X );
 // The mission relay's name, in unsorted/fn_0059C7C4.cpp.
 extern std::string g_00c387f8;
-// Defined below.
-long __stdcall fn_0059e71f(long rank);
-double __stdcall fn_0059e7f6(double x, double scale);
+
+
+
+
+
+
 
 // The callback for the characters of the teams: gives each its prestige, rank and medals from its
 // team's result, rates the characters against each other when field_a8 is set, and writes them back.
 // HYPOTHESIS: the elements of the results' vector are tTeamMissionCompleteResults (the same size,
 // and the identifier at +0x10); what its scalars mean is read from their use here.
 // MATCH-ONLY: the casts call folded or shared functions under the names the symbol table has.
-// MATCH-ONLY: 0x0059e71f and 0x0059e7f6 are members (the original loads ecx with this for each call),
-// but they are claimed as free __stdcall functions; the unions call them as members under the names
-// they are claimed by. Once they are claimed as members the unions go.
 // FUNCTION: STARFLEETOP 0x0059cf14
 void nAsyncScoreProcedures::tMissionComplete::fn_0059cf14( const nDataStore::tBuffer* pBuffer )
 {
@@ -213,8 +213,8 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cf14( const nDataStore::tBu
 			int bonus = 0;
 			if( newRank > oldRank )
 			{
-				union { long ( __stdcall* claimed )( long ); long ( tMissionComplete::* member )( long ); } rankBonus = { ::fn_0059e71f };
-				bonus = ( this->*rankBonus.member )( newRank );
+
+				bonus = fn_0059e71f( newRank );
 				tIdiom news = ( (fn_005a506d_owner*)( (fn_005a325d_owner*)field_54 )->fn_005a325d() )->fn_005a4eac( ( (fn_005430ad_owner*)character )->fn_00543459(), rankName, bonus );
 				fn_005a616c_class().fn_005a61c0( news, 0, 3, 3, 0 );
 				fn_005cefe0_owner().fn_005cef7e( news.fn_005d392a( 0 ), character->GetID(), 1, 0 );
@@ -246,8 +246,8 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059cf14( const nDataStore::tBu
 				{
 					int otherRating = ( (fn_005430ad_owner*)j )->fn_0054349c();
 					int difference = otherRating - ( (fn_005430ad_owner*)i )->fn_0054349c();
-					union { double ( __stdcall* claimed )( double, double ); double ( tMissionComplete::* member )( double, double ); } curve = { ::fn_0059e7f6 };
-					double expected = ( this->*curve.member )( difference, ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4238() );
+
+					double expected = fn_0059e7f6( difference, ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4238() );
 					double factor = ( (fn_00585e3e_owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_00585e3e();
 					( (fn_005430ad_owner*)i )->fn_00543bab( (int)( ( ( (fn_005430ad_owner*)i )->fn_005434aa() - expected ) * factor ) );
 				}
@@ -669,7 +669,7 @@ std::string nAsyncScoreProcedures::tMissionComplete::fn_0059e496( long rank )
 }
 
 // FUNCTION: STARFLEETOP 0x0059e71f
-long __stdcall fn_0059e71f(long rank)
+long nAsyncScoreProcedures::tMissionComplete::fn_0059e71f(long rank)
 {
     long value;
     std::string key = "Score/RankBonusPrestige/" + fn_0059e496(rank);
@@ -696,7 +696,7 @@ int nAsyncScoreProcedures::tMissionComplete::fn_0059e793( unsigned int value )
 
 // HYPOTHESIS: parameter names and meaning; the shape is a logistic curve of x / scale.
 // FUNCTION: STARFLEETOP 0x0059e7f6
-double __stdcall fn_0059e7f6(double x, double scale)
+double nAsyncScoreProcedures::tMissionComplete::fn_0059e7f6(double x, double scale)
 {
     return 1.0 / (fn_00739f20(-(x / scale)) + 1.0);
 }

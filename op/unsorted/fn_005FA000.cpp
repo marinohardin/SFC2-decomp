@@ -251,15 +251,15 @@ void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& valu
 	guard.Leave();
 }
 
-// MATCH-ONLY: 0x005f90e9 is claimed as a free __stdcall function that does not read ecx; the bytes
-// here load the controller into ecx, so the original called a member. The cast keeps the claimed
-// name: __fastcall takes the controller in ecx, and a structure is always passed on the stack.
-unsigned long __stdcall fn_005f90e9( const std::string& name );
-struct fn_005f90e9_name
-{
-	const std::string*	field_0;
-};
-typedef unsigned long (__fastcall *fn_005f90e9_call)( tMetaClientChatCtlrC*, fn_005f90e9_name );
+
+
+
+
+
+
+
+
+
 
 // Claimed in unsorted/fn_0053F000.cpp (0x0053f34e).
 template<> std::ostream& std::ostream::operator<<( unsigned long _X );
@@ -271,8 +271,8 @@ void tMetaClientChatCtlrC::fn_005fa5a8( const std::string& name )
 	field_68 = name;
 
 	std::stringstream stream;
-	fn_005f90e9_name argument = { &field_68 };
-	stream << ( (fn_005f90e9_call)fn_005f90e9 )( this, argument );
+
+	stream << fn_005f90e9( field_68 );
 	field_78 = stream.str();
 }
 

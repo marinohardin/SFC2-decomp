@@ -17,7 +17,7 @@ int __stdcall fn_0058a544(char *name, char **names, int count, int defaultIndex)
 extern char* g_0083e2ec[];
 
 // FUNCTION: STARFLEETOP 0x0058a522
-int __stdcall fn_0058a522(const std::string &name)
+int tFighterSpecEntry::fn_0058a522(const std::string &name)
 {
 	return fn_0058a544((char *)name.c_str(), g_0083e2ec, 26, 0);
 }
@@ -45,8 +45,8 @@ std::istream& __cdecl fn_00404f00(std::istream& _I, std::string& _X);
 #define READ_LONG(s, x) ((fn_00402a26_Istream&)(s)).fn_00402a26(x)
 
 // Reads the members from one line of text.
-// MATCH-ONLY: 0x0058a522 is a member (the original loads ecx with this for the call), but it is
-// claimed as a free __stdcall function; the union calls it as a member under that name.
+
+
 // FUNCTION: STARFLEETOP 0x0058a589
 bool tFighterSpecEntry::fn_0058a589(const std::string& text)
 {
@@ -61,8 +61,8 @@ bool tFighterSpecEntry::fn_0058a589(const std::string& text)
 	READ_STRING(READ_STRING(READ_LONG(READ_LONG(READ_LONG(READ_LONG(READ_LONG(READ_LONG(READ_LONG(
 		READ_LONG(READ_LONG(READ_LONG((std::istream&)stream, field_24), field_28), field_2c), field_30), field_34),
 		field_38), field_3c), field_40), field_44), field_48), field_50), field_60);
-	union { int (__stdcall *claimed)(const std::string&); int (tFighterSpecEntry::*member)(const std::string&); } index = { ::fn_0058a522 };
-	field_0c = (this->*index.member)(name);
+
+	field_0c = fn_0058a522(name);
 	return true;
 }
 

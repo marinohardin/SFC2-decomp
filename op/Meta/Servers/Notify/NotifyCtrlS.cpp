@@ -115,7 +115,7 @@ void tNotifyCtrlS::fn_005ccaf2( int32 category, int8u notifyEvent, int32 extraID
 		records[1] = (std::vector<fn_005ccab3_entry>*)( (fn_005ccc03_owner*)this )->fn_005ccc03(
 			category, notifyEvent, kNotifyAnyExtraID, false );
 
-		nStoredProcedureArguments::tNotifyEvent event( category, (int32&)notifyEvent, extraID );
+		nStoredProcedureArguments::tNotifyEvent event( category, notifyEvent, extraID );
 		for( int32 i = 0; i < 2; ++i )
 		{
 			if( records[i] )

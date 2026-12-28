@@ -167,13 +167,13 @@ int fn_005857e7_owner::fn_005857e7()
 }
 
 // HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x164; its name is not recovered.
-class fn_00585802_owner {
-public:
-	int fn_00585802();
-	tOptex fAccess;
-	char fn_00585802_pad0[0x164 - sizeof(tOptex)];
-	int fValue;
-};
+#include "unsorted/fn_00585802_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585802
 int fn_00585802_owner::fn_00585802()
@@ -707,13 +707,13 @@ float fn_00585b20_owner::fn_00585b20()
 }
 
 // HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x168; its name is not known.
-class fn_00585b42_owner {
-public:
-	int fn_00585b42();
-	tOptex fAccess;
-	char fn_00585b42_pad0[0x168 - sizeof(tOptex)];
-	int fValue;
-};
+#include "unsorted/fn_00585b42_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585b42
 int fn_00585b42_owner::fn_00585b42()
@@ -725,13 +725,13 @@ int fn_00585b42_owner::fn_00585b42()
 }
 
 // HYPOTHESIS: a class with a tOptex at +0x0 guarding an int at +0x16c; its name is not known.
-class fn_00585b5d_owner {
-public:
-	int fn_00585b5d();
-	tOptex fAccess;
-	char fn_00585b5d_pad0[0x16c - sizeof(tOptex)];
-	int fValue;
-};
+#include "unsorted/fn_00585b5d_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585b5d
 int fn_00585b5d_owner::fn_00585b5d()

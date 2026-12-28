@@ -12,7 +12,7 @@
 #include "Meta/WON/WONInterSwitchConnection.h"
 #include "Switch/Switch.h"
 #include "unsorted/fn_005d2a41_Object.h"
-#include "unsorted/fn_005d3c8b_Record.h"
+
 #include "unsorted/fn_005d479b_owner.h"
 #include "unsorted/fn_005d5643_object.h"
 #include "unsorted/fn_005d580b_owner.h"
@@ -94,9 +94,9 @@ bool tServerManager::fn_005d449a()
 
 // Starts the watchdogs the settings switch on, and tells the callback how far the start has come.
 // MATCH-ONLY: the casts: 0x005d46a1 is claimed on fn_0090e008_class, another view of this class, and
-// the vector's one destructor (0x00571a7a) on fn_005717f7_vector. fn_005d3c8b_Record is
-// tServerInitInfo, whose constructor (0x005d3c8b) is claimed on it with flags where this passes
-// counts: the bool references hand over the low bytes unconverted, as the original does.
+// the vector's one destructor (0x00571a7a) on fn_005717f7_vector.
+
+
 // FUNCTION: STARFLEETOP 0x005d4523
 void tServerManager::fn_005d4523( tCallback<tServerInitInfo>* callback )
 {
@@ -119,8 +119,8 @@ void tServerManager::fn_005d4523( tCallback<tServerInitInfo>* callback )
 			if( callback )
 			{
 				unsigned int steps = ( (std::vector<long>&)launch ).size();
-				fn_005d3c8b_Record info( *(const std::string*)serverWatchdog->vfunction6(), (bool&)i, (bool&)steps );
-				callback->Callback( (tServerInitInfo&)info );
+				tServerInitInfo info( *(const std::string*)serverWatchdog->vfunction6(), i, steps );
+				callback->Callback( info );
 			}
 			serverWatchdog->vfunction4();
 		}

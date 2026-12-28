@@ -11,6 +11,8 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/fn_005e89fd_layout.h"
 #include "unsorted/fn_005e1cfb_owner.h"
+#include "unsorted/fn_005eb438_owner.h"
+#include "unsorted/tAnimatingSprite.h"
 
 // HYPOTHESIS: a std::string at 0x00c391e8 holding the name of the arrow's control; 0x005eae34
 // and 0x005eae4a pass it on.
@@ -135,4 +137,62 @@ tGauge *fn_005eaf58_owner::fn_005eaf58()
 		pChild = pChild->field_04;
 	}
 	return pGauge;
+}
+
+// Loads the arrow's six animations, five images each, and starts them.
+// MATCH-ONLY: the casts reach the sprite's members and the vector's push_back under the names they
+// are claimed with.
+// FUNCTION: STARFLEETOP 0x005eaf85
+void tMovementArrow::fn_005eaf85()
+{
+	tAnimatingSprite sprite0;
+	( (fn_005e1cfb_owner&)sprite0 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow0", 0 ) );
+	( (fn_005e1cfb_owner&)sprite0 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow0", 1 ) );
+	( (fn_005e1cfb_owner&)sprite0 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow0", 2 ) );
+	( (fn_005e1cfb_owner&)sprite0 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow0", 3 ) );
+	( (fn_005e1cfb_owner&)sprite0 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow0", 4 ) );
+	( (fn_005eb438_owner&)field_4 ).fn_005eb438( (int)&sprite0 );
+
+	tAnimatingSprite sprite1;
+	( (fn_005e1cfb_owner&)sprite1 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow1", 0 ) );
+	( (fn_005e1cfb_owner&)sprite1 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow1", 1 ) );
+	( (fn_005e1cfb_owner&)sprite1 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow1", 2 ) );
+	( (fn_005e1cfb_owner&)sprite1 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow1", 3 ) );
+	( (fn_005e1cfb_owner&)sprite1 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow1", 4 ) );
+	( (fn_005eb438_owner&)field_4 ).fn_005eb438( (int)&sprite1 );
+
+	tAnimatingSprite sprite2;
+	( (fn_005e1cfb_owner&)sprite2 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow2", 0 ) );
+	( (fn_005e1cfb_owner&)sprite2 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow2", 1 ) );
+	( (fn_005e1cfb_owner&)sprite2 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow2", 2 ) );
+	( (fn_005e1cfb_owner&)sprite2 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow2", 3 ) );
+	( (fn_005e1cfb_owner&)sprite2 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow2", 4 ) );
+	( (fn_005eb438_owner&)field_4 ).fn_005eb438( (int)&sprite2 );
+
+	tAnimatingSprite sprite3;
+	( (fn_005e1cfb_owner&)sprite3 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow3", 0 ) );
+	( (fn_005e1cfb_owner&)sprite3 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow3", 1 ) );
+	( (fn_005e1cfb_owner&)sprite3 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow3", 2 ) );
+	( (fn_005e1cfb_owner&)sprite3 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow3", 3 ) );
+	( (fn_005e1cfb_owner&)sprite3 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow3", 4 ) );
+	( (fn_005eb438_owner&)field_4 ).fn_005eb438( (int)&sprite3 );
+
+	tAnimatingSprite sprite4;
+	( (fn_005e1cfb_owner&)sprite4 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow4", 0 ) );
+	( (fn_005e1cfb_owner&)sprite4 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow4", 1 ) );
+	( (fn_005e1cfb_owner&)sprite4 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow4", 2 ) );
+	( (fn_005e1cfb_owner&)sprite4 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow4", 3 ) );
+	( (fn_005e1cfb_owner&)sprite4 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow4", 4 ) );
+	( (fn_005eb438_owner&)field_4 ).fn_005eb438( (int)&sprite4 );
+
+	tAnimatingSprite sprite5;
+	( (fn_005e1cfb_owner&)sprite5 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow5", 0 ) );
+	( (fn_005e1cfb_owner&)sprite5 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow5", 1 ) );
+	( (fn_005e1cfb_owner&)sprite5 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow5", 2 ) );
+	( (fn_005e1cfb_owner&)sprite5 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow5", 3 ) );
+	( (fn_005e1cfb_owner&)sprite5 ).fn_005e1d82( (long)fn_005eb34a( "map_arrow5", 4 ) );
+	( (fn_005eb438_owner&)field_4 ).fn_005eb438( (int)&sprite5 );
+
+	for( std::vector<nDatabase::tDatabaseObjectUpdate>::iterator it = field_4.begin(); it != field_4.end(); ++it )
+		( (fn_005e1cfb_owner*)it )->fn_005e1dc8();
 }

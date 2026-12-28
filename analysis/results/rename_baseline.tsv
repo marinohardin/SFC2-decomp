@@ -403,3 +403,59 @@ address	base symbol	new symbol
 # Members of the object 0x0058eeca returns: their callers, 0x005896a0 and 0x005897d4, load that object into ecx before the call.
 0x0058d541	?fn_0058d541@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058d541@fn_0058d541_owner@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x0058d68d	?fn_0058d68d@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058d68d@fn_0058d541_owner@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# The second parameter is a byte: 0x005ccaf2 pushes it without extension, and the member it fills is streamed as one byte.
+0x0055f1cd	??0tNotifyEvent@nStoredProcedureArguments@@QAE@JJJ@Z	??0tNotifyEvent@nStoredProcedureArguments@@QAE@JEJ@Z
+# A member: its caller loads its own this into ecx (mov ecx, esi before 0x0058a6de).
+0x0058a522	?fn_0058a522@@YGHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_0058a522@tFighterSpecEntry@@QAEHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# A member of the task: 0x00581c65 calls it three times with its own this in ecx (0x00581d38, 0x00581d4d, 0x00581d62).
+0x00581c46	?fn_00581c46@@YGHII@Z	?fn_00581c46@tTaskPrepareMatchedMission@@QAEHII@Z
+# A member: its caller 0x005e19f2 loads its own this into ecx (mov ecx, ebx before 0x005e1a77).
+0x005e1b24	?fn_005e1b24@@YGHH@Z	?fn_005e1b24@tUpdateFleetIcons@nAsyncClientMapProcedures@@QAEHH@Z
+# A member of the arrow: each of its 30 calls in 0x005eaf85 loads that function's this into ecx (mov ecx, esi).
+0x005eb34a	?fn_005eb34a@@YGPAUc_tScrollBar_FieldA8@@PBDH@Z	?fn_005eb34a@tMovementArrow@@QAEPAUc_tScrollBar_FieldA8@@PBDH@Z
+# Members of the procedure: their caller 0x0059cf14 loads its own this into ecx (mov ecx, esi before 0x0059d23a and 0x0059d46f).
+0x0059e71f	?fn_0059e71f@@YGJJ@Z	?fn_0059e71f@tMissionComplete@nAsyncScoreProcedures@@QAEJJ@Z
+0x0059e7f6	?fn_0059e7f6@@YGNNN@Z	?fn_0059e7f6@tMissionComplete@nAsyncScoreProcedures@@QAENNN@Z
+# Members of the factory: ReadStream, 0x005b5309, calls the first with its own this in ecx (0x005b54c2), and hands the same this
+# down to the caller of the second (0x005b5617, 0x005b5a9e, 0x005b5bd4).
+0x005b50e0	?fn_005b50e0@@YGHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b50e0@tDataFactory@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005b5136	?fn_005b5136@@YGHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005b5136@tDataFactory@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# A constructor of tServerInitInfo: 0x005d4638 calls it on a local that is then copied with that class's copy constructor
+# (0x0047e17c).
+0x005d3c8b	??0fn_005d3c8b_Record@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N1@Z	??0tServerInitInfo@tServerManager@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@EE@Z
+# A member of the chat control: its caller loads its own this into ecx (mov ecx, esi before 0x005fa5e7).
+0x005f90e9	?fn_005f90e9@@YGKABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005f90e9@tMetaClientChatCtlrC@@QAEKABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+# Returns a string by value: its caller 0x005b286e hands it a 16-byte slot, copies that with the string's copy constructor
+# (0x00402987) and destroys it with the string's own code (0x005da20a). 0x005b286e is exact only with it.
+0x005b2d2c	?fn_005b2d2c@tRandomNews@nAsyncMapProcedures@@QAE?AVtHexPoint@@XZ	?fn_005b2d2c@tRandomNews@nAsyncMapProcedures@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+# The game names it: the assertion in 0x005b2e77 around its call pushes the text "fpMapCtlrS->IsInitFinished()" (0x0086f840).
+# fpMapCtlrS is the relay's tMapCtlrS at +0xd4 (0x005c1298).
+0x005b7740	?fn_005b7740@fn_005b7740_owner@@QAE_NXZ	?IsInitFinished@tMapCtlrS@@QAE_NXZ
+# The news texts are members of the object 0x005c19a3 returns: every caller loads ecx with that call's result before the call.
+0x005bd853	?fn_005bd853@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	?fn_005bd853@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@4@@Z
+0x005bda5c	?fn_005bda5c@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z	?fn_005bda5c@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@4@@Z
+0x005bdc65	?fn_005bdc65@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z	?fn_005bdc65@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z
+0x005be272	?fn_005be272@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z	?fn_005be272@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtMetaMapHex@@@Z
+0x005be645	?fn_005be645@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z	?fn_005be645@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
+0x005be851	?fn_005be851@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HJ@Z	?fn_005be851@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HJ@Z
+0x005bea13	?fn_005bea13@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtHexPoint@@@Z	?fn_005bea13@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VtHexPoint@@@Z
+0x005bebef	?fn_005bebef@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bebef@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bed95	?fn_005bed95@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bed95@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bef3b	?fn_005bef3b@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bef3b@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf0e1	?fn_005bf0e1@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf0e1@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf287	?fn_005bf287@@YG?AVtIdiom@@XZ	?fn_005bf287@fn_005c19a3_Object@@QAE?AVtIdiom@@XZ
+0x005bf35d	?fn_005bf35d@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf35d@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf503	?fn_005bf503@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf503@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf6a9	?fn_005bf6a9@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf6a9@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf84f	?fn_005bf84f@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf84f@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bf9f5	?fn_005bf9f5@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bf9f5@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bfb9b	?fn_005bfb9b@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bfb9b@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bfd41	?fn_005bfd41@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bfd41@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005bfee7	?fn_005bfee7@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005bfee7@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c008d	?fn_005c008d@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c008d@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c0233	?fn_005c0233@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c0233@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c03d9	?fn_005c03d9@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c03d9@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c057f	?fn_005c057f@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c057f@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c0725	?fn_005c0725@@YG?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?fn_005c0725@fn_005c19a3_Object@@QAE?AVtIdiom@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x005c087e	?fn_005c087e@@YG?AVtIdiom@@VtHexPoint@@@Z	?fn_005c087e@fn_005c19a3_Object@@QAE?AVtIdiom@@VtHexPoint@@@Z
+0x005c0a24	?fn_005c0a24@@YG?AVtIdiom@@XZ	?fn_005c0a24@fn_005c19a3_Object@@QAE?AVtIdiom@@XZ

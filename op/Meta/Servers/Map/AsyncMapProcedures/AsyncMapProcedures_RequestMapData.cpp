@@ -6,7 +6,7 @@
 #include "Switch/Switch.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/fn_005717f7_vector.h"
-#include "unsorted/fn_005b7740_owner.h"
+#include "Meta/Servers/Map/MapCtlrS.h"
 #include "unsorted/fn_005b77ce_owner.h"
 #include "unsorted/fn_005b789c_owner.h"
 #include "unsorted/fn_005b78b9_owner.h"
@@ -41,7 +41,7 @@ tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>
 
 // FUNCTION: STARFLEETOP 0x005b2dbc
 nAsyncMapProcedures::tRequestMapData::tRequestMapData( void* MapCtlrS ) :
-	fpMapCtlrS( (fn_005b7740_owner*)MapCtlrS )
+	fpMapCtlrS( (tMapCtlrS*)MapCtlrS )
 {
 #line 24
 	validate( MapCtlrS );
@@ -59,9 +59,9 @@ nAsyncMapProcedures::tRequestMapData::~tRequestMapData()
 // Answers a request for the map: every hex when the request names none, or the one it names.
 // The largest economy and victory values go along to scale each hex's own.
 // MATCH-ONLY: the lists are declared as fn_005717f7_vector for the name of their destructor, and the
-// casts name the controller's functions by the classes they are claimed on. The macro gives the
-// assertion its original text while the call keeps the claimed name.
-#define IsInitFinished fn_005b7740
+// casts name the controller's functions by the classes they are claimed on.
+
+
 // FUNCTION: STARFLEETOP 0x005b2e77
 void nAsyncMapProcedures::tRequestMapData::fn_005b2e77( const nDataStore::tBuffer* pBuffer )
 {

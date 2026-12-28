@@ -637,9 +637,9 @@ struct fn_005bbfda_map : public fn_005bc3de_tree
 	}
 };
 
-// The news texts about the empires' economic points, in unsorted/fn_005BE000.cpp.
-tIdiom __stdcall fn_005be45b( std::string empire, std::string second, std::string third );
-tIdiom __stdcall fn_005be645( std::string empire, int newRank, int oldRank );
+// The object 0x005c19a3 returns on the controller's relay makes the news texts (unsorted/fn_005BE000.cpp).
+#include "unsorted/tMapRelayS.h"
+#define NEWS_TEXTS ( (fn_005c19a3_Object*)( (tMapRelayS*)m_a8 )->fn_005c19a3() )
 
 // Adds up each empire's economic points from its hexes, starting a status for an empire that has
 // none, sorts the statuses, and gives out the news of the ranks that changed and of a leader with
@@ -648,10 +648,6 @@ tIdiom __stdcall fn_005be645( std::string empire, int newRank, int oldRank );
 // with tDistanceToEmpireBase's.
 // MATCH-ONLY: the casts name the folded callees each by its one symbol. The order in which the last
 // three pointers are declared decides which of the two points is read first.
-// HYPOTHESIS: not exact, for one reason, as 0x005ba488: 0x005be45b and 0x005be645 are members of the
-// object 0x005c19a3 returns on the controller's relay (+0xa8), which the original calls after the
-// arguments are built and loads into ecx. Both are claimed as free functions, so the calls here
-// leave the object out.
 // FUNCTION: STARFLEETOP 0x005b9f79
 void tMapCtlrS::fn_005b9f79()
 {
@@ -750,7 +746,7 @@ void tMapCtlrS::fn_005b9f79()
 			if( ( (std::map<int, long>&)empireAt )[rank] != empire )
 			{
 				fn_005a616c_class().fn_005a61c0(
-					fn_005be645( fn_005bac96( empire ), rank, ( (fn_005bbfb1_owner&)rankOf ).fn_005bbfb1( empire ) ),
+					NEWS_TEXTS->fn_005be645( fn_005bac96( empire ), rank, ( (fn_005bbfb1_owner&)rankOf ).fn_005bbfb1( empire ) ),
 					1, 3, 3, 0 );
 			}
 		}
@@ -764,7 +760,7 @@ void tMapCtlrS::fn_005b9f79()
 	if( first->fn_005b64dc() > second->fn_005b64dc() + third->fn_005b64dc() )
 	{
 		fn_005a616c_class().fn_005a61c0(
-			fn_005be45b( fn_005bac96( first->fn_005b649e() ), fn_005bac96( second->fn_005b649e() ), fn_005bac96( third->fn_005b649e() ) ),
+			NEWS_TEXTS->fn_005be45b( fn_005bac96( first->fn_005b649e() ), fn_005bac96( second->fn_005b649e() ), fn_005bac96( third->fn_005b649e() ) ),
 			1, 3, 3, 0 );
 	}
 
@@ -774,17 +770,11 @@ void tMapCtlrS::fn_005b9f79()
 // The reverse iterator's operator*: the element before the pointer.
 int __fastcall FUN_005bc012( int* param_1 );
 
-tIdiom __stdcall fn_005be851( std::string empire, int rank, long points );
-
 // Gives out the news of each empire's rank and economic points, from the last of the controller's
 // economic statuses to the first.
 // HYPOTHESIS: the vector's element is tEmpireEconomicStatus, as in 0x005ab700, whose getters are folded
 // with tDistanceToEmpireBase's.
 // MATCH-ONLY: the casts name the folded callees each by its one symbol.
-// HYPOTHESIS: not exact, for one reason: 0x005be851 is a member of the object 0x005c19a3 returns on the
-// controller's relay (+0xa8), which the original calls after the string is built and loads into ecx.
-// 0x005be851 is claimed as a free function, so the call leaves the object out; through a pointer to
-// member VC6 copies the tIdiom it returns, which the original does not.
 // FUNCTION: STARFLEETOP 0x005ba488
 void tMapCtlrS::fn_005ba488()
 {
@@ -800,7 +790,7 @@ void tMapCtlrS::fn_005ba488()
 	for( int rank = 1; it != ( (tStatuses&)*(tAccessPointer< int, int >&)statuses ).begin(); --it, ++rank )
 	{
 		fn_005a616c_class().fn_005a61c0(
-			fn_005be851( fn_005bac96( ( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b649e() ), rank,
+			NEWS_TEXTS->fn_005be851( fn_005bac96( ( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b649e() ), rank,
 				( (tDistanceToEmpireBase*)FUN_005bc012( (int*)&it ) )->fn_005b64dc() ),
 			1, 3, 3, 0 );
 	}
@@ -877,18 +867,10 @@ template<> inline std::vector< std::string >::vector( const std::vector< std::st
 	( (fn_0046180d_Vector*)this )->fn_0046180d_Vector::fn_0046180d_Vector( (const fn_0046180d_Vector&)_X );
 }
 
-// The news texts about an empire's allies and enemies, in unsorted/fn_005BD000.cpp.
-tIdiom __stdcall fn_005bd853( std::string empire, std::vector< std::string > allies );
-tIdiom __stdcall fn_005bda5c( std::string empire, std::vector< std::string > enemies );
-
 // Gives out the news of each empire's allies, those it has a tension of at most the low number with,
 // and of its enemies, those with at least the high one.
 // MATCH-ONLY: the casts name the string vector's erase (0x00404044) and push_back (0x00402d77) as they
 // are claimed.
-// HYPOTHESIS: not exact, for one reason, as 0x005ba488: 0x005bd853 and 0x005bda5c are members of the
-// object 0x005c19a3 returns on the controller's relay (+0xa8), which the original calls after the
-// arguments are copied and loads into ecx. Both are claimed as free functions, so the calls here
-// leave the object out.
 // FUNCTION: STARFLEETOP 0x005ba77c
 void tMapCtlrS::fn_005ba77c( float low, float high )
 {
@@ -928,11 +910,11 @@ void tMapCtlrS::fn_005ba77c( float low, float high )
 		}
 		if( allies.size() != 0 )
 		{
-			fn_005a616c_class().fn_005a61c0( fn_005bd853( empire, allies ), 1, 3, 3, 0 );
+			fn_005a616c_class().fn_005a61c0( NEWS_TEXTS->fn_005bd853( empire, allies ), 1, 3, 3, 0 );
 		}
 		if( enemies.size() != 0 )
 		{
-			fn_005a616c_class().fn_005a61c0( fn_005bda5c( empire, enemies ), 1, 3, 3, 0 );
+			fn_005a616c_class().fn_005a61c0( NEWS_TEXTS->fn_005bda5c( empire, enemies ), 1, 3, 3, 0 );
 		}
 	}
 }
