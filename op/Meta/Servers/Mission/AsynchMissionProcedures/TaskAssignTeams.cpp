@@ -148,6 +148,9 @@ void tTaskAssignTeams::fn_0057eec5( tServCharacter* character, tTeamInfo* team, 
 #include "unsorted/tObject_0042772f.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+#include "unsorted/fn_0060b19d_insert.h"
+
 // Defined in unsorted/fn_0057F000.cpp (0x0057f8af).
 template<> std::map<int, long>::_Pairib std::map<int, long>::insert( const value_type& _X );
 
