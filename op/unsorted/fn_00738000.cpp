@@ -244,3 +244,21 @@ int fn_0073867c(int value)
 	else
 		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
 }
+
+void fn_007376e6(unsigned long error);
+
+// FUNCTION: STARFLEETOP 0x00738748
+int fn_00738748(const char* path)
+{
+	DWORD error;
+	if (!DeleteFileA(path))
+		error = GetLastError();
+	else
+		error = 0;
+	if (error)
+	{
+		fn_007376e6(error);
+		return -1;
+	}
+	return 0;
+}
