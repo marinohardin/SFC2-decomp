@@ -11,3 +11,91 @@ extern "C" long __cdecl strtol(const char* text, char** end, int base)
 {
 	return (long)fn_007374ca(text, end, base, 0);
 }
+
+#include <errno.h>
+#include <limits.h>
+
+extern int g_0088eddc;
+extern const unsigned short* g_0088ebd0;
+int fn_0073a6d1(int value, int mask);
+extern "C" int __cdecl toupper(int value);
+
+// HYPOTHESIS: 0x007374b3 requests signed bounds and 0x007376cf passes
+// bit 0 for unsigned bounds. Keep scanning after an overflow.
+// FUNCTION: STARFLEETOP 0x007374ca
+unsigned long fn_007374ca(const char* text, char** end, int base, int flags)
+{
+	unsigned long result = 0;
+	const char* p = text;
+	char ch = *p++;
+	while (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)ch, 8) : g_0088ebd0[(unsigned char)ch] & 8)
+		ch = *p++;
+	if (ch == '-')
+	{
+		flags |= 2;
+		ch = *p++;
+	}
+	else if (ch == '+')
+		ch = *p++;
+	if (base < 0 || base == 1 || base > 36)
+	{
+		if (end)
+			*end = (char*)text;
+		return 0;
+	}
+	if (base == 0)
+	{
+		if (ch != '0')
+			base = 10;
+		else if (*p == 'x' || *p == 'X')
+			base = 16;
+		else
+			base = 8;
+	}
+	if (base == 16 && ch == '0' && (*p == 'x' || *p == 'X'))
+	{
+		++p;
+		ch = *p++;
+	}
+	unsigned long cutoff = ULONG_MAX / base;
+	for (;;)
+	{
+		unsigned int digit;
+		if (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)ch, 4) : g_0088ebd0[(unsigned char)ch] & 4)
+			digit = ch - '0';
+		else if (g_0088eddc > 1 ? fn_0073a6d1((unsigned char)ch, 0x103) : g_0088ebd0[(unsigned char)ch] & 0x103)
+			digit = toupper(ch) - 'A' + 10;
+		else
+			break;
+		if (digit >= (unsigned int)base)
+			break;
+		flags |= 8;
+		if (result < cutoff || (result == cutoff && digit <= ULONG_MAX % base))
+			result = result * base + digit;
+		else
+			flags |= 4;
+		ch = *p++;
+	}
+	--p;
+	if (!(flags & 8))
+	{
+		if (end)
+			p = text;
+		result = 0;
+	}
+	else if ((flags & 4) || (!(flags & 1) &&
+		(((flags & 2) && result > (unsigned long)LONG_MAX + 1) ||
+		 (!(flags & 2) && result > (unsigned long)LONG_MAX))))
+	{
+		errno = ERANGE;
+		if (flags & 1)
+			result = ULONG_MAX;
+		else
+			result = (flags & 2) ? (unsigned long)LONG_MAX + 1 : LONG_MAX;
+	}
+	if (end)
+		*end = (char*)p;
+	if (flags & 2)
+		result = (unsigned long)-(long)result;
+	return result;
+}
