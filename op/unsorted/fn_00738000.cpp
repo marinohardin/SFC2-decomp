@@ -157,3 +157,11 @@ extern "C" double __cdecl fabs(double value)
 	fn_0073f623(control, 0xffff);
 	return result;
 }
+
+#include <stdlib.h>
+
+// FUNCTION: STARFLEETOP 0x007385d3
+extern "C" int __cdecl abs(int value)
+{
+	return value < 0 ? -value : value;
+}
