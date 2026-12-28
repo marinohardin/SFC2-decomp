@@ -40,14 +40,14 @@ long fn_00585718_owner::fn_00585718()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a long at +0x1a8; its name is not recovered.
-class fn_00585733_owner {
-public:
-	long fn_00585733();
-	tOptex fAccess;
-	char fn_00585733_pad0[0x1a8 - sizeof(tOptex)];
-	long fValue;
-};
+// The class is in unsorted/fn_00585733_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00585733_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00585733
 long fn_00585733_owner::fn_00585733()
@@ -58,14 +58,14 @@ long fn_00585733_owner::fn_00585733()
 	return value;
 }
 
-// HYPOTHESIS: a class with a tOptex at +0x0 guarding a long at +0x1ac; its name is not recovered.
-class fn_0058574e_owner {
-public:
-	long fn_0058574e();
-	tOptex fAccess;
-	char fn_0058574e_pad0[0x1ac - sizeof(tOptex)];
-	long fValue;
-};
+// The class is in unsorted/fn_0058574e_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_0058574e_owner.h"
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058574e
 long fn_0058574e_owner::fn_0058574e()

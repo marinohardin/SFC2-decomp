@@ -8,13 +8,22 @@
 #include "Common/Log/LogStream.h"
 #include "Common/Thread/AccessPointer.h"
 #include "Common/Thread/ThreadPool.h"
+#include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ChooseMissionRequest.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/GetPreparedMissionRequest.h"
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/nStoredProcedureArguments__tUpdatePreparedMissionRequest.h"
 #include "Switch/AsyncProcedure.h"
 #include "Switch/Switch.h"
+#include "unsorted/c_00546027.h"
 #include "unsorted/fn_0053f22f_owner.h"
 #include "unsorted/fn_0053f25c_owner.h"
+#include "unsorted/fn_00550344_owner.h"
+#include "unsorted/fn_005505f1_Record.h"
 #include "unsorted/fn_0057a5f6_list.h"
+#include "unsorted/fn_0057e338_elem.h"
+#include "unsorted/fn_00585718_owner.h"
+#include "unsorted/fn_00585733_owner.h"
+#include "unsorted/fn_0058574e_owner.h"
+#include "unsorted/fn_00585c60_owner.h"
 #include "unsorted/fn_00585e0e_owner.h"
 #include "unsorted/fn_00598e8d_owner.h"
 #include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
@@ -30,6 +39,7 @@
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest__tSetPreparedMissionsIDResponse.h"
 #include "unsorted/nStoredProcedureArguments__tUpdatePreparedMissionRequest__tUpdatePreparedMissionResponse.h"
 #include "unsorted/tAddressMgr.h"
+#include "unsorted/tMissionProfile.h"
 #include "unsorted/tPoliticalTensionMatrix.h"
 #include "unsorted/tPreparedMissions.h"
 #include "unsorted/tServCharacter.h"
@@ -53,6 +63,12 @@ template<> void std::vector< tServCharacter >::push_back( const tServCharacter& 
 template<> void std::vector< tServCharacter >::insert( iterator _P, size_type _M, const tServCharacter& _X );
 template<> std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >::str() const;
 template<> int& tAccessPointer< int, int >::operator*();
+
+// Defined in unsorted/fn_00405000.cpp, unsorted/fn_0045092A.cpp (0x00450d17) and
+// unsorted/fn_0057E000.cpp (0x0057e338).
+char fn_0040503b( const std::string& param_1, char* param_2 );
+namespace std { template<> string __cdecl operator+( const string& _L, const char* _R ); }
+template<> std::vector< fn_0057e338_elem >& std::vector< fn_0057e338_elem >::operator=( const std::vector< fn_0057e338_elem >& _X );
 
 // MATCH-ONLY: the assignment from another smart pointer, defined here because SmartPtr.h only
 // declares it; the original inlines it.
@@ -382,6 +398,98 @@ void nAsyncMissionProcedures::tMatchCharacter::fn_0057d899( const nDataStore::tB
 		nStoredProcedureArguments::tSetPreparedMissionsIDRequest request( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 9 ), field_320.GetCharacterID(), field_320.GetID(), true );
 		field_1c->fn_00714020( tAddressMgr::Instance()->fn_005d2d7e().Get(), 0x24, &request );
 	}
+}
+
+// HYPOTHESIS: sends the player the missions on offer. When the settings have must-play missions, one
+// that must be played also sets the character's flag in the database; each mission profile goes into
+// the request under its own string, or under the string of its first team of kind 2.
+// HYPOTHESIS: the meaning of the settings' values (0x00585733: there are must-play missions;
+// 0x0058574e: only on an enemy hex; 0x00585718: 1 sends the mission's own string; 0x00585c60: the
+// time the player has) and of bit 0 of the mission's flags, in the part of its record not laid out.
+// MATCH-ONLY: validate() written out, and the casts reach the folded getter (0x0055e60f), the
+// vectors' push_back (0x00550344) and assignment (0x0057e338) and the selection's assignment
+// (0x005505f1) under the names the symbol table has.
+// FUNCTION: STARFLEETOP 0x0057da39
+void nAsyncMissionProcedures::tMatchCharacter::fn_0057da39()
+{
+	bool hasMustPlay = ( (fn_00585733_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585733() > 0;
+	bool onlyOnEnemyHex = ( (fn_0058574e_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_0058574e() > 0;
+
+	if( hasMustPlay )
+	{
+		for( std::vector< tMissionProfile >::iterator i = ( (std::vector< tMissionProfile >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f25c() )->begin();
+			i != ( (std::vector< tMissionProfile >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f25c() )->end(); ++i )
+		{
+			if( onlyOnEnemyHex && fn_0057e2a1() )
+			{
+				fn_0057df90( field_320.GetCharacterID(), true );
+				break;
+			}
+			else if( *(const int*)( (const char*)i->field_0c.field_0c + 0xd4 ) & 1 )
+			{
+				fn_0057df90( field_320.GetCharacterID(), true );
+				break;
+			}
+		}
+	}
+
+	fn_00404e8a( nLog::info, field_1ac ) << "Pushing mission list to main player" << nLog::report;
+
+	std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection > selections;
+	for( std::vector< tMissionProfile >::iterator profile = ( (std::vector< tMissionProfile >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f25c() )->begin();
+		profile != ( (std::vector< tMissionProfile >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f25c() )->end(); ++profile )
+	{
+		bool mustPlay = false;
+		if( hasMustPlay )
+		{
+			if( onlyOnEnemyHex && fn_0057e2a1() )
+				mustPlay = true;
+			else
+				mustPlay = ( *(const int*)( (const char*)profile->field_0c.field_0c + 0xd4 ) & 1 ) != 0;
+		}
+
+		nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection selection;
+		if( ( (fn_00585718_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585718() == 1 )
+			( (fn_005505f1_Record&)selection ).fn_005505f1( (const fn_005505f1_Record*)&nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection( profile->field_0c.field_20, mustPlay ) );
+		else
+		{
+			std::vector< tTeamInfo >::iterator team = profile->field_0c.field_10.begin();
+			while( team->field_60.field_0x10 != 2 && team != profile->field_0c.field_10.end() )
+				++team;
+
+			if( team != profile->field_0c.field_10.end() )
+			{
+				if( !fn_0040503b( team->field_50, "" ) )
+					( (fn_005505f1_Record&)selection ).fn_005505f1( (const fn_005505f1_Record*)&nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection( team->field_50, mustPlay ) );
+				else
+					( (fn_005505f1_Record&)selection ).fn_005505f1( (const fn_005505f1_Record*)&nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection( profile->field_0c.field_20 + " X Team Name Missing!", mustPlay ) );
+			}
+			else
+			{
+				nException::tValidationFailed failed( "0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_MatchCharacterProcedure.cpp", 544 );
+				failed.ReportException();
+			}
+		}
+
+		fn_00404e8a( fn_00404e8a( nLog::info, field_1ac ) << "-> Push ", *(const std::string*)( (c_00427db2&)selection ).fn_0055e60f() ) << ( mustPlay ? " (must play)" : " " ) << nLog::report;
+		( (fn_00550344_owner&)selections ).fn_00550344( (int)&selection );
+	}
+
+	if( !( ( (std::vector< tMissionProfile >*)( (fn_0053f25c_owner&)field_320 ).fn_0053f25c() )->size() > 0 ) )
+	{
+		nException::tValidationFailed failed( "fPreparedMissions.GetMissionProfiles().size() > 0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\AsyncMissionProcedures_MatchCharacterProcedure.cpp", 553 );
+		failed.ReportException();
+	}
+
+	vfunction3();
+
+	tSmartPtr<nSwitch::tAddress> address = field_1c->fn_00713fd0( nSwitch::tUniqueName( g_00c38778, ( (fn_005430ad_owner*)&field_4c )->fn_005433a7() ) );
+
+	nStoredProcedureArguments::tChooseMissionRequest request;
+	(std::vector< fn_0057e338_elem >&)request.fSelections = (const std::vector< fn_0057e338_elem >&)selections;
+	request.fValue = ( (fn_00585c60_owner*)( (fn_00598e8d_owner*)field_44 )->fn_00598e8d() )->fn_00585c60() + 5;
+	request.fFlag = false;
+	field_1c->fn_00714020( address.Get(), 4, &request );
 }
 
 // HYPOTHESIS: gives the match up: calls slot 2, then has the database remove this procedure's
