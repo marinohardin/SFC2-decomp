@@ -370,8 +370,8 @@ struct fn_006adf80_Point
 };
 
 // MATCH-ONLY: tEdge::mStepRight and mStepLeft where the exe holds them expanded. With the members
-// themselves declared inline the compiler expands the same five of eight calls, but leaves
-// TriangleRGB out of line and emits no copy of mStepRight and mStepLeftRGB.
+// themselves declared inline the compiler expands the same five calls and calls mStepLeft in
+// TriangleTex, but expands both in TriangleRGB and emits no mStepRight and mStepLeftRGB.
 static inline unsigned char StepRight(tEdge *edge)
 {
 	if (--edge->field_0000 <= 0)
