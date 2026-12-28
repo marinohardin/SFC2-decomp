@@ -24,6 +24,7 @@
 #include "unsorted/fn_0060f950_Object.h"
 #include "unsorted/fn_00610860_Object.h"
 #include "unsorted/fn_006182b0_owner.h"
+#include "unsorted/tActionBase.h"
 
 char* fn_004307c5();
 void fn_006123b0( const char* pText );
@@ -282,6 +283,12 @@ int fn_0060f950_Object::fn_006118a0( int time )
 			fn_00617eb0();
 	}
 	while ( (unsigned long)g_00c3b62c->fn_00614330() < end );
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00611980
+int tActionBase::vfunction2( void *sender, long code )
+{
 	return 0;
 }
 

@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include "unsorted/Integer.h"
 #include "unsorted/fn_0060f640_str.h"
+#include "unsorted/tGLDC.h"
 
 // The element copy construction 0x00613d40 (the library's _Construct).
 namespace std
@@ -69,6 +70,12 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA( const char* 
 
 extern char g_00c3ac98[];	// the message buffer
 extern fn_0060f640_str g_00c3b468;	// the log file's name; empty for the debugger
+
+// FUNCTION: STARFLEETOP 0x006123a0
+int tGLDC::mDrawText( const unsigned short *text, tGLRectI &rect, unsigned long format, int count )
+{
+	return 0;
+}
 
 // HYPOTHESIS: formats as printf does, then appends to the log file or writes to the debugger.
 // The callers declare one parameter.
@@ -216,6 +223,19 @@ void fn_00612420_owner::fn_006124c0( unsigned long* pMessages, unsigned long* pB
 
 // FUNCTION: STARFLEETOP 0x00612a20
 fn_00612a20_class::~fn_00612a20_class()
+{
+}
+
+// HYPOTHESIS: a class with a virtual destructor and no other virtual function (vftable 0x007b654c);
+// its name is not known.
+class fn_00612a80_owner
+{
+public:
+	virtual ~fn_00612a80_owner();
+};
+
+// FUNCTION: STARFLEETOP 0x00612a80
+fn_00612a80_owner::~fn_00612a80_owner()
 {
 }
 
