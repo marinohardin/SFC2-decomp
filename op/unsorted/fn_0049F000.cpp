@@ -21,6 +21,15 @@ inline tMinMaxFloat::tMinMaxFloat()
 	m20 = 0.0f;
 }
 
+// MATCH-ONLY: inline in the original; 0x004a04a9 calls it, but the body takes a share of VC6's
+// inline budget there. The copy at 0x004a0384 is not claimed.
+inline void tNotifiee::fn_004a0384()
+{
+	if ( field_0x4 )
+		field_0x4->fn_00671410( this );
+	field_0x4 = 0;
+}
+
 extern tActualPlayer *g_00917cdc;
 
 // FUNCTION: STARFLEETOP 0x0049f46c
@@ -56,3 +65,8 @@ tActualPlayer::tActualPlayer() :
 	field_0xbf4 = 0;
 	field_0xbf8 = 0;
 }
+
+// The destructor is implicit; the constructor above makes this unit emit it with the vftable.
+// FUNCTION: STARFLEETOP 0x004a0482 ??_GtActualPlayer@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x004a04a9 ??1tActualPlayer@@UAE@XZ

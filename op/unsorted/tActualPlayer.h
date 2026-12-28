@@ -28,13 +28,13 @@ typedef char tTransporterStat_size_is_0x28[ sizeof( tTransporterStat ) == 0x28 ?
 // class's object; their layouts are not declared here. The vtable has 27 slots; 0x0049f4b2
 // also holds tPlayerShadow's constructor inline. vfunctionN is slot N-1; the one-argument
 // functions take a pointer to an object whose slots 0x200 and 0x228 they call (a ship), so
-// the argument is a void pointer here.
+// the argument is a void pointer here. The destructor is implicit: 0x004a04a9 does not store
+// this class's vtable.
 
 class tActualPlayer : public tPlayerShadow
 {
 public:
 	tActualPlayer();
-	virtual ~tActualPlayer();
 	virtual void vfunction4(int aArg);
 	virtual void vfunction5(void *aObject);
 	virtual void vfunction6(void *aObject);
