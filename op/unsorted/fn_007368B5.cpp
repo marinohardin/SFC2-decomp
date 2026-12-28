@@ -141,3 +141,14 @@ int fn_00736b21(FILE* stream, fpos_t* position)
 	*position = fn_0073c609(stream);
 	return *position == -1 ? -1 : 0;
 }
+
+int fn_00736b6f(FILE* stream, long offset, int origin);
+
+// FUNCTION: STARFLEETOP 0x00736b43
+extern "C" int __cdecl fseek(FILE* stream, long offset, int origin)
+{
+	fn_0073a9ef(stream);
+	int result = fn_00736b6f(stream, offset, origin);
+	fn_0073aa41(stream);
+	return result;
+}
