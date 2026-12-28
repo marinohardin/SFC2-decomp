@@ -547,3 +547,16 @@ void fn_0073eb68(char* dest, const char* fields)
 	if (fields[128])
 		fn_0073ea77(dest, 2, ".", fields + 128);
 }
+
+// HYPOTHESIS: the bound is the field width at 0x0073ebbb.
+// FUNCTION: STARFLEETOP 0x0073eddf
+unsigned int fn_0073eddf(const char* text, unsigned int limit)
+{
+	const char* p = text;
+	unsigned int left = limit;
+	while (left-- && *p)
+		++p;
+	if (!*p)
+		return (unsigned int)(p - text);
+	return limit;
+}
