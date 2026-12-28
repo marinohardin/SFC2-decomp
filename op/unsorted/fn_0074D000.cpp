@@ -60,3 +60,22 @@ int fn_0074d056(int value, const _Ctypevec* locale)
 	else
 		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
 }
+
+double fn_0075a7c4(const char* text, char** end);
+
+// FUNCTION: STARFLEETOP 0x0074d137
+extern "C" double __cdecl _Stod(const char* text, char** end, long power)
+{
+	double value = fn_0075a7c4(text, end);
+	while (power > 0)
+	{
+		value *= 10.0;
+		--power;
+	}
+	while (power < 0)
+	{
+		value *= 0.1;
+		++power;
+	}
+	return value;
+}
