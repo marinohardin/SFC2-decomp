@@ -100,9 +100,9 @@ void fn_006951e0( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 }
 
 // Draws a 16-bit image; the pitch is in bytes, and the last value asks for the rows from the bottom up.
-// HYPOTHESIS: not exact (94%): in the memmove loop the original keeps the row's byte count in ebp and
-// the doubled stride in memory, and this does the reverse. With the width in a local of its own the
-// loop is right, but ebx and ebp change places throughout.
+// HYPOTHESIS: not exact (97.9%): the original doubles the width (shl ebp, 1) before the memmove loop's
+// first test, and this doubles it after. Tried: right <<= 1 before the loop spills the width; a width
+// of its own (or in another variable) puts the shl right but swaps ebx and ebp; a size local gives lea.
 // FUNCTION: STARFLEETOP 0x00695400
 void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, int right, int bottom,
 	void *pixels, int pitch, int height, unsigned char flip )
@@ -141,10 +141,9 @@ void fn_00695400( c_tScrollBar_FieldA8 *image, int x, int y, int left, int top, 
 		}
 		break;
 	case 0:
-		right <<= 1;
 		for ( j = top; j < bottom; j++ )
 		{
-			memmove( dst, src, right );
+			memmove( dst, src, right * 2 );
 			dst += stride;
 			src += imageWidth;
 		}
