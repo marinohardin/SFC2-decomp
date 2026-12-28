@@ -13,8 +13,234 @@
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tShieldSystem.h"
 #include "unsorted/tShipSystems.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/tObject_0090be60.h"
+#include "unsorted/tObject_0092deb4.h"
+#include "unsorted/c_008cc580.h"
 
 extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+extern c_008cc580 *g_008cc580;
+extern long g_00918734;
+extern float g_00795bf0;
+// HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
+// known, and tScrollText_Base declares that argument as a long.
+extern const char g_0079e440[];
+
+// HYPOTHESIS: carries out the order the panel gave the transporters (field_b0): 2 beams men over,
+// 3 is a hit and run raid, 5 beams a unit from the target and 6 beams one to it. An order that
+// cannot be carried out warns the player; order 6 with unit 3 skips the checks.
+// FUNCTION: STARFLEETOP 0x00456276
+void tTransporterSystem::fn_00456276()
+{
+	tNetMsg_kTransportMen msg;
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	if ( ( ship && !g_00967af4->vfunction4() ) || ( field_b0 == 6 && field_c0 == 3 ) )
+	{
+		if ( ship && ship->vfunction32() == true && !( field_b0 == 6 && field_c0 == 3 ) )
+		{
+			int id = field_2c->vfunction108()->field_1c;
+			if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+				g_0096908c->vfunction5( "TransWarn", 1, (long)g_0079e440, g_00795bf0 );
+			return;
+		}
+		fn_owner_slot79_result *helm = (fn_owner_slot79_result *)( (tShipSystems *)ship->field_ad4 )->vfunction80();
+		if ( helm && helm->fn_0043c019() && !( field_b0 == 6 && field_c0 == 3 ) )
+		{
+			int id = field_2c->vfunction108()->field_1c;
+			if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+				g_0096908c->vfunction5( "TransWarn", 2, (long)g_0079e440, g_00795bf0 );
+			return;
+		}
+
+		int ownID = vfunction37();
+		int targetID = vfunction38();
+		tEntityShip *target;
+		if ( field_80 >= 0 )
+			target = (tEntityShip *)g_008e1060.fn_0042496f( field_80 );
+		else
+			target = (tEntityShip *)g_008e1060.fn_0042496f( targetID );
+		tEntityShip *own = (tEntityShip *)g_008e1060.fn_0042496f( ownID );
+		static tObject_0040ce21 marker( "Here there be whales" );
+		if ( target && own )
+		{
+			if ( target->field_934 == 7 )
+			{
+				int id = field_2c->vfunction108()->field_1c;
+				if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+					g_0096908c->vfunction5( "TransWarn", 5, (long)g_0079e440, g_00795bf0 );
+				return;
+			}
+			if ( !fn_00455de9() && !( field_b0 == 6 && field_c0 == 3 ) )
+			{
+				g_0084b47c->vfunction7( 0x73, -1 );
+				field_80 = -1;
+				int id = field_2c->vfunction108()->field_1c;
+				if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+					g_0096908c->vfunction5( "TransWarn", 3, (long)g_0079e440, g_00795bf0 );
+				return;
+			}
+			int ready = fn_00455e46();
+			if ( ready < 1 && !( field_b0 == 6 && field_c0 == 3 ) )
+			{
+				g_0084b47c->vfunction7( 0x73, -1 );
+				field_80 = -1;
+				int id = field_2c->vfunction108()->field_1c;
+				if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+					g_0096908c->vfunction5( "TransWarn", 4, (long)g_0079e440, g_00795bf0 );
+				return;
+			}
+
+			bool sent = false;
+			switch ( field_b0 )
+			{
+			case 6:
+				if ( field_c0 == 3 && g_008cc580->fn_vtbl_10( "Debug", "TransportCaptain", 0 ) )
+					break;
+				if ( ( targetID >= 0 || field_80 >= 0 ) && fn_00456a73( field_c0 ) )
+				{
+					if ( !gObject_0092deb4->vfunction57() )
+						sent = fn_00456aa5( targetID, target, own );
+					else
+						sent = fn_00456c50( targetID, target, own );
+				}
+				break;
+			case 5:
+				if ( field_c0 > 0x80 )
+					field_c0 -= 0x80;
+				if ( ( targetID >= 0 || field_80 >= 0 ) && !g_00918734 && g_008e1060.fn_004235fa( targetID ) )
+				{
+					tShieldSystem *shield = 0;
+					int state = fn_00456f83( target, own, &shield );
+					if ( state == -1 && own->fTeam == target->fTeam )
+					{
+						tShieldSystem *other = 0;
+						state = fn_00456f83( own, target, &other );
+						if ( other )
+						{
+							other->vfunction105();
+							state = fn_00456f83( target, own, &shield );
+						}
+					}
+					if ( ( state == 0 || state == 1 ) && fn_00456e51( target, own ) )
+					{
+						if ( state == 1 )
+							shield->vfunction105();
+						if ( field_c0 == 2 )
+						{
+							tEngineeringOfficerSystem *from = (tEngineeringOfficerSystem *)( (tShipSystems *)target->field_ad4 )->vfunction77();
+							tEngineeringOfficerSystem *to = (tEngineeringOfficerSystem *)( (tShipSystems *)field_2c )->vfunction77();
+							if ( to && from && from->fn_004182a8() )
+							{
+								msg.field_4 = 3;
+								msg.field_8 = targetID;
+								msg.field_c = ownID;
+								msg.field_10 = field_c0;
+								gNetControl.mQueueMsg( &msg, 0x24, ownID, 250.0 );
+								fn_0045621a( 1 );
+								tMinMaxFloat *shown = &to->field_b4;
+								shown->vfunction3( (float)++to->field_b0 );
+								sent = true;
+							}
+						}
+						else
+						{
+							tTransporterSystem *system = (tTransporterSystem *)( (tShipSystems *)target->field_ad4 )->vfunction88();
+							if ( system && system->fn_00456e0d( field_c0, 1 ) )
+							{
+								fn_00456d81( field_c0, 1 );
+								sent = true;
+							}
+						}
+					}
+				}
+				break;
+			case 3:
+				if ( ( targetID >= 0 || field_80 >= 0 ) && target->field_86c != 0x11 )
+				{
+					tID otherID = target->fID;
+					tID shipID = ship->fID;
+					int relation = gObject_0090be60->fn_004275ae( shipID, otherID );
+					if ( relation == 2 || relation == 3 || relation == 1 )
+						return;
+					tShieldSystem *shield = 0;
+					int state = fn_00456f83( target, own, &shield );
+					if ( ( state == 0 || state == 1 ) && fn_00456e51( target, own ) )
+					{
+						if ( state == 1 )
+							shield->vfunction105();
+						msg.field_4 = field_b4 ? 1 : 2;
+						msg.field_8 = field_80 >= 0 ? field_80 : targetID;
+						msg.field_10 = field_b8;
+						msg.field_c = ownID;
+						gNetControl.mQueueMsg( &msg, 0x24, ownID, 250.0 );
+						fn_0045621a( 1 );
+						sent = true;
+					}
+				}
+				break;
+			case 2:
+				if ( ( targetID >= 0 || field_80 >= 0 ) && target->field_86c != 0x11 )
+				{
+					tShieldSystem *shield = 0;
+					int state = fn_00456f83( target, own, &shield );
+					if ( state != 0 && state != 1 )
+					{
+						if ( state < 0 )
+							g_0084b47c->vfunction7( 0x73, -1 );
+						else
+							g_0084b47c->vfunction7( 0x73, -1 );
+					}
+					else if ( fn_00456e51( target, own ) )
+					{
+						if ( state == 1 )
+							shield->vfunction105();
+						msg.field_4 = 0;
+						msg.field_8 = field_80 >= 0 ? field_80 : targetID;
+						if ( ready < field_bc.m00 - g_0083bb28 )
+							field_bc = ready;
+						msg.field_10 = field_bc.m00 - g_0083bb28;
+						msg.field_c = ownID;
+						gNetControl.mQueueMsg( &msg, 0x24, ownID, 500.0 );
+						fn_0045621a( field_bc.m00 - g_0083bb28 );
+						sent = true;
+					}
+					else
+						g_0084b47c->vfunction7( 0x73, -1 );
+				}
+				break;
+			}
+
+			field_80 = -1;
+			if ( sent )
+			{
+				int order = field_b0;
+				tEntityShip *sender = (tEntityShip *)vfunction33();
+				if ( sender && sender->vfunction59() >= 0 )
+				{
+					sender->vfunction61();
+					int id = sender->fID;
+					if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+						g_0096908c->vfunction5( "WeaselWarning", 4, (long)g_0079e440, g_00795bf0 );
+				}
+				if ( order == 6 )
+					own->fn_004102d9( 0x10000, field_c0, target->fID, own->fID, 0 );
+				else if ( order == 5 )
+					own->fn_004102d9( 0x10000, field_c0, own->fID, target->fID, 0 );
+			}
+		}
+		else
+			field_80 = -1;
+	}
+	else
+	{
+		int id = field_2c->vfunction108()->field_1c;
+		if ( ( (tObject_00525081 *)&g_008e1060 )->fn_00525081() == id )
+			g_0096908c->vfunction5( "TransWarn", 0, (long)g_0079e440, g_00795bf0 );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00456a73
 int tTransporterSystem::fn_00456a73(int aID)
