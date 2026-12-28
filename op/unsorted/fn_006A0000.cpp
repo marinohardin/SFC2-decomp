@@ -129,24 +129,24 @@ unsigned char tTexMgr::mInit( const char *zipName )
 	return 1;
 }
 
-// HYPOTHESIS: tTexMgrBmp's deleting destructor, by its call to ~tTexBmp (its own is implicit).
-// MATCH-ONLY: stands in for the compiler-generated scalar deleting destructor.
-#pragma inline_depth(0)
-// FUNCTION: STARFLEETOP 0x006a0740
-tTexMgrBmp *tTexMgrBmp::fn_006a0740( unsigned int flags )
-{
-	this->tTexBmp::~tTexBmp();
-	if ( flags & 1 )
-		operator delete( this );
-	return this;
-}
-#pragma inline_depth()
+// Slot 5 of tTexMgrBmp's vftable (0x007b9138) and the destructor it alone calls: the class's own is
+// implicit and expands its base's.
+// MATCH-ONLY: the base's destructor is defined here as in unsorted/tTexBmpZip.h, where the game's
+// copy (0x004b6637) is claimed.
+// FUNCTION: STARFLEETOP 0x006a0740 ??_GtTexMgrBmp@@UAEPAXI@Z
 
-// FUNCTION: STARFLEETOP 0x006a0760
-tTexBmp::~tTexBmp()
+// FUNCTION: STARFLEETOP 0x006a0760 ??1tTexMgrBmp@@UAE@XZ
+
+inline tTexBmp::~tTexBmp()
 {
 	mDone();
 }
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006a0770
 void tTexMgr::mDone()
