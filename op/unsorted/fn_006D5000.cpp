@@ -288,7 +288,7 @@ WONAPI::SmartPtr< fn_006d5300_item > fn_006d5300_owner::fn_006d54d0( const fn_00
 
 extern const unsigned char g_00888b10[];
 
-// The function that registers the destructor with _atexit follows, outside this claim.
+// FUNCTION: STARFLEETOP 0x006d5680
 // FUNCTION: STARFLEETOP 0x006d5660
 fn_006eed00_Object g_00c7ed90 = g_00888b10;
 
@@ -333,6 +333,21 @@ inline tObject_006d57d0::~tObject_006d57d0()
 
 
 
+
+// HYPOTHESIS: a global critical section at 0x00c7ef38 that is made and deleted with its object;
+// the class and the object have no known names.
+class fn_006d5880_section
+{
+public:
+	fn_006d5880_section() { ::InitializeCriticalSection( &m_section ); }
+	~fn_006d5880_section() { ::DeleteCriticalSection( &m_section ); }
+
+	CRITICAL_SECTION m_section;
+};
+
+// FUNCTION: STARFLEETOP 0x006d5890
+// FUNCTION: STARFLEETOP 0x006d5880
+fn_006d5880_section g_00c7ef38;
 
 // FUNCTION: STARFLEETOP 0x006d58c0
 fn_006d4b60_ref< fn_0046de63_Object > fn_006d58c0_owner::fn_006d58c0()

@@ -38,8 +38,8 @@ bool tApplication::fn_0046c44f()
 	return false;
 }
 
-// HYPOTHESIS: the data at 0x00c692a8 is a global object of unknown type.
-extern char g_00c692a8;
+class tString;	// the global at 0x00c692a8, defined in fn_0067C310.cpp
+extern tString g_00c692a8;
 
 // FUNCTION: STARFLEETOP 0x0046c452
 void *tObjBase::vfunction23()
