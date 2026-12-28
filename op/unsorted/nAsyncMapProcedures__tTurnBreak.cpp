@@ -181,6 +181,22 @@ int nAsyncMapProcedures::tTurnBreak::fn_005b4775( int32u param_1 )
     return result;
 }
 
+// The callback for message 3, the answer to the update: hands the matrix to the map controller when
+// the response carries no error, and goes on to the census.
+// MATCH-ONLY: the cast reaches the response's result (0x006fd600) by the name the symbol table has.
+// FUNCTION: STARFLEETOP 0x005b4830
+void nAsyncMapProcedures::tTurnBreak::fn_005b4830( const nDataStore::tBuffer* buffer )
+{
+    nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixResponse response;
+    nDataStore::tInput input( buffer );
+    input >> response;
+
+    if( !( (nException::tBaseException&)response ).tBaseException::GetFile() )
+        ( (tMapCtlrS*)field_b0 )->fn_005b9f12( (unsigned long)&field_50 );
+
+    fn_005b48c5();
+}
+
 // FUNCTION: STARFLEETOP 0x005b48c5
 void nAsyncMapProcedures::tTurnBreak::fn_005b48c5()
 {
