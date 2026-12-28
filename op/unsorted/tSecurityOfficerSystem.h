@@ -24,7 +24,8 @@ public:
 
     int field_b0[8];
     int field_d0;
-    char pad_d4[0xd8 - 0xd4];
+    // HYPOTHESIS: the name and type; the constructor clears it.
+    int field_d4;
     // HYPOTHESIS: a flag tSecurityPanel's 0x0048d2b4 toggles and 0x0048d22c shows.
     bool field_d8;
     char pad_d9[0xe0 - 0xd9];
