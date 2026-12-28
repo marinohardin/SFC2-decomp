@@ -35,6 +35,7 @@ struct tInterpreter_Result
 
 #ifdef TINTERPRETER_FN_00680710
 class tObjBase;
+class tNotifier;
 #endif
 
 class tInterpreter
@@ -61,6 +62,7 @@ public:
     void fn_00681c20( int op );    // HYPOTHESIS: runs one of the group of codes it is given
     void fn_006825b0( int op );    // HYPOTHESIS: the same for the byte that follows the code
     bool fn_00681fa0( tObjBase *object, int op, const tString &name );    // HYPOTHESIS: reads or sets an object's member by its name
+    bool fn_006822c0( tNotifier *connector, int op );    // HYPOTHESIS: the same for the value object a name is connected to
 #endif
 
 private:

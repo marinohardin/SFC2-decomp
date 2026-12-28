@@ -994,6 +994,91 @@ bool tInterpreter::fn_00681fa0( tObjBase *object, int op, const tString &name )
 	return done;
 }
 
+#include "unsorted/tValueI.h"
+
+// Reads (0x48) or sets (0x49) the value object a name is connected to; false when it holds neither
+// a number nor a text.
+// FUNCTION: STARFLEETOP 0x006822c0
+bool tInterpreter::fn_006822c0( tNotifier *connector, int op )
+{
+	bool done = false;
+	int type = 0;
+	if ( op == 0x48 || op == 0x49 )
+	{
+		if ( dynamic_cast< tValue<long> * >( connector ) )
+		{
+			if ( op == 0x48 )
+			{
+				type = 1;
+				op = 7;
+			}
+			else
+				op = 9;
+		}
+		else if ( dynamic_cast< tValueI<tString> * >( connector ) )
+		{
+			if ( op == 0x48 )
+			{
+				type = 7;
+				op = 0x13;
+			}
+			else
+				op = 0x14;
+		}
+		else
+		{
+			fn_00680710_WARN( ( "bad connector type!\n" ) )
+			return false;
+		}
+	}
+
+	switch ( op )
+	{
+	case 7:
+	case 9:
+	{
+		tValue<long> *number = dynamic_cast< tValue<long> * >( connector );
+		if ( number )
+		{
+			if ( op == 7 )
+				fn_00680550( number->m18 );
+			else
+				number->vfunction2( fn_00680570() );
+			done = true;
+		}
+		break;
+	}
+	case 0x13:
+	case 0x14:
+	{
+		tValueI<tString> *string = dynamic_cast< tValueI<tString> * >( connector );
+		if ( string )
+		{
+			if ( op == 0x13 )
+			{
+				tString *text = new tString;
+				*text = string->m18;
+				fn_00680550( (int)text );
+			}
+			else
+			{
+				tString *text = (tString *)fn_00680570();
+				if ( text )
+				{
+					string->vfunction2( *text );
+					delete text;
+				}
+			}
+			done = true;
+		}
+		break;
+	}
+	}
+	if ( done && type )
+		fn_00680550( type );
+	return done;
+}
+
 // FUNCTION: STARFLEETOP 0x006824c0
 bool fn_006824c0( tString &name, tString &prefix, tString &suffix )
 {
