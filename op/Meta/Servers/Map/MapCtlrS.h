@@ -23,7 +23,7 @@
 #include "unsorted/nSwitch__tAddress.h"
 
 class tChatChannel;
-class tNewsStory;
+class fn_0054dc44_list;
 class tObject_005391b0;
 namespace nSwitch { class tSwitch; }
 
@@ -120,9 +120,9 @@ public:
 	// HYPOTHESIS: 0x005aafca takes the vector it returns.
 	fn_005aae14_vector fn_005b9727();
 	// HYPOTHESIS: this and 0x005b9ec0 are taken to be this class's, from their place among its
-	// functions. 0x005b3556 assigns the list, which it destroys as list<tNewsStory>, and the
+	// functions. 0x005b3556 assigns the list, copied into the result by 0x005bbecc, and the
 	// matrix to the hex terrain response.
-	std::list< tNewsStory > fn_005b9779( tHexPoint location );
+	fn_0054dc44_list fn_005b9779( tHexPoint location );
 	void fn_005b9980( unsigned long param_1 );
 	// HYPOTHESIS: taken to be this class's: the map initialize procedure (0x005ad971) calls it on
 	// the controller between 0x005b9980 and 0x005b9ec0, with no arguments.

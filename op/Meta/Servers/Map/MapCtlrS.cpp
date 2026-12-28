@@ -268,19 +268,59 @@ void tMapCtlrS::fn_005b9549( tMetaMapHex hex )
 	guard.Leave();
 }
 
-// FUNCTION: STARFLEETOP 0x005b9980
-void tMapCtlrS::fn_005b9980( unsigned long param_1 )
+#include <math.h>
+#include "unsorted/fn_0054dc44_list.h"
+#include "unsorted/fn_005bc938_elem.h"
+#include "unsorted/tDistanceToEmpireBase.h"
+
+// HYPOTHESIS: the 32-byte element of the vector at +0xc0 (fn_005bc938_elem): a hex, its star base
+// and planet types, and its value under the key 0, taken to be the race.
+struct fn_005b9610_base
+{
+	tHexPoint m_00;
+	int32 m_14;
+	int32 m_18;
+	int32 m_1c;
+};
+
+// Collects the hexes that have a star base or a planet of the listed types into the vector at +0xc0.
+// FUNCTION: STARFLEETOP 0x005b9610
+void tMapCtlrS::fn_005b9610()
 {
 	tOptex::tGuard guard( &m_18 );
 
-	m_574.fn_0054e4dc( param_1 );
+	for( std::vector< tMetaMapHex >::iterator hex = m_30.begin(); hex != m_30.end(); ++hex )
+	{
+		int32 base = hex->fn_0053a35c();
+		int32 planet = hex->fn_0053a33c();
+		bool wanted = false;
+		if( base == 1 || base == 2 || base == 4 )
+		{
+			wanted = true;
+		}
+		if( ( planet >= 1 && planet <= 4 ) || ( planet >= 8 && planet <= 0x20 ) )
+		{
+			wanted = true;
+		}
+		if( wanted )
+		{
+			tHexPoint point = hex->fn_00539f9c();
+			int32 race = *(int32*)&( *hex->fn_0053a2fc().find( 0 ) ).second;
+			fn_005b9610_base entry;
+			entry.m_14 = base;
+			entry.m_18 = planet;
+			entry.m_00 = point;
+			entry.m_1c = race;
+			m_c0.fn_005bbeaa( (const fn_005bc938_elem&)entry );
+		}
+	}
 
 	guard.Leave();
 }
 
 // MATCH-ONLY: inline in the SDK; Optex.h declares it only, and its out-of-line copy (0x004297fa) is
 // claimed in unsorted/tClientCharacter.cpp. With the body in view the compiler knows Leave cannot
-// throw, so the function below keeps no unwind state for the matrix it returns.
+// throw, so 0x005b9779 and 0x005b9ec0 set no unwind state before the guard's release.
 inline void tOptex::Leave() throw()
 {
 	if( fUse != tThreadState::kIgnoreThreadObject )
@@ -302,6 +342,79 @@ inline void tOptex::Leave() throw()
 			}
 		}
 	}
+}
+
+// Lists, for each race with a base, the distance from the location to its nearest base, and gives each
+// entry its closeness relative to the others.
+// FUNCTION: STARFLEETOP 0x005b9779
+fn_0054dc44_list tMapCtlrS::fn_005b9779( tHexPoint location )
+{
+	tOptex::tGuard guard( &m_18 );
+	fn_0054dc44_list distances;
+
+	std::vector< fn_005b9610_base >& bases = (std::vector< fn_005b9610_base >&)m_c0;
+	for( std::vector< fn_005b9610_base >::iterator base = bases.begin(); base != bases.end(); ++base )
+	{
+		double x = location.fn_0055f269() - base->m_00.fn_0055f269();
+		double y = location.fn_005e8f21() - base->m_00.fn_005e8f21();
+		long distance = (long)sqrt( x * x + y * y );
+
+		bool found = false;
+		fn_0054dc44_node* node;
+		for( node = distances.head->next; node != distances.head; node = node->next )
+		{
+			if( base->m_1c == ( (tDistanceToEmpireBase*)node->value )->fn_005b649e() )
+			{
+				found = true;
+				break;
+			}
+		}
+		if( !found )
+		{
+			tDistanceToEmpireBase entry( base->m_1c, distance );
+			distances.fn_0054dc44( fn_0054dc44_iterator( distances.head ), (const fn_0054dc44_element&)entry );
+		}
+		else if( ( (tDistanceToEmpireBase*)node->value )->fn_005b64dc() > distance )
+		{
+			( (tDistanceToEmpireBase*)node->value )->fn_005b64f9( distance );
+		}
+	}
+
+	long farthest = 0;
+	long nearest = 9999999;
+	fn_0054dc44_node* node;
+	for( node = distances.head->next; node != distances.head; node = node->next )
+	{
+		tDistanceToEmpireBase& entry = *(tDistanceToEmpireBase*)node->value;
+		if( entry.fn_005b64dc() < nearest )
+		{
+			nearest = entry.fn_005b64dc();
+		}
+		if( entry.fn_005b64dc() > farthest )
+		{
+			farthest = entry.fn_005b64dc();
+		}
+	}
+
+	float most = (float)farthest;
+	long range = (long)( most - nearest );
+	for( node = distances.head->next; node != distances.head; node = node->next )
+	{
+		tDistanceToEmpireBase& entry = *(tDistanceToEmpireBase*)node->value;
+		entry.fn_005b64bb( ( most - entry.fn_005b64dc() ) / (float)range );
+	}
+
+	return distances;
+}
+
+// FUNCTION: STARFLEETOP 0x005b9980
+void tMapCtlrS::fn_005b9980( unsigned long param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	m_574.fn_0054e4dc( param_1 );
+
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b9ec0
