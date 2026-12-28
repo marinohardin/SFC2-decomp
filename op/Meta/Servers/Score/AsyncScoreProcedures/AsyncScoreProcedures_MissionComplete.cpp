@@ -360,6 +360,272 @@ void nAsyncScoreProcedures::tMissionComplete::fn_0059d9a9( const nDataStore::tBu
 	}
 }
 
+#include "unsorted/fn_0053baaf.h"
+
+// The find of a std::map< long, float >, claimed in unsorted/tMetaMapHex.cpp (0x0053aa7a).
+typedef std::map< long, float >::_Imp fn_0053aa7a_tree;
+template<> fn_0053aa7a_tree::iterator fn_0053aa7a_tree::find( const long& _Kv );
+
+// Defined in unsorted/fn_005D913F.cpp.
+void fn_005d987d( tMetaMapHex* param_1, int param_2, float* param_3, int* param_4 );
+
+// Decides the battle for the hex: which race attacked it, which defended it and how each did.
+// HYPOTHESIS: the result is 0 for a draw, 1 when the attackers win and 4 when the defenders do;
+// field_200 is the hex's race, field_204 and field_20c the highest attacker's race and result,
+// field_208 and field_210 the highest defender's (from the messages it logs). Race 0x17 is the
+// neutral one and -1 none.
+// MATCH-ONLY: the hex's values are read as integers, though tMetaMapHex.h's map holds floats.
+// FUNCTION: STARFLEETOP 0x0059dac4
+int32 nAsyncScoreProcedures::tMissionComplete::fn_0059dac4()
+{
+	float defenderTension = ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A41c4();
+	( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A41e6();
+
+	field_204 = -1;
+	field_208 = -1;
+	field_20c = -1.0f;
+	field_210 = -1.0f;
+
+	tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension tension;
+	std::vector< tServCharacter >::iterator i;
+	{
+		int race = 0x17;
+		float highScore = 0.0f;
+		bool human = false;
+		for( i = field_ac.begin(); i != field_ac.end(); ++i )
+		{
+			fn_00404e8a( nLog::info << "Hex Race Battle. Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+				<< ", is a human=" << i->fn_0054340c()
+				<< ", and race=" << ( (fn_005430ad_owner*)i )->fn_005434a3()
+				<< ", had a result=" << ( (fn_005430ad_owner*)i )->fn_005434aa()
+				<< ", the current high score is=" << highScore << nLog::report;
+			if( ( (fn_005430ad_owner*)i )->fn_005434aa() > highScore )
+			{
+				highScore = ( (fn_005430ad_owner*)i )->fn_005434aa();
+				race = ( (fn_005430ad_owner*)i )->fn_005434a3();
+				if( i->fn_0054340c() == true )
+					human = true;
+			}
+			else if( ( (fn_005430ad_owner*)i )->fn_005434aa() == highScore && i->fn_0054340c() == true && !human )
+			{
+				highScore = ( (fn_005430ad_owner*)i )->fn_005434aa();
+				race = ( (fn_005430ad_owner*)i )->fn_005434a3();
+				human = true;
+			}
+		}
+		fn_005d987d( &field_130, race, (float*)&field_200, NULL );
+	}
+
+	int hexEmpire = *(const int*)&field_130.fn_0053a2fc().find( 0 )->second;
+	int hexCartel = *(const int*)&field_130.fn_0053a2fc().find( 1 )->second;
+	nLog::info << "Hex Race Battle. fHexRace= " << (int)field_200 << ", and hexEmpire=" << hexEmpire
+		<< ", and hexCartel=" << hexCartel << nLog::report;
+
+	int32 result;
+	if( field_200 == 0x17 )
+	{
+		bool draw = false;
+		field_208 = 0x17;
+		for( i = field_ac.begin(); i != field_ac.end(); ++i )
+		{
+			fn_00404e8a( nLog::info << "Neutral Hex Race Battle.  Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+				<< ", Race:=" << ( (fn_005430ad_owner*)i )->fn_005434a3()
+				<< " Had Result:= " << ( (fn_005430ad_owner*)i )->fn_005434aa() << nLog::report;
+			if( ( (fn_005430ad_owner*)i )->fn_005434aa() > field_20c )
+			{
+				i->fn_0054340c();
+				if( ( (fn_005430ad_owner*)i )->fn_005434aa() > 0.2f )
+				{
+					fn_00404e8a( nLog::info << "Neutral Hex Race Battle.  Hightest Race Is now: ", ( (fn_005430ad_owner*)i )->fn_00543459() )
+						<< " Which had result:= " << ( (fn_005430ad_owner*)i )->fn_005434aa() << nLog::report;
+					field_20c = ( (fn_005430ad_owner*)i )->fn_005434aa();
+					field_204 = ( (fn_005430ad_owner*)i )->fn_005434a3();
+					draw = false;
+				}
+				if( field_20c <= 0.2f )
+					draw = true;
+			}
+			else
+			{
+				field_cc.fn_0053b478( field_204, ( (fn_005430ad_owner*)i )->fn_005434a3(), tension );
+				float relativeTension = tension.field_0x14;
+				if( ( (fn_005430ad_owner*)i )->fn_005434aa() == field_20c
+					&& ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A41e6() < relativeTension )
+				{
+					draw = true;
+					nLog::info << "We just scored this mission a draw!  relativeTension:=" << relativeTension << nLog::report;
+				}
+			}
+		}
+		if( draw )
+			result = 0;
+		else
+			result = 1;
+	}
+	else
+	{
+		for( i = field_ac.begin(); i != field_ac.end(); ++i )
+		{
+			field_cc.fn_0053b478( field_200, ( (fn_005430ad_owner*)i )->fn_005434a3(), tension );
+			float relativeTension = tension.field_0x14;
+			fn_00404e8a( nLog::info << "NOT-Neutral Hex Race Battle. Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+				<< ", Race:=" << ( (fn_005430ad_owner*)i )->fn_005434a3()
+				<< "Had Result:= " << ( (fn_005430ad_owner*)i )->fn_005434aa() << nLog::report;
+
+			if( ( (fn_005430ad_owner*)i )->fn_005434a3() == 0x11
+				|| ( ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A41e6() < relativeTension
+					&& hexEmpire != ( (fn_005430ad_owner*)i )->fn_005434a3()
+					&& hexCartel != ( (fn_005430ad_owner*)i )->fn_005434a3() ) )
+			{
+				fn_00404e8a( nLog::info << "NOT-Neutral Hex Race Battle. Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+					<< ", has been pegged as a hex attacker." << nLog::report;
+				( (fn_005430ad_owner*)i )->fn_005434a3();
+				( (fn_005430ad_owner*)i )->fn_005434aa();
+				if( ( (fn_005430ad_owner*)i )->fn_005434aa() > field_20c )
+				{
+					fn_00404e8a( nLog::info << "NOT-Neutral Hex Race Battle. Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+						<< ", is the HIGHEST hex Attacker." << nLog::report;
+					field_20c = ( (fn_005430ad_owner*)i )->fn_005434aa();
+					field_204 = ( (fn_005430ad_owner*)i )->fn_005434a3();
+				}
+			}
+
+			if( ( (fn_005430ad_owner*)i )->fn_005434a3() != 0x11
+				&& ( relativeTension <= defenderTension
+					|| hexEmpire == ( (fn_005430ad_owner*)i )->fn_005434a3()
+					|| hexCartel == ( (fn_005430ad_owner*)i )->fn_005434a3() ) )
+			{
+				fn_00404e8a( nLog::info << "NOT-Neutral Hex Race Battle. Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+					<< ", has been pegged as a hex defender." << nLog::report;
+				if( ( (fn_005430ad_owner*)i )->fn_005434aa() > field_210 )
+				{
+					fn_00404e8a( nLog::info << "NOT-Neutral Hex Race Battle. Player:", ( (fn_005430ad_owner*)i )->fn_00543459() )
+						<< ", is the HIGHEST hex defender." << nLog::report;
+					field_210 = ( (fn_005430ad_owner*)i )->fn_005434aa();
+					field_208 = ( (fn_005430ad_owner*)i )->fn_005434a3();
+				}
+			}
+		}
+
+		if( field_204 == -1 )
+		{
+			nLog::info << "NOT-Neutral Hex Race Battle. (fHighestAttackerLevel ==  kNoRaceType) Hex defenders win." << nLog::report;
+			bool found = false;
+			for( std::vector< tServCharacter >::iterator j = field_ac.begin(); j != field_ac.end(); ++j )
+			{
+				if( ( (fn_005430ad_owner*)j )->fn_005434a3() != field_208
+					&& ( hexEmpire == ( (fn_005430ad_owner*)j )->fn_005434a3()
+						|| hexCartel == ( (fn_005430ad_owner*)j )->fn_005434a3() ) )
+				{
+					field_204 = ( (fn_005430ad_owner*)j )->fn_005434a3();
+					field_20c = ( (fn_005430ad_owner*)j )->fn_005434aa();
+					found = true;
+				}
+			}
+			if( !found )
+			{
+				switch( field_208 )
+				{
+				case 0:
+					field_204 = 1;
+					break;
+				case 1:
+					field_204 = 0;
+					break;
+				case 2:
+					field_204 = 5;
+					break;
+				case 3:
+					field_204 = 7;
+					break;
+				case 4:
+					field_204 = 1;
+					break;
+				case 5:
+					field_204 = 2;
+					break;
+				case 6:
+					field_204 = 5;
+					break;
+				case 7:
+					field_204 = 3;
+					break;
+				case 8:
+					field_204 = 9;
+					break;
+				case 9:
+					field_204 = 0xc;
+					break;
+				case 10:
+					field_204 = 0xe;
+					break;
+				case 11:
+					field_204 = 0xf;
+					break;
+				case 12:
+					field_204 = 0xb;
+					break;
+				case 13:
+					field_204 = 0xe;
+					break;
+				case 14:
+					field_204 = 0xd;
+					break;
+				case 15:
+					field_204 = 9;
+					break;
+				default:
+					field_204 = 0x10;
+					break;
+				}
+			}
+			if( field_210 > 0.0f )
+			{
+				field_20c = 0.0f;
+				result = 4;
+			}
+			else
+			{
+				field_20c = 1.0f;
+				result = 1;
+			}
+		}
+		else if( field_208 == -1 )
+		{
+			nLog::info << "NOT-Neutral Hex Race Battle. (fHighestDefenderRace == kNoRaceType)  Hex Attackers win." << nLog::report;
+			if( field_20c > 0.0f )
+			{
+				field_210 = 0.0f;
+				field_208 = field_200;
+				result = 1;
+			}
+			else
+			{
+				field_210 = 1.0f;
+				field_208 = field_200;
+				result = 4;
+			}
+		}
+		else if( field_20c > field_210
+			&& ( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A4287() < field_20c )
+		{
+			nLog::info << "NOT-Neutral Hex Race Battle. Hex Attackers win." << nLog::report;
+			result = 1;
+		}
+		else if( field_210 > field_20c )
+		{
+			nLog::info << "NOT-Neutral Hex Race Battle. Hex defenders win." << nLog::report;
+			result = 4;
+		}
+		else
+		{
+			nLog::info << "NOT-Neutral Hex Race Battle. Hex battle was a DRAW." << nLog::report;
+			result = 0;
+		}
+	}
+	return result;
+}
+
 // The name of a rank, from the server's settings.
 // HYPOTHESIS: scored short of exact because the analysis ends the function at 0x0059e678, which is
 // the switch's default case, followed by the common return and the jump table (to 0x0059e71f).
@@ -451,7 +717,7 @@ float nAsyncScoreProcedures::tMissionComplete::fn_0059e81b( int level )
 	{
 #line 880
 		nException::tValidationFailed failed( "fpDataValidatorS->GetSettings().GetVictoryLevelIndxs().size() > level", __FILE__, __LINE__ );
-#line 455
+#line 721
 		failed.ReportException();
 	}
 	return (*(std::vector<float>*)( (fn_005A4173_Owner*)( (fn_005a2b4a_owner*)field_54 )->fn_005a2b4a() )->fn_005A426f())[level];
