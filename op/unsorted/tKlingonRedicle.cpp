@@ -187,19 +187,21 @@ void tKlingonRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 			for( j = 0; j < 3; j++ )
 				field_18[j].fn_0049b67d();
 
-			// MATCH-ONLY: y in a local, as in tKlingonOutlinedRedicle's function (0x0049bf84).
-			float y;
+			// MATCH-ONLY: x and y in locals, as in tKlingonOutlinedRedicle's function (0x0049bf84).
+			float x, y;
 			for( int i = 0; i < 3; i++ )
 			{
 				view->mSetModelMtx( matrix );
 				view->mBeginPrimitive( (ePrimitiveType)7 );
 				view->mVtxTexCoord( g_00917898[0].u, g_00917898[0].v );
-				view->mVtxCoord( -( g_0084eff0 * 0.85f ), g_0084eff0 * 0.75f + offset, 0.0f );
+				y = g_0084eff0 * 0.75f;
+				y += offset;
+				view->mVtxCoord( -( g_0084eff0 * 0.85f ), y, 0.0f );
 				view->mVtxTexCoord( g_00917898[1].u, g_00917898[0].v );
-				view->mVtxCoord( g_0084eff0 * 0.85f, g_0084eff0 * 0.75f + offset, 0.0f );
-				view->mVtxTexCoord( g_00917898[1].u, g_00917898[1].v );
-				y = g_0084eff0 * 0.75f + g_00917848 * 0.15f;
+				y = g_0084eff0 * 0.75f;
 				view->mVtxCoord( g_0084eff0 * 0.85f, y + offset, 0.0f );
+				view->mVtxTexCoord( g_00917898[1].u, g_00917898[1].v );
+				view->mVtxCoord( g_0084eff0 * 0.85f, g_0084eff0 * 0.75f + g_00917848 * 0.15f + offset, 0.0f );
 				view->mVtxTexCoord( g_00917898[0].u, g_00917898[1].v );
 				y = g_0084eff0 * 0.75f + g_00917848 * 0.15f;
 				view->mVtxCoord( -( g_0084eff0 * 0.85f ), y + offset, 0.0f );
@@ -209,15 +211,24 @@ void tKlingonRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 				for( j = 0; j < 3; j++ )
 				{
 					float extent = g_0084eff0 * 0.85f;
-					float left = ( ( field_18[j].m10 - field_18[j].m0c ) * field_18[j].m14 + field_18[j].m0c ) * extent * 2.0f - extent;
+					float left = ( ( field_18[j].m10 - field_18[j].m0c ) * field_18[j].m14 + field_18[j].m0c ) * extent;
+					left = left + left - extent;
 					view->mVtxTexCoord( g_009178d8[0].u, g_009178d8[0].v );
-					view->mVtxCoord( left, g_0084eff0 * 0.75f + offset - g_00917848 * 0.2f + 1.0f, 0.0f );
+					y = g_0084eff0 * 0.75f + offset;
+					y -= g_00917848 * 0.2f;
+					view->mVtxCoord( left, y + 1.0f, 0.0f );
 					view->mVtxTexCoord( g_009178d8[1].u, g_009178d8[0].v );
-					view->mVtxCoord( left + g_00917848 * 0.1f, g_0084eff0 * 0.75f + offset - g_00917848 * 0.2f + 1.0f, 0.0f );
+					y = g_0084eff0 * 0.75f + offset;
+					y -= g_00917848 * 0.2f;
+					view->mVtxCoord( left + g_00917848 * 0.1f, y + 1.0f, 0.0f );
 					view->mVtxTexCoord( g_009178d8[1].u, g_009178d8[1].v );
-					view->mVtxCoord( left + g_00917848 * 0.1f, g_0084eff0 * 0.75f + offset + 1.0f, 0.0f );
+					y = g_0084eff0 * 0.75f + offset;
+					y += 1.0f;
+					x = left + g_00917848 * 0.1f;
+					view->mVtxCoord( x, y, 0.0f );
 					view->mVtxTexCoord( g_009178d8[0].u, g_009178d8[1].v );
-					view->mVtxCoord( left, g_0084eff0 * 0.75f + offset + 1.0f, 0.0f );
+					y = g_0084eff0 * 0.75f + offset;
+					view->mVtxCoord( left, y + 1.0f, 0.0f );
 				}
 				view->mEndPrimitive();
 				matrix.mRotZRadians( kPi * 0.66f );
@@ -226,12 +237,15 @@ void tKlingonRedicle::fn_00498ebf( tEntity *entity, tView3D *view, int value )
 			view->mSetModelMtx( gMatrix_00917850 );
 			view->mBeginPrimitive( (ePrimitiveType)7 );
 			view->mVtxTexCoord( g_009178b8[0].u, g_009178b8[0].v );
-			view->mVtxCoord( field_0c.x - g_00917848 * 0.1f, field_0c.y + ( g_0084eff0 * 0.75f + g_00917848 * 0.25f ) + offset, field_0c.z );
+			y = field_0c.y + ( g_0084eff0 * 0.75f + g_00917848 * 0.25f );
+			view->mVtxCoord( field_0c.x - g_00917848 * 0.1f, y + offset, field_0c.z );
 			view->mVtxTexCoord( g_009178b8[1].u, g_009178b8[0].v );
-			view->mVtxCoord( field_0c.x + g_00917848 * 0.1f, field_0c.y + ( g_0084eff0 * 0.75f + g_00917848 * 0.25f ) + offset, field_0c.z );
+			y = g_0084eff0 * 0.75f + g_00917848 * 0.25f;
+			view->mVtxCoord( field_0c.x + g_00917848 * 0.1f, field_0c.y + y + offset, field_0c.z );
 			view->mVtxTexCoord( g_009178b8[1].u, g_009178b8[1].v );
 			y = g_0084eff0 * 0.75f + g_00917848 * 0.25f;
-			view->mVtxCoord( field_0c.x + g_00917848 * 0.1f, field_0c.y + ( y + g_00917848 * 0.4f ) + offset, field_0c.z );
+			y += g_00917848 * 0.4f;
+			view->mVtxCoord( field_0c.x + g_00917848 * 0.1f, field_0c.y + y + offset, field_0c.z );
 			view->mVtxTexCoord( g_009178b8[0].u, g_009178b8[1].v );
 			y = g_0084eff0 * 0.75f + g_00917848 * 0.25f;
 			view->mVtxCoord( field_0c.x - g_00917848 * 0.1f, field_0c.y + ( y + g_00917848 * 0.4f ) + offset, field_0c.z );
