@@ -25,7 +25,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0041a2f0	FUN_0041a2f0	unsorted/fn_0041A000.cpp	structural	64.000	27	0	
 0x0041a682	FUN_0041a682	unsorted/fn_0041A000.cpp	structural	65.169	31	0	
 0x0041cd78	FUN_0041cd78	unsorted/tEntity_DirectFire.cpp	order	98.507	2	0	
-0x0041cf1d	tEntity_DirectFire::vfunction3	unsorted/tEntity_DirectFire.cpp	structural	87.927	49	0	
+0x0041cf1d	tEntity_DirectFire::vfunction3	unsorted/tEntity_DirectFire.cpp	structural	89.581	43	0	
 0x0041d6bf	tEntity_PPDFire::vfunction3	unsorted/tEntity_PPDFire.cpp	structural	98.955	6	0	
 0x00420714	tEntity_DriftingSeeker::vfunction6	unsorted/tEntity_DriftingSeeker.cpp	structural	0.644	455	0	
 0x00421ea9	tEntityControlShip::vfunction13	unsorted/tEntityControlShip.cpp	structural	17.879	372	0	
@@ -37,6 +37,7 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00426d48	FUN_00426d48	unsorted/fn_00426000.cpp	structural	95.000	3	0	
 0x00426f1a	FUN_00426f1a	unsorted/fn_00426D48.cpp	structural	92.169	26	0	
 0x00427145	FUN_00427145	unsorted/fn_00427000.cpp	structural	78.182	4	0	
+0x004288d1	FUN_004288d1	unsorted/fn_00428417.cpp	registers	99.955	1	0	
 0x00429f0d	tClientCharacter::vfunction2	unsorted/tClientCharacter.cpp	structural	1.066	421	0	
 0x0042a165	tClientCharacter::vfunction3	unsorted/tClientCharacter.cpp	structural	0.000	345	0	
 0x0042ef28	FUN_0042ef28	unsorted/fn_0042E000.cpp	reference-only	99.970	1	1	
@@ -81,14 +82,12 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x004ae097	tState_Namespace_Tactical::tCamera_TopDownAutoZoom::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp	structural	99.048	3	0	
 0x004aebea	tState_Namespace_Tactical::tCamera_ReverseOverTheShoulder::vfunction3	unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp	order	99.251	2	0	
 0x004b0e1b	FUN_004b0e1b	unsorted/tMyHud3D.cpp	structural	73.915	111	0	
-0x004b3055	FUN_004b3055	unsorted/fn_004B3000.cpp	structural	99.161	6	0	
 0x004baeb1	FUN_004baeb1	unsorted/fn_004BA000.cpp	reference-only	98.333	1	1	
 0x004bbbc6	FUN_004bbbc6	unsorted/fn_004BB000.cpp	structural	93.111	9	0	
 0x004bd443	FUN_004bd443	unsorted/fn_004BD43E.cpp	structural	91.771	12	0	
 0x004be274	FUN_004be274	unsorted/fn_004BE000.cpp	structural	91.831	11	0	
 0x004be8f0	FUN_004be8f0	unsorted/fn_004BE773.cpp	structural	92.174	4	0	
 0x004c4d90	tHelpMgr_SFC::~tHelpMgr_SFC	unsorted/tHelpMgr_SFC.cpp	structural	80.000	6	0	
-0x004c5ad6	FUN_004c5ad6	unsorted/tHelpWinMgr_SFC__tFrame.cpp	structural	82.857	4	0	
 0x004c71fc	tListBox_Select::vfunction44	unsorted/tListBox_Select.cpp	structural	17.276	523	0	
 0x004d0a97	tSFCPlayer::vfunction37	unsorted/tSFCPlayer.cpp	structural	64.615	12	0	
 0x004d0f61	tSFCPlayer::vfunction71	unsorted/tSFCPlayer.cpp	structural	97.727	3	0	
@@ -136,8 +135,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x0052687f	FUN_0052687f	unsorted/fn_00526000.cpp	stack	99.695	15	0	
 0x00526cdc	FUN_00526cdc	unsorted/tRealitiveFlightPath.cpp	structural	51.354	38	0	
 0x00526fa0	FUN_00526fa0	unsorted/tRealitiveFlightPath.cpp	structural	78.452	21	0	
-0x005279d0	FUN_005279d0	unsorted/fn_00527000.cpp	structural	71.054	14	0	
-0x00527bfd	FUN_00527bfd	unsorted/fn_00527000.cpp	structural	60.441	18	0	
 0x00528a8b	FUN_00528a8b	unsorted/fn_0052887D.cpp	structural	95.333	4	0	
 0x00528e62	FUN_00528e62	unsorted/fn_0052887D.cpp	structural	74.075	20	0	
 0x00528ed7	FUN_00528ed7	unsorted/fn_0052887D.cpp	structural	98.152	3	0	
@@ -176,9 +173,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x005b6f8a	FUN_005b6f8a	unsorted/fn_005B6F8A.cpp	reference-only	99.980	1	1	
 0x005b8bb0	FUN_005b8bb0	unsorted/fn_005B8000.cpp	stack	99.693	30	0	
 0x005b8e01	FUN_005b8e01	Meta/Servers/Map/MapCtlrS.cpp	stack	99.868	15	0	
-0x005b9f79	FUN_005b9f79	Meta/Servers/Map/MapCtlrS.cpp	structural	57.443	287	0	
-0x005ba488	FUN_005ba488	Meta/Servers/Map/MapCtlrS.cpp	structural	63.879	48	0	
-0x005ba77c	FUN_005ba77c	Meta/Servers/Map/MapCtlrS.cpp	structural	52.545	184	0	
 0x005be45b	FUN_005be45b	unsorted/fn_005BE000.cpp	structural	70.668	68	0	
 0x005c5062	FUN_005c5062	unsorted/fn_005C5000.cpp	structural	67.649	22	0	
 0x005c7f7c	FUN_005c7f7c	unsorted/fn_005C7EAC.cpp	structural	82.500	14	0	
@@ -302,11 +296,9 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x00683590	FUN_00683590	unsorted/fn_00683000.cpp	reference-only	99.979	1	1	unnamed: no symbol yet at 0x00682c10
 0x00686220	tButton::vfunction37	unsorted/fn_00686000.cpp	order	99.259	6	0	
 0x0068aa30	tStaticText::vfunction1_for_tVisNotifiee	unsorted/tStaticText.cpp	structural	51.818	11	0	
-0x0068b7f0	FUN_0068b7f0	unsorted/fn_0068B000.cpp	structural	79.711	15	0	
 0x0068baa0	FUN_0068baa0	unsorted/fn_0068B000.cpp	registers	99.444	1	0	
 0x00690de0	FUN_00690de0	unsorted/tSession.cpp	registers	99.556	4	0	
 0x00693a00	tStageBase::vfunction44	unsorted/tStageBase.cpp	structural	59.639	251	0	
-0x00693ef0	FUN_00693ef0	unsorted/tStageBase.cpp	structural	95.789	4	0	
 0x006940c0	tDirtyRectList::scalar_deleting_destructor	unsorted/tDirtyRectList.cpp	structural	54.474	10	0	
 0x00695400	FUN_00695400	unsorted/fn_00695000.cpp	structural	97.941	3	0	
 0x00695510	FUN_00695510	unsorted/fn_00695000.cpp	structural	94.414	24	0	
@@ -328,7 +320,6 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006c2120	FUN_006c2120	unsorted/fn_006C2000.cpp	structural	99.178	1	0	
 0x006c2f60	FUN_006c2f60	unsorted/fn_006C2000.cpp	structural	61.705	19	0	
 0x006cd990	FUN_006cd990	unsorted/fn_006CD000.cpp	order	99.870	2	0	
-0x006ce5f0	FUN_006ce5f0	unsorted/fn_006CDB50.cpp	structural	76.030	22	0	
 0x006cf290	FUN_006cf290	unsorted/fn_006CF000.cpp	structural	73.000	6	0	
 0x006cf310	FUN_006cf310	unsorted/fn_006CF000.cpp	structural	50.113	63	0	
 0x006cfc90	FUN_006cfc90	unsorted/fn_006CF000.cpp	registers	99.948	2	0	
