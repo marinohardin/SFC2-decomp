@@ -174,3 +174,30 @@ extern "C" void __cdecl srand(unsigned int seed)
 {
 	*(unsigned int*)(fn_0073c023() + 0x14) = seed;
 }
+
+int fn_0073867c(int value);
+
+// FUNCTION: STARFLEETOP 0x0073860d
+extern "C" int __cdecl toupper(int value)
+{
+	if (!g_00c7ffdc)
+	{
+		if (value >= 'a' && value <= 'z')
+			value -= 'a' - 'A';
+		return value;
+	}
+	int locked = 0;
+	InterlockedIncrement(&g_00c81d4c);
+	if (g_00c81d48)
+	{
+		InterlockedDecrement(&g_00c81d4c);
+		fn_0073b130(19);
+		locked = 1;
+	}
+	value = fn_0073867c(value);
+	if (locked)
+		fn_0073b191(19);
+	else
+		InterlockedDecrement(&g_00c81d4c);
+	return value;
+}
