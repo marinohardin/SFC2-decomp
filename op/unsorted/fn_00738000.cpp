@@ -479,3 +479,29 @@ int fn_00738ce9(const char* from, const char* to)
 	}
 	return 0;
 }
+
+#include <mbstring.h>
+#include <sys/stat.h>
+
+// HYPOTHESIS: 0x00738dcf maps file attributes and a path to the mode
+// reported by stat. A drive root must be marked as a directory.
+// FUNCTION: STARFLEETOP 0x00738d17
+int fn_00738d17(unsigned int attributes, const char* path)
+{
+	attributes &= 0xff;
+	const char* name = path;
+	if (name[1] == ':')
+		name += 2;
+	unsigned int mode = ((*name == '\\' || *name == '/') && !name[1]) ||
+		(attributes & 0x10) || !*name ? _S_IFDIR | _S_IEXEC : _S_IFREG;
+	mode |= (((unsigned char)~attributes & 1) | 2) << 7;
+	const unsigned char* ext = _mbsrchr((const unsigned char*)path, '.');
+	if (ext && (!_mbsicmp(ext, (const unsigned char*)".exe") ||
+		!_mbsicmp(ext, (const unsigned char*)".cmd") ||
+		!_mbsicmp(ext, (const unsigned char*)".bat") ||
+		!_mbsicmp(ext, (const unsigned char*)".com")))
+		mode |= _S_IEXEC;
+	mode |= (mode >> 3) & 070;
+	mode |= (mode >> 6) & 07;
+	return mode;
+}
