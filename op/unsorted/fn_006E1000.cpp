@@ -11,7 +11,7 @@
 extern "C" wchar_t* wmemmove( wchar_t*, const wchar_t*, size_t );
 
 #define XSTRING_OUT_OF_LINE_DESTRUCTOR	// MATCH-ONLY: the destructor of basic_string is called, never emitted here
-#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: the wide _Grow is called, never expanded or emitted here
 #include <xstring>
 
 // The specialization 0x0046eb99, defined in unsorted/fn_0046E000.cpp.
@@ -25,6 +25,49 @@ namespace std
 // those the other units make.
 template<> __declspec(selectany) const string::size_type string::npos = (string::size_type)-1;
 template<> __declspec(selectany) const wstring::size_type wstring::npos = (wstring::size_type)-1;
+
+// MATCH-ONLY: the header's body again, for char only: the original expands it in 0x006e1a20, but calls
+// the wide one in 0x006e1b60, and with the header's own body in sight VC6 expands both, whether or not
+// the specialization above is declared.
+template<> inline bool string::_Grow( size_type _N, bool _Trim )
+{
+	if ( max_size() < _N )
+		_Xlen();
+	if ( _Trim )
+		_Len = 0;
+	else if ( _N < _Len )
+		_Len = _N;
+	if ( _Ptr != 0 && _Refcnt( _Ptr ) != 0 && _Refcnt( _Ptr ) != _FROZEN )
+		if ( _N == 0 )
+		{
+			_Tidy( true );
+			return ( false );
+		}
+		else
+		{
+			_Copy( _N );
+			return ( true );
+		}
+	if ( _N == 0 )
+	{
+		if ( _Trim )
+			_Tidy( true );
+		else if ( _Ptr != 0 )
+			_Eos( 0 );
+		return ( false );
+	}
+	else
+	{
+		if ( _Trim && ( _MIN_SIZE < _Res || _Res < _N ) )
+		{
+			_Tidy( true );
+			_Copy( _N );
+		}
+		else if ( !_Trim && _Res < _N )
+			_Copy( _N );
+		return ( true );
+	}
+}
 }
 
 #include <windows.h>
@@ -374,11 +417,6 @@ long fn_006e19b0_object::fn_006e19e0(unsigned char width)
 }
 
 // Replaces the text by the next length characters of the data.
-// HYPOTHESIS: the original expands _Grow in the append, this build calls it (the switch above the
-// includes; without it the unit emits a copy of 0x00403dae, and the wide form below expands it too).
-// With it expanded two things are left: the original stores the last zero of the erase through
-// [esi+eax], this build through [eax+esi], and it adds the length to the string's, this build the
-// string's to the length.
 // FUNCTION: STARFLEETOP 0x006e1a20
 void fn_006e19b0_object::fn_006e1a20(std::string& text, long length)
 {
