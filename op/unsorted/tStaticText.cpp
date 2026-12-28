@@ -177,3 +177,5 @@ void tStaticText::vfunction24( const tString &s )
 {
 	fn_0068acf0( s );
 }
+
+// FUNCTION: STARFLEETOP 0x0068ae20 ??_EtStaticText@@WHA@AEPAXI@Z

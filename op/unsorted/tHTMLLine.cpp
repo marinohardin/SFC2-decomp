@@ -6,11 +6,15 @@
 #include <new>
 #define THTMLLINE_INLINE_DESTRUCTOR
 #include "unsorted/tHTMLLine.h"
+#include "unsorted/tVisObject.h"
 
-// The inline destructor is in unsorted/tHTMLLine.h; empty lines keep the line numbers.
+// The inline destructor is in unsorted/tHTMLLine.h.
 
-
-
+// FUNCTION: STARFLEETOP 0x0068eec0
+short tHTMLLine::vfunction6( tPoint point )
+{
+	return 0;
+}
 
 // MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x0068eef0

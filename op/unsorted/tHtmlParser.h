@@ -11,7 +11,7 @@
 #include "Tiger/tgfsys.h"
 #include "unsorted/tVisObject.h"
 
-class fn_0068d830_Item; class fn_0068edd0_owner; class tHTMLLine;
+class fn_0068d830_Item; class fn_0068edd0_owner; class tHTMLLine; class tCoopThread;
 
 // HYPOTHESIS: a four-byte value at the parser's +0x84 that fn_00690a60 sets from the item at
 // +0x9c. The store is followed by a reload of the item pointer, which a plain int member does
@@ -32,7 +32,7 @@ inline fn_00690a60_Value &fn_00690a60_Value::operator=( int value )
 
 // HYPOTHESIS: the alignment at the parser's +0x8c; fn_006910a0 sets it through the out-of-line
 // fn_0068bb00 with the object's address in ecx, so it is taken as a small class.
-class tCoopThread; class fn_0068bb00_Value
+class fn_0068bb00_Value
 {
 public:
 	// HYPOTHESIS: inline, read from the store order in the parser's constructor (0x0068f9c0).
