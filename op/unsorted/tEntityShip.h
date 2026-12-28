@@ -396,9 +396,6 @@ public:
 #ifdef fn_004288d1_Object_fn_00428bcc_member	// MATCH-ONLY: for 0x00519c02, which loads this object into ecx for the call; 0x00428bcc is claimed as a free __stdcall function
 	tAngle *fn_00428bcc(int index);
 #endif
-#ifdef fn_004288d1_Object_fn_004290da_member	// MATCH-ONLY: for 0x004288d1, which loads this object into ecx for the call; 0x004290da is claimed as a free __stdcall function
-	int fn_004290da(short aAngle);
-#endif
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's
