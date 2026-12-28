@@ -165,10 +165,12 @@ int fn_006bd330(void **connection, int *done)
 		return 0;
 	}
 	((fn_006bd330_Message)LogThreadEvent)(connection, "Reading profile %d from disk cache:\n", record[0]);
-	result = fn_006bd280(connection, &failed, key, value);
-	if (result)
-		return result;
-	while (!failed) {
+	do {
+		result = fn_006bd280(connection, &failed, key, value);
+		if (result)
+			return result;
+		if (failed)
+			break;
 		((fn_006bd330_Message)LogThreadEvent)(connection, "%d: %s=%s\n", record[0], key, value);
 		if (!strcmp(key, "userid"))
 			record[1] = atoi(value);
@@ -208,12 +210,7 @@ int fn_006bd330(void **connection, int *done)
 			valid = atoi(value);
 		else
 			((fn_006bd330_Message)LogThreadEvent)(connection, "Unrecognized key: %s=%s\n", key, value);
-		if (failed)
-			break;
-		result = fn_006bd280(connection, &failed, key, value);
-		if (result)
-			return result;
-	}
+	} while (!failed);
 	int *profile = fn_006bdd80(connection, record[0]);
 	if (profile) {
 		memcpy(profile, record, sizeof(record));
