@@ -35,6 +35,7 @@ template<> __declspec(selectany) const wstring::size_type wstring::npos = (wstri
 #include "unsorted/fn_006e3730_object.h"
 #include "unsorted/fn_00424ea9_map.h"
 #include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_006d3290_tree.h"
 #include "unsorted/tObject_006e3c80.h"
 #include "unsorted/WONAPI__SocketOp.h"
 #include "unsorted/fn_006e1db0_object.h"
@@ -47,36 +48,48 @@ public:
 		: mPtr(object ? (::InterlockedIncrement(&object->mRefCount), object) : 0) {}
 	~fn_006e1160_ref()
 	{
-		fn_006e0520_owner* object = mPtr;
-		if (object && ::InterlockedDecrement(&object->mRefCount) <= 0)
-			delete object;
+		if (mPtr)
+			fn_release(mPtr);
 	}
+	fn_006e0520_owner* operator->() const { return mPtr; }
 
 	fn_006e0520_owner* mPtr;
+
+private:
+	static void fn_release(fn_006e0520_owner* object)
+	{
+		if (::InterlockedDecrement(&object->mRefCount) <= 0)
+			delete object;
+	}
 };
+
+// The timers' it++, with the increment (0x0052e144) out of line.
+inline fn_00424ea9_map::iterator fn_006e1160_next(fn_0060ac82_tree::iterator& it)
+{
+	fn_00424ea9_map::iterator old = (fn_00424ea9_map::iterator&)it;
+	((fn_0052e144_Iterator&)it).fn_0052e144();
+	return old;
+}
 
 // Takes one entry out of both trees and frees it, as 0x006e36a0 does.
 // MATCH-ONLY: the shared members by the names they are claimed with.
 inline fn_0060ac82_tree::iterator fn_006e1280_table::fn_erase(fn_0060ac82_tree::iterator where)
 {
 	tObject_006dbc40* entry = (*where).second;
-	fn_0060ac82_tree::iterator old = where;
-	((fn_0052e144_Iterator&)where).fn_0052e144();
-	((fn_00424ea9_map*)&mTimers)->fn_0060ac82((fn_00424ea9_map::iterator&)old);
+	((fn_00424ea9_map*)&mTimers)->fn_0060ac82(fn_006e1160_next(where));
 	((tObject_006e3c80*)&m14)->FUN_006e3c80(entry->m04);
 	((fn_006e3730_object*)entry)->fn_006e3730(1);
 	return where;
 }
 
 // Drops the entry of one operation; false when there is none.
-// MATCH-ONLY: the two trees share the body of find.
+// MATCH-ONLY: the find the trees share, by the name it is claimed with.
 inline bool fn_006e1280_table::fn_remove(const fn_006e1160_ref& object)
 {
-	fn_0060ac82_tree::iterator found = ((fn_0060ac82_tree*)&m14)->FUN_006d3a60((const unsigned long&)object);
-	fn_005d9441_tree::iterator& place = (fn_005d9441_tree::iterator&)found;
-	if (place._Ptr == m14._Head)
+	fn_006d3290_tree::iterator found = ((fn_006d3290_tree*)&m14)->fn_006d3a60((const unsigned long&)object);
+	if (found == ((fn_006d3290_tree*)&m14)->end())
 		return false;
-	fn_erase((*place).second);
+	fn_erase((*(fn_005d9441_tree::iterator&)found).second);
 	return true;
 }
 
@@ -91,16 +104,48 @@ public:
 };
 
 // Drops the operation a1; false when it is not in the table.
-// HYPOTHESIS: not exact in the registers (esi and edi change places), one stack slot (the original
-// does not share the erased iterator's with the two results) and the null test of the delete, which
-// the original keeps. With the release as a function of its own that test is there, but the result
-// goes to bl and the lock's pointer to the stack.
 // FUNCTION: STARFLEETOP 0x006e1160
 bool fn_006e1160_object::fn_006e1160(int a1)
 {
 	fn_006e0530_lock lock(&mSection);
-	fn_006e1160_ref object(reinterpret_cast<fn_006e0520_owner*>(a1));
-	return m18.fn_remove(object);
+	return m18.fn_remove(fn_006e1160_ref(reinterpret_cast<fn_006e0520_owner*>(a1)));
+}
+
+// The _Min (0x006d4050) the original shares between its trees, defined in unsorted/fn_006D4000.cpp.
+char **fn_006d4050(char **node);
+
+// The timers' it++ again, with the increment expanded and its _Min out of line.
+inline fn_0060ac82_tree::iterator fn_006e1280_next(fn_0060ac82_tree::iterator& it)
+{
+	fn_0060ac82_tree::iterator old = it;
+	if (!it._Ptr->_Right->_Isnil)
+		it._Ptr = (fn_0060ac82_tree::node*)fn_006d4050((char**)it._Ptr->_Right);
+	else
+	{
+		fn_0060ac82_tree::node* _P;
+		while (it._Ptr == (_P = it._Ptr->_Parent)->_Right)
+			it._Ptr = _P;
+		if (it._Ptr->_Right != _P)
+			it._Ptr = _P;
+	}
+	return old;
+}
+
+// Takes every operation out of the table and calls its 0x006e0520.
+// MATCH-ONLY: the table through the class that declares it as a member: with a reference to the raw
+// words VC6 works out its address before the loop's first test.
+// FUNCTION: STARFLEETOP 0x006e1280
+void fn_006e1280_owner::fn_006e1280()
+{
+	fn_006e0530_lock lock(&mSection);
+	fn_0060ac82_tree::iterator it = ((fn_006e1160_object*)this)->m18.mTimers.begin();
+	while (it != ((fn_006e1160_object*)this)->m18.mTimers.end())
+	{
+		tObject_006dbc40* entry = (*it).second;
+		fn_006e1160_ref object((fn_006e0520_owner*)entry->m00);
+		((fn_006e1160_object*)this)->m18.fn_erase(fn_006e1280_next(it));
+		object->fn_006e0520();
+	}
 }
 
 // HYPOTHESIS: an asynchronous operation (state at +0x30, 0x186a0 while it runs) with a fourth
