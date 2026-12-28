@@ -753,16 +753,16 @@ iTruth tEntityMgr::mDetectCollision(tEntity *pEntity1, tEntity *pEntity2, iTruth
         g_p008ac574(length2, &root);
         length2 = root;
     }
-    float longest = length2 >= length1 ? length2 : length1;
-    float stepSize = (radius1 <= radius2 ? radius1 : radius2) * 0.5f;
-    // HYPOTHESIS: the original stores the quotient to steps before the
-    // comparison and keeps both operands on the FPU stack across the
-    // division; this form gets the store but not the operands.
-    float steps;
-    longest = steps = longest / stepSize;
-    if (longest < 1.0f)
-        longest = steps = 1.0f;
-    float fraction = 1.0f / longest;
+    float steps = length2 >= length1 ? length2 : length1;
+    float stepSize;
+    if (radius1 <= radius2)
+        stepSize = radius1 * 0.5f;
+    else
+        stepSize = radius2 * 0.5f;
+    steps /= stepSize;
+    if (steps < 1.0f)
+        steps = 1.0f;
+    float fraction = 1.0f / steps;
     tPoint3 step1 = path1 * (fraction * length1);
     tPoint3 step2 = path2 * (fraction * length2);
     float reach = radius2 + radius1;
