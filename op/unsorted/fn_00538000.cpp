@@ -1,4 +1,13 @@
 #include "unsorted/tBitmapFontEx.h"
+#include "unsorted/fn_004232aa_List.h"
+#include "unsorted/fn_005e89fd_layout.h"
+#include "unsorted/tGLPixFmt.h"
+#include "unsorted/tGLRectI.h"
+#include "unsorted/tGLSurface.h"
+#include "unsorted/tHexPoint.h"
+#include "unsorted/tListBox_Base.h"	// fn_005381a3
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue
+#include "unsorted/tState_Tactical.h"	// fn_004b7f9e_Rect
 
 // FUNCTION: STARFLEETOP 0x0053805e
 void tBitmapFontEx::vfunction10()
@@ -83,6 +92,237 @@ tBitmapFontEx *fn_005380e3( const char *name )
 	if ( font != 0 )
 		font->vfunction10();
 	return font;
+}
+
+char fn_0053860e( int c );
+void fn_00538621( const int *clip, unsigned int color, int x, int y, int pitch, unsigned char *dest, int width, int height, const unsigned char *src );
+void fn_00538897( const int *clip, unsigned int color, int x, int y, int pitch, unsigned char *dest, int width, int height, const unsigned char *src );
+void fn_00538a69( tBitmapFontEx *font, unsigned short *text, int length, int maxWidth, unsigned short breakChar, int *outCount, int *outWidth, unsigned short **outNext );
+extern char g_00c38458;		// "ASCIICharacterSet"
+long __fastcall fn_005e8efa( void* self );
+
+// Draws a text on a surface (a), in lines of a width when the style's bit 0x80 is clear, and gives
+// the rectangle it took (c). The style's low bits place each line: 0 left, 1 centred, 2 right,
+// 3 justified; b places the text in the clip rectangle: 1 centred, 4 top, 5 bottom, which a text
+// that starts with a backslash, v and a letter chooses itself. With d clear it only measures.
+// HYPOTHESIS: a glyph record's getters are the shared ones of other classes, hence the casts.
+// MATCH-ONLY: the casts of 0x0053860e pass the character in 16 bits, as in 0x00538a69.
+// FUNCTION: STARFLEETOP 0x005381a3
+void fn_005381a3( int a, tBitmapFontEx *font, int width, int x, int y, int color, int style, int b, unsigned short *text, int length, RECT *clip, int c, int d )
+{
+	if ( text != 0 && *text == '\\' ) {
+		text++;
+		char code = (char)*text++;
+		int textLength = length - 2;
+		int place = b;
+		if ( code == 'v' || code == 'V' ) {
+			code = (char)*text++;
+			textLength--;
+			switch ( code ) {
+				case 'B':
+				case 'b':
+					place = 5;
+					break;
+				case 'C':
+				case 'c':
+					place = 1;
+					break;
+				default:
+					place = 4;
+					break;
+			}
+		}
+		fn_005381a3( a, font, width, x, y, color, style, place, text, textLength, clip, c, d );
+		return;
+	}
+
+	tGLSurface *surface = (tGLSurface *)a;
+	unsigned long bitsPerPixel;
+	int pitch;
+	unsigned char *bits;
+	int formatID;
+	if ( (char)d ) {
+		if ( surface == 0 || !surface->mLock() )
+			return;
+		const tGLPixFmt &format = surface->mGetPixFmt();
+		bitsPerPixel = format.field_0038;
+		pitch = surface->mGetPitch();
+		bits = (unsigned char *)surface->mGetBitsPtr();
+		formatID = format.field_0034;
+		if ( formatID != 2 && formatID != 3 ) {
+			surface->mUnlock();
+			return;
+		}
+		if ( clip != 0 ) {
+			fn_004b7f9e_Rect clipped;
+			( (const fn_004b7f9e_Rect *)clip )->fn_004b99a4( &clipped, (const fn_004b7f9e_Rect *)&surface->mGetBounds() );
+		}
+		else
+			clip = (RECT *)&surface->mGetBounds();
+	}
+
+	int bytesPerPixel = bitsPerPixel >> 3;
+	int height = font->vfunction5();
+	int lineBytes = height * pitch;
+	int textHeight = font->vfunction5();
+	int space = ( (const fn_004b7f9e_Rect *)clip )->bottom - ( (const fn_004b7f9e_Rect *)clip )->top;
+	if ( space < 0 )
+		space = 0;
+	int lineY;
+	switch ( b ) {
+		case 1:
+			lineY = y + ( space - textHeight ) / 2;
+			break;
+		case 4:
+			lineY = y;
+			break;
+		case 5:
+			lineY = y + ( space - textHeight );
+			break;
+		default:
+			lineY = y;
+			break;
+	}
+	unsigned char *destRow = bits + lineY * pitch;
+	unsigned short *line = text;
+	unsigned short *next = text;
+	fn_004b7f9e_Rect used;
+	used.left = 0x7fffffff;
+	used.top = 0x7fffffff;
+	used.right = 0x80000000;
+	used.bottom = 0x80000000;
+	if ( length < 0 ) {
+		length = 0;
+		for ( unsigned short *end = text; *end != 0; end++ )
+			length++;
+	}
+
+	while ( line != 0 ) {
+		unsigned short *start = line;
+		int spaces = 0;
+		int extra;
+		int count;
+		int lineWidth;
+		if ( style & 0x80 ) {
+			unsigned short *from = line;
+			lineWidth = 0;
+			count = 0;
+			next = 0;
+			for ( ; count < length; count++ ) {
+				void *glyph;
+				if ( g_00c38458 )
+					glyph = font->vfunction1( (unsigned char)( (char (*)( unsigned short ))fn_0053860e )( *from ) );
+				else
+					glyph = font->vfunction1( *from );
+				if ( glyph != 0 )
+					lineWidth += fn_005e8efa( glyph );
+				from++;
+			}
+		}
+		else
+			fn_00538a69( font, line, length, width, ' ', &count, &lineWidth, &next );
+
+		int penX;
+		switch ( style & 0x7f ) {
+			case 0:
+				penX = x;
+				break;
+			case 1:
+				penX = x + ( width - lineWidth ) / 2;
+				break;
+			case 2:
+				penX = x + ( width - lineWidth );
+				break;
+			case 3:
+				penX = x;
+				if ( next != 0 ) {
+					for ( int j = 0; j < count; j++ )
+						if ( line[j] == ' ' )
+							spaces++;
+					extra = width - lineWidth;
+					if ( extra < 0 )
+						extra = 0;
+				}
+				break;
+			default:
+				penX = x;
+				break;
+		}
+
+		for ( int i = 0; i < count; i++ ) {
+			unsigned short ch = *line++;
+			void *glyph;
+			if ( g_00c38458 )
+				glyph = font->vfunction1( (unsigned char)( (char (*)( unsigned short ))fn_0053860e )( ch ) );
+			else
+				glyph = font->vfunction1( ch );
+			if ( glyph != 0 ) {
+				penX += ( (const tHexPoint *)glyph )->fn_005e8f21();
+				if ( (char)d ) {
+					unsigned char *dest;
+					switch ( bytesPerPixel ) {
+						case 1:
+							dest = destRow + penX;
+							break;
+						case 2:
+							dest = destRow + penX * 2;
+							break;
+						case 4:
+							dest = destRow + penX * 4;
+							break;
+						default:
+							dest = destRow + penX * bytesPerPixel;
+							break;
+					}
+					dest += ( (fn_005e89fd_layout *)glyph )->fn_005e8f25() * pitch;
+					switch ( formatID ) {
+						case 2:
+							fn_00538621( (const int *)clip, color, penX, lineY + ( (fn_005e89fd_layout *)glyph )->fn_005e8f25(), pitch, dest,
+								( (tMetaClientMapQueue *)glyph )->fn_005e8efe(), ( (tMetaClientMapQueue *)glyph )->fn_0055f269(),
+								(const unsigned char *)( (fn_004232aa_List *)glyph )->fn_00423402() );
+							break;
+						case 3:
+							fn_00538897( (const int *)clip, color, penX, lineY + ( (fn_005e89fd_layout *)glyph )->fn_005e8f25(), pitch, dest,
+								( (tMetaClientMapQueue *)glyph )->fn_005e8efe(), ( (tMetaClientMapQueue *)glyph )->fn_0055f269(),
+								(const unsigned char *)( (fn_004232aa_List *)glyph )->fn_00423402() );
+							break;
+					}
+				}
+				int advance = fn_005e8efa( glyph );
+				penX += advance - ( (const tHexPoint *)glyph )->fn_005e8f21();
+			}
+			if ( spaces != 0 && ch == ' ' ) {
+				int add = extra / spaces;
+				extra -= add;
+				penX += add;
+				spaces--;
+			}
+		}
+
+		if ( lineY < used.top )
+			used.top = lineY;
+		destRow += lineBytes;
+		lineY += height;
+		if ( lineY > used.bottom )
+			used.bottom = lineY;
+		if ( penX < used.left )
+			used.left = penX;
+		if ( penX + lineWidth > used.right )
+			used.right = penX + lineWidth;
+		if ( lineY >= ( (const fn_004b7f9e_Rect *)clip )->bottom )
+			break;
+		if ( next != 0 ) {
+			length -= next - start;
+			if ( length <= 0 )
+				break;
+		}
+		line = next;
+	}
+
+	if ( c != 0 )
+		used.fn_004b99a4( (fn_004b7f9e_Rect *)c, (const fn_004b7f9e_Rect *)clip );
+	if ( (char)d )
+		surface->mUnlock();
 }
 
 // FUNCTION: STARFLEETOP 0x0053860e
@@ -229,9 +469,6 @@ void fn_00538897( const int *clip, unsigned int color, int x, int y, int pitch, 
 		srcRow += width;
 	}
 }
-
-extern char g_00c38458;		// "ASCIICharacterSet"
-long __fastcall fn_005e8efa( void* self );
 
 // Finds how much of a text fits in a width: up to a line feed, or to the last break character before
 // the width runs out, or to the character that no longer fits. Gives the number of characters, their
