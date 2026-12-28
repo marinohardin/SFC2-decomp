@@ -211,6 +211,12 @@ nSwitch::tRequestWithResponse::tRequestWithResponse( const tRequestWithResponse&
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
+// FUNCTION: STARFLEETOP 0x0059f7d8
+void fn_0059f7d8()
+{
+	atexit(fn_004bd431);
+}
+
 // FUNCTION: STARFLEETOP 0x0059f7e4
 void fn_0059f7e4()
 {
