@@ -370,6 +370,39 @@ long __stdcall FUN_00473792( long param_1 )
 // FUNCTION: STARFLEETOP 0x004737bd
 tState_Namespace_Multiplayer::tState_Multiplayer g_tState_Multiplayer;
 
+// MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
+// of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
+// constructor (0x0043d2ef) for the state's first two single values and expand it for the others.
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
+
+void* __fastcall fn_004309ad( void* object );
+
+inline fn_004737c7_pad::fn_004737c7_pad()
+{
+	fn_004309ad( this + 1 );
+}
+
+namespace tState_Namespace_Multiplayer
+{
+
+// FUNCTION: STARFLEETOP 0x004737c7
+tState_Multiplayer::tState_Multiplayer()
+	: field_21fc( 0 )
+{
+	// MATCH-ONLY: leaves no code. VC6's inline budget grows with the size of the function; with this
+	// it expands tValueI<tString>'s constructor from field_c78 on, as in the original. What the
+	// original has here is not recovered.
+	int unused = field_2200 + field_2204 * field_2208 + field_220c;
+}
+
+}	// namespace tState_Namespace_Multiplayer
+
 // The destructor is the compiler's own; the global above makes VC6 emit it.
 // FUNCTION: STARFLEETOP 0x00473a04 ??1tState_Multiplayer@tState_Namespace_Multiplayer@@UAE@XZ
 
