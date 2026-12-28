@@ -15,7 +15,7 @@ public:
 	virtual void fn_vtbl_0C();
 	virtual int fn_vtbl_10( const char *section, const char *key, int def );	// HYPOTHESIS: reads a number
 	virtual void fn_vtbl_14();
-	virtual char fn_vtbl_18( const char *section, const char *key, int def );
+	virtual int fn_vtbl_18( const char *section, const char *key, int def );	// 0x00462150 tests all of eax
 	virtual void fn_vtbl_1C();
 	virtual void fn_vtbl_20( const char *section, const char *key, const char *def, char *buffer,
 		int size );
