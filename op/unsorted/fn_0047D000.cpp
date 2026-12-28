@@ -196,15 +196,15 @@ void tState_SingleCampaignScreen::fn_0047d477()
 
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0047d517_owner
-{
-public:
-	void fn_0047d517();
+#include "unsorted/fn_0047d517_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0xe1c];
-	char	m_e1c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0047d517
 void fn_0047d517_owner::fn_0047d517()
@@ -532,20 +532,20 @@ void fn_0047da92_owner::fn_0047da92(int a1)
 #include <sstream>
 #include "unsorted/fn_004d27fa_owner.h"
 
-// HYPOTHESIS: 0x0047dcb3 and 0x0047dd24 are members of one class: both use the byte at +0xe14.
-// 0x0047dac2 calls the first on its own object, and 0x0047dbbe uses the same member at +0xdb0.
-class fn_0047dd24_owner
-{
-public:
-	void fn_0047dac2( int code );
-	void fn_0047dbbe( const char *text, int seconds );
-	void fn_0047dcb3( const char *text, const std::string &name );
-	void fn_0047dd24();
+#include "unsorted/fn_0047dd24_owner.h" // empty lines keep the line numbers
 
-	char	pad00[0xdb0];
-	fn_004d27fa_owner	m_db0;
-	char	m_e14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 class c_005cf073_Object;
 c_005cf073_Object *fn_004bdc4d();
