@@ -122,3 +122,38 @@ int fn_007382cd(int value)
 	else
 		return n == 1 ? output[0] : ((output[1] << 8) | output[0]);
 }
+
+#include <math.h>
+
+unsigned int fn_0073f623(unsigned int control, unsigned int mask);
+int fn_0073f4eb(double value);
+double fn_0073ee0a(int operation, double value, unsigned int control);
+double fn_0073ee5e(int flags, int operation, double value, double result, unsigned int control);
+
+// HYPOTHESIS: operation 21 distinguishes fabs in the error handler.
+// Non-finite inputs use the classifier at 0x0073f4eb.
+// FUNCTION: STARFLEETOP 0x0073851e
+extern "C" double __cdecl fabs(double value)
+{
+	unsigned int control = fn_0073f623(0x133f, 0xffff);
+	if ((((unsigned short*)&value)[3] & 0x7ff0) == 0x7ff0)
+	{
+		switch (fn_0073f4eb(value))
+		{
+		case 1:
+			fn_0073f623(control, 0xffff);
+			return value;
+		case 2:
+			return (fn_0073f623(control, 0xffff), -value);
+		case 3:
+			return fn_0073ee0a(21, value, control);
+		default:
+			return fn_0073ee5e(8, 21, value, value + 1.0, control);
+		}
+	}
+	double result;
+	((unsigned long*)&result)[1] = ((unsigned long*)&value)[1] & 0x7fffffff;
+	((unsigned long*)&result)[0] = ((unsigned long*)&value)[0];
+	fn_0073f623(control, 0xffff);
+	return result;
+}
