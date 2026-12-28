@@ -428,7 +428,9 @@ inline fn_00470e13_net_method fn_00470e13_net( int ( *function )() )
 
 // HYPOTHESIS: shows the players there are, or why there are none. Not exact: every instruction is the
 // original's, but in the first two loops ebx and edi are the other way round (the node belongs in edi,
-// the player's number in ebx).
+// the player's number in ebx). No change from: one node variable for both loops, separate loop counters,
+// player declared earlier, outside or const, or a pointer to the first name; a local for player - 1 used
+// throughout gives the registers but another frame (20%).
 // FUNCTION: STARFLEETOP 0x00470e13
 void tState_Multiplayer::fn_00470e13()
 {
