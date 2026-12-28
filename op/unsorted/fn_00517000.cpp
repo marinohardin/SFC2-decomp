@@ -170,7 +170,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 	float speed = ship->vfunction63();
 	field_0x50 = false;
 	int best = 0;
-	memset(field_0x12c,0, 4 * sizeof(float));
+	memset(field_0x12c, 0, 4 * sizeof(float));
 	float distance = 0.0f;
 	int targetID = -1;
 	float bestValue = -1.0f;
@@ -185,11 +185,10 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 	tPhysicalEntity *blocker = 0;
 	float values[1][4];
 	int i;
-	int j;
 	for (i = 0; i < 1; i++)
 	{
 		values[i][0] = -1.0f;
-		for (j = 0; j < 4; j++)
+		for (int j =0; j < 4; j++)
 		{
 			float time = 0.0f;
 			if (field_0x140)
@@ -288,7 +287,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 						{
 							if (when < 0.9f)
 								values[i][j] = -1.0f;
-							else if (j == 0 && field_0x140 && time < 10.0 && time > 0.1)
+							else if (j == 0 && field_0x140 && time < 0.9 && time > 0.1)
 							{
 								tPoint3 position = ship->fCurrPos;
 								short heading = ship->field_0x90;
@@ -351,7 +350,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 				field_0x154 = false;
 				field_0x155 = false;
 				bestValue = -1.0f;
-				for (j = 1; j < 4; j++)
+				for (int j =1; j < 4; j++)
 				{
 					tObject_00528a11 selector(field_0x20, 0, j, blocker->fID, 1);
 					float start = 0.05f;
@@ -366,7 +365,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 				field_0x12c[0] = -1.0f;
 				for (i = 0; i < 1; i++)
 				{
-					for (j = 1; j < 4; j++)
+					for (int j =1; j < 4; j++)
 					{
 						if (best == j)
 							field_0x12c[j + i * 4] = 1.0f;
@@ -388,7 +387,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 		size.y--;
 		for (i = 0; !holding && i < 1; i++)
 		{
-			for (j = 0; j < 4; j++)
+			for (int j =0; j < 4; j++)
 			{
 				tObject_00528ddb *path = gObject_0096eca8.fn_00528ddb(field_0x20, i, j, 0);
 				tMapPoint square;
@@ -401,7 +400,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 	bool useValues = !aHasTarget;
 	for (i = 0; i < 1; i++)
 	{
-		for (j = 0; j < 4; j++)
+		for (int j =0; j < 4; j++)
 		{
 			if (values[i][j] >= 0.0f)
 				field_0x12c[j + i * 4] = 0.0f;
@@ -441,7 +440,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 			}
 		}
 		field_0x69 = field_0x6c == 0 && field_0x70 == 3;
-		field_0x68 = field_0x69 && distance <= 50.0;
+		field_0x68 = field_0x69 && distance <= 5.0;
 	}
 	else if (field_0x5c == 2)
 	{
@@ -452,7 +451,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 			field_0x7c = 0;
 			fn_005171c5();
 		}
-		field_0x68 = field_0x69 && distance <= 50.0;
+		field_0x68 = field_0x69 && distance <= 5.0;
 	}
 	if (same)
 	{
@@ -501,7 +500,7 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 	{
 		if (bestValue < 0.0f)
 		{
-			memcpy(field_0x12c,values, sizeof(values));
+			memcpy(field_0x12c, values, sizeof(values));
 			field_0x35 = false;
 			field_0x34 = -1;
 		}
@@ -511,14 +510,14 @@ void tAIHelmOfficer::fn_0051729a(bool aHasTarget)
 			bool astern = false;
 			for (i = 0; i < 1; i++)
 			{
-				for (j = 0; j < 4; j++)
+				for (int j =0; j < 4; j++)
 				{
 					if (values[i][j] >= 0.0f)
 					{
-						if (bestValue > 100.0)
-							field_0x12c[j + i * 4] = 0.01f / (values[i][j] - bestValue + 0.01f);
+						if (bestValue > 150.0)
+							field_0x12c[j + i * 4] = 1.0f / (values[i][j] - bestValue + 1.0f);
 						else
-							field_0x12c[j + i * 4] = (bestValue + 0.01f) / (values[i][j] + 0.01f);
+							field_0x12c[j + i * 4] = (bestValue + 1.0f) / (values[i][j] + 1.0f);
 					}
 					else
 					{
