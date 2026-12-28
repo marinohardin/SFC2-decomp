@@ -17,3 +17,61 @@ extern "C" size_t __cdecl fwrite(const void* buffer, size_t size, size_t count, 
 	fn_0073aa41(stream);
 	return written;
 }
+
+#include <string.h>
+
+int fn_00736d20(FILE* stream);
+int fn_0073c2f9(int fd, const void* buf, unsigned int count);
+int fn_0073c1e1(int ch, FILE* stream);
+
+// HYPOTHESIS: the unlocked writer called by fwrite. It reports whole
+// items even after a direct write transfers only part of the block.
+// FUNCTION: STARFLEETOP 0x00736914
+size_t fn_00736914(const void* buffer, size_t size, size_t count, FILE* stream)
+{
+	size_t total = size * count;
+	const char* src = (const char*)buffer;
+	size_t remaining = total;
+	if (!remaining)
+		return 0;
+	size_t block = (stream->_flag & 0x10c) ? stream->_bufsiz : 4096;
+	while (remaining)
+	{
+		if ((stream->_flag & 0x108) && stream->_cnt)
+		{
+			size_t n = remaining < (size_t)stream->_cnt ? remaining : stream->_cnt;
+			memcpy(stream->_ptr, src, n);
+			stream->_cnt -= n;
+			stream->_ptr += n;
+			remaining -= n;
+			src += n;
+		}
+		else if (remaining >= block)
+		{
+			if ((stream->_flag & 0x108) && fn_00736d20(stream))
+				return (total - remaining) / size;
+			size_t n = block ? remaining - remaining % block : remaining;
+			int written = fn_0073c2f9(stream->_file, src, n);
+			if (written != -1)
+			{
+				src += written;
+				remaining -= written;
+				if ((size_t)written >= n)
+					continue;
+			}
+			stream->_flag |= 0x20;
+			return (total - remaining) / size;
+		}
+		else
+		{
+			if (fn_0073c1e1(*src, stream) == EOF)
+				return (total - remaining) / size;
+			++src;
+			--remaining;
+			block = stream->_bufsiz;
+			if ((int)block <= 0)
+				block = 1;
+		}
+	}
+	return count;
+}
