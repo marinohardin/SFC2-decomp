@@ -216,11 +216,22 @@ template<> bool std::istreambuf_iterator<unsigned short, std::char_traits<unsign
 	return (!_Sbuf && !other._Sbuf) || (_Sbuf && other._Sbuf);
 }
 
+// HYPOTHESIS: the allocation and table identify the wide messages facet.
+// FUNCTION: STARFLEETOP 0x007537d6
+template<> std::messages<unsigned short>::messages(size_t refs)
+	: std::messages_base(refs)
+{
+	_Init(std::_Locinfo());
+}
+
 // MATCH-ONLY: emit the constructor in this unit.
 template class std::ctype<unsigned short>;
 
 // MATCH-ONLY: emit equal outside the wide iterator's callers.
 template class std::istreambuf_iterator<unsigned short, std::char_traits<unsigned short> >;
+
+// MATCH-ONLY: instantiate the wide constructor at 0x007537d6.
+template class std::messages<unsigned short>;
 
 // MATCH-ONLY: emit the time_put constructor for 0x0075367d.
 template class std::time_put<unsigned short, std::ostreambuf_iterator<unsigned short, std::char_traits<unsigned short> > >;
