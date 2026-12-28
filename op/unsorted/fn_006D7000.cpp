@@ -137,9 +137,9 @@ public:
 // what the keyed object makes of the rest, which kind 1 numbers first.
 // HYPOTHESIS: WONAPI::WriteBuffer and tObject_006e3240 are one class under two names; the casts
 // call the members where they are claimed.
-// HYPOTHESIS: not exact: as in 0x006d73b0, the original pushes the argument of its first call before
-// it moves this into esi, here after; and the scorer knows the callee 0x006e33f0 under a library's
-// name as well as under the claimed one.
+// HYPOTHESIS: not exact, though every instruction agrees: the SDK match table lists the callee
+// 0x006e33f0 as Put of CryptoPP's Deflator and Inflator, a body of the same 16 bytes, and the scorer
+// then refuses the claimed name.
 // FUNCTION: STARFLEETOP 0x006d7a50
 int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
 {
@@ -171,9 +171,9 @@ int fn_006d7a50_owner::fn_006d7a50( tRef_006e15b0& message )
 // 4, 6 and 8 put a byte of their own in front of the result. Kind 1 of session checks the word at
 // +0x0e and the number in front of the data.
 // HYPOTHESIS: the reader's first dword is its position and its second the start of the data.
-// HYPOTHESIS: not exact: the instructions agree to the end of the catch block, but the scorer knows
-// the callee 0x006e33f0 under a library's name as well as under the claimed one, and it takes the
-// switch's tables, which follow the function in the original too, as extra.
+// HYPOTHESIS: not exact, though the instructions agree to the end of the catch block: the callee
+// 0x006e33f0 is refused as in 0x006d7a50, and the analysis has a function at 0x006d7f49, the padding
+// before the switch's tables (0x006d7f4c, 0x006d7f60), so the scorer takes the tables as extra.
 // FUNCTION: STARFLEETOP 0x006d7c70
 int fn_006d7a50_owner::fn_006d7c70( tRef_006e15b0& message )
 {
