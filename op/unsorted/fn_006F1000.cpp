@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006F1000.cpp
 // Functions: 0x006f1980 to 0x006f1f50, 6 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006ED560_OBJECT_FN_005DA180_STRING	// MATCH-ONLY: the string members at 0x005da180 are called by their claimed names
 #define FN_005DA180_STRING_DEFAULT_CONSTRUCTOR	// MATCH-ONLY: for 0x006f1ae0
@@ -58,8 +58,6 @@ void fn_006f1ae0_object::fn_006f1ba0( const std::basic_string<unsigned char>& by
 }
 
 // Fills the string with bytes, digest after digest.
-// HYPOTHESIS: not exact in the same two places as 0x006f1980: the order of ecx and the size before
-// the call to 0x005da242, and that ecx loaded once, ahead of the branch to it or to 0x005da20a.
 // FUNCTION: STARFLEETOP 0x006f1d30
 void fn_006f1ae0_object::fn_006f1d30( std::basic_string<unsigned char>& bytes )
 {

@@ -19007,7 +19007,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006cdf80	function	fn_006cdf80		?fn_006cdf80@fn_006cdf80_owner@@QAEHXZ	claim		none
 0x006cdf90	function	fn_006cdf90					none
 0x006cdfe0	function	fn_006cdfe0		?fn_006cdfe0@@YAHXZ	claim		none
-0x006ce010	function	fn_006ce010					none
+0x006ce010	function	fn_006ce010		?fn_006ce010@@YAXXZ	callers		none
 0x006ce030	function	fn_006ce030		?fn_006ce030@fn_006cdf80_owner@@QAEHXZ	claim		none
 0x006ce1e0	function	fn_006ce1e0		?fn_006ce1e0@fn_006cdf80_owner@@QAEHG_N@Z	claim		none
 0x006ce330	function	fn_006ce330		?fn_006ce330@fn_006cdf80_owner@@QAEHABUfn_006ce330_address@@@Z	claim		none
@@ -19164,7 +19164,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006d4520	function	fn_006d4520	WONAPI::AuthCertificate				vtable
 0x006d4560	function	fn_006d4560	WONAPI::Auth2Certificate				vtable
 0x006d48e0	function	fn_006d48e0	WONAPI::Auth2Certificate				vtable
-0x006d49d0	function	wmemcpy					sdk
+0x006d49d0	function	wmemcpy		_wmemcpy	callers		sdk
 0x006d4a00	function	fn_006d4a00		?fn_006d4a00@fn_006d4a00_tree@@QAEXXZ	claim		none
 0x006d4b60	function	fn_006d4b60		?fn_006d4b60@fn_006d4b60_owner@@QAEXPAVfn_006e0520_owner@@@Z	claim		none
 0x006d4d60	function	fn_006d4d60		?fn_006d4d60@fn_006d4b60_owner@@QAEXPAVfn_006e0520_owner@@@Z	claim		none
@@ -19233,7 +19233,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006d89e0	function	fn_006d89e0	WONAPI::GetCertOp	?fn_006d89e0@GetCertOp@WONAPI@@QAEHXZ	claim		none
 0x006d8b90	function	fn_006d8b90	WONAPI::GetCertOp				vtable
 0x006d8bc0	function	WONAPI::Auth2Certificate::~Auth2Certificate	WONAPI::Auth2Certificate				rtti
-0x006d96e0	function	WONAPI::AuthCertificateBase::AuthCertificateBase	WONAPI::AuthCertificateBase				rtti
+0x006d96e0	function	WONAPI::AuthCertificateBase::AuthCertificateBase	WONAPI::AuthCertificateBase	??0AuthCertificateBase@WONAPI@@QAE@PBXK@Z	callers		rtti
 0x006d9740	function	fn_006d9740	WONAPI::GetCertOp	?fn_006d9740@GetCertOp@WONAPI@@QAEHAAVfn_006e19b0_object@@@Z	claim		none
 0x006d9870	function	fn_006d9870	WONAPI::GetCertOp				vtable
 0x006d9a90	function	fn_006d9a90		??0fn_006d9a90_object@@QAE@XZ	claim		none
@@ -19340,7 +19340,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006de9a0	function	fn_006de9a0		?fn_006de9a0@fn_006de910_owner@@QAEIXZ	claim		none
 0x006de9d0	function	fn_006de9d0		?fn_006de9d0@fn_006de910_owner@@QAEXPAV1@@Z	claim		none
 0x006dea00	function	fn_006dea00		?fn_006dea00@fn_006de910_owner@@QAEXXZ	claim		none
-0x006dea40	function	WONAPI::ServerRequestOp::ServerRequestOp	WONAPI::ServerRequestOp				rtti
+0x006dea40	function	WONAPI::ServerRequestOp::ServerRequestOp	WONAPI::ServerRequestOp	??0ServerRequestOp@WONAPI@@QAE@PAVfn_0046de63_Object@@@Z	callers		rtti
 0x006deaf0	function	fn_006deaf0		?fn_006deaf0@fn_006de910_owner@@QAEXPAVfn_006deaf0_object@@@Z	claim		none
 0x006deb50	function	fn_006deb50		?fn_006deb50@fn_006de910_owner@@QAEXH@Z	claim		none
 0x006debc0	function	fn_006debc0		?fn_006debc0@fn_006de910_owner@@QAE_NXZ	claim		none
@@ -19645,7 +19645,7 @@ address	kind	name	class	symbol	symbol_evidence	declaration	evidence
 0x006ed220	function	fn_006ed220	WONAPI::BigInteger	?fn_006ed220@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
 0x006ed2a0	function	fn_006ed2a0	WONAPI::BigInteger	?fn_006ed2a0@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
 0x006ed320	function	fn_006ed320	WONAPI::BigInteger	?fn_006ed320@BigInteger@WONAPI@@QBE?AV12@ABV12@@Z	claim		none
-0x006ed3a0	function	fn_006ed3a0					none
+0x006ed3a0	function	fn_006ed3a0		?fn_006ed3a0@BigInteger@WONAPI@@QBEHABV12@@Z	callers		none
 0x006ed3c0	function	fn_006ed3c0	WONAPI::BigInteger	?fn_006ed3c0@BigInteger@WONAPI@@QAEAAV12@F@Z	claim		none
 0x006ed3e0	function	fn_006ed3e0		?fn_006ed3e0@BigInteger@WONAPI@@QBE_NABV12@@Z	callers		none
 0x006ed400	function	fn_006ed400	WONAPI::BigInteger	?fn_006ed400@BigInteger@WONAPI@@QBE?AV12@AAH@Z	claim		none

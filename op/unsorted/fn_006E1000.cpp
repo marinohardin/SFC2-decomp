@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006E1000.cpp
 // Functions: 0x006e1160 to 0x006e1f90, 37 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 // MATCH-ONLY: 0x006e1b60 calls the library's wmemmove (0x0055d15f), which VC6 expands there when it
 // sees the body in <wchar.h>; so that body gets another name here and the function is declared.
@@ -194,9 +194,6 @@ public:
 };
 
 // Gives the operation a1 a completion that reports to this one, and puts it into the table.
-// HYPOTHESIS: one swap is left, as in 0x006db040: the original pushes the size for operator new
-// before it copies this to ebx, this build after. The completion in a variable, a setter on the
-// operation, an operator new of the class and an implicit destructor give the same.
 // FUNCTION: STARFLEETOP 0x006e13f0
 int fn_006deec0_owner::fn_006e13f0(int a1, int a2)
 {
@@ -236,8 +233,6 @@ void fn_006e1660_object::fn_006e1680(const void *data, unsigned int size)
 #define tRef_006e15b0_CONSTRUCTOR	// MATCH-ONLY: see the header
 #include "unsorted/tObject_006e3240.h"
 
-// HYPOTHESIS: the original loads both arguments before it pushes the first; this build pushes
-// the size before it loads the data.
 // FUNCTION: STARFLEETOP 0x006e16c0
 WONAPI::fn_006e16c0_object::fn_006e16c0_object( const void* data, long size )
 {
@@ -279,9 +274,6 @@ const void* fn_006e19b0_object::fn_006e1700(unsigned long size)
 }
 
 // The compiler's implicit copy constructor, which the throw above names.
-// HYPOTHESIS: the original moves this itself on to the string in ebp and reads it back into eax for
-// the vftable and the result; this build keeps it in edi beside the string's address. The same
-// constructor written out, and a class between this one and exception, give the same.
 // FUNCTION: STARFLEETOP 0x006e1840 ??0ReadBufferException@WONAPI@@QAE@ABV01@@Z
 
 // Reads a number of one, two or four bytes, with its sign.
@@ -313,7 +305,6 @@ void fn_006e19b0_object::fn_006e1a20(std::string& text, long length)
 	text.append(static_cast<const char*>(fn_006e1700(length)), length);
 }
 
-// HYPOTHESIS: the original pushes the width before it copies this to esi; this build after.
 // FUNCTION: STARFLEETOP 0x006e1b40
 void fn_006e19b0_object::fn_006e1b40(std::string& text, unsigned char width)
 {
@@ -321,9 +312,6 @@ void fn_006e19b0_object::fn_006e1b40(std::string& text, unsigned char width)
 }
 
 // The same for a wide text; the length is in characters.
-// HYPOTHESIS: the original keeps the data's address on the stack, this build in ebp; and in the
-// append it adds the length to the string's, this build the string's to the length. An unsigned
-// length and the data in a variable give the same.
 // FUNCTION: STARFLEETOP 0x006e1b60
 void fn_006e19b0_object::fn_006e1b60(std::wstring& text, long length)
 {
@@ -406,8 +394,6 @@ unsigned long fn_006e1db0_object::fn_006e1eb0(const std::string &name, unsigned 
 // With the option written in the call the load is shared, but the option is then worked out after
 // the path's text. Setting m08 in each arm gives the registers of the erase, with one return less.
 // Opens the key under the root key of the number given.
-// HYPOTHESIS: the original leaves this in ecx across the call of 0x006e1d20; this build saves it
-// in esi. A static or plain definition of 0x006e1d20 gives the same; an inline one is expanded.
 // FUNCTION: STARFLEETOP 0x006e1f60
 bool fn_006e1db0_object::fn_006e1f60(int root, const std::string &path, bool create, bool keep)
 {

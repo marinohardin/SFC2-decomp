@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006EB000.cpp
 // Functions: 0x006eb040 to 0x006ebff0, 22 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define XSTRING_OUT_OF_LINE_FREEZE	// MATCH-ONLY: _Freeze of basic_string is called, never emitted here
 #define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: _Grow of basic_string is called, never emitted here
@@ -143,8 +143,6 @@ int fn_006eb5f0( const unsigned long* words, int count )
 }
 
 // Adds two signed numbers: the byte at +0x1c is the sign.
-// HYPOTHESIS: not exact in the last call only: the original writes `b` and `a` back to their own
-// argument slots and jumps to 0x006eb9b0; this build pushes the three arguments, calls and returns.
 // FUNCTION: STARFLEETOP 0x006eb610
 void fn_006eb610( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b )
 {
@@ -178,8 +176,6 @@ void fn_006eb610( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 }
 
 // Subtracts two signed numbers: the byte at +0x1c is the sign.
-// HYPOTHESIS: not exact in the call of 0x006eb9b0 with `a` and `b` only: the original writes them to
-// its own argument slots and jumps, as in 0x006eb610; this build pushes, calls and returns.
 // FUNCTION: STARFLEETOP 0x006eb6a0
 void fn_006eb6a0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const WONAPI::BigInteger& b )
 {
@@ -215,8 +211,6 @@ void fn_006eb6a0( WONAPI::BigInteger& result, const WONAPI::BigInteger& a, const
 }
 
 // Compares two signed numbers: 1, -1 or 0.
-// HYPOTHESIS: not exact in the two calls of 0x006eb7a0 only: the original writes the arguments to
-// its own argument slots and jumps; this build pushes them, calls and returns.
 // FUNCTION: STARFLEETOP 0x006eb750
 int fn_006eb750( const fn_006eaa00_object* a, const fn_006eaa00_object* b )
 {
@@ -285,8 +279,6 @@ void fn_006eb7d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int sh
 }
 
 // Shifts a number right by `shift` bits.
-// HYPOTHESIS: not exact: the original indexes the words by `i` in the loop; this build steps a
-// pointer and a count, which takes one stack slot more, so its registers differ.
 // FUNCTION: STARFLEETOP 0x006eb8d0
 void fn_006eb8d0( fn_006eaa00_object* to, const fn_006eaa00_object* from, int shift )
 {

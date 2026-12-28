@@ -1,4 +1,5 @@
 """The harness compiles natively only when the native compiler is fully installed on macOS."""
+import json
 import os
 import subprocess
 import time
@@ -8,7 +9,7 @@ import pytest
 from harness.lib import paths
 
 
-def install(tools, wibo=True, versions=('6.4', '6.5')):
+def install(tools, wibo=True, versions=('6.4', '6.5', '6.5pp')):
     if wibo:
         w = os.path.join(tools, 'wibo', '1.2.0', 'wibo-macos')
         os.makedirs(os.path.dirname(w))
@@ -26,7 +27,8 @@ def test_auto_takes_native_when_installed_on_macos(tmp_path):
     assert paths.pick_cl({}, install(tmp_path), 'Darwin') == paths.CL_NATIVE
 
 
-@pytest.mark.parametrize('kw', [dict(wibo=False), dict(versions=('6.4',)), dict(versions=())])
+@pytest.mark.parametrize('kw', [dict(wibo=False), dict(versions=('6.4',)), dict(versions=('6.4', '6.5')),
+                                dict(versions=())])
 def test_auto_takes_docker_when_anything_is_missing(tmp_path, kw):
     assert paths.pick_cl({}, install(tmp_path, **kw), 'Darwin') == paths.CL_DOCKER
 
@@ -229,3 +231,16 @@ def test_a_new_run_allows_compiles_again():
     source.stop_all(grace=0)
     assert verify._in_threads(lambda x: x * 2, [1, 2], 2) == [2, 4]
     assert source._stopping is False
+
+
+def test_every_compiler_a_profile_names_is_installed_by_every_route():
+    root = paths.REPO
+    read = lambda *p: open(os.path.join(root, *p), encoding='utf-8').read()
+    named = {p['compiler'] for p in json.loads(read('harness', 'units.json'))['profiles'].values()}
+    assert named <= set(paths.COMPILERS)
+    label = ' '.join(paths.COMPILERS)
+    assert f'LABEL sfcop.compilers="{label}"' in read('toolchain', 'Dockerfile')
+    assert f'= "{label}" ]' in read('scripts', 'setup.sh')
+    for v in paths.COMPILERS:
+        assert f'fetch_msvc {v} ' in read('toolchain', 'fetch-native.sh')
+        assert f'/dl/msvc{v}.tar.gz' in read('toolchain', 'Dockerfile')

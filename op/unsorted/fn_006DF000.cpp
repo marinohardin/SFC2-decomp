@@ -1,7 +1,7 @@
 // Unit:      unsorted/fn_006DF000.cpp
 // Functions: 0x006df122 to 0x006dff00, 19 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #include <windows.h>
 #include <list>
@@ -230,8 +230,6 @@ public:
 // The library's std::list assignment, for the list of addresses.
 // MATCH-ONLY: the library's body written as a specialization, so that it has source lines; the
 // step of _F1 before the copy gives the original's order of loads.
-// HYPOTHESIS: the same instructions; not exact only because the original loads the argument before
-// it saves ebx and this build after.
 // FUNCTION: STARFLEETOP 0x006df850
 template<> std::list< fn_006cf290_object >& std::list< fn_006cf290_object >::operator=( const std::list< fn_006cf290_object >& _X )
 {
@@ -319,7 +317,6 @@ void fn_006dfc10_vector::fn_006dfe50(const fn_006dfc10_elem* first, const fn_006
 
 #include "unsorted/fn_006dfe90_map.h"
 
-// HYPOTHESIS: not exact only because the original saves edi one instruction later.
 // FUNCTION: STARFLEETOP 0x006dfe90
 fn_006dfe90_map::fn_006dfe90_map(const std::less<unsigned long>& pred, const std::allocator<unsigned long>& al)
 	: fn_006dfe90_base(pred, false, al)
@@ -350,9 +347,6 @@ typedef std::set<fn_006e0270_Value>::_Imp fn_006dff00_tree;
 
 // The library's tree insert step (link and rebalance, <xtree>).
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// HYPOTHESIS: not exact in one place only, as 0x006dd980 and 0x006ddbd0: the original pushes the
-// node size before it copies this to esi, VC6 here after. The same with a plain operator new, as an
-// inline specialization and as a member of a class template.
 // FUNCTION: STARFLEETOP 0x006dff00
 template<> fn_006dff00_tree::iterator fn_006dff00_tree::_Insert( _Nodeptr _X, _Nodeptr _Y, const fn_006e0270_Value& _V )
 {

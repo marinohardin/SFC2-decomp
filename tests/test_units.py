@@ -339,8 +339,31 @@ def test_profile_of_follows_the_address_range():
     assert units.profile_of(0x00401000, 0x00401010) == 'game-release'
     assert units.profile_of(0x0060f5e0, 0x0060f5ff) == 'game-release'
     assert units.profile_of(0x0060f600, 0x0060f700) == 'sdk-release'
+    assert units.profile_of(0x006cd070, 0x006cdaa0) == 'sdk-release'
+    assert units.profile_of(0x006cdb50, 0x006cdfe0) == 'network-release'
+    assert units.profile_of(0x006f20b0, 0x006f2860) == 'network-release'
+    assert units.profile_of(0x006f3860, 0x006f3960) == 'sdk-release'
     with pytest.raises(ValueError, match='Source/test/Across.cpp'):
         units.profile_of(0x0060f500, 0x0060f600, 'Source/test/Across.cpp')
+    with pytest.raises(ValueError, match='start of the network library'):
+        units.profile_of(0x006cdaa0, 0x006cdb50)
+    with pytest.raises(ValueError, match='end of the network library'):
+        units.profile_of(0x006f2860, 0x006f3860)
+
+
+def test_a_page_splits_where_the_network_library_starts(tmp_path):
+    p = tmp_path / 'functions.csv'
+    p.write_text(HEADER + '\n'.join([
+        '006cdaa0,16,FUN_006cdaa0,,,default,,,,0,,function,',
+        '006cdb50,16,FUN_006cdb50,,,default,,,,0,,function,',
+        '006ce030,16,FUN_006ce030,,,default,,,,0,,function,']) + '\n')
+    got = [(r['unit'], r['first'], r['last'], r['functions'], r['profile'])
+           for r in units.build(units.read_functions(str(p)))]
+    assert got == [
+        ('unsorted/fn_006CD000.cpp', '0x006cdaa0', '0x006cdaa0', 1, 'sdk-release'),
+        ('unsorted/fn_006CDB50.cpp', '0x006cdb50', '0x006cdb50', 1, 'network-release'),
+        ('unsorted/fn_006CE000.cpp', '0x006ce030', '0x006ce030', 1, 'network-release'),
+    ]
 
 
 def test_original_paths_map_to_the_game_tree():
@@ -657,15 +680,23 @@ def test_units_json_has_no_entry_of_a_unit_gone_from_the_map_and_the_tree():
     assert stale == []
 
 
-def test_committed_profiles_follow_the_end_of_the_game_code():
+def _profile(row):
+    if int(row['last'], 16) < 0x0060f600:
+        return 'game-release'
+    return 'network-release' if 0x006cdb50 <= int(row['first'], 16) < 0x006f3000 else 'sdk-release'
+
+
+def test_committed_profiles_follow_the_address_ranges():
     rows, _ = _committed()
     cfg = json.loads((ROOT / 'harness' / 'units.json').read_text())
     wrong = [r['unit'] for r in rows
-             if r['profile'] != ('game-release' if int(r['last'], 16) < 0x0060f600 else 'sdk-release')
+             if r['profile'] != _profile(r)
              or cfg['units'][r['unit']]['profile'] != r['profile']]
     assert wrong == []
     assert '/O1 ' in cfg['profiles']['game-release']['flags']
     assert '/O2 ' in cfg['profiles']['sdk-release']['flags']
+    assert cfg['profiles']['network-release']['compiler'] == '6.5pp'
+    assert cfg['profiles']['network-release']['flags'] == cfg['profiles']['sdk-release']['flags']
 
 
 def _sdk():

@@ -1,14 +1,12 @@
 // Unit:      unsorted/fn_006D8000.cpp
 // Functions: 0x006d8110 to 0x006d8bc0, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+// Profile:   network-release (harness/units.json)
 
 #define FN_006EE3D0_RESULT_EXPANDED
 #include "unsorted/fn_006d4b60_owner.h"
 
 // HYPOTHESIS: the owner is the class of 0x006d58c0, which hands out its object at +0xd8.
-// HYPOTHESIS: not exact: the original moves this into esi after it takes the address of the place
-// for the returned object; here the move comes before.
 // FUNCTION: STARFLEETOP 0x006d8110
 WONAPI::GetCertOp::GetCertOp( fn_006d4b60_owner* owner ) :
 	WONAPI::ServerRequestOp( reinterpret_cast< fn_006d58c0_owner* >( owner )->fn_006d58c0().get() ),
