@@ -126,7 +126,7 @@ public:
 	// HYPOTHESIS: the defensive officer's mode and value, as 0x0051e613 hands them over.
 	int field_0x6c;               // +0x6c
 	int field_0x70;               // +0x70
-	char field_0x74[0x8];         // +0x74
+	int field_0x74[2];            // +0x74, the two above as 0x0051729a last used them
 	int field_0x7c;               // +0x7c
 	// HYPOTHESIS: a point 0x00515ea9 reads for that entity through the global at 0x0096eca8.
 	tPoint3 field_0x80;           // +0x80
