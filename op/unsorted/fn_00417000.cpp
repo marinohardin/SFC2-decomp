@@ -2,6 +2,8 @@
 // Functions: 0x00417582 to 0x00417ee8, 10 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+// MATCH-ONLY: declares fn_00417ee8 for this unit alone; other units see no change.
+#define tEntityShip_fn_00417ee8_member
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
 #include "unsorted/tEntityShip.h"
@@ -12,6 +14,13 @@
 #include "unsorted/tScrollText_Base.h"
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/fn_004255b5_class.h"
+#include "unsorted/SharedEnums.h"
+#include "unsorted/fn_004a9803_Object.h"
+#include "unsorted/fn_0090be9c_type.h"
+#include "unsorted/tEngineeringOfficerSystem.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tTransporterSystem.h"
+#include "Tiger/tcrandsequence.h"
 
 extern tEntityMgr g_008e1060;
 extern tObject_00455897 *g_0090be5c;	// the tractor clumps
@@ -251,5 +260,142 @@ void tEntityShip::fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTran
 		g_0084b47c->vfunction7(0x30, fID);
 		g_008e1060.mAddEntity(mine);
 		fn_00419e4a(6);
+	}
+}
+
+// HYPOTHESIS: a member of this class, by the members it reads: it sends units over to the ship given.
+// Kind 0 moves boarding parties, 3 moves engineers or a held item, and 1 and 2 are raids on a weapon or
+// a system, settled by a roll from 1 to 60 and the defenders the target has for its size.
+// FUNCTION: STARFLEETOP 0x00417ee8
+void tEntityShip::fn_00417ee8(int aKind, tID aTargetID, int aCount, tID aOtherID, int aFlag)
+{
+	tEntityShip *target = (tEntityShip *)g_008e1060.fn_0042496f(aTargetID);
+	if (!target)
+		return;
+	tEntity_Transporter *transporter = new tEntity_Transporter(fn_inline_1c(), aTargetID);
+	if (transporter)
+	{
+		static tObject_0040ce21 marker("Transporting sailors!");
+		transporter->fID = g_008e1060.mGetNextPlayerID();
+		transporter->fn_0041089e(&fCurrPos);
+		g_0084b47c->vfunction7(0x35, fID);
+		g_008e1060.mAddEntity(transporter);
+	}
+	int team = fTeam;
+	fn_004a9803_Object *parties = (fn_004a9803_Object *)field_ad4->vfunction83();
+	int left = 0;
+	if (parties)
+		left = parties->fn_004380e2(true);
+	if (left < 1 && aKind == 1)
+		return;
+	if (aKind == 0)
+	{
+		if (aFlag != 1)
+			parties->fn_00438070(aCount, team);
+		fn_004a9803_Object *targetParties = (fn_004a9803_Object *)target->field_ad4->vfunction83();
+		if (targetParties)
+			targetParties->fn_00437a72(aCount, team, fID);
+	}
+	else if (aKind == 3)
+	{
+		tEntityShip *other = (tEntityShip *)g_008e1060.fn_0042496f(aOtherID);
+		if (aCount == 2)
+		{
+			if (other)
+			{
+				tEngineeringOfficerSystem *otherOfficer = other->field_ad4->vfunction76();
+				tEngineeringOfficerSystem *officer = field_ad4->vfunction76();
+				if (officer && otherOfficer && officer->fn_004182a8())
+				{
+					otherOfficer->field_b4.vfunction3((float)++otherOfficer->field_b0);
+					if (officer->field_b0 == 0)
+						((tObject_0042496f_member *)other->field_ad4)->vfunction88();
+				}
+			}
+		}
+		else if (other)
+		{
+			tTransporterSystem *targetTransporters = ((tObject_0042496f_member *)target->field_ad4)->vfunction88();
+			tTransporterSystem *otherTransporters = ((tObject_0042496f_member *)other->field_ad4)->vfunction88();
+			if (targetTransporters)
+			{
+				targetTransporters->fn_00456d81(aCount, 1);
+				target->fn_004102d9(0x10000, aCount, fID, other->fID, 0);
+			}
+		}
+	}
+	else
+	{
+		// HYPOTHESIS: the object at 0x0090be9c is a tCRandomSequence, as in 0x004da4b6.
+		int roll = 1 - (int)((tCRandomSequence *)g_0090be9c)->mGetRandomInteger(-59);
+		fn_004a9803_Object *targetParties = (fn_004a9803_Object *)target->field_ad4->vfunction83();
+		int defenders = targetParties ? targetParties->fn_004380e2(true) : 0;
+		int size;
+		switch (target->field_874)
+		{
+		case kClassFreighter:
+		case kClassLightCruiser:
+			size = 9;
+			break;
+		case kClassFrigate:
+			size = 6;
+			break;
+		case kClassDestroyer:
+			size = 7;
+			break;
+		case kClassWarDestroyer:
+			size = 8;
+			break;
+		case kClassHeavyCruiser:
+			size = 10;
+			break;
+		case kClassNewHeavyCruiser:
+			size = 10;
+			break;
+		case kClassHeavyBattlecruiser:
+			size = 12;
+			break;
+		case kClassCarrier:
+			size = 14;
+			break;
+		case kClassDreadnought:
+			size = 14;
+			break;
+		case kClassBattleship:
+			size = 16;
+			break;
+		default:
+			size = 10;
+			break;
+		}
+		int bonus = defenders * 9 / size;
+		if (bonus > 16)
+			bonus = 16;
+		roll += bonus;
+		if (aKind == 1)
+		{
+			tIndividualShipSystem **weapons = (tIndividualShipSystem **)target->field_ad4->vfunction57();
+			if (aCount < 25 && aCount >= 0 && weapons[aCount] && weapons[aCount]->vfunction56() <= 0)
+				return;
+		}
+		else
+		{
+			tIndividualShipSystem **systems = target->field_ad4->vfunction56();
+			if (aCount < 0x61 && aCount >= 0 && systems[aCount] && systems[aCount]->vfunction56() <= 0)
+				return;
+		}
+		if (parties && ((roll > 10 && roll < 21) || roll > 30))
+			parties->fn_00438070(1, team);
+		if (roll < 21)
+		{
+			((tShipSystems *)target->field_ad4)->vfunction146(aCount, 1);
+			fn_00419e4a(0x11);
+		}
+		if (roll > 20)
+			fn_00419e4a(0x21);
+		if (aKind == 1)
+			target->fn_004102d9(0x80, aOtherID, 3, 0, 0);
+		else
+			target->fn_004102d9(0x80, aOtherID, 4, 0, 0);
 	}
 }
