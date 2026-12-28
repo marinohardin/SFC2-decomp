@@ -134,27 +134,23 @@ char ParseTabData::vfunction7( unsigned long param_1, unsigned long param_2, lon
 	return 0;
 }
 
-// HYPOTHESIS: 71.86%; only the two returns differ. The original shares one epilogue between
-// them, the rebuilt one writes it out twice.
 // FUNCTION: STARFLEETOP 0x0050e456
 char ParseTabData::fn_0050e456( unsigned long param_1 )
 {
-	if( param_1 > field_000c )
+	if( param_1 <= field_000c )
+		return 1;
+	long *kinds = (long *)malloc( param_1 * sizeof( long ) );
+	if( kinds )
 	{
-		long *kinds = (long *)malloc( param_1 * sizeof( long ) );
-		if( kinds )
+		memset( kinds, 0, param_1 * sizeof( long ) );
+		if( field_0008 )
 		{
-			memset( kinds, 0, param_1 * sizeof( long ) );
-			if( field_0008 )
-			{
-				memcpy( kinds, field_0008, field_000c * sizeof( long ) );
-				delete field_0008;
-			}
-			field_0008 = kinds;
-			field_000c = param_1;
+			memcpy( kinds, field_0008, field_000c * sizeof( long ) );
+			delete field_0008;
 		}
-		else
-			return 0;
+		field_0008 = kinds;
+		field_000c = param_1;
+		return 1;
 	}
-	return 1;
+	return 0;
 }
