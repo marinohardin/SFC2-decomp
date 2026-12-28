@@ -4,8 +4,8 @@
 
 // tFx_Transporter is in unsorted/tFx_Transporter.h; empty lines keep the line numbers.
 #include "unsorted/tFx_Transporter.h"
-
-
+#include "unsorted/tEntityMgr.h"
+#include "Source/entity/entity_physical.h"
 
 
 
@@ -102,4 +102,36 @@ void tEntity_Transporter::vfunction11(tSFCStream &s, int32u mode)
 	fn_0040ec85(8, field_0x88, s, mode, "fBirthTime");
 	fn_0040eb35((float *)field_0x94, s, mode, "fScale");
 	fn_0040e691(s);
+}
+
+extern tEntityMgr g_008e1060;
+
+// Ages the effect, and keeps it between the entity that sends and the target: another entity, or
+// the point the entity was given.
+// FUNCTION: STARFLEETOP 0x0041c0b9
+void tEntity_Transporter::vfunction3()
+{
+	double now = g_00c7c148;
+	fScale = (now - fBirthTime) / g_00797398;
+	if (fScale >= 1.0f)
+		vfunction5();
+	if (field_0x90)
+	{
+		tPhysicalEntity *sender = (tPhysicalEntity *)g_008e1060.fn_0042496f(field_0xac);
+		if (sender)
+		{
+			tPoint3 from, to;
+			from = sender->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false);
+			if (field_0x98)
+			{
+				tPhysicalEntity *target = (tPhysicalEntity *)g_008e1060.fn_004249d3(field_0x9c);
+				if (!target)
+					return;
+				to = target->vfunction29(tPoint3(0.0f, 0.0f, 0.0f), false);
+			}
+			else
+				to = field_0xa0;
+			field_0x90->vfunction12(from, to, fScale);
+		}
+	}
 }
