@@ -230,6 +230,10 @@ expand:
 
 // HYPOTHESIS: walk the circular list starting at the saved cursor.
 // A block too small to split is removed whole. Otherwise use its tail.
+// HYPOTHESIS: not exact. When unlinking, the original forms &link before it
+// copies entry to block, and stores link through a second register (edi).
+// Tried without effect: integer reads, a named copy, a one-member struct.
+// A separate variable for the new cursor scores lower.
 // FUNCTION: STARFLEETOP 0x00730660
 char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flags)
 {
@@ -252,12 +256,12 @@ char *__fastcall fn_00730660(char *page, unsigned short size, unsigned long flag
 	char *block;
 	if (left < *(unsigned short *)(page + 0x14))
 	{
+		char *&link = *(char **)(entry + 2);
 		block = entry;
-		char **link = (char **)(block + 2);
-		entry = *link;
-		*(char **)(*(char **)(block + 6) + 2) = *link;
-		*(char **)(*(char **)(block + 2) + 6) = *(char **)(block + 6);
-		*block |= 1;
+		entry = link;
+		*(char **)(*(char **)(block + 6) + 2) = link;
+		*(char **)(link + 6) = *(char **)(block + 6);
+		*(unsigned short *)block |= 1;
 		size = *(unsigned short *)block & 0xfffc;
 		block[size] |= 2;
 	}
@@ -543,12 +547,7 @@ unsigned short __fastcall fn_00730c80(char **result, char *block, unsigned long 
 			return (unsigned short)(size < old ? size : old);
 		}
 	default:
-		if (result)
-		{
-			*result = 0;
-			return 0;
-		}
-		return 1;
+		return result ? *result = 0, 0 : 1;
 	}
 	return 0;
 }
