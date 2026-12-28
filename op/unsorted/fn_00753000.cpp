@@ -110,3 +110,50 @@ template<> const std::codecvt<unsigned short, char, int>& use_facet(const std::l
 	return *static_cast<const std::codecvt<unsigned short, char, int>*>(facet);
 }
 }
+
+#include <istream>
+#include "unsorted/fn_00405f77_assign.h"
+
+// HYPOTHESIS: wide counterpart of the locale token matcher at 0x0040619c.
+// A token begins at each copy of the leading delimiter. Remember rejected
+// lengths in one byte per token so later passes can skip those prefixes.
+// FUNCTION: STARFLEETOP 0x00753413
+template<class Character, class Cursor>
+int fn_00753413(Cursor& first, Cursor& last, size_t count, const Character* text)
+{
+	for (size_t p = 0; text[p]; ++p)
+		if (text[p] == text[0])
+			++count;
+	std::string skip(count, '\0');
+	int answer = -2;
+	for (size_t pos = 1; ; ++pos, ++first, answer = -1)
+	{
+		bool prefix = false;
+		size_t offset = 0;
+		for (size_t index = 0; index < count; ++index)
+		{
+			while (text[offset] && text[offset] != text[0])
+				++offset;
+			if (skip[index])
+				offset += skip[index];
+			else
+			{
+				offset += pos;
+				if (text[offset] == text[0] || !text[offset])
+				{
+					skip[index] = (char)(pos < 127 ? pos : 127);
+					answer = index;
+				}
+				else if (first == last || text[offset] != *first)
+					skip[index] = (char)(pos < 127 ? pos : 127);
+				else
+					prefix = true;
+			}
+		}
+		if (!prefix || first == last)
+			break;
+	}
+	return answer;
+}
+template int fn_00753413<unsigned short, std::istreambuf_iterator<unsigned short> >(
+	std::istreambuf_iterator<unsigned short>&, std::istreambuf_iterator<unsigned short>&, size_t, const unsigned short*);
