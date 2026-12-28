@@ -3,7 +3,9 @@
 // Evidence:  assert-path (the original's assertion strings name this file)
 // Profile:   sdk-release (harness/units.json)
 
+#include <map>
 #include <string>
+#include "unsorted/tStats.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -50,6 +52,10 @@ template<>
 // FUNCTION: STARFLEETOP 0x00712cd0
 // FUNCTION: STARFLEETOP 0x00712bf0
 std::string g_00c7fd20 = ".64";
+
+// HYPOTHESIS: the map of shared memory blocks by name; its name is not known.
+// FUNCTION: STARFLEETOP 0x00712d50
+std::map<std::string, tStats::tSharedMemoryInfo*> g_00c7fd08;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00712d80 is not defined in a unit yet.
 void fn_00712d80();

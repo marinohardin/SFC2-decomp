@@ -10,6 +10,7 @@
 #include "unsorted/fn_00429a18_guard.h"
 #include "unsorted/nSwitch__tUniqueName.h"
 #include "unsorted/fn_0074d8ad_Object.h"
+#include "unsorted/fn_0074d41f_Object.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -110,6 +111,10 @@ std::ostream& __cdecl fn_00716040( std::ostream& stream, int32u* address )
 	}
 	return stream;
 }
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fd95; its name is not known.
+// FUNCTION: STARFLEETOP 0x00716190
+fn_0074d41f_Object g_00c7fd95;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007161b0 is not defined in a unit yet.
 void fn_007161b0();
