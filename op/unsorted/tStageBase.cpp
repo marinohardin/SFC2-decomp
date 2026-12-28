@@ -6,6 +6,7 @@
 #include <string.h>
 #include "unsorted/tEvtMgr.h"
 #include "unsorted/tSurface.h"
+#define TBLTPART_FURTHER_VIRTUALS	// MATCH-ONLY: 0x00693a00 calls three of them
 #include "unsorted/tTigerQ3BltPart.h"
 
 // HYPOTHESIS: the owner's class and layout are not recovered; +0x14 points at a record whose
@@ -88,6 +89,73 @@ void tStageBase::fn_006939b0()
 		vfunction31( &event );
 		g_00c69828.vfunction4( (fn_006932f0_Event *)&event );
 	}
+}
+
+// HYPOTHESIS: an entry of the list of dirty rectangles, as unsorted/fn_00694000.cpp has it.
+struct fn_00693a00_Entry
+{
+	fn_00693a00_Entry *next;
+	fn_00693a00_Entry **link;
+	tRect rect;
+};
+
+// HYPOTHESIS: two places differ: the original has a second copy of the last part call (vfunction14)
+// where the part is cached already, and takes off the top before the height for the flipped y.
+// FUNCTION: STARFLEETOP 0x00693a00
+void tStageBase::fn_00693a00( bool all )
+{
+	if ( field_47c )
+	{
+		all = true;
+		if ( field_480 )
+			( (tObjBase *)field_480 )->vfunction8( 0 );
+	}
+	else if ( ( (fn_006942d0_owner *)&m464 )->fn_006942f0() )
+	{
+		for ( fn_00693a00_Entry *entry = (fn_00693a00_Entry *)m464.field_0C; entry != 0; entry = entry->next )
+		{
+			tRect *area = &entry->rect;
+			tObjBase *back = (tObjBase *)field_474;
+			if ( back && area->mIntersects( &back->field_34 ) )
+				back->vfunction8( area );
+			for ( tObjBase *child = field_28; child != 0; child = child->field_08 )
+			{
+				if ( ( child->field_40 & 1 ) && area->mIntersects( &child->field_34 ) )
+					child->vfunction8( area );
+			}
+		}
+	}
+	else if ( !all )
+		goto done;
+
+	{
+		BindPart( tBltPart )->vfunction12();
+		char flip =BindPart( tBltPart )->get_field_0d();
+		if ( all )
+		{
+			const tRect &area = ( *(tSurface **)field_60 )->field_64;
+			BindPart( tBltPart )->vfunction13(area.left, area.top, area.mWidth(), area.mHeight(), area.left, area.top );
+		}
+		else
+		{
+			int stageHeight = ( *(tSurface **)field_60 )->field_64.mHeight();
+			for ( fn_00693a00_Entry *entry = (fn_00693a00_Entry *)m464.field_0C; entry != 0; entry = entry->next )
+			{
+				int top = entry->rect.top;
+				int extent = entry->rect.bottom - top;
+				int height = extent >= 0 ? extent : 0;
+				int y;
+				if ( flip )
+					y = stageHeight - top - height;
+				else
+					y = top;
+				BindPart( tBltPart )->vfunction13(entry->rect.left, entry->rect.top, entry->rect.mWidth(), height, entry->rect.left, y );
+			}
+		}
+		BindPart( tBltPart )->vfunction14();
+	}
+done:
+	( (fn_006942d0_owner *)&m464 )->fn_006942d0();
 }
 
 // FUNCTION: STARFLEETOP 0x00693e90
