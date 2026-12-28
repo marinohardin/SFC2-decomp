@@ -236,3 +236,474 @@ int fn_006bbd10(void **connection, const char *email, int blocking, void *callba
 	fn_0073a510((char *)data + 0x47);
 	return fn_006bbb40(connection, data, blocking, callback, param);
 }
+
+int fn_006bea90(void **connection, void *buffer, int value);
+int fn_006bebe0(void **connection, SOCKET socket, void *buffer, int *closed, int flag, const char *tag);
+int fn_006beac0(void **connection, SOCKET socket, void *buffer, int *count, int *closed, const char *tag);
+void fn_006bf550(int milliseconds);
+int fn_006ba780(void **connection, const char *text, int flag);
+int fn_006ba9e0(void **connection, const char *text, int *offset, char *key, char *value);
+int fn_006ba840(void **connection, const char *text, const char *key, char *value, int size);
+int fn_006bfc20(void **connection, void *callback, void *param, void *data, fn_006bf930_request *request, int type);
+
+// HYPOTHESIS: the records the search callbacks receive, laid out from the stores below.
+struct fn_006bbda0_match
+{
+	int id;
+	char nick[31];
+	char first[31];
+	char last[31];
+	char email[51];
+};
+
+struct fn_006bbda0_search
+{
+	int result;
+	int count;
+	int more;
+	fn_006bbda0_match *matches;
+};
+
+struct fn_006bbda0_valid
+{
+	int result;
+	char email[51];
+	int valid;
+};
+
+struct fn_006bbda0_nicks
+{
+	int result;
+	char email[51];
+	int count;
+	char **nicks;
+};
+
+struct fn_006bbda0_player
+{
+	int id;
+	char nick[31];
+	char status[256];
+};
+
+struct fn_006bbda0_players
+{
+	int result;
+	int product;
+	int count;
+	fn_006bbda0_player *players;
+};
+
+struct fn_006bbda0_profile
+{
+	int result;
+	int id;
+};
+
+// FUNCTION: STARFLEETOP 0x006bbda0
+int fn_006bbda0(void **connection, fn_006bf930_request *request)
+{
+	char *state = (char *)*connection;
+	int *data = (int *)((int *)request)[1];
+	int blocking = ((int *)request)[2] != 0;
+	void *buffer = data + 6;
+	int result;
+	int offset;
+	int closed;
+	int status;
+	int count;
+	char key[512];
+	char value[512];
+
+	do {
+		result = fn_006bebe0(connection, data[1], buffer, &closed, 1, "SM");
+		if (result)
+			return result;
+		if (((int *)request)[5] == 1) {
+			result = fn_006ba8b0(connection, data[1], &status);
+			if (result)
+				return result;
+			if (status == 4) {
+				fn_006baa90(connection, 0xd01, "Could not connect to the search manager.");
+				fn_006bfbb0(connection, 4, 0);
+				return 4;
+			}
+			if (status == 3) {
+				if (data[0] == 1) {
+					fn_006bea60(connection, buffer, "\\search\\");
+					fn_006bea60(connection, buffer, "\\sesskey\\");
+					fn_006bea90(connection, buffer, *(int *)(state + 0x180));
+					fn_006bea60(connection, buffer, "\\profileid\\");
+					fn_006bea90(connection, buffer, *(int *)(state + 0x188));
+					if (((char *)data)[0x28]) {
+						fn_006bea60(connection, buffer, "\\nick\\");
+						fn_006bea60(connection, buffer, (char *)data + 0x28);
+					}
+					if (((char *)data)[0x47]) {
+						fn_006bea60(connection, buffer, "\\email\\");
+						fn_006bea60(connection, buffer, (char *)data + 0x47);
+					}
+					if (((char *)data)[0x7a]) {
+						fn_006bea60(connection, buffer, "\\firstname\\");
+						fn_006bea60(connection, buffer, (char *)data + 0x7a);
+					}
+					if (((char *)data)[0x99]) {
+						fn_006bea60(connection, buffer, "\\lastname\\");
+						fn_006bea60(connection, buffer, (char *)data + 0x99);
+					}
+					if (data[0xd8 / 4]) {
+						fn_006bea60(connection, buffer, "\\icquin\\");
+						fn_006bea90(connection, buffer, data[0xd8 / 4]);
+					}
+					if (data[0xdc / 4] > 0) {
+						fn_006bea60(connection, buffer, "\\skip\\");
+						fn_006bea90(connection, buffer, data[0xdc / 4]);
+					}
+				}
+				else if (data[0] == 2) {
+					fn_006bea60(connection, buffer, "\\valid\\");
+					fn_006bea60(connection, buffer, "\\email\\");
+					fn_006bea60(connection, buffer, (char *)data + 0x47);
+				}
+				else if (data[0] == 3) {
+					fn_006bea60(connection, buffer, "\\nicks\\");
+					fn_006bea60(connection, buffer, "\\email\\");
+					fn_006bea60(connection, buffer, (char *)data + 0x47);
+					fn_006bea60(connection, buffer, "\\pass\\");
+					fn_006bea60(connection, buffer, (char *)data + 0xb8);
+				}
+				else if (data[0] == 4) {
+					fn_006bea60(connection, buffer, "\\pmatch\\");
+					fn_006bea60(connection, buffer, "\\sesskey\\");
+					fn_006bea90(connection, buffer, *(int *)(state + 0x180));
+					fn_006bea60(connection, buffer, "\\profileid\\");
+					fn_006bea90(connection, buffer, *(int *)(state + 0x188));
+					fn_006bea60(connection, buffer, "\\productid\\");
+					fn_006bea90(connection, buffer, data[0xe0 / 4]);
+				}
+				else if (data[0] == 5) {
+					fn_006bea60(connection, buffer, "\\check\\");
+					fn_006bea60(connection, buffer, "\\nick\\");
+					fn_006bea60(connection, buffer, (char *)data + 0x28);
+					fn_006bea60(connection, buffer, "\\email\\");
+					fn_006bea60(connection, buffer, (char *)data + 0x47);
+					fn_006bea60(connection, buffer, "\\pass\\");
+					fn_006bea60(connection, buffer, (char *)data + 0xb8);
+				}
+				else if (data[0] == 6) {
+					fn_006bea60(connection, buffer, "\\newuser\\");
+					fn_006bea60(connection, buffer, "\\nick\\");
+					fn_006bea60(connection, buffer, (char *)data + 0x28);
+					fn_006bea60(connection, buffer, "\\email\\");
+					fn_006bea60(connection, buffer, (char *)data + 0x47);
+					fn_006bea60(connection, buffer, "\\pass\\");
+					fn_006bea60(connection, buffer, (char *)data + 0xb8);
+				}
+				fn_006bea60(connection, buffer, "\\final\\");
+				((int *)request)[5] = 4;
+			}
+		}
+		else if (((int *)request)[5] == 4) {
+			result = fn_006beac0(connection, data[1], data + 2, &count, &closed, "SM");
+			if (result) {
+				if (result == 3) {
+					fn_006baa90(connection, 0xd01, "There was an error reading from the server.");
+					fn_006bfbb0(connection, 3, 0);
+					return 3;
+				}
+				return result;
+			}
+			if (strstr((char *)data[2], "\\final\\")) {
+	offset = 0;
+	((int *)request)[5] = 5;
+	if (fn_006ba780(connection, (char *)data[2], 1)) {
+		data[0xe8 / 4] = 1;
+		return 4;
+	}
+	if (data[0] == 1) {
+		fn_006bbda0_search arg;
+		fn_006bbda0_match *match;
+		arg.result = 0;
+		arg.count = 0;
+		arg.matches = 0;
+		arg.more = 0x601;
+		for (;;) {
+			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+			if (result)
+				return result;
+			if (!strcmp(key, "bsrdone"))
+				break;
+			if (strcmp(key, "bsr")) {
+				fn_006baa90(connection, 1, "Error reading from the search server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			arg.count++;
+			arg.matches = (fn_006bbda0_match *)realloc(arg.matches, arg.count * sizeof(fn_006bbda0_match));
+			if (!arg.matches) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			match = &arg.matches[arg.count - 1];
+			memset(match, 0, sizeof(fn_006bbda0_match));
+			match->id = atoi(value);
+			for (;;) {
+				int previous = offset;
+				result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+				if (result)
+					return result;
+				if (!strcmp(key, "nick"))
+					fn_006ba750(match->nick, value, 31);
+				else if (!strcmp(key, "firstname"))
+					fn_006ba750(match->first, value, 31);
+				else if (!strcmp(key, "lastname"))
+					fn_006ba750(match->last, value, 31);
+				else if (!strcmp(key, "email"))
+					fn_006ba750(match->email, value, 51);
+				else if (!strcmp(key, "bsr") || !strcmp(key, "bsrdone")) {
+					offset = previous;
+					break;
+				}
+			}
+		}
+		result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+		if (result)
+			return result;
+		if (!strcmp(key, "more") && strcmp(value, "0"))
+			arg.more = 0x600;
+		int more = arg.more;
+		void *callback = (void *)((int *)request)[3];
+		void *param = (void *)((int *)request)[4];
+		if (callback)
+			((void (*)(void **, void *, void *))callback)(connection, &arg, param);
+		if (more == 0x600 && arg.more == 0x600) {
+			result = fn_006bbbb0(connection, (char *)data + 0x28, (char *)data + 0x47,
+				(char *)data + 0x7a, (char *)data + 0x99, data[0xd8 / 4],
+				data[0xdc / 4] + arg.count, ((int *)request)[2],
+				(void *)((int *)request)[3], (void *)((int *)request)[4]);
+			if (result)
+				return result;
+		}
+		free(arg.matches);
+	}
+	else if (data[0] == 2) {
+		void *callback = (void *)((int *)request)[3];
+		void *param = (void *)((int *)request)[4];
+		if (callback) {
+			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+			if (result)
+				return result;
+			if (strcmp(key, "vr")) {
+				fn_006baa90(connection, 1, "Error reading from the search server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			fn_006bbda0_valid *arg = (fn_006bbda0_valid *)malloc(sizeof(fn_006bbda0_valid));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->result = 0;
+			strcpy(arg->email, (char *)data + 0x47);
+			if (value[0] == '0')
+				arg->valid = 0;
+			else
+				arg->valid = 1;
+			result = fn_006bfc20(connection, callback, param, arg, request, 0);
+			if (result)
+				return result;
+		}
+	}
+	else if (data[0] == 3) {
+		void *callback = (void *)((int *)request)[3];
+		void *param = (void *)((int *)request)[4];
+		if (callback) {
+			fn_006bbda0_nicks *arg = (fn_006bbda0_nicks *)malloc(sizeof(fn_006bbda0_nicks));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->result = 0;
+			strcpy(arg->email, (char *)data + 0x47);
+			arg->count = 0;
+			arg->nicks = 0;
+			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+			if (result)
+				return result;
+			if (strcmp(key, "nr")) {
+				fn_006baa90(connection, 1, "Error reading from the search server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			for (;;) {
+				result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+				if (result)
+					return result;
+				if (!strcmp(key, "nick")) {
+					void *memory = realloc(arg->nicks, (arg->count + 1) * sizeof(char *));
+					if (!memory) {
+						fn_006baac0(connection, "Out of memory.");
+						return 1;
+					}
+					arg->nicks = (char **)memory;
+					memory = malloc(31);
+					if (!memory) {
+						fn_006baac0(connection, "Out of memory.");
+						return 1;
+					}
+					arg->nicks[arg->count] = (char *)memory;
+					fn_006ba750(arg->nicks[arg->count], value, 31);
+					arg->count++;
+				}
+				else if (!strcmp(key, "ndone"))
+					break;
+				else {
+					fn_006baa90(connection, 1, "Error reading from the search server.");
+					fn_006bfbb0(connection, 3, 1);
+					return 3;
+				}
+			}
+			result = fn_006bfc20(connection, callback, param, arg, request, 3);
+			if (result)
+				return result;
+		}
+	}
+	else if (data[0] == 4) {
+		void *callback = (void *)((int *)request)[3];
+		void *param = (void *)((int *)request)[4];
+		if (callback) {
+			fn_006bbda0_player *player;
+			fn_006bbda0_players *arg = (fn_006bbda0_players *)malloc(sizeof(fn_006bbda0_players));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->result = 0;
+			arg->product = data[0xe0 / 4];
+			arg->count = 0;
+			arg->players = 0;
+			for (;;) {
+				result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+				if (result)
+					return result;
+				if (!strcmp(key, "psrdone"))
+					break;
+				if (strcmp(key, "psr")) {
+					fn_006baa90(connection, 1, "Error reading from the search server.");
+					fn_006bfbb0(connection, 3, 1);
+					return 3;
+				}
+				arg->count++;
+				arg->players = (fn_006bbda0_player *)realloc(arg->players, arg->count * sizeof(fn_006bbda0_player));
+				if (!arg->players) {
+					fn_006baac0(connection, "Out of memory.");
+					return 1;
+				}
+				player = &arg->players[arg->count - 1];
+				memset(player, 0, sizeof(fn_006bbda0_player));
+				player->id = atoi(value);
+				for (;;) {
+					int previous = offset;
+					result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+					if (result)
+						return result;
+					if (!strcmp(key, "status"))
+						fn_006ba750(player->status, value, 256);
+					else if (!strcmp(key, "nick"))
+						fn_006ba750(player->nick, value, 31);
+					else if (!strcmp(key, "psr") || !strcmp(key, "psrdone")) {
+						offset = previous;
+						break;
+					}
+				}
+			}
+			result = fn_006bfc20(connection, callback, param, arg, request, 4);
+			if (result)
+				return result;
+		}
+	}
+	else if (data[0] == 5) {
+		void *callback = (void *)((int *)request)[3];
+		void *param = (void *)((int *)request)[4];
+		if (callback) {
+			int id;
+			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+			if (result)
+				return result;
+			if (strcmp(key, "cur")) {
+				fn_006baa90(connection, 1, "Error reading from the search server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			int code = atoi(value);
+			if (code) {
+				*(int *)(state + 0x3fc) = code;
+				id = 0;
+			}
+			else {
+				if (!fn_006ba840(connection, (char *)data[2], "\\pid\\", value, sizeof(value))) {
+					fn_006baa90(connection, 1, "Error reading from the search server.");
+					fn_006bfbb0(connection, 3, 1);
+					return 3;
+				}
+				id = atoi(value);
+			}
+			fn_006bbda0_profile *arg = (fn_006bbda0_profile *)malloc(sizeof(fn_006bbda0_profile));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->result = 0;
+			arg->id = id;
+			result = fn_006bfc20(connection, callback, param, arg, request, 0);
+			if (result)
+				return result;
+		}
+	}
+	else if (data[0] == 6) {
+		void *callback = (void *)((int *)request)[3];
+		void *param = (void *)((int *)request)[4];
+		if (callback) {
+			int id;
+			result = fn_006ba9e0(connection, (char *)data[2], &offset, key, value);
+			if (result)
+				return result;
+			if (strcmp(key, "nur")) {
+				fn_006baa90(connection, 1, "Error reading from the search server.");
+				fn_006bfbb0(connection, 3, 1);
+				return 3;
+			}
+			int code = atoi(value);
+			if (code)
+				*(int *)(state + 0x3fc) = code;
+			if (!fn_006ba840(connection, (char *)data[2], "\\pid\\", value, sizeof(value))) {
+				if (!code) {
+					fn_006baa90(connection, 1, "Error reading from the search server.");
+					fn_006bfbb0(connection, 3, 1);
+					return 3;
+				}
+				id = 0;
+			}
+			else
+				id = atoi(value);
+			fn_006bbda0_profile *arg = (fn_006bbda0_profile *)malloc(sizeof(fn_006bbda0_profile));
+			if (!arg) {
+				fn_006baac0(connection, "Out of memory.");
+				return 1;
+			}
+			arg->result = 0;
+			arg->id = id;
+			result = fn_006bfc20(connection, callback, param, arg, request, 0);
+			if (result)
+				return result;
+		}
+	}
+	data[0xe8 / 4] = 1;
+	blocking = 0;
+			}
+		}
+		if (blocking)
+			fn_006bf550(10);
+	} while (blocking);
+	return 0;
+}
