@@ -146,11 +146,10 @@ WONAPI::SmartPtr< fn_006ef570_block > fn_006eedf0_owner::fn_006ef570( const void
 	if ( size < 4 )
 		return 0;
 
-	int pos = 0;
-	int blocks = fn_006e4fe0( *(const int*)( (const char*)data + pos ) );
-	pos += 4;
-	size -= 4;
-	if ( size <blocks * self->m_0x19c * 2 - 4 )
+	int blocks = *(const int*)data;
+	blocks = fn_006e4fe0( blocks );
+	int pos = 4;
+	if ( size - 4 < blocks * self->m_0x19c * 2 - 4 )
 		return 0;
 
 	std::basic_string<char> first( self->m_0x19c, 0 );
