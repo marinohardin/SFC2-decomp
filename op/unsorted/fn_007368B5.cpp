@@ -250,3 +250,16 @@ extern "C" int __cdecl fflush(FILE* stream)
 	fn_0073aa41(stream);
 	return result;
 }
+
+int fn_0073c984(int fd);
+
+// HYPOTHESIS: the extra flush at 0x4000 commits the stream's descriptor.
+// FUNCTION: STARFLEETOP 0x00736cf2
+int fn_00736cf2(FILE* stream)
+{
+	if (fn_00736d20(stream))
+		return EOF;
+	if (stream->_flag & 0x4000)
+		return fn_0073c984(stream->_file) ? EOF : 0;
+	return 0;
+}
