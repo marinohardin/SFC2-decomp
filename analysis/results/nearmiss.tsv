@@ -318,13 +318,11 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006aa0e0	tView3DExt::vfunction65	unsorted/tView3DExt.cpp	order	84.412	11	0	
 0x006b1230	tSWView3D::vfunction100	unsorted/fn_006B1000.cpp	structural	19.351	788	0	
 0x006b1660	tSWView3D::vfunction99	unsorted/fn_006B1000.cpp	structural	16.489	1233	0	
-0x006ba840	FUN_006ba840	unsorted/fn_006BA000.cpp	structural	84.286	16	0	
-0x006ba9e0	FUN_006ba9e0	unsorted/fn_006BA000.cpp	structural	47.067	50	0	
-0x006bab30	FUN_006bab30	unsorted/fn_006BA000.cpp	structural	97.143	4	0	
-0x006bd330	FUN_006bd330	unsorted/fn_006BD000.cpp	structural	96.413	30	0	
+0x006b6080	FUN_006b6080	unsorted/fn_006B6000.cpp	structural	99.177	48	0	
+0x006bd280	FUN_006bd280	unsorted/fn_006BD000.cpp	structural	70.882	31	0	
 0x006bdc80	FUN_006bdc80	unsorted/fn_006BD000.cpp	structural	99.486	14	0	
-0x006bdec0	FUN_006bdec0	unsorted/fn_006BD000.cpp	structural	93.125	3	0	
 0x006c2120	FUN_006c2120	unsorted/fn_006C2000.cpp	structural	99.178	1	0	
+0x006c2f60	FUN_006c2f60	unsorted/fn_006C2000.cpp	structural	61.705	19	0	
 0x006c5430	FUN_006c5430	unsorted/fn_006C5000.cpp	structural	88.514	8	0	
 0x006c5b80	FUN_006c5b80	unsorted/fn_006C5000.cpp	order	94.872	2	0	
 0x006cd990	FUN_006cd990	unsorted/fn_006CD000.cpp	order	99.870	2	0	
@@ -346,32 +344,21 @@ address	name	unit	label	score	differing	wrong_refs	waits
 0x006d7a50	FUN_006d7a50	unsorted/fn_006D7000.cpp	reference-only	99.972	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
 0x006d7c70	FUN_006d7c70	unsorted/fn_006D7000.cpp	structural	93.467	18	0	
 0x006d85d0	FUN_006d85d0	unsorted/fn_006D8000.cpp	reference-only	99.938	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
-0x006d86d0	FUN_006d86d0	unsorted/fn_006D8000.cpp	structural	97.836	33	0	
+0x006d86d0	FUN_006d86d0	unsorted/fn_006D8000.cpp	reference-only	99.980	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
 0x006d89e0	FUN_006d89e0	unsorted/fn_006D8000.cpp	reference-only	99.964	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
-0x006d9740	FUN_006d9740	unsorted/fn_006D9000.cpp	structural	51.862	81	0	
-0x006da080	FUN_006da080	unsorted/fn_006DA000.cpp	structural	98.646	3	0	
 0x006da560	FUN_006da560	unsorted/fn_006DA000.cpp	reference-only	99.918	2	2	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
-0x006db9e0	FUN_006db9e0	unsorted/fn_006DB000.cpp	order	98.305	2	0	
-0x006dbde0	FUN_006dbde0	unsorted/fn_006DB000.cpp	order	98.086	4	0	
-0x006dc010	FUN_006dc010	unsorted/fn_006DC000.cpp	order	96.078	2	0	
+0x006ded20	FUN_006ded20	unsorted/fn_006DE000.cpp	structural	99.548	2	0	
 0x006dfe50	FUN_006dfe50	unsorted/fn_006DF000.cpp	structural	88.864	10	0	
 0x006e05d0	FUN_006e05d0	unsorted/fn_006E0000.cpp	registers	99.717	6	0	
-0x006e0fd0	FUN_006e0fd0	unsorted/fn_006E0000.cpp	structural	87.837	37	0	
-0x006e1160	FUN_006e1160	unsorted/fn_006E1000.cpp	structural	72.703	65	0	
+0x006e0fd0	FUN_006e0fd0	unsorted/fn_006E0000.cpp	structural	89.225	27	0	
 0x006e1680	FUN_006e1680	unsorted/fn_006E1000.cpp	structural	94.545	2	0	
-0x006e1a20	FUN_006e1a20	unsorted/fn_006E1000.cpp	structural	69.185	42	0	
-0x006e1f90	FUN_006e1f90	unsorted/fn_006E1000.cpp	structural	32.814	274	0	
+0x006e16e0	FUN_006e16e0	unsorted/fn_006E1000.cpp	reference-only	99.167	1	1	
 0x006e3000	FUN_006e3000	unsorted/fn_006E3000.cpp	registers	99.813	5	0	
 0x006e3440	FUN_006e3440	unsorted/fn_006E3000.cpp	reference-only	99.750	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
 0x006e38a0	FUN_006e38a0	unsorted/fn_006E3000.cpp	stack	99.812	21	0	
 0x006e3f40	FUN_006e3f40	unsorted/fn_006E3000.cpp	structural	19.920	435	0	
 0x006e5790	FUN_006e5790	unsorted/fn_006E5000.cpp	reference-only	99.930	1	1	evidence: the source names the table's symbol at 0x006e33f0 and the scorer knows it elsewhere
-0x006e5e90	FUN_006e5e90	unsorted/fn_006E5000.cpp	structural	87.584	30	0	
-0x006e7910	FUN_006e7910	unsorted/fn_006E7000.cpp	reference-only	99.930	2	2	
-0x006e7fa0	FUN_006e7fa0	unsorted/fn_006E7E90.cpp	order	95.604	4	0	
-0x006eb310	FUN_006eb310	unsorted/fn_006EB000.cpp	structural	96.863	2	0	
-0x006eb7d0	FUN_006eb7d0	unsorted/fn_006EB000.cpp	structural	63.253	77	0	
-0x006ebc80	FUN_006ebc80	unsorted/fn_006EB000.cpp	structural	92.175	32	0	
+0x006e9b60	FUN_006e9b60	unsorted/fn_006E9000.cpp	structural	52.955	349	0	
 0x006ee2e0	FUN_006ee2e0	unsorted/fn_006EE000.cpp	order	97.895	2	0	
 0x006ee740	FUN_006ee740	unsorted/fn_006EE000.cpp	structural	88.219	79	0	
 0x006f0280	FUN_006f0280	unsorted/fn_006F0000.cpp	order	95.402	4	0	
