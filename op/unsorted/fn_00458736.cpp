@@ -228,7 +228,7 @@ extern c_008cc580 *g_008cc580;
 extern fn_0045d3ad_Object g_0090bed8;
 extern tScrollText_Base *g_0096908c;
 
-void fn_00459a48();
+void fn_00459a48(int command);
 void fn_00459a74(int command);
 void fn_004cbdae(const char *spec, int index, const char *name, const tString &value, tString &result);
 tGameState *fn_0046a59a();
@@ -286,8 +286,8 @@ int fn_004587a5_Object::fn_00458b0c()
 		{
 			tNetMsg_Header header;
 			buffer += header.mStreamFrom(buffer);
-			// MATCH-ONLY: 0x00459a48 is claimed without a parameter; here it gets the command.
-			((void (*)(int))fn_00459a48)((char)header.field_10);
+
+			fn_00459a48((char)header.field_10);
 			fn_00459a74((char)header.field_10);
 
 			if (!m10[0])

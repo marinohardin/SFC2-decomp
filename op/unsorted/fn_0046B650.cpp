@@ -433,10 +433,10 @@ tPoint fn_0046b6ac_Object::fn_0046bdbf( int column, int row )
 	return point;
 }
 
-// HYPOTHESIS: a free __stdcall function: it takes four stack arguments, loads ecx from the first
-// for each call and the symbol table gives no class. It draws the four edges of the rectangle.
+// A member that does not use this: 0x0046bf4d and 0x0046c0bd load their own this into ecx for the
+// call. It draws the four edges of the rectangle.
 // FUNCTION: STARFLEETOP 0x0046beca
-void __stdcall fn_0046beca( tSurface* surface, const tRect* clip, int color, const tRect* rect )
+void fn_0046b6ac_Object::fn_0046beca( tSurface* surface, const tRect* clip, int color, const tRect* rect )
 {
 	surface->fn_006757f0( color, rect->left, rect->top, rect->right, rect->top, 1, clip );
 	surface->fn_006757f0( color, rect->right, rect->top, rect->right, rect->bottom, 1, clip );
@@ -444,7 +444,7 @@ void __stdcall fn_0046beca( tSurface* surface, const tRect* clip, int color, con
 	surface->fn_006757f0( color, rect->left, rect->top, rect->left, rect->bottom, 1, clip );
 }
 
-#include "unsorted/fn_0046beca_call.h"
+
 
 // HYPOTHESIS: a member of the class of 0x0046b6ac, from its use of m12 and m4c. It fills the
 // rectangle, draws its frame and joins it to the edges of m12 with four lines that grow with m4c.
@@ -454,9 +454,7 @@ void fn_0046b6ac_Object::fn_0046bf4d( tSurface* surface, const tRect* clip, int 
 {
 	const tRect* rect = (const tRect*)param3;
 	surface->fn_006755b0( 0, rect, clip, 0, 1, 0 );
-	fn_0046beca_call frame;
-	frame.plain = fn_0046beca;
-	(this->*frame.member)( surface, clip, 0x7fff, rect );
+	fn_0046beca( surface, clip, 0x7fff, rect );
 	if ( m4c ) {
 		int x = ( rect->left + rect->right ) / 2;
 		int y = ( rect->top + rect->bottom ) / 2;

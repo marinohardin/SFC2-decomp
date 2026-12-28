@@ -40,9 +40,9 @@ float tPhysicalEntity::vfunction55()
 }
 
 // FUNCTION: STARFLEETOP 0x00410612
-void tPhysicalEntity::vfunction56(float aX, float aY, float aZ)
+void tPhysicalEntity::vfunction56(tPoint3 aPoint)
 {
-	field_0x198.mSet(aX, aY, aZ);
+	field_0x198 = aPoint;
 }
 
 // FUNCTION: STARFLEETOP 0x0041062f

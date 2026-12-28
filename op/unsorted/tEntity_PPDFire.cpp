@@ -183,10 +183,10 @@ void tEntity_PPDFire::vfunction3()
 				if (g_008e1060.fn_004235fa(shooter->fID))
 				{
 					unsigned seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;
-					// MATCH-ONLY: slot 26 called through the vftable with an int as its last argument, the
-					// member at +0x1d8 pushed whole; tPhysicalEntity::vfunction27 declares a char there.
-					typedef void (tPhysicalEntity::*tSlot26)(int, short, unsigned, int, int);
-					(target->*(*(tSlot26 **)target)[26])(field_0x1c4, direction, centre, seed, field_0x1d8);
+
+
+
+					target->vfunction27(field_0x1c4, direction, centre, seed, field_0x1d8);
 					if (side > 0.0f)
 					{
 						seed = (g_0090be68.mQuickGet() << 16) + g_0090be68.mQuickGet() & 0x7fffffff;

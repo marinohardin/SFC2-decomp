@@ -8,12 +8,13 @@
 #include "unsorted/tVisObject.h"
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tA3WeaponButton.h"
-#include "unsorted/t_004ce194.h"
 #include "unsorted/tValueI.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "Tiger/tFormatStr.h"
 #include <string.h>
+#include <time.h>	// MATCH-ONLY: this and the next are not used; they set the order of two sums in 0x004cd739
+#include <float.h>
 
 class fn_004d3609_record;
 class fn_004d3ef7_object;
@@ -382,7 +383,7 @@ void tShipUI::fn_004cd739()
 		int i;
 		for( i = 0; i < 0x36; i++ )
 		{
-			int count = (int)( (t_004ce194 *)this )->fn_004ce194( i );
+			int count = fn_004ce194( i );
 			if( count > 0 )
 			{
 				tFormatStr weapon;

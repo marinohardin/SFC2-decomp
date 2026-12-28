@@ -19,7 +19,7 @@ fn_004d3ef7_object *fn_004d3232( long arg1, long arg2, long arg3, long arg4, lon
 void fn_004d3306( long arg1 );
 void fn_004d3340( const char *arg1 );
 long fn_004d3551( long arg1, long arg2 );
-void fn_004d3564( const char *arg1, const char *arg2, int arg3 );
+long fn_004d3564( const char *arg1, const char *arg2, int arg3 );
 
 // HYPOTHESIS: the type, as fn_004D3143.cpp declares it.
 extern fn_004bf152_owner *g_0092df0c;

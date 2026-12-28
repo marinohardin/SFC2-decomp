@@ -155,8 +155,8 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		if (msg.field_6 == 1)
 		{
 			g_0084b47c->vfunction7(0x3a, fID);
-			// MATCH-ONLY: 0x00415628 is claimed with an int; the original pushes the short as it lies.
-			fn_00415628(*(int *)&msg.field_4, 0);
+
+			fn_00415628(msg.field_4, 0);
 			tIndividualShipSystem *first = (tIndividualShipSystem *)((tShipSystems *)field_ad4)->vfunction59();
 			tIndividualShipSystem *second = (tIndividualShipSystem *)((tShipSystems *)field_ad4)->vfunction60();
 			tIndividualShipSystem *third = (tIndividualShipSystem *)((tShipSystems *)field_ad4)->vfunction61();
@@ -605,8 +605,8 @@ void tEntityShip::vfunction7(tObject_0041018e_arg *param_1, int param_2)
 		if (((tShipSystems *)field_ad4)->vfunction44())
 			break;
 		msg.mStreamFrom((const unsigned char *)param_2);
-		// MATCH-ONLY: as in the kBreakDown case.
-		fn_00415628(*(int *)&msg.field_0x4, msg.field_0x6);
+
+		fn_00415628(msg.field_0x4, msg.field_0x6);
 		break;
 	}
 	case 0x19:

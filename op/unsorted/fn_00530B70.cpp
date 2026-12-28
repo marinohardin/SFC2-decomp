@@ -12,7 +12,7 @@ std::ostream& __cdecl fn_00404e8a( std::ostream& os, const std::string& str );	/
 template<> std::string std::stringstream::str() const;
 template<> std::string::size_type std::string::find_last_of( const char* _S, size_type _P, size_type _N ) const;
 
-#include "unsorted/fn_00530b70_owner.h"
+
 
 
 
@@ -20,7 +20,7 @@ template<> std::string::size_type std::string::find_last_of( const char* _S, siz
 
 
 // FUNCTION: STARFLEETOP 0x00530b70
-int fn_00530b70_owner::fn_00530b70()
+int fn_00530b70()
 {
 	return 0x80;
 }

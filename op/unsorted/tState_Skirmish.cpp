@@ -108,7 +108,7 @@ bool tState_Skirmish::vfunction2()
 		((tSkirmConnector *)field_0x1154)->fn_00482c4b();
 		((tSkirmConnector *)field_0x1154)->fn_00482e2a( 0, 0, tString( g_0084b3bc ) );
 		((tSkirmConnector *)field_0x1154)->fn_00482e9f( 0, 0, 3 );
-		((tState_Skirmish *)field_0x1154)->fn_00482ed3( 0, 0, 0 );
+		((tSkirmConnector *)field_0x1154)->fn_00482ed3( 0, 0, 0 );
 		((tSkirmConnector *)field_0x1154)->fn_00482f07( 0, 0, true );
 		if (field_0x1118 == "CustomSkmsh" || field_0x1118 == "CustomSkirmishADV")
 			((tSkirmConnector *)field_0x1154)->fn_004831f7();
@@ -178,12 +178,12 @@ void tState_Skirmish::fn_0047ff4e()
 	for (i = 0; i < 6; i++)
 	{
 		for (int j = 0; j < 3; j++)
-			((tState_Skirmish *)field_0x1154)->fn_00482ed3( i, j, -1 );
+			((tSkirmConnector *)field_0x1154)->fn_00482ed3( i, j, -1 );
 	}
-	((tState_Skirmish *)field_0x1154)->fn_00482ed3( 0, 0, 0 );
+	((tSkirmConnector *)field_0x1154)->fn_00482ed3( 0, 0, 0 );
 	field_0x10 = 0;
 	gObject_0092deb4->vfunction38( field_0x10 );
-	((tState_Skirmish *)field_0x1154)->fn_00482ed3( 1, 0, 1 );
+	((tSkirmConnector *)field_0x1154)->fn_00482ed3( 1, 0, 1 );
 	field_0x11c4[0] = 2;
 }
 

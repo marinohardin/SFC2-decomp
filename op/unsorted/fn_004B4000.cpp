@@ -447,7 +447,7 @@ void fn_004b550b_owner::fn_004b49d6()
 		else
 		{
 			sprintf( text, "officerbutton%d", fn_0046abb9() );
-			if ( ( (int (*)( const char *, const char *, int )) fn_004d3564 )( m_18, text, 1 ) == -1 )
+			if ( fn_004d3564( m_18, text, 1 ) == -1 )
 				fn_004d3564( m_18, "officerbutton800", 1 );
 			m_08 = new tHelmPanel;
 		}

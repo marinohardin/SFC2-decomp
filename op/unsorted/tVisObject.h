@@ -269,11 +269,8 @@ public:
 	// override (0x005e3fdd) calls it first with its own area.
 	virtual void vfunction8( const tRect *area );
 	// 0x0067cc70: sets the rectangle at +0x34 and tells the parent.
-#ifdef TOBJBASE_INT_AREA	// MATCH-ONLY: for 0x004c7732 alone, which sign-extends the four values to int before the call through this slot
+	// Its callers sign-extend the four values (0x004c7732, 0x0067d6a0, 0x006890e0), so they are ints.
 	virtual void vfunction9( int left, int top, int right, int bottom );
-#else
-	virtual void vfunction9( short left, short top, short right, short bottom );
-#endif
 	virtual int vfunction10();	// 0x0046c436
 	virtual bool vfunction11();	// +0x28: tControl's override (0x004c0942) returns a flag
 	virtual void vfunction12();	// +0x2c

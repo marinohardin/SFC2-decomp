@@ -78,7 +78,7 @@ bool tVarButtonGroup::fn_004b54ba()
 extern char g_00853180[];
 
 // FUNCTION: STARFLEETOP 0x004b54d6
-void fn_004b54d6()
+void fn_004b550b_owner::fn_004b54d6()
 {
 	fn_004d3306( (long)g_00853180 );
 }

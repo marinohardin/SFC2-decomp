@@ -149,12 +149,85 @@ void fn_004572d6_Object::fn_00457338(int param_1)
 }
 
 // FUNCTION: STARFLEETOP 0x00457841
-void __stdcall fn_00457841(const char *section, const char *key, int value)
+void fn_004572d6_Object::fn_00457841(const char *section, const char *key, int value)
 {
 	tString fileName(g_0090b600);
 	char text[256];
 	sprintf(text, "%i", value);
 	WritePrivateProfileString(section, key, text, fileName.mCharStr());
+}
+
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tShieldSystem.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tESG2.h"
+
+// Writes the ship's red alert settings to the INI file, to the section named after it.
+// FUNCTION: STARFLEETOP 0x004578b1
+void fn_004572d6_Object::fn_004578b1(int param_1)
+{
+	tString fileName(g_0090b600);
+	char section[64];
+	char key[64];
+
+	sprintf(section, "%s", ((tEntityShip *)field_0)->field_87d);
+	sprintf(key, "%s", "RedAlertOverride");
+	fn_00457841(section, key, 1);
+	sprintf(key, "%s", "RedAlertEnginePriority");
+	fn_00457841(section, key, field_8[0]);
+	sprintf(key, "%s", "RedAlertWeaponPriority");
+	fn_00457841(section, key, field_8[1]);
+	sprintf(key, "%s", "RedAlertShieldPriority");
+	fn_00457841(section, key, field_8[2]);
+	sprintf(key, "%s", "RedAlertTractorPriority");
+	fn_00457841(section, key, field_8[3]);
+	sprintf(key, "%s", "RedAlertEWPriority");
+	fn_00457841(section, key, field_8[4]);
+	((tEntityShip *)field_0)->field_ad4->vfunction93();
+	sprintf(key, "%s", "RedAlertShieldReinforcement");
+	fn_00457841(section, key, field_1c);
+	sprintf(key, "%s", "RedAlertShield1");
+	fn_00457841(section, key, field_20);
+	sprintf(key, "%s", "RedAlertShield2");
+	fn_00457841(section, key, field_21);
+	sprintf(key, "%s", "RedAlertShield3");
+	fn_00457841(section, key, field_22);
+	sprintf(key, "%s", "RedAlertShield4");
+	fn_00457841(section, key, field_23);
+	sprintf(key, "%s", "RedAlertShield5");
+	fn_00457841(section, key, field_24);
+	sprintf(key, "%s", "RedAlertShield6");
+	fn_00457841(section, key, field_25);
+	sprintf(key, "%s", "RedAlertECM");
+	fn_00457841(section, key, field_28);
+	sprintf(key, "%s", "RedAlertECCM");
+	fn_00457841(section, key, field_2c);
+	sprintf(key, "%s", "RedAlertSpeed");
+	fn_00457841(section, key, field_30);
+	for (int i = 1; i + 0x30 <= 0x3a; i++)
+	{
+		if (field_34[i - 1])
+		{
+			char text[64];
+			sprintf(key, "%s%i", "RedAlertWeapon", i);
+			sprintf(text, "%c", field_34[i - 1]);
+			WritePrivateProfileString(section, key, text, fileName.mCharStr());
+			sprintf(key, "%s%i", "RedAlertProjectileType", i);
+			sprintf(text, "%c", field_3f[i - 1]);
+			WritePrivateProfileString(section, key, text, fileName.mCharStr());
+		}
+		tBaseWeapon *weapon = (tBaseWeapon *)((tShipSystems *)((tEntityShip *)field_0)->field_ad4)->vfunction148(i + 0x30);
+		if (weapon && weapon->vfunction28())
+		{
+			sprintf(key, "%s", "RedAlertESGCap");
+			fn_00457841(section, key, field_50);
+			sprintf(key, "%s", "RedAlertESGRadius");
+			fn_00457841(section, key, field_54);
+		}
+	}
+	sprintf(key, "%s", "RedAlertPhaserCap");
+	fn_00457841(section, key, field_4c);
 }
 
 // HYPOTHESIS: the object slot 93 (offset 0x174) of the object at 0xad4 returns; only slot 107
@@ -220,12 +293,6 @@ bool fn_00457d02_Object::fn_00457d02()
 		return false;
 	return system->vfunction107();
 }
-
-#include "unsorted/tShipSystems.h"
-#include "unsorted/tShieldGroup.h"
-#include "unsorted/tShieldSystem.h"
-#include "unsorted/tSensorGroupSystem.h"
-#include "unsorted/tESG2.h"
 
 // Fills the record from the ship's systems: the officers, the shields, the sensors and a letter
 // for the state and the load of each of the first ten weapons.

@@ -66,6 +66,7 @@ public:
 	bool fn_004b4482();
 	void fn_004b49d6();
 	bool fn_004b52fe();
+	void fn_004b54d6();	// 0x004b5776 calls it on this object; it does not use it
 	void fn_004b54e2();
 	void fn_004b5623();
 	void fn_004b5737();

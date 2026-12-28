@@ -83,8 +83,6 @@ public:
 	virtual void vfunction22();					// slot 21, 0x004800f2
 	void fn_0047feb1();
 	void fn_0047ff4e();
-	// HYPOTHESIS: a method of the class of the object at 0x1154 (unknown); declared here until it is known.
-	void fn_00482ed3( int a, int b, int c );
 	void fn_0047ffe0();
 	// HYPOTHESIS: handles a control's id; the four after it are called on this object.
 	void fn_004817ef( int id );

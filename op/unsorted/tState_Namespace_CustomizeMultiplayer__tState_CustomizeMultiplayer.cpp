@@ -32,8 +32,8 @@ void fn_004cbd87( const char *spec, int index, tString &result );
 void fn_004d319b( long arg1, float arg2 );
 long fn_004d33a8( long arg1, long arg2 );
 void fn_004d318c( long arg1 );
-void fn_004d3416( long arg1 );
-void fn_004d342e( long arg1 );
+long fn_004d3416( long arg1 );
+long fn_004d342e( long arg1 );
 char fn_0046a713();
 char fn_0046a9f3();
 void fn_0046aa58();
@@ -144,7 +144,7 @@ inline tNetControlFlag NetControlFlag( bool (*function)() )
 }
 
 // MATCH-ONLY: 0x00433c7e is claimed with two ints; 0x00462150 pushes a 16-bit second argument.
-typedef void (tNetControl::*tNetControlSettings)( int, short );
+
 
 
 
@@ -268,12 +268,12 @@ void tState_CustomizeMultiplayer::vfunction3()
 		switch (msg.id)
 		{
 		case 0x10004:
-			// MATCH-ONLY: the claims at 0x004d3416 and 0x004d342e are declared void; their result is
-			// reached through a cast.
+
+
 			if (!fn_0046a9f3())
-				field_0x188 = ((long (*)( long ))fn_004d3416)( msg.id );
+				field_0x188 = fn_004d3416( msg.id );
 			else
-				field_0x188 = ((long (*)( long ))fn_004d342e)( msg.id );
+				field_0x188 = fn_004d342e( msg.id );
 			gObject_0090b730.fn_0060ca83( field_0x188 );
 			break;
 		case 0x10003:
@@ -443,7 +443,7 @@ void tState_CustomizeMultiplayer::fn_00462150( int param_1 )
 	if (g_008cc580->fn_vtbl_18( "Network", "HideBPVFromOthers", 0 ))
 		field_0x1a0.m_9 |= 2;
 	gNetControl.fn_00434042();
-	(gNetControl.*reinterpret_cast<tNetControlSettings>( &tNetControl::fn_00433c7e ))( (int)&field_0x1a0, field_0x10c );
+	gNetControl.fn_00433c7e( (int)&field_0x1a0, field_0x10c );
 	fn_00469e0c( g_00844650[2] );
 }
 

@@ -3,7 +3,6 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#define TOBJBASE_INT_AREA	// MATCH-ONLY: tObjBase::vfunction9 with int parameters, see tVisObject.h
 #include "unsorted/tQuickTipMgr_SFC.h"
 #include "unsorted/fn_004c59f9_Owner.h"
 

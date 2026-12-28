@@ -18,11 +18,11 @@ extern tEntityMgr g_008e1060;
 extern tObjBase *g_00916f78;
 void fn_004d33d4( long arg1, tString arg2 );
 
-// MATCH-ONLY: the original pushes both words without widening them, so the parameters of 0x0048e947
-// are short there; its claim spells them int. The cast keeps the claimed name.
-typedef void (tShuttleConversionEntry::*fn_0048e947_short)( short x, short y );
-#define FN_0048E947( entry, x, y ) \
-	((entry)->*(fn_0048e947_short)&tShuttleConversionEntry::fn_0048e947)( x, y )
+
+
+
+
+
 
 // Each of the first four blocks finds the bay's first unfinished conversion of one kind and makes,
 // keeps or deletes that kind's row; the next four delete the finished rows and place the others.
@@ -106,7 +106,7 @@ void tShuttleConversionPanel::fn_0048e372()
 			}
 			else if (m_18)
 			{
-				FN_0048E947((tShuttleConversionEntry *)m_18, m_48[row], m_40[row]);
+				((tShuttleConversionEntry *)m_18)->fn_0048e947( m_48[row], m_40[row]);
 				row++;
 			}
 			if (m_20 && ((tShuttleConversionEntry *)m_20)->fn_0048e98b())
@@ -116,7 +116,7 @@ void tShuttleConversionPanel::fn_0048e372()
 			}
 			else if (m_20)
 			{
-				FN_0048E947((tShuttleConversionEntry *)m_20, m_48[row], m_40[row]);
+				((tShuttleConversionEntry *)m_20)->fn_0048e947( m_48[row], m_40[row]);
 				row++;
 			}
 			if (m_1c && ((tShuttleConversionEntry *)m_1c)->fn_0048e98b())
@@ -126,7 +126,7 @@ void tShuttleConversionPanel::fn_0048e372()
 			}
 			else if (m_1c)
 			{
-				FN_0048E947((tShuttleConversionEntry *)m_1c, m_48[row], m_40[row]);
+				((tShuttleConversionEntry *)m_1c)->fn_0048e947( m_48[row], m_40[row]);
 				row++;
 			}
 			if (m_24 && ((tShuttleConversionEntry *)m_24)->fn_0048e98b())
@@ -136,7 +136,7 @@ void tShuttleConversionPanel::fn_0048e372()
 			}
 			else if (m_24)
 			{
-				FN_0048E947((tShuttleConversionEntry *)m_24, m_48[row], m_40[row]);
+				((tShuttleConversionEntry *)m_24)->fn_0048e947( m_48[row], m_40[row]);
 				row++;
 			}
 

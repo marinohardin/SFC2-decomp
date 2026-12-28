@@ -105,12 +105,12 @@ void tVisGroup::vfunction33( tRect *area )
 }
 
 // FUNCTION: STARFLEETOP 0x0048e947
-void tShuttleConversionEntry::fn_0048e947( int x, int y )
+void tShuttleConversionEntry::fn_0048e947( short x, short y )
 {
-	field_108 = (short)y;
-	field_10c = (short)x;
+	field_108 = y;
+	field_10c = x;
 	if ( field_f8 )
-		field_f8->vfunction7( (short)x + field_fc->field_3C.x, (short)y + field_fc->field_3C.y );
+		field_f8->vfunction7( x + field_fc->field_3C.x, y + field_fc->field_3C.y );
 }
 
 // FUNCTION: STARFLEETOP 0x0048e98b

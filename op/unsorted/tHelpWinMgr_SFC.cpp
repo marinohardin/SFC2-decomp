@@ -69,6 +69,35 @@ void tHelpWinMgr_SFC::fn_004c533a()
 // the frame through slot 4 in 0x004c5366 and removes it through slot 5 here.
 extern tObjBase *g_00c690d0;
 
+// HYPOTHESIS: shows the help text given, wrapped as a page, in the frame at a position.
+// FUNCTION: STARFLEETOP 0x004c54b5
+bool tHelpWinMgr_SFC::fn_004c54b5( const tString &text, int x, int y )
+{
+    if ( m0c )
+        fn_004c55d9();
+    if ( !m08 ) {
+        m08 = new tFrame( this );
+        if ( !m08 )
+            return false;
+    }
+    tString head( "<HTML><HEAD></HEAD><BODY><BR>" );
+    tString tail( "<BR></BODY></HTML>" );
+    tString page( head + text + tail );
+    bool shown = m08->fn_004c5af7( (int)page.mCharStr(), x, y );
+    if ( shown ) {
+        if ( g_00c690d0 ) {
+            g_00c690d0->vfunction5( m08 );
+            m0c = 1;
+        }
+        else {
+            delete m08;
+            m08 = 0;
+            shown = false;
+        }
+    }
+    return shown;
+}
+
 // FUNCTION: STARFLEETOP 0x004c55d9
 void tHelpWinMgr_SFC::fn_004c55d9()
 {

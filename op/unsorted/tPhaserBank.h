@@ -27,6 +27,13 @@ public:
     // HYPOTHESIS: the damage of a shot at the entity with the ID param_1, which 0x004e2cfb puts
     // in the create message; it passes 1 as param_2, whose type and meaning are not known.
     int fn_004e3598(int param_1, int param_2);
+    // The damage of a shot of each phaser type, by step and range; 0x004e3598 calls them on the
+    // bank, which they do not read.
+    int fn_004e3c0b(int row, int range);
+    int fn_004e3c5c(int row, int range);
+    int fn_004e3caa(int row, int range);
+    int fn_004e3cfb(int row, int range);
+    int fn_004e3d4c(int row, int range);
     virtual float vfunction79();
     virtual float vfunction109();
     virtual float vfunction110();

@@ -73,10 +73,8 @@ void tVisGroup::fn_0067d6a0( int a )
 	}
 	if ( r.left != field_34.right || r.top != field_34.bottom || r.right != field_34.left || r.bottom != field_34.top )
 	{
-		// MATCH-ONLY: slot 8 through the frame's declaration, whose parameters are ints: the call
-		// sign-extends the four shorts, which tObjBase::vfunction9 as declared does not give.
 		if ( (char) a )
-			( (tMapDisplay::tMapFrame*) (tObjBase*) this )->vfunction9( r.left, r.top, r.right, r.bottom );
+			vfunction9( r.left, r.top, r.right, r.bottom );
 		else
 		{
 			field_34 = r;

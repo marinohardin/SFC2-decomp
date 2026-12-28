@@ -167,7 +167,7 @@ public:
 	virtual void vfunction26(short a1, int a2, int a3, int a4, int a5);
 	// HYPOTHESIS: (source ID, direction, amount, seed, flags), from the tNetMsg_kDamage it
 	// fills; 0x00413448 passes (-1, 0, 10001, 0, 12).
-	virtual void vfunction27(int aID, short aDirection, unsigned aAmount, int aSeed, char aFlags);
+	virtual void vfunction27(int aID, short aDirection, unsigned aAmount, int aSeed, int aFlags);
 	// HYPOTHESIS: the flag 0x00413b34 takes, passed on unchanged, with its matrix returned;
 	// vfunction29 transforms a point by the result.
 	virtual tMatrix *vfunction28(bool aValue);
@@ -220,7 +220,7 @@ public:
 	virtual float vfunction55();
 	// HYPOTHESIS: sets the tPoint3 member at 0x198 from three coordinates; the original
 	// takes the member's address first, as an inlined tPoint3::mSet does.
-	virtual void vfunction56(float aX, float aY, float aZ);
+	virtual void vfunction56(tPoint3 aPoint);
 	// HYPOTHESIS: returns by value the tPoint3 member at 0x198 that vfunction56 sets; the
 	// original copies it through the hidden return pointer and returns that pointer.
 	virtual tPoint3 vfunction57();

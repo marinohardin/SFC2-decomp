@@ -7,7 +7,7 @@
 #include "unsorted/fn_0046bc50_Object.h"
 #include "unsorted/tSurface.h"
 
-#include "unsorted/fn_0046beca_call.h"
+
 
 
 // HYPOTHESIS: a member of the class of 0x0046b6ac: it calls 0x0046bf4d on the same object, then
@@ -30,9 +30,7 @@ void fn_0046b6ac_Object::fn_0046c0bd( tSurface* surface, const tRect* clip )
 		fn_0046bf4d( surface, clip, (int)&m34 );
 		m44 = m34;
 		((fn_0046bc50_Object*)this)->fn_0046bc72( 1, (int)surface, (int)clip );
-		fn_0046beca_call frame;
-		frame.plain = fn_0046beca;
-		(this->*frame.member)( surface, clip, 0x7fff, &m34 );
+		fn_0046beca( surface, clip, 0x7fff, &m34 );
 		fn_0046bcbc( surface, clip );
 		((fn_0046bc50_Object*)this)->fn_0046bc50( (int)surface, (int)clip );
 	}

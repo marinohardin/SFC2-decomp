@@ -81,7 +81,7 @@ void tNetControl::fn_00433c46()
 }
 
 // FUNCTION: STARFLEETOP 0x00433c7e
-void tNetControl::fn_00433c7e( int a, int b )
+void tNetControl::fn_00433c7e( int a, short b )
 {
 	field_8D00->fn_vtbl_2C( 0x20000000, &g_008f5b2c, b, a, 10 );
 }

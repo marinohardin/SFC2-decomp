@@ -54,7 +54,7 @@ class fn_004d3ef7_object;
 fn_004d3ef7_object* fn_004d3278( long arg1, long arg2, long arg3, long arg4, long arg5, long arg6, long arg7 );
 bool fn_004d31b2( long arg1, long arg2 );
 c_00468677_source* fn_004d3446( int id );
-void fn_004d3564( const char* psz1, const char* psz2, int n );
+long fn_004d3564( const char* psz1, const char* psz2, int n );
 bool fn_004d31ed( const char* name, int arg, void* p, int width, int height );
 void fn_004d35ac( tValueBase* value, const char* name );
 tValueBase* fn_004d35bf( const char* arg1, bool arg2 );

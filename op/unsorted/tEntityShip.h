@@ -394,6 +394,8 @@ public:
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
 	void fn_00428b63();
+	// 0x004288d1 calls it on itself for a tAngle; it does not read the object.
+	int fn_004290da(short param_1);
 	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
 	int fn_00428bda(int aID, int aTargetID);
 	// HYPOTHESIS: the same kind for a direction; 0x0051bccb hands the result to 0x0051a0b1.
@@ -526,7 +528,7 @@ public:
 	// HYPOTHESIS: returns aPoint (the original leaves it in eax on both paths).
 	tPoint3 *fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
-	void fn_00415628(int param_1, int param_2);
+	void fn_00415628(short param_1, int param_2);
 	void fn_0041563f(int param_1);
 	void fn_00415652(int param_1);
 	int fn_00415672(int param_1);

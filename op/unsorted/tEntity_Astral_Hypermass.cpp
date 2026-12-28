@@ -55,9 +55,6 @@ void tEntity_Astral_Hypermass::vfunction67(tEntity_Astral *aOther)
 		}
 		delta.mNormalize();
 		delta = delta * (g_0090bee0 * pull);
-		// HYPOTHESIS: slot 55 takes the point by value; the class declares its three floats.
-		// MATCH-ONLY: the call goes through the vtable by hand because of that declaration.
-		typedef void (tEntity_Astral::*tSlot55)(tPoint3);
-		(aOther->*(*(tSlot55 *)(*(void ***)aOther + 0xdc / 4)))(velocity + delta);
+		aOther->vfunction56(velocity + delta);
 	}
 }

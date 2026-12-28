@@ -102,11 +102,6 @@ tBrowser *fn_0068b3d0( tString page, tString name, tBrowser *browser )
 
 // MATCH-ONLY: inlined twice into 0x0068b7f0; written out there, the coordinates load as words
 // where the original extends them to int.
-static inline void fn_setArea( tBrowser *browser, int left, int top, int right, int bottom )
-{
-	browser->tObjBase::vfunction9( left, top, right, bottom );
-}
-
 // FUNCTION: STARFLEETOP 0x0068b7d0
 tPoint tRect::fn_0068b7d0() const
 {
@@ -118,9 +113,6 @@ tPoint tRect::fn_0068b7d0() const
 
 // HYPOTHESIS: the browser is the root object of the HTML parse; takes the parsed page, drops
 // the old one and takes the page's height.
-// HYPOTHESIS: tObjBase's slot 9 (0x0067cc70) takes int, not short: the original sign-extends the
-// coordinates, this loads words. With int there and in its overrides, and both calls written out as
-// "browser->tObjBase::vfunction9( ..., browser->field_34.top + item->fn_0068ed20() )", it is exact.
 // FUNCTION: STARFLEETOP 0x0068b7f0
 void fn_0068ff60_Root::fn_0068b7f0( fn_0068d830_Item *item )
 {
@@ -129,18 +121,18 @@ void fn_0068ff60_Root::fn_0068b7f0( fn_0068d830_Item *item )
 	if ( browser->field_90 )
 		delete browser->field_90;
 	browser->field_90 = 0;
-	fn_setArea( browser, browser->field_34.left, browser->field_34.top, browser->field_34.right,
+	browser->tObjBase::vfunction9( browser->field_34.left, browser->field_34.top, browser->field_34.right,
 		browser->field_34.top );
 	if ( item )
 	{
 		browser->field_90 = item;
-		fn_setArea( browser, browser->field_34.left, browser->field_34.top, browser->field_34.right,
-			browser->field_34.top + (short)item->fn_0068ed20() );
+		browser->tObjBase::vfunction9( browser->field_34.left, browser->field_34.top, browser->field_34.right,
+			browser->field_34.top + item->fn_0068ed20() );
 	}
 }
 
 // FUNCTION: STARFLEETOP 0x0068b860
-void tBrowser::vfunction9( short left, short top, short right, short bottom )
+void tBrowser::vfunction9( int left, int top, int right, int bottom )
 {
 	field_34.mSet( left, top, right, bottom );
 	// HYPOTHESIS: the browser is the root object of the HTML parse (fn_0068ff60_Root.h).

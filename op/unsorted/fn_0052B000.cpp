@@ -153,7 +153,7 @@ void fn_0052b31f_owner::fn_0052b31f()
 
 #include "Source/network/tNetMsg_Header.h"
 #include "unsorted/c_0043127f_node.h"
-#include "unsorted/fn_00530b70_owner.h"
+int fn_00530b70();
 #include "unsorted/fn_0052bd86_owner.h"
 #include "unsorted/fn_0052be16_owner.h"
 #include "unsorted/fn_00534212_Object.h"
@@ -232,19 +232,19 @@ public:
 // the member keeps that symbol.
 typedef bool (fn_0090bed4_Object::*fn_0052b327_relation)(int, int, int, float);
 
-// MATCH-ONLY: 0x00530b70 is claimed as a member, but the original sets no object before its calls: it
-// is likely a static member or a free function.
-typedef int (*fn_0052b327_function)();
-inline fn_0052b327_function AsFunction(int (fn_00530b70_owner::*member)())
-{
-	union
-	{
-		int (fn_00530b70_owner::*member)();
-		fn_0052b327_function function;
-	} call;
-	call.member = member;
-	return call.function;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an inline setter of the ship: the signed radius of its test point.
 inline void SetTrackedRadius(tEntityShip *ship, float radius)
@@ -418,7 +418,7 @@ bool tObject_0096ed60::fn_0052b327(tNetMsg_Header *aHeader, const unsigned char 
 			switch (msg.fField8)
 			{
 			case 1:
-				if (msg.fField4 >= 0 && msg.fField4 < AsFunction(&fn_00530b70_owner::fn_00530b70)())
+				if (msg.fField4 >= 0 && msg.fField4 < fn_00530b70())
 				{
 					if (g_0096f0d8[msg.fField4])
 					{
@@ -428,14 +428,14 @@ bool tObject_0096ed60::fn_0052b327(tNetMsg_Header *aHeader, const unsigned char 
 				}
 				break;
 			case 2:
-				if (msg.fField4 >= 0 && msg.fField4 < AsFunction(&fn_00530b70_owner::fn_00530b70)())
+				if (msg.fField4 >= 0 && msg.fField4 < fn_00530b70())
 				{
 					if (g_0096f0d8[msg.fField4])
 						g_0096f0d8[msg.fField4]->m_c08 |= 0x4000;
 				}
 				break;
 			case 3:
-				if (msg.fField4 >= 0 && msg.fField4 < AsFunction(&fn_00530b70_owner::fn_00530b70)())
+				if (msg.fField4 >= 0 && msg.fField4 < fn_00530b70())
 				{
 					if (g_0096f0d8[msg.fField4])
 						g_0096f0d8[msg.fField4]->m_c08 |= 0x8000;

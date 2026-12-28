@@ -277,8 +277,8 @@ void tObject_0096ed60::fn_0052c48f(fn_0052c48f_message *aMessage)
 				char button[80];
 				sprintf(panel, "tactical%s", fn_0046abf2());
 				sprintf(button, "officerbutton%d", fn_0046abb9());
-				// MATCH-ONLY: the result is read here, but the claimed declaration returns nothing.
-				if (((int (*)(const char *, const char *, int))fn_004d3564)(panel, button, 6) == -1)
+
+				if (fn_004d3564(panel, button, 6) == -1)
 				{
 					fn_004d3564(panel, "officerbutton800", 6);
 				}

@@ -17,7 +17,7 @@ public:
 	tShuttleConversionEntry( void *param_1, tObjBase *parent, short index, int x, int y );
 	virtual ~tShuttleConversionEntry();
 	// HYPOTHESIS: a member (the destructor calls it with this still in place).
-	void fn_0048e947( int x, int y );
+	void fn_0048e947( short x, short y );
 	// HYPOTHESIS: a member: it puts the percentage in the gauge and says whether it is 100.
 	bool fn_0048e98b();
 

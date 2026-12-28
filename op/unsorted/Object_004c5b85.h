@@ -23,10 +23,7 @@ public:
     Record_004c5b85 *field_04;
     Record_004c5b85 *field_08;
     bool field_0c;
-    // MATCH-ONLY: 0x004c5b85 is this class's constructor; it is claimed as a member function, so
-    // the new in 0x004b3055 reaches it through this inline one, which hands its result back.
-    Object_004c5b85(Object_004c5b85 *&result) { result = fn_004c5b85(); }
-    Object_004c5b85 *fn_004c5b85();
+    Object_004c5b85();
 
     void fn_004c5bdd();
     bool fn_004c5be8(int, int, int, int, int);

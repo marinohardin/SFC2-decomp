@@ -46,9 +46,9 @@ bool tHelpWinMgr_SFC::tMyBrowser::fn_004c5615( int param_1, const tRect *rect )
 		field_90 = item;
 		tRect area( *rect );
 		area.bottom = area.top + item->fn_0068ed20();
-		// MATCH-ONLY: slot 8 through the frame's declaration, whose parameters are ints: the call
-		// sign-extends the four shorts, which tObjBase::vfunction9 as declared does not give.
-		( (tMapDisplay::tMapFrame *) (tObjBase *) this )->vfunction9( area.left, area.top, area.right, area.bottom );
+
+
+		vfunction9( area.left, area.top, area.right, area.bottom );
 		return true;
 	}
 	return false;

@@ -17,7 +17,7 @@
 class fn_004d3ef7_object;
 
 void fn_004d3306( long arg1 );
-void fn_004d3416( long arg1 );
+long fn_004d3416( long arg1 );
 fn_004d3ef7_object* fn_004d3232( long arg1, long arg2, long arg3, long arg4, long arg5 );
 // HYPOTHESIS: the names of the six buttons of the repair queue.
 extern const char *g_apsz0084c5c8[6];

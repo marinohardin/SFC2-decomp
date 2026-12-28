@@ -491,7 +491,7 @@ void fn_0047d982_owner::fn_0047da06(int a1)
 
 // HYPOTHESIS: the owner is unknown; its vftable slot 12 returns a text (slots 0 to 11 are not evidenced).
 extern const char * g_0084a0e0;
-void fn_004d3564(const char *, const char *, int);
+long fn_004d3564(const char *, const char *, int);
 
 #include "unsorted/fn_0047da92_owner.h" // empty lines keep the line numbers
 

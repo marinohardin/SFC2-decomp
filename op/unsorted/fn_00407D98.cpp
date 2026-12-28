@@ -42,7 +42,7 @@ public:
 };
 
 // FUNCTION: STARFLEETOP 0x00407d98
-long fn_00407d98_Object::fn_00407d98( fn_00407e2a_Object* object )
+long fn_00407d98_Object::fn_00407d98( tShipSpecs* object )
 {
 	if( object )
 		return object->fn_00407e2a( m_18 );
@@ -124,11 +124,10 @@ long fn_00407db2_Object::fn_00407e23()
 
 // Feeds the ship's fields to the running checksum and returns the complement of its value. The
 // three values of each entry at +0x3c8 go through copies, as in the original.
-// HYPOTHESIS: the object is a tShipSpecs: 0x004085c2 passes one, and the offsets agree.
 // FUNCTION: STARFLEETOP 0x00407e2a
-long fn_00407e2a_Object::fn_00407e2a( fn_004021d1_Checksum* checksum )
+long tShipSpecs::fn_00407e2a( fn_004021d1_Checksum* checksum )
 {
-	tShipSpecs* specs = (tShipSpecs*)this;
+	tShipSpecs* specs = this;
 	int i;
 
 	checksum->Update( &specs->m_0c, sizeof( specs->m_0c ) );

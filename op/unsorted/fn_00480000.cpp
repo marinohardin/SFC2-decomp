@@ -232,8 +232,8 @@ char fn_0046a9f3();
 bool fn_004d31b2( long arg1, long arg2 );
 void fn_004d3306( long arg1 );
 long fn_004d33a8( long arg1, long arg2 );
-void fn_004d3416( long arg1 );
-void fn_004d342e( long arg1 );
+long fn_004d3416( long arg1 );
+long fn_004d342e( long arg1 );
 void fn_0052ea02();
 
 // HYPOTHESIS: the controls of the computer teams, the name of the dialog that asks before the
@@ -243,20 +243,20 @@ extern const char *g_0084abd0;
 extern const char *g_0084abd4;
 extern const char *g_0084abdc;
 
-// MATCH-ONLY: the original passes the connector's setters a byte where 0x00482ed3 is claimed with an
-// int, and an int as it is where 0x00482f07 is claimed with a bool; these give the calls those types.
-typedef void ( tState_Skirmish::*fn_00482ed3_method )( int, char, int );
+// MATCH-ONLY: the original passes an int as it is where 0x00482f07 is claimed with a bool; this gives
+// the calls that type.
+
 typedef void ( tSkirmConnector::*fn_00482f07_method )( int, char, char );
-#define SET_RACE ( ( (tState_Skirmish *)field_0x1154 )->*( (fn_00482ed3_method)&tState_Skirmish::fn_00482ed3 ) )
+
 #define SET_PRESENT ( ( (tSkirmConnector *)field_0x1154 )->*( (fn_00482f07_method)&tSkirmConnector::fn_00482f07 ) )
 
-// MATCH-ONLY: the claims at 0x004d3416 and 0x004d342e are declared void; their result, the control's
-// new value, is reached through a cast.
+// The result is the control's new value.
+
 #define STEP_CONTROL( result, id ) \
 	if( !fn_0046a9f3() ) \
-		result = ( (long (*)( long ))fn_004d3416 )( id ); \
+		result = fn_004d3416( id ); \
 	else \
-		result = ( (long (*)( long ))fn_004d342e )( id )
+		result = fn_004d342e( id )
 
 // HYPOTHESIS: runs the setup's controls. Once the mission has started it only hands the script on;
 // while the leave dialog is open only its two buttons count.
@@ -311,7 +311,7 @@ void tState_Skirmish::vfunction3()
 			{
 				( (tSkirmConnector *)field_0x1154 )->fn_00482e2a( team, field_0x1150, ( (fn_0048179b_Object *)&field_0x14 )->fn_0048179b() );
 				( (tSkirmConnector *)field_0x1154 )->fn_00482e9f( team, field_0x1150, field_0x14.m_08 );
-				SET_RACE( team, field_0x1150, field_0x14.m_04 );
+				( (tSkirmConnector *)field_0x1154 )->fn_00482ed3( team, field_0x1150, field_0x14.m_04 );
 				SET_PRESENT( team, field_0x1150, 1 );
 				tShipSystemMask mask;
 				( (tSkirmConnector *)field_0x1154 )->fn_00482f3b( team, field_0x1150, mask );
@@ -330,7 +330,7 @@ void tState_Skirmish::vfunction3()
 				team = index + 1;
 				( (tSkirmConnector *)field_0x1154 )->fn_00482e2a( team, field_0x1152, ( (fn_0048179b_Object *)&field_0x14 )->fn_0048179b() );
 				( (tSkirmConnector *)field_0x1154 )->fn_00482e9f( team, field_0x1152, field_0x14.m_08 );
-				SET_RACE( team, field_0x1152, field_0x14.m_04 );
+				( (tSkirmConnector *)field_0x1154 )->fn_00482ed3( team, field_0x1152, field_0x14.m_04 );
 				SET_PRESENT( team, field_0x1152, 1 );
 				tShipSystemMask mask;
 				( (tSkirmConnector *)field_0x1154 )->fn_00482f3b( team, field_0x1150, mask );
@@ -569,7 +569,7 @@ void tState_Skirmish::vfunction3()
 			STEP_CONTROL( race, msg.id );
 			gObject_0092deb4->vfunction38( race );
 			field_0x10 = race;
-			( (tState_Skirmish *)field_0x1154 )->fn_00482ed3( 0, 0, race );
+			( (tSkirmConnector *)field_0x1154 )->fn_00482ed3( 0, 0, race );
 			( (tSkirmConnector *)field_0x1154 )->fn_0048301f( 0, race );
 			fn_00481c8e( 0, field_0x128c );
 			fn_004821a4();
@@ -587,7 +587,7 @@ void tState_Skirmish::vfunction3()
 			int index = msg.id - 0x10039;
 			field_0x11c4[index] = value;
 			for( int i = 0; i < 3; i++ )
-				( (tState_Skirmish *)field_0x1154 )->fn_00482ed3( index + 1, i, value - 1 );
+				( (tSkirmConnector *)field_0x1154 )->fn_00482ed3( index + 1, i, value - 1 );
 			( (tSkirmConnector *)field_0x1154 )->fn_0048301f( index + 1, value - 1 );
 			fn_004d3564( field_0x1118, (const char *)field_0x111c, index + 1 );
 			fn_004821a4();
@@ -660,6 +660,6 @@ void tState_Skirmish::vfunction3()
 	}
 }
 
-#undef SET_RACE
+
 #undef SET_PRESENT
 #undef STEP_CONTROL

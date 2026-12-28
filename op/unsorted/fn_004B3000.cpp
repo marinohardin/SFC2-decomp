@@ -19,17 +19,12 @@ int fn_004c5fdb(unsigned char *text);
 
 // Makes the table of key bindings: the fixed ones, the player's own from the bindings file, and
 // then the keys that go with a modifier.
-// HYPOTHESIS: the original is a plain `new` of the class, whose constructor is 0x004c5b85. That is
-// claimed as a member function, so the result comes back through a local here, and the local's
-// zero is set before the allocation instead of on the branch where it fails.
 // FUNCTION: STARFLEETOP 0x004b3055
 void fn_004b3055()
 {
 	if ( !g_00919b44 )
 	{
-		Object_004c5b85 *bindings = 0;
-		new Object_004c5b85( bindings );
-		g_00919b44 = (fn_004c5b95_Object *)bindings;
+		g_00919b44 = (fn_004c5b95_Object *)new Object_004c5b85;
 	}
 
 	( (Object_004c5b85 *)g_00919b44 )->fn_004c5be8( 0x103, 0x10005, 2, 0, 0 );

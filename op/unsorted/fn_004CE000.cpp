@@ -1,4 +1,4 @@
-#include "unsorted/t_004ce194.h"
+#include "unsorted/tShipUI.h"
 
 
 
@@ -7,10 +7,10 @@
 
 
 // FUNCTION: STARFLEETOP 0x004ce194
-void* t_004ce194::fn_004ce194(int index)
+int tShipUI::fn_004ce194(int index)
 {
     if (index >= 0 && index < 54)
-        return field_1028[index];
+        return m_1028[index];
     return 0;
 }
 

@@ -81,30 +81,26 @@ public:
     float m10;
     char pad2[0x20];
     int m34;
-    void fn_005279d0(int a, float b);
-    int fn_00527a2c(int param_1);
-    float* fn_00527c51(float* param_1);
+    tPoint3 fn_005279d0(float b);
+    tPoint3 fn_00527a2c();
 };
 
-// HYPOTHESIS: the original returns a tPoint3 by value (the first argument here is its hidden
-// return slot). The declared signature is kept because 0x00527a2c calls it this way, so this
-// builds a temporary and copies it.
+// The point at a distance along the leg, no further than its length.
 // FUNCTION: STARFLEETOP 0x005279d0
-void fn_00527a2c_Holder::fn_005279d0(int a, float b)
+tPoint3 fn_00527a2c_Holder::fn_005279d0(float b)
 {
     if (b > m10) {
         b = m10;
     }
     ((fn_00527958_Holder*)this)->fn_00527972();
-    *(tPoint3*)a = *(tPoint3*)this
-        + *(tPoint3*)((char*)this + 0x3c) * *(float*)((char*)this + 0x14) * b;
+    tPoint3 offset = *(tPoint3*)((char*)this + 0x3c) * *(float*)((char*)this + 0x14) * b;
+    return *(tPoint3*)this + offset;
 }
 
 // FUNCTION: STARFLEETOP 0x00527a2c
-int fn_00527a2c_Holder::fn_00527a2c(int param_1)
+tPoint3 fn_00527a2c_Holder::fn_00527a2c()
 {
-    this->fn_005279d0(param_1, m10);
-    return param_1;
+    return fn_005279d0(m10);
 }
 
 // FUNCTION: STARFLEETOP 0x00527a43
@@ -214,35 +210,28 @@ void tShipFlightPath::fn_00527ba5(char index, float* start, float* end)
     }
 }
 
-// HYPOTHESIS: as 0x005279d0, whose real signature returns the point, the result goes through a
-// temporary here and is copied.
+// The point at a distance along the path.
 // FUNCTION: STARFLEETOP 0x00527bfd
 tPoint3 tObject_00528ddb::fn_00527bfd(float param_1)
 {
     float start;
     char index = ((fn_0052635d_Type*)this)->fn_00527b1f(param_1, &start, 0);
     if (index != -1) {
-        tPoint3 point;
-        ((fn_00527a2c_Holder*)((char*)this + index * 0x58 + 0x38))->fn_005279d0((int)&point, param_1 - start);
-        return point;
+        return ((fn_00527a2c_Holder*)((char*)this + index * 0x58 + 0x38))->fn_005279d0(param_1 - start);
     }
     return tPoint3(0.0f, 0.0f, 0.0f);
 }
 
 // FUNCTION: STARFLEETOP 0x00527c51
-float* fn_00527a2c_Holder::fn_00527c51(float* param_1)
+tPoint3 tObject_00528ddb::fn_00527c51()
 {
-    int count = m34;
+    int count = ((fn_00527a2c_Holder*)this)->m34;
     if (count > 0) {
         // HYPOTHESIS: the last 0x58-byte element of an array following the header
         fn_00527a2c_Holder* last = (fn_00527a2c_Holder*)((char*)this + count * 0x58 - 0x20);
-        last->fn_00527a2c((int)param_1);
-        return param_1;
+        return last->fn_00527a2c();
     }
-    param_1[0] = 0.0f;
-    param_1[1] = 0.0f;
-    param_1[2] = 0.0f;
-    return param_1;
+    return tPoint3(0.0f, 0.0f, 0.0f);
 }
 
 #include "unsorted/fn_00527c83_Holder.h"
