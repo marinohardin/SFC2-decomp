@@ -37,6 +37,19 @@ public:
 	float field_50;
 };
 
+#ifdef SHIP_FLIGHT_PATH_ELEMENT_CONSTRUCTOR
+// MATCH-ONLY: the element with 0x00527908 as its constructor, for the two constructors of
+// tShipFlightPath, which build the array before they store the vtable. Only their unit asks for
+// it, because a declared constructor changes 0x00526cdc.
+class fn_00527908_Element : public fn_00526d57_Element
+{
+public:
+	fn_00527908_Element() { fn_00527908(); }
+};
+#else
+typedef fn_00526d57_Element fn_00527908_Element;
+#endif
+
 // HYPOTHESIS: the member types and names; the virtual's name and signature are unknown. The
 // original stores the vtable after the copies, as a compiler-generated copy constructor does, so
 // this constructor was probably not written out.
@@ -67,7 +80,7 @@ public:
 	long field_2c;
 	short field_30;
 	long field_34;
-	fn_00526d57_Element field_38[24];
+	fn_00527908_Element field_38[24];
 };
 
 #endif	// tShipFlightPath_h

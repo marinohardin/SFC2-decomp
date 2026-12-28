@@ -1,4 +1,11 @@
-#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
+// MATCH-ONLY: the library's inline wmemmove is defined below, where it can be claimed; so the body
+// in <wchar.h> gets another name here.
+#define wmemmove wmemmove_header
+#include <wchar.h>
+#undef wmemmove
+extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, size_t _N );
+
+#define DATASTORE_OUT_OF_LINE_WRITE// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
 #define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
 #include "unsorted/nStoredProcedureArguments__tGetChatChannelsRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
@@ -81,6 +88,19 @@ template<> std::wstring& std::wstring::erase( size_type _P0, size_type _M )
 
 // MATCH-ONLY: a pointer to the member, so that the specialization is emitted.
 std::wstring& (std::wstring::*g_fn_0055d0ee)( std::wstring::size_type, std::wstring::size_type ) = &std::wstring::erase;
+
+// FUNCTION: STARFLEETOP 0x0055d15f
+extern "C" inline wchar_t* __cdecl wmemmove( wchar_t* _S1, const wchar_t* _S2, size_t _N )
+{
+	wchar_t* to = _S1;
+	if( _S2 < to && to < _S2 + _N )
+		for( to += _N, _S2 += _N; 0 < _N; --_N )
+			*--to = *--_S2;
+	else
+		for( ; 0 < _N; --_N )
+			*to++ = *_S2++;
+	return (_S1);
+}
 
 // FUNCTION: STARFLEETOP 0x0055d1a4
 void fn_0055d1a4_string::fn_0055d1a4()
