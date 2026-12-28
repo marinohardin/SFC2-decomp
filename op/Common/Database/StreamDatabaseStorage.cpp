@@ -180,6 +180,12 @@ void tStreamDatabaseStorage::RecoverData( tDatabase* pDatabase )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x0070bcf0
+void tStreamDatabaseStorage::Store( const tID& id )
+{
+	field_1c[id].field_00 = true;
+}
+
 // FUNCTION: STARFLEETOP 0x0070bd10
 void tStreamDatabaseStorage::SaveObjectsToFile()
 {
@@ -209,6 +215,13 @@ tID tStreamDatabaseStorage::AddToStorage( tDatabaseObject* pObject )
 	field_1c[id] = block;
 
 	return tID( id, 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x0070c0e0
+void tStreamDatabaseStorage::Flush()
+{
+	SaveObjectsToFile();
+	CompactDatabaseFile();
 }
 
 // FUNCTION: STARFLEETOP 0x0070c400

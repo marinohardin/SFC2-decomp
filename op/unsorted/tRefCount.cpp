@@ -4,6 +4,7 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Common/SmartPtr.h"
+#include <windows.h>
 
 // FUNCTION: STARFLEETOP 0x00702d50
 tRefCount::tRefCount()
@@ -17,4 +18,10 @@ tRefCount::tRefCount()
 // FUNCTION: STARFLEETOP 0x00702d80
 tRefCount::~tRefCount()
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00702d90
+void tRefCount::AddRef() const
+{
+	InterlockedIncrement( &fRefCount );
 }

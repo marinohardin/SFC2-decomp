@@ -21,3 +21,8 @@ tWinClockGlobal* tWinClockGlobal::fn_006fe230( unsigned int flags )
 	return this;
 }
 #pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x006fe250
+tWinClockGlobal::~tWinClockGlobal()
+{
+}

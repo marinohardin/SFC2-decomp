@@ -59,6 +59,7 @@ public:
 
 	virtual void RecoverData( tDatabase* pDatabase );	// 0x0070bc80
 	virtual void Store( const tID& id );	// 0x0070bcf0
+	virtual void Flush();	// 0x0070c0e0
 	virtual tID AddToStorage( tDatabaseObject* pObject );	// 0x0070bf70
 	virtual void Free( tID id );	// 0x0070c490
 	virtual void CompactDatabaseFile();	// 0x0070b560
