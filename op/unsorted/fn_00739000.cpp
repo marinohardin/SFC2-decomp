@@ -518,3 +518,12 @@ extern "C" struct tm* __cdecl localtime(const time_t* clock)
 	}
 	return value;
 }
+
+char* fn_00741326(const struct tm*);
+
+// FUNCTION: STARFLEETOP 0x00739f34
+extern "C" char* __cdecl ctime(const time_t* clock)
+{
+	struct tm* local = localtime(clock);
+	return local ? fn_00741326(local) : 0;
+}
