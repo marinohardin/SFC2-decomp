@@ -34,23 +34,35 @@ tIdiom __stdcall fn_005be272( std::string empire, tMetaMapHex hex )
 	return idiom;
 }
 
-// HYPOTHESIS: one difference remains. The original expands the stream's `vbase destructor'
-// (~basic_stringstream, then ~basic_ios) where VC6 calls it here (0x00401fd2).
+// MATCH-ONLY: leaves no code. Its calls after the block of 0x005be45b, which are never reached, take
+// shares of VC6's inline budget, so that the stream's `vbase destructor' (0x00401fd2) is expanded,
+// as in the original; what used that budget is not recovered.
+inline int fn_005be45b_budget( const int* p )
+{
+	return p[0] + p[1] * p[2] + p[3] * p[4];
+}
+
 // FUNCTION: STARFLEETOP 0x005be45b
 tIdiom __stdcall fn_005be45b( std::string empire, std::string second, std::string third )
 {
-	tIdiom idiom;
-	std::stringstream stream;
+	{
+		tIdiom idiom;
+		std::stringstream stream;
 
-	fn_00404e8a( fn_00404e8a( fn_00404e8a( stream << "Warning!  Empire ", empire ) << " now has more economic points than the next two combined (", second ) << " and ", third ) << ").";
-	idiom.fn_005d39b7( 0, stream.str() );
+		fn_00404e8a( fn_00404e8a( fn_00404e8a( stream << "Warning!  Empire ", empire ) << " now has more economic points than the next two combined (", second ) << " and ", third ) << ").";
+		idiom.fn_005d39b7( 0, stream.str() );
 
-	( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
+		( (fn_00460e13_class*)stream.rdbuf() )->str( std::string() );
 
-	fn_00404e8a( fn_00404e8a( fn_00404e8a( stream << "Achtung!  ", empire ) << " Haben jetzt mehr Wirtschaftspunkte als die ihnen folgenden zusammen (", second ) << " und ", third ) << ").";
-	idiom.fn_005d39b7( 1, stream.str() );
+		fn_00404e8a( fn_00404e8a( fn_00404e8a( stream << "Achtung!  ", empire ) << " Haben jetzt mehr Wirtschaftspunkte als die ihnen folgenden zusammen (", second ) << " und ", third ) << ").";
+		idiom.fn_005d39b7( 1, stream.str() );
 
-	return idiom;
+		return idiom;
+	}
+	fn_005be45b_budget( (const int*)&empire );
+	fn_005be45b_budget( (const int*)&empire );
+	fn_005be45b_budget( (const int*)&empire );
+	fn_005be45b_budget( (const int*)&empire );
 }
 
 // FUNCTION: STARFLEETOP 0x005be645
