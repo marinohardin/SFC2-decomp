@@ -26,10 +26,10 @@ inline int fn_get(const long &a) { return a; }
 inline short fn_get(const short &a) { return a; }
 inline void fn_set116(tStoresState *p, int i, short v) { p->m116[i] = v; }
 inline void fn_set148(tStoresState *p, int i, short v) { p->m148[i] = v; }
-inline void fn_clear1a(tStoresState *p, int i) { p->m0c.m1a[i] = 0; }
-inline void fn_clear4c(tStoresState *p, int i) { p->m0c.m4c[i] = 0; }
-inline void fn_clear7e(tStoresState *p, int i) { p->m0c.m7e[i] = 0; }
-inline void fn_clearb0(tStoresState *p, int i) { p->m0c.mb0[i] = 0; }
+inline void fn_clear1a(tStoresState *&p, int i) { p->m0c.m1a[i] = 0; }
+inline void fn_clear4c(tStoresState *&p, int i) { p->m0c.m4c[i] = 0; }
+inline void fn_clear7e(tStoresState *&p, int i) { p->m0c.m7e[i] = 0; }
+inline void fn_clearb0(tStoresState *&p, int i) { p->m0c.mb0[i] = 0; }
 inline void fn_set1a(tStoresState *p, int i, short v) { p->m0c.m1a[i] = v; }
 inline void fn_set4c(tStoresState *p, int i, short v) { p->m0c.m4c[i] = v; }
 inline void fn_set7e(tStoresState *p, int i, short v) { p->m0c.m7e[i] = v; }
@@ -56,10 +56,10 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 		for (int i = 0; i < 25; i++)
 		{
 			fn_set116((tStoresState *) field_0xe8, i, -1);
-			fn_clear1a((tStoresState *) field_0xe8, i);
-			fn_clear4c((tStoresState *) field_0xe8, i);
-			fn_clear7e((tStoresState *) field_0xe8, i);
-			fn_clearb0((tStoresState *) field_0xe8, i);
+			fn_clear1a((tStoresState *&) field_0xe8, i);
+			fn_clear4c((tStoresState *&) field_0xe8, i);
+			fn_clear7e((tStoresState *&) field_0xe8, i);
+			fn_clearb0((tStoresState *&) field_0xe8, i);
 			if (weapons[i])
 			{
 				fn_set116((tStoresState *) field_0xe8, i, (short) ((signed char) damage->field_0x57[i] / (signed char) damage->field_0x3e[i] * 1000.0f));
@@ -153,7 +153,7 @@ void tShipSystemMask::fn_004466ba(tObject_0042496f *ship)
 		if (marines)
 		{
 			((tStoresState *) field_0xe8)->m112[0] = marines->fn_004380e2(true);
-			((tStoresState *) field_0xe8)->m10f[0] = *(short *) marines->pad9a;
+			((tStoresState *) field_0xe8)->m10f[0] = fn_get(*(short *) marines->pad9a);
 			((tStoresState *) field_0xe8)->m10c[0] = fn_get(marines->field_98);
 		}
 
