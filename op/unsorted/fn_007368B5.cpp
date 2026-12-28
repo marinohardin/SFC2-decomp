@@ -87,3 +87,14 @@ int fn_00736a1e(int ch, FILE* stream)
 	fn_0073aa41(stream);
 	return result;
 }
+
+int fn_00736a82(int ch, FILE* stream);
+
+// FUNCTION: STARFLEETOP 0x00736a59
+int fn_00736a59(int ch, FILE* stream)
+{
+	fn_0073a9ef(stream);
+	int result = fn_00736a82(ch, stream);
+	fn_0073aa41(stream);
+	return result;
+}
