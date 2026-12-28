@@ -399,3 +399,52 @@ extern "C" char* __cdecl getcwd(char* buffer, int length)
 	fn_0073b191(12);
 	return result;
 }
+
+#include <errno.h>
+
+int fn_00738cb2(int drive);
+unsigned long* fn_00737762();
+
+// HYPOTHESIS: 0x00738bb6 requests the current directory with drive zero.
+// Without a destination, length is the minimum allocation.
+// FUNCTION: STARFLEETOP 0x00738bdd
+char* fn_00738bdd(int drive, char* buffer, int length)
+{
+	char path[MAX_PATH];
+	char* tail;
+	unsigned int size;
+	if (drive)
+	{
+		if (!fn_00738cb2(drive))
+		{
+			*fn_00737762() = ERROR_INVALID_DRIVE;
+			errno = EACCES;
+			return 0;
+		}
+		char name[4];
+		name[0] = (char)(drive + '@');
+		name[1] = ':';
+		name[2] = '.';
+		name[3] = 0;
+		size = GetFullPathNameA(name, MAX_PATH, path, &tail);
+	}
+	else
+		size = GetCurrentDirectoryA(MAX_PATH, path);
+	if (!size || ++size > MAX_PATH)
+		return 0;
+	if (!buffer)
+	{
+		buffer = (char*)malloc((int)size > length ? (int)size : length);
+		if (!buffer)
+		{
+			errno = ENOMEM;
+			return 0;
+		}
+	}
+	else if ((int)size > length)
+	{
+		errno = ERANGE;
+		return 0;
+	}
+	return strcpy(buffer, path);
+}
